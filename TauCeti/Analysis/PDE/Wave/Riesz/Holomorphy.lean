@@ -12,13 +12,16 @@ import TauCeti.MeasureTheory.Measure.Prod
 import Mathlib.Analysis.Analytic.Uniqueness
 import Mathlib.Analysis.SpecialFunctions.Pow.Continuity
 
+set_option doc.verso true
+
 /-!
 # Holomorphic dependence of Minkowski Riesz pairings
 
-For a continuous compactly supported test function, the future and past Riesz integrals
-are holomorphic on the half-plane `Re α > n - 1`. This is the starting domain for analytic
-continuation by the wave equation. We use `TauCeti.analyticOnNhd_integral_of_dominated`:
-on either side of `t² - ‖x‖² = 1` a different endpoint of a real interval controls the power.
+For a continuous compactly supported test function, the future and past Riesz integrals are
+holomorphic on the half-plane $`\operatorname{Re} \alpha > n - 1`. This is the starting domain for
+analytic continuation by the wave equation. We use
+{name}`TauCeti.analyticOnNhd_integral_of_dominated`: on either side of $`t^2 - \|x\|^2 = 1` a
+different endpoint of a real interval controls the power.
 
 When the support misses the future light cone, the future integral itself is entire.
 Any entire continuation then vanishes at every zero of the Riesz constant. In odd space
@@ -27,9 +30,9 @@ behind the flat Huygens principle.
 
 ## References
 
-* C. Bär, N. Ginoux and F. Pfäffle, *Wave Equations on Lorentzian Manifolds and Quantization*,
+* C. Bär, N. Ginoux and F. Pfäffle, _Wave Equations on Lorentzian Manifolds and Quantization_,
   EMS, 2007, Definition 1.2.1, Lemma 1.2.2 and Proposition 1.2.4.
-* M. Riesz, *L'intégrale de Riemann–Liouville et le problème de Cauchy*, Acta Math. **81** (1949).
+* M. Riesz, _L'intégrale de Riemann–Liouville et le problème de Cauchy_, Acta Math. *81* (1949).
 -/
 
 public section
@@ -41,8 +44,8 @@ namespace TauCeti.Minkowski
 
 variable {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E]
 
-/-- At each fixed spacetime point `(t, x)` the Riesz function is entire in its parameter.
-When `t ≤ ‖x‖`, the pointwise family is identically zero. -/
+/-- At each fixed spacetime point $`(t, x)` the Riesz function is entire in its parameter.
+When $`t \le \|x\|`, the pointwise family is identically zero. -/
 theorem differentiable_rieszFunction (p : ℝ × E) :
     Differentiable ℂ (fun α ↦ rieszFunction α p) := by
   rcases lt_or_ge ‖p.2‖ p.1 with h | h

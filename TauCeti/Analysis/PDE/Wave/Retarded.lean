@@ -18,87 +18,94 @@ import TauCeti.MeasureTheory.Function.Lp.Star
 import TauCeti.MeasureTheory.Integral.Dilation
 import TauCeti.MeasureTheory.Integral.Kernel.Pairing
 import TauCeti.MeasureTheory.Integral.Prod.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Frequency-localized retarded Strichartz estimates for the wave equation
 
-On a real inner product space `E` of dimension `n`, let `D = √(-Δ)` and let `Pⱼ`, `j ∈ ℤ`, be the
-`L²` Fourier multiplier with the homogeneous Littlewood–Paley cutoff `ψⱼ`
-(`ContDiffBump.littlewoodPaley`) as symbol. The Duhamel term of the inhomogeneous wave equation
-`∂ₜ²u - Δu = F` is the retarded integral
+On a real inner product space $`E` of dimension $`n`, let $`D = \sqrt{-\Delta}` and let $`P_j`,
+$`j \in \mathbb{Z}`, be the $`L^2` Fourier multiplier with the homogeneous Littlewood–Paley cutoff
+$`\psi_j` ({name}`ContDiffBump.littlewoodPaley`) as symbol. The Duhamel term of the inhomogeneous
+wave equation $`\partial_t^2 u - \Delta u = F` is the retarded integral
 
-`∫_{s < t} D⁻¹ sin((t - s)D) F(s) ds`
+$`\int_{s < t} D^{-1} \sin((t - s)D) F(s) ds`
 
-(`TauCeti.waveSinPropagator`). This file proves the frequency-localized bilinear and retarded
-Strichartz estimates for `D⁻¹ sin((t - s)D) Pⱼ Pⱼ`, uniformly in the scale `j`. Let `(q, r)` be
-wave-admissible, `2 / q + (n - 1) / r ≤ (n - 1) / 2`, with `2 ≤ q < ∞`, and let `(q₁, r₁)` be
-wave-admissible with `2 ≤ q₁ ≤ ∞`, with Hölder conjugates `p₁` and `r₁'`, where the time exponent
-`2` is allowed only at the endpoint `1 + (n - 1) / r = (n - 1) / 2` in dimension `n ≥ 4`, on
-either side or on both. Put `γ = n / 2 - n / r - 1 / q` and `γ₁ = n / 2 - n / r₁ - 1 / q₁`. Then
-there is `C` such that for every `j ∈ ℤ`:
+({name}`TauCeti.waveSinPropagator`). This file proves the frequency-localized bilinear and retarded
+Strichartz estimates for $`D^{-1} \sin((t - s)D) P_j P_j`, uniformly in the scale $`j`. Let
+$`(q, r)` be wave-admissible, $`2 / q + (n - 1) / r \le (n - 1) / 2`, with $`2 \le q < \infty`, and
+let $`(q_1, r_1)` be wave-admissible with $`2 \le q_1 \le \infty`, with Hölder conjugates $`p_1` and
+$`r_1'`, where the time exponent $`2` is allowed only at the endpoint
+$`1 + (n - 1) / r = (n - 1) / 2` in dimension $`n \ge 4`, on either side or on both. Put
+$`\gamma = n / 2 - n / r - 1 / q` and $`\gamma_1 = n / 2 - n / r_1 - 1 / q_1`. Then there is $`C`
+such that for every $`j \in \mathbb{Z}`:
 
-* `‖∫_{s < t} D⁻¹ sin((t - s)D) Pⱼ Pⱼ F(s) ds‖_{L^q_t L^r_x} ≤ C 2^{j(γ + γ₁ - 1)}
-  ‖F‖_{L^{p₁}_t L^{r₁'}_x}` for forcing terms `F : ℝ → L²(E)` integrable in time;
-* the same estimate at the pairs `(∞, r)`, `2 ≤ r ≤ ∞`, with `γ = n / 2 - n / r` and a second pair
-  `(q₁, r₁)` as above with `r₁ ≥ 2`;
-* for a single pair `(q, r)` with `2 < q < ∞` and Hölder conjugates `p` and `r'`, the bilinear
-  estimate `∫∫ |⟪D⁻¹ sin((t - s)D) Pⱼ Pⱼ F(s), G(t)⟫| ds dt ≤ C 2^{j(2γ - 1)}
-  ‖F‖_{L^p_t L^{r'}_x} ‖G‖_{L^p_t L^{r'}_x}`.
+* $`\|\int_{s < t} D^{-1} \sin((t - s)D) P_j P_j F(s) \, ds\|_{L^q_t L^r_x} \le C 2^{j(\gamma + \gamma_1 - 1)} \|F\|_{L^{p_1}_t L^{r_1'}_x}`
+  for forcing terms $`F : \mathbb{R} \to L^2(E)` integrable in time;
+* the same estimate at the pairs $`(\infty, r)`, $`2 \le r \le \infty`, with
+  $`\gamma = n / 2 - n / r` and a second pair $`(q_1, r_1)` as above with $`r_1 \ge 2`;
+* for a single pair $`(q, r)` with $`2 < q < \infty` and Hölder conjugates $`p` and $`r'`, the
+  bilinear estimate
+  $`\int\int |\langle D^{-1} \sin((t - s)D) P_j P_j F(s), G(t)\rangle| \, ds \, dt \le C 2^{j(2\gamma - 1)} \|F\|_{L^p_t L^{r'}_x} \|G\|_{L^p_t L^{r'}_x}`.
 
-The non-sharp pairs `(2, r)` beyond the endpoint follow by Bernstein's inequality in
-`TauCeti.Analysis.PDE.Wave.InhomogeneousStrichartz`, where the estimates are also summed over the
-Littlewood–Paley blocks.
+The non-sharp pairs $`(2, r)` beyond the endpoint follow by Bernstein's inequality in
+{module -checked}`TauCeti.Analysis.PDE.Wave.InhomogeneousStrichartz`, where the estimates are also
+summed over the Littlewood–Paley blocks.
 
 ## The argument
 
-By `ContDiffBump.exists_waveSinPropagator_fourierMultiplierCLM_eq` there is a Schwartz function
-`σ` whose dyadic multipliers `Mⱼ` satisfy
+By {name}`ContDiffBump.exists_waveSinPropagator_fourierMultiplierCLM_eq` there is a Schwartz
+function $`\sigma` whose dyadic multipliers $`M_j` satisfy
 
-`D⁻¹ sin(τD) Pⱼ Pⱼ = 2^{-j} (2i)⁻¹ (W₊(τ) - W₊(-τ)) Pⱼ Pⱼ Mⱼ`,
+$`D^{-1} \sin(\tau D) P_j P_j = 2^{-j} (2i)^{-1} (W_+(\tau) - W_+(-\tau)) P_j P_j M_j`,
 
-where `W₊(τ) = exp(iτD)` is the half-wave propagator. The factor `2^{-j}` gained over the
-half-wave estimates is the size of `D⁻¹` at frequencies `‖ξ‖ ≈ 2^j`, and `Mⱼ` is bounded on every
-`Lᵖ` uniformly in `j`.
+where $`W_+(\tau) = \exp(i\tau D)` is the half-wave propagator. The factor $`2^{-j}` gained over the
+half-wave estimates is the size of $`D^{-1}` at frequencies $`\|\xi\| \approx 2^j`, and $`M_j` is
+bounded on every $`L^p` uniformly in $`j`.
 
-For a single pair `(q, r)` with `2 < q < ∞`, the bilinear bound for `W₊` from
-`TauCeti.Analysis.PDE.Wave.Strichartz` controls both halves after reflecting time `t ↦ -t`.
+For a single pair $`(q, r)` with $`2 < q < \infty`, the bilinear bound for $`W_+` from
+{module}`TauCeti.Analysis.PDE.Wave.Strichartz` controls both halves after reflecting time
+$`t \mapsto -t`.
 
 With two admissible pairs the Duhamel pairings are no longer controlled in absolute value. Without
-the restriction `s < t` the pairing of `W₊(t - s) Pⱼ Pⱼ F(s)` with `G(t)` factors as
-`⟪∫ W₊(-s) Pⱼ F(s) ds, ∫ W₊(-t) Pⱼ G(t) dt⟫`, which the dual estimates for the two pairs bound,
-and the Christ–Kiselev lemma passes the bound to the retarded region
-(`TauCeti.enorm_integral_setIntegral_Iio_inner_adjoint_le`), since `q₁' < q` as long as the two
-time exponents are not both `2`. At the endpoint the dual estimate is that of Keel and Tao
-(`ContDiffBump.exists_enorm_integral_halfWavePropagator_neg_littlewoodPaley_le_of_endpoint`). The
-`W₊(-τ)` halves use the same argument for the operators `W₊(-t) Pⱼ`, whose dual estimates follow
-by reversing time (`TauCeti.enorm_integral_adjoint_neg_le`). When both pairs are at the endpoint,
-the Christ–Kiselev lemma does not apply, and the Keel–Tao bound on every region of times,
-`ContDiffBump.exists_enorm_setIntegral_inner_halfWavePropagator_sub_littlewoodPaley_le_of_endpoint`,
-is used on the region `s < t`, and, after reflecting time, on the region `t < s` for the `W₊(-τ)`
-halves. Finally, testing against `L²`-valued functions
-(`MeasureTheory.AEStronglyMeasurable.eLpNorm_eLpNorm_le_of_forall_enorm_integral_inner_le`) turns
-the weak retarded bounds into mixed-norm estimates.
+the restriction $`s < t` the pairing of $`W_+(t - s) P_j P_j F(s)` with $`G(t)` factors as
+$`\langle \int W_+(-s) P_j F(s) \, ds, \int W_+(-t) P_j G(t) \, dt\rangle`, which the dual estimates
+for the two pairs bound, and the Christ–Kiselev lemma passes the bound to the retarded region
+({name}`TauCeti.enorm_integral_setIntegral_Iio_inner_adjoint_le`), since $`q_1' < q` as long as the
+two time exponents are not both $`2`. At the endpoint the dual estimate is that of Keel and Tao
+({name}`ContDiffBump.exists_enorm_integral_halfWavePropagator_neg_littlewoodPaley_le_of_endpoint`).
+The $`W_+(-\tau)` halves use the same argument for the operators $`W_+(-t) P_j`, whose dual
+estimates follow by reversing time ({name}`TauCeti.enorm_integral_adjoint_neg_le`). When both pairs
+are at the endpoint, the Christ–Kiselev lemma does not apply, and the Keel–Tao bound on every region
+of times,
+{name}`ContDiffBump.exists_enorm_setIntegral_inner_halfWavePropagator_sub_littlewoodPaley_le_of_endpoint`,
+is used on the region $`s < t`, and, after reflecting time, on the region $`t < s` for the
+$`W_+(-\tau)` halves. Finally, testing against $`L^2`-valued functions
+({name}`MeasureTheory.AEStronglyMeasurable.eLpNorm_eLpNorm_le_of_forall_enorm_integral_inner_le`)
+turns the weak retarded bounds into mixed-norm estimates.
 
 ## Main declarations
 
-All in the `ContDiffBump` namespace, with `φ` the bump function defining the cutoffs.
+All in the {name}`ContDiffBump` namespace, with $`\varphi` the bump function defining the cutoffs.
 
-* `integrable_waveSinPropagator_sub_littlewoodPaley`: integrability of
-  `s ↦ D⁻¹ sin((t - s)D) Pⱼ F(s)` for integrable `F : ℝ → L²(E)`.
-* `exists_lintegral_lintegral_enorm_inner_waveSinPropagator_sub_littlewoodPaley_le`: the bilinear
-  estimate for the Duhamel pairings.
-* `exists_eLpNorm_eLpNorm_setIntegral_Iio_waveSinPropagator_sub_littlewoodPaley_le_of_sharp`: the
-  retarded estimate for the Duhamel integral, with the forcing measured along a second admissible
-  pair, at the pairs with `q > 2` and at the endpoint.
-* `exists_eLpNorm_top_eLpNorm_setIntegral_Iio_waveSinPropagator_sub_littlewoodPaley_le_of_sharp`:
-  the retarded estimate at the pairs `(∞, r)`, with `q₁ > 2` or at the endpoint.
+* {forward (full := ContDiffBump.integrable_waveSinPropagator_sub_littlewoodPaley)}`integrable_waveSinPropagator_sub_littlewoodPaley`:
+  integrability of $`s \mapsto D^{-1} \sin((t - s)D) P_j F(s)` for integrable
+  $`F : \mathbb{R} \to L^2(E)`.
+* {forward (full := ContDiffBump.exists_lintegral_lintegral_enorm_inner_waveSinPropagator_sub_littlewoodPaley_le)}`exists_lintegral_lintegral_enorm_inner_waveSinPropagator_sub_littlewoodPaley_le`:
+  the bilinear estimate for the Duhamel pairings.
+* {forward (full := ContDiffBump.exists_eLpNorm_eLpNorm_setIntegral_Iio_waveSinPropagator_sub_littlewoodPaley_le_of_sharp)}`exists_eLpNorm_eLpNorm_setIntegral_Iio_waveSinPropagator_sub_littlewoodPaley_le_of_sharp`:
+  the retarded estimate for the Duhamel integral, with the forcing measured along a second
+  admissible pair, at the pairs with $`q > 2` and at the endpoint.
+* {forward (full := ContDiffBump.exists_eLpNorm_top_eLpNorm_setIntegral_Iio_waveSinPropagator_sub_littlewoodPaley_le_of_sharp)}`exists_eLpNorm_top_eLpNorm_setIntegral_Iio_waveSinPropagator_sub_littlewoodPaley_le_of_sharp`:
+  the retarded estimate at the pairs $`(\infty, r)`, with $`q_1 > 2` or at the endpoint.
 
 ## References
 
-* T. Tao, *Nonlinear Dispersive Equations: Local and Global Analysis*, CBMS Regional Conference
+* T. Tao, _Nonlinear Dispersive Equations: Local and Global Analysis_, CBMS Regional Conference
   Series in Mathematics 106, AMS, 2006, Section 2.3 (Theorem 2.6 and its proof).
-* M. Keel and T. Tao, *Endpoint Strichartz estimates*, Amer. J. Math. 120 (1998), 955–980.
-* M. Christ and A. Kiselev, *Maximal functions associated to filtrations*, J. Funct. Anal. 179
+* M. Keel and T. Tao, _Endpoint Strichartz estimates_, Amer. J. Math. 120 (1998), 955–980.
+* M. Christ and A. Kiselev, _Maximal functions associated to filtrations_, J. Funct. Anal. 179
   (2001), 409–425.
 -/
 
@@ -116,8 +123,8 @@ variable {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E] [FiniteDim
 
 /-! ### Decomposition helpers, measurability and reflection of time -/
 
-/-- `D⁻¹ sin(τD) Pⱼ Pⱼ = 2^{-j} (2i)⁻¹ (W₊(τ) - W₊(-τ)) Pⱼ Pⱼ Mⱼ` from the general multiplier
-decomposition of `D⁻¹ sin(τD)`. -/
+/-- $`D^{-1} \sin(\tau D) P_j P_j = 2^{-j} (2i)^{-1} (W_+(\tau) - W_+(-\tau)) P_j P_j M_j` from the
+general multiplier decomposition of $`D^{-1} \sin(\tau D)`. -/
 private theorem waveSinPropagator_littlewoodPaley_littlewoodPaley_eq_of_eq {σ : 𝓢(E, ℂ)}
     (hσ : ∀ (j : ℤ) (k : Lp ℂ ∞ (volume : Measure E)),
       (∀ᵐ ξ ∂volume, φ.littlewoodPaley j ξ = 0 → k ξ = 0) →
@@ -144,7 +151,8 @@ private theorem waveSinPropagator_littlewoodPaley_littlewoodPaley_eq_of_eq {σ :
   simp only [Lp.fourierMultiplierCLM_fourierMultiplierCLM_apply]
   exact hσ j (m • m) hk τ g
 
-/-- Joint measurability of the pairings `(t, s) ↦ ‖⟪W₊(τ(t, s)) T Y(s), G(t)⟫‖`. -/
+/-- Joint measurability of the pairings
+$`(t, s) \mapsto \|\langle W_+(\tau(t, s)) T Y(s), G(t)\rangle\|`. -/
 private theorem aemeasurable_enorm_inner_halfWavePropagator {τ : ℝ × ℝ → ℝ} (hτ : Continuous τ)
     (T : Lp ℂ 2 (volume : Measure E) →L[ℂ] Lp ℂ 2 (volume : Measure E))
     {Y G : ℝ → Lp ℂ 2 (volume : Measure E)} (hY : AEStronglyMeasurable Y)
@@ -154,9 +162,10 @@ private theorem aemeasurable_enorm_inner_halfWavePropagator {τ : ℝ × ℝ →
   ((aestronglyMeasurable_phasePropagator_apply sqrtNegLaplacianSymbol hτ.aestronglyMeasurable
     (T.continuous.comp_aestronglyMeasurable hY.comp_snd)).inner hG.comp_fst).eNorm
 
-/-- Reflecting time turns a bilinear bound for the pairings `⟪W₊(t - s) T F(s), G(t)⟫` into the
-same bound for `⟪W₊(-(t - s)) T F(s), G(t)⟫`: substitute `(t, s) ↦ (-t, -s)` and use that the
-mixed norms are invariant under `s ↦ -s`. -/
+/-- Reflecting time turns a bilinear bound for the pairings
+$`\langle W_+(t - s) T F(s), G(t)\rangle` into the same bound for
+$`\langle W_+(-(t - s)) T F(s), G(t)\rangle`: substitute $`(t, s) \mapsto (-t, -s)` and use that the
+mixed norms are invariant under $`s \mapsto -s`. -/
 private theorem lintegral_lintegral_enorm_inner_halfWavePropagator_neg_sub_le
     (T : Lp ℂ 2 (volume : Measure E) →L[ℂ] Lp ℂ 2 (volume : Measure E)) {p r : ℝ≥0∞} {X : ℝ≥0∞}
     (h : ∀ F G : ℝ → Lp ℂ 2 (volume : Measure E), AEStronglyMeasurable F →
@@ -178,8 +187,9 @@ private theorem lintegral_lintegral_enorm_inner_halfWavePropagator_neg_sub_le
     _ ≤ _ := h _ _ (hF.comp_measurePreserving hneg) (hG.comp_measurePreserving hneg)
     _ = _ := by rw [hF.eLpNorm_eLpNorm_comp_neg, hG.eLpNorm_eLpNorm_comp_neg]
 
-/-- If the pairings `⟪W₊(t - s) T F(s), G(t)⟫` satisfy a bilinear bound with constant `X`, then
-those of `c (W₊(t - s) - W₊(-(t - s))) T F(s)` satisfy it with constant `2 ‖c‖ X`. -/
+/-- If the pairings $`\langle W_+(t - s) T F(s), G(t)\rangle` satisfy a bilinear bound with constant
+{lean}`X`, then those of $`c (W_+(t - s) - W_+(-(t - s))) T F(s)` satisfy it with constant
+$`2 \|c\| X`. -/
 private theorem lintegral_lintegral_enorm_inner_smul_halfWavePropagator_sub_le
     (T : Lp ℂ 2 (volume : Measure E) →L[ℂ] Lp ℂ 2 (volume : Measure E)) (c : ℂ)
     {p r X : ℝ≥0∞}
@@ -220,20 +230,21 @@ private theorem lintegral_lintegral_enorm_inner_smul_halfWavePropagator_sub_le
 
 /-! ### Bilinear estimate for the Duhamel pairings -/
 
-/-- **The bilinear Strichartz estimate for the frequency-localized wave Duhamel operator.** Let
-`E` have dimension `n`, let `Pⱼ` be the `L²` Fourier multiplier with the Littlewood–Paley cutoff
-`ψⱼ` built from `φ` as symbol, let `(q, r)` be wave-admissible,
-`2 / q + (n - 1) / r ≤ (n - 1) / 2`, with `2 < q < ∞`, let `p` and `r'` be the Hölder conjugates
-of `q` and `r`, and let `γ = n / 2 - n / r - 1 / q`. There is `C` such that for every `j ∈ ℤ` and
-all almost everywhere strongly measurable `F, G : ℝ → L²(E)`,
+/-- *The bilinear Strichartz estimate for the frequency-localized wave Duhamel operator.* Let
+{lean}`E` have dimension $`n`, let $`P_j` be the $`L^2` Fourier multiplier with the Littlewood–Paley
+cutoff $`\psi_j` built from {lean}`φ` as symbol, let $`(q, r)` be wave-admissible,
+$`2 / q + (n - 1) / r \le (n - 1) / 2`, with $`2 < q < \infty`, let {lean}`p` and {lean}`r'` be the
+Hölder conjugates of {lean}`q` and {lean}`r`, and let $`\gamma = n / 2 - n / r - 1 / q`. There is
+$`C` such that for every $`j \in \mathbb{Z}` and all almost everywhere strongly measurable
+$`F, G : \mathbb{R} \to L^2(E)`,
 
-`∫∫ |⟪D⁻¹ sin((t - s)D) Pⱼ Pⱼ F(s), G(t)⟫| ds dt`
-`  ≤ C 2^{j(2γ - 1)} ‖F‖_{L^p_t L^{r'}_x} ‖G‖_{L^p_t L^{r'}_x}`.
+$`\int\int |\langle D^{-1} \sin((t - s)D) P_j P_j F(s), G(t)\rangle| \, ds \, dt`
+$`\le C 2^{j(2\gamma - 1)} \|F\|_{L^p_t L^{r'}_x} \|G\|_{L^p_t L^{r'}_x}`.
 
 This is the frequency-localized form of the Duhamel term of the wave equation
-`∂ₜ²u - Δu = F`; the factor `2^{-j}` over the half-wave estimate is the size of `D⁻¹` at
-frequencies `‖ξ‖ ≈ 2^j`. The bound controls the integral over any part of the `(s, t)` plane,
-such as the retarded region `s < t`. -/
+$`\partial_t^2 u - \Delta u = F`; the factor $`2^{-j}` over the half-wave estimate is the size of
+$`D^{-1}` at frequencies $`\|\xi\| \approx 2^j`. The bound controls the integral over any part of
+the $`(s, t)` plane, such as the retarded region $`s < t`. -/
 theorem exists_lintegral_lintegral_enorm_inner_waveSinPropagator_sub_littlewoodPaley_le
     {p q : ℝ≥0} {r r' : ℝ≥0∞} [r'.HolderConjugate r] (hq : 2 < q) (hpq : p.HolderConjugate q)
     (hqr : 2 / (q : ℝ) + ((Module.finrank ℝ E : ℝ) - 1) * (r⁻¹).toReal ≤
@@ -289,9 +300,9 @@ theorem exists_lintegral_lintegral_enorm_inner_waveSinPropagator_sub_littlewoodP
 
 /-! ### Retarded pairings -/
 
-/-- The retarded Duhamel integral of `D⁻¹ sin` splits along
-`D⁻¹ sin(τD) Pⱼ Pⱼ = 2^{-j} (2i)⁻¹ (W₊(τ) - W₋(τ)) Pⱼ Pⱼ Mⱼ`, where `W₋(τ) = W₊(-τ)` is the
-phase propagator with the phase `-2π ‖·‖`. -/
+/-- The retarded Duhamel integral of $`D^{-1} \sin` splits along
+$`D^{-1} \sin(\tau D) P_j P_j = 2^{-j} (2i)^{-1} (W_+(\tau) - W_-(\tau)) P_j P_j M_j`, where
+$`W_-(\tau) = W_+(-\tau)` is the phase propagator with the phase $`-2\pi \|\cdot\|`. -/
 private theorem setIntegral_Iio_waveSinPropagator_sub_littlewoodPaley_eq {σ : 𝓢(E, ℂ)}
     {j : ℤ} {m : Lp ℂ ∞ (volume : Measure E)}
     (hPP : ∀ (τ : ℝ) (g : Lp ℂ 2 (volume : Measure E)),
@@ -319,8 +330,9 @@ private theorem setIntegral_Iio_waveSinPropagator_sub_littlewoodPaley_eq {σ : �
     (integrable_phasePropagator_apply _ (continuous_sub_left t).aestronglyMeasurable
       hZ).integrableOn]
 
-/-- The pairing of the retarded Duhamel integral of `D⁻¹ sin` with an integrable `G` is
-`conj (2^{-j} (2i)⁻¹)` times the difference of the retarded pairings of its two half-wave parts. -/
+/-- The pairing of the retarded Duhamel integral of $`D^{-1} \sin` with an integrable {lean}`G` is
+$`\operatorname{conj}(2^{-j} (2i)^{-1})` times the difference of the retarded pairings of its two
+half-wave parts. -/
 private theorem integral_inner_setIntegral_Iio_waveSinPropagator_sub_littlewoodPaley_eq
     {σ : 𝓢(E, ℂ)} {j : ℤ} {m : Lp ℂ ∞ (volume : Measure E)}
     (hPP : ∀ (τ : ℝ) (g : Lp ℂ 2 (volume : Measure E)),
@@ -347,9 +359,10 @@ private theorem integral_inner_setIntegral_Iio_waveSinPropagator_sub_littlewoodP
     (integrable_inner_setIntegral_Iio_phasePropagator_sub _ hZ hG)]
   simp_rw [inner_setIntegral_Iio_phasePropagator_sub _ hZ, halfWavePropagator_neg]
 
-/-- For integrable `F : ℝ → L²(E)` and every time `t`, the frequency-localized Duhamel integrand
-`s ↦ D⁻¹ sin((t - s)D) Pⱼ F(s)` of the wave equation is integrable: at frequencies
-`‖ξ‖ ≈ 2^j` the operators `D⁻¹ sin(τD)` are bounded uniformly in `τ`. -/
+/-- For integrable $`F : \mathbb{R} \to L^2(E)` and every time {lean}`t`, the frequency-localized
+Duhamel integrand $`s \mapsto D^{-1} \sin((t - s)D) P_j F(s)` of the wave equation is integrable: at
+frequencies $`\|\xi\| \approx 2^j` the operators $`D^{-1} \sin(\tau D)` are bounded uniformly in
+$`\tau`. -/
 theorem integrable_waveSinPropagator_sub_littlewoodPaley {j : ℤ}
     {m : Lp ℂ ∞ (volume : Measure E)} (hm : m =ᵐ[volume] fun ξ ↦ (φ.littlewoodPaley j ξ : ℂ))
     {F : ℝ → Lp ℂ 2 (volume : Measure E)} (hF : Integrable F) (t : ℝ) :
@@ -370,18 +383,19 @@ theorem integrable_waveSinPropagator_sub_littlewoodPaley {j : ℤ}
 With the forcing measured along a second wave-admissible pair, the retarded estimates for the
 half-wave propagators no longer follow from a bound on the absolute values of the Duhamel
 pairings. The untruncated pairing factors through the dual estimates of the two pairs, and the
-Christ–Kiselev lemma passes the bound to the retarded region `s < t`
-(`TauCeti.enorm_integral_setIntegral_Iio_inner_adjoint_le`). The time exponents are extended
-reals, so that the pairs `(∞, r)` are included. -/
+Christ–Kiselev lemma passes the bound to the retarded region $`s < t`
+({name}`TauCeti.enorm_integral_setIntegral_Iio_inner_adjoint_le`). The time exponents are extended
+reals, so that the pairs $`(\infty, r)` are included. -/
 
 section TwoPairs
 
-/-- The dual estimate along a wave-admissible pair `(q, r)` with `2 ≤ q ≤ ∞` and `r ≥ 2`, for the
-Hölder conjugate `p` of `q`, where `q = 2` only at the endpoint `1 + (n - 1) / r = (n - 1) / 2` in
-dimension `n ≥ 4`: the endpoint estimate
-`ContDiffBump.exists_enorm_integral_halfWavePropagator_neg_littlewoodPaley_le_of_endpoint`, the
-finite-`q` estimate `ContDiffBump.exists_enorm_integral_halfWavePropagator_neg_littlewoodPaley_le`
-and the estimate at `q = ∞` in one statement. -/
+/-- The dual estimate along a wave-admissible pair $`(q, r)` with $`2 \le q \le \infty` and
+$`r \ge 2`, for the Hölder conjugate {lean}`p` of {lean}`q`, where $`q = 2` only at the endpoint
+$`1 + (n - 1) / r = (n - 1) / 2` in dimension $`n \ge 4`: the endpoint estimate
+{name}`ContDiffBump.exists_enorm_integral_halfWavePropagator_neg_littlewoodPaley_le_of_endpoint`,
+the finite-{lean}`q` estimate
+{name}`ContDiffBump.exists_enorm_integral_halfWavePropagator_neg_littlewoodPaley_le` and the
+estimate at $`q = \infty` in one statement. -/
 private theorem exists_enorm_integral_halfWavePropagator_neg_le_of_two_le {p q r r' : ℝ≥0∞}
     [p.HolderConjugate q] [r'.HolderConjugate r] (hq : 2 ≤ q) (hr : 2 ≤ r)
     (hqr : 2 * (q⁻¹).toReal + ((Module.finrank ℝ E : ℝ) - 1) * (r⁻¹).toReal ≤
@@ -422,7 +436,8 @@ private theorem exists_enorm_integral_halfWavePropagator_neg_le_of_two_le {p q r
   rw [ENNReal.coe_toNNReal hptop, ENNReal.coe_toNNReal_eq_toReal, ← ENNReal.toReal_inv] at h
   exact h
 
-/-- The adjoint of `U(t) = W₊(t) Pⱼ` is `Pⱼ W₊(-t) = W₊(-t) Pⱼ`, since the symbol `ψⱼ` is real. -/
+/-- The adjoint of $`U(t) = W_+(t) P_j` is $`P_j W_+(-t) = W_+(-t) P_j`, since the symbol $`\psi_j`
+is real. -/
 private theorem adjoint_halfWavePropagator_comp_apply {j : ℤ} {m : Lp ℂ ∞ (volume : Measure E)}
     (hm : m =ᵐ[volume] fun ξ ↦ (φ.littlewoodPaley j ξ : ℂ)) (t : ℝ)
     (g : Lp ℂ 2 (volume : Measure E)) :
@@ -431,8 +446,8 @@ private theorem adjoint_halfWavePropagator_comp_apply {j : ℤ} {m : Lp ℂ ∞ 
   rw [adjoint_halfWavePropagator_comp_fourierMultiplierCLM_apply,
     Lp.star_eq_self_of_ae_eq_ofReal hm, fourierMultiplierCLM_halfWavePropagator_apply]
 
-/-- The Duhamel pairing `⟪W₊(t - s) Pⱼ Pⱼ f, g⟫` is the pairing `⟪U(s)* f, U(t)* g⟫` of
-`U(t) = W₊(t) Pⱼ`. -/
+/-- The Duhamel pairing $`\langle W_+(t - s) P_j P_j f, g\rangle` is the pairing
+$`\langle U(s)^* f, U(t)^* g\rangle` of $`U(t) = W_+(t) P_j`. -/
 private theorem inner_halfWavePropagator_sub_eq_inner_adjoint {j : ℤ}
     {m : Lp ℂ ∞ (volume : Measure E)} (hm : m =ᵐ[volume] fun ξ ↦ (φ.littlewoodPaley j ξ : ℂ))
     (s t : ℝ) (f g : Lp ℂ 2 (volume : Measure E)) :
@@ -447,8 +462,9 @@ private theorem inner_halfWavePropagator_sub_eq_inner_adjoint {j : ℤ}
 variable {p q p₁ q₁ r r' r₁ r₁' : ℝ≥0∞} [p.HolderConjugate q] [p₁.HolderConjugate q₁]
   [r'.HolderConjugate r] [r₁'.HolderConjugate r₁]
 
-/-- The dual estimates of `U(t) = W₊(t) Pⱼ` along a wave-admissible pair, written with adjoints as
-in the abstract retarded estimate `TauCeti.enorm_integral_setIntegral_Iio_inner_adjoint_le`. -/
+/-- The dual estimates of $`U(t) = W_+(t) P_j` along a wave-admissible pair, written with adjoints
+as in the abstract retarded estimate
+{name}`TauCeti.enorm_integral_setIntegral_Iio_inner_adjoint_le`. -/
 private theorem exists_enorm_integral_adjoint_halfWavePropagator_comp_le (hq : 2 ≤ q)
     (hr : 2 ≤ r)
     (hqr : 2 * (q⁻¹).toReal + ((Module.finrank ℝ E : ℝ) - 1) * (r⁻¹).toReal ≤
@@ -468,11 +484,12 @@ private theorem exists_enorm_integral_adjoint_halfWavePropagator_comp_le (hq : 2
   simp only [φ.adjoint_halfWavePropagator_comp_apply hm]
   exact hC j m hm F hF
 
-/-- **The Christ–Kiselev step for two admissible pairs.** If operators `U(t)` on `L²(E)` satisfy
-the dual estimates along `(q₁, r₁)` and `(q, r)`, `2 ≤ q, q₁`, not both equal to `2`, with the
-constants `C₁ 2^{jγ₁}` and `C 2^{jγ}`, then their retarded pairings are bounded with the constant
-`K C₁ C 2^{j(γ + γ₁)}`, where `K` is the Christ–Kiselev constant of the time exponents
-(`TauCeti.enorm_integral_setIntegral_Iio_inner_adjoint_le_of_holderConjugate`). -/
+/-- *The Christ–Kiselev step for two admissible pairs.* If operators $`U(t)` on $`L^2(E)` satisfy
+the dual estimates along $`(q_1, r_1)` and $`(q, r)`, $`2 \le q, q_1`, not both equal to $`2`, with
+the constants $`C_1 2^{j\gamma_1}` and $`C 2^{j\gamma}`, then their retarded pairings are bounded
+with the constant $`K C_1 C 2^{j(\gamma + \gamma_1)}`, where $`K` is the Christ–Kiselev constant of
+the time exponents
+({name}`TauCeti.enorm_integral_setIntegral_Iio_inner_adjoint_le_of_holderConjugate`). -/
 private theorem enorm_integral_setIntegral_Iio_inner_adjoint_le_of_two_le (hq : 2 ≤ q)
     (hq₁ : 2 ≤ q₁) (h2 : 2 < q ∨ 2 < q₁)
     {U : ℝ → Lp ℂ 2 (volume : Measure E) →L[ℂ] Lp ℂ 2 (volume : Measure E)}
@@ -500,8 +517,9 @@ private theorem enorm_integral_setIntegral_Iio_inner_adjoint_le_of_two_le (hq : 
   ring
 
 omit [FiniteDimensional ℝ E] [MeasurableSpace E] [BorelSpace E] in
-/-- Two pairs at the endpoint `q = 2`, `1 + (n - 1) / r = (n - 1) / 2`, in dimension `n > 1` agree:
-their time exponents have the Hölder conjugate `2`, and the endpoint equation determines `r`. -/
+/-- Two pairs at the endpoint $`q = 2`, $`1 + (n - 1) / r = (n - 1) / 2`, in dimension $`n > 1`
+agree: their time exponents have the Hölder conjugate $`2`, and the endpoint equation determines
+{lean}`r`. -/
 private theorem eq_two_and_eq_of_waveEndpoint {r₂ r₂' : ℝ≥0∞} [p.HolderConjugate 2]
     [p₁.HolderConjugate 2] [r₂'.HolderConjugate r₂] (hn : 1 < Module.finrank ℝ E)
     (hr : 1 + ((Module.finrank ℝ E : ℝ) - 1) * (r⁻¹).toReal = ((Module.finrank ℝ E : ℝ) - 1) / 2)
@@ -520,9 +538,10 @@ private theorem eq_two_and_eq_of_waveEndpoint {r₂ r₂' : ℝ≥0∞} [p.Holde
     ENNReal.HolderConjugate.unique (p := r) (q := r') r₂'⟩
 
 omit [FiniteDimensional ℝ E] [MeasurableSpace E] [BorelSpace E] in
-/-- Two time exponents `2 ≤ q, q₁`, each equal to `2` only at the endpoint in dimension `n ≥ 4`,
-are either both `2`, and then the two pairs agree at the endpoint with `p = p₁ = 2`, or one of them
-exceeds `2`. This splits the retarded estimate into the Keel–Tao and the Christ–Kiselev cases. -/
+/-- Two time exponents $`2 \le q, q_1`, each equal to $`2` only at the endpoint in dimension
+$`n \ge 4`, are either both $`2`, and then the two pairs agree at the endpoint with $`p = p_1 = 2`,
+or one of them exceeds $`2`. This splits the retarded estimate into the Keel–Tao and the
+Christ–Kiselev cases. -/
 private theorem eq_two_and_waveEndpoint_or_two_lt (hq : 2 ≤ q)
     (hq2 : q = 2 → 3 < Module.finrank ℝ E ∧
       1 + ((Module.finrank ℝ E : ℝ) - 1) * (r⁻¹).toReal = ((Module.finrank ℝ E : ℝ) - 1) / 2)
@@ -541,7 +560,8 @@ private theorem eq_two_and_waveEndpoint_or_two_lt (hq : 2 ≤ q)
   rw [not_and_or] at h22
   exact Or.inr (h22.imp hq.lt_of_ne' hq₁.lt_of_ne')
 
-/-- For integrable `H`, the dual integrands `s ↦ W₊(σ(s)) Pⱼ H(s)` are integrable. -/
+/-- For integrable {lean}`H`, the dual integrands $`s \mapsto W_+(\sigma(s)) P_j H(s)` are
+integrable. -/
 private theorem integrable_halfWavePropagator_fourierMultiplierCLM
     (m : Lp ℂ ∞ (volume : Measure E)) {H : ℝ → Lp ℂ 2 (volume : Measure E)} (hH : Integrable H)
     {σ : ℝ → ℝ} (hσ : Continuous σ) :
@@ -549,9 +569,9 @@ private theorem integrable_halfWavePropagator_fourierMultiplierCLM
   integrable_phasePropagator_apply _ hσ.aestronglyMeasurable
     ((Lp.fourierMultiplierCLM ℂ m).integrable_comp hH)
 
-/-- The retarded estimate for the frequency-localized half-wave propagator `W₊` with both pairs at
-the endpoint, in weak form: the Keel–Tao estimate on the region `s < t`, from
-`ContDiffBump.exists_enorm_setIntegral_inner_halfWavePropagator_sub_littlewoodPaley_le_of_endpoint`.
+/-- The retarded estimate for the frequency-localized half-wave propagator $`W_+` with both pairs at
+the endpoint, in weak form: the Keel–Tao estimate on the region $`s < t`, from
+{name}`ContDiffBump.exists_enorm_setIntegral_inner_halfWavePropagator_sub_littlewoodPaley_le_of_endpoint`.
 -/
 private theorem exists_enorm_integral_setIntegral_Iio_inner_halfWavePropagator_sub_le_of_endpoint
     (hn : 3 < Module.finrank ℝ E)
@@ -584,10 +604,10 @@ private theorem exists_enorm_integral_setIntegral_Iio_inner_halfWavePropagator_s
 
 open scoped Pointwise in
 /-- The retarded estimate of
-`ContDiffBump.exists_enorm_integral_setIntegral_Iio_inner_halfWavePropagator_sub_le_of_endpoint` for
-the backward half-wave propagator `W₋(τ) = W₊(-τ)`: reflecting time, `(s, t) ↦ (-s, -t)`, turns
-the region `s < t` into `t < s` and the pairing into that of `W₊`, to which the Keel–Tao estimate
-applies on every region. -/
+{name}`ContDiffBump.exists_enorm_integral_setIntegral_Iio_inner_halfWavePropagator_sub_le_of_endpoint`
+for the backward half-wave propagator $`W_-(\tau) = W_+(-\tau)`: reflecting time,
+$`(s, t) \mapsto (-s, -t)`, turns the region $`s < t` into $`t < s` and the pairing into that of
+$`W_+`, to which the Keel–Tao estimate applies on every region. -/
 private theorem
     exists_enorm_integral_setIntegral_Iio_inner_halfWavePropagator_neg_sub_le_of_endpoint
     (hn : 3 < Module.finrank ℝ E)
@@ -638,12 +658,12 @@ private theorem
   · exact measurableSet_lt measurable_snd measurable_fst
   · simp only [k, neg_one_smul, Prod.fst_neg, Prod.snd_neg, neg_sub_neg, neg_sub]
 
-/-- The retarded estimate for the frequency-localized half-wave propagator `W₊` with two
-wave-admissible pairs `(q, r)` and `(q₁, r₁)`, `2 ≤ q, q₁ ≤ ∞`, where `q = 2` or `q₁ = 2` only at
-the endpoint in dimension `n ≥ 4`, in weak form, for integrable `F` and `G`:
-`|∫ ∫_{s < t} ⟪W₊(t - s) Pⱼ Pⱼ F(s), G(t)⟫ ds dt| ≤ C 2^{j(γ + γ₁)} ‖F‖_{L^{p₁} L^{r₁'}}
-‖G‖_{L^p L^{r'}}`. With both pairs at the endpoint this is the Keel–Tao estimate, and otherwise
-the Christ–Kiselev step. -/
+/-- The retarded estimate for the frequency-localized half-wave propagator $`W_+` with two
+wave-admissible pairs $`(q, r)` and $`(q_1, r_1)`, $`2 \le q, q_1 \le \infty`, where $`q = 2` or
+$`q_1 = 2` only at the endpoint in dimension $`n \ge 4`, in weak form, for integrable $`F` and $`G`:
+$`|\int \int_{s < t} \langle W_+(t - s) P_j P_j F(s), G(t)\rangle \, ds \, dt| \le C 2^{j(\gamma + \gamma_1)} \|F\|_{L^{p_1} L^{r_1'}} \|G\|_{L^p L^{r'}}`.
+With both pairs at the endpoint this is the Keel–Tao estimate, and otherwise the Christ–Kiselev
+step. -/
 private theorem exists_enorm_integral_setIntegral_Iio_inner_halfWavePropagator_sub_le
     (hq : 2 ≤ q) (hr : 2 ≤ r)
     (hqr : 2 * (q⁻¹).toReal + ((Module.finrank ℝ E : ℝ) - 1) * (r⁻¹).toReal ≤
@@ -689,9 +709,10 @@ private theorem exists_enorm_integral_setIntegral_Iio_inner_halfWavePropagator_s
     integrable_halfWavePropagator_fourierMultiplierCLM m ‹_› continuous_neg
 
 /-- The retarded estimate of
-`ContDiffBump.exists_enorm_integral_setIntegral_Iio_inner_halfWavePropagator_sub_le` for the
-backward half-wave propagator `W₋(τ) = W₊(-τ)`: the operators `W₊(-t) Pⱼ` satisfy the same dual
-estimates as `W₊(t) Pⱼ`, by reversing time (`TauCeti.enorm_integral_adjoint_neg_le`). -/
+{name}`ContDiffBump.exists_enorm_integral_setIntegral_Iio_inner_halfWavePropagator_sub_le` for the
+backward half-wave propagator $`W_-(\tau) = W_+(-\tau)`: the operators $`W_+(-t) P_j` satisfy the
+same dual estimates as $`W_+(t) P_j`, by reversing time
+({name}`TauCeti.enorm_integral_adjoint_neg_le`). -/
 private theorem exists_enorm_integral_setIntegral_Iio_inner_halfWavePropagator_neg_sub_le
     (hq : 2 ≤ q) (hr : 2 ≤ r)
     (hqr : 2 * (q⁻¹).toReal + ((Module.finrank ℝ E : ℝ) - 1) * (r⁻¹).toReal ≤
@@ -748,11 +769,11 @@ private theorem exists_enorm_integral_setIntegral_Iio_inner_halfWavePropagator_n
   all_goals simpa only [hadj] using
     integrable_halfWavePropagator_fourierMultiplierCLM m ‹_› continuous_id'
 
-/-- The retarded estimate for the frequency-localized wave Duhamel operator with two
-wave-admissible pairs `(q, r)` and `(q₁, r₁)`, `2 ≤ q, q₁ ≤ ∞`, where `q = 2` or `q₁ = 2` only at
-the endpoint in dimension `n ≥ 4`, in weak form: for integrable `F` and `G`,
-`|∫ ⟪∫_{s < t} D⁻¹ sin((t - s)D) Pⱼ Pⱼ F(s) ds, G(t)⟫ dt|
-  ≤ C 2^{j(γ + γ₁ - 1)} ‖F‖_{L^{p₁} L^{r₁'}} ‖G‖_{L^p L^{r'}}`. -/
+/-- The retarded estimate for the frequency-localized wave Duhamel operator with two wave-admissible
+pairs $`(q, r)` and $`(q_1, r_1)`, $`2 \le q, q_1 \le \infty`, where $`q = 2` or $`q_1 = 2` only at
+the endpoint in dimension $`n \ge 4`, in weak form: for integrable $`F` and $`G`,
+$`|\int \langle \int_{s < t} D^{-1} \sin((t - s)D) P_j P_j F(s) \, ds, G(t)\rangle \, dt| \le C 2^{j(\gamma + \gamma_1 - 1)} \|F\|_{L^{p_1} L^{r_1'}} \|G\|_{L^p L^{r'}}`.
+-/
 private theorem exists_enorm_integral_inner_setIntegral_Iio_waveSinPropagator_sub_le
     (hq : 2 ≤ q) (hr : 2 ≤ r)
     (hqr : 2 * (q⁻¹).toReal + ((Module.finrank ℝ E : ℝ) - 1) * (r⁻¹).toReal ≤
@@ -816,21 +837,23 @@ end TwoPairs
 
 /-! ### Retarded mixed-norm estimates -/
 
-/-- **The retarded Strichartz estimate for the frequency-localized wave Duhamel operator** in
-mixed norm, with the forcing measured along a second admissible pair. Let `E` have dimension `n`,
-let `Pⱼ` be the `L²` Fourier multiplier with the Littlewood–Paley cutoff `ψⱼ` built from `φ` as
-symbol, let `(q, r)` be wave-admissible, `2 / q + (n - 1) / r ≤ (n - 1) / 2`, with `2 ≤ q < ∞`,
-and let `(q₁, r₁)` be wave-admissible with `2 ≤ q₁ ≤ ∞`, with Hölder conjugates `p₁` and `r₁'`.
-The time exponent `2` is allowed only at the endpoint in dimension `n ≥ 4`, on either side or on
-both: `q = 2` only if `1 + (n - 1) / r = (n - 1) / 2`, and `q₁ = 2` only if
-`1 + (n - 1) / r₁ = (n - 1) / 2`. These are the pairs covered by the Keel–Tao and Christ–Kiselev
-arguments; the other pairs `(2, r)` follow by Bernstein's inequality in
-`ContDiffBump.exists_eLpNorm_eLpNorm_setIntegral_Iio_waveSinPropagator_sub_littlewoodPaley_le`.
-Put `γ = n / 2 - n / r - 1 / q` and `γ₁ = n / 2 - n / r₁ - 1 / q₁`. There is `C` such that for
-every `j ∈ ℤ` and every forcing term `F : ℝ → L²(E)` that is integrable in time,
+/-- *The retarded Strichartz estimate for the frequency-localized wave Duhamel operator* in mixed
+norm, with the forcing measured along a second admissible pair. Let {lean}`E` have dimension $`n`,
+let $`P_j` be the $`L^2` Fourier multiplier with the Littlewood–Paley cutoff $`\psi_j` built from
+{lean}`φ` as symbol, let $`(q, r)` be wave-admissible, $`2 / q + (n - 1) / r \le (n - 1) / 2`, with
+$`2 \le q < \infty`, and let $`(q_1, r_1)` be wave-admissible with $`2 \le q_1 \le \infty`, with
+Hölder conjugates {lean}`p₁` and {lean}`r₁'`. The time exponent $`2` is allowed only at the endpoint
+in dimension $`n \ge 4`, on either side or on both: $`q = 2` only if
+$`1 + (n - 1) / r = (n - 1) / 2`, and $`q_1 = 2` only if $`1 + (n - 1) / r_1 = (n - 1) / 2`. These
+are the pairs covered by the Keel–Tao and Christ–Kiselev arguments; the other pairs $`(2, r)` follow
+by Bernstein's inequality in
+{name (scope := "TauCeti.Analysis.PDE.Wave.InhomogeneousStrichartz")}`ContDiffBump.exists_eLpNorm_eLpNorm_setIntegral_Iio_waveSinPropagator_sub_littlewoodPaley_le`.
+Put $`\gamma = n / 2 - n / r - 1 / q` and $`\gamma_1 = n / 2 - n / r_1 - 1 / q_1`. There is $`C`
+such that for every $`j \in \mathbb{Z}` and every forcing term $`F : \mathbb{R} \to L^2(E)` that is
+integrable in time,
 
-`‖∫_{s < t} D⁻¹ sin((t - s)D) Pⱼ Pⱼ F(s) ds‖_{L^q_t L^r_x}`
-`  ≤ C 2^{j(γ + γ₁ - 1)} ‖F‖_{L^{p₁}_t L^{r₁'}_x}`. -/
+$`\|\int_{s < t} D^{-1} \sin((t - s)D) P_j P_j F(s) ds\|_{L^q_t L^r_x}`
+$`\le C 2^{j(\gamma + \gamma_1 - 1)} \|F\|_{L^{p_1}_t L^{r_1'}_x}`. -/
 theorem
     exists_eLpNorm_eLpNorm_setIntegral_Iio_waveSinPropagator_sub_littlewoodPaley_le_of_sharp
     {q r : ℝ≥0∞} (hq : 2 ≤ q) (hq_top : q ≠ ∞)
@@ -878,20 +901,23 @@ theorem
     hPPF.aestronglyMeasurable).eLpNorm_eLpNorm_le_of_forall_enorm_integral_inner_le (𝕜 := ℂ)
     (p' := (1 - q⁻¹)⁻¹) (q' := (1 - r⁻¹)⁻¹) fun G hG _ ↦ hC j m hm F G hF hG
 
-/-- **The retarded Strichartz estimate for the frequency-localized wave Duhamel operator at the
-pairs `(∞, r)`** in mixed norm. Let `E` have dimension `n`, let `Pⱼ` be the `L²` Fourier
-multiplier with the Littlewood–Paley cutoff `ψⱼ` built from `φ` as symbol, let `2 ≤ r ≤ ∞` and
-let `γ = n / 2 - n / r`. Let `(q₁, r₁)` be wave-admissible with `2 ≤ q₁ ≤ ∞` and `2 ≤ r₁`, with
-Hölder conjugates `p₁` and `r₁'`, where `q₁ = 2` only if `1 + (n - 1) / r₁ = (n - 1) / 2` in
-dimension `n ≥ 4`; the other pairs `(2, r₁)` follow by Bernstein's inequality in
-`ContDiffBump.exists_eLpNorm_top_eLpNorm_setIntegral_Iio_waveSinPropagator_sub_littlewoodPaley_le`.
-Put `γ₁ = n / 2 - n / r₁ - 1 / q₁`. There is `C` such that for every `j` and every integrable `F`,
+/-- *The retarded Strichartz estimate for the frequency-localized wave Duhamel operator at the pairs
+$`(\infty, r)`* in mixed norm. Let {lean}`E` have dimension $`n`, let $`P_j` be the $`L^2` Fourier
+multiplier with the Littlewood–Paley cutoff $`\psi_j` built from {lean}`φ` as symbol, let
+$`2 \le r \le \infty` and let $`\gamma = n / 2 - n / r`. Let $`(q_1, r_1)` be wave-admissible with
+$`2 \le q_1 \le \infty` and $`2 \le r_1`, with Hölder conjugates {lean}`p₁` and {lean}`r₁'`, where
+$`q_1 = 2` only if $`1 + (n - 1) / r_1 = (n - 1) / 2` in dimension $`n \ge 4`; the other pairs
+$`(2, r_1)` follow by Bernstein's inequality in
+{name (scope := "TauCeti.Analysis.PDE.Wave.InhomogeneousStrichartz")}`ContDiffBump.exists_eLpNorm_top_eLpNorm_setIntegral_Iio_waveSinPropagator_sub_littlewoodPaley_le`.
+Put $`\gamma_1 = n / 2 - n / r_1 - 1 / q_1`. There is $`C` such that for every $`j` and every
+integrable $`F`,
 
-`‖∫_{s < t} D⁻¹ sin((t - s)D) Pⱼ Pⱼ F(s) ds‖_{L^∞_t L^r_x}`
-`  ≤ C 2^{j(γ + γ₁ - 1)} ‖F‖_{L^{p₁}_t L^{r₁'}_x}`.
+$`\|\int_{s < t} D^{-1} \sin((t - s)D) P_j P_j F(s) ds\|_{L^{\infty}_t L^r_x}`
+$`\le C 2^{j(\gamma + \gamma_1 - 1)} \|F\|_{L^{p_1}_t L^{r_1'}_x}`.
 
-In dimension `n ≥ 2` the bound `2 ≤ r₁` follows from wave-admissibility
-(`TauCeti.two_le_of_waveAdmissible`); in dimension `1` every `r₁` is admissible with `q₁ = ∞`. -/
+In dimension $`n \ge 2` the bound $`2 \le r_1` follows from wave-admissibility
+({name}`TauCeti.two_le_of_waveAdmissible`); in dimension $`1` every {lean}`r₁` is admissible with
+$`q_1 = \infty`. -/
 theorem
     exists_eLpNorm_top_eLpNorm_setIntegral_Iio_waveSinPropagator_sub_littlewoodPaley_le_of_sharp
     {r : ℝ≥0∞} (hr : 2 ≤ r) {p₁ q₁ r₁ r₁' : ℝ≥0∞} [p₁.HolderConjugate q₁]

@@ -10,31 +10,42 @@ public import TauCeti.Analysis.PDE.Wave.Operator
 import TauCeti.Analysis.Calculus.ContDiff.Prod
 import TauCeti.Analysis.Calculus.IteratedDeriv.Leibniz
 import TauCeti.Analysis.InnerProductSpace.Laplacian.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# The null form `Q₀`
+# The null form $`Q_0`
 
-For real functions `φ, ψ` of `(t, x) ∈ ℝ × E`, the null form is
-`Q₀(φ, ψ) = ∂ₜφ ∂ₜψ - ⟪∇φ, ∇ψ⟫`, with the gradient taken in `x`. It is the quadratic form of the
-wave equation: by Leibniz's rule for `∂ₜ²` and for the Laplacian,
-`2 Q₀(φ, ψ) = P(φψ) - φ Pψ - ψ Pφ` for the wave operator `P = ∂ₜ² - Δ`, so `Q₀(φ, ψ) = P(φψ) / 2`
-when `φ` and `ψ` are free waves.
+For real functions $`\varphi, \psi` of $`(t, x) \in \mathbb{R} \times E`, the null form is
+$`Q_0(\varphi, \psi) = \partial_t \varphi \, \partial_t \psi - \langle \nabla \varphi, \nabla \psi \rangle`,
+with the gradient taken in $`x`. It is the quadratic form of the wave equation: by Leibniz's rule
+for $`\partial_t^2` and for the Laplacian,
+$`2 Q_0(\varphi, \psi) = P(\varphi \psi) - \varphi P\psi - \psi P\varphi` for the wave operator
+$`P = \partial_t^2 - \Delta`, so $`Q_0(\varphi, \psi) = P(\varphi \psi) / 2` when $`\varphi` and
+$`\psi` are free waves.
 
-The identity is pointwise: at `(t, x)` it needs only that the time sections `s ↦ φ s x`,
-`s ↦ ψ s x` are `C²` at `t` and that the space sections `φ t`, `ψ t` are `C²` at `x`.
+The identity is pointwise: at $`(t, x)` it needs only that the time sections
+$`s \mapsto \varphi s x`, $`s \mapsto \psi s x` are $`C^2` at $`t` and that the space sections
+$`\varphi t`, $`\psi t` are $`C^2` at $`x`.
 
-The symbol of `Q₀` on the light cone is treated in
-`TauCeti.Analysis.InnerProductSpace.CauchySchwarzDefect`.
+The symbol of $`Q_0` on the light cone is treated in
+{module -checked}`TauCeti.Analysis.InnerProductSpace.CauchySchwarzDefect`.
 
 ## Main definitions
 
-* `TauCeti.nullFormQ₀ φ ψ t x`: the null form `∂ₜφ ∂ₜψ - ⟪∇φ, ∇ψ⟫` at `(t, x)`.
+* {forward_lean}`TauCeti.nullFormQ₀ φ ψ t x`: the null form
+  $`\partial_t \varphi \, \partial_t \psi - \langle \nabla \varphi, \nabla \psi \rangle` at
+  $`(t, x)`.
 
 ## Main statements
 
-* `TauCeti.nullFormQ₀_comm`, `TauCeti.nullFormQ₀_self`: symmetry, and `Q₀(φ, φ) = (∂ₜφ)² - ‖∇φ‖²`.
-* `TauCeti.two_mul_nullFormQ₀`: `2 Q₀(φ, ψ) = P(φψ) - φ Pψ - ψ Pφ`, and its form
-  `TauCeti.two_mul_nullFormQ₀_of_contDiffAt` for functions that are jointly `C²` at `(t, x)`.
+* {forward}`TauCeti.nullFormQ₀_comm`, {forward}`TauCeti.nullFormQ₀_self`: symmetry, and
+  $`Q_0(\varphi, \varphi) = (\partial_t \varphi)^2 - \|\nabla \varphi\|^2`.
+* {forward}`TauCeti.two_mul_nullFormQ₀`:
+  $`2 Q_0(\varphi, \psi) = P(\varphi \psi) - \varphi P\psi - \psi P\varphi`, and its form
+  {forward}`TauCeti.two_mul_nullFormQ₀_of_contDiffAt` for functions that are jointly $`C^2` at
+  $`(t, x)`.
 
 ## References
 
@@ -43,7 +54,9 @@ The symbol of `Q₀` on the light cone is treated in
 * Klainerman and Machedon, Comm. Pure Appl. Math. 46 (1993) 1221-1268, (1.4a)-(1.4b),
   p. 1222.
 
-These sources write `Q₀ = -∂ₜφ ∂ₜψ + ⟪∇φ, ∇ψ⟫` and `□ = -P`, so the identity has the same form.
+These sources write
+$`Q_0 = -\partial_t \varphi \, \partial_t \psi + \langle \nabla \varphi, \nabla \psi \rangle` and
+$`\Box = -P`, so the identity has the same form.
 -/
 
 public section
@@ -56,31 +69,34 @@ namespace TauCeti
 
 variable {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E]
 
-/-- The null form `Q₀(φ, ψ) = ∂ₜφ ∂ₜψ - ⟪∇φ, ∇ψ⟫` of real functions of `(t, x) ∈ ℝ × E`, with
-the gradient in `x`. -/
+/-- The null form
+$`Q_0(\varphi, \psi) = \partial_t \varphi \, \partial_t \psi - \langle \nabla \varphi, \nabla \psi \rangle`
+of real functions of $`(t, x) \in \mathbb{R} \times E`, with the gradient in {lean}`x`. -/
 def nullFormQ₀ [CompleteSpace E] (φ ψ : ℝ → E → ℝ) (t : ℝ) (x : E) : ℝ :=
   timeDeriv φ t x * timeDeriv ψ t x - ⟪gradient (φ t) x, gradient (ψ t) x⟫
 
-/-- The null form unfolds to `∂ₜφ ∂ₜψ - ⟪∇φ, ∇ψ⟫`. -/
+/-- The null form unfolds to
+$`\partial_t \varphi \, \partial_t \psi - \langle \nabla \varphi, \nabla \psi \rangle`. -/
 theorem nullFormQ₀_def [CompleteSpace E] (φ ψ : ℝ → E → ℝ) (t : ℝ) (x : E) :
     nullFormQ₀ φ ψ t x =
       timeDeriv φ t x * timeDeriv ψ t x - ⟪gradient (φ t) x, gradient (ψ t) x⟫ :=
   (rfl)
 
-/-- The null form is symmetric: `Q₀(φ, ψ) = Q₀(ψ, φ)`. -/
+/-- The null form is symmetric: $`Q_0(\varphi, \psi) = Q_0(\psi, \varphi)`. -/
 theorem nullFormQ₀_comm [CompleteSpace E] (φ ψ : ℝ → E → ℝ) (t : ℝ) (x : E) :
     nullFormQ₀ φ ψ t x = nullFormQ₀ ψ φ t x := by
   rw [nullFormQ₀_def, nullFormQ₀_def, mul_comm, real_inner_comm]
 
-/-- On the diagonal, `Q₀(φ, φ) = (∂ₜφ)² - ‖∇φ‖²`. -/
+/-- On the diagonal, $`Q_0(\varphi, \varphi) = (\partial_t \varphi)^2 - \|\nabla \varphi\|^2`. -/
 theorem nullFormQ₀_self [CompleteSpace E] (φ : ℝ → E → ℝ) (t : ℝ) (x : E) :
     nullFormQ₀ φ φ t x = timeDeriv φ t x ^ 2 - ‖gradient (φ t) x‖ ^ 2 := by
   rw [nullFormQ₀_def, real_inner_self_eq_norm_sq]
   ring
 
-/-- **Leibniz's rule for the wave operator.** If the time sections of `φ` and `ψ` through `x` are
-`C²` at `t` and their space sections at time `t` are `C²` at `x`, then
-`2 Q₀(φ, ψ) = P(φψ) - φ Pψ - ψ Pφ` at `(t, x)`. -/
+/-- *Leibniz's rule for the wave operator.* If the time sections of {lean}`φ` and {lean}`ψ` through
+{lean}`x` are $`C^2` at {lean}`t` and their space sections at time {lean}`t` are $`C^2` at
+{lean}`x`, then $`2 Q_0(\varphi, \psi) = P(\varphi \psi) - \varphi P\psi - \psi P\varphi` at
+$`(t, x)`. -/
 theorem two_mul_nullFormQ₀ [FiniteDimensional ℝ E] {φ ψ : ℝ → E → ℝ} {t : ℝ} {x : E}
     (hφt : ContDiffAt ℝ 2 (fun s ↦ φ s x) t) (hψt : ContDiffAt ℝ 2 (fun s ↦ ψ s x) t)
     (hφx : ContDiffAt ℝ 2 (φ t) x) (hψx : ContDiffAt ℝ 2 (ψ t) x) :
@@ -95,8 +111,9 @@ theorem two_mul_nullFormQ₀ [FiniteDimensional ℝ E] {φ ψ : ℝ → E → �
   rw [htime, hφx.laplacian_fun_mul hψx]
   ring
 
-/-- **Leibniz's rule for the wave operator** for functions that are jointly `C²` at `(t, x)` as
-functions on `ℝ × E`: `2 Q₀(φ, ψ) = P(φψ) - φ Pψ - ψ Pφ` at `(t, x)`. -/
+/-- *Leibniz's rule for the wave operator* for functions that are jointly $`C^2` at $`(t, x)` as
+functions on $`\mathbb{R} \times E`:
+$`2 Q_0(\varphi, \psi) = P(\varphi \psi) - \varphi P\psi - \psi P\varphi` at $`(t, x)`. -/
 theorem two_mul_nullFormQ₀_of_contDiffAt [FiniteDimensional ℝ E] {φ ψ : ℝ → E → ℝ} {t : ℝ}
     {x : E} (hφ : ContDiffAt ℝ 2 (Function.uncurry φ) (t, x))
     (hψ : ContDiffAt ℝ 2 (Function.uncurry ψ) (t, x)) :

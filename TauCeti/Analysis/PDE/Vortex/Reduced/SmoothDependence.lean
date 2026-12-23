@@ -14,73 +14,85 @@ import TauCeti.Analysis.Polynomial.Monic.OfCoeff
 import TauCeti.Analysis.Sobolev.BesselPotential.Laplacian.Basic
 import TauCeti.Analysis.SpecialFunctions.Exp.Bounds
 import TauCeti.MeasureTheory.Function.Lp.Norm
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Smooth dependence of the reduced vortex solution on the divisor
 
-For coefficients `c ∈ ℂ^m`, `m ≥ 1`, let `P_c = X ^ m + c_(m-1) X ^ (m-1) + ⋯ + c_0`
-(`TauCeti.Polynomial.monicOfCoeff c`); the coefficients `c` are the symmetric coordinates of the
-zero divisor of `P_c` in `Sym^m ℂ`, collisions of zeros included. Taubes's plane vortex with this
-divisor is reconstructed from the smooth solution `w_c = TauCeti.Vortex.reducedSolution P_c` of the
-reduced equation `Δw = h_c (exp (2w) - 1) / 8 + k_c`. This file proves that `w_c`, as an element
-`u_c = TauCeti.Vortex.sobolevReducedSolution c` of the complex Sobolev space `H²(ℂ)`, depends
-smoothly on `c` (`TauCeti.Vortex.contDiff_sobolevReducedSolution`).
+For coefficients $`c \in \mathbb{C}^m`, $`m \ge 1`, let
+$`P_c = X^m + c_{m-1} X^{m-1} + \cdots + c_0` ({name}`TauCeti.Polynomial.monicOfCoeff` applied to
+$`c`); the coefficients $`c` are the symmetric coordinates of the zero divisor of $`P_c` in
+$`\operatorname{Sym}^m \mathbb{C}`, collisions of zeros included. Taubes's plane vortex with this
+divisor is reconstructed from the smooth solution $`w_c`, given by
+{name}`TauCeti.Vortex.reducedSolution` applied to $`P_c`, of the reduced equation
+$`\Delta w = h_c (\exp(2w) - 1) / 8 + k_c`. This file proves that $`w_c`, as an element $`u_c`,
+given by {name}`TauCeti.Vortex.sobolevReducedSolution` applied to $`c`, of the complex Sobolev space
+$`H^2(\mathbb{C})`, depends smoothly on $`c`
+({forward}`TauCeti.Vortex.contDiff_sobolevReducedSolution`).
 
 The proof is the implicit function theorem for the reduced equation map
-`Φ : ℂ^m × H²(ℂ) → L²(ℂ)`, `Φ(c, u) = Δu - h_c (exp (2u) - 1) / 8 - k_c`
-(`TauCeti.Vortex.reducedEquationMapOfCoeff`), which is smooth with partial derivative
-`D_u Φ(c, u) v = Δv - h_c exp (2u) v / 4` in `u`. Its zero `u_c`
-(`TauCeti.Vortex.reducedEquationMapOfCoeff_sobolevReducedSolution`) satisfies:
+$`\Phi : \mathbb{C}^m \times H^2(\mathbb{C}) \to L^2(\mathbb{C})`,
+$`\Phi(c, u) = \Delta u - h_c (\exp(2u) - 1) / 8 - k_c`
+({name}`TauCeti.Vortex.reducedEquationMapOfCoeff`), which is smooth with partial derivative
+$`D_u \Phi(c, u) v = \Delta v - h_c \exp(2u) v / 4` in $`u`. Its zero $`u_c`
+({name}`TauCeti.Vortex.reducedEquationMapOfCoeff_sobolevReducedSolution`) satisfies:
 
-* **The linearization is invertible.** At `u = u_c`, `-D_u Φ(c, u_c)` realizes the Schrödinger
-  operator `-Δ + h_c exp (2 w_c) / 4`
-  (`TauCeti.Vortex.integral_neg_reducedLinearizationOfCoeff_mul`), whose potential is bounded,
-  nonnegative, and at least `1 / 16` outside a disc, since `h_c → 1` and `w_c → 0` at infinity.
-  Every such realization is a bijection `H²(ℂ) → L²(ℂ)`
-  (`TauCeti.bijective_of_integral_apply_mul_eq_integral_mul_neg_laplacian_add_mul`), so
-  `D_u Φ(c, u_c)` is invertible (`TauCeti.Vortex.bijective_reducedLinearizationOfCoeff`), a
-  continuous linear isomorphism `H²(ℂ) ≃ L²(ℂ)` (`TauCeti.Vortex.reducedLinearizationEquivOfCoeff`)
-  by the open mapping theorem.
-* **Continuity.** `c ↦ u_c` is continuous into `H²(ℂ)`
-  (`TauCeti.Vortex.continuous_sobolevReducedSolution`). With `D₀ = D_u Φ(c₀, u_{c₀})`, the
-  reduced equations at `c` and `c₀` give, almost everywhere,
-  `D₀ (u_c - u_{c₀}) = (h_c - h_{c₀}) (exp (2 w_c) - 1) / 8 + (k_c - k_{c₀}) + R_c / 8`
-  with the Taylor remainder
-  `R_c = h_{c₀} (exp (2 w_c) - exp (2 w_{c₀}) - 2 exp (2 w_{c₀}) (w_c - w_{c₀}))`. The defects
-  `h_c - h_{c₀}` tend to zero uniformly and `k_c - k_{c₀}` in `L²` as `c → c₀`; the reduced
-  solutions are uniformly bounded near `c₀` and converge in `L²`, by the continuity of the
-  minimizer of Taubes's functional (`TauCeti.Vortex.tendsto_reducedMinimizer`). So
-  `D₀ (u_c - u_{c₀}) → 0` in `L²`, and `u_c → u_{c₀}` in `H²` because `D₀` is an isomorphism.
-* **Smoothness.** By the implicit function theorem
-  (`ContDiffAt.contDiffAt_implicitFunction`) the zeros of `Φ` near `(c₀, u_{c₀})` form the graph
-  of a smooth map, and by continuity `c ↦ (c, u_c)` stays in that neighbourhood near `c₀`, so
-  `u_c` is that smooth map near `c₀`. Its derivative is `-(D_u Φ)⁻¹ ∘ D_c Φ`
-  (`TauCeti.Vortex.hasFDerivAt_sobolevReducedSolution`).
+* *The linearization is invertible.* At $`u = u_c`, $`-D_u \Phi(c, u_c)` realizes the Schrödinger
+  operator $`-\Delta + h_c \exp (2 w_c) / 4`
+  ({forward}`TauCeti.Vortex.integral_neg_reducedLinearizationOfCoeff_mul`), whose potential is
+  bounded, nonnegative, and at least $`1 / 16` outside a disc, since $`h_c \to 1` and $`w_c \to 0`
+  at infinity. Every such realization is a bijection $`H^2(\mathbb{C}) \to L^2(\mathbb{C})`
+  ({name}`TauCeti.bijective_of_integral_apply_mul_eq_integral_mul_neg_laplacian_add_mul`), so
+  $`D_u \Phi(c, u_c)` is invertible
+  ({forward}`TauCeti.Vortex.bijective_reducedLinearizationOfCoeff`), a continuous linear isomorphism
+  $`H^2(\mathbb{C}) \simeq L^2(\mathbb{C})`
+  ({forward}`TauCeti.Vortex.reducedLinearizationEquivOfCoeff`) by the open mapping theorem.
+* *Continuity.* $`c \mapsto u_c` is continuous into $`H^2(\mathbb{C})`
+  ({forward}`TauCeti.Vortex.continuous_sobolevReducedSolution`). With
+  $`D_0 = D_u \Phi(c_0, u_{c_0})`, the reduced equations at $`c` and $`c_0` give, almost everywhere,
+  $`D_0 (u_c - u_{c_0}) = (h_c - h_{c_0}) (\exp (2 w_c) - 1) / 8 + (k_c - k_{c_0}) + R_c / 8` with
+  the Taylor remainder
+  $`R_c = h_{c_0} (\exp (2 w_c) - \exp (2 w_{c_0}) - 2 \exp (2 w_{c_0}) (w_c - w_{c_0}))`. The
+  defects $`h_c - h_{c_0}` tend to zero uniformly and $`k_c - k_{c_0}` in $`L^2` as $`c \to c_0`;
+  the reduced solutions are uniformly bounded near $`c_0` and converge in $`L^2`, by the continuity
+  of the minimizer of Taubes's functional ({name}`TauCeti.Vortex.tendsto_reducedMinimizer`). So
+  $`D_0 (u_c - u_{c_0}) \to 0` in $`L^2`, and $`u_c \to u_{c_0}` in $`H^2` because $`D_0` is an
+  isomorphism.
+* *Smoothness.* By the implicit function theorem ({name}`ContDiffAt.contDiffAt_implicitFunction`)
+  the zeros of $`\Phi` near $`(c_0, u_{c_0})` form the graph of a smooth map, and by continuity
+  $`c \mapsto (c, u_c)` stays in that neighbourhood near $`c_0`, so $`u_c` is that smooth map near
+  $`c_0`. Its derivative is $`-(D_u \Phi)^{-1} \circ D_c \Phi`
+  ({forward}`TauCeti.Vortex.hasFDerivAt_sobolevReducedSolution`).
 
-The continuity of the plane-vortex family in the divisor was known in `H¹(ℂ)` and uniformly
-(`TauCeti.Vortex.continuous_reducedMinimizer`, `TauCeti.Vortex.tendstoUniformly_reducedSolution`);
-the smoothness here is what smooth families of vortices over compact windows of the divisor
-space, and of their kernel projections and right inverses, are built from.
+The continuity of the plane-vortex family in the divisor was known in $`H^1(\mathbb{C})` and
+uniformly ({name}`TauCeti.Vortex.continuous_reducedMinimizer`,
+{name}`TauCeti.Vortex.tendstoUniformly_reducedSolution`); the smoothness here is what smooth
+families of vortices over compact windows of the divisor space, and of their kernel projections and
+right inverses, are built from.
 
 ## Main definitions
 
-* `TauCeti.Vortex.reducedLinearizationEquivOfCoeff c`: the linearization `D_u Φ(c, u_c)` as a
-  continuous linear isomorphism `H²(ℂ) ≃ L²(ℂ)`.
+* {forward_lean}`TauCeti.Vortex.reducedLinearizationEquivOfCoeff c`: the linearization
+  $`D_u \Phi(c, u_c)` as a continuous linear isomorphism $`H^2(\mathbb{C}) \simeq L^2(\mathbb{C})`.
 
 ## Main results
 
-* `TauCeti.Vortex.bijective_reducedLinearizationOfCoeff`: `D_u Φ(c, u_c)` is a bijection
-  `H²(ℂ) → L²(ℂ)`.
-* `TauCeti.Vortex.continuous_sobolevReducedSolution`: `c ↦ u_c` is continuous into `H²(ℂ)`.
-* `TauCeti.Vortex.contDiff_sobolevReducedSolution`: `c ↦ u_c` is smooth into `H²(ℂ)`.
-* `TauCeti.Vortex.hasFDerivAt_sobolevReducedSolution`: its derivative is
-  `-(D_u Φ(c, u_c))⁻¹ ∘ D_c Φ(c, u_c)`.
+* {forward}`TauCeti.Vortex.bijective_reducedLinearizationOfCoeff`: $`D_u \Phi(c, u_c)` is a
+  bijection $`H^2(\mathbb{C}) \to L^2(\mathbb{C})`.
+* {forward}`TauCeti.Vortex.continuous_sobolevReducedSolution`: $`c \mapsto u_c` is continuous into
+  $`H^2(\mathbb{C})`.
+* {forward}`TauCeti.Vortex.contDiff_sobolevReducedSolution`: $`c \mapsto u_c` is smooth into
+  $`H^2(\mathbb{C})`.
+* {forward}`TauCeti.Vortex.hasFDerivAt_sobolevReducedSolution`: its derivative is
+  $`-(D_u \Phi(c, u_c))^{-1} \circ D_c \Phi(c, u_c)`.
 
 ## References
 
-* C. H. Taubes, *Arbitrary N-vortex solutions to the first order Ginzburg–Landau equations*,
+* C. H. Taubes, _Arbitrary N-vortex solutions to the first order Ginzburg–Landau equations_,
   Comm. Math. Phys. 72 (1980), 277–292.
-* A. Jaffe and C. H. Taubes, *Vortices and Monopoles*, Progress in Physics 2, Birkhäuser, 1980,
+* A. Jaffe and C. H. Taubes, _Vortices and Monopoles_, Progress in Physics 2, Birkhäuser, 1980,
   Chapter III, Section 4.
 -/
 
@@ -98,7 +110,7 @@ variable {m : ℕ}
 
 /-! ### The linearization is invertible -/
 
-/-- The potential `h_c exp (2 w_c) / 4` of the linearization of the reduced equation at its
+/-- The potential $`h_c \exp (2 w_c) / 4` of the linearization of the reduced equation at its
 solution. -/
 private def linearizationPotential (c : Fin m → ℂ) (z : ℂ) : ℝ :=
   backgroundWeight ((monicOfCoeff c).eval ·) z *
@@ -128,9 +140,9 @@ private theorem memLp_top_linearizationPotential (c : Fin m → ℂ) :
         mul_le_mul h1 (Real.exp_le_exp.2 hw) (Real.exp_pos _).le zero_le_one
     _ = Real.exp (2 * M) := one_mul _
 
-/-- Outside a disc, the potential of the linearization is at least `1 / 16`: there `h_c ≥ 1 / 2`,
-since `|P_c| ≥ 1` (`|P_c| → ∞` for `m ≥ 1`, and `P_c = 1` for `m = 0`), and `exp (2 w_c) ≥ 1 / 2`,
-since `w_c → 0`. -/
+/-- Outside a disc, the potential of the linearization is at least $`1 / 16`: there
+$`h_c \ge 1 / 2`, since $`|P_c| \ge 1` ($`|P_c| \to \infty` for $`m \ge 1`, and $`P_c = 1` for
+$`m = 0`), and $`\exp (2 w_c) \ge 1 / 2`, since $`w_c \to 0`. -/
 private theorem exists_forall_le_linearizationPotential (c : Fin m → ℂ) :
     ∃ R : ℝ, ∀ z : ℂ, R < ‖z‖ → 1 / 16 ≤ linearizationPotential c z := by
   have hP : ∀ᶠ z in cocompact ℂ, 1 ≤ ‖(monicOfCoeff c).eval z‖ := by
@@ -157,10 +169,10 @@ private theorem exists_forall_le_linearizationPotential (c : Fin m → ℂ) :
   unfold linearizationPotential
   nlinarith
 
-/-- **Green's identity for the linearization.** At the reduced solution, `-D_u Φ(c, u_c)` realizes
-the Schrödinger operator `-Δ + h_c exp (2 w_c) / 4`: for every `v ∈ H²(ℂ)` and every smooth
-compactly supported real `φ`,
-`∫ (-D_u Φ(c, u_c) v) φ = ∫ v (-Δφ + h_c exp (2 w_c) φ / 4)`. -/
+/-- *Green's identity for the linearization.* At the reduced solution, $`-D_u \Phi(c, u_c)` realizes
+the Schrödinger operator $`-\Delta + h_c \exp (2 w_c) / 4`: for every $`v \in H^2(\mathbb{C})` and
+every smooth compactly supported real {lean}`φ`,
+$`\int (-D_u \Phi(c, u_c) v) \varphi = \int v (-\Delta \varphi + h_c \exp(2 w_c) \varphi / 4)`. -/
 theorem integral_neg_reducedLinearizationOfCoeff_mul (c : Fin m → ℂ) (v : H^{2}(ℂ))
     {φ : ℂ → ℝ} (hφ : ContDiff ℝ ∞ φ) (hc : HasCompactSupport φ) :
     ∫ z, (-reducedLinearizationOfCoeff c (sobolevReducedSolution c) v) z * (φ z : ℂ) =
@@ -205,9 +217,9 @@ theorem integral_neg_reducedLinearizationOfCoeff_mul (c : Fin m → ℂ) (v : H^
   have i₃ : Integrable fun z ↦ V z * ((φ z * Q z : ℝ) : ℂ) := (Lp.memLp V).integrable_mul hQφ2
   rw [hl, hr, integral_add i₁ i₃, integral_add i₂ i₃, integral_neg, integral_neg, hG]
 
-/-- **The linearization of the reduced equation is invertible.** At the reduced solution `u_c`,
-the partial derivative `D_u Φ(c, u_c) v = Δv - h_c exp (2 w_c) v / 4` is a bijection
-`H²(ℂ) → L²(ℂ)`. -/
+/-- *The linearization of the reduced equation is invertible.* At the reduced solution $`u_c`,
+the partial derivative $`D_u \Phi(c, u_c) v = \Delta v - h_c \exp(2 w_c) v / 4` is a bijection
+$`H^2(\mathbb{C}) \to L^2(\mathbb{C})`. -/
 theorem bijective_reducedLinearizationOfCoeff (c : Fin m → ℂ) :
     Function.Bijective (reducedLinearizationOfCoeff c (sobolevReducedSolution c)) := by
   obtain ⟨R, hR⟩ := exists_forall_le_linearizationPotential c
@@ -220,9 +232,9 @@ theorem bijective_reducedLinearizationOfCoeff (c : Fin m → ℂ) :
     fun v φ hφ hc ↦ integral_neg_reducedLinearizationOfCoeff_mul c v hφ hc
   simpa [Function.comp_def] using neg_bijective.comp h
 
-/-- **The linearization as an isomorphism.** At the reduced solution `u_c`, the partial derivative
-`D_u Φ(c, u_c)` of the reduced equation map, as a continuous linear isomorphism
-`H²(ℂ) ≃ L²(ℂ)`. -/
+/-- *The linearization as an isomorphism.* At the reduced solution $`u_c`, the partial derivative
+$`D_u \Phi(c, u_c)` of the reduced equation map, as a continuous linear isomorphism
+$`H^2(\mathbb{C}) \simeq L^2(\mathbb{C})`. -/
 def reducedLinearizationEquivOfCoeff (c : Fin m → ℂ) :
     H^{2}(ℂ) ≃L[ℂ] Lp ℂ 2 (volume : Measure ℂ) :=
   .ofBijective (reducedLinearizationOfCoeff c (sobolevReducedSolution c))
@@ -241,11 +253,12 @@ theorem reducedLinearizationEquivOfCoeff_apply (c : Fin m → ℂ) (v : H^{2}(�
       reducedLinearizationOfCoeff c (sobolevReducedSolution c) v := by
   rw [← ContinuousLinearEquiv.coe_coe, coe_reducedLinearizationEquivOfCoeff]
 
-/-! ### Continuity in `H²(ℂ)` -/
+/-! ### Continuity in $`H^2(\mathbb{C})` -/
 
-/-- The pointwise estimate behind the continuity of `c ↦ u_c`: if `|h - h₀| ≤ ε`, `0 ≤ h₀ ≤ 1`
-and `|a|, |b| ≤ M`, then the difference of the reduced equations at `(h, a)` and `(h₀, b)`,
-corrected by the linearization at `(h₀, b)`, is at most `ε e^{2M} |a| / 4 + e^{2M} |a - b| / 2`. -/
+/-- The pointwise estimate behind the continuity of $`c \mapsto u_c`: if
+$`|h - h_0| \le \varepsilon`, $`0 \le h_0 \le 1` and $`|a|, |b| \le M`, then the difference of the
+reduced equations at $`(h, a)` and $`(h_0, b)`, corrected by the linearization at $`(h_0, b)`, is at
+most $`\varepsilon e^{2M} |a| / 4 + e^{2M} |a - b| / 2`. -/
 private theorem abs_reducedDefect_le {h h₀ a b ε M : ℝ} (hε : |h - h₀| ≤ ε) (h₀0 : 0 ≤ h₀)
     (h₀1 : h₀ ≤ 1) (ha : |a| ≤ M) (hb : |b| ≤ M) :
     |(h - h₀) * (Real.exp (2 * a) - 1) / 8 +
@@ -280,7 +293,7 @@ private theorem abs_reducedDefect_le {h h₀ a b ε M : ℝ} (hε : |h - h₀| �
     _ ≤ ε * (2 * |a| * e) / 8 + (e * (2 * |a - b|) + 2 * e * |a - b|) / 8 := add_le_add hX hY
     _ = ε * e / 4 * |a| + e / 2 * |a - b| := by ring
 
-/-- The `L²` function of `u_c - u_{c₀}` is `w_c - w_{c₀}`. -/
+/-- The $`L^2` function of $`u_c - u_{c_0}` is $`w_c - w_{c_0}`. -/
 private theorem coeFn_inclusionLp_sobolevReducedSolution_sub (c c₀ : Fin m → ℂ) :
     ⇑(inclusionLp zero_le_two (sobolevReducedSolution c - sobolevReducedSolution c₀)) =ᵐ[volume]
       fun z ↦ ((reducedSolution (monicOfCoeff c) - reducedSolution (monicOfCoeff c₀)) z : ℂ) :=
@@ -288,10 +301,11 @@ private theorem coeFn_inclusionLp_sobolevReducedSolution_sub (c c₀ : Fin m →
     (coeFn_inclusionLp_sobolevReducedSolution c₀)).mono fun z hz ↦ by
       simp only [hz, Pi.sub_apply, Complex.ofReal_sub]
 
-/-- **The linearization at `c₀` of the difference of two reduced solutions.** With
-`D₀ = D_u Φ(c₀, u_{c₀})`, the function `D₀ (u_c - u_{c₀}) - (k_c - k_{c₀})` is almost everywhere
-`(h_c - h₀) (exp (2 w_c) - 1) / 8 + h₀ (exp (2 w_c) - exp (2 w₀) - 2 exp (2 w₀) (w_c - w₀)) / 8`,
-by the reduced equations of `w_c` and `w₀ = w_{c₀}`. -/
+/-- *The linearization at {lean}`c₀` of the difference of two reduced solutions.* With
+$`D_0 = D_u \Phi(c_0, u_{c_0})`, the function $`D_0 (u_c - u_{c_0}) - (k_c - k_{c_0})` is almost
+everywhere
+$`(h_c - h_0) (\exp (2 w_c) - 1) / 8 + h_0 (\exp (2 w_c) - \exp (2 w_0) - 2 \exp (2 w_0) (w_c - w_0)) / 8`,
+by the reduced equations of $`w_c` and $`w_0 = w_{c_0}`. -/
 private theorem coeFn_reducedLinearizationOfCoeff_sub_sub (hm : 0 < m) (c c₀ : Fin m → ℂ) :
     ⇑(reducedLinearizationOfCoeff c₀ (sobolevReducedSolution c₀)
         (sobolevReducedSolution c - sobolevReducedSolution c₀) -
@@ -332,10 +346,10 @@ private theorem coeFn_reducedLinearizationOfCoeff_sub_sub (hm : 0 < m) (c c₀ :
   push_cast
   ring
 
-/-- **The linearized difference of two reduced solutions is small.** If `|w_c|, |w_{c₀}| ≤ M`,
-then with `D₀ = D_u Φ(c₀, u_{c₀})`,
-`‖D₀ (u_c - u_{c₀})‖ ≤ ‖φ_c - φ_{c₀}‖ e^{2M} ‖w_c‖ / 4 + e^{2M} ‖w_c - w_{c₀}‖ / 2 + ‖k_c - k_{c₀}‖`
-in `L²`, where `φ_c = 1 - h_c` is the defect of the background weight. -/
+/-- *The linearized difference of two reduced solutions is small.* If $`|w_c|, |w_{c_0}| \le M`,
+then with $`D_0 = D_u \Phi(c_0, u_{c_0})`,
+$`\|D_0 (u_c - u_{c_0})\| \le \|\varphi_c - \varphi_{c_0}\| e^{2M} \|w_c\| / 4 + e^{2M} \|w_c - w_{c_0}\| / 2 + \|k_c - k_{c_0}\|`
+in $`L^2`, where $`\varphi_c = 1 - h_c` is the defect of the background weight. -/
 private theorem norm_reducedLinearizationOfCoeff_sub_le (hm : 0 < m) {c c₀ : Fin m → ℂ} {M : ℝ}
     (hM : ∀ z, |reducedSolution (monicOfCoeff c) z| ≤ M)
     (hM₀ : ∀ z, |reducedSolution (monicOfCoeff c₀) z| ≤ M) :
@@ -377,8 +391,8 @@ private theorem norm_reducedLinearizationOfCoeff_sub_le (hm : 0 < m) {c c₀ : F
         (backgroundSourceLp hm c - backgroundSourceLp hm c₀)‖ := by rw [sub_add_cancel]
     _ ≤ _ := (norm_add_le _ _).trans (by linarith)
 
-/-- The reduced solutions are uniformly bounded near `c₀`: if `|w_{c₀}| ≤ M`, then eventually
-`|w_c| ≤ M + 1`. -/
+/-- The reduced solutions are uniformly bounded near {lean}`c₀`: if $`|w_{c_0}| \le M`, then
+eventually $`|w_c| \le M + 1`. -/
 private theorem eventually_forall_abs_reducedSolution_le (hm : 0 < m) {c₀ : Fin m → ℂ} {M : ℝ}
     (hM : ∀ z, |reducedSolution (monicOfCoeff c₀) z| ≤ M) :
     ∀ᶠ c in 𝓝 c₀, ∀ z, |reducedSolution (monicOfCoeff c) z| ≤ M + 1 := by
@@ -395,8 +409,8 @@ private theorem eventually_forall_abs_reducedSolution_le (hm : 0 < m) {c₀ : Fi
   rw [abs_sub_comm] at h1
   linarith
 
-/-- The reduced solutions converge in `L²` as `c → c₀`, since the minimizers of Taubes's
-functional converge in `H¹`. -/
+/-- The reduced solutions converge in $`L^2` as $`c \to c_0`, since the minimizers of Taubes's
+functional converge in $`H^1`. -/
 private theorem tendsto_norm_inclusionLp_sobolevReducedSolution_sub (hm : 0 < m)
     (c₀ : Fin m → ℂ) :
     Tendsto (fun c ↦
@@ -415,7 +429,7 @@ private theorem tendsto_norm_inclusionLp_sobolevReducedSolution_sub (hm : 0 < m)
   filter_upwards [coeFn_inclusionLp_sobolevReducedSolution_sub c c₀] with z hz
   rw [hz, Complex.norm_real, Real.norm_eq_abs, sq_abs, Pi.sub_apply]
 
-/-- **The reduced solution depends continuously on the divisor** in `H²(ℂ)`. -/
+/-- *The reduced solution depends continuously on the divisor* in $`H^2(\mathbb{C})`. -/
 theorem continuous_sobolevReducedSolution : Continuous (sobolevReducedSolution (m := m)) := by
   rcases Nat.eq_zero_or_pos m with rfl | hm
   · exact continuous_of_const fun c c' ↦ by rw [Subsingleton.elim c c']
@@ -469,8 +483,8 @@ theorem continuous_sobolevReducedSolution : Continuous (sobolevReducedSolution (
 
 /-! ### Smoothness -/
 
-/-- The partial derivative in `u` at `(c₀, u_{c₀})` of the reduced equation map, regarded as a
-function on `ℂ^m × H²(ℂ)`, is `D_u Φ(c₀, u_{c₀})`. -/
+/-- The partial derivative in $`u` at $`(c_0, u_{c_0})` of the reduced equation map, regarded as a
+function on $`\mathbb{C}^m \times H^2(\mathbb{C})`, is $`D_u \Phi(c_0, u_{c_0})`. -/
 private theorem fderiv_comp_inr_reducedEquationMapOfCoeff (hm : 0 < m) (c₀ : Fin m → ℂ) :
     fderiv ℝ (fun p : (Fin m → ℂ) × H^{2}(ℂ) ↦ reducedEquationMapOfCoeff hm p.1 p.2)
         (c₀, sobolevReducedSolution c₀) ∘L .inr ℝ (Fin m → ℂ) H^{2}(ℂ) =
@@ -479,7 +493,8 @@ private theorem fderiv_comp_inr_reducedEquationMapOfCoeff (hm : 0 < m) (c₀ : F
     (sobolevReducedSolution c₀) (hasFDerivAt_prodMk_right c₀ (sobolevReducedSolution c₀))).unique
     ((hasFDerivAt_reducedEquationMapOfCoeff hm c₀ _).restrictScalars ℝ)
 
-/-- The partial derivative in `u` at `(c₀, u_{c₀})` of the reduced equation map is invertible. -/
+/-- The partial derivative in $`u` at $`(c_0, u_{c_0})` of the reduced equation map is invertible.
+-/
 private theorem isInvertible_fderiv_comp_inr_reducedEquationMapOfCoeff (hm : 0 < m)
     (c₀ : Fin m → ℂ) :
     (fderiv ℝ (fun p : (Fin m → ℂ) × H^{2}(ℂ) ↦ reducedEquationMapOfCoeff hm p.1 p.2)
@@ -496,9 +511,9 @@ private theorem isInvertible_fderiv_comp_inr_reducedEquationMapOfCoeff (hm : 0 <
       ContinuousLinearEquiv.coe_coe, ContinuousLinearMap.id_apply,
       ← reducedLinearizationEquivOfCoeff_apply, e, ContinuousLinearEquiv.symm_apply_apply]
 
-/-- Near `c₀`, the reduced solution is the implicit function of `Φ(c, u) = 0` through
-`(c₀, u_{c₀})`: the zeros of `Φ` near `(c₀, u_{c₀})` form the graph of that function, and
-`c ↦ (c, u_c)` stays near `(c₀, u_{c₀})` by continuity. -/
+/-- Near {lean}`c₀`, the reduced solution is the implicit function of $`\Phi(c, u) = 0` through
+$`(c_0, u_{c_0})`: the zeros of $`\Phi` near $`(c_0, u_{c_0})` form the graph of that function, and
+$`c \mapsto (c, u_c)` stays near $`(c_0, u_{c_0})` by continuity. -/
 private theorem implicitFunction_eventuallyEq_sobolevReducedSolution (hm : 0 < m)
     (c₀ : Fin m → ℂ) :
     ((contDiff_reducedEquationMapOfCoeff hm).contDiffAt (x := (c₀, sobolevReducedSolution c₀))
@@ -513,9 +528,9 @@ private theorem implicitFunction_eventuallyEq_sobolevReducedSolution (hm : 0 < m
       (isInvertible_fderiv_comp_inr_reducedEquationMapOfCoeff hm c₀))] with c hc
   exact hc.1 (by simp only [reducedEquationMapOfCoeff_sobolevReducedSolution])
 
-/-- **The reduced solution depends smoothly on the divisor.** The map `c ↦ u_c` from the
-symmetric coordinates `c ∈ ℂ^m` of the divisor to `H²(ℂ)` is smooth, collisions of zeros
-included. -/
+/-- *The reduced solution depends smoothly on the divisor.* The map $`c \mapsto u_c` from the
+symmetric coordinates $`c \in \mathbb{C}^m` of the divisor to $`H^2(\mathbb{C})` is smooth,
+collisions of zeros included. -/
 theorem contDiff_sobolevReducedSolution : ContDiff ℝ ∞ (sobolevReducedSolution (m := m)) := by
   rcases Nat.eq_zero_or_pos m with rfl | hm
   · have h : sobolevReducedSolution (m := 0) = fun _ ↦ sobolevReducedSolution default :=
@@ -527,9 +542,9 @@ theorem contDiff_sobolevReducedSolution : ContDiff ℝ ∞ (sobolevReducedSoluti
       (isInvertible_fderiv_comp_inr_reducedEquationMapOfCoeff hm c₀)).congr_of_eventuallyEq
       (implicitFunction_eventuallyEq_sobolevReducedSolution hm c₀).symm
 
-/-- **The derivative of the reduced solution in the divisor.** The derivative of `c ↦ u_c` is
-`-(D_u Φ(c, u_c))⁻¹ ∘ D_c Φ(c, u_c)`: differentiating `Φ(c, u_c) = 0` gives
-`D_u Φ(c, u_c) (u_c' x) = -D_c Φ(c, u_c) x` for every direction `x ∈ ℂ^m`. -/
+/-- *The derivative of the reduced solution in the divisor.* The derivative of $`c \mapsto u_c` is
+$`-(D_u \Phi(c, u_c))^{-1} \circ D_c \Phi(c, u_c)`: differentiating $`\Phi(c, u_c) = 0` gives
+$`D_u \Phi(c, u_c) (u_c' x) = -D_c \Phi(c, u_c) x` for every direction $`x \in \mathbb{C}^m`. -/
 theorem hasFDerivAt_sobolevReducedSolution (hm : 0 < m) (c : Fin m → ℂ) :
     HasFDerivAt sobolevReducedSolution
       (-((reducedLinearizationOfCoeff c (sobolevReducedSolution c)).restrictScalars ℝ).inverse ∘L

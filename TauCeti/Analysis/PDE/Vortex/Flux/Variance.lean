@@ -14,68 +14,77 @@ import TauCeti.Analysis.SpecialFunctions.Exp.Bounds
 import TauCeti.Analysis.SpecialFunctions.Exp.Shift
 import TauCeti.MeasureTheory.Integral.Exp.Decay
 import TauCeti.MeasureTheory.Measure.NewtonMoments
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The Newton variance of dilated plane vortices
 
-Let `x` be a smooth framed degree-`m` plane vortex with zero divisor `D`. Its normalized flux
-density `μ = (1 - |α|²) / (16π) dw` is a nonnegative measure of mass `m`
-(`TauCeti.Vortex.integral_one_sub_normSq_eq_mul_card`) whose holomorphic moments are those of the
-counting measure of `D` (`TauCeti.Vortex.integral_one_sub_normSq_smul_eval_eq`). Dilate it by a
-factor `ε`, `W = ε w`. In Taubes's analysis of Seiberg–Witten solutions near a pseudoholomorphic
-curve, `ε = h / a` is the ratio of the vortex scale `h = (2r)^(-1/2)` to the size `a` of the zero
-set in the normal direction, and the dilated flux density models a normal slice `μ_z` of the
-normalized curvature current, with its zeros in a disc of fixed radius `R` in the coordinate `W`.
+Let $`x` be a smooth framed degree-$`m` plane vortex with zero divisor $`D`. Its normalized flux
+density $`\mu = (1 - |\alpha|^2) / (16\pi)\, dw` is a nonnegative measure of mass $`m`
+({name}`TauCeti.Vortex.integral_one_sub_normSq_eq_mul_card`) whose holomorphic moments are those of
+the counting measure of $`D` ({name}`TauCeti.Vortex.integral_one_sub_normSq_smul_eval_eq`). Dilate
+it by a factor $`\varepsilon`, $`W = \varepsilon w`. In Taubes's analysis of Seiberg–Witten
+solutions near a pseudoholomorphic curve, $`\varepsilon = h / a` is the ratio of the vortex scale
+$`h = (2r)^{-1/2}` to the size $`a` of the zero set in the normal direction, and the dilated flux
+density models a normal slice $`\mu_z` of the normalized curvature current, with its zeros in a disc
+of fixed radius $`R` in the coordinate $`W`.
 
-The moments `M_k = ∫ Wᵏ dμ_ε` of the dilated density are the power sums of the dilated divisor
-`ε D`, so the Newton polynomial `P` of degree `m` of these moments is `∏_{a ∈ D} (W - ε a)`
-(`TauCeti.Vortex.newtonPolynomial_integral_one_sub_normSq_smul_mul_pow`). This file proves that the
-**Newton variance** `∫ |P(W)|² dμ_ε(W)` is at most `C ε²`, with a constant `C` depending only on
-the degree `m` and the radius `R`
-(`TauCeti.Vortex.exists_integral_norm_eval_newtonPolynomial_sq_mul_le`). The constant does not
-depend on the configuration of the zeros: collisions and every intermediate separation scale of the
-zeros are included. Since the density is nonnegative, the negative mass vanishes, and the variance
-tends to zero as `ε → 0` uniformly over all such vortices. These supply the small-variance and
-small-negative-mass hypotheses of the compact moment lemma, which compares a measure with the
-counting measure of the roots of its Newton polynomial.
+The moments $`M_k = \int W^k \, d\mu_\varepsilon` of the dilated density are the power sums of the
+dilated divisor $`\varepsilon D`, so the Newton polynomial $`P` of degree $`m` of these moments is
+$`\prod_{a \in D} (W - \varepsilon a)`
+({name}`TauCeti.Vortex.newtonPolynomial_integral_one_sub_normSq_smul_mul_pow`). This file proves
+that the *Newton variance* $`\int |P(W)|^2 \, d\mu_\varepsilon(W)` is at most $`C \varepsilon^2`,
+with a constant $`C` depending only on the degree $`m` and the radius $`R`
+({forward}`TauCeti.Vortex.exists_integral_norm_eval_newtonPolynomial_sq_mul_le`). The constant does
+not depend on the configuration of the zeros: collisions and every intermediate separation scale of
+the zeros are included. Since the density is nonnegative, the negative mass vanishes, and the
+variance tends to zero as $`\varepsilon \to 0` uniformly over all such vortices. These supply the
+small-variance and small-negative-mass hypotheses of the compact moment lemma, which compares a
+measure with the counting measure of the roots of its Newton polynomial.
 
-**Closeness to the counting measure.** The dilated density is positive everywhere, so it is not
-carried by a disc, but its tails are small. More generally, let `0 ≤ R₀ < R` and `ε |a| ≤ R₀` for
-every zero `a`. The points `w` whose dilate `ε w` lies outside the disc of radius `R` have
-`|w| > R / ε` and lie at distance at least `8 b |w|` from every zero, where `8 b R ≤ R - R₀`, so the
-absolute moments of order at most `m` there are `O(exp (-b R / 2ε)) = O(ε)` uniformly over the
-vortices (`TauCeti.Vortex.integrable_and_integral_norm_smul_indicator_compl_pow_le`). Here this is
-used with the radii `R` and `R + 1`. The compact moment lemma with small tails
-(`TauCeti.exists_forall_abs_integral_sub_sum_roots_le_of_setIntegral_compl_le`) therefore applies,
-and the roots of `P` are `ε D`. So the dilated flux density is uniformly close to the counting
-measure of `ε D` in the bounded-Lipschitz distance as `ε → 0`
-(`TauCeti.Vortex.exists_forall_abs_integral_mul_sub_sum_le`), with a threshold depending only on
-`m`, `R` and the accuracy, collisions and every separation scale of the zeros included.
+*Closeness to the counting measure.* The dilated density is positive everywhere, so it is not
+carried by a disc, but its tails are small. More generally, let $`0 \le R_0 < R` and
+$`\varepsilon |a| \le R_0` for every zero $`a`. The points $`w` whose dilate $`\varepsilon w` lies
+outside the disc of radius $`R` have $`|w| > R / \varepsilon` and lie at distance at least
+$`8 b |w|` from every zero, where $`8 b R \le R - R_0`, so the absolute moments of order at most
+$`m` there are $`O(\exp(-b(R) / 2\varepsilon)) = O(\varepsilon)` uniformly over the vortices
+({forward}`TauCeti.Vortex.integrable_and_integral_norm_smul_indicator_compl_pow_le`). Here this is
+used with the radii $`R` and $`R + 1`. The compact moment lemma with small tails
+({name}`TauCeti.exists_forall_abs_integral_sub_sum_roots_le_of_setIntegral_compl_le`) therefore
+applies, and the roots of $`P` are $`\varepsilon D`. So the dilated flux density is uniformly close
+to the counting measure of $`\varepsilon D` in the bounded-Lipschitz distance as
+$`\varepsilon \to 0` ({forward}`TauCeti.Vortex.exists_forall_abs_integral_mul_sub_sum_le`), with a
+threshold depending only on $`m`, $`R` and the accuracy, collisions and every separation scale of
+the zeros included.
 
-The proof is pointwise (`TauCeti.Vortex.exists_integral_norm_prod_sq_mul_one_sub_normSq_le`). At a
-point `w` at distance `d` from the nearest zero `a₀`, the factor `W - ε a₀` of `P(ε w)` has norm
-`ε d`, and every factor has norm at most `d + 2R`, so `|P(ε w)|² ≤ ε² (d + 2R)^(2m)`. The modulus
-defect `1 - |α(w)|²` is at most `K exp (-d / 4)` with `K` depending only on `m`
-(`TauCeti.Vortex.exists_one_sub_normSq_le_mul_exp_of_forall_le_norm_sub`), which absorbs the
-polynomial factor into `exp (-d / 8)`, and `exp (-d / 8)` is at most the sum over the zeros `a` of
-`exp (-|w - a| / 8)`, whose integral is `m` times a constant.
+The proof is pointwise
+({forward}`TauCeti.Vortex.exists_integral_norm_prod_sq_mul_one_sub_normSq_le`). At a point $`w` at
+distance $`d` from the nearest zero $`a_0`, the factor $`W - \varepsilon a_0` of $`P(\varepsilon w)`
+has norm $`\varepsilon d`, and every factor has norm at most $`d + 2R`, so
+$`|P(\varepsilon w)|^2 \le \varepsilon^2 (d + 2R)^{2m}`. The modulus defect $`1 - |\alpha(w)|^2` is
+at most $`K \exp(-d / 4)` with $`K` depending only on $`m`
+({name}`TauCeti.Vortex.exists_one_sub_normSq_le_mul_exp_of_forall_le_norm_sub`), which absorbs the
+polynomial factor into $`\exp (-d / 8)`, and $`\exp (-d / 8)` is at most the sum over the zeros $`a`
+of $`\exp (-|w - a| / 8)`, whose integral is $`m` times a constant.
 
 ## Main results
 
-* `TauCeti.Vortex.exists_integral_norm_prod_sq_mul_one_sub_normSq_le`:
-  `∫ |∏_{a ∈ D} (ε w - ε a)|² (1 - |α(w)|²) dw ≤ C ε²`, uniformly over smooth framed degree-`m`
-  vortices whose zeros satisfy `ε |a| ≤ R`.
-* `TauCeti.Vortex.exists_integral_norm_eval_newtonPolynomial_sq_mul_le`: the Newton variance of the
-  dilated flux density is at most `C ε²`.
-* `TauCeti.Vortex.exists_forall_abs_integral_mul_sub_sum_le`: the dilated flux density is within
-  any prescribed `η` of the counting measure of `ε D` in the bounded-Lipschitz distance once `ε` is
-  small enough, uniformly over the vortices.
+* {forward}`TauCeti.Vortex.exists_integral_norm_prod_sq_mul_one_sub_normSq_le`:
+  $`\int |\prod_{a \in D} (\varepsilon w - \varepsilon a)|^2 (1 - |\alpha(w)|^2) \, dw \le C \varepsilon^2`,
+  uniformly over smooth framed degree-$`m` vortices whose zeros satisfy $`\varepsilon |a| \le R`.
+* {forward}`TauCeti.Vortex.exists_integral_norm_eval_newtonPolynomial_sq_mul_le`: the Newton
+  variance of the dilated flux density is at most $`C \varepsilon^2`.
+* {forward}`TauCeti.Vortex.exists_forall_abs_integral_mul_sub_sum_le`: the dilated flux density is
+  within any prescribed $`\eta` of the counting measure of $`\varepsilon D` in the bounded-Lipschitz
+  distance once $`\varepsilon` is small enough, uniformly over the vortices.
 
 ## References
 
-* C. H. Taubes, *Arbitrary N-vortex solutions to the first order Ginzburg–Landau equations*,
+* C. H. Taubes, _Arbitrary N-vortex solutions to the first order Ginzburg–Landau equations_,
   Comm. Math. Phys. 72 (1980), 277–292.
-* C. H. Taubes, *Gr ⇒ SW: from pseudo-holomorphic curves to Seiberg–Witten solutions*,
+* C. H. Taubes, _Gr ⇒ SW: from pseudo-holomorphic curves to Seiberg–Witten solutions_,
   J. Differential Geom. 51 (1999), 203–334.
 -/
 
@@ -88,9 +97,11 @@ namespace TauCeti.Vortex
 
 /-! ### The polynomial factor -/
 
-/-- At a point `w` and a zero `a₀ ∈ D`, if `ε ∈ [0, 1]` and `ε |a| ≤ R` for every `a ∈ D`, then
-`|∏_{a ∈ D} (ε w - ε a)| ≤ ε (|w - a₀| + 2R)^(deg D)`: the factor at `a₀` has norm
-`ε |w - a₀|`, and every factor has norm at most `|w - a₀| + 2R`. -/
+/-- At a point {lean}`w` and a zero $`a_0 \in D`, if $`\varepsilon \in [0, 1]` and
+$`\varepsilon |a| \le R` for every $`a \in D`, then
+$`|\prod_{a \in D} (\varepsilon w - \varepsilon a)| \le \varepsilon (|w - a_0| + 2R)^{\deg D}`: the
+factor at {lean}`a₀` has norm $`\varepsilon |w - a_0|`, and every factor has norm at most
+$`|w - a_0| + 2R`. -/
 private theorem norm_prod_smul_sub_le {D : Multiset ℂ} {R ε : ℝ} (hε₀ : 0 ≤ ε) (hε₁ : ε ≤ 1)
     (hR : ∀ a ∈ D, ε * ‖a‖ ≤ R) {a₀ : ℂ} (ha₀ : a₀ ∈ D) (w : ℂ) :
     ‖(D.map fun a ↦ (ε : ℂ) * w - ε * a).prod‖ ≤
@@ -117,11 +128,14 @@ private theorem norm_prod_smul_sub_le {D : Multiset ℂ} {R ε : ℝ} (hε₀ : 
   have hd : ‖w - a₀‖ ≤ ‖w - a₀‖ + 2 * R := by linarith
   gcongr
 
-/-- **Pointwise domination.** Let `D` be a multiset of `m` points with `ε |a| ≤ R` for every
-`a ∈ D`, where `0 ≤ ε ≤ 1`, and let `u ≥ 0` be at most `K exp (-ρ / 4)` whenever `w` is at distance
-at least `ρ` from every point of `D`. Then
-`|∏_{a ∈ D} (ε w - ε a)|² u ≤ ε² A ∑_{a ∈ D} exp (-|w - a| / 8)`, with
-`A = K (2m)! 8^(2m) exp (R / 4)`, the sum running over the points of `D` with multiplicity. -/
+/-- *Pointwise domination.* Let {lean}`D` be a multiset of {lean}`m` points with
+$`\varepsilon |a| \le R` for every $`a \in D`, where $`0 \le \varepsilon \le 1`, and let $`u \ge 0`
+be at most $`K \exp (-\rho / 4)` whenever {lean}`w` is at distance at least $`\rho` from every point
+of {lean}`D`. Then
+$`|\prod_{a \in D} (\varepsilon w - \varepsilon a)|^2 u \le \varepsilon^2 A \sum_{a \in D} \exp(-|w - a| / 8)`,
+with $`A = K (2m)! 8^{2m} \exp (R / 4)`, the sum running over the points of {lean}`D` with
+multiplicity.
+-/
 private theorem norm_prod_sq_mul_le_sum {D : Multiset ℂ} {m : ℕ} (hm : Multiset.card D = m)
     {R ε K u : ℝ} (hK₀ : 0 ≤ K) (hε₀ : 0 ≤ ε) (hε₁ : ε ≤ 1) (hR : ∀ a ∈ D, ε * ‖a‖ ≤ R)
     {w : ℂ} (hu₀ : 0 ≤ u)
@@ -169,11 +183,12 @@ private theorem norm_prod_sq_mul_le_sum {D : Multiset ℂ} {m : ℕ} (hm : Multi
           Real.exp (-(1 / 8 * d)) := by ring
     _ ≤ _ := by gcongr
 
-/-- **Domination of the variance integrand.** For every degree `m` and radius `R` there is
-`A ≥ 0` with the following property. Let `x` be a smooth plane vortex with the degree-`m` end
-framing and zero divisor `D`, and let `0 ≤ ε ≤ 1` with `ε |a| ≤ R` for every zero `a`. Then
-`|∏_{a ∈ D} (ε w - ε a)|² (1 - |α(w)|²)` is nonnegative and at most the integrable function
-`ε² A ∑_{a ∈ D} exp (-|w - a| / 8)`. -/
+/-- *Domination of the variance integrand.* For every degree {lean}`m` and radius {lean}`R` there is
+$`A \ge 0` with the following property. Let $`x` be a smooth plane vortex with the degree-{lean}`m`
+end framing and zero divisor $`D`, and let $`0 \le \varepsilon \le 1` with $`\varepsilon |a| \le R`
+for every zero $`a`. Then $`|\prod_{a \in D} (\varepsilon w - \varepsilon a)|^2 (1 - |\alpha(w)|^2)`
+is nonnegative and at most the integrable function
+$`\varepsilon^2 A \sum_{a \in D} \exp (-|w - a| / 8)`. -/
 private theorem exists_norm_prod_sq_mul_one_sub_normSq_le_sum (m : ℕ) (R : ℝ) :
     ∃ A, 0 ≤ A ∧ ∀ (x : ℂ → EuclideanSpace ℝ (Fin 4)) (D : Multiset ℂ), ContDiff ℝ ∞ x →
       (∀ z, equation x z = 0) →
@@ -199,15 +214,15 @@ private theorem exists_norm_prod_sq_mul_one_sub_normSq_le_sum (m : ℕ) (R : ℝ
 
 /-! ### The variance bound -/
 
-/-- **The variance of the zero polynomial against a dilated plane vortex.** For every degree `m`
-and radius `R` there is a constant `C ≥ 0` with the following property. Let `x` be a smooth plane
-vortex with the degree-`m` end framing and zero divisor `D`, and let `0 ≤ ε ≤ 1` with
-`ε |a| ≤ R` for every zero `a`. Then
+/-- *The variance of the zero polynomial against a dilated plane vortex.* For every degree {lean}`m`
+and radius {lean}`R` there is a constant $`C \ge 0` with the following property. Let $`x` be a
+smooth plane vortex with the degree-{lean}`m` end framing and zero divisor $`D`, and let
+$`0 \le \varepsilon \le 1` with $`\varepsilon |a| \le R` for every zero $`a`. Then
 
-`∫ |∏_{a ∈ D} (ε w - ε a)|² (1 - |α(w)|²) dw ≤ C ε²`.
+$`\int |\prod_{a \in D} (\varepsilon w - \varepsilon a)|^2 (1 - |\alpha(w)|^2) \, dw \le C \varepsilon^2`.
 
-The constant depends only on `m` and `R`, not on the vortex or on the configuration of its zeros,
-so collisions and every separation scale of the zeros are included. -/
+The constant depends only on {lean}`m` and {lean}`R`, not on the vortex or on the configuration of
+its zeros, so collisions and every separation scale of the zeros are included. -/
 theorem exists_integral_norm_prod_sq_mul_one_sub_normSq_le (m : ℕ) (R : ℝ) :
     ∃ C, 0 ≤ C ∧ ∀ (x : ℂ → EuclideanSpace ℝ (Fin 4)) (D : Multiset ℂ), ContDiff ℝ ∞ x →
       (∀ z, equation x z = 0) →
@@ -230,17 +245,18 @@ theorem exists_integral_norm_prod_sq_mul_one_sub_normSq_le (m : ℕ) (R : ℝ) :
     hD.card_eq_of_tendsto_mul_inv_pow hframe]
   exact (by ring : ε ^ 2 * A * (m * I) = A * m * I * ε ^ 2).le
 
-/-- **The Newton variance of a dilated plane vortex.** For every degree `m` and radius `R` there is
-a constant `C ≥ 0` with the following property. Let `x` be a smooth plane vortex with the degree-`m`
-end framing and zero divisor `D`, and let `0 ≤ ε ≤ 1` with `ε |a| ≤ R` for every zero `a`. Let
-`μ_ε` be the flux density `(1 - |α(w)|²) / (16π) dw` dilated by `ε`, a nonnegative measure of mass
-`m`, and `P` the Newton polynomial of degree `m` of its moments `M_k = ∫ Wᵏ dμ_ε(W)`. Then the
-Newton variance satisfies
+/-- *The Newton variance of a dilated plane vortex.* For every degree {lean}`m` and radius {lean}`R`
+there is a constant $`C \ge 0` with the following property. Let $`x` be a smooth plane vortex with
+the degree-{lean}`m` end framing and zero divisor $`D`, and let $`0 \le \varepsilon \le 1` with
+$`\varepsilon |a| \le R` for every zero $`a`. Let $`\mu_{\varepsilon}` be the flux density
+$`(1 - |\alpha(w)|^2) / (16\pi) \, dw` dilated by $`\varepsilon`, a nonnegative measure of mass
+{lean}`m`, and $`P` the Newton polynomial of degree {lean}`m` of its moments
+$`M_k = \int W^k \, d\mu_\varepsilon(W)`. Then the Newton variance satisfies
 
-`∫ |P(W)|² dμ_ε(W) = ∫ |P(ε w)|² (1 - |α(w)|²) / (16π) dw ≤ C ε²`.
+$`\int |P(W)|^2 \, d\mu_\varepsilon(W) = \int |P(\varepsilon w)|^2 (1 - |\alpha(w)|^2) / (16\pi) \, dw \le C \varepsilon^2`.
 
-The constant depends only on `m` and `R`, not on the vortex or on the configuration of its
-zeros. -/
+The constant depends only on {lean}`m` and {lean}`R`, not on the vortex or on the configuration of
+its zeros. -/
 theorem exists_integral_norm_eval_newtonPolynomial_sq_mul_le (m : ℕ) (R : ℝ) :
     ∃ C, 0 ≤ C ∧ ∀ (x : ℂ → EuclideanSpace ℝ (Fin 4)) (D : Multiset ℂ), ContDiff ℝ ∞ x →
       (∀ z, equation x z = 0) →
@@ -269,11 +285,12 @@ theorem exists_integral_norm_eval_newtonPolynomial_sq_mul_le (m : ℕ) (R : ℝ)
 
 /-! ### Closeness to the counting measure of the dilated zeros -/
 
-/-- **Pointwise domination of the tail.** Let `0 ≤ R₀`, `0 < R` and `0 < b` with
-`8 b R ≤ R - R₀`, let `0 < ε ≤ 1` with `ε |a| ≤ R₀` for every `a ∈ D`, and let `u ≥ 0` be at most
-`K exp (-ρ / 4)` whenever `w` is at distance at least `ρ` from every point of `D`. Then for
-`k ≤ m`, cutting off `(ε w)ᵏ` to `|ε w| > R` gives
-`u |ε w|ᵏ ≤ K (1 + m! / bᵐ) exp (-b R / 2ε) exp (-b |w| / 2)`. -/
+/-- *Pointwise domination of the tail.* Let $`0 \le R_0`, $`0 < R` and $`0 < b` with
+$`8 b R \le R - R_0`, let $`0 < \varepsilon \le 1` with $`\varepsilon |a| \le R_0` for every
+$`a \in D`, and let $`u \ge 0` be at most $`K \exp (-\rho / 4)` whenever {lean}`w` is at distance at
+least $`\rho` from every point of {lean}`D`. Then for $`k \le m`, cutting off $`(\varepsilon w)^k`
+to $`|\varepsilon w| > R` gives
+$`u |\varepsilon w|^k \le K (1 + m! / b^m) \exp(-b R / 2\varepsilon) \exp(-b |w| / 2)`. -/
 private theorem norm_smul_indicator_compl_le {D : Multiset ℂ} {R₀ R ε b K u : ℝ} (hR₀ : 0 ≤ R₀)
     (hR0 : 0 < R) (hb : 0 < b) (hbR : 8 * b * R ≤ R - R₀) (hε₀ : 0 < ε) (hε₁ : ε ≤ 1)
     (hRD : ∀ a ∈ D, ε * ‖a‖ ≤ R₀) {w : ℂ} (hu₀ : 0 ≤ u)
@@ -329,12 +346,14 @@ private theorem norm_smul_indicator_compl_le {D : Multiset ℂ} {R₀ R ε b K u
           Real.exp (-(b / 2 * ‖w‖)) := by
         gcongr
 
-/-- **The tails of the moments of a dilated density.** Let `0 ≤ R₀ < R` and `0 < b` with
-`8 b R ≤ R - R₀`, and let `u ≥ 0` be measurable and at most `K exp (-ρ / 4)` at distance at least
-`ρ` from every point of `D`, where `0 < ε ≤ 1` and `ε |a| ≤ R₀` for `a ∈ D`. For `k ≤ m`, the
-`k`-th moment of the density `u / 16π` dilated by `ε`, cut off to the outside of the closed disc
-of radius `R`, is integrable, and its absolute value has integral at most `A ε`, where
-`A = K (1 + m! / bᵐ) I / (8 π b R)` and `I = ∫ exp (-b |w| / 2) dw` do not depend on `ε` or `D`. -/
+/-- *The tails of the moments of a dilated density.* Let $`0 \le R_0 < R` and $`0 < b` with
+$`8 b R \le R - R_0`, and let $`u \ge 0` be measurable and at most $`K \exp (-\rho / 4)` at distance
+at least $`\rho` from every point of {lean}`D`, where $`0 < \varepsilon \le 1` and
+$`\varepsilon |a| \le R_0` for $`a \in D`. For $`k \le m`, the {lean}`k`-th moment of the density
+$`u / 16\pi` dilated by {lean}`ε`, cut off to the outside of the closed disc of radius {lean}`R`, is
+integrable, and its absolute value has integral at most $`A \varepsilon`, where
+$`A = K (1 + m! / b^m) I / (8 \pi b R)` and $`I = \int \exp(-b |w| / 2) \, dw` do not depend on
+{lean}`ε` or {lean}`D`. -/
 theorem integrable_and_integral_norm_smul_indicator_compl_pow_le {D : Multiset ℂ} {u : ℂ → ℝ}
     {R₀ R ε b K : ℝ} (hR₀ : 0 ≤ R₀) (hR : R₀ < R) (hb : 0 < b) (hbR : 8 * b * R ≤ R - R₀)
     (hε₀ : 0 < ε) (hε₁ : ε ≤ 1) (hRD : ∀ a ∈ D, ε * ‖a‖ ≤ R₀) (hu₀ : ∀ w, 0 ≤ u w)
@@ -377,8 +396,10 @@ theorem integrable_and_integral_norm_smul_indicator_compl_pow_le {D : Multiset �
         exact mul_le_mul_of_nonneg_left hexp (by positivity)
     _ = _ := by field_simp
 
-/-- The variance integrand `|∏_{a ∈ D} (ε w - ε a)|² (1 - |α(w)|²)` of a smooth framed degree-`m`
-plane vortex with zero divisor `D` is integrable, for `0 ≤ ε ≤ 1`. -/
+/-- The variance integrand
+$`|\prod_{a \in D} (\varepsilon w - \varepsilon a)|^2 (1 - |\alpha(w)|^2)` of a smooth framed
+degree-{lean}`m` plane vortex with zero divisor {lean}`D` is integrable, for
+$`0 \le \varepsilon \le 1`. -/
 theorem integrable_norm_prod_sq_mul_one_sub_normSq {m : ℕ}
     {x : ℂ → EuclideanSpace ℝ (Fin 4)} {D : Multiset ℂ} (hx : ContDiff ℝ ∞ x)
     (hsol : ∀ z, equation x z = 0)
@@ -400,10 +421,11 @@ theorem integrable_norm_prod_sq_mul_one_sub_normSq {m : ℕ}
   exact hGint.mono' hcont.aestronglyMeasurable
     (.of_forall fun w ↦ (Real.norm_of_nonneg (hF w).1).trans_le (hF w).2)
 
-/-- **The variance over a disc of a dilated density.** If the variance integral
-`∫ |∏_{a ∈ D} (ε w - ε a)|² u(w) dw` of an integrable product with `u ≥ 0` is at most `16 π δ`,
-then the Newton variance of the density `u / (16π)` dilated by `ε` over any closed disc, against
-the polynomial `∏_{a ∈ D} (W - ε a)`, is at most `δ`. -/
+/-- *The variance over a disc of a dilated density.* If the variance integral
+$`\int |\prod_{a \in D} (\varepsilon w - \varepsilon a)|^2 u(w) \, dw` of an integrable product with
+$`u \ge 0` is at most $`16 \pi \delta`, then the Newton variance of the density $`u / (16\pi)`
+dilated by {lean}`ε` over any closed disc, against the polynomial
+$`\prod_{a \in D} (W - \varepsilon a)`, is at most {lean}`δ`. -/
 theorem integral_smul_indicator_norm_eval_sq_le {D : Multiset ℂ} {u : ℂ → ℝ} {ε δ r : ℝ}
     (hu₀ : ∀ w, 0 ≤ u w)
     (hint : Integrable fun w ↦ ‖(D.map fun a ↦ (ε : ℂ) * w - ε * a).prod‖ ^ 2 * u w)
@@ -428,8 +450,9 @@ theorem integral_smul_indicator_norm_eval_sq_le {D : Multiset ℂ} {u : ℂ → 
         rw [integral_div, div_le_iff₀ (by positivity)]
         linarith
 
-/-- The flux density `(1 - |α(w)|²) / (16π) dw` of the field `x`, dilated by `ε`: the image of
-`ofReal ((1 - |α|²) / (16π))` times Lebesgue measure under `w ↦ ε w`. -/
+/-- The flux density $`(1 - |\alpha(w)|^2) / (16\pi) \, dw` of the field {lean}`x`, dilated by
+{lean}`ε`: the image of $`\operatorname{ofReal}((1 - |\alpha|^2) / (16\pi))` times Lebesgue measure
+under $`w \mapsto \varepsilon w`. -/
 private noncomputable def dilatedFlux (x : ℂ → EuclideanSpace ℝ (Fin 4)) (ε : ℝ) : Measure ℂ :=
   (volume.withDensity fun w ↦ ENNReal.ofReal ((1 - 4 * (x w 2 ^ 2 + x w 3 ^ 2)) / (16 * π))).map
     fun w ↦ (ε : ℂ) * w
@@ -438,8 +461,8 @@ section DilatedFlux
 
 variable {x : ℂ → EuclideanSpace ℝ (Fin 4)}
 
-/-- The density `ofReal ((1 - |α|²) / (16π))` of the flux measure of a field with continuous
-components is measurable. -/
+/-- The density $`\operatorname{ofReal}((1 - |\alpha|^2) / (16\pi))` of the flux measure of a field
+with continuous components is measurable. -/
 private theorem measurable_ofReal_one_sub_normSq_div (hp : Continuous fun w ↦ x w 2)
     (hq : Continuous fun w ↦ x w 3) :
     Measurable fun w ↦ ENNReal.ofReal ((1 - 4 * (x w 2 ^ 2 + x w 3 ^ 2)) / (16 * π)) :=
@@ -447,8 +470,9 @@ private theorem measurable_ofReal_one_sub_normSq_div (hp : Continuous fun w ↦ 
     ((continuous_const.sub (continuous_const.mul ((hp.pow 2).add (hq.pow 2)))).div_const
       _).measurable
 
-/-- Integrals against the dilated flux density, for a field with `|α| ≤ 1` and continuous
-components: `∫ g dμ_ε = ∫ (1 - |α(w)|²) / (16π) • g(ε w) dw`. -/
+/-- Integrals against the dilated flux density, for a field with $`|\alpha| \le 1` and continuous
+components:
+$`\int g \, d\mu_\varepsilon = \int (1 - |\alpha(w)|^2) / (16\pi) \cdot g(\varepsilon w) \, dw`. -/
 private theorem integral_dilatedFlux (hp : Continuous fun w ↦ x w 2)
     (hq : Continuous fun w ↦ x w 3) (hu₀ : ∀ w, 0 ≤ 1 - 4 * (x w 2 ^ 2 + x w 3 ^ 2)) (ε : ℝ)
     {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] {g : ℂ → E}
@@ -467,15 +491,15 @@ variable (hb₁ : ContDiff ℝ 2 (fun w ↦ x w 0)) (hb₂ : ContDiff ℝ 2 (fun
   (hlim : Tendsto (fun z ↦ 4 * (x z 2 ^ 2 + x z 3 ^ 2)) (cocompact ℂ) (𝓝 1))
 include hp hq hsol hlim
 
-/-- The dilated flux density of a vortex with `|α| → 1` at infinity is a finite measure. -/
+/-- The dilated flux density of a vortex with $`|\alpha| \to 1` at infinity is a finite measure. -/
 private theorem isFiniteMeasure_dilatedFlux (ε : ℝ) : IsFiniteMeasure (dilatedFlux x ε) := by
   have := isFiniteMeasure_withDensity_ofReal
     ((integrable_one_sub_normSq volume hp hq hsol hlim).div_const (16 * π)).hasFiniteIntegral
   rw [dilatedFlux]
   infer_instance
 
-/-- The moment integrand `(1 - |α(w)|²) (ε w)ᵏ` of the flux density of a vortex with `|α| → 1`
-at infinity, dilated by any `ε`, is integrable. -/
+/-- The moment integrand $`(1 - |\alpha(w)|^2) (\varepsilon w)^k` of the flux density of a vortex
+with $`|\alpha| \to 1` at infinity, dilated by any {lean}`ε`, is integrable. -/
 theorem integrable_one_sub_normSq_smul_mul_pow (ε : ℝ) (k : ℕ) :
     Integrable fun w : ℂ ↦ (1 - 4 * (x w 2 ^ 2 + x w 3 ^ 2)) • ((ε : ℂ) * w) ^ k := by
   have hO : (fun w : ℂ ↦ ((ε : ℂ) * w) ^ k) =O[cocompact ℂ] fun w ↦ ‖w‖ ^ k :=
@@ -483,8 +507,8 @@ theorem integrable_one_sub_normSq_smul_mul_pow (ε : ℝ) (k : ℕ) :
       rw [norm_pow, norm_mul, mul_pow, norm_pow, norm_norm])
   exact integrable_one_sub_normSq_smul_of_isBigO volume hp hq hsol hlim (by fun_prop) hO
 
-/-- Every moment `∫ Wᵏ dμ_ε` of the dilated flux density of a vortex with `|α| → 1` at infinity is
-integrable. -/
+/-- Every moment $`\int W^k \, d\mu_\varepsilon` of the dilated flux density of a vortex with
+$`|\alpha| \to 1` at infinity is integrable. -/
 private theorem integrable_pow_dilatedFlux (ε : ℝ) (k : ℕ) :
     Integrable (fun W : ℂ ↦ W ^ k) (dilatedFlux x ε) := by
   have hu₀ w := sub_nonneg.2 (normSq_le_one_of_tendsto hp hq hsol hlim w)
@@ -499,8 +523,8 @@ private theorem integrable_pow_dilatedFlux (ε : ℝ) (k : ℕ) :
   rw [ENNReal.toReal_ofReal (mul_nonneg (by positivity) (hu₀ w))]
 
 include hb₁ hb₂ in
-/-- The Newton polynomial of degree `deg D` of the moments of the dilated flux density of a vortex
-with zero divisor `D` is `∏_{a ∈ D} (W - ε a)`. -/
+/-- The Newton polynomial of degree $`\deg D` of the moments of the dilated flux density of a vortex
+with zero divisor {lean}`D` is $`\prod_{a \in D} (W - \varepsilon a)`. -/
 private theorem newtonPolynomial_dilatedFlux {D : Multiset ℂ}
     (hD : IsZeroMultiplicity (sectionValue x) (D.count ·)) (ε : ℝ) :
     newtonPolynomial (fun k ↦ ∫ W, W ^ k ∂dilatedFlux x ε - ∫ W, W ^ k ∂(0 : Measure ℂ))
@@ -520,8 +544,8 @@ private theorem newtonPolynomial_dilatedFlux {D : Multiset ℂ}
   exact newtonPolynomial_integral_one_sub_normSq_smul_mul_pow hb₁ hb₂ hp hq hsol hlim hD _
 
 include hb₁ hb₂ in
-/-- The dilated flux density of a vortex with `|α| → 1` at infinity and zero divisor `D` has mass
-`deg D`. -/
+/-- The dilated flux density of a vortex with $`|\alpha| \to 1` at infinity and zero divisor
+{lean}`D` has mass $`\deg D`. -/
 private theorem measureReal_univ_dilatedFlux {D : Multiset ℂ}
     (hD : IsZeroMultiplicity (sectionValue x) (D.count ·)) (ε : ℝ) :
     (dilatedFlux x ε).real Set.univ = Multiset.card D := by
@@ -535,15 +559,18 @@ private theorem measureReal_univ_dilatedFlux {D : Multiset ℂ}
 
 end DilatedFlux
 
-/-- **One dilated vortex against the moment lemma with small tails.** Let `δ > 0` be a tolerance of
-`TauCeti.exists_forall_abs_integral_sub_sum_roots_le_of_setIntegral_compl_le` for degree `m`,
-radius `R + 1` and accuracy `η`, with `R ≥ 0`. Let `x` be a smooth framed degree-`m` plane vortex
-with zero divisor `D`, with `1 - |α|² ≤ K exp (-ρ / 4)` at distance at least `ρ` from the zeros,
-and let `0 < ε ≤ 1` with `ε |a| ≤ R` for every zero `a`. Let `0 < b` with `8 b (R + 1) ≤ 1`. If
-the tail bound `A ε` of `TauCeti.Vortex.integrable_and_integral_norm_smul_indicator_compl_pow_le`
-outside the disc of radius `R + 1` is at most `δ`, and
-`∫ |∏_{a ∈ D} (ε w - ε a)|² (1 - |α(w)|²) dw ≤ 16 π δ`, then the flux density dilated by `ε` is
-within `η` of the counting measure of `ε D` against every `1`-Lipschitz function bounded by `1`. -/
+/-- *One dilated vortex against the moment lemma with small tails.* Let $`\delta > 0` be a tolerance
+of {name}`TauCeti.exists_forall_abs_integral_sub_sum_roots_le_of_setIntegral_compl_le` for degree
+{lean}`m`, radius $`R + 1` and accuracy {lean}`η`, with $`R \ge 0`. Let {lean}`x` be a smooth framed
+degree-{lean}`m` plane vortex with zero divisor {lean}`D`, with
+$`1 - |\alpha|^2 \le K \exp(-\rho / 4)` at distance at least $`\rho` from the zeros, and let
+$`0 < \varepsilon \le 1` with $`\varepsilon |a| \le R` for every zero $`a`. Let $`0 < b` with
+$`8 b (R + 1) \le 1`. If the tail bound $`A \varepsilon` of
+{name}`TauCeti.Vortex.integrable_and_integral_norm_smul_indicator_compl_pow_le` outside the disc of
+radius $`R + 1` is at most {lean}`δ`, and
+$`\int |\prod_{a \in D} (\varepsilon w - \varepsilon a)|^2 (1 - |\alpha(w)|^2) \, dw \le 16 \pi \delta`,
+then the flux density dilated by {lean}`ε` is within {lean}`η` of the counting measure of
+$`\varepsilon D` against every $`1`-Lipschitz function bounded by $`1`. -/
 private theorem abs_integral_mul_sub_sum_le_of_le {m : ℕ} {R δ η K b : ℝ} (hR₀ : 0 ≤ R)
     (hδ : 0 < δ)
     (hmom : ∀ (μ ν : Measure ℂ) [IsFiniteMeasure μ] [IsFiniteMeasure ν],
@@ -617,19 +644,19 @@ private theorem abs_integral_mul_sub_sum_le_of_le {m : ℕ} {R δ η K b : ℝ} 
   rw [← hI] at h
   exact h
 
-/-- **Dilated plane vortices are close to the counting measures of their dilated zeros.** For
-every degree `m`, radius `R` and accuracy `η > 0` there is `ε₀ > 0` with the following property.
-Let `x` be a smooth plane vortex with the degree-`m` end framing and zero divisor `D`, and let
-`0 < ε ≤ ε₀` with `ε |a| ≤ R` for every zero `a`. Then for every `1`-Lipschitz `f : ℂ → ℝ` bounded
-by `1`,
+/-- *Dilated plane vortices are close to the counting measures of their dilated zeros.* For every
+degree {lean}`m`, radius {lean}`R` and accuracy $`\eta > 0` there is $`\varepsilon_0 > 0` with the
+following property. Let $`x` be a smooth plane vortex with the degree-{lean}`m` end framing and zero
+divisor $`D`, and let $`0 < \varepsilon \le \varepsilon_0` with $`\varepsilon |a| \le R` for every
+zero $`a`. Then for every $`1`-Lipschitz $`f : \mathbb{C} \to \mathbb{R}` bounded by $`1`,
 
-`|∫ f(ε w) (1 - |α(w)|²) / (16π) dw - ∑_{a ∈ D} f(ε a)| ≤ η`,
+$`|\int f(\varepsilon w) (1 - |\alpha(w)|^2) / (16\pi) \, dw - \sum_{a \in D} f(\varepsilon a)| \le \eta`,
 
-the sum running over the zeros with multiplicity. That is, the flux density dilated by `ε` is
-within `η` of the counting measure of the dilated zero divisor `ε D` in the bounded-Lipschitz
-distance. The threshold `ε₀` depends only on `m`, `R` and `η`, not on the vortex or on the
-configuration of its zeros: collisions and every intermediate separation scale of the zeros are
-included. -/
+the sum running over the zeros with multiplicity. That is, the flux density dilated by
+$`\varepsilon` is within {lean}`η` of the counting measure of the dilated zero divisor
+$`\varepsilon D` in the bounded-Lipschitz distance. The threshold $`\varepsilon_0` depends only on
+{lean}`m`, {lean}`R` and {lean}`η`, not on the vortex or on the configuration of its zeros:
+collisions and every intermediate separation scale of the zeros are included. -/
 theorem exists_forall_abs_integral_mul_sub_sum_le (m : ℕ) (R : ℝ) {η : ℝ} (hη : 0 < η) :
     ∃ ε₀ > 0, ∀ (x : ℂ → EuclideanSpace ℝ (Fin 4)) (D : Multiset ℂ), ContDiff ℝ ∞ x →
       (∀ z, equation x z = 0) →

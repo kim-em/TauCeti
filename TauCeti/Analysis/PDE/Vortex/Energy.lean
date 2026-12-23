@@ -7,6 +7,9 @@ module
 
 public import TauCeti.Analysis.PDE.Vortex.Decay
 import TauCeti.Analysis.InnerProductSpace.Laplacian.Integral
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Finite energy of plane vortex solutions
@@ -17,20 +20,20 @@ constructed by the scalar equation to enter the finite-energy framed moduli prob
 Sobolev gauge normalization is chosen.
 
 The covariant Bochner identity, valid also at section zeros, is
-`Δ |α|² = 2 |d_a α|² - (1 - |α|²) |α|² / 4`.
-The integrable modulus defect controls the negative part of this Laplacian. A cutoff argument
-therefore gives integrability of the covariant kinetic energy; the curvature and potential
-terms are controlled directly by the modulus defect. The energy is the existing
-`energyDensity`, with no change of its coefficients and no assertion of a quantized value.
+$`\Delta |\alpha|^2 = 2 |d_a \alpha|^2 - (1 - |\alpha|^2) |\alpha|^2 / 4`. The integrable modulus
+defect controls the negative part of this Laplacian. A cutoff argument therefore gives integrability
+of the covariant kinetic energy; the curvature and potential terms are controlled directly by the
+modulus defect. The energy is the existing {forward_lean (ns := TauCeti.Vortex)}`energyDensity`,
+with no change of its coefficients and no assertion of a quantized value.
 
-Since the Laplacian of an integrable `C²` function integrates to zero, integrating the Bochner
+Since the Laplacian of an integrable $`C^2` function integrates to zero, integrating the Bochner
 identity also evaluates the kinetic energy:
-`∫ (|∇₁ α|² + |∇₂ α|²) = ∫ (1 - |α|²) |α|² / 8`
-(`TauCeti.Vortex.integral_norm_covariantDerivative_sq_add_eq`).
+$`\int (|\nabla_1 \alpha|^2 + |\nabla_2 \alpha|^2) = \int (1 - |\alpha|^2) |\alpha|^2 / 8`
+({forward}`TauCeti.Vortex.integral_norm_covariantDerivative_sq_add_eq`).
 
 ## References
 
-* A. Jaffe and C. H. Taubes, *Vortices and Monopoles*, Birkhäuser, 1980, Chapter III.
+* A. Jaffe and C. H. Taubes, _Vortices and Monopoles_, Birkhäuser, 1980, Chapter III.
 -/
 
 public section
@@ -157,10 +160,12 @@ theorem integrable_covariantDerivative_norm_sq
     dsimp only [s, Pi.add_apply, Pi.div_apply] at hid ⊢
     linarith [hid z])
 
-/-- **The kinetic energy of a plane vortex.** For a `C²` vortex on the whole plane with
-`|α| → 1` at infinity, `∫ (|∇₁ α|² + |∇₂ α|²) = ∫ (1 - |α|²) |α|² / 8`, where `∇ = d + a` is the
-covariant derivative of the section `α`. This is the integrated covariant Bochner identity
-`laplacian_normSq_of_equation_eq_zero`, whose Laplacian term integrates to zero. -/
+/-- *The kinetic energy of a plane vortex.* For a $`C^2` vortex on the whole plane with
+$`|\alpha| \to 1` at infinity,
+$`\int (|\nabla_1 \alpha|^2 + |\nabla_2 \alpha|^2) = \int (1 - |\alpha|^2) |\alpha|^2 / 8`, where
+$`\nabla = d + a` is the covariant derivative of the section $`\alpha`. This is the integrated
+covariant Bochner identity {name}`laplacian_normSq_of_equation_eq_zero`, whose Laplacian term
+integrates to zero. -/
 theorem integral_norm_covariantDerivative_sq_add_eq
     (hb₁ : Differentiable ℝ (fun w ↦ x w 0))
     (hb₂ : Differentiable ℝ (fun w ↦ x w 1))
@@ -207,7 +212,7 @@ theorem integral_norm_covariantDerivative_sq_add_eq
         rw [integral_add (hΔ.div_const 2) hprod, integral_div, h0, zero_div, zero_add]
 
 /-- Every classical plane vortex with unit-modulus section at infinity has finite physical
-energy `∫ (|F_a|² + |d_a α|² + (1 - |α|²)²)`, without assumed derivative decay. -/
+energy $`\int (|F_a|^2 + |d_a \alpha|^2 + (1 - |\alpha|^2)^2)`, without assumed derivative decay. -/
 theorem integrable_energyDensity
     (hb₁ : Differentiable ℝ (fun w ↦ x w 0))
     (hb₂ : Differentiable ℝ (fun w ↦ x w 1))

@@ -12,61 +12,71 @@ import Mathlib.LinearAlgebra.Complex.FiniteDimensional
 import TauCeti.Analysis.PDE.Schrodinger.Stationary
 import TauCeti.Analysis.Sobolev.W1p.Exponential
 import TauCeti.Analysis.Sobolev.WeakDeriv.Laplacian
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# `H²` regularity of weak solutions of the reduced vortex equation
+# $`H^2` regularity of weak solutions of the reduced vortex equation
 
-Let `P` be a complex polynomial of degree `m ≥ 1` and put
+Let $`P` be a complex polynomial of degree $`m \ge 1` and put
 
-`h = ‖P‖² / (1 + ‖P‖²)`,    `g = 2 ‖P'‖² / (1 + ‖P‖²)²`.
+$`h = \|P\|^2 / (1 + \|P\|^2)`,    $`g = 2 \|P'\|^2 / (1 + \|P\|^2)^2`.
 
-A plane vortex with zero divisor `P` is reconstructed from a solution `w` of the reduced equation
+A plane vortex with zero divisor $`P` is reconstructed from a solution $`w` of the reduced equation
 
-`Δw = (exp (2w) h - 1) / 8 + g`,    `w → 0` at infinity
+$`\Delta w = (\exp(2w) h - 1) / 8 + g`,    $`w \to 0` at infinity
 
-(`TauCeti.Vortex.equation_amplitudeField_backgroundAmplitude_add_eq_zero_iff` and
-`TauCeti.Vortex.tendsto_sectionValue_amplitudeField_backgroundAmplitude_add_iff`). Taubes obtains
-`w` as the minimizer in `H¹(ℂ)` of the functional `TauCeti.Vortex.sobolevReducedFunctional`, which
-makes `w` a weak solution: `∫ ⟪∇w, ∇φ⟫ + ∫ ((exp (2w) h - 1) / 8 + g) φ = 0` for every compactly
-supported smooth `φ`. This file proves the first regularity step for such weak solutions.
+({name}`TauCeti.Vortex.equation_amplitudeField_backgroundAmplitude_add_eq_zero_iff` and
+{name}`TauCeti.Vortex.tendsto_sectionValue_amplitudeField_backgroundAmplitude_add_iff`). Taubes
+obtains $`w` as the minimizer in $`H^1(\mathbb{C})` of the functional
+{name}`TauCeti.Vortex.sobolevReducedFunctional`, which makes $`w` a weak solution:
+$`\int \langle \nabla w, \nabla \varphi \rangle + \int ((\exp(2w) h - 1) / 8 + g) \varphi = 0` for
+every compactly supported smooth $`\varphi`. This file proves the first regularity step for such
+weak solutions.
 
-The right-hand side `TauCeti.Vortex.reducedSource P w` is square integrable for every
-`w ∈ H¹(ℂ)` (`TauCeti.Vortex.memLp_reducedSource`). Writing it as
-`h (exp (2w) - 1) / 8 + (g - (1 + ‖P‖²)⁻¹ / 8)`, the first term is square integrable because
-`exp (2w) - 1 ∈ L²(ℂ)` for `w ∈ H¹(ℂ)` (`TauCeti.W1p.memLp_exp_value_sub_one`) and `0 ≤ h ≤ 1`
-(`TauCeti.Vortex.memLp_backgroundWeight_mul_exp_two_mul_sub_one`), and the second by
-`TauCeti.Vortex.memLp_two_mul_norm_derivative_eval_sq_div_sub_inv_div_eight`.
+The right-hand side {forward_lean}`TauCeti.Vortex.reducedSource P w` is square integrable for every
+$`w \in H^1(\mathbb{C})` ({forward}`TauCeti.Vortex.memLp_reducedSource`). Writing it as
+$`h (\exp(2w) - 1) / 8 + (g - (1 + \|P\|^2)^{-1} / 8)`, the first term is square integrable because
+$`\exp (2w) - 1 \in L^2(\mathbb{C})` for $`w \in H^1(\mathbb{C})`
+({name}`TauCeti.W1p.memLp_exp_value_sub_one`) and $`0 \le h \le 1`
+({forward}`TauCeti.Vortex.memLp_backgroundWeight_mul_exp_two_mul_sub_one`), and the second by
+{name}`TauCeti.Vortex.memLp_two_mul_norm_derivative_eval_sq_div_sub_inv_div_eight`.
 
-A weak solution `w ∈ H¹(ℂ)` therefore satisfies `-Δw = -reducedSource P w ∈ L²(ℂ)` weakly, and
-elliptic regularity for weak solutions of `-Δh + P h = g`, here with `P = 0`
-(`TauCeti.mem_realSobolevFunctions_add_two_of_integral_mul_neg_laplacian_add_mul_eq`), puts `w` in
-`H²(ℂ)` (`TauCeti.Vortex.exists_wkp_value_ae_eq_of_forall_integral_reducedSource`). Since
-`H²(ℂ)` embeds in the continuous functions vanishing at infinity (`TauCeti.Wkp.toZeroAtInfty`),
-the weak solution agrees almost everywhere with a continuous function `w` with `w → 0` at infinity
-(`TauCeti.Vortex.exists_zeroAtInftyContinuousMap_ae_eq_of_forall_integral_reducedSource`).
-This is the decay at infinity that gives the reconstructed vortex its degree-`m` end framing; the
-`C²` regularity needed to reconstruct the vortex itself is not treated here.
+A weak solution $`w \in H^1(\mathbb{C})` therefore satisfies $`-\Delta w = -{}`
+{forward_lean (ns := TauCeti.Vortex)}`reducedSource P w` $`{} \in L^2(\mathbb{C})` weakly, and
+elliptic regularity for weak solutions of $`-\Delta h + P h = g`, here with $`P = 0`
+({name}`TauCeti.mem_realSobolevFunctions_add_two_of_integral_mul_neg_laplacian_add_mul_eq`), puts
+$`w` in $`H^2(\mathbb{C})`
+({forward}`TauCeti.Vortex.exists_wkp_value_ae_eq_of_forall_integral_reducedSource`). Since
+$`H^2(\mathbb{C})` embeds in the continuous functions vanishing at infinity
+({name}`TauCeti.Wkp.toZeroAtInfty`), the weak solution agrees almost everywhere with a continuous
+function $`w` with $`w \to 0` at infinity
+({forward}`TauCeti.Vortex.exists_zeroAtInftyContinuousMap_ae_eq_of_forall_integral_reducedSource`).
+This is the decay at infinity that gives the reconstructed vortex its degree-$`m` end framing; the
+$`C^2` regularity needed to reconstruct the vortex itself is not treated here.
 
 ## Main definitions
 
-* `TauCeti.Vortex.reducedSource P w`: the right-hand side `(exp (2w) h - 1) / 8 + g` of the
-  reduced equation.
+* {forward_lean}`TauCeti.Vortex.reducedSource P w`: the right-hand side $`(\exp(2w, h) - 1) / 8 + g`
+  of the reduced equation.
 
 ## Main results
 
-* `TauCeti.Vortex.memLp_backgroundWeight_mul_exp_two_mul_sub_one`: `h (exp (2w) - 1) ∈ L²(ℂ)`
-  for `w ∈ H¹(ℂ)`.
-* `TauCeti.Vortex.memLp_reducedSource`: `reducedSource P w ∈ L²(ℂ)` for `w ∈ H¹(ℂ)`.
-* `TauCeti.Vortex.exists_wkp_value_ae_eq_of_forall_integral_reducedSource`: a weak solution in
-  `H¹(ℂ)` of the reduced equation lies in `H²(ℂ)`.
-* `TauCeti.Vortex.exists_zeroAtInftyContinuousMap_ae_eq_of_forall_integral_reducedSource`: it
-  has a continuous representative vanishing at infinity.
+* {forward}`TauCeti.Vortex.memLp_backgroundWeight_mul_exp_two_mul_sub_one`:
+  $`h (\exp (2w) - 1) \in L^2(\mathbb{C})` for $`w \in H^1(\mathbb{C})`.
+* {forward}`TauCeti.Vortex.memLp_reducedSource`:
+  $`\operatorname{reducedSource}(P, w) \in L^2(\mathbb{C})` for $`w \in H^1(\mathbb{C})`.
+* {forward}`TauCeti.Vortex.exists_wkp_value_ae_eq_of_forall_integral_reducedSource`: a weak solution
+  in $`H^1(\mathbb{C})` of the reduced equation lies in $`H^2(\mathbb{C})`.
+* {forward}`TauCeti.Vortex.exists_zeroAtInftyContinuousMap_ae_eq_of_forall_integral_reducedSource`:
+  it has a continuous representative vanishing at infinity.
 
 ## References
 
-* C. H. Taubes, *Arbitrary N-vortex solutions to the first order Ginzburg-Landau equations*,
+* C. H. Taubes, _Arbitrary N-vortex solutions to the first order Ginzburg-Landau equations_,
   Comm. Math. Phys. 72 (1980), 277–292.
-* A. Jaffe and C. H. Taubes, *Vortices and Monopoles*, Progress in Physics 2, Birkhäuser, 1980,
+* A. Jaffe and C. H. Taubes, _Vortices and Monopoles_, Progress in Physics 2, Birkhäuser, 1980,
   Chapter III, Section 4.
 -/
 
@@ -80,21 +90,23 @@ open Complex MeasureTheory TemperedDistribution Filter Module
 open scoped SchwartzMap RealInnerProductSpace Gradient Laplacian Distributions ZeroAtInfty
   ContDiff
 
-/-- The right-hand side `(exp (2w) h - 1) / 8 + g` of the reduced vortex equation for the zero
-divisor of `P`, where `h = ‖P‖² / (1 + ‖P‖²)` and `g = 2 ‖P'‖² / (1 + ‖P‖²)²`. It is written as
-`h (exp (2w) - 1) / 8 + k`, with `h = TauCeti.Vortex.backgroundWeight` and
-`k = (h - 1) / 8 + g = TauCeti.Vortex.backgroundSource` its value at `w = 0`. -/
+/-- The right-hand side $`(\exp(2w, h) - 1) / 8 + g` of the reduced vortex equation for the zero
+divisor of {lean}`P`, where $`h = \|P\|^2 / (1 + \|P\|^2)` and $`g = 2 \|P'\|^2 / (1 + \|P\|^2)^2`.
+It is written as $`h(\exp(2w) - 1) / 8 + k`, with
+{forward_lean}`h = TauCeti.Vortex.backgroundWeight` and $`k = (h - 1) / 8 + g = {}`
+{name}`TauCeti.Vortex.backgroundSource` its value at $`w = 0`. -/
 def reducedSource (P : Polynomial ℂ) (w : ℂ → ℝ) (z : ℂ) : ℝ :=
   backgroundWeight (P.eval ·) z * (Real.exp (2 * w z) - 1) / 8 + backgroundSource (P.eval ·) z
 
-/-- The defining formula of `TauCeti.Vortex.reducedSource`. -/
+/-- The defining formula of {name}`TauCeti.Vortex.reducedSource`. -/
 theorem reducedSource_def (P : Polynomial ℂ) (w : ℂ → ℝ) (z : ℂ) :
     reducedSource P w z =
       backgroundWeight (P.eval ·) z * (Real.exp (2 * w z) - 1) / 8 +
         backgroundSource (P.eval ·) z := (rfl)
 
-/-- The source of the reduced equation splits as `h (exp (2w) - 1) / 8 + (g - (1 + ‖P‖²)⁻¹ / 8)`,
-where `h = ‖P‖² / (1 + ‖P‖²)` and `g = 2 ‖P'‖² / (1 + ‖P‖²)²`. -/
+/-- The source of the reduced equation splits as
+$`h (\exp(2w) - 1) / 8 + (g - (1 + \|P\|^2)^{-1} / 8)`, where $`h = \|P\|^2 / (1 + \|P\|^2)` and
+$`g = 2 \|P'\|^2 / (1 + \|P\|^2)^2`. -/
 theorem reducedSource_eq_add_sub_inv_div_eight (P : Polynomial ℂ) (w : ℂ → ℝ) (z : ℂ) :
     reducedSource P w z =
       ‖P.eval z‖ ^ 2 / (1 + ‖P.eval z‖ ^ 2) * (Real.exp (2 * w z) - 1) / 8 +
@@ -104,8 +116,8 @@ theorem reducedSource_eq_add_sub_inv_div_eight (P : Polynomial ℂ) (w : ℂ →
   field_simp
   ring
 
-/-- The source of the reduced equation is `(exp (2w) h - 1) / 8 + g`, where
-`h = ‖P‖² / (1 + ‖P‖²)` and `g = 2 ‖P'‖² / (1 + ‖P‖²)²`. -/
+/-- The source of the reduced equation is $`(\exp(2w, h) - 1) / 8 + g`, where
+$`h = \|P\|^2 / (1 + \|P\|^2)` and $`g = 2 \|P'\|^2 / (1 + \|P\|^2)^2`. -/
 theorem reducedSource_eq_exp_mul_sub_one_div_eight_add (P : Polynomial ℂ) (w : ℂ → ℝ) (z : ℂ) :
     reducedSource P w z =
       (Real.exp (2 * w z) * (‖P.eval z‖ ^ 2 / (1 + ‖P.eval z‖ ^ 2)) - 1) / 8 +
@@ -113,9 +125,9 @@ theorem reducedSource_eq_exp_mul_sub_one_div_eight_add (P : Polynomial ℂ) (w :
   simp only [reducedSource_def, backgroundSource_def, backgroundWeight_def, Polynomial.deriv]
   ring
 
-/-- For `w ∈ H¹(ℂ)` and continuous `f`, `h (exp (2w) - 1) ∈ L²(ℂ)`, where
-`h = ‖f‖² / (1 + ‖f‖²) = TauCeti.Vortex.backgroundWeight f`: `exp (2w) - 1 ∈ L²(ℂ)` and
-`0 ≤ h ≤ 1`. -/
+/-- For $`w \in H^1(\mathbb{C})` and continuous {lean}`f`, $`h (\exp (2w) - 1) \in L^2(\mathbb{C})`,
+where $`h = \|f\|^2 / (1 + \|f\|^2) = {}` {lean}`TauCeti.Vortex.backgroundWeight f`:
+$`\exp (2w) - 1 \in L^2(\mathbb{C})` and $`0 \le h \le 1`. -/
 theorem memLp_backgroundWeight_mul_exp_two_mul_sub_one {f : ℂ → ℂ} (hf : Continuous f)
     (u : W1p (volume : Measure ℂ) ⊤ 2) :
     MemLp (fun z ↦ backgroundWeight f z * (Real.exp (2 * W1p.value u z) - 1)) 2 volume := by
@@ -137,8 +149,8 @@ theorem memLp_backgroundWeight_mul_exp_two_mul_sub_one {f : ℂ → ℂ} (hf : C
 
 variable {P : Polynomial ℂ}
 
-/-- **The source of the reduced equation is square integrable.** For a polynomial `P` of positive
-degree and `w ∈ H¹(ℂ)`, `(exp (2w) h - 1) / 8 + g ∈ L²(ℂ)`. -/
+/-- *The source of the reduced equation is square integrable.* For a polynomial {lean}`P` of
+positive degree and $`w \in H^1(\mathbb{C})`, $`(\exp (2w) h - 1) / 8 + g \in L^2(\mathbb{C})`. -/
 theorem memLp_reducedSource (hm : 0 < P.natDegree) (u : W1p (volume : Measure ℂ) ⊤ 2) :
     MemLp (reducedSource P (W1p.value u)) 2 volume := by
   have hfirst :=
@@ -148,10 +160,12 @@ theorem memLp_reducedSource (hm : 0 < P.natDegree) (u : W1p (volume : Measure �
   simp only [Pi.add_apply, reducedSource_eq_add_sub_inv_div_eight, backgroundWeight_def]
   ring
 
-/-- **Weak solutions of the reduced vortex equation lie in `H²`.** Let `P` be a polynomial of
-positive degree and let `w ∈ H¹(ℂ)` be a weak solution of `Δw = (exp (2w) h - 1) / 8 + g`, that is
-`∫ ⟪∇w, ∇φ⟫ + ∫ ((exp (2w) h - 1) / 8 + g) φ = 0` for every compactly supported smooth `φ`. Then
-`w` is the value of an element of `W^{2,2}(ℂ)`. -/
+/-- *Weak solutions of the reduced vortex equation lie in $`H^2`.* Let {lean}`P` be a polynomial of
+positive degree and let $`w \in H^1(\mathbb{C})` be a weak solution of
+$`\Delta w = (\exp(2w) h - 1) / 8 + g`, that is
+$`\int \langle \nabla w, \nabla \varphi \rangle + \int ((\exp(2w) h - 1) / 8 + g) \varphi = 0` for
+every compactly supported smooth $`\varphi`. Then $`w` is the value of an element of
+$`W^{2,2}(\mathbb{C})`. -/
 theorem exists_wkp_value_ae_eq_of_forall_integral_reducedSource (hm : 0 < P.natDegree)
     {u : W1p (volume : Measure ℂ) ⊤ 2}
     (hu : ∀ φ : ℂ → ℝ, ContDiff ℝ ∞ φ → HasCompactSupport φ →
@@ -191,9 +205,10 @@ theorem exists_wkp_value_ae_eq_of_forall_integral_reducedSource (hm : 0 < P.natD
     (Lp.memSobolev_natCast_iff_exists_wkp_value_eq (by norm_num) (by norm_num) 2 v).1 hv
   exact ⟨W, hW.trans hvf⟩
 
-/-- **Weak solutions of the reduced vortex equation are continuous and vanish at infinity.** A
-weak solution `w ∈ H¹(ℂ)` of `Δw = (exp (2w) h - 1) / 8 + g`, for a polynomial `P` of positive
-degree, agrees almost everywhere with a continuous function tending to zero at infinity. -/
+/-- *Weak solutions of the reduced vortex equation are continuous and vanish at infinity.* A weak
+solution $`w \in H^1(\mathbb{C})` of $`\Delta w = (\exp(2w) h - 1) / 8 + g`, for a polynomial
+{lean}`P` of positive degree, agrees almost everywhere with a continuous function tending to zero at
+infinity. -/
 theorem exists_zeroAtInftyContinuousMap_ae_eq_of_forall_integral_reducedSource
     (hm : 0 < P.natDegree) {u : W1p (volume : Measure ℂ) ⊤ 2}
     (hu : ∀ φ : ℂ → ℝ, ContDiff ℝ ∞ φ → HasCompactSupport φ →

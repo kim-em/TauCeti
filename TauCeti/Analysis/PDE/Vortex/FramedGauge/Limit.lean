@@ -11,57 +11,62 @@ import Mathlib.LinearAlgebra.Complex.FiniteDimensional
 import TauCeti.Analysis.Complex.Circle.Basic
 import TauCeti.Analysis.Sobolev.BesselPotential.Embedding
 import TauCeti.Topology.UniformSpace.LocallyUniformConvergence
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Limits of gauges and the closed gauge orbit relation
 
-A gauge `u : ℂ → Circle` is determined by its logarithmic derivative `Im (u⁻¹ du)`
-(`TauCeti.Vortex.gaugeForm`) together with its value at one point, and depends continuously on
-both. On a convex set, two differentiable gauges whose logarithmic derivatives differ by at most
-`C` differ at `z` by at most their difference at `z₀` plus `C ‖z - z₀‖`
-(`TauCeti.Vortex.norm_coe_sub_coe_le_of_norm_gaugeForm_sub_le`). Hence differentiable gauges whose
-logarithmic derivatives converge locally uniformly to a continuous one-form `ω`, and whose values
-converge at one point, converge locally uniformly to a differentiable gauge with logarithmic
-derivative `ω`
-(`TauCeti.Vortex.exists_tendstoLocallyUniformly_of_tendstoLocallyUniformly_gaugeForm`).
+A gauge {forward_lean}`(u : ℂ → Circle)` is determined by its logarithmic derivative
+$`\operatorname{Im}(u^{-1}(du))` ({name}`TauCeti.Vortex.gaugeForm`) together with its value at one
+point, and depends continuously on both. On a convex set, two differentiable gauges whose
+logarithmic derivatives differ by at most $`C` differ at $`z` by at most their difference at $`z_0`
+plus $`C \|z - z_0\|` ({forward}`TauCeti.Vortex.norm_coe_sub_coe_le_of_norm_gaugeForm_sub_le`).
+Hence differentiable gauges whose logarithmic derivatives converge locally uniformly to a continuous
+one-form $`\omega`, and whose values converge at one point, converge locally uniformly to a
+differentiable gauge with logarithmic derivative $`\omega`
+({forward}`TauCeti.Vortex.exists_tendstoLocallyUniformly_of_tendstoLocallyUniformly_gaugeForm`).
 
-For plane vortex fields `x = (b₁, b₂, p, q)`, a gauge carries `x` to `y` exactly when its
-logarithmic derivative is the connection difference `(b₁ - b₁') ds + (b₂ - b₂') dt` and it carries
-the section of `x` to that of `y` (`TauCeti.Vortex.gaugeTransform_eq_iff`). Let continuous fields
-`x` and `y` be locally uniform limits of fields `x i` and `y i = u i · x i`, with differentiable
-gauges `u i`. Then the logarithmic derivatives of the `u i` converge locally uniformly, and:
+For plane vortex fields $`x = (b_1, b_2, p, q)`, a gauge carries $`x` to $`y` exactly when its
+logarithmic derivative is the connection difference $`(b_1 - b_1') ds + (b_2 - b_2') dt` and it
+carries the section of $`x` to that of $`y` ({name}`TauCeti.Vortex.gaugeTransform_eq_iff`). Let
+continuous fields $`x` and $`y` be locally uniform limits of fields $`x_i` and
+$`y i = u i \cdot x i`, with differentiable gauges $`u_i`. Then the logarithmic derivatives of the
+$`u_i` converge locally uniformly, and:
 
-* `x` and `y` are related by a differentiable gauge
-  (`TauCeti.Vortex.exists_gaugeTransform_eq_of_tendstoLocallyUniformly`). No condition on the
-  sections is needed: along an ultrafilter the values of the gauges at one point converge, since
+* $`x` and $`y` are related by a differentiable gauge
+  ({forward}`TauCeti.Vortex.exists_gaugeTransform_eq_of_tendstoLocallyUniformly`). No condition on
+  the sections is needed: along an ultrafilter the values of the gauges at one point converge, since
   the circle is compact.
-* If the section of `x` is nonzero at some point, then the gauges `u i` themselves converge
+* If the section of $`x` is nonzero at some point, then the gauges $`u_i` themselves converge
   locally uniformly to such a gauge
-  (`TauCeti.Vortex.exists_gaugeTransform_eq_and_tendstoLocallyUniformly`).
+  ({forward}`TauCeti.Vortex.exists_gaugeTransform_eq_and_tendstoLocallyUniformly`).
 
-For continuous fields of the affine space `A_m^k` (`TauCeti.Vortex.framedFieldSpace`) with
-`k ≥ 3`, the section is nonzero near infinity and the connection difference is `C¹` by the Sobolev
-embedding, so the limit gauge is `C²` (`TauCeti.Vortex.contDiff_coe_of_contDiff_gaugeForm`) and
-lies in the Sobolev gauge group `G_(k+1)`
-(`TauCeti.Vortex.mem_sobolevGaugeGroup_of_mem_framedFieldSpace`). So the gauges converge locally
-uniformly to an element of `G_(k+1)`
-(`TauCeti.Vortex.exists_mem_sobolevGaugeGroup_gaugeTransform_eq_and_tendstoLocallyUniformly`). The
-orbit relation of `G_(k+1)` on `A_m^k` is therefore closed under locally uniform convergence of
-continuous fields (`TauCeti.Vortex.mem_orbit_sobolevGaugeGroup_of_tendstoLocallyUniformly`). This
-is the input to the Hausdorff property of the quotient `A_m^k / G_(k+1)`: since convergence in
-`H^k` implies uniform convergence of continuous representatives
-(`TauCeti.Vortex.SobolevFieldSpace.tendstoUniformly_of_tendsto`), the orbit relation on the
-continuous fields of `A_m^k` is closed
-(`TauCeti.Vortex.SobolevFieldSpace.isClosed_setOf_exists_gaugeTransform_eq`, in
-`TauCeti.Analysis.PDE.Vortex.FramedGauge.FieldTopology`). The fields `x i`, `y i` and the gauges
-`u i` need not lie in `A_m^k` or `G_(k+1)`.
-Convergence of the gauges in the `H^(k+1)` norm and the slice theorem are not treated here.
+For continuous fields of the affine space $`A_m^k` ({name}`TauCeti.Vortex.framedFieldSpace`) with
+$`k \ge 3`, the section is nonzero near infinity and the connection difference is $`C^1` by the
+Sobolev embedding, so the limit gauge is $`C^2`
+({name}`TauCeti.Vortex.contDiff_coe_of_contDiff_gaugeForm`) and lies in the Sobolev gauge group
+$`G_{k+1}` ({name}`TauCeti.Vortex.mem_sobolevGaugeGroup_of_mem_framedFieldSpace`). So the gauges
+converge locally uniformly to an element of $`G_{k+1}`
+({forward}`TauCeti.Vortex.exists_mem_sobolevGaugeGroup_gaugeTransform_eq_and_tendstoLocallyUniformly`).
+The orbit relation of $`G_{k+1}` on $`A_m^k` is therefore closed under locally uniform convergence
+of continuous fields
+({forward}`TauCeti.Vortex.mem_orbit_sobolevGaugeGroup_of_tendstoLocallyUniformly`). This is the
+input to the Hausdorff property of the quotient $`A_m^k / G_{k+1}`: since convergence in $`H^k`
+implies uniform convergence of continuous representatives
+({name (scope := "TauCeti.Analysis.PDE.Vortex.FramedGauge.FieldTopology")}`TauCeti.Vortex.SobolevFieldSpace.tendstoUniformly_of_tendsto`),
+the orbit relation on the continuous fields of $`A_m^k` is closed
+({name (scope := "TauCeti.Analysis.PDE.Vortex.FramedGauge.FieldTopology")}`TauCeti.Vortex.SobolevFieldSpace.isClosed_setOf_exists_gaugeTransform_eq`,
+in {module -checked}`TauCeti.Analysis.PDE.Vortex.FramedGauge.FieldTopology`). The fields $`x_i`,
+$`y_i` and the gauges $`u_i` need not lie in $`A_m^k` or $`G_{k+1}`. Convergence of the gauges in
+the $`H^{k+1}` norm and the slice theorem are not treated here.
 
 ## References
 
-* A. Jaffe and C. H. Taubes, *Vortices and Monopoles*, Progress in Physics 2, Birkhäuser, 1980,
+* A. Jaffe and C. H. Taubes, _Vortices and Monopoles_, Progress in Physics 2, Birkhäuser, 1980,
   Chapter III.
-* S. K. Donaldson and P. B. Kronheimer, *The Geometry of Four-Manifolds*, Oxford University Press,
+* S. K. Donaldson and P. B. Kronheimer, _The Geometry of Four-Manifolds_, Oxford University Press,
   1990, Section 4.2.
 -/
 
@@ -75,9 +80,9 @@ open Complex Filter Metric Set Topology
 
 variable {ι : Type*} {l : Filter ι}
 
-/-- **Two gauges with close logarithmic derivatives stay close.** On a convex set where the
-logarithmic derivatives of two differentiable gauges differ by at most `C`, the gauges differ at
-`z` by at most their difference at `z₀` plus `C ‖z - z₀‖`. -/
+/-- *Two gauges with close logarithmic derivatives stay close.* On a convex set where the
+logarithmic derivatives of two differentiable gauges differ by at most {lean}`C`, the gauges differ
+at {lean}`z` by at most their difference at {lean}`z₀` plus $`C \|z - z_0\|`. -/
 theorem norm_coe_sub_coe_le_of_norm_gaugeForm_sub_le {u v : ℂ → Circle} {s : Set ℂ}
     (hs : Convex ℝ s) (hu : ∀ w ∈ s, DifferentiableAt ℝ (fun w ↦ (u w : ℂ)) w)
     (hv : ∀ w ∈ s, DifferentiableAt ℝ (fun w ↦ (v w : ℂ)) w) {C : ℝ}
@@ -106,9 +111,9 @@ theorem norm_coe_sub_coe_le_of_norm_gaugeForm_sub_le {u v : ℂ → Circle} {s :
 
 /-- Differentiable gauges whose logarithmic derivatives converge uniformly on a closed ball, and
 whose values at its centre converge, are uniformly Cauchy on that ball. Mathlib's
-`uniformCauchySeqOn_ball_of_fderiv` does not apply directly, because the derivatives
-`du = i u Im (u⁻¹ du)` involve the gauges themselves; the quotients `u i (u j)⁻¹` are estimated by
-`norm_coe_sub_coe_le_of_norm_gaugeForm_sub_le` instead. -/
+{name}`uniformCauchySeqOn_ball_of_fderiv` does not apply directly, because the derivatives
+$`du = i u \operatorname{Im}(u^{-1} du)` involve the gauges themselves; the quotients
+$`u i (u j)^{-1}` are estimated by {name}`norm_coe_sub_coe_le_of_norm_gaugeForm_sub_le` instead. -/
 private theorem uniformCauchySeqOn_closedBall_of_tendstoUniformlyOn_gaugeForm
     {u : ι → ℂ → Circle} (hu : ∀ i, Differentiable ℝ (fun z ↦ (u i z : ℂ)))
     {ω : ℂ → ℂ →L[ℝ] ℝ} {z₀ c : ℂ} {R : ℝ}
@@ -147,9 +152,9 @@ private theorem uniformCauchySeqOn_closedBall_of_tendstoUniformlyOn_gaugeForm
   rw [Pi.zero_apply, dist_zero_left, neg_add_eq_sub, norm_sub_rev]
   linarith
 
-/-- The derivatives `du = (Im (u⁻¹ du)).smulRight (i u)` of gauges converge uniformly on a compact
-set where the gauges and their logarithmic derivatives do, provided the limiting one-form is
-continuous. -/
+/-- The derivatives $`du(v) = \operatorname{Im}(u^{-1} du)(v) \cdot i u` of gauges converge
+uniformly on a compact set where the gauges and their logarithmic derivatives do, provided the
+limiting one-form is continuous. -/
 private theorem tendstoUniformlyOn_fderiv_of_tendstoUniformlyOn {u : ι → ℂ → Circle}
     {f : ℂ → ℂ} {ω : ℂ → ℂ →L[ℝ] ℝ} {K : Set ℂ} (hK : IsCompact K) (hωc : ContinuousOn ω K)
     (hf : TendstoUniformlyOn (fun i z ↦ (u i z : ℂ)) f l K)
@@ -187,11 +192,11 @@ private theorem tendstoUniformlyOn_fderiv_of_tendstoUniformlyOn {u : ι → ℂ 
         gcongr
     _ < ε := by nlinarith [abs_nonneg M]
 
-/-- **Limits of gauges with convergent logarithmic derivatives.** Let `u i` be differentiable
-gauges whose logarithmic derivatives `Im (u i⁻¹ d(u i))` converge locally uniformly to a
-continuous one-form `ω`, and whose values at one point `z₀` converge to `c`. Then the gauges
-converge locally uniformly to a differentiable gauge `v` with logarithmic derivative `ω` and
-`v z₀ = c`. -/
+/-- *Limits of gauges with convergent logarithmic derivatives.* Let $`u_i` be differentiable gauges
+whose logarithmic derivatives $`\operatorname{Im} (u i^{-1} d(u i))` converge locally uniformly to a
+continuous one-form {lean}`ω`, and whose values at one point {lean}`z₀` converge to {lean}`c`. Then
+the gauges converge locally uniformly to a differentiable gauge $`v` with logarithmic derivative
+{lean}`ω` and $`v z_0 = c`. -/
 theorem exists_tendstoLocallyUniformly_of_tendstoLocallyUniformly_gaugeForm [l.NeBot]
     {u : ι → ℂ → Circle} (hu : ∀ i, Differentiable ℝ (fun z ↦ (u i z : ℂ)))
     {ω : ℂ → ℂ →L[ℝ] ℝ} (hω : TendstoLocallyUniformly (fun i ↦ gaugeForm (u i)) ω l)
@@ -277,9 +282,10 @@ private theorem exists_gaugeTransform_eq_of_tendsto_apply [l.NeBot]
   exact (tendsto_sectionValue_of_tendstoLocallyUniformly hy z).congr fun i ↦
     ((gaugeTransform_eq_iff.1 (hxy i) z).2).symm
 
-/-- **The gauge orbit relation is closed under locally uniform limits.** If continuous fields `x`
-and `y` are locally uniform limits of fields `x i` and `y i = u i · x i` related by differentiable
-gauges `u i`, then `x` and `y` are related by a differentiable gauge. -/
+/-- *The gauge orbit relation is closed under locally uniform limits.* If continuous fields
+{lean}`x` and {lean}`y` are locally uniform limits of fields $`x_i` and $`y i = u i \cdot x i`
+related by differentiable gauges $`u_i`, then {lean}`x` and {lean}`y` are related by a
+differentiable gauge. -/
 theorem exists_gaugeTransform_eq_of_tendstoLocallyUniformly [l.NeBot]
     {xs ys : ι → ℂ → EuclideanSpace ℝ (Fin 4)} {us : ι → ℂ → Circle}
     {x y : ℂ → EuclideanSpace ℝ (Fin 4)} (hus : ∀ i, Differentiable ℝ (fun z ↦ (us i z : ℂ)))
@@ -299,10 +305,10 @@ theorem exists_gaugeTransform_eq_of_tendstoLocallyUniformly [l.NeBot]
     (hmono hy) hxc hyc hc
   exact ⟨v, hvd, hv⟩
 
-/-- **Convergence of the gauges between convergent fields.** If continuous fields `x` and `y` are
-locally uniform limits of fields `x i` and `y i = u i · x i` related by differentiable gauges `u i`,
-and the section of `x` is nonzero at some point, then the gauges converge locally uniformly to a
-differentiable gauge `v` with `v · x = y`. -/
+/-- *Convergence of the gauges between convergent fields.* If continuous fields {lean}`x` and
+{lean}`y` are locally uniform limits of fields $`x_i` and $`y i = u i \cdot x i` related by
+differentiable gauges $`u_i`, and the section of {lean}`x` is nonzero at some point, then the gauges
+converge locally uniformly to a differentiable gauge $`v` with $`v \cdot x = y`. -/
 theorem exists_gaugeTransform_eq_and_tendstoLocallyUniformly [l.NeBot]
     {xs ys : ι → ℂ → EuclideanSpace ℝ (Fin 4)} {us : ι → ℂ → Circle}
     {x y : ℂ → EuclideanSpace ℝ (Fin 4)} (hus : ∀ i, Differentiable ℝ (fun z ↦ (us i z : ℂ)))
@@ -322,11 +328,11 @@ theorem exists_gaugeTransform_eq_and_tendstoLocallyUniformly [l.NeBot]
 
 /-! ### The Sobolev gauge group -/
 
-/-- **Limits of Sobolev gauge equivalences.** Let `k ≥ 3` and let `x`, `y` be continuous fields of
-`A_m^k` which are locally uniform limits of fields `x i` and `y i = u i · x i`, related by
-differentiable gauges `u i`. Then the gauges converge locally uniformly to an element `v` of the
-Sobolev gauge group `G_(k+1)` with `v · x = y`. The fields `x i` and `y i` and the gauges `u i`
-need not lie in `A_m^k` or `G_(k+1)`. -/
+/-- *Limits of Sobolev gauge equivalences.* Let $`k \ge 3` and let {lean}`x`, {lean}`y` be
+continuous fields of $`A_m^k` which are locally uniform limits of fields $`x_i` and
+$`y i = u i \cdot x i`, related by differentiable gauges $`u_i`. Then the gauges converge locally
+uniformly to an element $`v` of the Sobolev gauge group $`G_{k+1}` with $`v \cdot x = y`. The fields
+$`x_i` and $`y_i` and the gauges $`u_i` need not lie in $`A_m^k` or $`G_{k+1}`. -/
 theorem exists_mem_sobolevGaugeGroup_gaugeTransform_eq_and_tendstoLocallyUniformly [l.NeBot]
     {k : ℕ} (hk : 2 < k) {f : ContDiffBump (0 : ℝ)} {m : ℕ}
     {xs ys : ι → ℂ → EuclideanSpace ℝ (Fin 4)} {us : ι → ℂ → Circle}
@@ -359,10 +365,11 @@ theorem exists_mem_sobolevGaugeGroup_gaugeTransform_eq_and_tendstoLocallyUniform
     exact_mod_cast contDiff_coe_of_contDiff_gaugeForm hvd hω
   exact mem_sobolevGaugeGroup_of_mem_framedFieldSpace (by omega) hxA hv2 (hv ▸ hyA)
 
-/-- **The orbit relation of `G_(k+1)` on `A_m^k` is closed under locally uniform convergence**,
-`k ≥ 3`: if continuous fields `x`, `y` of `A_m^k` are locally uniform limits of fields `x i` and
-`y i` of `A_m^k` lying in one `G_(k+1)`-orbit, then `x` and `y` lie in one `G_(k+1)`-orbit. The
-instance `Fact (1 < k)` is the one under which `G_(k+1)` acts on `A_m^k`. -/
+/-- *The orbit relation of $`G_{k+1}` on $`A_m^k` is closed under locally uniform convergence*,
+$`k \ge 3`: if continuous fields {lean}`x`, {lean}`y` of $`A_m^k` are locally uniform limits of
+fields $`x_i` and $`y_i` of $`A_m^k` lying in one $`G_{k+1}`-orbit, then {lean}`x` and {lean}`y` lie
+in one $`G_{k+1}`-orbit. The instance {lean}`Fact (1 < k)` is the one under which $`G_{k+1}` acts on
+$`A_m^k`. -/
 theorem mem_orbit_sobolevGaugeGroup_of_tendstoLocallyUniformly [l.NeBot] {k : ℕ} [Fact (1 < k)]
     (hk : 2 < k) {hs : 1 < (k : ℝ) + 1} {f : ContDiffBump (0 : ℝ)} {m : ℕ}
     {xs ys : ι → framedFieldSpace f m k} {x y : framedFieldSpace f m k}

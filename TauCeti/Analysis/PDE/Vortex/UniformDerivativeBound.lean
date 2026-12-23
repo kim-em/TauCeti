@@ -17,111 +17,131 @@ import TauCeti.Analysis.PDE.Regularity.PlanarGradientEstimate
 import TauCeti.Analysis.PDE.Vortex.ModulusBound
 import TauCeti.Analysis.SpecialFunctions.Exp.Deriv
 import TauCeti.Combinatorics.Pigeonhole.Scales
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Uniform derivative bounds for plane vortices
 
-Let `x` be a smooth plane vortex with the degree-`m` end framing, and write `α` for its section, so
-that `|α|² = 4 (p² + q²)` in the coordinates `x = (b₁, b₂, p, q)`. This file proves that the
-gauge-invariant first-order quantities of `x`, the gradient of `|α|²`, the covariant derivative
-`d_a α` and the energy density, and the derivatives of every order of `|α|²`, are bounded on the
-whole plane by constants depending only on `m` (and the order),
-uniformly over all vortices of degree `m`, that is over the whole noncompact space of divisors of
-degree `m`, collisions and clusters of zeros included. The derivatives of `x` itself are not bounded
-uniformly, since a framed gauge transformation changes the connection coefficients `b₁, b₂` and
-the section `α`; but in a suitable framed gauge the section has uniformly bounded derivatives:
+Let $`x` be a smooth plane vortex with the degree-$`m` end framing, and write $`\alpha` for its
+section, so that $`|\alpha|^2 = 4 (p^2 + q^2)` in the coordinates $`x = (b_1, b_2, p, q)`. This file
+proves that the gauge-invariant first-order quantities of $`x`, the gradient of $`|\alpha|^2`, the
+covariant derivative $`d_a \alpha` and the energy density, and the derivatives of every order of
+$`|\alpha|^2`, are bounded on the whole plane by constants depending only on $`m` (and the order),
+uniformly over all vortices of degree $`m`, that is over the whole noncompact space of divisors of
+degree $`m`, collisions and clusters of zeros included. The derivatives of $`x` itself are not
+bounded uniformly, since a framed gauge transformation changes the connection coefficients
+$`b_1, b_2` and the section $`\alpha`; but in a suitable framed gauge the section has uniformly
+bounded derivatives:
 
-* `|∇ |α|²| ≤ K |α|`, so in particular `|∇ |α|²| ≤ K`
-  (`TauCeti.Vortex.exists_norm_fderiv_normSq_le_mul_norm_sectionValue`,
-  `TauCeti.Vortex.exists_norm_fderiv_normSq_le`);
-* `|d_a α (v)| ≤ K |v|` (`TauCeti.Vortex.exists_norm_covariantDerivative_le`);
-* the energy density `|F_a|² + |d_a α|² + (1 - |α|²)²` is at most `K`
-  (`TauCeti.Vortex.exists_energyDensity_le`);
-* for every order `n`, `‖Dⁿ |α|²‖ ≤ K` (`TauCeti.Vortex.exists_norm_iteratedFDeriv_normSq_le`);
-* some framed gauge transform `g • x` has `‖Dⁿ α_{g • x}‖ ≤ Kₙ` for every order `n`, one gauge for
-  all orders (`TauCeti.Vortex.exists_norm_iteratedFDeriv_sectionValue_framedGaugeGroup_smul_le`).
+* $`|\nabla |\alpha|^2| \le K |\alpha|`, so in particular $`|\nabla |\alpha|^2| \le K`
+  ({forward}`TauCeti.Vortex.exists_norm_fderiv_normSq_le_mul_norm_sectionValue`,
+  {forward}`TauCeti.Vortex.exists_norm_fderiv_normSq_le`);
+* $`|d_a \alpha (v)| \le K |v|` ({forward}`TauCeti.Vortex.exists_norm_covariantDerivative_le`);
+* the energy density $`|F_a|^2 + |d_a \alpha|^2 + (1 - |\alpha|^2)^2` is at most $`K`
+  ({forward}`TauCeti.Vortex.exists_energyDensity_le`);
+* for every order $`n`, $`\|D^n |\alpha|^2\| \le K`
+  ({forward}`TauCeti.Vortex.exists_norm_iteratedFDeriv_normSq_le`);
+* some framed gauge transform $`g \cdot x` has $`\|D^n \alpha_{g \cdot x}\| \le K_n` for every order
+  $`n`, one gauge for all orders
+  ({forward}`TauCeti.Vortex.exists_norm_iteratedFDeriv_sectionValue_framedGaugeGroup_smul_le`).
 
 Away from the zeros these bounds also follow from the exponential decay of
-`TauCeti.Analysis.PDE.Vortex.UniformDerivativeDecay`, which holds at a fixed distance from the
-zeros; the point here is the region near the zeros, where `log |α|²` is singular and two zeros may
-be arbitrarily close.
+{module -checked}`TauCeti.Analysis.PDE.Vortex.UniformDerivativeDecay`, which holds at a fixed
+distance from the zeros; the point here is the region near the zeros, where $`\log |\alpha|^2` is
+singular and two zeros may be arbitrarily close.
 
-**The argument.** By `TauCeti.Vortex.exists_framedGaugeGroup_smul_amplitudeField_eq`, up to a framed
-gauge `α = exp u · f` with `f(w) = ∏_{a ∈ D} (w - a)` and `Δ u = (exp (2 u) |f|² - 1) / 8`, so that
-`|α|² = exp (2 u) |f|² ≤ 1` and `|Δ u| ≤ 1 / 8`. Fix a point `z₀`. Of the `m + 1` disjoint annuli
-`4ᵏ ≤ |w - z₀| < 4ᵏ⁺¹`, `k ≤ m`, one contains no zero; let `R = 4ᵏ` be its inner radius. Split the
-zeros into those `N` with `|a - z₀| < R` and those `F` with `|a - z₀| ≥ 4 R`, and absorb the far
-factor into the amplitude: on the disc of radius `4 R` about `z₀`,
+*The argument.* By {name}`TauCeti.Vortex.exists_framedGaugeGroup_smul_amplitudeField_eq`, up to a
+framed gauge $`\alpha = \exp u \cdot f` with $`f(w) = \prod_{a \in D} (w - a)` and
+$`\Delta u = (\exp (2 u) |f|^2 - 1) / 8`, so that $`|\alpha|^2 = \exp (2 u) |f|^2 \le 1` and
+$`|\Delta u| \le 1 / 8`. Fix a point $`z_0`. Of the $`m + 1` disjoint annuli
+$`4^k \le |w - z_0| < 4^{k+1}`, $`k \le m`, one contains no zero; let $`R = 4^k` be its inner
+radius. Split the zeros into those $`N` with $`|a - z_0| < R` and those $`F` with
+$`|a - z_0| \ge 4 R`, and absorb the far factor into the amplitude: on the disc of radius $`4 R`
+about $`z_0`,
 
-`U = u + log |∏_{a ∈ F} (w - a)|`
+$`U = u + \log |\prod_{a \in F} (w - a)|`
 
-is smooth, has the Laplacian of `u`, and `|α|² = exp (2 U) |f_N|²` with
-`f_N(w) = ∏_{a ∈ N} (w - a)`.
-On the circle of radius `3 R` the near zeros are at distance between `2 R` and `4 R`, and the far
-ones at distance at least `R`. There `exp (2 U) ≤ |α|² ≤ 1` since `|f_N| ≥ 1`, and the lower
-bound of `TauCeti.Vortex.prod_div_le_exp_two_mul_mul_norm_prod_sq` gives
-`exp (2 U) ≥ (16 R² + 16 m + 1)⁻ᵐ`. The maximum principle carries these bounds into the disc, for
-the subharmonic `U + |w - z₀|² / 32` and the superharmonic `U`, and the interior gradient estimate
-for Poisson's equation (`TauCeti.norm_fderiv_le_of_abs_le_of_abs_laplacian_le`) bounds `∇U (z₀)`.
-With Cauchy's estimate for `f_N'`, the product rule for `exp (2 U) |f_N|²` gives
-`|∇ |α|²| (z₀) ≤ K(m, R) |α(z₀)|`. Since `R` takes only the values `4ᵏ`, `k ≤ m`, the constant
-depends only on `m`. Since `4 |α|² |d_a α (1)|² ≤ 2 |∇ |α|²|²`
-(`TauCeti.Vortex.mul_sq_norm_covariantDerivative_one_le`), `|d_a α|` is bounded where `α ≠ 0`, and
-at the finitely many zeros by continuity.
+is smooth, has the Laplacian of $`u`, and $`|\alpha|^2 = \exp (2 U) |f_N|^2` with
+$`f_N(w) = \prod_{a \in N} (w - a)`. On the circle of radius $`3 R` the near zeros are at distance
+between $`2 R` and $`4 R`, and the far ones at distance at least $`R`. There
+$`\exp (2 U) \le |\alpha|^2 \le 1` since $`|f_N| \ge 1`, and the lower bound of
+{name}`TauCeti.Vortex.prod_div_le_exp_two_mul_mul_norm_prod_sq` gives
+$`\exp (2 U) \ge (16 R^2 + 16 m + 1)^{-m}`. The maximum principle carries these bounds into the
+disc, for the subharmonic $`U + |w - z_0|^2 / 32` and the superharmonic $`U`, and the interior
+gradient estimate for Poisson's equation
+({name}`TauCeti.norm_fderiv_le_of_abs_le_of_abs_laplacian_le`) bounds $`\nabla U (z_0)`. With
+Cauchy's estimate for $`f_N'`, the product rule for $`\exp (2 U) |f_N|^2` gives
+$`|\nabla |\alpha|^2| (z_0) \le K(m, R) |\alpha(z_0)|`. Since $`R` takes only the values $`4^k`,
+$`k \le m`, the constant depends only on $`m`. Since
+$`4 |\alpha|^2 |d_a \alpha (1)|^2 \le 2 |\nabla |\alpha|^2|^2`
+({name}`TauCeti.Vortex.mul_sq_norm_covariantDerivative_one_le`), $`|d_a \alpha|` is bounded where
+$`\alpha \ne 0`, and at the finitely many zeros by continuity.
 
-**Higher orders.** On the disc of radius `4 R` the absorbed amplitude solves
-`Δ U = (exp (2 U) |f_N|² - 1) / 8`, and `|U|` is bounded on the closed disc of radius `3 R`. Every
-derivative of `|f_N|²` is bounded there in terms of `m` and `R` alone, since the near zeros lie
-within `R` of `z₀` (`TauCeti.exists_norm_iteratedFDeriv_sq_norm_prod_sub_le`). If the derivatives
-of `U` of order at most `n` are bounded on a closed disc about `z₀`, the Leibniz and Faà di Bruno
-bounds bound the derivative of order `n` of the right side of the equation there, and the
-interior estimate for Poisson's equation
-(`TauCeti.norm_iteratedFDeriv_succ_le_of_norm_iteratedFDeriv_laplacian_le`) bounds the derivative
-of order `n + 1` of `U` on a smaller disc. The radii `2 R + R / 2 ⁿ` stay above `2 R`, so by
-induction every derivative of `U` at `z₀` is bounded by a constant depending only on `m`, `R` and
-the order, and then so is every derivative of `|α|² = exp (2 U) |f_N|²` at `z₀`. These are the
-bounds on the derivatives of `|α|²` that the comparison of a split vortex with its clusters takes
-as hypotheses (`TauCeti.Vortex.exists_forall_le_norm_iteratedFDeriv_log_norm_sq_le_mul_exp`).
+*Higher orders.* On the disc of radius $`4 R` the absorbed amplitude solves
+$`\Delta U = (\exp (2 U) |f_N|^2 - 1) / 8`, and $`|U|` is bounded on the closed disc of radius
+$`3 R`. Every derivative of $`|f_N|^2` is bounded there in terms of $`m` and $`R` alone, since the
+near zeros lie within $`R` of $`z_0`
+({name}`TauCeti.exists_norm_iteratedFDeriv_sq_norm_prod_sub_le`). If the derivatives of $`U` of
+order at most $`n` are bounded on a closed disc about $`z_0`, the Leibniz and Faà di Bruno bounds
+bound the derivative of order $`n` of the right side of the equation there, and the interior
+estimate for Poisson's equation
+({name}`TauCeti.norm_iteratedFDeriv_succ_le_of_norm_iteratedFDeriv_laplacian_le`) bounds the
+derivative of order $`n + 1` of $`U` on a smaller disc. The radii $`2 R + R / 2^n` stay above
+$`2 R`, so by induction every derivative of $`U` at $`z_0` is bounded by a constant depending only
+on $`m`, $`R` and the order, and then so is every derivative of $`|\alpha|^2 = \exp (2 U) |f_N|^2`
+at $`z_0`. These are the bounds on the derivatives of $`|\alpha|^2` that the comparison of a split
+vortex with its clusters takes as hypotheses
+({name (scope := "TauCeti.Analysis.PDE.Vortex.Cluster.HigherDerivative")}`TauCeti.Vortex.exists_forall_le_norm_iteratedFDeriv_log_norm_sq_le_mul_exp`).
 
-**The section in the amplitude gauge.** In the gauge of the amplitude form the section is
-`α = exp u · f` itself. At `z₀`, divide the factor `w - a` of each far zero by its value `z₀ - a`:
-with `κ = ∏_{a ∈ F} (z₀ - a)` this writes `f = κ p` for the polynomial
-`p(w) = ∏_{a ∈ N} (w - a) ∏_{a ∈ F} (z₀ - a)⁻¹ (w - a)`, whose factors have slopes at most one
-and are at most `4 R` on the disc of radius `3 R`
-(`TauCeti.exists_norm_iteratedFDeriv_prod_map_comp_mul_sub_le`). Then
-`α = (κ / |κ|) exp V · p` on the whole plane, for `V = u + log |κ|`. This amplitude solves
-`Δ V = (exp (2 V) |p|² - 1) / 8` and differs from the absorbed amplitude `U` by the logarithm of
-the far factors of `p`, which lie between `1 / 4` and `4` in norm, so `V` is bounded on the disc of
-radius `3 R`. The bootstrap above bounds the derivatives of `V` at `z₀`, and the Leibniz rule those
-of `exp V · p`. These are the bounds on the derivatives of the cluster sections that the
-comparison of a split vortex with its clusters takes as hypotheses
-(`TauCeti.Vortex.exists_norm_iteratedFDeriv_gaugeTransform_sub_mulField_le_mul_exp`).
+*The section in the amplitude gauge.* In the gauge of the amplitude form the section is
+$`\alpha = \exp u \cdot f` itself. At $`z_0`, divide the factor $`w - a` of each far zero by its
+value $`z_0 - a`: with $`\kappa = \prod_{a \in F} (z_0 - a)` this writes $`f = \kappa p` for the
+polynomial $`p(w) = \prod_{a \in N} (w - a) \prod_{a \in F} (z_0 - a)^{-1} (w - a)`, whose factors
+have slopes at most one and are at most $`4 R` on the disc of radius $`3 R`
+({name}`TauCeti.exists_norm_iteratedFDeriv_prod_map_comp_mul_sub_le`). Then
+$`\alpha = (\kappa / |\kappa|) \exp V \cdot p` on the whole plane, for $`V = u + \log |\kappa|`.
+This amplitude solves $`\Delta V = (\exp (2 V) |p|^2 - 1) / 8` and differs from the absorbed
+amplitude $`U` by the logarithm of the far factors of $`p`, which lie between $`1 / 4` and $`4` in
+norm, so $`V` is bounded on the disc of radius $`3 R`. The bootstrap above bounds the derivatives of
+$`V` at $`z_0`, and the Leibniz rule those of $`\exp V \cdot p`. These are the bounds on the
+derivatives of the cluster sections that the comparison of a split vortex with its clusters takes as
+hypotheses
+({name (scope := "TauCeti.Analysis.PDE.Vortex.Cluster.HigherDerivative")}`TauCeti.Vortex.exists_norm_iteratedFDeriv_gaugeTransform_sub_mulField_le_mul_exp`).
 
 ## Main results
 
-All in the namespace `TauCeti.Vortex`, for a degree `m`, with a constant `K` depending only on `m`,
-for every smooth plane vortex `x` with the degree-`m` end framing and every point `z`:
+All in the namespace TauCeti.Vortex, for a degree $`m`, with a constant $`K` depending only on
+$`m`, for every smooth plane vortex $`x` with the degree-$`m` end framing and every point $`z`:
 
-* `exists_norm_fderiv_normSq_le_mul_norm_sectionValue`: `|∇ |α|²| (z) ≤ K |α(z)|`.
-* `exists_norm_fderiv_normSq_le`: `|∇ |α|²| (z) ≤ K`.
-* `exists_norm_covariantDerivative_le`: `|d_a α (v)| ≤ K |v|` at `z`.
-* `exists_energyDensity_le`: the energy density at `z` is at most `K`.
-* `exists_norm_iteratedFDeriv_normSq_le`: for every order `n`, `‖Dⁿ |α|²‖ (z) ≤ K`, with `K`
-  depending only on `m` and `n`.
-* `exists_norm_iteratedFDeriv_sectionValue_framedGaugeGroup_smul_le`: some smooth framed gauge
-  transform `g • x` has `‖Dⁿ α_{g • x}‖ (z) ≤ Kₙ` for every order `n` and all `z`, with `Kₙ`
-  depending only on `m` and `n` and the gauge `g` independent of `n`.
+* {forward (full := TauCeti.Vortex.exists_norm_fderiv_normSq_le_mul_norm_sectionValue)}`exists_norm_fderiv_normSq_le_mul_norm_sectionValue`:
+  $`|\nabla |\alpha|^2| (z) \le K |\alpha(z)|`.
+* {forward (full := TauCeti.Vortex.exists_norm_fderiv_normSq_le)}`exists_norm_fderiv_normSq_le`:
+  $`|\nabla |\alpha|^2| (z) \le K`.
+* {forward (full := TauCeti.Vortex.exists_norm_covariantDerivative_le)}`exists_norm_covariantDerivative_le`:
+  $`|d_a \alpha (v)| \le K |v|` at $`z`.
+* {forward (full := TauCeti.Vortex.exists_energyDensity_le)}`exists_energyDensity_le`: the energy
+  density at $`z` is at most $`K`.
+* {forward (full := TauCeti.Vortex.exists_norm_iteratedFDeriv_normSq_le)}`exists_norm_iteratedFDeriv_normSq_le`:
+  for every order $`n`, $`\|D^n |\alpha|^2\| (z) \le K`, with $`K` depending only on $`m` and $`n`.
+* {forward (full := TauCeti.Vortex.exists_norm_iteratedFDeriv_sectionValue_framedGaugeGroup_smul_le)}`exists_norm_iteratedFDeriv_sectionValue_framedGaugeGroup_smul_le`:
+  some smooth framed gauge transform $`g \cdot x` has $`\|D^n \alpha_{g \cdot x}\| (z) \le K_n` for
+  every order $`n` and all $`z`, with $`K_n` depending only on $`m` and $`n` and the gauge $`g`
+  independent of $`n`.
 
-The disc bound behind them is public as well: `abs_add_log_norm_prod_sub_le` bounds the absorbed
-amplitude `U` on the disc of radius `3 R` by a constant depending only on `card D` and `R`.
+The disc bound behind them is public as well:
+{forward (full := TauCeti.Vortex.abs_add_log_norm_prod_sub_le)}`abs_add_log_norm_prod_sub_le` bounds
+the absorbed amplitude $`U` on the disc of radius $`3 R` by a constant depending only on
+$`\operatorname{card} D` and $`R`.
 
 ## References
 
-* A. Jaffe and C. H. Taubes, *Vortices and Monopoles*, Progress in Physics 2, Birkhäuser, 1980,
+* A. Jaffe and C. H. Taubes, _Vortices and Monopoles_, Progress in Physics 2, Birkhäuser, 1980,
   Chapter III.
-* C. H. Taubes, *Arbitrary N-vortex solutions to the first order Ginzburg–Landau equations*,
+* C. H. Taubes, _Arbitrary N-vortex solutions to the first order Ginzburg–Landau equations_,
   Comm. Math. Phys. 72 (1980), 277–292.
-* D. Gilbarg, N. S. Trudinger, *Elliptic Partial Differential Equations of Second Order*,
+* D. Gilbarg, N. S. Trudinger, _Elliptic Partial Differential Equations of Second Order_,
   Theorem 3.1 and Section 3.4.
 -/
 
@@ -136,10 +156,11 @@ open scoped ContDiff
 
 /-! ### Absorbing the far zeros into the amplitude -/
 
-/-- **The lower bound on the boundary circle.** Let `u` solve the regularized scalar equation for
-the divisor `N + F`, of degree `m`, and let `M ≥ 1`. At a point `w` where `∏_{a ∈ N} (w - a) ≠ 0`,
-the points of `N` are at distance at most `√M` and those of `F` at distance at least one, the
-absorbed amplitude is at least `-(m / 2) log (M + 16 m + 1)`. -/
+/-- *The lower bound on the boundary circle.* Let {lean}`u` solve the regularized scalar equation
+for the divisor $`N + F`, of degree $`m`, and let $`M \ge 1`. At a point {lean}`w` where
+$`\prod_{a \in N} (w - a) \ne 0`, the points of {lean}`N` are at distance at most $`\sqrt{M}` and
+those of {lean}`F` at distance at least one, the absorbed amplitude is at least
+$`-(m / 2) \log (M + 16 m + 1)`. -/
 private theorem neg_le_add_log_norm_prod_sub {N F : Multiset ℂ} {u : ℂ → ℝ}
     (hu : ContDiff ℝ 2 u)
     (hΔ : ∀ z, Δ u z =
@@ -174,17 +195,17 @@ private theorem neg_le_add_log_norm_prod_sub {N F : Multiset ℂ} {u : ℂ → �
   rw [Real.log_pow] at h6
   linarith
 
-/-- The bound of `abs_add_log_norm_prod_sub_le` on the absorbed amplitude, for a divisor of degree
-`m` and the radius `R`. -/
+/-- The bound of {forward}`abs_add_log_norm_prod_sub_le` on the absorbed amplitude, for a divisor of
+degree {lean}`m` and the radius {lean}`R`. -/
 private def amplitudeBound (m : ℕ) (R : ℝ) : ℝ :=
   m / 2 * Real.log (16 * R ^ 2 + (16 * m + 1)) + 9 * R ^ 2 / 32
 
 private theorem amplitudeBound_nonneg (m : ℕ) {R : ℝ} (hR : 1 ≤ R) : 0 ≤ amplitudeBound m R :=
   add_nonneg (mul_nonneg (by positivity) (Real.log_nonneg (by nlinarith))) (by positivity)
 
-/-- The absorbed amplitude `u + log |∏_{a ∈ F} (w - a)|` has the Laplacian of `u` off the points of
-`F`, which is `(exp (2 u) |f|² - 1) / 8` when `u` solves the regularized scalar equation for
-`N + F`. -/
+/-- The absorbed amplitude $`u + \log |\prod_{a \in F} (w - a)|` has the Laplacian of {lean}`u` off
+the points of {lean}`F`, which is $`(\exp (2 u) |f|^2 - 1) / 8` when {lean}`u` solves the
+regularized scalar equation for $`N + F`. -/
 private theorem laplacian_add_log_norm_prod_sub_eq {N F : Multiset ℂ} {u : ℂ → ℝ}
     (hu : ContDiff ℝ ∞ u)
     (hΔ : ∀ z, Δ u z =
@@ -195,9 +216,9 @@ private theorem laplacian_add_log_norm_prod_sub_eq {N F : Multiset ℂ} {u : ℂ
   rw [(hu.contDiffAt.of_le (by simp)).laplacian_add ((contDiffAt_log_norm_prod_sub hw).of_le
     (by simp)), (harmonicAt_log_norm_prod_sub hw).2.self_of_nhds, Pi.zero_apply, add_zero, hΔ]
 
-/-- The absorbed amplitude `u + log |∏_{a ∈ F} (w - a)|` has the Laplacian of `u` off the points of
-`F`, which lies in `[-1 / 8, 0]` when `u` solves the regularized scalar equation for `N + F` with
-`exp (2 u) |f|² ≤ 1`. -/
+/-- The absorbed amplitude $`u + \log |\prod_{a \in F} (w - a)|` has the Laplacian of {lean}`u` off
+the points of {lean}`F`, which lies in $`[-1 / 8, 0]` when {lean}`u` solves the regularized scalar
+equation for $`N + F` with $`\exp (2 u) |f|^2 \le 1`. -/
 private theorem laplacian_add_log_norm_prod_sub_mem_Icc {N F : Multiset ℂ} {u : ℂ → ℝ}
     (hu : ContDiff ℝ ∞ u)
     (hΔ : ∀ z, Δ u z =
@@ -210,8 +231,9 @@ private theorem laplacian_add_log_norm_prod_sub_mem_Icc {N F : Multiset ℂ} {u 
   constructor <;> nlinarith [hle w, Real.exp_pos (2 * u w),
     sq_nonneg ‖((N + F).map fun a ↦ w - a).prod‖]
 
-/-- On the circle of radius `3 R` about `z₀`, the points within `R` of `z₀` are at distance between
-`1` and `4 R`, and the points at distance at least `4 R` from `z₀` are at distance at least one. -/
+/-- On the circle of radius $`3 R` about {lean}`z₀`, the points within {lean}`R` of {lean}`z₀` are
+at distance between $`1` and $`4 R`, and the points at distance at least $`4 R` from {lean}`z₀` are
+at distance at least one. -/
 private theorem dist_bounds_of_mem_sphere {N F : Multiset ℂ} {z₀ w : ℂ} {R : ℝ} (hR : 1 ≤ R)
     (hN : ∀ a ∈ N, ‖z₀ - a‖ < R) (hF : ∀ a ∈ F, 4 * R ≤ ‖z₀ - a‖) (hw : w ∈ sphere z₀ (3 * R)) :
     (∀ a ∈ N, 1 ≤ ‖w - a‖ ∧ ‖w - a‖ ^ 2 ≤ 16 * R ^ 2) ∧ ∀ a ∈ F, 1 ≤ ‖w - a‖ := by
@@ -226,11 +248,12 @@ private theorem dist_bounds_of_mem_sphere {N F : Multiset ℂ} {z₀ w : ℂ} {R
     rw [norm_sub_rev z₀ w] at this
     linarith [hF a ha]
 
-/-- **Two-sided bound for the absorbed amplitude.** Let `u` solve the regularized scalar equation
-for the divisor `N + F`, of degree `m`, with `exp (2 u) |f|² ≤ 1`. Let `R ≥ 1`, let the points of
-`N` be within `R` of `z₀` and those of `F` at distance at least `4 R`. Then on the closed disc of
-radius `3 R` about `z₀` the absorbed amplitude `U = u + log |∏_{a ∈ F} (w - a)|` satisfies
-`|U| ≤ (m / 2) log (16 R² + 16 m + 1) + 9 R² / 32`. -/
+/-- *Two-sided bound for the absorbed amplitude.* Let {lean}`u` solve the regularized scalar
+equation for the divisor $`N + F`, of degree $`m`, with $`\exp (2 u) |f|^2 \le 1`. Let $`R \ge 1`,
+let the points of {lean}`N` be within {lean}`R` of {lean}`z₀` and those of {lean}`F` at distance at
+least $`4 R`. Then on the closed disc of radius $`3 R` about {lean}`z₀` the absorbed amplitude
+$`U = u + \log |\prod_{a \in F} (w - a)|` satisfies
+$`|U| \le (m / 2) \log (16 R^2 + 16 m + 1) + 9 R^2 / 32`. -/
 theorem abs_add_log_norm_prod_sub_le {N F : Multiset ℂ} {u : ℂ → ℝ}
     (hu : ContDiff ℝ ∞ u)
     (hΔ : ∀ z, Δ u z =
@@ -285,9 +308,10 @@ theorem abs_add_log_norm_prod_sub_le {N F : Multiset ℂ} {u : ℂ → ℝ}
     nlinarith [mul_nonneg (Nat.cast_nonneg (Multiset.card (N + F)) : (0 : ℝ) ≤ _) hlog,
       sq_nonneg ‖w - z₀‖]
 
-/-- **The gradient of the absorbed amplitude.** Under the hypotheses of
-`abs_add_log_norm_prod_sub_le`, the gradient of `U = u + log |∏_{a ∈ F} (w - a)|` at `z₀` is at
-most `8 ε / R + 340 R / 8`, `ε = amplitudeBound m R`, by the interior gradient estimate for
+/-- *The gradient of the absorbed amplitude.* Under the hypotheses of
+{name}`abs_add_log_norm_prod_sub_le`, the gradient of $`U = u + \log |\prod_{a \in F} (w - a)|` at
+{lean}`z₀` is at most $`8 \varepsilon / R + 340 R / 8`,
+$`\varepsilon = \operatorname{amplitudeBound}(m, R)`, by the interior gradient estimate for
 Poisson's equation. -/
 private theorem norm_fderiv_add_log_norm_prod_sub_le {N F : Multiset ℂ} {u : ℂ → ℝ}
     (hu : ContDiff ℝ ∞ u)
@@ -313,8 +337,8 @@ private theorem norm_fderiv_add_log_norm_prod_sub_le {N F : Multiset ℂ} {u : �
 
 /-! ### The local estimate -/
 
-/-- The constant of the local estimate at a point whose annulus of radii `R` and `4 R` contains no
-zero of a divisor of degree `m`. -/
+/-- The constant of the local estimate at a point whose annulus of radii {lean}`R` and $`4 R`
+contains no zero of a divisor of degree {lean}`m`. -/
 private def localBound (m : ℕ) (R : ℝ) : ℝ :=
   2 * (Real.exp (amplitudeBound m R) * ((2 * R) ^ m / R) + 8 * amplitudeBound m R / R +
     340 * (1 / 8) * R)
@@ -325,8 +349,8 @@ private theorem localBound_nonneg (m : ℕ) {R : ℝ} (hR : 1 ≤ R) : 0 ≤ loc
   unfold localBound
   positivity
 
-/-- If no point of `D` lies in the annulus `R ≤ |z₀ - a| < 4 R`, then `D` splits into the points
-within `R` of `z₀` and those at distance at least `4 R`. -/
+/-- If no point of {lean}`D` lies in the annulus $`R \le |z_0 - a| < 4 R`, then {lean}`D` splits
+into the points within {lean}`R` of {lean}`z₀` and those at distance at least $`4 R`. -/
 private theorem exists_eq_add_of_annulus {D : Multiset ℂ} {z₀ : ℂ} {R : ℝ}
     (hann : ∀ a ∈ D, ¬(R ≤ ‖z₀ - a‖ ∧ ‖z₀ - a‖ < 4 * R)) :
     ∃ N F : Multiset ℂ, D = N + F ∧ (∀ a ∈ N, ‖z₀ - a‖ < R) ∧ ∀ a ∈ F, 4 * R ≤ ‖z₀ - a‖ :=
@@ -336,10 +360,13 @@ private theorem exists_eq_add_of_annulus {D : Multiset ℂ} {z₀ : ℂ} {R : �
       by_contra h
       exact hann a haD ⟨not_lt.1 ha, not_le.1 h⟩⟩
 
-/-- **The local estimate.** Let `u` solve the regularized scalar equation
-`Δ u = (exp (2 u) |f|² - 1) / 8`, `f(w) = ∏_{a ∈ D} (w - a)`, with `u + m log |z| → 0` at infinity
-and `exp (2 u) |f|² ≤ 1`. If no point of `D` lies in the annulus `R ≤ |z₀ - a| < 4 R`, `R ≥ 1`, then
-`|∇ (exp (2 u) |f|²)| (z₀) ≤ localBound m R · exp (u (z₀)) |f(z₀)|`, `m = card D`. -/
+/-- *The local estimate.* Let {lean}`u` solve the regularized scalar equation
+$`\Delta u = (\exp (2 u) |f|^2 - 1) / 8`, $`f(w) = \prod_{a \in D} (w - a)`, with
+$`u + m \log |z| \to 0` at infinity and $`\exp (2 u) |f|^2 \le 1`. If no point of {lean}`D` lies in
+the annulus $`R \le |z_0 - a| < 4 R`, $`R \ge 1`, then
+$`|\nabla (\exp (2 u) |f|^2)| (z_0) \le \operatorname{localBound}(m, R) \cdot \exp (u (z_0)) |f(z_0)|`,
+$`m = \operatorname{card} D`.
+-/
 private theorem norm_fderiv_le_localBound_mul {D : Multiset ℂ} {u : ℂ → ℝ}
     (hu : ContDiff ℝ ∞ u)
     (hΔ : ∀ z, Δ u z = (Real.exp (2 * u z) * ‖(D.map fun a ↦ z - a).prod‖ ^ 2 - 1) / 8)
@@ -397,8 +424,8 @@ private theorem norm_fderiv_le_localBound_mul {D : Multiset ℂ} {u : ℂ → �
 
 /-! ### Uniform bounds for plane vortices -/
 
-/-- The hypotheses on the components of a smooth plane vortex `x` that the section and divisor API
-takes: every component is smooth, the components `p` and `q` are differentiable, and the two
+/-- The hypotheses on the components of a smooth plane vortex {lean}`x` that the section and divisor
+API takes: every component is smooth, the components $`p` and $`q` are differentiable, and the two
 holomorphy equations hold. -/
 private theorem contDiff_apply_and_equation_eq_zero {x : ℂ → EuclideanSpace ℝ (Fin 4)}
     (hx : ContDiff ℝ ∞ x) (hsol : ∀ z, equation x z = 0) :
@@ -408,11 +435,12 @@ private theorem contDiff_apply_and_equation_eq_zero {x : ℂ → EuclideanSpace 
   ⟨hxi, (hxi 2).differentiable (by simp), (hxi 3).differentiable (by simp),
     fun w ↦ ⟨by simp [hsol w], by simp [hsol w]⟩⟩
 
-/-- **Amplitude form of a framed plane vortex.** A smooth plane vortex `x` with the degree-`m`
-end framing has, up to a framed gauge, the amplitude form `α = exp u · f`, where
-`f(w) = ∏_{a ∈ D} (w - a)`, `card D = m`, and `u` is smooth and solves the regularized scalar
-equation with the boundary condition `u + m log |z| → 0`. Then `|α| = exp u · |f|` and
-`|α|² = exp (2 u) |f|² ≤ 1`. -/
+/-- *Amplitude form of a framed plane vortex.* A smooth plane vortex {lean}`x` with the
+degree-{lean}`m` end framing has, up to a framed gauge, the amplitude form
+$`\alpha = \exp u \cdot f`, where $`f(w) = \prod_{a \in D} (w - a)`, $`\operatorname{card} D = m`,
+and $`u` is smooth and solves the regularized scalar equation with the boundary condition
+$`u + m \log |z| \to 0`. Then $`|\alpha| = \exp u \cdot |f|` and
+$`|\alpha|^2 = \exp (2 u) |f|^2 \le 1`. -/
 private theorem exists_amplitude_of_framed {x : ℂ → EuclideanSpace ℝ (Fin 4)} {m : ℕ}
     (hx : ContDiff ℝ ∞ x) (hsol : ∀ z, equation x z = 0)
     (hframe : Tendsto (fun z ↦ sectionValue x z * ((z / (‖z‖ : ℂ)) ^ m)⁻¹) (cocompact ℂ) (𝓝 1)) :
@@ -438,16 +466,17 @@ private theorem exists_amplitude_of_framed {x : ℂ → EuclideanSpace ℝ (Fin 
   rw [← hs]
   exact normSq_le_one_of_tendsto_sectionValue_mul_inv_pow (hx.of_le (by simp)) hsol hframe w
 
-/-- Of the annuli `4ᵏ ≤ |z - a| < 4ᵏ⁺¹`, `k ≤ card D`, one contains no point of `D`. -/
+/-- Of the annuli $`4^k \le |z - a| < 4^{k+1}`, $`k \le \operatorname{card} D`, one contains no
+point of {lean}`D`. -/
 private theorem exists_le_card_forall_not_annulus (D : Multiset ℂ) (z : ℂ) :
     ∃ k ≤ Multiset.card D, ∀ a ∈ D, ¬((4 : ℝ) ^ k ≤ ‖z - a‖ ∧ ‖z - a‖ < 4 * 4 ^ k) := by
   obtain ⟨k, hk, hann⟩ := Multiset.exists_le_card_forall_notMem_Ico_pow D (‖z - ·‖)
     (b := (4 : ℝ)) (by norm_num)
   exact ⟨k, hk, fun a ha h ↦ hann a ha ⟨h.1, by rw [pow_succ, mul_comm]; exact h.2⟩⟩
 
-/-- **Uniform bound on the gradient of `|α|²` relative to `|α|`.** For every degree `m` there is a
-constant `K ≥ 0` such that every smooth plane vortex with the degree-`m` end framing satisfies
-`|∇ |α|²| ≤ K |α|` on the whole plane. -/
+/-- *Uniform bound on the gradient of $`|\alpha|^2` relative to $`|\alpha|`.* For every degree
+{lean}`m` there is a constant $`K \ge 0` such that every smooth plane vortex with the
+degree-{lean}`m` end framing satisfies $`|\nabla |\alpha|^2| \le K |\alpha|` on the whole plane. -/
 theorem exists_norm_fderiv_normSq_le_mul_norm_sectionValue (m : ℕ) :
     ∃ K, 0 ≤ K ∧ ∀ x : ℂ → EuclideanSpace ℝ (Fin 4), ContDiff ℝ ∞ x →
       (∀ z, equation x z = 0) →
@@ -465,9 +494,9 @@ theorem exists_norm_fderiv_normSq_le_mul_norm_sectionValue (m : ℕ) :
     (fun j _ ↦ localBound_nonneg _ (one_le_pow₀ (by norm_num)))
     (Finset.mem_range.2 (Nat.lt_succ_of_le hk))) (by positivity))
 
-/-- **Uniform bound on the gradient of `|α|²`.** For every degree `m` there is a constant `K ≥ 0`
-such that every smooth plane vortex with the degree-`m` end framing satisfies `|∇ |α|²| ≤ K` on
-the whole plane. -/
+/-- *Uniform bound on the gradient of $`|\alpha|^2`.* For every degree {lean}`m` there is a constant
+$`K \ge 0` such that every smooth plane vortex with the degree-{lean}`m` end framing satisfies
+$`|\nabla |\alpha|^2| \le K` on the whole plane. -/
 theorem exists_norm_fderiv_normSq_le (m : ℕ) :
     ∃ K, 0 ≤ K ∧ ∀ x : ℂ → EuclideanSpace ℝ (Fin 4), ContDiff ℝ ∞ x →
       (∀ z, equation x z = 0) →
@@ -479,9 +508,9 @@ theorem exists_norm_fderiv_normSq_le (m : ℕ) :
   rw [← sq_norm_sectionValue] at hs
   exact mul_le_of_le_one_right hK ((sq_le_one_iff₀ (norm_nonneg _)).1 hs)
 
-/-- **Uniform bound on the covariant derivative.** For every degree `m` there is a constant
-`K ≥ 0` such that every smooth plane vortex with the degree-`m` end framing satisfies
-`|d_a α (v)| ≤ K |v|` on the whole plane. -/
+/-- *Uniform bound on the covariant derivative.* For every degree {lean}`m` there is a constant
+$`K \ge 0` such that every smooth plane vortex with the degree-{lean}`m` end framing satisfies
+$`|d_a \alpha (v)| \le K |v|` on the whole plane. -/
 theorem exists_norm_covariantDerivative_le (m : ℕ) :
     ∃ K, 0 ≤ K ∧ ∀ x : ℂ → EuclideanSpace ℝ (Fin 4), ContDiff ℝ ∞ x →
       (∀ z, equation x z = 0) →
@@ -512,9 +541,9 @@ theorem exists_norm_covariantDerivative_le (m : ℕ) :
     mul_comm K]
   exact mul_le_mul_of_nonneg_left hK₁ (norm_nonneg v)
 
-/-- **Uniform bound on the energy density.** For every degree `m` there is a constant `K ≥ 0` such
-that every smooth plane vortex with the degree-`m` end framing has energy density
-`|F_a|² + |d_a α|² + (1 - |α|²)²` at most `K` on the whole plane. -/
+/-- *Uniform bound on the energy density.* For every degree {lean}`m` there is a constant $`K \ge 0`
+such that every smooth plane vortex with the degree-{lean}`m` end framing has energy density
+$`|F_a|^2 + |d_a \alpha|^2 + (1 - |\alpha|^2)^2` at most $`K` on the whole plane. -/
 theorem exists_energyDensity_le (m : ℕ) :
     ∃ K, 0 ≤ K ∧ ∀ x : ℂ → EuclideanSpace ℝ (Fin 4), ContDiff ℝ ∞ x →
       (∀ z, equation x z = 0) →
@@ -534,9 +563,10 @@ theorem exists_energyDensity_le (m : ℕ) :
 
 open scoped Nat
 
-/-- **The derivatives of `exp (2 U)`.** If `|U (w)| ≤ ε` and the derivatives of order at most `n` of
-`U` at `w` are at most `C`, the derivatives of order at most `n` of `exp (2 U)` at `w` are at most
-`n! exp (2 ε) max 1 (2 C) ^ (n + 1)`. -/
+/-- *The derivatives of $`\exp (2 U)`.* If {lean}`|U (w)| ≤ ε` and the derivatives of order at most
+{lean}`n` of {lean}`U` at {lean}`w` are at most {lean}`C`, the derivatives of order at most
+{lean}`n` of $`\exp (2 U)` at {lean}`w` are at most $`n! \exp (2 \varepsilon) \max 1 (2 C)^{n + 1}`.
+-/
 private theorem norm_iteratedFDeriv_exp_two_mul_le {U : ℂ → ℝ} {w : ℂ} {n : ℕ}
     (hU : ContDiffAt ℝ n U w) {ε C : ℝ} (hε : |U w| ≤ ε)
     (hC : ∀ i ≤ n, ‖iteratedFDeriv ℝ i U w‖ ≤ C) :
@@ -562,13 +592,14 @@ private theorem norm_iteratedFDeriv_exp_two_mul_le {U : ℂ → ℝ} {w : ℂ} {
     Real.exp_le_exp.2 (by linarith [le_abs_self (U w)])
   gcongr
 
-/-- If `U` is smooth near every point of an open set `s`, then `exp (2 U)` is `Cⁿ` on `s`. -/
+/-- If {lean}`U` is smooth near every point of an open set {lean}`s`, then $`\exp (2 U)` is $`C^n`
+on {lean}`s`. -/
 private theorem contDiffOn_exp_two_mul {U : ℂ → ℝ} {s : Set ℂ} {n : ℕ}
     (hU : ∀ w ∈ s, ContDiffAt ℝ ∞ U w) : ContDiffOn ℝ n (fun y ↦ Real.exp (2 * U y)) s :=
   fun w hw ↦ ((Real.contDiff_exp.contDiffAt.comp w (contDiffAt_const.mul (hU w hw))).of_le
     (by simp)).contDiffWithinAt
 
-/-- The derivatives of `(g - 1) / 8` are at most `(‖Dⁿ g‖ + 1) / 8`. -/
+/-- The derivatives of $`(g - 1) / 8` are at most $`(\|D^n g\| + 1) / 8`. -/
 private theorem norm_iteratedFDeriv_sub_one_div_eight_le {g : ℂ → ℝ} {w : ℂ} {n : ℕ}
     (hg : ContDiffAt ℝ n g w) :
     ‖iteratedFDeriv ℝ n (fun y ↦ (g y - 1) / 8) w‖ ≤ (‖iteratedFDeriv ℝ n g w‖ + 1) / 8 := by
@@ -585,10 +616,11 @@ private theorem norm_iteratedFDeriv_sub_one_div_eight_le {g : ℂ → ℝ} {w : 
     rw [Real.norm_eq_abs, abs_of_pos (by norm_num : (0 : ℝ) < 8⁻¹)]
     linarith [norm_nonneg (iteratedFDeriv ℝ n g w)]
 
-/-- **The derivatives of `exp (2 U) P`.** If `U` and `P` are smooth near every point of an open set
-`s ∋ y`, `|U (y)| ≤ ε`, and the derivatives of order at most `n` of `U` and `P` at `y` are at most
-`C` and `Q`, the derivative of order `n` of `exp (2 U) P` at `y` is at most
-`2 ^ n n! exp (2 ε) max 1 (2 C) ^ (n + 1) Q`. -/
+/-- *The derivatives of $`\exp (2 U) P`.* If {lean}`U` and {lean}`P` are smooth near every point of
+an open set $`s \ni y`, {lean}`|U (y)| ≤ ε`, and the derivatives of order at most {lean}`n` of
+{lean}`U` and {lean}`P` at {lean}`y` are at most {lean}`C` and {lean}`Q`, the derivative of order
+{lean}`n` of $`\exp (2 U) P` at {lean}`y` is at most
+$`2^n n! \exp (2 \varepsilon) \max 1 (2 C)^{n + 1} Q`. -/
 private theorem norm_iteratedFDeriv_exp_two_mul_mul_le {U P : ℂ → ℝ} {s : Set ℂ} (hs : IsOpen s)
     {y : ℂ} (hy : y ∈ s) {n : ℕ} (hU : ∀ w ∈ s, ContDiffAt ℝ ∞ U w)
     (hP : ∀ w ∈ s, ContDiffAt ℝ ∞ P w) {ε C Q : ℝ} (hε : |U y| ≤ ε)
@@ -600,9 +632,10 @@ private theorem norm_iteratedFDeriv_exp_two_mul_mul_le {U P : ℂ → ℝ} {s : 
     (norm_iteratedFDeriv_exp_two_mul_le ((hU y hy).of_le (by simp)) hε hC) hQ n le_rfl
   simpa only [smul_eq_mul] using h
 
-/-- **The derivatives of the Laplacian.** Under the hypotheses of
-`norm_iteratedFDeriv_exp_two_mul_mul_le`, if `Δ U = (exp (2 U) P - 1) / 8` on `s`, the derivative
-of order `n` of `Δ U` at `y` is at most `(2 ^ n n! exp (2 ε) max 1 (2 C) ^ (n + 1) Q + 1) / 8`. -/
+/-- *The derivatives of the Laplacian.* Under the hypotheses of
+{name}`norm_iteratedFDeriv_exp_two_mul_mul_le`, if $`\Delta U = (\exp (2 U) P - 1) / 8` on
+{lean}`s`, the derivative of order {lean}`n` of {lean}`Δ U` at {lean}`y` is at most
+$`(2^n n! \exp (2 \varepsilon) \max 1 (2 C)^{n + 1} Q + 1) / 8`. -/
 private theorem norm_iteratedFDeriv_laplacian_le_of_eq {U P : ℂ → ℝ} {s : Set ℂ} (hs : IsOpen s)
     {y : ℂ} (hy : y ∈ s) {n : ℕ} (hU : ∀ w ∈ s, ContDiffAt ℝ ∞ U w)
     (hP : ∀ w ∈ s, ContDiffAt ℝ ∞ P w)
@@ -619,14 +652,15 @@ private theorem norm_iteratedFDeriv_laplacian_le_of_eq {U P : ℂ → ℝ} {s : 
   exact div_le_div_of_nonneg_right
     (by linarith [norm_iteratedFDeriv_exp_two_mul_mul_le hs hy hU hP hε hC hQ]) (by norm_num)
 
-/-- **The bootstrap.** Let `U` be smooth on the disc of radius `4 R` about `z₀`, with
-`Δ U = (exp (2 U) P - 1) / 8` there, `|U| ≤ ε` on the closed disc of radius `3 R`, and let the
-derivatives of order at most `n` of `P` be at most `Q` on that closed disc. Then the derivatives of
-order at most `n` of `U` are bounded on the closed disc of radius `2 R + R / 2 ^ n` by a constant
-depending only on `n`, `R`, `ε` and `Q`. The step from `n` to `n + 1` is the interior estimate for
-Poisson's equation (`TauCeti.norm_iteratedFDeriv_succ_le_of_norm_iteratedFDeriv_laplacian_le`) on
-discs of radius `R / (3 · 2 ^ (n + 1))`, with the Leibniz and Faà di Bruno bounds for the derivative
-of order `n` of the right side. -/
+/-- *The bootstrap.* Let $`U` be smooth on the disc of radius $`4 R` about $`z_0`, with
+$`\Delta U = (\exp (2 U) P - 1) / 8` there, $`|U| \le \varepsilon` on the closed disc of radius
+$`3 R`, and let the derivatives of order at most {lean}`n` of $`P` be at most {lean}`Q` on that
+closed disc. Then the derivatives of order at most {lean}`n` of $`U` are bounded on the closed disc
+of radius $`2 R + R / 2^n` by a constant depending only on {lean}`n`, {lean}`R`, {lean}`ε` and
+{lean}`Q`. The step from {lean}`n` to $`n + 1` is the interior estimate for Poisson's equation
+({name}`TauCeti.norm_iteratedFDeriv_succ_le_of_norm_iteratedFDeriv_laplacian_le`) on discs of radius
+$`R / (3 \cdot 2^{n + 1})`, with the Leibniz and Faà di Bruno bounds for the derivative of order
+{lean}`n` of the right side. -/
 private theorem exists_norm_iteratedFDeriv_le_of_laplacian_eq (n : ℕ) {R : ℝ} (hR : 0 < R)
     (ε Q : ℝ) :
     ∃ C, ∀ (U P : ℂ → ℝ) (z₀ : ℂ),
@@ -677,12 +711,13 @@ private theorem exists_norm_iteratedFDeriv_le_of_laplacian_eq (n : ℕ) {R : ℝ
     exact norm_iteratedFDeriv_laplacian_le_of_eq isOpen_ball (h4 y hy) hU hP hΔ (hUε y (h3 y hy))
       (fun j hj ↦ hCn j hj y hy) fun j hj ↦ hPQ j (by omega) y (h3 y hy)
 
-/-- **The local estimate of every order.** For a degree `m`, an order `n` and a radius `R ≥ 1` there
-is a constant `B ≥ 0` with the following property. Let `u` solve the regularized scalar equation
-`Δ u = (exp (2 u) |f|² - 1) / 8`, `f(w) = ∏_{a ∈ D} (w - a)`, `card D = m`, with `u + m log |z| → 0`
-at infinity and `exp (2 u) |f|² ≤ 1`. If no point of `D` lies in the annulus
-`R ≤ |z₀ - a| < 4 R`, then the derivative of order `n` of `exp (2 u) |f|²` at `z₀` is at most
-`B`. -/
+/-- *The local estimate of every order.* For a degree {lean}`m`, an order {lean}`n` and a radius
+$`R \ge 1` there is a constant $`B \ge 0` with the following property. Let $`u` solve the
+regularized scalar equation $`\Delta u = (\exp (2 u) |f|^2 - 1) / 8`,
+$`f(w) = \prod_{a \in D} (w - a)`, $`\operatorname{card} D = m`, with $`u + m \log |z| \to 0` at
+infinity and $`\exp (2 u) |f|^2 \le 1`. If no point of $`D` lies in the annulus
+$`R \le |z_0 - a| < 4 R`, then the derivative of order {lean}`n` of $`\exp (2 u) |f|^2` at $`z_0` is
+at most $`B`. -/
 private theorem exists_norm_iteratedFDeriv_le_of_annulus (m n : ℕ) {R : ℝ} (hR : 1 ≤ R) :
     ∃ B, 0 ≤ B ∧ ∀ (D : Multiset ℂ) (u : ℂ → ℝ) (z₀ : ℂ), Multiset.card D = m →
       ContDiff ℝ ∞ u →
@@ -737,9 +772,9 @@ private theorem exists_norm_iteratedFDeriv_le_of_annulus (m n : ℕ) {R : ℝ} (
     (fun j hj ↦ hCz j hj z₀ (mem_closedBall_self (by positivity)))
     fun j hj ↦ hPQ j hj z₀ (mem_closedBall_self (by linarith))
 
-/-- **Uniform bounds on the derivatives of `|α|²` of every order.** For every degree `m` and order
-`n` there is a constant `K ≥ 0` such that every smooth plane vortex with the degree-`m` end framing
-satisfies `‖Dⁿ |α|²‖ ≤ K` on the whole plane. -/
+/-- *Uniform bounds on the derivatives of $`|\alpha|^2` of every order.* For every degree {lean}`m`
+and order {lean}`n` there is a constant $`K \ge 0` such that every smooth plane vortex with the
+degree-{lean}`m` end framing satisfies $`\|D^n |\alpha|^2\| \le K` on the whole plane. -/
 theorem exists_norm_iteratedFDeriv_normSq_le (m n : ℕ) :
     ∃ K, 0 ≤ K ∧ ∀ x : ℂ → EuclideanSpace ℝ (Fin 4), ContDiff ℝ ∞ x →
       (∀ z, equation x z = 0) →
@@ -759,21 +794,21 @@ theorem exists_norm_iteratedFDeriv_normSq_le (m n : ℕ) :
 
 /-! ### Uniform bounds on the section in the amplitude gauge -/
 
-/-- The scales normalizing the linear factors of a divisor at `z₀`: a point within `R` of `z₀`
-keeps its factor `w - a`, and the factor of a farther point is divided by its value `z₀ - a` at
-`z₀`. -/
+/-- The scales normalizing the linear factors of a divisor at {lean}`z₀`: a point within {lean}`R`
+of {lean}`z₀` keeps its factor $`w - a`, and the factor of a farther point is divided by its value
+$`z_0 - a` at {lean}`z₀`. -/
 private def factorScale (z₀ : ℂ) (R : ℝ) (a : ℂ) : ℂ :=
   if ‖z₀ - a‖ < R then 1 else (z₀ - a)⁻¹
 
-/-- On the closed disc of radius `r` about `z₀`, the distance `‖w - a‖` to any point `a` differs
-from `‖z₀ - a‖` by at most `r`. -/
+/-- On the closed disc of radius {lean}`r` about {lean}`z₀`, the distance $`\|w - a\|` to any point
+{lean}`a` differs from $`\|z_0 - a\|` by at most {lean}`r`. -/
 private theorem abs_norm_sub_sub_norm_sub_le {z₀ w : ℂ} {r : ℝ} (hw : w ∈ closedBall z₀ r)
     (a : ℂ) : |‖w - a‖ - ‖z₀ - a‖| ≤ r := by
   simpa only [dist_eq_norm] using (abs_dist_sub_le w z₀ a).trans (mem_closedBall.1 hw)
 
-/-- If no point of `D` lies in the annulus `R ≤ |z₀ - a| < 4 R`, `R ≥ 1`, the rescaled linear
-factors `factorScale z₀ R a * (w - a)` of the points of `D` have scales of norm at most one and are
-at most `4 R` on the closed disc of radius `3 R` about `z₀`. -/
+/-- If no point of {lean}`D` lies in the annulus $`R \le |z_0 - a| < 4 R`, $`R \ge 1`, the rescaled
+linear factors {lean}`factorScale z₀ R a * (w - a)` of the points of {lean}`D` have scales of norm
+at most one and are at most $`4 R` on the closed disc of radius $`3 R` about {lean}`z₀`. -/
 private theorem norm_factorScale_le {D : Multiset ℂ} {z₀ : ℂ} {R : ℝ} (hR : 1 ≤ R)
     (hann : ∀ a ∈ D, ¬(R ≤ ‖z₀ - a‖ ∧ ‖z₀ - a‖ < 4 * R)) {a : ℂ} (ha : a ∈ D) {w : ℂ}
     (hw : w ∈ closedBall z₀ (3 * R)) :
@@ -792,9 +827,9 @@ private theorem norm_factorScale_le {D : Multiset ℂ} {z₀ : ℂ} {R : ℝ} (h
     rw [inv_mul_le_iff₀ hpos]
     nlinarith
 
-/-- On the closed disc of radius `3 R` about `z₀`, the factors `(z₀ - a)⁻¹ (w - a)` of the points
-`a` at distance at least `4 R` lie between `1 / 4` and `4` in norm, so the logarithm of the norm of
-their product is at most `card F · log 4` in absolute value. -/
+/-- On the closed disc of radius $`3 R` about {lean}`z₀`, the factors $`(z_0 - a)^{-1} (w - a)` of
+the points $`a` at distance at least $`4 R` lie between $`1 / 4` and $`4` in norm, so the logarithm
+of the norm of their product is at most $`\operatorname{card} F \cdot \log 4` in absolute value. -/
 private theorem abs_log_norm_prod_inv_mul_sub_le {F : Multiset ℂ} {z₀ w : ℂ} {R : ℝ}
     (hR : 0 < R) (hF : ∀ a ∈ F, 4 * R ≤ ‖z₀ - a‖) (hw : w ∈ closedBall z₀ (3 * R)) :
     |Real.log ‖(F.map fun a ↦ (z₀ - a)⁻¹ * (w - a)).prod‖| ≤
@@ -833,10 +868,11 @@ private theorem abs_log_norm_prod_inv_mul_sub_le {F : Multiset ℂ} {z₀ w : �
   rw [abs_le]
   exact ⟨by linarith, h1⟩
 
-/-- **Normalizing the far factors at `z₀`.** If the points of `N` are within `R` of `z₀` and those
-of `F` at distance at least `4 R`, then `∏_{a ∈ N + F} (w - a) = κ p(w)` for
-`κ = ∏_{a ∈ F} (z₀ - a)` and `p(w) = ∏_{a ∈ N + F} factorScale z₀ R a * (w - a)`, and likewise
-`∏_{a ∈ F} (w - a) = κ ∏_{a ∈ F} (z₀ - a)⁻¹ (w - a)`. -/
+/-- *Normalizing the far factors at {lean}`z₀`.* If the points of {lean}`N` are within {lean}`R` of
+{lean}`z₀` and those of {lean}`F` at distance at least $`4 R`, then
+$`\prod_{a \in N + F} (w - a) = \kappa p(w)` for $`\kappa = \prod_{a \in F} (z_0 - a)` and
+$`p(w) = \prod_{a \in N + F} \operatorname{factorScale}(z_0, R, a) (w - a)`, and likewise
+$`\prod_{a \in F} (w - a) = \kappa \prod_{a \in F} (z_0 - a)^{-1} (w - a)`. -/
 private theorem prod_sub_eq_mul_prod_factorScale_mul_sub {N F : Multiset ℂ} {z₀ : ℂ} {R : ℝ}
     (hR : 0 < R) (hN : ∀ a ∈ N, ‖z₀ - a‖ < R) (hF : ∀ a ∈ F, 4 * R ≤ ‖z₀ - a‖) (w : ℂ) :
     (F.map fun a ↦ w - a).prod =
@@ -861,11 +897,12 @@ private theorem prod_sub_eq_mul_prod_factorScale_mul_sub {N F : Multiset ℂ} {z
   simp only [Multiset.map_add, Multiset.prod_add, hpN, hpF, hfF]
   ring
 
-/-- **The normalized amplitude is bounded near `z₀`.** Under the hypotheses of
-`abs_add_log_norm_prod_sub_le`, with `card (N + F) = m`, the amplitude `u + log |κ|` of the
-normalized polynomial, `κ = ∏_{a ∈ F} (z₀ - a)`, is at most `amplitudeBound m R + m log 4` in
-absolute value on the closed disc of radius `3 R` about `z₀`: it differs from the absorbed amplitude
-`u + log |∏_{a ∈ F} (w - a)|` by `log |∏_{a ∈ F} (z₀ - a)⁻¹ (w - a)|`. -/
+/-- *The normalized amplitude is bounded near {lean}`z₀`.* Under the hypotheses of
+{name}`abs_add_log_norm_prod_sub_le`, with $`\operatorname{card} (N + F) = m`, the amplitude
+$`u + \log |\kappa|` of the normalized polynomial, $`\kappa = \prod_{a \in F} (z_0 - a)`, is at most
+$`\operatorname{amplitudeBound}(m, R) + m \log 4` in absolute value on the closed disc of radius
+$`3 R` about {lean}`z₀`: it differs from the absorbed amplitude
+$`u + \log |\prod_{a \in F} (w - a)|` by $`\log |\prod_{a \in F} (z_0 - a)^{-1} (w - a)|`. -/
 private theorem abs_add_log_norm_prod_le {N F : Multiset ℂ} {u : ℂ → ℝ} {m : ℕ}
     (hm : Multiset.card (N + F) = m) (hu : ContDiff ℝ ∞ u)
     (hΔ : ∀ z, Δ u z =
@@ -895,9 +932,11 @@ private theorem abs_add_log_norm_prod_le {N F : Multiset ℂ} {u : ℂ → ℝ} 
   rw [abs_le] at hU hq ⊢
   constructor <;> linarith
 
-/-- **The scalar equation of the normalized amplitude.** If `u` solves the regularized scalar
-equation for `f` and `f = κ p` with `κ ≠ 0`, then `V = u + log |κ|` solves it for `p`:
-`Δ V = (exp (2 V) |p|² - 1) / 8`, since `exp (2 V) |p|² = exp (2 u) |f|²`. -/
+/-- *The scalar equation of the normalized amplitude.* If {lean}`u` solves the regularized scalar
+equation for {lean}`f` and $`f = \kappa p` with $`\kappa \ne 0`, then $`V = u + \log |\kappa|`
+solves it for {lean}`p`: $`\Delta V = (\exp (2 V) |p|^2 - 1) / 8`, since
+$`\exp (2 V) |p|^2 = \exp (2 u) |f|^2`.
+-/
 private theorem laplacian_add_log_norm_eq {u : ℂ → ℝ} {f p : ℂ → ℂ} {κ : ℂ}
     (hu : ContDiff ℝ ∞ u) (hΔ : ∀ z, Δ u z = (Real.exp (2 * u z) * ‖f z‖ ^ 2 - 1) / 8)
     (hκ : κ ≠ 0) (hf : ∀ w, f w = κ * p w) (w : ℂ) :
@@ -912,9 +951,9 @@ private theorem laplacian_add_log_norm_eq {u : ℂ → ℝ} {f p : ℂ → ℂ} 
   simp only [hΔc, hΔ, hf, norm_mul, mul_add, Real.exp_add, hexp]
   ring
 
-/-- **The derivatives of `exp V`.** If `|V (w)| ≤ ε` and the derivatives of order at most `n` of
-`V` at `w` are at most `C`, the derivatives of order at most `n` of `exp V` at `w` are at most
-`n! exp (2 ε) max 1 (2 C) ^ (n + 1)`. -/
+/-- *The derivatives of $`\exp V`.* If {lean}`|V (w)| ≤ ε` and the derivatives of order at most
+{lean}`n` of {lean}`V` at {lean}`w` are at most {lean}`C`, the derivatives of order at most
+{lean}`n` of $`\exp V` at {lean}`w` are at most $`n! \exp (2 \varepsilon) \max 1 (2 C)^{n + 1}`. -/
 private theorem norm_iteratedFDeriv_exp_le {V : ℂ → ℝ} {w : ℂ} {n : ℕ} (hV : ContDiffAt ℝ n V w)
     {ε C : ℝ} (hε : |V w| ≤ ε) (hC : ∀ i ≤ n, ‖iteratedFDeriv ℝ i V w‖ ≤ C) :
     ∀ i ≤ n, ‖iteratedFDeriv ℝ i (fun y ↦ Real.exp (V y)) w‖ ≤
@@ -932,8 +971,9 @@ private theorem norm_iteratedFDeriv_exp_le {V : ℂ → ℝ} {w : ℂ} {n : ℕ}
       Real.norm_eq_abs, abs_of_pos (by norm_num : (0 : ℝ) < 2⁻¹)]
     linarith [hC k hk, norm_nonneg (iteratedFDeriv ℝ k V w)]
 
-/-- **Removing a constant phase.** If `f = κ p` with `κ ≠ 0`, then `exp u · f` and `exp V · p`, for
-`V = u + log |κ|`, differ by the constant phase `κ / |κ|`, so their derivatives have equal norms. -/
+/-- *Removing a constant phase.* If $`f = \kappa p` with $`\kappa \ne 0`, then $`\exp u \cdot f` and
+$`\exp V \cdot p`, for $`V = u + \log |\kappa|`, differ by the constant phase $`\kappa / |\kappa|`,
+so their derivatives have equal norms. -/
 private theorem norm_iteratedFDeriv_exp_mul_eq {u : ℂ → ℝ} {f p : ℂ → ℂ} {κ : ℂ}
     (hu : ContDiff ℝ ∞ u) (hp : ContDiff ℝ ∞ p) (hκ : κ ≠ 0) (hf : ∀ w, f w = κ * p w) (i : ℕ)
     (z : ℂ) :
@@ -950,12 +990,13 @@ private theorem norm_iteratedFDeriv_exp_mul_eq {u : ℂ → ℝ} {f p : ℂ → 
       (((Real.contDiff_exp.comp (hu.add contDiff_const)).smul hp).contDiffAt.of_le (by simp))]
   simp [norm_smul, hκ]
 
-/-- **The local estimate for the section.** For a degree `m`, an order `n` and a radius `R ≥ 1`
-there is a constant `B ≥ 0` with the following property. Let `u` solve the regularized scalar
-equation `Δ u = (exp (2 u) |f|² - 1) / 8`, `f(w) = ∏_{a ∈ D} (w - a)`, `card D = m`, with
-`u + m log |z| → 0` at infinity and `exp (2 u) |f|² ≤ 1`. If no point of `D` lies in the annulus
-`R ≤ |z₀ - a| < 4 R`, then the derivatives of order at most `n` of `exp u · f` at `z₀` are at most
-`B`. -/
+/-- *The local estimate for the section.* For a degree {lean}`m`, an order {lean}`n` and a radius
+$`R \ge 1` there is a constant $`B \ge 0` with the following property. Let $`u` solve the
+regularized scalar equation $`\Delta u = (\exp (2 u) |f|^2 - 1) / 8`,
+$`f(w) = \prod_{a \in D} (w - a)`, $`\operatorname{card} D = m`, with $`u + m \log |z| \to 0` at
+infinity and $`\exp (2 u) |f|^2 \le 1`. If no point of $`D` lies in the annulus
+$`R \le |z_0 - a| < 4 R`, then the derivatives of order at most {lean}`n` of $`\exp u \cdot f` at
+$`z_0` are at most $`B`. -/
 private theorem exists_norm_iteratedFDeriv_exp_mul_prod_sub_le_of_annulus (m n : ℕ) {R : ℝ}
     (hR : 1 ≤ R) :
     ∃ B, 0 ≤ B ∧ ∀ (D : Multiset ℂ) (u : ℂ → ℝ) (z₀ : ℂ), Multiset.card D = m →
@@ -1010,13 +1051,13 @@ private theorem exists_norm_iteratedFDeriv_exp_mul_prod_sub_le_of_annulus (m n :
     ((Real.contDiff_exp.comp hV).of_le (by simp)).contDiffOn ((hpC.of_le (by simp)).contDiffOn) hA
     hB i hi
 
-/-- **Uniform bounds on the derivatives of the section, in a suitable gauge.** For every degree `m`
-there are constants `K n ≥ 0`, one for each order `n`, such that every smooth plane vortex `x` with
-the degree-`m` end framing has a smooth framed gauge transform `g • x` whose section has its
-derivatives of every order `n` bounded by `K n` on the whole plane. One gauge serves all orders at
-once: it is the gauge of the amplitude form `α = exp u · ∏_{a ∈ D} (w - a)`. No such bound holds in
-every gauge, since a framed gauge `g` multiplies the section by `g`, whose derivatives are
-arbitrary. -/
+/-- *Uniform bounds on the derivatives of the section, in a suitable gauge.* For every degree
+{lean}`m` there are constants $`K n \ge 0`, one for each order $`n`, such that every smooth plane
+vortex $`x` with the degree-{lean}`m` end framing has a smooth framed gauge transform $`g \cdot x`
+whose section has its derivatives of every order $`n` bounded by $`K(n)` on the whole plane. One
+gauge serves all orders at once: it is the gauge of the amplitude form
+$`\alpha = \exp u \cdot \prod_{a \in D} (w - a)`. No such bound holds in every gauge, since a framed
+gauge $`g` multiplies the section by $`g`, whose derivatives are arbitrary. -/
 theorem exists_norm_iteratedFDeriv_sectionValue_framedGaugeGroup_smul_le (m : ℕ) :
     ∃ K : ℕ → ℝ, (∀ n, 0 ≤ K n) ∧ ∀ x : ℂ → EuclideanSpace ℝ (Fin 4), ContDiff ℝ ∞ x →
       (∀ z, equation x z = 0) →

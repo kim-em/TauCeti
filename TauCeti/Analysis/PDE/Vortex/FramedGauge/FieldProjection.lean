@@ -7,87 +7,92 @@ module
 
 public import TauCeti.Analysis.PDE.Vortex.FramedGauge.SmoothDivisor
 import TauCeti.Analysis.PDE.Vortex.Divisor.RealCoordinates
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The field projection onto the moduli space of framed plane vortices
 
-For an integer `k ≥ 2`, the Sobolev framed gauge group `G_(k+2)` acts on the continuous fields of
-`A_m^(k+1) = x_m + H^(k+1)(ℂ; iT*ℂ ⊕ ℂ)` (`TauCeti.Vortex.SobolevFieldSpace`). For `k ≥ 3` the
-vortex orbits form a smooth manifold of dimension `2m`
-(`TauCeti.Vortex.SobolevFieldSpace.isManifold_vortexModuli`). Gluing plane vortices into
-approximate solutions reads a field that is only close to a vortex through a nearby vortex orbit:
-the *field projection*. This file constructs it near every smooth vortex `x₀`, as a smooth,
-gauge-invariant map from a neighbourhood of `x₀` to the vortices of the Coulomb slice of `x₀` that
-keeps the gauge orbit of every vortex.
+For an integer $`k \ge 2`, the Sobolev framed gauge group $`G_{k+2}` acts on the continuous fields
+of $`A_m^{k+1} = x_m + H^{k+1}(\mathbb{C}; iT^*\mathbb{C} \oplus \mathbb{C})`
+({name}`TauCeti.Vortex.SobolevFieldSpace`). For $`k \ge 3` the vortex orbits form a smooth manifold
+of dimension $`2m` ({name}`TauCeti.Vortex.SobolevFieldSpace.isManifold_vortexModuli`). Gluing plane
+vortices into approximate solutions reads a field that is only close to a vortex through a nearby
+vortex orbit: the _field projection_. This file constructs it near every smooth vortex $`x_0`, as a
+smooth, gauge-invariant map from a neighbourhood of $`x_0` to the vortices of the Coulomb slice of
+$`x_0` that keeps the gauge orbit of every vortex.
 
-**The Coulomb projection is gauge invariant.** Near a field `x`, the smooth Coulomb gauge carries
-each field `y` to a field `g · y` of the Coulomb slice `d₀* (· - x) = 0`, with coordinates `π y`
-smooth in those of `y`. Since the slice meets each nearby gauge orbit only once, on a smaller
-neighbourhood `π` takes the same value on gauge equivalent fields
-(`TauCeti.Vortex.SobolevFieldSpace.`
-`exists_isOpen_contDiffOn_forall_realSubRef_smul_eq_and_forall_apply_smul_eq`).
+*The Coulomb projection is gauge invariant.* Near a field $`x`, the smooth Coulomb gauge carries
+each field $`y` to a field $`g \cdot y` of the Coulomb slice $`d_0^* (\cdot - x) = 0`, with
+coordinates $`\pi y` smooth in those of $`y`. Since the slice meets each nearby gauge orbit only
+once, on a smaller neighbourhood $`\pi` takes the same value on gauge equivalent fields (in the
+namespace of {name}`TauCeti.Vortex.SobolevFieldSpace`:
+{name (full := TauCeti.Vortex.SobolevFieldSpace.exists_isOpen_contDiffOn_forall_realSubRef_smul_eq_and_forall_apply_smul_eq)}`exists_isOpen_contDiffOn_forall_realSubRef_smul_eq_and_forall_apply_smul_eq`).
 
-**The retraction in the slice.** At a vortex `x₀` lying in every `A_m^j`, the Coulomb slice chart
-reads a vortex `t` of the slice through a continuous linear map `Ψ` applied to the difference of
-the coordinates of `t` and of `x₀`, the projection onto the kernel of the gauge-fixed operator
-`L_{x₀}` (`exists_coulombSliceChart_apply_eq_and_contDiffAt_symm`). Applying the inverse chart to
-`Ψ` of the difference of the coordinates of an arbitrary field `u` and of `x₀` gives the vortex
-`σ u` of the slice with the same kernel component as `u`. It is smooth near `x₀`, by the implicit
-function theorem, and it fixes the vortices of the slice near `x₀`
-(`TauCeti.Vortex.SobolevFieldSpace.exists_isOpen_sliceVortexRetraction`).
+*The retraction in the slice.* At a vortex $`x_0` lying in every $`A_m^j`, the Coulomb slice chart
+reads a vortex $`t` of the slice through a continuous linear map $`\Psi` applied to the difference
+of the coordinates of $`t` and of $`x_0`, the projection onto the kernel of the gauge-fixed operator
+$`L_{x_0}`
+({name (full := TauCeti.Vortex.SobolevFieldSpace.exists_coulombSliceChart_apply_eq_and_contDiffAt_symm)}`exists_coulombSliceChart_apply_eq_and_contDiffAt_symm`).
+Applying the inverse chart to $`\Psi` of the difference of the coordinates of an arbitrary field
+$`u` and of $`x_0` gives the vortex $`\sigma u` of the slice with the same kernel component as $`u`.
+It is smooth near $`x_0`, by the implicit function theorem, and it fixes the vortices of the slice
+near $`x_0` ({forward}`TauCeti.Vortex.SobolevFieldSpace.exists_isOpen_sliceVortexRetraction`).
 
-**The field projection.** The composite `P y = σ (π y)` is defined on a neighbourhood `U` of `x₀`
-and takes values in the vortices of the Coulomb slice of `x₀`
-(`TauCeti.Vortex.SobolevFieldSpace.exists_isOpen_fieldProjection`):
+*The field projection.* The composite $`P(y) = \sigma(\pi(y))` is defined on a neighbourhood $`U` of
+$`x_0` and takes values in the vortices of the Coulomb slice of $`x_0`
+({forward}`TauCeti.Vortex.SobolevFieldSpace.exists_isOpen_fieldProjection`):
 
 * it is smooth in the real coordinates of the fields;
-* it is gauge invariant: `P (g · y) = P y` whenever `y` and `g · y` lie in `U`;
-* it fixes vortex orbits: a vortex `y` of `U` is gauge equivalent to `P y`;
-* it fixes `x₀`.
+* it is gauge invariant: $`P (g \cdot y) = P y` whenever $`y` and $`g \cdot y` lie in $`U`;
+* it fixes vortex orbits: a vortex $`y` of $`U` is gauge equivalent to $`P(y)`;
+* it fixes $`x_0`.
 
-So the vortex orbit `[P y]` depends only on the gauge orbit of `y` within `U`, and it is the orbit
-of `y` when `y` is a vortex. For `k ≥ 3`, composing with the divisor gives
-gauge-invariant divisor coordinates `y ↦ c(D(P y)) ∈ ℂᵐ` near `x₀`, the coefficients of the monic
-polynomial whose roots are the zeros of `P y`; they are smooth in the field coordinates and are
-the coefficients of the divisor of `y` when `y` is a vortex
-(`TauCeti.Vortex.SobolevFieldSpace.exists_isOpen_contDiffAt_coeffEquiv_sobolevVortexDivisor`).
+So the vortex orbit $`[P(y)]` depends only on the gauge orbit of $`y` within $`U`, and it is the
+orbit of $`y` when $`y` is a vortex. For $`k \ge 3`, composing with the divisor gives
+gauge-invariant divisor coordinates $`y \mapsto c(D(P y)) \in \mathbb{C}^m` near $`x_0`, the
+coefficients of the monic polynomial whose roots are the zeros of $`P(y)`; they are smooth in the
+field coordinates and are the coefficients of the divisor of $`y` when $`y` is a vortex
+({forward}`TauCeti.Vortex.SobolevFieldSpace.exists_isOpen_contDiffAt_coeffEquiv_sobolevVortexDivisor`).
 
-**The field projection over a window of divisors.** The neighbourhood above depends on the vortex
-`x₀`. Over a bounded set `S` of divisor coefficients, collisions of zeros included, one map serves
-all the vortex orbits at once. The smooth gauge-invariant divisor coordinates `Φ` of the window
-(`TauCeti.Vortex.SobolevFieldSpace.exists_contDiff_forall_coeffEquiv_sobolevVortexDivisor_eq`)
-followed by the smooth family `c ↦ y_c` of normalized vortices
-(`TauCeti.Vortex.SobolevFieldSpace.contDiff_realSubRef_normalizedVortex`) give a smooth,
-gauge-invariant map `P y = y_(Φ y)` into the vortices, fixing `y_c` for `c ∈ S`
-(`TauCeti.Vortex.SobolevFieldSpace.exists_contDiff_windowFieldProjection`). At every vortex `y`
-whose section is, in norm, within `1 / 4` of that of some `y_c`, `c ∈ S`, the coordinates `Φ y`
-are the divisor coefficients of `y`, so `P y` is the normalized vortex with the divisor of `y`, and
-Taubes's classification makes `y` gauge equivalent to `P y`. That condition holds at every field
-within a fixed distance of the gauge orbit of some `y_c`, `c ∈ S`, independent of `c` and of the
-gauge, both in the real coordinates and pointwise
-(`TauCeti.Vortex.SobolevFieldSpace.exists_pos_forall_abs_norm_sectionValue_sub_le`,
-`TauCeti.Vortex.SobolevFieldSpace.abs_norm_sectionValue_sub_le_of_forall_norm_sub_le`), which is
-how fields that are only `C⁰`-close to the vortices of the window are read through vortex
+*The field projection over a window of divisors.* The neighbourhood above depends on the vortex
+$`x_0`. Over a bounded set $`S` of divisor coefficients, collisions of zeros included, one map
+serves all the vortex orbits at once. The smooth gauge-invariant divisor coordinates $`\Phi` of the
+window
+({name}`TauCeti.Vortex.SobolevFieldSpace.exists_contDiff_forall_coeffEquiv_sobolevVortexDivisor_eq`)
+followed by the smooth family $`c \mapsto y_c` of normalized vortices
+({name}`TauCeti.Vortex.SobolevFieldSpace.contDiff_realSubRef_normalizedVortex`) give a smooth,
+gauge-invariant map $`P y = y_{\Phi y}` into the vortices, fixing $`y_c` for $`c \in S`
+({forward}`TauCeti.Vortex.SobolevFieldSpace.exists_contDiff_windowFieldProjection`). At every vortex
+$`y` whose section is, in norm, within $`1 / 4` of that of some $`y_c`, $`c \in S`, the coordinates
+$`\Phi y` are the divisor coefficients of $`y`, so $`P(y)` is the normalized vortex with the divisor
+of $`y`, and Taubes's classification makes $`y` gauge equivalent to $`P(y)`. That condition holds at
+every field within a fixed distance of the gauge orbit of some $`y_c`, $`c \in S`, independent of
+$`c` and of the gauge, both in the real coordinates and pointwise
+({name (scope := "TauCeti.Analysis.PDE.Vortex.FramedGauge.SmoothAction")}`TauCeti.Vortex.SobolevFieldSpace.exists_pos_forall_abs_norm_sectionValue_sub_le`,
+{name (scope := "TauCeti.Analysis.PDE.Vortex.FramedGauge.SmoothAction")}`TauCeti.Vortex.SobolevFieldSpace.abs_norm_sectionValue_sub_le_of_forall_norm_sub_le`),
+which is how fields that are only $`C^0`-close to the vortices of the window are read through vortex
 coordinates.
 
 ## Main results
 
-* `TauCeti.Vortex.SobolevFieldSpace.exists_isOpen_sliceVortexRetraction`: a smooth
+* {forward}`TauCeti.Vortex.SobolevFieldSpace.exists_isOpen_sliceVortexRetraction`: a smooth
   retraction of the fields near a vortex onto the vortices of its Coulomb slice.
-* `TauCeti.Vortex.SobolevFieldSpace.exists_isOpen_fieldProjection`: the field projection near a
-  vortex.
-* `TauCeti.Vortex.SobolevFieldSpace.exists_isOpen_contDiffAt_coeffEquiv_sobolevVortexDivisor`:
+* {forward}`TauCeti.Vortex.SobolevFieldSpace.exists_isOpen_fieldProjection`: the field projection
+  near a vortex.
+* {forward}`TauCeti.Vortex.SobolevFieldSpace.exists_isOpen_contDiffAt_coeffEquiv_sobolevVortexDivisor`:
   gauge-invariant smooth divisor coordinates near a vortex.
-* `TauCeti.Vortex.SobolevFieldSpace.exists_contDiff_windowFieldProjection`: the field projection
-  on a neighbourhood of all the vortex orbits of a bounded window of divisors.
+* {forward}`TauCeti.Vortex.SobolevFieldSpace.exists_contDiff_windowFieldProjection`: the field
+  projection on a neighbourhood of all the vortex orbits of a bounded window of divisors.
 
 ## References
 
-* C. H. Taubes, *Arbitrary N-vortex solutions to the first order Ginzburg–Landau equations*,
+* C. H. Taubes, _Arbitrary N-vortex solutions to the first order Ginzburg–Landau equations_,
   Comm. Math. Phys. 72 (1980), 277–292.
-* C. H. Taubes, *Gr ⇒ SW: from pseudo-holomorphic curves to Seiberg–Witten solutions*,
+* C. H. Taubes, _Gr ⇒ SW: from pseudo-holomorphic curves to Seiberg–Witten solutions_,
   J. Differential Geom. 51 (1999), 203–334.
-* S. K. Donaldson and P. B. Kronheimer, *The Geometry of Four-Manifolds*, Oxford University Press,
+* S. K. Donaldson and P. B. Kronheimer, _The Geometry of Four-Manifolds_, Oxford University Press,
   1990, Section 4.2.
 -/
 
@@ -105,9 +110,10 @@ variable {f : ContDiffBump (0 : ℝ)} {m k : ℕ}
 variable [Fact (1 < k + 1)] {hs : 1 < ((k + 1 : ℕ) : ℝ) + 1}
 
 omit [Fact (1 < k + 1)] in
-/-- The Coulomb slice chart at `x₀`, read through a continuous linear map `Ψ` of the difference of
-slice coordinates on an open set `O` cutting out its source, sends a vortex `t` of the slice with
-slice coordinates in `O` to `Ψ (φ t - φ x₀)`; so its inverse returns `t`. -/
+/-- The Coulomb slice chart at {lean}`x₀`, read through a continuous linear map {lean}`Ψ` of the
+difference of slice coordinates on an open set {lean}`O` cutting out its source, sends a vortex
+{lean}`t` of the slice with slice coordinates in {lean}`O` to $`\Psi(\varphi(t) - \varphi(x_0))`; so
+its inverse returns {lean}`t`. -/
 private theorem sliceCoords_symm_coulombSliceChart_symm_eq (hk : 2 ≤ k)
     {x₀ : SobolevFieldSpace f m (k + 1 : ℕ)}
     (hmem : ∀ j : ℕ, ⇑(congrOrder (Nat.cast_succ k) x₀) ∈ framedFieldSpace f m j)
@@ -133,17 +139,18 @@ private theorem sliceCoords_symm_coulombSliceChart_symm_eq (hk : 2 ≤ k)
   exact (sliceCoords hk).symm_apply_apply t
 
 omit [Fact (1 < k + 1)] in
-/-- **A smooth retraction onto the vortices of the Coulomb slice.** Let `x₀` be a continuous
-vortex of `A_m^(k+1)`, `k ≥ 2`, lying in `A_m^j` for every `j`. There are an open neighbourhood
-`S` of the real coordinates of `x₀` and a map `σ` from real coordinates to fields such that
+/-- *A smooth retraction onto the vortices of the Coulomb slice.* Let {lean}`x₀` be a continuous
+vortex of $`A_m^{k+1}`, $`k \ge 2`, lying in $`A_m^j` for every $`j`. There are an open
+neighbourhood $`S` of the real coordinates of {lean}`x₀` and a map $`\sigma` from real coordinates
+to fields such that
 
-* every `σ u` is a vortex in the Coulomb slice of `x₀`, and `σ` fixes `x₀`;
-* `σ` fixes every vortex of the Coulomb slice of `x₀` with coordinates in `S`;
-* `σ` is smooth on `S` in the real coordinates.
+* every $`\sigma u` is a vortex in the Coulomb slice of {lean}`x₀`, and $`\sigma` fixes {lean}`x₀`;
+* $`\sigma` fixes every vortex of the Coulomb slice of {lean}`x₀` with coordinates in $`S`;
+* $`\sigma` is smooth on $`S` in the real coordinates.
 
-In the construction (not recorded in the statement), `σ u` is the vortex of the Coulomb slice whose
-component in the kernel of the gauge-fixed operator at `x₀`, read through the Coulomb slice chart
-(`coulombSliceChart`), is that of `u`. -/
+In the construction (not recorded in the statement), $`\sigma u` is the vortex of the Coulomb slice
+whose component in the kernel of the gauge-fixed operator at {lean}`x₀`, read through the Coulomb
+slice chart ({name}`coulombSliceChart`), is that of $`u`. -/
 theorem exists_isOpen_sliceVortexRetraction (hk : 2 ≤ k)
     (x₀ : SobolevFieldSpace f m (k + 1 : ℕ)) (hmem : ∀ j : ℕ, ⇑x₀ ∈ framedFieldSpace f m j)
     (hsol : ∀ z, equation x₀ z = 0) :
@@ -204,17 +211,18 @@ theorem exists_isOpen_sliceVortexRetraction (hk : 2 ≤ k)
     refine h.congr_of_eventuallyEq (Eventually.of_forall fun u ↦ ?_)
     exact realSubRef_sliceCoords_symm hk _
 
-/-- **The field projection near a vortex.** Let `x₀` be a continuous vortex of `A_m^(k+1)`,
-`k ≥ 2`, lying in `A_m^j` for every `j`. There are an open neighbourhood `U` of `x₀` and a map `P`
-of the fields into the vortices of the Coulomb slice of `x₀` such that
+/-- *The field projection near a vortex.* Let {lean}`x₀` be a continuous vortex of $`A_m^{k+1}`,
+$`k \ge 2`, lying in $`A_m^j` for every $`j`. There are an open neighbourhood $`U` of {lean}`x₀` and
+a map $`P` of the fields into the vortices of the Coulomb slice of {lean}`x₀` such that
 
-* `P` fixes `x₀`;
-* a vortex `y` of `U` is gauge equivalent to `P y`;
-* `P` is gauge invariant on `U`: `P (g · y) = P y` whenever `y` and `g · y` lie in `U`;
-* `P` is smooth in the real coordinates of the fields at every field of `U`.
+* $`P` fixes {lean}`x₀`;
+* a vortex $`y` of $`U` is gauge equivalent to $`P(y)`;
+* $`P` is gauge invariant on $`U`: $`P (g \cdot y) = P y` whenever $`y` and $`g \cdot y` lie in
+  $`U`;
+* $`P` is smooth in the real coordinates of the fields at every field of $`U`.
 
-So the vortex orbit `[P y]` depends only on the gauge orbit of `y` within `U`, and it is the orbit
-of `y` when `y` is a vortex. -/
+So the vortex orbit $`[P(y)]` depends only on the gauge orbit of $`y` within $`U`, and it is the
+orbit of $`y` when $`y` is a vortex. -/
 theorem exists_isOpen_fieldProjection (hk : 2 ≤ k) (x₀ : SobolevFieldSpace f m (k + 1 : ℕ))
     (hmem : ∀ j : ℕ, ⇑x₀ ∈ framedFieldSpace f m j) (hsol : ∀ z, equation x₀ z = 0) :
     ∃ U : Set (SobolevFieldSpace f m (k + 1 : ℕ)), IsOpen U ∧ x₀ ∈ U ∧
@@ -252,17 +260,18 @@ theorem exists_isOpen_fieldProjection (hk : 2 ≤ k) (x₀ : SobolevFieldSpace f
       (Eventually.of_forall fun u ↦ ?_)
     simp only [Function.comp_apply, hρι]
 
-/-- **Divisor coordinates near a vortex.** Let `x₀` be a continuous vortex of `A_m^(k+1)`, `k ≥ 3`,
-lying in `A_m^j` for every `j`. There are an open neighbourhood `U` of `x₀` and a map `c` from the
-fields to `ℂᵐ` such that
+/-- *Divisor coordinates near a vortex.* Let {lean}`x₀` be a continuous vortex of $`A_m^{k+1}`,
+$`k \ge 3`, lying in $`A_m^j` for every $`j`. There are an open neighbourhood $`U` of {lean}`x₀` and
+a map $`c` from the fields to $`\mathbb{C}^m` such that
 
-* `c` is gauge invariant on `U`: `c (g · y) = c y` whenever `y` and `g · y` lie in `U`;
-* at a vortex `y` of `U`, `c y` is the tuple of coefficients of the monic polynomial whose roots
-  are the zeros of `y`, counted with multiplicity;
-* `c` is smooth in the real coordinates of the fields at every field of `U`.
+* $`c` is gauge invariant on $`U`: $`c (g \cdot y) = c y` whenever $`y` and $`g \cdot y` lie in
+  $`U`;
+* at a vortex $`y` of $`U`, $`c(y)` is the tuple of coefficients of the monic polynomial whose roots
+  are the zeros of $`y`, counted with multiplicity;
+* $`c` is smooth in the real coordinates of the fields at every field of $`U`.
 
-In the construction (not recorded in the statement), `c` is the divisor of the field projection
-of `exists_isOpen_fieldProjection`. -/
+In the construction (not recorded in the statement), $`c` is the divisor of the field projection
+of {name}`exists_isOpen_fieldProjection`. -/
 theorem exists_isOpen_contDiffAt_coeffEquiv_sobolevVortexDivisor (hk : 3 ≤ k)
     (x₀ : SobolevFieldSpace f m (k + 1 : ℕ)) (hmem : ∀ j : ℕ, ⇑x₀ ∈ framedFieldSpace f m j)
     (hsol : ∀ z, equation x₀ z = 0) :
@@ -293,27 +302,28 @@ theorem exists_isOpen_contDiffAt_coeffEquiv_sobolevVortexDivisor (hk : 3 ≤ k)
 
 /-! ### The field projection over a window of divisors -/
 
-/-- **The field projection over a window of divisors.** Let `k ≥ 3`, `m ≥ 1`, and let `S ⊆ ℂᵐ` be
-a bounded set of divisor coefficients, such as the coefficients of a compact window of divisors in
-`Sym ℂ m`, collisions of zeros included. There is one map `P` from the fields of `A_m^(k+1)` to the
-normalized vortices `y_c` (`TauCeti.Vortex.SobolevFieldSpace.normalizedVortex`) such that
+/-- *The field projection over a window of divisors.* Let $`k \ge 3`, $`m \ge 1`, and let
+$`S \subseteq \mathbb{C}^m` be a bounded set of divisor coefficients, such as the coefficients of a
+compact window of divisors in {lean}`Sym ℂ m`, collisions of zeros included. There is one map $`P`
+from the fields of $`A_m^{k+1}` to the normalized vortices $`y_c`
+({name}`TauCeti.Vortex.SobolevFieldSpace.normalizedVortex`) such that
 
-* `P` is smooth in the real coordinates of the fields;
-* `P` is invariant under `G_(k+2)`: `P (g · y) = P y` for every field `y`;
-* `P` fixes `y_c` for every `c ∈ S`;
-* at every vortex `y` whose section is, in norm, within `1 / 4` of the section of some `y_c`,
-  `c ∈ S`, at every point, `P y` is the normalized vortex whose divisor is that of `y`, and `y` is
-  gauge equivalent to `P y`.
+* $`P` is smooth in the real coordinates of the fields;
+* $`P` is invariant under $`G_{k+2}`: $`P (g \cdot y) = P y` for every field $`y`;
+* $`P` fixes $`y_c` for every $`c \in S`;
+* at every vortex $`y` whose section is, in norm, within $`1 / 4` of the section of some $`y_c`,
+  $`c \in S`, at every point, $`P(y)` is the normalized vortex whose divisor is that of $`y`, and
+  $`y` is gauge equivalent to $`P(y)`.
 
-The condition on the norm of the section is invariant under `G_(k+2)`, and it holds at every
-field within a fixed distance of some `g · y_c`, `c ∈ S`, with the distance independent of `c` and
-of the gauge `g`: in the real coordinates
-(`TauCeti.Vortex.SobolevFieldSpace.exists_pos_forall_abs_norm_sectionValue_sub_le`), and at
-distance `1 / 8` pointwise
-(`TauCeti.Vortex.SobolevFieldSpace.abs_norm_sectionValue_sub_le_of_forall_norm_sub_le`). So,
-unlike the field projection near one vortex
-(`TauCeti.Vortex.SobolevFieldSpace.exists_isOpen_fieldProjection`), `P` serves a neighbourhood of
-all the vortex orbits of the window, of a size that depends only on the window. -/
+The condition on the norm of the section is invariant under $`G_{k+2}`, and it holds at every field
+within a fixed distance of some $`g \cdot y_c`, $`c \in S`, with the distance independent of $`c`
+and of the gauge $`g`: in the real coordinates
+({name (scope := "TauCeti.Analysis.PDE.Vortex.FramedGauge.SmoothAction")}`TauCeti.Vortex.SobolevFieldSpace.exists_pos_forall_abs_norm_sectionValue_sub_le`),
+and at distance $`1 / 8` pointwise
+({name (scope := "TauCeti.Analysis.PDE.Vortex.FramedGauge.SmoothAction")}`TauCeti.Vortex.SobolevFieldSpace.abs_norm_sectionValue_sub_le_of_forall_norm_sub_le`).
+So, unlike the field projection near one vortex
+({name}`TauCeti.Vortex.SobolevFieldSpace.exists_isOpen_fieldProjection`), $`P` serves a
+neighbourhood of all the vortex orbits of the window, of a size that depends only on the window. -/
 theorem exists_contDiff_windowFieldProjection (hm : 0 < m) (hk : 3 ≤ k)
     {S : Set (Fin m → ℂ)} (hS : Bornology.IsBounded S) :
     ∃ P : SobolevFieldSpace f m (k + 1 : ℕ) → SobolevFieldSpace f m (k + 1 : ℕ),

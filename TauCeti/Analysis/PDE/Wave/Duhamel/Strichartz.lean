@@ -11,90 +11,96 @@ public import TauCeti.Analysis.PDE.Wave.InhomogeneousStrichartz
 import TauCeti.Analysis.PDE.Wave.Sobolev.Strichartz
 import TauCeti.Analysis.PDE.Wave.TimeExponentTwo
 import TauCeti.MeasureTheory.Function.Lp.MixedNorm
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Strichartz estimates for the forced wave equation on a time interval
 
-On a real inner product space `E` of dimension `n`, let `D = √(-Δ)` and let `Pⱼ`, `j ∈ ℤ`, be the
-`L²` Fourier multipliers with the homogeneous Littlewood–Paley cutoffs `ψⱼ`
-(`ContDiffBump.littlewoodPaley`) as symbols. The Cauchy problem
+On a real inner product space $`E` of dimension $`n`, let $`D = \sqrt{-\Delta}` and let $`P_j`,
+$`j \in \mathbb{Z}`, be the $`L^2` Fourier multipliers with the homogeneous Littlewood–Paley cutoffs
+$`\psi_j` ({name}`ContDiffBump.littlewoodPaley`) as symbols. The Cauchy problem
 
-`∂ₜ²u - Δu = G`, `u(0) = f`, `∂ₜu(0) = g`
+$`\partial_t^2 u - \Delta u = G`, $`u(0) = f`, $`\partial_t u(0) = g`
 
-is solved by Duhamel's formula (`TauCeti.waveDuhamelSolution`)
+is solved by Duhamel's formula ({name}`TauCeti.waveDuhamelSolution`)
 
-`u(t) = cos(tD) f + D⁻¹ sin(tD) g + ∫₀ᵗ D⁻¹ sin((t - s)D) G(s) ds`.
+$`u(t) = \cos(tD) f + D^{-1} \sin(tD) g + \int_0^t D^{-1} \sin((t - s)D) G(s) ds`.
 
-Let `(q, r)` be wave-admissible, `2 / q + (n - 1) / r ≤ (n - 1) / 2`, with `2 ≤ q < ∞`, and let
-`(q₁, r₁)` be wave-admissible with `2 ≤ q₁ ≤ ∞`, with Hölder conjugates `p₁` and `r₁'`, where the
-time exponent `2` is allowed, on either side or on both, in dimension `n ≥ 4`: the pairs `(2, r)`
-with `r` at least the endpoint exponent `2 (n - 1) / (n - 3)`, `r = ∞` included. Put
-`γ = n / 2 - n / r - 1 / q` and `γ₁ = n / 2 - n / r₁ - 1 / q₁`. This file proves the
-**Strichartz estimate for the forced wave equation** on every time interval `[0, T]`, with data in
-homogeneous Besov spaces and forcing in the dyadic `ℓ¹` class along the second pair:
+Let $`(q, r)` be wave-admissible, $`2 / q + (n - 1) / r \le (n - 1) / 2`, with $`2 \le q < \infty`,
+and let $`(q_1, r_1)` be wave-admissible with $`2 \le q_1 \le \infty`, with Hölder conjugates $`p_1`
+and $`r_1'`, where the time exponent $`2` is allowed, on either side or on both, in dimension
+$`n \ge 4`: the pairs $`(2, r)` with $`r` at least the endpoint exponent $`2 (n - 1) / (n - 3)`,
+$`r = \infty` included. Put $`\gamma = n / 2 - n / r - 1 / q` and
+$`\gamma_1 = n / 2 - n / r_1 - 1 / q_1`. This file proves the *Strichartz estimate for the forced
+wave equation* on every time interval $`[0, T]`, with data in homogeneous Besov spaces and forcing
+in the dyadic $`\mathcal{l}^1` class along the second pair:
 
-`‖u‖_{L^q([0, T]; L^r_x)} ≤ C (∑ⱼ 2^{jγ} ‖Pⱼ f‖₂ + ∑ⱼ 2^{j(γ - 1)} ‖Pⱼ g‖₂`
-`  + ∑ⱼ 2^{j(γ + γ₁ - 1)} ‖Pⱼ G‖_{L^{p₁}([0, T]; L^{r₁'}_x)})`
+$`\|u\|_{L^q([0, T]; L^r_x)} \le C (\sum_j 2^{j\gamma} \|P_j f\|_2 + \sum_j 2^{j(\gamma - 1)} \|P_j g\|_2`
+$`+ \sum_j 2^{j(\gamma + \gamma_1 - 1)} \|P_j G\|_{L^{p_1}([0, T]; L^{r_1'}_x)})`
 
-for every forcing `G` integrable on `[0, T]`, with `C` independent of `T`, `f`, `g` and `G`
-(`ContDiffBump.exists_eLpNorm_eLpNorm_waveDuhamelSolution_le_tsum`). The same estimate holds at
-the pairs `(∞, r)`, `2 ≤ r ≤ ∞`, with `γ = n / 2 - n / r`, when the forcing pair also has
-`r₁ ≥ 2`, which is automatic in dimension `n ≥ 2`, and `q₁ = 2` only in dimension `n ≥ 4`
-(`ContDiffBump.exists_eLpNorm_top_eLpNorm_waveDuhamelSolution_le_tsum`); at `(∞, ∞)` it bounds the
-solution uniformly on `[0, T] × E`. Since a strong solution of the forced equation on `[0, T]` is
-given by Duhamel's formula (`TauCeti.IsWaveSolutionOn.eq_waveDuhamelSolution`), both estimates
-hold for strong solutions, with the data `u(0)` and `∂ₜu(0)`.
+for every forcing $`G` integrable on $`[0, T]`, with $`C` independent of $`T`, $`f`, $`g` and $`G`
+({forward}`ContDiffBump.exists_eLpNorm_eLpNorm_waveDuhamelSolution_le_tsum`). The same estimate
+holds at the pairs $`(\infty, r)`, $`2 \le r \le \infty`, with $`\gamma = n / 2 - n / r`, when the
+forcing pair also has $`r_1 \ge 2`, which is automatic in dimension $`n \ge 2`, and $`q_1 = 2` only
+in dimension $`n \ge 4`
+({forward}`ContDiffBump.exists_eLpNorm_top_eLpNorm_waveDuhamelSolution_le_tsum`); at
+$`(\infty, \infty)` it bounds the solution uniformly on $`[0, T] \times E`. Since a strong solution
+of the forced equation on $`[0, T]` is given by Duhamel's formula
+({name}`TauCeti.IsWaveSolutionOn.eq_waveDuhamelSolution`), both estimates hold for strong solutions,
+with the data $`u(0)` and $`\partial_t u(0)`.
 
-For `r < ∞` the three dyadic `ℓ¹` sums improve to square sums. The first two are the
-Littlewood–Paley forms of the `\dot H^γ` and `\dot H^{γ - 1}` norms of the data, and the third is
-the dyadic `ℓ²` sum of the norms of the forcing blocks:
+For $`r < \infty` the three dyadic $`\mathcal{l}^1` sums improve to square sums. The first two are
+the Littlewood–Paley forms of the $`\dot H^{\gamma}` and $`\dot H^{\gamma - 1}` norms of the data,
+and the third is the dyadic $`\mathcal{l}^2` sum of the norms of the forcing blocks:
 
-`‖u‖_{L^q([0, T]; L^r_x)} ≤ C ((∑ⱼ 2^{2jγ} ‖Pⱼ f‖₂²)^{1/2}`
-`  + (∑ⱼ 2^{2j(γ - 1)} ‖Pⱼ g‖₂²)^{1/2}`
-`  + (∑ⱼ 2^{2j(γ + γ₁ - 1)} ‖Pⱼ G‖²_{L^{p₁}([0, T]; L^{r₁'}_x)})^{1/2})`
+$`\|u\|_{L^q([0, T]; L^r_x)} \le C ((\sum_j 2^{2j\gamma} \|P_j f\|_2^2)^{1/2}`
+$`+ (\sum_j 2^{2j(\gamma - 1)} \|P_j g\|_2^2)^{1/2}`
+$`+ (\sum_j 2^{2j(\gamma + \gamma_1 - 1)} \|P_j G\|^2_{L^{p_1}([0, T]; L^{r_1'}_x)})^{1/2})`
 
-(`ContDiffBump.exists_eLpNorm_eLpNorm_waveDuhamelSolution_le_tsum_sq_rpow`), and the same at the
-pairs `(∞, r)`, `2 ≤ r < ∞`
-(`ContDiffBump.exists_eLpNorm_top_eLpNorm_waveDuhamelSolution_le_tsum_sq_rpow`), again also for
-strong solutions.
+({forward}`ContDiffBump.exists_eLpNorm_eLpNorm_waveDuhamelSolution_le_tsum_sq_rpow`), and the same
+at the pairs $`(\infty, r)`, $`2 \le r < \infty`
+({forward}`ContDiffBump.exists_eLpNorm_top_eLpNorm_waveDuhamelSolution_le_tsum_sq_rpow`), again also
+for strong solutions.
 
 ## The argument
 
-For `0 ≤ t ≤ T` the Duhamel term of `u(t)` is the retarded integral
-`∫_{s < t} D⁻¹ sin((t - s)D) G₀(s) ds` of the forcing `G₀` restricted to `[0, T]` and extended by
-zero (`TauCeti.waveDuhamelSolution_eq_setIntegral_Iio`). By Minkowski's inequality the mixed norm
-of `u` on `[0, T]` is at most the mixed norm on the whole line of the free solution
-`cos(tD) f + D⁻¹ sin(tD) g` plus that of this retarded integral
-(`TauCeti.eLpNorm_eLpNorm_waveDuhamelSolution_restrict_le`). The first is bounded by the
-homogeneous Strichartz estimates of `TauCeti.Analysis.PDE.Wave.HomogeneousStrichartz`, and at the
-pairs `(2, r)` by those of `TauCeti.Analysis.PDE.Wave.TimeExponentTwo`; the second is bounded by
-the retarded estimates of `TauCeti.Analysis.PDE.Wave.InhomogeneousStrichartz`. For the square
-sums, the first is bounded by those of `TauCeti.Analysis.PDE.Wave.Sobolev.Strichartz`, and at the
-pairs `(2, r)` again by those of `TauCeti.Analysis.PDE.Wave.TimeExponentTwo`. Since the
-blocks are linear, `Pⱼ G₀` is `Pⱼ G` restricted to `[0, T]`, so the forcing norms on the whole line
-are the norms on `[0, T]`.
+For $`0 \le t \le T` the Duhamel term of $`u(t)` is the retarded integral
+$`\int_{s < t} D^{-1} \sin((t - s)D) G_0(s) ds` of the forcing $`G_0` restricted to $`[0, T]` and
+extended by zero ({name}`TauCeti.waveDuhamelSolution_eq_setIntegral_Iio`). By Minkowski's inequality
+the mixed norm of $`u` on $`[0, T]` is at most the mixed norm on the whole line of the free solution
+$`\cos(tD) f + D^{-1} \sin(tD) g` plus that of this retarded integral
+({forward}`TauCeti.eLpNorm_eLpNorm_waveDuhamelSolution_restrict_le`). The first is bounded by the
+homogeneous Strichartz estimates of {module}`TauCeti.Analysis.PDE.Wave.HomogeneousStrichartz`, and
+at the pairs $`(2, r)` by those of {module}`TauCeti.Analysis.PDE.Wave.TimeExponentTwo`; the second
+is bounded by the retarded estimates of {module}`TauCeti.Analysis.PDE.Wave.InhomogeneousStrichartz`.
+For the square sums, the first is bounded by those of
+{module}`TauCeti.Analysis.PDE.Wave.Sobolev.Strichartz`, and at the pairs $`(2, r)` again by those of
+{module}`TauCeti.Analysis.PDE.Wave.TimeExponentTwo`. Since the blocks are linear, $`P_j G_0` is
+$`P_j G` restricted to $`[0, T]`, so the forcing norms on the whole line are the norms on $`[0, T]`.
 
 ## Main declarations
 
-* `TauCeti.eLpNorm_eLpNorm_waveDuhamelSolution_restrict_le`: the splitting of the mixed norm of the
-  solution into its free part and its retarded part.
-* `ContDiffBump.exists_eLpNorm_eLpNorm_waveDuhamelSolution_le_tsum` and
-  `ContDiffBump.exists_eLpNorm_top_eLpNorm_waveDuhamelSolution_le_tsum`: the Strichartz estimates
-  for the forced wave equation on `[0, T]`.
-* `ContDiffBump.exists_eLpNorm_eLpNorm_le_tsum_of_isWaveSolutionOn_Icc` and
-  `ContDiffBump.exists_eLpNorm_top_eLpNorm_le_tsum_of_isWaveSolutionOn_Icc`: the same estimates for
-  strong solutions.
-* `ContDiffBump.exists_eLpNorm_eLpNorm_waveDuhamelSolution_le_tsum_sq_rpow`,
-  `ContDiffBump.exists_eLpNorm_top_eLpNorm_waveDuhamelSolution_le_tsum_sq_rpow`,
-  `ContDiffBump.exists_eLpNorm_eLpNorm_le_tsum_sq_rpow_of_isWaveSolutionOn_Icc` and
-  `ContDiffBump.exists_eLpNorm_top_eLpNorm_le_tsum_sq_rpow_of_isWaveSolutionOn_Icc`: the estimates
-  in square-sum form, for `r < ∞`.
+* {forward}`TauCeti.eLpNorm_eLpNorm_waveDuhamelSolution_restrict_le`: the splitting of the mixed
+  norm of the solution into its free part and its retarded part.
+* {forward}`ContDiffBump.exists_eLpNorm_eLpNorm_waveDuhamelSolution_le_tsum` and
+  {forward}`ContDiffBump.exists_eLpNorm_top_eLpNorm_waveDuhamelSolution_le_tsum`: the Strichartz
+  estimates for the forced wave equation on $`[0, T]`.
+* {forward}`ContDiffBump.exists_eLpNorm_eLpNorm_le_tsum_of_isWaveSolutionOn_Icc` and
+  {forward}`ContDiffBump.exists_eLpNorm_top_eLpNorm_le_tsum_of_isWaveSolutionOn_Icc`: the same
+  estimates for strong solutions.
+* {forward}`ContDiffBump.exists_eLpNorm_eLpNorm_waveDuhamelSolution_le_tsum_sq_rpow`,
+  {forward}`ContDiffBump.exists_eLpNorm_top_eLpNorm_waveDuhamelSolution_le_tsum_sq_rpow`,
+  {forward}`ContDiffBump.exists_eLpNorm_eLpNorm_le_tsum_sq_rpow_of_isWaveSolutionOn_Icc` and
+  {forward}`ContDiffBump.exists_eLpNorm_top_eLpNorm_le_tsum_sq_rpow_of_isWaveSolutionOn_Icc`: the
+  estimates in square-sum form, for $`r < \infty`.
 
 ## References
 
-* T. Tao, *Nonlinear Dispersive Equations: Local and Global Analysis*, CBMS Regional Conference
+* T. Tao, _Nonlinear Dispersive Equations: Local and Global Analysis_, CBMS Regional Conference
   Series in Mathematics 106, AMS, 2006, Theorem 2.6 and its proof.
-* M. Keel and T. Tao, *Endpoint Strichartz estimates*, Amer. J. Math. 120 (1998), 955–980,
+* M. Keel and T. Tao, _Endpoint Strichartz estimates_, Amer. J. Math. 120 (1998), 955–980,
   Corollary 1.3.
 -/
 
@@ -111,11 +117,12 @@ variable {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E] [FiniteDim
   [MeasurableSpace E] [BorelSpace E]
   {F : Type*} [NormedAddCommGroup F] [InnerProductSpace ℂ F] [CompleteSpace F]
 
-/-- Let `1 ≤ q` and `1 ≤ r`. On a time interval `[0, T]`, the mixed norm `L^q([0, T]; L^r_x)` of
-the solution `u` of the forced wave equation given by Duhamel's formula is at most the mixed norm
-`L^q_t L^r_x` on the whole line of the free solution `cos(tD) f + D⁻¹ sin(tD) g`, plus that of the
-retarded integral `∫_{s < t} D⁻¹ sin((t - s)D) G₀(s) ds` of the forcing `G₀` restricted to
-`[0, T]` and extended by zero. -/
+/-- Let $`1 \le q` and $`1 \le r`. On a time interval $`[0, T]`, the mixed norm
+$`L^q([0, T]; L^r_x)` of the solution $`u` of the forced wave equation given by Duhamel's formula is
+at most the mixed norm $`L^q_t L^r_x` on the whole line of the free solution
+$`\cos(tD) f + D^{-1} \sin(tD) g`, plus that of the retarded integral
+$`\int_{s < t} D^{-1} \sin((t - s)D) G_0(s) ds` of the forcing $`G_0` restricted to $`[0, T]` and
+extended by zero. -/
 theorem eLpNorm_eLpNorm_waveDuhamelSolution_restrict_le {q r : ℝ≥0∞} (hq : 1 ≤ q) (hr : 1 ≤ r)
     (f g : Lp F 2 (volume : Measure E)) {G : ℝ → Lp F 2 (volume : Measure E)} {T : ℝ}
     (hG : AEStronglyMeasurable G (volume.restrict (Set.Icc 0 T))) :
@@ -140,13 +147,14 @@ theorem eLpNorm_eLpNorm_waveDuhamelSolution_restrict_le {q r : ℝ≥0∞} (hq :
   exact add_le_add (eLpNorm_mono_measure _ Measure.restrict_le_self)
     (eLpNorm_mono_measure _ Measure.restrict_le_self)
 
-/-- Let `1 ≤ q` and `1 ≤ r`. If the free solutions satisfy
-`‖cos(tD) f + D⁻¹ sin(tD) g‖_{L^q_t L^r_x} ≤ C₀ D(f, g)` and the retarded integrals of integrable
-forcing terms satisfy `‖∫_{s < t} D⁻¹ sin((t - s)D) F(s) ds‖_{L^q_t L^r_x} ≤ C₁ N(Y)`, where `N`
-aggregates the block norms `Yⱼ = ‖Pⱼ F‖_{L^{p₁}_t L^{r₁'}_x}` (for instance a weighted `ℓ¹` or `ℓ²`
-sum), then on every time interval `[0, T]` the solution of the forced wave equation satisfies
-`‖u‖_{L^q([0, T]; L^r_x)} ≤ (C₀ + C₁) (D(f, g) + N(Y'))` with the block norms
-`Y'ⱼ = ‖Pⱼ G‖_{L^{p₁}([0, T]; L^{r₁'}_x)}` of the forcing on `[0, T]`. -/
+/-- Let $`1 \le q` and $`1 \le r`. If the free solutions satisfy
+$`\|\cos(tD) f + D^{-1} \sin(tD) g\|_{L^q_t L^r_x} \le C_0 D(f, g)` and the retarded integrals of
+integrable forcing terms satisfy
+$`\|\int_{s < t} D^{-1} \sin((t - s)D) F(s) ds\|_{L^q_t L^r_x} \le C_1 N(Y)`, where {lean}`N`
+aggregates the block norms $`Y_j = \|P_j F\|_{L^{p_1}_t L^{r_1'}_x}` (for instance a weighted
+$`\mathcal{l}^1` or $`\mathcal{l}^2` sum), then on every time interval $`[0, T]` the solution of the
+forced wave equation satisfies $`\|u\|_{L^q([0, T]; L^r_x)} \le (C_0 + C_1) (D(f, g) + N(Y'))` with
+the block norms $`Y'_j = \|P_j G\|_{L^{p_1}([0, T]; L^{r_1'}_x)}` of the forcing on $`[0, T]`. -/
 private theorem eLpNorm_eLpNorm_waveDuhamelSolution_restrict_le_of_le {q r p₁ r₁' : ℝ≥0∞}
     (hq : 1 ≤ q) (hr : 1 ≤ r) {D : Lp ℂ 2 (volume : Measure E) → Lp ℂ 2 (volume : Measure E) → ℝ≥0∞}
     {N : (ℤ → ℝ≥0∞) → ℝ≥0∞} {m : ℤ → Lp ℂ ∞ (volume : Measure E)} {C₀ C₁ : ℝ≥0}
@@ -174,9 +182,9 @@ private theorem eLpNorm_eLpNorm_waveDuhamelSolution_restrict_le_of_le {q r p₁ 
   · exact le_self_add
   · exact le_add_self
 
-/-- A strong solution of `∂ₜ²u - Δu = G` on `[0, T]` with `G` integrable on `[0, T]` agrees there
-with Duhamel's formula for its data, so the two have the same `L^r` norms at almost every time of
-`[0, T]`. -/
+/-- A strong solution of $`\partial_t^2 u - \Delta u = G` on $`[0, T]` with {lean}`G` integrable on
+$`[0, T]` agrees there with Duhamel's formula for its data, so the two have the same $`L^r` norms at
+almost every time of $`[0, T]`. -/
 private theorem IsWaveSolutionOn.ae_restrict_eLpNorm_eq_waveDuhamelSolution
     {u u' u'' G : ℝ → Lp F 2 (volume : Measure E)} {T : ℝ}
     (hu : IsWaveSolutionOn u u' u'' G (Set.Icc 0 T)) (hG : IntegrableOn G (Set.Icc 0 T))
@@ -200,18 +208,20 @@ section TimeExponentFinite
 
 variable {q : ℝ≥0} {r : ℝ≥0∞}
 
-/-- **The Strichartz estimate for the forced wave equation on `[0, T]`.** Let `E` be nontrivial
-of dimension `n`, let `Pⱼ` be the `L²` Fourier multiplier with the Littlewood–Paley cutoff `ψⱼ`
-built from `φ` as symbol, let `(q, r)` be wave-admissible, `2 / q + (n - 1) / r ≤ (n - 1) / 2`,
-with `2 ≤ q < ∞`, and let `(q₁, r₁)` be wave-admissible with `2 ≤ q₁ ≤ ∞`, with Hölder conjugates
-`p₁` and `r₁'`, where `q = 2` and `q₁ = 2` are allowed only in dimension `n ≥ 4`. Put
-`γ = n / 2 - n / r - 1 / q` and `γ₁ = n / 2 - n / r₁ - 1 / q₁`. There is `C` such that for every
-`T`, all data `f, g ∈ L²(E)` and every forcing `G : ℝ → L²(E)` integrable on `[0, T]`, the
-solution `u(t) = cos(tD) f + D⁻¹ sin(tD) g + ∫₀ᵗ D⁻¹ sin((t - s)D) G(s) ds` of `∂ₜ²u - Δu = G`
-with `u(0) = f` and `∂ₜu(0) = g` satisfies
+/-- *The Strichartz estimate for the forced wave equation on $`[0, T]`.* Let {lean}`E` be nontrivial
+of dimension $`n`, let $`P_j` be the $`L^2` Fourier multiplier with the Littlewood–Paley cutoff
+$`\psi_j` built from {lean}`φ` as symbol, let $`(q, r)` be wave-admissible,
+$`2 / q + (n - 1) / r \le (n - 1) / 2`, with $`2 \le q < \infty`, and let $`(q_1, r_1)` be
+wave-admissible with $`2 \le q_1 \le \infty`, with Hölder conjugates {lean}`p₁` and {lean}`r₁'`,
+where $`q = 2` and $`q_1 = 2` are allowed only in dimension $`n \ge 4`. Put
+$`\gamma = n / 2 - n / r - 1 / q` and $`\gamma_1 = n / 2 - n / r_1 - 1 / q_1`. There is $`C` such
+that for every $`T`, all data $`f, g \in L^2(E)` and every forcing $`G : \mathbb{R} \to L^2(E)`
+integrable on $`[0, T]`, the solution
+$`u(t) = \cos(tD) f + D^{-1} \sin(tD) g + \int_0^t D^{-1} \sin((t - s)D) G(s) ds` of
+$`\partial_t^2 u - \Delta u = G` with $`u(0) = f` and $`\partial_t u(0) = g` satisfies
 
-`‖u‖_{L^q([0, T]; L^r_x)} ≤ C (∑ⱼ 2^{jγ} ‖Pⱼ f‖₂ + ∑ⱼ 2^{j(γ - 1)} ‖Pⱼ g‖₂`
-`  + ∑ⱼ 2^{j(γ + γ₁ - 1)} ‖Pⱼ G‖_{L^{p₁}([0, T]; L^{r₁'}_x)})`. -/
+$`\|u\|_{L^q([0, T]; L^r_x)} \le C (\sum_j 2^{j\gamma} \|P_j f\|_2 + \sum_j 2^{j(\gamma - 1)} \|P_j g\|_2`
+$`+ \sum_j 2^{j(\gamma + \gamma_1 - 1)} \|P_j G\|_{L^{p_1}([0, T]; L^{r_1'}_x)})`. -/
 theorem exists_eLpNorm_eLpNorm_waveDuhamelSolution_le_tsum (hq : 2 ≤ q)
     (hqr : 2 / (q : ℝ) + ((Module.finrank ℝ E : ℝ) - 1) * (r⁻¹).toReal ≤
       ((Module.finrank ℝ E : ℝ) - 1) / 2)
@@ -259,13 +269,13 @@ theorem exists_eLpNorm_eLpNorm_waveDuhamelSolution_le_tsum (hq : 2 ≤ q)
       (N := fun Y ↦ ∑' j : ℤ, ENNReal.ofReal (((2 : ℝ) ^ j) ^ _) * Y j)
       (by exact_mod_cast one_le_two.trans hq) (one_le_two.trans hr2) (h₀ m hm) (h₁ m hm) f g hG⟩
 
-/-- **The Strichartz estimate for strong solutions of the forced wave equation on `[0, T]`.**
-Under the hypotheses of `ContDiffBump.exists_eLpNorm_eLpNorm_waveDuhamelSolution_le_tsum`, there is
-`C` such that for every `T`, every strong solution `u` of `∂ₜ²u - Δu = G` on `[0, T]`, with
-velocity `u'` and forcing `G` integrable on `[0, T]`, satisfies
+/-- *The Strichartz estimate for strong solutions of the forced wave equation on $`[0, T]`.* Under
+the hypotheses of {name}`ContDiffBump.exists_eLpNorm_eLpNorm_waveDuhamelSolution_le_tsum`, there is
+$`C` such that for every $`T`, every strong solution $`u` of $`\partial_t^2 u - \Delta u = G` on
+$`[0, T]`, with velocity $`u'` and forcing $`G` integrable on $`[0, T]`, satisfies
 
-`‖u‖_{L^q([0, T]; L^r_x)} ≤ C (∑ⱼ 2^{jγ} ‖Pⱼ u(0)‖₂ + ∑ⱼ 2^{j(γ - 1)} ‖Pⱼ u'(0)‖₂`
-`  + ∑ⱼ 2^{j(γ + γ₁ - 1)} ‖Pⱼ G‖_{L^{p₁}([0, T]; L^{r₁'}_x)})`. -/
+$`\|u\|_{L^q([0, T]; L^r_x)} \le C (\sum_j 2^{j\gamma} \|P_j u(0)\|_2 + \sum_j 2^{j(\gamma - 1)} \|P_j u'(0)\|_2`
+$`+ \sum_j 2^{j(\gamma + \gamma_1 - 1)} \|P_j G\|_{L^{p_1}([0, T]; L^{r_1'}_x)})`. -/
 theorem exists_eLpNorm_eLpNorm_le_tsum_of_isWaveSolutionOn_Icc (hq : 2 ≤ q)
     (hqr : 2 / (q : ℝ) + ((Module.finrank ℝ E : ℝ) - 1) * (r⁻¹).toReal ≤
       ((Module.finrank ℝ E : ℝ) - 1) / 2)
@@ -296,23 +306,24 @@ theorem exists_eLpNorm_eLpNorm_le_tsum_of_isWaveSolutionOn_Icc (hq : 2 ≤ q)
   rw [eLpNorm_congr_ae (hu.ae_restrict_eLpNorm_eq_waveDuhamelSolution hG)]
   exact hC m hm _ _ G T hG
 
-/-- **The Strichartz estimate for the forced wave equation on `[0, T]` in square-sum form.** Let
-`E` be nontrivial of dimension `n`, let `Pⱼ` be the `L²` Fourier multiplier with the
-Littlewood–Paley cutoff `ψⱼ` built from `φ` as symbol, let `(q, r)` be wave-admissible,
-`2 / q + (n - 1) / r ≤ (n - 1) / 2`, with `2 ≤ q < ∞` and `r < ∞`, and let `(q₁, r₁)` be
-wave-admissible with `2 ≤ q₁ ≤ ∞`, with Hölder conjugates `p₁` and `r₁'`, where `q₁ = 2` only in
-dimension `n ≥ 4`; `q = 2` with `r ≠ 0` forces `n ≥ 4`. Put `γ = n / 2 - n / r - 1 / q` and
-`γ₁ = n / 2 - n / r₁ - 1 / q₁`. There is `C` such that for every `T`, all data `f, g ∈ L²(E)` and
-every forcing `G : ℝ → L²(E)` integrable on `[0, T]`, the solution
-`u(t) = cos(tD) f + D⁻¹ sin(tD) g + ∫₀ᵗ D⁻¹ sin((t - s)D) G(s) ds` of `∂ₜ²u - Δu = G` with
-`u(0) = f` and `∂ₜu(0) = g` satisfies
+/-- *The Strichartz estimate for the forced wave equation on $`[0, T]` in square-sum form.* Let
+{lean}`E` be nontrivial of dimension $`n`, let $`P_j` be the $`L^2` Fourier multiplier with the
+Littlewood–Paley cutoff $`\psi_j` built from {lean}`φ` as symbol, let $`(q, r)` be wave-admissible,
+$`2 / q + (n - 1) / r \le (n - 1) / 2`, with $`2 \le q < \infty` and $`r < \infty`, and let
+$`(q_1, r_1)` be wave-admissible with $`2 \le q_1 \le \infty`, with Hölder conjugates {lean}`p₁` and
+{lean}`r₁'`, where $`q_1 = 2` only in dimension $`n \ge 4`; $`q = 2` with $`r \ne 0` forces
+$`n \ge 4`. Put $`\gamma = n / 2 - n / r - 1 / q` and $`\gamma_1 = n / 2 - n / r_1 - 1 / q_1`. There
+is $`C` such that for every $`T`, all data $`f, g \in L^2(E)` and every forcing
+$`G : \mathbb{R} \to L^2(E)` integrable on $`[0, T]`, the solution
+$`u(t) = \cos(tD) f + D^{-1} \sin(tD) g + \int_0^t D^{-1} \sin((t - s)D) G(s) ds` of
+$`\partial_t^2 u - \Delta u = G` with $`u(0) = f` and $`\partial_t u(0) = g` satisfies
 
-`‖u‖_{L^q([0, T]; L^r_x)} ≤ C ((∑ⱼ 2^{2jγ} ‖Pⱼ f‖₂²)^{1/2} + (∑ⱼ 2^{2j(γ - 1)} ‖Pⱼ g‖₂²)^{1/2}`
-`  + (∑ⱼ 2^{2j(γ + γ₁ - 1)} ‖Pⱼ G‖²_{L^{p₁}([0, T]; L^{r₁'}_x)})^{1/2})`.
+$`\|u\|_{L^q([0, T]; L^r_x)} \le C ((\sum_j 2^{2j\gamma} \|P_j f\|_2^2)^{1/2} + (\sum_j 2^{2j(\gamma - 1)} \|P_j g\|_2^2)^{1/2}`
+$`+ (\sum_j 2^{2j(\gamma + \gamma_1 - 1)} \|P_j G\|^2_{L^{p_1}([0, T]; L^{r_1'}_x)})^{1/2})`.
 
-The three square sums are at most the `ℓ¹` sums of
-`ContDiffBump.exists_eLpNorm_eLpNorm_waveDuhamelSolution_le_tsum`, so for `r < ∞` this estimate is
-the stronger one. -/
+The three square sums are at most the $`\mathcal{l}^1` sums of
+{name}`ContDiffBump.exists_eLpNorm_eLpNorm_waveDuhamelSolution_le_tsum`, so for $`r < \infty` this
+estimate is the stronger one. -/
 theorem exists_eLpNorm_eLpNorm_waveDuhamelSolution_le_tsum_sq_rpow (hq : 2 ≤ q)
     (hqr : 2 / (q : ℝ) + ((Module.finrank ℝ E : ℝ) - 1) * (r⁻¹).toReal ≤
       ((Module.finrank ℝ E : ℝ) - 1) / 2) (hr : r ≠ ∞)
@@ -365,15 +376,15 @@ theorem exists_eLpNorm_eLpNorm_waveDuhamelSolution_le_tsum_sq_rpow (hq : 2 ≤ q
       (N := fun Y ↦ (∑' j : ℤ, (ENNReal.ofReal (((2 : ℝ) ^ j) ^ _) * Y j) ^ 2) ^ (2⁻¹ : ℝ))
       (by exact_mod_cast one_le_two.trans hq) (one_le_two.trans hr2) (h₀ m hm) (h₁ m hm) f g hG⟩
 
-/-- **The Strichartz estimate for strong solutions of the forced wave equation on `[0, T]` in
-square-sum form.** Under the hypotheses of
-`ContDiffBump.exists_eLpNorm_eLpNorm_waveDuhamelSolution_le_tsum_sq_rpow`, there is `C` such that
-for every `T`, every strong solution `u` of `∂ₜ²u - Δu = G` on `[0, T]`, with velocity `u'` and
-forcing `G` integrable on `[0, T]`, satisfies
+/-- *The Strichartz estimate for strong solutions of the forced wave equation on $`[0, T]` in
+square-sum form.* Under the hypotheses of
+{name}`ContDiffBump.exists_eLpNorm_eLpNorm_waveDuhamelSolution_le_tsum_sq_rpow`, there is $`C` such
+that for every $`T`, every strong solution $`u` of $`\partial_t^2 u - \Delta u = G` on $`[0, T]`,
+with velocity $`u'` and forcing $`G` integrable on $`[0, T]`, satisfies
 
-`‖u‖_{L^q([0, T]; L^r_x)} ≤ C ((∑ⱼ 2^{2jγ} ‖Pⱼ u(0)‖₂²)^{1/2}`
-`  + (∑ⱼ 2^{2j(γ - 1)} ‖Pⱼ u'(0)‖₂²)^{1/2}`
-`  + (∑ⱼ 2^{2j(γ + γ₁ - 1)} ‖Pⱼ G‖²_{L^{p₁}([0, T]; L^{r₁'}_x)})^{1/2})`. -/
+$`\|u\|_{L^q([0, T]; L^r_x)} \le C ((\sum_j 2^{2j\gamma} \|P_j u(0)\|_2^2)^{1/2}`
+$`+ (\sum_j 2^{2j(\gamma - 1)} \|P_j u'(0)\|_2^2)^{1/2}`
+$`+ (\sum_j 2^{2j(\gamma + \gamma_1 - 1)} \|P_j G\|^2_{L^{p_1}([0, T]; L^{r_1'}_x)})^{1/2})`. -/
 theorem exists_eLpNorm_eLpNorm_le_tsum_sq_rpow_of_isWaveSolutionOn_Icc (hq : 2 ≤ q)
     (hqr : 2 / (q : ℝ) + ((Module.finrank ℝ E : ℝ) - 1) * (r⁻¹).toReal ≤
       ((Module.finrank ℝ E : ℝ) - 1) / 2) (hr : r ≠ ∞)
@@ -405,27 +416,27 @@ theorem exists_eLpNorm_eLpNorm_le_tsum_sq_rpow_of_isWaveSolutionOn_Icc (hq : 2 �
 
 end TimeExponentFinite
 
-/-! ### The pairs `(∞, r)` -/
+/-! ### The pairs $`(\infty, r)` -/
 
 section TimeExponentTop
 
 variable {r : ℝ≥0∞}
 
-/-- **The Strichartz estimate for the forced wave equation on `[0, T]` at the pairs `(∞, r)`.**
-Let `E` be nontrivial of dimension `n`, let `Pⱼ` be the `L²` Fourier multiplier with the
-Littlewood–Paley cutoff `ψⱼ` built from `φ` as symbol, let `2 ≤ r ≤ ∞` and let `γ = n / 2 - n / r`.
-Let `(q₁, r₁)` be wave-admissible with `2 ≤ q₁ ≤ ∞` and `2 ≤ r₁`, with Hölder conjugates `p₁` and
-`r₁'`, where `q₁ = 2` only in dimension `n ≥ 4`, and put `γ₁ = n / 2 - n / r₁ - 1 / q₁`. There is
-`C` such that for every `T`, all data `f, g ∈ L²(E)` and every forcing `G : ℝ → L²(E)` integrable
-on `[0, T]`, the solution
-`u(t) = cos(tD) f + D⁻¹ sin(tD) g + ∫₀ᵗ D⁻¹ sin((t - s)D) G(s) ds` of `∂ₜ²u - Δu = G` with
-`u(0) = f` and `∂ₜu(0) = g` satisfies
+/-- *The Strichartz estimate for the forced wave equation on $`[0, T]` at the pairs $`(\infty, r)`.*
+Let {lean}`E` be nontrivial of dimension $`n`, let $`P_j` be the $`L^2` Fourier multiplier with the
+Littlewood–Paley cutoff $`\psi_j` built from {lean}`φ` as symbol, let $`2 \le r \le \infty` and let
+$`\gamma = n / 2 - n / r`. Let $`(q_1, r_1)` be wave-admissible with $`2 \le q_1 \le \infty` and
+$`2 \le r_1`, with Hölder conjugates {lean}`p₁` and {lean}`r₁'`, where $`q_1 = 2` only in dimension
+$`n \ge 4`, and put $`\gamma_1 = n / 2 - n / r_1 - 1 / q_1`. There is $`C` such that for every $`T`,
+all data $`f, g \in L^2(E)` and every forcing $`G : \mathbb{R} \to L^2(E)` integrable on $`[0, T]`,
+the solution $`u(t) = \cos(tD) f + D^{-1} \sin(tD) g + \int_0^t D^{-1} \sin((t - s)D) G(s) ds` of
+$`\partial_t^2 u - \Delta u = G` with $`u(0) = f` and $`\partial_t u(0) = g` satisfies
 
-`‖u‖_{L^∞([0, T]; L^r_x)} ≤ C (∑ⱼ 2^{jγ} ‖Pⱼ f‖₂ + ∑ⱼ 2^{j(γ - 1)} ‖Pⱼ g‖₂`
-`  + ∑ⱼ 2^{j(γ + γ₁ - 1)} ‖Pⱼ G‖_{L^{p₁}([0, T]; L^{r₁'}_x)})`.
+$`\|u\|_{L^\infty([0, T]; L^r_x)} \le C (\sum_j 2^{j\gamma} \|P_j f\|_2 + \sum_j 2^{j(\gamma - 1)} \|P_j g\|_2`
+$`+ \sum_j 2^{j(\gamma + \gamma_1 - 1)} \|P_j G\|_{L^{p_1}([0, T]; L^{r_1'}_x)})`.
 
-In dimension `n ≥ 2` the bound `2 ≤ r₁` follows from wave-admissibility
-(`TauCeti.two_le_of_waveAdmissible`). -/
+In dimension $`n \ge 2` the bound $`2 \le r_1` follows from wave-admissibility
+({name}`TauCeti.two_le_of_waveAdmissible`). -/
 theorem exists_eLpNorm_top_eLpNorm_waveDuhamelSolution_le_tsum (hr : 2 ≤ r)
     {p₁ q₁ r₁ r₁' : ℝ≥0∞} [p₁.HolderConjugate q₁] [r₁'.HolderConjugate r₁] (hq₁ : 2 ≤ q₁)
     (hr₁ : 2 ≤ r₁)
@@ -455,14 +466,14 @@ theorem exists_eLpNorm_top_eLpNorm_waveDuhamelSolution_le_tsum (hr : 2 ≤ r)
       (N := fun Y ↦ ∑' j : ℤ, ENNReal.ofReal (((2 : ℝ) ^ j) ^ _) * Y j) le_top
       (one_le_two.trans hr) (h₀ m hm) (h₁ m hm) f g hG⟩
 
-/-- **The Strichartz estimate at the pairs `(∞, r)` for strong solutions of the forced wave
-equation on `[0, T]`.** Under the hypotheses of
-`ContDiffBump.exists_eLpNorm_top_eLpNorm_waveDuhamelSolution_le_tsum`, there is `C` such that for
-every `T`, every strong solution `u` of `∂ₜ²u - Δu = G` on `[0, T]`, with velocity `u'` and forcing
-`G` integrable on `[0, T]`, satisfies
+/-- *The Strichartz estimate at the pairs $`(\infty, r)` for strong solutions of the forced wave
+equation on $`[0, T]`.* Under the hypotheses of
+{name}`ContDiffBump.exists_eLpNorm_top_eLpNorm_waveDuhamelSolution_le_tsum`, there is $`C` such that
+for every $`T`, every strong solution $`u` of $`\partial_t^2 u - \Delta u = G` on $`[0, T]`, with
+velocity $`u'` and forcing $`G` integrable on $`[0, T]`, satisfies
 
-`‖u‖_{L^∞([0, T]; L^r_x)} ≤ C (∑ⱼ 2^{jγ} ‖Pⱼ u(0)‖₂ + ∑ⱼ 2^{j(γ - 1)} ‖Pⱼ u'(0)‖₂`
-`  + ∑ⱼ 2^{j(γ + γ₁ - 1)} ‖Pⱼ G‖_{L^{p₁}([0, T]; L^{r₁'}_x)})`. -/
+$`\|u\|_{L^\infty([0, T]; L^r_x)} \le C (\sum_j 2^{j\gamma} \|P_j u(0)\|_2 + \sum_j 2^{j(\gamma - 1)} \|P_j u'(0)\|_2`
+$`+ \sum_j 2^{j(\gamma + \gamma_1 - 1)} \|P_j G\|_{L^{p_1}([0, T]; L^{r_1'}_x)})`. -/
 theorem exists_eLpNorm_top_eLpNorm_le_tsum_of_isWaveSolutionOn_Icc (hr : 2 ≤ r)
     {p₁ q₁ r₁ r₁' : ℝ≥0∞} [p₁.HolderConjugate q₁] [r₁'.HolderConjugate r₁] (hq₁ : 2 ≤ q₁)
     (hr₁ : 2 ≤ r₁)
@@ -490,18 +501,19 @@ theorem exists_eLpNorm_top_eLpNorm_le_tsum_of_isWaveSolutionOn_Icc (hr : 2 ≤ r
   rw [eLpNorm_congr_ae (hu.ae_restrict_eLpNorm_eq_waveDuhamelSolution hG)]
   exact hC m hm _ _ G T hG
 
-/-- **The Strichartz estimate for the forced wave equation on `[0, T]` at the pairs `(∞, r)` in
-square-sum form.** Let `E` be nontrivial of dimension `n`, let `Pⱼ` be the `L²` Fourier multiplier
-with the Littlewood–Paley cutoff `ψⱼ` built from `φ` as symbol, let `2 ≤ r < ∞` and let
-`γ = n / 2 - n / r`. Let `(q₁, r₁)` be wave-admissible with `2 ≤ q₁ ≤ ∞` and `2 ≤ r₁`, with Hölder
-conjugates `p₁` and `r₁'`, where `q₁ = 2` only in dimension `n ≥ 4`, and put
-`γ₁ = n / 2 - n / r₁ - 1 / q₁`. There is `C` such that for every `T`, all data
-`f, g ∈ L²(E)` and every forcing `G : ℝ → L²(E)` integrable on `[0, T]`, the solution
-`u(t) = cos(tD) f + D⁻¹ sin(tD) g + ∫₀ᵗ D⁻¹ sin((t - s)D) G(s) ds` of `∂ₜ²u - Δu = G` with
-`u(0) = f` and `∂ₜu(0) = g` satisfies
+/-- *The Strichartz estimate for the forced wave equation on $`[0, T]` at the pairs $`(\infty, r)`
+in square-sum form.* Let {lean}`E` be nontrivial of dimension $`n`, let $`P_j` be the $`L^2` Fourier
+multiplier with the Littlewood–Paley cutoff $`\psi_j` built from {lean}`φ` as symbol, let
+$`2 \le r < \infty` and let $`\gamma = n / 2 - n / r`. Let $`(q_1, r_1)` be wave-admissible with
+$`2 \le q_1 \le \infty` and $`2 \le r_1`, with Hölder conjugates {lean}`p₁` and {lean}`r₁'`, where
+$`q_1 = 2` only in dimension $`n \ge 4`, and put $`\gamma_1 = n / 2 - n / r_1 - 1 / q_1`. There is
+$`C` such that for every $`T`, all data $`f, g \in L^2(E)` and every forcing
+$`G : \mathbb{R} \to L^2(E)` integrable on $`[0, T]`, the solution
+$`u(t) = \cos(tD) f + D^{-1} \sin(tD) g + \int_0^t D^{-1} \sin((t - s)D) G(s) ds` of
+$`\partial_t^2 u - \Delta u = G` with $`u(0) = f` and $`\partial_t u(0) = g` satisfies
 
-`‖u‖_{L^∞([0, T]; L^r_x)} ≤ C ((∑ⱼ 2^{2jγ} ‖Pⱼ f‖₂²)^{1/2} + (∑ⱼ 2^{2j(γ - 1)} ‖Pⱼ g‖₂²)^{1/2}`
-`  + (∑ⱼ 2^{2j(γ + γ₁ - 1)} ‖Pⱼ G‖²_{L^{p₁}([0, T]; L^{r₁'}_x)})^{1/2})`. -/
+$`\|u\|_{L^\infty([0, T]; L^r_x)} \le C ((\sum_j 2^{2j\gamma} \|P_j f\|_2^2)^{1/2} + (\sum_j 2^{2j(\gamma - 1)} \|P_j g\|_2^2)^{1/2}`
+$`+ (\sum_j 2^{2j(\gamma + \gamma_1 - 1)} \|P_j G\|^2_{L^{p_1}([0, T]; L^{r_1'}_x)})^{1/2})`. -/
 theorem exists_eLpNorm_top_eLpNorm_waveDuhamelSolution_le_tsum_sq_rpow (hr : 2 ≤ r)
     (hr_top : r ≠ ∞) {p₁ q₁ r₁ r₁' : ℝ≥0∞} [p₁.HolderConjugate q₁] [r₁'.HolderConjugate r₁]
     (hq₁ : 2 ≤ q₁) (hr₁ : 2 ≤ r₁)
@@ -535,15 +547,15 @@ theorem exists_eLpNorm_top_eLpNorm_waveDuhamelSolution_le_tsum_sq_rpow (hr : 2 �
       (N := fun Y ↦ (∑' j : ℤ, (ENNReal.ofReal (((2 : ℝ) ^ j) ^ _) * Y j) ^ 2) ^ (2⁻¹ : ℝ))
       le_top (one_le_two.trans hr) (h₀ m hm) (h₁ m hm) f g hG⟩
 
-/-- **The Strichartz estimate at the pairs `(∞, r)` for strong solutions of the forced wave
-equation on `[0, T]` in square-sum form.** Under the hypotheses of
-`ContDiffBump.exists_eLpNorm_top_eLpNorm_waveDuhamelSolution_le_tsum_sq_rpow`, there is `C` such
-that for every `T`, every strong solution `u` of `∂ₜ²u - Δu = G` on `[0, T]`, with velocity `u'`
-and forcing `G` integrable on `[0, T]`, satisfies
+/-- *The Strichartz estimate at the pairs $`(\infty, r)` for strong solutions of the forced wave
+equation on $`[0, T]` in square-sum form.* Under the hypotheses of
+{name}`ContDiffBump.exists_eLpNorm_top_eLpNorm_waveDuhamelSolution_le_tsum_sq_rpow`, there is $`C`
+such that for every $`T`, every strong solution $`u` of $`\partial_t^2 u - \Delta u = G` on
+$`[0, T]`, with velocity $`u'` and forcing $`G` integrable on $`[0, T]`, satisfies
 
-`‖u‖_{L^∞([0, T]; L^r_x)} ≤ C ((∑ⱼ 2^{2jγ} ‖Pⱼ u(0)‖₂²)^{1/2}`
-`  + (∑ⱼ 2^{2j(γ - 1)} ‖Pⱼ u'(0)‖₂²)^{1/2}`
-`  + (∑ⱼ 2^{2j(γ + γ₁ - 1)} ‖Pⱼ G‖²_{L^{p₁}([0, T]; L^{r₁'}_x)})^{1/2})`. -/
+$`\|u\|_{L^\infty([0, T]; L^r_x)} \le C ((\sum_j 2^{2j\gamma} \|P_j u(0)\|_2^2)^{1/2}`
+$`+ (\sum_j 2^{2j(\gamma - 1)} \|P_j u'(0)\|_2^2)^{1/2}`
+$`+ (\sum_j 2^{2j(\gamma + \gamma_1 - 1)} \|P_j G\|^2_{L^{p_1}([0, T]; L^{r_1'}_x)})^{1/2})`. -/
 theorem exists_eLpNorm_top_eLpNorm_le_tsum_sq_rpow_of_isWaveSolutionOn_Icc (hr : 2 ≤ r)
     (hr_top : r ≠ ∞) {p₁ q₁ r₁ r₁' : ℝ≥0∞} [p₁.HolderConjugate q₁] [r₁'.HolderConjugate r₁]
     (hq₁ : 2 ≤ q₁) (hr₁ : 2 ≤ r₁)

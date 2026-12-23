@@ -16,9 +16,9 @@ set_option doc.verso true
 /-!
 # The universal plane vortex section and the universal divisor
 
-For $`c \in \mathbb{C}^m`, the coefficients of the monic polynomial
-`P_c = TauCeti.Polynomial.monicOfCoeff c` and so the elementary symmetric coordinates of a point of
-$`\operatorname{Sym} \mathbb{C} m`, Taubes's normalized plane vortex $`y_c`
+For $`c \in \mathbb{C}^m`, the coefficients of the monic polynomial $`P_c` =
+{forward_lean}`TauCeti.Polynomial.monicOfCoeff c` and so the elementary symmetric coordinates of a
+point of $`\operatorname{Sym} \mathbb{C} m`, Taubes's normalized plane vortex $`y_c`
 ({name}`TauCeti.Vortex.normalizedVortex`) is the framed vortex with zero divisor the roots of
 $`P_c`, collisions included. Its sections form the *universal vortex section*
 
@@ -168,7 +168,9 @@ theorem zeroCharge_universalVortexSection_eq_one {n : ℕ}
 
 /-- *The universal vortex section has the zero class of the universal section.* Relative to the
 complement of any set {lean}`Z` containing the universal divisor, the zero classes of the universal
-vortex section and of the universal section in `H²(ℂᵐ × ℂ, ℂᵐ × ℂ ∖ Z; ℤ)` agree. -/
+vortex section and of the universal section in
+$`H^2(\mathbb{C}^m \times \mathbb{C}, \mathbb{C}^m \times \mathbb{C} \setminus Z; \mathbb{Z})`
+agree. -/
 theorem zeroClass_universalVortexSection {Z : Set ((Fin m → ℂ) × ℂ)}
     (hZ : ∀ p ∉ Z, universalSection ℂ m p ≠ 0) :
     (universalVortexSection m).zeroClass (fun p hp ↦

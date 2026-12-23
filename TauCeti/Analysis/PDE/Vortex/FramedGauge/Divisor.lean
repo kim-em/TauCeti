@@ -8,74 +8,83 @@ module
 public import TauCeti.Analysis.PDE.Vortex.Existence
 public import TauCeti.Analysis.PDE.Vortex.FramedGauge.Regularity
 import Mathlib.Analysis.Calculus.ContDiff.WithLp
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The divisor classifies the Sobolev gauge orbits of framed plane vortices
 
-Framed degree-`m` plane vortex fields form the affine Sobolev space `A_m^k`
-(`TauCeti.Vortex.framedFieldSpace`), on which the Sobolev gauge group `G_(k+1)`
-(`TauCeti.Vortex.sobolevGaugeGroup`) acts by `(a, α) ↦ (a - u⁻¹ du, u α)`. This file proves
-Taubes's classification of the vortices of `A_m^k` modulo `G_(k+1)` by their zeros, for every
-integer `k ≥ 2`, on the vortices that are `C²` as fields.
+Framed degree-$`m` plane vortex fields form the affine Sobolev space $`A_m^k`
+({name}`TauCeti.Vortex.framedFieldSpace`), on which the Sobolev gauge group $`G_{k+1}`
+({name}`TauCeti.Vortex.sobolevGaugeGroup`) acts by $`(a, \alpha) \mapsto (a - u^{-1} du, u \alpha)`.
+This file proves Taubes's classification of the vortices of $`A_m^k` modulo $`G_{k+1}` by their
+zeros, for every integer $`k \ge 2`, on the vortices that are $`C^2` as fields.
 
-A continuous field of `A_m^k` has the degree-`m` end framing `α(z) (z / |z|)⁻ᵐ → 1`
-(`TauCeti.Vortex.tendsto_sectionValue_mul_inv_pow`), so the zeros of the section of a `C²` vortex
-of `A_m^k`, counted with multiplicity, form an effective divisor of degree `m`
-(`TauCeti.Vortex.sobolevVortexDivisor`), a point of `Sym ℂ m`. Elements of `G_(k+1)` are
-continuous, so they do not change the divisor. Conversely, two `C²` vortices with the same zeros
-differ by a `C²` gauge tending to one at infinity
-(`TauCeti.Vortex.exists_contDiff_gaugeTransform_eq`, the argument of Taubes's uniqueness theorem),
-and a `C²` gauge carrying one field of `A_m^k` to another lies in `G_(k+1)`
-(`TauCeti.Vortex.mem_sobolevGaugeGroup_of_mem_framedFieldSpace`). Hence two `C²` vortices of
-`A_m^k` lie in one `G_(k+1)`-orbit exactly when their divisors agree
-(`TauCeti.Vortex.exists_mem_sobolevGaugeGroup_gaugeTransform_eq_iff`), and then the relating
-element of `G_(k+1)` is unique, since the action is free. In the bundled action this reads
-`TauCeti.Vortex.sobolevVortexDivisor_eq_sobolevVortexDivisor_iff`: the divisor is a complete
-invariant of the `G_(k+1)`-orbit. A smooth vortex of `A_m^k` has the divisor of the smooth framed
-moduli `TauCeti.Vortex.framedVortexModuliEquiv`
-(`TauCeti.Vortex.sobolevVortexDivisor_eq_framedVortexDivisor`).
+A continuous field of $`A_m^k` has the degree-$`m` end framing $`\alpha(z) (z / |z|)^{-m} \to 1`
+({name}`TauCeti.Vortex.tendsto_sectionValue_mul_inv_pow`), so the zeros of the section of a $`C^2`
+vortex of $`A_m^k`, counted with multiplicity, form an effective divisor of degree $`m`
+({forward}`TauCeti.Vortex.sobolevVortexDivisor`), a point of $`\operatorname{Sym} \mathbb{C} m`.
+Elements of $`G_{k+1}` are continuous, so they do not change the divisor. Conversely, two $`C^2`
+vortices with the same zeros differ by a $`C^2` gauge tending to one at infinity
+({name}`TauCeti.Vortex.exists_contDiff_gaugeTransform_eq`, the argument of Taubes's uniqueness
+theorem), and a $`C^2` gauge carrying one field of $`A_m^k` to another lies in $`G_{k+1}`
+({name}`TauCeti.Vortex.mem_sobolevGaugeGroup_of_mem_framedFieldSpace`). Hence two $`C^2` vortices of
+$`A_m^k` lie in one $`G_{k+1}`-orbit exactly when their divisors agree
+({forward}`TauCeti.Vortex.exists_mem_sobolevGaugeGroup_gaugeTransform_eq_iff`), and then the
+relating element of $`G_{k+1}` is unique, since the action is free. In the bundled action this reads
+{forward}`TauCeti.Vortex.sobolevVortexDivisor_eq_sobolevVortexDivisor_iff`: the divisor is a
+complete invariant of the $`G_{k+1}`-orbit. A smooth vortex of $`A_m^k` has the divisor of the
+smooth framed moduli
+{name (scope := "TauCeti.Analysis.PDE.Vortex.Coupling")}`TauCeti.Vortex.framedVortexModuliEquiv`
+({forward}`TauCeti.Vortex.sobolevVortexDivisor_eq_framedVortexDivisor`).
 
-For `k ≥ 4` the elements of `G_(k+1)` are `C³`, so they preserve the `C²` vortices of `A_m^k`
-(`TauCeti.Vortex.smul_mem_sobolevVortices`), which form a sub-action
-(`TauCeti.Vortex.sobolevVortexSubMulAction`). The divisor then descends to its orbit space, the
-Sobolev moduli of framed vortices, and is injective there
-(`TauCeti.Vortex.sobolevVortexModuliDivisor_injective`). For `k ∈ {2, 3}` the `C²` vortices need
-not be preserved by `G_(k+1)`, and the classification is the orbit statement above.
+For $`k \ge 4` the elements of $`G_{k+1}` are $`C^3`, so they preserve the $`C^2` vortices of
+$`A_m^k` ({forward}`TauCeti.Vortex.smul_mem_sobolevVortices`), which form a sub-action
+({forward}`TauCeti.Vortex.sobolevVortexSubMulAction`). The divisor then descends to its orbit space,
+the Sobolev moduli of framed vortices, and is injective there
+({forward}`TauCeti.Vortex.sobolevVortexModuliDivisor_injective`). For $`k \in \{2, 3\}` the $`C^2`
+vortices need not be preserved by $`G_{k+1}`, and the classification is the orbit statement above.
 
-That every point of `Sym ℂ m` is the divisor of a vortex of `A_m^k` needs, beyond Taubes's
-existence theorem for smooth framed vortices (`TauCeti.Vortex.framedVortexDivisor_surjective`),
-a smooth framed gauge moving each smooth framed vortex into `A_m^k`. This is
-`TauCeti.Vortex.exists_framedGaugeGroup_smul_mem_framedFieldSpace` in
-`TauCeti/Analysis/PDE/Vortex/FramedGauge/Moduli.lean`, which gives
-`TauCeti.Vortex.sobolevVortexDivisor_surjective` and the identification
-`TauCeti.Vortex.sobolevVortexModuliEquiv` of the Sobolev moduli with `Sym ℂ m`.
+That every point of $`\operatorname{Sym} \mathbb{C} m` is the divisor of a vortex of $`A_m^k` needs,
+beyond Taubes's existence theorem for smooth framed vortices
+({name (scope := "TauCeti.Analysis.PDE.Vortex.Coupling")}`TauCeti.Vortex.framedVortexDivisor_surjective`),
+a smooth framed gauge moving each smooth framed vortex into $`A_m^k`. This is
+{name (scope := "TauCeti.Analysis.PDE.Vortex.FramedGauge.Moduli")}`TauCeti.Vortex.exists_framedGaugeGroup_smul_mem_framedFieldSpace`
+in {module -checked}`TauCeti.Analysis.PDE.Vortex.FramedGauge.Moduli`, which gives
+{name (scope := "TauCeti.Analysis.PDE.Vortex.FramedGauge.Moduli")}`TauCeti.Vortex.sobolevVortexDivisor_surjective`
+and the identification
+{name (scope := "TauCeti.Analysis.PDE.Vortex.FramedGauge.Moduli")}`TauCeti.Vortex.sobolevVortexModuliEquiv`
+of the Sobolev moduli with $`\operatorname{Sym} \mathbb{C} m`.
 
 ## Main definitions
 
-* `TauCeti.Vortex.sobolevVortices f m k`: the fields of `A_m^k` that are `C²` and solve the vortex
-  equations.
-* `TauCeti.Vortex.sobolevVortexDivisor`: the zero divisor of such a field, in `Sym ℂ m`.
-* `TauCeti.Vortex.sobolevVortexSubMulAction`: for `k ≥ 4`, the same fields as a sub-action of
-  `G_(k+1)`.
-* `TauCeti.Vortex.sobolevVortexModuliDivisor`: for `k ≥ 4`, the divisor on its orbit space.
+* {forward_lean}`TauCeti.Vortex.sobolevVortices f m k`: the fields of $`A_m^k` that are $`C^2` and
+  solve the vortex equations.
+* {forward}`TauCeti.Vortex.sobolevVortexDivisor`: the zero divisor of such a field, in
+  $`\operatorname{Sym} \mathbb{C} m`.
+* {forward}`TauCeti.Vortex.sobolevVortexSubMulAction`: for $`k \ge 4`, the same fields as a
+  sub-action of $`G_{k+1}`.
+* {forward}`TauCeti.Vortex.sobolevVortexModuliDivisor`: for $`k \ge 4`, the divisor on its orbit
+  space.
 
 ## Main results
 
-* `TauCeti.Vortex.exists_mem_sobolevGaugeGroup_gaugeTransform_eq_iff`: two `C²` vortices of
-  `A_m^k`, `k ≥ 2`, with zero divisors `D` and `D'` are related by an element of `G_(k+1)` exactly
-  when `D = D'`.
-* `TauCeti.Vortex.sobolevVortexDivisor_eq_sobolevVortexDivisor_iff`: the same statement for the
-  bundled action of `G_(k+1)` on `A_m^k`.
-* `TauCeti.Vortex.existsUnique_sobolevGaugeGroup_smul_eq`: two `C²` vortices of `A_m^k` with the
-  same divisor are related by exactly one element of `G_(k+1)`.
-* `TauCeti.Vortex.sobolevVortexModuliDivisor_injective`: for `k ≥ 4`, the Sobolev moduli of
-  framed vortices embed in `Sym ℂ m` by the divisor.
+* {forward}`TauCeti.Vortex.exists_mem_sobolevGaugeGroup_gaugeTransform_eq_iff`: two $`C^2` vortices
+  of $`A_m^k`, $`k \ge 2`, with zero divisors $`D` and $`D'` are related by an element of $`G_{k+1}`
+  exactly when $`D = D'`.
+* {forward}`TauCeti.Vortex.sobolevVortexDivisor_eq_sobolevVortexDivisor_iff`: the same statement for
+  the bundled action of $`G_{k+1}` on $`A_m^k`.
+* {forward}`TauCeti.Vortex.existsUnique_sobolevGaugeGroup_smul_eq`: two $`C^2` vortices of $`A_m^k`
+  with the same divisor are related by exactly one element of $`G_{k+1}`.
+* {forward}`TauCeti.Vortex.sobolevVortexModuliDivisor_injective`: for $`k \ge 4`, the Sobolev moduli
+  of framed vortices embed in $`\operatorname{Sym} \mathbb{C} m` by the divisor.
 
 ## References
 
-* C. H. Taubes, *Arbitrary N-vortex solutions to the first order Ginzburg–Landau equations*,
+* C. H. Taubes, _Arbitrary N-vortex solutions to the first order Ginzburg–Landau equations_,
   Comm. Math. Phys. 72 (1980), 277–292.
-* A. Jaffe and C. H. Taubes, *Vortices and Monopoles*, Progress in Physics 2, Birkhäuser, 1980,
+* A. Jaffe and C. H. Taubes, _Vortices and Monopoles_, Progress in Physics 2, Birkhäuser, 1980,
   Chapter III.
 -/
 
@@ -90,9 +99,10 @@ open scoped ContDiff
 
 variable {f : ContDiffBump (0 : ℝ)} {m : ℕ} {x y : ℂ → EuclideanSpace ℝ (Fin 4)}
 
-/-- **The divisor is a complete invariant of the Sobolev gauge orbit.** Let `x` and `y` be fields
-of `A_m^k`, `k ≥ 2`, that are `C²` and solve the vortex equations, with zero divisors `D` and
-`D'`. Then `y` is carried to `x` by an element of `G_(k+1)` exactly when `D = D'`. -/
+/-- *The divisor is a complete invariant of the Sobolev gauge orbit.* Let {lean}`x` and {lean}`y` be
+fields of $`A_m^k`, $`k \ge 2`, that are $`C^2` and solve the vortex equations, with zero divisors
+{lean}`D` and {lean}`D'`. Then {lean}`y` is carried to {lean}`x` by an element of $`G_{k+1}` exactly
+when $`D = D'`. -/
 theorem exists_mem_sobolevGaugeGroup_gaugeTransform_eq_iff {k : ℕ} (hk : 1 < k)
     (hx : x ∈ framedFieldSpace f m k) (hy : y ∈ framedFieldSpace f m k)
     (hxc : ContDiff ℝ 2 x) (hyc : ContDiff ℝ 2 y)
@@ -116,15 +126,16 @@ theorem exists_mem_sobolevGaugeGroup_gaugeTransform_eq_iff {k : ℕ} (hk : 1 < k
       (isZeroMultiplicity_iff.1 hD) (isZeroMultiplicity_iff.1 hD')
     exact ⟨u, mem_sobolevGaugeGroup_of_mem_framedFieldSpace hk hy hu (hux ▸ hx), hux⟩
 
-/-! ### The divisor map on the `C²` vortices of `A_m^k` -/
+/-! ### The divisor map on the $`C^2` vortices of $`A_m^k` -/
 
 variable (f m) in
-/-- **The `C²` framed vortices of `A_m^k`**: the fields of the affine Sobolev space `A_m^k` that are
-`C²` and solve the vortex equations everywhere. -/
+/-- *The $`C^2` framed vortices of $`A_m^k`*: the fields of the affine Sobolev space $`A_m^k` that
+are $`C^2` and solve the vortex equations everywhere. -/
 def sobolevVortices (k : ℕ) : Set (framedFieldSpace f m k) :=
   {x | ContDiff ℝ 2 (x : ℂ → EuclideanSpace ℝ (Fin 4)) ∧ ∀ z, equation x z = 0}
 
-/-- Membership in `sobolevVortices f m k`: `C²` regularity and vanishing of `equation`. -/
+/-- Membership in {lean}`sobolevVortices f m k`: $`C^2` regularity and vanishing of
+{name}`equation`. -/
 @[simp]
 theorem mem_sobolevVortices {k : ℕ} {x : framedFieldSpace f m k} :
     x ∈ sobolevVortices f m k ↔
@@ -133,7 +144,7 @@ theorem mem_sobolevVortices {k : ℕ} {x : framedFieldSpace f m k} :
 
 variable {k : ℕ} [Fact (1 < k)]
 
-/-- The zeros of a `C²` vortex of `A_m^k` form an effective divisor of degree `m`. -/
+/-- The zeros of a $`C^2` vortex of $`A_m^k` form an effective divisor of degree {lean}`m`. -/
 private theorem exists_sym_isZeroMultiplicity_of_mem_sobolevVortices
     (x : sobolevVortices f m k) :
     ∃ D : Sym ℂ m, IsZeroMultiplicity (sectionValue x) fun z ↦ (D : Multiset ℂ).count z := by
@@ -147,19 +158,20 @@ private theorem exists_sym_isZeroMultiplicity_of_mem_sobolevVortices
     (tendsto_sectionValue_mul_inv_pow (by exact_mod_cast (Fact.out : 1 < k)) x.val.property
         hxc.continuous)
 
-/-- **The zero divisor of a `C²` vortex of `A_m^k`**, the point of `Sym ℂ m` listing the zeros of
-its section with multiplicity. It is characterized by `sobolevVortexDivisor_eq_iff`. -/
+/-- *The zero divisor of a $`C^2` vortex of $`A_m^k`*, the point of {lean}`Sym ℂ m` listing the
+zeros of its section with multiplicity. It is characterized by
+{forward}`sobolevVortexDivisor_eq_iff`. -/
 def sobolevVortexDivisor (x : sobolevVortices f m k) : Sym ℂ m :=
   (exists_sym_isZeroMultiplicity_of_mem_sobolevVortices x).choose
 
-/-- The section of a `C²` vortex of `A_m^k` vanishes at the points of its divisor, to the order of
-their multiplicities. -/
+/-- The section of a $`C^2` vortex of $`A_m^k` vanishes at the points of its divisor, to the order
+of their multiplicities. -/
 theorem isZeroMultiplicity_sectionValue_sobolevVortexDivisor (x : sobolevVortices f m k) :
     IsZeroMultiplicity (sectionValue x) fun z ↦ (sobolevVortexDivisor x : Multiset ℂ).count z :=
   (exists_sym_isZeroMultiplicity_of_mem_sobolevVortices x).choose_spec
 
-/-- The divisor of a `C²` vortex of `A_m^k` is the unique `D ∈ Sym ℂ m` whose counts are the zero
-multiplicities of its section. -/
+/-- The divisor of a $`C^2` vortex of $`A_m^k` is the unique
+$`D \in \operatorname{Sym} \mathbb{C} m` whose counts are the zero multiplicities of its section. -/
 theorem sobolevVortexDivisor_eq_iff {x : sobolevVortices f m k} {D : Sym ℂ m} :
     sobolevVortexDivisor x = D ↔
       IsZeroMultiplicity (sectionValue x) fun z ↦ (D : Multiset ℂ).count z := by
@@ -167,8 +179,8 @@ theorem sobolevVortexDivisor_eq_iff {x : sobolevVortices f m k} {D : Sym ℂ m} 
   exact Sym.coe_injective <| Multiset.ext.2 fun z ↦
     congrFun ((isZeroMultiplicity_sectionValue_sobolevVortexDivisor x).unique h) z
 
-/-- **Taubes's classification on the Sobolev scale.** Two `C²` vortices of `A_m^k` have the same
-divisor exactly when they lie in one orbit of the action of `G_(k+1)` on `A_m^k`. -/
+/-- *Taubes's classification on the Sobolev scale.* Two $`C^2` vortices of $`A_m^k` have the same
+divisor exactly when they lie in one orbit of the action of $`G_{k+1}` on $`A_m^k`. -/
 theorem sobolevVortexDivisor_eq_sobolevVortexDivisor_iff {hs : 1 < (k : ℝ) + 1}
     {x y : sobolevVortices f m k} :
     sobolevVortexDivisor x = sobolevVortexDivisor y ↔
@@ -180,15 +192,16 @@ theorem sobolevVortexDivisor_eq_sobolevVortexDivisor_iff {hs : 1 < (k : ℝ) + 1
     (isZeroMultiplicity_sectionValue_sobolevVortexDivisor y)]
   simp only [Subtype.ext_iff, coe_sobolevGaugeGroup_smul, Subtype.exists, exists_prop]
 
-/-- **Uniqueness of the relating gauge.** Two `C²` vortices of `A_m^k` with the same divisor are
-related by exactly one element of `G_(k+1)`. -/
+/-- *Uniqueness of the relating gauge.* Two $`C^2` vortices of $`A_m^k` with the same divisor are
+related by exactly one element of $`G_{k+1}`. -/
 theorem existsUnique_sobolevGaugeGroup_smul_eq {hs : 1 < (k : ℝ) + 1}
     {x y : sobolevVortices f m k} (h : sobolevVortexDivisor x = sobolevVortexDivisor y) :
     ∃! u : sobolevGaugeGroup hs, u • (y : framedFieldSpace f m k) = x := by
   obtain ⟨u, hu⟩ := sobolevVortexDivisor_eq_sobolevVortexDivisor_iff.1 h
   exact ⟨u, hu, fun v hv ↦ IsCancelSMul.right_cancel v u _ (hv.trans hu.symm)⟩
 
-/-- A `C²` vortex of `A_m^k` that is smooth has the divisor of the smooth framed vortex moduli. -/
+/-- A $`C^2` vortex of $`A_m^k` that is smooth has the divisor of the smooth framed vortex moduli.
+-/
 theorem sobolevVortexDivisor_eq_framedVortexDivisor (x : sobolevVortices f m k)
     (x' : framedVortexSubMulAction 1 m) (hx : (x : ℂ → EuclideanSpace ℝ (Fin 4)) = x') :
     sobolevVortexDivisor x = framedVortexDivisor x' := by
@@ -197,8 +210,9 @@ theorem sobolevVortexDivisor_eq_framedVortexDivisor (x : sobolevVortices f m k)
 
 /-! ### The Sobolev moduli of framed vortices -/
 
-/-- **`G_(k+1)` preserves the `C²` vortices of `A_m^k` for `k ≥ 4`**, since its elements are then
-`C³` (`contDiff_of_mem_sobolevGaugeGroup`) and the connection loses one derivative of the gauge. -/
+/-- *$`G_{k+1}` preserves the $`C^2` vortices of $`A_m^k` for $`k \ge 4`*, since its elements are
+then $`C^3` ({name}`contDiff_of_mem_sobolevGaugeGroup`) and the connection loses one derivative of
+the gauge. -/
 theorem smul_mem_sobolevVortices {hs : 1 < (k : ℝ) + 1} (hk : 3 < k) (u : sobolevGaugeGroup hs)
     {x : framedFieldSpace f m k} (hx : x ∈ sobolevVortices f m k) :
     u • x ∈ sobolevVortices f m k := by
@@ -212,7 +226,7 @@ theorem smul_mem_sobolevVortices {hs : 1 < (k : ℝ) + 1} (hk : 3 < k) (u : sobo
       (((contDiff_piLp 2).1 hxc i).differentiable two_ne_zero).differentiableAt]
   exact hsol z
 
-/-- For `k ≥ 4`, elements of `G_(k+1)` do not change the divisor. -/
+/-- For $`k \ge 4`, elements of $`G_{k+1}` do not change the divisor. -/
 @[simp]
 theorem sobolevVortexDivisor_smul {hs : 1 < (k : ℝ) + 1} (hk : 3 < k) (u : sobolevGaugeGroup hs)
     (x : sobolevVortices f m k) :
@@ -220,21 +234,22 @@ theorem sobolevVortexDivisor_smul {hs : 1 < (k : ℝ) + 1} (hk : 3 < k) (u : sob
         sobolevVortexDivisor x :=
   sobolevVortexDivisor_eq_sobolevVortexDivisor_iff.2 ⟨u, rfl⟩
 
-/-- **The `C²` framed vortices of `A_m^k` as a sub-action of `G_(k+1)`**, for `k ≥ 4`. -/
+/-- *The $`C^2` framed vortices of $`A_m^k` as a sub-action of $`G_{k+1}`*, for $`k \ge 4`. -/
 def sobolevVortexSubMulAction {hs : 1 < (k : ℝ) + 1} (hk : 3 < k) :
     SubMulAction (sobolevGaugeGroup hs) (framedFieldSpace f m k) where
   carrier := sobolevVortices f m k
   smul_mem' u _ hx := smul_mem_sobolevVortices hk u hx
 
-/-- Membership in `sobolevVortexSubMulAction` reduces to membership in `sobolevVortices`. -/
+/-- Membership in {name}`sobolevVortexSubMulAction` reduces to membership in
+{name}`sobolevVortices`. -/
 @[simp]
 theorem mem_sobolevVortexSubMulAction {hs : 1 < (k : ℝ) + 1} {hk : 3 < k}
     {x : framedFieldSpace f m k} :
     x ∈ sobolevVortexSubMulAction (hs := hs) hk ↔ x ∈ sobolevVortices f m k :=
   Iff.rfl
 
-/-- **The divisor on the Sobolev moduli of framed vortices.** For `k ≥ 4` the zero divisor descends
-to the `G_(k+1)`-orbits of `C²` vortices of `A_m^k`. -/
+/-- *The divisor on the Sobolev moduli of framed vortices.* For $`k \ge 4` the zero divisor descends
+to the $`G_{k+1}`-orbits of $`C^2` vortices of $`A_m^k`. -/
 def sobolevVortexModuliDivisor {hs : 1 < (k : ℝ) + 1} (hk : 3 < k) :
     MulAction.orbitRel.Quotient (sobolevGaugeGroup hs)
       (sobolevVortexSubMulAction (f := f) (m := m) (hs := hs) hk) → Sym ℂ m :=
@@ -243,7 +258,7 @@ def sobolevVortexModuliDivisor {hs : 1 < (k : ℝ) + 1} (hk : 3 < k) :
       obtain ⟨u, rfl⟩ := MulAction.mem_orbit_iff.1 (MulAction.orbitRel_apply.1 h)
       exact sobolevVortexDivisor_smul hk u ⟨y.val, y.property⟩
 
-/-- The class of a `C²` vortex of `A_m^k` goes to its divisor. -/
+/-- The class of a $`C^2` vortex of $`A_m^k` goes to its divisor. -/
 @[simp]
 theorem sobolevVortexModuliDivisor_mk {hs : 1 < (k : ℝ) + 1} {hk : 3 < k}
     (x : sobolevVortexSubMulAction (f := f) (m := m) (hs := hs) hk) :
@@ -251,9 +266,9 @@ theorem sobolevVortexModuliDivisor_mk {hs : 1 < (k : ℝ) + 1} {hk : 3 < k}
       sobolevVortexDivisor ⟨x.val, mem_sobolevVortexSubMulAction.1 x.property⟩ :=
   (rfl)
 
-/-- **The Sobolev moduli of framed vortices embed in `Sym ℂ m`** (Taubes's uniqueness theorem on
-the Sobolev scale): for `k ≥ 4`, two `G_(k+1)`-orbits of `C²` vortices of `A_m^k` with the same
-divisor coincide. -/
+/-- *The Sobolev moduli of framed vortices embed in {lean}`Sym ℂ m`* (Taubes's uniqueness theorem on
+the Sobolev scale): for $`k \ge 4`, two $`G_{k+1}`-orbits of $`C^2` vortices of $`A_m^k` with the
+same divisor coincide. -/
 theorem sobolevVortexModuliDivisor_injective {hs : 1 < (k : ℝ) + 1} (hk : 3 < k) :
     Function.Injective (sobolevVortexModuliDivisor (f := f) (m := m) (hs := hs) hk) :=
   fun a b ↦ Quotient.inductionOn₂ a b fun x y h ↦ Quotient.sound <|

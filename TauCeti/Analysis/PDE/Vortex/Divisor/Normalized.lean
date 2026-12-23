@@ -29,22 +29,22 @@ set_option doc.verso true
 /-!
 # The normalized family of plane vortices over the divisor space
 
-For $`c \in \mathbb{C}^m`, $`m \ge 1`, let `P_c = TauCeti.Polynomial.monicOfCoeff c`, the monic
-polynomial whose lower coefficients $`c` are the symmetric coordinates of its zero divisor in
-$`\operatorname{Sym}^m \mathbb{C}`, collisions of zeros included. Taubes's plane vortex with this
+For $`c \in \mathbb{C}^m`, $`m \ge 1`, let $`P_c =` {name}`TauCeti.Polynomial.monicOfCoeff` $`c`,
+the monic polynomial whose lower coefficients $`c` are the symmetric coordinates of its zero divisor
+in $`\operatorname{Sym}^m \mathbb{C}`, collisions of zeros included. Taubes's plane vortex with this
 divisor is $`x_c = \operatorname{polynomialVortex}(P_c)`, with section $`\exp (u_0 + w_c) P_c`,
-where `u₀ = -log (1 + ‖P_c‖²) / 2` and $`w_c` is the reduced solution. Its phase tends to the
+where $`u_0 = -\log (1 + \|P_c\|^2) / 2` and $`w_c` is the reduced solution. Its phase tends to the
 winding phase $`(z / |z|)^m` only like $`1 / |z|`, so $`x_c` itself need not lie in the affine
 Sobolev space $`A_m^s = x_m + H^s(\mathbb{C})^4`. The *normalized vortex*
 
 $`y_c = g_c \cdot x_c`    ({name}`TauCeti.Vortex.normalizedVortex`)
 
-applies the end-normalizing polynomial gauge `g_c = TauCeti.Vortex.polynomialGauge c`; it lies in
-every $`A_m^s` ({forward}`TauCeti.Vortex.normalizedVortex_mem_framedFieldSpace`), and its gauge
-orbit is the vortex orbit with divisor $`P_c`. This file proves that these representatives form a
-smooth family: the coordinates $`y_c - x_m \in H^s(\mathbb{C})^4` depend smoothly on $`c` for every
-$`s \ge 0` ({forward}`TauCeti.Vortex.SobolevFieldSpace.contDiff_subRef_normalizedVortex`). Through
-the elementary symmetric chart
+applies the end-normalizing polynomial gauge $`g_c =` {name}`TauCeti.Vortex.polynomialGauge` $`c`;
+it lies in every $`A_m^s` ({forward}`TauCeti.Vortex.normalizedVortex_mem_framedFieldSpace`), and its
+gauge orbit is the vortex orbit with divisor $`P_c`. This file proves that these representatives
+form a smooth family: the coordinates $`y_c - x_m \in H^s(\mathbb{C})^4` depend smoothly on $`c` for
+every $`s \ge 0` ({forward}`TauCeti.Vortex.SobolevFieldSpace.contDiff_subRef_normalizedVortex`).
+Through the elementary symmetric chart
 {name (scope := "TauCeti.Analysis.Polynomial.SymmetricPower")}`Sym.coeffHomeomorph` this is a smooth
 family of representatives over every compact window of divisors, collisions included, with exterior
 phase the fixed winding phase, smooth in the Sobolev topology of $`A_m^s`, which is the topology of
@@ -65,9 +65,9 @@ the Coulomb slice charts of the vortex moduli space.
 * _The exterior of the background._ Outside that disc the polynomial gauge has turned the phase of
   $`P_c` into the winding phase, and the background field of $`c` is obtained from that of $`c_0` by
   the complex gauge $`\exp (V_c / 2)`: its section is multiplied by $`\exp (V_c / 2)` and its
-  connection changes by `(-∂_I V_c / 2, ∂_1 V_c / 2)`, where
-  $`V_c = \log ((1 - \varphi_c) / (1 - \varphi_{c_0}))` and `φ_c = (1 + ‖P_c‖²)⁻¹`. With a weight
-  $`\mu` equal to $`(1 - \varphi_{c_0})^{-1}` outside a disc,
+  connection changes by $`(-\partial_I V_c / 2, \partial_1 V_c / 2)`, where
+  $`V_c = \log ((1 - \varphi_c) / (1 - \varphi_{c_0}))` and $`\varphi_c = (1 + \|P_c\|^2)^{-1}`.
+  With a weight $`\mu` equal to $`(1 - \varphi_{c_0})^{-1}` outside a disc,
   $`U_c = \mu (\varphi_{c_0} - \varphi_c)` is smooth in $`H^{k+1}(\mathbb{C})` and vanishes at
   $`c_0`, and $`V_c = \log (1 + U_c)` is its image under the smooth local inverse of
   $`u \mapsto \exp u - 1` near $`0` ({name}`BesselPotentialSpace.exists_contDiffAt_expSubOne_eq`).
@@ -76,8 +76,9 @@ the Coulomb slice charts of the vortex moduli space.
 ## Main definitions
 
 * {forward}`TauCeti.Vortex.SobolevFieldSpace.normalizedVortex`: the normalized vortex
-  `TauCeti.Vortex.normalizedVortex c = g_c · x_c` (defined, with its joint smoothness in $`(c, z)`,
-  in {module}`TauCeti.Analysis.PDE.Vortex.Divisor.JointSmooth`) as a point of $`A_m^s`.
+  {name}`TauCeti.Vortex.normalizedVortex` $`c = g_c \cdot x_c` (defined, with its joint smoothness
+  in $`(c, z)`, in {module}`TauCeti.Analysis.PDE.Vortex.Divisor.JointSmooth`) as a point of
+  $`A_m^s`.
 
 ## Main results
 
@@ -149,7 +150,7 @@ theorem isZeroMultiplicity_sectionValue_normalizedVortex (c : Fin m → ℂ) :
     (contDiff_polynomialGauge.comp (contDiff_prodMk_right c)).continuous
     (isZeroMultiplicity_sectionValue_polynomialVortex (monic_monicOfCoeff c).ne_zero)
 
-/-- The section of the normalized vortex $`y_c` tends to the vacuum in norm, `|α|² → 1` at
+/-- The section of the normalized vortex $`y_c` tends to the vacuum in norm, $`|\alpha|^2 \to 1` at
 infinity. -/
 theorem tendsto_normSq_normalizedVortex (hm : 0 < m) (c : Fin m → ℂ) :
     Tendsto (fun z ↦ 4 * (normalizedVortex c z 2 ^ 2 + normalizedVortex c z 3 ^ 2))
@@ -159,7 +160,7 @@ theorem tendsto_normSq_normalizedVortex (hm : 0 < m) (c : Fin m → ℂ) :
 
 /-! ### The background and reduced parts of the normalized vortex -/
 
-/-- The background amplitude `u₀ = -log (1 + ‖P_c‖²) / 2` of $`P_c`. -/
+/-- The background amplitude $`u_0 = -\log (1 + \|P_c\|^2) / 2` of $`P_c`. -/
 private abbrev bgAmp (c : Fin m → ℂ) : ℂ → ℝ :=
   backgroundAmplitude (monicOfCoeff c).eval
 
@@ -167,13 +168,14 @@ private abbrev bgAmp (c : Fin m → ℂ) : ℂ → ℝ :=
 private abbrev redSol (c : Fin m → ℂ) : ℂ → ℝ :=
   reducedSolution (monicOfCoeff c)
 
-/-- The connection coordinate `∂_v u₀ - Im (conj g_c ∂_{I v} g_c)` of the normalized background
-field along the direction {lean}`v`: its two connection coordinates are {lean}`-bgConn c I` and
-{lean}`bgConn c 1`. -/
+/-- The connection coordinate
+$`\partial_v u_0 - \operatorname{Im}(\overline{g_c}\, \partial_{I v} g_c)` of the normalized
+background field along the direction {lean}`v`: its two connection coordinates are
+{lean}`-bgConn c I` and {lean}`bgConn c 1`. -/
 private def bgConn (c : Fin m → ℂ) (v z : ℂ) : ℝ :=
   fderiv ℝ (bgAmp c) z v - gaugeForm (polynomialGauge c) z (I * v)
 
-/-- The section `p + i q` of the normalized background field, $`g_c \exp (u_0) P_c / 2`. -/
+/-- The section $`p + i q` of the normalized background field, $`g_c \exp (u_0) P_c / 2`. -/
 private def bgSection (c : Fin m → ℂ) (z : ℂ) : ℂ :=
   (polynomialGauge c z : ℂ) * ((Real.exp (bgAmp c z) : ℂ) * (monicOfCoeff c).eval z) / 2
 
@@ -210,12 +212,12 @@ private theorem normalizedVortex_apply_two_add_three (c : Fin m → ℂ) (z : �
 
 /-! ### The background field outside a disc -/
 
-/-- The defect `φ_c = (1 + ‖P_c‖²)⁻¹`. -/
+/-- The defect $`\varphi_c = (1 + \|P_c\|^2)^{-1}`. -/
 private abbrev defect (c : Fin m → ℂ) (z : ℂ) : ℝ :=
   (1 + ‖(monicOfCoeff c).eval z‖ ^ 2)⁻¹
 
-/-- The logarithm $`\Lambda_c = \log (1 - \varphi_c) / 2` of the modulus `‖P_c‖ / √(1 + ‖P_c‖²)` of
-the background section. -/
+/-- The logarithm $`\Lambda_c = \log (1 - \varphi_c) / 2` of the modulus
+$`\|P_c\| / \sqrt{1 + \|P_c\|^2}` of the background section. -/
 private abbrev logMod (c : Fin m → ℂ) (z : ℂ) : ℝ :=
   Real.log (1 - defect c z) / 2
 
@@ -233,7 +235,7 @@ private theorem logMod_eq (c : Fin m → ℂ) {z : ℂ} (hz : (monicOfCoeff c).e
   ring
 
 /-- The derivative of $`\log \|P_c\|` where $`P_c` does not vanish:
-`D log ‖P_c‖ (v) = ⟪P_c, P_c' v⟫ / ‖P_c‖²`. -/
+$`D \log \|P_c\| (v) = \langle P_c, P_c' v \rangle / \|P_c\|^2`. -/
 private theorem hasFDerivAt_log_norm_eval (c : Fin m → ℂ) {z : ℂ}
     (hz : (monicOfCoeff c).eval z ≠ 0) :
     ∃ L : ℂ →L[ℝ] ℝ, HasFDerivAt (fun w ↦ Real.log ‖(monicOfCoeff c).eval w‖) L z ∧
@@ -259,7 +261,7 @@ private theorem differentiableAt_logMod (c : Fin m → ℂ) {z : ℂ}
     hL).differentiableAt).congr_of_eventuallyEq (logMod_eventuallyEq c hz)
 
 /-- Near a point where $`P_c` does not vanish, $`\Lambda_c = u_0 + \log \|P_c\|`, so the derivative
-of $`\Lambda_c` is that of $`u_0` plus `⟪P_c, P_c' v⟫ / ‖P_c‖²`. -/
+of $`\Lambda_c` is that of $`u_0` plus $`\langle P_c, P_c' v \rangle / \|P_c\|^2`. -/
 private theorem fderiv_logMod_apply (c : Fin m → ℂ) {z : ℂ} (hz : (monicOfCoeff c).eval z ≠ 0)
     (v : ℂ) :
     fderiv ℝ (logMod c) z v = fderiv ℝ (bgAmp c) z v +
@@ -271,8 +273,9 @@ private theorem fderiv_logMod_apply (c : Fin m → ℂ) {z : ℂ} (hz : (monicOf
     hLv]
 
 /-- Outside the disc where the polynomial gauge normalizes, the background connection coordinate
-along {lean}`v` is `∂_v Λ_c - m Im (I v / z)`: the term $`\operatorname{Im}(P_c' (I(v)) / P_c)` of
-the gauge form is `⟪P_c, P_c' v⟫ / ‖P_c‖²`, the derivative of $`\log \|P_c\|`. -/
+along {lean}`v` is $`\partial_v \Lambda_c - m \operatorname{Im}(I v / z)`: the term
+$`\operatorname{Im}(P_c' (I(v)) / P_c)` of the gauge form is
+$`\langle P_c, P_c' v \rangle / \|P_c\|^2`, the derivative of $`\log \|P_c\|`. -/
 private theorem bgConn_eq (c : Fin m → ℂ) {z : ℂ} (hP : (monicOfCoeff c).eval z ≠ 0)
     (hz : m * ∑ i, ‖c i‖ ^ 2 + 2 < ‖z‖ ^ 2) (v : ℂ) :
     bgConn c v z = fderiv ℝ (logMod c) z v - m * (I * v / z).im := by
@@ -429,7 +432,7 @@ private theorem logRatio_eventuallyEq {c₀ : Fin m → ℂ} {R₀ : ℝ}
   ring
 
 /-- Beyond {lean}`R₀`, the background connection coordinates along {lean}`v` differ by
-`∂_v V_c / 2`. -/
+$`\partial_v V_c / 2`. -/
 private theorem bgConn_sub_eq {c₀ : Fin m → ℂ} {R₀ : ℝ} (hR : IsGoodRadius c₀ R₀)
     {c : Fin m → ℂ} (hc : c ∈ ball c₀ 1) {z : ℂ} (hz : R₀ < ‖z‖ ^ 2) (v : ℂ) :
     bgConn c v z - bgConn c₀ v z = fderiv ℝ (logRatio c₀ R₀ c) z v / 2 := by
@@ -472,7 +475,7 @@ section Decomposition
 variable {c₀ : Fin m → ℂ} {R₀ : ℝ} {c : Fin m → ℂ}
 
 /-- The connection part of $`y_c - y_{c_0}` along {lean}`v`: the core of the background difference,
-the exterior term `χ ∂_v V_c / 2` and the term `∂_v (w_c - w_{c₀})`. -/
+the exterior term $`\chi \partial_v V_c / 2` and the term $`\partial_v (w_c - w_{c_0})`. -/
 private theorem bgConn_add_fderiv_redSol_sub_eq (hR : IsGoodRadius c₀ R₀) (hc : c ∈ ball c₀ 1)
     (v z : ℂ) :
     bgConn c v z + fderiv ℝ (redSol c) z v - (bgConn c₀ v z + fderiv ℝ (redSol c₀) z v) =
@@ -708,7 +711,7 @@ private theorem exists_logRatio_family (hm : 0 < m) {k : ℕ} (hk : 2 ≤ k) (c�
 
 /-! ### Families of real functions that are smooth in $`H^s` at a point -/
 
-/-- The family of real functions `F c` is smooth in $`H^s(\mathbb{C})` at {lean}`c₀`
+/-- The family of real functions {lean}`F` $`c` is smooth in $`H^s(\mathbb{C})` at {lean}`c₀`
 ({name}`BesselPotentialSpace.IsSmoothFamilyAt`). -/
 private abbrev IsSmoothAt (s : ℝ) (hs : 0 ≤ s) (c₀ : Fin m → ℂ) (F : (Fin m → ℂ) → ℂ → ℝ) :
     Prop :=
@@ -826,7 +829,8 @@ private theorem exists_radius_isSmoothAt_logRatio (hm : 0 < m) {k : ℕ} (hk : 2
     fun z ↦ (h.1 z).ne').of_le (by simp))
 
 /-- *The connection part of $`y_c - y_{c_0}` along {lean}`v` is smooth in $`H^k` at {lean}`c₀`.* The
-connection coordinates of $`y_c` are `-(bgConn c I + ∂_I w_c)` and `bgConn c 1 + ∂_1 w_c`. -/
+connection coordinates of $`y_c` are $`-(\operatorname{bgConn}(c, I) + \partial_I w_c)` and
+$`\operatorname{bgConn}(c, 1) + \partial_1 w_c`. -/
 private theorem isSmoothAt_bgConn_add_fderiv_redSol_sub (hm : 0 < m) {k : ℕ} (hk : 2 ≤ k)
     (c₀ : Fin m → ℂ) (v : ℂ) :
     IsSmoothAt k k.cast_nonneg c₀ fun c z ↦

@@ -14,86 +14,105 @@ import TauCeti.Analysis.Distribution.TemperedDistribution.Lp
 import TauCeti.Analysis.Distribution.TemperedDistribution.TestFunction
 import TauCeti.Analysis.InnerProductSpace.PiL2
 import TauCeti.Analysis.PDE.Vortex.EquationMap
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Elliptic regularity of the gauge-fixed vortex operator
 
-At a field `x`, the gauge-fixed vortex operator `L_x = d₀* ⊕ d₁` (`gaugeFixedOperator`) is a
-first-order operator on fields `ℂ → ℝ⁴` with formal adjoint `L_x*` (`gaugeFixedAdjoint`). A
-square-integrable field `y` is a weak solution of `L_x y = f` if `∫ ⟪y, L_x* η⟫ = ∫ ⟪f, η⟫` for
-every smooth compactly supported test field `η`; this is the notion of solution produced by the
-weak right inverse of `TauCeti.Analysis.PDE.Vortex.RightInverse`. This file shows that weak
-solutions gain one derivative, measured on the Sobolev scale `sobolevFields s` of the framed field
-space. The same holds for weak solutions of `L_x* η = g`, tested against `L_x`; the weak kernel of
-`L_x*` (the case `g = 0`) is the weak cokernel of `L_x`.
+At a field $`x`, the gauge-fixed vortex operator $`L_x = d_0^* \oplus d_1`
+({forward_lean (ns := TauCeti.Vortex)}`gaugeFixedOperator`) is a first-order operator on fields
+$`\mathbb{C} \to \mathbb{R}^4` with formal adjoint $`L_x^*`
+({forward_lean (ns := TauCeti.Vortex)}`gaugeFixedAdjoint`). A square-integrable field $`y` is a weak
+solution of $`L_x y = f` if $`\int \langle y, L_x^* \eta \rangle = \int \langle f, \eta \rangle` for
+every smooth compactly supported test field $`\eta`; this is the notion of solution produced by the
+weak right inverse of {module}`TauCeti.Analysis.PDE.Vortex.RightInverse`. This file shows that weak
+solutions gain one derivative, measured on the Sobolev scale
+{forward_lean (ns := TauCeti.Vortex)}`sobolevFields s` of the framed field space. The same holds for
+weak solutions of $`L_x^* \eta = g`, tested against $`L_x`; the weak kernel of $`L_x^*` (the case
+$`g = 0`) is the weak cokernel of $`L_x`.
 
-The principal part of `L_x` is that of the vacuum operator `L₀` (`vacuumOperator`), and
-`L_x - L₀` is multiplication by a matrix whose entries are coordinates of `x - vacuumField`. A weak
-solution of `L_x y = f` is therefore a weak solution of `L₀ y = f - (L_x - L₀) y`. Its tempered
-distribution solves this equation in the sense of distributions: real smooth compactly supported
-test functions determine a tempered distribution (`TemperedDistribution.ext_real`), and on tempered
-fields `L₀` is the transpose of `L₀*` on Schwartz fields (`sum_temperedVacuumOperator_apply`).
-Since `L₀ : H^(s+1) → H^s` is bijective on tempered fields
-(`memSobolev_temperedVacuumOperator_iff`), the weak solution lies in `H^(s+1)` as soon as the
-right-hand side lies in `H^s`. For `L_x*` the roles of `L₀` and `L₀*` are exchanged
-(`sum_temperedVacuumAdjoint_apply`, `memSobolev_temperedVacuumAdjoint_iff`), and `L_x* - L₀*` is
-multiplication by the transposed matrix.
+The principal part of $`L_x` is that of the vacuum operator $`L_0`
+({forward_lean (ns := TauCeti.Vortex)}`vacuumOperator`), and $`L_x - L_0` is multiplication by a
+matrix whose entries are coordinates of {forward_lean (ns := TauCeti.Vortex)}`x - vacuumField`. A
+weak solution of $`L_x y = f` is therefore a weak solution of $`L_0 y = f - (L_x - L_0) y`. Its
+tempered distribution solves this equation in the sense of distributions: real smooth compactly
+supported test functions determine a tempered distribution ({name}`TemperedDistribution.ext_real`),
+and on tempered fields $`L_0` is the transpose of $`L_0^*` on Schwartz fields
+({name (full := TauCeti.Vortex.sum_temperedVacuumOperator_apply)}`sum_temperedVacuumOperator_apply`).
+Since $`L_0 : H^{s+1} \to H^s` is bijective on tempered fields
+({name (full := TauCeti.Vortex.memSobolev_temperedVacuumOperator_iff)}`memSobolev_temperedVacuumOperator_iff`),
+the weak solution lies in $`H^{s+1}` as soon as the right-hand side lies in $`H^s`. For $`L_x^*` the
+roles of $`L_0` and $`L_0^*` are exchanged
+({name (full := TauCeti.Vortex.sum_temperedVacuumAdjoint_apply)}`sum_temperedVacuumAdjoint_apply`,
+{name (full := TauCeti.Vortex.memSobolev_temperedVacuumAdjoint_iff)}`memSobolev_temperedVacuumAdjoint_iff`),
+and $`L_x^* - L_0^*` is multiplication by the transposed matrix.
 
-* `mem_sobolevFields_add_one_of_integral_inner_gaugeFixedAdjoint_vacuumField_eq`: at the vacuum,
-  a weak `L²` solution of `L₀ y = g` with `g ∈ H^s` lies in `H^(s+1)`, for every real `s`.
-* `mem_sobolevFields_one_of_integral_inner_gaugeFixedAdjoint_eq`: at an essentially bounded
-  measurable field `x`, a weak `L²` solution of `L_x y = f` with `f ∈ L²` lies in `H¹`. Applied to
-  the weak right inverse `Q` of `exists_continuousLinearMap_isMinimalGaugeFixedWeakSolution`,
-  it shows that `Q f ∈ H¹` at a bounded vortex, and with `f = 0` it shows that the weak `L²`
-  kernel of `L_x` lies in `H¹`.
-* `exists_mem_sobolevFields_one_integral_inner_gaugeFixedAdjoint_eq`: at a bounded `C¹` plane
-  vortex with `|α| → 1`, every `f ∈ L²` is `L_x y` weakly for some `y ∈ H¹`, so the `H¹ → L²`
-  realization of `L_x` has zero cokernel.
-* `mem_sobolevFields_natCast_add_one_of_integral_inner_gaugeFixedAdjoint_eq`: the elliptic
-  bootstrap. If `x` is smooth and its coordinates have bounded derivatives through order `k`, a
-  weak `L²` solution of `L_x y = f` with `f ∈ H^k` lies in `H^(k+1)`. The multiplication by the
-  coefficients of `L_x - L₀` preserves `H^k` (`mulVec_mem_sobolevFields_natCast`), since those
-  coefficients have derivatives bounded by `B + ‖vacuumField 0‖` when the coordinates of `x` have
-  derivatives bounded by `B`
-  (`contDiff_and_norm_iteratedFDeriv_gaugeFixedZerothOrderMatrix_sub_vacuumField_le`).
-* `mem_sobolevFields_natCast_add_one_of_integral_inner_gaugeFixedAdjoint_eq_add`: the same for weak
-  solutions of `L_x y = f + A y`, where `A` is a matrix of smooth coefficients with bounded
-  derivatives through order `k`, such as the commutator of `L_x` with a weight.
-* `mem_sobolevFields_one_of_mem_framedFieldSpace_of_integral_inner_gaugeFixedAdjoint_eq`: a
-  continuous field of `A_m^s`, `s > 1`, is bounded (`exists_norm_le_of_mem_framedFieldSpace`), so
-  there weak `L²` solutions of `L_x y = f` with `f ∈ L²`, in particular the weak `L²` kernel of
-  `L_x`, lie in `H¹`.
-* `mem_sobolevFields_add_one_of_mem_framedFieldSpace_of_integral_inner_gaugeFixedAdjoint_eq`:
-  at a smooth field of `A_m^s`, `s > 2`, a weak `L²` solution of `L_x y = f` with `f ∈ H^k`,
-  `k ≤ s`, lies in `H^(k+1)`. Through order one the coefficients have bounded derivatives by
-  Sobolev embedding (`exists_norm_iteratedFDeriv_le_of_mem_framedFieldSpace`); from order two on
-  they multiply `H^k` into itself since `H^k(ℂ)` is an algebra
-  (`mul_mem_realSobolevFunctions_of_mem_framedFieldSpace`). With `f = 0` the weak `L²` kernel of
-  `L_x` lies in `H^(k+1)`
-  (`mem_sobolevFields_add_one_of_mem_framedFieldSpace_of_integral_inner_gaugeFixedAdjoint_eq_zero`).
-* `exists_continuousLinearMap_isMinimalGaugeFixedWeakSolution_and_mem_sobolevFields`: at a
-  `C¹` vortex of `A_m^s`, `s > 1`, the weak right inverse `Q` takes values in `H¹`.
-* `mem_sobolevFields_add_one_of_integral_inner_gaugeFixedOperator_vacuumField_eq`,
-  `mem_sobolevFields_one_of_integral_inner_gaugeFixedOperator_eq` and
-  `mem_sobolevFields_natCast_add_one_of_integral_inner_gaugeFixedOperator_eq`: the same three
-  statements for weak solutions of `L_x* η = g`, in the sense that `∫ ⟪η, L_x v⟫ = ∫ ⟪g, v⟫` for
-  every smooth compactly supported test field `v`. With `g = 0` they show that the weak `L²`
-  cokernel of `L_x` lies in `H¹` at an essentially bounded measurable field, and in `H^(k+1)` at a
-  smooth field whose coordinates have bounded derivatives through order `k`.
-* `mem_sobolevFields_natCast_add_one_of_integral_inner_gaugeFixedOperator_eq_add`: the same for
-  weak solutions of `L_x* η = g + A η`, such as the commutator of `L_x*` with a weight.
-* `mem_sobolevFields_one_of_mem_framedFieldSpace_of_integral_inner_gaugeFixedOperator_eq`: at a
-  continuous field of `A_m^s`, `s > 1`, weak `L²` solutions of `L_x* η = g` with `g ∈ L²`, in
-  particular the weak `L²` cokernel of `L_x`, lie in `H¹`.
+* {forward (full := TauCeti.Vortex.mem_sobolevFields_add_one_of_integral_inner_gaugeFixedAdjoint_vacuumField_eq)}`mem_sobolevFields_add_one_of_integral_inner_gaugeFixedAdjoint_vacuumField_eq`:
+  at the vacuum, a weak $`L^2` solution of $`L_0 y = g` with $`g \in H^s` lies in $`H^{s+1}`, for
+  every real $`s`.
+* {forward (full := TauCeti.Vortex.mem_sobolevFields_one_of_integral_inner_gaugeFixedAdjoint_eq)}`mem_sobolevFields_one_of_integral_inner_gaugeFixedAdjoint_eq`:
+  at an essentially bounded measurable field $`x`, a weak $`L^2` solution of $`L_x y = f` with
+  $`f \in L^2` lies in $`H^1`. Applied to the weak right inverse $`Q` of
+  {name (full := TauCeti.Vortex.exists_continuousLinearMap_isMinimalGaugeFixedWeakSolution)}`exists_continuousLinearMap_isMinimalGaugeFixedWeakSolution`,
+  it shows that $`Q f \in H^1` at a bounded vortex, and with $`f = 0` it shows that the weak $`L^2`
+  kernel of $`L_x` lies in $`H^1`.
+* {forward (full := TauCeti.Vortex.exists_mem_sobolevFields_one_integral_inner_gaugeFixedAdjoint_eq)}`exists_mem_sobolevFields_one_integral_inner_gaugeFixedAdjoint_eq`:
+  at a bounded $`C^1` plane vortex with $`|\alpha| \to 1`, every $`f \in L^2` is $`L_x y` weakly for
+  some $`y \in H^1`, so the $`H^1 \to L^2` realization of $`L_x` has zero cokernel.
+* {forward (full := TauCeti.Vortex.mem_sobolevFields_natCast_add_one_of_integral_inner_gaugeFixedAdjoint_eq)}`mem_sobolevFields_natCast_add_one_of_integral_inner_gaugeFixedAdjoint_eq`:
+  the elliptic bootstrap. If $`x` is smooth and its coordinates have bounded derivatives through
+  order $`k`, a weak $`L^2` solution of $`L_x y = f` with $`f \in H^k` lies in $`H^{k+1}`. The
+  multiplication by the coefficients of $`L_x - L_0` preserves $`H^k`
+  ({name (full := TauCeti.Vortex.mulVec_mem_sobolevFields_natCast)}`mulVec_mem_sobolevFields_natCast`),
+  since those coefficients have derivatives bounded by
+  {forward_lean (ns := TauCeti.Vortex)}`B + ‖vacuumField 0‖` when the coordinates of $`x` have
+  derivatives bounded by $`B`
+  ({forward (full := TauCeti.Vortex.contDiff_and_norm_iteratedFDeriv_gaugeFixedZerothOrderMatrix_sub_vacuumField_le)}`contDiff_and_norm_iteratedFDeriv_gaugeFixedZerothOrderMatrix_sub_vacuumField_le`).
+* {forward (full := TauCeti.Vortex.mem_sobolevFields_natCast_add_one_of_integral_inner_gaugeFixedAdjoint_eq_add)}`mem_sobolevFields_natCast_add_one_of_integral_inner_gaugeFixedAdjoint_eq_add`:
+  the same for weak solutions of $`L_x y = f + A y`, where $`A` is a matrix of smooth coefficients
+  with bounded derivatives through order $`k`, such as the commutator of $`L_x` with a weight.
+* {forward (full := TauCeti.Vortex.mem_sobolevFields_one_of_mem_framedFieldSpace_of_integral_inner_gaugeFixedAdjoint_eq)}`mem_sobolevFields_one_of_mem_framedFieldSpace_of_integral_inner_gaugeFixedAdjoint_eq`:
+  a continuous field of $`A_m^s`, $`s > 1`, is bounded
+  ({name (full := TauCeti.Vortex.exists_norm_le_of_mem_framedFieldSpace)}`exists_norm_le_of_mem_framedFieldSpace`),
+  so there weak $`L^2` solutions of $`L_x y = f` with $`f \in L^2`, in particular the weak $`L^2`
+  kernel of $`L_x`, lie in $`H^1`.
+* {forward (full := TauCeti.Vortex.mem_sobolevFields_add_one_of_mem_framedFieldSpace_of_integral_inner_gaugeFixedAdjoint_eq)}`mem_sobolevFields_add_one_of_mem_framedFieldSpace_of_integral_inner_gaugeFixedAdjoint_eq`:
+  at a smooth field of $`A_m^s`, $`s > 2`, a weak $`L^2` solution of $`L_x y = f` with $`f \in H^k`,
+  $`k \le s`, lies in $`H^{k+1}`. Through order one the coefficients have bounded derivatives by
+  Sobolev embedding
+  ({name (full := TauCeti.Vortex.exists_norm_iteratedFDeriv_le_of_mem_framedFieldSpace)}`exists_norm_iteratedFDeriv_le_of_mem_framedFieldSpace`);
+  from order two on they multiply $`H^k` into itself since $`H^k(\mathbb{C})` is an algebra
+  ({name (full := TauCeti.Vortex.mul_mem_realSobolevFunctions_of_mem_framedFieldSpace)}`mul_mem_realSobolevFunctions_of_mem_framedFieldSpace`).
+  With $`f = 0` the weak $`L^2` kernel of $`L_x` lies in $`H^{k+1}`
+  ({forward (full := TauCeti.Vortex.mem_sobolevFields_add_one_of_mem_framedFieldSpace_of_integral_inner_gaugeFixedAdjoint_eq_zero)}`mem_sobolevFields_add_one_of_mem_framedFieldSpace_of_integral_inner_gaugeFixedAdjoint_eq_zero`).
+* {forward (full := TauCeti.Vortex.exists_continuousLinearMap_isMinimalGaugeFixedWeakSolution_and_mem_sobolevFields)}`exists_continuousLinearMap_isMinimalGaugeFixedWeakSolution_and_mem_sobolevFields`:
+  at a $`C^1` vortex of $`A_m^s`, $`s > 1`, the weak right inverse $`Q` takes values in $`H^1`.
+* {forward (full := TauCeti.Vortex.mem_sobolevFields_add_one_of_integral_inner_gaugeFixedOperator_vacuumField_eq)}`mem_sobolevFields_add_one_of_integral_inner_gaugeFixedOperator_vacuumField_eq`,
+  {forward (full := TauCeti.Vortex.mem_sobolevFields_one_of_integral_inner_gaugeFixedOperator_eq)}`mem_sobolevFields_one_of_integral_inner_gaugeFixedOperator_eq`
+  and
+  {forward (full := TauCeti.Vortex.mem_sobolevFields_natCast_add_one_of_integral_inner_gaugeFixedOperator_eq)}`mem_sobolevFields_natCast_add_one_of_integral_inner_gaugeFixedOperator_eq`:
+  the same three statements for weak solutions of $`L_x^* \eta = g`, in the sense that
+  $`\int \langle \eta, L_x v \rangle = \int \langle g, v \rangle` for every smooth compactly
+  supported test field $`v`. With $`g = 0` they show that the weak $`L^2` cokernel of $`L_x` lies in
+  $`H^1` at an essentially bounded measurable field, and in $`H^{k+1}` at a smooth field whose
+  coordinates have bounded derivatives through order $`k`.
+* {forward (full := TauCeti.Vortex.mem_sobolevFields_natCast_add_one_of_integral_inner_gaugeFixedOperator_eq_add)}`mem_sobolevFields_natCast_add_one_of_integral_inner_gaugeFixedOperator_eq_add`:
+  the same for weak solutions of $`L_x^* \eta = g + A \eta`, such as the commutator of $`L_x^*` with
+  a weight.
+* {forward (full := TauCeti.Vortex.mem_sobolevFields_one_of_mem_framedFieldSpace_of_integral_inner_gaugeFixedOperator_eq)}`mem_sobolevFields_one_of_mem_framedFieldSpace_of_integral_inner_gaugeFixedOperator_eq`:
+  at a continuous field of $`A_m^s`, $`s > 1`, weak $`L^2` solutions of $`L_x^* \eta = g` with
+  $`g \in L^2`, in particular the weak $`L^2` cokernel of $`L_x`, lie in $`H^1`.
 
-These are regularity statements for weak solutions. The Fredholm property of `L_x` between
+These are regularity statements for weak solutions. The Fredholm property of $`L_x` between
 Sobolev spaces and the dimension of its kernel are not treated here.
 
 ## References
 
-* A. Jaffe and C. H. Taubes, *Vortices and Monopoles*, Progress in Physics 2, Birkhäuser, 1980,
+* A. Jaffe and C. H. Taubes, _Vortices and Monopoles_, Progress in Physics 2, Birkhäuser, 1980,
   Chapter III.
-* M. Taylor, *Partial Differential Equations I*, Chapter 4, §1 (the Sobolev spaces `H^s`).
+* M. Taylor, _Partial Differential Equations I_, Chapter 4, §1 (the Sobolev spaces $`H^s`).
 -/
 
 public section
@@ -105,7 +124,7 @@ namespace TauCeti.Vortex
 open Complex MeasureTheory TemperedDistribution Filter
 open scoped SchwartzMap LineDeriv RealInnerProductSpace ContDiff Topology
 
-/-! ### The zeroth-order part of `L_x` -/
+/-! ### The zeroth-order part of $`L_x` -/
 
 private theorem abs_gaugeFixedZerothOrderMatrix_le (w : EuclideanSpace ℝ (Fin 4)) (i j : Fin 4) :
     |gaugeFixedZerothOrderMatrix w i j| ≤ ‖w‖ := by
@@ -117,21 +136,21 @@ private theorem continuous_gaugeFixedZerothOrderMatrix_apply (i j : Fin 4) :
   have h (a : Fin 4) : Continuous fun w : EuclideanSpace ℝ (Fin 4) ↦ w a := by fun_prop
   fin_cases i <;> fin_cases j <;> first | exact continuous_const | exact h _ | exact (h _).neg
 
-/-- A matrix applied to a vector of `ℝ⁴`, in components: the form of the Sobolev multiplier
-lemma `mulVec_mem_sobolevFields_natCast`. -/
+/-- A matrix applied to a vector of $`\mathbb{R}^4`, in components: the form of the Sobolev
+multiplier lemma {name}`mulVec_mem_sobolevFields_natCast`. -/
 private theorem toEuclideanLin_apply_eq_toLp (B : Matrix (Fin 4) (Fin 4) ℝ)
     (v : EuclideanSpace ℝ (Fin 4)) :
     B.toEuclideanLin v = WithLp.toLp 2 fun i ↦ ∑ j, B i j * v j := by
   ext i
   simp [Matrix.toLpLin_apply, Matrix.mulVec, dotProduct]
 
-/-! ### Real `L²` fields as tempered fields -/
+/-! ### Real $`L^2` fields as tempered fields -/
 
-/-- The `j`-th component of a real Schwartz field, as a complex Schwartz function. -/
+/-- The {lean}`j`-th component of a real Schwartz field, as a complex Schwartz function. -/
 private abbrev cpt (η : 𝓢(ℂ, EuclideanSpace ℝ (Fin 4))) (j : Fin 4) : 𝓢(ℂ, ℂ) :=
   η.postcompCLM (ofRealCLM ∘L EuclideanSpace.proj j)
 
-/-- The `L²` pairing of a square-integrable field with a real Schwartz field, written as the sum
+/-- The $`L^2` pairing of a square-integrable field with a real Schwartz field, written as the sum
 of the pairings of the components with the components of the tempered field. -/
 private theorem integral_inner_eq_sum {y : ℂ → EuclideanSpace ℝ (Fin 4)}
     (u : Fin 4 → Lp ℝ 2 (volume : Measure ℂ)) (hu : ∀ j, u j =ᵐ[volume] fun z ↦ y z j)
@@ -152,7 +171,8 @@ private theorem integral_inner_eq_sum {y : ℂ → EuclideanSpace ℝ (Fin 4)}
   filter_upwards [ae_all_iff.2 hu] with z hz
   simp [PiLp.inner_apply, hz, mul_comm]
 
-/-- The real Schwartz field `φ eᵢ` with the single nonzero component `φ` in position `i`. -/
+/-- The real Schwartz field $`\varphi e_i` with the single nonzero component {lean}`φ` in position
+{lean}`i`. -/
 private abbrev single (i : Fin 4) (φ : 𝓢(ℂ, ℝ)) : 𝓢(ℂ, EuclideanSpace ℝ (Fin 4)) :=
   φ.postcompCLM (ContinuousLinearMap.toSpanSingleton ℝ (EuclideanSpace.single i 1))
 
@@ -165,11 +185,12 @@ private theorem sum_apply_cpt_single (F : Fin 4 → 𝓢'(ℂ, ℂ)) (i : Fin 4)
 
 /-! ### Elliptic regularity
 
-The statements for `L_x` and `L_x*` share their proofs. In the private lemmas below, `T` is the
-vacuum operator on tempered fields (`temperedVacuumOperator` or `temperedVacuumAdjoint`), `S` its
-transpose on real Schwartz fields, `K x` the classical operator at the field `x` against which
-weak solutions are tested (`gaugeFixedAdjoint x` or `gaugeFixedOperator x`), and `A` the
-transpose of the matrix of the zeroth-order operator `K x - K vacuumField`. -/
+The statements for $`L_x` and $`L_x^*` share their proofs. In the private lemmas below, $`T` is the
+vacuum operator on tempered fields ({name}`temperedVacuumOperator` or
+{name}`temperedVacuumAdjoint`), $`S` its transpose on real Schwartz fields, $`K(x)` the classical
+operator at the field $`x` against which weak solutions are tested
+({forward_lean}`gaugeFixedAdjoint x` or {forward_lean}`gaugeFixedOperator x`), and $`A` the
+transpose of the matrix of the zeroth-order operator $`K(x) - K(\operatorname{vacuumField})`. -/
 
 section Common
 
@@ -233,10 +254,10 @@ private theorem memLp_zerothOrder
   gcongr
   exact (abs_gaugeFixedZerothOrderMatrix_le _ a b).trans (hwC z hz)
 
-/-- If `∫ ⟪y, K x η⟫ = ∫ ⟪f, η⟫` for a test field `η`, then
-`∫ ⟪y, K vacuumField η⟫ = ∫ ⟪f - Z y, η⟫`, where `Z` is the zeroth-order term
-`(A (x z - vacuumField z)).toEuclideanLin`: tested against the vacuum operator, `y` has the
-zeroth-order term moved to the right-hand side. -/
+/-- If {lean}`∫ z, ⟪y z, K x η z⟫ = ∫ z, ⟪f z, η z⟫` for a test field {lean}`η`, then
+$`\int \langle y, K(\operatorname{vacuumField})\,\eta \rangle = \int \langle f - Z y, \eta \rangle`,
+where $`Z` is the zeroth-order term {lean}`fun z ↦ (A (x z - vacuumField z)).toEuclideanLin`: tested
+against the vacuum operator, {lean}`y` has the zeroth-order term moved to the right-hand side. -/
 private theorem integral_inner_vacuumField_eq
     (hK : ∀ (η : 𝓢(ℂ, EuclideanSpace ℝ (Fin 4))) z, K vacuumField η z = S η z)
     (hB : ∀ x η z v, ⟪v, K x η z⟫ =
@@ -276,10 +297,10 @@ private theorem mem_sobolevFields_one_of_integral_inner_eq
   simpa using mem_sobolevFields_add_one_of_integral_inner_eq hT hK (hreg 0) hy hg
     fun η hη hc ↦ integral_inner_vacuumField_eq hK hB hy hf hzo hη hc (hweak η hη hc)
 
-/-- The entries of the zeroth-order matrix `gaugeFixedZerothOrderMatrix (w z)`, at a smooth field
-`w` whose coordinates have derivatives bounded by `B` through order `k`, are smooth with
-derivatives bounded by `B` through order `k`: each entry is `0`, a coordinate of `w` or its
-negative. -/
+/-- The entries of the zeroth-order matrix $`\operatorname{gaugeFixedZerothOrderMatrix}(w(z))`, at a
+smooth field {lean}`w` whose coordinates have derivatives bounded by {lean}`B` through order
+{lean}`k`, are smooth with derivatives bounded by {lean}`B` through order {lean}`k`: each entry is
+$`0`, a coordinate of {lean}`w` or its negative. -/
 theorem contDiff_and_norm_iteratedFDeriv_gaugeFixedZerothOrderMatrix_le {k : ℕ} {B : ℝ}
     {w : ℂ → EuclideanSpace ℝ (Fin 4)} (hw : ContDiff ℝ ∞ w)
     (hwb : ∀ i, ∀ n ≤ k, ∀ z, ‖iteratedFDeriv ℝ n (fun z ↦ w z i) z‖ ≤ B) (i j : Fin 4) :
@@ -297,9 +318,9 @@ theorem contDiff_and_norm_iteratedFDeriv_gaugeFixedZerothOrderMatrix_le {k : ℕ
       Matrix.cons_val_fin_one, Fin.isValue] <;>
     first | exact h0 | exact hc _ | exact hneg (hc _)
 
-/-- The entries of the zeroth-order matrix of `L_x - L₀`, at a smooth field whose coordinates have
-derivatives bounded by `B` through order `k`, are smooth with derivatives bounded by
-`B + ‖vacuumField 0‖` through order `k`. -/
+/-- The entries of the zeroth-order matrix of $`L_x - L_0`, at a smooth field whose coordinates have
+derivatives bounded by {lean}`B` through order {lean}`k`, are smooth with derivatives bounded by
+{lean}`B + ‖vacuumField 0‖` through order {lean}`k`. -/
 theorem contDiff_and_norm_iteratedFDeriv_gaugeFixedZerothOrderMatrix_sub_vacuumField_le
     {k : ℕ} {B : ℝ} {x : ℂ → EuclideanSpace ℝ (Fin 4)} (hx : ContDiff ℝ ∞ x)
     (hxb : ∀ i, ∀ n ≤ k, ∀ z, ‖iteratedFDeriv ℝ n (fun z ↦ x z i) z‖ ≤ B) (i j : Fin 4) :
@@ -317,9 +338,10 @@ theorem contDiff_and_norm_iteratedFDeriv_gaugeFixedZerothOrderMatrix_sub_vacuumF
   exact (norm_sub_le _ _).trans (add_le_add (hxb a n hn z)
     ((norm_iteratedFDeriv_const_le n _ z).trans (PiLp.norm_apply_le (vacuumField 0) a)))
 
-/-- One step of the elliptic bootstrap: a field `y ∈ L²` with `∫ ⟪y, K x η⟫ = ∫ ⟪f, η⟫` for every
-smooth compactly supported test field `η`, where `f ∈ H^s`, lies in `H^(s+1)` as soon as the
-zeroth-order part `(A (x z - vacuumField z)).toEuclideanLin (y z)` lies in `H^s`. -/
+/-- One step of the elliptic bootstrap: a field $`y \in L^2` with
+$`\int \langle y, K(x)\,\eta \rangle = \int \langle f, \eta \rangle` for every smooth compactly
+supported test field $`\eta`, where $`f \in H^s`, lies in $`H^{s+1}` as soon as the zeroth-order
+part {lean}`fun z ↦ (A (x z - vacuumField z)).toEuclideanLin (y z)` lies in $`H^s`. -/
 private theorem mem_sobolevFields_add_one_of_zerothOrder_mem {s : ℝ}
     (hT : ∀ Y η, ∑ i, T Y i (cpt η i) = ∑ j, Y j (cpt (S η) j))
     (hK : ∀ (η : 𝓢(ℂ, EuclideanSpace ℝ (Fin 4))) z, K vacuumField η z = S η z)
@@ -336,8 +358,9 @@ private theorem mem_sobolevFields_add_one_of_zerothOrder_mem {s : ℝ}
     fun η hη hc ↦ integral_inner_vacuumField_eq hK hB hy (memLp_of_mem_sobolevFields hf)
       (memLp_of_mem_sobolevFields hzo) hη hc (hweak η hη hc)
 
-/-- One step of the elliptic bootstrap: a field `y ∈ H^k` with `∫ ⟪y, K x η⟫ = ∫ ⟪f, η⟫` for every
-smooth compactly supported test field `η`, where `f ∈ H^k`, lies in `H^(k+1)`. -/
+/-- One step of the elliptic bootstrap: a field $`y \in H^k` with
+$`\int \langle y, K(x)\,\eta \rangle = \int \langle f, \eta \rangle` for every smooth compactly
+supported test field $`\eta`, where $`f \in H^k`, lies in $`H^{k+1}`. -/
 private theorem mem_sobolevFields_natCast_add_one_of_mem_sobolevFields {k : ℕ}
     (hT : ∀ Y η, ∑ i, T Y i (cpt η i) = ∑ j, Y j (cpt (S η) j))
     (hK : ∀ (η : 𝓢(ℂ, EuclideanSpace ℝ (Fin 4))) z, K vacuumField η z = S η z)
@@ -407,8 +430,9 @@ private theorem memSobolev_add_one_of_temperedVacuumAdjoint (s : ℝ) (Y : Fin 4
   memSobolev_temperedVacuumAdjoint_iff.1 (by simpa using hY) i
 
 /-- The elliptic bootstrap with a zeroth-order term, for either operator: if every weak solution
-`y ∈ L²` of `P* y = F` with `F ∈ H^j`, `j ≤ k`, lies in `H^(j+1)`, then so does a weak solution of
-`P* y = f + A y` with `f ∈ H^k` and `A` smooth with bounded derivatives through order `k`. -/
+$`y \in L^2` of $`P^* y = F` with $`F \in H^j`, $`j \le k`, lies in $`H^{j+1}`, then so does a weak
+solution of $`P^* y = f + A y` with $`f \in H^k` and {lean}`A` smooth with bounded derivatives
+through order {lean}`k`. -/
 private theorem mem_sobolevFields_natCast_add_one_of_integral_inner_eq_add (k : ℕ)
     {P : (ℂ → EuclideanSpace ℝ (Fin 4)) → ℂ → EuclideanSpace ℝ (Fin 4)}
     {y f : ℂ → EuclideanSpace ℝ (Fin 4)}
@@ -432,11 +456,13 @@ private theorem mem_sobolevFields_natCast_add_one_of_integral_inner_eq_add (k : 
     | succ j ih => exact_mod_cast hstep (j + 1) hj (by exact_mod_cast ih (by omega))
   exact hall k le_rfl
 
-/-! ### Weak solutions of `L_x y = f` -/
+/-! ### Weak solutions of $`L_x y = f` -/
 
-/-- **Elliptic regularity at the vacuum.** Let `y` be a square-integrable field which is a weak
-solution of `L₀ y = g`, in the sense that `∫ ⟪y, L₀* η⟫ = ∫ ⟪g, η⟫` for every smooth compactly
-supported test field `η`, where `g` lies in `L² ∩ H^s`. Then `y` lies in `H^(s+1)`. -/
+/-- *Elliptic regularity at the vacuum.* Let {lean}`y` be a square-integrable field which is a weak
+solution of $`L_0 y = g`, in the sense that
+$`\int \langle y, L_0^* \eta \rangle = \int \langle g, \eta \rangle` for every smooth compactly
+supported test field $`\eta`, where {lean}`g` lies in $`L^2 \cap H^s`. Then {lean}`y` lies in
+$`H^{s+1}`. -/
 theorem mem_sobolevFields_add_one_of_integral_inner_gaugeFixedAdjoint_vacuumField_eq {s : ℝ}
     {y g : ℂ → EuclideanSpace ℝ (Fin 4)} (hy : MemLp y 2 volume) (hg : g ∈ sobolevFields s)
     (hweak : ∀ η : ℂ → EuclideanSpace ℝ (Fin 4), ContDiff ℝ ∞ η → HasCompactSupport η →
@@ -445,10 +471,10 @@ theorem mem_sobolevFields_add_one_of_integral_inner_gaugeFixedAdjoint_vacuumFiel
   mem_sobolevFields_add_one_of_integral_inner_eq sum_temperedVacuumOperator_apply
     gaugeFixedAdjoint_vacuumField (memSobolev_add_one_of_temperedVacuumOperator s) hy hg hweak
 
-/-- **Elliptic regularity of the gauge-fixed operator.** Let `x` be an essentially bounded
-measurable field, and let `y` be a square-integrable weak solution of `L_x y = f` with `f ∈ L²`,
-in the sense that `∫ ⟪y, L_x* η⟫ = ∫ ⟪f, η⟫` for every smooth compactly supported test field `η`.
-Then `y` lies in `H¹`. -/
+/-- *Elliptic regularity of the gauge-fixed operator.* Let {lean}`x` be an essentially bounded
+measurable field, and let {lean}`y` be a square-integrable weak solution of $`L_x y = f` with
+$`f \in L^2`, in the sense that $`\int \langle y, L_x^* \eta \rangle = \int \langle f, \eta \rangle`
+for every smooth compactly supported test field $`\eta`. Then {lean}`y` lies in $`H^1`. -/
 theorem mem_sobolevFields_one_of_integral_inner_gaugeFixedAdjoint_eq
     {x y f : ℂ → EuclideanSpace ℝ (Fin 4)} (hx : AEStronglyMeasurable x volume) {C : ℝ}
     (hC : ∀ᵐ z ∂volume, ‖x z‖ ≤ C) (hy : MemLp y 2 volume) (hf : MemLp f 2 volume)
@@ -462,10 +488,12 @@ theorem mem_sobolevFields_one_of_integral_inner_gaugeFixedAdjoint_eq
       rw [inner_gaugeFixedAdjoint_eq_add_inner_gaugeFixedZerothOrder x vacuumField,
         gaugeFixedZerothOrder_eq_toEuclideanLin]) hx hC hy hf hweak
 
-/-- **At a bounded plane vortex, every `L²` field is weakly the image of an `H¹` field under
-`L_x`.** Let `x` be a bounded `C¹` solution of the plane vortex equation with `|α| → 1` at
-infinity. For every `f ∈ L²(ℂ; ℝ⁴)` there is `y ∈ H¹(ℂ; ℝ⁴)` with `L_x y = f` weakly:
-`∫ ⟪y, L_x* η⟫ = ∫ ⟪f, η⟫` for every compactly supported `C²` field `η`. -/
+/-- *At a bounded plane vortex, every $`L^2` field is weakly the image of an $`H^1` field under
+$`L_x`.* Let {lean}`x` be a bounded $`C^1` solution of the plane vortex equation with
+$`|\alpha| \to 1` at infinity. For every $`f \in L^2(\mathbb{C}; \mathbb{R}^4)` there is
+$`y \in H^1(\mathbb{C}; \mathbb{R}^4)` with $`L_x y = f` weakly:
+$`\int \langle y, L_x^* \eta \rangle = \int \langle f, \eta \rangle` for every compactly supported
+$`C^2` field $`\eta`. -/
 theorem exists_mem_sobolevFields_one_integral_inner_gaugeFixedAdjoint_eq
     {x f : ℂ → EuclideanSpace ℝ (Fin 4)} (hx : ContDiff ℝ 1 x) {C : ℝ} (hC : ∀ z, ‖x z‖ ≤ C)
     (hsol : ∀ z, equation x z = 0)
@@ -483,10 +511,11 @@ theorem exists_mem_sobolevFields_one_integral_inner_gaugeFixedAdjoint_eq
     hx.continuous.aestronglyMeasurable (.of_forall hC) (Lp.memLp _) hf
     fun η hη hηc ↦ hQf η (hη.of_le (by norm_cast)) hηc, hQf⟩
 
-/-- **The elliptic bootstrap for the gauge-fixed operator.** Let `x` be a smooth field whose
-coordinates have bounded derivatives through order `k`, and let `y` be a square-integrable weak
-solution of `L_x y = f` with `f ∈ H^k`, in the sense that `∫ ⟪y, L_x* η⟫ = ∫ ⟪f, η⟫` for every
-smooth compactly supported test field `η`. Then `y` lies in `H^(k+1)`. -/
+/-- *The elliptic bootstrap for the gauge-fixed operator.* Let {lean}`x` be a smooth field whose
+coordinates have bounded derivatives through order {lean}`k`, and let {lean}`y` be a
+square-integrable weak solution of $`L_x y = f` with $`f \in H^k`, in the sense that
+$`\int \langle y, L_x^* \eta \rangle = \int \langle f, \eta \rangle` for every smooth compactly
+supported test field $`\eta`. Then {lean}`y` lies in $`H^{k+1}`. -/
 theorem mem_sobolevFields_natCast_add_one_of_integral_inner_gaugeFixedAdjoint_eq (k : ℕ)
     {x y f : ℂ → EuclideanSpace ℝ (Fin 4)} (hx : ContDiff ℝ ∞ x)
     (hbound : ∀ i, ∀ n ≤ k, ∃ C, ∀ z, ‖iteratedFDeriv ℝ n (fun z ↦ x z i) z‖ ≤ C)
@@ -501,11 +530,12 @@ theorem mem_sobolevFields_natCast_add_one_of_integral_inner_gaugeFixedAdjoint_eq
       rw [inner_gaugeFixedAdjoint_eq_add_inner_gaugeFixedZerothOrder x vacuumField,
         gaugeFixedZerothOrder_eq_toEuclideanLin]) hx hbound hy hf hweak
 
-/-- **The elliptic bootstrap with a zeroth-order term.** Let `x` be a smooth field whose
-coordinates have bounded derivatives through order `k`, and let `A` be a `4 × 4` matrix of smooth
-real functions with bounded derivatives through order `k`. A square-integrable weak solution `y`
-of `L_x y = f + A y` with `f ∈ H^k`, in the sense that `∫ ⟪y, L_x* η⟫ = ∫ ⟪f + A y, η⟫` for every
-smooth compactly supported test field `η`, lies in `H^(k+1)`. -/
+/-- *The elliptic bootstrap with a zeroth-order term.* Let {lean}`x` be a smooth field whose
+coordinates have bounded derivatives through order {lean}`k`, and let {lean}`A` be a $`4 \times 4`
+matrix of smooth real functions with bounded derivatives through order {lean}`k`. A
+square-integrable weak solution {lean}`y` of $`L_x y = f + A y` with $`f \in H^k`, in the sense that
+$`\int \langle y, L_x^* \eta \rangle = \int \langle f + A y, \eta \rangle` for every smooth
+compactly supported test field $`\eta`, lies in $`H^{k+1}`. -/
 theorem mem_sobolevFields_natCast_add_one_of_integral_inner_gaugeFixedAdjoint_eq_add (k : ℕ)
     {x y f : ℂ → EuclideanSpace ℝ (Fin 4)} (hx : ContDiff ℝ ∞ x)
     (hbound : ∀ i, ∀ n ≤ k, ∃ C, ∀ z, ‖iteratedFDeriv ℝ n (fun z ↦ x z i) z‖ ≤ C)
@@ -520,12 +550,12 @@ theorem mem_sobolevFields_natCast_add_one_of_integral_inner_gaugeFixedAdjoint_eq
     mem_sobolevFields_natCast_add_one_of_integral_inner_gaugeFixedAdjoint_eq j hx
       (fun i n hn ↦ hbound i n (hn.trans hj)) hy hF hw) hA hAbound hy hf hweak
 
-/-! ### Weak solutions of `L_x* η = g` -/
+/-! ### Weak solutions of $`L_x^* \eta = g` -/
 
-/-- **Elliptic regularity of the adjoint at the vacuum.** Let `η` be a square-integrable field
-which is a weak solution of `L₀* η = g`, in the sense that `∫ ⟪η, L₀ v⟫ = ∫ ⟪g, v⟫` for every
-smooth compactly supported test field `v`, where `g` lies in `L² ∩ H^s`. Then `η` lies in
-`H^(s+1)`. -/
+/-- *Elliptic regularity of the adjoint at the vacuum.* Let {lean}`η` be a square-integrable field
+which is a weak solution of $`L_0^* \eta = g`, in the sense that
+$`\int \langle \eta, L_0 v \rangle = \int \langle g, v \rangle` for every smooth compactly supported
+test field $`v`, where {lean}`g` lies in $`L^2 \cap H^s`. Then {lean}`η` lies in $`H^{s+1}`. -/
 theorem mem_sobolevFields_add_one_of_integral_inner_gaugeFixedOperator_vacuumField_eq {s : ℝ}
     {η g : ℂ → EuclideanSpace ℝ (Fin 4)} (hη : MemLp η 2 volume) (hg : g ∈ sobolevFields s)
     (hweak : ∀ v : ℂ → EuclideanSpace ℝ (Fin 4), ContDiff ℝ ∞ v → HasCompactSupport v →
@@ -534,10 +564,11 @@ theorem mem_sobolevFields_add_one_of_integral_inner_gaugeFixedOperator_vacuumFie
   mem_sobolevFields_add_one_of_integral_inner_eq sum_temperedVacuumAdjoint_apply
     gaugeFixedOperator_vacuumField (memSobolev_add_one_of_temperedVacuumAdjoint s) hη hg hweak
 
-/-- **Elliptic regularity of the adjoint of the gauge-fixed operator.** Let `x` be an essentially
-bounded measurable field, and let `η` be a square-integrable weak solution of `L_x* η = g` with
-`g ∈ L²`, in the sense that `∫ ⟪η, L_x v⟫ = ∫ ⟪g, v⟫` for every smooth compactly supported test
-field `v`. Then `η` lies in `H¹`. -/
+/-- *Elliptic regularity of the adjoint of the gauge-fixed operator.* Let {lean}`x` be an
+essentially bounded measurable field, and let {lean}`η` be a square-integrable weak solution of
+$`L_x^* \eta = g` with $`g \in L^2`, in the sense that
+$`\int \langle \eta, L_x v \rangle = \int \langle g, v \rangle` for every smooth compactly supported
+test field $`v`. Then {lean}`η` lies in $`H^1`. -/
 theorem mem_sobolevFields_one_of_integral_inner_gaugeFixedOperator_eq
     {x η g : ℂ → EuclideanSpace ℝ (Fin 4)} (hx : AEStronglyMeasurable x volume) {C : ℝ}
     (hC : ∀ᵐ z ∂volume, ‖x z‖ ≤ C) (hη : MemLp η 2 volume) (hg : MemLp g 2 volume)
@@ -550,11 +581,11 @@ theorem mem_sobolevFields_one_of_integral_inner_gaugeFixedOperator_eq
     (inner_gaugeFixedOperator_eq_add_inner_toEuclideanLin_transpose · vacuumField) hx hC hη hg
     hweak
 
-/-- **The elliptic bootstrap for the adjoint of the gauge-fixed operator.** Let `x` be a smooth
-field whose coordinates have bounded derivatives through order `k`, and let `η` be a
-square-integrable weak solution of `L_x* η = g` with `g ∈ H^k`, in the sense that
-`∫ ⟪η, L_x v⟫ = ∫ ⟪g, v⟫` for every smooth compactly supported test field `v`. Then `η` lies in
-`H^(k+1)`. -/
+/-- *The elliptic bootstrap for the adjoint of the gauge-fixed operator.* Let {lean}`x` be a smooth
+field whose coordinates have bounded derivatives through order {lean}`k`, and let {lean}`η` be a
+square-integrable weak solution of $`L_x^* \eta = g` with $`g \in H^k`, in the sense that
+$`\int \langle \eta, L_x v \rangle = \int \langle g, v \rangle` for every smooth compactly supported
+test field $`v`. Then {lean}`η` lies in $`H^{k+1}`. -/
 theorem mem_sobolevFields_natCast_add_one_of_integral_inner_gaugeFixedOperator_eq (k : ℕ)
     {x η g : ℂ → EuclideanSpace ℝ (Fin 4)} (hx : ContDiff ℝ ∞ x)
     (hbound : ∀ i, ∀ n ≤ k, ∃ C, ∀ z, ‖iteratedFDeriv ℝ n (fun z ↦ x z i) z‖ ≤ C)
@@ -568,12 +599,12 @@ theorem mem_sobolevFields_natCast_add_one_of_integral_inner_gaugeFixedOperator_e
     (inner_gaugeFixedOperator_eq_add_inner_toEuclideanLin_transpose · vacuumField) hx hbound hη hg
     hweak
 
-/-- **The elliptic bootstrap for the adjoint with a zeroth-order term.** Let `x` be a smooth field
-whose coordinates have bounded derivatives through order `k`, and let `A` be a `4 × 4` matrix of
-smooth real functions with bounded derivatives through order `k`. A square-integrable weak
-solution `η` of `L_x* η = g + A η` with `g ∈ H^k`, in the sense that
-`∫ ⟪η, L_x v⟫ = ∫ ⟪g + A η, v⟫` for every smooth compactly supported test field `v`, lies in
-`H^(k+1)`. -/
+/-- *The elliptic bootstrap for the adjoint with a zeroth-order term.* Let {lean}`x` be a smooth
+field whose coordinates have bounded derivatives through order {lean}`k`, and let {lean}`A` be a
+$`4 \times 4` matrix of smooth real functions with bounded derivatives through order {lean}`k`. A
+square-integrable weak solution {lean}`η` of $`L_x^* \eta = g + A \eta` with $`g \in H^k`, in the
+sense that $`\int \langle \eta, L_x v \rangle = \int \langle g + A \eta, v \rangle` for every smooth
+compactly supported test field $`v`, lies in $`H^{k+1}`. -/
 theorem mem_sobolevFields_natCast_add_one_of_integral_inner_gaugeFixedOperator_eq_add (k : ℕ)
     {x η g : ℂ → EuclideanSpace ℝ (Fin 4)} (hx : ContDiff ℝ ∞ x)
     (hbound : ∀ i, ∀ n ≤ k, ∃ C, ∀ z, ‖iteratedFDeriv ℝ n (fun z ↦ x z i) z‖ ≤ C)
@@ -588,11 +619,11 @@ theorem mem_sobolevFields_natCast_add_one_of_integral_inner_gaugeFixedOperator_e
     mem_sobolevFields_natCast_add_one_of_integral_inner_gaugeFixedOperator_eq j hx
       (fun i n hn ↦ hbound i n (hn.trans hj)) hη hF hw) hA hAbound hη hg hweak
 
-/-! ### Fields of `A_m^s` and plane vortices -/
+/-! ### Fields of $`A_m^s` and plane vortices -/
 
-/-- **Weak solutions at a field of `A_m^s` lie in `H¹`.** Let `x` be a continuous field of the
-affine space `A_m^s`, `s > 1`, and `g ∈ L²(ℂ; ℝ⁴)`. Every `L²` weak solution of `L_x y = g` lies
-in `H¹`; in particular the weak kernel of `L_x` lies in `H¹`. -/
+/-- *Weak solutions at a field of $`A_m^s` lie in $`H^1`.* Let {lean}`x` be a continuous field of
+the affine space $`A_m^s`, $`s > 1`, and $`g \in L^2(\mathbb{C}; \mathbb{R}^4)`. Every $`L^2` weak
+solution of $`L_x y = g` lies in $`H^1`; in particular the weak kernel of $`L_x` lies in $`H^1`. -/
 theorem mem_sobolevFields_one_of_mem_framedFieldSpace_of_integral_inner_gaugeFixedAdjoint_eq
     {f : ContDiffBump (0 : ℝ)} {m : ℕ} {s : ℝ} (hs : 1 < s) {x y g : ℂ → EuclideanSpace ℝ (Fin 4)}
     (hx : x ∈ framedFieldSpace f m s) (hcont : Continuous x) (hy : MemLp y 2 volume)
@@ -604,10 +635,11 @@ theorem mem_sobolevFields_one_of_mem_framedFieldSpace_of_integral_inner_gaugeFix
   mem_sobolevFields_one_of_integral_inner_gaugeFixedAdjoint_eq hcont.aestronglyMeasurable
     (ae_of_all _ hC) hy hg hweak
 
-/-- **Weak solutions of the adjoint at a field of `A_m^s` lie in `H¹`.** Let `x` be a continuous
-field of the affine space `A_m^s`, `s > 1`, and `g ∈ L²(ℂ; ℝ⁴)`. Every `L²` weak solution of
-`L_x* η = g`, in the sense that `∫ ⟪η, L_x v⟫ = ∫ ⟪g, v⟫` for every smooth compactly supported
-test field `v`, lies in `H¹`; in particular the weak `L²` cokernel of `L_x` lies in `H¹`. -/
+/-- *Weak solutions of the adjoint at a field of $`A_m^s` lie in $`H^1`.* Let {lean}`x` be a
+continuous field of the affine space $`A_m^s`, $`s > 1`, and $`g \in L^2(\mathbb{C}; \mathbb{R}^4)`.
+Every $`L^2` weak solution of $`L_x^* \eta = g`, in the sense that
+$`\int \langle \eta, L_x v \rangle = \int \langle g, v \rangle` for every smooth compactly supported
+test field $`v`, lies in $`H^1`; in particular the weak $`L^2` cokernel of $`L_x` lies in $`H^1`. -/
 theorem mem_sobolevFields_one_of_mem_framedFieldSpace_of_integral_inner_gaugeFixedOperator_eq
     {f : ContDiffBump (0 : ℝ)} {m : ℕ} {s : ℝ} (hs : 1 < s) {x η g : ℂ → EuclideanSpace ℝ (Fin 4)}
     (hx : x ∈ framedFieldSpace f m s) (hcont : Continuous x) (hη : MemLp η 2 volume)
@@ -619,8 +651,8 @@ theorem mem_sobolevFields_one_of_mem_framedFieldSpace_of_integral_inner_gaugeFix
   mem_sobolevFields_one_of_integral_inner_gaugeFixedOperator_eq hcont.aestronglyMeasurable
     (ae_of_all _ hC) hη hg hweak
 
-/-- One step of the elliptic bootstrap for `L_x`: a weak `L²` solution of `L_x y = f ∈ H^s` lies in
-`H^(s+1)` as soon as the zeroth-order part `(L_x - L₀) y` lies in `H^s`. -/
+/-- One step of the elliptic bootstrap for $`L_x`: a weak $`L^2` solution of $`L_x y = f \in H^s`
+lies in $`H^{s+1}` as soon as the zeroth-order part $`(L_x - L_0) y` lies in $`H^s`. -/
 private theorem mem_sobolevFields_add_one_of_gaugeFixedZerothOrder_mem {s : ℝ}
     {x y f : ℂ → EuclideanSpace ℝ (Fin 4)}
     (hzo : (fun z ↦ gaugeFixedZerothOrder (x z - vacuumField z) (y z)) ∈ sobolevFields s)
@@ -636,9 +668,9 @@ private theorem mem_sobolevFields_add_one_of_gaugeFixedZerothOrder_mem {s : ℝ}
         gaugeFixedZerothOrder_eq_toEuclideanLin])
     (by simpa only [gaugeFixedZerothOrder_eq_toEuclideanLin] using hzo) hy hf hweak
 
-/-- **Elliptic regularity at a field of `A_m^s`.** Let `x` be a smooth field of `A_m^s` with
-`s > 2`, and let `k ≤ s`. A square-integrable weak solution of `L_x y = g` with `g ∈ H^k` lies in
-`H^(k+1)`. -/
+/-- *Elliptic regularity at a field of $`A_m^s`.* Let {lean}`x` be a smooth field of $`A_m^s` with
+$`s > 2`, and let $`k \le s`. A square-integrable weak solution of $`L_x y = g` with $`g \in H^k`
+lies in $`H^{k+1}`. -/
 theorem mem_sobolevFields_add_one_of_mem_framedFieldSpace_of_integral_inner_gaugeFixedAdjoint_eq
     {f : ContDiffBump (0 : ℝ)} {m : ℕ} {s : ℝ} {k : ℕ} (hs : 2 < s) (hks : k ≤ s)
     {x y g : ℂ → EuclideanSpace ℝ (Fin 4)} (hx : x ∈ framedFieldSpace f m s)
@@ -669,8 +701,8 @@ theorem mem_sobolevFields_add_one_of_mem_framedFieldSpace_of_integral_inner_gaug
     rw [Pi.sub_apply, gaugeFixedOperator_eq_add_gaugeFixedZerothOrder x vacuumField y z,
       add_sub_cancel_left]
 
-/-- **Regularity of the weak kernel.** Let `x` be a smooth field of `A_m^s` with `s > 2`. Every
-square-integrable weak solution of `L_x y = 0` lies in `H^(k+1)` for each `k ≤ s`. -/
+/-- *Regularity of the weak kernel.* Let {lean}`x` be a smooth field of $`A_m^s` with $`s > 2`.
+Every square-integrable weak solution of $`L_x y = 0` lies in $`H^{k+1}` for each $`k \le s`. -/
 theorem
     mem_sobolevFields_add_one_of_mem_framedFieldSpace_of_integral_inner_gaugeFixedAdjoint_eq_zero
     {f : ContDiffBump (0 : ℝ)} {m : ℕ} {s : ℝ} {k : ℕ} (hs : 2 < s) (hks : k ≤ s)
@@ -682,11 +714,11 @@ theorem
   mem_sobolevFields_add_one_of_mem_framedFieldSpace_of_integral_inner_gaugeFixedAdjoint_eq
     hs hks hx hxs hy (zero_mem _) fun η hη hηc ↦ by simpa using hweak η hη hηc
 
-/-- **The weak right inverse at a plane vortex takes values in `H¹`.** Let `x` be a `C¹` solution
-of the plane vortex equation in the affine space `A_m^s`, `s > 1`. Then there is a bounded
-operator `Q` on `L²(ℂ; ℝ⁴)` such that, for every `g ∈ L²`, `Q g` is a weak solution of
-`L_x y = g`, orthogonal to the weak kernel of `L_x` (`IsMinimalGaugeFixedWeakSolution`), and lies
-in `H¹`. -/
+/-- *The weak right inverse at a plane vortex takes values in $`H^1`.* Let {lean}`x` be a $`C^1`
+solution of the plane vortex equation in the affine space $`A_m^s`, $`s > 1`. Then there is a
+bounded operator $`Q` on $`L^2(\mathbb{C}; \mathbb{R}^4)` such that, for every $`g \in L^2`, $`Q g`
+is a weak solution of $`L_x y = g`, orthogonal to the weak kernel of $`L_x`
+({name}`IsMinimalGaugeFixedWeakSolution`), and lies in $`H^1`. -/
 theorem exists_continuousLinearMap_isMinimalGaugeFixedWeakSolution_and_mem_sobolevFields
     {f : ContDiffBump (0 : ℝ)} {m : ℕ} {s : ℝ} (hs : 1 < s) {x : ℂ → EuclideanSpace ℝ (Fin 4)}
     (hx : x ∈ framedFieldSpace f m s) (hx₁ : ContDiff ℝ 1 x) (hsol : ∀ z, equation x z = 0) :

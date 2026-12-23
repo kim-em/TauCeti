@@ -12,52 +12,58 @@ import TauCeti.Analysis.PDE.Wave.Scaling
 import TauCeti.MeasureTheory.Function.Lp.Adjoint
 import TauCeti.MeasureTheory.Function.Lp.MixedNorm.Bounded
 import TauCeti.MeasureTheory.Function.LpSeminorm.AddHaar
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# The half-wave propagator is not bounded from `L¹` to `L^∞`
+# The half-wave propagator is not bounded from $`L^1` to $`L^{\infty}`
 
-On a nontrivial finite-dimensional real inner product space `E` of dimension `n`, the Schrödinger
-propagator satisfies the dispersive estimate `‖exp(itΔ) g‖_∞ ≤ (4π|t|)^{-n/2} ‖g‖₁`, but the
-half-wave propagator `W₊(t) = exp(itD)`, `D = √(-Δ)` (`TauCeti.halfWavePropagator`), has no such
-estimate: for no time `t` is there a constant `C` with
+On a nontrivial finite-dimensional real inner product space $`E` of dimension $`n`, the Schrödinger
+propagator satisfies the dispersive estimate
+$`\|\exp(it\Delta) g\|_{\infty} \le (4\pi|t|)^{-n/2} \|g\|_1`, but the half-wave propagator
+$`W_+(t) = \exp(itD)`, $`D = \sqrt{-\Delta}` ({name}`TauCeti.halfWavePropagator`), has no such
+estimate: for no time $`t` is there a constant $`C` with
 
-`‖W₊(t) g‖_∞ ≤ C ‖g‖₁` for every `g ∈ L²(E)`
+$`\|W_+(t) g\|_{\infty} \le C \|g\|_1` for every $`g \in L^2(E)`
 
-(`TauCeti.not_exists_eLpNorm_halfWavePropagator_le`). This is why the dispersive estimate of the
-wave equation, `‖W₊(t) Pⱼ g‖_∞ ≲ 2^{jn} (1 + 2^j |t|)^{-(n-1)/2} ‖g‖₁`, is stated for the
-frequency-localized pieces `Pⱼ g` (`TauCeti.Analysis.PDE.Wave.Dispersive`), and why the
-Strichartz estimates of the wave equation are assembled from those pieces rather than from a
-dispersive estimate for `W₊(t)` itself. Since `W₋(t) = W₊(-t)` (`TauCeti.halfWavePropagator_neg`),
-the same holds for the backward propagator.
+({forward}`TauCeti.not_exists_eLpNorm_halfWavePropagator_le`). This is why the dispersive estimate
+of the wave equation, $`\|W_+(t) P_j g\|_{\infty} \lesssim 2^{jn} (1 + 2^j |t|)^{-(n-1)/2} \|g\|_1`,
+is stated for the frequency-localized pieces $`P_j g`
+({module -checked}`TauCeti.Analysis.PDE.Wave.Dispersive`), and why the Strichartz estimates of the
+wave equation are assembled from those pieces rather than from a dispersive estimate for $`W_+(t)`
+itself. Since $`W_-(t) = W_+(-t)` ({name}`TauCeti.halfWavePropagator_neg`), the same holds for the
+backward propagator.
 
 ## The argument
 
-At `t = 0` the propagator is the identity, and no two `Lᵖ` norms are comparable on `L²(E)`
-(`MeasureTheory.Measure.not_exists_eLpNorm_le_mul_eLpNorm`).
+At $`t = 0` the propagator is the identity, and no two $`L^p` norms are comparable on $`L^2(E)`
+({name}`MeasureTheory.Measure.not_exists_eLpNorm_le_mul_eLpNorm`).
 
-For `t ≠ 0`, suppose that `‖W₊(t) g‖_∞ ≤ C ‖g‖₁`.
+For $`t \ne 0`, suppose that $`\|W_+(t) g\|_{\infty} \le C \|g\|_1`.
 
-* **Scaling.** Time and space scale alike for the wave equation:
-  `W₊(t) (D_l g) = D_l (W₊(t / l) g)` (`TauCeti.halfWavePropagator_dilateLp`). Testing the
-  estimate on `D_l g` therefore gives `‖W₊(s) g‖_∞ ≤ C |t|ⁿ |s|^{-n} ‖g‖₁` at every time `s` of the
-  sign of `t`, and at the times of the other sign by duality, since `W₊(s)* = W₊(-s)`
-  (`ContinuousLinearMap.eLpNorm_le_of_eLpNorm_adjoint_le`).
-* **Strichartz estimates.** This is a dispersive estimate with the decay rate `σ = n`, so the
-  abstract Strichartz theorem (`TauCeti.exists_enorm_integral_inner_apply_le_of_dispersive`) gives
-  `‖W₊(s) f‖_{L^q_s L^r_x} ≤ C' ‖f‖₂` along the `σ`-admissible pair `(q, r) = (4, r)` with
-  `1 / 4 + n / r = n / 2`.
-* **The Knapp example.** The Knapp example
-  (`TauCeti.waveAdmissible_of_eLpNorm_eLpNorm_halfWavePropagator_le`) shows that any such estimate
-  needs `2 / q + (n - 1) / r ≤ (n - 1) / 2`. Here `1 / r = 1 / 2 - 1 / (4n)`, and the condition
-  would read `1 / 2 ≤ (n - 1) / (4n)`, which is false.
+* *Scaling.* Time and space scale alike for the wave equation:
+  $`W_+(t) (D_l g) = D_l (W_+(t / l) g)` ({name}`TauCeti.halfWavePropagator_dilateLp`). Testing the
+  estimate on $`D_l g` therefore gives $`\|W_+(s) g\|_{\infty} \le C |t|^n |s|^{-n} \|g\|_1` at
+  every time $`s` of the sign of $`t`, and at the times of the other sign by duality, since
+  $`W_+(s)^* = W_+(-s)` ({name}`ContinuousLinearMap.eLpNorm_le_of_eLpNorm_adjoint_le`).
+* *Strichartz estimates.* This is a dispersive estimate with the decay rate $`\sigma = n`, so the
+  abstract Strichartz theorem ({name}`TauCeti.exists_enorm_integral_inner_apply_le_of_dispersive`)
+  gives $`\|W_+(s) f\|_{L^q_s L^r_x} \le C' \|f\|_2` along the $`\sigma`-admissible pair
+  $`(q, r) = (4, r)` with $`1 / 4 + n / r = n / 2`.
+* *The Knapp example.* The Knapp example
+  ({name}`TauCeti.waveAdmissible_of_eLpNorm_eLpNorm_halfWavePropagator_le`) shows that any such
+  estimate needs $`2 / q + (n - 1) / r \le (n - 1) / 2`. Here $`1 / r = 1 / 2 - 1 / (4n)`, and the
+  condition would read $`1 / 2 \le (n - 1) / (4n)`, which is false.
 
-The genuine decay rate of the wave equation is `(n - 1) / 2 < n`, at frequencies `‖ξ‖ ≈ 1`; a
-bound for `W₊(t)` on all of `L¹` would force the decay rate `n` that scaling dictates, and the Knapp
-wave packets, which travel without dispersing over times of order `δ⁻²`, rule it out.
+The genuine decay rate of the wave equation is $`(n - 1) / 2 < n`, at frequencies
+$`\|\xi\| \approx 1`; a bound for $`W_+(t)` on all of $`L^1` would force the decay rate $`n` that
+scaling dictates, and the Knapp wave packets, which travel without dispersing over times of order
+$`\delta^{-2}`, rule it out.
 
 ## References
 
-* T. Tao, *Nonlinear Dispersive Equations: Local and Global Analysis*, CBMS Regional Conference
+* T. Tao, _Nonlinear Dispersive Equations: Local and Global Analysis_, CBMS Regional Conference
   Series in Mathematics 106, AMS, 2006, Section 2.2 (the frequency-localized dispersive estimate
   (2.19) for the wave equation) and Section 2.3 (the Knapp example).
 -/
@@ -74,8 +80,9 @@ namespace TauCeti
 variable {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E] [FiniteDimensional ℝ E]
   [MeasurableSpace E] [BorelSpace E]
 
-/-- **Scaling an `L¹ → L^∞` bound.** If `‖W₊(t) g‖_∞ ≤ C ‖g‖₁` for every `g ∈ L²`, then testing
-on the dilates `D_l g` gives `‖W₊(t / l) g‖_∞ ≤ C lⁿ ‖g‖₁` for every `l > 0`. -/
+/-- *Scaling an $`L^1 \to L^{\infty}` bound.* If $`\|W_+(t) g\|_{\infty} \le C \|g\|_1` for every
+$`g \in L^2`, then testing on the dilates $`D_l g` gives
+$`\|W_+(t / l) g\|_{\infty} \le C l^n \|g\|_1` for every $`l > 0`. -/
 private theorem eLpNorm_halfWavePropagator_div_le {t : ℝ} {C : ℝ≥0∞}
     (h : ∀ g : Lp ℂ 2 (volume : Measure E),
       eLpNorm (halfWavePropagator ℂ t g) ∞ volume ≤ C * eLpNorm g 1 volume)
@@ -102,9 +109,9 @@ private theorem eLpNorm_halfWavePropagator_div_le {t : ℝ} {C : ℝ≥0∞}
         rw [← ENNReal.ofReal_mul (by positivity), ← Real.rpow_add hl]
         ring_nf
 
-/-- **The decay forced by an `L¹ → L^∞` bound, at times of the same sign.** If
-`‖W₊(t) g‖_∞ ≤ C ‖g‖₁` for every `g ∈ L²`, then `‖W₊(s) g‖_∞ ≤ C |t|ⁿ |s|^{-n} ‖g‖₁` at every
-time `s` with `t / s > 0`. -/
+/-- *The decay forced by an $`L^1 \to L^{\infty}` bound, at times of the same sign.* If
+$`\|W_+(t) g\|_{\infty} \le C \|g\|_1` for every $`g \in L^2`, then
+$`\|W_+(s) g\|_{\infty} \le C |t|^n |s|^{-n} \|g\|_1` at every time {lean}`s` with $`t / s > 0`. -/
 private theorem eLpNorm_halfWavePropagator_le_of_div_pos {t : ℝ} {C : ℝ≥0}
     (h : ∀ g : Lp ℂ 2 (volume : Measure E),
       eLpNorm (halfWavePropagator ℂ t g) ∞ volume ≤ C * eLpNorm g 1 volume)
@@ -126,9 +133,10 @@ private theorem eLpNorm_halfWavePropagator_le_of_div_pos {t : ℝ} {C : ℝ≥0}
   rw [ENNReal.coe_mul, ENNReal.coe_pow, eNorm_eq_nnNorm, eNorm_eq_nnNorm]
   ring
 
-/-- **The decay forced by an `L¹ → L^∞` bound.** If `‖W₊(t) g‖_∞ ≤ C ‖g‖₁` for every `g ∈ L²` at
-some time `t ≠ 0`, then `‖W₊(s) g‖_∞ ≤ C |t|ⁿ |s|^{-n} ‖g‖₁` at every time `s ≠ 0`: at the times of
-the sign of `t` by scaling, and at the others by duality, since `W₊(s)* = W₊(-s)`. -/
+/-- *The decay forced by an $`L^1 \to L^{\infty}` bound.* If $`\|W_+(t) g\|_{\infty} \le C \|g\|_1`
+for every $`g \in L^2` at some time $`t \ne 0`, then
+$`\|W_+(s) g\|_{\infty} \le C |t|^n |s|^{-n} \|g\|_1` at every time $`s \ne 0`: at the times of the
+sign of {lean}`t` by scaling, and at the others by duality, since $`W_+(s)^* = W_+(-s)`. -/
 private theorem eLpNorm_halfWavePropagator_le_of_ne_zero {t : ℝ} (ht : t ≠ 0) {C : ℝ≥0}
     (h : ∀ g : Lp ℂ 2 (volume : Measure E),
       eLpNorm (halfWavePropagator ℂ t g) ∞ volume ≤ C * eLpNorm g 1 volume)
@@ -144,10 +152,11 @@ private theorem eLpNorm_halfWavePropagator_le_of_ne_zero {t : ℝ} (ht : t ≠ 0
     exact eLpNorm_halfWavePropagator_le_of_div_pos h hts' g
   · exact eLpNorm_halfWavePropagator_le_of_div_pos h hts g
 
-/-- **The Strichartz estimates forced by an `L¹ → L^∞` bound.** If `‖W₊(t) g‖_∞ ≤ C ‖g‖₁` for
-every `g ∈ L²` at some time `t ≠ 0`, then `W₊` has the dispersive estimate with decay rate `n`, and
-the abstract Strichartz theorem gives `‖W₊(s) f‖_{L^q_s L^r_x} ≤ C' ‖f‖₂` along every pair with
-`2 ≤ q` and `1 / q + n / r = n / 2`, with `n > 1` when `q = 2`. -/
+/-- *The Strichartz estimates forced by an $`L^1 \to L^{\infty}` bound.* If
+$`\|W_+(t) g\|_{\infty} \le C \|g\|_1` for every $`g \in L^2` at some time $`t \ne 0`, then $`W_+`
+has the dispersive estimate with decay rate $`n`, and the abstract Strichartz theorem gives
+$`\|W_+(s) f\|_{L^q_s L^r_x} \le C' \|f\|_2` along every pair with $`2 \le q` and
+$`1 / q + n / r = n / 2`, with $`n > 1` when $`q = 2`. -/
 private theorem exists_eLpNorm_eLpNorm_halfWavePropagator_le_of_ne_zero [Nontrivial E] {t : ℝ}
     (ht : t ≠ 0) {C : ℝ≥0} (hC : ∀ g : Lp ℂ 2 (volume : Measure E),
       eLpNorm (halfWavePropagator ℂ t g) ∞ volume ≤ C * eLpNorm g 1 volume)
@@ -183,14 +192,14 @@ private theorem exists_eLpNorm_eLpNorm_halfWavePropagator_le_of_ne_zero [Nontriv
   simp_rw [adjoint_halfWavePropagator]
   exact integrable_phasePropagator_apply _ continuous_neg.aestronglyMeasurable hG
 
-/-- **The half-wave propagator has no dispersive estimate from `L¹` to `L^∞`.** On a nontrivial
-finite-dimensional real inner product space `E`, for no time `t` and no constant `C` does the
-half-wave propagator `W₊(t) = exp(itD)` satisfy
+/-- *The half-wave propagator has no dispersive estimate from $`L^1` to $`L^{\infty}`.* On a
+nontrivial finite-dimensional real inner product space {lean}`E`, for no time {lean}`t` and no
+constant $`C` does the half-wave propagator $`W_+(t) = \exp(itD)` satisfy
 
-`‖W₊(t) g‖_∞ ≤ C ‖g‖₁` for every `g ∈ L²(E)`.
+$`\|W_+(t) g\|_{\infty} \le C \|g\|_1` for every $`g \in L^2(E)`.
 
-Unlike the Schrödinger propagator, `W₊(t)` therefore has a dispersive estimate only on the
-frequency-localized pieces `Pⱼ g`. -/
+Unlike the Schrödinger propagator, $`W_+(t)` therefore has a dispersive estimate only on the
+frequency-localized pieces $`P_j g`. -/
 theorem not_exists_eLpNorm_halfWavePropagator_le [Nontrivial E] (t : ℝ) :
     ¬ ∃ C : ℝ≥0, ∀ g : Lp ℂ 2 (volume : Measure E),
       eLpNorm (halfWavePropagator ℂ t g) ∞ volume ≤ C * eLpNorm g 1 volume := by

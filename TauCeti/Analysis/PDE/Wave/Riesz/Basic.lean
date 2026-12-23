@@ -20,58 +20,77 @@ import Mathlib.MeasureTheory.Function.SpecialFunctions.Basic
 import Mathlib.MeasureTheory.Group.LIntegral
 import Mathlib.MeasureTheory.Measure.Lebesgue.EqHaar
 import TauCeti.MeasureTheory.Integral.NormRpow
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Riesz functions on Minkowski space
 
-Let `E` be a real inner product space of dimension `n`, and write points of Minkowski space
-`ℝ × E` as `(t, x)`, with `γ(t, x) = t² - ‖x‖²`. For `α ∈ ℂ` the *Riesz constant* is
+Let $`E` be a real inner product space of dimension $`n`, and write points of Minkowski space
+$`\mathbb{R} \times E` as $`(t, x)`, with $`\gamma(t, x) = t^2 - \|x\|^2`. For
+$`\alpha \in \mathbb{C}` the _Riesz constant_ is
 
-`C(α, n) = 2^{1-α} π^{(1-n)/2} / (Γ(α/2) Γ((α - n + 1)/2))`
+$`C(\alpha, n) = 2^{1-\alpha} \pi^{(1-n)/2} / (\Gamma(\alpha/2) \Gamma((\alpha - n + 1)/2))`
 
-(`TauCeti.Minkowski.rieszConst`), an entire function of `α` since `1/Γ` is entire, and the
-(future) *Riesz function* is
+({forward}`TauCeti.Minkowski.rieszConst`), an entire function of $`\alpha` since $`1/\Gamma` is
+entire, and the (future) _Riesz function_ is
 
-`R(α)(t, x) = C(α, n) γ(t, x)^{(α-n-1)/2}` for `‖x‖ < t`, and `R(α)(t, x) = 0` otherwise
+$`R(\alpha)(t, x) = C(\alpha, n) \gamma(t, x)^{(\alpha-n-1)/2}` for $`\|x\| < t`, and
+$`R(\alpha)(t, x) = 0` otherwise
 
-(`TauCeti.Minkowski.rieszFunction`). Marcel Riesz's family `R(α)` interpolates the iterated
-fundamental solutions of the wave operator `□ = ∂ₜ² - Δ`: for `Re α > n - 1` the function `R(α)`
-is locally integrable, hence a distribution, the family continues analytically to all `α ∈ ℂ`, and
-`□R(α + 2) = R(α)`, `R(0) = δ₀`, so that `R(2)` is the retarded fundamental solution of `□`. This
-file sets up the constant and the function and proves the facts that hold before any continuation.
-The namespace `TauCeti.Minkowski` separates these flat objects from their curved analogues on
-convex domains of a Lorentzian manifold.
+({forward}`TauCeti.Minkowski.rieszFunction`). Marcel Riesz's family $`R(\alpha)` interpolates the
+iterated fundamental solutions of the wave operator $`\Box = \partial_t^2 - \Delta`: for
+$`\operatorname{Re} \alpha > n - 1` the function $`R(\alpha)` is locally integrable, hence a
+distribution, the family continues analytically to all $`\alpha \in \mathbb{C}`, and
+$`\Box R(\alpha + 2) = R(\alpha)`, $`R(0) = \delta_0`, so that $`R(2)` is the retarded fundamental
+solution of $`\Box`. This file sets up the constant and the function and proves the facts that hold
+before any continuation. The namespace TauCeti.Minkowski separates these flat objects from their
+curved analogues on convex domains of a Lorentzian manifold.
 
 ## Main results
 
-All declarations are in the namespace `TauCeti.Minkowski`.
+All declarations are in the namespace TauCeti.Minkowski.
 
-* `differentiable_rieszConst`: `α ↦ C(α, n)` is entire.
-* `rieszConst_eq_mul_rieszConst_add_two`: `C(α, n) = α (α - n + 1) C(α + 2, n)`.
-* `rieszConst_eq_zero_iff`: `C(α, n) = 0` exactly when `α ∈ {0, -2, -4, …}` or
-  `α ∈ {n - 1, n - 3, …}`.
-* `rieszConst_ofReal`, `rieszConst_pos`, `rieszConst_nonneg`: for real `α` the constant is real,
-  and positive for `α > max 0 (n - 1)`.
-* `support_rieszFunction_subset`: `R(α)` is supported in the interior of the future cone.
-* `mul_rieszFunction`: `γ R(α) = α (α - n + 1) R(α + 2)` pointwise, for every `α`.
-* `rieszFunction_nonneg`: `R(α) ≥ 0` for real `α ≥ max 0 (n - 1)`.
-* `continuous_rieszFunction`: `R(α)` is continuous for `Re α > n + 1`.
-* `integrableOn_rieszFunction`, `locallyIntegrable_rieszFunction`: for `Re α > n - 1` and
-  `n ≥ 1`, `R(α)` is integrable on every half-space `{t < T}`, and in particular locally
-  integrable, for the product of Lebesgue measure in `t` and any Haar measure in `x`.
+* {forward (full := TauCeti.Minkowski.differentiable_rieszConst)}`differentiable_rieszConst`:
+  $`\alpha \mapsto C(\alpha, n)` is entire.
+* {forward (full := TauCeti.Minkowski.rieszConst_eq_mul_rieszConst_add_two)}`rieszConst_eq_mul_rieszConst_add_two`:
+  $`C(\alpha, n) = \alpha (\alpha - n + 1) C(\alpha + 2, n)`.
+* {forward (full := TauCeti.Minkowski.rieszConst_eq_zero_iff)}`rieszConst_eq_zero_iff`:
+  $`C(\alpha, n) = 0` exactly when $`\alpha \in \{0, -2, -4, \ldots\}` or
+  $`\alpha \in \{n - 1, n - 3, \ldots\}`.
+* {forward (full := TauCeti.Minkowski.rieszConst_ofReal)}`rieszConst_ofReal`,
+  {forward (full := TauCeti.Minkowski.rieszConst_pos)}`rieszConst_pos`,
+  {forward (full := TauCeti.Minkowski.rieszConst_nonneg)}`rieszConst_nonneg`: for real $`\alpha` the
+  constant is real, and positive for $`\alpha > \max 0 (n - 1)`.
+* {forward (full := TauCeti.Minkowski.support_rieszFunction_subset)}`support_rieszFunction_subset`:
+  $`R(\alpha)` is supported in the interior of the future cone.
+* {forward (full := TauCeti.Minkowski.mul_rieszFunction)}`mul_rieszFunction`:
+  $`\gamma R(\alpha) = \alpha (\alpha - n + 1) R(\alpha + 2)` pointwise, for every $`\alpha`.
+* {forward (full := TauCeti.Minkowski.rieszFunction_nonneg)}`rieszFunction_nonneg`:
+  $`R(\alpha) \ge 0` for real $`\alpha \ge \max 0 (n - 1)`.
+* {forward (full := TauCeti.Minkowski.continuous_rieszFunction)}`continuous_rieszFunction`:
+  $`R(\alpha)` is continuous for $`\operatorname{Re} \alpha > n + 1`.
+* {forward (full := TauCeti.Minkowski.integrableOn_rieszFunction)}`integrableOn_rieszFunction`,
+  {forward (full := TauCeti.Minkowski.locallyIntegrable_rieszFunction)}`locallyIntegrable_rieszFunction`:
+  for $`\operatorname{Re} \alpha > n - 1` and $`n \ge 1`, $`R(\alpha)` is integrable on every
+  half-space $`\{t < T\}`, and in particular locally integrable, for the product of Lebesgue measure
+  in $`t` and any Haar measure in $`x`.
 
 ## Implementation notes
 
-Local integrability is proved by Tonelli's theorem, integrating in `t` first. Put
-`β = (Re α - n - 1)/2 > -1`. On the cone, `γ^β = (t - ‖x‖)^β (t + ‖x‖)^β`; the factor
-`(t - ‖x‖)^β` is integrable in `t` because `β > -1`, and `(t + ‖x‖)^β ≤ (2‖x‖)^β + (2T)^β` for
-`‖x‖ < t < T` is integrable over the ball `‖x‖ < T` because `β > -1 ≥ -n`.
+Local integrability is proved by Tonelli's theorem, integrating in $`t` first. Put
+$`\beta = (\operatorname{Re} \alpha - n - 1)/2 > -1`. On the cone,
+$`\gamma^{\beta} = (t - \|x\|)^{\beta} (t + \|x\|)^{\beta}`; the factor $`(t - \|x\|)^{\beta}` is
+integrable in $`t` because $`\beta > -1`, and
+$`(t + \|x\|)^{\beta} \le (2\|x\|)^{\beta} + (2T)^{\beta}` for $`\|x\| < t < T` is integrable over
+the ball $`\|x\| < T` because $`\beta > -1 \ge -n`.
 
 ## References
 
-* C. Bär, N. Ginoux and F. Pfäffle, *Wave Equations on Lorentzian Manifolds and Quantization*,
+* C. Bär, N. Ginoux and F. Pfäffle, _Wave Equations on Lorentzian Manifolds and Quantization_,
   ESI Lectures in Mathematics and Physics, EMS, 2007, Definition 1.2.1 and Lemma 1.2.2.
-* M. Riesz, *L'intégrale de Riemann–Liouville et le problème de Cauchy*, Acta Math. **81**
+* M. Riesz, _L'intégrale de Riemann–Liouville et le problème de Cauchy_, Acta Math. *81*
   (1949), 1–223.
 -/
 
@@ -86,21 +105,24 @@ namespace TauCeti.Minkowski
 
 /-! ### The Riesz constant -/
 
-/-- The *Riesz constant* `C(α, n) = 2^{1-α} π^{(1-n)/2} / (Γ(α/2) Γ((α - n + 1)/2))`, the
-normalisation of the Riesz function in space dimension `n`. It is entire in `α`
-(`TauCeti.Minkowski.differentiable_rieszConst`), with `1/Γ` read as `(Γ ·)⁻¹`. -/
+/-- The _Riesz constant_
+$`C(\alpha, n) = 2^{1-\alpha} \pi^{(1-n)/2} / (\Gamma(\alpha/2) \Gamma((\alpha - n + 1)/2))`, the
+normalisation of the Riesz function in space dimension {lean}`n`. It is entire in {lean}`α`
+({forward}`TauCeti.Minkowski.differentiable_rieszConst`), with $`1/\Gamma` read as
+$`(\Gamma \cdot)^{-1}`. -/
 def rieszConst (n : ℕ) (α : ℂ) : ℂ :=
   (2 : ℂ) ^ (1 - α) * (Real.pi : ℂ) ^ ((1 - n : ℂ) / 2) * (Gamma (α / 2))⁻¹ *
     (Gamma ((α - n + 1) / 2))⁻¹
 
-/-- The defining formula `C(α, n) = 2^{1-α} π^{(1-n)/2} (Γ(α/2))⁻¹ (Γ((α - n + 1)/2))⁻¹` of the
-Riesz constant, for every `α ∈ ℂ`. -/
+/-- The defining formula
+$`C(\alpha, n) = 2^{1-\alpha} \pi^{(1-n)/2} (\Gamma(\alpha/2))^{-1} (\Gamma((\alpha - n + 1)/2))^{-1}`
+of the Riesz constant, for every $`\alpha \in \mathbb{C}`. -/
 theorem rieszConst_def (n : ℕ) (α : ℂ) :
     rieszConst n α = (2 : ℂ) ^ (1 - α) * (Real.pi : ℂ) ^ ((1 - n : ℂ) / 2) *
       (Gamma (α / 2))⁻¹ * (Gamma ((α - n + 1) / 2))⁻¹ :=
   (rfl)
 
-/-- The Riesz constant is an entire function of `α`. -/
+/-- The Riesz constant is an entire function of $`\alpha`. -/
 theorem differentiable_rieszConst (n : ℕ) : Differentiable ℂ (rieszConst n) := by
   have h2 : Differentiable ℂ fun α : ℂ ↦ (2 : ℂ) ^ (1 - α) :=
     fun α ↦ (differentiableAt_id.const_sub 1).const_cpow (Or.inl two_ne_zero)
@@ -108,8 +130,9 @@ theorem differentiable_rieszConst (n : ℕ) : Differentiable ℂ (rieszConst n) 
     (differentiable_id.div_const 2))).mul (differentiable_one_div_Gamma.comp
       (((differentiable_id.sub_const _).add_const 1).div_const 2))
 
-/-- The recursion `C(α, n) = α (α - n + 1) C(α + 2, n)` of the Riesz constant, from
-`Γ(z + 1) = z Γ(z)`. It holds for every `α`, both sides vanishing at `α = 0` and `α = n - 1`. -/
+/-- The recursion $`C(\alpha, n) = \alpha (\alpha - n + 1) C(\alpha + 2, n)` of the Riesz constant,
+from $`\Gamma(z + 1) = z \Gamma(z)`. It holds for every {lean}`α`, both sides vanishing at
+$`\alpha = 0` and $`\alpha = n - 1`. -/
 theorem rieszConst_eq_mul_rieszConst_add_two (n : ℕ) (α : ℂ) :
     rieszConst n α = α * (α - n + 1) * rieszConst n (α + 2) := by
   have h2 : (2 : ℂ) ^ (1 - α) = 4 * (2 : ℂ) ^ (1 - (α + 2)) := by
@@ -121,13 +144,14 @@ theorem rieszConst_eq_mul_rieszConst_add_two (n : ℕ) (α : ℂ) :
     one_div_Gamma_eq_self_mul_one_div_Gamma_add_one ((α - n + 1) / 2)]
   ring
 
-/-- `C(0, n) = 0`, since `1/Γ(0) = 0`. -/
+/-- $`C(0, n) = 0`, since $`1/\Gamma(0) = 0`. -/
 @[simp]
 theorem rieszConst_zero (n : ℕ) : rieszConst n 0 = 0 := by
   simp [rieszConst_def]
 
-/-- The zeros of the Riesz constant: `C(α, n) = 0` exactly when `α ∈ {0, -2, -4, …}` (the poles
-of `Γ(α/2)`) or `α ∈ {n - 1, n - 3, n - 5, …}` (the poles of `Γ((α - n + 1)/2)`). -/
+/-- The zeros of the Riesz constant: $`C(\alpha, n) = 0` exactly when
+$`\alpha \in \{0, -2, -4, \ldots\}` (the poles of $`\Gamma(\alpha/2)`) or
+$`\alpha \in \{n - 1, n - 3, n - 5, \ldots\}` (the poles of $`\Gamma((\alpha - n + 1)/2)`). -/
 theorem rieszConst_eq_zero_iff (n : ℕ) (α : ℂ) :
     rieszConst n α = 0 ↔ (∃ k : ℕ, α = -(2 * k)) ∨ ∃ j : ℕ, α = n - 1 - 2 * j := by
   have h2 : (2 : ℂ) ^ (1 - α) ≠ 0 := by simp [cpow_eq_zero_iff]
@@ -137,13 +161,13 @@ theorem rieszConst_eq_zero_iff (n : ℕ) (α : ℂ) :
   refine or_congr (exists_congr fun k ↦ ?_) (exists_congr fun j ↦ ?_) <;>
     exact ⟨fun h ↦ by linear_combination 2 * h, fun h ↦ by linear_combination h / 2⟩
 
-/-- `C(n - 1, n) = 0`, since `1/Γ(0) = 0`. -/
+/-- $`C(n - 1, n) = 0`, since $`1/\Gamma(0) = 0`. -/
 @[simp]
 theorem rieszConst_natCast_sub_one (n : ℕ) : rieszConst n (n - 1) = 0 :=
   (rieszConst_eq_zero_iff n _).2 (Or.inr ⟨0, by simp⟩)
 
-/-- For real `α` the Riesz constant is the real number
-`2^{1-α} π^{(1-n)/2} / (Γ(α/2) Γ((α - n + 1)/2))`. -/
+/-- For real $`\alpha` the Riesz constant is the real number
+$`2^{1-\alpha} \pi^{(1-n)/2} / (\Gamma(\alpha/2) \Gamma((\alpha - n + 1)/2))`. -/
 theorem rieszConst_ofReal (n : ℕ) (x : ℝ) :
     rieszConst n x = ((2 : ℝ) ^ (1 - x) * Real.pi ^ ((1 - n : ℝ) / 2) *
       (Real.Gamma (x / 2))⁻¹ * (Real.Gamma ((x - n + 1) / 2))⁻¹ : ℝ) := by
@@ -152,14 +176,15 @@ theorem rieszConst_ofReal (n : ℕ) (x : ℝ) :
   push_cast
   ring
 
-/-- For real `α` with `α > 0` and `α > n - 1` the Riesz constant is positive. -/
+/-- For real $`\alpha` with $`\alpha > 0` and $`\alpha > n - 1` the Riesz constant is positive. -/
 theorem rieszConst_pos {n : ℕ} {x : ℝ} (hx : 0 < x) (hxn : (n : ℝ) - 1 < x) :
     0 < rieszConst n x := by
   rw [rieszConst_ofReal, zero_lt_real]
   have h2 := Real.Gamma_pos_of_pos (show 0 < (x - n + 1) / 2 by linarith)
   positivity
 
-/-- For real `α` with `α ≥ 0` and `α ≥ n - 1` the Riesz constant is nonnegative. -/
+/-- For real $`\alpha` with $`\alpha \ge 0` and $`\alpha \ge n - 1` the Riesz constant is
+nonnegative. -/
 theorem rieszConst_nonneg {n : ℕ} {x : ℝ} (hx : 0 ≤ x) (hxn : (n : ℝ) - 1 ≤ x) :
     0 ≤ rieszConst n x := by
   rw [rieszConst_ofReal, zero_le_real]
@@ -171,31 +196,32 @@ theorem rieszConst_nonneg {n : ℕ} {x : ℝ} (hx : 0 ≤ x) (hxn : (n : ℝ) - 
 variable {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E]
 
 omit [InnerProductSpace ℝ E] in
-/-- On the interior `{‖x‖ < t}` of the future cone, `γ(t, x) = t² - ‖x‖²` is positive. -/
+/-- On the interior $`\{\|x\| < t\}` of the future cone, $`\gamma(t, x) = t^2 - \|x\|^2` is
+positive. -/
 theorem sq_sub_sq_norm_pos {p : ℝ × E} (hp : ‖p.2‖ < p.1) : 0 < p.1 ^ 2 - ‖p.2‖ ^ 2 := by
   have : ‖p.2‖ ^ 2 < p.1 ^ 2 := by gcongr
   linarith
 
-/-- The (future) *Riesz function* on Minkowski space `ℝ × E`, `n = dim E`:
-`R(α)(t, x) = C(α, n) (t² - ‖x‖²)^{(α-n-1)/2}` on the interior `{‖x‖ < t}` of the future cone,
-and `0` elsewhere. For `Re α > n - 1` it is locally integrable
-(`TauCeti.Minkowski.locallyIntegrable_rieszFunction`), and it is the Riesz distribution `R_+(α)`
-only in that range. -/
+/-- The (future) _Riesz function_ on Minkowski space $`\mathbb{R} \times E`, $`n = \dim E`:
+$`R(\alpha)(t, x) = C(\alpha, n) (t^2 - \|x\|^2)^{(\alpha-n-1)/2}` on the interior $`\{\|x\| < t\}`
+of the future cone, and $`0` elsewhere. For $`\operatorname{Re} \alpha > n - 1` it is locally
+integrable ({forward}`TauCeti.Minkowski.locallyIntegrable_rieszFunction`), and it is the Riesz
+distribution $`R_+(\alpha)` only in that range. -/
 def rieszFunction (α : ℂ) (p : ℝ × E) : ℂ :=
   if ‖p.2‖ < p.1 then
     rieszConst (finrank ℝ E) α * ((p.1 ^ 2 - ‖p.2‖ ^ 2 : ℝ) : ℂ) ^ ((α - finrank ℝ E - 1) / 2)
   else 0
 
-/-- The defining formula of the Riesz function: `R(α)(t, x) = C(α, n) γ^{(α-n-1)/2}` if
-`‖x‖ < t`, and `0` otherwise. -/
+/-- The defining formula of the Riesz function:
+$`R(\alpha)(t, x) = C(\alpha, n) \gamma^{(\alpha-n-1)/2}` if $`\|x\| < t`, and $`0` otherwise. -/
 theorem rieszFunction_def (α : ℂ) (p : ℝ × E) :
     rieszFunction α p = if ‖p.2‖ < p.1 then
       rieszConst (finrank ℝ E) α * ((p.1 ^ 2 - ‖p.2‖ ^ 2 : ℝ) : ℂ) ^ ((α - finrank ℝ E - 1) / 2)
     else 0 :=
   (rfl)
 
-/-- The Riesz function as the indicator of the interior `{‖x‖ < t}` of the future cone, applied
-to `C(α, n) γ^{(α-n-1)/2}`. -/
+/-- The Riesz function as the indicator of the interior $`\{\|x\| < t\}` of the future cone, applied
+to $`C(\alpha, n) \gamma^{(\alpha-n-1)/2}`. -/
 theorem rieszFunction_eq_indicator (α : ℂ) :
     rieszFunction (E := E) α = {p : ℝ × E | ‖p.2‖ < p.1}.indicator fun p ↦
       rieszConst (finrank ℝ E) α *
@@ -203,25 +229,26 @@ theorem rieszFunction_eq_indicator (α : ℂ) :
   funext p
   simp only [rieszFunction_def, indicator_apply, mem_ofPred_eq]
 
-/-- On the interior `{‖x‖ < t}` of the future cone, `R(α)(t, x) = C(α, n) γ^{(α-n-1)/2}`. -/
+/-- On the interior $`\{\|x\| < t\}` of the future cone,
+$`R(\alpha)(t, x) = C(\alpha, n) \gamma^{(\alpha-n-1)/2}`. -/
 @[simp]
 theorem rieszFunction_of_norm_lt {α : ℂ} {p : ℝ × E} (hp : ‖p.2‖ < p.1) :
     rieszFunction α p = rieszConst (finrank ℝ E) α *
       ((p.1 ^ 2 - ‖p.2‖ ^ 2 : ℝ) : ℂ) ^ ((α - finrank ℝ E - 1) / 2) :=
   ite_eq_left hp
 
-/-- Off the interior of the future cone, `R(α)(t, x) = 0`. -/
+/-- Off the interior of the future cone, $`R(\alpha)(t, x) = 0`. -/
 @[simp]
 theorem rieszFunction_of_le {α : ℂ} {p : ℝ × E} (hp : p.1 ≤ ‖p.2‖) : rieszFunction α p = 0 :=
   ite_eq_right hp.not_gt
 
-/-- The Riesz function is supported in the interior `{‖x‖ < t}` of the future cone. -/
+/-- The Riesz function is supported in the interior $`\{\|x\| < t\}` of the future cone. -/
 theorem support_rieszFunction_subset (α : ℂ) :
     Function.support (rieszFunction (E := E) α) ⊆ {p | ‖p.2‖ < p.1} := fun _ hp ↦
   not_le.mp fun h ↦ hp (rieszFunction_of_le h)
 
-/-- The recursion `γ R(α) = α (α - n + 1) R(α + 2)` of the Riesz functions, `γ(t, x) = t² - ‖x‖²`,
-pointwise and for every `α ∈ ℂ`. -/
+/-- The recursion $`\gamma R(\alpha) = \alpha (\alpha - n + 1) R(\alpha + 2)` of the Riesz
+functions, $`\gamma(t, x) = t^2 - \|x\|^2`, pointwise and for every $`\alpha \in \mathbb{C}`. -/
 theorem mul_rieszFunction (α : ℂ) (p : ℝ × E) :
     ((p.1 ^ 2 - ‖p.2‖ ^ 2 : ℝ) : ℂ) * rieszFunction α p =
       α * (α - finrank ℝ E + 1) * rieszFunction (α + 2) p := by
@@ -234,7 +261,7 @@ theorem mul_rieszFunction (α : ℂ) (p : ℝ × E) :
     ring
   · simp [rieszFunction_of_le hp]
 
-/-- For real `α ≥ max 0 (n - 1)` the Riesz function is nonnegative. -/
+/-- For real $`\alpha \ge \max 0 (n - 1)` the Riesz function is nonnegative. -/
 theorem rieszFunction_nonneg {x : ℝ} (hx : 0 ≤ x) (hxn : (finrank ℝ E : ℝ) - 1 ≤ x)
     (p : ℝ × E) : 0 ≤ rieszFunction (x : ℂ) p := by
   rcases lt_or_ge ‖p.2‖ p.1 with hp | hp
@@ -244,7 +271,8 @@ theorem rieszFunction_nonneg {x : ℝ} (hx : 0 ≤ x) (hxn : (finrank ℝ E : �
     exact mul_nonneg (rieszConst_nonneg hx hxn) (zero_le_real.mpr (Real.rpow_nonneg hγ _))
   · simp [rieszFunction_of_le hp]
 
-/-- The norm of the Riesz function on the cone: `‖R(α)(t, x)‖ = ‖C(α, n)‖ γ^{(Re α - n - 1)/2}`. -/
+/-- The norm of the Riesz function on the cone:
+$`\|R(\alpha)(t, x)\| = \|C(\alpha, n)\| \gamma^{(\operatorname{Re} \alpha - n - 1)/2}`. -/
 theorem norm_rieszFunction_of_norm_lt {α : ℂ} {p : ℝ × E} (hp : ‖p.2‖ < p.1) :
     ‖rieszFunction α p‖ = ‖rieszConst (finrank ℝ E) α‖ *
       (p.1 ^ 2 - ‖p.2‖ ^ 2) ^ ((α.re - finrank ℝ E - 1) / 2) := by
@@ -252,8 +280,9 @@ theorem norm_rieszFunction_of_norm_lt {α : ℂ} {p : ℝ × E} (hp : ‖p.2‖ 
   congr 2
   simp
 
-/-- For `Re α > n + 1` the Riesz function is continuous on all of Minkowski space: the exponent
-`(α - n - 1)/2` has positive real part, so `R(α)` vanishes on the light cone. -/
+/-- For $`\operatorname{Re} \alpha > n + 1` the Riesz function is continuous on all of Minkowski
+space: the exponent $`(\alpha - n - 1)/2` has positive real part, so $`R(\alpha)` vanishes on the
+light cone. -/
 theorem continuous_rieszFunction {α : ℂ} (hα : (finrank ℝ E : ℝ) + 1 < α.re) :
     Continuous (rieszFunction (E := E) α) := by
   set w : ℂ := (α - finrank ℝ E - 1) / 2 with hwdef
@@ -280,7 +309,7 @@ theorem continuous_rieszFunction {α : ℂ} (hα : (finrank ℝ E : ℝ) + 1 < �
   exact Continuous.if_le continuous_const hf continuous_fst continuous_const fun p hp ↦
     (hf0 p (by rw [hp]; nlinarith [norm_nonneg p.2])).symm
 
-/-- The Riesz function is measurable for every `α`. -/
+/-- The Riesz function is measurable for every {lean}`α`. -/
 theorem measurable_rieszFunction [MeasurableSpace E] [OpensMeasurableSpace E] (α : ℂ) :
     Measurable (rieszFunction (E := E) α) := by
   rw [rieszFunction_eq_indicator]
@@ -289,23 +318,24 @@ theorem measurable_rieszFunction [MeasurableSpace E] [OpensMeasurableSpace E] (�
 /-! ### Local integrability -/
 
 omit [InnerProductSpace ℝ E] in
-/-- The slab `{‖x‖ < t < T}` of the future cone below the time `T`. -/
+/-- The slab $`\{\|x\| < t < T\}` of the future cone below the time {lean}`T`. -/
 private def slab (T : ℝ) : Set (ℝ × E) := {p | ‖p.2‖ < p.1 ∧ p.1 < T}
 
 omit [InnerProductSpace ℝ E] in
-/-- Membership in the slab `{‖x‖ < t < T}`. -/
+/-- Membership in the slab $`\{\|x\| < t < T\}`. -/
 private theorem mem_slab {T : ℝ} {p : ℝ × E} : p ∈ slab T ↔ ‖p.2‖ < p.1 ∧ p.1 < T :=
   Iff.rfl
 
 omit [InnerProductSpace ℝ E] in
-/-- The slab `{‖x‖ < t < T}` is measurable. -/
+/-- The slab $`\{\|x\| < t < T\}` is measurable. -/
 private theorem measurableSet_slab [MeasurableSpace E] [OpensMeasurableSpace E] (T : ℝ) :
     MeasurableSet (slab (E := E) T) :=
   (measurableSet_lt (by fun_prop : Measurable fun p : ℝ × E ↦ ‖p.2‖) measurable_fst).inter
     (measurableSet_lt measurable_fst measurable_const)
 
-/-- The bound `(t² - r²)^β ≤ (t - r)^β ((2r)^β + (2T)^β)` for `0 < r < t < T`, valid for every
-real `β`: the second factor dominates `(t + r)^β` whatever the sign of `β`. -/
+/-- The bound $`(t^2 - r^2)^{\beta} \le (t - r)^{\beta} ((2r)^{\beta} + (2T)^{\beta})` for
+$`0 < r < t < T`, valid for every real {lean}`β`: the second factor dominates $`(t + r)^{\beta}`
+whatever the sign of {lean}`β`. -/
 private theorem rpow_sq_sub_sq_le {β r t T : ℝ} (hr : 0 < r) (hrt : r < t) (htT : t < T) :
     (t ^ 2 - r ^ 2) ^ β ≤ (t - r) ^ β * ((2 * r) ^ β + (2 * T) ^ β) := by
   rw [show t ^ 2 - r ^ 2 = (t - r) * (t + r) by ring, Real.mul_rpow (by linarith) (by linarith)]
@@ -317,8 +347,8 @@ private theorem rpow_sq_sub_sq_le {β r t T : ℝ} (hr : 0 < r) (hrt : r < t) (h
       (Real.rpow_le_rpow (by linarith) (by linarith) hβ)
 
 omit [InnerProductSpace ℝ E] in
-/-- The integral in `t` of the weight `(t - ‖x‖)^β` over the slab `{‖x‖ < t < T}` of the future
-cone is at most `∫_0^T s^β ds`, and vanishes unless `‖x‖ < T`. -/
+/-- The integral in $`t` of the weight $`(t - \|x\|)^{\beta}` over the slab $`\{\|x\| < t < T\}` of
+the future cone is at most $`\int_0^T s^{\beta} ds`, and vanishes unless $`\|x\| < T`. -/
 private theorem lintegral_indicator_slab_le (β T : ℝ) (x : E) :
     ∫⁻ t, (slab T).indicator (fun p ↦ ENNReal.ofReal ((p.1 - ‖p.2‖) ^ β)) (t, x) ≤
       (Metric.ball (0 : E) T).indicator (fun _ ↦ ∫⁻ s in Ioo 0 T, ENNReal.ofReal (s ^ β)) x := by
@@ -344,8 +374,8 @@ private theorem lintegral_indicator_slab_le (β T : ℝ) (x : E) :
       lintegral_zero]
 
 omit [InnerProductSpace ℝ E] in
-/-- On the slab `{‖x‖ < t < T}` of the future cone, off `{x = 0}`, `γ^β` is dominated by
-`((2‖x‖)^β + (2T)^β) (t - ‖x‖)^β`. -/
+/-- On the slab $`\{\|x\| < t < T\}` of the future cone, off $`\{x = 0\}`, $`\gamma^{\beta}` is
+dominated by $`((2\|x\|)^{\beta} + (2T)^{\beta}) (t - \|x\|)^{\beta}`. -/
 private theorem indicator_slab_enorm_rpow_le {β T : ℝ} (hT : 0 < T) {p : ℝ × E} (hp0 : p.2 ≠ 0) :
     (slab T).indicator (fun p ↦ ‖(p.1 ^ 2 - ‖p.2‖ ^ 2) ^ β‖ₑ) p ≤
       ENNReal.ofReal ((2 * ‖p.2‖) ^ β + (2 * T) ^ β) *
@@ -362,8 +392,8 @@ private theorem indicator_slab_enorm_rpow_le {β T : ℝ} (hT : 0 < T) {p : ℝ 
 
 variable [FiniteDimensional ℝ E] [MeasurableSpace E] [BorelSpace E]
 
-/-- For `β > -1` and `n ≥ 1`, `γ^β = (t² - ‖x‖²)^β` is integrable on the slab `{‖x‖ < t < T}` of
-the future cone. -/
+/-- For $`\beta > -1` and $`n \ge 1`, $`\gamma^{\beta} = (t^2 - \|x\|^2)^{\beta}` is integrable on
+the slab $`\{\|x\| < t < T\}` of the future cone. -/
 private theorem integrableOn_slab_rpow [Nontrivial E] {μ : Measure E} [μ.IsAddHaarMeasure]
     {β : ℝ} (hβ : -1 < β) (T : ℝ) :
     IntegrableOn (fun p : ℝ × E ↦ (p.1 ^ 2 - ‖p.2‖ ^ 2) ^ β) (slab T) (volume.prod μ) := by
@@ -413,10 +443,10 @@ private theorem integrableOn_slab_rpow [Nontrivial E] {μ : Measure E} [μ.IsAdd
         rw [lintegral_indicator measurableSet_ball, lintegral_mul_const' _ _ hK.ne]
     _ < ∞ := ENNReal.mul_lt_top ha.setLIntegral_lt_top hK
 
-/-- For `Re α > n - 1` and `n ≥ 1`, the Riesz function is integrable on every half-space
-`{t < T}` of Minkowski space, for Lebesgue measure in `t` and any Haar measure `μ` in `x`. The
-support of `R(α)` meets such a half-space in a bounded set, so this is local integrability together
-with integrability towards the past. -/
+/-- For $`\operatorname{Re} \alpha > n - 1` and $`n \ge 1`, the Riesz function is integrable on
+every half-space $`\{t < T\}` of Minkowski space, for Lebesgue measure in $`t` and any Haar measure
+{lean}`μ` in $`x`. The support of $`R(\alpha)` meets such a half-space in a bounded set, so this is
+local integrability together with integrability towards the past. -/
 theorem integrableOn_rieszFunction [Nontrivial E] {μ : Measure E} [μ.IsAddHaarMeasure] {α : ℂ}
     (hα : (finrank ℝ E : ℝ) - 1 < α.re) (T : ℝ) :
     IntegrableOn (rieszFunction α) {p : ℝ × E | p.1 < T} (volume.prod μ) := by
@@ -430,9 +460,10 @@ theorem integrableOn_rieszFunction [Nontrivial E] {μ : Measure E} [μ.IsAddHaar
   exact hslab.of_forall_sdiff_eq_zero (measurableSet_lt measurable_fst measurable_const)
     fun p ⟨hpT, hp⟩ ↦ rieszFunction_of_le (not_lt.mp fun h ↦ hp (mem_slab.mpr ⟨h, hpT⟩))
 
-/-- **Local integrability of the Riesz function.** For `Re α > n - 1` and `n ≥ 1`, `R(α)` is locally
-integrable on Minkowski space `ℝ × E`, for Lebesgue measure in `t` and any Haar measure `μ` in
-`x`; with `μ = volume` this is local integrability for the volume of `ℝ × E`. -/
+/-- *Local integrability of the Riesz function.* For $`\operatorname{Re} \alpha > n - 1` and
+$`n \ge 1`, $`R(\alpha)` is locally integrable on Minkowski space $`\mathbb{R} \times E`, for
+Lebesgue measure in $`t` and any Haar measure {lean}`μ` in {lean}`x`; with {lean}`μ = volume` this
+is local integrability for the volume of $`\mathbb{R} \times E`. -/
 theorem locallyIntegrable_rieszFunction [Nontrivial E] {μ : Measure E} [μ.IsAddHaarMeasure]
     {α : ℂ} (hα : (finrank ℝ E : ℝ) - 1 < α.re) :
     LocallyIntegrable (rieszFunction α) (volume.prod μ) := fun p ↦

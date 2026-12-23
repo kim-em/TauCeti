@@ -10,71 +10,77 @@ import TauCeti.Analysis.Polynomial.Monic.OfCoeff
 import TauCeti.Analysis.Polynomial.Sobolev
 import TauCeti.Analysis.Sobolev.BesselPotential.Laplacian.Power
 import TauCeti.Analysis.Sobolev.BesselPotential.SmoothFamily
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Smooth dependence of the reduced vortex equation on the divisor in every Sobolev space
 
-For coefficients `c ∈ ℂ^m`, `m ≥ 1`, let `P_c = TauCeti.Polynomial.monicOfCoeff c`, the monic
-polynomial whose zero divisor has symmetric coordinates `c` in `Sym^m ℂ`, collisions of zeros
-included. Taubes's plane vortex with this divisor is reconstructed from the solution `w_c` of the
-reduced equation
+For coefficients $`c \in \mathbb{C}^m`, $`m \ge 1`, let $`P_c =`
+{name}`TauCeti.Polynomial.monicOfCoeff` $`c`, the monic polynomial whose zero divisor has symmetric
+coordinates $`c` in $`\operatorname{Sym}^m \mathbb{C}`, collisions of zeros included. Taubes's plane
+vortex with this divisor is reconstructed from the solution $`w_c` of the reduced equation
 
-`Δw = h_c (exp (2w) - 1) / 8 + k_c`,    `h_c = 1 - φ_c`,    `φ_c = (1 + ‖P_c‖²)⁻¹`.
+$`\Delta w = h_c (\exp(2w) - 1) / 8 + k_c`, $`h_c = 1 - \varphi_c`,
+$`\varphi_c = (1 + \|P_c\|^2)^{-1}`.
 
-The coefficient `φ_c`, the source `k_c` and the solution `w_c` lie in every Sobolev space `H^s(ℂ)`
-(`TauCeti.Vortex.sobolevBackgroundDefect`, `TauCeti.Vortex.sobolevBackgroundSource`,
-`TauCeti.Vortex.reducedSolution_mem_realSobolevFunctions`). This file shows that all three depend
-smoothly on `c` in every `H^s(ℂ)`:
+The coefficient $`\varphi_c`, the source $`k_c` and the solution $`w_c` lie in every Sobolev space
+$`H^s(\mathbb{C})` ({name}`TauCeti.Vortex.sobolevBackgroundDefect`,
+{name}`TauCeti.Vortex.sobolevBackgroundSource`,
+{name}`TauCeti.Vortex.reducedSolution_mem_realSobolevFunctions`). This file shows that all three
+depend smoothly on $`c` in every $`H^s(\mathbb{C})`:
 
-* `TauCeti.Vortex.contDiff_sobolevBackgroundDefect_monicOfCoeff`,
-* `TauCeti.Vortex.contDiff_sobolevBackgroundSource_monicOfCoeff`,
-* `TauCeti.Vortex.contDiff_ofRealSobolevFunction_reducedSolution`.
+* {forward}`TauCeti.Vortex.contDiff_sobolevBackgroundDefect_monicOfCoeff`,
+* {forward}`TauCeti.Vortex.contDiff_sobolevBackgroundSource_monicOfCoeff`,
+* {forward}`TauCeti.Vortex.contDiff_ofRealSobolevFunction_reducedSolution`.
 
-For `w_c` this extends `TauCeti.Vortex.contDiff_sobolevReducedSolution`, which is the case
-`s = 2`. Composed with the derivatives `H^(s+1)(ℂ) → H^s(ℂ)` and the Sobolev embedding of `H^s(ℂ)`,
-`s > 1`, into bounded continuous functions, both continuous linear, it makes `w_c` and each of its
-derivatives depend smoothly on `c` uniformly on the plane. The connection of the plane vortex with
-divisor `c` involves the first derivatives of `w_c`, so this is the input for smooth families of
-vortex fields over compact windows of the divisor space.
+For $`w_c` this extends {name}`TauCeti.Vortex.contDiff_sobolevReducedSolution`, which is the case
+$`s = 2`. Composed with the derivatives $`H^{s+1}(\mathbb{C}) \to H^s(\mathbb{C})` and the Sobolev
+embedding of $`H^s(\mathbb{C})`, $`s > 1`, into bounded continuous functions, both continuous
+linear, it makes $`w_c` and each of its derivatives depend smoothly on $`c` uniformly on the plane.
+The connection of the plane vortex with divisor $`c` involves the first derivatives of $`w_c`, so
+this is the input for smooth families of vortex fields over compact windows of the divisor space.
 
-**The coefficients.** Write `W_{n,i,j}(c) = φ_c ^ n conj z ^ i z ^ j`, the function
-`Polynomial.conjMulDivOneAddNormSqPow P_c n (X ^ i) (X ^ j)`. When `i + j + 2 ≤ 2 m n` it is square
-integrable, and it depends smoothly on `c` in `L²(ℂ)`: near `c₀`, `φ_c = φ_{c₀} ψ_c` for a family
-`ψ` of bounded continuous functions that is smooth at `c₀`, so
-`W_{n,i,j}(c) = ψ_c ^ n W_{n,i,j}(c₀)`
-(`TauCeti.Vortex.contDiff_of_coeFn_eq_backgroundDefect_pow_mul`). Differentiating in `z` along
-`v`, with `P_c = ∑ a_k X ^ k` and `P_c' = ∑ b_l X ^ l`,
+*The coefficients.* Write $`W_{n,i,j}(c) = \varphi_c^n \operatorname{conj}(z)^i z^j`, the function
+{name}`Polynomial.conjMulDivOneAddNormSqPow` applied to $`P_c`, $`n`, $`X^i` and $`X^j`. When
+$`i + j + 2 \le 2 m n` it is square integrable, and it depends smoothly on $`c` in
+$`L^2(\mathbb{C})`: near $`c_0`, $`\varphi_c = \varphi_{c_0} \psi_c` for a family $`\psi` of bounded
+continuous functions that is smooth at $`c_0`, so $`W_{n,i,j}(c) = \psi_c^n W_{n,i,j}(c_0)`
+({name}`TauCeti.Vortex.contDiff_of_coeFn_eq_backgroundDefect_pow_mul`). Differentiating in $`z`
+along $`v`, with $`P_c = \sum_k a_k X^k` and $`P_c' = \sum_l b_l X^l`,
 
-`∂_v W_{n,i,j} = -n v ∑ conj a_k b_l W_{n+1,i+k,j+l} - n conj v ∑ a_k conj b_l W_{n+1,i+l,j+k}`
-`              + i conj v W_{n,i-1,j} + j v W_{n,i,j-1}`,
+$`\partial_v W_{n,i,j} = -n v \sum \operatorname{conj}(a_k) b_l W_{n+1,i+k,j+l} - n \operatorname{conj}(v) \sum a_k \operatorname{conj}(b_l) W_{n+1,i+l,j+k}`
+$`\qquad + i \operatorname{conj}(v) W_{n,i-1,j} + j v W_{n,i,j-1}`,
 
-a combination of functions of the same kind, with coefficients polynomial in `c` and `conj c`, and
-the bound `i + j + 2 ≤ 2 m n` is preserved. So by induction on `k`, `W_{n,i,j}(c)` depends smoothly
-on `c` in `H^k(ℂ)`: a family that is smooth in `H^k` together with its first derivatives is smooth
-in `H^(k+1)` (`BesselPotentialSpace.isSmoothFamilyAt_add_one`). Finally
-`φ_c = W_{1,0,0}(c)` and `k_c = -φ_c / 8 + 2 ∑ conj b_k b_l W_{2,k,l}(c)`.
+a combination of functions of the same kind, with coefficients polynomial in $`c` and
+$`\operatorname{conj}(c)`, and the bound $`i + j + 2 \le 2 m n` is preserved. So by induction on
+$`k`, $`W_{n,i,j}(c)` depends smoothly on $`c` in $`H^k(\mathbb{C})`: a family that is smooth in
+$`H^k` together with its first derivatives is smooth in $`H^{k+1}`
+({name}`BesselPotentialSpace.isSmoothFamilyAt_add_one`). Finally $`\varphi_c = W_{1,0,0}(c)` and
+$`k_c = -\varphi_c / 8 + 2 \sum \operatorname{conj}(b_k) b_l W_{2,k,l}(c)`.
 
-**The solution.** The reduced equation gives
-`(1 - Δ) w_c = w_c - (1 - φ_c) (exp (2 w_c) - 1) / 8 - k_c`
-(`TauCeti.Vortex.reducedEquationMap_eq_zero_of_laplacian_eq`). For `s > 1` the right side depends
-smoothly on `c` in the algebra `H^s(ℂ)` as soon as `w_c` does, and `(1 - Δ)⁻¹` maps `H^s(ℂ)`
-boundedly to `H^(s+2)(ℂ)`. Starting from `H²(ℂ)`, this bootstraps the smoothness of `c ↦ w_c` to
-every `H^s(ℂ)`.
+*The solution.* The reduced equation gives
+$`(1 - \Delta) w_c = w_c - (1 - \varphi_c) (\exp (2 w_c) - 1) / 8 - k_c`
+({name}`TauCeti.Vortex.reducedEquationMap_eq_zero_of_laplacian_eq`). For $`s > 1` the right side
+depends smoothly on $`c` in the algebra $`H^s(\mathbb{C})` as soon as $`w_c` does, and
+$`(1 - \Delta)^{-1}` maps $`H^s(\mathbb{C})` boundedly to $`H^{s+2}(\mathbb{C})`. Starting from
+$`H^2(\mathbb{C})`, this bootstraps the smoothness of $`c \mapsto w_c` to every $`H^s(\mathbb{C})`.
 
 ## Main results
 
-* `TauCeti.Vortex.contDiff_sobolevBackgroundDefect_monicOfCoeff`: `c ↦ φ_c` is smooth into
-  `H^s(ℂ)`.
-* `TauCeti.Vortex.contDiff_sobolevBackgroundSource_monicOfCoeff`: `c ↦ k_c` is smooth into
-  `H^s(ℂ)`.
-* `TauCeti.Vortex.contDiff_ofRealSobolevFunction_reducedSolution`: `c ↦ w_c` is smooth into
-  `H^s(ℂ)`.
+* {forward}`TauCeti.Vortex.contDiff_sobolevBackgroundDefect_monicOfCoeff`: $`c \mapsto \varphi_c` is
+  smooth into $`H^s(\mathbb{C})`.
+* {forward}`TauCeti.Vortex.contDiff_sobolevBackgroundSource_monicOfCoeff`: $`c \mapsto k_c` is
+  smooth into $`H^s(\mathbb{C})`.
+* {forward}`TauCeti.Vortex.contDiff_ofRealSobolevFunction_reducedSolution`: $`c \mapsto w_c` is
+  smooth into $`H^s(\mathbb{C})`.
 
 ## References
 
-* C. H. Taubes, *Arbitrary N-vortex solutions to the first order Ginzburg–Landau equations*,
+* C. H. Taubes, _Arbitrary N-vortex solutions to the first order Ginzburg–Landau equations_,
   Comm. Math. Phys. 72 (1980), 277–292.
-* A. Jaffe and C. H. Taubes, *Vortices and Monopoles*, Progress in Physics 2, Birkhäuser, 1980,
+* A. Jaffe and C. H. Taubes, _Vortices and Monopoles_, Progress in Physics 2, Birkhäuser, 1980,
   Chapter III, Section 4.
 -/
 
@@ -92,7 +98,8 @@ variable {m : ℕ}
 
 /-! ### Defect monomials -/
 
-/-- The defect monomial `φ_c ^ n conj z ^ i z ^ j`, with `φ_c = (1 + ‖P_c‖²)⁻¹`. -/
+/-- The defect monomial $`\varphi_c^n \operatorname{conj}(z)^i z^j`, with
+$`\varphi_c = (1 + \|P_c\|^2)^{-1}`. -/
 private def defectMonomial (c : Fin m → ℂ) (n i j : ℕ) : ℂ → ℂ :=
   _root_.Polynomial.conjMulDivOneAddNormSqPow (monicOfCoeff c) n (.X ^ i) (.X ^ j)
 
@@ -107,7 +114,7 @@ private theorem contDiff_defectMonomial (c : Fin m → ℂ) (n i j : ℕ) :
     ContDiff ℝ ∞ (defectMonomial c n i j) :=
   _root_.Polynomial.contDiff_conjMulDivOneAddNormSqPow _ _ _ _
 
-/-- `φ_c ^ n conj z ^ i z ^ j` is square integrable when `i + j + 2 ≤ 2 m n`. -/
+/-- $`\varphi_c^n \operatorname{conj}(z)^i z^j` is square integrable when $`i + j + 2 \le 2 m n`. -/
 private theorem memLp_defectMonomial {n i j : ℕ} (h : i + j + 2 ≤ 2 * m * n) (c : Fin m → ℂ) :
     MemLp (defectMonomial c n i j) 2 :=
   _root_.Polynomial.memLp_conjMulDivOneAddNormSqPow (by
@@ -116,7 +123,8 @@ private theorem memLp_defectMonomial {n i j : ℕ} (h : i + j + 2 ≤ 2 * m * n)
 
 /-! ### Families smooth in the coefficients -/
 
-/-- A family `f c` of functions on the plane is smooth in `H^k(ℂ)` at every point. -/
+/-- A family {lean}`fun c => f c` of functions on the plane is smooth in $`H^k(\mathbb{C})` at every
+point. -/
 private def IsSmoothFamily (k : ℕ) (f : (Fin m → ℂ) → ℂ → ℂ) : Prop :=
   ∀ c₀, IsSmoothFamilyAt k 2 k.cast_nonneg c₀ f
 
@@ -138,7 +146,7 @@ private theorem IsSmoothFamily.sub {k : ℕ} {f g : (Fin m → ℂ) → ℂ → 
     (hg : IsSmoothFamily k g) : IsSmoothFamily k fun c z ↦ f c z - g c z :=
   fun c₀ ↦ (hf c₀).sub (hg c₀)
 
-/-- A smooth family in `H^k` is smooth in every `H^s`, `s ≤ k`. -/
+/-- A smooth family in $`H^k` is smooth in every $`H^s`, $`s \le k`. -/
 private theorem IsSmoothFamily.contDiff {k : ℕ} {f : (Fin m → ℂ) → ℂ → ℂ}
     (hf : IsSmoothFamily k f) {s : ℝ} (hs : 0 ≤ s) (hsk : s ≤ k) {G : (Fin m → ℂ) → H^{s}(ℂ)}
     (hG : ∀ c, ⇑(inclusionLp hs (G c)) =ᵐ[volume] f c) : ContDiff ℝ ∞ G :=
@@ -146,7 +154,7 @@ private theorem IsSmoothFamily.contDiff {k : ℕ} {f : (Fin m → ℂ) → ℂ �
 
 /-! ### Square integrability -/
 
-/-- **The defect monomials depend smoothly on the coefficients in `L²`**, the case `k = 0`. -/
+/-- *The defect monomials depend smoothly on the coefficients in $`L^2`*, the case $`k = 0`. -/
 private theorem isSmoothFamily_zero_defectMonomial {n i j : ℕ} (h : i + j + 2 ≤ 2 * m * n) :
     IsSmoothFamily 0 fun c : Fin m → ℂ ↦ defectMonomial c n i j := by
   set g : (Fin m → ℂ) → Lp ℂ 2 (volume : Measure ℂ) := fun c ↦ (memLp_defectMonomial h c).toLp
@@ -159,7 +167,8 @@ private theorem isSmoothFamily_zero_defectMonomial {n i j : ℕ} (h : i + j + 2 
 
 /-! ### The derivatives of the defect monomials -/
 
-/-- The derivative of `φ_c ^ n conj z ^ i z ^ j` along the line `t ↦ z + t v`. -/
+/-- The derivative of $`\varphi_c^n \operatorname{conj}(z)^i z^j` along the line
+$`t \mapsto z + t v`. -/
 private theorem hasDerivAt_defectMonomial (c : Fin m → ℂ) (n i j : ℕ) (z v : ℂ) :
     HasDerivAt (fun t : ℝ ↦ defectMonomial c n i j (z + t • v))
       (-(n : ℂ) * (conj ((monicOfCoeff c).eval z) * ((monicOfCoeff c).derivative.eval z * v) +
@@ -175,10 +184,11 @@ private theorem hasDerivAt_defectMonomial (c : Fin m → ℂ) (n i j : ℕ) (z v
     _root_.Polynomial.derivative_X_pow, map_mul, map_neg, map_natCast, map_pow]
   ring
 
-/-- **The derivatives of the defect monomials.** With `P_c = ∑ a_k X ^ k` and `P_c' = ∑ b_l X ^ l`,
-the derivative of `W_{n,i,j} = φ_c ^ n conj z ^ i z ^ j` along `v` is
-`-n v ∑ conj a_k b_l W_{n+1,i+k,j+l} - n conj v ∑ a_k conj b_l W_{n+1,i+l,j+k}`
-`+ i conj v W_{n,i-1,j} + j v W_{n,i,j-1}`. -/
+/-- *The derivatives of the defect monomials.* With $`P_c = \sum_k a_k X^k` and
+$`P_c' = \sum_l b_l X^l`, the derivative of $`W_{n,i,j} = \varphi_c^n \operatorname{conj}(z)^i z^j`
+along {lean}`v` is
+$`-n v \sum \operatorname{conj}(a_k) b_l W_{n+1,i+k,j+l} - n \operatorname{conj}(v) \sum a_k \operatorname{conj}(b_l) W_{n+1,i+l,j+k}`
+$`+ i \operatorname{conj}(v) W_{n,i-1,j} + j v W_{n,i,j-1}`. -/
 private theorem fderiv_defectMonomial (c : Fin m → ℂ) (n i j : ℕ) (z v : ℂ) :
     fderiv ℝ (defectMonomial c n i j) z v =
       ∑ k ∈ range (m + 1), ∑ l ∈ range (m + 1),
@@ -235,8 +245,8 @@ private theorem fderiv_defectMonomial (c : Fin m → ℂ) (n i j : ℕ) (z v : �
 
 /-! ### Every Sobolev order -/
 
-/-- **The induction step.** If the defect monomials depend smoothly on `c` in `H^k`, then so do
-their first derivatives, hence the defect monomials depend smoothly on `c` in `H^(k+1)`. -/
+/-- *The induction step.* If the defect monomials depend smoothly on $`c` in $`H^k`, then so do
+their first derivatives, hence the defect monomials depend smoothly on $`c` in $`H^{k+1}`. -/
 private theorem isSmoothFamily_succ_defectMonomial {k : ℕ}
     (ih : ∀ n i j, i + j + 2 ≤ 2 * m * n →
       IsSmoothFamily k fun c : Fin m → ℂ ↦ defectMonomial c n i j)
@@ -273,7 +283,7 @@ private theorem isSmoothFamily_succ_defectMonomial {k : ℕ}
     Complex.orthonormalBasisOneI (fun c ↦ (contDiff_defectMonomial c n i j).of_le (by simp))
     (ih n i j h) (fun e ↦ hd _) c₀).mono (Nat.cast_succ k).le
 
-/-- **The defect monomials depend smoothly on the coefficients in every `H^k`.** -/
+/-- *The defect monomials depend smoothly on the coefficients in every $`H^k`.* -/
 private theorem isSmoothFamily_defectMonomial (k : ℕ) {n i j : ℕ} (h : i + j + 2 ≤ 2 * m * n) :
     IsSmoothFamily k fun c : Fin m → ℂ ↦ defectMonomial c n i j := by
   induction k generalizing n i j with
@@ -284,9 +294,10 @@ private theorem isSmoothFamily_defectMonomial (k : ℕ) {n i j : ℕ} (h : i + j
 
 variable {s : ℝ}
 
-/-- **The defect depends smoothly on the divisor in every Sobolev space.** For `m ≥ 1` and
-`s ≥ 0`, the coefficient `φ_c = (1 + ‖P_c‖²)⁻¹` of the reduced equation, as an element of
-`H^s(ℂ)`, depends smoothly on the coefficients `c ∈ ℂ^m` of `P_c`. -/
+/-- *The defect depends smoothly on the divisor in every Sobolev space.* For $`m \ge 1` and
+$`s \ge 0`, the coefficient $`\varphi_c = (1 + \|P_c\|^2)^{-1}` of the reduced equation, as an
+element of $`H^s(\mathbb{C})`, depends smoothly on the coefficients $`c \in \mathbb{C}^m` of $`P_c`.
+-/
 theorem contDiff_sobolevBackgroundDefect_monicOfCoeff (hm : 0 < m) (hs : 0 ≤ s) :
     ContDiff ℝ ∞ fun c : Fin m → ℂ ↦
       sobolevBackgroundDefect (P := monicOfCoeff c) (by rwa [natDegree_monicOfCoeff]) hs := by
@@ -297,9 +308,10 @@ theorem contDiff_sobolevBackgroundDefect_monicOfCoeff (hm : 0 < m) (hs : 0 ≤ s
   rw [hz, defectMonomial_apply, backgroundDefect_apply]
   simp
 
-/-- **The source depends smoothly on the divisor in every Sobolev space.** For `m ≥ 1` and
-`s ≥ 0`, the source `k_c = (h_c - 1) / 8 + 2 ‖P_c'‖² / (1 + ‖P_c‖²)²` of the reduced equation, as
-an element of `H^s(ℂ)`, depends smoothly on the coefficients `c ∈ ℂ^m` of `P_c`. -/
+/-- *The source depends smoothly on the divisor in every Sobolev space.* For $`m \ge 1` and
+$`s \ge 0`, the source $`k_c = (h_c - 1) / 8 + 2 \|P_c'\|^2 / (1 + \|P_c\|^2)^2` of the reduced
+equation, as an element of $`H^s(\mathbb{C})`, depends smoothly on the coefficients
+$`c \in \mathbb{C}^m` of $`P_c`. -/
 theorem contDiff_sobolevBackgroundSource_monicOfCoeff (hm : 0 < m) (hs : 0 ≤ s) :
     ContDiff ℝ ∞ fun c : Fin m → ℂ ↦
       sobolevBackgroundSource (P := monicOfCoeff c) (by rwa [natDegree_monicOfCoeff]) hs := by
@@ -338,7 +350,7 @@ theorem contDiff_sobolevBackgroundSource_monicOfCoeff (hm : 0 < m) (hs : 0 ≤ s
 
 /-! ### The reduced solution -/
 
-/-- The reduced solution `w_c` of `P_c` as an element of `H^s(ℂ)`. -/
+/-- The reduced solution $`w_c` of $`P_c` as an element of $`H^s(\mathbb{C})`. -/
 private def reducedSolutionSobolev (hs : 0 ≤ s) (c : Fin m → ℂ) : H^{s}(ℂ) :=
   ofRealSobolevFunction hs (reducedSolution_mem_realSobolevFunctions (monicOfCoeff c) s)
 
@@ -355,7 +367,8 @@ private theorem inclusion_reducedSolutionSobolev {t : ℝ} (hs : 0 ≤ s) (hst :
     exact (coeFn_inclusionLp_reducedSolutionSobolev _ c).trans
       (coeFn_inclusionLp_reducedSolutionSobolev hs c).symm)
 
-/-- Smoothness of `c ↦ w_c` in `H^t(ℂ)` gives it in `H^s(ℂ)` for `s ≤ t`. -/
+/-- Smoothness of $`c \mapsto w_c` in $`H^t(\mathbb{C})` gives it in $`H^s(\mathbb{C})` for
+$`s \le t`. -/
 private theorem contDiff_reducedSolutionSobolev_of_le {t : ℝ} (hs : 0 ≤ s) (hst : s ≤ t)
     (h : ContDiff ℝ ∞ (reducedSolutionSobolev (m := m) (hs.trans hst))) :
     ContDiff ℝ ∞ (reducedSolutionSobolev (m := m) hs) := by
@@ -364,9 +377,10 @@ private theorem contDiff_reducedSolutionSobolev_of_le {t : ℝ} (hs : 0 ≤ s) (
     funext fun c ↦ (inclusion_reducedSolutionSobolev hs hst c).symm]
   exact ((inclusion hst).restrictScalars ℝ).contDiff.comp h
 
-/-- **The bootstrap step.** For `t > 1`, smoothness of `c ↦ w_c` in `H^t(ℂ)` gives it in
-`H^(t+2)(ℂ)`, since `(1 - Δ) w_c = w_c - (1 - φ_c) (exp (2 w_c) - 1) / 8 - k_c` and the right
-side depends smoothly on `c` in the algebra `H^t(ℂ)`. -/
+/-- *The bootstrap step.* For $`t > 1`, smoothness of $`c \mapsto w_c` in $`H^t(\mathbb{C})` gives
+it in $`H^{t+2}(\mathbb{C})`, since
+$`(1 - \Delta) w_c = w_c - (1 - \varphi_c) (\exp (2 w_c) - 1) / 8 - k_c` and the right side depends
+smoothly on $`c` in the algebra $`H^t(\mathbb{C})`. -/
 private theorem contDiff_reducedSolutionSobolev_add_two (hm : 0 < m) {t : ℝ} (ht : 1 < t)
     (h : ContDiff ℝ ∞ (reducedSolutionSobolev (m := m) (by linarith : (0 : ℝ) ≤ t))) :
     ContDiff ℝ ∞ (reducedSolutionSobolev (m := m) (by linarith : (0 : ℝ) ≤ t + 2)) := by
@@ -405,10 +419,10 @@ private theorem contDiff_reducedSolutionSobolev_add_two (hm : 0 < m) {t : ℝ} (
   exact (R.restrictScalars ℝ).contDiff.comp (h.sub (((hE.sub hmul).const_smul (8⁻¹ : ℂ)).add
     (contDiff_sobolevBackgroundSource_monicOfCoeff hm ht0)))
 
-/-- **The reduced solution depends smoothly on the divisor in every Sobolev space.** For `s ≥ 0`,
-the solution `w_c` of the reduced equation for the monic polynomial `P_c` with coefficients
-`c ∈ ℂ^m`, as an element of `H^s(ℂ)`, depends smoothly on `c`. For `s = 2` this element is
-`TauCeti.Vortex.sobolevReducedSolution c`. -/
+/-- *The reduced solution depends smoothly on the divisor in every Sobolev space.* For $`s \ge 0`,
+the solution $`w_c` of the reduced equation for the monic polynomial $`P_c` with coefficients
+$`c \in \mathbb{C}^m`, as an element of $`H^s(\mathbb{C})`, depends smoothly on $`c`. For $`s = 2`
+this element is {forward_lean}`TauCeti.Vortex.sobolevReducedSolution c`. -/
 theorem contDiff_ofRealSobolevFunction_reducedSolution (hs : 0 ≤ s) :
     ContDiff ℝ ∞ fun c : Fin m → ℂ ↦
       ofRealSobolevFunction hs (reducedSolution_mem_realSobolevFunctions (monicOfCoeff c) s) := by

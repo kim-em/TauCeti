@@ -13,76 +13,87 @@ import Mathlib.Analysis.Complex.CauchyIntegral
 import Mathlib.Analysis.Distribution.AEEqOfIntegralContDiff
 import TauCeti.Analysis.Calculus.Gradient
 import TauCeti.Analysis.InnerProductSpace.Laplacian.Integral
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Taubes's variational functional for the prescribed-zero vortex equation
 
-For a holomorphic function `f`, the background amplitude `u₀ = -log (1 + ‖f‖²) / 2`
-(`TauCeti.Vortex.backgroundAmplitude`) turns the vortex equation for the field reconstructed from
-the amplitude `u₀ + w` and the section `f` into the reduced equation
-`Δw = (exp (2w) h - 1) / 8 + 2 ‖f'‖² / (1 + ‖f‖²)²`, where `h = ‖f‖² / (1 + ‖f‖²)`
-(`TauCeti.Vortex.equation_amplitudeField_backgroundAmplitude_add_eq_zero_iff`). Following Taubes,
-this file exhibits the reduced equation as the Euler–Lagrange equation of a convex functional.
+For a holomorphic function $`f`, the background amplitude $`u_0 = -\log(1 + \|f\|^2) / 2`
+({name}`TauCeti.Vortex.backgroundAmplitude`) turns the vortex equation for the field reconstructed
+from the amplitude $`u_0 + w` and the section $`f` into the reduced equation
+$`\Delta w = (\exp(2w) h - 1) / 8 + 2 \|f'\|^2 / (1 + \|f\|^2)^2`, where
+$`h = \|f\|^2 / (1 + \|f\|^2)`
+({name}`TauCeti.Vortex.equation_amplitudeField_backgroundAmplitude_add_eq_zero_iff`). Following
+Taubes, this file exhibits the reduced equation as the Euler–Lagrange equation of a convex
+functional.
 
-Write `φ(t) = (exp (2t) - 1 - 2t) / 16` (`TauCeti.Vortex.taubesPotential`). It is nonnegative,
-vanishes only at `0`, and `φ'(t) = (exp (2t) - 1) / 8`. For coefficient functions `h` and `k` on
-a finite-dimensional real inner product space, **Taubes's functional** is
+Write $`\varphi(t) = (\exp (2t) - 1 - 2t) / 16` ({forward}`TauCeti.Vortex.taubesPotential`). It is
+nonnegative, vanishes only at $`0`, and $`\varphi'(t) = (\exp (2t) - 1) / 8`. For coefficient
+functions $`h` and $`k` on a finite-dimensional real inner product space, *Taubes's functional* is
 
-`𝒜(w) = ∫ (‖∇w‖² / 2 + h φ(w) + k w)`     (`TauCeti.Vortex.taubesFunctional`),
+$`\mathcal{A}(w) = \int (\|\nabla w\|^2 / 2 + h \varphi(w) + k w)`
+({forward}`TauCeti.Vortex.taubesFunctional`),
 
-with Euler–Lagrange equation `Δw = h (exp (2w) - 1) / 8 + k`. The reduced vortex equation is the
-case `h = ‖f‖² / (1 + ‖f‖²)` (`TauCeti.Vortex.backgroundWeight`) and
-`k = (h - 1) / 8 + 2 ‖f'‖² / (1 + ‖f‖²)²` (`TauCeti.Vortex.backgroundSource`). The coefficient `k`
-need not be integrable (for `f z = z`, `h - 1 = -(1 + ‖z‖²)⁻¹`), so `𝒜` is the integral of the
-whole density, not a sum of separately finite terms. The density is integrable, for instance,
-whenever `w` is compactly supported
-(`TauCeti.Vortex.integrable_taubesDensity_of_hasCompactSupport`).
+with Euler–Lagrange equation $`\Delta w = h (\exp(2w) - 1) / 8 + k`. The reduced vortex equation is
+the case $`h = \|f\|^2 / (1 + \|f\|^2)` ({name}`TauCeti.Vortex.backgroundWeight`) and
+$`k = (h - 1) / 8 + 2 \|f'\|^2 / (1 + \|f\|^2)^2` ({forward}`TauCeti.Vortex.backgroundSource`). The
+coefficient $`k` need not be integrable (for $`f(z) = z`, $`h - 1 = -(1 + \|z\|^2)^{-1}`), so
+$`\mathcal{A}` is the integral of the whole density, not a sum of separately finite terms. The
+density is integrable, for instance, whenever $`w` is compactly supported
+({forward}`TauCeti.Vortex.integrable_taubesDensity_of_hasCompactSupport`).
 
-The expansion `φ(t + s) = φ(t) + φ'(t) s + exp (2t) φ(s)` gives the exact second-order expansion
-of `𝒜` along a compactly supported perturbation `v`:
+The expansion $`\varphi(t + s) = \varphi(t) + \varphi'(t) s + \exp (2t) \varphi(s)` gives the exact
+second-order expansion of $`\mathcal{A}` along a compactly supported perturbation $`v`:
 
-`𝒜(w + v) = 𝒜(w) + ∫ (⟪∇w, ∇v⟫ + (h φ'(w) + k) v) + ∫ (‖∇v‖² / 2 + h exp (2w) φ(v))`.
+$`\mathcal{A}(w + v) = \mathcal{A}(w) + \int (\langle \nabla w, \nabla v \rangle + (h \varphi'(w) + k) v) + \int (\|\nabla v\|^2 / 2 + h \exp(2w) \varphi(v))`.
 
 The middle term is the first variation, and Green's identity turns it into
-`∫ v (-Δw + h φ'(w) + k)`. Hence a `C²` function with integrable density is a critical point of
-`𝒜` along all compactly supported directions exactly when it solves the Euler–Lagrange equation.
-For `h ≥ 0` the last term is nonnegative, so `𝒜` lies above its tangent lines, and on a nonzero
-space a solution is the strict minimizer of `𝒜` among its compactly supported perturbations. For
-the background coefficients of an entire function `f` and a `C²` function `w` with integrable
-density, this says that the field reconstructed from `u₀ + w` and `f` is a vortex exactly when
-`w` is a critical point of `𝒜`, and that `w` is then the strict minimizer of `𝒜` among its
-compactly supported perturbations.
+$`\int v (-\Delta w + h \varphi'(w) + k)`. Hence a $`C^2` function with integrable density is a
+critical point of $`\mathcal{A}` along all compactly supported directions exactly when it solves the
+Euler–Lagrange equation. For $`h \ge 0` the last term is nonnegative, so $`\mathcal{A}` lies above
+its tangent lines, and on a nonzero space a solution is the strict minimizer of $`\mathcal{A}` among
+its compactly supported perturbations. For the background coefficients of an entire function $`f`
+and a $`C^2` function $`w` with integrable density, this says that the field reconstructed from
+$`u_0 + w` and $`f` is a vortex exactly when $`w` is a critical point of $`\mathcal{A}`, and that
+$`w` is then the strict minimizer of $`\mathcal{A}` among its compactly supported perturbations.
 
-Existence of a minimizer is not treated here: it needs the extension of `𝒜` to a Sobolev space, a
-coercivity estimate, and the regularity and decay of the minimizer.
+Existence of a minimizer is not treated here: it needs the extension of $`\mathcal{A}` to a Sobolev
+space, a coercivity estimate, and the regularity and decay of the minimizer.
 
 ## Main definitions
 
-* `TauCeti.Vortex.taubesPotential`: the potential `φ(t) = (exp (2t) - 1 - 2t) / 16`.
-* `TauCeti.Vortex.taubesDensity`, `TauCeti.Vortex.taubesFunctional`: the density
-  `‖∇w‖² / 2 + h φ(w) + k w` and its integral `𝒜(w)`.
-* `TauCeti.Vortex.backgroundSource`: the coefficient `k` of the reduced vortex equation, whose
-  coefficient `h` is `TauCeti.Vortex.backgroundWeight` from `Vortex/Background.lean`.
+* {forward}`TauCeti.Vortex.taubesPotential`: the potential
+  $`\varphi(t) = (\exp (2t) - 1 - 2t) / 16`.
+* {forward}`TauCeti.Vortex.taubesDensity`, {forward}`TauCeti.Vortex.taubesFunctional`: the density
+  $`\|\nabla w\|^2 / 2 + h \varphi(w) + k w` and its integral $`\mathcal{A}(w)`.
+* {forward}`TauCeti.Vortex.backgroundSource`: the coefficient $`k` of the reduced vortex equation,
+  whose coefficient $`h` is {name}`TauCeti.Vortex.backgroundWeight` from
+  {module}`TauCeti.Analysis.PDE.Vortex.Background`.
 
 ## Main results
 
-* `TauCeti.Vortex.taubesFunctional_add`: the exact second-order expansion of `𝒜`.
-* `TauCeti.Vortex.hasDerivAt_taubesFunctional_add_smul`: the first variation of `𝒜`.
-* `TauCeti.Vortex.forall_hasDerivAt_taubesFunctional_add_smul_iff`: the critical points of `𝒜`
-  are the solutions of `Δw = h (exp (2w) - 1) / 8 + k`.
-* `TauCeti.Vortex.taubesFunctional_add_integral_le`: the convexity inequality for `𝒜`.
-* `TauCeti.Vortex.taubesFunctional_lt_add`: a solution strictly minimizes `𝒜` among its
-  compactly supported perturbations.
-* `TauCeti.Vortex.forall_hasDerivAt_taubesFunctional_add_smul_iff_equation_amplitudeField`: for
-  the background coefficients, the critical points of `𝒜` are the vortex amplitudes, and
-  `TauCeti.Vortex.taubesFunctional_lt_add_of_equation_amplitudeField`: a vortex amplitude strictly
-  minimizes `𝒜` among its compactly supported perturbations.
+* {forward}`TauCeti.Vortex.taubesFunctional_add`: the exact second-order expansion of
+  $`\mathcal{A}`.
+* {forward}`TauCeti.Vortex.hasDerivAt_taubesFunctional_add_smul`: the first variation of
+  $`\mathcal{A}`.
+* {forward}`TauCeti.Vortex.forall_hasDerivAt_taubesFunctional_add_smul_iff`: the critical points of
+  $`\mathcal{A}` are the solutions of $`\Delta w = h (\exp(2w) - 1) / 8 + k`.
+* {forward}`TauCeti.Vortex.taubesFunctional_add_integral_le`: the convexity inequality for
+  $`\mathcal{A}`.
+* {forward}`TauCeti.Vortex.taubesFunctional_lt_add`: a solution strictly minimizes $`\mathcal{A}`
+  among its compactly supported perturbations.
+* {forward}`TauCeti.Vortex.forall_hasDerivAt_taubesFunctional_add_smul_iff_equation_amplitudeField`:
+  for the background coefficients, the critical points of $`\mathcal{A}` are the vortex amplitudes,
+  and {forward}`TauCeti.Vortex.taubesFunctional_lt_add_of_equation_amplitudeField`: a vortex
+  amplitude strictly minimizes $`\mathcal{A}` among its compactly supported perturbations.
 
 ## References
 
-* C. H. Taubes, *Arbitrary N-vortex solutions to the first order Ginzburg–Landau equations*,
+* C. H. Taubes, _Arbitrary N-vortex solutions to the first order Ginzburg–Landau equations_,
   Comm. Math. Phys. 72 (1980), 277–292.
-* A. Jaffe and C. H. Taubes, *Vortices and Monopoles*, Progress in Physics 2, Birkhäuser, 1980,
+* A. Jaffe and C. H. Taubes, _Vortices and Monopoles_, Progress in Physics 2, Birkhäuser, 1980,
   Chapter III.
 -/
 
@@ -97,13 +108,13 @@ open scoped Gradient Laplacian
 
 /-! ### The potential -/
 
-/-- **Taubes's potential** `φ(t) = (exp (2t) - 1 - 2t) / 16`. It is nonnegative, vanishes only at
-`0`, and its derivative `(exp (2t) - 1) / 8` is the nonlinearity of the reduced vortex
+/-- *Taubes's potential* $`\varphi(t) = (\exp (2t) - 1 - 2t) / 16`. It is nonnegative, vanishes only
+at $`0`, and its derivative $`(\exp (2t) - 1) / 8` is the nonlinearity of the reduced vortex
 equation. -/
 def taubesPotential (t : ℝ) : ℝ :=
   (Real.exp (2 * t) - 1 - 2 * t) / 16
 
-/-- The defining formula of `TauCeti.Vortex.taubesPotential`. -/
+/-- The defining formula of {name}`TauCeti.Vortex.taubesPotential`. -/
 theorem taubesPotential_def (t : ℝ) :
     taubesPotential t = (Real.exp (2 * t) - 1 - 2 * t) / 16 := (rfl)
 
@@ -123,7 +134,7 @@ theorem taubesPotential_pos {t : ℝ} (ht : t ≠ 0) : 0 < taubesPotential t := 
 theorem taubesPotential_eq_zero_iff {t : ℝ} : taubesPotential t = 0 ↔ t = 0 :=
   ⟨fun h ↦ by_contra fun ht ↦ (taubesPotential_pos ht).ne' h, fun h ↦ h ▸ taubesPotential_zero⟩
 
-/-- The derivative of Taubes's potential is the nonlinearity `(exp (2t) - 1) / 8`. -/
+/-- The derivative of Taubes's potential is the nonlinearity $`(\exp (2t) - 1) / 8`. -/
 theorem hasDerivAt_taubesPotential (t : ℝ) :
     HasDerivAt taubesPotential ((Real.exp (2 * t) - 1) / 8) t := by
   have h2 : HasDerivAt (fun s : ℝ ↦ 2 * s) 2 t := by
@@ -145,16 +156,17 @@ theorem contDiff_taubesPotential {n : WithTop ℕ∞} : ContDiff ℝ n taubesPot
 theorem continuous_taubesPotential : Continuous taubesPotential :=
   contDiff_taubesPotential (n := 0).continuous
 
-/-- **Expansion of Taubes's potential**:
-`φ(t + s) = φ(t) + φ'(t) s + exp (2t) φ(s)`, with `φ'(t) = (exp (2t) - 1) / 8`. The remainder is
-nonnegative. -/
+/-- *Expansion of Taubes's potential*:
+$`\varphi(t + s) = \varphi(t) + \varphi'(t) s + \exp (2t) \varphi(s)`, with
+$`\varphi'(t) = (\exp (2t) - 1) / 8`. The remainder is nonnegative. -/
 theorem taubesPotential_add (t s : ℝ) :
     taubesPotential (t + s) = taubesPotential t + (Real.exp (2 * t) - 1) / 8 * s +
       Real.exp (2 * t) * taubesPotential s := by
   simp only [taubesPotential_def, mul_add, Real.exp_add]
   ring
 
-/-- Near `0`, Taubes's potential is at most quadratic: `φ(s) ≤ s² / 4` for `|s| ≤ 1 / 2`. -/
+/-- Near $`0`, Taubes's potential is at most quadratic: $`\varphi(s) \le s^2 / 4` for
+$`|s| \le 1 / 2`. -/
 theorem taubesPotential_le_sq {s : ℝ} (hs : |s| ≤ 1 / 2) : taubesPotential s ≤ s ^ 2 / 4 := by
   have h := Real.abs_exp_sub_one_sub_id_le (x := 2 * s) (by rw [abs_mul, abs_two]; linarith)
   calc taubesPotential s ≤ (2 * s) ^ 2 / 16 := by
@@ -170,12 +182,12 @@ section Functional
 variable {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E] [FiniteDimensional ℝ E]
   {h k w v : E → ℝ}
 
-/-- The density `‖∇w‖² / 2 + h φ(w) + k w` of Taubes's functional, for coefficient functions `h`
-and `k`. -/
+/-- The density $`\|\nabla w\|^2 / 2 + h \varphi(w) + k w` of Taubes's functional, for coefficient
+functions {lean}`h` and {lean}`k`. -/
 def taubesDensity (h k w : E → ℝ) (x : E) : ℝ :=
   ‖∇ w x‖ ^ 2 / 2 + h x * taubesPotential (w x) + k x * w x
 
-/-- The defining formula of `TauCeti.Vortex.taubesDensity`. -/
+/-- The defining formula of {name}`TauCeti.Vortex.taubesDensity`. -/
 theorem taubesDensity_def (h k w : E → ℝ) (x : E) :
     taubesDensity h k w x = ‖∇ w x‖ ^ 2 / 2 + h x * taubesPotential (w x) + k x * w x := (rfl)
 
@@ -184,8 +196,9 @@ theorem taubesDensity_zero : taubesDensity h k 0 = 0 := by
   funext x
   simp [taubesDensity_def, Pi.zero_def]
 
-/-- **Pointwise expansion of the density** along a perturbation `v`: the first-order term is
-`⟪∇w, ∇v⟫ + (h φ'(w) + k) v`, and the remainder `‖∇v‖² / 2 + h exp (2w) φ(v)` is exact. -/
+/-- *Pointwise expansion of the density* along a perturbation {lean}`v`: the first-order term is
+$`\langle \nabla w, \nabla v \rangle + (h \varphi'(w) + k) v`, and the remainder
+$`\|\nabla v\|^2 / 2 + h \exp(2w) \varphi(v)` is exact. -/
 theorem taubesDensity_add {x : E} (hw : DifferentiableAt ℝ w x) (hv : DifferentiableAt ℝ v x) :
     taubesDensity h k (w + v) x = taubesDensity h k w x +
       (⟪∇ w x, ∇ v x⟫_ℝ + (h x * (Real.exp (2 * w x) - 1) / 8 + k x) * v x) +
@@ -197,14 +210,14 @@ theorem taubesDensity_add {x : E} (hw : DifferentiableAt ℝ w x) (hv : Differen
 variable [MeasurableSpace E] {μ : Measure E}
 
 variable (μ) in
-/-- **Taubes's functional** `𝒜(w) = ∫ (‖∇w‖² / 2 + h φ(w) + k w)`, with
-`φ(t) = (exp (2t) - 1 - 2t) / 16`. Its Euler–Lagrange equation is
-`Δw = h (exp (2w) - 1) / 8 + k`. As a Bochner integral it is `0` when the density is not
+/-- *Taubes's functional* $`\mathcal{A}(w) = \int (\|\nabla w\|^2 / 2 + h \varphi(w) + k w)`, with
+$`\varphi(t) = (\exp (2t) - 1 - 2t) / 16`. Its Euler–Lagrange equation is
+$`\Delta w = h (\exp(2w) - 1) / 8 + k`. As a Bochner integral it is $`0` when the density is not
 integrable, so statements about it carry the integrability of the density as a hypothesis. -/
 def taubesFunctional (h k w : E → ℝ) : ℝ :=
   ∫ x, taubesDensity h k w x ∂μ
 
-/-- The defining formula of `TauCeti.Vortex.taubesFunctional`. -/
+/-- The defining formula of {name}`TauCeti.Vortex.taubesFunctional`. -/
 theorem taubesFunctional_def (h k w : E → ℝ) :
     taubesFunctional μ h k w = ∫ x, taubesDensity h k w x ∂μ := (rfl)
 
@@ -236,9 +249,10 @@ private theorem integrable_secondVariation [μ.IsAddHaarMeasure] (hh : Continuou
   refine Continuous.integrable_of_hasCompactSupport (by fun_prop) ?_
   exact hvc.mono_of_forall_gradient fun x hx hgx ↦ by simp [hx, hgx]
 
-/-- **The exact second-order expansion of Taubes's functional.** For continuous coefficients, a
-`C¹` function `w` with integrable density and a compactly supported `C¹` perturbation `v`,
-`𝒜(w + v) = 𝒜(w) + ∫ (⟪∇w, ∇v⟫ + (h φ'(w) + k) v) + ∫ (‖∇v‖² / 2 + h exp (2w) φ(v))`. -/
+/-- *The exact second-order expansion of Taubes's functional.* For continuous coefficients, a $`C^1`
+function {lean}`w` with integrable density and a compactly supported $`C^1` perturbation {lean}`v`,
+$`\mathcal{A}(w + v) = \mathcal{A}(w) + \int (\langle \nabla w, \nabla v \rangle + (h \varphi'(w) + k) v) + \int (\|\nabla v\|^2 / 2 + h \exp(2w) \varphi(v))`.
+-/
 theorem taubesFunctional_add [μ.IsAddHaarMeasure] (hh : Continuous h) (hk : Continuous k)
     (hw : ContDiff ℝ 1 w) (hwi : Integrable (taubesDensity h k w) μ) (hv : ContDiff ℝ 1 v)
     (hvc : HasCompactSupport v) :
@@ -262,7 +276,7 @@ theorem integrable_taubesDensity_add [μ.IsAddHaarMeasure] (hh : Continuous h) (
       (ae_of_all _ fun x ↦ (taubesDensity_add (hw.differentiable one_ne_zero x)
         (hv.differentiable one_ne_zero x)).symm)
 
-/-- For continuous coefficients, the density of a compactly supported `C¹` function is
+/-- For continuous coefficients, the density of a compactly supported $`C^1` function is
 integrable, so Taubes's functional is finite on such functions. -/
 theorem integrable_taubesDensity_of_hasCompactSupport [μ.IsAddHaarMeasure] (hh : Continuous h)
     (hk : Continuous k) (hw : ContDiff ℝ 1 w) (hwc : HasCompactSupport w) :
@@ -270,9 +284,10 @@ theorem integrable_taubesDensity_of_hasCompactSupport [μ.IsAddHaarMeasure] (hh 
   simpa using integrable_taubesDensity_add (μ := μ) (w := 0) hh hk contDiff_zero_fun
     (by simp) hw hwc
 
-/-- Along a compactly supported `C¹` direction `v`, the remainder
-`∫ (t² ‖∇v‖² / 2 + h exp (2w) φ(t v))` of the expansion of `𝒜(w + t v)` is `O(t²)` as `t → 0`:
-near `t = 0`, `φ(t v) ≤ t² v² / 4`. -/
+/-- Along a compactly supported $`C^1` direction {lean}`v`, the remainder
+$`\int (t^2 \|\nabla v\|^2 / 2 + h \exp(2w) \varphi(t v))` of the expansion of
+$`\mathcal{A}(w + t v)` is $`O(t^2)` as $`t \to 0`: near $`t = 0`, $`\varphi(t v) \le t^2 v^2 / 4`.
+-/
 private theorem isBigO_remainder_taubesFunctional [μ.IsAddHaarMeasure] (hh : Continuous h)
     (hw : Continuous w) (hv : ContDiff ℝ 1 v) (hvc : HasCompactSupport v) :
     (fun t : ℝ ↦ ∫ x, (t ^ 2 * (‖∇ v x‖ ^ 2 / 2) +
@@ -316,9 +331,10 @@ private theorem isBigO_remainder_taubesFunctional [μ.IsAddHaarMeasure] (hh : Co
     _ = (∫ x, B x ∂μ) * ‖t ^ 2‖ := by
         rw [integral_const_mul, Real.norm_eq_abs, abs_of_nonneg (by positivity), mul_comm]
 
-/-- **The first variation of Taubes's functional.** For continuous coefficients, a `C¹` function
-`w` with integrable density and a compactly supported `C¹` direction `v`, the function
-`t ↦ 𝒜(w + t v)` has derivative `∫ (⟪∇w, ∇v⟫ + (h (exp (2w) - 1) / 8 + k) v)` at `t = 0`. -/
+/-- *The first variation of Taubes's functional.* For continuous coefficients, a $`C^1` function
+{lean}`w` with integrable density and a compactly supported $`C^1` direction {lean}`v`, the function
+$`t \mapsto \mathcal{A}(w + t v)` has derivative
+$`\int (\langle \nabla w, \nabla v \rangle + (h (\exp(2w) - 1) / 8 + k) v)` at $`t = 0`. -/
 theorem hasDerivAt_taubesFunctional_add_smul [μ.IsAddHaarMeasure] (hh : Continuous h)
     (hk : Continuous k) (hw : ContDiff ℝ 1 w) (hwi : Integrable (taubesDensity h k w) μ)
     (hv : ContDiff ℝ 1 v) (hvc : HasCompactSupport v) :
@@ -361,8 +377,8 @@ theorem hasDerivAt_taubesFunctional_add_smul [μ.IsAddHaarMeasure] (hh : Continu
     ring
   · simp
 
-/-- Green's identity turns the first variation into `∫ v (-Δw + h (exp (2w) - 1) / 8 + k)` for a
-`C²` function `w`. -/
+/-- Green's identity turns the first variation into $`\int v (-\Delta w + h (\exp(2w) - 1) / 8 + k)`
+for a $`C^2` function {lean}`w`. -/
 private theorem integral_firstVariation_eq [μ.IsAddHaarMeasure] (hh : Continuous h)
     (hk : Continuous k) (hw : ContDiff ℝ 2 w) (hv : ContDiff ℝ 1 v) (hvc : HasCompactSupport v) :
     ∫ x, (⟪∇ w x, ∇ v x⟫_ℝ + (h x * (Real.exp (2 * w x) - 1) / 8 + k x) * v x) ∂μ =
@@ -384,9 +400,11 @@ private theorem integral_firstVariation_eq [μ.IsAddHaarMeasure] (hh : Continuou
     ← integral_neg, ← integral_add (f := fun x ↦ -(v x * Δ w x)) hI3.neg hI2]
   exact integral_congr_ae (ae_of_all _ fun x ↦ by ring)
 
-/-- **The Euler–Lagrange equation of Taubes's functional.** For continuous coefficients and a
-`C²` function `w` with integrable density, `w` is a critical point of `𝒜` along every compactly
-supported `C¹` direction exactly when it solves `Δw = h (exp (2w) - 1) / 8 + k`. -/
+/-- *The Euler–Lagrange equation of Taubes's functional.* For continuous coefficients and a $`C^2`
+function {lean}`w` with integrable density, {lean}`w` is a critical point of $`\mathcal{A}` along
+every compactly supported $`C^1` direction exactly when it solves
+$`\Delta w = h (\exp(2w) - 1) / 8 + k`.
+-/
 theorem forall_hasDerivAt_taubesFunctional_add_smul_iff [μ.IsAddHaarMeasure] (hh : Continuous h)
     (hk : Continuous k) (hw : ContDiff ℝ 2 w) (hwi : Integrable (taubesDensity h k w) μ) :
     (∀ v : E → ℝ, ContDiff ℝ 1 v → HasCompactSupport v →
@@ -417,9 +435,9 @@ theorem forall_hasDerivAt_taubesFunctional_add_smul_iff [μ.IsAddHaarMeasure] (h
       integral_eq_zero_of_ae (ae_of_all _ fun x ↦ by simp only [F, heq x, Pi.zero_apply]; ring)
     simpa only [h0] using hderiv v hv hvc
 
-/-- **Convexity of Taubes's functional.** For continuous coefficients with `h ≥ 0`, `𝒜` lies above
-its tangent line at a `C¹` function `w` with integrable density, in every compactly supported `C¹`
-direction `v`. -/
+/-- *Convexity of Taubes's functional.* For continuous coefficients with $`h \ge 0`, $`\mathcal{A}`
+lies above its tangent line at a $`C^1` function {lean}`w` with integrable density, in every
+compactly supported $`C^1` direction {lean}`v`. -/
 theorem taubesFunctional_add_integral_le [μ.IsAddHaarMeasure] (hh₀ : ∀ x, 0 ≤ h x)
     (hh : Continuous h) (hk : Continuous k) (hw : ContDiff ℝ 1 w)
     (hwi : Integrable (taubesDensity h k w) μ) (hv : ContDiff ℝ 1 v)
@@ -431,10 +449,11 @@ theorem taubesFunctional_add_integral_le [μ.IsAddHaarMeasure] (hh₀ : ∀ x, 0
   exact integral_nonneg fun x ↦ add_nonneg (by positivity)
     (mul_nonneg (mul_nonneg (hh₀ x) (Real.exp_pos _).le) (taubesPotential_nonneg _))
 
-/-- **A solution strictly minimizes Taubes's functional among its compactly supported
-perturbations.** On a nonzero space, let the coefficients be continuous with `h ≥ 0`, and let `w`
-be a `C²` solution of `Δw = h (exp (2w) - 1) / 8 + k` with integrable density. Then
-`𝒜(w) < 𝒜(w + v)` for every nonzero compactly supported `C¹` function `v`. -/
+/-- *A solution strictly minimizes Taubes's functional among its compactly supported perturbations.*
+On a nonzero space, let the coefficients be continuous with $`h \ge 0`, and let {lean}`w` be a
+$`C^2` solution of $`\Delta w = h (\exp(2w) - 1) / 8 + k` with integrable density. Then
+$`\mathcal{A}(w) < \mathcal{A}(w + v)` for every nonzero compactly supported $`C^1` function
+{lean}`v`. -/
 theorem taubesFunctional_lt_add [Nontrivial E] [μ.IsAddHaarMeasure] (hh₀ : ∀ x, 0 ≤ h x)
     (hh : Continuous h) (hk : Continuous k) (hw : ContDiff ℝ 2 w)
     (hwi : Integrable (taubesDensity h k w) μ)
@@ -479,13 +498,14 @@ section Vortex
 
 variable {f : ℂ → ℂ} {w : ℂ → ℝ}
 
-/-- The source `k = (h - 1) / 8 + 2 ‖f'‖² / (1 + ‖f‖²)²` of the reduced vortex equation, written
-as an Euler–Lagrange equation of Taubes's functional. Here `2 ‖f'‖² / (1 + ‖f‖²)² = -Δu₀` for the
-background amplitude `u₀` (`TauCeti.Vortex.laplacian_backgroundAmplitude`). -/
+/-- The source $`k = (h - 1) / 8 + 2 \|f'\|^2 / (1 + \|f\|^2)^2` of the reduced vortex equation,
+written as an Euler–Lagrange equation of Taubes's functional. Here
+$`2 \|f'\|^2 / (1 + \|f\|^2)^2 = -\Delta u_0` for the background amplitude $`u_0`
+({name}`TauCeti.Vortex.laplacian_backgroundAmplitude`). -/
 def backgroundSource (f : ℂ → ℂ) (z : ℂ) : ℝ :=
   (backgroundWeight f z - 1) / 8 + 2 * ‖deriv f z‖ ^ 2 / (1 + ‖f z‖ ^ 2) ^ 2
 
-/-- The defining formula of `TauCeti.Vortex.backgroundSource`. -/
+/-- The defining formula of {name}`TauCeti.Vortex.backgroundSource`. -/
 theorem backgroundSource_def (f : ℂ → ℂ) (z : ℂ) :
     backgroundSource f z =
       (backgroundWeight f z - 1) / 8 + 2 * ‖deriv f z‖ ^ 2 / (1 + ‖f z‖ ^ 2) ^ 2 := (rfl)
@@ -502,7 +522,7 @@ theorem continuous_backgroundSource (hf : Differentiable ℂ f) :
     ((continuous_const.mul (hf'.norm.pow 2)).div
       ((continuous_const.add (hf.continuous.norm.pow 2)).pow 2) fun z ↦ by positivity)
 
-/-- For an entire `f`, the source `k` of the reduced vortex equation is smooth. -/
+/-- For an entire {lean}`f`, the source $`k` of the reduced vortex equation is smooth. -/
 theorem contDiff_backgroundSource {n : WithTop ℕ∞} (hf : Differentiable ℂ f) :
     ContDiff ℝ n (backgroundSource f) := by
   have hf' : ContDiff ℝ n f := hf.contDiff.restrict_scalars ℝ
@@ -517,10 +537,10 @@ theorem contDiff_backgroundSource {n : WithTop ℕ∞} (hf : Differentiable ℂ 
     ((contDiff_const.mul (hd.norm_sq ℝ)).div ((contDiff_const.add (hf'.norm_sq ℝ)).pow 2)
       fun z ↦ by positivity)
 
-/-- **The Euler–Lagrange equation for the background coefficients is the vortex equation.** For a
-holomorphic `f`, the function `w` solves `Δw = h (exp (2w) - 1) / 8 + k` at `z`, with the
-background coefficients `h` and `k`, exactly when the field reconstructed from the amplitude
-`u₀ + w` and the section `f` solves the vortex equation at `z`. -/
+/-- *The Euler–Lagrange equation for the background coefficients is the vortex equation.* For a
+holomorphic {lean}`f`, the function {lean}`w` solves $`\Delta w = h (\exp(2w) - 1) / 8 + k` at
+{lean}`z`, with the background coefficients $`h` and $`k`, exactly when the field reconstructed from
+the amplitude $`u_0 + w` and the section {lean}`f` solves the vortex equation at {lean}`z`. -/
 theorem laplacian_eq_iff_equation_amplitudeField_backgroundAmplitude_add_eq_zero {z : ℂ}
     (hf : AnalyticAt ℂ f z) (hw : ContDiffAt ℝ 2 w z) :
     Δ w z = backgroundWeight f z * (Real.exp (2 * w z) - 1) / 8 + backgroundSource f z ↔
@@ -528,10 +548,11 @@ theorem laplacian_eq_iff_equation_amplitudeField_backgroundAmplitude_add_eq_zero
   rw [equation_amplitudeField_backgroundAmplitude_add_eq_zero_iff hf hw, backgroundSource_def]
   constructor <;> intro H <;> rw [H] <;> ring
 
-/-- **Vortex amplitudes are the critical points of Taubes's functional.** For an entire function
-`f` and a `C²` function `w` whose density for the background coefficients is integrable, `w` is a
-critical point of `𝒜` along every compactly supported `C¹` direction exactly when the field
-reconstructed from the amplitude `u₀ + w` and the section `f` solves the vortex equation. -/
+/-- *Vortex amplitudes are the critical points of Taubes's functional.* For an entire function
+{lean}`f` and a $`C^2` function {lean}`w` whose density for the background coefficients is
+integrable, {lean}`w` is a critical point of $`\mathcal{A}` along every compactly supported $`C^1`
+direction exactly when the field reconstructed from the amplitude $`u_0 + w` and the section
+{lean}`f` solves the vortex equation. -/
 theorem forall_hasDerivAt_taubesFunctional_add_smul_iff_equation_amplitudeField
     (hf : Differentiable ℂ f) (hw : ContDiff ℝ 2 w)
     (hwi : Integrable (taubesDensity (backgroundWeight f) (backgroundSource f) w)) :
@@ -545,11 +566,11 @@ theorem forall_hasDerivAt_taubesFunctional_add_smul_iff_equation_amplitudeField
     laplacian_eq_iff_equation_amplitudeField_backgroundAmplitude_add_eq_zero (hf.analyticAt z)
       hw.contDiffAt
 
-/-- **A vortex amplitude strictly minimizes Taubes's functional among its compactly supported
-perturbations.** For an entire function `f` and a `C²` function `w` with integrable density for
-the background coefficients, if the field reconstructed from the amplitude `u₀ + w` and the
-section `f` solves the vortex equation, then `𝒜(w) < 𝒜(w + v)` for every nonzero compactly
-supported `C¹` function `v`. -/
+/-- *A vortex amplitude strictly minimizes Taubes's functional among its compactly supported
+perturbations.* For an entire function {lean}`f` and a $`C^2` function {lean}`w` with integrable
+density for the background coefficients, if the field reconstructed from the amplitude $`u_0 + w`
+and the section {lean}`f` solves the vortex equation, then $`\mathcal{A}(w) < \mathcal{A}(w + v)`
+for every nonzero compactly supported $`C^1` function {lean}`v`. -/
 theorem taubesFunctional_lt_add_of_equation_amplitudeField (hf : Differentiable ℂ f)
     (hw : ContDiff ℝ 2 w)
     (hwi : Integrable (taubesDensity (backgroundWeight f) (backgroundSource f) w))

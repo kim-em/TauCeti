@@ -9,69 +9,78 @@ public import TauCeti.Analysis.PDE.Semilinear.PowerNonlinearity.Basic
 public import TauCeti.Analysis.PDE.Wave.Uniqueness
 public import TauCeti.Analysis.Sobolev.Homogeneous.Basic
 import TauCeti.Analysis.Distribution.SchwartzSpace.Lp
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Energy-class solutions of semilinear wave and Klein–Gordon equations
 
-On a finite-dimensional real inner product space `E` of dimension `d`, consider the semilinear
-wave equation (for `m = 0`) or Klein–Gordon equation (for `m > 0`)
+On a finite-dimensional real inner product space $`E` of dimension $`d`, consider the semilinear
+wave equation (for $`m = 0`) or Klein–Gordon equation (for $`m > 0`)
 
-`∂ₜ²u - Δu + m²u + μ|u|^{p-1}u = 0`,
+$`\partial_t^2 u - \Delta u + m^2 u + \mu|u|^{p-1}u = 0`,
 
-for complex-valued `u`, with `μ = 1` (defocusing) or `μ = -1` (focusing). Its solutions in the
-energy space `H¹ × L²` are pairs `(u, v)` of curves in `L²(E, ℂ)` on a time interval `[0, T)`
-(`TauCeti.IsNLWSolution`):
+for complex-valued $`u`, with $`\mu = 1` (defocusing) or $`\mu = -1` (focusing). Its solutions in
+the energy space $`H^1 \times L^2` are pairs $`(u, v)` of curves in $`L^2(E, \mathbb{C})` on a time
+interval $`[0, T)` ({forward}`TauCeti.IsNLWSolution`):
 
-* `u` is differentiable in `L²` with derivative `v`, and `v` is continuous in `L²`;
-* `u` is continuous with values in `H¹`: its homogeneous Sobolev seminorm
-  `‖∇u(t)‖₂ = |u(t)|_{\dot H^1}` (`MeasureTheory.Lp.eHomogeneousSobolevNorm`) is finite and
-  continuous in `t`, which together with the continuity of `u` in `L²` is continuity in `H¹`;
-* in dimension `d ≥ 3`, `u` lies in the space-time Lebesgue space `L^q([0, T') × E)` for every
-  `T' < T`, where `q = 2(d + 1)/(d - 2)` (`TauCeti.NLW.strichartzExponent`), the diagonal
-  Strichartz exponent at the regularity of the energy, which makes up Kapitanski's uniqueness class;
-* the velocity satisfies the equation against Schwartz functions: for every `φ ∈ 𝓢(E, ℂ)`,
+* $`u` is differentiable in $`L^2` with derivative $`v`, and $`v` is continuous in $`L^2`;
+* $`u` is continuous with values in $`H^1`: its homogeneous Sobolev seminorm
+  $`\|\nabla u(t)\|_2 = |u(t)|_{\dot H^1}` ({name}`MeasureTheory.Lp.eHomogeneousSobolevNorm`) is
+  finite and continuous in $`t`, which together with the continuity of $`u` in $`L^2` is continuity
+  in $`H^1`;
+* in dimension $`d \ge 3`, $`u` lies in the space-time Lebesgue space $`L^q([0, T') \times E)` for
+  every $`T' < T`, where $`q = 2(d + 1)/(d - 2)` ({forward}`TauCeti.NLW.strichartzExponent`), the
+  diagonal Strichartz exponent at the regularity of the energy, which makes up Kapitanski's
+  uniqueness class;
+* the velocity satisfies the equation against Schwartz functions: for every
+  $`\varphi \in \mathcal{S}(E, \mathbb{C})`,
 
-  `⟪φ, v(t)⟫ = ⟪φ, v(0)⟫ + ∫₀ᵗ (⟪Δφ, u(s)⟫ - m²⟪φ, u(s)⟫ - ∫ ⟪φ(x), N(u(s, x))⟫ dx) ds`,
+  $`\langle \varphi, v(t)\rangle = \langle \varphi, v(0)\rangle + \int_0^t \left(\langle \Delta\varphi, u(s)\rangle - m^2\langle \varphi, u(s)\rangle - \int \langle \varphi(x), N(u(s, x))\rangle \, dx\right) ds`,
 
-  where `N(z) = μ|z|^{p-1}z` is the power nonlinearity (`TauCeti.Semilinear.powerNonlinearity`).
+  where $`N(z) = \mu|z|^{p-1}z` is the power nonlinearity
+  ({name}`TauCeti.Semilinear.powerNonlinearity`).
 
-When the forcing `G(t) = -m²u(t) - μ|u(t)|^{p-1}u(t)` is a continuous curve in `L²`, the last
-condition says exactly that `u` is given by Duhamel's formula
+When the forcing $`G(t) = -m^2u(t) - \mu|u(t)|^{p-1}u(t)` is a continuous curve in $`L^2`, the last
+condition says exactly that $`u` is given by Duhamel's formula
 
-`u(t) = cos(tD) u(0) + D⁻¹ sin(tD) v(0) + ∫₀ᵗ D⁻¹ sin((t - s)D) G(s) ds`
+$`u(t) = \cos(tD)\, u(0) + D^{-1}\sin(tD)\, v(0) + \int_0^t D^{-1}\sin((t - s)D)\, G(s)\, ds`
 
-on `[0, T)` (`TauCeti.isNLWSolution_iff_eqOn_waveDuhamelSolution`). This is the equivalence
-between energy solutions and the integral equation in the case of continuous `L²` forcing, which
-holds for instance when `u` is continuous in `L^{2p}`; in general the nonlinearity need not lie in
-`L²`. It rests on the velocity form of the weak wave equation,
-`TauCeti.eqOn_waveDuhamelSolution_iff_inner_toLp_eq`, and so on the uniqueness of weak solutions
-of the linear wave equation. In particular energy solutions of the free wave equation are free
-waves
-(`TauCeti.IsNLWSolution.eqOn_waveCosPropagator_add_waveSinPropagator`).
+on $`[0, T)` ({forward}`TauCeti.isNLWSolution_iff_eqOn_waveDuhamelSolution`). This is the
+equivalence between energy solutions and the integral equation in the case of continuous $`L^2`
+forcing, which holds for instance when $`u` is continuous in $`L^{2p}`; in general the nonlinearity
+need not lie in $`L^2`. It rests on the velocity form of the weak wave equation,
+{name}`TauCeti.eqOn_waveDuhamelSolution_iff_inner_toLp_eq`, and so on the uniqueness of weak
+solutions of the linear wave equation. In particular energy solutions of the free wave equation are
+free waves ({forward}`TauCeti.IsNLWSolution.eqOn_waveCosPropagator_add_waveSinPropagator`).
 
-Throughout, `D = √(-Δ)` is the Fourier multiplier `2π|ξ|` of the wave equation, so `cos(tD)` and
-`D⁻¹ sin(tD)` are `TauCeti.waveCosPropagator` and `TauCeti.waveSinPropagator`, even for the
-Klein–Gordon equation: the mass term `-m²u` is part of the forcing `G`, not absorbed into the
-propagator of `√(m² - Δ)`.
+Throughout, $`D = \sqrt{-\Delta}` is the Fourier multiplier $`2\pi|\xi|` of the wave equation, so
+$`\cos(tD)` and $`D^{-1}\sin(tD)` are {name}`TauCeti.waveCosPropagator` and
+{name}`TauCeti.waveSinPropagator`, even for the Klein–Gordon equation: the mass term $`-m^2u` is
+part of the forcing $`G`, not absorbed into the propagator of $`\sqrt{m^2 - \Delta}`.
 
 ## Main declarations
 
-* `TauCeti.NLW.strichartzExponent E`: the exponent `2(d + 1)/(d - 2)`, which is `8` in dimension
-  three (`TauCeti.NLW.strichartzExponent_eq_eight`).
-* `TauCeti.IsNLWSolution μ m p T u v`: `(u, v)` is an energy-class solution on `[0, T)`; it
-  restricts to every shorter interval (`TauCeti.IsNLWSolution.mono`).
-* `TauCeti.isNLWSolution_iff_eqOn_waveDuhamelSolution`: for continuous `L²` forcing, the energy
-  solutions are the energy-class curves given by Duhamel's formula.
+* {forward}`TauCeti.NLW.strichartzExponent` of $`E`: the exponent $`2(d + 1)/(d - 2)`, which is $`8`
+  in dimension three ({forward}`TauCeti.NLW.strichartzExponent_eq_eight`).
+* {forward}`TauCeti.IsNLWSolution` applied to $`\mu, m, p, T, u, v`: $`(u, v)` is an energy-class
+  solution on $`[0, T)`; it restricts to every shorter interval
+  ({forward}`TauCeti.IsNLWSolution.mono`).
+* {forward}`TauCeti.isNLWSolution_iff_eqOn_waveDuhamelSolution`: for continuous $`L^2` forcing, the
+  energy solutions are the energy-class curves given by Duhamel's formula.
 
 ## References
 
 * J. Ginibre and G. Velo, The global Cauchy problem for the non linear Klein-Gordon equation – II,
-  *Ann. Inst. H. Poincaré Anal. Non Linéaire* 6 (1989), 15–35, Corollary 2.1: the equation in the
+  _Ann. Inst. H. Poincaré Anal. Non Linéaire_ 6 (1989), 15–35, Corollary 2.1: the equation in the
   sense of distributions is equivalent to Duhamel's formula.
-* L. Kapitanski, Global and unique weak solutions of nonlinear wave equations, *Math. Res. Lett.* 1
-  (1994), 211–223, Theorem 1: the uniqueness class `C(H¹) ∩ C¹(L²) ∩ L^{2(d+1)/(d-2)}_{t,x}`.
-* T. Tao, *Nonlinear Dispersive Equations: Local and Global Analysis*, CBMS Regional Conference
-  Series in Mathematics 106, AMS, 2006, Section 3.2, Definition 3.4: strong `H¹ × L²` solutions.
+* L. Kapitanski, Global and unique weak solutions of nonlinear wave equations, _Math. Res. Lett._ 1
+  (1994), 211–223, Theorem 1: the uniqueness class
+  $`C(H^1) \cap C^1(L^2) \cap L^{2(d+1)/(d-2)}_{t,x}`.
+* T. Tao, _Nonlinear Dispersive Equations: Local and Global Analysis_, CBMS Regional Conference
+  Series in Mathematics 106, AMS, 2006, Section 3.2, Definition 3.4: strong $`H^1 \times L^2`
+  solutions.
 -/
 
 public section
@@ -91,10 +100,10 @@ section Exponent
 
 variable (E : Type*) [AddCommGroup E] [Module ℝ E]
 
-/-- The exponent `2(d + 1)/(d - 2)` of the space-time Lebesgue norm `L^q([0, T) × E)` of the
-energy class, in dimension `d = finrank ℝ E ≥ 3`. It is the diagonal exponent `q = r` of the
-Strichartz estimates for the wave equation at the regularity `d/2 - (d + 1)/q = 1` of the
-energy. -/
+/-- The exponent $`2(d + 1)/(d - 2)` of the space-time Lebesgue norm $`L^q([0, T) \times E)` of the
+energy class, in dimension $`d = \operatorname{finrank}(\mathbb{R}, E) \ge 3`. It is the diagonal
+exponent $`q = r` of the Strichartz estimates for the wave equation at the regularity
+$`d/2 - (d + 1)/q = 1` of the energy. -/
 def strichartzExponent : ℝ :=
   2 * (finrank ℝ E + 1) / (finrank ℝ E - 2)
 
@@ -103,8 +112,8 @@ theorem strichartzExponent_def :
   (rfl)
 
 variable {E} in
-/-- In dimension three the space-time exponent of the energy class is `8`: energy solutions lie
-in `L⁸_{t,x}`. -/
+/-- In dimension three the space-time exponent of the energy class is $`8`: energy solutions lie
+in $`L^8_{t,x}`. -/
 theorem strichartzExponent_eq_eight (hd : finrank ℝ E = 3) : strichartzExponent E = 8 := by
   rw [strichartzExponent_def, hd]
   norm_num
@@ -120,22 +129,25 @@ open NLW Semilinear
 variable {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E] [FiniteDimensional ℝ E]
   [MeasurableSpace E] [BorelSpace E]
 
-/-- `(u, v)` is an **energy-class solution** of the semilinear wave equation
-`∂ₜ²u - Δu + m²u + μ|u|^{p-1}u = 0` on the time interval `[0, T)`, with position `u` and velocity
-`v`:
+/-- $`(u, v)` is an *energy-class solution* of the semilinear wave equation
+$`\partial_t^2 u - \Delta u + m^2 u + \mu|u|^{p-1}u = 0` on the time interval $`[0, T)`, with
+position {lean}`u` and velocity {lean}`v`:
 
-* within `[0, T)`, `u` has derivative `v` in `L²`, and `v` is continuous in `L²`;
-* `u` is continuous with values in `H¹`: the homogeneous Sobolev seminorm `|u(t)|_{\dot H^1}`,
-  the `L²` norm of the gradient, is finite and continuous in `t ∈ [0, T)`;
-* in dimension `d ≥ 3`, `∫_0^{T'} ∫_E |u(t, x)|^q dx dt < ∞` for every `T' < T`, with
-  `q = 2(d + 1)/(d - 2)` (`TauCeti.NLW.strichartzExponent`);
-* for every Schwartz function `φ` and `t ∈ [0, T)`,
-  `⟪φ, v(t)⟫ = ⟪φ, v(0)⟫ + ∫₀ᵗ (⟪Δφ, u(s)⟫ - m²⟪φ, u(s)⟫ - ∫ ⟪φ(x), N(u(s, x))⟫ dx) ds`,
-  where `N(z) = μ|z|^{p-1}z` (`TauCeti.Semilinear.powerNonlinearity`).
+* within $`[0, T)`, {lean}`u` has derivative {lean}`v` in $`L^2`, and {lean}`v` is continuous in
+  $`L^2`;
+* {lean}`u` is continuous with values in $`H^1`: the homogeneous Sobolev seminorm
+  $`|u(t)|_{\dot H^1}`, the $`L^2` norm of the gradient, is finite and continuous in
+  $`t \in [0, T)`;
+* in dimension $`d \ge 3`, $`\int_0^{T'} \int_E |u(t, x)|^q dx dt < \infty` for every $`T' < T`,
+  with $`q = 2(d + 1)/(d - 2)` ({name}`TauCeti.NLW.strichartzExponent`);
+* for every Schwartz function $`\varphi` and $`t \in [0, T)`,
+  $`\langle \varphi, v(t)\rangle = \langle \varphi, v(0)\rangle + \int_0^t \left(\langle \Delta\varphi, u(s)\rangle - m^2\langle \varphi, u(s)\rangle - \int \langle \varphi(x), N(u(s, x))\rangle \, dx\right) ds`,
+  where $`N(z) = \mu|z|^{p-1}z` ({name}`TauCeti.Semilinear.powerNonlinearity`).
 
-The inner integral over `E` is a Bochner integral, which is `0` where `⟪φ, μ|u(s)|^{p-1}u(s)⟫` is
-not integrable. For `u(s) ∈ H¹` and powers `p` up to the energy-critical power `(d + 2)/(d - 2)`
-it converges, by Sobolev's embedding. -/
+The inner integral over {lean}`E` is a Bochner integral, which is $`0` where
+$`\langle \varphi, \mu|u(s)|^{p-1}u(s)\rangle` is not integrable. For $`u(s) \in H^1` and powers
+{lean}`p` up to the energy-critical power $`(d + 2)/(d - 2)` it converges, by Sobolev's embedding.
+-/
 structure IsNLWSolution (μ m p T : ℝ) (u v : ℝ → Lp ℂ 2 (volume : Measure E)) : Prop where
   hasDerivWithinAt : ∀ t ∈ Ico 0 T, HasDerivWithinAt u (v t) (Ico 0 T) t
   continuousOn_velocity : ContinuousOn v (Ico 0 T)
@@ -150,7 +162,7 @@ structure IsNLWSolution (μ m p T : ℝ) (u v : ℝ → Lp ℂ 2 (volume : Measu
 
 variable {μ m p T : ℝ} {u v : ℝ → Lp ℂ 2 (volume : Measure E)}
 
-/-- An energy-class solution on `[0, T)` is one on `[0, T')` for every `T' ≤ T`. -/
+/-- An energy-class solution on $`[0, T)` is one on $`[0, T')` for every $`T' \le T`. -/
 theorem IsNLWSolution.mono (hu : IsNLWSolution μ m p T u v) {T' : ℝ} (hT : T' ≤ T) :
     IsNLWSolution μ m p T' u v := by
   have hsub : Ico 0 T' ⊆ Ico 0 T := Ico_subset_Ico_right hT
@@ -162,9 +174,10 @@ theorem IsNLWSolution.mono (hu : IsNLWSolution μ m p T u v) {T' : ℝ} (hT : T'
       lintegral_lt_top := fun hd T'' hT'' ↦ hu.lintegral_lt_top hd T'' (hT''.trans_le hT)
       inner_toLp_eq := fun φ t ht ↦ hu.inner_toLp_eq φ t (hsub ht) }
 
-/-- If `g ∈ L²` is the function `-m²w - μ|w|^{p-1}w`, then the lower-order terms of the weak
-formulation, tested against a Schwartz function `φ`, are `⟪φ, g⟫`. The integral of
-`⟪φ, μ|w|^{p-1}w⟫` converges, since it is the difference of those of `⟪φ, -m²w⟫` and `⟪φ, g⟫`. -/
+/-- If $`g \in L^2` is the function $`-m^2w - \mu|w|^{p-1}w`, then the lower-order terms of the weak
+formulation, tested against a Schwartz function {lean}`φ`, are $`\langle \varphi, g\rangle`. The
+integral of $`\langle \varphi, \mu|w|^{p-1}w\rangle` converges, since it is the difference of those
+of $`\langle \varphi, -m^2 w\rangle` and $`\langle \varphi, g\rangle`. -/
 private theorem neg_mul_inner_toLp_sub_integral_inner_powerNonlinearity
     {w g : Lp ℂ 2 (volume : Measure E)}
     (hg : (g : E → ℂ) =ᵐ[volume] fun x ↦ -((m ^ 2 : ℝ) : ℂ) * w x - powerNonlinearity μ p (w x))
@@ -187,8 +200,9 @@ private theorem neg_mul_inner_toLp_sub_integral_inner_powerNonlinearity
     integral_sub ((hint w).const_mul _) (hint g), integral_const_mul]
   ring
 
-/-- For continuous forcing `G = -m²u - μ|u|^{p-1}u` in `L²`, the last clause of
-`TauCeti.IsNLWSolution` says exactly that `u` is given by Duhamel's formula on `[0, T)`. -/
+/-- For continuous forcing $`G = -m^2u - \mu|u|^{p-1}u` in $`L^2`, the last clause of
+{name}`TauCeti.IsNLWSolution` says exactly that {lean}`u` is given by Duhamel's formula on
+$`[0, T)`. -/
 private theorem forall_inner_toLp_eq_iff_eqOn_waveDuhamelSolution
     {G : ℝ → Lp ℂ 2 (volume : Measure E)} (hG : Continuous G)
     (hGu : ∀ t ∈ Ico 0 T, (G t : E → ℂ) =ᵐ[volume]
@@ -209,13 +223,14 @@ private theorem forall_inner_toLp_eq_iff_eqOn_waveDuhamelSolution
     (hGu s (Set.OrdConnected.uIcc_subset inferInstance h0 ht hs)) φ]
   ring
 
-/-- **Energy solutions satisfy Duhamel's formula**, for continuous forcing in `L²`. If `(u, v)` is
-an energy-class solution on `[0, T)` and the forcing `-m²u(t) - μ|u(t)|^{p-1}u(t)` is, at every
-`t ∈ [0, T)`, the value `G(t)` of a continuous curve `G` in `L²`, then on `[0, T)`
+/-- *Energy solutions satisfy Duhamel's formula*, for continuous forcing in $`L^2`. If $`(u, v)` is
+an energy-class solution on $`[0, T)` and the forcing $`-m^2u(t) - \mu|u(t)|^{p-1}u(t)` is, at every
+$`t \in [0, T)`, the value $`G(t)` of a continuous curve {lean}`G` in $`L^2`, then on $`[0, T)`
 
-`u(t) = cos(tD) u(0) + D⁻¹ sin(tD) v(0) + ∫₀ᵗ D⁻¹ sin((t - s)D) G(s) ds`,
+$`u(t) = \cos(tD)\, u(0) + D^{-1}\sin(tD)\, v(0) + \int_0^t D^{-1}\sin((t - s)D)\, G(s)\, ds`,
 
-where `D = √(-Δ)` (`TauCeti.waveCosPropagator`, `TauCeti.waveSinPropagator`). -/
+where $`D = \sqrt{-\Delta}` ({name}`TauCeti.waveCosPropagator`, {name}`TauCeti.waveSinPropagator`).
+-/
 theorem IsNLWSolution.eqOn_waveDuhamelSolution (hu : IsNLWSolution μ m p T u v)
     {G : ℝ → Lp ℂ 2 (volume : Measure E)} (hG : Continuous G)
     (hGu : ∀ t ∈ Ico 0 T, (G t : E → ℂ) =ᵐ[volume]
@@ -224,17 +239,18 @@ theorem IsNLWSolution.eqOn_waveDuhamelSolution (hu : IsNLWSolution μ m p T u v)
   (forall_inner_toLp_eq_iff_eqOn_waveDuhamelSolution hG hGu hu.hasDerivWithinAt).1
     hu.inner_toLp_eq
 
-/-- **Energy solutions are the solutions of Duhamel's formula**, for continuous forcing in `L²`.
-Let `(u, v)` be an energy-class curve on `[0, T)`: `u` has derivative `v` in `L²`, `v` is
-continuous, `u` is continuous with values in `H¹`, and in dimension `d ≥ 3` it lies in
-`L^{2(d+1)/(d-2)}([0, T') × E)` for every `T' < T`. If the forcing
-`-m²u(t) - μ|u(t)|^{p-1}u(t)` is, at every `t ∈ [0, T)`, the value `G(t)` of a continuous curve `G`
-in `L²`, then `(u, v)` is an energy-class solution of
-`∂ₜ²u - Δu + m²u + μ|u|^{p-1}u = 0` on `[0, T)` if and only if, on `[0, T)`,
+/-- *Energy solutions are the solutions of Duhamel's formula*, for continuous forcing in $`L^2`. Let
+$`(u, v)` be an energy-class curve on $`[0, T)`: {lean}`u` has derivative {lean}`v` in $`L^2`,
+{lean}`v` is continuous, {lean}`u` is continuous with values in $`H^1`, and in dimension $`d \ge 3`
+it lies in $`L^{2(d+1)/(d-2)}([0, T') \times E)` for every $`T' < T`. If the forcing
+$`-m^2u(t) - \mu|u(t)|^{p-1}u(t)` is, at every $`t \in [0, T)`, the value $`G(t)` of a continuous
+curve {lean}`G` in $`L^2`, then $`(u, v)` is an energy-class solution of
+$`\partial_t^2 u - \Delta u + m^2 u + \mu|u|^{p-1}u = 0` on $`[0, T)` if and only if, on $`[0, T)`,
 
-`u(t) = cos(tD) u(0) + D⁻¹ sin(tD) v(0) + ∫₀ᵗ D⁻¹ sin((t - s)D) G(s) ds`,
+$`u(t) = \cos(tD)\, u(0) + D^{-1}\sin(tD)\, v(0) + \int_0^t D^{-1}\sin((t - s)D)\, G(s)\, ds`,
 
-where `D = √(-Δ)` (`TauCeti.waveCosPropagator`, `TauCeti.waveSinPropagator`). -/
+where $`D = \sqrt{-\Delta}` ({name}`TauCeti.waveCosPropagator`, {name}`TauCeti.waveSinPropagator`).
+-/
 theorem isNLWSolution_iff_eqOn_waveDuhamelSolution {G : ℝ → Lp ℂ 2 (volume : Measure E)}
     (hG : Continuous G)
     (hGu : ∀ t ∈ Ico 0 T, (G t : E → ℂ) =ᵐ[volume]
@@ -248,9 +264,9 @@ theorem isNLWSolution_iff_eqOn_waveDuhamelSolution {G : ℝ → Lp ℂ 2 (volume
   ⟨fun hsol ↦ hsol.eqOn_waveDuhamelSolution hG hGu, fun heq ↦
     ⟨hu, hv, hH, hHc, hL, (forall_inner_toLp_eq_iff_eqOn_waveDuhamelSolution hG hGu hu).2 heq⟩⟩
 
-/-- **Energy solutions of the free wave equation are free waves.** For `m = 0` and `μ = 0`, an
-energy-class solution on `[0, T)` is `u(t) = cos(tD) u(0) + D⁻¹ sin(tD) v(0)` there, where
-`D = √(-Δ)`. -/
+/-- *Energy solutions of the free wave equation are free waves.* For $`m = 0` and $`\mu = 0`, an
+energy-class solution on $`[0, T)` is $`u(t) = \cos(tD)\, u(0) + D^{-1}\sin(tD)\, v(0)` there, where
+$`D = \sqrt{-\Delta}`. -/
 theorem IsNLWSolution.eqOn_waveCosPropagator_add_waveSinPropagator
     (hu : IsNLWSolution 0 0 p T u v) :
     EqOn u (fun t ↦ waveCosPropagator ℂ t (u 0) + waveSinPropagator ℂ t (v 0)) (Ico 0 T) := by

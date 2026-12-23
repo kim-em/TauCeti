@@ -11,42 +11,54 @@ import TauCeti.Analysis.Distribution.TestFunction.Inner
 import TauCeti.Analysis.Sobolev.WeakDeriv.Divergence.IntegrationByParts
 import TauCeti.LinearAlgebra.Trace.Complex
 import TauCeti.MeasureTheory.Function.LocallyIntegrable
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Integration by parts and weak solutions for the gauge-fixed vortex operator
 
 This file proves the Green identities and integration-by-parts formulas showing that
-`gaugeAdjoint` (`d₀*`) and `gaugeFixedAdjoint` (`L_x*`) are the formal `L²` adjoints of
-`gaugeDirection` (`d₀`) and `gaugeFixedOperator` (`L_x`), together with the resulting
-equivalence of `C¹` weak and classical solutions of `L_x y = f`.
+{forward_lean (ns := TauCeti.Vortex)}`gaugeAdjoint` ($`d_0^*`) and
+{forward_lean (ns := TauCeti.Vortex)}`gaugeFixedAdjoint` ($`L_x^*`) are the formal $`L^2` adjoints
+of {forward_lean (ns := TauCeti.Vortex)}`gaugeDirection` ($`d_0`) and
+{forward_lean (ns := TauCeti.Vortex)}`gaugeFixedOperator` ($`L_x`), together with the resulting
+equivalence of $`C^1` weak and classical solutions of $`L_x y = f`.
 
 ## Main results
 
-* `integral_mul_gaugeAdjoint` and `integral_inner_gaugeFixedOperator`: the integration-by-parts
-  identities `∫ f d₀* y = ∫ ⟪d₀ f, y⟫` and `∫ ⟪L_x y, η⟫ = ∫ ⟪y, L_x* η⟫`, for `C¹` data with one
+* {forward (full := TauCeti.Vortex.integral_mul_gaugeAdjoint)}`integral_mul_gaugeAdjoint` and
+  {forward (full := TauCeti.Vortex.integral_inner_gaugeFixedOperator)}`integral_inner_gaugeFixedOperator`:
+  the integration-by-parts identities $`\int f\, d_0^* y = \int \langle d_0 f, y \rangle` and
+  $`\int \langle L_x y, \eta \rangle = \int \langle y, L_x^* \eta \rangle`, for $`C^1` data with one
   factor compactly supported and any additive Haar measure. The first also holds without compact
-  support when the currents `f y₀`, `f y₁` and their derivatives are integrable
-  (`integral_mul_gaugeAdjoint_of_integrable`), in particular for differentiable data square
-  integrable together with their first derivatives (`integral_mul_gaugeAdjoint_of_memLp`).
-  The divergence terms of the pointwise Green identity of `L_x` are discarded by
-  `integral_eq_of_eq_add_fderiv_pair_of_hasCompactSupport`, for any pair of `C¹` fields one of
-  which is compactly supported.
-* `integral_inner_gaugeDirection_eq_zero`: `∫ ⟪d₀ u, y⟫ = 0` when `d₀* y = 0` and `u`, `d₀ u`,
-  `y` are square integrable, with no support condition on `u`.
-* `integrable_inner_gaugeFixedAdjoint` and `integral_inner_gaugeFixedAdjoint_eq_zero`: the
-  pairing `⟪y, L_x* η⟫` with a compactly supported `C¹` field `η` is integrable, and it integrates
-  to zero when `L_x y = 0`.
-* `gaugeFixedOperator_ae_eq_of_integral_inner_gaugeFixedAdjoint_eq`: a `C¹` weak solution of
-  `L_x y = g`, tested against smooth compactly supported fields, solves it almost everywhere, by
-  integration by parts and the fundamental lemma of the calculus of variations
-  (`TauCeti.ae_eq_of_forall_integral_inner_eq`).
-* `forall_integral_inner_gaugeFixedAdjoint_eq_iff`: a `C¹` field is a weak solution of
-  `L_x y = f`, for continuous `f`, exactly when it is a classical solution.
+  support when the currents $`f y_0`, $`f y_1` and their derivatives are integrable
+  ({forward (full := TauCeti.Vortex.integral_mul_gaugeAdjoint_of_integrable)}`integral_mul_gaugeAdjoint_of_integrable`),
+  in particular for differentiable data square integrable together with their first derivatives
+  ({forward (full := TauCeti.Vortex.integral_mul_gaugeAdjoint_of_memLp)}`integral_mul_gaugeAdjoint_of_memLp`).
+  The divergence terms of the pointwise Green identity of $`L_x` are discarded by
+  {forward (full := TauCeti.Vortex.integral_eq_of_eq_add_fderiv_pair_of_hasCompactSupport)}`integral_eq_of_eq_add_fderiv_pair_of_hasCompactSupport`,
+  for any pair of $`C^1` fields one of which is compactly supported.
+* {forward (full := TauCeti.Vortex.integral_inner_gaugeDirection_eq_zero)}`integral_inner_gaugeDirection_eq_zero`:
+  $`\int \langle d_0 u, y \rangle = 0` when $`d_0^* y = 0` and $`u`, $`d_0 u`, $`y` are square
+  integrable, with no support condition on $`u`.
+* {forward (full := TauCeti.Vortex.integrable_inner_gaugeFixedAdjoint)}`integrable_inner_gaugeFixedAdjoint`
+  and
+  {forward (full := TauCeti.Vortex.integral_inner_gaugeFixedAdjoint_eq_zero)}`integral_inner_gaugeFixedAdjoint_eq_zero`:
+  the pairing $`\langle y, L_x^* \eta \rangle` with a compactly supported $`C^1` field $`\eta` is
+  integrable, and it integrates to zero when $`L_x y = 0`.
+* {forward (full := TauCeti.Vortex.gaugeFixedOperator_ae_eq_of_integral_inner_gaugeFixedAdjoint_eq)}`gaugeFixedOperator_ae_eq_of_integral_inner_gaugeFixedAdjoint_eq`:
+  a $`C^1` weak solution of $`L_x y = g`, tested against smooth compactly supported fields, solves
+  it almost everywhere, by integration by parts and the fundamental lemma of the calculus of
+  variations ({name}`TauCeti.ae_eq_of_forall_integral_inner_eq`).
+* {forward (full := TauCeti.Vortex.forall_integral_inner_gaugeFixedAdjoint_eq_iff)}`forall_integral_inner_gaugeFixedAdjoint_eq_iff`:
+  a $`C^1` field is a weak solution of $`L_x y = f`, for continuous $`f`, exactly when it is a
+  classical solution.
 
 ## References
 
-* A. Jaffe and C. H. Taubes, *Vortices and Monopoles*, Progress in Physics 2, Birkhäuser, 1980.
-* C. H. Taubes, *Arbitrary N-vortex solutions to the first order Ginzburg–Landau equations*,
+* A. Jaffe and C. H. Taubes, _Vortices and Monopoles_, Progress in Physics 2, Birkhäuser, 1980.
+* C. H. Taubes, _Arbitrary N-vortex solutions to the first order Ginzburg–Landau equations_,
   Comm. Math. Phys. 72 (1980), 277--292.
 -/
 
@@ -61,7 +73,8 @@ open scoped RealInnerProductSpace
 
 variable {μ : Measure ℂ} [μ.IsAddHaarMeasure]
 
-/-- The pointwise Green identity for `d₀*`: `f d₀* y - ⟪d₀ f, y⟫ = ∂₁ (f y₀) + ∂₂ (f y₁)`. -/
+/-- The pointwise Green identity for $`d_0^*`:
+$`f\, d_0^* y - \langle d_0 f, y \rangle = \partial_1 (f y_0) + \partial_2 (f y_1)`. -/
 theorem mul_gaugeAdjoint_eq {x y : ℂ → EuclideanSpace ℝ (Fin 4)} {f : ℂ → ℝ} {z : ℂ}
     (hy : DifferentiableAt ℝ y z) (hf : DifferentiableAt ℝ f z) :
     f z * gaugeAdjoint x y z = ⟪gaugeDirection x f z, y z⟫ +
@@ -71,8 +84,9 @@ theorem mul_gaugeAdjoint_eq {x y : ℂ → EuclideanSpace ℝ (Fin 4)} {f : ℂ 
   simp (disch := fun_prop) [PiLp.inner_apply, Fin.sum_univ_four, fderiv_fun_mul]
   ring
 
-/-- The pointwise Green identity for `L_x`: `⟪L_x y, η⟫ - ⟪y, L_x* η⟫` is the divergence
-`∂₁ V₁ + ∂₂ V₂` of an explicit bilinear current. -/
+/-- The pointwise Green identity for $`L_x`:
+$`\langle L_x y, \eta \rangle - \langle y, L_x^* \eta \rangle` is the divergence
+$`\partial_1 V_1 + \partial_2 V_2` of an explicit bilinear current. -/
 private theorem inner_gaugeFixedOperator_eq {x y η : ℂ → EuclideanSpace ℝ (Fin 4)} {z : ℂ}
     (hy : DifferentiableAt ℝ y z) (hη : DifferentiableAt ℝ η z) :
     ⟪gaugeFixedOperator x y z, η z⟫ = ⟪y z, gaugeFixedAdjoint x η z⟫ +
@@ -86,10 +100,11 @@ private theorem inner_gaugeFixedOperator_eq {x y η : ℂ → EuclideanSpace ℝ
     fderiv_fun_add, fderiv_fun_sub]
   ring
 
-/-- **Integrating a Green identity of the gauge action, for integrable data.** If
-`F = G + ∂₁ (f y₀) + ∂₂ (f y₁)` pointwise for a differentiable variation `y` and a differentiable
-phase `f` such that the currents `f y₀`, `f y₁` and their derivatives `∂₁ (f y₀)`, `∂₂ (f y₁)` are
-integrable, then `∫ F = ∫ G`. When `F` is not integrable, both integrals are zero. -/
+/-- *Integrating a Green identity of the gauge action, for integrable data.* If
+$`F = G + \partial_1 (f y_0) + \partial_2 (f y_1)` pointwise for a differentiable variation
+{lean}`y` and a differentiable phase {lean}`f` such that the currents $`f y_0`, $`f y_1` and their
+derivatives $`\partial_1 (f y_0)`, $`\partial_2 (f y_1)` are integrable, then $`\int F = \int G`.
+When {lean}`F` is not integrable, both integrals are zero. -/
 theorem integral_eq_of_eq_add_fderiv_mul_of_integrable {y : ℂ → EuclideanSpace ℝ (Fin 4)}
     {f F G : ℂ → ℝ} (hy : Differentiable ℝ y) (hf : Differentiable ℝ f)
     (h₀ : Integrable (fun z ↦ f z * y z 0) μ) (h₁ : Integrable (fun z ↦ f z * y z 1) μ)
@@ -115,9 +130,9 @@ theorem integral_eq_of_eq_add_fderiv_mul_of_integrable {y : ℂ → EuclideanSpa
     exact hmain (((hn.add h₁').add h₀').congr
       (ae_of_all _ fun z ↦ by simp only [Pi.add_apply]; ring))
 
-/-- **Integrating a Green identity of the gauge action**: if `F = G + ∂₁ (f y₀) + ∂₂ (f y₁)`
-pointwise for a `C¹` variation `y` and a compactly supported `C¹` phase `f`, then
-`∫ F = ∫ G`. -/
+/-- *Integrating a Green identity of the gauge action*: if
+$`F = G + \partial_1 (f y_0) + \partial_2 (f y_1)` pointwise for a $`C^1` variation {lean}`y` and a
+compactly supported $`C^1` phase {lean}`f`, then $`\int F = \int G`. -/
 theorem integral_eq_of_eq_add_fderiv_mul_of_hasCompactSupport
     {y : ℂ → EuclideanSpace ℝ (Fin 4)} {f F G : ℂ → ℝ}
     (hy : ContDiff ℝ 1 y) (hf : ContDiff ℝ 1 f) (hfc : HasCompactSupport f)
@@ -133,10 +148,11 @@ theorem integral_eq_of_eq_add_fderiv_mul_of_hasCompactSupport
     (integrable_fderiv_apply_of_hasCompactSupport (hg 0) (hgc 0) 1)
     (integrable_fderiv_apply_of_hasCompactSupport (hg 1) (hgc 1) I) hFG
 
-/-- **`d₀*` is the formal adjoint of the infinitesimal gauge action, for integrable data**:
-`∫ f d₀* y = ∫ ⟪d₀ f, y⟫` for a field `x`, a differentiable variation `y` and a differentiable
-phase `f` such that the currents `f y₀`, `f y₁` and their derivatives `∂₁ (f y₀)`, `∂₂ (f y₁)` are
-integrable. When `f d₀* y` is not integrable, both integrals are zero. -/
+/-- *$`d_0^*` is the formal adjoint of the infinitesimal gauge action, for integrable data*:
+$`\int f\, d_0^* y = \int \langle d_0 f, y \rangle` for a field {lean}`x`, a differentiable
+variation {lean}`y` and a differentiable phase {lean}`f` such that the currents $`f y_0`, $`f y_1`
+and their derivatives $`\partial_1 (f y_0)`, $`\partial_2 (f y_1)` are integrable. When $`f d_0^* y`
+is not integrable, both integrals are zero. -/
 theorem integral_mul_gaugeAdjoint_of_integrable {x y : ℂ → EuclideanSpace ℝ (Fin 4)} {f : ℂ → ℝ}
     (hy : Differentiable ℝ y) (hf : Differentiable ℝ f)
     (h₀ : Integrable (fun z ↦ f z * y z 0) μ) (h₁ : Integrable (fun z ↦ f z * y z 1) μ)
@@ -146,21 +162,23 @@ theorem integral_mul_gaugeAdjoint_of_integrable {x y : ℂ → EuclideanSpace �
   integral_eq_of_eq_add_fderiv_mul_of_integrable hy hf h₀ h₁ h₀' h₁' fun z ↦
     mul_gaugeAdjoint_eq (hy z) (hf z)
 
-/-- **`d₀*` is the formal adjoint of the infinitesimal gauge action**: `∫ f d₀* y = ∫ ⟪d₀ f, y⟫`
-for a field `x`, a `C¹` variation `y` and a compactly supported `C¹` phase `f`. When `x` is
-not continuous, both integrals may be zero because `f d₀* y` is not integrable. -/
+/-- *$`d_0^*` is the formal adjoint of the infinitesimal gauge action*:
+$`\int f\, d_0^* y = \int \langle d_0 f, y \rangle` for a field {lean}`x`, a $`C^1` variation
+{lean}`y` and a compactly supported $`C^1` phase {lean}`f`. When {lean}`x` is not continuous, both
+integrals may be zero because $`f d_0^* y` is not integrable. -/
 theorem integral_mul_gaugeAdjoint {x y : ℂ → EuclideanSpace ℝ (Fin 4)} {f : ℂ → ℝ}
     (hy : ContDiff ℝ 1 y) (hf : ContDiff ℝ 1 f) (hfc : HasCompactSupport f) :
     ∫ z, f z * gaugeAdjoint x y z ∂μ = ∫ z, ⟪gaugeDirection x f z, y z⟫ ∂μ :=
   integral_eq_of_eq_add_fderiv_mul_of_hasCompactSupport hy hf hfc fun z ↦
     mul_gaugeAdjoint_eq (hy.differentiable one_ne_zero z) (hf.differentiable one_ne_zero z)
 
-/-- **`d₀*` is the formal adjoint of the infinitesimal gauge action on square-integrable data**:
-`∫ f d₀* y = ∫ ⟪d₀ f, y⟫` for a field `x`, a differentiable phase `f` and a differentiable
-variation `y` which are square integrable together with their first directional derivatives, as
-are the `C¹` elements of `H¹`. Unlike `integral_mul_gaugeAdjoint`, neither factor need have
-compact support. When `x` is unbounded (or not continuous), `f d₀* y` need not be integrable and
-both integrals may be zero; for bounded continuous `x` both sides are genuine integrals. -/
+/-- *$`d_0^*` is the formal adjoint of the infinitesimal gauge action on square-integrable data*:
+$`\int f\, d_0^* y = \int \langle d_0 f, y \rangle` for a field {lean}`x`, a differentiable phase
+{lean}`f` and a differentiable variation {lean}`y` which are square integrable together with their
+first directional derivatives, as are the $`C^1` elements of $`H^1`. Unlike
+{name}`integral_mul_gaugeAdjoint`, neither factor need have compact support. When {lean}`x` is
+unbounded (or not continuous), $`f d_0^* y` need not be integrable and both integrals may be zero;
+for bounded continuous {lean}`x` both sides are genuine integrals. -/
 theorem integral_mul_gaugeAdjoint_of_memLp {x y : ℂ → EuclideanSpace ℝ (Fin 4)} {f : ℂ → ℝ}
     (hy : Differentiable ℝ y) (hf : Differentiable ℝ f) (hy₂ : MemLp y 2 μ)
     (hdy : ∀ i v, MemLp (fun z ↦ fderiv ℝ (fun w ↦ y w i) z v) 2 μ) (hf₂ : MemLp f 2 μ)
@@ -182,12 +200,12 @@ theorem integral_mul_gaugeAdjoint_of_memLp {x y : ℂ → EuclideanSpace ℝ (Fi
   exact integral_mul_gaugeAdjoint_of_integrable hy hf (hf₂.integrable_mul (hy₂i 0))
     (hf₂.integrable_mul (hy₂i 1)) (hdiv 0 1) (hdiv 1 I)
 
-/-- **Infinitesimal gauge transformations are `L²`-orthogonal to the Coulomb slice.** Let `y` be a
-square-integrable `C¹` variation with `d₀* y = 0` at a field `x`, and let `u` be a square-integrable
-`C¹` phase whose infinitesimal gauge transformation `d₀ u` is square integrable. Then
-`∫ ⟪d₀ u, y⟫ = 0`. For compactly supported `u` this is the formal adjointness
-`TauCeti.Vortex.integral_mul_gaugeAdjoint`; no decay of `u` beyond square integrability is
-assumed. -/
+/-- *Infinitesimal gauge transformations are $`L^2`-orthogonal to the Coulomb slice.* Let {lean}`y`
+be a square-integrable $`C^1` variation with $`d_0^* y = 0` at a field {lean}`x`, and let {lean}`u`
+be a square-integrable $`C^1` phase whose infinitesimal gauge transformation $`d_0 u` is square
+integrable. Then $`\int \langle d_0 u, y \rangle = 0`. For compactly supported {lean}`u` this is the
+formal adjointness {name}`TauCeti.Vortex.integral_mul_gaugeAdjoint`; no decay of {lean}`u` beyond
+square integrability is assumed. -/
 theorem integral_inner_gaugeDirection_eq_zero {x y : ℂ → EuclideanSpace ℝ (Fin 4)} {u : ℂ → ℝ}
     (hy : ContDiff ℝ 1 y) (hy₂ : MemLp y 2) (hyd : ∀ z, gaugeAdjoint x y z = 0)
     (hu : ContDiff ℝ 1 u) (hu₂ : MemLp u 2) (hdu : MemLp (gaugeDirection x u) 2) :
@@ -244,11 +262,12 @@ theorem integral_inner_gaugeDirection_eq_zero {x y : ℂ → EuclideanSpace ℝ 
     integral_sub (f := fun z ↦ -fderiv ℝ u z ((L ∘ y) z)) hDuY.neg hug, integral_neg, key,
     neg_neg, sub_self]
 
-/-- **Integrating a Green identity of the gauge-fixed operator.** If
-`F = G + ∂₁ V₁ + ∂₂ V₂` pointwise, where `V₁ = y₀ η₀ - y₁ η₁ + y₂ η₂ + y₃ η₃` and
-`V₂ = y₁ η₀ + y₀ η₁ - y₃ η₂ + y₂ η₃` are the currents of the pointwise Green identity of `L_x`
-for `C¹` fields `y`, `η`, one of which is compactly supported, then `∫ F = ∫ G`. When `F` is not
-integrable, both integrals are zero. -/
+/-- *Integrating a Green identity of the gauge-fixed operator.* If
+$`F = G + \partial_1 V_1 + \partial_2 V_2` pointwise, where
+$`V_1 = y_0 \eta_0 - y_1 \eta_1 + y_2 \eta_2 + y_3 \eta_3` and
+$`V_2 = y_1 \eta_0 + y_0 \eta_1 - y_3 \eta_2 + y_2 \eta_3` are the currents of the pointwise Green
+identity of $`L_x` for $`C^1` fields {lean}`y`, {lean}`η`, one of which is compactly supported, then
+$`\int F = \int G`. When {lean}`F` is not integrable, both integrals are zero. -/
 theorem integral_eq_of_eq_add_fderiv_pair_of_hasCompactSupport
     {y η : ℂ → EuclideanSpace ℝ (Fin 4)} {F G : ℂ → ℝ}
     (hy : ContDiff ℝ 1 y) (hη : ContDiff ℝ 1 η)
@@ -299,9 +318,11 @@ theorem integral_eq_of_eq_add_fderiv_pair_of_hasCompactSupport
     exact hmain (((hn.sub (hint V₂ hV₂ hV₂c I)).sub (hint V₁ hV₁ hV₁c 1)).congr
       (ae_of_all _ fun z ↦ by simp only [Pi.sub_apply]; ring))
 
-/-- **`L_x*` is the formal adjoint of the gauge-fixed operator**: `∫ ⟪L_x y, η⟫ = ∫ ⟪y, L_x* η⟫`
-for a field `x` and `C¹` fields `y`, `η`, one of which is compactly supported. When `x` is not
-continuous, both integrals may be zero because `⟪y, L_x* η⟫` is not integrable. -/
+/-- *$`L_x^*` is the formal adjoint of the gauge-fixed operator*:
+$`\int \langle L_x y, \eta \rangle = \int \langle y, L_x^* \eta \rangle` for a field {lean}`x` and
+$`C^1` fields {lean}`y`, {lean}`η`, one of which is compactly supported. When {lean}`x` is not
+continuous, both integrals may be zero because $`\langle y, L_x^* \eta \rangle` is not integrable.
+-/
 theorem integral_inner_gaugeFixedOperator {x y η : ℂ → EuclideanSpace ℝ (Fin 4)}
     (hy : ContDiff ℝ 1 y) (hη : ContDiff ℝ 1 η)
     (hc : HasCompactSupport y ∨ HasCompactSupport η) :
@@ -310,8 +331,8 @@ theorem integral_inner_gaugeFixedOperator {x y η : ℂ → EuclideanSpace ℝ (
     inner_gaugeFixedOperator_eq (hy.differentiable one_ne_zero z)
       (hη.differentiable one_ne_zero z)
 
-/-- For a continuous field `x`, the pairing `⟪y, L_x* η⟫` of a continuous field `y` with `L_x*` of
-a compactly supported `C¹` field `η` is integrable. -/
+/-- For a continuous field {lean}`x`, the pairing $`\langle y, L_x^* \eta \rangle` of a continuous
+field {lean}`y` with $`L_x^*` of a compactly supported $`C^1` field {lean}`η` is integrable. -/
 theorem integrable_inner_gaugeFixedAdjoint {x y η : ℂ → EuclideanSpace ℝ (Fin 4)}
     (hx : Continuous x) (hy : Continuous y) (hη : ContDiff ℝ 1 η) (hηc : HasCompactSupport η) :
     Integrable (fun z ↦ ⟪y z, gaugeFixedAdjoint x η z⟫) μ :=
@@ -319,8 +340,9 @@ theorem integrable_inner_gaugeFixedAdjoint {x y η : ℂ → EuclideanSpace ℝ 
     ((hasCompactSupport_gaugeFixedAdjoint (x := x) hηc).mono fun z hz h0 ↦
       hz (by simp only [h0, inner_zero_right]))
 
-/-- If `L_x y = 0`, then `∫ ⟪y, L_x* η⟫ = 0` for `C¹` fields `y`, `η`, one of which is compactly
-supported: by `integral_inner_gaugeFixedOperator`, the integral equals `∫ ⟪L_x y, η⟫`. -/
+/-- If $`L_x y = 0`, then $`\int \langle y, L_x^* \eta \rangle = 0` for $`C^1` fields {lean}`y`,
+{lean}`η`, one of which is compactly supported: by {name}`integral_inner_gaugeFixedOperator`, the
+integral equals $`\int \langle L_x y, \eta \rangle`. -/
 theorem integral_inner_gaugeFixedAdjoint_eq_zero {x y η : ℂ → EuclideanSpace ℝ (Fin 4)}
     (hy : ContDiff ℝ 1 y) (hη : ContDiff ℝ 1 η) (hc : HasCompactSupport y ∨ HasCompactSupport η)
     (hLy : ∀ z, gaugeFixedOperator x y z = 0) :
@@ -329,9 +351,10 @@ theorem integral_inner_gaugeFixedAdjoint_eq_zero {x y η : ℂ → EuclideanSpac
   simp [hLy]
 
 open scoped ContDiff in
-/-- **`C¹` weak solutions are classical.** Let `x` be continuous, `y` a `C¹` field and `g` locally
-integrable for an additive Haar measure `μ`. If `∫ ⟪y, L_x* η⟫ = ∫ ⟪g, η⟫` for every smooth
-compactly supported test field `η`, then `L_x y = g` almost everywhere. -/
+/-- *$`C^1` weak solutions are classical.* Let {lean}`x` be continuous, {lean}`y` a $`C^1` field and
+{lean}`g` locally integrable for an additive Haar measure {lean}`μ`. If
+$`\int \langle y, L_x^* \eta \rangle = \int \langle g, \eta \rangle` for every smooth compactly
+supported test field $`\eta`, then $`L_x y = g` almost everywhere. -/
 theorem gaugeFixedOperator_ae_eq_of_integral_inner_gaugeFixedAdjoint_eq
     {x y g : ℂ → EuclideanSpace ℝ (Fin 4)} (hx : Continuous x) (hy : ContDiff ℝ 1 y)
     (hg : LocallyIntegrable g μ)
@@ -349,10 +372,10 @@ theorem gaugeFixedOperator_ae_eq_of_integral_inner_gaugeFixedAdjoint_eq
   exact hweak φ φ.contDiff φ.hasCompactSupport
 
 open scoped ContDiff in
-/-- **Weak solutions in `C¹` are classical.** Let `x` be a continuous field, `y` a `C¹` field
-and `f` a continuous field. Then `y` is a weak solution of `L_x y = f`,
-`∫ ⟪y, L_x* η⟫ = ∫ ⟪f, η⟫` for every smooth compactly supported `η`, exactly when
-`L_x y = f` everywhere. -/
+/-- *Weak solutions in $`C^1` are classical.* Let {lean}`x` be a continuous field, {lean}`y` a
+$`C^1` field and {lean}`f` a continuous field. Then {lean}`y` is a weak solution of $`L_x y = f`,
+$`\int \langle y, L_x^* \eta \rangle = \int \langle f, \eta \rangle` for every smooth compactly
+supported $`\eta`, exactly when $`L_x y = f` everywhere. -/
 theorem forall_integral_inner_gaugeFixedAdjoint_eq_iff {x y f : ℂ → EuclideanSpace ℝ (Fin 4)}
     (hx : Continuous x) (hy : ContDiff ℝ 1 y) (hf : Continuous f) :
     (∀ η : ℂ → EuclideanSpace ℝ (Fin 4), ContDiff ℝ ∞ η → HasCompactSupport η →

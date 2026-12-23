@@ -8,6 +8,8 @@ module
 public import TauCeti.Analysis.PDE.Vortex.FramedGauge.Basic
 public import TauCeti.Analysis.PDE.Vortex.Uniqueness
 
+set_option doc.verso true
+
 /-!
 # Uniqueness in the smooth framed gauge group
 
@@ -23,8 +25,8 @@ the nonvanishing factor from equality of zero divisors is a separate local analy
 
 ## References
 
-* A. Jaffe and C. H. Taubes, *Vortices and Monopoles*, Birkhäuser, 1980, Chapter III.
-* C. H. Taubes, *Arbitrary N-vortex solutions to the first order Ginzburg-Landau equations*,
+* A. Jaffe and C. H. Taubes, _Vortices and Monopoles_, Birkhäuser, 1980, Chapter III.
+* C. H. Taubes, _Arbitrary N-vortex solutions to the first order Ginzburg-Landau equations_,
   Comm. Math. Phys. 72 (1980), 277–292.
 -/
 

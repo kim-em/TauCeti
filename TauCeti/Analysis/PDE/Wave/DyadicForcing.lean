@@ -14,108 +14,117 @@ import TauCeti.Analysis.SpecificLimits.DyadicSum
 import TauCeti.Analysis.PDE.Wave.WeakSolution
 import TauCeti.MeasureTheory.Function.Lp.InfiniteSum
 import TauCeti.MeasureTheory.Function.Lp.MixedNorm.Series
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The retarded wave integral of a forcing term given by its dyadic blocks
 
-On a nontrivial real inner product space `E` of dimension `n`, let `D = √(-Δ)` and let `Pⱼ`,
-`j ∈ ℤ`, be the homogeneous Littlewood–Paley blocks built from a bump function `φ`. For an
-integrable forcing term `F : ℝ → L²(E)` the solution of `∂ₜ²u - Δu = F` with zero data at
-`t = -∞` is the retarded Duhamel integral `u(t) = ∫_{s < t} D⁻¹ sin((t - s)D) F(s) ds`
-(`TauCeti.waveSinPropagator`), and for wave-admissible pairs `(q, r)` and `(q₁, r₁)`, with Hölder
-conjugates `p₁` and `r₁'` of `q₁` and `r₁`, it satisfies the retarded Strichartz estimate
+On a nontrivial real inner product space $`E` of dimension $`n`, let $`D = \sqrt{-\Delta}` and let
+$`P_j`, $`j \in \mathbb{Z}`, be the homogeneous Littlewood–Paley blocks built from a bump function
+$`\varphi`. For an integrable forcing term $`F : \mathbb{R} \to L^2(E)` the solution of
+$`\partial_t^2 u - \Delta u = F` with zero data at $`t = -\infty` is the retarded Duhamel integral
+$`u(t) = \int_{s < t} D^{-1} \sin((t - s)D) F(s) ds` ({name}`TauCeti.waveSinPropagator`), and for
+wave-admissible pairs $`(q, r)` and $`(q_1, r_1)`, with Hölder conjugates $`p_1` and $`r_1'` of
+$`q_1` and $`r_1`, it satisfies the retarded Strichartz estimate
 
-`‖u‖_{L^q_t L^r_x} ≤ C ∑ⱼ 2^{jσ} ‖Pⱼ F‖_{L^{p₁}_t L^{r₁'}_x}`, `σ = γ + γ₁ - 1`,
+$`\|u\|_{L^q_t L^r_x} \le C \sum_j 2^{j\sigma} \|P_j F\|_{L^{p_1}_t L^{r_1'}_x}`,
+$`\sigma = \gamma + \gamma_1 - 1`,
 
-where `γ` and `γ₁` are the scaling-critical regularities of the two pairs
-(`ContDiffBump.exists_eLpNorm_eLpNorm_setIntegral_Iio_waveSinPropagator_sub_le_tsum`). The right
-side only involves the blocks of `F`, and it is finite for forcing terms that are not functions with
-values in `L²`.
+where $`\gamma` and $`\gamma_1` are the scaling-critical regularities of the two pairs
+({name}`ContDiffBump.exists_eLpNorm_eLpNorm_setIntegral_Iio_waveSinPropagator_sub_le_tsum`). The
+right side only involves the blocks of $`F`, and it is finite for forcing terms that are not
+functions with values in $`L^2`.
 
-This file treats such forcing terms: `F(s)` is a tempered distribution for every time `s`, and it
-is known only through its blocks `Gⱼ(s) = Pⱼ F(s)`, which are assumed to be functions in `L²(E)`,
-integrable in time, with
+This file treats such forcing terms: $`F(s)` is a tempered distribution for every time $`s`, and it
+is known only through its blocks $`G_j(s) = P_j F(s)`, which are assumed to be functions in
+$`L^2(E)`, integrable in time, with
 
-`∑ⱼ 2^{jσ} ‖Gⱼ‖_{L^{p₁}_t L^{r₁'}_x} < ∞`.
+$`\sum_j 2^{j\sigma} \|G_j\|_{L^{p_1}_t L^{r_1'}_x} < \infty`.
 
-The retarded integral of `F` itself has no a priori meaning, but each block has one, and the file
+The retarded integral of $`F` itself has no a priori meaning, but each block has one, and the file
 shows that the dyadic series of the retarded integrals of the blocks
 
-`∑ⱼ ∫_{s < t} D⁻¹ sin((t - s)D) Gⱼ(s) ds`
+$`\sum_j \int_{s < t} D^{-1} \sin((t - s)D) G_j(s) ds`
 
-converges: there is `U : ℝ → L^r`, determined for almost every `t`, such that the partial sums
-converge to `U(t)` in `L^r` for almost every time `t` and to `U` in `L^q_t L^r_x`, with the
-retarded Strichartz estimate
+converges: there is $`U : \mathbb{R} \to L^r`, determined for almost every $`t`, such that the
+partial sums converge to $`U(t)` in $`L^r` for almost every time $`t` and to $`U` in $`L^q_t L^r_x`,
+with the retarded Strichartz estimate
 
-`‖U‖_{L^q_t L^r_x} ≤ C ∑ⱼ 2^{jσ} ‖Gⱼ‖_{L^{p₁}_t L^{r₁'}_x}`
+$`\|U\|_{L^q_t L^r_x} \le C \sum_j 2^{j\sigma} \|G_j\|_{L^{p_1}_t L^{r_1'}_x}`
 
-and `C` independent of `F`. This holds at the wave-admissible pairs `(q, r)` with `2 ≤ q < ∞`, the
-time exponent `2` in dimension `n ≥ 4` only
-(`ContDiffBump.exists_tendsto_eLpNorm_eLpNorm_sub_sum_setIntegral_Iio_waveSinPropagator_sub`), and
-at the pairs `(∞, r)`, `2 ≤ r ≤ ∞`, with `γ = n / 2 - n / r`
-(`ContDiffBump.exists_tendsto_eLpNorm_top_eLpNorm_sub_sum_setIntegral_Iio_waveSinPropagator_sub`);
-at `(∞, ∞)` the limit is bounded uniformly in space and time.
+and $`C` independent of $`F`. This holds at the wave-admissible pairs $`(q, r)` with
+$`2 \le q < \infty`, the time exponent $`2` in dimension $`n \ge 4` only
+({forward}`ContDiffBump.exists_tendsto_eLpNorm_eLpNorm_sub_sum_setIntegral_Iio_waveSinPropagator_sub`),
+and at the pairs $`(\infty, r)`, $`2 \le r \le \infty`, with $`\gamma = n / 2 - n / r`
+({forward}`ContDiffBump.exists_tendsto_eLpNorm_top_eLpNorm_sub_sum_setIntegral_Iio_waveSinPropagator_sub`);
+at $`(\infty, \infty)` the limit is bounded uniformly in space and time.
 
-Every such limit solves `∂ₜ²U - ΔU = ∑ⱼ Gⱼ` in the sense of distributions, tested against products
-`θ(t) ψ(x)` of a compactly supported `C²` function of time and a Schwartz function: the series
-`∑ⱼ ∫ θ(t) ∫ conj (ψ(x)) Gⱼ(t)(x) dx dt` converges, with sum
+Every such limit solves $`\partial_t^2 U - \Delta U = \sum_j G_j` in the sense of distributions,
+tested against products $`\theta(t) \psi(x)` of a compactly supported $`C^2` function of time and a
+Schwartz function: the series
+$`\sum_j \int \theta(t) \int \operatorname{conj}(\psi(x)) G_j(t)(x) dx dt` converges, with sum
 
-`∫ θ''(t) ∫ conj (ψ(x)) U(t)(x) dx dt - ∫ θ(t) ∫ conj (Δψ(x)) U(t)(x) dx dt`
+$`\int \theta''(t) \int \operatorname{conj}(\psi(x)) U(t)(x) dx dt - \int \theta(t) \int \operatorname{conj}(\Delta\psi(x)) U(t)(x) dx dt`
 
-(`hasSum_integral_mul_integral_inner_of_tendsto_sum_setIntegral_Iio_waveSinPropagator_sub` in the
-namespace `ContDiffBump`). The forcing enters through its blocks only, since they determine `F`
-only modulo distributions with spectrum at the origin. Each block is frequency-localized away from
-the origin, so `s ↦ D⁻¹ sin (sD) Gⱼ(s)` is integrable
-(`ContDiffBump.integrable_waveSinPropagator_apply_of_eq_homogeneousLittlewoodPaleyBlock`), and the
-theorem is the case of dyadic blocks of
-`TauCeti.hasSum_integral_mul_integral_inner_of_tendsto_sum_setIntegral_Iio_waveSinPropagator_sub`:
-the retarded integral of each `Gⱼ` solves the wave equation with forcing `Gⱼ`
-(`TauCeti.integral_deriv_deriv_mul_inner_setIntegral_Iio_waveSinPropagator_sub`), and both sides of
-the tested equation pass to the limit in mixed norm
-(`TauCeti.tendsto_integral_mul_inner_of_tendsto_eLpNorm_eLpNorm_sub`), as for the evolutions
-of Besov data (`TauCeti.Analysis.PDE.Wave.BesovData`).
+({forward (full := ContDiffBump.hasSum_integral_mul_integral_inner_of_tendsto_sum_setIntegral_Iio_waveSinPropagator_sub)}`hasSum_integral_mul_integral_inner_of_tendsto_sum_setIntegral_Iio_waveSinPropagator_sub`
+in the namespace {name}`ContDiffBump`). The forcing enters through its blocks only, since they
+determine $`F` only modulo distributions with spectrum at the origin. Each block is
+frequency-localized away from the origin, so $`s \mapsto D^{-1} \sin(sD) G_j(s)` is integrable
+({forward}`ContDiffBump.integrable_waveSinPropagator_apply_of_eq_homogeneousLittlewoodPaleyBlock`),
+and the theorem is the case of dyadic blocks of
+{name}`TauCeti.hasSum_integral_mul_integral_inner_of_tendsto_sum_setIntegral_Iio_waveSinPropagator_sub`:
+the retarded integral of each $`G_j` solves the wave equation with forcing $`G_j`
+({name}`TauCeti.integral_deriv_deriv_mul_inner_setIntegral_Iio_waveSinPropagator_sub`), and both
+sides of the tested equation pass to the limit in mixed norm
+({name (scope := "TauCeti.MeasureTheory.Function.Lp.Duality")}`TauCeti.tendsto_integral_mul_inner_of_tendsto_eLpNorm_eLpNorm_sub`),
+as for the evolutions of Besov data ({module -checked}`TauCeti.Analysis.PDE.Wave.BesovData`).
 
-When the forcing is a function `f : ℝ → L²(E)` whose retarded integral exists at almost every
-time, any such limit agrees with that retarded integral for almost every `t`
-(`ContDiffBump.ae_ae_eq_setIntegral_Iio_waveSinPropagator_sub_of_tendsto`), so the dyadic series
-extends the retarded integral of `L²` forcing terms. This is the counterpart, for the forcing, of
-the evolutions of data in the homogeneous Besov spaces (`TauCeti.Analysis.PDE.Wave.BesovData`).
+When the forcing is a function $`f : \mathbb{R} \to L^2(E)` whose retarded integral exists at almost
+every time, any such limit agrees with that retarded integral for almost every $`t`
+({forward}`ContDiffBump.ae_ae_eq_setIntegral_Iio_waveSinPropagator_sub_of_tendsto`), so the dyadic
+series extends the retarded integral of $`L^2` forcing terms. This is the counterpart, for the
+forcing, of the evolutions of data in the homogeneous Besov spaces
+({module -checked}`TauCeti.Analysis.PDE.Wave.BesovData`).
 
 ## The argument
 
-Almost orthogonality of the blocks on `L²`
-(`TemperedDistribution.exists_fourierMultiplierCLM_eq_zero_of_eq_homogeneousLittlewoodPaleyBlock`)
-gives `L` such that `Pₖ Gⱼ(s) = Pₖ Pⱼ F(s) = 0` unless `|k - j| < L`. So the retarded Strichartz
-estimate for the `L²` forcing term `Gⱼ` has at most `2L - 1` nonzero terms, and since the blocks
-are bounded on `L^{r₁'}` uniformly in the scale
-(`ContDiffBump.eLpNorm_fourierMultiplierCLM_littlewoodPaley_le`) it bounds the retarded integral
-of `Gⱼ` by a constant times `2^{jσ} ‖Gⱼ‖_{L^{p₁}_t L^{r₁'}_x}`.
-These bounds are summable, and a series with summable mixed norms converges
-(`MeasureTheory.exists_tendsto_eLpNorm_eLpNorm_sub_sum_of_tsum_ne_top`).
+Almost orthogonality of the blocks on $`L^2`
+({name}`TemperedDistribution.exists_fourierMultiplierCLM_eq_zero_of_eq_homogeneousLittlewoodPaleyBlock`)
+gives $`L` such that $`P_k G_j(s) = P_k P_j F(s) = 0` unless $`|k - j| < L`. So the retarded
+Strichartz estimate for the $`L^2` forcing term $`G_j` has at most $`2L - 1` nonzero terms, and
+since the blocks are bounded on $`L^{r_1'}` uniformly in the scale
+({name}`ContDiffBump.eLpNorm_fourierMultiplierCLM_littlewoodPaley_le`) it bounds the retarded
+integral of $`G_j` by a constant times $`2^{j\sigma} \|G_j\|_{L^{p_1}_t L^{r_1'}_x}`. These bounds
+are summable, and a series with summable mixed norms converges
+({name}`MeasureTheory.exists_tendsto_eLpNorm_eLpNorm_sub_sum_of_tsum_ne_top`).
 
-For the comparison with `L²` forcing terms, `Pⱼ` commutes with `D⁻¹ sin((t - s)D)` and with the
-integral, so the partial sums of the series are the partial sums `∑ⱼ Pⱼ u(t)`, which converge to
-`u(t)` in `L²` (`ContDiffBump.tendsto_sum_fourierMultiplierCLM_littlewoodPaley`). Limits in `L²`
-and in `L^r` are both limits in measure, so they agree almost everywhere
-(`MeasureTheory.ae_eq_of_tendsto_eLpNorm_sub_sum_of_tendsto_sum`).
+For the comparison with $`L^2` forcing terms, $`P_j` commutes with $`D^{-1} \sin((t - s)D)` and with
+the integral, so the partial sums of the series are the partial sums $`\sum_j P_j u(t)`, which
+converge to $`u(t)` in $`L^2`
+({name}`ContDiffBump.tendsto_sum_fourierMultiplierCLM_littlewoodPaley`). Limits in $`L^2` and in
+$`L^r` are both limits in measure, so they agree almost everywhere
+({name}`MeasureTheory.ae_eq_of_tendsto_eLpNorm_sub_sum_of_tendsto_sum`).
 
 ## Main declarations
 
-* `ContDiffBump.exists_tendsto_eLpNorm_eLpNorm_sub_sum_setIntegral_Iio_waveSinPropagator_sub`: the
-  dyadic series of the retarded integrals of the blocks converges, with the retarded Strichartz
-  estimate, at the pairs with `2 ≤ q < ∞`.
-* `ContDiffBump.exists_tendsto_eLpNorm_top_eLpNorm_sub_sum_setIntegral_Iio_waveSinPropagator_sub`:
-  the same at the pairs `(∞, r)`.
-* `ContDiffBump.ae_ae_eq_setIntegral_Iio_waveSinPropagator_sub_of_tendsto`: for an `L²` forcing
-  term the sum is its retarded integral.
-* `hasSum_integral_mul_integral_inner_of_tendsto_sum_setIntegral_Iio_waveSinPropagator_sub` in the
-  namespace `ContDiffBump`: the sum solves the forced wave equation in the sense of distributions.
+* {forward}`ContDiffBump.exists_tendsto_eLpNorm_eLpNorm_sub_sum_setIntegral_Iio_waveSinPropagator_sub`:
+  the dyadic series of the retarded integrals of the blocks converges, with the retarded Strichartz
+  estimate, at the pairs with $`2 \le q < \infty`.
+* {forward}`ContDiffBump.exists_tendsto_eLpNorm_top_eLpNorm_sub_sum_setIntegral_Iio_waveSinPropagator_sub`:
+  the same at the pairs $`(\infty, r)`.
+* {forward}`ContDiffBump.ae_ae_eq_setIntegral_Iio_waveSinPropagator_sub_of_tendsto`: for an $`L^2`
+  forcing term the sum is its retarded integral.
+* {forward (full := ContDiffBump.hasSum_integral_mul_integral_inner_of_tendsto_sum_setIntegral_Iio_waveSinPropagator_sub)}`hasSum_integral_mul_integral_inner_of_tendsto_sum_setIntegral_Iio_waveSinPropagator_sub`
+  in the namespace {name}`ContDiffBump`: the sum solves the forced wave equation in the sense of
+  distributions.
 
 ## References
 
-* T. Tao, *Nonlinear Dispersive Equations: Local and Global Analysis*, CBMS Regional Conference
+* T. Tao, _Nonlinear Dispersive Equations: Local and Global Analysis_, CBMS Regional Conference
   Series in Mathematics 106, AMS, 2006, Theorem 2.6 and its proof.
-* M. Keel and T. Tao, *Endpoint Strichartz estimates*, Amer. J. Math. 120 (1998), 955–980.
+* M. Keel and T. Tao, _Endpoint Strichartz estimates_, Amer. J. Math. 120 (1998), 955–980.
 -/
 
 public section
@@ -130,11 +139,12 @@ namespace ContDiffBump
 variable {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E] [FiniteDimensional ℝ E]
   [MeasurableSpace E] [BorelSpace E] (φ : ContDiffBump (0 : E))
 
-/-- **The retarded estimate for a forcing term made of `j`-th blocks.** If the retarded Duhamel
-integrals of integrable `L²` forcing terms `F` satisfy
-`‖u‖_{L^q_t L^r_x} ≤ C ∑ₖ 2^{kσ} ‖Pₖ F‖_{L^{p₁}_t L^{r₁'}_x}`, then a forcing term `G` whose
-values are `j`-th blocks of tempered distributions satisfies
-`‖u‖_{L^q_t L^r_x} ≤ C' 2^{jσ} ‖G‖_{L^{p₁}_t L^{r₁'}_x}`, with `C'` independent of `j`. -/
+/-- *The retarded estimate for a forcing term made of $`j`-th blocks.* If the retarded Duhamel
+integrals of integrable $`L^2` forcing terms $`F` satisfy
+$`\|u\|_{L^q_t L^r_x} \le C \sum_k 2^{k\sigma} \|P_k F\|_{L^{p_1}_t L^{r_1'}_x}`, then a forcing
+term $`G` whose values are $`j`-th blocks of tempered distributions satisfies
+$`\|u\|_{L^q_t L^r_x} \le C' 2^{j\sigma} \|G\|_{L^{p_1}_t L^{r_1'}_x}`, with $`C'` independent of
+$`j`. -/
 private theorem exists_eLpNorm_eLpNorm_setIntegral_Iio_waveSinPropagator_sub_le_of_eq_block
     {q r p₁ r₁' : ℝ≥0∞} (hr₁' : 1 ≤ r₁') {σ : ℝ} {C : ℝ≥0}
     (hC : ∀ m : ℤ → Lp ℂ ∞ (volume : Measure E),
@@ -166,12 +176,12 @@ private theorem exists_eLpNorm_eLpNorm_setIntegral_Iio_waveSinPropagator_sub_le_
   rw [ENNReal.coe_mul, ENNReal.coe_mul]
   exact le_of_eq (by ring)
 
-/-- **Summation of the retarded estimates over the blocks of a forcing term.** If the retarded
-Duhamel integrals of integrable `L²` forcing terms satisfy
-`‖u‖_{L^q_t L^r_x} ≤ C ∑ₖ 2^{kσ} ‖Pₖ F‖_{L^{p₁}_t L^{r₁'}_x}`, then for a forcing term `F` given by
-blocks `Gⱼ(s) = Pⱼ F(s)` in `L²`, integrable in time, with
-`∑ⱼ 2^{jσ} ‖Gⱼ‖_{L^{p₁}_t L^{r₁'}_x} < ∞`, the series of the retarded integrals of the `Gⱼ`
-converges, with the same estimate up to a constant. -/
+/-- *Summation of the retarded estimates over the blocks of a forcing term.* If the retarded Duhamel
+integrals of integrable $`L^2` forcing terms satisfy
+$`\|u\|_{L^q_t L^r_x} \le C \sum_k 2^{k\sigma} \|P_k F\|_{L^{p_1}_t L^{r_1'}_x}`, then for a forcing
+term $`F` given by blocks $`G_j(s) = P_j F(s)` in $`L^2`, integrable in time, with
+$`\sum_j 2^{j\sigma} \|G_j\|_{L^{p_1}_t L^{r_1'}_x} < \infty`, the series of the retarded integrals
+of the $`G_j` converges, with the same estimate up to a constant. -/
 private theorem exists_tendsto_of_eLpNorm_eLpNorm_setIntegral_Iio_waveSinPropagator_sub_le
     {q r p₁ r₁' : ℝ≥0∞} [Fact (1 ≤ r)] (hq : 1 ≤ q) (hr₁' : 1 ≤ r₁') {σ : ℝ} {C : ℝ≥0}
     (hC : ∀ m : ℤ → Lp ℂ ∞ (volume : Measure E),
@@ -213,18 +223,19 @@ private theorem exists_tendsto_of_eLpNorm_eLpNorm_setIntegral_Iio_waveSinPropaga
 
 variable [Nontrivial E]
 
-/-- **The retarded wave integral of a forcing term given by its blocks.** Let `E` be nontrivial of
-dimension `n`, let `Pⱼ` be the homogeneous Littlewood–Paley blocks built from `φ`, let `(q, r)` be
-wave-admissible, `2 / q + (n - 1) / r ≤ (n - 1) / 2`, with `2 ≤ q < ∞`, and let `(q₁, r₁)` be
-wave-admissible with `2 ≤ q₁ ≤ ∞`, with Hölder conjugates `p₁` and `r₁'`, where the time exponent
-`2` is allowed, on either side or on both, in dimension `n ≥ 4`. Put `γ = n / 2 - n / r - 1 / q`
-and `γ₁ = n / 2 - n / r₁ - 1 / q₁`. There is `C` such that the following holds for every family
-`F(s)` of tempered distributions whose blocks `Gⱼ(s) = Pⱼ F(s)` are `L²` functions, integrable in
-time, with `∑ⱼ 2^{j(γ + γ₁ - 1)} ‖Gⱼ‖_{L^{p₁}_t L^{r₁'}_x} < ∞`: the dyadic series
-`∑ⱼ ∫_{s < t} D⁻¹ sin((t - s)D) Gⱼ(s) ds` converges, to some `U : ℝ → L^r` in `L^r` for almost
-every `t` and in `L^q_t L^r_x`, with
+/-- *The retarded wave integral of a forcing term given by its blocks.* Let {lean}`E` be nontrivial
+of dimension $`n`, let $`P_j` be the homogeneous Littlewood–Paley blocks built from {lean}`φ`, let
+$`(q, r)` be wave-admissible, $`2 / q + (n - 1) / r \le (n - 1) / 2`, with $`2 \le q < \infty`, and
+let $`(q_1, r_1)` be wave-admissible with $`2 \le q_1 \le \infty`, with Hölder conjugates {lean}`p₁`
+and {lean}`r₁'`, where the time exponent $`2` is allowed, on either side or on both, in dimension
+$`n \ge 4`. Put $`\gamma = n / 2 - n / r - 1 / q` and $`\gamma_1 = n / 2 - n / r_1 - 1 / q_1`. There
+is $`C` such that the following holds for every family $`F(s)` of tempered distributions whose
+blocks $`G_j(s) = P_j F(s)` are $`L^2` functions, integrable in time, with
+$`\sum_j 2^{j(\gamma + \gamma_1 - 1)} \|G_j\|_{L^{p_1}_t L^{r_1'}_x} < \infty`: the dyadic series
+$`\sum_j \int_{s < t} D^{-1} \sin((t - s)D) G_j(s) ds` converges, to some $`U : \mathbb{R} \to L^r`
+in $`L^r` for almost every $`t` and in $`L^q_t L^r_x`, with
 
-`‖U‖_{L^q_t L^r_x} ≤ C ∑ⱼ 2^{j(γ + γ₁ - 1)} ‖Gⱼ‖_{L^{p₁}_t L^{r₁'}_x}`. -/
+$`\|U\|_{L^q_t L^r_x} \le C \sum_j 2^{j(\gamma + \gamma_1 - 1)} \|G_j\|_{L^{p_1}_t L^{r_1'}_x}`. -/
 theorem exists_tendsto_eLpNorm_eLpNorm_sub_sum_setIntegral_Iio_waveSinPropagator_sub
     {q r : ℝ≥0∞} [Fact (1 ≤ r)] (hq : 2 ≤ q) (hq_top : q ≠ ∞)
     (hqr : 2 * (q⁻¹).toReal + ((Module.finrank ℝ E : ℝ) - 1) * (r⁻¹).toReal ≤
@@ -257,20 +268,21 @@ theorem exists_tendsto_eLpNorm_eLpNorm_sub_sum_setIntegral_Iio_waveSinPropagator
   exact φ.exists_tendsto_of_eLpNorm_eLpNorm_setIntegral_Iio_waveSinPropagator_sub_le
     (one_le_two.trans hq) (ENNReal.HolderConjugate.one_le r₁' r₁) hC
 
-/-- **The retarded wave integral of a forcing term given by its blocks, at the pairs `(∞, r)`.**
-Let `E` be nontrivial of dimension `n`, let `Pⱼ` be the homogeneous Littlewood–Paley blocks built
-from `φ`, let `2 ≤ r ≤ ∞` and `γ = n / 2 - n / r`. Let `(q₁, r₁)` be wave-admissible with
-`2 ≤ q₁ ≤ ∞` and `2 ≤ r₁`, with Hölder conjugates `p₁` and `r₁'`, where `q₁ = 2` only in
-dimension `n ≥ 4`, and put `γ₁ = n / 2 - n / r₁ - 1 / q₁`.
-There is `C` such that the following holds for every family `F(s)` of tempered distributions whose
-blocks `Gⱼ(s) = Pⱼ F(s)` are `L²` functions, integrable in time, with
-`∑ⱼ 2^{j(γ + γ₁ - 1)} ‖Gⱼ‖_{L^{p₁}_t L^{r₁'}_x} < ∞`: the dyadic series
-`∑ⱼ ∫_{s < t} D⁻¹ sin((t - s)D) Gⱼ(s) ds` converges, to some `U : ℝ → L^r` in `L^r` for almost
-every `t` and in `L^∞_t L^r_x`, with
+/-- *The retarded wave integral of a forcing term given by its blocks, at the pairs $`(\infty, r)`.*
+Let {lean}`E` be nontrivial of dimension $`n`, let $`P_j` be the homogeneous Littlewood–Paley blocks
+built from {lean}`φ`, let $`2 \le r \le \infty` and $`\gamma = n / 2 - n / r`. Let $`(q_1, r_1)` be
+wave-admissible with $`2 \le q_1 \le \infty` and $`2 \le r_1`, with Hölder conjugates {lean}`p₁` and
+{lean}`r₁'`, where $`q_1 = 2` only in dimension $`n \ge 4`, and put
+$`\gamma_1 = n / 2 - n / r_1 - 1 / q_1`. There is $`C` such that the following holds for every
+family $`F(s)` of tempered distributions whose blocks $`G_j(s) = P_j F(s)` are $`L^2` functions,
+integrable in time, with
+$`\sum_j 2^{j(\gamma + \gamma_1 - 1)} \|G_j\|_{L^{p_1}_t L^{r_1'}_x} < \infty`: the dyadic series
+$`\sum_j \int_{s < t} D^{-1} \sin((t - s)D) G_j(s) ds` converges, to some $`U : \mathbb{R} \to L^r`
+in $`L^r` for almost every $`t` and in $`L^{\infty}_t L^r_x`, with
 
-`‖U‖_{L^∞_t L^r_x} ≤ C ∑ⱼ 2^{j(γ + γ₁ - 1)} ‖Gⱼ‖_{L^{p₁}_t L^{r₁'}_x}`.
+$`\|U\|_{L^\infty_t L^r_x} \le C \sum_j 2^{j(\gamma + \gamma_1 - 1)} \|G_j\|_{L^{p_1}_t L^{r_1'}_x}`.
 
-At `r = ∞` this bounds the limit uniformly in space and time. -/
+At $`r = \infty` this bounds the limit uniformly in space and time. -/
 theorem exists_tendsto_eLpNorm_top_eLpNorm_sub_sum_setIntegral_Iio_waveSinPropagator_sub
     {r : ℝ≥0∞} [Fact (1 ≤ r)] (hr : 2 ≤ r) {p₁ q₁ r₁ r₁' : ℝ≥0∞} [p₁.HolderConjugate q₁]
     [r₁'.HolderConjugate r₁] (hq₁ : 2 ≤ q₁) (hr₁ : 2 ≤ r₁)
@@ -300,11 +312,11 @@ theorem exists_tendsto_eLpNorm_top_eLpNorm_sub_sum_setIntegral_Iio_waveSinPropag
   exact φ.exists_tendsto_of_eLpNorm_eLpNorm_setIntegral_Iio_waveSinPropagator_sub_le le_top
     (ENNReal.HolderConjugate.one_le r₁' r₁) hC
 
-/-- **The dyadic series extends the retarded integral of `L²` forcing terms.** Let
-`f : ℝ → L²(E)` be a forcing term whose retarded integral
-`u(t) = ∫_{s < t} D⁻¹ sin((t - s)D) f(s) ds` exists for almost every `t`. If the dyadic series
-`∑ⱼ ∫_{s < t} D⁻¹ sin((t - s)D) Pⱼ f(s) ds` converges in `L^r` to `U(t)` for almost every `t`, then
-`U(t) = u(t)` for almost every `t`. -/
+/-- *The dyadic series extends the retarded integral of $`L^2` forcing terms.* Let
+$`f : \mathbb{R} \to L^2(E)` be a forcing term whose retarded integral
+$`u(t) = \int_{s < t} D^{-1} \sin((t - s)D) f(s) ds` exists for almost every $`t`. If the dyadic
+series $`\sum_j \int_{s < t} D^{-1} \sin((t - s)D) P_j f(s) ds` converges in $`L^r` to $`U(t)` for
+almost every $`t`, then $`U(t) = u(t)` for almost every $`t`. -/
 theorem ae_ae_eq_setIntegral_Iio_waveSinPropagator_sub_of_tendsto {r : ℝ≥0∞} [Fact (1 ≤ r)]
     {m : ℤ → Lp ℂ ∞ (volume : Measure E)}
     (hm : ∀ j, m j =ᵐ[volume] fun ξ ↦ (φ.littlewoodPaley j ξ : ℂ))
@@ -328,10 +340,10 @@ theorem ae_ae_eq_setIntegral_Iio_waveSinPropagator_sub_of_tendsto {r : ℝ≥0�
 /-! ### The limit solves the wave equation -/
 
 omit [Nontrivial E] in
-/-- **Forcing terms made of `j`-th blocks have integrable retarded integrands.** If
-`G : ℝ → L²(E)` is integrable and each `G(s)` is the `j`-th block of a tempered distribution, then
-`s ↦ D⁻¹ sin (sD) G(s)` is integrable: on frequencies `‖ξ‖ ≈ 2^j` the operators `D⁻¹ sin (sD)` are
-bounded uniformly in `s`. -/
+/-- *Forcing terms made of {lean}`j`-th blocks have integrable retarded integrands.* If
+$`G : \mathbb{R} \to L^2(E)` is integrable and each $`G(s)` is the {lean}`j`-th block of a tempered
+distribution, then $`s \mapsto D^{-1} \sin(sD) G(s)` is integrable: on frequencies
+$`\|\xi\| \approx 2^j` the operators $`D^{-1} \sin(sD)` are bounded uniformly in $`s`. -/
 theorem integrable_waveSinPropagator_apply_of_eq_homogeneousLittlewoodPaleyBlock {j : ℤ}
     {G : ℝ → Lp ℂ 2 (volume : Measure E)} (hG : Integrable G)
     (hblock : ∀ s, ∃ v : 𝓢'(E, ℂ), (G s : 𝓢'(E, ℂ)) = homogeneousLittlewoodPaleyBlock ℂ φ j v) :
@@ -357,23 +369,25 @@ theorem integrable_waveSinPropagator_apply_of_eq_homogeneousLittlewoodPaleyBlock
   exact integrable_finsetSum _ fun k _ ↦ hk k
 
 omit [Nontrivial E] in
-/-- **The retarded wave integral of a forcing term given by its blocks solves the wave
-equation.** Let `F(s)` be tempered distributions whose blocks `Gⱼ(s) = Pⱼ F(s)` are `L²`
-functions, integrable in time, and let `U : ℝ → L^r` be a limit of the dyadic series
-`∑ⱼ ∫_{s < t} D⁻¹ sin ((t - s)D) Gⱼ(s) ds`, in `L^r` for almost every `t` and in the mixed norm
-`L^q_t L^r_x` for some `1 ≤ q`, such as the limits of
-`ContDiffBump.exists_tendsto_eLpNorm_eLpNorm_sub_sum_setIntegral_Iio_waveSinPropagator_sub` and
-`ContDiffBump.exists_tendsto_eLpNorm_top_eLpNorm_sub_sum_setIntegral_Iio_waveSinPropagator_sub`.
-Then `∂ₜ²U - ΔU = ∑ⱼ Gⱼ` in the sense of distributions, tested against `θ(t) ψ(x)`: for every
-Schwartz function `ψ` and every compactly supported `C²` function `θ` of time, the series
-`∑ⱼ ∫ θ(t) ∫ conj (ψ(x)) Gⱼ(t)(x) dx dt` converges, with sum
+/-- *The retarded wave integral of a forcing term given by its blocks solves the wave equation.* Let
+$`F(s)` be tempered distributions whose blocks $`G_j(s) = P_j F(s)` are $`L^2` functions, integrable
+in time, and let $`U : \mathbb{R} \to L^r` be a limit of the dyadic series
+$`\sum_j \int_{s < t} D^{-1} \sin((t - s)D) G_j(s) ds`, in $`L^r` for almost every $`t` and in the
+mixed norm $`L^q_t L^r_x` for some $`1 \le q`, such as the limits of
+{name}`ContDiffBump.exists_tendsto_eLpNorm_eLpNorm_sub_sum_setIntegral_Iio_waveSinPropagator_sub`
+and
+{name}`ContDiffBump.exists_tendsto_eLpNorm_top_eLpNorm_sub_sum_setIntegral_Iio_waveSinPropagator_sub`.
+Then $`\partial_t^2 U - \Delta U = \sum_j G_j` in the sense of distributions, tested against
+$`\theta(t) \psi(x)`: for every Schwartz function {lean}`ψ` and every compactly supported $`C^2`
+function {lean}`θ` of time, the series
+$`\sum_j \int \theta(t) \int \operatorname{conj}(\psi(x)) G_j(t)(x) dx dt` converges, with sum
 
-`∫ θ''(t) ∫ conj (ψ(x)) U(t)(x) dx dt - ∫ θ(t) ∫ conj (Δψ(x)) U(t)(x) dx dt`.
+$`\int \theta''(t) \int \operatorname{conj}(\psi(x)) U(t)(x) dx dt - \int \theta(t) \int \operatorname{conj}(\Delta\psi(x)) U(t)(x) dx dt`.
 
 This is the general
-`TauCeti.hasSum_integral_mul_integral_inner_of_tendsto_sum_setIntegral_Iio_waveSinPropagator_sub`,
-whose integrability hypothesis on `s ↦ D⁻¹ sin (sD) Gⱼ(s)` holds for blocks
-(`ContDiffBump.integrable_waveSinPropagator_apply_of_eq_homogeneousLittlewoodPaleyBlock`). -/
+{name}`TauCeti.hasSum_integral_mul_integral_inner_of_tendsto_sum_setIntegral_Iio_waveSinPropagator_sub`,
+whose integrability hypothesis on $`s \mapsto D^{-1} \sin(sD) G_j(s)` holds for blocks
+({name}`ContDiffBump.integrable_waveSinPropagator_apply_of_eq_homogeneousLittlewoodPaleyBlock`). -/
 theorem hasSum_integral_mul_integral_inner_of_tendsto_sum_setIntegral_Iio_waveSinPropagator_sub
     {q r : ℝ≥0∞} [Fact (1 ≤ r)] (hq : 1 ≤ q) {F : ℝ → 𝓢'(E, ℂ)}
     {G : ℤ → ℝ → Lp ℂ 2 (volume : Measure E)}

@@ -7,40 +7,51 @@ module
 
 public import TauCeti.Analysis.PDE.Vortex.Gauge.Fixed
 import TauCeti.Analysis.InnerProductSpace.Laplacian.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Pointwise Weitzenböck formulas for the gauge-fixed vortex operator
 
-This file proves the pointwise Weitzenböck formulas for `L_x L_x*` and `L_x* L_x`, where
-`L_x = d₀* ⊕ d₁` (`gaugeFixedOperator`) is the gauge-fixed linearization of the plane vortex
-equation and `L_x*` (`gaugeFixedAdjoint`) is its formal `L²` adjoint, in the coordinates of
-`TauCeti.Analysis.PDE.Vortex.Gauge.Fixed`.
+This file proves the pointwise Weitzenböck formulas for $`L_x L_x^*` and $`L_x^* L_x`, where
+$`L_x = d_0^* \oplus d_1` ({forward_lean (ns := TauCeti.Vortex)}`gaugeFixedOperator`) is the
+gauge-fixed linearization of the plane vortex equation and $`L_x^*`
+({forward_lean (ns := TauCeti.Vortex)}`gaugeFixedAdjoint`) is its formal $`L^2` adjoint, in the
+coordinates of {module}`TauCeti.Analysis.PDE.Vortex.Gauge.Fixed`.
 
 ## Main results
 
-* `gaugeFixedOperator_gaugeFixedAdjoint`: the pointwise Weitzenböck formula for `L_x L_x*` at
-  every field, with the vortex defects `equation x` appearing explicitly. In complex notation,
-  with `φ = α / 2`, `η = (ξ, ζ)`, `∇ = d + a` and the complex defect `E = ∂bar_a α`, it reads
-  `L_x L_x* (ξ, ζ) = (-Δ ξ + |φ|² ξ + i (conj ζ) E, -Δ_a ζ + (*iF_a + |φ|²) ζ + i E (conj ξ))`.
-* `gaugeFixedOperator_gaugeFixedAdjoint_of_equation_eq_zero`: at a point where the vortex
-  equation holds, `L_x L_x* = (-Δ + |φ|²) ⊕ (-Δ_a + 1 / 8 + |φ|² / 2)`. Both summands are
-  nonnegative Schrödinger operators, which is how the cokernel of `L_x` is shown to vanish at a
+* {forward (full := TauCeti.Vortex.gaugeFixedOperator_gaugeFixedAdjoint)}`gaugeFixedOperator_gaugeFixedAdjoint`:
+  the pointwise Weitzenböck formula for $`L_x L_x^*` at every field, with the vortex defects
+  {forward_lean (ns := TauCeti.Vortex)}`equation x` appearing explicitly. In complex notation, with
+  $`\varphi = \alpha / 2`, $`\eta = (\xi, \zeta)`, $`\nabla = d + a` and the complex defect
+  $`E = \bar\partial_a \alpha`, it reads
+  $`L_x L_x^* (\xi, \zeta) = (-\Delta \xi + |\varphi|^2 \xi + i \overline{\zeta} E, -\Delta_a \zeta + ({*i F_a} + |\varphi|^2) \zeta + i E \overline{\xi})`.
+* {forward (full := TauCeti.Vortex.gaugeFixedOperator_gaugeFixedAdjoint_of_equation_eq_zero)}`gaugeFixedOperator_gaugeFixedAdjoint_of_equation_eq_zero`:
+  at a point where the vortex equation holds,
+  $`L_x L_x^* = (-\Delta + |\varphi|^2) \oplus (-\Delta_a + 1 / 8 + |\varphi|^2 / 2)`. Both summands
+  are nonnegative Schrödinger operators, which is how the cokernel of $`L_x` is shown to vanish at a
   vortex.
-* `gaugeFixedAdjoint_gaugeFixedOperator`: the pointwise Weitzenböck formula for `L_x* L_x` at
-  every field. In complex notation, with `κ = curvature x z` and the holomorphic derivative
-  `∂_a φ`, it reads
-  `L_x* L_x (ξ, ζ) = ((-Δ + |φ|²) ξ + K ζ, (-Δ_a + κ + |φ|²) ζ + Kᵀ ξ)`, where the real matrix
-  `K` is built from the components of `2 ∂_a φ`; the defects `∂bar_a α` do not enter.
-* `gaugeFixedAdjoint_gaugeFixedOperator_of_equation_eq_zero`: at a point where the vortex
-  equation holds, `κ = |φ|² / 2 - 1 / 8` and `2 ∂_a φ = ∇₁ α`, so the section potential is
-  `3 |φ|² / 2 - 1 / 8` and `K` is multiplication by `i conj (∇₁ α)`. Unlike `L_x L_x*`, this
-  operator is not a sum of nonnegative Schrödinger operators, since the coupling `K` has no
-  sign; small `|∇₁ α|` and `|α|` close to one suffice for it to be coercive.
+* {forward (full := TauCeti.Vortex.gaugeFixedAdjoint_gaugeFixedOperator)}`gaugeFixedAdjoint_gaugeFixedOperator`:
+  the pointwise Weitzenböck formula for $`L_x^* L_x` at every field. In complex notation, with
+  {forward_lean (ns := TauCeti.Vortex)}`κ = curvature x z` and the holomorphic derivative
+  $`\partial_a \varphi`, it reads
+  $`L_x^* L_x (\xi, \zeta) = ((-\Delta + |\varphi|^2) \xi + K \zeta, (-\Delta_a + \kappa + |\varphi|^2) \zeta + K^T \xi)`,
+  where the real matrix $`K` is built from the components of $`2 \partial_a \varphi`; the defects
+  $`\bar\partial_a \alpha` do not enter.
+* {forward (full := TauCeti.Vortex.gaugeFixedAdjoint_gaugeFixedOperator_of_equation_eq_zero)}`gaugeFixedAdjoint_gaugeFixedOperator_of_equation_eq_zero`:
+  at a point where the vortex equation holds, $`\kappa = |\varphi|^2 / 2 - 1 / 8` and
+  $`2 \partial_a \varphi = \nabla_1 \alpha`, so the section potential is
+  $`3 |\varphi|^2 / 2 - 1 / 8` and $`K` is multiplication by $`i \overline{\nabla_1 \alpha}`. Unlike
+  $`L_x L_x^*`, this operator is not a sum of nonnegative Schrödinger operators, since the coupling
+  $`K` has no sign; small $`|\nabla_1 \alpha|` and $`|\alpha|` close to one suffice for it to be
+  coercive.
 
 ## References
 
-* A. Jaffe and C. H. Taubes, *Vortices and Monopoles*, Progress in Physics 2, Birkhäuser, 1980.
-* C. H. Taubes, *Arbitrary N-vortex solutions to the first order Ginzburg–Landau equations*,
+* A. Jaffe and C. H. Taubes, _Vortices and Monopoles_, Progress in Physics 2, Birkhäuser, 1980.
+* C. H. Taubes, _Arbitrary N-vortex solutions to the first order Ginzburg–Landau equations_,
   Comm. Math. Phys. 72 (1980), 277--292.
 -/
 
@@ -53,12 +64,14 @@ namespace TauCeti.Vortex
 open Complex
 open scoped Laplacian
 
-/-- **The Weitzenböck formula for `L_x L_x*`** at an arbitrary field, with the vortex defects
-`E = equation x z` displayed. With `P = p² + q² = |α|² / 4`, the connection part is
-`(-Δ + P) η` plus defect couplings, while the section part is `-Δ_a ζ + (E₀ + 1 / 8 + P / 2) ζ`
-plus defect couplings, where `-Δ_a` is the covariant Laplacian of `ζ = η₂ + i η₃` for
-`∇ = d + a` and `E₀ + 1 / 8 - P / 2 = *iF_a`. In real coordinates
-`-Δ_a ζ = -Δ ζ - i (∂₁ A₁ + ∂₂ A₂) ζ - 2 i (A₁ ∂₁ ζ + A₂ ∂₂ ζ) + |A|² ζ`. -/
+/-- *The Weitzenböck formula for $`L_x L_x^*`* at an arbitrary field, with the vortex defects
+{forward_lean}`E = equation x z` displayed. With $`P = p^2 + q^2 = |\alpha|^2 / 4`, the connection
+part is $`(-\Delta + P) \eta` plus defect couplings, while the section part is
+$`-\Delta_a \zeta + (E_0 + 1 / 8 + P / 2) \zeta` plus defect couplings, where $`-\Delta_a` is the
+covariant Laplacian of $`\zeta = \eta_2 + i \eta_3` for $`\nabla = d + a` and
+$`E_0 + 1 / 8 - P / 2 = {*i F_a}`. In real coordinates
+$`-\Delta_a \zeta = -\Delta \zeta - i (\partial_1 A_1 + \partial_2 A_2) \zeta - 2 i (A_1 \partial_1 \zeta + A_2 \partial_2 \zeta) + |A|^2 \zeta`.
+-/
 theorem gaugeFixedOperator_gaugeFixedAdjoint {x η : ℂ → EuclideanSpace ℝ (Fin 4)} {z : ℂ}
     (hx : DifferentiableAt ℝ x z) (hη : ContDiffAt ℝ 2 η z) :
     gaugeFixedOperator x (gaugeFixedAdjoint x η) z =
@@ -96,9 +109,10 @@ theorem gaugeFixedOperator_gaugeFixedAdjoint {x η : ℂ → EuclideanSpace ℝ 
       fderiv_clm_apply (hdd _) (differentiableAt_const _), hcomm] <;>
     ring
 
-/-- **The Weitzenböck formula at a vortex**: where the vortex equation holds,
-`L_x L_x* = (-Δ + P) ⊕ (-Δ_a + 1 / 8 + P / 2)` with `P = p² + q² = |α|² / 4`. The section part is
-displayed in real coordinates as in `gaugeFixedOperator_gaugeFixedAdjoint`. -/
+/-- *The Weitzenböck formula at a vortex*: where the vortex equation holds,
+$`L_x L_x^* = (-\Delta + P) \oplus (-\Delta_a + 1 / 8 + P / 2)` with
+$`P = p^2 + q^2 = |\alpha|^2 / 4`. The section part is displayed in real coordinates as in
+{name}`gaugeFixedOperator_gaugeFixedAdjoint`. -/
 theorem gaugeFixedOperator_gaugeFixedAdjoint_of_equation_eq_zero
     {x η : ℂ → EuclideanSpace ℝ (Fin 4)} {z : ℂ}
     (hx : DifferentiableAt ℝ x z) (hη : ContDiffAt ℝ 2 η z) (hsol : equation x z = 0) :
@@ -117,12 +131,15 @@ theorem gaugeFixedOperator_gaugeFixedAdjoint_of_equation_eq_zero
   ext i
   fin_cases i <;> simp [hsol]
 
-/-- **The Weitzenböck formula for `L_x* L_x`** at an arbitrary field. With `P = p² + q² = |α|² / 4`
-and `κ = curvature x z`, so that `F_a = i κ ds ∧ dt`, the connection part is `(-Δ + P) ξ` and the
-section part is `-Δ_a ζ + (κ + P) ζ`, with the covariant Laplacian `-Δ_a` of `ζ = y₂ + i y₃`
-displayed in real coordinates as in `gaugeFixedOperator_gaugeFixedAdjoint`. The two parts are
-coupled at order zero through the real coefficients `d + i c = ∇₁ φ - i ∇₂ φ` of the
-holomorphic derivative `2 ∂_a φ` of `φ = α / 2`, and the defects `∂bar_a α` do not appear. -/
+/-- *The Weitzenböck formula for $`L_x^* L_x`* at an arbitrary field. With
+$`P = p^2 + q^2 = |\alpha|^2 / 4` and {forward_lean}`κ = curvature x z`, so that
+$`F_a = i \kappa ds \land dt`, the connection part is $`(-\Delta + P) \xi` and the section part is
+$`-\Delta_a \zeta + (\kappa + P) \zeta`, with the covariant Laplacian $`-\Delta_a` of
+$`\zeta = y_2 + i y_3` displayed in real coordinates as in
+{name}`gaugeFixedOperator_gaugeFixedAdjoint`. The two parts are coupled at order zero through the
+real coefficients $`d + i c = \nabla_1 \varphi - i \nabla_2 \varphi` of the holomorphic derivative
+$`2 \partial_a \varphi` of $`\varphi = \alpha / 2`, and the defects $`\bar\partial_a \alpha` do not
+appear. -/
 theorem gaugeFixedAdjoint_gaugeFixedOperator {x y : ℂ → EuclideanSpace ℝ (Fin 4)} {z : ℂ}
     (hx : DifferentiableAt ℝ x z) (hy : ContDiffAt ℝ 2 y z) :
     gaugeFixedAdjoint x (gaugeFixedOperator x y) z =
@@ -169,13 +186,13 @@ theorem gaugeFixedAdjoint_gaugeFixedOperator {x y : ℂ → EuclideanSpace ℝ (
       fderiv_clm_apply (hdd _) (differentiableAt_const _), hcomm] <;>
     ring
 
-/-- **The Weitzenböck formula for `L_x* L_x` at a vortex.** Where the vortex equation holds, the
-curvature is `κ = P / 2 - 1 / 8` and `∂bar_a α = 0`, so the section potential is
-`3 P / 2 - 1 / 8` and the coupling coefficients are the components of `∇₁ α`
-(`covariantDerivative x z 1`). With `P = p² + q² = |α|² / 4`, in complex notation
-`L_x* L_x (ξ, ζ) = ((-Δ + P) ξ + K ζ, (-Δ_a + 3 P / 2 - 1 / 8) ζ + Kᵀ ξ)`, where `K` is the real
-`2 × 2` matrix of multiplication by `i conj (∇₁ α)`. At the vacuum, `P = 1 / 4` and `∇α = 0`,
-this is `L₀* L₀ = -Δ + 1 / 4`. -/
+/-- *The Weitzenböck formula for $`L_x^* L_x` at a vortex.* Where the vortex equation holds, the
+curvature is $`\kappa = P / 2 - 1 / 8` and $`\bar\partial_a \alpha = 0`, so the section potential is
+$`3 P / 2 - 1 / 8` and the coupling coefficients are the components of $`\nabla_1 \alpha`
+({lean}`covariantDerivative x z 1`). With $`P = p^2 + q^2 = |\alpha|^2 / 4`, in complex notation
+$`L_x^* L_x (\xi, \zeta) = ((-\Delta + P) \xi + K \zeta, (-\Delta_a + 3 P / 2 - 1 / 8) \zeta + K^T \xi)`,
+where $`K` is the real $`2 \times 2` matrix of multiplication by $`i \overline{\nabla_1 \alpha}`. At
+the vacuum, $`P = 1 / 4` and $`\nabla\alpha = 0`, this is $`L_0^* L_0 = -\Delta + 1 / 4`. -/
 theorem gaugeFixedAdjoint_gaugeFixedOperator_of_equation_eq_zero
     {x y : ℂ → EuclideanSpace ℝ (Fin 4)} {z : ℂ}
     (hx : DifferentiableAt ℝ x z) (hy : ContDiffAt ℝ 2 y z) (hsol : equation x z = 0) :

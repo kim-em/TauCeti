@@ -11,82 +11,92 @@ public import TauCeti.Topology.Algebra.Module.ContinuousLinearMap.Index
 import Mathlib.Algebra.Module.Submodule.Equiv
 import TauCeti.MeasureTheory.Function.Lp.CastMeasure
 import TauCeti.MeasureTheory.Measure.Restrict
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# The gauge-fixed vortex operator on `H¹` has index `2m`
+# The gauge-fixed vortex operator on $`H^1` has index $`2m`
 
-At a field `x`, the gauge-fixed vortex operator `L_x = d₀* ⊕ d₁` is realized as a bounded operator
+At a field $`x`, the gauge-fixed vortex operator $`L_x = d_0^* \oplus d_1` is realized as a bounded
+operator
 
-`TauCeti.Vortex.sobolevGaugeFixedOperator a : H¹(ℂ)⁴ → L²(ℂ; ℝ⁴)`,
+$`\operatorname{sobolevGaugeFixedOperator}(a) : H^1(\mathbb{C})^4 \to L^2(\mathbb{C}; \mathbb{R}^4)`,
 
-with `a` the `L∞` class of `x`. At a `C¹` vortex with `|α| → 1` at infinity it is onto
-(`TauCeti.Vortex.sobolevGaugeFixedOperator_surjective`), and if also `d_a α → 0` at infinity it is
-Fredholm (`TauCeti.Vortex.isFredholm_sobolevGaugeFixedOperator`), so its index is the real
-dimension of its kernel. This file computes that dimension, completing Taubes's computation of the
-index of the linearized vortex operator.
+with $`a` the $`L^\infty` class of $`x`. At a $`C^1` vortex with $`|\alpha| \to 1` at infinity it is
+onto ({name}`TauCeti.Vortex.sobolevGaugeFixedOperator_surjective`), and if also $`d_a \alpha \to 0`
+at infinity it is Fredholm ({name}`TauCeti.Vortex.isFredholm_sobolevGaugeFixedOperator`), so its
+index is the real dimension of its kernel. This file computes that dimension, completing Taubes's
+computation of the index of the linearized vortex operator.
 
-* **The kernel is the weak and classical kernel.** At every continuous field, taking the `L²` class
-  of the values identifies the kernel of the realization with the weak `L²` kernel
-  `weakGaugeFixedKernel x`, the square-integrable weak solutions of `L_x y = 0`
-  (`TauCeti.Vortex.sobolevGaugeFixedKernelEquiv`). The map is injective because an element of
-  `H¹(ℂ)` is determined by its values, it lands in the weak kernel by integration by parts
-  (`TauCeti.Vortex.mem_ker_sobolevGaugeFixedOperator_iff`), and it is onto because every weak
-  `L²` solution is the value of a strong `H¹` solution
-  (`TauCeti.Vortex.exists_sobolevGaugeFixedOperator_eq_of_integral_inner_gaugeFixedAdjoint_eq`).
-  At a smooth field whose coordinates have bounded derivatives through order `3`, composing with
-  `TauCeti.Vortex.gaugeFixedKernelEquivWeak` identifies `(sobolevGaugeFixedOperator a).ker`
-  with the classical `C²` kernel `gaugeFixedKernel x`
-  (`TauCeti.Vortex.kerSobolevGaugeFixedOperatorEquiv`), yielding exact kernel dimensions and real
-  Fredholm indices `2 |D|` (`TauCeti.Vortex.index_sobolevGaugeFixedOperator_eq_two_mul_card`) and
-  `2 m`
-  (`TauCeti.Vortex.index_sobolevGaugeFixedOperator_eq_two_mul_of_tendsto_sectionValue_mul_inv_pow`),
-  as well as bijectivity when the section has no zeros or in degree `0`
-  (`TauCeti.Vortex.bijective_sobolevGaugeFixedOperator_of_forall_sectionValue_ne_zero`,
-  `TauCeti.Vortex.bijective_sobolevGaugeFixedOperator`).
-* **Index `2m`.** At a continuous plane vortex lying in the affine field space `A_m^k` for every
-  `k`, the weak kernel has real dimension `2m`
-  (`TauCeti.Vortex.finrank_weakGaugeFixedKernel_eq_two_mul`), the dimension of the divisor space
-  `Sym^m ℂ`. Such a vortex is smooth, `|α| → 1` and `d_a α → 0` at infinity
-  (`TauCeti.Vortex.tendsto_covariantDerivative_cocompact`), so the realization is onto
-  (`TauCeti.Vortex.sobolevGaugeFixedOperator_surjective_of_forall_mem_framedFieldSpace`) and
-  Fredholm (`TauCeti.Vortex.isFredholm_sobolevGaugeFixedOperator_of_forall_mem_framedFieldSpace`),
-  its kernel has dimension `2m`
-  (`TauCeti.Vortex.finrank_ker_sobolevGaugeFixedOperator_eq_two_mul`) and its index is `2m`
-  (`TauCeti.Vortex.index_sobolevGaugeFixedOperator_eq_two_mul`).
+* *The kernel is the weak and classical kernel.* At every continuous field, taking the $`L^2` class
+  of the values identifies the kernel of the realization with the weak $`L^2` kernel
+  {forward_lean (ns := TauCeti.Vortex)}`weakGaugeFixedKernel x`, the square-integrable weak
+  solutions of $`L_x y = 0` ({forward}`TauCeti.Vortex.sobolevGaugeFixedKernelEquiv`). The map is
+  injective because an element of $`H^1(\mathbb{C})` is determined by its values, it lands in the
+  weak kernel by integration by parts
+  ({name}`TauCeti.Vortex.mem_ker_sobolevGaugeFixedOperator_iff`), and it is onto because every weak
+  $`L^2` solution is the value of a strong $`H^1` solution
+  ({name}`TauCeti.Vortex.exists_sobolevGaugeFixedOperator_eq_of_integral_inner_gaugeFixedAdjoint_eq`).
+  At a smooth field whose coordinates have bounded derivatives through order $`3`, composing with
+  {name}`TauCeti.Vortex.gaugeFixedKernelEquivWeak` identifies
+  {forward_lean (ns := TauCeti.Vortex)}`(sobolevGaugeFixedOperator a).ker` with the classical $`C^2`
+  kernel {forward_lean (ns := TauCeti.Vortex)}`gaugeFixedKernel x`
+  ({forward}`TauCeti.Vortex.kerSobolevGaugeFixedOperatorEquiv`), yielding exact kernel dimensions
+  and real Fredholm indices $`2 |D|`
+  ({forward}`TauCeti.Vortex.index_sobolevGaugeFixedOperator_eq_two_mul_card`) and $`2 m`
+  ({forward}`TauCeti.Vortex.index_sobolevGaugeFixedOperator_eq_two_mul_of_tendsto_sectionValue_mul_inv_pow`),
+  as well as bijectivity when the section has no zeros or in degree $`0`
+  ({forward}`TauCeti.Vortex.bijective_sobolevGaugeFixedOperator_of_forall_sectionValue_ne_zero`,
+  {forward}`TauCeti.Vortex.bijective_sobolevGaugeFixedOperator`).
+* *Index $`2m`.* At a continuous plane vortex lying in the affine field space $`A_m^k` for every
+  $`k`, the weak kernel has real dimension $`2m`
+  ({name}`TauCeti.Vortex.finrank_weakGaugeFixedKernel_eq_two_mul`), the dimension of the divisor
+  space $`\operatorname{Sym}^m \mathbb{C}`. Such a vortex is smooth, $`|\alpha| \to 1` and
+  $`d_a \alpha \to 0` at infinity ({name}`TauCeti.Vortex.tendsto_covariantDerivative_cocompact`), so
+  the realization is onto
+  ({forward}`TauCeti.Vortex.sobolevGaugeFixedOperator_surjective_of_forall_mem_framedFieldSpace`)
+  and Fredholm
+  ({forward}`TauCeti.Vortex.isFredholm_sobolevGaugeFixedOperator_of_forall_mem_framedFieldSpace`),
+  its kernel has dimension $`2m`
+  ({forward}`TauCeti.Vortex.finrank_ker_sobolevGaugeFixedOperator_eq_two_mul`) and its index is
+  $`2m` ({forward}`TauCeti.Vortex.index_sobolevGaugeFixedOperator_eq_two_mul`).
 
-Every smooth framed degree-`m` vortex has a framed gauge representative lying in every `A_m^k`
-(`TauCeti.Vortex.exists_framedGaugeGroup_smul_mem_framedFieldSpace`), and every effective divisor
-of degree `m` is the divisor of such a vortex, so these results apply over all of `Sym^m ℂ`.
+Every smooth framed degree-$`m` vortex has a framed gauge representative lying in every $`A_m^k`
+({name (scope := "TauCeti.Analysis.PDE.Vortex.FramedGauge.Moduli")}`TauCeti.Vortex.exists_framedGaugeGroup_smul_mem_framedFieldSpace`),
+and every effective divisor of degree $`m` is the divisor of such a vortex, so these results apply
+over all of $`\operatorname{Sym}^m \mathbb{C}`.
 
 ## Main results
 
-* `TauCeti.Vortex.sobolevGaugeFixedKernelEquiv`: the kernel of the realization is linearly
-  isomorphic to the weak `L²` kernel, at every continuous field, by taking the `L²` class of the
-  values (`TauCeti.Vortex.coeFn_sobolevGaugeFixedKernelEquiv`).
-* `TauCeti.Vortex.kerSobolevGaugeFixedOperatorEquiv`: canonical real-linear equivalence between
-  `(sobolevGaugeFixedOperator a).ker` and the classical `C²` kernel `gaugeFixedKernel x`.
-* `TauCeti.Vortex.finrank_ker_sobolevGaugeFixedOperator_eq_two_mul_card`,
-  `finrank_ker_sobolevGaugeFixedOperator_eq_two_mul_of_tendsto_sectionValue_mul_inv_pow`,
-  `TauCeti.Vortex.index_sobolevGaugeFixedOperator_eq_two_mul_card`, and
-  `TauCeti.Vortex.index_sobolevGaugeFixedOperator_eq_two_mul_of_tendsto_sectionValue_mul_inv_pow`:
-  exact kernel dimension and real Fredholm index `2 |D|` and `2 m`.
-* `TauCeti.Vortex.bijective_sobolevGaugeFixedOperator_of_forall_sectionValue_ne_zero` and
-  `TauCeti.Vortex.bijective_sobolevGaugeFixedOperator`: bijectivity when the section has no zeros
-  and in degree zero.
-* `TauCeti.Vortex.finrank_ker_sobolevGaugeFixedOperator_eq_two_mul`: at a plane vortex in every
-  `A_m^k`, the kernel of the realization has real dimension `2m`.
-* `TauCeti.Vortex.sobolevGaugeFixedOperator_surjective_of_forall_mem_framedFieldSpace`: at such a
-  vortex, the realization is onto.
-* `TauCeti.Vortex.isFredholm_sobolevGaugeFixedOperator_of_forall_mem_framedFieldSpace`: at such a
-  vortex, the realization is Fredholm.
-* `TauCeti.Vortex.index_sobolevGaugeFixedOperator_eq_two_mul`: at such a vortex, the realization
-  has index `2m`.
+* {forward}`TauCeti.Vortex.sobolevGaugeFixedKernelEquiv`: the kernel of the realization is linearly
+  isomorphic to the weak $`L^2` kernel, at every continuous field, by taking the $`L^2` class of the
+  values ({forward}`TauCeti.Vortex.coeFn_sobolevGaugeFixedKernelEquiv`).
+* {forward}`TauCeti.Vortex.kerSobolevGaugeFixedOperatorEquiv`: canonical real-linear equivalence
+  between {forward_lean (ns := TauCeti.Vortex)}`(sobolevGaugeFixedOperator a).ker` and the classical
+  $`C^2` kernel {forward_lean (ns := TauCeti.Vortex)}`gaugeFixedKernel x`.
+* {forward}`TauCeti.Vortex.finrank_ker_sobolevGaugeFixedOperator_eq_two_mul_card`,
+  {forward (full := TauCeti.Vortex.finrank_ker_sobolevGaugeFixedOperator_eq_two_mul_of_tendsto_sectionValue_mul_inv_pow)}`finrank_ker_sobolevGaugeFixedOperator_eq_two_mul_of_tendsto_sectionValue_mul_inv_pow`,
+  {forward}`TauCeti.Vortex.index_sobolevGaugeFixedOperator_eq_two_mul_card`, and
+  {forward}`TauCeti.Vortex.index_sobolevGaugeFixedOperator_eq_two_mul_of_tendsto_sectionValue_mul_inv_pow`:
+  exact kernel dimension and real Fredholm index $`2 |D|` and $`2 m`.
+* {forward}`TauCeti.Vortex.bijective_sobolevGaugeFixedOperator_of_forall_sectionValue_ne_zero` and
+  {forward}`TauCeti.Vortex.bijective_sobolevGaugeFixedOperator`: bijectivity when the section has no
+  zeros and in degree zero.
+* {forward}`TauCeti.Vortex.finrank_ker_sobolevGaugeFixedOperator_eq_two_mul`: at a plane vortex in
+  every $`A_m^k`, the kernel of the realization has real dimension $`2m`.
+* {forward}`TauCeti.Vortex.sobolevGaugeFixedOperator_surjective_of_forall_mem_framedFieldSpace`: at
+  such a vortex, the realization is onto.
+* {forward}`TauCeti.Vortex.isFredholm_sobolevGaugeFixedOperator_of_forall_mem_framedFieldSpace`: at
+  such a vortex, the realization is Fredholm.
+* {forward}`TauCeti.Vortex.index_sobolevGaugeFixedOperator_eq_two_mul`: at such a vortex, the
+  realization has index $`2m`.
 
 ## References
 
-* A. Jaffe and C. H. Taubes, *Vortices and Monopoles*, Progress in Physics 2, Birkhäuser, 1980,
+* A. Jaffe and C. H. Taubes, _Vortices and Monopoles_, Progress in Physics 2, Birkhäuser, 1980,
   Chapter III.
-* T. M. Samols, *Vortex scattering*, Comm. Math. Phys. 145 (1992), 149–179.
+* T. M. Samols, _Vortex scattering_, Comm. Math. Phys. 145 (1992), 149–179.
 -/
 
 public section
@@ -102,7 +112,7 @@ local notation "μ⊤" => Measure.restrict (volume : Measure ℂ) ((⊤ : Opens 
 
 variable {x : ℂ → EuclideanSpace ℝ (Fin 4)} {a : Lp (EuclideanSpace ℝ (Fin 4)) ∞ μ⊤}
 
-/-- The `L²` class of the values of `y ∈ H¹(ℂ)⁴`. -/
+/-- The $`L^2` class of the values of $`y \in H^1(\mathbb{C})^4`. -/
 private def valuesLp : (Fin 4 → W1p (volume : Measure ℂ) ⊤ 2) →ₗ[ℝ]
     Lp (EuclideanSpace ℝ (Fin 4)) 2 (volume : Measure ℂ) :=
   (castLpₗᵢ (𝕜 := ℝ) (E := EuclideanSpace ℝ (Fin 4)) (p := 2)
@@ -117,14 +127,14 @@ private theorem coeFn_valuesLp (y : Fin 4 → W1p (volume : Measure ℂ) ⊤ 2) 
   simpa only [valuesLp, LinearMap.comp_apply, LinearEquiv.coe_toLinearMap,
     LinearIsometryEquiv.coe_toLinearEquiv, ContinuousLinearMap.coe_coe, coeFn_castLpₗᵢ] using hz
 
-/-- An element of `H¹(ℂ)⁴` is determined by its values. -/
+/-- An element of $`H^1(\mathbb{C})^4` is determined by its values. -/
 private theorem valuesLp_injective : Function.Injective valuesLp :=
   (castLpₗᵢ (𝕜 := ℝ) (E := EuclideanSpace ℝ (Fin 4)) (p := 2)
     (Measure.restrict_coe_opens_top (volume : Measure ℂ))).injective.comp
     sobolevFieldValues_injective
 
-/-- The values of an element of the kernel of the realization solve `L_x y = 0` weakly, so their
-`L²` class lies in the weak kernel. -/
+/-- The values of an element of the kernel of the realization solve $`L_x y = 0` weakly, so their
+$`L^2` class lies in the weak kernel. -/
 private theorem valuesLp_mem_weakGaugeFixedKernel (hx : Continuous x) (hax : a =ᵐ[μ⊤] x)
     {y : Fin 4 → W1p (volume : Measure ℂ) ⊤ 2} (hy : y ∈ (sobolevGaugeFixedOperator a).ker) :
     valuesLp y ∈ weakGaugeFixedKernel x := by
@@ -132,7 +142,7 @@ private theorem valuesLp_mem_weakGaugeFixedKernel (hx : Continuous x) (hax : a =
   rw [← (mem_ker_sobolevGaugeFixedOperator_iff hx hax).1 hy η hη hηc]
   exact integral_congr_ae ((coeFn_valuesLp y).mono fun z hz ↦ by simp only [hz])
 
-/-- Every element of the weak kernel is the `L²` class of the values of an element of the kernel
+/-- Every element of the weak kernel is the $`L^2` class of the values of an element of the kernel
 of the realization. -/
 private theorem exists_valuesLp_eq (hx : Continuous x) (hax : a =ᵐ[μ⊤] x)
     {u : Lp (EuclideanSpace ℝ (Fin 4)) 2 (volume : Measure ℂ)} (hu : u ∈ weakGaugeFixedKernel x) :
@@ -154,10 +164,11 @@ private theorem exists_valuesLp_eq (hx : Continuous x) (hax : a =ᵐ[μ⊤] x)
   ext j
   simp [h₂ j]
 
-/-- **The kernel of the `H¹` realization is the weak `L²` kernel.** At a continuous field `x`
-with `L∞` class `a`, taking the `L²` class of the values is a linear isomorphism from the kernel of
-the realization `L_x : H¹(ℂ)⁴ → L²(ℂ; ℝ⁴)` onto the weak `L²` kernel of `L_x`, the
-square-integrable weak solutions of `L_x y = 0`. -/
+/-- *The kernel of the $`H^1` realization is the weak $`L^2` kernel.* At a continuous field
+{lean}`x` with $`L^\infty` class {lean}`a`, taking the $`L^2` class of the values is a linear
+isomorphism from the kernel of the realization
+$`L_x : H^1(\mathbb{C})^4 \to L^2(\mathbb{C}; \mathbb{R}^4)` onto the weak $`L^2` kernel of $`L_x`,
+the square-integrable weak solutions of $`L_x y = 0`. -/
 def sobolevGaugeFixedKernelEquiv (hx : Continuous x) (hax : a =ᵐ[μ⊤] x) :
     (sobolevGaugeFixedOperator a).ker ≃ₗ[ℝ] weakGaugeFixedKernel x :=
   LinearEquiv.ofBijective ((valuesLp.domRestrict _).codRestrict (weakGaugeFixedKernel x)
@@ -166,26 +177,27 @@ def sobolevGaugeFixedKernelEquiv (hx : Continuous x) (hax : a =ᵐ[μ⊤] x) :
       let ⟨w, hw, hwu⟩ := exists_valuesLp_eq hx hax u.property
       ⟨⟨w, hw⟩, Subtype.ext hwu⟩⟩
 
-/-- The isomorphism `sobolevGaugeFixedKernelEquiv` sends `y` to the `L²` class of its values
-`z ↦ (y₀(z), y₁(z), y₂(z), y₃(z))`. -/
+/-- The isomorphism {name}`sobolevGaugeFixedKernelEquiv` sends {lean}`y` to the $`L^2` class of its
+values $`z \mapsto (y_0(z), y_1(z), y_2(z), y_3(z))`. -/
 theorem coeFn_sobolevGaugeFixedKernelEquiv (hx : Continuous x) (hax : a =ᵐ[μ⊤] x)
     (y : (sobolevGaugeFixedOperator a).ker) :
     (sobolevGaugeFixedKernelEquiv hx hax y : Lp (EuclideanSpace ℝ (Fin 4)) 2 volume) =ᵐ[volume]
       fun z ↦ (WithLp.toLp 2 fun j ↦ W1p.value (y.val j) z : EuclideanSpace ℝ (Fin 4)) :=
   coeFn_valuesLp y.val
 
-/-- At a continuous field with `L∞` class `a`, the kernel of the realization of `L_x` on `H¹` has
-the dimension of the weak `L²` kernel. -/
+/-- At a continuous field with $`L^\infty` class {lean}`a`, the kernel of the realization of $`L_x`
+on $`H^1` has the dimension of the weak $`L^2` kernel. -/
 theorem finrank_ker_sobolevGaugeFixedOperator_eq_finrank_weakGaugeFixedKernel (hx : Continuous x)
     (hax : a =ᵐ[μ⊤] x) :
     finrank ℝ (sobolevGaugeFixedOperator a).ker = finrank ℝ (weakGaugeFixedKernel x) :=
   (sobolevGaugeFixedKernelEquiv hx hax).finrank_eq
 
-/-! ### Identification with the classical kernel, index `2|D|`, and degree-zero bijectivity -/
+/-! ### Identification with the classical kernel, index $`2|D|`, and degree-zero bijectivity -/
 
-/-- **Canonical equivalence between `H¹` and `C²` kernels.** At a smooth field `x` with bounded
-derivatives through order `3` and `L∞` class `a`, the kernel of `sobolevGaugeFixedOperator a` is
-canonically linearly isomorphic to `gaugeFixedKernel x`. -/
+/-- *Canonical equivalence between $`H^1` and $`C^2` kernels.* At a smooth field {lean}`x` with
+bounded derivatives through order $`3` and $`L^\infty` class {lean}`a`, the kernel of
+{lean}`sobolevGaugeFixedOperator a` is canonically linearly isomorphic to
+{lean}`gaugeFixedKernel x`. -/
 def kerSobolevGaugeFixedOperatorEquiv (hx : ContDiff ℝ ∞ x)
     (hbound : ∀ i, ∀ n ≤ 3, ∃ C, ∀ z, ‖iteratedFDeriv ℝ n (fun z ↦ x z i) z‖ ≤ C)
     (hax : a =ᵐ[μ⊤] x) :
@@ -193,8 +205,8 @@ def kerSobolevGaugeFixedOperatorEquiv (hx : ContDiff ℝ ∞ x)
   (sobolevGaugeFixedKernelEquiv hx.continuous hax).trans
     (gaugeFixedKernelEquivWeak hx hbound).symm
 
-/-- The image of an `H¹` kernel element under `kerSobolevGaugeFixedOperatorEquiv` agrees almost
-everywhere with its value coordinates. -/
+/-- The image of an $`H^1` kernel element under {name}`kerSobolevGaugeFixedOperatorEquiv` agrees
+almost everywhere with its value coordinates. -/
 theorem kerSobolevGaugeFixedOperatorEquiv_apply_ae (hx : ContDiff ℝ ∞ x)
     (hbound : ∀ i, ∀ n ≤ 3, ∃ C, ∀ z, ‖iteratedFDeriv ℝ n (fun z ↦ x z i) z‖ ≤ C)
     (hax : a =ᵐ[μ⊤] x) (y : (sobolevGaugeFixedOperator a).ker) (j : Fin 4) :
@@ -211,9 +223,9 @@ theorem kerSobolevGaugeFixedOperatorEquiv_apply_ae (hx : ContDiff ℝ ∞ x)
   filter_upwards [h1, h2] with z hz1 hz2
   simpa using congr($(hz2.symm.trans hz1) j)
 
-/-- Characteristic property of `kerSobolevGaugeFixedOperatorEquiv`: an `H¹` kernel element `y` maps
-to `Y ∈ gaugeFixedKernel x` if and only if each coordinate value of `y` agrees almost everywhere
-with the corresponding coordinate of `Y`. -/
+/-- Characteristic property of {name}`kerSobolevGaugeFixedOperatorEquiv`: an $`H^1` kernel element
+{lean}`y` maps to {forward_lean}`Y ∈ gaugeFixedKernel x` if and only if each coordinate value of
+{lean}`y` agrees almost everywhere with the corresponding coordinate of {lean}`Y`. -/
 theorem kerSobolevGaugeFixedOperatorEquiv_eq_iff (hx : ContDiff ℝ ∞ x)
     (hbound : ∀ i, ∀ n ≤ 3, ∃ C, ∀ z, ‖iteratedFDeriv ℝ n (fun z ↦ x z i) z‖ ≤ C)
     (hax : a =ᵐ[μ⊤] x) (y : (sobolevGaugeFixedOperator a).ker) (Y : gaugeFixedKernel x) :
@@ -232,10 +244,10 @@ theorem kerSobolevGaugeFixedOperatorEquiv_eq_iff (hx : ContDiff ℝ ∞ x)
   exact Subtype.ext (((continuous_of_mem_gaugeFixedKernel Y'.property).ae_eq_iff_eq volume
     (continuous_of_mem_gaugeFixedKernel Y.property)).1 hae)
 
-/-- **Exact real dimension `2 |D|` of the `H¹` kernel of `L_x`.** At a smooth field `x` with
-bounded derivatives through order `3`, vanishing holomorphicity rows `∂bar_a α = 0`, `|α|² → 1`
-at infinity, zero divisor `D`, and `L∞` class `a`, the kernel of `sobolevGaugeFixedOperator a`
-has real dimension `2 |D|`. -/
+/-- *Exact real dimension $`2 |D|` of the $`H^1` kernel of $`L_x`.* At a smooth field {lean}`x` with
+bounded derivatives through order $`3`, vanishing holomorphicity rows $`\bar\partial_a \alpha = 0`,
+$`|\alpha|^2 \to 1` at infinity, zero divisor {lean}`D`, and $`L^\infty` class {lean}`a`, the kernel
+of {lean}`sobolevGaugeFixedOperator a` has real dimension $`2 |D|`. -/
 theorem finrank_ker_sobolevGaugeFixedOperator_eq_two_mul_card (hx : ContDiff ℝ ∞ x)
     (hbound : ∀ i, ∀ n ≤ 3, ∃ C, ∀ z, ‖iteratedFDeriv ℝ n (fun z ↦ x z i) z‖ ≤ C)
     (hhol : ∀ w, equation x w 1 = 0 ∧ equation x w 2 = 0)
@@ -246,10 +258,10 @@ theorem finrank_ker_sobolevGaugeFixedOperator_eq_two_mul_card (hx : ContDiff ℝ
   rw [(kerSobolevGaugeFixedOperatorEquiv hx hbound hax).finrank_eq,
     finrank_gaugeFixedKernel_eq_two_mul_card hx hhol hlim hD]
 
-/-- **Exact real dimension `2 m` of the `H¹` kernel of `L_x` at a framed field.** At a smooth field
-`x` with bounded derivatives through order `3`, vanishing holomorphicity rows, the degree-`m` end
-framing `α(z) (z / |z|)⁻ᵐ → 1`, and `L∞` class `a`, the kernel of `sobolevGaugeFixedOperator a`
-has real dimension `2 m`. -/
+/-- *Exact real dimension $`2 m` of the $`H^1` kernel of $`L_x` at a framed field.* At a smooth
+field {lean}`x` with bounded derivatives through order $`3`, vanishing holomorphicity rows, the
+degree-{lean}`m` end framing $`\alpha(z) (z / |z|)^{-m} \to 1`, and $`L^\infty` class {lean}`a`, the
+kernel of {lean}`sobolevGaugeFixedOperator a` has real dimension $`2 m`. -/
 theorem finrank_ker_sobolevGaugeFixedOperator_eq_two_mul_of_tendsto_sectionValue_mul_inv_pow
     {m : ℕ} (hx : ContDiff ℝ ∞ x)
     (hbound : ∀ i, ∀ n ≤ 3, ∃ C, ∀ z, ‖iteratedFDeriv ℝ n (fun z ↦ x z i) z‖ ≤ C)
@@ -260,9 +272,10 @@ theorem finrank_ker_sobolevGaugeFixedOperator_eq_two_mul_of_tendsto_sectionValue
   rw [(kerSobolevGaugeFixedOperatorEquiv hx hbound hax).finrank_eq,
     finrank_gaugeFixedKernel_eq_two_mul hx hhol hframe]
 
-/-- **Real Fredholm index `2 |D|` of `L_x : H¹ → L²`.** At a smooth plane vortex `x` with bounded
-derivatives through order `3`, `|α|² → 1` at infinity, zero divisor `D`, and `L∞` class `a`,
-the Sobolev realization `sobolevGaugeFixedOperator a` has real Fredholm index `2 |D|`. -/
+/-- *Real Fredholm index $`2 |D|` of $`L_x : H^1 \to L^2`.* At a smooth plane vortex {lean}`x` with
+bounded derivatives through order $`3`, $`|\alpha|^2 \to 1` at infinity, zero divisor {lean}`D`, and
+$`L^\infty` class {lean}`a`, the Sobolev realization {lean}`sobolevGaugeFixedOperator a` has real
+Fredholm index $`2 |D|`. -/
 theorem index_sobolevGaugeFixedOperator_eq_two_mul_card (hx : ContDiff ℝ ∞ x)
     (hbound : ∀ i, ∀ n ≤ 3, ∃ C, ∀ z, ‖iteratedFDeriv ℝ n (fun z ↦ x z i) z‖ ≤ C)
     (hsol : ∀ z, equation x z = 0)
@@ -277,10 +290,10 @@ theorem index_sobolevGaugeFixedOperator_eq_two_mul_card (hx : ContDiff ℝ ∞ x
   push_cast
   rfl
 
-/-- **Real Fredholm index `2 m` of `L_x : H¹ → L²` at a framed vortex.** At a smooth plane vortex
-`x` with bounded derivatives through order `3`, the degree-`m` end framing
-`α(z) (z / |z|)⁻ᵐ → 1`, and `L∞` class `a`, the Sobolev realization `sobolevGaugeFixedOperator a`
-has real Fredholm index `2 m`. -/
+/-- *Real Fredholm index $`2 m` of $`L_x : H^1 \to L^2` at a framed vortex.* At a smooth plane
+vortex {lean}`x` with bounded derivatives through order $`3`, the degree-{lean}`m` end framing
+$`\alpha(z) (z / |z|)^{-m} \to 1`, and $`L^\infty` class {lean}`a`, the Sobolev realization
+{lean}`sobolevGaugeFixedOperator a` has real Fredholm index $`2 m`. -/
 theorem index_sobolevGaugeFixedOperator_eq_two_mul_of_tendsto_sectionValue_mul_inv_pow
     {m : ℕ} (hx : ContDiff ℝ ∞ x)
     (hbound : ∀ i, ∀ n ≤ 3, ∃ C, ∀ z, ‖iteratedFDeriv ℝ n (fun z ↦ x z i) z‖ ≤ C)
@@ -296,9 +309,11 @@ theorem index_sobolevGaugeFixedOperator_eq_two_mul_of_tendsto_sectionValue_mul_i
   push_cast
   rfl
 
-/-- **Trivial `H¹` kernel when the section has no zeros.** At a smooth field `x` with bounded
-derivatives through order `3`, vanishing holomorphicity rows, `|α|² → 1` at infinity, no zeros of
-`α`, and `L∞` class `a`, the kernel of `sobolevGaugeFixedOperator a` is trivial. -/
+/-- *Trivial $`H^1` kernel when the section has no zeros.* At a smooth field {lean}`x` with bounded
+derivatives through order $`3`, vanishing holomorphicity rows, $`|\alpha|^2 \to 1` at infinity, no
+zeros of $`\alpha`, and $`L^\infty` class {lean}`a`, the kernel of
+{lean}`sobolevGaugeFixedOperator a` is trivial.
+-/
 theorem ker_sobolevGaugeFixedOperator_eq_bot_of_forall_sectionValue_ne_zero (hx : ContDiff ℝ ∞ x)
     (hbound : ∀ i, ∀ n ≤ 3, ∃ C, ∀ z, ‖iteratedFDeriv ℝ n (fun z ↦ x z i) z‖ ≤ C)
     (hhol : ∀ w, equation x w 1 = 0 ∧ equation x w 2 = 0)
@@ -311,9 +326,9 @@ theorem ker_sobolevGaugeFixedOperator_eq_bot_of_forall_sectionValue_ne_zero (hx 
         (gaugeFixedKernel_eq_bot_of_forall_sectionValue_ne_zero (hx.of_le (by simp)) hhol hlim
           hne)))
 
-/-- **Trivial `H¹` kernel in degree zero.** At a smooth field `x` with bounded derivatives through
-order `3`, vanishing holomorphicity rows, `α(z) → 1` at infinity, and `L∞` class `a`, the kernel
-of `sobolevGaugeFixedOperator a` is trivial. -/
+/-- *Trivial $`H^1` kernel in degree zero.* At a smooth field {lean}`x` with bounded derivatives
+through order $`3`, vanishing holomorphicity rows, $`\alpha(z) \to 1` at infinity, and $`L^\infty`
+class {lean}`a`, the kernel of {lean}`sobolevGaugeFixedOperator a` is trivial. -/
 theorem ker_sobolevGaugeFixedOperator_eq_bot (hx : ContDiff ℝ ∞ x)
     (hbound : ∀ i, ∀ n ≤ 3, ∃ C, ∀ z, ‖iteratedFDeriv ℝ n (fun z ↦ x z i) z‖ ≤ C)
     (hhol : ∀ w, equation x w 1 = 0 ∧ equation x w 2 = 0)
@@ -323,10 +338,10 @@ theorem ker_sobolevGaugeFixedOperator_eq_bot (hx : ContDiff ℝ ∞ x)
     ((kerSobolevGaugeFixedOperatorEquiv hx hbound hax).trans
       (LinearEquiv.ofEq _ _ (gaugeFixedKernel_eq_bot (hx.of_le (by simp)) hhol hframe)))
 
-/-- **Bijectivity of `L_x : H¹ → L²` when the section has no zeros.** At a smooth plane vortex `x`
-with bounded derivatives through order `3`, `|α|² → 1` at infinity, no zeros of `α`, and `L∞`
-class `a`, `sobolevGaugeFixedOperator a` is bijective (hence a continuous linear equivalence by
-`ContinuousLinearEquiv.ofBijective`). -/
+/-- *Bijectivity of $`L_x : H^1 \to L^2` when the section has no zeros.* At a smooth plane vortex
+{lean}`x` with bounded derivatives through order $`3`, $`|\alpha|^2 \to 1` at infinity, no zeros of
+$`\alpha`, and $`L^\infty` class {lean}`a`, {lean}`sobolevGaugeFixedOperator a` is bijective (hence
+a continuous linear equivalence by {name}`ContinuousLinearEquiv.ofBijective`). -/
 theorem bijective_sobolevGaugeFixedOperator_of_forall_sectionValue_ne_zero (hx : ContDiff ℝ ∞ x)
     (hbound : ∀ i, ∀ n ≤ 3, ∃ C, ∀ z, ‖iteratedFDeriv ℝ n (fun z ↦ x z i) z‖ ≤ C)
     (hsol : ∀ z, equation x z = 0)
@@ -337,9 +352,9 @@ theorem bijective_sobolevGaugeFixedOperator_of_forall_sectionValue_ne_zero (hx :
       hx hbound (fun w ↦ by simp [hsol w]) hlim hne hax),
     sobolevGaugeFixedOperator_surjective (hx.of_le (by simp)) hsol hlim hax⟩
 
-/-- **Bijectivity of `L_x : H¹ → L²` in degree zero.** At a smooth plane vortex `x` with bounded
-derivatives through order `3`, `α(z) → 1` at infinity, and `L∞` class `a`,
-`sobolevGaugeFixedOperator a` is bijective. -/
+/-- *Bijectivity of $`L_x : H^1 \to L^2` in degree zero.* At a smooth plane vortex {lean}`x` with
+bounded derivatives through order $`3`, $`\alpha(z) \to 1` at infinity, and $`L^\infty` class
+{lean}`a`, {lean}`sobolevGaugeFixedOperator a` is bijective. -/
 theorem bijective_sobolevGaugeFixedOperator (hx : ContDiff ℝ ∞ x)
     (hbound : ∀ i, ∀ n ≤ 3, ∃ C, ∀ z, ‖iteratedFDeriv ℝ n (fun z ↦ x z i) z‖ ≤ C)
     (hsol : ∀ z, equation x z = 0)
@@ -351,14 +366,15 @@ theorem bijective_sobolevGaugeFixedOperator (hx : ContDiff ℝ ∞ x)
       (fun w ↦ by simp [hsol w]) hframe hax),
     sobolevGaugeFixedOperator_surjective (hx.of_le (by simp)) hsol hlim hax⟩
 
-/-! ### Plane vortices in every `A_m^k` -/
+/-! ### Plane vortices in every $`A_m^k` -/
 
 variable {f : ContDiffBump (0 : ℝ)} {m : ℕ}
 
-/-- **The kernel of the realization at a plane vortex is finite-dimensional.** Let `x` be a
-continuous field lying in `A_m^k` for every `k` whose section satisfies the holomorphicity rows
-`∂bar_a α = 0`, for instance a continuous plane vortex lying in every `A_m^k`, and let `a` be its
-`L∞` class. Then the kernel of `L_x : H¹(ℂ)⁴ → L²(ℂ; ℝ⁴)` is finite-dimensional. -/
+/-- *The kernel of the realization at a plane vortex is finite-dimensional.* Let {lean}`x` be a
+continuous field lying in $`A_m^k` for every $`k` whose section satisfies the holomorphicity rows
+$`\bar\partial_a \alpha = 0`, for instance a continuous plane vortex lying in every $`A_m^k`, and
+let {lean}`a` be its $`L^\infty` class. Then the kernel of
+$`L_x : H^1(\mathbb{C})^4 \to L^2(\mathbb{C}; \mathbb{R}^4)` is finite-dimensional. -/
 theorem finiteDimensional_ker_sobolevGaugeFixedOperator_of_forall_mem_framedFieldSpace
     (hx : Continuous x) (hmem : ∀ k : ℕ, x ∈ framedFieldSpace f m k)
     (hhol : ∀ w, equation x w 1 = 0 ∧ equation x w 2 = 0) (hax : a =ᵐ[μ⊤] x) :
@@ -366,11 +382,12 @@ theorem finiteDimensional_ker_sobolevGaugeFixedOperator_of_forall_mem_framedFiel
   have := finiteDimensional_weakGaugeFixedKernel hx hmem hhol
   (sobolevGaugeFixedKernelEquiv hx hax).symm.finiteDimensional
 
-/-- **The kernel of the realization at a plane vortex has dimension `2m`.** Let `x` be a
-continuous field lying in the affine field space `A_m^k` for every `k` whose section satisfies the
-holomorphicity rows `∂bar_a α = 0`, for instance a continuous plane vortex lying in every `A_m^k`,
-and let `a` be its `L∞` class. Then the kernel of the realization `L_x : H¹(ℂ)⁴ → L²(ℂ; ℝ⁴)` has
-real dimension `2m`, the dimension of the divisor space `Sym^m ℂ`. -/
+/-- *The kernel of the realization at a plane vortex has dimension $`2m`.* Let {lean}`x` be a
+continuous field lying in the affine field space $`A_m^k` for every $`k` whose section satisfies the
+holomorphicity rows $`\bar\partial_a \alpha = 0`, for instance a continuous plane vortex lying in
+every $`A_m^k`, and let {lean}`a` be its $`L^\infty` class. Then the kernel of the realization
+$`L_x : H^1(\mathbb{C})^4 \to L^2(\mathbb{C}; \mathbb{R}^4)` has real dimension $`2m`, the dimension
+of the divisor space $`\operatorname{Sym}^m \mathbb{C}`. -/
 theorem finrank_ker_sobolevGaugeFixedOperator_eq_two_mul (hx : Continuous x)
     (hmem : ∀ k : ℕ, x ∈ framedFieldSpace f m k)
     (hhol : ∀ w, equation x w 1 = 0 ∧ equation x w 2 = 0) (hax : a =ᵐ[μ⊤] x) :
@@ -380,9 +397,9 @@ theorem finrank_ker_sobolevGaugeFixedOperator_eq_two_mul (hx : Continuous x)
     (fun i n _ ↦ exists_norm_iteratedFDeriv_le_of_forall_mem_framedFieldSpace hx hmem i n)
     hhol (tendsto_sectionValue_mul_inv_pow one_lt_two (by exact_mod_cast hmem 2) hx) hax
 
-/-- **The realization at a plane vortex is onto.** Let `x` be a continuous plane vortex lying in
-the affine field space `A_m^k` for every `k`, with `L∞` class `a`. Then the cokernel of the
-realization `L_x : H¹(ℂ)⁴ → L²(ℂ; ℝ⁴)` vanishes. -/
+/-- *The realization at a plane vortex is onto.* Let {lean}`x` be a continuous plane vortex lying in
+the affine field space $`A_m^k` for every $`k`, with $`L^\infty` class {lean}`a`. Then the cokernel
+of the realization $`L_x : H^1(\mathbb{C})^4 \to L^2(\mathbb{C}; \mathbb{R}^4)` vanishes. -/
 theorem sobolevGaugeFixedOperator_surjective_of_forall_mem_framedFieldSpace
     (hx : Continuous x) (hmem : ∀ k : ℕ, x ∈ framedFieldSpace f m k)
     (hsol : ∀ z, equation x z = 0) (hax : a =ᵐ[μ⊤] x) :
@@ -391,9 +408,9 @@ theorem sobolevGaugeFixedOperator_surjective_of_forall_mem_framedFieldSpace
     ((contDiff_of_forall_mem_framedFieldSpace hx hmem).of_le (by simp)) hsol
     (tendsto_normSq_of_forall_mem_framedFieldSpace hx hmem) hax
 
-/-- **The realization at a plane vortex is Fredholm.** Let `x` be a continuous plane vortex lying
-in the affine field space `A_m^k` for every `k`, with `L∞` class `a`. Then the realization
-`L_x : H¹(ℂ)⁴ → L²(ℂ; ℝ⁴)` is a Fredholm operator. -/
+/-- *The realization at a plane vortex is Fredholm.* Let {lean}`x` be a continuous plane vortex
+lying in the affine field space $`A_m^k` for every $`k`, with $`L^\infty` class {lean}`a`. Then the
+realization $`L_x : H^1(\mathbb{C})^4 \to L^2(\mathbb{C}; \mathbb{R}^4)` is a Fredholm operator. -/
 theorem isFredholm_sobolevGaugeFixedOperator_of_forall_mem_framedFieldSpace (hx : Continuous x)
     (hmem : ∀ k : ℕ, x ∈ framedFieldSpace f m k) (hsol : ∀ z, equation x z = 0)
     (hax : a =ᵐ[μ⊤] x) :
@@ -401,10 +418,11 @@ theorem isFredholm_sobolevGaugeFixedOperator_of_forall_mem_framedFieldSpace (hx 
   isFredholm_sobolevGaugeFixedOperator_of_mem_framedFieldSpace (s := 4) (by norm_num) hx
     (by exact_mod_cast hmem 4) hsol hax
 
-/-- **The realization at a plane vortex has index `2m`** (Taubes). Let `x` be a continuous plane
-vortex lying in the affine field space `A_m^k` for every `k`, with `L∞` class `a`. Then the
-realization `L_x : H¹(ℂ)⁴ → L²(ℂ; ℝ⁴)` of the gauge-fixed vortex operator, which is onto, has real
-index `2m`, the dimension of the divisor space `Sym^m ℂ`. -/
+/-- *The realization at a plane vortex has index $`2m`* (Taubes). Let {lean}`x` be a continuous
+plane vortex lying in the affine field space $`A_m^k` for every $`k`, with $`L^\infty` class
+{lean}`a`. Then the realization $`L_x : H^1(\mathbb{C})^4 \to L^2(\mathbb{C}; \mathbb{R}^4)` of the
+gauge-fixed vortex operator, which is onto, has real index $`2m`, the dimension of the divisor space
+$`\operatorname{Sym}^m \mathbb{C}`. -/
 theorem index_sobolevGaugeFixedOperator_eq_two_mul (hx : Continuous x)
     (hmem : ∀ k : ℕ, x ∈ framedFieldSpace f m k) (hsol : ∀ z, equation x z = 0)
     (hax : a =ᵐ[μ⊤] x) :

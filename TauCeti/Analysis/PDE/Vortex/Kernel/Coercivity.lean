@@ -8,55 +8,61 @@ module
 public import TauCeti.Analysis.PDE.Vortex.WeakKernel
 import TauCeti.Analysis.PDE.Vortex.Gauge.IntegrationByParts
 import TauCeti.MeasureTheory.Function.Lp.Norm
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Coercivity of the gauge-fixed vortex operator modulo its kernel
 
-At a field `x`, the gauge-fixed vortex operator `L_x = d₀* ⊕ d₁` (`gaugeFixedOperator`) has the
-weak `L²` kernel `K = weakGaugeFixedKernel x`, a closed subspace of `L²(ℂ; ℝ⁴)`, and its formal
-adjoint `L_x*` (`gaugeFixedAdjoint`) is bounded below at a plane vortex by the spectral gap of
-`L_x L_x*`. This file shows that the same lower bound controls `L_x` on the `L²`-orthogonal
-complement of `K`: if `c ∫ |η|² ≤ ∫ |L_x* η|²` for every compactly supported `C²` field `η`, then
-every compactly supported `C¹` field `y`, with `L²` class `u` and `Π` the orthogonal projection
-onto `K`, satisfies
+At a field $`x`, the gauge-fixed vortex operator $`L_x = d_0^* \oplus d_1`
+({forward_lean (ns := TauCeti.Vortex)}`gaugeFixedOperator`) has the weak $`L^2` kernel
+{forward_lean (ns := TauCeti.Vortex)}`K = weakGaugeFixedKernel x`, a closed subspace of
+$`L^2(\mathbb{C}; \mathbb{R}^4)`, and its formal adjoint $`L_x^*`
+({forward_lean (ns := TauCeti.Vortex)}`gaugeFixedAdjoint`) is bounded below at a plane vortex by the
+spectral gap of $`L_x L_x^*`. This file shows that the same lower bound controls $`L_x` on the
+$`L^2`-orthogonal complement of $`K`: if $`c \int |\eta|^2 \le \int |L_x^* \eta|^2` for every
+compactly supported $`C^2` field $`\eta`, then every compactly supported $`C^1` field $`y`, with
+$`L^2` class $`u` and $`\Pi` the orthogonal projection onto $`K`, satisfies
 
-`c ‖u - Π u‖² ≤ ∫ |L_x y|²`
+$`c \|u - \Pi u\|^2 \le \int |L_x y|^2`
 
-(`TauCeti.Vortex.mul_norm_sub_starProjection_sq_le_integral_norm_sq_gaugeFixedOperator`). Indeed,
-`y` is a weak solution of `L_x y = f` for its classical image `f = L_x y`, and so is the value
-`Q f` of the weak right inverse, which is orthogonal to `K` and has norm at most `c^(-1/2) ‖f‖`
-(`TauCeti.Vortex.exists_continuousLinearMap_isMinimalGaugeFixedWeakSolution_of_mul_le`). Their
-difference is a weak solution of `L_x w = 0`, so it lies in `K`, and the decomposition
-`u = (u - Q f) + Q f` is the orthogonal one: `u - Π u = Q f`.
+({forward}`TauCeti.Vortex.mul_norm_sub_starProjection_sq_le_integral_norm_sq_gaugeFixedOperator`).
+Indeed, $`y` is a weak solution of $`L_x y = f` for its classical image $`f = L_x y`, and so is the
+value $`Q f` of the weak right inverse, which is orthogonal to $`K` and has norm at most
+$`c^{-1/2} \|f\|`
+({name}`TauCeti.Vortex.exists_continuousLinearMap_isMinimalGaugeFixedWeakSolution_of_mul_le`). Their
+difference is a weak solution of $`L_x w = 0`, so it lies in $`K`, and the decomposition
+$`u = (u - Q f) + Q f` is the orthogonal one: $`u - \Pi u = Q f`.
 
-At a plane vortex with `|α| → 1` the spectral gap supplies the constant
-(`TauCeti.Vortex.exists_pos_mul_norm_sub_starProjection_sq_le_integral_norm_sq_gaugeFixedOperator`),
-and over the smooth framed vortices of degree `m` one constant serves for the whole moduli space
-`Sym^m ℂ`
-(`exists_pos_forall_mul_norm_sub_starProjection_sq_le_integral_norm_sq_gaugeFixedOperator`).
-At a smooth framed vortex of degree `m`, `K` has dimension `2m`, so `L_x` is coercive away from
+At a plane vortex with $`|\alpha| \to 1` the spectral gap supplies the constant
+({forward}`TauCeti.Vortex.exists_pos_mul_norm_sub_starProjection_sq_le_integral_norm_sq_gaugeFixedOperator`),
+and over the smooth framed vortices of degree $`m` one constant serves for the whole moduli space
+$`\operatorname{Sym}^m \mathbb{C}`
+({forward (full := TauCeti.Vortex.exists_pos_forall_mul_norm_sub_starProjection_sq_le_integral_norm_sq_gaugeFixedOperator)}`exists_pos_forall_mul_norm_sub_starProjection_sq_le_integral_norm_sq_gaugeFixedOperator`).
+At a smooth framed vortex of degree $`m`, $`K` has dimension $`2m`, so $`L_x` is coercive away from
 a finite-dimensional space: this is the estimate behind the complementary inverses of the normal
-block of Taubes's normal model near a pseudoholomorphic curve, where `L_x` acts on each normal
+block of Taubes's normal model near a pseudoholomorphic curve, where $`L_x` acts on each normal
 slice.
 
 ## Main results
 
-* `TauCeti.Vortex.mul_norm_sub_starProjection_sq_le_integral_norm_sq_gaugeFixedOperator_of_memLp`:
-  a lower bound on `L_x*` bounds `L_x` below on the orthogonal complement of its weak kernel, for
-  every `C¹` field with square-integrable image; the case of compactly supported fields is
-  `TauCeti.Vortex.mul_norm_sub_starProjection_sq_le_integral_norm_sq_gaugeFixedOperator`, and
-  `TauCeti.Vortex.norm_sub_starProjection_le_of_eLpNorm_gaugeFixedOperator_le` reads it as a bound
-  on the distance to the kernel.
-* `TauCeti.Vortex.exists_pos_mul_norm_sub_starProjection_sq_le_integral_norm_sq_gaugeFixedOperator`:
-  the bound at a plane vortex with `|α| → 1`.
-* `exists_pos_forall_mul_norm_sub_starProjection_sq_le_integral_norm_sq_gaugeFixedOperator`:
-  one constant for all smooth framed plane vortices of degree `m`.
+* {forward}`TauCeti.Vortex.mul_norm_sub_starProjection_sq_le_integral_norm_sq_gaugeFixedOperator_of_memLp`:
+  a lower bound on $`L_x^*` bounds $`L_x` below on the orthogonal complement of its weak kernel, for
+  every $`C^1` field with square-integrable image; the case of compactly supported fields is
+  {forward}`TauCeti.Vortex.mul_norm_sub_starProjection_sq_le_integral_norm_sq_gaugeFixedOperator`,
+  and {forward}`TauCeti.Vortex.norm_sub_starProjection_le_of_eLpNorm_gaugeFixedOperator_le` reads it
+  as a bound on the distance to the kernel.
+* {forward}`TauCeti.Vortex.exists_pos_mul_norm_sub_starProjection_sq_le_integral_norm_sq_gaugeFixedOperator`:
+  the bound at a plane vortex with $`|\alpha| \to 1`.
+* {forward (full := TauCeti.Vortex.exists_pos_forall_mul_norm_sub_starProjection_sq_le_integral_norm_sq_gaugeFixedOperator)}`exists_pos_forall_mul_norm_sub_starProjection_sq_le_integral_norm_sq_gaugeFixedOperator`:
+  one constant for all smooth framed plane vortices of degree $`m`.
 
 ## References
 
-* C. H. Taubes, *Arbitrary N-vortex solutions to the first order Ginzburg–Landau equations*,
+* C. H. Taubes, _Arbitrary N-vortex solutions to the first order Ginzburg–Landau equations_,
   Comm. Math. Phys. 72 (1980), 277–292.
-* C. H. Taubes, *Gr ⇒ SW: From pseudo-holomorphic curves to Seiberg–Witten solutions*,
+* C. H. Taubes, _Gr ⇒ SW: From pseudo-holomorphic curves to Seiberg–Witten solutions_,
   J. Differential Geom. 51 (1999), 203–334.
 -/
 
@@ -69,11 +75,12 @@ open scoped RealInnerProductSpace Topology ContDiff
 
 variable {x : ℂ → EuclideanSpace ℝ (Fin 4)}
 
-/-- **Coercivity of `L_x` modulo its weak kernel.** Let `x` be a continuous field and suppose
-that `c ∫ |η|² ≤ ∫ |L_x* η|²` for every compactly supported `C²` field `η`, with `c > 0`. Let `y`
-be a `C¹` field with square-integrable image `L_x y` and `u` its class in `L²(ℂ; ℝ⁴)`. Then, with
-`Π` the orthogonal projection onto the weak kernel of `L_x`, `c ‖u - Π u‖² ≤ ∫ |L_x y|²`. The
-field `y` need not have compact support. -/
+/-- *Coercivity of $`L_x` modulo its weak kernel.* Let {lean}`x` be a continuous field and suppose
+that $`c \int |\eta|^2 \le \int |L_x^* \eta|^2` for every compactly supported $`C^2` field $`\eta`,
+with $`c > 0`. Let {lean}`y` be a $`C^1` field with square-integrable image $`L_x y` and {lean}`u`
+its class in $`L^2(\mathbb{C}; \mathbb{R}^4)`. Then, with $`\Pi` the orthogonal projection onto the
+weak kernel of $`L_x`, $`c \|u - \Pi u\|^2 \le \int |L_x y|^2`. The field {lean}`y` need not have
+compact support. -/
 theorem mul_norm_sub_starProjection_sq_le_integral_norm_sq_gaugeFixedOperator_of_memLp
     (hx : Continuous x) {c : ℝ} (hc : 0 < c)
     (hgap : ∀ η : ℂ → EuclideanSpace ℝ (Fin 4), ContDiff ℝ 2 η → HasCompactSupport η →
@@ -114,9 +121,10 @@ theorem mul_norm_sub_starProjection_sq_le_integral_norm_sq_gaugeFixedOperator_of
   calc c * ‖Q f‖ ^ 2 = (√c * ‖Q f‖) ^ 2 := by rw [mul_pow, Real.sq_sqrt hc.le]
     _ ≤ ‖f‖ ^ 2 := pow_le_pow_left₀ (by positivity) hle 2
 
-/-- **The distance to the weak kernel is bounded by the image.** Under the hypotheses of
-`mul_norm_sub_starProjection_sq_le_integral_norm_sq_gaugeFixedOperator_of_memLp`, if
-`‖L_x y‖₂ ≤ R`, then the class `u` of `y` lies within `R / √c` of the weak kernel of `L_x`. -/
+/-- *The distance to the weak kernel is bounded by the image.* Under the hypotheses of
+{name}`mul_norm_sub_starProjection_sq_le_integral_norm_sq_gaugeFixedOperator_of_memLp`, if
+$`\|L_x y\|_2 \le R`, then the class {lean}`u` of {lean}`y` lies within $`R / \sqrt{c}` of the weak
+kernel of $`L_x`. -/
 theorem norm_sub_starProjection_le_of_eLpNorm_gaugeFixedOperator_le (hx : Continuous x)
     {c : ℝ} (hc : 0 < c)
     (hgap : ∀ η : ℂ → EuclideanSpace ℝ (Fin 4), ContDiff ℝ 2 η → HasCompactSupport η →
@@ -142,9 +150,9 @@ theorem norm_sub_starProjection_le_of_eLpNorm_gaugeFixedOperator_le (hx : Contin
         rw [← mul_assoc, inv_mul_cancel₀ (Real.sqrt_pos.2 hc).ne', one_mul]
     _ ≤ (√c)⁻¹ * R := by gcongr
 
-/-- **Coercivity of `L_x` modulo its weak kernel, for compactly supported fields.** The case of
-`mul_norm_sub_starProjection_sq_le_integral_norm_sq_gaugeFixedOperator_of_memLp` in which `y` has
-compact support, so that `L_x y` is square integrable. -/
+/-- *Coercivity of $`L_x` modulo its weak kernel, for compactly supported fields.* The case of
+{name}`mul_norm_sub_starProjection_sq_le_integral_norm_sq_gaugeFixedOperator_of_memLp` in which
+{lean}`y` has compact support, so that $`L_x y` is square integrable. -/
 theorem mul_norm_sub_starProjection_sq_le_integral_norm_sq_gaugeFixedOperator (hx : Continuous x)
     {c : ℝ} (hc : 0 < c)
     (hgap : ∀ η : ℂ → EuclideanSpace ℝ (Fin 4), ContDiff ℝ 2 η → HasCompactSupport η →
@@ -157,11 +165,11 @@ theorem mul_norm_sub_starProjection_sq_le_integral_norm_sq_gaugeFixedOperator (h
     ((continuous_gaugeFixedOperator hx hy).memLp_of_hasCompactSupport
       (hasCompactSupport_gaugeFixedOperator hyc)) hu
 
-/-- **Coercivity modulo the kernel at a plane vortex.** Let `x` be a `C¹` solution of the plane
-vortex equation whose section has modulus tending to one at infinity. There is `c > 0` such that
-every compactly supported `C¹` field `y`, with `L²` class `u`, satisfies
-`c ‖u - Π u‖² ≤ ∫ |L_x y|²`, where `Π` is the orthogonal projection onto the weak kernel of
-`L_x`. -/
+/-- *Coercivity modulo the kernel at a plane vortex.* Let {lean}`x` be a $`C^1` solution of the
+plane vortex equation whose section has modulus tending to one at infinity. There is $`c > 0` such
+that every compactly supported $`C^1` field $`y`, with $`L^2` class $`u`, satisfies
+$`c \|u - \Pi u\|^2 \le \int |L_x y|^2`, where $`\Pi` is the orthogonal projection onto the weak
+kernel of $`L_x`. -/
 theorem exists_pos_mul_norm_sub_starProjection_sq_le_integral_norm_sq_gaugeFixedOperator
     (hx : ContDiff ℝ 1 x) (hsol : ∀ z, equation x z = 0)
     (hlim : Tendsto (fun z ↦ 4 * (x z 2 ^ 2 + x z 3 ^ 2)) (cocompact ℂ) (𝓝 1)) :
@@ -176,11 +184,12 @@ theorem exists_pos_mul_norm_sub_starProjection_sq_le_integral_norm_sq_gaugeFixed
     mul_norm_sub_starProjection_sq_le_integral_norm_sq_gaugeFixedOperator hx.continuous hc hgap hy
       hyc hu⟩
 
-/-- **Uniform coercivity modulo the kernel over the vortices of degree `m`.** There is `c > 0`,
-depending only on `m`, such that at every smooth plane vortex `x` with the degree-`m` end framing
-and zero divisor `D`, every compactly supported `C¹` field `y`, with `L²` class `u`, satisfies
-`c ‖u - Π u‖² ≤ ∫ |L_x y|²`, where `Π` is the orthogonal projection onto the weak kernel of
-`L_x`. The constant is uniform over the whole moduli space `Sym^m ℂ`. -/
+/-- *Uniform coercivity modulo the kernel over the vortices of degree {lean}`m`.* There is $`c > 0`,
+depending only on {lean}`m`, such that at every smooth plane vortex $`x` with the degree-{lean}`m`
+end framing and zero divisor $`D`, every compactly supported $`C^1` field $`y`, with $`L^2` class
+$`u`, satisfies $`c \|u - \Pi u\|^2 \le \int |L_x y|^2`, where $`\Pi` is the orthogonal projection
+onto the weak kernel of $`L_x`. The constant is uniform over the whole moduli space
+$`\operatorname{Sym}^m \mathbb{C}`. -/
 theorem exists_pos_forall_mul_norm_sub_starProjection_sq_le_integral_norm_sq_gaugeFixedOperator
     (m : ℕ) :
     ∃ c > 0, ∀ (x : ℂ → EuclideanSpace ℝ (Fin 4)) (D : Multiset ℂ), ContDiff ℝ ∞ x →

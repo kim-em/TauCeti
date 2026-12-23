@@ -16,71 +16,87 @@ import Mathlib.Analysis.Calculus.ContDiff.WithLp
 import Mathlib.Analysis.Calculus.Deriv.Polynomial
 import Mathlib.Analysis.Complex.CauchyIntegral
 import Mathlib.LinearAlgebra.Complex.FiniteDimensional
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Existence of framed plane vortices with prescribed zeros
 
-A smooth plane vortex with the degree-`m` end framing is a smooth field `x` on `ℂ` solving the
-vortex equations `TauCeti.Vortex.equation x = 0` whose section satisfies
-`α(z) (z / |z|)⁻ᵐ → 1` at infinity. Its zeros, counted with multiplicity, form a point of
-`Sym ℂ m` (`TauCeti.Vortex.exists_sym_sectionValue_eq_pow_count_mul`), and two such vortices
-differ by a smooth framed gauge exactly when their divisors agree
-(`TauCeti.Vortex.exists_framedGaugeGroup_smul_eq_iff`). This file proves Taubes's existence
-theorem: every effective divisor of degree `m`, repeated points included, is the divisor of a
+A smooth plane vortex with the degree-$`m` end framing is a smooth field $`x` on $`\mathbb{C}`
+solving the vortex equations {forward_lean}`TauCeti.Vortex.equation x = 0` whose section satisfies
+$`\alpha(z) (z / |z|)^{-m} \to 1` at infinity. Its zeros, counted with multiplicity, form a point of
+$`\operatorname{Sym} \mathbb{C} m`
+({name}`TauCeti.Vortex.exists_sym_sectionValue_eq_pow_count_mul`), and two such vortices differ by a
+smooth framed gauge exactly when their divisors agree
+({name}`TauCeti.Vortex.exists_framedGaugeGroup_smul_eq_iff`). This file proves Taubes's existence
+theorem: every effective divisor of degree $`m`, repeated points included, is the divisor of a
 smooth framed vortex. Together with uniqueness this identifies the framed gauge orbits of smooth
-framed degree-`m` vortices with `Sym ℂ m`; that identification, at every positive coupling, is
-`TauCeti.Vortex.framedVortexModuliEquiv`.
+framed degree-$`m` vortices with $`\operatorname{Sym} \mathbb{C} m`; that identification, at every
+positive coupling, is
+{name (scope := "TauCeti.Analysis.PDE.Vortex.Coupling")}`TauCeti.Vortex.framedVortexModuliEquiv`.
 
 Existence follows Taubes's variational argument, whose steps are already available.
 
-1. For a polynomial `P` of degree `m ≥ 1` the reduced functional has a minimizer `u ∈ H¹(ℂ)`
-   (`TauCeti.Vortex.exists_forall_sobolevReducedFunctional_le`), which solves the reduced
-   equation weakly (`TauCeti.Vortex.integral_inner_gradient_add_integral_mul_eq_zero`).
-2. Weak solutions agree almost everywhere with `C²` classical solutions `w`
-   (`TauCeti.Vortex.exists_contDiff_two_ae_eq_and_laplacian_eq`); Green's identity turns the
-   classical equation back into a distributional one, so `w` is smooth
-   (`TauCeti.Vortex.contDiffOn_of_forall_integral_laplacian_mul_eq_reduced`). Thus a minimizer has
-   a smooth representative solving the reduced equation everywhere
-   (`TauCeti.Vortex.exists_contDiff_ae_eq_and_laplacian_eq_of_forall_sobolevReducedFunctional_le`).
-3. Since `w ∈ L²(ℂ)`, it tends to zero at infinity
-   (`TauCeti.Vortex.tendsto_cocompact_of_memLp_of_laplacian_eq`), so for monic `P` the field
-   with amplitude `u₀ + w` and section `exp(u₀ + w) P`, `u₀` the background amplitude, is a vortex
-   with the degree-`m` end framing
-   (`TauCeti.Vortex.equation_amplitudeField_eq_zero_and_tendsto_sectionValue_of_memLp`,
-   `TauCeti.Vortex.exists_contDiff_equation_amplitudeField_eq_zero_and_tendsto`).
+1. For a polynomial $`P` of degree $`m \ge 1` the reduced functional has a minimizer
+   $`u \in H^1(\mathbb{C})` ({name}`TauCeti.Vortex.exists_forall_sobolevReducedFunctional_le`),
+   which solves the reduced equation weakly
+   ({name}`TauCeti.Vortex.integral_inner_gradient_add_integral_mul_eq_zero`).
+2. Weak solutions agree almost everywhere with $`C^2` classical solutions $`w`
+   ({name}`TauCeti.Vortex.exists_contDiff_two_ae_eq_and_laplacian_eq`); Green's identity turns the
+   classical equation back into a distributional one, so $`w` is smooth
+   ({name}`TauCeti.Vortex.contDiffOn_of_forall_integral_laplacian_mul_eq_reduced`). Thus a minimizer
+   has a smooth representative solving the reduced equation everywhere
+   ({forward}`TauCeti.Vortex.exists_contDiff_ae_eq_and_laplacian_eq_of_forall_sobolevReducedFunctional_le`).
+3. Since $`w \in L^2(\mathbb{C})`, it tends to zero at infinity
+   ({name}`TauCeti.Vortex.tendsto_cocompact_of_memLp_of_laplacian_eq`), so for monic $`P` the field
+   with amplitude $`u_0 + w` and section $`\exp(u_0 + w) P`, $`u_0` the background amplitude, is a
+   vortex with the degree-$`m` end framing
+   ({name}`TauCeti.Vortex.equation_amplitudeField_eq_zero_and_tendsto_sectionValue_of_memLp`,
+   {forward}`TauCeti.Vortex.exists_contDiff_equation_amplitudeField_eq_zero_and_tendsto`).
 
-For `D ∈ Sym ℂ m` take `P = ∏_{a ∈ D} (X - a)`; its section `exp(u₀ + w) P` has zero divisor
-`D`. For `m = 0` the vacuum, with section `1` and zero connection, is the vortex.
+For $`D \in \operatorname{Sym} \mathbb{C} m` take $`P = \prod_{a \in D} (X - a)`; its section
+$`\exp(u_0 + w) P` has zero divisor $`D`. For $`m = 0` the vacuum, with section $`1` and zero
+connection, is the vortex.
 
 ## Main results
 
-All in the namespace `TauCeti.Vortex`:
+All in the namespace TauCeti.Vortex:
 
-* `exists_contDiff_ae_eq_and_laplacian_eq_of_forall_sobolevReducedFunctional_le`: a minimizer of
-  Taubes's functional has a smooth representative solving the reduced vortex equation everywhere.
-* `exists_contDiff_equation_amplitudeField_eq_zero_and_tendsto`: for monic `P` of degree `m ≥ 1`,
-  there is a smooth square-integrable correction `w` for which the field reconstructed from
-  `u₀ + w` and `P` is a smooth framed degree-`m` vortex.
-* `exists_contDiff_memLp_laplacian_eq_reduced`: for a polynomial of positive degree, the reduced
-  vortex equation has a smooth square-integrable solution tending to zero at infinity.
-* `reducedSolution`: the smooth representative of the minimizer of Taubes's functional, a
-  canonical such solution (`laplacian_reducedSolution`, `memLp_reducedSolution`,
-  `tendsto_reducedSolution_cocompact`), characterized by `eq_reducedSolution_of_ae_eq`; for monic
-  `P` it gives a framed vortex
-  (`equation_amplitudeField_reducedSolution_eq_zero_and_tendsto_sectionValue`).
-* `exists_contDiff_equation_eq_zero_isZeroMultiplicity`: every `D ∈ Sym ℂ m` is the zero divisor
-  of a smooth vortex with the degree-`m` end framing.
-* `framedVortexSubMulAction`: the smooth framed degree-`m` vortices of a coupling `c`, preserved
-  by smooth framed gauges; in degree zero it contains the vacuum
-  (`vacuumField_mem_framedVortexSubMulAction`).
-* `framedVortexDivisor`: the zero divisor of a smooth framed degree-`m` vortex, a point of
-  `Sym ℂ m`, characterized by `framedVortexDivisor_eq_iff`.
+* {forward (full := TauCeti.Vortex.exists_contDiff_ae_eq_and_laplacian_eq_of_forall_sobolevReducedFunctional_le)}`exists_contDiff_ae_eq_and_laplacian_eq_of_forall_sobolevReducedFunctional_le`:
+  a minimizer of Taubes's functional has a smooth representative solving the reduced vortex equation
+  everywhere.
+* {forward (full := TauCeti.Vortex.exists_contDiff_equation_amplitudeField_eq_zero_and_tendsto)}`exists_contDiff_equation_amplitudeField_eq_zero_and_tendsto`:
+  for monic $`P` of degree $`m \ge 1`, there is a smooth square-integrable correction $`w` for which
+  the field reconstructed from $`u_0 + w` and $`P` is a smooth framed degree-$`m` vortex.
+* {forward (full := TauCeti.Vortex.exists_contDiff_memLp_laplacian_eq_reduced)}`exists_contDiff_memLp_laplacian_eq_reduced`:
+  for a polynomial of positive degree, the reduced vortex equation has a smooth square-integrable
+  solution tending to zero at infinity.
+* {forward (full := TauCeti.Vortex.reducedSolution)}`reducedSolution`: the smooth representative of
+  the minimizer of Taubes's functional, a canonical such solution
+  ({forward (full := TauCeti.Vortex.laplacian_reducedSolution)}`laplacian_reducedSolution`,
+  {forward (full := TauCeti.Vortex.memLp_reducedSolution)}`memLp_reducedSolution`,
+  {forward (full := TauCeti.Vortex.tendsto_reducedSolution_cocompact)}`tendsto_reducedSolution_cocompact`),
+  characterized by
+  {forward (full := TauCeti.Vortex.eq_reducedSolution_of_ae_eq)}`eq_reducedSolution_of_ae_eq`; for
+  monic $`P` it gives a framed vortex
+  ({forward (full := TauCeti.Vortex.equation_amplitudeField_reducedSolution_eq_zero_and_tendsto_sectionValue)}`equation_amplitudeField_reducedSolution_eq_zero_and_tendsto_sectionValue`).
+* {forward (full := TauCeti.Vortex.exists_contDiff_equation_eq_zero_isZeroMultiplicity)}`exists_contDiff_equation_eq_zero_isZeroMultiplicity`:
+  every $`D \in \operatorname{Sym} \mathbb{C} m` is the zero divisor of a smooth vortex with the
+  degree-$`m` end framing.
+* {forward (full := TauCeti.Vortex.framedVortexSubMulAction)}`framedVortexSubMulAction`: the smooth
+  framed degree-$`m` vortices of a coupling $`c`, preserved by smooth framed gauges; in degree zero
+  it contains the vacuum
+  ({forward (full := TauCeti.Vortex.vacuumField_mem_framedVortexSubMulAction)}`vacuumField_mem_framedVortexSubMulAction`).
+* {forward (full := TauCeti.Vortex.framedVortexDivisor)}`framedVortexDivisor`: the zero divisor of a
+  smooth framed degree-$`m` vortex, a point of $`\operatorname{Sym} \mathbb{C} m`, characterized by
+  {forward (full := TauCeti.Vortex.framedVortexDivisor_eq_iff)}`framedVortexDivisor_eq_iff`.
 
 ## References
 
-* C. H. Taubes, *Arbitrary N-vortex solutions to the first order Ginzburg–Landau equations*,
+* C. H. Taubes, _Arbitrary N-vortex solutions to the first order Ginzburg–Landau equations_,
   Comm. Math. Phys. 72 (1980), 277–292.
-* A. Jaffe and C. H. Taubes, *Vortices and Monopoles*, Progress in Physics 2, Birkhäuser, 1980,
+* A. Jaffe and C. H. Taubes, _Vortices and Monopoles_, Progress in Physics 2, Birkhäuser, 1980,
   Chapter III, Section 4.
 -/
 
@@ -100,11 +116,12 @@ section Minimizer
 
 variable {P : Polynomial ℂ}
 
-/-- **Smoothness of the minimizer of Taubes's functional.** Let `P` have degree at least one and
-let `u ∈ H¹(ℂ)` minimize Taubes's functional `TauCeti.Vortex.sobolevReducedFunctional P`. Then `u`
-agrees almost everywhere with a smooth function `w` that solves the reduced vortex equation
+/-- *Smoothness of the minimizer of Taubes's functional.* Let {lean}`P` have degree at least one and
+let $`u \in H^1(\mathbb{C})` minimize Taubes's functional
+{lean}`TauCeti.Vortex.sobolevReducedFunctional P`. Then {lean}`u` agrees almost everywhere with a
+smooth function $`w` that solves the reduced vortex equation
 
-`Δw = (exp (2w) h - 1) / 8 + 2 ‖P'‖² / (1 + ‖P‖²)²`,    `h = ‖P‖² / (1 + ‖P‖²)`,
+$`\Delta w = (\exp(2w) h - 1) / 8 + 2 \|P'\|^2 / (1 + \|P\|^2)^2`, $`h = \|P\|^2 / (1 + \|P\|^2)`,
 
 at every point of the plane. -/
 theorem exists_contDiff_ae_eq_and_laplacian_eq_of_forall_sobolevReducedFunctional_le
@@ -151,14 +168,14 @@ section ReducedSolution
 variable {P : Polynomial ℂ}
 
 variable (P) in
-/-- **The smooth solution of Taubes's reduced equation.** For a polynomial `P` of positive degree,
-the smooth function that agrees almost everywhere with the minimizer
-`TauCeti.Vortex.reducedMinimizer P` of Taubes's functional. It solves the reduced equation
-`Δw = (exp (2w) h - 1) / 8 + 2 ‖P'‖² / (1 + ‖P‖²)²` at every point
-(`TauCeti.Vortex.laplacian_reducedSolution`), and the field with amplitude `u₀ + w` and section
-`P`, `u₀` the background amplitude, is a framed vortex when `P` is monic
-(`TauCeti.Vortex.equation_amplitudeField_reducedSolution_eq_zero_and_tendsto_sectionValue`). It is
-`0` for constant `P`. -/
+/-- *The smooth solution of Taubes's reduced equation.* For a polynomial {lean}`P` of positive
+degree, the smooth function that agrees almost everywhere with the minimizer
+{lean}`TauCeti.Vortex.reducedMinimizer P` of Taubes's functional. It solves the reduced equation
+$`\Delta w = (\exp(2w) h - 1) / 8 + 2 \|P'\|^2 / (1 + \|P\|^2)^2` at every point
+({forward}`TauCeti.Vortex.laplacian_reducedSolution`), and the field with amplitude $`u_0 + w` and
+section {lean}`P`, $`u_0` the background amplitude, is a framed vortex when {lean}`P` is monic
+({forward}`TauCeti.Vortex.equation_amplitudeField_reducedSolution_eq_zero_and_tendsto_sectionValue`).
+It is $`0` for constant {lean}`P`. -/
 def reducedSolution : ℂ → ℝ :=
   if hm : 0 < P.natDegree then
     (exists_contDiff_ae_eq_and_laplacian_eq_of_forall_sobolevReducedFunctional_le hm
@@ -175,7 +192,7 @@ private theorem reducedSolution_spec (hm : 0 < P.natDegree) :
   exact (exists_contDiff_ae_eq_and_laplacian_eq_of_forall_sobolevReducedFunctional_le hm
     (forall_sobolevReducedFunctional_reducedMinimizer_le hm)).choose_spec
 
-/-- The reduced solution of a constant polynomial is `0`. -/
+/-- The reduced solution of a constant polynomial is $`0`. -/
 theorem reducedSolution_eq_zero_of_natDegree_eq_zero (hm : P.natDegree = 0) :
     reducedSolution P = 0 := by
   simp [reducedSolution, hm]
@@ -188,15 +205,15 @@ theorem contDiff_reducedSolution : ContDiff ℝ ∞ (reducedSolution P) := by
     exact contDiff_const
   · exact (reducedSolution_spec hm).1
 
-/-- For `P` of positive degree, the reduced solution is a representative of the minimizer of
+/-- For {lean}`P` of positive degree, the reduced solution is a representative of the minimizer of
 Taubes's functional. -/
 theorem value_reducedMinimizer_ae_eq_reducedSolution (hm : 0 < P.natDegree) :
     W1p.value (reducedMinimizer P) =ᵐ[volume] reducedSolution P :=
   (reducedSolution_spec hm).2.1
 
-/-- **The reduced equation.** For `P` of positive degree, the reduced solution `w` satisfies
-`Δw = (exp (2w) h - 1) / 8 + 2 ‖P'‖² / (1 + ‖P‖²)²` everywhere, where `h = ‖P‖² / (1 + ‖P‖²)` is
-`TauCeti.Vortex.backgroundWeight P.eval`. -/
+/-- *The reduced equation.* For {lean}`P` of positive degree, the reduced solution $`w` satisfies
+$`\Delta w = (\exp(2w) h - 1) / 8 + 2 \|P'\|^2 / (1 + \|P\|^2)^2` everywhere, where
+$`h = \|P\|^2 / (1 + \|P\|^2)` is {lean}`TauCeti.Vortex.backgroundWeight P.eval`. -/
 theorem laplacian_reducedSolution (hm : 0 < P.natDegree) (z : ℂ) :
     Δ (reducedSolution P) z =
       (Real.exp (2 * reducedSolution P z) * backgroundWeight P.eval z - 1) / 8 +
@@ -231,10 +248,10 @@ theorem tendsto_reducedSolution_cocompact :
       (memLp_reducedSolution P) one_le_two ENNReal.ofNat_ne_top
       (.of_forall (laplacian_reducedSolution hm))
 
-/-- **The vortex of a monic polynomial.** For a monic polynomial `P` of degree `m ≥ 1`, the field
-reconstructed from the amplitude `u₀ + w`, with `u₀` the background amplitude and `w` the reduced
-solution, and the section `P` solves the vortex equations everywhere and has the degree-`m` end
-framing `α(z) (z / ‖z‖)⁻ᵐ → 1` at infinity. -/
+/-- *The vortex of a monic polynomial.* For a monic polynomial {lean}`P` of degree $`m \ge 1`, the
+field reconstructed from the amplitude $`u_0 + w`, with $`u_0` the background amplitude and $`w` the
+reduced solution, and the section {lean}`P` solves the vortex equations everywhere and has the
+degree-$`m` end framing $`\alpha(z) (z / \|z\|)^{-m} \to 1` at infinity. -/
 theorem equation_amplitudeField_reducedSolution_eq_zero_and_tendsto_sectionValue (hP : P.Monic)
     (hm : 0 < P.natDegree) :
     (∀ z, equation (amplitudeField
@@ -246,13 +263,13 @@ theorem equation_amplitudeField_reducedSolution_eq_zero_and_tendsto_sectionValue
     ((contDiff_reducedSolution P).of_le (by simp)) (memLp_reducedSolution P) one_le_two
     ENNReal.ofNat_ne_top (laplacian_reducedSolution hm)
 
-/-- **Existence of framed plane vortices with prescribed zeros.** Let `P` be a monic complex
-polynomial of degree `m ≥ 1` and let `u₀ = -log (1 + ‖P‖²) / 2` be its background amplitude. There
-is a smooth square-integrable function `w` on the plane such that the field reconstructed from the
-amplitude `u₀ + w` and the section `P` is smooth, solves the vortex equations everywhere, and has
-the degree-`m` end framing `α(z) (z / ‖z‖)⁻ᵐ → 1` at infinity. Its section is `exp (u₀ + w) P`
-(`TauCeti.Vortex.sectionValue_amplitudeField`), so its zeros are those of `P`, with
-multiplicity. -/
+/-- *Existence of framed plane vortices with prescribed zeros.* Let {lean}`P` be a monic complex
+polynomial of degree $`m \ge 1` and let $`u_0 = -\log(1 + \|P\|^2) / 2` be its background amplitude.
+There is a smooth square-integrable function $`w` on the plane such that the field reconstructed
+from the amplitude $`u_0 + w` and the section {lean}`P` is smooth, solves the vortex equations
+everywhere, and has the degree-$`m` end framing $`\alpha(z) (z / \|z\|)^{-m} \to 1` at infinity. Its
+section is $`\exp (u_0 + w) P` ({name}`TauCeti.Vortex.sectionValue_amplitudeField`), so its zeros
+are those of {lean}`P`, with multiplicity. -/
 theorem exists_contDiff_equation_amplitudeField_eq_zero_and_tendsto (hP : P.Monic)
     (hm : 0 < P.natDegree) :
     ∃ w : ℂ → ℝ, ContDiff ℝ ∞ w ∧ MemLp w 2 ∧
@@ -269,10 +286,10 @@ theorem exists_contDiff_equation_amplitudeField_eq_zero_and_tendsto (hP : P.Moni
 
 end ReducedSolution
 
-/-- **Existence for the reduced vortex equation.** For a complex polynomial `P` of positive
-degree there is a smooth function `w ∈ L²(ℂ)` with `w → 0` at infinity solving Taubes's reduced
-equation `Δw = (exp (2w) h - 1) / 8 + 2 ‖P'‖² / (1 + ‖P‖²)²` at every point, where
-`h = ‖P‖² / (1 + ‖P‖²)` is `TauCeti.Vortex.backgroundWeight P.eval`. -/
+/-- *Existence for the reduced vortex equation.* For a complex polynomial {lean}`P` of positive
+degree there is a smooth function $`w \in L^2(\mathbb{C})` with $`w \to 0` at infinity solving
+Taubes's reduced equation $`\Delta w = (\exp(2w) h - 1) / 8 + 2 \|P'\|^2 / (1 + \|P\|^2)^2` at every
+point, where $`h = \|P\|^2 / (1 + \|P\|^2)` is {lean}`TauCeti.Vortex.backgroundWeight P.eval`. -/
 theorem exists_contDiff_memLp_laplacian_eq_reduced {P : ℂ[X]} (hm : 0 < P.natDegree) :
     ∃ w : ℂ → ℝ, ContDiff ℝ ∞ w ∧ MemLp w 2 ∧ Tendsto w (cocompact ℂ) (𝓝 0) ∧
       ∀ z, Δ w z = (Real.exp (2 * w z) * backgroundWeight P.eval z - 1) / 8 +
@@ -282,10 +299,11 @@ theorem exists_contDiff_memLp_laplacian_eq_reduced {P : ℂ[X]} (hm : 0 < P.natD
 
 /-! ### Vortices with prescribed zeros -/
 
-/-- **Existence of framed plane vortices with prescribed zeros** (Taubes). For every effective
-divisor `D ∈ Sym ℂ m`, repeated points allowed, there is a smooth solution `x` of the vortex
-equations on `ℂ` whose section has the degree-`m` end framing `α(z) (z / |z|)⁻ᵐ → 1` and
-vanishes exactly at the points of `D`, to the order of their multiplicities. -/
+/-- *Existence of framed plane vortices with prescribed zeros* (Taubes). For every effective divisor
+$`D \in \operatorname{Sym} \mathbb{C} m`, repeated points allowed, there is a smooth solution $`x`
+of the vortex equations on $`\mathbb{C}` whose section has the degree-{lean}`m` end framing
+$`\alpha(z) (z / |z|)^{-m} \to 1` and vanishes exactly at the points of {lean}`D`, to the order of
+their multiplicities. -/
 theorem exists_contDiff_equation_eq_zero_isZeroMultiplicity {m : ℕ} (D : Sym ℂ m) :
     ∃ x : ℂ → EuclideanSpace ℝ (Fin 4), ContDiff ℝ ∞ x ∧ (∀ z, equation x z = 0) ∧
       Tendsto (fun z ↦ sectionValue x z * ((z / (‖z‖ : ℂ)) ^ m)⁻¹) (cocompact ℂ) (𝓝 1) ∧
@@ -324,10 +342,11 @@ theorem exists_contDiff_equation_eq_zero_isZeroMultiplicity {m : ℕ} (D : Sym �
 
 /-! ### Framed vortices and their zero divisors -/
 
-/-- **Smooth framed vortices of degree `m` and coupling `c`.** The smooth solutions `x` of
-`∂bar_a α = 0`, `*iF_a = c (1 - |α|²) / 8` (`TauCeti.Vortex.coupledEquation c`) on `ℂ` whose
-section has the degree-`m` end framing `α(z) (z / |z|)⁻ᵐ → 1`. Coupling one is the normalized
-vortex equation `TauCeti.Vortex.equation`. Smooth framed gauges preserve them. -/
+/-- *Smooth framed vortices of degree {lean}`m` and coupling {lean}`c`.* The smooth solutions $`x`
+of $`\bar\partial_a \alpha = 0`, $`{*}iF_a = c (1 - |\alpha|^2) / 8`
+({lean}`TauCeti.Vortex.coupledEquation c`) on $`\mathbb{C}` whose section has the degree-{lean}`m`
+end framing $`\alpha(z) (z / |z|)^{-m} \to 1`. Coupling one is the normalized vortex equation
+{name}`TauCeti.Vortex.equation`. Smooth framed gauges preserve them. -/
 def framedVortexSubMulAction (c : ℝ) (m : ℕ) :
     SubMulAction framedGaugeGroup (ℂ → EuclideanSpace ℝ (Fin 4)) where
   carrier := {x | ContDiff ℝ ∞ x ∧ (∀ z, coupledEquation c x z = 0) ∧
@@ -342,15 +361,15 @@ def framedVortexSubMulAction (c : ℝ) (m : ℕ) :
       (((contDiff_piLp 2).1 hx i).differentiable (by simp)).differentiableAt]
     exact hsol z
 
-/-- The members of `framedVortexSubMulAction c m` are the smooth framed degree-`m` vortices of
-coupling `c`. -/
+/-- The members of {lean}`framedVortexSubMulAction c m` are the smooth framed degree-{lean}`m`
+vortices of coupling {lean}`c`. -/
 @[simp]
 theorem mem_framedVortexSubMulAction {c : ℝ} {m : ℕ} {x : ℂ → EuclideanSpace ℝ (Fin 4)} :
     x ∈ framedVortexSubMulAction c m ↔ ContDiff ℝ ∞ x ∧ (∀ z, coupledEquation c x z = 0) ∧
       Tendsto (fun z ↦ sectionValue x z * ((z / (‖z‖ : ℂ)) ^ m)⁻¹) (cocompact ℂ) (𝓝 1) :=
   Iff.rfl
 
-/-- The vacuum `(0, 1)` is a smooth framed degree-`0` vortex of every coupling: its section has
+/-- The vacuum $`(0, 1)` is a smooth framed degree-$`0` vortex of every coupling: its section has
 modulus one, so the curvature row holds whatever the coupling. -/
 theorem vacuumField_mem_framedVortexSubMulAction (c : ℝ) :
     vacuumField ∈ framedVortexSubMulAction c 0 := by
@@ -360,8 +379,8 @@ theorem vacuumField_mem_framedVortexSubMulAction (c : ℝ) :
 
 variable {c : ℝ} {m : ℕ}
 
-/-- The zeros of a smooth framed degree-`m` vortex of any coupling form an effective divisor of
-degree `m`; only the holomorphicity rows are used. -/
+/-- The zeros of a smooth framed degree-{lean}`m` vortex of any coupling form an effective divisor
+of degree {lean}`m`; only the holomorphicity rows are used. -/
 private theorem exists_sym_isZeroMultiplicity_of_mem_framedVortexSubMulAction
     {x : ℂ → EuclideanSpace ℝ (Fin 4)} (hx : x ∈ framedVortexSubMulAction c m) :
     ∃ D : Sym ℂ m, IsZeroMultiplicity (sectionValue x) fun z ↦ (D : Multiset ℂ).count z := by
@@ -373,9 +392,9 @@ private theorem exists_sym_isZeroMultiplicity_of_mem_framedVortexSubMulAction
   · simpa using congrArg (fun v : EuclideanSpace ℝ (Fin 3) ↦ v 1) (hsol w)
   · simpa using congrArg (fun v : EuclideanSpace ℝ (Fin 3) ↦ v 2) (hsol w)
 
-/-- **The zero divisor of a smooth framed degree-`m` vortex** of coupling `c`, the point of
-`Sym ℂ m` listing the zeros of its section with multiplicity. It is characterized by
-`framedVortexDivisor_eq_iff`. -/
+/-- *The zero divisor of a smooth framed degree-{lean}`m` vortex* of coupling {lean}`c`, the point
+of {lean}`Sym ℂ m` listing the zeros of its section with multiplicity. It is characterized by
+{forward}`framedVortexDivisor_eq_iff`. -/
 def framedVortexDivisor (x : framedVortexSubMulAction c m) : Sym ℂ m :=
   (exists_sym_isZeroMultiplicity_of_mem_framedVortexSubMulAction x.property).choose
 
@@ -385,8 +404,8 @@ theorem isZeroMultiplicity_sectionValue_framedVortexDivisor (x : framedVortexSub
     IsZeroMultiplicity (sectionValue x) fun z ↦ (framedVortexDivisor x : Multiset ℂ).count z :=
   (exists_sym_isZeroMultiplicity_of_mem_framedVortexSubMulAction x.property).choose_spec
 
-/-- **Characterization of the divisor.** The divisor of a smooth framed vortex is the unique
-`D ∈ Sym ℂ m` whose counts are the zero multiplicities of its section. -/
+/-- *Characterization of the divisor.* The divisor of a smooth framed vortex is the unique
+$`D \in \operatorname{Sym} \mathbb{C} m` whose counts are the zero multiplicities of its section. -/
 theorem framedVortexDivisor_eq_iff {x : framedVortexSubMulAction c m} {D : Sym ℂ m} :
     framedVortexDivisor x = D ↔
       IsZeroMultiplicity (sectionValue x) fun z ↦ (D : Multiset ℂ).count z := by

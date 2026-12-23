@@ -26,107 +26,117 @@ import TauCeti.Analysis.PDE.Vortex.ModulusBound
 import TauCeti.Analysis.Polynomial.Monic.OfCoeff
 import TauCeti.Analysis.InnerProductSpace.Laplacian.Basic
 import TauCeti.Geometry.Manifold.Diffeomorph.RestrictScalars
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The vortex moduli space is diffeomorphic to the divisor space
 
-For an integer `k ≥ 4`, the vortex moduli space in `A_m^k / G_(k+1)`
-(`TauCeti.Vortex.SobolevFieldSpace.vortexModuli`) is a smooth manifold modelled on `ℝ^(2m)`
-(`TauCeti.Vortex.SobolevFieldSpace.isManifold_vortexModuli`), and the zero divisor is a
-homeomorphism onto `Sym ℂ m` (`TauCeti.Vortex.SobolevFieldSpace.vortexModuliHomeomorph`). The
-symmetric power `Sym ℂ m` is identified with `ℂᵐ` by the coefficients of the monic polynomial with
-the given roots (`Sym.coeffHomeomorph`), collisions of zeros included. This file shows that, in
-these coordinates, the divisor is a diffeomorphism from the vortex moduli space onto `ℂᵐ`
-(`TauCeti.Vortex.SobolevFieldSpace.vortexModuliDiffeomorph`). The coefficient chart is itself a
-biholomorphism from `Sym ℂ m`, with its elementary-symmetric charted structure
-`TauCeti.symChartedSpace`, onto `ℂᵐ` (`Sym.coeffDiffeomorph`), so the divisor is also a
-diffeomorphism onto `Sym ℂ m` with that structure
-(`TauCeti.Vortex.SobolevFieldSpace.vortexModuliDiffeomorphSym`): Taubes's identification of the
-moduli space of framed vortices of degree `m` with the symmetric product of `m` points of the
+For an integer $`k \ge 4`, the vortex moduli space in $`A_m^k / G_{k+1}`
+({name}`TauCeti.Vortex.SobolevFieldSpace.vortexModuli`) is a smooth manifold modelled on
+$`\mathbb{R}^{2m}` ({name}`TauCeti.Vortex.SobolevFieldSpace.isManifold_vortexModuli`), and the zero
+divisor is a homeomorphism onto $`\operatorname{Sym} \mathbb{C} m`
+({name}`TauCeti.Vortex.SobolevFieldSpace.vortexModuliHomeomorph`). The symmetric power
+$`\operatorname{Sym} \mathbb{C} m` is identified with $`\mathbb{C}^m` by the coefficients of the
+monic polynomial with the given roots ({name}`Sym.coeffHomeomorph`), collisions of zeros included.
+This file shows that, in these coordinates, the divisor is a diffeomorphism from the vortex moduli
+space onto $`\mathbb{C}^m` ({forward}`TauCeti.Vortex.SobolevFieldSpace.vortexModuliDiffeomorph`).
+The coefficient chart is itself a biholomorphism from $`\operatorname{Sym} \mathbb{C} m`, with its
+elementary-symmetric charted structure {name}`TauCeti.symChartedSpace`, onto $`\mathbb{C}^m`
+({name}`Sym.coeffDiffeomorph`), so the divisor is also a diffeomorphism onto
+$`\operatorname{Sym} \mathbb{C} m` with that structure
+({forward}`TauCeti.Vortex.SobolevFieldSpace.vortexModuliDiffeomorphSym`): Taubes's identification of
+the moduli space of framed vortices of degree $`m` with the symmetric product of $`m` points of the
 plane, as smooth manifolds.
 
-**The inverse is smooth.** The orbit with divisor coefficients `c` is the orbit of the normalized
-vortex `y_c` (`TauCeti.Vortex.SobolevFieldSpace.vortexModuliHomeomorph_symm_coeffHomeomorph_symm`),
-the plane vortex of the monic polynomial `P_c` moved into `A_m^k` by its end-normalizing gauge, and
-its real coordinates in `A_m^k` depend smoothly on `c`
-(`TauCeti.Vortex.SobolevFieldSpace.contDiff_subRef_normalizedVortex`). Every chart of the atlas of
-the vortex moduli space is, near each vortex, the restriction of a map smooth in the real
-coordinates of the fields (`TauCeti.Vortex.SobolevFieldSpace.IsSmoothVortexModuliChart`), so in
-every chart the orbit of `y_c` is a smooth function of `c`.
+*The inverse is smooth.* The orbit with divisor coefficients $`c` is the orbit of the normalized
+vortex $`y_c`
+({forward}`TauCeti.Vortex.SobolevFieldSpace.vortexModuliHomeomorph_symm_coeffHomeomorph_symm`), the
+plane vortex of the monic polynomial $`P_c` moved into $`A_m^k` by its end-normalizing gauge, and
+its real coordinates in $`A_m^k` depend smoothly on $`c`
+({name}`TauCeti.Vortex.SobolevFieldSpace.contDiff_subRef_normalizedVortex`). Every chart of the
+atlas of the vortex moduli space is, near each vortex, the restriction of a map smooth in the real
+coordinates of the fields ({name}`TauCeti.Vortex.SobolevFieldSpace.IsSmoothVortexModuliChart`), so
+in every chart the orbit of $`y_c` is a smooth function of $`c`.
 
-**The divisor is smooth.** The power sums `∑_{z ∈ D} zʲ` of the zero divisor `D` of a vortex are
-moments of its section `α`: the distributional scalar equation
-`Δ log |α|² = (|α|² - 1) / 4 + 4π ∑_{z ∈ D} δ_z`
-(`TauCeti.Vortex.integral_laplacian_mul_log_normSq`) tested against `χ L (zʲ)`, for a cutoff `χ`
-equal to `1` on a disc containing the zeros and a real linear functional `L`, reads
+*The divisor is smooth.* The power sums $`\sum_{z \in D} z^j` of the zero divisor $`D` of a vortex
+are moments of its section $`\alpha`: the distributional scalar equation
+$`\Delta \log |\alpha|^2 = (|\alpha|^2 - 1) / 4 + 4\pi \sum_{z \in D} \delta_z`
+({name}`TauCeti.Vortex.integral_laplacian_mul_log_normSq`) tested against $`\chi L (z^j)`, for a
+cutoff $`\chi` equal to $`1` on a disc containing the zeros and a real linear functional $`L`, reads
 
-`4π ∑_{z ∈ D} L (zʲ) = ∫ Δ(χ L (zʲ)) log |α|² - ∫ χ L (zʲ) (|α|² - 1) / 4`.
+$`4\pi \sum_{z \in D} L(z^j) = \int \Delta(\chi L(z^j)) \log |\alpha|^2 - \int \chi L(z^j) (|\alpha|^2 - 1) / 4`.
 
-Since `L (zʲ)` is harmonic, `Δ(χ L (zʲ))` vanishes where `χ = 1`, so only values of `α` bounded
-away from zero enter the first integral. Near a given field the sections of all fields are
-uniformly close, so one cutoff serves all the vortices near it, and both integrals are smooth in
-the real coordinates of the field: the section is a continuous affine function of the coordinates
-with values in the bounded continuous functions, and integrals of smooth functions of it against
-compactly supported weights are smooth
-(`BoundedContinuousFunction.contDiff_integral_mul_comp`). The coefficients of the divisor are the
-Newton coefficients of its power sums (`TauCeti.newtonCoeff_sum_map_pow`,
-`TauCeti.contDiffAt_newtonCoeff`), so they are smooth functions of the field near every field
-(`TauCeti.Vortex.SobolevFieldSpace.exists_contDiffAt_coeffEquiv_sobolevVortexDivisor`). In a chart,
-the inverse lifts to a smooth family of vortices, so the divisor coefficients are smooth in every
-chart.
+Since $`L (z^j)` is harmonic, $`\Delta(\chi L (z^j))` vanishes where $`\chi = 1`, so only values of
+$`\alpha` bounded away from zero enter the first integral. Near a given field the sections of all
+fields are uniformly close, so one cutoff serves all the vortices near it, and both integrals are
+smooth in the real coordinates of the field: the section is a continuous affine function of the
+coordinates with values in the bounded continuous functions, and integrals of smooth functions of it
+against compactly supported weights are smooth
+({name}`BoundedContinuousFunction.contDiff_integral_mul_comp`). The coefficients of the divisor are
+the Newton coefficients of its power sums ({name}`TauCeti.newtonCoeff_sum_map_pow`,
+{name}`TauCeti.contDiffAt_newtonCoeff`), so they are smooth functions of the field near every field
+({forward}`TauCeti.Vortex.SobolevFieldSpace.exists_contDiffAt_coeffEquiv_sobolevVortexDivisor`). In
+a chart, the inverse lifts to a smooth family of vortices, so the divisor coefficients are smooth in
+every chart.
 
-**Divisor coordinates over a window of divisors.** The moment formula above involves the section
-only through its norm, and only the cutoff depends on the field. Over a bounded set `S` of divisor
-coefficients, collisions of zeros included, the zeros of the normalized vortices `y_c`, `c ∈ S`,
-lie in one disc, so their sections have norm above `1 / 2` outside a larger disc
-(`TauCeti.Vortex.exists_forall_lt_normSq_of_forall_mem_norm_le`), and a single cutoff serves
-every vortex whose section is, in norm, uniformly within `1 / 4` of that of some `y_c`. This gives
-one smooth map `Φ` on the real coordinates of `A_m^k`, invariant under `G_(k+1)`, sending
-`y_c` to `c` and equal to the divisor coefficients at all those vortices
-(`TauCeti.Vortex.SobolevFieldSpace.exists_contDiff_forall_coeffEquiv_sobolevVortexDivisor_eq`).
+*Divisor coordinates over a window of divisors.* The moment formula above involves the section only
+through its norm, and only the cutoff depends on the field. Over a bounded set $`S` of divisor
+coefficients, collisions of zeros included, the zeros of the normalized vortices $`y_c`, $`c \in S`,
+lie in one disc, so their sections have norm above $`1 / 2` outside a larger disc
+({name}`TauCeti.Vortex.exists_forall_lt_normSq_of_forall_mem_norm_le`), and a single cutoff serves
+every vortex whose section is, in norm, uniformly within $`1 / 4` of that of some $`y_c`. This gives
+one smooth map $`\Phi` on the real coordinates of $`A_m^k`, invariant under $`G_{k+1}`, sending
+$`y_c` to $`c` and equal to the divisor coefficients at all those vortices
+({forward}`TauCeti.Vortex.SobolevFieldSpace.exists_contDiff_forall_coeffEquiv_sobolevVortexDivisor_eq`).
 The condition on the norm of the section holds at every field within a fixed distance, in the real
-coordinates, of a gauge transform of some `y_c`, by the Sobolev embedding
-(`TauCeti.Vortex.SobolevFieldSpace.exists_forall_norm_sectionValue_sub_le_mul`,
-`TauCeti.Vortex.SobolevFieldSpace.exists_pos_forall_abs_norm_sectionValue_sub_le`). These are the
-gauge-invariant divisor coordinates, with a window-uniform domain, that the moving vortex
-coordinates of Taubes's gluing read off fields close to the vortex orbits of a compact window.
+coordinates, of a gauge transform of some $`y_c`, by the Sobolev embedding
+({name}`TauCeti.Vortex.SobolevFieldSpace.exists_forall_norm_sectionValue_sub_le_mul`,
+{name (scope := "TauCeti.Analysis.PDE.Vortex.FramedGauge.SmoothAction")}`TauCeti.Vortex.SobolevFieldSpace.exists_pos_forall_abs_norm_sectionValue_sub_le`).
+These are the gauge-invariant divisor coordinates, with a window-uniform domain, that the moving
+vortex coordinates of Taubes's gluing read off fields close to the vortex orbits of a compact
+window.
 
 ## Main definitions
 
-* `TauCeti.Vortex.SobolevFieldSpace.vortexModuliDiffeomorph`: for `k ≥ 4`, the diffeomorphism from
-  the vortex moduli space onto `ℂᵐ` given by the coefficients of the zero divisor.
-* `TauCeti.Vortex.SobolevFieldSpace.vortexModuliDiffeomorphSym`: for `k ≥ 4`, the diffeomorphism
-  from the vortex moduli space onto the symmetric product `Sym ℂ m` given by the zero divisor.
+* {forward}`TauCeti.Vortex.SobolevFieldSpace.vortexModuliDiffeomorph`: for $`k \ge 4`, the
+  diffeomorphism from the vortex moduli space onto $`\mathbb{C}^m` given by the coefficients of the
+  zero divisor.
+* {forward}`TauCeti.Vortex.SobolevFieldSpace.vortexModuliDiffeomorphSym`: for $`k \ge 4`, the
+  diffeomorphism from the vortex moduli space onto the symmetric product
+  $`\operatorname{Sym} \mathbb{C} m` given by the zero divisor.
 
 ## Main results
 
-* `TauCeti.Vortex.SobolevFieldSpace.sobolevVortexDivisor_normalizedVortex`: the zero divisor of
-  the normalized vortex `y_c` has coefficients `c`.
-* `TauCeti.Vortex.SobolevFieldSpace.vortexModuliHomeomorph_symm_coeffHomeomorph_symm`: the vortex
-  orbit with divisor coefficients `c` is the orbit of the normalized vortex `y_c`.
-* `TauCeti.Vortex.SobolevFieldSpace.exists_contDiffAt_coeffEquiv_sobolevVortexDivisor`: near every
-  field of `A_m^k`, the divisor coefficients of the vortices are a smooth function of their real
-  coordinates.
-* `TauCeti.Vortex.SobolevFieldSpace.`
-  `exists_contDiffAt_eventually_coeffEquiv_sobolevVortexDivisor_eq`: the divisor coefficients of a
-  smooth family of vortices are smooth.
-* `TauCeti.Vortex.SobolevFieldSpace.contMDiff_vortexModuliHomeomorph_symm_coeffHomeomorph_symm`,
-  `TauCeti.Vortex.SobolevFieldSpace.contMDiff_coeffHomeomorph_vortexModuliHomeomorph`: the vortex
-  orbit is a smooth function of its divisor coefficients, and conversely.
-* `TauCeti.Vortex.SobolevFieldSpace.contMDiff_vortexModuliHomeomorph`,
-  `TauCeti.Vortex.SobolevFieldSpace.contMDiff_vortexModuliHomeomorph_symm`: the zero divisor is a
-  smooth map into `Sym ℂ m`, and the vortex orbit is a smooth function of its divisor there.
-* `TauCeti.Vortex.SobolevFieldSpace.exists_contDiff_forall_coeffEquiv_sobolevVortexDivisor_eq`:
+* {forward}`TauCeti.Vortex.SobolevFieldSpace.sobolevVortexDivisor_normalizedVortex`: the zero
+  divisor of the normalized vortex $`y_c` has coefficients $`c`.
+* {forward}`TauCeti.Vortex.SobolevFieldSpace.vortexModuliHomeomorph_symm_coeffHomeomorph_symm`: the
+  vortex orbit with divisor coefficients $`c` is the orbit of the normalized vortex $`y_c`.
+* {forward}`TauCeti.Vortex.SobolevFieldSpace.exists_contDiffAt_coeffEquiv_sobolevVortexDivisor`:
+  near every field of $`A_m^k`, the divisor coefficients of the vortices are a smooth function of
+  their real coordinates.
+* {name}`TauCeti.Vortex.SobolevFieldSpace`
+  {forward (full := TauCeti.Vortex.SobolevFieldSpace.exists_contDiffAt_eventually_coeffEquiv_sobolevVortexDivisor_eq)}`exists_contDiffAt_eventually_coeffEquiv_sobolevVortexDivisor_eq`:
+  the divisor coefficients of a smooth family of vortices are smooth.
+* {forward}`TauCeti.Vortex.SobolevFieldSpace.contMDiff_vortexModuliHomeomorph_symm_coeffHomeomorph_symm`,
+  {forward}`TauCeti.Vortex.SobolevFieldSpace.contMDiff_coeffHomeomorph_vortexModuliHomeomorph`: the
+  vortex orbit is a smooth function of its divisor coefficients, and conversely.
+* {forward}`TauCeti.Vortex.SobolevFieldSpace.contMDiff_vortexModuliHomeomorph`,
+  {forward}`TauCeti.Vortex.SobolevFieldSpace.contMDiff_vortexModuliHomeomorph_symm`: the zero
+  divisor is a smooth map into $`\operatorname{Sym} \mathbb{C} m`, and the vortex orbit is a smooth
+  function of its divisor there.
+* {forward}`TauCeti.Vortex.SobolevFieldSpace.exists_contDiff_forall_coeffEquiv_sobolevVortexDivisor_eq`:
   smooth gauge-invariant divisor coordinates on a uniform neighbourhood of the vortex orbits of a
   bounded window of divisors.
 
 ## References
 
-* C. H. Taubes, *Arbitrary N-vortex solutions to the first order Ginzburg–Landau equations*,
+* C. H. Taubes, _Arbitrary N-vortex solutions to the first order Ginzburg–Landau equations_,
   Comm. Math. Phys. 72 (1980), 277–292.
-* A. Jaffe and C. H. Taubes, *Vortices and Monopoles*, Progress in Physics 2, Birkhäuser, 1980,
+* A. Jaffe and C. H. Taubes, _Vortices and Monopoles_, Progress in Physics 2, Birkhäuser, 1980,
   Chapter III.
-* C. H. Taubes, *SW ⇒ Gr: from the Seiberg–Witten equations to pseudo-holomorphic curves*,
+* C. H. Taubes, _SW ⇒ Gr: from the Seiberg–Witten equations to pseudo-holomorphic curves_,
   J. Amer. Math. Soc. 9 (1996), 845–918, Proposition 4.1.
 -/
 
@@ -140,9 +150,9 @@ open scoped BesselPotentialSpace BoundedContinuousFunction ContDiff Manifold Rea
 
 namespace TauCeti.Vortex
 
-/-! ### A smooth substitute for `log ‖a‖²` -/
+/-! ### A smooth substitute for $`\log \|a\|^2` -/
 
-/-- A smooth function on `ℂ` equal to `log ‖a‖²` where `‖a‖ ≥ η`. -/
+/-- A smooth function on $`\mathbb{C}` equal to $`\log \|a\|^2` where $`\|a\| \ge \eta`. -/
 private def logNormSqCut (η : ℝ) (a : ℂ) : ℝ :=
   Real.log (‖a‖ ^ 2 + Real.smoothTransition ((η ^ 2 - ‖a‖ ^ 2) / η ^ 2))
 
@@ -163,16 +173,17 @@ private theorem logNormSqCut_of_le {η : ℝ} (hη : 0 < η) {a : ℂ} (ha : η 
 
 /-! ### The power sums of the zeros as smooth functionals of the section -/
 
-/-- The functional of a section `α` that gives `∑_{z ∈ D} L (zʲ)` for a vortex with zero divisor `D`
-whose section has norm above `1 / 4` where the cutoff `χ` is not identically `1`
-(`sum_map_eq_zeroMoment`):
-`(4π)⁻¹ (∫ Δ(χ L (zʲ)) log |α|² - ∫ χ L (zʲ) (|α|² - 1) / 4)`, with `log |α|²` replaced by the
-smooth function `logNormSqCut (1 / 4)` of `α`. -/
+/-- The functional of a section {lean}`α` that gives $`\sum_{z \in D} L (z^j)` for a vortex with
+zero divisor $`D` whose section has norm above $`1 / 4` where the cutoff {lean}`χ` is not
+identically $`1` ({forward}`TauCeti.Vortex.sum_map_eq_zeroMoment`):
+$`(4\pi)^{-1} \left(\int \Delta(\chi L(z^j)) \log |\alpha|^2 - \int \chi L(z^j) (|\alpha|^2 - 1) / 4\right)`,
+with $`\log |\alpha|^2` replaced by the smooth function {lean}`logNormSqCut (1 / 4)` of {lean}`α`.
+-/
 private def zeroMoment (χ : ContDiffBump (0 : ℂ)) (L : ℂ →L[ℝ] ℝ) (j : ℕ) (α : ℂ → ℂ) : ℝ :=
   (4 * π)⁻¹ * ((∫ z, Δ (fun y ↦ χ y * L (y ^ j)) z * logNormSqCut (1 / 4) (α z)) -
     ∫ z, (χ z * L (z ^ j)) * ((‖α z‖ ^ 2 - 1) / 4))
 
-/-- A real-linear functional of a power, `y ↦ L (yʲ)`, is smooth. -/
+/-- A real-linear functional of a power, $`y \mapsto L (y^j)`, is smooth. -/
 private theorem contDiff_clm_pow (L : ℂ →L[ℝ] ℝ) (j : ℕ) : ContDiff ℝ ∞ fun y : ℂ ↦ L (y ^ j) :=
   L.contDiff.comp ((contDiff_id.pow j : ContDiff ℂ ∞ fun z : ℂ ↦ z ^ j).restrict_scalars ℝ)
 
@@ -192,11 +203,12 @@ private theorem contDiff_zeroMoment {E : Type*} [NormedAddCommGroup E] [NormedSp
       (((contDiff_norm_sq ℝ).sub contDiff_const).div_const _)
       (hχw.continuous.integrable_of_hasCompactSupport hχwc)))
 
-/-- **The power sums of the zeros of a vortex as moments.** Let `x` be a `C²` vortex whose section
-has zero divisor `D` and norm above `1 / 4` outside the disc of radius `χ.rIn`. Then
-`∑_{z ∈ D} L (zʲ)` is the moment functional of the section: by the distributional scalar equation
-`Δ log |α|² = (|α|² - 1) / 4 + 4π ∑_{z ∈ D} δ_z` tested against `χ L (zʲ)`, where `Δ(χ L (zʲ))`
-vanishes on the disc, `L (zʲ)` being harmonic. -/
+/-- *The power sums of the zeros of a vortex as moments.* Let {lean}`x` be a $`C^2` vortex whose
+section has zero divisor {lean}`D` and norm above $`1 / 4` outside the disc of radius {lean}`χ.rIn`.
+Then $`\sum_{z \in D} L (z^j)` is the moment functional of the section: by the distributional scalar
+equation $`\Delta \log |\alpha|^2 = (|\alpha|^2 - 1) / 4 + 4\pi \sum_{z \in D} \delta_z` tested
+against $`\chi L (z^j)`, where $`\Delta(\chi L (z^j))` vanishes on the disc, $`L (z^j)` being
+harmonic. -/
 private theorem sum_map_eq_zeroMoment {x : ℂ → EuclideanSpace ℝ (Fin 4)}
     (hx : ∀ i : Fin 4, ContDiff ℝ 2 fun y ↦ x y i) (hsol : ∀ z, equation x z = 0) {D : Multiset ℂ}
     (hD : IsZeroMultiplicity (sectionValue x) fun z ↦ D.count z) (χ : ContDiffBump (0 : ℂ))
@@ -235,8 +247,8 @@ private theorem sum_map_eq_zeroMoment {x : ℂ → EuclideanSpace ℝ (Fin 4)}
   field_simp
   ring
 
-/-- The power sums of the zeros of a vortex as moments of its section (`sum_map_eq_zeroMoment`),
-with `L` the real and imaginary parts. -/
+/-- The power sums of the zeros of a vortex as moments of its section
+({name}`sum_map_eq_zeroMoment`), with $`L` the real and imaginary parts. -/
 private theorem sum_map_pow_eq_zeroMoment {x : ℂ → EuclideanSpace ℝ (Fin 4)}
     (hx : ∀ i : Fin 4, ContDiff ℝ 2 fun y ↦ x y i) (hsol : ∀ z, equation x z = 0) {D : Multiset ℂ}
     (hD : IsZeroMultiplicity (sectionValue x) fun z ↦ D.count z) (χ : ContDiffBump (0 : ℂ))
@@ -253,19 +265,20 @@ private theorem sum_map_pow_eq_zeroMoment {x : ℂ → EuclideanSpace ℝ (Fin 4
 
 /-! ### The moment coordinates of a section -/
 
-/-- The cutoff of the moment coordinates of radius `R`, equal to `1` on the closed disc of radius
-`max R 0 + 1`. -/
+/-- The cutoff of the moment coordinates of radius {lean}`R`, equal to $`1` on the closed disc of
+radius {lean}`max R 0 + 1`. -/
 private def momentCutoff (R : ℝ) : ContDiffBump (0 : ℂ) :=
   ⟨max R 0 + 1, max R 0 + 2, by positivity, by linarith⟩
 
 private theorem le_rIn_momentCutoff (R : ℝ) : R ≤ (momentCutoff R).rIn :=
   (le_max_left R 0).trans (le_add_of_nonneg_right zero_le_one)
 
-/-- The *moment coordinates* of degree `m` and radius `R` of a section `α`: the coefficients, in the
-convention of `Sym.coeffEquiv`, of the monic polynomial of degree `m` whose power sums are the
-moments `zeroMoment` of `α` against the cutoff `momentCutoff R`. For a vortex whose section has norm
-above `1 / 4` outside the disc of radius `R`, they are the coefficients of its zero divisor
-(`coeffEquiv_eq_momentDivisorCoeff`). -/
+/-- The _moment coordinates_ of degree {lean}`m` and radius {lean}`R` of a section {lean}`α`: the
+coefficients, in the convention of {name}`Sym.coeffEquiv`, of the monic polynomial of degree
+{lean}`m` whose power sums are the moments {name}`zeroMoment` of {lean}`α` against the cutoff
+{lean}`momentCutoff R`. For a vortex whose section has norm above $`1 / 4` outside the disc of
+radius {lean}`R`, they are the coefficients of its zero divisor
+({forward}`TauCeti.Vortex.coeffEquiv_eq_momentDivisorCoeff`). -/
 private def momentDivisorCoeff (m : ℕ) (R : ℝ) (α : ℂ → ℂ) : Fin m → ℂ := fun i ↦
   (-1) ^ (m - (i : ℕ)) * newtonCoeff (fun j ↦ (zeroMoment (momentCutoff R) reCLM j α : ℂ) +
     (zeroMoment (momentCutoff R) imCLM j α : ℂ) * I) (m - i)
@@ -280,8 +293,8 @@ private theorem momentDivisorCoeff_congr_norm {α β : ℂ → ℂ} (h : ∀ z, 
   unfold momentDivisorCoeff
   simp only [hM]
 
-/-- The moment coordinates of a `C²` vortex whose section has norm above `1 / 4` outside the disc of
-radius `R` are the coefficients of its zero divisor. -/
+/-- The moment coordinates of a $`C^2` vortex whose section has norm above $`1 / 4` outside the disc
+of radius {lean}`R` are the coefficients of its zero divisor. -/
 private theorem coeffEquiv_eq_momentDivisorCoeff {m : ℕ} {x : ℂ → EuclideanSpace ℝ (Fin 4)}
     (hx : ∀ i : Fin 4, ContDiff ℝ 2 fun y ↦ x y i) (hsol : ∀ z, equation x z = 0) {D : Sym ℂ m}
     (hD : IsZeroMultiplicity (sectionValue x) fun z ↦ (D : Multiset ℂ).count z) {R : ℝ}
@@ -309,8 +322,8 @@ variable {f : ContDiffBump (0 : ℝ)} {m k : ℕ}
 
 /-! ### The normalized vortices as points of the moduli space -/
 
-/-- **The divisor of the normalized vortex.** For `k ≥ 4`, the zero divisor of the normalized
-vortex `y_c` of `A_m^k` is the point of `Sym ℂ m` with coefficients `c`. -/
+/-- *The divisor of the normalized vortex.* For $`k \ge 4`, the zero divisor of the normalized
+vortex $`y_c` of $`A_m^k` is the point of {lean}`Sym ℂ m` with coefficients {lean}`c`. -/
 @[simp]
 theorem sobolevVortexDivisor_normalizedVortex [Fact (1 < k)] (hm : 0 < m) (hk : 3 < k)
     (c : Fin m → ℂ) :
@@ -322,8 +335,8 @@ theorem sobolevVortexDivisor_normalizedVortex [Fact (1 < k)] (hm : 0 < m) (hk : 
 
 variable [Fact (1 < k)] {hs : 1 < (k : ℝ) + 1}
 
-/-- **The vortex orbit with divisor coefficients `c`** is the orbit of the normalized vortex `y_c`,
-for `k ≥ 4` and `m ≥ 1`. -/
+/-- *The vortex orbit with divisor coefficients {lean}`c`* is the orbit of the normalized vortex
+$`y_c`, for $`k \ge 4` and $`m \ge 1`. -/
 theorem vortexModuliHomeomorph_symm_coeffHomeomorph_symm (hm : 0 < m) (hk : 3 < k)
     (c : Fin m → ℂ) :
     (vortexModuliHomeomorph f m hs hk).symm ((Sym.coeffHomeomorph ℂ m).symm c) =
@@ -336,8 +349,8 @@ theorem vortexModuliHomeomorph_symm_coeffHomeomorph_symm (hm : 0 < m) (hk : 3 < 
 /-! ### The divisor coefficients as smooth functions of the field -/
 
 
-/-- Outside a disc, the section of a continuous field of `A_m^s`, `s > 1`, has norm above `1 / 2`,
-since it tends to the winding phase at infinity. -/
+/-- Outside a disc, the section of a continuous field of $`A_m^s`, $`s > 1`, has norm above
+$`1 / 2`, since it tends to the winding phase at infinity. -/
 private theorem exists_forall_le_norm_lt_norm_sectionValue (hs : 1 < s)
     (x : SobolevFieldSpace f m s) : ∃ R, ∀ z : ℂ, R ≤ ‖z‖ → 1 / 2 < ‖sectionValue x z‖ := by
   have hev := (tendsto_normSq_of_mem_framedFieldSpace hs x.mem_framedFieldSpace
@@ -349,8 +362,9 @@ private theorem exists_forall_le_norm_lt_norm_sectionValue (hs : 1 < s)
   exact hR (show z ∈ (closedBall 0 R)ᶜ by
     rw [Set.mem_compl_iff, mem_closedBall_zero_iff, not_le]; linarith)
 
-/-- The moment coordinates of radius `R` of a vortex of `A_m^k`, `k ≥ 4`, whose section has norm
-above `1 / 4` outside the disc of radius `R`, are the coefficients of its zero divisor. -/
+/-- The moment coordinates of radius {lean}`R` of a vortex of $`A_m^k`, $`k \ge 4`, whose section
+has norm above $`1 / 4` outside the disc of radius {lean}`R`, are the coefficients of its zero
+divisor. -/
 private theorem coeffEquiv_sobolevVortexDivisor_eq_momentDivisorCoeff (hk : 3 < k)
     {x : SobolevFieldSpace f m k} (hsol : ∀ z, equation x z = 0) {R : ℝ}
     (hout : ∀ z : ℂ, R ≤ ‖z‖ → 1 / 4 < ‖sectionValue x z‖) :
@@ -362,15 +376,16 @@ private theorem coeffEquiv_sobolevVortexDivisor_eq_momentDivisorCoeff (hk : 3 < 
   exact coeffEquiv_eq_momentDivisorCoeff
     (fun i ↦ (contDiff_piLp 2).1 (x.contDiff (n := 2) (by exact_mod_cast hk)) i) hsol hD hout
 
-/-- **The divisor coefficients are smooth functions of the field near every field.** For `k ≥ 4`
-and every continuous field `x₀` of `A_m^k`, there is a map `Φ` on the real coordinates of the
-fields, smooth at those of `x₀`, such that the coefficients of the divisor of every vortex `x`
-near `x₀` are `Φ` of the real coordinates of `x`.
+/-- *The divisor coefficients are smooth functions of the field near every field.* For $`k \ge 4`
+and every continuous field {lean}`x₀` of $`A_m^k`, there is a map $`\Phi` on the real coordinates of
+the fields, smooth at those of {lean}`x₀`, such that the coefficients of the divisor of every vortex
+$`x` near {lean}`x₀` are $`\Phi` of the real coordinates of $`x`.
 
-The power sums of the zeros of the vortices near `x₀` are integrals, over a fixed disc, of smooth
-functions of their sections, by the distributional scalar equation
-`Δ log |α|² = (|α|² - 1) / 4 + 4π ∑_{z ∈ D} δ_z`, and the sections are affine and continuous in the
-real coordinates; the coefficients are the Newton coefficients of the power sums. -/
+The power sums of the zeros of the vortices near {lean}`x₀` are integrals, over a fixed disc, of
+smooth functions of their sections, by the distributional scalar equation
+$`\Delta \log |\alpha|^2 = (|\alpha|^2 - 1) / 4 + 4\pi \sum_{z \in D} \delta_z`, and the sections
+are affine and continuous in the real coordinates; the coefficients are the Newton coefficients of
+the power sums. -/
 theorem exists_contDiffAt_coeffEquiv_sobolevVortexDivisor (hk : 3 < k)
     (x₀ : SobolevFieldSpace f m k) :
     ∃ Φ : (Fin 4 → realSubmodule ℂ (Nat.cast_nonneg k : (0 : ℝ) ≤ k)) → Fin m → ℂ,
@@ -400,30 +415,30 @@ theorem exists_contDiffAt_coeffEquiv_sobolevVortexDivisor (hk : 3 < k)
 
 /-! ### Divisor coordinates over a window of divisors -/
 
-/-- The moment coordinates of the section of a field are invariant under `G_(k+1)`, which preserves
+/-- The moment coordinates of the section of a field are invariant under $`G_{k+1}`, which preserves
 the norm of the section. -/
 private theorem momentDivisorCoeff_sectionValue_smul (g : SobolevTopologicalGaugeGroup hs)
     (x : SobolevFieldSpace f m k) (n : ℕ) (R : ℝ) :
     momentDivisorCoeff n R (sectionValue ⇑(g • x)) = momentDivisorCoeff n R (sectionValue x) :=
   momentDivisorCoeff_congr_norm (norm_sectionValue_smul g x) n R
 
-/-- **Divisor coordinates on a uniform neighbourhood of a window of vortex orbits.** Let `k ≥ 4`,
-`m ≥ 1`, and let `S ⊆ ℂᵐ` be a bounded set of divisor coefficients, such as the coefficients of a
-compact window of divisors in `Sym ℂ m`, collisions of zeros included. There is one map `Φ` on the
-real coordinates of `A_m^k` such that
+/-- *Divisor coordinates on a uniform neighbourhood of a window of vortex orbits.* Let $`k \ge 4`,
+$`m \ge 1`, and let $`S \subseteq \mathbb{C}^m` be a bounded set of divisor coefficients, such as
+the coefficients of a compact window of divisors in {lean}`Sym ℂ m`, collisions of zeros included.
+There is one map $`\Phi` on the real coordinates of $`A_m^k` such that
 
-* `Φ` is smooth;
-* `Φ` is invariant under `G_(k+1)`: `Φ (g · x) = Φ x` for every field `x`;
-* `Φ` sends the normalized vortex `y_c` to `c`, for every `c ∈ S`;
-* at every vortex `x` whose section is, in norm, within `1 / 4` of the section of some `y_c`,
-  `c ∈ S`, at every point, `Φ x` is the tuple of coefficients of the zero divisor of `x`.
+* $`\Phi` is smooth;
+* $`\Phi` is invariant under $`G_{k+1}`: $`\Phi (g \cdot x) = \Phi x` for every field $`x`;
+* $`\Phi` sends the normalized vortex $`y_c` to $`c`, for every $`c \in S`;
+* at every vortex $`x` whose section is, in norm, within $`1 / 4` of the section of some $`y_c`,
+  $`c \in S`, at every point, $`\Phi x` is the tuple of coefficients of the zero divisor of $`x`.
 
-The last condition depends on `x` only through the norm of its section, so it is invariant under
-`G_(k+1)`, and it holds within a fixed distance of every gauge transform of every `y_c`, in the
-real coordinates, independent of `c ∈ S` and of the gauge
-(`TauCeti.Vortex.SobolevFieldSpace.exists_pos_forall_abs_norm_sectionValue_sub_le`). So `Φ` gives
-smooth gauge-invariant divisor coordinates on a neighbourhood of all the vortex orbits of the
-window, of a radius independent of `c ∈ S` and of the gauge. -/
+The last condition depends on $`x` only through the norm of its section, so it is invariant under
+$`G_{k+1}`, and it holds within a fixed distance of every gauge transform of every $`y_c`, in the
+real coordinates, independent of $`c \in S` and of the gauge
+({name (scope := "TauCeti.Analysis.PDE.Vortex.FramedGauge.SmoothAction")}`TauCeti.Vortex.SobolevFieldSpace.exists_pos_forall_abs_norm_sectionValue_sub_le`).
+So $`\Phi` gives smooth gauge-invariant divisor coordinates on a neighbourhood of all the vortex
+orbits of the window, of a radius independent of $`c \in S` and of the gauge. -/
 theorem exists_contDiff_forall_coeffEquiv_sobolevVortexDivisor_eq (hm : 0 < m) (hk : 3 < k)
     {S : Set (Fin m → ℂ)} (hS : Bornology.IsBounded S) :
     ∃ Φ : (Fin 4 → realSubmodule ℂ (Nat.cast_nonneg k : (0 : ℝ) ≤ k)) → Fin m → ℂ,
@@ -471,8 +486,8 @@ theorem exists_contDiff_forall_coeffEquiv_sobolevVortexDivisor_eq (hm : 0 < m) (
 
 /-! ### Smoothness in the coefficients -/
 
-/-- In a chart smooth in the field coordinates, the orbit of the normalized vortex `y_c` is smooth
-in `c` at every `c₀` whose orbit lies in the source of the chart. -/
+/-- In a chart smooth in the field coordinates, the orbit of the normalized vortex $`y_c` is smooth
+in $`c` at every {lean}`c₀` whose orbit lies in the source of the chart. -/
 private theorem contDiffAt_chart_mk_normalizedVortex (hm : 0 < m)
     {e : OpenPartialHomeomorph (vortexModuli f m hs) (Fin (2 * m) → ℝ)}
     (he : IsSmoothVortexModuliChart f m hs e) {c₀ : Fin m → ℂ}
@@ -493,11 +508,11 @@ private theorem contDiffAt_chart_mk_normalizedVortex (hm : 0 < m)
     (e.open_source.mem_nhds hc₀)] with c hc hcs
   exact hc (equation_normalizedVortex hm f k c) hcs
 
-/-- **The vortex orbit is a smooth function of its divisor coefficients.** For `k ≥ 4`, the orbit of
-the vortex of `A_m^k` whose divisor has coefficients `c ∈ ℂᵐ`, that is, the inverse of the divisor
-homeomorphism read through the elementary symmetric chart `Sym.coeffHomeomorph`, is a smooth map
-from `ℂᵐ` into the vortex moduli space with its atlas `vortexModuliChartedSpace`. Collisions of
-zeros are included. -/
+/-- *The vortex orbit is a smooth function of its divisor coefficients.* For $`k \ge 4`, the orbit
+of the vortex of $`A_m^k` whose divisor has coefficients $`c \in \mathbb{C}^m`, that is, the inverse
+of the divisor homeomorphism read through the elementary symmetric chart
+{name}`Sym.coeffHomeomorph`, is a smooth map from $`\mathbb{C}^m` into the vortex moduli space with
+its atlas {name}`vortexModuliChartedSpace`. Collisions of zeros are included. -/
 theorem contMDiff_vortexModuliHomeomorph_symm_coeffHomeomorph_symm (hk : 3 < k) :
     letI := vortexModuliChartedSpace (f := f) (m := m) (hs := hs) hk
     ContMDiff 𝓘(ℝ, Fin m → ℂ) 𝓘(ℝ, Fin (2 * m) → ℝ) ∞
@@ -518,10 +533,12 @@ theorem contMDiff_vortexModuliHomeomorph_symm_coeffHomeomorph_symm (hk : 3 < k) 
   exact contDiffAt_chart_mk_normalizedVortex hm (isSmoothVortexModuliChart_chartAt hk _)
     (mem_chart_source _ _)
 
-/-- **The divisor coefficients of a smooth family of vortices are smooth.** For `k ≥ 4`, let `Q` be
-a family of fields of `A_m^k`, parametrized by a real normed space and smooth at `e₀` in the real
-coordinates of the fields. There is a map `F`, smooth at `e₀`, such that near `e₀` the coefficients
-of the divisor of `Q e` are `F e` whenever `Q e` is a vortex. -/
+/-- *The divisor coefficients of a smooth family of vortices are smooth.* For $`k \ge 4`, let
+{lean}`Q` be a family of fields of $`A_m^k`, parametrized by a real normed space and smooth at
+{lean}`e₀` in the real coordinates of the fields. There is a map $`F`, smooth at {lean}`e₀`, such
+that near {lean}`e₀` the coefficients of the divisor of $`Q(e)` are $`F(e)` whenever $`Q(e)` is a
+vortex.
+-/
 theorem exists_contDiffAt_eventually_coeffEquiv_sobolevVortexDivisor_eq (hk : 3 < k)
     {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] {Q : E → SobolevFieldSpace f m k}
     {e₀ : E} (hQ : ContDiffAt ℝ ∞ (fun e ↦ (Q e).realSubRef (Nat.cast_nonneg k)) e₀) :
@@ -538,10 +555,11 @@ theorem exists_contDiffAt_eventually_coeffEquiv_sobolevVortexDivisor_eq (hk : 3 
   exact ⟨fun e ↦ Φ ((Q e).realSubRef (Nat.cast_nonneg k)), hΦ.comp e₀ hQ,
     hQcont.eventually hΦev⟩
 
-/-- **The divisor coefficients of a vortex orbit are smooth.** For `k ≥ 4`, the coefficients of the
+/-- *The divisor coefficients of a vortex orbit are smooth.* For $`k \ge 4`, the coefficients of the
 monic polynomial whose roots are the zero divisor, that is, the divisor homeomorphism read through
-the elementary symmetric chart `Sym.coeffHomeomorph`, form a smooth map from the vortex moduli space
-with its atlas `vortexModuliChartedSpace` to `ℂᵐ`. Collisions of zeros are included. -/
+the elementary symmetric chart {name}`Sym.coeffHomeomorph`, form a smooth map from the vortex moduli
+space with its atlas {name}`vortexModuliChartedSpace` to $`\mathbb{C}^m`. Collisions of zeros are
+included. -/
 theorem contMDiff_coeffHomeomorph_vortexModuliHomeomorph (hk : 3 < k) :
     letI := vortexModuliChartedSpace (f := f) (m := m) (hs := hs) hk
     ContMDiff 𝓘(ℝ, Fin (2 * m) → ℝ) 𝓘(ℝ, Fin m → ℂ) ∞
@@ -565,11 +583,11 @@ theorem contMDiff_coeffHomeomorph_vortexModuliHomeomorph (hk : 3 < k) :
     vortexModuliDivisor_mk hk hσv]
   exact hv hσv
 
-/-- **The vortex moduli space is diffeomorphic to `ℂᵐ`** (Taubes). For `k ≥ 4`, the zero divisor,
-read through the coefficients of the monic polynomial with the given roots, is a diffeomorphism from
-the vortex moduli space in `A_m^k / G_(k+1)`, with its atlas `vortexModuliChartedSpace`, onto
-`ℂᵐ`, the symmetric product `Sym ℂ m` in its elementary symmetric coordinates; collisions of zeros
-are included. -/
+/-- *The vortex moduli space is diffeomorphic to $`\mathbb{C}^m`* (Taubes). For $`k \ge 4`, the zero
+divisor, read through the coefficients of the monic polynomial with the given roots, is a
+diffeomorphism from the vortex moduli space in $`A_m^k / G_{k+1}`, with its atlas
+{name}`vortexModuliChartedSpace`, onto $`\mathbb{C}^m`, the symmetric product {lean}`Sym ℂ m` in its
+elementary symmetric coordinates; collisions of zeros are included. -/
 def vortexModuliDiffeomorph (hk : 3 < k) :
     letI := vortexModuliChartedSpace (f := f) (m := m) (hs := hs) hk
     Diffeomorph 𝓘(ℝ, Fin (2 * m) → ℝ) 𝓘(ℝ, Fin m → ℂ) (vortexModuli f m hs) (Fin m → ℂ) ∞ :=
@@ -586,8 +604,8 @@ theorem vortexModuliDiffeomorph_apply (hk : 3 < k) (q : vortexModuli f m hs) :
   rw [← vortexModuliHomeomorph_apply, ← Sym.coeffHomeomorph_apply]
   rfl
 
-/-- The inverse of the diffeomorphism sends divisor coefficients `c ∈ ℂᵐ`, `m ≥ 1`, to the orbit of
-the normalized vortex `y_c`. -/
+/-- The inverse of the diffeomorphism sends divisor coefficients $`c \in \mathbb{C}^m`, $`m \ge 1`,
+to the orbit of the normalized vortex $`y_c`. -/
 theorem vortexModuliDiffeomorph_symm_apply (hm : 0 < m) (hk : 3 < k) (c : Fin m → ℂ) :
     letI := vortexModuliChartedSpace (f := f) (m := m) (hs := hs) hk
     (vortexModuliDiffeomorph (f := f) (hs := hs) hk).symm c =
@@ -596,9 +614,10 @@ theorem vortexModuliDiffeomorph_symm_apply (hm : 0 < m) (hk : 3 < k) (c : Fin m 
   rw [← vortexModuliHomeomorph_symm_coeffHomeomorph_symm hm hk]
   rfl
 
-/-- The divisor homeomorphism onto `Sym ℂ m` is smooth. For `k ≥ 4`, the zero divisor is a smooth
-map from the vortex moduli space, with its atlas `vortexModuliChartedSpace`, to the symmetric
-product `Sym ℂ m` with its elementary-symmetric charted structure `TauCeti.symChartedSpace`. -/
+/-- The divisor homeomorphism onto {lean}`Sym ℂ m` is smooth. For $`k \ge 4`, the zero divisor is a
+smooth map from the vortex moduli space, with its atlas {name}`vortexModuliChartedSpace`, to the
+symmetric product {lean}`Sym ℂ m` with its elementary-symmetric charted structure
+{name}`TauCeti.symChartedSpace`. -/
 theorem contMDiff_vortexModuliHomeomorph (hk : 3 < k) :
     letI := vortexModuliChartedSpace (f := f) (m := m) (hs := hs) hk
     letI := symChartedSpace (K := ℂ) (α := ℂ) (n := m)
@@ -612,9 +631,10 @@ theorem contMDiff_vortexModuliHomeomorph (hk : 3 < k) :
   ext1 q
   simp
 
-/-- The inverse of the divisor homeomorphism onto `Sym ℂ m` is smooth. For `k ≥ 4`, the vortex orbit
-with zero divisor `D` is a smooth function of `D` in the symmetric product `Sym ℂ m` with its
-elementary-symmetric charted structure `TauCeti.symChartedSpace`, collisions of zeros included. -/
+/-- The inverse of the divisor homeomorphism onto {lean}`Sym ℂ m` is smooth. For $`k \ge 4`, the
+vortex orbit with zero divisor $`D` is a smooth function of $`D` in the symmetric product
+{lean}`Sym ℂ m` with its elementary-symmetric charted structure {name}`TauCeti.symChartedSpace`,
+collisions of zeros included. -/
 theorem contMDiff_vortexModuliHomeomorph_symm (hk : 3 < k) :
     letI := vortexModuliChartedSpace (f := f) (m := m) (hs := hs) hk
     letI := symChartedSpace (K := ℂ) (α := ℂ) (n := m)
@@ -629,12 +649,12 @@ theorem contMDiff_vortexModuliHomeomorph_symm (hk : 3 < k) :
   refine ((vortexModuliHomeomorph f m hs hk).symm_apply_eq.2 ?_).symm
   simp
 
-/-- **The vortex moduli space is diffeomorphic to the symmetric product `Sym ℂ m`** (Taubes). For
-`k ≥ 4`, the zero divisor is a diffeomorphism from the vortex moduli space in `A_m^k / G_(k+1)`,
-with its atlas `vortexModuliChartedSpace`, onto the symmetric product of `m` points of the plane
-with its elementary-symmetric charted structure `TauCeti.symChartedSpace`; collisions of zeros are
-included. Read through the coefficient biholomorphism `Sym.coeffDiffeomorph`, this is
-`vortexModuliDiffeomorph`. -/
+/-- *The vortex moduli space is diffeomorphic to the symmetric product {lean}`Sym ℂ m`* (Taubes).
+For $`k \ge 4`, the zero divisor is a diffeomorphism from the vortex moduli space in
+$`A_m^k / G_{k+1}`, with its atlas {name}`vortexModuliChartedSpace`, onto the symmetric product of
+{lean}`m` points of the plane with its elementary-symmetric charted structure
+{name}`TauCeti.symChartedSpace`; collisions of zeros are included. Read through the coefficient
+biholomorphism {name}`Sym.coeffDiffeomorph`, this is {name}`vortexModuliDiffeomorph`. -/
 def vortexModuliDiffeomorphSym (hk : 3 < k) :
     letI := vortexModuliChartedSpace (f := f) (m := m) (hs := hs) hk
     letI := symChartedSpace (K := ℂ) (α := ℂ) (n := m)
@@ -654,7 +674,7 @@ theorem vortexModuliDiffeomorphSym_apply (hk : 3 < k) (q : vortexModuli f m hs) 
   vortexModuliHomeomorph_apply hk q
 
 /-- The inverse of the diffeomorphism sends a divisor to the orbit of the vortices with that zero
-divisor (`vortexModuliHomeomorph_symm_apply_mk`). -/
+divisor ({name}`vortexModuliHomeomorph_symm_apply_mk`). -/
 @[simp]
 theorem vortexModuliDiffeomorphSym_symm_apply (hk : 3 < k) (D : Sym ℂ m) :
     letI := vortexModuliChartedSpace (f := f) (m := m) (hs := hs) hk
@@ -662,7 +682,8 @@ theorem vortexModuliDiffeomorphSym_symm_apply (hk : 3 < k) (D : Sym ℂ m) :
     (vortexModuliDiffeomorphSym hk).symm D = (vortexModuliHomeomorph f m hs hk).symm D :=
   (rfl)
 
-/-- The underlying homeomorphism of `vortexModuliDiffeomorphSym` is the divisor homeomorphism. -/
+/-- The underlying homeomorphism of {name}`vortexModuliDiffeomorphSym` is the divisor homeomorphism.
+-/
 @[simp]
 theorem vortexModuliDiffeomorphSym_toHomeomorph (hk : 3 < k) :
     letI := vortexModuliChartedSpace (f := f) (m := m) (hs := hs) hk

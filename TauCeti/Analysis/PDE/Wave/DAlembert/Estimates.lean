@@ -12,54 +12,62 @@ import TauCeti.Analysis.InnerProductSpace.Parallelogram
 import TauCeti.Analysis.Normed.Group.Real
 import TauCeti.MeasureTheory.Function.Lp.Translation
 import TauCeti.MeasureTheory.Integral.IntervalIntegral.LpNorm
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Energy and finite-time bounds for the forced wave equation on the line
 
 For the one-dimensional wave equation with forcing,
 
-`∂ₜ²u = ∂ₓ²u + G`, `u(0, x) = f(x)`, `∂ₜu(0, x) = g(x)`,
+$`\partial_t^2 u = \partial_x^2 u + G`, $`u(0, x) = f(x)`, $`\partial_t u(0, x) = g(x)`,
 
-every classical solution is `dAlembert f g + dAlembertDuhamel G`
-(`TauCeti.PDE.eq_dAlembert_add_dAlembertDuhamel_of_deriv_deriv_eq`). This file derives from these
-formulas the bounds of the equation in `Lʳ` at a fixed time, and its energy inequality.
+every classical solution is $`\operatorname{dAlembert}(f, g) + \operatorname{dAlembertDuhamel}(G)`
+({name}`TauCeti.PDE.eq_dAlembert_add_dAlembertDuhamel_of_deriv_deriv_eq`). This file derives from
+these formulas the bounds of the equation in $`L^r` at a fixed time, and its energy inequality.
 
-* **Finite-time bounds.** For `1 ≤ r ≤ ∞`,
-  `‖dAlembert f g t‖_r ≤ ‖f‖_r + |t| ‖g‖_r` (`TauCeti.PDE.eLpNorm_dAlembert_le`) and
-  `‖dAlembertDuhamel G t‖_r ≤ ∫_{Ι 0 t} |t - s| ‖G(s)‖_r ds`
-  (`TauCeti.PDE.eLpNorm_dAlembertDuhamel_le`), hence for a classical solution
-  `‖u(t)‖_r ≤ ‖u(0)‖_r + |t| ‖∂ₜu(0)‖_r + ∫_{Ι 0 t} |t - s| ‖G(s)‖_r ds`
-  (`TauCeti.PDE.eLpNorm_le_of_deriv_deriv_eq_add`). The bounds grow with `|t|`, since on the line
-  the equation does not disperse.
-* **The energy inequality.** For a classical solution with values in a real Hilbert space, the
-  energy `E(t) = ∫ ‖∂ₜu(t, x)‖² + ‖∂ₓu(t, x)‖² dx` satisfies
-  `E(t)^{1/2} ≤ E(0)^{1/2} + ∫_{Ι 0 t} ‖G(s)‖₂ ds`
-  (`TauCeti.PDE.lintegral_enorm_deriv_sq_add_enorm_deriv_sq_rpow_le`). Without forcing this is
-  the conservation of energy, `TauCeti.PDE.lintegral_enorm_deriv_sq_add_enorm_deriv_sq_eq`. The
-  inequality holds in `ℝ≥0∞`, with no integrability or decay assumption on the solution.
+* *Finite-time bounds.* For $`1 \le r \le \infty`,
+  $`\|\operatorname{dAlembert}(f, g, t)\|_r \le \|f\|_r + |t| \|g\|_r`
+  ({forward}`TauCeti.PDE.eLpNorm_dAlembert_le`) and
+  $`\|\operatorname{dAlembertDuhamel}(G, t)\|_r \le \int_{\mathrm{I}(0, t)} |t - s| \|G(s)\|_r \, ds`
+  ({forward}`TauCeti.PDE.eLpNorm_dAlembertDuhamel_le`), hence for a classical solution
+  $`\|u(t)\|_r \le \|u(0)\|_r + |t| \|\partial_t u(0)\|_r + \int_{\mathrm{I}(0, t)} |t - s| \|G(s)\|_r \, ds`
+  ({forward}`TauCeti.PDE.eLpNorm_le_of_deriv_deriv_eq_add`). The bounds grow with $`|t|`, since on
+  the line the equation does not disperse.
+* *The energy inequality.* For a classical solution with values in a real Hilbert space, the energy
+  $`E(t) = \int \|\partial_t u(t, x)\|^2 + \|\partial_x u(t, x)\|^2 \, dx` satisfies
+  $`E(t)^{1/2} \le E(0)^{1/2} + \int_{\mathrm{I}(0, t)} \|G(s)\|_2 \, ds`
+  ({forward}`TauCeti.PDE.lintegral_enorm_deriv_sq_add_enorm_deriv_sq_rpow_le`). Without forcing this
+  is the conservation of energy, {name}`TauCeti.PDE.lintegral_enorm_deriv_sq_add_enorm_deriv_sq_eq`.
+  The inequality holds in $`\mathbb{R}\ge0\infty`, with no integrability or decay assumption on the
+  solution.
 
 ## The argument
 
-The `Lʳ` bounds are Minkowski's integral inequality: d'Alembert's formula averages two
-translates of `f` and integrates `g` over the window `[x - t, x + t]`
-(`TauCeti.eLpNorm_intervalIntegral_sub_add_le`), and Duhamel's formula integrates such windows
-of `G(s)` over `s` between `0` and `t` (`TauCeti.eLpNorm_intervalIntegral_le_lintegral_eLpNorm`).
+The $`L^r` bounds are Minkowski's integral inequality: d'Alembert's formula averages two translates
+of $`f` and integrates $`g` over the window $`[x - t, x + t]`
+({name}`TauCeti.eLpNorm_intervalIntegral_sub_add_le`), and Duhamel's formula integrates such windows
+of $`G(s)` over $`s` between $`0` and $`t`
+({name}`TauCeti.eLpNorm_intervalIntegral_le_lintegral_eLpNorm`).
 
-For the energy, write `∂ₜu = P + Q` and `∂ₓu = P - Q`, where `P = (∂ₜu + ∂ₓu) / 2` and
-`Q = (∂ₜu - ∂ₓu) / 2` are the components of the velocity along the two characteristics. The
-derivatives of d'Alembert's and Duhamel's formulas give
+For the energy, write $`\partial_t u = P + Q` and $`\partial_x u = P - Q`, where
+$`P = (\partial_t u + \partial_x u) / 2` and $`Q = (\partial_t u - \partial_x u) / 2` are the
+components of the velocity along the two characteristics. The derivatives of d'Alembert's and
+Duhamel's formulas give
 
-`P(t, x) = P(0, x + t) + (1 / 2) ∫_0^t G(s, x + (t - s)) ds`,
-`Q(t, x) = Q(0, x - t) + (1 / 2) ∫_0^t G(s, x - (t - s)) ds`,
+$`P(t, x) = P(0, x + t) + (1 / 2) \int_0^t G(s, x + (t - s)) ds`,
+$`Q(t, x) = Q(0, x - t) + (1 / 2) \int_0^t G(s, x - (t - s)) ds`,
 
-so `‖P(t)‖₂ ≤ ‖P(0)‖₂ + (1 / 2) ∫_{Ι 0 t} ‖G(s)‖₂ ds` by translation invariance and Minkowski's
-inequality, and the same for `Q`. By the parallelogram law, `E(t) = 2 ‖P(t)‖₂² + 2 ‖Q(t)‖₂²`, and
-Minkowski's inequality in `ℝ²` combines the two bounds.
+so $`\|P(t)\|_2 \le \|P(0)\|_2 + (1 / 2) \int_{\mathrm{I}(0, t)} \|G(s)\|_2 \, ds` by translation
+invariance and Minkowski's inequality, and the same for $`Q`. By the parallelogram law,
+$`E(t) = 2 \|P(t)\|_2^2 + 2 \|Q(t)\|_2^2`, and Minkowski's inequality in $`\mathbb{R}^2` combines
+the two bounds.
 
 ## References
 
-* L. C. Evans, *Partial Differential Equations*, 2nd ed., Section 2.4.3 (energy methods).
-* T. Tao, *Nonlinear Dispersive Equations: Local and Global Analysis*, CBMS Regional Conference
+* L. C. Evans, _Partial Differential Equations_, 2nd ed., Section 2.4.3 (energy methods).
+* T. Tao, _Nonlinear Dispersive Equations: Local and Global Analysis_, CBMS Regional Conference
   Series in Mathematics 106, AMS, 2006, Section 2.3 (energy estimates for the wave equation).
 -/
 
@@ -74,14 +82,14 @@ open scoped ENNReal Interval
 
 variable {F : Type*} [NormedAddCommGroup F] [NormedSpace ℝ F]
 
-/-! ### Bounds in `Lʳ` at a fixed time -/
+/-! ### Bounds in $`L^r` at a fixed time -/
 
 section Lp
 
 variable {r : ℝ≥0∞}
 
-/-- **The finite-time bound for d'Alembert's formula.** For `1 ≤ r ≤ ∞`, at every time `t`,
-`‖dAlembert f g t‖_r ≤ ‖f‖_r + |t| ‖g‖_r`. -/
+/-- *The finite-time bound for d'Alembert's formula.* For $`1 \le r \le \infty`, at every time
+{lean}`t`, $`\|\operatorname{dAlembert}(f, g, t)\|_r \le \|f\|_r + |t| \|g\|_r`. -/
 theorem eLpNorm_dAlembert_le {f g : ℝ → F} (hg : AEStronglyMeasurable g volume) (hr : 1 ≤ r)
     (t : ℝ) :
     eLpNorm (dAlembert f g t) r volume ≤
@@ -113,8 +121,10 @@ theorem eLpNorm_dAlembert_le {f g : ℝ → F} (hg : AEStronglyMeasurable g volu
   exact (eLpNorm_add_le (f := fun x ↦ (2 : ℝ)⁻¹ • (f (x + t) + f (x - t)))
     (g := fun x ↦ (2 : ℝ)⁻¹ • ∫ y in x - t..x + t, g y) hr).trans (add_le_add h₁ h₂)
 
-/-- **The finite-time bound for Duhamel's formula.** For a continuous forcing `G` and
-`1 ≤ r ≤ ∞`, `‖dAlembertDuhamel G t‖_r ≤ ∫_{Ι 0 t} |t - s| ‖G(s)‖_r ds`. -/
+/-- *The finite-time bound for Duhamel's formula.* For a continuous forcing {lean}`G` and
+$`1 \le r \le \infty`,
+$`\|\operatorname{dAlembertDuhamel}(G, t)\|_r \le \int_{\mathrm{I}(0, t)} |t - s| \|G(s)\|_r \, ds`.
+-/
 theorem eLpNorm_dAlembertDuhamel_le {G : ℝ → ℝ → F} (hG : Continuous (uncurry G)) (hr : 1 ≤ r)
     (t : ℝ) :
     eLpNorm (dAlembertDuhamel G t) r volume ≤
@@ -151,9 +161,10 @@ theorem eLpNorm_dAlembertDuhamel_le {G : ℝ → ℝ → F} (hG : Continuous (un
 
 variable [CompleteSpace F]
 
-/-- **The finite-time bound for the forced wave equation on the line.** For a `C²` solution of
-`∂ₜ²u = ∂ₓ²u + G` and `1 ≤ r ≤ ∞`, at every time `t`,
-`‖u(t)‖_r ≤ ‖u(0)‖_r + |t| ‖∂ₜu(0)‖_r + ∫_{Ι 0 t} |t - s| ‖G(s)‖_r ds`. -/
+/-- *The finite-time bound for the forced wave equation on the line.* For a $`C^2` solution of
+$`\partial_t^2 u = \partial_x^2 u + G` and $`1 \le r \le \infty`, at every time {lean}`t`,
+$`\|u(t)\|_r \le \|u(0)\|_r + |t| \|\partial_t u(0)\|_r + \int_{\mathrm{I}(0, t)} |t - s| \|G(s)\|_r \, ds`.
+-/
 theorem eLpNorm_le_of_deriv_deriv_eq_add {u G : ℝ → ℝ → F} (hu : ContDiff ℝ 2 (uncurry u))
     (hwave : ∀ t x, deriv (fun s ↦ deriv (fun r ↦ u r x) s) t = deriv (deriv (u t)) x + G t x)
     (hr : 1 ≤ r) (t : ℝ) :
@@ -177,7 +188,7 @@ section Energy
 
 variable {H : Type*} [NormedAddCommGroup H] [InnerProductSpace ℝ H]
 
-/-- Minkowski's inequality in `ℝ²`, in the form that combines the bounds on the two
+/-- Minkowski's inequality in $`\mathbb{R}^2`, in the form that combines the bounds on the two
 characteristic components of the velocity. -/
 private theorem two_mul_sq_add_two_mul_sq_rpow_le {a b a' b' c : ℝ≥0∞} (ha : a' ≤ a + c)
     (hb : b' ≤ b + c) :
@@ -197,8 +208,9 @@ private theorem two_mul_sq_add_two_mul_sq_rpow_le {a b a' b' c : ℝ≥0∞} (ha
         gcongr
     _ = (2 * a ^ 2 + 2 * b ^ 2) ^ (1 / 2 : ℝ) + 2 * c := by rw [mul_add, hc, ← h2, mul_add]
 
-/-- A translate of `A` plus half the time integral, from `0` to `t`, of translates of the slices of
-`G` has `L²` norm at most `‖A‖₂ + (1 / 2) ∫_{Ι 0 t} ‖G(s)‖₂ ds`. -/
+/-- A translate of {lean}`A` plus half the time integral, from $`0` to {lean}`t`, of translates of
+the slices of {lean}`G` has $`L^2` norm at most
+$`\|A\|_2 + (1 / 2) \int_{\mathrm{I}(0, t)} \|G(s)\|_2 \, ds`. -/
 private theorem eLpNorm_comp_add_add_smul_intervalIntegral_le {A : ℝ → H} {G : ℝ → ℝ → H}
     (hG : Continuous (uncurry G)) {c : ℝ → ℝ} (hc : Continuous c) (a t : ℝ) :
     eLpNorm (fun x ↦ A (x + a) + (2 : ℝ)⁻¹ • ∫ s in 0..t, G s (x + c s)) 2 volume ≤
@@ -224,9 +236,10 @@ private theorem eLpNorm_comp_add_add_smul_intervalIntegral_le {A : ℝ → H} {G
 
 variable [CompleteSpace H]
 
-/-- The energy of a `C²` solution of `∂ₜ²u = ∂ₓ²u + G` is `2 ‖P(t)‖₂² + 2 ‖Q(t)‖₂²`, where
-`P = (∂ₜu + ∂ₓu) / 2` and `Q = (∂ₜu - ∂ₓu) / 2` are given by d'Alembert's and Duhamel's formulas
-as translates of their initial values plus integrals of `G / 2` along the characteristics. -/
+/-- The energy of a $`C^2` solution of $`\partial_t^2 u = \partial_x^2 u + G` is
+$`2 \|P(t)\|_2^2 + 2 \|Q(t)\|_2^2`, where $`P = (\partial_t u + \partial_x u) / 2` and
+$`Q = (\partial_t u - \partial_x u) / 2` are given by d'Alembert's and Duhamel's formulas as
+translates of their initial values plus integrals of $`G / 2` along the characteristics. -/
 private theorem lintegral_enorm_deriv_sq_add_enorm_deriv_sq_eq_characteristic {u G : ℝ → ℝ → H}
     (hu : ContDiff ℝ 2 (uncurry u))
     (hwave : ∀ t x, deriv (fun s ↦ deriv (fun r ↦ u r x) s) t = deriv (deriv (u t)) x + G t x)
@@ -285,11 +298,11 @@ private theorem lintegral_enorm_deriv_sq_add_enorm_deriv_sq_eq_characteristic {u
   rw [← hsq hPc, ← hsq hQc, ← lintegral_enorm_add_sq_add_enorm_sub_sq ℝ hPc.aestronglyMeasurable]
   exact lintegral_congr fun x ↦ by rw [(hderiv x).1, (hderiv x).2]
 
-/-- **The energy inequality for the forced wave equation on the line.** For a `C²` solution `u`
-of `∂ₜ²u = ∂ₓ²u + G` with values in a real Hilbert space, the energy
-`E(t) = ∫ ‖∂ₜu(t, x)‖² + ‖∂ₓu(t, x)‖² dx` satisfies
-`E(t)^{1/2} ≤ E(0)^{1/2} + ∫_{Ι 0 t} ‖G(s)‖₂ ds`. The inequality holds in `ℝ≥0∞`, so solutions
-of infinite energy are included. -/
+/-- *The energy inequality for the forced wave equation on the line.* For a $`C^2` solution
+{lean}`u` of $`\partial_t^2 u = \partial_x^2 u + G` with values in a real Hilbert space, the energy
+$`E(t) = \int \|\partial_t u(t, x)\|^2 + \|\partial_x u(t, x)\|^2 \, dx` satisfies
+$`E(t)^{1/2} \le E(0)^{1/2} + \int_{\mathrm{I}(0, t)} \|G(s)\|_2 \, ds`. The inequality holds in
+$`\mathbb{R}\ge0\infty`, so solutions of infinite energy are included. -/
 theorem lintegral_enorm_deriv_sq_add_enorm_deriv_sq_rpow_le {u G : ℝ → ℝ → H}
     (hu : ContDiff ℝ 2 (uncurry u))
     (hwave : ∀ t x, deriv (fun s ↦ deriv (fun r ↦ u r x) s) t = deriv (deriv (u t)) x + G t x)

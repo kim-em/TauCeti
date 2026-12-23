@@ -11,60 +11,65 @@ import Mathlib.LinearAlgebra.Complex.FiniteDimensional
 import TauCeti.Analysis.Calculus.IteratedFDeriv.Postcomposition
 import TauCeti.Analysis.Sobolev.BesselPotential.Plancherel
 import TauCeti.Analysis.Sobolev.Wkp.Classical
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Classical fields and exterior extensions in the Sobolev space of framed vortex fields
 
-Let `k` be a natural number and `A_m^k = x_m + H^k(ℂ; iT*ℂ ⊕ ℂ)` the affine Sobolev space of
-framed degree-`m` plane vortex fields, whose continuous fields form
-`TauCeti.Vortex.SobolevFieldSpace f m k`, recorded by their real coordinates in `(H^k_ℝ)⁴`
-(`TauCeti.Vortex.SobolevFieldSpace.realSubRef`). Fields built by hand, such as a field controlled
-on a disc and continued by a vortex outside it, are controlled by the classical `L²` norms of their
-derivatives, the semiclassical Sobolev norm `‖·‖_{k,1}` at scale one
-(`TauCeti.semiclassicalSobolevNorm`). This file compares the two.
+Let $`k` be a natural number and $`A_m^k = x_m + H^k(\mathbb{C}; iT^*\mathbb{C} \oplus \mathbb{C})`
+the affine Sobolev space of framed degree-$`m` plane vortex fields, whose continuous fields form
+{forward_lean}`TauCeti.Vortex.SobolevFieldSpace f m k`, recorded by their real coordinates in
+$`(H^k_{\mathbb{R}})^4` ({name}`TauCeti.Vortex.SobolevFieldSpace.realSubRef`). Fields built by hand,
+such as a field controlled on a disc and continued by a vortex outside it, are controlled by the
+classical $`L^2` norms of their derivatives, the semiclassical Sobolev norm $`\|\cdot\|_{k,1}` at
+scale one ({name}`TauCeti.semiclassicalSobolevNorm`). This file compares the two.
 
-**Classical fields.** If `x` lies in `A_m^k` and `w - x` is of class `Cᵏ` with square-integrable
-derivatives through order `k`, then `w` lies in `A_m^k`
-(`TauCeti.Vortex.mem_framedFieldSpace_of_memLp_iteratedFDeriv_sub`, in
-`TauCeti.Analysis.PDE.Vortex.FieldSpace`). For two continuous fields of `A_m^k` whose difference
-is of this kind, the distance of their real coordinates is bounded by the classical norm of the
-difference,
+*Classical fields.* If $`x` lies in $`A_m^k` and $`w - x` is of class $`C^k` with square-integrable
+derivatives through order $`k`, then $`w` lies in $`A_m^k`
+({name}`TauCeti.Vortex.mem_framedFieldSpace_of_memLp_iteratedFDeriv_sub`, in
+{module}`TauCeti.Analysis.PDE.Vortex.FieldSpace`). For two continuous fields of $`A_m^k` whose
+difference is of this kind, the distance of their real coordinates is bounded by the classical norm
+of the difference,
 
-`‖y - x‖_{(H^k_ℝ)⁴} ≤ (1 + 2 / (2π)²)^{k/2} ‖y - x‖_{k,1}`
+$`\|y - x\|_{(H^k_{\mathbb{R}})^4} \le (1 + 2 / (2\pi)^2)^{k/2} \|y - x\|_{k,1}`
 
-(`TauCeti.Vortex.SobolevFieldSpace.norm_realSubRef_sub_le`). Each coordinate of the difference
-is a `W^{k,2}` function whose norm is at most the sum of the `L²` norms of its derivatives
-(`TauCeti.Wkp.exists_value_ae_eq_and_norm_le`), and the `H^k` norm is at most
-`(1 + n / (2π)²)^{k/2}` times the `W^{k,2}` norm in dimension `n`, by Plancherel's theorem
-(`TauCeti.Wkp.norm_toBesselPotentialSpace_le_sqrt_pow_mul_norm`).
+({forward}`TauCeti.Vortex.SobolevFieldSpace.norm_realSubRef_sub_le`). Each coordinate of the
+difference is a $`W^{k,2}` function whose norm is at most the sum of the $`L^2` norms of its
+derivatives ({name}`TauCeti.Wkp.exists_value_ae_eq_and_norm_le`), and the $`H^k` norm is at most
+$`(1 + n / (2\pi)^2)^{k/2}` times the $`W^{k,2}` norm in dimension $`n`, by Plancherel's theorem
+({name}`TauCeti.Wkp.norm_toBesselPotentialSpace_le_sqrt_pow_mul_norm`).
 
-**Exterior extensions.** With a smooth bump function `φ` on `ℂ`, the exterior extension
-`E u = x + φ (ρ⁻¹ • (· - x₀)) • (u - x)` of a field `u` by a continuous field `x` of `A_m^k`
-(`ContDiffBump.exteriorExtension`) agrees with `u` on the disc of radius `ρ φ.rIn` about `x₀` and
-with `x` off the disc of radius `ρ φ.rOut`. When `u - x` is of class `Cᵏ`, `E u` is a continuous
-field of `A_m^k`, as long as the derivatives of `u - x` through order `k` are square integrable on
-the larger disc only, and for `ρ ≥ 1`
+*Exterior extensions.* With a smooth bump function $`\varphi` on $`\mathbb{C}`, the exterior
+extension $`E u = x + \varphi (\rho^{-1} \cdot (\cdot - x_0)) \cdot (u - x)` of a field $`u` by a
+continuous field $`x` of $`A_m^k` ({name}`ContDiffBump.exteriorExtension`) agrees with $`u` on the
+disc of radius $`\rho \, \varphi.\mathrm{rIn}` about $`x_0` and with $`x` off the disc of radius
+$`\rho \, \varphi.\mathrm{rOut}`. When $`u - x` is of class $`C^k`, $`E u` is a continuous field of
+$`A_m^k`, as long as the derivatives of $`u - x` through order $`k` are square
+integrable on the larger disc only, and for $`\rho \ge 1`
 
-`‖E u - x‖_{(H^k_ℝ)⁴} ≤ (1 + 2 / (2π)²)^{k/2} (k + 1) 2ᵏ B ‖u - x‖_{k,1,B[x₀, ρ φ.rOut]}`
+$`\|E u - x\|_{(H^k_{\mathbb{R}})^4} \le (1 + 2 / (2\pi)^2)^{k/2} (k + 1) 2^k B \|u - x\|_{k,1,B[x_0, \rho R]}`,
+where $`R` is the outer radius {name}`ContDiffBump.rOut` of $`\varphi`
 
-(`TauCeti.Vortex.SobolevFieldSpace.exists_coe_eq_exteriorExtension_and_norm_realSubRef_sub_le`),
-where `B` bounds the derivatives of `φ` through order `k`
-(`ContDiffBump.semiclassicalSobolevNorm_exteriorExtension_sub_le`). Only the values of `u` on the
-disc enter, and the constant depends on neither `x`, `x₀` nor `ρ`.
+({forward}`TauCeti.Vortex.SobolevFieldSpace.exists_coe_eq_exteriorExtension_and_norm_realSubRef_sub_le`),
+where $`B` bounds the derivatives of $`\varphi` through order $`k`
+({name}`ContDiffBump.semiclassicalSobolevNorm_exteriorExtension_sub_le`). Only the values of $`u` on
+the disc enter, and the constant depends on neither $`x`, $`x_0` nor $`\rho`.
 
 ## Main results
 
-* `TauCeti.Vortex.SobolevFieldSpace.norm_realSubRef_sub_le`: the distance of real coordinates is
-  bounded by the classical Sobolev norm of the difference.
-* `TauCeti.Vortex.SobolevFieldSpace.exists_coe_eq_exteriorExtension_and_norm_realSubRef_sub_le`:
-  exterior extensions are fields of `A_m^k`, close to the exterior field when the field is close
-  to it on the disc.
+* {forward}`TauCeti.Vortex.SobolevFieldSpace.norm_realSubRef_sub_le`: the distance of real
+  coordinates is bounded by the classical Sobolev norm of the difference.
+* {forward}`TauCeti.Vortex.SobolevFieldSpace.exists_coe_eq_exteriorExtension_and_norm_realSubRef_sub_le`:
+  exterior extensions are fields of $`A_m^k`, close to the exterior field when the field is close to
+  it on the disc.
 
 ## References
 
-* L. C. Evans, *Partial Differential Equations*, 2nd ed., Graduate Studies in Mathematics 19,
+* L. C. Evans, _Partial Differential Equations_, 2nd ed., Graduate Studies in Mathematics 19,
   American Mathematical Society, 2010, §5.4 (extensions).
-* C. H. Taubes, *Gr ⇒ SW: from pseudo-holomorphic curves to Seiberg–Witten solutions*,
+* C. H. Taubes, _Gr ⇒ SW: from pseudo-holomorphic curves to Seiberg–Witten solutions_,
   J. Differential Geom. 51 (1999), 203–334.
 -/
 
@@ -81,10 +86,11 @@ variable {f : ContDiffBump (0 : ℝ)} {m k : ℕ}
 
 namespace SobolevFieldSpace
 
-/-- **The real coordinates are bounded by the classical Sobolev norm.** If the difference of two
-continuous fields `x` and `y` of `A_m^k` is of class `Cᵏ` with square-integrable derivatives
-through order `k`, then the distance of their real coordinates in `(H^k_ℝ)⁴` is at most
-`(1 + 2 / (2π)²)^{k/2}` times the sum `‖y - x‖_{k,1}` of the `L²` norms of these derivatives. -/
+/-- *The real coordinates are bounded by the classical Sobolev norm.* If the difference of two
+continuous fields {lean}`x` and {lean}`y` of $`A_m^k` is of class $`C^k` with square-integrable
+derivatives through order {lean}`k`, then the distance of their real coordinates in
+$`(H^k_{\mathbb{R}})^4` is at most $`(1 + 2 / (2\pi)^2)^{k/2}` times the sum $`\|y - x\|_{k,1}` of
+the $`L^2` norms of these derivatives. -/
 theorem norm_realSubRef_sub_le (x y : SobolevFieldSpace f m k) (hyx : ContDiff ℝ k (⇑y - ⇑x))
     (hmem : ∀ i ≤ k, MemLp (iteratedFDeriv ℝ i (⇑y - ⇑x)) 2) :
     ‖y.realSubRef (Nat.cast_nonneg k) - x.realSubRef (Nat.cast_nonneg k)‖ ≤
@@ -127,12 +133,14 @@ theorem norm_realSubRef_sub_le (x y : SobolevFieldSpace f m k) (hyx : ContDiff �
         exact (L.lpNorm_iteratedFDeriv_comp_left_le hyx (by exact_mod_cast hi) (hmem i hi)).trans
           (mul_le_of_le_one_left lpNorm_nonneg hL)
 
-/-- **Exterior extensions are fields of `A_m^k`.** Let `φ` be a bump function on `ℂ` whose
-derivatives through order `k` are bounded by `B`, let `ρ ≥ 1`, and let `x` be a continuous field of
-`A_m^k`. If `u - x` is of class `Cᵏ` with square-integrable derivatives through order `k` on the
-closed disc `B[x₀, ρ φ.rOut]`, then the exterior extension `E u` of `u` by `x` is a continuous
-field `y` of `A_m^k`, and the distance of the real coordinates of `y` and `x` is at most
-`(1 + 2 / (2π)²)^{k/2} (k + 1) 2ᵏ B ‖u - x‖_{k,1,B[x₀, ρ φ.rOut]}`. -/
+/-- *Exterior extensions are fields of $`A_m^k`.* Let {lean}`φ` be a bump function on $`\mathbb{C}`
+whose derivatives through order {lean}`k` are bounded by {lean}`B`, let $`\rho \ge 1`, and let
+{lean}`x` be a continuous field of $`A_m^k`. If $`u - x` is of class $`C^k` with square-integrable
+derivatives through order {lean}`k` on the closed disc $`B[x_0, \rho R]` with $`R` the outer radius
+of $`\varphi`, then the exterior extension $`E u` of {lean}`u` by {lean}`x` is a continuous field
+$`y` of $`A_m^k`, and the distance of the real coordinates of $`y` and {lean}`x` is at most
+$`(1 + 2 / (2\pi)^2)^{k/2} (k + 1) 2^k B \|u - x\|_{k,1,B[x_0, \rho R]}`, where $`R` is
+{lean}`φ.rOut`. -/
 theorem exists_coe_eq_exteriorExtension_and_norm_realSubRef_sub_le (φ : ContDiffBump (0 : ℂ))
     {B : ℝ} (hB : ∀ i ≤ k, ∀ z, ‖iteratedFDeriv ℝ i φ z‖ ≤ B) (x₀ : ℂ) {ρ : ℝ} (hρ : 1 ≤ ρ)
     (x : SobolevFieldSpace f m k) {u : ℂ → EuclideanSpace ℝ (Fin 4)} (hu : ContDiff ℝ k (u - ⇑x))

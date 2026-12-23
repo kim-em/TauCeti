@@ -9,52 +9,57 @@ public import TauCeti.Analysis.PDE.Vortex.Reduced.Functional
 import TauCeti.Analysis.Sobolev.W1p.ContDiff
 import Mathlib.Analysis.Calculus.LocalExtr.Basic
 import TauCeti.Analysis.PDE.Vortex.Variational
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The Euler–Lagrange equation of the minimizer of Taubes's functional
 
-Let `P` be a complex polynomial of degree `m ≥ 1`, and put `h = ‖P‖² / (1 + ‖P‖²)` and
-`g = 2 ‖P'‖² / (1 + ‖P‖²)²`. Taubes's functional `I` on `H¹(ℂ) = W^{1,2}(ℂ)`
-(`TauCeti.Vortex.sobolevReducedFunctional`) attains its minimum
-(`TauCeti.Vortex.exists_forall_sobolevReducedFunctional_le`). This file shows that a minimizer `u`
-is a weak solution of the reduced vortex equation `Δu = (exp (2u) h - 1) / 8 + g`:
+Let $`P` be a complex polynomial of degree $`m \ge 1`, and put $`h = \|P\|^2 / (1 + \|P\|^2)` and
+$`g = 2 \|P'\|^2 / (1 + \|P\|^2)^2`. Taubes's functional $`I` on
+$`H^1(\mathbb{C}) = W^{1,2}(\mathbb{C})` ({name}`TauCeti.Vortex.sobolevReducedFunctional`) attains
+its minimum
+({name (scope := "TauCeti.Analysis.PDE.Vortex.Minimizer")}`TauCeti.Vortex.exists_forall_sobolevReducedFunctional_le`).
+This file shows that a minimizer $`u` is a weak solution of the reduced vortex equation
+$`\Delta u = (\exp(2u) h - 1) / 8 + g`:
 
-`∫ ⟪∇u, ∇φ⟫ + ∫ ((exp (2u) h - 1) / 8 + g) φ = 0`
+$`\int \langle \nabla u, \nabla \varphi \rangle + \int ((\exp(2u) h - 1) / 8 + g) \varphi = 0`
 
-for every compactly supported `C¹` function `φ`.
+for every compactly supported $`C^1` function $`\varphi`.
 
-The potential `(1 / 16) ∫ h (exp (2u) - 1 - 2u)` of an element of `H¹(ℂ)` can be infinite, so `I`
-is not differentiable on all of `H¹(ℂ)`. At a point where `I` is finite, however, `h exp (2u)` is
-integrable on every set of finite measure
-(`TauCeti.Vortex.integrableOn_mul_exp_of_sobolevReducedFunctional_ne_top`): it differs from the
-integrable potential by `h (1 + 2u)`, and `h ≤ 1`. For a direction `v ∈ H¹(ℂ)` whose value is
-bounded and vanishes outside a set of finite measure, the expansion
-`φ(s + r) = φ(s) + φ'(s) r + exp (2s) φ(r)` of Taubes's potential `φ` and the bound
-`φ(r) ≤ r² / 4` for `|r| ≤ 1 / 2` then give
+The potential $`(1 / 16) \int h (\exp(2u) - 1 - 2u)` of an element of $`H^1(\mathbb{C})` can be
+infinite, so $`I` is not differentiable on all of $`H^1(\mathbb{C})`. At a point where $`I` is
+finite, however, $`h \exp(2u)` is integrable on every set of finite measure
+({forward}`TauCeti.Vortex.integrableOn_mul_exp_of_sobolevReducedFunctional_ne_top`): it differs from
+the integrable potential by $`h(1 + 2u)`, and $`h \le 1`. For a direction $`v \in H^1(\mathbb{C})`
+whose value is bounded and vanishes outside a set of finite measure, the expansion
+$`\varphi(s + r) = \varphi(s) + \varphi'(s) r + \exp (2s) \varphi(r)` of Taubes's potential
+$`\varphi` and the bound $`\varphi(r) \le r^2 / 4` for $`|r| \le 1 / 2` then give
 
-`I(u + t v) ≤ I(u) + t L + t² C`    for small `|t|`,
+$`I(u + t v) \le I(u) + t L + t^2 C`    for small $`|t|`,
 
-where `L` is the first variation of `I` at `u` in the direction `v`. At a minimizer the right side
-has a local minimum at `t = 0`, so `L = 0`. No exponential integrability of `H¹` functions
+where $`L` is the first variation of $`I` at $`u` in the direction $`v`. At a minimizer the right
+side has a local minimum at $`t = 0`, so $`L = 0`. No exponential integrability of $`H^1` functions
 (Trudinger–Moser) is needed.
 
 ## Main results
 
-* `TauCeti.Vortex.integrableOn_mul_exp_of_sobolevReducedFunctional_ne_top`: where `I(u)` is
-  finite, `h exp (2u)` is integrable on sets of finite measure.
-* `TauCeti.Vortex.integral_inner_gradient_add_integral_mul_value_eq_zero`: the weak
-  Euler–Lagrange equation at a minimizer, tested against directions `v ∈ H¹(ℂ)` with bounded value
-  vanishing outside a set of finite measure.
-* `TauCeti.Vortex.integral_inner_gradient_add_integral_mul_eq_zero`: the weak Euler–Lagrange
-  equation at a minimizer, tested against compactly supported `C¹` functions.
+* {forward}`TauCeti.Vortex.integrableOn_mul_exp_of_sobolevReducedFunctional_ne_top`: where $`I(u)`
+  is finite, $`h \exp(2u)` is integrable on sets of finite measure.
+* {forward}`TauCeti.Vortex.integral_inner_gradient_add_integral_mul_value_eq_zero`: the weak
+  Euler–Lagrange equation at a minimizer, tested against directions $`v \in H^1(\mathbb{C})` with
+  bounded value vanishing outside a set of finite measure.
+* {forward}`TauCeti.Vortex.integral_inner_gradient_add_integral_mul_eq_zero`: the weak
+  Euler–Lagrange equation at a minimizer, tested against compactly supported $`C^1` functions.
 
 The regularity of the minimizer, which turns it into a classical solution, is not treated here.
 
 ## References
 
-* C. H. Taubes, *Arbitrary N-vortex solutions to the first order Ginzburg–Landau equations*,
+* C. H. Taubes, _Arbitrary N-vortex solutions to the first order Ginzburg–Landau equations_,
   Comm. Math. Phys. 72 (1980), 277–292.
-* A. Jaffe and C. H. Taubes, *Vortices and Monopoles*, Progress in Physics 2, Birkhäuser, 1980,
+* A. Jaffe and C. H. Taubes, _Vortices and Monopoles_, Progress in Physics 2, Birkhäuser, 1980,
   Chapter III, Section 4.
 -/
 
@@ -69,8 +74,9 @@ open scoped ENNReal Gradient RealInnerProductSpace
 
 variable {P : Polynomial ℂ}
 
-/-- **Local integrability of `h exp (2u)`.** If Taubes's functional is finite at `u ∈ H¹(ℂ)`, then
-`h exp (2u)`, with `h = ‖P‖² / (1 + ‖P‖²)`, is integrable on every set of finite measure. -/
+/-- *Local integrability of $`h \exp(2u)`.* If Taubes's functional is finite at
+$`u \in H^1(\mathbb{C})`, then $`h \exp(2u)`, with $`h = \|P\|^2 / (1 + \|P\|^2)`, is integrable on
+every set of finite measure. -/
 theorem integrableOn_mul_exp_of_sobolevReducedFunctional_ne_top
     {u : W1p (volume : Measure ℂ) ⊤ 2} (hu : sobolevReducedFunctional P u ≠ ⊤) {K : Set ℂ}
     (hK : volume K ≠ ∞) :
@@ -93,9 +99,9 @@ theorem integrableOn_mul_exp_of_sobolevReducedFunctional_ne_top
   simp only [Pi.add_apply]
   ring
 
-/-- Let `x` be a weight with values in `[0, 1]` and `x exp (2a)` be integrable on a measurable set
-`K` of finite measure. If `|b| ≤ M 1_K`, then the first variation
-`2 x (exp (2a) - 1) b` of the potential `x (exp (2a) - 1 - 2a)` in the direction `b` is
+/-- Let {lean}`x` be a weight with values in $`[0, 1]` and $`x \exp(2a)` be integrable on a
+measurable set {lean}`K` of finite measure. If $`|b| \le M 1_K`, then the first variation
+$`2 x (\exp(2a) - 1) b` of the potential $`x(\exp(2a) - 1 - 2a)` in the direction {lean}`b` is
 integrable. -/
 private theorem integrable_mul_exp_sub_one_mul {x a b : ℂ → ℝ} {K : Set ℂ} {M : ℝ}
     (hx : Continuous x) (hx01 : ∀ z, x z ∈ Icc (0 : ℝ) 1) (ha : AEStronglyMeasurable a)
@@ -124,11 +130,11 @@ private theorem integrable_mul_exp_sub_one_mul {x a b : ℂ → ℝ} {K : Set �
     have : b z = 0 := abs_nonpos_iff.mp hz
     simp [this]
 
-/-- **Second-order upper bound for the potential.** Let `x` be a weight with values in `[0, 1]`,
-let `x (exp (2a) - 1 - 2a)` be integrable and `x exp (2a)` be integrable on a measurable set `K` of
-finite measure, and let `|b| ≤ M 1_K`. If `|t| M ≤ 1 / 2`, then
-`x (exp (2(a + t b)) - 1 - 2(a + t b))` is integrable, and its integral exceeds that of
-`x (exp (2a) - 1 - 2a)` by at most `t ∫ 2 x (exp (2a) - 1) b + 4 t² M² ∫_K x exp (2a)`. -/
+/-- *Second-order upper bound for the potential.* Let {lean}`x` be a weight with values in
+$`[0, 1]`, let $`x(\exp(2a) - 1 - 2a)` be integrable and $`x \exp(2a)` be integrable on a measurable
+set {lean}`K` of finite measure, and let $`|b| \le M 1_K`. If $`|t| M \le 1 / 2`, then
+$`x (\exp(2(a + t b)) - 1 - 2(a + t b))` is integrable, and its integral exceeds that of
+$`x(\exp(2a) - 1 - 2a)` by at most $`t \int 2 x (\exp(2a) - 1) b + 4 t^2 M^2 \int_K x \exp(2a)`. -/
 private theorem integral_mul_exp_sub_one_sub_add_le {x a b : ℂ → ℝ} {K : Set ℂ} {M t : ℝ}
     (hx : Continuous x) (hx01 : ∀ z, x z ∈ Icc (0 : ℝ) 1) (ha : AEStronglyMeasurable a)
     (hb : AEStronglyMeasurable b) (hK : MeasurableSet K) (hKfin : volume K ≠ ∞)
@@ -202,11 +208,12 @@ private theorem integral_mul_exp_sub_one_sub_add_le {x a b : ℂ → ℝ} {K : S
           ring
   linarith
 
-/-- **Taubes's functional along a line.** Let `I(u)` be finite and let `v ∈ H¹(ℂ)` have value
-bounded by `M 1_K` for a measurable set `K` of finite measure. Then there is `C` such that
-`I(u + t v) ≤ I(u) + t L + t² C` whenever `|t| M ≤ 1 / 2`, where `L` is the first variation
-`⟪∇u, ∇v⟫ + (1 / 16) ∫ 2 h (exp (2u) - 1) v + ∫ (g - (1 + ‖P‖²)⁻¹ / 8) v`. One can take
-`C = ‖∇v‖² / 2 + (M² / 4) ∫_K h exp (2u)`. -/
+/-- *Taubes's functional along a line.* Let $`I(u)` be finite and let $`v \in H^1(\mathbb{C})` have
+value bounded by $`M 1_K` for a measurable set {lean}`K` of finite measure. Then there is $`C` such
+that $`I(u + t v) \le I(u) + t L + t^2 C` whenever $`|t| M \le 1 / 2`, where $`L` is the first
+variation
+$`\langle \nabla u, \nabla v \rangle + (1 / 16) \int 2 h (\exp(2u) - 1) v + \int (g - (1 + \|P\|^2)^{-1} / 8) v`.
+One can take $`C = \|\nabla v\|^2 / 2 + (M^2 / 4) \int_K h \exp(2u)`. -/
 private theorem sobolevReducedFunctional_add_smul_le (hm : 0 < P.natDegree)
     {u v : W1p (volume : Measure ℂ) ⊤ 2} (hu : sobolevReducedFunctional P u ≠ ⊤) {K : Set ℂ}
     (hK : MeasurableSet K) (hKfin : volume K ≠ ∞) {M : ℝ}
@@ -270,15 +277,16 @@ private theorem sobolevReducedFunctional_add_smul_le (hm : 0 < P.natDegree)
     EReal.coe_le_coe_iff, integral_congr_ae hpot', hlin, hgrad, hnorm]
   nlinarith
 
-/-- **The weak Euler–Lagrange equation of Taubes's functional, `H¹` directions.** Let
-`u ∈ H¹(ℂ)` minimize Taubes's functional `TauCeti.Vortex.sobolevReducedFunctional P`, and let
-`v ∈ H¹(ℂ)` have bounded value vanishing outside a set of finite measure. Then, with
-`h = ‖P‖² / (1 + ‖P‖²)` and `g = 2 ‖P'‖² / (1 + ‖P‖²)²`,
+/-- *The weak Euler–Lagrange equation of Taubes's functional, $`H^1` directions.* Let
+$`u \in H^1(\mathbb{C})` minimize Taubes's functional
+{lean}`TauCeti.Vortex.sobolevReducedFunctional P`, and let $`v \in H^1(\mathbb{C})` have bounded
+value vanishing outside a set of finite measure. Then, with $`h = \|P\|^2 / (1 + \|P\|^2)` and
+$`g = 2 \|P'\|^2 / (1 + \|P\|^2)^2`,
 
-`∫ ⟪∇u, ∇v⟫ + ∫ ((exp (2u) h - 1) / 8 + g) v = 0`.
+$`\int \langle \nabla u, \nabla v \rangle + \int ((\exp(2u) h - 1) / 8 + g) v = 0`.
 
 The second integrand is integrable by
-`TauCeti.Vortex.integrableOn_mul_exp_of_sobolevReducedFunctional_ne_top`. -/
+{name}`TauCeti.Vortex.integrableOn_mul_exp_of_sobolevReducedFunctional_ne_top`. -/
 theorem integral_inner_gradient_add_integral_mul_value_eq_zero (hm : 0 < P.natDegree)
     {u : W1p (volume : Measure ℂ) ⊤ 2}
     (hu : ∀ w, sobolevReducedFunctional P u ≤ sobolevReducedFunctional P w)
@@ -345,13 +353,13 @@ theorem integral_inner_gradient_add_integral_mul_value_eq_zero (hm : 0 < P.natDe
   field_simp
   ring
 
-/-- **The weak Euler–Lagrange equation of Taubes's functional.** Let `P` have degree at least one
-and let `u ∈ H¹(ℂ)` minimize Taubes's functional `TauCeti.Vortex.sobolevReducedFunctional P`.
-Then `u` is a weak solution of the reduced vortex equation `Δu = (exp (2u) h - 1) / 8 + g`, with
-`h = ‖P‖² / (1 + ‖P‖²)` and `g = 2 ‖P'‖² / (1 + ‖P‖²)²`: for every compactly supported `C¹`
-function `φ`,
+/-- *The weak Euler–Lagrange equation of Taubes's functional.* Let {lean}`P` have degree at least
+one and let $`u \in H^1(\mathbb{C})` minimize Taubes's functional
+{lean}`TauCeti.Vortex.sobolevReducedFunctional P`. Then {lean}`u` is a weak solution of the reduced
+vortex equation $`\Delta u = (\exp(2u) h - 1) / 8 + g`, with $`h = \|P\|^2 / (1 + \|P\|^2)` and
+$`g = 2 \|P'\|^2 / (1 + \|P\|^2)^2`: for every compactly supported $`C^1` function {lean}`φ`,
 
-`∫ ⟪∇u, ∇φ⟫ + ∫ ((exp (2u) h - 1) / 8 + g) φ = 0`. -/
+$`\int \langle \nabla u, \nabla \varphi \rangle + \int ((\exp(2u) h - 1) / 8 + g) \varphi = 0`. -/
 theorem integral_inner_gradient_add_integral_mul_eq_zero (hm : 0 < P.natDegree)
     {u : W1p (volume : Measure ℂ) ⊤ 2}
     (hu : ∀ w, sobolevReducedFunctional P u ≤ sobolevReducedFunctional P w) {φ : ℂ → ℝ}

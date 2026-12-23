@@ -10,41 +10,48 @@ public import TauCeti.Analysis.PDE.Vortex.FramedGauge.Sobolev
 import TauCeti.Analysis.Normed.Ring.Basic
 import TauCeti.Analysis.Sobolev.BesselPotential.Algebra
 import TauCeti.Analysis.Sobolev.BesselPotential.Embedding
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Gauges between framed Sobolev fields are Sobolev gauges
 
-A smooth framed gauge need not lie in the Sobolev gauge group `G_(k+1)`
-(`TauCeti.Vortex.sobolevGaugeGroup`): a phase tending to one with a `1 / |z|` tail is not square
-integrable on the plane. This file shows that such gauges never relate two fields of the affine
-space `A_m^k` (`TauCeti.Vortex.framedFieldSpace`). If a `C²` gauge `u` carries a field `x` of
-`A_m^k`, `k ≥ 2`, to another field of `A_m^k`, then `u ∈ G_(k+1)`
-(`TauCeti.Vortex.mem_sobolevGaugeGroup_of_mem_framedFieldSpace`). So two representatives in
-`A_m^k` of the same smooth framed gauge orbit differ by an element of `G_(k+1)`: every smooth gauge
-equivalence between points of `A_m^k` is already an equivalence under `G_(k+1)`. Together with
-`TauCeti.Vortex.gaugeTransform_mem_framedFieldSpace`, a `C²` gauge carries a field of `A_m^k` into
-`A_m^k` exactly when it lies in `G_(k+1)`
-(`TauCeti.Vortex.gaugeTransform_mem_framedFieldSpace_iff`).
+A smooth framed gauge need not lie in the Sobolev gauge group $`G_{k+1}`
+({name}`TauCeti.Vortex.sobolevGaugeGroup`): a phase tending to one with a $`1 / |z|` tail is not
+square integrable on the plane. This file shows that such gauges never relate two fields of the
+affine space $`A_m^k` ({name}`TauCeti.Vortex.framedFieldSpace`). If a $`C^2` gauge $`u` carries a
+field $`x` of $`A_m^k`, $`k \ge 2`, to another field of $`A_m^k`, then $`u \in G_{k+1}`
+({forward}`TauCeti.Vortex.mem_sobolevGaugeGroup_of_mem_framedFieldSpace`). So two representatives in
+$`A_m^k` of the same smooth framed gauge orbit differ by an element of $`G_{k+1}`: every smooth
+gauge equivalence between points of $`A_m^k` is already an equivalence under $`G_{k+1}`. Together
+with {name}`TauCeti.Vortex.gaugeTransform_mem_framedFieldSpace`, a $`C^2` gauge carries a field of
+$`A_m^k` into $`A_m^k` exactly when it lies in $`G_{k+1}`
+({forward}`TauCeti.Vortex.gaugeTransform_mem_framedFieldSpace_iff`).
 
-The argument reads off `u` from the two fields, with `ω = Im (u⁻¹ du)` (`TauCeti.Vortex.gaugeForm`)
-and `h = u - 1`:
+The argument reads off $`u` from the two fields, with $`\omega = \operatorname{Im}(u^{-1}(du))`
+({name}`TauCeti.Vortex.gaugeForm`) and $`h = u - 1`:
 
-* the connection forms differ by `ω`, so `ω ∈ H^k`
-  (`TauCeti.Vortex.gaugeForm_apply_mem_realSobolevFunctions_of_mem_framedFieldSpace`);
-* the sections differ by `h α_x`. Where the reference section has unit modulus,
-  `|h| ≤ |h α_x| + 2 |α_x - α_ref|`, and the remaining disc is bounded, so `h ∈ L²`
-  (`TauCeti.Vortex.memLp_coe_sub_one_of_mem_framedFieldSpace`);
-* `dh = i u ω`, that is `∂_v Re u = -Im u · ω(v)` and `∂_v Im u = Re u · ω(v)`. Since `|u| = 1`,
-  the first derivatives of `Re u · ω(v)` and `Im u · ω(v)` are bounded by
-  `|∂ω(v)| + |ω(v) ω(w)|`, which lies in `L²` because `∂ω(v) ∈ H^(k-1)` and `H^k(ℂ)` is an
-  algebra. Hence `h ∈ H²`. From there the algebra property of `H^j(ℂ)`, `j ≥ 2`, raises the order
-  one step at a time up to `H^(k+1)`.
+* the connection forms differ by $`\omega`, so $`\omega \in H^k`
+  ({forward}`TauCeti.Vortex.gaugeForm_apply_mem_realSobolevFunctions_of_mem_framedFieldSpace`);
+* the sections differ by $`h \alpha_x`. Where the reference section has unit modulus,
+  $`|h| \le |h \alpha_x| + 2 |\alpha_x - \alpha_{\mathrm{ref}}|`, and the remaining disc is bounded,
+  so $`h \in L^2` ({forward}`TauCeti.Vortex.memLp_coe_sub_one_of_mem_framedFieldSpace`);
+* $`dh = i u \omega`, that is
+  $`\partial_v \operatorname{Re} u = -\operatorname{Im} u \cdot \omega(v)` and
+  $`\partial_v \operatorname{Im} u = \operatorname{Re} u \cdot \omega(v)`. Since $`|u| = 1`, the
+  first derivatives of $`\operatorname{Re} u \cdot \omega(v)` and
+  $`\operatorname{Im} u \cdot \omega(v)` are bounded by
+  $`|\partial\omega(v)| + |\omega(v) \omega(w)|`, which lies in $`L^2` because
+  $`\partial\omega(v) \in H^{k-1}` and $`H^k(\mathbb{C})` is an algebra. Hence $`h \in H^2`. From
+  there the algebra property of $`H^j(\mathbb{C})`, $`j \ge 2`, raises the order one step at a time
+  up to $`H^{k+1}`.
 
 ## References
 
-* A. Jaffe and C. H. Taubes, *Vortices and Monopoles*, Progress in Physics 2, Birkhäuser, 1980,
+* A. Jaffe and C. H. Taubes, _Vortices and Monopoles_, Progress in Physics 2, Birkhäuser, 1980,
   Chapter III.
-* C. H. Taubes, *Gr ⇒ SW: From pseudo-holomorphic curves to Seiberg–Witten solutions*,
+* C. H. Taubes, _Gr ⇒ SW: From pseudo-holomorphic curves to Seiberg–Witten solutions_,
   J. Differential Geom. 51 (1999), 203–334.
 -/
 
@@ -59,9 +66,10 @@ open scoped ContDiff
 
 variable {f : ContDiffBump (0 : ℝ)} {m : ℕ} {x : ℂ → EuclideanSpace ℝ (Fin 4)} {u : ℂ → Circle}
 
-/-- **The connection difference of two framed fields.** If a gauge `u` carries a field of `A_m^s`
-to another field of `A_m^s`, then its logarithmic derivative `Im (u⁻¹ du)` is the difference of
-the two connection forms, so its coefficients lie in `H^s`. -/
+/-- *The connection difference of two framed fields.* If a gauge {lean}`u` carries a field of
+$`A_m^s` to another field of $`A_m^s`, then its logarithmic derivative
+$`\operatorname{Im}(u^{-1}(du))` is the difference of the two connection forms, so its coefficients
+lie in $`H^s`. -/
 theorem gaugeForm_apply_mem_realSobolevFunctions_of_mem_framedFieldSpace {s : ℝ}
     (hx : x ∈ framedFieldSpace f m s) (hux : gaugeTransform u x ∈ framedFieldSpace f m s)
     (v : ℂ) : (fun z ↦ gaugeForm u z v) ∈ realSobolevFunctions ℂ s 2 := by
@@ -78,10 +86,12 @@ theorem gaugeForm_apply_mem_realSobolevFunctions_of_mem_framedFieldSpace {s : �
     PiLp.sub_apply, Matrix.cons_val_zero, Matrix.cons_val_one, smul_eq_mul]
   ring
 
-/-- **A gauge between two framed fields is square integrable about one.** If a continuous gauge
-`u` carries a field `x` of `A_m^s` to another field of `A_m^s`, then `u - 1 ∈ L²`. Where the
-reference section has unit modulus, `|u - 1| ≤ |(u - 1) α_x| + 2 |α_x - α_ref|`, and
-`(u - 1) α_x` is the difference of the two sections; on the remaining disc `|u - 1| ≤ 2`. -/
+/-- *A gauge between two framed fields is square integrable about one.* If a continuous gauge
+{lean}`u` carries a field {lean}`x` of $`A_m^s` to another field of $`A_m^s`, then $`u - 1 \in L^2`.
+Where the reference section has unit modulus,
+$`|u - 1| \le |(u - 1) \alpha_x| + 2 |\alpha_x - \alpha_{\mathrm{ref}}|`, and $`(u - 1) \alpha_x` is
+the difference of the two sections; on the remaining disc $`|u - 1| \le 2`.
+-/
 theorem memLp_coe_sub_one_of_mem_framedFieldSpace {s : ℝ}
     (hx : x ∈ framedFieldSpace f m s) (hu : Continuous fun z ↦ (u z : ℂ))
     (hux : gaugeTransform u x ∈ framedFieldSpace f m s) :
@@ -107,10 +117,11 @@ theorem memLp_coe_sub_one_of_mem_framedFieldSpace {s : ℝ}
   exact norm_sub_one_le_norm_sub_one_mul_add (Circle.norm_coe _).le
     (norm_referenceSection_le_one f m z)
 
-/-- With `|c| ≤ 1` and `dc = c' ω` for some `|c'| ≤ 1`, the product of `c` with a coefficient of
-`ω = Im (u⁻¹ du) ∈ H^k`, `k ≥ 2`, lies in `H¹`: its derivative is `c ∂ω(v) + c' ω(v) ω(w)`, a sum
-of an `H^(k-1)` function and a product of `H^k` functions, each times a bounded factor. This
-applies to `c = Re u` and `c = Im u`. -/
+/-- With $`|c| \le 1` and $`dc = c' \omega` for some $`|c'| \le 1`, the product of {lean}`c` with a
+coefficient of $`\omega = \operatorname{Im}(u^{-1}(du)) \in H^k`, $`k \ge 2`, lies in $`H^1`: its
+derivative is $`c \partial\omega(v) + c' \omega(v) \omega(w)`, a sum of an $`H^{k-1}` function and a
+product of $`H^k` functions, each times a bounded factor. This applies to $`c = \operatorname{Re} u`
+and $`c = \operatorname{Im} u`. -/
 private theorem mul_gaugeForm_mem_realSobolevFunctions_one {k : ℕ} (hk : 1 < k)
     (hu : ContDiff ℝ 2 fun z ↦ (u z : ℂ))
     (hω : ∀ v, (fun z ↦ gaugeForm u z v) ∈ realSobolevFunctions ℂ k 2)
@@ -163,16 +174,18 @@ private theorem mul_gaugeForm_mem_realSobolevFunctions_one {k : ℕ} (hk : 1 < k
   exact add_le_add (mul_le_of_le_one_left (abs_nonneg _) (hcb z))
     (mul_le_of_le_one_left (abs_nonneg _) (hc'b z))
 
-/-- The derivative of `Re u - 1` in direction `w` is `-Im u · ω(w)`, with `ω = Im (u⁻¹ du)`. -/
+/-- The derivative of $`\operatorname{Re} u - 1` in direction {lean}`w` is
+$`-\operatorname{Im} u \cdot \omega(w)`, with $`\omega = \operatorname{Im}(u^{-1}(du))`. -/
 private theorem fderiv_re_sub_one_apply_eq (hu : Differentiable ℝ fun z ↦ (u z : ℂ)) (w : ℂ) :
     (fun z ↦ fderiv ℝ (fun z ↦ (u z : ℂ).re - 1) z w) =
       -fun z ↦ (u z : ℂ).im * gaugeForm u z w := by
   ext z
   rw [fderiv_sub_const, fderiv_re_coe_eq_neg_im_mul_gaugeForm (hu z), Pi.neg_apply, neg_mul]
 
-/-- **Order two.** If a `C²` gauge `u` carries a field of `A_m^k`, `k ≥ 2`, to another field of
-`A_m^k`, then `Re u - 1` and `Im u` lie in `H²`. They lie in `L²`, and their derivatives
-`-Im u · ω(w)` and `Re u · ω(w)` lie in `H¹`. -/
+/-- *Order two.* If a $`C^2` gauge {lean}`u` carries a field of $`A_m^k`, $`k \ge 2`, to another
+field of $`A_m^k`, then $`\operatorname{Re} u - 1` and $`\operatorname{Im} u` lie in $`H^2`. They
+lie in $`L^2`, and their derivatives $`-\operatorname{Im} u \cdot \omega(w)` and
+$`\operatorname{Re} u \cdot \omega(w)` lie in $`H^1`. -/
 private theorem re_sub_one_mem_and_im_mem_realSobolevFunctions_two {k : ℕ} (hk : 1 < k)
     (hx : x ∈ framedFieldSpace f m k) (hu : ContDiff ℝ 2 fun z ↦ (u z : ℂ))
     (hux : gaugeTransform u x ∈ framedFieldSpace f m k) :
@@ -214,9 +227,11 @@ private theorem re_sub_one_mem_and_im_mem_realSobolevFunctions_two {k : ℕ} (hk
   · convert hstep him him₀ fun w ↦ hDim w ▸ hreω w using 2
     norm_num
 
-/-- **Raising the order.** Let `u` be a `C¹` gauge with `ω = Im (u⁻¹ du) ∈ H^k`. If `Re u - 1`
-and `Im u` lie in `H^j` for some `2 ≤ j ≤ k`, then they lie in `H^(j+1)`: their derivatives
-`-Im u · ω(w)` and `(Re u - 1) ω(w) + ω(w)` lie in the algebra `H^j`. -/
+/-- *Raising the order.* Let {lean}`u` be a $`C^1` gauge with
+$`\omega = \operatorname{Im}(u^{-1}(du)) \in H^k`. If $`\operatorname{Re} u - 1` and
+$`\operatorname{Im} u` lie in $`H^j` for some $`2 \le j \le k`, then they lie in $`H^{j+1}`: their
+derivatives $`-\operatorname{Im} u \cdot \omega(w)` and
+$`(\operatorname{Re} u - 1) \omega(w) + \omega(w)` lie in the algebra $`H^j`. -/
 private theorem re_sub_one_mem_and_im_mem_realSobolevFunctions_succ {k j : ℕ} (hj : 2 ≤ j)
     (hjk : j ≤ k) (hu : ContDiff ℝ 1 fun z ↦ (u z : ℂ))
     (hω : ∀ v, (fun z ↦ gaugeForm u z v) ∈ realSobolevFunctions ℂ k 2)
@@ -242,10 +257,11 @@ private theorem re_sub_one_mem_and_im_mem_realSobolevFunctions_succ {k j : ℕ} 
   simp only [fderiv_im_coe_eq_re_mul_gaugeForm (hdu z), Pi.add_apply, Pi.mul_apply]
   ring
 
-/-- **Gauges between framed Sobolev fields are Sobolev gauges.** If a `C²` gauge `u` carries a
-field `x` of `A_m^k`, `k ≥ 2`, to another field of `A_m^k`, then `u` lies in the Sobolev gauge
-group `G_(k+1)`. In particular two fields of `A_m^k` related by a smooth framed gauge are related by
-an element of `G_(k+1)`, although a smooth framed gauge need not lie in `G_(k+1)`. -/
+/-- *Gauges between framed Sobolev fields are Sobolev gauges.* If a $`C^2` gauge {lean}`u` carries a
+field {lean}`x` of $`A_m^k`, $`k \ge 2`, to another field of $`A_m^k`, then {lean}`u` lies in the
+Sobolev gauge group $`G_{k+1}`. In particular two fields of $`A_m^k` related by a smooth framed
+gauge are related by an element of $`G_{k+1}`, although a smooth framed gauge need not lie in
+$`G_{k+1}`. -/
 theorem mem_sobolevGaugeGroup_of_mem_framedFieldSpace {k : ℕ} (hk : 1 < k)
     (hx : x ∈ framedFieldSpace f m k) (hu : ContDiff ℝ 2 fun z ↦ (u z : ℂ))
     (hux : gaugeTransform u x ∈ framedFieldSpace f m k) :
@@ -268,8 +284,9 @@ theorem mem_sobolevGaugeGroup_of_mem_framedFieldSpace {k : ℕ} (hk : 1 < k)
   push_cast at hre him
   exact (mem_sobolevGaugeGroup _ u).2 ⟨continuous_induced_rng.2 hu.continuous, hre, him⟩
 
-/-- **`G_(k+1)` is the stabilizer of `A_m^k` among `C²` gauges.** For an integer `k ≥ 2` and a
-field `x` of `A_m^k`, a `C²` gauge `u` carries `x` into `A_m^k` exactly when `u ∈ G_(k+1)`. -/
+/-- *$`G_{k+1}` is the stabilizer of $`A_m^k` among $`C^2` gauges.* For an integer $`k \ge 2` and a
+field {lean}`x` of $`A_m^k`, a $`C^2` gauge {lean}`u` carries {lean}`x` into $`A_m^k` exactly when
+$`u \in G_{k+1}`. -/
 theorem gaugeTransform_mem_framedFieldSpace_iff {k : ℕ} (hk : 1 < k)
     (hx : x ∈ framedFieldSpace f m k) (hu : ContDiff ℝ 2 fun z ↦ (u z : ℂ)) :
     gaugeTransform u x ∈ framedFieldSpace f m k ↔

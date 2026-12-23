@@ -8,13 +8,15 @@ module
 public import TauCeti.Analysis.PDE.Yamabe.Bubble.Basic
 import TauCeti.Algebra.Order.Field.Basic
 
+set_option doc.verso true
+
 /-!
 # Pointwise decay of Yamabe bubbles
 
-The bubble and its first differential have the spatial decay rates `r ^ (2 - n)` and
-`r ^ (1 - n)`, with an explicit common scale factor `(2 t) ^ ((n - 2) / 2)`.
-The exterior-radius estimates are uniform in the point and hold for every positive scale `t`,
-without requiring `t < R`, with the explicit scale factor above. In particular,
+The bubble and its first differential have the spatial decay rates $`r^{2 - n}` and
+$`r^{1 - n}`, with an explicit common scale factor $`(2 t)^{(n - 2) / 2}`.
+The exterior-radius estimates are uniform in the point and hold for every positive scale $`t`,
+without requiring $`t < R`, with the explicit scale factor above. In particular,
 on a fixed annulus they control the first differential of a bubble multiplied by an arbitrary
 differentiable cutoff. These pointwise estimates are useful for bounding annular errors in
 localized Dirichlet energies; no support or integrability assumption on the cutoff is needed.
@@ -22,15 +24,15 @@ localized Dirichlet energies; no support or integrability assumption on the cuto
 The estimates include dimension two, where the bubble is constant and its differential vanishes.
 Only first derivatives are treated here.
 
-Outside the ball of radius `r` about the centre, the critical power, the square and the squared
-differential of the bubble of scale `t` are bounded by `(2 t / r) ^ n`, `(2 t / r) ^ (n - 2)` and
-`4 (2 t / r) ^ (n - 2)` times the same quantities for the bubble of scale `r`. Integrating these
-comparisons bounds annular errors by the integrable bubble of scale `r`, with the sharp power of
-`t` and no radial integration.
+Outside the ball of radius $`r` about the centre, the critical power, the square and the squared
+differential of the bubble of scale $`t` are bounded by $`(2 t / r)^n`, $`(2 t / r)^{n - 2}` and
+$`4 (2 t / r)^{n - 2}` times the same quantities for the bubble of scale $`r`. Integrating these
+comparisons bounds annular errors by the integrable bubble of scale $`r`, with the sharp power of
+$`t` and no radial integration.
 
 ## References
 
-* J. M. Lee and T. H. Parker, *The Yamabe problem*, Bull. Amer. Math. Soc. 17 (1987), §§3, 6.
+* J. M. Lee and T. H. Parker, _The Yamabe problem_, Bull. Amer. Math. Soc. 17 (1987), §§3, 6.
 -/
 
 public section
@@ -43,8 +45,8 @@ open InnerProductSpace Module
 
 variable {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E]
 
-/-- Away from its centre, the bubble is bounded by its leading spatial decay profile.
-The estimate holds for every positive scale `t`, with explicit factor `(2 t) ^ ((n - 2) / 2)`. -/
+/-- Away from its centre, the bubble is bounded by its leading spatial decay profile. The estimate
+holds for every positive scale {lean}`t`, with explicit factor $`(2 t)^{(n - 2) / 2}`. -/
 theorem bubble_le_rpow_norm_sub (hn : 2 ≤ finrank ℝ E) {t : ℝ} (ht : 0 < t)
     {b x : E} (hx : x ≠ b) :
     bubble t b x ≤ (2 * t) ^ (((finrank ℝ E : ℝ) - 2) / 2) *
@@ -133,7 +135,7 @@ theorem norm_fderiv_bubble_le_of_le_norm_sub (hn : 2 ≤ finrank ℝ E) {t R : �
 
 /-- A quantitative exterior bound for the differential of a cutoff bubble. In particular, a
 cutoff whose value and first differential are bounded on a fixed annulus gives a bound of order
-`t ^ ((n - 2) / 2)` there. Where the cutoff is not differentiable, the product is not either, so
+$`t^{(n - 2) / 2}` there. Where the cutoff is not differentiable, the product is not either, so
 its differential vanishes. -/
 theorem norm_fderiv_mul_bubble_le (hn : 2 ≤ finrank ℝ E) {t R : ℝ} (ht : 0 < t)
     (hR : 0 < R) {b x : E} (hx : R ≤ ‖x - b‖) {χ : E → ℝ} :
@@ -174,9 +176,9 @@ theorem norm_fderiv_mul_bubble_le (hn : 2 ≤ finrank ℝ E) {t R : ℝ} (ht : 0
 
 /-! ### Comparison with a bubble of fixed scale -/
 
-/-- Outside the ball of radius `r` about the centre, the critical power of the bubble of scale
-`t` is at most `(2 t / r) ^ n` times that of the bubble of scale `r`. This holds for every
-positive scale `t`. -/
+/-- Outside the ball of radius {lean}`r` about the centre, the critical power of the bubble of scale
+{lean}`t` is at most $`(2 t / r)^n` times that of the bubble of scale {lean}`r`. This holds for
+every positive scale {lean}`t`. -/
 theorem bubble_rpow_criticalExponent_le_mul_of_le_norm_sub (hn : finrank ℝ E ≠ 2) {t r : ℝ}
     (ht : 0 < t) (hr : 0 < r) {b x : E} (hx : r ≤ ‖x - b‖) :
     bubble t b x ^ criticalExponent (finrank ℝ E) ≤
@@ -184,16 +186,17 @@ theorem bubble_rpow_criticalExponent_le_mul_of_le_norm_sub (hn : finrank ℝ E �
   rw [bubble_rpow_criticalExponent hn ht, bubble_rpow_criticalExponent hn hr, ← mul_pow]
   exact pow_le_pow_left₀ (by positivity) (two_mul_div_add_sq_le_mul ht hr hx) _
 
-/-- Outside the ball of radius `r` about the centre, the square of the bubble of scale `t` is at
-most `(2 t / r) ^ (n - 2)` times that of the bubble of scale `r`. -/
+/-- Outside the ball of radius {lean}`r` about the centre, the square of the bubble of scale
+{lean}`t` is at most $`(2 t / r)^{n - 2}` times that of the bubble of scale {lean}`r`. -/
 theorem bubble_sq_le_mul_of_le_norm_sub (hn : 2 ≤ finrank ℝ E) {t r : ℝ}
     (ht : 0 < t) (hr : 0 < r) {b x : E} (hx : r ≤ ‖x - b‖) :
     bubble t b x ^ 2 ≤ (2 * t / r) ^ (finrank ℝ E - 2) * bubble r b x ^ 2 := by
   rw [bubble_sq hn ht.le, bubble_sq hn hr.le, ← mul_pow]
   exact pow_le_pow_left₀ (by positivity) (two_mul_div_add_sq_le_mul ht hr hx) _
 
-/-- Outside the ball of radius `r` about the centre, the squared norm of the differential of the
-bubble of scale `t` is at most `4 (2 t / r) ^ (n - 2)` times that of the bubble of scale `r`. -/
+/-- Outside the ball of radius {lean}`r` about the centre, the squared norm of the differential of
+the bubble of scale {lean}`t` is at most $`4 (2 t / r)^{n - 2}` times that of the bubble of scale
+{lean}`r`. -/
 theorem norm_fderiv_bubble_sq_le_mul_of_le_norm_sub (hn : 2 ≤ finrank ℝ E) {t r : ℝ}
     (ht : 0 < t) (hr : 0 < r) {b x : E} (hx : r ≤ ‖x - b‖) :
     ‖fderiv ℝ (bubble t b) x‖ ^ 2 ≤

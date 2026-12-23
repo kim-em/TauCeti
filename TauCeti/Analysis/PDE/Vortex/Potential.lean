@@ -10,25 +10,27 @@ public import Mathlib.Analysis.Complex.Polynomial.Basic
 import TauCeti.Analysis.SpecialFunctions.Exp.Modular
 import Mathlib.MeasureTheory.Measure.WithDensity
 
+set_option doc.verso true
+
 /-!
 # Weak lower semicontinuity of the reduced vortex potential
 
-Subtracting the background amplitude `-log(1 + |P|²)/2` from the prescribed-zero scalar
+Subtracting the background amplitude $`-\log(1 + |P|^2)/2` from the prescribed-zero scalar
 vortex equation gives the potential
 
-`∫ (|P|² / (1 + |P|²)) (exp(2w) - 1 - 2w)`.
+$`\int \frac{|P|^2}{1 + |P|^2} \left(\exp(2w) - 1 - 2w\right)`.
 
-This file treats it as an extended nonnegative integral on real `L²(ℂ)`, for any measure on the
-plane. It is weakly lower semicontinuous, including at functions where it is infinite, and finite
-on continuous compactly supported corrections. Thus passage to a weak limit does not lose the
+This file treats it as an extended nonnegative integral on real $`L^2(\mathbb{C})`, for any measure
+on the plane. It is weakly lower semicontinuous, including at functions where it is infinite, and
+finite on continuous compactly supported corrections. Thus passage to a weak limit does not lose the
 nonlinear potential in the variational existence argument
-(`TauCeti.Vortex.exists_forall_sobolevReducedFunctional_le`).
+({name (scope := "TauCeti.Analysis.PDE.Vortex.Minimizer")}`TauCeti.Vortex.exists_forall_sobolevReducedFunctional_le`).
 
 ## References
 
-* C. H. Taubes, *Arbitrary N-vortex solutions to the first order Ginzburg–Landau equations*,
+* C. H. Taubes, _Arbitrary N-vortex solutions to the first order Ginzburg–Landau equations_,
   Comm. Math. Phys. 72 (1980), 277–292.
-* A. Jaffe and C. H. Taubes, *Vortices and Monopoles*, Birkhäuser, 1980, Chapter III.
+* A. Jaffe and C. H. Taubes, _Vortices and Monopoles_, Birkhäuser, 1980, Chapter III.
 -/
 
 public section
@@ -41,9 +43,9 @@ open scoped ENNReal
 namespace TauCeti.Vortex
 
 /-- The nonlinear potential of the background-subtracted vortex equation is weakly lower
-semicontinuous on real `L²(ℂ, μ)`, for every measure `μ` on the plane against which both the
-`L²` space and the potential are taken. No monicity, degree, or integrability assumption on the
-polynomial or on the potential is needed. -/
+semicontinuous on real $`L^2(\mathbb{C}, \mu)`, for every measure {lean}`μ` on the plane against
+which both the $`L^2` space and the potential are taken. No monicity, degree, or integrability
+assumption on the polynomial or on the potential is needed. -/
 theorem lowerSemicontinuous_lintegral_ofReal_mul_exp_sub_one_sub (P : Polynomial ℂ)
     (μ : Measure ℂ) :
     LowerSemicontinuous (fun u : WeakSpace ℝ (Lp ℝ 2 μ) ↦

@@ -21,17 +21,18 @@ set_option doc.verso true
 /-!
 # Smooth dependence of the plane vortices on the divisor
 
-For $`c \in \mathbb{C}^m` let `P_c = TauCeti.Polynomial.monicOfCoeff c`, the monic polynomial of
-degree $`m` with lower coefficients $`c`; the coefficients are symmetric coordinates on the divisor
-space $`\operatorname{Sym}^m \mathbb{C}`, collisions of zeros included. Taubes's plane vortex with
-zero divisor $`P_c` is the field `TauCeti.Vortex.polynomialVortex P_c` of the amplitude $`u_0 + w_c`
-and the section $`P_c`, where `u₀ = -log (1 + ‖P_c‖²) / 2` is the background amplitude and $`w_c`
-the reduced solution. This file proves that its `L∞` class `TauCeti.Vortex.polynomialVortexLp P_c`
-is a smooth function of $`c` ({forward}`TauCeti.Vortex.contDiff_polynomialVortexLp_monicOfCoeff`),
-and so $`C^n` along every family of monic polynomials of degree $`m` with $`C^n` coefficients
+For $`c \in \mathbb{C}^m` let $`P_c =` {name}`TauCeti.Polynomial.monicOfCoeff` $`c`, the monic
+polynomial of degree $`m` with lower coefficients $`c`; the coefficients are symmetric coordinates
+on the divisor space $`\operatorname{Sym}^m \mathbb{C}`, collisions of zeros included. Taubes's
+plane vortex with zero divisor $`P_c` is the field {name}`TauCeti.Vortex.polynomialVortex` $`P_c` of
+the amplitude $`u_0 + w_c` and the section $`P_c`, where $`u_0 = -\log(1 + \|P_c\|^2) / 2` is the
+background amplitude and $`w_c` the reduced solution. This file proves that its $`L^\infty` class
+{name}`TauCeti.Vortex.polynomialVortexLp` $`P_c` is a smooth function of $`c`
+({forward}`TauCeti.Vortex.contDiff_polynomialVortexLp_monicOfCoeff`), and so $`C^n` along every
+family of monic polynomials of degree $`m` with $`C^n` coefficients
 ({forward}`TauCeti.Vortex.contDiff_polynomialVortexLp`). Composed with the smoothness of the
-orthogonal kernel projections and right inverses of the realization `L_P : H¹(ℂ)⁴ → L²(ℂ; ℝ⁴)` along
-smooth families of coefficients
+orthogonal kernel projections and right inverses of the realization
+$`L_P : H^1(\mathbb{C})^4 \to L^2(\mathbb{C}; \mathbb{R}^4)` along smooth families of coefficients
 ({name}`TauCeti.Vortex.contDiff_orthogonalKerProjection_sobolevGaugeFixedOperator`), this makes the
 projection of $`H^1(\mathbb{C})^4` onto the kernel of $`L_P` along its $`L^2`-orthogonal complement,
 and the right inverse of $`L_P` with values in that complement, $`C^n` along such families for
@@ -43,17 +44,18 @@ $`m \ge 1`, in operator norm; for $`P = P_c` they are smooth functions of $`c`:
 They are therefore smooth over every compact window of divisors, including its collision locus;
 their continuity is {module}`TauCeti.Analysis.PDE.Vortex.Divisor.Family`.
 
-*The proof.* Fix $`c_0`, put $`P_0 = P_{c_0}` and `a = √(1 + ‖P₀‖²)`. The vortex of $`P_c` is read
-off six bounded continuous parts
+*The proof.* Fix $`c_0`, put $`P_0 = P_{c_0}` and $`a = \sqrt{1 + \|P_0\|^2}`. The vortex of $`P_c`
+is read off six bounded continuous parts
 
-`x = (a⁻¹, P_c a⁻¹, P_c' a⁻¹, w_c, ∂₁ w_c, ∂₂ w_c)`.
+$`x = (a^{-1}, P_c a^{-1}, P_c' a^{-1}, w_c, \partial_1 w_c, \partial_2 w_c)`.
 
-With `N = ‖x 0‖² + ‖x 1‖² = (1 + ‖P_c‖²) a⁻²`, the derivative
-`Du₀(v) = -Re (v P_c' conj P_c) / (1 + ‖P_c‖²)` and the background section
-`exp (u₀) P_c = P_c / √(1 + ‖P_c‖²)` are `-Re (v x 2 conj (x 1)) / N` and $`x 1 / \sqrt{N}`, so the
-vortex is $`G \circ x` for one map $`G`, smooth where $`N > 0`. Each part is a smooth function of
-$`c` with values in the bounded continuous functions. The first three are affine in the coefficients
-of $`P_c`, with the fixed bounded functions $`z^k / a` for $`k \le m` as coefficients, since
+With $`N = \|x(0)\|^2 + \|x(1)\|^2 = (1 + \|P_c\|^2) a^{-2}`, the derivative
+$`Du_0(v) = -\operatorname{Re}(v P_c' \overline{P_c}) / (1 + \|P_c\|^2)` and the background section
+$`\exp(u_0) P_c = P_c / \sqrt{1 + \|P_c\|^2}` are
+$`-\operatorname{Re}(v\, x(2)\, \overline{x(1)}) / N` and $`x 1 / \sqrt{N}`, so the vortex is
+$`G \circ x` for one map $`G`, smooth where $`N > 0`. Each part is a smooth function of $`c` with
+values in the bounded continuous functions. The first three are affine in the coefficients of
+$`P_c`, with the fixed bounded functions $`z^k / a` for $`k \le m` as coefficients, since
 $`\|z\|^k \le C (1 + \|P_0 z\|)`. The last three are images of the reduced solution, smooth in $`c`
 in every Sobolev space ({name}`TauCeti.Vortex.contDiff_ofRealSobolevFunction_reducedSolution`),
 under the derivatives $`H^3(\mathbb{C}) \to H^2(\mathbb{C})` and the Sobolev embedding of
@@ -64,14 +66,14 @@ At $`c = c_0` the parts satisfy $`N = 1` everywhere, so the parts within $`1 / 8
 sup norm, take values in a compact set on which $`N \ge 1 / 2`. On that set $`G` is uniformly
 smooth, so the superposition operator $`f \mapsto G \circ f` on bounded continuous functions is
 smooth at the parts of $`c_0` ({name}`BoundedContinuousFunction.contDiffAt_of_forall_apply_eq`).
-Composing with the parts and the inclusion of bounded continuous functions into `L∞`
-({name}`BoundedContinuousFunction.toLpTop`) gives the `L∞` class of the vortex near $`c_0`, since
-the Sobolev parts agree with $`w_c` and its derivatives almost everywhere.
+Composing with the parts and the inclusion of bounded continuous functions into $`L^\infty`
+({name}`BoundedContinuousFunction.toLpTop`) gives the $`L^\infty` class of the vortex near $`c_0`,
+since the Sobolev parts agree with $`w_c` and its derivatives almost everywhere.
 
 ## Main results
 
-* {forward}`TauCeti.Vortex.contDiff_polynomialVortexLp_monicOfCoeff`: the `L∞` class of the vortex
-  of $`P_c` is smooth in $`c`.
+* {forward}`TauCeti.Vortex.contDiff_polynomialVortexLp_monicOfCoeff`: the $`L^\infty` class of the
+  vortex of $`P_c` is smooth in $`c`.
 * {forward}`TauCeti.Vortex.contDiff_polynomialVortexLp`: the same along families of monic
   polynomials of a fixed degree with $`C^n` coefficients.
 * {forward}`TauCeti.Vortex.contDiff_orthogonalKerProjection_sobolevGaugeFixedOperator_polynomialVortexLp`,
@@ -113,13 +115,14 @@ namespace TauCeti.Vortex
 
 /-! ### The vortex field as a function of six parts -/
 
-/-- The squared length `‖x 0‖² + ‖x 1‖²` of the first two parts. -/
+/-- The squared length $`\|x(0)\|^2 + \|x(1)\|^2` of the first two parts. -/
 private def partsNormSq (x : Fin 6 → ℂ) : ℝ :=
   ‖x 0‖ ^ 2 + ‖x 1‖ ^ 2
 
-/-- The field read off six parts `x = (a⁻¹, P a⁻¹, P' a⁻¹, w, ∂₁ w, ∂₂ w)`: with
-`N = ‖x 0‖² + ‖x 1‖² = (1 + ‖P‖²) a⁻²` it is the plane-vortex field of the amplitude
-$`u_0 + w` and the section $`P` (`fieldOfParts_eq`). -/
+/-- The field read off six parts
+$`x = (a^{-1}, P a^{-1}, P' a^{-1}, w, \partial_1 w, \partial_2 w)`: with
+$`N = \|x(0)\|^2 + \|x(1)\|^2 = (1 + \|P\|^2) a^{-2}` it is the plane-vortex field of the amplitude
+$`u_0 + w` and the section $`P` ({forward}`TauCeti.Vortex.fieldOfParts_eq`). -/
 private def fieldOfParts (x : Fin 6 → ℂ) : EuclideanSpace ℝ (Fin 4) :=
   !₂[-(conj (x 1) * x 2).im / partsNormSq x - (x 5).re,
     -(conj (x 1) * x 2).re / partsNormSq x + (x 4).re,
@@ -130,7 +133,7 @@ private theorem contDiff_partsNormSq : ContDiff ℝ ∞ partsNormSq :=
   ((contDiff_norm_sq ℝ).comp (contDiff_apply ℝ (fun _ : Fin 6 ↦ ℂ) 0)).add
     ((contDiff_norm_sq ℝ).comp (contDiff_apply ℝ (fun _ : Fin 6 ↦ ℂ) 1))
 
-/-- The field is smooth in its parts where `‖x 0‖² + ‖x 1‖² > 0`. -/
+/-- The field is smooth in its parts where $`\|x(0)\|^2 + \|x(1)\|^2 > 0`. -/
 private theorem contDiffAt_fieldOfParts {x : Fin 6 → ℂ} (hx : 0 < partsNormSq x) :
     ContDiffAt ℝ ∞ fieldOfParts x := by
   have hN := contDiff_partsNormSq.contDiffAt (x := x)
@@ -155,8 +158,8 @@ private theorem contDiffAt_fieldOfParts {x : Fin 6 → ℂ} (hx : 0 < partsNormS
   · exact (((hre 3).exp).mul (him 1)).div hsqrt hsqrt0
 
 /-- *The field of the parts of a vortex.* For $`a > 0`, the parts
-`(a⁻¹, P a⁻¹, P' a⁻¹, w, ∂₁ w, ∂₂ w)` give the field of the amplitude $`u_0 + w`, with $`u_0` the
-background amplitude of {lean}`P`, and the section {lean}`P`. -/
+$`(a^{-1}, P a^{-1}, P' a^{-1}, w, \partial_1 w, \partial_2 w)` give the field of the amplitude
+$`u_0 + w`, with $`u_0` the background amplitude of {lean}`P`, and the section {lean}`P`. -/
 private theorem fieldOfParts_eq (P : _root_.Polynomial ℂ) {w : ℂ → ℝ} {z : ℂ}
     (hw : DifferentiableAt ℝ w z) {a : ℝ} (ha : 0 < a) {x : Fin 6 → ℂ}
     (h0 : x 0 = (a⁻¹ : ℝ)) (h1 : x 1 = P.eval z * (a⁻¹ : ℝ))
@@ -214,7 +217,7 @@ private theorem one_add_le_two_mul_sqrt (a : ℝ) : 1 + a ≤ 2 * √(1 + a ^ 2)
   have h2 : a ≤ √(1 + a ^ 2) := Real.le_sqrt_of_sq_le (by nlinarith)
   linarith
 
-/-- For $`k \le \deg P_0`, the function `z ^ k / √(1 + ‖P₀ z‖²)` is bounded. -/
+/-- For $`k \le \deg P_0`, the function $`z^k / \sqrt{1 + \|P_0(z)\|^2}` is bounded. -/
 private theorem exists_norm_pow_mul_inv_sqrt_le (hP₀ : P₀ ≠ 0) {k : ℕ} (hk : k ≤ P₀.natDegree) :
     ∃ C, ∀ z : ℂ, ‖z ^ k * (((√(1 + ‖P₀.eval z‖ ^ 2))⁻¹ : ℝ) : ℂ)‖ ≤ C := by
   have hdeg : ((_root_.Polynomial.X : _root_.Polynomial ℂ) ^ k).degree ≤ P₀.degree := by
@@ -231,22 +234,22 @@ private theorem exists_norm_pow_mul_inv_sqrt_le (hP₀ : P₀ ≠ 0) {k : ℕ} (
         mul_le_mul_of_nonneg_left (one_add_le_two_mul_sqrt _) hC0
     _ = 2 * C * √(1 + ‖P₀.eval z‖ ^ 2) := by ring
 
-/-- `z ↦ (√(1 + ‖P₀ z‖²))⁻¹` is continuous. -/
+/-- $`z \mapsto (\sqrt{1 + \|P_0(z)\|^2})^{-1}` is continuous. -/
 private theorem continuous_inv_sqrt_one_add_norm_eval_sq :
     Continuous fun z : ℂ ↦ (((√(1 + ‖P₀.eval z‖ ^ 2))⁻¹ : ℝ) : ℂ) :=
   Complex.continuous_ofReal.comp ((Real.continuous_sqrt.comp
     (continuous_const.add (P₀.continuous.norm.pow 2))).inv₀
       fun z ↦ (Real.sqrt_pos.2 (show (0 : ℝ) < 1 + ‖P₀.eval z‖ ^ 2 by positivity)).ne')
 
-/-- The bounded continuous function `z ^ k / √(1 + ‖P₀ z‖²)` for $`k \le n \le \deg P_0`. -/
+/-- The bounded continuous function $`z^k / \sqrt{1 + \|P_0(z)\|^2}` for $`k \le n \le \deg P_0`. -/
 private def monomialSqrtWeight (hP₀ : P₀ ≠ 0) {n : ℕ} (hn : n ≤ P₀.natDegree) (k : Fin (n + 1)) :
     ℂ →ᵇ ℂ :=
   .ofNormedAddCommGroup (fun z ↦ z ^ (k : ℕ) * (((√(1 + ‖P₀.eval z‖ ^ 2))⁻¹ : ℝ) : ℂ))
     ((continuous_pow _).mul (continuous_inv_sqrt_one_add_norm_eval_sq P₀)) _
     (exists_norm_pow_mul_inv_sqrt_le P₀ hP₀ (k.is_le.trans hn)).choose_spec
 
-/-- The bounded continuous function `Q / √(1 + ‖P₀‖²)` of a polynomial $`Q` with coefficients
-{lean}`a`, linear in {lean}`a`. -/
+/-- The bounded continuous function $`Q / \sqrt{1 + \|P_0\|^2}` of a polynomial $`Q` with
+coefficients {lean}`a`, linear in {lean}`a`. -/
 private def polySqrtWeight (hP₀ : P₀ ≠ 0) {n : ℕ} (hn : n ≤ P₀.natDegree) (a : Fin (n + 1) → ℂ) :
     ℂ →ᵇ ℂ :=
   ∑ k, a k • monomialSqrtWeight P₀ hP₀ hn k
@@ -290,7 +293,7 @@ private def reducedSolutionH3 (c : Fin m → ℂ) : H^{(2 : ℝ) + 1}(ℂ) :=
   ofRealSobolevFunction (by norm_num)
     (reducedSolution_mem_realSobolevFunctions (monicOfCoeff c) ((2 : ℝ) + 1))
 
-/-- The derivative `∂_v w_c` of the reduced solution, as a bounded continuous function. -/
+/-- The derivative $`\partial_v w_c` of the reduced solution, as a bounded continuous function. -/
 private def reducedSolutionDeriv (v : ℂ) (c : Fin m → ℂ) : ℂ →ᵇ ℂ :=
   toBCF (finrank_real_complex_lt_two_mul one_lt_two)
     (lineDerivCLM (by norm_num) (by simp) v (reducedSolutionH3 c))
@@ -311,8 +314,9 @@ private theorem reducedSolutionDeriv_ae_eq (v : ℂ) (c : Fin m → ℂ) :
 /-! ### The six parts of the vortex of $`P_c` -/
 
 /-- The six parts
-`((1 + ‖P₀‖²)^(-1/2), P_c (1 + ‖P₀‖²)^(-1/2), P_c' (1 + ‖P₀‖²)^(-1/2), w_c, ∂₁ w_c, ∂₂ w_c)` of the
-vortex of $`P_c`, normalized by the polynomial $`P_0 = P_{c_0}`, as bounded continuous functions. -/
+$`((1 + \|P_0\|^2)^{-1/2}, P_c (1 + \|P_0\|^2)^{-1/2}, P_c' (1 + \|P_0\|^2)^{-1/2}, w_c, \partial_1 w_c, \partial_2 w_c)`
+of the vortex of $`P_c`, normalized by the polynomial $`P_0 = P_{c_0}`, as bounded continuous
+functions. -/
 private def partsEntry (c₀ c : Fin m → ℂ) : Fin 6 → ℂ →ᵇ ℂ :=
   ![monomialSqrtWeight (monicOfCoeff c₀) (monic_monicOfCoeff c₀).ne_zero
       (natDegree_monicOfCoeff c₀).ge 0,
@@ -367,7 +371,7 @@ private theorem vortexParts_apply_two (c₀ c : Fin m → ℂ) (z : ℂ) :
       ((_root_.Polynomial.natDegree_derivative_le _).trans_lt
         (by rw [natDegree_monicOfCoeff]; omega))]
 
-/-- At $`c = c_0` the first two parts have `‖x 0‖² + ‖x 1‖² = 1`. -/
+/-- At $`c = c_0` the first two parts have $`\|x(0)\|^2 + \|x(1)\|^2 = 1`. -/
 private theorem partsNormSq_vortexParts_self (c₀ : Fin m → ℂ) (z : ℂ) :
     partsNormSq (vortexParts c₀ c₀ z) = 1 := by
   have hpos : (0 : ℝ) < 1 + ‖(monicOfCoeff c₀).eval z‖ ^ 2 := by positivity
@@ -430,7 +434,7 @@ private theorem one_half_le_sq_add_sq {u v p q : ℝ} (hu : 0 ≤ u) (hv : 0 ≤
   have hv1 : v ≤ 1 := by nlinarith
   linarith
 
-/-- Parts within $`1 / 8` of parts with `‖x 0‖² + ‖x 1‖² = 1` lie in the window. -/
+/-- Parts within $`1 / 8` of parts with $`\|x(0)\|^2 + \|x(1)\|^2 = 1` lie in the window. -/
 private theorem ball_subset_partsWindow {x₀ : Fin 6 → ℂ} (h₀ : partsNormSq x₀ = 1) {R : ℝ}
     (hR : ‖x₀‖ + 1 ≤ R) : ball x₀ (1 / 8) ⊆ partsWindow R := by
   intro x hx
@@ -458,8 +462,8 @@ private theorem vortexParts_mem_partsWindow {c₀ : Fin m → ℂ} {f : ℂ →�
   ball_vortexParts_subset_partsWindow c₀ z ((dist_coe_le_dist z).trans_lt hf)
 
 open scoped Classical in
-/-- The superposition operator `f ↦ fieldOfParts ∘ f`, on parts with values in the window, and
-$`0` otherwise. -/
+/-- The superposition operator $`f \mapsto` {lean}`fieldOfParts ∘ f`, on parts with values in the
+window, and $`0` otherwise. -/
 private def fieldOfPartsBCF (R : ℝ) (f : ℂ →ᵇ (Fin 6 → ℂ)) : ℂ →ᵇ EuclideanSpace ℝ (Fin 4) :=
   if h : ∀ z, f z ∈ partsWindow R then
     .ofNormedAddCommGroup (fun z ↦ fieldOfParts (f z))
@@ -488,9 +492,9 @@ private theorem contDiffAt_fieldOfPartsBCF (c₀ : Fin m → ℂ) :
 /-! ### Smooth dependence on the divisor -/
 
 /-- *The vortices depend smoothly on the divisor.* For $`c \in \mathbb{C}^m`, the symmetric
-coordinates of the divisor of `P_c = TauCeti.Polynomial.monicOfCoeff c` in
-$`\operatorname{Sym}^m \mathbb{C}`, collisions of zeros included, the `L∞` class of the plane vortex
-with zero divisor $`P_c` is a smooth function of $`c`. -/
+coordinates of the divisor of $`P_c =` {name}`TauCeti.Polynomial.monicOfCoeff` $`c` in
+$`\operatorname{Sym}^m \mathbb{C}`, collisions of zeros included, the $`L^\infty` class of the plane
+vortex with zero divisor $`P_c` is a smooth function of $`c`. -/
 theorem contDiff_polynomialVortexLp_monicOfCoeff :
     ContDiff ℝ ∞ fun c : Fin m → ℂ ↦ polynomialVortexLp (monicOfCoeff c) := by
   refine contDiff_iff_contDiffAt.2 fun c₀ ↦ ?_
@@ -510,8 +514,8 @@ theorem contDiff_polynomialVortexLp_monicOfCoeff :
   rw [h₁, h₂, fieldOfPartsBCF_apply (vortexParts_mem_partsWindow hc), h₃]
 
 /-- *The adjoint block at a vortex has a continuous left inverse.* At the vortex of a monic
-polynomial of positive degree, `L_P* : H¹(ℂ)⁴ → L²(ℂ; ℝ⁴)` is injective with closed range, so it
-has a continuous left inverse. -/
+polynomial of positive degree, $`L_P^* : H^1(\mathbb{C})^4 \to L^2(\mathbb{C}; \mathbb{R}^4)` is
+injective with closed range, so it has a continuous left inverse. -/
 theorem hasLeftInverse_sobolevGaugeFixedAdjoint_polynomialVortexLp {P : _root_.Polynomial ℂ}
     (hP : P.Monic) (hm : 0 < P.natDegree) :
     (sobolevGaugeFixedAdjoint (polynomialVortexLp P)).HasLeftInverse :=
@@ -542,8 +546,8 @@ variable {X : Type*} [NormedAddCommGroup X] [NormedSpace ℝ X] {P : X → _root
   {n : ℕ∞}
 
 /-- *Smoothness of the vortices along a family of polynomials.* For a family of monic polynomials of
-degree {lean}`m` whose coefficients are $`C^n` functions of a parameter, the `L∞` classes of their
-vortices are a $`C^n` function of the parameter. -/
+degree {lean}`m` whose coefficients are $`C^n` functions of a parameter, the $`L^\infty` classes of
+their vortices are a $`C^n` function of the parameter. -/
 theorem contDiff_polynomialVortexLp (hmonic : ∀ x, (P x).Monic) (hdeg : ∀ x, (P x).natDegree = m)
     (hcoeff : ∀ k, ContDiff ℝ n fun x ↦ (P x).coeff k) :
     ContDiff ℝ n fun x ↦ polynomialVortexLp (P x) := by

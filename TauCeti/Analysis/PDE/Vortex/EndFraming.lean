@@ -8,12 +8,14 @@ module
 public import TauCeti.Analysis.PDE.Vortex.Reconstruction
 import TauCeti.Analysis.Polynomial.AtInfinity
 
+set_option doc.verso true
+
 /-!
 # End framing of reconstructed polynomial vortices
 
-For a monic polynomial `P` of degree `m`, the reconstructed section `exp(u) P` has the
-prescribed phase framing `α(z) (z / ‖z‖)⁻ᵐ → 1` precisely when
-`u(z) + m log ‖z‖ → 0`. Equivalently, its modulus tends to one. Thus solving the
+For a monic polynomial $`P` of degree $`m`, the reconstructed section $`\exp(u) P` has the
+prescribed phase framing $`\alpha(z) (z / \|z\|)^{-m} \to 1` precisely when
+$`u(z) + m \log \|z\| \to 0`. Equivalently, its modulus tends to one. Thus solving the
 regularized scalar equation with its scalar boundary condition supplies the phase condition
 without any further choice of gauge. Repeated roots and degree zero are included.
 
@@ -21,12 +23,12 @@ All limits use the cocompact filter on the whole complex plane: they are uniform
 angular variable, not merely limits along individual rays. No derivative decay, Sobolev tail,
 finite energy, or existence of a scalar solution is asserted here.
 
-The polynomial input is `Polynomial.Monic.tendsto_eval_div_pow_natDegree_cocompact`.
-The reconstruction is `Vortex.amplitudeField`.
+The polynomial input is {name}`Polynomial.Monic.tendsto_eval_div_pow_natDegree_cocompact`.
+The reconstruction is {name (full := TauCeti.Vortex.amplitudeField)}`Vortex.amplitudeField`.
 
 ## References
 
-* A. Jaffe and C. H. Taubes, *Vortices and Monopoles*, Birkhäuser, 1980, Chapter III.
+* A. Jaffe and C. H. Taubes, _Vortices and Monopoles_, Birkhäuser, 1980, Chapter III.
 -/
 
 public section
@@ -68,7 +70,7 @@ theorem tendsto_sectionValue_amplitudeField_mul_inv_phase_iff
       (f := fun z ↦ ((Real.exp (u z) * ‖z‖ ^ P.natDegree : ℝ) : ℂ)) hq one_ne_zero).trans
       (tendsto_ofReal_iff (x := 1))
 
-/-- The scalar logarithmic boundary condition is exactly the degree-`m` phase framing
+/-- The scalar logarithmic boundary condition is exactly the degree-$`m` phase framing
 for the section reconstructed from a monic divisor polynomial. -/
 theorem tendsto_sectionValue_amplitudeField_mul_inv_phase_iff_log
     {P : Polynomial ℂ} (hP : P.Monic) (u : ℂ → ℝ) :
@@ -92,7 +94,7 @@ theorem tendsto_sectionValue_amplitudeField_mul_inv_phase_iff_log
     simpa only [Real.exp_zero] using (tendsto_congr' he).mp hh
 
 /-- For a reconstructed monic polynomial section, unit modulus at infinity already fixes
-its degree-`m` end phase. The scalar ansatz has no independent phase ambiguity. -/
+its degree-$`m` end phase. The scalar ansatz has no independent phase ambiguity. -/
 theorem tendsto_sectionValue_amplitudeField_mul_inv_phase_iff_norm
     {P : Polynomial ℂ} (hP : P.Monic) (u : ℂ → ℝ) :
     Tendsto (fun z ↦ sectionValue (amplitudeField u P.eval) z *

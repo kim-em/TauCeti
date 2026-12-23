@@ -10,23 +10,28 @@ public import TauCeti.Analysis.PDE.Vortex.Kernel.Projection
 public import TauCeti.Analysis.PDE.Vortex.RightInverse
 import TauCeti.MeasureTheory.Function.Lp.Norm
 import TauCeti.MeasureTheory.Measure.Restrict
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The splitting of the realization at a vortex
 
-At a smooth plane vortex `x` with the degree-`m` end framing and `L∞` class `a`, the realization
-`L_a : H¹(ℂ)⁴ → L²(ℂ; ℝ⁴)` of the gauge-fixed operator is Fredholm and onto
-(`TauCeti.Vortex.isFredholm_and_surjective_sobolevGaugeFixedOperator`). Along a family of
-coefficients `a(p)` differentiable, respectively `C²`, at `p₀` the realizations are differentiable,
-respectively `C²`, at `p₀`, and the orthogonal kernel projection at `p₀` is a kernel projection
-(`TauCeti.Vortex.isFredholm_and_differentiableAt_sobolevGaugeFixedOperator`,
-`TauCeti.Vortex.isFredholm_and_contDiffAt_sobolevGaugeFixedOperator`).
+At a smooth plane vortex $`x` with the degree-$`m` end framing and $`L^\infty` class $`a`, the
+realization $`L_a : H^1(\mathbb{C})^4 \to L^2(\mathbb{C}; \mathbb{R}^4)` of the gauge-fixed operator
+is Fredholm and onto
+({forward}`TauCeti.Vortex.isFredholm_and_surjective_sobolevGaugeFixedOperator`). Along a family of
+coefficients $`a(p)` differentiable, respectively $`C^2`, at $`p_0` the realizations are
+differentiable, respectively $`C^2`, at $`p_0`, and the orthogonal kernel projection at $`p_0` is a
+kernel projection
+({forward}`TauCeti.Vortex.isFredholm_and_differentiableAt_sobolevGaugeFixedOperator`,
+{forward}`TauCeti.Vortex.isFredholm_and_contDiffAt_sobolevGaugeFixedOperator`).
 
-The kernel and a right inverse `Q` orthogonal to it are compared with the weak `L²` theory of
-`L_x`: a weak `L²` solution of `L_x w = 0` is the value of a kernel element
-(`TauCeti.Vortex.exists_mem_ker_sobolevFieldValues_eq`), and the values of `Q f` solve
-`L_x y = f` weakly and are orthogonal to the weak kernel
-(`TauCeti.Vortex.integral_inner_gaugeFixedAdjoint_eq_and_integral_inner_eq_zero`).
+The kernel and a right inverse $`Q` orthogonal to it are compared with the weak $`L^2` theory of
+$`L_x`: a weak $`L^2` solution of $`L_x w = 0` is the value of a kernel element
+({forward}`TauCeti.Vortex.exists_mem_ker_sobolevFieldValues_eq`), and the values of $`Q(f)` solve
+$`L_x y = f` weakly and are orthogonal to the weak kernel
+({forward}`TauCeti.Vortex.integral_inner_gaugeFixedAdjoint_eq_and_integral_inner_eq_zero`).
 -/
 
 public section
@@ -40,8 +45,8 @@ open scoped ENNReal NNReal Topology RealInnerProductSpace ContDiff
 
 local notation "μ⊤" => Measure.restrict (volume : Measure ℂ) ((⊤ : Opens ℂ) : Set ℂ)
 
-/-- A weak `L²` solution `w` of `L_x w = 0` is the value of an element of the kernel of the
-realization at the `L∞` class of `x`. -/
+/-- A weak $`L^2` solution {lean}`w` of $`L_x w = 0` is the value of an element of the kernel of the
+realization at the $`L^\infty` class of {lean}`x`. -/
 theorem exists_mem_ker_sobolevFieldValues_eq {x : ℂ → EuclideanSpace ℝ (Fin 4)}
     (hx : Continuous x) {a : Lp (EuclideanSpace ℝ (Fin 4)) ∞ μ⊤} (hax : a =ᵐ[μ⊤] x)
     {w : Lp (EuclideanSpace ℝ (Fin 4)) 2 μ⊤}
@@ -62,10 +67,11 @@ theorem exists_mem_ker_sobolevFieldValues_eq {x : ℂ → EuclideanSpace ℝ (Fi
   ext j
   exact h₂ j
 
-/-- **The weak equations of a right inverse orthogonal to the kernel.** At a continuous field `x`
-with `L∞` class `a`, let `Q` be a right inverse of the realization `L_a` with values
-`L²`-orthogonal to its kernel. In the volume restricted to the whole plane, the values of `Q f`
-solve `L_x y = f` weakly and are orthogonal to every weak `L²` solution `w` of `L_x w = 0`. -/
+/-- *The weak equations of a right inverse orthogonal to the kernel.* At a continuous field
+{lean}`x` with $`L^\infty` class {lean}`a`, let {lean}`Q` be a right inverse of the realization
+$`L_a` with values $`L^2`-orthogonal to its kernel. In the volume restricted to the whole plane, the
+values of $`Q(f)` solve $`L_x y = f` weakly and are orthogonal to every weak $`L^2` solution $`w` of
+$`L_x w = 0`. -/
 theorem integral_inner_gaugeFixedAdjoint_eq_and_integral_inner_eq_zero
     {x : ℂ → EuclideanSpace ℝ (Fin 4)} (hx : Continuous x) {a : Lp (EuclideanSpace ℝ (Fin 4)) ∞ μ⊤}
     (hax : a =ᵐ[μ⊤] x)
@@ -86,8 +92,8 @@ theorem integral_inner_gaugeFixedAdjoint_eq_and_integral_inner_eq_zero
     rw [← L2.inner_def]
     exact hQ.inner_eq_zero f y hy
 
-/-- At a smooth plane vortex with the degree-`m` end framing, the realization at its `L∞` class is
-Fredholm and onto. -/
+/-- At a smooth plane vortex with the degree-{lean}`m` end framing, the realization at its
+$`L^\infty` class is Fredholm and onto. -/
 theorem isFredholm_and_surjective_sobolevGaugeFixedOperator {m : ℕ}
     {x : ℂ → EuclideanSpace ℝ (Fin 4)} (hx : ContDiff ℝ ∞ x) (hsol : ∀ z, equation x z = 0)
     (hframe : Tendsto (fun z ↦ sectionValue x z * ((z / (‖z‖ : ℂ)) ^ m)⁻¹) (cocompact ℂ) (𝓝 1))
@@ -101,9 +107,10 @@ theorem isFredholm_and_surjective_sobolevGaugeFixedOperator {m : ℕ}
       ((contDiff_euclidean.1 hx 2).of_le (by simp)) ((contDiff_euclidean.1 hx 3).of_le (by simp))
       hsol hlim 1) hax, sobolevGaugeFixedOperator_surjective hx1 hsol hlim hax⟩
 
-/-- Along a family of coefficients differentiable at `p₀`, whose value at `p₀` is the class of a
-smooth plane vortex with the degree-`m` end framing, the realizations are differentiable at `p₀`,
-and at `p₀` the realization is Fredholm and onto, with its orthogonal kernel projection. -/
+/-- Along a family of coefficients differentiable at {lean}`p₀`, whose value at {lean}`p₀` is the
+class of a smooth plane vortex with the degree-{lean}`m` end framing, the realizations are
+differentiable at {lean}`p₀`, and at {lean}`p₀` the realization is Fredholm and onto, with its
+orthogonal kernel projection. -/
 theorem isFredholm_and_differentiableAt_sobolevGaugeFixedOperator {m : ℕ}
     {x : ℂ → EuclideanSpace ℝ (Fin 4)} (hx : ContDiff ℝ ∞ x) (hsol : ∀ z, equation x z = 0)
     (hframe : Tendsto (fun z ↦ sectionValue x z * ((z / (‖z‖ : ℂ)) ^ m)⁻¹) (cocompact ℂ) (𝓝 1))
@@ -121,9 +128,10 @@ theorem isFredholm_and_differentiableAt_sobolevGaugeFixedOperator {m : ℕ}
     differentiableAt_sobolevGaugeFixedOperator_comp ha,
     isOrthogonalKerProjection_orthogonalKerProjection sobolevFieldValues_injective _⟩
 
-/-- Along a family of coefficients `C²` at `p₀`, whose value at `p₀` is the class of a smooth plane
-vortex with the degree-`m` end framing, the realizations are `C²` at `p₀`, and at `p₀` the
-realization is Fredholm and onto, with its orthogonal kernel projection. -/
+/-- Along a family of coefficients $`C^2` at {lean}`p₀`, whose value at {lean}`p₀` is the class of a
+smooth plane vortex with the degree-{lean}`m` end framing, the realizations are $`C^2` at
+{lean}`p₀`, and at {lean}`p₀` the realization is Fredholm and onto, with its orthogonal kernel
+projection. -/
 theorem isFredholm_and_contDiffAt_sobolevGaugeFixedOperator {m : ℕ}
     {x : ℂ → EuclideanSpace ℝ (Fin 4)} (hx : ContDiff ℝ ∞ x) (hsol : ∀ z, equation x z = 0)
     (hframe : Tendsto (fun z ↦ sectionValue x z * ((z / (‖z‖ : ℂ)) ^ m)⁻¹) (cocompact ℂ) (𝓝 1))

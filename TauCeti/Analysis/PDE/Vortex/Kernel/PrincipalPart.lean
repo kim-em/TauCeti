@@ -6,39 +6,53 @@ Authors: The Tau Ceti contributors
 module
 
 public import TauCeti.Analysis.PDE.Vortex.Kernel.Dimension
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Isomorphism of the gauge-fixed vortex kernel with principal-part data
 
-Let `x` be a smooth field on the plane whose holomorphicity rows `∂bar_a α = 0` vanish, with
-`|α| → 1` at infinity, and let `D` be the zero divisor of its section `α = 2 (p + i q)`. For any
-integrating factor `ν` solving `∂bar ν = (b₂ - i b₁) / 2`, every variation `y` in the `C²`
-square-integrable kernel `gaugeFixedKernel x` of the gauge-fixed operator `L_x = d₀* ⊕ d₁`
-decomposes as `δα = α G + e^ν H` with `G` continuous and `H` entire
-(`exists_continuous_and_differentiable_sectionValue_eq_of_mem_gaugeFixedKernel`). Recording the
-Taylor derivatives `H⁽ʲ⁾(z)` for `j < count z D` defines the real-linear principal-part map
-`principalPartMap` from `gaugeFixedKernel x` to `D → ℂ`, proved injective in
-`TauCeti.Analysis.PDE.Vortex.PrincipalPart`.
+Let $`x` be a smooth field on the plane whose holomorphicity rows
+$`\partial\operatorname{bar}_a(\alpha) = 0` vanish, with $`|\alpha| \to 1` at infinity, and let $`D`
+be the zero divisor of its section $`\alpha = 2 (p + i q)`. For any integrating factor $`\nu`
+solving $`\partial\operatorname{bar}(\nu) = (b_2 - i(b_1)) / 2`, every variation $`y` in the $`C^2`
+square-integrable kernel {forward_lean (ns := TauCeti.Vortex)}`gaugeFixedKernel x` of the
+gauge-fixed operator $`L_x = d_0^* \oplus d_1` decomposes as $`\delta\alpha = \alpha G + e^{\nu} H`
+with $`G` continuous and $`H` entire
+({forward (full := TauCeti.Vortex.exists_continuous_and_differentiable_sectionValue_eq_of_mem_gaugeFixedKernel)}`exists_continuous_and_differentiable_sectionValue_eq_of_mem_gaugeFixedKernel`).
+Recording the Taylor derivatives $`H^{(j)}(z)` for
+{forward_lean (ns := TauCeti.Vortex)}`j < Multiset.count z (D : Multiset ℂ)` defines the real-linear
+principal-part map {forward_lean (ns := TauCeti.Vortex)}`principalPartMap` from
+{forward_lean (ns := TauCeti.Vortex)}`gaugeFixedKernel x` to $`D \to \mathbb{C}`, proved injective
+in {module}`TauCeti.Analysis.PDE.Vortex.PrincipalPart`.
 
-At a smooth field, `TauCeti.Analysis.PDE.Vortex.Kernel.Dimension` packages this map as the
-real-linear equivalence `principalPartEquiv : gaugeFixedKernel x ≃ₗ[ℝ] (Multiset.ToType D → ℂ)`
+At a smooth field, {module}`TauCeti.Analysis.PDE.Vortex.Kernel.Dimension` packages this map as the
+real-linear equivalence, named principalPartEquiv there,
+{forward_lean (ns := TauCeti.Vortex)}`gaugeFixedKernel x ≃ₗ[ℝ] (Multiset.ToType (D : Multiset ℂ) → ℂ)`
 for one particular choice of decomposition. This file records the decomposition for any
-differentiable integrating factor at a differentiable field, and that `principalPartMap` is
-bijective and surjective for every choice of decomposition (`principalPartMap_bijective`,
-`principalPartMap_surjective`). The comparison with the weak `L²` and Sobolev `H^s` kernels of
-`L_x` is proved in `TauCeti.Analysis.PDE.Vortex.WeakKernel`.
+differentiable integrating factor at a differentiable field, and that
+{forward_lean (ns := TauCeti.Vortex)}`principalPartMap` is bijective and surjective for every choice
+of decomposition
+({forward (full := TauCeti.Vortex.principalPartMap_bijective)}`principalPartMap_bijective`,
+{forward (full := TauCeti.Vortex.principalPartMap_surjective)}`principalPartMap_surjective`). The
+comparison with the weak $`L^2` and Sobolev $`H^s` kernels of $`L_x` is proved in
+{module -checked}`TauCeti.Analysis.PDE.Vortex.WeakKernel`.
 
 ## Main declarations
 
-* `TauCeti.Vortex.exists_continuous_and_differentiable_sectionValue_eq_of_mem_gaugeFixedKernel`:
-  decomposition `δα = α G + e^ν H` on `gaugeFixedKernel x`.
-* `TauCeti.Vortex.principalPartMap_bijective` and `TauCeti.Vortex.principalPartMap_surjective`:
-  bijectivity and surjectivity of `principalPartMap` on `gaugeFixedKernel x`.
+* {forward}`TauCeti.Vortex.exists_continuous_and_differentiable_sectionValue_eq_of_mem_gaugeFixedKernel`:
+  decomposition $`\delta\alpha = \alpha G + e^{\nu} H` on
+  {forward_lean (ns := TauCeti.Vortex)}`gaugeFixedKernel x`.
+* {forward}`TauCeti.Vortex.principalPartMap_bijective` and
+  {forward}`TauCeti.Vortex.principalPartMap_surjective`: bijectivity and surjectivity of
+  {forward_lean (ns := TauCeti.Vortex)}`principalPartMap` on
+  {forward_lean (ns := TauCeti.Vortex)}`gaugeFixedKernel x`.
 
 ## References
 
-* T. M. Samols, *Vortex scattering*, Comm. Math. Phys. 145 (1992), 149–179.
-* A. Jaffe and C. H. Taubes, *Vortices and Monopoles*, Progress in Physics 2, Birkhäuser, 1980,
+* T. M. Samols, _Vortex scattering_, Comm. Math. Phys. 145 (1992), 149–179.
+* A. Jaffe and C. H. Taubes, _Vortices and Monopoles_, Progress in Physics 2, Birkhäuser, 1980,
   Chapter III.
 -/
 
@@ -51,9 +65,10 @@ open scoped ContDiff Topology
 
 variable {x : ℂ → EuclideanSpace ℝ (Fin 4)} {D : Multiset ℂ}
 
-/-- Every variation `y ∈ gaugeFixedKernel x` at a differentiable field satisfying the
-holomorphicity rows admits a decomposition `δα = α G + e^ν H` with `G` continuous and `H` entire,
-supplying the domain hypothesis of `TauCeti.Vortex.principalPartMap`. -/
+/-- Every variation {lean}`y ∈ gaugeFixedKernel x` at a differentiable field satisfying the
+holomorphicity rows admits a decomposition $`\delta\alpha = \alpha G + e^{\nu} H` with $`G`
+continuous and $`H` entire, supplying the domain hypothesis of
+{name}`TauCeti.Vortex.principalPartMap`. -/
 theorem exists_continuous_and_differentiable_sectionValue_eq_of_mem_gaugeFixedKernel
     (hx : Differentiable ℝ x) (hhol : ∀ w, equation x w 1 = 0 ∧ equation x w 2 = 0)
     {ν : ℂ → ℂ} (hν : Differentiable ℝ ν)
@@ -68,7 +83,7 @@ theorem exists_continuous_and_differentiable_sectionValue_eq_of_mem_gaugeFixedKe
     (hxi 2) (hxi 3) hhol hν hνeq hy₀ hy₁ hy₂ hy₃ hlin
   exact ⟨G, hG.continuous, H, hH, hGH⟩
 
-/-- **Bijectivity of the principal-part map on `gaugeFixedKernel x`.** -/
+/-- *Bijectivity of the principal-part map on {lean}`gaugeFixedKernel x`.* -/
 theorem principalPartMap_bijective (hx : ContDiff ℝ ∞ x)
     (hhol : ∀ w, equation x w 1 = 0 ∧ equation x w 2 = 0)
     (hlim : Tendsto (fun w ↦ 4 * (x w 2 ^ 2 + x w 3 ^ 2)) (cocompact ℂ) (𝓝 1))
@@ -83,7 +98,7 @@ theorem principalPartMap_bijective (hx : ContDiff ℝ ∞ x)
     funext fun y ↦ funext fun i ↦ by rw [principalPartMap_apply, principalPartEquiv_apply]
   exact h ▸ (principalPartEquiv hx hhol hlim hD hν hνeq).bijective
 
-/-- **Surjectivity of the principal-part map on `gaugeFixedKernel x`.** -/
+/-- *Surjectivity of the principal-part map on {lean}`gaugeFixedKernel x`.* -/
 theorem principalPartMap_surjective (hx : ContDiff ℝ ∞ x)
     (hhol : ∀ w, equation x w 1 = 0 ∧ equation x w 2 = 0)
     (hlim : Tendsto (fun w ↦ 4 * (x w 2 ^ 2 + x w 3 ^ 2)) (cocompact ℂ) (𝓝 1))

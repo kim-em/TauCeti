@@ -22,76 +22,96 @@ import TauCeti.Analysis.Calculus.IteratedFDeriv.Basis.Basic
 import TauCeti.Analysis.Sobolev.BesselPotential.Embedding
 import TauCeti.MeasureTheory.Integral.Exp.Decay
 import TauCeti.MeasureTheory.Function.Lp.FiniteDimensional
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The affine Sobolev space of framed plane vortex fields
 
-Framed degree-`m` plane vortex fields form the affine space
+Framed degree-$`m` plane vortex fields form the affine space
 
-  `A_m^s = (a_m, α_m) + (L² ∩ H^s)(ℂ; iT*ℂ ⊕ ℂ)`,
+  $`A_m^s = (a_m, \alpha_m) + (L^2 \cap H^s)(\mathbb{C}; iT^*\mathbb{C} \oplus \mathbb{C})`,
 
-centered at a smooth reference pair equal to `(-i m dθ, exp (i m θ))` outside a disc. Every
-coordinate of a field in the direction is an `L²` function, so for `s ≥ 0` the direction is the
-full Sobolev space `H^s`, while for `s < 0` it is only the subspace `L² ∩ H^s`. This file builds
-the space in the real coordinates `x = (b₁, b₂, p, q)` of `TauCeti.Vortex.equation`, which
-represent `a = i (b₁ ds + b₂ dt)` and `α = 2 (p + i q)`.
+centered at a smooth reference pair equal to $`(-i m \, d\theta, \exp(i m \theta))` outside a disc.
+Every coordinate of a field in the direction is an $`L^2` function, so for $`s \ge 0` the direction
+is the full Sobolev space $`H^s`, while for $`s < 0` it is only the subspace $`L^2 \cap H^s`. This
+file builds the space in the real coordinates $`x = (b_1, b_2, p, q)` of
+{name}`TauCeti.Vortex.equation`, which represent $`a = i (b_1 \, ds + b_2 \, dt)` and
+$`\alpha = 2 (p + i q)`.
 
-* `referenceField f m` is the reference pair `(referenceConnection f m, referenceSection f m)` in
-  these coordinates.
-* `sobolevFields s` is the real space of pointwise representatives of `L² ∩ H^s` fields (all of
-  `H^s` when `s ≥ 0`): each coordinate is a real `L²` function whose complexified tempered
-  distribution lies in Mathlib's Bessel-potential space `H^s`
-  (`TemperedDistribution.realSobolevFunctions`). This is the componentwise complexification on
-  which the tempered vacuum operator `TauCeti.Vortex.temperedVacuumOperator` acts. For `s ≥ 0` a
-  field lies in it exactly when its coordinates are almost everywhere the `L²` functions of
-  elements of `H^s(ℂ)` (`mem_sobolevFields_iff_exists_inclusionLp_ae_eq`). Such a field is then
-  square integrable (`memLp_of_forall_inclusionLp_ae_eq`), with `L²` norm at most `4` times the
-  norm of these coordinates (`eLpNorm_le_of_forall_inclusionLp_ae_eq`).
-* `framedFieldSpace f m s` is `A_m^s`, the affine subspace through `referenceField f m` with
-  direction `sobolevFields s`.
+* {forward_lean (ns := TauCeti.Vortex)}`referenceField f m` is the reference pair
+  {forward_lean (ns := TauCeti.Vortex)}`(referenceConnection f m, referenceSection f m)` in these
+  coordinates.
+* {forward_lean (ns := TauCeti.Vortex)}`sobolevFields s` is the real space of pointwise
+  representatives of $`L^2 \cap H^s` fields (all of $`H^s` when $`s \ge 0`): each coordinate is a
+  real $`L^2` function whose complexified tempered distribution lies in Mathlib's Bessel-potential
+  space $`H^s` ({name}`TemperedDistribution.realSobolevFunctions`). This is the componentwise
+  complexification on which the tempered vacuum operator
+  {name (scope := "TauCeti.Analysis.PDE.Vortex.VacuumOperator.Sobolev")}`TauCeti.Vortex.temperedVacuumOperator`
+  acts. For $`s \ge 0` a field lies in it exactly when its coordinates are almost everywhere the
+  $`L^2` functions of elements of $`H^s(\mathbb{C})`
+  ({forward (full := TauCeti.Vortex.mem_sobolevFields_iff_exists_inclusionLp_ae_eq)}`mem_sobolevFields_iff_exists_inclusionLp_ae_eq`).
+  Such a field is then square integrable
+  ({forward (full := TauCeti.Vortex.memLp_of_forall_inclusionLp_ae_eq)}`memLp_of_forall_inclusionLp_ae_eq`),
+  with $`L^2` norm at most $`4` times the norm of these coordinates
+  ({forward (full := TauCeti.Vortex.eLpNorm_le_of_forall_inclusionLp_ae_eq)}`eLpNorm_le_of_forall_inclusionLp_ae_eq`).
+* {forward_lean (ns := TauCeti.Vortex)}`framedFieldSpace f m s` is $`A_m^s`, the affine subspace
+  through {forward_lean (ns := TauCeti.Vortex)}`referenceField f m` with direction
+  {forward_lean (ns := TauCeti.Vortex)}`sobolevFields s`.
 
 Changing the radial cutoff changes the reference by a smooth compactly supported field, so the
-affine space does not depend on the cutoff (`framedFieldSpace_eq`). The vacuum lies in `A_0^s`.
+affine space does not depend on the cutoff
+({forward (full := TauCeti.Vortex.framedFieldSpace_eq)}`framedFieldSpace_eq`). The vacuum lies in
+$`A_0^s`.
 
 Off the disc where the cutoff is active, the reference field is the field reconstructed from the
-holomorphic factor `z ^ m` and the harmonic amplitude `-m log |z|`
-(`referenceField_eventuallyEq_amplitudeField`). It therefore solves the vortex equation there, so
-its vortex defect is a smooth compactly supported field
-(`hasCompactSupport_equation_referenceField`). Every coordinate has bounded derivatives of each
-order on the whole plane (`exists_norm_iteratedFDeriv_referenceField_apply_le`), since the reference
-section and connection do, and so does the whole field
-(`exists_norm_iteratedFDeriv_referenceField_le`); as complex functions the coordinates therefore
-have temperate growth
-(`hasTemperateGrowth_ofReal_referenceField_apply`). These are the properties of the reference
-that make multiplication by its coefficients, and its own defect, compatible with the Sobolev
-scale.
+holomorphic factor $`z^m` and the harmonic amplitude $`-m \log |z|`
+({forward (full := TauCeti.Vortex.referenceField_eventuallyEq_amplitudeField)}`referenceField_eventuallyEq_amplitudeField`).
+It therefore solves the vortex equation there, so its vortex defect is a smooth compactly supported
+field
+({forward (full := TauCeti.Vortex.hasCompactSupport_equation_referenceField)}`hasCompactSupport_equation_referenceField`).
+Every coordinate has bounded derivatives of each order on the whole plane
+({forward (full := TauCeti.Vortex.exists_norm_iteratedFDeriv_referenceField_apply_le)}`exists_norm_iteratedFDeriv_referenceField_apply_le`),
+since the reference section and connection do, and so does the whole field
+({forward (full := TauCeti.Vortex.exists_norm_iteratedFDeriv_referenceField_le)}`exists_norm_iteratedFDeriv_referenceField_le`);
+as complex functions the coordinates therefore have temperate growth
+({forward (full := TauCeti.Vortex.hasTemperateGrowth_ofReal_referenceField_apply)}`hasTemperateGrowth_ofReal_referenceField_apply`).
+These are the properties of the reference that make multiplication by its coefficients, and its own
+defect, compatible with the Sobolev scale.
 
-For `s > 1`, a continuous field in `A_m^s` tends to the reference field at infinity, by Sobolev
-embedding into `C₀`, and it is bounded. In particular its section satisfies the end framing
-`α(z) (z / |z|)^(-m) → 1`, and its modulus tends to one; with the maximum principle this gives
-`|α| ≤ 1` for every `C²` vortex in `A_m^s`. For `s > n + 1`, Sobolev embedding also gives every
-field of `sobolevFields s` a `Cⁿ` representative, makes every continuous field of `A_m^s` `Cⁿ`
-(`contDiff_of_mem_framedFieldSpace`), and bounds the `n`-th derivatives of its coordinates on
-the whole plane (`exists_norm_iteratedFDeriv_le_of_mem_framedFieldSpace`), since those of
-the reference field are bounded. No equation map, gauge group, Fredholm property or smooth
-structure on the quotient is constructed here.
+For $`s > 1`, a continuous field in $`A_m^s` tends to the reference field at infinity, by Sobolev
+embedding into $`C_0`, and it is bounded. In particular its section satisfies the end framing
+$`\alpha(z) (z / |z|)^{-m} \to 1`, and its modulus tends to one; with the maximum principle this
+gives $`|\alpha| \le 1` for every $`C^2` vortex in $`A_m^s`. For $`s > n + 1`, Sobolev embedding
+also gives every field of {forward_lean (ns := TauCeti.Vortex)}`sobolevFields s` a $`C^n`
+representative, makes every continuous field of $`A_m^s` $`C^n`
+({forward (full := TauCeti.Vortex.contDiff_of_mem_framedFieldSpace)}`contDiff_of_mem_framedFieldSpace`),
+and bounds the $`n`-th derivatives of its coordinates on the whole plane
+({forward (full := TauCeti.Vortex.exists_norm_iteratedFDeriv_le_of_mem_framedFieldSpace)}`exists_norm_iteratedFDeriv_le_of_mem_framedFieldSpace`),
+since those of the reference field are bounded. No equation map, gauge group, Fredholm property or
+smooth structure on the quotient is constructed here.
 
-A continuous field lying in `A_m^k` for every `k` is smooth
-(`contDiff_of_forall_mem_framedFieldSpace`), with bounded derivatives of every order
-(`exists_norm_iteratedFDeriv_le_of_forall_mem_framedFieldSpace`). Conversely, a smooth field
-all of whose derivatives of `x - x_ref` are `O(exp (-c |z|))` at infinity, for some `c > 0`, lies
-in `A_m^s` for every `s` (`mem_framedFieldSpace_of_isBigO_iteratedFDeriv_sub_referenceField`), by
-the classical description of `H^k`
-(`TemperedDistribution.mem_realSobolevFunctions_natCast_of_memLp_iteratedFDeriv`). By the same
-description, a `Cᵏ` field whose classical derivatives through order `k` are square integrable lies
-in `sobolevFields k` (`mem_sobolevFields_of_contDiff`), so a field differing from a field of
-`A_m^k` by such a field lies in `A_m^k` (`mem_framedFieldSpace_of_memLp_iteratedFDeriv_sub`).
+A continuous field lying in $`A_m^k` for every $`k` is smooth
+({forward (full := TauCeti.Vortex.contDiff_of_forall_mem_framedFieldSpace)}`contDiff_of_forall_mem_framedFieldSpace`),
+with bounded derivatives of every order
+({forward (full := TauCeti.Vortex.exists_norm_iteratedFDeriv_le_of_forall_mem_framedFieldSpace)}`exists_norm_iteratedFDeriv_le_of_forall_mem_framedFieldSpace`).
+Conversely, a smooth field all of whose derivatives of $`x - x_{\mathrm{ref}}` are
+$`O(\exp(-c |z|))` at infinity, for some $`c > 0`, lies in $`A_m^s` for every $`s`
+({forward (full := TauCeti.Vortex.mem_framedFieldSpace_of_isBigO_iteratedFDeriv_sub_referenceField)}`mem_framedFieldSpace_of_isBigO_iteratedFDeriv_sub_referenceField`),
+by the classical description of $`H^k`
+({name}`TemperedDistribution.mem_realSobolevFunctions_natCast_of_memLp_iteratedFDeriv`). By the same
+description, a $`C^k` field whose classical derivatives through order $`k` are square integrable
+lies in {forward_lean (ns := TauCeti.Vortex)}`sobolevFields k`
+({forward (full := TauCeti.Vortex.mem_sobolevFields_of_contDiff)}`mem_sobolevFields_of_contDiff`),
+so a field differing from a field of $`A_m^k` by such a field lies in $`A_m^k`
+({forward (full := TauCeti.Vortex.mem_framedFieldSpace_of_memLp_iteratedFDeriv_sub)}`mem_framedFieldSpace_of_memLp_iteratedFDeriv_sub`).
 
 ## References
 
-* A. Jaffe and C. H. Taubes, *Vortices and Monopoles*, Progress in Physics 2, Birkhäuser, 1980,
+* A. Jaffe and C. H. Taubes, _Vortices and Monopoles_, Progress in Physics 2, Birkhäuser, 1980,
   Chapter III.
-* C. H. Taubes, *Arbitrary N-vortex solutions to the first order Ginzburg–Landau equations*,
+* C. H. Taubes, _Arbitrary N-vortex solutions to the first order Ginzburg–Landau equations_,
   Comm. Math. Phys. 72 (1980), 277–292.
 -/
 
@@ -106,8 +126,10 @@ open scoped ContDiff Topology SchwartzMap
 
 /-! ### The reference field -/
 
-/-- The reference pair `(referenceConnection f m, referenceSection f m)` in the real field
-coordinates of `Vortex.equation`, where `a = i (b₁ ds + b₂ dt)` and `α = 2 (p + i q)`. -/
+/-- The reference pair {lean}`(referenceConnection f m, referenceSection f m)` in the real field
+coordinates of {name}`Vortex.equation`, where $`a = i (b_1 \, ds + b_2 \, dt)` and
+$`\alpha = 2 (p + i q)`.
+-/
 def referenceField (f : ContDiffBump (0 : ℝ)) (m : ℕ) (z : ℂ) : EuclideanSpace ℝ (Fin 4) :=
   !₂[(referenceConnection f m z 1).im, (referenceConnection f m z I).im,
     (referenceSection f m z).re / 2, (referenceSection f m z).im / 2]
@@ -128,7 +150,7 @@ theorem sectionValue_referenceField (f : ContDiffBump (0 : ℝ)) (m : ℕ) (z : 
   ring
 
 /-- The connection coordinates of the reference field represent the reference one-form:
-`referenceConnection f m z = i (b₁ ds + b₂ dt)`. -/
+$`\operatorname{referenceConnection}(f, m, z) = i(b_1(ds) + b_2(dt))`. -/
 theorem referenceConnection_apply_eq_I_mul (f : ContDiffBump (0 : ℝ)) (m : ℕ) (z v : ℂ) :
     referenceConnection f m z v =
       I * ((referenceField f m z 0 * v.re + referenceField f m z 1 * v.im : ℝ) : ℂ) := by
@@ -196,8 +218,9 @@ private theorem eventually_rOut_lt_norm_sq (f : ContDiffBump (0 : ℝ)) {z : ℂ
     (hz : f.rOut < ‖z‖ ^ 2) : ∀ᶠ w in 𝓝 z, f.rOut < ‖w‖ ^ 2 :=
   (isOpen_lt continuous_const (by fun_prop : Continuous fun w : ℂ ↦ ‖w‖ ^ 2)).mem_nhds hz
 
-/-- Off the disc of squared radius `f.rOut`, the reference field is `(-i m dθ, (z / |z|) ^ m)`: its
-connection coefficients are `b₁ = m Im z / |z|²` and `b₂ = -m Re z / |z|²`. -/
+/-- Off the disc of squared radius {lean}`f.rOut`, the reference field is
+$`(-i m \, d\theta, (z / |z|)^m)`: its connection coefficients are
+$`b_1 = m \operatorname{Im} z / |z|^2` and $`b_2 = -m \operatorname{Re} z / |z|^2`. -/
 theorem referenceField_eq_of_rOut_le (f : ContDiffBump (0 : ℝ)) (m : ℕ) {z : ℂ}
     (hz : f.rOut ≤ ‖z‖ ^ 2) :
     referenceField f m z = !₂[m * z.im / ‖z‖ ^ 2, -(m * z.re / ‖z‖ ^ 2),
@@ -206,10 +229,10 @@ theorem referenceField_eq_of_rOut_le (f : ContDiffBump (0 : ℝ)) (m : ℕ) {z :
     referenceConnection_eq_angular f m hz, referenceSection_eq_phase f m hz]
   simp [div_im, ← normSq_eq_norm_sq, mul_div_assoc, neg_div]
 
-/-- Off the disc of squared radius `f.rOut`, the reference field is the field
-`amplitudeField u (· ^ m)` reconstructed from the holomorphic factor `z ^ m` and the amplitude
-`u = -m log |z|`. Its section is `z ^ m / |z| ^ m`, and its connection
-`i (-∂₂u ds + ∂₁u dt)` is `-i m dθ`. -/
+/-- Off the disc of squared radius {lean}`f.rOut`, the reference field is the field
+{forward_lean}`amplitudeField u (· ^ m)` reconstructed from the holomorphic factor $`z^m` and the
+amplitude $`u = -m \log |z|`. Its section is $`z^m / |z|^m`, and its connection
+$`i (-\partial_2 u \, ds + \partial_1 u \, dt)` is $`-i m \, d\theta`. -/
 theorem referenceField_eventuallyEq_amplitudeField (f : ContDiffBump (0 : ℝ)) (m : ℕ) {z : ℂ}
     (hz : f.rOut < ‖z‖ ^ 2) :
     referenceField f m =ᶠ[𝓝 z] amplitudeField (fun w ↦ -(m * Real.log ‖w‖)) (· ^ m) := by
@@ -230,9 +253,9 @@ theorem referenceField_eventuallyEq_amplitudeField (f : ContDiffBump (0 : ℝ)) 
   ext i
   fin_cases i <;> simp [hd, amplitudeField_apply_two, amplitudeField_apply_three]
 
-/-- **The reference field is a vortex off a disc.** Off the disc of squared radius `f.rOut`, where
-the reference field is `(-i m dθ, (z / |z|) ^ m)`, it solves the plane vortex equation: the
-amplitude `-m log |z|` is harmonic there and the section has unit modulus. -/
+/-- *The reference field is a vortex off a disc.* Off the disc of squared radius {lean}`f.rOut`,
+where the reference field is $`(-i m \, d\theta, (z / |z|)^m)`, it solves the plane vortex equation:
+the amplitude $`-m \log |z|` is harmonic there and the section has unit modulus. -/
 theorem equation_referenceField_eq_zero (f : ContDiffBump (0 : ℝ)) (m : ℕ) {z : ℂ}
     (hz : f.rOut < ‖z‖ ^ 2) : equation (referenceField f m) z = 0 := by
   have hn := norm_pos_of_rOut_lt f hz
@@ -245,16 +268,16 @@ theorem equation_referenceField_eq_zero (f : ContDiffBump (0 : ℝ)) (m : ℕ) {
   field_simp
   norm_num
 
-/-- **The vortex defect of the reference field is compactly supported.** It vanishes off the disc
-of squared radius `f.rOut`. With `contDiff_equation` and `contDiff_referenceField`, it is a smooth
-compactly supported field. -/
+/-- *The vortex defect of the reference field is compactly supported.* It vanishes off the disc of
+squared radius {name}`ContDiffBump.rOut` of $`f`. With {name}`contDiff_equation` and
+{name}`contDiff_referenceField`, it is a smooth compactly supported field. -/
 theorem hasCompactSupport_equation_referenceField (f : ContDiffBump (0 : ℝ)) (m : ℕ) :
     HasCompactSupport (equation (referenceField f m)) := by
   refine HasCompactSupport.intro (isCompact_closedBall (0 : ℂ) (√f.rOut)) fun z hz ↦ ?_
   exact equation_referenceField_eq_zero f m (Real.lt_sq_of_sqrt_lt (by simpa using hz))
 
 /-- Each coordinate of the vortex defect of the reference field, viewed as a complex function, is
-compactly supported (`hasCompactSupport_equation_referenceField`). -/
+compactly supported ({name}`hasCompactSupport_equation_referenceField`). -/
 theorem hasCompactSupport_ofReal_equation_referenceField_apply
     (f : ContDiffBump (0 : ℝ)) (m : ℕ) (i : Fin 3) :
     HasCompactSupport fun z ↦ (equation (referenceField f m) z i : ℂ) :=
@@ -268,7 +291,7 @@ theorem contDiff_ofReal_equation_referenceField_apply (f : ContDiffBump (0 : ℝ
   Complex.ofRealCLM.contDiff.comp (contDiff_euclidean.1
     (contDiff_equation (contDiff_referenceField f m) ENat.coe_top_add_one.le) i)
 
-/-- **The reference field has bounded derivatives.** Each iterated derivative of each coordinate
+/-- *The reference field has bounded derivatives.* Each iterated derivative of each coordinate
 of the reference field is bounded on the whole plane. The coordinates are real parts and imaginary
 parts of the reference section and of coefficients of the reference connection, whose derivatives
 are bounded. -/
@@ -296,9 +319,9 @@ theorem exists_norm_iteratedFDeriv_referenceField_apply_le (f : ContDiffBump (0 
   · simpa [referenceField_apply, div_eq_inv_mul] using hcomp (contDiff_referenceSection f m)
       ((1 / 2 : ℝ) • imCLM) (exists_norm_iteratedFDeriv_referenceSection_le f m n)
 
-/-- **The reference field has bounded derivatives, as a field.** Each iterated derivative of the
+/-- *The reference field has bounded derivatives, as a field.* Each iterated derivative of the
 reference field is bounded on the whole plane, by the sum of the bounds for its coordinates
-(`exists_norm_iteratedFDeriv_referenceField_apply_le`). -/
+({name}`exists_norm_iteratedFDeriv_referenceField_apply_le`). -/
 theorem exists_norm_iteratedFDeriv_referenceField_le (f : ContDiffBump (0 : ℝ)) (m n : ℕ) :
     ∃ C, ∀ z, ‖iteratedFDeriv ℝ n (referenceField f m) z‖ ≤ C := by
   choose Cr hCr using fun i : Fin 4 ↦ exists_norm_iteratedFDeriv_referenceField_apply_le f m i n
@@ -313,7 +336,7 @@ theorem contDiff_ofReal_referenceField_apply (f : ContDiffBump (0 : ℝ)) (m : �
   Complex.ofRealCLM.contDiff.comp (contDiff_euclidean.1 (contDiff_referenceField f m) i)
 
 /-- Each coordinate of the reference field, viewed as a complex function, has bounded derivatives
-of each order on the whole plane (`exists_norm_iteratedFDeriv_referenceField_apply_le`). -/
+of each order on the whole plane ({name}`exists_norm_iteratedFDeriv_referenceField_apply_le`). -/
 theorem exists_norm_iteratedFDeriv_ofReal_referenceField_apply_le (f : ContDiffBump (0 : ℝ))
     (m : ℕ) (i : Fin 4) (n : ℕ) :
     ∃ C, ∀ z, ‖iteratedFDeriv ℝ n (fun z ↦ (referenceField f m z i : ℂ)) z‖ ≤ C := by
@@ -333,10 +356,10 @@ theorem hasTemperateGrowth_ofReal_referenceField_apply (f : ContDiffBump (0 : �
 
 /-! ### Sobolev fields -/
 
-/-- The real space of pointwise representatives of `(L² ∩ H^s)(ℂ; ℝ⁴)` fields, which is the
-Sobolev space `H^s(ℂ; ℝ⁴)` when `s ≥ 0`: each coordinate lies in `realSobolevFunctions ℂ s 2`, that
-is, it agrees almost everywhere with a real `L²` function whose complexified tempered distribution
-lies in the Bessel-potential space `H^s`. -/
+/-- The real space of pointwise representatives of $`(L^2 \cap H^s)(\mathbb{C}; \mathbb{R}^4)`
+fields, which is the Sobolev space $`H^s(\mathbb{C}; \mathbb{R}^4)` when $`s \ge 0`: each coordinate
+lies in {lean}`realSobolevFunctions ℂ s 2`, that is, it agrees almost everywhere with a real $`L^2`
+function whose complexified tempered distribution lies in the Bessel-potential space $`H^s`. -/
 def sobolevFields (s : ℝ) : Submodule ℝ (ℂ → EuclideanSpace ℝ (Fin 4)) where
   carrier := {y | ∀ i, (fun z ↦ y z i) ∈ realSobolevFunctions ℂ s 2}
   add_mem' {y₁ y₂} h₁ h₂ i := by
@@ -352,14 +375,14 @@ def sobolevFields (s : ℝ) : Submodule ℝ (ℂ → EuclideanSpace ℝ (Fin 4))
     ext z
     simp
 
-/-- Membership in `sobolevFields s` (`L² ∩ H^s`), coordinate by coordinate. -/
+/-- Membership in {lean}`sobolevFields s` ($`L^2 \cap H^s`), coordinate by coordinate. -/
 theorem mem_sobolevFields {s : ℝ} {y : ℂ → EuclideanSpace ℝ (Fin 4)} :
     y ∈ sobolevFields s ↔ ∀ i, (fun z ↦ y z i) ∈ realSobolevFunctions ℂ s 2 :=
   Iff.rfl
 
 open scoped BesselPotentialSpace in
-/-- A real field lies in `sobolevFields s`, `s ≥ 0`, exactly when its coordinates are almost
-everywhere the `L²` functions of elements of `H^s(ℂ)`. -/
+/-- A real field lies in {lean}`sobolevFields s`, $`s \ge 0`, exactly when its coordinates are
+almost everywhere the $`L^2` functions of elements of $`H^s(\mathbb{C})`. -/
 theorem mem_sobolevFields_iff_exists_inclusionLp_ae_eq {s : ℝ} (hs : 0 ≤ s)
     {y : ℂ → EuclideanSpace ℝ (Fin 4)} :
     y ∈ sobolevFields s ↔ ∃ u : Fin 4 → H^{s}(ℂ),
@@ -368,22 +391,22 @@ theorem mem_sobolevFields_iff_exists_inclusionLp_ae_eq {s : ℝ} (hs : 0 ≤ s)
   exact ⟨fun h ↦ ⟨fun a ↦ (h a).choose, fun a ↦ (h a).choose_spec⟩,
     fun ⟨u, hu⟩ a ↦ ⟨u a, hu a⟩⟩
 
-/-- Every field of `sobolevFields s` is square integrable, whatever the order `s`. -/
+/-- Every field of {lean}`sobolevFields s` is square integrable, whatever the order {lean}`s`. -/
 theorem memLp_of_mem_sobolevFields {s : ℝ} {y : ℂ → EuclideanSpace ℝ (Fin 4)}
     (hy : y ∈ sobolevFields s) : MemLp y 2 volume :=
   memLp_piLp_iff.2 fun i ↦ memLp_of_mem_realSobolevFunctions (mem_sobolevFields.1 hy i)
 
 open BesselPotentialSpace in
-/-- A real field whose four coordinates are represented by `v : Fin 4 → H^s(ℂ)`, `s ≥ 0`, is
-square integrable. -/
+/-- A real field whose four coordinates are represented by
+$`v : \operatorname{Fin} 4 \to H^s(\mathbb{C})`, $`s \ge 0`, is square integrable. -/
 theorem memLp_of_forall_inclusionLp_ae_eq {s : ℝ} (hs : 0 ≤ s)
     {y : ℂ → EuclideanSpace ℝ (Fin 4)} {v : Fin 4 → H^{s}(ℂ)}
     (hv : ∀ a, ⇑(inclusionLp hs (v a)) =ᵐ[volume] fun z ↦ (y z a : ℂ)) : MemLp y 2 volume :=
   memLp_of_mem_sobolevFields ((mem_sobolevFields_iff_exists_inclusionLp_ae_eq hs).2 ⟨v, hv⟩)
 
 open BesselPotentialSpace in
-/-- A real field whose four coordinates are represented by `v : Fin 4 → H^s(ℂ)`, `s ≥ 0`, has
-`L²` norm at most `4 ‖v‖`. -/
+/-- A real field whose four coordinates are represented by
+$`v : \operatorname{Fin} 4 \to H^s(\mathbb{C})`, $`s \ge 0`, has $`L^2` norm at most $`4 \|v\|`. -/
 theorem eLpNorm_le_of_forall_inclusionLp_ae_eq {s : ℝ} (hs : 0 ≤ s)
     {y : ℂ → EuclideanSpace ℝ (Fin 4)} {v : Fin 4 → H^{s}(ℂ)}
     (hv : ∀ a, ⇑(inclusionLp hs (v a)) =ᵐ[volume] fun z ↦ (y z a : ℂ)) :
@@ -411,13 +434,13 @@ theorem eLpNorm_le_of_forall_inclusionLp_ae_eq {s : ℝ} (hs : 0 ≤ s)
           ENNReal.ofReal_mul (by norm_num)]
         norm_num
 
-/-- A field lies in `sobolevFields 0` exactly when it is square integrable. -/
+/-- A field lies in {lean}`sobolevFields 0` exactly when it is square integrable. -/
 @[simp]
 theorem mem_sobolevFields_zero_iff {y : ℂ → EuclideanSpace ℝ (Fin 4)} :
     y ∈ sobolevFields 0 ↔ MemLp y 2 volume := by
   simp [mem_sobolevFields, memLp_piLp_iff]
 
-/-- The section `2 (y₂ + i y₃)` of a field of `sobolevFields s` is square integrable. -/
+/-- The section $`2 (y_2 + i y_3)` of a field of {lean}`sobolevFields s` is square integrable. -/
 theorem memLp_sectionValue_of_mem_sobolevFields {s : ℝ} {y : ℂ → EuclideanSpace ℝ (Fin 4)}
     (hy : y ∈ sobolevFields s) : MemLp (sectionValue y) 2 volume := by
   have h₂ := memLp_of_mem_realSobolevFunctions (mem_sobolevFields.1 hy 2)
@@ -431,15 +454,15 @@ theorem sobolevFields_mono {s s' : ℝ} (h : s' ≤ s) : sobolevFields s ≤ sob
   fun _ hy ↦ mem_sobolevFields.2 fun i ↦
     realSobolevFunctions_mono (by norm_num) (by norm_num) h (mem_sobolevFields.1 hy i)
 
-/-- Membership in `sobolevFields s` is invariant under almost-everywhere equality. -/
+/-- Membership in {lean}`sobolevFields s` is invariant under almost-everywhere equality. -/
 theorem mem_sobolevFields_of_ae_eq {s : ℝ} {y y' : ℂ → EuclideanSpace ℝ (Fin 4)}
     (hy : y ∈ sobolevFields s) (h : y =ᵐ[volume] y') : y' ∈ sobolevFields s :=
   mem_sobolevFields.2 fun i ↦ mem_realSobolevFunctions_of_ae_eq (mem_sobolevFields.1 hy i)
     (h.mono fun z hz ↦ by simp only [hz])
 
-/-- **Fields in every Sobolev space are smooth almost everywhere.** A field lying in
-`sobolevFields k` for every `k` agrees almost everywhere with a smooth field, by the Sobolev
-embedding applied to each coordinate. -/
+/-- *Fields in every Sobolev space are smooth almost everywhere.* A field lying in
+{forward_lean}`sobolevFields k` for every $`k` agrees almost everywhere with a smooth field, by the
+Sobolev embedding applied to each coordinate. -/
 theorem exists_contDiff_ae_eq_of_forall_mem_sobolevFields {y : ℂ → EuclideanSpace ℝ (Fin 4)}
     (hy : ∀ k : ℕ, y ∈ sobolevFields k) :
     ∃ y' : ℂ → EuclideanSpace ℝ (Fin 4), ContDiff ℝ ∞ y' ∧ y =ᵐ[volume] y' := by
@@ -451,7 +474,7 @@ theorem exists_contDiff_ae_eq_of_forall_mem_sobolevFields {y : ℂ → Euclidean
   ext i
   simp [hz i]
 
-/-- For `n + 1 < s`, a continuous variation in `H^s` is `C^n`, by the Sobolev embedding of each
+/-- For $`n + 1 < s`, a continuous variation in $`H^s` is $`C^n`, by the Sobolev embedding of each
 coordinate. -/
 theorem contDiff_of_mem_sobolevFields {s : ℝ} {n : ℕ} (hs : n + 1 < s)
     {y : ℂ → EuclideanSpace ℝ (Fin 4)} (hy : y ∈ sobolevFields s) (hyc : Continuous y) :
@@ -466,9 +489,9 @@ theorem mem_sobolevFields_of_hasCompactSupport {y : ℂ → EuclideanSpace ℝ (
   mem_sobolevFields.2 fun i ↦ mem_realSobolevFunctions_of_hasCompactSupport
     (contDiff_euclidean.1 hy i) (hc.comp_left (g := fun v : EuclideanSpace ℝ (Fin 4) ↦ v i) rfl) s
 
-/-- **`Cᵏ` fields with square-integrable derivatives are Sobolev fields.** A field of class `Cᵏ`
-whose classical derivatives through order `k` are square integrable lies in `H^k(ℂ; ℝ⁴)`,
-coordinate by coordinate. -/
+/-- *$`C^k` fields with square-integrable derivatives are Sobolev fields.* A field of class $`C^k`
+whose classical derivatives through order {lean}`k` are square integrable lies in
+$`H^k(\mathbb{C}; \mathbb{R}^4)`, coordinate by coordinate. -/
 theorem mem_sobolevFields_of_contDiff {k : ℕ} {y : ℂ → EuclideanSpace ℝ (Fin 4)}
     (hy : ContDiff ℝ k y) (hmem : ∀ i ≤ k, MemLp (iteratedFDeriv ℝ i y) 2 volume) :
     y ∈ sobolevFields k :=
@@ -478,9 +501,9 @@ theorem mem_sobolevFields_of_contDiff {k : ℕ} {y : ℂ → EuclideanSpace ℝ 
       ENNReal.ofNat_ne_top (L.contDiff.comp hy) fun i hi ↦
         L.memLp_iteratedFDeriv_comp_left hy (by exact_mod_cast hi) (hmem i hi)
 
-/-- **Decay of continuous Sobolev fields.** For `s > 1`, a continuous field in `sobolevFields s`
-tends to zero at infinity: by Sobolev embedding each coordinate agrees almost everywhere with a
-continuous function vanishing at infinity, hence everywhere. -/
+/-- *Decay of continuous Sobolev fields.* For $`s > 1`, a continuous field in
+{lean}`sobolevFields s` tends to zero at infinity: by Sobolev embedding each coordinate agrees
+almost everywhere with a continuous function vanishing at infinity, hence everywhere. -/
 theorem tendsto_cocompact_of_mem_sobolevFields {s : ℝ} (hs : 1 < s)
     {y : ℂ → EuclideanSpace ℝ (Fin 4)} (hy : y ∈ sobolevFields s) (hcont : Continuous y) :
     Tendsto y (cocompact ℂ) (𝓝 0) := by
@@ -490,9 +513,9 @@ theorem tendsto_cocompact_of_mem_sobolevFields {s : ℝ} (hs : 1 < s)
       (mem_sobolevFields.1 hy i) ((PiLp.continuous_apply 2 _ i).comp hcont)
   simpa [Function.comp_def] using ((PiLp.continuous_toLp 2 _).tendsto 0).comp h
 
-/-- **`Cⁿ` representatives of Sobolev fields.** For `s > n + 1`, a field in `sobolevFields s`
-agrees almost everywhere with a `Cⁿ` field, which lies in `sobolevFields s` as well
-(`mem_sobolevFields_of_ae_eq`). -/
+/-- *$`C^n` representatives of Sobolev fields.* For $`s > n + 1`, a field in {lean}`sobolevFields s`
+agrees almost everywhere with a $`C^n` field, which lies in {lean}`sobolevFields s` as well
+({name}`mem_sobolevFields_of_ae_eq`). -/
 theorem exists_contDiff_ae_eq_of_mem_sobolevFields {s : ℝ} {n : ℕ} (hs : n + 1 < s)
     {y : ℂ → EuclideanSpace ℝ (Fin 4)} (hy : y ∈ sobolevFields s) :
     ∃ y' : ℂ → EuclideanSpace ℝ (Fin 4), ContDiff ℝ n y' ∧ y =ᵐ[volume] y' := by
@@ -504,8 +527,9 @@ theorem exists_contDiff_ae_eq_of_mem_sobolevFields {s : ℝ} {n : ℕ} (hs : n +
   ext i
   simpa using hz i
 
-/-- **Bounded derivatives of continuous Sobolev fields.** For `s > n + 1`, every coordinate of a
-continuous field in `sobolevFields s` has bounded `n`-th derivative on the whole plane. -/
+/-- *Bounded derivatives of continuous Sobolev fields.* For $`s > n + 1`, every coordinate of a
+continuous field in {lean}`sobolevFields s` has bounded {lean}`n`-th derivative on the whole plane.
+-/
 theorem exists_norm_iteratedFDeriv_apply_le_of_mem_sobolevFields {s : ℝ} {n : ℕ} (hs : n + 1 < s)
     {y : ℂ → EuclideanSpace ℝ (Fin 4)} (hy : y ∈ sobolevFields s) (hcont : Continuous y)
     (i : Fin 4) : ∃ C, ∀ z, ‖iteratedFDeriv ℝ n (fun z ↦ y z i) z‖ ≤ C :=
@@ -515,27 +539,28 @@ theorem exists_norm_iteratedFDeriv_apply_le_of_mem_sobolevFields {s : ℝ} {n : 
 
 /-! ### The affine field space -/
 
-/-- The affine space `A_m^s = referenceField f m + sobolevFields s` of framed degree-`m` plane
-vortex fields, whose direction is `L² ∩ H^s` (all of `H^s` when `s ≥ 0`). It does not depend on
-the cutoff `f` (`framedFieldSpace_eq`). -/
+/-- The affine space
+$`A_m^s = \operatorname{referenceField}(f, m) + \operatorname{sobolevFields}(s)` of framed
+degree-{lean}`m` plane vortex fields, whose direction is $`L^2 \cap H^s` (all of $`H^s` when
+$`s \ge 0`). It does not depend on the cutoff {lean}`f` ({forward}`framedFieldSpace_eq`). -/
 def framedFieldSpace (f : ContDiffBump (0 : ℝ)) (m : ℕ) (s : ℝ) :
     AffineSubspace ℝ (ℂ → EuclideanSpace ℝ (Fin 4)) :=
   AffineSubspace.mk' (referenceField f m) (sobolevFields s)
 
-/-- A field lies in `A_m^s` exactly when its difference from the reference field lies in
-`sobolevFields s`. -/
+/-- A field lies in $`A_m^s` exactly when its difference from the reference field lies in
+{lean}`sobolevFields s`. -/
 theorem mem_framedFieldSpace {f : ContDiffBump (0 : ℝ)} {m : ℕ} {s : ℝ}
     {x : ℂ → EuclideanSpace ℝ (Fin 4)} :
     x ∈ framedFieldSpace f m s ↔ x - referenceField f m ∈ sobolevFields s :=
   AffineSubspace.mem_mk'
 
-/-- The space `A_m^s` is modeled on `sobolevFields s`. -/
+/-- The space $`A_m^s` is modeled on {lean}`sobolevFields s`. -/
 @[simp]
 theorem direction_framedFieldSpace (f : ContDiffBump (0 : ℝ)) (m : ℕ) (s : ℝ) :
     (framedFieldSpace f m s).direction = sobolevFields s :=
   AffineSubspace.direction_mk' _ _
 
-/-- The reference field is a framed field of degree `m`. -/
+/-- The reference field is a framed field of degree {lean}`m`. -/
 theorem referenceField_mem_framedFieldSpace (f : ContDiffBump (0 : ℝ)) (m : ℕ) (s : ℝ) :
     referenceField f m ∈ framedFieldSpace f m s :=
   AffineSubspace.self_mem_mk' _ _
@@ -563,7 +588,7 @@ theorem vacuumField_mem_framedFieldSpace (f : ContDiffBump (0 : ℝ)) (s : ℝ) 
 
 /-! ### Behaviour at infinity -/
 
-/-- For `s > 1`, a continuous field in `A_m^s` tends to the reference field at infinity. -/
+/-- For $`s > 1`, a continuous field in $`A_m^s` tends to the reference field at infinity. -/
 theorem tendsto_sub_referenceField {f : ContDiffBump (0 : ℝ)} {m : ℕ} {s : ℝ} (hs : 1 < s)
     {x : ℂ → EuclideanSpace ℝ (Fin 4)} (hx : x ∈ framedFieldSpace f m s)
     (hcont : Continuous x) :
@@ -571,8 +596,8 @@ theorem tendsto_sub_referenceField {f : ContDiffBump (0 : ℝ)} {m : ℕ} {s : �
   tendsto_cocompact_of_mem_sobolevFields hs (mem_framedFieldSpace.1 hx)
     (hcont.sub (contDiff_referenceField f m).continuous)
 
-/-- **End framing.** For `s > 1`, the section of a continuous field in `A_m^s` times the inverse
-winding phase `(z / |z|)^(-m)` tends to one at infinity. -/
+/-- *End framing.* For $`s > 1`, the section of a continuous field in $`A_m^s` times the inverse
+winding phase $`(z / |z|)^{-m}` tends to one at infinity. -/
 theorem tendsto_sectionValue_mul_inv_pow {f : ContDiffBump (0 : ℝ)} {m : ℕ} {s : ℝ}
     (hs : 1 < s) {x : ℂ → EuclideanSpace ℝ (Fin 4)} (hx : x ∈ framedFieldSpace f m s)
     (hcont : Continuous x) :
@@ -597,16 +622,16 @@ theorem tendsto_sectionValue_mul_inv_pow {f : ContDiffBump (0 : ℝ)} {m : ℕ} 
   rw [referenceSection_eq_phase f m hz2, sub_mul, mul_inv_cancel₀ hphase]
   ring
 
-/-- For `s > 1`, the squared modulus `|α|² = 4 (p² + q²)` of a continuous field in `A_m^s`
-tends to one at infinity. -/
+/-- For $`s > 1`, the squared modulus $`|\alpha|^2 = 4 (p^2 + q^2)` of a continuous field in
+$`A_m^s` tends to one at infinity. -/
 theorem tendsto_normSq_of_mem_framedFieldSpace {f : ContDiffBump (0 : ℝ)} {m : ℕ} {s : ℝ}
     (hs : 1 < s) {x : ℂ → EuclideanSpace ℝ (Fin 4)} (hx : x ∈ framedFieldSpace f m s)
     (hcont : Continuous x) :
     Tendsto (fun z ↦ 4 * (x z 2 ^ 2 + x z 3 ^ 2)) (cocompact ℂ) (𝓝 1) :=
   tendsto_normSq_of_tendsto_sectionValue_mul_inv_pow (tendsto_sectionValue_mul_inv_pow hs hx hcont)
 
-/-- **Fields in `A_m^s` are `Cⁿ` above the threshold** `s > n + 1`. A continuous field lying in
-`A_m^s` is of class `Cⁿ`, by the Sobolev embedding of `H^s(ℂ)` into `Cⁿ`. -/
+/-- *Fields in $`A_m^s` are $`C^n` above the threshold* $`s > n + 1`. A continuous field lying in
+$`A_m^s` is of class $`C^n`, by the Sobolev embedding of $`H^s(\mathbb{C})` into $`C^n`. -/
 theorem contDiff_of_mem_framedFieldSpace {f : ContDiffBump (0 : ℝ)} {m n : ℕ} {s : ℝ}
     (hs : n + 1 < s) {x : ℂ → EuclideanSpace ℝ (Fin 4)} (hx : Continuous x)
     (hmem : x ∈ framedFieldSpace f m s) : ContDiff ℝ n x := by
@@ -614,9 +639,9 @@ theorem contDiff_of_mem_framedFieldSpace {f : ContDiffBump (0 : ℝ)} {m n : ℕ
     (hx.sub (contDiff_referenceField f m).continuous)).add
     ((contDiff_referenceField f m).of_le (by exact_mod_cast le_top))
 
-/-- **Bounded derivatives in the affine field space.** For `s > n + 1`, each coordinate of a
-continuous field in `A_m^s` has bounded `n`-th derivative on the whole plane: the reference field
-has bounded derivatives, and so has the defect, by the Sobolev embedding. -/
+/-- *Bounded derivatives in the affine field space.* For $`s > n + 1`, each coordinate of a
+continuous field in $`A_m^s` has bounded {lean}`n`-th derivative on the whole plane: the reference
+field has bounded derivatives, and so has the defect, by the Sobolev embedding. -/
 theorem exists_norm_iteratedFDeriv_le_of_mem_framedFieldSpace {f : ContDiffBump (0 : ℝ)}
     {m n : ℕ} {s : ℝ} (hs : n + 1 < s) {x : ℂ → EuclideanSpace ℝ (Fin 4)} (hx : Continuous x)
     (hmem : x ∈ framedFieldSpace f m s) (i : Fin 4) :
@@ -637,7 +662,7 @@ theorem exists_norm_iteratedFDeriv_le_of_mem_framedFieldSpace {f : ContDiffBump 
   rw [hsplit, iteratedFDeriv_add_apply hyd.contDiffAt href.contDiffAt]
   exact (norm_add_le _ _).trans (add_le_add (hC₁ z) (hC₂ z))
 
-/-- For `s > 1`, the section of a continuous field in `A_m^s` is nonzero somewhere, since its
+/-- For $`s > 1`, the section of a continuous field in $`A_m^s` is nonzero somewhere, since its
 squared modulus tends to one at infinity. -/
 theorem exists_sectionValue_ne_zero_of_mem_framedFieldSpace {f : ContDiffBump (0 : ℝ)} {m : ℕ}
     {s : ℝ} (hs : 1 < s) {x : ℂ → EuclideanSpace ℝ (Fin 4)} (hx : x ∈ framedFieldSpace f m s)
@@ -646,8 +671,8 @@ theorem exists_sectionValue_ne_zero_of_mem_framedFieldSpace {f : ContDiffBump (0
     ((tendsto_normSq_of_mem_framedFieldSpace hs hx hcont).eventually_ne one_ne_zero).exists
   exact ⟨z, fun h ↦ hz (by rw [(sectionValue_eq_zero_iff x z).1 h]; norm_num)⟩
 
-/-- **The modulus bound in the affine field space.** For `s > 1`, every vortex in `A_m^s` with
-continuous connection and `C²` section satisfies `|α| ≤ 1` everywhere. -/
+/-- *The modulus bound in the affine field space.* For $`s > 1`, every vortex in $`A_m^s` with
+continuous connection and $`C^2` section satisfies $`|\alpha| \le 1` everywhere. -/
 theorem normSq_le_one_of_mem_framedFieldSpace {f : ContDiffBump (0 : ℝ)} {m : ℕ} {s : ℝ}
     (hs : 1 < s) {x : ℂ → EuclideanSpace ℝ (Fin 4)} (hx : x ∈ framedFieldSpace f m s)
     (hb₁ : Continuous (fun w ↦ x w 0)) (hb₂ : Continuous (fun w ↦ x w 1))
@@ -661,7 +686,7 @@ theorem normSq_le_one_of_mem_framedFieldSpace {f : ContDiffBump (0 : ℝ)} {m : 
   exact normSq_le_one_of_tendsto hp hq hsol
     (tendsto_normSq_of_mem_framedFieldSpace hs hx hcont) z
 
-/-- A continuous field of the affine space `A_m^s`, `s > 1`, is bounded: it tends to the
+/-- A continuous field of the affine space $`A_m^s`, $`s > 1`, is bounded: it tends to the
 reference field at infinity, and the reference field is bounded. -/
 theorem exists_norm_le_of_mem_framedFieldSpace {f : ContDiffBump (0 : ℝ)} {m : ℕ} {s : ℝ}
     (hs : 1 < s) {x : ℂ → EuclideanSpace ℝ (Fin 4)} (hx : x ∈ framedFieldSpace f m s)
@@ -682,27 +707,27 @@ theorem exists_norm_le_of_mem_framedFieldSpace {f : ContDiffBump (0 : ℝ)} {m :
   calc ‖x z‖ = ‖(x z - referenceField f m z) + referenceField f m z‖ := by rw [sub_add_cancel]
     _ ≤ D + √(∑ i, B i ^ 2) := (norm_add_le _ _).trans (add_le_add (hD _ ⟨z, rfl⟩) (href z))
 
-/-! ### Fields in every `A_m^k` -/
+/-! ### Fields in every $`A_m^k` -/
 
-/-- **Fields in every `A_m^k` are smooth.** A continuous field lying in `A_m^k` for every `k` is
-smooth, by the Sobolev embedding of `H^(k+2)(ℂ)` into `C^k`. -/
+/-- *Fields in every $`A_m^k` are smooth.* A continuous field lying in $`A_m^k` for every $`k` is
+smooth, by the Sobolev embedding of $`H^{k+2}(\mathbb{C})` into $`C^k`. -/
 theorem contDiff_of_forall_mem_framedFieldSpace {f : ContDiffBump (0 : ℝ)} {m : ℕ}
     {x : ℂ → EuclideanSpace ℝ (Fin 4)} (hx : Continuous x)
     (hmem : ∀ k : ℕ, x ∈ framedFieldSpace f m k) : ContDiff ℝ ∞ x :=
   contDiff_infty.2 fun n ↦
     contDiff_of_mem_framedFieldSpace (by push_cast; linarith) hx (hmem (n + 2))
 
-/-- A continuous field lying in `A_m^k` for every `k` has `|α|² = 4 (p² + q²) → 1` at infinity
-(`tendsto_normSq_of_mem_framedFieldSpace` in `A_m^2`). -/
+/-- A continuous field lying in $`A_m^k` for every $`k` has $`|\alpha|^2 = 4 (p^2 + q^2) \to 1` at
+infinity ({name}`tendsto_normSq_of_mem_framedFieldSpace` in $`A_m^2`). -/
 theorem tendsto_normSq_of_forall_mem_framedFieldSpace {f : ContDiffBump (0 : ℝ)} {m : ℕ}
     {x : ℂ → EuclideanSpace ℝ (Fin 4)} (hx : Continuous x)
     (hmem : ∀ k : ℕ, x ∈ framedFieldSpace f m k) :
     Tendsto (fun z ↦ 4 * (x z 2 ^ 2 + x z 3 ^ 2)) (cocompact ℂ) (𝓝 1) :=
   tendsto_normSq_of_mem_framedFieldSpace one_lt_two (by exact_mod_cast hmem 2) hx
 
-/-- A continuous field lying in `A_m^k` for every `k` has bounded derivatives of every order:
-each coordinate has bounded `n`-th derivative on the whole plane
-(`exists_norm_iteratedFDeriv_le_of_mem_framedFieldSpace` in `A_m^(n+2)`). -/
+/-- A continuous field lying in $`A_m^k` for every $`k` has bounded derivatives of every order:
+each coordinate has bounded {lean}`n`-th derivative on the whole plane
+({name}`exists_norm_iteratedFDeriv_le_of_mem_framedFieldSpace` in $`A_m^{n+2}`). -/
 theorem exists_norm_iteratedFDeriv_le_of_forall_mem_framedFieldSpace {f : ContDiffBump (0 : ℝ)}
     {m : ℕ} {x : ℂ → EuclideanSpace ℝ (Fin 4)} (hx : Continuous x)
     (hmem : ∀ k : ℕ, x ∈ framedFieldSpace f m k) (i : Fin 4) (n : ℕ) :
@@ -710,9 +735,9 @@ theorem exists_norm_iteratedFDeriv_le_of_forall_mem_framedFieldSpace {f : ContDi
   exists_norm_iteratedFDeriv_le_of_mem_framedFieldSpace (by push_cast; linarith) hx (hmem (n + 2))
     i
 
-/-- **Exponentially decaying fields lie in every `A_m^s`.** A smooth field `x` such that every
-derivative of `x - x_ref` is `O(exp (-c |z|))` at infinity, for some `c > 0`, lies in the affine
-Sobolev space `A_m^s` for every real `s`. -/
+/-- *Exponentially decaying fields lie in every $`A_m^s`.* A smooth field {lean}`x` such that every
+derivative of $`x - x_{\mathrm{ref}}` is $`O(\exp(-c |z|))` at infinity, for some $`c > 0`, lies in
+the affine Sobolev space $`A_m^s` for every real {lean}`s`. -/
 theorem mem_framedFieldSpace_of_isBigO_iteratedFDeriv_sub_referenceField
     {f : ContDiffBump (0 : ℝ)} {m : ℕ} {x : ℂ → EuclideanSpace ℝ (Fin 4)} (hx : ContDiff ℝ ∞ x)
     {c : ℝ} (hc : 0 < c)
@@ -730,8 +755,8 @@ theorem mem_framedFieldSpace_of_isBigO_iteratedFDeriv_sub_referenceField
     hc ((EuclideanSpace.proj i : EuclideanSpace ℝ (Fin 4) →L[ℝ] ℝ).isBigO_iteratedFDeriv_comp_left
       hy (by exact_mod_cast le_top) (hdec n)) 2 two_ne_zero
 
-/-- **Classical fields of `A_m^k`.** If `x` lies in `A_m^k` and `w - x` is of class `Cᵏ` with
-square-integrable derivatives through order `k`, then `w` lies in `A_m^k`. -/
+/-- *Classical fields of $`A_m^k`.* If {lean}`x` lies in $`A_m^k` and $`w - x` is of class $`C^k`
+with square-integrable derivatives through order {lean}`k`, then {lean}`w` lies in $`A_m^k`. -/
 theorem mem_framedFieldSpace_of_memLp_iteratedFDeriv_sub {f : ContDiffBump (0 : ℝ)} {m k : ℕ}
     {x w : ℂ → EuclideanSpace ℝ (Fin 4)}
     (hx : x ∈ framedFieldSpace f m k) (hw : ContDiff ℝ k (w - x))

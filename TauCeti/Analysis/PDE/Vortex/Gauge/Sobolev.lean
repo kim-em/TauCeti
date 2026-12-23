@@ -9,58 +9,72 @@ public import TauCeti.Analysis.PDE.Vortex.Dilation.Basic
 public import TauCeti.Analysis.PDE.Vortex.EquationMap
 import TauCeti.Analysis.PDE.Vortex.Dilation.GaugeAdjoint
 import TauCeti.MeasureTheory.Function.Lp.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The deformation complex of the plane vortex equation on the Sobolev scale
 
-A field `x = (b₁, b₂, p, q)` of the affine space `A_m^(k+1) = x_m + H^(k+1)(ℂ)⁴`
-(`TauCeti.Vortex.framedFieldSpace`) represents the connection `a = i (b₁ ds + b₂ dt)` and the
-section `α = 2 (p + i q)`. Its deformation complex consists of the infinitesimal action
-`d₀ = TauCeti.Vortex.gaugeDirection x` of the gauge group, sending a real phase `g` to
-`(-∂₁ g, -∂₂ g, -q g, p g)`, and the linearized equation `d₁ = TauCeti.Vortex.linearizedEquation x`,
-and the gauge-fixed operator `L_x = d₀* ⊕ d₁` (`TauCeti.Vortex.gaugeFixedOperator x`) puts the
-formal adjoint `d₀* = TauCeti.Vortex.gaugeAdjoint x` in front of `d₁`.
-`TauCeti.Analysis.PDE.Vortex.EquationMap` realizes `d₁` as a bounded operator
-`TauCeti.Vortex.sobolevLinearizedEquation : H^(k+1)(ℂ)⁴ → H^k(ℂ)³` on the complexified coordinates
-of variations. This file realizes the rest of the complex, for every integer `k ≥ 1`:
+A field $`x = (b_1, b_2, p, q)` of the affine space $`A_m^{k+1} = x_m + H^{k+1}(\mathbb{C})^4`
+({name}`TauCeti.Vortex.framedFieldSpace`) represents the connection $`a = i (b_1\, ds + b_2\, dt)`
+and the section $`\alpha = 2 (p + i q)`. Its deformation complex consists of the infinitesimal
+action {forward_lean}`d₀ = TauCeti.Vortex.gaugeDirection x` of the gauge group, sending a real phase
+$`g` to $`(-\partial_1 g, -\partial_2 g, -q g, p g)`, and the linearized equation
+{forward_lean}`d₁ = TauCeti.Vortex.linearizedEquation x`, and the gauge-fixed operator
+$`L_x = d_0^* \oplus d_1` ({forward_lean}`TauCeti.Vortex.gaugeFixedOperator x`) puts the formal
+adjoint $`d_0^*` = {forward_lean (ns := TauCeti.Vortex)}`TauCeti.Vortex.gaugeAdjoint x` in front of
+$`d_1`. {module}`TauCeti.Analysis.PDE.Vortex.EquationMap` realizes $`d_1` as a bounded operator
+{name}`TauCeti.Vortex.sobolevLinearizedEquation`,
+$`H^{k+1}(\mathbb{C})^4 \to H^k(\mathbb{C})^3`, on the complexified coordinates of variations.
+This file realizes the rest of the complex, for every integer $`k \ge 1`:
 
-* `sobolevGaugeDirection f m hk y : H^(k+2)(ℂ) → H^(k+1)(ℂ)⁴`, the infinitesimal gauge action at
-  `x_m + y`. Its zeroth-order part multiplies by the coordinates of `x_m + y` without losing a
-  derivative (`TauCeti.Vortex.fieldMulOrderPreservingCLM`), because `H^(k+1)(ℂ)` is an algebra.
-* `sobolevCoupledGaugeAdjoint f m c hk y : H^(k+1)(ℂ)⁴ → H^k(ℂ)`, the gauge-fixing row
-  `∂₁ h₀ + ∂₂ h₁ + c ((x_m + y)₂ h₃ - (x_m + y)₃ h₂)` at coupling `c` (row `0` of
-  `TauCeti.Vortex.coupledGaugeFixedOperator c`), and its case `c = 1`,
-  `sobolevGaugeAdjoint f m hk y`, the formal adjoint of `d₀`.
-* `sobolevScaleGaugeFixedOperator f m hk y : H^(k+1)(ℂ)⁴ → H^k(ℂ)⁴`, the gauge-fixed operator
-  `d₀* ⊕ d₁`. This is not `TauCeti.Vortex.sobolevGaugeFixedOperator` of
-  `TauCeti.Analysis.PDE.Vortex.Sobolev.Realization`, the realization `H¹(ℂ)⁴ → L²(ℂ; ℝ⁴)` with an
-  `L∞` coefficient whose kernel is finite-dimensional with closed range at a vortex; no such
-  Fredholm property is proved here for the operator on the Sobolev scale.
+* {forward}`TauCeti.Vortex.sobolevGaugeDirection` at f, m, hk, y,
+  $`H^{k+2}(\mathbb{C}) \to H^{k+1}(\mathbb{C})^4`, the infinitesimal gauge action at
+  $`x_m + y`. Its zeroth-order part multiplies by the coordinates of $`x_m + y` without losing a
+  derivative ({name}`TauCeti.Vortex.fieldMulOrderPreservingCLM`), because $`H^{k+1}(\mathbb{C})` is
+  an algebra.
+* {forward}`TauCeti.Vortex.sobolevCoupledGaugeAdjoint` at f, m, c, hk, y,
+  $`H^{k+1}(\mathbb{C})^4 \to H^k(\mathbb{C})`, the gauge-fixing row
+  $`\partial_1 h_0 + \partial_2 h_1 + c\,((x_m + y)_2 h_3 - (x_m + y)_3 h_2)` at coupling $`c` (row
+  $`0` of {forward_lean}`TauCeti.Vortex.coupledGaugeFixedOperator c`), and its case $`c = 1`,
+  {forward}`TauCeti.Vortex.sobolevGaugeAdjoint` at f, m, hk, y, the formal adjoint of $`d_0`.
+* {forward}`TauCeti.Vortex.sobolevScaleGaugeFixedOperator` at f, m, hk, y,
+  $`H^{k+1}(\mathbb{C})^4 \to H^k(\mathbb{C})^4`, the gauge-fixed operator
+  $`d_0^* \oplus d_1`. This is not
+  {name (scope := "TauCeti.Analysis.PDE.Vortex.Sobolev.Realization")}`TauCeti.Vortex.sobolevGaugeFixedOperator`
+  of {module -checked}`TauCeti.Analysis.PDE.Vortex.Sobolev.Realization`, the realization
+  $`H^1(\mathbb{C})^4 \to L^2(\mathbb{C}; \mathbb{R}^4)` with an $`L^\infty` coefficient whose
+  kernel is finite-dimensional with closed range at a vortex; no such Fredholm property is proved
+  here for the operator on the Sobolev scale.
 
 On complexified coordinates of real fields these compute the pointwise operators almost everywhere
-(`coeFn_inclusionLp_sobolevGaugeDirection_ae_eq`,
-`coeFn_inclusionLp_sobolevCoupledGaugeAdjoint_ae_eq`, `coeFn_inclusionLp_sobolevGaugeAdjoint_ae_eq`,
-`coeFn_inclusionLp_sobolevScaleGaugeFixedOperator_ae_eq`), as `sobolevLinearizedEquation` does.
+({forward (full := TauCeti.Vortex.coeFn_inclusionLp_sobolevGaugeDirection_ae_eq)}`coeFn_inclusionLp_sobolevGaugeDirection_ae_eq`,
+{forward (full := TauCeti.Vortex.coeFn_inclusionLp_sobolevCoupledGaugeAdjoint_ae_eq)}`coeFn_inclusionLp_sobolevCoupledGaugeAdjoint_ae_eq`,
+{forward (full := TauCeti.Vortex.coeFn_inclusionLp_sobolevGaugeAdjoint_ae_eq)}`coeFn_inclusionLp_sobolevGaugeAdjoint_ae_eq`,
+{forward (full := TauCeti.Vortex.coeFn_inclusionLp_sobolevScaleGaugeFixedOperator_ae_eq)}`coeFn_inclusionLp_sobolevScaleGaugeFixedOperator_ae_eq`),
+as {forward_lean (ns := TauCeti.Vortex)}`sobolevLinearizedEquation` does.
 
-**The complex.** At a vortex the two maps compose to zero: if the coordinates `y` of a `C¹` field
-`x_m + y` are a zero of the Sobolev equation map `TauCeti.Vortex.sobolevEquation`, then
-`d₁ ∘ d₀ = 0` as an operator `H^(k+2)(ℂ) → H^k(ℂ)³`
-(`sobolevLinearizedEquation_comp_sobolevGaugeDirection_eq_zero`). Both sides are continuous, so it
-suffices to test real Schwartz phases, where this is the pointwise identity
-`TauCeti.Vortex.linearizedEquation_gaugeDirection_eq_zero`. So at every such vortex
-`H^(k+2)(ℂ) → H^(k+1)(ℂ)⁴ → H^k(ℂ)³` is a complex, the infinitesimal gauge directions lie in the
-kernel of the linearized equation. The composite `d₀* d₀` is almost everywhere the gauge Laplacian
-`-Δ + (p² + q²)` (`coeFn_inclusionLp_sobolevGaugeAdjoint_sobolevGaugeDirection_ae_eq`), the
-Schrödinger operator that linearizes the Coulomb condition `d₀* (u · x - x) = 0` at the identity
-of the gauge group.
+*The complex.* At a vortex the two maps compose to zero: if the coordinates $`y` of a $`C^1` field
+$`x_m + y` are a zero of the Sobolev equation map {name}`TauCeti.Vortex.sobolevEquation`, then
+$`d_1 \circ d_0 = 0` as an operator $`H^{k+2}(\mathbb{C}) \to H^k(\mathbb{C})^3`
+({forward (full := TauCeti.Vortex.sobolevLinearizedEquation_comp_sobolevGaugeDirection_eq_zero)}`sobolevLinearizedEquation_comp_sobolevGaugeDirection_eq_zero`).
+Both sides are continuous, so it suffices to test real Schwartz phases, where this is the pointwise
+identity {name}`TauCeti.Vortex.linearizedEquation_gaugeDirection_eq_zero`. So at every such vortex
+$`H^{k+2}(\mathbb{C}) \to H^{k+1}(\mathbb{C})^4 \to H^k(\mathbb{C})^3` is a complex, the
+infinitesimal gauge directions lie in the kernel of the linearized equation. The composite
+$`d_0^* d_0` is almost everywhere the gauge Laplacian $`-\Delta + (p^2 + q^2)`
+({forward (full := TauCeti.Vortex.coeFn_inclusionLp_sobolevGaugeAdjoint_sobolevGaugeDirection_ae_eq)}`coeFn_inclusionLp_sobolevGaugeAdjoint_sobolevGaugeDirection_ae_eq`),
+the Schrödinger operator that linearizes the Coulomb condition $`d_0^* (u \cdot x - x) = 0` at the
+identity of the gauge group.
 
-The hypotheses ask for `C¹` components wherever an operator differentiates them, because the
+The hypotheses ask for $`C^1` components wherever an operator differentiates them, because the
 comparison with the pointwise operators goes through classical derivatives; no Leibniz rule for
-products in `H^(k+1)(ℂ)` is used.
+products in $`H^{k+1}(\mathbb{C})` is used.
 
 ## References
 
-* A. Jaffe and C. H. Taubes, *Vortices and Monopoles*, Progress in Physics 2, Birkhäuser, 1980,
+* A. Jaffe and C. H. Taubes, _Vortices and Monopoles_, Progress in Physics 2, Birkhäuser, 1980,
   Chapter III.
 -/
 
@@ -78,12 +92,12 @@ variable {f : ContDiffBump (0 : ℝ)} {m k : ℕ}
 /-! ### The infinitesimal gauge action -/
 
 variable (f m) in
-/-- **The infinitesimal gauge action between Sobolev spaces.** For `k ≥ 1` and complexified
-coordinates `y ∈ H^(k+1)(ℂ)⁴`, the complexified infinitesimal gauge action `d₀`
-(`TauCeti.Vortex.gaugeDirection`) at `x_m + y`, as a bounded operator
-`H^(k+2)(ℂ) → H^(k+1)(ℂ)⁴`: a phase `g` goes to `(-∂₁ g, -∂₂ g, -(x_m + y)₃ g, (x_m + y)₂ g)`.
-On real phases it computes the pointwise action
-(`coeFn_inclusionLp_sobolevGaugeDirection_ae_eq`). -/
+/-- *The infinitesimal gauge action between Sobolev spaces.* For $`k \ge 1` and complexified
+coordinates $`y \in H^{k+1}(\mathbb{C})^4`, the complexified infinitesimal gauge action $`d_0`
+({name}`TauCeti.Vortex.gaugeDirection`) at $`x_m + y`, as a bounded operator
+$`H^{k+2}(\mathbb{C}) \to H^{k+1}(\mathbb{C})^4`: a phase $`g` goes to
+$`(-\partial_1 g, -\partial_2 g, -(x_m + y)_3 g, (x_m + y)_2 g)`. On real phases it computes the
+pointwise action ({forward}`coeFn_inclusionLp_sobolevGaugeDirection_ae_eq`). -/
 def sobolevGaugeDirection (hk : 1 ≤ k) (y : Fin 4 → H^{(k : ℝ) + 1}(ℂ)) :
     H^{(k : ℝ) + 1 + 1}(ℂ) →L[ℂ] (Fin 4 → H^{(k : ℝ) + 1}(ℂ)) :=
   let D (v : ℂ) : H^{(k : ℝ) + 1 + 1}(ℂ) →L[ℂ] H^{(k : ℝ) + 1}(ℂ) :=
@@ -96,28 +110,28 @@ section apply
 
 variable (hk : 1 ≤ k) (y : Fin 4 → H^{(k : ℝ) + 1}(ℂ)) (v : H^{(k : ℝ) + 1 + 1}(ℂ))
 
-/-- The first connection component of `sobolevGaugeDirection`. -/
+/-- The first connection component of {name}`sobolevGaugeDirection`. -/
 @[simp]
 theorem sobolevGaugeDirection_apply_zero :
     sobolevGaugeDirection f m hk y v 0 =
       -lineDerivCLM ENNReal.one_lt_two ENNReal.ofNat_ne_top 1 v :=
   (rfl)
 
-/-- The second connection component of `sobolevGaugeDirection`. -/
+/-- The second connection component of {name}`sobolevGaugeDirection`. -/
 @[simp]
 theorem sobolevGaugeDirection_apply_one :
     sobolevGaugeDirection f m hk y v 1 =
       -lineDerivCLM ENNReal.one_lt_two ENNReal.ofNat_ne_top I v :=
   (rfl)
 
-/-- The real section component of `sobolevGaugeDirection`. -/
+/-- The real section component of {name}`sobolevGaugeDirection`. -/
 @[simp]
 theorem sobolevGaugeDirection_apply_two :
     sobolevGaugeDirection f m hk y v 2 =
       -fieldMulOrderPreservingCLM f m hk y 3 (inclusion (lt_add_one _).le v) :=
   (rfl)
 
-/-- The imaginary section component of `sobolevGaugeDirection`. -/
+/-- The imaginary section component of {name}`sobolevGaugeDirection`. -/
 @[simp]
 theorem sobolevGaugeDirection_apply_three :
     sobolevGaugeDirection f m hk y v 3 =
@@ -126,10 +140,10 @@ theorem sobolevGaugeDirection_apply_three :
 
 end apply
 
-/-- **The Sobolev gauge action computes the pointwise one.** If the coordinates of `u` are almost
-everywhere those of the real field `y`, and `v` is almost everywhere the real `C¹` phase `g`, then
-`sobolevGaugeDirection f m hk u v` is almost everywhere the infinitesimal gauge action
-`gaugeDirection (x_m + y) g`. -/
+/-- *The Sobolev gauge action computes the pointwise one.* If the coordinates of {lean}`u` are
+almost everywhere those of the real field {lean}`y`, and {lean}`v` is almost everywhere the real
+$`C^1` phase {lean}`g`, then {lean}`sobolevGaugeDirection f m hk u v` is almost everywhere the
+infinitesimal gauge action $`\operatorname{gaugeDirection}(x_m + y, g)`. -/
 theorem coeFn_inclusionLp_sobolevGaugeDirection_ae_eq (hk : 1 ≤ k)
     {u : Fin 4 → H^{(k : ℝ) + 1}(ℂ)} {y : ℂ → EuclideanSpace ℝ (Fin 4)}
     (hu : ∀ a, ⇑(inclusionLp (by positivity) (u a)) =ᵐ[volume] fun z ↦ (y z a : ℂ))
@@ -169,11 +183,12 @@ theorem coeFn_inclusionLp_sobolevGaugeDirection_ae_eq (hk : 1 ≤ k)
 /-! ### The adjoint of the gauge action and the gauge-fixed operator -/
 
 variable (f m) in
-/-- **The gauge-fixing row at coupling `c` between Sobolev spaces.** For `k ≥ 1` and complexified
-coordinates `y ∈ H^(k+1)(ℂ)⁴`, the complexified row `d₀*_c` of
-`TauCeti.Vortex.coupledGaugeFixedOperator c` at `x_m + y`, as a bounded operator
-`H^(k+1)(ℂ)⁴ → H^k(ℂ)`: a variation `h` goes to `∂₁ h₀ + ∂₂ h₁ + c ((x_m + y)₂ h₃ - (x_m + y)₃ h₂)`.
-At `c = 1` it is `sobolevGaugeAdjoint`. -/
+/-- *The gauge-fixing row at coupling {lean}`c` between Sobolev spaces.* For $`k \ge 1` and
+complexified coordinates $`y \in H^{k+1}(\mathbb{C})^4`, the complexified row $`d_0^{*}{}_{c}` of
+{lean}`TauCeti.Vortex.coupledGaugeFixedOperator c` at $`x_m + y`, as a bounded operator
+$`H^{k+1}(\mathbb{C})^4 \to H^k(\mathbb{C})`: a variation $`h` goes to
+$`\partial_1 h_0 + \partial_2 h_1 + c\,((x_m + y)_2 h_3 - (x_m + y)_3 h_2)`. At $`c = 1` it is
+{forward}`sobolevGaugeAdjoint`. -/
 def sobolevCoupledGaugeAdjoint (c : ℝ) (hk : 1 ≤ k) (y : Fin 4 → H^{(k : ℝ) + 1}(ℂ)) :
     (Fin 4 → H^{(k : ℝ) + 1}(ℂ)) →L[ℂ] H^{(k : ℝ)}(ℂ) :=
   let D (v : ℂ) (b : Fin 4) : (Fin 4 → H^{(k : ℝ) + 1}(ℂ)) →L[ℂ] H^{(k : ℝ)}(ℂ) :=
@@ -182,7 +197,7 @@ def sobolevCoupledGaugeAdjoint (c : ℝ) (hk : 1 ≤ k) (y : Fin 4 → H^{(k : �
     (fieldMulCLM f m hk y a).comp (proj b)
   D 1 0 + D I 1 + (c : ℂ) • (X 2 3 - X 3 2)
 
-/-- The defining formula of `sobolevCoupledGaugeAdjoint`. -/
+/-- The defining formula of {name}`sobolevCoupledGaugeAdjoint`. -/
 @[simp]
 theorem sobolevCoupledGaugeAdjoint_apply (c : ℝ) (hk : 1 ≤ k) (y h : Fin 4 → H^{(k : ℝ) + 1}(ℂ)) :
     sobolevCoupledGaugeAdjoint f m c hk y h =
@@ -191,10 +206,11 @@ theorem sobolevCoupledGaugeAdjoint_apply (c : ℝ) (hk : 1 ≤ k) (y h : Fin 4 �
         (c : ℂ) • (fieldMulCLM f m hk y 2 (h 3) - fieldMulCLM f m hk y 3 (h 2)) :=
   (rfl)
 
-/-- **The Sobolev gauge-fixing row at coupling `c` computes the pointwise one.** If the
-coordinates of `u` and `w` are almost everywhere those of the real fields `y` and `h`, with the
-connection components `h₀` and `h₁` of class `C¹`, then `sobolevCoupledGaugeAdjoint f m c hk u w`
-is almost everywhere the row `0` of `coupledGaugeFixedOperator c (x_m + y) h`. -/
+/-- *The Sobolev gauge-fixing row at coupling {lean}`c` computes the pointwise one.* If the
+coordinates of {lean}`u` and {lean}`w` are almost everywhere those of the real fields {lean}`y` and
+{lean}`h`, with the connection components $`h_0` and $`h_1` of class $`C^1`, then
+{lean}`sobolevCoupledGaugeAdjoint f m c hk u w` is almost everywhere the row $`0` of
+$`\operatorname{coupledGaugeFixedOperator}(c, x_m + y, h)`. -/
 theorem coeFn_inclusionLp_sobolevCoupledGaugeAdjoint_ae_eq (c : ℝ) (hk : 1 ≤ k)
     {u w : Fin 4 → H^{(k : ℝ) + 1}(ℂ)} {y h : ℂ → EuclideanSpace ℝ (Fin 4)}
     (hu : ∀ a, ⇑(inclusionLp (by positivity) (u a)) =ᵐ[volume] fun z ↦ (y z a : ℂ))
@@ -218,24 +234,24 @@ theorem coeFn_inclusionLp_sobolevCoupledGaugeAdjoint_ae_eq (c : ℝ) (hk : 1 ≤
   ring
 
 variable (f m) in
-/-- **The adjoint of the gauge action between Sobolev spaces.** For `k ≥ 1` and complexified
-coordinates `y ∈ H^(k+1)(ℂ)⁴`, the complexified formal adjoint `d₀*`
-(`TauCeti.Vortex.gaugeAdjoint`) of the infinitesimal gauge action at `x_m + y`, as a bounded
-operator `H^(k+1)(ℂ)⁴ → H^k(ℂ)`: a variation `h` goes to
-`∂₁ h₀ + ∂₂ h₁ + (x_m + y)₂ h₃ - (x_m + y)₃ h₂`. It is the gauge-fixing row
-`sobolevCoupledGaugeAdjoint` at coupling `1`. -/
+/-- *The adjoint of the gauge action between Sobolev spaces.* For $`k \ge 1` and complexified
+coordinates $`y \in H^{k+1}(\mathbb{C})^4`, the complexified formal adjoint $`d_0^*`
+({name}`TauCeti.Vortex.gaugeAdjoint`) of the infinitesimal gauge action at $`x_m + y`, as a bounded
+operator $`H^{k+1}(\mathbb{C})^4 \to H^k(\mathbb{C})`: a variation $`h` goes to
+$`\partial_1 h_0 + \partial_2 h_1 + (x_m + y)_2 h_3 - (x_m + y)_3 h_2`. It is the gauge-fixing row
+{name}`sobolevCoupledGaugeAdjoint` at coupling $`1`. -/
 def sobolevGaugeAdjoint (hk : 1 ≤ k) (y : Fin 4 → H^{(k : ℝ) + 1}(ℂ)) :
     (Fin 4 → H^{(k : ℝ) + 1}(ℂ)) →L[ℂ] H^{(k : ℝ)}(ℂ) :=
   sobolevCoupledGaugeAdjoint f m 1 hk y
 
-/-- At coupling one the gauge-fixing row is the adjoint `sobolevGaugeAdjoint` of the gauge
+/-- At coupling one the gauge-fixing row is the adjoint {name}`sobolevGaugeAdjoint` of the gauge
 action. -/
 @[simp]
 theorem sobolevCoupledGaugeAdjoint_one (hk : 1 ≤ k) (y : Fin 4 → H^{(k : ℝ) + 1}(ℂ)) :
     sobolevCoupledGaugeAdjoint f m 1 hk y = sobolevGaugeAdjoint f m hk y :=
   (rfl)
 
-/-- The defining formula of `sobolevGaugeAdjoint`. -/
+/-- The defining formula of {name}`sobolevGaugeAdjoint`. -/
 @[simp]
 theorem sobolevGaugeAdjoint_apply (hk : 1 ≤ k) (y h : Fin 4 → H^{(k : ℝ) + 1}(ℂ)) :
     sobolevGaugeAdjoint f m hk y h =
@@ -245,10 +261,10 @@ theorem sobolevGaugeAdjoint_apply (hk : 1 ≤ k) (y h : Fin 4 → H^{(k : ℝ) +
   rw [← sobolevCoupledGaugeAdjoint_one, sobolevCoupledGaugeAdjoint_apply, ofReal_one, one_smul,
     add_sub_assoc]
 
-/-- **The Sobolev adjoint gauge action computes the pointwise one.** If the coordinates of `u`
-and `w` are almost everywhere those of the real fields `y` and `h`, with the connection components
-`h₀` and `h₁` of class `C¹`, then `sobolevGaugeAdjoint f m hk u w` is almost everywhere
-`gaugeAdjoint (x_m + y) h`. -/
+/-- *The Sobolev adjoint gauge action computes the pointwise one.* If the coordinates of {lean}`u`
+and {lean}`w` are almost everywhere those of the real fields {lean}`y` and {lean}`h`, with the
+connection components $`h_0` and $`h_1` of class $`C^1`, then {lean}`sobolevGaugeAdjoint f m hk u w`
+is almost everywhere $`\operatorname{gaugeAdjoint}(x_m + y, h)`. -/
 theorem coeFn_inclusionLp_sobolevGaugeAdjoint_ae_eq (hk : 1 ≤ k)
     {u w : Fin 4 → H^{(k : ℝ) + 1}(ℂ)} {y h : ℂ → EuclideanSpace ℝ (Fin 4)}
     (hu : ∀ a, ⇑(inclusionLp (by positivity) (u a)) =ᵐ[volume] fun z ↦ (y z a : ℂ))
@@ -261,13 +277,15 @@ theorem coeFn_inclusionLp_sobolevGaugeAdjoint_ae_eq (hk : 1 ≤ k)
     coeFn_inclusionLp_sobolevCoupledGaugeAdjoint_ae_eq 1 hk hu hw hh₀ hh₁
 
 variable (f m) in
-/-- **The gauge-fixed vortex operator between Sobolev spaces.** For `k ≥ 1` and complexified
-coordinates `y ∈ H^(k+1)(ℂ)⁴`, the complexified gauge-fixed operator `L_x = d₀* ⊕ d₁`
-(`TauCeti.Vortex.gaugeFixedOperator`) at `x_m + y`, as a bounded operator
-`H^(k+1)(ℂ)⁴ → H^k(ℂ)⁴`: the gauge-fixing row `sobolevGaugeAdjoint` followed by the three rows of
-`sobolevLinearizedEquation`. It acts on complexified coordinates and is distinct from the
-realization `TauCeti.Vortex.sobolevGaugeFixedOperator : H¹(ℂ)⁴ → L²(ℂ; ℝ⁴)` with an `L∞`
-coefficient; no Fredholm property is proved for it here. -/
+/-- *The gauge-fixed vortex operator between Sobolev spaces.* For $`k \ge 1` and complexified
+coordinates $`y \in H^{k+1}(\mathbb{C})^4`, the complexified gauge-fixed operator
+$`L_x = d_0^* \oplus d_1` ({name}`TauCeti.Vortex.gaugeFixedOperator`) at $`x_m + y`, as a bounded
+operator $`H^{k+1}(\mathbb{C})^4 \to H^k(\mathbb{C})^4`: the gauge-fixing row
+{name}`sobolevGaugeAdjoint` followed by the three rows of {name}`sobolevLinearizedEquation`. It acts
+on complexified coordinates and is distinct from the realization
+{name (scope := "TauCeti.Analysis.PDE.Vortex.Sobolev.Realization")}`TauCeti.Vortex.sobolevGaugeFixedOperator`,
+$`H^1(\mathbb{C})^4 \to L^2(\mathbb{C}; \mathbb{R}^4)`, with an $`L^\infty` coefficient; no
+Fredholm property is proved for it here. -/
 def sobolevScaleGaugeFixedOperator (hk : 1 ≤ k) (y : Fin 4 → H^{(k : ℝ) + 1}(ℂ)) :
     (Fin 4 → H^{(k : ℝ) + 1}(ℂ)) →L[ℂ] (Fin 4 → H^{(k : ℝ)}(ℂ)) :=
   pi ![sobolevGaugeAdjoint f m hk y, (proj 0).comp (sobolevLinearizedEquation f m hk y),
@@ -278,25 +296,25 @@ section apply
 
 variable (hk : 1 ≤ k) (y h : Fin 4 → H^{(k : ℝ) + 1}(ℂ))
 
-/-- The gauge-fixing row of `sobolevScaleGaugeFixedOperator`. -/
+/-- The gauge-fixing row of {name}`sobolevScaleGaugeFixedOperator`. -/
 @[simp]
 theorem sobolevScaleGaugeFixedOperator_apply_zero :
     sobolevScaleGaugeFixedOperator f m hk y h 0 = sobolevGaugeAdjoint f m hk y h :=
   (rfl)
 
-/-- The curvature row of `sobolevScaleGaugeFixedOperator`. -/
+/-- The curvature row of {name}`sobolevScaleGaugeFixedOperator`. -/
 @[simp]
 theorem sobolevScaleGaugeFixedOperator_apply_one :
     sobolevScaleGaugeFixedOperator f m hk y h 1 = sobolevLinearizedEquation f m hk y h 0 :=
   (rfl)
 
-/-- The real `∂bar` row of `sobolevScaleGaugeFixedOperator`. -/
+/-- The real $`\bar\partial` row of {name}`sobolevScaleGaugeFixedOperator`. -/
 @[simp]
 theorem sobolevScaleGaugeFixedOperator_apply_two :
     sobolevScaleGaugeFixedOperator f m hk y h 2 = sobolevLinearizedEquation f m hk y h 1 :=
   (rfl)
 
-/-- The imaginary `∂bar` row of `sobolevScaleGaugeFixedOperator`. -/
+/-- The imaginary $`\bar\partial` row of {name}`sobolevScaleGaugeFixedOperator`. -/
 @[simp]
 theorem sobolevScaleGaugeFixedOperator_apply_three :
     sobolevScaleGaugeFixedOperator f m hk y h 3 = sobolevLinearizedEquation f m hk y h 2 :=
@@ -304,10 +322,10 @@ theorem sobolevScaleGaugeFixedOperator_apply_three :
 
 end apply
 
-/-- **The Sobolev gauge-fixed operator computes the pointwise one.** If the coordinates of `u`
-and `w` are almost everywhere those of the real fields `y` and `h`, with `h` of class `C¹`, then
-`sobolevScaleGaugeFixedOperator f m hk u w` is almost everywhere the gauge-fixed operator
-`gaugeFixedOperator (x_m + y) h`. -/
+/-- *The Sobolev gauge-fixed operator computes the pointwise one.* If the coordinates of {lean}`u`
+and {lean}`w` are almost everywhere those of the real fields {lean}`y` and {lean}`h`, with {lean}`h`
+of class $`C^1`, then {lean}`sobolevScaleGaugeFixedOperator f m hk u w` is almost everywhere the
+gauge-fixed operator $`\operatorname{gaugeFixedOperator}(x_m + y, h)`. -/
 theorem coeFn_inclusionLp_sobolevScaleGaugeFixedOperator_ae_eq (hk : 1 ≤ k)
     {u w : Fin 4 → H^{(k : ℝ) + 1}(ℂ)} {y h : ℂ → EuclideanSpace ℝ (Fin 4)}
     (hu : ∀ a, ⇑(inclusionLp (by positivity) (u a)) =ᵐ[volume] fun z ↦ (y z a : ℂ))
@@ -326,7 +344,7 @@ theorem coeFn_inclusionLp_sobolevScaleGaugeFixedOperator_ae_eq (hk : 1 ≤ k)
 
 /-! ### Dependence on the field -/
 
-/-- **The infinitesimal gauge action depends analytically on the field.** -/
+/-- *The infinitesimal gauge action depends analytically on the field.* -/
 theorem contDiff_sobolevGaugeDirection (hk : 1 ≤ k) :
     ContDiff ℂ ω (sobolevGaugeDirection f m hk) := by
   let T : (Fin 4 → H^{(k : ℝ) + 1 + 1}(ℂ) →L[ℂ] H^{(k : ℝ) + 1}(ℂ)) →L[ℂ]
@@ -350,7 +368,7 @@ theorem contDiff_sobolevGaugeDirection (hk : 1 ≤ k) :
   · exact ((contDiff_fieldMulOrderPreservingCLM hk 3).clm_comp contDiff_const).neg
   · exact (contDiff_fieldMulOrderPreservingCLM hk 2).clm_comp contDiff_const
 
-/-- **The gauge-fixing row at coupling `c` depends analytically on the field.** -/
+/-- *The gauge-fixing row at coupling {lean}`c` depends analytically on the field.* -/
 theorem contDiff_sobolevCoupledGaugeAdjoint (c : ℝ) (hk : 1 ≤ k) :
     ContDiff ℂ ω (sobolevCoupledGaugeAdjoint f m c hk) := by
   let D (v : ℂ) (b : Fin 4) : (Fin 4 → H^{(k : ℝ) + 1}(ℂ)) →L[ℂ] H^{(k : ℝ)}(ℂ) :=
@@ -369,13 +387,14 @@ theorem contDiff_sobolevCoupledGaugeAdjoint (c : ℝ) (hk : 1 ≤ k) :
   rw [hA]
   exact (contDiff_const.add contDiff_const).add (((hX 2 3).sub (hX 3 2)).const_smul _)
 
-/-- **The adjoint gauge action depends analytically on the field.** -/
+/-- *The adjoint gauge action depends analytically on the field.* -/
 theorem contDiff_sobolevGaugeAdjoint (hk : 1 ≤ k) : ContDiff ℂ ω (sobolevGaugeAdjoint f m hk) :=
   contDiff_sobolevCoupledGaugeAdjoint 1 hk
 
-/-- **The gauge-fixed operator depends analytically on the field.** As a map from the
-coordinates `y ∈ H^(k+1)(ℂ)⁴` of `x_m + y` to the bounded operators `H^(k+1)(ℂ)⁴ → H^k(ℂ)⁴`,
-`sobolevScaleGaugeFixedOperator` is analytic. -/
+/-- *The gauge-fixed operator depends analytically on the field.* As a map from the coordinates
+$`y \in H^{k+1}(\mathbb{C})^4` of $`x_m + y` to the bounded operators
+$`H^{k+1}(\mathbb{C})^4 \to H^k(\mathbb{C})^4`, {name}`sobolevScaleGaugeFixedOperator` is analytic.
+-/
 theorem contDiff_sobolevScaleGaugeFixedOperator (hk : 1 ≤ k) :
     ContDiff ℂ ω (sobolevScaleGaugeFixedOperator f m hk) := by
   have hL := contDiff_sobolevLinearizedEquation (f := f) (m := m) hk
@@ -401,11 +420,12 @@ theorem contDiff_sobolevScaleGaugeFixedOperator (hk : 1 ≤ k) :
 
 /-! ### The deformation complex -/
 
-/-- **The deformation complex of a plane vortex.** Let `k ≥ 1` and let the coordinates of
-`u : Fin 4 → H^(k+1)(ℂ)` be almost everywhere those of a real `C¹` field `y`, so that
-`x = x_m + y ∈ A_m^(k+1)`. If `x` is a vortex, that is, `sobolevEquation f m hk u = 0`, then the
-infinitesimal gauge action followed by the linearized equation vanishes:
-`d₁ ∘ d₀ = 0` as an operator `H^(k+2)(ℂ) → H^k(ℂ)³`. -/
+/-- *The deformation complex of a plane vortex.* Let $`k \ge 1` and let the coordinates of
+{lean}`(u : Fin 4 → H^{(k : ℝ) + 1}(ℂ))` be almost everywhere those of a real $`C^1` field
+{lean}`y`, so that $`x = x_m + y \in A_m^{k+1}`. If $`x` is a vortex, that is,
+{lean}`sobolevEquation f m hk u = 0`, then the infinitesimal gauge action followed by the linearized
+equation vanishes: $`d_1 \circ d_0 = 0` as an operator $`H^{k+2}(\mathbb{C}) \to H^k(\mathbb{C})^3`.
+-/
 theorem sobolevLinearizedEquation_comp_sobolevGaugeDirection_eq_zero (hk : 1 ≤ k)
     {u : Fin 4 → H^{(k : ℝ) + 1}(ℂ)} {y : ℂ → EuclideanSpace ℝ (Fin 4)}
     (hu : ∀ a, ⇑(inclusionLp (by positivity) (u a)) =ᵐ[volume] fun z ↦ (y z a : ℂ))
@@ -443,10 +463,11 @@ theorem sobolevLinearizedEquation_comp_sobolevGaugeDirection_eq_zero (hk : 1 ≤
   refine continuousLinearMap_ext_real ENNReal.ofNat_ne_top fun ψ ↦ ?_
   simp only [comp_apply, zero_apply, hreal]
 
-/-- **`d₀* d₀` is the gauge Laplacian.** If the coordinates of `u` are almost everywhere those of
-the real field `y`, and `v` is almost everywhere the real `C²` phase `g`, then
-`sobolevGaugeAdjoint f m hk u (sobolevGaugeDirection f m hk u v)` is almost everywhere
-`-Δg + (p² + q²) g`, where `p` and `q` are the section coordinates of `x_m + y`. -/
+/-- *$`d_0^* d_0` is the gauge Laplacian.* If the coordinates of {lean}`u` are almost everywhere
+those of the real field {lean}`y`, and {lean}`v` is almost everywhere the real $`C^2` phase
+{lean}`g`, then {lean}`sobolevGaugeAdjoint f m hk u (sobolevGaugeDirection f m hk u v)` is almost
+everywhere $`-\Delta g + (p^2 + q^2) g`, where $`p` and $`q` are the section coordinates of
+$`x_m + y`. -/
 theorem coeFn_inclusionLp_sobolevGaugeAdjoint_sobolevGaugeDirection_ae_eq (hk : 1 ≤ k)
     {u : Fin 4 → H^{(k : ℝ) + 1}(ℂ)} {y : ℂ → EuclideanSpace ℝ (Fin 4)}
     (hu : ∀ a, ⇑(inclusionLp (by positivity) (u a)) =ᵐ[volume] fun z ↦ (y z a : ℂ))

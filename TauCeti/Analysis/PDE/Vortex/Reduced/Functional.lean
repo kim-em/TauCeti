@@ -22,77 +22,84 @@ import TauCeti.Analysis.SpecialFunctions.Exp.Modular
 import TauCeti.Analysis.Real.Sqrt
 import TauCeti.Analysis.Sobolev.Poincare.Planar
 import TauCeti.MeasureTheory.Integral.Bochner.CauchySchwarz
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Taubes's functional for the prescribed-zero vortex problem and its coercivity
 
-Let `P` be a complex polynomial of degree `m ≥ 1`, and put
+Let $`P` be a complex polynomial of degree $`m \ge 1`, and put
 
-`h = ‖P‖² / (1 + ‖P‖²)`,    `g = 2 ‖P'‖² / (1 + ‖P‖²)²`.
+$`h = \|P\|^2 / (1 + \|P\|^2)`,    $`g = 2 \|P'\|^2 / (1 + \|P\|^2)^2`.
 
-By `TauCeti.Vortex.equation_amplitudeField_backgroundAmplitude_add_eq_zero_iff`, a vortex with
-zero divisor `P` is obtained from a solution `w` of the reduced equation
+By
+{name (scope := "TauCeti.Analysis.PDE.Vortex.Background")}`TauCeti.Vortex.equation_amplitudeField_backgroundAmplitude_add_eq_zero_iff`,
+a vortex with zero divisor $`P` is obtained from a solution $`w` of the reduced equation
 
-`Δw = (exp (2w) h - 1) / 8 + g`,    `w → 0` at infinity.
+$`\Delta w = (\exp(2w) h - 1) / 8 + g`,    $`w \to 0` at infinity.
 
 This is formally the Euler–Lagrange equation of Taubes's functional
 
-`I(w) = ∫ ‖Dw‖² / 2 + (1 / 16) ∫ h (exp (2w) - 1 - 2w) + ∫ (g - (1 + ‖P‖²)⁻¹ / 8) w`
+$`I(w) = \int \|Dw\|^2 / 2 + (1 / 16) \int h (\exp(2w) - 1 - 2w) + \int (g - (1 + \|P\|^2)^{-1} / 8) w`
 
-(`TauCeti.Vortex.reducedFunctional`): the derivative in `w` of the last two integrands is
-`(exp (2w) h - 1) / 8 + g`, because `(h - 1) / 8 = -(1 + ‖P‖²)⁻¹ / 8`. The middle integrand is
-nonnegative and convex in `w`, and the coefficient `(h - 1) / 8 + g` of the linear term is square
-integrable (`TauCeti.Vortex.memLp_two_mul_norm_derivative_eval_sq_div_sub_inv_div_eight`). Taubes
-obtains the vortex with prescribed zeros as the minimizer of `I`.
+({forward}`TauCeti.Vortex.reducedFunctional`): the derivative in $`w` of the last two integrands is
+$`(\exp(2w, h) - 1) / 8 + g`, because $`(h - 1) / 8 = -(1 + \|P\|^2)^{-1} / 8`. The middle integrand
+is nonnegative and convex in $`w`, and the coefficient $`(h - 1) / 8 + g` of the linear term is
+square integrable
+({forward}`TauCeti.Vortex.memLp_two_mul_norm_derivative_eval_sq_div_sub_inv_div_eight`). Taubes
+obtains the vortex with prescribed zeros as the minimizer of $`I`.
 
-The direct method minimizes `I` on `H¹(ℂ) = W^{1,2}(ℂ)`. There `I` is
-`TauCeti.Vortex.sobolevReducedFunctional`, with values in `EReal`: the Dirichlet energy
-`‖∇u‖₂² / 2` and the linear term are finite, and the potential is an extended nonnegative integral,
-so `I(u) = ⊤` exactly when the potential is not integrable. On compactly supported `C¹` functions
-the two functionals agree (`TauCeti.Vortex.sobolevReducedFunctional_eq_reducedFunctional`).
+The direct method minimizes $`I` on $`H^1(\mathbb{C}) = W^{1,2}(\mathbb{C})`. There $`I` is
+{forward}`TauCeti.Vortex.sobolevReducedFunctional`, with values in {name}`EReal`: the Dirichlet
+energy $`\|\nabla u\|_2^2 / 2` and the linear term are finite, and the potential is an extended
+nonnegative integral, so $`I(u) = \top` exactly when the potential is not integrable. On compactly
+supported $`C^1` functions the two functionals agree
+({forward}`TauCeti.Vortex.sobolevReducedFunctional_eq_reducedFunctional`).
 
-The difficulty is coercivity. The potential grows exponentially for positive `u` but only
-linearly for negative `u`, and `h` vanishes at the zeros of `P`, so it does not control `‖u‖₂²`
-directly. Outside a disc, where `h ≥ 1 / 2`, it bounds `∫ (√(1 + u²) - 1)`, and the planar
-estimate `TauCeti.W1p.exists_norm_value_sq_le_of_finrank_eq_two` then bounds `‖u‖₂²` by a constant
-times the power `3 / 2` of one plus the energy `‖∇u‖₂² / 2 + (1 / 16) ∫ h (exp (2u) - 1 - 2u)`.
-Since the linear term is at most the square root of `‖u‖₂²` times a constant, it is dominated by
-the energy. This gives, on `H¹(ℂ)`:
+The difficulty is coercivity. The potential grows exponentially for positive $`u` but only linearly
+for negative $`u`, and $`h` vanishes at the zeros of $`P`, so it does not control $`\|u\|_2^2`
+directly. Outside a disc, where $`h \ge 1 / 2`, it bounds $`\int (\sqrt{1 + u^2} - 1)`, and the
+planar estimate {name}`TauCeti.W1p.exists_norm_value_sq_le_of_finrank_eq_two` then bounds
+$`\|u\|_2^2` by a constant times the power $`3 / 2` of one plus the energy
+$`\|\nabla u\|_2^2 / 2 + (1 / 16) \int h (\exp(2u) - 1 - 2u)`. Since the linear term is at most the
+square root of $`\|u\|_2^2` times a constant, it is dominated by the energy. This gives, on
+$`H^1(\mathbb{C})`:
 
-* `TauCeti.Vortex.exists_le_two_mul_sobolevReducedFunctional_add`: the energy is at most
-  `2 I(u) + C`;
-* `TauCeti.Vortex.exists_le_sobolevReducedFunctional`: `I` is bounded below;
-* `TauCeti.Vortex.exists_norm_le_of_sobolevReducedFunctional_le`: each sublevel set of `I` is
-  bounded in `H¹(ℂ)`.
+* {forward}`TauCeti.Vortex.exists_le_two_mul_sobolevReducedFunctional_add`: the energy is at most
+  $`2 I(u) + C`;
+* {forward}`TauCeti.Vortex.exists_le_sobolevReducedFunctional`: $`I` is bounded below;
+* {forward}`TauCeti.Vortex.exists_norm_le_of_sobolevReducedFunctional_le`: each sublevel set of $`I`
+  is bounded in $`H^1(\mathbb{C})`.
 
-The constants depend on `P` only through a radius outside which `‖P‖ ≥ 1` and a bound on the
-`L²` norm of the coefficient of the linear term, so they are uniform over families of polynomials
+The constants depend on $`P` only through a radius outside which $`\|P\| \ge 1` and a bound on the
+$`L^2` norm of the coefficient of the linear term, so they are uniform over families of polynomials
 sharing these two bounds
-(`TauCeti.Vortex.exists_le_two_mul_sobolevReducedFunctional_add_of_forall_one_le_norm_eval`,
-`TauCeti.Vortex.exists_norm_le_of_sobolevReducedFunctional_le_of_forall_one_le_norm_eval`).
+({forward}`TauCeti.Vortex.exists_le_two_mul_sobolevReducedFunctional_add_of_forall_one_le_norm_eval`,
+{forward}`TauCeti.Vortex.exists_norm_le_of_sobolevReducedFunctional_le_of_forall_one_le_norm_eval`).
 
-For compactly supported `C¹` functions these specialize to
-`TauCeti.Vortex.exists_le_two_mul_reducedFunctional_add`,
-`TauCeti.Vortex.exists_le_reducedFunctional` and
-`TauCeti.Vortex.exists_integral_le_of_reducedFunctional_le`.
+For compactly supported $`C^1` functions these specialize to
+{forward}`TauCeti.Vortex.exists_le_two_mul_reducedFunctional_add`,
+{forward}`TauCeti.Vortex.exists_le_reducedFunctional` and
+{forward}`TauCeti.Vortex.exists_integral_le_of_reducedFunctional_le`.
 
-The functional is also convex, uniformly in the weak gradient: at the midpoint `m` of `u` and `v`,
-`2 I(m) + ‖∇(u - v)‖₂² / 4 ≤ I(u) + I(v)`
-(`TauCeti.Vortex.sobolevReducedFunctional_midpoint_add_add_le`), by the parallelogram law for the
-Dirichlet energy, the convexity of `exp (2t) - 1 - 2t` and the linearity of the linear term. The
-convexity defect of the potential at the midpoint is exactly `h (exp u - exp v)²`
-(`TauCeti.Vortex.integrable_and_integral_mul_exp_sub_exp_sq_eq`), so the left-hand side may also
-carry `(1 / 16) ∫ h (exp u - exp v)²`
-(`TauCeti.Vortex.sobolevReducedFunctional_midpoint_add_add_exp_sub_exp_sq_le`).
+The functional is also convex, uniformly in the weak gradient: at the midpoint $`m` of $`u` and
+$`v`, $`2 I(m) + \|\nabla(u - v)\|_2^2 / 4 \le I(u) + I(v)`
+({forward}`TauCeti.Vortex.sobolevReducedFunctional_midpoint_add_add_le`), by the parallelogram law
+for the Dirichlet energy, the convexity of $`\exp (2t) - 1 - 2t` and the linearity of the linear
+term. The convexity defect of the potential at the midpoint is exactly $`h (\exp u - \exp v)^2`
+({forward}`TauCeti.Vortex.integrable_and_integral_mul_exp_sub_exp_sq_eq`), so the left-hand side may
+also carry $`(1 / 16) \int h (\exp u - \exp v)^2`
+({forward}`TauCeti.Vortex.sobolevReducedFunctional_midpoint_add_add_exp_sub_exp_sq_le`).
 
-The weak lower semicontinuity of `I` and the existence and uniqueness of a minimizer are in
-`TauCeti.Analysis.PDE.Vortex.Minimizer`.
+The weak lower semicontinuity of $`I` and the existence and uniqueness of a minimizer are in
+{module -checked}`TauCeti.Analysis.PDE.Vortex.Minimizer`.
 
 ## References
 
-* C. H. Taubes, *Arbitrary N-vortex solutions to the first order Ginzburg–Landau equations*,
+* C. H. Taubes, _Arbitrary N-vortex solutions to the first order Ginzburg–Landau equations_,
   Comm. Math. Phys. 72 (1980), 277–292.
-* A. Jaffe and C. H. Taubes, *Vortices and Monopoles*, Progress in Physics 2, Birkhäuser, 1980,
+* A. Jaffe and C. H. Taubes, _Vortices and Monopoles_, Progress in Physics 2, Birkhäuser, 1980,
   Chapter III, Section 4.
 -/
 
@@ -105,13 +112,14 @@ namespace TauCeti.Vortex
 open Filter MeasureTheory Metric Set
 open scoped ENNReal Gradient
 
-/-- **Taubes's functional** for the vortex with zero divisor `P`:
+/-- *Taubes's functional* for the vortex with zero divisor {lean}`P`:
 
-`I(w) = ∫ ‖Dw‖² / 2 + (1 / 16) ∫ h (exp (2w) - 1 - 2w) + ∫ (g - (1 + ‖P‖²)⁻¹ / 8) w`,
+$`I(w) = \int \|Dw\|^2 / 2 + (1 / 16) \int h (\exp(2w) - 1 - 2w) + \int (g - (1 + \|P\|^2)^{-1} / 8) w`,
 
-where `h = ‖P‖² / (1 + ‖P‖²)` and `g = 2 ‖P'‖² / (1 + ‖P‖²)²`. Formally, its Euler–Lagrange
-equation is the reduced equation `Δw = (exp (2w) h - 1) / 8 + g` for the correction `w` of the
-background amplitude `TauCeti.Vortex.backgroundAmplitude`. -/
+where $`h = \|P\|^2 / (1 + \|P\|^2)` and $`g = 2 \|P'\|^2 / (1 + \|P\|^2)^2`. Formally, its
+Euler–Lagrange equation is the reduced equation $`\Delta w = (\exp(2w) h - 1) / 8 + g` for the
+correction {lean}`w` of the background amplitude
+{name (scope := "TauCeti.Analysis.PDE.Vortex.Background")}`TauCeti.Vortex.backgroundAmplitude`. -/
 def reducedFunctional (P : Polynomial ℂ) (w : ℂ → ℝ) : ℝ :=
   (∫ z, ‖fderiv ℝ w z‖ ^ 2) / 2 +
     (∫ z, ‖P.eval z‖ ^ 2 / (1 + ‖P.eval z‖ ^ 2) * (Real.exp (2 * w z) - 1 - 2 * w z)) / 16 +
@@ -128,8 +136,8 @@ theorem reducedFunctional_def (P : Polynomial ℂ) (w : ℂ → ℝ) :
 
 /-! ### Pointwise estimates -/
 
-/-- The elementary algebra behind the bound on `∫ w²`: if `W ≤ 64 k M + k² S` and
-`k² ≤ β (1 + M)`, then `W² ≤ (8192 β + 2 β² S²) (1 + M)³`. -/
+/-- The elementary algebra behind the bound on $`\int w^2`: if $`W \le 64 k M + k^2 S` and
+$`k^2 \le \beta (1 + M)`, then $`W^2 \le (8192 \beta + 2 \beta^2 S^2) (1 + M)^3`. -/
 private theorem sq_le_mul_one_add_pow_three {W k M S β : ℝ} (hW : 0 ≤ W) (hM : 0 ≤ M)
     (hβ : 0 ≤ β) (hW1 : W ≤ 64 * k * M + k ^ 2 * S)
     (hk2 : k ^ 2 ≤ β * (1 + M)) :
@@ -145,8 +153,8 @@ private theorem sq_le_mul_one_add_pow_three {W k M S β : ℝ} (hW : 0 ≤ W) (h
         have : (1 + M) ^ 2 ≤ (1 + M) ^ 3 := pow_le_pow_right₀ h1M (by norm_num)
         nlinarith [mul_le_mul_of_nonneg_left this (by positivity : 0 ≤ 2 * β ^ 2 * S ^ 2)]
 
-/-- If `x⁴ ≤ D (1 + M)³` with `D, M ≥ 0`, then `x ≤ (1 + M) / 2 + 8 D`: a quantity of order
-`(1 + M) ^ (3/4)` is absorbed by half of `1 + M`. -/
+/-- If $`x^4 \le D (1 + M)^3` with $`D, M \ge 0`, then $`x \le (1 + M) / 2 + 8 D`: a quantity of
+order $`(1 + M)^{3/4}` is absorbed by half of $`1 + M`. -/
 private theorem le_div_two_add_of_pow_four_le {x D M : ℝ} (hD : 0 ≤ D) (hM : 0 ≤ M)
     (hx4 : x ^ 4 ≤ D * (1 + M) ^ 3) : x ≤ (1 + M) / 2 + 8 * D := by
   by_contra hlt
@@ -159,26 +167,26 @@ private theorem le_div_two_add_of_pow_four_le {x D M : ℝ} (hD : 0 ≤ D) (hM :
     mul_lt_mul_of_pos_right h2 (pow_pos (by linarith) 3)
   nlinarith
 
-/-! ### Taubes's functional on `H¹(ℂ)` -/
+/-! ### Taubes's functional on $`H^1(\mathbb{C})` -/
 
-/-- **Taubes's functional on `H¹(ℂ) = W^{1,2}(ℂ)`**, with values in `EReal`:
+/-- *Taubes's functional on $`H^1(\mathbb{C}) = W^{1,2}(\mathbb{C})`*, with values in {name}`EReal`:
 
-`I(u) = ‖∇u‖₂² / 2 + ∫ (g - (1 + ‖P‖²)⁻¹ / 8) u + (1 / 16) ∫⁻ h (exp (2u) - 1 - 2u)`,
+$`I(u) = \|\nabla u\|_2^2 / 2 + \int (g - (1 + \|P\|^2)^{-1} / 8) u + (1 / 16) \int^{-} h (\exp(2u) - 1 - 2u)`,
 
-where `h = ‖P‖² / (1 + ‖P‖²)` and `g = 2 ‖P'‖² / (1 + ‖P‖²)²`. The first two terms are finite for
-every `u`. The potential is a nonnegative extended integral, so `I(u) = ⊤` exactly when it is not
-integrable (`TauCeti.Vortex.sobolevReducedFunctional_eq_coe`,
-`TauCeti.Vortex.sobolevReducedFunctional_eq_top`,
-`TauCeti.Vortex.sobolevReducedFunctional_ne_top_iff`). On compactly supported `C¹` functions this
-is `TauCeti.Vortex.reducedFunctional`
-(`TauCeti.Vortex.sobolevReducedFunctional_eq_reducedFunctional`). -/
+where $`h = \|P\|^2 / (1 + \|P\|^2)` and $`g = 2 \|P'\|^2 / (1 + \|P\|^2)^2`. The first two terms
+are finite for every {lean}`u`. The potential is a nonnegative extended integral, so $`I(u) = \top`
+exactly when it is not integrable ({forward}`TauCeti.Vortex.sobolevReducedFunctional_eq_coe`,
+{forward}`TauCeti.Vortex.sobolevReducedFunctional_eq_top`,
+{forward}`TauCeti.Vortex.sobolevReducedFunctional_ne_top_iff`). On compactly supported $`C^1`
+functions this is {name}`TauCeti.Vortex.reducedFunctional`
+({forward}`TauCeti.Vortex.sobolevReducedFunctional_eq_reducedFunctional`). -/
 def sobolevReducedFunctional (P : Polynomial ℂ) (u : W1p (volume : Measure ℂ) ⊤ 2) : EReal :=
   ((‖W1p.gradient u‖ ^ 2 / 2 + ∫ z, (2 * ‖P.derivative.eval z‖ ^ 2 / (1 + ‖P.eval z‖ ^ 2) ^ 2 -
       (1 + ‖P.eval z‖ ^ 2)⁻¹ / 8) * W1p.value u z : ℝ) : EReal) +
     (((∫⁻ z, ENNReal.ofReal (‖P.eval z‖ ^ 2 / (1 + ‖P.eval z‖ ^ 2) *
       (Real.exp (2 * W1p.value u z) - 1 - 2 * W1p.value u z))) / 16 : ℝ≥0∞) : EReal)
 
-/-- The defining formula of Taubes's functional on `H¹(ℂ)`. -/
+/-- The defining formula of Taubes's functional on $`H^1(\mathbb{C})`. -/
 theorem sobolevReducedFunctional_def (P : Polynomial ℂ) (u : W1p (volume : Measure ℂ) ⊤ 2) :
     sobolevReducedFunctional P u =
       ((‖W1p.gradient u‖ ^ 2 / 2 + ∫ z, (2 * ‖P.derivative.eval z‖ ^ 2 /
@@ -189,8 +197,8 @@ theorem sobolevReducedFunctional_def (P : Polynomial ℂ) (u : W1p (volume : Mea
 
 variable {P : Polynomial ℂ}
 
-/-- The potential `h (exp (2u) - 1 - 2u)` of an element of `H¹(ℂ)`, where
-`h = ‖P‖² / (1 + ‖P‖²)`, is measurable. -/
+/-- The potential $`h(\exp(2u) - 1 - 2u)` of an element of $`H^1(\mathbb{C})`, where
+$`h = \|P\|^2 / (1 + \|P\|^2)`, is measurable. -/
 theorem aestronglyMeasurable_norm_eval_sq_div_mul_exp_two_mul_sub_one_sub_two_mul
     (u : W1p (volume : Measure ℂ) ⊤ 2) :
     AEStronglyMeasurable fun z ↦ ‖P.eval z‖ ^ 2 / (1 + ‖P.eval z‖ ^ 2) *
@@ -201,13 +209,13 @@ theorem aestronglyMeasurable_norm_eval_sq_div_mul_exp_two_mul_sub_one_sub_two_mu
   exact hh.aestronglyMeasurable.mul (hΦ.comp_aestronglyMeasurable
     (W1p.memLp_value u).aestronglyMeasurable)
 
-/-- The potential `h (exp (2w) - 1 - 2w)`, where `h = ‖P‖² / (1 + ‖P‖²)`, is nonnegative. -/
+/-- The potential $`h(\exp(2w) - 1 - 2w)`, where $`h = \|P\|^2 / (1 + \|P\|^2)`, is nonnegative. -/
 theorem norm_eval_sq_div_mul_exp_two_mul_sub_one_sub_two_mul_nonneg (w : ℂ → ℝ) (z : ℂ) :
     0 ≤ ‖P.eval z‖ ^ 2 / (1 + ‖P.eval z‖ ^ 2) * (Real.exp (2 * w z) - 1 - 2 * w z) :=
   mul_nonneg (by positivity) (Real.exp_two_mul_sub_one_sub_two_mul_nonneg _)
 
-/-- Where `w ≤ M` with `0 ≤ M`, the potential `h (exp (2w) - 1 - 2w)`, where
-`h = ‖P‖² / (1 + ‖P‖²)`, is at most `2 exp (2M) w²`. -/
+/-- Where $`w \le M` with $`0 \le M`, the potential $`h(\exp(2w) - 1 - 2w)`, where
+$`h = \|P\|^2 / (1 + \|P\|^2)`, is at most $`2 \exp (2M) w^2`. -/
 theorem norm_eval_sq_div_mul_exp_two_mul_sub_one_sub_two_mul_le_mul_sq {M : ℝ} (hM : 0 ≤ M)
     (w : ℂ → ℝ) {z : ℂ} (hz : w z ≤ M) :
     ‖P.eval z‖ ^ 2 / (1 + ‖P.eval z‖ ^ 2) * (Real.exp (2 * w z) - 1 - 2 * w z) ≤
@@ -219,8 +227,8 @@ theorem norm_eval_sq_div_mul_exp_two_mul_sub_one_sub_two_mul_le_mul_sq {M : ℝ}
     _ ≤ 2 * Real.exp (2 * M) * w z ^ 2 := by
       rw [one_mul]; exact Real.exp_two_mul_sub_one_sub_two_mul_le_mul_sq hM hz
 
-/-- For `u ∈ H¹(ℂ)` bounded above almost everywhere, the potential `h (exp (2u) - 1 - 2u)`, where
-`h = ‖P‖² / (1 + ‖P‖²)`, is integrable. -/
+/-- For $`u \in H^1(\mathbb{C})` bounded above almost everywhere, the potential
+$`h(\exp(2u) - 1 - 2u)`, where $`h = \|P\|^2 / (1 + \|P\|^2)`, is integrable. -/
 theorem integrable_norm_eval_sq_div_mul_exp_two_mul_sub_one_sub_two_mul
     {u : W1p (volume : Measure ℂ) ⊤ 2} {M : ℝ} (hM : 0 ≤ M) (hu : ∀ᵐ z, W1p.value u z ≤ M) :
     Integrable fun z ↦ ‖P.eval z‖ ^ 2 / (1 + ‖P.eval z‖ ^ 2) *
@@ -231,13 +239,14 @@ theorem integrable_norm_eval_sq_div_mul_exp_two_mul_sub_one_sub_two_mul
   rw [Real.norm_of_nonneg (norm_eval_sq_div_mul_exp_two_mul_sub_one_sub_two_mul_nonneg _ z)]
   exact norm_eval_sq_div_mul_exp_two_mul_sub_one_sub_two_mul_le_mul_sq hM (W1p.value u) hz
 
-/-- The integral of the potential `h (exp (2w) - 1 - 2w)` is nonnegative. -/
+/-- The integral of the potential $`h(\exp(2w) - 1 - 2w)` is nonnegative. -/
 private theorem integral_potential_nonneg (w : ℂ → ℝ) :
     0 ≤ ∫ z, ‖P.eval z‖ ^ 2 / (1 + ‖P.eval z‖ ^ 2) * (Real.exp (2 * w z) - 1 - 2 * w z) :=
   integral_nonneg fun z ↦ norm_eval_sq_div_mul_exp_two_mul_sub_one_sub_two_mul_nonneg w z
 
-/-- When the potential is integrable, Taubes's functional on `H¹(ℂ)` is the real number
-`‖∇u‖₂² / 2 + (1 / 16) ∫ h (exp (2u) - 1 - 2u) + ∫ (g - (1 + ‖P‖²)⁻¹ / 8) u`. -/
+/-- When the potential is integrable, Taubes's functional on $`H^1(\mathbb{C})` is the real number
+$`\|\nabla u\|_2^2 / 2 + (1 / 16) \int h (\exp(2u) - 1 - 2u) + \int (g - (1 + \|P\|^2)^{-1} / 8) u`.
+-/
 theorem sobolevReducedFunctional_eq_coe {u : W1p (volume : Measure ℂ) ⊤ 2}
     (hu : Integrable fun z ↦ ‖P.eval z‖ ^ 2 / (1 + ‖P.eval z‖ ^ 2) *
       (Real.exp (2 * W1p.value u z) - 1 - 2 * W1p.value u z)) :
@@ -259,7 +268,8 @@ theorem sobolevReducedFunctional_eq_coe {u : W1p (volume : Measure ℂ) ⊤ 2}
   congr 1
   ring
 
-/-- When the potential is not integrable, Taubes's functional on `H¹(ℂ)` is `⊤`. -/
+/-- When the potential is not integrable, Taubes's functional on $`H^1(\mathbb{C})` is
+{lean}`(⊤ : EReal)`. -/
 theorem sobolevReducedFunctional_eq_top {u : W1p (volume : Measure ℂ) ⊤ 2}
     (hu : ¬Integrable fun z ↦ ‖P.eval z‖ ^ 2 / (1 + ‖P.eval z‖ ^ 2) *
       (Real.exp (2 * W1p.value u z) - 1 - 2 * W1p.value u z)) :
@@ -274,14 +284,14 @@ theorem sobolevReducedFunctional_eq_top {u : W1p (volume : Measure ℂ) ⊤ 2}
   rw [sobolevReducedFunctional_def, hinf, ENNReal.top_div_of_ne_top (by norm_num),
     EReal.coe_ennreal_top, EReal.coe_add_top]
 
-/-- Taubes's functional on `H¹(ℂ)` is finite exactly when its potential is integrable. -/
+/-- Taubes's functional on $`H^1(\mathbb{C})` is finite exactly when its potential is integrable. -/
 theorem sobolevReducedFunctional_ne_top_iff {u : W1p (volume : Measure ℂ) ⊤ 2} :
     sobolevReducedFunctional P u ≠ ⊤ ↔ Integrable fun z ↦ ‖P.eval z‖ ^ 2 / (1 + ‖P.eval z‖ ^ 2) *
       (Real.exp (2 * W1p.value u z) - 1 - 2 * W1p.value u z) :=
   ⟨fun hu ↦ by_contra fun h ↦ hu (sobolevReducedFunctional_eq_top h),
     fun hu ↦ by rw [sobolevReducedFunctional_eq_coe hu]; exact EReal.coe_ne_top _⟩
 
-/-- Taubes's functional on `H¹(ℂ)` never takes the value `⊥`. -/
+/-- Taubes's functional on $`H^1(\mathbb{C})` never takes the value {lean}`(⊥ : EReal)`. -/
 @[simp]
 theorem sobolevReducedFunctional_ne_bot (P : Polynomial ℂ) (u : W1p (volume : Measure ℂ) ⊤ 2) :
     sobolevReducedFunctional P u ≠ ⊥ := by
@@ -292,7 +302,7 @@ theorem sobolevReducedFunctional_ne_bot (P : Polynomial ℂ) (u : W1p (volume : 
   · rw [sobolevReducedFunctional_eq_top hu]
     exact top_ne_bot
 
-/-- Taubes's functional vanishes at `0`. -/
+/-- Taubes's functional vanishes at $`0`. -/
 @[simp]
 theorem sobolevReducedFunctional_zero : sobolevReducedFunctional P 0 = 0 := by
   have hpot : (fun z ↦ ‖P.eval z‖ ^ 2 / (1 + ‖P.eval z‖ ^ 2) *
@@ -310,8 +320,8 @@ theorem sobolevReducedFunctional_zero : sobolevReducedFunctional P 0 = 0 := by
     map_zero]
   simp
 
-/-- The squared `L²` norm of the weak gradient of a representative of a compactly supported `C¹`
-function `w` is the Dirichlet energy `∫ ‖Dw‖²`. -/
+/-- The squared $`L^2` norm of the weak gradient of a representative of a compactly supported $`C^1`
+function {lean}`w` is the Dirichlet energy $`\int \|Dw\|^2`. -/
 private theorem norm_gradient_sq_eq {w : ℂ → ℝ} {u : W1p (volume : Measure ℂ) ⊤ 2}
     (hg : (W1p.gradient u : ℂ → ℂ) =ᵐ[volume] ∇ w) :
     ‖W1p.gradient u‖ ^ 2 = ∫ z, ‖fderiv ℝ w z‖ ^ 2 := by
@@ -319,10 +329,10 @@ private theorem norm_gradient_sq_eq {w : ℂ → ℝ} {u : W1p (volume : Measure
   simp only [TopologicalSpace.Opens.coe_top, Measure.restrict_univ]
   exact integral_congr_ae (hg.mono fun z hz ↦ by simp only [hz, norm_gradient_eq_norm_fderiv])
 
-/-- On a compactly supported continuous function `w` whose gradient represents the weak gradient
-of `u ∈ H¹(ℂ)`, Taubes's functional on `H¹(ℂ)` is `TauCeti.Vortex.reducedFunctional`. Every
-compactly supported `C¹` function has such a representative, by
-`TauCeti.W1p.exists_value_gradient_ae_eq_of_contDiffOn`. -/
+/-- On a compactly supported continuous function {lean}`w` whose gradient represents the weak
+gradient of $`u \in H^1(\mathbb{C})`, Taubes's functional on $`H^1(\mathbb{C})` is
+{name}`TauCeti.Vortex.reducedFunctional`. Every compactly supported $`C^1` function has such a
+representative, by {name}`TauCeti.W1p.exists_value_gradient_ae_eq_of_contDiffOn`. -/
 theorem sobolevReducedFunctional_eq_reducedFunctional {w : ℂ → ℝ} (hw : Continuous w)
     (hws : HasCompactSupport w) {u : W1p (volume : Measure ℂ) ⊤ 2}
     (hv : (W1p.value u : ℂ → ℝ) =ᵐ[volume] w) (hg : (W1p.gradient u : ℂ → ℂ) =ᵐ[volume] ∇ w) :
@@ -341,8 +351,8 @@ theorem sobolevReducedFunctional_eq_reducedFunctional {w : ℂ → ℝ} (hw : Co
     (integrable_mul_exp_sub_one_sub P hw hws)), reducedFunctional_def, hE, hlin,
     norm_gradient_sq_eq hg]
 
-/-- Every compactly supported `C¹` function `w` is represented in `H¹(ℂ)`, with the same value of
-Taubes's functional and the same `L²` norms of `w` and `Dw`. -/
+/-- Every compactly supported $`C^1` function {lean}`w` is represented in $`H^1(\mathbb{C})`, with
+the same value of Taubes's functional and the same $`L^2` norms of {lean}`w` and $`Dw`. -/
 private theorem exists_sobolevReducedFunctional_eq {w : ℂ → ℝ} (hw : ContDiff ℝ 1 w)
     (hws : HasCompactSupport w) :
     ∃ u : W1p (volume : Measure ℂ) ⊤ 2,
@@ -363,8 +373,8 @@ private theorem exists_sobolevReducedFunctional_eq {w : ℂ → ℝ} (hw : ContD
 
 /-! ### Coercivity -/
 
-/-- The coefficient `g - (1 + ‖P‖²)⁻¹ / 8` of the linear term of Taubes's functional, where
-`g = 2 ‖P'‖² / (1 + ‖P‖²)²`, is square integrable when `P` has degree at least one. -/
+/-- The coefficient $`g - (1 + \|P\|^2)^{-1} / 8` of the linear term of Taubes's functional, where
+$`g = 2 \|P'\|^2 / (1 + \|P\|^2)^2`, is square integrable when {lean}`P` has degree at least one. -/
 theorem memLp_two_mul_norm_derivative_eval_sq_div_sub_inv_div_eight (hm : 0 < P.natDegree) :
     MemLp (fun z ↦ 2 * ‖P.derivative.eval z‖ ^ 2 / (1 + ‖P.eval z‖ ^ 2) ^ 2 -
       (1 + ‖P.eval z‖ ^ 2)⁻¹ / 8) 2 := by
@@ -375,13 +385,13 @@ theorem memLp_two_mul_norm_derivative_eval_sq_div_sub_inv_div_eight (hm : 0 < P.
   simp only [Pi.sub_apply]
   ring
 
-/-- The coercion of `2 a + b` from `ℝ` to `EReal`. -/
+/-- The coercion of {lean}`2 * a + b` from $`\mathbb{R}` to {name}`EReal`. -/
 private theorem coe_two_mul_add (a b : ℝ) : ((2 * a + b : ℝ) : EReal) = 2 * (a : EReal) + b := by
   rw [EReal.coe_add, EReal.coe_mul]
   rfl
 
-/-- Outside a disc where `‖P‖ ≥ 1`, so that `h ≥ 1 / 2`, the modular `√(1 + w²) - 1` is at most
-twice the potential term `h (exp (2w) - 1 - 2w)`. -/
+/-- Outside a disc where $`\|P\| \ge 1`, so that $`h \ge 1 / 2`, the modular $`\sqrt{1 + w^2} - 1`
+is at most twice the potential term $`h(\exp(2w) - 1 - 2w)`. -/
 private theorem setIntegral_compl_closedBall_le {R : ℝ}
     (hR : ∀ z ∉ closedBall (0 : ℂ) R, 1 ≤ ‖P.eval z‖) {w : ℂ → ℝ}
     (hw : AEStronglyMeasurable w)
@@ -416,9 +426,9 @@ private theorem setIntegral_compl_closedBall_le {R : ℝ}
           (Eventually.of_forall fun z ↦ mul_nonneg zero_le_two
             (norm_eval_sq_div_mul_exp_two_mul_sub_one_sub_two_mul_nonneg w z))
 
-/-- The energy `‖∇u‖₂² / 2 + (1 / 16) ∫ h (exp (2u) - 1 - 2u)` controls `‖u‖₂²`: its square is at
-most a constant times the cube of one plus the energy. The constant depends only on a radius `R`
-outside which `‖P‖ ≥ 1`. -/
+/-- The energy $`\|\nabla u\|_2^2 / 2 + (1 / 16) \int h (\exp(2u) - 1 - 2u)` controls $`\|u\|_2^2`:
+its square is at most a constant times the cube of one plus the energy. The constant depends only on
+a radius {lean}`R` outside which $`\|P\| \ge 1`. -/
 private theorem exists_sq_norm_value_sq_le (R : ℝ) :
     ∃ γ : ℝ, 0 ≤ γ ∧ ∀ P : Polynomial ℂ, (∀ z ∉ closedBall (0 : ℂ) R, 1 ≤ ‖P.eval z‖) →
       ∀ u : W1p (volume : Measure ℂ) ⊤ 2,
@@ -458,15 +468,17 @@ private theorem exists_sq_norm_value_sq_le (R : ℝ) :
     nlinarith [sq_nonneg C₀]
   exact sq_le_mul_one_add_pow_three (by positivity) (by positivity) (by positivity) hW1 hk2
 
-/-- **Uniform coercivity of Taubes's functional on `H¹(ℂ)`.** For a radius `R` and a bound `K`
-there is a constant `C` such that for every complex polynomial `P` of degree at least one with
-`‖P‖ ≥ 1` outside the closed disc of radius `R`, whose linear coefficient
-`c = 2 ‖P'‖² / (1 + ‖P‖²)² - (1 + ‖P‖²)⁻¹ / 8` has `∫ c² ≤ K`, every `u ∈ H¹(ℂ)` with
-integrable potential satisfies
+/-- *Uniform coercivity of Taubes's functional on $`H^1(\mathbb{C})`.* For a radius {lean}`R` and a
+bound {lean}`K` there is a constant $`C` such that for every complex polynomial $`P` of degree at
+least one with $`\|P\| \ge 1` outside the closed disc of radius {lean}`R`, whose linear coefficient
+$`c = 2 \|P'\|^2 / (1 + \|P\|^2)^2 - (1 + \|P\|^2)^{-1} / 8` has $`\int c^2 \le K`, every
+$`u \in H^1(\mathbb{C})` with integrable potential satisfies
 
-`‖∇u‖₂² / 2 + (1 / 16) ∫ h (exp (2u) - 1 - 2u) ≤ 2 I(u) + C`,
+$`\|\nabla u\|_2^2 / 2 + (1 / 16) \int h (\exp(2u) - 1 - 2u) \le 2 I(u) + C`,
 
-where `I` is `TauCeti.Vortex.sobolevReducedFunctional P` and `h = ‖P‖² / (1 + ‖P‖²)`. -/
+where $`I` is {forward_lean}`TauCeti.Vortex.sobolevReducedFunctional P` and
+$`h = \|P\|^2 / (1 + \|P\|^2)`.
+-/
 theorem exists_le_two_mul_sobolevReducedFunctional_add_of_forall_one_le_norm_eval (R K : ℝ) :
     ∃ C : ℝ, ∀ P : Polynomial ℂ, 0 < P.natDegree →
       (∀ z ∉ closedBall (0 : ℂ) R, 1 ≤ ‖P.eval z‖) →
@@ -508,12 +520,14 @@ theorem exists_le_two_mul_sobolevReducedFunctional_add_of_forall_one_le_norm_eva
   rw [sobolevReducedFunctional_eq_coe hpint, ← coe_two_mul_add, EReal.coe_le_coe_iff]
   exact key
 
-/-- **Coercivity of Taubes's functional on `H¹(ℂ)`.** For a complex polynomial `P` of degree at
-least one there is a constant `C` such that every `u ∈ H¹(ℂ)` with integrable potential satisfies
+/-- *Coercivity of Taubes's functional on $`H^1(\mathbb{C})`.* For a complex polynomial {lean}`P` of
+degree at least one there is a constant $`C` such that every $`u \in H^1(\mathbb{C})` with
+integrable potential satisfies
 
-`‖∇u‖₂² / 2 + (1 / 16) ∫ h (exp (2u) - 1 - 2u) ≤ 2 I(u) + C`,
+$`\|\nabla u\|_2^2 / 2 + (1 / 16) \int h (\exp(2u) - 1 - 2u) \le 2 I(u) + C`,
 
-where `I` is `TauCeti.Vortex.sobolevReducedFunctional P` and `h = ‖P‖² / (1 + ‖P‖²)`. -/
+where $`I` is {lean}`TauCeti.Vortex.sobolevReducedFunctional P` and $`h = \|P\|^2 / (1 + \|P\|^2)`.
+-/
 theorem exists_le_two_mul_sobolevReducedFunctional_add (hm : 0 < P.natDegree) :
     ∃ C : ℝ, ∀ u : W1p (volume : Measure ℂ) ⊤ 2,
       (Integrable fun z ↦ ‖P.eval z‖ ^ 2 / (1 + ‖P.eval z‖ ^ 2) *
@@ -527,7 +541,7 @@ theorem exists_le_two_mul_sobolevReducedFunctional_add (hm : 0 < P.natDegree) :
       (1 + ‖P.eval z‖ ^ 2)⁻¹ / 8) ^ 2)
   exact ⟨C, hC P hm hR le_rfl⟩
 
-/-- Taubes's functional on `H¹(ℂ)` is bounded below. -/
+/-- Taubes's functional on $`H^1(\mathbb{C})` is bounded below. -/
 theorem exists_le_sobolevReducedFunctional (hm : 0 < P.natDegree) :
     ∃ C : ℝ, ∀ u : W1p (volume : Measure ℂ) ⊤ 2, (C : EReal) ≤ sobolevReducedFunctional P u := by
   obtain ⟨C, hC⟩ := exists_le_two_mul_sobolevReducedFunctional_add hm
@@ -542,11 +556,12 @@ theorem exists_le_sobolevReducedFunctional (hm : 0 < P.natDegree) :
   · rw [sobolevReducedFunctional_eq_top hpint]
     exact le_top
 
-/-- **Uniformly bounded sublevel sets.** For a radius `R`, a bound `K` and a level `t` there is
-a constant `C` such that for every complex polynomial `P` of degree at least one with `‖P‖ ≥ 1`
-outside the closed disc of radius `R`, whose linear coefficient
-`c = 2 ‖P'‖² / (1 + ‖P‖²)² - (1 + ‖P‖²)⁻¹ / 8` has `∫ c² ≤ K`, every `u ∈ H¹(ℂ)` with `I(u) ≤ t`
-has `‖u‖ ≤ C`; here `I` is `TauCeti.Vortex.sobolevReducedFunctional P`. -/
+/-- *Uniformly bounded sublevel sets.* For a radius {lean}`R`, a bound {lean}`K` and a level
+{lean}`t` there is a constant $`C` such that for every complex polynomial $`P` of degree at least
+one with $`\|P\| \ge 1` outside the closed disc of radius {lean}`R`, whose linear coefficient
+$`c = 2 \|P'\|^2 / (1 + \|P\|^2)^2 - (1 + \|P\|^2)^{-1} / 8` has $`\int c^2 \le K`, every
+$`u \in H^1(\mathbb{C})` with $`I(u) \le t` has $`\|u\| \le C`; here $`I` is
+{forward_lean}`TauCeti.Vortex.sobolevReducedFunctional P`. -/
 theorem exists_norm_le_of_sobolevReducedFunctional_le_of_forall_one_le_norm_eval (R K t : ℝ) :
     ∃ C : ℝ, ∀ P : Polynomial ℂ, 0 < P.natDegree →
       (∀ z ∉ closedBall (0 : ℂ) R, 1 ≤ ‖P.eval z‖) →
@@ -583,9 +598,9 @@ theorem exists_norm_le_of_sobolevReducedFunctional_le_of_forall_one_le_norm_eval
   rw [← Real.sqrt_sq (norm_nonneg u), W1p.norm_sq_eq_norm_value_sq_add_norm_gradient_sq]
   exact Real.sqrt_le_sqrt (by nlinarith [sq_nonneg G])
 
-/-- **Bounded sublevel sets.** For a complex polynomial `P` of degree at least one and every
-level `t`, the elements `u ∈ H¹(ℂ)` with `I(u) ≤ t` are bounded in `H¹(ℂ)`; here `I` is
-`TauCeti.Vortex.sobolevReducedFunctional P`. -/
+/-- *Bounded sublevel sets.* For a complex polynomial {lean}`P` of degree at least one and every
+level {lean}`t`, the elements $`u \in H^1(\mathbb{C})` with $`I(u) \le t` are bounded in
+$`H^1(\mathbb{C})`; here $`I` is {lean}`TauCeti.Vortex.sobolevReducedFunctional P`. -/
 theorem exists_norm_le_of_sobolevReducedFunctional_le (hm : 0 < P.natDegree) (t : ℝ) :
     ∃ C : ℝ, ∀ u : W1p (volume : Measure ℂ) ⊤ 2, sobolevReducedFunctional P u ≤ t → ‖u‖ ≤ C := by
   obtain ⟨R, hR⟩ := Polynomial.exists_forall_le_norm_eval hm 1
@@ -594,12 +609,12 @@ theorem exists_norm_le_of_sobolevReducedFunctional_le (hm : 0 < P.natDegree) (t 
       (1 + ‖P.eval z‖ ^ 2)⁻¹ / 8) ^ 2) t
   exact ⟨C, hC P hm hR le_rfl⟩
 
-/-- **Coercivity of Taubes's functional.** For a complex polynomial `P` of degree at least one
-there is a constant `C` such that every compactly supported `C¹` function `w` satisfies
+/-- *Coercivity of Taubes's functional.* For a complex polynomial {lean}`P` of degree at least one
+there is a constant $`C` such that every compactly supported $`C^1` function $`w` satisfies
 
-`∫ ‖Dw‖² / 2 + (1 / 16) ∫ h (exp (2w) - 1 - 2w) ≤ 2 I(w) + C`,
+$`\int \|Dw\|^2 / 2 + (1 / 16) \int h (\exp(2w) - 1 - 2w) \le 2 I(w) + C`,
 
-where `I` is `TauCeti.Vortex.reducedFunctional P` and `h = ‖P‖² / (1 + ‖P‖²)`. -/
+where $`I` is {lean}`TauCeti.Vortex.reducedFunctional P` and $`h = \|P\|^2 / (1 + \|P\|^2)`. -/
 theorem exists_le_two_mul_reducedFunctional_add (hm : 0 < P.natDegree) :
     ∃ C : ℝ, ∀ w : ℂ → ℝ, ContDiff ℝ 1 w → HasCompactSupport w →
       (∫ z, ‖fderiv ℝ w z‖ ^ 2) / 2 +
@@ -617,7 +632,7 @@ theorem exists_le_two_mul_reducedFunctional_add (hm : 0 < P.natDegree) :
   rw [hI, hG, hE, ← coe_two_mul_add, EReal.coe_le_coe_iff] at h
   exact h
 
-/-- Taubes's functional is bounded below on compactly supported `C¹` functions. -/
+/-- Taubes's functional is bounded below on compactly supported $`C^1` functions. -/
 theorem exists_le_reducedFunctional (hm : 0 < P.natDegree) :
     ∃ C : ℝ, ∀ w : ℂ → ℝ, ContDiff ℝ 1 w → HasCompactSupport w → C ≤ reducedFunctional P w := by
   obtain ⟨C, hC⟩ := exists_le_sobolevReducedFunctional hm
@@ -625,10 +640,10 @@ theorem exists_le_reducedFunctional (hm : 0 < P.natDegree) :
   obtain ⟨u, hI, -⟩ := exists_sobolevReducedFunctional_eq (P := P) hw hws
   exact EReal.coe_le_coe_iff.mp (hI ▸ hC u)
 
-/-- **Bounded sublevel sets.** For a complex polynomial `P` of degree at least one and every
-level `t`, the compactly supported `C¹` functions `w` with `I(w) ≤ t` have uniformly bounded
-Dirichlet energy `∫ ‖Dw‖²` and `L²` norm `∫ w²`; here `I` is
-`TauCeti.Vortex.reducedFunctional P`. -/
+/-- *Bounded sublevel sets.* For a complex polynomial {lean}`P` of degree at least one and every
+level {lean}`t`, the compactly supported $`C^1` functions $`w` with $`I(w) \le t` have uniformly
+bounded Dirichlet energy $`\int \|Dw\|^2` and $`L^2` norm $`\int w^2`; here $`I` is
+{lean}`TauCeti.Vortex.reducedFunctional P`. -/
 theorem exists_integral_le_of_reducedFunctional_le (hm : 0 < P.natDegree) (t : ℝ) :
     ∃ C : ℝ, ∀ w : ℂ → ℝ, ContDiff ℝ 1 w → HasCompactSupport w → reducedFunctional P w ≤ t →
       ∫ z, ‖fderiv ℝ w z‖ ^ 2 ≤ C ∧ ∫ z, w z ^ 2 ≤ C := by
@@ -643,8 +658,8 @@ theorem exists_integral_le_of_reducedFunctional_le (hm : 0 < P.natDegree) (t : �
 
 /-! ### Convexity -/
 
-/-- The potential of the midpoint of `u` and `v` is almost everywhere at most the average of the
-potentials of `u` and `v`, by the convexity of `exp (2t) - 1 - 2t`. -/
+/-- The potential of the midpoint of {lean}`u` and {lean}`v` is almost everywhere at most the
+average of the potentials of {lean}`u` and {lean}`v`, by the convexity of $`\exp (2t) - 1 - 2t`. -/
 private theorem potential_midpoint_le_ae (u v : W1p (volume : Measure ℂ) ⊤ 2) :
     ∀ᵐ z, ‖P.eval z‖ ^ 2 / (1 + ‖P.eval z‖ ^ 2) *
         (Real.exp (2 * W1p.value (midpoint ℝ u v) z) - 1 - 2 * W1p.value (midpoint ℝ u v) z) ≤
@@ -667,7 +682,8 @@ private theorem potential_midpoint_le_ae (u v : W1p (volume : Measure ℂ) ⊤ 2
   rw [hz, ← mul_add, mul_div_assoc, hmid]
   exact mul_le_mul_of_nonneg_left (by linarith) (by positivity)
 
-/-- If the potentials of `u` and `v` are integrable, so is the potential of their midpoint. -/
+/-- If the potentials of {lean}`u` and {lean}`v` are integrable, so is the potential of their
+midpoint. -/
 private theorem integrable_potential_midpoint {u v : W1p (volume : Measure ℂ) ⊤ 2}
     (hu : Integrable fun z ↦ ‖P.eval z‖ ^ 2 / (1 + ‖P.eval z‖ ^ 2) *
       (Real.exp (2 * W1p.value u z) - 1 - 2 * W1p.value u z))
@@ -681,10 +697,10 @@ private theorem integrable_potential_midpoint {u v : W1p (volume : Measure ℂ) 
   rw [Real.norm_of_nonneg (norm_eval_sq_div_mul_exp_two_mul_sub_one_sub_two_mul_nonneg _ z)]
   exact hz
 
-/-- **The convexity defect of the potential.** If the potentials of `u` and `v` are integrable,
-then so is `h (exp u - exp v)²`, where `h = ‖P‖² / (1 + ‖P‖²)`, and its integral is the convexity
-defect `∫ Φ(u) + ∫ Φ(v) - 2 ∫ Φ(m)` of the potential `Φ(w) = h (exp (2w) - 1 - 2w)` at the
-midpoint `m` of `u` and `v`. -/
+/-- *The convexity defect of the potential.* If the potentials of {lean}`u` and {lean}`v` are
+integrable, then so is $`h (\exp u - \exp v)^2`, where $`h = \|P\|^2 / (1 + \|P\|^2)`, and its
+integral is the convexity defect $`\int \Phi(u) + \int \Phi(v) - 2 \int \Phi(m)` of the potential
+$`\Phi(w) = h (\exp (2w) - 1 - 2w)` at the midpoint $`m` of {lean}`u` and {lean}`v`. -/
 theorem integrable_and_integral_mul_exp_sub_exp_sq_eq {u v : W1p (volume : Measure ℂ) ⊤ 2}
     (hu : Integrable fun z ↦ ‖P.eval z‖ ^ 2 / (1 + ‖P.eval z‖ ^ 2) *
       (Real.exp (2 * W1p.value u z) - 1 - 2 * W1p.value u z))
@@ -725,13 +741,13 @@ theorem integrable_and_integral_mul_exp_sub_exp_sq_eq {u v : W1p (volume : Measu
   refine ⟨(hsum.sub h2m).congr hdef.symm, ?_⟩
   rw [integral_congr_ae hdef, integral_sub hsum h2m, integral_add hu hv, integral_const_mul]
 
-/-- **Midpoint convexity of Taubes's functional, with its defect.** For `u, v ∈ H¹(ℂ)` with
-midpoint `m`,
-`2 I(m) + ‖∇(u - v)‖₂² / 4 + (1 / 16) ∫ h (exp u - exp v)² ≤ I(u) + I(v)`,
-where `h = ‖P‖² / (1 + ‖P‖²)`: the Dirichlet energy satisfies the parallelogram law, the convexity
-defect of the potential at the midpoint is exactly `h (exp u - exp v)²`
-(`TauCeti.Vortex.integrable_and_integral_mul_exp_sub_exp_sq_eq`) and the linear term is linear.
-When a potential is not integrable, the right-hand side is `⊤`. -/
+/-- *Midpoint convexity of Taubes's functional, with its defect.* For $`u, v \in H^1(\mathbb{C})`
+with midpoint $`m`,
+$`2 I(m) + \|\nabla(u - v)\|_2^2 / 4 + (1 / 16) \int h (\exp u - \exp v)^2 \le I(u) + I(v)`, where
+$`h = \|P\|^2 / (1 + \|P\|^2)`: the Dirichlet energy satisfies the parallelogram law, the convexity
+defect of the potential at the midpoint is exactly $`h (\exp u - \exp v)^2`
+({name}`TauCeti.Vortex.integrable_and_integral_mul_exp_sub_exp_sq_eq`) and the linear term is
+linear. When a potential is not integrable, the right-hand side is {lean}`(⊤ : EReal)`. -/
 theorem sobolevReducedFunctional_midpoint_add_add_exp_sub_exp_sq_le (hm : 0 < P.natDegree)
     (u v : W1p (volume : Measure ℂ) ⊤ 2) :
     sobolevReducedFunctional P (midpoint ℝ u v) + sobolevReducedFunctional P (midpoint ℝ u v) +
@@ -782,9 +798,9 @@ theorem sobolevReducedFunctional_midpoint_add_add_exp_sub_exp_sq_le (hm : 0 < P.
     EReal.coe_le_coe_iff]
   linarith
 
-/-- **Midpoint convexity of Taubes's functional.** For `u, v ∈ H¹(ℂ)` with midpoint `m`,
-`2 I(m) + ‖∇(u - v)‖₂² / 4 ≤ I(u) + I(v)`: the Dirichlet energy is uniformly convex in the weak
-gradient, the potential is convex and the linear term is linear. -/
+/-- *Midpoint convexity of Taubes's functional.* For $`u, v \in H^1(\mathbb{C})` with midpoint $`m`,
+$`2 I(m) + \|\nabla(u - v)\|_2^2 / 4 \le I(u) + I(v)`: the Dirichlet energy is uniformly convex in
+the weak gradient, the potential is convex and the linear term is linear. -/
 theorem sobolevReducedFunctional_midpoint_add_add_le (hm : 0 < P.natDegree)
     (u v : W1p (volume : Measure ℂ) ⊤ 2) :
     sobolevReducedFunctional P (midpoint ℝ u v) + sobolevReducedFunctional P (midpoint ℝ u v) +

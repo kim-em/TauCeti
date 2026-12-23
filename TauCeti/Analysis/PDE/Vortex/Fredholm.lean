@@ -17,77 +17,87 @@ import TauCeti.Analysis.PDE.Vortex.Gauge.IntegrationByParts
 import TauCeti.Analysis.Sobolev.W1p.Density
 import TauCeti.MeasureTheory.Function.Lp.Norm
 import TauCeti.MeasureTheory.Measure.Restrict
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# Fredholm property of the gauge-fixed vortex operator on `H¹`
+# Fredholm property of the gauge-fixed vortex operator on $`H^1`
 
-For a bounded measurable field `x = (b₁, b₂, p, q)` with `L∞` class `a`, the gauge-fixed
-linearized vortex operator `L_x = d₀* ⊕ d₁` is realized as the bounded linear operator
+For a bounded measurable field $`x = (b_1, b_2, p, q)` with $`L^\infty` class $`a`, the gauge-fixed
+linearized vortex operator $`L_x = d_0^* \oplus d_1` is realized as the bounded linear operator
 
-`TauCeti.Vortex.sobolevGaugeFixedOperator a : H¹(ℂ)⁴ → L²(ℂ; ℝ⁴)`
+{name}`TauCeti.Vortex.sobolevGaugeFixedOperator`
+$`a : H^1(\mathbb{C})^4 \to L^2(\mathbb{C}; \mathbb{R}^4)`
 
-constructed in `TauCeti.Analysis.PDE.Vortex.Sobolev.Realization`. At a `C¹` vortex with `|α| → 1`
-and `∇₁ α → 0` at infinity, its kernel is finite dimensional and its range is closed
-(`TauCeti.Vortex.finiteDimensional_ker_sobolevGaugeFixedOperator`,
-`TauCeti.Vortex.isClosed_range_sobolevGaugeFixedOperator`). This file establishes the weak
+constructed in {module}`TauCeti.Analysis.PDE.Vortex.Sobolev.Realization`. At a $`C^1` vortex with
+$`|\alpha| \to 1` and $`\nabla_1 \alpha \to 0` at infinity, its kernel is finite dimensional and its
+range is closed ({name}`TauCeti.Vortex.finiteDimensional_ker_sobolevGaugeFixedOperator`,
+{name}`TauCeti.Vortex.isClosed_range_sobolevGaugeFixedOperator`). This file establishes the weak
 formulation, surjectivity, and Fredholm property of this Sobolev realization.
 
-* **Weak and strong solutions.** By density of compactly supported test fields in `H¹(ℂ)⁴` and
-  classical integration by parts (`TauCeti.Vortex.integral_inner_gaugeFixedOperator`), for a
-  continuous field `x` with `L∞` class `a` the pairing `∫ ⟪L_a y, η⟫` equals `∫ ⟪y, L_x* η⟫` for
-  every `y ∈ H¹(ℂ)⁴` and compactly supported `C¹` field `η`
-  (`TauCeti.Vortex.integral_inner_sobolevGaugeFixedOperator`), so the values of every
-  `e ∈ H¹(ℂ)⁴` solve `L_x y = L_a e` weakly
-  (`TauCeti.Vortex.integral_inner_sobolevFieldValues_gaugeFixedAdjoint`). By the fundamental
-  lemma of the calculus of variations, `L_a y = f` holds in `L²` precisely when
-  `sobolevFieldValues y` is a weak solution of `L_x y = f`
-  (`TauCeti.Vortex.sobolevGaugeFixedOperator_eq_of_integral_inner_gaugeFixedAdjoint_eq`,
-  `TauCeti.Vortex.sobolevGaugeFixedOperator_eq_iff_isGaugeFixedWeakSolution`,
-  `TauCeti.Vortex.mem_ker_sobolevGaugeFixedOperator_iff`). Combining `H¹` elliptic regularity
-  (`TauCeti.Vortex.mem_sobolevFields_one_of_integral_inner_gaugeFixedAdjoint_eq`) with Calderón's
-  identification (`TemperedDistribution.exists_w1p_value_ae_eq_of_mem_realSobolevFunctions`), every
-  weak `L²` solution is the value of a strong solution in `H¹(ℂ)⁴`
-  (`TauCeti.Vortex.exists_sobolevGaugeFixedOperator_eq_of_integral_inner_gaugeFixedAdjoint_eq`).
-* **Surjectivity and vanishing cokernel.** At a `C¹` plane vortex with `|α| → 1` at infinity
-  and `L∞` class `a`, the weak right inverse of `TauCeti.Analysis.PDE.Vortex.RightInverse` solves
-  `L_x y = f` weakly for every `f ∈ L²`
-  (`TauCeti.Vortex.exists_mem_sobolevFields_one_integral_inner_gaugeFixedAdjoint_eq`), so the
-  realization is surjective (`TauCeti.Vortex.sobolevGaugeFixedOperator_surjective`) and its
+* *Weak and strong solutions.* By density of compactly supported test fields in $`H^1(\mathbb{C})^4`
+  and classical integration by parts ({name}`TauCeti.Vortex.integral_inner_gaugeFixedOperator`), for
+  a continuous field $`x` with $`L^\infty` class $`a` the pairing
+  $`\int \langle L_a y, \eta \rangle` equals $`\int \langle y, L_x^* \eta \rangle` for every
+  $`y \in H^1(\mathbb{C})^4` and compactly supported $`C^1` field $`\eta`
+  ({forward}`TauCeti.Vortex.integral_inner_sobolevGaugeFixedOperator`), so the values of every
+  $`e \in H^1(\mathbb{C})^4` solve $`L_x y = L_a e` weakly
+  ({forward}`TauCeti.Vortex.integral_inner_sobolevFieldValues_gaugeFixedAdjoint`). By the
+  fundamental lemma of the calculus of variations, $`L_a y = f` holds in $`L^2` precisely when
+  {forward_lean (ns := TauCeti.Vortex)}`sobolevFieldValues y` is a weak solution of $`L_x y = f`
+  ({forward}`TauCeti.Vortex.sobolevGaugeFixedOperator_eq_of_integral_inner_gaugeFixedAdjoint_eq`,
+  {forward}`TauCeti.Vortex.sobolevGaugeFixedOperator_eq_iff_isGaugeFixedWeakSolution`,
+  {forward}`TauCeti.Vortex.mem_ker_sobolevGaugeFixedOperator_iff`). Combining $`H^1` elliptic
+  regularity ({name}`TauCeti.Vortex.mem_sobolevFields_one_of_integral_inner_gaugeFixedAdjoint_eq`)
+  with Calderón's identification
+  ({name}`TemperedDistribution.exists_w1p_value_ae_eq_of_mem_realSobolevFunctions`), every weak
+  $`L^2` solution is the value of a strong solution in $`H^1(\mathbb{C})^4`
+  ({forward}`TauCeti.Vortex.exists_sobolevGaugeFixedOperator_eq_of_integral_inner_gaugeFixedAdjoint_eq`).
+* *Surjectivity and vanishing cokernel.* At a $`C^1` plane vortex with $`|\alpha| \to 1` at infinity
+  and $`L^\infty` class $`a`, the weak right inverse of
+  {module}`TauCeti.Analysis.PDE.Vortex.RightInverse` solves $`L_x y = f` weakly for every
+  $`f \in L^2`
+  ({name}`TauCeti.Vortex.exists_mem_sobolevFields_one_integral_inner_gaugeFixedAdjoint_eq`), so the
+  realization is surjective ({forward}`TauCeti.Vortex.sobolevGaugeFixedOperator_surjective`) and its
   cokernel vanishes.
-* **Fredholm property.** Combining vanishing cokernel with the finite-dimensional kernel from
-  `TauCeti.Analysis.PDE.Vortex.Sobolev.Realization` via
-  `ContinuousLinearMap.IsFredholm.of_surjective` yields
-  `TauCeti.Vortex.isFredholm_sobolevGaugeFixedOperator` (for `C¹` vortices with `∇₁ α → 0`),
-  `TauCeti.Vortex.isFredholm_sobolevGaugeFixedOperator_of_contDiff` (for `C²` vortices, where
-  `TauCeti.Vortex.tendsto_covariantDerivative_cocompact` discharges `∇₁ α → 0` automatically), and
-  `TauCeti.Vortex.isFredholm_sobolevGaugeFixedOperator_of_mem_framedFieldSpace` (on `A_m^s` for
-  `s > 3`).
+* *Fredholm property.* Combining vanishing cokernel with the finite-dimensional kernel from
+  {module}`TauCeti.Analysis.PDE.Vortex.Sobolev.Realization` via
+  {name}`ContinuousLinearMap.IsFredholm.of_surjective` yields
+  {forward}`TauCeti.Vortex.isFredholm_sobolevGaugeFixedOperator` (for $`C^1` vortices with
+  $`\nabla_1 \alpha \to 0`),
+  {forward}`TauCeti.Vortex.isFredholm_sobolevGaugeFixedOperator_of_contDiff` (for $`C^2` vortices,
+  where {name}`TauCeti.Vortex.tendsto_covariantDerivative_cocompact` discharges
+  $`\nabla_1 \alpha \to 0` automatically), and
+  {forward}`TauCeti.Vortex.isFredholm_sobolevGaugeFixedOperator_of_mem_framedFieldSpace` (on
+  $`A_m^s` for $`s > 3`).
 
-The kernel identification with `weakGaugeFixedKernel x` and `gaugeFixedKernel x`, the exact kernel
-dimension and real Fredholm index `2 |D|` and `2 m`, and degree-zero bijectivity are proved in
-`TauCeti.Analysis.PDE.Vortex.Index`.
+The kernel identification with $`\operatorname{weakGaugeFixedKernel}(x)` and
+{forward_lean (ns := TauCeti.Vortex)}`gaugeFixedKernel x`, the exact kernel dimension and real
+Fredholm index $`2 |D|` and $`2 m`, and degree-zero bijectivity are proved in
+{module -checked}`TauCeti.Analysis.PDE.Vortex.Index`.
 
 ## Main declarations
 
-* `TauCeti.Vortex.integral_inner_sobolevGaugeFixedOperator`,
-  `TauCeti.Vortex.sobolevGaugeFixedOperator_eq_of_integral_inner_gaugeFixedAdjoint_eq`,
-  `TauCeti.Vortex.sobolevGaugeFixedOperator_eq_iff_isGaugeFixedWeakSolution`,
-  `TauCeti.Vortex.mem_ker_sobolevGaugeFixedOperator_iff`, and
-  `TauCeti.Vortex.exists_sobolevGaugeFixedOperator_eq_of_integral_inner_gaugeFixedAdjoint_eq`:
+* {forward}`TauCeti.Vortex.integral_inner_sobolevGaugeFixedOperator`,
+  {forward}`TauCeti.Vortex.sobolevGaugeFixedOperator_eq_of_integral_inner_gaugeFixedAdjoint_eq`,
+  {forward}`TauCeti.Vortex.sobolevGaugeFixedOperator_eq_iff_isGaugeFixedWeakSolution`,
+  {forward}`TauCeti.Vortex.mem_ker_sobolevGaugeFixedOperator_iff`, and
+  {forward}`TauCeti.Vortex.exists_sobolevGaugeFixedOperator_eq_of_integral_inner_gaugeFixedAdjoint_eq`:
   integration by parts, weak characterization, and weak-to-strong lifting for
-  `sobolevGaugeFixedOperator a`.
-* `TauCeti.Vortex.sobolevGaugeFixedOperator_surjective`: surjectivity (vanishing cokernel) of
-  `sobolevGaugeFixedOperator a`.
-* `TauCeti.Vortex.isFredholm_sobolevGaugeFixedOperator`,
-  `TauCeti.Vortex.isFredholm_sobolevGaugeFixedOperator_of_contDiff`, and
-  `TauCeti.Vortex.isFredholm_sobolevGaugeFixedOperator_of_mem_framedFieldSpace`: the Fredholm
-  property of `sobolevGaugeFixedOperator a`.
+  {forward_lean (ns := TauCeti.Vortex)}`sobolevGaugeFixedOperator a`.
+* {forward}`TauCeti.Vortex.sobolevGaugeFixedOperator_surjective`: surjectivity (vanishing cokernel)
+  of {forward_lean (ns := TauCeti.Vortex)}`sobolevGaugeFixedOperator a`.
+* {forward}`TauCeti.Vortex.isFredholm_sobolevGaugeFixedOperator`,
+  {forward}`TauCeti.Vortex.isFredholm_sobolevGaugeFixedOperator_of_contDiff`, and
+  {forward}`TauCeti.Vortex.isFredholm_sobolevGaugeFixedOperator_of_mem_framedFieldSpace`: the
+  Fredholm property of {forward_lean (ns := TauCeti.Vortex)}`sobolevGaugeFixedOperator a`.
 
 ## References
 
-* A. Jaffe and C. H. Taubes, *Vortices and Monopoles*, Progress in Physics 2, Birkhäuser, 1980,
+* A. Jaffe and C. H. Taubes, _Vortices and Monopoles_, Progress in Physics 2, Birkhäuser, 1980,
   Chapter III.
-* C. H. Taubes, *Arbitrary N-vortex solutions to the first order Ginzburg–Landau equations*,
+* C. H. Taubes, _Arbitrary N-vortex solutions to the first order Ginzburg–Landau equations_,
   Comm. Math. Phys. 72 (1980), 277–292.
 -/
 
@@ -104,8 +114,8 @@ local notation "μ⊤" => Measure.restrict (volume : Measure ℂ) ((⊤ : Opens 
 
 variable {x : ℂ → EuclideanSpace ℝ (Fin 4)} {a : Lp (EuclideanSpace ℝ (Fin 4)) ∞ μ⊤}
 
-/-- The pairing of the values of `y ∈ H¹(ℂ)⁴` with a field `f` whose coordinates are square
-integrable, as a sum of `L²` inner products of coordinates. -/
+/-- The pairing of the values of $`y \in H^1(\mathbb{C})^4` with a field {lean}`f` whose coordinates
+are square integrable, as a sum of $`L^2` inner products of coordinates. -/
 private theorem integral_inner_value_eq_sum {f : ℂ → EuclideanSpace ℝ (Fin 4)}
     (hf : ∀ j, MemLp (fun z ↦ f z j) 2 volume) (y : Fin 4 → W1p (volume : Measure ℂ) ⊤ 2) :
     ∫ z, ⟪(WithLp.toLp 2 fun j ↦ W1p.value (y j) z : EuclideanSpace ℝ (Fin 4)), f z⟫ =
@@ -121,9 +131,9 @@ private theorem integral_inner_value_eq_sum {f : ℂ → EuclideanSpace ℝ (Fin
 
 /-! ### Weak and strong solutions -/
 
-/-- **Integration by parts for the `H¹` realization of `L_x`.** Let `x` be a continuous field with
-`L∞` class `a`. For every `y ∈ H¹(ℂ)⁴` and every compactly supported `C¹` field `η`,
-`∫ ⟪L_x y, η⟫ = ∫ ⟪y, L_x* η⟫`. -/
+/-- *Integration by parts for the $`H^1` realization of $`L_x`.* Let {lean}`x` be a continuous field
+with $`L^\infty` class {lean}`a`. For every $`y \in H^1(\mathbb{C})^4` and every compactly supported
+$`C^1` field {lean}`η`, $`\int \langle L_x y, \eta \rangle = \int \langle y, L_x^* \eta \rangle`. -/
 theorem integral_inner_sobolevGaugeFixedOperator (hx : Continuous x) (hax : a =ᵐ[μ⊤] x)
     (y : Fin 4 → W1p (volume : Measure ℂ) ⊤ 2) {η : ℂ → EuclideanSpace ℝ (Fin 4)}
     (hη : ContDiff ℝ 1 η) (hηc : HasCompactSupport η) :
@@ -165,9 +175,10 @@ theorem integral_inner_sobolevGaugeFixedOperator (hx : Continuous x) (hax : a =�
       (value_ofTestFunctionₗ_ae_eq_testField φ j)] with z hz
     simp only [Pi.map_apply, hz, Y, testField_apply]
 
-/-- **The weak equation of the realization.** At a continuous field `x` with `L∞` class `a`, the
-values of every `e ∈ H¹(ℂ)⁴` are a weak solution of `L_x y = L_a e`: tested against compactly
-supported `C²` fields, `∫ ⟪e, L_x* η⟫ = ∫ ⟪L_a e, η⟫`. -/
+/-- *The weak equation of the realization.* At a continuous field {lean}`x` with $`L^\infty` class
+{lean}`a`, the values of every $`e \in H^1(\mathbb{C})^4` are a weak solution of $`L_x y = L_a e`:
+tested against compactly supported $`C^2` fields,
+$`\int \langle e, L_x^* \eta \rangle = \int \langle L_a e, \eta \rangle`. -/
 theorem integral_inner_sobolevFieldValues_gaugeFixedAdjoint (hx : Continuous x)
     (hax : a =ᵐ[μ⊤] x) (e : Fin 4 → W1p (volume : Measure ℂ) ⊤ 2)
     {η : ℂ → EuclideanSpace ℝ (Fin 4)} (hη : ContDiff ℝ 2 η) (hηc : HasCompactSupport η) :
@@ -179,10 +190,11 @@ theorem integral_inner_sobolevFieldValues_gaugeFixedAdjoint (hx : Continuous x)
     (ae_mono (Measure.restrict_coe_opens_top _).ge)] with z hz
   rw [hz]
 
-/-- **Weak solutions in `H¹` are strong.** Let `x` be a continuous field with `L∞` class `a`, and
-let `y ∈ H¹(ℂ)⁴` be such that its values solve `L_x y = f` weakly, for `f ∈ L²(ℂ; ℝ⁴)`:
-`∫ ⟪y, L_x* η⟫ = ∫ ⟪f, η⟫` for every smooth compactly supported test field `η`. Then the
-realization maps `y` to `f`. -/
+/-- *Weak solutions in $`H^1` are strong.* Let {lean}`x` be a continuous field with $`L^\infty`
+class {lean}`a`, and let $`y \in H^1(\mathbb{C})^4` be such that its values solve $`L_x y = f`
+weakly, for $`f \in L^2(\mathbb{C}; \mathbb{R}^4)`:
+$`\int \langle y, L_x^* \eta \rangle = \int \langle f, \eta \rangle` for every smooth compactly
+supported test field $`\eta`. Then the realization maps {lean}`y` to {lean}`f`. -/
 theorem sobolevGaugeFixedOperator_eq_of_integral_inner_gaugeFixedAdjoint_eq (hx : Continuous x)
     (hax : a =ᵐ[μ⊤] x) {y : Fin 4 → W1p (volume : Measure ℂ) ⊤ 2}
     {f : Lp (EuclideanSpace ℝ (Fin 4)) 2 μ⊤}
@@ -202,10 +214,10 @@ theorem sobolevGaugeFixedOperator_eq_of_integral_inner_gaugeFixedAdjoint_eq (hx 
     (φ.contDiff.of_le (by simp)) φ.hasCompactSupport]
   exact hweak φ φ.contDiff φ.hasCompactSupport
 
-/-- **Weak characterization of `sobolevGaugeFixedOperator a`.** At a continuous field `x` with
-`L∞` class `a`, an element `y ∈ H¹(ℂ)⁴` satisfies `sobolevGaugeFixedOperator a y = f` in `L²` if
-and only if `sobolevFieldValues y` is a weak solution of `L_x y = f` in the sense of
-`TauCeti.Vortex.IsGaugeFixedWeakSolution`. -/
+/-- *Weak characterization of {lean}`sobolevGaugeFixedOperator a`.* At a continuous field {lean}`x`
+with $`L^\infty` class {lean}`a`, an element $`y \in H^1(\mathbb{C})^4` satisfies
+{lean}`sobolevGaugeFixedOperator a y = f` in $`L^2` if and only if {lean}`sobolevFieldValues y` is a
+weak solution of $`L_x y = f` in the sense of {name}`TauCeti.Vortex.IsGaugeFixedWeakSolution`. -/
 theorem sobolevGaugeFixedOperator_eq_iff_isGaugeFixedWeakSolution
     (hx : Continuous x) (hax : a =ᵐ[μ⊤] x) (y : Fin 4 → W1p (volume : Measure ℂ) ⊤ 2)
     (f : Lp (EuclideanSpace ℝ (Fin 4)) 2 μ⊤) :
@@ -229,10 +241,11 @@ theorem sobolevGaugeFixedOperator_eq_iff_isGaugeFixedWeakSolution
         (ae_mono (Measure.restrict_coe_opens_top _).ge)).mono fun z hz ↦ by simp only [hz])).symm
     rw [hEq, h.integral_inner_eq (hη.of_le (by simp)) hηc, integral_restrict_coe_opens_top]
 
-/-- **The kernel of the `H¹` realization is the weak kernel.** At a continuous field `x` with
-`L∞` class `a`, an element `y ∈ H¹(ℂ)⁴` lies in the kernel of the realization exactly when its
-values solve `L_x y = 0` weakly: `∫ ⟪y, L_x* η⟫ = 0` for every smooth compactly supported test
-field `η`. -/
+/-- *The kernel of the $`H^1` realization is the weak kernel.* At a continuous field {lean}`x` with
+$`L^\infty` class {lean}`a`, an element $`y \in H^1(\mathbb{C})^4` lies in the kernel of the
+realization exactly when its values solve $`L_x y = 0` weakly:
+$`\int \langle y, L_x^* \eta \rangle = 0` for every smooth compactly supported test field $`\eta`.
+-/
 theorem mem_ker_sobolevGaugeFixedOperator_iff (hx : Continuous x) (hax : a =ᵐ[μ⊤] x)
     {y : Fin 4 → W1p (volume : Measure ℂ) ⊤ 2} :
     y ∈ (sobolevGaugeFixedOperator a).ker ↔
@@ -251,11 +264,13 @@ theorem mem_ker_sobolevGaugeFixedOperator_iff (hx : Continuous x) (hax : a =ᵐ[
   · exact LinearMap.mem_ker.2 (sobolevGaugeFixedOperator_eq_of_integral_inner_gaugeFixedAdjoint_eq
       hx hax fun η hη hηc ↦ by rw [h η hη hηc, h0])
 
-/-- **Weak `L²` solutions are values of strong `H¹` solutions.** Let `x` be a bounded continuous
-field with `L∞` class `a`, and let `y` be a square-integrable weak solution of `L_x y = f` with
-`f ∈ L²(ℂ; ℝ⁴)`: `∫ ⟪y, L_x* η⟫ = ∫ ⟪f, η⟫` for every smooth compactly supported test field `η`.
-Then `y` is almost everywhere the value of some `w ∈ H¹(ℂ)⁴` with `L_x w = f`. With `f = 0`, the
-weak `L²` kernel of `L_x` consists of values of the kernel of the realization. -/
+/-- *Weak $`L^2` solutions are values of strong $`H^1` solutions.* Let {lean}`x` be a bounded
+continuous field with $`L^\infty` class {lean}`a`, and let {lean}`y` be a square-integrable weak
+solution of $`L_x y = f` with $`f \in L^2(\mathbb{C}; \mathbb{R}^4)`:
+$`\int \langle y, L_x^* \eta \rangle = \int \langle f, \eta \rangle` for every smooth compactly
+supported test field $`\eta`. Then {lean}`y` is almost everywhere the value of some
+$`w \in H^1(\mathbb{C})^4` with $`L_x w = f`. With $`f = 0`, the weak $`L^2` kernel of $`L_x`
+consists of values of the kernel of the realization. -/
 theorem exists_sobolevGaugeFixedOperator_eq_of_integral_inner_gaugeFixedAdjoint_eq
     (hx : Continuous x) (hax : a =ᵐ[μ⊤] x) {y : ℂ → EuclideanSpace ℝ (Fin 4)}
     (hy : MemLp y 2 volume) {f : Lp (EuclideanSpace ℝ (Fin 4)) 2 μ⊤}
@@ -281,8 +296,8 @@ theorem exists_sobolevGaugeFixedOperator_eq_of_integral_inner_gaugeFixedAdjoint_
 
 /-! ### Surjectivity and vanishing cokernel -/
 
-/-- **The realization of `L_x` on `H¹` is onto** at a `C¹` vortex `x` with `|α| → 1` at infinity
-and with `L∞` class `a`: its cokernel vanishes. -/
+/-- *The realization of $`L_x` on $`H^1` is onto* at a $`C^1` vortex {lean}`x` with
+$`|\alpha| \to 1` at infinity and with $`L^\infty` class {lean}`a`: its cokernel vanishes. -/
 theorem sobolevGaugeFixedOperator_surjective (hx : ContDiff ℝ 1 x)
     (hsol : ∀ z, equation x z = 0)
     (hlim : Tendsto (fun z ↦ 4 * (x z 2 ^ 2 + x z 3 ^ 2)) (cocompact ℂ) (𝓝 1))
@@ -300,9 +315,10 @@ theorem sobolevGaugeFixedOperator_surjective (hx : ContDiff ℝ 1 x)
 
 /-! ### Fredholm property -/
 
-/-- **The realization of `L_x` on `H¹` is Fredholm** at a `C¹` vortex `x` with `|α| → 1` and
-`∇₁ α → 0` at infinity and with `L∞` class `a`. It is onto, so its index is the real dimension
-of its kernel (`LinearMap.index_of_surjective`). -/
+/-- *The realization of $`L_x` on $`H^1` is Fredholm* at a $`C^1` vortex {lean}`x` with
+$`|\alpha| \to 1` and $`\nabla_1 \alpha \to 0` at infinity and with $`L^\infty` class {lean}`a`. It
+is onto, so its index is the real dimension of its kernel ({name}`LinearMap.index_of_surjective`).
+-/
 theorem isFredholm_sobolevGaugeFixedOperator (hx : ContDiff ℝ 1 x)
     (hsol : ∀ z, equation x z = 0)
     (hlim : Tendsto (fun z ↦ 4 * (x z 2 ^ 2 + x z 3 ^ 2)) (cocompact ℂ) (𝓝 1))
@@ -312,9 +328,10 @@ theorem isFredholm_sobolevGaugeFixedOperator (hx : ContDiff ℝ 1 x)
   have := finiteDimensional_ker_sobolevGaugeFixedOperator hx hsol hlim hcov hax
   exact .of_surjective (sobolevGaugeFixedOperator_surjective hx hsol hlim hax)
 
-/-- **Fredholm property of `L_x : H¹ → L²` at a `C²` vortex.** At a `C²` plane vortex `x` with
-`|α| → 1` at infinity and with `L∞` class `a`, the exponential decay of `d_a α` gives `∇₁ α → 0`
-at infinity automatically, so `sobolevGaugeFixedOperator a` is a Fredholm operator. -/
+/-- *Fredholm property of $`L_x : H^1 \to L^2` at a $`C^2` vortex.* At a $`C^2` plane vortex
+{lean}`x` with $`|\alpha| \to 1` at infinity and with $`L^\infty` class {lean}`a`, the exponential
+decay of $`d_a \alpha` gives $`\nabla_1 \alpha \to 0` at infinity automatically, so
+{lean}`sobolevGaugeFixedOperator a` is a Fredholm operator. -/
 theorem isFredholm_sobolevGaugeFixedOperator_of_contDiff (hx : ContDiff ℝ 2 x)
     (hsol : ∀ z, equation x z = 0)
     (hlim : Tendsto (fun z ↦ 4 * (x z 2 ^ 2 + x z 3 ^ 2)) (cocompact ℂ) (𝓝 1))
@@ -324,16 +341,16 @@ theorem isFredholm_sobolevGaugeFixedOperator_of_contDiff (hx : ContDiff ℝ 2 x)
   isFredholm_sobolevGaugeFixedOperator (hx.of_le one_le_two) hsol hlim
     (tendsto_covariantDerivative_cocompact (hxi 0).continuous (hxi 2) (hxi 3) hsol hlim 1) hax
 
-/-! ### Specialization to the framed affine field space `A_m^s` -/
+/-! ### Specialization to the framed affine field space $`A_m^s` -/
 
 section FramedFieldSpace
 
 variable {ρ : ContDiffBump (0 : ℝ)} {m : ℕ}
 
-/-- **Fredholm property on the framed affine field space `A_m^s` (`s > 3`).** At a continuous
-vortex `x ∈ framedFieldSpace ρ m s` with `3 < s` and `L∞` class `a`, the Sobolev embedding
-`H^s(ℂ) ↪ C²(ℂ)` gives `ContDiff ℝ 2 x` and `|α|² → 1`, so `sobolevGaugeFixedOperator a` is
-Fredholm. -/
+/-- *Fredholm property on the framed affine field space $`A_m^s` ($`s > 3`).* At a continuous vortex
+{lean}`x ∈ framedFieldSpace ρ m s` with $`3 < s` and $`L^\infty` class {lean}`a`, the Sobolev
+embedding $`H^s(\mathbb{C}) \hookrightarrow C^2(\mathbb{C})` gives {lean}`ContDiff ℝ 2 x` and
+$`|\alpha|^2 \to 1`, so {lean}`sobolevGaugeFixedOperator a` is Fredholm. -/
 theorem isFredholm_sobolevGaugeFixedOperator_of_mem_framedFieldSpace {s : ℝ} (hs : 3 < s)
     (hx : Continuous x) (hmem : x ∈ framedFieldSpace ρ m s) (hsol : ∀ z, equation x z = 0)
     (hax : a =ᵐ[μ⊤] x) :

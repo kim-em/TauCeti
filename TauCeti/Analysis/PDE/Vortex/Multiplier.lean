@@ -11,29 +11,32 @@ import TauCeti.Analysis.Calculus.IteratedFDeriv.Basic
 import TauCeti.Analysis.Sobolev.BesselPotential.Algebra
 import TauCeti.Analysis.Sobolev.BesselPotential.Embedding
 import TauCeti.Analysis.Sobolev.BesselPotential.Multiplier
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Smooth coefficient multiplication on plane-vortex Sobolev fields
 
-The direction space of the affine vortex field space is defined using real `L²` representatives
+The direction space of the affine vortex field space is defined using real $`L^2` representatives
 and Mathlib's Bessel-potential regularity, coordinate by coordinate. Smooth bounded coefficients
-with bounded derivatives through order `k` preserve this space at integer order `k`. The
+with bounded derivatives through order $`k` preserve this space at integer order $`k`. The
 coefficient need not have a Sobolev tail: this is the form needed for the linear terms produced
 by expanding the equation and gauge action about a nondecaying reference field.
 
-The matrix version allows mixing the connection and section coordinates and permits different
-bounds for each coefficient. In particular a smooth gauge with bounded derivatives through order
-`k` preserves the Sobolev fields under its linear action
-(`gaugeLinearAction_mem_sobolevFields_natCast`). Multiplication by a coordinate of a framed field
-of `A_m^n`, which combines a smooth reference coordinate with a Sobolev tail, preserves `H^n(ℂ)` for
-`n > 1` (`mul_mem_realSobolevFunctions_of_mem_framedFieldSpace`), since `H^n(ℂ)` is then an
-algebra.
-These results assert membership, not boundedness of a completed operator or smoothness of the
-nonlinear equation map.
+The matrix version allows mixing the connection and section coordinates and permits different bounds
+for each coefficient. In particular a smooth gauge with bounded derivatives through order $`k`
+preserves the Sobolev fields under its linear action
+({forward (full := TauCeti.Vortex.gaugeLinearAction_mem_sobolevFields_natCast)}`gaugeLinearAction_mem_sobolevFields_natCast`).
+Multiplication by a coordinate of a framed field of $`A_m^n`, which combines a smooth reference
+coordinate with a Sobolev tail, preserves $`H^n(\mathbb{C})` for $`n > 1`
+({forward (full := TauCeti.Vortex.mul_mem_realSobolevFunctions_of_mem_framedFieldSpace)}`mul_mem_realSobolevFunctions_of_mem_framedFieldSpace`),
+since $`H^n(\mathbb{C})` is then an algebra. These results assert membership, not boundedness of a
+completed operator or smoothness of the nonlinear equation map.
 
 ## References
 
-* A. Jaffe and C. H. Taubes, *Vortices and Monopoles*, Chapter III.
+* A. Jaffe and C. H. Taubes, _Vortices and Monopoles_, Chapter III.
 -/
 
 public section
@@ -44,7 +47,7 @@ open MeasureTheory TemperedDistribution
 open scoped ContDiff
 
 /-- Smooth matrix coefficients act on integer-order plane-vortex Sobolev fields whenever
-each entry and its derivatives through order `k` are bounded. This includes coordinate changes
+each entry and its derivatives through order {lean}`k` are bounded. This includes coordinate changes
 which mix connection and section variations. -/
 theorem mulVec_mem_sobolevFields_natCast (k : ℕ)
     {A : Fin 4 → Fin 4 → ℂ → ℝ} (hA : ∀ i j, ContDiff ℝ ∞ (A i j))
@@ -61,7 +64,7 @@ theorem mulVec_mem_sobolevFields_natCast (k : ℕ)
   ext z
   simp
 
-/-- Multiplication by a smooth real coefficient with bounded derivatives through order `k`
+/-- Multiplication by a smooth real coefficient with bounded derivatives through order {lean}`k`
 preserves the integer-order Sobolev direction space of plane-vortex fields. No decay of the
 coefficient is required. -/
 theorem smul_mem_sobolevFields_natCast (k : ℕ) {ψ : ℂ → ℝ}
@@ -88,7 +91,7 @@ theorem smul_mem_sobolevFields_natCast (k : ℕ) {ψ : ℂ → ℝ}
     simp [PiLp.smul_apply, smul_eq_mul]
   exact hfield ▸ h
 
-/-- **Smooth gauges act on Sobolev fields.** A smooth gauge whose derivatives through order `k`
+/-- *Smooth gauges act on Sobolev fields.* A smooth gauge whose derivatives through order {lean}`k`
 are bounded preserves the integer-order Sobolev fields under its linear action, which rotates the
 section and fixes the connection. No decay of the gauge is required. -/
 theorem gaugeLinearAction_mem_sobolevFields_natCast {k : ℕ} {u : ℂ → Circle}
@@ -132,9 +135,9 @@ theorem gaugeLinearAction_mem_sobolevFields_natCast {k : ℕ} {u : ℂ → Circl
       smul_eq_mul, mul_zero, add_zero, zero_add, mul_neg] <;>
     ring
 
-/-- **Multiplication by a coordinate of a framed field.** For an integer `n > 1`, multiplying a
-real `H^n` function by a coordinate of a field of `A_m^n` gives an `H^n` function. The
-reference coordinate is smooth with bounded derivatives, and `H^n(ℂ)` is an algebra. -/
+/-- *Multiplication by a coordinate of a framed field.* For an integer $`n > 1`, multiplying a
+real $`H^n` function by a coordinate of a field of $`A_m^n` gives an $`H^n` function. The
+reference coordinate is smooth with bounded derivatives, and $`H^n(\mathbb{C})` is an algebra. -/
 theorem mul_mem_realSobolevFunctions_of_mem_framedFieldSpace {f : ContDiffBump (0 : ℝ)}
     {m n : ℕ} (hn : 1 < n) {x : ℂ → EuclideanSpace ℝ (Fin 4)} (hx : x ∈ framedFieldSpace f m n)
     (i : Fin 4) {g : ℂ → ℝ} (hg : g ∈ realSobolevFunctions ℂ n 2) :

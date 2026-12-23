@@ -13,76 +13,90 @@ import TauCeti.Analysis.Calculus.ContDiff.Bounds
 import TauCeti.Analysis.Calculus.IteratedFDeriv.Bilinear.Basic
 import TauCeti.Analysis.Calculus.IteratedFDeriv.CompLinear
 import TauCeti.Analysis.PDE.Vortex.FramedGauge.DerivativeDecay
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Smooth framed vortices in the affine Sobolev field spaces
 
-A smooth framed degree-`m` plane vortex is a smooth field `x` on `ℂ` solving the vortex
-equations whose section satisfies `α(z) (z / |z|)⁻ᵐ → 1` at infinity
-(`TauCeti.Vortex.framedVortexSubMulAction 1 m`). Its framed gauge orbits are classified by their
-zero divisors (`TauCeti.Vortex.framedVortexModuliEquiv`). The Fredholm and slice theory of the
-vortex equations is set up on the affine Sobolev space `A_m^k = x_m + H^k`
-(`TauCeti.Vortex.framedFieldSpace`) with its gauge group `G_(k+1)`. This file compares the two
-models: every smooth framed vortex orbit has a representative lying in `A_m^k` for every `k`.
+A smooth framed degree-$`m` plane vortex is a smooth field $`x` on $`\mathbb{C}` solving the vortex
+equations whose section satisfies $`\alpha(z) (z / |z|)^{-m} \to 1` at infinity
+({forward_lean}`TauCeti.Vortex.framedVortexSubMulAction 1 m`). Its framed gauge orbits are
+classified by their zero divisors ({name}`TauCeti.Vortex.framedVortexModuliEquiv`). The Fredholm and
+slice theory of the vortex equations is set up on the affine Sobolev space $`A_m^k = x_m + H^k`
+({name}`TauCeti.Vortex.framedFieldSpace`) with its gauge group $`G_{k+1}`. This file compares the
+two models: every smooth framed vortex orbit has a representative lying in $`A_m^k` for every $`k`.
 
-A smooth framed vortex need not itself lie in `A_m^k`: the phase of its section may approach the
-winding phase `(z / |z|)^m` only like `1 / |z|`, which is not square integrable on the plane.
-A smooth framed gauge normalizes the phase, so that outside a compact set the section is `|α|`
-times the winding phase (`TauCeti.Vortex.exists_framedGaugeGroup_sectionValue_smul_eq`). In the
-winding end trivialization such a vortex tends to the vacuum together with all its derivatives,
-at every exponential rate `c < 1 / 2`
-(`TauCeti.Vortex.isBigO_iteratedFDeriv_gaugeTransform_inv_sub_vacuumField`). Outside the cutoff
-disc, `x - x_ref` is the rotation of the section part of that difference by the winding phase,
-which equals the reference section `x_ref` uses there and has bounded derivatives, so the
-derivatives of `x - x_ref` there are bounded by those of the end trivialization
-(`exists_norm_iteratedFDeriv_sub_referenceField_le_mul`). Hence every derivative of `x - x_ref`
-decays exponentially (`isBigO_iteratedFDeriv_sub_referenceField`). A smooth field with this decay
-lies in every `A_m^s`
-(`TauCeti.Vortex.mem_framedFieldSpace_of_isBigO_iteratedFDeriv_sub_referenceField`). One normalizing
-smooth framed gauge works simultaneously for all cutoffs `f` and all orders `s : ℝ`
-(`exists_framedGaugeGroup_smul_mem_framedFieldSpace`).
+A smooth framed vortex need not itself lie in $`A_m^k`: the phase of its section may approach the
+winding phase $`(z / |z|)^m` only like $`1 / |z|`, which is not square integrable on the plane. A
+smooth framed gauge normalizes the phase, so that outside a compact set the section is $`|\alpha|`
+times the winding phase ({name}`TauCeti.Vortex.exists_framedGaugeGroup_sectionValue_smul_eq`). In
+the winding end trivialization such a vortex tends to the vacuum together with all its derivatives,
+at every exponential rate $`c < 1 / 2`
+({name}`TauCeti.Vortex.isBigO_iteratedFDeriv_gaugeTransform_inv_sub_vacuumField`). Outside the
+cutoff disc, $`x - x_{\mathrm{ref}}` is the rotation of the section part of that difference by the
+winding phase, which equals the reference section $`x_{\mathrm{ref}}` uses there and has bounded
+derivatives, so the derivatives of $`x - x_{\mathrm{ref}}` there are bounded by those of the end
+trivialization
+({forward (full := TauCeti.Vortex.exists_norm_iteratedFDeriv_sub_referenceField_le_mul)}`exists_norm_iteratedFDeriv_sub_referenceField_le_mul`).
+Hence every derivative of $`x - x_{\mathrm{ref}}` decays exponentially
+({forward (full := TauCeti.Vortex.isBigO_iteratedFDeriv_sub_referenceField)}`isBigO_iteratedFDeriv_sub_referenceField`).
+A smooth field with this decay lies in every $`A_m^s`
+({name}`TauCeti.Vortex.mem_framedFieldSpace_of_isBigO_iteratedFDeriv_sub_referenceField`). One
+normalizing smooth framed gauge works simultaneously for all cutoffs $`f` and all orders
+$`s : \mathbb{R}`
+({forward (full := TauCeti.Vortex.exists_framedGaugeGroup_smul_mem_framedFieldSpace)}`exists_framedGaugeGroup_smul_mem_framedFieldSpace`).
 
-With Taubes's existence theorem (`TauCeti.Vortex.framedVortexDivisor_surjective`) this shows that
-every effective divisor of degree `m` is the zero divisor of a smooth vortex `x` lying in
-`⋂_s A_m^s` whose defect `x - referenceField f m` has all iterated derivatives decaying
-exponentially (`exists_contDiff_mem_framedFieldSpace_equation_eq_zero_isZeroMultiplicity`), so
-`sobolevVortexDivisor` is surjective (`sobolevVortexDivisor_surjective`). For `k ≥ 4`,
-where `G_(k+1)` preserves the `C²` vortices of `A_m^k`, the divisor therefore identifies the
-Sobolev moduli of framed vortices with `Sym ℂ m` (`sobolevVortexModuliEquiv`), the Sobolev
-counterpart of `TauCeti.Vortex.framedVortexModuliEquiv`. Conversely, a smooth framed gauge relating
-two fields of `A_m^k` lies in `G_(k+1)`
-(`TauCeti.Vortex.mem_sobolevGaugeGroup_of_mem_framedFieldSpace`).
+With Taubes's existence theorem ({name}`TauCeti.Vortex.framedVortexDivisor_surjective`) this shows
+that every effective divisor of degree $`m` is the zero divisor of a smooth vortex $`x` lying in
+$`\bigcap_s A_m^s` whose defect {forward_lean (ns := TauCeti.Vortex)}`x - referenceField f m` has
+all iterated derivatives decaying exponentially
+({forward (full := TauCeti.Vortex.exists_contDiff_mem_framedFieldSpace_equation_eq_zero_isZeroMultiplicity)}`exists_contDiff_mem_framedFieldSpace_equation_eq_zero_isZeroMultiplicity`),
+so {name}`TauCeti.Vortex.sobolevVortexDivisor` is surjective
+({forward (full := TauCeti.Vortex.sobolevVortexDivisor_surjective)}`sobolevVortexDivisor_surjective`).
+For $`k \ge 4`, where $`G_{k+1}` preserves the $`C^2` vortices of $`A_m^k`, the divisor therefore
+identifies the Sobolev moduli of framed vortices with $`\operatorname{Sym} \mathbb{C} m`
+({forward (full := TauCeti.Vortex.sobolevVortexModuliEquiv)}`sobolevVortexModuliEquiv`), the Sobolev
+counterpart of {name}`TauCeti.Vortex.framedVortexModuliEquiv`. Conversely, a smooth framed gauge
+relating two fields of $`A_m^k` lies in $`G_{k+1}`
+({name}`TauCeti.Vortex.mem_sobolevGaugeGroup_of_mem_framedFieldSpace`).
 
 ## Main results
 
-All in the namespace `TauCeti.Vortex`:
+All in the namespace TauCeti.Vortex:
 
-* `exists_norm_iteratedFDeriv_sub_referenceField_le_mul`: outside the cutoff disc, the
-  derivatives of `x - x_ref` of order `n` are bounded by a constant, depending only on `f`, `m`
-  and `n` (not on `x`, `z` or `E`), times a bound for the derivatives of order at most `n` of the
-  end trivialization of `x`.
-  `exists_norm_iteratedFDeriv_uncurry_sub_referenceField_le_mul` is the same bound for the joint
-  derivatives of a family `(p, z) ↦ x_p (z)` depending on a parameter `p`.
-* `isBigO_iteratedFDeriv_sub_referenceField`: for a smooth vortex normalized at its end, every
-  derivative of `x - x_ref` is `O(exp (-c |z|))` for every `c < 1 / 2`.
-* `gaugeTransform_mem_framedFieldSpace_of_eventually_sectionValue_eq`: a smooth framed vortex
-  whose section is `|α|` times the winding phase near infinity lies in `A_m^s` for every `s`, with
-  this decay.
-* `exists_framedGaugeGroup_smul_mem_framedFieldSpace`: every smooth framed vortex has a smooth
-  framed gauge representative lying in `A_m^s` for every cutoff `f` and order `s`, with this decay.
-* `exists_contDiff_mem_framedFieldSpace_equation_eq_zero_isZeroMultiplicity`,
-  `exists_contDiff_sobolevVortexDivisor_eq`: every `D ∈ Sym ℂ m` is the zero divisor of a smooth
-  vortex `x` in `⋂_s A_m^s` whose defect `x - referenceField f m` has all iterated derivatives
-  decaying exponentially.
-* `sobolevVortexDivisor_surjective`: every point of `Sym ℂ m` is the divisor of a `C²` vortex of
-  `A_m^k`.
-* `sobolevVortexModuliEquiv`: for `k ≥ 4`, the Sobolev moduli of framed vortices are `Sym ℂ m`.
+* {forward (full := TauCeti.Vortex.exists_norm_iteratedFDeriv_sub_referenceField_le_mul)}`exists_norm_iteratedFDeriv_sub_referenceField_le_mul`:
+  outside the cutoff disc, the derivatives of $`x - x_{\mathrm{ref}}` of order $`n` are bounded by a
+  constant, depending only on $`f`, $`m` and $`n` (not on $`x`, $`z` or $`E`), times a bound for the
+  derivatives of order at most $`n` of the end trivialization of $`x`.
+  {forward (full := TauCeti.Vortex.exists_norm_iteratedFDeriv_uncurry_sub_referenceField_le_mul)}`exists_norm_iteratedFDeriv_uncurry_sub_referenceField_le_mul`
+  is the same bound for the joint derivatives of a family $`(p, z) \mapsto x_p (z)` depending on a
+  parameter $`p`.
+* {forward (full := TauCeti.Vortex.isBigO_iteratedFDeriv_sub_referenceField)}`isBigO_iteratedFDeriv_sub_referenceField`:
+  for a smooth vortex normalized at its end, every derivative of $`x - x_{\mathrm{ref}}` is
+  $`O(\exp(-c |z|))` for every $`c < 1 / 2`.
+* {forward (full := TauCeti.Vortex.gaugeTransform_mem_framedFieldSpace_of_eventually_sectionValue_eq)}`gaugeTransform_mem_framedFieldSpace_of_eventually_sectionValue_eq`:
+  a smooth framed vortex whose section is $`|\alpha|` times the winding phase near infinity lies in
+  $`A_m^s` for every $`s`, with this decay.
+* {forward (full := TauCeti.Vortex.exists_framedGaugeGroup_smul_mem_framedFieldSpace)}`exists_framedGaugeGroup_smul_mem_framedFieldSpace`:
+  every smooth framed vortex has a smooth framed gauge representative lying in $`A_m^s` for every
+  cutoff $`f` and order $`s`, with this decay.
+* {forward (full := TauCeti.Vortex.exists_contDiff_mem_framedFieldSpace_equation_eq_zero_isZeroMultiplicity)}`exists_contDiff_mem_framedFieldSpace_equation_eq_zero_isZeroMultiplicity`,
+  {forward (full := TauCeti.Vortex.exists_contDiff_sobolevVortexDivisor_eq)}`exists_contDiff_sobolevVortexDivisor_eq`:
+  every $`D \in \operatorname{Sym} \mathbb{C} m` is the zero divisor of a smooth vortex $`x` in
+  $`\bigcap_s A_m^s` whose defect {forward_lean (ns := TauCeti.Vortex)}`x - referenceField f m` has
+  all iterated derivatives decaying exponentially.
+* {forward (full := TauCeti.Vortex.sobolevVortexDivisor_surjective)}`sobolevVortexDivisor_surjective`:
+  every point of $`\operatorname{Sym} \mathbb{C} m` is the divisor of a $`C^2` vortex of $`A_m^k`.
+* {forward (full := TauCeti.Vortex.sobolevVortexModuliEquiv)}`sobolevVortexModuliEquiv`: for
+  $`k \ge 4`, the Sobolev moduli of framed vortices are $`\operatorname{Sym} \mathbb{C} m`.
 
 ## References
 
-* C. H. Taubes, *Arbitrary N-vortex solutions to the first order Ginzburg–Landau equations*,
+* C. H. Taubes, _Arbitrary N-vortex solutions to the first order Ginzburg–Landau equations_,
   Comm. Math. Phys. 72 (1980), 277–292.
-* A. Jaffe and C. H. Taubes, *Vortices and Monopoles*, Progress in Physics 2, Birkhäuser, 1980,
+* A. Jaffe and C. H. Taubes, _Vortices and Monopoles_, Progress in Physics 2, Birkhäuser, 1980,
   Chapter III.
 -/
 
@@ -97,15 +111,17 @@ open scoped ContDiff
 
 variable {f : ContDiffBump (0 : ℝ)} {m : ℕ} {x : ℂ → EuclideanSpace ℝ (Fin 4)}
 
-/-! ### Exponential decay of all derivatives of `x - x_ref` -/
+/-! ### Exponential decay of all derivatives of $`x - x_{\mathrm{ref}}` -/
 
-/-- **`x - x_ref` from the end trivialization, pointwise and jointly in a parameter.** For every
-order `n` there is a constant `C ≥ 0`, depending only on `f`, `m` and `n`, with the following
-property. Let `P` be a real normed space, `(p, z) ↦ x_p (z)` a family of plane fields, and
-`q₀ = (p₀, z₀)` with `z₀` outside the cutoff disc of the reference field, such that the end
-trivializations `(p, z) ↦ u⁻¹ · x_p (z) - (0, 1)`, `u` the winding phase, are jointly `C^n` at
-`q₀`. If their joint derivatives of order at most `n` at `q₀` have norm at most `E`, then the
-joint derivative of order `n` of `(p, z) ↦ (x_p - x_ref)(z)` at `q₀` has norm at most `C E`. -/
+/-- *$`x - x_{\mathrm{ref}}` from the end trivialization, pointwise and jointly in a parameter.* For
+every order {lean}`n` there is a constant $`C \ge 0`, depending only on {lean}`f`, {lean}`m` and
+{lean}`n`, with the following property. Let {lean}`P` be a real normed space,
+$`(p, z) \mapsto x_p (z)` a family of plane fields, and $`q_0 = (p_0, z_0)` with $`z_0` outside the
+cutoff disc of the reference field, such that the end trivializations
+$`(p, z) \mapsto u^{-1} \cdot x_p (z) - (0, 1)`, $`u` the winding phase, are jointly $`C^n` at
+$`q_0`. If their joint derivatives of order at most {lean}`n` at $`q_0` have norm at most $`E`, then
+the joint derivative of order {lean}`n` of $`(p, z) \mapsto (x_p - x_{\mathrm{ref}})(z)` at $`q_0`
+has norm at most $`C E`. -/
 theorem exists_norm_iteratedFDeriv_uncurry_sub_referenceField_le_mul {P : Type*}
     [NormedAddCommGroup P] [NormedSpace ℝ P] (f : ContDiffBump (0 : ℝ)) (m n : ℕ) :
     ∃ C, 0 ≤ C ∧ ∀ (x : P → ℂ → EuclideanSpace ℝ (Fin 4)) (q₀ : P × ℂ), f.rOut < ‖q₀.2‖ ^ 2 →
@@ -166,13 +182,14 @@ theorem exists_norm_iteratedFDeriv_uncurry_sub_referenceField_le_mul {P : Type*}
         (norm_add_le _ _).trans (add_le_add hP hJ')
     _ = _ := by ring
 
-/-- **`x - x_ref` from the end trivialization, pointwise.** For every order `n` there is a
-constant `C ≥ 0` with the following property. Let `z` be a point outside the cutoff disc of the
-reference field, and let `x` be a field whose end trivialization `u⁻¹ · x - (0, 1)`, `u` the
-winding phase, is `C^n` at `z`. If the derivatives of order at most `n` of the end trivialization
-at `z` have norm at most `E`, then the derivative of order `n` of `x - x_ref` at `z` has norm at
-most `C E`. This is the case of a family not depending on its parameter
-(`exists_norm_iteratedFDeriv_uncurry_sub_referenceField_le_mul`). -/
+/-- *$`x - x_{\mathrm{ref}}` from the end trivialization, pointwise.* For every order {lean}`n`
+there is a constant $`C \ge 0` with the following property. Let $`z` be a point outside the cutoff
+disc of the reference field, and let $`x` be a field whose end trivialization
+$`u^{-1} \cdot x - (0, 1)`, $`u` the winding phase, is $`C^n` at $`z`. If the derivatives of order
+at most {lean}`n` of the end trivialization at $`z` have norm at most $`E`, then the derivative of
+order {lean}`n` of $`x - x_{\mathrm{ref}}` at $`z` has norm at most $`C E`. This is the case of a
+family not depending on its parameter
+({name}`exists_norm_iteratedFDeriv_uncurry_sub_referenceField_le_mul`). -/
 theorem exists_norm_iteratedFDeriv_sub_referenceField_le_mul (f : ContDiffBump (0 : ℝ))
     (m n : ℕ) :
     ∃ C, 0 ≤ C ∧ ∀ (x : ℂ → EuclideanSpace ℝ (Fin 4)) (z : ℂ), f.rOut < ‖z‖ ^ 2 →
@@ -188,11 +205,13 @@ theorem exists_norm_iteratedFDeriv_sub_referenceField_le_mul (f : ContDiffBump (
     fun i hi ↦ (Prod.norm_iteratedFDeriv_comp_snd (f := G) (0, z)).trans_le (hE i hi)
   exact (Prod.norm_iteratedFDeriv_comp_snd (f := x - referenceField f m) (0, z)).symm.trans_le h
 
-/-- **Exponential decay of all derivatives of `x - x_ref`.** Let `x` be a plane vortex with smooth
-section and `|α| → 1` at infinity whose section is `|α|` times the winding phase `(z / |z|)^m`
-outside a compact set. Then for every order `n` and every rate `c < 1 / 2`, the `n`-th derivative
-of `x - x_ref` is `O(exp (-c |z|))` at infinity. This extends the first-order estimate
-`TauCeti.Vortex.exists_eventually_norm_fderiv_sub_referenceField_le_mul_exp` to every order. -/
+/-- *Exponential decay of all derivatives of $`x - x_{\mathrm{ref}}`.* Let {lean}`x` be a plane
+vortex with smooth section and $`|\alpha| \to 1` at infinity whose section is $`|\alpha|` times the
+winding phase $`(z / |z|)^m` outside a compact set. Then for every order {lean}`n` and every rate
+$`c < 1 / 2`, the {lean}`n`-th derivative of $`x - x_{\mathrm{ref}}` is $`O(\exp(-c |z|))` at
+infinity. This extends the first-order estimate
+{name}`TauCeti.Vortex.exists_eventually_norm_fderiv_sub_referenceField_le_mul_exp` to every order.
+-/
 theorem isBigO_iteratedFDeriv_sub_referenceField (f : ContDiffBump (0 : ℝ))
     (hp : ContDiff ℝ ∞ (fun z ↦ x z 2)) (hq : ContDiff ℝ ∞ (fun z ↦ x z 3))
     (hsol : ∀ z, equation x z = 0)
@@ -220,13 +239,13 @@ theorem isBigO_iteratedFDeriv_sub_referenceField (f : ContDiffBump (0 : ℝ))
   rw [Real.norm_of_nonneg (Real.exp_pos _).le]
   exact mul_le_mul_of_nonneg_right (hK₁ _) (Real.exp_pos _).le
 
-/-! ### Smooth framed vortices have representatives in `A_m^s` -/
+/-! ### Smooth framed vortices have representatives in $`A_m^s` -/
 
-/-- **A smooth framed vortex normalized at its end lies in every `A_m^s`.** Let `x` be a smooth
-framed degree-`m` vortex and `u` a smooth framed gauge such that the section of `u · x` is `|α|`
-times the winding phase `(z / |z|)^m` outside a compact set. Then `u · x` lies in the affine
-Sobolev space `A_m^s` for every real `s`, and every derivative of `u · x - x_ref` is
-`O(exp (-c |z|))` at infinity for every rate `c < 1 / 2`. -/
+/-- *A smooth framed vortex normalized at its end lies in every $`A_m^s`.* Let {lean}`x` be a smooth
+framed degree-{lean}`m` vortex and {lean}`u` a smooth framed gauge such that the section of
+$`u \cdot x` is $`|\alpha|` times the winding phase $`(z / |z|)^m` outside a compact set. Then
+$`u \cdot x` lies in the affine Sobolev space $`A_m^s` for every real $`s`, and every derivative of
+$`u \cdot x - x_{\mathrm{ref}}` is $`O(\exp(-c |z|))` at infinity for every rate $`c < 1 / 2`. -/
 theorem gaugeTransform_mem_framedFieldSpace_of_eventually_sectionValue_eq
     (f : ContDiffBump (0 : ℝ)) {u : ℂ → Circle} (hu : u ∈ framedGaugeGroup)
     (hx : ContDiff ℝ ∞ x) (hsol : ∀ z, equation x z = 0)
@@ -250,12 +269,12 @@ theorem gaugeTransform_mem_framedFieldSpace_of_eventually_sectionValue_eq
   exact ⟨mem_framedFieldSpace_of_isBigO_iteratedFDeriv_sub_referenceField hy (c := 1 / 4)
     (by norm_num) (hdec (1 / 4) (by norm_num)), hdec⟩
 
-/-- **Smooth framed gauge representative in `A_m^s` with all-order exponential decay.** Every
-smooth plane vortex with the degree-`m` end framing `α(z) (z / |z|)⁻ᵐ → 1` has a smooth framed
-gauge transform `u • x` whose section is `|α|` times `windingPhase m` outside a compact set, which
-belongs to `framedFieldSpace f m s` for every cutoff `f` and real order `s`, and whose difference
-from `referenceField f m` has all iterated derivatives `O(exp (-c |z|))` at infinity for every
-`f` and every rate `c < 1 / 2`. -/
+/-- *Smooth framed gauge representative in $`A_m^s` with all-order exponential decay.* Every smooth
+plane vortex with the degree-{lean}`m` end framing $`\alpha(z) (z / |z|)^{-m} \to 1` has a smooth
+framed gauge transform $`u \cdot x` whose section is $`|\alpha|` times {lean}`windingPhase m`
+outside a compact set, which belongs to {forward_lean}`framedFieldSpace f m s` for every cutoff $`f`
+and real order $`s`, and whose difference from {forward_lean}`referenceField f m` has all iterated
+derivatives $`O(\exp(-c |z|))` at infinity for every $`f` and every rate $`c < 1 / 2`. -/
 theorem exists_framedGaugeGroup_smul_mem_framedFieldSpace
     (hx : ContDiff ℝ ∞ x) (hsol : ∀ z, equation x z = 0)
     (hframe : Tendsto (fun z ↦ sectionValue x z * ((z / (‖z‖ : ℂ)) ^ m)⁻¹) (cocompact ℂ) (𝓝 1)) :
@@ -271,11 +290,12 @@ theorem exists_framedGaugeGroup_smul_mem_framedFieldSpace
     gaugeTransform_mem_framedFieldSpace_of_eventually_sectionValue_eq f u.property hx hsol hframe hu
   exact ⟨u, hu, fun f ↦ (h f).1, fun f ↦ (h f).2⟩
 
-/-- **Existence of smooth Sobolev framed vortices with prescribed zeros.** Every effective divisor
-`D ∈ Sym ℂ m` is the zero divisor of a smooth plane vortex `x` whose section equals `|α|` times
-`windingPhase m` outside a compact set, whose difference from `referenceField f m` has exponential
-decay of all iterated derivatives at every rate `c < 1 / 2`, and which belongs to
-`framedFieldSpace f m s` for every cutoff `f` and real order `s`. -/
+/-- *Existence of smooth Sobolev framed vortices with prescribed zeros.* Every effective divisor
+$`D \in \operatorname{Sym} \mathbb{C} m` is the zero divisor of a smooth plane vortex $`x` whose
+section equals $`|\alpha|` times {lean}`windingPhase m` outside a compact set, whose difference from
+{forward_lean}`referenceField f m` has exponential decay of all iterated derivatives at every rate
+$`c < 1 / 2`, and which belongs to {forward_lean}`framedFieldSpace f m s` for every cutoff $`f` and
+real order $`s`. -/
 theorem exists_contDiff_mem_framedFieldSpace_equation_eq_zero_isZeroMultiplicity (D : Sym ℂ m) :
     ∃ x : ℂ → EuclideanSpace ℝ (Fin 4), ContDiff ℝ ∞ x ∧ (∀ z, equation x z = 0) ∧
       (∀ᶠ z in cocompact ℂ, sectionValue x z = ‖sectionValue x z‖ * windingPhase m z) ∧
@@ -296,10 +316,10 @@ theorem exists_contDiff_mem_framedFieldSpace_equation_eq_zero_isZeroMultiplicity
 
 variable {k : ℕ} [Fact (1 < k)]
 
-/-- **Smooth existence on the Sobolev scale.** For `k ≥ 2`, every effective divisor of degree `m`,
-repeated points included, is the divisor of a smooth vortex of `A_m^k` lying in the affine Sobolev
-space `A_m^s` for every real `s`, such that every derivative of its difference with the reference
-field is `O(exp (-c |z|))` at infinity for every rate `c < 1 / 2`. -/
+/-- *Smooth existence on the Sobolev scale.* For $`k \ge 2`, every effective divisor of degree
+{lean}`m`, repeated points included, is the divisor of a smooth vortex of $`A_m^k` lying in the
+affine Sobolev space $`A_m^s` for every real $`s`, such that every derivative of its difference with
+the reference field is $`O(\exp(-c |z|))` at infinity for every rate $`c < 1 / 2`. -/
 theorem exists_contDiff_sobolevVortexDivisor_eq (D : Sym ℂ m) :
     ∃ x : sobolevVortices f m k, sobolevVortexDivisor x = D ∧
       ContDiff ℝ ∞ (x : ℂ → EuclideanSpace ℝ (Fin 4)) ∧
@@ -312,14 +332,14 @@ theorem exists_contDiff_sobolevVortexDivisor_eq (D : Sym ℂ m) :
   exact ⟨⟨⟨x, hmem f k⟩, mem_sobolevVortices.2 ⟨hx.of_le (by simp), hsol⟩⟩,
     sobolevVortexDivisor_eq_iff.2 hD, hx, hmem f, hdec f⟩
 
-/-- **Existence on the Sobolev scale.** For `k ≥ 2`, every effective divisor of degree `m`,
-repeated points included, is the divisor of a `C²` vortex of `A_m^k`. -/
+/-- *Existence on the Sobolev scale.* For $`k \ge 2`, every effective divisor of degree {lean}`m`,
+repeated points included, is the divisor of a $`C^2` vortex of $`A_m^k`. -/
 theorem sobolevVortexDivisor_surjective :
     Function.Surjective (sobolevVortexDivisor (f := f) (m := m) (k := k)) := fun D ↦
   (exists_contDiff_sobolevVortexDivisor_eq D).imp fun _ hx ↦ hx.left
 
-/-- For `k ≥ 4`, every point of `Sym ℂ m` is the divisor of a `G_(k+1)`-orbit of `C²` vortices of
-`A_m^k`. -/
+/-- For $`k \ge 4`, every point of {lean}`Sym ℂ m` is the divisor of a $`G_{k+1}`-orbit of $`C^2`
+vortices of $`A_m^k`. -/
 theorem sobolevVortexModuliDivisor_surjective {hs : 1 < (k : ℝ) + 1} (hk : 3 < k) :
     Function.Surjective (sobolevVortexModuliDivisor (f := f) (m := m) (hs := hs) hk) := fun D ↦
   (sobolevVortexDivisor_surjective D).elim fun x hx ↦
@@ -327,9 +347,9 @@ theorem sobolevVortexModuliDivisor_surjective {hs : 1 < (k : ℝ) + 1} (hk : 3 <
       rw [sobolevVortexModuliDivisor_mk]
       exact hx⟩
 
-/-- **The Sobolev moduli of framed vortices are `Sym ℂ m`** (Taubes). For `k ≥ 4`, the divisor
-identifies the orbits of `G_(k+1)` on the `C²` vortices of `A_m^k` with the effective divisors of
-degree `m`. -/
+/-- *The Sobolev moduli of framed vortices are {lean}`Sym ℂ m`* (Taubes). For $`k \ge 4`, the
+divisor identifies the orbits of $`G_{k+1}` on the $`C^2` vortices of $`A_m^k` with the effective
+divisors of degree {lean}`m`. -/
 def sobolevVortexModuliEquiv {hs : 1 < (k : ℝ) + 1} (hk : 3 < k) :
     MulAction.orbitRel.Quotient (sobolevGaugeGroup hs)
       (sobolevVortexSubMulAction (f := f) (m := m) (hs := hs) hk) ≃ Sym ℂ m :=

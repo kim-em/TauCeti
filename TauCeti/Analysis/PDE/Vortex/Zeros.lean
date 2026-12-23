@@ -8,33 +8,35 @@ module
 public import TauCeti.Analysis.PDE.Vortex.Deformation
 public import TauCeti.Analysis.Complex.Wirtinger.Similarity.Basic
 import TauCeti.Topology.Algebra.Module.LocalFactorization
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Isolated zeros and local multiplicities of plane vortex sections
 
-For the section `α = 2(p + i q)`, the two holomorphicity rows of the plane vortex equation
-give `bar∂ α = (b₂ - i b₁) α / 2`. The scalar similarity principle therefore factors
-every nontrivial section locally as `(w - z)^n v(w)`, with `v` of class `Cᵏ` at `z` and
-nonzero there, for `Cᵏ` connection coefficients (`k ≥ 1`).
-In particular the zeros are isolated. If `|α| → 1` at infinity, the zero set is finite.
-These conclusions supply the local zero multiplicities and finiteness needed to associate
-an effective divisor to a framed plane vortex; no prescribed-divisor existence or flux
-identity is asserted here.
+For the section $`\alpha = 2(p + i q)`, the two holomorphicity rows of the plane vortex equation
+give $`\bar\partial \alpha = (b_2 - i b_1) \alpha / 2`. The scalar similarity principle therefore
+factors every nontrivial section locally as $`(w - z)^n v(w)`, with $`v` of class $`C^k` at $`z` and
+nonzero there, for $`C^k` connection coefficients ($`k \ge 1`). In particular the zeros are
+isolated. If $`|\alpha| \to 1` at infinity, the zero set is finite. These conclusions supply the
+local zero multiplicities and finiteness needed to associate an effective divisor to a framed plane
+vortex; no prescribed-divisor existence or flux identity is asserted here.
 
-Two such sections with the same multiplicity function differ by a nowhere-vanishing `Cᵏ`
-factor (`TauCeti.Vortex.exists_contDiff_sectionValue_eq_mul`). Since the exponent of a local
-factorization is unique (`ContinuousAt.eq_of_eventually_sub_pow_smul_eq`), a factorization whose
-factor is only continuous at `z` has a `Cᵏ` factor with the same exponent
-(`TauCeti.Vortex.exists_contDiffAt_sectionValue_eq_pow_mul_of_order`), and the factor at a zero
-is the quotient of the two similarity-principle factors there.
+Two such sections with the same multiplicity function differ by a nowhere-vanishing $`C^k` factor
+({forward}`TauCeti.Vortex.exists_contDiff_sectionValue_eq_mul`). Since the exponent of a local
+factorization is unique ({name}`ContinuousAt.eq_of_eventually_sub_pow_smul_eq`), a factorization
+whose factor is only continuous at $`z` has a $`C^k` factor with the same exponent
+({forward}`TauCeti.Vortex.exists_contDiffAt_sectionValue_eq_pow_mul_of_order`), and the factor at a
+zero is the quotient of the two similarity-principle factors there.
 
 Only the holomorphicity rows are used. The curvature equation is unnecessary, and the
-section components need only be real differentiable when the connection is `Cᵏ`.
+section components need only be real differentiable when the connection is $`C^k`.
 
 ## References
 
-* A. Jaffe and C. H. Taubes, *Vortices and Monopoles*, Chapter III.
-* C. H. Taubes, *Arbitrary N-vortex solutions to the first order Ginzburg–Landau equations*,
+* A. Jaffe and C. H. Taubes, _Vortices and Monopoles_, Chapter III.
+* C. H. Taubes, _Arbitrary N-vortex solutions to the first order Ginzburg–Landau equations_,
   Comm. Math. Phys. 72 (1980), 277–292.
 -/
 
@@ -47,8 +49,8 @@ namespace TauCeti.Vortex
 
 variable {x : ℂ → EuclideanSpace ℝ (Fin 4)}
 
-/-- The conjugate Wirtinger derivative `∂bar α (1)` of the section `α = 2 (p + i q)` in terms of
-the derivatives of its real coordinates. -/
+/-- The conjugate Wirtinger derivative $`\partial\operatorname{bar}(\alpha, 1)` of the section
+$`\alpha = 2 (p + i q)` in terms of the derivatives of its real coordinates. -/
 theorem conjWirtingerDeriv_apply_one_sectionValue {z : ℂ}
     (hp : DifferentiableAt ℝ (fun w ↦ x w 2) z) (hq : DifferentiableAt ℝ (fun w ↦ x w 3) z) :
     conjWirtingerDeriv (sectionValue x) z 1 =
@@ -58,8 +60,9 @@ theorem conjWirtingerDeriv_apply_one_sectionValue {z : ℂ}
     fderiv_sectionValue_apply hp hq, smul_eq_mul, smul_eq_mul, smul_eq_mul, mul_one]
   apply Complex.ext <;> simp <;> ring
 
-/-- The two holomorphicity rows give the scalar Cauchy–Riemann equation `∂bar α = c α` for
-`α = 2(p + i q)`, with `c = (b₂ - i b₁) / 2`. -/
+/-- The two holomorphicity rows give the scalar Cauchy–Riemann equation
+$`\partial\operatorname{bar}(\alpha) = c(\alpha)` for $`\alpha = 2(p + i q)`, with
+$`c = (b_2 - i b_1) / 2`. -/
 theorem conjWirtingerDeriv_apply_one_section_eq_mul {z : ℂ}
     (hp : DifferentiableAt ℝ (fun w ↦ x w 2) z)
     (hq : DifferentiableAt ℝ (fun w ↦ x w 3) z)
@@ -71,8 +74,9 @@ theorem conjWirtingerDeriv_apply_one_section_eq_mul {z : ℂ}
   rw [equation_apply_two] at h₂
   apply Complex.ext <;> simp <;> linarith
 
-/-- The two holomorphicity rows are equivalent to the scalar Cauchy–Riemann equation `∂bar α = c α`
-for `α = 2(p + i q)`, with `c = (b₂ - i b₁) / 2`. -/
+/-- The two holomorphicity rows are equivalent to the scalar Cauchy–Riemann equation
+$`\partial\operatorname{bar}(\alpha) = c(\alpha)` for $`\alpha = 2(p + i q)`, with
+$`c = (b_2 - i b_1) / 2`. -/
 theorem conjWirtingerDeriv_apply_one_section_eq_mul_iff {z : ℂ}
     (hp : DifferentiableAt ℝ (fun w ↦ x w 2) z)
     (hq : DifferentiableAt ℝ (fun w ↦ x w 3) z) :
@@ -88,7 +92,7 @@ theorem conjWirtingerDeriv_apply_one_section_eq_mul_iff {z : ℂ}
   rw [equation_apply_one, equation_apply_two]
   constructor <;> linarith
 
-/-- The coefficient `c = (b₂ - i b₁) / 2` is as regular as the connection. -/
+/-- The coefficient $`c = (b_2 - i b_1) / 2` is as regular as the connection. -/
 theorem contDiff_connectionCoeff {k : WithTop ℕ∞} (hb₁ : ContDiff ℝ k (fun w ↦ x w 0))
     (hb₂ : ContDiff ℝ k (fun w ↦ x w 1)) :
     ContDiff ℝ k fun w ↦ ((x w 1 : ℂ) - I * x w 0) / 2 :=
@@ -113,7 +117,7 @@ private theorem section_scalar_equation :
 include hn
 
 /-- A nontrivial plane vortex section factors locally as a nonnegative integral power
-times a factor `Cᵏ` at `z` and nonzero there, including at repeated zeros. -/
+times a factor $`C^k` at {lean}`z` and nonzero there, including at repeated zeros. -/
 theorem exists_contDiffAt_sectionValue_eq_pow_mul
     (hne : ∃ w, sectionValue x w ≠ 0) (z : ℂ) :
     ∃ (n : ℕ) (v : ℂ → ℂ), ContDiffAt ℝ k v z ∧ v z ≠ 0 ∧
@@ -155,8 +159,8 @@ section Quotient
 
 variable {k : ℕ∞} {y : ℂ → EuclideanSpace ℝ (Fin 4)}
 
-/-- A local factorization of a vortex section with a factor only continuous at `z` can be
-replaced by one with the same exponent and a `Cᵏ` factor. -/
+/-- A local factorization of a vortex section with a factor only continuous at {lean}`z` can be
+replaced by one with the same exponent and a $`C^k` factor. -/
 theorem exists_contDiffAt_sectionValue_eq_pow_mul_of_order (hk : 1 ≤ k)
     (hb₁ : ContDiff ℝ k (fun w ↦ x w 0)) (hb₂ : ContDiff ℝ k (fun w ↦ x w 1))
     (hp : Differentiable ℝ (fun w ↦ x w 2)) (hq : Differentiable ℝ (fun w ↦ x w 3))
@@ -169,12 +173,12 @@ theorem exists_contDiffAt_sectionValue_eq_pow_mul_of_order (hk : 1 ≤ k)
   exact exists_contDiffAt_pow_mul_of_conjWirtingerDeriv_apply_one_eq_mul_of_continuousAt hk
     isOpen_univ ha.contDiffOn hα.differentiableOn (fun w _ ↦ heq w) (mem_univ z) hn
 
-/-- **Vortex sections with the same zero multiplicities differ by a nowhere-vanishing `Cᵏ`
-factor.** Let `x` and `y` be fields with `Cᵏ` connections (`k ≥ 1`) and differentiable sections
-satisfying the holomorphicity rows `∂bar_a α = 0` of the vortex equation. If `n` is a
-multiplicity function for both sections, meaning that each of them factors near every `z` as
-`(w - z) ^ n z * v w` with `v` continuous and nonzero at `z`, then `α_x = h α_y` for a
-nowhere-vanishing `Cᵏ` function `h`. -/
+/-- *Vortex sections with the same zero multiplicities differ by a nowhere-vanishing $`C^k` factor.*
+Let {lean}`x` and {lean}`y` be fields with $`C^k` connections ($`k \ge 1`) and differentiable
+sections satisfying the holomorphicity rows $`\bar\partial_a \alpha = 0` of the vortex equation. If
+{lean}`n` is a multiplicity function for both sections, meaning that each of them factors near every
+$`z` as $`(w - z)^{n(z)} v(w)` with $`v` continuous and nonzero at $`z`, then
+$`\alpha_x = h \alpha_y` for a nowhere-vanishing $`C^k` function $`h`. -/
 theorem exists_contDiff_sectionValue_eq_mul (hk : 1 ≤ k)
     (hxb₁ : ContDiff ℝ k (fun w ↦ x w 0)) (hxb₂ : ContDiff ℝ k (fun w ↦ x w 1))
     (hxp : Differentiable ℝ (fun w ↦ x w 2)) (hxq : Differentiable ℝ (fun w ↦ x w 3))

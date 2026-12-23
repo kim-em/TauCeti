@@ -15,75 +15,88 @@ import Mathlib.Analysis.Complex.CauchyIntegral
 import Mathlib.Analysis.Complex.Polynomial.Basic
 import Mathlib.Topology.ContinuousMap.ZeroAtInfty
 import Mathlib.Topology.UniformSpace.CompactConvergence
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# The moduli space of framed plane vortices is homeomorphic to `Sym ℂ m`
+# The moduli space of framed plane vortices is homeomorphic to $`\operatorname{Sym} \mathbb{C} m`
 
-The smooth framed degree-`m` plane vortices of coupling `c > 0`
-(`TauCeti.Vortex.framedVortexSubMulAction c m`) modulo the smooth framed gauge group are in
-bijection with `Sym ℂ m` through their zero divisors (`TauCeti.Vortex.framedVortexModuliEquiv`),
-by Taubes's existence and uniqueness theorems. This file shows that this bijection is a
-homeomorphism when the vortices carry the topology of locally uniform convergence and the moduli
-space the quotient topology.
+The smooth framed degree-$`m` plane vortices of coupling $`c > 0`
+({forward_lean}`TauCeti.Vortex.framedVortexSubMulAction c m`) modulo the smooth framed gauge group
+are in bijection with $`\operatorname{Sym} \mathbb{C} m` through their zero divisors
+({name}`TauCeti.Vortex.framedVortexModuliEquiv`), by Taubes's existence and uniqueness theorems.
+This file shows that this bijection is a homeomorphism when the vortices carry the topology of
+locally uniform convergence and the moduli space the quotient topology.
 
-The field space `ℂ → ℝ⁴` carries the product topology, that of pointwise convergence, so the
-orbit space of `framedVortexSubMulAction c m` inherits the quotient of that topology. Smooth
-vortices are continuous fields, and the natural topology on continuous fields is the compact-open
-topology of `C(ℂ, ℝ⁴)`, which on the locally compact plane is the topology of locally uniform
-convergence (`ContinuousMap.tendsto_iff_tendstoLocallyUniformly`). The framed vortices form the
-subspace `TauCeti.Vortex.framedVortices c m` of `C(ℂ, ℝ⁴)`, identified with the sub-action by
-`TauCeti.Vortex.framedVortexEquiv`. The smooth framed gauge group acts on it, and its orbit space
-carries the quotient topology.
+The field space $`\mathbb{C} \to \mathbb{R}^4` carries the product topology, that of pointwise
+convergence, so the orbit space of
+{forward_lean (ns := TauCeti.Vortex)}`framedVortexSubMulAction c m` inherits the quotient of that
+topology. Smooth vortices are continuous fields, and the natural topology on continuous fields is
+the compact-open topology of $`C(\mathbb{C}, \mathbb{R}^4)`, which on the locally compact plane is
+the topology of locally uniform convergence
+({name}`ContinuousMap.tendsto_iff_tendstoLocallyUniformly`). The framed vortices form the subspace
+{forward_lean}`TauCeti.Vortex.framedVortices c m` of $`C(\mathbb{C}, \mathbb{R}^4)`, identified with
+the sub-action by {forward}`TauCeti.Vortex.framedVortexEquiv`. The smooth framed gauge group acts on
+it, and its orbit space carries the quotient topology.
 
-* **The divisor is continuous.** If vortices converge locally uniformly, their sections do, and by
-  Hurwitz's theorem their zero divisors converge in `Sym ℂ m`
-  (`TauCeti.Vortex.tendsto_of_tendstoLocallyUniformly`). Hence the divisor is continuous on
-  `framedVortices c m` (`TauCeti.Vortex.continuous_framedVortexDivisor`), at every coupling, and it
-  descends to the orbit space.
-* **The inverse is continuous.** For a monic polynomial `P` of degree `m ≥ 1`, Taubes's vortex with
-  zero divisor `P` is the field reconstructed from the amplitude `u₀ + w_P` and the section `P`,
-  where `u₀` is the background amplitude of `P` and `w_P` the solution of the reduced equation
-  (`TauCeti.Vortex.equation_amplitudeField_reducedSolution_eq_zero_and_tendsto_sectionValue`). When
-  the coefficients of `P` converge, these fields converge uniformly on the plane
-  (`TauCeti.Vortex.tendstoUniformly_amplitudeField_backgroundAmplitude_add`,
-  `TauCeti.Vortex.tendstoUniformly_reducedSolution`,
-  `TauCeti.Vortex.tendstoUniformly_fderiv_reducedSolution`). Reading a divisor through the
-  elementary symmetric chart `Sym.coeffHomeomorph`, which is a homeomorphism `Sym ℂ m ≃ₜ ℂᵐ`
-  sending `D` to the lower coefficients of `∏_{a ∈ D} (X - a)`, collisions of zeros included, this
-  is a continuous section of the divisor at coupling one. The dilation by `c^(1/2)`, which is
-  continuous for the compact-open topology, carries it to every coupling `c > 0`.
+* *The divisor is continuous.* If vortices converge locally uniformly, their sections do, and by
+  Hurwitz's theorem their zero divisors converge in $`\operatorname{Sym} \mathbb{C} m`
+  ({name}`TauCeti.Vortex.tendsto_of_tendstoLocallyUniformly`). Hence the divisor is continuous on
+  {forward_lean (ns := TauCeti.Vortex)}`framedVortices c m`
+  ({forward}`TauCeti.Vortex.continuous_framedVortexDivisor`), at every coupling, and it descends to
+  the orbit space.
+* *The inverse is continuous.* For a monic polynomial $`P` of degree $`m \ge 1`, Taubes's vortex
+  with zero divisor $`P` is the field reconstructed from the amplitude $`u_0 + w_P` and the section
+  $`P`, where $`u_0` is the background amplitude of $`P` and $`w_P` the solution of the reduced
+  equation
+  ({name}`TauCeti.Vortex.equation_amplitudeField_reducedSolution_eq_zero_and_tendsto_sectionValue`).
+  When the coefficients of $`P` converge, these fields converge uniformly on the plane
+  ({name}`TauCeti.Vortex.tendstoUniformly_amplitudeField_backgroundAmplitude_add`,
+  {name}`TauCeti.Vortex.tendstoUniformly_reducedSolution`,
+  {name}`TauCeti.Vortex.tendstoUniformly_fderiv_reducedSolution`). Reading a divisor through the
+  elementary symmetric chart {name}`Sym.coeffHomeomorph`, which is a homeomorphism
+  $`\operatorname{Sym} \mathbb{C} m \simeq_{t} \mathbb{C}^m` sending $`D` to the lower coefficients
+  of $`\prod_{a \in D} (X - a)`, collisions of zeros included, this is a continuous section of the
+  divisor at coupling one. The dilation by $`c^{1/2}`, which is continuous for the compact-open
+  topology, carries it to every coupling $`c > 0`.
 
-Together these give the homeomorphism `TauCeti.Vortex.framedVortexModuliHomeomorph` between the
-orbit space of `framedVortices c m` and `Sym ℂ m`, and so, through `Sym.coeffHomeomorph`, with
-`ℂᵐ`. Equivalently, the divisor is a quotient map from the space of framed vortices onto `Sym ℂ m`
-(`TauCeti.Vortex.isQuotientMap_framedVortexDivisor`), whose fibres are the gauge orbits.
+Together these give the homeomorphism {forward}`TauCeti.Vortex.framedVortexModuliHomeomorph` between
+the orbit space of {forward_lean (ns := TauCeti.Vortex)}`framedVortices c m` and
+$`\operatorname{Sym} \mathbb{C} m`, and so, through {name}`Sym.coeffHomeomorph`, with
+$`\mathbb{C}^m`. Equivalently, the divisor is a quotient map from the space of framed vortices onto
+$`\operatorname{Sym} \mathbb{C} m` ({forward}`TauCeti.Vortex.isQuotientMap_framedVortexDivisor`),
+whose fibres are the gauge orbits.
 
 ## Main definitions
 
-* `TauCeti.Vortex.framedVortices c m`: the smooth framed degree-`m` vortices of coupling `c`, as a
-  subspace of `C(ℂ, ℝ⁴)`.
-* `TauCeti.Vortex.framedVortexEquiv c m`: its identification with
-  `TauCeti.Vortex.framedVortexSubMulAction c m`, which is equivariant for the smooth framed gauge
-  group (`TauCeti.Vortex.framedVortexEquiv_smul`).
-* `TauCeti.Vortex.framedVortexOrbitEquiv c m`: the induced identification of the orbit spaces of
-  `TauCeti.Vortex.framedVortexSubMulAction c m` and `framedVortices c m`.
-* `TauCeti.Vortex.framedVortexModuliHomeomorph hc m`: the homeomorphism from the orbit space of
-  `framedVortices c m` onto `Sym ℂ m`, sending the orbit of a vortex to its zero divisor. Through
-  `TauCeti.Vortex.framedVortexOrbitEquiv` it is the bijection
-  `TauCeti.Vortex.framedVortexModuliEquiv` (`framedVortexModuliHomeomorph_framedVortexOrbitEquiv`).
+* {forward_lean}`TauCeti.Vortex.framedVortices c m`: the smooth framed degree-$`m` vortices of
+  coupling $`c`, as a subspace of $`C(\mathbb{C}, \mathbb{R}^4)`.
+* {forward_lean}`TauCeti.Vortex.framedVortexEquiv c m`: its identification with
+  {forward_lean}`TauCeti.Vortex.framedVortexSubMulAction c m`, which is equivariant for the smooth
+  framed gauge group ({forward}`TauCeti.Vortex.framedVortexEquiv_smul`).
+* {forward_lean}`TauCeti.Vortex.framedVortexOrbitEquiv c m`: the induced identification of the orbit
+  spaces of {forward_lean}`TauCeti.Vortex.framedVortexSubMulAction c m` and
+  {forward_lean (ns := TauCeti.Vortex)}`framedVortices c m`.
+* {forward_lean}`fun (hc : 0 < c) => TauCeti.Vortex.framedVortexModuliHomeomorph hc m`: the
+  homeomorphism from the orbit space of {forward_lean (ns := TauCeti.Vortex)}`framedVortices c m`
+  onto $`\operatorname{Sym} \mathbb{C} m`, sending the orbit of a vortex to its zero divisor.
+  Through {forward}`TauCeti.Vortex.framedVortexOrbitEquiv` it is the bijection
+  {name}`TauCeti.Vortex.framedVortexModuliEquiv`
+  ({forward (full := TauCeti.Vortex.framedVortexModuliHomeomorph_framedVortexOrbitEquiv)}`framedVortexModuliHomeomorph_framedVortexOrbitEquiv`).
 
 ## Main results
 
-* `TauCeti.Vortex.continuous_framedVortexDivisor`: the zero divisor is continuous on
-  `framedVortices c m`.
-* `TauCeti.Vortex.isQuotientMap_framedVortexDivisor`: for `c > 0` it is a quotient map onto
-  `Sym ℂ m`.
+* {forward}`TauCeti.Vortex.continuous_framedVortexDivisor`: the zero divisor is continuous on
+  {forward_lean (ns := TauCeti.Vortex)}`framedVortices c m`.
+* {forward}`TauCeti.Vortex.isQuotientMap_framedVortexDivisor`: for $`c > 0` it is a quotient map
+  onto $`\operatorname{Sym} \mathbb{C} m`.
 
 ## References
 
-* A. Jaffe and C. H. Taubes, *Vortices and Monopoles*, Progress in Physics 2, Birkhäuser, 1980,
+* A. Jaffe and C. H. Taubes, _Vortices and Monopoles_, Progress in Physics 2, Birkhäuser, 1980,
   Chapter III.
-* C. H. Taubes, *Arbitrary N-vortex solutions to the first order Ginzburg–Landau equations*,
+* C. H. Taubes, _Arbitrary N-vortex solutions to the first order Ginzburg–Landau equations_,
   Comm. Math. Phys. 72 (1980), 277–292.
 -/
 
@@ -100,10 +113,11 @@ variable {c : ℝ} {m : ℕ}
 /-! ### Framed vortices as continuous fields -/
 
 variable (c m) in
-/-- **The framed vortices as continuous fields.** The smooth framed degree-`m` vortices of
-coupling `c`, the members of `TauCeti.Vortex.framedVortexSubMulAction c m`, as a subset of the
-continuous fields `C(ℂ, ℝ⁴)`. With the subspace topology, which is that of locally uniform
-convergence, this is the space whose quotient by gauge is identified with `Sym ℂ m`. -/
+/-- *The framed vortices as continuous fields.* The smooth framed degree-{lean}`m` vortices of
+coupling {lean}`c`, the members of {lean}`TauCeti.Vortex.framedVortexSubMulAction c m`, as a subset
+of the continuous fields $`C(\mathbb{C}, \mathbb{R}^4)`. With the subspace topology, which is that
+of locally uniform convergence, this is the space whose quotient by gauge is identified with
+{lean}`Sym ℂ m`. -/
 def framedVortices : Set C(ℂ, EuclideanSpace ℝ (Fin 4)) :=
   {x | ⇑x ∈ framedVortexSubMulAction c m}
 
@@ -135,13 +149,13 @@ the action on fields. -/
 instance : MulAction framedGaugeGroup (framedVortices c m) :=
   (framedVortexEquiv c m).symm.mulAction framedGaugeGroup
 
-/-- The inverse of `TauCeti.Vortex.framedVortexEquiv` is equivariant. -/
+/-- The inverse of {name}`TauCeti.Vortex.framedVortexEquiv` is equivariant. -/
 @[simp]
 theorem framedVortexEquiv_symm_smul (u : framedGaugeGroup) (x : framedVortices c m) :
     (framedVortexEquiv c m).symm (u • x) = u • (framedVortexEquiv c m).symm x := by
   rw [Equiv.smul_def, Equiv.symm_symm, Equiv.symm_apply_apply]
 
-/-- `TauCeti.Vortex.framedVortexEquiv` is equivariant. -/
+/-- {name}`TauCeti.Vortex.framedVortexEquiv` is equivariant. -/
 @[simp]
 theorem framedVortexEquiv_smul (u : framedGaugeGroup) (x : framedVortexSubMulAction c m) :
     framedVortexEquiv c m (u • x) = u • framedVortexEquiv c m x := by
@@ -156,7 +170,7 @@ theorem coe_smul_framedVortices (u : framedGaugeGroup) (x : framedVortices c m) 
 
 /-! ### Continuity of the divisor -/
 
-/-- **The divisor is continuous for locally uniform convergence.** At every coupling, the zero
+/-- *The divisor is continuous for locally uniform convergence.* At every coupling, the zero
 divisor of a framed vortex depends continuously on the vortex in the compact-open topology. -/
 theorem continuous_framedVortexDivisor :
     Continuous fun x : framedVortices c m ↦
@@ -171,8 +185,9 @@ theorem continuous_framedVortexDivisor :
 
 /-! ### A continuous section at coupling one -/
 
-/-- The vortex field of the monic polynomial with lower coefficients `a`: the field reconstructed
-from the amplitude `u₀ + w`, `u₀` the background amplitude and `w` the reduced solution. -/
+/-- The vortex field of the monic polynomial with lower coefficients {lean}`a`: the field
+reconstructed from the amplitude $`u_0 + w`, $`u_0` the background amplitude and $`w` the reduced
+solution. -/
 private def coeffVortex (a : Fin m → ℂ) : ℂ → EuclideanSpace ℝ (Fin 4) :=
   amplitudeField (fun z ↦ backgroundAmplitude (monicOfCoeff a).eval z +
     reducedSolution (monicOfCoeff a) z) (monicOfCoeff a).eval
@@ -205,8 +220,9 @@ private theorem framedVortexDivisor_coeffVortex (hm : 0 < m) (a : Fin m → ℂ)
     funext fun w ↦ by rw [← Sym.eval_toMonic, Sym.toMonic_coeffEquiv_symm]
   rwa [he] at h
 
-/-- **Continuity of Taubes's vortices in the coefficients.** For `m ≥ 1`, the vortex of the monic
-polynomial with lower coefficients `a` depends continuously on `a` in the compact-open topology. -/
+/-- *Continuity of Taubes's vortices in the coefficients.* For $`m \ge 1`, the vortex of the monic
+polynomial with lower coefficients $`a` depends continuously on $`a` in the compact-open topology.
+-/
 private theorem continuous_coeffVortex (hm : 0 < m) :
     Continuous fun a : Fin m → ℂ ↦ (framedVortexEquiv 1 m ⟨coeffVortex a, coeffVortex_mem hm a⟩ :
       C(ℂ, EuclideanSpace ℝ (Fin 4))) := by
@@ -231,13 +247,14 @@ private theorem continuous_coeffVortex (hm : 0 < m) :
 
 /-! ### Dilation is continuous -/
 
-/-- The linear part of the dilation of a field by `t`: the connection coordinates are multiplied by
-`t` and the section coordinates are kept. -/
+/-- The linear part of the dilation of a field by {lean}`t`: the connection coordinates are
+multiplied by {lean}`t` and the section coordinates are kept. -/
 private def dilateCoord (t : ℝ) : C(EuclideanSpace ℝ (Fin 4), EuclideanSpace ℝ (Fin 4)) :=
   ⟨fun v ↦ !₂[t * v 0, t * v 1, v 2, v 3], by fun_prop⟩
 
-/-- **The dilation of fields is continuous** for the compact-open topology: the dilation
-`TauCeti.Vortex.dilateField t x` of a continuous field `x` is `dilateCoord t ∘ x ∘ (t • ·)`. -/
+/-- *The dilation of fields is continuous* for the compact-open topology: the dilation
+{forward_lean}`TauCeti.Vortex.dilateField t x` of a continuous field $`x` is
+$`\operatorname{dilateCoord}(t) \circ x \circ (z \mapsto t \cdot z)`. -/
 private theorem continuous_dilateCoord_comp (t : ℝ) :
     Continuous fun x : C(ℂ, EuclideanSpace ℝ (Fin 4)) ↦
       (dilateCoord t).comp (x.comp ⟨(t • ·), continuous_const_smul t⟩) :=
@@ -245,9 +262,9 @@ private theorem continuous_dilateCoord_comp (t : ℝ) :
 
 /-! ### The homeomorphism -/
 
-/-- **A continuous section of the divisor.** For `c > 0` and `m ≥ 1` there is a continuous map
-from `Sym ℂ m` to the framed vortices of coupling `c` assigning to every divisor a vortex with that
-divisor. -/
+/-- *A continuous section of the divisor.* For $`c > 0` and $`m \ge 1` there is a continuous map
+from {lean}`Sym ℂ m` to the framed vortices of coupling {lean}`c` assigning to every divisor a
+vortex with that divisor. -/
 private theorem exists_continuous_framedVortexDivisor_eq (hc : 0 < c) (hm : 0 < m) :
     ∃ s : Sym ℂ m → framedVortices c m, Continuous s ∧
       ∀ D, framedVortexDivisor ((framedVortexEquiv c m).symm (s D)) = D := by
@@ -268,9 +285,9 @@ private theorem exists_continuous_framedVortexDivisor_eq (hc : 0 < c) (hm : 0 < 
     simp [hc']
 
 variable (c m) in
-/-- The orbit spaces of the smooth framed gauge group on `framedVortexSubMulAction c m` and on
-`framedVortices c m` are identified by the equivariant `TauCeti.Vortex.framedVortexEquiv`
-(`TauCeti.MulAction.orbitRelQuotientCongr`). -/
+/-- The orbit spaces of the smooth framed gauge group on {lean}`framedVortexSubMulAction c m` and on
+{lean}`framedVortices c m` are identified by the equivariant
+{name}`TauCeti.Vortex.framedVortexEquiv` ({name}`TauCeti.MulAction.orbitRelQuotientCongr`). -/
 def framedVortexOrbitEquiv :
     MulAction.orbitRel.Quotient framedGaugeGroup (framedVortexSubMulAction c m) ≃
       MulAction.orbitRel.Quotient framedGaugeGroup (framedVortices c m) :=
@@ -284,25 +301,25 @@ theorem framedVortexOrbitEquiv_mk (x : framedVortexSubMulAction c m) :
   MulAction.orbitRelQuotientCongr_mk _ _ _ x
 
 /-- The orbit of a framed vortex regarded as a continuous field goes back to the orbit of the same
-vortex in `framedVortexSubMulAction c m`. -/
+vortex in {lean}`framedVortexSubMulAction c m`. -/
 @[simp]
 theorem framedVortexOrbitEquiv_symm_mk (x : framedVortices c m) :
     (framedVortexOrbitEquiv c m).symm (Quotient.mk'' x) =
       Quotient.mk'' ((framedVortexEquiv c m).symm x) :=
   MulAction.orbitRelQuotientCongr_symm_mk _ _ _ x
 
-/-- The divisor bijection `TauCeti.Vortex.framedVortexModuliEquiv`, read through
-`TauCeti.Vortex.framedVortexOrbitEquiv`, sends the orbit of a framed vortex to its divisor. -/
+/-- The divisor bijection {name}`TauCeti.Vortex.framedVortexModuliEquiv`, read through
+{name}`TauCeti.Vortex.framedVortexOrbitEquiv`, sends the orbit of a framed vortex to its divisor. -/
 private theorem framedVortexModuliEquiv_framedVortexOrbitEquiv_symm_mk (hc : 0 < c)
     (x : framedVortices c m) :
     framedVortexModuliEquiv hc m ((framedVortexOrbitEquiv c m).symm (Quotient.mk'' x)) =
       framedVortexDivisor ((framedVortexEquiv c m).symm x) := by
   rw [framedVortexOrbitEquiv_symm_mk, framedVortexModuliEquiv_mk]
 
-/-- **The moduli space of framed plane vortices is homeomorphic to `Sym ℂ m`** (Taubes). For
-`c > 0`, the zero divisor identifies the orbit space of the smooth framed gauge group on the smooth
-framed degree-`m` vortices of coupling `c`, with the topology of locally uniform convergence, with
-`Sym ℂ m`, collisions of zeros included. -/
+/-- *The moduli space of framed plane vortices is homeomorphic to {lean}`Sym ℂ m`* (Taubes). For
+$`c > 0`, the zero divisor identifies the orbit space of the smooth framed gauge group on the smooth
+framed degree-{lean}`m` vortices of coupling {lean}`c`, with the topology of locally uniform
+convergence, with {lean}`Sym ℂ m`, collisions of zeros included. -/
 def framedVortexModuliHomeomorph (hc : 0 < c) (m : ℕ) :
     MulAction.orbitRel.Quotient framedGaugeGroup (framedVortices c m) ≃ₜ Sym ℂ m where
   toEquiv := (framedVortexOrbitEquiv c m).symm.trans (framedVortexModuliEquiv hc m)
@@ -325,8 +342,9 @@ theorem framedVortexModuliHomeomorph_mk (hc : 0 < c) (x : framedVortices c m) :
       framedVortexDivisor ((framedVortexEquiv c m).symm x) :=
   framedVortexModuliEquiv_framedVortexOrbitEquiv_symm_mk hc x
 
-/-- The homeomorphism `TauCeti.Vortex.framedVortexModuliHomeomorph` extends the bijection
-`TauCeti.Vortex.framedVortexModuliEquiv` on the orbit space of `framedVortexSubMulAction c m`. -/
+/-- The homeomorphism {name}`TauCeti.Vortex.framedVortexModuliHomeomorph` extends the bijection
+{name}`TauCeti.Vortex.framedVortexModuliEquiv` on the orbit space of
+{lean}`framedVortexSubMulAction c m`. -/
 @[simp]
 theorem framedVortexModuliHomeomorph_framedVortexOrbitEquiv (hc : 0 < c)
     (q : MulAction.orbitRel.Quotient framedGaugeGroup (framedVortexSubMulAction c m)) :
@@ -334,8 +352,8 @@ theorem framedVortexModuliHomeomorph_framedVortexOrbitEquiv (hc : 0 < c)
       framedVortexModuliEquiv hc m q :=
   congrArg (framedVortexModuliEquiv hc m) ((framedVortexOrbitEquiv c m).symm_apply_apply q)
 
-/-- **The divisor is a quotient map.** For `c > 0`, `Sym ℂ m` carries the quotient topology of the
-zero divisor on the framed vortices of coupling `c`, with the topology of locally uniform
+/-- *The divisor is a quotient map.* For $`c > 0`, {lean}`Sym ℂ m` carries the quotient topology of
+the zero divisor on the framed vortices of coupling {lean}`c`, with the topology of locally uniform
 convergence. -/
 theorem isQuotientMap_framedVortexDivisor (hc : 0 < c) :
     Topology.IsQuotientMap

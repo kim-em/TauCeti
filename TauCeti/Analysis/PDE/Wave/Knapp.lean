@@ -14,76 +14,86 @@ import TauCeti.Analysis.InnerProductSpace.UnitVector
 import TauCeti.Analysis.SpecialFunctions.Pow.Scaling
 import TauCeti.Analysis.SpecialFunctions.Trigonometric.Bounds
 import TauCeti.MeasureTheory.Function.LpSeminorm.Indicator
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The Knapp example: the wave admissibility line is necessary
 
-On a nontrivial finite-dimensional real inner product space `E` of dimension `n`, the
-frequency-localized Strichartz estimates for the half-wave propagator `W₊(t) = exp(itD)`,
-`D = √(-Δ)` (`TauCeti.halfWavePropagator`), hold at the wave-admissible pairs `(q, r)`: those with
-`2 < q < ∞` on or below the line `2 / q + (n - 1) / r = (n - 1) / 2`, together with `q = ∞`
-(`TauCeti.Analysis.PDE.Wave.Strichartz`, `TauCeti.Analysis.PDE.Wave.MixedNorm`); the endpoint
-`q = 2` is in `TauCeti.Analysis.PDE.Wave.Endpoint`. This file proves that the line cannot be
-crossed: if for some set `U` of frequencies with nonempty interior the estimate
+On a nontrivial finite-dimensional real inner product space $`E` of dimension $`n`, the
+frequency-localized Strichartz estimates for the half-wave propagator $`W_+(t) = \exp(itD)`,
+$`D = \sqrt{-\Delta}` ({name}`TauCeti.halfWavePropagator`), hold at the wave-admissible pairs
+$`(q, r)`: those with $`2 < q < \infty` on or below the line $`2 / q + (n - 1) / r = (n - 1) / 2`,
+together with $`q = \infty` ({module -checked}`TauCeti.Analysis.PDE.Wave.Strichartz`,
+{module -checked}`TauCeti.Analysis.PDE.Wave.MixedNorm`); the endpoint $`q = 2` is in
+{module -checked}`TauCeti.Analysis.PDE.Wave.Endpoint`. This file proves that the line cannot be
+crossed: if for some set $`U` of frequencies with nonempty interior the estimate
 
-`‖W₊(t) f‖_{L^q_t L^r_x} ≤ C ‖f‖₂`
+$`\|W_+(t) f\|_{L^q_t L^r_x} \le C \|f\|_2`
 
-holds with a finite constant for every `f ∈ L²` whose Fourier transform vanishes outside `U`, then
-`2 / q + (n - 1) / r ≤ (n - 1) / 2`
-(`TauCeti.waveAdmissible_of_eLpNorm_eLpNorm_halfWavePropagator_le`). The range conditions on `q`
-and the excluded endpoint are not part of this conclusion.
-For `U` an annulus `{a < ‖ξ‖ < b}` this says that no Strichartz estimate for data at frequencies
-`‖ξ‖ ≈ 1` holds above the line `2 / q + (n - 1) / r = (n - 1) / 2`, and for `U = E` the same for
-all of `L²`. The scaling condition of `TauCeti.Analysis.PDE.Wave.Scaling` fixes the regularity of
-an estimate; this condition restricts the pair `(q, r)` itself.
+holds with a finite constant for every $`f \in L^2` whose Fourier transform vanishes outside $`U`,
+then $`2 / q + (n - 1) / r \le (n - 1) / 2`
+({forward}`TauCeti.waveAdmissible_of_eLpNorm_eLpNorm_halfWavePropagator_le`). The range conditions
+on $`q` and the excluded endpoint are not part of this conclusion. For $`U` an annulus
+$`\{a < \|\xi\| < b\}` this says that no Strichartz estimate for data at frequencies
+$`\|\xi\| \approx 1` holds above the line $`2 / q + (n - 1) / r = (n - 1) / 2`, and for $`U = E` the
+same for all of $`L^2`. The scaling condition of
+{module -checked}`TauCeti.Analysis.PDE.Wave.Scaling` fixes the regularity of an estimate; this
+condition restricts the pair $`(q, r)` itself.
 
-The same holds for the propagators `W₊(t) T_m` localized by an `L²` Fourier multiplier whose
-symbol is a continuous function `ψ` that does not vanish identically, such as a Littlewood–Paley
-cutoff: if `‖W₊(t) T_m f‖_{L^q_t L^r_x} ≤ C ‖f‖₂` for every `f ∈ L²`, then `(q, r)` lies on or
-below the same line
-(`TauCeti.waveAdmissible_of_eLpNorm_eLpNorm_halfWavePropagator_fourierMultiplierCLM_le`), since on
-the open set where `|ψ|` is bounded below `T_m` has a bounded inverse.
+The same holds for the propagators $`W_+(t) T_m` localized by an $`L^2` Fourier multiplier whose
+symbol is a continuous function $`\psi` that does not vanish identically, such as a Littlewood–Paley
+cutoff: if $`\|W_+(t) T_m f\|_{L^q_t L^r_x} \le C \|f\|_2` for every $`f \in L^2`, then $`(q, r)`
+lies on or below the same line
+({forward}`TauCeti.waveAdmissible_of_eLpNorm_eLpNorm_halfWavePropagator_fourierMultiplierCLM_le`),
+since on the open set where $`|\psi|` is bounded below $`T_m` has a bounded inverse.
 
 ## Main declarations
 
-* `TauCeti.waveAdmissible_of_eLpNorm_eLpNorm_halfWavePropagator_le`: a Strichartz estimate for data
-  with frequencies in a set with nonempty interior forces `2 / q + (n - 1) / r ≤ (n - 1) / 2`.
-* `TauCeti.waveAdmissible_of_eLpNorm_eLpNorm_halfWavePropagator_fourierMultiplierCLM_le`: the same
-  for the frequency-localized propagators `W₊(t) T_m`.
+* {forward}`TauCeti.waveAdmissible_of_eLpNorm_eLpNorm_halfWavePropagator_le`: a Strichartz estimate
+  for data with frequencies in a set with nonempty interior forces
+  $`2 / q + (n - 1) / r \le (n - 1) / 2`.
+* {forward}`TauCeti.waveAdmissible_of_eLpNorm_eLpNorm_halfWavePropagator_fourierMultiplierCLM_le`:
+  the same for the frequency-localized propagators $`W_+(t) T_m`.
 
 ## The Knapp wave packet
 
-Fix a nonzero interior point `ξ₀` of `U`, the unit vector `e = ξ₀ / ‖ξ₀‖`, and a ball
-`B(ξ₀, η) ⊆ U` with `η ≤ ‖ξ₀‖ / 2`. For `0 < δ ≤ 1` the cap `Sδ` is the preimage of `B(ξ₀, η)`
-under the normal dilation by `δ⁻¹` across `e`, which fixes the component along `e` and multiplies
-the orthogonal component by `δ⁻¹`:
+Fix a nonzero interior point $`\xi_0` of $`U`, the unit vector $`e = \xi_0 / \|\xi_0\|`, and a ball
+$`B(\xi_0, \eta) \subseteq U` with $`\eta \le \|\xi_0\| / 2`. For $`0 < \delta \le 1` the cap
+$`S_\delta` is the preimage of $`B(\xi_0, \eta)` under the normal dilation by $`\delta^{-1}` across
+$`e`, which fixes the component along $`e` and multiplies the orthogonal component by
+$`\delta^{-1}`:
 
-`Sδ = {ξ | (⟪e, ξ⟫ - ‖ξ₀‖)² + δ⁻² ‖ξ - ⟪e, ξ⟫ e‖² < η²}`.
+$`S_\delta = \{\xi \mid (\langle e, \xi\rangle - \|\xi_0\|)^2 + \delta^{-2} \|\xi - \langle e, \xi\rangle e\|^2 < \eta^2\}`.
 
-This ellipsoid, of length about `1` along `e` and width `δ` across it, lies in the box
-`{ξ | |⟪e, ξ⟫ - ‖ξ₀‖| ≤ η, ‖ξ - ⟪e, ξ⟫ e‖ ≤ δ η}` and in the ball `B(ξ₀, η)`. The datum `f` with
-`𝓕 f = 1_{Sδ}` has `‖f‖₂ = |Sδ|^{1/2}` and `|Sδ| = δ^{n-1} |B(ξ₀, η)|`. Its evolution is
-`W₊(t) f (x) = ∫_{Sδ} exp(2πi (⟪ξ, x⟫ + t ‖ξ‖)) dξ`, and on the cap the phase differs from its value
-at `ξ₀` by
+This ellipsoid, of length about $`1` along $`e` and width $`\delta` across it, lies in the box
+$`\{\xi \mid |\langle e, \xi\rangle - \|\xi_0\|| \le \eta, \|\xi - \langle e, \xi\rangle e\| \le \delta \eta\}`
+and in the ball $`B(\xi_0, \eta)`. The datum $`f` with $`\mathcal{F} f = 1_{S_\delta}` has
+$`\|f\|_2 = |S_\delta|^{1/2}` and $`|S_\delta| = \delta^{n-1} |B(\xi_0, \eta)|`. Its evolution is
+$`W_+(t) f(x) = \int_{S_\delta} \exp(2\pi i (\langle \xi, x\rangle + t \|\xi\|)) \, d\xi`, and on
+the cap the phase differs from its value at $`\xi_0` by
 
-`(⟪e, ξ⟫ - ‖ξ₀‖) (⟪e, x⟫ + t) + ⟪ξ - ⟪e, ξ⟫ e, x - ⟪e, x⟫ e⟫ + t (‖ξ‖ - ⟪e, ξ⟫)`,
+$`(\langle e, \xi\rangle - \|\xi_0\|) (\langle e, x\rangle + t) + \langle \xi - \langle e, \xi\rangle e, x - \langle e, x\rangle e\rangle + t (\|\xi\| - \langle e, \xi\rangle)`,
 
-where `0 ≤ ‖ξ‖ - ⟪e, ξ⟫ ≤ ‖ξ - ⟪e, ξ⟫ e‖² / ‖ξ₀‖ ≲ δ²`. So for `|t| ≲ δ⁻²` and `x` in a slab
-of length about `1` along `e`, centred at `-t e`, and width about `1 / δ` across `e`, the phase
-varies by at most `1 / 8`, and `|W₊(t) f (x)| ≥ |Sδ| / 2`. The slab is likewise the preimage of a
-ball `B(-t e, c)` under the normal dilation by `δ` across `e`, and has volume about
-`δ^{-(n-1)}`, so the estimate gives
+where
+$`0 \le \|\xi\| - \langle e, \xi\rangle \le \|\xi - \langle e, \xi\rangle e\|^2 / \|\xi_0\| \lesssim \delta^2`.
+So for $`|t| \lesssim \delta^{-2}` and $`x` in a slab of length about $`1` along $`e`, centred at
+$`-t e`, and width about $`1 / \delta` across $`e`, the phase varies by at most $`1 / 8`, and
+$`|W_+(t) f(x)| \ge |S_\delta| / 2`. The slab is likewise the preimage of a ball $`B(-t e, c)` under
+the normal dilation by $`\delta` across $`e`, and has volume about $`\delta^{-(n-1)}`, so the
+estimate gives
 
-`δ^{n-1} δ^{-(n-1)/r} δ^{-2/q} ≲ C δ^{(n-1)/2}`
+$`\delta^{n-1} \delta^{-(n-1)/r} \delta^{-2/q} \lesssim C \delta^{(n-1)/2}`
 
-for all small `δ`, which forces `2 / q + (n - 1) / r ≤ (n - 1) / 2`. The volumes of the cap and
-the slab are computed with the normal dilation along `(ℝ ∙ e)ᗮ`
-(`Submodule.normalDilation`), which fixes the component along `e` and dilates the orthogonal
+for all small $`\delta`, which forces $`2 / q + (n - 1) / r \le (n - 1) / 2`. The volumes of the cap
+and the slab are computed with the normal dilation along $`(\mathbb{R} e)^\perp`
+({name}`Submodule.normalDilation`), which fixes the component along $`e` and dilates the orthogonal
 component, and whose determinant is a power of the dilation factor.
 
 ## References
 
-* T. Tao, *Nonlinear Dispersive Equations: Local and Global Analysis*, CBMS Regional Conference
+* T. Tao, _Nonlinear Dispersive Equations: Local and Global Analysis_, CBMS Regional Conference
   Series in Mathematics 106, AMS, 2006, Section 2.3 (the wave-admissible exponents, Theorem 2.6,
   and the necessity of the admissibility conditions).
 * R. S. Strichartz, *Restrictions of Fourier transforms to quadratic surfaces and decay of
@@ -103,11 +113,12 @@ variable {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E]
 
 /-! ### The phase of a Knapp wave packet -/
 
-/-- **The phase is almost constant.** Let `ζ` have component `s` along a unit vector `e` within
-`η` of `ρ`, with `η ≤ ρ / 2`, and orthogonal component `p` with `‖p‖ ≤ δ η`, and let `x` have
-component `a` along `e` with `|a + t| ≤ 1 / (24 η)` and orthogonal component `q` with
-`δ ‖q‖ ≤ 1 / (24 η)`, at a time `|t| ≤ ρ / (24 η² δ²)`. Then the phase `⟪ζ, x⟫ + t ‖ζ‖` of the
-half-wave propagator differs by at most `1 / 8` from its value `ρ a + t ρ` at `ρ e`. -/
+/-- *The phase is almost constant.* Let {lean}`ζ` have component $`s` along a unit vector {lean}`e`
+within {lean}`η` of {lean}`ρ`, with $`\eta \le \rho / 2`, and orthogonal component $`p` with
+$`\|p\| \le \delta \eta`, and let {lean}`x` have component $`a` along {lean}`e` with
+$`|a + t| \le 1 / (24 \eta)` and orthogonal component $`q` with $`\delta \|q\| \le 1 / (24 \eta)`,
+at a time $`|t| \le \rho / (24 \eta^2 \delta^2)`. Then the phase {lean}`⟪ζ, x⟫ + t * ‖ζ‖` of the
+half-wave propagator differs by at most $`1 / 8` from its value $`\rho a + t \rho` at $`\rho e`. -/
 private theorem abs_phase_sub_le {e ζ x : E} (he : ‖e‖ = 1) {ρ η δ t : ℝ} (hη : 0 < η)
     (hηρ : η ≤ ρ / 2) (hδ : 0 < δ) (hs : |⟪e, ζ⟫ - ρ| ≤ η) (hp : ‖ζ - ⟪e, ζ⟫ • e‖ ≤ δ * η)
     (ha : |⟪e, x⟫ + t| ≤ 1 / (24 * η)) (hq : δ * ‖x - ⟪e, x⟫ • e‖ ≤ 1 / (24 * η))
@@ -165,17 +176,18 @@ private theorem abs_phase_sub_le {e ζ x : E} (he : ‖e‖ = 1) {ρ η δ t : �
 
 /-! ### The cap and the slab -/
 
-/-- The frequency cap of a Knapp wave packet: the preimage of the ball `B(ξ₀, η)` under the normal
-dilation by `δ⁻¹` across `e`. For `ξ₀` on the line through `e` it is the ellipsoid
-`(⟪e, ξ⟫ - ⟪e, ξ₀⟫)² + δ⁻² ‖ξ - ⟪e, ξ⟫ e‖² < η²`, which lies in the box of length `2 η` along `e`
-and radius `δ η` across it. -/
+/-- The frequency cap of a Knapp wave packet: the preimage of the ball $`B(\xi_0, \eta)` under the
+normal dilation by $`\delta^{-1}` across {lean}`e`. For {lean}`ξ₀` on the line through {lean}`e` it
+is the ellipsoid
+$`(\langle e, \xi\rangle - \langle e, \xi_0\rangle)^2 + \delta^{-2} \|\xi - \langle e, \xi\rangle e\|^2 < \eta^2`,
+which lies in the box of length $`2 \eta` along {lean}`e` and radius $`\delta \eta` across it. -/
 private def knappCap (e ξ₀ : E) (η δ : ℝ) : Set E :=
   (ℝ ∙ e)ᗮ.normalDilation δ⁻¹ ⁻¹' ball ξ₀ η
 
-/-- The slab where a Knapp wave packet is large at time `t`: the preimage of the ball `B(-t e, c)`
-under the normal dilation by `δ` across `e`, that is the ellipsoid
-`(⟪e, x⟫ + t)² + δ² ‖x - ⟪e, x⟫ e‖² < c²`, which lies in the box of length `2 c` along `e` and
-radius `c / δ` across it. -/
+/-- The slab where a Knapp wave packet is large at time {lean}`t`: the preimage of the ball
+$`B(-t e, c)` under the normal dilation by {lean}`δ` across {lean}`e`, that is the ellipsoid
+$`(\langle e, x\rangle + t)^2 + \delta^2 \|x - \langle e, x\rangle e\|^2 < c^2`, which lies in the
+box of length {lean}`2 * c` along {lean}`e` and radius $`c / \delta` across it. -/
 private def knappSlab (e : E) (c δ t : ℝ) : Set E :=
   (ℝ ∙ e)ᗮ.normalDilation δ ⁻¹' ball (-(t • e)) c
 
@@ -185,8 +197,9 @@ private theorem isOpen_knappCap (e ξ₀ : E) (η δ : ℝ) : IsOpen (knappCap e
 private theorem isOpen_knappSlab (e : E) (c δ t : ℝ) : IsOpen (knappSlab e c δ t) :=
   isOpen_ball.preimage ((ℝ ∙ e)ᗮ.normalDilation δ).continuous
 
-/-- A frequency in the cap has component along `e` within `η` of `ρ` and orthogonal component of
-norm at most `δ η`; for `δ ≤ 1` it lies in the ball `B(ρ e, η)`. -/
+/-- A frequency in the cap has component along {lean}`e` within {lean}`η` of {lean}`ρ` and
+orthogonal component of norm at most $`\delta \eta`; for $`\delta \le 1` it lies in the ball
+$`B(\rho e, \eta)`. -/
 private theorem mem_knappCap {e ζ : E} (he : ‖e‖ = 1) {ρ η δ : ℝ} (hδ : 0 < δ)
     (hζ : ζ ∈ knappCap e (ρ • e) η δ) :
     |⟪e, ζ⟫ - ρ| ≤ η ∧ ‖ζ - ⟪e, ζ⟫ • e‖ ≤ δ * η ∧ (δ ≤ 1 → ζ ∈ ball (ρ • e) η) := by
@@ -208,8 +221,8 @@ private theorem mem_knappCap {e ζ : E} (he : ‖e‖ = 1) {ρ η δ : ℝ} (hδ
         (ℝ ∙ e)ᗮ.norm_normalDilation_apply_le δ _
     _ < η := by rw [hmax, one_mul]; exact mem_ball_iff_norm.1 hζ
 
-/-- A point of the slab at time `t` has `|⟪e, x⟫ + t| ≤ c` and orthogonal component of norm at most
-`c / δ`. -/
+/-- A point of the slab at time {lean}`t` has {lean}`|⟪e, x⟫ + t| ≤ c` and orthogonal component of
+norm at most $`c / \delta`. -/
 private theorem mem_knappSlab {e x : E} (he : ‖e‖ = 1) {c δ t : ℝ}
     (hx : x ∈ knappSlab e c δ t) :
     |⟪e, x⟫ + t| ≤ c ∧ δ * ‖x - ⟪e, x⟫ • e‖ ≤ c := by
@@ -219,7 +232,7 @@ private theorem mem_knappSlab {e x : E} (he : ‖e‖ = 1) {c δ t : ℝ}
 
 variable [FiniteDimensional ℝ E] [MeasurableSpace E] [BorelSpace E]
 
-/-- The cap has volume `δ ^ (n - 1) |B(ξ₀, η)|`. -/
+/-- The cap has volume $`\delta^{n - 1} |B(\xi_0, \eta)|`. -/
 private theorem volume_knappCap {e : E} (he : ‖e‖ = 1) (ξ₀ : E) (η : ℝ) {δ : ℝ} (hδ : 0 < δ) :
     volume (knappCap e ξ₀ η δ) =
       ENNReal.ofReal (δ ^ (Module.finrank ℝ E - 1)) * volume (ball ξ₀ η) := by
@@ -228,7 +241,7 @@ private theorem volume_knappCap {e : E} (he : ‖e‖ = 1) (ξ₀ : E) (η : ℝ
   rw [knappCap, Measure.addHaar_preimage_continuousLinearMap _ (by rw [hdet]; positivity), hdet,
     inv_pow, inv_inv, abs_of_pos (by positivity)]
 
-/-- The slab has volume `δ ^ (-(n - 1)) |B(0, c)|` at every time. -/
+/-- The slab has volume $`\delta^{-(n - 1)} |B(0, c)|` at every time. -/
 private theorem volume_knappSlab {e : E} (he : ‖e‖ = 1) (c : ℝ) {δ : ℝ} (hδ : 0 < δ) (t : ℝ) :
     volume (knappSlab e c δ t) =
       ENNReal.ofReal (δ ^ (Module.finrank ℝ E - 1))⁻¹ * volume (ball (0 : E) c) := by
@@ -239,9 +252,10 @@ private theorem volume_knappSlab {e : E} (he : ‖e‖ = 1) (c : ℝ) {δ : ℝ}
 
 /-! ### The wave packet -/
 
-/-- **The Knapp wave packet is large on the slab.** At a time `|t| ≤ ρ / (24 η² δ²)`, the inverse
-Fourier transform of `exp(2πi t ‖ξ‖)` times the indicator of the cap is at least half the volume
-of the cap at every point of the slab, since its phase varies by at most `1 / 8` over the cap. -/
+/-- *The Knapp wave packet is large on the slab.* At a time $`|t| \le \rho / (24 \eta^2 \delta^2)`,
+the inverse Fourier transform of $`\exp(2\pi i t \|\xi\|)` times the indicator of the cap is at
+least half the volume of the cap at every point of the slab, since its phase varies by at most
+$`1 / 8` over the cap. -/
 private theorem volume_knappCap_div_two_le {e x : E} (he : ‖e‖ = 1) {ρ η δ t : ℝ} (hη : 0 < η)
     (hηρ : η ≤ ρ / 2) (hδ : 0 < δ) (hx : x ∈ knappSlab e (1 / (24 * η)) δ t)
     (ht : |t| ≤ ρ / (24 * η ^ 2 * δ ^ 2)) :
@@ -298,9 +312,9 @@ private theorem volume_knappCap_div_two_le {e x : E} (he : ‖e‖ = 1) {ρ η �
     _ = ‖∫ ξ in S, cexp (((2 * π * φ ξ : ℝ) : ℂ) * I)‖ := by
         rw [norm_mul, Complex.norm_exp_ofReal_mul_I, one_mul]
 
-/-- **The datum with Fourier transform `1_S`.** For a measurable set `S` of finite volume there is
-`f ∈ L²` with `𝓕 f = 1_S`, `‖f‖ = vol(S)^(1/2)` and `W₊(t) f = 𝓕⁻ (exp(2πi t ‖·‖) 1_S)` almost
-everywhere for every `t`. -/
+/-- *The datum with Fourier transform $`1_S`.* For a measurable set {lean}`S` of finite volume there
+is $`f \in L^2` with $`\mathcal{F} f = 1_S`, $`\|f\| = \operatorname{vol}(S)^{1/2}` and
+$`W_+(t) f = \mathcal{F}^{-1}(\exp(2\pi i t \|\cdot\|) 1_S)` almost everywhere for every $`t`. -/
 private theorem exists_fourier_ae_eq_indicator {S : Set E} (hS : MeasurableSet S)
     (hfin : volume S ≠ ∞) :
     ∃ f : Lp ℂ 2 (volume : Measure E),
@@ -339,10 +353,12 @@ private theorem exists_fourier_ae_eq_indicator {S : Set E} (hS : MeasurableSet S
 
 /-! ### The necessary condition -/
 
-/-- **The Strichartz norm of a Knapp wave packet.** If `W₊(t) f` is the inverse Fourier transform
-of `exp(2πi t ‖·‖)` times the indicator of the cap of width `δ`, then its `L^q_t L^r_x` norm is at
-least half the volume of the cap, times the `1 / r`-th power of the volume of the slab, times the
-`1 / q`-th power of the length `2 T / δ²` of the time window, `T = ρ / (24 η²)`. -/
+/-- *The Strichartz norm of a Knapp wave packet.* If $`W_+(t) f` is the inverse Fourier transform of
+$`\exp(2\pi i t \|\cdot\|)` times the indicator of the cap of width {lean}`δ`, then its
+$`L^q_t L^r_x` norm is at least half the volume of the cap, times the $`1 / r`-th power of the
+volume of the slab, times the $`1 / q`-th power of the length $`2 T / \delta^2` of the time window,
+$`T = \rho / (24 \eta^2)`.
+-/
 private theorem le_eLpNorm_eLpNorm_halfWavePropagator_of_knappCap {e : E} (he : ‖e‖ = 1)
     {ρ η δ : ℝ} (hη : 0 < η) (hηρ : η ≤ ρ / 2) (hδ : 0 < δ) {f : Lp ℂ 2 (volume : Measure E)}
     (hfW : ∀ t : ℝ, halfWavePropagator ℂ t f =ᵐ[volume] 𝓕⁻ (fun ξ ↦
@@ -382,9 +398,9 @@ private theorem le_eLpNorm_eLpNorm_halfWavePropagator_of_knappCap {e : E} (he : 
   rw [hx, ← ofReal_norm]
   exact ENNReal.ofReal_le_ofReal (volume_knappCap_div_two_le he hη hηρ hδ hxS ht')
 
-/-- The estimate tested on the Knapp wave packet with cap width `δ`: the left side bounds the
-`L^q_t L^r_x` norm of `W₊(t) f` from below on the time window `|t| ≤ T / δ²`, and the right side
-is `C ‖f‖₂`. -/
+/-- The estimate tested on the Knapp wave packet with cap width {lean}`δ`: the left side bounds the
+$`L^q_t L^r_x` norm of $`W_+(t) f` from below on the time window $`|t| \le T / \delta^2`, and the
+right side is $`C \|f\|_2`. -/
 private theorem knapp_le {U : Set E} {ξ₀ : E} {η : ℝ} (hη : 0 < η)
     (hηρ : η ≤ ‖ξ₀‖ / 2) (hηU : ball ξ₀ η ⊆ U) {q r : ℝ≥0∞} (hq : q ≠ 0) (hr : r ≠ 0)
     {C : ℝ≥0∞} (hC : C ≠ ∞)
@@ -442,17 +458,17 @@ private theorem knapp_le {U : Set E} {ξ₀ : E} {η : ℝ} (hη : 0 < η)
         rw [hfn, hvolS, ENNReal.ofReal_rpow_of_nonneg (mul_nonneg hD.le hV) (by norm_num),
           ENNReal.ofReal_mul ENNReal.toReal_nonneg, ENNReal.ofReal_toReal hC]
 
-/-- **The Knapp example: Strichartz estimates for the half-wave propagator need the wave
-admissibility line.** Let `E` be nontrivial, let `U` be a set of frequencies with nonempty interior,
-and let `q, r ≠ 0`. If the half-wave propagator `W₊(t) = exp(itD)` satisfies the Strichartz estimate
-`‖W₊(t) f‖_{L^q_t L^r_x} ≤ C ‖f‖₂` with a finite constant `C` for every `f ∈ L²` whose Fourier
-transform vanishes outside `U`, then `(q, r)` lies on or below the admissibility line in
-dimension `n`:
+/-- *The Knapp example: Strichartz estimates for the half-wave propagator need the wave
+admissibility line.* Let {lean}`E` be nontrivial, let {lean}`U` be a set of frequencies with
+nonempty interior, and let $`q, r \ne 0`. If the half-wave propagator $`W_+(t) = \exp(itD)`
+satisfies the Strichartz estimate $`\|W_+(t) f\|_{L^q_t L^r_x} \le C \|f\|_2` with a finite constant
+{lean}`C` for every $`f \in L^2` whose Fourier transform vanishes outside {lean}`U`, then $`(q, r)`
+lies on or below the admissibility line in dimension $`n`:
 
-`2 / q + (n - 1) / r ≤ (n - 1) / 2`.
+$`2 / q + (n - 1) / r \le (n - 1) / 2`.
 
-The range conditions on `q` in the definition of wave admissibility, and the excluded endpoint,
-are not part of this conclusion. -/
+The range conditions on {lean}`q` in the definition of wave admissibility, and the excluded
+endpoint, are not part of this conclusion. -/
 theorem waveAdmissible_of_eLpNorm_eLpNorm_halfWavePropagator_le [Nontrivial E] {U : Set E}
     (hU : (interior U).Nonempty) {q r : ℝ≥0∞} (hq : q ≠ 0) (hr : r ≠ 0)
     {C : ℝ≥0∞} (hC : C ≠ ∞)
@@ -510,12 +526,13 @@ theorem waveAdmissible_of_eLpNorm_eLpNorm_halfWavePropagator_le [Nontrivial E] {
     _ ≤ C.toReal * (δ ^ (N / 2) * V ^ (1 / 2 : ℝ)) := hk
     _ = C.toReal * V ^ (1 / 2 : ℝ) * δ ^ (N / 2) := by ring
 
-/-- **The Knapp example for frequency-localized propagators.** Let `E` be nontrivial and let `T_m`
-be the `L²` Fourier multiplier whose symbol `m` agrees almost everywhere with a continuous function
-`ψ` that does not vanish identically, such as a Littlewood–Paley cutoff `ψⱼ`. If
-`‖W₊(t) T_m f‖_{L^q_t L^r_x} ≤ C ‖f‖₂` for every `f ∈ L²`, with `q, r ≠ 0` and a finite constant
-`C`, then `(q, r)` lies on or below the admissibility line: `2 / q + (n - 1) / r ≤ (n - 1) / 2`.
-The range conditions on `q` and the excluded endpoint are not part of this conclusion. -/
+/-- *The Knapp example for frequency-localized propagators.* Let {lean}`E` be nontrivial and let
+$`T_m` be the $`L^2` Fourier multiplier whose symbol {lean}`m` agrees almost everywhere with a
+continuous function {lean}`ψ` that does not vanish identically, such as a Littlewood–Paley cutoff
+$`\psi_j`. If $`\|W_+(t) T_m f\|_{L^q_t L^r_x} \le C \|f\|_2` for every $`f \in L^2`, with
+$`q, r \ne 0` and a finite constant {lean}`C`, then $`(q, r)` lies on or below the admissibility
+line: $`2 / q + (n - 1) / r \le (n - 1) / 2`. The range conditions on {lean}`q` and the excluded
+endpoint are not part of this conclusion. -/
 theorem waveAdmissible_of_eLpNorm_eLpNorm_halfWavePropagator_fourierMultiplierCLM_le
     [Nontrivial E] {m : Lp ℂ ∞ (volume : Measure E)} {ψ : E → ℂ} (hψ : Continuous ψ)
     (hm : m =ᵐ[volume] ψ) (hψ0 : ∃ ξ, ψ ξ ≠ 0) {q r : ℝ≥0∞} (hq : q ≠ 0) (hr : r ≠ 0)

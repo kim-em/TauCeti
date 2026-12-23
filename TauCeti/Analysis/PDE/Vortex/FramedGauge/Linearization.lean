@@ -9,6 +9,9 @@ public import TauCeti.Analysis.PDE.Vortex.FramedGauge.Basic
 public import TauCeti.Analysis.PDE.Vortex.Gauge.Fixed
 import Mathlib.Analysis.Calculus.ContDiff.WithLp
 import TauCeti.Analysis.Complex.Circle.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Gauge covariance of the plane-vortex deformation operators
@@ -18,28 +21,31 @@ its section variation by the circle-valued gauge. The same orthogonal action app
 target of the gauge-fixed operator: its gauge and curvature rows are fixed, and its complex
 row is multiplied by the gauge.
 
-The linear action, its algebraic and regularity laws, its pointwise norm and vanishing laws,
-and its section-coordinate Leibniz rules are constructed in `FramedGauge.Basic`. This file
-proves covariance of the infinitesimal gauge action, the gauge-fixing row, the full gauge-fixed
-linearization and its formal adjoint, at arbitrary fields; in particular a smooth gauge carries
-the gauge-fixed kernel at `x` into the kernel at the transformed field
-(`TauCeti.Vortex.gaugeLinearAction_mem_gaugeFixedKernel`). The differential identities require
-the gauge and the variation's two section coordinates to be differentiable at the point;
-there is no regularity or vortex-equation assumption on the background. They therefore apply
-to changes of end trivialization without requiring a globally framed gauge. Pointwise norms
-and pointwise vanishing are preserved. No claim about boundedness on higher Sobolev spaces
-follows from the pointwise isometry alone.
+The linear action, its algebraic and regularity laws, its pointwise norm and vanishing laws, and its
+section-coordinate Leibniz rules are constructed in
+{module}`TauCeti.Analysis.PDE.Vortex.FramedGauge.Basic`. This file proves covariance of the
+infinitesimal gauge action, the gauge-fixing row, the full gauge-fixed linearization and its formal
+adjoint, at arbitrary fields; in particular a smooth gauge carries the gauge-fixed kernel at $`x`
+into the kernel at the transformed field
+({forward}`TauCeti.Vortex.gaugeLinearAction_mem_gaugeFixedKernel`). The differential identities
+require the gauge and the variation's two section coordinates to be differentiable at the point;
+there is no regularity or vortex-equation assumption on the background. They therefore apply to
+changes of end trivialization without requiring a globally framed gauge. Pointwise norms and
+pointwise vanishing are preserved. No claim about boundedness on higher Sobolev spaces follows from
+the pointwise isometry alone.
 
-A constant gauge `c` is a change of the line frame. It acts on fields by the gauge frame
-`gaugeFrame c` at every point (`TauCeti.Vortex.gaugeTransform_const_apply`), and the two parts of
-the gauge-fixed operator are covariant under it: the zeroth-order part for the frame on the value of
-the field, of the variation and of the target (`gaugeFixedZerothOrder_gaugeFrame`), and the
-first-order part for the frame mixing the gradients of the coordinates
-(`gaugeFixedFirstOrder_gaugeFrame`).
+A constant gauge $`c` is a change of the line frame. It acts on fields by the gauge frame
+{forward_lean (ns := TauCeti.Vortex)}`gaugeFrame c` at every point
+({name}`TauCeti.Vortex.gaugeTransform_const_apply`), and the two parts of the gauge-fixed operator
+are covariant under it: the zeroth-order part for the frame on the value of the field, of the
+variation and of the target
+({forward (full := TauCeti.Vortex.gaugeFixedZerothOrder_gaugeFrame)}`gaugeFixedZerothOrder_gaugeFrame`),
+and the first-order part for the frame mixing the gradients of the coordinates
+({forward (full := TauCeti.Vortex.gaugeFixedFirstOrder_gaugeFrame)}`gaugeFixedFirstOrder_gaugeFrame`).
 
 ## References
 
-* A. Jaffe and C. H. Taubes, *Vortices and Monopoles*, Birkhäuser, 1980, Chapter III.
+* A. Jaffe and C. H. Taubes, _Vortices and Monopoles_, Birkhäuser, 1980, Chapter III.
 -/
 
 public section
@@ -102,8 +108,8 @@ theorem gaugeFixedOperator_gaugeTransform {u : ℂ → Circle} {z : ℂ}
   · ring
   · ring
 
-/-- **The gauge-fixed kernel is gauge covariant.** For a smooth gauge `u`, the linear gauge
-action of `u` carries the kernel of `L_x` into the kernel of `L_{u · x}`. -/
+/-- *The gauge-fixed kernel is gauge covariant.* For a smooth gauge {lean}`u`, the linear gauge
+action of {lean}`u` carries the kernel of $`L_x` into the kernel of $`L_{u \cdot x}`. -/
 theorem gaugeLinearAction_mem_gaugeFixedKernel {u : ℂ → Circle}
     {x y : ℂ → EuclideanSpace ℝ (Fin 4)} (hu : ContDiff ℝ 2 fun z ↦ (u z : ℂ))
     (hy : y ∈ gaugeFixedKernel x) :
@@ -144,7 +150,7 @@ theorem gaugeFixedAdjoint_gaugeTransform {u : ℂ → Circle} {z : ℂ}
 
 /-! ### Changes of the line frame -/
 
-/-- The zeroth-order part of `L_x` is covariant under a change of the line frame: changing the
+/-- The zeroth-order part of $`L_x` is covariant under a change of the line frame: changing the
 frame of the value of the field and of the variation changes the frame of the target value. -/
 theorem gaugeFixedZerothOrder_gaugeFrame (c : Circle) (w v : EuclideanSpace ℝ (Fin 4)) :
     gaugeFixedZerothOrder (gaugeFrame c w) (gaugeFrame c v) =
@@ -158,7 +164,7 @@ theorem gaugeFixedZerothOrder_gaugeFrame (c : Circle) (w v : EuclideanSpace ℝ 
   · ring
   · ring
 
-/-- The first-order part of `L_x` is covariant under a change of the line frame: mixing the
+/-- The first-order part of $`L_x` is covariant under a change of the line frame: mixing the
 gradients of the coordinates by the gauge frame changes the frame of the target value. -/
 theorem gaugeFixedFirstOrder_gaugeFrame (c : Circle) (G : Fin 4 → ℂ) :
     gaugeFixedFirstOrder (fun i ↦ ∑ k, gaugeFrame c (EuclideanSpace.single k 1) i • G k) =

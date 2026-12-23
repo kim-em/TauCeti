@@ -14,70 +14,89 @@ import Mathlib.Topology.Algebra.Module.Cardinality
 import TauCeti.Analysis.Sobolev.BesselPotential.Basic
 import TauCeti.Analysis.InnerProductSpace.Laplacian.Liouville
 import TauCeti.Analysis.PDE.Vortex.Zeros
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The logarithmic variations of a plane vortex
 
-A field `x = (b₁, b₂, p, q)` represents `a = i (b₁ ds + b₂ dt)` and `α = 2 (p + i q)`; write
-`φ = α / 2` and `P = |φ|² = p² + q²`. For a complex function `η`, the **logarithmic variation**
-`logVariation x η` is the variation `(δa, δα)` with
+A field $`x = (b_1, b_2, p, q)` represents $`a = i (b_1 \, ds + b_2 \, dt)` and
+$`\alpha = 2 (p + i q)`; write $`\varphi = \alpha / 2` and $`P = |\varphi|^2 = p^2 + q^2`. For a
+complex function $`\eta`, the *logarithmic variation*
+{forward_lean (ns := TauCeti.Vortex)}`logVariation x η` is the variation $`(\delta a, \delta\alpha)`
+with
 
-`δα = α η`,  `δb₁ + i δb₂ = 2 i ∂bar η`,
+$`\delta\alpha = \alpha \eta`,  $`\delta b_1 + i \, \delta b_2 = 2 i \, \bar\partial \eta`,
 
-so that `η = δα / α` wherever `α ≠ 0`. Following Samols and Taubes, these variations reduce the
-kernel of the gauge-fixed operator `L_x = d₀* ⊕ d₁` of a vortex to the scalar Schrödinger
-equation `Δη = P η`.
+so that $`\eta = \delta\alpha / \alpha` wherever $`\alpha \ne 0`. Following Samols and Taubes, these
+variations reduce the kernel of the gauge-fixed operator $`L_x = d_0^* \oplus d_1` of a vortex to
+the scalar Schrödinger equation $`\Delta\eta = P \eta`.
 
-* `logVariation_add`, `logVariation_smul`, `logVariation_sub`: the logarithmic variation is
-  real-linear in differentiable `η` (pointwise: `logVariation_add_apply`).
-* `logVariation_congr_nhds`, `contDiff_logVariation`: it is local in `η`, and `Cⁿ` along a `Cⁿ`
-  field when `η` is `Cⁿ⁺¹`.
-* `logVariation_apply_zero_eq_zero_of_differentiableAt`,
-  `logVariation_apply_one_eq_zero_of_differentiableAt`: the connection part vanishes where `η` is
-  holomorphic.
-* `memLp_logVariation`: it is square integrable when `η` and `Dη` are, along a field with bounded
-  section components.
-* `memLp_logVariation_of_mem_realSobolevFunctions`: square integrability for a `C¹` function
-  `η ∈ H²(ℂ; ℂ)` along a field with bounded section.
-* `logVariation_eq_of_differentiableAt`: where `η` is holomorphic, the logarithmic variation is
-  the variation of the section alone by `α η`.
-* `gaugeFixedOperator_logVariation`: at every field, writing `E = ∂bar_a α` for the complex
-  holomorphicity defect (the rows `1` and `2` of `equation x`),
-  `L_x (logVariation x η) = (Im (P η - Δη), Re (P η - Δη), Re (η E), Im (η E))`.
+* {forward (full := TauCeti.Vortex.logVariation_add)}`logVariation_add`,
+  {forward (full := TauCeti.Vortex.logVariation_smul)}`logVariation_smul`,
+  {forward (full := TauCeti.Vortex.logVariation_sub)}`logVariation_sub`: the logarithmic variation
+  is real-linear in differentiable $`\eta` (pointwise:
+  {forward (full := TauCeti.Vortex.logVariation_add_apply)}`logVariation_add_apply`).
+* {forward (full := TauCeti.Vortex.logVariation_congr_nhds)}`logVariation_congr_nhds`,
+  {forward (full := TauCeti.Vortex.contDiff_logVariation)}`contDiff_logVariation`: it is local in
+  $`\eta`, and $`C^n` along a $`C^n` field when $`\eta` is $`C^{n+1}`.
+* {forward (full := TauCeti.Vortex.logVariation_apply_zero_eq_zero_of_differentiableAt)}`logVariation_apply_zero_eq_zero_of_differentiableAt`,
+  {forward (full := TauCeti.Vortex.logVariation_apply_one_eq_zero_of_differentiableAt)}`logVariation_apply_one_eq_zero_of_differentiableAt`:
+  the connection part vanishes where $`\eta` is holomorphic.
+* {forward (full := TauCeti.Vortex.memLp_logVariation)}`memLp_logVariation`: it is square integrable
+  when $`\eta` and $`D\eta` are, along a field with bounded section components.
+* {forward (full := TauCeti.Vortex.memLp_logVariation_of_mem_realSobolevFunctions)}`memLp_logVariation_of_mem_realSobolevFunctions`:
+  square integrability for a $`C^1` function $`\eta \in H^2(\mathbb{C}; \mathbb{C})` along a field
+  with bounded section.
+* {forward (full := TauCeti.Vortex.logVariation_eq_of_differentiableAt)}`logVariation_eq_of_differentiableAt`:
+  where $`\eta` is holomorphic, the logarithmic variation is the variation of the section alone by
+  $`\alpha \eta`.
+* {forward (full := TauCeti.Vortex.gaugeFixedOperator_logVariation)}`gaugeFixedOperator_logVariation`:
+  at every field, writing $`E = \bar\partial_a \alpha` for the complex holomorphicity defect (the
+  rows $`1` and $`2` of {forward_lean (ns := TauCeti.Vortex)}`equation x`),
+  $`L_x(\operatorname{logVariation}(x, \eta)) = (\operatorname{Im}(P \eta - \Delta\eta), \operatorname{Re}(P \eta - \Delta\eta), \operatorname{Re}(\eta E), \operatorname{Im}(\eta E))`.
   Only the holomorphicity rows of the vortex equation enter; the curvature row does not.
-* `gaugeFixedOperator_logVariation_eq_zero_iff`: hence where `∂bar_a α = 0`, the logarithmic
-  variation of `η` lies in the kernel of `L_x` exactly when `Δη = P η`.
-* `apply_eq_logVariation_div_apply`: conversely, where `∂bar_a α = 0` and `α ≠ 0`, the two
-  `∂bar` rows of `L_x y = 0` force `y` to be the logarithmic variation of `η = δα / α`.
-* `laplacian_div_sectionValue_eq_smul`: hence on the open set where `α ≠ 0`, every `C²` kernel
-  element of `L_x` at a `C²` field with `∂bar_a α = 0` is given by a solution `η = δα / α` of
-  `Δη = P η`.
-* `eq_zero_of_gaugeFixedOperator_eq_zero_of_sectionValue_eq_mul`: a kernel element whose section
-  variation is `δα = α η` for a global `C²` function `η` in `L²` is zero, provided the zeros of
-  `α` have dense complement. Indeed `Δ |η|² = 2 |∇η|² + 2 P |η|² ≥ 0`.
-* `eq_zero_of_gaugeFixedOperator_eq_zero_of_sectionValue_eq_mul_of_tendsto`: the same for an
-  `L²` kernel element of a vortex with `|α| → 1` at infinity, where the integrability of `η` and
-  the density follow.
+* {forward (full := TauCeti.Vortex.gaugeFixedOperator_logVariation_eq_zero_iff)}`gaugeFixedOperator_logVariation_eq_zero_iff`:
+  hence where $`\bar\partial_a \alpha = 0`, the logarithmic variation of $`\eta` lies in the kernel
+  of $`L_x` exactly when $`\Delta\eta = P \eta`.
+* {forward (full := TauCeti.Vortex.apply_eq_logVariation_div_apply)}`apply_eq_logVariation_div_apply`:
+  conversely, where $`\bar\partial_a \alpha = 0` and $`\alpha \ne 0`, the two $`\bar\partial` rows
+  of $`L_x y = 0` force $`y` to be the logarithmic variation of $`\eta = \delta\alpha / \alpha`.
+* {forward (full := TauCeti.Vortex.laplacian_div_sectionValue_eq_smul)}`laplacian_div_sectionValue_eq_smul`:
+  hence on the open set where $`\alpha \ne 0`, every $`C^2` kernel element of $`L_x` at a $`C^2`
+  field with $`\bar\partial_a \alpha = 0` is given by a solution $`\eta = \delta\alpha / \alpha` of
+  $`\Delta\eta = P \eta`.
+* {forward (full := TauCeti.Vortex.eq_zero_of_gaugeFixedOperator_eq_zero_of_sectionValue_eq_mul)}`eq_zero_of_gaugeFixedOperator_eq_zero_of_sectionValue_eq_mul`:
+  a kernel element whose section variation is $`\delta\alpha = \alpha \eta` for a global $`C^2`
+  function $`\eta` in $`L^2` is zero, provided the zeros of $`\alpha` have dense complement. Indeed
+  $`\Delta |\eta|^2 = 2 |\nabla\eta|^2 + 2 P |\eta|^2 \ge 0`.
+* {forward (full := TauCeti.Vortex.eq_zero_of_gaugeFixedOperator_eq_zero_of_sectionValue_eq_mul_of_tendsto)}`eq_zero_of_gaugeFixedOperator_eq_zero_of_sectionValue_eq_mul_of_tendsto`:
+  the same for an $`L^2` kernel element of a vortex with $`|\alpha| \to 1` at infinity, where the
+  integrability of $`\eta` and the density follow.
 
-Since `η = δα / α`, the function `η` of a kernel element is in general singular at the zeros of
-`α`: the covariant translations of `TauCeti.Analysis.PDE.Vortex.TranslationKernel`, which move
-the zeros, have `η = ∇_v α / α` with poles there. The last two theorems say that, at a field
-`x` whose holomorphicity rows vanish everywhere, a continuous kernel element `y` vanishes if
-`δα / α` extends to a `C²` function `η` with `η ∈ L²`; for a framed vortex (`x` of class `C¹`
-with `|α|² → 1` at infinity) it suffices that `y ∈ L²`, which gives `η ∈ L²`. By linearity of
-`L_x`, two continuous `L²` kernel elements of such a framed vortex agree once their quotients
-`δα / α` differ by a `C²` function, so such a kernel element is determined by the singular part
-of `δα / α` at the zeros of `α`. This is the vanishing step behind the injectivity half of the
-identification of the kernel of `L_x` with the tangent space of the divisor space `Sym^m ℂ`
-through the principal parts of `δα / α`. The principal-part map itself, which needs the local
-structure of `δα / α` at a zero of `α`, is in `TauCeti.Analysis.PDE.Vortex.PrincipalPart`.
-Kernel elements with prescribed principal parts are constructed in
-`TauCeti.Analysis.PDE.Vortex.Kernel.Existence` and `TauCeti.Analysis.PDE.Vortex.ZeroMode`.
+Since $`\eta = \delta\alpha / \alpha`, the function $`\eta` of a kernel element is in general
+singular at the zeros of $`\alpha`: the covariant translations of
+{module -checked}`TauCeti.Analysis.PDE.Vortex.TranslationKernel`, which move the zeros, have
+$`\eta = \nabla_v \alpha / \alpha` with poles there. The last two theorems say that, at a field $`x`
+whose holomorphicity rows vanish everywhere, a continuous kernel element $`y` vanishes if
+$`\delta\alpha / \alpha` extends to a $`C^2` function $`\eta` with $`\eta \in L^2`; for a framed
+vortex ($`x` of class $`C^1` with $`|\alpha|^2 \to 1` at infinity) it suffices that $`y \in L^2`,
+which gives $`\eta \in L^2`. By linearity of $`L_x`, two continuous $`L^2` kernel elements of such a
+framed vortex agree once their quotients $`\delta\alpha / \alpha` differ by a $`C^2` function, so
+such a kernel element is determined by the singular part of $`\delta\alpha / \alpha` at the zeros of
+$`\alpha`. This is the vanishing step behind the injectivity half of the identification of the
+kernel of $`L_x` with the tangent space of the divisor space $`\operatorname{Sym}^m \mathbb{C}`
+through the principal parts of $`\delta\alpha / \alpha`. The principal-part map itself, which needs
+the local structure of $`\delta\alpha / \alpha` at a zero of $`\alpha`, is in
+{module -checked}`TauCeti.Analysis.PDE.Vortex.PrincipalPart`. Kernel elements with prescribed
+principal parts are constructed in {module -checked}`TauCeti.Analysis.PDE.Vortex.Kernel.Existence`
+and {module -checked}`TauCeti.Analysis.PDE.Vortex.ZeroMode`.
 
 ## References
 
-* T. M. Samols, *Vortex scattering*, Comm. Math. Phys. 145 (1992), 149–179.
-* A. Jaffe and C. H. Taubes, *Vortices and Monopoles*, Progress in Physics 2, Birkhäuser, 1980,
+* T. M. Samols, _Vortex scattering_, Comm. Math. Phys. 145 (1992), 149–179.
+* A. Jaffe and C. H. Taubes, _Vortices and Monopoles_, Progress in Physics 2, Birkhäuser, 1980,
   Chapter III.
 -/
 
@@ -90,10 +109,12 @@ namespace TauCeti.Vortex
 open Complex Filter MeasureTheory Set TemperedDistribution
 open scoped Laplacian Topology
 
-/-- The **logarithmic variation** of a field `x` along a complex function `η`: the variation
-`(δa, δα)` with section variation `δα = α η` and connection variation
-`δb₁ + i δb₂ = 2 i ∂bar η`, in the real coordinates of `TauCeti.Vortex.equation`. Where `α ≠ 0`,
-`η = δα / α`. See `sectionValue_logVariation` and `logVariation_zero_add_one_mul_I`. -/
+/-- The *logarithmic variation* of a field {lean}`x` along a complex function {lean}`η`: the
+variation $`(\delta a, \delta\alpha)` with section variation $`\delta\alpha = \alpha \eta` and
+connection variation $`\delta b_1 + i \, \delta b_2 = 2 i \, \bar\partial \eta`, in the real
+coordinates of {name}`TauCeti.Vortex.equation`. Where $`\alpha \ne 0`,
+$`\eta = \delta\alpha / \alpha`. See {forward}`sectionValue_logVariation` and
+{forward}`logVariation_zero_add_one_mul_I`. -/
 def logVariation (x : ℂ → EuclideanSpace ℝ (Fin 4)) (η : ℂ → ℂ) (z : ℂ) :
     EuclideanSpace ℝ (Fin 4) :=
   !₂[-fderiv ℝ (fun w ↦ (η w).im) z 1 - fderiv ℝ (fun w ↦ (η w).re) z I,
@@ -126,14 +147,14 @@ theorem logVariation_apply_three (x : ℂ → EuclideanSpace ℝ (Fin 4)) (η : 
     logVariation x η z 3 = x z 2 * (η z).im + x z 3 * (η z).re :=
   (rfl)
 
-/-- The section variation of the logarithmic variation of `η` is `α η`. -/
+/-- The section variation of the logarithmic variation of {lean}`η` is $`\alpha \eta`. -/
 @[simp]
 theorem sectionValue_logVariation (x : ℂ → EuclideanSpace ℝ (Fin 4)) (η : ℂ → ℂ) (z : ℂ) :
     sectionValue (logVariation x η) z = sectionValue x z * η z := by
   apply Complex.ext <;> simp [sectionValue_apply] <;> ring
 
-/-- The connection variation of the logarithmic variation of a differentiable `η` is
-`δb₁ + i δb₂ = 2 i ∂bar η`. -/
+/-- The connection variation of the logarithmic variation of a differentiable {lean}`η` is
+$`\delta b_1 + i \, \delta b_2 = 2 i \, \bar\partial \eta`. -/
 theorem logVariation_zero_add_one_mul_I (x : ℂ → EuclideanSpace ℝ (Fin 4)) {η : ℂ → ℂ} {z : ℂ}
     (hη : DifferentiableAt ℝ η z) :
     (logVariation x η z 0 : ℂ) + logVariation x η z 1 * I =
@@ -145,37 +166,37 @@ theorem logVariation_zero_add_one_mul_I (x : ℂ → EuclideanSpace ℝ (Fin 4))
   rw [conjWirtingerDeriv_apply]
   apply Complex.ext <;> simp [hre, him] <;> ring
 
-/-- Where `η` is holomorphic, the connection variation `2 i ∂bar η` of its logarithmic variation
-vanishes. -/
+/-- Where {lean}`η` is holomorphic, the connection variation $`2 i \partial\operatorname{bar}(\eta)`
+of its logarithmic variation vanishes. -/
 private theorem logVariation_zero_add_one_mul_I_eq_zero (x : ℂ → EuclideanSpace ℝ (Fin 4))
     {η : ℂ → ℂ} {z : ℂ} (hη : DifferentiableAt ℂ η z) :
     (logVariation x η z 0 : ℂ) + logVariation x η z 1 * I = 0 := by
   rw [logVariation_zero_add_one_mul_I x (hη.restrictScalars ℝ), hη.conjWirtingerDeriv_eq_zero,
     _root_.zero_apply, mul_zero]
 
-/-- The first connection component of the logarithmic variation vanishes where `η` is
+/-- The first connection component of the logarithmic variation vanishes where {lean}`η` is
 holomorphic. -/
 theorem logVariation_apply_zero_eq_zero_of_differentiableAt (x : ℂ → EuclideanSpace ℝ (Fin 4))
     {η : ℂ → ℂ} {z : ℂ} (hη : DifferentiableAt ℂ η z) : logVariation x η z 0 = 0 := by
   simpa using congrArg re (logVariation_zero_add_one_mul_I_eq_zero x hη)
 
-/-- The second connection component of the logarithmic variation vanishes where `η` is
+/-- The second connection component of the logarithmic variation vanishes where {lean}`η` is
 holomorphic. -/
 theorem logVariation_apply_one_eq_zero_of_differentiableAt (x : ℂ → EuclideanSpace ℝ (Fin 4))
     {η : ℂ → ℂ} {z : ℂ} (hη : DifferentiableAt ℂ η z) : logVariation x η z 1 = 0 := by
   simpa using congrArg im (logVariation_zero_add_one_mul_I_eq_zero x hη)
 
-/-- Where `η` is holomorphic, its logarithmic variation is the variation of the section alone
-by `α η`, with no connection part. -/
+/-- Where {lean}`η` is holomorphic, its logarithmic variation is the variation of the section alone
+by $`\alpha \eta`, with no connection part. -/
 theorem logVariation_eq_of_differentiableAt (x : ℂ → EuclideanSpace ℝ (Fin 4)) {η : ℂ → ℂ}
     {z : ℂ} (hη : DifferentiableAt ℂ η z) :
     logVariation x η z = sectionVariation (fun w ↦ sectionValue x w * η w) z := by
   exact eq_sectionVariation_iff.2 ⟨logVariation_apply_zero_eq_zero_of_differentiableAt x hη,
     logVariation_apply_one_eq_zero_of_differentiableAt x hη, sectionValue_logVariation x η z⟩
 
-/-- The logarithmic variation of a `C¹` function `η ∈ H²(ℂ; ℂ)` along a field with bounded section
-is square integrable: its connection part consists of first derivatives of `η`, and its section
-part `α η` has a bounded factor `α`. -/
+/-- The logarithmic variation of a $`C^1` function $`\eta \in H^2(\mathbb{C}; \mathbb{C})` along a
+field with bounded section is square integrable: its connection part consists of first derivatives
+of {lean}`η`, and its section part $`\alpha \eta` has a bounded factor $`\alpha`. -/
 theorem memLp_logVariation_of_mem_realSobolevFunctions {x : ℂ → EuclideanSpace ℝ (Fin 4)}
     (hx₂ : MemLp (fun z ↦ x z 2) ⊤ volume) (hx₃ : MemLp (fun z ↦ x z 3) ⊤ volume) {η : ℂ → ℂ}
     (hη : ContDiff ℝ 1 η) (hre : (fun z ↦ (η z).re) ∈ realSobolevFunctions ℂ 2 2)
@@ -199,9 +220,10 @@ theorem memLp_logVariation_of_mem_realSobolevFunctions {x : ℂ → EuclideanSpa
       (hx₃.mul hu2 : MemLp (fun z ↦ x z 3 * (η z).re) 2 volume)).ae_eq
       (ae_of_all _ fun z ↦ by simp)
 
-/-- The two `∂bar` rows of `L_x` on a logarithmic variation: they are the real and imaginary
-parts of `η E`, where `E` is the complex holomorphicity defect of `x` (rows `1` and `2` of
-`equation x`). This only needs first derivatives of `x` and `η`. -/
+/-- The two $`\bar\partial` rows of $`L_x` on a logarithmic variation: they are the real and
+imaginary parts of $`\eta E`, where $`E` is the complex holomorphicity defect of {lean}`x` (rows
+$`1` and $`2` of {lean}`equation x`). This only needs first derivatives of {lean}`x` and {lean}`η`.
+-/
 theorem gaugeFixedOperator_logVariation_two_three {x : ℂ → EuclideanSpace ℝ (Fin 4)}
     {η : ℂ → ℂ} {z : ℂ} (hx : DifferentiableAt ℝ x z) (hη : DifferentiableAt ℝ η z) :
     gaugeFixedOperator x (logVariation x η) z 2 =
@@ -234,13 +256,13 @@ theorem gaugeFixedOperator_logVariation_two_three {x : ℂ → EuclideanSpace �
     logVariation_apply_two, logVariation_apply_three]
   constructor <;> ring
 
-/-- **The gauge-fixed operator on logarithmic variations.** At every field `x`, with
-`P = p² + q² = |α|² / 4` and `E` the complex holomorphicity defect of `x` (rows `1` and `2` of
-`equation x`),
+/-- *The gauge-fixed operator on logarithmic variations.* At every field {lean}`x`, with
+$`P = p^2 + q^2 = |\alpha|^2 / 4` and $`E` the complex holomorphicity defect of {lean}`x` (rows $`1`
+and $`2` of {lean}`equation x`),
 
-`L_x (logVariation x η) = (Im (P η - Δη), Re (P η - Δη), Re (η E), Im (η E))`.
+$`L_x(\operatorname{logVariation}(x, \eta)) = (\operatorname{Im}(P \eta - \Delta\eta), \operatorname{Re}(P \eta - \Delta\eta), \operatorname{Re}(\eta E), \operatorname{Im}(\eta E))`.
 
-The curvature row of `equation x` does not enter. -/
+The curvature row of {lean}`equation x` does not enter. -/
 theorem gaugeFixedOperator_logVariation {x : ℂ → EuclideanSpace ℝ (Fin 4)} {η : ℂ → ℂ} {z : ℂ}
     (hx : DifferentiableAt ℝ x z) (hη : ContDiffAt ℝ 2 η z) :
     gaugeFixedOperator x (logVariation x η) z =
@@ -307,9 +329,10 @@ theorem gaugeFixedOperator_logVariation {x : ℂ → EuclideanSpace ℝ (Fin 4)}
   · simpa using h₂
   · simpa using h₃
 
-/-- **Logarithmic variations in the kernel.** Where the holomorphicity rows of the vortex
-equation hold, the logarithmic variation of a `C²` function `η` lies in the kernel of `L_x`
-exactly when `η` solves the Schrödinger equation `Δη = P η`, `P = p² + q² = |α|² / 4`. -/
+/-- *Logarithmic variations in the kernel.* Where the holomorphicity rows of the vortex equation
+hold, the logarithmic variation of a $`C^2` function {lean}`η` lies in the kernel of $`L_x` exactly
+when {lean}`η` solves the Schrödinger equation $`\Delta\eta = P \eta`,
+$`P = p^2 + q^2 = |\alpha|^2 / 4`. -/
 theorem gaugeFixedOperator_logVariation_eq_zero_iff {x : ℂ → EuclideanSpace ℝ (Fin 4)}
     {η : ℂ → ℂ} {z : ℂ} (hx : DifferentiableAt ℝ x z) (hη : ContDiffAt ℝ 2 η z)
     (h₁ : equation x z 1 = 0) (h₂ : equation x z 2 = 0) :
@@ -326,10 +349,10 @@ theorem gaugeFixedOperator_logVariation_eq_zero_iff {x : ℂ → EuclideanSpace 
     ext i
     fin_cases i <;> simp [hre, him]
 
-/-- **Kernel elements off the zeros are logarithmic variations.** At a point where the
-holomorphicity rows of the vortex equation hold and `α ≠ 0`, let `y` satisfy the two `∂bar` rows
-of `L_x y = 0`, and let `η` be differentiable with `δα = α η` near the point. Then `y` is the
-logarithmic variation of `η` there. -/
+/-- *Kernel elements off the zeros are logarithmic variations.* At a point where the holomorphicity
+rows of the vortex equation hold and $`\alpha \ne 0`, let {lean}`y` satisfy the two $`\bar\partial`
+rows of $`L_x y = 0`, and let {lean}`η` be differentiable with $`\delta\alpha = \alpha \eta` near
+the point. Then {lean}`y` is the logarithmic variation of {lean}`η` there. -/
 theorem apply_eq_logVariation_apply {x y : ℂ → EuclideanSpace ℝ (Fin 4)} {η : ℂ → ℂ} {z : ℂ}
     (hx : DifferentiableAt ℝ x z) (hη : DifferentiableAt ℝ η z) (hα : sectionValue x z ≠ 0)
     (hyη : ∀ᶠ w in 𝓝 z, sectionValue y w = sectionValue x w * η w)
@@ -368,9 +391,9 @@ theorem apply_eq_logVariation_apply {x y : ℂ → EuclideanSpace ℝ (Fin 4)} {
   · linarith [(mul_eq_zero.mp ha).resolve_right hP]
   · linarith [(mul_eq_zero.mp hb).resolve_right hP]
 
-/-- At a point where the holomorphicity rows of the vortex equation hold and `α ≠ 0`, a variation
-`y` satisfying the two `∂bar` rows of `L_x y = 0` is the logarithmic variation of
-`η = δα / α` there. -/
+/-- At a point where the holomorphicity rows of the vortex equation hold and $`\alpha \ne 0`, a
+variation {lean}`y` satisfying the two $`\bar\partial` rows of $`L_x y = 0` is the logarithmic
+variation of $`\eta = \delta\alpha / \alpha` there. -/
 theorem apply_eq_logVariation_div_apply {x y : ℂ → EuclideanSpace ℝ (Fin 4)} {z : ℂ}
     (hx : DifferentiableAt ℝ x z) (hy : DifferentiableAt ℝ y z) (hα : sectionValue x z ≠ 0)
     (h₁ : equation x z 1 = 0) (h₂ : equation x z 2 = 0)
@@ -382,9 +405,10 @@ theorem apply_eq_logVariation_div_apply {x y : ℂ → EuclideanSpace ℝ (Fin 4
   filter_upwards [hdα.continuousAt.eventually_ne hα] with w hw
   rw [mul_div_cancel₀ _ hw]
 
-/-- **The scalar equation of a kernel element off the zeros.** Let `x` be a `C²` field whose
-holomorphicity rows vanish near `z`, with `α(z) ≠ 0`, and let `y` be a `C²` variation with
-`L_x y = 0` near `z`. Then `η = δα / α` solves `Δη = P η` at `z`, `P = p² + q² = |α|² / 4`. -/
+/-- *The scalar equation of a kernel element off the zeros.* Let {lean}`x` be a $`C^2` field whose
+holomorphicity rows vanish near {lean}`z`, with $`\alpha(z) \ne 0`, and let {lean}`y` be a $`C^2`
+variation with $`L_x y = 0` near {lean}`z`. Then $`\eta = \delta\alpha / \alpha` solves
+$`\Delta\eta = P \eta` at {lean}`z`, $`P = p^2 + q^2 = |\alpha|^2 / 4`. -/
 theorem laplacian_div_sectionValue_eq_smul {x y : ℂ → EuclideanSpace ℝ (Fin 4)} {z : ℂ}
     (hx : ContDiffAt ℝ 2 x z) (hy : ContDiffAt ℝ 2 y z) (hα : sectionValue x z ≠ 0)
     (hhol : ∀ᶠ w in 𝓝 z, equation x w 1 = 0 ∧ equation x w 2 = 0)
@@ -405,14 +429,14 @@ theorem laplacian_div_sectionValue_eq_smul {x y : ℂ → EuclideanSpace ℝ (Fi
   exact (gaugeFixedOperator_logVariation_eq_zero_iff (hx.differentiableAt (by simp)) hη
     hhol.self_of_nhds.1 hhol.self_of_nhds.2).mp hL
 
-/-- The logarithmic variation of `0` is `0`. -/
+/-- The logarithmic variation of $`0` is $`0`. -/
 @[simp]
 theorem logVariation_zero (x : ℂ → EuclideanSpace ℝ (Fin 4)) : logVariation x 0 = 0 := by
   funext z
   ext i
   fin_cases i <;> simp
 
-/-- The logarithmic variation is additive in `η` at a point where both summands are
+/-- The logarithmic variation is additive in {lean}`η` at a point where both summands are
 differentiable. -/
 theorem logVariation_add_apply (x : ℂ → EuclideanSpace ℝ (Fin 4)) {η ζ : ℂ → ℂ} {z : ℂ}
     (hη : DifferentiableAt ℝ η z) (hζ : DifferentiableAt ℝ ζ z) :
@@ -426,13 +450,13 @@ theorem logVariation_add_apply (x : ℂ → EuclideanSpace ℝ (Fin 4)) {η ζ :
   ext i
   fin_cases i <;> simp [hre, him] <;> ring
 
-/-- The logarithmic variation is additive in differentiable functions `η`. -/
+/-- The logarithmic variation is additive in differentiable functions {lean}`η`. -/
 theorem logVariation_add (x : ℂ → EuclideanSpace ℝ (Fin 4)) {η ζ : ℂ → ℂ}
     (hη : Differentiable ℝ η) (hζ : Differentiable ℝ ζ) :
     logVariation x (η + ζ) = logVariation x η + logVariation x ζ :=
   funext fun z ↦ logVariation_add_apply x (hη z) (hζ z)
 
-/-- The logarithmic variation commutes with real scalar multiplication of `η`. -/
+/-- The logarithmic variation commutes with real scalar multiplication of {lean}`η`. -/
 theorem logVariation_smul (x : ℂ → EuclideanSpace ℝ (Fin 4)) (c : ℝ) (η : ℂ → ℂ) :
     logVariation x (c • η) = c • logVariation x η := by
   rcases eq_or_ne c 0 with rfl | hc
@@ -454,7 +478,7 @@ theorem logVariation_sub (x : ℂ → EuclideanSpace ℝ (Fin 4)) {η ζ : ℂ �
   rw [sub_eq_add_neg, sub_eq_add_neg, hneg, logVariation_add x hη (hζ.const_smul _),
     logVariation_smul, neg_one_smul]
 
-/-- The logarithmic variation at a point depends only on the germ of `η` there. -/
+/-- The logarithmic variation at a point depends only on the germ of {lean}`η` there. -/
 theorem logVariation_congr_nhds (x : ℂ → EuclideanSpace ℝ (Fin 4)) {η ζ : ℂ → ℂ} {z : ℂ}
     (h : η =ᶠ[𝓝 z] ζ) : logVariation x η z = logVariation x ζ z := by
   have hre : (fun w ↦ (η w).re) =ᶠ[𝓝 z] fun w ↦ (ζ w).re := h.mono fun w hw ↦ by simp only [hw]
@@ -464,7 +488,8 @@ theorem logVariation_congr_nhds (x : ℂ → EuclideanSpace ℝ (Fin 4)) {η ζ 
   · simp only [logVariation_apply_one, hre.fderiv_eq, him.fderiv_eq]
   · rw [sectionValue_logVariation, sectionValue_logVariation, h.eq_of_nhds]
 
-/-- The logarithmic variation of a `Cⁿ⁺¹` function along a `Cⁿ` field is `Cⁿ`, at a point. -/
+/-- The logarithmic variation of a $`C^{n+1}` function along a $`C^n` field is $`C^n`, at a point.
+-/
 theorem contDiffAt_logVariation {x : ℂ → EuclideanSpace ℝ (Fin 4)} {η : ℂ → ℂ} {z : ℂ}
     {n : WithTop ℕ∞} (hx : ContDiffAt ℝ n x z) (hη : ContDiffAt ℝ (n + 1) η z) :
     ContDiffAt ℝ n (logVariation x η) z := by
@@ -489,14 +514,15 @@ theorem contDiffAt_logVariation {x : ℂ → EuclideanSpace ℝ (Fin 4)} {η : �
   fin_cases i
   exacts [h₀, h₁, h₂, h₃]
 
-/-- The logarithmic variation of a `Cⁿ⁺¹` function along a `Cⁿ` field is `Cⁿ`. -/
+/-- The logarithmic variation of a $`C^{n+1}` function along a $`C^n` field is $`C^n`. -/
 theorem contDiff_logVariation {x : ℂ → EuclideanSpace ℝ (Fin 4)} {η : ℂ → ℂ}
     {n : WithTop ℕ∞} (hx : ContDiff ℝ n x) (hη : ContDiff ℝ (n + 1) η) :
     ContDiff ℝ n (logVariation x η) :=
   contDiff_iff_contDiffAt.2 fun _ ↦ contDiffAt_logVariation hx.contDiffAt hη.contDiffAt
 
-/-- The logarithmic variation of `η` is in `Lᵖ` when the real and imaginary parts of `η` and their
-derivatives are, along a continuous field whose section components are bounded. -/
+/-- The logarithmic variation of {lean}`η` is in $`L^p` when the real and imaginary parts of
+{lean}`η` and their derivatives are, along a continuous field whose section components are bounded.
+-/
 theorem memLp_logVariation {x : ℂ → EuclideanSpace ℝ (Fin 4)} (hx : Continuous x) {B : ℝ}
     (hB : ∀ w, |x w 2| ≤ B ∧ |x w 3| ≤ B) {η : ℂ → ℂ} {p : ENNReal} {μ : Measure ℂ}
     (hu : MemLp (fun w ↦ (η w).re) p μ) (hv : MemLp (fun w ↦ (η w).im) p μ)
@@ -526,10 +552,11 @@ theorem memLp_logVariation {x : ℂ → EuclideanSpace ℝ (Fin 4)} (hx : Contin
   fin_cases i
   exacts [h₀, h₁, h₂, h₃]
 
-/-- **A kernel element with regular `δα / α` vanishes.** Let `x` be a differentiable field whose
-holomorphicity rows vanish everywhere and whose zeros have dense complement, and let `y` be a
-continuous variation with `L_x y = 0`. If `δα = α η` for a `C²` function `η` in `L²`, then `y = 0`:
-`η` solves `Δη = P η` with `P ≥ 0`, so `|η|²` is subharmonic. -/
+/-- *A kernel element with regular $`\delta\alpha / \alpha` vanishes.* Let {lean}`x` be a
+differentiable field whose holomorphicity rows vanish everywhere and whose zeros have dense
+complement, and let {lean}`y` be a continuous variation with $`L_x y = 0`. If
+$`\delta\alpha = \alpha \eta` for a $`C^2` function {lean}`η` in $`L^2`, then $`y = 0`: {lean}`η`
+solves $`\Delta\eta = P \eta` with $`P \ge 0`, so $`|\eta|^2` is subharmonic. -/
 theorem eq_zero_of_gaugeFixedOperator_eq_zero_of_sectionValue_eq_mul
     {μ : Measure ℂ} [μ.IsAddHaarMeasure] {x y : ℂ → EuclideanSpace ℝ (Fin 4)} {η : ℂ → ℂ}
     (hx : Differentiable ℝ x) (hhol : ∀ w, equation x w 1 = 0 ∧ equation x w 2 = 0)
@@ -566,10 +593,12 @@ theorem eq_zero_of_gaugeFixedOperator_eq_zero_of_sectionValue_eq_mul
   have hη0 : η = 0 := eq_zero_of_memLp_of_laplacian_eq_smul hη hη₂ (fun w ↦ by positivity) hΔ
   rw [hyl, hη0, logVariation_zero]
 
-/-- **A kernel element of a framed vortex with regular `δα / α` vanishes.** Let `x` be a `C¹`
-field whose holomorphicity rows vanish everywhere, with `|α|² → 1` at infinity, and let `y` be a
-continuous variation in `L²` with `L_x y = 0`. If `δα = α η` for a `C²` function `η`, then `y = 0`.
-Here the zeros of `α` are finite and `η` is in `L²`, since `|η| ≤ 4 |y|` where `|α| ≥ 1 / 2`. -/
+/-- *A kernel element of a framed vortex with regular $`\delta\alpha / \alpha` vanishes.* Let
+{lean}`x` be a $`C^1` field whose holomorphicity rows vanish everywhere, with $`|\alpha|^2 \to 1` at
+infinity, and let {lean}`y` be a continuous variation in $`L^2` with $`L_x y = 0`. If
+$`\delta\alpha = \alpha \eta` for a $`C^2` function {lean}`η`, then $`y = 0`. Here the zeros of
+$`\alpha` are finite and {lean}`η` is in $`L^2`, since $`|\eta| \le 4 |y|` where
+$`|\alpha| \ge 1 / 2`. -/
 theorem eq_zero_of_gaugeFixedOperator_eq_zero_of_sectionValue_eq_mul_of_tendsto
     {μ : Measure ℂ} [μ.IsAddHaarMeasure] {x y : ℂ → EuclideanSpace ℝ (Fin 4)} {η : ℂ → ℂ}
     (hx : ContDiff ℝ 1 x) (hhol : ∀ w, equation x w 1 = 0 ∧ equation x w 2 = 0)

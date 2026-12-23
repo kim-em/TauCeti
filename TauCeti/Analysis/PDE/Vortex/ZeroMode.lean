@@ -14,79 +14,90 @@ import TauCeti.Analysis.PDE.Vortex.ExteriorEstimate
 import TauCeti.Analysis.PDE.Vortex.PotentialSolve
 import TauCeti.Analysis.Sobolev.WeakDeriv.Laplacian
 import TauCeti.MeasureTheory.Function.LocallyIntegrable
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Zero modes of a plane vortex with a prescribed principal part
 
-Let `x` be a field on the plane with section `α` (`TauCeti.Vortex.sectionValue`), and write
-`P = |α|² / 4`, which in the real field coordinates is `x₂² + x₃²`. For a plane vortex the
-infinitesimal deformations `y` with section variation `δα` are described by the function
-`η = δα / α`, which solves the scalar equation
+Let $`x` be a field on the plane with section $`\alpha` ({name}`TauCeti.Vortex.sectionValue`), and
+write $`P = |\alpha|^2 / 4`, which in the real field coordinates is $`x_2^2 + x_3^2`. For a plane
+vortex the infinitesimal deformations $`y` with section variation $`\delta\alpha` are described by
+the function $`\eta = \delta\alpha / \alpha`, which solves the scalar equation
 
-`Δη = P η`
+$`\Delta\eta = P \eta`
 
-away from the zeros of `α` (Samols). At a zero `a` of multiplicity `n`, `η` may have a pole of
-order at most `n`, and the principal parts of `η` at the zeros of `α` record how the zeros move:
-together they are a tangent vector to the space `Sym^m ℂ` of effective divisors of degree `m`.
+away from the zeros of $`\alpha` (Samols). At a zero $`a` of multiplicity $`n`, $`\eta` may have a
+pole of order at most $`n`, and the principal parts of $`\eta` at the zeros of $`\alpha` record how
+the zeros move: together they are a tangent vector to the space $`\operatorname{Sym}^m \mathbb{C}`
+of effective divisors of degree $`m`.
 
-This file constructs, for every point `a` at which `α` vanishes to order at least `k`, in the
-sense that `‖α z‖ ≤ C ‖z - a‖ ^ k` near `a`, and every `c ∈ ℂ`, a solution of `Δη = P η` on
-`ℂ \ {a}` with principal part `c / (z - a)^k` at `a` and in `H²` away from `a`
-(`TauCeti.Vortex.exists_integral_mul_laplacian_sub_mul_eq_zero`). Precisely, for a smooth
-compactly supported cutoff `ρ` equal to one near `a`,
+This file constructs, for every point $`a` at which $`\alpha` vanishes to order at least $`k`, in
+the sense that $`\|\alpha z\| \le C \|z - a\|^k` near $`a`, and every $`c \in \mathbb{C}`, a
+solution of $`\Delta\eta = P \eta` on $`\mathbb{C} \setminus \{a\}` with principal part
+$`c / (z - a)^k` at $`a` and in $`H^2` away from $`a`
+({forward}`TauCeti.Vortex.exists_integral_mul_laplacian_sub_mul_eq_zero`). Precisely, for a smooth
+compactly supported cutoff $`\rho` equal to one near $`a`,
 
-`η = ρ c / (z - a)^k + h`,  `h ∈ H²(ℂ; ℂ)`,
+$`\eta = \rho c / (z - a)^k + h`,  $`h \in H^2(\mathbb{C}; \mathbb{C})`,
 
-and `∫ η (Δφ - P φ) = 0` for every smooth compactly supported real `φ` vanishing near `a`. At a
-zero of multiplicity `n(a)` (`TauCeti.IsZeroMultiplicity`) the section vanishes to every order
-`k ≤ n(a)` (`TauCeti.IsZeroMultiplicity.exists_eventually_norm_le_mul_pow`). Since the equation is
-linear, sums of these solutions realize every principal part of order at most `n(a)` at each zero.
+and $`\int \eta (\Delta\varphi - P \varphi) = 0` for every smooth compactly supported real
+$`\varphi` vanishing near $`a`. At a zero of multiplicity $`n(a)`
+({name}`TauCeti.IsZeroMultiplicity`) the section vanishes to every order $`k \le n(a)`
+({name}`TauCeti.IsZeroMultiplicity.exists_eventually_norm_le_mul_pow`). Since the equation is
+linear, sums of these solutions realize every principal part of order at most $`n(a)` at each zero.
 These are the zero modes behind the lower bound in the identification of the kernel of the
-linearized vortex operator with the tangent space of `Sym^m ℂ`.
+linearized vortex operator with the tangent space of $`\operatorname{Sym}^m \mathbb{C}`.
 
-The construction is the following. The function `η₀ = ρ c / (z - a)^k` is holomorphic near `a`
-off `a` itself, hence harmonic there, so `g = Δη₀ - P η₀` equals `-P η₀` near `a`. Since `α`
-vanishes to order `k` at `a`, `P ≤ C |z - a|^(2k)` near `a`, so `g` is bounded there; away from
-`a` it is continuous with compact support. Hence `g ∈ L²`. The potential `P` is nonnegative,
-bounded, and at least `1 / 8` outside a disc when `|α| → 1` at infinity, so the stationary
-Schrödinger equation `-Δh + P h = g` has a solution `h ∈ H²`
-(`TauCeti.exists_mem_realSobolevFunctions_two_integral_mul_neg_laplacian_add_mul_eq`, applied to
-the real and imaginary parts of `g` and combined by
-`TauCeti.integrable_and_integral_mul_neg_laplacian_add_mul_eq_of_re_im`), and `η = η₀ + h` solves
-`Δη = P η` off `a`.
+The construction is the following. The function $`\eta_0 = \rho c / (z - a)^k` is holomorphic near
+$`a` off $`a` itself, hence harmonic there, so $`g = \Delta\eta_0 - P \eta_0` equals $`-P \eta_0`
+near $`a`. Since $`\alpha` vanishes to order $`k` at $`a`, $`P \le C |z - a|^{2k}` near $`a`, so
+$`g` is bounded there; away from $`a` it is continuous with compact support. Hence $`g \in L^2`. The
+potential $`P` is nonnegative, bounded, and at least $`1 / 8` outside a disc when $`|\alpha| \to 1`
+at infinity, so the stationary Schrödinger equation $`-\Delta h + P h = g` has a solution
+$`h \in H^2`
+({name}`TauCeti.exists_mem_realSobolevFunctions_two_integral_mul_neg_laplacian_add_mul_eq`, applied
+to the real and imaginary parts of $`g` and combined by
+{name}`TauCeti.integrable_and_integral_mul_neg_laplacian_add_mul_eq_of_re_im`), and
+$`\eta = \eta_0 + h` solves $`\Delta\eta = P \eta` off $`a`.
 
-Only the vanishing order of `α` at `a` and the limit `|α| → 1` at infinity enter; neither the
-vortex equations nor the smoothness of the field are used beyond continuity. The equation is
-stated weakly, for test functions supported away from `a`.
+Only the vanishing order of $`\alpha` at $`a` and the limit $`|\alpha| \to 1` at infinity enter;
+neither the vortex equations nor the smoothness of the field are used beyond continuity. The
+equation is stated weakly, for test functions supported away from $`a`.
 
-**Kernel elements.** For a smooth field with `∂bar_a α = 0` and `α = (z - a)^k ψ` with `ψ`
-smooth, the zero mode yields a classical kernel element of the gauge-fixed operator
-`L_x = d₀* ⊕ d₁` (`TauCeti.Vortex.exists_gaugeFixedOperator_eq_zero_eq_logVariation`). Here `g` is
-smooth: off `a`, `ρ c / (z - a)^k = u - v` with `u = c / (z - a)^k` harmonic and `v = (1 - ρ) u`
-smooth on the whole plane, so `Δη₀ = -Δv`, and `P η₀ = ρ conj(α) c ψ / 4`. The solution `h` of
-`-Δh + P h = g` is then smooth
-(`TauCeti.exists_contDiff_re_im_mem_realSobolevFunctions_two_neg_laplacian_add_mul_eq`), and
-`η` solves `Δη = P η` classically off `a`. Its logarithmic variation
-(`TauCeti.Vortex.logVariation`), with
-section variation `δα = α η` and connection variation `δb₁ + i δb₂ = 2 i ∂bar η`, lies in the
-kernel of `L_x` off `a` (`TauCeti.Vortex.gaugeFixedOperator_logVariation_eq_zero_iff`). It extends
-smoothly across `a`: the logarithmic variation of `u` has no connection part, and its section
-variation `α u = c ψ` is smooth. By continuity the extension `y` satisfies `L_x y = 0` everywhere.
-It is square integrable, because `h ∈ H²` and the remaining part is supported in the support of
-`ρ`. Its section variation is `α η`, so `δα / α` has principal part `c / (z - a)^k` at `a`.
+*Kernel elements.* For a smooth field with $`\bar\partial_a \alpha = 0` and
+$`\alpha = (z - a)^k \psi` with $`\psi` smooth, the zero mode yields a classical kernel element of
+the gauge-fixed operator $`L_x = d_0^* \oplus d_1`
+({forward}`TauCeti.Vortex.exists_gaugeFixedOperator_eq_zero_eq_logVariation`). Here $`g` is smooth:
+off $`a`, $`\rho c / (z - a)^k = u - v` with $`u = c / (z - a)^k` harmonic and $`v = (1 - \rho) u`
+smooth on the whole plane, so $`\Delta\eta_0 = -\Delta v`, and
+$`P \eta_0 = \rho \overline{\alpha} c \psi / 4`. The solution $`h` of $`-\Delta h + P h = g` is then
+smooth
+({name}`TauCeti.exists_contDiff_re_im_mem_realSobolevFunctions_two_neg_laplacian_add_mul_eq`), and
+$`\eta` solves $`\Delta\eta = P \eta` classically off $`a`. Its logarithmic variation
+({name}`TauCeti.Vortex.logVariation`), with section variation $`\delta\alpha = \alpha \eta` and
+connection variation $`\delta b_1 + i \delta b_2 = 2 i \bar\partial \eta`, lies in the kernel of
+$`L_x` off $`a` ({name}`TauCeti.Vortex.gaugeFixedOperator_logVariation_eq_zero_iff`). It extends
+smoothly across $`a`: the logarithmic variation of $`u` has no connection part, and its section
+variation $`\alpha u = c \psi` is smooth. By continuity the extension $`y` satisfies $`L_x y = 0`
+everywhere. It is square integrable, because $`h \in H^2` and the remaining part is supported in the
+support of $`\rho`. Its section variation is $`\alpha \eta`, so $`\delta\alpha / \alpha` has
+principal part $`c / (z - a)^k` at $`a`.
 
 ## Main results
 
-* `TauCeti.Vortex.exists_integral_mul_laplacian_sub_mul_eq_zero`: the zero mode with principal
-  part `c / (z - a)^k`.
-* `TauCeti.Vortex.exists_gaugeFixedOperator_eq_zero_eq_logVariation`: a smooth square-integrable
-  kernel element of `L_x` whose `δα / α` has principal part `c / (z - a)^k`.
+* {forward}`TauCeti.Vortex.exists_integral_mul_laplacian_sub_mul_eq_zero`: the zero mode with
+  principal part $`c / (z - a)^k`.
+* {forward}`TauCeti.Vortex.exists_gaugeFixedOperator_eq_zero_eq_logVariation`: a smooth
+  square-integrable kernel element of $`L_x` whose $`\delta\alpha / \alpha` has principal part
+  $`c / (z - a)^k`.
 
 ## References
 
-* T. M. Samols, *Vortex scattering*, Comm. Math. Phys. 145 (1992), 149–179, Section 3 (the
-  zero modes `η = δα / α` and the equation `Δη = |φ|² η`).
-* A. Jaffe and C. H. Taubes, *Vortices and Monopoles*, Progress in Physics 2, Birkhäuser, 1980,
+* T. M. Samols, _Vortex scattering_, Comm. Math. Phys. 145 (1992), 149–179, Section 3 (the
+  zero modes $`\eta = \delta\alpha / \alpha` and the equation $`\Delta\eta = |\varphi|^2 \eta`).
+* A. Jaffe and C. H. Taubes, _Vortices and Monopoles_, Progress in Physics 2, Birkhäuser, 1980,
   Chapter III.
 -/
 
@@ -99,8 +110,8 @@ open scoped Laplacian ContDiff Topology Distributions
 
 variable {x : ℂ → EuclideanSpace ℝ (Fin 4)}
 
-/-- Where the section vanishes to order `k`, `‖α‖ ≤ C ‖z - a‖ ^ k`, the potential
-`P = |α|² / 4` vanishes to order `2k`. -/
+/-- Where the section vanishes to order {lean}`k`, $`\|\alpha\| \le C \|z - a\|^k`, the potential
+$`P = |\alpha|^2 / 4` vanishes to order $`2k`. -/
 private theorem exists_eventually_potential_le {a : ℂ} {k : ℕ}
     (hα : ∃ C, ∀ᶠ z in 𝓝 a, ‖sectionValue x z‖ ≤ C * ‖z - a‖ ^ k) :
     ∃ C, 0 ≤ C ∧ ∀ᶠ z in 𝓝 a, x z 2 ^ 2 + x z 3 ^ 2 ≤ C * ‖z - a‖ ^ (2 * k) := by
@@ -113,22 +124,22 @@ private theorem exists_eventually_potential_le {a : ℂ} {k : ℕ}
   rw [pow_mul', mul_pow] at *
   linarith
 
-/-- The pole `c / (z - a)^k` is holomorphic off `a`. -/
+/-- The pole $`c / (z - a)^k` is holomorphic off {lean}`a`. -/
 private theorem analyticAt_div_sub_pow (c a : ℂ) (k : ℕ) {z : ℂ} (hz : z ≠ a) :
     AnalyticAt ℂ (fun w ↦ c / (w - a) ^ k) z :=
   analyticAt_const.div ((analyticAt_id.sub analyticAt_const).pow k)
     (pow_ne_zero k (sub_ne_zero.2 hz))
 
-/-- The principal part `η₀ = ρ c / (z - a)^k` is smooth off `a`. -/
+/-- The principal part $`\eta_0 = \rho c / (z - a)^k` is smooth off {lean}`a`. -/
 private theorem contDiffAt_principalPart {ρ : ℂ → ℝ} (hρ : ContDiff ℝ ∞ ρ) (c a : ℂ) (k : ℕ)
     {z : ℂ} (hz : z ≠ a) : ContDiffAt ℝ ∞ (fun w ↦ (ρ w : ℂ) * (c / (w - a) ^ k)) z := by
   have hden : ContDiffAt ℝ ∞ (fun w : ℂ ↦ (w - a) ^ k) z := by fun_prop
   have hinv := hden.inv (pow_ne_zero k (sub_ne_zero.2 hz))
   exact (ofRealCLM.contDiff.comp hρ).contDiffAt.mul (contDiffAt_const.mul hinv)
 
-/-- The defect `g = Δη₀ - P η₀` of the principal part `η₀ = ρ c / (z - a)^k` is square
-integrable: it is bounded near `a`, where `η₀` is harmonic and `P` vanishes to order `2k`, and
-continuous with compact support away from `a`. -/
+/-- The defect $`g = \Delta\eta_0 - P \eta_0` of the principal part $`\eta_0 = \rho c / (z - a)^k`
+is square integrable: it is bounded near {lean}`a`, where $`\eta_0` is harmonic and $`P` vanishes to
+order $`2k`, and continuous with compact support away from {lean}`a`. -/
 private theorem memLp_laplacian_sub_mul_principalPart (hx : Continuous x) {a : ℂ} {k : ℕ}
     (hα : ∃ C, ∀ᶠ z in 𝓝 a, ‖sectionValue x z‖ ≤ C * ‖z - a‖ ^ k)
     {ρ : ℂ → ℝ} (hρ : ContDiff ℝ ∞ ρ) (hρc : HasCompactSupport ρ) (hρa : ρ =ᶠ[𝓝 a] 1) (c : ℂ) :
@@ -211,9 +222,10 @@ private theorem memLp_laplacian_sub_mul_principalPart (hx : Continuous x) {a : �
   rw [Real.norm_of_nonneg (Set.indicator_nonneg (fun _ _ ↦ hM0) z)]
   exact hgbound z hz
 
-/-- **The weak equation for the principal part.** For a smooth compactly supported real `φ`
-vanishing near `a`, `η₀ (Δφ - P φ)` is integrable and `∫ η₀ (Δφ - P φ) = ∫ (Δη₀ - P η₀) φ`. This
-is Green's identity on the punctured plane, where `η₀ = ρ c / (z - a)^k` is smooth and `φ` is a
+/-- *The weak equation for the principal part.* For a smooth compactly supported real {lean}`φ`
+vanishing near {lean}`a`, $`\eta_0 (\Delta\varphi - P \varphi)` is integrable and
+$`\int \eta_0 (\Delta\varphi - P \varphi) = \int (\Delta\eta_0 - P \eta_0) \varphi`. This is Green's
+identity on the punctured plane, where $`\eta_0 = \rho c / (z - a)^k` is smooth and {lean}`φ` is a
 test function. -/
 private theorem integrable_and_integral_principalPart_mul_laplacian_sub_mul (hx : Continuous x)
     {a : ℂ} {k : ℕ} {ρ : ℂ → ℝ} (hρ : ContDiff ℝ ∞ ρ) (c : ℂ)
@@ -263,13 +275,15 @@ private theorem integrable_and_integral_principalPart_mul_laplacian_sub_mul (hx 
         simp only [Complex.real_smul]
         ring
 
-/-- **Zero modes of a plane vortex with a prescribed principal part.** Let `x` be a continuous
-field whose section `α` has unit modulus at infinity, and write `P = |α|² / 4 = x₂² + x₃²`.
-Suppose that `α` vanishes to order `k` at `a`: `‖α z‖ ≤ C ‖z - a‖ ^ k` near `a`. Let `c ∈ ℂ` and
-let `ρ` be a smooth compactly supported cutoff equal to one near `a`. Then there is
-`h ∈ H²(ℂ; ℂ)` such that `η = ρ c / (z - a)^k + h` solves `Δη = P η` weakly on `ℂ \ {a}`:
-`∫ η (Δφ - P φ) = 0` for every smooth compactly supported real function `φ` vanishing near
-`a`. -/
+/-- *Zero modes of a plane vortex with a prescribed principal part.* Let {lean}`x` be a continuous
+field whose section $`\alpha` has unit modulus at infinity, and write
+$`P = |\alpha|^2 / 4 = x_2^2 + x_3^2`. Suppose that $`\alpha` vanishes to order {lean}`k` at
+{lean}`a`: $`\|\alpha z\| \le C \|z - a\|^k` near {lean}`a`. Let $`c \in \mathbb{C}` and let
+{lean}`ρ` be a smooth compactly supported cutoff equal to one near {lean}`a`. Then there is
+$`h \in H^2(\mathbb{C}; \mathbb{C})` such that $`\eta = \rho c / (z - a)^k + h` solves
+$`\Delta\eta = P \eta` weakly on $`\mathbb{C} \setminus \{a\}`:
+$`\int \eta (\Delta\varphi - P \varphi) = 0` for every smooth compactly supported real function
+$`\varphi` vanishing near {lean}`a`. -/
 theorem exists_integral_mul_laplacian_sub_mul_eq_zero (hx : Continuous x)
     (hlim : Tendsto (fun z ↦ 4 * (x z 2 ^ 2 + x z 3 ^ 2)) (cocompact ℂ) (𝓝 1))
     {a : ℂ} {k : ℕ} (hα : ∃ C, ∀ᶠ z in 𝓝 a, ‖sectionValue x z‖ ≤ C * ‖z - a‖ ^ k)
@@ -309,13 +323,15 @@ theorem exists_integral_mul_laplacian_sub_mul_eq_zero (hx : Continuous x)
 
 /-! ### Smooth kernel elements with a prescribed principal part -/
 
-/-- A point outside the support of a cutoff `ρ` equal to one near `a` is not `a`. -/
+/-- A point outside the support of a cutoff {lean}`ρ` equal to one near {lean}`a` is not {lean}`a`.
+-/
 private theorem ne_of_notMem_tsupport {ρ : ℂ → ℝ} {a w : ℂ} (hρa : ρ =ᶠ[𝓝 a] 1)
     (hw : w ∉ tsupport ρ) : w ≠ a := by
   rintro rfl
   exact hw (subset_tsupport _ (by simp [hρa.self_of_nhds]))
 
-/-- `(1 - ρ) c / (z - a)^k` is smooth when the smooth function `ρ` equals one near `a`. -/
+/-- $`(1 - \rho) c / (z - a)^k` is smooth when the smooth function {lean}`ρ` equals one near
+{lean}`a`. -/
 private theorem contDiff_one_sub_mul_div_sub_pow {ρ : ℂ → ℝ} (hρ : ContDiff ℝ ∞ ρ) {a : ℂ}
     (hρa : ρ =ᶠ[𝓝 a] 1) (c : ℂ) (k : ℕ) :
     ContDiff ℝ ∞ (fun w ↦ ((1 - ρ w : ℝ) : ℂ) * (c / (w - a) ^ k)) := by
@@ -326,24 +342,26 @@ private theorem contDiff_one_sub_mul_div_sub_pow {ρ : ℂ → ℝ} (hρ : ContD
       simp [hw]
   · exact contDiffAt_principalPart (contDiff_const.sub hρ) c a k hz
 
-/-- Outside the support of `ρ`, `(1 - ρ) c / (z - a)^k` agrees with `c / (z - a)^k` nearby. -/
+/-- Outside the support of {lean}`ρ`, $`(1 - \rho) c / (z - a)^k` agrees with $`c / (z - a)^k`
+nearby. -/
 private theorem one_sub_mul_div_sub_pow_eventuallyEq {ρ : ℂ → ℝ} {w : ℂ} (hw : w ∉ tsupport ρ)
     (c a : ℂ) (k : ℕ) :
     (fun w' ↦ ((1 - ρ w' : ℝ) : ℂ) * (c / (w' - a) ^ k)) =ᶠ[𝓝 w] fun w' ↦ c / (w' - a) ^ k := by
   filter_upwards [notMem_tsupport_iff_eventuallyEq.1 hw] with w' hw'
   simp [hw']
 
-/-- Where `α = (z - a)^k ψ`, the section variation `α c / (z - a)^k` of the pole is `c ψ` off
-`a`. -/
+/-- Where $`\alpha = (z - a)^k \psi`, the section variation $`\alpha c / (z - a)^k` of the pole is
+$`c \psi` off {lean}`a`. -/
 private theorem sectionValue_mul_div_sub_pow {a : ℂ} {k : ℕ} {ψ : ℂ → ℂ}
     (hαψ : ∀ z, sectionValue x z = (z - a) ^ k * ψ z) (c : ℂ) {z : ℂ} (hz : z ≠ a) :
     sectionValue x z * (c / (z - a) ^ k) = c * ψ z := by
   rw [hαψ]
   field_simp [pow_ne_zero k (sub_ne_zero.2 hz)]
 
-/-- The defect `g = -Δv - ρ conj(α) c ψ / 4` of the principal part `ρ c / (z - a)^k`, where
-`v = (1 - ρ) c / (z - a)^k`, is smooth and compactly supported. Off `a` it is
-`Δ(ρ u) - P ρ u` for `u = c / (z - a)^k` and `α = (z - a)^k ψ`, written smoothly across `a`. -/
+/-- The defect $`g = -\Delta v - \rho \overline{\alpha} c \psi / 4` of the principal part
+$`\rho c / (z - a)^k`, where $`v = (1 - \rho) c / (z - a)^k`, is smooth and compactly supported. Off
+{lean}`a` it is $`\Delta(\rho u) - P \rho u` for $`u = c / (z - a)^k` and
+$`\alpha = (z - a)^k \psi`, written smoothly across {lean}`a`. -/
 private theorem contDiff_and_hasCompactSupport_defect (hx : ContDiff ℝ ∞ x) {a : ℂ} {k : ℕ}
     {ψ : ℂ → ℂ} (hψ : ContDiff ℝ ∞ ψ) {ρ : ℂ → ℝ} (hρ : ContDiff ℝ ∞ ρ)
     (hρc : HasCompactSupport ρ) (hρa : ρ =ᶠ[𝓝 a] 1) (c : ℂ) :
@@ -365,11 +383,11 @@ private theorem contDiff_and_hasCompactSupport_defect (hx : ContDiff ℝ ∞ x) 
   simp only [hΔ, image_eq_zero_of_notMem_tsupport hn]
   simp
 
-/-- **Smooth continuation of the logarithmic variation of the principal part.** If
-`α = (z - a)^k ψ` with `ψ` smooth, the logarithmic variation of `ρ c / (z - a)^k` agrees off `a`
-with a smooth compactly supported field. Write `ρ u = u - v` with `u = c / (z - a)^k` and
-`v = (1 - ρ) u` smooth: the logarithmic variation of the holomorphic `u` has no connection part
-and section part `α u / 2 = c ψ / 2`. -/
+/-- *Smooth continuation of the logarithmic variation of the principal part.* If
+$`\alpha = (z - a)^k \psi` with {lean}`ψ` smooth, the logarithmic variation of $`\rho c / (z - a)^k`
+agrees off {lean}`a` with a smooth compactly supported field. Write $`\rho u = u - v` with
+$`u = c / (z - a)^k` and $`v = (1 - \rho) u` smooth: the logarithmic variation of the holomorphic
+$`u` has no connection part and section part $`\alpha u / 2 = c \psi / 2`. -/
 private theorem exists_contDiff_hasCompactSupport_eq_logVariation (hx : ContDiff ℝ ∞ x)
     {a : ℂ} {k : ℕ} {ψ : ℂ → ℂ} (hψ : ContDiff ℝ ∞ ψ)
     (hαψ : ∀ z, sectionValue x z = (z - a) ^ k * ψ z) {ρ : ℂ → ℝ} (hρ : ContDiff ℝ ∞ ρ)
@@ -405,8 +423,9 @@ private theorem exists_contDiff_hasCompactSupport_eq_logVariation (hx : ContDiff
       ((hv.differentiable (by simp)).const_smul (-1 : ℝ) z), logVariation_smul, hY₀u z hz]
     simp only [Pi.smul_apply, neg_smul, one_smul, sub_eq_add_neg]
 
-/-- At a point where `u` is holomorphic, if `h` solves `Δh = P h - g` for the defect
-`g = -Δv - P (u - v)` of `u - v`, then `η = h + (u - v)` solves `Δη = P η` there. -/
+/-- At a point where {lean}`u` is holomorphic, if {lean}`h` solves $`\Delta h = P h - g` for the
+defect $`g = -\Delta v - P (u - v)` of $`u - v`, then $`\eta = h + (u - v)` solves
+$`\Delta\eta = P \eta` there. -/
 private theorem laplacian_add_sub_eq_smul {P : ℝ} {h u v : ℂ → ℂ} {z : ℂ}
     (hh : ContDiffAt ℝ 2 h z) (hu : AnalyticAt ℂ u z) (hv : ContDiffAt ℝ 2 v z)
     (hΔh : Δ h z = P * h z - (-Δ v z - P * (u z - v z))) :
@@ -417,14 +436,15 @@ private theorem laplacian_add_sub_eq_smul {P : ℝ} {h u v : ℂ → ℂ} {z : �
     Pi.sub_apply, Complex.real_smul]
   ring
 
-/-- **Kernel elements of the gauge-fixed operator with a prescribed principal part.** Let `x` be
-a smooth field whose holomorphicity rows vanish, `∂bar_a α = 0`, and whose section has unit
-modulus at infinity. Suppose that `α` vanishes to order `k` at `a` in the sense that
-`α = (z - a)^k ψ` with `ψ` smooth. Let `c ∈ ℂ` and let `ρ` be a smooth compactly supported
-cutoff equal to one near `a`. Then there are a smooth `h ∈ H²(ℂ; ℂ)` and a smooth square-integrable
-field `y` with `L_x y = 0` which, off `a`, is the logarithmic variation of
-`η = ρ c / (z - a)^k + h`: its section variation is `δα = α η`, so `δα / α` has principal part
-`c / (z - a)^k` at `a`. -/
+/-- *Kernel elements of the gauge-fixed operator with a prescribed principal part.* Let {lean}`x` be
+a smooth field whose holomorphicity rows vanish, $`\bar\partial_a \alpha = 0`, and whose section has
+unit modulus at infinity. Suppose that $`\alpha` vanishes to order {lean}`k` at {lean}`a` in the
+sense that $`\alpha = (z - a)^k \psi` with {lean}`ψ` smooth. Let $`c \in \mathbb{C}` and let
+{lean}`ρ` be a smooth compactly supported cutoff equal to one near {lean}`a`. Then there are a
+smooth $`h \in H^2(\mathbb{C}; \mathbb{C})` and a smooth square-integrable field $`y` with
+$`L_x y = 0` which, off {lean}`a`, is the logarithmic variation of $`\eta = \rho c / (z - a)^k + h`:
+its section variation is $`\delta\alpha = \alpha \eta`, so $`\delta\alpha / \alpha` has principal
+part $`c / (z - a)^k` at {lean}`a`. -/
 theorem exists_gaugeFixedOperator_eq_zero_eq_logVariation (hx : ContDiff ℝ ∞ x)
     (hhol : ∀ z, equation x z 1 = 0 ∧ equation x z 2 = 0)
     (hlim : Tendsto (fun z ↦ 4 * (x z 2 ^ 2 + x z 3 ^ 2)) (cocompact ℂ) (𝓝 1))

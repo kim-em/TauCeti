@@ -11,55 +11,66 @@ import TauCeti.Analysis.Calculus.IntervalIntegral.ParametricPrimitive
 import TauCeti.Analysis.Distribution.SchwartzSpace.Fourier
 import TauCeti.Analysis.Distribution.TemperedDistribution.Lp
 import TauCeti.Analysis.Fourier.Continuous
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Classical solutions of the wave equation with Schwartz data
 
-On a finite-dimensional real inner product space `E`, the solution of the wave equation
-`∂ₜ²u = Δu` with Cauchy data `u(0) = f`, `∂ₜu(0) = g` is, on the Fourier side,
+On a finite-dimensional real inner product space $`E`, the solution of the wave equation
+$`\partial_t^2 u = \Delta u` with Cauchy data $`u(0) = f`, $`\partial_t u(0) = g` is, on the Fourier
+side,
 
-`𝓕 u(t) ξ = cos(2π t ‖ξ‖) 𝓕 f ξ + sin(2π t ‖ξ‖) / (2π ‖ξ‖) 𝓕 g ξ`.
+$`\mathcal{F} u(t) \xi = \cos(2\pi t \|\xi\|) \mathcal{F} f \xi + \sin(2\pi t \|\xi\|) / (2\pi \|\xi\|) \mathcal{F} g \xi`.
 
-For Schwartz data `f, g` this file takes the inverse Fourier integral of the right-hand side at
-every time (`TauCeti.waveSolution`) and shows that it is a classical solution, and that it agrees
-with the `L²` solution `cos(tD) f + D⁻¹ sin(tD) g` given by the wave propagators, `D = √(-Δ)`, and
-with every strong `L²` solution with the same data:
+For Schwartz data $`f, g` this file takes the inverse Fourier integral of the right-hand side at
+every time ({forward}`TauCeti.waveSolution`) and shows that it is a classical solution, and that it
+agrees with the $`L^2` solution $`\cos(tD) f + D^{-1} \sin(tD) g` given by the wave propagators,
+$`D = \sqrt{-\Delta}`, and with every strong $`L^2` solution with the same data:
 
-* **Smoothness** (`TauCeti.contDiff_waveSolution`). `(t, x) ↦ u(t, x)` is `C^∞` on `ℝ × E`.
-* **The equation** (`TauCeti.deriv_deriv_waveSolution`). `∂ₜ²u(t, x) = Δu(t, x)` at every point.
-  More precisely, `∂ₜ` maps the solution with data `(f, g)` to the solution with data `(g, Δf)`
-  (`TauCeti.hasDerivAt_waveSolution`, `TauCeti.deriv_waveSolution`), and `Δ` maps it to the
-  solution with data `(Δf, Δg)` (`TauCeti.laplacian_waveSolution`).
-* **The Cauchy data** (`TauCeti.waveSolution_time_zero`, `TauCeti.deriv_waveSolution_time_zero`).
-  `u(0, x) = f x` and `∂ₜu(0, x) = g x`.
-* **Agreement with the propagators**
-  (`TauCeti.waveSolution_ae_eq_waveCosPropagator_add_waveSinPropagator`). At every time, `u(t)` is
-  a representative of `cos(tD) f + D⁻¹ sin(tD) g` in `L²(E, F)`.
-* **Strong solutions are classical** (`TauCeti.IsWaveSolutionOn.ae_eq_waveSolution`). Every strong
-  `L²` solution of the free equation on an interval of times containing `0`, with data `f` and `g`
-  at time `0`, agrees almost everywhere with `u(t)` at every time of the interval.
+* *Smoothness* ({forward}`TauCeti.contDiff_waveSolution`). $`(t, x) \mapsto u(t, x)` is
+  $`C^{\infty}` on $`\mathbb{R} \times E`.
+* *The equation* ({forward}`TauCeti.deriv_deriv_waveSolution`).
+  $`\partial_t^2 u(t, x) = \Delta u(t, x)` at every point. More precisely, $`\partial_t` maps the
+  solution with data $`(f, g)` to the solution with data $`(g, \Delta f)`
+  ({forward}`TauCeti.hasDerivAt_waveSolution`, {forward}`TauCeti.deriv_waveSolution`), and $`\Delta`
+  maps it to the solution with data $`(\Delta f, \Delta g)`
+  ({forward}`TauCeti.laplacian_waveSolution`).
+* *The Cauchy data* ({forward}`TauCeti.waveSolution_time_zero`,
+  {forward}`TauCeti.deriv_waveSolution_time_zero`). $`u(0, x) = f(x)` and
+  $`\partial_t u(0, x) = g(x)`.
+* *Agreement with the propagators*
+  ({forward}`TauCeti.waveSolution_ae_eq_waveCosPropagator_add_waveSinPropagator`). At every time,
+  $`u(t)` is a representative of $`\cos(tD) f + D^{-1} \sin(tD) g` in $`L^2(E, F)`.
+* *Strong solutions are classical* ({forward}`TauCeti.IsWaveSolutionOn.ae_eq_waveSolution`). Every
+  strong $`L^2` solution of the free equation on an interval of times containing $`0`, with data
+  $`f` and $`g` at time $`0`, agrees almost everywhere with $`u(t)` at every time of the interval.
 
 ## The arguments
 
-The time derivatives of the symbols, `∂ₜ cos(tω) = -ω² sin(tω) / ω` and
-`∂ₜ (sin(tω) / ω) = cos(tω)` with `ω = 2π ‖ξ‖` (`TauCeti.hasDerivAt_waveCosSymbol`,
-`TauCeti.hasDerivAt_waveSinSymbol`), grow at most like `‖ξ‖²`, locally uniformly in `t`, while
-`𝓕 f` and `𝓕 g` decay rapidly, so time derivatives pass under the inverse Fourier integral by
-dominated convergence. Since `𝓕 (Δ f) = -4π² ‖ξ‖² 𝓕 f`, the time derivative is again a solution,
-with data `(g, Δf)`. Spatial derivatives pass under the integral for the same reason
-(`TauCeti.laplacian_fourierInv`). The agreement with strong solutions is Duhamel's formula
-`TauCeti.IsWaveSolutionOn.eq_waveCosPropagator_add_waveSinPropagator_add_integral`.
+The time derivatives of the symbols, $`\partial_t \cos(t\omega) = -\omega^2 \sin(t\omega) / \omega`
+and $`\partial_t (\sin(t\omega) / \omega) = \cos(t\omega)` with $`\omega = 2\pi \|\xi\|`
+({name}`TauCeti.hasDerivAt_waveCosSymbol`, {name}`TauCeti.hasDerivAt_waveSinSymbol`), grow at most
+like $`\|\xi\|^2`, locally uniformly in $`t`, while $`\mathcal{F} f` and $`\mathcal{F} g` decay
+rapidly, so time derivatives pass under the inverse Fourier integral by dominated convergence. Since
+$`\mathcal{F} (\Delta f) = -4\pi^2 \|\xi\|^2 \mathcal{F} f`, the time derivative is again a
+solution, with data $`(g, \Delta f)`. Spatial derivatives pass under the integral for the same
+reason ({name}`TauCeti.laplacian_fourierInv`). The agreement with strong solutions is Duhamel's
+formula {name}`TauCeti.IsWaveSolutionOn.eq_waveCosPropagator_add_waveSinPropagator_add_integral`.
 
-Joint smoothness in `(t, x)` uses the half-wave decomposition
-`cos(2π t ‖ξ‖) = (𝐞(t ‖ξ‖) + 𝐞(-t ‖ξ‖)) / 2`. Each half,
-`(t, x) ↦ ∫ 𝐞(±t ‖ξ‖ + ⟪ξ, x⟫) 𝓕 f ξ dξ`, is a Fourier integral on `ℝ × E` of the image of the
-measure `𝓕 f ξ dξ` under the cone map `ξ ↦ (±‖ξ‖, ξ)`, so it is smooth by Mathlib's
-`VectorFourier.contDiff_fourierIntegral`, since the image measure has moments of every order. The
-`sin` part is the time primitive `∫₀ᵗ cos(sD) g ds` of a smooth function.
+Joint smoothness in $`(t, x)` uses the half-wave decomposition
+$`\cos(2\pi t \|\xi\|) = (\mathbf{e}(t \|\xi\|) + \mathbf{e}(-t \|\xi\|)) / 2`. Each half,
+$`(t, x) \mapsto \int \mathbf{e}(\pm t \|\xi\| + \langle \xi, x \rangle) \mathcal{F} f(\xi) \, d\xi`,
+is a Fourier integral on $`\mathbb{R} \times E` of the image of the measure
+$`\mathcal{F} f(\xi) \, d\xi` under the cone map $`\xi \mapsto (\pm\|\xi\|, \xi)`, so it is smooth
+by Mathlib's {name}`VectorFourier.contDiff_fourierIntegral`, since the image measure has moments of
+every order. The $`\sin` part is the time primitive $`\int_0^t \cos(sD) g \, ds` of a smooth
+function.
 
 ## References
 
-* T. Tao, *Nonlinear Dispersive Equations: Local and Global Analysis*, CBMS Regional Conference
+* T. Tao, _Nonlinear Dispersive Equations: Local and Global Analysis_, CBMS Regional Conference
   Series in Mathematics 106, AMS, 2006, Chapter 2 (the Fourier representation of the free wave
   propagators).
 -/
@@ -79,9 +90,11 @@ variable {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E] [FiniteDim
 
 /-! ### The solution -/
 
-/-- The solution of the wave equation `∂ₜ²u = Δu` on `ℝ × E` with Schwartz Cauchy data
-`u(0) = f`, `∂ₜu(0) = g`: the inverse Fourier integral, at every time `t`, of
-`cos(2π t ‖ξ‖) 𝓕 f ξ + sin(2π t ‖ξ‖) / (2π ‖ξ‖) 𝓕 g ξ`. -/
+/-- The solution of the wave equation $`\partial_t^2 u = \Delta u` on $`\mathbb{R} \times E` with
+Schwartz Cauchy data $`u(0) = f`, $`\partial_t u(0) = g`: the inverse Fourier integral, at every
+time {lean}`t`, of
+$`\cos(2\pi t \|\xi\|) \mathcal{F} f \xi + \sin(2\pi t \|\xi\|) / (2\pi \|\xi\|) \mathcal{F} g \xi`.
+-/
 def waveSolution (f g : 𝓢(E, F)) (t : ℝ) (x : E) : F :=
   𝓕⁻ (fun ξ ↦ waveCosSymbol t ξ • 𝓕 f ξ + waveSinSymbol t ξ • 𝓕 g ξ) x
 
@@ -89,16 +102,16 @@ theorem waveSolution_def (f g : 𝓢(E, F)) (t : ℝ) :
     waveSolution f g t = 𝓕⁻ (fun ξ ↦ waveCosSymbol t ξ • 𝓕 f ξ + waveSinSymbol t ξ • 𝓕 g ξ) :=
   (rfl)
 
-/-- The wave solution with data `(0, g)` is the inverse Fourier integral of
-`sin(2π t ‖ξ‖) / (2π ‖ξ‖) 𝓕 g ξ`. -/
+/-- The wave solution with data $`(0, g)` is the inverse Fourier integral of
+$`\sin(2\pi t \|\xi\|) / (2\pi \|\xi\|) \mathcal{F} g \xi`. -/
 theorem waveSolution_zero_left (g : 𝓢(E, F)) (t : ℝ) :
     waveSolution 0 g t = 𝓕⁻ (fun ξ ↦ waveSinSymbol t ξ • 𝓕 g ξ) := by
   rw [waveSolution_def]
   congr 1 with ξ
   simp
 
-/-- The wave solution with data `(f, 0)` is the inverse Fourier integral of
-`cos(2π t ‖ξ‖) 𝓕 f ξ`. -/
+/-- The wave solution with data $`(f, 0)` is the inverse Fourier integral of
+$`\cos(2\pi t \|\xi\|) \mathcal{F} f \xi`. -/
 theorem waveSolution_zero_right (f : 𝓢(E, F)) (t : ℝ) :
     waveSolution f 0 t = 𝓕⁻ (fun ξ ↦ waveCosSymbol t ξ • 𝓕 f ξ) := by
   rw [waveSolution_def]
@@ -127,8 +140,8 @@ private theorem integrable_pow_mul_waveIntegrand (f g : 𝓢(E, F)) (t : ℝ) (n
         mul_le_mul_of_nonneg_left (norm_waveIntegrand_le f g t ξ) (by positivity)
     _ = ‖ξ‖ ^ n * ‖𝓕 f ξ‖ + |t| * (‖ξ‖ ^ n * ‖𝓕 g ξ‖) := by ring
 
-/-- The time derivative of the wave solution with data `(f, g)` is the wave solution with data
-`(g, Δf)`. -/
+/-- The time derivative of the wave solution with data $`(f, g)` is the wave solution with data
+$`(g, \Delta f)`. -/
 theorem hasDerivAt_waveSolution (f g : 𝓢(E, F)) (t : ℝ) (x : E) :
     HasDerivAt (fun s ↦ waveSolution f g s x) (waveSolution g (Δ f) t x) t := by
   have hderiv : ∀ s ξ, HasDerivAt (fun r ↦ waveCosSymbol r ξ • 𝓕 f ξ + waveSinSymbol r ξ • 𝓕 g ξ)
@@ -169,8 +182,8 @@ theorem hasDerivAt_waveSolution (f g : 𝓢(E, F)) (t : ℝ) (x : E) :
   rw [SchwartzMap.fourier_laplacian_apply_eq_laplacianSymbol_smul, smul_smul,
     mul_comm (waveSinSymbol t ξ), add_comm (waveCosSymbol t ξ • 𝓕 g ξ)]
 
-/-- The Laplacian of the wave solution with data `(f, g)` is the wave solution with data
-`(Δf, Δg)`. -/
+/-- The Laplacian of the wave solution with data $`(f, g)` is the wave solution with data
+$`(\Delta f, \Delta g)`. -/
 @[simp]
 theorem laplacian_waveSolution (f g : 𝓢(E, F)) (t : ℝ) :
     Δ (waveSolution f g t) = waveSolution (Δ f) (Δ g) t := by
@@ -181,22 +194,23 @@ theorem laplacian_waveSolution (f g : 𝓢(E, F)) (t : ℝ) :
     SchwartzMap.fourier_laplacian_apply_eq_laplacianSymbol_smul, smul_add,
     smul_comm _ (waveCosSymbol t ξ), smul_comm _ (waveSinSymbol t ξ)]
 
-/-- The time derivative of the wave solution with data `(f, g)` is the wave solution with data
-`(g, Δf)`. -/
+/-- The time derivative of the wave solution with data $`(f, g)` is the wave solution with data
+$`(g, \Delta f)`. -/
 @[simp]
 theorem deriv_waveSolution (f g : 𝓢(E, F)) (t : ℝ) (x : E) :
     deriv (fun s ↦ waveSolution f g s x) t = waveSolution g (Δ f) t x :=
   (hasDerivAt_waveSolution f g t x).deriv
 
-/-- **The wave equation.** The wave solution satisfies `∂ₜ²u = Δu` at every point. -/
+/-- *The wave equation.* The wave solution satisfies $`\partial_t^2 u = \Delta u` at every point. -/
 theorem deriv_deriv_waveSolution (f g : 𝓢(E, F)) (t : ℝ) (x : E) :
     deriv (fun s ↦ deriv (fun r ↦ waveSolution f g r x) s) t = Δ (waveSolution f g t) x := by
   simp only [deriv_waveSolution, laplacian_waveSolution]
 
 /-! ### Smoothness in space and time -/
 
-/-- The pairing `((τ, ξ), (t, x)) ↦ -(τ t + ⟪ξ, x⟫)` of `ℝ × E` with itself, for which the
-Fourier integral is the inverse Fourier integral in space and time. -/
+/-- The pairing $`((\tau, \xi), (t, x)) \mapsto -(\tau t + \langle \xi, x \rangle)` of
+$`\mathbb{R} \times E` with itself, for which the Fourier integral is the inverse Fourier integral
+in space and time. -/
 private def spaceTimePairing : (ℝ × E) →L[ℝ] (ℝ × E) →L[ℝ] ℝ :=
   -((ContinuousLinearMap.mul ℝ ℝ).bilinearComp (ContinuousLinearMap.fst ℝ ℝ E)
       (ContinuousLinearMap.fst ℝ ℝ E) +
@@ -208,8 +222,10 @@ private theorem spaceTimePairing_apply (v w : ℝ × E) :
     spaceTimePairing v w = -(v.1 * w.1 + inner ℝ v.2 w.2) := by
   simp [spaceTimePairing]
 
-/-- A half-wave `(t, x) ↦ ∫ 𝐞(σ ‖ξ‖ t + ⟪ξ, x⟫) a ξ dξ` is the Fourier integral on `ℝ × E` of the
-image of `a ξ dξ` under the cone map `ξ ↦ (σ ‖ξ‖, ξ)`. -/
+/-- A half-wave
+$`(t, x) \mapsto \int \mathbf{e}(\sigma \|\xi\| t + \langle \xi, x \rangle) a(\xi) \, d\xi` is the
+Fourier integral on $`\mathbb{R} \times E` of the image of $`a(\xi) \, d\xi` under the cone map
+$`\xi \mapsto (\sigma \|\xi\|, \xi)`. -/
 private theorem integral_fourierChar_smul_eq_fourierIntegral (σ : ℝ) (a : 𝓢(E, F))
     (p : ℝ × E) :
     ∫ ξ, 𝐞 (σ * ‖ξ‖ * p.1 + inner ℝ ξ p.2) • a ξ =
@@ -225,8 +241,10 @@ private theorem integral_fourierChar_smul_eq_fourierIntegral (σ : ℝ) (a : �
   rw [integral_map hΦ.aemeasurable hc.aestronglyMeasurable]
   simp [spaceTimePairing_apply]
 
-/-- A half-wave `(t, x) ↦ ∫ 𝐞(σ ‖ξ‖ t + ⟪ξ, x⟫) a ξ dξ` is smooth for `|σ| ≤ 1`, since the image of
-`a ξ dξ` under the cone map `ξ ↦ (σ ‖ξ‖, ξ)` has moments of every order. -/
+/-- A half-wave
+$`(t, x) \mapsto \int \mathbf{e}(\sigma \|\xi\| t + \langle \xi, x \rangle) a(\xi) \, d\xi` is
+smooth for $`|\sigma| \le 1`, since the image of $`a(\xi) \, d\xi` under the cone map
+$`\xi \mapsto (\sigma \|\xi\|, \xi)` has moments of every order. -/
 private theorem contDiff_halfWave {σ : ℝ} (hσ : |σ| ≤ 1) (a : 𝓢(E, F)) :
     ContDiff ℝ ∞ fun p : ℝ × E ↦ ∫ ξ, 𝐞 (σ * ‖ξ‖ * p.1 + inner ℝ ξ p.2) • a ξ := by
   have hΦ : Continuous fun ξ : E ↦ (σ * ‖ξ‖, ξ) := by fun_prop
@@ -243,7 +261,10 @@ private theorem contDiff_halfWave {σ : ℝ} (hσ : |σ| ≤ 1) (a : 𝓢(E, F))
     (μ := volume.map fun ξ : E ↦ (σ * ‖ξ‖, ξ)) (f := fun v : ℝ × E ↦ a v.2) spaceTimePairing hmom
 
 omit [FiniteDimensional ℝ E] [MeasurableSpace E] [BorelSpace E] in
-/-- `𝐞(⟪ξ, x⟫) cos(2π t ‖ξ‖) = (𝐞(‖ξ‖ t + ⟪ξ, x⟫) + 𝐞(-‖ξ‖ t + ⟪ξ, x⟫)) / 2`. -/
+/-- $`\mathbf{e}(\langle \xi, x \rangle) \cos(2\pi t \|\xi\|) =
+(\mathbf{e}(\|\xi\| t + \langle \xi, x \rangle) +
+\mathbf{e}(-\|\xi\| t + \langle \xi, x \rangle)) / 2`.
+-/
 private theorem fourierChar_smul_waveCosSymbol_smul (t : ℝ) (ξ x : E) (y : F) :
     𝐞 (inner ℝ ξ x) • waveCosSymbol t ξ • y = (2⁻¹ : ℂ) •
       (𝐞 (1 * ‖ξ‖ * t + inner ℝ ξ x) • y + 𝐞 (-1 * ‖ξ‖ * t + inner ℝ ξ x) • y) := by
@@ -252,7 +273,7 @@ private theorem fourierChar_smul_waveCosSymbol_smul (t : ℝ) (ξ x : E) (y : F)
   rw [mul_left_comm, mul_add, ← Complex.exp_add, ← Complex.exp_add]
   congr 4 <;> push_cast [sqrtNegLaplacianSymbol_apply] <;> ring
 
-/-- The `cos` part of the wave solution is smooth in space and time. -/
+/-- The {name}`cos` part of the wave solution is smooth in space and time. -/
 private theorem contDiff_fourierInv_waveCosSymbol_smul (a : 𝓢(E, F)) :
     ContDiff ℝ ∞ fun p : ℝ × E ↦ 𝓕⁻ (fun ξ ↦ waveCosSymbol p.1 ξ • a ξ) p.2 := by
   have h : (fun p : ℝ × E ↦ 𝓕⁻ (fun ξ ↦ waveCosSymbol p.1 ξ • a ξ) p.2) = fun p ↦ (2⁻¹ : ℂ) •
@@ -268,7 +289,7 @@ private theorem contDiff_fourierInv_waveCosSymbol_smul (a : 𝓢(E, F)) :
 
 variable [CompleteSpace F]
 
-/-- The `sin` part of the wave solution is the time primitive of its `cos` part. -/
+/-- The {name}`sin` part of the wave solution is the time primitive of its {name}`cos` part. -/
 private theorem fourierInv_waveSinSymbol_smul_eq_integral (a : 𝓢(E, F)) (t : ℝ) (x : E) :
     𝓕⁻ (fun ξ ↦ waveSinSymbol t ξ • a ξ) x =
       ∫ s in 0..t, 𝓕⁻ (fun ξ ↦ waveCosSymbol s ξ • a ξ) x := by
@@ -288,7 +309,7 @@ private theorem fourierInv_waveSinSymbol_smul_eq_integral (a : 𝓢(E, F)) (t : 
     (hc.intervalIntegrable 0 t)]
   simp [Real.fourierInv_eq]
 
-/-- **Smoothness.** The wave solution is `C^∞` jointly in time and space. -/
+/-- *Smoothness.* The wave solution is $`C^{\infty}` jointly in time and space. -/
 theorem contDiff_waveSolution (f g : 𝓢(E, F)) :
     ContDiff ℝ ∞ (Function.uncurry (waveSolution f g)) := by
   have hsin : ContDiff ℝ ∞ fun p : ℝ × E ↦
@@ -305,7 +326,7 @@ theorem contDiff_waveSolution (f g : 𝓢(E, F)) :
   exact congrFun (Integrable.fourierInv_add (integrable_waveCosSymbol_smul (𝓕 f).integrable t)
     (integrable_waveSinSymbol_smul (𝓕 g).integrable t)) x
 
-/-- The wave solution takes the initial value `f`. -/
+/-- The wave solution takes the initial value {lean}`f`. -/
 @[simp]
 theorem waveSolution_time_zero (f g : 𝓢(E, F)) : waveSolution f g 0 = ⇑f := by
   ext x
@@ -313,19 +334,19 @@ theorem waveSolution_time_zero (f g : 𝓢(E, F)) : waveSolution f g 0 = ⇑f :=
     add_zero]
   rw [← SchwartzMap.fourierInv_coe, FourierTransform.fourierInv_fourier_eq]
 
-/-- The wave solution takes the initial velocity `g`. -/
+/-- The wave solution takes the initial velocity {lean}`g`. -/
 theorem deriv_waveSolution_time_zero (f g : 𝓢(E, F)) (x : E) :
     deriv (fun t ↦ waveSolution f g t x) 0 = g x := by
   rw [deriv_waveSolution, waveSolution_time_zero]
 
-/-! ### Agreement with the `L²` propagators -/
+/-! ### Agreement with the $`L^2` propagators -/
 
 section L2
 
 variable {F : Type*} [NormedAddCommGroup F] [InnerProductSpace ℂ F] [CompleteSpace F]
 
-/-- **Agreement with the propagators.** At every time, the wave solution with Schwartz data
-`f, g` is a representative of `cos(tD) f + D⁻¹ sin(tD) g` in `L²(E, F)`. -/
+/-- *Agreement with the propagators.* At every time, the wave solution with Schwartz data
+$`f, g` is a representative of $`\cos(tD) f + D^{-1} \sin(tD) g` in $`L^2(E, F)`. -/
 theorem waveSolution_ae_eq_waveCosPropagator_add_waveSinPropagator (f g : 𝓢(E, F)) (t : ℝ) :
     waveSolution f g t =ᵐ[volume]
       ⇑(waveCosPropagator F t (f.toLp 2) + waveSinPropagator F t (g.toLp 2) :
@@ -352,10 +373,10 @@ theorem waveSolution_ae_eq_waveCosPropagator_add_waveSinPropagator (f g : 𝓢(E
   rw [h]
   exact (Lp.ae_eq_fourierInv_of_fourier_eq hF).symm
 
-/-- **Strong solutions with Schwartz data are classical.** A strong solution of the free wave
-equation on an order-connected set of times `s ∋ 0`, whose data at time `0` are Schwartz functions
-`f` and `g`, agrees at every time of `s` almost everywhere with the classical solution
-`TauCeti.waveSolution f g`. -/
+/-- *Strong solutions with Schwartz data are classical.* A strong solution of the free wave equation
+on an order-connected set of times $`s \ni 0`, whose data at time $`0` are Schwartz functions
+{lean}`f` and {lean}`g`, agrees at every time of {lean}`s` almost everywhere with the classical
+solution {lean}`TauCeti.waveSolution f g`. -/
 theorem IsWaveSolutionOn.ae_eq_waveSolution {u u' u'' : ℝ → Lp F 2 (volume : Measure E)}
     {s : Set ℝ} [s.OrdConnected] (hu : IsWaveSolutionOn u u' u'' 0 s) (h₀ : 0 ∈ s)
     {f g : 𝓢(E, F)} (hf : u 0 = f.toLp 2) (hg : u' 0 = g.toLp 2) {t : ℝ} (ht : t ∈ s) :

@@ -9,65 +9,79 @@ public import TauCeti.Analysis.Complex.TransverseDivisor
 public import TauCeti.Analysis.PDE.Vortex.AmplitudeForm
 public import TauCeti.Analysis.PDE.Vortex.Existence
 import TauCeti.Analysis.Complex.CauchyIntegralPolydisc
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The ratio of a confined holomorphic section to a plane vortex with the same zeros
 
-In Taubes's analysis of large-parameter Seiberg–Witten solutions near a pseudoholomorphic curve,
-the rescaled limits are fields `(a, α)` on `ℂ_base × ℂ_normal` with `∂bar_a α = 0`, whose zeros are
-confined to a bounded normal disc. In a holomorphic gauge `α` becomes a holomorphic function `f`
-(`TauCeti.exists_contDiff_differentiable_exp_smul`), and its transverse divisor is a fixed multiset
-`s` of the normal line (`Differentiable.exists_forall_analyticOrderAt_eq_count`). To identify the
-whole field, not only its divisor, with the pullback of a plane vortex along the normal
-coordinate, one compares `α` with the section `α'` of a plane vortex whose divisor is `s`, through
-the **log-modulus ratio** `log |h|²` of `α = h α'`
-(`TauCeti.SeibergWitten.norm_eq_one_and_eq_sub_phaseForm_of_tendsto`). This needs the ratio `h`
-to be a smooth function with no zeros, although `α` and `α'` both vanish on `ℂ_base × s`.
+In Taubes's analysis of large-parameter Seiberg–Witten solutions near a pseudoholomorphic curve, the
+rescaled limits are fields $`(a, \alpha)` on
+$`\mathbb{C}_{\text{base}} \times \mathbb{C}_{\text{normal}}` with $`\bar\partial_a \alpha = 0`,
+whose zeros are confined to a bounded normal disc. In a holomorphic gauge $`\alpha` becomes a
+holomorphic function $`f`
+({name (scope := "TauCeti.Analysis.Complex.Wirtinger.WholeSpace")}`TauCeti.exists_contDiff_differentiable_exp_smul`),
+and its transverse divisor is a fixed multiset $`s` of the normal line
+({name}`Differentiable.exists_forall_analyticOrderAt_eq_count`). To identify the whole field, not
+only its divisor, with the pullback of a plane vortex along the normal coordinate, one compares
+$`\alpha` with the section $`\alpha'` of a plane vortex whose divisor is $`s`, through the
+*log-modulus ratio* $`\log |h|^2` of $`\alpha = h \alpha'`
+({name (scope := "TauCeti.Analysis.PDE.SeibergWitten.LogModulusRatio")}`TauCeti.SeibergWitten.norm_eq_one_and_eq_sub_phaseForm_of_tendsto`).
+This needs the ratio $`h` to be a smooth function with no zeros, although $`\alpha` and $`\alpha'`
+both vanish on $`\mathbb{C}_{\text{base}} \times s`.
 
-This file constructs that ratio. Let `E` be a finite-dimensional complex normed space, the base,
-let `f : E × ℂ → ℂ` be holomorphic, and let `x` be a smooth plane vortex with the degree-`m` end
-framing whose section vanishes exactly at the points of `s`, with the multiplicities of `s`.
+This file constructs that ratio. Let $`E` be a finite-dimensional complex normed space, the base,
+let $`f : E \times \mathbb{C} \to \mathbb{C}` be holomorphic, and let $`x` be a smooth plane vortex
+with the degree-$`m` end framing whose section vanishes exactly at the points of $`s`, with the
+multiplicities of $`s`.
 
-* If the transverse divisor of `f` is `s`, then `f (y, w) = h (y, w) α'(w)` for a smooth `h` with
-  no zeros, where `α'` is the section of `x` (`exists_contDiff_eq_mul_sectionValue`). Indeed
-  `f (y, w) = ∏_{a ∈ s} (w - a) u (y, w)` with `u` holomorphic and nowhere zero
-  (`Differentiable.exists_eq_prod_sub_mul`), while `α'(w) = g(w) e^{v(w)} ∏_{a ∈ s} (w - a)` for a
-  smooth framed gauge `g` and a smooth real `v`, by the amplitude form of a vortex
-  (`TauCeti.Vortex.exists_framedGaugeGroup_smul_amplitudeField_eq`). So
-  `h = u / (g e^v)`, and the log-modulus ratio `log |h|²` is smooth.
-* If the zeros of `f` are confined to `‖w‖ < K`, there are a multiset `s` of points of norm less
-  than `K`, a smooth framed vortex `x` of degree `card s` with divisor `s`, and such a ratio `h`
-  (`exists_vortex_contDiff_eq_mul_sectionValue`). The vortex exists by Taubes's existence theorem
-  (`TauCeti.Vortex.exists_contDiff_equation_eq_zero_isZeroMultiplicity`) and is unique up to a
+* If the transverse divisor of $`f` is $`s`, then $`f (y, w) = h (y, w) \alpha'(w)` for a smooth
+  $`h` with no zeros, where $`\alpha'` is the section of $`x`
+  ({forward (full := TauCeti.Vortex.exists_contDiff_eq_mul_sectionValue)}`exists_contDiff_eq_mul_sectionValue`).
+  Indeed $`f (y, w) = \prod_{a \in s} (w - a) u (y, w)` with $`u` holomorphic and nowhere zero
+  ({name}`Differentiable.exists_eq_prod_sub_mul`), while
+  $`\alpha'(w) = g(w) e^{v(w)} \prod_{a \in s} (w - a)` for a smooth framed gauge $`g` and a smooth
+  real $`v`, by the amplitude form of a vortex
+  ({name}`TauCeti.Vortex.exists_framedGaugeGroup_smul_amplitudeField_eq`). So $`h = u / (g e^v)`,
+  and the log-modulus ratio $`\log |h|^2` is smooth.
+* If the zeros of $`f` are confined to $`\|w\| < K`, there are a multiset $`s` of points of norm
+  less than $`K`, a smooth framed vortex $`x` of degree $`\operatorname{card} s` with divisor $`s`,
+  and such a ratio $`h`
+  ({forward (full := TauCeti.Vortex.exists_vortex_contDiff_eq_mul_sectionValue)}`exists_vortex_contDiff_eq_mul_sectionValue`).
+  The vortex exists by Taubes's existence theorem
+  ({name}`TauCeti.Vortex.exists_contDiff_equation_eq_zero_isZeroMultiplicity`) and is unique up to a
   framed gauge.
-* The same holds for a section `α` that becomes holomorphic in a complex gauge, `e^g α`
-  holomorphic for a smooth `g`, as produced by the `∂bar`-Poincaré lemma
-  (`exists_vortex_contDiff_eq_mul_sectionValue_of_differentiable_exp_mul`).
-* The zeros of the pulled-back section `(y, w) ↦ α'(w)` have dense complement
-  (`dense_setOf_sectionValue_snd_ne_zero`), as the comparison of connections across the common
-  zeros requires.
+* The same holds for a section $`\alpha` that becomes holomorphic in a complex gauge, $`e^g \alpha`
+  holomorphic for a smooth $`g`, as produced by the $`\bar\partial`-Poincaré lemma
+  ({forward (full := TauCeti.Vortex.exists_vortex_contDiff_eq_mul_sectionValue_of_differentiable_exp_mul)}`exists_vortex_contDiff_eq_mul_sectionValue_of_differentiable_exp_mul`).
+* The zeros of the pulled-back section $`(y, w) \mapsto \alpha'(w)` have dense complement
+  ({forward (full := TauCeti.Vortex.dense_setOf_sectionValue_snd_ne_zero)}`dense_setOf_sectionValue_snd_ne_zero`),
+  as the comparison of connections across the common zeros requires.
 
 The boundedness of the log-modulus ratio, its transverse vacuum normalization and the resulting
 gauge equivalence of the fields are not proved here.
 
 ## Main results
 
-All in the namespace `TauCeti.Vortex`:
+All in the namespace TauCeti.Vortex:
 
-* `exists_contDiff_eq_mul_sectionValue`: a holomorphic function on `E × ℂ` with the transverse
-  divisor of a smooth framed vortex is a smooth nowhere vanishing multiple of its section.
-* `exists_vortex_contDiff_eq_mul_sectionValue`: a holomorphic function with confined zeros is a
-  smooth nowhere vanishing multiple of the section of a smooth framed vortex.
-* `exists_vortex_contDiff_eq_mul_sectionValue_of_differentiable_exp_mul`: the same for a section
-  that is holomorphic in a smooth complex gauge.
-* `dense_setOf_sectionValue_snd_ne_zero`: the pulled-back vortex section vanishes only on a closed
-  set with dense complement.
+* {forward (full := TauCeti.Vortex.exists_contDiff_eq_mul_sectionValue)}`exists_contDiff_eq_mul_sectionValue`:
+  a holomorphic function on $`E \times \mathbb{C}` with the transverse divisor of a smooth framed
+  vortex is a smooth nowhere vanishing multiple of its section.
+* {forward (full := TauCeti.Vortex.exists_vortex_contDiff_eq_mul_sectionValue)}`exists_vortex_contDiff_eq_mul_sectionValue`:
+  a holomorphic function with confined zeros is a smooth nowhere vanishing multiple of the section
+  of a smooth framed vortex.
+* {forward (full := TauCeti.Vortex.exists_vortex_contDiff_eq_mul_sectionValue_of_differentiable_exp_mul)}`exists_vortex_contDiff_eq_mul_sectionValue_of_differentiable_exp_mul`:
+  the same for a section that is holomorphic in a smooth complex gauge.
+* {forward (full := TauCeti.Vortex.dense_setOf_sectionValue_snd_ne_zero)}`dense_setOf_sectionValue_snd_ne_zero`:
+  the pulled-back vortex section vanishes only on a closed set with dense complement.
 
 ## References
 
-* C. H. Taubes, *SW ⇒ Gr: From the Seiberg–Witten equations to pseudo-holomorphic curves*,
+* C. H. Taubes, _SW ⇒ Gr: From the Seiberg–Witten equations to pseudo-holomorphic curves_,
   J. Amer. Math. Soc. 9 (1996), 845–918.
-* A. Jaffe and C. H. Taubes, *Vortices and Monopoles*, Progress in Physics 2, Birkhäuser, 1980,
+* A. Jaffe and C. H. Taubes, _Vortices and Monopoles_, Progress in Physics 2, Birkhäuser, 1980,
   Chapter III.
 -/
 
@@ -78,8 +92,9 @@ open scoped ContDiff
 
 namespace TauCeti.Vortex
 
-/-- **The common zeros are negligible.** If the section of `x` vanishes exactly at the points of a
-multiset `s`, then the pulled-back section `(y, w) ↦ α'(w)` on `E × ℂ` is nonzero on a dense set. -/
+/-- *The common zeros are negligible.* If the section of {lean}`x` vanishes exactly at the points of
+a multiset {lean}`s`, then the pulled-back section $`(y, w) \mapsto \alpha'(w)` on
+$`E \times \mathbb{C}` is nonzero on a dense set. -/
 theorem dense_setOf_sectionValue_snd_ne_zero {E : Type*} [TopologicalSpace E]
     {x : ℂ → EuclideanSpace ℝ (Fin 4)}
     {s : Multiset ℂ} (hD : IsZeroMultiplicity (sectionValue x) fun z ↦ s.count z) :
@@ -93,11 +108,13 @@ theorem dense_setOf_sectionValue_snd_ne_zero {E : Type*} [TopologicalSpace E]
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℂ E] [FiniteDimensional ℂ E]
 
-/-- **The vortex ratio of a holomorphic section.** Let `f : E × ℂ → ℂ` be holomorphic, with `E`
-finite-dimensional, and let `x` be a smooth plane vortex with the degree-`m` end framing whose
-section vanishes to order `s.count w` at each `w`. If the transverse divisor of `f` is `s`, that
-is, every slice `w ↦ f (y, w)` vanishes to order `s.count w` at `w`, then
-`f (y, w) = h (y, w) * α'(w)` for a smooth `h` with no zeros, where `α'` is the section of `x`. -/
+/-- *The vortex ratio of a holomorphic section.* Let $`f : E \times \mathbb{C} \to \mathbb{C}` be
+holomorphic, with {lean}`E` finite-dimensional, and let {lean}`x` be a smooth plane vortex with the
+degree-{lean}`m` end framing whose section vanishes to order $`\operatorname{count}_s(w)` at each
+$`w`. If the transverse divisor of {lean}`f` is {lean}`s`, that is, every slice
+$`w \mapsto f (y, w)` vanishes to order $`\operatorname{count}_s(w)` at $`w`, then
+$`f(y, w) = h(y, w) \cdot \alpha'(w)` for a smooth $`h` with no zeros, where $`\alpha'` is the
+section of {lean}`x`. -/
 theorem exists_contDiff_eq_mul_sectionValue {f : E × ℂ → ℂ} (hf : Differentiable ℂ f)
     {s : Multiset ℂ} (hs : ∀ y w, analyticOrderAt (fun w ↦ f (y, w)) w = s.count w)
     {x : ℂ → EuclideanSpace ℝ (Fin 4)} (hx : ContDiff ℝ ∞ x) (hsol : ∀ z, equation x z = 0)
@@ -123,12 +140,13 @@ theorem exists_contDiff_eq_mul_sectionValue {f : E × ℂ → ℂ} (hf : Differe
   rw [hfu, hxk]
   field_simp [hk0 p.2]
 
-/-- **The vortex ratio of a holomorphic section with confined zeros.** Let `f : E × ℂ → ℂ` be
-holomorphic, with `E` finite-dimensional, and suppose that `f (y, w) ≠ 0` whenever `K ≤ ‖w‖`. Then
-there are a multiset `s` of points of norm less than `K`, a smooth plane vortex `x` with the
-degree-`card s` end framing whose section vanishes exactly at the points of `s`, with their
-multiplicities, and a smooth `h` with no zeros such that `f (y, w) = h (y, w) * α'(w)`, where `α'`
-is the section of `x`. -/
+/-- *The vortex ratio of a holomorphic section with confined zeros.* Let
+$`f : E \times \mathbb{C} \to \mathbb{C}` be holomorphic, with {lean}`E` finite-dimensional, and
+suppose that $`f (y, w) \ne 0` whenever $`K \le \|w\|`. Then there are a multiset $`s` of points of
+norm less than {lean}`K`, a smooth plane vortex $`x` with the degree-$`\operatorname{card} s` end
+framing whose section vanishes exactly at the points of $`s`, with their multiplicities, and a
+smooth $`h` with no zeros such that $`f(y, w) = h(y, w) \cdot \alpha'(w)`, where $`\alpha'` is the
+section of $`x`. -/
 theorem exists_vortex_contDiff_eq_mul_sectionValue {f : E × ℂ → ℂ} (hf : Differentiable ℂ f)
     {K : ℝ} (hK : ∀ y w, K ≤ ‖w‖ → f (y, w) ≠ 0) :
     ∃ s : Multiset ℂ, (∀ a ∈ s, ‖a‖ < K) ∧ ∃ x : ℂ → EuclideanSpace ℝ (Fin 4),
@@ -143,12 +161,12 @@ theorem exists_vortex_contDiff_eq_mul_sectionValue {f : E × ℂ → ℂ} (hf : 
   exact ⟨s, hsK, x, hx, hsol, hframe, hD,
     exists_contDiff_eq_mul_sectionValue hf hs hx hsol hframe hD⟩
 
-/-- **The vortex ratio in a complex gauge.** Let `α : E × ℂ → ℂ` be a section which becomes
-holomorphic in the complex gauge `e^g` of a smooth `g`, that is, `e^g α` is holomorphic, and
-suppose that `α (y, w) ≠ 0` whenever `K ≤ ‖w‖`. Then there are a multiset `s` of points of norm
-less than `K`, a smooth plane vortex `x` with the degree-`card s` end framing and divisor `s`, and a
-smooth `h` with no zeros such that `α (y, w) = h (y, w) * α'(w)`, where `α'` is the section of
-`x`. -/
+/-- *The vortex ratio in a complex gauge.* Let $`\alpha : E \times \mathbb{C} \to \mathbb{C}` be a
+section which becomes holomorphic in the complex gauge $`e^g` of a smooth {lean}`g`, that is,
+$`e^g \alpha` is holomorphic, and suppose that $`\alpha (y, w) \ne 0` whenever $`K \le \|w\|`. Then
+there are a multiset $`s` of points of norm less than {lean}`K`, a smooth plane vortex $`x` with the
+degree-$`\operatorname{card} s` end framing and divisor $`s`, and a smooth $`h` with no zeros such
+that $`\alpha(y, w) = h(y, w) \cdot \alpha'(w)`, where $`\alpha'` is the section of $`x`. -/
 theorem exists_vortex_contDiff_eq_mul_sectionValue_of_differentiable_exp_mul
     {α g : E × ℂ → ℂ} (hg : ContDiff ℝ ∞ g) (hα : Differentiable ℂ fun p ↦ cexp (g p) * α p)
     {K : ℝ} (hK : ∀ y w, K ≤ ‖w‖ → α (y, w) ≠ 0) :

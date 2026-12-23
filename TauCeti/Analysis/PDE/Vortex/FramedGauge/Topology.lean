@@ -10,92 +10,103 @@ public import TauCeti.Analysis.Sobolev.BesselPotential.Algebra
 public import TauCeti.Analysis.Sobolev.BesselPotential.Embedding
 import TauCeti.Analysis.Sobolev.BesselPotential.Conj
 import TauCeti.Analysis.Sobolev.BesselPotential.Conjugation
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The Sobolev topology on the framed gauge group of plane vortices
 
-For a real order `s > 1`, the Sobolev framed gauge group `G_s = {1 + h : h ∈ H^s, |1 + h| = 1}`
-(`TauCeti.Vortex.sobolevGaugeGroup`) is a subgroup of `ℂ → Circle`, and as such it carries the
-topology of pointwise convergence. The gauge group of the vortex field space `A_m^k` is instead
-modelled on the Hilbert space `H^s(ℂ)`: two gauges are close when `u - v` is small in `H^s`. This
-file constructs that topology and shows that `G_s` is a Hausdorff topological group for it, and
-that it is complete: `G_s` is a closed subset of the affine Hilbert space `1 + H^s(ℂ)`.
+For a real order $`s > 1`, the Sobolev framed gauge group
+$`G_s = \{1 + h : h \in H^s, |1 + h| = 1\}` ({name}`TauCeti.Vortex.sobolevGaugeGroup`) is a subgroup
+of {lean}`ℂ → Circle`, and as such it carries the topology of pointwise convergence. The gauge group
+of the vortex field space $`A_m^k` is instead modelled on the Hilbert space $`H^s(\mathbb{C})`: two
+gauges are close when $`u - v` is small in $`H^s`. This file constructs that topology and shows that
+$`G_s` is a Hausdorff topological group for it, and that it is complete: $`G_s` is a closed subset
+of the affine Hilbert space $`1 + H^s(\mathbb{C})`.
 
-Since `G_s` already has the pointwise topology, the Sobolev topology lives on a type synonym,
-`TauCeti.Vortex.SobolevTopologicalGaugeGroup hs`, identified with the subgroup by
-`TauCeti.Vortex.SobolevTopologicalGaugeGroup.toSubgroup`. An element `u` determines the element
-`subOne u` of `H^s(ℂ)` whose `L²` function is `u - 1`
-(`TauCeti.Vortex.SobolevTopologicalGaugeGroup.coeFn_toLp_inclusion_subOne`), and `u` is
-determined by it (`TauCeti.Vortex.SobolevTopologicalGaugeGroup.subOne_injective`), since `u` is
-continuous.
+Since $`G_s` already has the pointwise topology, the Sobolev topology lives on a type synonym,
+{forward}`TauCeti.Vortex.SobolevTopologicalGaugeGroup` applied to a proof $`hs` of $`1 < s`,
+identified with the subgroup by {forward}`TauCeti.Vortex.SobolevTopologicalGaugeGroup.toSubgroup`.
+An element $`u` determines the element
+{forward_lean (ns := TauCeti.Vortex.SobolevTopologicalGaugeGroup)}`subOne u` of $`H^s(\mathbb{C})`
+whose $`L^2` function is $`u - 1`
+({forward}`TauCeti.Vortex.SobolevTopologicalGaugeGroup.coeFn_toLp_inclusion_subOne`), and $`u` is
+determined by it ({forward}`TauCeti.Vortex.SobolevTopologicalGaugeGroup.subOne_injective`), since
+$`u` is continuous.
 
 The group laws in these coordinates are
 
-`(u v) - 1 = (u - 1) + (v - 1) + (u - 1) (v - 1)`,    `u⁻¹ - 1 = conj (u - 1)`.
+$`(u v) - 1 = (u - 1) + (v - 1) + (u - 1) (v - 1)`,    $`u^{-1} - 1 = \operatorname{conj}(u - 1)`.
 
-The topology is induced by `u ↦ u - 1 ∈ H^s(ℂ)`, so it is that of the distance `‖u - v‖_{H^s}`
-(`TauCeti.Vortex.SobolevTopologicalGaugeGroup.isEmbedding_subOne`). The product law is polynomial,
-and continuous for the `H^s` norm because pointwise multiplication is a continuous bilinear map on
-`H^s(ℂ)`, `s > 1` (`BesselPotentialSpace.mulCLM`). Inversion is continuous without discussing
-complex conjugation on `H^s`: the element `u⁻¹ - 1` is the quasi-inverse of `u - 1`, and the
-algebra structure of `H^s(ℂ)` alone then bounds `‖u⁻¹ - v⁻¹‖_{H^s}` linearly in `‖u - v‖_{H^s}`
-for `u` near each `v`.
+The topology is induced by $`u \mapsto u - 1 \in H^s(\mathbb{C})`, so it is that of the distance
+$`\|u - v\|_{H^s}` ({forward}`TauCeti.Vortex.SobolevTopologicalGaugeGroup.isEmbedding_subOne`). The
+product law is polynomial, and continuous for the $`H^s` norm because pointwise multiplication is a
+continuous bilinear map on $`H^s(\mathbb{C})`, $`s > 1` ({name}`BesselPotentialSpace.mulCLM`).
+Inversion is continuous without discussing complex conjugation on $`H^s`: the element $`u^{-1} - 1`
+is the quasi-inverse of $`u - 1`, and the algebra structure of $`H^s(\mathbb{C})` alone then bounds
+$`\|u^{-1} - v^{-1}\|_{H^s}` linearly in $`\|u - v\|_{H^s}` for $`u` near each $`v`.
 
-Completeness uses complex conjugation on `H^s(ℂ)`, an isometry
-(`TemperedDistribution.MemSobolev.norm_toBesselPotentialSpace_of_ae_eq_conj`); in particular
-`‖u⁻¹ - 1‖_{H^s} = ‖u - 1‖_{H^s}`. If `uₙ - 1 → h` in `H^s(ℂ)`, the values converge almost
-everywhere by the Sobolev embedding, so the continuous representative of `h` satisfies
-`|1 + h| = 1`; and the real and imaginary parts of `h` lie in `H^s` because conjugation preserves
-`H^s(ℂ)` (`TemperedDistribution.re_mem_realSobolevFunctions`,
-`TemperedDistribution.im_mem_realSobolevFunctions`). So `1 + h` is again an element of `G_s`.
+Completeness uses complex conjugation on $`H^s(\mathbb{C})`, an isometry
+({name}`TemperedDistribution.MemSobolev.norm_toBesselPotentialSpace_of_ae_eq_conj`); in particular
+$`\|u^{-1} - 1\|_{H^s} = \|u - 1\|_{H^s}`. If $`u_n - 1 \to h` in $`H^s(\mathbb{C})`, the values
+converge almost everywhere by the Sobolev embedding, so the continuous representative of $`h`
+satisfies $`|1 + h| = 1`; and the real and imaginary parts of $`h` lie in $`H^s` because conjugation
+preserves $`H^s(\mathbb{C})` ({name}`TemperedDistribution.re_mem_realSobolevFunctions`,
+{name}`TemperedDistribution.im_mem_realSobolevFunctions`). So $`1 + h` is again an element of
+$`G_s`.
 
 ## Main definitions
 
-* `TauCeti.Vortex.SobolevTopologicalGaugeGroup hs`: the group `G_s`, `s > 1`, with its Sobolev
-  topology.
-* `TauCeti.Vortex.SobolevTopologicalGaugeGroup.subOne`: the element `u - 1` of `H^s(ℂ)`.
-* `TauCeti.Vortex.SobolevTopologicalGaugeGroup.reSubOne`,
-  `TauCeti.Vortex.SobolevTopologicalGaugeGroup.imPart`: the elements `Re u - 1` and `Im u` of
-  `H^s(ℂ)`, which depend continuously on `u`.
+* {forward}`TauCeti.Vortex.SobolevTopologicalGaugeGroup` applied to a proof $`hs` of $`1 < s`: the
+  group $`G_s`, $`s > 1`, with its Sobolev topology.
+* {forward}`TauCeti.Vortex.SobolevTopologicalGaugeGroup.subOne`: the element $`u - 1` of
+  $`H^s(\mathbb{C})`.
+* {forward}`TauCeti.Vortex.SobolevTopologicalGaugeGroup.reSubOne`,
+  {forward}`TauCeti.Vortex.SobolevTopologicalGaugeGroup.imPart`: the elements
+  $`\operatorname{Re} u - 1` and $`\operatorname{Im} u` of $`H^s(\mathbb{C})`, which depend
+  continuously on $`u`.
 
 ## Main results
 
-* `TauCeti.Vortex.SobolevTopologicalGaugeGroup.subOne_mul`: the product law
-  `(u v) - 1 = (u - 1) + (v - 1) + (u - 1) (v - 1)` in `H^s(ℂ)`.
-* `TauCeti.Vortex.SobolevTopologicalGaugeGroup.coeFn_toLp_inclusion_subOne_inv`: the `L²`
-  function of `u⁻¹ - 1` is `conj u - 1`.
-* `TauCeti.Vortex.SobolevTopologicalGaugeGroup.subOne_inv`: `u⁻¹ - 1` is the quasi-inverse of
-  `u - 1` in `H^s(ℂ)`.
-* `TauCeti.Vortex.SobolevTopologicalGaugeGroup.norm_subOne_inv_sub_le`: a Lipschitz bound for
-  inversion at a point `v`: `‖u⁻¹ - v⁻¹‖_{H^s} ≤ 2 K² ‖u - v‖_{H^s}` once `‖u - v‖_{H^s}` is small
-  compared with `K = 1 + M ‖v⁻¹ - 1‖_{H^s}`, where `M` is the norm of the multiplication
-  `BesselPotentialSpace.mulCLM` of `H^s(ℂ)`.
-* `TauCeti.Vortex.SobolevTopologicalGaugeGroup.tendsto_subOne_inv`: if `u_a - 1 → u - 1` in
-  `H^s(ℂ)` for some `u ∈ G_s`, then `u_a⁻¹ - 1 → u⁻¹ - 1`.
-* `TauCeti.Vortex.SobolevTopologicalGaugeGroup.isEmbedding_subOne`: the topology of `G_s` is
-  induced by the injective map `u ↦ u - 1` into `H^s(ℂ)`, that is, by the distance
-  `‖u - v‖_{H^s}`.
-* `TauCeti.Vortex.SobolevTopologicalGaugeGroup.continuous_iff`: a map into `G_s` is continuous
-  exactly when `u - 1` depends continuously on the parameter in `H^s(ℂ)`.
-* `TauCeti.Vortex.SobolevTopologicalGaugeGroup.instIsTopologicalGroup`,
-  `TauCeti.Vortex.SobolevTopologicalGaugeGroup.instT2Space`: `G_s` is a Hausdorff topological group.
-* `TauCeti.Vortex.SobolevTopologicalGaugeGroup.norm_subOne_inv`: `‖u⁻¹ - 1‖_{H^s} = ‖u - 1‖_{H^s}`.
-* `TauCeti.Vortex.SobolevTopologicalGaugeGroup.isClosed_range_subOne`,
-  `TauCeti.Vortex.SobolevTopologicalGaugeGroup.isClosedEmbedding_subOne`: `u ↦ u - 1` is a closed
-  embedding of `G_s` into `H^s(ℂ)`.
-* `TauCeti.Vortex.SobolevTopologicalGaugeGroup.exists_tendsto_of_cauchySeq`: `G_s` is complete for
-  the distance `‖u - v‖_{H^s}`.
+* {forward}`TauCeti.Vortex.SobolevTopologicalGaugeGroup.subOne_mul`: the product law
+  $`(u v) - 1 = (u - 1) + (v - 1) + (u - 1) (v - 1)` in $`H^s(\mathbb{C})`.
+* {forward}`TauCeti.Vortex.SobolevTopologicalGaugeGroup.coeFn_toLp_inclusion_subOne_inv`: the $`L^2`
+  function of $`u^{-1} - 1` is $`\operatorname{conj}(u) - 1`.
+* {forward}`TauCeti.Vortex.SobolevTopologicalGaugeGroup.subOne_inv`: $`u^{-1} - 1` is the
+  quasi-inverse of $`u - 1` in $`H^s(\mathbb{C})`.
+* {forward}`TauCeti.Vortex.SobolevTopologicalGaugeGroup.norm_subOne_inv_sub_le`: a Lipschitz bound
+  for inversion at a point $`v`: $`\|u^{-1} - v^{-1}\|_{H^s} \le 2 K^2 \|u - v\|_{H^s}` once
+  $`\|u - v\|_{H^s}` is small compared with $`K = 1 + M \|v^{-1} - 1\|_{H^s}`, where $`M` is the
+  norm of the multiplication {name}`BesselPotentialSpace.mulCLM` of $`H^s(\mathbb{C})`.
+* {forward}`TauCeti.Vortex.SobolevTopologicalGaugeGroup.tendsto_subOne_inv`: if $`u_a - 1 \to u - 1`
+  in $`H^s(\mathbb{C})` for some $`u \in G_s`, then $`u_a^{-1} - 1 \to u^{-1} - 1`.
+* {forward}`TauCeti.Vortex.SobolevTopologicalGaugeGroup.isEmbedding_subOne`: the topology of $`G_s`
+  is induced by the injective map $`u \mapsto u - 1` into $`H^s(\mathbb{C})`, that is, by the
+  distance $`\|u - v\|_{H^s}`.
+* {forward}`TauCeti.Vortex.SobolevTopologicalGaugeGroup.continuous_iff`: a map into $`G_s` is
+  continuous exactly when $`u - 1` depends continuously on the parameter in $`H^s(\mathbb{C})`.
+* {forward}`TauCeti.Vortex.SobolevTopologicalGaugeGroup.instIsTopologicalGroup`,
+  {forward}`TauCeti.Vortex.SobolevTopologicalGaugeGroup.instT2Space`: $`G_s` is a Hausdorff
+  topological group.
+* {forward}`TauCeti.Vortex.SobolevTopologicalGaugeGroup.norm_subOne_inv`:
+  $`\|u^{-1} - 1\|_{H^s} = \|u - 1\|_{H^s}`.
+* {forward}`TauCeti.Vortex.SobolevTopologicalGaugeGroup.isClosed_range_subOne`,
+  {forward}`TauCeti.Vortex.SobolevTopologicalGaugeGroup.isClosedEmbedding_subOne`:
+  $`u \mapsto u - 1` is a closed embedding of $`G_s` into $`H^s(\mathbb{C})`.
+* {forward}`TauCeti.Vortex.SobolevTopologicalGaugeGroup.exists_tendsto_of_cauchySeq`: $`G_s` is
+  complete for the distance $`\|u - v\|_{H^s}`.
 
-The Banach charts of `G_s` are not treated here; the continuity of its action on the field space
-`A_m^k` is in `TauCeti.Analysis.PDE.Vortex.FramedGauge.Quotient`.
+The Banach charts of $`G_s` are not treated here; the continuity of its action on the field space
+$`A_m^k` is in {module -checked}`TauCeti.Analysis.PDE.Vortex.FramedGauge.Quotient`.
 
 ## References
 
-* A. Jaffe and C. H. Taubes, *Vortices and Monopoles*, Progress in Physics 2, Birkhäuser, 1980,
+* A. Jaffe and C. H. Taubes, _Vortices and Monopoles_, Progress in Physics 2, Birkhäuser, 1980,
   Chapter III.
-* S. K. Donaldson and P. B. Kronheimer, *The Geometry of Four-Manifolds*, Oxford University Press,
+* S. K. Donaldson and P. B. Kronheimer, _The Geometry of Four-Manifolds_, Oxford University Press,
   1990, Section 4.2.
-* M. E. Taylor, *Partial Differential Equations III: Nonlinear Equations*, 2nd ed., Applied
+* M. E. Taylor, _Partial Differential Equations III: Nonlinear Equations_, 2nd ed., Applied
   Mathematical Sciences 117, Springer, 2011, Chapter 13, §3.
 -/
 
@@ -110,10 +121,11 @@ open scoped SchwartzMap BesselPotentialSpace
 
 variable {s : ℝ}
 
-/-- **The Sobolev framed gauge group `G_s` with its Sobolev topology**, `s > 1`. As a group it is
-the subgroup `sobolevGaugeGroup hs` of `ℂ → Circle` (`SobolevTopologicalGaugeGroup.toSubgroup`);
-its topology is that of `u - 1` in `H^s(ℂ)` (`SobolevTopologicalGaugeGroup.isEmbedding_subOne`),
-rather than the pointwise topology of the subgroup. -/
+/-- *The Sobolev framed gauge group $`G_s` with its Sobolev topology*, $`s > 1`. As a group it is
+the subgroup {lean}`sobolevGaugeGroup hs` of {lean}`ℂ → Circle`
+({forward}`SobolevTopologicalGaugeGroup.toSubgroup`); its topology is that of $`u - 1` in
+$`H^s(\mathbb{C})` ({forward}`SobolevTopologicalGaugeGroup.isEmbedding_subOne`), rather than the
+pointwise topology of the subgroup. -/
 def SobolevTopologicalGaugeGroup (hs : 1 < s) : Type := sobolevGaugeGroup hs
 
 namespace SobolevTopologicalGaugeGroup
@@ -122,22 +134,22 @@ variable {hs : 1 < s}
 
 private theorem nonneg (hs : 1 < s) : 0 ≤ s := zero_le_one.trans hs.le
 
-/-- `G_s` is commutative: gauges multiply pointwise. -/
+/-- $`G_s` is commutative: gauges multiply pointwise. -/
 instance : CommGroup (SobolevTopologicalGaugeGroup hs) :=
   inferInstanceAs (CommGroup (sobolevGaugeGroup hs))
 
 variable (hs) in
-/-- The identification of `SobolevTopologicalGaugeGroup hs` with the subgroup
-`sobolevGaugeGroup hs` of `ℂ → Circle`. -/
+/-- The identification of {lean}`SobolevTopologicalGaugeGroup hs` with the subgroup
+{lean}`sobolevGaugeGroup hs` of {lean}`ℂ → Circle`. -/
 def toSubgroup : SobolevTopologicalGaugeGroup hs ≃* sobolevGaugeGroup hs := MulEquiv.refl _
 
-/-- **The element `u - 1` of `H^s(ℂ)`** of a Sobolev gauge `u ∈ G_s`: its `L²` function is `u - 1`
-(`SobolevTopologicalGaugeGroup.coeFn_toLp_inclusion_subOne`). -/
+/-- *The element $`u - 1` of $`H^s(\mathbb{C})`* of a Sobolev gauge $`u \in G_s`: its $`L^2`
+function is $`u - 1` ({forward}`SobolevTopologicalGaugeGroup.coeFn_toLp_inclusion_subOne`). -/
 def subOne (u : SobolevTopologicalGaugeGroup hs) : H^{s}(ℂ) :=
   (exists_memSobolev_ae_eq_of_mem_sobolevGaugeGroup
     (toSubgroup hs u).property).choose_spec.2.toBesselPotentialSpace
 
-/-- The `L²` function of `subOne u` is `u - 1`. -/
+/-- The $`L^2` function of {lean}`subOne u` is $`u - 1`. -/
 theorem coeFn_toLp_inclusion_subOne (h : 0 ≤ s) (u : SobolevTopologicalGaugeGroup hs) :
     ⇑(inclusion h (subOne u)).toLp =ᵐ[volume]
       fun z ↦ ((toSubgroup hs u : ℂ → Circle) z : ℂ) - 1 := by
@@ -146,7 +158,7 @@ theorem coeFn_toLp_inclusion_subOne (h : 0 ≤ s) (u : SobolevTopologicalGaugeGr
   rw [subOne, toLp_inclusion_toBesselPotentialSpace h _ rfl]
   exact hae
 
-/-- The `L²` function of `subOne u⁻¹` is `conj u - 1`. -/
+/-- The $`L^2` function of {lean}`subOne u⁻¹` is $`\operatorname{conj}(u) - 1`. -/
 theorem coeFn_toLp_inclusion_subOne_inv (h : 0 ≤ s) (u : SobolevTopologicalGaugeGroup hs) :
     ⇑(inclusion h (subOne u⁻¹)).toLp =ᵐ[volume]
       fun z ↦ (starRingEnd ℂ) ((toSubgroup hs u : ℂ → Circle) z) - 1 := by
@@ -154,12 +166,12 @@ theorem coeFn_toLp_inclusion_subOne_inv (h : 0 ≤ s) (u : SobolevTopologicalGau
   rw [hz, map_inv]
   simp only [InvMemClass.coe_inv, Pi.inv_apply, Circle.coe_inv_eq_conj]
 
-/-- A Sobolev gauge is continuous as a map into `ℂ`. -/
+/-- A Sobolev gauge is continuous as a map into $`\mathbb{C}`. -/
 theorem continuous_coe_toSubgroup (u : SobolevTopologicalGaugeGroup hs) :
     Continuous fun z ↦ ((toSubgroup hs u : ℂ → Circle) z : ℂ) :=
   continuous_subtypeVal.comp ((mem_sobolevGaugeGroup hs _).1 (toSubgroup hs u).property).1
 
-/-- A Sobolev gauge is determined by its element `u - 1` of `H^s(ℂ)`. -/
+/-- A Sobolev gauge is determined by its element $`u - 1` of $`H^s(\mathbb{C})`. -/
 theorem subOne_injective :
     Function.Injective (subOne : SobolevTopologicalGaugeGroup hs → H^{s}(ℂ)) := by
   intro u v huv
@@ -176,7 +188,7 @@ theorem subOne_injective :
   refine Subtype.ext (funext fun z ↦ Subtype.ext ?_)
   simpa using congrFun heq z
 
-/-- The identity gauge has `u - 1 = 0`. -/
+/-- The identity gauge has $`u - 1 = 0`. -/
 @[simp]
 theorem subOne_one : subOne (1 : SobolevTopologicalGaugeGroup hs) = 0 := by
   have h := nonneg hs
@@ -186,7 +198,7 @@ theorem subOne_one : subOne (1 : SobolevTopologicalGaugeGroup hs) = 0 := by
   rw [h₁, map_zero, toLp_zero, h₂, map_one]
   simp
 
-/-- **The product law in `H^s(ℂ)`:** `(u v) - 1 = (u - 1) + (v - 1) + (u - 1) (v - 1)`. -/
+/-- *The product law in $`H^s(\mathbb{C})`:* $`(u v) - 1 = (u - 1) + (v - 1) + (u - 1) (v - 1)`. -/
 theorem subOne_mul (u v : SobolevTopologicalGaugeGroup hs) :
     subOne (u * v) = subOne u + subOne v +
       mulCLM (finrank_real_complex_lt_two_mul hs) (subOne u) (subOne v) := by
@@ -203,8 +215,8 @@ theorem subOne_mul (u v : SobolevTopologicalGaugeGroup hs) :
   simp only [Subgroup.coe_mul, Pi.mul_apply, Circle.coe_mul]
   ring
 
-/-- **Inversion in `H^s(ℂ)`:** `w = u⁻¹ - 1` is the quasi-inverse of `h = u - 1`,
-`h + w + h w = 0`, that is `w = -h - h w`. -/
+/-- *Inversion in $`H^s(\mathbb{C})`:* $`w = u^{-1} - 1` is the quasi-inverse of $`h = u - 1`,
+$`h + w + h w = 0`, that is $`w = -h - h w`. -/
 theorem subOne_inv (u : SobolevTopologicalGaugeGroup hs) :
     subOne u⁻¹ = -subOne u -
       mulCLM (finrank_real_complex_lt_two_mul hs) (subOne u) (subOne u⁻¹) := by
@@ -212,10 +224,10 @@ theorem subOne_inv (u : SobolevTopologicalGaugeGroup hs) :
   rw [mul_inv_cancel, subOne_one] at h
   linear_combination (norm := module) -h
 
-/-- **A Lipschitz bound for inversion in `G_s` at `v`, for the `H^s` distance.** Let `M` be the
-norm of the multiplication of `H^s(ℂ)` and `K = 1 + M ‖v⁻¹ - 1‖_{H^s}`. If
-`2 K M ‖u - v‖_{H^s} ≤ 1`, then `‖u⁻¹ - v⁻¹‖_{H^s} ≤ 2 K² ‖u - v‖_{H^s}`. The radius and the
-constant depend on `v`. -/
+/-- *A Lipschitz bound for inversion in $`G_s` at {lean}`v`, for the $`H^s` distance.* Let $`M` be
+the norm of the multiplication of $`H^s(\mathbb{C})` and $`K = 1 + M \|v^{-1} - 1\|_{H^s}`. If
+$`2 K M \|u - v\|_{H^s} \le 1`, then $`\|u^{-1} - v^{-1}\|_{H^s} \le 2 K^2 \|u - v\|_{H^s}`. The
+radius and the constant depend on {lean}`v`. -/
 theorem norm_subOne_inv_sub_le {u v : SobolevTopologicalGaugeGroup hs}
     (h : 2 * (1 + ‖mulCLM (finrank_real_complex_lt_two_mul hs)‖ * ‖subOne v⁻¹‖) *
       ‖mulCLM (finrank_real_complex_lt_two_mul hs)‖ * ‖subOne u - subOne v‖ ≤ 1) :
@@ -265,8 +277,8 @@ theorem norm_subOne_inv_sub_le {u v : SobolevTopologicalGaugeGroup hs}
   have h₂ := mul_le_mul_of_nonneg_right h (norm_nonneg ε)
   nlinarith [norm_nonneg δ, norm_nonneg ε]
 
-/-- **Inversion is continuous in the coordinate `u - 1` alone:** if `f a - 1 → u - 1` in
-`H^s(ℂ)` along `l` for some `u ∈ G_s`, then `(f a)⁻¹ - 1 → u⁻¹ - 1`. -/
+/-- *Inversion is continuous in the coordinate $`u - 1` alone:* if $`f a - 1 \to u - 1` in
+$`H^s(\mathbb{C})` along {lean}`l` for some $`u \in G_s`, then $`(f a)^{-1} - 1 \to u^{-1} - 1`. -/
 theorem tendsto_subOne_inv {α : Type*} {l : Filter α} {f : α → SobolevTopologicalGaugeGroup hs}
     {u : SobolevTopologicalGaugeGroup hs}
     (hf : Tendsto (fun a ↦ subOne (f a)) l (𝓝 (subOne u))) :
@@ -284,83 +296,84 @@ theorem tendsto_subOne_inv {α : Type*} {l : Filter α} {f : α → SobolevTopol
   filter_upwards [hsmall] with a ha
   exact norm_subOne_inv_sub_le ha
 
-/-- **The Sobolev topology of `G_s`**, induced by `u ↦ u - 1 ∈ H^s(ℂ)`. -/
+/-- *The Sobolev topology of $`G_s`*, induced by $`u \mapsto u - 1 \in H^s(\mathbb{C})`. -/
 instance : TopologicalSpace (SobolevTopologicalGaugeGroup hs) :=
   .induced subOne inferInstance
 
-/-- **The Sobolev topology of `G_s` is that of the distance `‖u - v‖_{H^s}`**: it is induced by
-`u ↦ u - 1`, which is injective. -/
+/-- *The Sobolev topology of $`G_s` is that of the distance $`\|u - v\|_{H^s}`*: it is induced by
+$`u \mapsto u - 1`, which is injective. -/
 theorem isEmbedding_subOne :
     IsEmbedding (subOne : SobolevTopologicalGaugeGroup hs → H^{s}(ℂ)) :=
   ⟨⟨rfl⟩, subOne_injective⟩
 
-/-- **Continuity into `G_s`.** A map into `G_s` is continuous exactly when `u - 1` depends
-continuously on the parameter in `H^s(ℂ)`. -/
+/-- *Continuity into $`G_s`.* A map into $`G_s` is continuous exactly when $`u - 1` depends
+continuously on the parameter in $`H^s(\mathbb{C})`. -/
 theorem continuous_iff {X : Type*} [TopologicalSpace X]
     {f : X → SobolevTopologicalGaugeGroup hs} :
     Continuous f ↔ Continuous (fun x ↦ subOne (f x)) :=
   isEmbedding_subOne.continuous_iff
 
-/-- `u ↦ u - 1` is continuous from `G_s` to `H^s(ℂ)`. -/
+/-- $`u \mapsto u - 1` is continuous from $`G_s` to $`H^s(\mathbb{C})`. -/
 @[fun_prop, continuity]
 theorem continuous_subOne : Continuous (subOne : SobolevTopologicalGaugeGroup hs → H^{s}(ℂ)) :=
   isEmbedding_subOne.continuous
 
-/-- `u ↦ u⁻¹ - 1` is continuous from `G_s` to `H^s(ℂ)`, since `u⁻¹ - 1` depends continuously on
-`u - 1` (`tendsto_subOne_inv`). -/
+/-- $`u \mapsto u^{-1} - 1` is continuous from $`G_s` to $`H^s(\mathbb{C})`, since $`u^{-1} - 1`
+depends continuously on $`u - 1` ({name}`tendsto_subOne_inv`). -/
 @[fun_prop, continuity]
 theorem continuous_subOne_inv :
     Continuous (fun u : SobolevTopologicalGaugeGroup hs ↦ subOne u⁻¹) :=
   continuous_iff_continuousAt.2 fun u ↦
     tendsto_subOne_inv (f := id) (continuous_subOne.tendsto u)
 
-/-- **The element `Re u - 1` of `H^s(ℂ)`** of a Sobolev gauge `u ∈ G_s`, namely
-`((u - 1) + (u⁻¹ - 1)) / 2`: its `L²` function is `Re u - 1`
-(`SobolevTopologicalGaugeGroup.coeFn_inclusionLp_reSubOne`). -/
+/-- *The element $`\operatorname{Re} u - 1` of $`H^s(\mathbb{C})`* of a Sobolev gauge $`u \in G_s`,
+namely $`((u - 1) + (u^{-1} - 1)) / 2`: its $`L^2` function is $`\operatorname{Re} u - 1`
+({forward}`SobolevTopologicalGaugeGroup.coeFn_inclusionLp_reSubOne`). -/
 def reSubOne (u : SobolevTopologicalGaugeGroup hs) : H^{s}(ℂ) :=
   (2 : ℂ)⁻¹ • (subOne u + subOne u⁻¹)
 
-/-- **The element `Im u` of `H^s(ℂ)`** of a Sobolev gauge `u ∈ G_s`, namely
-`-i ((u - 1) - (u⁻¹ - 1)) / 2`: its `L²` function is `Im u`
-(`SobolevTopologicalGaugeGroup.coeFn_inclusionLp_imPart`). -/
+/-- *The element $`\operatorname{Im} u` of $`H^s(\mathbb{C})`* of a Sobolev gauge $`u \in G_s`,
+namely $`-i ((u - 1) - (u^{-1} - 1)) / 2`: its $`L^2` function is $`\operatorname{Im} u`
+({forward}`SobolevTopologicalGaugeGroup.coeFn_inclusionLp_imPart`). -/
 def imPart (u : SobolevTopologicalGaugeGroup hs) : H^{s}(ℂ) :=
   (-(Complex.I / 2)) • (subOne u - subOne u⁻¹)
 
-/-- `Re u - 1` is the average `((u - 1) + (u⁻¹ - 1)) / 2` in `H^s(ℂ)`. -/
+/-- $`\operatorname{Re} u - 1` is the average $`((u - 1) + (u^{-1} - 1)) / 2` in $`H^s(\mathbb{C})`.
+-/
 theorem reSubOne_def (u : SobolevTopologicalGaugeGroup hs) :
     reSubOne u = (2 : ℂ)⁻¹ • (subOne u + subOne u⁻¹) :=
   (rfl)
 
-/-- `Im u` is `-i ((u - 1) - (u⁻¹ - 1)) / 2` in `H^s(ℂ)`. -/
+/-- $`\operatorname{Im} u` is $`-i ((u - 1) - (u^{-1} - 1)) / 2` in $`H^s(\mathbb{C})`. -/
 theorem imPart_def (u : SobolevTopologicalGaugeGroup hs) :
     imPart u = (-(Complex.I / 2)) • (subOne u - subOne u⁻¹) :=
   (rfl)
 
-/-- The identity gauge has `Re u - 1 = 0`. -/
+/-- The identity gauge has $`\operatorname{Re} u - 1 = 0`. -/
 @[simp]
 theorem reSubOne_one : reSubOne (1 : SobolevTopologicalGaugeGroup hs) = 0 := by
   simp [reSubOne_def]
 
-/-- The identity gauge has `Im u = 0`. -/
+/-- The identity gauge has $`\operatorname{Im} u = 0`. -/
 @[simp]
 theorem imPart_one : imPart (1 : SobolevTopologicalGaugeGroup hs) = 0 := by
   simp [imPart_def]
 
-/-- `u ↦ Re u - 1` is continuous from `G_s` to `H^s(ℂ)`. -/
+/-- $`u \mapsto \operatorname{Re} u - 1` is continuous from $`G_s` to $`H^s(\mathbb{C})`. -/
 @[fun_prop, continuity]
 theorem continuous_reSubOne :
     Continuous (reSubOne : SobolevTopologicalGaugeGroup hs → H^{s}(ℂ)) := by
   unfold reSubOne
   fun_prop
 
-/-- `u ↦ Im u` is continuous from `G_s` to `H^s(ℂ)`. -/
+/-- $`u \mapsto \operatorname{Im} u` is continuous from $`G_s` to $`H^s(\mathbb{C})`. -/
 @[fun_prop, continuity]
 theorem continuous_imPart :
     Continuous (imPart : SobolevTopologicalGaugeGroup hs → H^{s}(ℂ)) := by
   unfold imPart
   fun_prop
 
-/-- The `L²` function of `reSubOne u` is `Re u - 1`. -/
+/-- The $`L^2` function of {lean}`reSubOne u` is $`\operatorname{Re} u - 1`. -/
 theorem coeFn_inclusionLp_reSubOne (h : 0 ≤ s) (u : SobolevTopologicalGaugeGroup hs) :
     ⇑(inclusionLp h (reSubOne u)) =ᵐ[volume]
       fun z ↦ ((((toSubgroup hs u : ℂ → Circle) z : ℂ).re - 1 : ℝ) : ℂ) := by
@@ -375,7 +388,7 @@ theorem coeFn_inclusionLp_reSubOne (h : 0 ≤ s) (u : SobolevTopologicalGaugeGro
     ring
   · simp
 
-/-- The `L²` function of `imPart u` is `Im u`. -/
+/-- The $`L^2` function of {lean}`imPart u` is $`\operatorname{Im} u`. -/
 theorem coeFn_inclusionLp_imPart (h : 0 ≤ s) (u : SobolevTopologicalGaugeGroup hs) :
     ⇑(inclusionLp h (imPart u)) =ᵐ[volume]
       fun z ↦ ((((toSubgroup hs u : ℂ → Circle) z : ℂ).im : ℝ) : ℂ) := by
@@ -390,19 +403,20 @@ theorem coeFn_inclusionLp_imPart (h : 0 ≤ s) (u : SobolevTopologicalGaugeGroup
     ring
   · simp
 
-/-- **`G_s` is a topological group** for its Sobolev topology: by `subOne_mul`, multiplication
-acts on `u - 1` by a continuous polynomial map of `H^s(ℂ)`, and inversion is continuous by
-`continuous_subOne_inv`. -/
+/-- *$`G_s` is a topological group* for its Sobolev topology: by {name}`subOne_mul`, multiplication
+acts on $`u - 1` by a continuous polynomial map of $`H^s(\mathbb{C})`, and inversion is continuous
+by {name}`continuous_subOne_inv`. -/
 instance instIsTopologicalGroup : IsTopologicalGroup (SobolevTopologicalGaugeGroup hs) where
   continuous_mul := continuous_iff.2 <| by simp only [subOne_mul]; fun_prop
   continuous_inv := continuous_iff.2 continuous_subOne_inv
 
-/-- `G_s` is Hausdorff for its Sobolev topology, since `u ↦ u - 1` is injective. -/
+/-- $`G_s` is Hausdorff for its Sobolev topology, since $`u \mapsto u - 1` is injective. -/
 instance instT2Space : T2Space (SobolevTopologicalGaugeGroup hs) :=
   isEmbedding_subOne.t2Space
 
-/-- **Inversion preserves the distance to the identity:** `‖u⁻¹ - 1‖_{H^s} = ‖u - 1‖_{H^s}`, since
-`u⁻¹ - 1 = conj (u - 1)` and complex conjugation is an isometry of `H^s(ℂ)`. -/
+/-- *Inversion preserves the distance to the identity:* $`\|u^{-1} - 1\|_{H^s} = \|u - 1\|_{H^s}`,
+since $`u^{-1} - 1 = \operatorname{conj}(u - 1)` and complex conjugation is an isometry of
+$`H^s(\mathbb{C})`. -/
 @[simp]
 theorem norm_subOne_inv (u : SobolevTopologicalGaugeGroup hs) : ‖subOne u⁻¹‖ = ‖subOne u‖ := by
   have h := nonneg hs
@@ -419,10 +433,11 @@ theorem norm_subOne_inv (u : SobolevTopologicalGaugeGroup hs) : ‖subOne u⁻¹
   rwa [hmem, toBesselPotentialSpace_memSobolev_inclusionLp,
     toBesselPotentialSpace_memSobolev_inclusionLp] at hn
 
-/-- **The range of `u ↦ u - 1` is closed in `H^s(ℂ)`.** If gauges `uₙ ∈ G_s` have `uₙ - 1 → h` in
-`H^s(ℂ)`, then `h = u - 1` for a gauge `u ∈ G_s`: the continuous representative of `h` has
-`|1 + h| = 1`, as an almost everywhere limit of the values of `uₙ - 1`, and the real and imaginary
-parts of `h` lie in `H^s` because complex conjugation preserves `H^s(ℂ)`. -/
+/-- *The range of $`u \mapsto u - 1` is closed in $`H^s(\mathbb{C})`.* If gauges $`u_n \in G_s` have
+$`u_n - 1 \to h` in $`H^s(\mathbb{C})`, then $`h = u - 1` for a gauge $`u \in G_s`: the continuous
+representative of $`h` has $`|1 + h| = 1`, as an almost everywhere limit of the values of
+$`u_n - 1`, and the real and imaginary parts of $`h` lie in $`H^s` because complex conjugation
+preserves $`H^s(\mathbb{C})`. -/
 theorem isClosed_range_subOne :
     IsClosed (Set.range (subOne : SobolevTopologicalGaugeGroup hs → H^{s}(ℂ))) := by
   have h0 := nonneg hs
@@ -462,19 +477,19 @@ theorem isClosed_range_subOne :
   rw [← toLp_inclusion, h₁, h₂]
   simp [w]
 
-/-- **`G_s` is a closed subset of `1 + H^s(ℂ)`:** `u ↦ u - 1` is a closed embedding of `G_s`, with
-its Sobolev topology, into `H^s(ℂ)`. -/
+/-- *$`G_s` is a closed subset of $`1 + H^s(\mathbb{C})`:* $`u \mapsto u - 1` is a closed embedding
+of $`G_s`, with its Sobolev topology, into $`H^s(\mathbb{C})`. -/
 theorem isClosedEmbedding_subOne :
     IsClosedEmbedding (subOne : SobolevTopologicalGaugeGroup hs → H^{s}(ℂ)) :=
   ⟨isEmbedding_subOne, isClosed_range_subOne⟩
 
-/-- The range of `u ↦ u - 1` is a complete subset of `H^s(ℂ)`. -/
+/-- The range of $`u \mapsto u - 1` is a complete subset of $`H^s(\mathbb{C})`. -/
 theorem isComplete_range_subOne :
     IsComplete (Set.range (subOne : SobolevTopologicalGaugeGroup hs → H^{s}(ℂ))) :=
   isClosed_range_subOne.isComplete
 
-/-- **`G_s` is complete for the `H^s` distance:** if `uₙ - 1` is a Cauchy sequence in `H^s(ℂ)`,
-then `uₙ` converges in `G_s`. -/
+/-- *$`G_s` is complete for the $`H^s` distance:* if $`u_n - 1` is a Cauchy sequence in
+$`H^s(\mathbb{C})`, then $`u_n` converges in $`G_s`. -/
 theorem exists_tendsto_of_cauchySeq {u : ℕ → SobolevTopologicalGaugeGroup hs}
     (hu : CauchySeq fun n ↦ subOne (u n)) : ∃ v, Tendsto u atTop (𝓝 v) := by
   obtain ⟨h, hh⟩ := cauchySeq_tendsto_of_complete hu

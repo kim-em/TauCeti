@@ -10,6 +10,9 @@ public import TauCeti.Analysis.PDE.Vortex.Deformation
 import Mathlib.Analysis.Calculus.ContDiff.WithLp
 import Mathlib.Analysis.Calculus.FDeriv.WithLp
 import TauCeti.Analysis.PDE.Vortex.Zeros
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Tensor products of plane vortex fields
@@ -20,31 +23,32 @@ holomorphicity rows, and the zero multiplicities of the product section add.
 
 If a third field satisfies the same holomorphicity rows and its section has the summed
 multiplicities, its section differs from the product section by a nowhere-vanishing scalar factor.
-For connection coefficients of class `C^k` with `1 ≤ k`, that factor is also of class `C^k`.
+For connection coefficients of class $`C^k` with $`1 \le k`, that factor is also of class $`C^k`.
 
 ## Main definitions
 
-* `TauCeti.Vortex.mulField x y`: the tensor product field, with connection `a_x + a_y` and section
-  `α_x α_y`.
+* {forward_lean}`TauCeti.Vortex.mulField x y`: the tensor product field, with connection
+  $`a_x + a_y` and section $`\alpha_x \alpha_y`.
 
 ## Main results
 
-* `TauCeti.Vortex.sectionValue_mulField`: the section of the product field is `α_x α_y`.
-* `TauCeti.Vortex.contDiff_mulField`, `TauCeti.Vortex.differentiable_mulField`: the product field
-  is as regular as its factors.
-* `TauCeti.Vortex.equation_mulField_apply_one_eq_zero_and_apply_two_eq_zero`: the product field
-  satisfies the holomorphicity rows when both factors do.
-* `TauCeti.Vortex.isZeroMultiplicity_sectionValue_mulField`: the zero multiplicities of the
+* {forward}`TauCeti.Vortex.sectionValue_mulField`: the section of the product field is
+  $`\alpha_x \alpha_y`.
+* {forward}`TauCeti.Vortex.contDiff_mulField`, {forward}`TauCeti.Vortex.differentiable_mulField`:
+  the product field is as regular as its factors.
+* {forward}`TauCeti.Vortex.equation_mulField_apply_one_eq_zero_and_apply_two_eq_zero`: the product
+  field satisfies the holomorphicity rows when both factors do.
+* {forward}`TauCeti.Vortex.isZeroMultiplicity_sectionValue_mulField`: the zero multiplicities of the
   product field are the sums of those of the factors.
-* `TauCeti.Vortex.exists_contDiff_sectionValue_eq_mul_mul_of_add`: `α_x = h α_{y₁} α_{y₂}` with
-  `h` of class `C^k` and nowhere zero, for `C^k` solutions of the holomorphicity rows with
-  zero multiplicities `m₁ + m₂`, `m₁` and `m₂`.
+* {forward}`TauCeti.Vortex.exists_contDiff_sectionValue_eq_mul_mul_of_add`:
+  $`\alpha_x = h \alpha_{y_1} \alpha_{y_2}` with $`h` of class $`C^k` and nowhere zero, for $`C^k`
+  solutions of the holomorphicity rows with zero multiplicities $`m_1 + m_2`, $`m_1` and $`m_2`.
 
 ## References
 
-* C. H. Taubes, *Arbitrary N-vortex solutions to the first order Ginzburg–Landau equations*,
+* C. H. Taubes, _Arbitrary N-vortex solutions to the first order Ginzburg–Landau equations_,
   Comm. Math. Phys. 72 (1980), 277–292.
-* A. Jaffe and C. H. Taubes, *Vortices and Monopoles*, Progress in Physics 2, Birkhäuser, 1980,
+* A. Jaffe and C. H. Taubes, _Vortices and Monopoles_, Progress in Physics 2, Birkhäuser, 1980,
   Chapter III.
 -/
 
@@ -57,9 +61,9 @@ open scoped ContDiff
 
 namespace TauCeti.Vortex
 
-/-- **The tensor product of two fields.** Its connection is the sum `a_x + a_y` of the
-connections and its section is the product `α_x α_y` of the sections
-(`TauCeti.Vortex.sectionValue_mulField`). -/
+/-- *The tensor product of two fields.* Its connection is the sum $`a_x + a_y` of the
+connections and its section is the product $`\alpha_x \alpha_y` of the sections
+({forward}`TauCeti.Vortex.sectionValue_mulField`). -/
 def mulField (x y : ℂ → EuclideanSpace ℝ (Fin 4)) (z : ℂ) : EuclideanSpace ℝ (Fin 4) :=
   !₂[x z 0 + y z 0, x z 1 + y z 1, (sectionValue x z * sectionValue y z).re / 2,
     (sectionValue x z * sectionValue y z).im / 2]
@@ -137,7 +141,7 @@ theorem differentiable_mulField (hx : Differentiable ℝ x) (hy : Differentiable
   refine (differentiable_piLp 2).2 fun i ↦ ?_
   fin_cases i <;> assumption
 
-/-- The product field is `C^n` when both factors are. -/
+/-- The product field is $`C^n` when both factors are. -/
 theorem contDiff_mulField {n : WithTop ℕ∞} (hx : ContDiff ℝ n x) (hy : ContDiff ℝ n y) :
     ContDiff ℝ n (mulField x y) := by
   have hc {u : ℂ → EuclideanSpace ℝ (Fin 4)} (hu : ContDiff ℝ n u) (i : Fin 4) :
@@ -159,9 +163,9 @@ theorem contDiff_mulField {n : WithTop ℕ∞} (hx : ContDiff ℝ n x) (hy : Con
   refine (contDiff_piLp 2).2 fun i ↦ ?_
   fin_cases i <;> assumption
 
-/-- **The product of two holomorphic fields is holomorphic.** If `x` and `y` satisfy the
-holomorphicity rows `∂bar_a α = 0` of the vortex equation at `z`, so does their tensor product
-`mulField x y`, by the Leibniz rule for `∂bar`. -/
+/-- *The product of two holomorphic fields is holomorphic.* If {lean}`x` and {lean}`y` satisfy the
+holomorphicity rows $`\bar\partial_a \alpha = 0` of the vortex equation at {lean}`z`, so does their
+tensor product {lean}`mulField x y`, by the Leibniz rule for $`\bar\partial`. -/
 theorem equation_mulField_apply_one_eq_zero_and_apply_two_eq_zero {z : ℂ}
     (hxp : DifferentiableAt ℝ (fun w ↦ x w 2) z) (hxq : DifferentiableAt ℝ (fun w ↦ x w 3) z)
     (hyp : DifferentiableAt ℝ (fun w ↦ y w 2) z) (hyq : DifferentiableAt ℝ (fun w ↦ y w 3) z)
@@ -182,8 +186,8 @@ theorem equation_mulField_apply_one_eq_zero_and_apply_two_eq_zero {z : ℂ}
   push_cast
   ring
 
-/-- **The zero divisor of the product field.** The zero multiplicities of the section of
-`mulField x y` are the sums of those of `x` and `y`. -/
+/-- *The zero divisor of the product field.* The zero multiplicities of the section of
+{lean}`mulField x y` are the sums of those of {lean}`x` and {lean}`y`. -/
 theorem isZeroMultiplicity_sectionValue_mulField {m₁ m₂ : ℂ → ℕ}
     (h₁ : IsZeroMultiplicity (sectionValue x) m₁) (h₂ : IsZeroMultiplicity (sectionValue y) m₂) :
     IsZeroMultiplicity (sectionValue (mulField x y)) (m₁ + m₂) := by
@@ -195,11 +199,11 @@ end MulField
 
 variable {x y₁ y₂ : ℂ → EuclideanSpace ℝ (Fin 4)}
 
-/-- **Factoring a section through the product field.** Suppose the plane fields `y₁`, `y₂` and a
-third field `x` satisfy the two holomorphicity rows, with `C^k` connections (`1 ≤ k`) and
-differentiable section components. If the zero multiplicities of their sections are `m₁`, `m₂`
-and `m₁ + m₂`, respectively, then `α_x = h α_{y₁} α_{y₂}` for a nowhere-vanishing `C^k`
-function `h`. -/
+/-- *Factoring a section through the product field.* Suppose the plane fields {lean}`y₁`, {lean}`y₂`
+and a third field {lean}`x` satisfy the two holomorphicity rows, with $`C^k` connections
+($`1 \le k`) and differentiable section components. If the zero multiplicities of their sections are
+{lean}`m₁`, {lean}`m₂` and $`m_1 + m_2`, respectively, then
+$`\alpha_x = h \alpha_{y_1} \alpha_{y_2}` for a nowhere-vanishing $`C^k` function $`h`. -/
 theorem exists_contDiff_sectionValue_eq_mul_mul_of_add {k : ℕ∞} (hk : 1 ≤ k) {m₁ m₂ : ℂ → ℕ}
     (hxb₁ : ContDiff ℝ k (fun w ↦ x w 0)) (hxb₂ : ContDiff ℝ k (fun w ↦ x w 1))
     (hxp : Differentiable ℝ (fun w ↦ x w 2)) (hxq : Differentiable ℝ (fun w ↦ x w 3))

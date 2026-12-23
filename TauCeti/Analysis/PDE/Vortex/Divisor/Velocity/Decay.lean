@@ -18,87 +18,95 @@ import TauCeti.Analysis.PDE.Vortex.FramedGauge.WindowBound
 import TauCeti.Analysis.PDE.Vortex.ModulusBound
 import TauCeti.Analysis.Polynomial.Monic.OfCoeff
 import TauCeti.Analysis.SpecialFunctions.Exp.Shift
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Exponential decay of the gauge velocity and the kernel fields of the normalized plane vortices
 
-For `c ∈ ℂᵐ`, `m ≥ 1`, let `y_c` be the normalized plane vortex whose zero divisor has the
-symmetric coordinates `c` (`TauCeti.Vortex.normalizedVortex`). Its velocity in a direction
-`v ∈ ℂᵐ` splits as `∂_v y_c = E⁻¹ v + d₀ u_c(v)` into a kernel field of the gauge-fixed operator and
-an infinitesimal gauge transformation, whose phase is the gauge velocity `u_c(v)`
-(`TauCeti.Vortex.gaugeVelocity`,
-`TauCeti.Vortex.fderiv_normalizedVortex_eq_add_gaugeDirection_gaugeVelocity`).
-It is jointly smooth in `(c, v, z)` (`TauCeti.Vortex.contDiff_gaugeVelocity_uncurry`). This file
-proves that it decays exponentially at every rate below the vacuum mass `1 / 2`, with all its joint
-derivatives in `(c, v, z)`, uniformly over every bounded window of divisor coordinates and
-directions, collisions of zeros included: for every rate `κ < 1 / 2`,
+For $`c \in \mathbb{C}^m`, $`m \ge 1`, let $`y_c` be the normalized plane vortex whose zero divisor
+has the symmetric coordinates $`c` ({name}`TauCeti.Vortex.normalizedVortex`). Its velocity in a
+direction $`v \in \mathbb{C}^m` splits as $`\partial_v y_c = E^{-1} v + d_0 u_c(v)` into a kernel
+field of the gauge-fixed operator and an infinitesimal gauge transformation, whose phase is the
+gauge velocity $`u_c(v)` ({name}`TauCeti.Vortex.gaugeVelocity`,
+{name}`TauCeti.Vortex.fderiv_normalizedVortex_eq_add_gaugeDirection_gaugeVelocity`). It is jointly
+smooth in $`(c, v, z)` ({name}`TauCeti.Vortex.contDiff_gaugeVelocity_uncurry`). This file proves
+that it decays exponentially at every rate below the vacuum mass $`1 / 2`, with all its joint
+derivatives in $`(c, v, z)`, uniformly over every bounded window of divisor coordinates and
+directions, collisions of zeros included: for every rate $`\kappa < 1 / 2`,
 
-`‖Dⁿ u_c(v)(z)‖ ≤ K exp (-κ |z|)` for `‖(c, v)‖ ≤ r` and all `z ∈ ℂ`
+$`\|D^n u_c(v)(z)\| \le K \exp (-\kappa |z|)` for $`\|(c, v)\| \le r` and all $`z \in \mathbb{C}`
 
-(`TauCeti.Vortex.exists_norm_iteratedFDeriv_uncurry_gaugeVelocity_le_mul_exp`). Along a moving
-divisor `σ`, the gauge velocities of `∂_s σ` and `∂_t σ` are the coefficients of the gauge part of
-the defect of the moving vortices and of Taubes's first fast correction
-(`TauCeti.SeibergWitten.gaugeVelocityCorrection`), so these bounds are the pointwise input for the
-decay of that correction; its decay along `σ` also needs bounds on `σ` and its derivatives.
+({forward}`TauCeti.Vortex.exists_norm_iteratedFDeriv_uncurry_gaugeVelocity_le_mul_exp`). Along a
+moving divisor $`\sigma`, the gauge velocities of $`\partial_s \sigma` and $`\partial_t \sigma` are
+the coefficients of the gauge part of the defect of the moving vortices and of Taubes's first fast
+correction
+({name (scope := "TauCeti.Analysis.PDE.SeibergWitten.NormalModel.MovingVortex")}`TauCeti.SeibergWitten.gaugeVelocityCorrection`),
+so these bounds are the pointwise input for the decay of that correction; its decay along $`\sigma`
+also needs bounds on $`\sigma` and its derivatives.
 
-**The equation.** The gauge velocity solves the gauge Laplacian equation
-`d₀* d₀ u = -Δ u + (|α|² / 4) u = d₀* ∂_v y_c` (`TauCeti.Vortex.gaugeAdjoint_gaugeDirection`,
-`TauCeti.Vortex.gaugeAdjoint_gaugeDirection_gaugeVelocity`). Written as
-`Δ_z u = V u + Φ` in the variables `((c, v), z)`, its potential `V = |α|² / 4` tends to `1 / 4`,
-and its forcing `Φ = -d₀* ∂_v y_c` is computed from the velocity field
-`((c, v), z) ↦ ∂_v y_c(z)`. Since the reference field `x_ref` does not depend on `c`, that velocity
-field is the derivative of `(c, z) ↦ y_c(z) - x_ref(z)` in the direction `(v, 0)`, whose joint
-derivatives all decay like `exp (-κ |z|)` uniformly over bounded windows
-(`TauCeti.Vortex.`
-`exists_norm_iteratedFDeriv_uncurry_gaugeTransform_sub_referenceField_le_mul_exp_of_isBounded`),
+*The equation.* The gauge velocity solves the gauge Laplacian equation
+$`d_0^* d_0 u = -\Delta u + (|\alpha|^2 / 4) u = d_0^* \partial_v y_c`
+({name}`TauCeti.Vortex.gaugeAdjoint_gaugeDirection`,
+{name}`TauCeti.Vortex.gaugeAdjoint_gaugeDirection_gaugeVelocity`). Written as
+$`\Delta_z u = V u + \Phi` in the variables $`((c, v), z)`, its potential $`V = |\alpha|^2 / 4`
+tends to $`1 / 4`, and its forcing $`\Phi = -d_0^* \partial_v y_c` is computed from the velocity
+field $`((c, v), z) \mapsto \partial_v y_c(z)`. Since the reference field $`x_{\mathrm{ref}}` does
+not depend on $`c`, that velocity field is the derivative of
+$`(c, z) \mapsto y_c(z) - x_{\mathrm{ref}}(z)` in the direction $`(v, 0)`, whose joint derivatives
+all decay like $`\exp (-\kappa |z|)` uniformly over bounded windows (TauCeti.Vortex.
+{name (full := TauCeti.Vortex.exists_norm_iteratedFDeriv_uncurry_gaugeTransform_sub_referenceField_le_mul_exp_of_isBounded)}`exists_norm_iteratedFDeriv_uncurry_gaugeTransform_sub_referenceField_le_mul_exp_of_isBounded`),
 so the velocity field decays in the same way
-(`TauCeti.Vortex.exists_norm_iteratedFDeriv_uncurry_fderiv_normalizedVortex_le_mul_exp`).
-The coordinates of `y_c` have bounded joint derivatives
-(`TauCeti.Vortex.exists_norm_iteratedFDeriv_uncurry_normalizedVortex_le_of_isBounded`), so every
-joint derivative of `V` is bounded and every joint derivative of `Φ` decays.
+({forward}`TauCeti.Vortex.exists_norm_iteratedFDeriv_uncurry_fderiv_normalizedVortex_le_mul_exp`).
+The coordinates of $`y_c` have bounded joint derivatives
+({name}`TauCeti.Vortex.exists_norm_iteratedFDeriv_uncurry_normalizedVortex_le_of_isBounded`), so
+every joint derivative of $`V` is bounded and every joint derivative of $`\Phi` decays.
 
-**The decay.** Outside a disc that is uniform over the window, `V ≥ a²` for a rate `κ < a < 1 / 2`,
-since the roots of the monic polynomials stay in a fixed disc
-(`TauCeti.Vortex.exists_forall_lt_normSq_of_forall_mem_norm_le`). The forced exterior comparison
-principle (`TauCeti.norm_le_mul_exp_add_div_mul_exp_of_norm_laplacian_sub_smul_le`), with the
-supremum of `u` on a sphere bounded by compactness and `u → 0` at infinity
-(`TauCeti.Vortex.tendsto_gaugeVelocity`), makes `u` itself decay uniformly. The estimate for all
-joint derivatives of families of solutions of linear screened equations
-(`TauCeti.exists_forall_norm_iteratedFDeriv_le_mul_exp_of_laplacian_eq_smul_add`) then gives the
-decay of every joint derivative outside the disc, and smoothness bounds them on the compact rest
-(`TauCeti.exists_forall_norm_iteratedFDeriv_le_mul_exp_of_le_norm`).
+*The decay.* Outside a disc that is uniform over the window, $`V \ge a^2` for a rate
+$`\kappa < a < 1 / 2`, since the roots of the monic polynomials stay in a fixed disc
+({name}`TauCeti.Vortex.exists_forall_lt_normSq_of_forall_mem_norm_le`). The forced exterior
+comparison principle
+({name}`TauCeti.norm_le_mul_exp_add_div_mul_exp_of_norm_laplacian_sub_smul_le`), with the supremum
+of $`u` on a sphere bounded by compactness and $`u \to 0` at infinity
+({name}`TauCeti.Vortex.tendsto_gaugeVelocity`), makes $`u` itself decay uniformly. The estimate for
+all joint derivatives of families of solutions of linear screened equations
+({name}`TauCeti.exists_forall_norm_iteratedFDeriv_le_mul_exp_of_laplacian_eq_smul_add`) then gives
+the decay of every joint derivative outside the disc, and smoothness bounds them on the compact rest
+({name}`TauCeti.exists_forall_norm_iteratedFDeriv_le_mul_exp_of_le_norm`).
 
-**The kernel fields.** The kernel field `E_c⁻¹ v = ∂_v y_c - d₀ u_c(v)`
-(`TauCeti.Vortex.normalizedVortexKernelEquiv`) is the velocity minus the infinitesimal gauge
-transformation of the gauge velocity, whose coordinates are `-∂_s u`, `-∂_t u`, `-u y₃` and `u y₂`.
-The partial derivatives of `u` in `z` are joint derivatives of one more order, and the coordinates
-of `y_c` have bounded joint derivatives, so the kernel fields decay in the same way: for every rate
-`κ < 1 / 2`,
+*The kernel fields.* The kernel field $`E_c^{-1} v = \partial_v y_c - d_0 u_c(v)`
+({name}`TauCeti.Vortex.normalizedVortexKernelEquiv`) is the velocity minus the infinitesimal gauge
+transformation of the gauge velocity, whose coordinates are $`-\partial_s u`, $`-\partial_t u`,
+$`-u y_3` and $`u y_2`. The partial derivatives of $`u` in $`z` are joint derivatives of one more
+order, and the coordinates of $`y_c` have bounded joint derivatives, so the kernel fields decay in
+the same way: for every rate $`\kappa < 1 / 2`,
 
-`‖Dⁿ (E_c⁻¹ v)(z)‖ ≤ K exp (-κ |z|)` for `‖(c, v)‖ ≤ r` and all `z ∈ ℂ`
+$`\|D^n (E_c^{-1} v)(z)\| \le K \exp (-\kappa |z|)` for $`\|(c, v)\| \le r` and all
+$`z \in \mathbb{C}`
 
-(`TauCeti.Vortex.exists_norm_iteratedFDeriv_uncurry_normalizedVortexKernelEquiv_symm_le_mul_exp`).
-Along a moving divisor `σ`, the kernel field with divisor coordinates `∂_s σ + i ∂_t σ` is the slow
-defect of the corrected moving vortices, so these bounds are the pointwise input for its
-square-integrability.
+({forward}`TauCeti.Vortex.exists_norm_iteratedFDeriv_uncurry_normalizedVortexKernelEquiv_symm_le_mul_exp`).
+Along a moving divisor $`\sigma`, the kernel field with divisor coordinates
+$`\partial_s \sigma + i \partial_t \sigma` is the slow defect of the corrected moving vortices, so
+these bounds are the pointwise input for its square-integrability.
 
 ## Main results
 
-* `TauCeti.Vortex.exists_norm_iteratedFDeriv_uncurry_gaugeVelocity_le_mul_exp`: uniform
-  exponential decay of all joint derivatives of the gauge velocity of the normalized vortices
-  over bounded windows; `TauCeti.Vortex.isBigO_iteratedFDeriv_uncurry_gaugeVelocity` is its big-`O`
-  form, with `TauCeti.Vortex.contDiff_uncurry_gaugeVelocity` the smoothness of
-  `((c, v), z) ↦ u_c(v)(z)`.
-* `TauCeti.Vortex.exists_norm_iteratedFDeriv_uncurry_fderiv_normalizedVortex_le_mul_exp`: the
-  same for the velocity `∂_v y_c` of the normalized vortices.
-* `TauCeti.Vortex.exists_norm_iteratedFDeriv_uncurry_normalizedVortexKernelEquiv_symm_le_mul_exp`:
-  the same for the kernel fields `E_c⁻¹ v`.
+* {forward}`TauCeti.Vortex.exists_norm_iteratedFDeriv_uncurry_gaugeVelocity_le_mul_exp`: uniform
+  exponential decay of all joint derivatives of the gauge velocity of the normalized vortices over
+  bounded windows; {forward}`TauCeti.Vortex.isBigO_iteratedFDeriv_uncurry_gaugeVelocity` is its
+  big-$`O` form, with {forward}`TauCeti.Vortex.contDiff_uncurry_gaugeVelocity` the smoothness of
+  $`((c, v), z) \mapsto u_c(v)(z)`.
+* {forward}`TauCeti.Vortex.exists_norm_iteratedFDeriv_uncurry_fderiv_normalizedVortex_le_mul_exp`:
+  the same for the velocity $`\partial_v y_c` of the normalized vortices.
+* {forward}`TauCeti.Vortex.exists_norm_iteratedFDeriv_uncurry_normalizedVortexKernelEquiv_symm_le_mul_exp`:
+  the same for the kernel fields $`E_c^{-1} v`.
 
 ## References
 
-* C. H. Taubes, *Gr ⇒ SW: From pseudo-holomorphic curves to Seiberg–Witten solutions*,
+* C. H. Taubes, _Gr ⇒ SW: From pseudo-holomorphic curves to Seiberg–Witten solutions_,
   J. Differential Geom. 51 (1999), 203–334.
-* A. Jaffe and C. H. Taubes, *Vortices and Monopoles*, Progress in Physics 2, Birkhäuser, 1980,
+* A. Jaffe and C. H. Taubes, _Vortices and Monopoles_, Progress in Physics 2, Birkhäuser, 1980,
   Chapter III.
 -/
 
@@ -116,12 +124,12 @@ variable {m : ℕ}
 
 /-! ### The velocity field of the normalized vortices -/
 
-/-- The projection `((c, v), z) ↦ (c, z)`. -/
+/-- The projection $`((c, v), z) \mapsto (c, z)`. -/
 private def coeffPointL (m : ℕ) : ((Fin m → ℂ) × (Fin m → ℂ)) × ℂ →L[ℝ] (Fin m → ℂ) × ℂ :=
   ((ContinuousLinearMap.fst ℝ _ _).comp (ContinuousLinearMap.fst ℝ _ _)).prod
     (ContinuousLinearMap.snd ℝ _ _)
 
-/-- The projection `((c, v), z) ↦ v`. -/
+/-- The projection $`((c, v), z) \mapsto v`. -/
 private def directionL (m : ℕ) : ((Fin m → ℂ) × (Fin m → ℂ)) × ℂ →L[ℝ] (Fin m → ℂ) :=
   (ContinuousLinearMap.snd ℝ _ _).comp (ContinuousLinearMap.fst ℝ _ _)
 
@@ -140,15 +148,15 @@ private theorem norm_coeffPointL_le : ‖coeffPointL m‖ ≤ 1 :=
     simp only [coeffPointL_apply, Prod.norm_def, one_mul]
     exact max_le_max (norm_fst_le w.1) le_rfl
 
-/-- The difference `y_c(z) - x_ref(z)` of the normalized vortex and a reference field, which does
-not depend on `c`. -/
+/-- The difference $`y_c(z) - x_{\mathrm{ref}}(z)` of the normalized vortex and a reference field,
+which does not depend on $`c`. -/
 private def vortexDefect (m : ℕ) (q : (Fin m → ℂ) × ℂ) : EuclideanSpace ℝ (Fin 4) :=
   normalizedVortex q.1 q.2 - referenceField default m q.2
 
 private theorem contDiff_vortexDefect : ContDiff ℝ ∞ (vortexDefect m) :=
   contDiff_normalizedVortex_uncurry.sub ((contDiff_referenceField default m).comp contDiff_snd)
 
-/-- Restriction of a linear map on `ℂᵐ × ℂ` to the first factor. -/
+/-- Restriction of a linear map on $`\mathbb{C}^m \times \mathbb{C}` to the first factor. -/
 private def restrictCoeffL (m : ℕ) :
     ((Fin m → ℂ) × ℂ →L[ℝ] EuclideanSpace ℝ (Fin 4)) →L[ℝ]
       (Fin m → ℂ) →L[ℝ] EuclideanSpace ℝ (Fin 4) :=
@@ -160,8 +168,9 @@ private theorem restrictCoeffL_apply_apply (T : (Fin m → ℂ) × ℂ →L[ℝ]
     (v : Fin m → ℂ) : restrictCoeffL m T v = T (v, 0) :=
   rfl
 
-/-- **The velocity field** `((c, v), z) ↦ ∂_v y_c(z)` of the normalized vortices, written through
-the joint derivative of `vortexDefect` (`fderiv_normalizedVortex_eq_velocityField`). -/
+/-- *The velocity field* $`((c, v), z) \mapsto \partial_v y_c(z)` of the normalized vortices,
+written through the joint derivative of {name}`vortexDefect`
+({forward}`TauCeti.Vortex.fderiv_normalizedVortex_eq_velocityField`). -/
 private def velocityField (m : ℕ) (w : ((Fin m → ℂ) × (Fin m → ℂ)) × ℂ) :
     EuclideanSpace ℝ (Fin 4) :=
   restrictCoeffL m (fderiv ℝ (vortexDefect m) (coeffPointL m w)) (directionL m w)
@@ -171,7 +180,7 @@ private theorem contDiff_velocityField : ContDiff ℝ ∞ (velocityField m) :=
     ((((contDiff_vortexDefect).fderiv_right (m := ∞) le_rfl).comp
       (coeffPointL m).contDiff).prodMk (directionL m).contDiff)
 
-/-- The velocity `∂_v y_c(z)` of the normalized vortices is the velocity field. -/
+/-- The velocity $`\partial_v y_c(z)` of the normalized vortices is the velocity field. -/
 private theorem fderiv_normalizedVortex_eq_velocityField (c v : Fin m → ℂ) (z : ℂ) :
     fderiv ℝ (fun c' ↦ normalizedVortex c' z) c v = velocityField m ((c, v), z) := by
   have hsplit : (fun c' ↦ normalizedVortex c' z) =
@@ -185,30 +194,31 @@ private theorem fderiv_normalizedVortex_eq_velocityField (c v : Fin m → ℂ) (
 
 /-! ### The gauge Laplacian equation of the gauge velocity -/
 
-/-- The gauge velocity as a function of `((c, v), z)`. -/
+/-- The gauge velocity as a function of $`((c, v), z)`. -/
 private def gaugeVelocityField (hm : 0 < m) (w : ((Fin m → ℂ) × (Fin m → ℂ)) × ℂ) : ℝ :=
   gaugeVelocity hm w.1.1 w.1.2 w.2
 
-/-- The gauge velocity `((c, v), z) ↦ u_c(v)(z)` is smooth
-(`TauCeti.Vortex.contDiff_gaugeVelocity_uncurry`, regrouped). -/
+/-- The gauge velocity $`((c, v), z) \mapsto u_c(v)(z)` is smooth
+({name}`TauCeti.Vortex.contDiff_gaugeVelocity_uncurry`, regrouped). -/
 theorem contDiff_uncurry_gaugeVelocity (hm : 0 < m) :
     ContDiff ℝ ∞ fun w : ((Fin m → ℂ) × (Fin m → ℂ)) × ℂ ↦ gaugeVelocity hm w.1.1 w.1.2 w.2 :=
   (contDiff_gaugeVelocity_uncurry (hm := hm)).comp
     ((contDiff_fst.comp contDiff_fst).prodMk ((contDiff_snd.comp contDiff_fst).prodMk contDiff_snd))
 
-/-- The potential `p² + q² = |α|² / 4` of the normalized vortex `y_c`, at `((c, v), z)`. -/
+/-- The potential $`p^2 + q^2 = |\alpha|^2 / 4` of the normalized vortex $`y_c`, at $`((c, v), z)`.
+-/
 private def potentialField (m : ℕ) (w : ((Fin m → ℂ) × (Fin m → ℂ)) × ℂ) : ℝ :=
   normalizedVortex w.1.1 w.2 2 ^ 2 + normalizedVortex w.1.1 w.2 3 ^ 2
 
-/-- The forcing `-d₀* ∂_v y_c` of the gauge Laplacian equation, through the joint derivative of
-the velocity field. -/
+/-- The forcing $`-d_0^* \partial_v y_c` of the gauge Laplacian equation, through the joint
+derivative of the velocity field. -/
 private def forcingField (m : ℕ) (w : ((Fin m → ℂ) × (Fin m → ℂ)) × ℂ) : ℝ :=
   -(fderiv ℝ (velocityField m) w (0, 1) 0 + fderiv ℝ (velocityField m) w (0, I) 1 +
     normalizedVortex w.1.1 w.2 2 * velocityField m w 3 -
     normalizedVortex w.1.1 w.2 3 * velocityField m w 2)
 
-/-- **The gauge Laplacian equation.** The gauge velocity solves
-`Δ_z u = (p² + q²) u - d₀* ∂_v y_c`. -/
+/-- *The gauge Laplacian equation.* The gauge velocity solves
+$`\Delta_z u = (p^2 + q^2) u - d_0^* \partial_v y_c`. -/
 private theorem laplacian_gaugeVelocityField (hm : 0 < m)
     (w : ((Fin m → ℂ) × (Fin m → ℂ)) × ℂ) :
     Δ (fun y ↦ gaugeVelocityField hm (w.1, y)) w.2 =
@@ -232,8 +242,9 @@ private theorem laplacian_gaugeVelocityField (hm : 0 < m)
 
 /-! ### Bounds on the coefficients of the equation -/
 
-/-- Bounds on a function of `(c, z)` over `‖c‖ ≤ s` give the same bounds on its precomposition
-with `((c, v), z) ↦ (c, z)` over `‖(c, v)‖ ≤ s`, since that projection has norm at most one. -/
+/-- Bounds on a function of $`(c, z)` over $`\|c\| \le s` give the same bounds on its precomposition
+with $`((c, v), z) \mapsto (c, z)` over $`\|(c, v)\| \le s`, since that projection has norm at most
+one. -/
 private theorem isBigO_iteratedFDeriv_comp_coeffPointL {F' : Type*} [NormedAddCommGroup F']
     [NormedSpace ℝ F'] {f : (Fin m → ℂ) × ℂ → F'} (hf : ContDiff ℝ ∞ f) {s K : ℝ} {i : ℕ}
     {ρ : ℂ → ℝ} (hρ : ∀ z, 0 ≤ ρ z)
@@ -250,7 +261,7 @@ private theorem isBigO_iteratedFDeriv_comp_coeffPointL {F' : Type*} [NormedAddCo
         rw [mul_one]
         exact h _ ((norm_fst_le w.1).trans hw) _
 
-/-- The direction `((c, v), z) ↦ v` has bounded derivatives over `‖(c, v)‖ ≤ s`. -/
+/-- The direction $`((c, v), z) \mapsto v` has bounded derivatives over $`\|(c, v)\| \le s`. -/
 private theorem isBigO_iteratedFDeriv_directionL {s : ℝ} (i : ℕ) :
     iteratedFDeriv ℝ i (directionL m) =O[𝓟 {w | ‖w.1‖ ≤ s}] fun _ ↦ (1 : ℝ) := by
   rcases i with _ | _ | i
@@ -268,15 +279,16 @@ private theorem isBigO_iteratedFDeriv_directionL {s : ℝ} (i : ℕ) :
     simp
 
 /-- The difference of the normalized vortices and the reference field, in the form of
-`exists_norm_iteratedFDeriv_uncurry_gaugeTransform_sub_referenceField_le_mul_exp_of_isBounded`. -/
+{name}`exists_norm_iteratedFDeriv_uncurry_gaugeTransform_sub_referenceField_le_mul_exp_of_isBounded`.
+-/
 private theorem vortexDefect_eq :
     vortexDefect m = fun q ↦ (gaugeTransform (polynomialGauge q.1)
       (polynomialVortex (monicOfCoeff q.1)) - referenceField default m) q.2 := by
   funext q
   simp [vortexDefect, normalizedVortex_def]
 
-/-- **The velocity field decays.** Over `‖(c, v)‖ ≤ s`, every joint derivative of
-`((c, v), z) ↦ ∂_v y_c(z)` is `O(exp (-κ |z|))` for `0 ≤ κ < 1 / 2`. -/
+/-- *The velocity field decays.* Over $`\|(c, v)\| \le s`, every joint derivative of
+$`((c, v), z) \mapsto \partial_v y_c(z)` is $`O(\exp (-\kappa |z|))` for $`0 \le \kappa < 1 / 2`. -/
 private theorem isBigO_iteratedFDeriv_velocityField (hm : 0 < m) (s : ℝ) {κ : ℝ} (hκ₀ : 0 ≤ κ)
     (hκ : κ < 1 / 2) (i : ℕ) :
     iteratedFDeriv ℝ i (velocityField m) =O[𝓟 {w | ‖w.1‖ ≤ s}]
@@ -302,10 +314,11 @@ private theorem isBigO_iteratedFDeriv_velocityField (hm : 0 < m) (s : ℝ) {κ :
   rw [hΨ]
   exact h.trans (isBigO_of_le _ fun y ↦ by rw [mul_one])
 
-/-- **Uniform exponential decay of all joint derivatives of the velocity.** Let `m ≥ 1`. For every
-radius `r`, order `n` and rate `κ < 1 / 2` there is a constant `K` such that the joint derivative of
-order `n` in `(c, v, z)` of the velocity `∂_v y_c(z)` of the normalized plane vortices satisfies
-`‖Dⁿ ∂_v y_c(z)‖ ≤ K exp (-κ |z|)` for all `‖(c, v)‖ ≤ r` and all `z ∈ ℂ`. -/
+/-- *Uniform exponential decay of all joint derivatives of the velocity.* Let $`m \ge 1`. For every
+radius {lean}`r`, order {lean}`n` and rate $`\kappa < 1 / 2` there is a constant $`K` such that the
+joint derivative of order {lean}`n` in $`(c, v, z)` of the velocity $`\partial_v y_c(z)` of the
+normalized plane vortices satisfies $`\|D^n \partial_v y_c(z)\| \le K \exp (-\kappa |z|)` for all
+$`\|(c, v)\| \le r` and all $`z \in \mathbb{C}`. -/
 theorem exists_norm_iteratedFDeriv_uncurry_fderiv_normalizedVortex_le_mul_exp (hm : 0 < m)
     (r : ℝ) (n : ℕ) {κ : ℝ} (hκ : κ < 1 / 2) :
     ∃ K, ∀ p : (Fin m → ℂ) × (Fin m → ℂ), ‖p‖ ≤ r → ∀ z : ℂ,
@@ -352,7 +365,7 @@ private theorem contDiff_normalizedVortex_coord (k : Fin 4) :
 private theorem contDiff_potentialField : ContDiff ℝ ∞ (potentialField m) :=
   ((contDiff_normalizedVortex_coord 2).pow 2).add ((contDiff_normalizedVortex_coord 3).pow 2)
 
-/-- **The potential has bounded derivatives.** -/
+/-- *The potential has bounded derivatives.* -/
 private theorem isBigO_iteratedFDeriv_potentialField (hm : 0 < m) (s : ℝ) (i : ℕ) :
     iteratedFDeriv ℝ i (potentialField m) =O[𝓟 {w | ‖w.1‖ ≤ s}] fun _ ↦ (1 : ℝ) := by
   have hsq (k : Fin 4) : iteratedFDeriv ℝ i
@@ -408,10 +421,10 @@ private theorem contDiff_velocityField_coord (k : Fin 4) :
   simpa only [Function.comp_def, PiLp.proj_apply] using
     (EuclideanSpace.proj k : EuclideanSpace ℝ (Fin 4) →L[ℝ] ℝ).contDiff.comp contDiff_velocityField
 
-/-- The direction `(0, 1)` of the point. -/
+/-- The direction $`(0, 1)` of the point. -/
 private abbrev pointDir₁ (m : ℕ) : ((Fin m → ℂ) × (Fin m → ℂ)) × ℂ := (0, 1)
 
-/-- The direction `(0, i)` of the point. -/
+/-- The direction $`(0, i)` of the point. -/
 private abbrev pointDirI (m : ℕ) : ((Fin m → ℂ) × (Fin m → ℂ)) × ℂ := (0, I)
 
 private theorem forcingField_eq : forcingField m = -fun w ↦
@@ -427,8 +440,9 @@ private theorem contDiff_forcingField : ContDiff ℝ ∞ (forcingField m) := by
       ((contDiff_normalizedVortex_coord 2).mul (contDiff_velocityField_coord 3))).sub
         ((contDiff_normalizedVortex_coord 3).mul (contDiff_velocityField_coord 2))).neg
 
-/-- **The forcing decays.** Over `‖(c, v)‖ ≤ s`, every joint derivative of the forcing
-`-d₀* ∂_v y_c` of the gauge Laplacian equation is `O(exp (-κ |z|))` for `0 ≤ κ < 1 / 2`. -/
+/-- *The forcing decays.* Over $`\|(c, v)\| \le s`, every joint derivative of the forcing
+$`-d_0^* \partial_v y_c` of the gauge Laplacian equation is $`O(\exp (-\kappa |z|))` for
+$`0 \le \kappa < 1 / 2`. -/
 private theorem isBigO_iteratedFDeriv_forcingField (hm : 0 < m) (s : ℝ) {κ : ℝ} (hκ₀ : 0 ≤ κ)
     (hκ : κ < 1 / 2) (i : ℕ) :
     iteratedFDeriv ℝ i (forcingField m) =O[𝓟 {w | ‖w.1‖ ≤ s}]
@@ -471,11 +485,12 @@ private theorem isBigO_iteratedFDeriv_forcingField (hm : 0 < m) (s : ℝ) {κ : 
 
 /-! ### Decay of the gauge velocity -/
 
-/-- **The gauge velocity decays, uniformly over a window.** If the potential is at least `a²` at
-distance more than `R` and the forcing is at most `B exp (-κ |z|)`, with `0 < κ < a`, then the
-gauge velocity is at most a constant times `exp (-κ |z|)` at distance at least `R`, uniformly over
-`‖(c, v)‖ ≤ s`: the forced exterior comparison principle applies to each gauge velocity, which
-tends to zero at infinity, with its supremum on the sphere of radius `R` bounded by compactness. -/
+/-- *The gauge velocity decays, uniformly over a window.* If the potential is at least $`a^2` at
+distance more than {lean}`R` and the forcing is at most $`B \exp (-\kappa |z|)`, with
+$`0 < \kappa < a`, then the gauge velocity is at most a constant times $`\exp (-\kappa |z|)` at
+distance at least {lean}`R`, uniformly over $`\|(c, v)\| \le s`: the forced exterior comparison
+principle applies to each gauge velocity, which tends to zero at infinity, with its supremum on the
+sphere of radius {lean}`R` bounded by compactness. -/
 private theorem exists_norm_gaugeVelocityField_le_mul_exp (hm : 0 < m) {s a κ R B : ℝ}
     (hκ : 0 < κ) (hκa : κ < a) (hR : 0 < R)
     (hVa : ∀ w : ((Fin m → ℂ) × (Fin m → ℂ)) × ℂ, ‖w.1‖ ≤ s → R < ‖w.2‖ →
@@ -509,9 +524,9 @@ private theorem exists_norm_gaugeVelocityField_le_mul_exp (hm : 0 < m) {s a κ R
   rw [exp_neg_mul_sub]
   ring
 
-/-- **The potential is screening outside a disc.** For `0 ≤ a < 1 / 2` there is a radius
-outside which the potential `|α|² / 4` of the normalized vortices exceeds `a²`, uniformly over
-`‖(c, v)‖ ≤ s`, since the roots of the monic polynomials have norm less than `s + 1`. -/
+/-- *The potential is screening outside a disc.* For $`0 \le a < 1 / 2` there is a radius outside
+which the potential $`|\alpha|^2 / 4` of the normalized vortices exceeds $`a^2`, uniformly over
+$`\|(c, v)\| \le s`, since the roots of the monic polynomials have norm less than $`s + 1`. -/
 private theorem exists_forall_sq_le_potentialField (hm : 0 < m) (s : ℝ) {a : ℝ} (ha₀ : 0 ≤ a)
     (ha : a < 1 / 2) :
     ∃ R, ∀ w : ((Fin m → ℂ) × (Fin m → ℂ)) × ℂ, ‖w.1‖ ≤ s → R < ‖w.2‖ →
@@ -527,11 +542,12 @@ private theorem exists_forall_sq_le_potentialField (hm : 0 < m) (s : ℝ) {a : �
   have := norm_lt_of_isRoot_monicOfCoeff w.1.1 (_root_.Polynomial.isRoot_of_mem_roots hb)
   linarith [norm_fst_le w.1]
 
-/-- **Uniform exponential decay of all joint derivatives of the gauge velocity.** Let `m ≥ 1`.
-For every radius `r`, order `n` and rate `κ < 1 / 2` there is a constant `K` such that the joint
-derivative of order `n` in `(c, v, z)` of the gauge velocity `u_c(v)(z)` of the normalized plane
-vortices (`TauCeti.Vortex.gaugeVelocity`) satisfies
-`‖Dⁿ u_c(v)(z)‖ ≤ K exp (-κ |z|)` for all `‖(c, v)‖ ≤ r` and all `z ∈ ℂ`. -/
+/-- *Uniform exponential decay of all joint derivatives of the gauge velocity.* Let $`m \ge 1`. For
+every radius {lean}`r`, order {lean}`n` and rate $`\kappa < 1 / 2` there is a constant $`K` such
+that the joint derivative of order {lean}`n` in $`(c, v, z)` of the gauge velocity $`u_c(v)(z)` of
+the normalized plane vortices ({name}`TauCeti.Vortex.gaugeVelocity`) satisfies
+$`\|D^n u_c(v)(z)\| \le K \exp (-\kappa |z|)` for all $`\|(c, v)\| \le r` and all
+$`z \in \mathbb{C}`. -/
 theorem exists_norm_iteratedFDeriv_uncurry_gaugeVelocity_le_mul_exp (hm : 0 < m) (r : ℝ) (n : ℕ)
     {κ : ℝ} (hκ : κ < 1 / 2) :
     ∃ K, ∀ p : (Fin m → ℂ) × (Fin m → ℂ), ‖p‖ ≤ r → ∀ z : ℂ,
@@ -585,9 +601,9 @@ theorem exists_norm_iteratedFDeriv_uncurry_gaugeVelocity_le_mul_exp (hm : 0 < m)
 
 /-! ### Decay of the kernel fields -/
 
-/-- The gauge velocity `((c, v), z) ↦ u_c(v)(z)` decays with its derivatives, over every window
-`‖(c, v)‖ ≤ s`: the big-`O` form of
-`TauCeti.Vortex.exists_norm_iteratedFDeriv_uncurry_gaugeVelocity_le_mul_exp`. -/
+/-- The gauge velocity $`((c, v), z) \mapsto u_c(v)(z)` decays with its derivatives, over every
+window $`\|(c, v)\| \le s`: the big-$`O` form of
+{name}`TauCeti.Vortex.exists_norm_iteratedFDeriv_uncurry_gaugeVelocity_le_mul_exp`. -/
 theorem isBigO_iteratedFDeriv_uncurry_gaugeVelocity (hm : 0 < m) (s : ℝ) {κ : ℝ}
     (hκ : κ < 1 / 2) (i : ℕ) :
     iteratedFDeriv ℝ i (fun w : ((Fin m → ℂ) × (Fin m → ℂ)) × ℂ ↦
@@ -613,9 +629,9 @@ private theorem isBigO_iteratedFDeriv_fderiv_gaugeVelocityField_apply (hm : 0 < 
       ((isBigO_of_le _ fun w ↦ norm_iteratedFDeriv_fderiv.le).trans
         (isBigO_iteratedFDeriv_uncurry_gaugeVelocity hm s hκ (i + 1)))
 
-/-- The four coordinates of `-d₀ u_c(v)` at `z`, as a function of `((c, v), z)`: the partial
-derivatives of the gauge velocity in `z`, read on its joint derivative in the directions `(0, 1)`
-and `(0, i)`, and the products `u y₃` and `-u y₂` with the section of `y_c`. -/
+/-- The four coordinates of $`-d_0 u_c(v)` at $`z`, as a function of $`((c, v), z)`: the partial
+derivatives of the gauge velocity in $`z`, read on its joint derivative in the directions $`(0, 1)`
+and $`(0, i)`, and the products $`u y_3` and $`-u y_2` with the section of $`y_c`. -/
 private def gaugePartField (hm : 0 < m) (w : ((Fin m → ℂ) × (Fin m → ℂ)) × ℂ) :
     EuclideanSpace ℝ (Fin 4) :=
   fderiv ℝ (gaugeVelocityField hm) w (pointDir₁ m) • EuclideanSpace.single 0 1 +
@@ -631,8 +647,8 @@ private theorem contDiff_gaugePartField (hm : 0 < m) : ContDiff ℝ ∞ (gaugePa
     (((contDiff_uncurry_gaugeVelocity hm).mul (contDiff_normalizedVortex_coord 2)).smul
       contDiff_const)
 
-/-- **The gauge part decays.** Over `‖(c, v)‖ ≤ s`, every joint derivative of the coordinates of
-`-d₀ u_c(v)` is `O(exp (-κ |z|))` for `κ < 1 / 2`. -/
+/-- *The gauge part decays.* Over $`\|(c, v)\| \le s`, every joint derivative of the coordinates of
+$`-d_0 u_c(v)` is $`O(\exp (-\kappa |z|))` for $`\kappa < 1 / 2`. -/
 private theorem isBigO_iteratedFDeriv_gaugePartField (hm : 0 < m) (s : ℝ) {κ : ℝ}
     (hκ : κ < 1 / 2) (i : ℕ) :
     iteratedFDeriv ℝ i (gaugePartField hm) =O[𝓟 {w | ‖w.1‖ ≤ s}]
@@ -664,8 +680,8 @@ private theorem isBigO_iteratedFDeriv_gaugePartField (hm : 0 < m) (s : ℝ) {κ 
     (hc hg₄ 3) (mod_cast le_top) h₁₂₃
       (hg₄.isBigO_iteratedFDeriv_smul_const (mod_cast le_top) (hprod 2) _)
 
-/-- **The kernel fields in coordinates.** The kernel field `E_c⁻¹ v = ∂_v y_c - d₀ u_c(v)` at `z` is
-the velocity field plus the coordinates `gaugePartField` of `-d₀ u_c(v)`. -/
+/-- *The kernel fields in coordinates.* The kernel field $`E_c^{-1} v = \partial_v y_c - d_0 u_c(v)`
+at $`z` is the velocity field plus the coordinates {name}`gaugePartField` of $`-d_0 u_c(v)`. -/
 private theorem normalizedVortexKernelEquiv_symm_apply_eq (hm : 0 < m)
     (w : ((Fin m → ℂ) × (Fin m → ℂ)) × ℂ) :
     ((normalizedVortexKernelEquiv hm w.1.1).symm w.1.2 : ℂ → EuclideanSpace ℝ (Fin 4)) w.2 =
@@ -684,8 +700,8 @@ private theorem normalizedVortexKernelEquiv_symm_apply_eq (hm : 0 < m)
     simp [gaugeDirection_apply_zero, gaugeDirection_apply_one, gaugeDirection_apply_two,
       gaugeDirection_apply_three, hslice, gaugeVelocityField, gaugePartField, sub_eq_add_neg]
 
-/-- **The kernel fields decay.** Over `‖(c, v)‖ ≤ s`, every joint derivative of
-`((c, v), z) ↦ (E_c⁻¹ v)(z)` is `O(exp (-κ |z|))` for `0 ≤ κ < 1 / 2`. -/
+/-- *The kernel fields decay.* Over $`\|(c, v)\| \le s`, every joint derivative of
+$`((c, v), z) \mapsto (E_c^{-1} v)(z)` is $`O(\exp (-\kappa |z|))` for $`0 \le \kappa < 1 / 2`. -/
 private theorem isBigO_iteratedFDeriv_normalizedVortexKernelEquiv_symm (hm : 0 < m) (s : ℝ)
     {κ : ℝ} (hκ₀ : 0 ≤ κ) (hκ : κ < 1 / 2) (i : ℕ) :
     iteratedFDeriv ℝ i (fun w : ((Fin m → ℂ) × (Fin m → ℂ)) × ℂ ↦
@@ -696,12 +712,13 @@ private theorem isBigO_iteratedFDeriv_normalizedVortexKernelEquiv_symm (hm : 0 <
     (mod_cast le_top) (isBigO_iteratedFDeriv_velocityField hm s hκ₀ hκ i)
     (isBigO_iteratedFDeriv_gaugePartField hm s hκ i)
 
-/-- **Uniform exponential decay of all joint derivatives of the kernel fields.** Let `m ≥ 1`. For
-every radius `r`, order `n` and rate `κ < 1 / 2` there is a constant `K` such that the joint
-derivative of order `n` in `(c, v, z)` of the kernel field `E_c⁻¹ v` of the gauge-fixed operator at
-the normalized vortex `y_c` (`TauCeti.Vortex.normalizedVortexKernelEquiv`) satisfies
-`‖Dⁿ (E_c⁻¹ v)(z)‖ ≤ K exp (-κ |z|)` for all `‖(c, v)‖ ≤ r` and all `z ∈ ℂ`, collisions of zeros
-included. -/
+/-- *Uniform exponential decay of all joint derivatives of the kernel fields.* Let $`m \ge 1`. For
+every radius {lean}`r`, order {lean}`n` and rate $`\kappa < 1 / 2` there is a constant $`K` such
+that the joint derivative of order {lean}`n` in $`(c, v, z)` of the kernel field $`E_c^{-1} v` of
+the gauge-fixed operator at the normalized vortex $`y_c`
+({name}`TauCeti.Vortex.normalizedVortexKernelEquiv`) satisfies
+$`\|D^n (E_c^{-1} v)(z)\| \le K \exp (-\kappa |z|)` for all $`\|(c, v)\| \le r` and all
+$`z \in \mathbb{C}`, collisions of zeros included. -/
 theorem exists_norm_iteratedFDeriv_uncurry_normalizedVortexKernelEquiv_symm_le_mul_exp
     (hm : 0 < m) (r : ℝ) (n : ℕ) {κ : ℝ} (hκ : κ < 1 / 2) :
     ∃ K, ∀ p : (Fin m → ℂ) × (Fin m → ℂ), ‖p‖ ≤ r → ∀ z : ℂ,

@@ -11,65 +11,73 @@ import TauCeti.Analysis.Sobolev.BesselPotential.Embedding
 import TauCeti.Analysis.Sobolev.BesselPotential.PowerSeries
 import TauCeti.Analysis.SpecialFunctions.Complex.Circle.Lp
 import TauCeti.MeasureTheory.Measure.OpenPos
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The exponential map of the Sobolev framed gauge group
 
-For a real order `s > 1`, the Sobolev framed gauge group `G_s` (`sobolevGaugeGroup`) consists of
-the continuous circle-valued maps `u` on the plane with `u - 1 ∈ H^s(ℂ; ℂ)`. This file studies the
-exponential `f ↦ exp (i f)` on continuous real phases `f ∈ H^s(ℂ; ℝ)`, and proves the
-ingredients of a chart of `G_s` at the identity modelled on `H^s(ℂ; ℝ)`.
+For a real order $`s > 1`, the Sobolev framed gauge group $`G_s`
+({forward_lean (ns := TauCeti.Vortex)}`sobolevGaugeGroup`) consists of the continuous circle-valued
+maps $`u` on the plane with $`u - 1 \in H^s(\mathbb{C}; \mathbb{C})`. This file studies the
+exponential $`f \mapsto \exp(i(f))` on continuous real phases $`f \in H^s(\mathbb{C}; \mathbb{R})`,
+and proves the ingredients of a chart of $`G_s` at the identity modelled on
+$`H^s(\mathbb{C}; \mathbb{R})`.
 
-* **The exponential lands in `G_s`.** For a continuous real `f ∈ H^s`, the gauge `exp (i f)` lies
-  in `G_s` (`TauCeti.Vortex.exp_mem_sobolevGaugeGroup`), because `cos f - 1` and `sin f` lie in
-  `H^s` (`TemperedDistribution.cos_sub_one_mem_realSobolevFunctions`,
-  `TemperedDistribution.sin_mem_realSobolevFunctions`).
-* **It is injective.** Two continuous real phases in `H^s` with the same exponential are equal
-  (`TauCeti.Vortex.injOn_exp`): their difference takes values in `2πℤ`, so it is constant on the
-  connected plane, and it tends to zero at infinity by the Sobolev embedding.
-* **Its image contains an `H^s` neighbourhood of the identity.** There is `δ > 0` such that every
-  `u ∈ G_s` with `‖u - 1‖_{H^s} < δ` is `exp (i f)` for a continuous real `f ∈ H^s`
-  (`TauCeti.Vortex.exists_continuous_mem_realSobolevFunctions_eq_exp`). The proof takes
-  `f = arg u`: here `log u = log (1 + (u - 1))` is the logarithm series in `u - 1`, which
-  converges in `H^s` once `‖u - 1‖_{H^s}` is small
-  (`TemperedDistribution.exists_memSobolev_ae_eq_log_one_add`), and `log u = i arg u` because
-  `|u| = 1`.
-* **It is locally Lipschitz in `H^s` coordinates.** If the complexified phases `F, G` have
-  `H^s` norm at most `R`, then `‖(exp (i f) - 1) - (exp (i g) - 1)‖_{H^s} ≤ exp (C R) ‖F - G‖_{H^s}`
-  (`TauCeti.Vortex.exists_norm_toBesselPotentialSpace_sub_le_of_ae_eq_exp`), by the Lipschitz
-  estimate for the exponential series on `H^s`
-  (`TemperedDistribution.exists_norm_toBesselPotentialSpace_sub_le_of_ae_eq_exp_sub_one`).
-* **Its inverse is Lipschitz near the identity.** If `‖u - 1‖_{H^s}, ‖u' - 1‖_{H^s} ≤ R` with
-  `C R < 1`, then the phases `arg u, arg u'` lie in `H^s` and
-  `‖arg u - arg u'‖_{H^s} ≤ (1 - C R)⁻¹ ‖u - u'‖_{H^s}`
-  (`TauCeti.Vortex.exists_memSobolev_ae_eq_arg_and_norm_sub_le`), since
-  `i arg u = log (1 + (u - 1))` and the logarithm series is Lipschitz on `H^s`
-  (`TemperedDistribution.exists_norm_toBesselPotentialSpace_sub_le_of_ae_eq_log_one_add`).
+* *The exponential lands in $`G_s`.* For a continuous real $`f \in H^s`, the gauge $`\exp(i(f))`
+  lies in $`G_s` ({forward}`TauCeti.Vortex.exp_mem_sobolevGaugeGroup`), because $`\cos f - 1` and
+  $`\sin f` lie in $`H^s` ({name}`TemperedDistribution.cos_sub_one_mem_realSobolevFunctions`,
+  {name}`TemperedDistribution.sin_mem_realSobolevFunctions`).
+* *It is injective.* Two continuous real phases in $`H^s` with the same exponential are equal
+  ({forward}`TauCeti.Vortex.injOn_exp`): their difference takes values in $`2\pi\mathbb{Z}`, so it
+  is constant on the connected plane, and it tends to zero at infinity by the Sobolev embedding.
+* *Its image contains an $`H^s` neighbourhood of the identity.* There is $`\delta > 0` such that
+  every $`u \in G_s` with $`\|u - 1\|_{H^s} < \delta` is $`\exp(i(f))` for a continuous real
+  $`f \in H^s` ({forward}`TauCeti.Vortex.exists_continuous_mem_realSobolevFunctions_eq_exp`). The
+  proof takes $`f = \arg u`: here $`\log u = \log (1 + (u - 1))` is the logarithm series in
+  $`u - 1`, which converges in $`H^s` once $`\|u - 1\|_{H^s}` is small
+  ({name}`TemperedDistribution.exists_memSobolev_ae_eq_log_one_add`), and $`\log u = i \arg u`
+  because $`|u| = 1`.
+* *It is locally Lipschitz in $`H^s` coordinates.* If the complexified phases $`F, G` have $`H^s`
+  norm at most $`R`, then
+  $`\|(\exp (i f) - 1) - (\exp (i g) - 1)\|_{H^s} \le \exp (C R) \|F - G\|_{H^s}`
+  ({forward}`TauCeti.Vortex.exists_norm_toBesselPotentialSpace_sub_le_of_ae_eq_exp`), by the
+  Lipschitz estimate for the exponential series on $`H^s`
+  ({name}`TemperedDistribution.exists_norm_toBesselPotentialSpace_sub_le_of_ae_eq_exp_sub_one`).
+* *Its inverse is Lipschitz near the identity.* If $`\|u - 1\|_{H^s}, \|u' - 1\|_{H^s} \le R` with
+  $`C R < 1`, then the phases $`\arg u, \arg u'` lie in $`H^s` and
+  $`\|\arg u - \arg u'\|_{H^s} \le (1 - C R)^{-1} \|u - u'\|_{H^s}`
+  ({forward}`TauCeti.Vortex.exists_memSobolev_ae_eq_arg_and_norm_sub_le`), since
+  $`i \arg u = \log(1 + (u - 1))` and the logarithm series is Lipschitz on $`H^s`
+  ({name}`TemperedDistribution.exists_norm_toBesselPotentialSpace_sub_le_of_ae_eq_log_one_add`).
 
-Since `G_s` is abelian and `exp (i (f + g)) = exp (i f) exp (i g)`, the exponential is an
-injective homomorphism from the additive group of continuous real `H^s` phases into `G_s`, whose
-image contains every element of `G_s` that is `H^s`-close to `1`. In the coordinates `F` of the
-phase and `u - 1` of the gauge, the exponential is Lipschitz on `H^s` balls about `0`, and the
-phase `arg u` lies in `H^s` and is Lipschitz in `u - 1` on small `H^s` balls about `0`. These are
-the estimates for a chart of `G_s` at the identity; no topology or manifold structure on `G_s` is
-constructed here.
+Since $`G_s` is abelian and $`\exp(i(f + g)) = \exp(i(f)) \exp(i(g))`, the exponential is an
+injective homomorphism from the additive group of continuous real $`H^s` phases into $`G_s`, whose
+image contains every element of $`G_s` that is $`H^s`-close to $`1`. In the coordinates $`F` of the
+phase and $`u - 1` of the gauge, the exponential is Lipschitz on $`H^s` balls about $`0`, and the
+phase $`\arg u` lies in $`H^s` and is Lipschitz in $`u - 1` on small $`H^s` balls about $`0`. These
+are the estimates for a chart of $`G_s` at the identity; no topology or manifold structure on $`G_s`
+is constructed here.
 
 ## Main results
 
-* `TauCeti.Vortex.exp_mem_sobolevGaugeGroup`: `exp (i f) ∈ G_s` for continuous real `f ∈ H^s`.
-* `TauCeti.Vortex.injOn_exp`: the exponential is injective on continuous real `H^s` phases.
-* `TauCeti.Vortex.exists_continuous_mem_realSobolevFunctions_eq_exp`: the elements of `G_s` close
-  to `1` in `H^s` are exponentials of continuous real `H^s` phases.
-* `TauCeti.Vortex.exists_norm_toBesselPotentialSpace_sub_le_of_ae_eq_exp`: the exponential is
-  locally Lipschitz from `H^s` phases to `H^s` coordinates of gauges.
-* `TauCeti.Vortex.exists_memSobolev_ae_eq_arg_and_norm_sub_le`: near the identity,
-  the phase `arg u` lies in `H^s` and is Lipschitz in the coordinate `u - 1`.
+* {forward}`TauCeti.Vortex.exp_mem_sobolevGaugeGroup`: $`\exp(i(f)) \in G_s` for continuous real
+  $`f \in H^s`.
+* {forward}`TauCeti.Vortex.injOn_exp`: the exponential is injective on continuous real $`H^s`
+  phases.
+* {forward}`TauCeti.Vortex.exists_continuous_mem_realSobolevFunctions_eq_exp`: the elements of
+  $`G_s` close to $`1` in $`H^s` are exponentials of continuous real $`H^s` phases.
+* {forward}`TauCeti.Vortex.exists_norm_toBesselPotentialSpace_sub_le_of_ae_eq_exp`: the exponential
+  is locally Lipschitz from $`H^s` phases to $`H^s` coordinates of gauges.
+* {forward}`TauCeti.Vortex.exists_memSobolev_ae_eq_arg_and_norm_sub_le`: near the identity,
+  the phase $`\arg u` lies in $`H^s` and is Lipschitz in the coordinate $`u - 1`.
 
 ## References
 
-* A. Jaffe and C. H. Taubes, *Vortices and Monopoles*, Progress in Physics 2, Birkhäuser, 1980,
+* A. Jaffe and C. H. Taubes, _Vortices and Monopoles_, Progress in Physics 2, Birkhäuser, 1980,
   Chapter III.
-* M. E. Taylor, *Partial Differential Equations III: Nonlinear Equations*, 2nd ed., Applied
+* M. E. Taylor, _Partial Differential Equations III: Nonlinear Equations_, 2nd ed., Applied
   Mathematical Sciences 117, Springer, 2011, Chapter 13, Section 3.
 -/
 
@@ -82,9 +90,9 @@ namespace TauCeti.Vortex
 open Complex Filter MeasureTheory Module TemperedDistribution
 open scoped Real Topology SchwartzMap
 
-/-- **The exponential of a Sobolev phase is a Sobolev gauge.** For `s > 1` and a continuous real
-function `f ∈ H^s(ℂ)`, the gauge `exp (i f)` lies in `G_s`. In particular this holds for smooth
-compactly supported `f`. -/
+/-- *The exponential of a Sobolev phase is a Sobolev gauge.* For $`s > 1` and a continuous real
+function $`f \in H^s(\mathbb{C})`, the gauge $`\exp(i(f))` lies in $`G_s`. In particular this holds
+for smooth compactly supported {lean}`f`. -/
 theorem exp_mem_sobolevGaugeGroup {s : ℝ} (hs : 1 < s) {f : ℂ → ℝ} (hf : Continuous f)
     (hfs : f ∈ realSobolevFunctions ℂ s 2) :
     (fun z ↦ Circle.exp (f z)) ∈ sobolevGaugeGroup hs := by
@@ -94,8 +102,8 @@ theorem exp_mem_sobolevGaugeGroup {s : ℝ} (hs : 1 < s) {f : ℂ → ℝ} (hf :
       cos_sub_one_mem_realSobolevFunctions hs' hfs
   · simpa only [Circle.coe_exp, exp_ofReal_mul_I_im] using sin_mem_realSobolevFunctions hs' hfs
 
-/-- **The exponential is injective on continuous Sobolev phases.** For `s > 1`, two continuous
-real functions in `H^s(ℂ)` with the same exponential `exp (i f)` are equal. -/
+/-- *The exponential is injective on continuous Sobolev phases.* For $`s > 1`, two continuous
+real functions in $`H^s(\mathbb{C})` with the same exponential $`\exp(i(f))` are equal. -/
 theorem injOn_exp {s : ℝ} (hs : 1 < s) :
     Set.InjOn (fun (f : ℂ → ℝ) (z : ℂ) ↦ Circle.exp (f z))
       {f | Continuous f ∧ f ∈ realSobolevFunctions ℂ s 2} := by
@@ -119,10 +127,10 @@ theorem injOn_exp {s : ℝ} (hs : 1 < s) :
   funext z
   exact sub_eq_zero.1 (tendsto_nhds_unique (tendsto_const_nhds.congr fun w ↦ hconst z w) hlim)
 
-/-- **Elements of `G_s` near the identity are exponentials.** For `s > 1` there is `δ > 0` such
-that every `u ∈ G_s` with `‖u - 1‖_{H^s} < δ` is `exp (i f)` for a continuous real function
-`f ∈ H^s(ℂ)`. Here `u - 1` is represented by an `L²` function `h` in `H^s(ℂ; ℂ)`, as in
-`exists_memSobolev_ae_eq_of_mem_sobolevGaugeGroup`. -/
+/-- *Elements of $`G_s` near the identity are exponentials.* For $`s > 1` there is $`\delta > 0`
+such that every $`u \in G_s` with $`\|u - 1\|_{H^s} < \delta` is $`\exp(i(f))` for a continuous real
+function $`f \in H^s(\mathbb{C})`. Here $`u - 1` is represented by an $`L^2` function $`h` in
+$`H^s(\mathbb{C}; \mathbb{C})`, as in {name}`exists_memSobolev_ae_eq_of_mem_sobolevGaugeGroup`. -/
 theorem exists_continuous_mem_realSobolevFunctions_eq_exp {s : ℝ} (hs : 1 < s) :
     ∃ δ, 0 < δ ∧ ∀ u ∈ sobolevGaugeGroup hs, ∀ {h : Lp ℂ 2 (volume : Measure ℂ)},
       h =ᵐ[volume] (fun z ↦ (u z : ℂ) - 1) → ∀ hh : MemSobolev s 2 (h : 𝓢'(ℂ, ℂ)),
@@ -162,13 +170,13 @@ theorem exists_continuous_mem_realSobolevFunctions_eq_exp {s : ℝ} (hs : 1 < s)
   · funext z
     exact (Circle.exp_arg (u z)).symm
 
-/-- **The exponential chart is locally Lipschitz in `H^s` coordinates.** For `s > 1` there is a
-constant `C` with the following property. Let `f, g` be real phases on the plane whose
-complexifications are `L²` functions `F, G ∈ H^s(ℂ; ℂ)` with `‖F‖_{H^s}, ‖G‖_{H^s} ≤ R`, and let
-`h, h'` be `L²` functions in `H^s` agreeing almost everywhere with `exp (i f) - 1` and
-`exp (i g) - 1`. When `f` and `g` are continuous, these are the coordinates of the gauges
-`exp (i f)` and `exp (i g)` of `G_s` (`exp_mem_sobolevGaugeGroup`). Then
-`‖h - h'‖_{H^s} ≤ exp (C R) ‖F - G‖_{H^s}`. -/
+/-- *The exponential chart is locally Lipschitz in $`H^s` coordinates.* For $`s > 1` there is a
+constant $`C` with the following property. Let $`f, g` be real phases on the plane whose
+complexifications are $`L^2` functions $`F, G \in H^s(\mathbb{C}; \mathbb{C})` with
+$`\|F\|_{H^s}, \|G\|_{H^s} \le R`, and let $`h, h'` be $`L^2` functions in $`H^s` agreeing almost
+everywhere with $`\exp(i(f)) - 1` and $`\exp(i(g)) - 1`. When $`f` and $`g` are continuous, these
+are the coordinates of the gauges $`\exp(i(f))` and $`\exp(i(g))` of $`G_s`
+({name}`exp_mem_sobolevGaugeGroup`). Then $`\|h - h'\|_{H^s} \le \exp (C R) \|F - G\|_{H^s}`. -/
 theorem exists_norm_toBesselPotentialSpace_sub_le_of_ae_eq_exp {s : ℝ}
     (hs : 1 < s) :
     ∃ C, 0 ≤ C ∧ ∀ {f g : ℂ → ℝ} {F G : Lp ℂ 2 (volume : Measure ℂ)},
@@ -200,11 +208,12 @@ theorem exists_norm_toBesselPotentialSpace_sub_le_of_ae_eq_exp {s : ℝ}
     (by rwa [hWG, norm_smul, norm_I, one_mul]) hh hh' (hexp hFf hhf) (hexp hGg hhg)
   rwa [hUF, hWG, ← smul_sub, norm_smul, norm_I, one_mul] at h
 
-/-- **The inverse of the exponential chart is Lipschitz near the identity.** For `s > 1` there is a
-constant `C` with the following property. Let `u, u'` be circle-valued maps on the plane whose
-coordinates `u - 1`, `u' - 1` are represented by `L²` functions `h, h' ∈ H^s(ℂ; ℂ)` with
-`‖h‖_{H^s}, ‖h'‖_{H^s} ≤ R` and `C R < 1`. Then the phases `arg u` and `arg u'` are represented by
-`L²` functions `F, F' ∈ H^s`, and `‖F - F'‖_{H^s} ≤ (1 - C R)⁻¹ ‖h - h'‖_{H^s}`. -/
+/-- *The inverse of the exponential chart is Lipschitz near the identity.* For $`s > 1` there is a
+constant $`C` with the following property. Let $`u, u'` be circle-valued maps on the plane whose
+coordinates $`u - 1`, $`u' - 1` are represented by $`L^2` functions
+$`h, h' \in H^s(\mathbb{C}; \mathbb{C})` with $`\|h\|_{H^s}, \|h'\|_{H^s} \le R` and $`C R < 1`.
+Then the phases $`\arg u` and $`\arg u'` are represented by $`L^2` functions $`F, F' \in H^s`, and
+$`\|F - F'\|_{H^s} \le (1 - C R)^{-1} \|h - h'\|_{H^s}`. -/
 theorem exists_memSobolev_ae_eq_arg_and_norm_sub_le {s : ℝ}
     (hs : 1 < s) :
     ∃ C, 0 ≤ C ∧ ∀ {u u' : ℂ → Circle} {h h' : Lp ℂ 2 (volume : Measure ℂ)},

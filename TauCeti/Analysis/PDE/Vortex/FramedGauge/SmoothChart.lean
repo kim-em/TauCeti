@@ -8,62 +8,66 @@ module
 public import TauCeti.Analysis.PDE.Vortex.FramedGauge.OrbitChart
 import TauCeti.Analysis.Fredholm.LevelSet.Smooth
 import TauCeti.Analysis.PDE.Vortex.FramedGauge.SmoothAction
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Smoothly compatible charts of the moduli space of framed plane vortices
 
-For an integer `k ≥ 2`, the Sobolev framed gauge group `G_(k+2)` acts on the continuous fields of
-`A_m^(k+1) = x_m + H^(k+1)(ℂ; iT*ℂ ⊕ ℂ)` (`TauCeti.Vortex.SobolevFieldSpace`), and the orbits of
-the vortices form the moduli space `TauCeti.Vortex.SobolevFieldSpace.vortexModuli`. At the orbit
-of a vortex lying in every `A_m^j`, the Coulomb slice gives a chart of this space with values in
-`ℝ^(2m)` (`TauCeti.Vortex.SobolevFieldSpace.exists_isOpen_openPartialHomeomorph_vortexModuli_eq`).
-This file shows that such charts, suitably cut down, are smoothly compatible: the vortex moduli
-space carries a smooth atlas modelled on `ℝ^(2m)`.
+For an integer $`k \ge 2`, the Sobolev framed gauge group $`G_{k+2}` acts on the continuous fields
+of $`A_m^{k+1} = x_m + H^{k+1}(\mathbb{C}; i T^*\mathbb{C} \oplus \mathbb{C})`
+({name}`TauCeti.Vortex.SobolevFieldSpace`), and the orbits of the vortices form the moduli space
+{name}`TauCeti.Vortex.SobolevFieldSpace.vortexModuli`. At the orbit of a vortex lying in every
+$`A_m^j`, the Coulomb slice gives a chart of this space with values in $`\mathbb{R}^{2m}`
+({name}`TauCeti.Vortex.SobolevFieldSpace.exists_isOpen_openPartialHomeomorph_vortexModuli_eq`). This
+file shows that such charts, suitably cut down, are smoothly compatible: the vortex moduli space
+carries a smooth atlas modelled on $`\mathbb{R}^{2m}`.
 
-**Smooth charts.** A chart `e` of the vortex moduli space is *smooth in the field coordinates*
-(`TauCeti.Vortex.SobolevFieldSpace.IsSmoothVortexModuliChart`) when, in the real coordinates of
-`A_m^(k+1)` (`TauCeti.Vortex.SobolevFieldSpace.realSubRef`),
+*Smooth charts.* A chart $`e` of the vortex moduli space is _smooth in the field coordinates_
+({forward}`TauCeti.Vortex.SobolevFieldSpace.IsSmoothVortexModuliChart`) when, in the real
+coordinates of $`A_m^{k+1}` ({name}`TauCeti.Vortex.SobolevFieldSpace.realSubRef`),
 
-* its inverse lifts to a smooth family of vortices `σ v` with `e.symm v = [σ v]`, and
-* near every vortex `y` whose orbit lies in the source of `e`, the map `z ↦ e [z]` on vortices is
-  the restriction of a map smooth at the coordinates of `y`.
+* its inverse lifts to a smooth family of vortices $`\sigma v` with $`e^{-1}(v) = [\sigma(v)]`, and
+* near every vortex $`y` whose orbit lies in the source of $`e`, the map $`z \mapsto e [z]` on
+  vortices is the restriction of a map smooth at the coordinates of $`y`.
 
-The transition `e' ∘ e.symm` between two such charts is then `v ↦ F (σ v)` near each point, a
-composite of smooth maps
-(`TauCeti.Vortex.SobolevFieldSpace.IsSmoothVortexModuliChart.contDiffOn_trans`).
+The transition $`e' \circ e^{-1}` between two such charts is then $`v \mapsto F(\sigma(v))` near
+each point, a composite of smooth maps
+({forward}`TauCeti.Vortex.SobolevFieldSpace.IsSmoothVortexModuliChart.contDiffOn_trans`).
 
-**Existence.** At a vortex `x₀` lying in every `A_m^j`, the Coulomb slice chart of
-`exists_isOpen_openPartialHomeomorph_vortexModuli_eq`, cut down to an open neighbourhood of the
-orbit of `x₀`, is smooth in the field coordinates
-(`TauCeti.Vortex.SobolevFieldSpace.exists_isSmoothVortexModuliChart`):
+*Existence.* At a vortex $`x_0` lying in every $`A_m^j`, the Coulomb slice chart of
+{name (full := TauCeti.Vortex.SobolevFieldSpace.exists_isOpen_openPartialHomeomorph_vortexModuli_eq)}`exists_isOpen_openPartialHomeomorph_vortexModuli_eq`,
+cut down to an open neighbourhood of the orbit of $`x_0`, is smooth in the field coordinates
+({forward}`TauCeti.Vortex.SobolevFieldSpace.exists_isSmoothVortexModuliChart`):
 
 * on the zero set of the slice equation, the Coulomb slice chart is the restriction of an affine
   map, and its inverse is smooth near the base point, by the implicit function theorem
-  (`TauCeti.contDiffAt_coe_levelSetChartModel_symm_of_mem`);
-* a vortex `z` near a vortex `y` is carried into the Coulomb slice of `x₀` by a fixed gauge `g`
-  with `g · y` in the slice, followed by the smooth Coulomb gauge `exp (i Φ)` at `x₀`
-  (`TauCeti.Vortex.SobolevFieldSpace.exists_isOpen_contDiffOn_coulombPhase`); the gauge action is
-  smooth in the real coordinates
-  (`TauCeti.Vortex.SobolevFieldSpace.contDiff_realSubRef_expGauge_smul_ofRealSubRef`), so
-  `z ↦ e [z]` is the chart of the slice applied to a smooth function of `z`.
+  ({name}`TauCeti.contDiffAt_coe_levelSetChartModel_symm_of_mem`);
+* a vortex $`z` near a vortex $`y` is carried into the Coulomb slice of $`x_0` by a fixed gauge $`g`
+  with $`g \cdot y` in the slice, followed by the smooth Coulomb gauge $`\exp(i(\Phi))` at $`x_0`
+  ({name}`TauCeti.Vortex.SobolevFieldSpace.exists_isOpen_contDiffOn_coulombPhase`); the gauge action
+  is smooth in the real coordinates
+  ({name}`TauCeti.Vortex.SobolevFieldSpace.contDiff_realSubRef_expGauge_smul_ofRealSubRef`), so
+  $`z \mapsto e [z]` is the chart of the slice applied to a smooth function of $`z`.
 
 ## Main definitions
 
-* `TauCeti.Vortex.SobolevFieldSpace.IsSmoothVortexModuliChart`: a chart of the vortex moduli space
-  that is smooth in the real coordinates of the fields.
+* {forward}`TauCeti.Vortex.SobolevFieldSpace.IsSmoothVortexModuliChart`: a chart of the vortex
+  moduli space that is smooth in the real coordinates of the fields.
 
 ## Main results
 
-* `TauCeti.Vortex.SobolevFieldSpace.IsSmoothVortexModuliChart.contDiffOn_trans`: the transition
-  between two such charts is smooth.
-* `TauCeti.Vortex.SobolevFieldSpace.exists_isSmoothVortexModuliChart`: at the orbit of every vortex
-  lying in every `A_m^j` there is such a chart, sending that orbit to `0`.
+* {forward}`TauCeti.Vortex.SobolevFieldSpace.IsSmoothVortexModuliChart.contDiffOn_trans`: the
+  transition between two such charts is smooth.
+* {forward}`TauCeti.Vortex.SobolevFieldSpace.exists_isSmoothVortexModuliChart`: at the orbit of
+  every vortex lying in every $`A_m^j` there is such a chart, sending that orbit to $`0`.
 
 ## References
 
-* A. Jaffe and C. H. Taubes, *Vortices and Monopoles*, Progress in Physics 2, Birkhäuser, 1980,
+* A. Jaffe and C. H. Taubes, _Vortices and Monopoles_, Progress in Physics 2, Birkhäuser, 1980,
   Chapter III.
-* S. K. Donaldson and P. B. Kronheimer, *The Geometry of Four-Manifolds*, Oxford University Press,
+* S. K. Donaldson and P. B. Kronheimer, _The Geometry of Four-Manifolds_, Oxford University Press,
   1990, Section 4.2.
 -/
 
@@ -85,12 +89,12 @@ section SliceChart
 variable (hk : 2 ≤ k) (x₀ : SobolevFieldSpace f m ((k : ℝ) + 1))
   (hmem : ∀ j : ℕ, ⇑x₀ ∈ framedFieldSpace f m j) (hsol : ∀ z, equation x₀ z = 0)
 
-/-- **The Coulomb slice chart in the ambient coordinates.** The Coulomb slice chart at `x₀` is the
-restriction of an affine map: it reads a zero `p` of the slice equation through a continuous linear
-map applied to `p - u₀`, where `u₀` are the real coordinates of `x₀`. Its inverse, included into
-the real coordinates, is smooth at every point of its target whose image lies in a fixed open
-neighbourhood of `u₀`: the neighbourhood on which the implicit function theorem keeps an
-invertible derivative. -/
+/-- *The Coulomb slice chart in the ambient coordinates.* The Coulomb slice chart at {lean}`x₀` is
+the restriction of an affine map: it reads a zero $`p` of the slice equation through a continuous
+linear map applied to $`p - u_0`, where $`u_0` are the real coordinates of {lean}`x₀`. Its inverse,
+included into the real coordinates, is smooth at every point of its target whose image lies in a
+fixed open neighbourhood of $`u_0`: the neighbourhood on which the implicit function theorem keeps
+an invertible derivative. -/
 theorem exists_coulombSliceChart_apply_eq_and_contDiffAt_symm :
     (∃ Ψ : (Fin 4 → realSubmodule ℂ (k.cast_add_one_pos (α := ℝ)).le) →L[ℝ] (Fin (2 * m) → ℝ),
       ∀ p, coulombSliceChart hk x₀ hmem hsol p = Ψ ((p : Fin 4 → _) - x₀.realSubRef _)) ∧
@@ -124,18 +128,19 @@ section IsSmoothVortexModuliChart
 variable [Fact (1 < k)] {hs : 1 < (k : ℝ) + 1}
 
 variable (f m hs) in
-/-- **A chart of the vortex moduli space that is smooth in the field coordinates.** A chart `e`
-of the vortex moduli space in `A_m^k / G_(k+1)`, with values in `ℝ^(2m)`, such that, in the real
-coordinates `realSubRef` of the fields of `A_m^k`:
+/-- *A chart of the vortex moduli space that is smooth in the field coordinates.* A chart {lean}`e`
+of the vortex moduli space in $`A_m^k / G_{k+1}`, with values in $`\mathbb{R}^{2m}`, such that, in
+the real coordinates {name}`realSubRef` of the fields of $`A_m^k`:
 
-* its inverse lifts to vortices `σ v`, `e.symm v = [σ v]`, depending smoothly on `v` in the
-  target of `e`;
-* near every vortex `y` whose orbit lies in the source of `e`, there is a map `F` smooth at the
-  coordinates of `y` with `e [z] = F z` for every vortex `z` near `y` whose orbit lies in the
-  source of `e`.
+* its inverse lifts to vortices $`\sigma v`, $`e^{-1}(v) = [\sigma(v)]`, depending smoothly on $`v`
+  in the target of {lean}`e`;
+* near every vortex $`y` whose orbit lies in the source of {lean}`e`, there is a map $`F` smooth at
+  the coordinates of $`y` with $`e([z]) = F(z)` for every vortex $`z` near $`y` whose orbit lies in
+  the source of {lean}`e`.
 
-The transition between two such charts is smooth (`IsSmoothVortexModuliChart.contDiffOn_trans`),
-and there is one at the orbit of every smooth vortex (`exists_isSmoothVortexModuliChart`). -/
+The transition between two such charts is smooth
+({forward}`IsSmoothVortexModuliChart.contDiffOn_trans`), and there is one at the orbit of every
+smooth vortex ({forward}`exists_isSmoothVortexModuliChart`). -/
 structure IsSmoothVortexModuliChart
     (e : OpenPartialHomeomorph (vortexModuli f m hs) (Fin (2 * m) → ℝ)) : Prop where
   /-- The inverse of the chart lifts to vortices depending smoothly on the coordinates. -/
@@ -155,7 +160,7 @@ structure IsSmoothVortexModuliChart
             e ⟨Quotient.mk _ z, mk_mem_vortexModuli hz⟩ =
               F (z.realSubRef (Nat.cast_nonneg k))
 
-/-- **The transition between two smooth charts of the vortex moduli is smooth.** -/
+/-- *The transition between two smooth charts of the vortex moduli is smooth.* -/
 theorem IsSmoothVortexModuliChart.contDiffOn_trans
     {e e' : OpenPartialHomeomorph (vortexModuli f m hs) (Fin (2 * m) → ℝ)}
     (he : IsSmoothVortexModuliChart f m hs e) (he' : IsSmoothVortexModuliChart f m hs e') :
@@ -187,12 +192,13 @@ end IsSmoothVortexModuliChart
 
 variable [Fact (1 < k + 1)] {hs : 1 < ((k + 1 : ℕ) : ℝ) + 1}
 
-/-- **The chart is smooth near a vortex.** Let `e` be a chart of the vortex moduli space that, on
-vortices `y` of an open set `V` in the Coulomb slice of `x₀`, is a smooth function `G` of the
-coordinates of `y`, and let `Φ` be the smooth Coulomb phase at `x₀` on an open set `U` of
-coordinates. If a vortex `y` is carried by a gauge `g` to a field `y₀ ∈ V` in the Coulomb slice
-with coordinates in `U`, then near `y`, `z ↦ e [z]` is `G` applied to the coordinates of
-`exp (i Φ (g · z)) · g · z`, a smooth function of the coordinates of `z`. -/
+/-- *The chart is smooth near a vortex.* Let {lean}`e` be a chart of the vortex moduli space that,
+on vortices {lean}`y` of an open set {lean}`V` in the Coulomb slice of {lean}`x₀`, is a smooth
+function {lean}`G` of the coordinates of {lean}`y`, and let {lean}`Φ` be the smooth Coulomb phase at
+{lean}`x₀` on an open set {lean}`U` of coordinates. If a vortex {lean}`y` is carried by a gauge
+{lean}`g` to a field $`y_0 \in V` in the Coulomb slice with coordinates in {lean}`U`, then near
+{lean}`y`, $`z \mapsto e [z]` is {lean}`G` applied to the coordinates of
+$`\exp (i \Phi (g \cdot z)) \cdot g \cdot z`, a smooth function of the coordinates of $`z`. -/
 private theorem exists_contDiffAt_eventually_eq_of_smul_mem_coulombSlice
     (x₀ : SobolevFieldSpace f m (k + 1 : ℕ)) {V : Set (SobolevFieldSpace f m (k + 1 : ℕ))}
     (hV : IsOpen V) (e : OpenPartialHomeomorph (vortexModuli f m hs) (Fin (2 * m) → ℝ))
@@ -263,12 +269,12 @@ private theorem exists_contDiffAt_eventually_eq_of_smul_mem_coulombSlice
   rw [he t hzV htS htsol hzs, Function.comp_apply]
   exact congrArg G (realSubRef_ofRealSubRef hX _)
 
-/-- **The Coulomb slice chart, cut down to an open set of representatives.** Let `x₀` be a
-continuous vortex of `A_m^(k+1)`, `k ≥ 2`, lying in `A_m^j` for every `j`, and `B` an open set of
-fields containing `x₀`. There are an open set `W ⊆ B` and a chart `e` of the vortex moduli space,
-sending the orbit of `x₀` to `0`, such that every orbit of the source of `e` is the orbit of a
-vortex of `W` in the Coulomb slice of `x₀`, and on the orbit of such a vortex `y`, `e` is the
-Coulomb slice chart `c` at the coordinates `p` of `y`. -/
+/-- *The Coulomb slice chart, cut down to an open set of representatives.* Let {lean}`x₀` be a
+continuous vortex of $`A_m^{k+1}`, $`k \ge 2`, lying in $`A_m^j` for every $`j`, and {lean}`B` an
+open set of fields containing {lean}`x₀`. There are an open set $`W \subseteq B` and a chart $`e` of
+the vortex moduli space, sending the orbit of {lean}`x₀` to $`0`, such that every orbit of the
+source of $`e` is the orbit of a vortex of $`W` in the Coulomb slice of {lean}`x₀`, and on the orbit
+of such a vortex $`y`, $`e` is the Coulomb slice chart $`c` at the coordinates $`p` of $`y`. -/
 private theorem exists_vortexModuliChart_forall_mem (hk : 2 ≤ k)
     (x₀ : SobolevFieldSpace f m (k + 1 : ℕ)) (hmem : ∀ j : ℕ, ⇑x₀ ∈ framedFieldSpace f m j)
     (hsol : ∀ z, equation x₀ z = 0) {B : Set (SobolevFieldSpace f m (k + 1 : ℕ))} (hB : IsOpen B)
@@ -326,12 +332,13 @@ private theorem exists_vortexModuliChart_forall_mem (hk : 2 ≤ k)
     dsimp only at h
     exact ⟨h.1.1 hys.1, h.2⟩
 
-/-- **Smooth charts of the vortex moduli.** Let `x₀` be a continuous vortex of `A_m^(k+1)`,
-`k ≥ 2`, lying in `A_m^j` for every `j`. Then the vortex moduli space in `A_m^(k+1) / G_(k+2)` has a
-chart at the orbit of `x₀` that is smooth in the field coordinates, sending that orbit to `0`. It
-is the Coulomb slice chart at `x₀` of `exists_isOpen_openPartialHomeomorph_vortexModuli_eq`, cut
-down to the orbits whose representative in the slice has coordinates where the inverse slice chart
-and the Coulomb gauge at `x₀` are smooth. -/
+/-- *Smooth charts of the vortex moduli.* Let {lean}`x₀` be a continuous vortex of $`A_m^{k+1}`,
+$`k \ge 2`, lying in $`A_m^j` for every $`j`. Then the vortex moduli space in $`A_m^{k+1} / G_{k+2}`
+has a chart at the orbit of {lean}`x₀` that is smooth in the field coordinates, sending that orbit
+to $`0`. It is the Coulomb slice chart at {lean}`x₀` of
+{name}`exists_isOpen_openPartialHomeomorph_vortexModuli_eq`, cut down to the orbits whose
+representative in the slice has coordinates where the inverse slice chart and the Coulomb gauge at
+{lean}`x₀` are smooth. -/
 theorem exists_isSmoothVortexModuliChart (hk : 2 ≤ k) (x₀ : SobolevFieldSpace f m (k + 1 : ℕ))
     (hmem : ∀ j : ℕ, ⇑x₀ ∈ framedFieldSpace f m j) (hsol : ∀ z, equation x₀ z = 0) :
     ∃ e : OpenPartialHomeomorph (vortexModuli f m hs) (Fin (2 * m) → ℝ),

@@ -11,57 +11,64 @@ import TauCeti.Analysis.PDE.Vortex.Background
 import TauCeti.Analysis.PDE.Vortex.EulerLagrange
 import TauCeti.Analysis.Sobolev.W1p.Density
 import TauCeti.Analysis.SpecialFunctions.Exp.Modular
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Weak solutions of the reduced vortex equation are the minimizer
 
-Let `P` be a complex polynomial of degree `m ≥ 1`, and put `h = ‖P‖² / (1 + ‖P‖²)` and
-`g = 2 ‖P'‖² / (1 + ‖P‖²)²`. The minimizer `w_P = TauCeti.Vortex.reducedMinimizer P` of Taubes's
-functional `I` on `H¹(ℂ)` (`TauCeti.Vortex.sobolevReducedFunctional`) is a weak solution of the
-reduced vortex equation `Δw = (exp (2w) h - 1) / 8 + g`
-(`TauCeti.Vortex.integral_inner_gradient_add_integral_mul_eq_zero`). This file proves the
-converse: if `u ∈ H¹(ℂ)` satisfies
+Let $`P` be a complex polynomial of degree $`m \ge 1`, and put $`h = \|P\|^2 / (1 + \|P\|^2)` and
+$`g = 2 \|P'\|^2 / (1 + \|P\|^2)^2`. The minimizer $`w_P`, given by
+{name}`TauCeti.Vortex.reducedMinimizer` applied to $`P`, of Taubes's functional $`I` on
+$`H^1(\mathbb{C})` ({name}`TauCeti.Vortex.sobolevReducedFunctional`) is a weak solution of the
+reduced vortex equation $`\Delta w = (\exp(2w) h - 1) / 8 + g`
+({name}`TauCeti.Vortex.integral_inner_gradient_add_integral_mul_eq_zero`). This file proves the
+converse: if $`u \in H^1(\mathbb{C})` satisfies
 
-`∫ ⟪∇u, ∇φ⟫ + ∫ ((exp (2u) h - 1) / 8 + g) φ = 0`
+$`\int \langle \nabla u, \nabla \varphi \rangle + \int ((\exp(2u) h - 1) / 8 + g) \varphi = 0`
 
-for every smooth compactly supported `φ`, then `u = w_P`
-(`TauCeti.Vortex.eq_reducedMinimizer_of_integral_inner_gradient_add_integral_mul_eq_zero`). So
-`w_P` is the unique weak solution of the reduced equation in `H¹(ℂ)`
-(`TauCeti.Vortex.eq_reducedMinimizer_iff_forall_integral_inner_gradient_add_integral_mul_eq_zero`).
+for every smooth compactly supported $`\varphi`, then $`u = w_P`
+({forward}`TauCeti.Vortex.eq_reducedMinimizer_of_integral_inner_gradient_add_integral_mul_eq_zero`).
+So $`w_P` is the unique weak solution of the reduced equation in $`H^1(\mathbb{C})`
+({forward}`TauCeti.Vortex.eq_reducedMinimizer_iff_forall_integral_inner_gradient_add_integral_mul_eq_zero`).
 
 The proof is by convexity, in three steps.
 
-1. **The solution is bounded and the source is square integrable.** The source
-   `f = TauCeti.Vortex.reducedSource P u = (exp (2u) h - 1) / 8 + g` is square integrable
-   (`TauCeti.Vortex.memLp_reducedSource`), and `u` agrees almost everywhere with a continuous
+1. *The solution is bounded and the source is square integrable.* The source
+   $`f = (e^{2u} h - 1) / 8 + g`, written {name}`TauCeti.Vortex.reducedSource` in Lean, is square
+   integrable
+   ({name}`TauCeti.Vortex.memLp_reducedSource`), and $`u` agrees almost everywhere with a continuous
    function vanishing at infinity
-   (`TauCeti.Vortex.exists_zeroAtInftyContinuousMap_ae_eq_of_forall_integral_reducedSource`), so
-   `u ≤ M` for some `M`. This makes `I(u)` finite, by
-   `Real.exp_two_mul_sub_one_sub_two_mul_le_mul_sq`.
-2. **The equation holds against all of `H¹(ℂ)`.** The left-hand side
-   `⟪∇u, ∇v⟫ + ∫ f v` is a continuous linear function of `v ∈ H¹(ℂ)`, and it vanishes on test
-   functions, which are dense in `H¹(ℂ)`
-   (`TauCeti.W1p.inner_gradient_add_integral_mul_value_eq_zero`).
-3. **Tangent inequality.** Each of the three terms of `I` lies above its tangent at `u`:
-   `‖∇v‖² / 2 ≥ ‖∇u‖² / 2 + ⟪∇u, ∇(v - u)⟫` by expanding a square, and with
-   `Φ(t) = exp (2t) - 1 - 2t`, `Φ(b) ≥ Φ(a) + 2 (exp (2a) - 1) (b - a)` because
-   `exp (2(b - a)) ≥ 1 + 2 (b - a)` (`Real.exp_two_mul_sub_one_sub_two_mul_add_mul_le`). Adding
-   them gives `I(v) ≥ I(u) + ⟪∇u, ∇(v - u)⟫ + ∫ f (v - u)`, and the last two terms cancel by
-   step 2. So `u` minimizes `I`, and the minimizer is unique
-   (`TauCeti.Vortex.eq_reducedMinimizer_iff`).
+   ({name}`TauCeti.Vortex.exists_zeroAtInftyContinuousMap_ae_eq_of_forall_integral_reducedSource`),
+   so $`u \le M` for some $`M`. This makes $`I(u)` finite, by
+   {name}`Real.exp_two_mul_sub_one_sub_two_mul_le_mul_sq`.
+2. *The equation holds against all of $`H^1(\mathbb{C})`.* The left-hand side
+   $`\langle \nabla u, \nabla v \rangle + \int f v` is a continuous linear function of
+   $`v \in H^1(\mathbb{C})`, and it vanishes on test functions, which are dense in
+   $`H^1(\mathbb{C})` ({name}`TauCeti.W1p.inner_gradient_add_integral_mul_value_eq_zero`).
+3. *Tangent inequality.* Each of the three terms of $`I` lies above its tangent at $`u`:
+   $`\|\nabla v\|^2 / 2 \ge \|\nabla u\|^2 / 2 + \langle \nabla u, \nabla (v - u) \rangle` by
+   expanding a square, and with $`\Phi(t) = \exp (2t) - 1 - 2t`,
+   $`\Phi(b) \ge \Phi(a) + 2 (\exp (2a) - 1) (b - a)` because $`\exp (2(b - a)) \ge 1 + 2 (b - a)`
+   ({name}`Real.exp_two_mul_sub_one_sub_two_mul_add_mul_le`). Adding them gives
+   $`I(v) \ge I(u) + \langle \nabla u, \nabla (v - u) \rangle + \int f (v - u)`, and the last two
+   terms cancel by step 2. So $`u` minimizes $`I`, and the minimizer is unique
+   ({name}`TauCeti.Vortex.eq_reducedMinimizer_iff`).
 
 ## Main results
 
-* `TauCeti.Vortex.eq_reducedMinimizer_of_integral_inner_gradient_add_integral_mul_eq_zero`: a weak
-  solution of the reduced vortex equation in `H¹(ℂ)` is the minimizer of Taubes's functional.
-* `TauCeti.Vortex.eq_reducedMinimizer_iff_forall_integral_inner_gradient_add_integral_mul_eq_zero`:
-  the minimizer is characterized in `H¹(ℂ)` by the weak reduced equation.
+* {forward}`TauCeti.Vortex.eq_reducedMinimizer_of_integral_inner_gradient_add_integral_mul_eq_zero`:
+  a weak solution of the reduced vortex equation in $`H^1(\mathbb{C})` is the minimizer of Taubes's
+  functional.
+* {forward}`TauCeti.Vortex.eq_reducedMinimizer_iff_forall_integral_inner_gradient_add_integral_mul_eq_zero`:
+  the minimizer is characterized in $`H^1(\mathbb{C})` by the weak reduced equation.
 
 ## References
 
-* C. H. Taubes, *Arbitrary N-vortex solutions to the first order Ginzburg–Landau equations*,
+* C. H. Taubes, _Arbitrary N-vortex solutions to the first order Ginzburg–Landau equations_,
   Comm. Math. Phys. 72 (1980), 277–292.
-* A. Jaffe and C. H. Taubes, *Vortices and Monopoles*, Progress in Physics 2, Birkhäuser, 1980,
+* A. Jaffe and C. H. Taubes, _Vortices and Monopoles_, Progress in Physics 2, Birkhäuser, 1980,
   Chapter III, Section 4.
 -/
 
@@ -78,8 +85,9 @@ variable {P : Polynomial ℂ}
 
 /-! ### Weak solutions minimize Taubes's functional -/
 
-/-- The potential `∫ h (exp (2w) - 1 - 2w)` of Taubes's functional lies above its tangent at `u`:
-its value at `v` is at least its value at `u` plus `2 ∫ h (exp (2u) - 1) (v - u)`. -/
+/-- The potential $`\int h (\exp(2w) - 1 - 2w)` of Taubes's functional lies above its tangent at
+{lean}`u`: its value at {lean}`v` is at least its value at {lean}`u` plus
+$`2 \int h (\exp(2u) - 1) (v - u)`. -/
 private theorem integral_potential_add_le {u v : ℂ → ℝ}
     (hu : Integrable fun z ↦ ‖P.eval z‖ ^ 2 / (1 + ‖P.eval z‖ ^ 2) *
       (Real.exp (2 * u z) - 1 - 2 * u z))
@@ -100,7 +108,8 @@ private theorem integral_potential_add_le {u v : ℂ → ℝ}
   simp only
   linarith
 
-/-- For `u, v ∈ H¹(ℂ)`, `h (exp (2u) - 1) (v - u)` is integrable, where `h = ‖P‖² / (1 + ‖P‖²)`. -/
+/-- For $`u, v \in H^1(\mathbb{C})`, $`h (\exp(2u) - 1) (v - u)` is integrable, where
+$`h = \|P\|^2 / (1 + \|P\|^2)`. -/
 private theorem integrable_norm_eval_sq_div_mul_exp_two_mul_sub_one_mul_sub
     (u v : W1p (volume : Measure ℂ) ⊤ 2) :
     Integrable fun z ↦ ‖P.eval z‖ ^ 2 / (1 + ‖P.eval z‖ ^ 2) *
@@ -109,8 +118,8 @@ private theorem integrable_norm_eval_sq_div_mul_exp_two_mul_sub_one_mul_sub
     (memLp_backgroundWeight_mul_exp_two_mul_sub_one P.continuous u).integrable_mul
       ((W1p.memLp_value v).sub (W1p.memLp_value u))
 
-/-- The zeroth-order term of the weak reduced equation in the direction `v - u` splits as
-`(1 / 8) ∫ h (exp (2u) - 1) (v - u) + ∫ (g - (1 + ‖P‖²)⁻¹ / 8) (v - u)`. -/
+/-- The zeroth-order term of the weak reduced equation in the direction $`v - u` splits as
+$`(1 / 8) \int h (\exp(2u) - 1) (v - u) + \int (g - (1 + \|P\|^2)^{-1} / 8) (v - u)`. -/
 private theorem integral_reducedSource_mul_value_sub (hm : 0 < P.natDegree)
     (u v : W1p (volume : Measure ℂ) ⊤ 2) :
     (∫ z, reducedSource P (W1p.value u) z * W1p.value (v - u) z) =
@@ -133,9 +142,10 @@ private theorem integral_reducedSource_mul_value_sub (hm : 0 < P.natDegree)
   simp only [hz, reducedSource_eq_add_sub_inv_div_eight]
   ring
 
-/-- **The tangent inequality for Taubes's functional.** At `u ∈ H¹(ℂ)` which solves the weak
-reduced equation, `I(u) ≤ I(v)` for every `v ∈ H¹(ℂ)`: each term of `I` lies above its tangent at
-`u`, and the sum of the tangent terms is the weak equation in the direction `v - u`. -/
+/-- *The tangent inequality for Taubes's functional.* At $`u \in H^1(\mathbb{C})` which solves the
+weak reduced equation, $`I(u) \le I(v)` for every $`v \in H^1(\mathbb{C})`: each term of $`I` lies
+above its tangent at {lean}`u`, and the sum of the tangent terms is the weak equation in the
+direction $`v - u`. -/
 private theorem sobolevReducedFunctional_le_of_forall_integral_eq_zero (hm : 0 < P.natDegree)
     {u : W1p (volume : Measure ℂ) ⊤ 2}
     (hweak : ∀ φ : ℂ → ℝ, ContDiff ℝ ∞ φ → HasCompactSupport φ →
@@ -186,14 +196,15 @@ private theorem sobolevReducedFunctional_le_of_forall_integral_eq_zero (hm : 0 <
     exact integral_congr_ae (ae_of_all _ fun z ↦ by ring)
   linarith
 
-/-- **Weak solutions of the reduced vortex equation are the minimizer.** Let `P` have degree at
-least one, and put `h = ‖P‖² / (1 + ‖P‖²)` and `g = 2 ‖P'‖² / (1 + ‖P‖²)²`. If `u ∈ H¹(ℂ)` is a
-weak solution of the reduced vortex equation `Δu = (exp (2u) h - 1) / 8 + g`, that is
+/-- *Weak solutions of the reduced vortex equation are the minimizer.* Let {lean}`P` have degree at
+least one, and put $`h = \|P\|^2 / (1 + \|P\|^2)` and $`g = 2 \|P'\|^2 / (1 + \|P\|^2)^2`. If
+$`u \in H^1(\mathbb{C})` is a weak solution of the reduced vortex equation
+$`\Delta u = (\exp(2u) h - 1) / 8 + g`, that is
 
-`∫ ⟪∇u, ∇φ⟫ + ∫ ((exp (2u) h - 1) / 8 + g) φ = 0`
+$`\int \langle \nabla u, \nabla \varphi \rangle + \int ((\exp(2u) h - 1) / 8 + g) \varphi = 0`
 
-for every smooth compactly supported `φ`, then `u` is the minimizer
-`TauCeti.Vortex.reducedMinimizer P` of Taubes's functional. -/
+for every smooth compactly supported $`\varphi`, then {lean}`u` is the minimizer
+{lean}`TauCeti.Vortex.reducedMinimizer P` of Taubes's functional. -/
 theorem eq_reducedMinimizer_of_integral_inner_gradient_add_integral_mul_eq_zero
     (hm : 0 < P.natDegree) {u : W1p (volume : Measure ℂ) ⊤ 2}
     (hweak : ∀ φ : ℂ → ℝ, ContDiff ℝ ∞ φ → HasCompactSupport φ →
@@ -201,11 +212,11 @@ theorem eq_reducedMinimizer_of_integral_inner_gradient_add_integral_mul_eq_zero
     u = reducedMinimizer P :=
   (eq_reducedMinimizer_iff hm).2 <| sobolevReducedFunctional_le_of_forall_integral_eq_zero hm hweak
 
-/-- **The weak reduced equation characterizes the minimizer.** Let `P` have degree at least one.
-An element `u ∈ H¹(ℂ)` is the minimizer `TauCeti.Vortex.reducedMinimizer P` of Taubes's functional
-exactly when it is a weak solution of the reduced vortex equation
-`Δu = (exp (2u) h - 1) / 8 + g`, with `h = ‖P‖² / (1 + ‖P‖²)` and `g = 2 ‖P'‖² / (1 + ‖P‖²)²`,
-tested against smooth compactly supported functions. -/
+/-- *The weak reduced equation characterizes the minimizer.* Let {lean}`P` have degree at least one.
+An element $`u \in H^1(\mathbb{C})` is the minimizer {lean}`TauCeti.Vortex.reducedMinimizer P` of
+Taubes's functional exactly when it is a weak solution of the reduced vortex equation
+$`\Delta u = (\exp(2u) h - 1) / 8 + g`, with $`h = \|P\|^2 / (1 + \|P\|^2)` and
+$`g = 2 \|P'\|^2 / (1 + \|P\|^2)^2`, tested against smooth compactly supported functions. -/
 theorem eq_reducedMinimizer_iff_forall_integral_inner_gradient_add_integral_mul_eq_zero
     (hm : 0 < P.natDegree) {u : W1p (volume : Measure ℂ) ⊤ 2} :
     u = reducedMinimizer P ↔ ∀ φ : ℂ → ℝ, ContDiff ℝ ∞ φ → HasCompactSupport φ →

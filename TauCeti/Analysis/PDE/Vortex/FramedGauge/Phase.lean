@@ -10,40 +10,44 @@ import TauCeti.Analysis.Complex.BranchLogRoot
 import TauCeti.Analysis.Sobolev.BesselPotential.Basic
 import TauCeti.Analysis.Sobolev.BesselPotential.Operator
 import TauCeti.Topology.Circle.Degree
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Sobolev phases of Sobolev framed gauges
 
-For a real order `s > 1`, the Sobolev framed gauge group `G_s` of plane vortices
-(`TauCeti.Vortex.SobolevTopologicalGaugeGroup`) consists of the continuous circle-valued maps `u`
-on the plane with `u - 1 ∈ H^s(ℂ)`. Its Banach charts come from the exponential
-`F ↦ exp (i F)` on real phases `F ∈ H^s(ℂ)` (`TauCeti.Vortex.expGauge`). This file shows when a
-continuous phase `φ` of a gauge `u ∈ G_s`, `u = exp (i φ)`, gives a point of this chart.
+For a real order $`s > 1`, the Sobolev framed gauge group $`G_s` of plane vortices
+({name}`TauCeti.Vortex.SobolevTopologicalGaugeGroup`) consists of the continuous circle-valued maps
+$`u` on the plane with $`u - 1 \in H^s(\mathbb{C})`. Its Banach charts come from the exponential
+$`F \mapsto \exp(i F)` on real phases $`F \in H^s(\mathbb{C})` ({name}`TauCeti.Vortex.expGauge`).
+This file shows when a continuous phase $`\varphi` of a gauge $`u \in G_s`, $`u = \exp(i(\varphi))`,
+gives a point of this chart.
 
-* **Regularity.** For `s > 2` the `C¹` gauge `u` has a `C¹` phase
-  (`TauCeti.exists_contDiff_eq_exp_ofReal_mul_I`), and a continuous phase differs from it by a
-  constant multiple of `2π` (`Circle.exists_int_forall_eq_add_of_exp_eq`), so it is `C¹`, with
-  derivative the logarithmic derivative `dφ = Im (u⁻¹ du)` of `u` (`TauCeti.Vortex.gaugeForm`),
-  which lies in `H^(s-1)`. A square integrable `C¹` function whose derivatives lie in `H^(t-1)`
-  lies in `H^t`, and by induction on the order a square integrable phase lies in `H^s`
-  (`TauCeti.Vortex.mem_realSobolevFunctions_of_exp_eq`).
-* **The chart point.** A continuous phase in `H^s` represents a real phase `F ∈ H^s(ℂ)` with
-  `exp (i F) = u` (`TauCeti.Vortex.exists_expGauge_eq_and_ae_eq_of_exp_eq`).
+* *Regularity.* For $`s > 2` the $`C^1` gauge $`u` has a $`C^1` phase
+  ({name}`TauCeti.exists_contDiff_eq_exp_ofReal_mul_I`), and a continuous phase differs from it by a
+  constant multiple of $`2\pi` ({name}`Circle.exists_int_forall_eq_add_of_exp_eq`), so it is $`C^1`,
+  with derivative the logarithmic derivative $`d\varphi = \operatorname{Im}(u^{-1} \, du)` of $`u`
+  ({name}`TauCeti.Vortex.gaugeForm`), which lies in $`H^{s-1}`. A square integrable $`C^1` function
+  whose derivatives lie in $`H^{t-1}` lies in $`H^t`, and by induction on the order a square
+  integrable phase lies in $`H^s` ({forward}`TauCeti.Vortex.mem_realSobolevFunctions_of_exp_eq`).
+* *The chart point.* A continuous phase in $`H^s` represents a real phase $`F \in H^s(\mathbb{C})`
+  with $`\exp(i(F)) = u` ({forward}`TauCeti.Vortex.exists_expGauge_eq_and_ae_eq_of_exp_eq`).
 
-The hypothesis `s > 2` makes the gauges `C¹`, which the argument uses to differentiate the phase.
+The hypothesis $`s > 2` makes the gauges $`C^1`, which the argument uses to differentiate the phase.
 
 ## Main results
 
-* `TauCeti.Vortex.mem_realSobolevFunctions_of_exp_eq`: for `s > 2` a square integrable continuous
-  phase of `u ∈ G_s` lies in `H^s`.
-* `TauCeti.Vortex.exists_expGauge_eq_and_ae_eq_of_exp_eq`: a continuous phase in `H^s` of
-  `u ∈ G_s` is a point `F` of the domain of the exponential with `exp (i F) = u`.
+* {forward}`TauCeti.Vortex.mem_realSobolevFunctions_of_exp_eq`: for $`s > 2` a square integrable
+  continuous phase of $`u \in G_s` lies in $`H^s`.
+* {forward}`TauCeti.Vortex.exists_expGauge_eq_and_ae_eq_of_exp_eq`: a continuous phase in $`H^s` of
+  $`u \in G_s` is a point $`F` of the domain of the exponential with $`\exp(i(F)) = u`.
 
 ## References
 
-* A. Jaffe and C. H. Taubes, *Vortices and Monopoles*, Progress in Physics 2, Birkhäuser, 1980,
+* A. Jaffe and C. H. Taubes, _Vortices and Monopoles_, Progress in Physics 2, Birkhäuser, 1980,
   Chapter III.
-* C. H. Taubes, *Gr ⇒ SW: From pseudo-holomorphic curves to Seiberg–Witten solutions*,
+* C. H. Taubes, _Gr ⇒ SW: From pseudo-holomorphic curves to Seiberg–Witten solutions_,
   J. Differential Geom. 51 (1999), 203–334.
 -/
 
@@ -58,8 +62,9 @@ open scoped Real
 
 variable {s : ℝ} {hs : 1 < s}
 
-/-- **Sobolev regularity of a phase of a Sobolev gauge.** Let `s > 2` and `u ∈ G_s`. A continuous
-phase `φ` of `u`, `u = exp (i φ)`, which is square integrable lies in `H^s(ℂ)`. -/
+/-- *Sobolev regularity of a phase of a Sobolev gauge.* Let $`s > 2` and $`u \in G_s`. A continuous
+phase {lean}`φ` of {lean}`u`, $`u = \exp(i(\varphi))`, which is square integrable lies in
+$`H^s(\mathbb{C})`. -/
 theorem mem_realSobolevFunctions_of_exp_eq (h2 : 2 < s) {u : ℂ → Circle}
     (hu : u ∈ sobolevGaugeGroup hs) {φ : ℂ → ℝ} (hφ : Continuous φ)
     (hexp : ∀ z, Circle.exp (φ z) = u z) (hL2 : MemLp φ 2 volume) :
@@ -100,9 +105,9 @@ theorem mem_realSobolevFunctions_of_exp_eq (h2 : 2 < s) {u : ℂ → Circle}
       rwa [sub_add_cancel] at h
   exact hmem ⌈s⌉₊ s (Nat.le_ceil s) le_rfl
 
-/-- **A continuous Sobolev phase is a point of the chart.** If `φ` is a continuous real function in
-`H^s(ℂ)` with `u = exp (i φ)` for a gauge `u ∈ G_s`, then `u = exp (i F)` for the real phase
-`F ∈ H^s(ℂ)` represented by `φ`. -/
+/-- *A continuous Sobolev phase is a point of the chart.* If {lean}`φ` is a continuous real function
+in $`H^s(\mathbb{C})` with $`u = \exp(i(\varphi))` for a gauge $`u \in G_s`, then $`u = \exp(i(F))`
+for the real phase $`F \in H^s(\mathbb{C})` represented by {lean}`φ`. -/
 theorem exists_expGauge_eq_and_ae_eq_of_exp_eq {u : SobolevTopologicalGaugeGroup hs} {φ : ℂ → ℝ}
     (hφ : Continuous φ) (hφs : φ ∈ realSobolevFunctions ℂ s 2)
     (hexp : ∀ z, Circle.exp (φ z) = (SobolevTopologicalGaugeGroup.toSubgroup hs u : ℂ → Circle) z) :

@@ -6,61 +6,77 @@ Authors: The Tau Ceti contributors
 module
 
 public import TauCeti.Analysis.PDE.Vortex.Coupling
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Translations and rotations of the moduli space of framed plane vortices
 
-The smooth framed degree-`m` vortices of coupling one, the normalized vortex equation
-(`TauCeti.Vortex.framedVortexSubMulAction 1 m`), modulo the smooth framed gauge group are
-identified with `Sym ℂ m` by the zero divisor (`TauCeti.Vortex.framedVortexModuliEquiv`). This
-file shows that this identification is equivariant for the orientation-preserving isometries of
-the plane.
+The smooth framed degree-$`m` vortices of coupling one, the normalized vortex equation
+({forward_lean}`TauCeti.Vortex.framedVortexSubMulAction 1 m`), modulo the smooth framed gauge group
+are identified with $`\operatorname{Sym} \mathbb{C} m` by the zero divisor
+({name}`TauCeti.Vortex.framedVortexModuliEquiv`). This file shows that this identification is
+equivariant for the orientation-preserving isometries of the plane.
 
-* A **translation** pulls a vortex back by `z ↦ z + a` (`TauCeti.Vortex.translateField`). It
-  preserves the end framing, so it acts on the smooth framed vortices
-  (`TauCeti.Vortex.translateFramedVortex`), and it moves the divisor `D` to `D - a`
-  (`TauCeti.Vortex.framedVortexDivisor_translateFramedVortex`).
-* A **rotation** by `u` on the unit circle pulls a vortex back by `z ↦ u z`
-  (`TauCeti.Vortex.rotateField`). It multiplies the limit of the end framing by `u^m`, so it is
-  followed by the constant line-frame gauge `u^(-m)`, which restores the framing
-  (`TauCeti.Vortex.rotateFramedVortex`). The divisor `D` goes to `u⁻¹ D`
-  (`TauCeti.Vortex.framedVortexDivisor_rotateFramedVortex`).
+* A *translation* pulls a vortex back by $`z \mapsto z + a` ({name}`TauCeti.Vortex.translateField`).
+  It preserves the end framing, so it acts on the smooth framed vortices
+  ({forward}`TauCeti.Vortex.translateFramedVortex`), and it moves the divisor $`D` to $`D - a`
+  ({forward}`TauCeti.Vortex.framedVortexDivisor_translateFramedVortex`).
+* A *rotation* by $`u` on the unit circle pulls a vortex back by $`z \mapsto u z`
+  ({name}`TauCeti.Vortex.rotateField`). It multiplies the limit of the end framing by $`u^m`, so it
+  is followed by the constant line-frame gauge $`u^{-m}`, which restores the framing
+  ({forward}`TauCeti.Vortex.rotateFramedVortex`). The divisor $`D` goes to $`u^{-1} D`
+  ({forward}`TauCeti.Vortex.framedVortexDivisor_rotateFramedVortex`).
 * Permutations of the zeros act trivially, since a divisor is an unordered multiset of points.
 
 Both operations compose as the group of orientation-preserving isometries of the plane
-(`translateFramedVortex_translateFramedVortex`, `rotateFramedVortex_rotateFramedVortex`,
-`rotateFramedVortex_translateFramedVortex`)
-and conjugate the smooth framed gauge group to itself (`translateFramedVortex_smul`,
-`rotateFramedVortex_smul`), with the gauge composed with the isometry
-(`TauCeti.Vortex.translateFramedGauge`, `TauCeti.Vortex.rotateFramedGauge`), which obey the same
-composition laws (`translateFramedGauge_translateFramedGauge`,
-`rotateFramedGauge_rotateFramedGauge`, `rotateFramedGauge_translateFramedGauge`). Two framed
-vortices are related by an isometry up to framed gauge exactly when their divisors are related by
-the same isometry (`exists_framedGaugeGroup_smul_translateFramedVortex_eq_iff`,
-`exists_framedGaugeGroup_smul_rotateFramedVortex_eq_iff`). The operations therefore descend
-to the moduli space (`TauCeti.Vortex.translateFramedVortexModuli`,
-`TauCeti.Vortex.rotateFramedVortexModuli`), where the divisor intertwines them with the maps
-`D ↦ D - a` and `D ↦ u⁻¹ D` of `Sym ℂ m` (`framedVortexModuliEquiv_translateFramedVortexModuli`,
-`framedVortexModuliEquiv_rotateFramedVortexModuli`, and through the inverse identification
-`translateFramedVortexModuli_framedVortexModuliEquiv_symm`,
-`rotateFramedVortexModuli_framedVortexModuliEquiv_symm`) and the composition laws persist
-(`translateFramedVortexModuli_translateFramedVortexModuli`,
-`rotateFramedVortexModuli_rotateFramedVortexModuli`,
-`rotateFramedVortexModuli_translateFramedVortexModuli`).
+({forward (full := TauCeti.Vortex.translateFramedVortex_translateFramedVortex)}`translateFramedVortex_translateFramedVortex`,
+{forward (full := TauCeti.Vortex.rotateFramedVortex_rotateFramedVortex)}`rotateFramedVortex_rotateFramedVortex`,
+{forward (full := TauCeti.Vortex.rotateFramedVortex_translateFramedVortex)}`rotateFramedVortex_translateFramedVortex`)
+and conjugate the smooth framed gauge group to itself
+({forward (full := TauCeti.Vortex.translateFramedVortex_smul)}`translateFramedVortex_smul`,
+{forward (full := TauCeti.Vortex.rotateFramedVortex_smul)}`rotateFramedVortex_smul`), with the gauge
+composed with the isometry ({forward}`TauCeti.Vortex.translateFramedGauge`,
+{forward}`TauCeti.Vortex.rotateFramedGauge`), which obey the same composition laws
+({forward (full := TauCeti.Vortex.translateFramedGauge_translateFramedGauge)}`translateFramedGauge_translateFramedGauge`,
+{forward (full := TauCeti.Vortex.rotateFramedGauge_rotateFramedGauge)}`rotateFramedGauge_rotateFramedGauge`,
+{forward (full := TauCeti.Vortex.rotateFramedGauge_translateFramedGauge)}`rotateFramedGauge_translateFramedGauge`).
+Two framed vortices are related by an isometry up to framed gauge exactly when their divisors are
+related by the same isometry
+({forward (full := TauCeti.Vortex.exists_framedGaugeGroup_smul_translateFramedVortex_eq_iff)}`exists_framedGaugeGroup_smul_translateFramedVortex_eq_iff`,
+{forward (full := TauCeti.Vortex.exists_framedGaugeGroup_smul_rotateFramedVortex_eq_iff)}`exists_framedGaugeGroup_smul_rotateFramedVortex_eq_iff`).
+The operations therefore descend to the moduli space
+({forward}`TauCeti.Vortex.translateFramedVortexModuli`,
+{forward}`TauCeti.Vortex.rotateFramedVortexModuli`), where the divisor intertwines them with the
+maps $`D \mapsto D - a` and $`D \mapsto u^{-1} D` of $`\operatorname{Sym} \mathbb{C} m`
+({forward (full := TauCeti.Vortex.framedVortexModuliEquiv_translateFramedVortexModuli)}`framedVortexModuliEquiv_translateFramedVortexModuli`,
+{forward (full := TauCeti.Vortex.framedVortexModuliEquiv_rotateFramedVortexModuli)}`framedVortexModuliEquiv_rotateFramedVortexModuli`,
+and through the inverse identification
+{forward (full := TauCeti.Vortex.translateFramedVortexModuli_framedVortexModuliEquiv_symm)}`translateFramedVortexModuli_framedVortexModuliEquiv_symm`,
+{forward (full := TauCeti.Vortex.rotateFramedVortexModuli_framedVortexModuliEquiv_symm)}`rotateFramedVortexModuli_framedVortexModuliEquiv_symm`)
+and the composition laws persist
+({forward (full := TauCeti.Vortex.translateFramedVortexModuli_translateFramedVortexModuli)}`translateFramedVortexModuli_translateFramedVortexModuli`,
+{forward (full := TauCeti.Vortex.rotateFramedVortexModuli_rotateFramedVortexModuli)}`rotateFramedVortexModuli_rotateFramedVortexModuli`,
+{forward (full := TauCeti.Vortex.rotateFramedVortexModuli_translateFramedVortexModuli)}`rotateFramedVortexModuli_translateFramedVortexModuli`).
 
 By Taubes's uniqueness theorem the gauge orbit of a vortex is fixed by an isometry exactly when its
-divisor is. Hence for `m ≥ 1` a nonzero translation of a framed vortex is never gauge equivalent to
-it (`exists_framedGaugeGroup_smul_eq_translateFramedVortex_iff`), so translations act freely on
-the moduli space (`translateFramedVortexModuli_eq_self_iff`). A rotation fixes a point of the
-moduli space exactly when it fixes its divisor (`rotateFramedVortexModuli_eq_self_iff`); in
-particular a vortex whose zeros all lie at the origin is gauge equivalent to each of its rotations
-(`exists_framedGaugeGroup_smul_eq_rotateFramedVortex_of_framedVortexDivisor_eq_replicate`).
+divisor is. Hence for $`m \ge 1` a nonzero translation of a framed vortex is never gauge equivalent
+to it
+({forward (full := TauCeti.Vortex.exists_framedGaugeGroup_smul_eq_translateFramedVortex_iff)}`exists_framedGaugeGroup_smul_eq_translateFramedVortex_iff`),
+so translations act freely on the moduli space
+({forward (full := TauCeti.Vortex.translateFramedVortexModuli_eq_self_iff)}`translateFramedVortexModuli_eq_self_iff`).
+A rotation fixes a point of the moduli space exactly when it fixes its divisor
+({forward (full := TauCeti.Vortex.rotateFramedVortexModuli_eq_self_iff)}`rotateFramedVortexModuli_eq_self_iff`);
+in particular a vortex whose zeros all lie at the origin is gauge equivalent to each of its
+rotations
+({forward (full := TauCeti.Vortex.exists_framedGaugeGroup_smul_eq_rotateFramedVortex_of_framedVortexDivisor_eq_replicate)}`exists_framedGaugeGroup_smul_eq_rotateFramedVortex_of_framedVortexDivisor_eq_replicate`).
 
 ## References
 
-* A. Jaffe and C. H. Taubes, *Vortices and Monopoles*, Progress in Physics 2, Birkhäuser, 1980,
+* A. Jaffe and C. H. Taubes, _Vortices and Monopoles_, Progress in Physics 2, Birkhäuser, 1980,
   Chapter III.
-* C. H. Taubes, *Arbitrary N-vortex solutions to the first order Ginzburg–Landau equations*,
+* C. H. Taubes, _Arbitrary N-vortex solutions to the first order Ginzburg–Landau equations_,
   Comm. Math. Phys. 72 (1980), 277–292.
 -/
 
@@ -75,7 +91,7 @@ variable {m : ℕ}
 
 /-! ### Isometries acting on the smooth framed gauge group -/
 
-/-- Composition with the translation `z ↦ z + a`, an endomorphism of the smooth framed gauge
+/-- Composition with the translation $`z \mapsto z + a`, an endomorphism of the smooth framed gauge
 group. -/
 def translateFramedGauge (a : ℂ) : framedGaugeGroup →* framedGaugeGroup where
   toFun u := ⟨fun w ↦ u.val (w + a), comp_add_mem_framedGaugeGroup u.property a⟩
@@ -87,7 +103,8 @@ theorem coe_translateFramedGauge (a : ℂ) (u : framedGaugeGroup) :
     (translateFramedGauge a u : ℂ → Circle) = fun w ↦ u.val (w + a) :=
   (rfl)
 
-/-- Composition with the rotation `z ↦ u z`, an endomorphism of the smooth framed gauge group. -/
+/-- Composition with the rotation $`z \mapsto u z`, an endomorphism of the smooth framed gauge
+group. -/
 def rotateFramedGauge (u : Circle) : framedGaugeGroup →* framedGaugeGroup where
   toFun g := ⟨fun w ↦ g.val (u * w), comp_mul_mem_framedGaugeGroup g.property
       (Circle.coe_ne_zero u)⟩
@@ -119,8 +136,8 @@ theorem rotateFramedGauge_rotateFramedGauge (u v : Circle) (g : framedGaugeGroup
     rotateFramedGauge u (rotateFramedGauge v g) = rotateFramedGauge (u * v) g :=
   Subtype.ext <| funext fun w ↦ by simp [mul_assoc, mul_left_comm (v : ℂ)]
 
-/-- **The semidirect product law for smooth framed gauges.** Rotating by `u` a gauge translated
-by `a` is translating by `u⁻¹ a` the rotated gauge. -/
+/-- *The semidirect product law for smooth framed gauges.* Rotating by {lean}`u` a gauge translated
+by {lean}`a` is translating by $`u^{-1} a` the rotated gauge. -/
 theorem rotateFramedGauge_translateFramedGauge (u : Circle) (a : ℂ) (g : framedGaugeGroup) :
     rotateFramedGauge u (translateFramedGauge a g) =
       translateFramedGauge ((u : ℂ)⁻¹ * a) (rotateFramedGauge u g) :=
@@ -128,7 +145,8 @@ theorem rotateFramedGauge_translateFramedGauge (u : Circle) (a : ℂ) (g : frame
 
 /-! ### Translations of framed vortices -/
 
-/-- Translating a smooth framed degree-`m` vortex gives a smooth framed degree-`m` vortex. -/
+/-- Translating a smooth framed degree-{lean}`m` vortex gives a smooth framed degree-{lean}`m`
+vortex. -/
 theorem translateField_mem_framedVortexSubMulAction {x : ℂ → EuclideanSpace ℝ (Fin 4)}
     (hx : x ∈ framedVortexSubMulAction 1 m) (a : ℂ) :
     translateField a x ∈ framedVortexSubMulAction 1 m := by
@@ -136,7 +154,7 @@ theorem translateField_mem_framedVortexSubMulAction {x : ℂ → EuclideanSpace 
   exact mem_framedVortexSubMulAction.2 ⟨contDiff_translateField a hs, fun z ↦ by simpa using hsol _,
     tendsto_sectionValue_translateField hfr a⟩
 
-/-- **Translation of a framed vortex** by `a`: its pullback by `z ↦ z + a`. -/
+/-- *Translation of a framed vortex* by {lean}`a`: its pullback by $`z \mapsto z + a`. -/
 def translateFramedVortex (a : ℂ) (x : framedVortexSubMulAction 1 m) :
     framedVortexSubMulAction 1 m :=
   ⟨translateField a x, translateField_mem_framedVortexSubMulAction x.property a⟩
@@ -163,8 +181,8 @@ theorem translateFramedVortex_smul (a : ℂ) (u : framedGaugeGroup)
     translateFramedVortex a (u • x) = translateFramedGauge a u • translateFramedVortex a x :=
   Subtype.ext (translateField_gaugeTransform a u.val x)
 
-/-- **Translation law for the divisor of a framed vortex.** Translating a framed vortex by `a`
-moves its divisor `D` to `D - a`. -/
+/-- *Translation law for the divisor of a framed vortex.* Translating a framed vortex by {lean}`a`
+moves its divisor $`D` to $`D - a`. -/
 @[simp]
 theorem framedVortexDivisor_translateFramedVortex (a : ℂ) (x : framedVortexSubMulAction 1 m) :
     framedVortexDivisor (translateFramedVortex a x) = (framedVortexDivisor x).map (· - a) := by
@@ -172,8 +190,8 @@ theorem framedVortexDivisor_translateFramedVortex (a : ℂ) (x : framedVortexSub
   exact isZeroMultiplicity_sectionValue_translateField
     (isZeroMultiplicity_sectionValue_framedVortexDivisor x) a
 
-/-- Two smooth framed vortices are related by the translation by `a` up to framed gauge exactly
-when their divisors differ by `-a`. -/
+/-- Two smooth framed vortices are related by the translation by {lean}`a` up to framed gauge
+exactly when their divisors differ by $`-a`. -/
 theorem exists_framedGaugeGroup_smul_translateFramedVortex_eq_iff (a : ℂ)
     {x y : framedVortexSubMulAction 1 m} :
     (∃ g : framedGaugeGroup, g • translateFramedVortex a y = x) ↔
@@ -183,8 +201,8 @@ theorem exists_framedGaugeGroup_smul_translateFramedVortex_eq_iff (a : ℂ)
 
 /-! ### Rotations of framed vortices -/
 
-/-- Rotating a smooth framed degree-`m` vortex by `u` and applying the constant line-frame gauge
-`u^(-m)` gives a smooth framed degree-`m` vortex. -/
+/-- Rotating a smooth framed degree-{lean}`m` vortex by {lean}`u` and applying the constant
+line-frame gauge $`u^{-m}` gives a smooth framed degree-{lean}`m` vortex. -/
 theorem gaugeTransform_rotateField_mem_framedVortexSubMulAction
     {x : ℂ → EuclideanSpace ℝ (Fin 4)} (hx : x ∈ framedVortexSubMulAction 1 m) (u : Circle) :
     gaugeTransform (fun _ ↦ u⁻¹ ^ m) (rotateField u x) ∈ framedVortexSubMulAction 1 m := by
@@ -201,8 +219,8 @@ theorem gaugeTransform_rotateField_mem_framedVortexSubMulAction
     equation_rotateField_eq_zero_iff (hd hs 0 _) (hd hs 1 _)]
   exact hsol _
 
-/-- **Rotation of a framed vortex** by `u`: its pullback by `z ↦ u z`, followed by the constant
-line-frame gauge `u^(-m)` restoring the end framing. -/
+/-- *Rotation of a framed vortex* by {lean}`u`: its pullback by $`z \mapsto u z`, followed by the
+constant line-frame gauge $`u^{-m}` restoring the end framing. -/
 def rotateFramedVortex (u : Circle) (x : framedVortexSubMulAction 1 m) :
     framedVortexSubMulAction 1 m :=
   ⟨gaugeTransform (fun _ ↦ u⁻¹ ^ m) (rotateField u x),
@@ -230,8 +248,8 @@ theorem rotateFramedVortex_rotateFramedVortex (u v : Circle) (x : framedVortexSu
   funext
   simp only [Pi.mul_apply, mul_inv, mul_pow]
 
-/-- **The semidirect product law.** Rotating by `u` a framed vortex translated by `a` is
-translating by `u⁻¹ a` the rotated framed vortex. -/
+/-- *The semidirect product law.* Rotating by {lean}`u` a framed vortex translated by {lean}`a` is
+translating by $`u^{-1} a` the rotated framed vortex. -/
 theorem rotateFramedVortex_translateFramedVortex (u : Circle) (a : ℂ)
     (x : framedVortexSubMulAction 1 m) :
     rotateFramedVortex u (translateFramedVortex a x) =
@@ -255,8 +273,8 @@ theorem rotateFramedVortex_smul (u : Circle) (g : framedGaugeGroup)
   funext
   simp only [Pi.mul_apply, mul_comm]
 
-/-- **Rotation law for the divisor of a framed vortex.** Rotating a framed vortex by `u` rotates
-its divisor `D` to `u⁻¹ D`. -/
+/-- *Rotation law for the divisor of a framed vortex.* Rotating a framed vortex by {lean}`u` rotates
+its divisor $`D` to $`u^{-1} D`. -/
 @[simp]
 theorem framedVortexDivisor_rotateFramedVortex (u : Circle) (x : framedVortexSubMulAction 1 m) :
     framedVortexDivisor (rotateFramedVortex u x) =
@@ -266,8 +284,8 @@ theorem framedVortexDivisor_rotateFramedVortex (u : Circle) (x : framedVortexSub
     (isZeroMultiplicity_sectionValue_rotateField
       (isZeroMultiplicity_sectionValue_framedVortexDivisor x) u)
 
-/-- Two smooth framed vortices are related by the rotation by `u`, followed by the line-frame
-gauge, up to framed gauge exactly when their divisors differ by the rotation `u⁻¹`. -/
+/-- Two smooth framed vortices are related by the rotation by {lean}`u`, followed by the line-frame
+gauge, up to framed gauge exactly when their divisors differ by the rotation $`u^{-1}`. -/
 theorem exists_framedGaugeGroup_smul_rotateFramedVortex_eq_iff (u : Circle)
     {x y : framedVortexSubMulAction 1 m} :
     (∃ g : framedGaugeGroup, g • rotateFramedVortex u y = x) ↔
@@ -277,9 +295,9 @@ theorem exists_framedGaugeGroup_smul_rotateFramedVortex_eq_iff (u : Circle)
 
 /-! ### Isometries fixing a gauge orbit -/
 
-/-- **Translations move every framed vortex of positive degree.** For `m ≥ 1`, the translate by
-`a` of a smooth framed degree-`m` vortex is gauge equivalent to it only for `a = 0`, since the
-centre of mass of its divisor moves by `-a`. -/
+/-- *Translations move every framed vortex of positive degree.* For $`m \ge 1`, the translate by
+{lean}`a` of a smooth framed degree-{lean}`m` vortex is gauge equivalent to it only for $`a = 0`,
+since the centre of mass of its divisor moves by $`-a`. -/
 theorem exists_framedGaugeGroup_smul_eq_translateFramedVortex_iff (hm : 0 < m) (a : ℂ)
     (x : framedVortexSubMulAction 1 m) :
     (∃ u : framedGaugeGroup, u • x = translateFramedVortex a x) ↔ a = 0 := by
@@ -291,7 +309,7 @@ theorem exists_framedGaugeGroup_smul_eq_translateFramedVortex_iff (hm : 0 < m) (
     nsmul_eq_mul, mul_eq_zero, Nat.cast_eq_zero, hm.ne', false_or] at hD
   exact hD
 
-/-- **Rotations fixing a gauge orbit.** The rotation by `u` of a smooth framed vortex is gauge
+/-- *Rotations fixing a gauge orbit.* The rotation by {lean}`u` of a smooth framed vortex is gauge
 equivalent to it exactly when the rotation fixes its divisor. -/
 theorem exists_framedGaugeGroup_smul_eq_rotateFramedVortex_iff (u : Circle)
     (x : framedVortexSubMulAction 1 m) :
@@ -300,7 +318,7 @@ theorem exists_framedGaugeGroup_smul_eq_rotateFramedVortex_iff (u : Circle)
   rw [← framedVortexDivisor_eq_framedVortexDivisor_iff one_pos,
     framedVortexDivisor_rotateFramedVortex, eq_comm]
 
-/-- **Rotational symmetry of the vortex concentrated at the origin.** A smooth framed degree-`m`
+/-- *Rotational symmetry of the vortex concentrated at the origin.* A smooth framed degree-{lean}`m`
 vortex whose zeros all lie at the origin is gauge equivalent to each of its rotations. -/
 theorem exists_framedGaugeGroup_smul_eq_rotateFramedVortex_of_framedVortexDivisor_eq_replicate
     {x : framedVortexSubMulAction 1 m} (hx : framedVortexDivisor x = Sym.replicate m 0)
@@ -313,7 +331,7 @@ theorem exists_framedGaugeGroup_smul_eq_rotateFramedVortex_of_framedVortexDiviso
 
 /-! ### The induced maps of the moduli space -/
 
-/-- Translation by `a` of the moduli space of smooth framed degree-`m` vortices. -/
+/-- Translation by {lean}`a` of the moduli space of smooth framed degree-{lean}`m` vortices. -/
 def translateFramedVortexModuli (a : ℂ) :
     MulAction.orbitRel.Quotient framedGaugeGroup (framedVortexSubMulAction 1 m) →
       MulAction.orbitRel.Quotient framedGaugeGroup (framedVortexSubMulAction 1 m) :=
@@ -327,7 +345,7 @@ theorem translateFramedVortexModuli_mk (a : ℂ) (x : framedVortexSubMulAction 1
     translateFramedVortexModuli a (Quotient.mk'' x) = Quotient.mk'' (translateFramedVortex a x) :=
   (rfl)
 
-/-- Rotation by `u` of the moduli space of smooth framed degree-`m` vortices. -/
+/-- Rotation by {lean}`u` of the moduli space of smooth framed degree-{lean}`m` vortices. -/
 def rotateFramedVortexModuli (u : Circle) :
     MulAction.orbitRel.Quotient framedGaugeGroup (framedVortexSubMulAction 1 m) →
       MulAction.orbitRel.Quotient framedGaugeGroup (framedVortexSubMulAction 1 m) :=
@@ -341,8 +359,8 @@ theorem rotateFramedVortexModuli_mk (u : Circle) (x : framedVortexSubMulAction 1
     rotateFramedVortexModuli u (Quotient.mk'' x) = Quotient.mk'' (rotateFramedVortex u x) :=
   (rfl)
 
-/-- **Equivariance of the moduli space under translations.** The divisor carries the
-translation by `a` of the moduli space to the map `D ↦ D - a` of `Sym ℂ m`. -/
+/-- *Equivariance of the moduli space under translations.* The divisor carries the
+translation by {lean}`a` of the moduli space to the map $`D \mapsto D - a` of {lean}`Sym ℂ m`. -/
 @[simp]
 theorem framedVortexModuliEquiv_translateFramedVortexModuli (a : ℂ)
     (q : MulAction.orbitRel.Quotient framedGaugeGroup (framedVortexSubMulAction 1 m)) :
@@ -352,8 +370,8 @@ theorem framedVortexModuliEquiv_translateFramedVortexModuli (a : ℂ)
     rw [translateFramedVortexModuli_mk, framedVortexModuliEquiv_mk, framedVortexModuliEquiv_mk,
       framedVortexDivisor_translateFramedVortex]
 
-/-- **Equivariance of the moduli space under rotations.** The divisor carries the rotation by `u`
-of the moduli space to the map `D ↦ u⁻¹ D` of `Sym ℂ m`. -/
+/-- *Equivariance of the moduli space under rotations.* The divisor carries the rotation by
+{lean}`u` of the moduli space to the map $`D \mapsto u^{-1} D` of {lean}`Sym ℂ m`. -/
 @[simp]
 theorem framedVortexModuliEquiv_rotateFramedVortexModuli (u : Circle)
     (q : MulAction.orbitRel.Quotient framedGaugeGroup (framedVortexSubMulAction 1 m)) :
@@ -363,7 +381,8 @@ theorem framedVortexModuliEquiv_rotateFramedVortexModuli (u : Circle)
     rw [rotateFramedVortexModuli_mk, framedVortexModuliEquiv_mk, framedVortexModuliEquiv_mk,
       framedVortexDivisor_rotateFramedVortex]
 
-/-- Translating the moduli point with divisor `D` by `a` gives the point with divisor `D - a`. -/
+/-- Translating the moduli point with divisor {lean}`D` by {lean}`a` gives the point with divisor
+$`D - a`. -/
 @[simp]
 theorem translateFramedVortexModuli_framedVortexModuliEquiv_symm (a : ℂ) (D : Sym ℂ m) :
     translateFramedVortexModuli a ((framedVortexModuliEquiv one_pos m).symm D) =
@@ -371,7 +390,8 @@ theorem translateFramedVortexModuli_framedVortexModuliEquiv_symm (a : ℂ) (D : 
   rw [Equiv.eq_symm_apply, framedVortexModuliEquiv_translateFramedVortexModuli,
     Equiv.apply_symm_apply]
 
-/-- Rotating the moduli point with divisor `D` by `u` gives the point with divisor `u⁻¹ D`. -/
+/-- Rotating the moduli point with divisor {lean}`D` by {lean}`u` gives the point with divisor
+$`u^{-1} D`. -/
 @[simp]
 theorem rotateFramedVortexModuli_framedVortexModuliEquiv_symm (u : Circle) (D : Sym ℂ m) :
     rotateFramedVortexModuli u ((framedVortexModuliEquiv one_pos m).symm D) =
@@ -405,8 +425,8 @@ theorem rotateFramedVortexModuli_rotateFramedVortexModuli (u v : Circle)
       rotateFramedVortexModuli (u * v) q :=
   Quotient.inductionOn q fun x ↦ by simp
 
-/-- The semidirect product law on the moduli space: rotating by `u` after translating by `a` is
-translating by `u⁻¹ a` after rotating by `u`. -/
+/-- The semidirect product law on the moduli space: rotating by {lean}`u` after translating by
+{lean}`a` is translating by $`u^{-1} a` after rotating by {lean}`u`. -/
 theorem rotateFramedVortexModuli_translateFramedVortexModuli (u : Circle) (a : ℂ)
     (q : MulAction.orbitRel.Quotient framedGaugeGroup (framedVortexSubMulAction 1 m)) :
     rotateFramedVortexModuli u (translateFramedVortexModuli a q) =
@@ -415,8 +435,8 @@ theorem rotateFramedVortexModuli_translateFramedVortexModuli (u : Circle) (a : �
     simp only [translateFramedVortexModuli_mk, rotateFramedVortexModuli_mk,
       rotateFramedVortex_translateFramedVortex]
 
-/-- **Translations act freely on the moduli space of positive degree.** For `m ≥ 1`, the
-translation by `a` fixes a point of the moduli space only for `a = 0`. -/
+/-- *Translations act freely on the moduli space of positive degree.* For $`m \ge 1`, the
+translation by {lean}`a` fixes a point of the moduli space only for $`a = 0`. -/
 theorem translateFramedVortexModuli_eq_self_iff (hm : 0 < m) (a : ℂ)
     (q : MulAction.orbitRel.Quotient framedGaugeGroup (framedVortexSubMulAction 1 m)) :
     translateFramedVortexModuli a q = q ↔ a = 0 :=
@@ -425,7 +445,7 @@ theorem translateFramedVortexModuli_eq_self_iff (hm : 0 < m) (a : ℂ)
       hm a x]
     exact Quotient.eq''.trans (MulAction.orbitRel_apply.trans MulAction.mem_orbit_iff)
 
-/-- **Rotations fixing a point of the moduli space** are those fixing its divisor. -/
+/-- *Rotations fixing a point of the moduli space* are those fixing its divisor. -/
 theorem rotateFramedVortexModuli_eq_self_iff (u : Circle)
     (q : MulAction.orbitRel.Quotient framedGaugeGroup (framedVortexSubMulAction 1 m)) :
     rotateFramedVortexModuli u q = q ↔

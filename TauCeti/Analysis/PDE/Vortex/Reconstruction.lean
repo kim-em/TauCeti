@@ -10,29 +10,34 @@ public import TauCeti.Analysis.InnerProductSpace.Laplacian.Basic
 public import Mathlib.Analysis.Analytic.Order
 import Mathlib.Analysis.Calculus.ContDiff.WithLp
 import TauCeti.Analysis.Calculus.FDeriv.RestrictScalars
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Reconstructing plane vortices from a regularized scalar equation
 
-For a holomorphic function `f` and a real function `u`, set
-`α = exp(u) f` and `a = i (-∂₂u ds + ∂₁u dt)`. The holomorphicity equation
-`∂bar_a α = 0` then holds even at the zeros of `f`, and the curvature equation is equivalent to
+For a holomorphic function $`f` and a real function $`u`, set $`\alpha = \exp(u) f` and
+$`a = i(-\partial_2 u \, ds + \partial_1 u \, dt)`. The holomorphicity equation
+$`\bar\partial_a \alpha = 0` then holds even at the zeros of $`f`, and the curvature equation is
+equivalent to
 
-`Δu = (exp(2u) |f|² - 1) / 8`.
+$`\Delta u = (\exp(2u) |f|^2 - 1) / 8`.
 
-Unlike the equation for `log |α|²`, this equation has no singularities at the prescribed zeros.
-The construction uses the real field coordinates of `Vortex.equation`: `α = 2(p + iq)`.
-It gives an exact scalar-to-vortex reduction, not existence of a solution of the scalar equation,
-finite energy, an end framing, or a choice of gauge for an arbitrary vortex.
-`exists_amplitudeField_section_eq_pow_mul` preserves each finite holomorphic zero multiplicity as a
-factorization by the same complex power and a factor that is nonvanishing at the point and
-as regular there as the amplitude (`C^n`). In particular, repeated divisor points require no
-singular connection or division by the section.
+Unlike the equation for $`\log |\alpha|^2`, this equation has no singularities at the prescribed
+zeros. The construction uses the real field coordinates of
+{name (full := TauCeti.Vortex.equation)}`Vortex.equation`: $`\alpha = 2(p + iq)`. It gives an exact
+scalar-to-vortex reduction, not existence of a solution of the scalar equation, finite energy, an
+end framing, or a choice of gauge for an arbitrary vortex.
+{forward (full := TauCeti.Vortex.exists_amplitudeField_section_eq_pow_mul)}`exists_amplitudeField_section_eq_pow_mul`
+preserves each finite holomorphic zero multiplicity as a factorization by the same complex power and
+a factor that is nonvanishing at the point and as regular there as the amplitude ($`C^n`). In
+particular, repeated divisor points require no singular connection or division by the section.
 
 ## References
 
-* A. Jaffe and C. H. Taubes, *Vortices and Monopoles*, Birkhäuser, 1980, Chapter III.
-* C. H. Taubes, *Arbitrary N-vortex solutions to the first order Ginzburg-Landau equations*,
+* A. Jaffe and C. H. Taubes, _Vortices and Monopoles_, Birkhäuser, 1980, Chapter III.
+* C. H. Taubes, _Arbitrary N-vortex solutions to the first order Ginzburg-Landau equations_,
   Comm. Math. Phys. 72 (1980), 277–292.
 -/
 
@@ -44,9 +49,10 @@ namespace TauCeti.Vortex
 
 open Complex InnerProductSpace Laplacian
 
-/-- The field with section `α = exp(u) f` and connection
-`a = i (-∂₂u ds + ∂₁u dt)`. The function `u` is the logarithm of the amplitude factor,
-not the logarithm of the full section norm, so it can be smooth at zeros of `f`. -/
+/-- The field with section $`\alpha = \exp(u) f` and connection
+$`a = i(-\partial_2 u \, ds + \partial_1 u \, dt)`. The function {lean}`u` is the logarithm of the
+amplitude factor, not the logarithm of the full section norm, so it can be smooth at zeros of
+{lean}`f`. -/
 def amplitudeField (u : ℂ → ℝ) (f : ℂ → ℂ) (z : ℂ) : EuclideanSpace ℝ (Fin 4) :=
   !₂[-fderiv ℝ u z I, fderiv ℝ u z 1,
     Real.exp (u z) * (f z).re / 2, Real.exp (u z) * (f z).im / 2]
@@ -67,7 +73,7 @@ theorem amplitudeField_apply_two (u : ℂ → ℝ) (f : ℂ → ℂ) (z : ℂ) :
 theorem amplitudeField_apply_three (u : ℂ → ℝ) (f : ℂ → ℂ) (z : ℂ) :
     amplitudeField u f z 3 = Real.exp (u z) * (f z).im / 2 := (rfl)
 
-/-- The reconstructed section is exactly `exp(u) f`, with the charge-one normalization. -/
+/-- The reconstructed section is exactly $`\exp(u) f`, with the charge-one normalization. -/
 @[simp]
 theorem sectionValue_amplitudeField (u : ℂ → ℝ) (f : ℂ → ℂ) (z : ℂ) :
     sectionValue (amplitudeField u f) z = (Real.exp (u z) : ℂ) * f z := by
@@ -85,8 +91,8 @@ theorem amplitudeField_normSq (u : ℂ → ℝ) (f : ℂ → ℂ) (z : ℂ) :
   simp only [amplitudeField_apply_two, amplitudeField_apply_three, normSq_apply]
   ring
 
-/-- Amplitudes and factors depending on a parameter, `C^(n+1)` and `C^n` jointly in the parameter
-and the point, give fields that are `C^n` jointly in the parameter and the point, including at
+/-- Amplitudes and factors depending on a parameter, $`C^{n+1}` and $`C^n` jointly in the parameter
+and the point, give fields that are $`C^n` jointly in the parameter and the point, including at
 the zeros of the factors. -/
 theorem contDiff_parametric_amplitudeField {P : Type*} [NormedAddCommGroup P] [NormedSpace ℝ P]
     {u : P → ℂ → ℝ} {f : P → ℂ → ℂ} {n : ℕ∞}
@@ -104,7 +110,7 @@ theorem contDiff_parametric_amplitudeField {P : Type*} [NormedAddCommGroup P] [N
   · exact (hu'.exp.mul (Complex.reCLM.contDiff.comp hf)).div_const 2
   · exact (hu'.exp.mul (Complex.imCLM.contDiff.comp hf)).div_const 2
 
-/-- A `C^(n+1)` amplitude and a `C^n` factor give a `C^n` field, including at the zeros
+/-- A $`C^{n+1}` amplitude and a $`C^n` factor give a $`C^n` field, including at the zeros
 of the factor. -/
 theorem contDiff_amplitudeField {u : ℂ → ℝ} {f : ℂ → ℂ} {n : ℕ∞}
     (hu : ContDiff ℝ (n + 1) u) (hf : ContDiff ℝ n f) :
@@ -133,8 +139,8 @@ private theorem fderiv_amplitudeField_section {u : ℂ → ℝ} {f : ℂ → ℂ
     simp
     ring
 
-/-- Holomorphicity of the divisor factor solves both real components of `∂bar_a α = 0`,
-without dividing by the section. -/
+/-- Holomorphicity of the divisor factor solves both real components of
+$`\bar\partial_a \alpha = 0`, without dividing by the section. -/
 theorem equation_amplitudeField_apply_one_eq_zero_and_apply_two_eq_zero
     {u : ℂ → ℝ} {f : ℂ → ℂ} {z : ℂ}
     (hu : DifferentiableAt ℝ u z) (hf : DifferentiableAt ℂ f z) :
@@ -174,9 +180,9 @@ theorem equation_amplitudeField_apply_zero {u : ℂ → ℝ} (f : ℂ → ℂ) {
   simp
   ring
 
-/-- If `u` is `C²` at `z` and `f` is complex differentiable at `z`, the vortex equation for
-the ansatz holds at `z` exactly when `u` satisfies the regularized scalar equation at `z`,
-including at zeros of `f`. -/
+/-- If {lean}`u` is $`C^2` at {lean}`z` and {lean}`f` is complex differentiable at {lean}`z`, the
+vortex equation for the ansatz holds at {lean}`z` exactly when {lean}`u` satisfies the regularized
+scalar equation at {lean}`z`, including at zeros of {lean}`f`. -/
 theorem equation_amplitudeField_eq_zero_iff {u : ℂ → ℝ} {f : ℂ → ℂ} {z : ℂ}
     (hu : ContDiffAt ℝ 2 u z) (hf : DifferentiableAt ℂ f z) :
     equation (amplitudeField u f) z = 0 ↔
@@ -196,9 +202,9 @@ theorem equation_amplitudeField_eq_zero_iff {u : ℂ → ℝ} {f : ℂ → ℂ} 
     · exact hh.1
     · exact hh.2
 
-/-- A zero of finite holomorphic order `m` retains its multiplicity: the reconstructed
-section locally factors as `(w - z)^m` times a function `g` that is `C^n` at `z` with
-`g z ≠ 0`. This statement also includes `m = 0`, and does not require solving the scalar
+/-- A zero of finite holomorphic order {lean}`m` retains its multiplicity: the reconstructed
+section locally factors as $`(w - z)^m` times a function $`g` that is $`C^n` at {lean}`z` with
+$`g z \ne 0`. This statement also includes $`m = 0`, and does not require solving the scalar
 equation. -/
 theorem exists_amplitudeField_section_eq_pow_mul {u : ℂ → ℝ} {f : ℂ → ℂ} {z : ℂ} {m : ℕ}
     {n : ℕ∞} (hu : ContDiffAt ℝ n u z) (hf : AnalyticAt ℂ f z)

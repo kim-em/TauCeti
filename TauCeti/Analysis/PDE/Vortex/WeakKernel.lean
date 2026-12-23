@@ -13,99 +13,124 @@ import TauCeti.MeasureTheory.Function.L2Space
 import Mathlib.Algebra.Module.Submodule.Equiv
 import Mathlib.LinearAlgebra.Complex.FiniteDimensional
 import TauCeti.Analysis.Sobolev.BesselPotential.Embedding
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# The weak `L²` kernel of the gauge-fixed vortex operator
+# The weak $`L^2` kernel of the gauge-fixed vortex operator
 
-At a field `x`, the gauge-fixed vortex operator `L_x = d₀* ⊕ d₁` (`gaugeFixedOperator`) has
-formal adjoint `L_x*` (`gaugeFixedAdjoint`). Its **weak `L²` kernel**
-(`TauCeti.Vortex.weakGaugeFixedKernel`) is the orthogonal complement in `L²(ℂ; ℝ⁴)` of the fields
-`L_x* η`, `η` smooth and compactly supported. As an orthogonal complement in a Hilbert space, it is
-a closed complete subspace of `L²(ℂ; ℝ⁴)` with no regularity hypothesis on `x`
-(`isClosed_weakGaugeFixedKernel`, `CompleteSpace (weakGaugeFixedKernel x)`).
+At a field $`x`, the gauge-fixed vortex operator $`L_x = d_0^* \oplus d_1`
+({forward_lean (ns := TauCeti.Vortex)}`gaugeFixedOperator`) has formal adjoint $`L_x^*`
+({forward_lean (ns := TauCeti.Vortex)}`gaugeFixedAdjoint`). Its *weak $`L^2` kernel*
+({forward}`TauCeti.Vortex.weakGaugeFixedKernel`) is the orthogonal complement in
+$`L^2(\mathbb{C}; \mathbb{R}^4)` of the fields $`L_x^* \eta`, $`\eta` smooth and compactly
+supported. As an orthogonal complement in a Hilbert space, it is a closed complete subspace of
+$`L^2(\mathbb{C}; \mathbb{R}^4)` with no regularity hypothesis on $`x`
+({forward (full := TauCeti.Vortex.isClosed_weakGaugeFixedKernel)}`isClosed_weakGaugeFixedKernel`,
+{forward_lean (ns := TauCeti.Vortex)}`CompleteSpace (weakGaugeFixedKernel x)`).
 
-At a continuous field `x`:
+At a continuous field $`x`:
 
-* `u ∈ weakGaugeFixedKernel x` if and only if `∫ ⟪u, L_x* η⟫ = 0` for every smooth compactly
-  supported test field `η` (`TauCeti.Vortex.mem_weakGaugeFixedKernel_iff`), and by uniform `C¹`
-  mollification of compactly supported fields the same holds against compactly supported `C¹` or
-  `C²` test fields (`mem_weakGaugeFixedKernel_iff_contDiff_one`,
-  `mem_weakGaugeFixedKernel_iff_contDiff_two`). Thus the weak kernel consists of the weak
-  solutions `TauCeti.Vortex.IsGaugeFixedWeakSolution` of `L_x w = 0`
-  (`TauCeti.Vortex.isGaugeFixedWeakSolution_zero_iff_mem_weakGaugeFixedKernel`), and the minimal
-  weak solutions of `L_x y = f` are the weak solutions orthogonal to the weak kernel
-  (`TauCeti.Vortex.isMinimalGaugeFixedWeakSolution_iff_mem_orthogonal`). In particular, the weak
-  right inverse takes values orthogonal to `weakGaugeFixedKernel x`
-  (`exists_continuousLinearMap_mem_orthogonal_weakGaugeFixedKernel`).
-* A `C¹` square-integrable solution of `L_x y = 0` lies in `weakGaugeFixedKernel x` by integration
-  by parts (`toLp_mem_weakGaugeFixedKernel_of_gaugeFixedOperator_eq_zero`), so taking `L²` classes
-  maps `gaugeFixedKernel x` injectively into `weakGaugeFixedKernel x`
-  (`gaugeFixedKernelToLp_mem_weakGaugeFixedKernel`, `gaugeFixedKernelToWeak`).
+* {forward_lean (ns := TauCeti.Vortex)}`u ∈ weakGaugeFixedKernel x` if and only if
+  $`\int \langle u, L_x^* \eta \rangle = 0` for every smooth compactly supported test field $`\eta`
+  ({forward}`TauCeti.Vortex.mem_weakGaugeFixedKernel_iff`), and by uniform $`C^1` mollification of
+  compactly supported fields the same holds against compactly supported $`C^1` or $`C^2` test fields
+  ({forward (full := TauCeti.Vortex.mem_weakGaugeFixedKernel_iff_contDiff_one)}`mem_weakGaugeFixedKernel_iff_contDiff_one`,
+  {forward (full := TauCeti.Vortex.mem_weakGaugeFixedKernel_iff_contDiff_two)}`mem_weakGaugeFixedKernel_iff_contDiff_two`).
+  Thus the weak kernel consists of the weak solutions
+  {name}`TauCeti.Vortex.IsGaugeFixedWeakSolution` of $`L_x w = 0`
+  ({forward}`TauCeti.Vortex.isGaugeFixedWeakSolution_zero_iff_mem_weakGaugeFixedKernel`), and the
+  minimal weak solutions of $`L_x y = f` are the weak solutions orthogonal to the weak kernel
+  ({forward}`TauCeti.Vortex.isMinimalGaugeFixedWeakSolution_iff_mem_orthogonal`). In particular, the
+  weak right inverse takes values orthogonal to
+  {forward_lean (ns := TauCeti.Vortex)}`weakGaugeFixedKernel x`
+  ({forward (full := TauCeti.Vortex.exists_continuousLinearMap_mem_orthogonal_weakGaugeFixedKernel)}`exists_continuousLinearMap_mem_orthogonal_weakGaugeFixedKernel`).
+* A $`C^1` square-integrable solution of $`L_x y = 0` lies in
+  {forward_lean (ns := TauCeti.Vortex)}`weakGaugeFixedKernel x` by integration by parts
+  ({forward (full := TauCeti.Vortex.toLp_mem_weakGaugeFixedKernel_of_gaugeFixedOperator_eq_zero)}`toLp_mem_weakGaugeFixedKernel_of_gaugeFixedOperator_eq_zero`),
+  so taking $`L^2` classes maps {forward_lean (ns := TauCeti.Vortex)}`gaugeFixedKernel x`
+  injectively into {forward_lean (ns := TauCeti.Vortex)}`weakGaugeFixedKernel x`
+  ({forward (full := TauCeti.Vortex.gaugeFixedKernelToLp_mem_weakGaugeFixedKernel)}`gaugeFixedKernelToLp_mem_weakGaugeFixedKernel`,
+  {forward (full := TauCeti.Vortex.gaugeFixedKernelToWeak)}`gaugeFixedKernelToWeak`).
 
-At an essentially bounded field these weak solutions lie in `H¹`
-(`TauCeti.Vortex.mem_sobolevFields_one_of_integral_inner_gaugeFixedAdjoint_eq`), so this is also
-the kernel of `L_x` acting weakly on `H¹(ℂ)⁴`, the kernel in the Fredholm theory of
-`L_x : H¹ → L²`.
+At an essentially bounded field these weak solutions lie in $`H^1`
+({name}`TauCeti.Vortex.mem_sobolevFields_one_of_integral_inner_gaugeFixedAdjoint_eq`), so this is
+also the kernel of $`L_x` acting weakly on $`H^1(\mathbb{C})^4`, the kernel in the Fredholm theory
+of $`L_x : H^1 \to L^2`.
 
-At a smooth field whose coordinates have bounded derivatives through order `3`, the elliptic
-bootstrap places every `u ∈ weakGaugeFixedKernel x` in `H⁴` and produces a unique `C²` classical
-representative `y ∈ gaugeFixedKernel x`, so the weak kernel is the range of
-`gaugeFixedKernelToLp x` (`range_gaugeFixedKernelToLp`) and `gaugeFixedKernelToWeak` is a
-real-linear isomorphism
-(`gaugeFixedKernelEquivWeak : gaugeFixedKernel x ≃ₗ[ℝ] weakGaugeFixedKernel x`), equating their
-dimensions (`finrank_weakGaugeFixedKernel_eq_finrank_gaugeFixedKernel`).
+At a smooth field whose coordinates have bounded derivatives through order $`3`, the elliptic
+bootstrap places every {forward_lean (ns := TauCeti.Vortex)}`u ∈ weakGaugeFixedKernel x` in $`H^4`
+and produces a unique $`C^2` classical representative
+{forward_lean (ns := TauCeti.Vortex)}`y ∈ gaugeFixedKernel x`, so the weak kernel is the range of
+{forward_lean (ns := TauCeti.Vortex)}`gaugeFixedKernelToLp x`
+({forward (full := TauCeti.Vortex.range_gaugeFixedKernelToLp)}`range_gaugeFixedKernelToLp`) and
+{forward (full := TauCeti.Vortex.gaugeFixedKernelToWeak)}`gaugeFixedKernelToWeak` is a real-linear
+isomorphism
+({forward (full := TauCeti.Vortex.gaugeFixedKernelEquivWeak)}`gaugeFixedKernelEquivWeak`, an
+equivalence {forward_lean (ns := TauCeti.Vortex)}`gaugeFixedKernel x ≃ₗ[ℝ] weakGaugeFixedKernel x`),
+equating their dimensions
+({forward (full := TauCeti.Vortex.finrank_weakGaugeFixedKernel_eq_finrank_gaugeFixedKernel)}`finrank_weakGaugeFixedKernel_eq_finrank_gaugeFixedKernel`).
 When the coordinates have bounded derivatives of every order:
 
-* the elliptic bootstrap places every `u ∈ weakGaugeFixedKernel x` in `sobolevFields s` for all
-  `s : ℝ` (`coeFn_mem_sobolevFields_of_mem_weakGaugeFixedKernel`) and produces a unique smooth
-  classical representative `y ∈ gaugeFixedKernel x`
-  (`exists_contDiff_and_mem_gaugeFixedKernel_ae_eq_of_mem_weakGaugeFixedKernel`);
-* every classical kernel element is smooth and lies in `sobolevFields s` for all `s : ℝ`
-  (`contDiff_and_mem_sobolevFields_of_mem_gaugeFixedKernel`), and the classical kernel on
-  `C¹ ∩ H^s` is independent of the Sobolev order `s : ℝ`
-  (`mem_gaugeFixedKernel_iff_mem_sobolevFields`).
+* the elliptic bootstrap places every
+  {forward_lean (ns := TauCeti.Vortex)}`u ∈ weakGaugeFixedKernel x` in
+  {forward_lean (ns := TauCeti.Vortex)}`sobolevFields s` for all $`s : \mathbb{R}`
+  ({forward (full := TauCeti.Vortex.coeFn_mem_sobolevFields_of_mem_weakGaugeFixedKernel)}`coeFn_mem_sobolevFields_of_mem_weakGaugeFixedKernel`)
+  and produces a unique smooth classical representative
+  {forward_lean (ns := TauCeti.Vortex)}`y ∈ gaugeFixedKernel x`
+  ({forward (full := TauCeti.Vortex.exists_contDiff_and_mem_gaugeFixedKernel_ae_eq_of_mem_weakGaugeFixedKernel)}`exists_contDiff_and_mem_gaugeFixedKernel_ae_eq_of_mem_weakGaugeFixedKernel`);
+* every classical kernel element is smooth and lies in
+  {forward_lean (ns := TauCeti.Vortex)}`sobolevFields s` for all $`s : \mathbb{R}`
+  ({forward (full := TauCeti.Vortex.contDiff_and_mem_sobolevFields_of_mem_gaugeFixedKernel)}`contDiff_and_mem_sobolevFields_of_mem_gaugeFixedKernel`),
+  and the classical kernel on $`C^1 \cap H^s` is independent of the Sobolev order $`s : \mathbb{R}`
+  ({forward (full := TauCeti.Vortex.mem_gaugeFixedKernel_iff_mem_sobolevFields)}`mem_gaugeFixedKernel_iff_mem_sobolevFields`).
 
-A continuous field lying in the affine field space `A_m^k` for every `k` is such a field, with the
-degree-`m` end framing (`framedGaugeFixedKernelEquivWeak`). If its section also satisfies the
-holomorphicity rows `∂bar_a α = 0`, as at a plane vortex, its weak `L²` kernel is
-finite-dimensional of real dimension `2m` (`TauCeti.Vortex.finiteDimensional_weakGaugeFixedKernel`,
-`TauCeti.Vortex.finrank_weakGaugeFixedKernel_eq_two_mul`). This is the kernel in Taubes's
-computation of the real index `2m` of the linearized vortex operator. At a plane vortex, a field
+A continuous field lying in the affine field space $`A_m^k` for every $`k` is such a field, with the
+degree-$`m` end framing
+({forward (full := TauCeti.Vortex.framedGaugeFixedKernelEquivWeak)}`framedGaugeFixedKernelEquivWeak`).
+If its section also satisfies the holomorphicity rows $`\bar\partial_a \alpha = 0`, as at a plane
+vortex, its weak $`L^2` kernel is finite-dimensional of real dimension $`2m`
+({forward}`TauCeti.Vortex.finiteDimensional_weakGaugeFixedKernel`,
+{forward}`TauCeti.Vortex.finrank_weakGaugeFixedKernel_eq_two_mul`). This is the kernel in Taubes's
+computation of the real index $`2m` of the linearized vortex operator. At a plane vortex, a field
 satisfying the full vortex equation, the cokernel of that operator also vanishes
-(`TauCeti.Vortex.exists_mem_sobolevFields_one_integral_inner_gaugeFixedAdjoint_eq`).
+({name}`TauCeti.Vortex.exists_mem_sobolevFields_one_integral_inner_gaugeFixedAdjoint_eq`).
 
 ## Main definitions
 
-* `TauCeti.Vortex.weakGaugeFixedKernel x`: the weak `L²` kernel of `L_x`.
-* `TauCeti.Vortex.gaugeFixedKernelToWeak`: the injective linear map from `gaugeFixedKernel x` to
-  `weakGaugeFixedKernel x`.
-* `TauCeti.Vortex.gaugeFixedKernelEquivWeak` and `TauCeti.Vortex.framedGaugeFixedKernelEquivWeak`:
-  the elliptic linear equivalence `gaugeFixedKernel x ≃ₗ[ℝ] weakGaugeFixedKernel x`.
+* {forward_lean}`TauCeti.Vortex.weakGaugeFixedKernel x`: the weak $`L^2` kernel of $`L_x`.
+* {forward}`TauCeti.Vortex.gaugeFixedKernelToWeak`: the injective linear map from
+  {forward_lean (ns := TauCeti.Vortex)}`gaugeFixedKernel x` to
+  {forward_lean (ns := TauCeti.Vortex)}`weakGaugeFixedKernel x`.
+* {forward}`TauCeti.Vortex.gaugeFixedKernelEquivWeak` and
+  {forward}`TauCeti.Vortex.framedGaugeFixedKernelEquivWeak`: the elliptic linear equivalence
+  {forward_lean (ns := TauCeti.Vortex)}`gaugeFixedKernel x ≃ₗ[ℝ] weakGaugeFixedKernel x`.
 
 ## Main results
 
-* `TauCeti.Vortex.mem_weakGaugeFixedKernel_iff`,
-  `TauCeti.Vortex.mem_weakGaugeFixedKernel_iff_contDiff_one`,
-  `TauCeti.Vortex.mem_weakGaugeFixedKernel_iff_contDiff_two`: at a continuous field, the weak
-  kernel consists of the weak solutions of `L_x u = 0` against compactly supported `C^∞`, `C¹`,
-  and `C²` test fields.
-* `TauCeti.Vortex.isMinimalGaugeFixedWeakSolution_iff_mem_orthogonal`: at a continuous field,
-  minimal weak solutions are the weak solutions orthogonal to the weak kernel.
-* `TauCeti.Vortex.range_gaugeFixedKernelToLp`: at a smooth field with bounded derivatives, the
-  weak kernel is the space of `L²` classes of the classical kernel.
-* `TauCeti.Vortex.mem_gaugeFixedKernel_iff_mem_sobolevFields`: order-independence of the kernel on
-  `C¹ ∩ H^s` across all `s : ℝ`.
-* `TauCeti.Vortex.finrank_weakGaugeFixedKernel_eq_two_mul_card`,
-  `TauCeti.Vortex.finrank_weakGaugeFixedKernel_eq_two_mul_of_tendsto_sectionValue_mul_inv_pow`,
-  `TauCeti.Vortex.finrank_weakGaugeFixedKernel_eq_two_mul`: exact real dimension `2 |D|` and `2m`
-  of the weak kernel.
+* {forward}`TauCeti.Vortex.mem_weakGaugeFixedKernel_iff`,
+  {forward}`TauCeti.Vortex.mem_weakGaugeFixedKernel_iff_contDiff_one`,
+  {forward}`TauCeti.Vortex.mem_weakGaugeFixedKernel_iff_contDiff_two`: at a continuous field, the
+  weak kernel consists of the weak solutions of $`L_x u = 0` against compactly supported
+  $`C^{\infty}`, $`C^1`, and $`C^2` test fields.
+* {forward}`TauCeti.Vortex.isMinimalGaugeFixedWeakSolution_iff_mem_orthogonal`: at a continuous
+  field, minimal weak solutions are the weak solutions orthogonal to the weak kernel.
+* {forward}`TauCeti.Vortex.range_gaugeFixedKernelToLp`: at a smooth field with bounded derivatives,
+  the weak kernel is the space of $`L^2` classes of the classical kernel.
+* {forward}`TauCeti.Vortex.mem_gaugeFixedKernel_iff_mem_sobolevFields`: order-independence of the
+  kernel on $`C^1 \cap H^s` across all $`s : \mathbb{R}`.
+* {forward}`TauCeti.Vortex.finrank_weakGaugeFixedKernel_eq_two_mul_card`,
+  {forward}`TauCeti.Vortex.finrank_weakGaugeFixedKernel_eq_two_mul_of_tendsto_sectionValue_mul_inv_pow`,
+  {forward}`TauCeti.Vortex.finrank_weakGaugeFixedKernel_eq_two_mul`: exact real dimension $`2 |D|`
+  and $`2m` of the weak kernel.
 
 ## References
 
-* A. Jaffe and C. H. Taubes, *Vortices and Monopoles*, Progress in Physics 2, Birkhäuser, 1980,
+* A. Jaffe and C. H. Taubes, _Vortices and Monopoles_, Progress in Physics 2, Birkhäuser, 1980,
   Chapter III.
-* T. M. Samols, *Vortex scattering*, Comm. Math. Phys. 145 (1992), 149–179, §3.
-* C. H. Taubes, *Arbitrary N-vortex solutions to the first order Ginzburg–Landau equations*,
+* T. M. Samols, _Vortex scattering_, Comm. Math. Phys. 145 (1992), 149–179, §3.
+* C. H. Taubes, _Arbitrary N-vortex solutions to the first order Ginzburg–Landau equations_,
   Comm. Math. Phys. 72 (1980), 277–292.
 -/
 
@@ -120,12 +145,12 @@ open scoped RealInnerProductSpace ContDiff Topology ENNReal
 
 variable {x : ℂ → EuclideanSpace ℝ (Fin 4)}
 
-/-! ### The weak `L²` kernel and its testing characterizations -/
+/-! ### The weak $`L^2` kernel and its testing characterizations -/
 
-/-- **The weak `L²` kernel of the gauge-fixed operator** `L_x = d₀* ⊕ d₁`: the orthogonal
-complement in `L²(ℂ; ℝ⁴)` of the `L²` classes of the fields `L_x* η`, for smooth compactly
-supported test fields `η`. At a continuous field it consists of the weak solutions of `L_x u = 0`
-(`mem_weakGaugeFixedKernel_iff`). -/
+/-- *The weak $`L^2` kernel of the gauge-fixed operator* $`L_x = d_0^* \oplus d_1`: the orthogonal
+complement in $`L^2(\mathbb{C}; \mathbb{R}^4)` of the $`L^2` classes of the fields $`L_x^* \eta`,
+for smooth compactly supported test fields $`\eta`. At a continuous field it consists of the weak
+solutions of $`L_x u = 0` ({forward}`mem_weakGaugeFixedKernel_iff`). -/
 def weakGaugeFixedKernel (x : ℂ → EuclideanSpace ℝ (Fin 4)) :
     Submodule ℝ (Lp (EuclideanSpace ℝ (Fin 4)) 2 (volume : Measure ℂ)) :=
   (Submodule.span ℝ {g | ∃ η : ℂ → EuclideanSpace ℝ (Fin 4), ContDiff ℝ ∞ η ∧
@@ -139,7 +164,7 @@ theorem weakGaugeFixedKernel_def (x : ℂ → EuclideanSpace ℝ (Fin 4)) :
           (g : ℂ → EuclideanSpace ℝ (Fin 4)) =ᵐ[volume] gaugeFixedAdjoint x η})ᗮ :=
   (rfl)
 
-/-- The weak kernel of `L_x` is a closed subspace of `L²(ℂ; ℝ⁴)`. -/
+/-- The weak kernel of $`L_x` is a closed subspace of $`L^2(\mathbb{C}; \mathbb{R}^4)`. -/
 theorem isClosed_weakGaugeFixedKernel (x : ℂ → EuclideanSpace ℝ (Fin 4)) :
     IsClosed
       (weakGaugeFixedKernel x : Set (Lp (EuclideanSpace ℝ (Fin 4)) 2 (volume : Measure ℂ))) :=
@@ -150,13 +175,14 @@ theorem isClosed_weakGaugeFixedKernel (x : ℂ → EuclideanSpace ℝ (Fin 4)) :
 -- `Submodule.instOrthogonalCompleteSpace`. Because `CompleteSpace` is `Prop`-valued, this
 -- instance is definitionally equal to `Submodule.instOrthogonalCompleteSpace` once unfolded
 -- (no diamond) and makes `HasOrthogonalProjection` / `orthogonalProjectionOnto` available.
-/-- The weak kernel of `L_x` is a complete subspace of `L²(ℂ; ℝ⁴)`. -/
+/-- The weak kernel of $`L_x` is a complete subspace of $`L^2(\mathbb{C}; \mathbb{R}^4)`. -/
 instance (x : ℂ → EuclideanSpace ℝ (Fin 4)) : CompleteSpace (weakGaugeFixedKernel x) :=
   (isClosed_weakGaugeFixedKernel x).completeSpace_coe
 
-/-- **The weak kernel consists of the weak solutions of `L_x u = 0`.** At a continuous field `x`,
-a square-integrable field `u` lies in the weak kernel of `L_x` exactly when
-`∫ ⟪u, L_x* η⟫ = 0` for every smooth compactly supported test field `η`. -/
+/-- *The weak kernel consists of the weak solutions of $`L_x u = 0`.* At a continuous field
+{lean}`x`, a square-integrable field {lean}`u` lies in the weak kernel of $`L_x` exactly when
+$`\int \langle u, L_x^* \eta \rangle = 0` for every smooth compactly supported test field $`\eta`.
+-/
 theorem mem_weakGaugeFixedKernel_iff (hx : Continuous x)
     {u : Lp (EuclideanSpace ℝ (Fin 4)) 2 (volume : Measure ℂ)} :
     u ∈ weakGaugeFixedKernel x ↔
@@ -178,7 +204,8 @@ theorem mem_weakGaugeFixedKernel_iff (hx : Continuous x)
     | add g g' _ _ hg hg' => rw [inner_add_left, hg, hg', add_zero]
     | smul c g _ hg => rw [real_inner_smul_left, hg, mul_zero]
 
-/-- Pointwise bound on `L_x* δ` in terms of `‖fderiv ℝ δ‖` and `‖x‖ * ‖δ‖`. -/
+/-- Pointwise bound on $`L_x^* \delta` in terms of $`\|\operatorname{fderiv}_{\mathbb{R}} \delta\|`
+and $`\|x\| \cdot \|\delta\|`. -/
 private theorem norm_gaugeFixedAdjoint_le {δ : ℂ → EuclideanSpace ℝ (Fin 4)} {z : ℂ}
     (hδ : DifferentiableAt ℝ δ z) :
     ‖gaugeFixedAdjoint x δ z‖ ≤ 4 * ‖fderiv ℝ δ z‖ + 8 * ‖x z‖ * ‖δ z‖ := by
@@ -226,8 +253,9 @@ private theorem norm_gaugeFixedAdjoint_le {δ : ℂ → EuclideanSpace ℝ (Fin 
   rw [abs_of_nonneg (norm_nonneg _), abs_of_nonneg (by positivity)] at habs
   linarith
 
-/-- Integral bound for testing `u ∈ L²` against `L_x* δ` when `δ` is `C¹` with support in a
-compact set `K` where `‖x‖ ≤ M` and `‖δ‖, ‖Dδ‖ ≤ ε`. -/
+/-- Integral bound for testing $`u \in L^2` against $`L_x^* \delta` when {lean}`δ` is $`C^1` with
+support in a compact set {lean}`K` where $`\|x\| \le M` and
+$`\|\delta\|, \|D\delta\| \le \varepsilon`. -/
 private theorem norm_integral_inner_gaugeFixedAdjoint_le (hx : Continuous x)
     {u : ℂ → EuclideanSpace ℝ (Fin 4)} (hu : MemLp u 2 volume)
     {K : Set ℂ} (hK : IsCompact K) {M ε : ℝ} (hM : ∀ z ∈ K, ‖x z‖ ≤ M)
@@ -258,7 +286,8 @@ private theorem norm_integral_inner_gaugeFixedAdjoint_le (hx : Continuous x)
         setIntegral_mono_on hint.integrableOn.norm (huK.const_mul _) hK.isClosed.measurableSet hpt
     _ = (4 + 8 * M) * ε * ∫ z in K, ‖u z‖ := integral_const_mul _ _
 
-/-- Continuity of adjoint testing under uniform `C¹` approximation on a fixed compact set `K`. -/
+/-- Continuity of adjoint testing under uniform $`C^1` approximation on a fixed compact set
+{lean}`K`. -/
 private theorem norm_integral_inner_gaugeFixedAdjoint_sub_le (hx : Continuous x)
     {u : ℂ → EuclideanSpace ℝ (Fin 4)} (hu : MemLp u 2 volume)
     {K : Set ℂ} (hK : IsCompact K) {M ε : ℝ} (hM : ∀ z ∈ K, ‖x z‖ ≤ M)
@@ -292,9 +321,10 @@ private theorem norm_integral_inner_gaugeFixedAdjoint_sub_le (hx : Continuous x)
   rw [fderiv_sub (hη₁.differentiable one_ne_zero z) (hη₂.differentiable one_ne_zero z)]
   simpa [dist_eq_norm] using (hdist z hz).2
 
-/-- **Testing against `C¹` fields.** At a continuous field `x`, a square-integrable field `u`
-lies in `weakGaugeFixedKernel x` if and only if `∫ ⟪u, L_x* η⟫ = 0` for every compactly supported
-`C¹` test field `η`. -/
+/-- *Testing against $`C^1` fields.* At a continuous field {lean}`x`, a square-integrable field
+{lean}`u` lies in {lean}`weakGaugeFixedKernel x` if and only if
+$`\int \langle u, L_x^* \eta \rangle = 0` for every compactly supported $`C^1` test field $`\eta`.
+-/
 theorem mem_weakGaugeFixedKernel_iff_contDiff_one (hx : Continuous x)
     {u : Lp (EuclideanSpace ℝ (Fin 4)) 2 (volume : Measure ℂ)} :
     u ∈ weakGaugeFixedKernel x ↔
@@ -329,10 +359,11 @@ theorem mem_weakGaugeFixedKernel_iff_contDiff_one (hx : Continuous x)
     _ ≤ r * 1 := mul_le_mul_of_nonneg_left ((div_le_one hC).2 hle) hr.le
     _ = r := mul_one r
 
-/-- **Testing against `C²` fields.** At a continuous field `x`, a square-integrable field `u`
-lies in `weakGaugeFixedKernel x` if and only if `∫ ⟪u, L_x* η⟫ = 0` for every compactly supported
-`C²` test field `η`. This matches the `C²` test fields of the weak solutions
-`TauCeti.Vortex.IsGaugeFixedWeakSolution` of the weak right inverse. -/
+/-- *Testing against $`C^2` fields.* At a continuous field {lean}`x`, a square-integrable field
+{lean}`u` lies in {lean}`weakGaugeFixedKernel x` if and only if
+$`\int \langle u, L_x^* \eta \rangle = 0` for every compactly supported $`C^2` test field $`\eta`.
+This matches the $`C^2` test fields of the weak solutions
+{name}`TauCeti.Vortex.IsGaugeFixedWeakSolution` of the weak right inverse. -/
 theorem mem_weakGaugeFixedKernel_iff_contDiff_two (hx : Continuous x)
     {u : Lp (EuclideanSpace ℝ (Fin 4)) 2 (volume : Measure ℂ)} :
     u ∈ weakGaugeFixedKernel x ↔
@@ -342,17 +373,17 @@ theorem mem_weakGaugeFixedKernel_iff_contDiff_two (hx : Continuous x)
     (hη.of_le (by norm_num)) hηc,
    fun hu ↦ (mem_weakGaugeFixedKernel_iff hx).2 fun η hη hηc ↦ hu η (hη.of_le (by simp)) hηc⟩
 
-/-- **The weak kernel consists of the weak solutions of `L_x w = 0`.** At a continuous field, a
-square-integrable field lies in the weak kernel of `L_x` exactly when it is a weak solution of
-`L_x w = 0` in the sense of `TauCeti.Vortex.IsGaugeFixedWeakSolution`. -/
+/-- *The weak kernel consists of the weak solutions of $`L_x w = 0`.* At a continuous field, a
+square-integrable field lies in the weak kernel of $`L_x` exactly when it is a weak solution of
+$`L_x w = 0` in the sense of {name}`TauCeti.Vortex.IsGaugeFixedWeakSolution`. -/
 theorem isGaugeFixedWeakSolution_zero_iff_mem_weakGaugeFixedKernel (hx : Continuous x)
     {w : Lp (EuclideanSpace ℝ (Fin 4)) 2 (volume : Measure ℂ)} :
     IsGaugeFixedWeakSolution volume x 0 w ↔ w ∈ weakGaugeFixedKernel x := by
   rw [isGaugeFixedWeakSolution_zero_iff, mem_weakGaugeFixedKernel_iff_contDiff_two hx]
 
-/-- **Minimal weak solutions are the weak solutions orthogonal to the weak kernel.** At a
-continuous field, a minimal weak solution of `L_x y = f` is a weak solution lying in the
-orthogonal complement of `weakGaugeFixedKernel x`. -/
+/-- *Minimal weak solutions are the weak solutions orthogonal to the weak kernel.* At a
+continuous field, a minimal weak solution of $`L_x y = f` is a weak solution lying in the
+orthogonal complement of {lean}`weakGaugeFixedKernel x`. -/
 theorem isMinimalGaugeFixedWeakSolution_iff_mem_orthogonal (hx : Continuous x)
     {f y : Lp (EuclideanSpace ℝ (Fin 4)) 2 (volume : Measure ℂ)} :
     IsMinimalGaugeFixedWeakSolution volume x f y ↔
@@ -363,10 +394,10 @@ theorem isMinimalGaugeFixedWeakSolution_iff_mem_orthogonal (hx : Continuous x)
   refine forall_congr' fun w ↦ ?_
   rw [isGaugeFixedWeakSolution_zero_iff_mem_weakGaugeFixedKernel hx, L2.inner_def]
 
-/-- **The weak right inverse takes values orthogonal to `weakGaugeFixedKernel x`.** At a `C¹`
-solution `x` of the plane vortex equation with `|α|² → 1` at infinity, there is a bounded right
-inverse `Q` on `L²(ℂ; ℝ⁴)` such that `Q f` is a weak solution of `L_x y = f` lying in
-`(weakGaugeFixedKernel x)ᗮ` for every `f ∈ L²`. -/
+/-- *The weak right inverse takes values orthogonal to {lean}`weakGaugeFixedKernel x`.* At a $`C^1`
+solution {lean}`x` of the plane vortex equation with $`|\alpha|^2 \to 1` at infinity, there is a
+bounded right inverse $`Q` on $`L^2(\mathbb{C}; \mathbb{R}^4)` such that $`Q(f)` is a weak solution
+of $`L_x y = f` lying in {lean}`(weakGaugeFixedKernel x)ᗮ` for every $`f \in L^2`. -/
 theorem exists_continuousLinearMap_mem_orthogonal_weakGaugeFixedKernel (hx : ContDiff ℝ 1 x)
     (hsol : ∀ z, equation x z = 0)
     (hlim : Tendsto (fun z ↦ 4 * (x z 2 ^ 2 + x z 3 ^ 2)) (cocompact ℂ) (𝓝 1)) :
@@ -379,8 +410,8 @@ theorem exists_continuousLinearMap_mem_orthogonal_weakGaugeFixedKernel (hx : Con
 
 /-! ### From the classical kernel to the weak kernel -/
 
-/-- A square-integrable `C¹` solution of `L_x y = 0` represents an element of
-`weakGaugeFixedKernel x`. -/
+/-- A square-integrable $`C^1` solution of $`L_x y = 0` represents an element of
+{lean}`weakGaugeFixedKernel x`. -/
 theorem toLp_mem_weakGaugeFixedKernel_of_gaugeFixedOperator_eq_zero (hx : Continuous x)
     {y : ℂ → EuclideanSpace ℝ (Fin 4)} (hy : ContDiff ℝ 1 y) (hy₂ : MemLp y 2 volume)
     (hker : ∀ z, gaugeFixedOperator x y z = 0) :
@@ -393,8 +424,8 @@ theorem toLp_mem_weakGaugeFixedKernel_of_gaugeFixedOperator_eq_zero (hx : Contin
   rw [hae, ← integral_inner_gaugeFixedOperator hy (hη.of_le (by simp)) (.inr hηc)]
   simp [hker]
 
-/-- **Classical kernel elements are weak solutions.** At a continuous field, the `L²` class of a
-`C²` square-integrable solution of `L_x y = 0` lies in the weak kernel of `L_x`. -/
+/-- *Classical kernel elements are weak solutions.* At a continuous field, the $`L^2` class of a
+$`C^2` square-integrable solution of $`L_x y = 0` lies in the weak kernel of $`L_x`. -/
 theorem gaugeFixedKernelToLp_mem_weakGaugeFixedKernel (hx : Continuous x)
     (y : gaugeFixedKernel x) : gaugeFixedKernelToLp x y ∈ weakGaugeFixedKernel x := by
   rw [gaugeFixedKernelToLp_apply]
@@ -402,30 +433,31 @@ theorem gaugeFixedKernelToLp_mem_weakGaugeFixedKernel (hx : Continuous x)
     ((mem_gaugeFixedKernel.1 y.property).1.of_le one_le_two)
     (memLp_of_mem_gaugeFixedKernel y.property) (mem_gaugeFixedKernel.1 y.property).2.2
 
-/-- The real-linear map sending a classical solution `y ∈ gaugeFixedKernel x` to its `L²`
-equivalence class in `weakGaugeFixedKernel x`. -/
+/-- The real-linear map sending a classical solution {forward_lean}`y ∈ gaugeFixedKernel x` to its
+$`L^2` equivalence class in {lean}`weakGaugeFixedKernel x`. -/
 def gaugeFixedKernelToWeak (hx : Continuous x) :
     gaugeFixedKernel x →ₗ[ℝ] weakGaugeFixedKernel x :=
   (gaugeFixedKernelToLp x).codRestrict (weakGaugeFixedKernel x)
     (gaugeFixedKernelToLp_mem_weakGaugeFixedKernel hx)
 
-/-- The underlying `L²` class of `gaugeFixedKernelToWeak hx y` is `gaugeFixedKernelToLp x y`. -/
+/-- The underlying $`L^2` class of {lean}`gaugeFixedKernelToWeak hx y` is
+{lean}`gaugeFixedKernelToLp x y`. -/
 @[simp]
 theorem coe_gaugeFixedKernelToWeak (hx : Continuous x) (y : gaugeFixedKernel x) :
     (gaugeFixedKernelToWeak hx y : Lp (EuclideanSpace ℝ (Fin 4)) 2 (volume : Measure ℂ)) =
       gaugeFixedKernelToLp x y := by
   rfl
 
-/-- `gaugeFixedKernelToWeak` sends `y ∈ gaugeFixedKernel x` to an `L²` class agreeing almost
-everywhere with `y`. -/
+/-- {name}`gaugeFixedKernelToWeak` sends {forward_lean}`y ∈ gaugeFixedKernel x` to an $`L^2` class
+agreeing almost everywhere with {lean}`y`. -/
 theorem coe_gaugeFixedKernelToWeak_ae_eq (hx : Continuous x) (y : gaugeFixedKernel x) :
     ((gaugeFixedKernelToWeak hx y : Lp (EuclideanSpace ℝ (Fin 4)) 2 (volume : Measure ℂ)) :
       ℂ → EuclideanSpace ℝ (Fin 4)) =ᵐ[volume] (y : ℂ → EuclideanSpace ℝ (Fin 4)) := by
   rw [coe_gaugeFixedKernelToWeak]
   exact coeFn_gaugeFixedKernelToLp y
 
-/-- `gaugeFixedKernelToWeak` is injective: continuous functions agreeing almost everywhere on `ℂ`
-are equal everywhere. -/
+/-- {name}`gaugeFixedKernelToWeak` is injective: continuous functions agreeing almost everywhere on
+$`\mathbb{C}` are equal everywhere. -/
 theorem gaugeFixedKernelToWeak_injective (hx : Continuous x) :
     Function.Injective (gaugeFixedKernelToWeak hx) := by
   rw [gaugeFixedKernelToWeak, LinearMap.injective_codRestrict_iff]
@@ -433,9 +465,9 @@ theorem gaugeFixedKernelToWeak_injective (hx : Continuous x) :
 
 /-! ### Elliptic bootstrap and equivalence of weak and classical kernels -/
 
-/-- Finite-order elliptic bootstrap for the weak kernel: at a smooth field `x` whose coordinates
-have bounded derivatives through order `k`, every `u ∈ weakGaugeFixedKernel x` lies in
-`sobolevFields (k + 1)`. -/
+/-- Finite-order elliptic bootstrap for the weak kernel: at a smooth field {lean}`x` whose
+coordinates have bounded derivatives through order {lean}`k`, every
+{lean}`u ∈ weakGaugeFixedKernel x` lies in {lean}`sobolevFields (k + 1)`. -/
 private theorem coeFn_mem_sobolevFields_natCast_add_one_of_mem_weakGaugeFixedKernel (k : ℕ)
     (hx : ContDiff ℝ ∞ x)
     (hbound : ∀ i, ∀ n ≤ k, ∃ C, ∀ z, ‖iteratedFDeriv ℝ n (fun z ↦ x z i) z‖ ≤ C)
@@ -445,9 +477,9 @@ private theorem coeFn_mem_sobolevFields_natCast_add_one_of_mem_weakGaugeFixedKer
     (Lp.memLp u) (zero_mem _) fun η hη hηc ↦ by
       simpa using (mem_weakGaugeFixedKernel_iff hx.continuous).1 hu η hη hηc
 
-/-- **Sobolev regularity of the weak kernel.** At a smooth field `x` whose coordinates have bounded
-iterated derivatives of each order, every `u ∈ weakGaugeFixedKernel x` lies in `sobolevFields s`
-for every real order `s`. -/
+/-- *Sobolev regularity of the weak kernel.* At a smooth field {lean}`x` whose coordinates have
+bounded iterated derivatives of each order, every {lean}`u ∈ weakGaugeFixedKernel x` lies in
+{lean}`sobolevFields s` for every real order {lean}`s`. -/
 theorem coeFn_mem_sobolevFields_of_mem_weakGaugeFixedKernel (hx : ContDiff ℝ ∞ x)
     (hbound : ∀ i n, ∃ C, ∀ z, ‖iteratedFDeriv ℝ n (fun z ↦ x z i) z‖ ≤ C)
     {u : Lp (EuclideanSpace ℝ (Fin 4)) 2 (volume : Measure ℂ)} (hu : u ∈ weakGaugeFixedKernel x)
@@ -457,10 +489,11 @@ theorem coeFn_mem_sobolevFields_of_mem_weakGaugeFixedKernel (hx : ContDiff ℝ �
     (coeFn_mem_sobolevFields_natCast_add_one_of_mem_weakGaugeFixedKernel ⌈s⌉₊ hx
       (fun i n _ ↦ hbound i n) hu)
 
-/-- **Smooth classical representative of a weak kernel element.** At a smooth field `x` whose
-coordinates have bounded iterated derivatives of each order, every `u ∈ weakGaugeFixedKernel x`
-agrees almost everywhere with a smooth field `y ∈ gaugeFixedKernel x` lying in `sobolevFields s`
-for all `s : ℝ`. -/
+/-- *Smooth classical representative of a weak kernel element.* At a smooth field {lean}`x` whose
+coordinates have bounded iterated derivatives of each order, every
+{lean}`u ∈ weakGaugeFixedKernel x` agrees almost everywhere with a smooth field
+{forward_lean}`y ∈ gaugeFixedKernel x` lying in {forward_lean}`sobolevFields s` for all
+$`s : \mathbb{R}`. -/
 theorem exists_contDiff_and_mem_gaugeFixedKernel_ae_eq_of_mem_weakGaugeFixedKernel
     (hx : ContDiff ℝ ∞ x)
     (hbound : ∀ i n, ∃ C, ∀ z, ‖iteratedFDeriv ℝ n (fun z ↦ x z i) z‖ ≤ C)
@@ -475,9 +508,9 @@ theorem exists_contDiff_and_mem_gaugeFixedKernel_ae_eq_of_mem_weakGaugeFixedKern
   exact ⟨y, hys, hyS,
     mem_gaugeFixedKernel.2 ⟨hys.of_le (by simp), memLp_of_mem_sobolevFields (hyS 0), hker⟩, huy⟩
 
-/-- At a smooth field `x` whose coordinates have bounded derivatives through order `3`, every
-`u ∈ weakGaugeFixedKernel x` agrees almost everywhere with a `C²` square-integrable classical
-solution `y ∈ gaugeFixedKernel x`. -/
+/-- At a smooth field {lean}`x` whose coordinates have bounded derivatives through order $`3`, every
+{lean}`u ∈ weakGaugeFixedKernel x` agrees almost everywhere with a $`C^2` square-integrable
+classical solution {forward_lean}`y ∈ gaugeFixedKernel x`. -/
 private theorem exists_mem_gaugeFixedKernel_ae_eq_of_mem_weakGaugeFixedKernel
     (hx : ContDiff ℝ ∞ x)
     (hbound : ∀ i, ∀ n ≤ 3, ∃ C, ∀ z, ‖iteratedFDeriv ℝ n (fun z ↦ x z i) z‖ ≤ C)
@@ -498,10 +531,10 @@ private theorem exists_mem_gaugeFixedKernel_ae_eq_of_mem_weakGaugeFixedKernel
         simp only [inner_zero_left, integral_zero]
   exact ⟨y, mem_gaugeFixedKernel.2 ⟨hycd, (Lp.memLp u).ae_eq hae, hyker⟩, hae⟩
 
-/-- **Weak and classical `L²` kernels coincide.** Let `x` be a smooth field whose coordinates have
-bounded derivatives through order `3`. Then every weak `L²` solution of `L_x u = 0` is the `L²`
-class of a `C²` square-integrable classical solution: the weak kernel of `L_x` is the image of
-its classical kernel `gaugeFixedKernel x`. -/
+/-- *Weak and classical $`L^2` kernels coincide.* Let {lean}`x` be a smooth field whose coordinates
+have bounded derivatives through order $`3`. Then every weak $`L^2` solution of $`L_x u = 0` is the
+$`L^2` class of a $`C^2` square-integrable classical solution: the weak kernel of $`L_x` is the
+image of its classical kernel {lean}`gaugeFixedKernel x`. -/
 theorem range_gaugeFixedKernelToLp (hx : ContDiff ℝ ∞ x)
     (hbound : ∀ i, ∀ n ≤ 3, ∃ C, ∀ z, ‖iteratedFDeriv ℝ n (fun z ↦ x z i) z‖ ≤ C) :
     LinearMap.range (gaugeFixedKernelToLp x) = weakGaugeFixedKernel x := by
@@ -512,8 +545,8 @@ theorem range_gaugeFixedKernelToLp (hx : ContDiff ℝ ∞ x)
     exists_mem_gaugeFixedKernel_ae_eq_of_mem_weakGaugeFixedKernel hx hbound hu
   exact ⟨⟨y, hyK⟩, Lp.ext ((coeFn_gaugeFixedKernelToLp ⟨y, hyK⟩).trans huy.symm)⟩
 
-/-- At a smooth field `x` with bounded derivatives through order `3`, `gaugeFixedKernelToWeak` is
-surjective. -/
+/-- At a smooth field {lean}`x` with bounded derivatives through order $`3`,
+{name}`gaugeFixedKernelToWeak` is surjective. -/
 theorem gaugeFixedKernelToWeak_surjective (hx : ContDiff ℝ ∞ x)
     (hbound : ∀ i, ∀ n ≤ 3, ∃ C, ∀ z, ‖iteratedFDeriv ℝ n (fun z ↦ x z i) z‖ ≤ C) :
     Function.Surjective (gaugeFixedKernelToWeak hx.continuous) := by
@@ -524,16 +557,17 @@ theorem gaugeFixedKernelToWeak_surjective (hx : ContDiff ℝ ∞ x)
   obtain ⟨y, hy⟩ := hu
   exact ⟨y, Subtype.ext hy⟩
 
-/-- **Elliptic identification of classical and weak kernels.** At a smooth field `x` whose
-coordinates have bounded iterated derivatives through order `3`, `gaugeFixedKernelToWeak` is a
-real-linear isomorphism `gaugeFixedKernel x ≃ₗ[ℝ] weakGaugeFixedKernel x`. -/
+/-- *Elliptic identification of classical and weak kernels.* At a smooth field {lean}`x` whose
+coordinates have bounded iterated derivatives through order $`3`, {name}`gaugeFixedKernelToWeak` is
+a real-linear isomorphism {lean}`gaugeFixedKernel x ≃ₗ[ℝ] weakGaugeFixedKernel x`. -/
 def gaugeFixedKernelEquivWeak (hx : ContDiff ℝ ∞ x)
     (hbound : ∀ i, ∀ n ≤ 3, ∃ C, ∀ z, ‖iteratedFDeriv ℝ n (fun z ↦ x z i) z‖ ≤ C) :
     gaugeFixedKernel x ≃ₗ[ℝ] weakGaugeFixedKernel x :=
   LinearEquiv.ofBijective (gaugeFixedKernelToWeak hx.continuous)
     ⟨gaugeFixedKernelToWeak_injective hx.continuous, gaugeFixedKernelToWeak_surjective hx hbound⟩
 
-/-- `gaugeFixedKernelEquivWeak` agrees with `gaugeFixedKernelToWeak` on every element. -/
+/-- {name}`gaugeFixedKernelEquivWeak` agrees with {name}`gaugeFixedKernelToWeak` on every element.
+-/
 @[simp]
 theorem gaugeFixedKernelEquivWeak_apply (hx : ContDiff ℝ ∞ x)
     (hbound : ∀ i, ∀ n ≤ 3, ∃ C, ∀ z, ‖iteratedFDeriv ℝ n (fun z ↦ x z i) z‖ ≤ C)
@@ -541,7 +575,8 @@ theorem gaugeFixedKernelEquivWeak_apply (hx : ContDiff ℝ ∞ x)
     gaugeFixedKernelEquivWeak hx hbound y = gaugeFixedKernelToWeak hx.continuous y :=
   LinearEquiv.ofBijective_apply _ y
 
-/-- `gaugeFixedKernelEquivWeak` sends `y ∈ gaugeFixedKernel x` to its `L²` equivalence class. -/
+/-- {name}`gaugeFixedKernelEquivWeak` sends {forward_lean}`y ∈ gaugeFixedKernel x` to its $`L^2`
+equivalence class. -/
 theorem coe_gaugeFixedKernelEquivWeak_ae_eq (hx : ContDiff ℝ ∞ x)
     (hbound : ∀ i, ∀ n ≤ 3, ∃ C, ∀ z, ‖iteratedFDeriv ℝ n (fun z ↦ x z i) z‖ ≤ C)
     (y : gaugeFixedKernel x) :
@@ -551,16 +586,16 @@ theorem coe_gaugeFixedKernelEquivWeak_ae_eq (hx : ContDiff ℝ ∞ x)
   rw [gaugeFixedKernelEquivWeak_apply]
   exact coe_gaugeFixedKernelToWeak_ae_eq hx.continuous y
 
-/-- At a smooth field with bounded derivatives through order `3`, the weak kernel of `L_x` has
+/-- At a smooth field with bounded derivatives through order $`3`, the weak kernel of $`L_x` has
 the dimension of its classical kernel. -/
 theorem finrank_weakGaugeFixedKernel_eq_finrank_gaugeFixedKernel (hx : ContDiff ℝ ∞ x)
     (hbound : ∀ i, ∀ n ≤ 3, ∃ C, ∀ z, ‖iteratedFDeriv ℝ n (fun z ↦ x z i) z‖ ≤ C) :
     finrank ℝ (weakGaugeFixedKernel x) = finrank ℝ (gaugeFixedKernel x) :=
   (gaugeFixedKernelEquivWeak hx hbound).finrank_eq.symm
 
-/-- **Smoothness and all-order Sobolev regularity of the classical kernel.** At a smooth field `x`
-with bounded derivatives, every `y ∈ gaugeFixedKernel x` is smooth and lies in `sobolevFields s`
-for every real order `s`. -/
+/-- *Smoothness and all-order Sobolev regularity of the classical kernel.* At a smooth field
+{lean}`x` with bounded derivatives, every {lean}`y ∈ gaugeFixedKernel x` is smooth and lies in
+{forward_lean}`sobolevFields s` for every real order $`s`. -/
 theorem contDiff_and_mem_sobolevFields_of_mem_gaugeFixedKernel (hx : ContDiff ℝ ∞ x)
     (hbound : ∀ i n, ∃ C, ∀ z, ‖iteratedFDeriv ℝ n (fun z ↦ x z i) z‖ ≤ C)
     {y : ℂ → EuclideanSpace ℝ (Fin 4)} (hy : y ∈ gaugeFixedKernel x) :
@@ -574,9 +609,10 @@ theorem contDiff_and_mem_sobolevFields_of_mem_gaugeFixedKernel (hx : ContDiff �
     (hy's.continuous.ae_eq_iff_eq volume (continuous_of_mem_gaugeFixedKernel hy)).1 hae
   exact heq ▸ ⟨hy's, hy'S⟩
 
-/-- **Order-independence of the Sobolev kernel.** At a smooth field `x` with bounded derivatives, a
-field `y` lies in `gaugeFixedKernel x` if and only if `y` is `C¹`, lies in `sobolevFields s`, and
-satisfies `L_x y = 0` pointwise, independently of the Sobolev order `s : ℝ`. -/
+/-- *Order-independence of the Sobolev kernel.* At a smooth field {lean}`x` with bounded
+derivatives, a field {lean}`y` lies in {lean}`gaugeFixedKernel x` if and only if {lean}`y` is
+$`C^1`, lies in {lean}`sobolevFields s`, and satisfies $`L_x y = 0` pointwise, independently of the
+Sobolev order $`s : \mathbb{R}`. -/
 theorem mem_gaugeFixedKernel_iff_mem_sobolevFields (hx : ContDiff ℝ ∞ x)
     (hbound : ∀ i n, ∃ C, ∀ z, ‖iteratedFDeriv ℝ n (fun z ↦ x z i) z‖ ≤ C)
     (s : ℝ) {y : ℂ → EuclideanSpace ℝ (Fin 4)} :
@@ -596,9 +632,10 @@ theorem mem_gaugeFixedKernel_iff_mem_sobolevFields (hx : ContDiff ℝ ∞ x)
 
 /-! ### Dimension of the weak kernel under asymptotic conditions -/
 
-/-- **Finite-dimensionality of the weak gauge-fixed kernel under `|α|² → 1`.** Let `x` be a smooth
-field with bounded derivatives satisfying `∂bar_a α = 0` and `|α|² → 1` at infinity. Then
-`weakGaugeFixedKernel x` is finite-dimensional over `ℝ`. -/
+/-- *Finite-dimensionality of the weak gauge-fixed kernel under $`|\alpha|^2 \to 1`.* Let {lean}`x`
+be a smooth field with bounded derivatives satisfying $`\bar\partial_a \alpha = 0` and
+$`|\alpha|^2 \to 1` at infinity. Then {lean}`weakGaugeFixedKernel x` is finite-dimensional over
+$`\mathbb{R}`. -/
 theorem finiteDimensional_weakGaugeFixedKernel_of_tendsto_normSq (hx : ContDiff ℝ ∞ x)
     (hbound : ∀ i n, ∃ C, ∀ z, ‖iteratedFDeriv ℝ n (fun z ↦ x z i) z‖ ≤ C)
     (hhol : ∀ w, equation x w 1 = 0 ∧ equation x w 2 = 0)
@@ -608,9 +645,10 @@ theorem finiteDimensional_weakGaugeFixedKernel_of_tendsto_normSq (hx : ContDiff 
     hlim fun _ ↦ mem_gaugeFixedKernel.1
   exact (gaugeFixedKernelEquivWeak hx fun i n _ ↦ hbound i n).finiteDimensional
 
-/-- **The exact real dimension `2 |D|` of the weak gauge-fixed kernel.** Let `x` be a smooth field
-with bounded derivatives, satisfying `∂bar_a α = 0`, `|α|² → 1` at infinity, and section zero
-divisor `D`. Then `weakGaugeFixedKernel x` has real dimension `2 |D|`. -/
+/-- *The exact real dimension $`2 |D|` of the weak gauge-fixed kernel.* Let {lean}`x` be a smooth
+field with bounded derivatives, satisfying $`\bar\partial_a \alpha = 0`, $`|\alpha|^2 \to 1` at
+infinity, and section zero divisor {lean}`D`. Then {lean}`weakGaugeFixedKernel x` has real dimension
+$`2 |D|`. -/
 theorem finrank_weakGaugeFixedKernel_eq_two_mul_card (hx : ContDiff ℝ ∞ x)
     (hbound : ∀ i n, ∃ C, ∀ z, ‖iteratedFDeriv ℝ n (fun z ↦ x z i) z‖ ≤ C)
     (hhol : ∀ w, equation x w 1 = 0 ∧ equation x w 2 = 0)
@@ -620,9 +658,10 @@ theorem finrank_weakGaugeFixedKernel_eq_two_mul_card (hx : ContDiff ℝ ∞ x)
   rw [finrank_weakGaugeFixedKernel_eq_finrank_gaugeFixedKernel hx fun i n _ ↦ hbound i n,
     finrank_gaugeFixedKernel_eq_two_mul_card hx hhol hlim hD]
 
-/-- **The exact real dimension `2m` of the weak kernel under the degree-`m` end framing.** Let `x`
-be a smooth field with bounded derivatives satisfying `∂bar_a α = 0` and the degree-`m` end framing
-`α(z) (z / |z|)⁻ᵐ → 1`. Then `weakGaugeFixedKernel x` has real dimension `2m`. -/
+/-- *The exact real dimension $`2m` of the weak kernel under the degree-{lean}`m` end framing.* Let
+{lean}`x` be a smooth field with bounded derivatives satisfying $`\bar\partial_a \alpha = 0` and the
+degree-{lean}`m` end framing $`\alpha(z) (z / |z|)^{-m} \to 1`. Then {lean}`weakGaugeFixedKernel x`
+has real dimension $`2m`. -/
 theorem finrank_weakGaugeFixedKernel_eq_two_mul_of_tendsto_sectionValue_mul_inv_pow {m : ℕ}
     (hx : ContDiff ℝ ∞ x)
     (hbound : ∀ i n, ∃ C, ∀ z, ‖iteratedFDeriv ℝ n (fun z ↦ x z i) z‖ ≤ C)
@@ -636,9 +675,9 @@ theorem finrank_weakGaugeFixedKernel_eq_two_mul_of_tendsto_sectionValue_mul_inv_
 
 variable {f : ContDiffBump (0 : ℝ)} {m : ℕ}
 
-/-- **Dimension `2m` of `gaugeFixedKernel x` on `framedFieldSpace`.** For `s > 1`, at any smooth
-field `x ∈ framedFieldSpace f m s` satisfying `∂bar_a α = 0`, `gaugeFixedKernel x` has real
-dimension `2m`. -/
+/-- *Dimension $`2m` of {lean}`gaugeFixedKernel x` on {name}`framedFieldSpace`.* For $`s > 1`, at
+any smooth field {lean}`x ∈ framedFieldSpace f m s` satisfying $`\bar\partial_a \alpha = 0`,
+{lean}`gaugeFixedKernel x` has real dimension $`2m`. -/
 theorem finrank_gaugeFixedKernel_eq_two_mul_of_mem_framedFieldSpace
     {s : ℝ} (hs : 1 < s) (hx : x ∈ framedFieldSpace f m s) (hxs : ContDiff ℝ ∞ x)
     (hhol : ∀ w, equation x w 1 = 0 ∧ equation x w 2 = 0) :
@@ -646,27 +685,30 @@ theorem finrank_gaugeFixedKernel_eq_two_mul_of_mem_framedFieldSpace
   finrank_gaugeFixedKernel_eq_two_mul hxs hhol
     (tendsto_sectionValue_mul_inv_pow hs hx hxs.continuous)
 
-/-- **Equivalence of classical and weak kernels for fields in every `A_m^k`.** A continuous field
-`x` lying in `framedFieldSpace f m k` for every natural order `k` (such as a Coulomb-gauge plane
-vortex, by `mem_framedFieldSpace_of_equation_eq_zero`) is smooth with bounded derivatives of all
-orders, so `gaugeFixedKernel x ≃ₗ[ℝ] weakGaugeFixedKernel x`. -/
+/-- *Equivalence of classical and weak kernels for fields in every $`A_m^k`.* A continuous field
+{lean}`x` lying in {forward_lean}`framedFieldSpace f m k` for every natural order $`k` (such as a
+Coulomb-gauge plane vortex, by
+{name (scope := "TauCeti.Analysis.PDE.Vortex.Bootstrap")}`TauCeti.Vortex.mem_framedFieldSpace_of_equation_eq_zero`)
+is smooth with bounded derivatives of all orders, so
+{lean}`gaugeFixedKernel x ≃ₗ[ℝ] weakGaugeFixedKernel x`. -/
 def framedGaugeFixedKernelEquivWeak (hx : Continuous x)
     (hmem : ∀ k : ℕ, x ∈ framedFieldSpace f m k) :
     gaugeFixedKernel x ≃ₗ[ℝ] weakGaugeFixedKernel x :=
   gaugeFixedKernelEquivWeak (contDiff_of_forall_mem_framedFieldSpace hx hmem) fun i n _ ↦
     exists_norm_iteratedFDeriv_le_of_forall_mem_framedFieldSpace hx hmem i n
 
-/-- `framedGaugeFixedKernelEquivWeak` agrees with `gaugeFixedKernelToWeak` on every element. -/
+/-- {name}`framedGaugeFixedKernelEquivWeak` agrees with {name}`gaugeFixedKernelToWeak` on every
+element. -/
 @[simp]
 theorem framedGaugeFixedKernelEquivWeak_apply (hx : Continuous x)
     (hmem : ∀ k : ℕ, x ∈ framedFieldSpace f m k) (y : gaugeFixedKernel x) :
     framedGaugeFixedKernelEquivWeak hx hmem y = gaugeFixedKernelToWeak hx y := by
   simp [framedGaugeFixedKernelEquivWeak]
 
-/-- **The weak kernel at a plane vortex is finite-dimensional.** Let `x` be a continuous field
-lying in the affine field space `A_m^k` for every `k` whose section satisfies the holomorphicity
-rows `∂bar_a α = 0`, for instance a continuous plane vortex lying in every `A_m^k`. Then the weak
-`L²` kernel of `L_x` is finite-dimensional. -/
+/-- *The weak kernel at a plane vortex is finite-dimensional.* Let {lean}`x` be a continuous field
+lying in the affine field space $`A_m^k` for every $`k` whose section satisfies the holomorphicity
+rows $`\bar\partial_a \alpha = 0`, for instance a continuous plane vortex lying in every $`A_m^k`.
+Then the weak $`L^2` kernel of $`L_x` is finite-dimensional. -/
 theorem finiteDimensional_weakGaugeFixedKernel (hx : Continuous x)
     (hmem : ∀ k : ℕ, x ∈ framedFieldSpace f m k)
     (hhol : ∀ w, equation x w 1 = 0 ∧ equation x w 2 = 0) :
@@ -676,11 +718,11 @@ theorem finiteDimensional_weakGaugeFixedKernel (hx : Continuous x)
     (tendsto_sectionValue_mul_inv_pow one_lt_two (by exact_mod_cast hmem 2) hx)
   exact (framedGaugeFixedKernelEquivWeak hx hmem).finiteDimensional
 
-/-- **The weak kernel at a plane vortex has dimension `2m`** (Taubes). Let `x` be a continuous
-field lying in the affine field space `A_m^k` for every `k` whose section satisfies the
-holomorphicity rows `∂bar_a α = 0`, for instance a continuous plane vortex lying in every `A_m^k`.
-Then the weak `L²` kernel of `L_x` has real dimension `2m`, the dimension of the divisor space
-`Sym^m ℂ`. -/
+/-- *The weak kernel at a plane vortex has dimension $`2m`* (Taubes). Let {lean}`x` be a continuous
+field lying in the affine field space $`A_m^k` for every $`k` whose section satisfies the
+holomorphicity rows $`\bar\partial_a \alpha = 0`, for instance a continuous plane vortex lying in
+every $`A_m^k`. Then the weak $`L^2` kernel of $`L_x` has real dimension $`2m`, the dimension of the
+divisor space $`\operatorname{Sym}^m \mathbb{C}`. -/
 theorem finrank_weakGaugeFixedKernel_eq_two_mul (hx : Continuous x)
     (hmem : ∀ k : ℕ, x ∈ framedFieldSpace f m k)
     (hhol : ∀ w, equation x w 1 = 0 ∧ equation x w 2 = 0) :

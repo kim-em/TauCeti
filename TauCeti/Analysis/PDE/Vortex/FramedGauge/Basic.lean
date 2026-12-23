@@ -14,48 +14,52 @@ import TauCeti.Analysis.Complex.Circle.Basic
 import TauCeti.Analysis.Complex.Euclidean.Four
 import TauCeti.Analysis.PDE.Vortex.Zeros
 import TauCeti.Analysis.SpecialFunctions.Complex.Arg
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Smooth framed gauge transformations of plane vortex fields
 
-The smooth framed gauge group consists of all smooth circle-valued maps on the plane tending
-to one at infinity. There is no condition at a finite base point. Its charge-one action is
-`(a, α) ↦ (a - u⁻¹ du, u α)`, in the real coordinates of `Vortex.equation`.
+The smooth framed gauge group consists of all smooth circle-valued maps on the plane tending to one
+at infinity. There is no condition at a finite base point. Its charge-one action is
+$`(a, \alpha) \mapsto (a - u^{-1} du, u \alpha)`, in the real coordinates of
+{name (full := TauCeti.Vortex.equation)}`Vortex.equation`.
 
 The action is free and preserves the equation, the physical energy density and the end phase
 framing. It agrees with the existing real-phase action. The logarithmic derivative is expressed
 without choosing a real phase. This permits gauges whose phase tends to zero too slowly to lie in an
 unweighted Sobolev space. The smooth group here is not a Banach completion.
 
-A function `g` that is smooth near infinity and tends to one is made positive near infinity by a
-smooth framed gauge (`TauCeti.Vortex.exists_framedGaugeGroup_mul_eq_norm`). The gauge is `v / |v|`
-for `v = 1 + χ (conj g - 1)`, with `χ` a cutoff equal to one outside a large disc, so no logarithm
-of the phase is chosen. When `g` is smooth and nowhere zero on the whole plane, the gauge
-`exp (-i arg g) = |g| / g` makes it positive everywhere
-(`TauCeti.Vortex.exp_neg_arg_mem_framedGaugeGroup`).
+A function $`g` that is smooth near infinity and tends to one is made positive near infinity by a
+smooth framed gauge ({forward}`TauCeti.Vortex.exists_framedGaugeGroup_mul_eq_norm`). The gauge is
+$`v / |v|` for $`v = 1 + \chi(\operatorname{conj}(g) - 1)`, with $`\chi` a cutoff equal to one
+outside a large disc, so no logarithm of the phase is chosen. When $`g` is smooth and nowhere zero
+on the whole plane, the gauge $`\exp(-i \arg g) = |g| / g` makes it positive everywhere
+({forward}`TauCeti.Vortex.exp_neg_arg_mem_framedGaugeGroup`).
 
-The linear part `gaugeLinearAction` fixes the connection variation and rotates its section
-variation. At each point it is the linear isometry `TauCeti.Vortex.gaugeFrame (u z)` of `ℝ⁴`,
-which depends continuously on the gauge in operator norm
-(`TauCeti.Vortex.continuous_gaugeFrame`). This file provides its composition, inverse, pointwise
-norm, inner product, support, vanishing and regularity laws, the affine increment and difference
-identities, and the derivative of the gauge action in field directions. The gauge's real and
-imaginary derivatives and the section-coordinate Leibniz rules are expressed through `gaugeForm`,
-for use by the deformation operators in
-`FramedGauge.Linearization`.
+The linear part {forward (full := TauCeti.Vortex.gaugeLinearAction)}`gaugeLinearAction` fixes the
+connection variation and rotates its section variation. At each point it is the linear isometry
+$`\operatorname{gaugeFrame}(u(z))` of $`\mathbb{R}^4`, which depends continuously on the gauge in
+operator norm ({forward}`TauCeti.Vortex.continuous_gaugeFrame`). This file provides its composition,
+inverse, pointwise norm, inner product, support, vanishing and regularity laws, the affine increment
+and difference identities, and the derivative of the gauge action in field directions. The gauge's
+real and imaginary derivatives and the section-coordinate Leibniz rules are expressed through
+{forward (full := TauCeti.Vortex.gaugeForm)}`gaugeForm`, for use by the deformation operators in
+the linearization file of the framed gauge development.
 
-A gauge carries `x` to `y` exactly when its logarithmic derivative is the difference of their
-connection forms and it carries the section of `x` to that of `y`
-(`TauCeti.Vortex.gaugeTransform_eq_iff`). Since `du = i u Im (u⁻¹ du)`, a differentiable gauge is
-one order smoother than its logarithmic derivative
-(`TauCeti.Vortex.contDiff_coe_of_contDiff_gaugeForm`). Two fields satisfying the holomorphicity
-rows `∂bar_a α = 0` whose sections differ by a real factor `g` have connection difference
-determined by `g`: where `g > 0` it is `i ⋆d log g`
-(`TauCeti.Vortex.smul_connectionDifferenceCLM_eq_of_sectionValue_eq_ofReal_mul`).
+A gauge carries $`x` to $`y` exactly when its logarithmic derivative is the difference of their
+connection forms and it carries the section of $`x` to that of $`y`
+({forward}`TauCeti.Vortex.gaugeTransform_eq_iff`). Since $`du = i u \operatorname{Im}(u^{-1} du)`, a
+differentiable gauge is one order smoother than its logarithmic derivative
+({forward}`TauCeti.Vortex.contDiff_coe_of_contDiff_gaugeForm`). Two fields satisfying the
+holomorphicity rows $`\bar\partial_a \alpha = 0` whose sections differ by a real factor $`g` have
+connection difference determined by $`g`: where $`g > 0` it is $`i \star d \log g`
+({forward}`TauCeti.Vortex.smul_connectionDifferenceCLM_eq_of_sectionValue_eq_ofReal_mul`).
 
 ## References
 
-* A. Jaffe and C. H. Taubes, *Vortices and Monopoles*, Birkhäuser, 1980, Chapter III.
+* A. Jaffe and C. H. Taubes, _Vortices and Monopoles_, Birkhäuser, 1980, Chapter III.
 -/
 
 public section
@@ -105,8 +109,8 @@ theorem comp_mul_mem_framedGaugeGroup {u : ℂ → Circle} (hu : u ∈ framedGau
   exact (mem_framedGaugeGroup _).2 ⟨hs.comp (contDiff_const.mul contDiff_id),
     ht.comp (Filter.tendsto_cocompact_mul_left₀ hc)⟩
 
-/-- The real one-form `Im(u⁻¹ du)`. Multiplication by `i` recovers the imaginary connection
-increment; for a circle-valued map the inverse is complex conjugation. -/
+/-- The real one-form $`\operatorname{Im}(u^{-1} du)`. Multiplication by $`i` recovers the imaginary
+connection increment; for a circle-valued map the inverse is complex conjugation. -/
 def gaugeForm (u : ℂ → Circle) (z : ℂ) : ℂ →L[ℝ] ℝ :=
   imCLM ∘L (ContinuousLinearMap.mul ℝ ℂ (conj (u z : ℂ))) ∘L
     fderiv ℝ (fun w ↦ (u w : ℂ)) z
@@ -115,8 +119,8 @@ def gaugeForm (u : ℂ → Circle) (z : ℂ) : ℂ →L[ℝ] ℝ :=
 theorem gaugeForm_apply (u : ℂ → Circle) (z v : ℂ) :
     gaugeForm u z v = (conj (u z : ℂ) * fderiv ℝ (fun w ↦ (u w : ℂ)) z v).im := (rfl)
 
-/-- The charge-one gauge action on the coordinates `a = i(b₁ ds + b₂ dt)`,
-`α = 2(p + i q)`. -/
+/-- The charge-one gauge action on the coordinates $`a = i(b_1 ds + b_2 dt)`,
+$`\alpha = 2(p + i q)`. -/
 def gaugeTransform (u : ℂ → Circle) (x : ℂ → EuclideanSpace ℝ (Fin 4)) (z : ℂ) :
     EuclideanSpace ℝ (Fin 4) :=
   !₂[x z 0 - gaugeForm u z 1, x z 1 - gaugeForm u z I,
@@ -130,11 +134,12 @@ theorem gaugeTransform_apply (u : ℂ → Circle) (x : ℂ → EuclideanSpace �
         (u z : ℂ).re * x z 2 - (u z : ℂ).im * x z 3,
         (u z : ℂ).im * x z 2 + (u z : ℂ).re * x z 3] := (rfl)
 
-/-- The **gauge frame** of a unit complex number `c`: the linear isometry of `ℝ⁴` that fixes the
-first two coordinates and multiplies the complex coordinate `v₂ + i v₃` by `c`. It is
-`rotation c` on the second factor of `ℂ × ℂ`, read in the real coordinates
-`complexProdToEuclideanFour`. The linear gauge action of `u : ℂ → U(1)` is `gaugeFrame (u z)` at
-each point `z` (`gaugeLinearAction_apply_eq_gaugeFrame`). -/
+/-- The *gauge frame* of a unit complex number {lean}`c`: the linear isometry of $`\mathbb{R}^4`
+that fixes the first two coordinates and multiplies the complex coordinate $`v_2 + i v_3` by
+{lean}`c`. It is {lean}`rotation c` on the second factor of $`\mathbb{C} \times \mathbb{C}`, read in
+the real coordinates {name}`complexProdToEuclideanFour`. The linear gauge action of
+$`u : \mathbb{C} \to U(1)` is {name}`gaugeFrame` of $`u(z)` at each point $`z`
+({forward}`gaugeLinearAction_apply_eq_gaugeFrame`). -/
 def gaugeFrame (c : Circle) : EuclideanSpace ℝ (Fin 4) ≃ₗᵢ[ℝ] EuclideanSpace ℝ (Fin 4) :=
   complexProdToEuclideanFour.symm.trans
     ((LinearIsometryEquiv.withLpProdCongr 2 (.refl ℝ ℂ) (rotation c)).trans
@@ -187,7 +192,7 @@ def gaugeLinearAction (u : ℂ → Circle) :
   map_add' y v := funext fun z ↦ map_add (gaugeFrame (u z)) (y z) (v z)
   map_smul' c y := funext fun z ↦ map_smul (gaugeFrame (u z)) c (y z)
 
-/-- The linear gauge action applies the gauge frame of `u z` to the value at `z`. -/
+/-- The linear gauge action applies the gauge frame of {lean}`u z` to the value at {lean}`z`. -/
 theorem gaugeLinearAction_apply_eq_gaugeFrame (u : ℂ → Circle)
     (y : ℂ → EuclideanSpace ℝ (Fin 4)) (z : ℂ) :
     gaugeLinearAction u y z = gaugeFrame (u z) (y z) := (rfl)
@@ -308,7 +313,7 @@ theorem gaugeForm_const (c : Circle) (z : ℂ) : gaugeForm (fun _ ↦ c) z = 0 :
   ext v
   simp
 
-/-- **A constant gauge is a change of the line frame**: it acts on a field by the gauge frame at
+/-- *A constant gauge is a change of the line frame*: it acts on a field by the gauge frame at
 every point. -/
 @[simp]
 theorem gaugeTransform_const_apply (c : Circle) (x : ℂ → EuclideanSpace ℝ (Fin 4)) (z : ℂ) :
@@ -374,7 +379,7 @@ theorem framedGaugeGroup_smul (u : framedGaugeGroup) (x : ℂ → EuclideanSpace
     u • x = gaugeTransform u.val x := (rfl)
 
 /-- The differential of a circle-valued map is its imaginary logarithmic derivative times
-`i u`. This identity includes all tangent-vector factors. -/
+$`i u`. This identity includes all tangent-vector factors. -/
 theorem fderiv_coe_eq_mul_gaugeForm {u : ℂ → Circle} {z : ℂ} (v : ℂ) :
     fderiv ℝ (fun w ↦ (u w : ℂ)) z v = (u z : ℂ) * I * gaugeForm u z v := by
   by_cases hu : DifferentiableAt ℝ (fun w ↦ (u w : ℂ)) z
@@ -389,7 +394,8 @@ theorem fderiv_coe_eq_mul_gaugeForm {u : ℂ → Circle} {z : ℂ} (v : ℂ) :
   · linear_combination
       -((fderiv ℝ (fun w ↦ (u w : ℂ)) z) v).im * hn - (u z : ℂ).im / 2 * h
 
-/-- The differential of a circle-valued map, as a continuous linear map: `du = i u Im (u⁻¹ du)`. -/
+/-- The differential of a circle-valued map, as a continuous linear map:
+$`du = i u \operatorname{Im}(u^{-1} du)`. -/
 theorem fderiv_coe_eq_smulRight_gaugeForm (u : ℂ → Circle) (z : ℂ) :
     fderiv ℝ (fun w ↦ (u w : ℂ)) z = (gaugeForm u z).smulRight ((u z : ℂ) * I) := by
   refine ContinuousLinearMap.ext fun v ↦ ?_
@@ -476,10 +482,10 @@ theorem fderiv_gaugeLinearAction_apply_three {u : ℂ → Circle} {z : ℂ}
     fderiv_re_coe_eq_neg_im_mul_gaugeForm hu, fderiv_im_coe_eq_re_mul_gaugeForm hu]
   ring
 
-/-- **A gauge fixing a field is trivial.** A differentiable gauge `u` tending to one at infinity
-with `gaugeTransform u x = x` is the constant gauge `1`. The connection coordinates suffice: they
-force `Im (u⁻¹ du) = 0`, so `u` is constant, and the end condition makes it one. No nonvanishing,
-regularity or equation hypothesis on the field is required. -/
+/-- *A gauge fixing a field is trivial.* A differentiable gauge {lean}`u` tending to one at infinity
+with {lean}`gaugeTransform u x = x` is the constant gauge $`1`. The connection coordinates suffice:
+they force $`\operatorname{Im}(u^{-1}(du)) = 0`, so {lean}`u` is constant, and the end condition
+makes it one. No nonvanishing, regularity or equation hypothesis on the field is required. -/
 theorem eq_one_of_gaugeTransform_eq_self {u : ℂ → Circle} {x : ℂ → EuclideanSpace ℝ (Fin 4)}
     (hud : Differentiable ℝ (fun z ↦ (u z : ℂ))) (hend : Tendsto u (cocompact ℂ) (𝓝 1))
     (hu : gaugeTransform u x = x) : u = 1 := by
@@ -520,8 +526,9 @@ instance : IsCancelSMul framedGaugeGroup (ℂ → EuclideanSpace ℝ (Fin 4)) :=
     (differentiable_of_mem_framedGaugeGroup u.property)
     ((mem_framedGaugeGroup _).mp u.property).2 hu)
 
-/-- The logarithmic derivatives of gauges depending on a parameter, `C^(n+1)` jointly in the
-parameter and the point at `p₀`, are `C^n` jointly in the parameter and the point at `p₀`. -/
+/-- The logarithmic derivatives of gauges depending on a parameter, $`C^{n+1}` jointly in the
+parameter and the point at {lean}`p₀`, are $`C^n` jointly in the parameter and the point at
+{lean}`p₀`. -/
 theorem contDiffAt_parametric_gaugeForm {P : Type*} [NormedAddCommGroup P] [NormedSpace ℝ P]
     {n : WithTop ℕ∞} {u : P → ℂ → Circle} {p₀ : P × ℂ}
     (hu : ContDiffAt ℝ (n + 1) (fun p : P × ℂ ↦ (u p.1 p.2 : ℂ)) p₀) :
@@ -533,22 +540,23 @@ theorem contDiffAt_parametric_gaugeForm {P : Type*} [NormedAddCommGroup P] [Norm
         (hu.comp (f := fun q : (P × ℂ) × ℂ ↦ (q.1.1, q.2)) (p₀, p₀.2)
           (contDiffAt_fst.fst.prodMk contDiffAt_snd)) contDiffAt_snd le_rfl))
 
-/-- The logarithmic derivatives of gauges depending on a parameter, `C^(n+1)` jointly in the
-parameter and the point, are `C^n` jointly in the parameter and the point. -/
+/-- The logarithmic derivatives of gauges depending on a parameter, $`C^{n+1}` jointly in the
+parameter and the point, are $`C^n` jointly in the parameter and the point. -/
 theorem contDiff_parametric_gaugeForm {P : Type*} [NormedAddCommGroup P] [NormedSpace ℝ P]
     {n : WithTop ℕ∞} {u : P → ℂ → Circle}
     (hu : ContDiff ℝ (n + 1) fun p : P × ℂ ↦ (u p.1 p.2 : ℂ)) :
     ContDiff ℝ n fun p : P × ℂ ↦ gaugeForm (u p.1) p.2 :=
   contDiff_iff_contDiffAt.2 fun _ ↦ contDiffAt_parametric_gaugeForm hu.contDiffAt
 
-/-- The logarithmic derivative of a `C^(n+1)` gauge is a `C^n` one-form. -/
+/-- The logarithmic derivative of a $`C^{n+1}` gauge is a $`C^n` one-form. -/
 theorem contDiff_gaugeForm {n : WithTop ℕ∞} {u : ℂ → Circle}
     (hu : ContDiff ℝ (n + 1) (fun w ↦ (u w : ℂ))) : ContDiff ℝ n (gaugeForm u) :=
   (contDiff_parametric_gaugeForm (P := Unit) (u := fun _ ↦ u) (hu.comp contDiff_snd)).comp
     ((contDiff_const (c := ())).prodMk contDiff_id)
 
-/-- **A gauge is one order smoother than its logarithmic derivative.** If `u` is differentiable
-and `Im (u⁻¹ du)` is `C^n`, `n ≤ ∞`, then `u` is `C^(n+1)`, because `du = i u Im (u⁻¹ du)`. -/
+/-- *A gauge is one order smoother than its logarithmic derivative.* If {lean}`u` is differentiable
+and $`\operatorname{Im}(u^{-1}(du))` is $`C^n`, $`n \le \infty`, then {lean}`u` is $`C^{n+1}`,
+because $`du = i u \operatorname{Im}(u^{-1} du)`. -/
 theorem contDiff_coe_of_contDiff_gaugeForm {u : ℂ → Circle}
     (hu : Differentiable ℝ (fun z ↦ (u z : ℂ))) {n : ℕ∞} (hω : ContDiff ℝ n (gaugeForm u)) :
     ContDiff ℝ (n + 1) (fun z ↦ (u z : ℂ)) := by
@@ -573,23 +581,23 @@ theorem contDiff_coe_of_contDiff_gaugeForm {u : ℂ → Circle}
     exact_mod_cast le_self_add
   | coe n => exact_mod_cast hfin n hω
 
-/-- The local form of `TauCeti.Vortex.contDiff_gaugeForm`: the logarithmic derivative of a gauge
-that is `C^(n+1)` at `z` is `C^n` at `z`. -/
+/-- The local form of {name}`TauCeti.Vortex.contDiff_gaugeForm`: the logarithmic derivative of a
+gauge that is $`C^{n+1}` at {lean}`z` is $`C^n` at {lean}`z`. -/
 theorem contDiffAt_gaugeForm {n : WithTop ℕ∞} {u : ℂ → Circle} {z : ℂ}
     (hu : ContDiffAt ℝ (n + 1) (fun w ↦ (u w : ℂ)) z) : ContDiffAt ℝ n (gaugeForm u) z :=
   (contDiffAt_parametric_gaugeForm (P := Unit) (u := fun _ ↦ u) (p₀ := ((), z))
     (hu.comp (f := Prod.snd) ((), z) contDiffAt_snd)).comp z
     ((contDiffAt_const (c := ())).prodMk contDiffAt_id)
 
-/-- A `C²` gauge has a differentiable logarithmic derivative. -/
+/-- A $`C^2` gauge has a differentiable logarithmic derivative. -/
 theorem differentiableAt_gaugeForm {u : ℂ → Circle} {z : ℂ}
     (hu : ContDiffAt ℝ 2 (fun w ↦ (u w : ℂ)) z) :
     DifferentiableAt ℝ (gaugeForm u) z :=
   (contDiffAt_gaugeForm (n := 1) hu).differentiableAt one_ne_zero
 
-/-- Gauges and fields depending on a parameter, `C^(n+1)` and `C^n` jointly in the parameter and
-the point at `p₀`, give gauge-transformed fields that are `C^n` jointly in the parameter and the
-point at `p₀`. -/
+/-- Gauges and fields depending on a parameter, $`C^{n+1}` and $`C^n` jointly in the parameter and
+the point at {lean}`p₀`, give gauge-transformed fields that are $`C^n` jointly in the parameter and
+the point at {lean}`p₀`. -/
 theorem contDiffAt_parametric_gaugeTransform {P : Type*} [NormedAddCommGroup P]
     [NormedSpace ℝ P] {n : WithTop ℕ∞} {u : P → ℂ → Circle} {p₀ : P × ℂ}
     (hu : ContDiffAt ℝ (n + 1) (fun p : P × ℂ ↦ (u p.1 p.2 : ℂ)) p₀)
@@ -608,8 +616,8 @@ theorem contDiffAt_parametric_gaugeTransform {P : Type*} [NormedAddCommGroup P]
   · exact (hr.mul (hc 2)).sub (hi.mul (hc 3))
   · exact (hi.mul (hc 2)).add (hr.mul (hc 3))
 
-/-- Gauges and fields depending on a parameter, `C^(n+1)` and `C^n` jointly in the parameter and
-the point, give gauge-transformed fields that are `C^n` jointly in the parameter and the point. -/
+/-- Gauges and fields depending on a parameter, $`C^{n+1}` and $`C^n` jointly in the parameter and
+the point, give gauge-transformed fields that are $`C^n` jointly in the parameter and the point. -/
 theorem contDiff_parametric_gaugeTransform {P : Type*} [NormedAddCommGroup P] [NormedSpace ℝ P]
     {n : WithTop ℕ∞} {u : P → ℂ → Circle}
     (hu : ContDiff ℝ (n + 1) fun p : P × ℂ ↦ (u p.1 p.2 : ℂ))
@@ -618,8 +626,8 @@ theorem contDiff_parametric_gaugeTransform {P : Type*} [NormedAddCommGroup P] [N
   contDiff_iff_contDiffAt.2 fun _ ↦
     contDiffAt_parametric_gaugeTransform hu.contDiffAt hx.contDiffAt
 
-/-- A `C^(n+1)` gauge preserves `C^n` fields: the connection loses one derivative of the gauge
-through `u⁻¹ du`, the section none. -/
+/-- A $`C^{n+1}` gauge preserves $`C^n` fields: the connection loses one derivative of the gauge
+through $`u^{-1} du`, the section none. -/
 theorem contDiff_gaugeTransform {n : WithTop ℕ∞} {u : ℂ → Circle}
     (hu : ContDiff ℝ (n + 1) (fun w ↦ (u w : ℂ)))
     {x : ℂ → EuclideanSpace ℝ (Fin 4)} (hx : ContDiff ℝ n x) :
@@ -628,8 +636,8 @@ theorem contDiff_gaugeTransform {n : WithTop ℕ∞} {u : ℂ → Circle}
     (hu.comp contDiff_snd) (hx.comp contDiff_snd)).comp
     ((contDiff_const (c := ())).prodMk contDiff_id)
 
-/-- The local form of `TauCeti.Vortex.contDiff_gaugeTransform`: a gauge that is `C^(n+1)` at `z`
-takes a field that is `C^n` at `z` to a field that is `C^n` at `z`. -/
+/-- The local form of {name}`TauCeti.Vortex.contDiff_gaugeTransform`: a gauge that is $`C^{n+1}` at
+{lean}`z` takes a field that is $`C^n` at {lean}`z` to a field that is $`C^n` at {lean}`z`. -/
 theorem contDiffAt_gaugeTransform {n : WithTop ℕ∞} {u : ℂ → Circle} {z : ℂ}
     (hu : ContDiffAt ℝ (n + 1) (fun w ↦ (u w : ℂ)) z)
     {x : ℂ → EuclideanSpace ℝ (Fin 4)} (hx : ContDiffAt ℝ n x z) :
@@ -639,12 +647,12 @@ theorem contDiffAt_gaugeTransform {n : WithTop ℕ∞} {u : ℂ → Circle} {z :
     (hx.comp (f := Prod.snd) ((), z) contDiffAt_snd)).comp z
     ((contDiffAt_const (c := ())).prodMk contDiffAt_id)
 
-/-- A `C¹` gauge transformation of a continuous field is continuous. -/
+/-- A $`C^1` gauge transformation of a continuous field is continuous. -/
 theorem continuous_gaugeTransform {u : ℂ → Circle} (hu : ContDiff ℝ 1 (fun w ↦ (u w : ℂ)))
     {x : ℂ → EuclideanSpace ℝ (Fin 4)} (hx : Continuous x) : Continuous (gaugeTransform u x) :=
   (contDiff_gaugeTransform (n := 0) (by rwa [zero_add]) (contDiff_zero.2 hx)).continuous
 
-/-- The logarithmic derivative of a `C²` circle-valued gauge is closed. -/
+/-- The logarithmic derivative of a $`C^2` circle-valued gauge is closed. -/
 theorem fderiv_gaugeForm_symm {u : ℂ → Circle} {z : ℂ}
     (hu : ContDiffAt ℝ 2 (fun w ↦ (u w : ℂ)) z) (a b : ℂ) :
     fderiv ℝ (fun w ↦ gaugeForm u w a) z b =
@@ -706,8 +714,8 @@ theorem equation_gaugeTransform {u : ℂ → Circle}
   · ring
   · ring
 
-/-- Rotating the last two entries of a vector of `ℝ³` by a circle element preserves and reflects
-its vanishing. This is how gauge covariance of the complex defect is used. -/
+/-- Rotating the last two entries of a vector of $`\mathbb{R}^3` by a circle element preserves and
+reflects its vanishing. This is how gauge covariance of the complex defect is used. -/
 theorem circle_rotate_tail_eq_zero_iff (u : Circle) (v : EuclideanSpace ℝ (Fin 3)) :
     !₂[v 0, (u : ℂ).re * v 1 - (u : ℂ).im * v 2, (u : ℂ).im * v 1 + (u : ℂ).re * v 2] = 0 ↔
       v = 0 := by
@@ -748,7 +756,7 @@ theorem sectionValue_gaugeLinearAction (u : ℂ → Circle) (y : ℂ → Euclide
     (z : ℂ) : sectionValue (gaugeLinearAction u y) z = (u z : ℂ) * sectionValue y z := by
   apply Complex.ext <;> simp [sectionValue_apply, gaugeLinearAction_apply] <;> ring
 
-/-- A gauge transformation preserves `|α|² / 4 = x₂² + x₃²` pointwise. -/
+/-- A gauge transformation preserves $`|\alpha|^2 / 4 = x_2^2 + x_3^2` pointwise. -/
 @[simp]
 theorem gaugeTransform_apply_two_sq_add_apply_three_sq (u : ℂ → Circle)
     (x : ℂ → EuclideanSpace ℝ (Fin 4)) (z : ℂ) :
@@ -756,7 +764,7 @@ theorem gaugeTransform_apply_two_sq_add_apply_three_sq (u : ℂ → Circle)
   simp only [gaugeTransform, Fin.isValue, Matrix.cons_val]
   linear_combination (x z 2 ^ 2 + x z 3 ^ 2) * Circle.re_sq_add_im_sq (u z)
 
-/-- A smooth framed gauge preserves `C^n` fields, for every `n ≤ ∞`. -/
+/-- A smooth framed gauge preserves $`C^n` fields, for every $`n \le \infty`. -/
 theorem contDiff_framedGaugeGroup_smul {n : ℕ∞} (u : framedGaugeGroup)
     {x : ℂ → EuclideanSpace ℝ (Fin 4)} (hx : ContDiff ℝ n x) : ContDiff ℝ n (u • x) := by
   rw [framedGaugeGroup_smul]
@@ -772,16 +780,17 @@ theorem equation_framedGaugeGroup_smul_eq_zero_iff (u : framedGaugeGroup)
   exact equation_gaugeTransform_eq_zero_iff
     ((((mem_framedGaugeGroup _).1 u.property).1.of_le (by norm_cast)).contDiffAt) hx
 
-/-- If the section of `x` at `z` is `c` times the gauge `u`, then the gauge transformation by
-`u⁻¹` has the section `c` there. -/
+/-- If the section of {lean}`x` at {lean}`z` is {lean}`c` times the gauge {lean}`u`, then the gauge
+transformation by $`u^{-1}` has the section {lean}`c` there. -/
 theorem sectionValue_gaugeTransform_inv_eq {u : ℂ → Circle} {x : ℂ → EuclideanSpace ℝ (Fin 4)}
     {z c : ℂ} (h : sectionValue x z = c * u z) :
     sectionValue (gaugeTransform u⁻¹ x) z = c := by
   rw [sectionValue_gaugeTransform, Pi.inv_apply, h, mul_left_comm, ← Circle.coe_mul,
     inv_mul_cancel, Circle.coe_one, mul_one]
 
-/-- A gauge `u` with `α = |α| u` near `z`, where the section `α` of `x` is differentiable and
-nonzero, is differentiable at `z`: near `z` it is `α / |α|`. -/
+/-- A gauge {lean}`u` with $`\alpha = |\alpha| u` near {lean}`z`, where the section $`\alpha` of
+{lean}`x` is differentiable and nonzero, is differentiable at {lean}`z`: near {lean}`z` it is
+$`\alpha / |\alpha|`. -/
 theorem differentiableAt_coe_of_sectionValue_eq_norm_mul {u : ℂ → Circle}
     {x : ℂ → EuclideanSpace ℝ (Fin 4)} {z : ℂ} (hp : DifferentiableAt ℝ (fun w ↦ x w 2) z)
     (hq : DifferentiableAt ℝ (fun w ↦ x w 3) z) (hα : sectionValue x z ≠ 0)
@@ -794,9 +803,10 @@ theorem differentiableAt_coe_of_sectionValue_eq_norm_mul {u : ℂ → Circle}
   filter_upwards [hphase, hs.continuousAt.eventually_ne hα] with w hw hw0
   rw [Pi.inv_apply, ← div_eq_mul_inv, eq_div_iff (by simpa using hw0), mul_comm, ← hw]
 
-/-- **A gauge relates two fields exactly when it matches their connections and sections.** The
-logarithmic derivative `Im (u⁻¹ du)` is the connection difference
-`(b₁ - b₁') ds + (b₂ - b₂') dt`, and `u` carries the section `α` of `x` to that of `y`. -/
+/-- *A gauge relates two fields exactly when it matches their connections and sections.* The
+logarithmic derivative $`\operatorname{Im}(u^{-1}(du))` is the connection difference
+$`(b_1 - b_1') ds + (b_2 - b_2') dt`, and {lean}`u` carries the section $`\alpha` of {lean}`x` to
+that of {lean}`y`. -/
 theorem gaugeTransform_eq_iff {u : ℂ → Circle} {x y : ℂ → EuclideanSpace ℝ (Fin 4)} :
     gaugeTransform u x = y ↔ ∀ z,
       gaugeForm u z = (x z 0 - y z 0) • reCLM + (x z 1 - y z 1) • imCLM ∧
@@ -813,7 +823,7 @@ theorem gaugeTransform_eq_iff {u : ℂ → Circle} {x y : ℂ → EuclideanSpace
     · simp [gaugeTransform_apply, hω]
     · simp [gaugeTransform_apply, hω]
 
-/-- The connection difference `(b₁ - b₁') ds + (b₂ - b₂') dt` of a pair of field values, as a
+/-- The connection difference $`(b_1 - b_1') ds + (b_2 - b_2') dt` of a pair of field values, as a
 continuous linear map. -/
 def connectionDifferenceCLM :
     (EuclideanSpace ℝ (Fin 4) × EuclideanSpace ℝ (Fin 4)) →L[ℝ] (ℂ →L[ℝ] ℝ) :=
@@ -822,21 +832,21 @@ def connectionDifferenceCLM :
     ((EuclideanSpace.proj (1 : Fin 4)).comp (ContinuousLinearMap.fst ℝ _ _) -
       (EuclideanSpace.proj (1 : Fin 4)).comp (ContinuousLinearMap.snd ℝ _ _)).smulRight imCLM
 
-/-- Pointwise formula for `connectionDifferenceCLM`. -/
+/-- Pointwise formula for {name}`connectionDifferenceCLM`. -/
 @[simp]
 theorem connectionDifferenceCLM_apply
     (p : EuclideanSpace ℝ (Fin 4) × EuclideanSpace ℝ (Fin 4)) :
     connectionDifferenceCLM p = (p.1 0 - p.2 0) • reCLM + (p.1 1 - p.2 1) • imCLM := (rfl)
 
-/-- If a gauge `u` carries `x` to `y`, its logarithmic derivative `gaugeForm u` is the connection
-difference of `(x, y)`. -/
+/-- If a gauge {lean}`u` carries {lean}`x` to {lean}`y`, its logarithmic derivative
+{lean}`gaugeForm u` is the connection difference of $`(x, y)`. -/
 theorem gaugeForm_eq_connectionDifferenceCLM {u : ℂ → Circle}
     {x y : ℂ → EuclideanSpace ℝ (Fin 4)} (h : gaugeTransform u x = y) (z : ℂ) :
     gaugeForm u z = connectionDifferenceCLM (x z, y z) := by
   rw [connectionDifferenceCLM_apply]
   exact (gaugeTransform_eq_iff.1 h z).1
 
-/-- Component form of `smul_connectionDifferenceCLM_eq_of_sectionValue_eq_ofReal_mul`. -/
+/-- Component form of {forward}`smul_connectionDifferenceCLM_eq_of_sectionValue_eq_ofReal_mul`. -/
 private theorem mul_sub_eq_fderiv_of_sectionValue_eq_ofReal_mul
     {x y : ℂ → EuclideanSpace ℝ (Fin 4)} {g : ℂ → ℝ} {z : ℂ}
     (hxp : DifferentiableAt ℝ (fun w ↦ x w 2) z) (hxq : DifferentiableAt ℝ (fun w ↦ x w 3) z)
@@ -874,15 +884,16 @@ private theorem mul_sub_eq_fderiv_of_sectionValue_eq_ofReal_mul
   simp only [zero_re, zero_im] at hre him
   constructor <;> linarith
 
-/-- **The connections of two holomorphic fields whose sections differ by a real factor.** Let `x`
-and `y` satisfy the holomorphicity rows `∂bar_a α = 0` of the vortex equation at `z`, with
-`α_x = g α_y` near `z` for a real function `g` differentiable at `z`, and `α_y(z) ≠ 0`. Then their
-connection difference `(b₁ - b₁') ds + (b₂ - b₂') dt` satisfies
+/-- *The connections of two holomorphic fields whose sections differ by a real factor.* Let
+{lean}`x` and {lean}`y` satisfy the holomorphicity rows $`\bar\partial_a \alpha = 0` of the vortex
+equation at {lean}`z`, with $`\alpha_x = g \alpha_y` near {lean}`z` for a real function {lean}`g`
+differentiable at {lean}`z`, and $`\alpha_y(z) \ne 0`. Then their connection difference
+$`(b_1 - b_1') ds + (b_2 - b_2') dt` satisfies
 
-`g (z) ((b₁ - b₁') ds + (b₂ - b₂') dt) = ∂₁g (z) dt - ∂₂g (z) ds`.
+$`g(z)((b_1 - b_1') ds + (b_2 - b_2') dt) = \partial_1 g(z) dt - \partial_2 g(z) ds`.
 
-Where `g > 0` this is `a_x - a_y = i ⋆d log g`: two holomorphic structures with the same phase
-differ in their connections only through the modulus ratio. -/
+Where $`g > 0` this is $`a_x - a_y = i \star d \log g`: two holomorphic structures with the same
+phase differ in their connections only through the modulus ratio. -/
 theorem smul_connectionDifferenceCLM_eq_of_sectionValue_eq_ofReal_mul
     {x y : ℂ → EuclideanSpace ℝ (Fin 4)} {g : ℂ → ℝ} {z : ℂ}
     (hxp : DifferentiableAt ℝ (fun w ↦ x w 2) z) (hxq : DifferentiableAt ℝ (fun w ↦ x w 3) z)
@@ -921,9 +932,10 @@ theorem covariantDerivative_gaugeTransform {u : ℂ → Circle} {z : ℂ}
     fderiv_coe_eq_mul_gaugeForm, hg]
   ring
 
-/-- **Gauge covariance of the holomorphicity rows.** The complex defect `E₁ + i E₂` of the rows
-`∂bar_a α = 0` is multiplied by the gauge, like the section. Unlike
-`TauCeti.Vortex.equation_gaugeTransform`, this needs only a gauge differentiable at `z`. -/
+/-- *Gauge covariance of the holomorphicity rows.* The complex defect $`E_1 + i E_2` of the rows
+$`\bar\partial_a \alpha = 0` is multiplied by the gauge, like the section. Unlike
+{name}`TauCeti.Vortex.equation_gaugeTransform`, this needs only a gauge differentiable at {lean}`z`.
+-/
 theorem equation_gaugeTransform_one_add_two_mul_I {u : ℂ → Circle} {z : ℂ}
     (hu : DifferentiableAt ℝ (fun w ↦ (u w : ℂ)) z) {x : ℂ → EuclideanSpace ℝ (Fin 4)}
     (hp : DifferentiableAt ℝ (fun w ↦ x w 2) z) (hq : DifferentiableAt ℝ (fun w ↦ x w 3) z) :
@@ -941,7 +953,7 @@ theorem equation_gaugeTransform_one_add_two_mul_I {u : ℂ → Circle} {z : ℂ}
   linear_combination (-h + (u z : ℂ) * covariantDerivative_one_add_I_mul_covariantDerivative_I
     hp hq) / 2
 
-/-- Curvature is unchanged by `C²` gauge transformations. -/
+/-- Curvature is unchanged by $`C^2` gauge transformations. -/
 @[simp]
 theorem curvature_gaugeTransform {u : ℂ → Circle}
     {x : ℂ → EuclideanSpace ℝ (Fin 4)} {z : ℂ}
@@ -965,8 +977,8 @@ theorem energyDensity_gaugeTransform {u : ℂ → Circle}
   simp [energyDensity_apply, curvature_gaugeTransform hu (hx 0) (hx 1),
     covariantDerivative_gaugeTransform (hu.differentiableAt (by norm_num)) (hx 2) (hx 3)]
 
-/-- The end framing `α times an inverse winding phase tends to one` is preserved by framed
-gauges. The function `phase` can in particular be `(z / ‖z‖)^(-m)`. -/
+/-- The end framing $`\alpha` times an inverse winding phase tends to one is preserved by framed
+gauges. The function {lean}`phase` can in particular be $`(z / \|z\|)^{-m}`. -/
 theorem tendsto_sectionValue_gaugeTransform {u : ℂ → Circle}
     (hu : Tendsto u (cocompact ℂ) (𝓝 1))
     {x : ℂ → EuclideanSpace ℝ (Fin 4)} {phase : ℂ → ℂ}
@@ -979,7 +991,7 @@ theorem tendsto_sectionValue_gaugeTransform {u : ℂ → Circle}
   simpa only [sectionValue_gaugeTransform, mul_assoc, one_mul] using huc.mul hx
 
 /-- The phase gauges already used in the deformation complex have logarithmic derivative
-`df`, independently of the choice of real lift. -/
+$`df`, independently of the choice of real lift. -/
 theorem gaugeForm_exp {f : ℂ → ℝ} {z : ℂ} (hf : DifferentiableAt ℝ f z) :
     gaugeForm (fun w ↦ Circle.exp (f w)) z = fderiv ℝ f z := by
   ext v
@@ -1012,9 +1024,9 @@ theorem exp_mem_framedGaugeGroup {f : ℂ → ℝ} (hf : ContDiff ℝ ∞ f)
   · simpa only [Circle.exp_zero, Function.comp_def] using (Circle.exp.continuous.tendsto 0).comp ht
 
 open Metric in
-/-- **A framed gauge making a function positive near infinity.** If `g : ℂ → ℂ` is smooth outside
-a compact set and tends to one at infinity, then some smooth framed gauge `u` satisfies
-`u g = |g|` outside a compact set. -/
+/-- *A framed gauge making a function positive near infinity.* If $`g : \mathbb{C} \to \mathbb{C}`
+is smooth outside a compact set and tends to one at infinity, then some smooth framed gauge $`u`
+satisfies $`u g = |g|` outside a compact set. -/
 theorem exists_framedGaugeGroup_mul_eq_norm {g : ℂ → ℂ}
     (hg : ∀ᶠ z in cocompact ℂ, ContDiffAt ℝ ∞ g z) (hgt : Tendsto g (cocompact ℂ) (𝓝 1)) :
     ∃ u : framedGaugeGroup, ∀ᶠ z in cocompact ℂ, ((u : ℂ → Circle) z : ℂ) * g z = ‖g z‖ := by
@@ -1079,10 +1091,11 @@ theorem exists_framedGaugeGroup_mul_eq_norm {g : ℂ → ℂ}
     div_eq_iff (ofReal_ne_zero.2 (norm_ne_zero_iff.2 hgz))]
   ring
 
-/-- **A framed gauge making a nowhere-vanishing function positive.** If `g : ℂ → ℂ` is smooth,
-nowhere zero and tends to one at infinity, then the gauge `exp (-i arg g) = |g| / g`, which
-satisfies `exp (-i arg g) g = |g|` everywhere (`Circle.exp_neg_arg_mul_self`), is a smooth framed
-gauge, although `arg g` itself need not be continuous. -/
+/-- *A framed gauge making a nowhere-vanishing function positive.* If
+$`g : \mathbb{C} \to \mathbb{C}` is smooth, nowhere zero and tends to one at infinity, then the
+gauge $`\exp(-i \arg g) = |g| / g`, which satisfies $`\exp(-i \arg g) g = |g|` everywhere
+({name}`Circle.exp_neg_arg_mul_self`), is a smooth framed gauge, although $`\arg g` itself need not
+be continuous. -/
 theorem exp_neg_arg_mem_framedGaugeGroup {g : ℂ → ℂ} (hg : ContDiff ℝ ∞ g) (hg₀ : ∀ z, g z ≠ 0)
     (hgt : Tendsto g (cocompact ℂ) (𝓝 1)) :
     (fun z ↦ Circle.exp (-arg (g z))) ∈ framedGaugeGroup := by
@@ -1093,8 +1106,9 @@ theorem exp_neg_arg_mem_framedGaugeGroup {g : ℂ → ℂ} (hg : ContDiff ℝ �
       ((continuousAt_arg one_mem_slitPlane).tendsto.comp hgt).neg
   simpa only [Circle.exp_zero, Function.comp_def] using (Circle.exp.continuous.tendsto 0).comp harg
 
-/-- **The framed gauge action is free at a field with nowhere dense zeros.** If the section of
-`y` is nonzero on a dense set, then a smooth framed gauge is determined by its action on `y`. -/
+/-- *The framed gauge action is free at a field with nowhere dense zeros.* If the section of
+{lean}`y` is nonzero on a dense set, then a smooth framed gauge is determined by its action on
+{lean}`y`. -/
 theorem framedGaugeGroup_smul_left_injective {y : ℂ → EuclideanSpace ℝ (Fin 4)}
     (hdense : Dense {z | sectionValue y z ≠ 0}) :
     Function.Injective fun u : framedGaugeGroup ↦ u • y := by

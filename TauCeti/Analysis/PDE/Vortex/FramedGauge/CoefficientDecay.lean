@@ -23,96 +23,106 @@ import TauCeti.Analysis.PDE.Vortex.ModulusBound
 import TauCeti.Analysis.Polynomial.Monic.OfCoeff
 import TauCeti.Analysis.Polynomial.SymmetricPower
 import TauCeti.Analysis.SpecialFunctions.Exp.Shift
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Exponentially decaying dependence of the normalized plane vortices on the divisor
 
-For lower coefficients `a ∈ ℂᵐ` let `P_a` be the monic polynomial with these coefficients, `x_a`
-the plane vortex with zero divisor `P_a` (`TauCeti.Vortex.polynomialVortex`) and `g_a` its
-end-normalizing polynomial gauge (`TauCeti.Vortex.polynomialGauge`), and write `y_a` for the
-winding-`m` end trivialization of `g_a · x_a`. The fields `y_a` tend to the vacuum `(0, 1)` at
-the rate `exp (-c |z|)` for every `c < 1 / 2`, uniformly over bounded sets of coefficients
-(`exists_norm_iteratedFDeriv_gaugeTransform_inv_sub_vacuumField_le_mul_exp_of_isBounded`). This
-file proves that their dependence on the coefficients decays at the same rates: over a bounded
-set `S` of coefficients there are `K` and `R` with
+For lower coefficients $`a \in \mathbb{C}^m` let $`P_a` be the monic polynomial with these
+coefficients, $`x_a` the plane vortex with zero divisor $`P_a`
+({name}`TauCeti.Vortex.polynomialVortex`) and $`g_a` its end-normalizing polynomial gauge
+({name}`TauCeti.Vortex.polynomialGauge`), and write $`y_a` for the winding-$`m` end trivialization
+of $`g_a \cdot x_a`. The fields $`y_a` tend to the vacuum $`(0, 1)` at the rate $`\exp(-c |z|)` for
+every $`c < 1 / 2`, uniformly over bounded sets of coefficients
+({name (full := TauCeti.Vortex.exists_norm_iteratedFDeriv_gaugeTransform_inv_sub_vacuumField_le_mul_exp_of_isBounded)}`exists_norm_iteratedFDeriv_gaugeTransform_inv_sub_vacuumField_le_mul_exp_of_isBounded`).
+This file proves that their dependence on the coefficients decays at the same rates: over a bounded
+set $`S` of coefficients there are $`K` and $`R` with
 
-`‖y_b(z) - y_a(z)‖ ≤ K ‖b - a‖ exp (-c |z|)`  for `a, b ∈ S` and `|z| ≥ R`
+$`\|y_b(z) - y_a(z)\| \le K \|b - a\| \exp (-c |z|)`  for $`a, b \in S` and $`|z| \ge R`
 
-(`exists_norm_gaugeTransform_inv_sub_gaugeTransform_inv_le_mul_norm_sub_mul_exp_of_isBounded`).
+({forward (full := TauCeti.Vortex.exists_norm_gaugeTransform_inv_sub_gaugeTransform_inv_le_mul_norm_sub_mul_exp_of_isBounded)}`exists_norm_gaugeTransform_inv_sub_gaugeTransform_inv_le_mul_norm_sub_mul_exp_of_isBounded`).
 Consequently the first derivatives in the coefficients decay exponentially:
-`‖D_a y_a(z)‖ ≤ K exp (-c |z|)` for `a ∈ S` and `|z| ≥ R`
-(`TauCeti.Vortex.exists_norm_fderiv_gaugeTransform_inv_le_mul_exp_of_isBounded`), and the same
-holds over every compact window of divisors in `Sym ℂ m`, collisions of zeros included, in the
-symmetric coordinates
-(`TauCeti.Vortex.exists_norm_fderiv_gaugeTransform_inv_le_mul_exp_of_isCompact`).
-A uniform bound on the derivative alone would only follow from the joint smoothness of
-`(a, z) ↦ y_a(z)` on compact sets of points, not at infinity.
+$`\|D_a y_a(z)\| \le K \exp (-c |z|)` for $`a \in S` and $`|z| \ge R`
+({forward}`TauCeti.Vortex.exists_norm_fderiv_gaugeTransform_inv_le_mul_exp_of_isBounded`), and the
+same holds over every compact window of divisors in $`\operatorname{Sym} \mathbb{C} m`, collisions
+of zeros included, in the symmetric coordinates
+({forward}`TauCeti.Vortex.exists_norm_fderiv_gaugeTransform_inv_le_mul_exp_of_isCompact`). A uniform
+bound on the derivative alone would only follow from the joint smoothness of
+$`(a, z) \mapsto y_a(z)` on compact sets of points, not at infinity.
 
-**Two vortices.** The estimate rests on a comparison, proved in
-`TauCeti.Analysis.PDE.Vortex.DerivativeDecay` and
-`TauCeti.Analysis.PDE.Vortex.FramedGauge.DerivativeDecay`, of two vortices `x` and `y` whose
-sections do not vanish outside a disc. There the logarithmic moduli `ℓ = log |α|²` solve the
-scalar equation `Δ ℓ = (exp ℓ - 1) / 4`
-(`TauCeti.Vortex.laplacian_log_normSq_of_equation_eq_zero`), and two solutions of that equation
-with `exp ℓ ≥ 4 c²` approach each other like `exp (-c (|z| - R))`, with the constant their largest
-difference on the boundary circle
-(`TauCeti.abs_sub_le_mul_exp_of_laplacian_eq_exp_sub_one`). Since `|α| ≤ 1`, the exponential is
-`1`-Lipschitz on the values of `ℓ`, so the difference `u = ℓ_x - ℓ_y` has `|Δ u| ≤ |u| / 4`, and
-the interior gradient estimate for Poisson's equation
-(`TauCeti.norm_iteratedFDeriv_succ_le_of_norm_iteratedFDeriv_laplacian_le`) bounds `D u` by the same
-exponential (`TauCeti.Vortex.norm_fderiv_log_normSq_sub_log_normSq_le_mul_exp`). In an end
-trivialization a vortex is determined by `ℓ`, as the end field
-`(-(∂_I ℓ) / 2, (∂_1 ℓ) / 2, (exp (ℓ / 2) - 1) / 2, 0)` plus the vacuum
-(`TauCeti.Vortex.gaugeTransform_inv_apply_sub_vacuumField_eq`), so the end trivializations of `x`
-and `y` differ by at most `‖D u‖ + |u|`
-(`TauCeti.Vortex.norm_gaugeTransform_inv_sub_gaugeTransform_inv_le_mul_exp`). The constants are
-explicit; besides the lower bound on the moduli, only the boundary value of `u` enters.
+*Two vortices.* The estimate rests on a comparison, proved in
+{module}`TauCeti.Analysis.PDE.Vortex.DerivativeDecay` and
+{module}`TauCeti.Analysis.PDE.Vortex.FramedGauge.DerivativeDecay`, of two vortices $`x` and $`y`
+whose sections do not vanish outside a disc. There the logarithmic moduli
+$`\mathcal{l} = \log |\alpha|^2` solve the scalar equation
+$`\Delta \mathcal{l} = (\exp \mathcal{l} - 1) / 4`
+({name}`TauCeti.Vortex.laplacian_log_normSq_of_equation_eq_zero`), and two solutions of that
+equation with $`\exp \mathcal{l} \ge 4 c^2` approach each other like $`\exp(-c (|z| - R))`, with the
+constant their largest difference on the boundary circle
+({name}`TauCeti.abs_sub_le_mul_exp_of_laplacian_eq_exp_sub_one`). Since $`|\alpha| \le 1`, the
+exponential is $`1`-Lipschitz on the values of $`\mathcal{l}`, so the difference
+$`u = \mathcal{l}_x - \mathcal{l}_y` has $`|\Delta u| \le |u| / 4`, and the interior gradient
+estimate for Poisson's equation
+({name (scope := "TauCeti.Analysis.PDE.Regularity.PlanarGradientEstimate")}`TauCeti.norm_iteratedFDeriv_succ_le_of_norm_iteratedFDeriv_laplacian_le`)
+bounds $`D u` by the same exponential
+({name}`TauCeti.Vortex.norm_fderiv_log_normSq_sub_log_normSq_le_mul_exp`). In an end trivialization
+a vortex is determined by $`\mathcal{l}`, as the end field
+$`(-(\partial_I \mathcal{l}) / 2, (\partial_1 \mathcal{l}) / 2, (\exp(\mathcal{l} / 2) - 1) / 2, 0)`
+plus the vacuum ({name}`TauCeti.Vortex.gaugeTransform_inv_apply_sub_vacuumField_eq`), so the end
+trivializations of $`x` and $`y` differ by at most $`\|D u\| + |u|`
+({name}`TauCeti.Vortex.norm_gaugeTransform_inv_sub_gaugeTransform_inv_le_mul_exp`). The constants
+are explicit; besides the lower bound on the moduli, only the boundary value of $`u` enters.
 
-**The normalized family.** For the vortices `g_a · x_a`, the moduli exceed every `2 c < 1` outside
-a disc that is uniform over bounded sets of coefficients
-(`TauCeti.Vortex.exists_forall_lt_normSq_of_forall_mem_norm_le`, with the zeros bounded by
-`TauCeti.Polynomial.norm_lt_of_isRoot_monicOfCoeff`), and on a circle `|z| = R` of that
-exterior, `(a, z) ↦ log |α_a(z)|²` is smooth near the compact set of pairs with `a` in a closed
-ball (`TauCeti.Vortex.contDiff_normalizedVortex_uncurry`), hence Lipschitz
-there. So the boundary value of `u = ℓ_b - ℓ_a` is at most `L ‖b - a‖`, and the comparison
-above gives the Lipschitz bound with the decaying constant.
+*The normalized family.* For the vortices $`g_a \cdot x_a`, the moduli exceed every $`2 c < 1`
+outside a disc that is uniform over bounded sets of coefficients
+({name}`TauCeti.Vortex.exists_forall_lt_normSq_of_forall_mem_norm_le`, with the zeros bounded by
+{name}`TauCeti.Polynomial.norm_lt_of_isRoot_monicOfCoeff`), and on a circle $`|z| = R` of that
+exterior, $`(a, z) \mapsto \log |\alpha_a(z)|^2` is smooth near the compact set of pairs with $`a`
+in a closed ball ({name}`TauCeti.Vortex.contDiff_normalizedVortex_uncurry`), hence Lipschitz there.
+So the boundary value of $`u = \mathcal{l}_b - \mathcal{l}_a` is at most $`L \|b - a\|`, and the
+comparison above gives the Lipschitz bound with the decaying constant.
 
-**Derivatives of every order.** For `m ≥ 1`, all joint derivatives of `(a, z) ↦ y_a(z) - (0, 1)`
-in the coefficients and the point decay at the same rates, uniformly over bounded sets of
-coefficients and over compact windows of divisors, collisions of zeros included
-(`exists_norm_iteratedFDeriv_uncurry_gaugeTransform_inv_sub_vacuumField_le_mul_exp_of_isBounded`,
-`exists_norm_iteratedFDeriv_uncurry_gaugeTransform_inv_sub_vacuumField_le_mul_exp_of_isCompact`).
-Outside a disc, `y_a(z) - (0, 1)` is the end field
-`(-(∂_I ℓ) / 2, (∂_1 ℓ) / 2, (exp (ℓ / 2) - 1) / 2, 0)` of the logarithmic modulus
-`ℓ(a, z) = log |α_a(z)|²`, a family of solutions of `Δ_z ℓ = (exp ℓ - 1) / 4` that decays like
-`exp (-c |z|)` uniformly over bounded sets of coefficients
-(`TauCeti.Vortex.exists_one_sub_normSq_le_mul_exp_of_forall_le_norm_sub`). The joint derivatives
-of such a family decay at the same rate
-(`TauCeti.exists_forall_norm_iteratedFDeriv_le_mul_exp_of_laplacian_eq_exp_sub_one`), and those of
-the end field follow, its section part by the Faà di Bruno bound
-(`ContDiffAt.norm_iteratedFDeriv_exp_sub_one_le`) since `ℓ ≤ 0`.
+*Derivatives of every order.* For $`m \ge 1`, all joint derivatives of
+$`(a, z) \mapsto y_a(z) - (0, 1)` in the coefficients and the point decay at the same rates,
+uniformly over bounded sets of coefficients and over compact windows of divisors, collisions of
+zeros included
+({forward (full := TauCeti.Vortex.exists_norm_iteratedFDeriv_uncurry_gaugeTransform_inv_sub_vacuumField_le_mul_exp_of_isBounded)}`exists_norm_iteratedFDeriv_uncurry_gaugeTransform_inv_sub_vacuumField_le_mul_exp_of_isBounded`,
+{forward (full := TauCeti.Vortex.exists_norm_iteratedFDeriv_uncurry_gaugeTransform_inv_sub_vacuumField_le_mul_exp_of_isCompact)}`exists_norm_iteratedFDeriv_uncurry_gaugeTransform_inv_sub_vacuumField_le_mul_exp_of_isCompact`).
+Outside a disc, $`y_a(z) - (0, 1)` is the end field
+$`(-(\partial_I \mathcal{l}) / 2, (\partial_1 \mathcal{l}) / 2, (\exp(\mathcal{l} / 2) - 1) / 2, 0)`
+of the logarithmic modulus $`\mathcal{l}(a, z) = \log |\alpha_a(z)|^2`, a family of solutions of
+$`\Delta_z \mathcal{l} = (\exp \mathcal{l} - 1) / 4` that decays like $`\exp(-c |z|)` uniformly over
+bounded sets of coefficients
+({name}`TauCeti.Vortex.exists_one_sub_normSq_le_mul_exp_of_forall_le_norm_sub`). The joint
+derivatives of such a family decay at the same rate
+({name}`TauCeti.exists_forall_norm_iteratedFDeriv_le_mul_exp_of_laplacian_eq_exp_sub_one`), and
+those of the end field follow, its section part by the Faà di Bruno bound
+({name (scope := "TauCeti.Analysis.SpecialFunctions.Exp.Deriv")}`ContDiffAt.norm_iteratedFDeriv_exp_sub_one_le`)
+since $`\mathcal{l} \le 0`.
 
 ## Main results
 
-* `exists_norm_gaugeTransform_inv_sub_gaugeTransform_inv_le_mul_norm_sub_mul_exp_of_isBounded`:
-  the Lipschitz bound `‖y_b(z) - y_a(z)‖ ≤ K ‖b - a‖ exp (-c |z|)` for the normalized family.
-* `TauCeti.Vortex.exists_norm_fderiv_gaugeTransform_inv_le_mul_exp_of_isBounded`,
-  `TauCeti.Vortex.exists_norm_fderiv_gaugeTransform_inv_le_mul_exp_of_isCompact`: the first
-  derivatives in the coefficients decay like `exp (-c |z|)`, uniformly over bounded sets of
+* {forward (full := TauCeti.Vortex.exists_norm_gaugeTransform_inv_sub_gaugeTransform_inv_le_mul_norm_sub_mul_exp_of_isBounded)}`exists_norm_gaugeTransform_inv_sub_gaugeTransform_inv_le_mul_norm_sub_mul_exp_of_isBounded`:
+  the Lipschitz bound $`\|y_b(z) - y_a(z)\| \le K \|b - a\| \exp (-c |z|)` for the normalized
+  family.
+* {forward}`TauCeti.Vortex.exists_norm_fderiv_gaugeTransform_inv_le_mul_exp_of_isBounded`,
+  {forward}`TauCeti.Vortex.exists_norm_fderiv_gaugeTransform_inv_le_mul_exp_of_isCompact`: the first
+  derivatives in the coefficients decay like $`\exp(-c |z|)`, uniformly over bounded sets of
   coefficients and over compact windows of divisors.
-* `exists_norm_iteratedFDeriv_uncurry_gaugeTransform_inv_sub_vacuumField_le_mul_exp_of_isBounded`,
-  `exists_norm_iteratedFDeriv_uncurry_gaugeTransform_inv_sub_vacuumField_le_mul_exp_of_isCompact`:
-  for `m ≥ 1`, the joint derivatives of every order in the coefficients and the point decay like
-  `exp (-c |z|)`, uniformly over bounded sets of coefficients and over compact windows of
-  divisors.
+* {forward (full := TauCeti.Vortex.exists_norm_iteratedFDeriv_uncurry_gaugeTransform_inv_sub_vacuumField_le_mul_exp_of_isBounded)}`exists_norm_iteratedFDeriv_uncurry_gaugeTransform_inv_sub_vacuumField_le_mul_exp_of_isBounded`,
+  {forward (full := TauCeti.Vortex.exists_norm_iteratedFDeriv_uncurry_gaugeTransform_inv_sub_vacuumField_le_mul_exp_of_isCompact)}`exists_norm_iteratedFDeriv_uncurry_gaugeTransform_inv_sub_vacuumField_le_mul_exp_of_isCompact`:
+  for $`m \ge 1`, the joint derivatives of every order in the coefficients and the point decay like
+  $`\exp(-c |z|)`, uniformly over bounded sets of coefficients and over compact windows of divisors.
 
 ## References
 
-* C. H. Taubes, *Arbitrary N-vortex solutions to the first order Ginzburg–Landau equations*,
+* C. H. Taubes, _Arbitrary N-vortex solutions to the first order Ginzburg–Landau equations_,
   Comm. Math. Phys. 72 (1980), 277–292.
-* A. Jaffe and C. H. Taubes, *Vortices and Monopoles*, Progress in Physics 2, Birkhäuser, 1980,
+* A. Jaffe and C. H. Taubes, _Vortices and Monopoles_, Progress in Physics 2, Birkhäuser, 1980,
   Chapter III.
-* C. H. Taubes, *Gr ⇒ SW: From pseudo-holomorphic curves to Seiberg–Witten solutions*,
+* C. H. Taubes, _Gr ⇒ SW: From pseudo-holomorphic curves to Seiberg–Witten solutions_,
   J. Differential Geom. 51 (1999), 203–334.
 -/
 
@@ -161,13 +171,13 @@ private theorem exists_abs_log_normSq_sub_le_mul_norm_sub (r : ℝ) {R : ℝ}
   have h := hL.dist_le_mul (b, z) ⟨hb, by simpa using hz⟩ (a, z) ⟨ha, by simpa using hz⟩
   rwa [Real.dist_eq, Prod.dist_eq, dist_self, dist_eq_norm, max_eq_left (norm_nonneg _)] at h
 
-/-- **Lipschitz dependence of the normalized vortices on the coefficients, with exponentially
-decaying constant.** For lower coefficients `a ∈ ℂᵐ` let `y_a` be the winding-`m` end
-trivialization of the plane vortex with zero divisor the monic polynomial `P_a`, normalized at its
-end by the polynomial gauge `g_a`. For every bounded set `S` of coefficients and rate `c < 1 / 2`
-there are constants `K ≥ 0` and `R` such that
+/-- *Lipschitz dependence of the normalized vortices on the coefficients, with exponentially
+decaying constant.* For lower coefficients $`a \in \mathbb{C}^m` let $`y_a` be the winding-{lean}`m`
+end trivialization of the plane vortex with zero divisor the monic polynomial $`P_a`, normalized at
+its end by the polynomial gauge $`g_a`. For every bounded set {lean}`S` of coefficients and rate
+$`c < 1 / 2` there are constants $`K \ge 0` and $`R` such that
 
-`‖y_b(z) - y_a(z)‖ ≤ K ‖b - a‖ exp (-c |z|)`  for `a, b ∈ S` and `|z| ≥ R`. -/
+$`\|y_b(z) - y_a(z)\| \le K \|b - a\| \exp (-c |z|)`  for $`a, b \in S` and $`|z| \ge R`. -/
 theorem exists_norm_gaugeTransform_inv_sub_gaugeTransform_inv_le_mul_norm_sub_mul_exp_of_isBounded
     {S : Set (Fin m → ℂ)} (hS : Bornology.IsBounded S) {c : ℝ} (hc : c < 1 / 2) :
     ∃ K R, 0 ≤ K ∧ ∀ a ∈ S, ∀ b ∈ S, ∀ z : ℂ, R ≤ ‖z‖ →
@@ -226,12 +236,12 @@ theorem exists_norm_gaugeTransform_inv_sub_gaugeTransform_inv_le_mul_norm_sub_mu
         94 * (L * ‖b - a‖) * (Real.exp (c' * (R₀ + 3)) * Real.exp (-(c * ‖z‖))) := by gcongr
     _ = 94 * L * Real.exp (c' * (R₀ + 3)) * ‖b - a‖ * Real.exp (-(c * ‖z‖)) := by ring
 
-/-- **The first derivatives of the normalized vortices in the coefficients decay
-exponentially.** For lower coefficients `a ∈ ℂᵐ` let `y_a` be the winding-`m` end trivialization
-of the plane vortex with zero divisor the monic polynomial `P_a`, normalized at its end by the
-polynomial gauge `g_a`. For every bounded set `S` of coefficients and rate `c < 1 / 2` there are
-constants `K ≥ 0` and `R` such that the derivative of `a ↦ y_a(z)`
-satisfies `‖D_a y_a(z)‖ ≤ K exp (-c |z|)` for every `a ∈ S` and `|z| ≥ R`. -/
+/-- *The first derivatives of the normalized vortices in the coefficients decay exponentially.* For
+lower coefficients $`a \in \mathbb{C}^m` let $`y_a` be the winding-{lean}`m` end trivialization of
+the plane vortex with zero divisor the monic polynomial $`P_a`, normalized at its end by the
+polynomial gauge $`g_a`. For every bounded set {lean}`S` of coefficients and rate $`c < 1 / 2` there
+are constants $`K \ge 0` and $`R` such that the derivative of $`a \mapsto y_a(z)` satisfies
+$`\|D_a y_a(z)\| \le K \exp (-c |z|)` for every $`a \in S` and $`|z| \ge R`. -/
 theorem exists_norm_fderiv_gaugeTransform_inv_le_mul_exp_of_isBounded {S : Set (Fin m → ℂ)}
     (hS : Bornology.IsBounded S) {c : ℝ} (hc : c < 1 / 2) :
     ∃ K R, 0 ≤ K ∧ ∀ a ∈ S, ∀ z : ℂ, R ≤ ‖z‖ →
@@ -256,13 +266,13 @@ theorem exists_norm_fderiv_gaugeTransform_inv_le_mul_exp_of_isBounded {S : Set (
   have := norm_fderiv_le_of_lipschitzOn ℝ (isOpen_ball.mem_nhds ha') hlip
   rwa [Real.coe_toNNReal _ (by positivity)] at this
 
-/-- **The first derivatives of the normalized vortices in the symmetric coordinates decay
-exponentially over a compact window of divisors.** For lower coefficients `a ∈ ℂᵐ` let `y_a` be
-the winding-`m` end trivialization of the plane vortex with zero divisor the monic polynomial `P_a`,
-normalized at its end by the polynomial gauge `g_a`. For every compact set `S` of divisors in
-`Sym ℂ m`, collisions of zeros included, and rate `c < 1 / 2` there are
-constants `K ≥ 0` and `R` such that `‖D_a y_a(z)‖ ≤ K exp (-c |z|)` at the symmetric coordinates
-`a` of every `D ∈ S`, for `|z| ≥ R`. -/
+/-- *The first derivatives of the normalized vortices in the symmetric coordinates decay
+exponentially over a compact window of divisors.* For lower coefficients $`a \in \mathbb{C}^m` let
+$`y_a` be the winding-{lean}`m` end trivialization of the plane vortex with zero divisor the monic
+polynomial $`P_a`, normalized at its end by the polynomial gauge $`g_a`. For every compact set
+{lean}`S` of divisors in {lean}`Sym ℂ m`, collisions of zeros included, and rate $`c < 1 / 2` there
+are constants $`K \ge 0` and $`R` such that $`\|D_a y_a(z)\| \le K \exp (-c |z|)` at the symmetric
+coordinates $`a` of every $`D \in S`, for $`|z| \ge R`. -/
 theorem exists_norm_fderiv_gaugeTransform_inv_le_mul_exp_of_isCompact {S : Set (Sym ℂ m)}
     (hS : IsCompact S) {c : ℝ} (hc : c < 1 / 2) :
     ∃ K R, 0 ≤ K ∧ ∀ D ∈ S, ∀ z : ℂ, R ≤ ‖z‖ →
@@ -283,15 +293,16 @@ section Joint
 
 variable {m : ℕ}
 
-/-- The squared modulus `|α_a(z)|²` of the normalized vortices, jointly in the coefficients and
-the point. -/
+/-- The squared modulus $`|\alpha_a(z)|^2` of the normalized vortices, jointly in the coefficients
+and the point. -/
 private noncomputable def normSqFamily (q : (Fin m → ℂ) × ℂ) : ℝ :=
   4 * (normalizedVortex q.1 q.2 2 ^ 2 + normalizedVortex q.1 q.2 3 ^ 2)
 
-/-- **The logarithmic moduli of the normalized vortices.** For `m ≥ 1`, coefficients of norm less
-than `r + 1` and a rate `0 < c < 1 / 2`, outside a disc the family `ℓ(a, z) = log |α_a(z)|²`
-is smooth, solves `Δ_z ℓ = (exp ℓ - 1) / 4` and is at most `K exp (-c |z|)`, with `|α|² > 1 / 2`
-there. -/
+/-- *The logarithmic moduli of the normalized vortices.* For $`m \ge 1`, coefficients of norm less
+than $`r + 1` and a rate $`0 < c < 1 / 2`, outside a disc the family
+$`\mathcal{l}(a, z) = \log |\alpha_a(z)|^2` is smooth, solves
+$`\Delta_z \mathcal{l} = (\exp \mathcal{l} - 1) / 4` and is at most $`K \exp(-c |z|)`, with
+$`|\alpha|^2 > 1 / 2` there. -/
 private theorem exists_log_normSqFamily_spec (hm : 0 < m) (r : ℝ) {c : ℝ} (hc₀ : 0 < c)
     (hc : c < 1 / 2) :
     ∃ R₀ K, ∀ q : (Fin m → ℂ) × ℂ, ‖q.1‖ < r + 1 → R₀ < ‖q.2‖ → 1 / 2 < normSqFamily q ∧
@@ -337,9 +348,10 @@ private theorem exists_log_normSqFamily_spec (hm : 0 < m) (r : ℝ) {c : ℝ} (h
         rw [exp_neg_mul_sub]
         ring
 
-/-- **The end field of the logarithmic moduli.** Outside a disc, for coefficients of norm less
-than `r + 1`, the end trivialization of the normalized vortices minus the vacuum is
-`L₁ (Dℓ) + L₂ (exp (ℓ / 2) - 1)` for the joint derivative `Dℓ` of `ℓ = log |α|²`. -/
+/-- *The end field of the logarithmic moduli.* Outside a disc, for coefficients of norm less than
+$`r + 1`, the end trivialization of the normalized vortices minus the vacuum is
+$`L_1(D\mathcal{l}) + L_2(\exp(\mathcal{l} / 2) - 1)` for the joint derivative $`D\mathcal{l}` of
+$`\mathcal{l} = \log |\alpha|^2`. -/
 private theorem exists_gaugeTransform_inv_sub_vacuumField_eq_add (hm : 0 < m) (r : ℝ)
     {L₁ : ((Fin m → ℂ) × ℂ →L[ℝ] ℝ) →L[ℝ] EuclideanSpace ℝ (Fin 4)}
     {L₂ : ℝ →L[ℝ] EuclideanSpace ℝ (Fin 4)}
@@ -376,13 +388,13 @@ private theorem exists_gaugeTransform_inv_sub_vacuumField_eq_add (hm : 0 < m) (r
     (hR' q.1 (mem_ball_zero_iff.2 h₁) q.2 ((le_max_right _ _).trans_lt h₂)) EventuallyEq.rfl
   rw [h, hpart, hpart, ← hL]
 
-/-- **The derivatives of every order of the normalized vortices in the coefficients and the
-point decay exponentially.** Let `m ≥ 1`, and for lower coefficients `a ∈ ℂᵐ` let `y_a` be the
-winding-`m` end trivialization of the plane vortex with zero divisor the monic polynomial `P_a`,
-normalized at its end by the polynomial gauge `g_a`. For every bounded set `S` of coefficients,
-order `n` and rate `c < 1 / 2` there are constants `K` and `R` such that the `n`-th joint
-derivative of `(a, z) ↦ y_a(z) - (0, 1)` in the coefficients and the point satisfies
-`‖Dⁿ (y_a(z) - (0, 1))‖ ≤ K exp (-c |z|)` for every `a ∈ S` and `|z| ≥ R`. -/
+/-- *The derivatives of every order of the normalized vortices in the coefficients and the point
+decay exponentially.* Let $`m \ge 1`, and for lower coefficients $`a \in \mathbb{C}^m` let $`y_a` be
+the winding-{lean}`m` end trivialization of the plane vortex with zero divisor the monic polynomial
+$`P_a`, normalized at its end by the polynomial gauge $`g_a`. For every bounded set {lean}`S` of
+coefficients, order {lean}`n` and rate $`c < 1 / 2` there are constants $`K` and $`R` such that the
+{lean}`n`-th joint derivative of $`(a, z) \mapsto y_a(z) - (0, 1)` in the coefficients and the point
+satisfies $`\|D^n (y_a(z) - (0, 1))\| \le K \exp (-c |z|)` for every $`a \in S` and $`|z| \ge R`. -/
 theorem
     exists_norm_iteratedFDeriv_uncurry_gaugeTransform_inv_sub_vacuumField_le_mul_exp_of_isBounded
     (hm : 0 < m) {S : Set (Fin m → ℂ)} (hS : Bornology.IsBounded S) (n : ℕ) {c : ℝ}
@@ -439,14 +451,14 @@ theorem
   exact Real.exp_le_exp.2 (neg_le_neg (mul_le_mul_of_nonneg_right (le_max_left c (1 / 4))
     (norm_nonneg z)))
 
-/-- **The derivatives of every order of the normalized vortices in the symmetric coordinates and
-the point decay exponentially over a compact window of divisors.** Let `m ≥ 1`, and for lower
-coefficients `a ∈ ℂᵐ` let `y_a` be the winding-`m` end trivialization of the plane vortex with zero
-divisor the monic polynomial `P_a`, normalized at its end by the polynomial gauge `g_a`. For every
-compact set `S` of divisors in `Sym ℂ m`, collisions of zeros included, order `n` and rate
-`c < 1 / 2` there are constants `K` and `R` such that the `n`-th joint derivative of
-`(a, z) ↦ y_a(z) - (0, 1)` at the symmetric coordinates `a` of every `D ∈ S` and every `|z| ≥ R`
-is at most `K exp (-c |z|)`. -/
+/-- *The derivatives of every order of the normalized vortices in the symmetric coordinates and the
+point decay exponentially over a compact window of divisors.* Let $`m \ge 1`, and for lower
+coefficients $`a \in \mathbb{C}^m` let $`y_a` be the winding-{lean}`m` end trivialization of the
+plane vortex with zero divisor the monic polynomial $`P_a`, normalized at its end by the polynomial
+gauge $`g_a`. For every compact set {lean}`S` of divisors in {lean}`Sym ℂ m`, collisions of zeros
+included, order {lean}`n` and rate $`c < 1 / 2` there are constants $`K` and $`R` such that the
+{lean}`n`-th joint derivative of $`(a, z) \mapsto y_a(z) - (0, 1)` at the symmetric coordinates $`a`
+of every $`D \in S` and every $`|z| \ge R` is at most $`K \exp(-c |z|)`. -/
 theorem
     exists_norm_iteratedFDeriv_uncurry_gaugeTransform_inv_sub_vacuumField_le_mul_exp_of_isCompact
     (hm : 0 < m) {S : Set (Sym ℂ m)} (hS : IsCompact S) (n : ℕ) {c : ℝ} (hc : c < 1 / 2) :

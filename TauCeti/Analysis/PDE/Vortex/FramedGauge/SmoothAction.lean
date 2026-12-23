@@ -8,95 +8,113 @@ module
 public import TauCeti.Analysis.PDE.Vortex.FramedGauge.LieGroup
 public import TauCeti.Analysis.PDE.Vortex.FramedGauge.Quotient
 public import TauCeti.Analysis.PDE.Vortex.FramedGauge.RealChart
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The smooth action of the Sobolev gauge group on the framed vortex fields
 
-For an integer `k > 1`, the Sobolev framed gauge group `G_(k+1)` of plane vortices
-(`TauCeti.Vortex.SobolevTopologicalGaugeGroup`) is a Lie group modelled on the real `H^(k+1)`
-phases, through the exponential charts `F ↦ u exp (i F)`
-(`TauCeti.Vortex.SobolevTopologicalGaugeGroup.instLieGroup`). It acts on the continuous fields
-of the affine space `A_m^k = x_m + H^k(ℂ; iT*ℂ ⊕ ℂ)` of framed degree-`m` vortex fields
-(`TauCeti.Vortex.SobolevFieldSpace`) by `(a, α) ↦ (a - u⁻¹ du, u α)`, and a field `x` is recorded
-by the coordinates `subRef x ∈ H^k(ℂ)⁴` of `x - x_m`. This file shows that the action is smooth,
-and computes its differential.
+For an integer $`k > 1`, the Sobolev framed gauge group $`G_{k+1}` of plane vortices
+({name}`TauCeti.Vortex.SobolevTopologicalGaugeGroup`) is a Lie group modelled on the real $`H^{k+1}`
+phases, through the exponential charts $`F \mapsto u \exp(i F)`
+({name}`TauCeti.Vortex.SobolevTopologicalGaugeGroup.instLieGroup`). It acts on the continuous fields
+of the affine space $`A_m^k = x_m + H^k(\mathbb{C}; iT^*\mathbb{C} \oplus \mathbb{C})` of framed
+degree-$`m` vortex fields ({name}`TauCeti.Vortex.SobolevFieldSpace`) by
+$`(a, \alpha) \mapsto (a - u^{-1} du, u \alpha)`, and a field $`x` is recorded by the coordinates
+$`\operatorname{subRef}(x) \in H^k(\mathbb{C})^4` of $`x - x_m`. This file shows that the action is
+smooth, and computes its differential.
 
-**Smoothness.** The coordinates of `u · x - x_m` are `smulCoord` of `R = Re u - 1`, `J = Im u` and
-`y = subRef x` (`TauCeti.Vortex.SobolevFieldSpace.subRef_smul`). This expression is built from
-derivatives, inclusions, multiplications in the algebra `H^k(ℂ)` and multiplications by the
-reference coordinates, all continuous linear or bilinear, so it is a smooth function of
-`(R, J, y)` (`TauCeti.Vortex.SobolevFieldSpace.contDiff_smulCoord`). Since `R` and `J` are smooth
-functions of `u ∈ G_(k+1)`, the action is smooth in the affine coordinates of `A_m^k`
-(`TauCeti.Vortex.SobolevFieldSpace.contMDiff_smulCoord_reSubOne_imPart`); in particular every
-orbit map `u ↦ u · x` is smooth (`TauCeti.Vortex.SobolevFieldSpace.contMDiff_subRef_smul`). In
-exponential coordinates `u = exp (i F)`, the action is jointly smooth in the real phase `F` and
-the coordinates `y` (`TauCeti.Vortex.SobolevFieldSpace.contDiff_smulCoord_expGauge`). In the real
-coordinates `realSubRef` of the fields, the action is jointly smooth in the gauge and the field
-(`TauCeti.Vortex.SobolevFieldSpace.contMDiff_realSubRef_smul_ofRealSubRef`), in particular in
-exponential coordinates
-(`TauCeti.Vortex.SobolevFieldSpace.contDiff_realSubRef_expGauge_smul_ofRealSubRef`). On a
-continuous field, `exp (i F)` acts as the classical phase gauge of the continuous representative
-of `F` (`TauCeti.Vortex.SobolevFieldSpace.coe_expGauge_smul`).
+*Smoothness.* The coordinates of $`u \cdot x - x_m` are
+{forward_lean (ns := TauCeti.Vortex.SobolevFieldSpace)}`smulCoord` of
+$`R = \operatorname{Re} u - 1`, $`J = \operatorname{Im} u` and
+{forward_lean (ns := TauCeti.Vortex.SobolevFieldSpace)}`y = subRef x`
+({name}`TauCeti.Vortex.SobolevFieldSpace.subRef_smul`). This expression is built from derivatives,
+inclusions, multiplications in the algebra $`H^k(\mathbb{C})` and multiplications by the reference
+coordinates, all continuous linear or bilinear, so it is a smooth function of $`(R, J, y)`
+({forward}`TauCeti.Vortex.SobolevFieldSpace.contDiff_smulCoord`). Since $`R` and $`J` are smooth
+functions of $`u \in G_{k+1}`, the action is smooth in the affine coordinates of $`A_m^k`
+({forward}`TauCeti.Vortex.SobolevFieldSpace.contMDiff_smulCoord_reSubOne_imPart`); in particular
+every orbit map $`u \mapsto u \cdot x` is smooth
+({forward}`TauCeti.Vortex.SobolevFieldSpace.contMDiff_subRef_smul`). In exponential coordinates
+$`u = \exp(i(F))`, the action is jointly smooth in the real phase $`F` and the coordinates $`y`
+({forward}`TauCeti.Vortex.SobolevFieldSpace.contDiff_smulCoord_expGauge`). In the real coordinates
+{forward_lean (ns := TauCeti.Vortex.SobolevFieldSpace)}`realSubRef` of the fields, the action is
+jointly smooth in the gauge and the field
+({forward}`TauCeti.Vortex.SobolevFieldSpace.contMDiff_realSubRef_smul_ofRealSubRef`), in particular
+in exponential coordinates
+({forward}`TauCeti.Vortex.SobolevFieldSpace.contDiff_realSubRef_expGauge_smul_ofRealSubRef`). On a
+continuous field, $`\exp(i(F))` acts as the classical phase gauge of the continuous representative
+of $`F` ({forward}`TauCeti.Vortex.SobolevFieldSpace.coe_expGauge_smul`).
 
-**The differential.** In the exponential chart at the identity, `R = cos F - 1` has derivative `0`
-and `J = sin F` has derivative `G ↦ G` at `F = 0`. Differentiating `smulCoord` there gives the
-infinitesimal gauge action in the coordinates of `A_m^k`: for `x = x_m + y` with coordinates
-`x = (b₁, b₂, p, q)`, a phase `G` is sent to
+*The differential.* In the exponential chart at the identity, $`R = \cos F - 1` has derivative $`0`
+and $`J = \sin F` has derivative $`G \mapsto G` at $`F = 0`. Differentiating
+{forward_lean (ns := TauCeti.Vortex.SobolevFieldSpace)}`smulCoord` there gives the infinitesimal
+gauge action in the coordinates of $`A_m^k`: for $`x = x_m + y` with coordinates
+$`x = (b_1, b_2, p, q)`, a phase $`G` is sent to
 
-`d₀ G = (-∂₁ G, -∂₂ G, -q G, p G)`
+$`d_0 G = (-\partial_1 G, -\partial_2 G, -q G, p G)`
 
-(`TauCeti.Vortex.SobolevFieldSpace.gaugeDirectionCoord`,
-`TauCeti.Vortex.SobolevFieldSpace.hasFDerivAt_smulCoord_expGauge_zero`). Jointly in `(F, y)`, the
-derivative of `(F, y) ↦ exp (i F) · (x_m + y) - x_m` at `(0, y)` is `(G, η) ↦ d₀ G + η`
-(`TauCeti.Vortex.SobolevFieldSpace.hasFDerivAt_smulCoord_expGauge_prod_zero`). By the group law, the
-derivative of `F ↦ exp (i F) · x` at any `F₀` is the infinitesimal action at `exp (i F₀) · x`
-(`TauCeti.Vortex.SobolevFieldSpace.hasFDerivAt_subRef_expGauge_smul`). For a real phase `G`, the
-coordinates of `d₀ G` are the `L²` functions of the classical infinitesimal gauge action
-`TauCeti.Vortex.gaugeDirection x g` of the continuous representative `g` of `G`
-(`TauCeti.Vortex.SobolevFieldSpace.coeFn_inclusionLp_gaugeDirectionCoord_ae_eq`).
+({forward}`TauCeti.Vortex.SobolevFieldSpace.gaugeDirectionCoord`,
+{forward}`TauCeti.Vortex.SobolevFieldSpace.hasFDerivAt_smulCoord_expGauge_zero`). Jointly in
+$`(F, y)`, the derivative of $`(F, y) \mapsto \exp(i F) \cdot (x_m + y) - x_m` at $`(0, y)` is
+$`(G, \eta) \mapsto d_0 G + \eta`
+({forward}`TauCeti.Vortex.SobolevFieldSpace.hasFDerivAt_smulCoord_expGauge_prod_zero`). By the group
+law, the derivative of $`F \mapsto \exp(i F) \cdot x` at any $`F_0` is the infinitesimal action at
+$`\exp(i(F_0)) \cdot x`
+({forward}`TauCeti.Vortex.SobolevFieldSpace.hasFDerivAt_subRef_expGauge_smul`). For a real phase
+$`G`, the coordinates of $`d_0 G` are the $`L^2` functions of the classical infinitesimal gauge
+action {forward_lean}`TauCeti.Vortex.gaugeDirection x g` of the continuous representative $`g` of
+$`G` ({forward}`TauCeti.Vortex.SobolevFieldSpace.coeFn_inclusionLp_gaugeDirectionCoord_ae_eq`).
 
-At a base field `x₀`, the differential of the Coulomb gauge-fixing map `u ↦ d₀*_(x₀) (u · x₀ - x₀)`
-at the identity is therefore the gauge Laplacian `d₀*_(x₀) d₀ = -Δ + |α₀|² / 4`, an isomorphism
-from `H^(k+1)` to `H^(k-1)` (`TauCeti.Vortex.sobolevGaugeLaplacianEquiv`). This is the input of the
-implicit function theorem that puts the fields near `x₀` into the Coulomb slice through `x₀` and
-makes the slices charts of `A_m^k / G_(k+1)`; that slice theorem is not proved here.
+At a base field $`x_0`, the differential of the Coulomb gauge-fixing map
+$`u \mapsto {d_0^*}_{x_0}(u \cdot x_0 - x_0)` at the identity is therefore the gauge Laplacian
+$`{d_0^*}_{x_0} d_0 = -\Delta + |\alpha_0|^2 / 4`, an isomorphism from $`H^{k+1}` to $`H^{k-1}`
+({name (scope := "TauCeti.Analysis.PDE.Vortex.Gauge.Laplacian")}`TauCeti.Vortex.sobolevGaugeLaplacianEquiv`).
+This is the input of the implicit function theorem that puts the fields near $`x_0` into the Coulomb
+slice through $`x_0` and makes the slices charts of $`A_m^k / G_{k+1}`; that slice theorem is not
+proved here.
 
 ## Main results
 
-* `TauCeti.Vortex.SobolevFieldSpace.contDiff_smulCoord`: the coordinates of the transformed field
-  are a (complex-)smooth function of `(Re u - 1, Im u, subRef x)`.
-* `TauCeti.Vortex.SobolevFieldSpace.contMDiff_smulCoord_reSubOne_imPart`,
-  `TauCeti.Vortex.SobolevFieldSpace.contMDiff_subRef_smul`: the action of `G_(k+1)` on `A_m^k` is
-  smooth in the affine coordinates of `A_m^k`, and so are its orbit maps.
-* `TauCeti.Vortex.SobolevFieldSpace.contDiff_smulCoord_expGauge`: the action is smooth in
+* {forward}`TauCeti.Vortex.SobolevFieldSpace.contDiff_smulCoord`: the coordinates of the transformed
+  field are a (complex-)smooth function of
+  $`(\operatorname{Re} u - 1, \operatorname{Im} u, \operatorname{subRef}(x))`.
+* {forward}`TauCeti.Vortex.SobolevFieldSpace.contMDiff_smulCoord_reSubOne_imPart`,
+  {forward}`TauCeti.Vortex.SobolevFieldSpace.contMDiff_subRef_smul`: the action of $`G_{k+1}` on
+  $`A_m^k` is smooth in the affine coordinates of $`A_m^k`, and so are its orbit maps.
+* {forward}`TauCeti.Vortex.SobolevFieldSpace.contDiff_smulCoord_expGauge`: the action is smooth in
   exponential coordinates, jointly in the phase and the field.
-* `TauCeti.Vortex.SobolevFieldSpace.contMDiff_realSubRef_smul_ofRealSubRef`,
-  `TauCeti.Vortex.SobolevFieldSpace.contDiff_realSubRef_smul_ofRealSubRef`,
-  `TauCeti.Vortex.SobolevFieldSpace.contDiff_realSubRef_expGauge_smul_ofRealSubRef`: the action is
-  smooth in the real coordinates of the fields, jointly with the gauge or its exponential phase,
-  and for a fixed gauge.
-* `TauCeti.Vortex.SobolevFieldSpace.coe_expGauge_smul`: `exp (i F)` acts as the phase gauge of the
-  continuous representative of `F`.
-* `TauCeti.Vortex.SobolevFieldSpace.gaugeDirectionCoord`: the infinitesimal gauge action `d₀` in
-  these coordinates, a bounded complex-linear map `H^(k+1)(ℂ) → H^k(ℂ)⁴`.
-* `TauCeti.Vortex.SobolevFieldSpace.hasFDerivAt_smulCoord_expGauge_zero`,
-  `TauCeti.Vortex.SobolevFieldSpace.hasFDerivAt_subRef_expGauge_smul`: the differential of the
-  action in the exponential chart is `d₀`.
-* `TauCeti.Vortex.SobolevFieldSpace.hasFDerivAt_smulCoord_expGauge_prod_zero`: jointly in the phase
-  and the field coordinates, the differential at `(0, y)` is `(G, η) ↦ d₀ G + η`.
-* `TauCeti.Vortex.SobolevFieldSpace.coeFn_inclusionLp_gaugeDirectionCoord_ae_eq`: `d₀` computes the
-  classical infinitesimal gauge action of the continuous representative of a real phase.
-* `TauCeti.Vortex.SobolevFieldSpace.exists_pos_forall_abs_norm_sectionValue_sub_le`: fields close
-  in the real coordinates to a gauge transform of `y` have sections close in norm to that of `y`,
-  uniformly in the gauge.
-* `TauCeti.Vortex.SobolevFieldSpace.abs_norm_sectionValue_sub_le_of_forall_norm_sub_le`: the same
-  for fields pointwise close to a gauge transform of `y`.
+* {forward}`TauCeti.Vortex.SobolevFieldSpace.contMDiff_realSubRef_smul_ofRealSubRef`,
+  {forward}`TauCeti.Vortex.SobolevFieldSpace.contDiff_realSubRef_smul_ofRealSubRef`,
+  {forward}`TauCeti.Vortex.SobolevFieldSpace.contDiff_realSubRef_expGauge_smul_ofRealSubRef`: the
+  action is smooth in the real coordinates of the fields, jointly with the gauge or its exponential
+  phase, and for a fixed gauge.
+* {forward}`TauCeti.Vortex.SobolevFieldSpace.coe_expGauge_smul`: $`\exp(i(F))` acts as the phase
+  gauge of the continuous representative of $`F`.
+* {forward}`TauCeti.Vortex.SobolevFieldSpace.gaugeDirectionCoord`: the infinitesimal gauge action
+  $`d_0` in these coordinates, a bounded complex-linear map
+  $`H^{k+1}(\mathbb{C}) \to H^k(\mathbb{C})^4`.
+* {forward}`TauCeti.Vortex.SobolevFieldSpace.hasFDerivAt_smulCoord_expGauge_zero`,
+  {forward}`TauCeti.Vortex.SobolevFieldSpace.hasFDerivAt_subRef_expGauge_smul`: the differential of
+  the action in the exponential chart is $`d_0`.
+* {forward}`TauCeti.Vortex.SobolevFieldSpace.hasFDerivAt_smulCoord_expGauge_prod_zero`: jointly in
+  the phase and the field coordinates, the differential at $`(0, y)` is
+  $`(G, \eta) \mapsto d_0 G + \eta`.
+* {forward}`TauCeti.Vortex.SobolevFieldSpace.coeFn_inclusionLp_gaugeDirectionCoord_ae_eq`: $`d_0`
+  computes the classical infinitesimal gauge action of the continuous representative of a real
+  phase.
+* {forward}`TauCeti.Vortex.SobolevFieldSpace.exists_pos_forall_abs_norm_sectionValue_sub_le`: fields
+  close in the real coordinates to a gauge transform of $`y` have sections close in norm to that of
+  $`y`, uniformly in the gauge.
+* {forward}`TauCeti.Vortex.SobolevFieldSpace.abs_norm_sectionValue_sub_le_of_forall_norm_sub_le`:
+  the same for fields pointwise close to a gauge transform of $`y`.
 
 ## References
 
-* A. Jaffe and C. H. Taubes, *Vortices and Monopoles*, Progress in Physics 2, Birkhäuser, 1980,
+* A. Jaffe and C. H. Taubes, _Vortices and Monopoles_, Progress in Physics 2, Birkhäuser, 1980,
   Chapter III.
-* C. H. Taubes, *Gr ⇒ SW: From pseudo-holomorphic curves to Seiberg–Witten solutions*,
+* C. H. Taubes, _Gr ⇒ SW: From pseudo-holomorphic curves to Seiberg–Witten solutions_,
   J. Differential Geom. 51 (1999), 203–334.
 -/
 
@@ -115,9 +133,10 @@ open SobolevTopologicalGaugeGroup
 
 variable {f : ContDiffBump (0 : ℝ)} {m k : ℕ} [Fact (1 < k)] {hs : 1 < (k : ℝ) + 1}
 
-/-- **The coordinates of the transformed field are smooth** in `R = Re u - 1`, `J = Im u` and the
-coordinates `y` of `x - x_m`, even complex-smooth: `smulCoord` is built from continuous
-complex-linear maps and the continuous bilinear product of `H^k(ℂ)`. -/
+/-- *The coordinates of the transformed field are smooth* in $`R = \operatorname{Re} u - 1`,
+$`J = \operatorname{Im} u` and the coordinates $`y` of $`x - x_m`, even complex-smooth:
+{name}`smulCoord` is built from continuous complex-linear maps and the continuous bilinear product
+of $`H^k(\mathbb{C})`. -/
 theorem contDiff_smulCoord :
     ContDiff ℂ ∞ fun p : H^{(k : ℝ) + 1}(ℂ) × H^{(k : ℝ) + 1}(ℂ) × (Fin 4 → H^{(k : ℝ)}(ℂ)) ↦
       smulCoord f m p.1 p.2.1 p.2.2 := by
@@ -130,9 +149,10 @@ theorem contDiff_smulCoord :
   · simp only [Fin.reduceFinMk, smulCoord_three hk]; fun_prop
 
 variable (f m hs) in
-/-- **The action of `G_(k+1)` on `A_m^k` is smooth** in the affine coordinates of `A_m^k`: the map
-`(u, y) ↦ smulCoord (Re u - 1) (Im u) y`, which sends `u` and the coordinates `y = subRef x` of a
-field to the coordinates of `u · x` (`subRef_smul`), is smooth on `G_(k+1) × H^k(ℂ)⁴`. -/
+/-- *The action of $`G_{k+1}` on $`A_m^k` is smooth* in the affine coordinates of $`A_m^k`: the map
+$`(u, y) \mapsto` {name}`smulCoord` $`(\operatorname{Re} u - 1, \operatorname{Im} u, y)`, which
+sends $`u` and the coordinates {forward_lean}`y = subRef x` of a field to the coordinates of
+$`u \cdot x` ({name}`subRef_smul`), is smooth on $`G_{k+1} \times H^k(\mathbb{C})^4`. -/
 theorem contMDiff_smulCoord_reSubOne_imPart :
     ContMDiff (𝓘(ℝ, realSubmodule ℂ (zero_le_one.trans hs.le)).prod 𝓘(ℝ, Fin 4 → H^{(k : ℝ)}(ℂ)))
       𝓘(ℝ, Fin 4 → H^{(k : ℝ)}(ℂ)) ∞
@@ -142,16 +162,17 @@ theorem contMDiff_smulCoord_reSubOne_imPart :
     ((contMDiff_reSubOne.comp contMDiff_fst).prodMk_space
       ((contMDiff_imPart.comp contMDiff_fst).prodMk_space contMDiff_snd))
 
-/-- **The orbit maps of the gauge action are smooth**: for a continuous field `x` of `A_m^k`, the
-coordinates of `u · x - x_m` depend smoothly on `u ∈ G_(k+1)`. -/
+/-- *The orbit maps of the gauge action are smooth*: for a continuous field {lean}`x` of $`A_m^k`,
+the coordinates of $`u \cdot x - x_m` depend smoothly on $`u \in G_{k+1}`. -/
 theorem contMDiff_subRef_smul (x : SobolevFieldSpace f m k) :
     ContMDiff 𝓘(ℝ, realSubmodule ℂ (zero_le_one.trans hs.le)) 𝓘(ℝ, Fin 4 → H^{(k : ℝ)}(ℂ)) ∞
       fun u : SobolevTopologicalGaugeGroup hs ↦ subRef (u • x) := by
   simp_rw [subRef_smul]
   exact (contMDiff_smulCoord_reSubOne_imPart f m hs).comp (contMDiff_id.prodMk contMDiff_const)
 
-/-- **The action in exponential coordinates is smooth**: the coordinates of `exp (i F) · x - x_m`
-depend smoothly on the real phase `F ∈ H^(k+1)` and on the coordinates `y` of `x - x_m`. -/
+/-- *The action in exponential coordinates is smooth*: the coordinates of
+$`\exp(i(F)) \cdot x - x_m` depend smoothly on the real phase $`F \in H^{k+1}` and on the
+coordinates $`y` of $`x - x_m`. -/
 theorem contDiff_smulCoord_expGauge :
     ContDiff ℝ ∞ fun p : realSubmodule ℂ (zero_le_one.trans hs.le) × (Fin 4 → H^{(k : ℝ)}(ℂ)) ↦
       smulCoord f m (reSubOne (expGauge hs p.1)) (imPart (expGauge hs p.1)) p.2 := by
@@ -161,9 +182,9 @@ theorem contDiff_smulCoord_expGauge :
     ((hR.comp contDiff_fst).prodMk ((hJ.comp contDiff_fst).prodMk contDiff_snd))
 
 variable (f m hs) in
-/-- **The action of `G_(k+1)` on `A_m^k` is smooth in real coordinates**: the real coordinates of
-`u · x` depend smoothly on the gauge `u ∈ G_(k+1)` and on the real coordinates `v` of the field
-`x = x_m + v` (`ofRealSubRef`). -/
+/-- *The action of $`G_{k+1}` on $`A_m^k` is smooth in real coordinates*: the real coordinates of
+$`u \cdot x` depend smoothly on the gauge $`u \in G_{k+1}` and on the real coordinates $`v` of the
+field $`x = x_m + v` ({name}`ofRealSubRef`). -/
 theorem contMDiff_realSubRef_smul_ofRealSubRef :
     ContMDiff (𝓘(ℝ, realSubmodule ℂ (zero_le_one.trans hs.le)).prod
         𝓘(ℝ, Fin 4 → realSubmodule ℂ (k.cast_nonneg : (0 : ℝ) ≤ k)))
@@ -188,8 +209,8 @@ theorem contMDiff_realSubRef_smul_ofRealSubRef :
     ((contMDiff_smulCoord_reSubOne_imPart f m hs).comp
       (contMDiff_fst.prodMk ((coordInclusion ℂ _).contDiff.contMDiff.comp contMDiff_snd)))
 
-/-- **A gauge acts smoothly in the real coordinates**: for `u ∈ G_(k+1)`, the real coordinates of
-`u · x` are a smooth function of the real coordinates of `x`. -/
+/-- *A gauge acts smoothly in the real coordinates*: for $`u \in G_{k+1}`, the real coordinates of
+$`u \cdot x` are a smooth function of the real coordinates of $`x`. -/
 theorem contDiff_realSubRef_smul_ofRealSubRef (u : SobolevTopologicalGaugeGroup hs) :
     ContDiff ℝ ∞ fun v : Fin 4 → realSubmodule ℂ (Nat.cast_nonneg k : (0 : ℝ) ≤ k) ↦
       (u • ofRealSubRef (f := f) (m := m) (by exact_mod_cast (Fact.out : 1 < k)) v).realSubRef
@@ -197,9 +218,9 @@ theorem contDiff_realSubRef_smul_ofRealSubRef (u : SobolevTopologicalGaugeGroup 
   contMDiff_iff_contDiff.1 ((contMDiff_realSubRef_smul_ofRealSubRef f m hs).comp
     (contMDiff_const.prodMk contMDiff_id))
 
-/-- **The action in exponential and real coordinates is smooth**: the real coordinates of
-`exp (i F) · x` depend smoothly on the real phase `F ∈ H^(k+1)` and on the real coordinates `u` of
-the field `x = x_m + u` (`ofRealSubRef`). -/
+/-- *The action in exponential and real coordinates is smooth*: the real coordinates of
+$`\exp(i(F)) \cdot x` depend smoothly on the real phase $`F \in H^{k+1}` and on the real coordinates
+$`u` of the field $`x = x_m + u` ({name}`ofRealSubRef`). -/
 theorem contDiff_realSubRef_expGauge_smul_ofRealSubRef :
     ContDiff ℝ ∞ fun p : realSubmodule ℂ (zero_le_one.trans hs.le) ×
         (Fin 4 → realSubmodule ℂ (k.cast_nonneg : (0 : ℝ) ≤ k)) ↦
@@ -209,9 +230,9 @@ theorem contDiff_realSubRef_expGauge_smul_ofRealSubRef :
     (((contMDiff_expGauge (hs := hs) ∞).comp contDiff_fst.contMDiff).prodMk
       contDiff_snd.contMDiff))
 
-/-- **A phase acts through its continuous representative.** The gauge `exp (i F)` of `G_(k+1)`
-acts on a continuous field `y` of `A_m^k` as the phase gauge `phaseGauge y φ` of the continuous
-representative `φ` of `F`. -/
+/-- *A phase acts through its continuous representative.* The gauge $`\exp(i(F))` of $`G_{k+1}` acts
+on a continuous field {lean}`y` of $`A_m^k` as the phase gauge {forward_lean}`phaseGauge y φ` of the
+continuous representative $`\varphi` of {lean}`F`. -/
 theorem coe_expGauge_smul (F : realSubmodule ℂ (zero_le_one.trans hs.le))
     (y : SobolevFieldSpace f m k) : ⇑(expGauge hs F • y) = phaseGauge y (continuousRep F) := by
   have hk : (1 : ℝ) < k := Nat.one_lt_cast.2 Fact.out
@@ -221,12 +242,13 @@ theorem coe_expGauge_smul (F : realSubmodule ℂ (zero_le_one.trans hs.le))
   exact gaugeTransform_exp (hφ.differentiable one_ne_zero) y
 
 variable (f m) in
-/-- **The infinitesimal gauge action in the coordinates of `A_m^k`.** At the field `x_m + y`, with
-coordinates `y ∈ H^k(ℂ)⁴` of `x - x_m` and `x = (b₁, b₂, p, q)`, the phase `G ∈ H^(k+1)(ℂ)` is sent
-to the coordinates of `d₀ G = (-∂₁ G, -∂₂ G, -q G, p G)` (`gaugeDirectionCoord_apply`), the
-derivative of the action in the exponential chart (`hasFDerivAt_smulCoord_expGauge_zero`). It is
-defined on complexified phases; for a real phase and a field `x` it computes the classical
-`gaugeDirection x` (`coeFn_inclusionLp_gaugeDirectionCoord_ae_eq`). -/
+/-- *The infinitesimal gauge action in the coordinates of $`A_m^k`.* At the field $`x_m + y`, with
+coordinates $`y \in H^k(\mathbb{C})^4` of $`x - x_m` and $`x = (b_1, b_2, p, q)`, the phase
+$`G \in H^{k+1}(\mathbb{C})` is sent to the coordinates of
+$`d_0 G = (-\partial_1 G, -\partial_2 G, -q G, p G)` ({forward}`gaugeDirectionCoord_apply`), the
+derivative of the action in the exponential chart ({forward}`hasFDerivAt_smulCoord_expGauge_zero`).
+It is defined on complexified phases; for a real phase and a field $`x` it computes the classical
+{forward_lean}`gaugeDirection x` ({forward}`coeFn_inclusionLp_gaugeDirectionCoord_ae_eq`). -/
 def gaugeDirectionCoord (y : Fin 4 → H^{(k : ℝ)}(ℂ)) :
     H^{(k : ℝ) + 1}(ℂ) →L[ℂ] Fin 4 → H^{(k : ℝ)}(ℂ) :=
   let ι : H^{(k : ℝ) + 1}(ℂ) →L[ℂ] H^{(k : ℝ)}(ℂ) := inclusion (lt_add_one _).le
@@ -236,8 +258,8 @@ def gaugeDirectionCoord (y : Fin 4 → H^{(k : ℝ)}(ℂ)) :
   ContinuousLinearMap.pi ![-D 1, -D I, -((M.flip (y 3) + referenceMulCLM f m k 3) ∘L ι),
     (M.flip (y 2) + referenceMulCLM f m k 2) ∘L ι]
 
-/-- The coordinates of `d₀ G`: `-∂₁ G`, `-∂₂ G`, `-(G y₃ + q_m G)` and `G y₂ + p_m G`; `hk` is any
-proof that `H^k(ℂ)` is an algebra. -/
+/-- The coordinates of $`d_0 G`: $`-\partial_1 G`, $`-\partial_2 G`, $`-(G y_3 + q_m G)` and
+$`G y_2 + p_m G`; {lean}`hk` is any proof that $`H^k(\mathbb{C})` is an algebra. -/
 theorem gaugeDirectionCoord_apply (hk : (finrank ℝ ℂ : ℝ) < 2 * (k : ℝ))
     (y : Fin 4 → H^{(k : ℝ)}(ℂ)) (G : H^{(k : ℝ) + 1}(ℂ)) :
     gaugeDirectionCoord f m y G =
@@ -251,9 +273,10 @@ theorem gaugeDirectionCoord_apply (hk : (finrank ℝ ℂ : ℝ) < 2 * (k : ℝ))
   fin_cases j <;> rfl
 
 omit [Fact (1 < k)] in
-/-- The connection coordinates `y_a - (∂_v J + R ∂_v J - J ∂_v R)` of `smulCoord`, along
-`F ↦ (R F, J F)`, at a point where `R` and `J` vanish and `R` has derivative zero: the products
-have derivative zero there, so the derivative is `-∂_v` composed with that of `J`. -/
+/-- The connection coordinates $`y_a - (\partial_v J + R \partial_v J - J \partial_v R)` of
+{name}`smulCoord`, along $`F \mapsto (R F, J F)`, at a point where {lean}`R` and {lean}`J` vanish
+and {lean}`R` has derivative zero: the products have derivative zero there, so the derivative is
+$`-\partial_v` composed with that of {lean}`J`. -/
 private theorem hasFDerivAt_connectionCoord {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
     (hk : (finrank ℝ ℂ : ℝ) < 2 * (k : ℝ)) {R J : E → H^{(k : ℝ) + 1}(ℂ)}
     {J' : E →L[ℝ] H^{(k : ℝ) + 1}(ℂ)} {e : E}
@@ -278,9 +301,9 @@ private theorem hasFDerivAt_connectionCoord {E : Type*} [NormedAddCommGroup E] [
   ext G : 1
   simp [hR₀, hJ₀]
 
-/-- The derivative of `F ↦ smulCoord (R F) (J F) y` at a point where `R` and `J` vanish and `R` has
-derivative zero is `d₀` composed with the derivative of `J`: the terms of `smulCoord` that are
-bilinear in `(R, J)` do not contribute. -/
+/-- The derivative of {lean}`fun F => smulCoord f m (R F) (J F) y` at a point where {lean}`R` and
+{lean}`J` vanish and {lean}`R` has derivative zero is $`d_0` composed with the derivative of
+{lean}`J`: the terms of {name}`smulCoord` that are bilinear in $`(R, J)` do not contribute. -/
 private theorem hasFDerivAt_smulCoord_comp {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
     {R J : E → H^{(k : ℝ) + 1}(ℂ)} {J' : E →L[ℝ] H^{(k : ℝ) + 1}(ℂ)} {e : E}
     (hR : HasFDerivAt R (0 : E →L[ℝ] H^{(k : ℝ) + 1}(ℂ)) e) (hJ : HasFDerivAt J J' e)
@@ -328,9 +351,10 @@ private theorem hasFDerivAt_smulCoord_comp {E : Type*} [NormedAddCommGroup E] [N
     ext G : 1
     simp [B, hR₀, hJ₀, gaugeDirectionCoord_apply hk, ι]
 
-/-- **The differential of the gauge action at the identity is `d₀`.** In the exponential chart
-`F ↦ exp (i F)` at the identity of `G_(k+1)`, the coordinates of the transformed field have
-derivative `G ↦ gaugeDirectionCoord y G` at `F = 0`, for any coordinates `y`. -/
+/-- *The differential of the gauge action at the identity is $`d_0`.* In the exponential chart
+$`F \mapsto \exp(i F)` at the identity of $`G_{k+1}`, the coordinates of the transformed field have
+derivative {lean}`fun G => gaugeDirectionCoord f m y G` at $`F = 0`, for any coordinates {lean}`y`.
+-/
 theorem hasFDerivAt_smulCoord_expGauge_zero (y : Fin 4 → H^{(k : ℝ)}(ℂ)) :
     HasFDerivAt (fun F : realSubmodule ℂ (zero_le_one.trans hs.le) ↦
         smulCoord f m (reSubOne (expGauge hs F)) (imPart (expGauge hs F)) y)
@@ -339,11 +363,12 @@ theorem hasFDerivAt_smulCoord_expGauge_zero (y : Fin 4 → H^{(k : ℝ)}(ℂ)) :
   hasFDerivAt_smulCoord_comp hasFDerivAt_reSubOne_expGauge_zero hasFDerivAt_imPart_expGauge_zero
     (by rw [AddChar.map_zero_eq_one, reSubOne_one]) (by rw [AddChar.map_zero_eq_one, imPart_one]) y
 
-/-- **The joint differential of the gauge action at the identity.** In exponential coordinates, the
-map `(F, y) ↦ smulCoord (Re (exp (i F)) - 1) (Im (exp (i F))) y`, which sends a real phase `F` and
-the coordinates `y` of `x - x_m` to those of `exp (i F) · x - x_m`, has derivative
-`(G, η) ↦ d₀ G + η` at `(0, y)`, where `d₀ = gaugeDirectionCoord f m y` is the infinitesimal gauge
-action at `x`. -/
+/-- *The joint differential of the gauge action at the identity.* In exponential coordinates, the
+map $`(F, y) \mapsto` {name}`smulCoord`
+$`(\operatorname{Re}(\exp(i F)) - 1, \operatorname{Im}(\exp(i F)), y)`, which sends a real phase
+$`F` and the coordinates {lean}`y` of $`x - x_m` to those of $`\exp(i(F)) \cdot x - x_m`, has
+derivative $`(G, \eta) \mapsto d_0 G + \eta` at $`(0, y)`, where
+$`d_0 = \operatorname{gaugeDirectionCoord}(f, m, y)` is the infinitesimal gauge action at $`x`. -/
 theorem hasFDerivAt_smulCoord_expGauge_prod_zero (y : Fin 4 → H^{(k : ℝ)}(ℂ)) :
     HasFDerivAt (fun p : realSubmodule ℂ (zero_le_one.trans hs.le) × (Fin 4 → H^{(k : ℝ)}(ℂ)) ↦
         smulCoord f m (reSubOne (expGauge hs p.1)) (imPart (expGauge hs p.1)) p.2)
@@ -394,9 +419,9 @@ theorem hasFDerivAt_smulCoord_expGauge_prod_zero (y : Fin 4 → H^{(k : ℝ)}(�
       Matrix.cons_val_zero, Matrix.cons_val_one, Matrix.cons_val]
     abel
 
-/-- **The differential of an orbit map.** For a continuous field `x` of `A_m^k`, the derivative of
-`F ↦ exp (i F) · x` at `F₀`, in the coordinates of `A_m^k`, is the infinitesimal gauge action at
-the field `exp (i F₀) · x`. -/
+/-- *The differential of an orbit map.* For a continuous field {lean}`x` of $`A_m^k`, the derivative
+of $`F \mapsto \exp(i F) \cdot x` at {lean}`F₀`, in the coordinates of $`A_m^k`, is the
+infinitesimal gauge action at the field $`\exp(i(F_0)) \cdot x`. -/
 theorem hasFDerivAt_subRef_expGauge_smul (x : SobolevFieldSpace f m k)
     (F₀ : realSubmodule ℂ (zero_le_one.trans hs.le)) :
     HasFDerivAt (fun F ↦ subRef (expGauge hs F • x))
@@ -411,10 +436,11 @@ theorem hasFDerivAt_subRef_expGauge_smul (x : SobolevFieldSpace f m k)
   · ext G : 1
     simp
 
-/-- **`d₀` computes the classical infinitesimal gauge action.** For a continuous field `x` of
-`A_m^k` and a real phase `G ∈ H^(k+1)(ℂ)`, the `L²` function of the coordinate `j` of
-`gaugeDirectionCoord (subRef x) G` is the coordinate `j` of `gaugeDirection x g`, where `g` is the
-continuous representative of `G`, a `C¹` function. -/
+/-- *$`d_0` computes the classical infinitesimal gauge action.* For a continuous field {lean}`x` of
+$`A_m^k` and a real phase $`G \in H^{k+1}(\mathbb{C})`, the $`L^2` function of the coordinate
+{lean}`j` of {lean}`gaugeDirectionCoord f m (subRef x) G` is the coordinate {lean}`j` of
+{forward_lean}`gaugeDirection x g`, where $`g` is the continuous representative of {lean}`G`, a
+$`C^1` function. -/
 theorem coeFn_inclusionLp_gaugeDirectionCoord_ae_eq (x : SobolevFieldSpace f m k)
     {h : (0 : ℝ) ≤ k + 1} (G : realSubmodule ℂ h) (j : Fin 4) :
     ⇑(inclusionLp k.cast_nonneg (gaugeDirectionCoord f m (subRef x) G j)) =ᵐ[volume]
@@ -468,10 +494,11 @@ theorem coeFn_inclusionLp_gaugeDirectionCoord_ae_eq (x : SobolevFieldSpace f m k
     push_cast
     ring
 
-/-- **Fields close to a gauge orbit have sections close in norm, uniformly in the gauge.** For
-`k ≥ 2` and every `δ > 0` there is `ε > 0` such that, for all continuous fields `x` and `y` of
-`A_m^k` and every gauge `g ∈ G_(k+1)`, if the real coordinates of `x` are within `ε` of those of
-`g · y`, then the norms of the sections of `x` and `y` differ by at most `δ` everywhere. -/
+/-- *Fields close to a gauge orbit have sections close in norm, uniformly in the gauge.* For
+$`k \ge 2` and every $`\delta > 0` there is $`\varepsilon > 0` such that, for all continuous fields
+$`x` and $`y` of $`A_m^k` and every gauge $`g \in G_{k+1}`, if the real coordinates of $`x` are
+within $`\varepsilon` of those of $`g \cdot y`, then the norms of the sections of $`x` and $`y`
+differ by at most {lean}`δ` everywhere. -/
 theorem exists_pos_forall_abs_norm_sectionValue_sub_le {δ : ℝ} (hδ : 0 < δ) :
     ∃ ε > 0, ∀ (x y : SobolevFieldSpace f m k) (g : SobolevTopologicalGaugeGroup hs),
       ‖x.realSubRef (Nat.cast_nonneg k) - (g • y).realSubRef (Nat.cast_nonneg k)‖ < ε →
@@ -484,10 +511,11 @@ theorem exists_pos_forall_abs_norm_sectionValue_sub_le {δ : ℝ} (hδ : 0 < δ)
   rw [lt_div_iff₀ (by positivity)] at hxy
   nlinarith [norm_nonneg (x.realSubRef _ - (g • y).realSubRef (Nat.cast_nonneg k))]
 
-/-- **Fields pointwise close to a gauge orbit have sections close in norm.** If a continuous field
-`x` of `A_m^k` is within `δ` of a gauge transform `g · y` at every point, then the norms of the
-sections of `x` and `y` differ by at most `2 δ` everywhere. This is the form of
-`exists_pos_forall_abs_norm_sectionValue_sub_le` for pointwise (`C⁰`) closeness of the fields. -/
+/-- *Fields pointwise close to a gauge orbit have sections close in norm.* If a continuous field
+{lean}`x` of $`A_m^k` is within {lean}`δ` of a gauge transform $`g \cdot y` at every point, then the
+norms of the sections of {lean}`x` and {lean}`y` differ by at most $`2 \delta` everywhere. This is
+the form of {name}`exists_pos_forall_abs_norm_sectionValue_sub_le` for pointwise ($`C^0`) closeness
+of the fields. -/
 theorem abs_norm_sectionValue_sub_le_of_forall_norm_sub_le {δ : ℝ}
     {x y : SobolevFieldSpace f m k} {g : SobolevTopologicalGaugeGroup hs}
     (h : ∀ z, ‖x z - (g • y) z‖ ≤ δ) (z : ℂ) :

@@ -12,41 +12,46 @@ public import TauCeti.Analysis.PDE.Wave.Operator
 import Mathlib.Analysis.Calculus.ContDiff.RCLike
 import TauCeti.Analysis.Calculus.SecondDerivative
 import TauCeti.Analysis.Calculus.TangentCone.LevelSet
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Wave maps
 
-A wave map on `I × E` into a set `N ⊆ ℝᵐ` is a smooth map `u : I × E → N` whose wave operator
-`Pu = ∂ₜ²u - Δu` is orthogonal to the tangent cone of `N` at every point. This file defines wave
-maps and writes the equation for a hypersurface `N = {g = 0}` explicitly.
+A wave map on $`I \times E` into a set $`N \subseteq \mathbb{R}^m` is a smooth map
+$`u : I \times E \to N` whose wave operator $`Pu = \partial_t^2 u - \Delta u` is orthogonal to the
+tangent cone of $`N` at every point. This file defines wave maps and writes the equation for a
+hypersurface $`N = \{g = 0\}` explicitly.
 
 ## Main definitions
 
-* `TauCeti.IsWaveMapOn N I u`: `u` is a wave map on `I × E` into `N`.
+* {forward}`TauCeti.IsWaveMapOn` $`N`, $`I`, $`u`: $`u` is a wave map on $`I \times E` into $`N`.
 
 ## Main statements
 
-* `TauCeti.isWaveMapOn_iff`, `TauCeti.IsWaveMapOn.of_inner_waveOp_eq_zero`,
-  `TauCeti.IsWaveMapOn.contDiffOn`, `TauCeti.IsWaveMapOn.mem`,
-  `TauCeti.IsWaveMapOn.inner_waveOp_eq_zero`: the characterization of wave maps, the introduction
-  rule and the projections.
-* `TauCeti.fderiv_apply_waveOp_of_comp_eq`: if `g ∘ u` is constant, then
-  `Dg(u)(Pu) = -(D²g(u)(∂ₜu, ∂ₜu) - Σᵢ D²g(u)(∂ᵢu, ∂ᵢu))`.
-* `TauCeti.isWaveMapOn_setOf_eq_zero_iff`: for `N = {g = 0}` with `g` of class `C²` and `∇g ≠ 0` at
-  the points of `N`, a smooth map into `N` is a wave map exactly when
-  `Pu = -|∇g(u)|⁻² (D²g(u)(∂ₜu, ∂ₜu) - Σᵢ D²g(u)(∂ᵢu, ∂ᵢu)) ∇g(u)`.
+* {forward}`TauCeti.isWaveMapOn_iff`, {forward}`TauCeti.IsWaveMapOn.of_inner_waveOp_eq_zero`,
+  {forward}`TauCeti.IsWaveMapOn.contDiffOn`, {forward}`TauCeti.IsWaveMapOn.mem`,
+  {forward}`TauCeti.IsWaveMapOn.inner_waveOp_eq_zero`: the characterization of wave maps, the
+  introduction rule and the projections.
+* {forward}`TauCeti.fderiv_apply_waveOp_of_comp_eq`: if $`g \circ u` is constant, then
+  $`Dg(u)(Pu) = -\left(D^2 g(u)(\partial_t u, \partial_t u) - \sum_i D^2 g(u)(\partial_i u, \partial_i u)\right)`.
+* {forward}`TauCeti.isWaveMapOn_setOf_eq_zero_iff`: for $`N = \{g = 0\}` with $`g` of class $`C^2`
+  and $`\nabla g \ne 0` at the points of $`N`, a smooth map into $`N` is a wave map exactly when
+  $`Pu = -|\nabla g(u)|^{-2} \left(D^2 g(u)(\partial_t u, \partial_t u) - \sum_i D^2 g(u)(\partial_i u, \partial_i u)\right) \nabla g(u)`.
 
 ## Implementation notes
 
-The tangent cone of the level set `{g = 0}` at a regular point is the hyperplane `∇g(u)ᗮ`, by
-`HasStrictFDerivAt.tangentConeAt_preimage_singleton_of_gradient_ne_zero`. Differentiating
-`g(u) = 0` twice in time and along an orthonormal basis of `E` gives the formula for `Dg(u)(Pu)`,
-and a vector orthogonal to `∇g(u)ᗮ` is a multiple of `∇g(u)`.
+The tangent cone of the level set $`\{g = 0\}` at a regular point is the hyperplane
+$`\nabla g(u)^{\perp}`, by
+{name}`HasStrictFDerivAt.tangentConeAt_preimage_singleton_of_gradient_ne_zero`. Differentiating
+$`g(u) = 0` twice in time and along an orthonormal basis of $`E` gives the formula for $`Dg(u)(Pu)`,
+and a vector orthogonal to $`\nabla g(u)^{\perp}` is a multiple of $`\nabla g(u)`.
 
 ## References
 
-* D. Tataru, *The wave maps equation*, Bull. Amer. Math. Soc. 41 (2004), 185–204, (3), p. 186.
-* J. Shatah, M. Struwe, *Geometric Wave Equations*, Courant Lecture Notes 2 (1998), p. 4.
+* D. Tataru, _The wave maps equation_, Bull. Amer. Math. Soc. 41 (2004), 185–204, (3), p. 186.
+* J. Shatah, M. Struwe, _Geometric Wave Equations_, Courant Lecture Notes 2 (1998), p. 4.
 -/
 
 public section
@@ -61,9 +66,9 @@ namespace TauCeti
 variable {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E] [FiniteDimensional ℝ E]
   {m : ℕ}
 
-/-- A wave map on `I × E` into `N ⊆ ℝᵐ`: `u` is smooth on `I × E`, takes values in `N`, and
-`Pu(t, x)` is orthogonal to the tangent cone of `N` at `u(t, x)`. Time derivatives are two-sided,
-so `I` should be open. -/
+/-- A wave map on $`I \times E` into $`N \subseteq \mathbb{R}^m`: {lean}`u` is smooth on
+$`I \times E`, takes values in {lean}`N`, and $`Pu(t, x)` is orthogonal to the tangent cone of
+{lean}`N` at $`u(t, x)`. Time derivatives are two-sided, so {lean}`I` should be open. -/
 def IsWaveMapOn (N : Set (EuclideanSpace ℝ (Fin m))) (I : Set ℝ)
     (u : ℝ → E → EuclideanSpace ℝ (Fin m)) : Prop :=
   ContDiffOn ℝ ∞ (Function.uncurry u) (I ×ˢ univ) ∧ ∀ t ∈ I, ∀ x, u t x ∈ N ∧
@@ -73,31 +78,33 @@ section API
 
 variable {N : Set (EuclideanSpace ℝ (Fin m))} {I : Set ℝ} {u : ℝ → E → EuclideanSpace ℝ (Fin m)}
 
-/-- A map is a wave map on `I × E` into `N` exactly when it is smooth on `I × E` and, at every
-`(t, x) ∈ I × E`, it takes a value in `N` and `Pu(t, x)` is orthogonal to the tangent cone of `N`
-there. -/
+/-- A map is a wave map on $`I \times E` into {lean}`N` exactly when it is smooth on $`I \times E`
+and, at every $`(t, x) \in I \times E`, it takes a value in {lean}`N` and $`Pu(t, x)` is orthogonal
+to the tangent cone of {lean}`N` there. -/
 theorem isWaveMapOn_iff : IsWaveMapOn N I u ↔
     ContDiffOn ℝ ∞ (Function.uncurry u) (I ×ˢ univ) ∧ ∀ t ∈ I, ∀ x, u t x ∈ N ∧
       ∀ v ∈ tangentConeAt ℝ N (u t x), ⟪waveOp u t x, v⟫ = 0 :=
   (Iff.rfl)
 
-/-- A smooth map into `N` with `Pu` orthogonal to the tangent cones of `N` is a wave map. -/
+/-- A smooth map into {lean}`N` with $`Pu` orthogonal to the tangent cones of {lean}`N` is a wave
+map. -/
 theorem IsWaveMapOn.of_inner_waveOp_eq_zero
     (hu : ContDiffOn ℝ ∞ (Function.uncurry u) (I ×ˢ univ)) (hN : ∀ t ∈ I, ∀ x, u t x ∈ N)
     (h : ∀ t ∈ I, ∀ x, ∀ v ∈ tangentConeAt ℝ N (u t x), ⟪waveOp u t x, v⟫ = 0) :
     IsWaveMapOn N I u :=
   isWaveMapOn_iff.2 ⟨hu, fun t ht x ↦ ⟨hN t ht x, h t ht x⟩⟩
 
-/-- A wave map on `I × E` is smooth there. -/
+/-- A wave map on $`I \times E` is smooth there. -/
 theorem IsWaveMapOn.contDiffOn (h : IsWaveMapOn N I u) :
     ContDiffOn ℝ ∞ (Function.uncurry u) (I ×ˢ univ) :=
   (isWaveMapOn_iff.1 h).1
 
-/-- A wave map into `N` takes its values in `N`. -/
+/-- A wave map into {lean}`N` takes its values in {lean}`N`. -/
 theorem IsWaveMapOn.mem (h : IsWaveMapOn N I u) {t : ℝ} (ht : t ∈ I) (x : E) : u t x ∈ N :=
   ((isWaveMapOn_iff.1 h).2 t ht x).1
 
-/-- The wave operator of a wave map into `N` is orthogonal to the tangent cones of `N`. -/
+/-- The wave operator of a wave map into {lean}`N` is orthogonal to the tangent cones of {lean}`N`.
+-/
 theorem IsWaveMapOn.inner_waveOp_eq_zero (h : IsWaveMapOn N I u) {t : ℝ} (ht : t ∈ I) {x : E}
     {v : EuclideanSpace ℝ (Fin m)} (hv : v ∈ tangentConeAt ℝ N (u t x)) :
     ⟪waveOp u t x, v⟫ = 0 :=
@@ -105,8 +112,10 @@ theorem IsWaveMapOn.inner_waveOp_eq_zero (h : IsWaveMapOn N I u) {t : ℝ} (ht :
 
 end API
 
-/-- If `g ∘ u` is constant on `I × E` for a map `g` of class `C²` at `u(t, x)`, then
-`Dg(u)(Pu) = -(D²g(u)(∂ₜu, ∂ₜu) - Σᵢ D²g(u)(∂ᵢu, ∂ᵢu))`. -/
+/-- If $`g \circ u` is constant on $`I \times E` for a map {lean}`g` of class $`C^2` at $`u(t, x)`,
+then
+$`Dg(u)(Pu) = -\left(D^2 g(u)(\partial_t u, \partial_t u) - \sum_i D^2 g(u)(\partial_i u, \partial_i u)\right)`.
+-/
 theorem fderiv_apply_waveOp_of_comp_eq {F G : Type*} [NormedAddCommGroup F] [NormedSpace ℝ F]
     [NormedAddCommGroup G] [NormedSpace ℝ G] {g : F → G} {c : G} {I : Set ℝ} (hI : IsOpen I)
     {u : ℝ → E → F} (hu : ContDiffOn ℝ 2 (Function.uncurry u) (I ×ˢ univ))
@@ -133,9 +142,11 @@ theorem fderiv_apply_waveOp_of_comp_eq {F G : Type*} [NormedAddCommGroup F] [Nor
     timeDeriv_def, Finset.sum_neg_distrib, fderiv_apply_one_eq_deriv]
   abel
 
-/-- **Wave maps into a hypersurface.** Let `N = {g = 0}` with `g` of class `C²` at every point of
-`N` and `∇g ≠ 0` on `N`. A smooth map `u` into `N` is a wave map exactly when
-`Pu = -|∇g(u)|⁻² (∇²g(u)(∂ₜu, ∂ₜu) - Σᵢ ∇²g(u)(∂ᵢu, ∂ᵢu)) ∇g(u)`. -/
+/-- *Wave maps into a hypersurface.* Let $`N = \{g = 0\}` with {lean}`g` of class $`C^2` at every
+point of $`N` and $`\nabla g \ne 0` on $`N`. A smooth map {lean}`u` into $`N` is a wave map exactly
+when
+$`Pu = -|\nabla g(u)|^{-2} \left(\nabla^2 g(u)(\partial_t u, \partial_t u) - \sum_i \nabla^2 g(u)(\partial_i u, \partial_i u)\right) \nabla g(u)`.
+-/
 theorem isWaveMapOn_setOf_eq_zero_iff {g : EuclideanSpace ℝ (Fin m) → ℝ}
     (hg : ∀ z, g z = 0 → ContDiffAt ℝ 2 g z) (hg0 : ∀ z, g z = 0 → ∇ g z ≠ 0)
     {I : Set ℝ} (hI : IsOpen I)

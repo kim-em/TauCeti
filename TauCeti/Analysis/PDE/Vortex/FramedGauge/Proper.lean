@@ -14,71 +14,78 @@ import TauCeti.Analysis.PDE.Vortex.FramedGauge.Phase
 import TauCeti.Analysis.SpecialFunctions.Complex.Arg
 import TauCeti.Analysis.Sobolev.BesselPotential.Operator
 import TauCeti.MeasureTheory.Function.LpSeminorm.Tendsto
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# Gauges between convergent framed fields converge in `G_(k+1)`
+# Gauges between convergent framed fields converge in $`G_{k+1}`
 
-Framed degree-`m` plane vortex fields form the affine space `A_m^k = x_m + H^k(ℂ; ℝ⁴)`
-(`TauCeti.Vortex.framedFieldSpace`), whose continuous fields carry the Sobolev topology of
-`TauCeti.Vortex.SobolevFieldSpace`, and the Sobolev gauge group `G_(k+1)`
-(`TauCeti.Vortex.SobolevTopologicalGaugeGroup`) carries the topology of `u - 1 ∈ H^(k+1)(ℂ)`.
-This file proves, for an integer `k ≥ 3`, that a gauge carrying one field of `A_m^k` to another
-depends continuously on the pair of fields: if `xᵢ → x` and `yᵢ → y` in `A_m^k`, and
-`uᵢ, u ∈ G_(k+1)` satisfy `uᵢ · xᵢ = yᵢ` and `u · x = y`, then `uᵢ → u` in `G_(k+1)`
-(`TauCeti.Vortex.SobolevFieldSpace.tendsto_of_gaugeTransform_eq`). Together with the limit
+Framed degree-$`m` plane vortex fields form the affine space
+$`A_m^k = x_m + H^k(\mathbb{C}; \mathbb{R}^4)` ({name}`TauCeti.Vortex.framedFieldSpace`), whose
+continuous fields carry the Sobolev topology of {name}`TauCeti.Vortex.SobolevFieldSpace`, and the
+Sobolev gauge group $`G_{k+1}` ({name}`TauCeti.Vortex.SobolevTopologicalGaugeGroup`) carries the
+topology of $`u - 1 \in H^{k+1}(\mathbb{C})`. This file proves, for an integer $`k \ge 3`, that a
+gauge carrying one field of $`A_m^k` to another depends continuously on the pair of fields: if
+$`x_i \to x` and $`y_i \to y` in $`A_m^k`, and $`u_i, u \in G_{k+1}` satisfy $`u_i \cdot x_i = y_i`
+and $`u \cdot x = y`, then $`u_i \to u` in $`G_{k+1}`
+({forward}`TauCeti.Vortex.SobolevFieldSpace.tendsto_of_gaugeTransform_eq`). Together with the limit
 theorem for gauge equivalences
-(`TauCeti.Vortex.exists_mem_sobolevGaugeGroup_gaugeTransform_eq_and_tendstoLocallyUniformly`),
+({name}`TauCeti.Vortex.exists_mem_sobolevGaugeGroup_gaugeTransform_eq_and_tendstoLocallyUniformly`),
 which also gives the closedness of the orbit relation
-(`TauCeti.Vortex.SobolevFieldSpace.isClosed_setOf_exists_gaugeTransform_eq`), the gauges converge
-whenever the fields do
-(`TauCeti.Vortex.SobolevFieldSpace.exists_gaugeTransform_eq_and_tendsto`). This is the sequential
-form of the properness of the action of `G_(k+1)` on `A_m^k`, the property of the action that the
-quotient `A_m^k / G_(k+1)` needs besides a slice. Since it holds along every filter, in particular
-along ultrafilters, the action is proper in the sense of Mathlib's `ProperSMul`
-(`TauCeti.Vortex.SobolevFieldSpace.properSMul`).
+({name}`TauCeti.Vortex.SobolevFieldSpace.isClosed_setOf_exists_gaugeTransform_eq`), the gauges
+converge whenever the fields do
+({forward}`TauCeti.Vortex.SobolevFieldSpace.exists_gaugeTransform_eq_and_tendsto`). This is the
+sequential form of the properness of the action of $`G_{k+1}` on $`A_m^k`, the property of the
+action that the quotient $`A_m^k / G_{k+1}` needs besides a slice. Since it holds along every
+filter, in particular along ultrafilters, the action is proper in the sense of Mathlib's
+{name}`ProperSMul` ({forward}`TauCeti.Vortex.SobolevFieldSpace.properSMul`).
 
 The argument has three steps.
 
-* **Phases.** A gauge `w ∈ G_(k+1)` with `|w - 1| < 1` everywhere is `exp (i F)` for the real
-  phase `F = arg w ∈ H^(k+1)`, whose derivative in a direction `v` is the logarithmic derivative
-  `Im (w⁻¹ ∂_v w)` and whose modulus is at most `(π / 2) |w - 1|`
-  (`TauCeti.Vortex.SobolevTopologicalGaugeGroup.exists_expGauge_eq_of_forall_norm_sub_one_lt`).
-  Unlike `w - 1`, the phase depends linearly on the logarithmic derivative.
-* **A convergence criterion in `G_(k+1)`.** Gauges `wᵢ` converge to `1` in `G_(k+1)` as soon as
-  `wᵢ → 1` uniformly and in `L²`, and their logarithmic derivatives tend to zero in `H^k`
-  (`TauCeti.Vortex.SobolevTopologicalGaugeGroup.tendsto_one_of_tendsto_gaugeForm`). The phases
-  `Fᵢ` then tend to zero in `L²` and their derivatives tend to zero in `H^k`, so `Fᵢ → 0` in
-  `H^(k+1)` (`BesselPotentialSpace.tendsto_of_tendsto_inclusionLp_of_tendsto_lineDerivCLM`), and
-  `wᵢ = exp (i Fᵢ) → 1` by the continuity of the exponential chart.
-* **The fields.** For `wᵢ = u⁻¹ uᵢ`, the logarithmic derivative is the difference of the
-  connection differences of `(xᵢ, yᵢ)` and of `(x, y)`, which tends to zero in `H^k`. The sections
-  satisfy `(uᵢ - u) α = uᵢ (α - αᵢ) + (βᵢ - β)` for `α, αᵢ, β, βᵢ` the sections of `x, xᵢ, y, yᵢ`,
-  so `|uᵢ - u| ≤ 2 (|α - αᵢ| + |βᵢ - β|)` where `|α| ≥ 1 / 2`. The rest of the plane is compact,
-  because `|α| → 1` at infinity
-  (`TauCeti.Vortex.SobolevFieldSpace.isCompact_setOf_norm_sectionValue_le`), and there the
+* *Phases.* A gauge $`w \in G_{k+1}` with $`|w - 1| < 1` everywhere is $`\exp(i(F))` for the real
+  phase $`F = \arg w \in H^{k+1}`, whose derivative in a direction $`v` is the logarithmic
+  derivative $`\operatorname{Im}(w^{-1} \partial_v w)` and whose modulus is at most
+  $`(\pi / 2) |w - 1|`
+  ({forward}`TauCeti.Vortex.SobolevTopologicalGaugeGroup.exists_expGauge_eq_of_forall_norm_sub_one_lt`).
+  Unlike $`w - 1`, the phase depends linearly on the logarithmic derivative.
+* *A convergence criterion in $`G_{k+1}`.* Gauges $`w_i` converge to $`1` in $`G_{k+1}` as soon as
+  $`w_i \to 1` uniformly and in $`L^2`, and their logarithmic derivatives tend to zero in $`H^k`
+  ({forward}`TauCeti.Vortex.SobolevTopologicalGaugeGroup.tendsto_one_of_tendsto_gaugeForm`). The
+  phases $`F_i` then tend to zero in $`L^2` and their derivatives tend to zero in $`H^k`, so
+  $`F_i \to 0` in $`H^{k+1}`
+  ({name}`BesselPotentialSpace.tendsto_of_tendsto_inclusionLp_of_tendsto_lineDerivCLM`), and
+  $`w_i = \exp(i(F_i)) \to 1` by the continuity of the exponential chart.
+* *The fields.* For $`w_i = u^{-1} u_i`, the logarithmic derivative is the difference of the
+  connection differences of $`(x_i, y_i)` and of $`(x, y)`, which tends to zero in $`H^k`. The
+  sections satisfy $`(u_i - u) \alpha = u_i (\alpha - \alpha_i) + (\beta_i - \beta)` for
+  $`\alpha, \alpha_i, \beta, \beta_i` the sections of $`x, x_i, y, y_i`, so
+  $`|u_i - u| \le 2 (|\alpha - \alpha_i| + |\beta_i - \beta|)` where $`|\alpha| \ge 1 / 2`. The rest
+  of the plane is compact, because $`|\alpha| \to 1` at infinity
+  ({name}`TauCeti.Vortex.SobolevFieldSpace.isCompact_setOf_norm_sectionValue_le`), and there the
   gauges converge uniformly by the limit theorem for gauge equivalences. Since convergence in
-  `A_m^k` gives `L²` convergence of the coordinates
-  (`TauCeti.Vortex.SobolevFieldSpace.tendsto_eLpNorm_sub_of_tendsto`), `uᵢ - u` tends to zero
-  uniformly and in `L²`.
+  $`A_m^k` gives $`L^2` convergence of the coordinates
+  ({name}`TauCeti.Vortex.SobolevFieldSpace.tendsto_eLpNorm_sub_of_tendsto`), $`u_i - u` tends to
+  zero uniformly and in $`L^2`.
 
 ## Main results
 
-* `TauCeti.Vortex.SobolevTopologicalGaugeGroup.exists_expGauge_eq_of_forall_norm_sub_one_lt`: a
-  gauge uniformly close to one is the exponential of its argument.
-* `TauCeti.Vortex.SobolevTopologicalGaugeGroup.tendsto_one_of_tendsto_gaugeForm`: the
-  convergence criterion in `G_(k+1)`.
-* `TauCeti.Vortex.SobolevFieldSpace.tendsto_of_gaugeTransform_eq`: gauges between convergent
-  fields converge to the gauge between the limits.
-* `TauCeti.Vortex.SobolevFieldSpace.exists_gaugeTransform_eq_and_tendsto`: the sequential
+* {forward}`TauCeti.Vortex.SobolevTopologicalGaugeGroup.exists_expGauge_eq_of_forall_norm_sub_one_lt`:
+  a gauge uniformly close to one is the exponential of its argument.
+* {forward}`TauCeti.Vortex.SobolevTopologicalGaugeGroup.tendsto_one_of_tendsto_gaugeForm`: the
+  convergence criterion in $`G_{k+1}`.
+* {forward}`TauCeti.Vortex.SobolevFieldSpace.tendsto_of_gaugeTransform_eq`: gauges between
+  convergent fields converge to the gauge between the limits.
+* {forward}`TauCeti.Vortex.SobolevFieldSpace.exists_gaugeTransform_eq_and_tendsto`: the sequential
   properness of the action.
-* `TauCeti.Vortex.SobolevFieldSpace.properSMul`: the action of `G_(k+1)` on `A_m^k`, `k ≥ 3`, is
-  proper.
+* {forward}`TauCeti.Vortex.SobolevFieldSpace.properSMul`: the action of $`G_{k+1}` on $`A_m^k`,
+  $`k \ge 3`, is proper.
 
 ## References
 
-* A. Jaffe and C. H. Taubes, *Vortices and Monopoles*, Progress in Physics 2, Birkhäuser, 1980,
+* A. Jaffe and C. H. Taubes, _Vortices and Monopoles_, Progress in Physics 2, Birkhäuser, 1980,
   Chapter III.
-* S. K. Donaldson and P. B. Kronheimer, *The Geometry of Four-Manifolds*, Oxford University Press,
+* S. K. Donaldson and P. B. Kronheimer, _The Geometry of Four-Manifolds_, Oxford University Press,
   1990, Section 4.2.
 -/
 
@@ -95,8 +102,9 @@ variable {k : ℕ} {hs : 1 < (k : ℝ) + 1}
 
 namespace SobolevTopologicalGaugeGroup
 
-/-- The argument `φ = arg u` of a gauge `u ∈ G_(k+1)`, `k ≥ 2`, with `|u - 1| < 1` everywhere: it is
-`C¹` with `dφ = Im (u⁻¹ du)` and `|φ| ≤ (π / 2) |u - 1|`, and it lies in `H^(k+1)`. -/
+/-- The argument $`\varphi = \arg u` of a gauge $`u \in G_{k+1}`, $`k \ge 2`, with $`|u - 1| < 1`
+everywhere: it is $`C^1` with $`d\varphi = \operatorname{Im}(u^{-1} du)` and
+$`|\varphi| \le (\pi / 2) |u - 1|`, and it lies in $`H^{k+1}`. -/
 private theorem arg_spec (hk : 1 < k) {u : ℂ → Circle} (huG : u ∈ sobolevGaugeGroup hs)
     (hw : ∀ z, ‖(u z : ℂ) - 1‖ < 1) :
     ContDiff ℝ 1 (fun z ↦ arg (u z : ℂ)) ∧
@@ -135,10 +143,11 @@ private theorem arg_spec (hk : 1 < k) {u : ℂ → Circle} (huG : u ∈ sobolevG
   exact ⟨hφ, hdφ, hbound, mem_realSobolevFunctions_of_exp_eq h2 huG hφ.continuous
     (fun z ↦ Circle.exp_arg (u z)) hL2⟩
 
-/-- **Sobolev gauges uniformly close to one are exponentials of their argument.** Let `k ≥ 2` and
-let `w ∈ G_(k+1)` satisfy `|w - 1| < 1` everywhere. Then `w = exp (i F)` for a real phase
-`F ∈ H^(k+1)(ℂ)`, namely `arg w`, whose `L²` function is at most `(π / 2) |w - 1|` and whose
-derivative in each direction `v` has the `L²` function `Im (w⁻¹ ∂_v w)`. -/
+/-- *Sobolev gauges uniformly close to one are exponentials of their argument.* Let $`k \ge 2` and
+let $`w \in G_{k+1}` satisfy $`|w - 1| < 1` everywhere. Then $`w = \exp(i(F))` for a real phase
+$`F \in H^{k+1}(\mathbb{C})`, namely $`\arg w`, whose $`L^2` function is at most
+$`(\pi / 2) |w - 1|` and whose derivative in each direction $`v` has the $`L^2` function
+$`\operatorname{Im}(w^{-1} \partial_v w)`. -/
 theorem exists_expGauge_eq_of_forall_norm_sub_one_lt (hk : 1 < k)
     (w : SobolevTopologicalGaugeGroup hs)
     (hw : ∀ z, ‖((toSubgroup hs w : ℂ → Circle) z : ℂ) - 1‖ < 1) :
@@ -160,9 +169,10 @@ theorem exists_expGauge_eq_of_forall_norm_sub_one_lt (hk : 1 < k)
       (Nat.cast_nonneg (α := ℝ) k) hφ hU v] with z hz
     rw [hz, hdφ]
 
-/-- **A convergence criterion in `G_(k+1)`.** For `k ≥ 2`, Sobolev gauges `wᵢ` converge to `1` in
-`G_(k+1)` when `wᵢ → 1` uniformly, `‖wᵢ - 1‖_{L²} → 0`, and their logarithmic derivatives
-`Im (wᵢ⁻¹ ∂_v wᵢ)`, represented by `gᵢ v ∈ H^k(ℂ)`, tend to zero in `H^k` in every direction `v`. -/
+/-- *A convergence criterion in $`G_{k+1}`.* For $`k \ge 2`, Sobolev gauges $`w_i` converge to $`1`
+in $`G_{k+1}` when $`w_i \to 1` uniformly, $`\|w_i - 1\|_{L^2} \to 0`, and their logarithmic
+derivatives $`\operatorname{Im}(w_i^{-1} \partial_v w_i)`, represented by
+$`g_i v \in H^k(\mathbb{C})`, tend to zero in $`H^k` in every direction $`v`. -/
 theorem tendsto_one_of_tendsto_gaugeForm (hk : 1 < k) {ι : Type*} {l : Filter ι}
     {w : ι → SobolevTopologicalGaugeGroup hs}
     (hunif : TendstoUniformly (fun i z ↦ ((toSubgroup hs (w i) : ℂ → Circle) z : ℂ)) (fun _ ↦ 1) l)
@@ -214,7 +224,7 @@ theorem tendsto_one_of_tendsto_gaugeForm (hk : 1 < k) {ι : Type*} {l : Filter �
   filter_upwards [hF] with i hi
   exact hi.1
 
-/-- The pointwise form of the quotient `a⁻¹ b` of two Sobolev gauges. -/
+/-- The pointwise form of the quotient $`a^{-1} b` of two Sobolev gauges. -/
 private theorem coe_toSubgroup_inv_mul (a b : SobolevTopologicalGaugeGroup hs) :
     (toSubgroup hs (a⁻¹ * b) : ℂ → Circle) =
       (toSubgroup hs a : ℂ → Circle)⁻¹ * toSubgroup hs b := by
@@ -226,9 +236,10 @@ open SobolevTopologicalGaugeGroup
 
 /-! ### Gauges between fields -/
 
-/-- Where the section of `x` has modulus at least `1 / 2`, a gauge `u` carrying `x` to `y` and a
-gauge `v` carrying `x'` to `y'` differ by at most twice the differences of the sections:
-`(v - u) α = v (α - α') + (β' - β)` for the sections `α, α', β, β'` of `x, x', y, y'`. -/
+/-- Where the section of {lean}`x` has modulus at least $`1 / 2`, a gauge {lean}`u` carrying
+{lean}`x` to {lean}`y` and a gauge {lean}`v` carrying {lean}`x'` to {lean}`y'` differ by at most
+twice the differences of the sections: $`(v - u) \alpha = v (\alpha - \alpha') + (\beta' - \beta)`
+for the sections $`\alpha, \alpha', \beta, \beta'` of $`x, x', y, y'`. -/
 private theorem norm_coe_sub_coe_le {u v : ℂ → Circle} {x x' y y' : ℂ → EuclideanSpace ℝ (Fin 4)}
     (hu : gaugeTransform u x = y) (hv : gaugeTransform v x' = y') {z : ℂ}
     (hz : 1 / 2 ≤ ‖sectionValue x z‖) :
@@ -262,8 +273,8 @@ private theorem two_lt_add_one (hk : 2 < k) : (2 : ℝ) < (k : ℝ) + 1 := by
   have : (2 : ℝ) < k := by exact_mod_cast hk
   linarith
 
-/-- The limit theorem for gauge equivalences between convergent fields of `A_m^k`: gauges carrying
-`xᵢ` to `yᵢ` converge locally uniformly to a Sobolev gauge carrying `x` to `y`. -/
+/-- The limit theorem for gauge equivalences between convergent fields of $`A_m^k`: gauges carrying
+$`x_i` to $`y_i` converge locally uniformly to a Sobolev gauge carrying {lean}`x` to {lean}`y`. -/
 private theorem exists_mem_sobolevGaugeGroup_and_tendstoLocallyUniformly (hk : 2 < k) [l.NeBot]
     (hxy : ∀ i, gaugeTransform (toSubgroup hs (us i) : ℂ → Circle) (xs i) = ys i)
     (hx : Tendsto xs l (𝓝 x)) (hy : Tendsto ys l (𝓝 y)) :
@@ -294,7 +305,7 @@ private theorem tendstoLocallyUniformly_of_gaugeTransform_eq (hk : 2 < k) [l.NeB
       simpa only [coe_sobolevGaugeGroup_smul, coe_toFramedFieldSpace] using hv.trans huxy.symm))
   rwa [show v = (toSubgroup hs u : ℂ → Circle) from congrArg Subtype.val hvu] at hconv
 
-/-- Off the compact set where `|α| ≤ 1 / 2`, the gauges differ by at most four times the
+/-- Off the compact set where $`|\alpha| \le 1 / 2`, the gauges differ by at most four times the
 differences of the section coordinates. -/
 private theorem norm_sub_le_of_gaugeTransform_eq
     (hxy : ∀ i, gaugeTransform (toSubgroup hs (us i) : ℂ → Circle) (xs i) = ys i)
@@ -337,8 +348,8 @@ private theorem tendstoUniformly_of_gaugeTransform_eq (hk : 2 < k) [l.NeBot]
     linarith [hcoord (xs i z) (x z) 2, hcoord (xs i z) (x z) 3, hcoord (ys i z) (y z) 2,
       hcoord (ys i z) (y z) 3]
 
-/-- The coordinate differences of convergent fields tend to zero in `L²`, in the combination that
-bounds the gauges off the compact set where `|α| ≤ 1 / 2`. -/
+/-- The coordinate differences of convergent fields tend to zero in $`L^2`, in the combination that
+bounds the gauges off the compact set where $`|\alpha| \le 1 / 2`. -/
 private theorem tendsto_eLpNorm_coord (hx : Tendsto xs l (𝓝 x)) (hy : Tendsto ys l (𝓝 y)) :
     Tendsto (fun i ↦ eLpNorm (fun z ↦ 4 * (|xs i z 2 - x z 2| + |xs i z 3 - x z 3| +
       (|ys i z 2 - y z 2| + |ys i z 3 - y z 3|))) 2 volume) l (𝓝 0) := by
@@ -362,7 +373,7 @@ private theorem tendsto_eLpNorm_coord (hx : Tendsto xs l (𝓝 x)) (hy : Tendsto
   · rw [← habs (ys i) y 2, ← habs (ys i) y 3]
     exact eLpNorm_add_le one_le_two
 
-/-- Gauges between convergent fields converge in `L²`. -/
+/-- Gauges between convergent fields converge in $`L^2`. -/
 private theorem tendsto_eLpNorm_of_gaugeTransform_eq (hk : 2 < k) [l.NeBot]
     (hxy : ∀ i, gaugeTransform (toSubgroup hs (us i) : ℂ → Circle) (xs i) = ys i)
     (huxy : gaugeTransform (toSubgroup hs u : ℂ → Circle) x = y)
@@ -409,9 +420,9 @@ private theorem tendsto_eLpNorm_of_gaugeTransform_eq (hk : 2 < k) [l.NeBot]
   exact tendsto_of_tendsto_of_tendsto_of_le_of_le tendsto_const_nhds
     (by simpa using hG.add hDK) (fun _ ↦ bot_le) hle
 
-/-- The logarithmic derivatives of `u⁻¹ uᵢ` are represented in `H^k(ℂ)` by elements tending to
-zero: in each direction they are differences of the connection differences of `(xᵢ, yᵢ)` and of
-`(x, y)`. -/
+/-- The logarithmic derivatives of $`u^{-1} u_i` are represented in $`H^k(\mathbb{C})` by elements
+tending to zero: in each direction they are differences of the connection differences of
+$`(x_i, y_i)` and of $`(x, y)`. -/
 private theorem exists_tendsto_gaugeForm_inv_mul (hk : 2 < k)
     (hxy : ∀ i, gaugeTransform (toSubgroup hs (us i) : ℂ → Circle) (xs i) = ys i)
     (huxy : gaugeTransform (toSubgroup hs u : ℂ → Circle) x = y)
@@ -464,9 +475,9 @@ private theorem exists_tendsto_gaugeForm_inv_mul (hk : 2 < k)
     simpa only [smul_zero, add_zero] using
       ((hG 0).const_smul (v.re : ℂ)).add ((hG 1).const_smul (v.im : ℂ))
 
-/-- **Gauges between convergent fields converge in `G_(k+1)`.** Let `k ≥ 3`. If fields `xᵢ → x`
-and `yᵢ → y` converge in `A_m^k`, and the Sobolev gauges `uᵢ, u ∈ G_(k+1)` satisfy `uᵢ · xᵢ = yᵢ`
-and `u · x = y`, then `uᵢ → u` in `G_(k+1)`. -/
+/-- *Gauges between convergent fields converge in $`G_{k+1}`.* Let $`k \ge 3`. If fields
+$`x_i \to x` and $`y_i \to y` converge in $`A_m^k`, and the Sobolev gauges $`u_i, u \in G_{k+1}`
+satisfy $`u_i \cdot x_i = y_i` and $`u \cdot x = y`, then $`u_i \to u` in $`G_{k+1}`. -/
 theorem tendsto_of_gaugeTransform_eq (hk : 2 < k)
     (hxy : ∀ i, gaugeTransform (toSubgroup hs (us i) : ℂ → Circle) (xs i) = ys i)
     (huxy : gaugeTransform (toSubgroup hs u : ℂ → Circle) x = y)
@@ -498,9 +509,9 @@ theorem tendsto_of_gaugeTransform_eq (hk : 2 < k)
 
 end Convergence
 
-/-- **Sequential properness of the action of `G_(k+1)` on `A_m^k`**, `k ≥ 3`: if fields `xᵢ → x` and
-`yᵢ → y` converge in `A_m^k` and `uᵢ · xᵢ = yᵢ` for Sobolev gauges `uᵢ ∈ G_(k+1)`, then the gauges
-converge in `G_(k+1)` to a gauge `u` with `u · x = y`. -/
+/-- *Sequential properness of the action of $`G_{k+1}` on $`A_m^k`*, $`k \ge 3`: if fields
+$`x_i \to x` and $`y_i \to y` converge in $`A_m^k` and $`u_i \cdot x_i = y_i` for Sobolev gauges
+$`u_i \in G_{k+1}`, then the gauges converge in $`G_{k+1}` to a gauge $`u` with $`u \cdot x = y`. -/
 theorem exists_gaugeTransform_eq_and_tendsto (hk : 2 < k) {ι : Type*} {l : Filter ι} [l.NeBot]
     {xs ys : ι → SobolevFieldSpace f m k} {x y : SobolevFieldSpace f m k}
     {us : ι → SobolevTopologicalGaugeGroup hs}
@@ -513,8 +524,8 @@ theorem exists_gaugeTransform_eq_and_tendsto (hk : 2 < k) {ι : Type*} {l : Filt
     simpa using hv
 
 variable (f m) [Fact (1 < k)] in
-/-- **The action of `G_(k+1)` on `A_m^k` is proper**, for an integer `k ≥ 3`: the map
-`(u, x) ↦ (u · x, x)` is a proper map. -/
+/-- *The action of $`G_{k+1}` on $`A_m^k` is proper*, for an integer $`k \ge 3`: the map
+$`(u, x) \mapsto (u \cdot x, x)` is a proper map. -/
 theorem properSMul (hs : 1 < (k : ℝ) + 1) (hk : 2 < k) :
     ProperSMul (SobolevTopologicalGaugeGroup hs) (SobolevFieldSpace f m k) := by
   refine properSMul_iff_continuousSMul_ultrafilter_tendsto.2 ⟨inferInstance, fun 𝒰 x₁ x₂ h ↦ ?_⟩

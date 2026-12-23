@@ -11,60 +11,69 @@ import TauCeti.Analysis.InnerProductSpace.Orthonormal.Multilinear
 import TauCeti.Analysis.PDE.Vortex.Gauge.IntegrationByParts
 import TauCeti.Analysis.PDE.Vortex.Gauge.Weitzenbock
 import TauCeti.Analysis.Sobolev.Poincare.Schrodinger
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# The spectral gap of `L_x L_x*` at a plane vortex
+# The spectral gap of $`L_x L_x^*` at a plane vortex
 
-For an actual plane vortex `x` with `|α| → 1`, the formal adjoint `L_x*` of the gauge-fixed
-operator `L_x = d₀* ⊕ d₁` is coercive on the whole plane: there is `c > 0`, depending on the
-vortex, with
+For an actual plane vortex $`x` with $`|\alpha| \to 1`, the formal adjoint $`L_x^*` of the
+gauge-fixed operator $`L_x = d_0^* \oplus d_1` is coercive on the whole plane: there is $`c > 0`,
+depending on the vortex, with
 
-`c ∫ |η|² ≤ ∫ |L_x* η|²`
+$`c \int |\eta|^2 \le \int |L_x^* \eta|^2`
 
-for every compactly supported `C²` field `η`. Equivalently, the quadratic form of `L_x L_x*` is
-bounded below by `c` on test fields, so `L_x L_x*` has a spectral gap. On a Sobolev realization
-of `L_x` this is the estimate that forces the cokernel to vanish and makes
-`L_x* (L_x L_x*)⁻¹` a right inverse of `L_x`. No decay of the connection or of derivatives is
+for every compactly supported $`C^2` field $`\eta`. Equivalently, the quadratic form of $`L_x L_x^*`
+is bounded below by $`c` on test fields, so $`L_x L_x^*` has a spectral gap. On a Sobolev
+realization of $`L_x` this is the estimate that forces the cokernel to vanish and makes
+$`L_x^* (L_x L_x^*)^{-1}` a right inverse of $`L_x`. No decay of the connection or of derivatives is
 assumed.
 
-The exterior estimate `exists_exterior_integral_norm_sq_gaugeFixedAdjoint_ge` gives such a bound
-only for fields vanishing near the zeros of `α`. Globally the Weitzenböck formula at a vortex
-(`gaugeFixedOperator_gaugeFixedAdjoint_of_equation_eq_zero`) still gives, after integration,
+The exterior estimate
+{name (full := TauCeti.Vortex.exists_exterior_integral_norm_sq_gaugeFixedAdjoint_ge)}`exists_exterior_integral_norm_sq_gaugeFixedAdjoint_ge`
+gives such a bound only for fields vanishing near the zeros of $`\alpha`. Globally the Weitzenböck
+formula at a vortex
+({name (full := TauCeti.Vortex.gaugeFixedOperator_gaugeFixedAdjoint_of_equation_eq_zero)}`gaugeFixedOperator_gaugeFixedAdjoint_of_equation_eq_zero`)
+still gives, after integration,
 
-`∫ |L_x* η|² ≥ ∫ (|∇η₀|² + |∇η₁|² + P (η₀² + η₁²)) + (1/8) ∫ (η₂² + η₃²)`,  `P = |α|²/4`.
+$`\int |L_x^* \eta|^2 \ge \int (|\nabla \eta_0|^2 + |\nabla \eta_1|^2 + P (\eta_0^2 + \eta_1^2)) + (1/8) \int (\eta_2^2 + \eta_3^2)`,
+$`P = |\alpha|^2/4`.
 
-The section components have the positive potential `1/8`, but the connection components only
-the potential `P`, which vanishes at the zeros of `α`. Since `P → 1/4` at infinity, the
+The section components have the positive potential $`1/8`, but the connection components only the
+potential $`P`, which vanishes at the zeros of $`\alpha`. Since $`P \to 1/4` at infinity, the
 Poincaré inequality for Schrödinger forms
-(`TauCeti.exists_pos_mul_integral_norm_sq_le_integral_norm_fderiv_sq_add_integral_mul_norm_sq`)
-bounds the connection part below by a positive multiple of `∫ (η₀² + η₁²)`.
+({name}`TauCeti.exists_pos_mul_integral_norm_sq_le_integral_norm_fderiv_sq_add_integral_mul_norm_sq`)
+bounds the connection part below by a positive multiple of $`\int (\eta_0^2 + \eta_1^2)`.
 
-The gap is uniform over all vortices of a given degree `m`
-(`TauCeti.Vortex.exists_pos_forall_mul_integral_norm_sq_le_integral_norm_sq_gaugeFixedAdjoint`):
-one `c > 0`, depending only on `m`, serves every smooth vortex with the degree-`m` end framing,
-over the whole noncompact moduli space `Sym^m ℂ`, including divisors whose zeros collide or move
-apart in clusters. The vacuum gap alone does not give this: the potential `P` vanishes at the
-zeros wherever they are. By the lower bound `|α|² ≥ ∏ ‖z - a‖² / (‖z - a‖² + C)` in terms of the
-zeros (`TauCeti.Vortex.prod_div_le_normSq`), a point where `|α|²` is small lies near a zero
-(`TauCeti.Vortex.exists_mem_mul_norm_sub_sq_lt`), so the potential `2 P` is at least `1/4` off
-the union of the discs of a fixed radius `ρ`, depending only on `m`, about the `m` zeros. This
-union has measure at most `m` times that of a disc of radius `ρ` wherever the zeros are, and the
-Poincaré inequality for Schrödinger forms has a constant depending only on such a measure bound
-(`exists_pos_forall_mul_integral_norm_sq_le_integral_norm_fderiv_sq_add_integral_mul_norm_sq`).
+The gap is uniform over all vortices of a given degree $`m`
+({forward}`TauCeti.Vortex.exists_pos_forall_mul_integral_norm_sq_le_integral_norm_sq_gaugeFixedAdjoint`):
+one $`c > 0`, depending only on $`m`, serves every smooth vortex with the degree-$`m` end framing,
+over the whole noncompact moduli space $`\operatorname{Sym}^m \mathbb{C}`, including divisors whose
+zeros collide or move apart in clusters. The vacuum gap alone does not give this: the potential $`P`
+vanishes at the zeros wherever they are. By the lower bound
+$`|\alpha|^2 \ge \prod \|z - a\|^2 / (\|z - a\|^2 + C)` in terms of the zeros
+({name}`TauCeti.Vortex.prod_div_le_normSq`), a point where $`|\alpha|^2` is small lies near a zero
+({name}`TauCeti.Vortex.exists_mem_mul_norm_sub_sq_lt`), so the potential $`2 P` is at least $`1/4`
+off the union of the discs of a fixed radius $`\rho`, depending only on $`m`, about the $`m` zeros.
+This union has measure at most $`m` times that of a disc of radius $`\rho` wherever the zeros are,
+and the Poincaré inequality for Schrödinger forms has a constant depending only on such a measure
+bound
+({name (full := TauCeti.exists_pos_forall_mul_integral_norm_sq_le_integral_norm_fderiv_sq_add_integral_mul_norm_sq)}`exists_pos_forall_mul_integral_norm_sq_le_integral_norm_fderiv_sq_add_integral_mul_norm_sq`).
 
 These are classical test-field estimates. They do not construct the completed Sobolev
-realization of `L_x`.
+realization of $`L_x`.
 
 ## Main results
 
-* `TauCeti.Vortex.exists_pos_mul_integral_norm_sq_le_integral_norm_sq_gaugeFixedAdjoint`: the
-  global coercivity of `L_x*` at a vortex with `|α| → 1`.
-* `TauCeti.Vortex.exists_pos_forall_mul_integral_norm_sq_le_integral_norm_sq_gaugeFixedAdjoint`:
-  the same with one constant for all smooth vortices of degree `m`.
+* {forward}`TauCeti.Vortex.exists_pos_mul_integral_norm_sq_le_integral_norm_sq_gaugeFixedAdjoint`:
+  the global coercivity of $`L_x^*` at a vortex with $`|\alpha| \to 1`.
+* {forward}`TauCeti.Vortex.exists_pos_forall_mul_integral_norm_sq_le_integral_norm_sq_gaugeFixedAdjoint`:
+  the same with one constant for all smooth vortices of degree $`m`.
 
 ## References
 
-* A. Jaffe and C. H. Taubes, *Vortices and Monopoles*, Progress in Physics 2, Birkhäuser, 1980,
+* A. Jaffe and C. H. Taubes, _Vortices and Monopoles_, Progress in Physics 2, Birkhäuser, 1980,
   Chapter III.
 -/
 
@@ -78,7 +87,7 @@ open scoped ContDiff Laplacian Topology RealInnerProductSpace
 variable {x η : ℂ → EuclideanSpace ℝ (Fin 4)}
 
 /-- The pointwise Weitzenböck bound at a vortex point, keeping the gradients of the two
-connection components and the potentials `P = |α|²/4` and `1/8`. -/
+connection components and the potentials $`P = |\alpha|^2/4` and $`1/8`. -/
 private theorem le_inner_gaugeFixedOperator_gaugeFixedAdjoint_add_laplacian {z : ℂ}
     (hx : DifferentiableAt ℝ x z) (hη : ContDiffAt ℝ 2 η z) (hsol : equation x z = 0) :
     (‖fderiv ℝ (fun w ↦ η w 0) z‖ ^ 2 + 2 * (x z 2 ^ 2 + x z 3 ^ 2) * η z 0 ^ 2) / 2 +
@@ -126,9 +135,9 @@ private theorem le_inner_gaugeFixedOperator_gaugeFixedAdjoint_add_laplacian {z :
 
 variable {μ : Measure ℂ} [μ.IsAddHaarMeasure]
 
-/-- The integrated Weitzenböck bound at a vortex: `∫ |L_x* η|²` dominates the gradients and the
-potential `P = |α|²/4` of the two connection components and the potential `1/8` of the section
-components. The integrability of the left side is a hypothesis, supplied by the caller. -/
+/-- The integrated Weitzenböck bound at a vortex: $`\int |L_x^* \eta|^2` dominates the gradients and
+the potential $`P = |\alpha|^2/4` of the two connection components and the potential $`1/8` of the
+section components. The integrability of the left side is a hypothesis, supplied by the caller. -/
 private theorem integral_le_integral_norm_sq_gaugeFixedAdjoint (hx : ContDiff ℝ 1 x)
     (hsol : ∀ z, equation x z = 0) (hη : ContDiff ℝ 2 η) (hηc : HasCompactSupport η)
     (hG : Integrable (fun z ↦
@@ -162,7 +171,7 @@ private theorem integral_le_integral_norm_sq_gaugeFixedAdjoint (hx : ContDiff �
     le_inner_gaugeFixedOperator_gaugeFixedAdjoint_add_laplacian
       (hx.differentiable one_ne_zero z) hη.contDiffAt (hsol z)
 
-/-- The potential `2 P = 2 (x₂² + x₃²)` of the connection components of a continuous field is
+/-- The potential $`2 P = 2 (x_2^2 + x_3^2)` of the connection components of a continuous field is
 continuous. -/
 private theorem continuous_connectionPotential (hx : Continuous x) :
     Continuous fun z ↦ 2 * (x z 2 ^ 2 + x z 3 ^ 2) := by
@@ -170,9 +179,9 @@ private theorem continuous_connectionPotential (hx : Continuous x) :
   have : Continuous fun z ↦ x z 3 := by fun_prop
   fun_prop
 
-/-- The spectral gap of `L_x L_x*` from a Poincaré inequality for the Schrödinger form of the
-potential `2 P = 2 (x₂² + x₃²)` of the connection components: if that form is bounded below by
-`c ∫ u²`, then `min (c / 2) (1 / 8) ∫ |η|² ≤ ∫ |L_x* η|²`. -/
+/-- The spectral gap of $`L_x L_x^*` from a Poincaré inequality for the Schrödinger form of the
+potential $`2 P = 2 (x_2^2 + x_3^2)` of the connection components: if that form is bounded below by
+$`c \int u^2`, then $`\min(c / 2, 1 / 8) \int |\eta|^2 \le \int |L_x^* \eta|^2`. -/
 private theorem min_mul_integral_norm_sq_le_integral_norm_sq_gaugeFixedAdjoint
     (hx : ContDiff ℝ 1 x) (hsol : ∀ z, equation x z = 0) {c : ℝ}
     (hgap : ∀ u : ℂ → ℝ, ContDiff ℝ 1 u → HasCompactSupport u →
@@ -228,9 +237,9 @@ private theorem min_mul_integral_norm_sq_le_integral_norm_sq_gaugeFixedAdjoint
     mul_le_mul_of_nonneg_right (min_le_right (c / 2) (1 / 8)) (hB₀ 2),
     mul_le_mul_of_nonneg_right (min_le_right (c / 2) (1 / 8)) (hB₀ 3)]
 
-/-- **Spectral gap of `L_x L_x*` at a vortex.** For an actual vortex with unit-modulus end,
-there is `c > 0`, depending only on the vortex, such that `c ∫|η|² ≤ ∫|L_x* η|²` for every
-compactly supported `C²` field `η`. -/
+/-- *Spectral gap of $`L_x L_x^*` at a vortex.* For an actual vortex with unit-modulus end, there is
+$`c > 0`, depending only on the vortex, such that $`c \int |\eta|^2 \le \int |L_x^* \eta|^2` for
+every compactly supported $`C^2` field $`\eta`. -/
 theorem exists_pos_mul_integral_norm_sq_le_integral_norm_sq_gaugeFixedAdjoint
     (hx : ContDiff ℝ 1 x) (hsol : ∀ z, equation x z = 0)
     (hlim : Tendsto (fun z ↦ 4 * (x z 2 ^ 2 + x z 3 ^ 2)) (cocompact ℂ) (𝓝 1)) :
@@ -246,11 +255,12 @@ theorem exists_pos_mul_integral_norm_sq_le_integral_norm_sq_gaugeFixedAdjoint
   exact ⟨min (c / 2) (1 / 8), by positivity, fun η hη hηc ↦
     min_mul_integral_norm_sq_le_integral_norm_sq_gaugeFixedAdjoint hx hsol hgap hη hηc⟩
 
-/-- **Uniform spectral gap of `L_x L_x*` over all vortices of degree `m`.** There is `c > 0`,
-depending only on `m`, such that for every smooth plane vortex `x` with the degree-`m` end
-framing, `c ∫|η|² ≤ ∫|L_x* η|²` for every compactly supported `C²` field `η`. The constant is
-uniform over the whole noncompact moduli space `Sym^m ℂ`: the zeros of `α` may lie anywhere,
-collide, or move apart in clusters. -/
+/-- *Uniform spectral gap of $`L_x L_x^*` over all vortices of degree {lean}`m`.* There is $`c > 0`,
+depending only on {lean}`m`, such that for every smooth plane vortex $`x` with the degree-{lean}`m`
+end framing, $`c \int |\eta|^2 \le \int |L_x^* \eta|^2` for every compactly supported $`C^2` field
+$`\eta`. The constant is uniform over the whole noncompact moduli space
+$`\operatorname{Sym}^m \mathbb{C}`: the zeros of $`\alpha` may lie anywhere, collide, or move apart
+in clusters. -/
 theorem exists_pos_forall_mul_integral_norm_sq_le_integral_norm_sq_gaugeFixedAdjoint (m : ℕ) :
     ∃ c > 0, ∀ (x : ℂ → EuclideanSpace ℝ (Fin 4)) (D : Multiset ℂ), ContDiff ℝ ∞ x →
       (∀ z, equation x z = 0) →

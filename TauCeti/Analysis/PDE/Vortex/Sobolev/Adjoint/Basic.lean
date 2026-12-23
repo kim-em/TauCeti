@@ -14,71 +14,83 @@ import TauCeti.Analysis.Sobolev.TestFunctionLp.Basic
 import TauCeti.Analysis.Sobolev.W1p.Density
 import TauCeti.MeasureTheory.Function.LocallyIntegrable
 import TauCeti.MeasureTheory.Function.Lp.Norm
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# The adjoint vortex operator on `H¹`: injective, closed range and index `-2m`
+# The adjoint vortex operator on $`H^1`: injective, closed range and index $`-2m`
 
-At a field `x`, the formal adjoint `L_x*` of the gauge-fixed vortex operator `L_x = d₀* ⊕ d₁`
-(`TauCeti.Vortex.gaugeFixedAdjoint`) has the same shape as `L_x`: a constant-coefficient
-first-order part plus a zeroth-order part linear in `x`
-(`TauCeti.Vortex.gaugeFixedAdjoint_eq_gaugeFixedAdjointFirstOrder_add`). This file realizes it, as
-`TauCeti.Analysis.PDE.Vortex.Sobolev.Realization` realizes `L_x`, as a bounded operator
+At a field $`x`, the formal adjoint $`L_x^*` of the gauge-fixed vortex operator
+$`L_x = d_0^* \oplus d_1` ({name}`TauCeti.Vortex.gaugeFixedAdjoint`) has the same shape as $`L_x`: a
+constant-coefficient first-order part plus a zeroth-order part linear in $`x`
+({name}`TauCeti.Vortex.gaugeFixedAdjoint_eq_gaugeFixedAdjointFirstOrder_add`). This file realizes
+it, as {module}`TauCeti.Analysis.PDE.Vortex.Sobolev.Realization` realizes $`L_x`, as a bounded
+operator
 
-`TauCeti.Vortex.sobolevGaugeFixedAdjoint a : H¹(ℂ)⁴ → L²(ℂ; ℝ⁴)`,
+$`\operatorname{sobolevGaugeFixedAdjoint}(a) : H^1(\mathbb{C})^4 \to L^2(\mathbb{C}; \mathbb{R}^4)`,
 
 whose leading part acts on the weak gradients of the four coordinates and whose coefficient enters
-through its `L∞` class `a`. On test fields with a `C¹` representative it is the classical
-operator (`TauCeti.Vortex.sobolevGaugeFixedAdjoint_ae_eq_gaugeFixedAdjoint`). It is affine and
-smooth in `a` (`TauCeti.Vortex.sobolevGaugeFixedAdjoint_eq_add`,
-`TauCeti.Vortex.contDiff_sobolevGaugeFixedAdjoint`), and changing `a` changes only the
-zeroth-order part (`TauCeti.Vortex.sobolevGaugeFixedAdjoint_sub_apply_ae`). This is the paired
-adjoint block of the gauge-fixed normal model of a plane vortex; the realization of `L_x` is the
-other block.
+through its $`L^\infty` class $`a`. On test fields with a $`C^1` representative it is the classical
+operator ({forward}`TauCeti.Vortex.sobolevGaugeFixedAdjoint_ae_eq_gaugeFixedAdjoint`). It is affine
+and smooth in $`a` ({forward}`TauCeti.Vortex.sobolevGaugeFixedAdjoint_eq_add`,
+{forward}`TauCeti.Vortex.contDiff_sobolevGaugeFixedAdjoint`), and changing $`a` changes only the
+zeroth-order part ({forward}`TauCeti.Vortex.sobolevGaugeFixedAdjoint_sub_apply_ae`). This is the
+paired adjoint block of the gauge-fixed normal model of a plane vortex; the realization of $`L_x` is
+the other block.
 
-* **Duality.** At a continuous field with `L∞` class `a`, the two realizations are formally
-  adjoint for the `L²` pairing of values: `⟪L_x y, η⟫ = ⟪y, L_x* η⟫` for all `y, η ∈ H¹(ℂ)⁴`
-  (`TauCeti.Vortex.inner_sobolevGaugeFixedOperator_sobolevFieldValues`). On test fields `η` this
-  is integration by parts (`TauCeti.Vortex.integral_inner_sobolevGaugeFixedOperator`), and test
-  fields are dense in `H¹(ℂ)`.
-* **Coercivity.** At a `C¹` vortex with `|α| → 1`, `‖η‖_{H¹} ≤ C ‖L_x* η‖_{L²}` for every
-  `η ∈ H¹(ℂ)⁴` (`TauCeti.Vortex.exists_norm_le_mul_norm_sobolevGaugeFixedAdjoint`). The `L²`
-  norm is controlled by the spectral gap of `L_x L_x*`
-  (`TauCeti.Vortex.exists_pos_mul_integral_norm_sq_le_integral_norm_sq_gaugeFixedAdjoint`). The
-  gradient is controlled by the first-order part: on test fields
-  `∫ ∑ⱼ |∇ηⱼ|² = ∫ |L₀* η|²`, where `L₀*` is the adjoint at the zero field
-  (`TauCeti.Vortex.integral_sum_norm_gradient_sq_eq_integral_norm_sq_gaugeFixedAdjoint_zero`,
-  in `TauCeti.Analysis.PDE.Vortex.Garding`),
-  and `L_x* - L₀*` is bounded by the sup norm of `x`. So the realization is a closed embedding
-  (`TauCeti.Vortex.isClosedEmbedding_sobolevGaugeFixedAdjoint`): injective with closed range.
-* **Range.** Its range is the `L²`-orthogonal complement of the values of the kernel of the
-  realization of `L_x` (`TauCeti.Vortex.range_sobolevGaugeFixedAdjoint`). By duality the range is
-  orthogonal to that kernel (`TauCeti.Vortex.range_sobolevGaugeFixedAdjoint_le_orthogonal`).
-  Conversely, a class orthogonal to the range solves `L_x y = 0` weakly, so by elliptic
-  regularity it is the value of an element of that kernel
-  (`TauCeti.Vortex.exists_sobolevGaugeFixedOperator_eq_of_integral_inner_gaugeFixedAdjoint_eq`).
-* **Spectral gap and coercivity modulo the kernel.** A lower bound `c ∫ |η|² ≤ ∫ |L_x* η|²` on
-  test fields holds on all of `H¹(ℂ)⁴`
-  (`TauCeti.Vortex.mul_norm_sobolevFieldValues_sq_le_norm_sobolevGaugeFixedAdjoint_sq`). The range
-  of `L_x*` is orthogonal to the values `K` of the kernel of `L_x`, so the orthogonal projection
-  `Π` onto `K` vanishes on it (`TauCeti.Vortex.starProjection_sobolevGaugeFixedAdjoint_eq_zero`).
-  At a vortex, the same `c` bounds `L_x` below off its kernel, `c ‖u - Π u‖² ≤ ‖L_x u‖²`
-  (`TauCeti.Vortex.mul_norm_sub_starProjection_sq_le_norm_sobolevGaugeFixedOperator_sq`), since
-  `u - Π u` lies in the range of `L_x*`.
-* **Fredholm and index.** When that kernel is finite dimensional, the description of the range
-  identifies the cokernel of the realization of `L_x*` with that kernel
-  (`TauCeti.Vortex.sobolevGaugeFixedAdjointCokernelEquiv`). So the realization of `L_x*` is
-  Fredholm (`TauCeti.Vortex.isFredholm_sobolevGaugeFixedAdjoint`) with index minus the dimension
-  of that kernel, being injective
-  (`TauCeti.Vortex.index_sobolevGaugeFixedAdjoint_eq_neg_finrank_ker_sobolevGaugeFixedOperator`).
-  At a continuous plane vortex lying in `A_m^k` for every `k` the index is `-2m`
-  (`TauCeti.Vortex.index_sobolevGaugeFixedAdjoint_eq_neg_two_mul`), the negative of the index `2m`
-  of `L_x` (`TauCeti.Vortex.index_sobolevGaugeFixedOperator_eq_two_mul`).
+* *Duality.* At a continuous field with $`L^\infty` class $`a`, the two realizations are formally
+  adjoint for the $`L^2` pairing of values:
+  $`\langle L_x y, \eta \rangle = \langle y, L_x^* \eta \rangle` for all
+  $`y, \eta \in H^1(\mathbb{C})^4`
+  ({forward}`TauCeti.Vortex.inner_sobolevGaugeFixedOperator_sobolevFieldValues`). On test fields
+  $`\eta` this is integration by parts
+  ({name}`TauCeti.Vortex.integral_inner_sobolevGaugeFixedOperator`), and test fields are dense in
+  $`H^1(\mathbb{C})`.
+* *Coercivity.* At a $`C^1` vortex with $`|\alpha| \to 1`,
+  $`\|\eta\|_{H^1} \le C \|L_x^* \eta\|_{L^2}` for every $`\eta \in H^1(\mathbb{C})^4`
+  ({forward}`TauCeti.Vortex.exists_norm_le_mul_norm_sobolevGaugeFixedAdjoint`). The $`L^2` norm is
+  controlled by the spectral gap of $`L_x L_x^*`
+  ({name}`TauCeti.Vortex.exists_pos_mul_integral_norm_sq_le_integral_norm_sq_gaugeFixedAdjoint`).
+  The gradient is controlled by the first-order part: on test fields
+  $`\int \sum_j |\nabla \eta_j|^2 = \int |L_0^* \eta|^2`, where $`L_0^*` is the adjoint at the zero
+  field
+  ({name}`TauCeti.Vortex.integral_sum_norm_gradient_sq_eq_integral_norm_sq_gaugeFixedAdjoint_zero`,
+  in {module}`TauCeti.Analysis.PDE.Vortex.Garding`), and $`L_x^* - L_0^*` is bounded by the sup norm
+  of $`x`. So the realization is a closed embedding
+  ({forward}`TauCeti.Vortex.isClosedEmbedding_sobolevGaugeFixedAdjoint`): injective with closed
+  range.
+* *Range.* Its range is the $`L^2`-orthogonal complement of the values of the kernel of the
+  realization of $`L_x` ({forward}`TauCeti.Vortex.range_sobolevGaugeFixedAdjoint`). By duality the
+  range is orthogonal to that kernel
+  ({forward}`TauCeti.Vortex.range_sobolevGaugeFixedAdjoint_le_orthogonal`). Conversely, a class
+  orthogonal to the range solves $`L_x y = 0` weakly, so by elliptic regularity it is the value of
+  an element of that kernel
+  ({name}`TauCeti.Vortex.exists_sobolevGaugeFixedOperator_eq_of_integral_inner_gaugeFixedAdjoint_eq`).
+* *Spectral gap and coercivity modulo the kernel.* A lower bound
+  $`c \int |\eta|^2 \le \int |L_x^* \eta|^2` on test fields holds on all of $`H^1(\mathbb{C})^4`
+  ({forward}`TauCeti.Vortex.mul_norm_sobolevFieldValues_sq_le_norm_sobolevGaugeFixedAdjoint_sq`).
+  The range of $`L_x^*` is orthogonal to the values $`K` of the kernel of $`L_x`, so the orthogonal
+  projection $`\Pi` onto $`K` vanishes on it
+  ({forward}`TauCeti.Vortex.starProjection_sobolevGaugeFixedAdjoint_eq_zero`). At a vortex, the same
+  $`c` bounds $`L_x` below off its kernel, $`c \|u - \Pi u\|^2 \le \|L_x u\|^2`
+  ({forward}`TauCeti.Vortex.mul_norm_sub_starProjection_sq_le_norm_sobolevGaugeFixedOperator_sq`),
+  since $`u - \Pi u` lies in the range of $`L_x^*`.
+* *Fredholm and index.* When that kernel is finite dimensional, the description of the range
+  identifies the cokernel of the realization of $`L_x^*` with that kernel
+  ({forward}`TauCeti.Vortex.sobolevGaugeFixedAdjointCokernelEquiv`). So the realization of $`L_x^*`
+  is Fredholm ({forward}`TauCeti.Vortex.isFredholm_sobolevGaugeFixedAdjoint`) with index minus the
+  dimension of that kernel, being injective
+  ({forward}`TauCeti.Vortex.index_sobolevGaugeFixedAdjoint_eq_neg_finrank_ker_sobolevGaugeFixedOperator`).
+  At a continuous plane vortex lying in $`A_m^k` for every $`k` the index is $`-2m`
+  ({forward}`TauCeti.Vortex.index_sobolevGaugeFixedAdjoint_eq_neg_two_mul`), the negative of the
+  index $`2m` of $`L_x` ({name}`TauCeti.Vortex.index_sobolevGaugeFixedOperator_eq_two_mul`).
 
 ## References
 
-* A. Jaffe and C. H. Taubes, *Vortices and Monopoles*, Progress in Physics 2, Birkhäuser, 1980,
+* A. Jaffe and C. H. Taubes, _Vortices and Monopoles_, Progress in Physics 2, Birkhäuser, 1980,
   Chapter III.
-* C. H. Taubes, *Gr ⇒ SW: From pseudo-holomorphic curves to Seiberg–Witten solutions*,
+* C. H. Taubes, _Gr ⇒ SW: From pseudo-holomorphic curves to Seiberg–Witten solutions_,
   J. Differential Geom. 51 (1999), 203–334.
 -/
 
@@ -95,14 +107,15 @@ local notation "μ⊤" => Measure.restrict (volume : Measure ℂ) ((⊤ : Opens 
 
 /-! ### The realization -/
 
-/-- The realization `H¹(ℂ)⁴ → L²(ℂ; ℝ⁴)` of the formal adjoint `L_x*` of the gauge-fixed vortex
-operator, whose zeroth-order coefficients are given by the `L∞` class `a` of the field `x`. The
-leading part acts on the weak gradients of the four coordinates. -/
+/-- The realization $`H^1(\mathbb{C})^4 \to L^2(\mathbb{C}; \mathbb{R}^4)` of the formal adjoint
+$`L_x^*` of the gauge-fixed vortex operator, whose zeroth-order coefficients are given by the
+$`L^\infty` class {lean}`a` of the field $`x`. The leading part acts on the weak gradients of the
+four coordinates. -/
 def sobolevGaugeFixedAdjoint (a : Lp (EuclideanSpace ℝ (Fin 4)) ∞ μ⊤) :
     (Fin 4 → W1p (volume : Measure ℂ) ⊤ 2) →L[ℝ] Lp (EuclideanSpace ℝ (Fin 4)) 2 μ⊤ :=
   sobolevFirstOrderOperator gaugeFixedAdjointFirstOrder gaugeFixedAdjointZerothOrder a
 
-/-- Almost everywhere, the realization is given by the formula of `L_x*` with the weak gradients
+/-- Almost everywhere, the realization is given by the formula of $`L_x^*` with the weak gradients
 and the values of the coordinates. -/
 theorem sobolevGaugeFixedAdjoint_apply_ae (a : Lp (EuclideanSpace ℝ (Fin 4)) ∞ μ⊤)
     (η : Fin 4 → W1p (volume : Measure ℂ) ⊤ 2) :
@@ -111,9 +124,9 @@ theorem sobolevGaugeFixedAdjoint_apply_ae (a : Lp (EuclideanSpace ℝ (Fin 4)) �
         gaugeFixedAdjointZerothOrder (a z) (WithLp.toLp 2 fun j ↦ W1p.value (η j) z) :=
   sobolevFirstOrderOperator_apply_ae _ _ a η
 
-/-- On a variation `η` whose coordinates have the coordinates of a `C¹` field `Y` as
-representatives, the realization at the `L∞` class of a field `x` is the classical formal adjoint
-`L_x* Y`. -/
+/-- On a variation {lean}`η` whose coordinates have the coordinates of a $`C^1` field {lean}`Y` as
+representatives, the realization at the $`L^\infty` class of a field {lean}`x` is the classical
+formal adjoint $`L_x^* Y`. -/
 theorem sobolevGaugeFixedAdjoint_ae_eq_gaugeFixedAdjoint
     {a : Lp (EuclideanSpace ℝ (Fin 4)) ∞ μ⊤} {x : ℂ → EuclideanSpace ℝ (Fin 4)}
     (hax : a =ᵐ[μ⊤] x) {η : Fin 4 → W1p (volume : Measure ℂ) ⊤ 2}
@@ -127,39 +140,40 @@ theorem sobolevGaugeFixedAdjoint_ae_eq_gaugeFixedAdjoint
 /-! ### Dependence on the coefficient -/
 
 /-- Changing the coefficient changes the realization only in its zeroth-order part: almost
-everywhere, the difference of the realizations at `a` and `b` is the zeroth-order term with
-coefficient `a - b`. -/
+everywhere, the difference of the realizations at {lean}`a` and {lean}`b` is the zeroth-order term
+with coefficient $`a - b`. -/
 theorem sobolevGaugeFixedAdjoint_sub_apply_ae (a b : Lp (EuclideanSpace ℝ (Fin 4)) ∞ μ⊤)
     (η : Fin 4 → W1p (volume : Measure ℂ) ⊤ 2) :
     (sobolevGaugeFixedAdjoint a - sobolevGaugeFixedAdjoint b) η =ᵐ[μ⊤] fun z ↦
       gaugeFixedAdjointZerothOrder (a z - b z) (WithLp.toLp 2 fun j ↦ W1p.value (η j) z) :=
   sobolevFirstOrderOperator_sub_apply_ae _ _ a b η
 
-/-- The realization is affine in the `L∞` class of the coefficient: it is the realization at `0`
-plus the zeroth-order part with coefficient `a`. -/
+/-- The realization is affine in the $`L^\infty` class of the coefficient: it is the realization at
+$`0` plus the zeroth-order part with coefficient {lean}`a`. -/
 theorem sobolevGaugeFixedAdjoint_eq_add (a : Lp (EuclideanSpace ℝ (Fin 4)) ∞ μ⊤) :
     sobolevGaugeFixedAdjoint a = sobolevGaugeFixedAdjoint 0 +
       (gaugeFixedAdjointZerothOrder.holderL μ⊤ ∞ 2 2 a).comp sobolevFieldValues :=
   sobolevFirstOrderOperator_eq_add _ _ a
 
-/-- The realization is a smooth function of the `L∞` class of the coefficient: it is affine in
-it, the realization at `0` plus the zeroth-order part with coefficient `a`. -/
+/-- The realization is a smooth function of the $`L^\infty` class of the coefficient: it is affine
+in it, the realization at $`0` plus the zeroth-order part with coefficient $`a`. -/
 theorem contDiff_sobolevGaugeFixedAdjoint {n : WithTop ℕ∞} :
     ContDiff ℝ n sobolevGaugeFixedAdjoint :=
   contDiff_sobolevFirstOrderOperator _ _
 
-/-- The realization depends continuously, in operator norm, on the `L∞` class of the
+/-- The realization depends continuously, in operator norm, on the $`L^\infty` class of the
 coefficient. -/
 theorem continuous_sobolevGaugeFixedAdjoint : Continuous sobolevGaugeFixedAdjoint :=
   contDiff_sobolevGaugeFixedAdjoint.continuous (n := 0)
 
 variable {x : ℂ → EuclideanSpace ℝ (Fin 4)} {a : Lp (EuclideanSpace ℝ (Fin 4)) ∞ μ⊤}
 
-/-! ### Duality with the realization of `L_x` -/
+/-! ### Duality with the realization of $`L_x` -/
 
-/-- **The realizations of `L_x` and `L_x*` on `H¹` are formally adjoint.** Let `x` be a continuous
-field with `L∞` class `a`. For all `y, η ∈ H¹(ℂ)⁴`, `⟪L_x y, η⟫ = ⟪y, L_x* η⟫`, the `L²` pairings
-being taken on the values of `y` and `η`. -/
+/-- *The realizations of $`L_x` and $`L_x^*` on $`H^1` are formally adjoint.* Let {lean}`x` be a
+continuous field with $`L^\infty` class {lean}`a`. For all $`y, \eta \in H^1(\mathbb{C})^4`,
+$`\langle L_x y, \eta \rangle = \langle y, L_x^* \eta \rangle`, the $`L^2` pairings being taken on
+the values of {lean}`y` and {lean}`η`. -/
 theorem inner_sobolevGaugeFixedOperator_sobolevFieldValues (hx : Continuous x)
     (hax : a =ᵐ[μ⊤] x) (y η : Fin 4 → W1p (volume : Measure ℂ) ⊤ 2) :
     ⟪sobolevGaugeFixedOperator a y, sobolevFieldValues η⟫ =
@@ -190,8 +204,8 @@ theorem inner_sobolevGaugeFixedOperator_sobolevFieldValues (hx : Continuous x)
 
 /-! ### Coercivity -/
 
-/-- The squared norm of the formal adjoint at the zero field is at most twice that at `x` plus
-twice the zeroth-order part, bounded by the sup norm `M` of `x`. -/
+/-- The squared norm of the formal adjoint at the zero field is at most twice that at {lean}`x` plus
+twice the zeroth-order part, bounded by the sup norm {lean}`M` of {lean}`x`. -/
 private theorem norm_sq_gaugeFixedAdjoint_zero_le {M : ℝ} (hM : ∀ z, ‖x z‖ ≤ M)
     (η : ℂ → EuclideanSpace ℝ (Fin 4)) (z : ℂ) :
     ‖gaugeFixedAdjoint 0 η z‖ ^ 2 ≤
@@ -211,8 +225,8 @@ private theorem norm_sq_gaugeFixedAdjoint_zero_le {M : ℝ} (hM : ∀ z, ‖x z�
     (norm_sub_le _ _).trans (by gcongr)
   exact (pow_le_pow_left₀ (norm_nonneg _) h₃ 2).trans (add_sq_le.trans_eq (by ring))
 
-/-- On a field of test functions `φ`, the squared `L²` norm of the realization of `L_x*` is
-`∫ |L_x* φ|²`. -/
+/-- On a field of test functions {lean}`φ`, the squared $`L^2` norm of the realization of $`L_x^*`
+is $`\int |L_x^* \varphi|^2`. -/
 private theorem norm_sobolevGaugeFixedAdjoint_ofTestFunctionₗ_sq (hax : a =ᵐ[μ⊤] x)
     (φ : Fin 4 → 𝓓((⊤ : Opens ℂ), ℝ)) :
     ‖sobolevGaugeFixedAdjoint a (fun j ↦ W1p.ofTestFunctionₗ volume ⊤ 2 (φ j))‖ ^ 2 =
@@ -220,8 +234,8 @@ private theorem norm_sobolevGaugeFixedAdjoint_ofTestFunctionₗ_sq (hax : a =ᵐ
   simp_rw [gaugeFixedAdjoint_eq_gaugeFixedAdjointFirstOrder_add]
   exact norm_sobolevFirstOrderOperator_ofTestFunctionₗ_sq _ _ hax φ
 
-/-- The coercive estimate on fields of test functions, from the spectral gap `c` of `L_x L_x*`
-and the bound `M` on the field. -/
+/-- The coercive estimate on fields of test functions, from the spectral gap {lean}`c` of
+$`L_x L_x^*` and the bound {lean}`M` on the field. -/
 private theorem norm_sq_le_of_testFunction (hx : Continuous x) {M : ℝ} (hM : ∀ z, ‖x z‖ ≤ M)
     (hax : a =ᵐ[μ⊤] x) {c : ℝ} (hc : 0 < c)
     (hgap : ∀ η : ℂ → EuclideanSpace ℝ (Fin 4), ContDiff ℝ 2 η → HasCompactSupport η →
@@ -269,9 +283,9 @@ private theorem norm_sq_le_of_testFunction (hx : Continuous x) {M : ℝ} (hM : �
   rw [norm_sobolevGaugeFixedAdjoint_ofTestFunctionₗ_sq hax φ]
   nlinarith [mul_le_mul_of_nonneg_left hYle (by positivity : (0 : ℝ) ≤ 1 + 2 * K ^ 2)]
 
-/-- **The coercive estimate for `L_x*` on `H¹`.** At a `C¹` vortex `x` with `|α| → 1` at infinity
-and with `L∞` class `a`, there is `C > 0` with `‖η‖_{H¹} ≤ C ‖L_x* η‖_{L²}` for every
-`η ∈ H¹(ℂ)⁴`. -/
+/-- *The coercive estimate for $`L_x^*` on $`H^1`.* At a $`C^1` vortex {lean}`x` with
+$`|\alpha| \to 1` at infinity and with $`L^\infty` class {lean}`a`, there is $`C > 0` with
+$`\|\eta\|_{H^1} \le C \|L_x^* \eta\|_{L^2}` for every $`\eta \in H^1(\mathbb{C})^4`. -/
 theorem exists_norm_le_mul_norm_sobolevGaugeFixedAdjoint (hx : ContDiff ℝ 1 x)
     (hsol : ∀ z, equation x z = 0)
     (hlim : Tendsto (fun z ↦ 4 * (x z 2 ^ 2 + x z 3 ^ 2)) (cocompact ℂ) (𝓝 1))
@@ -297,9 +311,10 @@ theorem exists_norm_le_mul_norm_sobolevGaugeFixedAdjoint (hx : ContDiff ℝ 1 x)
     ← Real.sqrt_mul hC.le]
   exact Real.sqrt_le_sqrt (hsq η)
 
-/-- **The spectral gap of `L_x L_x*` on `H¹`.** Let `x` be a field with `L∞` class `a`, and
-suppose that `c ∫ |η|² ≤ ∫ |L_x* η|²` for every compactly supported `C²` field `η`. Then
-`c ‖η‖²_{L²} ≤ ‖L_x* η‖²_{L²}` for every `η ∈ H¹(ℂ)⁴`. -/
+/-- *The spectral gap of $`L_x L_x^*` on $`H^1`.* Let {lean}`x` be a field with $`L^\infty` class
+{lean}`a`, and suppose that $`c \int |\eta|^2 \le \int |L_x^* \eta|^2` for every compactly supported
+$`C^2` field {lean}`η`. Then $`c \|\eta\|^2_{L^2} \le \|L_x^* \eta\|^2_{L^2}` for every
+$`\eta \in H^1(\mathbb{C})^4`. -/
 theorem mul_norm_sobolevFieldValues_sq_le_norm_sobolevGaugeFixedAdjoint_sq (hax : a =ᵐ[μ⊤] x)
     {c : ℝ} (hgap : ∀ η : ℂ → EuclideanSpace ℝ (Fin 4), ContDiff ℝ 2 η → HasCompactSupport η →
       c * ∫ z, ‖η z‖ ^ 2 ≤ ∫ z, ‖gaugeFixedAdjoint x η z‖ ^ 2)
@@ -319,9 +334,9 @@ theorem mul_norm_sobolevFieldValues_sq_le_norm_sobolevGaugeFixedAdjoint_sq (hax 
   rw [hmap, norm_sobolevGaugeFixedAdjoint_ofTestFunctionₗ_sq hax φ, hV]
   exact hgap _ ((contDiff_testField φ).of_le (by simp)) (hasCompactSupport_testField φ)
 
-/-- **The realization of `L_x*` on `H¹` is a closed embedding** at a `C¹` vortex `x` with
-`|α| → 1` at infinity and with `L∞` class `a`: it is injective with closed range, and a
-homeomorphism onto its range. -/
+/-- *The realization of $`L_x^*` on $`H^1` is a closed embedding* at a $`C^1` vortex {lean}`x` with
+$`|\alpha| \to 1` at infinity and with $`L^\infty` class {lean}`a`: it is injective with closed
+range, and a homeomorphism onto its range. -/
 theorem isClosedEmbedding_sobolevGaugeFixedAdjoint (hx : ContDiff ℝ 1 x)
     (hsol : ∀ z, equation x z = 0)
     (hlim : Tendsto (fun z ↦ 4 * (x z 2 ^ 2 + x z 3 ^ 2)) (cocompact ℂ) (𝓝 1))
@@ -334,8 +349,9 @@ theorem isClosedEmbedding_sobolevGaugeFixedAdjoint (hx : ContDiff ℝ 1 x)
 
 /-! ### The range and the index -/
 
-/-- A class `L²`-orthogonal to the range of the realization of `L_x*` solves `L_x u = 0` weakly:
-`∫ ⟪u, L_x* η⟫ = 0` for every smooth compactly supported field `η`. -/
+/-- A class $`L^2`-orthogonal to the range of the realization of $`L_x^*` solves $`L_x u = 0`
+weakly: $`\int \langle u, L_x^* \eta \rangle = 0` for every smooth compactly supported field
+{lean}`η`. -/
 private theorem integral_inner_gaugeFixedAdjoint_eq_zero_of_mem_orthogonal (hax : a =ᵐ[μ⊤] x)
     {u : Lp (EuclideanSpace ℝ (Fin 4)) 2 μ⊤} (hu : u ∈ (sobolevGaugeFixedAdjoint a).rangeᗮ)
     {η : ℂ → EuclideanSpace ℝ (Fin 4)} (hη : ContDiff ℝ ∞ η) (hηc : HasCompactSupport η) :
@@ -354,10 +370,10 @@ private theorem integral_inner_gaugeFixedAdjoint_eq_zero_of_mem_orthogonal (hax 
   rw [← h0]
   exact integral_congr_ae (hA.mono fun z hz ↦ by simp only [hz])
 
-/-- **`L_x*` takes values orthogonal to the kernel of `L_x`.** For a continuous field `x` with
-`L∞` class `a`, the range of the realization of `L_x*` is `L²`-orthogonal to the values of the
-kernel of the realization of `L_x`. This is duality,
-`TauCeti.Vortex.inner_sobolevGaugeFixedOperator_sobolevFieldValues`. -/
+/-- *$`L_x^*` takes values orthogonal to the kernel of $`L_x`.* For a continuous field {lean}`x`
+with $`L^\infty` class {lean}`a`, the range of the realization of $`L_x^*` is $`L^2`-orthogonal to
+the values of the kernel of the realization of $`L_x`. This is duality,
+{name}`TauCeti.Vortex.inner_sobolevGaugeFixedOperator_sobolevFieldValues`. -/
 theorem range_sobolevGaugeFixedAdjoint_le_orthogonal (hx : Continuous x) (hax : a =ᵐ[μ⊤] x) :
     (sobolevGaugeFixedAdjoint a).range ≤
       ((sobolevGaugeFixedOperator a).ker.map sobolevFieldValues.toLinearMap)ᗮ := by
@@ -367,10 +383,10 @@ theorem range_sobolevGaugeFixedAdjoint_le_orthogonal (hx : Continuous x) (hax : 
   simp only [SetLike.mem_coe, LinearMap.mem_ker, ContinuousLinearMap.coe_coe] at hy ⊢
   rw [← inner_sobolevGaugeFixedOperator_sobolevFieldValues hx hax, hy, inner_zero_left]
 
-/-- **The range of `L_x*` on `H¹` is the orthogonal complement of the kernel of `L_x`.** At a
-`C¹` vortex `x` with `|α| → 1` at infinity and with `L∞` class `a`, the range of the realization
-of `L_x*` is the `L²`-orthogonal complement of the values of the kernel of the realization of
-`L_x`. -/
+/-- *The range of $`L_x^*` on $`H^1` is the orthogonal complement of the kernel of $`L_x`.* At a
+$`C^1` vortex {lean}`x` with $`|\alpha| \to 1` at infinity and with $`L^\infty` class {lean}`a`, the
+range of the realization of $`L_x^*` is the $`L^2`-orthogonal complement of the values of the kernel
+of the realization of $`L_x`. -/
 theorem range_sobolevGaugeFixedAdjoint (hx : ContDiff ℝ 1 x) (hsol : ∀ z, equation x z = 0)
     (hlim : Tendsto (fun z ↦ 4 * (x z 2 ^ 2 + x z 3 ^ 2)) (cocompact ℂ) (𝓝 1))
     (hax : a =ᵐ[μ⊤] x) :
@@ -405,9 +421,9 @@ theorem range_sobolevGaugeFixedAdjoint (hx : ContDiff ℝ 1 x) (hsol : ∀ z, eq
     ext j
     simp [h₂ j]
 
-/-- **The projection onto the kernel of `L_x` vanishes on `L_x*`.** For a continuous field `x` with
-`L∞` class `a`, the `L²`-orthogonal projection onto the values of the kernel of the realization of
-`L_x` vanishes on the range of the realization of `L_x*`. -/
+/-- *The projection onto the kernel of $`L_x` vanishes on $`L_x^*`.* For a continuous field
+{lean}`x` with $`L^\infty` class {lean}`a`, the $`L^2`-orthogonal projection onto the values of the
+kernel of the realization of $`L_x` vanishes on the range of the realization of $`L_x^*`. -/
 theorem starProjection_sobolevGaugeFixedAdjoint_eq_zero (hx : Continuous x) (hax : a =ᵐ[μ⊤] x)
     [((sobolevGaugeFixedOperator a).ker.map
       sobolevFieldValues.toLinearMap).HasOrthogonalProjection]
@@ -417,13 +433,14 @@ theorem starProjection_sobolevGaugeFixedAdjoint_eq_zero (hx : Continuous x) (hax
   (Submodule.starProjection_apply_eq_zero_iff _).2
     (range_sobolevGaugeFixedAdjoint_le_orthogonal hx hax ⟨η, rfl⟩)
 
-/-- **Coercivity of `L_x` on `H¹` modulo its kernel.** Let `x` be a `C¹` vortex with `|α| → 1` at
-infinity and with `L∞` class `a`, and suppose that `c ∫ |η|² ≤ ∫ |L_x* η|²` for every compactly
-supported `C²` field `η`. Then, with `Π` the `L²`-orthogonal projection onto the values `K` of the
-kernel of the realization of `L_x`, every `u ∈ H¹(ℂ)⁴` satisfies `c ‖u - Π u‖²_{L²} ≤ ‖L_x u‖²`.
-This is the `H¹` form of
-`TauCeti.Vortex.mul_norm_sub_starProjection_sq_le_integral_norm_sq_gaugeFixedOperator`, with the
-same constant. -/
+/-- *Coercivity of $`L_x` on $`H^1` modulo its kernel.* Let {lean}`x` be a $`C^1` vortex with
+$`|\alpha| \to 1` at infinity and with $`L^\infty` class {lean}`a`, and suppose that
+$`c \int |\eta|^2 \le \int |L_x^* \eta|^2` for every compactly supported $`C^2` field $`\eta`. Then,
+with $`\Pi` the $`L^2`-orthogonal projection onto the values $`K` of the kernel of the realization
+of $`L_x`, every $`u \in H^1(\mathbb{C})^4` satisfies $`c \|u - \Pi u\|^2_{L^2} \le \|L_x u\|^2`.
+This is the $`H^1` form of
+{name (scope := "TauCeti.Analysis.PDE.Vortex.Kernel.Coercivity")}`TauCeti.Vortex.mul_norm_sub_starProjection_sq_le_integral_norm_sq_gaugeFixedOperator`,
+with the same constant. -/
 theorem mul_norm_sub_starProjection_sq_le_norm_sobolevGaugeFixedOperator_sq (hx : ContDiff ℝ 1 x)
     (hsol : ∀ z, equation x z = 0)
     (hlim : Tendsto (fun z ↦ 4 * (x z 2 ^ 2 + x z 3 ^ 2)) (cocompact ℂ) (𝓝 1))
@@ -474,11 +491,12 @@ theorem mul_norm_sub_starProjection_sq_le_norm_sobolevGaugeFixedOperator_sq (hx 
     _ = ‖sobolevGaugeFixedOperator a u‖ ^ 2 * (c * ‖sobolevFieldValues η‖ ^ 2) := by ring
     _ ≤ ‖sobolevGaugeFixedOperator a u‖ ^ 2 * ‖w‖ ^ 2 := by gcongr
 
-/-- **The cokernel of `L_x*` on `H¹` is the kernel of `L_x`.** At a `C¹` vortex `x` with
-`|α| → 1` at infinity and with `L∞` class `a`, when the kernel of the realization of `L_x` is
-finite dimensional, the cokernel `L² ⧸ range L_x*` is isomorphic to that kernel, through the
-orthogonal complement of the range (`range_sobolevGaugeFixedAdjoint`). Its inverse sends `y` to the
-class of its values (`sobolevGaugeFixedAdjointCokernelEquiv_symm_apply`). -/
+/-- *The cokernel of $`L_x^*` on $`H^1` is the kernel of $`L_x`.* At a $`C^1` vortex {lean}`x` with
+$`|\alpha| \to 1` at infinity and with $`L^\infty` class {lean}`a`, when the kernel of the
+realization of $`L_x` is finite dimensional, the cokernel $`L^2 / \operatorname{range}(L_x^*)` is
+isomorphic to that kernel, through the orthogonal complement of the range
+({name}`range_sobolevGaugeFixedAdjoint`). Its inverse sends $`y` to the class of its values
+({forward}`sobolevGaugeFixedAdjointCokernelEquiv_symm_apply`). -/
 def sobolevGaugeFixedAdjointCokernelEquiv (hx : ContDiff ℝ 1 x) (hsol : ∀ z, equation x z = 0)
     (hlim : Tendsto (fun z ↦ 4 * (x z 2 ^ 2 + x z 3 ^ 2)) (cocompact ℂ) (𝓝 1))
     (hax : a =ᵐ[μ⊤] x) [FiniteDimensional ℝ (sobolevGaugeFixedOperator a).ker] :
@@ -492,8 +510,8 @@ def sobolevGaugeFixedAdjointCokernelEquiv (hx : ContDiff ℝ 1 x) (hsol : ∀ z,
     ((Submodule.quotientEquivOfIsCompl _ _
       (Submodule.isCompl_orthogonal (K := K)).symm).trans e.symm)
 
-/-- The inverse of `sobolevGaugeFixedAdjointCokernelEquiv` sends an element `y` of the kernel of
-the realization of `L_x` to the class of its values modulo the range of `L_x*`. -/
+/-- The inverse of {name}`sobolevGaugeFixedAdjointCokernelEquiv` sends an element {lean}`y` of the
+kernel of the realization of $`L_x` to the class of its values modulo the range of $`L_x^*`. -/
 theorem sobolevGaugeFixedAdjointCokernelEquiv_symm_apply (hx : ContDiff ℝ 1 x)
     (hsol : ∀ z, equation x z = 0)
     (hlim : Tendsto (fun z ↦ 4 * (x z 2 ^ 2 + x z 3 ^ 2)) (cocompact ℂ) (𝓝 1))
@@ -506,11 +524,12 @@ theorem sobolevGaugeFixedAdjointCokernelEquiv_symm_apply (hx : ContDiff ℝ 1 x)
   rw [LinearEquiv.symm_apply_eq, Submodule.quotEquivOfEq_mk,
     Submodule.coe_equivMapOfInjective_apply, ContinuousLinearMap.coe_coe]
 
-/-- **The realization of `L_x*` on `H¹` is Fredholm** at a `C¹` vortex `x` with `|α| → 1` at
-infinity and with `L∞` class `a`, when the kernel of the realization of `L_x` is finite
-dimensional. Its kernel is trivial (`isClosedEmbedding_sobolevGaugeFixedAdjoint`), and its
-cokernel is finite dimensional because its range is the orthogonal complement of the values of
-that kernel (`range_sobolevGaugeFixedAdjoint`). -/
+/-- *The realization of $`L_x^*` on $`H^1` is Fredholm* at a $`C^1` vortex {lean}`x` with
+$`|\alpha| \to 1` at infinity and with $`L^\infty` class {lean}`a`, when the kernel of the
+realization of $`L_x` is finite dimensional. Its kernel is trivial
+({name}`isClosedEmbedding_sobolevGaugeFixedAdjoint`), and its cokernel is finite dimensional because
+its range is the orthogonal complement of the values of that kernel
+({name}`range_sobolevGaugeFixedAdjoint`). -/
 theorem isFredholm_sobolevGaugeFixedAdjoint (hx : ContDiff ℝ 1 x) (hsol : ∀ z, equation x z = 0)
     (hlim : Tendsto (fun z ↦ 4 * (x z 2 ^ 2 + x z 3 ^ 2)) (cocompact ℂ) (𝓝 1))
     (hax : a =ᵐ[μ⊤] x) [FiniteDimensional ℝ (sobolevGaugeFixedOperator a).ker] :
@@ -518,9 +537,9 @@ theorem isFredholm_sobolevGaugeFixedAdjoint (hx : ContDiff ℝ 1 x) (hsol : ∀ 
   (isClosedEmbedding_sobolevGaugeFixedAdjoint hx hsol hlim hax).isFredholm
     (Module.Finite.equiv (sobolevGaugeFixedAdjointCokernelEquiv hx hsol hlim hax).symm)
 
-/-- **The index of `L_x*` on `H¹` is minus the dimension of the kernel of `L_x`** at a `C¹`
-vortex `x` with `|α| → 1` at infinity and with `L∞` class `a`, when that kernel is finite
-dimensional. -/
+/-- *The index of $`L_x^*` on $`H^1` is minus the dimension of the kernel of $`L_x`* at a $`C^1`
+vortex {lean}`x` with $`|\alpha| \to 1` at infinity and with $`L^\infty` class {lean}`a`, when that
+kernel is finite dimensional. -/
 theorem index_sobolevGaugeFixedAdjoint_eq_neg_finrank_ker_sobolevGaugeFixedOperator
     (hx : ContDiff ℝ 1 x) (hsol : ∀ z, equation x z = 0)
     (hlim : Tendsto (fun z ↦ 4 * (x z 2 ^ 2 + x z 3 ^ 2)) (cocompact ℂ) (𝓝 1))
@@ -530,11 +549,11 @@ theorem index_sobolevGaugeFixedAdjoint_eq_neg_finrank_ker_sobolevGaugeFixedOpera
       (isClosedEmbedding_sobolevGaugeFixedAdjoint hx hsol hlim hax).injective,
     (sobolevGaugeFixedAdjointCokernelEquiv hx hsol hlim hax).finrank_eq]
 
-/-- **The realization of `L_x*` at a plane vortex has index `-2m`.** Let `x` be a continuous plane
-vortex lying in the affine field space `A_m^k` for every `k`, with `L∞` class `a`. Then the
-realization `L_x* : H¹(ℂ)⁴ → L²(ℂ; ℝ⁴)` has index `-2m`: minus the real dimension `2m` of the
-kernel of `L_x`
-(`index_sobolevGaugeFixedAdjoint_eq_neg_finrank_ker_sobolevGaugeFixedOperator`). -/
+/-- *The realization of $`L_x^*` at a plane vortex has index $`-2m`.* Let {lean}`x` be a continuous
+plane vortex lying in the affine field space $`A_m^k` for every $`k`, with $`L^\infty` class
+{lean}`a`. Then the realization $`L_x^* : H^1(\mathbb{C})^4 \to L^2(\mathbb{C}; \mathbb{R}^4)` has
+index $`-2m`: minus the real dimension $`2m` of the kernel of $`L_x`
+({name}`index_sobolevGaugeFixedAdjoint_eq_neg_finrank_ker_sobolevGaugeFixedOperator`). -/
 theorem index_sobolevGaugeFixedAdjoint_eq_neg_two_mul {f : ContDiffBump (0 : ℝ)} {m : ℕ}
     (hx : Continuous x) (hmem : ∀ k : ℕ, x ∈ framedFieldSpace f m k)
     (hsol : ∀ z, equation x z = 0) (hax : a =ᵐ[μ⊤] x) :

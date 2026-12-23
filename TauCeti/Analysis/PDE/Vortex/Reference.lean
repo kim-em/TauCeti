@@ -12,32 +12,39 @@ import TauCeti.Analysis.Calculus.IteratedFDeriv.Homogeneous
 import TauCeti.Analysis.Distribution.TemperateGrowth
 import TauCeti.Analysis.Sobolev.BesselPotential.SmoothMultiplier
 import TauCeti.Analysis.SpecialFunctions.Complex.Arg
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Smooth winding reference fields on the plane
 
-The affine Sobolev space of framed degree-`m` vortex fields is centered at a smooth pair
-which equals `(-i m dθ, exp(i m θ))` outside a disc. Here `referenceConnection` and
-`referenceSection` construct such a pair using a radial cutoff. Connections are actual
-complex-valued real continuous-linear one-forms; their values are purely imaginary.
-The cutoff removes the angular singularity on a neighborhood of the origin.
+The affine Sobolev space of framed degree-$`m` vortex fields is centered at a smooth pair which
+equals $`(-i m \, d\theta, \exp(i m \theta))` outside a disc. Here
+{forward (full := TauCeti.Vortex.referenceConnection)}`referenceConnection` and
+{forward (full := TauCeti.Vortex.referenceSection)}`referenceSection` construct such a pair using a
+radial cutoff. Connections are actual complex-valued real continuous-linear one-forms; their values
+are purely imaginary. The cutoff removes the angular singularity on a neighborhood of the origin.
 
 The end formulas, rotation laws and compact support of changes of cutoff are proved
 explicitly. The latter allows different references to define the same affine Sobolev
 space. These reference pairs are not asserted to solve the vortex equations.
 
-Outside a disc the section is homogeneous of degree `0` and the connection of degree `-1`, so all
-their derivatives are bounded (`exists_norm_iteratedFDeriv_referenceSection_le`,
-`exists_norm_iteratedFDeriv_referenceConnection_le`), and they have temperate growth. Consequently,
-for `1 < p < ∞`, multiplication by the reference section or by a coefficient of the reference
-connection maps each integer-order Bessel-potential space `H^{k,p}(ℂ; F)` into itself
-(`memSobolev_smulLeftCLM_referenceSection`, `memSobolev_smulLeftCLM_referenceConnection_apply`).
-These are the products of reference coefficients with Sobolev increments in the vortex equations
-and gauge action on the affine field space.
+Outside a disc the section is homogeneous of degree $`0` and the connection of degree $`-1`, so all
+their derivatives are bounded
+({forward (full := TauCeti.Vortex.exists_norm_iteratedFDeriv_referenceSection_le)}`exists_norm_iteratedFDeriv_referenceSection_le`,
+{forward (full := TauCeti.Vortex.exists_norm_iteratedFDeriv_referenceConnection_le)}`exists_norm_iteratedFDeriv_referenceConnection_le`),
+and they have temperate growth. Consequently, for $`1 < p < \infty`, multiplication by the reference
+section or by a coefficient of the reference connection maps each integer-order Bessel-potential
+space $`H^{k,p}(\mathbb{C}; F)` into itself
+({forward (full := TauCeti.Vortex.memSobolev_smulLeftCLM_referenceSection)}`memSobolev_smulLeftCLM_referenceSection`,
+{forward (full := TauCeti.Vortex.memSobolev_smulLeftCLM_referenceConnection_apply)}`memSobolev_smulLeftCLM_referenceConnection_apply`).
+These are the products of reference coefficients with Sobolev increments in the vortex equations and
+gauge action on the affine field space.
 
 ## References
 
-* A. Jaffe and C. H. Taubes, *Vortices and Monopoles*, Birkhäuser, 1980.
+* A. Jaffe and C. H. Taubes, _Vortices and Monopoles_, Birkhäuser, 1980.
 -/
 
 public section
@@ -74,13 +81,13 @@ private theorem cutoff_eventuallyEq_zero (f : ContDiffBump (0 : ℝ)) :
   simp only [Function.comp_apply, Pi.one_apply, Pi.pow_apply] at hz
   simp [cutoff, hz]
 
-/-- A globally smooth section equal to the winding phase `(z / ‖z‖)^m` outside a disc.
+/-- A globally smooth section equal to the winding phase $`(z / \|z\|)^m` outside a disc.
 The bump is applied to the squared radius, so the construction is rotation-equivariant. -/
 def referenceSection (f : ContDiffBump (0 : ℝ)) (m : ℕ) (z : ℂ) : ℂ :=
   (cutoff f z : ℂ) * (z / (‖z‖ : ℂ)) ^ m
 
-/-- A globally smooth imaginary connection one-form equal to `-i m dθ` outside a disc,
-where `dθ_z(v) = Im(v / z)`. -/
+/-- A globally smooth imaginary connection one-form equal to $`-i m \, d\theta` outside a disc,
+where $`d\theta_z(v) = \operatorname{Im}(v / z)`. -/
 def referenceConnection (f : ContDiffBump (0 : ℝ)) (m : ℕ) (z : ℂ) : ℂ →L[ℝ] ℂ :=
   (-(m : ℂ) * I * (cutoff f z : ℂ)) •
     ((ofRealCLM.comp imCLM).comp (ContinuousLinearMap.mul ℝ ℂ z⁻¹))
@@ -120,7 +127,7 @@ theorem ne_zero_of_rOut_le_norm_sq (f : ContDiffBump (0 : ℝ)) {z : ℂ} (hz : 
   simp only [norm_zero, ne_eq, OfNat.ofNat_ne_zero, not_false_eq_true, zero_pow] at hz
   exact (f.rOut_pos.trans_le hz).false
 
-/-- The reference connection has the exact angular tail `-i m dθ`. -/
+/-- The reference connection has the exact angular tail $`-i m \, d\theta`. -/
 theorem referenceConnection_eq_angular (f : ContDiffBump (0 : ℝ)) (m : ℕ) {z : ℂ}
     (hz : f.rOut ≤ ‖z‖ ^ 2) (v : ℂ) :
     referenceConnection f m z v = -(m : ℂ) * I * ((v / z).im : ℂ) := by
@@ -175,8 +182,8 @@ theorem norm_referenceSection_le_one (f : ContDiffBump (0 : ℝ)) (m : ℕ) (z :
     exact div_self_le_one _
   simpa using mul_le_mul h₁ h₂ (by positivity) zero_le_one
 
-/-- The modulus defect `1 - ‖α_ref‖` of the reference section is compactly supported: it vanishes
-outside the disc where the cutoff is active. -/
+/-- The modulus defect $`1 - \|\alpha_{\mathrm{ref}}\|` of the reference section is compactly
+supported: it vanishes outside the disc where the cutoff is active. -/
 theorem hasCompactSupport_one_sub_norm_referenceSection (f : ContDiffBump (0 : ℝ)) (m : ℕ) :
     HasCompactSupport fun z ↦ 1 - ‖referenceSection f m z‖ := by
   refine HasCompactSupport.intro (isCompact_closedBall 0 (f.rOut + 1)) fun z hz ↦ ?_
@@ -185,7 +192,7 @@ theorem hasCompactSupport_one_sub_norm_referenceSection (f : ContDiffBump (0 : �
     nlinarith [f.rOut_pos]
   rw [norm_referenceSection f m hz', sub_self]
 
-/-- Rotation of the coordinate multiplies the reference section by the degree-`m` phase. -/
+/-- Rotation of the coordinate multiplies the reference section by the degree-{lean}`m` phase. -/
 theorem referenceSection_mul (f : ContDiffBump (0 : ℝ)) (m : ℕ) {u : ℂ}
     (hu : ‖u‖ = 1) (z : ℂ) :
     referenceSection f m (u * z) = u ^ m * referenceSection f m z := by
@@ -227,14 +234,14 @@ theorem hasCompactSupport_referenceConnection_sub (f g : ContDiffBump (0 : ℝ))
 
 /-! ### Bounded derivatives and Sobolev multiplication -/
 
-/-- The angular connection `-i m dθ` is smooth away from the origin. -/
+/-- The angular connection $`-i m \, d\theta` is smooth away from the origin. -/
 private theorem contDiffOn_angular (m : ℕ) {N : WithTop ℕ∞} :
     ContDiffOn ℝ N (fun z : ℂ ↦ (-(m : ℂ) * I) •
       ((ofRealCLM.comp imCLM).comp (ContinuousLinearMap.mul ℝ ℂ z⁻¹))) {0}ᶜ := fun z hz ↦
   ((contDiffAt_const.clm_comp ((ContinuousLinearMap.mul ℝ ℂ).contDiff.contDiffAt.comp z
     (contDiffAt_inv ℝ hz))).const_smul _).contDiffWithinAt
 
-/-- The angular connection `-i m dθ` is homogeneous of degree `-1`. -/
+/-- The angular connection $`-i m \, d\theta` is homogeneous of degree $`-1`. -/
 private theorem angular_smul (m : ℕ) (t : ℝ) (z : ℂ) :
     (-(m : ℂ) * I) • ((ofRealCLM.comp imCLM).comp (ContinuousLinearMap.mul ℝ ℂ (t • z)⁻¹)) =
       t ^ (-1 : ℤ) • ((-(m : ℂ) * I) •
@@ -243,7 +250,7 @@ private theorem angular_smul (m : ℕ) (t : ℝ) (z : ℂ) :
   simp [real_smul]
   ring
 
-/-- Outside the disc of radius `max 1 f.rOut` the squared radius exceeds `f.rOut`. -/
+/-- Outside the disc of radius {lean}`max 1 f.rOut` the squared radius exceeds {lean}`f.rOut`. -/
 theorem rOut_le_norm_sq (f : ContDiffBump (0 : ℝ)) {z : ℂ} (hz : max 1 f.rOut < ‖z‖) :
     f.rOut ≤ ‖z‖ ^ 2 := by
   have h1 : 1 < ‖z‖ := (le_max_left _ _).trans_lt hz
@@ -268,7 +275,7 @@ theorem exists_norm_iteratedFDeriv_referenceConnection_le (f : ContDiffBump (0 :
   rw [referenceConnection_eq_angular f m (rOut_le_norm_sq f hz)]
   simp [div_eq_mul_inv, mul_comm]
 
-/-- Every iterated derivative of a coefficient `z ↦ a_m(z) v` of the reference connection is
+/-- Every iterated derivative of a coefficient $`z \mapsto a_m(z) v` of the reference connection is
 bounded. -/
 theorem exists_norm_iteratedFDeriv_referenceConnection_apply_le (f : ContDiffBump (0 : ℝ))
     (m n : ℕ) (v : ℂ) :
@@ -286,7 +293,7 @@ theorem hasTemperateGrowth_referenceSection (f : ContDiffBump (0 : ℝ)) (m : �
   .of_norm_iteratedFDeriv_le (contDiff_referenceSection f m)
     (exists_norm_iteratedFDeriv_referenceSection_le f m)
 
-/-- Each coefficient `z ↦ a_m(z) v` of the reference connection has temperate growth. -/
+/-- Each coefficient $`z \mapsto a_m(z) v` of the reference connection has temperate growth. -/
 theorem hasTemperateGrowth_referenceConnection_apply (f : ContDiffBump (0 : ℝ)) (m : ℕ) (v : ℂ) :
     (fun z ↦ referenceConnection f m z v).HasTemperateGrowth :=
   .of_norm_iteratedFDeriv_le
@@ -301,16 +308,16 @@ open scoped SchwartzMap
 variable {F : Type*} [NormedAddCommGroup F] [InnerProductSpace ℂ F] [CompleteSpace F]
   {p : ENNReal} [Fact (1 ≤ p)]
 
-/-- **Multiplication by the reference section preserves `H^{k,p}`**, for `1 < p < ∞` and every
-natural order `k`. -/
+/-- *Multiplication by the reference section preserves $`H^{k,p}`*, for $`1 < p < \infty` and every
+natural order {lean}`k`. -/
 theorem memSobolev_smulLeftCLM_referenceSection (hp : 1 < p) (hp_top : p ≠ ⊤)
     (f : ContDiffBump (0 : ℝ)) (m : ℕ) {k : ℕ} {u : 𝓢'(ℂ, F)} (hu : MemSobolev k p u) :
     MemSobolev k p (smulLeftCLM F (referenceSection f m) u) :=
   hu.smulLeftCLM_of_norm_iteratedFDeriv_le hp hp_top fun n _ ↦
     exists_norm_iteratedFDeriv_referenceSection_le f m n
 
-/-- **Multiplication by a coefficient `z ↦ a_m(z) v` of the reference connection preserves
-`H^{k,p}`**, for `1 < p < ∞` and every natural order `k`. -/
+/-- *Multiplication by a coefficient $`z \mapsto a_m(z) v` of the reference connection preserves
+$`H^{k,p}`*, for $`1 < p < \infty` and every natural order {lean}`k`. -/
 theorem memSobolev_smulLeftCLM_referenceConnection_apply (hp : 1 < p) (hp_top : p ≠ ⊤)
     (f : ContDiffBump (0 : ℝ)) (m : ℕ) (v : ℂ) {k : ℕ} {u : 𝓢'(ℂ, F)} (hu : MemSobolev k p u) :
     MemSobolev k p (smulLeftCLM F (fun z ↦ referenceConnection f m z v) u) :=

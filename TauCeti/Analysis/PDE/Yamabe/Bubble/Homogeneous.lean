@@ -11,21 +11,23 @@ import TauCeti.Analysis.Calculus.IteratedFDeriv.Lp
 import TauCeti.MeasureTheory.Function.Lp.DominatedConvergence
 import TauCeti.Analysis.Sobolev.SmoothCutoff
 
+set_option doc.verso true
+
 /-!
 # Bubbles in the homogeneous Sobolev space
 
-Aubin–Talenti bubbles belong to the native homogeneous space `D1p0 μ ⊤ 2` for every
-additive Haar measure `μ` in every real dimension greater than two. Expanding compactly
+Aubin–Talenti bubbles belong to the native homogeneous space $`D^{1,2}_0(\mu)` for every
+additive Haar measure $`\mu` in every real dimension greater than two. Expanding compactly
 supported cutoffs converge in the
 Dirichlet norm, including in dimensions three and four where the bubble itself need not
-belong to `L²`. The Sobolev embedding of the resulting element is the original bubble.
+belong to $`L^2`. The Sobolev embedding of the resulting element is the original bubble.
 This identifies the explicit extremal profiles with elements of the domain of the sharp
 Sobolev inequality, rather than merely functions with finite formal energy.
 
 ## References
 
-* E. H. Lieb and M. Loss, *Analysis*, 2nd ed., §§8.2–8.3.
-* J. M. Lee and T. H. Parker, *The Yamabe problem*, §3.
+* E. H. Lieb and M. Loss, _Analysis_, 2nd ed., §§8.2–8.3.
+* J. M. Lee and T. H. Parker, _The Yamabe problem_, §3.
 -/
 
 public section
@@ -201,7 +203,7 @@ private theorem exists_bound_fderiv_cutoffBubble (hn : 2 < finrank ℝ E) {t : �
 
 variable [MeasurableSpace E] [BorelSpace E] (μ : Measure E) [μ.IsAddHaarMeasure]
 
-/-- Expanding cutoffs converge in gradient norm without requiring an `L²` norm of the bubble. -/
+/-- Expanding cutoffs converge in gradient norm without requiring an $`L^2` norm of the bubble. -/
 private theorem tendsto_fderiv_cutoffBubble (hn : 2 < finrank ℝ E) {t : ℝ}
     (ht : 0 < t) (b : E) :
     Tendsto (fun n : ℕ ↦ eLpNorm (fderiv ℝ (cutoffBubble t b n) -
@@ -266,7 +268,7 @@ private theorem tendsto_cutoffBubble (hn : 2 < finrank ℝ E) {t : ℝ}
   simpa only [← heq] using h
 
 /-- A bubble admits smooth compactly supported approximations converging simultaneously in
-critical `Lᵖ` and in the Dirichlet seminorm for every additive Haar measure, in every
+critical $`L^p` and in the Dirichlet seminorm for every additive Haar measure, in every
 dimension greater than two. -/
 theorem exists_testFunction_approximation_bubble (hn : 2 < finrank ℝ E) {t : ℝ}
     (ht : 0 < t) (b : E) :
@@ -284,7 +286,7 @@ theorem exists_testFunction_approximation_bubble (hn : 2 < finrank ℝ E) {t : �
 
 /-- Every bubble is represented by an element of the native homogeneous Sobolev space, and
 the recorded gradient is its classical gradient, for every additive Haar measure. In particular
-this includes dimensions three and four, without any `L²` hypothesis on the bubble. -/
+this includes dimensions three and four, without any $`L^2` hypothesis on the bubble. -/
 theorem exists_sobolevEmbeddingL_ae_eq_bubble (hn : 2 < finrank ℝ E) {t : ℝ}
     (ht : 0 < t) (b : E) :
     ∃ u : D1p0 μ (⊤ : Opens E) 2,

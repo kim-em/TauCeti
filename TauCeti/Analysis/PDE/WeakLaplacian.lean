@@ -9,32 +9,40 @@ public import TauCeti.Analysis.PDE.DirichletProblem
 public import Mathlib.Analysis.InnerProductSpace.Laplacian
 import TauCeti.Analysis.InnerProductSpace.Laplacian.Basic
 import TauCeti.Analysis.Sobolev.WeakDeriv.Laplacian
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# Green's identity for `H¹` functions and distributional solutions of Poisson's equation
+# Green's identity for $`H^1` functions and distributional solutions of Poisson's equation
 
-Let `Ω ⊆ ℝⁿ` be open and let `u ∈ H¹(Ω)`. Against a test function `φ` on `Ω`, the energy form of
-`-Δ` is Green's identity `∫_Ω ∇φ · ∇u = -∫ Δφ u`, with no boundary condition on `u`. Since the
-test functions are dense in `H¹₀(Ω)`, a distributional solution `u ∈ H¹(Ω)` of `-Δu = f`, with
-`f ∈ L²(Ω)`, is therefore a weak solution: `∫_Ω ∇v · ∇u = ∫_Ω f v` for every `v ∈ H¹₀(Ω)`.
+Let $`\Omega \subseteq \mathbb{R}^n` be open and let $`u \in H^1(\Omega)`. Against a test function
+$`\varphi` on $`\Omega`, the energy form of $`-\Delta` is Green's identity
+$`\int_{\Omega} \nabla \varphi \cdot \nabla u = -\int \Delta \varphi \, u`, with no boundary
+condition on $`u`. Since the test functions are dense in $`H^1_0(\Omega)`, a distributional solution
+$`u \in H^1(\Omega)` of $`-\Delta u = f`, with $`f \in L^2(\Omega)`, is therefore a weak solution:
+$`\int_{\Omega} \nabla v \cdot \nabla u = \int_{\Omega} f v` for every $`v \in H^1_0(\Omega)`.
 
 ## Main declarations
 
-* `TauCeti.PDE.energyFormH1_one_zero_zero_ofTestFunctionₗ_eq_neg_integral_laplacian_smul`: Green's
-  identity `∫_Ω ∇φ · ∇u = -∫ Δφ u` for `u ∈ H¹(Ω)` and a test function `φ`.
-* `TauCeti.PDE.energyFormH1_one_zero_zero_eq_setIntegral_of_forall_integral_laplacian_smul_eq`:
-  if `u ∈ H¹(Ω)` solves `-Δu = f` in the sense of distributions on `Ω`, with `f ∈ L²(Ω)`, then
-  `∫_Ω ∇v · ∇u = ∫_Ω f v` for every `v ∈ H¹₀(Ω)`.
-* `forall_energyFormH1_one_zero_zero_eq_setIntegral_iff_forall_neg_setIntegral_laplacian_mul_eq`:
-  `u ∈ H¹(Ω)` satisfies `∫_Ω ∇v · ∇u = ∫_Ω f v` for every `v ∈ H¹₀(Ω)` exactly when `-Δu = f`
-  in the sense of distributions on `Ω`.
-* `TauCeti.PDE.isWeakSolutionDirichlet_one_zero_zero_iff_forall_neg_setIntegral_laplacian_mul_eq`:
-  `u ∈ H¹₀(Ω)` is a weak solution of `-Δu = f` exactly when `-Δu = f` in the sense of
-  distributions on `Ω`.
+* {forward}`TauCeti.PDE.energyFormH1_one_zero_zero_ofTestFunctionₗ_eq_neg_integral_laplacian_smul`:
+  Green's identity $`\int_{\Omega} \nabla \varphi \cdot \nabla u = -\int \Delta \varphi \, u` for
+  $`u \in H^1(\Omega)` and a test function $`\varphi`.
+* {forward}`TauCeti.PDE.energyFormH1_one_zero_zero_eq_setIntegral_of_forall_integral_laplacian_smul_eq`:
+  if $`u \in H^1(\Omega)` solves $`-\Delta u = f` in the sense of distributions on $`\Omega`, with
+  $`f \in L^2(\Omega)`, then $`\int_{\Omega} \nabla v \cdot \nabla u = \int_{\Omega} f v` for every
+  $`v \in H^1_0(\Omega)`.
+* {forward (full := TauCeti.PDE.forall_energyFormH1_one_zero_zero_eq_setIntegral_iff_forall_neg_setIntegral_laplacian_mul_eq)}`forall_energyFormH1_one_zero_zero_eq_setIntegral_iff_forall_neg_setIntegral_laplacian_mul_eq`:
+  $`u \in H^1(\Omega)` satisfies $`\int_{\Omega} \nabla v \cdot \nabla u = \int_{\Omega} f v` for
+  every $`v \in H^1_0(\Omega)` exactly when $`-\Delta u = f` in the sense of distributions on
+  $`\Omega`.
+* {forward}`TauCeti.PDE.isWeakSolutionDirichlet_one_zero_zero_iff_forall_neg_setIntegral_laplacian_mul_eq`:
+  $`u \in H^1_0(\Omega)` is a weak solution of $`-\Delta u = f` exactly when $`-\Delta u = f` in the
+  sense of distributions on $`\Omega`.
 
 ## References
 
-* L. C. Evans, *Partial Differential Equations*, 2nd ed., Section 6.1.2 (the weak formulation).
+* L. C. Evans, _Partial Differential Equations_, 2nd ed., Section 6.1.2 (the weak formulation).
 -/
 
 public section
@@ -51,9 +59,10 @@ open scoped Distributions Gradient InnerProductSpace
 variable {ι : Type*} [Fintype ι] {mu : Measure (EuclideanSpace ℝ ι)}
   [mu.IsAddHaarMeasure] {Omega : Opens (EuclideanSpace ℝ ι)} {w : EuclideanSpace ℝ ι → ℝ}
 
-/-- **Green's identity against a test function.** Let `u ∈ H¹(Ω)` agree almost everywhere on `Ω`
-with a function `w`. For a test function `φ` on `Ω`, the energy form of `-Δ` is
-`∫_Ω ∇φ · ∇u = -∫ Δφ w`. No boundary condition is imposed on `u`. -/
+/-- *Green's identity against a test function.* Let $`u \in H^1(\Omega)` agree almost everywhere on
+$`\Omega` with a function {lean}`w`. For a test function {lean}`φ` on $`\Omega`, the energy form of
+$`-\Delta` is $`\int_{\Omega} \nabla \varphi \cdot \nabla u = -\int \Delta \varphi \, w`. No
+boundary condition is imposed on {lean}`u`. -/
 theorem energyFormH1_one_zero_zero_ofTestFunctionₗ_eq_neg_integral_laplacian_smul [DecidableEq ι]
     {u : W1p mu Omega 2} (hu : W1p.value u =ᵐ[mu.restrict Omega] w) (φ : 𝓓(Omega, ℝ)) :
     energyFormH1 (fun _ => 1) 0 0 u (W1p.ofTestFunctionₗ mu Omega 2 φ) =
@@ -67,10 +76,12 @@ theorem energyFormH1_one_zero_zero_ofTestFunctionₗ_eq_neg_integral_laplacian_s
   rw [W1p.gradient_ofTestFunctionₗ, hx]
   exact (EuclideanSpace.inner_eq_star_dotProduct _ _).symm
 
-/-- **Distributional solutions of Poisson's equation are weak solutions.** Let `u ∈ H¹(Ω)` agree
-almost everywhere on `Ω` with a function `w`, and let `f ∈ L²(Ω)`. If `-Δw = f` in the sense of
-distributions on `Ω`, that is `∫ Δφ w = -∫ φ f` for every test function `φ` on `Ω`, then
-`∫_Ω ∇v · ∇u = ∫_Ω f v` for every `v ∈ H¹₀(Ω)`. No boundary condition is imposed on `u`. -/
+/-- *Distributional solutions of Poisson's equation are weak solutions.* Let $`u \in H^1(\Omega)`
+agree almost everywhere on $`\Omega` with a function {lean}`w`, and let $`f \in L^2(\Omega)`. If
+$`-\Delta w = f` in the sense of distributions on $`\Omega`, that is
+$`\int \Delta \varphi \, w = -\int \varphi f` for every test function $`\varphi` on $`\Omega`, then
+$`\int_{\Omega} \nabla v \cdot \nabla u = \int_{\Omega} f v` for every $`v \in H^1_0(\Omega)`. No
+boundary condition is imposed on {lean}`u`. -/
 theorem energyFormH1_one_zero_zero_eq_setIntegral_of_forall_integral_laplacian_smul_eq
     [DecidableEq ι] {u : W1p mu Omega 2} (hu : W1p.value u =ᵐ[mu.restrict Omega] w)
     {f : EuclideanSpace ℝ ι → ℝ} (hf : MemLp f 2 (mu.restrict Omega))
@@ -91,10 +102,11 @@ theorem energyFormH1_one_zero_zero_eq_setIntegral_of_forall_integral_laplacian_s
   · filter_upwards [hF] with x hx
     rw [hx]
 
-/-- **Weak and distributional solutions of Poisson's equation agree.** For `u ∈ H¹(Ω)` and
-`f ∈ L²(Ω)`, the weak equation `∫_Ω ∇v · ∇u = ∫_Ω f v` holds for every `v ∈ H¹₀(Ω)` exactly when
-`-Δu = f` in the sense of distributions on `Ω`, that is `-∫_Ω Δφ u = ∫_Ω f φ` for every test
-function `φ` on `Ω`. No boundary condition is imposed on `u`. -/
+/-- *Weak and distributional solutions of Poisson's equation agree.* For $`u \in H^1(\Omega)` and
+$`f \in L^2(\Omega)`, the weak equation $`\int_{\Omega} \nabla v \cdot \nabla u = \int_{\Omega} f v`
+holds for every $`v \in H^1_0(\Omega)` exactly when $`-\Delta u = f` in the sense of distributions
+on $`\Omega`, that is $`-\int_{\Omega} \Delta \varphi \, u = \int_{\Omega} f \varphi` for every test
+function $`\varphi` on $`\Omega`. No boundary condition is imposed on {lean}`u`. -/
 theorem forall_energyFormH1_one_zero_zero_eq_setIntegral_iff_forall_neg_setIntegral_laplacian_mul_eq
     [DecidableEq ι] (f : Lp ℝ 2 (mu.restrict Omega)) (u : W1p mu Omega 2) :
     (∀ v : W1p0 mu Omega 2, energyFormH1 (fun _ => 1) 0 0 u (v : W1p mu Omega 2) =
@@ -111,10 +123,11 @@ theorem forall_energyFormH1_one_zero_zero_eq_setIntegral_iff_forall_neg_setInteg
         hx (φ.tsupport_subset (tsupport_laplacian_subset _ h')), zero_smul]]
   simp_rw [smul_eq_mul]
 
-/-- **Weak and distributional solutions of Poisson's equation agree on `H¹₀(Ω)`.** For
-`u ∈ H¹₀(Ω)` and `f ∈ L²(Ω)`, `u` is a weak solution of `-Δu = f` with Dirichlet boundary
-condition exactly when `-Δu = f` in the sense of distributions on `Ω`, that is
-`-∫_Ω Δφ u = ∫_Ω f φ` for every test function `φ` on `Ω`. -/
+/-- *Weak and distributional solutions of Poisson's equation agree on $`H^1_0(\Omega)`.* For
+$`u \in H^1_0(\Omega)` and $`f \in L^2(\Omega)`, {lean}`u` is a weak solution of $`-\Delta u = f`
+with Dirichlet boundary condition exactly when $`-\Delta u = f` in the sense of distributions on
+$`\Omega`, that is $`-\int_{\Omega} \Delta \varphi \, u = \int_{\Omega} f \varphi` for every test
+function $`\varphi` on $`\Omega`. -/
 theorem isWeakSolutionDirichlet_one_zero_zero_iff_forall_neg_setIntegral_laplacian_mul_eq
     [DecidableEq ι] (f : Lp ℝ 2 (mu.restrict Omega)) (u : W1p0 mu Omega 2) :
     IsWeakSolutionDirichlet (fun _ => 1) 0 0 f u ↔

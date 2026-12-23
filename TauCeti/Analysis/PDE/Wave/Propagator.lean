@@ -13,90 +13,104 @@ import TauCeti.Analysis.SpecialFunctions.Trigonometric.Sinc
 import TauCeti.MeasureTheory.Function.Holder
 import TauCeti.MeasureTheory.Function.Lp.Star
 import TauCeti.MeasureTheory.Integral.Prod.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# The wave propagators `cos(tD)` and `D⁻¹ sin(tD)` on `L²`
+# The wave propagators $`\cos(tD)` and $`D^{-1} \sin(tD)` on $`L^2`
 
-On a finite-dimensional real inner product space `E`, let `D = √(-Δ)` be the Fourier multiplier
-with symbol `TauCeti.sqrtNegLaplacianSymbol`, `ξ ↦ 2π ‖ξ‖`. The solution of the wave equation
-`∂ₜ²u = Δu` with initial data `u(0) = f` and `∂ₜu(0) = g` is
+On a finite-dimensional real inner product space $`E`, let $`D = \sqrt{-\Delta}` be the Fourier
+multiplier with symbol {name}`TauCeti.sqrtNegLaplacianSymbol`, $`\xi \mapsto 2\pi \|\xi\|`. The
+solution of the wave equation $`\partial_t^2 u = \Delta u` with initial data $`u(0) = f` and
+$`\partial_t u(0) = g` is
 
-`u(t) = cos(tD) f + D⁻¹ sin(tD) g`.
+$`u(t) = \cos(tD) f + D^{-1} \sin(tD) g`.
 
 Both operators are Fourier multipliers with bounded real symbols:
 
-* `cos(tD)` (`TauCeti.waveCosPropagator`) has the symbol `cos(2π t ‖ξ‖)`
-  (`TauCeti.waveCosSymbol`), bounded by `1`;
-* `D⁻¹ sin(tD)` (`TauCeti.waveSinPropagator`) has the symbol `sin(2π t ‖ξ‖) / (2π ‖ξ‖)`, whose value
-  at `ξ = 0` is its limit `t` (`TauCeti.waveSinSymbol`, written with `Real.sinc`), bounded by
-  `|t|`.
+* $`\cos(tD)` ({forward}`TauCeti.waveCosPropagator`) has the symbol $`\cos(2\pi t \|\xi\|)`
+  ({forward}`TauCeti.waveCosSymbol`), bounded by $`1`;
+* $`D^{-1} \sin(tD)` ({forward}`TauCeti.waveSinPropagator`) has the symbol
+  $`\sin(2\pi t \|\xi\|) / (2\pi \|\xi\|)`, whose value at $`\xi = 0` is its limit $`t`
+  ({forward}`TauCeti.waveSinSymbol`, written with {name}`Real.sinc`), bounded by $`|t|`.
 
-So, unlike `D` itself, both are bounded operators on `L²(E, F)` for every `t`, and no regularity
-of the data is needed to form `u(t)`. In terms of the half-wave propagators `W±(t) = exp(±itD)`,
-`cos(tD) = (W₊(t) + W₋(t)) / 2` (`TauCeti.waveCosPropagator_eq_halfWavePropagator`).
+So, unlike $`D` itself, both are bounded operators on $`L^2(E, F)` for every $`t`, and no regularity
+of the data is needed to form $`u(t)`. In terms of the half-wave propagators
+$`W_\pm(t) = \exp(\pm itD)`, $`\cos(tD) = (W_+(t) + W_-(t)) / 2`
+({forward}`TauCeti.waveCosPropagator_eq_halfWavePropagator`).
 
-The time derivatives are computed at every frequency and passed to `L²` by dominated convergence
-(`MeasureTheory.Lp.hasDerivAt_fourierMultiplierCLM_toLp_apply`):
+The time derivatives are computed at every frequency and passed to $`L^2` by dominated convergence
+({name}`MeasureTheory.Lp.hasDerivAt_fourierMultiplierCLM_toLp_apply`):
 
-* `∂ₜ (D⁻¹ sin(tD) g) = cos(tD) g` for every `g ∈ L²`
-  (`TauCeti.hasDerivAt_waveSinPropagator_apply`), since `∂ₜ (sin(tω) / ω) = cos(tω)` and
-  `t ↦ sin(tω) / ω` is `1`-Lipschitz;
-* `∂ₜ (cos(tD) f) = D⁻¹ sin(tD) Δf` when the distributional Laplacian `Δf` lies in `L²`
-  (`TauCeti.hasDerivAt_waveCosPropagator_apply`), since `∂ₜ cos(tω) = -ω² sin(tω) / ω`, and
-  `-ω²` is the symbol of `Δ`.
+* $`\partial_t (D^{-1} \sin(tD) g) = \cos(tD) g` for every $`g \in L^2`
+  ({forward}`TauCeti.hasDerivAt_waveSinPropagator_apply`), since
+  $`\partial_t (\sin(t\omega) / \omega) = \cos(t\omega)` and $`t \mapsto \sin(t\omega) / \omega` is
+  $`1`-Lipschitz;
+* $`\partial_t (\cos(tD) f) = D^{-1} \sin(tD) \Delta f` when the distributional Laplacian
+  $`\Delta f` lies in $`L^2` ({forward}`TauCeti.hasDerivAt_waveCosPropagator_apply`), since
+  $`\partial_t \cos(t\omega) = -\omega^2 \sin(t\omega) / \omega`, and $`-\omega^2` is the symbol of
+  $`\Delta`.
 
-Both operators commute with `Δ` (`TauCeti.laplacian_waveCosPropagator_apply`,
-`TauCeti.laplacian_waveSinPropagator_apply`). These are the facts from which
-`TauCeti.Analysis.PDE.Wave.Energy` builds strong solutions of the wave equation, their energy
-identity and Duhamel's formula.
+Both operators commute with $`\Delta` ({forward}`TauCeti.laplacian_waveCosPropagator_apply`,
+{forward}`TauCeti.laplacian_waveSinPropagator_apply`). These are the facts from which
+{module -checked}`TauCeti.Analysis.PDE.Wave.Energy` builds strong solutions of the wave equation,
+their energy identity and Duhamel's formula.
 
 ## Main declarations
 
-* `TauCeti.waveCosSymbol`, `TauCeti.waveSinSymbol`: the symbols, with
-  `TauCeti.sqrtNegLaplacianSymbol_mul_waveSinSymbol`: `2π ‖ξ‖ · sin(2π t ‖ξ‖) / (2π ‖ξ‖) =
-  sin(2π t ‖ξ‖)`.
-* `TauCeti.integrable_waveCosSymbol_smul`, `TauCeti.integrable_waveSinSymbol_smul`: both symbols
-  are bounded, so multiplying by them preserves integrability.
-* `TauCeti.waveCosPropagator`, `TauCeti.waveSinPropagator`: the operators on `L²(E, F)`, with
-  their Fourier-side description, their values at `t = 0` and their norm bounds. Both commute with
-  every `L²` Fourier multiplier (`TauCeti.fourierMultiplierCLM_waveCosPropagator_apply`,
-  `TauCeti.fourierMultiplierCLM_waveSinPropagator_apply`).
-* `TauCeti.isSelfAdjoint_waveCosPropagator`, `TauCeti.isSelfAdjoint_waveSinPropagator`: both
-  operators are self-adjoint, since their symbols are real.
-* `TauCeti.waveSinPropagator_sub`, `TauCeti.waveCosPropagator_sub_apply`: the subtraction
-  formulas `D⁻¹ sin((t - s)D) = D⁻¹ sin(tD) cos(sD) - cos(tD) D⁻¹ sin(sD)` and, on the domain of
-  the Laplacian, `cos((t - s)D) φ = cos(sD) cos(tD) φ - D⁻¹ sin(sD) D⁻¹ sin(tD) Δφ`.
-* `TauCeti.waveSinPropagator_neg`, `TauCeti.waveCosPropagator_neg`: `D⁻¹ sin(tD)` is odd in `t`
-  and `cos(tD)` is even.
-* `TauCeti.waveCosPropagator_eq_halfWavePropagator`: `cos(tD) = (W₊(t) + W₋(t)) / 2`, so
-  `(t, f) ↦ cos(tD) f` is jointly continuous (`TauCeti.continuous_waveCosPropagator_uncurry`).
-* `TauCeti.norm_waveSinPropagator_sub_le`: `t ↦ D⁻¹ sin(tD)` is `1`-Lipschitz in operator norm,
-  and `TauCeti.continuous_waveSinPropagator_uncurry`: `(t, g) ↦ D⁻¹ sin(tD) g` is jointly
-  continuous. Hence the retarded integrand `(t, s) ↦ D⁻¹ sin((t - s)D) G(s)` is almost everywhere
-  strongly measurable whenever `G` is, jointly
-  (`TauCeti.aestronglyMeasurable_waveSinPropagator_sub_prod`) and at each fixed `t`
-  (`MeasureTheory.AEStronglyMeasurable.waveSinPropagator_sub_apply`), so is the retarded Duhamel
-  integral `t ↦ ∫_{s < t} D⁻¹ sin((t - s)D) G(s) ds`
-  (`TauCeti.aestronglyMeasurable_setIntegral_Iio_waveSinPropagator_sub`), and, for fixed `t`, the
-  integrand `τ ↦ D⁻¹ sin((t - τ)D) G(τ)` is integrable between `t₀` and `t` whenever `G` is
-  (`IntervalIntegrable.waveSinPropagator_sub_apply`). For continuous `G` the retarded integrands
-  `(t, s) ↦ cos((t - s)D) G(s)` and `(t, s) ↦ D⁻¹ sin((t - s)D) G(s)` are jointly continuous
-  (`TauCeti.continuous_waveCosPropagator_sub_prod`,
-  `TauCeti.continuous_waveSinPropagator_sub_prod`).
-* `TauCeti.norm_waveSinPropagator_sub_apply_le`: `‖D⁻¹ sin((t - s)D) g‖ ≤ |t| ‖g‖ +
-  ‖D⁻¹ sin(sD) g‖`, so the retarded integrand `s ↦ D⁻¹ sin((t - s)D) G(s)` is integrable on the
-  whole line whenever `G` and `s ↦ D⁻¹ sin(sD) G(s)` are
-  (`TauCeti.integrable_waveSinPropagator_sub_apply`): the retarded integral exists. In particular
-  it exists for `G` integrable on `[0, T]` and restricted to `[0, T]`
-  (`TauCeti.integrable_waveSinPropagator_sub_apply_indicator_Icc`).
-* `TauCeti.hasDerivAt_waveSinPropagator_apply`, `TauCeti.hasDerivAt_waveCosPropagator_apply`:
-  the time derivatives.
+* {forward}`TauCeti.waveCosSymbol`, {forward}`TauCeti.waveSinSymbol`: the symbols, with
+  {forward}`TauCeti.sqrtNegLaplacianSymbol_mul_waveSinSymbol`:
+  $`2\pi \|\xi\| \cdot \sin(2\pi t \|\xi\|) / (2\pi \|\xi\|) = \sin(2\pi t \|\xi\|)`.
+* {forward}`TauCeti.integrable_waveCosSymbol_smul`,
+  {forward}`TauCeti.integrable_waveSinSymbol_smul`: both symbols are bounded, so multiplying by them
+  preserves integrability.
+* {forward}`TauCeti.waveCosPropagator`, {forward}`TauCeti.waveSinPropagator`: the operators on
+  $`L^2(E, F)`, with their Fourier-side description, their values at $`t = 0` and their norm bounds.
+  Both commute with every $`L^2` Fourier multiplier
+  ({forward}`TauCeti.fourierMultiplierCLM_waveCosPropagator_apply`,
+  {forward}`TauCeti.fourierMultiplierCLM_waveSinPropagator_apply`).
+* {forward}`TauCeti.isSelfAdjoint_waveCosPropagator`,
+  {forward}`TauCeti.isSelfAdjoint_waveSinPropagator`: both operators are self-adjoint, since their
+  symbols are real.
+* {forward}`TauCeti.waveSinPropagator_sub`, {forward}`TauCeti.waveCosPropagator_sub_apply`: the
+  subtraction formulas
+  $`D^{-1} \sin((t - s)D) = D^{-1} \sin(tD) \cos(sD) - \cos(tD) D^{-1} \sin(sD)` and, on the domain
+  of the Laplacian,
+  $`\cos((t - s)D) \varphi = \cos(sD) \cos(tD) \varphi - D^{-1} \sin(sD) D^{-1} \sin(tD) \Delta\varphi`.
+* {forward}`TauCeti.waveSinPropagator_neg`, {forward}`TauCeti.waveCosPropagator_neg`:
+  $`D^{-1} \sin(tD)` is odd in $`t` and $`\cos(tD)` is even.
+* {forward}`TauCeti.waveCosPropagator_eq_halfWavePropagator`: $`\cos(tD) = (W_+(t) + W_-(t)) / 2`,
+  so $`(t, f) \mapsto \cos(tD) f` is jointly continuous
+  ({forward}`TauCeti.continuous_waveCosPropagator_uncurry`).
+* {forward}`TauCeti.norm_waveSinPropagator_sub_le`: $`t \mapsto D^{-1} \sin(tD)` is $`1`-Lipschitz
+  in operator norm, and {forward}`TauCeti.continuous_waveSinPropagator_uncurry`:
+  $`(t, g) \mapsto D^{-1} \sin(tD) g` is jointly continuous. Hence the retarded integrand
+  $`(t, s) \mapsto D^{-1} \sin((t - s)D) G(s)` is almost everywhere strongly measurable whenever
+  $`G` is, jointly ({forward}`TauCeti.aestronglyMeasurable_waveSinPropagator_sub_prod`) and at each
+  fixed $`t` ({forward}`MeasureTheory.AEStronglyMeasurable.waveSinPropagator_sub_apply`), so is the
+  retarded Duhamel integral $`t \mapsto \int_{s < t} D^{-1} \sin((t - s)D) G(s) ds`
+  ({forward}`TauCeti.aestronglyMeasurable_setIntegral_Iio_waveSinPropagator_sub`), and, for fixed
+  $`t`, the integrand $`\tau \mapsto D^{-1} \sin((t - \tau)D) G(\tau)` is integrable between $`t_0`
+  and $`t` whenever $`G` is ({forward}`IntervalIntegrable.waveSinPropagator_sub_apply`). For
+  continuous $`G` the retarded integrands $`(t, s) \mapsto \cos((t - s)D) G(s)` and
+  $`(t, s) \mapsto D^{-1} \sin((t - s)D) G(s)` are jointly continuous
+  ({forward}`TauCeti.continuous_waveCosPropagator_sub_prod`,
+  {forward}`TauCeti.continuous_waveSinPropagator_sub_prod`).
+* {forward}`TauCeti.norm_waveSinPropagator_sub_apply_le`:
+  $`\|D^{-1} \sin((t - s)D) g\| \le |t| \|g\| + \|D^{-1} \sin(sD) g\|`, so the retarded integrand
+  $`s \mapsto D^{-1} \sin((t - s)D) G(s)` is integrable on the whole line whenever $`G` and
+  $`s \mapsto D^{-1} \sin(sD) G(s)` are ({forward}`TauCeti.integrable_waveSinPropagator_sub_apply`):
+  the retarded integral exists. In particular it exists for $`G` integrable on $`[0, T]` and
+  restricted to $`[0, T]` ({forward}`TauCeti.integrable_waveSinPropagator_sub_apply_indicator_Icc`).
+* {forward}`TauCeti.hasDerivAt_waveSinPropagator_apply`,
+  {forward}`TauCeti.hasDerivAt_waveCosPropagator_apply`: the time derivatives.
 
 ## References
 
-* T. Tao, *Nonlinear Dispersive Equations: Local and Global Analysis*, CBMS Regional Conference
+* T. Tao, _Nonlinear Dispersive Equations: Local and Global Analysis_, CBMS Regional Conference
   Series in Mathematics 106, AMS, 2006, Section 2.3.
-* L. C. Evans, *Partial Differential Equations*, 2nd ed., Section 4.3.1 (the wave equation by
+* L. C. Evans, _Partial Differential Equations_, 2nd ed., Section 4.3.1 (the wave equation by
   Fourier transform).
 -/
 
@@ -113,7 +127,7 @@ section Symbol
 
 variable {E : Type*} [NormedAddCommGroup E]
 
-/-- The symbol `cos(2π t ‖ξ‖)` of `cos(tD)`, `D = √(-Δ)`. -/
+/-- The symbol $`\cos(2\pi t \|\xi\|)` of $`\cos(tD)`, $`D = \sqrt{-\Delta}`. -/
 def waveCosSymbol (t : ℝ) (ξ : E) : ℂ :=
   Real.cos (t * sqrtNegLaplacianSymbol ξ)
 
@@ -121,8 +135,9 @@ theorem waveCosSymbol_apply (t : ℝ) (ξ : E) :
     waveCosSymbol t ξ = Real.cos (t * sqrtNegLaplacianSymbol ξ) :=
   (rfl)
 
-/-- The symbol `sin(2π t ‖ξ‖) / (2π ‖ξ‖)` of `D⁻¹ sin(tD)`, `D = √(-Δ)`, written as
-`t sinc(2π t ‖ξ‖)`, so that its value at `ξ = 0` is its limit `t`. -/
+/-- The symbol $`\sin(2\pi t \|\xi\|) / (2\pi \|\xi\|)` of $`D^{-1} \sin(tD)`,
+$`D = \sqrt{-\Delta}`, written as $`t \operatorname{sinc}(2\pi t \|\xi\|)`, so that its value at
+$`\xi = 0` is its limit {lean}`t`. -/
 def waveSinSymbol (t : ℝ) (ξ : E) : ℂ :=
   t * Real.sinc (t * sqrtNegLaplacianSymbol ξ)
 
@@ -138,7 +153,9 @@ theorem waveCosSymbol_zero (ξ : E) : waveCosSymbol 0 ξ = 1 := by
 theorem waveSinSymbol_zero (ξ : E) : waveSinSymbol 0 ξ = 0 := by
   simp [waveSinSymbol_apply]
 
-/-- `ω · sin(tω) / ω = sin(tω)` for the frequency `ω = 2π ‖ξ‖`, including at `ξ = 0`. -/
+/-- $`\omega \cdot \sin(t\omega) / \omega = \sin(t\omega)` for the frequency
+$`\omega = 2\pi \|\xi\|`, including at $`\xi = 0`.
+-/
 theorem sqrtNegLaplacianSymbol_mul_waveSinSymbol (t : ℝ) (ξ : E) :
     (sqrtNegLaplacianSymbol ξ : ℂ) * waveSinSymbol t ξ =
       Real.sin (t * sqrtNegLaplacianSymbol ξ) := by
@@ -157,7 +174,7 @@ theorem norm_waveSinSymbol_le (t : ℝ) (ξ : E) : ‖waveSinSymbol t ξ‖ ≤ 
   rw [waveSinSymbol_apply, ← Complex.ofReal_mul, Complex.norm_real, Real.norm_eq_abs, abs_mul]
   exact mul_le_of_le_one_right (abs_nonneg t) (Real.abs_sinc_le_one _)
 
-/-- `∂ₜ (sin(tω) / ω) = cos(tω)`. -/
+/-- $`\partial_t (\sin(t\omega) / \omega) = \cos(t\omega)`. -/
 theorem hasDerivAt_waveSinSymbol (t : ℝ) (ξ : E) :
     HasDerivAt (fun s ↦ waveSinSymbol s ξ) (waveCosSymbol t ξ) t := by
   simp only [waveSinSymbol_apply, waveCosSymbol_apply, ← Complex.ofReal_mul]
@@ -175,7 +192,8 @@ theorem hasDerivAt_waveSinSymbol (t : ℝ) (ξ : E) :
     convert (hasDerivAt_mul_const ω (x := t)).sin.div_const ω using 1
     field_simp
 
-/-- `∂ₜ cos(tω) = -ω² · sin(tω) / ω`, where `-ω² = -4π² ‖ξ‖²` is the symbol of `Δ`. -/
+/-- $`\partial_t \cos(t\omega) = -\omega^2 \cdot \sin(t\omega) / \omega`, where
+$`-\omega^2 = -4\pi^2 \|\xi\|^2` is the symbol of $`\Delta`. -/
 theorem hasDerivAt_waveCosSymbol (t : ℝ) (ξ : E) :
     HasDerivAt (fun s ↦ waveCosSymbol s ξ) (laplacianSymbol ξ * waveSinSymbol t ξ) t := by
   have h : (laplacianSymbol ξ : ℂ) * waveSinSymbol t ξ =
@@ -187,7 +205,7 @@ theorem hasDerivAt_waveCosSymbol (t : ℝ) (ξ : E) :
   simp only [waveCosSymbol_apply, h]
   exact (((hasDerivAt_id t).mul_const _).cos.congr_deriv (by simp)).ofReal_comp
 
-/-- `t ↦ sin(tω) / ω` is `1`-Lipschitz, uniformly in `ξ`. -/
+/-- $`t \mapsto \sin(t\omega) / \omega` is $`1`-Lipschitz, uniformly in {lean}`ξ`. -/
 theorem norm_waveSinSymbol_sub_le (s t : ℝ) (ξ : E) :
     ‖waveSinSymbol s ξ - waveSinSymbol t ξ‖ ≤ |s - t| := by
   have := (convex_univ : Convex ℝ (Set.univ : Set ℝ)).norm_image_sub_le_of_norm_hasDerivWithin_le
@@ -195,7 +213,7 @@ theorem norm_waveSinSymbol_sub_le (s t : ℝ) (ξ : E) :
     (fun τ _ ↦ norm_waveCosSymbol_le τ ξ) (Set.mem_univ t) (Set.mem_univ s)
   rwa [one_mul, Real.norm_eq_abs] at this
 
-/-- The variation of `t ↦ cos(tω)` is at most `ω² (|s| + |t|) |s - t|`. -/
+/-- The variation of $`t \mapsto \cos(t\omega)` is at most $`\omega^2 (|s| + |t|) |s - t|`. -/
 theorem norm_waveCosSymbol_sub_le (s t : ℝ) (ξ : E) :
     ‖waveCosSymbol s ξ - waveCosSymbol t ξ‖ ≤
       ‖(laplacianSymbol ξ : ℂ)‖ * (|s| + |t|) * |s - t| := by
@@ -220,7 +238,7 @@ theorem continuous_waveSinSymbol (t : ℝ) : Continuous (waveSinSymbol (E := E) 
   continuous_const.mul (Complex.continuous_ofReal.comp
     (Real.continuous_sinc.comp (continuous_const.mul sqrtNegLaplacianSymbol.continuous)))
 
-/-- The symbol of `cos(tD)` is jointly continuous in time and frequency. -/
+/-- The symbol of $`\cos(tD)` is jointly continuous in time and frequency. -/
 theorem continuous_waveCosSymbol_uncurry :
     Continuous (Function.uncurry (waveCosSymbol (E := E))) := by
   have h : Function.uncurry (waveCosSymbol (E := E)) = fun p : ℝ × E ↦
@@ -231,7 +249,7 @@ theorem continuous_waveCosSymbol_uncurry :
   exact Complex.continuous_ofReal.comp (Real.continuous_cos.comp (continuous_fst.mul
     (sqrtNegLaplacianSymbol.continuous.comp continuous_snd)))
 
-/-- The symbol of `D⁻¹ sin(tD)` is jointly continuous in time and frequency. -/
+/-- The symbol of $`D^{-1} \sin(tD)` is jointly continuous in time and frequency. -/
 theorem continuous_waveSinSymbol_uncurry :
     Continuous (Function.uncurry (waveSinSymbol (E := E))) := by
   have h : Function.uncurry (waveSinSymbol (E := E)) = fun p : ℝ × E ↦
@@ -253,21 +271,21 @@ theorem norm_waveSinSymbol_smul_le {F : Type*} [NormedAddCommGroup F] [NormedSpa
   rw [norm_smul]
   exact mul_le_mul_of_nonneg_right (norm_waveSinSymbol_le t ξ) (norm_nonneg _)
 
-/-- Multiplying an integrable function by the symbol of `cos(tD)` keeps it integrable. -/
+/-- Multiplying an integrable function by the symbol of $`\cos(tD)` keeps it integrable. -/
 theorem integrable_waveCosSymbol_smul {F : Type*} [NormedAddCommGroup F] [NormedSpace ℂ F]
     [MeasurableSpace E] [OpensMeasurableSpace E] {μ : Measure E} {a : E → F}
     (ha : Integrable a μ) (t : ℝ) : Integrable (fun ξ ↦ waveCosSymbol t ξ • a ξ) μ :=
   ha.bdd_smul 1 (continuous_waveCosSymbol t).aestronglyMeasurable
     (ae_of_all _ (norm_waveCosSymbol_le t))
 
-/-- Multiplying an integrable function by the symbol of `D⁻¹ sin(tD)` keeps it integrable. -/
+/-- Multiplying an integrable function by the symbol of $`D^{-1} \sin(tD)` keeps it integrable. -/
 theorem integrable_waveSinSymbol_smul {F : Type*} [NormedAddCommGroup F] [NormedSpace ℂ F]
     [MeasurableSpace E] [OpensMeasurableSpace E] {μ : Measure E} {a : E → F}
     (ha : Integrable a μ) (t : ℝ) : Integrable (fun ξ ↦ waveSinSymbol t ξ • a ξ) μ :=
   ha.bdd_smul |t| (continuous_waveSinSymbol t).aestronglyMeasurable
     (ae_of_all _ (norm_waveSinSymbol_le t))
 
-/-- `cos x = (e^{ix} + e^{-ix}) / 2` for the half-wave phases `x = ±2π t ‖ξ‖`. -/
+/-- $`\cos x = (e^{ix} + e^{-ix}) / 2` for the half-wave phases $`x = \pm2\pi t \|\xi\|`. -/
 theorem waveCosSymbol_eq_phaseSymbol (t : ℝ) (ξ : E) :
     waveCosSymbol t ξ = 2⁻¹ * (phaseSymbol sqrtNegLaplacianSymbol t ξ +
       phaseSymbol sqrtNegLaplacianSymbol (-t) ξ) := by
@@ -276,17 +294,19 @@ theorem waveCosSymbol_eq_phaseSymbol (t : ℝ) (ξ : E) :
   push_cast
   ring_nf
 
-/-- The subtraction formula `(t - s) sinc ((t - s) a) = t sinc (t a) cos (s a) -
-cos (t a) s sinc (s a)` for the symbol of `D⁻¹ sin(tD)`, `a = 2π ‖ξ‖`. For `a ≠ 0` it reads
-`sin((t - s) a) / a = sin(t a) cos(s a) / a - cos(t a) sin(s a) / a`. -/
+/-- The subtraction formula
+$`(t - s) \operatorname{sinc}((t - s) a) = t \operatorname{sinc}(t a) \cos(s a) - \cos(t a) s \operatorname{sinc}(s a)`
+for the symbol of $`D^{-1} \sin(tD)`, $`a = 2\pi \|\xi\|`. For $`a \ne 0` it reads
+$`\sin((t - s) a) / a = \sin(t a) \cos(s a) / a - \cos(t a) \sin(s a) / a`. -/
 theorem waveSinSymbol_sub (s t : ℝ) (ξ : E) :
     waveSinSymbol (t - s) ξ =
       waveSinSymbol t ξ * waveCosSymbol s ξ - waveCosSymbol t ξ * waveSinSymbol s ξ := by
   simp only [waveSinSymbol_apply, waveCosSymbol_apply]
   exact_mod_cast congrArg Complex.ofReal (Real.sub_mul_sinc_sub_mul (sqrtNegLaplacianSymbol ξ) s t)
 
-/-- The subtraction formula `cos((t - s) a) = cos(s a) cos(t a) + a² s sinc (s a) t sinc (t a)`
-for the symbol of `cos(tD)`, `a = 2π ‖ξ‖`, with `-a²` the symbol of the Laplacian. -/
+/-- The subtraction formula
+$`\cos((t - s) a) = \cos(s a) \cos(t a) + a^2 s \operatorname{sinc}(s a) t \operatorname{sinc}(t a)`
+for the symbol of $`\cos(tD)`, $`a = 2\pi \|\xi\|`, with $`-a^2` the symbol of the Laplacian. -/
 theorem waveCosSymbol_sub (s t : ℝ) (ξ : E) :
     waveCosSymbol (t - s) ξ = waveCosSymbol s ξ * waveCosSymbol t ξ -
       waveSinSymbol s ξ * waveSinSymbol t ξ * (laplacianSymbol ξ : ℂ) := by
@@ -312,16 +332,16 @@ theorem memLp_waveSinSymbol (t : ℝ) : MemLp (waveSinSymbol (E := E) t) ∞ vol
     (Eventually.of_forall fun ξ ↦ norm_waveSinSymbol_le t ξ)
 
 variable (F) in
-/-- The operator `cos(tD)` on `L²(E, F)`, `D = √(-Δ)`: the Fourier multiplier with symbol
-`cos(2π t ‖ξ‖)`. -/
+/-- The operator $`\cos(tD)` on $`L^2(E, F)`, $`D = \sqrt{-\Delta}`: the Fourier multiplier with
+symbol $`\cos(2\pi t \|\xi\|)`. -/
 def waveCosPropagator (t : ℝ) :
     Lp F 2 (volume : Measure E) →L[ℂ] Lp F 2 (volume : Measure E) :=
   Lp.fourierMultiplierCLM F ((memLp_waveCosSymbol t).toLp _)
 
 variable (F) in
-/-- The operator `D⁻¹ sin(tD)` on `L²(E, F)`, `D = √(-Δ)`: the Fourier multiplier with symbol
-`sin(2π t ‖ξ‖) / (2π ‖ξ‖)`, which takes the value `t` at `ξ = 0`. It is bounded although `D⁻¹`
-is not. -/
+/-- The operator $`D^{-1} \sin(tD)` on $`L^2(E, F)`, $`D = \sqrt{-\Delta}`: the Fourier multiplier
+with symbol $`\sin(2\pi t \|\xi\|) / (2\pi \|\xi\|)`, which takes the value {lean}`t` at $`\xi = 0`.
+It is bounded although $`D^{-1}` is not. -/
 def waveSinPropagator (t : ℝ) :
     Lp F 2 (volume : Measure E) →L[ℂ] Lp F 2 (volume : Measure E) :=
   Lp.fourierMultiplierCLM F ((memLp_waveSinSymbol t).toLp _)
@@ -334,57 +354,57 @@ theorem waveSinPropagator_def (t : ℝ) :
     waveSinPropagator (E := E) F t = Lp.fourierMultiplierCLM F ((memLp_waveSinSymbol t).toLp _) :=
   (rfl)
 
-/-- On the Fourier side, `cos(tD)` is pointwise multiplication by `cos(2π t ‖ξ‖)`, almost
+/-- On the Fourier side, $`\cos(tD)` is pointwise multiplication by $`\cos(2\pi t \|\xi\|)`, almost
 everywhere. -/
 theorem coeFn_fourier_waveCosPropagator (t : ℝ) (f : Lp F 2 (volume : Measure E)) :
     𝓕 (waveCosPropagator F t f) =ᵐ[volume] fun ξ ↦ waveCosSymbol t ξ • 𝓕 f ξ :=
   Lp.coeFn_fourier_fourierMultiplierCLM_toLp f (memLp_waveCosSymbol t)
 
-/-- On the Fourier side, `D⁻¹ sin(tD)` is pointwise multiplication by
-`sin(2π t ‖ξ‖) / (2π ‖ξ‖)`, almost everywhere. -/
+/-- On the Fourier side, $`D^{-1} \sin(tD)` is pointwise multiplication by
+$`\sin(2\pi t \|\xi\|) / (2\pi \|\xi\|)`, almost everywhere. -/
 theorem coeFn_fourier_waveSinPropagator (t : ℝ) (f : Lp F 2 (volume : Measure E)) :
     𝓕 (waveSinPropagator F t f) =ᵐ[volume] fun ξ ↦ waveSinSymbol t ξ • 𝓕 f ξ :=
   Lp.coeFn_fourier_fourierMultiplierCLM_toLp f (memLp_waveSinSymbol t)
 
-/-- `cos(tD)` commutes with every `L²` Fourier multiplier, applied form. -/
+/-- $`\cos(tD)` commutes with every $`L^2` Fourier multiplier, applied form. -/
 theorem fourierMultiplierCLM_waveCosPropagator_apply (t : ℝ) (m : Lp ℂ ∞ (volume : Measure E))
     (f : Lp F 2 (volume : Measure E)) :
     Lp.fourierMultiplierCLM F m (waveCosPropagator F t f) =
       waveCosPropagator F t (Lp.fourierMultiplierCLM F m f) :=
   Lp.fourierMultiplierCLM_fourierMultiplierCLM_comm _ _ f
 
-/-- `D⁻¹ sin(tD)` commutes with every `L²` Fourier multiplier, applied form. -/
+/-- $`D^{-1} \sin(tD)` commutes with every $`L^2` Fourier multiplier, applied form. -/
 theorem fourierMultiplierCLM_waveSinPropagator_apply (t : ℝ) (m : Lp ℂ ∞ (volume : Measure E))
     (f : Lp F 2 (volume : Measure E)) :
     Lp.fourierMultiplierCLM F m (waveSinPropagator F t f) =
       waveSinPropagator F t (Lp.fourierMultiplierCLM F m f) :=
   Lp.fourierMultiplierCLM_fourierMultiplierCLM_comm _ _ f
 
-/-- `cos(tD)` is self-adjoint. -/
+/-- $`\cos(tD)` is self-adjoint. -/
 theorem isSelfAdjoint_waveCosPropagator (t : ℝ) :
     IsSelfAdjoint (waveCosPropagator (E := E) F t) :=
   Lp.isSelfAdjoint_fourierMultiplierCLM
     (Lp.star_eq_self_of_ae_eq_ofReal (memLp_waveCosSymbol t).coeFn_toLp)
 
-/-- `D⁻¹ sin(tD)` is self-adjoint. -/
+/-- $`D^{-1} \sin(tD)` is self-adjoint. -/
 theorem isSelfAdjoint_waveSinPropagator (t : ℝ) :
     IsSelfAdjoint (waveSinPropagator (E := E) F t) :=
   Lp.isSelfAdjoint_fourierMultiplierCLM (Lp.star_eq_self_of_ae_eq_ofReal
     ((memLp_waveSinSymbol t).coeFn_toLp.trans
       (.of_forall fun _ ↦ (Complex.ofReal_mul _ _).symm)))
 
-/-- `cos(tD)` moves across the `L²` inner product. -/
+/-- $`\cos(tD)` moves across the $`L^2` inner product. -/
 theorem inner_waveCosPropagator_apply (t : ℝ) (f g : Lp F 2 (volume : Measure E)) :
     ⟪waveCosPropagator F t f, g⟫ = ⟪f, waveCosPropagator F t g⟫ := by
   rw [← ContinuousLinearMap.adjoint_inner_right, (isSelfAdjoint_waveCosPropagator t).adjoint_eq]
 
-/-- `D⁻¹ sin(tD)` moves across the `L²` inner product. -/
+/-- $`D^{-1} \sin(tD)` moves across the $`L^2` inner product. -/
 theorem inner_waveSinPropagator_apply (t : ℝ) (f g : Lp F 2 (volume : Measure E)) :
     ⟪waveSinPropagator F t f, g⟫ = ⟪f, waveSinPropagator F t g⟫ := by
   rw [← ContinuousLinearMap.adjoint_inner_right, (isSelfAdjoint_waveSinPropagator t).adjoint_eq]
 
-/-- **The subtraction formula**
-`D⁻¹ sin((t - s)D) = D⁻¹ sin(tD) cos(sD) - cos(tD) D⁻¹ sin(sD)`. -/
+/-- *The subtraction formula*
+$`D^{-1} \sin((t - s)D) = D^{-1} \sin(tD) \cos(sD) - \cos(tD) D^{-1} \sin(sD)`. -/
 theorem waveSinPropagator_sub (s t : ℝ) :
     waveSinPropagator (E := E) F (t - s) =
       waveSinPropagator F t ∘L waveCosPropagator F s -
@@ -394,9 +414,9 @@ theorem waveSinPropagator_sub (s t : ℝ) :
   rw [← Lp.fourierMultiplierCLM_sub, ← MemLp.toLp_sub]
   exact congrArg _ (MemLp.toLp_congr _ _ (.of_forall fun ξ ↦ waveSinSymbol_sub s t ξ))
 
-/-- **The subtraction formula for `cos(tD)`**, on the domain of the Laplacian: if the
-distributional Laplacian of `φ ∈ L²` is the `L²` function `ψ`, then
-`cos((t - s)D) φ = cos(sD) cos(tD) φ - D⁻¹ sin(sD) D⁻¹ sin(tD) ψ`. -/
+/-- *The subtraction formula for $`\cos(tD)`*, on the domain of the Laplacian: if the
+distributional Laplacian of $`\varphi \in L^2` is the $`L^2` function {lean}`ψ`, then
+$`\cos((t - s)D) \varphi = \cos(sD) \cos(tD) \varphi - D^{-1} \sin(sD) D^{-1} \sin(tD) \psi`. -/
 theorem waveCosPropagator_sub_apply {φ ψ : Lp F 2 (volume : Measure E)}
     (hφψ : Δ (φ : 𝓢'(E, F)) = (ψ : 𝓢'(E, F))) (s t : ℝ) :
     waveCosPropagator F (t - s) φ =
@@ -416,7 +436,7 @@ theorem waveCosPropagator_sub_apply {φ ψ : Lp F 2 (volume : Measure E)}
   rw [h₁, h₇, Pi.sub_apply, h₂, h₃, h₄, h₅, h₆, waveCosSymbol_sub]
   module
 
-/-- `cos(0D)` is the identity. -/
+/-- $`\cos(0D)` is the identity. -/
 @[simp]
 theorem waveCosPropagator_zero :
     waveCosPropagator F (0 : ℝ) = ContinuousLinearMap.id ℂ (Lp F 2 (volume : Measure E)) := by
@@ -424,7 +444,7 @@ theorem waveCosPropagator_zero :
   filter_upwards [(memLp_waveCosSymbol (E := E) 0).coeFn_toLp] with ξ h
   simp [h]
 
-/-- `D⁻¹ sin(0D)` is zero. -/
+/-- $`D^{-1} \sin(0D)` is zero. -/
 @[simp]
 theorem waveSinPropagator_zero : waveSinPropagator (E := E) F 0 = 0 := by
   rw [waveSinPropagator_def, Lp.fourierMultiplierCLM_of_ae_eq_const (c := 0) ?_]
@@ -432,28 +452,28 @@ theorem waveSinPropagator_zero : waveSinPropagator (E := E) F 0 = 0 := by
   filter_upwards [(memLp_waveSinSymbol (E := E) 0).coeFn_toLp] with ξ h
   simp [h]
 
-/-- `D⁻¹ sin(tD)` is odd in `t`: `D⁻¹ sin(-tD) = -D⁻¹ sin(tD)`. -/
+/-- $`D^{-1} \sin(tD)` is odd in {lean}`t`: $`D^{-1} \sin(-tD) = -D^{-1} \sin(tD)`. -/
 @[simp]
 theorem waveSinPropagator_neg (t : ℝ) :
     waveSinPropagator (E := E) F (-t) = -waveSinPropagator F t := by
   simpa using waveSinPropagator_sub (E := E) (F := F) t 0
 
-/-- `cos(tD)` is even in `t`: `cos(-tD) = cos(tD)`. -/
+/-- $`\cos(tD)` is even in {lean}`t`: $`\cos(-tD) = \cos(tD)`. -/
 @[simp]
 theorem waveCosPropagator_neg (t : ℝ) :
     waveCosPropagator (E := E) F (-t) = waveCosPropagator F t := by
   rw [waveCosPropagator_def, waveCosPropagator_def]
   exact congrArg _ (MemLp.toLp_congr _ _ (.of_forall fun ξ ↦ by simp [waveCosSymbol_apply]))
 
-/-- `cos(tD)` has operator norm at most `1`. -/
+/-- $`\cos(tD)` has operator norm at most $`1`. -/
 theorem norm_waveCosPropagator_le (t : ℝ) : ‖waveCosPropagator (E := E) F t‖ ≤ 1 :=
   Lp.norm_fourierMultiplierCLM_toLp_le _ (Eventually.of_forall (norm_waveCosSymbol_le t))
 
-/-- `D⁻¹ sin(tD)` has operator norm at most `|t|`. -/
+/-- $`D^{-1} \sin(tD)` has operator norm at most $`|t|`. -/
 theorem norm_waveSinPropagator_le (t : ℝ) : ‖waveSinPropagator (E := E) F t‖ ≤ |t| :=
   Lp.norm_fourierMultiplierCLM_toLp_le _ (Eventually.of_forall (norm_waveSinSymbol_le t))
 
-/-- `t ↦ D⁻¹ sin(tD)` is `1`-Lipschitz in operator norm. -/
+/-- $`t \mapsto D^{-1} \sin(tD)` is $`1`-Lipschitz in operator norm. -/
 theorem norm_waveSinPropagator_sub_le (s t : ℝ) :
     ‖waveSinPropagator (E := E) F s - waveSinPropagator F t‖ ≤ |s - t| := by
   rw [waveSinPropagator_def, waveSinPropagator_def, ← Lp.fourierMultiplierCLM_sub,
@@ -461,15 +481,15 @@ theorem norm_waveSinPropagator_sub_le (s t : ℝ) :
   exact Lp.norm_fourierMultiplierCLM_toLp_le _
     (Eventually.of_forall (norm_waveSinSymbol_sub_le s t))
 
-/-- `(t, g) ↦ D⁻¹ sin(tD) g` is jointly continuous. -/
+/-- $`(t, g) \mapsto D^{-1} \sin(tD) g` is jointly continuous. -/
 theorem continuous_waveSinPropagator_uncurry :
     Continuous fun p : ℝ × Lp F 2 (volume : Measure E) ↦ waveSinPropagator F p.1 p.2 :=
   ((LipschitzWith.mk_one (f := waveSinPropagator (E := E) F) fun s t ↦
     (dist_eq_norm _ _).trans_le ((norm_waveSinPropagator_sub_le s t).trans_eq
       (Real.dist_eq s t).symm)).continuous.comp continuous_fst).clm_apply continuous_snd
 
-/-- For an almost everywhere strongly measurable `G : ℝ → L²`, the retarded integrand
-`(t, s) ↦ D⁻¹ sin((t - s)D) G(s)` is jointly almost everywhere strongly measurable. -/
+/-- For an almost everywhere strongly measurable $`G : \mathbb{R} \to L^2`, the retarded integrand
+$`(t, s) \mapsto D^{-1} \sin((t - s)D) G(s)` is jointly almost everywhere strongly measurable. -/
 theorem aestronglyMeasurable_waveSinPropagator_sub_prod {G : ℝ → Lp F 2 (volume : Measure E)}
     (hG : AEStronglyMeasurable G) :
     AEStronglyMeasurable (fun p : ℝ × ℝ ↦ waveSinPropagator F (p.1 - p.2) (G p.2))
@@ -481,8 +501,9 @@ theorem aestronglyMeasurable_waveSinPropagator_sub_prod {G : ℝ → Lp F 2 (vol
   have := (continuous_waveSinPropagator_uncurry (E := E) (F := F)).comp_aestronglyMeasurable h
   exact this
 
-/-- For an almost everywhere strongly measurable `G : ℝ → L²` and a fixed time `t`, the retarded
-integrand `s ↦ D⁻¹ sin((t - s)D) G(s)` is almost everywhere strongly measurable. -/
+/-- For an almost everywhere strongly measurable $`G : \mathbb{R} \to L^2` and a fixed time
+{lean}`t`, the retarded integrand $`s \mapsto D^{-1} \sin((t - s)D) G(s)` is almost everywhere
+strongly measurable. -/
 theorem _root_.MeasureTheory.AEStronglyMeasurable.waveSinPropagator_sub_apply
     {G : ℝ → Lp F 2 (volume : Measure E)} {μ : Measure ℝ} (hG : AEStronglyMeasurable G μ)
     (t : ℝ) : AEStronglyMeasurable (fun s ↦ waveSinPropagator F (t - s) (G s)) μ := by
@@ -492,9 +513,9 @@ theorem _root_.MeasureTheory.AEStronglyMeasurable.waveSinPropagator_sub_apply
   have := (continuous_waveSinPropagator_uncurry (E := E) (F := F)).comp_aestronglyMeasurable h
   exact this
 
-/-- The retarded Duhamel integral `t ↦ ∫_{s < t} D⁻¹ sin((t - s)D) G(s) ds` of an almost
-everywhere strongly measurable `G : ℝ → L²` is almost everywhere strongly measurable. Where the
-integral does not exist it takes the value `0`. -/
+/-- The retarded Duhamel integral $`t \mapsto \int_{s < t} D^{-1} \sin((t - s)D) G(s) ds` of an
+almost everywhere strongly measurable $`G : \mathbb{R} \to L^2` is almost everywhere strongly
+measurable. Where the integral does not exist it takes the value $`0`. -/
 theorem aestronglyMeasurable_setIntegral_Iio_waveSinPropagator_sub
     {G : ℝ → Lp F 2 (volume : Measure E)} (hG : AEStronglyMeasurable G) :
     AEStronglyMeasurable fun t ↦ ∫ s in Set.Iio t, waveSinPropagator F (t - s) (G s) :=
@@ -502,8 +523,8 @@ theorem aestronglyMeasurable_setIntegral_Iio_waveSinPropagator_sub
     (aestronglyMeasurable_waveSinPropagator_sub_prod hG)
     (measurableSet_lt measurable_snd measurable_fst)
 
-/-- `cos(tD) = (W₊(t) + W₋(t)) / 2`, where `W₊(t) = exp(itD)` is the half-wave propagator and
-`W₋(t) = W₊(-t)`. -/
+/-- $`\cos(tD) = (W_+(t) + W_-(t)) / 2`, where $`W_+(t) = \exp(itD)` is the half-wave propagator and
+$`W_-(t) = W_+(-t)`. -/
 theorem waveCosPropagator_eq_halfWavePropagator (t : ℝ) :
     waveCosPropagator (E := E) F t =
       (2⁻¹ : ℂ) • (halfWavePropagator F t + halfWavePropagator F (-t)) := by
@@ -513,7 +534,7 @@ theorem waveCosPropagator_eq_halfWavePropagator (t : ℝ) :
   congr 1
   exact MemLp.toLp_congr _ _ (.of_forall fun ξ ↦ waveCosSymbol_eq_phaseSymbol t ξ)
 
-/-- `(t, f) ↦ cos(tD) f` is jointly continuous. -/
+/-- $`(t, f) \mapsto \cos(tD) f` is jointly continuous. -/
 theorem continuous_waveCosPropagator_uncurry :
     Continuous fun p : ℝ × Lp F 2 (volume : Measure E) ↦ waveCosPropagator F p.1 p.2 := by
   simp only [waveCosPropagator_eq_halfWavePropagator, _root_.smul_apply, _root_.add_apply,
@@ -521,8 +542,9 @@ theorem continuous_waveCosPropagator_uncurry :
   exact ((continuous_phasePropagator_uncurry _).add ((continuous_phasePropagator_uncurry _).comp
     ((continuous_neg.comp continuous_fst).prodMk continuous_snd))).const_smul (2⁻¹ : ℂ)
 
-/-- **Retarded integrability**: if `G : ℝ → L²` is integrable between `t₀` and `t`, then so is
-`τ ↦ D⁻¹ sin((t - τ)D) G(τ)`, since `‖D⁻¹ sin((t - τ)D)‖ ≤ |t - τ| ≤ |t - t₀|` there. -/
+/-- *Retarded integrability*: if $`G : \mathbb{R} \to L^2` is integrable between {lean}`t₀` and
+{lean}`t`, then so is $`\tau \mapsto D^{-1} \sin((t - \tau)D) G(\tau)`, since
+$`\|D^{-1} \sin((t - \tau)D)\| \le |t - \tau| \le |t - t_0|` there. -/
 theorem _root_.IntervalIntegrable.waveSinPropagator_sub_apply
     {G : ℝ → Lp F 2 (volume : Measure E)} {t₀ t : ℝ} (hG : IntervalIntegrable G volume t₀ t) :
     IntervalIntegrable (fun τ ↦ waveSinPropagator F (t - τ) (G τ)) volume t₀ t := by
@@ -534,7 +556,8 @@ theorem _root_.IntervalIntegrable.waveSinPropagator_sub_apply
       (mul_le_mul_of_nonneg_right ((norm_waveSinPropagator_le _).trans
         (Set.abs_sub_right_of_mem_uIcc (Set.uIoc_subset_uIcc hτ))) (norm_nonneg _))
 
-/-- By the subtraction formula, `‖D⁻¹ sin((t - s)D) g‖ ≤ |t| ‖g‖ + ‖D⁻¹ sin(sD) g‖`. -/
+/-- By the subtraction formula,
+$`\|D^{-1} \sin((t - s)D) g\| \le |t| \|g\| + \|D^{-1} \sin(sD) g\|`. -/
 theorem norm_waveSinPropagator_sub_apply_le (s t : ℝ) (g : Lp F 2 (volume : Measure E)) :
     ‖waveSinPropagator F (t - s) g‖ ≤ |t| * ‖g‖ + ‖waveSinPropagator F s g‖ := by
   rw [waveSinPropagator_sub, sub_apply, ContinuousLinearMap.comp_apply,
@@ -548,8 +571,9 @@ theorem norm_waveSinPropagator_sub_apply_le (s t : ℝ) (g : Lp F 2 (volume : Me
   · exact ((waveCosPropagator F t).le_opNorm _).trans
       (mul_le_of_le_one_left (norm_nonneg _) (norm_waveCosPropagator_le t))
 
-/-- **The retarded integral exists.** If `G : ℝ → L²` and `s ↦ D⁻¹ sin(sD) G(s)` are integrable,
-then so is the retarded integrand `s ↦ D⁻¹ sin((t - s)D) G(s)`, at every time `t`. -/
+/-- *The retarded integral exists.* If $`G : \mathbb{R} \to L^2` and
+$`s \mapsto D^{-1} \sin(sD) G(s)` are integrable, then so is the retarded integrand
+$`s \mapsto D^{-1} \sin((t - s)D) G(s)`, at every time {lean}`t`. -/
 theorem integrable_waveSinPropagator_sub_apply {G : ℝ → Lp F 2 (volume : Measure E)}
     (hG : Integrable G) (hSG : Integrable fun s ↦ waveSinPropagator F s (G s)) (t : ℝ) :
     Integrable fun s ↦ waveSinPropagator F (t - s) (G s) :=
@@ -557,9 +581,9 @@ theorem integrable_waveSinPropagator_sub_apply {G : ℝ → Lp F 2 (volume : Mea
     (hG.aestronglyMeasurable.waveSinPropagator_sub_apply t)
     (.of_forall fun s ↦ norm_waveSinPropagator_sub_apply_le s t (G s))
 
-/-- For `G` integrable on `[0, T]`, the retarded integrand
-`τ ↦ D⁻¹ sin((t - τ)D) 1_{[0, T]}(τ) G(τ)` of the forcing restricted to `[0, T]` is integrable, at
-every time `t`. -/
+/-- For {lean}`G` integrable on $`[0, T]`, the retarded integrand
+$`\tau \mapsto D^{-1} \sin((t - \tau)D) 1_{[0, T]}(\tau) G(\tau)` of the forcing restricted to
+$`[0, T]` is integrable, at every time {lean}`t`. -/
 theorem integrable_waveSinPropagator_sub_apply_indicator_Icc {T : ℝ}
     {G : ℝ → Lp F 2 (volume : Measure E)} (hG : IntegrableOn G (Set.Icc 0 T)) (t : ℝ) :
     Integrable fun τ ↦ waveSinPropagator F (t - τ) ((Set.Icc 0 T).indicator G τ) := by
@@ -580,20 +604,21 @@ theorem integrable_waveSinPropagator_sub_apply_indicator_Icc {T : ℝ}
     exact hτ.2
   · simp [Set.indicator_of_notMem hτ]
 
-/-- For a continuous `G : ℝ → L²`, the map `t ↦ cos(tD) G(t)` is continuous. -/
+/-- For a continuous $`G : \mathbb{R} \to L^2`, the map $`t \mapsto \cos(tD) G(t)` is continuous. -/
 theorem _root_.Continuous.waveCosPropagator_apply {G : ℝ → Lp F 2 (volume : Measure E)}
     (hG : Continuous G) :
     Continuous fun t ↦ waveCosPropagator F t (G t) :=
   continuous_waveCosPropagator_uncurry.comp (continuous_id.prodMk hG)
 
-/-- For a continuous `G : ℝ → L²`, the map `t ↦ D⁻¹ sin(tD) G(t)` is continuous. -/
+/-- For a continuous $`G : \mathbb{R} \to L^2`, the map $`t \mapsto D^{-1} \sin(tD) G(t)` is
+continuous. -/
 theorem _root_.Continuous.waveSinPropagator_apply {G : ℝ → Lp F 2 (volume : Measure E)}
     (hG : Continuous G) :
     Continuous fun t ↦ waveSinPropagator F t (G t) :=
   continuous_waveSinPropagator_uncurry.comp (continuous_id.prodMk hG)
 
-/-- For a continuous `G : ℝ → L²`, the retarded integrand `(t, s) ↦ cos((t - s)D) G(s)` is jointly
-continuous. -/
+/-- For a continuous $`G : \mathbb{R} \to L^2`, the retarded integrand
+$`(t, s) \mapsto \cos((t - s)D) G(s)` is jointly continuous. -/
 theorem continuous_waveCosPropagator_sub_prod {G : ℝ → Lp F 2 (volume : Measure E)}
     (hG : Continuous G) :
     Continuous fun p : ℝ × ℝ ↦ waveCosPropagator F (p.1 - p.2) (G p.2) := by
@@ -603,8 +628,8 @@ theorem continuous_waveCosPropagator_sub_prod {G : ℝ → Lp F 2 (volume : Meas
     ((continuous_fst.sub continuous_snd).prodMk (hG.comp continuous_snd))
   exact this
 
-/-- For a continuous `G : ℝ → L²`, the retarded integrand `(t, s) ↦ D⁻¹ sin((t - s)D) G(s)` is
-jointly continuous. -/
+/-- For a continuous $`G : \mathbb{R} \to L^2`, the retarded integrand
+$`(t, s) \mapsto D^{-1} \sin((t - s)D) G(s)` is jointly continuous. -/
 theorem continuous_waveSinPropagator_sub_prod {G : ℝ → Lp F 2 (volume : Measure E)}
     (hG : Continuous G) :
     Continuous fun p : ℝ × ℝ ↦ waveSinPropagator F (p.1 - p.2) (G p.2) := by
@@ -613,13 +638,13 @@ theorem continuous_waveSinPropagator_sub_prod {G : ℝ → Lp F 2 (volume : Meas
     ((continuous_fst.sub continuous_snd).prodMk (hG.comp continuous_snd))
   exact this
 
-/-- `t ↦ cos(tD) f` is continuous for every `f ∈ L²`. -/
+/-- $`t \mapsto \cos(tD) f` is continuous for every $`f \in L^2`. -/
 theorem continuous_waveCosPropagator_apply (f : Lp F 2 (volume : Measure E)) :
     Continuous fun t ↦ waveCosPropagator F t f :=
   continuous_waveCosPropagator_uncurry.comp (continuous_id.prodMk continuous_const)
 
-/-- **The derivative of `D⁻¹ sin(tD) g`**: `∂ₜ (D⁻¹ sin(tD) g) = cos(tD) g` in `L²`, for every
-`g ∈ L²`. -/
+/-- *The derivative of $`D^{-1} \sin(tD) g`*: $`\partial_t (D^{-1} \sin(tD) g) = \cos(tD) g` in
+$`L^2`, for every $`g \in L^2`. -/
 theorem hasDerivAt_waveSinPropagator_apply (g : Lp F 2 (volume : Measure E)) (t : ℝ) :
     HasDerivAt (fun s ↦ waveSinPropagator F s g) (waveCosPropagator F t g) t := by
   refine Lp.hasDerivAt_fourierMultiplierCLM_toLp_apply memLp_waveSinSymbol
@@ -628,13 +653,13 @@ theorem hasDerivAt_waveSinPropagator_apply (g : Lp F 2 (volume : Measure E)) (t 
     (Eventually.of_forall fun s ↦ Eventually.of_forall fun ξ ↦ by
       simpa using norm_waveSinSymbol_sub_le s t ξ)
 
-/-- `t ↦ D⁻¹ sin(tD) g` is continuous for every `g ∈ L²`. -/
+/-- $`t \mapsto D^{-1} \sin(tD) g` is continuous for every $`g \in L^2`. -/
 theorem continuous_waveSinPropagator_apply (g : Lp F 2 (volume : Measure E)) :
     Continuous fun t ↦ waveSinPropagator F t g :=
   continuous_iff_continuousAt.2 fun t ↦ (hasDerivAt_waveSinPropagator_apply g t).continuousAt
 
-/-- **The derivative of `cos(tD) f`**: if the distributional Laplacian of `f ∈ L²` is the `L²`
-function `h`, then `∂ₜ (cos(tD) f) = D⁻¹ sin(tD) h` in `L²`. -/
+/-- *The derivative of $`\cos(tD) f`*: if the distributional Laplacian of $`f \in L^2` is the $`L^2`
+function {lean}`h`, then $`\partial_t (\cos(tD) f) = D^{-1} \sin(tD) h` in $`L^2`. -/
 theorem hasDerivAt_waveCosPropagator_apply {f h : Lp F 2 (volume : Measure E)}
     (hfh : Δ (f : 𝓢'(E, F)) = (h : 𝓢'(E, F))) (t : ℝ) :
     HasDerivAt (fun s ↦ waveCosPropagator F s f) (waveSinPropagator F t h) t := by
@@ -650,15 +675,16 @@ theorem hasDerivAt_waveCosPropagator_apply {f h : Lp F 2 (volume : Measure E)}
       ≤ ‖(laplacianSymbol ξ : ℂ)‖ * (2 * |t| + 1) * |s - t| := by gcongr
     _ = (2 * |t| + 1) * ‖(laplacianSymbol ξ : ℂ)‖ * |s - t| := by ring
 
-/-- `cos(tD)` commutes with `Δ`: if `Δ f = h` with `h ∈ L²`, then `Δ (cos(tD) f) = cos(tD) h`. -/
+/-- $`\cos(tD)` commutes with $`\Delta`: if $`\Delta f = h` with $`h \in L^2`, then
+$`\Delta (\cos(tD) f) = \cos(tD) h`. -/
 theorem laplacian_waveCosPropagator_apply {f h : Lp F 2 (volume : Measure E)}
     (hfh : Δ (f : 𝓢'(E, F)) = (h : 𝓢'(E, F))) (t : ℝ) :
     Δ ((waveCosPropagator F t f : Lp F 2 (volume : Measure E)) : 𝓢'(E, F)) =
       (waveCosPropagator F t h : 𝓢'(E, F)) :=
   Lp.laplacian_fourierMultiplierCLM_apply _ hfh
 
-/-- `D⁻¹ sin(tD)` commutes with `Δ`: if `Δ f = h` with `h ∈ L²`, then
-`Δ (D⁻¹ sin(tD) f) = D⁻¹ sin(tD) h`. -/
+/-- $`D^{-1} \sin(tD)` commutes with $`\Delta`: if $`\Delta f = h` with $`h \in L^2`, then
+$`\Delta (D^{-1} \sin(tD) f) = D^{-1} \sin(tD) h`. -/
 theorem laplacian_waveSinPropagator_apply {f h : Lp F 2 (volume : Measure E)}
     (hfh : Δ (f : 𝓢'(E, F)) = (h : 𝓢'(E, F))) (t : ℝ) :
     Δ ((waveSinPropagator F t f : Lp F 2 (volume : Measure E)) : 𝓢'(E, F)) =

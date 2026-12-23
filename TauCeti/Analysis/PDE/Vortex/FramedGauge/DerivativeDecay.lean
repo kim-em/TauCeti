@@ -15,62 +15,73 @@ import TauCeti.Analysis.PDE.Vortex.DerivativeDecay
 import TauCeti.Analysis.SpecialFunctions.Exp.Bounds
 import TauCeti.Analysis.SpecialFunctions.Exp.Deriv
 import TauCeti.Analysis.SpecialFunctions.Exp.Shift
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Derivative decay of plane vortices in an end trivialization
 
-Let `x` be a plane vortex with smooth section whose section satisfies `|α| → 1` at infinity and is
-`|α|` times the winding phase `(z / |z|)^m` outside a compact set. Its winding-`m` end
-trivialization `y = (z / |z|)^(-m) · x` then has the real section `|α| = exp (ℓ / 2)`, where
-`ℓ = log |α|²`, and the holomorphicity rows of the vortex equation determine its connection:
+Let $`x` be a plane vortex with smooth section whose section satisfies $`|\alpha| \to 1` at infinity
+and is $`|\alpha|` times the winding phase $`(z / |z|)^m` outside a compact set. Its winding-$`m`
+end trivialization $`y = (z / |z|)^{-m} \cdot x` then has the real section
+$`|\alpha| = \exp (\mathcal{l} / 2)`, where $`\ell = \log |\alpha|^2`, and the holomorphicity rows
+of the vortex equation determine its connection:
 
-`y = (-(∂_I ℓ) / 2, (∂_1 ℓ) / 2, exp (ℓ / 2) / 2, 0)`
+$`y = (-(\partial_I \ell) / 2, (\partial_1 \ell) / 2, \exp(\ell / 2) / 2, 0)`
 
-This holds for the gauge transformation by `u⁻¹` of any field whose section is `|α|` times a
-gauge `u` (`TauCeti.Vortex.gaugeTransform_inv_apply_eq`). Every derivative of `ℓ` is
-`O(exp (-c |z|))` for every rate `c < 1 / 2` (`TauCeti.Vortex.isBigO_iteratedFDeriv_log_normSq`),
-and the derivatives of `exp (ℓ / 2) - 1` inherit this decay by the Leibniz rule
-(`ContDiff.isBigO_iteratedFDeriv_exp_sub_one`). Hence the end-trivialized field tends to the vacuum
-`(0, 1)` together with all its derivatives, at every rate `c < 1 / 2`. This upgrades the
-zeroth-order convergence `TauCeti.Vortex.exists_norm_sub_referenceField_le_mul_exp`.
+This holds for the gauge transformation by $`u^{-1}` of any field whose section is $`|\alpha|` times
+a gauge $`u` ({forward}`TauCeti.Vortex.gaugeTransform_inv_apply_eq`). Every derivative of
+$`\mathcal{l}` is $`O(\exp(-c |z|))` for every rate $`c < 1 / 2`
+({name}`TauCeti.Vortex.isBigO_iteratedFDeriv_log_normSq`), and the derivatives of
+$`\exp (\mathcal{l} / 2) - 1` inherit this decay by the Leibniz rule
+({name}`ContDiff.isBigO_iteratedFDeriv_exp_sub_one`). Hence the end-trivialized field tends to the
+vacuum $`(0, 1)` together with all its derivatives, at every rate $`c < 1 / 2`. This upgrades the
+zeroth-order convergence
+{name (scope := "TauCeti.Analysis.PDE.Vortex.WindingPhase")}`TauCeti.Vortex.exists_norm_sub_referenceField_le_mul_exp`.
 
-Since the end field is determined by `ℓ`, two vortices whose moduli exceed `2 c` outside a disc
-and whose logarithmic moduli are within `M` of each other on its boundary circle have end
-trivializations within `94 M exp (-c (|z| - (R + 3)))` of each other, by the comparison of their
+Since the end field is determined by $`\mathcal{l}`, two vortices whose moduli exceed $`2 c` outside
+a disc and whose logarithmic moduli are within $`M` of each other on its boundary circle have end
+trivializations within $`94 M \exp(-c (|z| - (R + 3)))` of each other, by the comparison of their
 logarithmic moduli and their gradients
-(`TauCeti.Vortex.norm_gaugeTransform_inv_sub_gaugeTransform_inv_le_mul_exp`).
+({forward}`TauCeti.Vortex.norm_gaugeTransform_inv_sub_gaugeTransform_inv_le_mul_exp`).
 
 These are estimates for one or two smooth vortices. Their uniform version over the vortices whose
-zeros lie in a fixed disc is `TauCeti.Analysis.PDE.Vortex.FramedGauge.UniformDerivativeDecay`, and
-the decay of the derivatives of every order in the coefficients (symmetric coordinates) and the
-point is `TauCeti.Analysis.PDE.Vortex.FramedGauge.CoefficientDecay`.
+zeros lie in a fixed disc is
+{module -checked}`TauCeti.Analysis.PDE.Vortex.FramedGauge.UniformDerivativeDecay`, and the decay of
+the derivatives of every order in the coefficients (symmetric coordinates) and the point is
+{module -checked}`TauCeti.Analysis.PDE.Vortex.FramedGauge.CoefficientDecay`.
 
 ## Main results
 
-* `TauCeti.Vortex.gaugeTransform_inv_apply_eq`: where the section is `|α|` times a gauge `u`
-  and solves the holomorphicity rows, its gauge transformation by `u⁻¹` is
-  `(-(∂_I ℓ) / 2, (∂_1 ℓ) / 2, exp (ℓ / 2) / 2, 0)` for `ℓ = log |α|²`.
-* `TauCeti.Vortex.gaugeTransform_inv_apply_sub_vacuumField_eq`: the same gauge transformation
-  minus the vacuum is the end field `(-(∂_I ℓ) / 2, (∂_1 ℓ) / 2, (exp (ℓ / 2) - 1) / 2, 0)`.
-* `TauCeti.Vortex.exists_contDiff_isBigO_eventuallyEq_gaugeTransform_inv_sub_vacuumField`: near
-  infinity the end trivialization minus the vacuum agrees with a smooth field whose derivatives
-  are all `O(exp (-c |z|))` for every rate `c < 1 / 2`.
-* `TauCeti.Vortex.isBigO_iteratedFDeriv_gaugeTransform_inv_sub_vacuumField`: every derivative of
-  the end trivialization minus the vacuum, in particular the winding end trivialization, is
-  `O(exp (-c |z|))` for every rate `c < 1 / 2`.
-* `TauCeti.Vortex.exists_endField_eq_add`, `TauCeti.Vortex.norm_iteratedFDeriv_endField_le`: the
-  end field `(-(∂_u ℓ) / 2, (∂_v ℓ) / 2, (exp (ℓ / 2) - 1) / 2, 0)` is linear in `Dℓ` and
-  `exp (ℓ / 2) - 1`, so bounds on the derivatives of `ℓ ≤ 0` bound its derivatives.
-* `TauCeti.Vortex.norm_gaugeTransform_inv_sub_gaugeTransform_inv_le_mul_exp`: the end
-  trivializations of two vortices with moduli above `2 c` outside the disc of radius `R`, whose
-  logarithmic moduli are within `M` of each other on its boundary, differ by at most
-  `94 M exp (-c (|z| - (R + 3)))` for `|z| ≥ R + 3`.
+* {forward}`TauCeti.Vortex.gaugeTransform_inv_apply_eq`: where the section is $`|\alpha|` times a
+  gauge $`u` and solves the holomorphicity rows, its gauge transformation by $`u^{-1}` is
+  $`(-(\partial_I \ell) / 2, (\partial_1 \ell) / 2, \exp(\ell / 2) / 2, 0)` for
+  $`\ell = \log |\alpha|^2`.
+* {forward}`TauCeti.Vortex.gaugeTransform_inv_apply_sub_vacuumField_eq`: the same gauge
+  transformation minus the vacuum is the end field
+  $`(-(\partial_I \ell) / 2, (\partial_1 \ell) / 2, (\exp(\ell / 2) - 1) / 2, 0)`.
+* {forward}`TauCeti.Vortex.exists_contDiff_isBigO_eventuallyEq_gaugeTransform_inv_sub_vacuumField`:
+  near infinity the end trivialization minus the vacuum agrees with a smooth field whose derivatives
+  are all $`O(\exp(-c |z|))` for every rate $`c < 1 / 2`.
+* {forward}`TauCeti.Vortex.isBigO_iteratedFDeriv_gaugeTransform_inv_sub_vacuumField`: every
+  derivative of the end trivialization minus the vacuum, in particular the winding end
+  trivialization, is $`O(\exp(-c |z|))` for every rate $`c < 1 / 2`.
+* {forward}`TauCeti.Vortex.exists_endField_eq_add`,
+  {forward}`TauCeti.Vortex.norm_iteratedFDeriv_endField_le`: the end field
+  $`(-(\partial_u \ell) / 2, (\partial_v \ell) / 2, (\exp(\ell / 2) - 1) / 2, 0)` is linear in
+  $`D\ell` and $`\exp (\mathcal{l} / 2) - 1`, so bounds on the derivatives of $`\mathcal{l} \le 0`
+  bound its derivatives.
+* {forward}`TauCeti.Vortex.norm_gaugeTransform_inv_sub_gaugeTransform_inv_le_mul_exp`: the end
+  trivializations of two vortices with moduli above $`2 c` outside the disc of radius $`R`, whose
+  logarithmic moduli are within $`M` of each other on its boundary, differ by at most
+  $`94 M \exp(-c (|z| - (R + 3)))` for $`|z| \ge R + 3`.
 
 ## References
 
-* A. Jaffe and C. H. Taubes, *Vortices and Monopoles*, Progress in Physics 2, Birkhäuser, 1980,
+* A. Jaffe and C. H. Taubes, _Vortices and Monopoles_, Progress in Physics 2, Birkhäuser, 1980,
   Chapter III.
-* C. H. Taubes, *Arbitrary N-vortex solutions to the first order Ginzburg–Landau equations*,
+* C. H. Taubes, _Arbitrary N-vortex solutions to the first order Ginzburg–Landau equations_,
   Comm. Math. Phys. 72 (1980), 277–292.
 -/
 
@@ -85,12 +96,13 @@ open scoped ContDiff
 
 variable {x : ℂ → EuclideanSpace ℝ (Fin 4)}
 
-/-- **The end trivialization in terms of `ℓ = log |α|²`.** Let `x` satisfy the holomorphicity
-rows of the vortex equation at a point `w` where `α ≠ 0` and its section coordinates are
-differentiable. Suppose that near `w` the section of `x` is `|α|` times a gauge `u`, and
-`ℓ = log |α|²`. Then the gauge transformation of `x` by `u⁻¹` has real section
-`|α| = exp (ℓ / 2)`, and the holomorphicity rows determine its connection:
-`(-(∂_I ℓ) / 2, (∂_1 ℓ) / 2, exp (ℓ / 2) / 2, 0)` at `w`. -/
+/-- *The end trivialization in terms of $`\ell = \log |\alpha|^2`.* Let {lean}`x` satisfy the
+holomorphicity rows of the vortex equation at a point {lean}`w` where $`\alpha \ne 0` and its
+section coordinates are differentiable. Suppose that near {lean}`w` the section of {lean}`x` is
+$`|\alpha|` times a gauge {lean}`u`, and $`\ell = \log |\alpha|^2`. Then the gauge transformation of
+{lean}`x` by $`u^{-1}` has real section $`|\alpha| = \exp (\mathcal{l} / 2)`, and the holomorphicity
+rows determine its connection:
+$`(-(\partial_I \ell) / 2, (\partial_1 \ell) / 2, \exp(\ell / 2) / 2, 0)` at {lean}`w`. -/
 theorem gaugeTransform_inv_apply_eq {u : ℂ → Circle} {w : ℂ}
     (hp : DifferentiableAt ℝ (fun v ↦ x v 2) w) (hq : DifferentiableAt ℝ (fun v ↦ x v 3) w)
     (hα : x w 2 ^ 2 + x w 3 ^ 2 ≠ 0) (h₁ : equation x w 1 = 0) (h₂ : equation x w 2 = 0)
@@ -144,10 +156,10 @@ theorem gaugeTransform_inv_apply_eq {u : ℂ → Circle} {w : ℂ}
   ext i
   fin_cases i <;> simp [hsec.self_of_nhds.1, hsec.self_of_nhds.2] <;> linarith
 
-/-- **The end trivialization minus the vacuum in terms of `ℓ = log |α|²`.** Under the hypotheses
-of `TauCeti.Vortex.gaugeTransform_inv_apply_eq`, the gauge transformation of `x` by `u⁻¹` minus
-the vacuum `(0, 1)` is the end field `(-(∂_I ℓ) / 2, (∂_1 ℓ) / 2, (exp (ℓ / 2) - 1) / 2, 0)`
-at `w`. -/
+/-- *The end trivialization minus the vacuum in terms of $`\ell = \log |\alpha|^2`.* Under the
+hypotheses of {name}`TauCeti.Vortex.gaugeTransform_inv_apply_eq`, the gauge transformation of
+{lean}`x` by $`u^{-1}` minus the vacuum $`(0, 1)` is the end field
+$`(-(\partial_I \ell) / 2, (\partial_1 \ell) / 2, (\exp(\ell / 2) - 1) / 2, 0)` at {lean}`w`. -/
 theorem gaugeTransform_inv_apply_sub_vacuumField_eq {u : ℂ → Circle} {w : ℂ}
     (hp : DifferentiableAt ℝ (fun v ↦ x v 2) w) (hq : DifferentiableAt ℝ (fun v ↦ x v 3) w)
     (hα : x w 2 ^ 2 + x w 3 ^ 2 ≠ 0) (h₁ : equation x w 1 = 0) (h₂ : equation x w 2 = 0)
@@ -164,13 +176,14 @@ theorem gaugeTransform_inv_apply_sub_vacuumField_eq {u : ℂ → Circle} {w : �
     ring
   · simp
 
-/-- **The end field is linear in `Dℓ` and `exp (ℓ / 2) - 1`.** For vectors `u` and `v` of a real
-normed space `W` there are continuous linear maps `L₁` and `L₂` with
-`(-(φ u) / 2, φ v / 2, t / 2, 0) = L₁ φ + L₂ t` for every linear functional `φ` on `W` and every
-real `t`. For `(u, v) = (I, 1)`, `φ = Dℓ (w)` and `t = exp (ℓ w / 2) - 1`, this writes the end field
-`(-(∂_I ℓ) / 2, (∂_1 ℓ) / 2, (exp (ℓ / 2) - 1) / 2, 0)` of a function `ℓ` on the plane as
-`L₁ (Dℓ) + L₂ (exp (ℓ / 2) - 1)`; other directions give the end field of a family of functions of
-`z`, differentiated along the second factor. -/
+/-- *The end field is linear in $`D\ell` and $`\exp (\mathcal{l} / 2) - 1`.* For vectors {lean}`u`
+and {lean}`v` of a real normed space {lean}`W` there are continuous linear maps $`L_1` and $`L_2`
+with $`(-(\varphi u) / 2, \varphi v / 2, t / 2, 0) = L_1 \varphi + L_2 t` for every linear
+functional $`\varphi` on {lean}`W` and every real $`t`. For $`(u, v) = (I, 1)`,
+$`\varphi = D\ell(w)` and $`t = \exp(\mathcal{l}(w) / 2) - 1`, this writes the end field
+$`(-(\partial_I \ell) / 2, (\partial_1 \ell) / 2, (\exp(\ell / 2) - 1) / 2, 0)` of a function
+$`\mathcal{l}` on the plane as $`L_1(D\ell) + L_2(\exp(\ell / 2) - 1)`; other directions give the
+end field of a family of functions of $`z`, differentiated along the second factor. -/
 theorem exists_endField_eq_add {W : Type*} [NormedAddCommGroup W] [NormedSpace ℝ W] (u v : W) :
     ∃ (L₁ : (W →L[ℝ] ℝ) →L[ℝ] EuclideanSpace ℝ (Fin 4)) (L₂ : ℝ →L[ℝ] EuclideanSpace ℝ (Fin 4)),
       ∀ (φ : W →L[ℝ] ℝ) (t : ℝ), !₂[-(φ u / 2), φ v / 2, t / 2, 0] = L₁ φ + L₂ t := by
@@ -180,11 +193,13 @@ theorem exists_endField_eq_add {W : Type*} [NormedAddCommGroup W] [NormedSpace �
   ext i
   fin_cases i <;> simp <;> ring
 
-/-- **Derivatives of an end field.** Let `ℓ` be smooth at `x` with `ℓ x ≤ 0`, and let its
-derivatives of order at most `n + 1` at `x` be at most `C ε`, with `0 ≤ ε ≤ 1`. Then for continuous
-linear maps `L₁` and `L₂` the `n`-th derivative of `L₁ (Dℓ) + L₂ (exp (ℓ / 2) - 1)` at `x` is at
-most `(‖L₁‖ C + ‖L₂‖ n! max 1 C ^ (n + 1)) ε`. By `TauCeti.Vortex.exists_endField_eq_add` this
-bounds the derivatives of the end field of `ℓ`. -/
+/-- *Derivatives of an end field.* Let {lean}`ℓ` be smooth at {lean}`x` with {lean}`ℓ x ≤ 0`, and
+let its derivatives of order at most $`n + 1` at {lean}`x` be at most $`C \varepsilon`, with
+$`0 \le \varepsilon \le 1`. Then for continuous linear maps {lean}`L₁` and {lean}`L₂` the
+{lean}`n`-th derivative of $`L_1(D\ell) + L_2(\exp(\ell / 2) - 1)` at {lean}`x` is at most
+$`(\|L_1\| C + \|L_2\| n! \max 1 C^{n + 1}) \varepsilon`. By
+{name}`TauCeti.Vortex.exists_endField_eq_add` this bounds the derivatives of the end field of
+{lean}`ℓ`. -/
 theorem norm_iteratedFDeriv_endField_le {W F : Type*} [NormedAddCommGroup W]
     [NormedSpace ℝ W] [NormedAddCommGroup F] [NormedSpace ℝ F] {ℓ : W → ℝ} {x : W}
     (L₁ : (W →L[ℝ] ℝ) →L[ℝ] F) (L₂ : ℝ →L[ℝ] F) (hℓ : ContDiffAt ℝ ∞ ℓ x) (hℓ₀ : ℓ x ≤ 0)
@@ -224,10 +239,11 @@ theorem norm_iteratedFDeriv_endField_le {W F : Type*} [NormedAddCommGroup W]
         add_le_add h₁ h₂
     _ = _ := by ring
 
-/-- Along a filter on which `ρ` is bounded, if every derivative of a smooth `ℓ` is `O(ρ)`, then so
-is every derivative of `(-(∂_I ℓ) / 2, (∂_1 ℓ) / 2, (exp (ℓ / 2) - 1) / 2, 0)`: its connection
-part is linear in `Dℓ` and its section part is linear in `exp (ℓ / 2) - 1`
-(`TauCeti.Vortex.exists_endField_eq_add`). -/
+/-- Along a filter on which {lean}`ρ` is bounded, if every derivative of a smooth {lean}`ℓ` is
+$`O(\rho)`, then so is every derivative of
+$`(-(\partial_I \ell) / 2, (\partial_1 \ell) / 2, (\exp(\ell / 2) - 1) / 2, 0)`: its connection part
+is linear in $`D\ell` and its section part is linear in $`\exp (\mathcal{l} / 2) - 1`
+({name}`TauCeti.Vortex.exists_endField_eq_add`). -/
 private theorem isBigO_iteratedFDeriv_endField {ℓ : ℂ → ℝ} (hℓ : ContDiff ℝ ∞ ℓ) {l : Filter ℂ}
     {ρ : ℂ → ℝ} (hρ : ρ =O[l] fun _ ↦ (1 : ℝ)) (hdec : ∀ j, iteratedFDeriv ℝ j ℓ =O[l] ρ)
     (n : ℕ) :
@@ -248,13 +264,13 @@ private theorem isBigO_iteratedFDeriv_endField {ℓ : ℂ → ℝ} (hℓ : ContD
       (fun_iteratedFDeriv_add_apply ((L₁.contDiff.comp hD).contDiffAt.of_le (by simp))
         ((L₂.contDiff.comp hE).contDiffAt.of_le (by simp))).symm
 
-/-- **A smooth decaying model of an end trivialization.** Let `x` be a plane vortex with smooth
-section and `|α| → 1` at infinity whose section is `|α|` times a gauge `u` outside a compact set.
-Then near every point outside a compact set, the end trivialization `u⁻¹ · x` minus the vacuum
-agrees with one globally smooth field `g` all of whose derivatives are `O(exp (-c |z|))` for every
-rate `c < 1 / 2`. Outside a compact set `g` is
-`(-(∂_I ℓ) / 2, (∂_1 ℓ) / 2, (exp (ℓ / 2) - 1) / 2, 0)` for a smooth `ℓ` equal to `log |α|²`
-there. -/
+/-- *A smooth decaying model of an end trivialization.* Let {lean}`x` be a plane vortex with smooth
+section and $`|\alpha| \to 1` at infinity whose section is $`|\alpha|` times a gauge {lean}`u`
+outside a compact set. Then near every point outside a compact set, the end trivialization
+$`u^{-1} \cdot x` minus the vacuum agrees with one globally smooth field $`g` all of whose
+derivatives are $`O(\exp(-c |z|))` for every rate $`c < 1 / 2`. Outside a compact set $`g` is
+$`(-(\partial_I \ell) / 2, (\partial_1 \ell) / 2, (\exp(\ell / 2) - 1) / 2, 0)` for a smooth
+$`\mathcal{l}` equal to $`\log |\alpha|^2` there. -/
 theorem exists_contDiff_isBigO_eventuallyEq_gaugeTransform_inv_sub_vacuumField {u : ℂ → Circle}
     (hp : ContDiff ℝ ∞ (fun z ↦ x z 2)) (hq : ContDiff ℝ ∞ (fun z ↦ x z 3))
     (hsol : ∀ z, equation x z = 0)
@@ -304,16 +320,18 @@ theorem exists_contDiff_isBigO_eventuallyEq_gaugeTransform_inv_sub_vacuumField {
     (by simp [hsol w])
     (eventually_of_mem (hopen.mem_nhds hw) fun v (hv : R < ‖v‖) ↦ (hR hv.le).2.1) hRw.1
 
-/-- **Exponential decay of all derivatives in an end trivialization.** Let `x` be a plane vortex
-with smooth section and `|α| → 1` at infinity whose section is `|α|` times a gauge `u` outside a
-compact set; for instance `u` is the winding phase `(z / |z|)^m` (`TauCeti.Vortex.windingPhase`)
-for a vortex normalized at its end. Then the end trivialization `y = u⁻¹ · x` tends to the vacuum
-`(0, 1)` with all its derivatives: for every order `n` and every rate `c < 1 / 2`,
-`Dⁿ (y - vacuum)` is `O(exp (-c |z|))` at infinity.
+/-- *Exponential decay of all derivatives in an end trivialization.* Let {lean}`x` be a plane vortex
+with smooth section and $`|\alpha| \to 1` at infinity whose section is $`|\alpha|` times a gauge
+{lean}`u` outside a compact set; for instance {lean}`u` is the winding phase $`(z / |z|)^m`
+({name (scope := "TauCeti.Analysis.PDE.Vortex.WindingPhase")}`TauCeti.Vortex.windingPhase`) for a
+vortex normalized at its end. Then the end trivialization $`y = u^{-1} \cdot x` tends to the vacuum
+$`(0, 1)` with all its derivatives: for every order {lean}`n` and every rate $`c < 1 / 2`,
+$`D^n (y - \operatorname{vacuum})` is $`O(\exp(-c |z|))` at infinity.
 
-Outside a compact set the end trivialization is `(-(∂_I ℓ) / 2, (∂_1 ℓ) / 2, exp (ℓ / 2) / 2, 0)`
-for `ℓ = log |α|²`, so this follows from the decay of all derivatives of `ℓ`
-(`TauCeti.Vortex.exists_contDiff_isBigO_eventuallyEq_gaugeTransform_inv_sub_vacuumField`). -/
+Outside a compact set the end trivialization is
+$`(-(\partial_I \ell) / 2, (\partial_1 \ell) / 2, \exp(\ell / 2) / 2, 0)` for
+$`\ell = \log |\alpha|^2`, so this follows from the decay of all derivatives of $`\mathcal{l}`
+({name}`TauCeti.Vortex.exists_contDiff_isBigO_eventuallyEq_gaugeTransform_inv_sub_vacuumField`). -/
 theorem isBigO_iteratedFDeriv_gaugeTransform_inv_sub_vacuumField {u : ℂ → Circle}
     (hp : ContDiff ℝ ∞ (fun z ↦ x z 2)) (hq : ContDiff ℝ ∞ (fun z ↦ x z 3))
     (hsol : ∀ z, equation x z = 0)
@@ -333,8 +351,9 @@ section TwoVortices
 
 variable {y : ℂ → EuclideanSpace ℝ (Fin 4)} {R c M : ℝ}
 
-/-- The end fields `(-(∂_I ℓ) / 2, (∂_1 ℓ) / 2, (exp (ℓ / 2) - 1) / 2, 0)` of two functions
-`ℓx, ℓy ≤ 0` differ by at most `‖D (ℓx - ℓy)‖ + |ℓx - ℓy|`. -/
+/-- The end fields $`(-(\partial_I \ell) / 2, (\partial_1 \ell) / 2, (\exp(\ell / 2) - 1) / 2, 0)`
+of two functions $`\ell_x, \ell_y \le 0` differ by at most
+$`\|D(\ell_x - \ell_y)\| + |\ell_x - \ell_y|`. -/
 private theorem norm_endField_sub_endField_le {ℓx ℓy : ℂ → ℝ} {z : ℂ}
     (hdx : DifferentiableAt ℝ ℓx z) (hdy : DifferentiableAt ℝ ℓy z) (hx : ℓx z ≤ 0)
     (hy : ℓy z ≤ 0) :
@@ -363,12 +382,13 @@ private theorem norm_endField_sub_endField_le {ℓx ℓy : ℂ → ℝ} {z : ℂ
   simp [Fin.sum_univ_four, abs_div]
   linarith [abs_nonneg (ℓx z - ℓy z)]
 
-/-- **The end trivializations of two vortices converge to each other outside a disc.** Under the
-hypotheses of `TauCeti.Vortex.norm_fderiv_log_normSq_sub_log_normSq_le_mul_exp`, let `u` be a gauge
-such that the sections of both `x` and `y` are `|α|` times `u` near a point `z` at distance at least
-`3` from the disc. Then the end trivializations `u⁻¹ · x` and `u⁻¹ · y` satisfy
+/-- *The end trivializations of two vortices converge to each other outside a disc.* Under the
+hypotheses of {name}`TauCeti.Vortex.norm_fderiv_log_normSq_sub_log_normSq_le_mul_exp`, let {lean}`u`
+be a gauge such that the sections of both {lean}`x` and {lean}`y` are $`|\alpha|` times {lean}`u`
+near a point {lean}`z` at distance at least $`3` from the disc. Then the end trivializations
+$`u^{-1} \cdot x` and $`u^{-1} \cdot y` satisfy
 
-`‖(u⁻¹ · x)(z) - (u⁻¹ · y)(z)‖ ≤ 94 M exp (-c (|z| - (R + 3)))`. -/
+$`\|(u^{-1} \cdot x)(z) - (u^{-1} \cdot y)(z)\| \le 94 M \exp (-c (|z| - (R + 3)))`. -/
 theorem norm_gaugeTransform_inv_sub_gaugeTransform_inv_le_mul_exp
     (hxp : ContDiff ℝ 2 (fun w ↦ x w 2)) (hxq : ContDiff ℝ 2 (fun w ↦ x w 3))
     (hyp : ContDiff ℝ 2 (fun w ↦ y w 2)) (hyq : ContDiff ℝ 2 (fun w ↦ y w 3))

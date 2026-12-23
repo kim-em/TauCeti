@@ -16,52 +16,59 @@ import TauCeti.Geometry.Manifold.PartitionOfUnity.Square
 import TauCeti.Geometry.Manifold.Riemannian.Sobolev.Basic
 import TauCeti.Geometry.Manifold.Riemannian.VolumeDensity.Measure
 import TauCeti.MeasureTheory.Function.LpSeminorm.ContinuousOn
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# The sharp Sobolev inequality on a closed manifold, up to `ε`
+# The sharp Sobolev inequality on a closed manifold, up to $`\varepsilon`
 
-Let `M` be a compact Riemannian manifold without boundary of dimension `n > 2`, with its
-Riemannian volume `dV`, and let `aₙ = 4 (n - 1) / (n - 2)` (`TauCeti.Yamabe.conformalCoefficient`),
-`pₙ = 2 n / (n - 2)` (`TauCeti.Yamabe.criticalExponent`) and `Y(Sⁿ) = n (n - 1) |Sⁿ| ^ (2 / n)`
-(`TauCeti.Yamabe.sphereYamabeConstant`). The sharp Euclidean Sobolev inequality
-`Y(Sⁿ) ‖v‖²_{pₙ} ≤ aₙ ∫ |dv|²` transfers to `M` with an arbitrarily small loss in the leading
-constant: for every `K > aₙ / Y(Sⁿ)` there is a constant `C` with
+Let $`M` be a compact Riemannian manifold without boundary of dimension $`n > 2`, with its
+Riemannian volume $`dV`, and let $`a_n = 4 (n - 1) / (n - 2)`
+({name}`TauCeti.Yamabe.conformalCoefficient`), $`p_n = 2 n / (n - 2)`
+({name}`TauCeti.Yamabe.criticalExponent`) and $`Y(S^n) = n (n - 1) |S^n|^{2 / n}`
+({name}`TauCeti.Yamabe.sphereYamabeConstant`). The sharp Euclidean Sobolev inequality
+$`Y(S^n) \|v\|^2_{p_n} \le a_n \int |dv|^2` transfers to $`M` with an arbitrarily small loss in the
+leading constant: for every $`K > a_n / Y(S^n)` there is a constant $`C` with
 
-`(∫ |u| ^ pₙ dV) ^ (2 / pₙ) ≤ K ∫ |∇u|² dV + C ∫ u² dV`
+$`\left(\int |u|^{p_n} \, dV\right)^{2 / p_n} \le K \int |\nabla u|^2 \, dV + C \int u^2 \, dV`
 
-for every `C¹` function `u`
-(`TauCeti.Yamabe.exists_integral_abs_rpow_rpow_le_mul_integral_mgradient_sq_add_mul_of_lt`), and
-for every `u ∈ H¹(M)`. No leading constant below `aₙ / Y(Sⁿ)` is possible, since cut-off bubbles
-concentrating at a point have quotient tending to `Y(Sⁿ)` while `∫ u²` tends to zero (this
-optimality is not formalized here). The inequality is the compactness input of the variational
-solution of the Yamabe problem below the threshold `Y(Sⁿ)`.
+for every $`C^1` function $`u`
+({forward}`TauCeti.Yamabe.exists_integral_abs_rpow_rpow_le_mul_integral_mgradient_sq_add_mul_of_lt`),
+and for every $`u \in H^1(M)`. No leading constant below $`a_n / Y(S^n)` is possible, since cut-off
+bubbles concentrating at a point have quotient tending to $`Y(S^n)` while $`\int u^2` tends to zero
+(this optimality is not formalized here). The inequality is the compactness input of the variational
+solution of the Yamabe problem below the threshold $`Y(S^n)`.
 
-The proof localizes. Near a point `p`, read in a chart that is orthonormal for the metric at `p`,
-the chart density and the metric differ from their values at `p` by factors `1 ± δ` on a small
-coordinate ball. So a function supported in the chart preimage of that ball satisfies the sharp
-inequality up to the factor `(1 + δ) ³ / (1 - δ)`
-(`TauCeti.Yamabe.exists_isOpen_sphereYamabeConstant_mul_integral_abs_rpow_rpow_le`). Finitely
-many such neighbourhoods cover `M`; take smooth functions `gᵢ` subordinate to them with
-`∑ᵢ gᵢ² = 1`. Minkowski's inequality in `L^{pₙ/2}` gives `‖u‖²_{pₙ} ≤ ∑ᵢ ‖gᵢ u‖²_{pₙ}`, and
-`|∇(gᵢ u)|² ≤ (1 + δ) gᵢ² |∇u|² + (1 + δ⁻¹) u² |∇gᵢ|²` sums to
-`(1 + δ) |∇u|² + (1 + δ⁻¹) G u²` with `G` a bound for `∑ᵢ |∇gᵢ|²`.
+The proof localizes. Near a point $`p`, read in a chart that is orthonormal for the metric at $`p`,
+the chart density and the metric differ from their values at $`p` by factors $`1 \pm \delta` on a
+small coordinate ball. So a function supported in the chart preimage of that ball satisfies the
+sharp inequality up to the factor $`(1 + \delta)^3 / (1 - \delta)`
+({forward}`TauCeti.Yamabe.exists_isOpen_sphereYamabeConstant_mul_integral_abs_rpow_rpow_le`).
+Finitely many such neighbourhoods cover $`M`; take smooth functions $`g_i` subordinate to them with
+$`\sum_i g_i^2 = 1`. Minkowski's inequality in $`L^{p_n/2}` gives
+$`\|u\|^2_{p_n} \le \sum_i \|g_i u\|^2_{p_n}`, and
+$`|\nabla(g_i u)|^2 \le (1 + \delta) g_i^2 |\nabla u|^2 + (1 + \delta^{-1}) u^2 |\nabla g_i|^2` sums
+to $`(1 + \delta) |\nabla u|^2 + (1 + \delta^{-1}) G u^2` with $`G` a bound for
+$`\sum_i |\nabla g_i|^2`.
 
 ## Main results
 
-* `TauCeti.Yamabe.exists_isOpen_sphereYamabeConstant_mul_integral_abs_rpow_rpow_le`: the local
-  sharp Sobolev inequality, up to a factor `1 + η`, for functions supported near a point.
-* `TauCeti.Yamabe.exists_integral_abs_rpow_rpow_le_mul_integral_mgradient_sq_add_mul_of_lt`: the
-  Sobolev inequality on a closed manifold with leading constant any `K > aₙ / Y(Sⁿ)`, for `C¹`
-  functions.
-* `TauCeti.Yamabe.exists_integral_abs_toLp_rpow_rpow_le_mul_dirichletForm_add_mul_of_lt`: the same
-  inequality on `H¹(M)`, with the Dirichlet form and the `L²` norm, by density of smooth functions.
+* {forward}`TauCeti.Yamabe.exists_isOpen_sphereYamabeConstant_mul_integral_abs_rpow_rpow_le`: the
+  local sharp Sobolev inequality, up to a factor $`1 + \eta`, for functions supported near a point.
+* {forward}`TauCeti.Yamabe.exists_integral_abs_rpow_rpow_le_mul_integral_mgradient_sq_add_mul_of_lt`:
+  the Sobolev inequality on a closed manifold with leading constant any $`K > a_n / Y(S^n)`, for
+  $`C^1` functions.
+* {forward}`TauCeti.Yamabe.exists_integral_abs_toLp_rpow_rpow_le_mul_dirichletForm_add_mul_of_lt`:
+  the same inequality on $`H^1(M)`, with the Dirichlet form and the $`L^2` norm, by density of
+  smooth functions.
 
 ## References
 
-* T. Aubin, *Problèmes isopérimétriques et espaces de Sobolev*, J. Differential Geom. 11 (1976),
+* T. Aubin, _Problèmes isopérimétriques et espaces de Sobolev_, J. Differential Geom. 11 (1976),
   573–598.
-* J. M. Lee and T. H. Parker, *The Yamabe problem*, Bull. Amer. Math. Soc. 17 (1987), Theorem 2.3.
-* E. Hebey, *Nonlinear Analysis on Manifolds: Sobolev Spaces and Inequalities*, Courant Lecture
+* J. M. Lee and T. H. Parker, _The Yamabe problem_, Bull. Amer. Math. Soc. 17 (1987), Theorem 2.3.
+* E. Hebey, _Nonlinear Analysis on Manifolds: Sobolev Spaces and Inequalities_, Courant Lecture
   Notes 5 (1999), Chapter 4.
 -/
 
@@ -86,7 +93,8 @@ variable [IsManifold I 1 M] [MeasurableSpace M] [BorelSpace M]
 
 attribute [local instance] extChartAtMeasurableSpaceE extChartAtBorelSpaceE
 
-/-- A distortion `δ ∈ (0, 1)` with `(1 + δ) ³ / (1 - δ) < 1 + η`, for any `η > 0`. -/
+/-- A distortion $`\delta \in (0, 1)` with $`(1 + \delta)^3 / (1 - \delta) < 1 + \eta`, for any
+$`\eta > 0`. -/
 private lemma exists_pow_three_div_lt {η : ℝ} (hη : 0 < η) :
     ∃ δ ∈ Ioo (0 : ℝ) 1, (1 + δ) ^ 3 / (1 - δ) < 1 + η := by
   have hc : ContinuousAt (fun δ : ℝ ↦ (1 + δ) ^ 3 / (1 - δ)) 0 :=
@@ -95,9 +103,9 @@ private lemma exists_pow_three_div_lt {η : ℝ} (hη : 0 < η) :
   have h := hc.eventually (gt_mem_nhds h0)
   exact (Filter.Eventually.and (Ioo_mem_nhdsGT one_pos) (h.filter_mono nhdsWithin_le_nhds)).exists
 
-/-- The arithmetic of the local inequality: if `A ≤ (1 + δ) B`, `Y B ^ (2 / P) ≤ a D` and
-`(1 - δ) D ≤ (1 + δ)² G`, with `P > 2`, `0 < δ < 1` and `(1 + δ) ³ / (1 - δ) < 1 + η`, then
-`Y A ^ (2 / P) ≤ (1 + η) a G`. -/
+/-- The arithmetic of the local inequality: if $`A \le (1 + \delta) B`, $`Y B^{2 / P} \le a D` and
+$`(1 - \delta) D \le (1 + \delta)^2 G`, with $`P > 2`, $`0 < \delta < 1` and
+$`(1 + \delta)^3 / (1 - \delta) < 1 + \eta`, then $`Y A^{2 / P} \le (1 + \eta) a G`. -/
 private lemma mul_rpow_le_of_distortion {Y a P δ η A B D G : ℝ} (hY : 0 < Y) (ha : 0 ≤ a)
     (hP : 2 < P) (hδ0 : 0 < δ) (hδ1 : δ < 1) (hδη : (1 + δ) ^ 3 / (1 - δ) < 1 + η) (hA : 0 ≤ A)
     (hB : 0 ≤ B) (hG : 0 ≤ G) (hAB : A ≤ (1 + δ) * B) (hBD : Y * B ^ (2 / P) ≤ a * D)
@@ -118,11 +126,11 @@ private lemma mul_rpow_le_of_distortion {Y a P δ η A B D G : ℝ} (hY : 0 < Y)
     _ = (1 + δ) ^ 3 / (1 - δ) * a * G := by ring
     _ ≤ (1 + η) * a * G := by gcongr
 
-/-- **The local sharp Sobolev inequality.** On a manifold without boundary of dimension `n > 2`
-with a continuous Riemannian metric, every point `p` has an open neighbourhood `V`, depending on
-`η > 0`, such that every compactly supported `C¹` function `w` supported in `V` satisfies the sharp
-Euclidean Sobolev inequality up to the factor `1 + η`:
-`Y(Sⁿ) (∫ |w| ^ pₙ dV) ^ (2 / pₙ) ≤ (1 + η) aₙ ∫ |∇w|² dV`. -/
+/-- *The local sharp Sobolev inequality.* On a manifold without boundary of dimension $`n > 2` with
+a continuous Riemannian metric, every point {lean}`p` has an open neighbourhood $`V`, depending on
+$`\eta > 0`, such that every compactly supported $`C^1` function $`w` supported in $`V` satisfies
+the sharp Euclidean Sobolev inequality up to the factor $`1 + \eta`:
+$`Y(S^n) \left(\int |w|^{p_n} \, dV\right)^{2 / p_n} \le (1 + \eta) a_n \int |\nabla w|^2 \, dV`. -/
 theorem exists_isOpen_sphereYamabeConstant_mul_integral_abs_rpow_rpow_le [I.Boundaryless]
     [LindelofSpace M] (hn : 2 < finrank ℝ E) (p : M) {η : ℝ} (hη : 0 < η) :
     ∃ V : Set M, IsOpen V ∧ p ∈ V ∧ ∀ w : M → ℝ, ContMDiff I 𝓘(ℝ) 1 w → HasCompactSupport w →
@@ -183,10 +191,11 @@ variable [IsManifold I ∞ M] [MeasurableSpace M] [BorelSpace M]
   [RiemannianBundle (fun x : M ↦ TangentSpace I x)]
   [IsContinuousRiemannianBundle E (fun x : M ↦ TangentSpace I x)]
 
-/-- **The sharp Sobolev inequality on a closed manifold, up to `ε`.** On a compact Riemannian
-manifold without boundary of dimension `n > 2`, with a continuous metric, let `K` exceed
-`aₙ / Y(Sⁿ)`. There is a constant `C` such that
-`(∫ |u| ^ pₙ dV) ^ (2 / pₙ) ≤ K ∫ |∇u|² dV + C ∫ u² dV` for every `C¹` function `u`. -/
+/-- *The sharp Sobolev inequality on a closed manifold, up to $`\varepsilon`.* On a compact
+Riemannian manifold without boundary of dimension $`n > 2`, with a continuous metric, let {lean}`K`
+exceed $`a_n / Y(S^n)`. There is a constant $`C` such that
+$`\left(\int |u|^{p_n} \, dV\right)^{2 / p_n} \le K \int |\nabla u|^2 \, dV + C \int u^2 \, dV` for
+every $`C^1` function $`u`. -/
 theorem exists_integral_abs_rpow_rpow_le_mul_integral_mgradient_sq_add_mul_of_lt
     [I.Boundaryless] [T2Space M] [CompactSpace M] (hn : 2 < finrank ℝ E)
     {K : ℝ}
@@ -248,10 +257,11 @@ theorem exists_integral_abs_rpow_rpow_le_mul_integral_mgradient_sq_add_mul_of_lt
           (1 + η) * (a / Y) * ((1 + η⁻¹) * G) * ∫ x, u x ^ 2 ∂dV := by
         gcongr
 
-/-- **The sharp Sobolev inequality on `H¹` of a closed manifold, up to `ε`.** On a compact
-Riemannian manifold without boundary of dimension `n > 2`, with a continuous metric, let `K` exceed
-`aₙ / Y(Sⁿ)`. There is a constant `C` such that every `w ∈ H¹(M)` satisfies
-`(∫ |w| ^ pₙ dV) ^ (2 / pₙ) ≤ K D(w, w) + C ‖w‖²_{L²}`, where `D` is the Dirichlet form. -/
+/-- *The sharp Sobolev inequality on $`H^1` of a closed manifold, up to $`\varepsilon`.* On a
+compact Riemannian manifold without boundary of dimension $`n > 2`, with a continuous metric, let
+{lean}`K` exceed $`a_n / Y(S^n)`. There is a constant $`C` such that every $`w \in H^1(M)` satisfies
+$`\left(\int |w|^{p_n} \, dV\right)^{2 / p_n} \le K D(w, w) + C \|w\|^2_{L^2}`, where $`D` is the
+Dirichlet form. -/
 theorem exists_integral_abs_toLp_rpow_rpow_le_mul_dirichletForm_add_mul_of_lt
     [I.Boundaryless] [T2Space M] [CompactSpace M] (hn : 2 < finrank ℝ E)
     {K : ℝ}

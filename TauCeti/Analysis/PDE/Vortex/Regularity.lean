@@ -19,63 +19,67 @@ import TauCeti.Topology.MetricSpace.Holder
 import Mathlib.Analysis.Calculus.ContDiff.RCLike
 import Mathlib.Analysis.Complex.CauchyIntegral
 import Mathlib.LinearAlgebra.Complex.FiniteDimensional
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Regularity of weak solutions of Taubes's equation
 
-Let `E` be a real inner product space of dimension two, such as `ℂ`, and let `h`, `k` be `C¹`
-functions on `E`. **Taubes's equation**
+Let $`E` be a real inner product space of dimension two, such as $`\mathbb{C}`, and let $`h`, $`k`
+be $`C^1` functions on $`E`. *Taubes's equation*
 
-`Δu = h (exp (2u) - 1) / 8 + k`
+$`\Delta u = h(\exp(2u) - 1) / 8 + k`
 
-is the Euler–Lagrange equation of Taubes's functional `TauCeti.Vortex.taubesFunctional`
-(`TauCeti.Vortex.forall_hasDerivAt_taubesFunctional_add_smul_iff`). For the background
-coefficients `h = TauCeti.Vortex.backgroundWeight f` and `k = TauCeti.Vortex.backgroundSource f`
-of an entire function `f`, it is the reduced equation of a plane vortex with section `f`, and
-Taubes constructs the vortex with prescribed zeros from a minimizer of his functional on `H¹(ℂ)`,
-which is a weak solution. This file proves that weak solutions are continuous, and that they are
-classical:
+is the Euler–Lagrange equation of Taubes's functional {name}`TauCeti.Vortex.taubesFunctional`
+({name}`TauCeti.Vortex.forall_hasDerivAt_taubesFunctional_add_smul_iff`). For the background
+coefficients {forward_lean}`h = TauCeti.Vortex.backgroundWeight f` and
+{forward_lean}`k = TauCeti.Vortex.backgroundSource f` of an entire function $`f`, it is the reduced
+equation of a plane vortex with section $`f`, and Taubes constructs the vortex with prescribed zeros
+from a minimizer of his functional on $`H^1(\mathbb{C})`, which is a weak solution. This file proves
+that weak solutions are continuous, and that they are classical:
 
-* `TauCeti.Vortex.exists_continuousOn_ae_eq_of_forall_integral_inner_gradient_eq_neg`: a weak
-  solution `w ∈ H¹(Ω)` on an open `Ω ⊆ E` with continuous coefficients, tested against test
-  functions on `Ω`, agrees almost everywhere on `Ω` with a function continuous on `Ω`;
-* `TauCeti.Vortex.exists_contDiff_two_ae_eq_and_laplacian_eq`: a weak solution `u ∈ H¹(E)`, tested
-  against compactly supported smooth functions, agrees almost everywhere with a `C²` function
-  that solves the equation at every point;
-* `TauCeti.Vortex.exists_contDiff_two_ae_eq_and_equation_amplitudeField_eq_zero`: for the
-  background coefficients of an entire `f`, the field reconstructed from the amplitude `u₀ + w`
-  and the section `f` solves the vortex equations at every point.
+* {forward}`TauCeti.Vortex.exists_continuousOn_ae_eq_of_forall_integral_inner_gradient_eq_neg`: a
+  weak solution $`w \in H^1(\Omega)` on an open $`\Omega \subseteq E` with continuous coefficients,
+  tested against test functions on $`\Omega`, agrees almost everywhere on $`\Omega` with a function
+  continuous on $`\Omega`;
+* {forward}`TauCeti.Vortex.exists_contDiff_two_ae_eq_and_laplacian_eq`: a weak solution
+  $`u \in H^1(E)`, tested against compactly supported smooth functions, agrees almost everywhere
+  with a $`C^2` function that solves the equation at every point;
+* {forward}`TauCeti.Vortex.exists_contDiff_two_ae_eq_and_equation_amplitudeField_eq_zero`: for the
+  background coefficients of an entire $`f`, the field reconstructed from the amplitude $`u_0 + w`
+  and the section $`f` solves the vortex equations at every point.
 
-The nonlinearity is exponential and `H¹` functions on the plane need not be bounded, so the
+The nonlinearity is exponential and $`H^1` functions on the plane need not be bounded, so the
 equation is not a priori a Poisson equation with bounded data. The proof is a bootstrap on balls.
 
-1. In the borderline case of the Sobolev embedding, Trudinger's inequality makes `exp (c |u|)`
-   locally integrable for every `c` (`TauCeti.W1p.integrableOn_exp_mul_abs_value`). So `u` is a
-   weak solution of Poisson's equation `-Δu = F` with `F = -(h (exp (2u) - 1) / 8 + k)` in `L²`
-   of every ball.
-2. De Giorgi's theorem with a right-hand side in `L^r`, `r > n / 2`
-   (`TauCeti.PDE.exists_holderOnWith_preciseRepresentative_of_memLp`), makes the precise
-   representative of `u` locally Hölder continuous.
-3. Then `F`, computed from the precise representative, is locally Hölder, and the precise
-   representative is `C²` and solves `-Δu = F` classically
-   (`TauCeti.PDE.contDiffOn_preciseRepresentative_and_neg_laplacian_eq`).
+1. In the borderline case of the Sobolev embedding, Trudinger's inequality makes $`\exp(c |u|)`
+   locally integrable for every $`c` ({name}`TauCeti.W1p.integrableOn_exp_mul_abs_value`). So $`u`
+   is a weak solution of Poisson's equation $`-\Delta u = F` with $`F = -(h(\exp(2u) - 1) / 8 + k)`
+   in $`L^2` of every ball.
+2. De Giorgi's theorem with a right-hand side in $`L^r`, $`r > n / 2`
+   ({name}`TauCeti.PDE.exists_holderOnWith_preciseRepresentative_of_memLp`), makes the precise
+   representative of $`u` locally Hölder continuous.
+3. Then $`F`, computed from the precise representative, is locally Hölder, and the precise
+   representative is $`C^2` and solves $`-\Delta u = F` classically
+   ({name}`TauCeti.PDE.contDiffOn_preciseRepresentative_and_neg_laplacian_eq`).
 
-These steps are carried out on `EuclideanSpace ℝ (Fin 2)`, the setting of the elliptic regularity
-theory, and transported to `E` along a linear isometry, under which the weak equation and the
-Laplacian are invariant.
+These steps are carried out on {lean}`EuclideanSpace ℝ (Fin 2)`, the setting of the elliptic
+regularity theory, and transported to $`E` along a linear isometry, under which the weak equation
+and the Laplacian are invariant.
 
-The decay `u → 0` at infinity, which gives the vortex its degree-`m` end framing, is not treated
+The decay $`u \to 0` at infinity, which gives the vortex its degree-$`m` end framing, is not treated
 here.
 
 ## References
 
-* C. H. Taubes, *Arbitrary N-vortex solutions to the first order Ginzburg–Landau equations*,
+* C. H. Taubes, _Arbitrary N-vortex solutions to the first order Ginzburg–Landau equations_,
   Comm. Math. Phys. 72 (1980), 277–292.
-* A. Jaffe and C. H. Taubes, *Vortices and Monopoles*, Progress in Physics 2, Birkhäuser, 1980,
+* A. Jaffe and C. H. Taubes, _Vortices and Monopoles_, Progress in Physics 2, Birkhäuser, 1980,
   Chapter III, Section 4.
-* N. S. Trudinger, *On imbeddings into Orlicz spaces and some applications*, J. Math. Mech. 17
+* N. S. Trudinger, _On imbeddings into Orlicz spaces and some applications_, J. Math. Mech. 17
   (1967), 473–483.
-* D. Gilbarg, N. S. Trudinger, *Elliptic Partial Differential Equations of Second Order*,
+* D. Gilbarg, N. S. Trudinger, _Elliptic Partial Differential Equations of Second Order_,
   Theorems 7.15, 8.24 and 4.6.
 -/
 
@@ -96,14 +100,15 @@ section Continuity
 variable {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E] [FiniteDimensional ℝ E]
   [MeasurableSpace E] [BorelSpace E]
 
-/-- **Weak solutions of the reduced vortex equation are continuous.** Let `E` be a real inner
-product space of dimension two, `Ω ⊆ E` open, and `h, k` continuous on `Ω`. If `w ∈ H¹(Ω)` solves
-`Δw = h (exp (2w) - 1) / 8 + k` weakly in `Ω`, that is
+/-- *Weak solutions of the reduced vortex equation are continuous.* Let {lean}`E` be a real inner
+product space of dimension two, $`\Omega \subseteq E` open, and $`h, k` continuous on $`\Omega`. If
+$`w \in H^1(\Omega)` solves $`\Delta w = h(\exp(2w) - 1) / 8 + k` weakly in $`\Omega`, that is
 
-`∫_Ω ⟪∇w, ∇φ⟫ = -∫_Ω (h (exp (2w) - 1) / 8 + k) φ`
+$`\int_\Omega \langle \nabla w, \nabla \varphi \rangle = -\int_\Omega (h(\exp(2w) - 1) / 8 + k) \varphi`
 
-for every test function `φ` on `Ω`, then `w` agrees almost everywhere on `Ω` with a function that
-is continuous on `Ω`. No sign of `h` and no boundary condition on `w` is assumed. -/
+for every test function $`\varphi` on $`\Omega`, then {lean}`w` agrees almost everywhere on
+$`\Omega` with a function that is continuous on $`\Omega`. No sign of {lean}`h` and no boundary
+condition on {lean}`w` is assumed. -/
 theorem exists_continuousOn_ae_eq_of_forall_integral_inner_gradient_eq_neg (hE : finrank ℝ E = 2)
     {Omega : Opens E} {h k : E → ℝ} (hh : ContinuousOn h Omega) (hk : ContinuousOn k Omega)
     {w : W1p volume Omega 2}
@@ -161,8 +166,8 @@ section Euclidean
 
 variable {h k : EuclideanSpace ℝ (Fin 2) → ℝ}
 
-/-- On a ball, the nonlinearity `-(h (exp (2u) - 1) / 8 + k)` of a bounded `β`-Hölder function `u`
-with `C¹` coefficients is `β`-Hölder. -/
+/-- On a ball, the nonlinearity $`-(h(\exp(2u) - 1) / 8 + k)` of a bounded {lean}`β`-Hölder function
+{lean}`u` with $`C^1` coefficients is {lean}`β`-Hölder. -/
 private theorem exists_holderOnWith_nonlinearity (hh : ContDiff ℝ 1 h) (hk : ContDiff ℝ 1 k)
     {u : EuclideanSpace ℝ (Fin 2) → ℝ} {c : EuclideanSpace ℝ (Fin 2)} {ρ : ℝ} {C β : ℝ≥0}
     (hβ : β ≤ 1) (hu : HolderOnWith C β u (ball c ρ)) {M : ℝ}
@@ -201,8 +206,8 @@ private theorem exists_holderOnWith_nonlinearity (hh : ContDiff ℝ 1 h) (hk : C
   rw [hfun]
   exact ⟨_, hprod.add hneg⟩
 
-/-- On a ball, the nonlinearity `-(h (exp (2u) - 1) / 8 + k)` with continuous coefficients is
-square integrable as soon as `exp (4 |u|)` is integrable. -/
+/-- On a ball, the nonlinearity $`-(h(\exp(2u) - 1) / 8 + k)` with continuous coefficients is
+square integrable as soon as $`\exp(4 |u|)` is integrable. -/
 private theorem memLp_nonlinearity (hh : Continuous h) (hk : Continuous k)
     {u : EuclideanSpace ℝ (Fin 2) → ℝ} {c : EuclideanSpace ℝ (Fin 2)} {ρ : ℝ}
     (hu : AEStronglyMeasurable u (volume.restrict (ball c ρ)))
@@ -243,12 +248,13 @@ private theorem memLp_nonlinearity (hh : Continuous h) (hk : Continuous k)
         rw [div_mul_eq_mul_div]
         gcongr
 
-/-- **The equation on a ball as a Poisson equation with `L²` data.** Let `v ∈ H¹` be a weak solution
-of `Δv = h (exp (2v) - 1) / 8 + k` on the plane with continuous coefficients, let `Ω` be the ball
-of radius `2` about `c`, and let `u` be the precise representative of the restriction of `v` to `Ω`.
-By Trudinger's inequality `exp (2u)` is square integrable on `Ω`, so the restriction is a weak
-solution of `-Δu = F` on `Ω`, tested against `H¹₀(Ω)`, with `F = -(h (exp (2u) - 1) / 8 + k)`
-in `L²(Ω)`. -/
+/-- *The equation on a ball as a Poisson equation with $`L^2` data.* Let $`v \in H^1` be a weak
+solution of $`\Delta v = h(\exp(2v) - 1) / 8 + k` on the plane with continuous coefficients, let
+{lean}`Ω` be the ball of radius $`2` about {lean}`c`, and let {lean}`u` be the precise
+representative of the restriction of {lean}`v` to {lean}`Ω`. By Trudinger's inequality $`\exp (2u)`
+is square integrable on {lean}`Ω`, so the restriction is a weak solution of $`-\Delta u = F` on
+{lean}`Ω`, tested against $`H^1_0(\Omega)`, with $`F = -(h(\exp(2u) - 1) / 8 + k)` in
+$`L^2(\Omega)`. -/
 private theorem memLp_and_forall_energyFormH1_eq (hh : Continuous h) (hk : Continuous k)
     {v : W1p (volume : Measure (EuclideanSpace ℝ (Fin 2))) ⊤ 2}
     (hv : ∀ φ : EuclideanSpace ℝ (Fin 2) → ℝ, ContDiff ℝ ∞ φ → HasCompactSupport φ →
@@ -285,9 +291,9 @@ private theorem memLp_and_forall_energyFormH1_eq (hh : Continuous h) (hk : Conti
   exact ⟨hvu, hF, forall_energyFormH1_restrictL_top_eq_setIntegral hF
     (by filter_upwards [hvu] with x hx; simp [hx]) hv⟩
 
-/-- **Local regularity on a ball.** A weak `H¹` solution of `Δv = h (exp (2v) - 1) / 8 + k` on the
-plane with `C¹` coefficients agrees almost everywhere on each unit ball with a `C²` function that
-solves the equation classically there. -/
+/-- *Local regularity on a ball.* A weak $`H^1` solution of $`\Delta v = h(\exp(2v) - 1) / 8 + k` on
+the plane with $`C^1` coefficients agrees almost everywhere on each unit ball with a $`C^2` function
+that solves the equation classically there. -/
 private theorem exists_contDiffOn_ball (hh : ContDiff ℝ 1 h) (hk : ContDiff ℝ 1 k)
     {v : W1p (volume : Measure (EuclideanSpace ℝ (Fin 2))) ⊤ 2}
     (hv : ∀ φ : EuclideanSpace ℝ (Fin 2) → ℝ, ContDiff ℝ ∞ φ → HasCompactSupport φ →
@@ -346,8 +352,8 @@ private theorem exists_contDiffOn_ball (hh : ContDiff ℝ 1 h) (hk : ContDiff �
   · have hx' := hΔ x (by rw [← SetLike.mem_coe, hB]; exact hx)
     linarith
 
-/-- **Regularity on the Euclidean plane.** The precise representative of a weak `H¹` solution of
-`Δv = h (exp (2v) - 1) / 8 + k` with `C¹` coefficients is a `C²` classical solution. -/
+/-- *Regularity on the Euclidean plane.* The precise representative of a weak $`H^1` solution of
+$`\Delta v = h(\exp(2v) - 1) / 8 + k` with $`C^1` coefficients is a $`C^2` classical solution. -/
 private theorem exists_contDiff_two_ae_eq_and_laplacian_eq_euclidean (hh : ContDiff ℝ 1 h)
     (hk : ContDiff ℝ 1 k) {v : W1p (volume : Measure (EuclideanSpace ℝ (Fin 2))) ⊤ 2}
     (hv : ∀ φ : EuclideanSpace ℝ (Fin 2) → ℝ, ContDiff ℝ ∞ φ → HasCompactSupport φ →
@@ -381,9 +387,10 @@ end Euclidean
 variable {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E] [FiniteDimensional ℝ E]
   [MeasurableSpace E] [BorelSpace E] {h k : E → ℝ}
 
-/-- The weak form of Taubes's equation is invariant under linear isometries: if `u ∈ H¹(E)` is a
-weak solution with coefficients `h`, `k`, then `u ∘ g⁻¹ ∈ H¹(F)` is a weak solution with
-coefficients `h ∘ g⁻¹`, `k ∘ g⁻¹`, for every linear isometry `g : E ≃ F`. -/
+/-- The weak form of Taubes's equation is invariant under linear isometries: if $`u \in H^1(E)` is a
+weak solution with coefficients {lean}`h`, {lean}`k`, then $`u \circ g^{-1} \in H^1(F)` is a weak
+solution with coefficients $`h \circ g^{-1}`, $`k \circ g^{-1}`, for every linear isometry
+$`g : E \simeq F`. -/
 private theorem weak_compAffineIsometryEquivL {F : Type*} [NormedAddCommGroup F]
     [InnerProductSpace ℝ F] [FiniteDimensional ℝ F] [MeasurableSpace F] [BorelSpace F]
     (g : E ≃ₗᵢ[ℝ] F) {u : W1p (volume : Measure E) ⊤ 2}
@@ -418,16 +425,17 @@ private theorem weak_compAffineIsometryEquivL {F : Type*} [NormedAddCommGroup F]
     filter_upwards [hval] with x hx
     simp [hx]
 
-/-- **Weak solutions of Taubes's equation are classical.** Let `E` be a real inner product space
-of dimension two, such as `ℂ`, and let `h`, `k` be `C¹` coefficients. If `u ∈ H¹(E)` solves
-Taubes's equation `Δu = h (exp (2u) - 1) / 8 + k` weakly, that is
+/-- *Weak solutions of Taubes's equation are classical.* Let {lean}`E` be a real inner product space
+of dimension two, such as $`\mathbb{C}`, and let {lean}`h`, {lean}`k` be $`C^1` coefficients. If
+$`u \in H^1(E)` solves Taubes's equation $`\Delta u = h(\exp(2u) - 1) / 8 + k` weakly, that is
 
-`∫ ⟪∇u, ∇φ⟫ + ∫ (h (exp (2u) - 1) / 8 + k) φ = 0`
+$`\int \langle \nabla u, \nabla \varphi \rangle + \int (h(\exp(2u) - 1) / 8 + k) \varphi = 0`
 
-for every compactly supported smooth `φ`, then `u` agrees almost everywhere with a `C²` function
-`w` that solves the equation at every point. No sign, decay or integrability is assumed of the
-coefficients, and nothing beyond `H¹(E)` of `u`. By Trudinger's inequality the second integrand
-is integrable for every such `φ`, so the hypothesis is the weak equation in the usual sense. -/
+for every compactly supported smooth $`\varphi`, then {lean}`u` agrees almost everywhere with a
+$`C^2` function $`w` that solves the equation at every point. No sign, decay or integrability is
+assumed of the coefficients, and nothing beyond $`H^1(E)` of {lean}`u`. By Trudinger's inequality
+the second integrand is integrable for every such $`\varphi`, so the hypothesis is the weak equation
+in the usual sense. -/
 theorem exists_contDiff_two_ae_eq_and_laplacian_eq (hE : finrank ℝ E = 2) (hh : ContDiff ℝ 1 h)
     (hk : ContDiff ℝ 1 k) {u : W1p (volume : Measure E) ⊤ 2}
     (hu : ∀ φ : E → ℝ, ContDiff ℝ ∞ φ → HasCompactSupport φ →
@@ -453,14 +461,15 @@ theorem exists_contDiff_two_ae_eq_and_laplacian_eq (hE : finrank ℝ E = 2) (hh 
 
 /-! ### The prescribed-zero vortex problem -/
 
-/-- **A weak solution of the reduced vortex equation gives a vortex.** Let `f` be entire, and let
-`u ∈ H¹(ℂ)` solve weakly the Euler–Lagrange equation `Δu = h (exp (2u) - 1) / 8 + k` of Taubes's
-functional for the background coefficients `h = TauCeti.Vortex.backgroundWeight f` and
-`k = TauCeti.Vortex.backgroundSource f`. Then `u` agrees almost everywhere with a `C²` function
-`w` such that the field reconstructed from the amplitude `u₀ + w` and the section `f`, with `u₀`
-the background amplitude, solves the vortex equations at every point. The degree-`m` end framing
-of this field, which is equivalent to `w → 0` at infinity when `f` is a monic polynomial of degree
-`m ≥ 1`, is not asserted. -/
+/-- *A weak solution of the reduced vortex equation gives a vortex.* Let {lean}`f` be entire, and
+let $`u \in H^1(\mathbb{C})` solve weakly the Euler–Lagrange equation
+$`\Delta u = h(\exp(2u) - 1) / 8 + k` of Taubes's functional for the background coefficients
+{forward_lean}`h = TauCeti.Vortex.backgroundWeight f` and
+{forward_lean}`k = TauCeti.Vortex.backgroundSource f`. Then {lean}`u` agrees almost everywhere with
+a $`C^2` function $`w` such that the field reconstructed from the amplitude $`u_0 + w` and the
+section {lean}`f`, with $`u_0` the background amplitude, solves the vortex equations at every point.
+The degree-$`m` end framing of this field, which is equivalent to $`w \to 0` at infinity when
+{lean}`f` is a monic polynomial of degree $`m \ge 1`, is not asserted. -/
 theorem exists_contDiff_two_ae_eq_and_equation_amplitudeField_eq_zero {f : ℂ → ℂ}
     (hf : Differentiable ℂ f) {u : W1p (volume : Measure ℂ) ⊤ 2}
     (hu : ∀ φ : ℂ → ℝ, ContDiff ℝ ∞ φ → HasCompactSupport φ →

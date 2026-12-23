@@ -12,51 +12,58 @@ import Mathlib.Analysis.Calculus.BumpFunction.InnerProduct
 import TauCeti.Analysis.PDE.Vortex.ExteriorEstimate
 import TauCeti.Analysis.PDE.Vortex.PotentialSolve
 import TauCeti.Analysis.PDE.Vortex.Zeros
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Kernel elements of the vortex operator with prescribed poles
 
-A field `x = (b₁, b₂, p, q)` represents `a = i (b₁ ds + b₂ dt)` and `α = 2 (p + i q)`. At a field
-whose holomorphicity rows `∂bar_a α = 0` hold, a variation `y` in the kernel of the gauge-fixed
-operator `L_x = d₀* ⊕ d₁` is, off the zeros of `α`, the logarithmic variation of
-`η = δα / α`, and `η` solves the Schrödinger equation `Δη = P η`, `P = |α|² / 4`
-(`TauCeti.Vortex.laplacian_div_sectionValue_eq_smul`). The function `η` may have poles at the
-zeros of `α`, of order at most the multiplicity of the zero: the covariant translations of
-`TauCeti.Analysis.PDE.Vortex.TranslationKernel` have simple poles. Conversely a square-integrable
-kernel element is determined by the singular part of `η`
-(`TauCeti.Vortex.eq_zero_of_gaugeFixedOperator_eq_zero_of_sectionValue_eq_mul_of_tendsto`).
+A field $`x = (b_1, b_2, p, q)` represents $`a = i (b_1 \, ds + b_2 \, dt)` and
+$`\alpha = 2 (p + i q)`. At a field whose holomorphicity rows $`\bar\partial_a \alpha = 0` hold, a
+variation $`y` in the kernel of the gauge-fixed operator $`L_x = d_0^* \oplus d_1` is, off the zeros
+of $`\alpha`, the logarithmic variation of $`\eta = \delta\alpha / \alpha`, and $`\eta` solves the
+Schrödinger equation $`\Delta\eta = P \eta`, $`P = |\alpha|^2 / 4`
+({name}`TauCeti.Vortex.laplacian_div_sectionValue_eq_smul`). The function $`\eta` may have poles at
+the zeros of $`\alpha`, of order at most the multiplicity of the zero: the covariant translations of
+{module -checked}`TauCeti.Analysis.PDE.Vortex.TranslationKernel` have simple poles. Conversely a
+square-integrable kernel element is determined by the singular part of $`\eta`
+({name}`TauCeti.Vortex.eq_zero_of_gaugeFixedOperator_eq_zero_of_sectionValue_eq_mul_of_tendsto`).
 
-This file constructs square-integrable kernel elements with every admissible pole. Let `x` be
-smooth with `∂bar_a α = 0` and `|α| → 1` at infinity, let `z` be a zero of `α` of multiplicity
-`n`, and let `j < n`. For every `c ∈ ℂ` there is a smooth kernel element `y ∈ L²` of `L_x` with
+This file constructs square-integrable kernel elements with every admissible pole. Let $`x` be
+smooth with $`\bar\partial_a \alpha = 0` and $`|\alpha| \to 1` at infinity, let $`z` be a zero of
+$`\alpha` of multiplicity $`n`, and let $`j < n`. For every $`c \in \mathbb{C}` there is a smooth
+kernel element $`y \in L^2` of $`L_x` with
 
-`δα = α (c / (w - z)^(j+1) + ξ)`  off `z`,
+$`\delta\alpha = \alpha (c / (w - z)^{j+1} + \xi)`  off $`z`,
 
-for a smooth function `ξ` on the whole plane
-(`TauCeti.Vortex.exists_gaugeFixedOperator_eq_zero_sectionValue_eq_mul_div_pow_add`). So `δα / α`
-has principal part `c / (w - z)^(j+1)` at `z` and no singularity elsewhere. The local factorization
-`α = (w - z)ⁿ v` with `v` smooth and nonzero at `z` is supplied for every zero of a nontrivial
-smooth vortex section by `TauCeti.Vortex.exists_contDiffAt_sectionValue_eq_pow_mul`. As `c` ranges
-over `ℂ` and `(z, j)` over the zeros with `j` below the multiplicity, these principal parts span a
-real space of dimension `2m` for a vortex of degree `m`, the dimension of the tangent space of the
-divisor space `Sym^m ℂ`: every one of them is realized by a square-integrable kernel element.
-When the section has zero divisor `D`, this gives, for every point `⟨a, j⟩` of `D` and every
-`c ∈ ℂ`, a kernel element in `TauCeti.Vortex.gaugeFixedKernel x` with that principal part
-(`TauCeti.Vortex.exists_mem_gaugeFixedKernel_sectionValue_eq`).
+for a smooth function $`\xi` on the whole plane
+({forward}`TauCeti.Vortex.exists_gaugeFixedOperator_eq_zero_sectionValue_eq_mul_div_pow_add`). So
+$`\delta\alpha / \alpha` has principal part $`c / (w - z)^{j+1}` at $`z` and no singularity
+elsewhere. The local factorization $`\alpha = (w - z)^n v` with $`v` smooth and nonzero at $`z` is
+supplied for every zero of a nontrivial smooth vortex section by
+{name}`TauCeti.Vortex.exists_contDiffAt_sectionValue_eq_pow_mul`. As $`c` ranges over $`\mathbb{C}`
+and $`(z, j)` over the zeros with $`j` below the multiplicity, these principal parts span a real
+space of dimension $`2m` for a vortex of degree $`m`, the dimension of the tangent space of the
+divisor space $`\operatorname{Sym}^m \mathbb{C}`: every one of them is realized by a
+square-integrable kernel element. When the section has zero divisor $`D`, this gives, for every
+point $`\langle a, j\rangle` of $`D` and every $`c \in \mathbb{C}`, a kernel element in
+{forward_lean}`TauCeti.Vortex.gaugeFixedKernel x` with that principal part
+({forward}`TauCeti.Vortex.exists_mem_gaugeFixedKernel_sectionValue_eq`).
 
-The construction cuts the pole off: `η₀ = χ c / (w - z)^(j+1)`, with `χ` a bump equal to one near
-`z`, has smooth logarithmic variation `y₀`, because `α` vanishes to order at least `j + 1` at
-`z` and `c / (w - z)^(j+1)` is holomorphic, and `L_x y₀` is smooth with compact support and
-vanishing `∂bar` rows. Its two remaining rows are the source of the Schrödinger equation
-`Δξ = P ξ + g` for the correction `ξ`, which has a smooth solution in `H²(ℂ; ℂ)` because
-`P ≥ 0` is bounded and positive near infinity
-(`TauCeti.Vortex.exists_contDiff_laplacian_eq_mul_sub`).
-Then `y = y₀ + logVariation x ξ`.
+The construction cuts the pole off: $`\eta_0 = \chi c / (w - z)^{j+1}`, with $`\chi` a bump equal to
+one near $`z`, has smooth logarithmic variation $`y_0`, because $`\alpha` vanishes to order at least
+$`j + 1` at $`z` and $`c / (w - z)^{j+1}` is holomorphic, and $`L_x y_0` is smooth with compact
+support and vanishing $`\bar\partial` rows. Its two remaining rows are the source of the Schrödinger
+equation $`\Delta\xi = P \xi + g` for the correction $`\xi`, which has a smooth solution in
+$`H^2(\mathbb{C}; \mathbb{C})` because $`P \ge 0` is bounded and positive near infinity
+({name}`TauCeti.Vortex.exists_contDiff_laplacian_eq_mul_sub`). Then
+{forward_lean (ns := TauCeti.Vortex)}`y = y₀ + logVariation x ξ`.
 
 ## References
 
-* T. M. Samols, *Vortex scattering*, Comm. Math. Phys. 145 (1992), 149–179.
-* A. Jaffe and C. H. Taubes, *Vortices and Monopoles*, Progress in Physics 2, Birkhäuser, 1980,
+* T. M. Samols, _Vortex scattering_, Comm. Math. Phys. 145 (1992), 149–179.
+* A. Jaffe and C. H. Taubes, _Vortices and Monopoles_, Progress in Physics 2, Birkhäuser, 1980,
   Chapter III.
 -/
 
@@ -71,8 +78,8 @@ open scoped Laplacian Topology ContDiff ZeroAtInfty
 
 variable {x : ℂ → EuclideanSpace ℝ (Fin 4)}
 
-/-- If `α = (w - z)ⁿ v` near `z` with `v` smooth at `z` and `j < n`, then `α = (w - z)^(j+1) q`
-on the whole plane for a smooth function `q`. -/
+/-- If $`\alpha = (w - z)^n v` near {lean}`z` with {lean}`v` smooth at {lean}`z` and $`j < n`, then
+$`\alpha = (w - z)^{j+1} q` on the whole plane for a smooth function $`q`. -/
 private theorem exists_contDiff_sectionValue_eq_pow_succ_mul (hx : ContDiff ℝ ∞ x) {z : ℂ}
     {n j : ℕ} {v : ℂ → ℂ} (hv : ContDiffAt ℝ ∞ v z)
     (hfac : ∀ᶠ w in 𝓝 z, sectionValue x w = (w - z) ^ n * v w) (hj : j < n) :
@@ -107,9 +114,9 @@ private theorem exists_contDiff_sectionValue_eq_pow_succ_mul (hx : ContDiff ℝ 
       simp only [q, hwz, ite_false]
       field_simp
 
-/-- **The cut-off pole.** Let `α = (w - z)^(j+1) q` with `q` smooth. There is a smooth compactly
-supported variation `y₀` which, near every `w ≠ z`, is the logarithmic variation of
-`c / (w - z)^(j+1) + ζ`, for a smooth function `ζ` on the plane. -/
+/-- *The cut-off pole.* Let $`\alpha = (w - z)^{j+1} q` with {lean}`q` smooth. There is a smooth
+compactly supported variation $`y_0` which, near every $`w \ne z`, is the logarithmic variation of
+$`c / (w - z)^{j+1} + \zeta`, for a smooth function $`\zeta` on the plane. -/
 private theorem exists_cutoffPole (hx : ContDiff ℝ ∞ x) {z : ℂ} {j : ℕ} {q : ℂ → ℂ}
     (hq : ContDiff ℝ ∞ q) (hαq : ∀ w, sectionValue x w = (w - z) ^ (j + 1) * q w) (c : ℂ) :
     ∃ (y₀ : ℂ → EuclideanSpace ℝ (Fin 4)) (ζ : ℂ → ℂ), ContDiff ℝ ∞ y₀ ∧ HasCompactSupport y₀ ∧
@@ -181,8 +188,9 @@ private theorem exists_cutoffPole (hx : ContDiff ℝ ∞ x) {z : ℂ} {j : ℕ} 
       simp [ζ, hχ₁ w hw]
     · exact (hχ.contDiffAt.sub contDiffAt_const).mul (hpp w hwz)
 
-/-- The `∂bar` rows of `L_x y` vanish everywhere when `x` satisfies the holomorphicity rows and
-`y` is a `C¹` variation which, near every point other than `z`, is a logarithmic variation. -/
+/-- The $`\bar\partial` rows of $`L_x y` vanish everywhere when {lean}`x` satisfies the
+holomorphicity rows and {lean}`y` is a $`C^1` variation which, near every point other than
+{lean}`z`, is a logarithmic variation. -/
 private theorem gaugeFixedOperator_apply_eq_zero_of_eventuallyEq_logVariation
     (hx : Differentiable ℝ x) (hhol : ∀ w, equation x w 1 = 0 ∧ equation x w 2 = 0)
     {y : ℂ → EuclideanSpace ℝ (Fin 4)} (hy : ContDiff ℝ 1 y) {z : ℂ} {η : ℂ → ℂ}
@@ -200,11 +208,13 @@ private theorem gaugeFixedOperator_apply_eq_zero_of_eventuallyEq_logVariation
   exact congrFun (Continuous.ext_on (dense_compl_singleton z) hcont
     (continuous_const (y := (0 : ℝ))) fun w' hw' ↦ hoff w' hw') w
 
-/-- **Kernel elements with a prescribed pole.** Let `x` be a smooth field with `∂bar_a α = 0` and
-`|α| → 1` at infinity, and let `α = (w - z)ⁿ v` near `z` with `v` smooth at `z`. For `j < n` and
-every `c ∈ ℂ` there is a smooth square-integrable `y` with `L_x y = 0` whose section variation
-is `δα = α (c / (w - z)^(j+1) + ξ)` off `z`, for a smooth function `ξ` on the plane. Thus
-`δα / α` has principal part `c / (w - z)^(j+1)` at `z` and is smooth away from `z`. -/
+/-- *Kernel elements with a prescribed pole.* Let {lean}`x` be a smooth field with
+$`\bar\partial_a \alpha = 0` and $`|\alpha| \to 1` at infinity, and let $`\alpha = (w - z)^n v` near
+{lean}`z` with {lean}`v` smooth at {lean}`z`. For $`j < n` and every $`c \in \mathbb{C}` there is a
+smooth square-integrable $`y` with $`L_x y = 0` whose section variation is
+$`\delta\alpha = \alpha (c / (w - z)^{j+1} + \xi)` off {lean}`z`, for a smooth function $`\xi` on
+the plane. Thus $`\delta\alpha / \alpha` has principal part $`c / (w - z)^{j+1}` at {lean}`z` and is
+smooth away from {lean}`z`. -/
 theorem exists_gaugeFixedOperator_eq_zero_sectionValue_eq_mul_div_pow_add (hx : ContDiff ℝ ∞ x)
     (hhol : ∀ w, equation x w 1 = 0 ∧ equation x w 2 = 0)
     (hlim : Tendsto (fun w ↦ 4 * (x w 2 ^ 2 + x w 3 ^ 2)) (cocompact ℂ) (𝓝 1)) {z : ℂ} {n j : ℕ}
@@ -261,10 +271,11 @@ theorem exists_gaugeFixedOperator_eq_zero_sectionValue_eq_mul_div_pow_add (hx : 
       sectionValue_logVariation, sectionValue_logVariation]
     ring
 
-/-- **Kernel elements with a prescribed pole.** At a smooth field with vanishing holomorphicity
-rows and `|α|² → 1` at infinity, whose section has zero divisor `D`, for every point `⟨a, j⟩` of `D`
-and every `c ∈ ℂ` there is a smooth kernel element of `L_x` whose section variation is
-`δα = α (c / (w - a)^(j+1) + ξ)` off `a`, for a continuous function `ξ`. -/
+/-- *Kernel elements with a prescribed pole.* At a smooth field with vanishing holomorphicity rows
+and $`|\alpha|^2 \to 1` at infinity, whose section has zero divisor {lean}`D`, for every point
+$`\langle a, j\rangle` of {lean}`D` and every $`c \in \mathbb{C}` there is a smooth kernel element
+of $`L_x` whose section variation is $`\delta\alpha = \alpha (c / (w - a)^{j+1} + \xi)` off $`a`,
+for a continuous function $`\xi`. -/
 theorem exists_mem_gaugeFixedKernel_sectionValue_eq (hx : ContDiff ℝ ∞ x)
     (hhol : ∀ w, equation x w 1 = 0 ∧ equation x w 2 = 0)
     (hlim : Tendsto (fun w ↦ 4 * (x w 2 ^ 2 + x w 3 ^ 2)) (cocompact ℂ) (𝓝 1)) {D : Multiset ℂ}

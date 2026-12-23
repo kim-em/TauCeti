@@ -17,52 +17,60 @@ import TauCeti.Analysis.Sobolev.BesselPotential.Algebra
 import TauCeti.Analysis.Sobolev.BesselPotential.Laplacian.Basic
 import TauCeti.Analysis.Sobolev.BesselPotential.PowerSeries
 import TauCeti.MeasureTheory.Function.LpSeminorm.Exp
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Sobolev regularity of solutions of the reduced vortex equation
 
-Let `P` be a complex polynomial of degree `m ≥ 1`. Taubes's plane vortex with zero divisor `P`
-has amplitude `u₀ + w`, where `u₀ = -log (1 + ‖P‖²) / 2` is the background amplitude and the
-correction `w` solves the reduced equation
+Let $`P` be a complex polynomial of degree $`m \ge 1`. Taubes's plane vortex with zero divisor $`P`
+has amplitude $`u_0 + w`, where $`u_0 = -\log(1 + \|P\|^2) / 2` is the background amplitude and the
+correction $`w` solves the reduced equation
 
-`Δw = (exp (2w) h - 1) / 8 + g`,    `h = ‖P‖² / (1 + ‖P‖²)`,    `g = 2 ‖P'‖² / (1 + ‖P‖²)²`.
+$`\Delta w = (\exp(2w) h - 1) / 8 + g`, $`h = \|P\|^2 / (1 + \|P\|^2)`,
+$`g = 2 \|P'\|^2 / (1 + \|P\|^2)^2`.
 
-Taubes's variational construction produces a smooth solution `w ∈ L²(ℂ)`
-(`TauCeti.Vortex.exists_contDiff_memLp_laplacian_eq_reduced`). This file shows that every `C²`
-square-integrable solution lies in the Bessel-potential space `H^s(ℂ)` for every `s`
-(`TauCeti.Vortex.mem_realSobolevFunctions_of_laplacian_eq_reduced`), so the correction is a
+Taubes's variational construction produces a smooth solution $`w \in L^2(\mathbb{C})`
+({name (scope := "TauCeti.Analysis.PDE.Vortex.Existence")}`TauCeti.Vortex.exists_contDiff_memLp_laplacian_eq_reduced`).
+This file shows that every $`C^2` square-integrable solution lies in the Bessel-potential space
+$`H^s(\mathbb{C})` for every $`s`
+({forward}`TauCeti.Vortex.mem_realSobolevFunctions_of_laplacian_eq_reduced`), so the correction is a
 Sobolev function of every order, not only a square-integrable one.
 
-Write `φ = 1 - h = (1 + ‖P‖²)⁻¹` and `E = exp (2w) - 1`, so that the right-hand side is
+Write $`\varphi = 1 - h = (1 + \|P\|^2)^{-1}` and $`E = \exp (2w) - 1`, so that the right-hand side
+is
 
-`E / 8 - φ E / 8 - φ / 8 + g`.
+$`E / 8 - \varphi E / 8 - \varphi / 8 + g`.
 
-The coefficients `φ` and `g` lie in every `H^s(ℂ)`
-(`Polynomial.inv_one_add_norm_eval_sq_mem_realSobolevFunctions`,
-`Polynomial.norm_derivative_eval_sq_div_one_add_norm_eval_sq_sq_mem_realSobolevFunctions`). The
-proof is a bootstrap:
+The coefficients $`\varphi` and $`g` lie in every $`H^s(\mathbb{C})`
+({name}`Polynomial.inv_one_add_norm_eval_sq_mem_realSobolevFunctions`,
+{name}`Polynomial.norm_derivative_eval_sq_div_one_add_norm_eval_sq_sq_mem_realSobolevFunctions`).
+The proof is a bootstrap:
 
-* a `C²` solution `w ∈ L²` tends to zero at infinity
-  (`TauCeti.Vortex.tendsto_cocompact_of_memLp_of_laplacian_eq`), hence is bounded, and then
-  `|E| ≤ 2 exp (2 M) |w|` is square integrable (`MeasureTheory.MemLp.exp_sub_one`), so the
+* a $`C^2` solution $`w \in L^2` tends to zero at infinity
+  ({name}`TauCeti.Vortex.tendsto_cocompact_of_memLp_of_laplacian_eq`), hence is bounded, and then
+  $`|E| \le 2 \exp (2 M) |w|` is square integrable ({name}`MeasureTheory.MemLp.exp_sub_one`), so the
   right-hand side is square integrable and elliptic regularity
-  (`TemperedDistribution.mem_realSobolevFunctions_add_two_of_laplacian`) puts `w` in `H²(ℂ)`;
-* if `w ∈ H^k(ℂ)` with `k ≥ 2`, then `H^k(ℂ)` is an algebra, `E ∈ H^k(ℂ)` by the exponential
-  series (`TemperedDistribution.exists_memSobolev_ae_eq_exp_mul_sub_one`), so the right-hand side
-  lies in `H^k(ℂ)` and `w ∈ H^(k+2)(ℂ)`.
+  ({name}`TemperedDistribution.mem_realSobolevFunctions_add_two_of_laplacian`) puts $`w` in
+  $`H^2(\mathbb{C})`;
+* if $`w \in H^k(\mathbb{C})` with $`k \ge 2`, then $`H^k(\mathbb{C})` is an algebra,
+  $`E \in H^k(\mathbb{C})` by the exponential series
+  ({name}`TemperedDistribution.exists_memSobolev_ae_eq_exp_mul_sub_one`), so the right-hand side
+  lies in $`H^k(\mathbb{C})` and $`w \in H^{k+2}(\mathbb{C})`.
 
 ## Main results
 
-* `TauCeti.Vortex.backgroundSource_mem_realSobolevFunctions`: the source of the reduced equation
-  lies in `H^s(ℂ)` for every `s`.
-* `TauCeti.Vortex.mem_realSobolevFunctions_of_laplacian_eq_reduced`: a `C²` square-integrable
-  solution of the reduced equation lies in `H^s(ℂ)` for every `s`.
+* {forward}`TauCeti.Vortex.backgroundSource_mem_realSobolevFunctions`: the source of the reduced
+  equation lies in $`H^s(\mathbb{C})` for every $`s`.
+* {forward}`TauCeti.Vortex.mem_realSobolevFunctions_of_laplacian_eq_reduced`: a $`C^2`
+  square-integrable solution of the reduced equation lies in $`H^s(\mathbb{C})` for every $`s`.
 
 ## References
 
-* C. H. Taubes, *Arbitrary N-vortex solutions to the first order Ginzburg–Landau equations*,
+* C. H. Taubes, _Arbitrary N-vortex solutions to the first order Ginzburg–Landau equations_,
   Comm. Math. Phys. 72 (1980), 277–292.
-* A. Jaffe and C. H. Taubes, *Vortices and Monopoles*, Progress in Physics 2, Birkhäuser, 1980,
+* A. Jaffe and C. H. Taubes, _Vortices and Monopoles_, Progress in Physics 2, Birkhäuser, 1980,
   Chapter III, Section 4.
 -/
 
@@ -77,8 +85,8 @@ namespace TauCeti.Vortex
 
 variable {P : Polynomial ℂ}
 
-/-- The right-hand side of the reduced equation in terms of `φ = (1 + ‖P‖²)⁻¹` and
-`E = exp (2w) - 1`. -/
+/-- The right-hand side of the reduced equation in terms of $`\varphi = (1 + \|P\|^2)^{-1}` and
+$`E = \exp (2w) - 1`. -/
 private theorem reduced_eq (w : ℂ → ℝ) (z : ℂ) :
     (Real.exp (2 * w z) * backgroundWeight P.eval z - 1) / 8 +
         2 * ‖deriv P.eval z‖ ^ 2 / (1 + ‖P.eval z‖ ^ 2) ^ 2 =
@@ -91,8 +99,8 @@ private theorem reduced_eq (w : ℂ → ℝ) (z : ℂ) :
   field_simp
   ring
 
-/-- The right-hand side of the reduced equation lies in `H^k(ℂ)`, for `k = 0` or `k ≥ 2`, as soon
-as `exp (2w) - 1` does. -/
+/-- The right-hand side of the reduced equation lies in $`H^k(\mathbb{C})`, for $`k = 0` or
+$`k \ge 2`, as soon as $`\exp (2w) - 1` does. -/
 private theorem laplacian_mem_realSobolevFunctions (hm : 0 < P.natDegree) {w : ℂ → ℝ}
     (hΔ : ∀ z, Δ w z = (Real.exp (2 * w z) * backgroundWeight P.eval z - 1) / 8 +
       2 * ‖deriv P.eval z‖ ^ 2 / (1 + ‖P.eval z‖ ^ 2) ^ 2) {k : ℕ} (hk : 2 ≤ k ∨ k = 0)
@@ -125,8 +133,8 @@ private theorem laplacian_mem_realSobolevFunctions (hm : 0 < P.natDegree) {w : �
   exact add_mem (sub_mem (sub_mem (Submodule.smul_mem _ _ hE) (Submodule.smul_mem _ _ hφE))
     (Submodule.smul_mem _ _ hφ)) (Submodule.smul_mem _ _ hg)
 
-/-- The source `k = (h - 1) / 8 + 2 ‖P'‖² / (1 + ‖P‖²)²` of the reduced equation,
-`TauCeti.Vortex.backgroundSource`, lies in `H^s(ℂ)` for every real `s`. -/
+/-- The source $`k = (h - 1) / 8 + 2 \|P'\|^2 / (1 + \|P\|^2)^2` of the reduced equation,
+{name}`TauCeti.Vortex.backgroundSource`, lies in $`H^s(\mathbb{C})` for every real {lean}`s`. -/
 theorem backgroundSource_mem_realSobolevFunctions (hm : 0 < P.natDegree) (s : ℝ) :
     backgroundSource (P.eval ·) ∈ realSobolevFunctions ℂ s 2 := by
   have hk : backgroundSource (P.eval ·) = (-(8 : ℝ)⁻¹) • (fun z ↦ (1 + ‖P.eval z‖ ^ 2)⁻¹) +
@@ -143,10 +151,10 @@ theorem backgroundSource_mem_realSobolevFunctions (hm : 0 < P.natDegree) (s : �
     (Submodule.smul_mem _ _
       (Polynomial.norm_derivative_eval_sq_div_one_add_norm_eval_sq_sq_mem_realSobolevFunctions P s))
 
-/-- **Sobolev regularity of the reduced vortex equation.** Let `P` be a polynomial of positive
-degree and let `w` be a `C²` square-integrable solution of
-`Δw = (exp (2w) h - 1) / 8 + 2 ‖P'‖² / (1 + ‖P‖²)²`, `h = ‖P‖² / (1 + ‖P‖²)`. Then `w` lies in the
-Bessel-potential space `H^s(ℂ)` for every real `s`. -/
+/-- *Sobolev regularity of the reduced vortex equation.* Let {lean}`P` be a polynomial of positive
+degree and let {lean}`w` be a $`C^2` square-integrable solution of
+$`\Delta w = (\exp(2w) h - 1) / 8 + 2 \|P'\|^2 / (1 + \|P\|^2)^2`, $`h = \|P\|^2 / (1 + \|P\|^2)`.
+Then {lean}`w` lies in the Bessel-potential space $`H^s(\mathbb{C})` for every real {lean}`s`. -/
 theorem mem_realSobolevFunctions_of_laplacian_eq_reduced (hm : 0 < P.natDegree) {w : ℂ → ℝ}
     (hw : ContDiff ℝ 2 w) (hw2 : MemLp w 2)
     (hΔ : ∀ z, Δ w z = (Real.exp (2 * w z) * backgroundWeight P.eval z - 1) / 8 +

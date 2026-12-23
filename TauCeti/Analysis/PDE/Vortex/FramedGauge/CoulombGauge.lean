@@ -19,82 +19,90 @@ import TauCeti.Analysis.PDE.Vortex.Gauge.Laplacian
 import TauCeti.Analysis.PDE.Vortex.Gauge.Slice
 import TauCeti.Analysis.PDE.Vortex.Gauge.Sobolev
 import TauCeti.Analysis.Sobolev.BesselPotential.NormEquivalence.Real
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Existence and smoothness of the Coulomb gauge near a framed plane vortex field
 
-For an integer `k ≥ 3`, the Sobolev framed gauge group `G_(k+1)`
-(`TauCeti.Vortex.SobolevTopologicalGaugeGroup`) acts on the continuous fields of the affine space
-`A_m^k = x_m + H^k(ℂ; iT*ℂ ⊕ ℂ)` (`TauCeti.Vortex.SobolevFieldSpace`). At a field `x` the Coulomb
-slice `TauCeti.Vortex.SobolevFieldSpace.coulombSlice x` is cut out by the gauge-fixing condition
-`d₀* (y - x) = 0`, with `d₀* = gaugeAdjoint x` the formal `L²` adjoint of the infinitesimal gauge
-action at `x`.
+For an integer $`k \ge 3`, the Sobolev framed gauge group $`G_{k+1}`
+({name}`TauCeti.Vortex.SobolevTopologicalGaugeGroup`) acts on the continuous fields of the affine
+space $`A_m^k = x_m + H^k(\mathbb{C}; iT^*\mathbb{C} \oplus \mathbb{C})`
+({name}`TauCeti.Vortex.SobolevFieldSpace`). At a field $`x` the Coulomb slice
+{forward_lean}`TauCeti.Vortex.SobolevFieldSpace.coulombSlice x` is cut out by the gauge-fixing
+condition $`d_0^* (y - x) = 0`, with $`d_0^* = \operatorname{gaugeAdjoint}(x)` the formal $`L^2`
+adjoint of the infinitesimal gauge action at $`x`.
 
-This file proves the existence half of the slice theorem at `x`: every field `y` near `x` is moved
-into the Coulomb slice of `x` by a gauge `g y` near `1`, depending continuously on `y`
-(`SobolevFieldSpace.exists_mem_nhds_continuousOn_forall_smul_mem_coulombSlice`).
-The uniqueness half, that the slice meets each nearby orbit only once near `1`, is not treated here;
-together the two halves give the slice charts of the quotient `A_m^k / G_(k+1)` near `x`.
+This file proves the existence half of the slice theorem at $`x`: every field $`y` near $`x` is
+moved into the Coulomb slice of $`x` by a gauge $`g(y)` near $`1`, depending continuously on $`y`
+({forward (full := TauCeti.Vortex.SobolevFieldSpace.exists_mem_nhds_continuousOn_forall_smul_mem_coulombSlice)}`SobolevFieldSpace.exists_mem_nhds_continuousOn_forall_smul_mem_coulombSlice`).
+The uniqueness half, that the slice meets each nearby orbit only once near $`1`, is not treated
+here; together the two halves give the slice charts of the quotient $`A_m^k / G_{k+1}` near $`x`.
 
-The gauge is in fact smooth. In the real chart of `A_m^k`
-(`TauCeti.Vortex.SobolevFieldSpace.realSubRef`), `g y = exp (i Φ y)` for a real phase `Φ` of
-`H^(k+1)` that is smooth on an open neighbourhood of the coordinates of `x` and vanishes at the
-fields already in the Coulomb slice
-(`SobolevFieldSpace.exists_isOpen_contDiffOn_coulombPhase`). Since the gauge action is smooth, so
-is the projection sending the coordinates of `y` to those of `g y · y` in the Coulomb slice
-(`SobolevFieldSpace.exists_isOpen_contDiffOn_forall_realSubRef_smul_eq`).
+The gauge is in fact smooth. In the real chart of $`A_m^k`
+({name}`TauCeti.Vortex.SobolevFieldSpace.realSubRef`), $`g(y) = \exp(i \Phi(y))` for a real phase
+$`\Phi` of $`H^{k+1}` that is smooth on an open neighbourhood of the coordinates of $`x` and
+vanishes at the fields already in the Coulomb slice
+({forward (full := TauCeti.Vortex.SobolevFieldSpace.exists_isOpen_contDiffOn_coulombPhase)}`SobolevFieldSpace.exists_isOpen_contDiffOn_coulombPhase`).
+Since the gauge action is smooth, so is the projection sending the coordinates of $`y` to those of
+$`g y \cdot y` in the Coulomb slice
+({forward (full := TauCeti.Vortex.SobolevFieldSpace.exists_isOpen_contDiffOn_forall_realSubRef_smul_eq)}`SobolevFieldSpace.exists_isOpen_contDiffOn_forall_realSubRef_smul_eq`).
 This is the smoothness a comparison of two slice charts of the vortex moduli needs: a change of
 slice is the projection onto the new slice.
 
-**The equation.** Write `x = (b₁, b₂, p, q)`. For a real phase `f`, the Coulomb defect of the gauge
-transform `e^{if} y` (`TauCeti.Vortex.phaseGauge`) is
+*The equation.* Write $`x = (b_1, b_2, p, q)`. For a real phase $`f`, the Coulomb defect of the
+gauge transform $`e^{if} y` ({name}`TauCeti.Vortex.phaseGauge`) is
 
-`d₀* (e^{if} y - x) = d₀* (y - x) - Δf + sin f (p y₂ + q y₃) + (cos f - 1) (p y₃ - q y₂)`
+$`d_0^* (e^{if} y - x) = d_0^* (y - x) - \Delta f + \sin f \, (p y_2 + q y_3) + (\cos f - 1) (p y_3 - q y_2)`
 
-(`TauCeti.Vortex.gaugeAdjoint_phaseGauge`). At `y = x` its linearization in `f` is the gauge
-Laplacian `d₀* d₀ f = -Δf + (p² + q²) f`, which is an isomorphism `H^(k+1)_ℝ → H^(k-1)_ℝ` of the
-real Bessel-potential spaces (`TauCeti.Vortex.realGaugeLaplacian`).
+({name}`TauCeti.Vortex.gaugeAdjoint_phaseGauge`). At $`y = x` its linearization in $`f` is the gauge
+Laplacian $`d_0^* d_0 f = -\Delta f + (p^2 + q^2) f`, which is an isomorphism
+$`H^{k+1}_{\mathbb{R}} \to H^{k-1}_{\mathbb{R}}` of the real Bessel-potential spaces
+({name}`TauCeti.Vortex.realGaugeLaplacian`).
 
-**The inverse function theorem.** In the real chart of `A_m^k`
-(`TauCeti.Vortex.SobolevFieldSpace.realSubRefHomeomorph`) the defect is a map
-`(H^k_ℝ)⁴ × H^(k+1)_ℝ → H^(k-1)_ℝ`: the linear part `d₀* (y - x) + d₀* d₀ f` plus a remainder built
-from products in the algebra `H^k(ℂ)` and from `sin f - f` and `cos f - 1`. These are the real
-and imaginary parts of `exp (i f) - 1 - i f`, which vanishes to second order at `f = 0` because
-`f ↦ exp (i f) - 1` is smooth with derivative `φ ↦ i φ` at `0`
-(`TauCeti.Vortex.contDiff_subOne_expGauge`, `TauCeti.Vortex.hasFDerivAt_subOne_expGauge_zero`).
-So the defect is strictly differentiable
-at `(x, 0)` with derivative `(v, φ) ↦ d₀* v + d₀* d₀ φ`, and `(y, f) ↦ (y, d₀* (e^{if} y - x))` has
-an invertible strict derivative there. The inverse function theorem gives a branch of zeros
-`y ↦ (y, f(y))` with `f(x) = 0`, and `g y = exp (i f(y))`. The defect is moreover a smooth function
-of `(y, f)`: it is built from bounded linear maps, the product of `H^k(ℂ)` and the smooth map
-`f ↦ exp (i f) - 1` of the gauge group (`TauCeti.Vortex.contDiff_subOne_expGauge`). So the local
-inverse, and with it the branch `y ↦ f(y)`, is smooth on an open set
-(`HasStrictFDerivAt.contDiffOn_toOpenPartialHomeomorph_symm`).
+*The inverse function theorem.* In the real chart of $`A_m^k`
+({name}`TauCeti.Vortex.SobolevFieldSpace.realSubRefHomeomorph`) the defect is a map
+$`(H^k_{\mathbb{R}})^4 \times H^{k+1}_{\mathbb{R}} \to H^{k-1}_{\mathbb{R}}`: the linear part
+$`d_0^* (y - x) + d_0^* d_0 f` plus a remainder built from products in the algebra
+$`H^k(\mathbb{C})` and from $`\sin f - f` and $`\cos f - 1`. These are the real and imaginary parts
+of $`\exp(i f) - 1 - i f`, which vanishes to second order at $`f = 0` because
+$`f \mapsto \exp(i f) - 1` is smooth with derivative $`\varphi \mapsto i \varphi` at $`0`
+({name}`TauCeti.Vortex.contDiff_subOne_expGauge`,
+{name}`TauCeti.Vortex.hasFDerivAt_subOne_expGauge_zero`). So the defect is strictly differentiable
+at $`(x, 0)` with derivative $`(v, \varphi) \mapsto d_0^* v + d_0^* d_0 \varphi`, and
+$`(y, f) \mapsto (y, d_0^* (e^{if} y - x))` has an invertible strict derivative there. The inverse
+function theorem gives a branch of zeros $`y \mapsto (y, f(y))` with $`f(x) = 0`, and
+$`g(y) = \exp(i f(y))`. The defect is moreover a smooth function of $`(y, f)`: it is built from
+bounded linear maps, the product of $`H^k(\mathbb{C})` and the smooth map $`f \mapsto \exp(i f) - 1`
+of the gauge group ({name}`TauCeti.Vortex.contDiff_subOne_expGauge`). So the local inverse, and with
+it the branch $`y \mapsto f(y)`, is smooth on an open set
+({name}`HasStrictFDerivAt.contDiffOn_toOpenPartialHomeomorph_symm`).
 
-**From the Sobolev identity to every point.** The identity in `H^(k-1)` computes the defect almost
-everywhere. Its gauge Laplacian term is the classical `d₀* d₀ f` by the weak equation of
-`realGaugeLaplacian`
-(`TauCeti.Vortex.realGaugeLaplacian_eq_iff`,
-`TauCeti.Vortex.gaugeAdjoint_gaugeDirection_eq_of_integral_mul_eq`),
+*From the Sobolev identity to every point.* The identity in $`H^{k-1}` computes the defect almost
+everywhere. Its gauge Laplacian term is the classical $`d_0^* d_0 f` by the weak equation of
+{forward_lean (ns := TauCeti.Vortex.SobolevFieldSpace)}`realGaugeLaplacian`
+({name}`TauCeti.Vortex.realGaugeLaplacian_eq_iff`,
+{name}`TauCeti.Vortex.gaugeAdjoint_gaugeDirection_eq_of_integral_mul_eq`),
 and all terms are continuous, so the Coulomb condition holds at every point.
 
 ## Main results
 
-* `TauCeti.Vortex.SobolevFieldSpace.exists_isOpen_contDiffOn_coulombPhase`:
-  the Coulomb gauge is `exp (i Φ)` for a real phase `Φ` smooth in the real coordinates of the field,
-  with `Φ = 0` on the Coulomb slice.
-* `TauCeti.Vortex.SobolevFieldSpace.exists_isOpen_contDiffOn_forall_realSubRef_smul_eq`: the
-  projection of nearby fields onto the Coulomb slice is smooth in the real coordinates.
-* `TauCeti.Vortex.SobolevFieldSpace.exists_mem_nhds_continuousOn_forall_smul_mem_coulombSlice`:
+* {forward}`TauCeti.Vortex.SobolevFieldSpace.exists_isOpen_contDiffOn_coulombPhase`: the Coulomb
+  gauge is $`\exp(i(\Phi))` for a real phase $`\Phi` smooth in the real coordinates of the field,
+  with $`\Phi = 0` on the Coulomb slice.
+* {forward}`TauCeti.Vortex.SobolevFieldSpace.exists_isOpen_contDiffOn_forall_realSubRef_smul_eq`:
+  the projection of nearby fields onto the Coulomb slice is smooth in the real coordinates.
+* {forward}`TauCeti.Vortex.SobolevFieldSpace.exists_mem_nhds_continuousOn_forall_smul_mem_coulombSlice`:
   the Coulomb gauge as a continuous map to the gauge group.
 
 ## References
 
-* A. Jaffe and C. H. Taubes, *Vortices and Monopoles*, Progress in Physics 2, Birkhäuser, 1980,
+* A. Jaffe and C. H. Taubes, _Vortices and Monopoles_, Progress in Physics 2, Birkhäuser, 1980,
   Chapter III.
-* C. H. Taubes, *Gr ⇒ SW: From pseudo-holomorphic curves to Seiberg–Witten solutions*,
+* C. H. Taubes, _Gr ⇒ SW: From pseudo-holomorphic curves to Seiberg–Witten solutions_,
   J. Differential Geom. 51 (1999), 203–334.
-* S. K. Donaldson and P. B. Kronheimer, *The Geometry of Four-Manifolds*, Oxford University Press,
+* S. K. Donaldson and P. B. Kronheimer, _The Geometry of Four-Manifolds_, Oxford University Press,
   1990, Section 4.2.
 -/
 
@@ -143,9 +151,9 @@ private theorem one_lt_natCast_add_two_add_one (j : ℕ) : 1 < ((j + 2 : ℕ) : 
   push_cast
   linarith [(Nat.cast_nonneg j : (0 : ℝ) ≤ j)]
 
-/-- **The gauge Laplacian on the real phases** of `H^(j+3)(ℂ)`, at a continuous field `x` of
-`A_m^(j+2)`: `realGaugeLaplacian`, with its domain written as the real elements of order
-`(j + 2) + 1`. It is the derivative of the Coulomb map in the phase. -/
+/-- *The gauge Laplacian on the real phases* of $`H^{j+3}(\mathbb{C})`, at a continuous field
+{lean}`x` of $`A_m^{j+2}`: {name}`realGaugeLaplacian`, with its domain written as the real elements
+of order $`(j + 2) + 1`. It is the derivative of the Coulomb map in the phase. -/
 private def coulombPhaseDeriv (x : SobolevFieldSpace f m ((j + 2 : ℕ) : ℝ)) :
     realSubmodule ℂ (natCast_add_two_add_one_nonneg j) ≃L[ℝ]
       realSubmodule ℂ (Nat.cast_nonneg (j + 1) : (0 : ℝ) ≤ ((j + 1 : ℕ) : ℝ)) :=
@@ -153,9 +161,9 @@ private def coulombPhaseDeriv (x : SobolevFieldSpace f m ((j + 2 : ℕ) : ℝ)) 
     (realGaugeLaplacian (k := j + 2) (j := j + 1) (by omega) (by omega) x.mem_framedFieldSpace
       x.continuous)
 
-/-- **The weak equation of `coulombPhaseDeriv`**: if `d₀* d₀ F = G`, then
-`∫ F · d₀* d₀ φ = ∫ G φ` for the continuous representatives and every smooth compactly supported
-`φ`. -/
+/-- *The weak equation of {name}`coulombPhaseDeriv`*: if $`d_0^* d_0 F = G`, then
+$`\int F \cdot d_0^* d_0 \varphi = \int G \varphi` for the continuous representatives and every
+smooth compactly supported {lean}`φ`. -/
 private theorem integral_mul_gaugeAdjoint_gaugeDirection_eq_of_coulombPhaseDeriv_eq (hj : 1 ≤ j)
     (x : SobolevFieldSpace f m ((j + 2 : ℕ) : ℝ)) {F G} (hFG : coulombPhaseDeriv x F = G)
     {φ : ℂ → ℝ} (hφ : ContDiff ℝ ∞ φ) (hc : HasCompactSupport φ) :
@@ -170,21 +178,21 @@ private theorem integral_mul_gaugeAdjoint_gaugeDirection_eq_of_coulombPhaseDeriv
 
 /-! #### The sine and cosine of a real phase -/
 
-/-- The remainder `exp (i F) - 1 - i F` of a real phase `F` of `H^(j+3)(ℂ)`, from the
-exponential `expGauge` of the gauge group. -/
+/-- The remainder $`\exp(i F) - 1 - i F` of a real phase {lean}`F` of $`H^{j+3}(\mathbb{C})`, from
+the exponential {name}`expGauge` of the gauge group. -/
 private def expIRemainder (F : realSubmodule ℂ (natCast_add_two_add_one_nonneg j)) :
     H^{((j + 2 : ℕ) : ℝ) + 1}(ℂ) :=
   subOne (expGauge (one_lt_natCast_add_two_add_one j) F) -
     Complex.I • (F : H^{((j + 2 : ℕ) : ℝ) + 1}(ℂ))
 
-/-- `sin f - f` for a real phase `F` with continuous representative `f`
-(`coeFn_inclusionLp_sinSubSelf`). -/
+/-- $`\sin f - f` for a real phase {lean}`F` with continuous representative $`f`
+({forward}`TauCeti.Vortex.coeFn_inclusionLp_sinSubSelf`). -/
 private def sinSubSelf (F : realSubmodule ℂ (natCast_add_two_add_one_nonneg j)) :
     realSubmodule ℂ (natCast_add_two_add_one_nonneg j) :=
   realPartCLM ℂ _ (-Complex.I • expIRemainder F)
 
-/-- `cos f - 1` for a real phase `F` with continuous representative `f`
-(`coeFn_inclusionLp_cosSubOne`). -/
+/-- $`\cos f - 1` for a real phase {lean}`F` with continuous representative $`f`
+({forward}`TauCeti.Vortex.coeFn_inclusionLp_cosSubOne`). -/
 private def cosSubOne (F : realSubmodule ℂ (natCast_add_two_add_one_nonneg j)) :
     realSubmodule ℂ (natCast_add_two_add_one_nonneg j) :=
   realPartCLM ℂ _ (expIRemainder F)
@@ -204,8 +212,8 @@ private theorem cosSubOne_zero :
     cosSubOne (0 : realSubmodule ℂ (natCast_add_two_add_one_nonneg j)) = 0 := by
   simp [cosSubOne, expIRemainder_zero]
 
-/-- `exp (i F) - 1 - i F` as the difference of `F ↦ exp (i F) - 1` and the bounded map
-`F ↦ i F`. -/
+/-- $`\exp(i F) - 1 - i F` as the difference of $`F \mapsto \exp(i F) - 1` and the bounded map
+$`F \mapsto i F`. -/
 private theorem expIRemainder_eq :
     (expIRemainder : realSubmodule ℂ (natCast_add_two_add_one_nonneg j) → _) =
       fun F ↦ subOne (expGauge (one_lt_natCast_add_two_add_one j) F) -
@@ -213,7 +221,7 @@ private theorem expIRemainder_eq :
   funext F
   rw [expIRemainder, smul_apply, Submodule.subtypeL_apply]
 
-/-- `sin F - F` as a bounded real-linear map applied to `exp (i F) - 1 - i F`. -/
+/-- $`\sin F - F` as a bounded real-linear map applied to $`\exp(i F) - 1 - i F`. -/
 private theorem sinSubSelf_eq_comp :
     (sinSubSelf : realSubmodule ℂ (natCast_add_two_add_one_nonneg j) → _) =
       ((realPartCLM ℂ (natCast_add_two_add_one_nonneg j)).comp
@@ -223,14 +231,14 @@ private theorem sinSubSelf_eq_comp :
   rw [Function.comp_apply, ContinuousLinearMap.comp_apply, smul_apply,
     ContinuousLinearMap.id_apply, sinSubSelf]
 
-/-- `cos F - 1` as the real part of `exp (i F) - 1 - i F`. -/
+/-- $`\cos F - 1` as the real part of $`\exp(i F) - 1 - i F`. -/
 private theorem cosSubOne_eq_comp :
     (cosSubOne : realSubmodule ℂ (natCast_add_two_add_one_nonneg j) → _) =
       realPartCLM ℂ (natCast_add_two_add_one_nonneg j) ∘ expIRemainder := by
   funext F
   rw [Function.comp_apply, cosSubOne]
 
-/-- The `L²` function of `exp (i F) - 1 - i F` is `exp (i f) - 1 - i f`. -/
+/-- The $`L^2` function of $`\exp(i F) - 1 - i F` is $`\exp(i f) - 1 - i f`. -/
 private theorem coeFn_inclusionLp_expIRemainder
     (F : realSubmodule ℂ (natCast_add_two_add_one_nonneg j)) :
     ⇑(inclusionLp (natCast_add_two_add_one_nonneg j) (expIRemainder F)) =ᵐ[volume]
@@ -244,8 +252,8 @@ private theorem coeFn_inclusionLp_expIRemainder
       (finrank_lt_two_mul_natCast_add_two_add_one j) F))] with z hz
   rw [expIRemainder, hz, Circle.coe_exp, smul_eq_mul]
 
-/-- The function of `sinSubSelf F` is `sin f - f`, for the continuous representative `f` of
-`F`. -/
+/-- The function of {lean}`sinSubSelf F` is $`\sin f - f`, for the continuous representative $`f` of
+{lean}`F`. -/
 private theorem coeFn_inclusionLp_sinSubSelf
     (F : realSubmodule ℂ (natCast_add_two_add_one_nonneg j)) :
     ⇑(inclusionLp (natCast_add_two_add_one_nonneg j)
@@ -257,8 +265,8 @@ private theorem coeFn_inclusionLp_sinSubSelf
   rw [sinSubSelf, h₁, h₂, Complex.exp_mul_I]
   simp [← Complex.ofReal_cos, ← Complex.ofReal_sin, Complex.mul_re]
 
-/-- The function of `cosSubOne F` is `cos f - 1`, for the continuous representative `f` of
-`F`. -/
+/-- The function of {lean}`cosSubOne F` is $`\cos f - 1`, for the continuous representative $`f` of
+{lean}`F`. -/
 private theorem coeFn_inclusionLp_cosSubOne
     (F : realSubmodule ℂ (natCast_add_two_add_one_nonneg j)) :
     ⇑(inclusionLp (natCast_add_two_add_one_nonneg j)
@@ -269,9 +277,9 @@ private theorem coeFn_inclusionLp_cosSubOne
   rw [cosSubOne, h₁, h₂, Complex.exp_mul_I]
   simp [← Complex.ofReal_cos, ← Complex.ofReal_sin, Complex.mul_re]
 
-/-- The remainder `exp (i F) - 1 - i F` has strict derivative `0` at `0`, since `F ↦ exp (i F) - 1`
-is smooth (`contDiff_subOne_expGauge`) with derivative `G ↦ i G` at `0`
-(`hasFDerivAt_subOne_expGauge_zero`). -/
+/-- The remainder $`\exp(i F) - 1 - i F` has strict derivative $`0` at $`0`, since
+$`F \mapsto \exp(i F) - 1` is smooth ({name}`contDiff_subOne_expGauge`) with derivative
+$`G \mapsto i G` at $`0` ({name}`hasFDerivAt_subOne_expGauge_zero`). -/
 private theorem hasStrictFDerivAt_expIRemainder_zero :
     HasStrictFDerivAt expIRemainder
       (0 : realSubmodule ℂ (natCast_add_two_add_one_nonneg j) →L[ℝ]
@@ -285,7 +293,7 @@ private theorem hasStrictFDerivAt_expIRemainder_zero :
     ← sub_self (Complex.I • (realSubmodule ℂ (natCast_add_two_add_one_nonneg j)).subtypeL)]
   exact h.sub hL
 
-/-- **`sin f - f` vanishes to second order at `0`**: its strict derivative at `0` is `0`. -/
+/-- *$`\sin f - f` vanishes to second order at $`0`*: its strict derivative at $`0` is $`0`. -/
 private theorem hasStrictFDerivAt_sinSubSelf_zero :
     HasStrictFDerivAt sinSubSelf
       (0 : realSubmodule ℂ (natCast_add_two_add_one_nonneg j) →L[ℝ]
@@ -297,7 +305,7 @@ private theorem hasStrictFDerivAt_sinSubSelf_zero :
   rw [sinSubSelf_eq_comp]
   exact hS
 
-/-- **`cos f - 1` vanishes to second order at `0`**: its strict derivative at `0` is `0`. -/
+/-- *$`\cos f - 1` vanishes to second order at $`0`*: its strict derivative at $`0` is $`0`. -/
 private theorem hasStrictFDerivAt_cosSubOne_zero :
     HasStrictFDerivAt cosSubOne
       (0 : realSubmodule ℂ (natCast_add_two_add_one_nonneg j) →L[ℝ]
@@ -309,7 +317,8 @@ private theorem hasStrictFDerivAt_cosSubOne_zero :
   exact hC
 
 variable (j) in
-/-- The complexified coordinates in `H^(j+2)(ℂ)` of real coordinates of a field of `A_m^(j+2)`. -/
+/-- The complexified coordinates in $`H^{j+2}(\mathbb{C})` of real coordinates of a field of
+$`A_m^{j+2}`. -/
 private def coordW :
     (Fin 4 → realSubmodule ℂ (Nat.cast_nonneg (j + 2) : (0 : ℝ) ≤ ((j + 2 : ℕ) : ℝ))) →L[ℝ]
       (Fin 4 → H^{((j + 1 : ℕ) : ℝ) + 1}(ℂ)) :=
@@ -322,14 +331,14 @@ private theorem coordW_apply
   (rfl)
 
 variable (j) in
-/-- A real phase of `H^(j+3)(ℂ)` as an element of `H^(j+2)(ℂ)`. -/
+/-- A real phase of $`H^{j+3}(\mathbb{C})` as an element of $`H^{j+2}(\mathbb{C})`. -/
 private def phaseW :
     realSubmodule ℂ (natCast_add_two_add_one_nonneg j) →L[ℝ] H^{((j + 1 : ℕ) : ℝ) + 1}(ℂ) :=
   ((inclusion (natCast_succ_add_one_le_add_one j)).restrictScalars ℝ).comp
     (realSubmodule ℂ _).subtypeL
 
 variable (j) in
-/-- The multiplication of `H^(j+2)(ℂ)` as a real bilinear map. -/
+/-- The multiplication of $`H^{j+2}(\mathbb{C})` as a real bilinear map. -/
 private def mulR :
     H^{((j + 1 : ℕ) : ℝ) + 1}(ℂ) →L[ℝ] H^{((j + 1 : ℕ) : ℝ) + 1}(ℂ) →L[ℝ]
       H^{((j + 1 : ℕ) : ℝ) + 1}(ℂ) :=
@@ -339,8 +348,8 @@ private theorem mulR_apply (a b : H^{((j + 1 : ℕ) : ℝ) + 1}(ℂ)) :
     mulR j a b = mulCLM (finrank_lt_two_mul_natCast_succ_add_one j) a b :=
   (rfl)
 
-/-- Multiplication by the section coordinates `(p, q)` of `x` in the Coulomb pairing
-`p v₂ + q v₃`, as a bounded operator `H^(j+2)(ℂ)⁴ → H^(j+2)(ℂ)`. -/
+/-- Multiplication by the section coordinates $`(p, q)` of $`x` in the Coulomb pairing
+$`p v_2 + q v_3`, as a bounded operator $`H^{j+2}(\mathbb{C})^4 \to H^{j+2}(\mathbb{C})`. -/
 private def sectionPairing (ξ : Fin 4 → H^{((j + 1 : ℕ) : ℝ) + 1}(ℂ)) :
     (Fin 4 → H^{((j + 1 : ℕ) : ℝ) + 1}(ℂ)) →L[ℝ] H^{((j + 1 : ℕ) : ℝ) + 1}(ℂ) :=
   (((fieldMulOrderPreservingCLM f m (by omega : 1 ≤ j + 1) ξ 2).comp
@@ -350,17 +359,17 @@ private def sectionPairing (ξ : Fin 4 → H^{((j + 1 : ℕ) : ℝ) + 1}(ℂ)) :
       (ContinuousLinearMap.proj (R := ℂ) (φ := fun _ : Fin 4 ↦ H^{((j + 1 : ℕ) : ℝ) + 1}(ℂ))
         3))).restrictScalars ℝ
 
-/-- `sectionPairing ξ v` is `ξ₂ v₂ + ξ₃ v₃`. -/
+/-- {lean}`sectionPairing ξ v` is $`\xi_2 v_2 + \xi_3 v_3`. -/
 private theorem sectionPairing_apply (ξ v : Fin 4 → H^{((j + 1 : ℕ) : ℝ) + 1}(ℂ)) :
     sectionPairing (f := f) (m := m) ξ v =
       fieldMulOrderPreservingCLM f m (by omega : 1 ≤ j + 1) ξ 2 (v 2) +
         fieldMulOrderPreservingCLM f m (by omega : 1 ≤ j + 1) ξ 3 (v 3) :=
   (rfl)
 
-/-- The nonlinear part of the Coulomb defect of `e^{iF} y` at `x`, for real coordinates
-`p = (u, F)` of the field `y` and of the phase:
-`F (p (y₂ - p) + q (y₃ - q)) + (sin F - F) (p y₂ + q y₃) + (cos F - 1) (p y₃ - q y₂)`, where
-`x = (b₁, b₂, p, q)`. -/
+/-- The nonlinear part of the Coulomb defect of $`e^{iF} y` at {lean}`x`, for real coordinates
+$`p = (u, F)` of the field $`y` and of the phase:
+$`F (p (y_2 - p) + q (y_3 - q)) + (\sin F - F) (p y_2 + q y_3) + (\cos F - 1) (p y_3 - q y_2)`,
+where $`x = (b_1, b_2, p, q)`. -/
 private def coulombNonlinear (x : SobolevFieldSpace f m ((j + 2 : ℕ) : ℝ))
     (p : (Fin 4 → realSubmodule ℂ (Nat.cast_nonneg (j + 2) : (0 : ℝ) ≤ ((j + 2 : ℕ) : ℝ))) ×
       realSubmodule ℂ (natCast_add_two_add_one_nonneg j)) : H^{((j + 1 : ℕ) : ℝ) + 1}(ℂ) :=
@@ -373,10 +382,11 @@ private def coulombNonlinear (x : SobolevFieldSpace f m ((j + 2 : ℕ) : ℝ))
   mulR j (phaseW j p.2) (sectionPairing (f := f) (m := m) ξ (coordW j p.1 - ξ)) + M 2 (Y 2 S) +
     M 3 (Y 3 S) + M 2 (Y 3 C) - M 3 (Y 2 C)
 
-/-- **The Coulomb map in the real chart.** At a continuous field `x` of `A_m^(j+2)`, the Coulomb
-defect `d₀* (e^{iF} y - x)` of the gauge transform of the field `y` with real coordinates `u` by
-the phase `F`, as a map `(H^(j+2)_ℝ)⁴ × H^(j+3)_ℝ → H^(j+1)_ℝ`: the linear part
-`d₀* (y - x) + d₀* d₀ F` plus `coulombNonlinear`. -/
+/-- *The Coulomb map in the real chart.* At a continuous field {lean}`x` of $`A_m^{j+2}`, the
+Coulomb defect $`d_0^* (e^{iF} y - x)` of the gauge transform of the field $`y` with real
+coordinates $`u` by the phase $`F`, as a map
+$`(H^{j+2}_{\mathbb{R}})^4 \times H^{j+3}_{\mathbb{R}} \to H^{j+1}_{\mathbb{R}}`: the linear part
+$`d_0^* (y - x) + d_0^* d_0 F` plus {name}`coulombNonlinear`. -/
 private def coulombMap (x : SobolevFieldSpace f m ((j + 2 : ℕ) : ℝ))
     (p : (Fin 4 → realSubmodule ℂ (Nat.cast_nonneg (j + 2) : (0 : ℝ) ≤ ((j + 2 : ℕ) : ℝ))) ×
       realSubmodule ℂ (natCast_add_two_add_one_nonneg j)) :
@@ -385,8 +395,8 @@ private def coulombMap (x : SobolevFieldSpace f m ((j + 2 : ℕ) : ℝ))
       (coordW j p.1 - coordW j (x.realSubRef _)) +
     inclusion (lt_add_one _).le (coulombNonlinear x p)) + coulombPhaseDeriv x p.2
 
-/-- `coulombNonlinear x (u, F)` with its abbreviations unfolded, for `ξ` the coordinates of `x`,
-`S = sin F - F` and `C = cos F - 1`. -/
+/-- {lean}`coulombNonlinear x (u, F)` with its abbreviations unfolded, for $`\xi` the coordinates of
+{lean}`x`, $`S = \sin F - F` and $`C = \cos F - 1`. -/
 private theorem coulombNonlinear_eq (x : SobolevFieldSpace f m ((j + 2 : ℕ) : ℝ))
     (u : Fin 4 → realSubmodule ℂ (Nat.cast_nonneg (j + 2) : (0 : ℝ) ≤ ((j + 2 : ℕ) : ℝ)))
     (F : realSubmodule ℂ (natCast_add_two_add_one_nonneg j)) :
@@ -407,8 +417,8 @@ private theorem coulombNonlinear_eq (x : SobolevFieldSpace f m ((j + 2 : ℕ) : 
             mulR j (coordW j u 2) (phaseW j (cosSubOne F))) :=
   (rfl)
 
-/-- `coulombMap x (u, F)` in `H^(j+1)(ℂ)`: the real part of `d₀* (y - x)` plus the nonlinear part,
-plus the gauge Laplacian of `F`. -/
+/-- {lean}`coulombMap x (u, F)` in $`H^{j+1}(\mathbb{C})`: the real part of $`d_0^* (y - x)` plus
+the nonlinear part, plus the gauge Laplacian of {lean}`F`. -/
 private theorem coe_coulombMap (x : SobolevFieldSpace f m ((j + 2 : ℕ) : ℝ))
     (u : Fin 4 → realSubmodule ℂ (Nat.cast_nonneg (j + 2) : (0 : ℝ) ≤ ((j + 2 : ℕ) : ℝ)))
     (F : realSubmodule ℂ (natCast_add_two_add_one_nonneg j)) :
@@ -427,7 +437,8 @@ private theorem coulombMap_self (x : SobolevFieldSpace f m ((j + 2 : ℕ) : ℝ)
     coulombMap x (x.realSubRef _, 0) = 0 := by
   simp [coulombMap, coulombNonlinear_self]
 
-/-- `coulombMap x` as a function of `p = (u, F)`, with `d₀*` at `x` as a real-linear map. -/
+/-- {lean}`coulombMap x` as a function of $`p = (u, F)`, with $`d_0^*` at {lean}`x` as a real-linear
+map. -/
 private theorem coulombMap_eq (x : SobolevFieldSpace f m ((j + 2 : ℕ) : ℝ)) :
     coulombMap x = fun p ↦ realPartCLM ℂ _
       ((sobolevGaugeAdjoint f m (by omega : 1 ≤ j + 1) (coordW j (x.realSubRef _))).restrictScalars
@@ -437,7 +448,8 @@ private theorem coulombMap_eq (x : SobolevFieldSpace f m ((j + 2 : ℕ) : ℝ)) 
   ext1 p
   simp only [coulombMap, ContinuousLinearMap.coe_restrictScalars']
 
-/-- The derivative of the Coulomb map at `(x, 0)` in the field coordinates: `d₀*` at `x`. -/
+/-- The derivative of the Coulomb map at $`(x, 0)` in the field coordinates: $`d_0^*` at {lean}`x`.
+-/
 private def coulombFieldDeriv (x : SobolevFieldSpace f m ((j + 2 : ℕ) : ℝ)) :
     (Fin 4 → realSubmodule ℂ (Nat.cast_nonneg (j + 2) : (0 : ℝ) ≤ ((j + 2 : ℕ) : ℝ))) →L[ℝ]
       realSubmodule ℂ (Nat.cast_nonneg (j + 1) : (0 : ℝ) ≤ ((j + 1 : ℕ) : ℝ)) :=
@@ -445,9 +457,9 @@ private def coulombFieldDeriv (x : SobolevFieldSpace f m ((j + 2 : ℕ) : ℝ)) 
     (((sobolevGaugeAdjoint f m (by omega : 1 ≤ j + 1) (coordW j (x.realSubRef _))).restrictScalars
       ℝ).comp (coordW j))
 
-/-- A product `x_a (y_b S)` with a term `S` vanishing to second order at `(x, 0)` vanishes to second
-order there; `y_b S` is the sum of the products with the reference coordinate and with the
-coordinate of `y - x_m`. -/
+/-- A product $`x_a (y_b S)` with a term {lean}`S` vanishing to second order at $`(x, 0)` vanishes
+to second order there; $`y_b S` is the sum of the products with the reference coordinate and with
+the coordinate of $`y - x_m`. -/
 private theorem hasStrictFDerivAt_fieldMul_add_mulR (x : SobolevFieldSpace f m ((j + 2 : ℕ) : ℝ))
     (a b : Fin 4)
     {S : (Fin 4 → realSubmodule ℂ (Nat.cast_nonneg (j + 2) : (0 : ℝ) ≤ ((j + 2 : ℕ) : ℝ))) ×
@@ -473,7 +485,7 @@ private theorem hasStrictFDerivAt_fieldMul_add_mulR (x : SobolevFieldSpace f m (
   simpa using ((fieldMulOrderPreservingCLM f m (by omega : 1 ≤ j + 1) (coordW j (x.realSubRef _))
     a).restrictScalars ℝ).hasStrictFDerivAt.comp _ (h₁.add h₂)
 
-/-- A product `x_a (y_b S)` with a smooth term `S` is smooth. -/
+/-- A product $`x_a (y_b S)` with a smooth term {lean}`S` is smooth. -/
 private theorem contDiff_fieldMul_add_mulR (x : SobolevFieldSpace f m ((j + 2 : ℕ) : ℝ))
     (a b : Fin 4)
     {S : (Fin 4 → realSubmodule ℂ (Nat.cast_nonneg (j + 2) : (0 : ℝ) ≤ ((j + 2 : ℕ) : ℝ))) ×
@@ -488,7 +500,7 @@ private theorem contDiff_fieldMul_add_mulR (x : SobolevFieldSpace f m ((j + 2 : 
         ℝ).contDiff.comp hS).add (((mulR j).contDiff.comp ((contDiff_apply ℝ _ b).comp
           ((coordW j).contDiff.comp contDiff_fst))).clm_apply hS))
 
-/-- The nonlinear part of the Coulomb map vanishes to second order at `(x, 0)`. -/
+/-- The nonlinear part of the Coulomb map vanishes to second order at $`(x, 0)`. -/
 private theorem hasStrictFDerivAt_coulombNonlinear (x : SobolevFieldSpace f m ((j + 2 : ℕ) : ℝ)) :
     HasStrictFDerivAt (coulombNonlinear x)
       (0 : (Fin 4 → realSubmodule ℂ (Nat.cast_nonneg (j + 2) : (0 : ℝ) ≤ ((j + 2 : ℕ) : ℝ))) ×
@@ -534,7 +546,8 @@ private theorem hasStrictFDerivAt_coulombNonlinear (x : SobolevFieldSpace f m ((
   rw [show coulombNonlinear x = fun p ↦ _ from funext fun p ↦ coulombNonlinear_eq x p.1 p.2]
   exact key
 
-/-- **The strict derivative of the Coulomb map** at `(x, 0)`: `(v, G) ↦ d₀* v + d₀* d₀ G`. -/
+/-- *The strict derivative of the Coulomb map* at $`(x, 0)`:
+$`(v, G) \mapsto d_0^* v + d_0^* d_0 G`. -/
 private theorem hasStrictFDerivAt_coulombMap (x : SobolevFieldSpace f m ((j + 2 : ℕ) : ℝ)) :
     HasStrictFDerivAt (coulombMap x)
       ((coulombFieldDeriv x).comp (ContinuousLinearMap.fst ℝ _ _) +
@@ -567,14 +580,14 @@ private theorem hasStrictFDerivAt_coulombMap (x : SobolevFieldSpace f m ((j + 2 
 
 /-! #### Smoothness of the Coulomb map -/
 
-/-- The remainder `exp (i F) - 1 - i F` is a smooth function of the real phase `F`. -/
+/-- The remainder $`\exp(i F) - 1 - i F` is a smooth function of the real phase $`F`. -/
 private theorem contDiff_expIRemainder :
     ContDiff ℝ ∞ (expIRemainder : realSubmodule ℂ (natCast_add_two_add_one_nonneg j) → _) := by
   rw [expIRemainder_eq]
   exact (contDiff_subOne_expGauge (hs := one_lt_natCast_add_two_add_one j)).sub
     (Complex.I • (realSubmodule ℂ (natCast_add_two_add_one_nonneg j)).subtypeL).contDiff
 
-/-- `sin f - f` is a smooth function of the real phase. -/
+/-- $`\sin f - f` is a smooth function of the real phase. -/
 private theorem contDiff_sinSubSelf :
     ContDiff ℝ ∞ (sinSubSelf : realSubmodule ℂ (natCast_add_two_add_one_nonneg j) → _) := by
   rw [sinSubSelf_eq_comp]
@@ -582,14 +595,15 @@ private theorem contDiff_sinSubSelf :
     ((-Complex.I : ℂ) • ContinuousLinearMap.id ℝ H^{((j + 2 : ℕ) : ℝ) + 1}(ℂ))).contDiff.comp
       contDiff_expIRemainder
 
-/-- `cos f - 1` is a smooth function of the real phase. -/
+/-- $`\cos f - 1` is a smooth function of the real phase. -/
 private theorem contDiff_cosSubOne :
     ContDiff ℝ ∞ (cosSubOne : realSubmodule ℂ (natCast_add_two_add_one_nonneg j) → _) := by
   rw [cosSubOne_eq_comp]
   exact (realPartCLM ℂ (natCast_add_two_add_one_nonneg j)).contDiff.comp contDiff_expIRemainder
 
-/-- **The nonlinear part of the Coulomb map is smooth**: it is built from bounded linear maps, the
-bilinear product of `H^(j+2)(ℂ)` and the smooth remainders `sin F - F` and `cos F - 1`. -/
+/-- *The nonlinear part of the Coulomb map is smooth*: it is built from bounded linear maps, the
+bilinear product of $`H^{j+2}(\mathbb{C})` and the smooth remainders $`\sin F - F` and
+$`\cos F - 1`. -/
 private theorem contDiff_coulombNonlinear (x : SobolevFieldSpace f m ((j + 2 : ℕ) : ℝ)) :
     ContDiff ℝ ∞ (coulombNonlinear x) := by
   set V := Fin 4 → realSubmodule ℂ (Nat.cast_nonneg (j + 2) : (0 : ℝ) ≤ ((j + 2 : ℕ) : ℝ))
@@ -607,7 +621,7 @@ private theorem contDiff_coulombNonlinear (x : SobolevFieldSpace f m ((j + 2 : �
     (contDiff_fieldMul_add_mulR x 2 2 hS)).add (contDiff_fieldMul_add_mulR x 3 3 hS)).add
       (contDiff_fieldMul_add_mulR x 2 3 hC)).sub (contDiff_fieldMul_add_mulR x 3 2 hC))
 
-/-- **The Coulomb map is smooth** in the real coordinates of the field and the phase. -/
+/-- *The Coulomb map is smooth* in the real coordinates of the field and the phase. -/
 private theorem contDiff_coulombMap (x : SobolevFieldSpace f m ((j + 2 : ℕ) : ℝ)) :
     ContDiff ℝ ∞ (coulombMap x) := by
   set ξ := coordW j (x.realSubRef _)
@@ -621,13 +635,14 @@ private theorem contDiff_coulombMap (x : SobolevFieldSpace f m ((j + 2 : ℕ) : 
       realSubmodule ℂ (Nat.cast_nonneg (j + 1) : (0 : ℝ) ≤ ((j + 1 : ℕ) : ℝ))).contDiff.comp
         contDiff_snd)
 
-/-- **The Coulomb phase.** Near the real coordinates of a continuous field `x` of `A_m^(j+2)`, the
-Coulomb map has a smooth branch of zeros `u ↦ (u, Φ u)` through `(x, 0)`, on an open set `U`. It
-is the only branch of zeros near `(x, 0)`: if `u ∈ U` and `(u, 0)` is already a zero, then
-`Φ u = 0`. This is the inverse function theorem for `(u, F) ↦ (u, coulombMap x (u, F))`, whose
-derivative at `(x, 0)` is invertible because the gauge Laplacian is (`realGaugeLaplacian`); the map
-is smooth (`contDiff_coulombMap`), so its local inverse is smooth on its whole target
-(`HasStrictFDerivAt.contDiffOn_toOpenPartialHomeomorph_symm`). -/
+/-- *The Coulomb phase.* Near the real coordinates of a continuous field {lean}`x` of $`A_m^{j+2}`,
+the Coulomb map has a smooth branch of zeros $`u \mapsto (u, \Phi u)` through $`(x, 0)`, on an open
+set $`U`. It is the only branch of zeros near $`(x, 0)`: if $`u \in U` and $`(u, 0)` is already a
+zero, then $`\Phi u = 0`. This is the inverse function theorem for
+$`(u, F) \mapsto (u, \operatorname{coulombMap}(x, (u, F)))`, whose derivative at $`(x, 0)` is
+invertible because the gauge Laplacian is ({name}`realGaugeLaplacian`); the map is smooth
+({name}`contDiff_coulombMap`), so its local inverse is smooth on its whole target
+({name}`HasStrictFDerivAt.contDiffOn_toOpenPartialHomeomorph_symm`). -/
 private theorem exists_coulombPhase (x : SobolevFieldSpace f m ((j + 2 : ℕ) : ℝ)) :
     ∃ U : Set (Fin 4 → realSubmodule ℂ (Nat.cast_nonneg (j + 2) : (0 : ℝ) ≤ ((j + 2 : ℕ) : ℝ))),
       IsOpen U ∧ x.realSubRef (Nat.cast_nonneg (j + 2)) ∈ U ∧
@@ -683,8 +698,8 @@ private theorem exists_coulombPhase (x : SobolevFieldSpace f m ((j + 2 : ℕ) : 
 private theorem natCast_succ_add_one_nonneg (j : ℕ) : (0 : ℝ) ≤ ((j + 1 : ℕ) : ℝ) + 1 := by
   positivity
 
-/-- The `L²` functions of the complexified coordinates of a field `w` are the coordinates of
-`w - x_m`. -/
+/-- The $`L^2` functions of the complexified coordinates of a field {lean}`w` are the coordinates of
+$`w - x_m`. -/
 private theorem coeFn_inclusionLp_coordW (w : SobolevFieldSpace f m ((j + 2 : ℕ) : ℝ))
     (a : Fin 4) :
     ⇑(inclusionLp (natCast_succ_add_one_nonneg j)
@@ -695,8 +710,8 @@ private theorem coeFn_inclusionLp_coordW (w : SobolevFieldSpace f m ((j + 2 : �
     (Eventually.of_forall fun z ↦ ?_)
   simp
 
-/-- The `L²` functions of the differences of the complexified coordinates of fields `y` and `x`
-are the coordinates of `y - x`. -/
+/-- The $`L^2` functions of the differences of the complexified coordinates of fields {lean}`y` and
+{lean}`x` are the coordinates of $`y - x`. -/
 private theorem coeFn_inclusionLp_coordW_sub (x y : SobolevFieldSpace f m ((j + 2 : ℕ) : ℝ))
     (a : Fin 4) :
     ⇑(inclusionLp (natCast_succ_add_one_nonneg j)
@@ -708,7 +723,8 @@ private theorem coeFn_inclusionLp_coordW_sub (x y : SobolevFieldSpace f m ((j + 
   rw [Pi.sub_apply, hz]
   simp
 
-/-- Multiplication by the coordinate `a` of a field `x` computes the pointwise product. -/
+/-- Multiplication by the coordinate {lean}`a` of a field {lean}`x` computes the pointwise product.
+-/
 private theorem coeFn_inclusionLp_fieldMul_coordW (x : SobolevFieldSpace f m ((j + 2 : ℕ) : ℝ))
     (a : Fin 4) {v : H^{((j + 1 : ℕ) : ℝ) + 1}(ℂ)} {g : ℂ → ℝ}
     (hv : ⇑(inclusionLp (natCast_succ_add_one_nonneg j) v) =ᵐ[volume] fun z ↦ (g z : ℂ)) :
@@ -718,7 +734,8 @@ private theorem coeFn_inclusionLp_fieldMul_coordW (x : SobolevFieldSpace f m ((j
   simpa using coeFn_inclusionLp_fieldMulOrderPreservingCLM_ae_eq (f := f) (m := m)
     (by omega : 1 ≤ j + 1) (coeFn_inclusionLp_coordW x) a hv
 
-/-- Multiplication by the coordinate `a` of the reference field computes the pointwise product. -/
+/-- Multiplication by the coordinate {lean}`a` of the reference field computes the pointwise
+product. -/
 private theorem coeFn_inclusionLp_fieldMul_zero (a : Fin 4) {v : H^{((j + 1 : ℕ) : ℝ) + 1}(ℂ)}
     {g : ℂ → ℝ}
     (hv : ⇑(inclusionLp (natCast_succ_add_one_nonneg j) v) =ᵐ[volume] fun z ↦ (g z : ℂ)) :
@@ -728,7 +745,7 @@ private theorem coeFn_inclusionLp_fieldMul_zero (a : Fin 4) {v : H^{((j + 1 : �
   simpa using coeFn_inclusionLp_fieldMulOrderPreservingCLM_ae_eq (f := f) (m := m)
     (by omega : 1 ≤ j + 1) (coeFn_inclusionLp_zero_field_ae_eq _) a hv
 
-/-- The product `mulR` computes the pointwise product. -/
+/-- The product {name}`mulR` computes the pointwise product. -/
 private theorem coeFn_inclusionLp_mulR {a b : H^{((j + 1 : ℕ) : ℝ) + 1}(ℂ)} {g₁ g₂ : ℂ → ℝ}
     (ha : ⇑(inclusionLp (natCast_succ_add_one_nonneg j) a) =ᵐ[volume] fun z ↦ (g₁ z : ℂ))
     (hb : ⇑(inclusionLp (natCast_succ_add_one_nonneg j) b) =ᵐ[volume] fun z ↦ (g₂ z : ℂ)) :
@@ -740,10 +757,11 @@ private theorem coeFn_inclusionLp_mulR {a b : H^{((j + 1 : ℕ) : ℝ) + 1}(ℂ)
   filter_upwards [h, ha, hb] with z hz h₁ h₂
   rw [mulR_apply, hz, h₁, h₂, Complex.ofReal_mul]
 
-/-- **The nonlinear part of the Coulomb defect.** For continuous fields `x, y` of `A_m^(j+2)` and
-a real phase `F` with continuous representative `f`, the `L²` function of
-`coulombNonlinear x (y, F)` is `-(p² + q²) f + sin f (p y₂ + q y₃) + (cos f - 1) (p y₃ - q y₂)`,
-where `x = (b₁, b₂, p, q)`. -/
+/-- *The nonlinear part of the Coulomb defect.* For continuous fields $`x, y` of $`A_m^{j+2}` and a
+real phase {lean}`F` with continuous representative {lean}`f`, the $`L^2` function of
+{name}`coulombNonlinear` applied to $`x` and $`(y, F)` is
+$`-(p^2 + q^2) f + \sin f \, (p y_2 + q y_3) + (\cos f - 1) (p y_3 - q y_2)`, where
+$`x = (b_1, b_2, p, q)`. -/
 private theorem coeFn_inclusionLp_coulombNonlinear (x y : SobolevFieldSpace f m ((j + 2 : ℕ) : ℝ))
     (F : realSubmodule ℂ (natCast_add_two_add_one_nonneg j)) :
     ⇑(inclusionLp (natCast_succ_add_one_nonneg j)
@@ -793,12 +811,12 @@ private theorem coeFn_inclusionLp_coulombNonlinear (x y : SobolevFieldSpace f m 
   push_cast
   ring
 
-/-- **The Coulomb map computes the Coulomb defect.** For continuous fields `x, y` of `A_m^(j+2)`,
-`j ≥ 1`, and a real phase `F` with continuous representative `f`, the `L²` function of
-`coulombMap x (y, F)` is almost everywhere
-`d₀* (y - x) - (p² + q²) f + sin f (p y₂ + q y₃) + (cos f - 1) (p y₃ - q y₂) + d₀* d₀ F`, where
-`x = (b₁, b₂, p, q)` and the last term is the continuous representative of
-`coulombPhaseDeriv x F`. -/
+/-- *The Coulomb map computes the Coulomb defect.* For continuous fields $`x, y` of $`A_m^{j+2}`,
+$`j \ge 1`, and a real phase {lean}`F` with continuous representative {lean}`f`, the $`L^2` function
+of {name}`coulombMap` applied to $`x` and $`(y, F)` is almost everywhere
+$`d_0^* (y - x) - (p^2 + q^2) f + \sin f \, (p y_2 + q y_3) + (\cos f - 1) (p y_3 - q y_2) + d_0^* d_0 F`,
+where $`x = (b_1, b_2, p, q)` and the last term is the continuous representative of
+{lean}`coulombPhaseDeriv x F`. -/
 private theorem coeFn_inclusionLp_coulombMap (hj : 1 ≤ j)
     (x y : SobolevFieldSpace f m ((j + 2 : ℕ) : ℝ))
     (F : realSubmodule ℂ (natCast_add_two_add_one_nonneg j)) :
@@ -842,9 +860,9 @@ private theorem coeFn_inclusionLp_coulombMap (hj : 1 ≤ j)
   push_cast
   ring
 
-/-- **A zero of the Coulomb map is a Coulomb gauge.** For continuous fields `x, y` of `A_m^(j+2)`,
-`j ≥ 1`, if `coulombMap x (y, F) = 0`, then the gauge transform `e^{iF} y` lies in the Coulomb slice
-of `x`: `d₀* (e^{iF} y - x) = 0` at every point. -/
+/-- *A zero of the Coulomb map is a Coulomb gauge.* For continuous fields $`x, y` of $`A_m^{j+2}`,
+$`j \ge 1`, if $`\operatorname{coulombMap}(x, (y, F)) = 0`, then the gauge transform $`e^{iF} y`
+lies in the Coulomb slice of {lean}`x`: $`d_0^* (e^{iF} y - x) = 0` at every point. -/
 private theorem gaugeAdjoint_phaseGauge_sub_eq_zero_of_coulombMap_eq_zero (hj : 1 ≤ j)
     (x y : SobolevFieldSpace f m ((j + 2 : ℕ) : ℝ))
     {F : realSubmodule ℂ (natCast_add_two_add_one_nonneg j)}
@@ -897,9 +915,9 @@ private theorem gaugeAdjoint_phaseGauge_sub_eq_zero_of_coulombMap_eq_zero (hj : 
     gaugeAdjoint_phaseGauge x (hdy 0 z) (hdy 1 z) hφ.contDiffAt]
   linear_combination hLap - hyx
 
-/-- **The phase `0` is a zero of the Coulomb map at a field of the Coulomb slice.** For continuous
-fields `x, y` of `A_m^(j+2)`, `j ≥ 1`, with `d₀* (y - x) = 0` at every point,
-`coulombMap x (y, 0) = 0`. -/
+/-- *The phase $`0` is a zero of the Coulomb map at a field of the Coulomb slice.* For continuous
+fields $`x, y` of $`A_m^{j+2}`, $`j \ge 1`, with $`d_0^* (y - x) = 0` at every point,
+$`\operatorname{coulombMap}(x, (y, 0)) = 0`. -/
 private theorem coulombMap_realSubRef_zero_eq_zero (hj : 1 ≤ j)
     (x y : SobolevFieldSpace f m ((j + 2 : ℕ) : ℝ)) (hy : ∀ z, gaugeAdjoint x (⇑y - ⇑x) z = 0) :
     coulombMap x (y.realSubRef (Nat.cast_nonneg (j + 2)), 0) = 0 := by
@@ -920,9 +938,9 @@ namespace SobolevFieldSpace
 variable {f : ContDiffBump (0 : ℝ)} {m k : ℕ} [Fact (1 < k)] {hs : 1 < (k : ℝ) + 1}
 
 omit [Fact (1 < k)] in
-/-- **The Coulomb slice** through a continuous field `x` of `A_m^k`: the fields `y` with
-`d₀* (y - x) = 0`, where `d₀* = gaugeAdjoint x` is the formal adjoint of the infinitesimal gauge
-action at `x`. -/
+/-- *The Coulomb slice* through a continuous field {lean}`x` of $`A_m^k`: the fields $`y` with
+$`d_0^* (y - x) = 0`, where $`d_0^* = \operatorname{gaugeAdjoint}(x)` is the formal adjoint of the
+infinitesimal gauge action at {lean}`x`. -/
 def coulombSlice (x : SobolevFieldSpace f m k) : Set (SobolevFieldSpace f m k) :=
   {y | ∀ z, gaugeAdjoint x (⇑y - ⇑x) z = 0}
 
@@ -938,14 +956,15 @@ theorem self_mem_coulombSlice (x : SobolevFieldSpace f m k) : x ∈ coulombSlice
   simp [gaugeAdjoint_def]
 
 variable (hs) in
-/-- **The Coulomb gauge depends smoothly on the field.** Let `x` be a continuous field of `A_m^k`,
-`k ≥ 3`. In the real chart of `A_m^k` (`TauCeti.Vortex.SobolevFieldSpace.realSubRef`), there are an
-open neighbourhood `U` of the coordinates of `x` and a real phase `Φ` of `H^(k+1)`, smooth on `U`
-with `Φ x = 0`, such that for every field `y` with coordinates in `U`:
+/-- *The Coulomb gauge depends smoothly on the field.* Let {lean}`x` be a continuous field of
+$`A_m^k`, $`k \ge 3`. In the real chart of $`A_m^k`
+({name}`TauCeti.Vortex.SobolevFieldSpace.realSubRef`), there are an open neighbourhood $`U` of the
+coordinates of {lean}`x` and a real phase $`\Phi` of $`H^{k+1}`, smooth on $`U` with $`\Phi x = 0`,
+such that for every field $`y` with coordinates in $`U`:
 
-* the gauge `exp (i Φ y)` moves `y` into the Coulomb slice `coulombSlice x` of `x`:
-  `d₀* (exp (i Φ y) · y - x) = 0`;
-* if `y` already lies in the Coulomb slice of `x`, then `Φ y = 0`. -/
+* the gauge $`\exp(i(\Phi, y))` moves $`y` into the Coulomb slice {lean}`coulombSlice x` of
+  {lean}`x`: $`d_0^*(\exp(i(\Phi, y)) \cdot y - x) = 0`;
+* if $`y` already lies in the Coulomb slice of {lean}`x`, then $`\Phi y = 0`. -/
 theorem exists_isOpen_contDiffOn_coulombPhase (hk : 3 ≤ k) (x : SobolevFieldSpace f m k) :
     ∃ U : Set (Fin 4 → realSubmodule ℂ (Nat.cast_nonneg k : (0 : ℝ) ≤ k)), IsOpen U ∧
       x.realSubRef (Nat.cast_nonneg k) ∈ U ∧
@@ -965,11 +984,12 @@ theorem exists_isOpen_contDiffOn_coulombPhase (hk : 3 ≤ k) (x : SobolevFieldSp
   exact gaugeAdjoint_phaseGauge_sub_eq_zero_of_coulombMap_eq_zero hj x y (hΦ _ hy) z
 
 variable (hs) in
-/-- **The smooth projection onto the Coulomb slice.** Let `x` be a continuous field of `A_m^k`,
-`k ≥ 3`. In the real chart of `A_m^k`, there are an open neighbourhood `U` of the coordinates of `x`
-and a map `π` of the real coordinates, smooth on `U` and fixing the coordinates of `x`, such that
-for every field `y` with coordinates in `U`, `π` sends the coordinates of `y` to those of a gauge
-transform `g · y`, `g ∈ G_(k+1)`, lying in the Coulomb slice `coulombSlice x` of `x`. -/
+/-- *The smooth projection onto the Coulomb slice.* Let {lean}`x` be a continuous field of $`A_m^k`,
+$`k \ge 3`. In the real chart of $`A_m^k`, there are an open neighbourhood $`U` of the coordinates
+of {lean}`x` and a map $`\pi` of the real coordinates, smooth on $`U` and fixing the coordinates of
+{lean}`x`, such that for every field $`y` with coordinates in $`U`, $`\pi` sends the coordinates of
+$`y` to those of a gauge transform $`g \cdot y`, $`g \in G_{k+1}`, lying in the Coulomb slice
+{lean}`coulombSlice x` of {lean}`x`. -/
 theorem exists_isOpen_contDiffOn_forall_realSubRef_smul_eq (hk : 3 ≤ k)
     (x : SobolevFieldSpace f m k) :
     ∃ U : Set (Fin 4 → realSubmodule ℂ (Nat.cast_nonneg k : (0 : ℝ) ≤ k)), IsOpen U ∧
@@ -994,10 +1014,10 @@ theorem exists_isOpen_contDiffOn_forall_realSubRef_smul_eq (hk : 3 ≤ k)
     rw [hΦ0, AddChar.map_zero_eq_one, one_smul, ofRealSubRef_realSubRef]
 
 variable (hs) in
-/-- **Existence of the Coulomb gauge near a field.** Let `x` be a continuous field of `A_m^k`,
-`k ≥ 3`. There are a neighbourhood `U` of `x` and a map `g` to the Sobolev gauge group `G_(k+1)`,
-continuous on `U` with `g x = 1`, such that `g y · y` lies in the Coulomb slice `coulombSlice x`
-of `x` for every `y ∈ U`: `d₀* (g y · y - x) = 0`. -/
+/-- *Existence of the Coulomb gauge near a field.* Let {lean}`x` be a continuous field of $`A_m^k`,
+$`k \ge 3`. There are a neighbourhood $`U` of {lean}`x` and a map $`g` to the Sobolev gauge group
+$`G_{k+1}`, continuous on $`U` with $`g(x) = 1`, such that $`g y \cdot y` lies in the Coulomb slice
+{lean}`coulombSlice x` of {lean}`x` for every $`y \in U`: $`d_0^* (g y \cdot y - x) = 0`. -/
 theorem exists_mem_nhds_continuousOn_forall_smul_mem_coulombSlice (hk : 3 ≤ k)
     (x : SobolevFieldSpace f m k) :
     ∃ U ∈ 𝓝 x, ∃ g : SobolevFieldSpace f m k → SobolevTopologicalGaugeGroup hs,

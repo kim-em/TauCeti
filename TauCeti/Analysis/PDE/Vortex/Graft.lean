@@ -14,53 +14,62 @@ import TauCeti.Analysis.Calculus.IteratedFDeriv.Bilinear.Basic
 import TauCeti.Analysis.Normed.Module.Ball
 import TauCeti.Analysis.PDE.Vortex.Divisor.Normalized
 import TauCeti.Analysis.PDE.Vortex.FramedGauge.WindowBound
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Grafting a plane vortex into the exterior vacuum
 
-In the coordinates of `TauCeti.Vortex.equation`, a field `x = (b₁, b₂, p, q)` represents the
-connection `a = i (b₁ ds + b₂ dt)` and the section `α = 2 (p + i q)`. A cutoff `χ` interpolates
-between two fields `x` and `y` by the graft `x + χ (y - x)`
-(`AffineMap.lineMap (x z) (y z) (χ z)` at each point), equal to `y` where `χ = 1` and to `x` where
-`χ = 0`. The vortex equation is quadratic and of first order, so its defect on the graft is exact:
-with `v = y - x`,
+In the coordinates of {name}`TauCeti.Vortex.equation`, a field $`x = (b_1, b_2, p, q)` represents
+the connection $`a = i (b_1\, ds + b_2\, dt)` and the section $`\alpha = 2 (p + i q)`. A cutoff
+$`\chi` interpolates between two fields $`x` and $`y` by the graft $`x + \chi (y - x)`
+(at each point $`z`, the {name}`AffineMap.lineMap` from $`x(z)` to $`y(z)` at $`\chi(z)`), equal
+to $`y` where $`\chi = 1` and to $`x` where $`\chi = 0`. The vortex equation is quadratic and
+of first order, so its defect on the graft is exact: with $`v = y - x`,
 
-`equation (x + χ v) = (1 - χ) equation x + χ equation y + σ(dχ) v + (χ² - χ) quadraticTerm v`
+$`\operatorname{equation}(x + \chi v) = (1 - \chi) \operatorname{equation}(x) + \chi \operatorname{equation}(y) + \sigma(d\chi) v + (\chi^2 - \chi) \operatorname{quadraticTerm}(v)`
 
-(`TauCeti.Vortex.equation_lineMap`). Here `σ = TauCeti.Vortex.linearizedEquationSymbol` is the
-principal symbol of the linearized equation, the commutator of the linearized equation with
-multiplication by a real function (`TauCeti.Vortex.linearizedEquation_fun_smul`). When `x` and
-`y` both solve the equation, only the terms supported where `χ` is not locally constant remain:
-the cutoff errors `σ(dχ) v` and `(χ² - χ) quadraticTerm v`, both controlled by `v`.
+({name}`TauCeti.Vortex.equation_lineMap`). Here
+{forward_lean}`σ = TauCeti.Vortex.linearizedEquationSymbol` is the principal symbol of the
+linearized equation, the commutator of the linearized equation with multiplication by a real
+function ({name}`TauCeti.Vortex.linearizedEquation_fun_smul`). When $`x` and $`y` both solve the
+equation, only the terms supported where $`\chi` is not locally constant remain: the cutoff errors
+$`\sigma(d\chi) v` and $`(\chi^2 - \chi) \operatorname{quadraticTerm}(v)`, both controlled by $`v`.
 
-**The initial vortex graft.** For divisor coefficients `a ∈ ℂᵐ`, `m ≥ 1`, the normalized vortex
-`y_a = TauCeti.Vortex.normalizedVortex a` has winding-`m` end, and the reference field
-`x_ref = TauCeti.Vortex.referenceField f m` is the exterior vacuum `(-i m dθ, (z / |z|)ᵐ)` outside
-a disc, where it solves the equation exactly. The graft
-`TauCeti.Vortex.vortexGraft f χ a = x_ref + χ (y_a - x_ref)` replaces the vortex by this vacuum
-where `χ` vanishes, and lies in every affine Sobolev space `A_m^s` when `χ` has compact support
-(`TauCeti.Vortex.vortexGraft_mem_framedFieldSpace`). If `χ = 1` on the disc carrying the
-reference cutoff, its equation defect is exactly the cutoff error
-(`TauCeti.Vortex.equation_vortexGraft_eq`). Since `y_a - x_ref` decays like `exp (-c |z|)` for
-every rate `c < 1 / 2`, uniformly over bounded windows of coefficients, so does every derivative
-of the defect, with one constant for all cutoffs with bounded derivatives
-(`TauCeti.Vortex.exists_norm_iteratedFDeriv_equation_vortexGraft_le_mul_exp_of_isBounded`).
+*The initial vortex graft.* For divisor coefficients $`a \in \mathbb{C}^m`, $`m \ge 1`, the
+normalized vortex $`y_a`, the {name}`TauCeti.Vortex.normalizedVortex` of $`a`, has winding-$`m` end,
+and the reference field $`x_{\mathrm{ref}}`, the {name}`TauCeti.Vortex.referenceField` of $`f` and
+$`m`, is the exterior vacuum $`(-i m\, d\theta, (z / |z|)^m)` outside a disc, where it solves the
+equation exactly. The graft $`x_{\mathrm{ref}} + \chi (y_a - x_{\mathrm{ref}})`
+({forward}`TauCeti.Vortex.vortexGraft` of $`f`, $`\chi` and $`a`) replaces the vortex by this vacuum
+where $`\chi` vanishes, and lies in every affine Sobolev space $`A_m^s` when $`\chi` has compact
+support ({forward}`TauCeti.Vortex.vortexGraft_mem_framedFieldSpace`). If $`\chi = 1` on the disc
+carrying the reference cutoff, its equation defect is exactly the cutoff error
+({forward}`TauCeti.Vortex.equation_vortexGraft_eq`). Since $`y_a - x_{\mathrm{ref}}` decays like
+$`\exp(-c |z|)` for every rate $`c < 1 / 2`, uniformly over bounded windows of coefficients, so does
+every derivative of the defect, with one constant for all cutoffs with bounded derivatives
+({forward}`TauCeti.Vortex.exists_norm_iteratedFDeriv_equation_vortexGraft_le_mul_exp_of_isBounded`).
 
-For the dilated cutoff `z ↦ φ (z / R)` of a bump function `φ`, one on the closed ball of radius
-`φ.rIn` and zero outside the ball of radius `φ.rOut`, the graft is the vortex on the disc of
-radius `φ.rIn R` and the vacuum outside the disc of radius `φ.rOut R`, and it is an exact solution
-on both (`TauCeti.Vortex.equation_vortexGraft_bump_comp_inv_smul_eventuallyEq_zero`). On the
-annulus between them every derivative of its defect is `O(exp (-c φ.rIn R))`, uniformly over a
-bounded window of coefficients, so the defect is smaller than every power of `R`
-(`TauCeti.Vortex.exists_norm_iteratedFDeriv_equation_vortexGraft_bump_comp_inv_smul_le_mul_exp`).
-This is the plane model of inserting a vortex into a normal disc of radius `φ.rOut R`, measured
-in the coordinate in which the vortex has unit size.
+For the dilated cutoff $`z \mapsto \varphi (z / R)` of a bump function $`\varphi`, one on the closed
+ball of radius {name}`ContDiffBump.rIn` of $`\varphi` and zero outside the ball of radius
+{name}`ContDiffBump.rOut` of $`\varphi`, the graft is the vortex on the
+disc of radius $`R` times {name}`ContDiffBump.rIn` of $`\varphi` and the vacuum outside the disc of
+radius $`R` times {name}`ContDiffBump.rOut` of $`\varphi`, and it is an exact solution on both
+({forward}`TauCeti.Vortex.equation_vortexGraft_bump_comp_inv_smul_eventuallyEq_zero`). On the
+annulus between them every derivative of its defect is $`O(\exp(-c\, r R))`, with $`r` the
+{name}`ContDiffBump.rIn` of $`\varphi`,, uniformly over a bounded window of coefficients, so the
+defect is smaller than every power of $`R`
+({forward}`TauCeti.Vortex.exists_norm_iteratedFDeriv_equation_vortexGraft_bump_comp_inv_smul_le_mul_exp`).
+This is the plane model of inserting a vortex into a normal disc of radius $`R` times
+{name}`ContDiffBump.rOut` of $`\varphi`, measured in the coordinate in which the vortex has unit
+size.
 
 ## References
 
-* C. H. Taubes, *Gr ⇒ SW: from pseudo-holomorphic curves to Seiberg–Witten solutions*,
+* C. H. Taubes, _Gr ⇒ SW: from pseudo-holomorphic curves to Seiberg–Witten solutions_,
   J. Differential Geom. 51 (1999), 203–334.
-* C. H. Taubes, *Arbitrary N-vortex solutions to the first order Ginzburg–Landau equations*,
+* C. H. Taubes, _Arbitrary N-vortex solutions to the first order Ginzburg–Landau equations_,
   Comm. Math. Phys. 72 (1980), 277–292.
 -/
 
@@ -78,23 +87,25 @@ open scoped ContDiff
 
 variable {m : ℕ}
 
-/-- **The initial vortex graft.** The normalized plane vortex `y_a` with divisor coefficients
-`a ∈ ℂᵐ` (`TauCeti.Vortex.normalizedVortex`), cut off by `χ` into the reference field `x_ref`
-(`TauCeti.Vortex.referenceField`), the exterior vacuum `(-i m dθ, (z / |z|)ᵐ)` of winding `m`
-outside a disc: the field `x_ref + χ (y_a - x_ref)`. It is the vortex where `χ = 1`
-(`TauCeti.Vortex.vortexGraft_eventuallyEq_normalizedVortex`) and the vacuum where `χ = 0`
-(`TauCeti.Vortex.vortexGraft_eventuallyEq_referenceField`). -/
+/-- *The initial vortex graft.* The normalized plane vortex $`y_a` with divisor coefficients
+$`a \in \mathbb{C}^m` ({name}`TauCeti.Vortex.normalizedVortex`), cut off by {lean}`χ` into the
+reference field $`x_{\mathrm{ref}}` ({name}`TauCeti.Vortex.referenceField`), the exterior vacuum
+$`(-i m\, d\theta, (z / |z|)^m)` of winding {lean}`m` outside a disc: the field
+$`x_{\mathrm{ref}} + \chi (y_a - x_{\mathrm{ref}})`. It is the vortex where $`\chi = 1`
+({forward}`TauCeti.Vortex.vortexGraft_eventuallyEq_normalizedVortex`) and the vacuum where
+$`\chi = 0` ({forward}`TauCeti.Vortex.vortexGraft_eventuallyEq_referenceField`). -/
 def vortexGraft (f : ContDiffBump (0 : ℝ)) (χ : ℂ → ℝ) (a : Fin m → ℂ) :
     ℂ → EuclideanSpace ℝ (Fin 4) :=
   fun z ↦ AffineMap.lineMap (referenceField f m z) (normalizedVortex a z) (χ z)
 
-/-- The defining formula of `vortexGraft`. -/
+/-- The defining formula of {name}`vortexGraft`. -/
 theorem vortexGraft_def (f : ContDiffBump (0 : ℝ)) (χ : ℂ → ℝ) (a : Fin m → ℂ) :
     vortexGraft f χ a =
       fun z ↦ AffineMap.lineMap (referenceField f m z) (normalizedVortex a z) (χ z) :=
   (rfl)
 
-/-- The graft at a point, as the reference field plus `χ` times the difference with the vortex. -/
+/-- The graft at a point, as the reference field plus {lean}`χ` times the difference with the
+vortex. -/
 theorem vortexGraft_apply (f : ContDiffBump (0 : ℝ)) (χ : ℂ → ℝ) (a : Fin m → ℂ) (z : ℂ) :
     vortexGraft f χ a z =
       referenceField f m z + χ z • (normalizedVortex a z - referenceField f m z) := by
@@ -138,8 +149,9 @@ theorem differentiable_vortexGraft_family (f : ContDiffBump (0 : ℝ)) {χ : ℂ
   simp only [vortexGraft_apply]
   exact hx.add ((hχ.comp differentiable_snd).smul (hy.sub hx))
 
-/-- **The graft lies in every `A_m^s`.** For a smooth compactly supported cutoff, the graft differs
-from the reference field by the smooth compactly supported field `χ (y_a - x_ref)`. -/
+/-- *The graft lies in every $`A_m^s`.* For a smooth compactly supported cutoff, the graft differs
+from the reference field by the smooth compactly supported field $`\chi (y_a - x_{\mathrm{ref}})`.
+-/
 theorem vortexGraft_mem_framedFieldSpace (f : ContDiffBump (0 : ℝ)) {χ : ℂ → ℝ}
     (hχ : ContDiff ℝ ∞ χ) (hcs : HasCompactSupport χ) (a : Fin m → ℂ) (s : ℝ) :
     vortexGraft f χ a ∈ framedFieldSpace f m s := by
@@ -152,9 +164,10 @@ theorem vortexGraft_mem_framedFieldSpace (f : ContDiffBump (0 : ℝ)) {χ : ℂ 
     (hχ.smul ((contDiff_normalizedVortex a).sub (contDiff_referenceField f m)))
     (hcs.smul_right (f' := normalizedVortex a - referenceField f m)) s
 
-/-- **The vortex defect of the graft.** Since the normalized vortex solves the equation, the defect
-of the graft at `z` is `(1 - χ) equation x_ref + σ(dχ) v + (χ² - χ) quadraticTerm v` with
-`v = y_a - x_ref`. -/
+/-- *The vortex defect of the graft.* Since the normalized vortex solves the equation, the defect of
+the graft at {lean}`z` is
+$`(1 - \chi) \operatorname{equation}(x_{\mathrm{ref}}) + \sigma(d\chi) v + (\chi^2 - \chi) \operatorname{quadraticTerm}(v)`
+with $`v = y_a - x_{\mathrm{ref}}`. -/
 theorem equation_vortexGraft (hm : 0 < m) (f : ContDiffBump (0 : ℝ)) {χ : ℂ → ℝ}
     (a : Fin m → ℂ) {z : ℂ} (hχ : DifferentiableAt ℝ χ z) :
     equation (vortexGraft f χ a) z =
@@ -166,10 +179,10 @@ theorem equation_vortexGraft (hm : 0 < m) (f : ContDiffBump (0 : ℝ)) {χ : ℂ
     (((contDiff_normalizedVortex a).differentiable (by simp)) z) hχ,
     equation_normalizedVortex hm a z, smul_zero, add_zero]
 
-/-- **The defect of the graft is the cutoff error.** If `χ` is differentiable and equal to one on
-the disc where the reference field is not a vortex, the defect of the graft is
-`σ(dχ) v + (χ² - χ) quadraticTerm v`, `v = y_a - x_ref`: it vanishes wherever `χ` is locally
-constant with values in `{0, 1}`. -/
+/-- *The defect of the graft is the cutoff error.* If {lean}`χ` is differentiable and equal to one
+on the disc where the reference field is not a vortex, the defect of the graft is
+$`\sigma(d\chi) v + (\chi^2 - \chi) \operatorname{quadraticTerm}(v)`, $`v = y_a - x_{\mathrm{ref}}`:
+it vanishes wherever {lean}`χ` is locally constant with values in $`\{0, 1\}`. -/
 theorem equation_vortexGraft_eq (hm : 0 < m) (f : ContDiffBump (0 : ℝ)) {χ : ℂ → ℝ}
     (hχ : Differentiable ℝ χ) (h₁ : ∀ z, ‖z‖ ^ 2 ≤ f.rOut → χ z = 1) (a : Fin m → ℂ) :
     equation (vortexGraft f χ a) = fun z ↦
@@ -183,11 +196,12 @@ theorem equation_vortexGraft_eq (hm : 0 < m) (f : ContDiffBump (0 : ℝ)) {χ : 
 
 /-! ### Uniform bounds for the cutoff error -/
 
-/-- **The cutoff error is bounded by the field it cuts off.** Let `χ` be a smooth real function
-whose derivatives of order at most `n + 1` are bounded by `B`, and `v` a smooth field whose
-derivatives of order at most `n + 1` at `z` are bounded by `K w`, with `0 ≤ w ≤ 1`. Then the
-`n`-th derivative of `σ(dχ) v + (χ² - χ) quadraticTerm v` at `z` is at most `C w`, with `C`
-depending only on `n`, `B` and `K`. -/
+/-- *The cutoff error is bounded by the field it cuts off.* Let {lean}`χ` be a smooth real function
+whose derivatives of order at most $`n + 1` are bounded by {lean}`B`, and {lean}`v` a smooth field
+whose derivatives of order at most $`n + 1` at {lean}`z` are bounded by {lean}`K * w`, with
+$`0 \le w \le 1`. Then the {lean}`n`-th derivative of
+$`\sigma(d\chi) v + (\chi^2 - \chi) \operatorname{quadraticTerm}(v)` at {lean}`z` is at most $`C w`,
+with $`C` depending only on {lean}`n`, {lean}`B` and {lean}`K`. -/
 private theorem norm_iteratedFDeriv_cutoffError_le (n : ℕ) {B : ℝ} {χ : ℂ → ℝ}
     (hχ : ContDiff ℝ ∞ χ) (hχB : ∀ j ≤ n + 1, ∀ z, ‖iteratedFDeriv ℝ j χ z‖ ≤ B)
     {v : ℂ → EuclideanSpace ℝ (Fin 4)} (hv : ContDiff ℝ ∞ v) {z : ℂ} {K w : ℝ} (hw₀ : 0 ≤ w)
@@ -237,12 +251,14 @@ private theorem norm_iteratedFDeriv_cutoffError_le (n : ℕ) {B : ℝ} {χ : ℂ
   refine (norm_add_le _ _).trans ((add_le_add h₁ h₂).trans_eq ?_)
   ring
 
-/-- **Uniform exponential decay of the defect of the graft.** Let `m ≥ 1`, `S` a bounded set of
-divisor coefficients, `n` an order, `c < 1 / 2` a rate and `B` a bound. There is `K ≥ 0` such that
-for every smooth cutoff `χ` whose derivatives of order at most `n + 1` are bounded by `B` and which
-is one on the disc `‖z‖² ≤ f.rOut` where the reference field is not a vortex, every `a ∈ S` and
-every `z ∈ ℂ`, the `n`-th derivative of the vortex defect of the graft `x_ref + χ (y_a - x_ref)`
-satisfies `‖Dⁿ equation (z)‖ ≤ K exp (-c |z|)`. -/
+/-- *Uniform exponential decay of the defect of the graft.* Let $`m \ge 1`, {lean}`S` a bounded set
+of divisor coefficients, {lean}`n` an order, $`c < 1 / 2` a rate and {lean}`B` a bound. There is
+$`K \ge 0` such that for every smooth cutoff $`\chi` whose derivatives of order at most $`n + 1` are
+bounded by {lean}`B` and which is one on the disc where $`\|z\|^2` is at most {lean}`f.rOut`,
+where the reference field is not a vortex, every $`a \in S` and every $`z \in \mathbb{C}`, the
+{lean}`n`-th derivative of the vortex defect of the graft
+$`x_{\mathrm{ref}} + \chi (y_a - x_{\mathrm{ref}})` satisfies
+$`\|D^n \operatorname{equation}(z)\| \le K \exp(-c |z|)`. -/
 theorem exists_norm_iteratedFDeriv_equation_vortexGraft_le_mul_exp_of_isBounded (hm : 0 < m)
     (f : ContDiffBump (0 : ℝ)) {S : Set (Fin m → ℂ)} (hS : Bornology.IsBounded S) (n : ℕ)
     {c : ℝ} (hc : c < 1 / 2) (B : ℝ) :
@@ -281,11 +297,12 @@ theorem exists_norm_iteratedFDeriv_equation_vortexGraft_le_mul_exp_of_isBounded 
 
 /-! ### Dilated cutoffs -/
 
-/-- **The graft with a dilated cutoff is an exact solution off an annulus.** Let `φ` be a bump
-function on `ℂ`, one on the closed ball of radius `φ.rIn` and zero outside the ball of radius
-`φ.rOut`, and `R > 0` with `f.rOut < (φ.rIn R)²`. For the cutoff `z ↦ φ (z / R)`, the graft is the
-normalized vortex on the disc `‖z‖ < φ.rIn R` and the reference field outside the closed disc of
-radius `φ.rOut R`, so near every point of either region its vortex defect vanishes. -/
+/-- *The graft with a dilated cutoff is an exact solution off an annulus.* Let {lean}`φ` be a bump
+function on $`\mathbb{C}`, one on the closed ball of radius {lean}`φ.rIn` and zero outside the ball
+of radius {lean}`φ.rOut`, and $`R > 0` with {lean}`f.rOut < (φ.rIn * R) ^ 2`. For the cutoff
+$`z \mapsto \varphi (z / R)`, the graft is the normalized vortex on the disc {lean}`‖z‖ < φ.rIn * R`
+and the reference field outside the closed disc of radius $`R` times {name}`ContDiffBump.rOut` of
+$`\varphi`, so near every point of either region its vortex defect vanishes. -/
 theorem equation_vortexGraft_bump_comp_inv_smul_eventuallyEq_zero (hm : 0 < m)
     (f : ContDiffBump (0 : ℝ)) (φ : ContDiffBump (0 : ℂ)) {R : ℝ} (hR : 0 < R)
     (hrOut : f.rOut < (φ.rIn * R) ^ 2) (a : Fin m → ℂ) {z : ℂ}
@@ -315,14 +332,16 @@ theorem equation_vortexGraft_bump_comp_inv_smul_eventuallyEq_zero (hm : 0 < m)
     rw [Pi.zero_apply, equation_congr_nhds (vortexGraft_eventuallyEq_referenceField f a h₀),
       equation_referenceField_eq_zero f m hw']
 
-/-- **The error of the initial vortex graft is exponentially small.** Let `m ≥ 1`, `S` a bounded
-set of divisor coefficients, `φ` a bump function on `ℂ`, one on the closed ball of radius
-`φ.rIn`, `n` an order and `c < 1 / 2` a rate. There is `K` such that for every `R > 0` with
-`f.rOut < (φ.rIn R)²`, every `a ∈ S` and every `z ∈ ℂ`, the `n`-th derivative of the vortex
-defect of the graft of `y_a` with the dilated cutoff `z ↦ φ (z / R)` satisfies
-`‖Dⁿ equation (z)‖ ≤ K exp (-c φ.rIn R)`. The defect vanishes off the annulus
-`φ.rIn R ≤ ‖z‖ ≤ φ.rOut R`
-(`TauCeti.Vortex.equation_vortexGraft_bump_comp_inv_smul_eventuallyEq_zero`). -/
+/-- *The error of the initial vortex graft is exponentially small.* Let $`m \ge 1`, {lean}`S` a
+bounded set of divisor coefficients, {lean}`φ` a bump function on $`\mathbb{C}`, one on the closed
+ball of radius {lean}`φ.rIn`, {lean}`n` an order and $`c < 1 / 2` a rate. There is $`K` such that
+for every $`R > 0` with {lean}`f.rOut` less than the square of {lean}`φ.rIn` times $`R`, every
+$`a \in S` and every $`z \in \mathbb{C}`, the {lean}`n`-th derivative of the vortex defect of the
+graft of $`y_a` with the dilated cutoff $`z \mapsto \varphi (z / R)` satisfies
+$`\|D^n \operatorname{equation}(z)\| \le K \exp(-c\, r R)`. The defect vanishes off
+the annulus $`r R \le \|z\| \le r' R`, with $`r` the radius {lean}`φ.rIn` and $`r'` the radius
+{lean}`φ.rOut`, ({name}`TauCeti.Vortex.equation_vortexGraft_bump_comp_inv_smul_eventuallyEq_zero`).
+-/
 theorem exists_norm_iteratedFDeriv_equation_vortexGraft_bump_comp_inv_smul_le_mul_exp (hm : 0 < m)
     (f : ContDiffBump (0 : ℝ)) (φ : ContDiffBump (0 : ℂ)) {S : Set (Fin m → ℂ)}
     (hS : Bornology.IsBounded S) (n : ℕ) {c : ℝ} (hc : c < 1 / 2) :

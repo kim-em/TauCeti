@@ -13,101 +13,124 @@ import TauCeti.Analysis.PDE.Vortex.Kernel.Existence
 import TauCeti.Analysis.Complex.Wirtinger.DolbeaultLemma
 import Mathlib.Analysis.Complex.CauchyIntegral
 import Mathlib.LinearAlgebra.Complex.FiniteDimensional
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The dimension of the kernel of the gauge-fixed operator at a plane vortex
 
-Let `x` be a field whose holomorphicity rows `∂bar_a α = 0` vanish, with `|α| → 1` at infinity,
-and let the zeros of its section `α`, counted with multiplicity, form the effective divisor `D`
-(`TauCeti.Vortex.exists_multiset_isZeroMultiplicity_sectionValue_of_tendsto`).
-This file proves that every real vector space of `C²` square-integrable solutions `y` of
-`L_x y = 0`, for the gauge-fixed operator `L_x = d₀* ⊕ d₁` (`gaugeFixedOperator`), is finite
-dimensional (`TauCeti.Vortex.finiteDimensional_of_gaugeFixedOperator_eq_zero`), of dimension at
-most `2 |D|` (`TauCeti.Vortex.finrank_le_two_mul_card_of_gaugeFixedOperator_eq_zero`). For a
-vortex with the degree-`m` end framing `α(z) (z / |z|)⁻ᵐ → 1` the bound is `2m`
-(`TauCeti.Vortex.finrank_le_two_mul_of_tendsto_sectionValue_mul_inv_pow`). Only the
+Let $`x` be a field whose holomorphicity rows $`\partial\operatorname{bar}_a(\alpha) = 0` vanish,
+with $`|\alpha| \to 1` at infinity, and let the zeros of its section $`\alpha`, counted with
+multiplicity, form the effective divisor $`D`
+({name}`TauCeti.Vortex.exists_multiset_isZeroMultiplicity_sectionValue_of_tendsto`). This file
+proves that every real vector space of $`C^2` square-integrable solutions $`y` of $`L_x y = 0`, for
+the gauge-fixed operator $`L_x = d_0^* \oplus d_1`
+({forward_lean (ns := TauCeti.Vortex)}`gaugeFixedOperator`), is finite dimensional
+({forward}`TauCeti.Vortex.finiteDimensional_of_gaugeFixedOperator_eq_zero`), of dimension at most
+$`2 |D|` ({forward}`TauCeti.Vortex.finrank_le_two_mul_card_of_gaugeFixedOperator_eq_zero`). For a
+vortex with the degree-$`m` end framing $`\alpha(z) (z / |z|)^{-m} \to 1` the bound is $`2m`
+({forward}`TauCeti.Vortex.finrank_le_two_mul_of_tendsto_sectionValue_mul_inv_pow`). Only the
 holomorphicity rows of the vortex equation are used.
 
-This is the upper bound in Taubes's identification of the kernel of `L_x` with the real tangent
-space `ℂᵐ` of the divisor space `Sym^m ℂ`, following Samols. The last two rows of `L_x y = 0` are
-the holomorphicity rows of the linearized equation, so the section variation decomposes as
-`δα = α G + e^ν H` with `H` entire, and the derivatives of `H` at the zeros of `α` record the
-principal parts of `δα / α` (`TauCeti.Vortex.principalPartMap`). This real-linear map to `ℂ^|D|`
-is injective (`TauCeti.Vortex.principalPartMap_injective`) as soon as every kernel element with
-`δα = α η`, `η` of class `C²`, vanishes. That is the vanishing theorem
-`TauCeti.Vortex.eq_zero_of_gaugeFixedOperator_eq_zero_of_sectionValue_eq_mul_of_tendsto`.
+This is the upper bound in Taubes's identification of the kernel of $`L_x` with the real tangent
+space $`\mathbb{C}^m` of the divisor space $`\operatorname{Sym}^m \mathbb{C}`, following Samols. The
+last two rows of $`L_x y = 0` are the holomorphicity rows of the linearized equation, so the section
+variation decomposes as $`\delta\alpha = \alpha G + e^{\nu} H` with $`H` entire, and the derivatives
+of $`H` at the zeros of $`\alpha` record the principal parts of $`\delta\alpha / \alpha`
+({name}`TauCeti.Vortex.principalPartMap`). This real-linear map to $`\mathbb{C}^{|D|}` is injective
+({name}`TauCeti.Vortex.principalPartMap_injective`) as soon as every kernel element with
+$`\delta\alpha = \alpha \eta`, $`\eta` of class $`C^2`, vanishes. That is the vanishing theorem
+{name}`TauCeti.Vortex.eq_zero_of_gaugeFixedOperator_eq_zero_of_sectionValue_eq_mul_of_tendsto`.
 
-The second part of the file studies the whole space `gaugeFixedKernel x` of square-integrable
-`C²` classical solutions of `L_x y = 0`, of real dimension at most `2 |D|` by the above.
+The second part of the file studies the whole space
+{forward_lean (ns := TauCeti.Vortex)}`gaugeFixedKernel x` of square-integrable $`C^2` classical
+solutions of $`L_x y = 0`, of real dimension at most $`2 |D|` by the above.
 
-**The lower bound from translations.** When the section has a zero, the covariant translations
-`y_v = (ι_v F_a, ∇_v α)` span a two-dimensional subspace of the kernel
-(`TauCeti.Vortex.finrank_range_covariantTranslationLinearMap`,
-`TauCeti.Vortex.range_covariantTranslationLinearMap_le`); thus `2 ≤ dim_ℝ gaugeFixedKernel x`
-(`two_le_finrank_gaugeFixedKernel_of_sectionValue_eq_zero`). They move all zeros of the vortex by
-the same vector. A vortex framed in positive degree has a zero
-(`TauCeti.exists_eq_zero_of_tendsto_mul_inv_pow`), so the bound holds there
-(`two_le_finrank_gaugeFixedKernel`).
+*The lower bound from translations.* When the section has a zero, the covariant translations
+$`y_v = (\iota_v F_a, \nabla_v \alpha)` span a two-dimensional subspace of the kernel
+({name}`TauCeti.Vortex.finrank_range_covariantTranslationLinearMap`,
+{name}`TauCeti.Vortex.range_covariantTranslationLinearMap_le`); thus
+$`2 \le \dim_{\mathbb{R}} \operatorname{gaugeFixedKernel}(x)`
+({forward (full := TauCeti.Vortex.two_le_finrank_gaugeFixedKernel_of_sectionValue_eq_zero)}`two_le_finrank_gaugeFixedKernel_of_sectionValue_eq_zero`).
+They move all zeros of the vortex by the same vector. A vortex framed in positive degree has a zero
+({name}`TauCeti.exists_eq_zero_of_tendsto_mul_inv_pow`), so the bound holds there
+({forward (full := TauCeti.Vortex.two_le_finrank_gaugeFixedKernel)}`two_le_finrank_gaugeFixedKernel`).
 
-**Degrees zero and one.** If the section has no zeros, the kernel vanishes
-(`gaugeFixedKernel_eq_bot_of_forall_sectionValue_ne_zero`, in terms of an empty zero divisor
-`gaugeFixedKernel_eq_bot_of_isZeroMultiplicity_zero`, and `gaugeFixedKernel_eq_bot` in degree
-zero). If its divisor is a single point, the two bounds agree: every kernel element is a
-covariant translation (`range_covariantTranslationLinearMap_of_card_eq_one`), and the kernel has
-real dimension two (`finrank_gaugeFixedKernel_eq_two_of_card_eq_one`), the dimension of
-`Sym¹ ℂ = ℂ`. The degree-one framed forms are `range_covariantTranslationLinearMap` and
-`finrank_gaugeFixedKernel_eq_two`.
+*Degrees zero and one.* If the section has no zeros, the kernel vanishes
+({forward (full := TauCeti.Vortex.gaugeFixedKernel_eq_bot_of_forall_sectionValue_ne_zero)}`gaugeFixedKernel_eq_bot_of_forall_sectionValue_ne_zero`,
+in terms of an empty zero divisor
+{forward (full := TauCeti.Vortex.gaugeFixedKernel_eq_bot_of_isZeroMultiplicity_zero)}`gaugeFixedKernel_eq_bot_of_isZeroMultiplicity_zero`,
+and {forward (full := TauCeti.Vortex.gaugeFixedKernel_eq_bot)}`gaugeFixedKernel_eq_bot` in degree
+zero). If its divisor is a single point, the two bounds agree: every kernel element is a covariant
+translation
+({forward (full := TauCeti.Vortex.range_covariantTranslationLinearMap_of_card_eq_one)}`range_covariantTranslationLinearMap_of_card_eq_one`),
+and the kernel has real dimension two
+({forward (full := TauCeti.Vortex.finrank_gaugeFixedKernel_eq_two_of_card_eq_one)}`finrank_gaugeFixedKernel_eq_two_of_card_eq_one`),
+the dimension of $`\operatorname{Sym}^1 \mathbb{C} = \mathbb{C}`. The degree-one framed forms are
+{forward (full := TauCeti.Vortex.range_covariantTranslationLinearMap)}`range_covariantTranslationLinearMap`
+and
+{forward (full := TauCeti.Vortex.finrank_gaugeFixedKernel_eq_two)}`finrank_gaugeFixedKernel_eq_two`.
 
-**The dimension `2 |D|` and the principal-part isomorphism.** For a smooth field, every single
-pole of `δα / α` is realized: for each zero `a` of `α`, each order `j` below its multiplicity and
-each `c ∈ ℂ` there is a smooth kernel element with `δα / α = c / (w - a)^(j+1) + ξ`, `ξ` smooth
-(`TauCeti.Vortex.exists_gaugeFixedOperator_eq_zero_sectionValue_eq_mul_div_pow_add`). Taking
-`c ∈ {1, i}` gives `2 |D|` smooth kernel elements, and they are linearly independent: in a
+*The dimension $`2 |D|` and the principal-part isomorphism.* For a smooth field, every single pole
+of $`\delta\alpha / \alpha` is realized: for each zero $`a` of $`\alpha`, each order $`j` below its
+multiplicity and each $`c \in \mathbb{C}` there is a smooth kernel element with
+$`\delta\alpha / \alpha = c / (w - a)^{j+1} + \xi`, $`\xi` smooth
+({name}`TauCeti.Vortex.exists_gaugeFixedOperator_eq_zero_sectionValue_eq_mul_div_pow_add`). Taking
+$`c \in \{1, i\}` gives $`2 |D|` smooth kernel elements, and they are linearly independent: in a
 vanishing real combination the polar terms sum to a continuous function off the zeros, so their
-coefficients vanish (`TauCeti.eq_zero_of_sum_div_sub_pow_eq`). With the upper bound `2 |D|` on
-`gaugeFixedKernel x`, these smooth kernel elements span the whole `C²` kernel, so every element of
-`gaugeFixedKernel x` is smooth (`contDiff_of_mem_gaugeFixedKernel`), `gaugeFixedKernel x` has real
-dimension `2 |D|` (`finrank_gaugeFixedKernel_eq_two_mul_card`) and `2m` at a smooth framed
-degree-`m` vortex (`finrank_gaugeFixedKernel_eq_two_mul`), and the injective map
-`principalPartMap` is a real-linear isomorphism `gaugeFixedKernel x ≃ₗ[ℝ] (Multiset.ToType D → ℂ)`
-(`principalPartEquiv`) realizing every principal-part datum by a smooth kernel element
-(`exists_contDiff_gaugeFixedOperator_eq_zero_principalPart_eq`). This holds in every degree,
-collisions of zeros included.
+coefficients vanish ({name}`TauCeti.eq_zero_of_sum_div_sub_pow_eq`). With the upper bound $`2 |D|`
+on {forward_lean (ns := TauCeti.Vortex)}`gaugeFixedKernel x`, these smooth kernel elements span the
+whole $`C^2` kernel, so every element of {forward_lean (ns := TauCeti.Vortex)}`gaugeFixedKernel x`
+is smooth
+({forward (full := TauCeti.Vortex.contDiff_of_mem_gaugeFixedKernel)}`contDiff_of_mem_gaugeFixedKernel`),
+{forward_lean (ns := TauCeti.Vortex)}`gaugeFixedKernel x` has real dimension $`2 |D|`
+({forward (full := TauCeti.Vortex.finrank_gaugeFixedKernel_eq_two_mul_card)}`finrank_gaugeFixedKernel_eq_two_mul_card`)
+and $`2m` at a smooth framed degree-$`m` vortex
+({forward (full := TauCeti.Vortex.finrank_gaugeFixedKernel_eq_two_mul)}`finrank_gaugeFixedKernel_eq_two_mul`),
+and the injective map {forward_lean (ns := TauCeti.Vortex)}`principalPartMap` is a real-linear
+isomorphism
+{forward_lean (ns := TauCeti.Vortex)}`gaugeFixedKernel x ≃ₗ[ℝ] (Multiset.ToType D → ℂ)`
+({forward (full := TauCeti.Vortex.principalPartEquiv)}`principalPartEquiv`) realizing every
+principal-part datum by a smooth kernel element
+({forward (full := TauCeti.Vortex.exists_contDiff_gaugeFixedOperator_eq_zero_principalPart_eq)}`exists_contDiff_gaugeFixedOperator_eq_zero_principalPart_eq`).
+This holds in every degree, collisions of zeros included.
 
 ## Main results
 
-* `TauCeti.Vortex.finiteDimensional_of_gaugeFixedOperator_eq_zero` and
-  `TauCeti.Vortex.finrank_le_two_mul_card_of_gaugeFixedOperator_eq_zero`: a space of `C²`
-  square-integrable kernel elements is finite dimensional, of dimension at most `2 |D|`.
-* `TauCeti.Vortex.finiteDimensional_of_tendsto_sectionValue_mul_inv_pow` and
-  `TauCeti.Vortex.finrank_le_two_mul_of_tendsto_sectionValue_mul_inv_pow`: the same for a vortex
-  framed in degree `m`, with bound `2m`.
-* `TauCeti.Vortex.two_le_finrank_gaugeFixedKernel_of_sectionValue_eq_zero` and
-  `TauCeti.Vortex.two_le_finrank_gaugeFixedKernel`: `2 ≤ dim_ℝ ker L_x` when the section has a
-  zero, in particular at a framed vortex of positive degree.
-* `TauCeti.Vortex.gaugeFixedKernel_eq_bot_of_forall_sectionValue_ne_zero`,
-  `TauCeti.Vortex.gaugeFixedKernel_eq_bot_of_isZeroMultiplicity_zero` and
-  `TauCeti.Vortex.gaugeFixedKernel_eq_bot`: the kernel vanishes when the section has no zeros,
-  in particular in degree zero.
-* `TauCeti.Vortex.range_covariantTranslationLinearMap_of_card_eq_one`,
-  `TauCeti.Vortex.finrank_gaugeFixedKernel_eq_two_of_card_eq_one`,
-  `TauCeti.Vortex.range_covariantTranslationLinearMap` and
-  `TauCeti.Vortex.finrank_gaugeFixedKernel_eq_two`: for a single zero, in particular in degree
-  one, the kernel consists exactly of the covariant translations and has real dimension two.
-* `TauCeti.Vortex.finrank_gaugeFixedKernel_eq_two_mul_card` and
-  `TauCeti.Vortex.finrank_gaugeFixedKernel_eq_two_mul`: at a smooth field the kernel has real
-  dimension `2 |D|`, and `2m` in the framed degree-`m` case.
-* `TauCeti.Vortex.contDiff_of_mem_gaugeFixedKernel`: every `y ∈ gaugeFixedKernel x` at a smooth
-  field is smooth.
-* `TauCeti.Vortex.principalPartEquiv` and
-  `TauCeti.Vortex.exists_contDiff_gaugeFixedOperator_eq_zero_principalPart_eq`: at a smooth field,
-  the principal-part map is a real-linear isomorphism
-  `gaugeFixedKernel x ≃ₗ[ℝ] (Multiset.ToType D → ℂ)` realized by smooth kernel elements.
+* {forward}`TauCeti.Vortex.finiteDimensional_of_gaugeFixedOperator_eq_zero` and
+  {forward}`TauCeti.Vortex.finrank_le_two_mul_card_of_gaugeFixedOperator_eq_zero`: a space of $`C^2`
+  square-integrable kernel elements is finite dimensional, of dimension at most $`2 |D|`.
+* {forward}`TauCeti.Vortex.finiteDimensional_of_tendsto_sectionValue_mul_inv_pow` and
+  {forward}`TauCeti.Vortex.finrank_le_two_mul_of_tendsto_sectionValue_mul_inv_pow`: the same for a
+  vortex framed in degree $`m`, with bound $`2m`.
+* {forward}`TauCeti.Vortex.two_le_finrank_gaugeFixedKernel_of_sectionValue_eq_zero` and
+  {forward}`TauCeti.Vortex.two_le_finrank_gaugeFixedKernel`: $`2 \le \dim_{\mathbb{R}} \ker L_x`
+  when the section has a zero, in particular at a framed vortex of positive degree.
+* {forward}`TauCeti.Vortex.gaugeFixedKernel_eq_bot_of_forall_sectionValue_ne_zero`,
+  {forward}`TauCeti.Vortex.gaugeFixedKernel_eq_bot_of_isZeroMultiplicity_zero` and
+  {forward}`TauCeti.Vortex.gaugeFixedKernel_eq_bot`: the kernel vanishes when the section has no
+  zeros, in particular in degree zero.
+* {forward}`TauCeti.Vortex.range_covariantTranslationLinearMap_of_card_eq_one`,
+  {forward}`TauCeti.Vortex.finrank_gaugeFixedKernel_eq_two_of_card_eq_one`,
+  {forward}`TauCeti.Vortex.range_covariantTranslationLinearMap` and
+  {forward}`TauCeti.Vortex.finrank_gaugeFixedKernel_eq_two`: for a single zero, in particular in
+  degree one, the kernel consists exactly of the covariant translations and has real dimension two.
+* {forward}`TauCeti.Vortex.finrank_gaugeFixedKernel_eq_two_mul_card` and
+  {forward}`TauCeti.Vortex.finrank_gaugeFixedKernel_eq_two_mul`: at a smooth field the kernel has
+  real dimension $`2 |D|`, and $`2m` in the framed degree-$`m` case.
+* {forward}`TauCeti.Vortex.contDiff_of_mem_gaugeFixedKernel`: every
+  {forward_lean (ns := TauCeti.Vortex)}`y ∈ gaugeFixedKernel x` at a smooth field is smooth.
+* {forward}`TauCeti.Vortex.principalPartEquiv` and
+  {forward}`TauCeti.Vortex.exists_contDiff_gaugeFixedOperator_eq_zero_principalPart_eq`: at a smooth
+  field, the principal-part map is a real-linear isomorphism
+  {forward_lean (ns := TauCeti.Vortex)}`gaugeFixedKernel x ≃ₗ[ℝ] (Multiset.ToType D → ℂ)`
+  realized by smooth kernel elements.
 
 ## References
 
-* T. M. Samols, *Vortex scattering*, Comm. Math. Phys. 145 (1992), 149–179.
-* A. Jaffe and C. H. Taubes, *Vortices and Monopoles*, Progress in Physics 2, Birkhäuser, 1980,
+* T. M. Samols, _Vortex scattering_, Comm. Math. Phys. 145 (1992), 149–179.
+* A. Jaffe and C. H. Taubes, _Vortices and Monopoles_, Progress in Physics 2, Birkhäuser, 1980,
   Chapter III.
 -/
 
@@ -122,8 +145,8 @@ variable {μ : Measure ℂ} [μ.IsAddHaarMeasure] {x : ℂ → EuclideanSpace �
   {D : Multiset ℂ} {V : Submodule ℝ (ℂ → EuclideanSpace ℝ (Fin 4))}
 
 omit [μ.IsAddHaarMeasure] in
-/-- A `C²` kernel element of `L_x` has `C²` components and satisfies the holomorphicity rows of
-the linearized equation, which are the last two rows of `L_x y = 0`. -/
+/-- A $`C^2` kernel element of $`L_x` has $`C^2` components and satisfies the holomorphicity rows of
+the linearized equation, which are the last two rows of $`L_x y = 0`. -/
 private theorem forall_mem_linearizedEquation_eq_zero
     (hV : ∀ y ∈ V, ContDiff ℝ 2 y ∧ MemLp y 2 μ ∧ ∀ w, gaugeFixedOperator x y w = 0) :
     ∀ y ∈ V, ContDiff ℝ 2 (fun w ↦ y w 0) ∧ ContDiff ℝ 2 (fun w ↦ y w 1) ∧
@@ -139,10 +162,11 @@ private theorem forall_mem_linearizedEquation_eq_zero
   · rw [← gaugeFixedOperator_apply_three, hker w, PiLp.zero_apply]
 
 omit [μ.IsAddHaarMeasure] in
-/-- **Decomposition of the kernel.** At a `C²` field satisfying the holomorphicity rows
-`∂bar_a α = 0`, every element of a space `V` of `C²` solutions of `L_x y = 0` has section variation
-`δα = α G + e^ν H` with `G` continuous and `H` entire, where `∂bar ν = (b₂ - i b₁) / 2`. This is the
-hypothesis of `principalPartMap`. -/
+/-- *Decomposition of the kernel.* At a $`C^2` field satisfying the holomorphicity rows
+$`\partial\operatorname{bar}_a(\alpha) = 0`, every element of a space {lean}`V` of $`C^2` solutions
+of $`L_x y = 0` has section variation $`\delta\alpha = \alpha G + e^{\nu} H` with $`G` continuous
+and $`H` entire, where $`\partial\operatorname{bar}(\nu) = (b_2 - i(b_1)) / 2`. This is the
+hypothesis of {name}`principalPartMap`. -/
 theorem exists_decomposition_of_gaugeFixedOperator_eq_zero (hx : ContDiff ℝ 2 x)
     (hhol : ∀ w, equation x w 1 = 0 ∧ equation x w 2 = 0) {ν : ℂ → ℂ}
     (hν : Differentiable ℝ ν)
@@ -158,8 +182,8 @@ theorem exists_decomposition_of_gaugeFixedOperator_eq_zero (hx : ContDiff ℝ 2 
     ((hi 2).differentiable (by simp)) ((hi 3).differentiable (by simp)) hhol hν hνeq h₁ h₂ h₃ h₄ h₅
   exact ⟨G, hG.continuous, H, hH, hGH⟩
 
-/-- Injectivity of `principalPartMap` on any space `V` of `C²` square-integrable kernel elements,
-requiring only real differentiability of the integrating factor `ν`. -/
+/-- Injectivity of {name}`principalPartMap` on any space {lean}`V` of $`C^2` square-integrable
+kernel elements, requiring only real differentiability of the integrating factor {lean}`ν`. -/
 private theorem principalPartMap_injective_of_gaugeFixedOperator_eq_zero (hx : ContDiff ℝ 2 x)
     (hhol : ∀ w, equation x w 1 = 0 ∧ equation x w 2 = 0)
     (hlim : Tendsto (fun w ↦ 4 * (x w 2 ^ 2 + x w 3 ^ 2)) (cocompact ℂ) (𝓝 1))
@@ -188,9 +212,9 @@ private theorem principalPartMap_injective_of_gaugeFixedOperator_eq_zero (hx : C
     fun y hy η hη hyη ↦ eq_zero_of_gaugeFixedOperator_eq_zero_of_sectionValue_eq_mul_of_tendsto
       (hx.of_le one_le_two) hhol hlim (hV y hy).1.continuous (hV y hy).2.1 (hV y hy).2.2 hη hyη
 
-/-- **The principal-part map on the kernel.** For a space `V` of `C²` square-integrable kernel
-elements, the principal-part map `TauCeti.Vortex.principalPartMap` gives an injective real-linear
-map from `V` to `ℂ^|D|`. -/
+/-- *The principal-part map on the kernel.* For a space {lean}`V` of $`C^2` square-integrable kernel
+elements, the principal-part map {name}`TauCeti.Vortex.principalPartMap` gives an injective
+real-linear map from {lean}`V` to $`\mathbb{C}^{|D|}`. -/
 private theorem exists_injective_linearMap (hx : ContDiff ℝ 2 x)
     (hhol : ∀ w, equation x w 1 = 0 ∧ equation x w 2 = 0)
     (hlim : Tendsto (fun w ↦ 4 * (x w 2 ^ 2 + x w 3 ^ 2)) (cocompact ℂ) (𝓝 1))
@@ -203,9 +227,9 @@ private theorem exists_injective_linearMap (hx : ContDiff ℝ 2 x)
   exact ⟨_, principalPartMap_injective_of_gaugeFixedOperator_eq_zero hx hhol hlim hD
     (hν.differentiable (by norm_num)) hνeq hV⟩
 
-/-- **Kernel elements of the gauge-fixed operator form a finite-dimensional space.** Let `x` be a
-`C²` field with vanishing holomorphicity rows and `|α|² → 1` at infinity. Then every real vector
-space of `C²` square-integrable solutions of `L_x y = 0` is finite dimensional. -/
+/-- *Kernel elements of the gauge-fixed operator form a finite-dimensional space.* Let {lean}`x` be
+a $`C^2` field with vanishing holomorphicity rows and $`|\alpha|^2 \to 1` at infinity. Then every
+real vector space of $`C^2` square-integrable solutions of $`L_x y = 0` is finite dimensional. -/
 theorem finiteDimensional_of_gaugeFixedOperator_eq_zero (hx : ContDiff ℝ 2 x)
     (hhol : ∀ w, equation x w 1 = 0 ∧ equation x w 2 = 0)
     (hlim : Tendsto (fun w ↦ 4 * (x w 2 ^ 2 + x w 3 ^ 2)) (cocompact ℂ) (𝓝 1))
@@ -216,10 +240,10 @@ theorem finiteDimensional_of_gaugeFixedOperator_eq_zero (hx : ContDiff ℝ 2 x)
   obtain ⟨Φ, hΦ⟩ := exists_injective_linearMap hx hhol hlim hD hV
   exact FiniteDimensional.of_injective Φ hΦ
 
-/-- **The kernel of the gauge-fixed operator at a vortex has dimension at most `2 |D|`.** Let `x`
-be a `C²` field with vanishing holomorphicity rows and `|α|² → 1` at infinity, whose section has
-zero divisor `D`. Then every real vector space of `C²` square-integrable solutions of `L_x y = 0`
-has dimension at most twice the degree of `D`. -/
+/-- *The kernel of the gauge-fixed operator at a vortex has dimension at most $`2 |D|`.* Let
+{lean}`x` be a $`C^2` field with vanishing holomorphicity rows and $`|\alpha|^2 \to 1` at infinity,
+whose section has zero divisor {lean}`D`. Then every real vector space of $`C^2` square-integrable
+solutions of $`L_x y = 0` has dimension at most twice the degree of {lean}`D`. -/
 theorem finrank_le_two_mul_card_of_gaugeFixedOperator_eq_zero (hx : ContDiff ℝ 2 x)
     (hhol : ∀ w, equation x w 1 = 0 ∧ equation x w 2 = 0)
     (hlim : Tendsto (fun w ↦ 4 * (x w 2 ^ 2 + x w 3 ^ 2)) (cocompact ℂ) (𝓝 1))
@@ -231,9 +255,10 @@ theorem finrank_le_two_mul_card_of_gaugeFixedOperator_eq_zero (hx : ContDiff ℝ
   rw [Module.finrank_pi_fintype, Finset.sum_const, Complex.finrank_real_complex, smul_eq_mul,
     Finset.card_univ, Multiset.card_coe, mul_comm]
 
-/-- **Kernel elements at a framed vortex form a finite-dimensional space.** At a `C²` field with
-vanishing holomorphicity rows and the degree-`m` end framing `α(z) (z / |z|)⁻ᵐ → 1`, every real
-vector space of `C²` square-integrable solutions of `L_x y = 0` is finite dimensional. -/
+/-- *Kernel elements at a framed vortex form a finite-dimensional space.* At a $`C^2` field with
+vanishing holomorphicity rows and the degree-{lean}`m` end framing
+$`\alpha(z) (z / |z|)^{-m} \to 1`, every real vector space of $`C^2` square-integrable solutions of
+$`L_x y = 0` is finite dimensional. -/
 theorem finiteDimensional_of_tendsto_sectionValue_mul_inv_pow {m : ℕ} (hx : ContDiff ℝ 2 x)
     (hhol : ∀ w, equation x w 1 = 0 ∧ equation x w 2 = 0)
     (hframe : Tendsto (fun z ↦ sectionValue x z * ((z / (‖z‖ : ℂ)) ^ m)⁻¹) (cocompact ℂ) (𝓝 1))
@@ -248,10 +273,11 @@ theorem finiteDimensional_of_tendsto_sectionValue_mul_inv_pow {m : ℕ} (hx : Co
         (hx.of_le (by norm_num)) hhol (tendsto_normSq_of_tendsto_sectionValue_mul_inv_pow hframe)
         (hV y hy).1.continuous (hV y hy).2.1 (hV y hy).2.2 hη hyη
 
-/-- **The kernel of the gauge-fixed operator at a framed vortex has dimension at most `2m`.** At a
-`C²` field with vanishing holomorphicity rows and the degree-`m` end framing
-`α(z) (z / |z|)⁻ᵐ → 1`, every real vector space of `C²` square-integrable solutions of
-`L_x y = 0` has dimension at most `2m`, the real dimension of the divisor space `Sym^m ℂ`. -/
+/-- *The kernel of the gauge-fixed operator at a framed vortex has dimension at most $`2m`.* At a
+$`C^2` field with vanishing holomorphicity rows and the degree-{lean}`m` end framing
+$`\alpha(z) (z / |z|)^{-m} \to 1`, every real vector space of $`C^2` square-integrable solutions of
+$`L_x y = 0` has dimension at most $`2m`, the real dimension of the divisor space
+$`\operatorname{Sym}^m \mathbb{C}`. -/
 theorem finrank_le_two_mul_of_tendsto_sectionValue_mul_inv_pow {m : ℕ} (hx : ContDiff ℝ 2 x)
     (hhol : ∀ w, equation x w 1 = 0 ∧ equation x w 2 = 0)
     (hframe : Tendsto (fun z ↦ sectionValue x z * ((z / (‖z‖ : ℂ)) ^ m)⁻¹) (cocompact ℂ) (𝓝 1))
@@ -268,9 +294,9 @@ theorem finrank_le_two_mul_of_tendsto_sectionValue_mul_inv_pow {m : ℕ} (hx : C
 
 /-! ### The kernel in degree zero -/
 
-/-- **The kernel of `L_x` vanishes when the section has no zeros.** At a `C²` field satisfying
+/-- *The kernel of $`L_x` vanishes when the section has no zeros.* At a $`C^2` field satisfying
 the holomorphicity rows of the vortex equation whose section has no zeros and modulus tending to
-one at infinity, the only square-integrable `C²` solution of `L_x y = 0` is zero. -/
+one at infinity, the only square-integrable $`C^2` solution of $`L_x y = 0` is zero. -/
 theorem gaugeFixedKernel_eq_bot_of_forall_sectionValue_ne_zero (hx : ContDiff ℝ 2 x)
     (hhol : ∀ w, equation x w 1 = 0 ∧ equation x w 2 = 0)
     (hlim : Tendsto (fun w ↦ 4 * (x w 2 ^ 2 + x w 3 ^ 2)) (cocompact ℂ) (𝓝 1))
@@ -285,9 +311,9 @@ theorem gaugeFixedKernel_eq_bot_of_forall_sectionValue_ne_zero (hx : ContDiff �
   exact Submodule.finrank_eq_zero.1 (Nat.le_zero.1 (by
     simpa using finrank_le_two_mul_card_of_gaugeFixedOperator_eq_zero hx hhol hlim hD hV))
 
-/-- **The kernel of `L_x` vanishes when the zero divisor is empty.** At a `C²` field satisfying
-the holomorphicity rows of the vortex equation with `|α|² → 1` at infinity, whose section has the
-empty zero divisor, the only square-integrable `C²` solution of `L_x y = 0` is zero. -/
+/-- *The kernel of $`L_x` vanishes when the zero divisor is empty.* At a $`C^2` field satisfying the
+holomorphicity rows of the vortex equation with $`|\alpha|^2 \to 1` at infinity, whose section has
+the empty zero divisor, the only square-integrable $`C^2` solution of $`L_x y = 0` is zero. -/
 theorem gaugeFixedKernel_eq_bot_of_isZeroMultiplicity_zero (hx : ContDiff ℝ 2 x)
     (hhol : ∀ w, equation x w 1 = 0 ∧ equation x w 2 = 0)
     (hlim : Tendsto (fun w ↦ 4 * (x w 2 ^ 2 + x w 3 ^ 2)) (cocompact ℂ) (𝓝 1))
@@ -296,9 +322,9 @@ theorem gaugeFixedKernel_eq_bot_of_isZeroMultiplicity_zero (hx : ContDiff ℝ 2 
   gaugeFixedKernel_eq_bot_of_forall_sectionValue_ne_zero hx hhol hlim fun z h ↦ by
     simpa using (hD.pos_iff (z := z)).2 h
 
-/-- **The kernel of `L_x` vanishes in degree zero.** At a `C²` field satisfying the holomorphicity
+/-- *The kernel of $`L_x` vanishes in degree zero.* At a $`C^2` field satisfying the holomorphicity
 rows of the vortex equation whose section tends to one at infinity, the only square-integrable
-`C²` solution of `L_x y = 0` is zero. -/
+$`C^2` solution of $`L_x y = 0` is zero. -/
 theorem gaugeFixedKernel_eq_bot (hx : ContDiff ℝ 2 x)
     (hhol : ∀ z, equation x z 1 = 0 ∧ equation x z 2 = 0)
     (hframe : Tendsto (sectionValue x) (cocompact ℂ) (𝓝 1)) :
@@ -318,9 +344,9 @@ variable (hx : ContDiff ℝ 3 x) (hsol : ∀ z, equation x z = 0)
 
 include hx hsol
 
-/-- **The kernel of `L_x` has real dimension at least two once the section has a zero.** At a
-`C³` vortex whose section has modulus tending to one at infinity and a zero `z₀`, the covariant
-translations span a two-dimensional subspace of `gaugeFixedKernel x`. -/
+/-- *The kernel of $`L_x` has real dimension at least two once the section has a zero.* At a $`C^3`
+vortex whose section has modulus tending to one at infinity and a zero {lean}`z₀`, the covariant
+translations span a two-dimensional subspace of {lean}`gaugeFixedKernel x`. -/
 theorem two_le_finrank_gaugeFixedKernel_of_sectionValue_eq_zero
     (hlim : Tendsto (fun w ↦ 4 * (x w 2 ^ 2 + x w 3 ^ 2)) (cocompact ℂ) (𝓝 1)) {z₀ : ℂ}
     (hz₀ : sectionValue x z₀ = 0) :
@@ -332,10 +358,10 @@ theorem two_le_finrank_gaugeFixedKernel_of_sectionValue_eq_zero
   rw [← finrank_range_covariantTranslationLinearMap (hdx 2) (hdx 3) hlim hz₀]
   exact Submodule.finrank_mono (range_covariantTranslationLinearMap_le hx hsol hlim)
 
-/-- **The kernel of `L_x` for a single zero consists of the covariant translations.** At a `C³`
-vortex whose section has modulus tending to one at infinity and a zero divisor `D` of degree one,
-the square-integrable `C²` solutions of `L_x y = 0` are exactly the covariant translations
-`y_v`, `v ∈ ℂ`. -/
+/-- *The kernel of $`L_x` for a single zero consists of the covariant translations.* At a $`C^3`
+vortex whose section has modulus tending to one at infinity and a zero divisor {lean}`D` of degree
+one, the square-integrable $`C^2` solutions of $`L_x y = 0` are exactly the covariant translations
+$`y_v`, $`v \in \mathbb{C}`. -/
 theorem range_covariantTranslationLinearMap_of_card_eq_one
     (hlim : Tendsto (fun w ↦ 4 * (x w 2 ^ 2 + x w 3 ^ 2)) (cocompact ℂ) (𝓝 1))
     (hD : IsZeroMultiplicity (sectionValue x) fun z ↦ D.count z) (hcard : Multiset.card D = 1) :
@@ -353,8 +379,8 @@ theorem range_covariantTranslationLinearMap_of_card_eq_one
   simpa [hcard] using
     finrank_le_two_mul_card_of_gaugeFixedOperator_eq_zero (hx.of_le (by norm_num)) hhol hlim hD hV
 
-/-- **The kernel of `L_x` for a single zero has real dimension two**, under the hypotheses of
-`TauCeti.Vortex.range_covariantTranslationLinearMap_of_card_eq_one`. -/
+/-- *The kernel of $`L_x` for a single zero has real dimension two*, under the hypotheses of
+{name}`TauCeti.Vortex.range_covariantTranslationLinearMap_of_card_eq_one`. -/
 theorem finrank_gaugeFixedKernel_eq_two_of_card_eq_one
     (hlim : Tendsto (fun w ↦ 4 * (x w 2 ^ 2 + x w 3 ^ 2)) (cocompact ℂ) (𝓝 1))
     (hD : IsZeroMultiplicity (sectionValue x) fun z ↦ D.count z) (hcard : Multiset.card D = 1) :
@@ -366,7 +392,8 @@ theorem finrank_gaugeFixedKernel_eq_two_of_card_eq_one
     finrank_range_covariantTranslationLinearMap (hdx 2) (hdx 3) hlim
       (hD.pos_iff.1 (Multiset.count_pos.2 hz₀))]
 
-/-- The zero divisor of a `C³` vortex with the degree-`m` end framing, as a point of `Sym ℂ m`. -/
+/-- The zero divisor of a $`C^3` vortex with the degree-{lean}`m` end framing, as a point of
+{lean}`Sym ℂ m`. -/
 private theorem exists_sym_isZeroMultiplicity {m : ℕ}
     (hframe : Tendsto (fun z ↦ sectionValue x z * ((z / (‖z‖ : ℂ)) ^ m)⁻¹) (cocompact ℂ) (𝓝 1)) :
     ∃ D : Sym ℂ m, IsZeroMultiplicity (sectionValue x) fun z ↦ (D : Multiset ℂ).count z := by
@@ -375,7 +402,7 @@ private theorem exists_sym_isZeroMultiplicity {m : ℕ}
     ((hxi 2).differentiable (by norm_num)) ((hxi 3).differentiable (by norm_num))
     (fun w ↦ by simp [hsol w]) hframe
 
-/-- **The kernel of `L_x` has real dimension at least two** at a `C³` framed vortex of positive
+/-- *The kernel of $`L_x` has real dimension at least two* at a $`C^3` framed vortex of positive
 degree. -/
 theorem two_le_finrank_gaugeFixedKernel {m : ℕ}
     (hframe : Tendsto (fun z ↦ sectionValue x z * ((z / (‖z‖ : ℂ)) ^ m)⁻¹) (cocompact ℂ) (𝓝 1))
@@ -391,9 +418,9 @@ variable (hframe : Tendsto (fun z ↦ sectionValue x z * (z / (‖z‖ : ℂ))�
 
 include hframe
 
-/-- **The kernel of `L_x` in degree one consists of the covariant translations.** At a `C³`
-vortex with the degree-one end framing `α (z / |z|)⁻¹ → 1`, the square-integrable `C²` solutions
-of `L_x y = 0` are exactly the covariant translations `y_v`, `v ∈ ℂ`. -/
+/-- *The kernel of $`L_x` in degree one consists of the covariant translations.* At a $`C^3` vortex
+with the degree-one end framing $`\alpha (z / |z|)^{-1} \to 1`, the square-integrable $`C^2`
+solutions of $`L_x y = 0` are exactly the covariant translations $`y_v`, $`v \in \mathbb{C}`. -/
 theorem range_covariantTranslationLinearMap :
     LinearMap.range (covariantTranslationLinearMap x) = gaugeFixedKernel x := by
   have hframe₁ : Tendsto (fun z ↦ sectionValue x z * ((z / (‖z‖ : ℂ)) ^ 1)⁻¹) (cocompact ℂ)
@@ -403,8 +430,8 @@ theorem range_covariantTranslationLinearMap :
   exact range_covariantTranslationLinearMap_of_card_eq_one hx hsol
     (tendsto_normSq_of_tendsto_sectionValue_mul_inv_pow hframe₁) hD D.property
 
-/-- **The kernel of `L_x` in degree one has real dimension two**, the dimension of
-`Sym¹ ℂ = ℂ`. -/
+/-- *The kernel of $`L_x` in degree one has real dimension two*, the dimension of
+$`\operatorname{Sym}^1 \mathbb{C} = \mathbb{C}`. -/
 theorem finrank_gaugeFixedKernel_eq_two : finrank ℝ (gaugeFixedKernel x) = 2 := by
   have hframe₁ : Tendsto (fun z ↦ sectionValue x z * ((z / (‖z‖ : ℂ)) ^ 1)⁻¹) (cocompact ℂ)
       (𝓝 1) := by
@@ -415,9 +442,9 @@ theorem finrank_gaugeFixedKernel_eq_two : finrank ℝ (gaugeFixedKernel x) = 2 :
 
 end Translations
 
-/-! ### The real dimension `2 |D|` and the principal-part isomorphism -/
+/-! ### The real dimension $`2 |D|` and the principal-part isomorphism -/
 
-/-- The real subspace of smooth square-integrable solutions of `L_x y = 0`. -/
+/-- The real subspace of smooth square-integrable solutions of $`L_x y = 0`. -/
 private def smoothGaugeFixedKernel (x : ℂ → EuclideanSpace ℝ (Fin 4)) :
     Submodule ℝ (ℂ → EuclideanSpace ℝ (Fin 4)) where
   carrier := {y | ContDiff ℝ ∞ y ∧ MemLp y 2 volume ∧ ∀ z, gaugeFixedOperator x y z = 0}
@@ -440,20 +467,22 @@ variable (hx : ContDiff ℝ ∞ x) (hhol : ∀ w, equation x w 1 = 0 ∧ equatio
 
 include hx hhol hlim hD
 
-/-- For a point `⟨a, j⟩` of the divisor `D` and `c ∈ ℂ`, a smooth kernel element of `L_x` whose
-section variation is `δα = α (c / (w - a)^(j+1) + ξ)` off `a`, for a continuous function `ξ`. -/
+/-- For a point $`\langle a, j\rangle` of the divisor {lean}`D` and $`c \in \mathbb{C}`, a smooth
+kernel element of $`L_x` whose section variation is
+$`\delta\alpha = \alpha (c / (w - a)^{j+1} + \xi)` off $`a`, for a continuous function $`\xi`. -/
 private theorem exists_mem_smoothGaugeFixedKernel_sectionValue_eq (i : D.ToType) (c : ℂ) :
     ∃ y ∈ smoothGaugeFixedKernel x, ∃ ξ : ℂ → ℂ, Continuous ξ ∧ ∀ w, w ≠ i.1 →
       sectionValue y w = sectionValue x w * (c / (w - i.1) ^ ((i.2 : ℕ) + 1) + ξ w) := by
   obtain ⟨y, hy, hys, ξ, hξ, hyξ⟩ := exists_mem_gaugeFixedKernel_sectionValue_eq hx hhol hlim hD i c
   exact ⟨y, ⟨hys, (mem_gaugeFixedKernel.1 hy).2⟩, ξ, hξ, hyξ⟩
 
-/-- **Smooth kernel elements with independent principal parts.** Choose, for each point `⟨a, j⟩` of
-`D` and each `c ∈ {1, i}`, a smooth kernel element of `L_x` with
-`δα / α = c / (w - a)^(j+1) + ξ`, `ξ` continuous. These `2 |D|` kernel elements are linearly
-independent over `ℝ`: in a vanishing real combination, the polar terms at each point `a` of `D`
-form a polynomial in `(w - a)⁻¹` without constant term that agrees near `a` with a function
-continuous at `a`, so its coefficients vanish (`TauCeti.eq_zero_of_sum_div_sub_pow_eq`). -/
+/-- *Smooth kernel elements with independent principal parts.* Choose, for each point
+$`\langle a, j\rangle` of {lean}`D` and each $`c \in \{1, i\}`, a smooth kernel element of $`L_x`
+with $`\delta\alpha / \alpha = c / (w - a)^{j+1} + \xi`, $`\xi` continuous. These $`2 |D|` kernel
+elements are linearly independent over $`\mathbb{R}`: in a vanishing real combination, the polar
+terms at each point $`a` of {lean}`D` form a polynomial in $`(w - a)^{-1}` without constant term
+that agrees near $`a` with a function continuous at $`a`, so its coefficients vanish
+({name}`TauCeti.eq_zero_of_sum_div_sub_pow_eq`). -/
 private theorem exists_linearIndependent :
     ∃ f : D.ToType × Fin 2 → smoothGaugeFixedKernel x, LinearIndependent ℝ f := by
   choose y hy ξ hξ hyξ using fun p : D.ToType × Fin 2 ↦
@@ -487,11 +516,11 @@ private theorem exists_linearIndependent :
   rw [key] at h0
   exact eq_neg_of_add_eq_zero_left ((mul_eq_zero.1 h0).resolve_left hαw)
 
-/-- **The smooth kernel of `L_x` has real dimension at least `2 |D|`.** At a smooth field with
-vanishing holomorphicity rows and `|α|² → 1` at infinity, whose section has zero divisor `D`, the
-smooth kernel elements with prescribed single poles of
-`TauCeti.Vortex.exists_gaugeFixedOperator_eq_zero_sectionValue_eq_mul_div_pow_add` span a subspace
-of `smoothGaugeFixedKernel x` of real dimension `2 |D|`. -/
+/-- *The smooth kernel of $`L_x` has real dimension at least $`2 |D|`.* At a smooth field with
+vanishing holomorphicity rows and $`|\alpha|^2 \to 1` at infinity, whose section has zero divisor
+{lean}`D`, the smooth kernel elements with prescribed single poles of
+{name}`TauCeti.Vortex.exists_gaugeFixedOperator_eq_zero_sectionValue_eq_mul_div_pow_add` span a
+subspace of {lean}`smoothGaugeFixedKernel x` of real dimension $`2 |D|`. -/
 private theorem two_mul_card_le_finrank_smoothGaugeFixedKernel :
     2 * Multiset.card D ≤ finrank ℝ (smoothGaugeFixedKernel x) := by
   have := finiteDimensional_of_gaugeFixedOperator_eq_zero (μ := volume) (hx.of_le (by simp))
@@ -499,7 +528,8 @@ private theorem two_mul_card_le_finrank_smoothGaugeFixedKernel :
   obtain ⟨f, hf⟩ := exists_linearIndependent hx hhol hlim hD
   simpa [Multiset.card_coe, mul_comm] using hf.fintype_card_le_finrank
 
-/-- At a smooth field with `∂bar_a α = 0` and `|α|² → 1`, the `C^∞` and `C²` kernels coincide. -/
+/-- At a smooth field with $`\partial\operatorname{bar}_a(\alpha) = 0` and $`|\alpha|^2 \to 1`, the
+$`C^{\infty}` and $`C^2` kernels coincide. -/
 private theorem smoothGaugeFixedKernel_eq_gaugeFixedKernel :
     smoothGaugeFixedKernel x = gaugeFixedKernel x := by
   have hV (y : ℂ → EuclideanSpace ℝ (Fin 4)) (hy : y ∈ gaugeFixedKernel x) :=
@@ -509,11 +539,11 @@ private theorem smoothGaugeFixedKernel_eq_gaugeFixedKernel :
     ((finrank_le_two_mul_card_of_gaugeFixedOperator_eq_zero (hx.of_le (by simp)) hhol hlim
       hD hV).trans (two_mul_card_le_finrank_smoothGaugeFixedKernel hx hhol hlim hD))
 
-/-- **The kernel of `L_x` has real dimension `2 |D|`.** Let `x` be a smooth field with vanishing
-holomorphicity rows `∂bar_a α = 0` and `|α|² → 1` at infinity, whose section has zero divisor
-`D`. Then the `C²` square-integrable kernel of the gauge-fixed operator `L_x` has real dimension
-twice the degree of `D`, the real dimension of the space of principal parts of `δα / α` at the
-zeros of `α`. -/
+/-- *The kernel of $`L_x` has real dimension $`2 |D|`.* Let {lean}`x` be a smooth field with
+vanishing holomorphicity rows $`\partial\operatorname{bar}_a(\alpha) = 0` and $`|\alpha|^2 \to 1` at
+infinity, whose section has zero divisor {lean}`D`. Then the $`C^2` square-integrable kernel of the
+gauge-fixed operator $`L_x` has real dimension twice the degree of {lean}`D`, the real dimension of
+the space of principal parts of $`\delta\alpha / \alpha` at the zeros of $`\alpha`. -/
 theorem finrank_gaugeFixedKernel_eq_two_mul_card :
     finrank ℝ (gaugeFixedKernel x) = 2 * Multiset.card D := by
   refine (finrank_le_two_mul_card_of_gaugeFixedOperator_eq_zero (μ := volume) (hx.of_le (by simp))
@@ -523,11 +553,11 @@ theorem finrank_gaugeFixedKernel_eq_two_mul_card :
 
 end ZeroModes
 
-/-- **The kernel of `L_x` at a framed vortex has real dimension `2m`.** At a smooth field with
-vanishing holomorphicity rows and the degree-`m` end framing `α(z) (z / |z|)⁻ᵐ → 1`, in
-particular at a smooth framed degree-`m` vortex, the `C²` square-integrable kernel of the
-gauge-fixed operator `L_x` has real dimension `2m`, the real dimension of the divisor space
-`Sym^m ℂ`. -/
+/-- *The kernel of $`L_x` at a framed vortex has real dimension $`2m`.* At a smooth field with
+vanishing holomorphicity rows and the degree-{lean}`m` end framing
+$`\alpha(z) (z / |z|)^{-m} \to 1`, in particular at a smooth framed degree-{lean}`m` vortex, the
+$`C^2` square-integrable kernel of the gauge-fixed operator $`L_x` has real dimension $`2m`, the
+real dimension of the divisor space $`\operatorname{Sym}^m \mathbb{C}`. -/
 theorem finrank_gaugeFixedKernel_eq_two_mul {m : ℕ} (hx : ContDiff ℝ ∞ x)
     (hhol : ∀ w, equation x w 1 = 0 ∧ equation x w 2 = 0)
     (hframe : Tendsto (fun z ↦ sectionValue x z * ((z / (‖z‖ : ℂ)) ^ m)⁻¹) (cocompact ℂ) (𝓝 1)) :
@@ -538,9 +568,9 @@ theorem finrank_gaugeFixedKernel_eq_two_mul {m : ℕ} (hx : ContDiff ℝ ∞ x)
   rw [finrank_gaugeFixedKernel_eq_two_mul_card hx hhol
     (tendsto_normSq_of_tendsto_sectionValue_mul_inv_pow hframe) hD, Sym.card_coe]
 
-/-- **Every classical kernel element at a smooth vortex is smooth.** If `x` is smooth with
-`∂bar_a α = 0` and `|α|² → 1` at infinity, then every `y ∈ gaugeFixedKernel x` (assumed only `C²`)
-is smooth (`C^∞`). -/
+/-- *Every classical kernel element at a smooth vortex is smooth.* If {lean}`x` is smooth with
+$`\partial\operatorname{bar}_a(\alpha) = 0` and $`|\alpha|^2 \to 1` at infinity, then every
+{lean}`y ∈ gaugeFixedKernel x` (assumed only $`C^2`) is smooth ($`C^{\infty}`). -/
 theorem contDiff_of_mem_gaugeFixedKernel (hx : ContDiff ℝ ∞ x)
     (hhol : ∀ w, equation x w 1 = 0 ∧ equation x w 2 = 0)
     (hlim : Tendsto (fun w ↦ 4 * (x w 2 ^ 2 + x w 3 ^ 2)) (cocompact ℂ) (𝓝 1))
@@ -551,8 +581,8 @@ theorem contDiff_of_mem_gaugeFixedKernel (hx : ContDiff ℝ ∞ x)
   rw [← smoothGaugeFixedKernel_eq_gaugeFixedKernel hx hhol hlim hD] at hy
   exact hy.1
 
-/-- At a smooth field with `∂bar_a α = 0` and `|α|² → 1`, `principalPartMap` on
-`gaugeFixedKernel x` is bijective. -/
+/-- At a smooth field with $`\partial\operatorname{bar}_a(\alpha) = 0` and $`|\alpha|^2 \to 1`,
+{name}`principalPartMap` on {lean}`gaugeFixedKernel x` is bijective. -/
 private theorem bijective_principalPartMap_gaugeFixedKernel (hx : ContDiff ℝ ∞ x)
     (hhol : ∀ w, equation x w 1 = 0 ∧ equation x w 2 = 0)
     (hlim : Tendsto (fun w ↦ 4 * (x w 2 ^ 2 + x w 3 ^ 2)) (cocompact ℂ) (𝓝 1))
@@ -575,9 +605,10 @@ private theorem bijective_principalPartMap_gaugeFixedKernel (hx : ContDiff ℝ �
       Multiset.card_coe, mul_comm]
   exact ⟨hinj, (LinearMap.injective_iff_surjective_of_finrank_eq_finrank hdim).1 hinj⟩
 
-/-- **The principal-part isomorphism** (Taubes, Samols). At a smooth field `x` satisfying the
-holomorphicity rows `∂bar_a α = 0` with `|α|² → 1` at infinity and zero divisor `D`, the
-principal-part map identifies `gaugeFixedKernel x` real-linearly with `D → ℂ`. -/
+/-- *The principal-part isomorphism* (Taubes, Samols). At a smooth field {lean}`x` satisfying the
+holomorphicity rows $`\partial\operatorname{bar}_a(\alpha) = 0` with $`|\alpha|^2 \to 1` at infinity
+and zero divisor {lean}`D`, the principal-part map identifies {lean}`gaugeFixedKernel x`
+real-linearly with $`D \to \mathbb{C}`. -/
 noncomputable def principalPartEquiv (hx : ContDiff ℝ ∞ x)
     (hhol : ∀ w, equation x w 1 = 0 ∧ equation x w 2 = 0)
     (hlim : Tendsto (fun w ↦ 4 * (x w 2 ^ 2 + x w 3 ^ 2)) (cocompact ℂ) (𝓝 1))
@@ -591,8 +622,8 @@ noncomputable def principalPartEquiv (hx : ContDiff ℝ ∞ x)
         fun _ ↦ mem_gaugeFixedKernel.1))
     (bijective_principalPartMap_gaugeFixedKernel hx hhol hlim hD hν hνeq)
 
-/-- Evaluating `principalPartEquiv` at the point `⟨a, j⟩` of `D` gives
-`principalPart x ν y a j`. -/
+/-- Evaluating {name}`principalPartEquiv` at the point $`\langle a, j\rangle` of {lean}`D` gives
+{forward_lean}`principalPart x ν y a j`. -/
 @[simp]
 theorem principalPartEquiv_apply (hx : ContDiff ℝ ∞ x)
     (hhol : ∀ w, equation x w 1 = 0 ∧ equation x w 2 = 0)
@@ -604,10 +635,11 @@ theorem principalPartEquiv_apply (hx : ContDiff ℝ ∞ x)
     principalPartEquiv hx hhol hlim hD hν hνeq y i = principalPart x ν y i.1 i.2 := by
   rw [principalPartEquiv, LinearEquiv.ofBijective_apply, principalPartMap_apply]
 
-/-- **Every principal-part datum is realized by a smooth kernel element.** Let `x` be a smooth
-field satisfying the holomorphicity rows `∂bar_a α = 0` with `|α|² → 1` at infinity and zero
-divisor `D`, and let `∂bar ν = (b₂ - i b₁) / 2`. For every `p : D → ℂ` there is a smooth
-square-integrable solution `y` of `L_x y = 0` whose principal-part data are `p`. -/
+/-- *Every principal-part datum is realized by a smooth kernel element.* Let {lean}`x` be a smooth
+field satisfying the holomorphicity rows $`\partial\operatorname{bar}_a(\alpha) = 0` with
+$`|\alpha|^2 \to 1` at infinity and zero divisor {lean}`D`, and let
+$`\partial\operatorname{bar}(\nu) = (b_2 - i(b_1)) / 2`. For every $`p : D \to \mathbb{C}` there is
+a smooth square-integrable solution $`y` of $`L_x y = 0` whose principal-part data are {lean}`p`. -/
 theorem exists_contDiff_gaugeFixedOperator_eq_zero_principalPart_eq (hx : ContDiff ℝ ∞ x)
     (hhol : ∀ w, equation x w 1 = 0 ∧ equation x w 2 = 0)
     (hlim : Tendsto (fun w ↦ 4 * (x w 2 ^ 2 + x w 3 ^ 2)) (cocompact ℂ) (𝓝 1))

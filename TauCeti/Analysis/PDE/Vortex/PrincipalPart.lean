@@ -16,65 +16,74 @@ import Mathlib.Analysis.Calculus.IteratedDeriv.Lemmas
 import Mathlib.LinearAlgebra.Complex.FiniteDimensional
 import Mathlib.LinearAlgebra.Dimension.Constructions
 import Mathlib.LinearAlgebra.FiniteDimensional.Lemmas
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Principal parts of holomorphic deformations of a plane vortex
 
-In the coordinates of `TauCeti.Vortex.equation`, a field `x = (b₁, b₂, p, q)` has section
-`α = 2 (p + i q)`, and the two holomorphicity rows of the vortex equation say `∂bar α = c α` with
-`c = (b₂ - i b₁) / 2`. By the Dolbeault lemma on the plane there is a global solution `ν` of
-`∂bar ν = c`, and every such `ν` is an integrating factor: `exp (-ν) α` is entire
-(`TauCeti.Vortex.differentiable_exp_neg_mul_sectionValue`). This is the global similarity
-principle `α = e^ν f`, `f` entire.
+In the coordinates of {name}`TauCeti.Vortex.equation`, a field $`x = (b_1, b_2, p, q)` has section
+$`\alpha = 2 (p + i q)`, and the two holomorphicity rows of the vortex equation say
+$`\partial\operatorname{bar}(\alpha) = c(\alpha)` with $`c = (b_2 - i b_1) / 2`. By the Dolbeault
+lemma on the plane there is a global solution $`\nu` of $`\partial\operatorname{bar}(\nu) = c`, and
+every such $`\nu` is an integrating factor: $`\exp (-\nu) \alpha` is entire
+({forward}`TauCeti.Vortex.differentiable_exp_neg_mul_sectionValue`). This is the global similarity
+principle $`\alpha = e^{\nu} f`, $`f` entire.
 
-A variation `y = (δb, δα)` satisfying the holomorphicity rows of the linearized equation has
-`∂bar δα = c δα + c(δb) α`, where `c(δb) = (δb₂ - i δb₁) / 2`
-(`TauCeti.Vortex.conjWirtingerDeriv_apply_one_sectionValue_of_linearizedEquation_eq_zero`).
-Solving `∂bar G = c(δb)` on the plane, the difference `δα - α G` satisfies the homogeneous
-equation, so (`TauCeti.Vortex.exists_sectionValue_eq_mul_add_exp_mul`)
+A variation $`y = (\delta b, \delta\alpha)` satisfying the holomorphicity rows of the linearized
+equation has $`\partial\operatorname{bar}(\delta\alpha) = c\,\delta\alpha + c(\delta b)\,\alpha`,
+where $`c(\delta b) = (\delta b_2 - i\,\delta b_1) / 2`
+({forward}`TauCeti.Vortex.conjWirtingerDeriv_apply_one_sectionValue_of_linearizedEquation_eq_zero`).
+Solving $`\partial\operatorname{bar}(G) = c(\delta b)` on the plane, the difference
+$`\delta\alpha - \alpha G` satisfies the homogeneous equation, so
+({forward}`TauCeti.Vortex.exists_sectionValue_eq_mul_add_exp_mul`)
 
-`δα = α G + e^ν H`,  `G` of class `Cᵏ`,  `H` entire.
+$`\delta\alpha = \alpha G + e^{\nu} H`,  $`G` of class $`C^k`,  $`H` entire.
 
-Hence `δα / α = G + H / f` is a `Cᵏ` function plus a meromorphic function whose poles lie at the
-zeros of `α`, of order at most their multiplicities. At a zero `a` of multiplicity `n(a)` the
-principal part of `δα / α` is recorded by the derivatives `H⁽ʲ⁾(a)`, `j < n(a)`:
+Hence $`\delta\alpha / \alpha = G + H / f` is a $`C^k` function plus a meromorphic function whose
+poles lie at the zeros of $`\alpha`, of order at most their multiplicities. At a zero $`a` of
+multiplicity $`n(a)` the principal part of $`\delta\alpha / \alpha` is recorded by the derivatives
+$`H^{(j)}(a)`, $`j < n(a)`:
 
 * they do not depend on the decomposition
-  (`TauCeti.Vortex.principalPart_eq_iteratedDeriv`, from
-  `TauCeti.IsZeroMultiplicity.iteratedDeriv_eq_of_eventually_mul_add_mul_eq`);
-* they all vanish exactly when `δα = α η` for a function `η` of class `Cᵏ`, and already when
-  `δα = α η` for a continuous `η` (`TauCeti.Vortex.tfae_exists_sectionValue_eq_mul`).
+  ({forward}`TauCeti.Vortex.principalPart_eq_iteratedDeriv`, from
+  {name}`TauCeti.IsZeroMultiplicity.iteratedDeriv_eq_of_eventually_mul_add_mul_eq`);
+* they all vanish exactly when $`\delta\alpha = \alpha \eta` for a function $`\eta` of class $`C^k`,
+  and already when $`\delta\alpha = \alpha \eta` for a continuous $`\eta`
+  ({forward}`TauCeti.Vortex.tfae_exists_sectionValue_eq_mul`).
 
-For a framed vortex of degree `m` the zeros of `α` have total multiplicity `m`, so these
-derivatives form `m` complex numbers: the values of the real-linear principal-part map
-(`TauCeti.Vortex.principalPartMap`). On a real vector space of such variations in which every
-variation with `δα = α η`, `η` of class `Cᵏ`, is zero, this map is injective
-(`TauCeti.Vortex.principalPartMap_injective`), so the space has real dimension at most `2 m`
-(`TauCeti.Vortex.finiteDimensional_of_forall_sectionValue_eq_mul_eq_zero`,
-`TauCeti.Vortex.finrank_le_two_mul_of_forall_sectionValue_eq_mul_eq_zero`).
+For a framed vortex of degree $`m` the zeros of $`\alpha` have total multiplicity $`m`, so these
+derivatives form $`m` complex numbers: the values of the real-linear principal-part map
+({forward}`TauCeti.Vortex.principalPartMap`). On a real vector space of such variations in which
+every variation with $`\delta\alpha = \alpha \eta`, $`\eta` of class $`C^k`, is zero, this map is
+injective ({forward}`TauCeti.Vortex.principalPartMap_injective`), so the space has real dimension at
+most $`2 m` ({forward}`TauCeti.Vortex.finiteDimensional_of_forall_sectionValue_eq_mul_eq_zero`,
+{forward}`TauCeti.Vortex.finrank_le_two_mul_of_forall_sectionValue_eq_mul_eq_zero`).
 
-The `C²` square-integrable kernel of the gauge-fixed operator `L_x = d₀* ⊕ d₁`
-(`TauCeti.Vortex.gaugeFixedKernel x`) is such a space: rows `2` and `3` of `L_x y = 0` are the
-holomorphicity rows of the linearized equation
-(`TauCeti.Vortex.gaugeFixedKernel_linearizedEquation`), and a kernel element with `δα = α η`, `η`
-of class `C²`, vanishes when `|α| → 1` at infinity
-(`TauCeti.Vortex.eq_zero_of_gaugeFixedOperator_eq_zero_of_sectionValue_eq_mul_of_tendsto`). So at a
-`C²` field satisfying `∂bar_a α = 0` with the degree-`m` end framing, the kernel of `L_x` is finite
-dimensional, of real dimension at most `2 m`
-(`TauCeti.Vortex.finiteDimensional_gaugeFixedKernel`, `TauCeti.Vortex.finrank_gaugeFixedKernel_le`).
-At a framed vortex, `2 m` is the real dimension of the tangent space of the divisor space
-`Sym^m ℂ`; this is the upper bound in the identification of the kernel with that tangent space.
-Surjectivity of the principal-part map, which needs the existence theory of vortices, and the
-comparison of this classical kernel with the kernel of the Sobolev realization of `L_x`, which
-needs elliptic regularity, are not treated here.
+The $`C^2` square-integrable kernel of the gauge-fixed operator $`L_x = d_0^* \oplus d_1`
+({forward_lean}`TauCeti.Vortex.gaugeFixedKernel x`) is such a space: rows $`2` and $`3` of
+$`L_x y = 0` are the holomorphicity rows of the linearized equation
+({forward}`TauCeti.Vortex.gaugeFixedKernel_linearizedEquation`), and a kernel element with
+$`\delta\alpha = \alpha \eta`, $`\eta` of class $`C^2`, vanishes when $`|\alpha| \to 1` at infinity
+({name}`TauCeti.Vortex.eq_zero_of_gaugeFixedOperator_eq_zero_of_sectionValue_eq_mul_of_tendsto`). So
+at a $`C^2` field satisfying $`\partial\operatorname{bar}_a(\alpha) = 0` with the degree-$`m` end
+framing, the kernel of $`L_x` is finite dimensional, of real dimension at most $`2 m`
+({forward}`TauCeti.Vortex.finiteDimensional_gaugeFixedKernel`,
+{forward}`TauCeti.Vortex.finrank_gaugeFixedKernel_le`). At a framed vortex, $`2 m` is the real
+dimension of the tangent space of the divisor space $`\operatorname{Sym}^m \mathbb{C}`; this is the
+upper bound in the identification of the kernel with that tangent space. Surjectivity of the
+principal-part map, which needs the existence theory of vortices, and the comparison of this
+classical kernel with the kernel of the Sobolev realization of $`L_x`, which needs elliptic
+regularity, are not treated here.
 
 ## References
 
-* A. Jaffe and C. H. Taubes, *Vortices and Monopoles*, Progress in Physics 2, Birkhäuser, 1980,
+* A. Jaffe and C. H. Taubes, _Vortices and Monopoles_, Progress in Physics 2, Birkhäuser, 1980,
   Chapter III.
-* I. N. Vekua, *Generalized Analytic Functions*, Pergamon Press, 1962 (the similarity principle).
-* T. M. Samols, *Vortex scattering*, Comm. Math. Phys. 145 (1992), 149–179 (the zero modes of a
-  vortex through `δα / α`).
+* I. N. Vekua, _Generalized Analytic Functions_, Pergamon Press, 1962 (the similarity principle).
+* T. M. Samols, _Vortex scattering_, Comm. Math. Phys. 145 (1992), 149–179 (the zero modes of a
+  vortex through $`\delta\alpha / \alpha`).
 -/
 
 public noncomputable section
@@ -88,9 +97,10 @@ variable {x y : ℂ → EuclideanSpace ℝ (Fin 4)}
 
 /-! ### The linearized Cauchy–Riemann equation and the integrating factor -/
 
-/-- **The linearized holomorphicity rows as a Cauchy–Riemann equation.** If the variation `y`
-satisfies the two holomorphicity rows of the linearized vortex equation at `x`, then
-`∂bar δα = c δα + c(δb) α` with `c = (b₂ - i b₁) / 2` and `c(δb) = (δb₂ - i δb₁) / 2`. -/
+/-- *The linearized holomorphicity rows as a Cauchy–Riemann equation.* If the variation {lean}`y`
+satisfies the two holomorphicity rows of the linearized vortex equation at {lean}`x`, then
+$`\partial\operatorname{bar}(\delta\alpha) = c\,\delta\alpha + c(\delta b)\,\alpha` with
+$`c = (b_2 - i b_1) / 2` and $`c(\delta b) = (\delta b_2 - i\,\delta b_1) / 2`. -/
 theorem conjWirtingerDeriv_apply_one_sectionValue_of_linearizedEquation_eq_zero {z : ℂ}
     (hp : DifferentiableAt ℝ (fun w ↦ y w 2) z) (hq : DifferentiableAt ℝ (fun w ↦ y w 3) z)
     (h₁ : linearizedEquation x y z 1 = 0) (h₂ : linearizedEquation x y z 2 = 0) :
@@ -102,10 +112,11 @@ theorem conjWirtingerDeriv_apply_one_sectionValue_of_linearizedEquation_eq_zero 
   rw [linearizedEquation_apply_two] at h₂
   apply Complex.ext <;> simp <;> linarith
 
-/-- **The global similarity principle for a vortex section.** If `∂bar ν = (b₂ - i b₁) / 2` on the
-plane, then `exp (-ν) α` is entire, so `α = e^ν f` with `f` entire. Such a `ν` exists, of class
-`Cᵏ` when the connection is, by the Dolbeault lemma
-`TauCeti.exists_contDiff_conjWirtingerDeriv_apply_one_eq`. -/
+/-- *The global similarity principle for a vortex section.* If
+$`\partial\operatorname{bar}(\nu) = (b_2 - i(b_1)) / 2` on the plane, then $`\exp (-\nu) \alpha` is
+entire, so $`\alpha = e^{\nu} f` with $`f` entire. Such a {lean}`ν` exists, of class $`C^k` when the
+connection is, by the Dolbeault lemma
+{name}`TauCeti.exists_contDiff_conjWirtingerDeriv_apply_one_eq`. -/
 theorem differentiable_exp_neg_mul_sectionValue {ν : ℂ → ℂ}
     (hp : Differentiable ℝ (fun w ↦ x w 2)) (hq : Differentiable ℝ (fun w ↦ x w 3))
     (hhol : ∀ w, equation x w 1 = 0 ∧ equation x w 2 = 0) (hν : Differentiable ℝ ν)
@@ -116,13 +127,14 @@ theorem differentiable_exp_neg_mul_sectionValue {ν : ℂ → ℂ}
     (differentiableAt_sectionValue (hp w) (hq w)) (hνeq w)
     (conjWirtingerDeriv_apply_one_section_eq_mul (hp w) (hq w) (hhol w).1 (hhol w).2)
 
-/-! ### The decomposition `δα = α G + e^ν H` -/
+/-! ### The decomposition $`\delta\alpha = \alpha G + e^{\nu} H` -/
 
-/-- **Decomposition of a holomorphic deformation.** Let `x` satisfy the holomorphicity rows, let
-`∂bar ν = (b₂ - i b₁) / 2` on the plane, and let the variation `y`, with `Cᵏ` connection
-coefficients (`k ≥ 1`) and differentiable section, satisfy the holomorphicity rows of the
-linearized equation at `x`. Then `δα = α G + e^ν H` with `G` of class `Cᵏ` and `H` entire.
-So `δα / α` is a `Cᵏ` function plus `H / f`, where `α = e^ν f`. -/
+/-- *Decomposition of a holomorphic deformation.* Let {lean}`x` satisfy the holomorphicity rows, let
+$`\partial\operatorname{bar}(\nu) = (b_2 - i(b_1)) / 2` on the plane, and let the variation
+{lean}`y`, with $`C^k` connection coefficients ($`k \ge 1`) and differentiable section, satisfy the
+holomorphicity rows of the linearized equation at {lean}`x`. Then
+$`\delta\alpha = \alpha G + e^{\nu} H` with $`G` of class $`C^k` and $`H` entire. So
+$`\delta\alpha / \alpha` is a $`C^k` function plus $`H / f`, where $`\alpha = e^{\nu} f`. -/
 theorem exists_sectionValue_eq_mul_add_exp_mul {k : ℕ∞} (hk : 1 ≤ k) {ν : ℂ → ℂ}
     (hp : Differentiable ℝ (fun w ↦ x w 2)) (hq : Differentiable ℝ (fun w ↦ x w 3))
     (hhol : ∀ w, equation x w 1 = 0 ∧ equation x w 2 = 0) (hν : Differentiable ℝ ν)
@@ -163,20 +175,22 @@ theorem exists_sectionValue_eq_mul_add_exp_mul {k : ℕ∞} (hk : 1 ≤ k) {ν :
 
 /-! ### The principal-part data -/
 
-/-- **The principal-part data of a variation.** For an integrating factor `ν`, if the section
-variation of `y` decomposes as `δα = α G + e^ν H` with `G` continuous and `H` entire, then
-`principalPart x ν y z j` is the derivative `H⁽ʲ⁾(z)` for one such decomposition (and `0` if there
-is none). For `j` below the zero multiplicity of `α` at `z` it does not depend on the decomposition
-(`TauCeti.Vortex.principalPart_eq_iteratedDeriv`); these values record the principal part of
-`δα / α` at `z`. -/
+/-- *The principal-part data of a variation.* For an integrating factor {lean}`ν`, if the section
+variation of {lean}`y` decomposes as $`\delta\alpha = \alpha G + e^{\nu} H` with $`G` continuous and
+$`H` entire, then {lean}`principalPart x ν y z j` is the derivative $`H^{(j)}(z)` for one such
+decomposition (and $`0` if there is none). For {lean}`j` below the zero multiplicity of $`\alpha` at
+{lean}`z` it does not depend on the decomposition
+({forward}`TauCeti.Vortex.principalPart_eq_iteratedDeriv`); these values record the principal part
+of $`\delta\alpha / \alpha` at {lean}`z`. -/
 def principalPart (x : ℂ → EuclideanSpace ℝ (Fin 4)) (ν : ℂ → ℂ)
     (y : ℂ → EuclideanSpace ℝ (Fin 4)) (z : ℂ) (j : ℕ) : ℂ :=
   iteratedDeriv j (Classical.epsilon fun H : ℂ → ℂ ↦ Differentiable ℂ H ∧
     ∃ G : ℂ → ℂ, Continuous G ∧ ∀ w, sectionValue y w = sectionValue x w * G w + exp (ν w) * H w) z
 
-/-- **The principal-part data do not depend on the decomposition.** If `δα = α G + e^ν H` with
-`G`, `ν` continuous and `H` entire, then below the zero multiplicity `n z` of `α` at `z` the
-principal-part data of `y` at `z` are the derivatives of `H`. -/
+/-- *The principal-part data do not depend on the decomposition.* If
+$`\delta\alpha = \alpha G + e^{\nu} H` with {lean}`G`, {lean}`ν` continuous and {lean}`H` entire,
+then below the zero multiplicity {lean}`n z` of $`\alpha` at {lean}`z` the principal-part data of
+{lean}`y` at {lean}`z` are the derivatives of {lean}`H`. -/
 theorem principalPart_eq_iteratedDeriv {n : ℂ → ℕ} (hα : IsZeroMultiplicity (sectionValue x) n)
     {ν G H : ℂ → ℂ} (hν : Continuous ν) (hG : Continuous G) (hH : Differentiable ℂ H)
     (hy : ∀ w, sectionValue y w = sectionValue x w * G w + exp (ν w) * H w) {z : ℂ} {j : ℕ}
@@ -188,10 +202,11 @@ theorem principalPart_eq_iteratedDeriv {n : ℂ → ℕ} (hα : IsZeroMultiplici
     hG'.continuousAt hG.continuousAt (hH'.analyticAt z) (hH.analyticAt z)
     (Eventually.of_forall fun w ↦ by rw [← hy' w, hy w]) hj
 
-/-- **The principal-part data scale with the section variation.** If `δα(y') = c δα(y)` for a
-complex constant `c` and `δα(y) = α G + e^ν H` with `G`, `ν` continuous and `H` entire, then below
-the zero multiplicity `n z` of `α` at `z` the principal-part data of `y'` at `z` are `c` times those
-of `y`. -/
+/-- *The principal-part data scale with the section variation.* If
+$`\delta\alpha(y') = c\,\delta\alpha(y)` for a complex constant {lean}`c` and
+$`\delta\alpha(y) = \alpha G + e^{\nu} H` with {lean}`G`, {lean}`ν` continuous and {lean}`H` entire,
+then below the zero multiplicity {lean}`n z` of $`\alpha` at {lean}`z` the principal-part data of
+{lean}`y'` at {lean}`z` are {lean}`c` times those of {lean}`y`. -/
 theorem principalPart_eq_mul_of_sectionValue_eq_mul {y' : ℂ → EuclideanSpace ℝ (Fin 4)}
     {n : ℂ → ℕ} (hα : IsZeroMultiplicity (sectionValue x) n) {ν G H : ℂ → ℂ} (hν : Continuous ν)
     (hG : Continuous G) (hH : Differentiable ℂ H)
@@ -203,12 +218,12 @@ theorem principalPart_eq_mul_of_sectionValue_eq_mul {y' : ℂ → EuclideanSpace
       (fun w ↦ by rw [hy' w, hy w]; ring) hj,
     principalPart_eq_iteratedDeriv hα hν hG hH hy hj, iteratedDeriv_const_mul_field]
 
-/-- **Divisibility of a holomorphic deformation by the section.** Let `x` have `Cᵏ` connection
-coefficients (`k ≥ 1`) and differentiable section, satisfy the holomorphicity rows, and have
-zero multiplicities `n`. For a decomposition
-`δα = α G + e^ν H` with `G` and `ν` of class `Cᵏ` and `H` entire, the following are equivalent:
-`δα = α η` for a function `η` of class `Cᵏ`; `δα = α η` for a continuous `η`; and the derivatives
-`H⁽ʲ⁾(z)`, `j < n z`, vanish at every `z`. -/
+/-- *Divisibility of a holomorphic deformation by the section.* Let {lean}`x` have $`C^k` connection
+coefficients ($`k \ge 1`) and differentiable section, satisfy the holomorphicity rows, and have zero
+multiplicities {lean}`n`. For a decomposition $`\delta\alpha = \alpha G + e^{\nu} H` with {lean}`G`
+and {lean}`ν` of class $`C^k` and {lean}`H` entire, the following are equivalent:
+$`\delta\alpha = \alpha \eta` for a function $`\eta` of class $`C^k`; $`\delta\alpha = \alpha \eta`
+for a continuous $`\eta`; and the derivatives $`H^{(j)}(z)`, $`j < n(z)`, vanish at every $`z`. -/
 theorem tfae_exists_sectionValue_eq_mul {k : ℕ∞} (hk : 1 ≤ k)
     (hb₁ : ContDiff ℝ k (fun w ↦ x w 0)) (hb₂ : ContDiff ℝ k (fun w ↦ x w 1))
     (hp : Differentiable ℝ (fun w ↦ x w 2)) (hq : Differentiable ℝ (fun w ↦ x w 3))
@@ -262,11 +277,13 @@ theorem tfae_exists_sectionValue_eq_mul {k : ℕ∞} (hk : 1 ≤ k)
 
 /-! ### The real dimension bound -/
 
-/-- **The principal-part map.** Let `D` be the divisor of zeros of `α`, so that `count z D` is the
-zero multiplicity of `α` at `z`, let `ν` be continuous, and let `V` be a real vector space of
-variations whose section variations decompose as `δα = α G + e^ν H` with `G` continuous and `H`
-entire. The principal-part data `H⁽ʲ⁾(a)` at the points `⟨a, j⟩`, `j < count a D`, of `D` form a
-real-linear map from `V` to `D → ℂ`. -/
+/-- *The principal-part map.* Let {lean}`D` be the divisor of zeros of $`\alpha`, so that
+$`\operatorname{count}(z, D)` is the zero multiplicity of $`\alpha` at $`z`, let {lean}`ν` be
+continuous, and let {lean}`V` be a real vector space of variations whose section variations
+decompose as $`\delta\alpha = \alpha G + e^{\nu} H` with $`G` continuous and $`H` entire. The
+principal-part data $`H^{(j)}(a)` at the points $`\langle a, j\rangle`,
+$`j < \operatorname{count}(a, D)`, of {lean}`D` form a real-linear map from {lean}`V` to
+$`D \to \mathbb{C}`. -/
 def principalPartMap {D : Multiset ℂ}
     (hα : IsZeroMultiplicity (sectionValue x) fun z ↦ Multiset.count z D) {ν : ℂ → ℂ}
     (hν : Continuous ν) {V : Submodule ℝ (ℂ → EuclideanSpace ℝ (Fin 4))}
@@ -290,7 +307,8 @@ def principalPartMap {D : Multiset ℂ}
     exact principalPart_eq_mul_of_sectionValue_eq_mul hα hν hG hH hy (t : ℂ)
       (fun w ↦ by rw [Submodule.coe_smul, sectionValue_smul]) i.2.isLt
 
-/-- The principal-part map evaluated at the point `⟨a, j⟩` of `D` is `principalPart x ν y a j`. -/
+/-- The principal-part map evaluated at the point $`\langle a, j\rangle` of {lean}`D` is
+{forward_lean}`principalPart x ν y a j`. -/
 @[simp]
 theorem principalPartMap_apply {D : Multiset ℂ}
     (hα : IsZeroMultiplicity (sectionValue x) fun z ↦ Multiset.count z D) {ν : ℂ → ℂ}
@@ -300,12 +318,13 @@ theorem principalPartMap_apply {D : Multiset ℂ}
     (y : V) (i : Multiset.ToType D) :
     principalPartMap hα hν hV y i = principalPart x ν y i.1 i.2 := (rfl)
 
-/-- **Injectivity of the principal-part map.** Let `x` have `Cᵏ` connection coefficients
-(`k ≥ 1`) and differentiable section, satisfy the holomorphicity rows and have zero divisor `D`,
-and let `∂bar ν = (b₂ - i b₁) / 2` with `ν` of class `Cᵏ`. Let `V` be a real vector space of
-variations with `Cᵏ` connection coefficients and differentiable sections satisfying the
-holomorphicity rows of the linearized equation at `x`. If every `y ∈ V` with `δα = α η`, `η` of
-class `Cᵏ`, is zero, then the principal-part map on `V` is injective. -/
+/-- *Injectivity of the principal-part map.* Let {lean}`x` have $`C^k` connection coefficients
+($`k \ge 1`) and differentiable section, satisfy the holomorphicity rows and have zero divisor
+{lean}`D`, and let $`\partial\operatorname{bar}(\nu) = (b_2 - i(b_1)) / 2` with {lean}`ν` of class
+$`C^k`. Let {lean}`V` be a real vector space of variations with $`C^k` connection coefficients and
+differentiable sections satisfying the holomorphicity rows of the linearized equation at {lean}`x`.
+If every $`y \in V` with $`\delta\alpha = \alpha \eta`, $`\eta` of class $`C^k`, is zero, then the
+principal-part map on {lean}`V` is injective. -/
 theorem principalPartMap_injective {k : ℕ∞} (hk : 1 ≤ k)
     (hb₁ : ContDiff ℝ k (fun w ↦ x w 0)) (hb₂ : ContDiff ℝ k (fun w ↦ x w 1))
     (hp : Differentiable ℝ (fun w ↦ x w 2)) (hq : Differentiable ℝ (fun w ↦ x w 3))
@@ -335,7 +354,8 @@ theorem principalPartMap_injective {k : ℕ∞} (hk : 1 ≤ k)
     hν hG hH hGH).out 3 1).1 hjet
   exact Subtype.ext (hdiv y y.property η hη hyη)
 
-/-- The principal-part map on `V`, for the zero divisor `D` of `α`, which has `m` points. -/
+/-- The principal-part map on {lean}`V`, for the zero divisor $`D` of $`\alpha`, which has {lean}`m`
+points. -/
 private theorem exists_injective_linearMap {k : ℕ∞} (hk : 1 ≤ k) {m : ℕ}
     (hb₁ : ContDiff ℝ k (fun w ↦ x w 0)) (hb₂ : ContDiff ℝ k (fun w ↦ x w 1))
     (hp : Differentiable ℝ (fun w ↦ x w 2)) (hq : Differentiable ℝ (fun w ↦ x w 3))
@@ -369,12 +389,13 @@ private theorem exists_injective_linearMap {k : ℕ∞} (hk : 1 ≤ k) {m : ℕ}
     principalPartMap_injective hk hb₁ hb₂ hp hq hhol hα hν hνeq hV hdec hdiv,
     by rw [Multiset.card_coe, Sym.card_coe]⟩
 
-/-- **Finite dimensionality from the principal-part data.** Let `x` be a field with `Cᵏ`
-connection coefficients (`k ≥ 1`) and differentiable section, satisfying the holomorphicity rows
-and the degree-`m` end framing `α(z) (z / |z|)⁻ᵐ → 1`. Let `V` be a real vector space of variations
-with `Cᵏ` connection coefficients and differentiable sections satisfying the holomorphicity rows of
-the linearized equation at `x`. If every `y ∈ V` with `δα = α η`, `η` of class `Cᵏ`, is zero, then
-`V` is finite dimensional. -/
+/-- *Finite dimensionality from the principal-part data.* Let {lean}`x` be a field with $`C^k`
+connection coefficients ($`k \ge 1`) and differentiable section, satisfying the holomorphicity rows
+and the degree-{lean}`m` end framing $`\alpha(z) (z / |z|)^{-m} \to 1`. Let {lean}`V` be a real
+vector space of variations with $`C^k` connection coefficients and differentiable sections
+satisfying the holomorphicity rows of the linearized equation at {lean}`x`. If every $`y \in V` with
+$`\delta\alpha = \alpha \eta`, $`\eta` of class $`C^k`, is zero, then {lean}`V` is finite
+dimensional. -/
 theorem finiteDimensional_of_forall_sectionValue_eq_mul_eq_zero {k : ℕ∞} (hk : 1 ≤ k) {m : ℕ}
     (hb₁ : ContDiff ℝ k (fun w ↦ x w 0)) (hb₂ : ContDiff ℝ k (fun w ↦ x w 1))
     (hp : Differentiable ℝ (fun w ↦ x w 2)) (hq : Differentiable ℝ (fun w ↦ x w 3))
@@ -390,9 +411,10 @@ theorem finiteDimensional_of_forall_sectionValue_eq_mul_eq_zero {k : ℕ∞} (hk
   obtain ⟨ι, _, Φ, hΦ, -⟩ := exists_injective_linearMap hk hb₁ hb₂ hp hq hhol hframe hV hdiv
   exact Module.Finite.of_injective Φ hΦ
 
-/-- **The real dimension bound `2 m`.** Under the hypotheses of
-`TauCeti.Vortex.finiteDimensional_of_forall_sectionValue_eq_mul_eq_zero`, the real dimension of
-`V` is at most `2 m`, the real dimension of the tangent space of `Sym^m ℂ`. -/
+/-- *The real dimension bound $`2 m`.* Under the hypotheses of
+{name}`TauCeti.Vortex.finiteDimensional_of_forall_sectionValue_eq_mul_eq_zero`, the real dimension
+of {lean}`V` is at most $`2 m`, the real dimension of the tangent space of
+$`\operatorname{Sym}^m \mathbb{C}`. -/
 theorem finrank_le_two_mul_of_forall_sectionValue_eq_mul_eq_zero {k : ℕ∞} (hk : 1 ≤ k) {m : ℕ}
     (hb₁ : ContDiff ℝ k (fun w ↦ x w 0)) (hb₂ : ContDiff ℝ k (fun w ↦ x w 1))
     (hp : Differentiable ℝ (fun w ↦ x w 2)) (hq : Differentiable ℝ (fun w ↦ x w 3))
@@ -419,9 +441,9 @@ section Kernel
 variable (hx : ContDiff ℝ 2 x) (hhol : ∀ w, equation x w 1 = 0 ∧ equation x w 2 = 0) {m : ℕ}
   (hframe : Tendsto (fun z ↦ sectionValue x z * ((z / (‖z‖ : ℂ)) ^ m)⁻¹) (cocompact ℂ) (𝓝 1))
 
-/-- A kernel element of `L_x` has `C²` connection variation and differentiable section variation,
-and satisfies the holomorphicity rows of the linearized equation, which are rows `2` and `3` of
-`L_x y = 0`. -/
+/-- A kernel element of $`L_x` has $`C^2` connection variation and differentiable section variation,
+and satisfies the holomorphicity rows of the linearized equation, which are rows $`2` and $`3` of
+$`L_x y = 0`. -/
 theorem gaugeFixedKernel_linearizedEquation (y : ℂ → EuclideanSpace ℝ (Fin 4))
     (hy : y ∈ gaugeFixedKernel x) :
     ContDiff ℝ 2 (fun w ↦ y w 0) ∧ ContDiff ℝ 2 (fun w ↦ y w 1) ∧
@@ -438,8 +460,8 @@ theorem gaugeFixedKernel_linearizedEquation (y : ℂ → EuclideanSpace ℝ (Fin
   exact ⟨h₂, h₃⟩
 
 include hx hhol hframe in
-/-- A kernel element of `L_x` at a framed field whose section variation is `δα = α η`, with `η`
-of class `C²`, vanishes. -/
+/-- A kernel element of $`L_x` at a framed field whose section variation is
+$`\delta\alpha = \alpha \eta`, with {lean}`η` of class $`C^2`, vanishes. -/
 private theorem gaugeFixedKernel_eq_zero_of_sectionValue_eq_mul (y) (hy : y ∈ gaugeFixedKernel x)
     (η : ℂ → ℂ) (hη : ContDiff ℝ 2 η) (hyη : ∀ z, sectionValue y z = sectionValue x z * η z) :
     y = 0 := by
@@ -450,7 +472,7 @@ private theorem gaugeFixedKernel_eq_zero_of_sectionValue_eq_mul (y) (hy : y ∈ 
 
 include hx hhol hframe
 
-/-- **The kernel of `L_x` at a framed field is finite dimensional.** -/
+/-- *The kernel of $`L_x` at a framed field is finite dimensional.* -/
 theorem finiteDimensional_gaugeFixedKernel : FiniteDimensional ℝ (gaugeFixedKernel x) := by
   have hxi (i : Fin 4) : ContDiff ℝ 2 fun w ↦ x w i := contDiff_euclidean.1 hx i
   exact finiteDimensional_of_forall_sectionValue_eq_mul_eq_zero (k := 2) (by norm_num) (hxi 0)
@@ -458,10 +480,11 @@ theorem finiteDimensional_gaugeFixedKernel : FiniteDimensional ℝ (gaugeFixedKe
     gaugeFixedKernel_linearizedEquation
     (gaugeFixedKernel_eq_zero_of_sectionValue_eq_mul hx hhol hframe)
 
-/-- **The kernel of `L_x` at a framed degree-`m` field has real dimension at most `2 m`.** Let
-`x` be a `C²` field satisfying the holomorphicity rows `∂bar_a α = 0` of the vortex equation,
-whose section has the degree-`m` end framing `α(z) (z / |z|)⁻ᵐ → 1`. Then the `C²`
-square-integrable kernel of the gauge-fixed operator `L_x` has real dimension at most `2 m`. -/
+/-- *The kernel of $`L_x` at a framed degree-{lean}`m` field has real dimension at most $`2 m`.* Let
+{lean}`x` be a $`C^2` field satisfying the holomorphicity rows
+$`\partial\operatorname{bar}_a(\alpha) = 0` of the vortex equation, whose section has the
+degree-{lean}`m` end framing $`\alpha(z) (z / |z|)^{-m} \to 1`. Then the $`C^2` square-integrable
+kernel of the gauge-fixed operator $`L_x` has real dimension at most $`2 m`. -/
 theorem finrank_gaugeFixedKernel_le : Module.finrank ℝ (gaugeFixedKernel x) ≤ 2 * m := by
   have hxi (i : Fin 4) : ContDiff ℝ 2 fun w ↦ x w i := contDiff_euclidean.1 hx i
   exact finrank_le_two_mul_of_forall_sectionValue_eq_mul_eq_zero (k := 2) (by norm_num) (hxi 0)

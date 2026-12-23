@@ -19,132 +19,152 @@ import TauCeti.Analysis.PDE.Vortex.Reduced.Sobolev
 import TauCeti.Analysis.Polynomial.Sobolev
 import TauCeti.Analysis.Sobolev.BesselPotential.Laplacian.Basic
 import TauCeti.Topology.ContinuousMap.Bounded.Normed
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The reduced vortex equation as a smooth map between Sobolev spaces
 
-Let `P` be a complex polynomial of degree `m ≥ 1`, and put
+Let $`P` be a complex polynomial of degree $`m \ge 1`, and put
 
-`h = ‖P‖² / (1 + ‖P‖²)`,    `g = 2 ‖P'‖² / (1 + ‖P‖²)²`,    `k = (h - 1) / 8 + g`.
+$`h = \|P\|^2 / (1 + \|P\|^2)`,    $`g = 2 \|P'\|^2 / (1 + \|P\|^2)^2`,    $`k = (h - 1) / 8 + g`.
 
-Taubes's plane vortex with zero divisor `P` is reconstructed from the solution `w` of the reduced
+Taubes's plane vortex with zero divisor $`P` is reconstructed from the solution $`w` of the reduced
 equation
 
-`Δw = (h exp (2w) - 1) / 8 + g = h (exp (2w) - 1) / 8 + k`
+$`\Delta w = (h \exp(2w) - 1) / 8 + g = h (\exp(2w) - 1) / 8 + k`
 
-(`TauCeti.Vortex.reducedSource`). This file sets the equation on the Bessel-potential scale: for
-`s > 1`, so that `H^s(ℂ)` is an algebra, the map
+({name}`TauCeti.Vortex.reducedSource`). This file sets the equation on the Bessel-potential scale:
+for $`s > 1`, so that $`H^s(\mathbb{C})` is an algebra, the map
 
-`N(w) = -Δw + h (exp (2w) - 1) / 8 + k`,    `N : H^(s+2)(ℂ) → H^s(ℂ)`
+$`N(w) = -\Delta w + h (\exp(2w) - 1) / 8 + k`,    $`N : H^{s+2}(\mathbb{C}) \to H^s(\mathbb{C})`
 
-(`TauCeti.Vortex.reducedEquationMap`) is well defined and smooth. The coefficient `h` does not
-decay at infinity, but `1 - h = (1 + ‖P‖²)⁻¹` and `k` lie in every `H^s(ℂ)`
-(`Polynomial.inv_one_add_norm_eval_sq_mem_realSobolevFunctions`,
-`TauCeti.Vortex.backgroundSource_mem_realSobolevFunctions`), and
-`h (exp (2w) - 1) = (exp (2w) - 1) - (1 - h)(exp (2w) - 1)` is built from the smooth exponential
-`BesselPotentialSpace.expSubOne` and the product `BesselPotentialSpace.mulCLM` of `H^s(ℂ)`.
+({forward}`TauCeti.Vortex.reducedEquationMap`) is well defined and smooth. The coefficient $`h` does
+not decay at infinity, but $`1 - h = (1 + \|P\|^2)^{-1}` and $`k` lie in every $`H^s(\mathbb{C})`
+({name}`Polynomial.inv_one_add_norm_eval_sq_mem_realSobolevFunctions`,
+{name}`TauCeti.Vortex.backgroundSource_mem_realSobolevFunctions`), and
+$`h(\exp(2w) - 1) = (\exp(2w) - 1) - (1 - h)(\exp(2w) - 1)` is built from the smooth exponential
+{name}`BesselPotentialSpace.expSubOne` and the product {name}`BesselPotentialSpace.mulCLM` of
+$`H^s(\mathbb{C})`.
 
-The map is `C^∞`, indeed `C^∞` over `ℂ` (`TauCeti.Vortex.contDiff_reducedEquationMap`), and its
-derivative at `w` is the Schrödinger operator
+The map is $`C^{\infty}`, indeed $`C^{\infty}` over $`\mathbb{C}`
+({forward}`TauCeti.Vortex.contDiff_reducedEquationMap`), and its derivative at $`w` is the
+Schrödinger operator
 
-`DN(w) v = -Δv + h exp (2w) v / 4`
+$`DN(w) v = -\Delta v + h \exp(2w) v / 4`
 
-(`TauCeti.Vortex.hasFDerivAt_reducedEquationMap`, `TauCeti.Vortex.fderiv_reducedEquationMap`,
-`TauCeti.Vortex.reducedEquationDeriv`,
-`TauCeti.Vortex.coeFn_inclusionLp_reducedEquationDeriv`). The `L²` function of `N(w)` is
-`-Δw + h (exp (2w) - 1) / 8 + k` (`TauCeti.Vortex.coeFn_inclusionLp_reducedEquationMap`), the
-residual of the reduced equation, so a zero of `N` is an almost-everywhere, possibly
-complex-valued, solution. Conversely, the element of `H^(s+2)(ℂ)` of a classical real
-square-integrable solution is a zero of `N`
-(`TauCeti.Vortex.reducedEquationMap_eq_zero_of_laplacian_eq`), and Taubes's solution gives one
-(`TauCeti.Vortex.exists_reducedEquationMap_eq_zero`).
+({forward}`TauCeti.Vortex.hasFDerivAt_reducedEquationMap`,
+{forward}`TauCeti.Vortex.fderiv_reducedEquationMap`, {forward}`TauCeti.Vortex.reducedEquationDeriv`,
+{forward}`TauCeti.Vortex.coeFn_inclusionLp_reducedEquationDeriv`). The $`L^2` function of $`N(w)` is
+$`-\Delta w + h (\exp(2w) - 1) / 8 + k`
+({forward}`TauCeti.Vortex.coeFn_inclusionLp_reducedEquationMap`), the residual of the reduced
+equation, so a zero of $`N` is an almost-everywhere, possibly complex-valued, solution. Conversely,
+the element of $`H^{s+2}(\mathbb{C})` of a classical real square-integrable solution is a zero of
+$`N` ({forward}`TauCeti.Vortex.reducedEquationMap_eq_zero_of_laplacian_eq`), and Taubes's solution
+gives one ({forward}`TauCeti.Vortex.exists_reducedEquationMap_eq_zero`).
 
-This file does not invert `DN(w)`. The implicit-function-theorem argument making the solution of
+This file does not invert $`DN(w)`. The implicit-function-theorem argument making the solution of
 the reduced equation depend smoothly on the divisor
-(`TauCeti.Vortex.contDiff_sobolevReducedSolution`, in
-`TauCeti.Analysis.PDE.Vortex.Reduced.SmoothDependence`) inverts instead the linearization of the
-map `Φ : ℂ^m × H²(ℂ) → L²(ℂ)` of the second part of the file.
+({name (scope := "TauCeti.Analysis.PDE.Vortex.Reduced.SmoothDependence")}`TauCeti.Vortex.contDiff_sobolevReducedSolution`,
+in {module -checked}`TauCeti.Analysis.PDE.Vortex.Reduced.SmoothDependence`) inverts instead the
+linearization of the map $`\Phi : \mathbb{C}^m \times H^2(\mathbb{C}) \to L^2(\mathbb{C})` of the
+second part of the file.
 
 ## Smooth dependence on the divisor
 
-For a monic polynomial `P_c = X ^ m + c_(m-1) X ^ (m-1) + ⋯ + c_0` of degree `m ≥ 1`, with
-coefficients `c ∈ ℂ^m` (`TauCeti.Polynomial.monicOfCoeff c`), the coefficients `c` are the
-symmetric coordinates of the divisor in `Sym^m ℂ`, so collisions of zeros are included. The second
-part of the file realizes the reduced equation for `P_c` as a map
+For a monic polynomial $`P_c = X^m + c_{m-1} X^{m-1} + \cdots + c_0` of degree $`m \ge 1`, with
+coefficients $`c \in \mathbb{C}^m` ({name}`TauCeti.Polynomial.monicOfCoeff` applied to $`c`), the
+coefficients $`c` are the symmetric coordinates of the divisor in
+$`\operatorname{Sym}^m \mathbb{C}`, so collisions of zeros are included. The second part of the file
+realizes the reduced equation for $`P_c` as a map
 
-`Φ : ℂ^m × H²(ℂ) → L²(ℂ)`,  `Φ(c, u) = Δu - h_c (exp (2u) - 1) / 8 - k_c`
+$`\Phi : \mathbb{C}^m \times H^2(\mathbb{C}) \to L^2(\mathbb{C})`,
+$`\Phi(c, u) = \Delta u - h_c (\exp(2u) - 1) / 8 - k_c`
 
-(`TauCeti.Vortex.reducedEquationMapOfCoeff`), on the complexified Sobolev space `H²(ℂ)`, and
-proves that it is smooth jointly in the coefficients and the correction
-(`TauCeti.Vortex.contDiff_reducedEquationMapOfCoeff`), with partial derivative in `u`
+({forward}`TauCeti.Vortex.reducedEquationMapOfCoeff`), on the complexified Sobolev space
+$`H^2(\mathbb{C})`, and proves that it is smooth jointly in the coefficients and the correction
+({forward}`TauCeti.Vortex.contDiff_reducedEquationMapOfCoeff`), with partial derivative in $`u`
 
-`D_u Φ(c, u) v = Δv - h_c exp (2u) v / 4`
+$`D_u \Phi(c, u) v = \Delta v - h_c \exp(2u) v / 4`
 
-(`TauCeti.Vortex.hasFDerivAt_reducedEquationMapOfCoeff`,
-`TauCeti.Vortex.coeFn_reducedLinearizationOfCoeff`). At a real `C²` correction `u = w`,
-`Φ(c, w) = 0` exactly when `w` solves the reduced equation classically
-(`TauCeti.Vortex.reducedEquationMapOfCoeff_eq_zero_iff`). The reduced solution `w_c` of `P_c`
-(`TauCeti.Vortex.reducedSolution`) lies in `H²(ℂ)`, as
-`u_c = TauCeti.Vortex.sobolevReducedSolution c`, and is such a zero
-(`TauCeti.Vortex.reducedEquationMapOfCoeff_sobolevReducedSolution`).
+({forward}`TauCeti.Vortex.hasFDerivAt_reducedEquationMapOfCoeff`,
+{forward}`TauCeti.Vortex.coeFn_reducedLinearizationOfCoeff`). At a real $`C^2` correction $`u = w`,
+$`\Phi(c, w) = 0` exactly when $`w` solves the reduced equation classically
+({forward}`TauCeti.Vortex.reducedEquationMapOfCoeff_eq_zero_iff`). The reduced solution $`w_c` of
+$`P_c` ({name}`TauCeti.Vortex.reducedSolution`) lies in $`H^2(\mathbb{C})`, as $`u_c` =
+{forward_lean (ns := TauCeti.Vortex)}`TauCeti.Vortex.sobolevReducedSolution c`, and is such a zero
+({forward}`TauCeti.Vortex.reducedEquationMapOfCoeff_sobolevReducedSolution`).
 
-The coefficients enter only through the defect `φ_c = 1 - h_c = (1 + ‖P_c‖²)⁻¹`
-(`TauCeti.Vortex.backgroundDefect`), as a bounded continuous multiplier and as an element of `L²`,
-and through `k_c ∈ L²`. Smoothness of `c ↦ φ_c` and `c ↦ k_c` is proved without estimating any
-derivative in `c` pointwise. Fix `c₀` and write `φ₀ = φ_{c₀}`. Expanding `P_c` in its coefficients,
+The coefficients enter only through the defect $`\varphi_c = 1 - h_c = (1 + \|P_c\|^2)^{-1}`
+({forward}`TauCeti.Vortex.backgroundDefect`), as a bounded continuous multiplier and as an element
+of $`L^2`, and through $`k_c \in L^2`. Smoothness of $`c \mapsto \varphi_c` and $`c \mapsto k_c` is
+proved without estimating any derivative in $`c` pointwise. Fix $`c_0` and write
+$`\varphi_0 = \varphi_{c_0}`. Expanding $`P_c` in its coefficients,
 
-`ρ_c = (1 + ‖P_c‖²) φ₀ = φ₀ + ∑_{i, j ≤ m} conj (a_i(c)) a_j(c) conj z ^ i z ^ j φ₀`,
+$`\rho_c = (1 + \|P_c\|^2) \varphi_0 = \varphi_0 + \sum_{i, j \le m} \operatorname{conj}(a_i(c)) a_j(c) \operatorname{conj}(z)^i z^j \varphi_0`,
 
-where `a_i(c)` are the coefficients of `P_c`, is a polynomial in `c` and `conj c` with values in the
-Banach algebra of bounded continuous functions, since `‖z‖ ^ (i + j) ≤ C (1 + ‖P₀‖²)` for
-`i, j ≤ m`. It equals `1` at `c₀`, so it is invertible near `c₀`, and there
+where $`a_i(c)` are the coefficients of $`P_c`, is a polynomial in $`c` and
+$`\operatorname{conj}(c)` with values in the Banach algebra of bounded continuous functions, since
+$`\|z\|^{i + j} \le C (1 + \|P_0\|^2)` for $`i, j \le m`. It equals $`1` at $`c_0`, so it is
+invertible near $`c_0`, and there
 
-`φ_c = φ₀ ρ_c⁻¹`,  `2 ‖P_c'‖² φ_c² = 2 σ_c ρ_c⁻² φ₀`,  `σ_c = ‖P_c'‖² φ₀`,
+$`\varphi_c = \varphi_0 \rho_c^{-1}`,
+$`2 \|P_c'\|^2 \varphi_c^2 = 2 \sigma_c \rho_c^{-2} \varphi_0`, $`\sigma_c = \|P_c'\|^2 \varphi_0`,
 
-with `σ_c` another polynomial in `c`. Inversion is smooth in a complete normed algebra and
-multiplication of `L²` by bounded continuous functions is a bounded bilinear map
-(`BoundedContinuousFunction.mulLpL`), so `c ↦ φ_c` is smooth into the bounded continuous functions
-and `c ↦ φ_c, k_c` are smooth into `L²` (`TauCeti.Vortex.contDiff_backgroundDefect_monicOfCoeff`,
-`TauCeti.Vortex.contDiff_backgroundDefectLp`, `TauCeti.Vortex.contDiff_backgroundSourceLp`).
+with $`\sigma_c` another polynomial in $`c`. Inversion is smooth in a complete normed algebra and
+multiplication of $`L^2` by bounded continuous functions is a bounded bilinear map
+({name}`BoundedContinuousFunction.mulLpL`), so $`c \mapsto \varphi_c` is smooth into the bounded
+continuous functions and $`c \mapsto \varphi_c, k_c` are smooth into $`L^2`
+({forward}`TauCeti.Vortex.contDiff_backgroundDefect_monicOfCoeff`,
+{forward}`TauCeti.Vortex.contDiff_backgroundDefectLp`,
+{forward}`TauCeti.Vortex.contDiff_backgroundSourceLp`).
 
 ## Main definitions
 
-* `TauCeti.Vortex.sobolevBackgroundDefect`: the coefficient `1 - h = (1 + ‖P‖²)⁻¹` in `H^s(ℂ)`.
-* `TauCeti.Vortex.sobolevBackgroundSource`: the source `k` in `H^s(ℂ)`.
-* `TauCeti.Vortex.reducedEquationMap`: the map `N : H^(s+2)(ℂ) → H^s(ℂ)`.
-* `TauCeti.Vortex.reducedEquationDeriv`: its derivative `-Δ + h exp (2w) / 4` at `w`.
-* `TauCeti.Vortex.backgroundDefect P`: the bounded continuous function `(1 + ‖P‖²)⁻¹`.
-* `TauCeti.Vortex.backgroundDefectLp hm c`, `TauCeti.Vortex.backgroundSourceLp hm c`: `φ_c` and
-  `k_c` as elements of `L²(ℂ)`.
-* `TauCeti.Vortex.reducedEquationMapOfCoeff hm c u`: the map `Φ(c, u)`.
-* `TauCeti.Vortex.reducedLinearizationOfCoeff c u`: its partial derivative in `u`.
-* `TauCeti.Vortex.sobolevReducedSolution c`: the reduced solution `w_c` of `P_c` as an element
-  of `H²(ℂ)`.
+* {forward}`TauCeti.Vortex.sobolevBackgroundDefect`: the coefficient $`1 - h = (1 + \|P\|^2)^{-1}`
+  in $`H^s(\mathbb{C})`.
+* {forward}`TauCeti.Vortex.sobolevBackgroundSource`: the source $`k` in $`H^s(\mathbb{C})`.
+* {forward}`TauCeti.Vortex.reducedEquationMap`: the map
+  $`N : H^{s+2}(\mathbb{C}) \to H^s(\mathbb{C})`.
+* {forward}`TauCeti.Vortex.reducedEquationDeriv`: its derivative $`-\Delta + h \exp (2w) / 4` at
+  $`w`.
+* {forward_lean}`TauCeti.Vortex.backgroundDefect P`: the bounded continuous function
+  $`(1 + \|P\|^2)^{-1}`.
+* {forward}`TauCeti.Vortex.backgroundDefectLp` at $`c` (with hypothesis hm),
+  {forward}`TauCeti.Vortex.backgroundSourceLp` at $`c` (with hypothesis hm): $`\varphi_c` and $`k_c`
+  as elements of $`L^2(\mathbb{C})`.
+* {forward}`TauCeti.Vortex.reducedEquationMapOfCoeff` at $`c` and $`u` (with hypothesis hm): the map
+  $`\Phi(c, u)`.
+* {forward_lean}`TauCeti.Vortex.reducedLinearizationOfCoeff c u`: its partial derivative in $`u`.
+* {forward_lean}`TauCeti.Vortex.sobolevReducedSolution c`: the reduced solution $`w_c` of $`P_c` as
+  an element of $`H^2(\mathbb{C})`.
 
 ## Main results
 
-* `TauCeti.Vortex.hasFDerivAt_reducedEquationMap`, `TauCeti.Vortex.fderiv_reducedEquationMap`:
-  the derivative of `N`.
-* `TauCeti.Vortex.contDiff_reducedEquationMap`: `N` is `C^∞`.
-* `TauCeti.Vortex.coeFn_inclusionLp_reducedEquationMap`: the `L²` function of `N(w)`.
-* `TauCeti.Vortex.reducedEquationMap_eq_zero_of_laplacian_eq`,
-  `TauCeti.Vortex.exists_reducedEquationMap_eq_zero`: solutions of the reduced equation are zeros
-  of `N`.
-* `TauCeti.Vortex.contDiff_of_coeFn_eq_backgroundDefect_pow_mul`: a family of `L²` functions
-  `φ_c ^ n a`, with `a` fixed, is smooth in `c`.
-* `TauCeti.Vortex.contDiff_reducedEquationMapOfCoeff`: `Φ` is smooth on `ℂ^m × H²(ℂ)`.
-* `TauCeti.Vortex.hasFDerivAt_reducedEquationMapOfCoeff`,
-  `TauCeti.Vortex.coeFn_reducedLinearizationOfCoeff`: its partial derivative in `u` is
-  `v ↦ Δv - h_c exp (2u) v / 4`.
-* `TauCeti.Vortex.reducedEquationMapOfCoeff_eq_zero_iff`: at a real `C²` correction,
-  `Φ(c, u) = 0` is the classical reduced equation.
-* `TauCeti.Vortex.reducedEquationMapOfCoeff_sobolevReducedSolution`: `Φ(c, u_c) = 0`.
+* {forward}`TauCeti.Vortex.hasFDerivAt_reducedEquationMap`,
+  {forward}`TauCeti.Vortex.fderiv_reducedEquationMap`: the derivative of $`N`.
+* {forward}`TauCeti.Vortex.contDiff_reducedEquationMap`: $`N` is $`C^{\infty}`.
+* {forward}`TauCeti.Vortex.coeFn_inclusionLp_reducedEquationMap`: the $`L^2` function of $`N(w)`.
+* {forward}`TauCeti.Vortex.reducedEquationMap_eq_zero_of_laplacian_eq`,
+  {forward}`TauCeti.Vortex.exists_reducedEquationMap_eq_zero`: solutions of the reduced equation are
+  zeros of $`N`.
+* {forward}`TauCeti.Vortex.contDiff_of_coeFn_eq_backgroundDefect_pow_mul`: a family of $`L^2`
+  functions $`\varphi_c^n a`, with $`a` fixed, is smooth in $`c`.
+* {forward}`TauCeti.Vortex.contDiff_reducedEquationMapOfCoeff`: $`\Phi` is smooth on
+  $`\mathbb{C}^m \times H^2(\mathbb{C})`.
+* {forward}`TauCeti.Vortex.hasFDerivAt_reducedEquationMapOfCoeff`,
+  {forward}`TauCeti.Vortex.coeFn_reducedLinearizationOfCoeff`: its partial derivative in $`u` is
+  $`v \mapsto \Delta v - h_c \exp(2u) v / 4`.
+* {forward}`TauCeti.Vortex.reducedEquationMapOfCoeff_eq_zero_iff`: at a real $`C^2` correction,
+  $`\Phi(c, u) = 0` is the classical reduced equation.
+* {forward}`TauCeti.Vortex.reducedEquationMapOfCoeff_sobolevReducedSolution`: $`\Phi(c, u_c) = 0`.
 
 ## References
 
-* C. H. Taubes, *Arbitrary N-vortex solutions to the first order Ginzburg-Landau equations*,
+* C. H. Taubes, _Arbitrary N-vortex solutions to the first order Ginzburg-Landau equations_,
   Comm. Math. Phys. 72 (1980), 277–292.
-* A. Jaffe and C. H. Taubes, *Vortices and Monopoles*, Progress in Physics 2, Birkhäuser, 1980,
+* A. Jaffe and C. H. Taubes, _Vortices and Monopoles_, Progress in Physics 2, Birkhäuser, 1980,
   Chapter III, Section 4.
 -/
 
@@ -159,31 +179,31 @@ namespace TauCeti.Vortex
 
 variable {P : Polynomial ℂ} {s : ℝ}
 
-/-- The coefficient `1 - h = (1 + ‖P‖²)⁻¹` of the reduced vortex equation, with
-`h = TauCeti.Vortex.backgroundWeight (P.eval ·)`, as an element of `H^s(ℂ)`. -/
+/-- The coefficient $`1 - h = (1 + \|P\|^2)^{-1}` of the reduced vortex equation, with
+$`h` = {lean}`TauCeti.Vortex.backgroundWeight (P.eval ·)`, as an element of $`H^s(\mathbb{C})`. -/
 def sobolevBackgroundDefect (hm : 0 < P.natDegree) (hs : 0 ≤ s) : H^{s}(ℂ) :=
   ofRealSobolevFunction hs (Polynomial.inv_one_add_norm_eval_sq_mem_realSobolevFunctions hm s)
 
-/-- The `L²` function of `sobolevBackgroundDefect hm hs` is `(1 + ‖P‖²)⁻¹`. -/
+/-- The $`L^2` function of {lean}`sobolevBackgroundDefect hm hs` is $`(1 + \|P\|^2)^{-1}`. -/
 theorem coeFn_inclusionLp_sobolevBackgroundDefect (hm : 0 < P.natDegree) (hs : 0 ≤ s) :
     ⇑(inclusionLp hs (sobolevBackgroundDefect hm hs)) =ᵐ[(volume : Measure ℂ)]
       fun z ↦ (((1 + ‖P.eval z‖ ^ 2)⁻¹ : ℝ) : ℂ) :=
   coeFn_inclusionLp_ofRealSobolevFunction hs _
 
-/-- The source `k = (h - 1) / 8 + g` of the reduced vortex equation,
-`TauCeti.Vortex.backgroundSource (P.eval ·)`, as an element of `H^s(ℂ)`. -/
+/-- The source $`k = (h - 1) / 8 + g` of the reduced vortex equation,
+{lean}`TauCeti.Vortex.backgroundSource (P.eval ·)`, as an element of $`H^s(\mathbb{C})`. -/
 def sobolevBackgroundSource (hm : 0 < P.natDegree) (hs : 0 ≤ s) : H^{s}(ℂ) :=
   ofRealSobolevFunction hs (backgroundSource_mem_realSobolevFunctions hm s)
 
-/-- The `L²` function of `sobolevBackgroundSource hm hs` is
-`TauCeti.Vortex.backgroundSource (P.eval ·)`. -/
+/-- The $`L^2` function of {lean}`sobolevBackgroundSource hm hs` is
+{lean}`TauCeti.Vortex.backgroundSource (P.eval ·)`. -/
 theorem coeFn_inclusionLp_sobolevBackgroundSource (hm : 0 < P.natDegree) (hs : 0 ≤ s) :
     ⇑(inclusionLp hs (sobolevBackgroundSource hm hs)) =ᵐ[(volume : Measure ℂ)]
       fun z ↦ (backgroundSource (P.eval ·) z : ℂ) :=
   coeFn_inclusionLp_ofRealSobolevFunction hs _
 
-/-- Multiplication by `h = 1 - (1 + ‖P‖²)⁻¹` on `H^s(ℂ)`: the `L²` function of
-`x - (1 + ‖P‖²)⁻¹ x` is `h x`. -/
+/-- Multiplication by $`h = 1 - (1 + \|P\|^2)^{-1}` on $`H^s(\mathbb{C})`: the $`L^2` function of
+$`x - (1 + \|P\|^2)^{-1} x` is $`h x`. -/
 private theorem coeFn_inclusionLp_sub_mulCLM_sobolevBackgroundDefect (hm : 0 < P.natDegree)
     (hs : 1 < s) (x : H^{s}(ℂ)) :
     ⇑(inclusionLp (by linarith)
@@ -205,27 +225,29 @@ private theorem coeFn_inclusionLp_sub_mulCLM_sobolevBackgroundDefect (hm : 0 < P
   field_simp
   ring
 
-/-- **The reduced vortex equation on the Sobolev scale.** For a polynomial `P` of positive degree
-and `s > 1`, the map `N : H^(s+2)(ℂ) → H^s(ℂ)`,
+/-- *The reduced vortex equation on the Sobolev scale.* For a polynomial {lean}`P` of positive
+degree and $`s > 1`, the map $`N : H^{s+2}(\mathbb{C}) \to H^s(\mathbb{C})`,
 
-`N(w) = -Δw + h (exp (2w) - 1) / 8 + k`,
+$`N(w) = -\Delta w + h (\exp(2w) - 1) / 8 + k`,
 
-with `h = ‖P‖² / (1 + ‖P‖²)` and `k = (h - 1) / 8 + 2 ‖P'‖² / (1 + ‖P‖²)²`. The `L²` function
-of `N(w)` is the residual of the reduced equation
-`Δw = (h exp (2w) - 1) / 8 + 2 ‖P'‖² / (1 + ‖P‖²)²`
-(`TauCeti.Vortex.coeFn_inclusionLp_reducedEquationMap`), so a zero of `N` is an
-almost-everywhere, possibly complex-valued, solution, and the element of `H^(s+2)(ℂ)` of a
+with $`h = \|P\|^2 / (1 + \|P\|^2)` and $`k = (h - 1) / 8 + 2 \|P'\|^2 / (1 + \|P\|^2)^2`. The
+$`L^2` function of $`N(w)` is the residual of the reduced equation
+$`\Delta w = (h \exp(2w) - 1) / 8 + 2 \|P'\|^2 / (1 + \|P\|^2)^2`
+({forward}`TauCeti.Vortex.coeFn_inclusionLp_reducedEquationMap`), so a zero of $`N` is an
+almost-everywhere, possibly complex-valued, solution, and the element of $`H^{s+2}(\mathbb{C})` of a
 classical real square-integrable solution is a zero
-(`TauCeti.Vortex.reducedEquationMap_eq_zero_of_laplacian_eq`). Here `h (exp (2w) - 1)` is
-computed as `(1 - (1 - h)) (exp (2w) - 1)`, since `1 - h`, unlike `h`, lies in `H^s(ℂ)`. -/
+({forward}`TauCeti.Vortex.reducedEquationMap_eq_zero_of_laplacian_eq`). Here $`h(\exp(2w) - 1)` is
+computed as $`(1 - (1 - h)) (\exp(2w) - 1)`, since $`1 - h`, unlike $`h`, lies in
+$`H^s(\mathbb{C})`.
+-/
 def reducedEquationMap (hm : 0 < P.natDegree) (hs : 1 < s) (w : H^{s + 2}(ℂ)) : H^{s}(ℂ) :=
   -laplacianCLM s w + (8⁻¹ : ℂ) • (ContinuousLinearMap.id ℂ H^{s}(ℂ) -
       mulCLM (finrank_real_complex_lt_two_mul hs) (sobolevBackgroundDefect hm (by linarith)))
     (expSubOne (finrank_real_complex_lt_two_mul hs) ((2 : ℂ) • inclusion (by linarith) w)) +
     sobolevBackgroundSource hm (by linarith)
 
-/-- The defining formula of `TauCeti.Vortex.reducedEquationMap`:
-`N(w) = -Δw + (1 - (1 - h)) (exp (2w) - 1) / 8 + k`. -/
+/-- The defining formula of {name}`TauCeti.Vortex.reducedEquationMap`:
+$`N(w) = -\Delta w + (1 - (1 - h)) (\exp(2w) - 1) / 8 + k`. -/
 theorem reducedEquationMap_def (hm : 0 < P.natDegree) (hs : 1 < s) (w : H^{s + 2}(ℂ)) :
     reducedEquationMap hm hs w = -laplacianCLM s w + (8⁻¹ : ℂ) •
       (ContinuousLinearMap.id ℂ H^{s}(ℂ) - mulCLM (finrank_real_complex_lt_two_mul hs)
@@ -234,10 +256,11 @@ theorem reducedEquationMap_def (hm : 0 < P.natDegree) (hs : 1 < s) (w : H^{s + 2
     sobolevBackgroundSource hm (by linarith) :=
   (rfl)
 
-/-- **The linearized reduced vortex equation.** The derivative of
-`TauCeti.Vortex.reducedEquationMap` at `w`, the operator `v ↦ -Δv + h exp (2w) v / 4`
-(`TauCeti.Vortex.coeFn_inclusionLp_reducedEquationDeriv`), computed as
-`-Δv + (1 - (1 - h)) (1 + (exp (2w) - 1)) v / 4`. -/
+/-- *The linearized reduced vortex equation.* The derivative of
+{name}`TauCeti.Vortex.reducedEquationMap` at {lean}`w`, the operator
+$`v \mapsto -\Delta v + h \exp(2w) v / 4`
+({forward}`TauCeti.Vortex.coeFn_inclusionLp_reducedEquationDeriv`), computed as
+$`-\Delta v + (1 - (1 - h)) (1 + (\exp(2w) - 1)) v / 4`. -/
 def reducedEquationDeriv (hm : 0 < P.natDegree) (hs : 1 < s) (w : H^{s + 2}(ℂ)) :
     H^{s + 2}(ℂ) →L[ℂ] H^{s}(ℂ) :=
   -laplacianCLM s + (4⁻¹ : ℂ) • ((ContinuousLinearMap.id ℂ H^{s}(ℂ) -
@@ -246,8 +269,8 @@ def reducedEquationDeriv (hm : 0 < P.natDegree) (hs : 1 < s) (w : H^{s + 2}(ℂ)
       (expSubOne (finrank_real_complex_lt_two_mul hs) ((2 : ℂ) • inclusion (by linarith) w))) ∘L
     inclusion (by linarith))
 
-/-- The operator `TauCeti.Vortex.reducedEquationDeriv` applied to `v`:
-`DN(w) v = -Δv + (1 - (1 - h)) (v + (exp (2w) - 1) v) / 4`. -/
+/-- The operator {name}`TauCeti.Vortex.reducedEquationDeriv` applied to {lean}`v`:
+$`DN(w) v = -\Delta v + (1 - (1 - h)) (v + (\exp(2w) - 1) v) / 4`. -/
 theorem reducedEquationDeriv_apply (hm : 0 < P.natDegree) (hs : 1 < s) (w v : H^{s + 2}(ℂ)) :
     reducedEquationDeriv hm hs w v = -laplacianCLM s v + (4⁻¹ : ℂ) •
       (ContinuousLinearMap.id ℂ H^{s}(ℂ) - mulCLM (finrank_real_complex_lt_two_mul hs)
@@ -257,9 +280,9 @@ theorem reducedEquationDeriv_apply (hm : 0 < P.natDegree) (hs : 1 < s) (w v : H^
         (inclusion (by linarith) v)) :=
   (rfl)
 
-/-- **The derivative of the reduced vortex equation**: at `w`, the derivative of
-`TauCeti.Vortex.reducedEquationMap` is `TauCeti.Vortex.reducedEquationDeriv`,
-`v ↦ -Δv + h exp (2w) v / 4`. -/
+/-- *The derivative of the reduced vortex equation*: at {lean}`w`, the derivative of
+{name}`TauCeti.Vortex.reducedEquationMap` is {name}`TauCeti.Vortex.reducedEquationDeriv`,
+$`v \mapsto -\Delta v + h \exp(2w) v / 4`. -/
 theorem hasFDerivAt_reducedEquationMap (hm : 0 < P.natDegree) (hs : 1 < s) (w : H^{s + 2}(ℂ)) :
     HasFDerivAt (reducedEquationMap hm hs) (reducedEquationDeriv hm hs w) w := by
   have hs' := finrank_real_complex_lt_two_mul hs
@@ -276,14 +299,14 @@ theorem hasFDerivAt_reducedEquationMap (hm : 0 < P.natDegree) (hs : 1 < s) (w : 
     _root_.smul_apply, ContinuousLinearMap.comp_apply, map_smul, smul_smul, A, ι]
   norm_num
 
-/-- The derivative of `TauCeti.Vortex.reducedEquationMap` at `w` is
-`TauCeti.Vortex.reducedEquationDeriv`. -/
+/-- The derivative of {name}`TauCeti.Vortex.reducedEquationMap` at {lean}`w` is
+{name}`TauCeti.Vortex.reducedEquationDeriv`. -/
 theorem fderiv_reducedEquationMap (hm : 0 < P.natDegree) (hs : 1 < s) (w : H^{s + 2}(ℂ)) :
     fderiv ℂ (reducedEquationMap hm hs) w = reducedEquationDeriv hm hs w :=
   (hasFDerivAt_reducedEquationMap hm hs w).fderiv
 
-/-- **The reduced vortex equation is a smooth map** `H^(s+2)(ℂ) → H^s(ℂ)`, `s > 1`: it is `C^∞`
-over `ℂ`. -/
+/-- *The reduced vortex equation is a smooth map* $`H^{s+2}(\mathbb{C}) \to H^s(\mathbb{C})`,
+$`s > 1`: it is $`C^{\infty}` over $`\mathbb{C}`. -/
 theorem contDiff_reducedEquationMap (hm : 0 < P.natDegree) (hs : 1 < s) :
     ContDiff ℂ ∞ (reducedEquationMap hm hs) := by
   have hs' := finrank_real_complex_lt_two_mul hs
@@ -293,7 +316,8 @@ theorem contDiff_reducedEquationMap (hm : 0 < P.natDegree) (hs : 1 < s) :
         ((inclusion (by linarith)).contDiff.const_smul (2 : ℂ)))).const_smul _)).add
     contDiff_const
 
-/-- The `L²` function of `exp (2w) - 1` in `H^s(ℂ)`, for `w ∈ H^(s+2)(ℂ)`. -/
+/-- The $`L^2` function of $`\exp (2w) - 1` in $`H^s(\mathbb{C})`, for $`w \in H^{s+2}(\mathbb{C})`.
+-/
 private theorem coeFn_inclusionLp_expSubOne_two_smul (hs : 1 < s) (w : H^{s + 2}(ℂ)) :
     ⇑(inclusionLp (by linarith)
         (expSubOne (finrank_real_complex_lt_two_mul hs) ((2 : ℂ) • inclusion (by linarith) w)))
@@ -307,11 +331,12 @@ private theorem coeFn_inclusionLp_expSubOne_two_smul (hs : 1 < s) (w : H^{s + 2}
     EventuallyEq.rfl] with z h₁ h₂
   rw [h₁, h₂, smul_eq_mul, inclusionLp_inclusion]
 
-/-- The `L²` function of `TauCeti.Vortex.reducedEquationMap`: for `w ∈ H^(s+2)(ℂ)`, with `L²`
-function `w(z)`, the `L²` function of `N(w)` is `-Δw + h (exp (2w) - 1) / 8 + k`, where
-`h = TauCeti.Vortex.backgroundWeight (P.eval ·)` and
-`k = TauCeti.Vortex.backgroundSource (P.eval ·)`. For a real `w` this is
-`-Δw + TauCeti.Vortex.reducedSource P w`. -/
+/-- The $`L^2` function of {name}`TauCeti.Vortex.reducedEquationMap`: for
+$`w \in H^{s+2}(\mathbb{C})`, with $`L^2` function $`w(z)`, the $`L^2` function of $`N(w)` is
+$`-\Delta w + h (\exp(2w) - 1) / 8 + k`, where $`h` =
+{lean}`TauCeti.Vortex.backgroundWeight (P.eval ·)` and $`k` =
+{lean}`TauCeti.Vortex.backgroundSource (P.eval ·)`. For a real {lean}`w` this is $`-\Delta w` plus
+{name}`TauCeti.Vortex.reducedSource` applied to $`P` and $`w`. -/
 theorem coeFn_inclusionLp_reducedEquationMap (hm : 0 < P.natDegree) (hs : 1 < s)
     (w : H^{s + 2}(ℂ)) :
     ⇑(inclusionLp (by linarith) (reducedEquationMap hm hs w)) =ᵐ[(volume : Measure ℂ)] fun z ↦
@@ -334,9 +359,10 @@ theorem coeFn_inclusionLp_reducedEquationMap (hm : 0 < P.natDegree) (hs : 1 < s)
   rw [h₁, h₂, smul_eq_mul]
   ring
 
-/-- The `L²` function of `TauCeti.Vortex.reducedEquationDeriv`: for `w, v ∈ H^(s+2)(ℂ)`, with `L²`
-functions `w(z)` and `v(z)`, the derivative `DN(w) v` has `L²` function `-Δv + h exp (2w) v / 4`,
-where `h = TauCeti.Vortex.backgroundWeight (P.eval ·)`. -/
+/-- The $`L^2` function of {name}`TauCeti.Vortex.reducedEquationDeriv`: for
+$`w, v \in H^{s+2}(\mathbb{C})`, with $`L^2` functions $`w(z)` and $`v(z)`, the derivative
+$`DN(w) v` has $`L^2` function $`-\Delta v + h \exp(2w) v / 4`, where $`h` =
+{lean}`TauCeti.Vortex.backgroundWeight (P.eval ·)`. -/
 theorem coeFn_inclusionLp_reducedEquationDeriv (hm : 0 < P.natDegree) (hs : 1 < s)
     (w v : H^{s + 2}(ℂ)) :
     ⇑(inclusionLp (by linarith) (reducedEquationDeriv hm hs w v)) =ᵐ[(volume : Measure ℂ)]
@@ -369,9 +395,10 @@ theorem coeFn_inclusionLp_reducedEquationDeriv (hm : 0 < P.natDegree) (hs : 1 < 
   rw [h₁, h₂, smul_eq_mul]
   ring
 
-/-- **Solutions of the reduced equation are zeros of `TauCeti.Vortex.reducedEquationMap`.** Let
-`w` be a real `C²` solution of the reduced equation `Δw = TauCeti.Vortex.reducedSource P w`
-whose class `W` lies in `H^(s+2)(ℂ)`. Then `N(W) = 0`. -/
+/-- *Solutions of the reduced equation are zeros of {name}`TauCeti.Vortex.reducedEquationMap`.* Let
+{lean}`w` be a real $`C^2` solution of the reduced equation
+$`\Delta w = \operatorname{reducedSource}(P, w)` whose class {lean}`W` lies in
+$`H^{s+2}(\mathbb{C})`. Then $`N(W) = 0`. -/
 theorem reducedEquationMap_eq_zero_of_laplacian_eq (hm : 0 < P.natDegree) (hs : 1 < s)
     {w : ℂ → ℝ} (hw : ContDiff ℝ 2 w) (hΔ : ∀ z, Δ w z = reducedSource P w z)
     {W : H^{s + 2}(ℂ)}
@@ -387,9 +414,10 @@ theorem reducedEquationMap_eq_zero_of_laplacian_eq (hm : 0 < P.natDegree) (hs : 
   push_cast
   ring
 
-/-- **The reduced vortex equation has a zero in every `H^(s+2)(ℂ)`.** Taubes's smooth solution
-`w` of the reduced equation (`TauCeti.Vortex.exists_contDiff_memLp_laplacian_eq_reduced`) has its
-class `W` in `H^(s+2)(ℂ)`, and `N(W) = 0`. -/
+/-- *The reduced vortex equation has a zero in every $`H^{s+2}(\mathbb{C})`.* Taubes's smooth
+solution $`w` of the reduced equation
+({name}`TauCeti.Vortex.exists_contDiff_memLp_laplacian_eq_reduced`) has its class $`W` in
+$`H^{s+2}(\mathbb{C})`, and $`N(W) = 0`. -/
 theorem exists_reducedEquationMap_eq_zero (hm : 0 < P.natDegree) (hs : 1 < s) :
     ∃ w : ℂ → ℝ, ContDiff ℝ ∞ w ∧ (∀ z, Δ w z = reducedSource P w z) ∧ ∃ W : H^{s + 2}(ℂ),
       ⇑(inclusionLp (by linarith) W) =ᵐ[(volume : Measure ℂ)] (fun z ↦ (w z : ℂ)) ∧
@@ -415,8 +443,8 @@ open scoped BesselPotentialSpace ContDiff Topology ComplexConjugate ENNReal Lapl
 
 /-! ### The defect of the background weight -/
 
-/-- The defect `1 - h = (1 + ‖P‖²)⁻¹` of the background weight `h = ‖P‖² / (1 + ‖P‖²)`
-(`TauCeti.Vortex.backgroundWeight`), as a bounded continuous complex function. -/
+/-- The defect $`1 - h = (1 + \|P\|^2)^{-1}` of the background weight $`h = \|P\|^2 / (1 + \|P\|^2)`
+({name}`TauCeti.Vortex.backgroundWeight`), as a bounded continuous complex function. -/
 def backgroundDefect (P : _root_.Polynomial ℂ) : ℂ →ᵇ ℂ :=
   .ofNormedAddCommGroup (fun z ↦ (((1 + ‖P.eval z‖ ^ 2)⁻¹ : ℝ) : ℂ))
     (Complex.continuous_ofReal.comp ((continuous_const.add (P.continuous.norm.pow 2)).inv₀
@@ -424,19 +452,19 @@ def backgroundDefect (P : _root_.Polynomial ℂ) : ℂ →ᵇ ℂ :=
     rw [Complex.norm_real, Real.norm_of_nonneg (by positivity)]
     exact inv_le_one_of_one_le₀ (by nlinarith [norm_nonneg (P.eval z)])
 
-/-- The values of the defect `(1 + ‖P‖²)⁻¹`. -/
+/-- The values of the defect $`(1 + \|P\|^2)^{-1}`. -/
 @[simp]
 theorem backgroundDefect_apply (P : _root_.Polynomial ℂ) (z : ℂ) :
     backgroundDefect P z = (((1 + ‖P.eval z‖ ^ 2)⁻¹ : ℝ) : ℂ) :=
   (rfl)
 
-/-- `1 + ‖P z‖² ≠ 0`, as a complex number. -/
+/-- $`1 + \|P(z)\|^2 \ne 0`, as a complex number. -/
 private theorem one_add_norm_sq_ne_zero (P : _root_.Polynomial ℂ) (z : ℂ) :
     (1 + (‖P.eval z‖ : ℂ) ^ 2) ≠ 0 := by
   exact_mod_cast (by positivity : (0 : ℝ) < 1 + ‖P.eval z‖ ^ 2).ne'
 
-/-- The source `k = (h - 1) / 8 + 2 ‖P'‖² / (1 + ‖P‖²)²` in terms of the defect `φ = 1 - h`:
-`k = -φ / 8 + 2 ‖P'‖² φ²`. -/
+/-- The source $`k = (h - 1) / 8 + 2 \|P'\|^2 / (1 + \|P\|^2)^2` in terms of the defect
+$`\varphi = 1 - h`: $`k = -\varphi / 8 + 2 \|P'\|^2 \varphi^2`. -/
 theorem backgroundSource_eq_backgroundDefect (P : _root_.Polynomial ℂ) (z : ℂ) :
     (backgroundSource (P.eval ·) z : ℂ) = -8⁻¹ * backgroundDefect P z +
       2 * ((‖P.derivative.eval z‖ ^ 2 : ℝ) : ℂ) * backgroundDefect P z ^ 2 := by
@@ -453,7 +481,8 @@ section Expansion
 
 variable (P₀ : _root_.Polynomial ℂ)
 
-/-- For `i, j ≤ deg P₀`, the function `conj z ^ i z ^ j / (1 + ‖P₀ z‖²)` is bounded. -/
+/-- For $`i, j \le \deg P_0`, the function $`\operatorname{conj}(z)^i z^j / (1 + \|P_0(z)\|^2)` is
+bounded. -/
 private theorem exists_norm_monomialWeight_le (hP₀ : P₀ ≠ 0) {i j : ℕ} (hi : i ≤ P₀.natDegree)
     (hj : j ≤ P₀.natDegree) :
     ∃ C, ∀ z : ℂ, ‖conj z ^ i * z ^ j * backgroundDefect P₀ z‖ ≤ C := by
@@ -478,15 +507,19 @@ private theorem exists_norm_monomialWeight_le (hP₀ : P₀ ≠ 0) {i j : ℕ} (
         gcongr; nlinarith [sq_nonneg (a - 1)]
     _ = 2 * (Ci * Cj) * (1 + a ^ 2) := by ring
 
-/-- The bounded continuous function `conj z ^ i z ^ j / (1 + ‖P₀ z‖²)` for `i, j ≤ n ≤ deg P₀`. -/
+/-- The bounded continuous function $`\operatorname{conj}(z)^i z^j / (1 + \|P_0(z)\|^2)` for
+$`i, j \le n \le \deg P_0`. -/
 private def monomialWeight (hP₀ : P₀ ≠ 0) {n : ℕ} (hn : n ≤ P₀.natDegree) (i j : Fin (n + 1)) :
     ℂ →ᵇ ℂ :=
   .ofNormedAddCommGroup (fun z ↦ conj z ^ (i : ℕ) * z ^ (j : ℕ) * backgroundDefect P₀ z)
     (by fun_prop) _ (exists_norm_monomialWeight_le P₀ hP₀ (i.is_le.trans hn)
       (j.is_le.trans hn)).choose_spec
 
-/-- The bounded continuous function `‖Q‖² / (1 + ‖P₀‖²)` of a polynomial `Q` with coefficients
-`a`, as the quadratic form `∑ conj (a i) a j conj z ^ i z ^ j / (1 + ‖P₀ z‖²)` in `a`. -/
+/-- The bounded continuous function $`\|Q\|^2 / (1 + \|P_0\|^2)` of a polynomial $`Q` with
+coefficients {lean}`a`, as the quadratic form
+$`\sum \operatorname{conj}(a(i)) a(j) \operatorname{conj}(z)^i z^j / (1 + \|P_0(z)\|^2)` in
+{lean}`a`.
+-/
 private def normSqWeight (hP₀ : P₀ ≠ 0) {n : ℕ} (hn : n ≤ P₀.natDegree) (a : Fin (n + 1) → ℂ) :
     ℂ →ᵇ ℂ :=
   ∑ i, ∑ j, (conj (a i) * a j) • monomialWeight P₀ hP₀ hn i j
@@ -502,8 +535,8 @@ private theorem normSqWeight_apply (hP₀ : P₀ ≠ 0) {n : ℕ} (hn : n ≤ P�
   rw [smul_apply, smul_eq_mul, monomialWeight, coe_ofNormedAddCommGroup]
   ring
 
-/-- The quadratic form `normSqWeight` depends smoothly on coefficients that depend smoothly on a
-parameter. -/
+/-- The quadratic form {name}`normSqWeight` depends smoothly on coefficients that depend smoothly on
+a parameter. -/
 private theorem contDiff_normSqWeight (hP₀ : P₀ ≠ 0) {n : ℕ} (hn : n ≤ P₀.natDegree)
     {Y : Type*} [NormedAddCommGroup Y] [NormedSpace ℝ Y] {a : Y → Fin (n + 1) → ℂ}
     (ha : ∀ i, ContDiff ℝ ∞ fun y ↦ a y i) :
@@ -515,7 +548,7 @@ private theorem contDiff_normSqWeight (hP₀ : P₀ ≠ 0) {n : ℕ} (hn : n ≤
 
 end Expansion
 
-/-! ### Degree bounds for `P_c` and `P_c'` -/
+/-! ### Degree bounds for $`P_c` and $`P_c'` -/
 
 section Coefficients
 
@@ -538,15 +571,15 @@ section Family
 
 variable {m : ℕ}
 
-/-- `(1 + ‖P_c‖²)⁻¹` is square integrable when `m ≥ 1`. -/
+/-- $`(1 + \|P_c\|^2)^{-1}` is square integrable when $`m \ge 1`. -/
 theorem memLp_backgroundDefect_monicOfCoeff (hm : 0 < m) (c : Fin m → ℂ) :
     MemLp (backgroundDefect (monicOfCoeff c)) 2 volume := by
   have h := (_root_.Polynomial.memLp_inv_one_add_norm_eval_sq
     (P := monicOfCoeff c) (by rwa [natDegree_monicOfCoeff])).ofReal (K := ℂ)
   exact h.ae_eq (.of_forall fun z ↦ by simp)
 
-/-- The source `k_c` of the reduced equation, as a complex function, is square integrable when
-`m ≥ 1`. -/
+/-- The source $`k_c` of the reduced equation, as a complex function, is square integrable when
+$`m \ge 1`. -/
 theorem memLp_backgroundSource_monicOfCoeff (hm : 0 < m) (c : Fin m → ℂ) :
     MemLp (fun z ↦ (backgroundSource ((monicOfCoeff c).eval ·) z : ℂ)) 2 volume := by
   have h := (memLp_two_mul_norm_derivative_eval_sq_div_sub_inv_div_eight
@@ -557,21 +590,22 @@ theorem memLp_backgroundSource_monicOfCoeff (hm : 0 < m) (c : Fin m → ℂ) :
   rw [backgroundSource_def, backgroundWeight_eq_one_sub_inv, _root_.Polynomial.deriv]
   ring
 
-/-- The defect `φ_c = (1 + ‖P_c‖²)⁻¹` as an element of `L²(ℂ)`, for `m ≥ 1`. -/
+/-- The defect $`\varphi_c = (1 + \|P_c\|^2)^{-1}` as an element of $`L^2(\mathbb{C})`, for
+$`m \ge 1`. -/
 def backgroundDefectLp (hm : 0 < m) (c : Fin m → ℂ) : Lp ℂ 2 (volume : Measure ℂ) :=
   (memLp_backgroundDefect_monicOfCoeff hm c).toLp _
 
-/-- The source `k_c = (h_c - 1) / 8 + 2 ‖P_c'‖² / (1 + ‖P_c‖²)²` of the reduced equation
-(`TauCeti.Vortex.backgroundSource`) as an element of `L²(ℂ)`, for `m ≥ 1`. -/
+/-- The source $`k_c = (h_c - 1) / 8 + 2 \|P_c'\|^2 / (1 + \|P_c\|^2)^2` of the reduced equation
+({name}`TauCeti.Vortex.backgroundSource`) as an element of $`L^2(\mathbb{C})`, for $`m \ge 1`. -/
 def backgroundSourceLp (hm : 0 < m) (c : Fin m → ℂ) : Lp ℂ 2 (volume : Measure ℂ) :=
   (memLp_backgroundSource_monicOfCoeff hm c).toLp _
 
-/-- The `L²` function of `backgroundDefectLp hm c` is `(1 + ‖P_c‖²)⁻¹`. -/
+/-- The $`L^2` function of {lean}`backgroundDefectLp hm c` is $`(1 + \|P_c\|^2)^{-1}`. -/
 theorem coeFn_backgroundDefectLp (hm : 0 < m) (c : Fin m → ℂ) :
     backgroundDefectLp hm c =ᵐ[volume] backgroundDefect (monicOfCoeff c) :=
   MemLp.coeFn_toLp _
 
-/-- The `L²` function of `backgroundSourceLp hm c` is the source `k_c`. -/
+/-- The $`L^2` function of {lean}`backgroundSourceLp hm c` is the source $`k_c`. -/
 theorem coeFn_backgroundSourceLp (hm : 0 < m) (c : Fin m → ℂ) :
     backgroundSourceLp hm c =ᵐ[volume]
       fun z ↦ (backgroundSource ((monicOfCoeff c).eval ·) z : ℂ) :=
@@ -585,10 +619,11 @@ section Smooth
 
 variable {m : ℕ}
 
-/-- The local representation of the coefficient dependence near `c₀`: with
-`ρ_c = (1 + ‖P_c‖²) φ₀` and `σ_c = ‖P_c'‖² φ₀`, where `φ₀ = φ_{c₀}`, both polynomial in `c` and
-`conj c`. Since `ρ_{c₀} = 1`, `ρ_c` is invertible near `c₀`, with smooth inverse, and there
-`φ_c = φ₀ ρ_c⁻¹`. -/
+/-- The local representation of the coefficient dependence near {lean}`c₀`: with
+$`\rho_c = (1 + \|P_c\|^2) \varphi_0` and $`\sigma_c = \|P_c'\|^2 \varphi_0`, where
+$`\varphi_0 = \varphi_{c_0}`, both polynomial in $`c` and $`\operatorname{conj}(c)`. Since
+$`\rho_{c_0} = 1`, $`\rho_c` is invertible near {lean}`c₀`, with smooth inverse, and there
+$`\varphi_c = \varphi_0 \rho_c^{-1}`. -/
 private theorem exists_local_repr (c₀ : Fin m → ℂ) :
     ∃ ρ σ : (Fin m → ℂ) → ℂ →ᵇ ℂ, ContDiff ℝ ∞ σ ∧
       ContDiffAt ℝ ∞ (fun c ↦ Ring.inverse (ρ c)) c₀ ∧
@@ -637,17 +672,18 @@ private theorem exists_local_repr (c₀ : Fin m → ℂ) :
     hinv, hdef, fun c z ↦ ?_⟩
   exact normSqWeight_apply P₀ hP₀ hn (natDegree_derivative_monicOfCoeff_lt c) z
 
-/-- **The defect depends smoothly on the coefficients**, as a bounded continuous function. -/
+/-- *The defect depends smoothly on the coefficients*, as a bounded continuous function. -/
 theorem contDiff_backgroundDefect_monicOfCoeff :
     ContDiff ℝ ∞ fun c : Fin m → ℂ ↦ backgroundDefect (monicOfCoeff c) := by
   refine contDiff_iff_contDiffAt.2 fun c₀ ↦ ?_
   obtain ⟨ρ, -, -, hinv, hdef, -⟩ := exists_local_repr c₀
   exact (contDiffAt_const.mul hinv).congr_of_eventuallyEq hdef
 
-/-- **Powers of the defect times a fixed function depend smoothly on the coefficients in
-`L²(ℂ)`.** If the `L²` function of `f c` is `φ_c ^ n a` for a fixed function `a`, then `c ↦ f c`
-is smooth. Near `c₀`, `φ_c ^ n a = ψ_c ^ n φ_{c₀} ^ n a` with `ψ_c = ρ_c⁻¹` bounded continuous and
-smooth at `c₀`. -/
+/-- *Powers of the defect times a fixed function depend smoothly on the coefficients in
+$`L^2(\mathbb{C})`.* If the $`L^2` function of $`f(c)` is $`\varphi_c^n a` for a fixed function
+{lean}`a`, then $`c \mapsto f c` is smooth. Near $`c_0`,
+$`\varphi_c^n a = \psi_c^n \varphi_{c_0}^n a` with $`\psi_c = \rho_c^{-1}` bounded continuous and
+smooth at $`c_0`. -/
 theorem contDiff_of_coeFn_eq_backgroundDefect_pow_mul
     {f : (Fin m → ℂ) → Lp ℂ 2 (volume : Measure ℂ)} (n : ℕ) (a : ℂ → ℂ)
     (hf : ∀ c, f c =ᵐ[volume] fun z ↦ backgroundDefect (monicOfCoeff c) z ^ n * a z) :
@@ -665,13 +701,13 @@ theorem contDiff_of_coeFn_eq_backgroundDefect_pow_mul
   rw [h₁, h₂, h₃, hc, mul_apply, pow_apply, smul_eq_mul, mul_pow]
   ring
 
-/-- **The defect depends smoothly on the coefficients**, as an element of `L²(ℂ)`. -/
+/-- *The defect depends smoothly on the coefficients*, as an element of $`L^2(\mathbb{C})`. -/
 theorem contDiff_backgroundDefectLp (hm : 0 < m) :
     ContDiff ℝ ∞ (backgroundDefectLp (m := m) hm) :=
   contDiff_of_coeFn_eq_backgroundDefect_pow_mul 1 1 fun c ↦
     (coeFn_backgroundDefectLp hm c).trans (.of_forall fun z ↦ by simp)
 
-/-- **The source depends smoothly on the coefficients**, as an element of `L²(ℂ)`. -/
+/-- *The source depends smoothly on the coefficients*, as an element of $`L^2(\mathbb{C})`. -/
 theorem contDiff_backgroundSourceLp (hm : 0 < m) :
     ContDiff ℝ ∞ (backgroundSourceLp (m := m) hm) := by
   refine contDiff_iff_contDiffAt.2 fun c₀ ↦ ?_
@@ -709,26 +745,26 @@ section EquationMap
 
 variable {m : ℕ}
 
-/-- `dim ℂ = 2 < 2 · 2`: `H²(ℂ)` is an algebra. -/
+/-- $`\dim \mathbb{C} = 2 < 2 \cdot 2`: $`H^2(\mathbb{C})` is an algebra. -/
 private theorem finrank_lt : (finrank ℝ ℂ : ℝ) < 2 * 2 :=
   finrank_real_complex_lt_two_mul one_lt_two
 
-/-- The nonlinearity `exp (2u) - 1` as an element of `H²(ℂ)`. -/
+/-- The nonlinearity $`\exp (2u) - 1` as an element of $`H^2(\mathbb{C})`. -/
 private def expTwo (u : H^{2}(ℂ)) : H^{2}(ℂ) :=
   expSubOne finrank_lt ((2 : ℂ) • u)
 
 private theorem contDiff_expTwo : ContDiff ℂ ∞ expTwo :=
   (contDiff_expSubOne finrank_lt).comp (contDiff_id.const_smul (2 : ℂ))
 
-/-- If the `L²` function of `u ∈ H²(ℂ)` is a real `C²` function `w`, then the `L²` function of
-its Laplacian in `H⁰(ℂ)` is `Δw`. -/
+/-- If the $`L^2` function of $`u \in H^2(\mathbb{C})` is a real $`C^2` function {lean}`w`, then the
+$`L^2` function of its Laplacian in $`H^0(\mathbb{C})` is $`\Delta w`. -/
 private theorem coeFn_inclusionLp_laplacianCLM_inclusion {w : ℂ → ℝ} (hw : ContDiff ℝ 2 w)
     {u : H^{2}(ℂ)} (hu : ⇑(inclusionLp zero_le_two u) =ᵐ[volume] fun z ↦ (w z : ℂ)) :
     ⇑(inclusionLp le_rfl (laplacianCLM 0 (inclusion (by norm_num) u))) =ᵐ[volume]
       fun z ↦ (Δ w z : ℂ) :=
   coeFn_inclusionLp_laplacianCLM_ae_eq le_rfl hw (by rwa [inclusionLp_inclusion])
 
-/-- The `L²` function of `expTwo u` is almost everywhere `exp (2u) - 1`. -/
+/-- The $`L^2` function of {lean}`expTwo u` is almost everywhere $`\exp (2u) - 1`. -/
 private theorem coeFn_inclusionLp_expTwo (u : H^{2}(ℂ)) :
     ⇑(inclusionLp zero_le_two (expTwo u)) =ᵐ[volume]
       fun z ↦ Complex.exp (2 * inclusionLp zero_le_two u z) - 1 := by
@@ -737,7 +773,7 @@ private theorem coeFn_inclusionLp_expTwo (u : H^{2}(ℂ)) :
   filter_upwards [he, coeFn_inclusionLp_smul_ae_eq zero_le_two (2 : ℂ) (u := u) .rfl] with z h₁ h₂
   rw [expTwo, h₁, h₂, smul_eq_mul]
 
-/-- Multiplication of `L²(ℂ)` by the background weight `h_c = 1 - φ_c`. -/
+/-- Multiplication of $`L^2(\mathbb{C})` by the background weight $`h_c = 1 - \varphi_c`. -/
 private def backgroundWeightMulL (c : Fin m → ℂ) :
     Lp ℂ 2 (volume : Measure ℂ) →L[ℂ] Lp ℂ 2 (volume : Measure ℂ) :=
   ContinuousLinearMap.id ℂ _ - mulLpL volume 2 (backgroundDefect (monicOfCoeff c))
@@ -746,7 +782,7 @@ private theorem backgroundWeightMulL_apply (c : Fin m → ℂ) (f : Lp ℂ 2 (vo
     backgroundWeightMulL c f = f - mulLpL volume 2 (backgroundDefect (monicOfCoeff c)) f :=
   rfl
 
-/-- `backgroundWeightMulL c f` is almost everywhere `h_c f`. -/
+/-- {lean}`backgroundWeightMulL c f` is almost everywhere $`h_c f`. -/
 private theorem coeFn_backgroundWeightMulL (c : Fin m → ℂ) (f : Lp ℂ 2 (volume : Measure ℂ)) :
     backgroundWeightMulL c f =ᵐ[volume]
       fun z ↦ (backgroundWeight ((monicOfCoeff c).eval ·) z : ℂ) * f z := by
@@ -757,20 +793,22 @@ private theorem coeFn_backgroundWeightMulL (c : Fin m → ℂ) (f : Lp ℂ 2 (vo
   push_cast
   ring
 
-/-- **The reduced vortex equation map.** For `m ≥ 1`, coefficients `c ∈ ℂ^m` and
-`u ∈ H²(ℂ)`, the defect `Φ(c, u) = Δu - h_c (exp (2u) - 1) / 8 - k_c ∈ L²(ℂ)` of the reduced
-equation for the zero divisor of `P_c = TauCeti.Polynomial.monicOfCoeff c`
-(`TauCeti.Vortex.coeFn_reducedEquationMapOfCoeff`). Here `h_c (exp (2u) - 1)` is written as
-`(exp (2u) - 1) - φ_c (exp (2u) - 1)` with the bounded defect `φ_c = 1 - h_c`. -/
+/-- *The reduced vortex equation map.* For $`m \ge 1`, coefficients $`c \in \mathbb{C}^m` and
+$`u \in H^2(\mathbb{C})`, the defect
+$`\Phi(c, u) = \Delta u - h_c (\exp(2u) - 1) / 8 - k_c \in L^2(\mathbb{C})` of the reduced equation
+for the zero divisor of $`P_c` = {lean}`TauCeti.Polynomial.monicOfCoeff c`
+({forward}`TauCeti.Vortex.coeFn_reducedEquationMapOfCoeff`). Here $`h_c (\exp (2u) - 1)` is written
+as $`(\exp (2u) - 1) - \varphi_c (\exp (2u) - 1)` with the bounded defect $`\varphi_c = 1 - h_c`. -/
 def reducedEquationMapOfCoeff (hm : 0 < m) (c : Fin m → ℂ) (u : H^{2}(ℂ)) :
     Lp ℂ 2 (volume : Measure ℂ) :=
   inclusionLp le_rfl (laplacianCLM 0 (inclusion (by norm_num) u)) -
     (8⁻¹ : ℂ) • backgroundWeightMulL c (inclusionLp zero_le_two (expTwo u)) -
     backgroundSourceLp hm c
 
-/-- **The values of the reduced equation map.** `Φ(c, u)` is almost everywhere
-`Δu - h_c (exp (2u) - 1) / 8 - k_c`, where `Δu` is the Laplacian of `u ∈ H²(ℂ)`, and
-`h_c (exp (2u) - 1) / 8 + k_c` is `TauCeti.Vortex.reducedSource` when `u` is real. -/
+/-- *The values of the reduced equation map.* $`\Phi(c, u)` is almost everywhere
+$`\Delta u - h_c (\exp(2u) - 1) / 8 - k_c`, where $`\Delta u` is the Laplacian of
+$`u \in H^2(\mathbb{C})`, and $`h_c (\exp (2u) - 1) / 8 + k_c` is
+{name}`TauCeti.Vortex.reducedSource` when {lean}`u` is real. -/
 theorem coeFn_reducedEquationMapOfCoeff (hm : 0 < m) (c : Fin m → ℂ) (u : H^{2}(ℂ)) :
     reducedEquationMapOfCoeff hm c u =ᵐ[volume] fun z ↦
       inclusionLp le_rfl (laplacianCLM 0 (inclusion (by norm_num) u)) z -
@@ -788,8 +826,8 @@ theorem coeFn_reducedEquationMapOfCoeff (hm : 0 < m) (c : Fin m → ℂ) (u : H^
   rw [h₁, Pi.sub_apply, h₂, Pi.sub_apply, h₃, Pi.smul_apply, h₄, h₅, h₆, smul_eq_mul]
   ring
 
-/-- **The reduced vortex equation map is smooth** jointly in the coefficients `c ∈ ℂ^m` and the
-correction `u ∈ H²(ℂ)`. -/
+/-- *The reduced vortex equation map is smooth* jointly in the coefficients $`c \in \mathbb{C}^m`
+and the correction $`u \in H^2(\mathbb{C})`. -/
 theorem contDiff_reducedEquationMapOfCoeff (hm : 0 < m) :
     ContDiff ℝ ∞ fun p : (Fin m → ℂ) × H^{2}(ℂ) ↦ reducedEquationMapOfCoeff hm p.1 p.2 := by
   have hE : ContDiff ℝ ∞ fun p : (Fin m → ℂ) × H^{2}(ℂ) ↦ inclusionLp zero_le_two (expTwo p.2) :=
@@ -808,15 +846,16 @@ theorem contDiff_reducedEquationMapOfCoeff (hm : 0 < m) :
   exact (hΔ.sub ((hE.sub hmul).const_smul (8⁻¹ : ℂ))).sub
     ((contDiff_backgroundSourceLp hm).comp contDiff_fst)
 
-/-- The partial derivative `D_u Φ(c, u)` of the reduced equation map in `u`:
-`v ↦ Δv - h_c exp (2u) v / 4` (`TauCeti.Vortex.coeFn_reducedLinearizationOfCoeff`). -/
+/-- The partial derivative $`D_u \Phi(c, u)` of the reduced equation map in {lean}`u`:
+$`v \mapsto \Delta v - h_c \exp(2u) v / 4`
+({forward}`TauCeti.Vortex.coeFn_reducedLinearizationOfCoeff`). -/
 def reducedLinearizationOfCoeff (c : Fin m → ℂ) (u : H^{2}(ℂ)) :
     H^{2}(ℂ) →L[ℂ] Lp ℂ 2 (volume : Measure ℂ) :=
   (inclusionLp le_rfl).comp ((laplacianCLM 0).comp (inclusion (by norm_num))) -
     (4⁻¹ : ℂ) • ((backgroundWeightMulL c).comp (inclusionLp zero_le_two)).comp
       (ContinuousLinearMap.id ℂ _ + mulCLM finrank_lt (expTwo u))
 
-/-- **The partial derivative of the reduced equation map in the correction.** -/
+/-- *The partial derivative of the reduced equation map in the correction.* -/
 theorem hasFDerivAt_reducedEquationMapOfCoeff (hm : 0 < m) (c : Fin m → ℂ) (u : H^{2}(ℂ)) :
     HasFDerivAt (reducedEquationMapOfCoeff hm c) (reducedLinearizationOfCoeff c u) u := by
   have hexp : HasFDerivAt expTwo
@@ -841,8 +880,8 @@ theorem hasFDerivAt_reducedEquationMapOfCoeff (hm : 0 < m) (c : Fin m → ℂ) (
     norm_num
   · simp [reducedEquationMapOfCoeff, A]
 
-/-- **The values of the partial derivative.** `D_u Φ(c, u) v` is almost everywhere
-`Δv - h_c exp (2u) v / 4`. -/
+/-- *The values of the partial derivative.* $`D_u \Phi(c, u) v` is almost everywhere
+$`\Delta v - h_c \exp(2u) v / 4`. -/
 theorem coeFn_reducedLinearizationOfCoeff (c : Fin m → ℂ) (u v : H^{2}(ℂ)) :
     reducedLinearizationOfCoeff c u v =ᵐ[volume] fun z ↦
       inclusionLp le_rfl (laplacianCLM 0 (inclusion (by norm_num) v)) z -
@@ -870,9 +909,10 @@ theorem coeFn_reducedLinearizationOfCoeff (c : Fin m → ℂ) (u v : H^{2}(ℂ))
   rw [h₁, Pi.sub_apply, h₂, Pi.smul_apply, h₃, h₄, smul_eq_mul]
   ring
 
-/-- **Zeros of the reduced equation map are the classical solutions.** Let the `L²` function of
-`u ∈ H²(ℂ)` be a real `C²` function `w`. Then `Φ(c, u) = 0` exactly when `w` solves the reduced
-equation `Δw = h_c (exp (2w) - 1) / 8 + k_c` (`TauCeti.Vortex.reducedSource`) everywhere. -/
+/-- *Zeros of the reduced equation map are the classical solutions.* Let the $`L^2` function of
+$`u \in H^2(\mathbb{C})` be a real $`C^2` function {lean}`w`. Then $`\Phi(c, u) = 0` exactly when
+{lean}`w` solves the reduced equation $`\Delta w = h_c (\exp(2w) - 1) / 8 + k_c`
+({name}`TauCeti.Vortex.reducedSource`) everywhere. -/
 theorem reducedEquationMapOfCoeff_eq_zero_iff (hm : 0 < m) (c : Fin m → ℂ) {u : H^{2}(ℂ)}
     {w : ℂ → ℝ} (hw : ContDiff ℝ 2 w)
     (hu : ⇑(inclusionLp zero_le_two u) =ᵐ[volume] fun z ↦ (w z : ℂ)) :
@@ -907,11 +947,11 @@ theorem reducedEquationMapOfCoeff_eq_zero_iff (hm : 0 < m) (c : Fin m → ℂ) {
 
 end EquationMap
 
-/-! ### The reduced solution in `H²(ℂ)` -/
+/-! ### The reduced solution in $`H^2(\mathbb{C})` -/
 
 section ReducedSolution
 
-/-- The reduced solution of a polynomial lies in every Sobolev space `H^s(ℂ)`. -/
+/-- The reduced solution of a polynomial lies in every Sobolev space $`H^s(\mathbb{C})`. -/
 theorem reducedSolution_mem_realSobolevFunctions (P : _root_.Polynomial ℂ) (s : ℝ) :
     reducedSolution P ∈ realSobolevFunctions ℂ s 2 := by
   rcases Nat.eq_zero_or_pos P.natDegree with hm | hm
@@ -923,28 +963,28 @@ theorem reducedSolution_mem_realSobolevFunctions (P : _root_.Polynomial ℂ) (s 
 
 variable {m : ℕ}
 
-/-- **The reduced solution in `H²(ℂ)`.** For coefficients `c ∈ ℂ^m`, the element of the complex
-Sobolev space `H²(ℂ)` whose `L²` function is the reduced solution `w_c` of the monic polynomial
-`P_c = TauCeti.Polynomial.monicOfCoeff c`
-(`TauCeti.Vortex.coeFn_inclusionLp_sobolevReducedSolution`). -/
+/-- *The reduced solution in $`H^2(\mathbb{C})`.* For coefficients $`c \in \mathbb{C}^m`, the
+element of the complex Sobolev space $`H^2(\mathbb{C})` whose $`L^2` function is the reduced
+solution $`w_c` of the monic polynomial $`P_c` = {lean}`TauCeti.Polynomial.monicOfCoeff c`
+({forward}`TauCeti.Vortex.coeFn_inclusionLp_sobolevReducedSolution`). -/
 def sobolevReducedSolution (c : Fin m → ℂ) : H^{2}(ℂ) :=
   ofRealSobolevFunction zero_le_two (reducedSolution_mem_realSobolevFunctions (monicOfCoeff c) 2)
 
-/-- The `L²` function of `sobolevReducedSolution c` is the reduced solution of `P_c`. -/
+/-- The $`L^2` function of {lean}`sobolevReducedSolution c` is the reduced solution of $`P_c`. -/
 theorem coeFn_inclusionLp_sobolevReducedSolution (c : Fin m → ℂ) :
     ⇑(inclusionLp zero_le_two (sobolevReducedSolution c)) =ᵐ[volume]
       fun z ↦ (reducedSolution (monicOfCoeff c) z : ℂ) :=
   coeFn_inclusionLp_ofRealSobolevFunction _ _
 
-/-- An element of `H²(ℂ)` whose `L²` function is the reduced solution of `P_c` is
-`sobolevReducedSolution c`. -/
+/-- An element of $`H^2(\mathbb{C})` whose $`L^2` function is the reduced solution of $`P_c` is
+{lean}`sobolevReducedSolution c`. -/
 theorem eq_sobolevReducedSolution_of_ae {c : Fin m → ℂ} {u : H^{2}(ℂ)}
     (hu : ⇑(inclusionLp zero_le_two u) =ᵐ[volume]
       fun z ↦ (reducedSolution (monicOfCoeff c) z : ℂ)) :
     u = sobolevReducedSolution c :=
   eq_ofRealSobolevFunction_of_ae _ _ hu
 
-/-- **The reduced solution is a zero of the reduced equation map**: `Φ(c, u_c) = 0`. -/
+/-- *The reduced solution is a zero of the reduced equation map*: $`\Phi(c, u_c) = 0`. -/
 theorem reducedEquationMapOfCoeff_sobolevReducedSolution (hm : 0 < m) (c : Fin m → ℂ) :
     reducedEquationMapOfCoeff hm c (sobolevReducedSolution c) = 0 := by
   have hP : 0 < (monicOfCoeff c).natDegree := by rwa [natDegree_monicOfCoeff]

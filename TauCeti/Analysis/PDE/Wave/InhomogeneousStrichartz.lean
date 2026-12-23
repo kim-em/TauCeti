@@ -18,110 +18,125 @@ import TauCeti.MeasureTheory.Function.Lp.Integral.Functional
 import TauCeti.MeasureTheory.Function.Lp.MixedNorm
 import TauCeti.MeasureTheory.Function.LpSeminorm.Lintegral
 import TauCeti.MeasureTheory.Function.LpSeminorm.SquareSum
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The retarded Strichartz estimate for the wave equation with Besov forcing
 
-On a nontrivial real inner product space `E` of dimension `n`, let `D = √(-Δ)` and let `Pⱼ`,
-`j ∈ ℤ`, be the `L²` Fourier multipliers with the homogeneous Littlewood–Paley cutoffs `ψⱼ`
-(`ContDiffBump.littlewoodPaley`) as symbols. The solution of the wave equation `∂ₜ²u - Δu = F`
-with zero data at `t = -∞` is the retarded Duhamel integral
+On a nontrivial real inner product space $`E` of dimension $`n`, let $`D = \sqrt{-\Delta}` and let
+$`P_j`, $`j \in \mathbb{Z}`, be the $`L^2` Fourier multipliers with the homogeneous Littlewood–Paley
+cutoffs $`\psi_j` ({name}`ContDiffBump.littlewoodPaley`) as symbols. The solution of the wave
+equation $`\partial_t^2 u - \Delta u = F` with zero data at $`t = -\infty` is the retarded Duhamel
+integral
 
-`u(t) = ∫_{s < t} D⁻¹ sin((t - s)D) F(s) ds`
+$`u(t) = \int_{s < t} D^{-1} \sin((t - s)D) F(s) ds`
 
-(`TauCeti.waveSinPropagator`). Let `(q, r)` be wave-admissible, `2 / q + (n - 1) / r ≤ (n - 1) / 2`,
-with `2 ≤ q < ∞`, and let `(q₁, r₁)` be wave-admissible with `2 ≤ q₁ ≤ ∞`, with Hölder conjugates
-`p₁` and `r₁'`, where the time exponent `2` is allowed, on either side or on both, in dimension
-`n ≥ 4`: the pairs `(2, r)` with `r` at least the endpoint exponent `2 (n - 1) / (n - 3)`,
-`r = ∞` included. Put `γ = n / 2 - n / r - 1 / q` and `γ₁ = n / 2 - n / r₁ - 1 / q₁`. This file
-proves the **retarded Strichartz estimate** for every integrable forcing term `F : ℝ → L²(E)`:
+({name}`TauCeti.waveSinPropagator`). Let $`(q, r)` be wave-admissible,
+$`2 / q + (n - 1) / r \le (n - 1) / 2`, with $`2 \le q < \infty`, and let $`(q_1, r_1)` be
+wave-admissible with $`2 \le q_1 \le \infty`, with Hölder conjugates $`p_1` and $`r_1'`, where the
+time exponent $`2` is allowed, on either side or on both, in dimension $`n \ge 4`: the pairs
+$`(2, r)` with $`r` at least the endpoint exponent $`2 (n - 1) / (n - 3)`, $`r = \infty` included.
+Put $`\gamma = n / 2 - n / r - 1 / q` and $`\gamma_1 = n / 2 - n / r_1 - 1 / q_1`. This file proves
+the *retarded Strichartz estimate* for every integrable forcing term $`F : \mathbb{R} \to L^2(E)`:
 
-`‖u‖_{L^q_t L^r_x} ≤ C ∑ⱼ 2^{j(γ + γ₁ - 1)} ‖Pⱼ F‖_{L^{p₁}_t L^{r₁'}_x}`
+$`\|u\|_{L^q_t L^r_x} \le C \sum_j 2^{j(\gamma + \gamma_1 - 1)} \|P_j F\|_{L^{p_1}_t L^{r_1'}_x}`
 
-(`ContDiffBump.exists_eLpNorm_eLpNorm_setIntegral_Iio_waveSinPropagator_sub_le_tsum`), with `C`
-independent of `F`. The right-hand side is a dyadic `ℓ¹` sum over the blocks of `F`, each measured
-along the second pair. For the energy pair `(q₁, r₁) = (∞, 2)` it is
-`∑ⱼ 2^{j(γ - 1)} ‖Pⱼ F‖_{L¹_t L²_x}`. The integral `u(t)` is a Bochner integral, which exists for
-instance when `F` vanishes outside a bounded interval of times, since `‖D⁻¹ sin(τD)‖ ≤ |τ|`;
-where it does not exist it is `0`, and the estimate is stated for this value.
+({forward}`ContDiffBump.exists_eLpNorm_eLpNorm_setIntegral_Iio_waveSinPropagator_sub_le_tsum`), with
+$`C` independent of $`F`. The right-hand side is a dyadic $`\mathcal{l}^1` sum over the blocks of
+$`F`, each measured along the second pair. For the energy pair $`(q_1, r_1) = (\infty, 2)` it is
+$`\sum_j 2^{j(\gamma - 1)} \|P_j F\|_{L^1_t L^2_x}`. The integral $`u(t)` is a Bochner integral,
+which exists for instance when $`F` vanishes outside a bounded interval of times, since
+$`\|D^{-1} \sin(\tau D)\| \le |\tau|`; where it does not exist it is $`0`, and the estimate is
+stated for this value.
 
-The same estimate holds at the pairs `(∞, r)`, `2 ≤ r ≤ ∞`, with `γ = n / 2 - n / r` and a second
-pair as above with `r₁ ≥ 2`, the pairs `(2, r₁)` included
-(`ContDiffBump.exists_eLpNorm_top_eLpNorm_setIntegral_Iio_waveSinPropagator_sub_le_tsum`); at
-`(∞, ∞)` it bounds `u` uniformly in space and time.
+The same estimate holds at the pairs $`(\infty, r)`, $`2 \le r \le \infty`, with
+$`\gamma = n / 2 - n / r` and a second pair as above with $`r_1 \ge 2`, the pairs $`(2, r_1)`
+included
+({forward}`ContDiffBump.exists_eLpNorm_top_eLpNorm_setIntegral_Iio_waveSinPropagator_sub_le_tsum`);
+at $`(\infty, \infty)` it bounds $`u` uniformly in space and time.
 
-For `r < ∞` the dyadic `ℓ¹` sum improves to the square sum
+For $`r < \infty` the dyadic $`\mathcal{l}^1` sum improves to the square sum
 
-`‖u‖_{L^q_t L^r_x} ≤ C (∑ⱼ 2^{2j(γ + γ₁ - 1)} ‖Pⱼ F‖²_{L^{p₁}_t L^{r₁'}_x})^{1/2}`
+$`\|u\|_{L^q_t L^r_x} \le C \left(\sum_j 2^{2j(\gamma + \gamma_1 - 1)} \|P_j F\|^2_{L^{p_1}_t L^{r_1'}_x}\right)^{1/2}`
 
-(`ContDiffBump.exists_eLpNorm_eLpNorm_setIntegral_Iio_waveSinPropagator_sub_le_tsum_sq_rpow`), at
-the same pairs as above with `r < ∞`, and at the pairs `(∞, r)` with `2 ≤ r < ∞`
-(`ContDiffBump.exists_eLpNorm_top_eLpNorm_setIntegral_Iio_waveSinPropagator_sub_le_tsum_sq_rpow`).
-These are the finite-`r` square-function forms of the retarded estimates of Tao, Theorem 2.6. At
-`r = ∞` the Littlewood–Paley inequality is not available, and the `ℓ¹` estimates remain the
-statement there.
+({forward}`ContDiffBump.exists_eLpNorm_eLpNorm_setIntegral_Iio_waveSinPropagator_sub_le_tsum_sq_rpow`),
+at the same pairs as above with $`r < \infty`, and at the pairs $`(\infty, r)` with
+$`2 \le r < \infty`
+({forward}`ContDiffBump.exists_eLpNorm_top_eLpNorm_setIntegral_Iio_waveSinPropagator_sub_le_tsum_sq_rpow`).
+These are the finite-$`r` square-function forms of the retarded estimates of Tao, Theorem 2.6. At
+$`r = \infty` the Littlewood–Paley inequality is not available, and the $`\mathcal{l}^1` estimates
+remain the statement there.
 
 ## The argument
 
-At the pairs with `q > 2` and at the endpoint the frequency-localized estimate is, in the
-`ContDiffBump` namespace,
-`exists_eLpNorm_eLpNorm_setIntegral_Iio_waveSinPropagator_sub_littlewoodPaley_le_of_sharp`.
-The pairs `(2, r)` beyond the endpoint reduce to the endpoint pair `(2, r₀)` by Bernstein's
+At the pairs with $`q > 2` and at the endpoint the frequency-localized estimate is, in the
+{name}`ContDiffBump` namespace,
+{name (full := ContDiffBump.exists_eLpNorm_eLpNorm_setIntegral_Iio_waveSinPropagator_sub_littlewoodPaley_le_of_sharp)}`exists_eLpNorm_eLpNorm_setIntegral_Iio_waveSinPropagator_sub_littlewoodPaley_le_of_sharp`.
+The pairs $`(2, r)` beyond the endpoint reduce to the endpoint pair $`(2, r_0)` by Bernstein's
 inequality, on the side of the solution and on the side of the forcing: some dyadic multiplier
-`Qⱼ` reproduces the block, `Pⱼ Qⱼ = Pⱼ`
-(`ContDiffBump.exists_fourierMultiplierCLM_dyadicMultiplier_eq`), and it is bounded from `L^{r₀}`
-to `L^r`, and from `L^{r'}` to `L^{r₀'}`, with norm a constant times `2^{jn (1/r₀ - 1/r)}`
-(`ContDiffBump.eLpNorm_dyadicMultiplier_le_of_le`), the difference of the two scaling exponents.
+$`Q_j` reproduces the block, $`P_j Q_j = P_j`
+({name}`ContDiffBump.exists_fourierMultiplierCLM_dyadicMultiplier_eq`), and it is bounded from
+$`L^{r_0}` to $`L^r`, and from $`L^{r'}` to $`L^{r_0'}`, with norm a constant times
+$`2^{jn (1/r_0 - 1/r)}` ({name}`ContDiffBump.eLpNorm_dyadicMultiplier_le_of_le`), the difference of
+the two scaling exponents.
 
 The frequency-localized estimate
-(`ContDiffBump.exists_eLpNorm_eLpNorm_setIntegral_Iio_waveSinPropagator_sub_littlewoodPaley_le`)
-controls the retarded integral of `Pⱼ Pⱼ G` by `2^{j(γ + γ₁ - 1)} ‖G‖_{L^{p₁}_t L^{r₁'}_x}` for
-every integrable `G`, with the square `Pⱼ Pⱼ` of a block rather than the block itself; at the pairs
-`(∞, r)` this is
-`ContDiffBump.exists_eLpNorm_top_eLpNorm_setIntegral_Iio_waveSinPropagator_sub_littlewoodPaley_le`.
-It is summed over the blocks as follows, along any time exponent `q ≥ 1`.
+({forward}`ContDiffBump.exists_eLpNorm_eLpNorm_setIntegral_Iio_waveSinPropagator_sub_littlewoodPaley_le`)
+controls the retarded integral of $`P_j P_j G` by
+$`2^{j(\gamma + \gamma_1 - 1)} \|G\|_{L^{p_1}_t L^{r_1'}_x}` for every integrable $`G`, with the
+square $`P_j P_j` of a block rather than the block itself; at the pairs $`(\infty, r)` this is
+{forward}`ContDiffBump.exists_eLpNorm_top_eLpNorm_setIntegral_Iio_waveSinPropagator_sub_littlewoodPaley_le`.
+It is summed over the blocks as follows, along any time exponent $`q \ge 1`.
 
-* **Reassembling a block from squared blocks.** The function `Ψ = ∑ⱼ ψⱼ²` is positive and smooth
-  on `E \ {0}`, and invariant under `ξ ↦ 2 ξ`. Let `Qₗ` be the multiplier whose symbol is a
-  Schwartz function equal to `1 / Ψ` on the support of `ψₗ`, the dilate by `2^l` of a fixed one.
-  Its kernel is the `L¹`-normalised dilate of a fixed Schwartz function, so `Qₗ` is bounded on
-  `L^{r₁'}` uniformly in `l` (`ContDiffBump.eLpNorm_eLpNorm_dyadicMultiplier_le`). Since only the
-  `ψⱼ` with `|j - l| < L` meet the support of `ψₗ`, `Pₗ = ∑_{|j - l| < L} Pⱼ Pⱼ Qₗ Pₗ`
-  (`ContDiffBump.sum_fourierMultiplierCLM_fourierMultiplierCLM_dyadicMultiplier_invSumSq`).
-* **Summation.** At each time, `‖u(t)‖_r ≤ ∑ₗ ‖Pₗ u(t)‖_r`
-  (`ContDiffBump.eLpNorm_apply_le_tsum_eLpNorm_apply_fourierMultiplierCLM`), and `Pₗ u(t)` is the
-  sum over `|j - l| < L` of the retarded integrals of `Pⱼ Pⱼ (Qₗ Pₗ F)`. Minkowski's inequality in
-  `L^q_t`, the frequency-localized estimate and the bound for `Qₗ` give
-  `‖u‖_{L^q_t L^r_x} ≤ C ∑ₗ ∑_{|j - l| < L} 2^{j(γ + γ₁ - 1)} ‖Pₗ F‖_{L^{p₁}_t L^{r₁'}_x}`, and
-  `2^{j(γ + γ₁ - 1)}` is comparable to `2^{l(γ + γ₁ - 1)}` for `|j - l| < L`.
-* **Square sums.** For `2 ≤ r < ∞`, the reverse Littlewood–Paley inequality
-  (`TauCeti.exists_eLpNorm_le_mul_eLpNorm_tsum_enorm_fourierMultiplierCLM_littlewoodPaley_sq_rpow`)
-  bounds `‖u(t)‖_r` by the `L^r` norm of `(∑ₗ |Pₗ u(t)|²)^{1/2}`, and since `q, r ≥ 2`,
-  Minkowski's inequality for square sums (`MeasureTheory.eLpNorm_tsum_sq_rpow_le`), first in
-  `L^r_x` and then in `L^q_t`, leaves `(∑ₗ ‖Pₗ u‖²_{L^q_t L^r_x})^{1/2}`
-  (`ContDiffBump.exists_eLpNorm_eLpNorm_le_mul_tsum_eLpNorm_eLpNorm_fourierMultiplierCLM_sq_rpow`).
-  Each block `Pₗ u` is bounded as above by `C 2^{l(γ + γ₁ - 1)} ‖Pₗ F‖_{L^{p₁}_t L^{r₁'}_x}`. No
-  Littlewood–Paley inequality is needed on the side of the forcing, so `r₁ = ∞` is allowed there.
+* *Reassembling a block from squared blocks.* The function $`\Psi = \sum_j \psi_j^2` is positive and
+  smooth on $`E \setminus \{0\}`, and invariant under $`\xi \mapsto 2 \xi`. Let $`Q_l` be the
+  multiplier whose symbol is a Schwartz function equal to $`1 / \Psi` on the support of $`\psi_l`,
+  the dilate by $`2^l` of a fixed one. Its kernel is the $`L^1`-normalised dilate of a fixed
+  Schwartz function, so $`Q_l` is bounded on $`L^{r_1'}` uniformly in $`l`
+  ({name}`ContDiffBump.eLpNorm_eLpNorm_dyadicMultiplier_le`). Since only the $`\psi_j` with
+  $`|j - l| < L` meet the support of $`\psi_l`, $`P_l = \sum_{|j - l| < L} P_j P_j Q_l P_l`
+  ({name}`ContDiffBump.sum_fourierMultiplierCLM_fourierMultiplierCLM_dyadicMultiplier_invSumSq`).
+* *Summation.* At each time, $`\|u(t)\|_r \le \sum_l \|P_l u(t)\|_r`
+  ({name}`ContDiffBump.eLpNorm_apply_le_tsum_eLpNorm_apply_fourierMultiplierCLM`), and $`P_l u(t)`
+  is the sum over $`|j - l| < L` of the retarded integrals of $`P_j P_j (Q_l P_l F)`. Minkowski's
+  inequality in $`L^q_t`, the frequency-localized estimate and the bound for $`Q_l` give
+  $`\|u\|_{L^q_t L^r_x} \le C \sum_l \sum_{|j - l| < L} 2^{j(\gamma + \gamma_1 - 1)} \|P_l F\|_{L^{p_1}_t L^{r_1'}_x}`,
+  and $`2^{j(\gamma + \gamma_1 - 1)}` is comparable to $`2^{l(\gamma + \gamma_1 - 1)}` for
+  $`|j - l| < L`.
+* *Square sums.* For $`2 \le r < \infty`, the reverse Littlewood–Paley inequality
+  ({name}`TauCeti.exists_eLpNorm_le_mul_eLpNorm_tsum_enorm_fourierMultiplierCLM_littlewoodPaley_sq_rpow`)
+  bounds $`\|u(t)\|_r` by the $`L^r` norm of $`\left(\sum_l |P_l u(t)|^2\right)^{1/2}`, and since
+  $`q, r \ge 2`, Minkowski's inequality for square sums
+  ({name}`MeasureTheory.eLpNorm_tsum_sq_rpow_le`), first in $`L^r_x` and then in $`L^q_t`, leaves
+  $`\left(\sum_l \|P_l u\|^2_{L^q_t L^r_x}\right)^{1/2}`
+  ({name}`ContDiffBump.exists_eLpNorm_eLpNorm_le_mul_tsum_eLpNorm_eLpNorm_fourierMultiplierCLM_sq_rpow`).
+  Each block $`P_l u` is bounded as above by
+  $`C 2^{l(\gamma + \gamma_1 - 1)} \|P_l F\|_{L^{p_1}_t L^{r_1'}_x}`. No Littlewood–Paley inequality
+  is needed on the side of the forcing, so $`r_1 = \infty` is allowed there.
 
 ## Main declarations
 
-* `ContDiffBump.exists_eLpNorm_eLpNorm_setIntegral_Iio_waveSinPropagator_sub_littlewoodPaley_le`:
-  the frequency-localized retarded estimate, at every pair `(q, r)` and `(q₁, r₁)` as above.
-* The same at the pairs `(∞, r)`, in the `ContDiffBump` namespace,
-  `exists_eLpNorm_top_eLpNorm_setIntegral_Iio_waveSinPropagator_sub_littlewoodPaley_le`.
-* `ContDiffBump.exists_eLpNorm_eLpNorm_setIntegral_Iio_waveSinPropagator_sub_le_tsum`: the
-  retarded Strichartz estimate for the wave equation with forcing in the dyadic `ℓ¹` class.
-* `ContDiffBump.exists_eLpNorm_top_eLpNorm_setIntegral_Iio_waveSinPropagator_sub_le_tsum`: the
-  same estimate at the pairs `(∞, r)`.
-* `ContDiffBump.exists_eLpNorm_eLpNorm_setIntegral_Iio_waveSinPropagator_sub_le_tsum_sq_rpow` and
-  `ContDiffBump.exists_eLpNorm_top_eLpNorm_setIntegral_Iio_waveSinPropagator_sub_le_tsum_sq_rpow`:
-  the retarded Strichartz estimates with forcing in square-sum form, for `r < ∞`.
+* {forward}`ContDiffBump.exists_eLpNorm_eLpNorm_setIntegral_Iio_waveSinPropagator_sub_littlewoodPaley_le`:
+  the frequency-localized retarded estimate, at every pair $`(q, r)` and $`(q_1, r_1)` as above.
+* The same at the pairs $`(\infty, r)`, in the {name}`ContDiffBump` namespace,
+  {forward (full := ContDiffBump.exists_eLpNorm_top_eLpNorm_setIntegral_Iio_waveSinPropagator_sub_littlewoodPaley_le)}`exists_eLpNorm_top_eLpNorm_setIntegral_Iio_waveSinPropagator_sub_littlewoodPaley_le`.
+* {forward}`ContDiffBump.exists_eLpNorm_eLpNorm_setIntegral_Iio_waveSinPropagator_sub_le_tsum`: the
+  retarded Strichartz estimate for the wave equation with forcing in the dyadic $`\mathcal{l}^1`
+  class.
+* {forward}`ContDiffBump.exists_eLpNorm_top_eLpNorm_setIntegral_Iio_waveSinPropagator_sub_le_tsum`:
+  the same estimate at the pairs $`(\infty, r)`.
+* {forward}`ContDiffBump.exists_eLpNorm_eLpNorm_setIntegral_Iio_waveSinPropagator_sub_le_tsum_sq_rpow`
+  and
+  {forward}`ContDiffBump.exists_eLpNorm_top_eLpNorm_setIntegral_Iio_waveSinPropagator_sub_le_tsum_sq_rpow`:
+  the retarded Strichartz estimates with forcing in square-sum form, for $`r < \infty`.
 
 ## References
 
-* T. Tao, *Nonlinear Dispersive Equations: Local and Global Analysis*, CBMS Regional Conference
+* T. Tao, _Nonlinear Dispersive Equations: Local and Global Analysis_, CBMS Regional Conference
   Series in Mathematics 106, AMS, 2006, Theorem 2.6 and its proof.
-* M. Keel and T. Tao, *Endpoint Strichartz estimates*, Amer. J. Math. 120 (1998), 955–980.
+* M. Keel and T. Tao, _Endpoint Strichartz estimates_, Amer. J. Math. 120 (1998), 955–980.
 -/
 
 public section
@@ -138,14 +153,15 @@ variable {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E] [FiniteDim
 
 variable [MeasurableSpace E] [BorelSpace E]
 
-/-! ### The frequency-localized estimate at the pairs `(2, r)` -/
+/-! ### The frequency-localized estimate at the pairs $`(2, r)` -/
 
-/-- **Bernstein's inequality on the side of the forcing.** In dimension `n ≥ 4`, an estimate for
-the retarded integral of `Pⱼ Pⱼ F` along any time exponent `q`, with the forcing measured along
-every endpoint pair `(2, r₀)`, gives the same estimate with the forcing measured along any pair
-`(2, r₁)` beyond the endpoint: some dyadic multiplier `Qⱼ` has `Pⱼ Qⱼ = Pⱼ`, so `F` may be replaced
-by `Qⱼ F`, and by Bernstein's inequality `Qⱼ` is bounded from `L^{r₁'}` to `L^{r₀'}` with norm a
-constant times `2^{jn (1/r₀ - 1/r₁)}`, the difference of the two scaling exponents. -/
+/-- *Bernstein's inequality on the side of the forcing.* In dimension $`n \ge 4`, an estimate for
+the retarded integral of $`P_j P_j F` along any time exponent {lean}`q`, with the forcing measured
+along every endpoint pair $`(2, r_0)`, gives the same estimate with the forcing measured along any
+pair $`(2, r_1)` beyond the endpoint: some dyadic multiplier $`Q_j` has $`P_j Q_j = P_j`, so $`F`
+may be replaced by $`Q_j F`, and by Bernstein's inequality $`Q_j` is bounded from $`L^{r_1'}` to
+$`L^{r_0'}` with norm a constant times $`2^{jn (1/r_0 - 1/r_1)}`, the difference of the two scaling
+exponents. -/
 private theorem exists_eLpNorm_setIntegral_Iio_waveSinPropagator_sub_le_of_forall_waveEndpoint
     {q r : ℝ≥0∞} {x : ℝ} {p₁ r₁ r₁' : ℝ≥0∞} [r₁'.HolderConjugate r₁]
     (hn : 3 < Module.finrank ℝ E)
@@ -199,9 +215,9 @@ private theorem exists_eLpNorm_setIntegral_Iio_waveSinPropagator_sub_le_of_foral
     ENNReal.coe_mul, hB, hγ, ENNReal.ofReal_rpow_add (zpow_pos two_pos j)]
   ring
 
-/-- The retarded estimate with the forcing measured along any pair `(2, r₁)` in dimension `n ≥ 4`,
-from the one along the endpoint pair `(2, r₀)`, `r₀ ≤ r₁`, by Bernstein's inequality on the side
-of the forcing. -/
+/-- The retarded estimate with the forcing measured along any pair $`(2, r_1)` in dimension
+$`n \ge 4`, from the one along the endpoint pair $`(2, r_0)`, $`r_0 \le r_1`, by Bernstein's
+inequality on the side of the forcing. -/
 private theorem exists_eLpNorm_eLpNorm_setIntegral_Iio_waveSinPropagator_sub_le_of_sharp_output
     {q r : ℝ≥0∞} (hq : 2 ≤ q) (hq_top : q ≠ ∞)
     (hqr : 2 * (q⁻¹).toReal + ((Module.finrank ℝ E : ℝ) - 1) * (r⁻¹).toReal ≤
@@ -235,21 +251,22 @@ private theorem exists_eLpNorm_eLpNorm_setIntegral_Iio_waveSinPropagator_sub_le_
     (p₁ := p₁) (r₁' := (1 - r₀⁻¹)⁻¹) hq hq_top hqr hq2 le_rfl (by rw [h2]; linarith)
     fun _ ↦ ⟨hn, hr₀⟩
 
-/-- **The retarded Strichartz estimate for the frequency-localized wave Duhamel operator** in
-mixed norm, with the forcing measured along a second admissible pair. Let `E` have dimension `n`,
-let `Pⱼ` be the `L²` Fourier multiplier with the Littlewood–Paley cutoff `ψⱼ` built from `φ` as
-symbol, let `(q, r)` be wave-admissible, `2 / q + (n - 1) / r ≤ (n - 1) / 2`, with `2 ≤ q < ∞`,
-and let `(q₁, r₁)` be wave-admissible with `2 ≤ q₁ ≤ ∞`, with Hölder conjugates `p₁` and `r₁'`.
-The time exponent `2` is allowed, on either side or on both, in dimension `n ≥ 4`; the pairs
-`(2, r)` are those with `r` at least the endpoint exponent `2 (n - 1) / (n - 3)`, `r = ∞` included.
-Put `γ = n / 2 - n / r - 1 / q` and `γ₁ = n / 2 - n / r₁ - 1 / q₁`. There is `C` such that for
-every `j ∈ ℤ` and every forcing term `F : ℝ → L²(E)` that is integrable in time,
+/-- *The retarded Strichartz estimate for the frequency-localized wave Duhamel operator* in mixed
+norm, with the forcing measured along a second admissible pair. Let {lean}`E` have dimension $`n`,
+let $`P_j` be the $`L^2` Fourier multiplier with the Littlewood–Paley cutoff $`\psi_j` built from
+{lean}`φ` as symbol, let $`(q, r)` be wave-admissible, $`2 / q + (n - 1) / r \le (n - 1) / 2`, with
+$`2 \le q < \infty`, and let $`(q_1, r_1)` be wave-admissible with $`2 \le q_1 \le \infty`, with
+Hölder conjugates {lean}`p₁` and {lean}`r₁'`. The time exponent $`2` is allowed, on either side or
+on both, in dimension $`n \ge 4`; the pairs $`(2, r)` are those with {lean}`r` at least the endpoint
+exponent $`2 (n - 1) / (n - 3)`, $`r = \infty` included. Put $`\gamma = n / 2 - n / r - 1 / q` and
+$`\gamma_1 = n / 2 - n / r_1 - 1 / q_1`. There is $`C` such that for every $`j \in \mathbb{Z}` and
+every forcing term $`F : \mathbb{R} \to L^2(E)` that is integrable in time,
 
-`‖∫_{s < t} D⁻¹ sin((t - s)D) Pⱼ Pⱼ F(s) ds‖_{L^q_t L^r_x}`
-`  ≤ C 2^{j(γ + γ₁ - 1)} ‖F‖_{L^{p₁}_t L^{r₁'}_x}`.
+$`\|\int_{s < t} D^{-1} \sin((t - s)D) P_j P_j F(s) ds\|_{L^q_t L^r_x}`
+$`\le C 2^{j(\gamma + \gamma_1 - 1)} \|F\|_{L^{p_1}_t L^{r_1'}_x}`.
 
-The pair `(q₁, r₁) = (q, r)` gives the exponent `2γ - 1`, and the pairs `(∞, r₁)` measure the
-forcing in `L¹_t L^{r₁'}_x`, the energy pair `(∞, 2)` among them. -/
+The pair $`(q_1, r_1) = (q, r)` gives the exponent $`2\gamma - 1`, and the pairs $`(\infty, r_1)`
+measure the forcing in $`L^1_t L^{r_1'}_x`, the energy pair $`(\infty, 2)` among them. -/
 theorem exists_eLpNorm_eLpNorm_setIntegral_Iio_waveSinPropagator_sub_littlewoodPaley_le
     {q r : ℝ≥0∞} (hq : 2 ≤ q) (hq_top : q ≠ ∞)
     (hqr : 2 * (q⁻¹).toReal + ((Module.finrank ℝ E : ℝ) - 1) * (r⁻¹).toReal ≤
@@ -317,20 +334,22 @@ theorem exists_eLpNorm_eLpNorm_setIntegral_Iio_waveSinPropagator_sub_littlewoodP
     ENNReal.ofReal_rpow_add (zpow_pos two_pos j)]
   ring
 
-/-- **The retarded Strichartz estimate for the frequency-localized wave Duhamel operator at the
-pairs `(∞, r)`** in mixed norm. Let `E` have dimension `n`, let `Pⱼ` be the `L²` Fourier
-multiplier with the Littlewood–Paley cutoff `ψⱼ` built from `φ` as symbol, let `2 ≤ r ≤ ∞` and
-let `γ = n / 2 - n / r`. Let `(q₁, r₁)` be wave-admissible with `2 ≤ q₁ ≤ ∞` and `2 ≤ r₁`, with
-Hölder conjugates `p₁` and `r₁'`, where the time exponent `q₁ = 2` is allowed in dimension `n ≥ 4`:
-the pairs `(2, r₁)` are those with `r₁` at least the endpoint exponent `2 (n - 1) / (n - 3)`,
-`r₁ = ∞` included. Put `γ₁ = n / 2 - n / r₁ - 1 / q₁`. There is `C` such that for every `j ∈ ℤ`
-and every forcing term `F : ℝ → L²(E)` that is integrable in time,
+/-- *The retarded Strichartz estimate for the frequency-localized wave Duhamel operator at the pairs
+$`(\infty, r)`* in mixed norm. Let {lean}`E` have dimension $`n`, let $`P_j` be the $`L^2` Fourier
+multiplier with the Littlewood–Paley cutoff $`\psi_j` built from {lean}`φ` as symbol, let
+$`2 \le r \le \infty` and let $`\gamma = n / 2 - n / r`. Let $`(q_1, r_1)` be wave-admissible with
+$`2 \le q_1 \le \infty` and $`2 \le r_1`, with Hölder conjugates {lean}`p₁` and {lean}`r₁'`, where
+the time exponent $`q_1 = 2` is allowed in dimension $`n \ge 4`: the pairs $`(2, r_1)` are those
+with {lean}`r₁` at least the endpoint exponent $`2 (n - 1) / (n - 3)`, $`r_1 = \infty` included. Put
+$`\gamma_1 = n / 2 - n / r_1 - 1 / q_1`. There is $`C` such that for every $`j \in \mathbb{Z}` and
+every forcing term $`F : \mathbb{R} \to L^2(E)` that is integrable in time,
 
-`‖∫_{s < t} D⁻¹ sin((t - s)D) Pⱼ Pⱼ F(s) ds‖_{L^∞_t L^r_x}`
-`  ≤ C 2^{j(γ + γ₁ - 1)} ‖F‖_{L^{p₁}_t L^{r₁'}_x}`.
+$`\|\int_{s < t} D^{-1} \sin((t - s)D) P_j P_j F(s) ds\|_{L^{\infty}_t L^r_x}`
+$`\le C 2^{j(\gamma + \gamma_1 - 1)} \|F\|_{L^{p_1}_t L^{r_1'}_x}`.
 
-In dimension `n ≥ 2` the bound `2 ≤ r₁` follows from wave-admissibility
-(`TauCeti.two_le_of_waveAdmissible`); in dimension `1` every `r₁` is admissible with `q₁ = ∞`. -/
+In dimension $`n \ge 2` the bound $`2 \le r_1` follows from wave-admissibility
+({name}`TauCeti.two_le_of_waveAdmissible`); in dimension $`1` every {lean}`r₁` is admissible with
+$`q_1 = \infty`. -/
 theorem exists_eLpNorm_top_eLpNorm_setIntegral_Iio_waveSinPropagator_sub_littlewoodPaley_le
     {r : ℝ≥0∞} (hr : 2 ≤ r) {p₁ q₁ r₁ r₁' : ℝ≥0∞} [p₁.HolderConjugate q₁]
     [r₁'.HolderConjugate r₁] (hq₁ : 2 ≤ q₁) (hr₁ : 2 ≤ r₁)
@@ -366,10 +385,10 @@ theorem exists_eLpNorm_top_eLpNorm_setIntegral_Iio_waveSinPropagator_sub_littlew
 variable [Nontrivial E]
 
 omit [Nontrivial E] in
-/-- At each time, the block `Pₗ u(t)` of the retarded Duhamel integral `u(t)` satisfies
-`‖Pₗ u(t)‖_r ≤ ∑_{|d| < L} ‖Φ_{d + l, l}(t)‖_r`, where `Φⱼₗ` is the retarded integral of
-`Pⱼ Pⱼ Qₗ Pₗ F`: the block commutes with the integral and with the propagator, and
-`Pₗ = ∑_{|d| < L} P_{d + l} P_{d + l} Qₗ Pₗ`. -/
+/-- At each time, the block $`P_l u(t)` of the retarded Duhamel integral $`u(t)` satisfies
+$`\|P_l u(t)\|_r \le \sum_{|d| < L} \|\Phi_{d + l, l}(t)\|_r`, where $`\Phi_{jl}` is the retarded
+integral of $`P_j P_j Q_l P_l F`: the block commutes with the integral and with the propagator, and
+$`P_l = \sum_{|d| < L} P_{d + l} P_{d + l} Q_l P_l`. -/
 private theorem eLpNorm_fourierMultiplierCLM_setIntegral_Iio_waveSinPropagator_sub_le_sum
     {L : ℕ}
     (hL : ∀ j k : ℤ, j + L ≤ k → ∀ ξ : E, φ.littlewoodPaley j ξ * φ.littlewoodPaley k ξ = 0)
@@ -404,9 +423,10 @@ private theorem eLpNorm_fourierMultiplierCLM_setIntegral_Iio_waveSinPropagator_s
   · rw [integral_undef hint, map_zero, eLpNorm_congr_ae (Lp.coeFn_zero _ _ _), eLpNorm_zero]
     exact zero_le
 
-/-- At each time, the retarded Duhamel integral `u(t)` satisfies
-`‖u(t)‖_r ≤ ∑ₗ ∑_{|d| < L} ‖Φ_{d + l, l}(t)‖_r`, where `Φⱼₗ` is the retarded integral of
-`Pⱼ Pⱼ Qₗ Pₗ F`: by `‖u(t)‖_r ≤ ∑ₗ ‖Pₗ u(t)‖_r` and the bound on each block. -/
+/-- At each time, the retarded Duhamel integral $`u(t)` satisfies
+$`\|u(t)\|_r \le \sum_l \sum_{|d| < L} \|\Phi_{d + l, l}(t)\|_r`, where $`\Phi_{jl}` is the retarded
+integral of $`P_j P_j Q_l P_l F`: by $`\|u(t)\|_r \le \sum_l \|P_l u(t)\|_r` and the bound on each
+block. -/
 private theorem eLpNorm_setIntegral_Iio_waveSinPropagator_sub_le_tsum_sum {L : ℕ}
     (hL : ∀ j k : ℤ, j + L ≤ k → ∀ ξ : E, φ.littlewoodPaley j ξ * φ.littlewoodPaley k ξ = 0)
     {m : ℤ → Lp ℂ ∞ (volume : Measure E)}
@@ -424,8 +444,8 @@ private theorem eLpNorm_setIntegral_Iio_waveSinPropagator_sub_le_tsum_sum {L : �
       φ.eLpNorm_fourierMultiplierCLM_setIntegral_Iio_waveSinPropagator_sub_le_sum hL hm hF hr l t)
 
 omit [Nontrivial E] in
-/-- The retarded integral `Φⱼₗ` of `Pⱼ Pⱼ Qₗ Pₗ F` has an almost everywhere measurable `L^r` norm
-in time. -/
+/-- The retarded integral $`\Phi_{jl}` of $`P_j P_j Q_l P_l F` has an almost everywhere measurable
+$`L^r` norm in time. -/
 private theorem aemeasurable_eLpNorm_setIntegral_Iio_waveSinPropagator_sub_dyadicMultiplier
     {m : ℤ → Lp ℂ ∞ (volume : Measure E)} {F : ℝ → Lp ℂ 2 (volume : Measure E)}
     (hF : Integrable F) (r : ℝ≥0∞) (j l : ℤ) :
@@ -440,10 +460,11 @@ private theorem aemeasurable_eLpNorm_setIntegral_Iio_waveSinPropagator_sub_dyadi
     ).aemeasurable_eLpNorm_Lp .rfl r
 
 omit [Nontrivial E] in
-/-- The `L^q_t` norm of `∑_{|d| < L} ‖Φ_{d + l, l}(t)‖_r`, where `Φⱼₗ` is the retarded integral of
-`Pⱼ Pⱼ Qₗ Pₗ F`, is at most `C K K₀ 2^{lσ} ‖Pₗ F‖_{L^{p₁}_t L^{r₁'}_x}`, given the
-frequency-localized estimate with constant `C` and exponent `σ`, where `K` bounds `Qₗ` on `L^{r₁'}`
-and `K₀ = ∑_{|d| < L} 2^{dσ}`. -/
+/-- The $`L^q_t` norm of $`\sum_{|d| < L} \|\Phi_{d + l, l}(t)\|_r`, where $`\Phi_{jl}` is the
+retarded integral of $`P_j P_j Q_l P_l F`, is at most
+$`C K K_0 2^{l\sigma} \|P_l F\|_{L^{p_1}_t L^{r_1'}_x}`, given the frequency-localized estimate with
+constant {lean}`C` and exponent {lean}`σ`, where $`K` bounds $`Q_l` on $`L^{r_1'}` and
+$`K_0 = \sum_{|d| < L} 2^{d\sigma}`. -/
 private theorem eLpNorm_sum_eLpNorm_setIntegral_Iio_waveSinPropagator_sub_le
     {q r p₁ r₁' : ℝ≥0∞} (hq : 1 ≤ q) (hr₁' : 1 ≤ r₁') {σ : ℝ} {C : ℝ≥0}
     (hC : ∀ (j : ℤ) (m : Lp ℂ ∞ (volume : Measure E)),
@@ -489,11 +510,11 @@ private theorem eLpNorm_sum_eLpNorm_setIntegral_Iio_waveSinPropagator_sub_le
         rw [← Finset.mul_sum, sum_ofReal_two_zpow_add_rpow_mul]
         ring
 
-/-- **Littlewood–Paley summation of the retarded estimates.** Let `1 ≤ q` and `1 ≤ r`. If the
-retarded Duhamel integrals of the squared blocks `Pⱼ Pⱼ G` satisfy
-`‖∫_{s < t} D⁻¹ sin((t - s)D) Pⱼ Pⱼ G(s) ds‖_{L^q_t L^r_x} ≤ C 2^{jσ} ‖G‖_{L^{p₁}_t L^{r₁'}_x}`
-uniformly in `j`, then the retarded Duhamel integral `u` of every integrable `F` satisfies
-`‖u‖_{L^q_t L^r_x} ≤ C' ∑ⱼ 2^{jσ} ‖Pⱼ F‖_{L^{p₁}_t L^{r₁'}_x}`. -/
+/-- *Littlewood–Paley summation of the retarded estimates.* Let $`1 \le q` and $`1 \le r`. If the
+retarded Duhamel integrals of the squared blocks $`P_j P_j G` satisfy
+$`\|\int_{s < t} D^{-1} \sin((t - s)D) P_j P_j G(s) ds\|_{L^q_t L^r_x} \le C 2^{j\sigma} \|G\|_{L^{p_1}_t L^{r_1'}_x}`
+uniformly in $`j`, then the retarded Duhamel integral $`u` of every integrable $`F` satisfies
+$`\|u\|_{L^q_t L^r_x} \le C' \sum_j 2^{j\sigma} \|P_j F\|_{L^{p_1}_t L^{r_1'}_x}`. -/
 private theorem exists_eLpNorm_eLpNorm_setIntegral_Iio_waveSinPropagator_sub_le_tsum_of_le
     {q r p₁ r₁' : ℝ≥0∞} (hq : 1 ≤ q) (hr : 1 ≤ r) (hr₁' : 1 ≤ r₁') {σ : ℝ} {C : ℝ≥0}
     (hC : ∀ (j : ℤ) (m : Lp ℂ ∞ (volume : Measure E)),
@@ -546,21 +567,21 @@ private theorem exists_eLpNorm_eLpNorm_setIntegral_Iio_waveSinPropagator_sub_le_
     _ = _ := by
         rw [ENNReal.tsum_mul_left, ENNReal.coe_mul, ENNReal.coe_mul, hK]
 
-/-- **The retarded Strichartz estimate for the wave equation with Besov forcing.** Let `E` be
-nontrivial of dimension `n`, let `Pⱼ` be the `L²` Fourier multiplier with the Littlewood–Paley
-cutoff `ψⱼ` built from `φ` as symbol, let `(q, r)` be wave-admissible,
-`2 / q + (n - 1) / r ≤ (n - 1) / 2`, with `2 ≤ q < ∞`, and let `(q₁, r₁)` be wave-admissible with
-`2 ≤ q₁ ≤ ∞`, with Hölder conjugates `p₁` and `r₁'`, where the time exponent `2` is allowed, on
-either side or on both, in dimension `n ≥ 4`: the pairs `(2, r)` with `r` at least the endpoint
-exponent `2 (n - 1) / (n - 3)`, `r = ∞` included. Put
-`γ = n / 2 - n / r - 1 / q` and `γ₁ = n / 2 - n / r₁ - 1 / q₁`. There is `C` such that for every
-integrable forcing term `F : ℝ → L²(E)`, the retarded Duhamel integral
-`u(t) = ∫_{s < t} D⁻¹ sin((t - s)D) F(s) ds`, the solution of `∂ₜ²u - Δu = F` with zero data at
-`t = -∞`, satisfies
+/-- *The retarded Strichartz estimate for the wave equation with Besov forcing.* Let {lean}`E` be
+nontrivial of dimension $`n`, let $`P_j` be the $`L^2` Fourier multiplier with the Littlewood–Paley
+cutoff $`\psi_j` built from {lean}`φ` as symbol, let $`(q, r)` be wave-admissible,
+$`2 / q + (n - 1) / r \le (n - 1) / 2`, with $`2 \le q < \infty`, and let $`(q_1, r_1)` be
+wave-admissible with $`2 \le q_1 \le \infty`, with Hölder conjugates {lean}`p₁` and {lean}`r₁'`,
+where the time exponent $`2` is allowed, on either side or on both, in dimension $`n \ge 4`: the
+pairs $`(2, r)` with {lean}`r` at least the endpoint exponent $`2 (n - 1) / (n - 3)`, $`r = \infty`
+included. Put $`\gamma = n / 2 - n / r - 1 / q` and $`\gamma_1 = n / 2 - n / r_1 - 1 / q_1`. There
+is $`C` such that for every integrable forcing term $`F : \mathbb{R} \to L^2(E)`, the retarded
+Duhamel integral $`u(t) = \int_{s < t} D^{-1} \sin((t - s)D) F(s) ds`, the solution of
+$`\partial_t^2 u - \Delta u = F` with zero data at $`t = -\infty`, satisfies
 
-`‖u‖_{L^q_t L^r_x} ≤ C ∑ⱼ 2^{j(γ + γ₁ - 1)} ‖Pⱼ F‖_{L^{p₁}_t L^{r₁'}_x}`.
+$`\|u\|_{L^q_t L^r_x} \le C \sum_j 2^{j(\gamma + \gamma_1 - 1)} \|P_j F\|_{L^{p_1}_t L^{r_1'}_x}`.
 
-Here `u(t)` is a Bochner integral, taken to be `0` where it does not exist. -/
+Here $`u(t)` is a Bochner integral, taken to be $`0` where it does not exist. -/
 theorem exists_eLpNorm_eLpNorm_setIntegral_Iio_waveSinPropagator_sub_le_tsum
     {q r : ℝ≥0∞} (hq : 2 ≤ q) (hq_top : q ≠ ∞)
     (hqr : 2 * (q⁻¹).toReal + ((Module.finrank ℝ E : ℝ) - 1) * (r⁻¹).toReal ≤
@@ -590,19 +611,19 @@ theorem exists_eLpNorm_eLpNorm_setIntegral_Iio_waveSinPropagator_sub_le_tsum
   exact φ.exists_eLpNorm_eLpNorm_setIntegral_Iio_waveSinPropagator_sub_le_tsum_of_le
     (one_le_two.trans hq) (one_le_two.trans hr2) (ENNReal.HolderConjugate.one_le r₁' r₁) hC
 
-/-- **The retarded Strichartz estimate for the wave equation at the pairs `(∞, r)` with Besov
-forcing.** Let `E` be nontrivial of dimension `n`, let `Pⱼ` be the `L²` Fourier multiplier with
-the Littlewood–Paley cutoff `ψⱼ` built from `φ` as symbol, let `2 ≤ r ≤ ∞` and let
-`γ = n / 2 - n / r`. Let `(q₁, r₁)` be wave-admissible with `2 ≤ q₁ ≤ ∞` and `2 ≤ r₁`, with Hölder
-conjugates `p₁` and `r₁'`, where `q₁ = 2` only in dimension `n ≥ 4`, and put
-`γ₁ = n / 2 - n / r₁ - 1 / q₁`. There is `C` such that for every integrable
-forcing term `F : ℝ → L²(E)`, the retarded Duhamel integral
-`u(t) = ∫_{s < t} D⁻¹ sin((t - s)D) F(s) ds` satisfies
+/-- *The retarded Strichartz estimate for the wave equation at the pairs $`(\infty, r)` with Besov
+forcing.* Let {lean}`E` be nontrivial of dimension $`n`, let $`P_j` be the $`L^2` Fourier multiplier
+with the Littlewood–Paley cutoff $`\psi_j` built from {lean}`φ` as symbol, let $`2 \le r \le \infty`
+and let $`\gamma = n / 2 - n / r`. Let $`(q_1, r_1)` be wave-admissible with $`2 \le q_1 \le \infty`
+and $`2 \le r_1`, with Hölder conjugates {lean}`p₁` and {lean}`r₁'`, where $`q_1 = 2` only in
+dimension $`n \ge 4`, and put $`\gamma_1 = n / 2 - n / r_1 - 1 / q_1`. There is $`C` such that for
+every integrable forcing term $`F : \mathbb{R} \to L^2(E)`, the retarded Duhamel integral
+$`u(t) = \int_{s < t} D^{-1} \sin((t - s)D) F(s) ds` satisfies
 
-`‖u‖_{L^∞_t L^r_x} ≤ C ∑ⱼ 2^{j(γ + γ₁ - 1)} ‖Pⱼ F‖_{L^{p₁}_t L^{r₁'}_x}`.
+$`\|u\|_{L^{\infty}_t L^r_x} \le C \sum_j 2^{j(\gamma + \gamma_1 - 1)} \|P_j F\|_{L^{p_1}_t L^{r_1'}_x}`.
 
-At `r = ∞` this bounds `u` uniformly in space and time. In dimension `n ≥ 2` the bound `2 ≤ r₁`
-follows from wave-admissibility (`TauCeti.two_le_of_waveAdmissible`). -/
+At $`r = \infty` this bounds $`u` uniformly in space and time. In dimension $`n \ge 2` the bound
+$`2 \le r_1` follows from wave-admissibility ({name}`TauCeti.two_le_of_waveAdmissible`). -/
 theorem exists_eLpNorm_top_eLpNorm_setIntegral_Iio_waveSinPropagator_sub_le_tsum
     {r : ℝ≥0∞} (hr : 2 ≤ r) {p₁ q₁ r₁ r₁' : ℝ≥0∞} [p₁.HolderConjugate q₁]
     [r₁'.HolderConjugate r₁] (hq₁ : 2 ≤ q₁) (hr₁ : 2 ≤ r₁)
@@ -627,12 +648,13 @@ theorem exists_eLpNorm_top_eLpNorm_setIntegral_Iio_waveSinPropagator_sub_le_tsum
 
 /-! ### The retarded estimate in square-sum form -/
 
-/-- **Littlewood–Paley summation of the retarded estimates in square-sum form.** Let `2 ≤ q`,
-`2 ≤ r < ∞` and `1 ≤ r₁'`. If the retarded Duhamel integrals of the squared blocks `Pⱼ Pⱼ G`
-satisfy
-`‖∫_{s < t} D⁻¹ sin((t - s)D) Pⱼ Pⱼ G(s) ds‖_{L^q_t L^r_x} ≤ C 2^{jσ} ‖G‖_{L^{p₁}_t L^{r₁'}_x}`
-uniformly in `j`, then the retarded Duhamel integral `u` of every integrable `F` satisfies
-`‖u‖_{L^q_t L^r_x} ≤ C' (∑ⱼ 2^{2jσ} ‖Pⱼ F‖²_{L^{p₁}_t L^{r₁'}_x})^{1/2}`. -/
+/-- *Littlewood–Paley summation of the retarded estimates in square-sum form.* Let $`2 \le q`,
+$`2 \le r < \infty` and $`1 \le r_1'`. If the retarded Duhamel integrals of the squared blocks
+$`P_j P_j G` satisfy
+$`\|\int_{s < t} D^{-1} \sin((t - s)D) P_j P_j G(s) ds\|_{L^q_t L^r_x} \le C 2^{j\sigma} \|G\|_{L^{p_1}_t L^{r_1'}_x}`
+uniformly in $`j`, then the retarded Duhamel integral $`u` of every integrable $`F` satisfies
+$`\|u\|_{L^q_t L^r_x} \le C' \left(\sum_j 2^{2j\sigma} \|P_j F\|^2_{L^{p_1}_t L^{r_1'}_x}\right)^{1/2}`.
+-/
 private theorem exists_eLpNorm_eLpNorm_setIntegral_Iio_waveSinPropagator_sub_le_tsum_sq_rpow_of_le
     {q r p₁ r₁' : ℝ≥0∞} (hq : 2 ≤ q) (hr : 2 ≤ r) (hr_top : r ≠ ∞) (hr₁' : 1 ≤ r₁') {σ : ℝ}
     {C : ℝ≥0}
@@ -697,22 +719,22 @@ private theorem exists_eLpNorm_eLpNorm_setIntegral_Iio_waveSinPropagator_sub_le_
           hK]
         ring
 
-/-- **The retarded Strichartz estimate for the wave equation with forcing in square-sum form.**
-Let `E` be nontrivial of dimension `n`, let `Pⱼ` be the `L²` Fourier multiplier with the
-Littlewood–Paley cutoff `ψⱼ` built from `φ` as symbol, let `(q, r)` be wave-admissible,
-`2 / q + (n - 1) / r ≤ (n - 1) / 2`, with `2 ≤ q < ∞` and `r < ∞`, and let `(q₁, r₁)` be
-wave-admissible with `2 ≤ q₁ ≤ ∞`, with Hölder conjugates `p₁` and `r₁'`, where the time exponent
-`2` is allowed, on either side or on both, in dimension `n ≥ 4`. Put `γ = n / 2 - n / r - 1 / q` and
-`γ₁ = n / 2 - n / r₁ - 1 / q₁`. There is `C` such that for every integrable forcing term
-`F : ℝ → L²(E)`, the retarded Duhamel integral `u(t) = ∫_{s < t} D⁻¹ sin((t - s)D) F(s) ds`
-satisfies
+/-- *The retarded Strichartz estimate for the wave equation with forcing in square-sum form.* Let
+{lean}`E` be nontrivial of dimension $`n`, let $`P_j` be the $`L^2` Fourier multiplier with the
+Littlewood–Paley cutoff $`\psi_j` built from {lean}`φ` as symbol, let $`(q, r)` be wave-admissible,
+$`2 / q + (n - 1) / r \le (n - 1) / 2`, with $`2 \le q < \infty` and $`r < \infty`, and let
+$`(q_1, r_1)` be wave-admissible with $`2 \le q_1 \le \infty`, with Hölder conjugates {lean}`p₁` and
+{lean}`r₁'`, where the time exponent $`2` is allowed, on either side or on both, in dimension
+$`n \ge 4`. Put $`\gamma = n / 2 - n / r - 1 / q` and $`\gamma_1 = n / 2 - n / r_1 - 1 / q_1`. There
+is $`C` such that for every integrable forcing term $`F : \mathbb{R} \to L^2(E)`, the retarded
+Duhamel integral $`u(t) = \int_{s < t} D^{-1} \sin((t - s)D) F(s) ds` satisfies
 
-`‖u‖_{L^q_t L^r_x} ≤ C (∑ⱼ 2^{2j(γ + γ₁ - 1)} ‖Pⱼ F‖²_{L^{p₁}_t L^{r₁'}_x})^{1/2}`.
+$`\|u\|_{L^q_t L^r_x} \le C \left(\sum_j 2^{2j(\gamma + \gamma_1 - 1)} \|P_j F\|^2_{L^{p_1}_t L^{r_1'}_x}\right)^{1/2}`.
 
-The square sum is at most the `ℓ¹` sum of
-`ContDiffBump.exists_eLpNorm_eLpNorm_setIntegral_Iio_waveSinPropagator_sub_le_tsum`, so for `r < ∞`
-this estimate is the stronger one. Here `u(t)` is a Bochner integral, taken to be `0` where it does
-not exist. -/
+The square sum is at most the $`\mathcal{l}^1` sum of
+{name}`ContDiffBump.exists_eLpNorm_eLpNorm_setIntegral_Iio_waveSinPropagator_sub_le_tsum`, so for
+$`r < \infty` this estimate is the stronger one. Here $`u(t)` is a Bochner integral, taken to be
+$`0` where it does not exist. -/
 theorem exists_eLpNorm_eLpNorm_setIntegral_Iio_waveSinPropagator_sub_le_tsum_sq_rpow
     {q r : ℝ≥0∞} (hq : 2 ≤ q) (hq_top : q ≠ ∞) (hr_top : r ≠ ∞)
     (hqr : 2 * (q⁻¹).toReal + ((Module.finrank ℝ E : ℝ) - 1) * (r⁻¹).toReal ≤
@@ -742,16 +764,17 @@ theorem exists_eLpNorm_eLpNorm_setIntegral_Iio_waveSinPropagator_sub_le_tsum_sq_
   exact φ.exists_eLpNorm_eLpNorm_setIntegral_Iio_waveSinPropagator_sub_le_tsum_sq_rpow_of_le hq
     hr2 hr_top (ENNReal.HolderConjugate.one_le r₁' r₁) hC
 
-/-- **The retarded Strichartz estimate for the wave equation at the pairs `(∞, r)` with forcing in
-square-sum form.** Let `E` be nontrivial of dimension `n`, let `Pⱼ` be the `L²` Fourier multiplier
-with the Littlewood–Paley cutoff `ψⱼ` built from `φ` as symbol, let `2 ≤ r < ∞` and let
-`γ = n / 2 - n / r`. Let `(q₁, r₁)` be wave-admissible with `2 ≤ q₁ ≤ ∞` and `2 ≤ r₁`, with Hölder
-conjugates `p₁` and `r₁'`, where `q₁ = 2` only in dimension `n ≥ 4`, and put
-`γ₁ = n / 2 - n / r₁ - 1 / q₁`. There is `C` such that for every integrable
-forcing term `F : ℝ → L²(E)`, the retarded Duhamel integral
-`u(t) = ∫_{s < t} D⁻¹ sin((t - s)D) F(s) ds` satisfies
+/-- *The retarded Strichartz estimate for the wave equation at the pairs $`(\infty, r)` with forcing
+in square-sum form.* Let {lean}`E` be nontrivial of dimension $`n`, let $`P_j` be the $`L^2` Fourier
+multiplier with the Littlewood–Paley cutoff $`\psi_j` built from {lean}`φ` as symbol, let
+$`2 \le r < \infty` and let $`\gamma = n / 2 - n / r`. Let $`(q_1, r_1)` be wave-admissible with
+$`2 \le q_1 \le \infty` and $`2 \le r_1`, with Hölder conjugates {lean}`p₁` and {lean}`r₁'`, where
+$`q_1 = 2` only in dimension $`n \ge 4`, and put $`\gamma_1 = n / 2 - n / r_1 - 1 / q_1`. There is
+$`C` such that for every integrable forcing term $`F : \mathbb{R} \to L^2(E)`, the retarded Duhamel
+integral $`u(t) = \int_{s < t} D^{-1} \sin((t - s)D) F(s) ds` satisfies
 
-`‖u‖_{L^∞_t L^r_x} ≤ C (∑ⱼ 2^{2j(γ + γ₁ - 1)} ‖Pⱼ F‖²_{L^{p₁}_t L^{r₁'}_x})^{1/2}`. -/
+$`\|u\|_{L^{\infty}_t L^r_x} \le C \left(\sum_j 2^{2j(\gamma + \gamma_1 - 1)} \|P_j F\|^2_{L^{p_1}_t L^{r_1'}_x}\right)^{1/2}`.
+-/
 theorem exists_eLpNorm_top_eLpNorm_setIntegral_Iio_waveSinPropagator_sub_le_tsum_sq_rpow
     {r : ℝ≥0∞} (hr : 2 ≤ r) (hr_top : r ≠ ∞) {p₁ q₁ r₁ r₁' : ℝ≥0∞} [p₁.HolderConjugate q₁]
     [r₁'.HolderConjugate r₁] (hq₁ : 2 ≤ q₁) (hr₁ : 2 ≤ r₁)

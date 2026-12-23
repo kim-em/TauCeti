@@ -20,86 +20,89 @@ import TauCeti.Analysis.SpecialFunctions.Exp.Bounds
 import TauCeti.MeasureTheory.Function.LocallyIntegrable
 import TauCeti.MeasureTheory.Integral.Bochner.CauchySchwarz
 import TauCeti.MeasureTheory.Integral.MeanInequalities
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The Gårding inequality at a plane vortex, uniformly over the moduli space
 
-At a plane vortex `x`, the Weitzenböck formula for the gauge-fixed operator `L_x`
-(`TauCeti.Vortex.integral_norm_sq_gaugeFixedOperator`) reads
+At a plane vortex $`x`, the Weitzenböck formula for the gauge-fixed operator $`L_x`
+({name}`TauCeti.Vortex.integral_norm_sq_gaugeFixedOperator`) reads
 
-`∫ |L_x y|² = ∫ (|∇b|² + |∇_a ψ|²) + ∫ V_x(y)`,
+$`\int |L_x y|^2 = \int (|\nabla b|^2 + |\nabla_a \psi|^2) + \int V_x(y)`,
 
-and the potential `V_x` is bounded below by `-1/8` plus a cross term
-`Im ((b₁ + i b₂) conj ψ ∂_a α)` in the covariant derivative of the section. The Gårding inequality
-`TauCeti.Vortex.exists_integral_gaugeFixedGradientDensity_add_mul_integral_norm_sq_le` bounds that
-cross term pointwise, so its constants depend on the vortex through the supremum of `|d_a α|`. This
-file removes that dependence: for every smooth vortex with the degree-`m` end framing and every
-compactly supported `C²` variation `y`,
+and the potential $`V_x` is bounded below by $`-1/8` plus a cross term
+$`\operatorname{Im}((b_1 + i b_2)\, \overline{\psi}\, \partial_a \alpha)` in the covariant
+derivative of the section. The Gårding inequality
+{name}`TauCeti.Vortex.exists_integral_gaugeFixedGradientDensity_add_mul_integral_norm_sq_le` bounds
+that cross term pointwise, so its constants depend on the vortex through the supremum of
+$`|d_a \alpha|`. This file removes that dependence: for every smooth vortex with the degree-$`m` end
+framing and every compactly supported $`C^2` variation $`y`,
 
-`∫ (|∇b|² + |∇_a ψ|²) ≤ 2 ∫ |L_x y|² + (1/4 + 2π m) ∫ |y|²`
+$`\int (|\nabla b|^2 + |\nabla_a \psi|^2) \le 2 \int |L_x y|^2 + (1/4 + 2\pi m) \int |y|^2`
 
-(`TauCeti.Vortex.integral_gaugeFixedGradientDensity_le_of_tendsto_sectionValue_mul_inv_pow`), with
-a constant depending only on the degree, over the whole noncompact moduli space, including
+({forward}`TauCeti.Vortex.integral_gaugeFixedGradientDensity_le_of_tendsto_sectionValue_mul_inv_pow`),
+with a constant depending only on the degree, over the whole noncompact moduli space, including
 clusters of zeros that collide, separate or move off to infinity. The cross term is controlled in
-`L²` rather than pointwise, by three facts.
+$`L^2` rather than pointwise, by three facts.
 
-* **Kinetic energy.** Integrating the covariant Bochner identity
-  `Δ |α|² = 2 |d_a α|² - (1 - |α|²) |α|² / 4`
-  (`TauCeti.Vortex.laplacian_normSq_of_equation_eq_zero`),
-  whose Laplacian term integrates to zero
-  (`TauCeti.integral_laplacian_eq_zero_of_integrable`), gives
-  `∫ (|∇₁ α|² + |∇₂ α|²) = ∫ (1 - |α|²) |α|² / 8`
-  (`TauCeti.Vortex.integral_norm_covariantDerivative_sq_add_eq`), at most `2π m` by the flux
-  identity `∫ (1 - |α|²) = 16π m`
-  (`TauCeti.Vortex.`
-  `integral_norm_covariantDerivative_sq_add_le_of_tendsto_sectionValue_mul_inv_pow`).
-* **Ladyzhenskaya's inequality with the covariant gradient.** The gradient of the smooth functions
-  `√(|y|² + ε²)` is at most the covariant gradient of `y`, since the connection rotates the section
-  components and does not change `|y|` (Kato's inequality). Ladyzhenskaya's inequality in the plane
-  (`TauCeti.integral_norm_pow_four_le_of_finrank_eq_two`) then gives
-  `∫ |y|⁴ ≤ (∫ |y|²) (∫ (|∇b|² + |∇_a ψ|²))`
-  (`TauCeti.Vortex.integral_norm_pow_four_le_mul_integral_gaugeFixedGradientDensity`), with no
-  bound on the connection coefficients.
-* **Cauchy–Schwarz.** The cross term is at most `|∇₁ α| |y|²`
-  (`TauCeti.Vortex.neg_mul_norm_sq_le_gaugeFixedPotential`), whose integral is at most `√(2π m)`
-  times `‖y‖₄²`.
+* *Kinetic energy.* Integrating the covariant Bochner identity
+  $`\Delta |\alpha|^2 = 2 |d_a \alpha|^2 - (1 - |\alpha|^2) |\alpha|^2 / 4`
+  ({name}`TauCeti.Vortex.laplacian_normSq_of_equation_eq_zero`), whose Laplacian term integrates to
+  zero ({name}`TauCeti.integral_laplacian_eq_zero_of_integrable`), gives
+  $`\int (|\nabla_1 \alpha|^2 + |\nabla_2 \alpha|^2) = \int (1 - |\alpha|^2) |\alpha|^2 / 8`
+  ({name}`TauCeti.Vortex.integral_norm_covariantDerivative_sq_add_eq`), at most $`2\pi m` by the
+  flux identity $`\int (1 - |\alpha|^2) = 16\pi m` (in the namespace TauCeti.Vortex:
+  {forward (full := TauCeti.Vortex.integral_norm_covariantDerivative_sq_add_le_of_tendsto_sectionValue_mul_inv_pow)}`integral_norm_covariantDerivative_sq_add_le_of_tendsto_sectionValue_mul_inv_pow`).
+* *Ladyzhenskaya's inequality with the covariant gradient.* The gradient of the smooth functions
+  $`\sqrt{|y|^2 + \varepsilon^2}` is at most the covariant gradient of $`y`, since the connection
+  rotates the section components and does not change $`|y|` (Kato's inequality). Ladyzhenskaya's
+  inequality in the plane ({name}`TauCeti.integral_norm_pow_four_le_of_finrank_eq_two`) then gives
+  $`\int |y|^4 \le \left(\int |y|^2\right) \left(\int (|\nabla b|^2 + |\nabla_a \psi|^2)\right)`
+  ({forward}`TauCeti.Vortex.integral_norm_pow_four_le_mul_integral_gaugeFixedGradientDensity`), with
+  no bound on the connection coefficients.
+* *Cauchy–Schwarz.* The cross term is at most $`|\nabla_1 \alpha|\, |y|^2`
+  ({name}`TauCeti.Vortex.neg_mul_norm_sq_le_gaugeFixedPotential`), whose integral is at most
+  $`\sqrt{2\pi m}` times $`\|y\|_4^2`.
 
-Multiplying the variation by a weight `w` with `|dw| ≤ |c| w` gives the weighted form
-`∫ G(w y) ≤ 4 ∫ w² |L_x y|² + (4 c² + 1/4 + 2π m) ∫ w² |y|²`, where `G` is the covariant gradient
-density (`TauCeti.Vortex.`
-`integral_gaugeFixedGradientDensity_fun_smul_le_of_tendsto_sectionValue_mul_inv_pow`).
-With the weight `exp (c Φ)` for the soft distance `Φ` to the zeros and the weighted estimate for
-`L_x*` centred on the zeros
-(`TauCeti.Vortex.exists_integral_exp_mul_infDist_sq_mul_norm_sq_gaugeFixedAdjoint_le_mul_integral`),
-this gives the weighted covariant `H¹` estimate for the right inverse `L_x* (L_x L_x*)⁻¹` with
-weights centred on the zeros, with a constant depending only on `m` and `c`
-(`TauCeti.Vortex.`
-`exists_integral_gaugeFixedGradientDensity_exp_mul_softMinDist_smul_gaugeFixedAdjoint_le`).
+Multiplying the variation by a weight $`w` with $`|dw| \le |c| w` gives the weighted form
+$`\int G(w y) \le 4 \int w^2 |L_x y|^2 + (4 c^2 + 1/4 + 2\pi m) \int w^2 |y|^2`, where $`G` is the
+covariant gradient density (in the namespace TauCeti.Vortex:
+{forward (full := TauCeti.Vortex.integral_gaugeFixedGradientDensity_fun_smul_le_of_tendsto_sectionValue_mul_inv_pow)}`integral_gaugeFixedGradientDensity_fun_smul_le_of_tendsto_sectionValue_mul_inv_pow`).
+With the weight $`\exp(c(\Phi))` for the soft distance $`\Phi` to the zeros and the weighted
+estimate for $`L_x^*` centred on the zeros
+({name}`TauCeti.Vortex.exists_integral_exp_mul_infDist_sq_mul_norm_sq_gaugeFixedAdjoint_le_mul_integral`),
+this gives the weighted covariant $`H^1` estimate for the right inverse $`L_x^* (L_x L_x^*)^{-1}`
+with weights centred on the zeros, with a constant depending only on $`m` and $`c` (in the namespace
+TauCeti.Vortex:
+{forward (full := TauCeti.Vortex.exists_integral_gaugeFixedGradientDensity_exp_mul_softMinDist_smul_gaugeFixedAdjoint_le)}`exists_integral_gaugeFixedGradientDensity_exp_mul_softMinDist_smul_gaugeFixedAdjoint_le`).
 These are estimates for compactly supported classical test fields.
 
 ## Main results
 
-All in the namespace `TauCeti.Vortex`:
+All in the namespace TauCeti.Vortex:
 
-* `integral_norm_covariantDerivative_sq_add_le_of_tendsto_sectionValue_mul_inv_pow`: the kinetic
-  energy of a vortex is at most `2π m` in degree `m`.
-* `integral_norm_pow_four_le_mul_integral_gaugeFixedGradientDensity`: Ladyzhenskaya's inequality
-  with the covariant gradient.
-* `integral_gaugeFixedGradientDensity_le_of_tendsto_sectionValue_mul_inv_pow`: the Gårding
-  inequality with a constant depending only on the degree.
-* `integral_gaugeFixedGradientDensity_fun_smul_le_of_tendsto_sectionValue_mul_inv_pow`: its
-  weighted form.
-* `exists_integral_gaugeFixedGradientDensity_exp_mul_softMinDist_smul_gaugeFixedAdjoint_le`: the
-  weighted covariant `H¹` estimate for `L_x*` centred on the zeros, uniformly over the moduli space.
+* {forward (full := TauCeti.Vortex.integral_norm_covariantDerivative_sq_add_le_of_tendsto_sectionValue_mul_inv_pow)}`integral_norm_covariantDerivative_sq_add_le_of_tendsto_sectionValue_mul_inv_pow`:
+  the kinetic energy of a vortex is at most $`2\pi m` in degree $`m`.
+* {forward (full := TauCeti.Vortex.integral_norm_pow_four_le_mul_integral_gaugeFixedGradientDensity)}`integral_norm_pow_four_le_mul_integral_gaugeFixedGradientDensity`:
+  Ladyzhenskaya's inequality with the covariant gradient.
+* {forward (full := TauCeti.Vortex.integral_gaugeFixedGradientDensity_le_of_tendsto_sectionValue_mul_inv_pow)}`integral_gaugeFixedGradientDensity_le_of_tendsto_sectionValue_mul_inv_pow`:
+  the Gårding inequality with a constant depending only on the degree.
+* {forward (full := TauCeti.Vortex.integral_gaugeFixedGradientDensity_fun_smul_le_of_tendsto_sectionValue_mul_inv_pow)}`integral_gaugeFixedGradientDensity_fun_smul_le_of_tendsto_sectionValue_mul_inv_pow`:
+  its weighted form.
+* {forward (full := TauCeti.Vortex.exists_integral_gaugeFixedGradientDensity_exp_mul_softMinDist_smul_gaugeFixedAdjoint_le)}`exists_integral_gaugeFixedGradientDensity_exp_mul_softMinDist_smul_gaugeFixedAdjoint_le`:
+  the weighted covariant $`H^1` estimate for $`L_x^*` centred on the zeros, uniformly over the
+  moduli space.
 
 ## References
 
-* O. A. Ladyzhenskaya, *The Mathematical Theory of Viscous Incompressible Flow*, Gordon and
+* O. A. Ladyzhenskaya, _The Mathematical Theory of Viscous Incompressible Flow_, Gordon and
   Breach, 1969, Chapter 1, Lemma 1.
-* T. Kato, *Schrödinger operators with singular potentials*, Israel J. Math. 13 (1972), 135–148.
-* A. Jaffe and C. H. Taubes, *Vortices and Monopoles*, Progress in Physics 2, Birkhäuser, 1980,
+* T. Kato, _Schrödinger operators with singular potentials_, Israel J. Math. 13 (1972), 135–148.
+* A. Jaffe and C. H. Taubes, _Vortices and Monopoles_, Progress in Physics 2, Birkhäuser, 1980,
   Chapter III.
-* C. H. Taubes, *Gr ⇒ SW: from pseudo-holomorphic curves to Seiberg–Witten solutions*,
+* C. H. Taubes, _Gr ⇒ SW: from pseudo-holomorphic curves to Seiberg–Witten solutions_,
   J. Differential Geom. 51 (1999), 203–334.
 -/
 
@@ -116,9 +119,9 @@ variable {x y : ℂ → EuclideanSpace ℝ (Fin 4)}
 
 /-! ### The kinetic energy of a vortex -/
 
-/-- **The kinetic energy of a framed plane vortex is at most `2π m`.** A `C²` vortex with the
-degree-`m` end framing has `∫ (|∇₁ α|² + |∇₂ α|²) ≤ 2π m`, independently of the position of its
-zeros. -/
+/-- *The kinetic energy of a framed plane vortex is at most $`2\pi m`.* A $`C^2` vortex with the
+degree-{lean}`m` end framing has $`\int (|\nabla_1 \alpha|^2 + |\nabla_2 \alpha|^2) \le 2\pi m`,
+independently of the position of its zeros. -/
 theorem integral_norm_covariantDerivative_sq_add_le_of_tendsto_sectionValue_mul_inv_pow
     (hx : ContDiff ℝ 2 x) (hsol : ∀ z, equation x z = 0) {m : ℕ}
     (hframe : Tendsto (fun z ↦ sectionValue x z * ((z / (‖z‖ : ℂ)) ^ m)⁻¹) (cocompact ℂ) (𝓝 1)) :
@@ -151,9 +154,9 @@ theorem integral_norm_covariantDerivative_sq_add_le_of_tendsto_sectionValue_mul_
 
 /-! ### Ladyzhenskaya's inequality with the covariant gradient -/
 
-/-- **Kato's inequality** for the regularized modulus `√(|y|² + ε²)` of a variation: its
-gradient is at most the covariant gradient of `y`, since the connection of `x` rotates the
-section components `(p, q)` and does not change `|y|`. -/
+/-- *Kato's inequality* for the regularized modulus $`\sqrt{|y|^2 + \varepsilon^2}` of a variation:
+its gradient is at most the covariant gradient of {lean}`y`, since the connection of {lean}`x`
+rotates the section components $`(p, q)` and does not change $`|y|`. -/
 private theorem norm_fderiv_sqrt_sq_le_gaugeFixedGradientDensity (x : ℂ → EuclideanSpace ℝ (Fin 4))
     {z : ℂ} (hy : DifferentiableAt ℝ y z) {ε : ℝ} (hε : 0 < ε) :
     ‖fderiv ℝ (fun w ↦ √(‖y w‖ ^ 2 + ε ^ 2) - ε) z‖ ^ 2 ≤ gaugeFixedGradientDensity x y z := by
@@ -191,9 +194,9 @@ private theorem norm_fderiv_sqrt_sq_le_gaugeFixedGradientDensity (x : ℂ → Eu
     gaugeFixedGradientDensity_def]
   linarith
 
-/-- The `ε`-regularized form of
-`integral_norm_pow_four_le_mul_integral_gaugeFixedGradientDensity`, for the modulus
-`√(|y|² + ε²) - ε`. -/
+/-- The {lean}`ε`-regularized form of
+{forward}`integral_norm_pow_four_le_mul_integral_gaugeFixedGradientDensity`, for the modulus
+$`\sqrt{|y|^2 + \varepsilon^2} - \varepsilon`. -/
 private theorem integral_sqrt_sq_sub_pow_four_le (hx : Continuous x) (hy : ContDiff ℝ 1 y)
     (hyc : HasCompactSupport y) {ε : ℝ} (hε : 0 < ε) :
     ∫ z, (√(‖y z‖ ^ 2 + ε ^ 2) - ε) ^ 4 ≤
@@ -227,10 +230,12 @@ private theorem integral_sqrt_sq_sub_pow_four_le (hx : Continuous x) (hy : ContD
     _ ≤ (∫ w, ‖y w‖ ^ 2) * ∫ w, gaugeFixedGradientDensity x y w :=
         mul_le_mul hh2 hDh hB (hA.trans hh2)
 
-/-- **Ladyzhenskaya's inequality with the covariant gradient.** For a continuous field `x` and a
-compactly supported `C¹` variation `y`, `∫ |y|⁴ ≤ (∫ |y|²) ∫ (|∇b|² + |∇_a ψ|²)`, where the right
-factor is the covariant gradient density of `y` at `x` (`gaugeFixedGradientDensity`). No bound on
-the connection coefficients of `x` is assumed. -/
+/-- *Ladyzhenskaya's inequality with the covariant gradient.* For a continuous field {lean}`x` and a
+compactly supported $`C^1` variation {lean}`y`,
+$`\int |y|^4 \le \left(\int |y|^2\right) \int (|\nabla b|^2 + |\nabla_a \psi|^2)`, where the right
+factor is the covariant gradient density of {lean}`y` at {lean}`x`
+({name}`gaugeFixedGradientDensity`). No bound on the connection coefficients of {lean}`x` is
+assumed. -/
 theorem integral_norm_pow_four_le_mul_integral_gaugeFixedGradientDensity (hx : Continuous x)
     (hy : ContDiff ℝ 1 y) (hyc : HasCompactSupport y) :
     ∫ z, ‖y z‖ ^ 4 ≤ (∫ z, ‖y z‖ ^ 2) * ∫ z, gaugeFixedGradientDensity x y z := by
@@ -255,10 +260,10 @@ theorem integral_norm_pow_four_le_mul_integral_gaugeFixedGradientDensity (hx : C
 
 /-! ### The Gårding inequality uniformly over the moduli space -/
 
-/-- The cross term of the potential in `L²`: at a `C²` vortex with the degree-`m` end framing,
-every compactly supported `C²` variation `y` satisfies
-`∫ |∇₁ α| |y|² ≤ π m ∫ |y|² + (1 / 2) ∫ G(y)`, by Cauchy–Schwarz, the kinetic energy bound and
-Ladyzhenskaya's inequality with the covariant gradient. -/
+/-- The cross term of the potential in $`L^2`: at a $`C^2` vortex with the degree-{lean}`m` end
+framing, every compactly supported $`C^2` variation {lean}`y` satisfies
+$`\int |\nabla_1 \alpha|\, |y|^2 \le \pi m \int |y|^2 + (1 / 2) \int G(y)`, by Cauchy–Schwarz, the
+kinetic energy bound and Ladyzhenskaya's inequality with the covariant gradient. -/
 private theorem integral_mul_norm_sq_le_of_tendsto_sectionValue_mul_inv_pow
     (hx : ContDiff ℝ 2 x) (hsol : ∀ z, equation x z = 0) {m : ℕ}
     (hframe : Tendsto (fun z ↦ sectionValue x z * ((z / (‖z‖ : ℂ)) ^ m)⁻¹) (cocompact ℂ) (𝓝 1))
@@ -301,14 +306,15 @@ private theorem integral_mul_norm_sq_le_of_tendsto_sectionValue_mul_inv_pow
   refine le_of_pow_le_pow_left₀ two_ne_zero (by positivity) (hJ2.trans ?_)
   nlinarith [sq_nonneg (π * m * A - B / 2)]
 
-/-- **The Gårding inequality at a framed plane vortex, uniformly over the moduli space.** Every
-`C²` vortex `x` with the degree-`m` end framing and every compactly supported `C²` variation `y`
-satisfy
+/-- *The Gårding inequality at a framed plane vortex, uniformly over the moduli space.* Every $`C^2`
+vortex {lean}`x` with the degree-{lean}`m` end framing and every compactly supported $`C^2`
+variation {lean}`y` satisfy
 
-`∫ (|∇b|² + |∇_a ψ|²) ≤ 2 ∫ |L_x y|² + (1/4 + 2π m) ∫ |y|²`,
+$`\int (|\nabla b|^2 + |\nabla_a \psi|^2) \le 2 \int |L_x y|^2 + (1/4 + 2\pi m) \int |y|^2`,
 
-where the left side is the covariant gradient density of `y` (`gaugeFixedGradientDensity`). The
-constant depends only on `m`, not on the vortex or on the position of its zeros. -/
+where the left side is the covariant gradient density of {lean}`y`
+({name}`gaugeFixedGradientDensity`). The constant depends only on {lean}`m`, not on the vortex or on
+the position of its zeros. -/
 theorem integral_gaugeFixedGradientDensity_le_of_tendsto_sectionValue_mul_inv_pow
     (hx : ContDiff ℝ 2 x) (hsol : ∀ z, equation x z = 0) {m : ℕ}
     (hframe : Tendsto (fun z ↦ sectionValue x z * ((z / (‖z‖ : ℂ)) ^ m)⁻¹) (cocompact ℂ) (𝓝 1))
@@ -346,14 +352,14 @@ theorem integral_gaugeFixedGradientDensity_le_of_tendsto_sectionValue_mul_inv_po
     linarith
   nlinarith
 
-/-- **The weighted Gårding inequality at a framed plane vortex, uniformly over the moduli
-space.** Let `x` be a `C²` vortex with the degree-`m` end framing and `w` a `C²` weight with
-`|dw| ≤ |c| |w|`. Every compactly supported `C²` variation `y` satisfies
+/-- *The weighted Gårding inequality at a framed plane vortex, uniformly over the moduli space.* Let
+{lean}`x` be a $`C^2` vortex with the degree-{lean}`m` end framing and {lean}`w` a $`C^2` weight
+with $`|dw| \le |c| |w|`. Every compactly supported $`C^2` variation {lean}`y` satisfies
 
-`∫ G(w y) ≤ 4 ∫ w² |L_x y|² + (4 c² + 1/4 + 2π m) ∫ w² |y|²`,
+$`\int G(w y) \le 4 \int w^2 |L_x y|^2 + (4 c^2 + 1/4 + 2\pi m) \int w^2 |y|^2`,
 
-where `G` is the covariant gradient density (`gaugeFixedGradientDensity`). The constants depend
-only on `m` and `c`. -/
+where $`G` is the covariant gradient density ({name}`gaugeFixedGradientDensity`). The constants
+depend only on {lean}`m` and {lean}`c`. -/
 theorem integral_gaugeFixedGradientDensity_fun_smul_le_of_tendsto_sectionValue_mul_inv_pow
     (hx : ContDiff ℝ 2 x) (hsol : ∀ z, equation x z = 0) {m : ℕ}
     (hframe : Tendsto (fun z ↦ sectionValue x z * ((z / (‖z‖ : ℂ)) ^ m)⁻¹) (cocompact ℂ) (𝓝 1))
@@ -376,26 +382,27 @@ theorem integral_gaugeFixedGradientDensity_fun_smul_le_of_tendsto_sectionValue_m
   rw [hnv] at hG
   nlinarith
 
-/-! ### The weighted `H¹` estimate for `L_x*` centred on the zeros -/
+/-! ### The weighted $`H^1` estimate for $`L_x^*` centred on the zeros -/
 
-/-- **The weighted covariant `H¹` estimate for `L_x*` with weights centred on the zeros,
-uniformly over the moduli space.** For every degree `m` and `|c| < 1/2` there is `K` such that
-every smooth plane vortex `x` with the degree-`m` end framing and zero divisor `D`, and every
-compactly supported `C³` field `η`, satisfy
+/-- *The weighted covariant $`H^1` estimate for $`L_x^*` with weights centred on the zeros,
+uniformly over the moduli space.* For every degree {lean}`m` and $`|c| < 1/2` there is $`K` such
+that every smooth plane vortex $`x` with the degree-{lean}`m` end framing and zero divisor $`D`, and
+every compactly supported $`C^3` field $`\eta`, satisfy
 
-`∫ G(exp(c Φ) L_x* η) ≤ K ∫ exp(2c d_D(z)) |L_x L_x* η|²`,
+$`\int G(\exp(c \Phi) L_x^* \eta) \le K \int \exp(2c\, d_D(z)) |L_x L_x^* \eta|^2`,
 
-where `G` is the covariant gradient density (`gaugeFixedGradientDensity`), `Φ` is the soft
-distance `softMinDist 1 D.toFinset` to the zeros, within `1 + log m` of the distance `d_D`, and
-`d_D(z)` is the distance from `z` to the zeros. The constant depends only on `m` and `c`.
+where $`G` is the covariant gradient density ({name}`gaugeFixedGradientDensity`), $`\Phi` is the
+soft distance {forward_lean}`softMinDist 1 (D : Multiset ℂ).toFinset` to the zeros, within
+{lean}`1 + log m` of the distance $`d_D`, and $`d_D(z)` is the distance from $`z` to the zeros. The
+constant depends only on {lean}`m` and {lean}`c`.
 
-With `f = L_x L_x* η`, the field `L_x* η` is the value at `f` of the right inverse
-`L_x* (L_x L_x*)⁻¹` of `L_x`. Together with
-`exists_integral_exp_mul_infDist_sq_mul_norm_sq_gaugeFixedAdjoint_le_mul_integral`, this bounds that
-output in the weighted covariant `H¹` norm by the weighted `L²` norm of its input, with weights
-that follow the zeros: unlike the origin-centred
-`exists_integral_gaugeFixedGradientDensity_exp_smul_gaugeFixedAdjoint_le`, it applies to clusters
-of zeros that collide, separate or move off to infinity. -/
+With $`f = L_x L_x^* \eta`, the field $`L_x^* \eta` is the value at $`f` of the right inverse
+$`L_x^* (L_x L_x^*)^{-1}` of $`L_x`. Together with
+{name}`exists_integral_exp_mul_infDist_sq_mul_norm_sq_gaugeFixedAdjoint_le_mul_integral`, this
+bounds that output in the weighted covariant $`H^1` norm by the weighted $`L^2` norm of its input,
+with weights that follow the zeros: unlike the origin-centred
+{name}`exists_integral_gaugeFixedGradientDensity_exp_smul_gaugeFixedAdjoint_le`, it applies to
+clusters of zeros that collide, separate or move off to infinity. -/
 theorem exists_integral_gaugeFixedGradientDensity_exp_mul_softMinDist_smul_gaugeFixedAdjoint_le
     (m : ℕ) {c : ℝ} (hc : |c| < 1 / 2) :
     ∃ K > 0, ∀ (x : ℂ → EuclideanSpace ℝ (Fin 4)) (D : Multiset ℂ), ContDiff ℝ ∞ x →

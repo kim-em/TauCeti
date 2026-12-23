@@ -12,66 +12,77 @@ import TauCeti.Analysis.Calculus.FDeriv.Comp
 import TauCeti.Analysis.Complex.Circle.Basic
 import TauCeti.Analysis.RCLike.AtInfinity
 import TauCeti.LinearAlgebra.Complex.Module
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Translations and rotations of plane vortex fields
 
-A field `x = (b₁, b₂, p, q)` represents the connection `a = i(b₁ ds + b₂ dt)` and the section
-`α = 2(p + i q)`. The orientation-preserving isometries of the plane act on fields by pullback.
+A field $`x = (b_1, b_2, p, q)` represents the connection $`a = i(b_1 ds + b_2 dt)` and the section
+$`\alpha = 2(p + i q)`. The orientation-preserving isometries of the plane act on fields by
+pullback.
 
-* `translateField a x` is the pullback by `z ↦ z + a`; all components are composed with the
-  translation.
-* `rotateField u x` is the pullback by `z ↦ u z` for `u` on the unit circle. The section is
-  composed with the rotation, and the connection coefficient `b₁ + i b₂` is composed with the
-  rotation and multiplied by `u⁻¹`, since the pullback of `b₁ ds + b₂ dt` is
-  `v ↦ Re(conj (b₁ + i b₂) · u v)`.
+* {forward_lean (ns := TauCeti.Vortex)}`translateField a x` is the pullback by $`z \mapsto z + a`;
+  all components are composed with the translation.
+* {forward_lean (ns := TauCeti.Vortex)}`rotateField u x` is the pullback by $`z \mapsto u z` for
+  $`u` on the unit circle. The section is composed with the rotation, and the connection coefficient
+  $`b_1 + i b_2` is composed with the rotation and multiplied by $`u^{-1}`, since the pullback of
+  $`b_1 ds + b_2 dt` is $`v \mapsto \operatorname{Re}(\overline{(b_1 + i b_2)} \cdot u v)`.
 
 Both actions compose as the group of orientation-preserving isometries of the plane, commute with
 the charge-one gauge action and fix the vacuum. The curvature, the energy density and the
-gauge-fixing row are scalars and are simply transported. The complex defect `∂bar_a α` is a
-`(0,1)`-form coefficient, so under rotation it is transported and multiplied by `u⁻¹`;
-`rotateTarget` records this action on the target `ℝ ⊕ ℝ ⊕ ℂ` of the gauge-fixed operator `L_x`, and
-`L_x` intertwines the two actions, as does its formal adjoint. In particular translations and
-rotations map vortices to vortices.
+gauge-fixing row are scalars and are simply transported. The complex defect $`\bar\partial_a \alpha`
+is a $`(0,1)`-form coefficient, so under rotation it is transported and multiplied by $`u^{-1}`;
+{forward (full := TauCeti.Vortex.rotateTarget)}`rotateTarget` records this action on the target
+$`\mathbb{R} \oplus \mathbb{R} \oplus \mathbb{C}` of the gauge-fixed operator $`L_x`, and $`L_x`
+intertwines the two actions, as does its formal adjoint. In particular translations and rotations
+map vortices to vortices.
 
-For the framing at infinity, where `α(z) (z / |z|)^(-m)` tends to a limit `c`, translations
-preserve the limit, while a rotation by `u` multiplies it by `u^m`. The constant line-frame gauge
-`u^(-m)` restores it, so a rotation followed by this constant gauge preserves the limit `c` of
+For the framing at infinity, where $`\alpha(z) (z / |z|)^{-m}` tends to a limit $`c`, translations
+preserve the limit, while a rotation by $`u` multiplies it by $`u^m`. The constant line-frame gauge
+$`u^{-m}` restores it, so a rotation followed by this constant gauge preserves the limit $`c` of
 the end framing. This constant gauge does not tend to one at infinity, so it is a change of the
 frame of the line at infinity rather than an element of the framed gauge group.
 
-Both actions preserve `Cⁿ` fields (`TauCeti.Vortex.contDiff_translateField`,
-`TauCeti.Vortex.contDiff_rotateField`).
+Both actions preserve $`C^n` fields ({forward}`TauCeti.Vortex.contDiff_translateField`,
+{forward}`TauCeti.Vortex.contDiff_rotateField`).
 
-At a point, `rotateField u` and `rotateTarget u` act on values by the linear isometries
-`fieldRotation u` and `targetRotation u` of `ℝ⁴`, and the zeroth-order and first-order parts of
-`L_x` intertwine them (`gaugeFixedZerothOrder_fieldRotation` and
-`gaugeFixedFirstOrder_fieldRotation`).
+At a point, {forward_lean (ns := TauCeti.Vortex)}`rotateField u` and
+{forward_lean (ns := TauCeti.Vortex)}`rotateTarget u` act on values by the linear isometries
+{forward_lean (ns := TauCeti.Vortex)}`fieldRotation u` and
+{forward_lean (ns := TauCeti.Vortex)}`targetRotation u` of $`\mathbb{R}^4`, and the zeroth-order and
+first-order parts of $`L_x` intertwine them
+({forward (full := TauCeti.Vortex.gaugeFixedZerothOrder_fieldRotation)}`gaugeFixedZerothOrder_fieldRotation`
+and
+{forward (full := TauCeti.Vortex.gaugeFixedFirstOrder_fieldRotation)}`gaugeFixedFirstOrder_fieldRotation`).
 
-These are identities of smooth differential expressions. Their counterparts for the `H¹`
-realization of `L_x` are in `TauCeti.Analysis.PDE.Vortex.RigidMotion`; the induced action on
-smooth framed vortices, their divisors and their moduli is in
-`TauCeti.Analysis.PDE.Vortex.Moduli.Symmetry`.
+These are identities of smooth differential expressions. Their counterparts for the $`H^1`
+realization of $`L_x` are in {module -checked}`TauCeti.Analysis.PDE.Vortex.RigidMotion`; the induced
+action on smooth framed vortices, their divisors and their moduli is in
+{module -checked}`TauCeti.Analysis.PDE.Vortex.Moduli.Symmetry`.
 
 ## Main results
 
-* `TauCeti.Vortex.equation_translateField` and `TauCeti.Vortex.equation_rotateField`: the
-  transformation of the vortex defects; `TauCeti.Vortex.equation_rotateField_eq_zero_iff`.
-* `TauCeti.Vortex.gaugeFixedOperator_rotateField` and
-  `TauCeti.Vortex.gaugeFixedAdjoint_rotateField`: `L_x` and `L_x*` intertwine the rotation of
-  fields with `rotateTarget`; the translation versions are
-  `TauCeti.Vortex.gaugeFixedOperator_translateField` and
-  `TauCeti.Vortex.gaugeFixedAdjoint_translateField`.
-* `TauCeti.Vortex.rotateField_translateField`: the semidirect product law of the two actions.
-* `TauCeti.Vortex.rotateField_apply_eq_fieldRotation`,
-  `TauCeti.Vortex.rotateTarget_apply_eq_targetRotation`: the actions on values.
-* `TauCeti.Vortex.tendsto_sectionValue_translateField`,
-  `TauCeti.Vortex.tendsto_sectionValue_rotateField` and
-  `TauCeti.Vortex.tendsto_sectionValue_gaugeTransform_rotateField`: the end framing laws.
+* {forward}`TauCeti.Vortex.equation_translateField` and
+  {forward}`TauCeti.Vortex.equation_rotateField`: the transformation of the vortex defects;
+  {forward}`TauCeti.Vortex.equation_rotateField_eq_zero_iff`.
+* {forward}`TauCeti.Vortex.gaugeFixedOperator_rotateField` and
+  {forward}`TauCeti.Vortex.gaugeFixedAdjoint_rotateField`: $`L_x` and $`L_x^*` intertwine the
+  rotation of fields with {forward (full := TauCeti.Vortex.rotateTarget)}`rotateTarget`; the
+  translation versions are {forward}`TauCeti.Vortex.gaugeFixedOperator_translateField` and
+  {forward}`TauCeti.Vortex.gaugeFixedAdjoint_translateField`.
+* {forward}`TauCeti.Vortex.rotateField_translateField`: the semidirect product law of the two
+  actions.
+* {forward}`TauCeti.Vortex.rotateField_apply_eq_fieldRotation`,
+  {forward}`TauCeti.Vortex.rotateTarget_apply_eq_targetRotation`: the actions on values.
+* {forward}`TauCeti.Vortex.tendsto_sectionValue_translateField`,
+  {forward}`TauCeti.Vortex.tendsto_sectionValue_rotateField` and
+  {forward}`TauCeti.Vortex.tendsto_sectionValue_gaugeTransform_rotateField`: the end framing laws.
 
 ## References
 
-* A. Jaffe and C. H. Taubes, *Vortices and Monopoles*, Progress in Physics 2, Birkhäuser, 1980,
+* A. Jaffe and C. H. Taubes, _Vortices and Monopoles_, Progress in Physics 2, Birkhäuser, 1980,
   Chapter III.
 -/
 
@@ -86,7 +97,7 @@ open scoped ComplexConjugate
 
 /-! ### Translations -/
 
-/-- Pullback of a vortex field by the translation `z ↦ z + a`. -/
+/-- Pullback of a vortex field by the translation $`z \mapsto z + a`. -/
 def translateField (a : ℂ) (x : ℂ → EuclideanSpace ℝ (Fin 4)) (z : ℂ) :
     EuclideanSpace ℝ (Fin 4) :=
   x (z + a)
@@ -107,7 +118,7 @@ theorem translateField_translateField (a b : ℂ) (x : ℂ → EuclideanSpace �
   funext z
   simp [add_assoc]
 
-/-- Translations preserve `Cⁿ` fields. -/
+/-- Translations preserve $`C^n` fields. -/
 theorem contDiff_translateField {n : WithTop ℕ∞} (a : ℂ) {x : ℂ → EuclideanSpace ℝ (Fin 4)}
     (hx : ContDiff ℝ n x) : ContDiff ℝ n (translateField a x) :=
   hx.comp (contDiff_id.add contDiff_const)
@@ -172,14 +183,14 @@ theorem linearizedEquation_translateField (a : ℂ) (x y : ℂ → EuclideanSpac
       linearizedEquation_apply_one, linearizedEquation_apply_two, fderiv_translateField_apply] <;>
     simp only [translateField_apply]
 
-/-- The gauge-fixing row `d₀*` commutes with translations. This is not a `simp` lemma, since the
-`simp` lemma `gaugeAdjoint_def` unfolds its left-hand side. -/
+/-- The gauge-fixing row $`d_0^*` commutes with translations. This is not a {tactic}`simp` lemma,
+since the {tactic}`simp` lemma {name}`gaugeAdjoint_def` unfolds its left-hand side. -/
 theorem gaugeAdjoint_translateField (a : ℂ) (x y : ℂ → EuclideanSpace ℝ (Fin 4)) (z : ℂ) :
     gaugeAdjoint (translateField a x) (translateField a y) z = gaugeAdjoint x y (z + a) := by
   simp only [gaugeAdjoint_def, fderiv_translateField_apply]
   simp only [translateField_apply]
 
-/-- The gauge-fixed operator `L_x` commutes with translations. -/
+/-- The gauge-fixed operator $`L_x` commutes with translations. -/
 @[simp]
 theorem gaugeFixedOperator_translateField (a : ℂ) (x y : ℂ → EuclideanSpace ℝ (Fin 4))
     (z : ℂ) :
@@ -189,7 +200,7 @@ theorem gaugeFixedOperator_translateField (a : ℂ) (x y : ℂ → EuclideanSpac
   fin_cases i <;>
     simp [gaugeAdjoint_translateField, -gaugeAdjoint_def, -translateField_apply]
 
-/-- The formal adjoint `L_x*` commutes with translations. -/
+/-- The formal adjoint $`L_x^*` commutes with translations. -/
 @[simp]
 theorem gaugeFixedAdjoint_translateField (a : ℂ) (x η : ℂ → EuclideanSpace ℝ (Fin 4))
     (z : ℂ) :
@@ -224,8 +235,8 @@ theorem translateField_vacuumField (a : ℂ) : translateField a vacuumField = va
   funext z
   simp [vacuumField_apply]
 
-/-- Translations preserve the limit `c` of the end framing `α(z) (z / |z|)^(-m)` of degree
-`m`. -/
+/-- Translations preserve the limit {lean}`c` of the end framing $`\alpha(z) (z / |z|)^{-m}` of
+degree {lean}`m`. -/
 theorem tendsto_sectionValue_translateField {x : ℂ → EuclideanSpace ℝ (Fin 4)} {m : ℕ} {c : ℂ}
     (hx : Tendsto (fun z ↦ sectionValue x z * ((z / (‖z‖ : ℂ)) ^ m)⁻¹) (cocompact ℂ) (𝓝 c))
     (a : ℂ) :
@@ -250,9 +261,9 @@ theorem tendsto_sectionValue_translateField {x : ℂ → EuclideanSpace ℝ (Fin
 
 /-! ### Rotations -/
 
-/-- The rotation of values by which `rotateField u` acts at the rotated point: the connection
-coefficient `b₁ + i b₂` is multiplied by `u⁻¹` and the section is fixed
-(`rotateField_apply_eq_fieldRotation`). It is a linear isometry of `ℝ⁴`. -/
+/-- The rotation of values by which {lean}`rotateField u` acts at the rotated point: the connection
+coefficient $`b_1 + i b_2` is multiplied by $`u^{-1}` and the section is fixed
+({forward}`rotateField_apply_eq_fieldRotation`). It is a linear isometry of $`\mathbb{R}^4`. -/
 def fieldRotation (u : Circle) : EuclideanSpace ℝ (Fin 4) ≃ₗᵢ[ℝ] EuclideanSpace ℝ (Fin 4) where
   toFun v := !₂[(u : ℂ).re * v 0 + (u : ℂ).im * v 1, (u : ℂ).re * v 1 - (u : ℂ).im * v 0, v 2, v 3]
   invFun v := !₂[(u : ℂ).re * v 0 - (u : ℂ).im * v 1, (u : ℂ).re * v 1 + (u : ℂ).im * v 0, v 2, v 3]
@@ -289,7 +300,7 @@ private theorem fieldRotation_symm_apply (u : Circle) (v : EuclideanSpace ℝ (F
     (fieldRotation u).symm v = !₂[(u : ℂ).re * v 0 - (u : ℂ).im * v 1,
       (u : ℂ).re * v 1 + (u : ℂ).im * v 0, v 2, v 3] := (rfl)
 
-/-- The inverse of the rotation of field values by `u` is the rotation by `u⁻¹`. -/
+/-- The inverse of the rotation of field values by {lean}`u` is the rotation by $`u^{-1}`. -/
 @[simp]
 theorem fieldRotation_symm (u : Circle) : (fieldRotation u).symm = fieldRotation u⁻¹ := by
   ext v i
@@ -312,10 +323,10 @@ theorem fieldRotation_trans_fieldRotation (u v : Circle) :
     (fieldRotation v).trans (fieldRotation u) = fieldRotation (u * v) :=
   LinearIsometryEquiv.ext (fieldRotation_fieldRotation u v)
 
-/-- The rotation of values by which `rotateTarget u` acts at the rotated point: the complex
-`∂bar` row is multiplied by `u⁻¹` and the two real rows are fixed
-(`rotateTarget_apply_eq_targetRotation`). It is the gauge frame `gaugeFrame u⁻¹`, so a linear
-isometry of `ℝ⁴`. -/
+/-- The rotation of values by which {lean}`rotateTarget u` acts at the rotated point: the complex
+$`\bar\partial` row is multiplied by $`u^{-1}` and the two real rows are fixed
+({forward}`rotateTarget_apply_eq_targetRotation`). It is the gauge frame {lean}`gaugeFrame u⁻¹`, so
+a linear isometry of $`\mathbb{R}^4`. -/
 def targetRotation (u : Circle) : EuclideanSpace ℝ (Fin 4) ≃ₗᵢ[ℝ] EuclideanSpace ℝ (Fin 4) :=
   gaugeFrame u⁻¹
 
@@ -327,7 +338,7 @@ theorem targetRotation_apply (u : Circle) (v : EuclideanSpace ℝ (Fin 4)) :
   fin_cases i <;> simp [targetRotation, gaugeFrame_apply]
   ring
 
-/-- The inverse of the rotation of target values by `u` is the rotation by `u⁻¹`. -/
+/-- The inverse of the rotation of target values by {lean}`u` is the rotation by $`u^{-1}`. -/
 @[simp]
 theorem targetRotation_symm (u : Circle) : (targetRotation u).symm = targetRotation u⁻¹ := by
   rw [targetRotation, targetRotation, gaugeFrame_symm]
@@ -347,9 +358,9 @@ theorem targetRotation_targetRotation (u v : Circle) (w : EuclideanSpace ℝ (Fi
     targetRotation u (targetRotation v w) = targetRotation (u * v) w := by
   rw [← targetRotation_trans_targetRotation, LinearIsometryEquiv.trans_apply]
 
-/-- Pullback of a vortex field by the rotation `z ↦ u z`. The section is composed with the
-rotation; the connection coefficient `b₁ + i b₂` is composed with the rotation and multiplied
-by `u⁻¹`, which is the pullback of the one-form `b₁ ds + b₂ dt`. -/
+/-- Pullback of a vortex field by the rotation $`z \mapsto u z`. The section is composed with the
+rotation; the connection coefficient $`b_1 + i b_2` is composed with the rotation and multiplied
+by $`u^{-1}`, which is the pullback of the one-form $`b_1 ds + b_2 dt`. -/
 def rotateField (u : Circle) (x : ℂ → EuclideanSpace ℝ (Fin 4)) (z : ℂ) :
     EuclideanSpace ℝ (Fin 4) :=
   fieldRotation u (x (u * z))
@@ -393,7 +404,7 @@ theorem rotateField_rotateField (u v : Circle) (x : ℂ → EuclideanSpace ℝ (
     mul_left_comm]
 
 /-- The semidirect product law of the orientation-preserving isometries of the plane: rotating
-by `u` a field translated by `a` is translating the rotated field by `u⁻¹ a`. -/
+by {lean}`u` a field translated by {lean}`a` is translating the rotated field by $`u^{-1} a`. -/
 theorem rotateField_translateField (u : Circle) (a : ℂ) (x : ℂ → EuclideanSpace ℝ (Fin 4)) :
     rotateField u (translateField a x) = translateField ((u : ℂ)⁻¹ * a) (rotateField u x) := by
   have h (z : ℂ) : (u : ℂ) * (z + (u : ℂ)⁻¹ * a) = u * z + a := by
@@ -401,7 +412,7 @@ theorem rotateField_translateField (u : Circle) (a : ℂ) (x : ℂ → Euclidean
   ext z i
   fin_cases i <;> simp [h]
 
-/-- Rotations preserve `Cⁿ` fields. -/
+/-- Rotations preserve $`C^n` fields. -/
 theorem contDiff_rotateField {n : WithTop ℕ∞} (u : Circle) {x : ℂ → EuclideanSpace ℝ (Fin 4)}
     (hx : ContDiff ℝ n x) : ContDiff ℝ n (rotateField u x) := by
   have hc (i : Fin 4) : ContDiff ℝ n fun z ↦ x ((u : ℂ) * z) i :=
@@ -413,9 +424,9 @@ theorem contDiff_rotateField {n : WithTop ℕ∞} (u : Circle) {x : ℂ → Eucl
   · simpa using hc 2
   · simpa using hc 3
 
-/-- The action of a rotation on the target `ℝ ⊕ ℝ ⊕ ℂ` of the gauge-fixed operator: the
-gauge-fixing and curvature rows are transported, and the complex `∂bar` row is transported
-and multiplied by `u⁻¹`. -/
+/-- The action of a rotation on the target $`\mathbb{R} \oplus \mathbb{R} \oplus \mathbb{C}` of the
+gauge-fixed operator: the gauge-fixing and curvature rows are transported, and the complex
+$`\bar\partial` row is transported and multiplied by $`u^{-1}`. -/
 def rotateTarget (u : Circle) (η : ℂ → EuclideanSpace ℝ (Fin 4)) (z : ℂ) :
     EuclideanSpace ℝ (Fin 4) :=
   targetRotation u (η (u * z))
@@ -458,7 +469,7 @@ theorem rotateTarget_rotateTarget (u v : Circle) (η : ℂ → EuclideanSpace �
     rotateTarget_apply_eq_targetRotation, targetRotation_targetRotation, Circle.coe_mul, mul_assoc,
     mul_left_comm]
 
-/-- The zeroth-order part of `L_x` intertwines the rotation of the values of the field and of the
+/-- The zeroth-order part of $`L_x` intertwines the rotation of the values of the field and of the
 variation with the rotation of target values. -/
 theorem gaugeFixedZerothOrder_fieldRotation (u : Circle) (w v : EuclideanSpace ℝ (Fin 4)) :
     gaugeFixedZerothOrder (fieldRotation u w) (fieldRotation u v) =
@@ -466,10 +477,10 @@ theorem gaugeFixedZerothOrder_fieldRotation (u : Circle) (w v : EuclideanSpace �
   ext i
   fin_cases i <;> simp [gaugeFixedZerothOrderMatrix, Fin.sum_univ_four] <;> ring
 
-/-- The first-order part of `L_x` intertwines the rotation of the gradients of the coordinates
-with `targetRotation u`: the gradient of a coordinate composed with `z ↦ u z` (or with any rigid
-motion `z ↦ u z + a`) is `u⁻¹` times the gradient at the image point, and the coordinates are
-mixed by `fieldRotation u`. -/
+/-- The first-order part of $`L_x` intertwines the rotation of the gradients of the coordinates with
+{lean}`targetRotation u`: the gradient of a coordinate composed with $`z \mapsto u z` (or with any
+rigid motion $`z \mapsto u z + a`) is $`u^{-1}` times the gradient at the image point, and the
+coordinates are mixed by {lean}`fieldRotation u`. -/
 theorem gaugeFixedFirstOrder_fieldRotation (u : Circle) (G : Fin 4 → ℂ) :
     gaugeFixedFirstOrder (fun i ↦ ∑ k, fieldRotation u (EuclideanSpace.single k 1) i •
       (conj (u : ℂ) * G k)) = targetRotation u (gaugeFixedFirstOrder G) := by
@@ -486,17 +497,17 @@ theorem gaugeFixedFirstOrder_fieldRotation (u : Circle) (G : Fin 4 → ℂ) :
   · ring
   · ring
 
-/-- Evaluation of a real-linear functional at `u`, in the basis `(1, I)`. -/
+/-- Evaluation of a real-linear functional at {lean}`u`, in the basis $`(1, I)`. -/
 private theorem clm_apply_coe (L : ℂ →L[ℝ] ℝ) (u : Circle) :
     L u = (u : ℂ).re * L 1 + (u : ℂ).im * L I := by
   simpa using LinearMap.apply_eq_re_smul_one_add_im_smul_I (L : ℂ →ₗ[ℝ] ℝ) u
 
-/-- Evaluation of a real-linear functional at `u I`, in the basis `(1, I)`. -/
+/-- Evaluation of a real-linear functional at {lean}`(u : ℂ) * I`, in the basis $`(1, I)`. -/
 private theorem clm_apply_coe_mul_I (L : ℂ →L[ℝ] ℝ) (u : Circle) :
     L (u * I) = -(u : ℂ).im * L 1 + (u : ℂ).re * L I := by
   simpa using LinearMap.apply_eq_re_smul_one_add_im_smul_I (L : ℂ →ₗ[ℝ] ℝ) (u * I)
 
-/-- The coordinate derivatives of a component composed with the rotation, in the frame `(1, I)`
+/-- The coordinate derivatives of a component composed with the rotation, in the frame $`(1, I)`
 at the rotated point. -/
 private theorem fderiv_comp_mul_apply_one (u : Circle) (x : ℂ → EuclideanSpace ℝ (Fin 4))
     (i : Fin 4) (z : ℂ) :
@@ -514,7 +525,8 @@ private theorem fderiv_comp_mul_apply_I (u : Circle) (x : ℂ → EuclideanSpace
   simp only [smul_eq_mul] at h
   rw [h, clm_apply_coe_mul_I]
 
-/-- The derivative of the rotated combination `Re u · x_i + Im u · x_j` of two components. -/
+/-- The derivative of the rotated combination
+$`\operatorname{Re} u \cdot x_i + \operatorname{Im} u \cdot x_j` of two components. -/
 private theorem fderiv_re_mul_add_im_mul {u : Circle} {x : ℂ → EuclideanSpace ℝ (Fin 4)}
     {i j : Fin 4} {z : ℂ} (hi : DifferentiableAt ℝ (fun w ↦ x w i) (u * z))
     (hj : DifferentiableAt ℝ (fun w ↦ x w j) (u * z)) (v : ℂ) :
@@ -529,7 +541,8 @@ private theorem fderiv_re_mul_add_im_mul {u : Circle} {x : ℂ → EuclideanSpac
     fderiv_const_mul hj']
   simp only [add_apply, smul_apply, smul_eq_mul]
 
-/-- The derivative of the rotated combination `Re u · x_i - Im u · x_j` of two components. -/
+/-- The derivative of the rotated combination
+$`\operatorname{Re} u \cdot x_i - \operatorname{Im} u \cdot x_j` of two components. -/
 private theorem fderiv_re_mul_sub_im_mul {u : Circle} {x : ℂ → EuclideanSpace ℝ (Fin 4)}
     {i j : Fin 4} {z : ℂ} (hi : DifferentiableAt ℝ (fun w ↦ x w i) (u * z))
     (hj : DifferentiableAt ℝ (fun w ↦ x w j) (u * z)) (v : ℂ) :
@@ -590,8 +603,8 @@ theorem energyDensity_rotateField {u : Circle} {x : ℂ → EuclideanSpace ℝ (
     (covariantDerivative x (u * z) 1).im ^ 2 + (covariantDerivative x (u * z) I).re ^ 2 +
     (covariantDerivative x (u * z) I).im ^ 2) * Circle.re_sq_add_im_sq u
 
-/-- Rotation transports the curvature defect and multiplies the complex defect `∂bar_a α` by
-`u⁻¹`. -/
+/-- Rotation transports the curvature defect and multiplies the complex defect
+$`\bar\partial_a \alpha` by $`u^{-1}`. -/
 theorem equation_rotateField {u : Circle} {x : ℂ → EuclideanSpace ℝ (Fin 4)} {z : ℂ}
     (hb₀ : DifferentiableAt ℝ (fun w ↦ x w 0) (u * z))
     (hb₁ : DifferentiableAt ℝ (fun w ↦ x w 1) (u * z)) :
@@ -632,7 +645,7 @@ theorem equation_rotateField_eq_zero_iff {u : Circle} {x : ℂ → EuclideanSpac
   · linear_combination (u : ℂ).im * h₁ + (u : ℂ).re * h₂ - equation x (u * z) 2 * hn
 
 /-- Rotation transports the curvature row of the linearized equation and multiplies its
-complex rows by `u⁻¹`, rotating base field and variation. -/
+complex rows by $`u^{-1}`, rotating base field and variation. -/
 theorem linearizedEquation_rotateField {u : Circle} {x y : ℂ → EuclideanSpace ℝ (Fin 4)} {z : ℂ}
     (hy₀ : DifferentiableAt ℝ (fun w ↦ y w 0) (u * z))
     (hy₁ : DifferentiableAt ℝ (fun w ↦ y w 1) (u * z)) :
@@ -654,8 +667,8 @@ theorem linearizedEquation_rotateField {u : Circle} {x y : ℂ → EuclideanSpac
     simp [fderiv_comp_mul_apply_one, fderiv_comp_mul_apply_I]
     ring
 
-/-- The gauge-fixing row `d₀*` is transported by rotations. This is not a `simp` lemma, since the
-`simp` lemma `gaugeAdjoint_def` unfolds its left-hand side. -/
+/-- The gauge-fixing row $`d_0^*` is transported by rotations. This is not a {tactic}`simp` lemma,
+since the {tactic}`simp` lemma {name}`gaugeAdjoint_def` unfolds its left-hand side. -/
 theorem gaugeAdjoint_rotateField {u : Circle} {x y : ℂ → EuclideanSpace ℝ (Fin 4)} {z : ℂ}
     (hy₀ : DifferentiableAt ℝ (fun w ↦ y w 0) (u * z))
     (hy₁ : DifferentiableAt ℝ (fun w ↦ y w 1) (u * z)) :
@@ -666,7 +679,7 @@ theorem gaugeAdjoint_rotateField {u : Circle} {x y : ℂ → EuclideanSpace ℝ 
   linear_combination (fderiv ℝ (fun w ↦ y w 0) (u * z) 1 +
     fderiv ℝ (fun w ↦ y w 1) (u * z) I) * Circle.re_sq_add_im_sq u
 
-/-- The gauge-fixed operator intertwines the rotation of fields with `rotateTarget`. -/
+/-- The gauge-fixed operator intertwines the rotation of fields with {name}`rotateTarget`. -/
 theorem gaugeFixedOperator_rotateField {u : Circle} {x y : ℂ → EuclideanSpace ℝ (Fin 4)}
     {z : ℂ} (hy₀ : DifferentiableAt ℝ (fun w ↦ y w 0) (u * z))
     (hy₁ : DifferentiableAt ℝ (fun w ↦ y w 1) (u * z)) :
@@ -678,7 +691,7 @@ theorem gaugeFixedOperator_rotateField {u : Circle} {x y : ℂ → EuclideanSpac
     simp [gaugeAdjoint_rotateField hy₀ hy₁, hl, -gaugeAdjoint_def, -rotateField_apply_zero,
       -rotateField_apply_one, -rotateField_apply_two, -rotateField_apply_three]
 
-/-- The formal adjoint `L_x*` intertwines `rotateTarget` with the rotation of fields. -/
+/-- The formal adjoint $`L_x^*` intertwines {name}`rotateTarget` with the rotation of fields. -/
 theorem gaugeFixedAdjoint_rotateField {u : Circle} {x η : ℂ → EuclideanSpace ℝ (Fin 4)}
     {z : ℂ} (hη₂ : DifferentiableAt ℝ (fun w ↦ η w 2) (u * z))
     (hη₃ : DifferentiableAt ℝ (fun w ↦ η w 3) (u * z)) :
@@ -734,7 +747,8 @@ theorem rotateField_vacuumField (u : Circle) : rotateField u vacuumField = vacuu
   ext z i
   fin_cases i <;> simp [vacuumField_apply]
 
-/-- A rotation by `u` multiplies the limit of the end framing `α(z) (z / |z|)^(-m)` by `u^m`. -/
+/-- A rotation by {lean}`u` multiplies the limit of the end framing $`\alpha(z) (z / |z|)^{-m}` by
+$`u^m`. -/
 theorem tendsto_sectionValue_rotateField {x : ℂ → EuclideanSpace ℝ (Fin 4)} {m : ℕ} {c : ℂ}
     (hx : Tendsto (fun z ↦ sectionValue x z * ((z / (‖z‖ : ℂ)) ^ m)⁻¹) (cocompact ℂ) (𝓝 c))
     (u : Circle) :
@@ -748,8 +762,8 @@ theorem tendsto_sectionValue_rotateField {x : ℂ → EuclideanSpace ℝ (Fin 4)
     mul_div_assoc, mul_pow, mul_inv]
   field_simp
 
-/-- **Line-frame law.** After a rotation by `u`, the constant gauge `u^(-m)` restores the limit
-of the end framing `α(z) (z / |z|)^(-m)` of degree `m`. -/
+/-- *Line-frame law.* After a rotation by {lean}`u`, the constant gauge $`u^{-m}` restores the limit
+of the end framing $`\alpha(z) (z / |z|)^{-m}` of degree {lean}`m`. -/
 theorem tendsto_sectionValue_gaugeTransform_rotateField {x : ℂ → EuclideanSpace ℝ (Fin 4)}
     {m : ℕ} {c : ℂ}
     (hx : Tendsto (fun z ↦ sectionValue x z * ((z / (‖z‖ : ℂ)) ^ m)⁻¹) (cocompact ℂ) (𝓝 c))

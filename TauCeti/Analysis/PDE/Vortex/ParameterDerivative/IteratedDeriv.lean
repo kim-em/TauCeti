@@ -10,106 +10,116 @@ import TauCeti.Analysis.Fredholm.OrthogonalSplitting.IteratedDeriv
 import TauCeti.Data.ENNReal.Mul
 import TauCeti.Data.Nat.Choose.Sum
 import TauCeti.MeasureTheory.Function.Lp.Norm
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Weighted estimates for the parameter derivatives of every order of the vortex splitting
 
-At a smooth plane vortex `x` with `L∞` class `a`, the realization `L_a : H¹(ℂ)⁴ → L²(ℂ; ℝ⁴)` of the
-gauge-fixed operator is Fredholm and onto, with kernel projection `π` along the `L²`-orthogonal
-complement and right inverse `Q` with values in that complement. Along a curve of coefficients
-`t ↦ a(t)`, such as the vortices of a curve of divisors, write `aⱼ`, `Qⱼ` and `πⱼ` for the `j`-th
-derivatives of `a`, `Q` and `π` at `t₀`. Gluing plane vortices into solutions of the
-four-dimensional equations uses these operators and their parameter derivatives of every finite
-order on errors that decay exponentially away from the vortex cores, measured with the weight
-`exp(c ρ)`, `ρ(z) = √(1 + |z|²)`, `|c| < 1/2`. The first and second derivatives are treated in
-`TauCeti.Analysis.PDE.Vortex.ParameterDerivative` and
-`TauCeti.Analysis.PDE.Vortex.SecondParameterDerivative`; this file proves the weighted `L²` and
-weighted Sobolev estimates for the derivatives of every order. If `‖aⱼ‖∞ ≤ Mʲ` for `1 ≤ j ≤ n`, then
+At a smooth plane vortex $`x` with $`L^\infty` class $`a`, the realization
+$`L_a : H^1(\mathbb{C})^4 \to L^2(\mathbb{C}; \mathbb{R}^4)` of the gauge-fixed operator is Fredholm
+and onto, with kernel projection $`\pi` along the $`L^2`-orthogonal complement and right inverse
+$`Q` with values in that complement. Along a curve of coefficients $`t \mapsto a(t)`, such as the
+vortices of a curve of divisors, write $`a_j`, $`Q_j` and $`\pi_j` for the $`j`-th derivatives of
+$`a`, $`Q` and $`\pi` at $`t_0`. Gluing plane vortices into solutions of the four-dimensional
+equations uses these operators and their parameter derivatives of every finite order on errors that
+decay exponentially away from the vortex cores, measured with the weight $`\exp(c \rho)`,
+$`\rho(z) = \sqrt{1 + |z|^2}`, $`|c| < 1/2`. The first and second derivatives are treated in
+{module}`TauCeti.Analysis.PDE.Vortex.ParameterDerivative` and
+{module -checked}`TauCeti.Analysis.PDE.Vortex.SecondParameterDerivative`; this file proves the
+weighted $`L^2` and weighted Sobolev estimates for the derivatives of every order. If
+$`\|a_j\|\infty \le M^j` for $`1 \le j \le n`, then
 
-`‖exp(c ρ) Qₙ f‖₂ ≤ K Mⁿ ‖exp(c ρ) f‖₂`,  `‖exp(c ρ) πₙ e‖₂ ≤ K Mⁿ ‖exp(c ρ) e‖₂`
+$`\|\exp(c \rho) Q_n f\|_2 \le K M^n \|\exp(c \rho) f\|_2`,
+$`\|\exp(c \rho) \pi_n e\|_2 \le K M^n \|\exp(c \rho) e\|_2`
 
-(`TauCeti.Vortex.exists_forall_eLpNorm_exp_mul_smul_iteratedDeriv_orthogonalRightInverse_le`,
-`TauCeti.Vortex.exists_forall_eLpNorm_exp_mul_smul_iteratedDeriv_orthogonalKerProjection_le`),
-with `K` depending only on the degree `m`, a radius `R₀` containing the zeros, `c` and `n`. They
-hold uniformly over a window of divisors, collisions included. The normalization `‖aⱼ‖∞ ≤ Mʲ` is
-the one preserved by reparametrizing the curve; bounds `Mⱼ` on the derivatives of the coefficient
-give it with `M = maxⱼ Mⱼ^(1/j)`.
+({forward}`TauCeti.Vortex.exists_forall_eLpNorm_exp_mul_smul_iteratedDeriv_orthogonalRightInverse_le`,
+{forward}`TauCeti.Vortex.exists_forall_eLpNorm_exp_mul_smul_iteratedDeriv_orthogonalKerProjection_le`),
+with $`K` depending only on the degree $`m`, a radius $`R_0` containing the zeros, $`c` and $`n`.
+They hold uniformly over a window of divisors, collisions included. The normalization
+$`\|a_j\|\infty \le M^j` is the one preserved by reparametrizing the curve; bounds $`M_j` on the
+derivatives of the coefficient give it with $`M = \max_j M_j^{1/j}`.
 
-The proof is an induction on `n`, at the two rates `c` and `-c` together. The realization is
-affine in the coefficient, so its `j`-th derivative is the zeroth-order operator `Z(aⱼ, ·)` for
-`j ≥ 1`, which costs at most `‖Z‖ ‖aⱼ‖∞` in every weighted norm. Differentiating the identities of
-the orthogonal splitting `n` times
-(`TauCeti.Analysis.Fredholm.OrthogonalSplitting.IteratedDeriv`) expresses `Qₙ f` and `πₙ e`
-through derivatives of lower order:
+The proof is an induction on $`n`, at the two rates $`c` and $`-c` together. The realization is
+affine in the coefficient, so its $`j`-th derivative is the zeroth-order operator $`Z(a_j, \cdot)`
+for $`j \ge 1`, which costs at most $`\|Z\| \|a_j\|\infty` in every weighted norm. Differentiating
+the identities of the orthogonal splitting $`n` times
+({module}`TauCeti.Analysis.Fredholm.OrthogonalSplitting.IteratedDeriv`) expresses $`Q_n f` and
+$`\pi_n e` through derivatives of lower order:
 
 * the components orthogonal to the kernel are
-  `-Q (∑_{i < n} (n choose i) Z(a_(n-i), Qᵢ f))` and `-Q (∑_{i < n} (n choose i) Z(a_(n-i), πᵢ e))`;
-* the kernel components are determined by the pairings with kernel elements `k`,
-  `⟪Qₙ f, k⟫ = -∑_{i < n} (n choose i) ⟪Qᵢ f, π_(n-i) k⟫` and `⟪πₙ e, k⟫ = ⟪e, πₙ k⟫`;
-* on kernel elements, `πₙ k` itself is expressed through derivatives of lower order: its kernel
-  component is `-∑_{i < n-1} (n choose i + 1) π_(i+1) (π_(n-1-i) k)`, from `π ∘ π = π`.
+  $`-Q\left(\sum_{i < n} \binom{n}{i} Z(a_{n-i}, Q_i f)\right)` and
+  $`-Q\left(\sum_{i < n} \binom{n}{i} Z(a_{n-i}, \pi_i e)\right)`;
+* the kernel components are determined by the pairings with kernel elements $`k`,
+  $`\langle Q_n f, k \rangle = -\sum_{i < n} \binom{n}{i} \langle Q_i f, \pi_{n-i} k \rangle` and
+  $`\langle \pi_n e, k \rangle = \langle e, \pi_n k \rangle`;
+* on kernel elements, $`\pi_n k` itself is expressed through derivatives of lower order: its kernel
+  component is $`-\sum_{i < n-1} \binom{n}{i+1} \pi_{i+1}(\pi_{n-1-i} k)`, from
+  $`\pi \circ \pi = \pi`.
 
-Moving the weight across the pairings at the rates `c` and `-c`
-(`TauCeti.Vortex.eLpNorm_exp_mul_smul_sobolevFieldValues_le_of_abs_inner_le_sum_abs_inner`), as in
-the first- and second-order estimates, closes the induction.
+Moving the weight across the pairings at the rates $`c` and $`-c`
+({name}`TauCeti.Vortex.eLpNorm_exp_mul_smul_sobolevFieldValues_le_of_abs_inner_le_sum_abs_inner`),
+as in the first- and second-order estimates, closes the induction.
 
 The induction uses nothing about the weight beyond its measurability. It is carried out for an
-arbitrary weight `exp(c φ)`, from four inputs at the vortex: the costs `kc`, `kn` of `exp(± c φ)` on
-the kernel and the costs `qc`, `qn` of `Q` in the weighted norms at the rates `c` and `-c`. This
-gives `‖exp(c φ) Qₙ f‖₂ ≤ K Mⁿ ‖exp(c φ) f‖₂` and `‖exp(c φ) πₙ e‖₂ ≤ K Mⁿ ‖exp(c φ) e‖₂` with `K`
-depending only on `n` and the four costs
-(`exists_eLpNorm_exp_mul_smul_iteratedDeriv_orthogonalRightInverse_and_orthogonalKerProjection_le`).
-The radial estimates above are its instance at `φ = ρ`, with the costs of a window of divisors;
-the instance at the distance to the zeros, uniform over the whole moduli space, is in
-`TauCeti.Analysis.PDE.Vortex.ParameterDerivative.ZeroCentred`.
+arbitrary weight $`\exp(c \varphi)`, from four inputs at the vortex: the costs $`kc`, $`kn` of
+$`\exp(\pm c \varphi)` on the kernel and the costs $`qc`, $`qn` of $`Q` in the weighted norms at the
+rates $`c` and $`-c`. This gives $`\|\exp(c \varphi) Q_n f\|_2 \le K M^n \|\exp(c \varphi) f\|_2`
+and $`\|\exp(c \varphi) \pi_n e\|_2 \le K M^n \|\exp(c \varphi) e\|_2` with $`K` depending only on
+$`n` and the four costs
+({forward (full := TauCeti.Vortex.exists_eLpNorm_exp_mul_smul_iteratedDeriv_orthogonalRightInverse_and_orthogonalKerProjection_le)}`exists_eLpNorm_exp_mul_smul_iteratedDeriv_orthogonalRightInverse_and_orthogonalKerProjection_le`).
+The radial estimates above are its instance at $`\varphi = \rho`, with the costs of a window of
+divisors; the instance at the distance to the zeros, uniform over the whole moduli space, is in
+{module -checked}`TauCeti.Analysis.PDE.Vortex.ParameterDerivative.ZeroCentred`.
 
-**The weighted Sobolev estimates.** If moreover each `aⱼ`, `1 ≤ j ≤ n`, is the class of a smooth
-field whose coordinates have derivatives bounded by `Mʲ` through order `k`, then
+*The weighted Sobolev estimates.* If moreover each $`a_j`, $`1 \le j \le n`, is the class of a
+smooth field whose coordinates have derivatives bounded by $`M^j` through order $`k`, then
 
-`‖exp(c ρ) Qₙ f‖_(H^(k+1)) ≤ K Mⁿ ‖exp(c ρ) f‖_(H^k)`,
-`‖exp(c ρ) πₙ e‖_(H^(k+1)) ≤ K Mⁿ ‖exp(c ρ) e‖₂`
+$`\|\exp(c \rho) Q_n f\|_{H^{k+1}} \le K M^n \|\exp(c \rho) f\|_{H^k}`,
+$`\|\exp(c \rho) \pi_n e\|_{H^{k+1}} \le K M^n \|\exp(c \rho) e\|_2`
 
-(`TauCeti.Vortex.exists_forall_norm_exp_mul_smul_iteratedDeriv_orthogonalRightInverse_le`,
-`TauCeti.Vortex.exists_forall_norm_exp_mul_smul_iteratedDeriv_orthogonalKerProjection_le`), with
-`K` depending only on `m`, `R₀`, a bound `B` on the derivatives of the vortex through order `k`,
-`c`, `k` and `n`. Differentiating `L Q = 1` and `L π = 0` `n` times gives
-`L_x (Qₙ f) = -∑_{i < n} (n choose i) Z(a_(n-i), Qᵢ f)` and the same with `πᵢ e` in place of
-`Qᵢ f`. By induction on `n` the arguments `Qᵢ f` and `πᵢ e`, `i < n`, lie in weighted `H^(k+1)`, so
-the right side lies in weighted `H^k`, and the weighted elliptic estimate for solutions of
-`L_a y = -∑ⱼ Z(bⱼ, eⱼ)`
-(`TauCeti.Vortex.exists_inclusionLp_ae_eq_of_sobolevGaugeFixedOperator_eq_neg_sum`),
-with the weighted `L²` estimate of order `n`, concludes.
+({forward}`TauCeti.Vortex.exists_forall_norm_exp_mul_smul_iteratedDeriv_orthogonalRightInverse_le`,
+{forward}`TauCeti.Vortex.exists_forall_norm_exp_mul_smul_iteratedDeriv_orthogonalKerProjection_le`),
+with $`K` depending only on $`m`, $`R_0`, a bound $`B` on the derivatives of the vortex through
+order $`k`, $`c`, $`k` and $`n`. Differentiating $`L Q = 1` and $`L \pi = 0` $`n` times gives
+$`L_x (Q_n f) = -\sum_{i < n} \binom{n}{i} Z(a_{n-i}, Q_i f)` and the same with $`\pi_i e` in place
+of $`Q_i f`. By induction on $`n` the arguments $`Q_i f` and $`\pi_i e`, $`i < n`, lie in weighted
+$`H^{k+1}`, so the right side lies in weighted $`H^k`, and the weighted elliptic estimate for
+solutions of $`L_a y = -\sum_j Z(b_j, e_j)`
+({name}`TauCeti.Vortex.exists_inclusionLp_ae_eq_of_sobolevGaugeFixedOperator_eq_neg_sum`), with the
+weighted $`L^2` estimate of order $`n`, concludes.
 
-This induction, too, is carried out for an arbitrary weight `exp(c φ)`, from two inputs at the
-vortex: a constant `K₁` of the weighted elliptic estimate for `L_x` with this weight, and constants
-of the weighted `L²` estimates of the derivatives of order at most `n`
-(`exists_norm_exp_mul_smul_iteratedDeriv_orthogonalRightInverse_and_orthogonalKerProjection_le`).
-The radial estimates above are its instance at `φ = ρ`; the instance at the soft minimum of the
-distances to the zeros, uniform over the whole moduli space, is in
-`TauCeti.Analysis.PDE.Vortex.ParameterDerivative.ZeroCentred`.
+This induction, too, is carried out for an arbitrary weight $`\exp(c \varphi)`, from two inputs at
+the vortex: a constant $`K_1` of the weighted elliptic estimate for $`L_x` with this weight, and
+constants of the weighted $`L^2` estimates of the derivatives of order at most $`n`
+({forward (full := TauCeti.Vortex.exists_norm_exp_mul_smul_iteratedDeriv_orthogonalRightInverse_and_orthogonalKerProjection_le)}`exists_norm_exp_mul_smul_iteratedDeriv_orthogonalRightInverse_and_orthogonalKerProjection_le`).
+The radial estimates above are its instance at $`\varphi = \rho`; the instance at the soft minimum
+of the distances to the zeros, uniform over the whole moduli space, is in
+{module -checked}`TauCeti.Analysis.PDE.Vortex.ParameterDerivative.ZeroCentred`.
 
 ## Main results
 
-* `exists_eLpNorm_exp_mul_smul_iteratedDeriv_orthogonalRightInverse_and_orthogonalKerProjection_le`:
+* {forward (full := TauCeti.Vortex.exists_eLpNorm_exp_mul_smul_iteratedDeriv_orthogonalRightInverse_and_orthogonalKerProjection_le)}`exists_eLpNorm_exp_mul_smul_iteratedDeriv_orthogonalRightInverse_and_orthogonalKerProjection_le`:
   the weighted estimates for the derivatives of every order of the orthogonal right inverses and
-  kernel projections, for an arbitrary weight, from the costs of the weight on the kernel and on
-  the right inverse.
-* `TauCeti.Vortex.exists_forall_eLpNorm_exp_mul_smul_iteratedDeriv_orthogonalRightInverse_le`:
+  kernel projections, for an arbitrary weight, from the costs of the weight on the kernel and on the
+  right inverse.
+* {forward}`TauCeti.Vortex.exists_forall_eLpNorm_exp_mul_smul_iteratedDeriv_orthogonalRightInverse_le`:
   the weighted estimate for the derivatives of every order of the orthogonal right inverses.
-* `TauCeti.Vortex.exists_forall_eLpNorm_exp_mul_smul_iteratedDeriv_orthogonalKerProjection_le`:
+* {forward}`TauCeti.Vortex.exists_forall_eLpNorm_exp_mul_smul_iteratedDeriv_orthogonalKerProjection_le`:
   the same for the orthogonal kernel projections.
-* `exists_norm_exp_mul_smul_iteratedDeriv_orthogonalRightInverse_and_orthogonalKerProjection_le`:
+* {forward (full := TauCeti.Vortex.exists_norm_exp_mul_smul_iteratedDeriv_orthogonalRightInverse_and_orthogonalKerProjection_le)}`exists_norm_exp_mul_smul_iteratedDeriv_orthogonalRightInverse_and_orthogonalKerProjection_le`:
   the weighted Sobolev estimates for the derivatives of every order of the orthogonal right inverses
   and kernel projections, for an arbitrary weight, from the weighted elliptic estimate and the
-  weighted `L²` estimates.
-* `TauCeti.Vortex.exists_forall_norm_exp_mul_smul_iteratedDeriv_orthogonalRightInverse_le`:
+  weighted $`L^2` estimates.
+* {forward}`TauCeti.Vortex.exists_forall_norm_exp_mul_smul_iteratedDeriv_orthogonalRightInverse_le`:
   the weighted Sobolev estimate for the derivatives of every order of the orthogonal right inverses.
-* `TauCeti.Vortex.exists_forall_norm_exp_mul_smul_iteratedDeriv_orthogonalKerProjection_le`:
+* {forward}`TauCeti.Vortex.exists_forall_norm_exp_mul_smul_iteratedDeriv_orthogonalKerProjection_le`:
   the same for the orthogonal kernel projections.
 
 ## References
 
-* C. H. Taubes, *Gr ⇒ SW: from pseudo-holomorphic curves to Seiberg–Witten solutions*,
+* C. H. Taubes, _Gr ⇒ SW: from pseudo-holomorphic curves to Seiberg–Witten solutions_,
   J. Differential Geom. 51 (1999), 203–334.
 -/
 
@@ -128,12 +138,13 @@ variable {φ : ℂ → ℝ}
 
 /-! ### The weighted norm of the derivatives of the realization -/
 
-/-- **The complement component.** If `Q` costs at most `q` in the weighted norm at the rate `c`,
-`‖bⱼ‖∞ ≤ Mʲ` for `1 ≤ j ≤ N` and `‖exp(c φ) yᵢ‖₂ ≤ Gᵢ Mⁱ N₀` for `i < N`, then
+/-- *The complement component.* If {lean}`Q` costs at most {lean}`q` in the weighted norm at the
+rate {lean}`c`, $`\|b_j\|\infty \le M^j` for $`1 \le j \le N` and
+$`\|\exp(c \varphi) y_i\|_2 \le G_i M^i N_0` for $`i < N`, then
 
-`‖exp(c φ) Q (∑_{i<N} C(N,i) Z(b_(N-i), yᵢ))‖₂ ≤ (∑_{i<N} C(N,i) q ‖Z‖ Gᵢ) Mᴺ N₀`,
+$`\|\exp(c \varphi) Q(\sum_{i<N} C(N,i) Z(b_{N-i}, y_i))\|_2 \le (\sum_{i<N} C(N,i) q \|Z\| G_i) M^N N_0`,
 
-where `C(N,i)` is the binomial coefficient. -/
+where $`C(N,i)` is the binomial coefficient. -/
 private theorem eLpNorm_exp_mul_smul_sobolevFieldValues_sum_holderL_le
     (hφ : AEStronglyMeasurable φ μ⊤) {c : ℝ} {q : ℝ≥0}
     {Q : Lp (EuclideanSpace ℝ (Fin 4)) 2 μ⊤ →L[ℝ] (Fin 4 → W1p (volume : Measure ℂ) ⊤ 2)}
@@ -161,8 +172,8 @@ private theorem eLpNorm_exp_mul_smul_sobolevFieldValues_sum_holderL_le
 
 /-! ### The induction step -/
 
-/-- The derivatives `T_(n-i)`, `i < n`, of the realizations along `a` are the zeroth-order operators
-`Z(a_(n-i), ·)`, inside the Leibniz sums of the orthogonal splitting. -/
+/-- The derivatives $`T_{n-i}`, $`i < n`, of the realizations along {lean}`a` are the zeroth-order
+operators $`Z(a_{n-i}, \cdot)`, inside the Leibniz sums of the orthogonal splitting. -/
 private theorem sum_choose_smul_iteratedDeriv_sobolevGaugeFixedOperator_apply
     {a : ℝ → Lp (EuclideanSpace ℝ (Fin 4)) ∞ μ⊤} {t₀ : ℝ} {n : ℕ} (ha : ContDiffAt ℝ n a t₀)
     (y : ℕ → Fin 4 → W1p (volume : Measure ℂ) ⊤ 2) :
@@ -174,13 +185,14 @@ private theorem sum_choose_smul_iteratedDeriv_sobolevGaugeFixedOperator_apply
     rw [iteratedDeriv_sobolevGaugeFixedOperator_comp_apply (ha.of_le (by norm_cast; omega))
       (by have := Finset.mem_range.1 hi; omega)]
 
-/-- **The derivatives of the kernel projections on the kernel.** At a parameter `t₀` where the
-realization `L_(a t₀)` is Fredholm and onto, with `‖aⱼ‖∞ ≤ Mʲ` for `1 ≤ j ≤ N + 1`, suppose that
-`Q₀` costs at most `q` in the weighted norm at the rate `s`, and that the derivatives `πⱼ` of order
-`j ≤ N` cost at most `Kⱼ Mʲ`. Then on the kernel of `L_(a t₀)` the derivative of order `N + 1`
-costs at most a constant, depending only on `q` and the `Kⱼ`, times `M^(N+1)`: its kernel
-component is `-∑_{i<N} C(N+1,i+1) π_(i+1) (π_(N-i) k)` and its complement component is
-`-Q₀ (∑_{i ≤ N} C(N+1,i) Z(a_(N+1-i), πᵢ k))`. -/
+/-- *The derivatives of the kernel projections on the kernel.* At a parameter {lean}`t₀` where the
+realization $`L_{a t_0}` is Fredholm and onto, with $`\|a_j\|\infty \le M^j` for
+$`1 \le j \le N + 1`, suppose that $`Q_0` costs at most {lean}`q` in the weighted norm at the rate
+{lean}`s`, and that the derivatives $`\pi_j` of order $`j \le N` cost at most $`K_j M^j`. Then on
+the kernel of $`L_{a t_0}` the derivative of order $`N + 1` costs at most a constant, depending only
+on {lean}`q` and the $`K_j`, times $`M^{N+1}`: its kernel component is
+$`-\sum_{i<N} C(N+1,i+1) \pi_{i+1} (\pi_{N-i} k)` and its complement component is
+$`-Q_0 (\sum_{i \le N} C(N+1,i) Z(a_{N+1-i}, \pi_i k))`. -/
 private theorem eLpNorm_exp_mul_smul_iteratedDeriv_orthogonalKerProjection_le_of_mem_ker
     (hφ : AEStronglyMeasurable φ μ⊤) {a : ℝ → Lp (EuclideanSpace ℝ (Fin 4)) ∞ μ⊤} {t₀ : ℝ}
     (hT : (sobolevGaugeFixedOperator (a t₀)).IsFredholm)
@@ -232,12 +244,13 @@ private theorem eLpNorm_exp_mul_smul_iteratedDeriv_orthogonalKerProjection_le_of
   have hi' := Finset.mem_range.1 hi
   exact (hK _ (by omega) _).trans (ENNReal.coe_mul_le_coe_mul (hK _ (by omega) _))
 
-/-- **The derivatives of the right inverses.** At a parameter `t₀` where the realization
-`L_(a t₀)` is Fredholm and onto, with `‖aⱼ‖∞ ≤ Mʲ` for `1 ≤ j ≤ N`, `N ≠ 0`, suppose that the
-weight costs at most `kc`, `kn` on the kernel at the rates `c`, `-c` and at most `qc` on `Q₀` at
-the rate `c`, that the derivatives `Qⱼ`, `j < N`, cost at most `Kⱼ Mʲ` at the rate `c`, and that the
-derivatives `πⱼ`, `1 ≤ j ≤ N`, cost at most `B Mʲ` on the kernel at the rate `-c`. Then `Q_N` costs
-at most a constant, depending only on these, times `Mᴺ`. -/
+/-- *The derivatives of the right inverses.* At a parameter {lean}`t₀` where the realization
+$`L_{a t_0}` is Fredholm and onto, with $`\|a_j\|\infty \le M^j` for $`1 \le j \le N`, $`N \ne 0`,
+suppose that the weight costs at most {lean}`kc`, {lean}`kn` on the kernel at the rates {lean}`c`,
+$`-c` and at most {lean}`qc` on $`Q_0` at the rate {lean}`c`, that the derivatives $`Q_j`, $`j < N`,
+cost at most $`K_j M^j` at the rate {lean}`c`, and that the derivatives $`\pi_j`, $`1 \le j \le N`,
+cost at most $`B M^j` on the kernel at the rate $`-c`. Then $`Q_N` costs at most a constant,
+depending only on these, times $`M^N`. -/
 private theorem eLpNorm_exp_mul_smul_iteratedDeriv_orthogonalRightInverse_le_of_le
     (hφ : AEStronglyMeasurable φ μ⊤) {a : ℝ → Lp (EuclideanSpace ℝ (Fin 4)) ∞ μ⊤} {t₀ : ℝ}
     (hT : (sobolevGaugeFixedOperator (a t₀)).IsFredholm)
@@ -319,11 +332,11 @@ private theorem eLpNorm_exp_mul_smul_iteratedDeriv_orthogonalRightInverse_le_of_
         push_cast
         ring
 
-/-- **The derivatives of the kernel projections.** In the setting of
-`eLpNorm_exp_mul_smul_iteratedDeriv_orthogonalRightInverse_le_of_le`, suppose that the derivatives
-`πⱼ`, `j < N`, cost at most `Kⱼ Mʲ` at the rate `c`, and that `π_N` costs at most `B Mᴺ` on the
-kernel at the rate `-c`. Then `π_N` costs at most a constant, depending only on these, times
-`Mᴺ`. -/
+/-- *The derivatives of the kernel projections.* In the setting of
+{name}`eLpNorm_exp_mul_smul_iteratedDeriv_orthogonalRightInverse_le_of_le`, suppose that the
+derivatives $`\pi_j`, $`j < N`, cost at most $`K_j M^j` at the rate {lean}`c`, and that $`\pi_N`
+costs at most $`B M^N` on the kernel at the rate $`-c`. Then $`\pi_N` costs at most a constant,
+depending only on these, times $`M^N`. -/
 private theorem eLpNorm_exp_mul_smul_iteratedDeriv_orthogonalKerProjection_le_of_le
     (hφ : AEStronglyMeasurable φ μ⊤) {a : ℝ → Lp (EuclideanSpace ℝ (Fin 4)) ∞ μ⊤} {t₀ : ℝ}
     (hT : (sobolevGaugeFixedOperator (a t₀)).IsFredholm)
@@ -390,11 +403,11 @@ private theorem eLpNorm_exp_mul_smul_iteratedDeriv_orthogonalKerProjection_le_of
 
 /-! ### The induction on the order -/
 
-/-- The weighted estimates of order `n` with constant `K`, for the derivatives `Qₙ` and `πₙ` of the
-orthogonal right inverses and kernel projections, along every curve of coefficients through a
-vortex at which the weight `exp(c φ)` costs at most `kc` and `kn` on the kernel at the rates `c`
-and `-c`, and at most `qc` and `qn` on the right inverse at those rates, in the volume restricted
-to the plane. -/
+/-- The weighted estimates of order {lean}`n` with constant {lean}`K`, for the derivatives $`Q_n`
+and $`\pi_n` of the orthogonal right inverses and kernel projections, along every curve of
+coefficients through a vortex at which the weight $`\exp(c \varphi)` costs at most {lean}`kc` and
+{lean}`kn` on the kernel at the rates $`c` and $`-c`, and at most {lean}`qc` and {lean}`qn` on the
+right inverse at those rates, in the volume restricted to the plane. -/
 private def IsIteratedDerivBound (n : ℕ) (kc kn qc qn K : ℝ≥0) : Prop :=
   ∀ {φ : ℂ → ℝ}, AEStronglyMeasurable φ μ⊤ → ∀ {m : ℕ} {x : ℂ → EuclideanSpace ℝ (Fin 4)},
     ContDiff ℝ ∞ x → (∀ z, equation x z = 0) →
@@ -421,7 +434,7 @@ private def IsIteratedDerivBound (n : ℕ) (kc kn qc qn K : ℝ≥0) : Prop :=
         (sobolevGaugeFixedOperator (a t))) t₀ e) z) 2 μ⊤ ≤
       (K * M ^ n : ℝ≥0) * eLpNorm (fun z ↦ Real.exp (c * φ z) • sobolevFieldValues e z) 2 μ⊤
 
-/-- The estimates of order `0` are those of the right inverse and of the kernel projection. -/
+/-- The estimates of order $`0` are those of the right inverse and of the kernel projection. -/
 private theorem isIteratedDerivBound_zero (kc kn qc qn : ℝ≥0) :
     IsIteratedDerivBound 0 kc kn qc qn (qc + kc * kn) := by
   intro φ _ m x hx hsol hframe a t₀ hax _ M _ c hkc hkn hqc _
@@ -432,9 +445,9 @@ private theorem isIteratedDerivBound_zero (kc kn qc qn : ℝ≥0) :
     exact (eLpNorm_exp_mul_smul_orthogonalKerProjection_le hx hsol hframe hax hkc hkn e).trans
       (by gcongr; exact le_add_self)
 
-/-- **The induction step.** The estimates of order `N + 1` at the rate `c` follow from those of
-lower order at the rates `c` and `-c`; at the rate `-c` the roles of `kc` and `kn`, and of `qc` and
-`qn`, are exchanged. -/
+/-- *The induction step.* The estimates of order $`N + 1` at the rate $`c` follow from those of
+lower order at the rates $`c` and $`-c`; at the rate $`-c` the roles of {lean}`kc` and {lean}`kn`,
+and of {lean}`qc` and {lean}`qn`, are exchanged. -/
 private theorem exists_isIteratedDerivBound_succ {N : ℕ}
     {K : ℕ → ℝ≥0 → ℝ≥0 → ℝ≥0 → ℝ≥0 → ℝ≥0}
     (hK : ∀ j < N + 1, ∀ kc kn qc qn, IsIteratedDerivBound j kc kn qc qn (K j kc kn qc qn))
@@ -501,21 +514,25 @@ private theorem exists_isIteratedDerivBound (n : ℕ) :
 
 /-! ### The weighted estimates of every order -/
 
-/-- **The weighted estimates for the derivatives of every order of the vortex splitting, for every
-weight.** For every order `n` and all costs `kc`, `kn`, `qc`, `qn` there is a constant `K` with the
-following property. Let `φ` be a measurable weight and `x` a smooth plane vortex with the degree-`m`
-end framing. Let `a` be a curve of `L∞` coefficients, `Cⁿ` at `t₀`, with `a t₀` the class of `x`
-and `‖aⱼ‖∞ ≤ Mʲ` for `1 ≤ j ≤ n`, where `aⱼ` is the `j`-th derivative of `a` at `t₀`. Let `Q t` be
-the right inverse of the realization `L_(a t)` with values `L²`-orthogonal to its kernel, and `π t`
-the projection of `H¹(ℂ)⁴` onto that kernel along its `L²`-orthogonal complement. Suppose that at
-`t₀` the weights `exp(c φ)` and `exp(-c φ)` cost at most `kc` and `kn` on the kernel, relative to
-`‖·‖₂`, and that `Q` costs at most `qc` and `qn` in the weighted norms at the rates `c` and `-c`.
-Then the `n`-th derivatives `Qₙ` and `πₙ` of `Q` and `π` at `t₀` satisfy
+/-- *The weighted estimates for the derivatives of every order of the vortex splitting, for every
+weight.* For every order {lean}`n` and all costs {lean}`kc`, {lean}`kn`, {lean}`qc`, {lean}`qn`
+there is a constant $`K` with the following property. Let $`\varphi` be a measurable weight and $`x`
+a smooth plane vortex with the degree-$`m` end framing. Let $`a` be a curve of $`L^\infty`
+coefficients, $`C^n` at $`t_0`, with $`a t_0` the class of $`x` and $`\|a_j\|\infty \le M^j` for
+$`1 \le j \le n`, where $`a_j` is the $`j`-th derivative of $`a` at $`t_0`. Let $`Q t` be the right
+inverse of the realization $`L_{a t}` with values $`L^2`-orthogonal to its kernel, and $`\pi t` the
+projection of $`H^1(\mathbb{C})^4` onto that kernel along its $`L^2`-orthogonal complement. Suppose
+that at $`t_0` the weights $`\exp(c \varphi)` and $`\exp(-c \varphi)` cost at most {lean}`kc` and
+{lean}`kn` on the kernel, relative to $`\|\cdot\|_2`, and that $`Q` costs at most {lean}`qc` and
+{lean}`qn` in the weighted norms at the rates $`c` and $`-c`. Then the {lean}`n`-th derivatives
+$`Q_n` and $`\pi_n` of $`Q` and $`\pi` at $`t_0` satisfy
 
-`‖exp(c φ) Qₙ f‖₂ ≤ K Mⁿ ‖exp(c φ) f‖₂`,  `‖exp(c φ) πₙ e‖₂ ≤ K Mⁿ ‖exp(c φ) e‖₂`
+$`\|\exp(c \varphi) Q_n f\|_2 \le K M^n \|\exp(c \varphi) f\|_2`,
+$`\|\exp(c \varphi) \pi_n e\|_2 \le K M^n \|\exp(c \varphi) e\|_2`
 
-for every `f ∈ L²` and `e ∈ H¹(ℂ)⁴`, where either side may be infinite. The constant depends only on
-`n` and on the four costs, not on the weight, the vortex or the curve. -/
+for every $`f \in L^2` and $`e \in H^1(\mathbb{C})^4`, where either side may be infinite. The
+constant depends only on {lean}`n` and on the four costs, not on the weight, the vortex or the
+curve. -/
 theorem
     exists_eLpNorm_exp_mul_smul_iteratedDeriv_orthogonalRightInverse_and_orthogonalKerProjection_le
     (n : ℕ) (kc kn qc qn : ℝ≥0) :
@@ -549,19 +566,20 @@ theorem
   simpa only [ENNReal.coe_mul, ENNReal.coe_pow] using
     hK hφ hx hsol hframe hax ha hb hkc hkn hqc hqn
 
-/-- **The weighted estimate for the derivatives of every order of the orthogonal right inverses,
-uniformly over a window of divisors.** For every degree `m`, radius `R₀`, rate `|c| < 1/2` and
-order `n` there is a constant `K` with the following property, where `ρ(z) = √(1 + |z|²)`. Let `x`
-be a smooth plane vortex with the degree-`m` end framing whose zeros lie in the closed disc of
-radius `R₀` and whose coordinates have bounded derivatives of every order. Let `a` be a curve of
-`L∞` coefficients, `Cⁿ` at `t₀`, with `a t₀` the class of `x` and `‖aⱼ‖∞ ≤ Mʲ` for `1 ≤ j ≤ n`,
-where `aⱼ` is the `j`-th derivative of `a` at `t₀`, and let `Q t` be the right inverse of the
-realization `L_(a t)` with values `L²`-orthogonal to its kernel. Then the `n`-th derivative `Qₙ` of
-`Q` at `t₀` satisfies
+/-- *The weighted estimate for the derivatives of every order of the orthogonal right inverses,
+uniformly over a window of divisors.* For every degree {lean}`m`, radius {lean}`R₀`, rate
+$`|c| < 1/2` and order {lean}`n` there is a constant $`K` with the following property, where
+$`\rho(z) = \sqrt{1 + |z|^2}`. Let $`x` be a smooth plane vortex with the degree-{lean}`m` end
+framing whose zeros lie in the closed disc of radius {lean}`R₀` and whose coordinates have bounded
+derivatives of every order. Let $`a` be a curve of $`L^\infty` coefficients, $`C^n` at $`t_0`, with
+$`a t_0` the class of $`x` and $`\|a_j\|\infty \le M^j` for $`1 \le j \le n`, where $`a_j` is the
+$`j`-th derivative of $`a` at $`t_0`, and let $`Q t` be the right inverse of the realization
+$`L_{a t}` with values $`L^2`-orthogonal to its kernel. Then the {lean}`n`-th derivative $`Q_n` of
+$`Q` at $`t_0` satisfies
 
-`‖exp(c ρ) Qₙ f‖₂ ≤ K Mⁿ ‖exp(c ρ) f‖₂`
+$`\|\exp(c \rho) Q_n f\|_2 \le K M^n \|\exp(c \rho) f\|_2`
 
-for every `f ∈ L²`, where either side may be infinite. -/
+for every $`f \in L^2`, where either side may be infinite. -/
 theorem exists_forall_eLpNorm_exp_mul_smul_iteratedDeriv_orthogonalRightInverse_le
     (m : ℕ) (R₀ : ℝ) {c : ℝ} (hc : |c| < 1 / 2) (n : ℕ) :
     ∃ K : ℝ≥0, ∀ (x : ℂ → EuclideanSpace ℝ (Fin 4)) (D : Multiset ℂ), ContDiff ℝ ∞ x →
@@ -586,19 +604,20 @@ theorem exists_forall_eLpNorm_exp_mul_smul_iteratedDeriv_orthogonalRightInverse_
     ← eLpNorm_restrict_coe_opens_top (volume : Measure ℂ)]
   exact (hK (by fun_prop) hx hsol hframe hax ha hb hkc hkn hqc hqn).1 f
 
-/-- **The weighted estimate for the derivatives of every order of the orthogonal kernel
-projections, uniformly over a window of divisors.** For every degree `m`, radius `R₀`, rate
-`|c| < 1/2` and order `n` there is a constant `K` with the following property, where
-`ρ(z) = √(1 + |z|²)`. Let `x` be a smooth plane vortex with the degree-`m` end framing whose zeros
-lie in the closed disc of radius `R₀` and whose coordinates have bounded derivatives of every
-order. Let `a` be a curve of `L∞` coefficients, `Cⁿ` at `t₀`, with `a t₀` the class of `x` and
-`‖aⱼ‖∞ ≤ Mʲ` for `1 ≤ j ≤ n`, where `aⱼ` is the `j`-th derivative of `a` at `t₀`, and let `π t` be
-the projection of `H¹(ℂ)⁴` onto the kernel of the realization `L_(a t)` along its
-`L²`-orthogonal complement. Then the `n`-th derivative `πₙ` of `π` at `t₀` satisfies
+/-- *The weighted estimate for the derivatives of every order of the orthogonal kernel projections,
+uniformly over a window of divisors.* For every degree {lean}`m`, radius {lean}`R₀`, rate
+$`|c| < 1/2` and order {lean}`n` there is a constant $`K` with the following property, where
+$`\rho(z) = \sqrt{1 + |z|^2}`. Let $`x` be a smooth plane vortex with the degree-{lean}`m` end
+framing whose zeros lie in the closed disc of radius {lean}`R₀` and whose coordinates have bounded
+derivatives of every order. Let $`a` be a curve of $`L^\infty` coefficients, $`C^n` at $`t_0`, with
+$`a t_0` the class of $`x` and $`\|a_j\|\infty \le M^j` for $`1 \le j \le n`, where $`a_j` is the
+$`j`-th derivative of $`a` at $`t_0`, and let $`\pi t` be the projection of $`H^1(\mathbb{C})^4`
+onto the kernel of the realization $`L_{a t}` along its $`L^2`-orthogonal complement. Then the
+{lean}`n`-th derivative $`\pi_n` of $`\pi` at $`t_0` satisfies
 
-`‖exp(c ρ) πₙ e‖₂ ≤ K Mⁿ ‖exp(c ρ) e‖₂`
+$`\|\exp(c \rho) \pi_n e\|_2 \le K M^n \|\exp(c \rho) e\|_2`
 
-for every `e ∈ H¹(ℂ)⁴`, where either side may be infinite. -/
+for every $`e \in H^1(\mathbb{C})^4`, where either side may be infinite. -/
 theorem exists_forall_eLpNorm_exp_mul_smul_iteratedDeriv_orthogonalKerProjection_le
     (m : ℕ) (R₀ : ℝ) {c : ℝ} (hc : |c| < 1 / 2) (n : ℕ) :
     ∃ K : ℝ≥0, ∀ (x : ℂ → EuclideanSpace ℝ (Fin 4)) (D : Multiset ℂ), ContDiff ℝ ∞ x →
@@ -626,9 +645,10 @@ theorem exists_forall_eLpNorm_exp_mul_smul_iteratedDeriv_orthogonalKerProjection
 
 /-! ### The weighted Sobolev estimates of every order -/
 
-/-- **Leibniz's rule for `L Q = 1` along a curve of coefficients.** At a parameter `t₀` where the
-realization `L_(a t₀)` is Fredholm and onto, for `n ≠ 0` the `n`-th derivative `Qₙ` of the
-orthogonal right inverses satisfies `L_(a t₀) (Qₙ f) = -∑_{i<n} C(n,i) Z(a_(n-i), Qᵢ f)`. -/
+/-- *Leibniz's rule for $`L Q = 1` along a curve of coefficients.* At a parameter {lean}`t₀` where
+the realization $`L_{a t_0}` is Fredholm and onto, for $`n \ne 0` the {lean}`n`-th derivative $`Q_n`
+of the orthogonal right inverses satisfies
+$`L_{a t_0} (Q_n f) = -\sum_{i<n} C(n,i) Z(a_{n-i}, Q_i f)`. -/
 private theorem sobolevGaugeFixedOperator_iteratedDeriv_orthogonalRightInverse_apply
     {a : ℝ → Lp (EuclideanSpace ℝ (Fin 4)) ∞ μ⊤} {t₀ : ℝ}
     (hT : (sobolevGaugeFixedOperator (a t₀)).IsFredholm)
@@ -647,9 +667,10 @@ private theorem sobolevGaugeFixedOperator_iteratedDeriv_orthogonalRightInverse_a
     sum_choose_smul_iteratedDeriv_sobolevGaugeFixedOperator_apply ha] at h
   exact eq_neg_of_add_eq_zero_right h
 
-/-- **Leibniz's rule for `L π = 0` along a curve of coefficients.** At a parameter `t₀` where the
-realization `L_(a t₀)` is Fredholm and onto, the `n`-th derivative `πₙ` of the orthogonal kernel
-projections satisfies `L_(a t₀) (πₙ e) = -∑_{i<n} C(n,i) Z(a_(n-i), πᵢ e)`. -/
+/-- *Leibniz's rule for $`L \pi = 0` along a curve of coefficients.* At a parameter {lean}`t₀` where
+the realization $`L_{a t_0}` is Fredholm and onto, the {lean}`n`-th derivative $`\pi_n` of the
+orthogonal kernel projections satisfies
+$`L_{a t_0} (\pi_n e) = -\sum_{i<n} C(n,i) Z(a_{n-i}, \pi_i e)`. -/
 private theorem sobolevGaugeFixedOperator_iteratedDeriv_orthogonalKerProjection_apply
     {a : ℝ → Lp (EuclideanSpace ℝ (Fin 4)) ∞ μ⊤} {t₀ : ℝ}
     (hT : (sobolevGaugeFixedOperator (a t₀)).IsFredholm)
@@ -668,8 +689,8 @@ private theorem sobolevGaugeFixedOperator_iteratedDeriv_orthogonalKerProjection_
     sum_choose_smul_iteratedDeriv_sobolevGaugeFixedOperator_apply ha] at h
   exact eq_neg_of_add_eq_zero_right h
 
-/-- If the classes `bⱼ`, `1 ≤ j ≤ n`, have representatives whose coordinates are bounded by `Mʲ`,
-with `M ≥ 0`, then `‖bⱼ‖∞ ≤ (2 M)ʲ`. -/
+/-- If the classes $`b_j`, $`1 \le j \le n`, have representatives whose coordinates are bounded by
+$`M^j`, with $`M \ge 0`, then $`\|b_j\|\infty \le (2 M)^j`. -/
 private theorem nnnorm_le_toNNReal_two_mul_pow {k n : ℕ}
     {b : ℕ → Lp (EuclideanSpace ℝ (Fin 4)) ∞ μ⊤} {β : ℕ → ℂ → EuclideanSpace ℝ (Fin 4)} {M : ℝ}
     (hM : 0 ≤ M) (hb : ∀ j ∈ Finset.Icc 1 n, b j =ᵐ[μ⊤] β j)
@@ -684,15 +705,17 @@ private theorem nnnorm_le_toNNReal_two_mul_pow {k n : ℕ}
     (hβb j hj)).2.trans ?_
   gcongr
 
-/-- **The weighted Sobolev estimate for a solution of the `n` times differentiated equation.** Let
-`x` be a continuous field with `L∞` class `a` which, with the weight `exp(c φ)`, satisfies the
-weighted elliptic estimate with constant `K₁`, and let `C` be a constant for multiplication by the
-zeroth-order term. For `1 ≤ j ≤ n` let `bⱼ` be the class of a smooth field `βⱼ` whose coordinates
-have derivatives bounded by `Mʲ` through order `k`, `M ≥ 0`. Let
-`L_a y = -∑_{i<n} C(n,i) Z(b_(n-i), eᵢ)`, where the coordinates of `exp(c φ) eᵢ` are given by
-`uᵢ : Fin 4 → H^(k+1)(ℂ)` with `‖uᵢ‖ ≤ Gᵢ Mⁱ N₀`, and let `‖exp(c φ) y‖₂ ≤ K₂ (2 M)ⁿ ‖g‖₂` with
-`‖g‖₂ ≤ C' N₀`. Then the coordinates of `exp(c φ) y` are given by some `u : Fin 4 → H^(k+1)(ℂ)`
-with `‖u‖ ≤ K₁ (C + 1) (∑_{i<n} C(n,i) Gᵢ + K₂ 2ⁿ C') Mⁿ N₀`. -/
+/-- *The weighted Sobolev estimate for a solution of the {lean}`n` times differentiated equation.*
+Let {lean}`x` be a continuous field with $`L^\infty` class {lean}`a` which, with the weight
+$`\exp(c \varphi)`, satisfies the weighted elliptic estimate with constant {lean}`K₁`, and let
+{lean}`C` be a constant for multiplication by the zeroth-order term. For $`1 \le j \le n` let $`b_j`
+be the class of a smooth field $`\beta_j` whose coordinates have derivatives bounded by $`M^j`
+through order {lean}`k`, $`M \ge 0`. Let $`L_a y = -\sum_{i<n} C(n,i) Z(b_{n-i}, e_i)`, where the
+coordinates of $`\exp(c \varphi) e_i` are given by
+$`u_i : \operatorname{Fin} 4 \to H^{k+1}(\mathbb{C})` with $`\|u_i\| \le G_i M^i N_0`, and let
+$`\|\exp(c \varphi) y\|_2 \le K_2 (2 M)^n \|g\|_2` with $`\|g\|_2 \le C' N_0`. Then the coordinates
+of $`\exp(c \varphi) y` are given by some $`u : \operatorname{Fin} 4 \to H^{k+1}(\mathbb{C})` with
+$`\|u\| \le K_1 (C + 1) (\sum_{i<n} C(n,i) G_i + K_2 2^n C') M^n N_0`. -/
 private theorem exists_inclusionLp_ae_eq_of_eq_neg_sum_choose {k n : ℕ}
     {x : ℂ → EuclideanSpace ℝ (Fin 4)} (hx : Continuous x) {c K₁ C : ℝ} (hK₁ : 0 ≤ K₁)
     (hK₁b : ∀ f y : ℂ → EuclideanSpace ℝ (Fin 4), MemLp f 2 volume → MemLp y 2 volume →
@@ -782,12 +805,13 @@ private theorem exists_inclusionLp_ae_eq_of_eq_neg_sum_choose {k n : ℕ}
         rw [Real.coe_toNNReal _ (by positivity), mul_pow]
         ring
 
-/-- The weighted Sobolev estimates of order `n` with constant `K`, for the derivatives `Qₙ` and
-`πₙ` of the orthogonal right inverses and kernel projections along every curve of coefficients
-through a vortex, with derivatives `aⱼ`, `1 ≤ j ≤ n`, the classes of smooth fields whose coordinates
-have derivatives bounded by `Mʲ` through order `k`, and for every weight `exp(c φ)` that satisfies
-the weighted elliptic estimate with constant `K₁` at the vortex and in which the derivatives of
-order at most `n` satisfy the weighted `L²` estimates with constant `L`. -/
+/-- The weighted Sobolev estimates of order {lean}`n` with constant {lean}`K`, for the derivatives
+$`Q_n` and $`\pi_n` of the orthogonal right inverses and kernel projections along every curve of
+coefficients through a vortex, with derivatives $`a_j`, $`1 \le j \le n`, the classes of smooth
+fields whose coordinates have derivatives bounded by $`M^j` through order {lean}`k`, and for every
+weight $`\exp(c \varphi)` that satisfies the weighted elliptic estimate with constant {lean}`K₁` at
+the vortex and in which the derivatives of order at most {lean}`n` satisfy the weighted $`L^2`
+estimates with constant {lean}`L`. -/
 private def IsIteratedDerivSobolevBound (k : ℕ) (K₁ : ℝ) (L : ℝ≥0) (n : ℕ) (K : ℝ) : Prop :=
   ∀ {φ : ℂ → ℝ} {c : ℝ} {m : ℕ} {x : ℂ → EuclideanSpace ℝ (Fin 4)}, ContDiff ℝ ∞ x →
     (∀ z, equation x z = 0) →
@@ -841,9 +865,9 @@ private def IsIteratedDerivSobolevBound (k : ℕ) (K₁ : ℝ) (L : ℝ≥0) (n 
         ‖u‖ ≤ K * M ^ n * (eLpNorm (fun z ↦ Real.exp (c * φ z) •
           sobolevFieldValues e z) 2 volume).toReal
 
-/-- The weighted Sobolev estimates of order `0` are those of the right inverse and of the kernel
-projection for any weight (`exists_inclusionLp_ae_eq_orthogonalRightInverse_and_norm_le`,
-`exists_inclusionLp_ae_eq_orthogonalKerProjection_and_norm_le`). -/
+/-- The weighted Sobolev estimates of order $`0` are those of the right inverse and of the kernel
+projection for any weight ({name}`exists_inclusionLp_ae_eq_orthogonalRightInverse_and_norm_le`,
+{name}`exists_inclusionLp_ae_eq_orthogonalKerProjection_and_norm_le`). -/
 private theorem isIteratedDerivSobolevBound_zero (k : ℕ) {K₁ : ℝ} (hK₁ : 0 ≤ K₁) (L : ℝ≥0) :
     IsIteratedDerivSobolevBound k K₁ L 0 (K₁ * (1 + 4 * L)) := by
   intro φ c m x hx hsol hframe hK₁b a t₀ hax _ hQ hπ β M _ _ _
@@ -862,8 +886,8 @@ private theorem isIteratedDerivSobolevBound_zero (k : ℕ) {K₁ : ℝ} (hK₁ :
     gcongr
     linarith [L.coe_nonneg]
 
-/-- **The induction step.** The weighted Sobolev estimates of order `n ≠ 0` follow from those of
-lower order, the weighted `L²` estimates of order `n` and the weighted elliptic estimate. -/
+/-- *The induction step.* The weighted Sobolev estimates of order $`n \ne 0` follow from those of
+lower order, the weighted $`L^2` estimates of order {lean}`n` and the weighted elliptic estimate. -/
 private theorem exists_isIteratedDerivSobolevBound_of_ne_zero (k : ℕ) {K₁ : ℝ} (hK₁ : 0 ≤ K₁)
     (L : ℝ≥0) {n : ℕ} (hn : n ≠ 0) {K : ℕ → ℝ} (hK₀ : ∀ j < n, 0 ≤ K j)
     (hK : ∀ j < n, IsIteratedDerivSobolevBound k K₁ L j (K j)) :
@@ -918,26 +942,29 @@ private theorem exists_isIteratedDerivSobolevBound (k : ℕ) {K₁ : ℝ} (hK₁
     · choose! K hK₀ hK using ih
       exact exists_isIteratedDerivSobolevBound_of_ne_zero k hK₁ L hn hK₀ hK
 
-/-- **The weighted Sobolev estimates for the derivatives of every order of the vortex splitting,
-for every weight.** For all orders `k` and `n`, every constant `K₁ ≥ 0` and all constants `LQⱼ`,
-`Lπⱼ` there is a constant `K` with the following property. Let `x` be a smooth plane vortex with
-the degree-`m` end framing and `φ` a real function such that `x` and the weight `exp(c φ)` satisfy
-the weighted elliptic estimate with constant `K₁`: every square-integrable weak solution `y` of
-`L_x y = f` with `exp(c φ) y` square integrable and coordinates `v` of `exp(c φ) f` in `H^k` has
-coordinates `u` of `exp(c φ) y` in `H^(k+1)` with `‖u‖ ≤ K₁ (‖v‖ + ‖exp(c φ) y‖₂)`. Let `a` be a
-curve of `L∞` coefficients, `Cⁿ` at `t₀`, with `a t₀` the class of `x`, and `Q t`, `π t` the
-orthogonal right inverse and kernel projection of the realization `L_(a t)`. Suppose that for
-`j ≤ n` the `j`-th derivatives `Qⱼ`, `πⱼ` at `t₀` satisfy the weighted `L²` estimates
-`‖exp(c φ) Qⱼ f‖₂ ≤ LQⱼ Mʲ ‖exp(c φ) f‖₂` and `‖exp(c φ) πⱼ e‖₂ ≤ Lπⱼ Mʲ ‖exp(c φ) e‖₂` whenever
-`‖aᵢ‖∞ ≤ Mⁱ` for `1 ≤ i ≤ j`. If for `1 ≤ j ≤ n` the derivative `aⱼ` is the class of a smooth field
-whose coordinates have derivatives bounded by `Mʲ` through order `k`, then
+/-- *The weighted Sobolev estimates for the derivatives of every order of the vortex splitting, for
+every weight.* For all orders {lean}`k` and {lean}`n`, every constant $`K_1 \ge 0` and all constants
+$`LQ_j`, $`L\pi_j` there is a constant $`K` with the following property. Let $`x` be a smooth plane
+vortex with the degree-$`m` end framing and $`\varphi` a real function such that $`x` and the weight
+$`\exp(c \varphi)` satisfy the weighted elliptic estimate with constant {lean}`K₁`: every
+square-integrable weak solution $`y` of $`L_x y = f` with $`\exp(c \varphi) y` square integrable and
+coordinates $`v` of $`\exp(c \varphi) f` in $`H^k` has coordinates $`u` of $`\exp(c \varphi) y` in
+$`H^{k+1}` with $`\|u\| \le K_1 (\|v\| + \|\exp(c \varphi) y\|_2)`. Let $`a` be a curve of
+$`L^\infty` coefficients, $`C^n` at $`t_0`, with $`a t_0` the class of $`x`, and $`Q t`, $`\pi t`
+the orthogonal right inverse and kernel projection of the realization $`L_{a t}`. Suppose that for
+$`j \le n` the $`j`-th derivatives $`Q_j`, $`\pi_j` at $`t_0` satisfy the weighted $`L^2` estimates
+$`\|\exp(c \varphi) Q_j f\|_2 \le LQ_j M^j \|\exp(c \varphi) f\|_2` and
+$`\|\exp(c \varphi) \pi_j e\|_2 \le L\pi_j M^j \|\exp(c \varphi) e\|_2` whenever
+$`\|a_i\|\infty \le M^i` for $`1 \le i \le j`. If for $`1 \le j \le n` the derivative $`a_j` is the
+class of a smooth field whose coordinates have derivatives bounded by $`M^j` through order
+{lean}`k`, then
 
-`‖exp(c φ) Qₙ f‖_(H^(k+1)) ≤ K Mⁿ ‖exp(c φ) f‖_(H^k)`,
-`‖exp(c φ) πₙ e‖_(H^(k+1)) ≤ K Mⁿ ‖exp(c φ) e‖₂`,
+$`\|\exp(c \varphi) Q_n f\|_{H^{k+1}} \le K M^n \|\exp(c \varphi) f\|_{H^k}`,
+$`\|\exp(c \varphi) \pi_n e\|_{H^{k+1}} \le K M^n \|\exp(c \varphi) e\|_2`,
 
-in the sense that the coordinates of the left sides are given by elements of `H^(k+1)(ℂ)` with
-these norms. The constant depends only on `k`, `n`, `K₁` and the `LQⱼ`, `Lπⱼ` for `j ≤ n`, not on
-the weight, the vortex or the curve. -/
+in the sense that the coordinates of the left sides are given by elements of $`H^{k+1}(\mathbb{C})`
+with these norms. The constant depends only on {lean}`k`, {lean}`n`, {lean}`K₁` and the $`LQ_j`,
+$`L\pi_j` for $`j \le n`, not on the weight, the vortex or the curve. -/
 theorem exists_norm_exp_mul_smul_iteratedDeriv_orthogonalRightInverse_and_orthogonalKerProjection_le
     (k n : ℕ) {K₁ : ℝ} (hK₁ : 0 ≤ K₁) (LQ Lπ : ℕ → ℝ≥0) :
     ∃ K ≥ 0, ∀ {φ : ℂ → ℝ} {c : ℝ} {m : ℕ} {x : ℂ → EuclideanSpace ℝ (Fin 4)}, ContDiff ℝ ∞ x →
@@ -1006,10 +1033,11 @@ theorem exists_norm_exp_mul_smul_iteratedDeriv_orthogonalRightInverse_and_orthog
   · gcongr
     exact_mod_cast (hL j hj).2
 
-/-- The weighted Sobolev estimates of order `n` over a window of divisors, for the radial weight
-`exp(c ρ)`, `ρ(z) = √(1 + |z|²)`: the instance of
-`exists_norm_exp_mul_smul_iteratedDeriv_orthogonalRightInverse_and_orthogonalKerProjection_le` at
-the radial elliptic estimate and the radial weighted `L²` estimates of order at most `n`. -/
+/-- The weighted Sobolev estimates of order {lean}`n` over a window of divisors, for the radial
+weight $`\exp(c \rho)`, $`\rho(z) = \sqrt{1 + |z|^2}`: the instance of
+{name}`exists_norm_exp_mul_smul_iteratedDeriv_orthogonalRightInverse_and_orthogonalKerProjection_le`
+at the radial elliptic estimate and the radial weighted $`L^2` estimates of order at most {lean}`n`.
+-/
 private theorem exists_forall_norm_exp_mul_smul_iteratedDeriv_le (m : ℕ) (R₀ B : ℝ) {c : ℝ}
     (hc : |c| < 1 / 2) (k n : ℕ) :
     ∃ K ≥ 0, ∀ (x : ℂ → EuclideanSpace ℝ (Fin 4)) (D : Multiset ℂ), ContDiff ℝ ∞ x →
@@ -1057,23 +1085,26 @@ private theorem exists_forall_norm_exp_mul_smul_iteratedDeriv_le (m : ℕ) (R₀
       (fun j hj ↦ hKπ j x D hx hbound hsol hframe hD hD₀ a t₀ hax (ha.of_le (by exact_mod_cast hj)))
       hb hβ hβb⟩
 
-/-- **The weighted Sobolev estimate for the derivatives of every order of the orthogonal right
-inverses, uniformly over a window of divisors.** For every degree `m`, radius `R₀`, bound `B`,
-rate `|c| < 1/2` and orders `k` and `n` there is a constant `K` with the following property, where
-`ρ(z) = √(1 + |z|²)`. Let `x` be a smooth plane vortex with the degree-`m` end framing whose zeros
-lie in the closed disc of radius `R₀` and whose coordinates have bounded derivatives of every
-order, bounded by `B` through order `k`. Let `a` be a curve of `L∞` coefficients, `Cⁿ` at `t₀`,
-with `a t₀` the class of `x`, and suppose that for `1 ≤ j ≤ n` the `j`-th derivative `aⱼ` of `a`
-at `t₀` is the class of a smooth field `βⱼ` whose coordinates have derivatives bounded by `Mʲ`
-through order `k`. Let `Q t` be the right inverse of the realization `L_(a t)` with values
-`L²`-orthogonal to its kernel. If the coordinates of `exp(c ρ) f` are given by
-`w : Fin 4 → H^k(ℂ)`, then those of `exp(c ρ) Qₙ f`, for the `n`-th derivative `Qₙ` of `Q` at
-`t₀`, are given by some `u : Fin 4 → H^(k+1)(ℂ)` with `‖u‖ ≤ K Mⁿ ‖w‖`. That is,
+/-- *The weighted Sobolev estimate for the derivatives of every order of the orthogonal right
+inverses, uniformly over a window of divisors.* For every degree {lean}`m`, radius {lean}`R₀`, bound
+{lean}`B`, rate $`|c| < 1/2` and orders {lean}`k` and {lean}`n` there is a constant $`K` with the
+following property, where $`\rho(z) = \sqrt{1 + |z|^2}`. Let $`x` be a smooth plane vortex with the
+degree-{lean}`m` end framing whose zeros lie in the closed disc of radius {lean}`R₀` and whose
+coordinates have bounded derivatives of every order, bounded by {lean}`B` through order {lean}`k`.
+Let $`a` be a curve of $`L^\infty` coefficients, $`C^n` at $`t_0`, with $`a t_0` the class of $`x`,
+and suppose that for $`1 \le j \le n` the $`j`-th derivative $`a_j` of $`a` at $`t_0` is the class
+of a smooth field $`\beta_j` whose coordinates have derivatives bounded by $`M^j` through order
+{lean}`k`. Let $`Q t` be the right inverse of the realization $`L_{a t}` with values
+$`L^2`-orthogonal to its kernel. If the coordinates of $`\exp(c \rho) f` are given by
+$`w : \operatorname{Fin} 4 \to H^k(\mathbb{C})`, then those of $`\exp(c \rho) Q_n f`, for the
+{lean}`n`-th derivative $`Q_n` of $`Q` at $`t_0`, are given by some
+$`u : \operatorname{Fin} 4 \to H^{k+1}(\mathbb{C})` with $`\|u\| \le K M^n \|w\|`. That is,
 
-`‖exp(c ρ) Qₙ f‖_(H^(k+1)) ≤ K Mⁿ ‖exp(c ρ) f‖_(H^k)`,
+$`\|\exp(c \rho) Q_n f\|_{H^{k+1}} \le K M^n \|\exp(c \rho) f\|_{H^k}`,
 
-with `K` depending only on `m`, `R₀`, `B`, `c`, `k` and `n`. The weighted `L²` estimate is
-`exists_forall_eLpNorm_exp_mul_smul_iteratedDeriv_orthogonalRightInverse_le`. -/
+with $`K` depending only on {lean}`m`, {lean}`R₀`, {lean}`B`, {lean}`c`, {lean}`k` and {lean}`n`.
+The weighted $`L^2` estimate is
+{name}`exists_forall_eLpNorm_exp_mul_smul_iteratedDeriv_orthogonalRightInverse_le`. -/
 theorem exists_forall_norm_exp_mul_smul_iteratedDeriv_orthogonalRightInverse_le
     (m : ℕ) (R₀ B : ℝ) {c : ℝ} (hc : |c| < 1 / 2) (k n : ℕ) :
     ∃ K ≥ 0, ∀ (x : ℂ → EuclideanSpace ℝ (Fin 4)) (D : Multiset ℂ), ContDiff ℝ ∞ x →
@@ -1101,23 +1132,26 @@ theorem exists_forall_norm_exp_mul_smul_iteratedDeriv_orthogonalRightInverse_le
   exact ⟨K, hK₀, fun x D hx hbound hxb hsol hframe hD hD₀ a t₀ hax ha β M hb hβ hβb ↦
     (hK x D hx hbound hxb hsol hframe hD hD₀ a t₀ hax ha β M hb hβ hβb).1⟩
 
-/-- **The weighted Sobolev estimate for the derivatives of every order of the orthogonal kernel
-projections, uniformly over a window of divisors.** For every degree `m`, radius `R₀`, bound `B`,
-rate `|c| < 1/2` and orders `k` and `n` there is a constant `K` with the following property, where
-`ρ(z) = √(1 + |z|²)`. Let `x` be a smooth plane vortex with the degree-`m` end framing whose zeros
-lie in the closed disc of radius `R₀` and whose coordinates have bounded derivatives of every
-order, bounded by `B` through order `k`. Let `a` be a curve of `L∞` coefficients, `Cⁿ` at `t₀`,
-with `a t₀` the class of `x`, and suppose that for `1 ≤ j ≤ n` the `j`-th derivative `aⱼ` of `a`
-at `t₀` is the class of a smooth field `βⱼ` whose coordinates have derivatives bounded by `Mʲ`
-through order `k`. Let `π t` be the projection of `H¹(ℂ)⁴` onto the kernel of the realization
-`L_(a t)` along its `L²`-orthogonal complement. If `exp(c ρ) e` is square integrable, then the
-coordinates of `exp(c ρ) πₙ e`, for the `n`-th derivative `πₙ` of `π` at `t₀`, are given by some
-`u : Fin 4 → H^(k+1)(ℂ)` with `‖u‖ ≤ K Mⁿ ‖exp(c ρ) e‖₂`. That is,
+/-- *The weighted Sobolev estimate for the derivatives of every order of the orthogonal kernel
+projections, uniformly over a window of divisors.* For every degree {lean}`m`, radius {lean}`R₀`,
+bound {lean}`B`, rate $`|c| < 1/2` and orders {lean}`k` and {lean}`n` there is a constant $`K` with
+the following property, where $`\rho(z) = \sqrt{1 + |z|^2}`. Let $`x` be a smooth plane vortex with
+the degree-{lean}`m` end framing whose zeros lie in the closed disc of radius {lean}`R₀` and whose
+coordinates have bounded derivatives of every order, bounded by {lean}`B` through order {lean}`k`.
+Let $`a` be a curve of $`L^\infty` coefficients, $`C^n` at $`t_0`, with $`a t_0` the class of $`x`,
+and suppose that for $`1 \le j \le n` the $`j`-th derivative $`a_j` of $`a` at $`t_0` is the class
+of a smooth field $`\beta_j` whose coordinates have derivatives bounded by $`M^j` through order
+{lean}`k`. Let $`\pi t` be the projection of $`H^1(\mathbb{C})^4` onto the kernel of the realization
+$`L_{a t}` along its $`L^2`-orthogonal complement. If $`\exp(c \rho) e` is square integrable, then
+the coordinates of $`\exp(c \rho) \pi_n e`, for the {lean}`n`-th derivative $`\pi_n` of $`\pi` at
+$`t_0`, are given by some $`u : \operatorname{Fin} 4 \to H^{k+1}(\mathbb{C})` with
+$`\|u\| \le K M^n \|\exp(c \rho) e\|_2`. That is,
 
-`‖exp(c ρ) πₙ e‖_(H^(k+1)) ≤ K Mⁿ ‖exp(c ρ) e‖₂`,
+$`\|\exp(c \rho) \pi_n e\|_{H^{k+1}} \le K M^n \|\exp(c \rho) e\|_2`,
 
-with `K` depending only on `m`, `R₀`, `B`, `c`, `k` and `n`. The weighted `L²` estimate is
-`exists_forall_eLpNorm_exp_mul_smul_iteratedDeriv_orthogonalKerProjection_le`. -/
+with $`K` depending only on {lean}`m`, {lean}`R₀`, {lean}`B`, {lean}`c`, {lean}`k` and {lean}`n`.
+The weighted $`L^2` estimate is
+{name}`exists_forall_eLpNorm_exp_mul_smul_iteratedDeriv_orthogonalKerProjection_le`. -/
 theorem exists_forall_norm_exp_mul_smul_iteratedDeriv_orthogonalKerProjection_le
     (m : ℕ) (R₀ B : ℝ) {c : ℝ} (hc : |c| < 1 / 2) (k n : ℕ) :
     ∃ K ≥ 0, ∀ (x : ℂ → EuclideanSpace ℝ (Fin 4)) (D : Multiset ℂ), ContDiff ℝ ∞ x →

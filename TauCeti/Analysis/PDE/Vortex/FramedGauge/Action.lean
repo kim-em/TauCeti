@@ -6,29 +6,34 @@ Authors: The Tau Ceti contributors
 module
 
 public import TauCeti.Analysis.PDE.Vortex.FramedGauge.Regularity
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The smooth Sobolev gauges acting on the affine field space
 
-The framed degree-`m` plane vortex fields form the affine space
-`A_m^n = x_m + H^n(ℂ; iT*ℂ ⊕ ℂ)` (`TauCeti.Vortex.framedFieldSpace`), and its gauge group is the
-Sobolev framed gauge group `G_(n+1) = {1 + h : h ∈ H^(n+1)(ℂ; ℂ), |1 + h| = 1}`
-(`TauCeti.Vortex.sobolevGaugeGroup`), acting by `(a, α) ↦ (a - u⁻¹ du, u α)`
-(`TauCeti.Vortex.gaugeTransform`). For `n ≥ 2` this action preserves `A_m^n`
-(`TauCeti.Vortex.gaugeTransform_mem_framedFieldSpace`), and a `C²` gauge maps one field of `A_m^n`
-into `A_m^n` exactly when it lies in `G_(n+1)`
-(`TauCeti.Vortex.gaugeTransform_mem_framedFieldSpace_iff`).
+The framed degree-$`m` plane vortex fields form the affine space
+$`A_m^n = x_m + H^n(\mathbb{C}; iT^*\mathbb{C} \oplus \mathbb{C})`
+({name}`TauCeti.Vortex.framedFieldSpace`), and its gauge group is the Sobolev framed gauge group
+$`G_{n+1} = \{1 + h : h \in H^{n+1}(\mathbb{C}; \mathbb{C}), |1 + h| = 1\}`
+({name}`TauCeti.Vortex.sobolevGaugeGroup`), acting by
+$`(a, \alpha) \mapsto (a - u^{-1} du, u \alpha)` ({name}`TauCeti.Vortex.gaugeTransform`). For
+$`n \ge 2` this action preserves $`A_m^n`
+({name}`TauCeti.Vortex.gaugeTransform_mem_framedFieldSpace`), and a $`C^2` gauge maps one field of
+$`A_m^n` into $`A_m^n` exactly when it lies in $`G_{n+1}`
+({name}`TauCeti.Vortex.gaugeTransform_mem_framedFieldSpace_iff`).
 
-This file restricts the action to the smooth elements of `G_(n+1)`, a subgroup of the smooth
-framed gauge group (`TauCeti.Vortex.framedFieldSubMulAction`), and shows that two fields of
-`A_m^n` lie in the same orbit of this action exactly when they lie in the same orbit of the whole
-smooth framed gauge group (`TauCeti.Vortex.mem_orbit_framedFieldSubMulAction_iff`).
+This file restricts the action to the smooth elements of $`G_{n+1}`, a subgroup of the smooth
+framed gauge group ({forward}`TauCeti.Vortex.framedFieldSubMulAction`), and shows that two fields of
+$`A_m^n` lie in the same orbit of this action exactly when they lie in the same orbit of the whole
+smooth framed gauge group ({forward}`TauCeti.Vortex.mem_orbit_framedFieldSubMulAction_iff`).
 
 ## References
 
-* A. Jaffe and C. H. Taubes, *Vortices and Monopoles*, Progress in Physics 2, Birkhäuser, 1980,
+* A. Jaffe and C. H. Taubes, _Vortices and Monopoles_, Progress in Physics 2, Birkhäuser, 1980,
   Chapter III.
-* C. H. Taubes, *Gr ⇒ SW: From pseudo-holomorphic curves to Seiberg–Witten solutions*,
+* C. H. Taubes, _Gr ⇒ SW: From pseudo-holomorphic curves to Seiberg–Witten solutions_,
   J. Differential Geom. 51 (1999), 203–334.
 -/
 
@@ -41,9 +46,9 @@ namespace TauCeti.Vortex
 open Complex Module TemperedDistribution
 open scoped ContDiff
 
-/-- **The action of the smooth Sobolev gauges on the framed field space.** For an integer
-`n ≥ 2`, the smooth elements of `G_(n+1)`, a subgroup of the smooth framed gauge group, act on
-the affine field space `A_m^n` by `(a, α) ↦ (a - u⁻¹ du, u α)`. -/
+/-- *The action of the smooth Sobolev gauges on the framed field space.* For an integer
+$`n \ge 2`, the smooth elements of $`G_{n+1}`, a subgroup of the smooth framed gauge group, act on
+the affine field space $`A_m^n` by $`(a, \alpha) \mapsto (a - u^{-1} du, u \alpha)`. -/
 def framedFieldSubMulAction (f : ContDiffBump (0 : ℝ)) (m : ℕ) {n : ℕ} (hn : 1 < n) :
     SubMulAction
       ((sobolevGaugeGroup (s := n + 1) (by norm_cast; omega)).subgroupOf framedGaugeGroup)
@@ -53,16 +58,16 @@ def framedFieldSubMulAction (f : ContDiffBump (0 : ℝ)) (m : ℕ) {n : ℕ} (hn
     rw [Subgroup.smul_def, framedGaugeGroup_smul]
     exact gaugeTransform_mem_framedFieldSpace hn (Subgroup.mem_subgroupOf.1 u.property) hx
 
-/-- The fields acted on by `framedFieldSubMulAction f m hn` are those of `A_m^n`. -/
+/-- The fields acted on by {lean}`framedFieldSubMulAction f m hn` are those of $`A_m^n`. -/
 @[simp]
 theorem mem_framedFieldSubMulAction {f : ContDiffBump (0 : ℝ)} {m n : ℕ} {hn : 1 < n}
     {x : ℂ → EuclideanSpace ℝ (Fin 4)} :
     x ∈ framedFieldSubMulAction f m hn ↔ x ∈ framedFieldSpace f m n :=
   Iff.rfl
 
-/-- **Orbits in the framed field space.** For an integer `n ≥ 2`, two fields of `A_m^n` lie in the
-same orbit of the smooth elements of `G_(n+1)` exactly when they lie in the same orbit of the
-whole smooth framed gauge group. So the orbit space of `A_m^n` under the smooth Sobolev gauges
+/-- *Orbits in the framed field space.* For an integer $`n \ge 2`, two fields of $`A_m^n` lie in the
+same orbit of the smooth elements of $`G_{n+1}` exactly when they lie in the same orbit of the
+whole smooth framed gauge group. So the orbit space of $`A_m^n` under the smooth Sobolev gauges
 embeds in the space of smooth framed gauge orbits of fields. -/
 theorem mem_orbit_framedFieldSubMulAction_iff {f : ContDiffBump (0 : ℝ)} {m n : ℕ}
     {hn : 1 < n} {x y : framedFieldSubMulAction f m hn} :

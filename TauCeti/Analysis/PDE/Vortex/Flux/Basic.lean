@@ -21,67 +21,76 @@ import TauCeti.Analysis.PDE.Vortex.Divisor.Basic
 import TauCeti.Analysis.Sobolev.WeakDeriv.Laplacian
 import TauCeti.Analysis.SpecialFunctions.Pow.Asymptotics
 import TauCeti.MeasureTheory.Integral.DominatedConvergence
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The flux of a plane vortex
 
-In the coordinates of `TauCeti.Vortex.equation`, a field `x = (b₁, b₂, p, q)` has section
-`α = 2 (p + i q)` (`TauCeti.Vortex.sectionValue`), so `|α|² = 4 (p² + q²)`. At a zero `z` of a
-smooth vortex, `α` factors as `(w - z) ^ n v(w)` with `v(z) ≠ 0`
-(`TauCeti.Vortex.exists_contDiffAt_sectionValue_eq_pow_mul`); the exponent `n` is the
-multiplicity of the zero. Away from the zeros, `log |α|²` satisfies the scalar equation
-`Δ log |α|² = (|α|² - 1) / 4` (`TauCeti.Vortex.laplacian_log_normSq_of_equation_eq_zero`).
+In the coordinates of {name}`TauCeti.Vortex.equation`, a field $`x = (b_1, b_2, p, q)` has section
+$`\alpha = 2 (p + i q)` ({name}`TauCeti.Vortex.sectionValue`), so $`|\alpha|^2 = 4 (p^2 + q^2)`. At
+a zero $`z` of a smooth vortex, $`\alpha` factors as $`(w - z)^n v(w)` with $`v(z) \ne 0`
+({name}`TauCeti.Vortex.exists_contDiffAt_sectionValue_eq_pow_mul`); the exponent $`n` is the
+multiplicity of the zero. Away from the zeros, $`\log |\alpha|^2` satisfies the scalar equation
+$`\Delta \log |\alpha|^2 = (|\alpha|^2 - 1) / 4`
+({name}`TauCeti.Vortex.laplacian_log_normSq_of_equation_eq_zero`).
 
 Across the zeros the scalar equation holds in the sense of distributions, with point masses:
 
-`Δ log |α|² = (|α|² - 1) / 4 + 4π ∑_z n_z δ_z`
+$`\Delta \log |\alpha|^2 = (|\alpha|^2 - 1) / 4 + 4\pi \sum_z n_z \delta_z`
 
-(`TauCeti.Vortex.integral_laplacian_mul_log_normSq`). This is the distributional Laplacian of
-`log |f|²` for a function `f` with finitely many zeros of finite order
-(`TauCeti.integral_laplacian_mul_log_norm_sq`): near a zero `z`, `log |α|²` differs from the `C²`
-function `log |v|²` by `2 n_z log |w - z|`, which is `-4π n_z` times the planar Newtonian kernel
-`TauCeti.planarNewtonianKernel`, a fundamental solution of `-Δ`.
+({forward}`TauCeti.Vortex.integral_laplacian_mul_log_normSq`). This is the distributional Laplacian
+of $`\log |f|^2` for a function $`f` with finitely many zeros of finite order
+({name}`TauCeti.integral_laplacian_mul_log_norm_sq`): near a zero $`z`, $`\log |\alpha|^2` differs
+from the $`C^2` function $`\log |v|^2` by $`2 n_z \log |w - z|`, which is $`-4\pi n_z` times the
+planar Newtonian kernel {name}`TauCeti.planarNewtonianKernel`, a fundamental solution of $`-\Delta`.
 
-Testing this identity against `χ_R h`, for dilated cutoffs `χ_R` and a smooth harmonic weight `h`
-such that `h` and `Dh` are `O(|z|ᵏ)`, the left side tends to zero: `Δ(χ_R h)` lives on the annulus
-`R ≤ |z| ≤ 2R`, where it is `O(Rᵏ⁻¹)`, while `log |α|²` decays exponentially there
-(`TauCeti.tendsto_integral_laplacian_mul_smul_of_tendsto_cocompact`). This gives the moments of the
-modulus defect against harmonic weights,
+Testing this identity against $`\chi_R h`, for dilated cutoffs $`\chi_R` and a smooth harmonic
+weight $`h` such that $`h` and $`Dh` are $`O(|z|^k)`, the left side tends to zero:
+$`\Delta(\chi_R h)` lives on the annulus $`R \le |z| \le 2R`, where it is $`O(R^{k-1})`, while
+$`\log |\alpha|^2` decays exponentially there
+({name}`TauCeti.tendsto_integral_laplacian_mul_smul_of_tendsto_cocompact`). This gives the moments
+of the modulus defect against harmonic weights,
 
-`∫ h (1 - |α|²) = 16π ∑_z n_z h(z)`
+$`\int h (1 - |\alpha|^2) = 16\pi \sum_z n_z h(z)`
 
-(`TauCeti.Vortex.integral_mul_one_sub_normSq_eq_mul_finsum`), and for `h = 1` the flux identity
+({forward}`TauCeti.Vortex.integral_mul_one_sub_normSq_eq_mul_finsum`), and for $`h = 1` the flux
+identity
 
-`∫ (1 - |α|²) = 16π ∑_z n_z`
+$`\int (1 - |\alpha|^2) = 16\pi \sum_z n_z`
 
-(`TauCeti.Vortex.integral_one_sub_normSq_eq_mul_finsum`). The integrals converge because
-`1 - |α|²` decays exponentially, faster than every polynomial weight
-(`TauCeti.Vortex.integrable_one_sub_normSq_smul_of_isBigO`). Since the curvature equation is
-`∂₁ b₂ - ∂₂ b₁ = -(1 - |α|²) / 8` and `iF_a = -(∂₁ b₂ - ∂₂ b₁) ds ∧ dt`, the total flux
-`(2π)⁻¹ ∫ iF_a` is the number of zeros of `α`, counted with multiplicity
-(`TauCeti.Vortex.integral_curvature_eq_neg_mul_finsum`).
+({forward}`TauCeti.Vortex.integral_one_sub_normSq_eq_mul_finsum`). The integrals converge because
+$`1 - |\alpha|^2` decays exponentially, faster than every polynomial weight
+({name}`TauCeti.Vortex.integrable_one_sub_normSq_smul_of_isBigO`). Since the curvature equation is
+$`\partial_1 b_2 - \partial_2 b_1 = -(1 - |\alpha|^2) / 8` and
+$`iF_a = -(\partial_1 b_2 - \partial_2 b_1) \, ds \wedge dt`, the total flux
+$`(2\pi)^{-1} \int iF_a` is the number of zeros of $`\alpha`, counted with multiplicity
+({forward}`TauCeti.Vortex.integral_curvature_eq_neg_mul_finsum`).
 
-In terms of a zero divisor `D` of the section, whose multiplicities form a zero multiplicity
-function (`TauCeti.IsZeroMultiplicity (sectionValue x) (Multiset.count · D)`), the total
-multiplicity is the degree of `D`, so `(2π)⁻¹ ∫ iF_a = deg D`
-(`TauCeti.Vortex.integral_curvature_eq_neg_mul_card`). If the section has the degree-`m` end
-framing `α(z) (z / |z|)⁻ᵐ → 1`, its zeros form an effective divisor of degree `m`
-(`TauCeti.Vortex.exists_sym_sectionValue_eq_pow_count_mul`). Hence
-`∫ (1 - |α|²) = 16π m` and the flux `(2π)⁻¹ ∫ iF_a` equals the framing degree `m`
-(`TauCeti.Vortex.integral_curvature_eq_of_tendsto_sectionValue_mul_inv_pow`). For `s > 1` every
-continuous field of the affine Sobolev space `A_m^s` has this end framing, so every `C²` vortex in
-`A_m^s` has flux `m` (`TauCeti.Vortex.integral_curvature_eq_of_mem_framedFieldSpace`).
+In terms of a zero divisor $`D` of the section, whose multiplicities form a zero multiplicity
+function
+({forward_lean (ns := TauCeti.Vortex)}`TauCeti.IsZeroMultiplicity (sectionValue x) (Multiset.count · D)`),
+the total multiplicity is the degree of $`D`, so $`(2\pi)^{-1} \int iF_a = \deg D`
+({forward}`TauCeti.Vortex.integral_curvature_eq_neg_mul_card`). If the section has the degree-$`m`
+end framing $`\alpha(z) (z / |z|)^{-m} \to 1`, its zeros form an effective divisor of degree $`m`
+({name}`TauCeti.Vortex.exists_sym_sectionValue_eq_pow_count_mul`). Hence
+$`\int (1 - |\alpha|^2) = 16\pi m` and the flux $`(2\pi)^{-1} \int iF_a` equals the framing degree
+$`m` ({forward}`TauCeti.Vortex.integral_curvature_eq_of_tendsto_sectionValue_mul_inv_pow`). For
+$`s > 1` every continuous field of the affine Sobolev space $`A_m^s` has this end framing, so every
+$`C^2` vortex in $`A_m^s` has flux $`m`
+({forward}`TauCeti.Vortex.integral_curvature_eq_of_mem_framedFieldSpace`).
 
-The multiplicities enter through any function `n` with the local factorization property. The
+The multiplicities enter through any function $`n` with the local factorization property. The
 similarity principle supplies one, and it is unique
-(`ContinuousAt.eq_of_eventually_sub_pow_smul_eq`). Smoothness `C²` of the connection is assumed
-so that the factor `v` is `C²`.
+({name (scope := "TauCeti.Topology.Algebra.Module.LocalFactorization")}`ContinuousAt.eq_of_eventually_sub_pow_smul_eq`).
+Smoothness $`C^2` of the connection is assumed so that the factor $`v` is $`C^2`.
 
 ## References
 
-* A. Jaffe and C. H. Taubes, *Vortices and Monopoles*, Progress in Physics 2, Birkhäuser, 1980,
+* A. Jaffe and C. H. Taubes, _Vortices and Monopoles_, Progress in Physics 2, Birkhäuser, 1980,
   Chapter III.
-* C. H. Taubes, *Arbitrary N-vortex solutions to the first order Ginzburg–Landau equations*,
+* C. H. Taubes, _Arbitrary N-vortex solutions to the first order Ginzburg–Landau equations_,
   Comm. Math. Phys. 72 (1980), 277–292.
 -/
 
@@ -96,13 +105,14 @@ namespace TauCeti.Vortex
 
 variable {x : ℂ → EuclideanSpace ℝ (Fin 4)}
 
-/-- **The distributional scalar equation of a plane vortex.** Let `x` be a `C²` vortex whose
-section `α` has finitely many zeros, and let `n z` be the multiplicity of the zero `z`, in the
-sense that `α(w) = (w - z) ^ n z * v(w)` near `z` with `v` continuous and nonzero at `z`. Then
-`Δ log |α|² = (|α|² - 1) / 4 + 4π ∑ n_z δ_z` as distributions: for every test function `φ`,
-`∫ Δφ log |α|² = ∫ φ (|α|² - 1) / 4 + 4π ∑ᶠ z, n_z φ(z)`. This is
-`TauCeti.integral_laplacian_mul_log_norm_sq` for the scalar equation
-`Δ log |α|² = (|α|² - 1) / 4` off the zeros. -/
+/-- *The distributional scalar equation of a plane vortex.* Let {lean}`x` be a $`C^2` vortex whose
+section $`\alpha` has finitely many zeros, and let $`n(z)` be the multiplicity of the zero $`z`, in
+the sense that $`\alpha(w) = (w - z)^{n(z)} v(w)` near $`z` with $`v` continuous and nonzero at
+$`z`. Then $`\Delta \log |\alpha|^2 = (|\alpha|^2 - 1) / 4 + 4\pi \sum n_z \delta_z` as
+distributions: for every test function {lean}`φ`,
+$`\int \Delta\varphi \log |\alpha|^2 = \int \varphi (|\alpha|^2 - 1) / 4 + 4\pi \sum_z n_z \varphi(z)`.
+This is {name}`TauCeti.integral_laplacian_mul_log_norm_sq` for the scalar equation
+$`\Delta \log |\alpha|^2 = (|\alpha|^2 - 1) / 4` off the zeros. -/
 theorem integral_laplacian_mul_log_normSq
     (hb₁ : ContDiff ℝ 2 (fun w ↦ x w 0)) (hb₂ : ContDiff ℝ 2 (fun w ↦ x w 1))
     (hp : ContDiff ℝ 2 (fun w ↦ x w 2)) (hq : ContDiff ℝ 2 (fun w ↦ x w 3))
@@ -129,9 +139,11 @@ theorem integral_laplacian_mul_log_normSq
   simp_rw [sq_norm_sectionValue] at h
   exact h
 
-/-- The distributional identity for `Δ log |α|²`, tested against `χ h` for a smooth compactly
-supported cutoff `χ` that equals `1` at every zero of `α` and a smooth weight `h`:
-`∫ Δ(χ h) log |α|² = ∫ χ h (|α|² - 1) / 4 + 4π ∑ᶠ z, n z h(z)`. -/
+/-- The distributional identity for $`\Delta \log |\alpha|^2`, tested against $`\chi h` for a smooth
+compactly supported cutoff {lean}`χ` that equals $`1` at every zero of $`\alpha` and a smooth weight
+{lean}`h`:
+$`\int \Delta(\chi h) \log |\alpha|^2 = \int \chi h (|\alpha|^2 - 1) / 4 + 4\pi \sum_z n(z) h(z)`.
+-/
 theorem integral_laplacian_mul_log_normSq_of_eq_one
     (hb₁ : ContDiff ℝ 2 (fun w ↦ x w 0)) (hb₂ : ContDiff ℝ 2 (fun w ↦ x w 1))
     (hp : ContDiff ℝ 2 (fun w ↦ x w 2)) (hq : ContDiff ℝ 2 (fun w ↦ x w 3))
@@ -155,7 +167,7 @@ theorem integral_laplacian_mul_log_normSq_of_eq_one
 
 /-! ### Moments against harmonic weights -/
 
-/-- `‖z‖ʲ log |α|² → 0` at infinity for a vortex with `|α| → 1` at infinity. -/
+/-- $`\|z\|^j \log |\alpha|^2 \to 0` at infinity for a vortex with $`|\alpha| \to 1` at infinity. -/
 private theorem tendsto_norm_pow_smul_log_normSq
     (hp : ContDiff ℝ 2 (fun w ↦ x w 2)) (hq : ContDiff ℝ 2 (fun w ↦ x w 3))
     (hsol : ∀ z, equation x z = 0)
@@ -170,12 +182,14 @@ private theorem tendsto_norm_pow_smul_log_normSq
     hlog).trans_tendsto (Real.tendsto_exp_atBot.comp (tendsto_neg_atTop_atBot.comp
       (tendsto_norm_cobounded_atTop.const_mul_atTop (by norm_num : (0 : ℝ) < 1 / 8))))
 
-/-- **The moments of a plane vortex against a harmonic weight.** Let `x` be a `C²` vortex on the
-whole plane whose section satisfies `|α| → 1` at infinity, with zero multiplicities `n`. Let `h` be
-a smooth harmonic function such that `h` and its derivative are `O(‖z‖ᵏ)` at infinity. Then the
-modulus defect `1 - |α|²` has the same moment against `h` as `16π` times the counting measure of
-the zeros: `∫ h (1 - |α|²) = 16π ∑ᶠ z, n z h(z)`. For `h = 1` this is the flux identity
-`TauCeti.Vortex.integral_one_sub_normSq_eq_mul_finsum`. -/
+/-- *The moments of a plane vortex against a harmonic weight.* Let {lean}`x` be a $`C^2` vortex on
+the whole plane whose section satisfies $`|\alpha| \to 1` at infinity, with zero multiplicities
+{lean}`n`. Let {lean}`h` be a smooth harmonic function such that {lean}`h` and its derivative are
+$`O(\|z\|^k)` at infinity. Then the modulus defect $`1 - |\alpha|^2` has the same moment against
+{lean}`h` as $`16\pi` times the counting measure of the zeros:
+$`\int h (1 - |\alpha|^2) = 16\pi \sum_z n(z) h(z)`. For $`h = 1` this is the flux identity
+{forward}`TauCeti.Vortex.integral_one_sub_normSq_eq_mul_finsum`.
+-/
 theorem integral_mul_one_sub_normSq_eq_mul_finsum
     (hb₁ : ContDiff ℝ 2 (fun w ↦ x w 0)) (hb₂ : ContDiff ℝ 2 (fun w ↦ x w 1))
     (hp : ContDiff ℝ 2 (fun w ↦ x w 2)) (hq : ContDiff ℝ 2 (fun w ↦ x w 3))
@@ -232,10 +246,10 @@ theorem integral_mul_one_sub_normSq_eq_mul_finsum
   rw [integral_congr_ae (.of_forall h4), integral_const_mul]
   linarith
 
-/-- **The flux identity for a plane vortex.** Let `x` be a `C²` vortex on the whole plane whose
-section satisfies `|α| → 1` at infinity, and let `n z` be the multiplicity of the zero `z` of
-`α`, in the sense that `α(w) = (w - z) ^ n z * v(w)` near `z` with `v` continuous and nonzero at
-`z`. Then `∫ (1 - |α|²) = 16π ∑ᶠ z, n z`. -/
+/-- *The flux identity for a plane vortex.* Let {lean}`x` be a $`C^2` vortex on the whole plane
+whose section satisfies $`|\alpha| \to 1` at infinity, and let $`n(z)` be the multiplicity of the
+zero $`z` of $`\alpha`, in the sense that $`\alpha(w) = (w - z)^{n(z)} v(w)` near $`z` with $`v`
+continuous and nonzero at $`z`. Then $`\int (1 - |\alpha|^2) = 16\pi \sum_z n(z)`. -/
 theorem integral_one_sub_normSq_eq_mul_finsum
     (hb₁ : ContDiff ℝ 2 (fun w ↦ x w 0)) (hb₂ : ContDiff ℝ 2 (fun w ↦ x w 1))
     (hp : ContDiff ℝ 2 (fun w ↦ x w 2)) (hq : ContDiff ℝ 2 (fun w ↦ x w 3))
@@ -251,11 +265,12 @@ theorem integral_one_sub_normSq_eq_mul_finsum
     (h := fun _ ↦ 1) contDiff_const laplacian_const
     ((isBigO_refl (fun _ : ℂ ↦ (1 : ℝ)) _).congr_right fun z ↦ (pow_zero _).symm) hd
 
-/-- **The total flux of a plane vortex is the number of its zeros.** Let `x` be a `C²` vortex on
-the whole plane whose section satisfies `|α| → 1` at infinity, and let `n z` be the multiplicity
-of the zero `z` of `α`. Then the curvature coefficient `∂₁ b₂ - ∂₂ b₁` integrates to
-`-2π ∑ᶠ z, n z`; equivalently, since `iF_a = -(∂₁ b₂ - ∂₂ b₁) ds ∧ dt`, the flux
-`(2π)⁻¹ ∫ iF_a` is the number of zeros of `α`, counted with multiplicity. -/
+/-- *The total flux of a plane vortex is the number of its zeros.* Let {lean}`x` be a $`C^2` vortex
+on the whole plane whose section satisfies $`|\alpha| \to 1` at infinity, and let $`n(z)` be the
+multiplicity of the zero $`z` of $`\alpha`. Then the curvature coefficient
+$`\partial_1 b_2 - \partial_2 b_1` integrates to $`-2\pi \sum_z n(z)`; equivalently, since
+$`iF_a = -(\partial_1 b_2 - \partial_2 b_1) \, ds \wedge dt`, the flux $`(2\pi)^{-1} \int iF_a` is
+the number of zeros of $`\alpha`, counted with multiplicity. -/
 theorem integral_curvature_eq_neg_mul_finsum
     (hb₁ : ContDiff ℝ 2 (fun w ↦ x w 0)) (hb₂ : ContDiff ℝ 2 (fun w ↦ x w 1))
     (hp : ContDiff ℝ 2 (fun w ↦ x w 2)) (hq : ContDiff ℝ 2 (fun w ↦ x w 3))
@@ -272,8 +287,9 @@ theorem integral_curvature_eq_neg_mul_finsum
 
 /-! ### The flux of a framed vortex -/
 
-/-- **The flux identity in terms of the zero divisor.** For a `C²` vortex on the whole plane with
-`|α| → 1` at infinity and zero divisor `D`, `∫ (1 - |α|²) = 16π deg D`. -/
+/-- *The flux identity in terms of the zero divisor.* For a $`C^2` vortex on the whole plane with
+$`|\alpha| \to 1` at infinity and zero divisor {lean}`D`, $`\int (1 - |\alpha|^2) = 16\pi \deg D`.
+-/
 theorem integral_one_sub_normSq_eq_mul_card
     (hb₁ : ContDiff ℝ 2 (fun w ↦ x w 0)) (hb₂ : ContDiff ℝ 2 (fun w ↦ x w 1))
     (hp : ContDiff ℝ 2 (fun w ↦ x w 2)) (hq : ContDiff ℝ 2 (fun w ↦ x w 3))
@@ -286,21 +302,22 @@ theorem integral_one_sub_normSq_eq_mul_card
 
 /-! ### The modulus defect in terms of the section -/
 
-/-- A `C²` vortex on the whole plane with `|α| → 1` at infinity has `|α|² ≤ 1`. -/
+/-- A $`C^2` vortex on the whole plane with $`|\alpha| \to 1` at infinity has $`|\alpha|^2 \le 1`.
+-/
 theorem sq_norm_sectionValue_le_one (hx : ContDiff ℝ 2 x) (hsol : ∀ z, equation x z = 0)
     (hlim : Tendsto (fun z ↦ 4 * (x z 2 ^ 2 + x z 3 ^ 2)) (cocompact ℂ) (𝓝 1)) (z : ℂ) :
     ‖sectionValue x z‖ ^ 2 ≤ 1 := by
   rw [sq_norm_sectionValue]
   exact normSq_le_one_of_tendsto ((contDiff_piLp 2).1 hx 2) ((contDiff_piLp 2).1 hx 3) hsol hlim z
 
-/-- A `C²` vortex on the whole plane with `|α| → 1` at infinity has `|α| ≤ 1`. -/
+/-- A $`C^2` vortex on the whole plane with $`|\alpha| \to 1` at infinity has $`|\alpha| \le 1`. -/
 theorem norm_sectionValue_le_one (hx : ContDiff ℝ 2 x) (hsol : ∀ z, equation x z = 0)
     (hlim : Tendsto (fun z ↦ 4 * (x z 2 ^ 2 + x z 3 ^ 2)) (cocompact ℂ) (𝓝 1)) (z : ℂ) :
     ‖sectionValue x z‖ ≤ 1 :=
   (sq_le_one_iff₀ (norm_nonneg _)).1 (sq_norm_sectionValue_le_one hx hsol hlim z)
 
-/-- A `C²` vortex on the whole plane with `|α| → 1` at infinity and `|D α| ≤ B` has
-`|∇ |α|²| ≤ 2 B`, since `|α| ≤ 1`. -/
+/-- A $`C^2` vortex on the whole plane with $`|\alpha| \to 1` at infinity and $`|D \alpha| \le B`
+has $`|\nabla |\alpha|^2| \le 2 B`, since $`|\alpha| \le 1`. -/
 theorem norm_fderiv_sq_norm_sectionValue_le {B : ℝ} (hx : ContDiff ℝ 2 x)
     (hsol : ∀ z, equation x z = 0)
     (hlim : Tendsto (fun z ↦ 4 * (x z 2 ^ 2 + x z 3 ^ 2)) (cocompact ℂ) (𝓝 1))
@@ -311,15 +328,15 @@ theorem norm_fderiv_sq_norm_sectionValue_le {B : ℝ} (hx : ContDiff ℝ 2 x)
     (differentiableAt_sectionValue_of_differentiableAt (hx.differentiable (by simp) z))).trans ?_
   nlinarith [norm_nonneg (sectionValue x z), norm_nonneg (fderiv ℝ (sectionValue x) z), hB z]
 
-/-- The modulus defect `1 - |α|²` of a `C²` vortex on the whole plane with `|α| → 1` at infinity is
-nonnegative. -/
+/-- The modulus defect $`1 - |\alpha|^2` of a $`C^2` vortex on the whole plane with
+$`|\alpha| \to 1` at infinity is nonnegative. -/
 theorem one_sub_sq_norm_sectionValue_nonneg (hx : ContDiff ℝ 2 x) (hsol : ∀ z, equation x z = 0)
     (hlim : Tendsto (fun z ↦ 4 * (x z 2 ^ 2 + x z 3 ^ 2)) (cocompact ℂ) (𝓝 1)) (z : ℂ) :
     0 ≤ 1 - ‖sectionValue x z‖ ^ 2 :=
   sub_nonneg.2 (sq_norm_sectionValue_le_one hx hsol hlim z)
 
-/-- The modulus defect `1 - |α|²` of a `C²` vortex on the whole plane with `|α| → 1` at infinity
-is integrable. -/
+/-- The modulus defect $`1 - |\alpha|^2` of a $`C^2` vortex on the whole plane with
+$`|\alpha| \to 1` at infinity is integrable. -/
 theorem integrable_one_sub_sq_norm_sectionValue {μ : Measure ℂ} [μ.IsAddHaarMeasure]
     (hx : ContDiff ℝ 2 x) (hsol : ∀ z, equation x z = 0)
     (hlim : Tendsto (fun z ↦ 4 * (x z 2 ^ 2 + x z 3 ^ 2)) (cocompact ℂ) (𝓝 1)) :
@@ -327,8 +344,8 @@ theorem integrable_one_sub_sq_norm_sectionValue {μ : Measure ℂ} [μ.IsAddHaar
   simpa only [sq_norm_sectionValue] using integrable_one_sub_normSq μ ((contDiff_piLp 2).1 hx 2)
     ((contDiff_piLp 2).1 hx 3) hsol hlim
 
-/-- The second moment of the modulus defect about any point is finite: for a `C²` vortex on the
-whole plane with `|α| → 1` at infinity, `|z - z₀|² (1 - |α|²)` is integrable. -/
+/-- The second moment of the modulus defect about any point is finite: for a $`C^2` vortex on the
+whole plane with $`|\alpha| \to 1` at infinity, $`|z - z_0|^2 (1 - |\alpha|^2)` is integrable. -/
 theorem integrable_norm_sub_sq_mul_one_sub_sq_norm_sectionValue {μ : Measure ℂ}
     [μ.IsAddHaarMeasure] (hx : ContDiff ℝ 2 x) (hsol : ∀ z, equation x z = 0)
     (hlim : Tendsto (fun z ↦ 4 * (x z 2 ^ 2 + x z 3 ^ 2)) (cocompact ℂ) (𝓝 1)) (z₀ : ℂ) :
@@ -356,8 +373,9 @@ theorem integrable_norm_sub_sq_mul_one_sub_sq_norm_sectionValue {μ : Measure �
   simp only [Pi.add_apply]
   linarith
 
-/-- The modulus defect `1 - |α|²` of a `C²` vortex on the whole plane with `|α| → 1` at infinity
-beats every polynomial weight: `|z|ʲ (1 - |α|²) → 0` at infinity. -/
+/-- The modulus defect $`1 - |\alpha|^2` of a $`C^2` vortex on the whole plane with
+$`|\alpha| \to 1` at infinity beats every polynomial weight: $`|z|^j (1 - |\alpha|^2) \to 0` at
+infinity. -/
 theorem tendsto_norm_pow_mul_one_sub_sq_norm_sectionValue (hx : ContDiff ℝ 2 x)
     (hsol : ∀ z, equation x z = 0)
     (hlim : Tendsto (fun z ↦ 4 * (x z 2 ^ 2 + x z 3 ^ 2)) (cocompact ℂ) (𝓝 1)) (j : ℕ) :
@@ -368,8 +386,9 @@ theorem tendsto_norm_pow_mul_one_sub_sq_norm_sectionValue (hx : ContDiff ℝ 2 x
   simpa only [sq_norm_sectionValue] using (isBigO_norm_pow_mul_one_sub_normSq
     ((contDiff_piLp 2).1 hx 2) ((contDiff_piLp 2).1 hx 3) hsol hlim j).trans_tendsto hexp
 
-/-- **The flux identity in terms of `|α|`.** For a `C²` vortex on the whole plane with `|α| → 1`
-at infinity and zero divisor `D`, `∫ (1 - |α|²) = 16π deg D`. -/
+/-- *The flux identity in terms of $`|\alpha|`.* For a $`C^2` vortex on the whole plane with
+$`|\alpha| \to 1` at infinity and zero divisor {lean}`D`, $`\int (1 - |\alpha|^2) = 16\pi \deg D`.
+-/
 theorem integral_one_sub_sq_norm_sectionValue_eq_mul_card (hx : ContDiff ℝ 2 x)
     (hsol : ∀ z, equation x z = 0)
     (hlim : Tendsto (fun z ↦ 4 * (x z 2 ^ 2 + x z 3 ^ 2)) (cocompact ℂ) (𝓝 1)) {D : Multiset ℂ}
@@ -379,9 +398,10 @@ theorem integral_one_sub_sq_norm_sectionValue_eq_mul_card (hx : ContDiff ℝ 2 x
     ((contDiff_piLp 2).1 hx 0) ((contDiff_piLp 2).1 hx 1) ((contDiff_piLp 2).1 hx 2)
     ((contDiff_piLp 2).1 hx 3) hsol hlim hD
 
-/-- **The flux is the degree of the zero divisor.** For a `C²` vortex on the whole plane with
-`|α| → 1` at infinity and zero divisor `D`, the curvature coefficient `∂₁ b₂ - ∂₂ b₁` integrates
-to `-2π deg D`; equivalently `(2π)⁻¹ ∫ iF_a = deg D`. -/
+/-- *The flux is the degree of the zero divisor.* For a $`C^2` vortex on the whole plane with
+$`|\alpha| \to 1` at infinity and zero divisor {lean}`D`, the curvature coefficient
+$`\partial_1 b_2 - \partial_2 b_1` integrates to $`-2\pi \deg D`; equivalently
+$`(2\pi)^{-1} \int iF_a = \deg D`. -/
 theorem integral_curvature_eq_neg_mul_card
     (hb₁ : ContDiff ℝ 2 (fun w ↦ x w 0)) (hb₂ : ContDiff ℝ 2 (fun w ↦ x w 1))
     (hp : ContDiff ℝ 2 (fun w ↦ x w 2)) (hq : ContDiff ℝ 2 (fun w ↦ x w 3))
@@ -392,9 +412,9 @@ theorem integral_curvature_eq_neg_mul_card
   rw [integral_curvature_eq_neg_mul_finsum hb₁ hb₂ hp hq hsol hlim
     (isZeroMultiplicity_iff.1 hD), Multiset.finsum_count_eq_card]
 
-/-- **The flux identity for a framed plane vortex, modulus form.** Let `x` be a `C²` vortex on the
-whole plane whose section has the degree-`m` end framing `α(z) (z / |z|)⁻ᵐ → 1`. Then
-`∫ (1 - |α|²) = 16π m`. -/
+/-- *The flux identity for a framed plane vortex, modulus form.* Let {lean}`x` be a $`C^2` vortex on
+the whole plane whose section has the degree-{lean}`m` end framing
+$`\alpha(z) (z / |z|)^{-m} \to 1`. Then $`\int (1 - |\alpha|^2) = 16\pi m`. -/
 theorem integral_one_sub_normSq_eq_of_tendsto_sectionValue_mul_inv_pow
     (hb₁ : ContDiff ℝ 2 (fun w ↦ x w 0)) (hb₂ : ContDiff ℝ 2 (fun w ↦ x w 1))
     (hp : ContDiff ℝ 2 (fun w ↦ x w 2)) (hq : ContDiff ℝ 2 (fun w ↦ x w 3))
@@ -410,10 +430,11 @@ theorem integral_one_sub_normSq_eq_of_tendsto_sectionValue_mul_inv_pow
     (isZeroMultiplicity_iff.2 fun z ↦ (hD z).imp fun _ hv ↦ ⟨hv.1.continuousAt, hv.2⟩),
     Sym.card_coe]
 
-/-- **The flux of a framed plane vortex is its degree.** Let `x` be a `C²` vortex on the whole
-plane whose section has the degree-`m` end framing `α(z) (z / |z|)⁻ᵐ → 1`. Then the curvature
-coefficient `∂₁ b₂ - ∂₂ b₁` integrates to `-2π m`; equivalently, since
-`iF_a = -(∂₁ b₂ - ∂₂ b₁) ds ∧ dt`, the flux `(2π)⁻¹ ∫ iF_a` is `m`. -/
+/-- *The flux of a framed plane vortex is its degree.* Let {lean}`x` be a $`C^2` vortex on the whole
+plane whose section has the degree-{lean}`m` end framing $`\alpha(z) (z / |z|)^{-m} \to 1`. Then the
+curvature coefficient $`\partial_1 b_2 - \partial_2 b_1` integrates to $`-2\pi m`; equivalently,
+since $`iF_a = -(\partial_1 b_2 - \partial_2 b_1) \, ds \wedge dt`, the flux
+$`(2\pi)^{-1} \int iF_a` is {lean}`m`. -/
 theorem integral_curvature_eq_of_tendsto_sectionValue_mul_inv_pow
     (hb₁ : ContDiff ℝ 2 (fun w ↦ x w 0)) (hb₂ : ContDiff ℝ 2 (fun w ↦ x w 1))
     (hp : ContDiff ℝ 2 (fun w ↦ x w 2)) (hq : ContDiff ℝ 2 (fun w ↦ x w 3))
@@ -426,8 +447,9 @@ theorem integral_curvature_eq_of_tendsto_sectionValue_mul_inv_pow
     integral_one_sub_normSq_eq_of_tendsto_sectionValue_mul_inv_pow hb₁ hb₂ hp hq hsol hframe]
   ring
 
-/-- **The flux identity in the affine field space.** For `s > 1`, every `C²` vortex in `A_m^s` has
-flux `(2π)⁻¹ ∫ iF_a = m`: its curvature coefficient `∂₁ b₂ - ∂₂ b₁` integrates to `-2π m`. -/
+/-- *The flux identity in the affine field space.* For $`s > 1`, every $`C^2` vortex in $`A_m^s` has
+flux $`(2\pi)^{-1} \int iF_a = m`: its curvature coefficient $`\partial_1 b_2 - \partial_2 b_1`
+integrates to $`-2\pi m`. -/
 theorem integral_curvature_eq_of_mem_framedFieldSpace {f : ContDiffBump (0 : ℝ)} {m : ℕ} {s : ℝ}
     (hs : 1 < s) (hx : x ∈ framedFieldSpace f m s)
     (hb₁ : ContDiff ℝ 2 (fun w ↦ x w 0)) (hb₂ : ContDiff ℝ 2 (fun w ↦ x w 1))

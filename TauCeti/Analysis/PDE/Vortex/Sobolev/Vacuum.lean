@@ -11,45 +11,51 @@ import TauCeti.Analysis.Normed.Operator.Banach
 import TauCeti.Analysis.PDE.Vortex.VacuumOperator.Basic
 import TauCeti.Analysis.Sobolev.W1p.Density
 import TauCeti.MeasureTheory.Function.Lp.Norm
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# The vacuum operator and its adjoint on `H¹` are isomorphisms
+# The vacuum operator and its adjoint on $`H^1` are isomorphisms
 
-At the vacuum `x₀ = (0, 0, 1/2, 0)` (`TauCeti.Vortex.vacuumField`), the gauge-fixed vortex operator
-`L₀` and its formal adjoint `L₀*` satisfy `‖L₀ y‖₂² = ‖∇y‖₂² + ‖y‖₂² / 4`, and the same for `L₀*`,
-on Schwartz fields (`TauCeti.Vortex.integral_norm_sq_vacuumOperator`,
-`TauCeti.Vortex.integral_norm_sq_vacuumAdjoint`). This file transfers the resulting lower bound
-`‖y‖₂ ≤ 2 ‖L₀ y‖₂` to the realizations `H¹(ℂ)⁴ → L²(ℂ; ℝ⁴)` at any `L∞` class `a` of the vacuum
-(`TauCeti.Vortex.sobolevGaugeFixedOperator`, `TauCeti.Vortex.sobolevGaugeFixedAdjoint`), by
-density of test fields in `H¹(ℂ)`:
+At the vacuum $`x_0 = (0, 0, 1/2, 0)` ({name}`TauCeti.Vortex.vacuumField`), the gauge-fixed vortex
+operator $`L_0` and its formal adjoint $`L_0^*` satisfy
+$`\|L_0 y\|_2^2 = \|\nabla y\|_2^2 + \|y\|_2^2 / 4`, and the same for $`L_0^*`, on Schwartz fields
+({name}`TauCeti.Vortex.integral_norm_sq_vacuumOperator`,
+{name}`TauCeti.Vortex.integral_norm_sq_vacuumAdjoint`). This file transfers the resulting lower
+bound $`\|y\|_2 \le 2 \|L_0 y\|_2` to the realizations
+$`H^1(\mathbb{C})^4 \to L^2(\mathbb{C}; \mathbb{R}^4)` at any $`L^\infty` class $`a` of the vacuum
+({name}`TauCeti.Vortex.sobolevGaugeFixedOperator`, {name}`TauCeti.Vortex.sobolevGaugeFixedAdjoint`),
+by density of test fields in $`H^1(\mathbb{C})`:
 
-* `TauCeti.Vortex.norm_sobolevFieldValues_sq_le_four_mul_norm_sobolevGaugeFixedOperator_sq`;
-* `TauCeti.Vortex.norm_sobolevFieldValues_sq_le_four_mul_norm_sobolevGaugeFixedAdjoint_sq`.
+* {forward}`TauCeti.Vortex.norm_sobolevFieldValues_sq_le_four_mul_norm_sobolevGaugeFixedOperator_sq`;
+* {forward}`TauCeti.Vortex.norm_sobolevFieldValues_sq_le_four_mul_norm_sobolevGaugeFixedAdjoint_sq`.
 
-So the realization of `L₀` is injective; that of `L₀*` is injective at every vortex with
-`|α| → 1` (`TauCeti.Vortex.isClosedEmbedding_sobolevGaugeFixedAdjoint`). The realization of `L₀` is
-onto, as at every vortex with `|α| → 1` (`TauCeti.Vortex.sobolevGaugeFixedOperator_surjective`),
-and the range of `L₀*` is the orthogonal complement of the values of the kernel of `L₀`
-(`TauCeti.Vortex.range_sobolevGaugeFixedAdjoint`), which is now zero. Hence both realizations are
-isomorphisms `H¹(ℂ)⁴ ≃ L²(ℂ; ℝ⁴)`:
+So the realization of $`L_0` is injective; that of $`L_0^*` is injective at every vortex with
+$`|\alpha| \to 1` ({name}`TauCeti.Vortex.isClosedEmbedding_sobolevGaugeFixedAdjoint`). The
+realization of $`L_0` is onto, as at every vortex with $`|\alpha| \to 1`
+({name}`TauCeti.Vortex.sobolevGaugeFixedOperator_surjective`), and the range of $`L_0^*` is the
+orthogonal complement of the values of the kernel of $`L_0`
+({name}`TauCeti.Vortex.range_sobolevGaugeFixedAdjoint`), which is now zero. Hence both realizations
+are isomorphisms $`H^1(\mathbb{C})^4 \simeq L^2(\mathbb{C}; \mathbb{R}^4)`:
 
-* `TauCeti.Vortex.isInvertible_sobolevGaugeFixedOperator_of_ae_eq_vacuumField`;
-* `TauCeti.Vortex.isInvertible_sobolevGaugeFixedAdjoint_of_ae_eq_vacuumField`.
+* {forward}`TauCeti.Vortex.isInvertible_sobolevGaugeFixedOperator_of_ae_eq_vacuumField`;
+* {forward}`TauCeti.Vortex.isInvertible_sobolevGaugeFixedAdjoint_of_ae_eq_vacuumField`.
 
-This is the `H¹` form of the invertibility of the vacuum operator, which on tempered distributions
-is `TauCeti.Vortex.temperedVacuumOperatorEquiv`. At a vortex of degree `m ≥ 1` neither realization
-is invertible: `L_x` has a kernel and `L_x*` a cokernel of real dimension `2m`.
+This is the $`H^1` form of the invertibility of the vacuum operator, which on tempered distributions
+is {name}`TauCeti.Vortex.temperedVacuumOperatorEquiv`. At a vortex of degree $`m \ge 1` neither
+realization is invertible: $`L_x` has a kernel and $`L_x^*` a cokernel of real dimension $`2m`.
 
 ## Main results
 
-* `TauCeti.Vortex.isInvertible_sobolevGaugeFixedOperator_of_ae_eq_vacuumField`: the realization of
-  `L₀` on `H¹` is invertible.
-* `TauCeti.Vortex.isInvertible_sobolevGaugeFixedAdjoint_of_ae_eq_vacuumField`: the realization of
-  `L₀*` on `H¹` is invertible.
+* {forward}`TauCeti.Vortex.isInvertible_sobolevGaugeFixedOperator_of_ae_eq_vacuumField`: the
+  realization of $`L_0` on $`H^1` is invertible.
+* {forward}`TauCeti.Vortex.isInvertible_sobolevGaugeFixedAdjoint_of_ae_eq_vacuumField`: the
+  realization of $`L_0^*` on $`H^1` is invertible.
 
 ## References
 
-* C. H. Taubes, *Gr ⇒ SW: From pseudo-holomorphic curves to Seiberg–Witten solutions*,
+* C. H. Taubes, _Gr ⇒ SW: From pseudo-holomorphic curves to Seiberg–Witten solutions_,
   J. Differential Geom. 51 (1999), 203–334.
 -/
 
@@ -66,8 +72,8 @@ local notation "μ⊤" => Measure.restrict (volume : Measure ℂ) ((⊤ : Opens 
 
 variable {a : Lp (EuclideanSpace ℝ (Fin 4)) ∞ μ⊤}
 
-/-- A bound `‖y‖₂² ≤ 4 ‖T y‖₂²` for a bounded operator `T` on `H¹(ℂ)⁴` holds everywhere once it
-holds on fields of test functions. -/
+/-- A bound $`\|y\|_2^2 \le 4 \|T y\|_2^2` for a bounded operator {lean}`T` on $`H^1(\mathbb{C})^4`
+holds everywhere once it holds on fields of test functions. -/
 private theorem norm_sobolevFieldValues_sq_le_four_mul_of_testFunction
     (T : (Fin 4 → W1p (volume : Measure ℂ) ⊤ 2) →L[ℝ] Lp (EuclideanSpace ℝ (Fin 4)) 2 μ⊤)
     (hT : ∀ φ : Fin 4 → 𝓓((⊤ : Opens ℂ), ℝ),
@@ -96,7 +102,7 @@ private theorem coe_testSchwartzField (φ : Fin 4 → 𝓓((⊤ : Opens ℂ), �
     ⇑(testSchwartzField φ) = testField φ :=
   funext (HasCompactSupport.toSchwartzMap_toFun _ _)
 
-/-- The squared `L²` norm of a field of test functions is the integral of its squared norm. -/
+/-- The squared $`L^2` norm of a field of test functions is the integral of its squared norm. -/
 private theorem norm_sobolevFieldValues_ofTestFunctionₗ_sq (φ : Fin 4 → 𝓓((⊤ : Opens ℂ), ℝ)) :
     ‖sobolevFieldValues (fun j ↦ W1p.ofTestFunctionₗ volume ⊤ 2 (φ j))‖ ^ 2 =
       ∫ z, ‖testSchwartzField φ z‖ ^ 2 := by
@@ -104,8 +110,8 @@ private theorem norm_sobolevFieldValues_ofTestFunctionₗ_sq (φ : Fin 4 → �
     coe_testSchwartzField]
   simp only [Opens.coe_top, Measure.restrict_univ]
 
-/-- **The vacuum lower bound for `L₀` on `H¹`.** At an `L∞` class `a` of the vacuum,
-`‖y‖²_{L²} ≤ 4 ‖L₀ y‖²_{L²}` for every `y ∈ H¹(ℂ)⁴`. -/
+/-- *The vacuum lower bound for $`L_0` on $`H^1`.* At an $`L^\infty` class {lean}`a` of the vacuum,
+$`\|y\|^2_{L^2} \le 4 \|L_0 y\|^2_{L^2}` for every $`y \in H^1(\mathbb{C})^4`. -/
 theorem norm_sobolevFieldValues_sq_le_four_mul_norm_sobolevGaugeFixedOperator_sq
     (ha : a =ᵐ[μ⊤] vacuumField) (y : Fin 4 → W1p (volume : Measure ℂ) ⊤ 2) :
     ‖sobolevFieldValues y‖ ^ 2 ≤ 4 * ‖sobolevGaugeFixedOperator a y‖ ^ 2 := by
@@ -117,8 +123,8 @@ theorem norm_sobolevFieldValues_sq_le_four_mul_norm_sobolevGaugeFixedOperator_sq
   simp only [Opens.coe_top, Measure.restrict_univ, gaugeFixedOperator_vacuumField]
   exact integral_norm_sq_le_four_mul_integral_norm_sq_vacuumOperator (μ := volume) _
 
-/-- **The vacuum lower bound for `L₀*` on `H¹`.** At an `L∞` class `a` of the vacuum,
-`‖η‖²_{L²} ≤ 4 ‖L₀* η‖²_{L²}` for every `η ∈ H¹(ℂ)⁴`. -/
+/-- *The vacuum lower bound for $`L_0^*` on $`H^1`.* At an $`L^\infty` class {lean}`a` of the
+vacuum, $`\|\eta\|^2_{L^2} \le 4 \|L_0^* \eta\|^2_{L^2}` for every $`\eta \in H^1(\mathbb{C})^4`. -/
 theorem norm_sobolevFieldValues_sq_le_four_mul_norm_sobolevGaugeFixedAdjoint_sq
     (ha : a =ᵐ[μ⊤] vacuumField) (η : Fin 4 → W1p (volume : Measure ℂ) ⊤ 2) :
     ‖sobolevFieldValues η‖ ^ 2 ≤ 4 * ‖sobolevGaugeFixedAdjoint a η‖ ^ 2 := by
@@ -130,7 +136,7 @@ theorem norm_sobolevFieldValues_sq_le_four_mul_norm_sobolevGaugeFixedAdjoint_sq
   simp only [Opens.coe_top, Measure.restrict_univ, gaugeFixedAdjoint_vacuumField]
   exact integral_norm_sq_le_four_mul_integral_norm_sq_vacuumAdjoint (μ := volume) _
 
-/-- **The realization of `L₀` on `H¹` is injective** at an `L∞` class of the vacuum. -/
+/-- *The realization of $`L_0` on $`H^1` is injective* at an $`L^\infty` class of the vacuum. -/
 theorem injective_sobolevGaugeFixedOperator_of_ae_eq_vacuumField (ha : a =ᵐ[μ⊤] vacuumField) :
     Function.Injective (sobolevGaugeFixedOperator a) := by
   refine (injective_iff_map_eq_zero _).2 fun y hy ↦ sobolevFieldValues_injective ?_
@@ -139,9 +145,9 @@ theorem injective_sobolevGaugeFixedOperator_of_ae_eq_vacuumField (ha : a =ᵐ[μ
   rw [map_zero, ← norm_eq_zero]
   nlinarith [norm_nonneg (sobolevFieldValues y)]
 
-/-- **The realization of `L₀` on `H¹` is invertible** at an `L∞` class `a` of the vacuum: it is an
-isomorphism `H¹(ℂ)⁴ ≃ L²(ℂ; ℝ⁴)`. It is injective by the vacuum lower bound, and onto as at every
-vortex with `|α| → 1`. -/
+/-- *The realization of $`L_0` on $`H^1` is invertible* at an $`L^\infty` class {lean}`a` of the
+vacuum: it is an isomorphism $`H^1(\mathbb{C})^4 \simeq L^2(\mathbb{C}; \mathbb{R}^4)`. It is
+injective by the vacuum lower bound, and onto as at every vortex with $`|\alpha| \to 1`. -/
 theorem isInvertible_sobolevGaugeFixedOperator_of_ae_eq_vacuumField (ha : a =ᵐ[μ⊤] vacuumField) :
     (sobolevGaugeFixedOperator a).IsInvertible :=
   ContinuousLinearMap.isInvertible_iff_bijective.2
@@ -149,9 +155,10 @@ theorem isInvertible_sobolevGaugeFixedOperator_of_ae_eq_vacuumField (ha : a =ᵐ
       sobolevGaugeFixedOperator_surjective contDiff_vacuumField equation_vacuumField
         tendsto_normSq_vacuumField ha⟩
 
-/-- **The realization of `L₀*` on `H¹` is invertible** at an `L∞` class `a` of the vacuum: it is
-an isomorphism `H¹(ℂ)⁴ ≃ L²(ℂ; ℝ⁴)`. It is injective as at every vortex with `|α| → 1`, and its
-range is the orthogonal complement of the values of the kernel of `L₀`, which is zero. -/
+/-- *The realization of $`L_0^*` on $`H^1` is invertible* at an $`L^\infty` class {lean}`a` of the
+vacuum: it is an isomorphism $`H^1(\mathbb{C})^4 \simeq L^2(\mathbb{C}; \mathbb{R}^4)`. It is
+injective as at every vortex with $`|\alpha| \to 1`, and its range is the orthogonal complement of
+the values of the kernel of $`L_0`, which is zero. -/
 theorem isInvertible_sobolevGaugeFixedAdjoint_of_ae_eq_vacuumField (ha : a =ᵐ[μ⊤] vacuumField) :
     (sobolevGaugeFixedAdjoint a).IsInvertible := by
   refine ContinuousLinearMap.isInvertible_iff_bijective.2

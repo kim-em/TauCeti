@@ -16,39 +16,50 @@ import TauCeti.Analysis.Complex.SlitPlane
 import TauCeti.Analysis.Normed.Group.Basic
 import TauCeti.Analysis.SpecialFunctions.Complex.Arg
 import TauCeti.Analysis.Sobolev.BesselPotential.ChangeOfVariables
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Isometries of the plane acting on the affine field space of framed vortices
 
 The orientation-preserving isometries of the plane act on plane-vortex fields by pullback
-(`TauCeti.Vortex.translateField`, `TauCeti.Vortex.rotateField`). This file shows that, after a
-gauge transformation fixing the framing at infinity, they preserve the affine Sobolev space
-`A_m^k = x_m + H^k` of framed degree-`m` fields (`TauCeti.Vortex.framedFieldSpace`), for every
-natural order `k`. The direction `H^k` is invariant under translations and rotations
-(`translateField_mem_sobolevFields_natCast`, `rotateField_mem_sobolevFields`), so the
-question is whether the transformed reference field `x_m` stays in `A_m^k`.
+({name}`TauCeti.Vortex.translateField`, {name}`TauCeti.Vortex.rotateField`). This file shows that,
+after a gauge transformation fixing the framing at infinity, they preserve the affine Sobolev space
+$`A_m^k = x_m + H^k` of framed degree-$`m` fields ({name}`TauCeti.Vortex.framedFieldSpace`), for
+every natural order $`k`. The direction $`H^k` is invariant under translations and rotations
+({forward (full := TauCeti.Vortex.translateField_mem_sobolevFields_natCast)}`translateField_mem_sobolevFields_natCast`,
+{forward (full := TauCeti.Vortex.rotateField_mem_sobolevFields)}`rotateField_mem_sobolevFields`), so
+the question is whether the transformed reference field $`x_m` stays in $`A_m^k`.
 
-* **Rotations.** The reference field is rotation-equivariant up to the constant line-frame gauge
-  `u^(-m)`: `u^(-m) · R_u x_m = x_m` (`gaugeTransform_rotateField_referenceField`). Hence
-  `x ↦ u^(-m) · R_u x` preserves `A_m^k` (`gaugeTransform_rotateField_mem_framedFieldSpace`).
-* **Translations.** For `m ≥ 1` and `a ≠ 0` the translated reference section
-  `((z + a) / |z + a|)^m` differs from `(z / |z|)^m` by a term decaying only like `1 / |z|`, which
-  is not square integrable on the plane, so a gauge is needed. The **translation gauge**
-  `g_a = translationGauge m a` is a smooth circle-valued map with
-  `g_a(z) ((z + a) / |z + a|)^m = (z / |z|)^m` outside a disc (`coe_translationGauge_mul_pow`), and
-  `g_a = 1` near the disc `|z| ≤ |a|` (`translationGauge_eq_one`). It tends to `1` at infinity, so
-  it is a smooth framed gauge (`translationGauge_mem_framedGaugeGroup`). Its logarithmic derivative
-  is `m (dθ_z - dθ_(z + a))` outside the disc (`gaugeForm_translationGauge_apply`). It carries the
-  translated reference field to `x_m` outside a disc, so `x ↦ g_a · T_a x` preserves `A_m^k`
-  (`gaugeTransform_translationGauge_translateField_mem_framedFieldSpace`).
+* *Rotations.* The reference field is rotation-equivariant up to the constant line-frame gauge
+  $`u^{-m}`: $`u^{-m} \cdot R_u x_m = x_m`
+  ({forward (full := TauCeti.Vortex.gaugeTransform_rotateField_referenceField)}`gaugeTransform_rotateField_referenceField`).
+  Hence $`x \mapsto u^{-m} \cdot R_u x` preserves $`A_m^k`
+  ({forward (full := TauCeti.Vortex.gaugeTransform_rotateField_mem_framedFieldSpace)}`gaugeTransform_rotateField_mem_framedFieldSpace`).
+* *Translations.* For $`m \ge 1` and $`a \ne 0` the translated reference section
+  $`((z + a) / |z + a|)^m` differs from $`(z / |z|)^m` by a term decaying only like $`1 / |z|`,
+  which is not square integrable on the plane, so a gauge is needed. The *translation gauge*
+  $`g_a = \operatorname{translationGauge}(m, a)` is a smooth circle-valued map with
+  $`g_a(z) ((z + a) / |z + a|)^m = (z / |z|)^m` outside a disc
+  ({forward (full := TauCeti.Vortex.coe_translationGauge_mul_pow)}`coe_translationGauge_mul_pow`),
+  and $`g_a = 1` near the disc $`|z| \le |a|`
+  ({forward (full := TauCeti.Vortex.translationGauge_eq_one)}`translationGauge_eq_one`). It tends to
+  $`1` at infinity, so it is a smooth framed gauge
+  ({forward (full := TauCeti.Vortex.translationGauge_mem_framedGaugeGroup)}`translationGauge_mem_framedGaugeGroup`).
+  Its logarithmic derivative is $`m (d\theta_z - d\theta_{z + a})` outside the disc
+  ({forward (full := TauCeti.Vortex.gaugeForm_translationGauge_apply)}`gaugeForm_translationGauge_apply`).
+  It carries the translated reference field to $`x_m` outside a disc, so
+  $`x \mapsto g_a \cdot T_a x` preserves $`A_m^k`
+  ({forward (full := TauCeti.Vortex.gaugeTransform_translationGauge_translateField_mem_framedFieldSpace)}`gaugeTransform_translationGauge_translateField_mem_framedFieldSpace`).
 
-The gauge `g_a` has bounded derivatives of every order
-(`exists_norm_iteratedFDeriv_translationGauge_le`), so it acts on `H^k`
-(`TauCeti.Vortex.gaugeLinearAction_mem_sobolevFields_natCast`).
+The gauge $`g_a` has bounded derivatives of every order
+({forward (full := TauCeti.Vortex.exists_norm_iteratedFDeriv_translationGauge_le)}`exists_norm_iteratedFDeriv_translationGauge_le`),
+so it acts on $`H^k` ({name}`TauCeti.Vortex.gaugeLinearAction_mem_sobolevFields_natCast`).
 
 ## References
 
-* A. Jaffe and C. H. Taubes, *Vortices and Monopoles*, Progress in Physics 2, Birkhäuser, 1980,
+* A. Jaffe and C. H. Taubes, _Vortices and Monopoles_, Progress in Physics 2, Birkhäuser, 1980,
   Chapter III.
 -/
 
@@ -99,8 +110,8 @@ theorem rotateField_mem_sobolevFields (u : Circle) {s : ℝ}
 
 /-! ### Rotations and the line frame -/
 
-/-- **The reference field is rotation-equivariant up to the line frame.** Rotating the reference
-field by `u` and applying the constant gauge `u^(-m)` returns the reference field. -/
+/-- *The reference field is rotation-equivariant up to the line frame.* Rotating the reference
+field by {lean}`u` and applying the constant gauge $`u^{-m}` returns the reference field. -/
 theorem gaugeTransform_rotateField_referenceField (f : ContDiffBump (0 : ℝ)) (m : ℕ)
     (u : Circle) :
     gaugeTransform (fun _ ↦ u⁻¹ ^ m) (rotateField u (referenceField f m)) =
@@ -135,8 +146,9 @@ theorem gaugeTransform_rotateField_referenceField (f : ContDiffBump (0 : ℝ)) (
       sectionValue_referenceField, referenceSection_mul f m hu]
     simp [← mul_assoc]
 
-/-- **Rotations act on `A_m^k`.** For a framed degree-`m` field `x ∈ A_m^k` and a rotation `u`,
-the rotated field followed by the constant line-frame gauge `u^(-m)` lies in `A_m^k`. -/
+/-- *Rotations act on $`A_m^k`.* For a framed degree-{lean}`m` field $`x \in A_m^k` and a rotation
+{lean}`u`, the rotated field followed by the constant line-frame gauge $`u^{-m}` lies in $`A_m^k`.
+-/
 theorem gaugeTransform_rotateField_mem_framedFieldSpace {f : ContDiffBump (0 : ℝ)} {m k : ℕ}
     (u : Circle) {x : ℂ → EuclideanSpace ℝ (Fin 4)} (hx : x ∈ framedFieldSpace f m k) :
     gaugeTransform (fun _ ↦ u⁻¹ ^ m) (rotateField u x) ∈ framedFieldSpace f m k := by
@@ -162,22 +174,22 @@ theorem gaugeTransform_rotateField_mem_framedFieldSpace {f : ContDiffBump (0 : �
 
 /-! ### Translations and the translation gauge -/
 
-/-- The phase of the translation gauge: `-m arg (1 + a / z)` where `‖z‖² ≥ ‖a‖² + 2`, cut off
-smoothly to zero where `‖z‖² ≤ ‖a‖² + 1`, a neighbourhood of the disc on which `1 + a / z` can
-leave the slit plane. -/
+/-- The phase of the translation gauge: $`-m \arg(1 + a / z)` where $`\|z\|^2 \ge \|a\|^2 + 2`, cut
+off smoothly to zero where $`\|z\|^2 \le \|a\|^2 + 1`, a neighbourhood of the disc on which
+$`1 + a / z` can leave the slit plane. -/
 private def translationPhase (m : ℕ) (a z : ℂ) : ℝ :=
   -(m * Real.smoothTransition (‖z‖ ^ 2 - ‖a‖ ^ 2 - 1) * arg (1 + a / z))
 
-/-- **The translation gauge** of degree `m` and vector `a`: the smooth circle-valued gauge
-`exp (-i m χ(z) arg (1 + a / z))`, where the cutoff `χ` vanishes where `‖z‖² ≤ ‖a‖² + 1` and equals
-one where `‖z‖² ≥ ‖a‖² + 2`. Outside a disc it carries `((z + a) / ‖z + a‖) ^ m` to `(z / ‖z‖) ^ m`
-(`coe_translationGauge_mul_pow`), and it tends to `1` at infinity
-(`translationGauge_mem_framedGaugeGroup`). -/
+/-- *The translation gauge* of degree {lean}`m` and vector {lean}`a`: the smooth circle-valued gauge
+$`\exp (-i m \chi(z) \arg (1 + a / z))`, where the cutoff $`\chi` vanishes where
+$`\|z\|^2 \le \|a\|^2 + 1` and equals one where $`\|z\|^2 \ge \|a\|^2 + 2`. Outside a disc it
+carries $`((z + a) / \|z + a\|)^m` to $`(z / \|z\|)^m` ({forward}`coe_translationGauge_mul_pow`),
+and it tends to $`1` at infinity ({forward}`translationGauge_mem_framedGaugeGroup`). -/
 def translationGauge (m : ℕ) (a z : ℂ) : Circle :=
   Circle.exp (translationPhase m a z)
 
-/-- Where the cutoff of the translation phase can be nonzero, `‖a‖ < ‖z‖`, so `z` and `z + a` are
-nonzero. -/
+/-- Where the cutoff of the translation phase can be nonzero, $`\|a\| < \|z\|`, so {lean}`z` and
+$`z + a` are nonzero. -/
 private theorem norm_lt_of_sq_add_one_le {a z : ℂ} (hz : ‖a‖ ^ 2 + 1 ≤ ‖z‖ ^ 2) :
     ‖a‖ < ‖z‖ ∧ z ≠ 0 ∧ z + a ≠ 0 := by
   have hza : ‖a‖ < ‖z‖ := lt_of_pow_lt_pow_left₀ 2 (norm_nonneg z) (by linarith)
@@ -227,12 +239,12 @@ private theorem tendsto_translationPhase (m : ℕ) (a : ℂ) :
   rw [Real.norm_of_nonneg h₀, mul_assoc]
   exact mul_le_mul_of_nonneg_left (mul_le_of_le_one_left (norm_nonneg _) h₁) (Nat.cast_nonneg m)
 
-/-- **The translation gauge is a smooth framed gauge.** -/
+/-- *The translation gauge is a smooth framed gauge.* -/
 theorem translationGauge_mem_framedGaugeGroup (m : ℕ) (a : ℂ) :
     translationGauge m a ∈ framedGaugeGroup :=
   exp_mem_framedGaugeGroup (contDiff_translationPhase m a) (tendsto_translationPhase m a)
 
-/-- The translation gauge is trivial where `‖z‖² ≤ ‖a‖² + 1`. -/
+/-- The translation gauge is trivial where $`\|z\|^2 \le \|a\|^2 + 1`. -/
 theorem translationGauge_eq_one {m : ℕ} {a z : ℂ} (hz : ‖z‖ ^ 2 ≤ ‖a‖ ^ 2 + 1) :
     translationGauge m a z = 1 := by
   have h : ‖z‖ ^ 2 - ‖a‖ ^ 2 - 1 ≤ 0 := by linarith
@@ -250,14 +262,14 @@ theorem translationGauge_zero_right (m : ℕ) : translationGauge m 0 = 1 := by
   funext z
   simp [translationGauge, translationPhase]
 
-/-- Where `‖z‖² ≥ ‖a‖² + 2`, the cutoff of the translation phase is inactive. -/
+/-- Where $`\|z\|^2 \ge \|a\|^2 + 2`, the cutoff of the translation phase is inactive. -/
 private theorem translationPhase_eq {m : ℕ} {a z : ℂ} (hz : ‖a‖ ^ 2 + 2 ≤ ‖z‖ ^ 2) :
     translationPhase m a z = -(m * arg (1 + a / z)) := by
   rw [translationPhase, Real.smoothTransition.one_of_one_le (by linarith), mul_one]
 
-/-- **The translation gauge outside a disc.** Where `‖z‖² ≥ ‖a‖² + 2`, the translation gauge
-carries the translated winding phase `((z + a) / ‖z + a‖) ^ m` to the winding phase
-`(z / ‖z‖) ^ m`. -/
+/-- *The translation gauge outside a disc.* Where $`\|z\|^2 \ge \|a\|^2 + 2`, the translation gauge
+carries the translated winding phase $`((z + a) / \|z + a\|)^m` to the winding phase
+$`(z / \|z\|)^m`. -/
 theorem coe_translationGauge_mul_pow {m : ℕ} {a z : ℂ} (hz : ‖a‖ ^ 2 + 2 ≤ ‖z‖ ^ 2) :
     (translationGauge m a z : ℂ) * ((z + a) / ‖z + a‖) ^ m = (z / ‖z‖) ^ m := by
   obtain ⟨-, hz0, hza0⟩ := norm_lt_of_sq_add_one_le (a := a) (z := z) (by linarith)
@@ -277,9 +289,9 @@ theorem coe_translationGauge_mul_pow {m : ℕ} {a z : ℂ} (hz : ‖a‖ ^ 2 + 2
   congr 1
   field_simp
 
-/-- **The logarithmic derivative of the translation gauge.** Where `‖z‖² > ‖a‖² + 2`, the real
-one-form `Im (g⁻¹ dg)` of the translation gauge is `m (dθ_z - dθ_(z + a))`, where
-`dθ_z (v) = Im (v / z)`. -/
+/-- *The logarithmic derivative of the translation gauge.* Where $`\|z\|^2 > \|a\|^2 + 2`, the real
+one-form $`\operatorname{Im}(g^{-1}(dg))` of the translation gauge is
+$`m (d\theta_z - d\theta_{z + a})`, where $`d\theta_z(v) = \operatorname{Im}(v / z)`. -/
 theorem gaugeForm_translationGauge_apply {m : ℕ} {a z : ℂ} (hz : ‖a‖ ^ 2 + 2 < ‖z‖ ^ 2)
     (v : ℂ) :
     gaugeForm (translationGauge m a) z v = m * ((v / z).im - (v / (z + a)).im) := by
@@ -308,9 +320,9 @@ theorem gaugeForm_translationGauge_apply {m : ℕ} {a z : ℂ} (hz : ‖a‖ ^ 2
   simp only [sub_im]
   ring
 
-/-- Points of norm greater than `2 ‖a‖ + r + 2` lie, together with their translates by `a`, in
-the region where the reference field of a cutoff with outer radius `r` and the translation gauge
-have their exact exterior form. -/
+/-- Points of norm greater than $`2 \|a\| + r + 2` lie, together with their translates by {lean}`a`,
+in the region where the reference field of a cutoff with outer radius {lean}`r` and the translation
+gauge have their exact exterior form. -/
 private theorem exterior_of_lt_norm {a z : ℂ} {r : ℝ} (hr : 0 < r)
     (hz : 2 * ‖a‖ + r + 2 < ‖z‖) :
     ‖a‖ ^ 2 + 2 < ‖z‖ ^ 2 ∧ r ≤ ‖z‖ ^ 2 ∧ r ≤ ‖z + a‖ ^ 2 := by
@@ -320,7 +332,7 @@ private theorem exterior_of_lt_norm {a z : ℂ} {r : ℝ} (hr : 0 < r)
   refine ⟨by nlinarith, by nlinarith, ?_⟩
   nlinarith
 
-/-- **Bounded derivatives of the translation gauge.** Every iterated derivative of the translation
+/-- *Bounded derivatives of the translation gauge.* Every iterated derivative of the translation
 gauge is bounded on the whole plane: outside a disc it is the product of the winding phase and the
 conjugate of its translate. -/
 theorem exists_norm_iteratedFDeriv_translationGauge_le (m : ℕ) (a : ℂ) (n : ℕ) :
@@ -397,8 +409,8 @@ private theorem hasCompactSupport_gaugeTransform_translationGauge_translateField
   rw [Pi.sub_apply, gaugeTransform_translationGauge_translateField_referenceField_apply f m a hz,
     sub_self]
 
-/-- **Translations act on `A_m^k`.** For a framed degree-`m` field `x ∈ A_m^k` and a vector `a`,
-the translated field followed by the translation gauge lies in `A_m^k`. -/
+/-- *Translations act on $`A_m^k`.* For a framed degree-{lean}`m` field $`x \in A_m^k` and a vector
+{lean}`a`, the translated field followed by the translation gauge lies in $`A_m^k`. -/
 theorem gaugeTransform_translationGauge_translateField_mem_framedFieldSpace
     {f : ContDiffBump (0 : ℝ)} {m k : ℕ} (a : ℂ) {x : ℂ → EuclideanSpace ℝ (Fin 4)}
     (hx : x ∈ framedFieldSpace f m k) :

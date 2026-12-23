@@ -18,69 +18,77 @@ import TauCeti.Analysis.PDE.Schrodinger.Dispersive
 import TauCeti.Analysis.SpecialFunctions.JapaneseBracket.Basic
 import TauCeti.Analysis.SpecialFunctions.Pow.Bounds
 import TauCeti.MeasureTheory.Function.Lp.Linfty.Algebra
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The dispersive estimate for frequency-localized half-wave propagators
 
-On a finite-dimensional real inner product space `E` of dimension `n`, the half-wave
-propagator `W₊(t) = exp(itD)`, `D = √(-Δ)`, is the Fourier multiplier with symbol
-`exp(2πit‖ξ‖)` (`TauCeti.halfWavePropagator`). It is not bounded from `L¹` to `L^∞`, but on
-functions whose frequencies lie in an annulus it disperses at the rate `(n - 1)/2`: for `ψ`
-smooth, compactly supported and vanishing near the origin,
+On a finite-dimensional real inner product space $`E` of dimension $`n`, the half-wave propagator
+$`W_+(t) = \exp(itD)`, $`D = \sqrt{-\Delta}`, is the Fourier multiplier with symbol
+$`\exp(2\pi i t \|\xi\|)` ({name}`TauCeti.halfWavePropagator`). It is not bounded from $`L^1` to
+$`L^{\infty}`, but on functions whose frequencies lie in an annulus it disperses at the rate
+$`(n - 1)/2`: for $`\psi` smooth, compactly supported and vanishing near the origin,
 
-`|𝓕⁻ (exp(2πit‖·‖) ψ) (x)| ≤ C (1 + |t|)^(-(n - 1)/2)`
+$`|\mathcal{F}^- (\exp(2\pi i t \|\cdot\|) \psi)(x)| \le C (1 + |t|)^{-(n - 1)/2}`
 
-(`TauCeti.exists_norm_fourierInv_phaseSymbol_sqrtNegLaplacianSymbol_mul_le`). Rescaling to the
-dilates `ψ (2^{-j} ·)`, supported where `‖ξ‖ ≈ 2^j`, gives the kernel bound
-`C 2^{jn} (1 + 2^j |t|)^(-(n - 1)/2)` uniformly in `j ∈ ℤ`, and with it the dispersive estimate
+({forward}`TauCeti.exists_norm_fourierInv_phaseSymbol_sqrtNegLaplacianSymbol_mul_le`). Rescaling to
+the dilates $`\psi (2^{-j} \cdot)`, supported where $`\|\xi\| \approx 2^j`, gives the kernel bound
+$`C 2^{jn} (1 + 2^j |t|)^{-(n - 1)/2}` uniformly in $`j \in \mathbb{Z}`, and with it the dispersive
+estimate
 
-`‖W₊(t) Pⱼ f‖_∞ ≤ C 2^{jn} (1 + 2^j |t|)^(-(n - 1)/2) ‖f‖₁`
+$`\|W_+(t) P_j f\|_\infty \le C 2^{jn} (1 + 2^j |t|)^{-(n - 1)/2} \|f\|_1`
 
-for the propagators localized by the multipliers `Pⱼ` with these symbols, the decay that drives
-the wave Strichartz estimates. The Littlewood–Paley cutoffs `ψⱼ` are the dilates of `ψ₀`. No
-bound for the unlocalized propagator is claimed: its kernel is not a function.
+for the propagators localized by the multipliers $`P_j` with these symbols, the decay that drives
+the wave Strichartz estimates. The Littlewood–Paley cutoffs $`\psi_j` are the dilates of $`\psi_0`.
+No bound for the unlocalized propagator is claimed: its kernel is not a function.
 
 ## The argument
 
 Rather than applying stationary phase on the sphere, we subordinate the wave phase to the
-Schrödinger phases. Let `ρ` be a smooth cutoff, supported in `(0, ∞)` and equal to `1` at
-`‖ξ‖²` for every `ξ` in the support of `ψ`. Then `G_t(u) = exp(2πit√u) ρ(u)` is a Schwartz
-function of `u`, and Fourier inversion gives, on the support of `ψ`,
+Schrödinger phases. Let $`\rho` be a smooth cutoff, supported in $`(0, \infty)` and equal to $`1` at
+$`\|\xi\|^2` for every $`\xi` in the support of $`\psi`. Then
+$`G_t(u) = \exp(2\pi i t \sqrt{u}) \rho(u)` is a Schwartz function of $`u`, and Fourier inversion
+gives, on the support of $`\psi`,
 
-`exp(2πit‖ξ‖) = ∫ 𝓕 G_t (s) exp(2πis‖ξ‖²) ds`.
+$`\exp(2\pi i t \|\xi\|) = \int \mathcal{F} G_t (s) \exp(2\pi i s \|\xi\|^2) \, ds`.
 
-So the kernel is `∫ 𝓕 G_t (s) S_s(x) ds`, where `S_s(x) = ∫ exp(2πi (⟪ξ, x⟫ + s‖ξ‖²)) ψ(ξ) dξ` is
-the Schrödinger evolution of `𝓕⁻ ψ` at time `-s/2π`. It is bounded by `‖ψ‖₁` and, by the
-Schrödinger dispersive estimate, by `(2|s|)^(-n/2) ‖𝓕⁻ ψ‖₁`. After the substitution `u = r²`,
-`𝓕 G_t (s) = ∫ exp(2πi (t r - s r²)) a(r) dr`, where `a(r) = 2r ρ(r²)` for `r > 0` and
-`a(r) = 0` for `r ≤ 0`. This is a one-dimensional
-Schrödinger evolution, so `|𝓕 G_t (s)| ≤ (2|s|)^(-1/2) ‖𝓕⁻ a‖₁`. When `|s| ≪ |t|` its phase
-is non-stationary on the support of `a`, so `𝓕 G_t (s) = O(|t|^(-N))`
-(`TauCeti.exists_norm_integral_cexp_mul_le_of_mul_abs_le`). The region `|s| ≳ |t|` contributes
-`∫_{|s| ≳ |t|} |s|^(-(n+1)/2) ds ≈ |t|^(-(n-1)/2)`; the region `|s| ≲ |t|` contributes
-`O(|t|^(1-N))`.
+So the kernel is $`\int \mathcal{F} G_t (s) S_s(x) \, ds`, where
+$`S_s(x) = \int \exp(2\pi i (\langle \xi, x \rangle + s \|\xi\|^2)) \psi(\xi) \, d\xi` is the
+Schrödinger evolution of $`\mathcal{F}^- \psi` at time $`-s/2\pi`. It is bounded by $`\|\psi\|_1`
+and, by the Schrödinger dispersive estimate, by $`(2|s|)^{-n/2} \|\mathcal{F}^- \psi\|_1`. After the
+substitution $`u = r^2`, $`\mathcal{F} G_t (s) = \int \exp(2\pi i (t r - s r^2)) a(r) \, dr`, where
+$`a(r) = 2r \rho(r^2)` for $`r > 0` and $`a(r) = 0` for $`r \le 0`. This is a one-dimensional
+Schrödinger evolution, so $`|\mathcal{F} G_t (s)| \le (2|s|)^{-1/2} \|\mathcal{F}^- a\|_1`. When
+$`|s| \ll |t|` its phase is non-stationary on the support of $`a`, so
+$`\mathcal{F} G_t (s) = O(|t|^{-N})`
+({name}`TauCeti.exists_norm_integral_cexp_mul_le_of_mul_abs_le`). The region $`|s| \gtrsim |t|`
+contributes $`\int_{|s| \gtrsim |t|} |s|^{-(n+1)/2} \, ds \approx |t|^{-(n-1)/2}`; the region
+$`|s| \lesssim |t|` contributes $`O(|t|^{1-N})`.
 
 ## Main declarations
 
-* `TauCeti.exists_norm_fourierInv_phaseSymbol_sqrtNegLaplacianSymbol_mul_le`: the dispersive
-  kernel bound for one frequency cutoff vanishing near the origin.
-* `TauCeti.exists_norm_fourierInv_phaseSymbol_sqrtNegLaplacianSymbol_mul_inv_smul_le`: the same
-  bound for the cutoff rescaled to frequency `c`, `C cⁿ (1 + c |t|)^(-(n - 1)/2)` uniformly in
-  `c > 0`.
-* `TauCeti.exists_eLpNorm_halfWavePropagator_fourierMultiplierCLM_le`: the `L¹ → L^∞` dispersive
-  estimate for `W₊(t)` localized by a multiplier with symbol `ψ (2^{-j} ·)`.
-* `TauCeti.exists_eLpNorm_halfWavePropagator_comp_fourierMultiplierCLM_apply_adjoint_le_top`: the
-  same estimate for the time pairings `U(s) U(t)*` of `U(t) = W₊(t) Pⱼ`, which are `W₊(s - t)`
-  localized by the symbol `m • star m` of `Pⱼ Pⱼ*`, the dilate of `|ψ|²`
-  (`MeasureTheory.Lp.smul_star_ae_eq_mul_star`).
-* `ContDiffBump.exists_norm_fourierInv_phaseSymbol_sqrtNegLaplacianSymbol_mul_littlewoodPaley_le`:
-  the kernel bound for the dyadic cutoffs, `C 2^{jn} (1 + 2^j |t|)^(-(n - 1)/2)`.
-* `ContDiffBump.exists_eLpNorm_halfWavePropagator_fourierMultiplierCLM_littlewoodPaley_le`: the
-  `L¹ → L^∞` dispersive estimate for `W₊(t) Pⱼ`.
+* {forward}`TauCeti.exists_norm_fourierInv_phaseSymbol_sqrtNegLaplacianSymbol_mul_le`: the
+  dispersive kernel bound for one frequency cutoff vanishing near the origin.
+* {forward}`TauCeti.exists_norm_fourierInv_phaseSymbol_sqrtNegLaplacianSymbol_mul_inv_smul_le`: the
+  same bound for the cutoff rescaled to frequency $`c`, $`C c^n (1 + c |t|)^{-(n - 1)/2}` uniformly
+  in $`c > 0`.
+* {forward}`TauCeti.exists_eLpNorm_halfWavePropagator_fourierMultiplierCLM_le`: the
+  $`L^1 \to L^{\infty}` dispersive estimate for $`W_+(t)` localized by a multiplier with symbol
+  $`\psi (2^{-j} \cdot)`.
+* {forward}`TauCeti.exists_eLpNorm_halfWavePropagator_comp_fourierMultiplierCLM_apply_adjoint_le_top`:
+  the same estimate for the time pairings $`U(s) U(t)^*` of $`U(t) = W_+(t) P_j`, which are
+  $`W_+(s - t)` localized by the symbol $`m \cdot \operatorname{star}(m)` of $`P_j P_j^*`, the
+  dilate of $`|\psi|^2` ({name}`MeasureTheory.Lp.smul_star_ae_eq_mul_star`).
+* {forward}`ContDiffBump.exists_norm_fourierInv_phaseSymbol_sqrtNegLaplacianSymbol_mul_littlewoodPaley_le`:
+  the kernel bound for the dyadic cutoffs, $`C 2^{jn} (1 + 2^j |t|)^{-(n - 1)/2}`.
+* {forward}`ContDiffBump.exists_eLpNorm_halfWavePropagator_fourierMultiplierCLM_littlewoodPaley_le`:
+  the $`L^1 \to L^{\infty}` dispersive estimate for $`W_+(t) P_j`.
 
 ## References
 
-* T. Tao, *Nonlinear Dispersive Equations: Local and Global Analysis*, CBMS Regional Conference
+* T. Tao, _Nonlinear Dispersive Equations: Local and Global Analysis_, CBMS Regional Conference
   Series in Mathematics 106, AMS, 2006, Section 2.2.
 -/
 public section
@@ -96,19 +104,20 @@ namespace TauCeti
 variable {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E] [FiniteDimensional ℝ E]
   [MeasurableSpace E] [BorelSpace E]
 
-/-! ### The subordination of `exp(2πit‖ξ‖)` to `exp(2πis‖ξ‖²)` -/
+/-! ### The subordination of $`\exp(2\pi i t \|\xi\|)` to $`\exp(2\pi i s \|\xi\|^2)` -/
 
 section Subordination
 
 variable {ρ : ℝ → ℝ} {α β : ℝ}
 
-/-- The radial profile `u ↦ exp(2πi t √u) ρ(u)`, a smooth compactly supported function of
-`u = ‖ξ‖²` when `ρ` is supported in `[α, β]`, `α > 0`. -/
+/-- The radial profile $`u \mapsto \exp(2\pi i t \sqrt{u}) \rho(u)`, a smooth compactly supported
+function of $`u = \|\xi\|^2` when {lean}`ρ` is supported in $`[\alpha, \beta]`, $`\alpha > 0`. -/
 private def subordinator (ρ : ℝ → ℝ) (t u : ℝ) : ℂ :=
   cexp (((2 * π * t * √u : ℝ) : ℂ) * I) * ρ u
 
-/-- The amplitude `r ↦ 2r ρ(r²)` on `r > 0`, extended by zero: the Fourier transform of the
-subordinator is the oscillatory integral of this amplitude against `exp(2πi (t r - s r²))`. -/
+/-- The amplitude $`r \mapsto 2r \rho(r^2)` on $`r > 0`, extended by zero: the Fourier transform of
+the subordinator is the oscillatory integral of this amplitude against
+$`\exp(2\pi i (t r - s r^2))`. -/
 private def subordinatorAmplitude (ρ : ℝ → ℝ) (r : ℝ) : ℂ :=
   if 0 < r then ((2 * r * ρ (r ^ 2) : ℝ) : ℂ) else 0
 
@@ -165,7 +174,7 @@ private theorem tsupport_subordinatorAmplitude_subset (hρs : tsupport ρ ⊆ Ic
   · nlinarith [(sq_nonneg r).trans hβ]
   · nlinarith
 
-/-- The Fourier transform of the subordinator, after the substitution `u = r²`. -/
+/-- The Fourier transform of the subordinator, after the substitution $`u = r^2`. -/
 private theorem fourier_subordinator_eq (hα : 0 < α) (hρs : tsupport ρ ⊆ Icc α β) (t s : ℝ) :
     𝓕 (subordinator ρ t) s =
       ∫ r, cexp (((2 * π * (t * r - s * r ^ 2) : ℝ) : ℂ) * I) * subordinatorAmplitude ρ r := by
@@ -207,9 +216,10 @@ private theorem subordinator_eq_integral (hα : 0 < α) (hρ : ContDiff ℝ ∞ 
   rw [smul_eq_mul, real_inner_eq_re_inner ℝ, RCLike.inner_apply, conj_trivial, RCLike.re_to_real,
     mul_comm u s]
 
-/-- The subordination identity: on the support of `ψ`, `exp(2πit‖ξ‖)` is the superposition
-`∫ 𝓕 G_t (s) exp(2πis‖ξ‖²) ds` of Schrödinger phases, so the half-wave kernel is the
-superposition of the Schrödinger kernels with the weights `𝓕 G_t (s)`. -/
+/-- The subordination identity: on the support of {lean}`ψ`, $`\exp(2\pi i t \|\xi\|)` is the
+superposition $`\int \mathcal{F} G_t (s) \exp(2\pi i s \|\xi\|^2) \, ds` of Schrödinger phases, so
+the half-wave kernel is the superposition of the Schrödinger kernels with the weights
+$`\mathcal{F} G_t (s)`. -/
 private theorem fourierInv_phaseSymbol_mul_eq_integral {ψ : E → ℂ} (hα : 0 < α)
     (hρ : ContDiff ℝ ∞ ρ) (hρs : tsupport ρ ⊆ Icc α β)
     (hψρ : ∀ ξ ∈ tsupport ψ, ρ (‖ξ‖ ^ 2) = 1) (hψ : Continuous ψ) (hψi : Integrable ψ)
@@ -254,8 +264,8 @@ private theorem fourierInv_phaseSymbol_mul_eq_integral {ψ : E → ℂ} (hα : 0
   push_cast
   ring
 
-/-- The weights `𝓕 G_t (s)` obey the one-dimensional Schrödinger dispersive bound
-`|𝓕 G_t (s)| ≤ (2|s|)^(-1/2) ‖𝓕⁻ a‖₁`, uniformly in `t`. -/
+/-- The weights $`\mathcal{F} G_t (s)` obey the one-dimensional Schrödinger dispersive bound
+$`|\mathcal{F} G_t (s)| \le (2|s|)^{-1/2} \|\mathcal{F}^- a\|_1`, uniformly in {lean}`t`. -/
 private theorem norm_fourier_subordinator_le (hα : 0 < α) (hρ : ContDiff ℝ ∞ ρ)
     (hρs : tsupport ρ ⊆ Icc α β) (t : ℝ) {s : ℝ} (hs : s ≠ 0) :
     ‖𝓕 (subordinator ρ t) s‖ ≤
@@ -281,18 +291,19 @@ end Subordination
 
 /-! ### The kernel bound -/
 
-/-- The kernel of the localized half-wave propagator is bounded by `‖ψ‖₁` at all times. -/
+/-- The kernel of the localized half-wave propagator is bounded by $`\|\psi\|_1` at all times. -/
 private theorem norm_fourierInv_phaseSymbol_mul_le_integral_norm (ψ : E → ℂ) (t : ℝ) (x : E) :
     ‖𝓕⁻ (fun ξ ↦ phaseSymbol sqrtNegLaplacianSymbol t ξ * ψ ξ) x‖ ≤ ∫ ξ, ‖ψ ξ‖ := by
   rw [fourierInv_eq_fourier_neg]
   refine (norm_fourier_le_integral_norm _ _).trans_eq ?_
   simp
 
-/-- The large-time decay `|t|^(-(n - 1)/2)` of the localized half-wave kernel, `n ≥ 2`. The
-kernel is the superposition `∫ 𝓕 G_t (s) S_s(x) ds` of
-`fourierInv_phaseSymbol_mul_eq_integral`; `norm_integral_le_max_mul_rpow_sub_mul_integral`
-integrates the bounds on its integrand: `|S_s| ≤ ‖ψ‖₁` times non-stationary phase for `𝓕 G_t (s)`
-when `4R|s| ≤ |t|`, and the product of the two dispersive bounds otherwise. -/
+/-- The large-time decay $`|t|^{-(n - 1)/2}` of the localized half-wave kernel, $`n \ge 2`. The
+kernel is the superposition $`\int \mathcal{F} G_t (s) S_s(x) \, ds` of
+{name}`fourierInv_phaseSymbol_mul_eq_integral`;
+{name}`norm_integral_le_max_mul_rpow_sub_mul_integral` integrates the bounds on its integrand:
+$`|S_s| \le \|\psi\|_1` times non-stationary phase for $`\mathcal{F} G_t (s)` when $`4R|s| \le |t|`,
+and the product of the two dispersive bounds otherwise. -/
 private theorem exists_norm_fourierInv_phaseSymbol_mul_le_rpow {ψ : E → ℂ}
     (hψ : ContDiff ℝ ∞ ψ) (hψc : HasCompactSupport ψ) (hψ0 : (0 : E) ∉ tsupport ψ)
     (hE : 2 ≤ Module.finrank ℝ E) :
@@ -379,15 +390,16 @@ private theorem exists_norm_fourierInv_phaseSymbol_mul_le_rpow {ψ : E → ℂ}
     rw [show 1 - q = -(n - 1) / 2 by simp only [q]; ring]
     ring
 
-/-- **The dispersive bound for a frequency-localized half-wave kernel.** Let `E` have dimension
-`n` and let `ψ` be smooth, compactly supported and vanish near the origin. Then the kernel
-`𝓕⁻ (exp(2πit‖·‖) ψ)` of `W₊(t) = exp(itD)` localized by `ψ` satisfies
+/-- *The dispersive bound for a frequency-localized half-wave kernel.* Let {lean}`E` have dimension
+$`n` and let {lean}`ψ` be smooth, compactly supported and vanish near the origin. Then the kernel
+$`\mathcal{F}^- (\exp(2\pi i t \|\cdot\|) \psi)` of $`W_+(t) = \exp(itD)` localized by {lean}`ψ`
+satisfies
 
-`|𝓕⁻ (exp(2πit‖·‖) ψ) (x)| ≤ C (1 + |t|)^(-(n - 1)/2)`
+$`|\mathcal{F}^- (\exp(2\pi i t \|\cdot\|) \psi)(x)| \le C (1 + |t|)^{-(n - 1)/2}`
 
-for every time `t` and every point `x`, with `C ≥ 0` depending only on `ψ`. For `n = 1` the
-exponent is `0` and the bound only records that the kernel is bounded; for `n = 0` the space is a
-point, so `ψ`, which vanishes near the origin, is zero and so is the kernel. -/
+for every time $`t` and every point $`x`, with $`C \ge 0` depending only on {lean}`ψ`. For $`n = 1`
+the exponent is $`0` and the bound only records that the kernel is bounded; for $`n = 0` the space
+is a point, so {lean}`ψ`, which vanishes near the origin, is zero and so is the kernel. -/
 theorem exists_norm_fourierInv_phaseSymbol_sqrtNegLaplacianSymbol_mul_le {ψ : E → ℂ}
     (hψ : ContDiff ℝ ∞ ψ) (hψc : HasCompactSupport ψ) (hψ0 : (0 : E) ∉ tsupport ψ) :
     ∃ C, 0 ≤ C ∧ ∀ (t : ℝ) (x : E),
@@ -439,12 +451,13 @@ theorem exists_norm_fourierInv_phaseSymbol_sqrtNegLaplacianSymbol_mul_le {ψ : E
 
 /-! ### Dilated cutoffs -/
 
-/-- **The dispersive bound for a rescaled half-wave kernel.** Let `E` have dimension `n` and let
-`ψ` be smooth, compactly supported and vanish near the origin. There is `C ≥ 0` such that for
-every scale `c > 0`, every time `t` and every point `x`, the kernel localized by `ψ(c⁻¹ ·)`, to
-frequencies `‖ξ‖ ≈ c`, satisfies
+/-- *The dispersive bound for a rescaled half-wave kernel.* Let {lean}`E` have dimension $`n` and
+let {lean}`ψ` be smooth, compactly supported and vanish near the origin. There is $`C \ge 0` such
+that for every scale $`c > 0`, every time $`t` and every point $`x`, the kernel localized by
+$`\psi(c^{-1} \cdot)`, to frequencies $`\|\xi\| \approx c`, satisfies
 
-`|𝓕⁻ (exp(2πit‖·‖) ψ(c⁻¹ ·)) (x)| ≤ C cⁿ (1 + c |t|)^(-(n - 1)/2)`. -/
+$`|\mathcal{F}^- (\exp(2\pi i t \|\cdot\|) \psi(c^{-1} \cdot))(x)| \le C c^n (1 + c |t|)^{-(n - 1)/2}`.
+-/
 theorem exists_norm_fourierInv_phaseSymbol_sqrtNegLaplacianSymbol_mul_inv_smul_le {ψ : E → ℂ}
     (hψ : ContDiff ℝ ∞ ψ) (hψc : HasCompactSupport ψ) (hψ0 : (0 : E) ∉ tsupport ψ) :
     ∃ C, 0 ≤ C ∧ ∀ {c : ℝ}, 0 < c → ∀ (t : ℝ) (x : E),
@@ -489,14 +502,15 @@ private theorem contDiff_phaseSymbol_sqrtNegLaplacianSymbol_mul_comp_smul {ψ : 
   · exact ((contDiffOn_phaseSymbol_sqrtNegLaplacianSymbol t).contDiffAt
       (isOpen_compl_singleton.mem_nhds hξ)).mul (hψ.comp (contDiff_const_smul c)).contDiffAt
 
-/-- **The dispersive estimate for half-wave propagators localized by dilated cutoffs.** Let `E`
-have dimension `n`, let `ψ` be smooth, compactly supported and vanish near the origin, and for
-`j ∈ ℤ` let `T` be an `L²` Fourier multiplier whose symbol is the dilate `ψ (2^{-j} ·)`. There is
-`C ≥ 0`, independent of `j`, such that for every time `t` and every integrable `f ∈ L²`,
+/-- *The dispersive estimate for half-wave propagators localized by dilated cutoffs.* Let {lean}`E`
+have dimension $`n`, let {lean}`ψ` be smooth, compactly supported and vanish near the origin, and
+for $`j \in \mathbb{Z}` let $`T` be an $`L^2` Fourier multiplier whose symbol is the dilate
+$`\psi (2^{-j} \cdot)`. There is $`C \ge 0`, independent of $`j`, such that for every time $`t` and
+every integrable $`f \in L^2`,
 
-`‖W₊(t) T f‖_∞ ≤ C 2^{jn} (1 + 2^j |t|)^(-(n - 1)/2) ‖f‖₁`.
+$`\|W_+(t) T f\|_\infty \le C 2^{jn} (1 + 2^j |t|)^{-(n - 1)/2} \|f\|_1`.
 
-Since `W₋(t) = W₊(-t)`, the same bound holds for `W₋`. -/
+Since $`W_-(t) = W_+(-t)`, the same bound holds for $`W_-`. -/
 theorem exists_eLpNorm_halfWavePropagator_fourierMultiplierCLM_le {ψ : E → ℂ}
     (hψ : ContDiff ℝ ∞ ψ) (hψc : HasCompactSupport ψ) (hψ0 : (0 : E) ∉ tsupport ψ)
     {F : Type*} [NormedAddCommGroup F] [InnerProductSpace ℂ F] [CompleteSpace F] :
@@ -529,13 +543,13 @@ theorem exists_eLpNorm_halfWavePropagator_fourierMultiplierCLM_le {ψ : E → �
   exact hC (zpow_pos two_pos j) t z
 
 open scoped InnerProduct in
-/-- **The dispersive estimate for the time pairings of the frequency-localized half-wave
-propagators.** Let `E` have dimension `n`, let `ψ` be smooth, compactly supported and vanish near
-the origin, and let `U(t) = W₊(t) Pⱼ`, where `Pⱼ` is an `L²` Fourier multiplier with symbol
-`ψ (2^{-j} ·)`. There is `C > 0` such that for every `j ∈ ℤ`, all times `s, t` and every
-`g ∈ L²`,
+/-- *The dispersive estimate for the time pairings of the frequency-localized half-wave
+propagators.* Let {lean}`E` have dimension $`n`, let {lean}`ψ` be smooth, compactly supported and
+vanish near the origin, and let $`U(t) = W_+(t) P_j`, where $`P_j` is an $`L^2` Fourier multiplier
+with symbol $`\psi (2^{-j} \cdot)`. There is $`C > 0` such that for every $`j \in \mathbb{Z}`, all
+times $`s, t` and every $`g \in L^2`,
 
-`‖U(s) U(t)* g‖_∞ ≤ C 2^{jn} (1 + 2^j |s - t|)^(-(n - 1)/2) ‖g‖₁`. -/
+$`\|U(s) U(t)^* g\|_\infty \le C 2^{jn} (1 + 2^j |s - t|)^{-(n - 1)/2} \|g\|_1`. -/
 theorem exists_eLpNorm_halfWavePropagator_comp_fourierMultiplierCLM_apply_adjoint_le_top
     {ψ : E → ℂ} (hψ : ContDiff ℝ ∞ ψ) (hψc : HasCompactSupport ψ) (hψ0 : (0 : E) ∉ tsupport ψ) :
     ∃ C, 0 < C ∧ ∀ (j : ℤ) (m : Lp ℂ ∞ (volume : Measure E)),
@@ -577,11 +591,13 @@ open TauCeti
 variable {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E] [FiniteDimensional ℝ E]
   [MeasurableSpace E] [BorelSpace E] (φ : ContDiffBump (0 : E))
 
-/-- **The dispersive estimate for the dyadic half-wave kernels.** Let `E` have dimension
-`n` and let `ψⱼ` be the Littlewood–Paley cutoffs built from `φ`, supported in the annuli
-`‖ξ‖ ≈ 2^j`. There is `C` such that for every `j ∈ ℤ`, every time `t` and every point `x`,
+/-- *The dispersive estimate for the dyadic half-wave kernels.* Let {lean}`E` have dimension $`n`
+and let $`\psi_j` be the Littlewood–Paley cutoffs built from {lean}`φ`, supported in the annuli
+$`\|\xi\| \approx 2^j`. There is $`C` such that for every $`j \in \mathbb{Z}`, every time $`t` and
+every point $`x`,
 
-`|𝓕⁻ (exp(2πit‖·‖) ψⱼ) (x)| ≤ C 2^{jn} (1 + 2^j |t|)^(-(n - 1)/2)`, and `C ≥ 0`. -/
+$`|\mathcal{F}^- (\exp(2\pi i t \|\cdot\|) \psi_j)(x)| \le C 2^{jn} (1 + 2^j |t|)^{-(n - 1)/2}`, and
+$`C \ge 0`. -/
 theorem exists_norm_fourierInv_phaseSymbol_sqrtNegLaplacianSymbol_mul_littlewoodPaley_le :
     ∃ C, 0 ≤ C ∧ ∀ (j : ℤ) (t : ℝ) (x : E),
       ‖𝓕⁻ (fun ξ ↦ phaseSymbol sqrtNegLaplacianSymbol t ξ * φ.littlewoodPaley j ξ) x‖ ≤
@@ -596,14 +612,14 @@ theorem exists_norm_fourierInv_phaseSymbol_sqrtNegLaplacianSymbol_mul_littlewood
 
 /-! ### The operator form -/
 
-/-- **The dispersive estimate for the frequency-localized half-wave propagator.** Let `E` have
-dimension `n`, let `ψⱼ` be the Littlewood–Paley cutoffs built from `φ`, and let `Pⱼ` be the
-`L²` Fourier multiplier with symbol `ψⱼ`. There is `C ≥ 0` such that for every `j ∈ ℤ`, every time
-`t` and every integrable `f ∈ L²`,
+/-- *The dispersive estimate for the frequency-localized half-wave propagator.* Let {lean}`E` have
+dimension $`n`, let $`\psi_j` be the Littlewood–Paley cutoffs built from {lean}`φ`, and let $`P_j`
+be the $`L^2` Fourier multiplier with symbol $`\psi_j`. There is $`C \ge 0` such that for every
+$`j \in \mathbb{Z}`, every time $`t` and every integrable $`f \in L^2`,
 
-`‖W₊(t) Pⱼ f‖_∞ ≤ C 2^{jn} (1 + 2^j |t|)^(-(n - 1)/2) ‖f‖₁`.
+$`\|W_+(t) P_j f\|_\infty \le C 2^{jn} (1 + 2^j |t|)^{-(n - 1)/2} \|f\|_1`.
 
-Since `W₋(t) = W₊(-t)`, the same bound holds for `W₋`. -/
+Since $`W_-(t) = W_+(-t)`, the same bound holds for $`W_-`. -/
 theorem exists_eLpNorm_halfWavePropagator_fourierMultiplierCLM_littlewoodPaley_le
     {F : Type*} [NormedAddCommGroup F] [InnerProductSpace ℂ F] [CompleteSpace F] :
     ∃ C, 0 ≤ C ∧ ∀ (j : ℤ) (m : Lp ℂ ∞ (volume : Measure E)),

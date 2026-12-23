@@ -10,77 +10,84 @@ import TauCeti.Analysis.PDE.Vortex.ParameterDerivative.Adjoint.Second
 import TauCeti.Analysis.PDE.Vortex.ParameterDerivative.Adjoint.ZeroCentred
 import TauCeti.Analysis.PDE.Vortex.ParameterDerivative.ZeroCentred
 import TauCeti.MeasureTheory.Measure.Restrict
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Weighted Sobolev estimates centred on the zeros for the second parameter derivatives
 
-At a smooth plane vortex `x` with `L∞` class `a`, the realization `L_a : H¹(ℂ)⁴ → L²(ℂ; ℝ⁴)` of the
-gauge-fixed operator is Fredholm and onto, with kernel projection `π` along the `L²`-orthogonal
-complement and right inverse `Q` with values in that complement. Along a family of coefficients
-`a(p)`, `C²` at `p₀` with `a(p₀) = a`, write `Q''` and `π''` for the derivatives at `p₀` along `w`
-of `p ↦ DQ(p) v` and `p ↦ Dπ(p) v`, and `a''` for that of `p ↦ Da(p) v`. These mixed second
-derivatives, along two independent directions of a family of divisors, are among the parameter
-derivatives of the vortex splitting that gluing plane vortices into solutions of the
+At a smooth plane vortex $`x` with $`L^\infty` class $`a`, the realization
+$`L_a : H^1(\mathbb{C})^4 \to L^2(\mathbb{C}; \mathbb{R}^4)` of the gauge-fixed operator is Fredholm
+and onto, with kernel projection $`\pi` along the $`L^2`-orthogonal complement and right inverse
+$`Q` with values in that complement. Along a family of coefficients $`a(p)`, $`C^2` at $`p_0` with
+$`a(p_0) = a`, write $`Q''` and $`\pi''` for the derivatives at $`p_0` along $`w` of
+$`p \mapsto DQ(p)\,v` and $`p \mapsto D\pi(p)\,v`, and $`a''` for that of $`p \mapsto Da(p)\,v`.
+These mixed second derivatives, along two independent directions of a family of divisors, are among
+the parameter derivatives of the vortex splitting that gluing plane vortices into solutions of the
 four-dimensional equations uses.
 
-Let `D` be the zero divisor of `x`, `d_D` the distance to its zeros and
-`Φ_D = softMinDist 1 D.toFinset` the smooth soft minimum of the regularized distances to the zeros,
-within `1 + log m` of `d_D`. Suppose the derivatives `Da(p₀) v`, `Da(p₀) w` and `a''` of the
-coefficient are the classes of smooth fields whose coordinates have derivatives bounded through
-order `k` by `Mv`, `Mw` and `M₂`, and the coordinates of `x` have derivatives bounded by `B`
-through order `k`. For `|c| < 1/2` this file proves
+Let $`D` be the zero divisor of $`x`, $`d_D` the distance to its zeros and
+$`\Phi_D = \operatorname{softMinDist}(1, \operatorname{toFinset}(D))` the smooth soft minimum of the
+regularized distances to the zeros, within $`1 + \log m` of $`d_D`. Suppose the derivatives
+$`Da(p_0)\,v`, $`Da(p_0)\,w` and $`a''` of the coefficient are the classes of smooth fields whose
+coordinates have derivatives bounded through order $`k` by $`M_v`, $`M_w` and $`M_2`, and the
+coordinates of $`x` have derivatives bounded by $`B` through order $`k`. For $`|c| < 1/2` this file
+proves
 
-* `‖exp(c Φ_D) Q'' f‖_(H^(k+1)) ≤ K (M₂ + Mv Mw) ‖exp(c Φ_D) f‖_(H^k)`
-  (`TauCeti.Vortex.`
-  `exists_forall_norm_exp_mul_softMinDist_smul_fderiv_fun_fderiv_orthogonalRightInverse_le`);
-* `‖exp(c Φ_D) π'' e‖_(H^(k+1)) ≤ K (M₂ + Mv Mw) ‖exp(c Φ_D) e‖₂`
-  (`TauCeti.Vortex.`
-  `exists_forall_norm_exp_mul_softMinDist_smul_fderiv_fun_fderiv_orthogonalKerProjection_le`);
-* for the second derivative `(Q†)''` of the adjoints `Q†` of `Q`, read as operators on
-  `L²(ℂ; ℝ⁴)`, `‖exp(c Φ_D) (Q†)'' g‖_(H^(k+1)) ≤ K (M₂ + Mv Mw) ‖exp(c Φ_D) g‖_(H^k)`
-  (`TauCeti.Vortex.`
-  `exists_forall_norm_exp_mul_softMinDist_smul_fderiv_fun_fderiv_adjoint_orthogonalRightInverse_le`)
+* $`\|\exp(c \Phi_D) Q'' f\|_{H^{k+1}} \le K (M_2 + M_v M_w) \|\exp(c \Phi_D) f\|_{H^k}`
+  (TauCeti.Vortex.
+  {forward (full := TauCeti.Vortex.exists_forall_norm_exp_mul_softMinDist_smul_fderiv_fun_fderiv_orthogonalRightInverse_le)}`exists_forall_norm_exp_mul_softMinDist_smul_fderiv_fun_fderiv_orthogonalRightInverse_le`);
+* $`\|\exp(c \Phi_D) \pi'' e\|_{H^{k+1}} \le K (M_2 + M_v M_w) \|\exp(c \Phi_D) e\|_2`
+  (TauCeti.Vortex.
+  {forward (full := TauCeti.Vortex.exists_forall_norm_exp_mul_softMinDist_smul_fderiv_fun_fderiv_orthogonalKerProjection_le)}`exists_forall_norm_exp_mul_softMinDist_smul_fderiv_fun_fderiv_orthogonalKerProjection_le`);
+* for the second derivative $`(Q^\dagger)''` of the adjoints $`Q^\dagger` of $`Q`, read as operators
+  on $`L^2(\mathbb{C}; \mathbb{R}^4)`,
+  $`\|\exp(c \Phi_D) (Q^\dagger)'' g\|_{H^{k+1}} \le K (M_2 + M_v M_w) \|\exp(c \Phi_D) g\|_{H^k}`
+  (TauCeti.Vortex.
+  {forward (full := TauCeti.Vortex.exists_forall_norm_exp_mul_softMinDist_smul_fderiv_fun_fderiv_adjoint_orthogonalRightInverse_le)}`exists_forall_norm_exp_mul_softMinDist_smul_fderiv_fun_fderiv_adjoint_orthogonalRightInverse_le`)
 
-with `K` depending only on the degree `m`, on `B`, `c` and `k`, and
+with $`K` depending only on the degree $`m`, on $`B`, $`c` and $`k`, and
 
-* `‖exp(c d_D) (Q†)'' g‖₂ ≤ K (‖a''‖∞ + ‖Da(p₀) v‖∞ ‖Da(p₀) w‖∞) ‖exp(c d_D) g‖₂`
-  (`TauCeti.Vortex.`
-  `exists_forall_eLpNorm_exp_mul_infDist_smul_fderiv_fun_fderiv_adjoint_orthogonalRightInverse_le`),
+* $`\|\exp(c\, d_D) (Q^\dagger)'' g\|_2 \le K (\|a''\|_\infty + \|Da(p_0)\,v\|_\infty \|Da(p_0)\,w\|_\infty) \|\exp(c\, d_D) g\|_2`
+  (TauCeti.Vortex.
+  {forward (full := TauCeti.Vortex.exists_forall_eLpNorm_exp_mul_infDist_smul_fderiv_fun_fderiv_adjoint_orthogonalRightInverse_le)}`exists_forall_eLpNorm_exp_mul_infDist_smul_fderiv_fun_fderiv_adjoint_orthogonalRightInverse_le`),
 
-with `K` depending only on `m` and `c`. None of the constants depends on the position of the
+with $`K` depending only on $`m` and $`c`. None of the constants depends on the position of the
 zeros: the estimates hold uniformly over the whole noncompact moduli space, including clusters of
-zeros that collide, separate or move off to infinity. With the weight `exp(c ρ)`,
-`ρ(z) = √(1 + |z|²)`, centred at the origin, the same estimates hold only over windows of divisors
-whose zeros lie in a fixed disc
-(`TauCeti.Vortex.exists_forall_norm_exp_mul_smul_fderiv_fun_fderiv_orthogonalRightInverse_le` and
-its analogues).
+zeros that collide, separate or move off to infinity. With the weight $`\exp(c \rho)`,
+$`\rho(z) = \sqrt{1 + |z|^2}`, centred at the origin, the same estimates hold only over windows of
+divisors whose zeros lie in a fixed disc
+({name (scope := "TauCeti.Analysis.PDE.Vortex.SecondParameterDerivative")}`TauCeti.Vortex.exists_forall_norm_exp_mul_smul_fderiv_fun_fderiv_orthogonalRightInverse_le`
+and its analogues).
 
-**The Sobolev estimates.** Differentiating `L Q = 1` and `L π = 0` twice gives
-`L_x (Q'' f) = -(Z(a'', Q f) + Z(Da v, Q'_w f) + Z(Da w, Q'_v f))`, and the same with `π e`,
-`π'_w e`, `π'_v e` in place of `Q f`, `Q'_w f`, `Q'_v f`, where `Z` is the zeroth-order part of
-the operator. The zero-centred weighted Sobolev estimates for `Q f`, `π e` and the first
-derivatives put the three arguments of `Z` in weighted `H^(k+1)`. The zero-centred weighted `L²`
-estimates for `Q''` and `π''`, moved to the comparable weight `exp(c Φ_D)`
-(`TauCeti.eLpNorm_exp_mul_softMinDist_smul_le`), bound the solution in weighted `L²`. The weighted
-elliptic estimate with the soft-minimum weight, whose constant does not depend on the zeros
-(`TauCeti.Vortex.`
-`exists_forall_exists_inclusionLp_ae_eq_and_norm_le_add_eLpNorm_exp_mul_softMinDist_smul`),
+*The Sobolev estimates.* Differentiating $`L Q = 1` and $`L \pi = 0` twice gives
+$`L_x(Q'' f) = -(Z(a'', Q f) + Z(Da\,v, Q'_w f) + Z(Da\,w, Q'_v f))`, and the same with $`\pi e`,
+$`\pi'_w e`, $`\pi'_v e` in place of $`Q f`, $`Q'_w f`, $`Q'_v f`, where $`Z` is the zeroth-order
+part of the operator. The zero-centred weighted Sobolev estimates for $`Q f`, $`\pi e` and the first
+derivatives put the three arguments of $`Z` in weighted $`H^{k+1}`. The zero-centred weighted $`L^2`
+estimates for $`Q''` and $`\pi''`, moved to the comparable weight $`\exp(c \Phi_D)`
+({name}`TauCeti.eLpNorm_exp_mul_softMinDist_smul_le`), bound the solution in weighted $`L^2`. The
+weighted elliptic estimate with the soft-minimum weight, whose constant does not depend on the zeros
+(TauCeti.Vortex.
+{name (full := TauCeti.Vortex.exists_forall_exists_inclusionLp_ae_eq_and_norm_le_add_eLpNorm_exp_mul_softMinDist_smul)}`exists_forall_exists_inclusionLp_ae_eq_and_norm_le_add_eLpNorm_exp_mul_softMinDist_smul`),
 concludes through the step shared with the window estimates
-(`TauCeti.Vortex.exists_inclusionLp_ae_eq_of_sobolevGaugeFixedOperator_eq_neg_add_add`).
+({name}`TauCeti.Vortex.exists_inclusionLp_ae_eq_of_sobolevGaugeFixedOperator_eq_neg_add_add`).
 
-**The adjoint.** `(Q†)''` is the adjoint of `ι ∘ Q''`, where `ι` takes a field to its values
-(`TauCeti.Vortex.inner_fderiv_fun_fderiv_adjoint_orthogonalRightInverse_apply`), so its weighted
-`L²` estimate at the rate `c` follows by duality from the zero-centred estimate for `Q''` at the
-rate `-c`. Its Sobolev estimate expresses `(Q†)''` through `Q`, `Q†`, the first derivatives
-`π'_u` and `(Q†)'_u` and the projection `y₀` of `g` onto the values of the kernel, and needs only
-weighted Sobolev estimates for these, for any weight
-(`TauCeti.Vortex.exists_norm_exp_mul_smul_fderiv_fun_fderiv_adjoint_orthogonalRightInverse_le`).
+*The adjoint.* $`(Q^\dagger)''` is the adjoint of $`\iota \circ Q''`, where $`\iota` takes a field
+to its values ({name}`TauCeti.Vortex.inner_fderiv_fun_fderiv_adjoint_orthogonalRightInverse_apply`),
+so its weighted $`L^2` estimate at the rate $`c` follows by duality from the zero-centred estimate
+for $`Q''` at the rate $`-c`. Its Sobolev estimate expresses $`(Q^\dagger)''` through $`Q`,
+$`Q^\dagger`, the first derivatives $`\pi'_u` and $`(Q^\dagger)'_u` and the projection $`y_0` of
+$`g` onto the values of the kernel, and needs only weighted Sobolev estimates for these, for any
+weight
+({name}`TauCeti.Vortex.exists_norm_exp_mul_smul_fderiv_fun_fderiv_adjoint_orthogonalRightInverse_le`).
 The zero-centred estimates for them, uniform over the moduli space, give it with the weight
-`exp(c Φ_D)`.
+$`\exp(c \Phi_D)`.
 
 ## References
 
-* C. H. Taubes, *Gr ⇒ SW: from pseudo-holomorphic curves to Seiberg–Witten solutions*,
+* C. H. Taubes, _Gr ⇒ SW: from pseudo-holomorphic curves to Seiberg–Witten solutions_,
   J. Differential Geom. 51 (1999), 203–334.
 -/
 
@@ -95,25 +102,28 @@ open scoped ENNReal NNReal Topology ContDiff BesselPotentialSpace
 
 local notation "μ⊤" => Measure.restrict (volume : Measure ℂ) ((⊤ : Opens ℂ) : Set ℂ)
 
-/-- **The weighted Sobolev estimate centred on the zeros for the second parameter derivative of
-the orthogonal right inverses, uniformly over the moduli space.** For every degree `m`, bound `B`,
-rate `|c| < 1/2` and order `k` there is a constant `K` with the following property. Let `x` be a
-smooth plane vortex with the degree-`m` end framing and zero divisor `D` whose coordinates have
-bounded derivatives of every order, bounded by `B` through order `k`, and let
-`Φ_D = softMinDist 1 D.toFinset`. Let `a` be a family of `L∞` coefficients, `C²` at `p₀`, with
-`a p₀` the class of `x`, and let `Q p` be the right inverse of the realization `L_(a p)` with
-values `L²`-orthogonal to its kernel. Write `Q''` for the derivative at `p₀` along `w` of
-`p ↦ DQ(p) v` and `a''` for that of `p ↦ Da(p) v`. Suppose `Da(p₀) v`, `Da(p₀) w` and `a''` are
-the classes of smooth fields whose coordinates have derivatives bounded through order `k` by `Mv`,
-`Mw` and `M₂`. If the coordinates of `exp(c Φ_D) f` are given by `u₀ : Fin 4 → H^k(ℂ)`, then those
-of `exp(c Φ_D) Q'' f` are given by some `u : Fin 4 → H^(k+1)(ℂ)` with
-`‖u‖ ≤ K (M₂ + Mv Mw) ‖u₀‖`. That is,
+/-- *The weighted Sobolev estimate centred on the zeros for the second parameter derivative of the
+orthogonal right inverses, uniformly over the moduli space.* For every degree {lean}`m`, bound
+{lean}`B`, rate $`|c| < 1/2` and order {lean}`k` there is a constant $`K` with the following
+property. Let $`x` be a smooth plane vortex with the degree-{lean}`m` end framing and zero divisor
+$`D` whose coordinates have bounded derivatives of every order, bounded by {lean}`B` through order
+{lean}`k`, and let $`\Phi_D` defined as {name}`TauCeti.softMinDist` of $`1` and the finset of points
+of $`D`. Let $`a` be a family of $`L^\infty` coefficients, $`C^2` at $`p_0`, with $`a p_0` the class
+of $`x`, and let $`Q(p)` be the right inverse of the realization $`L_{a p}` with values
+$`L^2`-orthogonal to its kernel. Write $`Q''` for the derivative at $`p_0` along $`w` of
+$`p \mapsto DQ(p)\,v` and $`a''` for that of $`p \mapsto Da(p)\,v`. Suppose $`Da(p_0)\,v`,
+$`Da(p_0)\,w` and $`a''` are the classes of smooth fields whose coordinates have derivatives bounded
+through order {lean}`k` by $`M_v`, $`M_w` and $`M_2`. If the coordinates of $`\exp(c \Phi_D) f` are
+given by $`u_0 : \operatorname{Fin} 4 \to H^k(\mathbb{C})`, then those of $`\exp(c \Phi_D) Q'' f`
+are given by some $`u : \operatorname{Fin} 4 \to H^{k+1}(\mathbb{C})` with
+$`\|u\| \le K (M_2 + M_v M_w) \|u_0\|`. That is,
 
-`‖exp(c Φ_D) Q'' f‖_(H^(k+1)) ≤ K (M₂ + Mv Mw) ‖exp(c Φ_D) f‖_(H^k)`,
+$`\|\exp(c \Phi_D) Q'' f\|_{H^{k+1}} \le K (M_2 + M_v M_w) \|\exp(c \Phi_D) f\|_{H^k}`,
 
-with `K` depending only on `m`, `B`, `c` and `k`, not on the position of the zeros. Over a window
-of divisors with the weight centred at the origin this is
-`exists_forall_norm_exp_mul_smul_fderiv_fun_fderiv_orthogonalRightInverse_le`. -/
+with $`K` depending only on {lean}`m`, {lean}`B`, {lean}`c` and {lean}`k`, not on the position of
+the zeros. Over a window of divisors with the weight centred at the origin this is
+{name (scope := "TauCeti.Analysis.PDE.Vortex.SecondParameterDerivative")}`TauCeti.Vortex.exists_forall_norm_exp_mul_smul_fderiv_fun_fderiv_orthogonalRightInverse_le`.
+-/
 theorem exists_forall_norm_exp_mul_softMinDist_smul_fderiv_fun_fderiv_orthogonalRightInverse_le
     (m : ℕ) (B : ℝ) {c : ℝ} (hc : |c| < 1 / 2) (k : ℕ) :
     ∃ K ≥ 0, ∀ (x : ℂ → EuclideanSpace ℝ (Fin 4)) (D : Multiset ℂ), ContDiff ℝ ∞ x →
@@ -186,25 +196,28 @@ theorem exists_forall_norm_exp_mul_softMinDist_smul_fderiv_fun_fderiv_orthogonal
     (by simpa only [E, ENNReal.coe_mul, ENNReal.coe_add, mul_assoc] using hy)
     (eLpNorm_le_of_forall_inclusionLp_ae_eq (Nat.cast_nonneg k) hu₀)
 
-/-- **The weighted Sobolev estimate centred on the zeros for the second parameter derivative of
-the orthogonal kernel projections, uniformly over the moduli space.** For every degree `m`, bound
-`B`, rate `|c| < 1/2` and order `k` there is a constant `K` with the following property. Let `x` be
-a smooth plane vortex with the degree-`m` end framing and zero divisor `D` whose coordinates have
-bounded derivatives of every order, bounded by `B` through order `k`, and let
-`Φ_D = softMinDist 1 D.toFinset`. Let `a` be a family of `L∞` coefficients, `C²` at `p₀`, with
-`a p₀` the class of `x`, and let `π p` be the projection of `H¹(ℂ)⁴` onto the kernel of the
-realization `L_(a p)` along its `L²`-orthogonal complement. Write `π''` for the derivative at `p₀`
-along `w` of `p ↦ Dπ(p) v` and `a''` for that of `p ↦ Da(p) v`. Suppose `Da(p₀) v`, `Da(p₀) w` and
-`a''` are the classes of smooth fields whose coordinates have derivatives bounded through order `k`
-by `Mv`, `Mw` and `M₂`. If `exp(c Φ_D) e` is square integrable, then the coordinates of
-`exp(c Φ_D) π'' e` are given by some `u : Fin 4 → H^(k+1)(ℂ)` with
-`‖u‖ ≤ K (M₂ + Mv Mw) ‖exp(c Φ_D) e‖₂`. That is,
+/-- *The weighted Sobolev estimate centred on the zeros for the second parameter derivative of the
+orthogonal kernel projections, uniformly over the moduli space.* For every degree {lean}`m`, bound
+{lean}`B`, rate $`|c| < 1/2` and order {lean}`k` there is a constant $`K` with the following
+property. Let $`x` be a smooth plane vortex with the degree-{lean}`m` end framing and zero divisor
+$`D` whose coordinates have bounded derivatives of every order, bounded by {lean}`B` through order
+{lean}`k`, and let $`\Phi_D` defined as {name}`TauCeti.softMinDist` of $`1` and the finset of points
+of $`D`. Let $`a` be a family of $`L^\infty` coefficients, $`C^2` at $`p_0`, with $`a p_0` the class
+of $`x`, and let $`\pi p` be the projection of $`H^1(\mathbb{C})^4` onto the kernel of the
+realization $`L_{a p}` along its $`L^2`-orthogonal complement. Write $`\pi''` for the derivative at
+$`p_0` along $`w` of $`p \mapsto D\pi(p)\,v` and $`a''` for that of $`p \mapsto Da(p)\,v`. Suppose
+$`Da(p_0)\,v`, $`Da(p_0)\,w` and $`a''` are the classes of smooth fields whose coordinates have
+derivatives bounded through order {lean}`k` by $`M_v`, $`M_w` and $`M_2`. If $`\exp(c \Phi_D) e` is
+square integrable, then the coordinates of $`\exp(c \Phi_D) \pi'' e` are given by some
+$`u : \operatorname{Fin} 4 \to H^{k+1}(\mathbb{C})` with
+$`\|u\| \le K (M_2 + M_v M_w) \|\exp(c \Phi_D) e\|_2`. That is,
 
-`‖exp(c Φ_D) π'' e‖_(H^(k+1)) ≤ K (M₂ + Mv Mw) ‖exp(c Φ_D) e‖₂`,
+$`\|\exp(c \Phi_D) \pi'' e\|_{H^{k+1}} \le K (M_2 + M_v M_w) \|\exp(c \Phi_D) e\|_2`,
 
-with `K` depending only on `m`, `B`, `c` and `k`, not on the position of the zeros. Over a window
-of divisors with the weight centred at the origin this is
-`exists_forall_norm_exp_mul_smul_fderiv_fun_fderiv_orthogonalKerProjection_le`. -/
+with $`K` depending only on {lean}`m`, {lean}`B`, {lean}`c` and {lean}`k`, not on the position of
+the zeros. Over a window of divisors with the weight centred at the origin this is
+{name (scope := "TauCeti.Analysis.PDE.Vortex.SecondParameterDerivative")}`TauCeti.Vortex.exists_forall_norm_exp_mul_smul_fderiv_fun_fderiv_orthogonalKerProjection_le`.
+-/
 theorem exists_forall_norm_exp_mul_softMinDist_smul_fderiv_fun_fderiv_orthogonalKerProjection_le
     (m : ℕ) (B : ℝ) {c : ℝ} (hc : |c| < 1 / 2) (k : ℕ) :
     ∃ K ≥ 0, ∀ (x : ℂ → EuclideanSpace ℝ (Fin 4)) (D : Multiset ℂ), ContDiff ℝ ∞ x →
@@ -282,21 +295,22 @@ theorem exists_forall_norm_exp_mul_softMinDist_smul_fderiv_fun_fderiv_orthogonal
 
 /-! ### The adjoints of the right inverses -/
 
-/-- **The weighted estimate centred on the zeros for the second parameter derivative of the
-adjoints of the orthogonal right inverses, uniformly over the moduli space.** For every degree `m`
-and rate `|c| < 1/2` there is a constant `K` with the following property, where `d_D(z)` is the
-distance from `z` to the zeros. Let `x` be a smooth plane vortex with the degree-`m` end framing and
-zero divisor `D` whose coordinates have bounded derivatives of every order. Let `a` be a family of
-`L∞` coefficients, `C²` at `p₀`, with `a p₀` the class of `x`, and let `Q p` be the right inverse of
-the realization `L_(a p)` with values `L²`-orthogonal to its kernel, read as an operator on
-`L²(ℂ; ℝ⁴)` through the values of the fields. Write `(Q†)''` for the derivative at `p₀` along `w`
-of `p ↦ D(Q†)(p) v` and `a''` for that of `p ↦ Da(p) v`. Then
+/-- *The weighted estimate centred on the zeros for the second parameter derivative of the adjoints
+of the orthogonal right inverses, uniformly over the moduli space.* For every degree {lean}`m` and
+rate $`|c| < 1/2` there is a constant $`K` with the following property, where $`d_D(z)` is the
+distance from $`z` to the zeros. Let $`x` be a smooth plane vortex with the degree-{lean}`m` end
+framing and zero divisor $`D` whose coordinates have bounded derivatives of every order. Let $`a` be
+a family of $`L^\infty` coefficients, $`C^2` at $`p_0`, with $`a p_0` the class of $`x`, and let
+$`Q(p)` be the right inverse of the realization $`L_{a p}` with values $`L^2`-orthogonal to its
+kernel, read as an operator on $`L^2(\mathbb{C}; \mathbb{R}^4)` through the values of the fields.
+Write $`(Q^\dagger)''` for the derivative at $`p_0` along $`w` of $`p \mapsto D(Q^\dagger)(p)\,v`
+and $`a''` for that of $`p \mapsto Da(p)\,v`. Then
 
-`‖exp(c d_D) (Q†)'' g‖₂ ≤ K (‖a''‖∞ + ‖Da(p₀) v‖∞ ‖Da(p₀) w‖∞) ‖exp(c d_D) g‖₂`
+$`\|\exp(c\, d_D) (Q^\dagger)'' g\|_2 \le K (\|a''\|_\infty + \|Da(p_0)\,v\|_\infty \|Da(p_0)\,w\|_\infty) \|\exp(c\, d_D) g\|_2`
 
-for every `g ∈ L²`, where either side may be infinite. Over a window of divisors with the weight
+for every $`g \in L^2`, where either side may be infinite. Over a window of divisors with the weight
 centred at the origin this is
-`exists_forall_eLpNorm_exp_mul_smul_fderiv_fun_fderiv_adjoint_orthogonalRightInverse_le`. -/
+{name}`exists_forall_eLpNorm_exp_mul_smul_fderiv_fun_fderiv_adjoint_orthogonalRightInverse_le`. -/
 theorem
     exists_forall_eLpNorm_exp_mul_infDist_smul_fderiv_fun_fderiv_adjoint_orthogonalRightInverse_le
     (m : ℕ) {c : ℝ} (hc : |c| < 1 / 2) :
@@ -322,25 +336,29 @@ theorem
     eLpNorm_exp_mul_smul_fderiv_fun_fderiv_adjoint_orthogonalRightInverse_le hx hsol hframe hax ha
       v w (by fun_prop) (hK x D hx hbound hsol hframe hD hax ha v w) g⟩
 
-/-- **The weighted Sobolev estimate centred on the zeros for the second parameter derivative of
-the adjoints of the orthogonal right inverses, uniformly over the moduli space.** For every degree
-`m`, bound `B`, rate `|c| < 1/2` and order `k` there is a constant `K` with the following property.
-Let `x` be a smooth plane vortex with the degree-`m` end framing and zero divisor `D` whose
-coordinates have bounded derivatives of every order, bounded by `B` through order `k`, and let
-`Φ_D = softMinDist 1 D.toFinset`. Let `a` be a family of `L∞` coefficients, `C²` at `p₀`, with
-`a p₀` the class of `x`, and let `Q p` be the right inverse of the realization `L_(a p)` with
-values `L²`-orthogonal to its kernel, read as an operator on `L²(ℂ; ℝ⁴)` through the values of the
-fields. Write `(Q†)''` for the derivative at `p₀` along `w` of `p ↦ D(Q†)(p) v` and `a''` for that
-of `p ↦ Da(p) v`. Suppose `Da(p₀) v`, `Da(p₀) w` and `a''` are the classes of smooth fields whose
-coordinates have derivatives bounded through order `k` by `Mv`, `Mw` and `M₂`. If the coordinates
-of `exp(c Φ_D) g` are given by `G : Fin 4 → H^k(ℂ)`, then those of `exp(c Φ_D) (Q†)'' g` are given
-by some `u : Fin 4 → H^(k+1)(ℂ)` with `‖u‖ ≤ K (M₂ + Mv Mw) ‖G‖`. That is,
+/-- *The weighted Sobolev estimate centred on the zeros for the second parameter derivative of the
+adjoints of the orthogonal right inverses, uniformly over the moduli space.* For every degree
+{lean}`m`, bound {lean}`B`, rate $`|c| < 1/2` and order {lean}`k` there is a constant $`K` with the
+following property. Let $`x` be a smooth plane vortex with the degree-{lean}`m` end framing and zero
+divisor $`D` whose coordinates have bounded derivatives of every order, bounded by {lean}`B` through
+order {lean}`k`, and let $`\Phi_D` defined as {name}`TauCeti.softMinDist` of $`1` and the finset of
+points of $`D`. Let $`a` be a family of $`L^\infty` coefficients, $`C^2` at $`p_0`, with $`a p_0`
+the class of $`x`, and let $`Q(p)` be the right inverse of the realization $`L_{a p}` with values
+$`L^2`-orthogonal to its kernel, read as an operator on $`L^2(\mathbb{C}; \mathbb{R}^4)` through the
+values of the fields. Write $`(Q^\dagger)''` for the derivative at $`p_0` along $`w` of
+$`p \mapsto D(Q^\dagger)(p)\,v` and $`a''` for that of $`p \mapsto Da(p)\,v`. Suppose $`Da(p_0)\,v`,
+$`Da(p_0)\,w` and $`a''` are the classes of smooth fields whose coordinates have derivatives bounded
+through order {lean}`k` by $`M_v`, $`M_w` and $`M_2`. If the coordinates of $`\exp(c \Phi_D) g` are
+given by $`G : \operatorname{Fin} 4 \to H^k(\mathbb{C})`, then those of
+$`\exp(c \Phi_D) (Q^\dagger)'' g` are given by some
+$`u : \operatorname{Fin} 4 \to H^{k+1}(\mathbb{C})` with $`\|u\| \le K (M_2 + M_v M_w) \|G\|`. That
+is,
 
-`‖exp(c Φ_D) (Q†)'' g‖_(H^(k+1)) ≤ K (M₂ + Mv Mw) ‖exp(c Φ_D) g‖_(H^k)`,
+$`\|\exp(c \Phi_D) (Q^\dagger)'' g\|_{H^{k+1}} \le K (M_2 + M_v M_w) \|\exp(c \Phi_D) g\|_{H^k}`,
 
-with `K` depending only on `m`, `B`, `c` and `k`, not on the position of the zeros. Over a window
-of divisors with the weight centred at the origin this is
-`exists_forall_norm_exp_mul_smul_fderiv_fun_fderiv_adjoint_orthogonalRightInverse_le`. -/
+with $`K` depending only on {lean}`m`, {lean}`B`, {lean}`c` and {lean}`k`, not on the position of
+the zeros. Over a window of divisors with the weight centred at the origin this is
+{name}`exists_forall_norm_exp_mul_smul_fderiv_fun_fderiv_adjoint_orthogonalRightInverse_le`. -/
 theorem
     exists_forall_norm_exp_mul_softMinDist_smul_fderiv_fun_fderiv_adjoint_orthogonalRightInverse_le
     (m : ℕ) (B : ℝ) {c : ℝ} (hc : |c| < 1 / 2) (k : ℕ) :

@@ -23,111 +23,127 @@ import TauCeti.Analysis.Fredholm.Criteria
 import TauCeti.Analysis.Calculus.IteratedFDeriv.CompLinear
 public import Mathlib.Analysis.Calculus.IteratedDeriv.Defs
 public import TauCeti.Analysis.Fredholm.OrthogonalSplitting
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# The gauge-fixed vortex operator on `H¹`: kernel, range and orthogonal splittings
+# The gauge-fixed vortex operator on $`H^1`: kernel, range and orthogonal splittings
 
-At a field `x = (b₁, b₂, p, q)`, the gauge-fixed vortex operator `L_x = d₀* ⊕ d₁`
-(`TauCeti.Vortex.gaugeFixedOperator`) is a first-order operator with constant leading part and
-zeroth-order coefficients linear in `x`:
+At a field $`x = (b_1, b_2, p, q)`, the gauge-fixed vortex operator $`L_x = d_0^* \oplus d_1`
+({name}`TauCeti.Vortex.gaugeFixedOperator`) is a first-order operator with constant leading part and
+zeroth-order coefficients linear in $`x`:
 
-`L_x y = F(∇y₀, ∇y₁, ∇y₂, ∇y₃) + Z(x, y)`
+$`L_x y = F(\nabla y_0, \nabla y_1, \nabla y_2, \nabla y_3) + Z(x, y)`
 
-(`TauCeti.Vortex.gaugeFixedOperator_eq_gaugeFixedFirstOrder_add`), where `F`
-(`TauCeti.Vortex.gaugeFixedFirstOrder`) reads off the four first-order rows
-`∂₁y₀ + ∂₂y₁`, `∂₂y₀ - ∂₁y₁`, `∂₁y₂ - ∂₂y₃`, `∂₁y₃ + ∂₂y₂` from the gradients of the coordinates,
-and `Z` (`TauCeti.Vortex.gaugeFixedZerothOrder`) is bilinear in the values of `x` and `y`.
+({name}`TauCeti.Vortex.gaugeFixedOperator_eq_gaugeFixedFirstOrder_add`), where $`F`
+({name}`TauCeti.Vortex.gaugeFixedFirstOrder`) reads off the four first-order rows
+$`\partial_1 y_0 + \partial_2 y_1`, $`\partial_2 y_0 - \partial_1 y_1`,
+$`\partial_1 y_2 - \partial_2 y_3`, $`\partial_1 y_3 + \partial_2 y_2` from the gradients of the
+coordinates, and $`Z` ({name}`TauCeti.Vortex.gaugeFixedZerothOrder`) is bilinear in the values of
+$`x` and $`y`.
 
-This file realizes `L_x` as a bounded operator
+This file realizes $`L_x` as a bounded operator
 
-`TauCeti.Vortex.sobolevGaugeFixedOperator a : H¹(ℂ)⁴ → L²(ℂ; ℝ⁴)`
+{forward_lean}`TauCeti.Vortex.sobolevGaugeFixedOperator a`
+$`: H^1(\mathbb{C})^4 \to L^2(\mathbb{C}; \mathbb{R}^4)`
 
-on variations whose four coordinates lie in `H¹(ℂ) = W^{1,2}(ℂ)` (`TauCeti.W1p`), with the weak
-gradients in the leading part. The coefficient enters through its `L∞` class `a`, so the
-operator depends only on the almost-everywhere class of the field, and for a bounded measurable
-field `x` one takes `a` with `a = x` almost everywhere. The domain carries the product norm, the
-largest of the `H¹` norms of the four coordinates; the inclusion
-`TauCeti.Vortex.sobolevFieldValues : H¹(ℂ)⁴ → L²(ℂ; ℝ⁴)` is injective
-(`TauCeti.Vortex.sobolevFieldValues_injective`) and gives it the `L²` pairing. Its values are
-given almost everywhere by the same formula with weak gradients
-(`TauCeti.Vortex.sobolevGaugeFixedOperator_apply_ae`), and on variations with a `C¹`
+on variations whose four coordinates lie in $`H^1(\mathbb{C}) = W^{1,2}(\mathbb{C})`
+({name}`TauCeti.W1p`), with the weak gradients in the leading part. The coefficient enters through
+its $`L^\infty` class $`a`, so the operator depends only on the almost-everywhere class of the
+field, and for a bounded measurable field $`x` one takes $`a` with $`a = x` almost everywhere. The
+domain carries the product norm, the largest of the $`H^1` norms of the four coordinates; the
+inclusion {forward}`TauCeti.Vortex.sobolevFieldValues`
+$`: H^1(\mathbb{C})^4 \to L^2(\mathbb{C}; \mathbb{R}^4)` is injective
+({forward}`TauCeti.Vortex.sobolevFieldValues_injective`) and gives it the $`L^2` pairing. Its values
+are given almost everywhere by the same formula with weak gradients
+({forward}`TauCeti.Vortex.sobolevGaugeFixedOperator_apply_ae`), and on variations with a $`C^1`
 representative it is the classical operator
-(`TauCeti.Vortex.sobolevGaugeFixedOperator_ae_eq_gaugeFixedOperator`). Changing the coefficient
-changes only the zeroth-order part (`TauCeti.Vortex.sobolevGaugeFixedOperator_sub_apply_ae`), so
-the realization depends Lipschitz continuously on `a` in operator norm
-(`TauCeti.Vortex.exists_lipschitzWith_sobolevGaugeFixedOperator`). These facts hold for the
-realization `TauCeti.Vortex.sobolevFirstOrderOperator F Z a` of any operator
-`y ↦ F(∇y₀, ∇y₁, ∇y₂, ∇y₃) + Z(x, y)` of this shape, of which `L_x` is the case
-`F = gaugeFixedFirstOrder`, `Z = gaugeFixedZerothOrder`; the formal adjoint `L_x*` is realized
-the same way in `TauCeti.Analysis.PDE.Vortex.Sobolev.Adjoint.Basic`.
+({forward}`TauCeti.Vortex.sobolevGaugeFixedOperator_ae_eq_gaugeFixedOperator`). Changing the
+coefficient changes only the zeroth-order part
+({forward}`TauCeti.Vortex.sobolevGaugeFixedOperator_sub_apply_ae`), so the realization depends
+Lipschitz continuously on $`a` in operator norm
+({forward}`TauCeti.Vortex.exists_lipschitzWith_sobolevGaugeFixedOperator`). These facts hold for the
+realization {forward_lean}`TauCeti.Vortex.sobolevFirstOrderOperator F Z a` of any operator
+$`y \mapsto F(\nabla y_0, \nabla y_1, \nabla y_2, \nabla y_3) + Z(x, y)` of this shape, of which
+$`L_x` is the case {forward_lean (ns := TauCeti.Vortex)}`F = gaugeFixedFirstOrder`,
+{forward_lean (ns := TauCeti.Vortex)}`Z = gaugeFixedZerothOrder`; the formal adjoint $`L_x^*` is
+realized the same way in {module -checked}`TauCeti.Analysis.PDE.Vortex.Sobolev.Adjoint.Basic`.
 
-At a `C¹` vortex `x` with `|α| → 1` and `∇₁ α → 0` at infinity and with an `L∞` class `a`, so
-that its coordinates are bounded by `‖a‖`, the Gårding inequality
-`TauCeti.Vortex.exists_integral_gaugeFixedGradientDensity_add_mul_integral_norm_sq_le` bounds the
-covariant gradient and the `L²` norm of a test field by `‖L_x y‖²` and the `L²` norm of `y` on a
-disc. The covariant gradient controls the flat gradient up to the norm of the field, bounded by
-`‖a‖` (`TauCeti.Vortex.sum_norm_gradient_sq_le`), and test fields are dense in `H¹(ℂ)`
-(`TauCeti.W1p.denseRange_ofTestFunctionₗ_top`). This gives the coercive estimate
-(`TauCeti.Vortex.exists_norm_sq_le_mul_norm_sobolevGaugeFixedOperator_sq_add`)
+At a $`C^1` vortex $`x` with $`|\alpha| \to 1` and $`\nabla_1 \alpha \to 0` at infinity and with an
+$`L^\infty` class $`a`, so that its coordinates are bounded by $`\|a\|`, the Gårding inequality
+{name}`TauCeti.Vortex.exists_integral_gaugeFixedGradientDensity_add_mul_integral_norm_sq_le` bounds
+the covariant gradient and the $`L^2` norm of a test field by $`\|L_x y\|^2` and the $`L^2` norm of
+$`y` on a disc. The covariant gradient controls the flat gradient up to the norm of the field,
+bounded by $`\|a\|` ({name}`TauCeti.Vortex.sum_norm_gradient_sq_le`), and test fields are dense in
+$`H^1(\mathbb{C})` ({name}`TauCeti.W1p.denseRange_ofTestFunctionₗ_top`). This gives the coercive
+estimate ({forward}`TauCeti.Vortex.exists_norm_sq_le_mul_norm_sobolevGaugeFixedOperator_sq_add`)
 
-`‖y‖²_{H¹} ≤ C (‖L_x y‖²_{L²} + ‖y‖²_{L²(B_R)})`  for every `y ∈ H¹(ℂ)⁴`.
+$`\|y\|_{H^1}^2 \le C (\|L_x y\|_{L^2}^2 + \|y\|_{L^2(B_R)}^2)` for every
+$`y \in H^1(\mathbb{C})^4`.
 
-The restriction `H¹(ℂ) → L²(B_R)` is compact (`TauCeti.W1p.isCompactOperator_value_restrictL`),
-so by Peetre's lemma (`ContinuousLinearMap.finiteDimensional_ker_of_compact_estimate`,
-`ContinuousLinearMap.isClosed_range_of_compact_estimate`) the realization has a
+The restriction $`H^1(\mathbb{C}) \to L^2(B_R)` is compact
+({name}`TauCeti.W1p.isCompactOperator_value_restrictL`), so by Peetre's lemma
+({name}`ContinuousLinearMap.finiteDimensional_ker_of_compact_estimate`,
+{name}`ContinuousLinearMap.isClosed_range_of_compact_estimate`) the realization has a
 finite-dimensional kernel and a closed range:
 
-* `TauCeti.Vortex.finiteDimensional_ker_sobolevGaugeFixedOperator`;
-* `TauCeti.Vortex.isClosed_range_sobolevGaugeFixedOperator`.
+* {forward}`TauCeti.Vortex.finiteDimensional_ker_sobolevGaugeFixedOperator`;
+* {forward}`TauCeti.Vortex.isClosed_range_sobolevGaugeFixedOperator`.
 
-So `L_x : H¹ → L²` is upper semi-Fredholm at such a vortex. The vanishing of its cokernel is
-proved in `TauCeti.Analysis.PDE.Vortex.Fredholm`. The value `2m` of its index at a continuous
-plane vortex lying in `A_m^k` for every `k` is proved in `TauCeti.Analysis.PDE.Vortex.Index`.
+So $`L_x : H^1 \to L^2` is upper semi-Fredholm at such a vortex. The vanishing of its cokernel is
+proved in {module -checked}`TauCeti.Analysis.PDE.Vortex.Fredholm`. The value $`2m` of its index at a
+continuous plane vortex lying in $`A_m^k` for every $`k` is proved in
+{module -checked}`TauCeti.Analysis.PDE.Vortex.Index`.
 
-Near a coefficient `a₀` at which the realization is onto with a finite-dimensional kernel, the
-projections onto the kernels of `L_a` along their `L²`-orthogonal complements, and the right
-inverses of `L_a` with values in those complements, depend continuously on `a`
-(`TauCeti.Vortex.exists_continuousOn_orthogonal_rightInverse_sobolevGaugeFixedOperator`). This is
-the general statement for Fredholm families,
-`ContinuousLinearMap.IsFredholm.exists_continuousOn_orthogonal_rightInverse`, applied to the
-Lipschitz family `a ↦ L_a` and the inclusion into `L²`.
+Near a coefficient $`a_0` at which the realization is onto with a finite-dimensional kernel, the
+projections onto the kernels of $`L_a` along their $`L^2`-orthogonal complements, and the right
+inverses of $`L_a` with values in those complements, depend continuously on $`a`
+({forward}`TauCeti.Vortex.exists_continuousOn_orthogonal_rightInverse_sobolevGaugeFixedOperator`).
+This is the general statement for Fredholm families,
+{name}`ContinuousLinearMap.IsFredholm.exists_continuousOn_orthogonal_rightInverse`, applied to the
+Lipschitz family $`a \mapsto L_a` and the inclusion into $`L^2`.
 
-Both are unique (`ContinuousLinearMap.IsOrthogonalKerProjection.unique`,
-`ContinuousLinearMap.IsOrthogonalRightInverse.unique`): at every coefficient where `L_a` is onto
-with a finite-dimensional kernel they are
-`ContinuousLinearMap.orthogonalKerProjection sobolevFieldValues L_a` and
-`ContinuousLinearMap.orthogonalRightInverse sobolevFieldValues L_a`, which are continuous in `L_a`
-there (`ContinuousLinearMap.IsFredholm.continuousAt_orthogonalKerProjection`,
-`ContinuousLinearMap.IsFredholm.continuousAt_orthogonalRightInverse`). Composed with a family of
-vortex coefficients continuous in `L∞`, at which the realization is onto with a
-finite-dimensional kernel (`TauCeti.Vortex.sobolevGaugeFixedOperator_surjective`,
-`TauCeti.Vortex.finiteDimensional_ker_sobolevGaugeFixedOperator`), they give continuous kernel
-projections and right inverses along that family
-(`TauCeti.Vortex.continuous_orthogonalKerProjection_sobolevGaugeFixedOperator`,
-`TauCeti.Vortex.continuous_orthogonalRightInverse_sobolevGaugeFixedOperator`). Since `a ↦ L_a`
-is affine (`TauCeti.Vortex.sobolevGaugeFixedOperator_eq_add`), hence smooth
-(`TauCeti.Vortex.contDiff_sobolevGaugeFixedOperator`), and over `ℝ` the projections and
-right inverses are `C^n` in the operator
-(`ContinuousLinearMap.IsFredholm.contDiffAt_orthogonalKerProjection`,
-`ContinuousLinearMap.IsFredholm.contDiffAt_orthogonalRightInverse`), they are `C^n` along a family
-of coefficients `C^n` in `L∞`
-(`TauCeti.Vortex.contDiff_orthogonalKerProjection_sobolevGaugeFixedOperator`,
-`TauCeti.Vortex.contDiff_orthogonalRightInverse_sobolevGaugeFixedOperator`). Along a family of
-coefficients differentiable at a point, `L_a` is differentiable there
-(`TauCeti.Vortex.differentiableAt_sobolevGaugeFixedOperator_comp`), and the derivative of `L_a`
-in a direction `v` is the zeroth-order operator whose coefficient is the derivative of `a` in that
-direction (`TauCeti.Vortex.fderiv_sobolevGaugeFixedOperator_comp_apply`). Along a family `C²` at
-a point, the second derivative of `L_a` is likewise the zeroth-order operator whose coefficient is
-the second derivative of `a`
-(`TauCeti.Vortex.fderiv_fun_fderiv_sobolevGaugeFixedOperator_comp_apply`), and along a curve `C^j`
-at a point its `j`-th derivative, `j ≠ 0`, is the zeroth-order operator whose coefficient is the
-`j`-th derivative of `a` (`TauCeti.Vortex.iteratedDeriv_sobolevGaugeFixedOperator_comp_apply`).
+Both are unique ({name}`ContinuousLinearMap.IsOrthogonalKerProjection.unique`,
+{name}`ContinuousLinearMap.IsOrthogonalRightInverse.unique`): at every coefficient where $`L_a` is
+onto with a finite-dimensional kernel they are
+{forward_lean (ns := TauCeti.Vortex)}`ContinuousLinearMap.orthogonalKerProjection sobolevFieldValues (sobolevGaugeFixedOperator a)`
+and
+{forward_lean (ns := TauCeti.Vortex)}`ContinuousLinearMap.orthogonalRightInverse sobolevFieldValues (sobolevGaugeFixedOperator a)`,
+which are continuous in $`L_a`
+there ({name}`ContinuousLinearMap.IsFredholm.continuousAt_orthogonalKerProjection`,
+{name}`ContinuousLinearMap.IsFredholm.continuousAt_orthogonalRightInverse`). Composed with a family
+of vortex coefficients continuous in $`L^\infty`, at which the realization is onto with a
+finite-dimensional kernel
+({name (scope := "TauCeti.Analysis.PDE.Vortex.Fredholm")}`TauCeti.Vortex.sobolevGaugeFixedOperator_surjective`,
+{forward}`TauCeti.Vortex.finiteDimensional_ker_sobolevGaugeFixedOperator`), they give continuous
+kernel projections and right inverses along that family
+({forward}`TauCeti.Vortex.continuous_orthogonalKerProjection_sobolevGaugeFixedOperator`,
+{forward}`TauCeti.Vortex.continuous_orthogonalRightInverse_sobolevGaugeFixedOperator`). Since
+$`a \mapsto L_a` is affine ({forward}`TauCeti.Vortex.sobolevGaugeFixedOperator_eq_add`), hence
+smooth ({forward}`TauCeti.Vortex.contDiff_sobolevGaugeFixedOperator`), and over $`\mathbb{R}` the
+projections and right inverses are $`C^n` in the operator
+({name}`ContinuousLinearMap.IsFredholm.contDiffAt_orthogonalKerProjection`,
+{name}`ContinuousLinearMap.IsFredholm.contDiffAt_orthogonalRightInverse`), they are $`C^n` along a
+family of coefficients $`C^n` in $`L^\infty`
+({forward}`TauCeti.Vortex.contDiff_orthogonalKerProjection_sobolevGaugeFixedOperator`,
+{forward}`TauCeti.Vortex.contDiff_orthogonalRightInverse_sobolevGaugeFixedOperator`). Along a family
+of coefficients differentiable at a point, $`L_a` is differentiable there
+({forward}`TauCeti.Vortex.differentiableAt_sobolevGaugeFixedOperator_comp`), and the derivative of
+$`L_a` in a direction $`v` is the zeroth-order operator whose coefficient is the derivative of $`a`
+in that direction ({forward}`TauCeti.Vortex.fderiv_sobolevGaugeFixedOperator_comp_apply`). Along a
+family $`C^2` at a point, the second derivative of $`L_a` is likewise the zeroth-order operator
+whose coefficient is the second derivative of $`a`
+({forward}`TauCeti.Vortex.fderiv_fun_fderiv_sobolevGaugeFixedOperator_comp_apply`), and along a
+curve $`C^j` at a point its $`j`-th derivative, $`j \ne 0`, is the zeroth-order operator whose
+coefficient is the $`j`-th derivative of $`a`
+({forward}`TauCeti.Vortex.iteratedDeriv_sobolevGaugeFixedOperator_comp_apply`).
 
 ## References
 
-* A. Jaffe and C. H. Taubes, *Vortices and Monopoles*, Progress in Physics 2, Birkhäuser, 1980,
+* A. Jaffe and C. H. Taubes, _Vortices and Monopoles_, Progress in Physics 2, Birkhäuser, 1980,
   Chapter III.
-* D. McDuff and D. Salamon, *J-holomorphic Curves and Symplectic Topology*, 2nd ed.,
+* D. McDuff and D. Salamon, _J-holomorphic Curves and Symplectic Topology_, 2nd ed.,
   Appendix A.1, for the Fredholm criterion with a compact error.
 -/
 
@@ -142,15 +158,18 @@ open scoped ENNReal Topology InnerProductSpace Gradient Distributions
 
 local notation "μ⊤" => Measure.restrict (volume : Measure ℂ) ((⊤ : Opens ℂ) : Set ℂ)
 
-/-- The values of a variation `y ∈ H¹(ℂ)⁴`, as an element of `L²(ℂ; ℝ⁴)`: the inclusion
-`H¹(ℂ)⁴ → L²(ℂ; ℝ⁴)`, through which the `L²` pairing is taken on `H¹(ℂ)⁴`. -/
+/-- The values of a variation $`y \in H^1(\mathbb{C})^4`, as an element of
+$`L^2(\mathbb{C}; \mathbb{R}^4)`: the inclusion
+$`H^1(\mathbb{C})^4 \to L^2(\mathbb{C}; \mathbb{R}^4)`, through which the $`L^2` pairing is taken on
+$`H^1(\mathbb{C})^4`.
+-/
 def sobolevFieldValues :
     (Fin 4 → W1p (volume : Measure ℂ) ⊤ 2) →L[ℝ] Lp (EuclideanSpace ℝ (Fin 4)) 2 μ⊤ :=
   ∑ j : Fin 4, ((ContinuousLinearMap.toSpanSingleton ℝ
     (EuclideanSpace.single j (1 : ℝ))).compLpL 2 μ⊤).comp
       ((W1p.value).comp (ContinuousLinearMap.proj j))
 
-/-- Almost everywhere, the `L²` values of a variation have the values of its four coordinates as
+/-- Almost everywhere, the $`L^2` values of a variation have the values of its four coordinates as
 coordinates. -/
 theorem sobolevFieldValues_ae_eq (y : Fin 4 → W1p (volume : Measure ℂ) ⊤ 2) :
     sobolevFieldValues y =ᵐ[μ⊤] fun z ↦ WithLp.toLp 2 fun j ↦ W1p.value (y j) z := by
@@ -170,7 +189,7 @@ theorem sobolevFieldValues_ae_eq (y : Fin 4 → W1p (volume : Measure ℂ) ⊤ 2
   ext i
   simp [WithLp.ofLp_sum, EuclideanSpace.single, Pi.single_apply]
 
-/-- A variation is determined by its `L²` values. -/
+/-- A variation is determined by its $`L^2` values. -/
 theorem sobolevFieldValues_injective : Function.Injective sobolevFieldValues := by
   refine (injective_iff_map_eq_zero _).2 fun y hy ↦ funext fun j ↦ ?_
   refine W1p.ext_value ?_
@@ -188,11 +207,12 @@ section FirstOrder
 variable (F : (Fin 4 → ℂ) →L[ℝ] EuclideanSpace ℝ (Fin 4))
   (Z : EuclideanSpace ℝ (Fin 4) →L[ℝ] EuclideanSpace ℝ (Fin 4) →L[ℝ] EuclideanSpace ℝ (Fin 4))
 
-/-- The realization `H¹(ℂ)⁴ → L²(ℂ; ℝ⁴)` of a first-order operator
-`y ↦ F(∇y₀, ∇y₁, ∇y₂, ∇y₃) + Z(x, y)` with constant leading part `F` and zeroth-order part `Z`
-bilinear in the values of a field `x` and of `y`, whose coefficients are given by the `L∞` class
-`a` of `x`. The leading part acts on the weak gradients of the four coordinates. Both the
-gauge-fixed vortex operator `L_x` and its formal adjoint `L_x*` are realized this way. -/
+/-- The realization $`H^1(\mathbb{C})^4 \to L^2(\mathbb{C}; \mathbb{R}^4)` of a first-order operator
+$`y \mapsto F(\nabla y_0, \nabla y_1, \nabla y_2, \nabla y_3) + Z(x, y)` with constant leading part
+{lean}`F` and zeroth-order part {lean}`Z` bilinear in the values of a field $`x` and of $`y`, whose
+coefficients are given by the $`L^\infty` class {lean}`a` of $`x`. The leading part acts on the weak
+gradients of the four coordinates. Both the gauge-fixed vortex operator $`L_x` and its formal
+adjoint $`L_x^*` are realized this way. -/
 def sobolevFirstOrderOperator (a : Lp (EuclideanSpace ℝ (Fin 4)) ∞ μ⊤) :
     (Fin 4 → W1p (volume : Measure ℂ) ⊤ 2) →L[ℝ] Lp (EuclideanSpace ℝ (Fin 4)) 2 μ⊤ :=
   ∑ j : Fin 4, ((F.comp (ContinuousLinearMap.single ℝ (fun _ : Fin 4 ↦ ℂ) j)).compLpL 2 μ⊤).comp
@@ -226,8 +246,8 @@ theorem sobolevFirstOrderOperator_apply_ae (a : Lp (EuclideanSpace ℝ (Fin 4)) 
   simp only [Finset.sum_apply, h₄, ← map_sum, Finset.univ_sum_single]
 
 /-- Changing the coefficient changes the realization only in its zeroth-order part: almost
-everywhere, the difference of the realizations at `a` and `b` is the zeroth-order term with
-coefficient `a - b`. -/
+everywhere, the difference of the realizations at {lean}`a` and {lean}`b` is the zeroth-order term
+with coefficient $`a - b`. -/
 theorem sobolevFirstOrderOperator_sub_apply_ae (a b : Lp (EuclideanSpace ℝ (Fin 4)) ∞ μ⊤)
     (y : Fin 4 → W1p (volume : Measure ℂ) ⊤ 2) :
     (sobolevFirstOrderOperator F Z a - sobolevFirstOrderOperator F Z b) y =ᵐ[μ⊤] fun z ↦
@@ -239,23 +259,23 @@ theorem sobolevFirstOrderOperator_sub_apply_ae (a b : Lp (EuclideanSpace ℝ (Fi
   rw [sub_apply, h, Pi.sub_apply, h₁, h₂, map_sub, sub_apply]
   abel
 
-/-- The realization is affine in the `L∞` class of the coefficient: it is the realization at `0`
-plus the zeroth-order part with coefficient `a`. -/
+/-- The realization is affine in the $`L^\infty` class of the coefficient: it is the realization at
+$`0` plus the zeroth-order part with coefficient {lean}`a`. -/
 theorem sobolevFirstOrderOperator_eq_add (a : Lp (EuclideanSpace ℝ (Fin 4)) ∞ μ⊤) :
     sobolevFirstOrderOperator F Z a = sobolevFirstOrderOperator F Z 0 +
       (Z.holderL μ⊤ ∞ 2 2 a).comp sobolevFieldValues := by
   simp only [sobolevFirstOrderOperator, map_zero, ContinuousLinearMap.zero_comp, add_zero]
 
-/-- The realization is a smooth function of the `L∞` class of the coefficient: it is affine in
-it, the realization at `0` plus the zeroth-order part with coefficient `a`. -/
+/-- The realization is a smooth function of the $`L^\infty` class of the coefficient: it is affine
+in it, the realization at $`0` plus the zeroth-order part with coefficient $`a`. -/
 theorem contDiff_sobolevFirstOrderOperator {n : WithTop ℕ∞} :
     ContDiff ℝ n (sobolevFirstOrderOperator F Z) := by
   rw [funext (sobolevFirstOrderOperator_eq_add F Z)]
   exact contDiff_const.add ((Z.holderL μ⊤ ∞ 2 2).contDiff.clm_comp contDiff_const)
 
-/-- On a variation `y` whose coordinates have the coordinates of a `C¹` field `Y` as
-representatives, the realization at the `L∞` class of a field `x` is the classical operator
-`F(∇Y₀, ∇Y₁, ∇Y₂, ∇Y₃) + Z(x, Y)`. -/
+/-- On a variation {lean}`y` whose coordinates have the coordinates of a $`C^1` field {lean}`Y` as
+representatives, the realization at the $`L^\infty` class of a field {lean}`x` is the classical
+operator $`F(\nabla Y_0, \nabla Y_1, \nabla Y_2, \nabla Y_3) + Z(x, Y)`. -/
 theorem sobolevFirstOrderOperator_ae_eq {a : Lp (EuclideanSpace ℝ (Fin 4)) ∞ μ⊤}
     {x : ℂ → EuclideanSpace ℝ (Fin 4)} (hax : a =ᵐ[μ⊤] x)
     {y : Fin 4 → W1p (volume : Measure ℂ) ⊤ 2} {Y : ℂ → EuclideanSpace ℝ (Fin 4)}
@@ -272,14 +292,14 @@ theorem sobolevFirstOrderOperator_ae_eq {a : Lp (EuclideanSpace ℝ (Fin 4)) ∞
 
 end FirstOrder
 
-/-- The realization `H¹(ℂ)⁴ → L²(ℂ; ℝ⁴)` of the gauge-fixed vortex operator `L_x`, whose
-zeroth-order coefficients are given by the `L∞` class `a` of the field `x`. The leading part
-acts on the weak gradients of the four coordinates. -/
+/-- The realization $`H^1(\mathbb{C})^4 \to L^2(\mathbb{C}; \mathbb{R}^4)` of the gauge-fixed vortex
+operator $`L_x`, whose zeroth-order coefficients are given by the $`L^\infty` class {lean}`a` of the
+field $`x`. The leading part acts on the weak gradients of the four coordinates. -/
 def sobolevGaugeFixedOperator (a : Lp (EuclideanSpace ℝ (Fin 4)) ∞ μ⊤) :
     (Fin 4 → W1p (volume : Measure ℂ) ⊤ 2) →L[ℝ] Lp (EuclideanSpace ℝ (Fin 4)) 2 μ⊤ :=
   sobolevFirstOrderOperator gaugeFixedFirstOrder gaugeFixedZerothOrder a
 
-/-- Almost everywhere, the realization is given by the formula of `L_x` with the weak gradients
+/-- Almost everywhere, the realization is given by the formula of $`L_x` with the weak gradients
 and the values of the coordinates. -/
 theorem sobolevGaugeFixedOperator_apply_ae (a : Lp (EuclideanSpace ℝ (Fin 4)) ∞ μ⊤)
     (y : Fin 4 → W1p (volume : Measure ℂ) ⊤ 2) :
@@ -289,16 +309,16 @@ theorem sobolevGaugeFixedOperator_apply_ae (a : Lp (EuclideanSpace ℝ (Fin 4)) 
   sobolevFirstOrderOperator_apply_ae _ _ a y
 
 /-- Changing the coefficient changes the realization only in its zeroth-order part: almost
-everywhere, the difference of the realizations at `a` and `b` is the zeroth-order term with
-coefficient `a - b`. -/
+everywhere, the difference of the realizations at {lean}`a` and {lean}`b` is the zeroth-order term
+with coefficient $`a - b`. -/
 theorem sobolevGaugeFixedOperator_sub_apply_ae (a b : Lp (EuclideanSpace ℝ (Fin 4)) ∞ μ⊤)
     (y : Fin 4 → W1p (volume : Measure ℂ) ⊤ 2) :
     (sobolevGaugeFixedOperator a - sobolevGaugeFixedOperator b) y =ᵐ[μ⊤] fun z ↦
       gaugeFixedZerothOrder (a z - b z) (WithLp.toLp 2 fun j ↦ W1p.value (y j) z) :=
   sobolevFirstOrderOperator_sub_apply_ae _ _ a b y
 
-/-- The realization depends Lipschitz continuously, in operator norm, on the `L∞` class of the
-coefficient. -/
+/-- The realization depends Lipschitz continuously, in operator norm, on the $`L^\infty` class of
+the coefficient. -/
 theorem exists_lipschitzWith_sobolevGaugeFixedOperator :
     ∃ K, LipschitzWith K sobolevGaugeFixedOperator := by
   set V := sobolevFieldValues
@@ -314,27 +334,27 @@ theorem exists_lipschitzWith_sobolevGaugeFixedOperator :
     _ ≤ ‖H‖ * ‖a - b‖ * ‖V‖ := by gcongr; exact H.le_opNorm _
     _ = _ := by push_cast; ring
 
-/-- The realization depends continuously, in operator norm, on the `L∞` class of the
+/-- The realization depends continuously, in operator norm, on the $`L^\infty` class of the
 coefficient. -/
 theorem continuous_sobolevGaugeFixedOperator :
     Continuous sobolevGaugeFixedOperator :=
   exists_lipschitzWith_sobolevGaugeFixedOperator.elim fun _ h ↦ h.continuous
 
-/-- The realization is affine in the `L∞` class of the coefficient: it is the realization at `0`
-plus the zeroth-order part with coefficient `a`. -/
+/-- The realization is affine in the $`L^\infty` class of the coefficient: it is the realization at
+$`0` plus the zeroth-order part with coefficient {lean}`a`. -/
 theorem sobolevGaugeFixedOperator_eq_add (a : Lp (EuclideanSpace ℝ (Fin 4)) ∞ μ⊤) :
     sobolevGaugeFixedOperator a = sobolevGaugeFixedOperator 0 +
       (gaugeFixedZerothOrder.holderL μ⊤ ∞ 2 2 a).comp sobolevFieldValues :=
   sobolevFirstOrderOperator_eq_add _ _ a
 
-/-- The realization is a smooth function of the `L∞` class of the coefficient: it is affine in
-it, the realization at `0` plus the zeroth-order part with coefficient `a`. -/
+/-- The realization is a smooth function of the $`L^\infty` class of the coefficient: it is affine
+in it, the realization at $`0` plus the zeroth-order part with coefficient $`a`. -/
 theorem contDiff_sobolevGaugeFixedOperator {n : WithTop ℕ∞} :
     ContDiff ℝ n sobolevGaugeFixedOperator :=
   contDiff_sobolevFirstOrderOperator _ _
 
-/-- Along a family of coefficients differentiable at `p₀`, the realizations are differentiable
-at `p₀`. -/
+/-- Along a family of coefficients differentiable at {lean}`p₀`, the realizations are differentiable
+at {lean}`p₀`. -/
 theorem differentiableAt_sobolevGaugeFixedOperator_comp {X : Type*} [NormedAddCommGroup X]
     [NormedSpace ℝ X] {a : X → Lp (EuclideanSpace ℝ (Fin 4)) ∞ μ⊤} {p₀ : X}
     (ha : DifferentiableAt ℝ a p₀) :
@@ -342,11 +362,11 @@ theorem differentiableAt_sobolevGaugeFixedOperator_comp {X : Type*} [NormedAddCo
   ((contDiff_sobolevGaugeFixedOperator (n := 1)).differentiable one_ne_zero).differentiableAt.comp
     p₀ ha
 
-/-- **The derivative of the realization along a family of coefficients.** The realization is
-affine in the `L∞` class of the coefficient, so along a family `a` of coefficients differentiable
-at `p₀` its derivative in the direction `v`, applied to `y`, is the zeroth-order part with
-coefficient `a' = Da(p₀) v`: the `L²` class of `z ↦ Z(a'(z), y(z))`, with `Z` the bilinear map
-`gaugeFixedZerothOrder`. -/
+/-- *The derivative of the realization along a family of coefficients.* The realization is affine in
+the $`L^\infty` class of the coefficient, so along a family {lean}`a` of coefficients differentiable
+at {lean}`p₀` its derivative in the direction {lean}`v`, applied to {lean}`y`, is the zeroth-order
+part with coefficient $`a' = Da(p_0) v`: the $`L^2` class of $`z \mapsto Z(a'(z), y(z))`, with $`Z`
+the bilinear map {name}`gaugeFixedZerothOrder`. -/
 theorem fderiv_sobolevGaugeFixedOperator_comp_apply {X : Type*} [NormedAddCommGroup X]
     [NormedSpace ℝ X] {a : X → Lp (EuclideanSpace ℝ (Fin 4)) ∞ μ⊤} {p₀ : X}
     (ha : DifferentiableAt ℝ a p₀) (v : X) (y : Fin 4 → W1p (volume : Measure ℂ) ⊤ 2) :
@@ -366,11 +386,12 @@ theorem fderiv_sobolevGaugeFixedOperator_comp_apply {X : Type*} [NormedAddCommGr
     (((differentiableAt_sobolevGaugeFixedOperator_comp ha).hasFDerivAt.clm_apply
       (hasFDerivAt_const y p₀)).unique h)
 
-/-- **The second derivative of the realization along a family of coefficients.** The realization
-is affine in the `L∞` class of the coefficient, so along a family `a` of coefficients that is `C²`
-at `p₀`, the derivative along `w` of `p ↦ D(L_(a p)) v y` is the zeroth-order part with
-coefficient `a'' = D(p ↦ Da(p) v)(p₀) w`, the second derivative of `a` along `w` and `v`: the `L²`
-class of `z ↦ Z(a''(z), y(z))`, with `Z` the bilinear map `gaugeFixedZerothOrder`. -/
+/-- *The second derivative of the realization along a family of coefficients.* The realization is
+affine in the $`L^\infty` class of the coefficient, so along a family {lean}`a` of coefficients that
+is $`C^2` at {lean}`p₀`, the derivative along {lean}`w` of $`p \mapsto D(L_{a p}) v y` is the
+zeroth-order part with coefficient $`a'' = D(p \mapsto Da(p) v)(p_0) w`, the second derivative of
+{lean}`a` along {lean}`w` and {lean}`v`: the $`L^2` class of $`z \mapsto Z(a''(z), y(z))`, with $`Z`
+the bilinear map {name}`gaugeFixedZerothOrder`. -/
 theorem fderiv_fun_fderiv_sobolevGaugeFixedOperator_comp_apply {X : Type*}
     [NormedAddCommGroup X] [NormedSpace ℝ X] {a : X → Lp (EuclideanSpace ℝ (Fin 4)) ∞ μ⊤}
     {p₀ : X} (ha : ContDiffAt ℝ 2 a p₀) (v w : X) (y : Fin 4 → W1p (volume : Measure ℂ) ⊤ 2) :
@@ -391,10 +412,11 @@ theorem fderiv_fun_fderiv_sobolevGaugeFixedOperator_comp_apply {X : Type*}
     (H.flip (sobolevFieldValues y)).hasFDerivAt.comp p₀ hd.hasFDerivAt
   rw [h1.fderiv_eq, h2.fderiv, ContinuousLinearMap.comp_apply, ContinuousLinearMap.flip_apply]
 
-/-- **The derivatives of the realization along a curve of coefficients.** The realization is
-affine in the `L∞` class of the coefficient, so along a curve `a` of coefficients `C^j` at `t₀`, its
-`j`-th derivative for `j ≠ 0` is the zeroth-order operator `y ↦ Z(aⱼ, y)` whose coefficient is the
-`j`-th derivative `aⱼ` of `a` at `t₀`. -/
+/-- *The derivatives of the realization along a curve of coefficients.* The realization is affine in
+the $`L^\infty` class of the coefficient, so along a curve {lean}`a` of coefficients $`C^j` at
+{lean}`t₀`, its {lean}`j`-th derivative for $`j \ne 0` is the zeroth-order operator
+$`y \mapsto Z(a_j, y)` whose coefficient is the {lean}`j`-th derivative $`a_j` of {lean}`a` at
+{lean}`t₀`. -/
 theorem iteratedDeriv_sobolevGaugeFixedOperator_comp_apply
     {a : ℝ → Lp (EuclideanSpace ℝ (Fin 4)) ∞ μ⊤} {t₀ : ℝ} {j : ℕ} (ha : ContDiffAt ℝ j a t₀)
     (hj : j ≠ 0) (y : Fin 4 → W1p (volume : Measure ℂ) ⊤ 2) :
@@ -413,9 +435,9 @@ theorem iteratedDeriv_sobolevGaugeFixedOperator_comp_apply
     (H.flip (sobolevFieldValues y)).iteratedDeriv_comp_left ha le_rfl] at h
   simpa [A, H] using h.symm
 
-/-- On a variation `y` whose coordinates have the coordinates of a `C¹` field `Y` as
-representatives, the realization at the `L∞` class of a field `x` is the classical gauge-fixed
-operator `L_x Y`. -/
+/-- On a variation {lean}`y` whose coordinates have the coordinates of a $`C^1` field {lean}`Y` as
+representatives, the realization at the $`L^\infty` class of a field {lean}`x` is the classical
+gauge-fixed operator $`L_x Y`. -/
 theorem sobolevGaugeFixedOperator_ae_eq_gaugeFixedOperator
     {a : Lp (EuclideanSpace ℝ (Fin 4)) ∞ μ⊤} {x : ℂ → EuclideanSpace ℝ (Fin 4)}
     (hax : a =ᵐ[μ⊤] x) {y : Fin 4 → W1p (volume : Measure ℂ) ⊤ 2}
@@ -426,7 +448,7 @@ theorem sobolevGaugeFixedOperator_ae_eq_gaugeFixedOperator
   rw [gaugeFixedOperator_eq_gaugeFixedFirstOrder_add]
   exact h
 
-/-- The values of the four coordinates on the disc of radius `R`, as `L²` classes there: the
+/-- The values of the four coordinates on the disc of radius {lean}`R`, as $`L^2` classes there: the
 compact error term of the coercive estimate. -/
 private def discValues (R : ℝ) :
     (Fin 4 → W1p (volume : Measure ℂ) ⊤ 2) →L[ℝ]
@@ -461,10 +483,12 @@ section TestField
 
 variable (φ : Fin 4 → 𝓓((⊤ : Opens ℂ), ℝ))
 
-/-- The field `z ↦ (φ₀ z, φ₁ z, φ₂ z, φ₃ z)` of a quadruple of test functions. -/
+/-- The field $`z \mapsto (\varphi_0 z, \varphi_1 z, \varphi_2 z, \varphi_3 z)` of a quadruple of
+test functions. -/
 def testField : ℂ → EuclideanSpace ℝ (Fin 4) := fun z ↦ WithLp.toLp 2 fun j ↦ φ j z
 
-/-- The value of a field of test functions at `z` is the quadruple of their values at `z`. -/
+/-- The value of a field of test functions at {lean}`z` is the quadruple of their values at
+{lean}`z`. -/
 @[simp]
 theorem testField_apply (z : ℂ) : testField φ z = WithLp.toLp 2 fun j ↦ φ j z := (rfl)
 
@@ -482,14 +506,14 @@ coordinates. -/
 theorem norm_testField_sq (z : ℂ) : ‖testField φ z‖ ^ 2 = ∑ j, φ j z ^ 2 := by
   simp [EuclideanSpace.real_norm_sq_eq]
 
-/-- The coordinates of the element of `H¹(ℂ)⁴` given by a quadruple of test functions are the
-coordinates of their field. -/
+/-- The coordinates of the element of $`H^1(\mathbb{C})^4` given by a quadruple of test functions
+are the coordinates of their field. -/
 theorem value_ofTestFunctionₗ_ae_eq_testField (j : Fin 4) :
     W1p.value (W1p.ofTestFunctionₗ volume ⊤ 2 (φ j)) =ᵐ[μ⊤] fun z ↦ testField φ z j :=
   (W1p.value_ofTestFunctionₗ_ae (p := 2) (φ j)).mono fun z hz ↦ by simp [hz]
 
-/-- The values of the element of `H¹(ℂ)⁴` given by a quadruple of test functions are the field of
-those test functions. -/
+/-- The values of the element of $`H^1(\mathbb{C})^4` given by a quadruple of test functions are the
+field of those test functions. -/
 theorem sobolevFieldValues_ofTestFunctionₗ_ae :
     sobolevFieldValues (fun j ↦ W1p.ofTestFunctionₗ volume ⊤ 2 (φ j)) =ᵐ[μ⊤] testField φ := by
   filter_upwards [sobolevFieldValues_ae_eq (fun j ↦ W1p.ofTestFunctionₗ volume ⊤ 2 (φ j)),
@@ -500,8 +524,9 @@ theorem sobolevFieldValues_ofTestFunctionₗ_ae :
 
 end TestField
 
-/-- On a field of test functions, the squared `L²` norm of the realization of a first-order
-operator `F(∇y₀, ∇y₁, ∇y₂, ∇y₃) + Z(x, y)` is the integral of the squared classical operator. -/
+/-- On a field of test functions, the squared $`L^2` norm of the realization of a first-order
+operator $`F(\nabla y_0, \nabla y_1, \nabla y_2, \nabla y_3) + Z(x, y)` is the integral of the
+squared classical operator. -/
 theorem norm_sobolevFirstOrderOperator_ofTestFunctionₗ_sq
     (F : (Fin 4 → ℂ) →L[ℝ] EuclideanSpace ℝ (Fin 4))
     (Z : EuclideanSpace ℝ (Fin 4) →L[ℝ] EuclideanSpace ℝ (Fin 4) →L[ℝ] EuclideanSpace ℝ (Fin 4))
@@ -596,9 +621,11 @@ private theorem norm_sq_le_of_testFunction {x : ℂ → EuclideanSpace ℝ (Fin 
 
 variable {x : ℂ → EuclideanSpace ℝ (Fin 4)} {a : Lp (EuclideanSpace ℝ (Fin 4)) ∞ μ⊤}
 
-/-- **The coercive estimate for `L_x` on `H¹`.** At a `C¹` vortex `x` with `|α| → 1` and
-`∇₁ α → 0` at infinity and with `L∞` class `a`, there are a radius `R` and a constant `C` with
-`‖y‖²_{H¹} ≤ C (‖L_x y‖²_{L²} + ‖y‖²_{L²(B_R)})` for every `y ∈ H¹(ℂ)⁴`. -/
+/-- *The coercive estimate for $`L_x` on $`H^1`.* At a $`C^1` vortex {lean}`x` with
+$`|\alpha| \to 1` and $`\nabla_1 \alpha \to 0` at infinity and with $`L^\infty` class {lean}`a`,
+there are a radius $`R` and a constant $`C` with
+$`\|y\|_{H^1}^2 \le C (\|L_x y\|_{L^2}^2 + \|y\|_{L^2(B_R)}^2)` for every
+$`y \in H^1(\mathbb{C})^4`. -/
 theorem exists_norm_sq_le_mul_norm_sobolevGaugeFixedOperator_sq_add (hx : ContDiff ℝ 1 x)
     (hsol : ∀ z, equation x z = 0)
     (hlim : Tendsto (fun z ↦ 4 * (x z 2 ^ 2 + x z 3 ^ 2)) (cocompact ℂ) (𝓝 1))
@@ -670,8 +697,8 @@ private theorem exists_compact_estimate (hx : ContDiff ℝ 1 x) (hsol : ∀ z, e
     norm_nonneg (discValues R y), mul_nonneg (mul_nonneg hs₀ (norm_nonneg
       (sobolevGaugeFixedOperator a y))) (mul_nonneg hs₀ (norm_nonneg (discValues R y)))]
 
-/-- **The kernel of `L_x` on `H¹` is finite dimensional** at a `C¹` vortex `x` with `|α| → 1`
-and `∇₁ α → 0` at infinity and with `L∞` class `a`. -/
+/-- *The kernel of $`L_x` on $`H^1` is finite dimensional* at a $`C^1` vortex {lean}`x` with
+$`|\alpha| \to 1` and $`\nabla_1 \alpha \to 0` at infinity and with $`L^\infty` class {lean}`a`. -/
 theorem finiteDimensional_ker_sobolevGaugeFixedOperator (hx : ContDiff ℝ 1 x)
     (hsol : ∀ z, equation x z = 0)
     (hlim : Tendsto (fun z ↦ 4 * (x z 2 ^ 2 + x z 3 ^ 2)) (cocompact ℂ) (𝓝 1))
@@ -682,8 +709,8 @@ theorem finiteDimensional_ker_sobolevGaugeFixedOperator (hx : ContDiff ℝ 1 x)
   exact (sobolevGaugeFixedOperator a).finiteDimensional_ker_of_compact_estimate
     ((isCompactOperator_discValues R).smul (2 * C)) h
 
-/-- **The range of `L_x : H¹ → L²` is closed** at a `C¹` vortex `x` with `|α| → 1` and
-`∇₁ α → 0` at infinity and with `L∞` class `a`. -/
+/-- *The range of $`L_x : H^1 \to L^2` is closed* at a $`C^1` vortex {lean}`x` with
+$`|\alpha| \to 1` and $`\nabla_1 \alpha \to 0` at infinity and with $`L^\infty` class {lean}`a`. -/
 theorem isClosed_range_sobolevGaugeFixedOperator (hx : ContDiff ℝ 1 x)
     (hsol : ∀ z, equation x z = 0)
     (hlim : Tendsto (fun z ↦ 4 * (x z 2 ^ 2 + x z 3 ^ 2)) (cocompact ℂ) (𝓝 1))
@@ -695,17 +722,17 @@ theorem isClosed_range_sobolevGaugeFixedOperator (hx : ContDiff ℝ 1 x)
   exact (sobolevGaugeFixedOperator a).isClosed_range_of_compact_estimate
     ((isCompactOperator_discValues R).smul (2 * C)) h
 
-/-- **The `L²`-orthogonal kernel projections and right inverses of `L_x : H¹ → L²` move
-continuously with the coefficient.** Let `a₀` be an `L∞` class at which the realization is onto
-with a finite-dimensional kernel; at a plane vortex these hypotheses are supplied by
-`TauCeti.Vortex.sobolevGaugeFixedOperator_surjective` and
-`TauCeti.Vortex.finiteDimensional_ker_sobolevGaugeFixedOperator`. Near `a₀` in `L∞`, every
-realization `L_a` is onto, and there are families of operators `π a` on `H¹(ℂ)⁴` and
-`Q a : L² → H¹(ℂ)⁴`, continuous in `a` for the operator norms,
-such that `π a` is the projection onto the kernel of `L_a` along its `L²`-orthogonal complement,
-`Q a` is a right inverse of `L_a` whose values are `L²`-orthogonal to that kernel, and every `y`
-splits as `y = π a y + Q a (L_a y)`. The `L²` pairing on `H¹(ℂ)⁴` is taken through the inclusion
-`sobolevFieldValues`. -/
+/-- *The $`L^2`-orthogonal kernel projections and right inverses of $`L_x : H^1 \to L^2` move
+continuously with the coefficient.* Let {lean}`a₀` be an $`L^\infty` class at which the realization
+is onto with a finite-dimensional kernel; at a plane vortex these hypotheses are supplied by
+{name (scope := "TauCeti.Analysis.PDE.Vortex.Fredholm")}`TauCeti.Vortex.sobolevGaugeFixedOperator_surjective`
+and {name}`TauCeti.Vortex.finiteDimensional_ker_sobolevGaugeFixedOperator`. Near {lean}`a₀` in
+$`L^\infty`, every realization $`L_a` is onto, and there are families of operators $`\pi a` on
+$`H^1(\mathbb{C})^4` and $`Q a : L^2 \to H^1(\mathbb{C})^4`, continuous in $`a` for the operator
+norms, such that $`\pi a` is the projection onto the kernel of $`L_a` along its $`L^2`-orthogonal
+complement, $`Q a` is a right inverse of $`L_a` whose values are $`L^2`-orthogonal to that kernel,
+and every $`y` splits as $`y = \pi a y + Q a (L_a y)`. The $`L^2` pairing on $`H^1(\mathbb{C})^4` is
+taken through the inclusion {name}`sobolevFieldValues`. -/
 theorem exists_continuousOn_orthogonal_rightInverse_sobolevGaugeFixedOperator
     {a₀ : Lp (EuclideanSpace ℝ (Fin 4)) ∞ μ⊤}
     (hsurj : Function.Surjective (sobolevGaugeFixedOperator a₀))
@@ -738,10 +765,10 @@ variable {X : Type*} [TopologicalSpace X] {a : X → Lp (EuclideanSpace ℝ (Fin
   (hfin : ∀ x, FiniteDimensional ℝ (sobolevGaugeFixedOperator (a x)).ker)
 include ha hsurj hfin
 
-/-- **Continuity of the kernel projections along a family of coefficients.** Along a family of
-`L∞` coefficients `a x`, continuous in `x`, at which the realization `L_a : H¹ → L²` is onto with
-a finite-dimensional kernel, the projection of `H¹(ℂ)⁴` onto the kernel of `L_a` along its
-`L²`-orthogonal complement depends continuously on `x`, in operator norm. -/
+/-- *Continuity of the kernel projections along a family of coefficients.* Along a family of
+$`L^\infty` coefficients $`a(x)`, continuous in $`x`, at which the realization $`L_a : H^1 \to L^2`
+is onto with a finite-dimensional kernel, the projection of $`H^1(\mathbb{C})^4` onto the kernel of
+$`L_a` along its $`L^2`-orthogonal complement depends continuously on $`x`, in operator norm. -/
 theorem continuous_orthogonalKerProjection_sobolevGaugeFixedOperator :
     Continuous fun x ↦ ContinuousLinearMap.orthogonalKerProjection sobolevFieldValues
       (sobolevGaugeFixedOperator (a x)) :=
@@ -752,10 +779,10 @@ theorem continuous_orthogonalKerProjection_sobolevGaugeFixedOperator :
       (f := fun x ↦ sobolevGaugeFixedOperator (a x))
       (continuous_sobolevGaugeFixedOperator.comp ha).continuousAt
 
-/-- **Continuity of the right inverses along a family of coefficients.** Along a family of `L∞`
-coefficients `a x`, continuous in `x`, at which the realization `L_a : H¹ → L²` is onto with a
-finite-dimensional kernel, the right inverse of `L_a` with values `L²`-orthogonal to its kernel
-depends continuously on `x`, in operator norm. -/
+/-- *Continuity of the right inverses along a family of coefficients.* Along a family of $`L^\infty`
+coefficients $`a(x)`, continuous in $`x`, at which the realization $`L_a : H^1 \to L^2` is onto with
+a finite-dimensional kernel, the right inverse of $`L_a` with values $`L^2`-orthogonal to its kernel
+depends continuously on $`x`, in operator norm. -/
 theorem continuous_orthogonalRightInverse_sobolevGaugeFixedOperator :
     Continuous fun x ↦ ContinuousLinearMap.orthogonalRightInverse sobolevFieldValues
       (sobolevGaugeFixedOperator (a x)) :=
@@ -776,10 +803,10 @@ variable {X : Type*} [NormedAddCommGroup X] [NormedSpace ℝ X] {n : WithTop ℕ
   (hfin : ∀ x, FiniteDimensional ℝ (sobolevGaugeFixedOperator (a x)).ker)
 include ha hsurj hfin
 
-/-- **Smoothness of the kernel projections along a family of coefficients.** Along a family of
-`L∞` coefficients `a x`, `C^n` in `x`, at which the realization `L_a : H¹ → L²` is onto with a
-finite-dimensional kernel, the projection of `H¹(ℂ)⁴` onto the kernel of `L_a` along its
-`L²`-orthogonal complement is a `C^n` function of `x`, in operator norm. -/
+/-- *Smoothness of the kernel projections along a family of coefficients.* Along a family of
+$`L^\infty` coefficients $`a(x)`, $`C^n` in $`x`, at which the realization $`L_a : H^1 \to L^2` is
+onto with a finite-dimensional kernel, the projection of $`H^1(\mathbb{C})^4` onto the kernel of
+$`L_a` along its $`L^2`-orthogonal complement is a $`C^n` function of $`x`, in operator norm. -/
 theorem contDiff_orthogonalKerProjection_sobolevGaugeFixedOperator :
     ContDiff ℝ n fun x ↦ ContinuousLinearMap.orthogonalKerProjection sobolevFieldValues
       (sobolevGaugeFixedOperator (a x)) :=
@@ -789,10 +816,10 @@ theorem contDiff_orthogonalKerProjection_sobolevGaugeFixedOperator :
       sobolevFieldValues_injective (hsurj x)).comp (f := fun x ↦ sobolevGaugeFixedOperator (a x))
       x (contDiff_sobolevGaugeFixedOperator.comp ha).contDiffAt
 
-/-- **Smoothness of the right inverses along a family of coefficients.** Along a family of `L∞`
-coefficients `a x`, `C^n` in `x`, at which the realization `L_a : H¹ → L²` is onto with a
-finite-dimensional kernel, the right inverse of `L_a` with values `L²`-orthogonal to its kernel is
-a `C^n` function of `x`, in operator norm. -/
+/-- *Smoothness of the right inverses along a family of coefficients.* Along a family of $`L^\infty`
+coefficients $`a(x)`, $`C^n` in $`x`, at which the realization $`L_a : H^1 \to L^2` is onto with a
+finite-dimensional kernel, the right inverse of $`L_a` with values $`L^2`-orthogonal to its kernel
+is a $`C^n` function of $`x`, in operator norm. -/
 theorem contDiff_orthogonalRightInverse_sobolevGaugeFixedOperator :
     ContDiff ℝ n fun x ↦ ContinuousLinearMap.orthogonalRightInverse sobolevFieldValues
       (sobolevGaugeFixedOperator (a x)) :=

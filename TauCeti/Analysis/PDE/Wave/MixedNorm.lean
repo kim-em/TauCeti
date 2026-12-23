@@ -13,90 +13,104 @@ import TauCeti.Analysis.Fourier.LittlewoodPaley.Reconstruction
 import TauCeti.MeasureTheory.Function.Lp.Integral.Functional
 import TauCeti.MeasureTheory.Function.Lp.MixedNorm
 import TauCeti.MeasureTheory.Function.Lp.MixedNorm.Bounded
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Mixed-norm Strichartz estimates for the frequency-localized wave equation
 
-On a real inner product space `E` of dimension `n`, let `D = √(-Δ)` and let `Pⱼ`, `j ∈ ℤ`, be the
-`L²` Fourier multiplier with the homogeneous Littlewood–Paley cutoff `ψⱼ`
-(`ContDiffBump.littlewoodPaley`) as symbol. The solution of the free wave equation `∂ₜ²u - Δu = 0`
-with `u(0) = f` and `∂ₜu(0) = g` is
+On a real inner product space $`E` of dimension $`n`, let $`D = \sqrt{-\Delta}` and let $`P_j`,
+$`j \in \mathbb{Z}`, be the $`L^2` Fourier multiplier with the homogeneous Littlewood–Paley cutoff
+$`\psi_j` ({name}`ContDiffBump.littlewoodPaley`) as symbol. The solution of the free wave equation
+$`\partial_t^2 u - \Delta u = 0` with $`u(0) = f` and $`\partial_t u(0) = g` is
 
-`u(t) = cos(tD) f + D⁻¹ sin(tD) g`
+$`u(t) = \cos(tD) f + D^{-1} \sin(tD) g`
 
-(`TauCeti.waveCosPropagator`, `TauCeti.waveSinPropagator`). The Strichartz estimates for the
-frequency-localized half-wave propagators `W₊(t) Pⱼ`, `W₊(t) = exp(itD)`, are proved in weak form
-in `TauCeti.Analysis.PDE.Wave.Strichartz`. This file turns them into mixed-norm estimates for the
-free wave propagators, uniformly in the scale `j`. Let `(q, r)` be wave-admissible,
-`2 / q + (n - 1) / r ≤ (n - 1) / 2`, with `2 < q < ∞`, and let `γ = n / 2 - n / r - 1 / q`. Then
-there is `C` such that for every `j ∈ ℤ`,
+({name}`TauCeti.waveCosPropagator`, {name}`TauCeti.waveSinPropagator`). The Strichartz estimates for
+the frequency-localized half-wave propagators $`W_+(t) P_j`, $`W_+(t) = \exp(itD)`, are proved in
+weak form in {module}`TauCeti.Analysis.PDE.Wave.Strichartz`. This file turns them into mixed-norm
+estimates for the free wave propagators, uniformly in the scale $`j`. Let $`(q, r)` be
+wave-admissible, $`2 / q + (n - 1) / r \le (n - 1) / 2`, with $`2 < q < \infty`, and let
+$`\gamma = n / 2 - n / r - 1 / q`. Then there is $`C` such that for every $`j \in \mathbb{Z}`,
 
-* `‖W₊(t) Pⱼ f‖_{L^q_t L^r_x} ≤ C 2^{jγ} ‖f‖₂` and `‖cos(tD) Pⱼ f‖_{L^q_t L^r_x} ≤ C 2^{jγ} ‖f‖₂`;
-* `‖D⁻¹ sin(tD) Pⱼ g‖_{L^q_t L^r_x} ≤ C 2^{j(γ - 1)} ‖g‖₂`.
+* $`\|W_+(t) P_j f\|_{L^q_t L^r_x} \le C 2^{j\gamma} \|f\|_2` and
+  $`\|\cos(tD) P_j f\|_{L^q_t L^r_x} \le C 2^{j\gamma} \|f\|_2`;
+* $`\|D^{-1} \sin(tD) P_j g\|_{L^q_t L^r_x} \le C 2^{j(\gamma - 1)} \|g\|_2`.
 
-At the pairs `(∞, r)`, `2 ≤ r ≤ ∞`, which are all wave-admissible, the estimates for `W₊(t) Pⱼ`,
-`cos(tD) Pⱼ` and `D⁻¹ sin(tD) Pⱼ` hold in `L^∞_t L^r_x` with `γ = n / 2 - n / r`. These three
-estimates hold in `L^r_x` at every time `t`, by Bernstein's inequality, since `W₊(t)` commutes with
-`Pⱼ` and is unitary on `L²`.
+At the pairs $`(\infty, r)`, $`2 \le r \le \infty`, which are all wave-admissible, the estimates for
+$`W_+(t) P_j`, $`\cos(tD) P_j` and $`D^{-1} \sin(tD) P_j` hold in $`L^{\infty}_t L^r_x` with
+$`\gamma = n / 2 - n / r`. These three estimates hold in $`L^r_x` at every time $`t`, by Bernstein's
+inequality, since $`W_+(t)` commutes with $`P_j` and is unitary on $`L^2`.
 
-The factor `2^{-j}` gained over the half-wave estimates is the size of `D⁻¹` at frequencies
-`‖ξ‖ ≈ 2^j`. These are the frequency-localized estimates from which the homogeneous Strichartz
-estimates for the wave equation, with data in homogeneous Besov and Sobolev classes, are assembled
-by Littlewood–Paley summation. The bilinear and retarded estimates for the frequency-localized
-Duhamel term `∫_{s < t} D⁻¹ sin((t - s)D) Pⱼ Pⱼ F(s) ds` are proved in
-`TauCeti.Analysis.PDE.Wave.Retarded`.
+The factor $`2^{-j}` gained over the half-wave estimates is the size of $`D^{-1}` at frequencies
+$`\|\xi\| \approx 2^j`. These are the frequency-localized estimates from which the homogeneous
+Strichartz estimates for the wave equation, with data in homogeneous Besov and Sobolev classes, are
+assembled by Littlewood–Paley summation. The bilinear and retarded estimates for the
+frequency-localized Duhamel term $`\int_{s < t} D^{-1} \sin((t - s)D) P_j P_j F(s) ds` are proved in
+{module -checked}`TauCeti.Analysis.PDE.Wave.Retarded`.
 
 ## The argument
 
-The symbol `1 / (2π ‖·‖)` is smooth away from the origin, so it agrees on the annulus
-`φ.rIn / 2 ≤ ‖ξ‖ ≤ φ.rOut`, which contains the support of `ψ₀`, with a Schwartz function `θ`
-(`ContDiffBump.exists_eqOn_inv_of_contDiffOn`). Let `Mⱼ` be the multiplier with symbol
-`θ(2^{-j} ·)`. Its kernel is the `L¹`-normalised dilate of `𝓕⁻ θ`, so `Mⱼ` is bounded on every
-`Lᵖ` uniformly in `j`, and `2^{-j} θ(2^{-j} ξ) · 2π ‖ξ‖ = 1` on the support of `ψⱼ`. Since
-`sin x = (e^{ix} - e^{-ix}) / 2i`,
+The symbol $`1 / (2\pi \|\cdot\|)` is smooth away from the origin, so it agrees on the annulus
+$`r / 2 \le \|\xi\| \le R`, with $`r` and $`R` the radii {name}`ContDiffBump.rIn` and
+{name}`ContDiffBump.rOut` of the bump function $`\varphi`, which contains the support of $`\psi_0`,
+with a Schwartz function $`\theta` ({name}`ContDiffBump.exists_eqOn_inv_of_contDiffOn`). Let $`M_j`
+be the multiplier with symbol $`\theta(2^{-j} \cdot)`. Its kernel is the $`L^1`-normalised dilate of
+$`\mathcal{F}^- \theta`, so $`M_j` is bounded on every $`L^p` uniformly in $`j`, and
+$`2^{-j} \theta(2^{-j} \xi) \cdot 2\pi \|\xi\| = 1` on the support of $`\psi_j`. Since
+$`\sin x = (e^{ix} - e^{-ix}) / 2i`,
 
-`D⁻¹ sin(τD) T_k = 2^{-j} (2i)⁻¹ (W₊(τ) - W₊(-τ)) T_k Mⱼ`
+$`D^{-1} \sin(\tau D) T_k = 2^{-j} (2i)^{-1} (W_+(\tau) - W_+(-\tau)) T_k M_j`
 
-for every `L²` Fourier multiplier `T_k` whose symbol vanishes off the support of `ψⱼ`
-(`ContDiffBump.exists_waveSinPropagator_fourierMultiplierCLM_eq`), in particular `Pⱼ` and
-`Pⱼ Pⱼ`, while `cos(τD) = (W₊(τ) + W₊(-τ)) / 2`
-(`TauCeti.waveCosPropagator_eq_halfWavePropagator`). The `W₊(τ)` halves are controlled by the
-half-wave estimates, and the `W₊(-τ)` halves reduce to them by reflecting time, `t ↦ -t`, which
-preserves the mixed norms along every time exponent, `q = ∞` included. The mixed-norm forms follow
-from the weak forms by testing against `L²`-valued functions
-(`MeasureTheory.AEStronglyMeasurable.eLpNorm_eLpNorm_le_of_forall_enorm_integral_inner_le`).
+for every $`L^2` Fourier multiplier $`T_k` whose symbol vanishes off the support of $`\psi_j`
+({forward}`ContDiffBump.exists_waveSinPropagator_fourierMultiplierCLM_eq`), in particular $`P_j` and
+$`P_j P_j`, while $`\cos(\tau D) = (W_+(\tau) + W_+(-\tau)) / 2`
+({name}`TauCeti.waveCosPropagator_eq_halfWavePropagator`). The $`W_+(\tau)` halves are controlled by
+the half-wave estimates, and the $`W_+(-\tau)` halves reduce to them by reflecting time,
+$`t \mapsto -t`, which preserves the mixed norms along every time exponent, $`q = \infty` included.
+The mixed-norm forms follow from the weak forms by testing against $`L^2`-valued functions
+({name}`MeasureTheory.AEStronglyMeasurable.eLpNorm_eLpNorm_le_of_forall_enorm_integral_inner_le`).
 
 ## Main declarations
 
-All in the `ContDiffBump` namespace, with `φ` the bump function defining the cutoffs.
+All in the {name}`ContDiffBump` namespace, with $`\varphi` the bump function defining the cutoffs.
 
-* `exists_waveSinPropagator_fourierMultiplierCLM_eq`: frequency-localized decomposition of
-  `D⁻¹ sin(τD)` into half-wave propagators.
-* `exists_eLpNorm_eLpNorm_halfWavePropagator_littlewoodPaley_le`: the estimate for `W₊(t) Pⱼ`.
-* `exists_eLpNorm_eLpNorm_waveCosPropagator_littlewoodPaley_le`: the estimate for `cos(tD) Pⱼ`.
-* `exists_eLpNorm_eLpNorm_waveSinPropagator_littlewoodPaley_le`: the estimate for
-  `D⁻¹ sin(tD) Pⱼ`.
-* `exists_eLpNorm_top_eLpNorm_halfWavePropagator_littlewoodPaley_le`,
-  `exists_eLpNorm_top_eLpNorm_waveCosPropagator_littlewoodPaley_le` and
-  `exists_eLpNorm_top_eLpNorm_waveSinPropagator_littlewoodPaley_le`: the estimates for `W₊(t) Pⱼ`,
-  `cos(tD) Pⱼ` and `D⁻¹ sin(tD) Pⱼ` at the pairs `(∞, r)`.
-* `exists_eLpNorm_eLpNorm_waveCosPropagator_littlewoodPaley_le_of_halfWavePropagator` and
-  `exists_eLpNorm_eLpNorm_waveSinPropagator_littlewoodPaley_le_of_halfWavePropagator`: a
-  mixed-norm estimate for `W₊(t) Pⱼ` along any time exponent `q ≥ 1` gives those for
-  `cos(tD) Pⱼ` and `D⁻¹ sin(tD) Pⱼ`.
-* `exists_eLpNorm_halfWavePropagator_littlewoodPaley_le`,
-  `exists_eLpNorm_waveCosPropagator_littlewoodPaley_le` and
-  `exists_eLpNorm_waveSinPropagator_littlewoodPaley_le`: the estimates for `W₊(t) Pⱼ`,
-  `cos(tD) Pⱼ` and `D⁻¹ sin(tD) Pⱼ` in `L^r`, `2 ≤ r ≤ ∞`, at every time.
+* {forward (full := ContDiffBump.exists_waveSinPropagator_fourierMultiplierCLM_eq)}`exists_waveSinPropagator_fourierMultiplierCLM_eq`:
+  frequency-localized decomposition of $`D^{-1} \sin(\tau D)` into half-wave propagators.
+* {forward (full := ContDiffBump.exists_eLpNorm_eLpNorm_halfWavePropagator_littlewoodPaley_le)}`exists_eLpNorm_eLpNorm_halfWavePropagator_littlewoodPaley_le`:
+  the estimate for $`W_+(t) P_j`.
+* {forward (full := ContDiffBump.exists_eLpNorm_eLpNorm_waveCosPropagator_littlewoodPaley_le)}`exists_eLpNorm_eLpNorm_waveCosPropagator_littlewoodPaley_le`:
+  the estimate for $`\cos(tD) P_j`.
+* {forward (full := ContDiffBump.exists_eLpNorm_eLpNorm_waveSinPropagator_littlewoodPaley_le)}`exists_eLpNorm_eLpNorm_waveSinPropagator_littlewoodPaley_le`:
+  the estimate for $`D^{-1} \sin(tD) P_j`.
+* {forward (full := ContDiffBump.exists_eLpNorm_top_eLpNorm_halfWavePropagator_littlewoodPaley_le)}`exists_eLpNorm_top_eLpNorm_halfWavePropagator_littlewoodPaley_le`,
+  {forward (full := ContDiffBump.exists_eLpNorm_top_eLpNorm_waveCosPropagator_littlewoodPaley_le)}`exists_eLpNorm_top_eLpNorm_waveCosPropagator_littlewoodPaley_le`
+  and
+  {forward (full := ContDiffBump.exists_eLpNorm_top_eLpNorm_waveSinPropagator_littlewoodPaley_le)}`exists_eLpNorm_top_eLpNorm_waveSinPropagator_littlewoodPaley_le`:
+  the estimates for $`W_+(t) P_j`, $`\cos(tD) P_j` and $`D^{-1} \sin(tD) P_j` at the pairs
+  $`(\infty, r)`.
+* {forward (full := ContDiffBump.exists_eLpNorm_eLpNorm_waveCosPropagator_littlewoodPaley_le_of_halfWavePropagator)}`exists_eLpNorm_eLpNorm_waveCosPropagator_littlewoodPaley_le_of_halfWavePropagator`
+  and
+  {forward (full := ContDiffBump.exists_eLpNorm_eLpNorm_waveSinPropagator_littlewoodPaley_le_of_halfWavePropagator)}`exists_eLpNorm_eLpNorm_waveSinPropagator_littlewoodPaley_le_of_halfWavePropagator`:
+  a mixed-norm estimate for $`W_+(t) P_j` along any time exponent $`q \ge 1` gives those for
+  $`\cos(tD) P_j` and $`D^{-1} \sin(tD) P_j`.
+* {forward (full := ContDiffBump.exists_eLpNorm_halfWavePropagator_littlewoodPaley_le)}`exists_eLpNorm_halfWavePropagator_littlewoodPaley_le`,
+  {forward (full := ContDiffBump.exists_eLpNorm_waveCosPropagator_littlewoodPaley_le)}`exists_eLpNorm_waveCosPropagator_littlewoodPaley_le`
+  and
+  {forward (full := ContDiffBump.exists_eLpNorm_waveSinPropagator_littlewoodPaley_le)}`exists_eLpNorm_waveSinPropagator_littlewoodPaley_le`:
+  the estimates for $`W_+(t) P_j`, $`\cos(tD) P_j` and $`D^{-1} \sin(tD) P_j` in $`L^r`,
+  $`2 \le r \le \infty`, at every time.
 
-The file also proves `TauCeti.eLpNorm_eLpNorm_waveCosPropagator_add_waveSinPropagator_le` and
-`TauCeti.eLpNorm_eLpNorm_waveCosPropagator_add_waveSinPropagator_le_of_one_le`, which combine
-mixed-norm bounds for `cos(tD) f` and `D⁻¹ sin(tD) g` into one for the free solution
-`cos(tD) f + D⁻¹ sin(tD) g`, along a wave-admissible pair and along any exponents `q, r ≥ 1`.
+The file also proves {forward}`TauCeti.eLpNorm_eLpNorm_waveCosPropagator_add_waveSinPropagator_le`
+and {forward}`TauCeti.eLpNorm_eLpNorm_waveCosPropagator_add_waveSinPropagator_le_of_one_le`, which
+combine mixed-norm bounds for $`\cos(tD) f` and $`D^{-1} \sin(tD) g` into one for the free solution
+$`\cos(tD) f + D^{-1} \sin(tD) g`, along a wave-admissible pair and along any exponents
+$`q, r \ge 1`.
 
 ## References
 
-* T. Tao, *Nonlinear Dispersive Equations: Local and Global Analysis*, CBMS Regional Conference
+* T. Tao, _Nonlinear Dispersive Equations: Local and Global Analysis_, CBMS Regional Conference
   Series in Mathematics 106, AMS, 2006, Section 2.3 (Theorem 2.6 and its proof).
 -/
 
@@ -109,8 +123,8 @@ open MeasureTheory TauCeti
 
 namespace TauCeti
 
-/-- The constant `2^{-j} (2i)⁻¹` of the decomposition of `D⁻¹ sin(τD)`, counted twice, is
-`2^{-j}`. -/
+/-- The constant $`2^{-j} (2i)^{-1}` of the decomposition of $`D^{-1} \sin(\tau D)`, counted twice,
+is $`2^{-j}`. -/
 private theorem enorm_two_zpow_inv_mul_two_mul_I_inv_mul_two (j : ℤ) :
     ‖(((2 : ℝ) ^ j)⁻¹ * (2 * Complex.I)⁻¹ : ℂ)‖ₑ * 2 = ENNReal.ofReal (((2 : ℝ) ^ j)⁻¹) := by
   have hnorm : ‖(((2 : ℝ) ^ j)⁻¹ * (2 * Complex.I)⁻¹ : ℂ)‖ = ((2 : ℝ) ^ j)⁻¹ * 2⁻¹ := by
@@ -119,9 +133,9 @@ private theorem enorm_two_zpow_inv_mul_two_mul_I_inv_mul_two (j : ℤ) :
   congr 1
   ring
 
-/-- The constant `2^{-j} (2i)⁻¹` of the frequency-localized decomposition of `D⁻¹ sin(τD)`
-(`ContDiffBump.exists_waveSinPropagator_fourierMultiplierCLM_eq`), counted twice, lowers the
-exponent of a power of `2^j` by `1`. -/
+/-- The constant $`2^{-j} (2i)^{-1}` of the frequency-localized decomposition of
+$`D^{-1} \sin(\tau D)` ({forward}`ContDiffBump.exists_waveSinPropagator_fourierMultiplierCLM_eq`),
+counted twice, lowers the exponent of a power of $`2^j` by $`1`. -/
 theorem enorm_two_zpow_inv_mul_two_mul_I_inv_mul_two_mul_ofReal_rpow (j : ℤ) (a : ℝ) :
     ‖(((2 : ℝ) ^ j)⁻¹ * (2 * Complex.I)⁻¹ : ℂ)‖ₑ * 2 * ENNReal.ofReal (((2 : ℝ) ^ j) ^ a) =
       ENNReal.ofReal (((2 : ℝ) ^ j) ^ (a - 1)) := by
@@ -135,10 +149,12 @@ namespace ContDiffBump
 variable {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E] [FiniteDimensional ℝ E]
   (φ : ContDiffBump (0 : E))
 
-/-! ### The frequency-localized inverse of `D` -/
+/-! ### The frequency-localized inverse of $`D` -/
 
-/-- A Schwartz function `θ₀` equal to `1 / (2π ‖(φ.rIn / 2) • η‖)` on the annulus
-`1 ≤ ‖η‖ ≤ 2 φ.rOut / φ.rIn`: the symbol is smooth away from the origin. -/
+/-- A Schwartz function $`\theta_0` equal to $`1 / (2\pi \|(r / 2) \eta\|)`, with $`r` the radius
+{name}`ContDiffBump.rIn` of $`\varphi` on the annulus
+$`1 \le \|\eta\| \le 2 \varphi.\mathrm{rOut} / \varphi.\mathrm{rIn}`: the symbol is smooth
+away from the origin. -/
 private theorem exists_invCutoff : ∃ σ : 𝓢(E, ℂ), Set.EqOn σ
     (fun η ↦ (((sqrtNegLaplacianSymbol ((φ.rIn / 2) • η))⁻¹ : ℝ) : ℂ))
     {η | 1 ≤ ‖η‖ ∧ ‖η‖ ≤ 2 * φ.rOut / φ.rIn} := by
@@ -150,20 +166,25 @@ private theorem exists_invCutoff : ∃ σ : 𝓢(E, ℂ), Set.EqOn σ
     have := norm_pos_iff.2 hη
     positivity
 
-/-- The Schwartz function `θ₀` of `exists_invCutoff`. Its dyadic dilates `θ(2^{-j} ·)`
-(`ContDiffBump.dyadicDilate`) equal `2^j / (2π ‖·‖)` on the annulus
-`2^{j-1} φ.rIn ≤ ‖ξ‖ ≤ 2^j φ.rOut` containing the support of `ψⱼ`, and the dyadic multiplier `Mⱼ`
-with symbol `θ(2^{-j} ·)` is `2^j D⁻¹` at frequencies `‖ξ‖ ≈ 2^j`. -/
+/-- The Schwartz function $`\theta_0` of {name}`exists_invCutoff`. Its dyadic dilates
+$`\theta(2^{-j} \cdot)` ({name}`ContDiffBump.dyadicDilate`) equal $`2^j / (2\pi \|\cdot\|)` on the
+annulus $`2^{j-1} r \le \|\xi\| \le 2^j R`, with $`r` and $`R` the radii {name}`ContDiffBump.rIn`
+and {name}`ContDiffBump.rOut` of $`\varphi` containing the support of $`\psi_j`, and the dyadic
+multiplier $`M_j` with symbol $`\theta(2^{-j} \cdot)` is $`2^j D^{-1}` at frequencies
+$`\|\xi\| \approx 2^j`. -/
 private def invCutoff : 𝓢(E, ℂ) :=
   φ.exists_invCutoff.choose
 
-/-- `θ₀` equals `1 / (2π ‖(φ.rIn / 2) • η‖)` on the annulus `1 ≤ ‖η‖ ≤ 2 φ.rOut / φ.rIn`. -/
+/-- $`\theta_0` equals $`1 / (2\pi \|(r / 2) \eta\|)`, with $`r` the radius {name}`ContDiffBump.rIn`
+of $`\varphi` on the annulus $`1 \le \|\eta\| \le 2 R / r`, with $`r` and $`R` the radii
+{name}`ContDiffBump.rIn` and {name}`ContDiffBump.rOut` of $`\varphi`. -/
 private theorem eqOn_invCutoff : Set.EqOn φ.invCutoff
     (fun η ↦ (((sqrtNegLaplacianSymbol ((φ.rIn / 2) • η))⁻¹ : ℝ) : ℂ))
     {η | 1 ≤ ‖η‖ ∧ ‖η‖ ≤ 2 * φ.rOut / φ.rIn} :=
   φ.exists_invCutoff.choose_spec
 
-/-- On the support of `ψⱼ`, `2^{-j} θ(2^{-j} ξ)` inverts the symbol `2π ‖ξ‖` of `D`. -/
+/-- On the support of $`\psi_j`, $`2^{-j} \theta(2^{-j} \xi)` inverts the symbol $`2\pi \|\xi\|` of
+$`D`. -/
 private theorem inv_mul_dyadicDilate_invCutoff_mul {j : ℤ} {ξ : E}
     (hξ : φ.littlewoodPaley j ξ ≠ 0) :
     (((2 : ℝ) ^ j)⁻¹ : ℂ) * φ.dyadicDilate φ.invCutoff j ξ * (sqrtNegLaplacianSymbol ξ : ℂ) =
@@ -179,11 +200,11 @@ private theorem inv_mul_dyadicDilate_invCutoff_mul {j : ℤ} {ξ : E}
 
 variable [MeasurableSpace E] [BorelSpace E]
 
-/-! ### The decomposition of `D⁻¹ sin(τD)` -/
+/-! ### The decomposition of $`D^{-1} \sin(\tau D)` -/
 
 omit [MeasurableSpace E] [BorelSpace E] in
-/-- The pointwise form of `D⁻¹ sin(τD) = (2i)⁻¹ (W₊(τ) - W₊(-τ)) 2^{-j} Mⱼ` on the support of
-`ψⱼ`. -/
+/-- The pointwise form of $`D^{-1} \sin(\tau D) = (2i)^{-1} (W_+(\tau) - W_+(-\tau)) 2^{-j} M_j` on
+the support of $`\psi_j`. -/
 private theorem waveSinSymbol_mul_eq {j : ℤ} (τ : ℝ) (ξ : E) {a : ℂ}
     (ha : φ.littlewoodPaley j ξ = 0 → a = 0) :
     waveSinSymbol τ ξ * a = (((2 : ℝ) ^ j)⁻¹ * (2 * Complex.I)⁻¹ : ℂ) *
@@ -209,8 +230,8 @@ private theorem waveSinSymbol_mul_eq {j : ℤ} (τ : ℝ) (ξ : E) {a : ℂ}
     (((2 : ℂ) ^ j)⁻¹ * a * φ.dyadicDilate φ.invCutoff j ξ) * hs -
     waveSinSymbol τ ξ * a * hkey
 
-/-- `D⁻¹ sin(τD) T_k = 2^{-j} (2i)⁻¹ (W₊(τ) - W₊(-τ)) T_k Mⱼ` for every multiplier `T_k` whose
-symbol vanishes off the support of `ψⱼ`. -/
+/-- $`D^{-1} \sin(\tau D) T_k = 2^{-j} (2i)^{-1} (W_+(\tau) - W_+(-\tau)) T_k M_j` for every
+multiplier $`T_k` whose symbol vanishes off the support of $`\psi_j`. -/
 private theorem waveSinPropagator_fourierMultiplierCLM_eq
     {F : Type*} [NormedAddCommGroup F] [InnerProductSpace ℂ F] [CompleteSpace F]
     {j : ℤ} {k : Lp ℂ ∞ (volume : Measure E)}
@@ -249,11 +270,13 @@ private theorem waveSinPropagator_fourierMultiplierCLM_eq
   rw [h₁, h₂, h₃, h₄, h₅, h₆, h₇, h₈, h₉, h₁₀]
   exact φ.waveSinSymbol_mul_eq τ ξ h₁₁
 
-/-- **Frequency-localized decomposition of `D⁻¹ sin(τD)` into half-wave propagators.** There is a
-Schwartz function `σ` whose dyadic multipliers `Mⱼ` invert `2^{-j} D` on the support of `ψⱼ`, so
-that `D⁻¹ sin(τD) T_k = 2^{-j} (2i)⁻¹ (W₊(τ) - W₊(-τ)) T_k Mⱼ` for every `j ∈ ℤ`, every `L²`
-Fourier multiplier `T_k` whose symbol vanishes off the support of `ψⱼ` (in particular `Pⱼ` and
-`Pⱼ Pⱼ`), every time `τ`, and every `f ∈ L²(E, F)`. -/
+/-- *Frequency-localized decomposition of $`D^{-1} \sin(\tau D)` into half-wave propagators.* There
+is a Schwartz function $`\sigma` whose dyadic multipliers $`M_j` invert $`2^{-j} D` on the support
+of $`\psi_j`, so that $`D^{-1} \sin(\tau D) T_k = 2^{-j} (2i)^{-1} (W_+(\tau) - W_+(-\tau)) T_k M_j`
+for every $`j \in \mathbb{Z}`, every $`L^2` Fourier multiplier $`T_k` whose symbol vanishes off the
+support of $`\psi_j` (in particular $`P_j` and $`P_j P_j`), every time $`\tau`, and every
+$`f \in L^2(E, F)`.
+-/
 theorem exists_waveSinPropagator_fourierMultiplierCLM_eq
     {F : Type*} [NormedAddCommGroup F] [InnerProductSpace ℂ F] [CompleteSpace F] :
     ∃ σ : 𝓢(E, ℂ), ∀ (j : ℤ) (k : Lp ℂ ∞ (volume : Measure E)),
@@ -267,7 +290,7 @@ theorem exists_waveSinPropagator_fourierMultiplierCLM_eq
                   (Lp.fourierMultiplierCLM F k (φ.dyadicMultiplier F σ j f))) :=
   ⟨φ.invCutoff, fun _ _ hk τ f ↦ φ.waveSinPropagator_fourierMultiplierCLM_eq hk τ f⟩
 
-/-- `D⁻¹ sin(τD) Pⱼ = 2^{-j} (2i)⁻¹ (W₊(τ) - W₊(-τ)) Pⱼ Mⱼ`. -/
+/-- $`D^{-1} \sin(\tau D) P_j = 2^{-j} (2i)^{-1} (W_+(\tau) - W_+(-\tau)) P_j M_j`. -/
 private theorem waveSinPropagator_littlewoodPaley_eq {j : ℤ} {m : Lp ℂ ∞ (volume : Measure E)}
     (hm : m =ᵐ[volume] fun ξ ↦ (φ.littlewoodPaley j ξ : ℂ)) (τ : ℝ)
     (g : Lp ℂ 2 (volume : Measure E)) :
@@ -282,8 +305,8 @@ private theorem waveSinPropagator_littlewoodPaley_eq {j : ℤ} {m : Lp ℂ ∞ (
 
 /-! ### Reflection of time -/
 
-/-- A mixed norm controlled pointwise by `a (‖u(t)‖_r + ‖u(-t)‖_r)` is at most `2 a` times the
-mixed norm of `u`, since reflecting time preserves the latter. -/
+/-- A mixed norm controlled pointwise by $`a (\|u(t)\|_r + \|u(-t)\|_r)` is at most {lean}`2 * a`
+times the mixed norm of {lean}`u`, since reflecting time preserves the latter. -/
 private theorem eLpNorm_eLpNorm_le_mul_two_mul {w u : ℝ → Lp ℂ 2 (volume : Measure E)}
     (hw : AEStronglyMeasurable w) (hu : AEStronglyMeasurable u) {q r a : ℝ≥0∞} (hq : 1 ≤ q)
     (h : ∀ t, eLpNorm (w t) r volume ≤
@@ -306,18 +329,19 @@ private theorem eLpNorm_eLpNorm_le_mul_two_mul {w u : ℝ → Lp ℂ 2 (volume :
         rw [hu.eLpNorm_eLpNorm_comp_neg]
         ring
 
-/-! ### From the half-wave propagator to `cos(tD)` and `D⁻¹ sin(tD)`
+/-! ### From the half-wave propagator to $`\cos(tD)` and $`D^{-1} \sin(tD)`
 
-Since `cos(τD) = (W₊(τ) + W₊(-τ)) / 2` and `D⁻¹ sin(τD) Pⱼ = 2^{-j} (2i)⁻¹ (W₊(τ) - W₊(-τ)) Pⱼ Mⱼ`,
-a mixed-norm estimate for the frequency-localized half-wave propagator along any time exponent
-`q ≥ 1` gives the corresponding estimates for `cos(tD) Pⱼ` and `D⁻¹ sin(tD) Pⱼ`. -/
+Since $`\cos(\tau D) = (W_+(\tau) + W_+(-\tau)) / 2` and
+$`D^{-1} \sin(\tau D) P_j = 2^{-j} (2i)^{-1} (W_+(\tau) - W_+(-\tau)) P_j M_j`, a mixed-norm
+estimate for the frequency-localized half-wave propagator along any time exponent $`q \ge 1` gives
+the corresponding estimates for $`\cos(tD) P_j` and $`D^{-1} \sin(tD) P_j`. -/
 
 section HalfWave
 
 variable {q r : ℝ≥0∞}
 
-/-- Pointwise in time, `cos(τD) = (W₊(τ) + W₊(-τ)) / 2` bounds `‖cos(τD) f‖_r` by the half-wave
-norms at `±τ`. -/
+/-- Pointwise in time, $`\cos(\tau D) = (W_+(\tau) + W_+(-\tau)) / 2` bounds $`\|\cos(\tau D) f\|_r`
+by the half-wave norms at $`\pm\tau`. -/
 private theorem eLpNorm_waveCosPropagator_le_halfWavePropagator (r : ℝ≥0∞) (τ : ℝ)
     (f : Lp ℂ 2 (volume : Measure E)) :
     eLpNorm (waveCosPropagator ℂ τ f) r volume ≤ 2⁻¹ * ENNReal.LpAddConst r *
@@ -330,8 +354,9 @@ private theorem eLpNorm_waveCosPropagator_le_halfWavePropagator (r : ℝ≥0∞)
   · simp [← ofReal_norm]
   · exact eLpNorm_add_le' r
 
-/-- Pointwise in time, `D⁻¹ sin(τD) Pⱼ = 2^{-j} (2i)⁻¹ (W₊(τ) - W₊(-τ)) Pⱼ Mⱼ` bounds
-`‖D⁻¹ sin(τD) Pⱼ g‖_r` by the half-wave norms of `Pⱼ Mⱼ g` at `±τ`. -/
+/-- Pointwise in time,
+$`D^{-1} \sin(\tau D) P_j = 2^{-j} (2i)^{-1} (W_+(\tau) - W_+(-\tau)) P_j M_j` bounds
+$`\|D^{-1} \sin(\tau D) P_j g\|_r` by the half-wave norms of $`P_j M_j g` at $`\pm\tau`. -/
 private theorem eLpNorm_waveSinPropagator_littlewoodPaley_le_halfWavePropagator {j : ℤ}
     {m : Lp ℂ ∞ (volume : Measure E)} (hm : m =ᵐ[volume] fun ξ ↦ (φ.littlewoodPaley j ξ : ℂ))
     (r : ℝ≥0∞) (τ : ℝ) (g : Lp ℂ 2 (volume : Measure E)) :
@@ -346,8 +371,8 @@ private theorem eLpNorm_waveSinPropagator_littlewoodPaley_le_halfWavePropagator 
   gcongr
   exact eLpNorm_sub_le' r
 
-/-- A mixed-norm estimate `‖W₊(t) Pⱼ f‖_{L^q_t L^r_x} ≤ C 2^{jγ} ‖f‖₂` with `1 ≤ q` gives the same
-estimate for `cos(tD) Pⱼ`, with another constant. -/
+/-- A mixed-norm estimate $`\|W_+(t) P_j f\|_{L^q_t L^r_x} \le C 2^{j\gamma} \|f\|_2` with
+$`1 \le q` gives the same estimate for $`\cos(tD) P_j`, with another constant. -/
 theorem exists_eLpNorm_eLpNorm_waveCosPropagator_littlewoodPaley_le_of_halfWavePropagator
     (hq : 1 ≤ q) {γ : ℝ}
     (hW : ∃ C : ℝ≥0, ∀ (j : ℤ) (m : Lp ℂ ∞ (volume : Measure E)),
@@ -372,9 +397,10 @@ theorem exists_eLpNorm_eLpNorm_waveCosPropagator_littlewoodPaley_le_of_halfWaveP
         grw [hC j m hm f, ENNReal.coe_mul, ENNReal.coe_toNNReal (ENNReal.LpAddConst_lt_top r).ne]
         exact le_of_eq (by ring)
 
-/-- A mixed-norm estimate `‖W₊(t) Pⱼ f‖_{L^q_t L^r_x} ≤ C 2^{jγ} ‖f‖₂` with `1 ≤ q` gives the
-estimate `‖D⁻¹ sin(tD) Pⱼ g‖_{L^q_t L^r_x} ≤ C' 2^{j(γ - 1)} ‖g‖₂`; the extra factor `2^{-j}` is the
-size of `D⁻¹` at frequencies `‖ξ‖ ≈ 2^j`. -/
+/-- A mixed-norm estimate $`\|W_+(t) P_j f\|_{L^q_t L^r_x} \le C 2^{j\gamma} \|f\|_2` with
+$`1 \le q` gives the estimate
+$`\|D^{-1} \sin(tD) P_j g\|_{L^q_t L^r_x} \le C' 2^{j(\gamma - 1)} \|g\|_2`; the extra factor
+$`2^{-j}` is the size of $`D^{-1}` at frequencies $`\|\xi\| \approx 2^j`. -/
 theorem exists_eLpNorm_eLpNorm_waveSinPropagator_littlewoodPaley_le_of_halfWavePropagator
     (hq : 1 ≤ q) {γ : ℝ}
     (hW : ∃ C : ℝ≥0, ∀ (j : ℤ) (m : Lp ℂ ∞ (volume : Measure E)),
@@ -418,14 +444,14 @@ section Admissible
 
 variable {p q : ℝ≥0} {r : ℝ≥0∞}
 
-/-- **The Strichartz estimate for the frequency-localized half-wave propagator** in mixed norm.
-Let `E` have dimension `n`, let `Pⱼ` be the `L²` Fourier multiplier with the Littlewood–Paley
-cutoff `ψⱼ` built from `φ` as symbol, and let `(q, r)` be wave-admissible,
-`2 / q + (n - 1) / r ≤ (n - 1) / 2`, with `2 < q < ∞`, and `p` the Hölder conjugate
-of `q`. With `γ = n / 2 - n / r - 1 / q` there is `C` such that for every `j ∈ ℤ` and every
-`f ∈ L²(E)`,
+/-- *The Strichartz estimate for the frequency-localized half-wave propagator* in mixed norm. Let
+{lean}`E` have dimension $`n`, let $`P_j` be the $`L^2` Fourier multiplier with the Littlewood–Paley
+cutoff $`\psi_j` built from {lean}`φ` as symbol, and let $`(q, r)` be wave-admissible,
+$`2 / q + (n - 1) / r \le (n - 1) / 2`, with $`2 < q < \infty`, and {lean}`p` the Hölder conjugate
+of {lean}`q`. With $`\gamma = n / 2 - n / r - 1 / q` there is $`C` such that for every
+$`j \in \mathbb{Z}` and every $`f \in L^2(E)`,
 
-`‖W₊(t) Pⱼ f‖_{L^q_t L^r_x} ≤ C 2^{jγ} ‖f‖₂`. -/
+$`\|W_+(t) P_j f\|_{L^q_t L^r_x} \le C 2^{j\gamma} \|f\|_2`. -/
 theorem exists_eLpNorm_eLpNorm_halfWavePropagator_littlewoodPaley_le (hq : 2 < q)
     (hpq : p.HolderConjugate q)
     (hqr : 2 / (q : ℝ) + ((Module.finrank ℝ E : ℝ) - 1) * (r⁻¹).toReal ≤
@@ -457,12 +483,11 @@ theorem exists_eLpNorm_eLpNorm_halfWavePropagator_littlewoodPaley_le (hq : 2 < q
           (integrable_phasePropagator_apply _ continuous_neg.aestronglyMeasurable
             ((Lp.fourierMultiplierCLM ℂ m).integrable_comp hG))⟩
 
-/-- **The Strichartz estimate for the frequency-localized `cos(tD)`** in mixed norm. Under the
-hypotheses of
-`ContDiffBump.exists_eLpNorm_eLpNorm_halfWavePropagator_littlewoodPaley_le`, there is `C` such
-that for every `j ∈ ℤ` and every `f ∈ L²(E)`,
+/-- *The Strichartz estimate for the frequency-localized $`\cos(tD)`* in mixed norm. Under the
+hypotheses of {name}`ContDiffBump.exists_eLpNorm_eLpNorm_halfWavePropagator_littlewoodPaley_le`,
+there is $`C` such that for every $`j \in \mathbb{Z}` and every $`f \in L^2(E)`,
 
-`‖cos(tD) Pⱼ f‖_{L^q_t L^r_x} ≤ C 2^{jγ} ‖f‖₂`. -/
+$`\|\cos(tD) P_j f\|_{L^q_t L^r_x} \le C 2^{j\gamma} \|f\|_2`. -/
 theorem exists_eLpNorm_eLpNorm_waveCosPropagator_littlewoodPaley_le (hq : 2 < q)
     (hpq : p.HolderConjugate q)
     (hqr : 2 / (q : ℝ) + ((Module.finrank ℝ E : ℝ) - 1) * (r⁻¹).toReal ≤
@@ -477,14 +502,13 @@ theorem exists_eLpNorm_eLpNorm_waveCosPropagator_littlewoodPaley_le (hq : 2 < q)
     (by exact_mod_cast one_le_two.trans hq.le)
     (φ.exists_eLpNorm_eLpNorm_halfWavePropagator_littlewoodPaley_le hq hpq hqr)
 
-/-- **The Strichartz estimate for the frequency-localized `D⁻¹ sin(tD)`** in mixed norm. Under the
-hypotheses of
-`ContDiffBump.exists_eLpNorm_eLpNorm_halfWavePropagator_littlewoodPaley_le`, there is `C` such
-that for every `j ∈ ℤ` and every `g ∈ L²(E)`,
+/-- *The Strichartz estimate for the frequency-localized $`D^{-1} \sin(tD)`* in mixed norm. Under
+the hypotheses of {name}`ContDiffBump.exists_eLpNorm_eLpNorm_halfWavePropagator_littlewoodPaley_le`,
+there is $`C` such that for every $`j \in \mathbb{Z}` and every $`g \in L^2(E)`,
 
-`‖D⁻¹ sin(tD) Pⱼ g‖_{L^q_t L^r_x} ≤ C 2^{j(γ - 1)} ‖g‖₂`.
+$`\|D^{-1} \sin(tD) P_j g\|_{L^q_t L^r_x} \le C 2^{j(\gamma - 1)} \|g\|_2`.
 
-The extra factor `2^{-j}` is the size of `D⁻¹` at frequencies `‖ξ‖ ≈ 2^j`. -/
+The extra factor $`2^{-j}` is the size of $`D^{-1}` at frequencies $`\|\xi\| \approx 2^j`. -/
 theorem exists_eLpNorm_eLpNorm_waveSinPropagator_littlewoodPaley_le (hq : 2 < q)
     (hpq : p.HolderConjugate q)
     (hqr : 2 / (q : ℝ) + ((Module.finrank ℝ E : ℝ) - 1) * (r⁻¹).toReal ≤
@@ -501,22 +525,22 @@ theorem exists_eLpNorm_eLpNorm_waveSinPropagator_littlewoodPaley_le (hq : 2 < q)
 
 end Admissible
 
-/-! ### Mixed-norm estimates at the pairs `(∞, r)`
+/-! ### Mixed-norm estimates at the pairs $`(\infty, r)`
 
-At `q = ∞` every `r ≥ 2` is wave-admissible, and the scaling-critical regularity is
-`γ = n / 2 - n / r`. The estimates hold in `L^r_x` at every time, by Bernstein's inequality, and
-the mixed-norm estimates follow by taking the essential supremum in time. -/
+At $`q = \infty` every $`r \ge 2` is wave-admissible, and the scaling-critical regularity is
+$`\gamma = n / 2 - n / r`. The estimates hold in $`L^r_x` at every time, by Bernstein's inequality,
+and the mixed-norm estimates follow by taking the essential supremum in time. -/
 
 section TimeExponentTop
 
 variable {r : ℝ≥0∞}
 
-/-- **The frequency-localized half-wave propagator at every time.** Let `E` have dimension `n`, let
-`Pⱼ` be the `L²` Fourier multiplier with the Littlewood–Paley cutoff `ψⱼ` built from `φ` as symbol,
-let `2 ≤ r ≤ ∞` and let `γ = n / 2 - n / r`. There is `C` such that for every `j ∈ ℤ`, every time
-`t` and every `f ∈ L²(E)`,
+/-- *The frequency-localized half-wave propagator at every time.* Let {lean}`E` have dimension $`n`,
+let $`P_j` be the $`L^2` Fourier multiplier with the Littlewood–Paley cutoff $`\psi_j` built from
+{lean}`φ` as symbol, let $`2 \le r \le \infty` and let $`\gamma = n / 2 - n / r`. There is $`C` such
+that for every $`j \in \mathbb{Z}`, every time $`t` and every $`f \in L^2(E)`,
 
-`‖W₊(t) Pⱼ f‖_r ≤ C 2^{jγ} ‖f‖₂`. -/
+$`\|W_+(t) P_j f\|_r \le C 2^{j\gamma} \|f\|_2`. -/
 theorem exists_eLpNorm_halfWavePropagator_littlewoodPaley_le (hr : 2 ≤ r) :
     ∃ C : ℝ≥0, ∀ (j : ℤ) (m : Lp ℂ ∞ (volume : Measure E)),
       m =ᵐ[volume] (fun ξ ↦ (φ.littlewoodPaley j ξ : ℂ)) →
@@ -531,11 +555,11 @@ theorem exists_eLpNorm_halfWavePropagator_littlewoodPaley_le (hr : 2 ≤ r) :
   rw [← fourierMultiplierCLM_halfWavePropagator_apply, ← hW]
   exact hC j m hm _
 
-/-- **The frequency-localized `cos(tD)` at every time.** Under the hypotheses of
-`ContDiffBump.exists_eLpNorm_halfWavePropagator_littlewoodPaley_le`, there is `C` such that for
-every `j ∈ ℤ`, every time `t` and every `f ∈ L²(E)`,
+/-- *The frequency-localized $`\cos(tD)` at every time.* Under the hypotheses of
+{name}`ContDiffBump.exists_eLpNorm_halfWavePropagator_littlewoodPaley_le`, there is $`C` such that
+for every $`j \in \mathbb{Z}`, every time $`t` and every $`f \in L^2(E)`,
 
-`‖cos(tD) Pⱼ f‖_r ≤ C 2^{jγ} ‖f‖₂`. -/
+$`\|\cos(tD) P_j f\|_r \le C 2^{j\gamma} \|f\|_2`. -/
 theorem exists_eLpNorm_waveCosPropagator_littlewoodPaley_le (hr : 2 ≤ r) :
     ∃ C : ℝ≥0, ∀ (j : ℤ) (m : Lp ℂ ∞ (volume : Measure E)),
       m =ᵐ[volume] (fun ξ ↦ (φ.littlewoodPaley j ξ : ℂ)) →
@@ -556,11 +580,11 @@ theorem exists_eLpNorm_waveCosPropagator_littlewoodPaley_le (hr : 2 ≤ r) :
           ENNReal.coe_toNNReal (ENNReal.LpAddConst_lt_top r).ne]
         ring
 
-/-- **The frequency-localized `D⁻¹ sin(tD)` at every time.** Under the hypotheses of
-`ContDiffBump.exists_eLpNorm_halfWavePropagator_littlewoodPaley_le`, there is `C` such that for
-every `j ∈ ℤ`, every time `t` and every `g ∈ L²(E)`,
+/-- *The frequency-localized $`D^{-1} \sin(tD)` at every time.* Under the hypotheses of
+{name}`ContDiffBump.exists_eLpNorm_halfWavePropagator_littlewoodPaley_le`, there is $`C` such that
+for every $`j \in \mathbb{Z}`, every time $`t` and every $`g \in L^2(E)`,
 
-`‖D⁻¹ sin(tD) Pⱼ g‖_r ≤ C 2^{j(γ - 1)} ‖g‖₂`. -/
+$`\|D^{-1} \sin(tD) P_j g\|_r \le C 2^{j(\gamma - 1)} \|g\|_2`. -/
 theorem exists_eLpNorm_waveSinPropagator_littlewoodPaley_le (hr : 2 ≤ r) :
     ∃ C : ℝ≥0, ∀ (j : ℤ) (m : Lp ℂ ∞ (volume : Measure E)),
       m =ᵐ[volume] (fun ξ ↦ (φ.littlewoodPaley j ξ : ℂ)) →
@@ -590,7 +614,8 @@ theorem exists_eLpNorm_waveSinPropagator_littlewoodPaley_le (hr : 2 ≤ r) :
           ENNReal.coe_mul, hK, ENNReal.coe_toNNReal (ENNReal.LpAddConst_lt_top r).ne]
         ring
 
-/-- A bound on `‖w(t)‖_r` at every time `t` bounds the mixed norm `‖w‖_{L^∞_t L^r_x}`. -/
+/-- A bound on $`\|w(t)\|_r` at every time $`t` bounds the mixed norm $`\|w\|_{L^{\infty}_t L^r_x}`.
+-/
 private theorem eLpNorm_top_eLpNorm_le {w : ℝ → Lp ℂ 2 (volume : Measure E)}
     (hw : AEStronglyMeasurable w) {B : ℝ≥0∞} (h : ∀ t, eLpNorm (w t) r volume ≤ B) :
     eLpNorm (fun t ↦ eLpNorm (w t) r volume) ∞ volume ≤ B := by
@@ -598,12 +623,12 @@ private theorem eLpNorm_top_eLpNorm_le {w : ℝ → Lp ℂ 2 (volume : Measure E
   exact eLpNormEssSup_le_of_ae_eNorm_bound
     (.of_forall fun t ↦ by simpa only [eNorm_eq_self] using h t)
 
-/-- **The Strichartz estimate for the frequency-localized half-wave propagator at the pairs
-`(∞, r)`** in mixed norm. Under the hypotheses of
-`ContDiffBump.exists_eLpNorm_halfWavePropagator_littlewoodPaley_le`, there is `C` such that for
-every `j ∈ ℤ` and every `f ∈ L²(E)`,
+/-- *The Strichartz estimate for the frequency-localized half-wave propagator at the pairs
+$`(\infty, r)`* in mixed norm. Under the hypotheses of
+{name}`ContDiffBump.exists_eLpNorm_halfWavePropagator_littlewoodPaley_le`, there is $`C` such that
+for every $`j \in \mathbb{Z}` and every $`f \in L^2(E)`,
 
-`‖W₊(t) Pⱼ f‖_{L^∞_t L^r_x} ≤ C 2^{jγ} ‖f‖₂`. -/
+$`\|W_+(t) P_j f\|_{L^{\infty}_t L^r_x} \le C 2^{j\gamma} \|f\|_2`. -/
 theorem exists_eLpNorm_top_eLpNorm_halfWavePropagator_littlewoodPaley_le (hr : 2 ≤ r) :
     ∃ C : ℝ≥0, ∀ (j : ℤ) (m : Lp ℂ ∞ (volume : Measure E)),
       m =ᵐ[volume] (fun ξ ↦ (φ.littlewoodPaley j ξ : ℂ)) → ∀ f : Lp ℂ 2 (volume : Measure E),
@@ -615,12 +640,12 @@ theorem exists_eLpNorm_top_eLpNorm_halfWavePropagator_littlewoodPaley_le (hr : 2
   exact ⟨C, fun j m hm f ↦ eLpNorm_top_eLpNorm_le
     (continuous_phasePropagator_apply _ _).aestronglyMeasurable fun t ↦ hC j m hm t f⟩
 
-/-- **The Strichartz estimate for the frequency-localized `cos(tD)` at the pairs `(∞, r)`** in
+/-- *The Strichartz estimate for the frequency-localized $`\cos(tD)` at the pairs $`(\infty, r)`* in
 mixed norm. Under the hypotheses of
-`ContDiffBump.exists_eLpNorm_halfWavePropagator_littlewoodPaley_le`, there is `C` such that for
-every `j ∈ ℤ` and every `f ∈ L²(E)`,
+{name}`ContDiffBump.exists_eLpNorm_halfWavePropagator_littlewoodPaley_le`, there is $`C` such that
+for every $`j \in \mathbb{Z}` and every $`f \in L^2(E)`,
 
-`‖cos(tD) Pⱼ f‖_{L^∞_t L^r_x} ≤ C 2^{jγ} ‖f‖₂`. -/
+$`\|\cos(tD) P_j f\|_{L^{\infty}_t L^r_x} \le C 2^{j\gamma} \|f\|_2`. -/
 theorem exists_eLpNorm_top_eLpNorm_waveCosPropagator_littlewoodPaley_le (hr : 2 ≤ r) :
     ∃ C : ℝ≥0, ∀ (j : ℤ) (m : Lp ℂ ∞ (volume : Measure E)),
       m =ᵐ[volume] (fun ξ ↦ (φ.littlewoodPaley j ξ : ℂ)) → ∀ f : Lp ℂ 2 (volume : Measure E),
@@ -632,12 +657,12 @@ theorem exists_eLpNorm_top_eLpNorm_waveCosPropagator_littlewoodPaley_le (hr : 2 
   exact ⟨C, fun j m hm f ↦ eLpNorm_top_eLpNorm_le
     (continuous_waveCosPropagator_apply _).aestronglyMeasurable fun t ↦ hC j m hm t f⟩
 
-/-- **The Strichartz estimate for the frequency-localized `D⁻¹ sin(tD)` at the pairs `(∞, r)`** in
-mixed norm. Under the hypotheses of
-`ContDiffBump.exists_eLpNorm_halfWavePropagator_littlewoodPaley_le`, there is `C` such that for
-every `j ∈ ℤ` and every `g ∈ L²(E)`,
+/-- *The Strichartz estimate for the frequency-localized $`D^{-1} \sin(tD)` at the pairs
+$`(\infty, r)`* in mixed norm. Under the hypotheses of
+{name}`ContDiffBump.exists_eLpNorm_halfWavePropagator_littlewoodPaley_le`, there is $`C` such that
+for every $`j \in \mathbb{Z}` and every $`g \in L^2(E)`,
 
-`‖D⁻¹ sin(tD) Pⱼ g‖_{L^∞_t L^r_x} ≤ C 2^{j(γ - 1)} ‖g‖₂`. -/
+$`\|D^{-1} \sin(tD) P_j g\|_{L^{\infty}_t L^r_x} \le C 2^{j(\gamma - 1)} \|g\|_2`. -/
 theorem exists_eLpNorm_top_eLpNorm_waveSinPropagator_littlewoodPaley_le (hr : 2 ≤ r) :
     ∃ C : ℝ≥0, ∀ (j : ℤ) (m : Lp ℂ ∞ (volume : Measure E)),
       m =ᵐ[volume] (fun ξ ↦ (φ.littlewoodPaley j ξ : ℂ)) → ∀ g : Lp ℂ 2 (volume : Measure E),
@@ -659,10 +684,10 @@ variable {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E] [FiniteDim
   [MeasurableSpace E] [BorelSpace E]
   {F : Type*} [NormedAddCommGroup F] [InnerProductSpace ℂ F] [CompleteSpace F]
 
-/-- Let `1 ≤ q` and `1 ≤ r`. If `‖cos(tD) f‖_{L^q_t L^r_x} ≤ C₁ A` and
-`‖D⁻¹ sin(tD) g‖_{L^q_t L^r_x} ≤ C₂ B`, then the free solution satisfies
-`‖cos(tD) f + D⁻¹ sin(tD) g‖_{L^q_t L^r_x} ≤ (C₁ + C₂) (A + B)`, by Minkowski's inequality
-`MeasureTheory.eLpNorm_eLpNorm_add_le`. -/
+/-- Let $`1 \le q` and $`1 \le r`. If $`\|\cos(tD) f\|_{L^q_t L^r_x} \le C_1 A` and
+$`\|D^{-1} \sin(tD) g\|_{L^q_t L^r_x} \le C_2 B`, then the free solution satisfies
+$`\|\cos(tD) f + D^{-1} \sin(tD) g\|_{L^q_t L^r_x} \le (C_1 + C_2) (A + B)`, by Minkowski's
+inequality {name}`MeasureTheory.eLpNorm_eLpNorm_add_le`. -/
 theorem eLpNorm_eLpNorm_waveCosPropagator_add_waveSinPropagator_le_of_one_le {q r : ℝ≥0∞}
     (hq : 1 ≤ q) (hr : 1 ≤ r) {f g : Lp F 2 (volume : Measure E)} {C₁ C₂ : ℝ≥0} {A B : ℝ≥0∞}
     (hf : eLpNorm (fun t ↦ eLpNorm (waveCosPropagator F t f) r volume) q volume ≤ C₁ * A)
@@ -676,11 +701,12 @@ theorem eLpNorm_eLpNorm_waveCosPropagator_add_waveSinPropagator_le_of_one_le {q 
   · exact le_self_add
   · exact le_add_self
 
-/-- Let `(q, r)` be wave-admissible, `2 / q + (n - 1) / r ≤ (n - 1) / 2`, with `2 < q`. If
-`‖cos(tD) f‖_{L^q_t L^r_x} ≤ C₁ A` and `‖D⁻¹ sin(tD) g‖_{L^q_t L^r_x} ≤ C₂ B`, then the free
-solution satisfies `‖cos(tD) f + D⁻¹ sin(tD) g‖_{L^q_t L^r_x} ≤ (C₁ + C₂) (A + B)`. At `r = 0`
-every mixed norm vanishes; otherwise wave-admissibility gives `2 ≤ r`, and
-`TauCeti.eLpNorm_eLpNorm_waveCosPropagator_add_waveSinPropagator_le_of_one_le` applies. -/
+/-- Let $`(q, r)` be wave-admissible, $`2 / q + (n - 1) / r \le (n - 1) / 2`, with $`2 < q`. If
+$`\|\cos(tD) f\|_{L^q_t L^r_x} \le C_1 A` and $`\|D^{-1} \sin(tD) g\|_{L^q_t L^r_x} \le C_2 B`, then
+the free solution satisfies
+$`\|\cos(tD) f + D^{-1} \sin(tD) g\|_{L^q_t L^r_x} \le (C_1 + C_2) (A + B)`. At $`r = 0` every mixed
+norm vanishes; otherwise wave-admissibility gives $`2 \le r`, and
+{name}`TauCeti.eLpNorm_eLpNorm_waveCosPropagator_add_waveSinPropagator_le_of_one_le` applies. -/
 theorem eLpNorm_eLpNorm_waveCosPropagator_add_waveSinPropagator_le [Nontrivial E] {q : ℝ≥0}
     {r : ℝ≥0∞} (hq : 2 < q)
     (hqr : 2 / (q : ℝ) + ((Module.finrank ℝ E : ℝ) - 1) * (r⁻¹).toReal ≤

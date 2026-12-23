@@ -10,72 +10,79 @@ public import TauCeti.Analysis.PDE.Vortex.FramedGauge.Divisor
 public import TauCeti.Analysis.PDE.Vortex.FramedGauge.SmoothChart
 public import TauCeti.Analysis.PDE.Vortex.FramedGauge.SymmetricPower
 import TauCeti.Analysis.PDE.Vortex.FramedGauge.SobolevOrder
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The atlas and the divisor of the Sobolev moduli of framed plane vortices
 
-For an integer `k ≥ 4`, the Sobolev framed gauge group `G_(k+1)`
-(`TauCeti.Vortex.SobolevTopologicalGaugeGroup`) acts on the continuous fields of the affine space
-`A_m^k = x_m + H^k(ℂ; iT*ℂ ⊕ ℂ)` (`TauCeti.Vortex.SobolevFieldSpace`), and the orbits of the
-vortices form the subspace `TauCeti.Vortex.SobolevFieldSpace.vortexModuli` of the orbit space
-`A_m^k / G_(k+1)`. At the orbit of a vortex lying in every `A_m^j`, the Coulomb slice chart is a
-chart of this space with values in `ℝ^(2m)`
-(`TauCeti.Vortex.SobolevFieldSpace.exists_openPartialHomeomorph_vortexModuli`). This file shows
-that every vortex orbit has such a representative, so that the vortex moduli space is a charted
-space modelled on `ℝ^(2m)`, locally homeomorphic to `ℝ^(2m)` at each point, and it describes the
-inverse of the zero divisor of the orbits.
+For an integer $`k \ge 4`, the Sobolev framed gauge group $`G_{k+1}`
+({name}`TauCeti.Vortex.SobolevTopologicalGaugeGroup`) acts on the continuous fields of the affine
+space $`A_m^k = x_m + H^k(\mathbb{C}; iT^*\mathbb{C} \oplus \mathbb{C})`
+({name}`TauCeti.Vortex.SobolevFieldSpace`), and the orbits of the vortices form the subspace
+{name}`TauCeti.Vortex.SobolevFieldSpace.vortexModuli` of the orbit space $`A_m^k / G_{k+1}`. At the
+orbit of a vortex lying in every $`A_m^j`, the Coulomb slice chart is a chart of this space with
+values in $`\mathbb{R}^{2m}`
+({name}`TauCeti.Vortex.SobolevFieldSpace.exists_openPartialHomeomorph_vortexModuli`). This file
+shows that every vortex orbit has such a representative, so that the vortex moduli space is a
+charted space modelled on $`\mathbb{R}^{2m}`, locally homeomorphic to $`\mathbb{R}^{2m}` at each
+point, and it describes the inverse of the zero divisor of the orbits.
 
-**Smooth representatives.** For `k ≥ 4` the Sobolev embedding makes a continuous field of `A_m^k`
-of class `C²`, so a vortex of `A_m^k` is one of the `C²` vortices of `A_m^k`
-(`TauCeti.Vortex.sobolevVortices`). By Taubes's existence and uniqueness theorems, each of these is
-gauge equivalent under `G_(k+1)` to a smooth vortex lying in `A_m^s` for every `s`
-(`TauCeti.Vortex.exists_sobolevGaugeGroup_smul_mem_framedFieldSpace`). So every vortex orbit is
-the orbit of such a vortex
-(`TauCeti.Vortex.SobolevFieldSpace.exists_mk_eq_forall_mem_framedFieldSpace`).
+*Smooth representatives.* For $`k \ge 4` the Sobolev embedding makes a continuous field of $`A_m^k`
+of class $`C^2`, so a vortex of $`A_m^k` is one of the $`C^2` vortices of $`A_m^k`
+({name}`TauCeti.Vortex.sobolevVortices`). By Taubes's existence and uniqueness theorems, each of
+these is gauge equivalent under $`G_{k+1}` to a smooth vortex lying in $`A_m^s` for every $`s`
+({name}`TauCeti.Vortex.exists_sobolevGaugeGroup_smul_mem_framedFieldSpace`). So every vortex orbit
+is the orbit of such a vortex
+({forward}`TauCeti.Vortex.SobolevFieldSpace.exists_mk_eq_forall_mem_framedFieldSpace`).
 
-**The atlas.** The Coulomb slice chart at such a representative, cut down to a neighbourhood of
-the orbit, is a chart at the orbit that is smooth in the field coordinates
-(`TauCeti.Vortex.SobolevFieldSpace.exists_isSmoothVortexModuliChart_apply_eq_zero`). The charted
-space `TauCeti.Vortex.SobolevFieldSpace.vortexModuliChartedSpace` chooses one such chart at each
-orbit, and its atlas consists of all the charts smooth in the field coordinates
-(`TauCeti.Vortex.SobolevFieldSpace.IsSmoothVortexModuliChart`). Any two of them are smoothly
-compatible, so the vortex moduli space is a smooth manifold modelled on `ℝ^(2m)`
-(`TauCeti.Vortex.SobolevFieldSpace.isManifold_vortexModuli`). It is Hausdorff, as a subspace of the
-Hausdorff orbit space (`TauCeti.Vortex.SobolevFieldSpace.t2Space_quotient`). The dimension `2m` is
-the index of the gauge-fixed deformation operator at a vortex.
+*The atlas.* The Coulomb slice chart at such a representative, cut down to a neighbourhood of the
+orbit, is a chart at the orbit that is smooth in the field coordinates
+({forward}`TauCeti.Vortex.SobolevFieldSpace.exists_isSmoothVortexModuliChart_apply_eq_zero`). The
+charted space {forward}`TauCeti.Vortex.SobolevFieldSpace.vortexModuliChartedSpace` chooses one such
+chart at each orbit, and its atlas consists of all the charts smooth in the field coordinates
+({name}`TauCeti.Vortex.SobolevFieldSpace.IsSmoothVortexModuliChart`). Any two of them are smoothly
+compatible, so the vortex moduli space is a smooth manifold modelled on $`\mathbb{R}^{2m}`
+({forward}`TauCeti.Vortex.SobolevFieldSpace.isManifold_vortexModuli`). It is Hausdorff, as a
+subspace of the Hausdorff orbit space ({name}`TauCeti.Vortex.SobolevFieldSpace.t2Space_quotient`).
+The dimension $`2m` is the index of the gauge-fixed deformation operator at a vortex.
 
-**The divisor.** The zero divisor of a vortex orbit
-(`TauCeti.Vortex.SobolevFieldSpace.vortexModuliDivisor`) is a bijection onto `Sym ℂ m`
-(`TauCeti.Vortex.SobolevFieldSpace.vortexModuliDivisor_bijective`), by Taubes's existence and
-uniqueness theorems, and in fact a homeomorphism
-(`TauCeti.Vortex.SobolevFieldSpace.vortexModuliHomeomorph`). Its inverse sends a divisor to the
-orbit of any vortex with that divisor
-(`TauCeti.Vortex.SobolevFieldSpace.vortexModuliHomeomorph_symm_apply_mk`).
+*The divisor.* The zero divisor of a vortex orbit
+({name}`TauCeti.Vortex.SobolevFieldSpace.vortexModuliDivisor`) is a bijection onto
+$`\operatorname{Sym} \mathbb{C} m`
+({forward}`TauCeti.Vortex.SobolevFieldSpace.vortexModuliDivisor_bijective`), by Taubes's existence
+and uniqueness theorems, and in fact a homeomorphism
+({name}`TauCeti.Vortex.SobolevFieldSpace.vortexModuliHomeomorph`). Its inverse sends a divisor to
+the orbit of any vortex with that divisor
+({forward}`TauCeti.Vortex.SobolevFieldSpace.vortexModuliHomeomorph_symm_apply_mk`).
 
-For this atlas the divisor is a diffeomorphism onto `Sym ℂ m` in the coefficients of the monic
-polynomial with those roots (`TauCeti.Vortex.SobolevFieldSpace.vortexModuliDiffeomorph`, in
-`TauCeti.Analysis.PDE.Vortex.FramedGauge.SmoothDivisor`).
+For this atlas the divisor is a diffeomorphism onto $`\operatorname{Sym} \mathbb{C} m` in the
+coefficients of the monic polynomial with those roots
+({name (scope := "TauCeti.Analysis.PDE.Vortex.FramedGauge.SmoothDivisor")}`TauCeti.Vortex.SobolevFieldSpace.vortexModuliDiffeomorph`,
+in {module -checked}`TauCeti.Analysis.PDE.Vortex.FramedGauge.SmoothDivisor`).
 
 ## Main results
 
-* `TauCeti.Vortex.SobolevFieldSpace.exists_mk_eq_forall_mem_framedFieldSpace`: for `k ≥ 4`, every
-  vortex orbit in `A_m^k / G_(k+1)` is the orbit of a smooth vortex lying in `A_m^s` for every `s`.
-* `TauCeti.Vortex.SobolevFieldSpace.exists_isSmoothVortexModuliChart_apply_eq_zero`: the vortex
-  moduli space has a chart with values in `ℝ^(2m)` at each of its points, smooth in the field
-  coordinates.
-* `TauCeti.Vortex.SobolevFieldSpace.vortexModuliChartedSpace`: the vortex moduli space as a
-  charted space modelled on `ℝ^(2m)`.
-* `TauCeti.Vortex.SobolevFieldSpace.isManifold_vortexModuli`: its atlas is smooth.
-* `TauCeti.Vortex.SobolevFieldSpace.vortexModuliDivisor_bijective`: the zero divisor of a vortex
-  orbit is a bijection onto `Sym ℂ m`.
-* `TauCeti.Vortex.SobolevFieldSpace.vortexModuliHomeomorph_symm_apply_mk`: the inverse of the
-  divisor homeomorphism at the divisor of a vortex is the orbit of that vortex.
+* {forward}`TauCeti.Vortex.SobolevFieldSpace.exists_mk_eq_forall_mem_framedFieldSpace`: for
+  $`k \ge 4`, every vortex orbit in $`A_m^k / G_{k+1}` is the orbit of a smooth vortex lying in
+  $`A_m^s` for every $`s`.
+* {forward}`TauCeti.Vortex.SobolevFieldSpace.exists_isSmoothVortexModuliChart_apply_eq_zero`: the
+  vortex moduli space has a chart with values in $`\mathbb{R}^{2m}` at each of its points, smooth in
+  the field coordinates.
+* {forward}`TauCeti.Vortex.SobolevFieldSpace.vortexModuliChartedSpace`: the vortex moduli space as a
+  charted space modelled on $`\mathbb{R}^{2m}`.
+* {forward}`TauCeti.Vortex.SobolevFieldSpace.isManifold_vortexModuli`: its atlas is smooth.
+* {forward}`TauCeti.Vortex.SobolevFieldSpace.vortexModuliDivisor_bijective`: the zero divisor of a
+  vortex orbit is a bijection onto $`\operatorname{Sym} \mathbb{C} m`.
+* {forward}`TauCeti.Vortex.SobolevFieldSpace.vortexModuliHomeomorph_symm_apply_mk`: the inverse of
+  the divisor homeomorphism at the divisor of a vortex is the orbit of that vortex.
 
 ## References
 
-* A. Jaffe and C. H. Taubes, *Vortices and Monopoles*, Progress in Physics 2, Birkhäuser, 1980,
+* A. Jaffe and C. H. Taubes, _Vortices and Monopoles_, Progress in Physics 2, Birkhäuser, 1980,
   Chapter III.
-* C. H. Taubes, *Arbitrary N-vortex solutions to the first order Ginzburg–Landau equations*,
+* C. H. Taubes, _Arbitrary N-vortex solutions to the first order Ginzburg–Landau equations_,
   Comm. Math. Phys. 72 (1980), 277–292.
 -/
 
@@ -94,9 +101,9 @@ variable {f : ContDiffBump (0 : ℝ)} {m k : ℕ} [Fact (1 < k)] {hs : 1 < (k : 
 
 /-! ### Smooth representatives -/
 
-/-- **Every vortex orbit has a smooth representative.** For `k ≥ 4`, every orbit of the vortex
-moduli space in `A_m^k / G_(k+1)` is the orbit of a smooth vortex lying in `A_m^s` for every real
-`s`. -/
+/-- *Every vortex orbit has a smooth representative.* For $`k \ge 4`, every orbit of the vortex
+moduli space in $`A_m^k / G_{k+1}` is the orbit of a smooth vortex lying in $`A_m^s` for every real
+$`s`. -/
 theorem exists_mk_eq_forall_mem_framedFieldSpace (hk : 3 < k)
     {q : MulAction.orbitRel.Quotient (SobolevTopologicalGaugeGroup hs) (SobolevFieldSpace f m k)}
     (hq : q ∈ vortexModuli f m hs) :
@@ -113,10 +120,10 @@ theorem exists_mk_eq_forall_mem_framedFieldSpace (hk : 3 < k)
 
 /-! ### The atlas -/
 
-/-- **The vortex moduli space has a smooth chart at each of its points.** For `k ≥ 4`, every orbit
-`q` of the vortex moduli space in `A_m^k / G_(k+1)` lies in the source of a chart with values in
-`ℝ^(2m)` sending `q` to `0` and smooth in the field coordinates: the Coulomb slice chart at a smooth
-representative of `q`, cut down to a neighbourhood of `q`. -/
+/-- *The vortex moduli space has a smooth chart at each of its points.* For $`k \ge 4`, every orbit
+{lean}`q` of the vortex moduli space in $`A_m^k / G_{k+1}` lies in the source of a chart with values
+in $`\mathbb{R}^{2m}` sending {lean}`q` to $`0` and smooth in the field coordinates: the Coulomb
+slice chart at a smooth representative of {lean}`q`, cut down to a neighbourhood of {lean}`q`. -/
 theorem exists_isSmoothVortexModuliChart_apply_eq_zero (hk : 3 < k) (q : vortexModuli f m hs) :
     ∃ e : OpenPartialHomeomorph (vortexModuli f m hs) (Fin (2 * m) → ℝ),
       IsSmoothVortexModuliChart f m hs e ∧ q ∈ e.source ∧ e q = 0 := by
@@ -125,10 +132,11 @@ theorem exists_isSmoothVortexModuliChart_apply_eq_zero (hk : 3 < k) (q : vortexM
   obtain ⟨x, rfl, hsol, -, hmem⟩ := exists_mk_eq_forall_mem_framedFieldSpace hk hq
   exact exists_isSmoothVortexModuliChart (by omega) x (fun j ↦ hmem j) hsol
 
-/-- **The vortex moduli space as a charted space modelled on `ℝ^(2m)`.** For `k ≥ 4`, the
-charted space structure on the vortex moduli space in `A_m^k / G_(k+1)` whose atlas consists of the
-charts smooth in the field coordinates (`IsSmoothVortexModuliChart`), and whose chart at an orbit
-`q` is one of them sending `q` to `0` (`vortexModuliChartedSpace_chartAt_self`). -/
+/-- *The vortex moduli space as a charted space modelled on $`\mathbb{R}^{2m}`.* For $`k \ge 4`, the
+charted space structure on the vortex moduli space in $`A_m^k / G_{k+1}` whose atlas consists of the
+charts smooth in the field coordinates ({name}`IsSmoothVortexModuliChart`), and whose chart at an
+orbit $`q` is one of them sending $`q` to $`0` ({forward}`vortexModuliChartedSpace_chartAt_self`).
+-/
 @[instance_reducible]
 def vortexModuliChartedSpace (hk : 3 < k) :
     ChartedSpace (Fin (2 * m) → ℝ) (vortexModuli f m hs) where
@@ -137,27 +145,27 @@ def vortexModuliChartedSpace (hk : 3 < k) :
   mem_chart_source q := (exists_isSmoothVortexModuliChart_apply_eq_zero hk q).choose_spec.2.1
   chart_mem_atlas q := (exists_isSmoothVortexModuliChart_apply_eq_zero hk q).choose_spec.1
 
-/-- The atlas of `vortexModuliChartedSpace` consists of the charts smooth in the field
+/-- The atlas of {name}`vortexModuliChartedSpace` consists of the charts smooth in the field
 coordinates. -/
 theorem vortexModuliChartedSpace_atlas (hk : 3 < k) :
     (vortexModuliChartedSpace (f := f) (m := m) (hs := hs) hk).atlas =
       {e | IsSmoothVortexModuliChart f m hs e} :=
   (rfl)
 
-/-- The chart of `vortexModuliChartedSpace` at an orbit sends that orbit to `0`. -/
+/-- The chart of {name}`vortexModuliChartedSpace` at an orbit sends that orbit to $`0`. -/
 theorem vortexModuliChartedSpace_chartAt_self (hk : 3 < k) (q : vortexModuli f m hs) :
     (vortexModuliChartedSpace (hs := hs) hk).chartAt q q = 0 :=
   (exists_isSmoothVortexModuliChart_apply_eq_zero hk q).choose_spec.2.2
 
-/-- The chart of `vortexModuliChartedSpace` at an orbit is smooth in the field coordinates. -/
+/-- The chart of {name}`vortexModuliChartedSpace` at an orbit is smooth in the field coordinates. -/
 theorem isSmoothVortexModuliChart_chartAt (hk : 3 < k) (q : vortexModuli f m hs) :
     IsSmoothVortexModuliChart f m hs ((vortexModuliChartedSpace hk).chartAt q) :=
   (exists_isSmoothVortexModuliChart_apply_eq_zero hk q).choose_spec.1
 
-/-- **The vortex moduli space is a smooth manifold of dimension `2m`.** For `k ≥ 4`, the atlas of
-`vortexModuliChartedSpace` on the vortex moduli space in `A_m^k / G_(k+1)` is smooth: any two charts
-smooth in the field coordinates have a smooth transition map
-(`IsSmoothVortexModuliChart.contDiffOn_trans`). -/
+/-- *The vortex moduli space is a smooth manifold of dimension $`2m`.* For $`k \ge 4`, the atlas of
+{name}`vortexModuliChartedSpace` on the vortex moduli space in $`A_m^k / G_{k+1}` is smooth: any two
+charts smooth in the field coordinates have a smooth transition map
+({name}`IsSmoothVortexModuliChart.contDiffOn_trans`). -/
 theorem isManifold_vortexModuli (hk : 3 < k) :
     letI := vortexModuliChartedSpace (f := f) (m := m) (hs := hs) hk
     IsManifold 𝓘(ℝ, Fin (2 * m) → ℝ) ∞ (vortexModuli f m hs) := by
@@ -169,15 +177,15 @@ theorem isManifold_vortexModuli (hk : 3 < k) :
 
 /-! ### The divisor of a vortex orbit -/
 
-/-- **The divisor identifies the vortex moduli with `Sym ℂ m`** (Taubes). For `k ≥ 4`, the zero
-divisor is a bijection from the vortex moduli space in `A_m^k / G_(k+1)` onto the effective
-divisors of degree `m`, repeated points included. -/
+/-- *The divisor identifies the vortex moduli with {lean}`Sym ℂ m`* (Taubes). For $`k \ge 4`, the
+zero divisor is a bijection from the vortex moduli space in $`A_m^k / G_{k+1}` onto the effective
+divisors of degree {lean}`m`, repeated points included. -/
 theorem vortexModuliDivisor_bijective (hk : 3 < k) :
     Function.Bijective (vortexModuliDivisor (f := f) (m := m) hs hk) :=
   ⟨vortexModuliDivisor_injective hk, vortexModuliDivisor_surjective hk⟩
 
 /-- The inverse of the divisor homeomorphism sends a divisor to the orbit of any continuous
-vortex of `A_m^k` with that divisor. -/
+vortex of $`A_m^k` with that divisor. -/
 theorem vortexModuliHomeomorph_symm_apply_mk (hk : 3 < k) {x : SobolevFieldSpace f m k}
     (hx : ∀ z, equation x z = 0) {D : Sym ℂ m}
     (hD : sobolevVortexDivisor ⟨_, toFramedFieldSpace_mem_sobolevVortices hk hx⟩ = D) :

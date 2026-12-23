@@ -10,60 +10,67 @@ import TauCeti.Analysis.Calculus.BumpFunction.Cutoff
 import TauCeti.Analysis.PDE.Vortex.Gauge.Symbol
 import TauCeti.MeasureTheory.Function.Lp.FrechetKolmogorov
 import TauCeti.MeasureTheory.Function.Lp.Norm
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# The smooth `L²` kernel of the gauge-fixed vortex operator is finite-dimensional
+# The smooth $`L^2` kernel of the gauge-fixed vortex operator is finite-dimensional
 
-Let `x` be a plane vortex, in the coordinates of `TauCeti.Vortex.equation`, with `|α| → 1` and
-`∇₁ α → 0` at infinity. Its gauge-fixed operator `L_x = d₀* ⊕ d₁`
-(`TauCeti.Vortex.gaugeFixedOperator`) is the linearization whose kernel is the tangent space of the
-vortex moduli space. This file proves that the space of `C²` square-integrable solutions of
-`L_x y = 0` (`TauCeti.Vortex.gaugeFixedKernel`) is finite-dimensional
-(`TauCeti.Vortex.finiteDimensional_gaugeFixedKernel_of_tendsto`). Unlike
-`TauCeti.Vortex.finiteDimensional_gaugeFixedKernel`, which counts principal parts at the zeros of a
-`C²` field with a degree-`m` end framing, this needs only a `C¹` vortex and the asymptotics of
-`|α|` and `∇₁ α`, with no end framing. This is the kernel half of the Fredholm
-property of `L_x`; the cokernel and the identification of the kernel with the tangent space of the
-symmetric product `Sym^m ℂ` of divisors are separate.
+Let $`x` be a plane vortex, in the coordinates of {name}`TauCeti.Vortex.equation`, with
+$`|\alpha| \to 1` and $`\nabla_1 \alpha \to 0` at infinity. Its gauge-fixed operator
+$`L_x = d_0^* \oplus d_1` ({name}`TauCeti.Vortex.gaugeFixedOperator`) is the linearization whose
+kernel is the tangent space of the vortex moduli space. This file proves that the space of $`C^2`
+square-integrable solutions of $`L_x y = 0` ({name}`TauCeti.Vortex.gaugeFixedKernel`) is
+finite-dimensional ({forward}`TauCeti.Vortex.finiteDimensional_gaugeFixedKernel_of_tendsto`). Unlike
+{name (scope := "TauCeti.Analysis.PDE.Vortex.PrincipalPart")}`TauCeti.Vortex.finiteDimensional_gaugeFixedKernel`,
+which counts principal parts at the zeros of a $`C^2` field with a degree-$`m` end framing, this
+needs only a $`C^1` vortex and the asymptotics of $`|\alpha|` and $`\nabla_1 \alpha`, with no end
+framing. This is the kernel half of the Fredholm property of $`L_x`; the cokernel and the
+identification of the kernel with the tangent space of the symmetric product
+$`\operatorname{Sym}^m \mathbb{C}` of divisors are separate.
 
 The proof is the classical one, combining an estimate at infinity with compactness on a disc.
 
-* **Interior estimate.** For a `C²` variation `u` supported in a closed disc, the energy identity
-  `integral_norm_sq_gaugeFixedOperator` expresses `∫ |L_x u|²` as the integral of the squared
-  covariant gradient plus zeroth-order terms. Since the coefficients of `x` are
-  bounded on the disc, this gives the Gårding inequality
-  `∫ |Du|² ≤ C (∫ |L_x u|² + ∫ |u|²)` (`TauCeti.Vortex.exists_integral_norm_fderiv_sq_le`).
-* **Estimate at infinity.** The exterior coercivity
-  `exists_exterior_integral_norm_sq_gaugeFixedOperator_ge` applies to `χ y` for a kernel element
-  `y` and a cutoff `χ` vanishing on a large disc. Since `L_x (χ y)` is the principal symbol of `dχ`
-  applied to `y`, this gives `c² ∫ |χ y|² ≤ ∫ |dχ|² |y|²` for every bounded such `χ`
-  (`mul_integral_norm_sq_smul_le_of_mem_gaugeFixedKernel`). For a cutoff whose derivative lives on
-  an annulus, a kernel element is therefore controlled by its mass on a
-  disc: `∫ |y|² ≤ C ∫_{|z| ≤ ρ} |y|²` (`exists_integral_norm_sq_le_mul_setIntegral_closedBall`).
-  As `y` is only square integrable, `χ y` is first truncated at large radius, with derivative
+* *Interior estimate.* For a $`C^2` variation $`u` supported in a closed disc, the energy identity
+  {name (full := TauCeti.Vortex.integral_norm_sq_gaugeFixedOperator)}`integral_norm_sq_gaugeFixedOperator`
+  expresses $`\int |L_x u|^2` as the integral of the squared covariant gradient plus zeroth-order
+  terms. Since the coefficients of $`x` are bounded on the disc, this gives the Gårding inequality
+  $`\int |Du|^2 \le C \left(\int |L_x u|^2 + \int |u|^2\right)`
+  ({name}`TauCeti.Vortex.exists_integral_norm_fderiv_sq_le`).
+* *Estimate at infinity.* The exterior coercivity
+  {name (full := TauCeti.Vortex.exists_exterior_integral_norm_sq_gaugeFixedOperator_ge)}`exists_exterior_integral_norm_sq_gaugeFixedOperator_ge`
+  applies to $`\chi y` for a kernel element $`y` and a cutoff $`\chi` vanishing on a large disc.
+  Since $`L_x (\chi y)` is the principal symbol of $`d\chi` applied to $`y`, this gives
+  $`c^2 \int |\chi y|^2 \le \int |d\chi|^2 |y|^2` for every bounded such $`\chi`
+  ({forward (full := TauCeti.Vortex.mul_integral_norm_sq_smul_le_of_mem_gaugeFixedKernel)}`mul_integral_norm_sq_smul_le_of_mem_gaugeFixedKernel`).
+  For a cutoff whose derivative lives on an annulus, a kernel element is therefore controlled by its
+  mass on a disc: $`\int |y|^2 \le C \int_{|z| \le \rho} |y|^2`
+  ({forward (full := TauCeti.Vortex.exists_integral_norm_sq_le_mul_setIntegral_closedBall)}`exists_integral_norm_sq_le_mul_setIntegral_closedBall`).
+  As $`y` is only square integrable, $`\chi y` is first truncated at large radius, with derivative
   errors that vanish in the limit.
-* **Compactness.** For kernel elements `y` bounded in `L²`, the localizations `b y` by a fixed
-  cutoff `b` equal to one on that disc are bounded in `H¹` by the interior estimate, and so form a
-  totally bounded family in `L²` by the Fréchet–Kolmogorov criterion for `C¹` families
-  (`TauCeti.totallyBounded_of_contDiff_of_eLpNorm_fderiv_le`). The estimate at
-  infinity turns closeness of `b y` and `b y'` into closeness of `y` and `y'`. So bounded sets of
-  the kernel are totally bounded in `L²`, which by Riesz's lemma forces finite dimension.
+* *Compactness.* For kernel elements $`y` bounded in $`L^2`, the localizations $`b y` by a fixed
+  cutoff $`b` equal to one on that disc are bounded in $`H^1` by the interior estimate, and so form
+  a totally bounded family in $`L^2` by the Fréchet–Kolmogorov criterion for $`C^1` families
+  ({name}`TauCeti.totallyBounded_of_contDiff_of_eLpNorm_fderiv_le`). The estimate at infinity turns
+  closeness of $`b y` and $`b y'` into closeness of $`y` and $`y'`. So bounded sets of the kernel
+  are totally bounded in $`L^2`, which by Riesz's lemma forces finite dimension.
 
 ## Main results
 
-* `TauCeti.Vortex.mul_integral_norm_sq_smul_le_of_mem_gaugeFixedKernel`: the exterior estimate
-  for a kernel element times a bounded weight vanishing on the set where the exterior estimate
-  is not assumed.
-* `TauCeti.Vortex.exists_integral_norm_sq_le_mul_setIntegral_closedBall`: kernel elements are
-  controlled by their mass on a fixed disc.
-* `TauCeti.Vortex.finiteDimensional_gaugeFixedKernel_of_tendsto`: the kernel is
+* {forward}`TauCeti.Vortex.mul_integral_norm_sq_smul_le_of_mem_gaugeFixedKernel`: the exterior
+  estimate for a kernel element times a bounded weight vanishing on the set where the exterior
+  estimate is not assumed.
+* {forward}`TauCeti.Vortex.exists_integral_norm_sq_le_mul_setIntegral_closedBall`: kernel elements
+  are controlled by their mass on a fixed disc.
+* {forward}`TauCeti.Vortex.finiteDimensional_gaugeFixedKernel_of_tendsto`: the kernel is
   finite-dimensional.
 
 ## References
 
-* A. Jaffe and C. H. Taubes, *Vortices and Monopoles*, Progress in Physics 2, Birkhäuser, 1980,
+* A. Jaffe and C. H. Taubes, _Vortices and Monopoles_, Progress in Physics 2, Birkhäuser, 1980,
   Chapter III.
-* C. H. Taubes, *Arbitrary N-vortex solutions to the first order Ginzburg–Landau equations*,
+* C. H. Taubes, _Arbitrary N-vortex solutions to the first order Ginzburg–Landau equations_,
   Comm. Math. Phys. 72 (1980), 277–292.
 -/
 
@@ -80,10 +87,10 @@ variable {x : ℂ → EuclideanSpace ℝ (Fin 4)}
 
 /-! ### The estimate at infinity -/
 
-/-- The exterior estimate for the truncation `(ψ χ) y` of a kernel element `y` by a compactly
-supported cutoff `ψ` with values in `[0, 1]` and derivative at most `e`, where `|χ| ≤ M`. Since
-`L_x ((ψ χ) y) = σ(ψ dχ + χ dψ) y`,
-`c² ∫ |ψ χ y|² ≤ (1 + M e) ∫ |dχ|² |y|² + (M e + (M e)²) ∫ |y|²`. -/
+/-- The exterior estimate for the truncation $`(\psi \chi) y` of a kernel element {lean}`y` by a
+compactly supported cutoff {lean}`ψ` with values in $`[0, 1]` and derivative at most {lean}`e`,
+where $`|\chi| \le M`. Since $`L_x ((\psi \chi) y) = \sigma(\psi\, d\chi + \chi\, d\psi) y`,
+$`c^2 \int |\psi \chi y|^2 \le (1 + M e) \int |d\chi|^2 |y|^2 + (M e + (M e)^2) \int |y|^2`. -/
 private theorem mul_integral_norm_sq_mul_smul_le (hx : Continuous x) {c : ℝ} {S : Set ℂ}
     (hR : ∀ u : ℂ → EuclideanSpace ℝ (Fin 4), ContDiff ℝ 2 u → HasCompactSupport u →
       (∀ z ∈ S, u z = 0) → c ^ 2 * (∫ z, ‖u z‖ ^ 2) ≤ ∫ z, ‖gaugeFixedOperator x u z‖ ^ 2)
@@ -131,15 +138,16 @@ private theorem mul_integral_norm_sq_mul_smul_le (hx : Continuous x) {c : ℝ} {
           (M * e + (M * e) ^ 2) * ∫ z, ‖y z‖ ^ 2 := by
       rw [integral_add (hB.const_mul _) (hn.const_mul _), integral_const_mul, integral_const_mul]
 
-/-- **The exterior estimate for a kernel element times a bounded cutoff.** If `L_x` satisfies the
-exterior estimate `c² ∫ |u|² ≤ ∫ |L_x u|²` for compactly supported `C²` variations vanishing on a
-set `S`, such as a disc or a neighbourhood of the zeros of `x`, then so does the product `χ y` of a
-kernel element `y` with a bounded `C²` function `χ` vanishing on `S`: since `L_x (χ y) = σ(dχ) y`,
+/-- *The exterior estimate for a kernel element times a bounded cutoff.* If $`L_x` satisfies the
+exterior estimate $`c^2 \int |u|^2 \le \int |L_x u|^2` for compactly supported $`C^2` variations
+vanishing on a set {lean}`S`, such as a disc or a neighbourhood of the zeros of {lean}`x`, then so
+does the product $`\chi y` of a kernel element {lean}`y` with a bounded $`C^2` function {lean}`χ`
+vanishing on {lean}`S`: since $`L_x (\chi y) = \sigma(d\chi) y`,
 
-`c² ∫ |χ y|² ≤ ∫ |dχ|² |y|²`.
+$`c^2 \int |\chi y|^2 \le \int |d\chi|^2 |y|^2`.
 
-The proof truncates `χ y` at large radius `n + 1` by cutoffs with derivative `O(1 / (n + 1))`, whose
-contribution vanishes as `n → ∞`. -/
+The proof truncates $`\chi y` at large radius $`n + 1` by cutoffs with derivative $`O(1 / (n + 1))`,
+whose contribution vanishes as $`n \to \infty`. -/
 theorem mul_integral_norm_sq_smul_le_of_mem_gaugeFixedKernel (hx : Continuous x) {c : ℝ}
     {S : Set ℂ}
     (hR : ∀ u : ℂ → EuclideanSpace ℝ (Fin 4), ContDiff ℝ 2 u → HasCompactSupport u →
@@ -182,9 +190,10 @@ theorem mul_integral_norm_sq_smul_le_of_mem_gaugeFixedKernel (hx : Continuous x)
       (∫ z, ‖y z‖ ^ 2))
   simpa using le_of_tendsto_of_tendsto' (hlimL.const_mul _) hlimR hineq
 
-/-- **A kernel element is controlled by its mass on a disc.** For a `C¹` plane vortex with
-`|α| → 1` and `∇₁ α → 0` at infinity, there are a radius `ρ` and a constant `C` such that every
-`C²` square-integrable solution of `L_x y = 0` satisfies `∫ |y|² ≤ C ∫_{|z| ≤ ρ} |y|²`. -/
+/-- *A kernel element is controlled by its mass on a disc.* For a $`C^1` plane vortex with
+$`|\alpha| \to 1` and $`\nabla_1 \alpha \to 0` at infinity, there are a radius $`\rho` and a
+constant $`C` such that every $`C^2` square-integrable solution of $`L_x y = 0` satisfies
+$`\int |y|^2 \le C \int_{|z| \le \rho} |y|^2`. -/
 theorem exists_integral_norm_sq_le_mul_setIntegral_closedBall (hx : ContDiff ℝ 1 x)
     (hsol : ∀ z, equation x z = 0)
     (hlim : Tendsto (fun z ↦ 4 * (x z 2 ^ 2 + x z 3 ^ 2)) (cocompact ℂ) (𝓝 1))
@@ -239,9 +248,9 @@ theorem exists_integral_norm_sq_le_mul_setIntegral_closedBall (hx : ContDiff ℝ
 
 /-! ### Compactness and finite dimension -/
 
-/-- **Compactness of localized kernel elements.** For a cutoff `b` with values in `[0, 1]`
-vanishing outside a disc and with bounded derivative, the `L²` classes of the localizations
-`b y` of kernel elements `y` of bounded `L²` norm form a totally bounded set. -/
+/-- *Compactness of localized kernel elements.* For a cutoff {lean}`b` with values in $`[0, 1]`
+vanishing outside a disc and with bounded derivative, the $`L^2` classes of the localizations
+$`b y` of kernel elements $`y` of bounded $`L^2` norm form a totally bounded set. -/
 private theorem totallyBounded_setOf_ae_eq_smul (hx : ContDiff ℝ 1 x)
     (hsol : ∀ z, equation x z = 0) {b : ℂ → ℝ} {b' : ℂ → ℂ →L[ℝ] ℝ} {r A : ℝ}
     (hb : ContDiff ℝ 2 b) (hb01 : ∀ z, 0 ≤ b z ∧ b z ≤ 1) (hb0 : ∀ z, r < ‖z‖ → b z = 0)
@@ -321,8 +330,8 @@ private theorem totallyBounded_setOf_ae_eq_smul (hx : ContDiff ℝ 1 x)
     rw [norm_smul, Real.norm_of_nonneg (hb01 z).1]
     exact mul_le_of_le_one_left (norm_nonneg _) (hb01 z).2
 
-/-- If kernel elements are controlled by their mass on a disc on which the cutoff `b` is one,
-they are controlled by the `L²` norm of their localization `b y`. -/
+/-- If kernel elements are controlled by their mass on a disc on which the cutoff {lean}`b` is one,
+they are controlled by the $`L^2` norm of their localization $`b y`. -/
 private theorem integral_norm_sq_le_abs_mul_integral_norm_sq_smul {ρ C : ℝ}
     (hC : ∀ y ∈ gaugeFixedKernel x, ∫ z, ‖y z‖ ^ 2 ≤ C * ∫ z in closedBall 0 ρ, ‖y z‖ ^ 2)
     {b : ℂ → ℝ} (hb1 : ∀ z ∈ closedBall 0 ρ, b z = 1) {y : ℂ → EuclideanSpace ℝ (Fin 4)}
@@ -337,9 +346,9 @@ private theorem integral_norm_sq_le_abs_mul_integral_norm_sq_smul {ρ C : ℝ}
   exact (hC y hy).trans ((mul_le_mul_of_nonneg_right (le_abs_self C) hball0).trans
     (mul_le_mul_of_nonneg_left hball (abs_nonneg C)))
 
-/-- **The smooth `L²` kernel of the gauge-fixed vortex operator is finite-dimensional.** For a
-`C¹` plane vortex with `|α| → 1` and `∇₁ α → 0` at infinity, the `C²` square-integrable solutions
-of `L_x y = 0` form a finite-dimensional real vector space. -/
+/-- *The smooth $`L^2` kernel of the gauge-fixed vortex operator is finite-dimensional.* For a
+$`C^1` plane vortex with $`|\alpha| \to 1` and $`\nabla_1 \alpha \to 0` at infinity, the $`C^2`
+square-integrable solutions of $`L_x y = 0` form a finite-dimensional real vector space. -/
 theorem finiteDimensional_gaugeFixedKernel_of_tendsto (hx : ContDiff ℝ 1 x)
     (hsol : ∀ z, equation x z = 0)
     (hlim : Tendsto (fun z ↦ 4 * (x z 2 ^ 2 + x z 3 ^ 2)) (cocompact ℂ) (𝓝 1))

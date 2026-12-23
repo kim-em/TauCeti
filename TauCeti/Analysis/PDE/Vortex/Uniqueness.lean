@@ -12,58 +12,64 @@ public import TauCeti.Analysis.PDE.Vortex.ScalarEquation
 public import TauCeti.Analysis.PDE.Vortex.Zeros
 import Mathlib.Analysis.Calculus.ContDiff.WithLp
 import TauCeti.Analysis.SpecialFunctions.Log.NormSq
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Uniqueness of plane vortices with the same zeros
 
-In the coordinates of `TauCeti.Vortex.equation`, a field `x = (b₁, b₂, p, q)` has connection
-`a = i (b₁ ds + b₂ dt)` and section `α = 2 (p + i q)`. Let `x` and `y` be solutions of the plane
-vortex equation on the whole plane with `|α| → 1` at infinity, where the connections of `x` and
-`y` are continuous and the sections of `y` are `C²`, and suppose that their sections differ by a
-nowhere-vanishing `C²` factor, `α_x = h α_y` (so the sections of `x` are `C²` too), while the zero
-set of `α_y` has empty interior. Then `x` is the phase gauge transform of `y` by a `C²` phase `f`
-with `h = exp (i f)`
-(`TauCeti.Vortex.exists_eq_phaseGauge_of_forall_section_eq_mul`).
+In the coordinates of {name}`TauCeti.Vortex.equation`, a field $`x = (b_1, b_2, p, q)` has
+connection $`a = i (b_1 \, ds + b_2 \, dt)` and section $`\alpha = 2 (p + i q)`. Let $`x` and $`y`
+be solutions of the plane vortex equation on the whole plane with $`|\alpha| \to 1` at infinity,
+where the connections of $`x` and $`y` are continuous and the sections of $`y` are $`C^2`, and
+suppose that their sections differ by a nowhere-vanishing $`C^2` factor, $`\alpha_x = h \alpha_y`
+(so the sections of $`x` are $`C^2` too), while the zero set of $`\alpha_y` has empty interior. Then
+$`x` is the phase gauge transform of $`y` by a $`C^2` phase $`f` with $`h = \exp(i(f))`
+({forward}`TauCeti.Vortex.exists_eq_phaseGauge_of_forall_section_eq_mul`).
 
-The argument is Taubes's. Away from the zeros of `α_y`, the scalar equations
-`Δ log |α|² = (|α|² - 1) / 4` of the two fields show that `w = log |h|²` satisfies
+The argument is Taubes's. Away from the zeros of $`\alpha_y`, the scalar equations
+$`\Delta \log |\alpha|^2 = (|\alpha|^2 - 1) / 4` of the two fields show that $`w = \log |h|^2`
+satisfies
 
-`Δ w = (p_y² + q_y²) (|h|² - 1)`
+$`\Delta w = (p_y^2 + q_y^2) (|h|^2 - 1)`
 
-(`TauCeti.Vortex.laplacian_log_norm_sq_eq`), and by continuity this holds everywhere. Since `w`
-and `|h|² - 1` have the same sign, `w Δ w ≥ 0`, and `w → 0` at infinity, so the Liouville form
-of the weak maximum principle forces `w = 0`, that is `|h| = 1`
-(`TauCeti.Vortex.norm_eq_one_of_forall_section_eq_mul`). A smooth logarithm of `h` supplies the
-phase (`TauCeti.exists_contDiff_eq_exp_ofReal_mul_I`). Finally, wherever `α ≠ 0` the
-holomorphicity equation `∂bar_a α = 0` determines the connection from the section
-(`TauCeti.Vortex.eq_of_forall_section_eq`), which identifies `x` with the gauge transform of `y`.
+({forward}`TauCeti.Vortex.laplacian_log_norm_sq_eq`), and by continuity this holds everywhere. Since
+$`w` and $`|h|^2 - 1` have the same sign, $`w \Delta w \ge 0`, and $`w \to 0` at infinity, so the
+Liouville form of the weak maximum principle forces $`w = 0`, that is $`|h| = 1`
+({forward}`TauCeti.Vortex.norm_eq_one_of_forall_section_eq_mul`). A smooth logarithm of $`h`
+supplies the phase ({name}`TauCeti.exists_contDiff_eq_exp_ofReal_mul_I`). Finally, wherever
+$`\alpha \ne 0` the holomorphicity equation $`\bar\partial_a \alpha = 0` determines the connection
+from the section ({name}`TauCeti.Vortex.eq_of_forall_section_eq`), which identifies $`x` with the
+gauge transform of $`y`.
 
-The zeros enter through the factor `h`. If the sections of two fields satisfying the
-holomorphicity rows `∂bar_a α = 0` have the same zeros with the same multiplicities, then such a
+The zeros enter through the factor $`h`. If the sections of two fields satisfying the holomorphicity
+rows $`\bar\partial_a \alpha = 0` have the same zeros with the same multiplicities, then such a
 factor exists and is as regular as the connections
-(`TauCeti.Vortex.exists_contDiff_sectionValue_eq_mul`). Multiplicities are expressed by a function
-`n` such that each section factors near every `z` as `(w - z) ^ n z * v w`, with `v` continuous and
-nonzero at `z`; the similarity principle upgrades the factor to a `Cᵏ` one with the same exponent
-(`ContinuousAt.eq_of_eventually_sub_pow_smul_eq`). The factor of the quotient at a zero is the
-quotient of the two factors there.
+({name}`TauCeti.Vortex.exists_contDiff_sectionValue_eq_mul`). Multiplicities are expressed by a
+function $`n` such that each section factors near every $`z` as $`(w - z)^{n(z)} v(w)`, with $`v`
+continuous and nonzero at $`z`; the similarity principle upgrades the factor to a $`C^k` one with
+the same exponent
+({name (scope := "TauCeti.Topology.Algebra.Module.LocalFactorization")}`ContinuousAt.eq_of_eventually_sub_pow_smul_eq`).
+The factor of the quotient at a zero is the quotient of the two factors there.
 
-For `Cᵏ` vortices, `k ≥ 2`, with the same end framing `α (z) · phase (z) → 1`, where
-`|phase| → 1` (for example the winding phase `(z / |z|) ^ (-m)`), the factor is a `Cᵏ` gauge
-tending to one at infinity which carries one vortex to the other
-(`TauCeti.Vortex.exists_contDiff_gaugeTransform_eq`). For smooth vortices it is therefore an
-element of the smooth framed gauge group. Since a framed gauge is determined by its action on a
-field whose section vanishes only on a nowhere dense set
-(`TauCeti.Vortex.framedGaugeGroup_smul_left_injective`), two smooth framed vortices with the same
-zero multiplicities differ by exactly one framed gauge
-(`TauCeti.Vortex.existsUnique_framedGaugeGroup_smul_eq`). This is uniqueness modulo the framed
-gauge action for each effective divisor; existence of a vortex with prescribed zeros is not
+For $`C^k` vortices, $`k \ge 2`, with the same end framing
+$`\alpha(z) \cdot \operatorname{phase}(z) \to 1`, where $`|\operatorname{phase}| \to 1` (for example
+the winding phase $`(z / |z|)^{-m}`), the factor is a $`C^k` gauge tending to one at infinity which
+carries one vortex to the other ({forward}`TauCeti.Vortex.exists_contDiff_gaugeTransform_eq`). For
+smooth vortices it is therefore an element of the smooth framed gauge group. Since a framed gauge is
+determined by its action on a field whose section vanishes only on a nowhere dense set
+({name}`TauCeti.Vortex.framedGaugeGroup_smul_left_injective`), two smooth framed vortices with the
+same zero multiplicities differ by exactly one framed gauge
+({forward}`TauCeti.Vortex.existsUnique_framedGaugeGroup_smul_eq`). This is uniqueness modulo the
+framed gauge action for each effective divisor; existence of a vortex with prescribed zeros is not
 addressed here.
 
 ## References
 
-* C. H. Taubes, *Arbitrary N-vortex solutions to the first order Ginzburg-Landau equations*,
+* C. H. Taubes, _Arbitrary N-vortex solutions to the first order Ginzburg-Landau equations_,
   Comm. Math. Phys. 72 (1980), 277–292.
-* A. Jaffe and C. H. Taubes, *Vortices and Monopoles*, Progress in Physics 2, Birkhäuser, 1980,
+* A. Jaffe and C. H. Taubes, _Vortices and Monopoles_, Progress in Physics 2, Birkhäuser, 1980,
   Chapter III.
 -/
 
@@ -75,7 +81,8 @@ namespace TauCeti.Vortex
 
 open Complex Filter Topology InnerProductSpace Laplacian
 
-/-- If the sections satisfy `α_x = h α_y` at `z`, then `p_x² + q_x² = |h|² (p_y² + q_y²)`. -/
+/-- If the sections satisfy $`\alpha_x = h \alpha_y` at {lean}`z`, then
+$`p_x^2 + q_x^2 = |h|^2 (p_y^2 + q_y^2)`. -/
 private theorem sq_add_sq_eq_norm_sq_mul {x y : ℂ → EuclideanSpace ℝ (Fin 4)} {h : ℂ → ℂ}
     {z : ℂ} (hα : (x z 2 + x z 3 * I : ℂ) = h z * (y z 2 + y z 3 * I)) :
     x z 2 ^ 2 + x z 3 ^ 2 = ‖h z‖ ^ 2 * (y z 2 ^ 2 + y z 3 ^ 2) := by
@@ -83,10 +90,10 @@ private theorem sq_add_sq_eq_norm_sq_mul {x y : ℂ → EuclideanSpace ℝ (Fin 
   rw [normSq_mul, normSq_add_mul_I, normSq_add_mul_I] at this
   rw [this, Complex.sq_norm]
 
-/-- **The scalar equation for the ratio of two vortex sections.** Let `x` and `y` solve the vortex
-equation near `z`, with sections `C²` at `z`, and with sections
-related by `α_x = h α_y` near `z` for a `C²` factor `h` with `h z ≠ 0`. If `α_y (z) ≠ 0`, then
-`Δ log |h|² = (p_y² + q_y²) (|h|² - 1)` at `z`. -/
+/-- *The scalar equation for the ratio of two vortex sections.* Let {lean}`x` and {lean}`y` solve
+the vortex equation near {lean}`z`, with sections $`C^2` at {lean}`z`, and with sections related by
+$`\alpha_x = h \alpha_y` near {lean}`z` for a $`C^2` factor {lean}`h` with {lean}`h z ≠ 0`. If
+$`\alpha_y (z) \ne 0`, then $`\Delta \log |h|^2 = (p_y^2 + q_y^2) (|h|^2 - 1)` at {lean}`z`. -/
 theorem laplacian_log_norm_sq_eq {x y : ℂ → EuclideanSpace ℝ (Fin 4)} {h : ℂ → ℂ} {z : ℂ}
     (hyp : ContDiffAt ℝ 2 (fun w ↦ y w 2) z) (hyq : ContDiffAt ℝ 2 (fun w ↦ y w 3) z)
     (hxsol : ∀ᶠ w in 𝓝 z, equation x w = 0) (hysol : ∀ᶠ w in 𝓝 z, equation y w = 0)
@@ -127,11 +134,11 @@ theorem laplacian_log_norm_sq_eq {x y : ℂ → EuclideanSpace ℝ (Fin 4)} {h :
     sq_add_sq_eq_norm_sq_mul hα.self_of_nhds] at hΔ
   linarith
 
-/-- **Two vortices whose sections differ by a nonvanishing factor have sections of equal
-modulus.** Let `x` and `y` be solutions of the vortex equation on the plane with `C²` sections
-and `|α| → 1` at infinity, whose sections satisfy `α_x = h α_y` for a nowhere-vanishing `C²`
-function `h`. If the zero set of `α_y` has empty interior, then `|h| = 1`
-everywhere. -/
+/-- *Two vortices whose sections differ by a nonvanishing factor have sections of equal modulus.*
+Let {lean}`x` and {lean}`y` be solutions of the vortex equation on the plane with $`C^2` sections
+and $`|\alpha| \to 1` at infinity, whose sections satisfy $`\alpha_x = h \alpha_y` for a
+nowhere-vanishing $`C^2` function {lean}`h`. If the zero set of $`\alpha_y` has empty interior, then
+$`|h| = 1` everywhere. -/
 theorem norm_eq_one_of_forall_section_eq_mul {x y : ℂ → EuclideanSpace ℝ (Fin 4)} {h : ℂ → ℂ}
     (hyp : ContDiff ℝ 2 (fun w ↦ y w 2)) (hyq : ContDiff ℝ 2 (fun w ↦ y w 3))
     (hxsol : ∀ z, equation x z = 0) (hysol : ∀ z, equation y z = 0)
@@ -174,14 +181,15 @@ theorem norm_eq_one_of_forall_section_eq_mul {x y : ℂ → EuclideanSpace ℝ (
   exact (pow_eq_one_iff_of_nonneg (norm_nonneg _) two_ne_zero).1
     (Real.eq_one_of_pos_of_log_eq_zero (lt_of_le_of_ne (by positivity) (hh₀' z).symm) hw₀)
 
-/-- **Uniqueness of plane vortices with the same zeros, modulo gauge.** Let `x` and `y` be
-solutions of the vortex equation on the plane with `|α| → 1` at infinity, where the connections of
-`x` and `y` are continuous and the sections of `y` are `C²`, whose sections satisfy `α_x = h α_y`
-for a nowhere-vanishing `C²` function `h` (so the sections of `x` are `C²` too, being the real and
-imaginary parts of `h α_y`), and suppose the zero set of `α_y` has empty interior. Then
-`h = exp (i f)` for a `C²` real phase `f`, and `x` is the phase gauge transform of `y` by `f`. The
-holomorphicity rows of the gauge transform involve the connection only through its values, so no
-differentiability of either connection is needed. -/
+/-- *Uniqueness of plane vortices with the same zeros, modulo gauge.* Let {lean}`x` and {lean}`y` be
+solutions of the vortex equation on the plane with $`|\alpha| \to 1` at infinity, where the
+connections of {lean}`x` and {lean}`y` are continuous and the sections of {lean}`y` are $`C^2`,
+whose sections satisfy $`\alpha_x = h \alpha_y` for a nowhere-vanishing $`C^2` function {lean}`h`
+(so the sections of {lean}`x` are $`C^2` too, being the real and imaginary parts of $`h \alpha_y`),
+and suppose the zero set of $`\alpha_y` has empty interior. Then $`h = \exp(i(f))` for a $`C^2` real
+phase $`f`, and {lean}`x` is the phase gauge transform of {lean}`y` by $`f`. The holomorphicity rows
+of the gauge transform involve the connection only through its values, so no differentiability of
+either connection is needed. -/
 theorem exists_eq_phaseGauge_of_forall_section_eq_mul {x y : ℂ → EuclideanSpace ℝ (Fin 4)}
     {h : ℂ → ℂ}
     (hxb₁ : Continuous (fun w ↦ x w 0)) (hxb₂ : Continuous (fun w ↦ x w 1))
@@ -242,12 +250,13 @@ open scoped ContDiff
 
 variable {x y : ℂ → EuclideanSpace ℝ (Fin 4)}
 
-/-- **Vortices with the same zeros differ by a gauge as regular as the fields.** Let `x` and `y`
-be `Cᵏ` solutions of the vortex equation on the plane, `k ≥ 2`, with the same end framing
-`α (z) · phase (z) → 1`, where `|phase| → 1` at infinity; for example `phase` is the winding phase
-`(z / |z|) ^ (-m)`. If `n` is a multiplicity function for both sections, meaning that each of them
-factors near every `z` as `(w - z) ^ n z * v w` with `v` continuous and nonzero at `z`, then
-`x = u • y` for a `Cᵏ` circle-valued gauge `u` tending to one at infinity. -/
+/-- *Vortices with the same zeros differ by a gauge as regular as the fields.* Let {lean}`x` and
+{lean}`y` be $`C^k` solutions of the vortex equation on the plane, $`k \ge 2`, with the same end
+framing $`\alpha(z) \cdot \operatorname{phase}(z) \to 1`, where $`|\operatorname{phase}| \to 1` at
+infinity; for example {lean}`phase` is the winding phase $`(z / |z|)^{-m}`. If {lean}`n` is a
+multiplicity function for both sections, meaning that each of them factors near every $`z` as
+$`(w - z)^{n(z)} v(w)` with $`v` continuous and nonzero at $`z`, then $`x = u \cdot y` for a $`C^k`
+circle-valued gauge $`u` tending to one at infinity. -/
 theorem exists_contDiff_gaugeTransform_eq {k : ℕ∞} (hk : 2 ≤ k) (hx : ContDiff ℝ k x)
     (hy : ContDiff ℝ k y) (hxsol : ∀ z, equation x z = 0) (hysol : ∀ z, equation y z = 0)
     {phase : ℂ → ℂ} (hphase : Tendsto (fun z ↦ ‖phase z‖) (cocompact ℂ) (𝓝 1))
@@ -295,12 +304,13 @@ theorem exists_contDiff_gaugeTransform_eq {k : ℕ∞} (hk : 2 ≤ k) (hx : Cont
   rw [gaugeTransform_exp (hf.differentiable two_ne_zero)]
   exact hxy.symm
 
-/-- **Uniqueness of framed plane vortices with prescribed zeros, modulo framed gauge.** Let `x`
-and `y` be smooth solutions of the vortex equation on the plane with the same end framing
-`α (z) · phase (z) → 1`, where `|phase| → 1` at infinity; for example `phase` is the winding
-phase `(z / |z|) ^ (-m)`. If `n` is a multiplicity function for both sections, meaning that each of
-them factors near every `z` as `(w - z) ^ n z * v w` with `v` continuous and nonzero at `z`, then
-exactly one smooth framed gauge `u` satisfies `u • y = x`. -/
+/-- *Uniqueness of framed plane vortices with prescribed zeros, modulo framed gauge.* Let {lean}`x`
+and {lean}`y` be smooth solutions of the vortex equation on the plane with the same end framing
+$`\alpha(z) \cdot \operatorname{phase}(z) \to 1`, where $`|\operatorname{phase}| \to 1` at infinity;
+for example {lean}`phase` is the winding phase $`(z / |z|)^{-m}`. If {lean}`n` is a multiplicity
+function for both sections, meaning that each of them factors near every $`z` as
+$`(w - z)^{n(z)} v(w)` with $`v` continuous and nonzero at $`z`, then exactly one smooth framed
+gauge $`u` satisfies $`u \cdot y = x`. -/
 theorem existsUnique_framedGaugeGroup_smul_eq (hx : ContDiff ℝ ∞ x) (hy : ContDiff ℝ ∞ y)
     (hxsol : ∀ z, equation x z = 0) (hysol : ∀ z, equation y z = 0) {phase : ℂ → ℂ}
     (hphase : Tendsto (fun z ↦ ‖phase z‖) (cocompact ℂ) (𝓝 1))

@@ -18,154 +18,169 @@ import TauCeti.Analysis.PDE.Wave.WeakSolution
 import TauCeti.Analysis.SpecificLimits.DyadicSum
 import TauCeti.MeasureTheory.Function.Lp.InfiniteSum
 import TauCeti.MeasureTheory.Function.Lp.MixedNorm.Series
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The dyadic Duhamel series for the wave equation with Besov data and dyadic forcing
 
-On a nontrivial real inner product space `E` of dimension `n`, let `D = √(-Δ)` and let `Pⱼ`,
-`j ∈ ℤ`, be the homogeneous Littlewood–Paley blocks built from a bump function `φ`. For data
-`f, g ∈ L²(E)` and a forcing `G : ℝ → L²(E)` integrable on `[0, T]`, the Cauchy problem
+On a nontrivial real inner product space $`E` of dimension $`n`, let $`D = \sqrt{-\Delta}` and let
+$`P_j`, $`j \in \mathbb{Z}`, be the homogeneous Littlewood–Paley blocks built from a bump function
+$`\varphi`. For data $`f, g \in L^2(E)` and a forcing $`G : \mathbb{R} \to L^2(E)` integrable on
+$`[0, T]`, the Cauchy problem
 
-`∂ₜ²u - Δu = G`, `u(0) = f`, `∂ₜu(0) = g`
+$`\partial_t^2 u - \Delta u = G`, $`u(0) = f`, $`\partial_t u(0) = g`
 
-is solved by Duhamel's formula (`TauCeti.waveDuhamelSolution`)
+is solved by Duhamel's formula ({name}`TauCeti.waveDuhamelSolution`)
 
-`u(t) = cos(tD) f + D⁻¹ sin(tD) g + ∫₀ᵗ D⁻¹ sin((t - s)D) G(s) ds`,
+$`u(t) = \cos(tD) f + D^{-1} \sin(tD) g + \int_0^t D^{-1} \sin((t - s)D) G(s) \, ds`,
 
-which satisfies the Strichartz estimate on `[0, T]` with the dyadic `ℓ¹` norms of the data and of
-the forcing on the right (`ContDiffBump.exists_eLpNorm_eLpNorm_waveDuhamelSolution_le_tsum`). This
-file constructs the candidate solution, and proves its Strichartz estimate, when the data lie in the
-homogeneous Besov spaces themselves, `f ∈ \dot B^γ_{2,1}` and `g ∈ \dot B^{γ - 1}_{2,1}`
-(`TauCeti.HomogeneousBesovSpace`), and the forcing `F(s)` is a tempered distribution at every time
-`s` of `[0, T]`, known only through its blocks `Gⱼ(s) = Pⱼ F(s)`, which are `L²` functions
-integrable on `[0, T]` with
+which satisfies the Strichartz estimate on $`[0, T]` with the dyadic $`\mathcal{l}^1` norms of the
+data and of the forcing on the right
+({name}`ContDiffBump.exists_eLpNorm_eLpNorm_waveDuhamelSolution_le_tsum`). This file constructs the
+candidate solution, and proves its Strichartz estimate, when the data lie in the homogeneous Besov
+spaces themselves, $`f \in \dot B^\gamma_{2,1}` and $`g \in \dot B^{\gamma - 1}_{2,1}`
+({name}`TauCeti.HomogeneousBesovSpace`), and the forcing $`F(s)` is a tempered distribution at every
+time $`s` of $`[0, T]`, known only through its blocks $`G_j(s) = P_j F(s)`, which are $`L^2`
+functions integrable on $`[0, T]` with
 
-`∑ⱼ 2^{j(γ + γ₁ - 1)} ‖Gⱼ‖_{L^{p₁}([0, T]; L^{r₁'}_x)} < ∞`.
+$`\sum_j 2^{j(\gamma + \gamma_1 - 1)} \|G_j\|_{L^{p_1}([0, T]; L^{r_1'}_x)} < \infty`.
 
 Neither the data nor the forcing need be functions, so Duhamel's formula has no a priori meaning
 for them, but it does for their blocks, and the candidate solution is the sum of the dyadic
 Duhamel series
 
-`∑ⱼ (cos(tD) Pⱼ f + D⁻¹ sin(tD) Pⱼ g + ∫₀ᵗ D⁻¹ sin((t - s)D) Gⱼ(s) ds)`,
+$`\sum_j (\cos(tD) P_j f + D^{-1} \sin(tD) P_j g + \int_0^t D^{-1} \sin((t - s)D) G_j(s) \, ds)`,
 
-whose terms are the solutions `waveDuhamelSolution ℂ (f.block j) (g.block j) (G j)` with the
-blocks of the data and of the forcing. Let `(q, r)` and `(q₁, r₁)` be wave-admissible pairs as in
-the Strichartz estimates on `[0, T]`, with Hölder conjugates `p₁` and `r₁'` of `q₁` and `r₁`. Then
-the series converges: there is `U : ℝ → L^r`, determined for almost every `t ∈ [0, T]`, such that
-the partial sums converge to `U(t)` in `L^r` for almost every `t ∈ [0, T]` and to `U` in
-`L^q([0, T]; L^r_x)`, with
+whose terms are the solutions
+$`\operatorname{waveDuhamelSolution}(\mathbb{C}, \operatorname{block}_j(f), \operatorname{block}_j(g), G(j))`
+with the blocks of the data and of the forcing. Let $`(q, r)` and $`(q_1, r_1)` be wave-admissible
+pairs as in the Strichartz estimates on $`[0, T]`, with Hölder conjugates $`p_1` and $`r_1'` of
+$`q_1` and $`r_1`. Then the series converges: there is $`U : \mathbb{R} \to L^r`, determined for
+almost every $`t \in [0, T]`, such that the partial sums converge to $`U(t)` in $`L^r` for almost
+every $`t \in [0, T]` and to $`U` in $`L^q([0, T]; L^r_x)`, with
 
-`‖U‖_{L^q([0, T]; L^r_x)} ≤ C (‖f‖_{\dot B^γ_{2,1}} + ‖g‖_{\dot B^{γ - 1}_{2,1}}`
-`  + ∑ⱼ 2^{j(γ + γ₁ - 1)} ‖Gⱼ‖_{L^{p₁}([0, T]; L^{r₁'}_x)})`
+$`\|U\|_{L^q([0, T]; L^r_x)} \le C (\|f\|_{\dot B^\gamma_{2,1}} + \|g\|_{\dot B^{\gamma - 1}_{2,1}}`
+$`\quad + \sum_j 2^{j(\gamma + \gamma_1 - 1)} \|G_j\|_{L^{p_1}([0, T]; L^{r_1'}_x)})`
 
-and `C` independent of `T`, of the data and of the forcing. This holds at the pairs `(q, r)` with
-`2 ≤ q < ∞`, the time exponent `2` in dimension `n ≥ 4` only
-(`ContDiffBump.exists_tendsto_eLpNorm_eLpNorm_sub_sum_waveDuhamelSolution_block`), and at the
-pairs `(∞, r)`, `2 ≤ r ≤ ∞`, with `γ = n / 2 - n / r`
-(`ContDiffBump.exists_tendsto_eLpNorm_top_eLpNorm_sub_sum_waveDuhamelSolution_block`); at `(∞, ∞)`
-the sum `U` is bounded uniformly on `[0, T] × E`.
+and $`C` independent of $`T`, of the data and of the forcing. This holds at the pairs $`(q, r)` with
+$`2 \le q < \infty`, the time exponent $`2` in dimension $`n \ge 4` only
+({forward}`ContDiffBump.exists_tendsto_eLpNorm_eLpNorm_sub_sum_waveDuhamelSolution_block`), and at
+the pairs $`(\infty, r)`, $`2 \le r \le \infty`, with $`\gamma = n / 2 - n / r`
+({forward}`ContDiffBump.exists_tendsto_eLpNorm_top_eLpNorm_sub_sum_waveDuhamelSolution_block`); at
+$`(\infty, \infty)` the sum $`U` is bounded uniformly on $`[0, T] \times E`.
 
-The sum `U` solves the wave equation with forcing `∑ⱼ Gⱼ` on `(0, T)` in the sense of
-distributions: for every Schwartz function `ψ` and every `C²` function `θ` of time vanishing
-outside `[0, T]`, the series `∑ⱼ ∫ θ(t) ⟪ψ, Gⱼ(t)⟫ dt` of tested forcings converges, with sum
-`∫ θ''(t) ∫ conj (ψ(x)) U(t)(x) dx dt - ∫ θ(t) ∫ conj (Δψ(x)) U(t)(x) dx dt`
-(`ContDiffBump.hasSum_integral_mul_inner_of_tendsto_sum_waveDuhamelSolution_block`). The partial
-sums of the series are the solutions with the summed data and forcing, which satisfy the equation
-with their own forcing
-(`TauCeti.integral_deriv_deriv_mul_inner_waveDuhamelSolution_of_integrableOn`), and both sides
+The sum $`U` solves the wave equation with forcing $`\sum_j G_j` on $`(0, T)` in the sense of
+distributions: for every Schwartz function $`\psi` and every $`C^2` function $`\theta` of time
+vanishing outside $`[0, T]`, the series
+$`\sum_j \int \theta(t) \langle\!\langle \psi, G_j(t) \rangle\!\rangle \, dt` of tested forcings
+converges, with sum
+$`\int \theta''(t) \int \operatorname{conj}(\psi(x)) U(t)(x) \, dx \, dt - \int \theta(t) \int \operatorname{conj}(\Delta\psi(x)) U(t)(x) \, dx \, dt`
+({forward}`ContDiffBump.hasSum_integral_mul_inner_of_tendsto_sum_waveDuhamelSolution_block`). The
+partial sums of the series are the solutions with the summed data and forcing, which satisfy the
+equation with their own forcing
+({name}`TauCeti.integral_deriv_deriv_mul_inner_waveDuhamelSolution_of_integrableOn`), and both sides
 pass to the limit in mixed norm
-(`TauCeti.tendsto_integral_mul_inner_of_tendsto_waveDuhamelSolution`). Against `θ(t) ψ(x)` with `θ`
-vanishing with its derivative only at `T`, `U` satisfies the weak formulation of the Cauchy problem
-on `[0, T)`, with the data and forcing terms summed jointly over the blocks
-(`TauCeti.hasSum_add_setIntegral_mul_inner_of_tendsto_sum_waveDuhamelSolution`).
+({name}`TauCeti.tendsto_integral_mul_inner_of_tendsto_waveDuhamelSolution`). Against
+$`\theta(t) \psi(x)` with $`\theta` vanishing with its derivative only at $`T`, $`U` satisfies the
+weak formulation of the Cauchy problem on $`[0, T)`, with the data and forcing terms summed jointly
+over the blocks
+({name}`TauCeti.hasSum_add_setIntegral_mul_inner_of_tendsto_sum_waveDuhamelSolution`).
 
-`U` attains the data `f` and `g` separately when `γ ≤ n / 2`, which holds at every pair `(q, r)`
-above: the data are then realised as the tempered distributions `∑ⱼ Pⱼ f` and `∑ⱼ Pⱼ g`
-(`TauCeti.HomogeneousBesovSpace.realization`), the data terms of the joint series converge on their
-own, and so does the series of tested forcings. So `U` is a weak solution of the Cauchy problem
-`∂ₜ²U - ΔU = ∑ⱼ Gⱼ`, `U(0) = f`, `∂ₜU(0) = g` on `[0, T)`: for every Schwartz function `ψ` and every
-`C²` function `θ` vanishing with its derivative at `T`,
+$`U` attains the data $`f` and $`g` separately when $`\gamma \le n / 2`, which holds at every pair
+$`(q, r)` above: the data are then realised as the tempered distributions $`\sum_j P_j f` and
+$`\sum_j P_j g` ({name}`TauCeti.HomogeneousBesovSpace.realization`), the data terms of the joint
+series converge on their own, and so does the series of tested forcings. So $`U` is a weak solution
+of the Cauchy problem $`\partial_t^2 U - \Delta U = \sum_j G_j`, $`U(0) = f`, $`\partial_t U(0) = g`
+on $`[0, T)`: for every Schwartz function $`\psi` and every $`C^2` function $`\theta` vanishing with
+its derivative at $`T`,
 
-`∫₀ᵀ θ''(t) ⟨U(t), conj ψ⟩ dt - ∫₀ᵀ θ(t) ⟨U(t), conj (Δψ)⟩ dt`
-`  = θ(0) ⟨g, conj ψ⟩ - θ'(0) ⟨f, conj ψ⟩ + ∑ⱼ ∫₀ᵀ θ(t) ⟪ψ, Gⱼ(t)⟫ dt`
+$`\int_0^T \theta''(t) \langle U(t), \operatorname{conj}(\psi) \rangle \, dt - \int_0^T \theta(t) \langle U(t), \operatorname{conj}(\Delta\psi) \rangle \, dt`
+$`\quad = \theta(0) \langle g, \operatorname{conj}(\psi) \rangle - \theta'(0) \langle f, \operatorname{conj}(\psi) \rangle + \sum_j \int_0^T \theta(t) \langle\!\langle \psi, G_j(t) \rangle\!\rangle \, dt`
 
-(`ContDiffBump.hasSum_setIntegral_mul_inner_of_tendsto_sum_waveDuhamelSolution_block`). The data
-terms converge absolutely, since a Schwartz function has `‖Pⱼ ψ‖₂ ≤ C 2^{jσ}` for `σ ≤ n / 2`
-(`TauCeti.HomogeneousBesovSpace.summable_norm_inner_toLp_block`), and their sum is the value of the
-realisation (`TauCeti.HomogeneousBesovSpace.hasSum_inner_toLp_block`). This weak formulation, and
-the uniqueness theorem below, hold for every limit `U` of the dyadic Duhamel series whose data lie
-in `\dot B^γ_{2,b}` and `\dot B^{γ'}_{2,b'}` under the realisation conditions, `γ < n / 2` or
-`γ = n / 2` and `b ≤ 1`, and likewise for `γ'` and `b'`; in particular for data in the homogeneous
-Sobolev spaces `\dot H^γ = \dot B^γ_{2,2}` with `γ, γ' < n / 2`.
+({forward}`ContDiffBump.hasSum_setIntegral_mul_inner_of_tendsto_sum_waveDuhamelSolution_block`). The
+data terms converge absolutely, since a Schwartz function has $`\|P_j \psi\|_2 \le C 2^{j\sigma}`
+for $`\sigma \le n / 2` ({name}`TauCeti.HomogeneousBesovSpace.summable_norm_inner_toLp_block`), and
+their sum is the value of the realisation
+({name}`TauCeti.HomogeneousBesovSpace.hasSum_inner_toLp_block`). This weak formulation, and the
+uniqueness theorem below, hold for every limit $`U` of the dyadic Duhamel series whose data lie in
+$`\dot B^\gamma_{2,b}` and $`\dot B^{\gamma'}_{2,b'}` under the realisation conditions,
+$`\gamma < n / 2` or $`\gamma = n / 2` and $`b \le 1`, and likewise for $`\gamma'` and $`b'`; in
+particular for data in the homogeneous Sobolev spaces $`\dot H^\gamma = \dot B^\gamma_{2,2}` with
+$`\gamma, \gamma' < n / 2`.
 
-When the data are `L²` functions `f₀`, `g₀` and the forcing is a function `G₀ : ℝ → L²(E)`
-integrable on `[0, T]`, with blocks `Gⱼ(s) = Pⱼ G₀(s)`, any such sum agrees with Duhamel's formula
-`waveDuhamelSolution ℂ f₀ g₀ G₀ t` for almost every `t ∈ [0, T]`
-(`ContDiffBump.ae_ae_eq_waveDuhamelSolution_of_tendsto`), so the series extends Duhamel's formula
-to these data and forcings. In particular, for Schwartz data `f₀`, `g₀` and zero forcing the sum is
-the classical solution `TauCeti.waveSolution f₀ g₀ t` for almost every `t ∈ [0, T]`
-(`ContDiffBump.ae_ae_eq_waveSolution_of_tendsto`). Schwartz functions lie in `\dot B^γ_{2,1}` for
-every `γ > -n / 2` (`SchwartzMap.memHomogeneousBesov_two`), so they are admissible data whenever
-`γ - 1 > -n / 2`, which holds at every wave-admissible pair in dimension `n ≥ 3`.
+When the data are $`L^2` functions $`f_0`, $`g_0` and the forcing is a function
+$`G_0 : \mathbb{R} \to L^2(E)` integrable on $`[0, T]`, with blocks $`G_j(s) = P_j G_0(s)`, any such
+sum agrees with Duhamel's formula
+$`\operatorname{waveDuhamelSolution}(\mathbb{C}, f_0, g_0, G_0, t)` for almost every $`t \in [0, T]`
+({forward}`ContDiffBump.ae_ae_eq_waveDuhamelSolution_of_tendsto`), so the series extends Duhamel's
+formula to these data and forcings. In particular, for Schwartz data $`f_0`, $`g_0` and zero forcing
+the sum is the classical solution $`\operatorname{waveSolution}(f_0, g_0, t)` for almost every
+$`t \in [0, T]` ({forward}`ContDiffBump.ae_ae_eq_waveSolution_of_tendsto`). Schwartz functions lie
+in $`\dot B^\gamma_{2,1}` for every $`\gamma > -n / 2`
+({name}`SchwartzMap.memHomogeneousBesov_two`), so they are admissible data whenever
+$`\gamma - 1 > -n / 2`, which holds at every wave-admissible pair in dimension $`n \ge 3`.
 
-For `1 < r ≤ ∞`, the sum `U` is the only weak solution of the Cauchy problem in
-`L¹([0, T]; L^r_x)`, and hence in each Strichartz class `L^q([0, T]; L^r_x)` above: every weak
-solution `V` in that class, tested as above against smooth `θ`, agrees with `U` for almost every
-`t ∈ [0, T]`
-(`ContDiffBump.ae_eq_of_hasSum_setIntegral_smul_inner_of_tendsto_sum_waveDuhamelSolution_block`).
-Adding the data terms, `V` satisfies the weak formulation with the data and forcing summed jointly
-over the blocks, and for such joint series the uniqueness holds for any sum of a series of
-solutions
-(`TauCeti.ae_eq_of_hasSum_add_setIntegral_smul_inner_of_tendsto_sum_waveDuhamelSolution`), by the
-uniqueness theorem for the wave equation in `L¹_t L^r_x`
-(`TauCeti.ae_eq_of_forall_setIntegral_deriv_deriv_smul_integral_inner_sub_eq`).
+For $`1 < r \le \infty`, the sum $`U` is the only weak solution of the Cauchy problem in
+$`L^1([0, T]; L^r_x)`, and hence in each Strichartz class $`L^q([0, T]; L^r_x)` above: every weak
+solution $`V` in that class, tested as above against smooth $`\theta`, agrees with $`U` for almost
+every $`t \in [0, T]`
+({forward}`ContDiffBump.ae_eq_of_hasSum_setIntegral_smul_inner_of_tendsto_sum_waveDuhamelSolution_block`).
+Adding the data terms, $`V` satisfies the weak formulation with the data and forcing summed jointly
+over the blocks, and for such joint series the uniqueness holds for any sum of a series of solutions
+({name}`TauCeti.ae_eq_of_hasSum_add_setIntegral_smul_inner_of_tendsto_sum_waveDuhamelSolution`), by
+the uniqueness theorem for the wave equation in $`L^1_t L^r_x`
+({name (scope := "TauCeti.Analysis.PDE.Wave.DistributionalUniqueness")}`TauCeti.ae_eq_of_forall_setIntegral_deriv_deriv_smul_integral_inner_sub_eq`).
 
 ## The argument
 
-The blocks are almost orthogonal: there is `L` such that `Pₖ Pⱼ = 0` unless `|k - j| < L`, and
-they are bounded on every `Lᵖ`, `1 ≤ p`, uniformly in the scale, also in mixed norms (in the
-namespace `TemperedDistribution`,
-`exists_eLpNorm_eLpNorm_fourierMultiplierCLM_of_eq_homogeneousLittlewoodPaleyBlock`).
-So when the data and the forcing are the `j`-th blocks `Pⱼ f`, `Pⱼ g` and `Gⱼ`, the Strichartz
-estimate on `[0, T]` for `L²` data and forcing has at most `2L - 1` nonzero terms in each of its
-three sums, and it bounds the `j`-th term of the series by a constant times
+The blocks are almost orthogonal: there is $`L` such that $`P_k P_j = 0` unless $`|k - j| < L`, and
+they are bounded on every $`L^p`, $`1 \le p`, uniformly in the scale, also in mixed norms (in the
+namespace {name}`TemperedDistribution`,
+{name (full := TemperedDistribution.exists_eLpNorm_eLpNorm_fourierMultiplierCLM_of_eq_homogeneousLittlewoodPaleyBlock)}`exists_eLpNorm_eLpNorm_fourierMultiplierCLM_of_eq_homogeneousLittlewoodPaleyBlock`).
+So when the data and the forcing are the $`j`-th blocks $`P_j f`, $`P_j g` and $`G_j`, the
+Strichartz estimate on $`[0, T]` for $`L^2` data and forcing has at most $`2L - 1` nonzero terms in
+each of its three sums, and it bounds the $`j`-th term of the series by a constant times
 
-`2^{jγ} ‖Pⱼ f‖₂ + 2^{j(γ - 1)} ‖Pⱼ g‖₂ + 2^{j(γ + γ₁ - 1)} ‖Gⱼ‖_{L^{p₁}([0, T]; L^{r₁'}_x)}`
+$`2^{j\gamma} \|P_j f\|_2 + 2^{j(\gamma - 1)} \|P_j g\|_2 + 2^{j(\gamma + \gamma_1 - 1)} \|G_j\|_{L^{p_1}([0, T]; L^{r_1'}_x)}`
 
-(`TauCeti.tsum_ofReal_two_zpow_rpow_mul_le_of_eq_zero`). Summed over `j` these are the norms of the
-data in the Besov spaces and the dyadic norm of the forcing, and a series with summable mixed
-norms converges (`MeasureTheory.exists_tendsto_eLpNorm_eLpNorm_sub_sum_of_tsum_ne_top`).
+({name}`TauCeti.tsum_ofReal_two_zpow_rpow_mul_le_of_eq_zero`). Summed over $`j` these are the norms
+of the data in the Besov spaces and the dyadic norm of the forcing, and a series with summable mixed
+norms converges ({name}`MeasureTheory.exists_tendsto_eLpNorm_eLpNorm_sub_sum_of_tsum_ne_top`).
 
-For `L²` data and forcing, `Pⱼ` commutes with Duhamel's formula
-(`TauCeti.fourierMultiplierCLM_waveDuhamelSolution`), so the partial sums of the series are the
-partial sums `∑ⱼ Pⱼ u(t)` of the blocks of `u(t) = waveDuhamelSolution ℂ f₀ g₀ G₀ t`, which converge
-to `u(t)` in `L²` (`ContDiffBump.tendsto_sum_fourierMultiplierCLM_littlewoodPaley`). Limits in `L²`
-and in `L^r` are both limits in measure, so they agree almost everywhere
-(`MeasureTheory.ae_eq_of_tendsto_eLpNorm_sub_sum_of_tendsto_sum`).
+For $`L^2` data and forcing, $`P_j` commutes with Duhamel's formula
+({name}`TauCeti.fourierMultiplierCLM_waveDuhamelSolution`), so the partial sums of the series are
+the partial sums $`\sum_j P_j u(t)` of the blocks of
+$`u(t) = \operatorname{waveDuhamelSolution}(\mathbb{C}, f_0, g_0, G_0, t)`, which converge to
+$`u(t)` in $`L^2` ({name}`ContDiffBump.tendsto_sum_fourierMultiplierCLM_littlewoodPaley`). Limits in
+$`L^2` and in $`L^r` are both limits in measure, so they agree almost everywhere
+({name}`MeasureTheory.ae_eq_of_tendsto_eLpNorm_sub_sum_of_tendsto_sum`).
 
 ## Main declarations
 
-* `ContDiffBump.exists_tendsto_eLpNorm_eLpNorm_sub_sum_waveDuhamelSolution_block`: convergence of
-  the dyadic Duhamel series on `[0, T]` with Besov data and dyadic forcing, with the Strichartz
-  estimate of its sum at the pairs with `2 ≤ q < ∞`.
-* `ContDiffBump.exists_tendsto_eLpNorm_top_eLpNorm_sub_sum_waveDuhamelSolution_block`: the same at
-  the pairs `(∞, r)`.
-* `ContDiffBump.ae_ae_eq_waveDuhamelSolution_of_tendsto`: for `L²` data and forcing the series sums
-  to Duhamel's formula.
-* `ContDiffBump.ae_ae_eq_waveSolution_of_tendsto`: for Schwartz data and zero forcing the series
-  sums to the classical solution.
-* `ContDiffBump.hasSum_integral_mul_inner_of_tendsto_sum_waveDuhamelSolution_block`: the sum of
-  the series solves the forced wave equation on `(0, T)` in the sense of distributions.
-* `ContDiffBump.hasSum_setIntegral_mul_inner_of_tendsto_sum_waveDuhamelSolution_block`: the sum of
-  the series is a weak solution of the Cauchy problem on `[0, T)` with the data `f` and `g`.
-* `ContDiffBump.ae_eq_of_hasSum_setIntegral_smul_inner_of_tendsto_sum_waveDuhamelSolution_block`:
-  it is the only weak solution in `L¹([0, T]; L^r_x)`.
+* {forward}`ContDiffBump.exists_tendsto_eLpNorm_eLpNorm_sub_sum_waveDuhamelSolution_block`:
+  convergence of the dyadic Duhamel series on $`[0, T]` with Besov data and dyadic forcing, with the
+  Strichartz estimate of its sum at the pairs with $`2 \le q < \infty`.
+* {forward}`ContDiffBump.exists_tendsto_eLpNorm_top_eLpNorm_sub_sum_waveDuhamelSolution_block`: the
+  same at the pairs $`(\infty, r)`.
+* {forward}`ContDiffBump.ae_ae_eq_waveDuhamelSolution_of_tendsto`: for $`L^2` data and forcing the
+  series sums to Duhamel's formula.
+* {forward}`ContDiffBump.ae_ae_eq_waveSolution_of_tendsto`: for Schwartz data and zero forcing the
+  series sums to the classical solution.
+* {forward}`ContDiffBump.hasSum_integral_mul_inner_of_tendsto_sum_waveDuhamelSolution_block`: the
+  sum of the series solves the forced wave equation on $`(0, T)` in the sense of distributions.
+* {forward}`ContDiffBump.hasSum_setIntegral_mul_inner_of_tendsto_sum_waveDuhamelSolution_block`: the
+  sum of the series is a weak solution of the Cauchy problem on $`[0, T)` with the data $`f` and
+  $`g`.
+* {forward}`ContDiffBump.ae_eq_of_hasSum_setIntegral_smul_inner_of_tendsto_sum_waveDuhamelSolution_block`:
+  it is the only weak solution in $`L^1([0, T]; L^r_x)`.
 
 ## References
 
-* T. Tao, *Nonlinear Dispersive Equations: Local and Global Analysis*, CBMS Regional Conference
+* T. Tao, _Nonlinear Dispersive Equations: Local and Global Analysis_, CBMS Regional Conference
   Series in Mathematics 106, AMS, 2006, Theorem 2.6 and its proof.
-* M. Keel and T. Tao, *Endpoint Strichartz estimates*, Amer. J. Math. 120 (1998), 955–980,
+* M. Keel and T. Tao, _Endpoint Strichartz estimates_, Amer. J. Math. 120 (1998), 955–980,
   Corollary 1.3.
 -/
 
@@ -181,19 +196,19 @@ namespace ContDiffBump
 variable {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E] [FiniteDimensional ℝ E]
   [MeasurableSpace E] [BorelSpace E] (φ : ContDiffBump (0 : E))
 
-/-- **The Strichartz estimate on `[0, T]` for data and forcing made of `j`-th blocks.** If the
-solutions of the forced wave equation with `L²` data and forcing satisfy
+/-- *The Strichartz estimate on $`[0, T]` for data and forcing made of $`j`-th blocks.* If the
+solutions of the forced wave equation with $`L^2` data and forcing satisfy
 
-`‖u‖_{L^q([0, T]; L^r_x)} ≤ C (∑ₖ 2^{kγ} ‖Pₖ f‖₂ + ∑ₖ 2^{k(γ - 1)} ‖Pₖ g‖₂`
-`  + ∑ₖ 2^{kσ} ‖Pₖ G‖_{L^{p₁}([0, T]; L^{r₁'}_x)})`,
+$`\|u\|_{L^q([0, T]; L^r_x)} \le C (\sum_k 2^{k\gamma} \|P_k f\|_2 + \sum_k 2^{k(\gamma - 1)} \|P_k g\|_2`
+$`\quad + \sum_k 2^{k\sigma} \|P_k G\|_{L^{p_1}([0, T]; L^{r_1'}_x)})`,
 
-then there is `C'` such that, when `x`, `y` and `G(s)` for `s ∈ [0, T]` are `j`-th blocks of
-tempered distributions, the solution with data `x`, `y` and forcing `G` satisfies
+then there is $`C'` such that, when $`x`, $`y` and $`G(s)` for $`s \in [0, T]` are $`j`-th blocks of
+tempered distributions, the solution with data $`x`, $`y` and forcing $`G` satisfies
 
-`‖u‖_{L^q([0, T]; L^r_x)} ≤ C' (2^{jγ} ‖x‖₂ + 2^{j(γ - 1)} ‖y‖₂`
-`  + 2^{jσ} ‖G‖_{L^{p₁}([0, T]; L^{r₁'}_x)})`,
+$`\|u\|_{L^q([0, T]; L^r_x)} \le C' (2^{j\gamma} \|x\|_2 + 2^{j(\gamma - 1)} \|y\|_2`
+$`\quad + 2^{j\sigma} \|G\|_{L^{p_1}([0, T]; L^{r_1'}_x)})`,
 
-with `C'` independent of `j` and `T`. -/
+with $`C'` independent of $`j` and $`T`. -/
 private theorem exists_eLpNorm_eLpNorm_waveDuhamelSolution_le_of_eq_block {q r p₁ r₁' : ℝ≥0∞}
     (hr₁' : 1 ≤ r₁') {γ σ : ℝ} {C : ℝ≥0}
     (hC : ∀ m : ℤ → Lp ℂ ∞ (volume : Measure E),
@@ -257,12 +272,13 @@ private theorem exists_eLpNorm_eLpNorm_waveDuhamelSolution_le_of_eq_block {q r p
   rw [ENNReal.coe_mul, ENNReal.coe_mul]
   exact le_of_eq (by ring)
 
-/-- **Summation over the blocks.** If the solutions of the forced wave equation with `L²` data and
-forcing satisfy the Strichartz estimate on `[0, T]` with the dyadic norms
-`∑ₖ 2^{kγ} ‖Pₖ f‖₂`, `∑ₖ 2^{k(γ - 1)} ‖Pₖ g‖₂` and `∑ₖ 2^{kσ} ‖Pₖ G‖_{L^{p₁}([0, T]; L^{r₁'}_x)}`
-on the right, then for data `f ∈ \dot B^γ_{2,1}`, `g ∈ \dot B^{γ - 1}_{2,1}` and a forcing with
-blocks `Gⱼ`, the series of the solutions with the blocks of the data and of the forcing
-converges, with the same estimate up to a constant. -/
+/-- *Summation over the blocks.* If the solutions of the forced wave equation with $`L^2` data and
+forcing satisfy the Strichartz estimate on $`[0, T]` with the dyadic norms
+$`\sum_k 2^{k\gamma} \|P_k f\|_2`, $`\sum_k 2^{k(\gamma - 1)} \|P_k g\|_2` and
+$`\sum_k 2^{k\sigma} \|P_k G\|_{L^{p_1}([0, T]; L^{r_1'}_x)}` on the right, then for data
+$`f \in \dot B^\gamma_{2,1}`, $`g \in \dot B^{\gamma - 1}_{2,1}` and a forcing with blocks $`G_j`,
+the series of the solutions with the blocks of the data and of the forcing converges, with the same
+estimate up to a constant. -/
 private theorem exists_tendsto_of_eLpNorm_eLpNorm_waveDuhamelSolution_le {q r p₁ r₁' : ℝ≥0∞}
     [Fact (1 ≤ r)] (hq : 1 ≤ q) (hr₁' : 1 ≤ r₁') {γ σ : ℝ} {C : ℝ≥0}
     (hC : ∀ m : ℤ → Lp ℂ ∞ (volume : Measure E),
@@ -327,25 +343,26 @@ private theorem exists_tendsto_of_eLpNorm_eLpNorm_waveDuhamelSolution_le {q r p�
 
 variable [Nontrivial E]
 
-/-- **Convergence of the dyadic Duhamel series on `[0, T]` with Besov data and dyadic forcing.**
-Let `E` be nontrivial
-of dimension `n`, let `Pⱼ` be the homogeneous Littlewood–Paley blocks built from `φ`, let `(q, r)`
-be wave-admissible, `2 / q + (n - 1) / r ≤ (n - 1) / 2`, with `2 ≤ q < ∞`, and let `(q₁, r₁)` be
-wave-admissible with `2 ≤ q₁ ≤ ∞`, with Hölder conjugates `p₁` and `r₁'`, where `q = 2` and
-`q₁ = 2` are allowed only in dimension `n ≥ 4`. Put `γ = n / 2 - n / r - 1 / q` and
-`γ₁ = n / 2 - n / r₁ - 1 / q₁`. There is `C` such that the following holds for every `T`, all data
-`f ∈ \dot B^γ_{2,1}` and `g ∈ \dot B^{γ - 1}_{2,1}`, and every family `F(s)` of tempered
-distributions whose blocks `Gⱼ(s) = Pⱼ F(s)` at the times `s ∈ [0, T]` are `L²` functions,
-integrable on `[0, T]`, with `∑ⱼ 2^{j(γ + γ₁ - 1)} ‖Gⱼ‖_{L^{p₁}([0, T]; L^{r₁'}_x)} < ∞`: the
-dyadic series
+/-- *Convergence of the dyadic Duhamel series on $`[0, T]` with Besov data and dyadic forcing.* Let
+{lean}`E` be nontrivial of dimension $`n`, let $`P_j` be the homogeneous Littlewood–Paley blocks
+built from {lean}`φ`, let $`(q, r)` be wave-admissible, $`2 / q + (n - 1) / r \le (n - 1) / 2`, with
+$`2 \le q < \infty`, and let $`(q_1, r_1)` be wave-admissible with $`2 \le q_1 \le \infty`, with
+Hölder conjugates {lean}`p₁` and {lean}`r₁'`, where $`q = 2` and $`q_1 = 2` are allowed only in
+dimension $`n \ge 4`. Put $`\gamma = n / 2 - n / r - 1 / q` and
+$`\gamma_1 = n / 2 - n / r_1 - 1 / q_1`. There is $`C` such that the following holds for every $`T`,
+all data $`f \in \dot B^\gamma_{2,1}` and $`g \in \dot B^{\gamma - 1}_{2,1}`, and every family
+$`F(s)` of tempered distributions whose blocks $`G_j(s) = P_j F(s)` at the times $`s \in [0, T]` are
+$`L^2` functions, integrable on $`[0, T]`, with
+$`\sum_j 2^{j(\gamma + \gamma_1 - 1)} \|G_j\|_{L^{p_1}([0, T]; L^{r_1'}_x)} < \infty`: the dyadic
+series
 
-`∑ⱼ (cos(tD) Pⱼ f + D⁻¹ sin(tD) Pⱼ g + ∫₀ᵗ D⁻¹ sin((t - s)D) Gⱼ(s) ds)`
+$`\sum_j (\cos(tD) P_j f + D^{-1} \sin(tD) P_j g + \int_0^t D^{-1} \sin((t - s)D) G_j(s) \, ds)`
 
-converges, to some `U : ℝ → L^r` in `L^r` for almost every `t ∈ [0, T]` and in
-`L^q([0, T]; L^r_x)`, with
+converges, to some $`U : \mathbb{R} \to L^r` in $`L^r` for almost every $`t \in [0, T]` and in
+$`L^q([0, T]; L^r_x)`, with
 
-`‖U‖_{L^q([0, T]; L^r_x)} ≤ C (‖f‖_{\dot B^γ_{2,1}} + ‖g‖_{\dot B^{γ - 1}_{2,1}}`
-`  + ∑ⱼ 2^{j(γ + γ₁ - 1)} ‖Gⱼ‖_{L^{p₁}([0, T]; L^{r₁'}_x)})`. -/
+$`\|U\|_{L^q([0, T]; L^r_x)} \le C (\|f\|_{\dot B^\gamma_{2,1}} + \|g\|_{\dot B^{\gamma - 1}_{2,1}}`
+$`\quad + \sum_j 2^{j(\gamma + \gamma_1 - 1)} \|G_j\|_{L^{p_1}([0, T]; L^{r_1'}_x)})`. -/
 theorem exists_tendsto_eLpNorm_eLpNorm_sub_sum_waveDuhamelSolution_block {q : ℝ≥0}
     {r : ℝ≥0∞} [Fact (1 ≤ r)] (hq : 2 ≤ q)
     (hqr : 2 / (q : ℝ) + ((Module.finrank ℝ E : ℝ) - 1) * (r⁻¹).toReal ≤
@@ -385,25 +402,27 @@ theorem exists_tendsto_eLpNorm_eLpNorm_sub_sum_waveDuhamelSolution_block {q : �
   exact φ.exists_tendsto_of_eLpNorm_eLpNorm_waveDuhamelSolution_le
     (by exact_mod_cast one_le_two.trans hq) (ENNReal.HolderConjugate.one_le r₁' r₁) hC
 
-/-- **Convergence of the dyadic Duhamel series on `[0, T]` with Besov data and dyadic forcing, at
-the pairs `(∞, r)`.** Let `E` be nontrivial of dimension `n`, let `Pⱼ` be the homogeneous
-Littlewood–Paley blocks built from `φ`, let `2 ≤ r ≤ ∞` and `γ = n / 2 - n / r`. Let `(q₁, r₁)` be
-wave-admissible with `2 ≤ q₁ ≤ ∞` and `2 ≤ r₁`, with Hölder conjugates `p₁` and `r₁'`, where
-`q₁ = 2` only in dimension `n ≥ 4`, and put `γ₁ = n / 2 - n / r₁ - 1 / q₁`. There is `C` such
-that the following holds for every `T`, all data `f ∈ \dot B^γ_{2,1}` and
-`g ∈ \dot B^{γ - 1}_{2,1}`, and every family `F(s)` of tempered distributions whose blocks
-`Gⱼ(s) = Pⱼ F(s)` at the times `s ∈ [0, T]` are `L²` functions, integrable on `[0, T]`, with
-`∑ⱼ 2^{j(γ + γ₁ - 1)} ‖Gⱼ‖_{L^{p₁}([0, T]; L^{r₁'}_x)} < ∞`: the dyadic series
+/-- *Convergence of the dyadic Duhamel series on $`[0, T]` with Besov data and dyadic forcing, at
+the pairs $`(\infty, r)`.* Let {lean}`E` be nontrivial of dimension $`n`, let $`P_j` be the
+homogeneous Littlewood–Paley blocks built from {lean}`φ`, let $`2 \le r \le \infty` and
+$`\gamma = n / 2 - n / r`. Let $`(q_1, r_1)` be wave-admissible with $`2 \le q_1 \le \infty` and
+$`2 \le r_1`, with Hölder conjugates {lean}`p₁` and {lean}`r₁'`, where $`q_1 = 2` only in dimension
+$`n \ge 4`, and put $`\gamma_1 = n / 2 - n / r_1 - 1 / q_1`. There is $`C` such that the following
+holds for every $`T`, all data $`f \in \dot B^\gamma_{2,1}` and $`g \in \dot B^{\gamma - 1}_{2,1}`,
+and every family $`F(s)` of tempered distributions whose blocks $`G_j(s) = P_j F(s)` at the times
+$`s \in [0, T]` are $`L^2` functions, integrable on $`[0, T]`, with
+$`\sum_j 2^{j(\gamma + \gamma_1 - 1)} \|G_j\|_{L^{p_1}([0, T]; L^{r_1'}_x)} < \infty`: the dyadic
+series
 
-`∑ⱼ (cos(tD) Pⱼ f + D⁻¹ sin(tD) Pⱼ g + ∫₀ᵗ D⁻¹ sin((t - s)D) Gⱼ(s) ds)`
+$`\sum_j (\cos(tD) P_j f + D^{-1} \sin(tD) P_j g + \int_0^t D^{-1} \sin((t - s)D) G_j(s) \, ds)`
 
-converges, to some `U : ℝ → L^r` in `L^r` for almost every `t ∈ [0, T]` and in
-`L^∞([0, T]; L^r_x)`, with
+converges, to some $`U : \mathbb{R} \to L^r` in $`L^r` for almost every $`t \in [0, T]` and in
+$`L^\infty([0, T]; L^r_x)`, with
 
-`‖U‖_{L^∞([0, T]; L^r_x)} ≤ C (‖f‖_{\dot B^γ_{2,1}} + ‖g‖_{\dot B^{γ - 1}_{2,1}}`
-`  + ∑ⱼ 2^{j(γ + γ₁ - 1)} ‖Gⱼ‖_{L^{p₁}([0, T]; L^{r₁'}_x)})`.
+$`\|U\|_{L^\infty([0, T]; L^r_x)} \le C (\|f\|_{\dot B^\gamma_{2,1}} + \|g\|_{\dot B^{\gamma - 1}_{2,1}}`
+$`\quad + \sum_j 2^{j(\gamma + \gamma_1 - 1)} \|G_j\|_{L^{p_1}([0, T]; L^{r_1'}_x)})`.
 
-At `r = ∞` this bounds the sum `U` uniformly on `[0, T] × E`. -/
+At $`r = \infty` this bounds the sum $`U` uniformly on $`[0, T] \times E`. -/
 theorem exists_tendsto_eLpNorm_top_eLpNorm_sub_sum_waveDuhamelSolution_block {r : ℝ≥0∞}
     [Fact (1 ≤ r)] (hr : 2 ≤ r) {p₁ q₁ r₁ r₁' : ℝ≥0∞} [p₁.HolderConjugate q₁]
     [r₁'.HolderConjugate r₁] (hq₁ : 2 ≤ q₁) (hr₁ : 2 ≤ r₁)
@@ -440,11 +459,13 @@ theorem exists_tendsto_eLpNorm_top_eLpNorm_sub_sum_waveDuhamelSolution_block {r 
   exact φ.exists_tendsto_of_eLpNorm_eLpNorm_waveDuhamelSolution_le le_top
     (ENNReal.HolderConjugate.one_le r₁' r₁) hC
 
-/-- **The dyadic series extends Duhamel's formula.** Let `f ∈ \dot B^γ_{2,b}` and
-`g ∈ \dot B^{γ'}_{2,b'}` be `L²` functions `f₀` and `g₀`, and let `G₀ : ℝ → L²(E)` be integrable on
-`[0, T]`. If the series `∑ⱼ (cos(tD) Pⱼ f + D⁻¹ sin(tD) Pⱼ g + ∫₀ᵗ D⁻¹ sin((t - s)D) Pⱼ G₀(s) ds)`
-converges in `L^r` to `U(t)` for almost every `t ∈ [0, T]`, then `U(t)` is Duhamel's formula
-`cos(tD) f₀ + D⁻¹ sin(tD) g₀ + ∫₀ᵗ D⁻¹ sin((t - s)D) G₀(s) ds` for almost every `t ∈ [0, T]`. -/
+/-- *The dyadic series extends Duhamel's formula.* Let $`f \in \dot B^\gamma_{2,b}` and
+$`g \in \dot B^{\gamma'}_{2,b'}` be $`L^2` functions {lean}`f₀` and {lean}`g₀`, and let
+$`G_0 : \mathbb{R} \to L^2(E)` be integrable on $`[0, T]`. If the series
+$`\sum_j (\cos(tD) P_j f + D^{-1} \sin(tD) P_j g + \int_0^t D^{-1} \sin((t - s)D) P_j G_0(s) \, ds)`
+converges in $`L^r` to $`U(t)` for almost every $`t \in [0, T]`, then $`U(t)` is Duhamel's formula
+$`\cos(tD) f_0 + D^{-1} \sin(tD) g_0 + \int_0^t D^{-1} \sin((t - s)D) G_0(s) \, ds` for almost every
+$`t \in [0, T]`. -/
 theorem ae_ae_eq_waveDuhamelSolution_of_tendsto {r : ℝ≥0∞} [Fact (1 ≤ r)] {γ γ' : ℝ}
     {b b' : ℝ≥0∞} {f : HomogeneousBesovSpace ℂ φ γ 2 b} {g : HomogeneousBesovSpace ℂ φ γ' 2 b'}
     {f₀ g₀ : Lp ℂ 2 (volume : Measure E)} (hf : f.toDistr = f₀) (hg : g.toDistr = g₀)
@@ -471,19 +492,20 @@ theorem ae_ae_eq_waveDuhamelSolution_of_tendsto {r : ℝ≥0∞} [Fact (1 ≤ r)
     HomogeneousBesovSpace.block_eq_fourierMultiplierCLM hf (hm j),
     HomogeneousBesovSpace.block_eq_fourierMultiplierCLM hg (hm j)]
 
-/-- **For Schwartz data the dyadic series sums to the classical solution.** Let `f₀` and `g₀` be
-Schwartz functions, given as elements `f ∈ \dot B^γ_{2,b}` and `g ∈ \dot B^{γ'}_{2,b'}`; for
-`γ, γ' > -n / 2` and `b, b' ≠ 0` they are such elements by `SchwartzMap.memHomogeneousBesov_two`.
-If the dyadic series of the free wave equation
+/-- *For Schwartz data the dyadic series sums to the classical solution.* Let {lean}`f₀` and
+{lean}`g₀` be Schwartz functions, given as elements $`f \in \dot B^\gamma_{2,b}` and
+$`g \in \dot B^{\gamma'}_{2,b'}`; for $`\gamma, \gamma' > -n / 2` and $`b, b' \ne 0` they are such
+elements by {name}`SchwartzMap.memHomogeneousBesov_two`. If the dyadic series of the free wave
+equation
 
-`∑ⱼ (cos(tD) Pⱼ f + D⁻¹ sin(tD) Pⱼ g)`
+$`\sum_j (\cos(tD) P_j f + D^{-1} \sin(tD) P_j g)`
 
-converges in `L^r` to `U(t)` for almost every `t ∈ [0, T]`, then `U(t)` is the classical solution
-`TauCeti.waveSolution f₀ g₀ t` of `∂ₜ²u = Δu`, `u(0) = f₀`, `∂ₜu(0) = g₀`, for almost every
-`t ∈ [0, T]`. So with zero forcing and Schwartz data, the sums of
-`ContDiffBump.exists_tendsto_eLpNorm_eLpNorm_sub_sum_waveDuhamelSolution_block` and
-`ContDiffBump.exists_tendsto_eLpNorm_top_eLpNorm_sub_sum_waveDuhamelSolution_block` are the
-classical solution. -/
+converges in $`L^r` to $`U(t)` for almost every $`t \in [0, T]`, then $`U(t)` is the classical
+solution $`\operatorname{waveSolution}(f_0, g_0, t)` of $`\partial_t^2 u = \Delta u`, $`u(0) = f_0`,
+$`\partial_t u(0) = g_0`, for almost every $`t \in [0, T]`. So with zero forcing and Schwartz data,
+the sums of {name}`ContDiffBump.exists_tendsto_eLpNorm_eLpNorm_sub_sum_waveDuhamelSolution_block`
+and {name}`ContDiffBump.exists_tendsto_eLpNorm_top_eLpNorm_sub_sum_waveDuhamelSolution_block` are
+the classical solution. -/
 theorem ae_ae_eq_waveSolution_of_tendsto {r : ℝ≥0∞} [Fact (1 ≤ r)] {γ γ' : ℝ} {b b' : ℝ≥0∞}
     {f : HomogeneousBesovSpace ℂ φ γ 2 b} {g : HomogeneousBesovSpace ℂ φ γ' 2 b'}
     {f₀ g₀ : 𝓢(E, ℂ)} (hf : f.toDistr = f₀) (hg : g.toDistr = g₀) {T : ℝ}
@@ -511,24 +533,25 @@ theorem ae_ae_eq_waveSolution_of_tendsto {r : ℝ≥0∞} [Fact (1 ≤ r)] {γ �
   exact ht.trans (waveSolution_ae_eq_waveCosPropagator_add_waveSinPropagator f₀ g₀ t).symm
 
 omit [Nontrivial E] in
-/-- **The sum of the dyadic Duhamel series solves the forced wave equation.** Let
-`f ∈ \dot B^γ_{2,b}` and `g ∈ \dot B^{γ'}_{2,b'}`, let `Gⱼ : ℝ → L²(E)`, `j ∈ ℤ`, be integrable on
-`[0, T]`, and let `U : ℝ → L^r` be a limit of the dyadic Duhamel series
+/-- *The sum of the dyadic Duhamel series solves the forced wave equation.* Let
+$`f \in \dot B^\gamma_{2,b}` and $`g \in \dot B^{\gamma'}_{2,b'}`, let
+$`G_j : \mathbb{R} \to L^2(E)`, $`j \in \mathbb{Z}`, be integrable on $`[0, T]`, and let
+$`U : \mathbb{R} \to L^r` be a limit of the dyadic Duhamel series
 
-`∑ⱼ (cos(tD) Pⱼ f + D⁻¹ sin(tD) Pⱼ g + ∫₀ᵗ D⁻¹ sin((t - s)D) Gⱼ(s) ds)`
+$`\sum_j (\cos(tD) P_j f + D^{-1} \sin(tD) P_j g + \int_0^t D^{-1} \sin((t - s)D) G_j(s) \, ds)`
 
-in `L^r` for almost every `t ∈ [0, T]` and in `L^q([0, T]; L^r_x)` for some `1 ≤ q`, such as the
-sums of `ContDiffBump.exists_tendsto_eLpNorm_eLpNorm_sub_sum_waveDuhamelSolution_block` and
-`ContDiffBump.exists_tendsto_eLpNorm_top_eLpNorm_sub_sum_waveDuhamelSolution_block`. Then
-`∂ₜ²U - ΔU = ∑ⱼ Gⱼ` on `(0, T)` in the sense of distributions, tested against `θ(t) ψ(x)`: for
-every Schwartz function `ψ` and every `C²` function `θ` of time vanishing outside `[0, T]`, the
-series of tested forcings converges, with sum
+in $`L^r` for almost every $`t \in [0, T]` and in $`L^q([0, T]; L^r_x)` for some $`1 \le q`, such as
+the sums of {name}`ContDiffBump.exists_tendsto_eLpNorm_eLpNorm_sub_sum_waveDuhamelSolution_block`
+and {name}`ContDiffBump.exists_tendsto_eLpNorm_top_eLpNorm_sub_sum_waveDuhamelSolution_block`. Then
+$`\partial_t^2 U - \Delta U = \sum_j G_j` on $`(0, T)` in the sense of distributions, tested against
+$`\theta(t) \psi(x)`: for every Schwartz function {lean}`ψ` and every $`C^2` function {lean}`θ` of
+time vanishing outside $`[0, T]`, the series of tested forcings converges, with sum
 
-`∑ⱼ ∫ θ(t) ⟪ψ, Gⱼ(t)⟫ dt`
-`  = ∫ θ''(t) ∫ conj (ψ(x)) U(t)(x) dx dt - ∫ θ(t) ∫ conj (Δψ(x)) U(t)(x) dx dt`.
+$`\sum_j \int \theta(t) \langle\!\langle \psi, G_j(t) \rangle\!\rangle \, dt`
+$`\quad = \int \theta''(t) \int \operatorname{conj}(\psi(x)) U(t)(x) \, dx \, dt - \int \theta(t) \int \operatorname{conj}(\Delta\psi(x)) U(t)(x) \, dx \, dt`.
 
-Neither the data nor the forcing `∑ⱼ Gⱼ` need be functions, and `U(t)` need not lie in `L²`; only
-the blocks `Gⱼ` are `L²` functions. -/
+Neither the data nor the forcing $`\sum_j G_j` need be functions, and $`U(t)` need not lie in
+$`L^2`; only the blocks $`G_j` are $`L^2` functions. -/
 theorem hasSum_integral_mul_inner_of_tendsto_sum_waveDuhamelSolution_block {r q : ℝ≥0∞}
     [Fact (1 ≤ r)] (hq : 1 ≤ q) {γ γ' : ℝ} {b b' : ℝ≥0∞} {f : HomogeneousBesovSpace ℂ φ γ 2 b}
     {g : HomogeneousBesovSpace ℂ φ γ' 2 b'} {T : ℝ} {G : ℤ → ℝ → Lp ℂ 2 (volume : Measure E)}
@@ -580,26 +603,30 @@ theorem hasSum_integral_mul_inner_of_tendsto_sum_waveDuhamelSolution_block {r q 
   exact integral_finsetSum s fun j _ ↦ hint j
 
 omit [Nontrivial E] in
-/-- **The sum of the dyadic Duhamel series attains its Besov data.** Let `n` be the dimension of
-`E`, let `f ∈ \dot B^γ_{2,b}` with `γ < n / 2`, or `γ = n / 2` and `b ≤ 1`, and likewise
-`g ∈ \dot B^{γ'}_{2,b'}`, realised as the tempered distributions `∑ⱼ Pⱼ f` and `∑ⱼ Pⱼ g`, let
-`Gⱼ : ℝ → L²(E)`, `j ∈ ℤ`, be integrable on `[0, T]`, `T ≥ 0`, and let `U : ℝ → L^r` be a limit of
-the dyadic Duhamel series
+/-- *The sum of the dyadic Duhamel series attains its Besov data.* Let $`n` be the dimension of
+{lean}`E`, let $`f \in \dot B^\gamma_{2,b}` with $`\gamma < n / 2`, or $`\gamma = n / 2` and
+$`b \le 1`, and likewise $`g \in \dot B^{\gamma'}_{2,b'}`, realised as the tempered distributions
+$`\sum_j P_j f` and $`\sum_j P_j g`, let $`G_j : \mathbb{R} \to L^2(E)`, $`j \in \mathbb{Z}`, be
+integrable on $`[0, T]`, $`T \ge 0`, and let $`U : \mathbb{R} \to L^r` be a limit of the dyadic
+Duhamel series
 
-`∑ⱼ (cos(tD) Pⱼ f + D⁻¹ sin(tD) Pⱼ g + ∫₀ᵗ D⁻¹ sin((t - s)D) Gⱼ(s) ds)`
+$`\sum_j (\cos(tD) P_j f + D^{-1} \sin(tD) P_j g + \int_0^t D^{-1} \sin((t - s)D) G_j(s) \, ds)`
 
-in `L^q([0, T]; L^r_x)` for some `1 ≤ q`, such as, for `b = b' = 1`, the sums of
-`ContDiffBump.exists_tendsto_eLpNorm_eLpNorm_sub_sum_waveDuhamelSolution_block` and
-`ContDiffBump.exists_tendsto_eLpNorm_top_eLpNorm_sub_sum_waveDuhamelSolution_block`. Then `U` is a
-weak solution of the Cauchy problem `∂ₜ²U - ΔU = ∑ⱼ Gⱼ`, `U(0) = f`, `∂ₜU(0) = g` on `[0, T)`,
-tested against `θ(t) ψ(x)`: for every Schwartz function `ψ` and every `C²` function `θ` with
-`θ(T) = θ'(T) = 0`, the series of tested forcings converges, with
+in $`L^q([0, T]; L^r_x)` for some $`1 \le q`, such as, for $`b = b' = 1`, the sums of
+{name}`ContDiffBump.exists_tendsto_eLpNorm_eLpNorm_sub_sum_waveDuhamelSolution_block` and
+{name}`ContDiffBump.exists_tendsto_eLpNorm_top_eLpNorm_sub_sum_waveDuhamelSolution_block`. Then
+{lean}`U` is a weak solution of the Cauchy problem $`\partial_t^2 U - \Delta U = \sum_j G_j`,
+$`U(0) = f`, $`\partial_t U(0) = g` on $`[0, T)`, tested against $`\theta(t) \psi(x)`: for every
+Schwartz function {lean}`ψ` and every $`C^2` function {lean}`θ` with $`\theta(T) = \theta'(T) = 0`,
+the series of tested forcings converges, with
 
-`∑ⱼ ∫₀ᵀ θ(t) ⟪ψ, Gⱼ(t)⟫ dt = ∫₀ᵀ θ''(t) ∫ ⟪ψ(x), U(t)(x)⟫ dx dt`
-`  - ∫₀ᵀ θ(t) ∫ ⟪Δψ(x), U(t)(x)⟫ dx dt - θ(0) ⟨g, conj ψ⟩ + θ'(0) ⟨f, conj ψ⟩`.
+$`\sum_j \int_0^T \theta(t) \langle\!\langle \psi, G_j(t) \rangle\!\rangle \, dt = \int_0^T \theta''(t) \int \langle\!\langle \psi(x), U(t)(x) \rangle\!\rangle \, dx \, dt`
+$`\quad - \int_0^T \theta(t) \int \langle\!\langle \Delta\psi(x), U(t)(x) \rangle\!\rangle \, dx \, dt - \theta(0) \langle g, \operatorname{conj}(\psi) \rangle + \theta'(0) \langle f, \operatorname{conj}(\psi) \rangle`.
 
-Here `⟨f, conj ψ⟩` is the value of the realisation of `f` at `conj ψ`, the sum of the pairings
-`⟪ψ, Pⱼ f⟫ = ∫ conj (ψ(x)) Pⱼ f(x) dx`. -/
+Here $`\langle f, \operatorname{conj}(\psi)\rangle` is the value of the realisation of {lean}`f` at
+$`\operatorname{conj}(\psi)`, the sum of the pairings
+$`\langle\!\langle \psi, P_j f \rangle\!\rangle = \int \operatorname{conj}(\psi(x)) P_j f(x) \, dx`.
+-/
 theorem hasSum_setIntegral_mul_inner_of_tendsto_sum_waveDuhamelSolution_block {r q : ℝ≥0∞}
     [Fact (1 ≤ r)] (hq : 1 ≤ q) {γ γ' : ℝ} {b b' : ℝ≥0∞}
     (hγ : HomogeneousBesovSpace.RealizationCondition E γ 2 b)
@@ -627,34 +654,38 @@ theorem hasSum_setIntegral_mul_inner_of_tendsto_sum_waveDuhamelSolution_block {r
 
 omit [Nontrivial E] in
 open scoped ContDiff in
-/-- **The sum of the dyadic Duhamel series is the unique weak solution in `L¹([0, T]; L^r_x)`.**
-Let `1 < r ≤ ∞`, let `f ∈ \dot B^γ_{2,b}` with `γ < n / 2`, or `γ = n / 2` and `b ≤ 1`, and
-likewise `g ∈ \dot B^{γ'}_{2,b'}`, let `Gⱼ : ℝ → L²(E)`, `j ∈ ℤ`, be integrable on `[0, T]`,
-`T ≥ 0`, and let `U : ℝ → L^r` be a limit of the dyadic Duhamel series
+/-- *The sum of the dyadic Duhamel series is the unique weak solution in $`L^1([0, T]; L^r_x)`.* Let
+$`1 < r \le \infty`, let $`f \in \dot B^\gamma_{2,b}` with $`\gamma < n / 2`, or $`\gamma = n / 2`
+and $`b \le 1`, and likewise $`g \in \dot B^{\gamma'}_{2,b'}`, let $`G_j : \mathbb{R} \to L^2(E)`,
+$`j \in \mathbb{Z}`, be integrable on $`[0, T]`, $`T \ge 0`, and let $`U : \mathbb{R} \to L^r` be a
+limit of the dyadic Duhamel series
 
-`∑ⱼ (cos(tD) Pⱼ f + D⁻¹ sin(tD) Pⱼ g + ∫₀ᵗ D⁻¹ sin((t - s)D) Gⱼ(s) ds)`
+$`\sum_j (\cos(tD) P_j f + D^{-1} \sin(tD) P_j g + \int_0^t D^{-1} \sin((t - s)D) G_j(s) \, ds)`
 
-in `L^q([0, T]; L^r_x)` for some `1 ≤ q`, with `‖U‖_{L^q([0, T]; L^r_x)}` finite. For
-`b = b' = 1`, the sums of
-`ContDiffBump.exists_tendsto_eLpNorm_eLpNorm_sub_sum_waveDuhamelSolution_block` and
-`ContDiffBump.exists_tendsto_eLpNorm_top_eLpNorm_sub_sum_waveDuhamelSolution_block` are such limits,
-by their Strichartz estimates. Let `V : ℝ → L^r` have `t ↦ ‖V(t)‖_r` integrable on `[0, T]`, with
-each pairing `t ↦ ∫ ⟪ψ(x), V(t)(x)⟫ dx` with a Schwartz function `ψ` almost everywhere strongly
-measurable there, and let `V` be a weak solution of the same Cauchy problem `∂ₜ²V - ΔV = ∑ⱼ Gⱼ`,
-`V(0) = f`, `∂ₜV(0) = g` on `[0, T)`, in the sense in which `U` is one
-(`ContDiffBump.hasSum_setIntegral_mul_inner_of_tendsto_sum_waveDuhamelSolution_block`), tested
-against `θ(t) ψ(x)` for every Schwartz function `ψ` and every smooth real `θ` with
-`θ(T) = θ'(T) = 0`:
+in $`L^q([0, T]; L^r_x)` for some $`1 \le q`, with $`\|U\|_{L^q([0, T]; L^r_x)}` finite. For
+$`b = b' = 1`, the sums of
+{name}`ContDiffBump.exists_tendsto_eLpNorm_eLpNorm_sub_sum_waveDuhamelSolution_block` and
+{name}`ContDiffBump.exists_tendsto_eLpNorm_top_eLpNorm_sub_sum_waveDuhamelSolution_block` are such
+limits, by their Strichartz estimates. Let $`V : \mathbb{R} \to L^r` have $`t \mapsto \|V(t)\|_r`
+integrable on $`[0, T]`, with each pairing
+$`t \mapsto \int \langle\!\langle \psi(x), V(t)(x) \rangle\!\rangle \, dx` with a Schwartz function
+$`\psi` almost everywhere strongly measurable there, and let {lean}`V` be a weak solution of the
+same Cauchy problem $`\partial_t^2 V - \Delta V = \sum_j G_j`, $`V(0) = f`, $`\partial_t V(0) = g`
+on $`[0, T)`, in the sense in which {lean}`U` is one
+({name}`ContDiffBump.hasSum_setIntegral_mul_inner_of_tendsto_sum_waveDuhamelSolution_block`), tested
+against $`\theta(t) \psi(x)` for every Schwartz function $`\psi` and every smooth real $`\theta`
+with $`\theta(T) = \theta'(T) = 0`:
 
-`∑ⱼ ∫₀ᵀ θ(t) ⟪ψ, Gⱼ(t)⟫ dt = ∫₀ᵀ θ''(t) ∫ ⟪ψ(x), V(t)(x)⟫ dx dt`
-`  - ∫₀ᵀ θ(t) ∫ ⟪Δψ(x), V(t)(x)⟫ dx dt - θ(0) ⟨g, conj ψ⟩ + θ'(0) ⟨f, conj ψ⟩`.
+$`\sum_j \int_0^T \theta(t) \langle\!\langle \psi, G_j(t) \rangle\!\rangle \, dt = \int_0^T \theta''(t) \int \langle\!\langle \psi(x), V(t)(x) \rangle\!\rangle \, dx \, dt`
+$`\quad - \int_0^T \theta(t) \int \langle\!\langle \Delta\psi(x), V(t)(x) \rangle\!\rangle \, dx \, dt - \theta(0) \langle g, \operatorname{conj}(\psi) \rangle + \theta'(0) \langle f, \operatorname{conj}(\psi) \rangle`.
 
-Then `V(t) = U(t)` for almost every `t ∈ [0, T]`. So the Cauchy problem with Besov data and dyadic
-forcing has exactly one weak solution in `L¹([0, T]; L^r_x)`, and in each Strichartz class
-`L^q([0, T]; L^r_x)`, `q ≥ 1`, that contains it; in particular any two limits of the series agree
-almost everywhere on `[0, T]`. The data terms of the series converge on their own, so `V` also
-satisfies the weak formulation with the data and forcing summed jointly over the blocks, and this is
-`TauCeti.ae_eq_of_hasSum_add_setIntegral_smul_inner_of_tendsto_sum_waveDuhamelSolution`. -/
+Then $`V(t) = U(t)` for almost every $`t \in [0, T]`. So the Cauchy problem with Besov data and
+dyadic forcing has exactly one weak solution in $`L^1([0, T]; L^r_x)`, and in each Strichartz class
+$`L^q([0, T]; L^r_x)`, $`q \ge 1`, that contains it; in particular any two limits of the series
+agree almost everywhere on $`[0, T]`. The data terms of the series converge on their own, so
+{lean}`V` also satisfies the weak formulation with the data and forcing summed jointly over the
+blocks, and this is
+{name}`TauCeti.ae_eq_of_hasSum_add_setIntegral_smul_inner_of_tendsto_sum_waveDuhamelSolution`. -/
 theorem ae_eq_of_hasSum_setIntegral_smul_inner_of_tendsto_sum_waveDuhamelSolution_block
     {r q : ℝ≥0∞} [Fact (1 ≤ r)] (hr : r ≠ 1) (hq : 1 ≤ q) {γ γ' : ℝ} {b b' : ℝ≥0∞}
     (hγ : HomogeneousBesovSpace.RealizationCondition E γ 2 b)

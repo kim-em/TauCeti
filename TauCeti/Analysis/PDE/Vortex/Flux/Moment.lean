@@ -14,59 +14,72 @@ import Mathlib.Analysis.Complex.CauchyIntegral
 import Mathlib.Analysis.InnerProductSpace.Harmonic.Constructions
 import TauCeti.Algebra.BigOperators.Finprod
 import TauCeti.Analysis.Polynomial.AtInfinity
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The flux moments of a plane vortex
 
-In the coordinates of `TauCeti.Vortex.equation`, a field `x = (b₁, b₂, p, q)` has section
-`α = 2 (p + i q)` and curvature `iF_a = -(∂₁ b₂ - ∂₂ b₁) ds ∧ dt`
-(`TauCeti.Vortex.curvature`). For a vortex, `∂₁ b₂ - ∂₂ b₁ = -(1 - |α|²) / 8`, so the flux
-density `(2π)⁻¹ iF_a` is the nonnegative density `(1 - |α|²) / (16π)`. Its total mass is the
-number of zeros of `α`, counted with multiplicity
-(`TauCeti.Vortex.integral_one_sub_normSq_eq_mul_finsum`).
+In the coordinates of {name}`TauCeti.Vortex.equation`, a field $`x = (b_1, b_2, p, q)` has section
+$`\alpha = 2 (p + i q)` and curvature $`iF_a = -(\partial_1 b_2 - \partial_2 b_1) \, ds \wedge dt`
+({name}`TauCeti.Vortex.curvature`). For a vortex,
+$`\partial_1 b_2 - \partial_2 b_1 = -(1 - |\alpha|^2) / 8`, so the flux density $`(2\pi)^{-1} iF_a`
+is the nonnegative density $`(1 - |\alpha|^2) / (16\pi)`. Its total mass is the number of zeros of
+$`\alpha`, counted with multiplicity ({name}`TauCeti.Vortex.integral_one_sub_normSq_eq_mul_finsum`).
 This file shows that the flux density has the same holomorphic moments as the counting measure of
-the zeros: for every complex polynomial `P`,
+the zeros: for every complex polynomial $`P`,
 
-`∫ P(z) (1 - |α(z)|²) = 16π ∑_{z ∈ D} P(z)`,
+$`\int P(z) (1 - |\alpha(z)|^2) = 16\pi \sum_{z \in D} P(z)`,
 
-where `D` is the zero divisor of `α` (`TauCeti.Vortex.integral_one_sub_normSq_smul_eval_eq`).
-Applied to its real and imaginary parts, this is the moment identity against harmonic weights of
-polynomial growth (`TauCeti.Vortex.integral_mul_one_sub_normSq_eq_mul_finsum`), since the real
-linear functionals of a holomorphic polynomial are harmonic.
+where $`D` is the zero divisor of $`\alpha`
+({forward}`TauCeti.Vortex.integral_one_sub_normSq_smul_eval_eq`). Applied to its real and imaginary
+parts, this is the moment identity against harmonic weights of polynomial growth
+({name}`TauCeti.Vortex.integral_mul_one_sub_normSq_eq_mul_finsum`), since the real linear
+functionals of a holomorphic polynomial are harmonic.
 
 In Taubes's analysis of Seiberg–Witten solutions near a pseudoholomorphic curve, the normalized
-curvature slices `μ_z` have moments `M_k = ∫ Wᵏ dμ_z`, whose Newton coefficients are the
-coefficients of the monic polynomial `P_z` locating the branches of the limiting curve
-(`TauCeti.newtonPolynomial`, `TauCeti.exists_forall_abs_integral_sub_sum_roots_le`). For a plane
-vortex the flux moments `M_k = (2π)⁻¹ ∫ zᵏ iF_a` (`TauCeti.Vortex.fluxMoment`) are exactly the
-power sums of its zeros (`TauCeti.Vortex.fluxMoment_eq_sum_map_pow`), so its moment polynomial is
-`∏_{z ∈ D} (W - z)` (`TauCeti.Vortex.newtonPolynomial_fluxMoment`). In particular the divisor of a
-smooth framed degree-`m` vortex is the root multiset of the degree-`m` Newton polynomial of its
-flux moments (`TauCeti.Vortex.framedVortexDivisor_eq_roots_newtonPolynomial_fluxMoment`), and its
-elementary symmetric functions, the coordinates of `Sym ℂ m ≃ ℂᵐ`, are the Newton coefficients of
-the flux moments (`TauCeti.Vortex.esymm_framedVortexDivisor_eq_newtonCoeff_fluxMoment`). The
-divisor map behind Taubes's identification of the framed vortex moduli with `Sym ℂ m`
-(`TauCeti.Vortex.framedVortexModuliEquiv`) is thus computed by integrals of the curvature.
+curvature slices $`\mu_z` have moments $`M_k = \int W^k \, d\mu_z`, whose Newton coefficients are
+the coefficients of the monic polynomial $`P_z` locating the branches of the limiting curve
+({name}`TauCeti.newtonPolynomial`,
+{name (scope := "TauCeti.MeasureTheory.Measure.NewtonMoments")}`TauCeti.exists_forall_abs_integral_sub_sum_roots_le`).
+For a plane vortex the flux moments $`M_k = (2\pi)^{-1} \int z^k \, iF_a`
+({forward}`TauCeti.Vortex.fluxMoment`) are exactly the power sums of its zeros
+({forward}`TauCeti.Vortex.fluxMoment_eq_sum_map_pow`), so its moment polynomial is
+$`\prod_{z \in D} (W - z)` ({forward}`TauCeti.Vortex.newtonPolynomial_fluxMoment`). In particular
+the divisor of a smooth framed degree-$`m` vortex is the root multiset of the degree-$`m` Newton
+polynomial of its flux moments
+({forward}`TauCeti.Vortex.framedVortexDivisor_eq_roots_newtonPolynomial_fluxMoment`), and its
+elementary symmetric functions, the coordinates of
+$`\operatorname{Sym} \mathbb{C} m \simeq \mathbb{C}^m`, are the Newton coefficients of the flux
+moments ({forward}`TauCeti.Vortex.esymm_framedVortexDivisor_eq_newtonCoeff_fluxMoment`). The divisor
+map behind Taubes's identification of the framed vortex moduli with
+$`\operatorname{Sym} \mathbb{C} m`
+({name (scope := "TauCeti.Analysis.PDE.Vortex.Coupling")}`TauCeti.Vortex.framedVortexModuliEquiv`)
+is thus computed by integrals of the curvature.
 
 ## Main results
 
-* `TauCeti.Vortex.integral_one_sub_normSq_smul_eval_eq`: the moment identity for a complex
+* {forward}`TauCeti.Vortex.integral_one_sub_normSq_smul_eval_eq`: the moment identity for a complex
   polynomial weight, in terms of the zero divisor.
-* `TauCeti.Vortex.integral_curvature_smul_eval_eq`: the same identity for the curvature.
-* `TauCeti.Vortex.fluxMoment_eq_sum_map_pow`: the flux moments are the power sums of the zeros.
-* `TauCeti.Vortex.newtonPolynomial_fluxMoment`, `TauCeti.Vortex.roots_newtonPolynomial_fluxMoment`:
-  the moment polynomial of a vortex is the polynomial of its zero divisor.
-* `TauCeti.Vortex.newtonPolynomial_integral_one_sub_normSq_smul_mul_pow`: the Newton polynomial of
-  the moments of the flux density dilated by `ε` is `∏_{a ∈ D} (W - ε a)`.
-* `TauCeti.Vortex.framedVortexDivisor_eq_roots_newtonPolynomial_fluxMoment`,
-  `TauCeti.Vortex.esymm_framedVortexDivisor_eq_newtonCoeff_fluxMoment`: the divisor of a framed
-  vortex from its flux moments.
+* {forward}`TauCeti.Vortex.integral_curvature_smul_eval_eq`: the same identity for the curvature.
+* {forward}`TauCeti.Vortex.fluxMoment_eq_sum_map_pow`: the flux moments are the power sums of the
+  zeros.
+* {forward}`TauCeti.Vortex.newtonPolynomial_fluxMoment`,
+  {forward}`TauCeti.Vortex.roots_newtonPolynomial_fluxMoment`: the moment polynomial of a vortex is
+  the polynomial of its zero divisor.
+* {forward}`TauCeti.Vortex.newtonPolynomial_integral_one_sub_normSq_smul_mul_pow`: the Newton
+  polynomial of the moments of the flux density dilated by $`\varepsilon` is
+  $`\prod_{a \in D} (W - \varepsilon a)`.
+* {forward}`TauCeti.Vortex.framedVortexDivisor_eq_roots_newtonPolynomial_fluxMoment`,
+  {forward}`TauCeti.Vortex.esymm_framedVortexDivisor_eq_newtonCoeff_fluxMoment`: the divisor of a
+  framed vortex from its flux moments.
 
 ## References
 
-* C. H. Taubes, *Arbitrary N-vortex solutions to the first order Ginzburg–Landau equations*,
+* C. H. Taubes, _Arbitrary N-vortex solutions to the first order Ginzburg–Landau equations_,
   Comm. Math. Phys. 72 (1980), 277–292.
-* C. H. Taubes, *SW ⇒ Gr: from the Seiberg–Witten equations to pseudo-holomorphic curves*,
+* C. H. Taubes, _SW ⇒ Gr: from the Seiberg–Witten equations to pseudo-holomorphic curves_,
   J. Amer. Math. Soc. 9 (1996), 845–918.
 -/
 
@@ -84,8 +97,9 @@ variable {x : ℂ → EuclideanSpace ℝ (Fin 4)}
 
 /-! ### Polynomial weights -/
 
-/-- The moment identity for the harmonic weight `L ∘ P`, where `P` is a complex polynomial and `L`
-a real linear functional on `ℂ`, in terms of the zero divisor `D`. -/
+/-- The moment identity for the harmonic weight $`L \circ P`, where {lean}`P` is a complex
+polynomial and {lean}`L` a real linear functional on $`\mathbb{C}`, in terms of the zero divisor
+{lean}`D`. -/
 private theorem integral_clm_eval_mul_one_sub_normSq_eq
     (hb₁ : ContDiff ℝ 2 (fun w ↦ x w 0)) (hb₂ : ContDiff ℝ 2 (fun w ↦ x w 1))
     (hp : ContDiff ℝ 2 (fun w ↦ x w 2)) (hq : ContDiff ℝ 2 (fun w ↦ x w 3))
@@ -121,10 +135,11 @@ private theorem integral_clm_eval_mul_one_sub_normSq_eq
   -- The sum against the multiplicities of `D` is the sum over `D`.
   simp_rw [h, ← nsmul_eq_mul, Multiset.finsum_count_nsmul_eq_sum_map]
 
-/-- **The holomorphic moments of a plane vortex.** Let `x` be a `C²` vortex on the whole plane
-whose section satisfies `|α| → 1` at infinity, with zero divisor `D`. For every complex polynomial
-`P`, `∫ P(z) (1 - |α(z)|²) = 16π ∑_{z ∈ D} P(z)`: the modulus defect `(1 - |α|²) / 16π` has the
-same holomorphic moments as the counting measure of the zeros. -/
+/-- *The holomorphic moments of a plane vortex.* Let {lean}`x` be a $`C^2` vortex on the whole plane
+whose section satisfies $`|\alpha| \to 1` at infinity, with zero divisor {lean}`D`. For every
+complex polynomial {lean}`P`, $`\int P(z) (1 - |\alpha(z)|^2) = 16\pi \sum_{z \in D} P(z)`: the
+modulus defect $`(1 - |\alpha|^2) / 16\pi` has the same holomorphic moments as the counting measure
+of the zeros. -/
 theorem integral_one_sub_normSq_smul_eval_eq
     (hb₁ : ContDiff ℝ 2 (fun w ↦ x w 0)) (hb₂ : ContDiff ℝ 2 (fun w ↦ x w 1))
     (hp : ContDiff ℝ 2 (fun w ↦ x w 2)) (hq : ContDiff ℝ 2 (fun w ↦ x w 3))
@@ -149,11 +164,13 @@ theorem integral_one_sub_normSq_smul_eval_eq
     exact integral_congr_ae (.of_forall fun z ↦ by ring)
   exact Complex.ext (hL reCLM) (hL imCLM)
 
-/-- **The holomorphic moments of the curvature of a plane vortex.** Let `x` be a `C²` vortex on the
-whole plane whose section satisfies `|α| → 1` at infinity, with zero divisor `D`. For every complex
-polynomial `P`, the curvature coefficient `∂₁ b₂ - ∂₂ b₁` satisfies
-`∫ P(z) (∂₁ b₂ - ∂₂ b₁) = -2π ∑_{z ∈ D} P(z)`; equivalently, since
-`iF_a = -(∂₁ b₂ - ∂₂ b₁) ds ∧ dt`, `(2π)⁻¹ ∫ P iF_a = ∑_{z ∈ D} P(z)`. -/
+/-- *The holomorphic moments of the curvature of a plane vortex.* Let {lean}`x` be a $`C^2` vortex
+on the whole plane whose section satisfies $`|\alpha| \to 1` at infinity, with zero divisor
+{lean}`D`. For every complex polynomial {lean}`P`, the curvature coefficient
+$`\partial_1 b_2 - \partial_2 b_1` satisfies
+$`\int P(z) (\partial_1 b_2 - \partial_2 b_1) = -2\pi \sum_{z \in D} P(z)`; equivalently, since
+$`iF_a = -(\partial_1 b_2 - \partial_2 b_1) \, ds \wedge dt`,
+$`(2\pi)^{-1} \int P \, iF_a = \sum_{z \in D} P(z)`. -/
 theorem integral_curvature_smul_eval_eq
     (hb₁ : ContDiff ℝ 2 (fun w ↦ x w 0)) (hb₂ : ContDiff ℝ 2 (fun w ↦ x w 1))
     (hp : ContDiff ℝ 2 (fun w ↦ x w 2)) (hq : ContDiff ℝ 2 (fun w ↦ x w 3))
@@ -173,19 +190,21 @@ theorem integral_curvature_smul_eval_eq
 
 /-! ### Flux moments and the moment polynomial -/
 
-/-- The `k`-th moment `∫ zᵏ dμ` of the flux density `μ = (2π)⁻¹ iF_a` of a field `x`. Since
-`iF_a = -(∂₁ b₂ - ∂₂ b₁) ds ∧ dt`, this is `-(2π)⁻¹ ∫ zᵏ (∂₁ b₂ - ∂₂ b₁)`. -/
+/-- The {lean}`k`-th moment $`\int z^k \, d\mu` of the flux density $`\mu = (2\pi)^{-1} iF_a` of a
+field {lean}`x`. Since $`iF_a = -(\partial_1 b_2 - \partial_2 b_1) \, ds \wedge dt`, this is
+$`-(2\pi)^{-1} \int z^k (\partial_1 b_2 - \partial_2 b_1)`. -/
 def fluxMoment (x : ℂ → EuclideanSpace ℝ (Fin 4)) (k : ℕ) : ℂ :=
   -(2 * π : ℂ)⁻¹ * ∫ z, curvature x z • z ^ k
 
-/-- The defining formula of `TauCeti.Vortex.fluxMoment`. -/
+/-- The defining formula of {name}`TauCeti.Vortex.fluxMoment`. -/
 theorem fluxMoment_def (x : ℂ → EuclideanSpace ℝ (Fin 4)) (k : ℕ) :
     fluxMoment x k = -(2 * π : ℂ)⁻¹ * ∫ z, curvature x z • z ^ k :=
   (rfl)
 
-/-- **The flux moments of a plane vortex are the power sums of its zeros.** For a `C²` vortex on
-the whole plane whose section satisfies `|α| → 1` at infinity, with zero divisor `D`, the moment
-`(2π)⁻¹ ∫ zᵏ iF_a` is `∑_{z ∈ D} zᵏ`. For `k = 0` this is the flux identity. -/
+/-- *The flux moments of a plane vortex are the power sums of its zeros.* For a $`C^2` vortex on the
+whole plane whose section satisfies $`|\alpha| \to 1` at infinity, with zero divisor {lean}`D`, the
+moment $`(2\pi)^{-1} \int z^k \, iF_a` is $`\sum_{z \in D} z^k`. For $`k = 0` this is the flux
+identity. -/
 theorem fluxMoment_eq_sum_map_pow
     (hb₁ : ContDiff ℝ 2 (fun w ↦ x w 0)) (hb₂ : ContDiff ℝ 2 (fun w ↦ x w 1))
     (hp : ContDiff ℝ 2 (fun w ↦ x w 2)) (hq : ContDiff ℝ 2 (fun w ↦ x w 3))
@@ -208,9 +227,9 @@ theorem fluxMoment_eq_fun_sum_map_pow
     fluxMoment x = fun k ↦ (D.map (· ^ k)).sum :=
   funext (fluxMoment_eq_sum_map_pow hb₁ hb₂ hp hq hsol hlim hD)
 
-/-- **The moment polynomial of a plane vortex.** For a `C²` vortex on the whole plane whose section
-satisfies `|α| → 1` at infinity, with zero divisor `D`, the monic polynomial of degree `deg D`
-whose Newton coefficients are given by the flux moments is `∏_{z ∈ D} (W - z)`. -/
+/-- *The moment polynomial of a plane vortex.* For a $`C^2` vortex on the whole plane whose section
+satisfies $`|\alpha| \to 1` at infinity, with zero divisor {lean}`D`, the monic polynomial of degree
+$`\deg D` whose Newton coefficients are given by the flux moments is $`\prod_{z \in D} (W - z)`. -/
 theorem newtonPolynomial_fluxMoment
     (hb₁ : ContDiff ℝ 2 (fun w ↦ x w 0)) (hb₂ : ContDiff ℝ 2 (fun w ↦ x w 1))
     (hp : ContDiff ℝ 2 (fun w ↦ x w 2)) (hq : ContDiff ℝ 2 (fun w ↦ x w 3))
@@ -220,10 +239,11 @@ theorem newtonPolynomial_fluxMoment
     newtonPolynomial (fluxMoment x) (Multiset.card D) = (D.map fun z ↦ X - C z).prod := by
   rw [fluxMoment_eq_fun_sum_map_pow hb₁ hb₂ hp hq hsol hlim hD, newtonPolynomial_sum_map_pow]
 
-/-- **The Newton polynomial of a dilated plane vortex.** For a `C²` vortex on the whole plane whose
-section satisfies `|α| → 1` at infinity, with zero divisor `D`, and a dilation factor `ε`, the
-moments `M_k = (16π)⁻¹ ∫ (ε w)ᵏ (1 - |α(w)|²) dw` of the dilated flux density are the power sums of
-`ε D`, so its Newton polynomial of degree `deg D` is `∏_{a ∈ D} (W - ε a)`. -/
+/-- *The Newton polynomial of a dilated plane vortex.* For a $`C^2` vortex on the whole plane whose
+section satisfies $`|\alpha| \to 1` at infinity, with zero divisor {lean}`D`, and a dilation factor
+{lean}`ε`, the moments $`M_k = (16\pi)^{-1} \int (\varepsilon w)^k (1 - |\alpha(w)|^2) \, dw` of the
+dilated flux density are the power sums of $`\varepsilon D`, so its Newton polynomial of degree
+$`\deg D` is $`\prod_{a \in D} (W - \varepsilon a)`. -/
 theorem newtonPolynomial_integral_one_sub_normSq_smul_mul_pow
     (hb₁ : ContDiff ℝ 2 (fun w ↦ x w 0)) (hb₂ : ContDiff ℝ 2 (fun w ↦ x w 1))
     (hp : ContDiff ℝ 2 (fun w ↦ x w 2)) (hq : ContDiff ℝ 2 (fun w ↦ x w 3))
@@ -244,10 +264,10 @@ theorem newtonPolynomial_integral_one_sub_normSq_smul_mul_pow
   rw [hM, ← Multiset.card_map (ε * ·) D, newtonPolynomial_sum_map_pow, Multiset.map_map,
     Function.comp_def]
 
-/-- **The zero divisor of a plane vortex from its flux moments.** For a `C²` vortex on the whole
-plane whose section satisfies `|α| → 1` at infinity, with zero divisor `D`, the roots of the monic
-polynomial of degree `deg D` whose Newton coefficients are given by the flux moments are the
-points of `D`, with multiplicity. -/
+/-- *The zero divisor of a plane vortex from its flux moments.* For a $`C^2` vortex on the whole
+plane whose section satisfies $`|\alpha| \to 1` at infinity, with zero divisor {lean}`D`, the roots
+of the monic polynomial of degree $`\deg D` whose Newton coefficients are given by the flux moments
+are the points of {lean}`D`, with multiplicity. -/
 theorem roots_newtonPolynomial_fluxMoment
     (hb₁ : ContDiff ℝ 2 (fun w ↦ x w 0)) (hb₂ : ContDiff ℝ 2 (fun w ↦ x w 1))
     (hp : ContDiff ℝ 2 (fun w ↦ x w 2)) (hq : ContDiff ℝ 2 (fun w ↦ x w 3))
@@ -261,8 +281,8 @@ theorem roots_newtonPolynomial_fluxMoment
 
 variable {m : ℕ}
 
-/-- The flux moments of a smooth framed degree-`m` vortex of coupling one are the power sums of
-its divisor. -/
+/-- The flux moments of a smooth framed degree-{lean}`m` vortex of coupling one are the power sums
+of its divisor. -/
 theorem fluxMoment_eq_sum_map_pow_framedVortexDivisor (x : framedVortexSubMulAction 1 m)
     (k : ℕ) :
     fluxMoment x k = ((framedVortexDivisor x : Multiset ℂ).map (· ^ k)).sum := by
@@ -274,15 +294,15 @@ theorem fluxMoment_eq_sum_map_pow_framedVortexDivisor (x : framedVortexSubMulAct
     (tendsto_normSq_of_tendsto_sectionValue_mul_inv_pow hframe)
     (isZeroMultiplicity_sectionValue_framedVortexDivisor x) k
 
-/-- The flux moments of a smooth framed degree-`m` vortex, as a sequence, are the power sums of
-its divisor. -/
+/-- The flux moments of a smooth framed degree-{lean}`m` vortex, as a sequence, are the power sums
+of its divisor. -/
 theorem fluxMoment_eq_fun_sum_map_pow_framedVortexDivisor (x : framedVortexSubMulAction 1 m) :
     fluxMoment x = fun k ↦ ((framedVortexDivisor x : Multiset ℂ).map (· ^ k)).sum :=
   funext (fluxMoment_eq_sum_map_pow_framedVortexDivisor x)
 
-/-- **The divisor of a framed vortex from its flux moments.** The divisor of a smooth framed
-degree-`m` vortex is the multiset of roots of the monic polynomial of degree `m` whose Newton
-coefficients are given by its flux moments `(2π)⁻¹ ∫ zᵏ iF_a`. -/
+/-- *The divisor of a framed vortex from its flux moments.* The divisor of a smooth framed
+degree-{lean}`m` vortex is the multiset of roots of the monic polynomial of degree {lean}`m` whose
+Newton coefficients are given by its flux moments $`(2\pi)^{-1} \int z^k \, iF_a`. -/
 theorem framedVortexDivisor_eq_roots_newtonPolynomial_fluxMoment
     (x : framedVortexSubMulAction 1 m) :
     (framedVortexDivisor x : Multiset ℂ) = (newtonPolynomial (fluxMoment x) m).roots := by
@@ -290,9 +310,10 @@ theorem framedVortexDivisor_eq_roots_newtonPolynomial_fluxMoment
   rw [Sym.card_coe, ← fluxMoment_eq_fun_sum_map_pow_framedVortexDivisor] at h
   exact h.symm
 
-/-- **Symmetric coordinates of a framed vortex.** The elementary symmetric functions of the
-divisor of a smooth framed degree-`m` vortex, the coordinates of `Sym ℂ m ≃ ℂᵐ`, are the Newton
-coefficients of its flux moments `(2π)⁻¹ ∫ zᵏ iF_a`. -/
+/-- *Symmetric coordinates of a framed vortex.* The elementary symmetric functions of the divisor of
+a smooth framed degree-{lean}`m` vortex, the coordinates of
+$`\operatorname{Sym} \mathbb{C} m \simeq \mathbb{C}^m`, are the Newton coefficients of its flux
+moments $`(2\pi)^{-1} \int z^k \, iF_a`. -/
 theorem esymm_framedVortexDivisor_eq_newtonCoeff_fluxMoment (x : framedVortexSubMulAction 1 m)
     (j : ℕ) : (framedVortexDivisor x : Multiset ℂ).esymm j = newtonCoeff (fluxMoment x) j := by
   rw [fluxMoment_eq_fun_sum_map_pow_framedVortexDivisor, newtonCoeff_sum_map_pow]

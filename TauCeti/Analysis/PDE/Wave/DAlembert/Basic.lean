@@ -13,65 +13,81 @@ public import Mathlib.MeasureTheory.Integral.IntervalIntegral.FundThmCalculus
 import TauCeti.Analysis.Calculus.FDeriv.Prod
 import TauCeti.Analysis.Calculus.ParametricFDeriv
 import TauCeti.Analysis.InnerProductSpace.Parallelogram
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The one-dimensional wave equation and d'Alembert's formula
 
 This file solves the Cauchy problem for the one-dimensional wave equation
 
-`∂ₜ²u = ∂ₓ²u`, `u(0, x) = f(x)`, `∂ₜu(0, x) = g(x)`
+$`\partial_t^2 u = \partial_x^2 u`, $`u(0, x) = f(x)`, $`\partial_t u(0, x) = g(x)`
 
-by **d'Alembert's formula**
+by *d'Alembert's formula*
 
-`u(t, x) = (f(x + t) + f(x - t)) / 2 + (1 / 2) ∫_{x - t}^{x + t} g`,
+$`u(t, x) = (f(x + t) + f(x - t)) / 2 + (1 / 2) \int_{x - t}^{x + t} g`,
 
 for functions with values in a real Banach space. As in the other classical PDE files, a function
-`u : ℝ → ℝ → F` takes the time first, so `u t` is the spatial profile at time `t`; the time
-derivative is `deriv (fun s ↦ u s x) t` and the spatial derivatives are `deriv (u t) x` and
-`deriv (deriv (u t)) x`. Classical solutions are `C²` on the whole space-time plane, so negative
-times are allowed and the formula is used with an oriented interval integral.
+$`u : \mathbb{R} \to \mathbb{R} \to F` takes the time first, so $`u(t)` is the spatial profile at
+time $`t`; the time derivative is $`\operatorname{deriv}(s \mapsto u(s, x), t)` and the spatial
+derivatives are $`\operatorname{deriv}(u(t), x)` and
+$`\operatorname{deriv}(\operatorname{deriv}(u(t)), x)`. Classical solutions are $`C^2` on the whole
+space-time plane, so negative times are allowed and the formula is used with an oriented interval
+integral.
 
-* **Existence.** For `f` of class `C²` and `g` of class `C¹`, `dAlembert f g` is `C²` and solves
-  the Cauchy problem. It is the superposition of the left-moving wave `A(x + t)` and the
-  right-moving wave `B(x - t)` with `A = (f + G) / 2`, `B = (f - G) / 2`, where `G` is a primitive
-  of `g`; every such superposition of `C²` waves solves the equation.
-* **Representation and uniqueness.** Every `C²` solution on the plane is given by d'Alembert's
-  formula in terms of its own Cauchy data. No growth condition at infinity is needed: the
-  operator factors as `(∂ₜ - ∂ₓ)(∂ₜ + ∂ₓ)`, so `∂ₜu + ∂ₓu` is constant along the lines
-  `x + t = const`, and integrating along the lines `x - t = const` recovers `u`. In particular
-  the value `u(t, x)` depends only on the data on `[x - |t|, x + |t|]` (finite speed of
-  propagation, with speed one).
-* **Bounds.** `‖u(t, x)‖ ≤ M + |t| N` when `‖f‖ ≤ M` and `‖g‖ ≤ N`, and the energy
-  `∫ ‖∂ₜu(t, ·)‖² + ‖∂ₓu(t, ·)‖²` of a solution with values in a real Hilbert space is
-  independent of `t`, finite or not.
-* **No dispersion.** For initial data `(f, 0)` vanishing outside `(-R, R)`, from time `R` on the
-  solution consists of two copies of `f / 2` travelling in opposite directions, so its supremum
+* *Existence.* For $`f` of class $`C^2` and $`g` of class $`C^1`, $`\operatorname{dAlembert}(f, g)`
+  is $`C^2` and solves the Cauchy problem. It is the superposition of the left-moving wave
+  $`A(x + t)` and the right-moving wave $`B(x - t)` with $`A = (f + G) / 2`, $`B = (f - G) / 2`,
+  where $`G` is a primitive of $`g`; every such superposition of $`C^2` waves solves the equation.
+* *Representation and uniqueness.* Every $`C^2` solution on the plane is given by d'Alembert's
+  formula in terms of its own Cauchy data. No growth condition at infinity is needed: the operator
+  factors as $`(\partial_t - \partial_x)(\partial_t + \partial_x)`, so
+  $`\partial_t u + \partial_x u` is constant along the lines $`x + t = \text{const}`, and
+  integrating along the lines $`x - t = \text{const}` recovers $`u`. In particular the value
+  $`u(t, x)` depends only on the data on $`[x - |t|, x + |t|]` (finite speed of propagation, with
+  speed one).
+* *Bounds.* $`\|u(t, x)\| \le M + |t| N` when $`\|f\| \le M` and $`\|g\| \le N`, and the energy
+  $`\int \|\partial_t u(t, \cdot)\|^2 + \|\partial_x u(t, \cdot)\|^2` of a solution with values in a
+  real Hilbert space is independent of $`t`, finite or not.
+* *No dispersion.* For initial data $`(f, 0)` vanishing outside $`(-R, R)`, from time $`R` on the
+  solution consists of two copies of $`f / 2` travelling in opposite directions, so its supremum
   norm does not decay. This is the one-dimensional case of the wave equation, which has no
   positive dispersive decay exponent.
 
 ## Main declarations
 
-All declarations are in the `TauCeti.PDE` namespace.
+All declarations are in the TauCeti.PDE namespace.
 
-* `hasDerivAt_comp_add_add_comp_sub`: the time and space derivatives of `A(x + t) + B(x - t)`.
-* `deriv_deriv_comp_add_add_comp_sub`: `A(x + t) + B(x - t)` solves the wave equation.
-* `dAlembert`: d'Alembert's formula.
-* `contDiff_dAlembert`, `deriv_deriv_dAlembert`, `dAlembert_time_zero`, `deriv_dAlembert_zero`:
-  d'Alembert's formula gives a classical solution with the prescribed Cauchy data.
-* `eq_dAlembert_of_deriv_deriv_eq`: every classical solution is given by d'Alembert's formula.
-* `eq_of_deriv_deriv_eq_of_eqOn_initial`, `eq_of_deriv_deriv_eq_of_eq_initial`: the domain of
-  dependence and uniqueness for the Cauchy problem.
-* `norm_dAlembert_le`: the bound `‖u(t, x)‖ ≤ M + |t| N`.
-* `lintegral_enorm_sub_sq_add_enorm_add_sq`: the energy of two travelling waves is independent of
-  time.
-* `lintegral_enorm_deriv_sq_add_enorm_deriv_sq_eq`: conservation of energy.
-* `dAlembert_zero_right_apply_add_of_abs_lt`: the absence of dispersive decay.
+* {forward (full := TauCeti.PDE.hasDerivAt_comp_add_add_comp_sub)}`hasDerivAt_comp_add_add_comp_sub`:
+  the time and space derivatives of $`A(x + t) + B(x - t)`.
+* {forward (full := TauCeti.PDE.deriv_deriv_comp_add_add_comp_sub)}`deriv_deriv_comp_add_add_comp_sub`:
+  $`A(x + t) + B(x - t)` solves the wave equation.
+* {forward (full := TauCeti.PDE.dAlembert)}`dAlembert`: d'Alembert's formula.
+* {forward (full := TauCeti.PDE.contDiff_dAlembert)}`contDiff_dAlembert`,
+  {forward (full := TauCeti.PDE.deriv_deriv_dAlembert)}`deriv_deriv_dAlembert`,
+  {forward (full := TauCeti.PDE.dAlembert_time_zero)}`dAlembert_time_zero`,
+  {forward (full := TauCeti.PDE.deriv_dAlembert_zero)}`deriv_dAlembert_zero`: d'Alembert's formula
+  gives a classical solution with the prescribed Cauchy data.
+* {forward (full := TauCeti.PDE.eq_dAlembert_of_deriv_deriv_eq)}`eq_dAlembert_of_deriv_deriv_eq`:
+  every classical solution is given by d'Alembert's formula.
+* {forward (full := TauCeti.PDE.eq_of_deriv_deriv_eq_of_eqOn_initial)}`eq_of_deriv_deriv_eq_of_eqOn_initial`,
+  {forward (full := TauCeti.PDE.eq_of_deriv_deriv_eq_of_eq_initial)}`eq_of_deriv_deriv_eq_of_eq_initial`:
+  the domain of dependence and uniqueness for the Cauchy problem.
+* {forward (full := TauCeti.PDE.norm_dAlembert_le)}`norm_dAlembert_le`: the bound
+  $`\|u(t, x)\| \le M + |t| N`.
+* {forward (full := TauCeti.PDE.lintegral_enorm_sub_sq_add_enorm_add_sq)}`lintegral_enorm_sub_sq_add_enorm_add_sq`:
+  the energy of two travelling waves is independent of time.
+* {forward (full := TauCeti.PDE.lintegral_enorm_deriv_sq_add_enorm_deriv_sq_eq)}`lintegral_enorm_deriv_sq_add_enorm_deriv_sq_eq`:
+  conservation of energy.
+* {forward (full := TauCeti.PDE.dAlembert_zero_right_apply_add_of_abs_lt)}`dAlembert_zero_right_apply_add_of_abs_lt`:
+  the absence of dispersive decay.
 
 ## References
 
-* L. C. Evans, *Partial Differential Equations*, 2nd ed., Section 2.4.1 (d'Alembert's formula)
+* L. C. Evans, _Partial Differential Equations_, 2nd ed., Section 2.4.1 (d'Alembert's formula)
   and Section 2.4.3 (energy methods).
-* F. John, *Partial Differential Equations*, 4th ed., Chapter 2, Section 1.
+* F. John, _Partial Differential Equations_, 4th ed., Chapter 2, Section 1.
 -/
 
 public section
@@ -92,8 +108,9 @@ section TravellingWave
 
 variable {A B A' B' : ℝ → F}
 
-/-- The time and space derivatives of the superposition `A(x + t) + B(x - t)` of a left- and a
-right-moving wave: `∂ₜu = A'(x + t) - B'(x - t)` and `∂ₓu = A'(x + t) + B'(x - t)`. -/
+/-- The time and space derivatives of the superposition $`A(x + t) + B(x - t)` of a left- and a
+right-moving wave: $`\partial_t u = A'(x + t) - B'(x - t)` and
+$`\partial_x u = A'(x + t) + B'(x - t)`. -/
 theorem hasDerivAt_comp_add_add_comp_sub (hA : ∀ z, HasDerivAt A (A' z) z)
     (hB : ∀ z, HasDerivAt B (B' z) z) (t x : ℝ) :
     HasDerivAt (fun s ↦ A (x + s) + B (x - s)) (A' (x + t) - B' (x - t)) t ∧
@@ -102,8 +119,8 @@ theorem hasDerivAt_comp_add_add_comp_sub (hA : ∀ z, HasDerivAt A (A' z) z)
   have h := ((hA (x + t)).comp_const_add x t).fun_add ((hB (x - t)).comp_const_sub x t)
   rwa [← sub_eq_add_neg] at h
 
-/-- **Travelling waves solve the wave equation.** If `A` and `B` are `C²`, then
-`u(t, x) = A(x + t) + B(x - t)` satisfies `∂ₜ²u = ∂ₓ²u` everywhere. -/
+/-- *Travelling waves solve the wave equation.* If {lean}`A` and {lean}`B` are $`C^2`, then
+$`u(t, x) = A(x + t) + B(x - t)` satisfies $`\partial_t^2 u = \partial_x^2 u` everywhere. -/
 theorem deriv_deriv_comp_add_add_comp_sub (hA : ContDiff ℝ 2 A) (hB : ContDiff ℝ 2 B)
     (t x : ℝ) :
     deriv (fun s ↦ deriv (fun r ↦ A (x + r) + B (x - r)) s) t =
@@ -131,9 +148,10 @@ section DAlembert
 
 variable {f g : ℝ → F} {t x : ℝ}
 
-/-- **d'Alembert's formula** for the one-dimensional wave equation with initial displacement `f`
-and initial velocity `g`:
-`dAlembert f g t x = (f(x + t) + f(x - t)) / 2 + (1 / 2) ∫_{x - t}^{x + t} g`. -/
+/-- *d'Alembert's formula* for the one-dimensional wave equation with initial displacement {lean}`f`
+and initial velocity {lean}`g`:
+$`\operatorname{dAlembert}(f, g, t, x) = (f(x + t) + f(x - t)) / 2 + (1 / 2) \int_{x - t}^{x + t} g`.
+-/
 def dAlembert (f g : ℝ → F) (t x : ℝ) : F :=
   (2 : ℝ)⁻¹ • (f (x + t) + f (x - t)) + (2 : ℝ)⁻¹ • ∫ y in x - t..x + t, g y
 
@@ -155,15 +173,16 @@ theorem dAlembert_zero_right (f : ℝ → F) (t x : ℝ) :
     dAlembert f 0 t x = (2 : ℝ)⁻¹ • (f (x + t) + f (x - t)) := by
   simp [dAlembert_def]
 
-/-- **The domain of dependence.** d'Alembert's formula at `(t, x)` only depends on the initial
-data on the interval between `x - t` and `x + t`. -/
+/-- *The domain of dependence.* d'Alembert's formula at $`(t, x)` only depends on the initial
+data on the interval between $`x - t` and $`x + t`. -/
 theorem dAlembert_congr {f' g' : ℝ → F} (hf : EqOn f f' (uIcc (x - t) (x + t)))
     (hg : EqOn g g' (uIcc (x - t) (x + t))) : dAlembert f g t x = dAlembert f' g' t x := by
   rw [dAlembert_def, dAlembert_def, hf right_mem_uIcc, hf left_mem_uIcc,
     integral_congr hg]
 
-/-- d'Alembert's formula as the superposition of the left-moving wave `(f + G) / 2` and the
-right-moving wave `(f - G) / 2`, where `G(z) = ∫_0^z g` is a primitive of the initial velocity. -/
+/-- d'Alembert's formula as the superposition of the left-moving wave $`(f + G) / 2` and the
+right-moving wave $`(f - G) / 2`, where $`G(z) = \int_0^z g` is a primitive of the initial velocity.
+-/
 theorem dAlembert_eq_add (hg : Continuous g) (t x : ℝ) :
     dAlembert f g t x = (2 : ℝ)⁻¹ • (f (x + t) + ∫ y in 0..x + t, g y) +
       (2 : ℝ)⁻¹ • (f (x - t) - ∫ y in 0..x - t, g y) := by
@@ -187,7 +206,7 @@ private theorem hasDerivAt_dAlembert [CompleteSpace F] (hf : Differentiable ℝ 
     t x
 
 /-- The time derivative of d'Alembert's formula:
-`∂ₜu(t, x) = (f'(x + t) + g(x + t)) / 2 - (f'(x - t) - g(x - t)) / 2`. -/
+$`\partial_t u(t, x) = (f'(x + t) + g(x + t)) / 2 - (f'(x - t) - g(x - t)) / 2`. -/
 theorem hasDerivAt_dAlembert_time [CompleteSpace F] (hf : Differentiable ℝ f) (hg : Continuous g)
     (t x : ℝ) :
     HasDerivAt (fun s ↦ dAlembert f g s x)
@@ -196,7 +215,7 @@ theorem hasDerivAt_dAlembert_time [CompleteSpace F] (hf : Differentiable ℝ f) 
   (hasDerivAt_dAlembert hf hg t x).1
 
 /-- The space derivative of d'Alembert's formula:
-`∂ₓu(t, x) = (f'(x + t) + g(x + t)) / 2 + (f'(x - t) - g(x - t)) / 2`. -/
+$`\partial_x u(t, x) = (f'(x + t) + g(x + t)) / 2 + (f'(x - t) - g(x - t)) / 2`. -/
 theorem hasDerivAt_dAlembert_space [CompleteSpace F] (hf : Differentiable ℝ f) (hg : Continuous g)
     (t x : ℝ) :
     HasDerivAt (dAlembert f g t)
@@ -212,8 +231,8 @@ theorem deriv_dAlembert_zero [CompleteSpace F] (hf : Differentiable ℝ f) (hg :
   rw [(hasDerivAt_dAlembert_time hf hg 0 x).deriv, add_zero, sub_zero]
   module
 
-/-- For `f` of class `C²` and `g` of class `C¹`, d'Alembert's formula is the superposition of two
-travelling waves of class `C²`. -/
+/-- For {lean}`f` of class $`C^2` and {lean}`g` of class $`C^1`, d'Alembert's formula is the
+superposition of two travelling waves of class $`C^2`. -/
 private theorem exists_contDiff_dAlembert_eq_add [CompleteSpace F] (hf : ContDiff ℝ 2 f)
     (hg : ContDiff ℝ 1 g) :
     ∃ A B : ℝ → F, ContDiff ℝ 2 A ∧ ContDiff ℝ 2 B ∧
@@ -226,7 +245,8 @@ private theorem exists_contDiff_dAlembert_eq_add [CompleteSpace F] (hf : ContDif
   exact ⟨_, _, (hf.add hG).const_smul _, (hf.sub hG).const_smul _,
     dAlembert_eq_add hg.continuous⟩
 
-/-- For `f` of class `C²` and `g` of class `C¹`, d'Alembert's formula is `C²` on space-time. -/
+/-- For {lean}`f` of class $`C^2` and {lean}`g` of class $`C^1`, d'Alembert's formula is $`C^2` on
+space-time. -/
 theorem contDiff_dAlembert [CompleteSpace F] (hf : ContDiff ℝ 2 f) (hg : ContDiff ℝ 1 g) :
     ContDiff ℝ 2 (uncurry (dAlembert f g)) := by
   obtain ⟨A, B, hA, hB, h⟩ := exists_contDiff_dAlembert_eq_add hf hg
@@ -235,8 +255,9 @@ theorem contDiff_dAlembert [CompleteSpace F] (hf : ContDiff ℝ 2 f) (hg : ContD
   rw [this]
   exact (hA.comp (contDiff_snd.add contDiff_fst)).add (hB.comp (contDiff_snd.sub contDiff_fst))
 
-/-- **d'Alembert's formula solves the wave equation.** For `f` of class `C²` and `g` of class
-`C¹`, `u = dAlembert f g` satisfies `∂ₜ²u = ∂ₓ²u` everywhere. -/
+/-- *d'Alembert's formula solves the wave equation.* For {lean}`f` of class $`C^2` and {lean}`g` of
+class $`C^1`, $`u = \operatorname{dAlembert}(f, g)` satisfies $`\partial_t^2 u = \partial_x^2 u`
+everywhere. -/
 theorem deriv_deriv_dAlembert [CompleteSpace F] (hf : ContDiff ℝ 2 f) (hg : ContDiff ℝ 1 g)
     (t x : ℝ) :
     deriv (fun s ↦ deriv (fun r ↦ dAlembert f g r x) s) t =
@@ -247,9 +268,9 @@ theorem deriv_deriv_dAlembert [CompleteSpace F] (hf : ContDiff ℝ 2 f) (hg : Co
   rw [this]
   exact deriv_deriv_comp_add_add_comp_sub hA hB t x
 
-/-- **A priori bound.** If `‖f‖ ≤ M` and `‖g‖ ≤ N` on the interval between `x - t` and `x + t`,
-then `‖dAlembert f g t x‖ ≤ M + |t| N`. The linear growth in `t` is attained by `f = 0` and a
-constant `g`. -/
+/-- *A priori bound.* If $`\|f\| \le M` and $`\|g\| \le N` on the interval between $`x - t` and
+$`x + t`, then {lean}`‖dAlembert f g t x‖ ≤ M + |t| * N`. The linear growth in {lean}`t` is attained
+by $`f = 0` and a constant {lean}`g`. -/
 theorem norm_dAlembert_le {M N : ℝ} (hf : ∀ y ∈ uIcc (x - t) (x + t), ‖f y‖ ≤ M)
     (hg : ∀ y ∈ uIcc (x - t) (x + t), ‖g y‖ ≤ N) : ‖dAlembert f g t x‖ ≤ M + |t| * N := by
   have hint : ‖∫ y in x - t..x + t, g y‖ ≤ N * |x + t - (x - t)| :=
@@ -269,11 +290,11 @@ theorem norm_dAlembert_le {M N : ℝ} (hf : ∀ y ∈ uIcc (x - t) (x + t), ‖f
         · exact habs ▸ hint
     _ = M + |t| * N := by ring
 
-/-- **No dispersion in one dimension.** If the initial displacement `f` vanishes outside
-`(-R, R)` and the initial velocity is zero, then from time `|t| ≥ R` on the solution contains an
-undamped copy of `f / 2` translated by `t`: `u(t, y + t) = f(y) / 2` for `|y| < R`. In
-particular, for every `|t| ≥ R` the supremum norm of `u(t, ·)` is at least half that of `f`: it
-does not decay as `|t| → ∞`. -/
+/-- *No dispersion in one dimension.* If the initial displacement {lean}`f` vanishes outside
+$`(-R, R)` and the initial velocity is zero, then from time $`|t| \ge R` on the solution contains an
+undamped copy of $`f / 2` translated by {lean}`t`: $`u(t, y + t) = f(y) / 2` for $`|y| < R`. In
+particular, for every $`|t| \ge R` the supremum norm of $`u(t, \cdot)` is at least half that of
+{lean}`f`: it does not decay as $`|t| \to \infty`. -/
 theorem dAlembert_zero_right_apply_add_of_abs_lt {R y : ℝ} (hf : ∀ z, R ≤ |z| → f z = 0)
     (ht : R ≤ |t|) (hy : |y| < R) : dAlembert f 0 t (y + t) = (2 : ℝ)⁻¹ • f y := by
   have h2t : R ≤ |y + t + t| := by
@@ -291,8 +312,10 @@ section Representation
 
 variable {u : ℝ → ℝ → F}
 
-/-- For a `C²` function `u` on space-time, `∂ₜ²u - ∂ₓ²u` at `(t, x)` is the difference of the
-second derivatives of `uncurry u` at `(t, x)` in the directions `(1, 0)` and `(0, 1)`. -/
+/-- For a $`C^2` function {lean}`u` on space-time, $`\partial_t^2 u - \partial_x^2 u` at $`(t, x)`
+is the difference of the second derivatives of {lean}`uncurry u` at $`(t, x)` in the directions
+$`(1, 0)` and $`(0, 1)`.
+-/
 theorem deriv_deriv_sub_deriv_deriv_eq_fderiv (hu : ContDiff ℝ 2 (uncurry u)) (t x : ℝ) :
     deriv (fun s ↦ deriv (fun r ↦ u r x) s) t - deriv (deriv (u t)) x =
       fderiv ℝ (fderiv ℝ (uncurry u)) (t, x) (1, 0) (1, 0) -
@@ -307,9 +330,9 @@ theorem deriv_deriv_sub_deriv_deriv_eq_fderiv (hu : ContDiff ℝ 2 (uncurry u)) 
   rw [ht, hx, (hasDerivAt_fderiv_apply_fst (hD _) _).deriv,
     (hasDerivAt_fderiv_apply_snd (hD _) _).deriv]
 
-/-- **The characteristic factorization.** For a `C²` solution of the wave equation,
-`w = ∂ₜu + ∂ₓu`, the derivative of `u` in the direction `(1, 1)`, is constant along the lines
-`x + t = const`: `w(t, x) = w(0, x + t)`. -/
+/-- *The characteristic factorization.* For a $`C^2` solution of the wave equation,
+$`w = \partial_t u + \partial_x u`, the derivative of {lean}`u` in the direction $`(1, 1)`, is
+constant along the lines $`x + t = \text{const}`: $`w(t, x) = w(0, x + t)`. -/
 private theorem fderiv_apply_one_one_eq (hu : ContDiff ℝ 2 (uncurry u))
     (hwave : ∀ t x, deriv (fun s ↦ deriv (fun r ↦ u r x) s) t = deriv (deriv (u t)) x)
     (t x : ℝ) :
@@ -343,10 +366,10 @@ private theorem fderiv_apply_one_one_eq (hu : ContDiff ℝ 2 (uncurry u))
 
 variable [CompleteSpace F]
 
-/-- **Representation of classical solutions.** Every `C²` solution `u` of the wave equation
-`∂ₜ²u = ∂ₓ²u` on the space-time plane is given by d'Alembert's formula in terms of its initial
-displacement `u(0, ·)` and initial velocity `∂ₜu(0, ·)`. No growth condition at infinity is
-assumed. -/
+/-- *Representation of classical solutions.* Every $`C^2` solution {lean}`u` of the wave equation
+$`\partial_t^2 u = \partial_x^2 u` on the space-time plane is given by d'Alembert's formula in terms
+of its initial displacement $`u(0, \cdot)` and initial velocity $`\partial_t u(0, \cdot)`. No growth
+condition at infinity is assumed. -/
 theorem eq_dAlembert_of_deriv_deriv_eq (hu : ContDiff ℝ 2 (uncurry u))
     (hwave : ∀ t x, deriv (fun s ↦ deriv (fun r ↦ u r x) s) t = deriv (deriv (u t)) x)
     (t x : ℝ) : u t x = dAlembert (u 0) (fun y ↦ deriv (fun s ↦ u s y) 0) t x := by
@@ -388,9 +411,9 @@ theorem eq_dAlembert_of_deriv_deriv_eq (hu : ContDiff ℝ 2 (uncurry u))
   rw [sub_eq_iff_eq_add.1 hFTC.symm, hcomp, dAlembert_def]
   module
 
-/-- **The domain of dependence.** Two `C²` solutions of the wave equation whose initial
-displacements and initial velocities agree on the interval between `x - t` and `x + t` agree at
-`(t, x)`. In other words, waves propagate with speed at most one. -/
+/-- *The domain of dependence.* Two $`C^2` solutions of the wave equation whose initial
+displacements and initial velocities agree on the interval between $`x - t` and $`x + t` agree at
+$`(t, x)`. In other words, waves propagate with speed at most one. -/
 theorem eq_of_deriv_deriv_eq_of_eqOn_initial {v : ℝ → ℝ → F} (hu : ContDiff ℝ 2 (uncurry u))
     (hv : ContDiff ℝ 2 (uncurry v))
     (hwu : ∀ t x, deriv (fun s ↦ deriv (fun r ↦ u r x) s) t = deriv (deriv (u t)) x)
@@ -401,7 +424,7 @@ theorem eq_of_deriv_deriv_eq_of_eqOn_initial {v : ℝ → ℝ → F} (hu : ContD
   rw [eq_dAlembert_of_deriv_deriv_eq hu hwu, eq_dAlembert_of_deriv_deriv_eq hv hwv,
     dAlembert_congr h0 h1]
 
-/-- **Uniqueness for the Cauchy problem.** Two `C²` solutions of the wave equation on the
+/-- *Uniqueness for the Cauchy problem.* Two $`C^2` solutions of the wave equation on the
 space-time plane with the same initial displacement and the same initial velocity are equal. -/
 theorem eq_of_deriv_deriv_eq_of_eq_initial {v : ℝ → ℝ → F} (hu : ContDiff ℝ 2 (uncurry u))
     (hv : ContDiff ℝ 2 (uncurry v))
@@ -419,10 +442,11 @@ section Energy
 
 variable {H : Type*} [NormedAddCommGroup H] [InnerProductSpace ℝ H]
 
-/-- The energy of the superposition `A(x + t) + B(x - t)` of two travelling waves, written in terms
-of the profiles `A'`, `B'` of their derivatives, with `A'` a.e. strongly measurable: since
-`∂ₜu = A'(x + t) - B'(x - t)` and `∂ₓu = A'(x + t) + B'(x - t)`, it equals
-`2 ∫ ‖A'‖² + 2 ∫ ‖B'‖²` and does not depend on `t`. -/
+/-- The energy of the superposition $`A(x + t) + B(x - t)` of two travelling waves, written in terms
+of the profiles {lean}`A'`, {lean}`B'` of their derivatives, with {lean}`A'` a.e. strongly
+measurable: since $`\partial_t u = A'(x + t) - B'(x - t)` and
+$`\partial_x u = A'(x + t) + B'(x - t)`, it equals $`2 \int \|A'\|^2 + 2 \int \|B'\|^2` and does not
+depend on {lean}`t`. -/
 theorem lintegral_enorm_sub_sq_add_enorm_add_sq {A' B' : ℝ → H} (hA : AEStronglyMeasurable A')
     (t : ℝ) :
     ∫⁻ x, (‖A' (x + t) - B' (x - t)‖ₑ ^ 2 + ‖A' (x + t) + B' (x - t)‖ₑ ^ 2) =
@@ -433,9 +457,10 @@ theorem lintegral_enorm_sub_sq_add_enorm_add_sq {A' B' : ℝ → H} (hA : AEStro
     lintegral_add_right_eq_self (fun z ↦ ‖A' z‖ₑ ^ 2),
     lintegral_sub_right_eq_self (fun z ↦ ‖B' z‖ₑ ^ 2)]
 
-/-- **Conservation of energy.** For a `C²` solution `u` of the wave equation with values in a
-real Hilbert space, the energy `∫ ‖∂ₜu(t, x)‖² + ‖∂ₓu(t, x)‖² dx` is independent of `t`. The
-identity holds in `ℝ≥0∞`, so solutions of infinite energy are included. -/
+/-- *Conservation of energy.* For a $`C^2` solution {lean}`u` of the wave equation with values in a
+real Hilbert space, the energy $`\int \|\partial_t u(t, x)\|^2 + \|\partial_x u(t, x)\|^2 \, dx` is
+independent of {lean}`t`. The identity holds in $`\mathbb{R}\ge0\infty`, so solutions of infinite
+energy are included. -/
 theorem lintegral_enorm_deriv_sq_add_enorm_deriv_sq_eq [CompleteSpace H] {u : ℝ → ℝ → H}
     (hu : ContDiff ℝ 2 (uncurry u))
     (hwave : ∀ t x, deriv (fun s ↦ deriv (fun r ↦ u r x) s) t = deriv (deriv (u t)) x)

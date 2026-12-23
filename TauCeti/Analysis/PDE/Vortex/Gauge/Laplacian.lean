@@ -18,88 +18,96 @@ import TauCeti.Analysis.Sobolev.BesselPotential.Basic
 import TauCeti.Analysis.Sobolev.BesselPotential.Embedding
 import TauCeti.Analysis.Sobolev.WeakDeriv.Laplacian
 import TauCeti.MeasureTheory.Measure.Restrict
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The gauge Laplacian of a framed plane vortex field on the Sobolev scale
 
-At a plane vortex field `x = (b₁, b₂, p, q)`, with section `α = 2 (p + i q)`, the infinitesimal
-gauge action `d₀ = TauCeti.Vortex.gaugeDirection x` and its formal adjoint
-`d₀* = TauCeti.Vortex.gaugeAdjoint x` compose to the **gauge Laplacian**
+At a plane vortex field $`x = (b_1, b_2, p, q)`, with section $`\alpha = 2 (p + i q)`, the
+infinitesimal gauge action {forward_lean}`d₀ = TauCeti.Vortex.gaugeDirection x` and its formal
+adjoint $`d_0^* =` {forward_lean}`TauCeti.Vortex.gaugeAdjoint x` compose to the *gauge Laplacian*
 
-`d₀* d₀ f = -Δf + (p² + q²) f = -Δf + (|α|² / 4) f`
+$`d_0^* d_0 f = -\Delta f + (p^2 + q^2) f = -\Delta f + (|\alpha|^2 / 4) f`
 
-(`TauCeti.Vortex.gaugeAdjoint_gaugeDirection`), a Schrödinger operator. Accordingly `u` is a weak
-solution of `d₀* d₀ u = g`, that is `∫ u · d₀* d₀ φ = ∫ g φ` for every compactly supported smooth
-`φ`, exactly when `∫ u (-Δφ + (p² + q²) φ) = ∫ g φ` for every such `φ`
-(`TauCeti.Vortex.integral_mul_gaugeAdjoint_gaugeDirection`), so the results of
-`TauCeti.Analysis.PDE.Schrodinger.Stationary` apply.
+({name}`TauCeti.Vortex.gaugeAdjoint_gaugeDirection`), a Schrödinger operator. Accordingly $`u` is a
+weak solution of $`d_0^* d_0 u = g`, that is $`\int u \cdot d_0^* d_0 \varphi = \int g \varphi` for
+every compactly supported smooth $`\varphi`, exactly when
+$`\int u (-\Delta\varphi + (p^2 + q^2) \varphi) = \int g \varphi` for every such $`\varphi`
+({forward}`TauCeti.Vortex.integral_mul_gaugeAdjoint_gaugeDirection`), so the results of
+{module}`TauCeti.Analysis.PDE.Schrodinger.Stationary` apply.
 
-The potential `p² + q²` vanishes at the zeros of `α`, but for a continuous field of the affine
-space `A_m^s = x_m + H^s`, `s > 1`, it tends to `1 / 4` at infinity
-(`TauCeti.Vortex.tendsto_normSq_of_mem_framedFieldSpace`). This file proves that, whenever
-`x` is a continuous field of `A_m^k` with `j ≤ k` and `k ≥ 2`, for every `g ∈ H^j(ℂ)` the
-equation `d₀* d₀ u = g` has a weak solution in `L²(ℂ)` which is unique up to null sets and lies
-in `H^(j+2)(ℂ)`.
+The potential $`p^2 + q^2` vanishes at the zeros of $`\alpha`, but for a continuous field of the
+affine space $`A_m^s = x_m + H^s`, $`s > 1`, it tends to $`1 / 4` at infinity
+({name}`TauCeti.Vortex.tendsto_normSq_of_mem_framedFieldSpace`). This file proves that, whenever
+$`x` is a continuous field of $`A_m^k` with $`j \le k` and $`k \ge 2`, for every
+$`g \in H^j(\mathbb{C})` the equation $`d_0^* d_0 u = g` has a weak solution in $`L^2(\mathbb{C})`
+which is unique up to null sets and lies in $`H^{j+2}(\mathbb{C})`.
 
-* Uniqueness (`TauCeti.Vortex.ae_eq_of_integral_mul_gaugeAdjoint_gaugeDirection_eq`): two weak
-  solutions in `L²(ℂ)` agree almost everywhere, by the coercivity of the gauge Laplacian on
-  `H¹(ℂ)` (`TauCeti.ae_eq_of_integral_mul_neg_laplacian_add_mul_eq`).
+* Uniqueness ({forward}`TauCeti.Vortex.ae_eq_of_integral_mul_gaugeAdjoint_gaugeDirection_eq`): two
+  weak solutions in $`L^2(\mathbb{C})` agree almost everywhere, by the coercivity of the gauge
+  Laplacian on $`H^1(\mathbb{C})` ({name}`TauCeti.ae_eq_of_integral_mul_neg_laplacian_add_mul_eq`).
 * Regularity
-  (`TauCeti.Vortex.mem_realSobolevFunctions_of_integral_mul_gaugeAdjoint_gaugeDirection_eq`): a
-  weak solution in `L²(ℂ)` with `g ∈ H^j(ℂ)` lies in `H^(j+2)(ℂ)`. The first step only uses that the
-  potential is bounded. After that, multiplication by the coordinates `p, q` of a field of `A_m^k`
-  preserves `H^n(ℂ)` for `1 < n ≤ k`
-  (`TauCeti.Vortex.mul_mem_realSobolevFunctions_of_mem_framedFieldSpace`), so the potential term
-  is as regular as the solution
-  (`TauCeti.Vortex.sq_add_sq_mul_mem_realSobolevFunctions_of_mem_framedFieldSpace`), and the
-  resolvent of the Laplacian gains two derivatives at each
-  step (`TauCeti.mem_realSobolevFunctions_add_two_of_integral_mul_neg_laplacian_add_mul_eq`).
+  ({forward}`TauCeti.Vortex.mem_realSobolevFunctions_of_integral_mul_gaugeAdjoint_gaugeDirection_eq`):
+  a weak solution in $`L^2(\mathbb{C})` with $`g \in H^j(\mathbb{C})` lies in
+  $`H^{j+2}(\mathbb{C})`. The first step only uses that the potential is bounded. After that,
+  multiplication by the coordinates $`p, q` of a field of $`A_m^k` preserves $`H^n(\mathbb{C})` for
+  $`1 < n \le k` ({name}`TauCeti.Vortex.mul_mem_realSobolevFunctions_of_mem_framedFieldSpace`), so
+  the potential term is as regular as the solution
+  ({forward}`TauCeti.Vortex.sq_add_sq_mul_mem_realSobolevFunctions_of_mem_framedFieldSpace`), and
+  the resolvent of the Laplacian gains two derivatives at each step
+  ({name}`TauCeti.mem_realSobolevFunctions_add_two_of_integral_mul_neg_laplacian_add_mul_eq`).
 * Existence
-  (`TauCeti.Vortex.exists_mem_realSobolevFunctions_integral_mul_gaugeAdjoint_gaugeDirection_eq`):
-  for every `g ∈ H^j(ℂ)` there is a weak solution `u ∈ H^(j+2)(ℂ)`, by the existence of an `H²`
-  weak solution of the Schrödinger equation
-  (`TauCeti.exists_mem_realSobolevFunctions_two_integral_mul_neg_laplacian_add_mul_eq`) and the
-  regularity above.
-* Classical solutions
-  (`TauCeti.Vortex.gaugeAdjoint_gaugeDirection_eq_of_integral_mul_eq`): a `C²` weak solution with
-  continuous `g` solves `d₀* d₀ u = g` at every point. A `C²` solution of `d₀* d₀ u = 0` tending to
-  zero at infinity vanishes, at any field
-  (`TauCeti.Vortex.eq_zero_of_gaugeAdjoint_gaugeDirection_eq_zero`), since `Δu = (p² + q²) u` gives
-  `u Δu ≥ 0` and the weak maximum principle applies. So two such `C²` phases with the same
-  `d₀* d₀` are equal (`TauCeti.Vortex.eq_of_gaugeAdjoint_gaugeDirection_eq`).
+  ({forward}`TauCeti.Vortex.exists_mem_realSobolevFunctions_integral_mul_gaugeAdjoint_gaugeDirection_eq`):
+  for every $`g \in H^j(\mathbb{C})` there is a weak solution $`u \in H^{j+2}(\mathbb{C})`, by the
+  existence of an $`H^2` weak solution of the Schrödinger equation
+  ({name}`TauCeti.exists_mem_realSobolevFunctions_two_integral_mul_neg_laplacian_add_mul_eq`) and
+  the regularity above.
+* Classical solutions ({forward}`TauCeti.Vortex.gaugeAdjoint_gaugeDirection_eq_of_integral_mul_eq`):
+  a $`C^2` weak solution with continuous $`g` solves $`d_0^* d_0 u = g` at every point. A $`C^2`
+  solution of $`d_0^* d_0 u = 0` tending to zero at infinity vanishes, at any field
+  ({forward}`TauCeti.Vortex.eq_zero_of_gaugeAdjoint_gaugeDirection_eq_zero`), since
+  $`\Delta u = (p^2 + q^2) u` gives $`u \Delta u \ge 0` and the weak maximum principle applies. So
+  two such $`C^2` phases with the same $`d_0^* d_0` are equal
+  ({forward}`TauCeti.Vortex.eq_of_gaugeAdjoint_gaugeDirection_eq`).
 
-For `j = k - 1` this gives unique weak solvability of `d₀* d₀ u = g` with an `H^(k+1)(ℂ)`
-solution for every `g ∈ H^(k-1)(ℂ)`, at a continuous field `x₀` of `A_m^k`.
+For $`j = k - 1` this gives unique weak solvability of $`d_0^* d_0 u = g` with an
+$`H^{k+1}(\mathbb{C})` solution for every $`g \in H^{k-1}(\mathbb{C})`, at a continuous field $`x_0`
+of $`A_m^k`.
 
 These statements concern weak solutions as functions. On the completed Sobolev spaces
-`W^{n,2}(ℂ) = H^n(ℂ)` (`TauCeti.Wkp`, identified with `H^n` by Calderón's theorem
-`MeasureTheory.Lp.memSobolev_natCast_iff_exists_wkp_value_eq`) they assemble into a bounded
-operator with bounded inverse. With the weak Laplacian `TauCeti.Wkp.laplacianL`, the gauge
-Laplacian `-Δ + (p² + q²)` is a continuous linear isomorphism
+$`W^{n,2}(\mathbb{C}) = H^n(\mathbb{C})` ({name}`TauCeti.Wkp`, identified with $`H^n` by Calderón's
+theorem {name}`MeasureTheory.Lp.memSobolev_natCast_iff_exists_wkp_value_eq`) they assemble into a
+bounded operator with bounded inverse. With the weak Laplacian {name}`TauCeti.Wkp.laplacianL`, the
+gauge Laplacian $`-\Delta + (p^2 + q^2)` is a continuous linear isomorphism
 
-`TauCeti.Vortex.sobolevGaugeLaplacianEquiv : W^{j+2,2}(ℂ) ≃L[ℝ] W^{j,2}(ℂ)`
+{forward}`TauCeti.Vortex.sobolevGaugeLaplacianEquiv`
+$`\colon W^{j+2,2}(\mathbb{C}) \simeq_{L[\mathbb{R}]} W^{j,2}(\mathbb{C})`
 
-for every `j ≤ k`. It is well defined because multiplication by the potential maps
-`W^{j+2,2}(ℂ)` into `W^{j,2}(ℂ)`, and it is characterized by the weak equation
-`∫ w · d₀* d₀ φ = ∫ (d₀* d₀ w) φ` (`TauCeti.Vortex.sobolevGaugeLaplacianEquiv_eq_iff`). Its graph
-is closed, because integration against a fixed square-integrable function is continuous on
-`W^{n,2}(ℂ)`, so it is bounded by the closed graph theorem; uniqueness and existence above make it
-bijective, and the open mapping theorem bounds its inverse, which solves the weak equation
-(`TauCeti.Vortex.sobolevGaugeLaplacianEquiv_symm_apply_eq_iff`). For `j = k - 1` this is the
-analytic input for the invertibility of the linearization at the identity of the Coulomb gauge
-condition
-`d₀* (u · x₀ - x₀) = 0`, as a map `H^(k+1)(ℂ) → H^(k-1)(ℂ)`, for the action of the Sobolev framed
-gauge group `G_(k+1)` (`TauCeti.Vortex.sobolevGaugeGroup`) on `A_m^k`: the input of the
-implicit function theorem for the gauge slice. Read through the identification
-`TauCeti.Wkp.toRealSubmodule` of `W^{n,2}(ℂ)` with the real elements of the Bessel-potential space
-`H^n(ℂ)`, the same operator is the isomorphism `TauCeti.Vortex.realGaugeLaplacian` between the real
-elements of `H^(j+2)(ℂ)` and of `H^j(ℂ)` (`TauCeti.Vortex.realGaugeLaplacian_apply`), determined
-by the same weak equation for continuous representatives
-(`TauCeti.Vortex.realGaugeLaplacian_eq_iff`, `TauCeti.Vortex.realGaugeLaplacian_symm_apply_eq_iff`).
+for every $`j \le k`. It is well defined because multiplication by the potential maps
+$`W^{j+2,2}(\mathbb{C})` into $`W^{j,2}(\mathbb{C})`, and it is characterized by the weak equation
+$`\int w \cdot d_0^* d_0 \varphi = \int (d_0^* d_0 w) \varphi`
+({forward}`TauCeti.Vortex.sobolevGaugeLaplacianEquiv_eq_iff`). Its graph is closed, because
+integration against a fixed square-integrable function is continuous on $`W^{n,2}(\mathbb{C})`, so
+it is bounded by the closed graph theorem; uniqueness and existence above make it bijective, and the
+open mapping theorem bounds its inverse, which solves the weak equation
+({forward}`TauCeti.Vortex.sobolevGaugeLaplacianEquiv_symm_apply_eq_iff`). For $`j = k - 1` this is
+the analytic input for the invertibility of the linearization at the identity of the Coulomb gauge
+condition $`d_0^* (u \cdot x_0 - x_0) = 0`, as a map $`H^{k+1}(\mathbb{C}) \to H^{k-1}(\mathbb{C})`,
+for the action of the Sobolev framed gauge group $`G_{k+1}`
+({name (scope := "TauCeti.Analysis.PDE.Vortex.FramedGauge.Sobolev")}`TauCeti.Vortex.sobolevGaugeGroup`)
+on $`A_m^k`: the input of the implicit function theorem for the gauge slice. Read through the
+identification {name}`TauCeti.Wkp.toRealSubmodule` of $`W^{n,2}(\mathbb{C})` with the real elements
+of the Bessel-potential space $`H^n(\mathbb{C})`, the same operator is the isomorphism
+{forward}`TauCeti.Vortex.realGaugeLaplacian` between the real elements of $`H^{j+2}(\mathbb{C})` and
+of $`H^j(\mathbb{C})` ({forward}`TauCeti.Vortex.realGaugeLaplacian_apply`), determined by the same
+weak equation for continuous representatives ({forward}`TauCeti.Vortex.realGaugeLaplacian_eq_iff`,
+{forward}`TauCeti.Vortex.realGaugeLaplacian_symm_apply_eq_iff`).
 
 ## References
 
-* A. Jaffe and C. H. Taubes, *Vortices and Monopoles*, Progress in Physics 2, Birkhäuser, 1980,
+* A. Jaffe and C. H. Taubes, _Vortices and Monopoles_, Progress in Physics 2, Birkhäuser, 1980,
   Chapter III.
 -/
 
@@ -114,8 +122,8 @@ open scoped Laplacian ContDiff Distributions
 
 variable {f : ContDiffBump (0 : ℝ)} {m : ℕ} {x : ℂ → EuclideanSpace ℝ (Fin 4)}
 
-/-- At a field of `A_m^n`, `n > 1`, multiplication by the potential `p² + q²` of the gauge
-Laplacian preserves `H^n(ℂ)`. -/
+/-- At a field of $`A_m^n`, $`n > 1`, multiplication by the potential $`p^2 + q^2` of the gauge
+Laplacian preserves $`H^n(\mathbb{C})`. -/
 theorem sq_add_sq_mul_mem_realSobolevFunctions_of_mem_framedFieldSpace {n : ℕ} (hn : 1 < n)
     (hx : x ∈ framedFieldSpace f m n) {u : ℂ → ℝ} (hu : u ∈ realSobolevFunctions ℂ n 2) :
     (fun z ↦ (x z 2 ^ 2 + x z 3 ^ 2) * u z) ∈ realSobolevFunctions ℂ n 2 := by
@@ -128,17 +136,20 @@ theorem sq_add_sq_mul_mem_realSobolevFunctions_of_mem_framedFieldSpace {n : ℕ}
   simp only [Pi.add_apply]
   ring
 
-/-- **The gauge Laplacian is a Schrödinger operator.** Testing a function `u` against the gauge
-Laplacian `d₀* d₀ φ` of a `C²` function `φ` is testing it against `-Δφ + (p² + q²) φ`. -/
+/-- *The gauge Laplacian is a Schrödinger operator.* Testing a function {lean}`u` against the gauge
+Laplacian $`d_0^* d_0 \varphi` of a $`C^2` function {lean}`φ` is testing it against
+$`-\Delta\varphi + (p^2 + q^2) \varphi`. -/
 theorem integral_mul_gaugeAdjoint_gaugeDirection {u φ : ℂ → ℝ} (hφ : ContDiff ℝ 2 φ) :
     ∫ z, u z * gaugeAdjoint x (gaugeDirection x φ) z =
       ∫ z, u z * (-Δ φ z + (x z 2 ^ 2 + x z 3 ^ 2) * φ z) :=
   integral_congr_ae (Eventually.of_forall fun z ↦ by
     simp only [gaugeAdjoint_gaugeDirection x hφ.contDiffAt])
 
-/-- **Uniqueness for the gauge Laplacian.** At a continuous field of `A_m^s`, `s > 1`, two
-functions `u₁, u₂ ∈ L²(ℂ)` with `d₀* d₀ u₁ = d₀* d₀ u₂ = g` weakly, that is
-`∫ uᵢ · d₀* d₀ φ = ∫ g φ` for every compactly supported smooth `φ`, agree almost everywhere. -/
+/-- *Uniqueness for the gauge Laplacian.* At a continuous field of $`A_m^s`, $`s > 1`, two functions
+$`u_1, u_2 \in L^2(\mathbb{C})` with $`d_0^* d_0 u_1 = d_0^* d_0 u_2 = g` weakly, that is
+$`\int u_i \cdot d_0^* d_0 \varphi = \int g \varphi` for every compactly supported smooth
+$`\varphi`, agree almost everywhere.
+-/
 theorem ae_eq_of_integral_mul_gaugeAdjoint_gaugeDirection_eq {s : ℝ} (hs : 1 < s)
     (hx : x ∈ framedFieldSpace f m s) (hcont : Continuous x) {u₁ u₂ g : ℂ → ℝ}
     (hu₁ : MemLp u₁ 2 (volume : Measure ℂ)) (hu₂ : MemLp u₂ 2 (volume : Measure ℂ))
@@ -156,9 +167,9 @@ theorem ae_eq_of_integral_mul_gaugeAdjoint_gaugeDirection_eq {s : ℝ} (hs : 1 <
     (fun φ hφ hc ↦ by rw [← integral_mul_gaugeAdjoint_gaugeDirection (hφ.of_le (by simp)),
       hw₂ φ hφ hc])
 
-/-- **Elliptic regularity for the gauge Laplacian.** Let `x` be a continuous field of `A_m^k`,
-`k ≥ 2`, and `j ≤ k`. A function `u ∈ L²(ℂ)` with `d₀* d₀ u = g` weakly, for some
-`g ∈ H^j(ℂ)`, lies in `H^(j+2)(ℂ)`. -/
+/-- *Elliptic regularity for the gauge Laplacian.* Let {lean}`x` be a continuous field of $`A_m^k`,
+$`k \ge 2`, and $`j \le k`. A function $`u \in L^2(\mathbb{C})` with $`d_0^* d_0 u = g` weakly, for
+some $`g \in H^j(\mathbb{C})`, lies in $`H^{j+2}(\mathbb{C})`. -/
 theorem mem_realSobolevFunctions_of_integral_mul_gaugeAdjoint_gaugeDirection_eq {k j : ℕ}
     (hk : 1 < k) (hjk : j ≤ k) (hx : x ∈ framedFieldSpace f m k) (hcont : Continuous x)
     {u g : ℂ → ℝ} (hu : MemLp u 2 (volume : Measure ℂ)) (hg : g ∈ realSobolevFunctions ℂ j 2)
@@ -201,11 +212,12 @@ theorem mem_realSobolevFunctions_of_integral_mul_gaugeAdjoint_gaugeDirection_eq 
     exact_mod_cast mem_realSobolevFunctions_add_two_of_integral_mul_neg_laplacian_add_mul_eq hun
       hVu hgn heq
 
-/-- **Existence for the gauge Laplacian.** Let `x` be a continuous field of `A_m^k`, `k ≥ 2`,
-and `j ≤ k`. For every `g ∈ H^j(ℂ)` there is `u ∈ H^(j+2)(ℂ)` with `d₀* d₀ u = g` weakly:
-`∫ u · d₀* d₀ φ = ∫ g φ` for every compactly supported `C²` function `φ`. By
-`TauCeti.Vortex.ae_eq_of_integral_mul_gaugeAdjoint_gaugeDirection_eq` it is unique up to null
-sets, even among weak solutions in `L²(ℂ)`. -/
+/-- *Existence for the gauge Laplacian.* Let {lean}`x` be a continuous field of $`A_m^k`,
+$`k \ge 2`, and $`j \le k`. For every $`g \in H^j(\mathbb{C})` there is $`u \in H^{j+2}(\mathbb{C})`
+with $`d_0^* d_0 u = g` weakly: $`\int u \cdot d_0^* d_0 \varphi = \int g \varphi` for every
+compactly supported $`C^2` function $`\varphi`. By
+{name}`TauCeti.Vortex.ae_eq_of_integral_mul_gaugeAdjoint_gaugeDirection_eq` it is unique up to null
+sets, even among weak solutions in $`L^2(\mathbb{C})`. -/
 theorem exists_mem_realSobolevFunctions_integral_mul_gaugeAdjoint_gaugeDirection_eq {k j : ℕ}
     (hk : 1 < k) (hjk : j ≤ k) (hx : x ∈ framedFieldSpace f m k) (hcont : Continuous x)
     {g : ℂ → ℝ} (hg : g ∈ realSobolevFunctions ℂ j 2) :
@@ -222,9 +234,9 @@ theorem exists_mem_realSobolevFunctions_integral_mul_gaugeAdjoint_gaugeDirection
     hcont (memLp_of_mem_realSobolevFunctions hu) hg fun φ hφ hc ↦ hweak φ (hφ.of_le (by simp)) hc,
     hweak⟩
 
-/-- **No nonzero decaying infinitesimal gauge transformation is Coulomb.** At any field `x`, a
-`C²` phase `u` tending to zero at infinity with `d₀* d₀ u = 0` vanishes: the equation reads
-`Δu = (p² + q²) u`, so `u Δu ≥ 0`. -/
+/-- *No nonzero decaying infinitesimal gauge transformation is Coulomb.* At any field {lean}`x`, a
+$`C^2` phase {lean}`u` tending to zero at infinity with $`d_0^* d_0 u = 0` vanishes: the equation
+reads $`\Delta u = (p^2 + q^2) u`, so $`u \Delta u \ge 0`. -/
 theorem eq_zero_of_gaugeAdjoint_gaugeDirection_eq_zero (x : ℂ → EuclideanSpace ℝ (Fin 4))
     {u : ℂ → ℝ} (hu : ContDiff ℝ 2 u) (hlim : Tendsto u (cocompact ℂ) (𝓝 0))
     (h : ∀ z, gaugeAdjoint x (gaugeDirection x u) z = 0) : u = 0 := by
@@ -235,8 +247,8 @@ theorem eq_zero_of_gaugeAdjoint_gaugeDirection_eq_zero (x : ℂ → EuclideanSpa
   rw [hΔ, show u z * ((x z 2 ^ 2 + x z 3 ^ 2) * u z) = (x z 2 ^ 2 + x z 3 ^ 2) * u z ^ 2 by ring]
   positivity
 
-/-- **Uniqueness for the gauge Laplacian among decaying phases.** At any field `x`, two `C²` phases
-tending to zero at infinity with the same `d₀* d₀` are equal. -/
+/-- *Uniqueness for the gauge Laplacian among decaying phases.* At any field {lean}`x`, two $`C^2`
+phases tending to zero at infinity with the same $`d_0^* d_0` are equal. -/
 theorem eq_of_gaugeAdjoint_gaugeDirection_eq (x : ℂ → EuclideanSpace ℝ (Fin 4)) {u₁ u₂ : ℂ → ℝ}
     (hu₁ : ContDiff ℝ 2 u₁) (hu₂ : ContDiff ℝ 2 u₂) (h₁ : Tendsto u₁ (cocompact ℂ) (𝓝 0))
     (h₂ : Tendsto u₂ (cocompact ℂ) (𝓝 0))
@@ -251,9 +263,9 @@ theorem eq_of_gaugeAdjoint_gaugeDirection_eq (x : ℂ → EuclideanSpace ℝ (Fi
     hu₁.contDiffAt.laplacian_sub hu₂.contDiffAt, Pi.sub_apply]
   linear_combination -h₁z + h₂z + h z
 
-/-- **`C²` weak solutions of the gauge Laplacian are classical.** At a continuous field `x`, a `C²`
-phase `u` with `d₀* d₀ u = g` weakly, for a continuous `g`, satisfies `d₀* d₀ u = g` at every
-point. -/
+/-- *$`C^2` weak solutions of the gauge Laplacian are classical.* At a continuous field {lean}`x`, a
+$`C^2` phase {lean}`u` with $`d_0^* d_0 u = g` weakly, for a continuous {lean}`g`, satisfies
+$`d_0^* d_0 u = g` at every point. -/
 theorem gaugeAdjoint_gaugeDirection_eq_of_integral_mul_eq (hx : Continuous x) {u g : ℂ → ℝ}
     (hu : ContDiff ℝ 2 u) (hg : Continuous g)
     (hw : ∀ φ : ℂ → ℝ, ContDiff ℝ ∞ φ → HasCompactSupport φ →
@@ -285,8 +297,8 @@ section Isomorphism
 
 open TopologicalSpace
 
-/-- An element of `W^{n,2}(ℂ)` is determined by its integrals against smooth compactly supported
-functions. -/
+/-- An element of $`W^{n,2}(\mathbb{C})` is determined by its integrals against smooth compactly
+supported functions. -/
 private theorem wkp_eq_of_forall_integral_value_mul_eq {n : ℕ}
     {g g' : Wkp (volume : Measure ℂ) ⊤ 2 n}
     (h : ∀ φ : ℂ → ℝ, ContDiff ℝ ∞ φ → HasCompactSupport φ →
@@ -294,7 +306,8 @@ private theorem wkp_eq_of_forall_integral_value_mul_eq {n : ℕ}
   Wkp.ext_of_forall_integral_smul_value_eq fun φ ↦ by
     simpa only [smul_eq_mul, mul_comm (φ _)] using h φ φ.contDiff φ.hasCompactSupport
 
-/-- Integration against a fixed square-integrable function is continuous on `W^{n,2}(ℂ)`. -/
+/-- Integration against a fixed square-integrable function is continuous on $`W^{n,2}(\mathbb{C})`.
+-/
 private theorem tendsto_integral_wkp_value_mul {n : ℕ} {ψ : ℂ → ℝ} (hψ : MemLp ψ 2 volume)
     {w : ℕ → Wkp (volume : Measure ℂ) ⊤ 2 n} {w₀ : Wkp (volume : Measure ℂ) ⊤ 2 n}
     (h : Tendsto w atTop (𝓝 w₀)) :
@@ -305,8 +318,8 @@ private theorem tendsto_integral_wkp_value_mul {n : ℕ} {ψ : ℂ → ℝ} (hψ
 
 variable {k j : ℕ}
 
-/-- At a field of `A_m^k` and for `j ≤ k`, the product of `w ∈ W^{j+2,2}(ℂ)` with the potential
-`p² + q²` of the gauge Laplacian lies in `W^{j,2}(ℂ)`. -/
+/-- At a field of $`A_m^k` and for $`j \le k`, the product of $`w \in W^{j+2,2}(\mathbb{C})` with
+the potential $`p^2 + q^2` of the gauge Laplacian lies in $`W^{j,2}(\mathbb{C})`. -/
 private theorem exists_wkp_value_ae_eq_sq_add_sq_mul (hk : 1 < k) (hjk : j ≤ k)
     (hx : x ∈ framedFieldSpace f m k) (w : Wkp (volume : Measure ℂ) ⊤ 2 (j + 2)) :
     ∃ g : Wkp (volume : Measure ℂ) ⊤ 2 j, (Wkp.value j g : ℂ → ℝ) =ᵐ[volume]
@@ -323,8 +336,8 @@ private theorem exists_wkp_value_ae_eq_sq_add_sq_mul (hk : 1 < k) (hjk : j ≤ k
     (by exact_mod_cast (by omega : j ≤ N))
     (sq_add_sq_mul_mem_realSobolevFunctions_of_mem_framedFieldSpace (by omega) hxN hwN)
 
-/-- Multiplication by the potential `p² + q²` of the gauge Laplacian, as a linear map
-`W^{j+2,2}(ℂ) → W^{j,2}(ℂ)`. -/
+/-- Multiplication by the potential $`p^2 + q^2` of the gauge Laplacian, as a linear map
+$`W^{j+2,2}(\mathbb{C}) \to W^{j,2}(\mathbb{C})`. -/
 private noncomputable def sqAddSqMul (hk : 1 < k) (hjk : j ≤ k)
     (hx : x ∈ framedFieldSpace f m k) :
     Wkp (volume : Measure ℂ) ⊤ 2 (j + 2) →ₗ[ℝ] Wkp (volume : Measure ℂ) ⊤ 2 j where
@@ -357,7 +370,8 @@ private theorem sqAddSqMul_ae (hk : 1 < k) (hjk : j ≤ k) (hx : x ∈ framedFie
       fun z ↦ (x z 2 ^ 2 + x z 3 ^ 2) * Wkp.value (j + 2) w z :=
   (exists_wkp_value_ae_eq_sq_add_sq_mul hk hjk hx w).choose_spec
 
-/-- The gauge Laplacian `-Δ + (p² + q²)` as a linear map `W^{j+2,2}(ℂ) → W^{j,2}(ℂ)`. -/
+/-- The gauge Laplacian $`-\Delta + (p^2 + q^2)` as a linear map
+$`W^{j+2,2}(\mathbb{C}) \to W^{j,2}(\mathbb{C})`. -/
 private noncomputable def gaugeLaplacianₗ (hk : 1 < k) (hjk : j ≤ k)
     (hx : x ∈ framedFieldSpace f m k) :
     Wkp (volume : Measure ℂ) ⊤ 2 (j + 2) →ₗ[ℝ] Wkp (volume : Measure ℂ) ⊤ 2 j :=
@@ -376,7 +390,7 @@ private theorem gaugeLaplacianₗ_ae (hk : 1 < k) (hjk : j ≤ k) (hx : x ∈ fr
   filter_upwards [h₁, h₂, sqAddSqMul_ae hk hjk hx w] with z e₁ e₂ e₃
   rw [e₁, Pi.add_apply, e₂, Pi.neg_apply, e₃]
 
-/-- The weak equation of the gauge Laplacian on `W^{j+2,2}(ℂ)`. -/
+/-- The weak equation of the gauge Laplacian on $`W^{j+2,2}(\mathbb{C})`. -/
 private theorem integral_value_mul_gaugeAdjoint_gaugeDirection_eq_gaugeLaplacianₗ (hk : 1 < k)
     (hjk : j ≤ k) (hx : x ∈ framedFieldSpace f m k) (hcont : Continuous x)
     (w : Wkp (volume : Measure ℂ) ⊤ 2 (j + 2)) {φ : ℂ → ℝ} (hφ : ContDiff ℝ ∞ φ)
@@ -425,7 +439,7 @@ private theorem integral_value_mul_gaugeAdjoint_gaugeDirection_eq_gaugeLaplacian
         rw [hz]
         ring
 
-/-- The gauge Laplacian on `W^{j+2,2}(ℂ)` has a closed graph. -/
+/-- The gauge Laplacian on $`W^{j+2,2}(\mathbb{C})` has a closed graph. -/
 private theorem gaugeLaplacianₗ_closedGraph (hk : 1 < k) (hjk : j ≤ k)
     (hx : x ∈ framedFieldSpace f m k) (hcont : Continuous x)
     (w : ℕ → Wkp (volume : Measure ℂ) ⊤ 2 (j + 2)) (w₀ : Wkp (volume : Measure ℂ) ⊤ 2 (j + 2))
@@ -450,14 +464,16 @@ private theorem gaugeLaplacianₗ_closedGraph (hk : 1 < k) (hjk : j ≤ k)
   rw [← integral_value_mul_gaugeAdjoint_gaugeDirection_eq_gaugeLaplacianₗ hk hjk hx hcont _ hφ hc]
   exact tendsto_nhds_unique h₁ h₂
 
-/-- The gauge Laplacian `-Δ + (p² + q²)` as a bounded operator `W^{j+2,2}(ℂ) → W^{j,2}(ℂ)`. -/
+/-- The gauge Laplacian $`-\Delta + (p^2 + q^2)` as a bounded operator
+$`W^{j+2,2}(\mathbb{C}) \to W^{j,2}(\mathbb{C})`. -/
 private noncomputable def gaugeLaplacianCLM (hk : 1 < k) (hjk : j ≤ k)
     (hx : x ∈ framedFieldSpace f m k) (hcont : Continuous x) :
     Wkp (volume : Measure ℂ) ⊤ 2 (j + 2) →L[ℝ] Wkp (volume : Measure ℂ) ⊤ 2 j :=
   ContinuousLinearMap.ofSeqClosedGraph (g := gaugeLaplacianₗ hk hjk hx)
     (gaugeLaplacianₗ_closedGraph hk hjk hx hcont)
 
-/-- The gauge Laplacian on `W^{j+2,2}(ℂ)` is injective, by uniqueness of weak solutions. -/
+/-- The gauge Laplacian on $`W^{j+2,2}(\mathbb{C})` is injective, by uniqueness of weak solutions.
+-/
 private theorem gaugeLaplacianₗ_injective (hk : 1 < k) (hjk : j ≤ k)
     (hx : x ∈ framedFieldSpace f m k) (hcont : Continuous x) :
     Function.Injective (gaugeLaplacianₗ hk hjk hx) := by
@@ -474,8 +490,8 @@ private theorem gaugeLaplacianₗ_injective (hk : 1 < k) (hjk : j ≤ k)
     (fun φ _ _ ↦ by simp)
   exact Wkp.ext _ (Lp.ext (ae_restrict_of_ae (hae.trans (hzero_ae (j + 2)).symm)))
 
-/-- The gauge Laplacian on `W^{j+2,2}(ℂ)` is onto `W^{j,2}(ℂ)`, by existence and regularity of
-weak solutions. -/
+/-- The gauge Laplacian on $`W^{j+2,2}(\mathbb{C})` is onto $`W^{j,2}(\mathbb{C})`, by existence and
+regularity of weak solutions. -/
 private theorem gaugeLaplacianₗ_surjective (hk : 1 < k) (hjk : j ≤ k)
     (hx : x ∈ framedFieldSpace f m k) (hcont : Continuous x) :
     Function.Surjective (gaugeLaplacianₗ hk hjk hx) := by
@@ -490,15 +506,17 @@ private theorem gaugeLaplacianₗ_surjective (hk : 1 < k) (hjk : j ≤ k)
     ← hweak φ (hφ.of_le (by simp)) hc]
   exact integral_congr_ae (hw.mono fun z hz ↦ by simp only [hz])
 
-/-- **The gauge Laplacian as an isomorphism of Sobolev spaces.** At a continuous field `x` of
-`A_m^k`, `k ≥ 2`, and for `j ≤ k`, the gauge Laplacian `d₀* d₀ = -Δ + (p² + q²)` is a continuous
-linear isomorphism `W^{j+2,2}(ℂ) ≃ W^{j,2}(ℂ)`, where `Δ` is the weak Laplacian
-`TauCeti.Wkp.laplacianL` (`TauCeti.Vortex.value_sobolevGaugeLaplacianEquiv_ae_eq`). It is
-characterized by the weak equation `∫ w · d₀* d₀ φ = ∫ (d₀* d₀ w) φ` for smooth compactly
-supported `φ` (`TauCeti.Vortex.sobolevGaugeLaplacianEquiv_eq_iff`). As a continuous linear
-isomorphism it has a bounded inverse: for `j = k - 1`, the solution `u ∈ W^{k+1,2}(ℂ)` of
-`d₀* d₀ u = g` depends continuously on `g ∈ W^{k-1,2}(ℂ)`, and it is characterized by the weak
-equation (`TauCeti.Vortex.sobolevGaugeLaplacianEquiv_symm_apply_eq_iff`). -/
+/-- *The gauge Laplacian as an isomorphism of Sobolev spaces.* At a continuous field {lean}`x` of
+$`A_m^k`, $`k \ge 2`, and for $`j \le k`, the gauge Laplacian $`d_0^* d_0 = -\Delta + (p^2 + q^2)`
+is a continuous linear isomorphism $`W^{j+2,2}(\mathbb{C}) \simeq W^{j,2}(\mathbb{C})`, where
+$`\Delta` is the weak Laplacian {name}`TauCeti.Wkp.laplacianL`
+({forward}`TauCeti.Vortex.value_sobolevGaugeLaplacianEquiv_ae_eq`). It is characterized by the weak
+equation $`\int w \cdot d_0^* d_0 \varphi = \int (d_0^* d_0 w) \varphi` for smooth compactly
+supported $`\varphi` ({forward}`TauCeti.Vortex.sobolevGaugeLaplacianEquiv_eq_iff`). As a continuous
+linear isomorphism it has a bounded inverse: for $`j = k - 1`, the solution
+$`u \in W^{k+1,2}(\mathbb{C})` of $`d_0^* d_0 u = g` depends continuously on
+$`g \in W^{k-1,2}(\mathbb{C})`, and it is characterized by the weak equation
+({forward}`TauCeti.Vortex.sobolevGaugeLaplacianEquiv_symm_apply_eq_iff`). -/
 noncomputable def sobolevGaugeLaplacianEquiv (hk : 1 < k) (hjk : j ≤ k)
     (hx : x ∈ framedFieldSpace f m k) (hcont : Continuous x) :
     Wkp (volume : Measure ℂ) ⊤ 2 (j + 2) ≃L[ℝ] Wkp (volume : Measure ℂ) ⊤ 2 j :=
@@ -513,8 +531,8 @@ private theorem sobolevGaugeLaplacianEquiv_apply (hk : 1 < k) (hjk : j ≤ k)
   rw [sobolevGaugeLaplacianEquiv, ContinuousLinearEquiv.coeFn_ofBijective, gaugeLaplacianCLM,
     ContinuousLinearMap.coeFn_ofSeqClosedGraph]
 
-/-- **The gauge Laplacian is `-Δ + (p² + q²)`** on `W^{j+2,2}(ℂ)`, with the weak Laplacian
-`TauCeti.Wkp.laplacianL`. -/
+/-- *The gauge Laplacian is $`-\Delta + (p^2 + q^2)`* on $`W^{j+2,2}(\mathbb{C})`, with the weak
+Laplacian {name}`TauCeti.Wkp.laplacianL`. -/
 theorem value_sobolevGaugeLaplacianEquiv_ae_eq (hk : 1 < k) (hjk : j ≤ k)
     (hx : x ∈ framedFieldSpace f m k) (hcont : Continuous x)
     (w : Wkp (volume : Measure ℂ) ⊤ 2 (j + 2)) :
@@ -524,8 +542,8 @@ theorem value_sobolevGaugeLaplacianEquiv_ae_eq (hk : 1 < k) (hjk : j ≤ k)
   rw [sobolevGaugeLaplacianEquiv_apply]
   exact gaugeLaplacianₗ_ae hk hjk hx w
 
-/-- **The weak equation of the gauge Laplacian**: for `w ∈ W^{j+2,2}(ℂ)` and a smooth compactly
-supported `φ`, `∫ w · d₀* d₀ φ = ∫ (d₀* d₀ w) φ`. -/
+/-- *The weak equation of the gauge Laplacian*: for $`w \in W^{j+2,2}(\mathbb{C})` and a smooth
+compactly supported {lean}`φ`, $`\int w \cdot d_0^* d_0 \varphi = \int (d_0^* d_0 w) \varphi`. -/
 theorem integral_value_mul_gaugeAdjoint_gaugeDirection_eq_sobolevGaugeLaplacianEquiv (hk : 1 < k)
     (hjk : j ≤ k) (hx : x ∈ framedFieldSpace f m k) (hcont : Continuous x)
     (w : Wkp (volume : Measure ℂ) ⊤ 2 (j + 2)) {φ : ℂ → ℝ} (hφ : ContDiff ℝ ∞ φ)
@@ -535,8 +553,9 @@ theorem integral_value_mul_gaugeAdjoint_gaugeDirection_eq_sobolevGaugeLaplacianE
   rw [sobolevGaugeLaplacianEquiv_apply]
   exact integral_value_mul_gaugeAdjoint_gaugeDirection_eq_gaugeLaplacianₗ hk hjk hx hcont w hφ hc
 
-/-- **The gauge Laplacian is determined by its weak equation**: `d₀* d₀ w = g` in `W^{j,2}(ℂ)`
-exactly when `∫ w · d₀* d₀ φ = ∫ g φ` for every smooth compactly supported `φ`. -/
+/-- *The gauge Laplacian is determined by its weak equation*: $`d_0^* d_0 w = g` in
+$`W^{j,2}(\mathbb{C})` exactly when $`\int w \cdot d_0^* d_0 \varphi = \int g \varphi` for every
+smooth compactly supported $`\varphi`. -/
 theorem sobolevGaugeLaplacianEquiv_eq_iff (hk : 1 < k) (hjk : j ≤ k)
     (hx : x ∈ framedFieldSpace f m k) (hcont : Continuous x)
     {w : Wkp (volume : Measure ℂ) ⊤ 2 (j + 2)} {g : Wkp (volume : Measure ℂ) ⊤ 2 j} :
@@ -550,9 +569,10 @@ theorem sobolevGaugeLaplacianEquiv_eq_iff (hk : 1 < k) (hjk : j ≤ k)
   · rw [← integral_value_mul_gaugeAdjoint_gaugeDirection_eq_sobolevGaugeLaplacianEquiv hk hjk hx
       hcont w hφ hc, h φ hφ hc]
 
-/-- **The inverse of the gauge Laplacian solves the weak equation**: for `g ∈ W^{j,2}(ℂ)`, the
-inverse image of `g` is the unique `w ∈ W^{j+2,2}(ℂ)` with `∫ w · d₀* d₀ φ = ∫ g φ` for every
-smooth compactly supported `φ`. -/
+/-- *The inverse of the gauge Laplacian solves the weak equation*: for $`g \in W^{j,2}(\mathbb{C})`,
+the inverse image of {lean}`g` is the unique $`w \in W^{j+2,2}(\mathbb{C})` with
+$`\int w \cdot d_0^* d_0 \varphi = \int g \varphi` for every smooth compactly supported $`\varphi`.
+-/
 theorem sobolevGaugeLaplacianEquiv_symm_apply_eq_iff (hk : 1 < k) (hjk : j ≤ k)
     (hx : x ∈ framedFieldSpace f m k) (hcont : Continuous x)
     {g : Wkp (volume : Measure ℂ) ⊤ 2 j} {w : Wkp (volume : Measure ℂ) ⊤ 2 (j + 2)} :
@@ -567,12 +587,13 @@ theorem sobolevGaugeLaplacianEquiv_symm_apply_eq_iff (hk : 1 < k) (hjk : j ≤ k
 
 open BesselPotentialSpace
 
-/-- **The gauge Laplacian on real phases.** At a continuous field `x` of `A_m^k`, `k ≥ 2`, and for
-`j ≤ k`, the gauge Laplacian `d₀* d₀ = -Δ + (p² + q²)` as a continuous real-linear isomorphism from
-the real elements of `H^(j+2)(ℂ)` onto those of `H^j(ℂ)`: the isomorphism
-`sobolevGaugeLaplacianEquiv` of the weak-derivative Sobolev spaces, read through
-`TauCeti.Wkp.toRealSubmodule` (`realGaugeLaplacian_apply`). It is characterized by its weak
-equation `realGaugeLaplacian_eq_iff`. -/
+/-- *The gauge Laplacian on real phases.* At a continuous field {lean}`x` of $`A_m^k`, $`k \ge 2`,
+and for $`j \le k`, the gauge Laplacian $`d_0^* d_0 = -\Delta + (p^2 + q^2)` as a continuous
+real-linear isomorphism from the real elements of $`H^{j+2}(\mathbb{C})` onto those of
+$`H^j(\mathbb{C})`: the isomorphism {name}`sobolevGaugeLaplacianEquiv` of the weak-derivative
+Sobolev spaces, read through {name}`TauCeti.Wkp.toRealSubmodule`
+({forward}`realGaugeLaplacian_apply`). It is characterized by its weak equation
+{forward}`realGaugeLaplacian_eq_iff`. -/
 noncomputable def realGaugeLaplacian (hk : 1 < k) (hjk : j ≤ k)
     (hx : x ∈ framedFieldSpace f m k) (hcont : Continuous x) :
     realSubmodule ℂ (Nat.cast_nonneg (j + 2) : (0 : ℝ) ≤ ((j + 2 : ℕ) : ℝ)) ≃L[ℝ]
@@ -580,8 +601,8 @@ noncomputable def realGaugeLaplacian (hk : 1 < k) (hjk : j ≤ k)
   (Wkp.toRealSubmodule (E := ℂ) (j + 2)).symm.trans <|
     (sobolevGaugeLaplacianEquiv hk hjk hx hcont).trans (Wkp.toRealSubmodule (E := ℂ) j)
 
-/-- The real gauge Laplacian is `sobolevGaugeLaplacianEquiv` read through
-`TauCeti.Wkp.toRealSubmodule`. -/
+/-- The real gauge Laplacian is {name}`sobolevGaugeLaplacianEquiv` read through
+{name}`TauCeti.Wkp.toRealSubmodule`. -/
 theorem realGaugeLaplacian_apply (hk : 1 < k) (hjk : j ≤ k)
     (hx : x ∈ framedFieldSpace f m k) (hcont : Continuous x)
     (F : realSubmodule ℂ (Nat.cast_nonneg (j + 2) : (0 : ℝ) ≤ ((j + 2 : ℕ) : ℝ))) :
@@ -590,9 +611,10 @@ theorem realGaugeLaplacian_apply (hk : 1 < k) (hjk : j ≤ k)
         ((Wkp.toRealSubmodule (E := ℂ) (j + 2)).symm F)) :=
   (rfl)
 
-/-- **The real gauge Laplacian is determined by its weak equation**: for `j ≥ 2`, `d₀* d₀ F = G`
-exactly when `∫ F · d₀* d₀ φ = ∫ G φ` for the continuous representatives of `F` and `G` and every
-smooth compactly supported `φ`. -/
+/-- *The real gauge Laplacian is determined by its weak equation*: for $`j \ge 2`,
+$`d_0^* d_0 F = G` exactly when $`\int F \cdot d_0^* d_0 \varphi = \int G \varphi` for the
+continuous representatives of {lean}`F` and {lean}`G` and every smooth compactly supported
+$`\varphi`. -/
 theorem realGaugeLaplacian_eq_iff (hk : 1 < k) (hjk : j ≤ k) (hj : 2 ≤ j)
     (hx : x ∈ framedFieldSpace f m k) (hcont : Continuous x)
     {F : realSubmodule ℂ (Nat.cast_nonneg (j + 2) : (0 : ℝ) ≤ ((j + 2 : ℕ) : ℝ))}
@@ -612,9 +634,10 @@ theorem realGaugeLaplacian_eq_iff (hk : 1 < k) (hjk : j ≤ k) (hj : 2 ≤ j)
     (integral_congr_ae (hw.mono fun z hz ↦ ?_)) (integral_congr_ae (hg.mono fun z hz ↦ ?_)) <;>
   · dsimp only; rw [hz]
 
-/-- **The inverse of the real gauge Laplacian solves the weak equation**: for `j ≥ 2`, the inverse
-image of `G` is the unique real `F` of order `j + 2` with `∫ F · d₀* d₀ φ = ∫ G φ` for the
-continuous representatives and every smooth compactly supported `φ`. -/
+/-- *The inverse of the real gauge Laplacian solves the weak equation*: for $`j \ge 2`, the inverse
+image of {lean}`G` is the unique real {lean}`F` of order $`j + 2` with
+$`\int F \cdot d_0^* d_0 \varphi = \int G \varphi` for the continuous representatives and every
+smooth compactly supported $`\varphi`. -/
 theorem realGaugeLaplacian_symm_apply_eq_iff (hk : 1 < k) (hjk : j ≤ k) (hj : 2 ≤ j)
     (hx : x ∈ framedFieldSpace f m k) (hcont : Continuous x)
     {G : realSubmodule ℂ (Nat.cast_nonneg j : (0 : ℝ) ≤ (j : ℝ))}

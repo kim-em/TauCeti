@@ -8,27 +8,33 @@ module
 public import TauCeti.Analysis.Distribution.Sobolev
 import TauCeti.Analysis.PDE.Schrodinger.Stationary
 import TauCeti.Analysis.PDE.Vortex.ExteriorEstimate
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The Schrödinger equation with the potential of a plane vortex field
 
-Let `x` be a field on the plane whose section `α` has unit modulus at infinity,
-`4 (x₂² + x₃²) → 1`, and write `P = |α|² / 4 = x₂² + x₃²`. Then `P` is bounded, nonnegative and at
-least `1 / 8` outside some ball (`TauCeti.Vortex.exists_memLp_top_sq_add_sq_and_le`), which are the
-hypotheses of the stationary Schrödinger solve
-(`TauCeti.exists_contDiff_re_im_mem_realSobolevFunctions_two_neg_laplacian_add_mul_eq`). This file
-records the resulting solution of `Δh = P h - g` in `H²(ℂ; ℂ)`, which is the correction step shared
-by the kernel constructions in `TauCeti.Analysis.PDE.Vortex.ZeroMode` and
-`TauCeti.Analysis.PDE.Vortex.Kernel.Existence`.
+Let $`x` be a field on the plane whose section $`\alpha` has unit modulus at infinity,
+$`4 (x_2^2 + x_3^2) \to 1`, and write $`P = |\alpha|^2 / 4 = x_2^2 + x_3^2`. Then $`P` is bounded,
+nonnegative and at least $`1 / 8` outside some ball
+({name}`TauCeti.Vortex.exists_memLp_top_sq_add_sq_and_le`), which are the hypotheses of the
+stationary Schrödinger solve
+({name}`TauCeti.exists_contDiff_re_im_mem_realSobolevFunctions_two_neg_laplacian_add_mul_eq`). This
+file records the resulting solution of $`\Delta h = P h - g` in $`H^2(\mathbb{C}; \mathbb{C})`,
+which is the correction step shared by the kernel constructions in
+{module -checked}`TauCeti.Analysis.PDE.Vortex.ZeroMode` and
+{module -checked}`TauCeti.Analysis.PDE.Vortex.Kernel.Existence`.
 
 ## Main results
 
-* `TauCeti.Vortex.exists_contDiff_laplacian_eq_mul_sub`: for a smooth field and a smooth
-  `g ∈ L²(ℂ; ℂ)`, the smooth `H²(ℂ; ℂ)` solution of `Δh = P h - g`.
+* {forward}`TauCeti.Vortex.exists_contDiff_laplacian_eq_mul_sub`: for a smooth field and a smooth
+  $`g \in L^2(\mathbb{C}; \mathbb{C})`, the smooth $`H^2(\mathbb{C}; \mathbb{C})` solution of
+  $`\Delta h = P h - g`.
 
 ## References
 
-* A. Jaffe and C. H. Taubes, *Vortices and Monopoles*, Progress in Physics 2, Birkhäuser, 1980,
+* A. Jaffe and C. H. Taubes, _Vortices and Monopoles_, Progress in Physics 2, Birkhäuser, 1980,
   Chapter III.
 -/
 
@@ -41,8 +47,9 @@ open scoped Laplacian ContDiff Topology
 
 variable {x : ℂ → EuclideanSpace ℝ (Fin 4)}
 
-/-- For a smooth field whose section has unit modulus at infinity and a smooth `g ∈ L²(ℂ; ℂ)`,
-the equation `Δh = P h - g`, `P = |α|² / 4`, has a smooth solution `h ∈ H²(ℂ; ℂ)`. -/
+/-- For a smooth field whose section has unit modulus at infinity and a smooth
+$`g \in L^2(\mathbb{C}; \mathbb{C})`, the equation $`\Delta h = P h - g`, $`P = |\alpha|^2 / 4`, has
+a smooth solution $`h \in H^2(\mathbb{C}; \mathbb{C})`. -/
 theorem exists_contDiff_laplacian_eq_mul_sub (hx : ContDiff ℝ ∞ x)
     (hlim : Tendsto (fun z ↦ 4 * (x z 2 ^ 2 + x z 3 ^ 2)) (cocompact ℂ) (𝓝 1)) {g : ℂ → ℂ}
     (hgs : ContDiff ℝ ∞ g) (hg2 : MemLp g 2 volume) :

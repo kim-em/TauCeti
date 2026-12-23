@@ -11,80 +11,87 @@ import TauCeti.Analysis.Calculus.IteratedFDeriv.Basis.Lp
 import TauCeti.Analysis.PDE.Vortex.FramedGauge.ExteriorExtension
 import TauCeti.Analysis.Sobolev.BesselPotential.NormEquivalence.Real
 import TauCeti.Analysis.Sobolev.Wkp.Classical
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Classical derivative norms of the framed plane vortex fields
 
-For an integer `k`, the continuous fields of `A_m^k = x_m + H^k(ℂ; iT*ℂ ⊕ ℂ)`
-(`TauCeti.Vortex.SobolevFieldSpace`) are compared through the real coordinates of `x - x_m` in the
-Bessel-potential space `H^k(ℂ)` (`TauCeti.Vortex.SobolevFieldSpace.realSubRef`). Fields assembled by
-cutoffs and estimates in Taubes's gluing analysis come instead with *classical* norms: the sum
+For an integer $`k`, the continuous fields of
+$`A_m^k = x_m + H^k(\mathbb{C}; iT^*\mathbb{C} \oplus \mathbb{C})`
+({name}`TauCeti.Vortex.SobolevFieldSpace`) are compared through the real coordinates of $`x - x_m`
+in the Bessel-potential space $`H^k(\mathbb{C})`
+({name}`TauCeti.Vortex.SobolevFieldSpace.realSubRef`). Fields assembled by cutoffs and estimates in
+Taubes's gluing analysis come instead with _classical_ norms: the sum
 
-`‖y - x‖_{k,1} = ∑_{i ≤ k} ‖Dⁱ (y - x)‖₂`
+$`\|y - x\|_{k,1} = \sum_{i \le k} \|D^i (y - x)\|_2`
 
-of the `L²` norms of the classical derivatives through order `k`, the semiclassical Sobolev norm
-at scale one (`TauCeti.semiclassicalSobolevNorm`). A field `y` whose difference `y - x` from a
-continuous field `x` of `A_m^k` is `Cᵏ` with square-integrable derivatives through order `k` is a
-continuous field of `A_m^k` (`TauCeti.Vortex.SobolevFieldSpace.ofContDiffSub`), and the classical
-norm of `y - x` bounds the distance of the real coordinates
-(`TauCeti.Vortex.SobolevFieldSpace.norm_realSubRef_sub_le`). This file proves the converse, so that
-the two agree up to constants depending only on `k`.
+of the $`L^2` norms of the classical derivatives through order $`k`, the semiclassical Sobolev norm
+at scale one ({name}`TauCeti.semiclassicalSobolevNorm`). A field $`y` whose difference $`y - x` from
+a continuous field $`x` of $`A_m^k` is $`C^k` with square-integrable derivatives through order $`k`
+is a continuous field of $`A_m^k` ({name}`TauCeti.Vortex.SobolevFieldSpace.ofContDiffSub`), and the
+classical norm of $`y - x` bounds the distance of the real coordinates
+({name}`TauCeti.Vortex.SobolevFieldSpace.norm_realSubRef_sub_le`). This file proves the converse, so
+that the two agree up to constants depending only on $`k`.
 
-* **The coordinates bound the classical norm.** If `y - x` is `Cᵏ` then its derivatives through
-  order `k` are square integrable and `‖y - x‖_{k,1} ≤ C ‖u_y - u_x‖` for the real coordinates
-  `u_x`, `u_y` of `x` and `y`, with `C` depending only on `k`
-  (`TauCeti.Vortex.SobolevFieldSpace.`
-  `exists_memLp_iteratedFDeriv_and_semiclassicalSobolevNorm_sub_le`).
+* *The coordinates bound the classical norm.* If $`y - x` is $`C^k` then its derivatives through
+  order $`k` are square integrable and $`\|y - x\|_{k,1} \le C \|u_y - u_x\|` for the real
+  coordinates $`u_x`, $`u_y` of $`x` and $`y`, with $`C` depending only on $`k`
+  ({name}`TauCeti.Vortex.SobolevFieldSpace`.
+  {forward (full := TauCeti.Vortex.SobolevFieldSpace.exists_memLp_iteratedFDeriv_and_semiclassicalSobolevNorm_sub_le)}`exists_memLp_iteratedFDeriv_and_semiclassicalSobolevNorm_sub_le`).
 
-This is Calderón's identification of `H^k` with the weak-derivative Sobolev space `W^{k,2}`, with
-equivalent norms (`TauCeti.Wkp.toRealSubmodule`), applied coordinate by coordinate, together with
-the agreement of weak and classical derivatives of `Cᵏ` functions
-(`TauCeti.Wkp.lpNorm_iteratedFDeriv_le_of_contDiffOn`); the four coordinates are recombined in the
-standard basis (`Module.Basis.lpNorm_iteratedFDeriv_le_sum`).
+This is Calderón's identification of $`H^k` with the weak-derivative Sobolev space $`W^{k,2}`, with
+equivalent norms ({name}`TauCeti.Wkp.toRealSubmodule`), applied coordinate by coordinate, together
+with the agreement of weak and classical derivatives of $`C^k` functions
+({name}`TauCeti.Wkp.lpNorm_iteratedFDeriv_le_of_contDiffOn`); the four coordinates are recombined in
+the standard basis ({name}`Module.Basis.lpNorm_iteratedFDeriv_le_sum`).
 
-**Fields close to a vortex in the classical norm.** Combined with the Lipschitz bound of the
-section in the real coordinates, the bound of the real coordinates by the classical norm gives, for
-`k ≥ 2` and every `δ > 0`, a radius `ε > 0` such that the norms of the sections of two fields
-whose difference is `Cᵏ` and within classical distance `ε` differ by at most `δ` everywhere; the
-square integrability of the derivatives of the difference comes from the bound above
-(`TauCeti.Vortex.SobolevFieldSpace.`
-`exists_pos_forall_abs_norm_sectionValue_sub_le_of_semiclassicalSobolevNorm_lt`). With
-`δ = 1 / 4` and `x` the normalized vortex `y_c` of a window of divisors, this is the hypothesis
-under which the field projection over the window
-(`TauCeti.Vortex.SobolevFieldSpace.exists_contDiff_windowFieldProjection`) sends a vortex to the
-normalized vortex with its divisor. So a field `y` on the plane with `y - y_c` of class `Cᵏ` with
-square-integrable derivatives through order `k`, for instance one built by cutoffs from a
-low-controlled restriction, is a field `y_c.ofContDiffSub y …` of `A_m^k` to which the field
-projection applies, and it satisfies that section condition as soon as its classical distance to
-`y_c` is below `ε`.
+*Fields close to a vortex in the classical norm.* Combined with the Lipschitz bound of the section
+in the real coordinates, the bound of the real coordinates by the classical norm gives, for
+$`k \ge 2` and every $`\delta > 0`, a radius $`\varepsilon > 0` such that the norms of the sections
+of two fields whose difference is $`C^k` and within classical distance $`\varepsilon` differ by at
+most $`\delta` everywhere; the square integrability of the derivatives of the difference comes from
+the bound above ({name}`TauCeti.Vortex.SobolevFieldSpace`.
+{forward (full := TauCeti.Vortex.SobolevFieldSpace.exists_pos_forall_abs_norm_sectionValue_sub_le_of_semiclassicalSobolevNorm_lt)}`exists_pos_forall_abs_norm_sectionValue_sub_le_of_semiclassicalSobolevNorm_lt`).
+With $`\delta = 1 / 4` and $`x` the normalized vortex $`y_c` of a window of divisors, this is the
+hypothesis under which the field projection over the window
+({name (scope := "TauCeti.Analysis.PDE.Vortex.FramedGauge.FieldProjection")}`TauCeti.Vortex.SobolevFieldSpace.exists_contDiff_windowFieldProjection`)
+sends a vortex to the normalized vortex with its divisor. So a field $`y` on the plane with
+$`y - y_c` of class $`C^k` with square-integrable derivatives through order $`k`, for instance one
+built by cutoffs from a low-controlled restriction, is a field
+{name}`TauCeti.Vortex.SobolevFieldSpace.ofContDiffSub` applied to $`y_c`, $`y` and further arguments
+of $`A_m^k` to which the field projection applies, and it satisfies that section condition as soon
+as its classical distance to $`y_c` is below $`\varepsilon`.
 
-**Exterior extensions.** In particular, if `u - x` is `Cᵏ` with classical norm below a suitable `ε`
-on the disc `B[x₀, ρ φ.rOut]`, its exterior extension `E u` by `x`
-(`ContDiffBump.exteriorExtension`) is a field of `A_m^k` whose section has norm within `δ` of that
-of `x` everywhere (`TauCeti.Vortex.SobolevFieldSpace.`
-`exists_pos_forall_abs_norm_sectionValue_exteriorExtension_sub_le`), since the classical norm of
-`E u - x` on the plane is controlled by that of `u - x` on the disc
-(`ContDiffBump.semiclassicalSobolevNorm_exteriorExtension_sub_le`). With `x = y_c` and `δ = 1 / 4`,
-a field on a disc that is close to `y_c` in the classical norms of the disc extends to a field of
-the domain of the field projection.
+*Exterior extensions.* In particular, if $`u - x` is $`C^k` with classical norm below a suitable
+$`\varepsilon` on the disc $`B[x_0, \rho \operatorname{rOut}(\varphi)]`, its exterior extension
+$`E(u)` by $`x` ({name}`ContDiffBump.exteriorExtension`) is a field of $`A_m^k` whose section has
+norm within $`\delta` of that of $`x` everywhere ({name}`TauCeti.Vortex.SobolevFieldSpace`.
+{forward (full := TauCeti.Vortex.SobolevFieldSpace.exists_pos_forall_abs_norm_sectionValue_exteriorExtension_sub_le)}`exists_pos_forall_abs_norm_sectionValue_exteriorExtension_sub_le`),
+since the classical norm of $`E(u) - x` on the plane is controlled by that of $`u - x` on the disc
+({name}`ContDiffBump.semiclassicalSobolevNorm_exteriorExtension_sub_le`). With $`x = y_c` and
+$`\delta = 1 / 4`, a field on a disc that is close to $`y_c` in the classical norms of the disc
+extends to a field of the domain of the field projection.
 
 ## Main results
 
-* `TauCeti.Vortex.SobolevFieldSpace.`
-  `exists_memLp_iteratedFDeriv_and_semiclassicalSobolevNorm_sub_le`: the real coordinates bound the
-  classical norm.
-* `TauCeti.Vortex.SobolevFieldSpace.`
-  `exists_pos_forall_abs_norm_sectionValue_sub_le_of_semiclassicalSobolevNorm_lt`: fields close in
-  the classical norm have sections close in norm.
-* `TauCeti.Vortex.SobolevFieldSpace.`
-  `exists_pos_forall_abs_norm_sectionValue_exteriorExtension_sub_le`: exterior extensions of
-  fields close on a disc have sections uniformly close in norm to that of the exterior field.
+* {name}`TauCeti.Vortex.SobolevFieldSpace`.
+  {forward (full := TauCeti.Vortex.SobolevFieldSpace.exists_memLp_iteratedFDeriv_and_semiclassicalSobolevNorm_sub_le)}`exists_memLp_iteratedFDeriv_and_semiclassicalSobolevNorm_sub_le`:
+  the real coordinates bound the classical norm.
+* {name}`TauCeti.Vortex.SobolevFieldSpace`.
+  {forward (full := TauCeti.Vortex.SobolevFieldSpace.exists_pos_forall_abs_norm_sectionValue_sub_le_of_semiclassicalSobolevNorm_lt)}`exists_pos_forall_abs_norm_sectionValue_sub_le_of_semiclassicalSobolevNorm_lt`:
+  fields close in the classical norm have sections close in norm.
+* {name}`TauCeti.Vortex.SobolevFieldSpace`.
+  {forward (full := TauCeti.Vortex.SobolevFieldSpace.exists_pos_forall_abs_norm_sectionValue_exteriorExtension_sub_le)}`exists_pos_forall_abs_norm_sectionValue_exteriorExtension_sub_le`:
+  exterior extensions of fields close on a disc have sections uniformly close in norm to that of the
+  exterior field.
 
 ## References
 
-* A.-P. Calderón, *Lebesgue spaces of differentiable functions and distributions*, Proc. Sympos.
-  Pure Math. **4** (1961), 33–49.
-* C. H. Taubes, *Gr ⇒ SW: From pseudo-holomorphic curves to Seiberg–Witten solutions*,
+* A.-P. Calderón, _Lebesgue spaces of differentiable functions and distributions_, Proc. Sympos.
+  Pure Math. *4* (1961), 33–49.
+* C. H. Taubes, _Gr ⇒ SW: From pseudo-holomorphic curves to Seiberg–Witten solutions_,
   J. Differential Geom. 51 (1999), 203–334.
 -/
 
@@ -103,8 +110,8 @@ namespace SobolevFieldSpace
 
 /-! ### The real coordinates bound the classical norm -/
 
-/-- Each coordinate of the difference of the real coordinates of two fields of `A_m^k` is, as an
-`L²` function, almost everywhere the corresponding coordinate of the difference of the fields. -/
+/-- Each coordinate of the difference of the real coordinates of two fields of $`A_m^k` is, as an
+$`L^2` function, almost everywhere the corresponding coordinate of the difference of the fields. -/
 private theorem coeFn_inclusionLp_realSubRef_sub_apply (x y : SobolevFieldSpace f m k)
     (j : Fin 4) :
     ⇑(inclusionLp (Nat.cast_nonneg k)
@@ -113,10 +120,10 @@ private theorem coeFn_inclusionLp_realSubRef_sub_apply (x y : SobolevFieldSpace 
   filter_upwards [coeFn_inclusionLp_subRef_sub_subRef (Nat.cast_nonneg k) y x j] with z h
   simpa only [Pi.sub_apply, Submodule.coe_sub, coe_realSubRef, PiLp.sub_apply] using h
 
-/-- If the difference of two fields of `A_m^k` is `Cᵏ`, the derivatives of each coordinate of
-the difference through order `k` are square integrable, with `L²` norms bounded by the norm of the
-inverse of Calderón's identification `W^{k,2}(ℂ) ≃ H^k_ℝ(ℂ)` times the norm of the corresponding
-coordinate of the difference of the real coordinates. -/
+/-- If the difference of two fields of $`A_m^k` is $`C^k`, the derivatives of each coordinate of the
+difference through order {lean}`k` are square integrable, with $`L^2` norms bounded by the norm of
+the inverse of Calderón's identification $`W^{k,2}(\mathbb{C}) \simeq H^k_{\mathbb{R}}(\mathbb{C})`
+times the norm of the corresponding coordinate of the difference of the real coordinates. -/
 private theorem memLp_iteratedFDeriv_coord_sub_and_lpNorm_le (x y : SobolevFieldSpace f m k)
     (hg : ContDiff ℝ k (⇑y - ⇑x)) (j : Fin 4) {i : ℕ} (hi : i ≤ k) :
     MemLp (iteratedFDeriv ℝ i fun z ↦ (⇑y - ⇑x) z j) 2 volume ∧
@@ -141,11 +148,11 @@ private theorem memLp_iteratedFDeriv_coord_sub_and_lpNorm_le (x y : SobolevField
   rw [hres] at hm hle
   exact ⟨hm, hle.trans (S.le_opNorm _)⟩
 
-/-- **The real coordinates bound the classical norm.** For every order `k` there is `C ≥ 0` such
-that, for continuous fields `x` and `y` of `A_m^k` whose difference is `Cᵏ`, the derivatives of
-`y - x` through order `k` are square integrable and
-`∑_{i ≤ k} ‖Dⁱ (y - x)‖₂ ≤ C ‖u_y - u_x‖` for the real coordinates in `(H^k_ℝ)⁴`. The constant
-depends neither on the cutoff `f` nor on the degree `m`. -/
+/-- *The real coordinates bound the classical norm.* For every order {lean}`k` there is $`C \ge 0`
+such that, for continuous fields $`x` and $`y` of $`A_m^k` whose difference is $`C^k`, the
+derivatives of $`y - x` through order {lean}`k` are square integrable and
+$`\sum_{i \le k} \|D^i (y - x)\|_2 \le C \|u_y - u_x\|` for the real coordinates in
+$`(H^k_{\mathbb{R}})^4`. The constant depends neither on the cutoff $`f` nor on the degree $`m`. -/
 theorem exists_memLp_iteratedFDeriv_and_semiclassicalSobolevNorm_sub_le (k : ℕ) :
     ∃ C, 0 ≤ C ∧ ∀ {f : ContDiffBump (0 : ℝ)} {m : ℕ} (x y : SobolevFieldSpace f m k),
       ContDiff ℝ k (⇑y - ⇑x) →
@@ -188,15 +195,15 @@ theorem exists_memLp_iteratedFDeriv_and_semiclassicalSobolevNorm_sub_le (k : ℕ
 
 /-! ### Fields close to a field in the classical norm -/
 
-/-- **Fields close in the classical norm have sections close in norm.** For `k ≥ 2` and every
-`δ > 0` there is `ε > 0` such that, for continuous fields `x` and `y` of `A_m^k` whose difference
-is `Cᵏ` with `∑_{i ≤ k} ‖Dⁱ (y - x)‖₂ < ε`, the norms of the sections of `x` and `y` differ by at
-most `δ` at every point.
+/-- *Fields close in the classical norm have sections close in norm.* For $`k \ge 2` and every
+$`\delta > 0` there is $`\varepsilon > 0` such that, for continuous fields $`x` and $`y` of $`A_m^k`
+whose difference is $`C^k` with $`\sum_{i \le k} \|D^i (y - x)\|_2 < \varepsilon`, the norms of the
+sections of $`x` and $`y` differ by at most {lean}`δ` at every point.
 
-With `δ = 1 / 4` and `x` a normalized vortex `y_c`, `c ∈ S`, this is the hypothesis under which the
-field projection over the window `S`
-(`TauCeti.Vortex.SobolevFieldSpace.exists_contDiff_windowFieldProjection`) reads a vortex `y`
-through its divisor. -/
+With $`\delta = 1 / 4` and $`x` a normalized vortex $`y_c`, $`c \in S`, this is the hypothesis under
+which the field projection over the window $`S`
+({name (scope := "TauCeti.Analysis.PDE.Vortex.FramedGauge.FieldProjection")}`TauCeti.Vortex.SobolevFieldSpace.exists_contDiff_windowFieldProjection`)
+reads a vortex $`y` through its divisor. -/
 theorem exists_pos_forall_abs_norm_sectionValue_sub_le_of_semiclassicalSobolevNorm_lt (hk : 1 < k)
     {δ : ℝ} (hδ : 0 < δ) :
     ∃ ε > 0, ∀ x y : SobolevFieldSpace f m k, ContDiff ℝ k (⇑y - ⇑x) →
@@ -217,14 +224,17 @@ theorem exists_pos_forall_abs_norm_sectionValue_sub_le_of_semiclassicalSobolevNo
         mul_le_mul_of_nonneg_left (norm_realSubRef_sub_le x y hg (hmemC x y hg).1) hA
     _ ≤ δ := by nlinarith [mul_nonneg hA hB, mul_nonneg (mul_nonneg hA hB) hN]
 
-/-- **Exterior extensions lie in the domain of the field projection.** Let `k > 1`, let `φ` be a
-bump function on `ℂ` whose derivatives through order `k` are bounded by `B`, and let `δ > 0`.
-There is `ε > 0` such that, for every center `x₀`, radius `ρ ≥ 1` and continuous field `x` of
-`A_m^k`, the exterior extension by `x` of every field `u` with `u - x` of class `Cᵏ` and
-`‖u - x‖_{k,1,B[x₀, ρ φ.rOut]} < ε` is a continuous field `y` of `A_m^k` whose section has norm
-within `δ` of that of `x` at every point. With `x` the normalized vortex of a divisor of a bounded
-window and `δ = 1 / 4`, this is the hypothesis of
-`TauCeti.Vortex.SobolevFieldSpace.exists_contDiff_windowFieldProjection`. -/
+/-- *Exterior extensions lie in the domain of the field projection.* Let $`k > 1`, let {lean}`φ` be
+a bump function on $`\mathbb{C}` whose derivatives through order {lean}`k` are bounded by {lean}`B`,
+and let $`\delta > 0`. There is $`\varepsilon > 0` such that, for every center $`x_0`, radius
+$`\rho \ge 1` and continuous field $`x` of $`A_m^k`, the exterior extension by $`x` of every field
+$`u` with $`u - x` of class $`C^k` and
+$`\|u - x\|_{k,1,B[x_0, \rho \operatorname{rOut}(\varphi)]} < \varepsilon` is a continuous field
+$`y` of $`A_m^k` whose section has norm within {lean}`δ` of that of $`x` at every point. With $`x`
+the normalized vortex of a divisor of a bounded window and $`\delta = 1 / 4`, this is the hypothesis
+of
+{name (scope := "TauCeti.Analysis.PDE.Vortex.FramedGauge.FieldProjection")}`TauCeti.Vortex.SobolevFieldSpace.exists_contDiff_windowFieldProjection`.
+-/
 theorem exists_pos_forall_abs_norm_sectionValue_exteriorExtension_sub_le (hk : 1 < k)
     (φ : ContDiffBump (0 : ℂ)) {B : ℝ} (hB : ∀ i ≤ k, ∀ z, ‖iteratedFDeriv ℝ i φ z‖ ≤ B)
     {δ : ℝ} (hδ : 0 < δ) :

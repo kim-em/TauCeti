@@ -14,90 +14,103 @@ import TauCeti.Analysis.Calculus.SecondDerivative
 import TauCeti.Analysis.Complex.Circle.Basic
 import TauCeti.Analysis.SpecialFunctions.Complex.Arg
 import TauCeti.Analysis.SpecialFunctions.Exp.Shift
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Plane vortices in the winding end trivialization
 
-The winding phase `(z / |z|)^m` (`TauCeti.Vortex.windingPhase`) is a smooth circle-valued map
-off the origin, with logarithmic derivative `m dθ`, where `dθ_z(v) = Im (v / z)`
-(`TauCeti.Vortex.gaugeForm_windingPhase`). The gauge transformation by its inverse is the
-**winding-`m` end trivialization**: away from the origin it is an actual charge-one gauge
-transformation, but it is not a framed gauge on the whole plane. Outside the cutoff disc it takes
-the reference field `(-i m dθ, (z / |z|)^m)` of the affine field space `A_m^s` to the vacuum
-`(0, 1)` (`TauCeti.Vortex.gaugeTransform_inv_windingPhase_referenceField`).
+The winding phase $`(z / |z|)^m` ({forward}`TauCeti.Vortex.windingPhase`) is a smooth circle-valued
+map off the origin, with logarithmic derivative $`m\,d\theta`, where
+$`d\theta_z(v) = \operatorname{Im}(v / z)` ({forward}`TauCeti.Vortex.gaugeForm_windingPhase`). The
+gauge transformation by its inverse is the *winding-$`m` end trivialization*: away from the origin
+it is an actual charge-one gauge transformation, but it is not a framed gauge on the whole plane.
+Outside the cutoff disc it takes the reference field $`(-i m\,d\theta, (z / |z|)^m)` of the affine
+field space $`A_m^s` to the vacuum $`(0, 1)`
+({forward}`TauCeti.Vortex.gaugeTransform_inv_windingPhase_referenceField`).
 
-A plane vortex is normalized at its end when, outside a disc, its section is `|α|` times the
+A plane vortex is normalized at its end when, outside a disc, its section is $`|\alpha|` times the
 winding phase, so that its end trivialization has a positive real section. For such a vortex with
-`|α| → 1` the end-trivialized field tends to the vacuum exponentially at every rate `c < 1 / 2`:
-equivalently, the field tends to the reference field,
+$`|\alpha| \to 1` the end-trivialized field tends to the vacuum exponentially at every rate
+$`c < 1 / 2`: equivalently, the field tends to the reference field,
 
-`‖x(z) - x_ref(z)‖ ≤ K exp (-c |z|)`
+$`\|x(z) - x_{\mathrm{ref}}(z)\| \le K \exp(-c |z|)`
 
-(`TauCeti.Vortex.exists_norm_sub_referenceField_le_mul_exp`). In the end trivialization the
-section is `|α|`, so its distance to `1` is at most `1 - |α|²`, which decays by
-`TauCeti.Vortex.exists_one_sub_normSq_le_mul_exp`. The connection is read off from the imaginary
-part of the covariant derivative of the real section: `Im (∇_v α') = b'(v) |α|`, and the covariant
-derivative decays by `TauCeti.Vortex.exists_norm_covariantDerivative_le_mul_exp`.
+({forward}`TauCeti.Vortex.exists_norm_sub_referenceField_le_mul_exp`). In the end trivialization the
+section is $`|\alpha|`, so its distance to $`1` is at most $`1 - |\alpha|^2`, which decays by
+{name}`TauCeti.Vortex.exists_one_sub_normSq_le_mul_exp`. The connection is read off from the
+imaginary part of the covariant derivative of the real section:
+$`\operatorname{Im}(\nabla_v \alpha') = b'(v) |\alpha|`, and the covariant derivative decays by
+{name}`TauCeti.Vortex.exists_norm_covariantDerivative_le_mul_exp`.
 
-Every smooth field with the degree-`m` end framing `α (z / |z|)^(-m) → 1` is equivalent under the
-smooth framed gauge group to one normalized at its end
-(`TauCeti.Vortex.exists_framedGaugeGroup_sectionValue_smul_eq`): the smooth framed gauge making
-`g = α (z / |z|)^(-m)` positive near infinity (`TauCeti.Vortex.exists_framedGaugeGroup_mul_eq_norm`)
-does this, without choosing a logarithm of the phase. Hence every smooth framed vortex has a
-framed-gauge representative which converges exponentially to the reference field
-(`TauCeti.Vortex.exists_framedGaugeGroup_norm_smul_sub_referenceField_le_mul_exp`).
+Every smooth field with the degree-$`m` end framing $`\alpha (z / |z|)^{-m} \to 1` is equivalent
+under the smooth framed gauge group to one normalized at its end
+({forward}`TauCeti.Vortex.exists_framedGaugeGroup_sectionValue_smul_eq`): the smooth framed gauge
+making $`g = \alpha (z / |z|)^{-m}` positive near infinity
+({name}`TauCeti.Vortex.exists_framedGaugeGroup_mul_eq_norm`) does this, without choosing a logarithm
+of the phase. Hence every smooth framed vortex has a framed-gauge representative which converges
+exponentially to the reference field
+({forward}`TauCeti.Vortex.exists_framedGaugeGroup_norm_smul_sub_referenceField_le_mul_exp`).
 
 The first derivatives decay at the same rates. For a vortex normalized at its end, the section of
-the end trivialization is the positive function `|α|`, and its covariant derivative is complex
-linear because `∂bar_a α = 0`. This determines its connection: outside a disc, the end
-trivialization has connection coefficients `(-(1 / 2) ∂_t log |α|², (1 / 2) ∂_s log |α|²)`
-(`TauCeti.Vortex.gaugeTransform_inv_windingPhase_apply_zero_of_equation_eq_zero`,
-`TauCeti.Vortex.gaugeTransform_inv_windingPhase_apply_one_of_equation_eq_zero`), and so does
-`x - x_ref`, whose section is `(|α| - 1) (z / |z|)^m`. The second derivatives of `log |α|²` decay
-(`TauCeti.Vortex.exists_eventually_norm_fderiv_fderiv_log_normSq_le_mul_exp`), as do the gradient
-of `|α|²` and the modulus defect. Hence outside a compact set the derivatives of both the end
-trivialization and of `x - x_ref` are at most `K exp (-c |z|)`
-(`TauCeti.Vortex.exists_eventually_norm_fderiv_gaugeTransform_inv_windingPhase_le_mul_exp`,
-`TauCeti.Vortex.exists_eventually_norm_fderiv_sub_referenceField_le_mul_exp`). When the connection
-is `C¹`, the bound for `x - x_ref` holds on the whole plane
-(`TauCeti.Vortex.exists_norm_fderiv_sub_referenceField_le_mul_exp`). The decay of the
+the end trivialization is the positive function $`|\alpha|`, and its covariant derivative is complex
+linear because $`\bar\partial_a \alpha = 0`. This determines its connection: outside a disc, the end
+trivialization has connection coefficients
+$`(-(1 / 2) \partial_t \log |\alpha|^2, (1 / 2) \partial_s \log |\alpha|^2)`
+({forward}`TauCeti.Vortex.gaugeTransform_inv_windingPhase_apply_zero_of_equation_eq_zero`,
+{forward}`TauCeti.Vortex.gaugeTransform_inv_windingPhase_apply_one_of_equation_eq_zero`), and so
+does $`x - x_{\mathrm{ref}}`, whose section is $`(|\alpha| - 1) (z / |z|)^m`. The second derivatives
+of $`\log |\alpha|^2` decay
+({name}`TauCeti.Vortex.exists_eventually_norm_fderiv_fderiv_log_normSq_le_mul_exp`), as do the
+gradient of $`|\alpha|^2` and the modulus defect. Hence outside a compact set the derivatives of
+both the end trivialization and of $`x - x_{\mathrm{ref}}` are at most $`K \exp(-c |z|)`
+({forward}`TauCeti.Vortex.exists_eventually_norm_fderiv_gaugeTransform_inv_windingPhase_le_mul_exp`,
+{forward}`TauCeti.Vortex.exists_eventually_norm_fderiv_sub_referenceField_le_mul_exp`). When the
+connection is $`C^1`, the bound for $`x - x_{\mathrm{ref}}` holds on the whole plane
+({forward}`TauCeti.Vortex.exists_norm_fderiv_sub_referenceField_le_mul_exp`). The decay of the
 derivatives of every order is
-`TauCeti.Vortex.isBigO_iteratedFDeriv_gaugeTransform_inv_sub_vacuumField`.
+{name (scope := "TauCeti.Analysis.PDE.Vortex.FramedGauge.DerivativeDecay")}`TauCeti.Vortex.isBigO_iteratedFDeriv_gaugeTransform_inv_sub_vacuumField`.
 
 ## Main definitions
 
-* `TauCeti.Vortex.windingPhase m`: the winding phase `(z / |z|)^m` as a map `ℂ → Circle`.
+* {forward_lean}`TauCeti.Vortex.windingPhase m`: the winding phase $`(z / |z|)^m` as a map
+  {lean}`ℂ → Circle`.
 
 ## Main results
 
-* `TauCeti.Vortex.gaugeForm_windingPhase`: the logarithmic derivative of the winding phase.
-* `TauCeti.Vortex.gaugeTransform_inv_windingPhase_referenceField`: the end trivialization takes
-  the reference field to the vacuum outside the cutoff disc.
-* `TauCeti.Vortex.sub_referenceField_apply_eq`: outside the cutoff disc, `x - x_ref` is the end
-  trivialization of `x` minus the vacuum, with its section part rotated by the winding phase.
-* `TauCeti.Vortex.exists_norm_sub_referenceField_le_mul_exp`: a vortex normalized at its end
-  converges exponentially to the reference field.
-* `TauCeti.Vortex.gaugeTransform_inv_windingPhase_apply_zero_of_equation_eq_zero`,
-  `TauCeti.Vortex.gaugeTransform_inv_windingPhase_apply_one_of_equation_eq_zero`: the end
-  trivialization of a vortex normalized at its end has connection `(i / 2) ⋆ d log |α|²`.
-* `TauCeti.Vortex.sub_referenceField_apply_zero_of_equation_eq_zero`,
-  `TauCeti.Vortex.sub_referenceField_apply_one_of_equation_eq_zero`: its connection is
-  `a_ref + (i / 2) ⋆ d log |α|²` outside the cutoff disc.
-* `TauCeti.Vortex.exists_eventually_norm_fderiv_gaugeTransform_inv_windingPhase_le_mul_exp`,
-  `TauCeti.Vortex.exists_eventually_norm_fderiv_sub_referenceField_le_mul_exp`: the first
-  derivatives of the end trivialization and of `x - x_ref` decay exponentially.
-* `TauCeti.Vortex.exists_norm_fderiv_sub_referenceField_le_mul_exp`: for a vortex with `C¹`
-  connection, the first derivatives of `x - x_ref` decay exponentially on the whole plane.
-* `TauCeti.Vortex.exists_framedGaugeGroup_sectionValue_smul_eq`: framed gauge normalization of the
-  end phase.
-* `TauCeti.Vortex.exists_framedGaugeGroup_norm_smul_sub_referenceField_le_mul_exp`: every smooth
-  framed vortex has a framed-gauge representative converging exponentially to the reference field.
+* {forward}`TauCeti.Vortex.gaugeForm_windingPhase`: the logarithmic derivative of the winding phase.
+* {forward}`TauCeti.Vortex.gaugeTransform_inv_windingPhase_referenceField`: the end trivialization
+  takes the reference field to the vacuum outside the cutoff disc.
+* {forward}`TauCeti.Vortex.sub_referenceField_apply_eq`: outside the cutoff disc,
+  $`x - x_{\mathrm{ref}}` is the end trivialization of $`x` minus the vacuum, with its section part
+  rotated by the winding phase.
+* {forward}`TauCeti.Vortex.exists_norm_sub_referenceField_le_mul_exp`: a vortex normalized at its
+  end converges exponentially to the reference field.
+* {forward}`TauCeti.Vortex.gaugeTransform_inv_windingPhase_apply_zero_of_equation_eq_zero`,
+  {forward}`TauCeti.Vortex.gaugeTransform_inv_windingPhase_apply_one_of_equation_eq_zero`: the end
+  trivialization of a vortex normalized at its end has connection
+  $`(i / 2) \star d \log |\alpha|^2`.
+* {forward}`TauCeti.Vortex.sub_referenceField_apply_zero_of_equation_eq_zero`,
+  {forward}`TauCeti.Vortex.sub_referenceField_apply_one_of_equation_eq_zero`: its connection is
+  $`a_{\mathrm{ref}} + (i / 2) \star d \log |\alpha|^2` outside the cutoff disc.
+* {forward}`TauCeti.Vortex.exists_eventually_norm_fderiv_gaugeTransform_inv_windingPhase_le_mul_exp`,
+  {forward}`TauCeti.Vortex.exists_eventually_norm_fderiv_sub_referenceField_le_mul_exp`: the first
+  derivatives of the end trivialization and of $`x - x_{\mathrm{ref}}` decay exponentially.
+* {forward}`TauCeti.Vortex.exists_norm_fderiv_sub_referenceField_le_mul_exp`: for a vortex with
+  $`C^1` connection, the first derivatives of $`x - x_{\mathrm{ref}}` decay exponentially on the
+  whole plane.
+* {forward}`TauCeti.Vortex.exists_framedGaugeGroup_sectionValue_smul_eq`: framed gauge normalization
+  of the end phase.
+* {forward}`TauCeti.Vortex.exists_framedGaugeGroup_norm_smul_sub_referenceField_le_mul_exp`: every
+  smooth framed vortex has a framed-gauge representative converging exponentially to the reference
+  field.
 
 ## References
 
-* A. Jaffe and C. H. Taubes, *Vortices and Monopoles*, Progress in Physics 2, Birkhäuser, 1980,
+* A. Jaffe and C. H. Taubes, _Vortices and Monopoles_, Progress in Physics 2, Birkhäuser, 1980,
   Chapter III.
-* C. H. Taubes, *Arbitrary N-vortex solutions to the first order Ginzburg–Landau equations*,
+* C. H. Taubes, _Arbitrary N-vortex solutions to the first order Ginzburg–Landau equations_,
   Comm. Math. Phys. 72 (1980), 277–292.
 -/
 
@@ -112,22 +125,22 @@ open scoped Topology ContDiff
 
 /-! ### The winding phase -/
 
-/-- The winding phase `(z / |z|)^m` as a circle-valued map on the plane. At the origin, where it
-has no continuous extension for `m ≠ 0`, its value is `1`. -/
+/-- The winding phase $`(z / |z|)^m` as a circle-valued map on the plane. At the origin, where it
+has no continuous extension for $`m \ne 0`, its value is $`1`. -/
 def windingPhase (m : ℕ) (z : ℂ) : Circle :=
   Circle.exp (m * arg z)
 
-/-- The winding phase of degree zero is `1`. -/
+/-- The winding phase of degree zero is $`1`. -/
 @[simp]
 theorem windingPhase_zero_left (z : ℂ) : windingPhase 0 z = 1 := by
   simp [windingPhase]
 
-/-- The winding phase is `1` at the origin. -/
+/-- The winding phase is $`1` at the origin. -/
 @[simp]
 theorem windingPhase_zero_right (m : ℕ) : windingPhase m 0 = 1 := by
   simp [windingPhase]
 
-/-- Off the origin, the winding phase is `(z / |z|)^m`. -/
+/-- Off the origin, the winding phase is $`(z / |z|)^m`. -/
 theorem coe_windingPhase (m : ℕ) {z : ℂ} (hz : z ≠ 0) :
     (windingPhase m z : ℂ) = (z / (‖z‖ : ℂ)) ^ m := by
   rw [windingPhase, Circle.exp_natCast_mul, Circle.coe_pow, Circle.coe_exp, exp_arg_mul_I hz]
@@ -145,8 +158,8 @@ theorem differentiableAt_windingPhase (m : ℕ) {z : ℂ} (hz : z ≠ 0) :
     DifferentiableAt ℝ (fun w ↦ (windingPhase m w : ℂ)) z :=
   (contDiffAt_windingPhase m hz (n := 1)).differentiableAt one_ne_zero
 
-/-- Off the origin, the winding phase is its value at `z` times the exponential of the real
-phase `m Im (log (w / z))`, which is smooth near `w = z`. -/
+/-- Off the origin, the winding phase is its value at {lean}`z` times the exponential of the real
+phase $`m \operatorname{Im}(\log(w / z))`, which is smooth near $`w = z`. -/
 private theorem windingPhase_eq_mul_exp (m : ℕ) {z w : ℂ} (hz : z ≠ 0) (hw : w ≠ 0) :
     windingPhase m w = windingPhase m z * Circle.exp (m * (log (w / z)).im) := by
   apply Circle.ext
@@ -158,7 +171,8 @@ private theorem windingPhase_eq_mul_exp (m : ℕ) {z w : ℂ} (hz : z ≠ 0) (hw
   congr 1
   field_simp
 
-/-- The logarithmic derivative of the winding phase is `m dθ`, where `dθ_z(v) = Im (v / z)`. -/
+/-- The logarithmic derivative of the winding phase is $`m\,d\theta`, where
+$`d\theta_z(v) = \operatorname{Im}(v / z)`. -/
 theorem gaugeForm_windingPhase (m : ℕ) {z : ℂ} (hz : z ≠ 0) (v : ℂ) :
     gaugeForm (windingPhase m) z v = m * (v / z).im := by
   set φ : ℂ → ℝ := fun w ↦ m * (log (w / z)).im
@@ -185,7 +199,7 @@ theorem gaugeForm_windingPhase (m : ℕ) {z : ℂ} (hz : z ≠ 0) (v : ℂ) :
   rw [hform, gaugeForm_mul hconst hexp, gaugeForm_exp hφ.differentiableAt, hφ.fderiv]
   simp [div_self hz, div_eq_mul_inv, mul_comm]
 
-/-- Off the origin, the derivative of the winding phase has norm at most `m / |z|`. -/
+/-- Off the origin, the derivative of the winding phase has norm at most $`m / |z|`. -/
 theorem norm_fderiv_windingPhase_le (m : ℕ) {z : ℂ} (hz : z ≠ 0) :
     ‖fderiv ℝ (fun w ↦ (windingPhase m w : ℂ)) z‖ ≤ m / ‖z‖ := by
   refine ContinuousLinearMap.opNorm_le_bound _ (by positivity) fun v ↦ ?_
@@ -198,9 +212,9 @@ theorem norm_fderiv_windingPhase_le (m : ℕ) {z : ℂ} (hz : z ≠ 0) :
 
 /-! ### The end trivialization of the reference field -/
 
-/-- **The end trivialization of the reference field is the vacuum.** Outside the cutoff disc,
+/-- *The end trivialization of the reference field is the vacuum.* Outside the cutoff disc,
 the gauge transformation by the inverse winding phase takes the reference field
-`(-i m dθ, (z / |z|)^m)` to the vacuum `(0, 1)`. -/
+$`(-i m\,d\theta, (z / |z|)^m)` to the vacuum $`(0, 1)`. -/
 theorem gaugeTransform_inv_windingPhase_referenceField (f : ContDiffBump (0 : ℝ)) (m : ℕ)
     {z : ℂ} (hz : f.rOut ≤ ‖z‖ ^ 2) :
     gaugeTransform (windingPhase m)⁻¹ (referenceField f m) z = vacuumField z := by
@@ -225,25 +239,25 @@ theorem gaugeTransform_inv_windingPhase_referenceField (f : ContDiffBump (0 : �
 
 variable {x : ℂ → EuclideanSpace ℝ (Fin 4)} {m : ℕ}
 
-/-- If the section of `x` is `|α|` times the winding phase at `z`, then the first section
-coordinate of its end trivialization is `|α| / 2` there. -/
+/-- If the section of {lean}`x` is $`|\alpha|` times the winding phase at {lean}`z`, then the first
+section coordinate of its end trivialization is $`|\alpha| / 2` there. -/
 theorem gaugeTransform_inv_windingPhase_apply_two {z : ℂ}
     (hphase : sectionValue x z = ‖sectionValue x z‖ * windingPhase m z) :
     gaugeTransform (windingPhase m)⁻¹ x z 2 = ‖sectionValue x z‖ / 2 := by
   simpa only [ofReal_re] using (sectionValue_eq_iff.1 (sectionValue_gaugeTransform_inv_eq hphase)).1
 
-/-- If the section of `x` is `|α|` times the winding phase at `z`, then the second section
-coordinate of its end trivialization vanishes there. -/
+/-- If the section of {lean}`x` is $`|\alpha|` times the winding phase at {lean}`z`, then the second
+section coordinate of its end trivialization vanishes there. -/
 theorem gaugeTransform_inv_windingPhase_apply_three {z : ℂ}
     (hphase : sectionValue x z = ‖sectionValue x z‖ * windingPhase m z) :
     gaugeTransform (windingPhase m)⁻¹ x z 3 = 0 := by
   simpa only [ofReal_im, zero_div] using
     (sectionValue_eq_iff.1 (sectionValue_gaugeTransform_inv_eq hphase)).2
 
-/-- **The connection in the end trivialization.** If the section of `x` is `|α|` times the
-winding phase near `z ≠ 0`, the connection coefficient `b'(v)` of the end trivialization of `x`
-satisfies `|b'(v)| |α| ≤ |∇_v α|`: it is the imaginary part of the covariant derivative of the
-real section `|α|`. -/
+/-- *The connection in the end trivialization.* If the section of {lean}`x` is $`|\alpha|` times the
+winding phase near $`z \ne 0`, the connection coefficient $`b'(v)` of the end trivialization of
+{lean}`x` satisfies $`|b'(v)|\, |\alpha| \le |\nabla_v \alpha|`: it is the imaginary part of the
+covariant derivative of the real section $`|\alpha|`. -/
 private theorem abs_mul_norm_le_norm_covariantDerivative {z : ℂ} (hz : z ≠ 0)
     (hp : DifferentiableAt ℝ (fun w ↦ x w 2) z) (hq : DifferentiableAt ℝ (fun w ↦ x w 3) z)
     (hphase : ∀ᶠ w in 𝓝 z, sectionValue x w = ‖sectionValue x w‖ * windingPhase m w) (v : ℂ) :
@@ -276,10 +290,12 @@ private theorem abs_mul_norm_le_norm_covariantDerivative {z : ℂ} (hz : z ≠ 0
         simpa only [norm_mul, Circle.norm_coe, one_mul] using
           abs_im_le_norm ((((windingPhase m)⁻¹ z : Circle) : ℂ) * covariantDerivative x z v)
 
-/-- **The pointwise distance to the reference field.** At a point `z` outside the cutoff disc
-near which the section of `x` is `|α|` times the winding phase, with `1 / 2 ≤ |α(z)| ≤ 1`, the
-distance from `x` to the reference field is controlled by the covariant derivative and the modulus
-defect: `‖x(z) - x_ref(z)‖ ≤ 2 |∇₁ α| + 2 |∇₂ α| + (1 - |α|²) / 2`. -/
+/-- *The pointwise distance to the reference field.* At a point {lean}`z` outside the cutoff disc
+near which the section of {lean}`x` is $`|\alpha|` times the winding phase, with
+$`1 / 2 \le |\alpha(z)| \le 1`, the distance from {lean}`x` to the reference field is controlled by
+the covariant derivative and the modulus defect:
+$`\|x(z) - x_{\mathrm{ref}}(z)\| \le 2 |\nabla_1 \alpha| + 2 |\nabla_2 \alpha| + (1 - |\alpha|^2) / 2`.
+-/
 private theorem norm_sub_referenceField_le (f : ContDiffBump (0 : ℝ)) {z : ℂ}
     (hrOut : f.rOut ≤ ‖z‖ ^ 2) (hp : DifferentiableAt ℝ (fun w ↦ x w 2) z)
     (hq : DifferentiableAt ℝ (fun w ↦ x w 3) z)
@@ -323,11 +339,11 @@ private theorem norm_sub_referenceField_le (f : ContDiffBump (0 : ℝ)) {z : ℂ
         (pow_le_pow_iff_left₀ (norm_nonneg _) (by positivity) two_ne_zero).1 hsq
     _ ≤ _ := by linarith
 
-/-- **Exponential convergence of an end-normalized vortex to the reference field.** Let `x` be a
-plane vortex with `|α| → 1` at infinity whose section is `|α|` times the winding phase
-`(z / |z|)^m` outside a compact set. Then for every `c < 1 / 2` the field converges to the
-reference field of `A_m^s` at rate `c`: `‖x(z) - x_ref(z)‖ ≤ K exp (-c |z|)`. Equivalently, its
-winding-`m` end trivialization converges to the vacuum at that rate. -/
+/-- *Exponential convergence of an end-normalized vortex to the reference field.* Let {lean}`x` be a
+plane vortex with $`|\alpha| \to 1` at infinity whose section is $`|\alpha|` times the winding phase
+$`(z / |z|)^m` outside a compact set. Then for every $`c < 1 / 2` the field converges to the
+reference field of $`A_m^s` at rate {lean}`c`: $`\|x(z) - x_{\mathrm{ref}}(z)\| \le K \exp(-c |z|)`.
+Equivalently, its winding-{lean}`m` end trivialization converges to the vacuum at that rate. -/
 theorem exists_norm_sub_referenceField_le_mul_exp
     (hb₁ : Continuous (fun w ↦ x w 0)) (hb₂ : Continuous (fun w ↦ x w 1))
     (hp : ContDiff ℝ 2 (fun w ↦ x w 2)) (hq : ContDiff ℝ 2 (fun w ↦ x w 3))
@@ -368,11 +384,11 @@ theorem exists_norm_sub_referenceField_le_mul_exp
 
 /-! ### The connection of an end-normalized vortex -/
 
-/-- The connection coefficients of the end trivialization of `x` at a point `z ≠ 0` near which the
-section of `x` is `|α|` times the winding phase, with `α (z) ≠ 0` and `∂bar_a α = 0` at `z`. The
-section of the end trivialization is the positive real function `|α|`, and its covariant derivative
-is complex linear, so its real and imaginary parts give `∂_t |α| = -b'₁ |α|` and
-`∂_s |α| = b'₂ |α|`. -/
+/-- The connection coefficients of the end trivialization of {lean}`x` at a point $`z \ne 0` near
+which the section of {lean}`x` is $`|\alpha|` times the winding phase, with $`\alpha (z) \ne 0` and
+$`\bar\partial_a \alpha = 0` at {lean}`z`. The section of the end trivialization is the positive
+real function $`|\alpha|`, and its covariant derivative is complex linear, so its real and imaginary
+parts give $`\partial_t |\alpha| = -b'_1 |\alpha|` and $`\partial_s |\alpha| = b'_2 |\alpha|`. -/
 private theorem gaugeTransform_inv_windingPhase_apply_zero_one {z : ℂ} (hz : z ≠ 0)
     (hp : DifferentiableAt ℝ (fun w ↦ x w 2) z) (hq : DifferentiableAt ℝ (fun w ↦ x w 3) z)
     (h₁ : equation x z 1 = 0) (h₂ : equation x z 2 = 0)
@@ -423,9 +439,10 @@ private theorem gaugeTransform_inv_windingPhase_apply_zero_one {z : ℂ} (hz : z
     field_simp
     nlinarith
 
-/-- **The connection of an end-normalized vortex.** At a point `z ≠ 0` near which the section of
-`x` is `|α|` times the winding phase, where `α (z) ≠ 0` and `∂bar_a α = 0`, the first connection
-coefficient of the end trivialization of `x` is `-(1 / 2) ∂_t log |α|²`. -/
+/-- *The connection of an end-normalized vortex.* At a point $`z \ne 0` near which the section of
+{lean}`x` is $`|\alpha|` times the winding phase, where $`\alpha (z) \ne 0` and
+$`\bar\partial_a \alpha = 0`, the first connection coefficient of the end trivialization of
+{lean}`x` is $`-(1 / 2) \partial_t \log |\alpha|^2`. -/
 theorem gaugeTransform_inv_windingPhase_apply_zero_of_equation_eq_zero {z : ℂ} (hz : z ≠ 0)
     (hp : DifferentiableAt ℝ (fun w ↦ x w 2) z) (hq : DifferentiableAt ℝ (fun w ↦ x w 3) z)
     (h₁ : equation x z 1 = 0) (h₂ : equation x z 2 = 0)
@@ -435,9 +452,10 @@ theorem gaugeTransform_inv_windingPhase_apply_zero_of_equation_eq_zero {z : ℂ}
       -(fderiv ℝ (fun w ↦ Real.log (4 * (x w 2 ^ 2 + x w 3 ^ 2))) z I / 2) :=
   (gaugeTransform_inv_windingPhase_apply_zero_one hz hp hq h₁ h₂ hphase hα).1
 
-/-- **The connection of an end-normalized vortex.** At a point `z ≠ 0` near which the section of
-`x` is `|α|` times the winding phase, where `α (z) ≠ 0` and `∂bar_a α = 0`, the second connection
-coefficient of the end trivialization of `x` is `(1 / 2) ∂_s log |α|²`. -/
+/-- *The connection of an end-normalized vortex.* At a point $`z \ne 0` near which the section of
+{lean}`x` is $`|\alpha|` times the winding phase, where $`\alpha (z) \ne 0` and
+$`\bar\partial_a \alpha = 0`, the second connection coefficient of the end trivialization of
+{lean}`x` is $`(1 / 2) \partial_s \log |\alpha|^2`. -/
 theorem gaugeTransform_inv_windingPhase_apply_one_of_equation_eq_zero {z : ℂ} (hz : z ≠ 0)
     (hp : DifferentiableAt ℝ (fun w ↦ x w 2) z) (hq : DifferentiableAt ℝ (fun w ↦ x w 3) z)
     (h₁ : equation x z 1 = 0) (h₂ : equation x z 2 = 0)
@@ -447,10 +465,11 @@ theorem gaugeTransform_inv_windingPhase_apply_one_of_equation_eq_zero {z : ℂ} 
       fderiv ℝ (fun w ↦ Real.log (4 * (x w 2 ^ 2 + x w 3 ^ 2))) z 1 / 2 :=
   (gaugeTransform_inv_windingPhase_apply_zero_one hz hp hq h₁ h₂ hphase hα).2
 
-/-- **`x - x_ref` outside the cutoff disc.** Since the end trivialization of the reference field
-is the vacuum, outside the cutoff disc `x - x_ref` is `g = u⁻¹ · x - vacuum` with its section part
-rotated by the winding phase `u`, which there equals the reference section `s`: its connection
-coefficients are those of `g`, and its section is `s` times the section of `g`. -/
+/-- *$`x - x_{\mathrm{ref}}` outside the cutoff disc.* Since the end trivialization of the reference
+field is the vacuum, outside the cutoff disc $`x - x_{\mathrm{ref}}` is
+$`g = u^{-1} \cdot x - \mathrm{vacuum}` with its section part rotated by the winding phase $`u`,
+which there equals the reference section $`s`: its connection coefficients are those of {lean}`g`,
+and its section is $`s` times the section of {lean}`g`. -/
 theorem sub_referenceField_apply_eq (f : ContDiffBump (0 : ℝ)) {z : ℂ}
     (hrOut : f.rOut ≤ ‖z‖ ^ 2) {g : EuclideanSpace ℝ (Fin 4)}
     (hg : gaugeTransform (windingPhase m)⁻¹ x z - vacuumField z = g) :
@@ -467,8 +486,9 @@ theorem sub_referenceField_apply_eq (f : ContDiffBump (0 : ℝ)) {z : ℂ}
   rw [hsub, gaugeLinearAction_apply, Pi.sub_apply,
     gaugeTransform_inv_windingPhase_referenceField f m hrOut, hg, hs]
 
-/-- Outside the cutoff disc, the connection coefficients of `x - x_ref` are those of the end
-trivialization of `x`, since the end trivialization of the reference field is the vacuum. -/
+/-- Outside the cutoff disc, the connection coefficients of $`x - x_{\mathrm{ref}}` are those of the
+end trivialization of {lean}`x`, since the end trivialization of the reference field is the vacuum.
+-/
 private theorem sub_referenceField_apply_eq_gaugeTransform_inv_windingPhase_apply
     (f : ContDiffBump (0 : ℝ)) {z : ℂ} (hrOut : f.rOut ≤ ‖z‖ ^ 2) {i : Fin 4}
     (hi : i = 0 ∨ i = 1) :
@@ -476,11 +496,12 @@ private theorem sub_referenceField_apply_eq_gaugeTransform_inv_windingPhase_appl
   rw [sub_referenceField_apply_eq f hrOut rfl]
   rcases hi with rfl | rfl <;> simp [vacuumField_apply]
 
-/-- **The connection of an end-normalized vortex.** At a point `z` outside the cutoff disc near
-which the section of `x` is `|α|` times the winding phase, where `α (z) ≠ 0` and `∂bar_a α = 0`,
-the first connection coefficient of `x` differs from that of the reference field by
-`-(1 / 2) ∂_t log |α|²`. Together with `sub_referenceField_apply_one_of_equation_eq_zero`, the
-connection of `x` is `a_ref + (i / 2) ⋆ d log |α|²` there. -/
+/-- *The connection of an end-normalized vortex.* At a point {lean}`z` outside the cutoff disc near
+which the section of {lean}`x` is $`|\alpha|` times the winding phase, where $`\alpha (z) \ne 0` and
+$`\bar\partial_a \alpha = 0`, the first connection coefficient of {lean}`x` differs from that of the
+reference field by $`-(1 / 2) \partial_t \log |\alpha|^2`. Together with
+{forward}`sub_referenceField_apply_one_of_equation_eq_zero`, the connection of {lean}`x` is
+$`a_{\mathrm{ref}} + (i / 2) \star d \log |\alpha|^2` there. -/
 theorem sub_referenceField_apply_zero_of_equation_eq_zero (f : ContDiffBump (0 : ℝ)) {z : ℂ}
     (hrOut : f.rOut ≤ ‖z‖ ^ 2) (hp : DifferentiableAt ℝ (fun w ↦ x w 2) z)
     (hq : DifferentiableAt ℝ (fun w ↦ x w 3) z) (h₁ : equation x z 1 = 0)
@@ -493,10 +514,10 @@ theorem sub_referenceField_apply_zero_of_equation_eq_zero (f : ContDiffBump (0 :
   exact gaugeTransform_inv_windingPhase_apply_zero_of_equation_eq_zero
     (ne_zero_of_rOut_le_norm_sq f hrOut) hp hq h₁ h₂ hphase hα
 
-/-- **The connection of an end-normalized vortex.** At a point `z` outside the cutoff disc near
-which the section of `x` is `|α|` times the winding phase, where `α (z) ≠ 0` and `∂bar_a α = 0`,
-the second connection coefficient of `x` differs from that of the reference field by
-`(1 / 2) ∂_s log |α|²`. -/
+/-- *The connection of an end-normalized vortex.* At a point {lean}`z` outside the cutoff disc near
+which the section of {lean}`x` is $`|\alpha|` times the winding phase, where $`\alpha (z) \ne 0` and
+$`\bar\partial_a \alpha = 0`, the second connection coefficient of {lean}`x` differs from that of
+the reference field by $`(1 / 2) \partial_s \log |\alpha|^2`. -/
 theorem sub_referenceField_apply_one_of_equation_eq_zero (f : ContDiffBump (0 : ℝ)) {z : ℂ}
     (hrOut : f.rOut ≤ ‖z‖ ^ 2) (hp : DifferentiableAt ℝ (fun w ↦ x w 2) z)
     (hq : DifferentiableAt ℝ (fun w ↦ x w 3) z) (h₁ : equation x z 1 = 0)
@@ -511,9 +532,9 @@ theorem sub_referenceField_apply_one_of_equation_eq_zero (f : ContDiffBump (0 : 
 
 /-! ### Exponential decay of the first derivatives -/
 
-/-- Outside a disc beyond which the section of a vortex `x` is `|α|` times the winding phase and
-nonzero, the derivative of each connection coefficient of the end trivialization of `x` is at most
-half the second derivative of `log |α|²`. -/
+/-- Outside a disc beyond which the section of a vortex {lean}`x` is $`|\alpha|` times the winding
+phase and nonzero, the derivative of each connection coefficient of the end trivialization of
+{lean}`x` is at most half the second derivative of $`\log |\alpha|^2`. -/
 private theorem norm_fderiv_gaugeTransform_inv_windingPhase_apply_le
     (hp : ContDiff ℝ 2 (fun w ↦ x w 2)) (hq : ContDiff ℝ 2 (fun w ↦ x w 3))
     (hsol : ∀ z, equation x z = 0) {R : ℝ} (hR : 0 ≤ R)
@@ -559,8 +580,8 @@ private theorem norm_fderiv_gaugeTransform_inv_windingPhase_apply_le
   rw [← Real.norm_eq_abs]
   linarith
 
-/-- Beyond some radius `R ≥ 1`, the section of a vortex normalized at its end with `|α| → 1` is
-`|α|` times the winding phase and satisfies `|α|² ≥ 1 / 4`. -/
+/-- Beyond some radius $`R \ge 1`, the section of a vortex normalized at its end with
+$`|\alpha| \to 1` is $`|\alpha|` times the winding phase and satisfies $`|\alpha|^2 \ge 1 / 4`. -/
 private theorem exists_radius_sectionValue_eq_and_quarter_le
     (hlim : Tendsto (fun z ↦ 4 * (x z 2 ^ 2 + x z 3 ^ 2)) (cocompact ℂ) (𝓝 1))
     (hphase : ∀ᶠ z in cocompact ℂ, sectionValue x z = ‖sectionValue x z‖ * windingPhase m z) :
@@ -576,10 +597,11 @@ private theorem exists_radius_sectionValue_eq_and_quarter_le
   · exact ((le_max_left R₀ R₂).trans (le_max_left _ _)).trans hw.le
   · exact ((le_max_right R₀ R₂).trans (le_max_left _ _)).trans hw.le
 
-/-- **The pointwise derivative of the end trivialization.** Beyond a radius `R ≥ 0` outside which
-the section of a vortex `x` is `|α|` times the winding phase and `|α|² ≥ 1 / 4`, the derivative of
-the end trivialization of `x` is bounded by the second derivative of `log |α|²` (the derivative of
-its connection) and the gradient of `|α|²` (the derivative of its section `|α|`). -/
+/-- *The pointwise derivative of the end trivialization.* Beyond a radius $`R \ge 0` outside which
+the section of a vortex {lean}`x` is $`|\alpha|` times the winding phase and
+$`|\alpha|^2 \ge 1 / 4`, the derivative of the end trivialization of {lean}`x` is bounded by the
+second derivative of $`\log |\alpha|^2` (the derivative of its connection) and the gradient of
+$`|\alpha|^2` (the derivative of its section $`|\alpha|`). -/
 private theorem norm_fderiv_gaugeTransform_inv_windingPhase_le
     (hp : ContDiff ℝ 2 (fun w ↦ x w 2)) (hq : ContDiff ℝ 2 (fun w ↦ x w 3))
     (hsol : ∀ z, equation x z = 0) {R : ℝ} (hR : 0 ≤ R)
@@ -615,10 +637,10 @@ private theorem norm_fderiv_gaugeTransform_inv_windingPhase_le
   have hN := norm_fderiv_norm_sectionValue_le hpz hqz (hquarter z hz)
   linarith [norm_nonneg (fderiv ℝ (fun w ↦ 4 * (x w 2 ^ 2 + x w 3 ^ 2)) z)]
 
-/-- **Exponential decay of the first derivatives of the end trivialization.** Let `x` be a plane
-vortex with `|α| → 1` at infinity whose section is `|α|` times the winding phase `(z / |z|)^m`
-outside a compact set. Then for every `c < 1 / 2` the derivative of its winding-`m` end
-trivialization decays at rate `c` outside a compact set. -/
+/-- *Exponential decay of the first derivatives of the end trivialization.* Let {lean}`x` be a plane
+vortex with $`|\alpha| \to 1` at infinity whose section is $`|\alpha|` times the winding phase
+$`(z / |z|)^m` outside a compact set. Then for every $`c < 1 / 2` the derivative of its
+winding-{lean}`m` end trivialization decays at rate {lean}`c` outside a compact set. -/
 theorem exists_eventually_norm_fderiv_gaugeTransform_inv_windingPhase_le_mul_exp
     (hp : ContDiff ℝ 2 (fun w ↦ x w 2)) (hq : ContDiff ℝ 2 (fun w ↦ x w 3))
     (hsol : ∀ z, equation x z = 0)
@@ -636,9 +658,10 @@ theorem exists_eventually_norm_fderiv_gaugeTransform_inv_windingPhase_le_mul_exp
   have h := norm_fderiv_gaugeTransform_inv_windingPhase_le hp hq hsol (by linarith) hphR hqR hzR
   linarith [hK₂ z]
 
-/-- Beyond a radius `R ≥ max 1 rOut` outside which the section of `x` is `|α|` times the winding
-phase, the section of `x - x_ref` is `(|α| - 1) (z / |z|)^m`. Where moreover
-`1 / 4 ≤ |α|² ≤ 1`, its derivative is bounded by the gradient of `|α|²` and the modulus defect. -/
+/-- Beyond a radius $`R \ge \max(1, \operatorname{rOut})` outside which the section of {lean}`x` is
+$`|\alpha|` times the winding phase, the section of $`x - x_{\mathrm{ref}}` is
+$`(|\alpha| - 1) (z / |z|)^m`. Where moreover $`1 / 4 \le |\alpha|^2 \le 1`, its derivative is
+bounded by the gradient of $`|\alpha|^2` and the modulus defect. -/
 private theorem norm_fderiv_sectionValue_sub_referenceField_le (f : ContDiffBump (0 : ℝ)) {R : ℝ}
     (hR : max 1 f.rOut ≤ R)
     (hphase : ∀ w : ℂ, R < ‖w‖ → sectionValue x w = ‖sectionValue x w‖ * windingPhase m w)
@@ -688,11 +711,12 @@ private theorem norm_fderiv_sectionValue_sub_referenceField_le (f : ContDiffBump
   have h2 := mul_le_mul hdefect hdW (norm_nonneg _) (by linarith)
   linarith
 
-/-- **The pointwise derivative of the distance to the reference field.** Beyond a radius
-`R ≥ max 1 rOut` outside which the section of a vortex `x` is `|α|` times the winding phase and
-`|α|² ≥ 1 / 4`, the derivative of `x - x_ref` is bounded by the second derivative of `log |α|²`
-(the derivative of the connection), the gradient of `|α|²` and the modulus defect (the derivative of
-the section `(|α| - 1) (z / |z|)^m` of `x - x_ref`). -/
+/-- *The pointwise derivative of the distance to the reference field.* Beyond a radius
+$`R \ge \max(1, \operatorname{rOut})` outside which the section of a vortex {lean}`x` is $`|\alpha|`
+times the winding phase and $`|\alpha|^2 \ge 1 / 4`, the derivative of $`x - x_{\mathrm{ref}}` is
+bounded by the second derivative of $`\log |\alpha|^2` (the derivative of the connection), the
+gradient of $`|\alpha|^2` and the modulus defect (the derivative of the section
+$`(|\alpha| - 1) (z / |z|)^m` of $`x - x_{\mathrm{ref}}`). -/
 private theorem norm_fderiv_sub_referenceField_le
     (hp : ContDiff ℝ 2 (fun w ↦ x w 2)) (hq : ContDiff ℝ 2 (fun w ↦ x w 3))
     (hsol : ∀ z, equation x z = 0) (f : ContDiffBump (0 : ℝ)) {R : ℝ} (hR : max 1 f.rOut ≤ R)
@@ -728,10 +752,11 @@ private theorem norm_fderiv_sub_referenceField_le
   linarith [hconn 0 (.inl rfl), hconn 1 (.inr rfl),
     norm_nonneg (fderiv ℝ (fun w ↦ 4 * (x w 2 ^ 2 + x w 3 ^ 2)) z)]
 
-/-- **Exponential decay of the first derivatives of an end-normalized vortex.** Let `x` be a plane
-vortex with `|α| → 1` at infinity whose section is `|α|` times the winding phase `(z / |z|)^m`
-outside a compact set. Then for every `c < 1 / 2` the derivative of `x - x_ref` decays at rate
-`c` outside a compact set: `‖D (x - x_ref) (z)‖ ≤ K exp (-c |z|)`. -/
+/-- *Exponential decay of the first derivatives of an end-normalized vortex.* Let {lean}`x` be a
+plane vortex with $`|\alpha| \to 1` at infinity whose section is $`|\alpha|` times the winding phase
+$`(z / |z|)^m` outside a compact set. Then for every $`c < 1 / 2` the derivative of
+$`x - x_{\mathrm{ref}}` decays at rate {lean}`c` outside a compact set:
+$`\|D(x - x_{\mathrm{ref}})(z)\| \le K \exp(-c |z|)`. -/
 theorem exists_eventually_norm_fderiv_sub_referenceField_le_mul_exp
     (hp : ContDiff ℝ 2 (fun w ↦ x w 2)) (hq : ContDiff ℝ 2 (fun w ↦ x w 3))
     (hsol : ∀ z, equation x z = 0)
@@ -758,10 +783,11 @@ theorem exists_eventually_norm_fderiv_sub_referenceField_le_mul_exp
         m * (K₃ * Real.exp (-(c * ‖z‖))) := by linarith [hK₂ z]
     _ = (K₁ + K₂ + m * K₃) * Real.exp (-(c * ‖z‖)) := by ring
 
-/-- **Exponential decay of the first derivatives of an end-normalized vortex on the plane.** Let
-`x` be a plane vortex with `C¹` connection and `|α| → 1` at infinity whose section is `|α|` times
-the winding phase `(z / |z|)^m` outside a compact set. Then for every `c < 1 / 2` the derivative of
-`x - x_ref` decays at rate `c` on the whole plane: `‖D (x - x_ref) (z)‖ ≤ K exp (-c |z|)`. -/
+/-- *Exponential decay of the first derivatives of an end-normalized vortex on the plane.* Let
+{lean}`x` be a plane vortex with $`C^1` connection and $`|\alpha| \to 1` at infinity whose section
+is $`|\alpha|` times the winding phase $`(z / |z|)^m` outside a compact set. Then for every
+$`c < 1 / 2` the derivative of $`x - x_{\mathrm{ref}}` decays at rate {lean}`c` on the whole plane:
+$`\|D(x - x_{\mathrm{ref}})(z)\| \le K \exp(-c |z|)`. -/
 theorem exists_norm_fderiv_sub_referenceField_le_mul_exp
     (hb₁ : ContDiff ℝ 1 (fun w ↦ x w 0)) (hb₂ : ContDiff ℝ 1 (fun w ↦ x w 1))
     (hp : ContDiff ℝ 2 (fun w ↦ x w 2)) (hq : ContDiff ℝ 2 (fun w ↦ x w 3))
@@ -782,9 +808,10 @@ theorem exists_norm_fderiv_sub_referenceField_le_mul_exp
 
 /-! ### Framed gauge normalization of the end phase -/
 
-/-- **Normalization of the end phase by a smooth framed gauge.** A smooth field whose section
-has the degree-`m` end framing `α (z / |z|)^(-m) → 1` is equivalent under the smooth framed gauge
-group to a field whose section is `|α|` times the winding phase outside a compact set. -/
+/-- *Normalization of the end phase by a smooth framed gauge.* A smooth field whose section has the
+degree-{lean}`m` end framing $`\alpha (z / |z|)^{-m} \to 1` is equivalent under the smooth framed
+gauge group to a field whose section is $`|\alpha|` times the winding phase outside a compact set.
+-/
 theorem exists_framedGaugeGroup_sectionValue_smul_eq (hx : ContDiff ℝ ∞ x)
     (hframe : Tendsto (fun z ↦ sectionValue x z * ((z / (‖z‖ : ℂ)) ^ m)⁻¹) (cocompact ℂ) (𝓝 1)) :
     ∃ u : framedGaugeGroup, ∀ᶠ z in cocompact ℂ,
@@ -809,10 +836,10 @@ theorem exists_framedGaugeGroup_sectionValue_smul_eq (hx : ContDiff ℝ ∞ x)
   rw [framedGaugeGroup_smul, sectionValue_gaugeTransform, norm_mul, Circle.norm_coe, one_mul,
     ← hz, mul_assoc, mul_assoc, hconj, mul_one]
 
-/-- **A framed representative converging exponentially to the reference field.** Every smooth
-plane vortex with the degree-`m` end framing `α (z / |z|)^(-m) → 1` has a smooth framed gauge
-transform whose section is `|α|` times the winding phase outside a compact set and which
-converges to the reference field of `A_m^s` at every rate `c < 1 / 2`. -/
+/-- *A framed representative converging exponentially to the reference field.* Every smooth plane
+vortex with the degree-{lean}`m` end framing $`\alpha (z / |z|)^{-m} \to 1` has a smooth framed
+gauge transform whose section is $`|\alpha|` times the winding phase outside a compact set and which
+converges to the reference field of $`A_m^s` at every rate $`c < 1 / 2`. -/
 theorem exists_framedGaugeGroup_norm_smul_sub_referenceField_le_mul_exp (hx : ContDiff ℝ ∞ x)
     (hsol : ∀ z, equation x z = 0)
     (hframe : Tendsto (fun z ↦ sectionValue x z * ((z / (‖z‖ : ℂ)) ^ m)⁻¹) (cocompact ℂ) (𝓝 1))

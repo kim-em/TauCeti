@@ -11,78 +11,86 @@ public import TauCeti.Analysis.PDE.Vortex.FramedGauge.Basic
 import TauCeti.Analysis.PDE.Vortex.Multiplier
 import TauCeti.Analysis.Sobolev.BesselPotential.Algebra
 import TauCeti.Analysis.Sobolev.BesselPotential.Embedding
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The Sobolev framed gauge group of plane vortices
 
-For a real order `s > 1` the Sobolev framed gauge group `G_s` (`sobolevGaugeGroup`) consists of
-the continuous circle-valued maps `u` on the plane with `u - 1 ∈ H^s(ℂ; ℂ)`: the real functions
-`Re u - 1` and `Im u` lie in the Bessel-potential space `H^s`
-(`TemperedDistribution.realSobolevFunctions`). Writing `u = 1 + h`, this is the group
-`{1 + h : h ∈ H^s, |1 + h| = 1}`, with `u` the continuous representative. The gauge group of
-the field space `A_m^k` of framed degree-`m` vortices (`TauCeti.Vortex.framedFieldSpace`) is
-`G_(k+1)`.
+For a real order $`s > 1` the Sobolev framed gauge group $`G_s`
+({forward (full := TauCeti.Vortex.sobolevGaugeGroup)}`sobolevGaugeGroup`) consists of the continuous
+circle-valued maps $`u` on the plane with $`u - 1 \in H^s(\mathbb{C}; \mathbb{C})`: the real
+functions $`\operatorname{Re} u - 1` and $`\operatorname{Im} u` lie in the Bessel-potential space
+$`H^s` ({name}`TemperedDistribution.realSobolevFunctions`). Writing $`u = 1 + h`, this is the group
+$`\{1 + h : h \in H^s, |1 + h| = 1\}`, with $`u` the continuous representative. The gauge group of
+the field space $`A_m^k` of framed degree-$`m` vortices ({name}`TauCeti.Vortex.framedFieldSpace`) is
+$`G_{k+1}`.
 
-Since `H^s(ℂ)` is an algebra for `s > 1`, the products `(1 + h)(1 + g) = 1 + (h + g + h g)` stay
-in the group, and the inverse is the complex conjugate `1 + conj h`. The Sobolev embedding gives
-the end condition `u → 1` at infinity, so the smooth elements of `G_s` are smooth framed gauges
-(`TauCeti.Vortex.framedGaugeGroup`); they form the subgroup `G_s ⊓ framedGaugeGroup`. Conversely,
-smooth gauges with `u - 1` compactly supported, such as `exp (i f)` for a smooth compactly
-supported phase `f`, lie in every `G_s`. A smooth framed gauge need not lie in `G_s`: a phase
-with a `1 / |z|` tail is not square integrable on the plane.
+Since $`H^s(\mathbb{C})` is an algebra for $`s > 1`, the products
+$`(1 + h)(1 + g) = 1 + (h + g + h g)` stay in the group, and the inverse is the complex conjugate
+$`1 + \operatorname{conj}(h)`. The Sobolev embedding gives the end condition $`u \to 1` at infinity,
+so the smooth elements of $`G_s` are smooth framed gauges ({name}`TauCeti.Vortex.framedGaugeGroup`);
+they form the subgroup $`G_s \sqcap`
+{name (full := TauCeti.Vortex.framedGaugeGroup)}`framedGaugeGroup`. Conversely, smooth gauges with
+$`u - 1` compactly supported, such as $`\exp(i(f))` for a smooth compactly supported phase $`f`, lie
+in every $`G_s`. A smooth framed gauge need not lie in $`G_s`: a phase with a $`1 / |z|` tail is not
+square integrable on the plane.
 
-The Sobolev embedding of `H^s(ℂ)` into `C^k` for `s > k + 1` makes every element of `G_s` a
-`C^k` map. In particular the elements of `G_(s+1)`, `s > 1`, are `C¹`, and the real one-form
-`Im (u⁻¹ du)` (`TauCeti.Vortex.gaugeForm`) has coefficients in `H^s`. Its product with `i` is the
-connection increment `u⁻¹ du` of the action `(a, α) ↦ (a - u⁻¹ du, u α)`.
+The Sobolev embedding of $`H^s(\mathbb{C})` into $`C^k` for $`s > k + 1` makes every element of
+$`G_s` a $`C^k` map. In particular the elements of $`G_{s+1}`, $`s > 1`, are $`C^1`, and the real
+one-form $`\operatorname{Im}(u^{-1}(du))` ({name}`TauCeti.Vortex.gaugeForm`) has coefficients in
+$`H^s`. Its product with $`i` is the connection increment $`u^{-1} du` of the action
+$`(a, \alpha) \mapsto (a - u^{-1} du, u \alpha)`.
 
-For an integer `k > 1` this action of `G_(k+1)` maps the affine field space `A_m^k` to itself.
-Writing `x = (a_m, α_m) + y` with `y ∈ H^k`, the transformed field is
-`(a_m, α_m) + (y_a, u y_α) + (-u⁻¹ du, (u - 1) α_m)`. The rotated variation `u y_α` lies in
-`H^k` because `H^k(ℂ)` is an algebra, and `(u - 1) α_m` lies in `H^k` because the reference
-section is smooth with bounded derivatives. The integer order enters only through this last
-multiplication. Composition of the action is multiplication of gauges
-(`TauCeti.Vortex.gaugeTransform_mul`), so `G_(k+1)` acts on `A_m^k`; the action is bundled as a
-`MulAction` instance, with the order condition supplied as `Fact (1 < k)`.
+For an integer $`k > 1` this action of $`G_{k+1}` maps the affine field space $`A_m^k` to itself.
+Writing $`x = (a_m, \alpha_m) + y` with $`y \in H^k`, the transformed field is
+$`(a_m, \alpha_m) + (y_a, u y_{\alpha}) + (-u^{-1} du, (u - 1) \alpha_m)`. The rotated variation
+$`u y_{\alpha}` lies in $`H^k` because $`H^k(\mathbb{C})` is an algebra, and $`(u - 1) \alpha_m`
+lies in $`H^k` because the reference section is smooth with bounded derivatives. The integer order
+enters only through this last multiplication. Composition of the action is multiplication of gauges
+({name}`TauCeti.Vortex.gaugeTransform_mul`), so $`G_{k+1}` acts on $`A_m^k`; the action is bundled
+as a {name}`MulAction` instance, with the order condition supplied as {forward_lean}`Fact (1 < k)`.
 
-The file `TauCeti.Analysis.PDE.Vortex.FramedGauge.Exponential` shows that the exponential
-`f ↦ exp (i f)` maps continuous real `H^s` phases injectively into `G_s`, and that its image
-contains an `H^s` ball around the identity. No topology or Banach Lie group charts on `G_s` are
-constructed here, and neither continuity nor smoothness of the action is asserted.
+The file {module -checked}`TauCeti.Analysis.PDE.Vortex.FramedGauge.Exponential` shows that the
+exponential $`f \mapsto \exp(i f)` maps continuous real $`H^s` phases injectively into $`G_s`, and
+that its image contains an $`H^s` ball around the identity. No topology or Banach Lie group charts
+on $`G_s` are constructed here, and neither continuity nor smoothness of the action is asserted.
 
 ## Main definitions
 
-* `TauCeti.Vortex.sobolevGaugeGroup hs`: the group `G_s`, `s > 1`, as a subgroup of `ℂ → Circle`.
-* The `MulAction` of `G_(k+1)` on the affine field space `A_m^k`, for an integer `k > 1`
-  (`TauCeti.Vortex.coe_sobolevGaugeGroup_smul`).
+* {forward}`TauCeti.Vortex.sobolevGaugeGroup`: the group $`G_s`, given a proof of $`s > 1`, as a
+  subgroup of {lean}`ℂ → Circle`.
+* The {name}`MulAction` of $`G_{k+1}` on the affine field space $`A_m^k`, for an integer $`k > 1`
+  ({forward}`TauCeti.Vortex.coe_sobolevGaugeGroup_smul`).
 
 ## Main results
 
-* `TauCeti.Vortex.exists_memSobolev_ae_eq_of_mem_sobolevGaugeGroup`: for `u ∈ G_s`, the complex
-  function `u - 1` lies in `H^s(ℂ; ℂ)`.
-* `TauCeti.Vortex.tendsto_cocompact_of_mem_sobolevGaugeGroup`: elements of `G_s` tend to one at
-  infinity.
-* `TauCeti.Vortex.mem_sobolevGaugeGroup_inf_framedGaugeGroup`: the smooth subgroup of `G_s` is
-  `G_s ⊓ framedGaugeGroup`.
-* `TauCeti.Vortex.mem_sobolevGaugeGroup_of_hasCompactSupport`: compactly supported smooth gauges
-  lie in `G_s`.
-* `TauCeti.Vortex.contDiff_of_mem_sobolevGaugeGroup`: elements of `G_s` are `C^k` for
-  `s > k + 1`.
-* `TauCeti.Vortex.differentiable_of_mem_sobolevGaugeGroup`: elements of `G_s` are differentiable
-  for `s > 2`.
-* `TauCeti.Vortex.gaugeForm_apply_mem_realSobolevFunctions`: for a gauge in `G_(s+1)`,
-  `Im (u⁻¹ du)` has coefficients in `H^s`.
-* `TauCeti.Vortex.gaugeLinearAction_mem_sobolevFields_iff`: the linear action of `G_s` preserves
-  `H^s` variations.
-* `TauCeti.Vortex.gaugeTransform_mem_framedFieldSpace_iff_of_mem_sobolevGaugeGroup`: the action of
-  `G_(k+1)` preserves the affine field space `A_m^k`, for every integer `k > 1`.
-* The action of `G_(k+1)` on `A_m^k` is free (an `IsCancelSMul` instance).
+* {forward}`TauCeti.Vortex.exists_memSobolev_ae_eq_of_mem_sobolevGaugeGroup`: for $`u \in G_s`, the
+  complex function $`u - 1` lies in $`H^s(\mathbb{C}; \mathbb{C})`.
+* {forward}`TauCeti.Vortex.tendsto_cocompact_of_mem_sobolevGaugeGroup`: elements of $`G_s` tend to
+  one at infinity.
+* {forward}`TauCeti.Vortex.mem_sobolevGaugeGroup_inf_framedGaugeGroup`: the smooth subgroup of
+  $`G_s` is $`G_s \sqcap` {name (full := TauCeti.Vortex.framedGaugeGroup)}`framedGaugeGroup`.
+* {forward}`TauCeti.Vortex.mem_sobolevGaugeGroup_of_hasCompactSupport`: compactly supported smooth
+  gauges lie in $`G_s`.
+* {forward}`TauCeti.Vortex.contDiff_of_mem_sobolevGaugeGroup`: elements of $`G_s` are $`C^k` for
+  $`s > k + 1`.
+* {forward}`TauCeti.Vortex.differentiable_of_mem_sobolevGaugeGroup`: elements of $`G_s` are
+  differentiable for $`s > 2`.
+* {forward}`TauCeti.Vortex.gaugeForm_apply_mem_realSobolevFunctions`: for a gauge in $`G_{s+1}`,
+  $`\operatorname{Im}(u^{-1}(du))` has coefficients in $`H^s`.
+* {forward}`TauCeti.Vortex.gaugeLinearAction_mem_sobolevFields_iff`: the linear action of $`G_s`
+  preserves $`H^s` variations.
+* {forward}`TauCeti.Vortex.gaugeTransform_mem_framedFieldSpace_iff_of_mem_sobolevGaugeGroup`: the
+  action of $`G_{k+1}` preserves the affine field space $`A_m^k`, for every integer $`k > 1`.
+* The action of $`G_{k+1}` on $`A_m^k` is free (an {name}`IsCancelSMul` instance).
 
 ## References
 
-* A. Jaffe and C. H. Taubes, *Vortices and Monopoles*, Progress in Physics 2, Birkhäuser, 1980,
+* A. Jaffe and C. H. Taubes, _Vortices and Monopoles_, Progress in Physics 2, Birkhäuser, 1980,
   Chapter III.
-* C. H. Taubes, *Arbitrary N-vortex solutions to the first order Ginzburg–Landau equations*,
+* C. H. Taubes, _Arbitrary N-vortex solutions to the first order Ginzburg–Landau equations_,
   Comm. Math. Phys. 72 (1980), 277–292.
 -/
 
@@ -95,8 +103,9 @@ namespace TauCeti.Vortex
 open Complex ComplexConjugate Filter Module TemperedDistribution
 open scoped ContDiff Topology
 
-/-- **The Sobolev framed gauge group `G_s`**, `s > 1`: the continuous circle-valued maps `u` on
-the plane with `u - 1 ∈ H^s(ℂ; ℂ)`, that is, with `Re u - 1` and `Im u` in `H^s`. -/
+/-- *The Sobolev framed gauge group $`G_s`*, $`s > 1`: the continuous circle-valued maps $`u` on the
+plane with $`u - 1 \in H^s(\mathbb{C}; \mathbb{C})`, that is, with $`\operatorname{Re} u - 1` and
+$`\operatorname{Im} u` in $`H^s`. -/
 def sobolevGaugeGroup {s : ℝ} (hs : 1 < s) : Subgroup (ℂ → Circle) where
   carrier := {u | Continuous u ∧ (fun z ↦ (u z : ℂ).re - 1) ∈ realSobolevFunctions ℂ s 2 ∧
     (fun z ↦ (u z : ℂ).im) ∈ realSobolevFunctions ℂ s 2}
@@ -130,7 +139,8 @@ def sobolevGaugeGroup {s : ℝ} (hs : 1 < s) : Subgroup (ℂ → Circle) where
       ext z
       simp
 
-/-- Membership in `G_s`: continuity, and `Re u - 1`, `Im u` in `H^s`. -/
+/-- Membership in $`G_s`: continuity, and $`\operatorname{Re} u - 1`, $`\operatorname{Im} u` in
+$`H^s`. -/
 @[simp]
 theorem mem_sobolevGaugeGroup {s : ℝ} (hs : 1 < s) (u : ℂ → Circle) :
     u ∈ sobolevGaugeGroup hs ↔ Continuous u ∧
@@ -140,9 +150,9 @@ theorem mem_sobolevGaugeGroup {s : ℝ} (hs : 1 < s) (u : ℂ → Circle) :
 
 open MeasureTheory in
 open scoped SchwartzMap in
-/-- **Elements of `G_s` are `1 + h` with `h ∈ H^s(ℂ; ℂ)`.** For `u ∈ G_s`, the complex function
-`u - 1` agrees almost everywhere with an `L²` function in Mathlib's Bessel-potential space
-`H^s(ℂ; ℂ)`. -/
+/-- *Elements of $`G_s` are $`1 + h` with $`h \in H^s(\mathbb{C}; \mathbb{C})`.* For $`u \in G_s`,
+the complex function $`u - 1` agrees almost everywhere with an $`L^2` function in Mathlib's
+Bessel-potential space $`H^s(\mathbb{C}; \mathbb{C})`. -/
 theorem exists_memSobolev_ae_eq_of_mem_sobolevGaugeGroup {s : ℝ} {hs : 1 < s} {u : ℂ → Circle}
     (hu : u ∈ sobolevGaugeGroup hs) :
     ∃ h : Lp ℂ 2 (volume : Measure ℂ), h =ᵐ[volume] (fun z ↦ (u z : ℂ) - 1) ∧
@@ -152,7 +162,8 @@ theorem exists_memSobolev_ae_eq_of_mem_sobolevGaugeGroup {s : ℝ} {hs : 1 < s} 
   refine ⟨h, hae.trans (Eventually.of_forall fun z ↦ ?_), hh⟩
   apply Complex.ext <;> simp
 
-/-- The Sobolev gauge groups decrease as the order increases: `G_s ≤ G_s'` for `1 < s' ≤ s`. -/
+/-- The Sobolev gauge groups decrease as the order increases: $`G_s \le G_s'` for $`1 < s' \le s`.
+-/
 theorem sobolevGaugeGroup_mono {s s' : ℝ} (hs' : 1 < s') (h : s' ≤ s) :
     sobolevGaugeGroup (hs'.trans_le h) ≤ sobolevGaugeGroup hs' := by
   intro u hu
@@ -160,7 +171,7 @@ theorem sobolevGaugeGroup_mono {s s' : ℝ} (hs' : 1 < s') (h : s' ≤ s) :
   have hmono := realSobolevFunctions_mono (E := ℂ) (p := 2) (by norm_num) (by norm_num) h
   exact (mem_sobolevGaugeGroup _ u).2 ⟨hu, hmono hu₁, hmono hu₂⟩
 
-/-- **Elements of `G_s` tend to one at infinity**, by the Sobolev embedding of `H^s`, `s > 1`, into
+/-- *Elements of $`G_s` tend to one at infinity*, by the Sobolev embedding of $`H^s`, $`s > 1`, into
 the continuous functions vanishing at infinity. -/
 theorem tendsto_cocompact_of_mem_sobolevGaugeGroup {s : ℝ} {hs : 1 < s} {u : ℂ → Circle}
     (hu : u ∈ sobolevGaugeGroup hs) : Tendsto u (cocompact ℂ) (𝓝 1) := by
@@ -183,22 +194,22 @@ theorem tendsto_cocompact_of_mem_sobolevGaugeGroup {s : ℝ} {hs : 1 < s} {u : �
     simpa using h
   exact tendsto_subtype_rng.2 (by simpa using hc)
 
-/-- **Smooth elements of `G_s` are smooth framed gauges.** -/
+/-- *Smooth elements of $`G_s` are smooth framed gauges.* -/
 theorem mem_framedGaugeGroup_of_mem_sobolevGaugeGroup {s : ℝ} {hs : 1 < s} {u : ℂ → Circle}
     (hu : u ∈ sobolevGaugeGroup hs) (hsmooth : ContDiff ℝ ∞ (fun z ↦ (u z : ℂ))) :
     u ∈ framedGaugeGroup :=
   (mem_framedGaugeGroup u).2 ⟨hsmooth, tendsto_cocompact_of_mem_sobolevGaugeGroup hu⟩
 
-/-- **The smooth subgroup of `G_s`** is its intersection with the smooth framed gauge group: it
-consists of the elements of `G_s` that are smooth. -/
+/-- *The smooth subgroup of $`G_s`* is its intersection with the smooth framed gauge group: it
+consists of the elements of $`G_s` that are smooth. -/
 theorem mem_sobolevGaugeGroup_inf_framedGaugeGroup {s : ℝ} (hs : 1 < s) (u : ℂ → Circle) :
     u ∈ sobolevGaugeGroup hs ⊓ framedGaugeGroup ↔
       u ∈ sobolevGaugeGroup hs ∧ ContDiff ℝ ∞ (fun z ↦ (u z : ℂ)) :=
   ⟨fun h ↦ ⟨Subgroup.mem_inf.1 h |>.1, ((mem_framedGaugeGroup u).1 (Subgroup.mem_inf.1 h).2).1⟩,
     fun h ↦ Subgroup.mem_inf.2 ⟨h.1, mem_framedGaugeGroup_of_mem_sobolevGaugeGroup h.1 h.2⟩⟩
 
-/-- **Compactly supported smooth gauges lie in `G_s`**: if `u` is smooth and `u - 1` has compact
-support, then `u` lies in every `G_s`. -/
+/-- *Compactly supported smooth gauges lie in $`G_s`*: if {lean}`u` is smooth and $`u - 1` has
+compact support, then {lean}`u` lies in every $`G_s`. -/
 theorem mem_sobolevGaugeGroup_of_hasCompactSupport {s : ℝ} (hs : 1 < s) {u : ℂ → Circle}
     (hsmooth : ContDiff ℝ ∞ (fun z ↦ (u z : ℂ)))
     (hc : HasCompactSupport (fun z ↦ (u z : ℂ) - 1)) : u ∈ sobolevGaugeGroup hs := by
@@ -213,9 +224,9 @@ theorem mem_sobolevGaugeGroup_of_hasCompactSupport {s : ℝ} (hs : 1 < s) {u : �
     ext z
     simp
 
-/-- **Sobolev gauges are `C^k`.** For `s > k + 1`, every element of `G_s` is of class `C^k`, by
-the Sobolev embedding of `H^s(ℂ)` into `C^k`. In particular the elements of `G_(s+1)`, `s > 1`, are
-`C¹`, so their logarithmic derivative `u⁻¹ du` is defined classically. -/
+/-- *Sobolev gauges are $`C^k`.* For $`s > k + 1`, every element of $`G_s` is of class $`C^k`, by
+the Sobolev embedding of $`H^s(\mathbb{C})` into $`C^k`. In particular the elements of $`G_{s+1}`,
+$`s > 1`, are $`C^1`, so their logarithmic derivative $`u^{-1} du` is defined classically. -/
 theorem contDiff_of_mem_sobolevGaugeGroup {s : ℝ} {hs : 1 < s} {k : ℕ} (hk : k + 1 < s)
     {u : ℂ → Circle} (hu : u ∈ sobolevGaugeGroup hs) : ContDiff ℝ k (fun z ↦ (u z : ℂ)) := by
   obtain ⟨hu, hu₁, hu₂⟩ := (mem_sobolevGaugeGroup hs u).1 hu
@@ -233,19 +244,20 @@ theorem contDiff_of_mem_sobolevGaugeGroup {s : ℝ} {hs : 1 < s} {k : ℕ} (hk :
   exact ((ofRealCLM.contDiff.comp hre).add contDiff_const).add
     ((ofRealCLM.contDiff.comp him).mul contDiff_const)
 
-/-- **Sobolev gauges are differentiable.** For `s > 2`, every element of `G_s` is differentiable,
-as it is `C¹` by `contDiff_of_mem_sobolevGaugeGroup`. This is the hypothesis `gaugeTransform_mul`
-needs. -/
+/-- *Sobolev gauges are differentiable.* For $`s > 2`, every element of $`G_s` is differentiable, as
+it is $`C^1` by {name}`contDiff_of_mem_sobolevGaugeGroup`. This is the hypothesis
+{name}`gaugeTransform_mul` needs. -/
 theorem differentiable_of_mem_sobolevGaugeGroup {s : ℝ} {hs : 1 < s} (h2 : 2 < s)
     {u : ℂ → Circle} (hu : u ∈ sobolevGaugeGroup hs) : Differentiable ℝ (fun z ↦ (u z : ℂ)) :=
   (contDiff_of_mem_sobolevGaugeGroup (k := 1) (by push_cast; linarith) hu).differentiable
     one_ne_zero
 
-/-- **The connection increment of a Sobolev gauge.** For `s > 1` and a gauge `u ∈ G_(s+1)`, which
-is `C¹` by `contDiff_of_mem_sobolevGaugeGroup`, the real one-form `Im (u⁻¹ du)` has coefficients in
-`H^s`: in each direction `v`, `Im (u⁻¹ du) (v) = Re u · ∂_v Im u - Im u · ∂_v Re u`, a combination
-of products of `H^s` functions. Hence the action `a ↦ a - u⁻¹ du` preserves connections whose
-coefficients differ from a reference by `H^s` functions. -/
+/-- *The connection increment of a Sobolev gauge.* For $`s > 1` and a gauge $`u \in G_{s+1}`, which
+is $`C^1` by {name}`contDiff_of_mem_sobolevGaugeGroup`, the real one-form
+$`\operatorname{Im}(u^{-1}(du))` has coefficients in $`H^s`: in each direction {lean}`v`,
+$`\operatorname{Im}(u^{-1} du)(v) = \operatorname{Re} u \cdot \partial_v \operatorname{Im} u - \operatorname{Im} u \cdot \partial_v \operatorname{Re} u`,
+a combination of products of $`H^s` functions. Hence the action $`a \mapsto a - u^{-1} du` preserves
+connections whose coefficients differ from a reference by $`H^s` functions. -/
 theorem gaugeForm_apply_mem_realSobolevFunctions {s : ℝ} (hs : 1 < s) {u : ℂ → Circle}
     (hu : u ∈ sobolevGaugeGroup (hs.trans (lt_add_one s))) (v : ℂ) :
     (fun z ↦ gaugeForm u z v) ∈ realSobolevFunctions ℂ s 2 := by
@@ -291,10 +303,10 @@ theorem gaugeForm_apply_mem_realSobolevFunctions {s : ℝ} (hs : 1 < s) {u : ℂ
 
 /-! ### The action on the affine field space -/
 
-/-- **Sobolev gauges act on Sobolev variations.** For `s > 1`, the linear part of the action of
-`u ∈ G_s`, which fixes the connection variation and multiplies the section variation by `u`,
-preserves `H^s` fields: with `u = 1 + h`, the rotated section variation is `δα + h δα`, and
-`H^s(ℂ)` is an algebra. -/
+/-- *Sobolev gauges act on Sobolev variations.* For $`s > 1`, the linear part of the action of
+$`u \in G_s`, which fixes the connection variation and multiplies the section variation by
+{lean}`u`, preserves $`H^s` fields: with $`u = 1 + h`, the rotated section variation is
+$`\delta\alpha + h \, \delta\alpha`, and $`H^s(\mathbb{C})` is an algebra. -/
 theorem gaugeLinearAction_mem_sobolevFields {s : ℝ} {hs : 1 < s} {u : ℂ → Circle}
     (hu : u ∈ sobolevGaugeGroup hs) {y : ℂ → EuclideanSpace ℝ (Fin 4)}
     (hy : y ∈ sobolevFields s) : gaugeLinearAction u y ∈ sobolevFields s := by
@@ -318,7 +330,7 @@ theorem gaugeLinearAction_mem_sobolevFields {s : ℝ} {hs : 1 < s} {u : ℂ → 
     simp [gaugeLinearAction_apply]
     ring
 
-/-- The linear action of `u ∈ G_s`, `s > 1`, preserves `H^s` fields in both directions. -/
+/-- The linear action of $`u \in G_s`, $`s > 1`, preserves $`H^s` fields in both directions. -/
 @[simp]
 theorem gaugeLinearAction_mem_sobolevFields_iff {s : ℝ} {hs : 1 < s} {u : ℂ → Circle}
     (hu : u ∈ sobolevGaugeGroup hs) {y : ℂ → EuclideanSpace ℝ (Fin 4)} :
@@ -326,11 +338,12 @@ theorem gaugeLinearAction_mem_sobolevFields_iff {s : ℝ} {hs : 1 < s} {u : ℂ 
   ⟨fun h ↦ by simpa using gaugeLinearAction_mem_sobolevFields (inv_mem hu) h,
     gaugeLinearAction_mem_sobolevFields hu⟩
 
-/-- **A Sobolev gauge moves the reference field by an `H^k` field.** For an integer `k > 1` and
-`u ∈ G_(k+1)`, the field `u · (a_m, α_m) - (a_m, α_m)` lies in `H^k`. Its connection part is
-`-u⁻¹ du`, whose coefficients lie in `H^k` (`gaugeForm_apply_mem_realSobolevFunctions`), and its
-section part is `(u - 1) α_m`, the product of an `H^(k+1)` function with the smooth reference
-section, all of whose derivatives are bounded. -/
+/-- *A Sobolev gauge moves the reference field by an $`H^k` field.* For an integer $`k > 1` and
+$`u \in G_{k+1}`, the field $`u \cdot (a_m, \alpha_m) - (a_m, \alpha_m)` lies in $`H^k`. Its
+connection part is $`-u^{-1} du`, whose coefficients lie in $`H^k`
+({name}`gaugeForm_apply_mem_realSobolevFunctions`), and its section part is $`(u - 1) \alpha_m`, the
+product of an $`H^{k+1}` function with the smooth reference section, all of whose derivatives are
+bounded. -/
 theorem gaugeTransform_referenceField_sub_mem_sobolevFields {k : ℕ} (hk : 1 < k)
     {hs : 1 < (k : ℝ) + 1} {u : ℂ → Circle} (hu : u ∈ sobolevGaugeGroup hs)
     (f : ContDiffBump (0 : ℝ)) (m : ℕ) :
@@ -363,10 +376,10 @@ theorem gaugeTransform_referenceField_sub_mem_sobolevFields {k : ℕ} (hk : 1 < 
     simp [gaugeTransform_apply]
     ring
 
-/-- **The Sobolev gauge group `G_(k+1)` acts on the affine field space `A_m^k`**, for every integer
-`k > 1`: the charge-one action `(a, α) ↦ (a - u⁻¹ du, u α)` of `u ∈ G_(k+1)` maps `A_m^k` to
-itself. Composition is multiplication of gauges (`gaugeTransform_mul`, which applies since the
-elements of `G_(k+1)` are `C¹`). -/
+/-- *The Sobolev gauge group $`G_{k+1}` acts on the affine field space $`A_m^k`*, for every integer
+$`k > 1`: the charge-one action $`(a, \alpha) \mapsto (a - u^{-1} du, u \alpha)` of $`u \in G_{k+1}`
+maps $`A_m^k` to itself. Composition is multiplication of gauges ({name}`gaugeTransform_mul`, which
+applies since the elements of $`G_{k+1}` are $`C^1`). -/
 theorem gaugeTransform_mem_framedFieldSpace {k : ℕ} (hk : 1 < k) {hs : 1 < (k : ℝ) + 1}
     {u : ℂ → Circle} (hu : u ∈ sobolevGaugeGroup hs) {f : ContDiffBump (0 : ℝ)} {m : ℕ}
     {x : ℂ → EuclideanSpace ℝ (Fin 4)} (hx : x ∈ framedFieldSpace f m k) :
@@ -383,7 +396,7 @@ theorem gaugeTransform_mem_framedFieldSpace {k : ℕ} (hk : 1 < k) {hs : 1 < (k 
     (sobolevGaugeGroup_mono hk' (le_add_of_nonneg_right zero_le_one) hu) hx)
     (gaugeTransform_referenceField_sub_mem_sobolevFields hk hu f m)
 
-/-- The action of `u ∈ G_(k+1)`, `k > 1`, preserves `A_m^k` in both directions. -/
+/-- The action of $`u \in G_{k+1}`, $`k > 1`, preserves $`A_m^k` in both directions. -/
 @[simp]
 theorem gaugeTransform_mem_framedFieldSpace_iff_of_mem_sobolevGaugeGroup {k : ℕ} (hk : 1 < k)
     {hs : 1 < (k : ℝ) + 1} {u : ℂ → Circle} (hu : u ∈ sobolevGaugeGroup hs)
@@ -395,10 +408,10 @@ theorem gaugeTransform_mem_framedFieldSpace_iff_of_mem_sobolevGaugeGroup {k : �
   rwa [← gaugeTransform_mul (differentiable_of_mem_sobolevGaugeGroup h2 (inv_mem hu))
     (differentiable_of_mem_sobolevGaugeGroup h2 hu), inv_mul_cancel, gaugeTransform_one] at h'
 
-/-- **The action of `G_(k+1)` on `A_m^k`**, for an integer `k > 1`: a gauge `u` acts on a framed
-field by the charge-one transformation `(a, α) ↦ (a - u⁻¹ du, u α)`. The action laws are
-`gaugeTransform_one` and `gaugeTransform_mul`, which applies since the elements of `G_(k+1)` are
-`C¹`. -/
+/-- *The action of $`G_{k+1}` on $`A_m^k`*, for an integer $`k > 1`: a gauge $`u` acts on a framed
+field by the charge-one transformation $`(a, \alpha) \mapsto (a - u^{-1} du, u \alpha)`. The action
+laws are {name}`gaugeTransform_one` and {name}`gaugeTransform_mul`, which applies since the elements
+of $`G_{k+1}` are $`C^1`. -/
 instance {k : ℕ} [Fact (1 < k)] {hs : 1 < (k : ℝ) + 1} {f : ContDiffBump (0 : ℝ)} {m : ℕ} :
     MulAction (sobolevGaugeGroup hs) (framedFieldSpace f m k) where
   smul u x := ⟨gaugeTransform u x, gaugeTransform_mem_framedFieldSpace Fact.out u.property
@@ -409,14 +422,14 @@ instance {k : ℕ} [Fact (1 < k)] {hs : 1 < (k : ℝ) + 1} {f : ContDiffBump (0 
     exact Subtype.ext (gaugeTransform_mul (differentiable_of_mem_sobolevGaugeGroup h2 u.property)
       (differentiable_of_mem_sobolevGaugeGroup h2 v.property) x)
 
-/-- The bundled action of `G_(k+1)` on `A_m^k` is the charge-one coordinate transformation. -/
+/-- The bundled action of $`G_{k+1}` on $`A_m^k` is the charge-one coordinate transformation. -/
 @[simp]
 theorem coe_sobolevGaugeGroup_smul {k : ℕ} [Fact (1 < k)] {hs : 1 < (k : ℝ) + 1}
     {f : ContDiffBump (0 : ℝ)} {m : ℕ} (u : sobolevGaugeGroup hs) (x : framedFieldSpace f m k) :
     ((u • x : framedFieldSpace f m k) : ℂ → EuclideanSpace ℝ (Fin 4)) =
       gaugeTransform u x := (rfl)
 
-/-- **The action of `G_(k+1)` on `A_m^k` is free**: an element of `G_(k+1)` fixing one field is the
+/-- *The action of $`G_{k+1}` on $`A_m^k` is free*: an element of $`G_{k+1}` fixing one field is the
 identity. -/
 instance {k : ℕ} [Fact (1 < k)] {hs : 1 < (k : ℝ) + 1} {f : ContDiffBump (0 : ℝ)} {m : ℕ} :
     IsCancelSMul (sobolevGaugeGroup hs) (framedFieldSpace f m k) := by

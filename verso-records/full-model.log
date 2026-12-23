@@ -3603,3 +3603,19 @@
 2026-12-23 21:32:21 chunk 28: 89 files from TauCeti/Analysis/PDE/Spectrum/Mixed/MinMax.lean to TauCeti/Analysis/PDE/Vortex/Dilation/Sobolev.lean
 2026-12-23 21:41:27 chunk 28 done in 546s: 89 files, chunk cost $9.76, escalated 18, errors 0; total 24377 files, $1624.28
 2026-12-23 21:41:28 chunk 29: 55 files from TauCeti/Analysis/PDE/Vortex/Dilation/SpectralGap.lean to TauCeti/Analysis/PDE/Vortex/FramedGauge/Phase.lean
+2026-12-23 21:47:04 chunk 29 done in 336s: 55 files, chunk cost $4.09, escalated 2, errors 0; total 24432 files, $1628.37
+2026-12-23 21:47:05 chunk 30: 34 files from TauCeti/Analysis/PDE/Vortex/FramedGauge/Polynomial.lean to TauCeti/Analysis/PDE/Vortex/Kernel/Coboundary.lean
+2026-12-23 21:53:20 chunk 30 done in 375s: 34 files, chunk cost $3.74, escalated 11, errors 0; total 24466 files, $1632.11
+2026-12-23 21:53:21 chunk 31: 26 files from TauCeti/Analysis/PDE/Vortex/Kernel/Coercivity.lean to TauCeti/Analysis/PDE/Vortex/PotentialSolve.lean
+2026-12-23 21:57:31 chunk 31 done in 250s: 26 files, chunk cost $3.44, escalated 7, errors 0; total 24492 files, $1635.55
+2026-12-23 21:57:32 chunk 32: 21 files from TauCeti/Analysis/PDE/Vortex/ParameterDerivative/IteratedDeriv.lean to TauCeti/Analysis/PDE/Vortex/Sobolev/Adjoint/Inverse.lean
+2026-12-23 22:01:13 chunk 32 done in 221s: 21 files, chunk cost $2.50, escalated 3, errors 0; total 24513 files, $1638.05
+2026-12-23 22:01:13 chunk 33: 16 files from TauCeti/Analysis/PDE/Vortex/RightInverse.lean to TauCeti/Analysis/PDE/Vortex/WeakRigidMotion.lean
+2026-12-23 22:05:01 chunk 33 done in 228s: 16 files, chunk cost $2.16, escalated 3, errors 0; total 24529 files, $1640.21
+2026-12-23 22:05:02 chunk 34: 19 files from TauCeti/Analysis/PDE/Vortex/Variational.lean to TauCeti/Analysis/PDE/Wave/Duhamel/Basic.lean
+2026-12-23 22:07:25 chunk 34 done in 142s: 19 files, chunk cost $2.47, escalated 3, errors 0; total 24548 files, $1642.68
+2026-12-23 22:07:25 chunk 35: 16 files from TauCeti/Analysis/PDE/Wave/Duhamel/Strichartz.lean to TauCeti/Analysis/PDE/Wave/Riesz/Holomorphy.lean
+2026-12-23 22:10:08 chunk 35 done in 163s: 16 files, chunk cost $2.21, escalated 5, errors 0; total 24564 files, $1644.88
+2026-12-23 22:10:09 chunk 36: 16 files from TauCeti/Analysis/PDE/Wave/Retarded.lean to TauCeti/Analysis/PDE/Wave/WaveMap/Sphere.lean
+2026-12-23 22:11:59 chunk 36 done in 111s: 16 files, chunk cost $1.65, escalated 2, errors 0; total 24580 files, $1646.54
+2026-12-23 22:12:00 chunk 37: 14 files from TauCeti/Analysis/PDE/Wave/TimeExponentTwo.lean to TauCeti/Analysis/PDE/Yamabe/Bubble/Stereographic.lean

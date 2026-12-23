@@ -12,90 +12,97 @@ import TauCeti.Analysis.PDE.Strichartz.HomogeneousBesov
 import TauCeti.Analysis.PDE.Wave.MixedNorm
 import TauCeti.Analysis.PDE.Wave.Sobolev.Strichartz
 import TauCeti.Analysis.PDE.Wave.TimeExponentTwo
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Wave evolutions of data in homogeneous Sobolev spaces
 
-On a nontrivial real inner product space `E` of dimension `n`, let `D = √(-Δ)` and let `Pⱼ`,
-`j ∈ ℤ`, be the homogeneous Littlewood–Paley blocks built from a bump function `φ`. The free wave
-equation `∂ₜ²u = Δu` with data `u(0) = f` and `∂ₜu(0) = g` in `L²` is solved by
-`u(t) = cos(tD) f + D⁻¹ sin(tD) g` (`TauCeti.waveCosPropagator`, `TauCeti.waveSinPropagator`). For a
-wave-admissible pair `(q, r)` with `r < ∞` and scaling-critical regularity `γ`, it satisfies the
-Strichartz estimate with the norms of the data in the homogeneous Sobolev spaces `\dot H^γ` and
-`\dot H^{γ - 1}`, in their Littlewood–Paley form
-(`ContDiffBump.exists_eLpNorm_eLpNorm_waveCosPropagator_le_tsum_sq_rpow` and its companions).
+On a nontrivial real inner product space $`E` of dimension $`n`, let $`D = \sqrt{-\Delta}` and let
+$`P_j`, $`j \in \mathbb{Z}`, be the homogeneous Littlewood–Paley blocks built from a bump function
+$`\varphi`. The free wave equation $`\partial_t^2 u = \Delta u` with data $`u(0) = f` and
+$`\partial_t u(0) = g` in $`L^2` is solved by $`u(t) = \cos(tD) f + D^{-1} \sin(tD) g`
+({name}`TauCeti.waveCosPropagator`, {name}`TauCeti.waveSinPropagator`). For a wave-admissible pair
+$`(q, r)` with $`r < \infty` and scaling-critical regularity $`\gamma`, it satisfies the Strichartz
+estimate with the norms of the data in the homogeneous Sobolev spaces $`\dot H^{\gamma}` and
+$`\dot H^{\gamma - 1}`, in their Littlewood–Paley form
+({name}`ContDiffBump.exists_eLpNorm_eLpNorm_waveCosPropagator_le_tsum_sq_rpow` and its companions).
 
-This file treats data in these Sobolev spaces themselves, `\dot H^γ = \dot B^γ_{2,2}`
-(`TauCeti.HomogeneousBesovSpace`), which are spaces of tempered distributions modulo those with
-spectrum at the origin, not of `L²` functions; for `γ ≠ 0` they contain data that are not `L²`
-functions (through their low frequencies for `γ > 0`, their high frequencies for `γ < 0`), so
-`cos(tD)` and `D⁻¹ sin(tD)` have no a priori meaning on them. For
-`f ∈ \dot H^γ` and `g ∈ \dot H^{γ - 1}` the file considers the dyadic series
+This file treats data in these Sobolev spaces themselves, $`\dot H^{\gamma} = \dot B^{\gamma}_{2,2}`
+({name}`TauCeti.HomogeneousBesovSpace`), which are spaces of tempered distributions modulo those
+with spectrum at the origin, not of $`L^2` functions; for $`\gamma \ne 0` they contain data that are
+not $`L^2` functions (through their low frequencies for $`\gamma > 0`, their high frequencies for
+$`\gamma < 0`), so $`\cos(tD)` and $`D^{-1} \sin(tD)` have no a priori meaning on them. For
+$`f \in \dot H^{\gamma}` and $`g \in \dot H^{\gamma - 1}` the file considers the dyadic series
 
-`∑ⱼ cos(tD) Pⱼ f` and `∑ⱼ D⁻¹ sin(tD) Pⱼ g`,
+$`\sum_j \cos(tD) P_j f` and $`\sum_j D^{-1} \sin(tD) P_j g`,
 
-whose pieces are the evolutions of the `L²` blocks of the data, and shows that these series
-converge in `L^q_t L^r_x` along the finite sets of scales, to some `U : ℝ → L^r`, with
+whose pieces are the evolutions of the $`L^2` blocks of the data, and shows that these series
+converge in $`L^q_t L^r_x` along the finite sets of scales, to some $`U : \mathbb{R} \to L^r`, with
 
-`‖U‖_{L^q_t L^r_x} ≤ C ‖f‖_{\dot H^γ}`, respectively `‖U‖_{L^q_t L^r_x} ≤ C ‖g‖_{\dot H^{γ - 1}}`,
+$`\|U\|_{L^q_t L^r_x} \le C \|f\|_{\dot H^{\gamma}}`, respectively
+$`\|U\|_{L^q_t L^r_x} \le C \|g\|_{\dot H^{\gamma - 1}}`,
 
-and `C` independent of the data. When the data are `L²` functions, the limit agrees with
-`cos(tD) f`, respectively `D⁻¹ sin(tD) g`, for almost every `t`, so it extends the `L²` solution of
-the free wave equation. This holds at the wave-admissible pairs with `2 < q < ∞` and `r < ∞`
-(`ContDiffBump.exists_tendsto_eLpNorm_eLpNorm_sub_sum_waveCosPropagator_block_sq`,
-`ContDiffBump.exists_tendsto_eLpNorm_eLpNorm_sub_sum_waveSinPropagator_block_sq`), at the pairs
-`(∞, r)` with `2 ≤ r < ∞` and `γ = n / 2 - n / r`
-(`ContDiffBump.exists_tendsto_eLpNorm_top_eLpNorm_sub_sum_waveCosPropagator_block_sq` and its
-`D⁻¹ sin(tD)` counterpart), and in dimension `n ≥ 4` at the pairs `(2, r)` from the endpoint on,
-with `r < ∞` and `γ = n / 2 - n / r - 1 / 2`
-(`ContDiffBump.exists_tendsto_eLpNorm_eLpNorm_sub_sum_waveCosPropagator_block_sq_of_le_endpoint`
-and its `D⁻¹ sin(tD)` counterpart).
+and $`C` independent of the data. When the data are $`L^2` functions, the limit agrees with
+$`\cos(tD) f`, respectively $`D^{-1} \sin(tD) g`, for almost every $`t`, so it extends the $`L^2`
+solution of the free wave equation. This holds at the wave-admissible pairs with $`2 < q < \infty`
+and $`r < \infty`
+({forward}`ContDiffBump.exists_tendsto_eLpNorm_eLpNorm_sub_sum_waveCosPropagator_block_sq`,
+{forward}`ContDiffBump.exists_tendsto_eLpNorm_eLpNorm_sub_sum_waveSinPropagator_block_sq`), at the
+pairs $`(\infty, r)` with $`2 \le r < \infty` and $`\gamma = n / 2 - n / r`
+({forward}`ContDiffBump.exists_tendsto_eLpNorm_top_eLpNorm_sub_sum_waveCosPropagator_block_sq` and
+its $`D^{-1} \sin(tD)` counterpart), and in dimension $`n \ge 4` at the pairs $`(2, r)` from the
+endpoint on, with $`r < \infty` and $`\gamma = n / 2 - n / r - 1 / 2`
+({forward}`ContDiffBump.exists_tendsto_eLpNorm_eLpNorm_sub_sum_waveCosPropagator_block_sq_of_le_endpoint`
+and its $`D^{-1} \sin(tD)` counterpart).
 
-At the pairs `(∞, r)` with `2 ≤ r < ∞` the series converge at every time, not only in mixed norm:
-they converge in `L^r` uniformly in `t`, to continuous `U : ℝ → L^r`. The `cos(tD)` evolution of
-`f ∈ \dot H^γ`, `γ = n / 2 - n / r`, attains its datum, `U(0) = ∑ⱼ Pⱼ f` in `L^r`, so that
-`U(t) → ∑ⱼ Pⱼ f` in `L^r` as `t → 0`
-(`ContDiffBump.exists_continuous_tendsto_iSup_eLpNorm_sub_sum_waveCosPropagator_block_sq`). The
-`D⁻¹ sin(tD)` evolution of `g ∈ \dot H^{γ - 1}` has `U(0) = 0`
-(`ContDiffBump.exists_continuous_tendsto_iSup_eLpNorm_sub_sum_waveSinPropagator_block_sq`), and
-since `γ - 1 < n / 2` it attains the velocity `g` in the sense of distributions: for every Schwartz
-function `ψ`, `t ↦ ∫ ψ(x) U(t)(x) dx` is differentiable at `0` with derivative the value at `ψ` of
-the realisation of `g`
-(`ContDiffBump.hasDerivAt_integral_mul_of_tendsto_sum_waveSinPropagator_block`).
+At the pairs $`(\infty, r)` with $`2 \le r < \infty` the series converge at every time, not only in
+mixed norm: they converge in $`L^r` uniformly in $`t`, to continuous $`U : \mathbb{R} \to L^r`. The
+$`\cos(tD)` evolution of $`f \in \dot H^{\gamma}`, $`\gamma = n / 2 - n / r`, attains its datum,
+$`U(0) = \sum_j P_j f` in $`L^r`, so that $`U(t) \to \sum_j P_j f` in $`L^r` as $`t \to 0`
+({forward}`ContDiffBump.exists_continuous_tendsto_iSup_eLpNorm_sub_sum_waveCosPropagator_block_sq`).
+The $`D^{-1} \sin(tD)` evolution of $`g \in \dot H^{\gamma - 1}` has $`U(0) = 0`
+({forward}`ContDiffBump.exists_continuous_tendsto_iSup_eLpNorm_sub_sum_waveSinPropagator_block_sq`),
+and since $`\gamma - 1 < n / 2` it attains the velocity $`g` in the sense of distributions: for
+every Schwartz function $`\psi`, $`t \mapsto \int \psi(x) U(t)(x) \, dx` is differentiable at $`0`
+with derivative the value at $`\psi` of the realisation of $`g`
+({name (scope := "TauCeti.Analysis.PDE.Wave.BesovData")}`ContDiffBump.hasDerivAt_integral_mul_of_tendsto_sum_waveSinPropagator_block`).
 
-These are the counterparts for `\dot B^γ_{2,2}` of the dyadic series for data in `\dot B^γ_{2,1}`
-of `TauCeti.Analysis.PDE.Wave.BesovData`. Since `\dot B^γ_{2,1}` is contained in
-`\dot B^γ_{2,2}`, the data here are more general, at the price of `r < ∞`, where the
-Littlewood–Paley square function is bounded, and, at the pairs with `q < ∞`, of convergence in
-mixed norm only. The pairs `(q, ∞)` are not covered: there the Besov space `\dot B^γ_{2,1}` is the
-right space for the data, and the bound with `\dot H^{n/2}` at `(∞, ∞)` is false
-(`TauCeti.not_exists_eLpNorm_top_eLpNorm_top_waveCosPropagator_add_waveSinPropagator_le`, in the
-plane).
+These are the counterparts for $`\dot B^{\gamma}_{2,2}` of the dyadic series for data in
+$`\dot B^{\gamma}_{2,1}` of {module -checked}`TauCeti.Analysis.PDE.Wave.BesovData`. Since
+$`\dot B^{\gamma}_{2,1}` is contained in $`\dot B^{\gamma}_{2,2}`, the data here are more general,
+at the price of $`r < \infty`, where the Littlewood–Paley square function is bounded, and, at the
+pairs with $`q < \infty`, of convergence in mixed norm only. The pairs $`(q, \infty)` are not
+covered: there the Besov space $`\dot B^{\gamma}_{2,1}` is the right space for the data, and the
+bound with $`\dot H^{n/2}` at $`(\infty, \infty)` is false
+({name (scope := "TauCeti.Analysis.PDE.Wave.Sobolev.Sharpness")}`TauCeti.not_exists_eLpNorm_top_eLpNorm_top_waveCosPropagator_add_waveSinPropagator_le`,
+in the plane).
 
 ## The argument
 
-The square-sum estimates for `L²` data
-(`ContDiffBump.exists_eLpNorm_eLpNorm_waveCosPropagator_le_tsum_sq_rpow`,
-`ContDiffBump.exists_eLpNorm_top_eLpNorm_waveCosPropagator_le_tsum_sq_rpow`,
-`ContDiffBump.exists_eLpNorm_eLpNorm_waveCosPropagator_le_tsum_sq_rpow_of_le_endpoint` and their
-`D⁻¹ sin(tD)` counterparts) are the hypothesis of the general convergence theorem for dyadic
-series with `\dot H^σ` data,
-`ContDiffBump.exists_tendsto_eLpNorm_eLpNorm_sub_sum_apply_block_of_le_tsum_sq_rpow`, and both
-propagators are strongly continuous in `t`. For the continuity at the pairs `(∞, r)`, the
+The square-sum estimates for $`L^2` data
+({name}`ContDiffBump.exists_eLpNorm_eLpNorm_waveCosPropagator_le_tsum_sq_rpow`,
+{name}`ContDiffBump.exists_eLpNorm_top_eLpNorm_waveCosPropagator_le_tsum_sq_rpow`,
+{name}`ContDiffBump.exists_eLpNorm_eLpNorm_waveCosPropagator_le_tsum_sq_rpow_of_le_endpoint` and
+their $`D^{-1} \sin(tD)` counterparts) are the hypothesis of the general convergence theorem for
+dyadic series with $`\dot H^{\sigma}` data,
+{name}`ContDiffBump.exists_tendsto_eLpNorm_eLpNorm_sub_sum_apply_block_of_le_tsum_sq_rpow`, and both
+propagators are strongly continuous in $`t`. For the continuity at the pairs $`(\infty, r)`, the
 frequency-localized estimates at every time
-(`ContDiffBump.exists_eLpNorm_waveCosPropagator_littlewoodPaley_le` and its `D⁻¹ sin(tD)`
+({name}`ContDiffBump.exists_eLpNorm_waveCosPropagator_littlewoodPaley_le` and its $`D^{-1} \sin(tD)`
 counterpart) give the square-sum estimates at every time
-(`ContDiffBump.exists_forall_eLpNorm_le_tsum_sq_rpow_of_littlewoodPaley_le`), which make the series
-converge uniformly in `t`
-(`ContDiffBump.exists_continuous_tendsto_iSup_eLpNorm_sub_sum_apply_block_of_le_tsum_sq_rpow`);
-each block evolves continuously in `L^r` by Bernstein's inequality
-(`ContDiffBump.tendsto_eLpNorm_fourierMultiplierCLM_littlewoodPaley_sub`).
+({name}`ContDiffBump.exists_forall_eLpNorm_le_tsum_sq_rpow_of_littlewoodPaley_le`), which make the
+series converge uniformly in $`t`
+({name}`ContDiffBump.exists_continuous_tendsto_iSup_eLpNorm_sub_sum_apply_block_of_le_tsum_sq_rpow`);
+each block evolves continuously in $`L^r` by Bernstein's inequality
+({name}`ContDiffBump.tendsto_eLpNorm_fourierMultiplierCLM_littlewoodPaley_sub`).
 
 ## References
 
-* T. Tao, *Nonlinear Dispersive Equations: Local and Global Analysis*, CBMS Regional Conference
+* T. Tao, _Nonlinear Dispersive Equations: Local and Global Analysis_, CBMS Regional Conference
   Series in Mathematics 106, AMS, 2006, Theorem 2.6 and its proof.
-* M. Keel and T. Tao, *Endpoint Strichartz estimates*, Amer. J. Math. 120 (1998), Section 6.
+* M. Keel and T. Tao, _Endpoint Strichartz estimates_, Amer. J. Math. 120 (1998), Section 6.
 -/
 
 public section
@@ -108,18 +115,19 @@ namespace ContDiffBump
 variable {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E] [FiniteDimensional ℝ E]
   [MeasurableSpace E] [BorelSpace E] [Nontrivial E] (φ : ContDiffBump (0 : E)) {r : ℝ≥0∞}
 
-/-! ### The pairs `(q, r)` with `2 < q < ∞` -/
+/-! ### The pairs $`(q, r)` with $`2 < q < \infty` -/
 
 section Admissible
 
 variable {q : ℝ≥0}
 
-/-- **`cos(tD)` on data in `\dot H^γ`.** Let `(q, r)` be wave-admissible,
-`2 / q + (n - 1) / r ≤ (n - 1) / 2`, with `2 < q < ∞` and `r < ∞`, and let
-`γ = n / 2 - n / r - 1 / q`. There is `C` such that for every `f ∈ \dot H^γ = \dot B^γ_{2,2}` the
-dyadic series `∑ⱼ cos(tD) Pⱼ f` converges in `L^q_t L^r_x` to some `U : ℝ → L^r`, with
-`‖U‖_{L^q_t L^r_x} ≤ C ‖f‖_{\dot H^γ}`, and `U(t) = cos(tD) f` for almost every `t` when `f` is an
-`L²` function. -/
+/-- *$`\cos(tD)` on data in $`\dot H^{\gamma}`.* Let $`(q, r)` be wave-admissible,
+$`2 / q + (n - 1) / r \le (n - 1) / 2`, with $`2 < q < \infty` and $`r < \infty`, and let
+$`\gamma = n / 2 - n / r - 1 / q`. There is $`C` such that for every
+$`f \in \dot H^{\gamma} = \dot B^{\gamma}_{2,2}` the dyadic series $`\sum_j \cos(tD) P_j f`
+converges in $`L^q_t L^r_x` to some $`U : \mathbb{R} \to L^r`, with
+$`\|U\|_{L^q_t L^r_x} \le C \|f\|_{\dot H^{\gamma}}`, and $`U(t) = \cos(tD) f` for almost every $`t`
+when $`f` is an $`L^2` function. -/
 theorem exists_tendsto_eLpNorm_eLpNorm_sub_sum_waveCosPropagator_block_sq [Fact (1 ≤ r)]
     (hq : 2 < q) (hqr : 2 / (q : ℝ) + ((Module.finrank ℝ E : ℝ) - 1) * (r⁻¹).toReal ≤
       ((Module.finrank ℝ E : ℝ) - 1) / 2) (hr : r ≠ ∞) :
@@ -137,12 +145,12 @@ theorem exists_tendsto_eLpNorm_eLpNorm_sub_sum_waveCosPropagator_block_sq [Fact 
     (fun x ↦ (continuous_waveCosPropagator_apply x).aestronglyMeasurable)
     (φ.exists_eLpNorm_eLpNorm_waveCosPropagator_le_tsum_sq_rpow hq hqr hr)
 
-/-- **`D⁻¹ sin(tD)` on data in `\dot H^{γ - 1}`.** Under the hypotheses of
-`ContDiffBump.exists_tendsto_eLpNorm_eLpNorm_sub_sum_waveCosPropagator_block_sq`, there is `C`
-such that for every `g ∈ \dot H^{γ - 1} = \dot B^{γ - 1}_{2,2}` the dyadic series
-`∑ⱼ D⁻¹ sin(tD) Pⱼ g` converges in `L^q_t L^r_x` to some `U : ℝ → L^r`, with
-`‖U‖_{L^q_t L^r_x} ≤ C ‖g‖_{\dot H^{γ - 1}}`, and `U(t) = D⁻¹ sin(tD) g` for almost every `t` when
-`g` is an `L²` function. -/
+/-- *$`D^{-1} \sin(tD)` on data in $`\dot H^{\gamma - 1}`.* Under the hypotheses of
+{name}`ContDiffBump.exists_tendsto_eLpNorm_eLpNorm_sub_sum_waveCosPropagator_block_sq`, there is
+$`C` such that for every $`g \in \dot H^{\gamma - 1} = \dot B^{\gamma - 1}_{2,2}` the dyadic series
+$`\sum_j D^{-1} \sin(tD) P_j g` converges in $`L^q_t L^r_x` to some $`U : \mathbb{R} \to L^r`, with
+$`\|U\|_{L^q_t L^r_x} \le C \|g\|_{\dot H^{\gamma - 1}}`, and $`U(t) = D^{-1} \sin(tD) g` for almost
+every $`t` when $`g` is an $`L^2` function. -/
 theorem exists_tendsto_eLpNorm_eLpNorm_sub_sum_waveSinPropagator_block_sq [Fact (1 ≤ r)]
     (hq : 2 < q) (hqr : 2 / (q : ℝ) + ((Module.finrank ℝ E : ℝ) - 1) * (r⁻¹).toReal ≤
       ((Module.finrank ℝ E : ℝ) - 1) / 2) (hr : r ≠ ∞) :
@@ -162,13 +170,15 @@ theorem exists_tendsto_eLpNorm_eLpNorm_sub_sum_waveSinPropagator_block_sq [Fact 
 
 end Admissible
 
-/-! ### The pairs `(∞, r)` -/
+/-! ### The pairs $`(\infty, r)` -/
 
-/-- **`cos(tD)` on data in `\dot H^γ` at the pairs `(∞, r)`.** Let `2 ≤ r < ∞` and
-`γ = n / 2 - n / r`. There is `C` such that for every `f ∈ \dot H^γ = \dot B^γ_{2,2}` the dyadic
-series `∑ⱼ cos(tD) Pⱼ f` converges in `L^∞_t L^r_x` to some `U : ℝ → L^r`, with
-`‖U‖_{L^∞_t L^r_x} ≤ C ‖f‖_{\dot H^γ}`, and `U(t) = cos(tD) f` for almost every `t` when `f` is an
-`L²` function. At `r = 2` this is the energy bound with `γ = 0`. -/
+/-- *$`\cos(tD)` on data in $`\dot H^{\gamma}` at the pairs $`(\infty, r)`.* Let $`2 \le r < \infty`
+and $`\gamma = n / 2 - n / r`. There is $`C` such that for every
+$`f \in \dot H^{\gamma} = \dot B^{\gamma}_{2,2}` the dyadic series $`\sum_j \cos(tD) P_j f`
+converges in $`L^{\infty}_t L^r_x` to some $`U : \mathbb{R} \to L^r`, with
+$`\|U\|_{L^{\infty}_t L^r_x} \le C \|f\|_{\dot H^{\gamma}}`, and $`U(t) = \cos(tD) f` for almost
+every $`t` when $`f` is an $`L^2` function. At $`r = 2` this is the energy bound with $`\gamma = 0`.
+-/
 theorem exists_tendsto_eLpNorm_top_eLpNorm_sub_sum_waveCosPropagator_block_sq (hr2 : 2 ≤ r)
     (hr : r ≠ ∞) :
     ∃ C : ℝ≥0, ∀ f : HomogeneousBesovSpace ℂ φ ((Module.finrank ℝ E : ℝ) / 2 -
@@ -185,11 +195,12 @@ theorem exists_tendsto_eLpNorm_top_eLpNorm_sub_sum_waveCosPropagator_block_sq (h
     (fun x ↦ (continuous_waveCosPropagator_apply x).aestronglyMeasurable)
     (φ.exists_eLpNorm_top_eLpNorm_waveCosPropagator_le_tsum_sq_rpow hr2 hr)
 
-/-- **`D⁻¹ sin(tD)` on data in `\dot H^{γ - 1}` at the pairs `(∞, r)`.** Let `2 ≤ r < ∞` and
-`γ = n / 2 - n / r`. There is `C` such that for every `g ∈ \dot H^{γ - 1} = \dot B^{γ - 1}_{2,2}`
-the dyadic series `∑ⱼ D⁻¹ sin(tD) Pⱼ g` converges in `L^∞_t L^r_x` to some `U : ℝ → L^r`, with
-`‖U‖_{L^∞_t L^r_x} ≤ C ‖g‖_{\dot H^{γ - 1}}`, and `U(t) = D⁻¹ sin(tD) g` for almost every `t` when
-`g` is an `L²` function. -/
+/-- *$`D^{-1} \sin(tD)` on data in $`\dot H^{\gamma - 1}` at the pairs $`(\infty, r)`.* Let
+$`2 \le r < \infty` and $`\gamma = n / 2 - n / r`. There is $`C` such that for every
+$`g \in \dot H^{\gamma - 1} = \dot B^{\gamma - 1}_{2,2}` the dyadic series
+$`\sum_j D^{-1} \sin(tD) P_j g` converges in $`L^{\infty}_t L^r_x` to some
+$`U : \mathbb{R} \to L^r`, with $`\|U\|_{L^{\infty}_t L^r_x} \le C \|g\|_{\dot H^{\gamma - 1}}`, and
+$`U(t) = D^{-1} \sin(tD) g` for almost every $`t` when $`g` is an $`L^2` function. -/
 theorem exists_tendsto_eLpNorm_top_eLpNorm_sub_sum_waveSinPropagator_block_sq (hr2 : 2 ≤ r)
     (hr : r ≠ ∞) :
     ∃ C : ℝ≥0, ∀ g : HomogeneousBesovSpace ℂ φ ((Module.finrank ℝ E : ℝ) / 2 -
@@ -208,15 +219,16 @@ theorem exists_tendsto_eLpNorm_top_eLpNorm_sub_sum_waveSinPropagator_block_sq (h
 
 /-! ### Continuity in time and the initial data
 
-At the pairs `(∞, r)` with `r < ∞` the square-sum estimates hold at every time, not only at almost
-every time, and the evolutions are continuous in time for the `L^r` distance. -/
+At the pairs $`(\infty, r)` with $`r < \infty` the square-sum estimates hold at every time, not only
+at almost every time, and the evolutions are continuous in time for the $`L^r` distance. -/
 
-/-- **`cos(tD)` on data in `\dot H^γ`, continuously in time, attaining the datum.** Let
-`2 ≤ r < ∞` and `γ = n / 2 - n / r`. There is `C` such that for every
-`f ∈ \dot H^γ = \dot B^γ_{2,2}` the dyadic series `∑ⱼ cos(tD) Pⱼ f` converges in `L^r`, uniformly
-in `t`, to a continuous `U : ℝ → L^r` with `‖U(t)‖_r ≤ C ‖f‖_{\dot H^γ}` for every `t`, and `U(0)`
-is the sum `∑ⱼ Pⱼ f` of the blocks of `f` in `L^r`. So `U(t) → ∑ⱼ Pⱼ f` in `L^r` as `t → 0`: the
-evolution attains its initial datum. -/
+/-- *$`\cos(tD)` on data in $`\dot H^{\gamma}`, continuously in time, attaining the datum.* Let
+$`2 \le r < \infty` and $`\gamma = n / 2 - n / r`. There is $`C` such that for every
+$`f \in \dot H^{\gamma} = \dot B^{\gamma}_{2,2}` the dyadic series $`\sum_j \cos(tD) P_j f`
+converges in $`L^r`, uniformly in $`t`, to a continuous $`U : \mathbb{R} \to L^r` with
+$`\|U(t)\|_r \le C \|f\|_{\dot H^{\gamma}}` for every $`t`, and $`U(0)` is the sum $`\sum_j P_j f`
+of the blocks of $`f` in $`L^r`. So $`U(t) \to \sum_j P_j f` in $`L^r` as $`t \to 0`: the evolution
+attains its initial datum. -/
 theorem exists_continuous_tendsto_iSup_eLpNorm_sub_sum_waveCosPropagator_block_sq
     [Fact (1 ≤ r)] (hr2 : 2 ≤ r) (hr : r ≠ ∞) :
     ∃ C : ℝ≥0, ∀ f : HomogeneousBesovSpace ℂ φ ((Module.finrank ℝ E : ℝ) / 2 -
@@ -245,12 +257,15 @@ theorem exists_continuous_tendsto_iSup_eLpNorm_sub_sum_waveCosPropagator_block_s
     (fun _ ↦ zero_le) fun s ↦ le_iSup_of_le 0 (le_of_eq ?_)⟩
   simp [waveCosPropagator_zero]
 
-/-- **`D⁻¹ sin(tD)` on data in `\dot H^{γ - 1}`, continuously in time.** Let `2 ≤ r < ∞` and
-`γ = n / 2 - n / r`. There is `C` such that for every `g ∈ \dot H^{γ - 1} = \dot B^{γ - 1}_{2,2}`
-the dyadic series `∑ⱼ D⁻¹ sin(tD) Pⱼ g` converges in `L^r`, uniformly in `t`, to a continuous
-`U : ℝ → L^r` with `‖U(t)‖_r ≤ C ‖g‖_{\dot H^{γ - 1}}` for every `t`, and `U(0) = 0`. Since
-`γ - 1 < n / 2`, `U` also attains the velocity `g` in the sense of distributions
-(`ContDiffBump.hasDerivAt_integral_mul_of_tendsto_sum_waveSinPropagator_block`). -/
+/-- *$`D^{-1} \sin(tD)` on data in $`\dot H^{\gamma - 1}`, continuously in time.* Let
+$`2 \le r < \infty` and $`\gamma = n / 2 - n / r`. There is $`C` such that for every
+$`g \in \dot H^{\gamma - 1} = \dot B^{\gamma - 1}_{2,2}` the dyadic series
+$`\sum_j D^{-1} \sin(tD) P_j g` converges in $`L^r`, uniformly in $`t`, to a continuous
+$`U : \mathbb{R} \to L^r` with $`\|U(t)\|_r \le C \|g\|_{\dot H^{\gamma - 1}}` for every $`t`, and
+$`U(0) = 0`. Since $`\gamma - 1 < n / 2`, $`U` also attains the velocity $`g` in the sense of
+distributions
+({name (scope := "TauCeti.Analysis.PDE.Wave.BesovData")}`ContDiffBump.hasDerivAt_integral_mul_of_tendsto_sum_waveSinPropagator_block`).
+-/
 theorem exists_continuous_tendsto_iSup_eLpNorm_sub_sum_waveSinPropagator_block_sq
     [Fact (1 ≤ r)] (hr2 : 2 ≤ r) (hr : r ≠ ∞) :
     ∃ C : ℝ≥0, ∀ g : HomogeneousBesovSpace ℂ φ ((Module.finrank ℝ E : ℝ) / 2 -
@@ -283,15 +298,16 @@ theorem exists_continuous_tendsto_iSup_eLpNorm_sub_sum_waveSinPropagator_block_s
   filter_upwards [Lp.coeFn_zero ℂ 2 (volume : Measure E)] with x hx
   rw [Pi.sub_apply, hx, Pi.zero_apply, sub_zero]
 
-/-! ### The pairs `(2, r)` -/
+/-! ### The pairs $`(2, r)` -/
 
 omit [Nontrivial E] in
-/-- **`cos(tD)` on data in `\dot H^γ` at the pairs `(2, r)`.** Let `E` have dimension `n ≥ 4`,
-let `1 + (n - 1) / r ≤ (n - 1) / 2` with `r < ∞`, the endpoint exponent included, and let
-`γ = n / 2 - n / r - 1 / 2`. There is `C` such that for every `f ∈ \dot H^γ = \dot B^γ_{2,2}` the
-dyadic series `∑ⱼ cos(tD) Pⱼ f` converges in `L²_t L^r_x` to some `U : ℝ → L^r`, with
-`‖U‖_{L²_t L^r_x} ≤ C ‖f‖_{\dot H^γ}`, and `U(t) = cos(tD) f` for almost every `t` when `f` is an
-`L²` function. -/
+/-- *$`\cos(tD)` on data in $`\dot H^{\gamma}` at the pairs $`(2, r)`.* Let {lean}`E` have dimension
+$`n \ge 4`, let $`1 + (n - 1) / r \le (n - 1) / 2` with $`r < \infty`, the endpoint exponent
+included, and let $`\gamma = n / 2 - n / r - 1 / 2`. There is $`C` such that for every
+$`f \in \dot H^{\gamma} = \dot B^{\gamma}_{2,2}` the dyadic series $`\sum_j \cos(tD) P_j f`
+converges in $`L^2_t L^r_x` to some $`U : \mathbb{R} \to L^r`, with
+$`\|U\|_{L^2_t L^r_x} \le C \|f\|_{\dot H^{\gamma}}`, and $`U(t) = \cos(tD) f` for almost every $`t`
+when $`f` is an $`L^2` function. -/
 theorem exists_tendsto_eLpNorm_eLpNorm_sub_sum_waveCosPropagator_block_sq_of_le_endpoint
     [Fact (1 ≤ r)] (hn : 3 < Module.finrank ℝ E)
     (hr : 1 + ((Module.finrank ℝ E : ℝ) - 1) * (r⁻¹).toReal ≤ ((Module.finrank ℝ E : ℝ) - 1) / 2)
@@ -310,12 +326,13 @@ theorem exists_tendsto_eLpNorm_eLpNorm_sub_sum_waveCosPropagator_block_sq_of_le_
     (φ.exists_eLpNorm_eLpNorm_waveCosPropagator_le_tsum_sq_rpow_of_le_endpoint hn hr hr_top)
 
 omit [Nontrivial E] in
-/-- **`D⁻¹ sin(tD)` on data in `\dot H^{γ - 1}` at the pairs `(2, r)`.** Under the hypotheses of
-`ContDiffBump.exists_tendsto_eLpNorm_eLpNorm_sub_sum_waveCosPropagator_block_sq_of_le_endpoint`,
-there is `C` such that for every `g ∈ \dot H^{γ - 1} = \dot B^{γ - 1}_{2,2}` the dyadic series
-`∑ⱼ D⁻¹ sin(tD) Pⱼ g` converges in `L²_t L^r_x` to some `U : ℝ → L^r`, with
-`‖U‖_{L²_t L^r_x} ≤ C ‖g‖_{\dot H^{γ - 1}}`, and `U(t) = D⁻¹ sin(tD) g` for almost every `t` when
-`g` is an `L²` function. -/
+/-- *$`D^{-1} \sin(tD)` on data in $`\dot H^{\gamma - 1}` at the pairs $`(2, r)`.* Under the
+hypotheses of
+{name}`ContDiffBump.exists_tendsto_eLpNorm_eLpNorm_sub_sum_waveCosPropagator_block_sq_of_le_endpoint`,
+there is $`C` such that for every $`g \in \dot H^{\gamma - 1} = \dot B^{\gamma - 1}_{2,2}` the
+dyadic series $`\sum_j D^{-1} \sin(tD) P_j g` converges in $`L^2_t L^r_x` to some
+$`U : \mathbb{R} \to L^r`, with $`\|U\|_{L^2_t L^r_x} \le C \|g\|_{\dot H^{\gamma - 1}}`, and
+$`U(t) = D^{-1} \sin(tD) g` for almost every $`t` when $`g` is an $`L^2` function. -/
 theorem exists_tendsto_eLpNorm_eLpNorm_sub_sum_waveSinPropagator_block_sq_of_le_endpoint
     [Fact (1 ≤ r)] (hn : 3 < Module.finrank ℝ E)
     (hr : 1 + ((Module.finrank ℝ E : ℝ) - 1) * (r⁻¹).toReal ≤ ((Module.finrank ℝ E : ℝ) - 1) / 2)

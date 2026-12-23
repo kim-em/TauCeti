@@ -11,53 +11,66 @@ public import TauCeti.Analysis.PDE.Vortex.Symmetry
 public import TauCeti.MeasureTheory.Function.Lp.CompMeasurePreserving.AffineIsometry
 import TauCeti.MeasureTheory.Integral.Bochner.MeasurePreserving
 import Mathlib.Analysis.Calculus.AddTorsor.AffineMap
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Rigid motions of the weak solutions and the weak right inverse of the vortex operator
 
-The orientation-preserving isometries `z ↦ u z + a` of the plane, `u` on the unit circle, act on
-plane vortex fields by `rotateField u ∘ translateField a` and on the target `ℝ ⊕ ℝ ⊕ ℂ` of the
-gauge-fixed operator `L_x = d₀* ⊕ d₁` by `rotateTarget u ∘ translateField a`
-(`TauCeti.Analysis.PDE.Vortex.Symmetry`). The formal adjoint `L_x*` intertwines these actions on
-test fields (`TauCeti.Vortex.gaugeFixedAdjoint_translateField`,
-`TauCeti.Vortex.gaugeFixedAdjoint_rotateField`), both act on values by linear isometries, and the
-motion preserves every additive Haar measure on `ℂ`
-(`AffineIsometryEquiv.measurePreserving_addHaar`). This file carries the action to the weak
-`L²` theory of `L_x` of `TauCeti.Analysis.PDE.Vortex.RightInverse`, against any additive Haar
-measure `μ`.
+The orientation-preserving isometries $`z \mapsto u z + a` of the plane, $`u` on the unit circle,
+act on plane vortex fields by
+{forward_lean (ns := TauCeti.Vortex.IsMinimalGaugeFixedWeakSolution)}`rotateField u ∘ translateField a`
+and on the target $`\mathbb{R} \oplus \mathbb{R} \oplus \mathbb{C}` of the gauge-fixed operator
+$`L_x = d_0^* \oplus d_1` by
+{forward_lean (ns := TauCeti.Vortex.IsMinimalGaugeFixedWeakSolution)}`rotateTarget u ∘ translateField a`
+({module}`TauCeti.Analysis.PDE.Vortex.Symmetry`). The formal adjoint $`L_x^*` intertwines these
+actions on test fields ({name}`TauCeti.Vortex.gaugeFixedAdjoint_translateField`,
+{name}`TauCeti.Vortex.gaugeFixedAdjoint_rotateField`), both act on values by linear isometries, and
+the motion preserves every additive Haar measure on $`\mathbb{C}`
+({name}`AffineIsometryEquiv.measurePreserving_addHaar`). This file carries the action to the weak
+$`L^2` theory of $`L_x` of {module}`TauCeti.Analysis.PDE.Vortex.RightInverse`, against any additive
+Haar measure $`\mu`.
 
-Write `x' = rotateField u (translateField a x)`. On `L²(μ; ℝ⁴)` the motion acts by the linear
-isometry equivalences `MeasureTheory.Lp.rigidMotionₗᵢ μ 2 (targetRotation u) (u.rigidMotion a)` on
-data and `MeasureTheory.Lp.rigidMotionₗᵢ μ 2 (fieldRotation u) (u.rigidMotion a)` on solutions,
-sending the classes of `f` and `y` to those of `rotateTarget u (translateField a f)` and
-`rotateField u (translateField a y)`. Write `f'` and `y'` for these moved classes.
+Write
+{forward_lean (ns := TauCeti.Vortex.IsMinimalGaugeFixedWeakSolution)}`x' = rotateField u (translateField a x)`.
+On $`L^2(\mu; \mathbb{R}^4)` the motion acts by the linear isometry equivalences
+{name}`MeasureTheory.Lp.rigidMotionₗᵢ` with exponent $`2`, built from the plane motion
+{name}`Circle.rigidMotion` and the value rotation {name}`TauCeti.Vortex.targetRotation` on data and
+{name}`TauCeti.Vortex.fieldRotation` on solutions, sending the
+classes of $`f` and $`y` to those of
+{forward_lean (ns := TauCeti.Vortex.IsMinimalGaugeFixedWeakSolution)}`rotateTarget u (translateField a f)`
+and
+{forward_lean (ns := TauCeti.Vortex.IsMinimalGaugeFixedWeakSolution)}`rotateField u (translateField a y)`.
+Write $`f'` and $`y'` for these moved classes.
 
-* **Weak solutions.** `y'` is a weak solution of `L_{x'} y' = f'` exactly when `y` is a weak
-  solution of `L_x y = f`
-  (`TauCeti.Vortex.isGaugeFixedWeakSolution_rotateField_translateField_iff`), in the sense of
-  `TauCeti.Vortex.IsGaugeFixedWeakSolution`; the test field `η` at `x` is traded for its moved
-  target `rotateTarget u (translateField a η)` at `x'`. With `f = 0`, the motion carries the weak
-  kernel of `L_x` onto that of `L_{x'}`
-  (`TauCeti.Vortex.isGaugeFixedWeakSolution_zero_rotateField_translateField_iff`).
-* **Minimal weak solutions.** Likewise `y'` is a minimal weak solution at `x'` exactly when `y` is
-  one at `x`
-  (`TauCeti.Vortex.isMinimalGaugeFixedWeakSolution_rotateField_translateField_iff`), in the sense
-  of `TauCeti.Vortex.IsMinimalGaugeFixedWeakSolution`.
-* **The weak right inverse.** At a continuous field the minimal weak solution is unique
-  (`TauCeti.Vortex.IsMinimalGaugeFixedWeakSolution.unique`). So if `Q` and `Q'` send every `f` to
-  a minimal weak solution at `x` and at `x'`, as the weak right inverses of
-  `TauCeti.Vortex.exists_continuousLinearMap_isMinimalGaugeFixedWeakSolution` do, then `Q' f'` is
-  the moved `Q f` (`TauCeti.Vortex.apply_rigidMotionₗᵢ_eq_rigidMotionₗᵢ_apply`). This is the
-  translation and rotation law of the weak right inverse; `u = 1` and `a = 0` give the two
-  separately.
+* *Weak solutions.* $`y'` is a weak solution of $`L_{x'} y' = f'` exactly when $`y` is a weak
+  solution of $`L_x y = f`
+  ({forward}`TauCeti.Vortex.isGaugeFixedWeakSolution_rotateField_translateField_iff`), in the sense
+  of {name}`TauCeti.Vortex.IsGaugeFixedWeakSolution`; the test field $`\eta` at $`x` is traded for
+  its moved target
+  {forward_lean (ns := TauCeti.Vortex.IsMinimalGaugeFixedWeakSolution)}`rotateTarget u (translateField a η)`
+  at $`x'`. With $`f = 0`, the motion carries the weak kernel of $`L_x` onto that of $`L_{x'}`
+  ({forward}`TauCeti.Vortex.isGaugeFixedWeakSolution_zero_rotateField_translateField_iff`).
+* *Minimal weak solutions.* Likewise $`y'` is a minimal weak solution at $`x'` exactly when $`y` is
+  one at $`x`
+  ({forward}`TauCeti.Vortex.isMinimalGaugeFixedWeakSolution_rotateField_translateField_iff`), in the
+  sense of {name}`TauCeti.Vortex.IsMinimalGaugeFixedWeakSolution`.
+* *The weak right inverse.* At a continuous field the minimal weak solution is unique
+  ({name}`TauCeti.Vortex.IsMinimalGaugeFixedWeakSolution.unique`). So if $`Q` and $`Q'` send every
+  $`f` to a minimal weak solution at $`x` and at $`x'`, as the weak right inverses of
+  {name}`TauCeti.Vortex.exists_continuousLinearMap_isMinimalGaugeFixedWeakSolution` do, then
+  $`Q'(f')` is the moved $`Q(f)`
+  ({forward}`TauCeti.Vortex.apply_rigidMotionₗᵢ_eq_rigidMotionₗᵢ_apply`). This is the translation
+  and rotation law of the weak right inverse; $`u = 1` and $`a = 0` give the two separately.
 
 The gauge laws, including the line-frame laws for constant gauges, are in
-`TauCeti.Analysis.PDE.Vortex.FramedGauge.WeakKernel`, and the rigid-motion laws of the `H¹`
-realization of `L_x` in `TauCeti.Analysis.PDE.Vortex.RigidMotion`.
+{module -checked}`TauCeti.Analysis.PDE.Vortex.FramedGauge.WeakKernel`, and the rigid-motion laws of
+the $`H^1` realization of $`L_x` in {module -checked}`TauCeti.Analysis.PDE.Vortex.RigidMotion`.
 
 ## References
 
-* A. Jaffe and C. H. Taubes, *Vortices and Monopoles*, Progress in Physics 2, Birkhäuser, 1980,
+* A. Jaffe and C. H. Taubes, _Vortices and Monopoles_, Progress in Physics 2, Birkhäuser, 1980,
   Chapter III.
 -/
 
@@ -72,10 +85,10 @@ variable {μ : Measure ℂ} [μ.IsAddHaarMeasure] {x : ℂ → EuclideanSpace �
 
 /-! ### Moving fields by an affine isometry of the plane
 
-Smooth test fields `v` are moved pointwise to `R ∘ v ∘ g`; square-integrable classes are moved by
-`MeasureTheory.Lp.rigidMotionₗᵢ`, which is almost everywhere `R ∘ f ∘ g`
-(`MeasureTheory.Lp.coeFn_rigidMotionₗᵢ`). Pairings of moved fields are compared by
-`MeasureTheory.MeasurePreserving.integral_inner_comp_comp`. -/
+Smooth test fields $`v` are moved pointwise to $`R \circ v \circ g`; square-integrable classes are
+moved by {name}`MeasureTheory.Lp.rigidMotionₗᵢ`, which is almost everywhere $`R \circ f \circ g`
+({name}`MeasureTheory.Lp.coeFn_rigidMotionₗᵢ`). Pairings of moved fields are compared by
+{name}`MeasureTheory.MeasurePreserving.integral_inner_comp_comp`. -/
 
 private theorem rotateTarget_translateField_eq_comp (u : Circle) (a : ℂ)
     (η : ℂ → EuclideanSpace ℝ (Fin 4)) :
@@ -84,7 +97,7 @@ private theorem rotateTarget_translateField_eq_comp (u : Circle) (a : ℂ)
     rw [rotateTarget_apply_eq_targetRotation, translateField_apply, Function.comp_apply,
       Function.comp_apply, Circle.rigidMotion_apply]
 
-/-- The formal adjoint at the moved field of the moved target of a `C¹` test field is the moved
+/-- The formal adjoint at the moved field of the moved target of a $`C^1` test field is the moved
 formal adjoint. -/
 private theorem gaugeFixedAdjoint_rotateField_translateField (u : Circle) (a : ℂ)
     (x : ℂ → EuclideanSpace ℝ (Fin 4)) {η : ℂ → EuclideanSpace ℝ (Fin 4)} (hη : ContDiff ℝ 1 η) :
@@ -99,12 +112,13 @@ private theorem gaugeFixedAdjoint_rotateField_translateField (u : Circle) (a : �
 
 /-! ### Weak solutions -/
 
-/-- **Rigid motions of weak solutions.** The moved field
-`Lp.rigidMotionₗᵢ μ 2 (fieldRotation u) (u.rigidMotion a) y` is a weak solution of
-`L_{x'} y' = f'` at the moved field `x' = rotateField u (translateField a x)` with the moved
-data `f' = Lp.rigidMotionₗᵢ μ 2 (targetRotation u) (u.rigidMotion a) f` exactly when `y` is a
-weak solution of `L_x y = f`. These are the classes of
-`rotateField u (translateField a y)` and `rotateTarget u (translateField a f)`. -/
+/-- *Rigid motions of weak solutions.* The moved field
+{lean}`MeasureTheory.Lp.rigidMotionₗᵢ μ 2 (fieldRotation u) (u.rigidMotion a) y` is a weak solution
+of $`L_{x'} y' = f'` at the moved field {forward_lean}`x' = rotateField u (translateField a x)` with
+the moved data $`f'`, namely
+{lean}`MeasureTheory.Lp.rigidMotionₗᵢ μ 2 (targetRotation u) (u.rigidMotion a) f`, exactly when
+{lean}`y` is a weak solution of $`L_x y = f`. These are the classes of
+{lean}`rotateField u (translateField a y)` and {lean}`rotateTarget u (translateField a f)`. -/
 theorem isGaugeFixedWeakSolution_rotateField_translateField_iff (u : Circle) (a : ℂ)
     {f y : Lp (EuclideanSpace ℝ (Fin 4)) 2 μ} :
     IsGaugeFixedWeakSolution μ (rotateField u (translateField a x))
@@ -154,8 +168,9 @@ theorem isGaugeFixedWeakSolution_rotateField_translateField_iff (u : Circle) (a 
     have h' := (key hη).2 (h _ hη hηc)
     rwa [hT] at h'
 
-/-- The rigid motions on weak solutions: if `y` is a weak solution of `L_x y = f`, then the moved
-`y` is a weak solution at `rotateField u (translateField a x)` with the moved data. -/
+/-- The rigid motions on weak solutions: if {lean}`y` is a weak solution of $`L_x y = f`, then the
+moved {lean}`y` is a weak solution at {lean}`rotateField u (translateField a x)` with the moved
+data. -/
 theorem IsGaugeFixedWeakSolution.rotateField_translateField
     {f y : Lp (EuclideanSpace ℝ (Fin 4)) 2 μ} (h : IsGaugeFixedWeakSolution μ x f y) (u : Circle)
     (a : ℂ) :
@@ -166,10 +181,10 @@ theorem IsGaugeFixedWeakSolution.rotateField_translateField
 
 /-! ### Minimal weak solutions -/
 
-/-- **Rigid motions of the weak kernel.** The moved field
-`Lp.rigidMotionₗᵢ μ 2 (fieldRotation u) (u.rigidMotion a) w` is a weak solution of `L_{x'} w' = 0`
-at the moved field `x' = rotateField u (translateField a x)` exactly when `w` is a weak solution
-of `L_x w = 0`. -/
+/-- *Rigid motions of the weak kernel.* The moved field
+{lean}`MeasureTheory.Lp.rigidMotionₗᵢ μ 2 (fieldRotation u) (u.rigidMotion a) w` is a weak solution
+of $`L_{x'} w' = 0` at the moved field {forward_lean}`x' = rotateField u (translateField a x)`
+exactly when {lean}`w` is a weak solution of $`L_x w = 0`. -/
 theorem isGaugeFixedWeakSolution_zero_rotateField_translateField_iff (u : Circle) (a : ℂ)
     {w : Lp (EuclideanSpace ℝ (Fin 4)) 2 μ} :
     IsGaugeFixedWeakSolution μ (rotateField u (translateField a x)) 0
@@ -178,11 +193,12 @@ theorem isGaugeFixedWeakSolution_zero_rotateField_translateField_iff (u : Circle
   simpa only [map_zero] using
     isGaugeFixedWeakSolution_rotateField_translateField_iff (x := x) u a (f := 0) (y := w)
 
-/-- **Rigid motions of minimal weak solutions.**
-`Lp.rigidMotionₗᵢ μ 2 (fieldRotation u) (u.rigidMotion a) y` is a minimal weak solution of
-`L_{x'} y' = f'` at the moved field `x' = rotateField u (translateField a x)` with the moved data
-`f' = Lp.rigidMotionₗᵢ μ 2 (targetRotation u) (u.rigidMotion a) f` exactly when `y` is a minimal
-weak solution of `L_x y = f`. -/
+/-- *Rigid motions of minimal weak solutions.*
+{lean}`MeasureTheory.Lp.rigidMotionₗᵢ μ 2 (fieldRotation u) (u.rigidMotion a) y` is a minimal weak
+solution of $`L_{x'} y' = f'` at the moved field
+{forward_lean}`x' = rotateField u (translateField a x)` with the moved data $`f'`, namely
+{lean}`MeasureTheory.Lp.rigidMotionₗᵢ μ 2 (targetRotation u) (u.rigidMotion a) f`, exactly when
+{lean}`y` is a minimal weak solution of $`L_x y = f`. -/
 theorem isMinimalGaugeFixedWeakSolution_rotateField_translateField_iff (u : Circle) (a : ℂ)
     {f y : Lp (EuclideanSpace ℝ (Fin 4)) 2 μ} :
     IsMinimalGaugeFixedWeakSolution μ (rotateField u (translateField a x))
@@ -201,9 +217,9 @@ theorem isMinimalGaugeFixedWeakSolution_rotateField_translateField_iff (u : Circ
       (((u.rigidMotion a).measurePreserving_addHaar μ).integral_inner_comp_comp
         (u.rigidMotion a).toHomeomorph.measurableEmbedding (fieldRotation u).toLinearIsometry y w)]
 
-/-- The rigid motions on minimal weak solutions: if `y` is a minimal weak solution of `L_x y = f`,
-then the moved `y` is a minimal weak solution at `rotateField u (translateField a x)` with the
-moved data. -/
+/-- The rigid motions on minimal weak solutions: if {lean}`y` is a minimal weak solution of
+$`L_x y = f`, then the moved {lean}`y` is a minimal weak solution at
+{lean}`rotateField u (translateField a x)` with the moved data. -/
 theorem IsMinimalGaugeFixedWeakSolution.rotateField_translateField
     {f y : Lp (EuclideanSpace ℝ (Fin 4)) 2 μ} (h : IsMinimalGaugeFixedWeakSolution μ x f y)
     (u : Circle) (a : ℂ) :
@@ -214,10 +230,11 @@ theorem IsMinimalGaugeFixedWeakSolution.rotateField_translateField
 
 /-! ### The weak right inverse -/
 
-/-- **Rigid motions of the minimal weak solution.** At a continuous field `x`, if `y` is the
-minimal weak solution of `L_x y = f` and `y'` is the minimal weak solution at
-`rotateField u (translateField a x)` with the moved data
-`Lp.rigidMotionₗᵢ μ 2 (targetRotation u) (u.rigidMotion a) f`, then `y'` is the moved `y`. -/
+/-- *Rigid motions of the minimal weak solution.* At a continuous field {lean}`x`, if {lean}`y` is
+the minimal weak solution of $`L_x y = f` and {lean}`y'` is the minimal weak solution at
+{lean}`rotateField u (translateField a x)` with the moved data
+{lean}`MeasureTheory.Lp.rigidMotionₗᵢ μ 2 (targetRotation u) (u.rigidMotion a) f`, then {lean}`y'`
+is the moved {lean}`y`. -/
 theorem IsMinimalGaugeFixedWeakSolution.eq_rigidMotionₗᵢ (hx : Continuous x)
     {f y : Lp (EuclideanSpace ℝ (Fin 4)) 2 μ} (h : IsMinimalGaugeFixedWeakSolution μ x f y)
     {u : Circle} {a : ℂ} {y' : Lp (EuclideanSpace ℝ (Fin 4)) 2 μ}
@@ -227,11 +244,11 @@ theorem IsMinimalGaugeFixedWeakSolution.eq_rigidMotionₗᵢ (hx : Continuous x)
   h'.unique (contDiff_zero.1 (contDiff_rotateField u (contDiff_translateField a
     (contDiff_zero.2 hx)))) (h.rotateField_translateField u a)
 
-/-- **Rigid motions of the weak right inverse.** Let `x` be a continuous field and
-`x' = rotateField u (translateField a x)`. If `Q f` is a minimal weak solution of `L_x y = f` and
-`Q' f` one of `L_{x'} y = f` for every `f`, as for the weak right inverses of
-`TauCeti.Vortex.exists_continuousLinearMap_isMinimalGaugeFixedWeakSolution`, then `Q'` sends the
-moved data to the moved `Q f`. -/
+/-- *Rigid motions of the weak right inverse.* Let {lean}`x` be a continuous field and
+{forward_lean}`x' = rotateField u (translateField a x)`. If {lean}`Q f` is a minimal weak solution
+of $`L_x y = f` and {lean}`Q' f` one of $`L_{x'} y = f` for every {lean}`f`, as for the weak right
+inverses of {name}`TauCeti.Vortex.exists_continuousLinearMap_isMinimalGaugeFixedWeakSolution`, then
+{lean}`Q'` sends the moved data to the moved {lean}`Q f`. -/
 theorem apply_rigidMotionₗᵢ_eq_rigidMotionₗᵢ_apply (hx : Continuous x) {u : Circle} {a : ℂ}
     {Q Q' : Lp (EuclideanSpace ℝ (Fin 4)) 2 μ → Lp (EuclideanSpace ℝ (Fin 4)) 2 μ}
     (hQ : ∀ f, IsMinimalGaugeFixedWeakSolution μ x f (Q f))

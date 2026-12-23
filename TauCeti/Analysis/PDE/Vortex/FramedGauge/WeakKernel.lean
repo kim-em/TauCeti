@@ -12,68 +12,86 @@ public import TauCeti.MeasureTheory.Function.Lp.LinearIsometry
 public import TauCeti.MeasureTheory.Function.Lp.Operator.Multiplication
 import Mathlib.Analysis.Calculus.ContDiff.WithLp
 import TauCeti.Analysis.Complex.Circle.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Gauge covariance of the weak kernel and the weak right inverse of the vortex operator
 
-A charge-one gauge `u : ℂ → U(1)` acts on plane-vortex fields by `gaugeTransform u`, and its
-linear part `gaugeLinearAction u` fixes the connection variation and the two real rows of the
-target and multiplies the section variation and the complex row by `u`. The gauge-fixed operator
-`L_x = d₀* ⊕ d₁` and its formal adjoint are covariant under this action at every field
-(`TauCeti.Vortex.gaugeFixedOperator_gaugeTransform`,
-`TauCeti.Vortex.gaugeFixedAdjoint_gaugeTransform`). This file carries that covariance to the weak
-`L²` theory of `L_x`: its weak kernel, the orthogonal projection onto it, its weak solutions and
-its weak right inverse orthogonal to the kernel. These are the objects whose dependence on the
+A charge-one gauge $`u : \mathbb{C} \to U(1)` acts on plane-vortex fields by
+{forward_lean (ns := TauCeti.Vortex.IsMinimalGaugeFixedWeakSolution)}`gaugeTransform u`, and its
+linear part
+{forward_lean (ns := TauCeti.Vortex.IsMinimalGaugeFixedWeakSolution)}`gaugeLinearAction u` fixes the
+connection variation and the two real rows of the target and multiplies the section variation and
+the complex row by $`u`. The gauge-fixed operator $`L_x = d_0^* \oplus d_1` and its formal adjoint
+are covariant under this action at every field
+({name}`TauCeti.Vortex.gaugeFixedOperator_gaugeTransform`,
+{name}`TauCeti.Vortex.gaugeFixedAdjoint_gaugeTransform`). This file carries that covariance to the
+weak $`L^2` theory of $`L_x`: its weak kernel, the orthogonal projection onto it, its weak solutions
+and its weak right inverse orthogonal to the kernel. These are the objects whose dependence on the
 vortex enters the deformation theory over the moduli space, and covariance says that they are
-compatible with the gauge action defining that space. A constant gauge `u ≡ c` is a change of the
-line frame, so these are in particular the line-frame laws, including those for the constant
-gauges `u^(-m)` that restore the end framing after a rotation and do not tend to one at infinity.
+compatible with the gauge action defining that space. A constant gauge $`u \equiv c` is a change of
+the line frame, so these are in particular the line-frame laws, including those for the constant
+gauges $`u^{-m}` that restore the end framing after a rotation and do not tend to one at infinity.
 
-* **The `L²` gauge action.** At a single value the linear action is the linear isometry
-  `TauCeti.Vortex.gaugeFrame c` of `ℝ⁴` rotating the last two coordinates by `c ∈ U(1)`
-  (`TauCeti.Vortex.gaugeLinearAction_apply_eq_gaugeFrame`). So the linear action of a measurable
-  gauge preserves `Lᵖ` fields (`TauCeti.Vortex.memLp_gaugeLinearAction`), and a continuous gauge
-  `u` acts on `L²(ℂ; ℝ⁴)` by the linear isometry equivalence `TauCeti.Vortex.gaugeLp μ u`,
-  multiplication by the bounded continuous symbol `z ↦ gaugeFrame (u z)`
-  (`BoundedContinuousFunction.mulLp`). It acts almost everywhere as `gaugeLinearAction u`
-  (`TauCeti.Vortex.coeFn_gaugeLp`), and `u ↦ gaugeLp μ u` respects the group structure
-  (`TauCeti.Vortex.gaugeLp_one`, `TauCeti.Vortex.gaugeLp_mul`, `TauCeti.Vortex.gaugeLp_symm`). A
-  constant gauge `c` acts by the pointwise isometry `(gaugeFrame c).compLpₗᵢ`
-  (`TauCeti.Vortex.gaugeLp_const`).
-* **The weak kernel.** The weak kernel at `u · x` is the image of the weak kernel at `x`, so the
-  two have the same dimension and the orthogonal projections onto them are conjugate. This holds
-  for a smooth gauge at every field `x` (`TauCeti.Vortex.weakGaugeFixedKernel_gaugeTransform`,
-  `TauCeti.Vortex.finrank_weakGaugeFixedKernel_gaugeTransform`,
-  `TauCeti.Vortex.starProjection_weakGaugeFixedKernel_gaugeTransform_apply`), and for a `C¹`
-  gauge at a continuous field (the `_of_continuous` forms), where the weak kernel is detected by
-  `C¹` test fields (`TauCeti.Vortex.mem_weakGaugeFixedKernel_iff_contDiff_one`).
-* **Weak solutions.** For a `Cⁿ` gauge with `n ≥ 1`, testing `u·y` against `L_{u·x}*` on compactly
-  supported `Cⁿ` test fields is testing `y` against `L_x*` on them
-  (`TauCeti.Vortex.forall_integral_inner_gaugeLp_gaugeFixedAdjoint_gaugeTransform_iff`): the test
-  field `η` is traded for `u⁻¹·η`. Hence for a `C²` gauge, `u·y` is a (minimal) weak solution of
-  `L_{u·x} (u·y) = u·f` exactly when `y` is one of `L_x y = f`
-  (`TauCeti.Vortex.isGaugeFixedWeakSolution_gaugeLp_iff`,
-  `TauCeti.Vortex.isMinimalGaugeFixedWeakSolution_gaugeLp_iff`), in the sense of
-  `TauCeti.Vortex.IsGaugeFixedWeakSolution` and `TauCeti.Vortex.IsMinimalGaugeFixedWeakSolution`.
-* **The weak right inverse.** At a continuous field the minimal weak solution is unique
-  (`TauCeti.Vortex.IsMinimalGaugeFixedWeakSolution.unique`). So every weak right inverse `Q'` at
-  `u·x` is the conjugate `Q' = u ∘ Q ∘ u⁻¹` of every weak right inverse `Q` at `x`
-  (`TauCeti.Vortex.apply_gaugeLp_eq_gaugeLp_apply`, `TauCeti.Vortex.eq_gaugeLp_comp_comp_symm`),
-  and a weak right inverse at `x`, which exists at a plane vortex with `|α| → 1`
-  (`TauCeti.Vortex.exists_continuousLinearMap_isMinimalGaugeFixedWeakSolution`), supplies one at
-  every gauge transform of `x`
-  (`TauCeti.Vortex.isMinimalGaugeFixedWeakSolution_gaugeLp_apply_symm`).
+* *The $`L^2` gauge action.* At a single value the linear action is the linear isometry
+  {forward_lean}`TauCeti.Vortex.gaugeFrame c` of $`\mathbb{R}^4` rotating the last two coordinates
+  by $`c \in U(1)` ({name}`TauCeti.Vortex.gaugeLinearAction_apply_eq_gaugeFrame`). So the linear
+  action of a measurable gauge preserves $`L^p` fields
+  ({forward}`TauCeti.Vortex.memLp_gaugeLinearAction`), and a continuous gauge $`u` acts on
+  $`L^2(\mathbb{C}; \mathbb{R}^4)` by the linear isometry equivalence
+  {forward_lean}`TauCeti.Vortex.gaugeLp μ u`, multiplication by the bounded continuous symbol
+  $`z \mapsto \operatorname{gaugeFrame}(u(z))` ({name}`BoundedContinuousFunction.mulLp`). It acts
+  almost everywhere as
+  {forward_lean (ns := TauCeti.Vortex.IsMinimalGaugeFixedWeakSolution)}`gaugeLinearAction u`
+  ({forward}`TauCeti.Vortex.coeFn_gaugeLp`), and
+  {forward_lean (ns := TauCeti.Vortex)}`fun u ↦ gaugeLp μ u` respects the group structure
+  ({forward}`TauCeti.Vortex.gaugeLp_one`, {forward}`TauCeti.Vortex.gaugeLp_mul`,
+  {forward}`TauCeti.Vortex.gaugeLp_symm`). A constant gauge $`c` acts by the pointwise isometry
+  {name}`LinearIsometry.compLpₗᵢ` of {forward_lean (ns := TauCeti.Vortex)}`gaugeFrame c`
+  ({forward}`TauCeti.Vortex.gaugeLp_const`).
+* *The weak kernel.* The weak kernel at $`u \cdot x` is the image of the weak kernel at $`x`, so the
+  two have the same dimension and the orthogonal projections onto them are conjugate. This holds for
+  a smooth gauge at every field $`x` ({forward}`TauCeti.Vortex.weakGaugeFixedKernel_gaugeTransform`,
+  {forward}`TauCeti.Vortex.finrank_weakGaugeFixedKernel_gaugeTransform`,
+  {forward}`TauCeti.Vortex.starProjection_weakGaugeFixedKernel_gaugeTransform_apply`), and for a
+  $`C^1` gauge at a continuous field
+  ({forward}`TauCeti.Vortex.weakGaugeFixedKernel_gaugeTransform_of_continuous`,
+  {forward}`TauCeti.Vortex.finrank_weakGaugeFixedKernel_gaugeTransform_of_continuous`,
+  {forward}`TauCeti.Vortex.starProjection_weakGaugeFixedKernel_gaugeTransform_apply_of_continuous`),
+  where the weak kernel is detected by $`C^1` test fields
+  ({name}`TauCeti.Vortex.mem_weakGaugeFixedKernel_iff_contDiff_one`).
+* *Weak solutions.* For a $`C^n` gauge with $`n \ge 1`, testing $`u\cdot y` against
+  $`L_{u\cdot x}^*` on compactly supported $`C^n` test fields is testing $`y` against $`L_x^*` on
+  them
+  ({forward}`TauCeti.Vortex.forall_integral_inner_gaugeLp_gaugeFixedAdjoint_gaugeTransform_iff`):
+  the test field $`\eta` is traded for $`u^{-1}\cdot\eta`. Hence for a $`C^2` gauge, $`u\cdot y` is
+  a (minimal) weak solution of $`L_{u\cdot x} (u\cdot y) = u\cdot f` exactly when $`y` is one of
+  $`L_x y = f` ({forward}`TauCeti.Vortex.isGaugeFixedWeakSolution_gaugeLp_iff`,
+  {forward}`TauCeti.Vortex.isMinimalGaugeFixedWeakSolution_gaugeLp_iff`), in the sense of
+  {name}`TauCeti.Vortex.IsGaugeFixedWeakSolution` and
+  {name}`TauCeti.Vortex.IsMinimalGaugeFixedWeakSolution`.
+* *The weak right inverse.* At a continuous field the minimal weak solution is unique
+  ({name}`TauCeti.Vortex.IsMinimalGaugeFixedWeakSolution.unique`). So every weak right inverse $`Q'`
+  at $`u\cdot x` is the conjugate $`Q' = u \circ Q \circ u^{-1}` of every weak right inverse $`Q` at
+  $`x` ({forward}`TauCeti.Vortex.apply_gaugeLp_eq_gaugeLp_apply`,
+  {forward}`TauCeti.Vortex.eq_gaugeLp_comp_comp_symm`), and a weak right inverse at $`x`, which
+  exists at a plane vortex with $`|\alpha| \to 1`
+  ({name}`TauCeti.Vortex.exists_continuousLinearMap_isMinimalGaugeFixedWeakSolution`), supplies one
+  at every gauge transform of $`x`
+  ({forward}`TauCeti.Vortex.isMinimalGaugeFixedWeakSolution_gaugeLp_apply_symm`).
 
 The statements need no vortex equation, decay or framing assumption on the field or the gauge:
-they are consequences of the pointwise covariance and of `|u| = 1`. The corresponding laws for
-translations and rotations of the plane need the action of rigid motions on `L²`, and are not
+they are consequences of the pointwise covariance and of $`|u| = 1`. The corresponding laws for
+translations and rotations of the plane need the action of rigid motions on $`L^2`, and are not
 treated here.
 
 ## References
 
-* A. Jaffe and C. H. Taubes, *Vortices and Monopoles*, Progress in Physics 2, Birkhäuser, 1980,
+* A. Jaffe and C. H. Taubes, _Vortices and Monopoles_, Progress in Physics 2, Birkhäuser, 1980,
   Chapter III.
-* C. H. Taubes, *Gr ⇒ SW: from pseudo-holomorphic curves to Seiberg–Witten solutions*,
+* C. H. Taubes, _Gr ⇒ SW: from pseudo-holomorphic curves to Seiberg–Witten solutions_,
   J. Differential Geom. 51 (1999), 203–334.
 -/
 
@@ -86,7 +104,7 @@ namespace TauCeti.Vortex
 open MeasureTheory Complex
 open scoped RealInnerProductSpace ContDiff BoundedContinuousFunction
 
-/-! ### The gauge action on `Lᵖ` fields -/
+/-! ### The gauge action on $`L^p` fields -/
 
 section MemLp
 
@@ -100,7 +118,7 @@ private theorem continuous_gaugeLinearAction_uncurry :
   simp only [gaugeLinearAction_apply]
   fun_prop
 
-/-- The linear action of an almost everywhere strongly measurable gauge preserves `Lᵖ` fields. -/
+/-- The linear action of an almost everywhere strongly measurable gauge preserves $`L^p` fields. -/
 theorem memLp_gaugeLinearAction {u : ℂ → Circle} (hu : AEStronglyMeasurable u μ) {p : ENNReal}
     {y : ℂ → EuclideanSpace ℝ (Fin 4)} (hy : MemLp y p μ) :
     MemLp (gaugeLinearAction u y) p μ := by
@@ -121,9 +139,10 @@ theorem gaugeLinearAction_ae_eq (u : ℂ → Circle) {y w : ℂ → EuclideanSpa
 
 end MemLp
 
-/-! ### The gauge action on `L²` -/
+/-! ### The gauge action on $`L^2` -/
 
-/-- The bounded continuous symbol `z ↦ gaugeFrame (u z)` of a continuous gauge. -/
+/-- The bounded continuous symbol $`z \mapsto \operatorname{gaugeFrame}(u(z))` of a continuous
+gauge. -/
 private def gaugeSymbol (u : C(ℂ, Circle)) :
     ℂ →ᵇ (EuclideanSpace ℝ (Fin 4) →L[ℝ] EuclideanSpace ℝ (Fin 4)) :=
   .ofNormedAddCommGroup (fun z ↦ (gaugeFrame (u z) : _ →L[ℝ] _))
@@ -133,7 +152,7 @@ private def gaugeSymbol (u : C(ℂ, Circle)) :
 variable {μ : Measure ℂ} [μ.InnerRegularCompactLTTop]
 
 variable (μ) in
-/-- Multiplication by the gauge symbol, as a homomorphism into the unitary operators on `L²`. -/
+/-- Multiplication by the gauge symbol, as a homomorphism into the unitary operators on $`L^2`. -/
 private def gaugeUnitary : C(ℂ, Circle) →*
     unitary (Lp (EuclideanSpace ℝ (Fin 4)) 2 μ →L[ℝ] Lp (EuclideanSpace ℝ (Fin 4)) 2 μ) where
   toFun u := ⟨(gaugeSymbol u).mulLp μ 2 ENNReal.ofNat_ne_top,
@@ -149,40 +168,41 @@ private def gaugeUnitary : C(ℂ, Circle) →*
       simp [gaugeSymbol, gaugeFrame_mul]
 
 variable (μ) in
-/-- The **gauge action on `L²(ℂ; ℝ⁴)`** of a continuous gauge `u : ℂ → U(1)`: the linear isometry
-equivalence acting pointwise by the gauge frame of `u`, almost everywhere equal to the linear gauge
-action `gaugeLinearAction u` (`coeFn_gaugeLp`). It is multiplication by the bounded continuous
-symbol `z ↦ gaugeFrame (u z)` (`BoundedContinuousFunction.mulLp`), a unitary operator
-(`BoundedContinuousFunction.mulLp_mem_unitary`). -/
+/-- The *gauge action on $`L^2(\mathbb{C}; \mathbb{R}^4)`* of a continuous gauge
+$`u : \mathbb{C} \to U(1)`: the linear isometry equivalence acting pointwise by the gauge frame of
+{lean}`u`, almost everywhere equal to the linear gauge action {lean}`gaugeLinearAction u`
+({forward}`coeFn_gaugeLp`). It is multiplication by the bounded continuous symbol
+$`z \mapsto \operatorname{gaugeFrame}(u(z))` ({name}`BoundedContinuousFunction.mulLp`), a unitary
+operator ({name}`BoundedContinuousFunction.mulLp_mem_unitary`). -/
 def gaugeLp (u : C(ℂ, Circle)) :
     Lp (EuclideanSpace ℝ (Fin 4)) 2 μ ≃ₗᵢ[ℝ] Lp (EuclideanSpace ℝ (Fin 4)) 2 μ :=
   Unitary.linearIsometryEquiv (gaugeUnitary μ u)
 
-/-- The `L²` gauge action is the linear gauge action almost everywhere. -/
+/-- The $`L^2` gauge action is the linear gauge action almost everywhere. -/
 theorem coeFn_gaugeLp (u : C(ℂ, Circle)) (f : Lp (EuclideanSpace ℝ (Fin 4)) 2 μ) :
     gaugeLp μ u f =ᵐ[μ] gaugeLinearAction u f :=
   ((gaugeSymbol u).coeFn_mulLp _ f).mono fun _ hz ↦
     hz.trans (gaugeLinearAction_apply_eq_gaugeFrame _ _ _).symm
 
-/-- An `L²` field is the gauge action of `u` on `f` exactly when it agrees almost everywhere with
-`gaugeLinearAction u f`. -/
+/-- An $`L^2` field is the gauge action of {lean}`u` on {lean}`f` exactly when it agrees almost
+everywhere with {lean}`gaugeLinearAction u f`. -/
 theorem gaugeLp_eq_iff {u : C(ℂ, Circle)} {f g : Lp (EuclideanSpace ℝ (Fin 4)) 2 μ} :
     gaugeLp μ u f = g ↔ gaugeLinearAction u f =ᵐ[μ] g :=
   (gaugeSymbol u).mulLp_eq_iff.trans <| by
     rw [show (fun z ↦ gaugeSymbol u z (f z)) = gaugeLinearAction u f from
       funext fun z ↦ (gaugeLinearAction_apply_eq_gaugeFrame _ _ _).symm]
 
-/-- The trivial gauge acts trivially on `L²`. -/
+/-- The trivial gauge acts trivially on $`L^2`. -/
 @[simp]
 theorem gaugeLp_one : gaugeLp μ 1 = LinearIsometryEquiv.refl ℝ _ := by
   rw [gaugeLp, map_one, map_one, LinearIsometryEquiv.one_def]
 
-/-- The `L²` gauge actions compose as the gauges multiply. -/
+/-- The $`L^2` gauge actions compose as the gauges multiply. -/
 theorem gaugeLp_mul (u v : C(ℂ, Circle)) :
     gaugeLp μ (u * v) = (gaugeLp μ v).trans (gaugeLp μ u) := by
   rw [gaugeLp, gaugeLp, gaugeLp, map_mul, map_mul, LinearIsometryEquiv.mul_def]
 
-/-- The inverse of the `L²` gauge action of `u` is the `L²` gauge action of `u⁻¹`. -/
+/-- The inverse of the $`L^2` gauge action of {lean}`u` is the $`L^2` gauge action of $`u^{-1}`. -/
 @[simp]
 theorem gaugeLp_symm (u : C(ℂ, Circle)) : (gaugeLp μ u).symm = gaugeLp μ u⁻¹ := by
   rw [gaugeLp, gaugeLp, map_inv, map_inv, LinearIsometryEquiv.inv_def]
@@ -199,8 +219,9 @@ theorem gaugeLp_inv_gaugeLp (u : C(ℂ, Circle)) (f : Lp (EuclideanSpace ℝ (Fi
     gaugeLp μ u⁻¹ (gaugeLp μ u f) = f := by
   rw [← gaugeLp_symm, LinearIsometryEquiv.symm_apply_apply]
 
-/-- **A constant gauge acts on `L²` by its gauge frame.** The `L²` gauge action of the constant
-gauge `c` is postcomposition with `gaugeFrame c`, the change of line frame by `c`. -/
+/-- *A constant gauge acts on $`L^2` by its gauge frame.* The $`L^2` gauge action of the constant
+gauge {lean}`c` is postcomposition with {lean}`gaugeFrame c`, the change of line frame by {lean}`c`.
+-/
 @[simp]
 theorem gaugeLp_const (c : Circle) :
     gaugeLp μ (ContinuousMap.const ℂ c) = (gaugeFrame c).compLpₗᵢ 2 μ := by
@@ -211,8 +232,8 @@ theorem gaugeLp_const (c : Circle) :
 
 /-! ### The weak kernel -/
 
-/-- At a `C¹` gauge `u` and a `C¹` field `η`, the formal adjoint at `u · x` on `u η` is the linear
-gauge action of the formal adjoint at `x` on `η`. -/
+/-- At a $`C^1` gauge {lean}`u` and a $`C^1` field {lean}`η`, the formal adjoint at $`u \cdot x` on
+$`u \eta` is the linear gauge action of the formal adjoint at {lean}`x` on {lean}`η`. -/
 private theorem gaugeFixedAdjoint_gaugeTransform_of_contDiff {u : ℂ → Circle}
     (hu : ContDiff ℝ 1 fun z ↦ (u z : ℂ)) (x : ℂ → EuclideanSpace ℝ (Fin 4))
     {η : ℂ → EuclideanSpace ℝ (Fin 4)} (hη : ContDiff ℝ 1 η) (z : ℂ) :
@@ -222,8 +243,8 @@ private theorem gaugeFixedAdjoint_gaugeTransform_of_contDiff {u : ℂ → Circle
     (((contDiff_piLp _).1 hη 2).differentiable one_ne_zero z)
     (((contDiff_piLp _).1 hη 3).differentiable one_ne_zero z)
 
-/-- At a `C¹` gauge `u`, the formal adjoint at `u · x` on a `C¹` field `η` is the linear gauge
-action of the formal adjoint at `x` on `u⁻¹ η`. -/
+/-- At a $`C^1` gauge {lean}`u`, the formal adjoint at $`u \cdot x` on a $`C^1` field {lean}`η` is
+the linear gauge action of the formal adjoint at {lean}`x` on $`u^{-1} \eta`. -/
 private theorem gaugeFixedAdjoint_gaugeTransform_eq {u : ℂ → Circle}
     (hu : ContDiff ℝ 1 fun z ↦ (u z : ℂ)) (x : ℂ → EuclideanSpace ℝ (Fin 4))
     {η : ℂ → EuclideanSpace ℝ (Fin 4)} (hη : ContDiff ℝ 1 η) (z : ℂ) :
@@ -233,10 +254,10 @@ private theorem gaugeFixedAdjoint_gaugeTransform_eq {u : ℂ → Circle}
     (contDiff_gaugeLinearAction (Circle.contDiff_coe_inv hu) hη) z
   rwa [gaugeLinearAction_gaugeLinearAction_inv] at h
 
-/-- **The weak kernel is gauge covariant.** For a smooth gauge `u`, the weak `L²` kernel of the
-gauge-fixed operator at `u · x` is the image of the weak kernel at `x` under the `L²` gauge action
-of `u`. This holds at every field `x`; for a `C¹` gauge at a continuous field, see
-`weakGaugeFixedKernel_gaugeTransform_of_continuous`. -/
+/-- *The weak kernel is gauge covariant.* For a smooth gauge {lean}`u`, the weak $`L^2` kernel of
+the gauge-fixed operator at $`u \cdot x` is the image of the weak kernel at {lean}`x` under the
+$`L^2` gauge action of {lean}`u`. This holds at every field {lean}`x`; for a $`C^1` gauge at a
+continuous field, see {forward}`weakGaugeFixedKernel_gaugeTransform_of_continuous`. -/
 theorem weakGaugeFixedKernel_gaugeTransform (u : C(ℂ, Circle))
     (hu : ContDiff ℝ ∞ fun z ↦ (u z : ℂ)) (x : ℂ → EuclideanSpace ℝ (Fin 4)) :
     weakGaugeFixedKernel (gaugeTransform u x) =
@@ -270,8 +291,8 @@ theorem weakGaugeFixedKernel_gaugeTransform (u : C(ℂ, Circle))
     rw [h₁, gaugeFixedAdjoint_gaugeTransform_of_contDiff (hu.of_le (by simp)) x hη₁,
       gaugeLinearAction_apply_eq_gaugeFrame, gaugeLinearAction_apply_eq_gaugeFrame, h₂]
 
-/-- If the weak kernel at `u · x` is the image of the weak kernel at `x` under the `L²` gauge
-action, then the orthogonal projections onto them are conjugate. -/
+/-- If the weak kernel at $`u \cdot x` is the image of the weak kernel at {lean}`x` under the $`L^2`
+gauge action, then the orthogonal projections onto them are conjugate. -/
 private theorem starProjection_weakGaugeFixedKernel_gaugeTransform_apply_of_eq {u : C(ℂ, Circle)}
     {x : ℂ → EuclideanSpace ℝ (Fin 4)}
     (h : weakGaugeFixedKernel (gaugeTransform u x) = (weakGaugeFixedKernel x).map
@@ -298,9 +319,9 @@ theorem finrank_weakGaugeFixedKernel_gaugeTransform (u : C(ℂ, Circle))
       Module.finrank ℝ (weakGaugeFixedKernel x) := by
   rw [weakGaugeFixedKernel_gaugeTransform u hu x, LinearEquiv.finrank_map_eq]
 
-/-- **The kernel projection is gauge covariant.** For a smooth gauge `u`, the orthogonal projection
-onto the weak kernel at `u · x` is the conjugate of the orthogonal projection onto the weak kernel
-at `x` by the `L²` gauge action of `u`. -/
+/-- *The kernel projection is gauge covariant.* For a smooth gauge {lean}`u`, the orthogonal
+projection onto the weak kernel at $`u \cdot x` is the conjugate of the orthogonal projection onto
+the weak kernel at {lean}`x` by the $`L^2` gauge action of {lean}`u`. -/
 theorem starProjection_weakGaugeFixedKernel_gaugeTransform_apply (u : C(ℂ, Circle))
     (hu : ContDiff ℝ ∞ fun z ↦ (u z : ℂ)) (x : ℂ → EuclideanSpace ℝ (Fin 4))
     (f : Lp (EuclideanSpace ℝ (Fin 4)) 2 volume) :
@@ -315,7 +336,7 @@ section WeakSolution
 
 variable {x : ℂ → EuclideanSpace ℝ (Fin 4)}
 
-/-- Pairing `u·f` with a field `η` is pairing `f` with `u⁻¹·η`. -/
+/-- Pairing $`u\cdot f` with a field {lean}`η` is pairing {lean}`f` with $`u^{-1}\cdot\eta`. -/
 theorem integral_inner_gaugeLp (u : C(ℂ, Circle)) (f : Lp (EuclideanSpace ℝ (Fin 4)) 2 μ)
     (η : ℂ → EuclideanSpace ℝ (Fin 4)) :
     ∫ z, ⟪gaugeLp μ u f z, η z⟫ ∂μ = ∫ z, ⟪f z, gaugeLinearAction u⁻¹ η z⟫ ∂μ := by
@@ -324,9 +345,9 @@ theorem integral_inner_gaugeLp (u : C(ℂ, Circle)) (f : Lp (EuclideanSpace ℝ 
   rw [hz, ← inner_gaugeLinearAction u f (gaugeLinearAction u⁻¹ η),
     gaugeLinearAction_gaugeLinearAction_inv]
 
-/-- **Gauge covariance of the weak pairing.** Testing `u·y` against `L_{u·x}* η` is testing `y`
-against `L_x* (u⁻¹·η)`. Only the gauge and the test field are differentiated; the field `x` is
-arbitrary. -/
+/-- *Gauge covariance of the weak pairing.* Testing $`u\cdot y` against $`L_{u\cdot x}^* \eta` is
+testing {lean}`y` against $`L_x^* (u^{-1}\cdot\eta)`. Only the gauge and the test field are
+differentiated; the field {lean}`x` is arbitrary. -/
 theorem integral_inner_gaugeLp_gaugeFixedAdjoint_gaugeTransform {u : C(ℂ, Circle)}
     (hu : ContDiff ℝ 1 fun z ↦ (u z : ℂ)) (x : ℂ → EuclideanSpace ℝ (Fin 4))
     (y : Lp (EuclideanSpace ℝ (Fin 4)) 2 μ) {η : ℂ → EuclideanSpace ℝ (Fin 4)}
@@ -337,10 +358,13 @@ theorem integral_inner_gaugeLp_gaugeFixedAdjoint_gaugeTransform {u : C(ℂ, Circ
   dsimp only
   rw [hz, gaugeFixedAdjoint_gaugeTransform_eq hu x hη, inner_gaugeLinearAction]
 
-/-- **Gauge transport of weak equations**, for test fields of any smoothness `n ≥ 1`. For a `Cⁿ`
-gauge `u`, `∫ ⟪u·y, L_{u·x}* η⟫ = ∫ ⟪u·f, η⟫` holds for every compactly supported `Cⁿ` test field
-`η` exactly when `∫ ⟪y, L_x* η⟫ = ∫ ⟪f, η⟫` does: the test field `η` is traded for `u⁻¹·η`, which
-is again a compactly supported `Cⁿ` test field, and conversely. -/
+/-- *Gauge transport of weak equations*, for test fields of any smoothness $`n \ge 1`. For a $`C^n`
+gauge {lean}`u`,
+$`\int \langle u\cdot y, L_{u\cdot x}^* \eta\rangle = \int \langle u\cdot f, \eta\rangle` holds for
+every compactly supported $`C^n` test field $`\eta` exactly when
+$`\int \langle y, L_x^* \eta\rangle = \int \langle f, \eta\rangle` does: the test field $`\eta` is
+traded for $`u^{-1}\cdot\eta`, which is again a compactly supported $`C^n` test field, and
+conversely. -/
 theorem forall_integral_inner_gaugeLp_gaugeFixedAdjoint_gaugeTransform_iff {n : WithTop ℕ∞}
     (hn : 1 ≤ n) {u : C(ℂ, Circle)} (hu : ContDiff ℝ n fun z ↦ (u z : ℂ))
     (x : ℂ → EuclideanSpace ℝ (Fin 4)) (f y : Lp (EuclideanSpace ℝ (Fin 4)) 2 μ) :
@@ -361,8 +385,9 @@ theorem forall_integral_inner_gaugeLp_gaugeFixedAdjoint_gaugeTransform_iff {n : 
     exact h _ (contDiff_gaugeLinearAction (Circle.contDiff_coe_inv hu) hη)
       (hasCompactSupport_gaugeLinearAction _ hηc)
 
-/-- **Gauge covariance of weak solutions.** For a `C²` gauge `u`, `u·y` is a weak solution of
-`L_{u·x} (u·y) = u·f` exactly when `y` is a weak solution of `L_x y = f`. -/
+/-- *Gauge covariance of weak solutions.* For a $`C^2` gauge {lean}`u`, $`u\cdot y` is a weak
+solution of $`L_{u\cdot x} (u\cdot y) = u\cdot f` exactly when {lean}`y` is a weak solution of
+$`L_x y = f`. -/
 theorem isGaugeFixedWeakSolution_gaugeLp_iff {u : C(ℂ, Circle)}
     (hu : ContDiff ℝ 2 fun z ↦ (u z : ℂ)) {f y : Lp (EuclideanSpace ℝ (Fin 4)) 2 μ} :
     IsGaugeFixedWeakSolution μ (gaugeTransform u x) (gaugeLp μ u f) (gaugeLp μ u y) ↔
@@ -370,17 +395,18 @@ theorem isGaugeFixedWeakSolution_gaugeLp_iff {u : C(ℂ, Circle)}
   rw [isGaugeFixedWeakSolution_iff, isGaugeFixedWeakSolution_iff]
   exact forall_integral_inner_gaugeLp_gaugeFixedAdjoint_gaugeTransform_iff one_le_two hu x f y
 
-/-- The gauge action on weak solutions: if `y` is a weak solution of `L_x y = f`, then `u·y` is
-a weak solution of `L_{u·x} (u·y) = u·f`, for a `C²` gauge `u`. -/
+/-- The gauge action on weak solutions: if {lean}`y` is a weak solution of $`L_x y = f`, then
+$`u\cdot y` is a weak solution of $`L_{u\cdot x} (u\cdot y) = u\cdot f`, for a $`C^2` gauge
+{lean}`u`. -/
 theorem IsGaugeFixedWeakSolution.gaugeLp {u : C(ℂ, Circle)}
     (hu : ContDiff ℝ 2 fun z ↦ (u z : ℂ)) {f y : Lp (EuclideanSpace ℝ (Fin 4)) 2 μ}
     (h : IsGaugeFixedWeakSolution μ x f y) :
     IsGaugeFixedWeakSolution μ (gaugeTransform u x) (gaugeLp μ u f) (gaugeLp μ u y) :=
   (isGaugeFixedWeakSolution_gaugeLp_iff hu).2 h
 
-/-- **Orthogonality to the weak kernel is gauge covariant.** For a `C²` gauge `u`, a
-square-integrable field `y` is orthogonal to every weak solution of `L_x w = 0` exactly when `u·y`
-is orthogonal to every weak solution of `L_{u·x} w = 0`. -/
+/-- *Orthogonality to the weak kernel is gauge covariant.* For a $`C^2` gauge {lean}`u`, a
+square-integrable field {lean}`y` is orthogonal to every weak solution of $`L_x w = 0` exactly when
+$`u\cdot y` is orthogonal to every weak solution of $`L_{u\cdot x} w = 0`. -/
 theorem forall_integral_inner_gaugeLp_eq_zero_iff_of_gaugeFixedAdjoint {u : C(ℂ, Circle)}
     (hu : ContDiff ℝ 2 fun z ↦ (u z : ℂ)) (y : Lp (EuclideanSpace ℝ (Fin 4)) 2 μ) :
     (∀ w : Lp (EuclideanSpace ℝ (Fin 4)) 2 μ, IsGaugeFixedWeakSolution μ (gaugeTransform u x) 0 w →
@@ -401,8 +427,9 @@ theorem forall_integral_inner_gaugeLp_eq_zero_iff_of_gaugeFixedAdjoint {u : C(�
     refine h _ ((hker _).1 ?_)
     rwa [LinearIsometryEquiv.apply_symm_apply]
 
-/-- **Gauge covariance of minimal weak solutions.** For a `C²` gauge `u`, `u·y` is a minimal weak
-solution of `L_{u·x} (u·y) = u·f` exactly when `y` is a minimal weak solution of `L_x y = f`. -/
+/-- *Gauge covariance of minimal weak solutions.* For a $`C^2` gauge {lean}`u`, $`u\cdot y` is a
+minimal weak solution of $`L_{u\cdot x} (u\cdot y) = u\cdot f` exactly when {lean}`y` is a minimal
+weak solution of $`L_x y = f`. -/
 theorem isMinimalGaugeFixedWeakSolution_gaugeLp_iff {u : C(ℂ, Circle)}
     (hu : ContDiff ℝ 2 fun z ↦ (u z : ℂ)) {f y : Lp (EuclideanSpace ℝ (Fin 4)) 2 μ} :
     IsMinimalGaugeFixedWeakSolution μ (gaugeTransform u x) (gaugeLp μ u f) (gaugeLp μ u y) ↔
@@ -418,9 +445,10 @@ theorem IsMinimalGaugeFixedWeakSolution.gaugeLp {u : C(ℂ, Circle)}
     IsMinimalGaugeFixedWeakSolution μ (gaugeTransform u x) (gaugeLp μ u f) (gaugeLp μ u y) :=
   (isMinimalGaugeFixedWeakSolution_gaugeLp_iff hu).2 h
 
-/-- **Weak right inverses of gauge-equivalent fields.** If `Q f` is a minimal weak solution of
-`L_x y = f` for every `f`, then `u·Q(u⁻¹·f)` is a minimal weak solution of `L_{u·x} y = f`, for
-a `C²` gauge `u`. So a weak right inverse at `x` gives one at every gauge transform of `x`. -/
+/-- *Weak right inverses of gauge-equivalent fields.* If {lean}`Q f` is a minimal weak solution of
+$`L_x y = f` for every {lean}`f`, then $`u\cdot Q(u^{-1}\cdot f)` is a minimal weak solution of
+$`L_{u\cdot x} y = f`, for a $`C^2` gauge {lean}`u`. So a weak right inverse at {lean}`x` gives one
+at every gauge transform of {lean}`x`. -/
 theorem isMinimalGaugeFixedWeakSolution_gaugeLp_apply_symm {u : C(ℂ, Circle)}
     (hu : ContDiff ℝ 2 fun z ↦ (u z : ℂ))
     {Q : Lp (EuclideanSpace ℝ (Fin 4)) 2 μ → Lp (EuclideanSpace ℝ (Fin 4)) 2 μ}
@@ -430,11 +458,11 @@ theorem isMinimalGaugeFixedWeakSolution_gaugeLp_apply_symm {u : C(ℂ, Circle)}
       (gaugeLp μ u (Q ((gaugeLp μ u).symm f))) := by
   simpa only [LinearIsometryEquiv.apply_symm_apply] using (hQ ((gaugeLp μ u).symm f)).gaugeLp hu
 
-/-- **Gauge covariance of the weak right inverse.** Let `x` be a continuous field and `u` a `C²`
-gauge. If `Q f` is a minimal weak solution of `L_x y = f` and `Q' f` one of `L_{u·x} y = f` for
-every `f`, as for the weak right inverses of
-`TauCeti.Vortex.exists_continuousLinearMap_isMinimalGaugeFixedWeakSolution`, then
-`Q' (u·f) = u·(Q f)`. -/
+/-- *Gauge covariance of the weak right inverse.* Let {lean}`x` be a continuous field and {lean}`u`
+a $`C^2` gauge. If {lean}`Q f` is a minimal weak solution of $`L_x y = f` and {lean}`Q' f` one of
+$`L_{u\cdot x} y = f` for every {lean}`f`, as for the weak right inverses of
+{name}`TauCeti.Vortex.exists_continuousLinearMap_isMinimalGaugeFixedWeakSolution`, then
+$`Q' (u\cdot f) = u\cdot(Q f)`. -/
 theorem apply_gaugeLp_eq_gaugeLp_apply [IsFiniteMeasureOnCompacts μ] (hx : Continuous x)
     {u : C(ℂ, Circle)} (hu : ContDiff ℝ 2 fun z ↦ (u z : ℂ))
     {Q Q' : Lp (EuclideanSpace ℝ (Fin 4)) 2 μ → Lp (EuclideanSpace ℝ (Fin 4)) 2 μ}
@@ -444,11 +472,11 @@ theorem apply_gaugeLp_eq_gaugeLp_apply [IsFiniteMeasureOnCompacts μ] (hx : Cont
     Q' (gaugeLp μ u f) = gaugeLp μ u (Q f) :=
   (hQ' _).unique (continuous_gaugeTransform (hu.of_le one_le_two) hx) ((hQ f).gaugeLp hu)
 
-/-- **The weak right inverse is gauge covariant.** Let `x` be a continuous field and `u` a `C²`
-gauge. If `Q` and `Q'` are bounded weak right inverses of `L_x` and of `L_{u · x}` with values
-minimal weak solutions, as at a plane vortex
-(`exists_continuousLinearMap_isMinimalGaugeFixedWeakSolution`), then `Q'` is the conjugate
-`u ∘ Q ∘ u⁻¹` of `Q` by the `L²` gauge action. -/
+/-- *The weak right inverse is gauge covariant.* Let {lean}`x` be a continuous field and {lean}`u` a
+$`C^2` gauge. If {lean}`Q` and {lean}`Q'` are bounded weak right inverses of $`L_x` and of
+$`L_{u \cdot x}` with values minimal weak solutions, as at a plane vortex
+({name}`exists_continuousLinearMap_isMinimalGaugeFixedWeakSolution`), then {lean}`Q'` is the
+conjugate $`u \circ Q \circ u^{-1}` of {lean}`Q` by the $`L^2` gauge action. -/
 theorem eq_gaugeLp_comp_comp_symm [IsFiniteMeasureOnCompacts μ] (hx : Continuous x)
     {u : C(ℂ, Circle)} (hu : ContDiff ℝ 2 fun z ↦ (u z : ℂ))
     {Q Q' : Lp (EuclideanSpace ℝ (Fin 4)) 2 μ →L[ℝ] Lp (EuclideanSpace ℝ (Fin 4)) 2 μ}
@@ -469,9 +497,9 @@ section WeakKernel
 
 variable {x : ℂ → EuclideanSpace ℝ (Fin 4)}
 
-/-- **Gauge covariance of the weak kernel**, elementwise. For a `C¹` gauge `u` and a continuous
-field `x`, `u·w` lies in the weak `L²` kernel of `L_{u·x}` exactly when `w` lies in that of
-`L_x`. -/
+/-- *Gauge covariance of the weak kernel*, elementwise. For a $`C^1` gauge {lean}`u` and a
+continuous field {lean}`x`, $`u\cdot w` lies in the weak $`L^2` kernel of $`L_{u\cdot x}` exactly
+when {lean}`w` lies in that of $`L_x`. -/
 theorem gaugeLp_mem_weakGaugeFixedKernel_gaugeTransform_iff {u : C(ℂ, Circle)}
     (hu : ContDiff ℝ 1 fun z ↦ (u z : ℂ)) (hx : Continuous x)
     {w : Lp (EuclideanSpace ℝ (Fin 4)) 2 (volume : Measure ℂ)} :
@@ -482,9 +510,9 @@ theorem gaugeLp_mem_weakGaugeFixedKernel_gaugeTransform_iff {u : C(ℂ, Circle)}
   simpa only [map_zero, Lp.integral_inner_coeFn_zero_left] using
     forall_integral_inner_gaugeLp_gaugeFixedAdjoint_gaugeTransform_iff le_rfl hu x 0 w
 
-/-- **Gauge covariance of the weak kernel at a continuous field.** For a `C¹` gauge `u` and a
-continuous field `x`, the weak `L²` kernel of `L_{u·x}` is the image under the gauge of the weak
-kernel of `L_x`. -/
+/-- *Gauge covariance of the weak kernel at a continuous field.* For a $`C^1` gauge {lean}`u` and a
+continuous field {lean}`x`, the weak $`L^2` kernel of $`L_{u\cdot x}` is the image under the gauge
+of the weak kernel of $`L_x`. -/
 theorem weakGaugeFixedKernel_gaugeTransform_of_continuous {u : C(ℂ, Circle)}
     (hu : ContDiff ℝ 1 fun z ↦ (u z : ℂ)) (hx : Continuous x) :
     weakGaugeFixedKernel (gaugeTransform u x) =
@@ -494,17 +522,18 @@ theorem weakGaugeFixedKernel_gaugeTransform_of_continuous {u : C(ℂ, Circle)}
   rw [Submodule.mem_map_equiv, ← gaugeLp_mem_weakGaugeFixedKernel_gaugeTransform_iff hu hx]
   simp
 
-/-- For a `C¹` gauge `u` and a continuous field `x`, the weak kernels of `L_{u·x}` and `L_x`
-have the same dimension. -/
+/-- For a $`C^1` gauge {lean}`u` and a continuous field {lean}`x`, the weak kernels of
+$`L_{u\cdot x}` and $`L_x` have the same dimension. -/
 theorem finrank_weakGaugeFixedKernel_gaugeTransform_of_continuous {u : C(ℂ, Circle)}
     (hu : ContDiff ℝ 1 fun z ↦ (u z : ℂ)) (hx : Continuous x) :
     Module.finrank ℝ (weakGaugeFixedKernel (gaugeTransform u x)) =
       Module.finrank ℝ (weakGaugeFixedKernel x) := by
   rw [weakGaugeFixedKernel_gaugeTransform_of_continuous hu hx, LinearEquiv.finrank_map_eq]
 
-/-- **The kernel projections are conjugate at a continuous field.** For a `C¹` gauge `u` and a
-continuous field `x`, the orthogonal projection of `L²(ℂ; ℝ⁴)` onto the weak kernel of `L_{u·x}`
-is the conjugate by the gauge of the orthogonal projection onto the weak kernel of `L_x`. -/
+/-- *The kernel projections are conjugate at a continuous field.* For a $`C^1` gauge {lean}`u` and a
+continuous field {lean}`x`, the orthogonal projection of $`L^2(\mathbb{C}; \mathbb{R}^4)` onto the
+weak kernel of $`L_{u\cdot x}` is the conjugate by the gauge of the orthogonal projection onto the
+weak kernel of $`L_x`. -/
 theorem starProjection_weakGaugeFixedKernel_gaugeTransform_apply_of_continuous
     {u : C(ℂ, Circle)} (hu : ContDiff ℝ 1 fun z ↦ (u z : ℂ)) (hx : Continuous x)
     (f : Lp (EuclideanSpace ℝ (Fin 4)) 2 volume) :

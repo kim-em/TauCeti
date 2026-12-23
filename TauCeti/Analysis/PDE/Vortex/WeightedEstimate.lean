@@ -18,6 +18,9 @@ import TauCeti.Analysis.Normed.Group.Basic
 import TauCeti.Analysis.SpecialFunctions.Sqrt
 import TauCeti.MeasureTheory.Function.LocallyIntegrable
 import TauCeti.MeasureTheory.Integral.MeanInequalities
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Weighted energy estimates for the plane-vortex adjoint
@@ -25,111 +28,125 @@ import TauCeti.MeasureTheory.Integral.MeanInequalities
 Multiplication by a real weight gives an exact localization identity for the gauge-fixed
 vortex adjoint. Its error is the squared gradient of the weight, with coefficient one.
 Combining this identity with exterior coercivity gives the weighted energy estimate for
-`L_x L_x*`, with margin `a - c²` when the squared exterior mass is `a` and the logarithmic
-weight has gradient bounded by `c`. In particular, exponential weights with rate below
-`1/2` are allowed sufficiently far out on a vortex with unit-modulus end.
+$`L_x L_x^*`, with margin $`a - c^2` when the squared exterior mass is $`a` and the logarithmic
+weight has gradient bounded by $`c`. In particular, exponential weights with rate below
+$`1/2` are allowed sufficiently far out on a vortex with unit-modulus end.
 
-The next part of the file removes the exterior restriction. With `ρ = √(1 + |z|²)` and
-`|c| < 1/2`, every compactly supported `C²` field `η` satisfies
+The next part of the file removes the exterior restriction. With $`\rho = \sqrt{1 + |z|^2}` and
+$`|c| < 1/2`, every compactly supported $`C^2` field $`\eta` satisfies
 
-`‖exp(c ρ) η‖₂ + ‖exp(c ρ) L_x* η‖₂ ≤ K ‖exp(c ρ) L_x L_x* η‖₂`,
+$`\|\exp(c \rho) \eta\|_2 + \|\exp(c \rho) L_x^* \eta\|_2 \le K \|\exp(c \rho) L_x L_x^* \eta\|_2`,
 
-with `K` depending only on the vortex and `c`
-(`exists_integral_exp_mul_norm_sq_le_mul_integral_exp_mul_norm_sq_gaugeFixedOperator`,
-`exists_integral_exp_mul_norm_sq_gaugeFixedAdjoint_le_mul_integral_exp_mul_norm_sq`).
-For `f = L_x L_x* η` the field `L_x* η` is the value at `f` of the right inverse
-`L_x* (L_x L_x*)⁻¹`, so this is the exponentially weighted output estimate for that inverse on
-such inputs. The proof combines two coercivity statements by an IMS-type localization. On a
-large disc the spectral gap of `L_x L_x*`
-(`exists_pos_mul_integral_norm_sq_le_integral_norm_sq_gaugeFixedAdjoint`) controls the field,
-provided the weight is nearly flat there; the weight `W = exp(c √(b + |z|²))` with `b` large is,
-and it is comparable to `exp(c ρ)`. Outside the disc the exterior mass `a > c²` controls it. The two
-pieces are `W cos θ` and `W sin θ` for an angle `θ` rising slowly from `0` to `π / 2`, so their
-squares add up to `W²` and the localization identities for them add up exactly.
+with $`K` depending only on the vortex and $`c`
+({forward (full := TauCeti.Vortex.exists_integral_exp_mul_norm_sq_le_mul_integral_exp_mul_norm_sq_gaugeFixedOperator)}`exists_integral_exp_mul_norm_sq_le_mul_integral_exp_mul_norm_sq_gaugeFixedOperator`,
+{forward (full := TauCeti.Vortex.exists_integral_exp_mul_norm_sq_gaugeFixedAdjoint_le_mul_integral_exp_mul_norm_sq)}`exists_integral_exp_mul_norm_sq_gaugeFixedAdjoint_le_mul_integral_exp_mul_norm_sq`).
+For $`f = L_x L_x^* \eta` the field $`L_x^* \eta` is the value at $`f` of the right inverse
+$`L_x^* (L_x L_x^*)^{-1}`, so this is the exponentially weighted output estimate for that inverse on
+such inputs. The proof combines two coercivity statements by an IMS-type localization. On a large
+disc the spectral gap of $`L_x L_x^*`
+({name (full := TauCeti.Vortex.exists_pos_mul_integral_norm_sq_le_integral_norm_sq_gaugeFixedAdjoint)}`exists_pos_mul_integral_norm_sq_le_integral_norm_sq_gaugeFixedAdjoint`)
+controls the field, provided the weight is nearly flat there; the weight
+$`W = \exp(c \sqrt{b + |z|^2})` with $`b` large is, and it is comparable to $`\exp(c \rho)`. Outside
+the disc the exterior mass $`a > c^2` controls it. The two pieces are $`W \cos \theta` and
+$`W \sin \theta` for an angle $`\theta` rising slowly from $`0` to $`\pi / 2`, so their squares add
+up to $`W^2` and the localization identities for them add up exactly.
 
-The coercivity statement behind these estimates allows every weight whose logarithmic gradient
-is at most that of `W`, including the bounded weights `W / (1 + ε W)`
-(`exists_pos_mul_integral_sq_mul_norm_sq_le_integral_sq_mul_inner_gaugeFixedOperator`). Its
-constants depend on the vortex only through the spectral gap of `L_x L_x*` and a radius beyond
-which the squared mass exceeds a fixed `a > c²`
-(`exists_pos_forall_mul_integral_sq_mul_norm_sq_le_integral_sq_mul_inner_gaugeFixedOperator`), so
-it is uniform over any family of vortices sharing these two inputs. With
-the weighted adjoint energy bound `integral_sq_mul_norm_sq_gaugeFixedAdjoint_le`, this is what
-`TauCeti.Analysis.PDE.Vortex.RightInverse` uses to extend the weighted estimate from test fields to
-the weak right inverse on all of `L²`.
+The coercivity statement behind these estimates allows every weight whose logarithmic gradient is at
+most that of $`W`, including the bounded weights $`W / (1 + \varepsilon W)`
+({forward (full := TauCeti.Vortex.exists_pos_mul_integral_sq_mul_norm_sq_le_integral_sq_mul_inner_gaugeFixedOperator)}`exists_pos_mul_integral_sq_mul_norm_sq_le_integral_sq_mul_inner_gaugeFixedOperator`).
+Its constants depend on the vortex only through the spectral gap of $`L_x L_x^*` and a radius beyond
+which the squared mass exceeds a fixed $`a > c^2`
+({forward (full := TauCeti.Vortex.exists_pos_forall_mul_integral_sq_mul_norm_sq_le_integral_sq_mul_inner_gaugeFixedOperator)}`exists_pos_forall_mul_integral_sq_mul_norm_sq_le_integral_sq_mul_inner_gaugeFixedOperator`),
+so it is uniform over any family of vortices sharing these two inputs. With the weighted adjoint
+energy bound
+{forward (full := TauCeti.Vortex.integral_sq_mul_norm_sq_gaugeFixedAdjoint_le)}`integral_sq_mul_norm_sq_gaugeFixedAdjoint_le`,
+this is what {module -checked}`TauCeti.Analysis.PDE.Vortex.RightInverse` uses to extend the weighted
+estimate from test fields to the weak right inverse on all of $`L^2`.
 
-The constants of these `exp(c ρ)` estimates depend on the vortex `x`. Because the weight is
-centred at the origin, the uniform versions in `TauCeti.Analysis.PDE.Vortex.RightInverse` and
-`TauCeti.Analysis.PDE.Vortex.WindowEstimate` hold only over compact windows of divisors: a zero far
-from the origin sits where that weight is large. The next part of the file centres the weight on
-the zeros instead. With `d_D(z)` the distance from `z` to the zeros
-of a vortex with divisor `D` of degree `m` and `|c| < 1/2`,
+The constants of these $`\exp(c \rho)` estimates depend on the vortex $`x`. Because the weight is
+centred at the origin, the uniform versions in
+{module -checked}`TauCeti.Analysis.PDE.Vortex.RightInverse` and
+{module -checked}`TauCeti.Analysis.PDE.Vortex.WindowEstimate` hold only over compact windows of
+divisors: a zero far from the origin sits where that weight is large. The next part of the file
+centres the weight on the zeros instead. With $`d_D(z)` the distance from $`z` to the zeros of a
+vortex with divisor $`D` of degree $`m` and $`|c| < 1/2`,
 
-`‖exp(c d_D) η‖₂ + ‖exp(c d_D) L_x* η‖₂ ≤ K ‖exp(c d_D) L_x L_x* η‖₂`
+$`\|\exp(c d_D) \eta\|_2 + \|\exp(c d_D) L_x^* \eta\|_2 \le K \|\exp(c d_D) L_x L_x^* \eta\|_2`
 
-with `K` depending only on `m` and `c`, uniformly over the whole noncompact moduli space,
+with $`K` depending only on $`m` and $`c`, uniformly over the whole noncompact moduli space,
 including clusters of zeros that collide, separate or move off to infinity
-(`exists_integral_exp_mul_infDist_sq_mul_norm_sq_le_mul_integral_gaugeFixedOperator`,
-`exists_integral_exp_mul_infDist_sq_mul_norm_sq_gaugeFixedAdjoint_le_mul_integral`). The same
-localization applies, now with three inputs uniform over the moduli space: the spectral gap of
-`L_x L_x*` (`exists_pos_forall_mul_integral_norm_sq_le_integral_norm_sq_gaugeFixedAdjoint`), the
-mass near one at a fixed distance from every zero (`one_sub_lt_normSq_of_forall_le_norm_sub`),
-and a smooth substitute `Φ` for `d_D`, the soft minimum of the regularized distances
-`√(b + |z - a|²)` to the zeros (`TauCeti.softMinDist`). For `b` large, `Φ` is nearly flat where it
-is small, which covers a neighbourhood of every zero of fixed size, and the localization angle is
-taken to be a function of `Φ`. As for the radial weight, the coercivity statement allows every
-weight whose logarithmic gradient is at most that of `exp(c Φ)`, including its truncations
-(`exists_pos_forall_mul_integral_sq_mul_norm_sq_le_gaugeFixedOperator_of_softMinDist`); this is
-what `TauCeti.Analysis.PDE.Vortex.RightInverse` uses to extend these estimates to the weak right
-inverse.
+({forward (full := TauCeti.Vortex.exists_integral_exp_mul_infDist_sq_mul_norm_sq_le_mul_integral_gaugeFixedOperator)}`exists_integral_exp_mul_infDist_sq_mul_norm_sq_le_mul_integral_gaugeFixedOperator`,
+{forward (full := TauCeti.Vortex.exists_integral_exp_mul_infDist_sq_mul_norm_sq_gaugeFixedAdjoint_le_mul_integral)}`exists_integral_exp_mul_infDist_sq_mul_norm_sq_gaugeFixedAdjoint_le_mul_integral`).
+The same localization applies, now with three inputs uniform over the moduli space: the spectral gap
+of $`L_x L_x^*`
+({name (full := TauCeti.Vortex.exists_pos_forall_mul_integral_norm_sq_le_integral_norm_sq_gaugeFixedAdjoint)}`exists_pos_forall_mul_integral_norm_sq_le_integral_norm_sq_gaugeFixedAdjoint`),
+the mass near one at a fixed distance from every zero
+({name (full := TauCeti.Vortex.one_sub_lt_normSq_of_forall_le_norm_sub)}`one_sub_lt_normSq_of_forall_le_norm_sub`),
+and a smooth substitute $`\Phi` for $`d_D`, the soft minimum of the regularized distances
+$`\sqrt{b + |z - a|^2}` to the zeros ({name}`TauCeti.softMinDist`). For $`b` large, $`\Phi` is
+nearly flat where it is small, which covers a neighbourhood of every zero of fixed size, and the
+localization angle is taken to be a function of $`\Phi`. As for the radial weight, the coercivity
+statement allows every weight whose logarithmic gradient is at most that of $`\exp(c \Phi)`,
+including its truncations
+({forward (full := TauCeti.Vortex.exists_pos_forall_mul_integral_sq_mul_norm_sq_le_gaugeFixedOperator_of_softMinDist)}`exists_pos_forall_mul_integral_sq_mul_norm_sq_le_gaugeFixedOperator_of_softMinDist`);
+this is what {module -checked}`TauCeti.Analysis.PDE.Vortex.RightInverse` uses to extend these
+estimates to the weak right inverse.
 
 The last part of the file gains one derivative. A weighted form of the Gårding inequality,
-`∫ G(w y) ≤ 2 ∫ w² |L_x y|² + (2 c² + K) ∫ w² |y|²` for weights with `|dw| ≤ |c| w`, where `G` is
-the covariant gradient density, follows from the Leibniz rule for `L_x` and the Gårding
-inequality at the vortex. Applied to `y = L_x* η` with the weight `exp(c ρ)`, together with the
-weighted `L²` estimate above, it bounds `exp(c ρ) L_x* η` in the covariant `H¹` norm, and in the
-ordinary `H¹` norm when the connection coefficients of the vortex are bounded, by
-`‖exp(c ρ) L_x L_x* η‖₂`.
+$`\int G(w y) \le 2 \int w^2 |L_x y|^2 + (2 c^2 + K) \int w^2 |y|^2` for weights with
+$`|dw| \le |c| w`, where $`G` is the covariant gradient density, follows from the Leibniz rule for
+$`L_x` and the Gårding inequality at the vortex. Applied to $`y = L_x^* \eta` with the weight
+$`\exp(c \rho)`, together with the weighted $`L^2` estimate above, it bounds
+$`\exp(c \rho) L_x^* \eta` in the covariant $`H^1` norm, and in the ordinary $`H^1` norm when the
+connection coefficients of the vortex are bounded, by $`\|\exp(c \rho) L_x L_x^* \eta\|_2`.
 
 All estimates here concern compactly supported classical test fields. They are not a
 construction of a completed inverse.
 
 ## Main results
 
-All in the namespace `TauCeti.Vortex`:
+All in the namespace TauCeti.Vortex:
 
-* `integral_norm_sq_gaugeFixedAdjoint_fun_smul`: the localization identity.
-* `integral_sq_mul_norm_sq_gaugeFixedAdjoint_le`: the weighted energy of `L_x* η` is controlled
-  by the weighted pairing with `L_x L_x*`.
-* `exists_exterior_integral_exp_mul_norm_sq_le_integral_exp_mul_inner_gaugeFixedOperator`:
+* {forward (full := TauCeti.Vortex.integral_norm_sq_gaugeFixedAdjoint_fun_smul)}`integral_norm_sq_gaugeFixedAdjoint_fun_smul`:
+  the localization identity.
+* {forward (full := TauCeti.Vortex.integral_sq_mul_norm_sq_gaugeFixedAdjoint_le)}`integral_sq_mul_norm_sq_gaugeFixedAdjoint_le`:
+  the weighted energy of $`L_x^* \eta` is controlled by the weighted pairing with $`L_x L_x^*`.
+* {forward (full := TauCeti.Vortex.exists_exterior_integral_exp_mul_norm_sq_le_integral_exp_mul_inner_gaugeFixedOperator)}`exists_exterior_integral_exp_mul_norm_sq_le_integral_exp_mul_inner_gaugeFixedOperator`:
   the exterior weighted estimate.
-* `exists_pos_forall_mul_integral_sq_mul_norm_sq_le_integral_sq_mul_inner_gaugeFixedOperator`:
-  the weighted coercivity of `L_x L_x*` for weights flat on a large disc, with constants depending
+* {forward (full := TauCeti.Vortex.exists_pos_forall_mul_integral_sq_mul_norm_sq_le_integral_sq_mul_inner_gaugeFixedOperator)}`exists_pos_forall_mul_integral_sq_mul_norm_sq_le_integral_sq_mul_inner_gaugeFixedOperator`:
+  the weighted coercivity of $`L_x L_x^*` for weights flat on a large disc, with constants depending
   only on a spectral gap and an exterior mass.
-* `exists_pos_mul_integral_sq_mul_norm_sq_le_integral_sq_mul_inner_gaugeFixedOperator`: the
-  weighted coercivity of `L_x L_x*` at a vortex with unit-modulus end.
-* `exists_integral_exp_mul_norm_sq_le_mul_integral_exp_mul_norm_sq_gaugeFixedOperator` and
-  `exists_integral_exp_mul_norm_sq_gaugeFixedAdjoint_le_mul_integral_exp_mul_norm_sq`:
-  the global weighted estimates for `η` and `L_x* η` in terms of `L_x L_x* η`.
-* `exists_pos_forall_mul_integral_sq_mul_norm_sq_le_gaugeFixedOperator_of_softMinDist`:
-  weighted coercivity `δ ∫ V² |η|² ≤ ∫ V² ⟪L_x L_x* η, η⟫` for the smooth weight `V = exp(c Φ)`
-  centred on the zeros, and for every weight with logarithmic gradient at most that of `exp(c Φ)`,
-  with `b`, `δ` depending only on the degree `m` and `c`.
-* `exists_integral_exp_mul_infDist_sq_mul_norm_sq_le_mul_integral_gaugeFixedOperator` and
-  `exists_integral_exp_mul_infDist_sq_mul_norm_sq_gaugeFixedAdjoint_le_mul_integral`: the same
-  estimates with weights `exp(c d_D)` centred on the zeros, with constants depending only on `m`
-  and `c`, uniformly over the moduli space.
-* `integral_norm_sq_gaugeFixedOperator_fun_smul_le`: the integrated Leibniz bound
-  `∫ |L_x (w y)|² ≤ 2 ∫ w² |L_x y|² + 2 c² ∫ w² |y|²` for weights with `|dw| ≤ |c| |w|`.
-* `exists_integral_gaugeFixedGradientDensity_fun_smul_le`: the weighted Gårding inequality.
-* `exists_integral_gaugeFixedGradientDensity_exp_smul_gaugeFixedAdjoint_le` and
-  `exists_integral_norm_fderiv_sq_exp_smul_gaugeFixedAdjoint_le`: the weighted covariant and
-  ordinary gradient estimates for `exp(c ρ) L_x* η` in terms of `L_x L_x* η`.
+* {forward (full := TauCeti.Vortex.exists_pos_mul_integral_sq_mul_norm_sq_le_integral_sq_mul_inner_gaugeFixedOperator)}`exists_pos_mul_integral_sq_mul_norm_sq_le_integral_sq_mul_inner_gaugeFixedOperator`:
+  the weighted coercivity of $`L_x L_x^*` at a vortex with unit-modulus end.
+* {forward (full := TauCeti.Vortex.exists_integral_exp_mul_norm_sq_le_mul_integral_exp_mul_norm_sq_gaugeFixedOperator)}`exists_integral_exp_mul_norm_sq_le_mul_integral_exp_mul_norm_sq_gaugeFixedOperator`
+  and
+  {forward (full := TauCeti.Vortex.exists_integral_exp_mul_norm_sq_gaugeFixedAdjoint_le_mul_integral_exp_mul_norm_sq)}`exists_integral_exp_mul_norm_sq_gaugeFixedAdjoint_le_mul_integral_exp_mul_norm_sq`:
+  the global weighted estimates for $`\eta` and $`L_x^* \eta` in terms of $`L_x L_x^* \eta`.
+* {forward (full := TauCeti.Vortex.exists_pos_forall_mul_integral_sq_mul_norm_sq_le_gaugeFixedOperator_of_softMinDist)}`exists_pos_forall_mul_integral_sq_mul_norm_sq_le_gaugeFixedOperator_of_softMinDist`:
+  weighted coercivity $`\delta \int V^2 |\eta|^2 \le \int V^2 \langle L_x L_x^* \eta, \eta \rangle`
+  for the smooth weight $`V = \exp(c \Phi)` centred on the zeros, and for every weight with
+  logarithmic gradient at most that of $`\exp(c \Phi)`, with $`b`, $`\delta` depending only on the
+  degree $`m` and $`c`.
+* {forward (full := TauCeti.Vortex.exists_integral_exp_mul_infDist_sq_mul_norm_sq_le_mul_integral_gaugeFixedOperator)}`exists_integral_exp_mul_infDist_sq_mul_norm_sq_le_mul_integral_gaugeFixedOperator`
+  and
+  {forward (full := TauCeti.Vortex.exists_integral_exp_mul_infDist_sq_mul_norm_sq_gaugeFixedAdjoint_le_mul_integral)}`exists_integral_exp_mul_infDist_sq_mul_norm_sq_gaugeFixedAdjoint_le_mul_integral`:
+  the same estimates with weights $`\exp(c d_D)` centred on the zeros, with constants depending only
+  on $`m` and $`c`, uniformly over the moduli space.
+* {forward (full := TauCeti.Vortex.integral_norm_sq_gaugeFixedOperator_fun_smul_le)}`integral_norm_sq_gaugeFixedOperator_fun_smul_le`:
+  the integrated Leibniz bound $`\int |L_x (w y)|^2 \le 2 \int w^2 |L_x y|^2 + 2 c^2 \int w^2 |y|^2`
+  for weights with $`|dw| \le |c| |w|`.
+* {forward (full := TauCeti.Vortex.exists_integral_gaugeFixedGradientDensity_fun_smul_le)}`exists_integral_gaugeFixedGradientDensity_fun_smul_le`:
+  the weighted Gårding inequality.
+* {forward (full := TauCeti.Vortex.exists_integral_gaugeFixedGradientDensity_exp_smul_gaugeFixedAdjoint_le)}`exists_integral_gaugeFixedGradientDensity_exp_smul_gaugeFixedAdjoint_le`
+  and
+  {forward (full := TauCeti.Vortex.exists_integral_norm_fderiv_sq_exp_smul_gaugeFixedAdjoint_le)}`exists_integral_norm_fderiv_sq_exp_smul_gaugeFixedAdjoint_le`:
+  the weighted covariant and ordinary gradient estimates for $`\exp(c \rho) L_x^* \eta` in terms of
+  $`L_x L_x^* \eta`.
 
 ## References
 
-* A. Jaffe and C. H. Taubes, *Vortices and Monopoles*, Chapter III.
-* C. H. Taubes, *Gr ⇒ SW: from pseudo-holomorphic curves to Seiberg–Witten solutions*,
+* A. Jaffe and C. H. Taubes, _Vortices and Monopoles_, Chapter III.
+* C. H. Taubes, _Gr ⇒ SW: from pseudo-holomorphic curves to Seiberg–Witten solutions_,
   J. Differential Geom. 51 (1999), 203–334.
 -/
 public section
@@ -144,7 +161,7 @@ open scoped ContDiff Laplacian Topology RealInnerProductSpace Real
 variable {x η : ℂ → EuclideanSpace ℝ (Fin 4)} {w : ℂ → ℝ}
 
 /-- Exact localization of the squared adjoint norm. The zeroth-order vortex coefficients
-cancel, and the principal symbol contributes precisely `|dw|² |η|²`. No equation for `x`
+cancel, and the principal symbol contributes precisely $`|dw|^2 |\eta|^2`. No equation for {lean}`x`
 is needed. -/
 theorem norm_sq_gaugeFixedAdjoint_fun_smul (x : ℂ → EuclideanSpace ℝ (Fin 4)) {z : ℂ}
     (hw : DifferentiableAt ℝ w z) (hη : DifferentiableAt ℝ η z) :
@@ -162,7 +179,7 @@ theorem norm_sq_gaugeFixedAdjoint_fun_smul (x : ℂ → EuclideanSpace ℝ (Fin 
 
 variable {μ : Measure ℂ} [μ.IsAddHaarMeasure]
 
-/-- The integrated localization identity: the weighted pairing with `L_x L_x*` equals
+/-- The integrated localization identity: the weighted pairing with $`L_x L_x^*` equals
 the localized adjoint energy minus the exact weight-gradient error. -/
 theorem integral_norm_sq_gaugeFixedAdjoint_fun_smul
     (hx : ContDiff ℝ 1 x) (hη : ContDiff ℝ 2 η) (hc : HasCompactSupport η)
@@ -187,9 +204,10 @@ theorem integral_norm_sq_gaugeFixedAdjoint_fun_smul
   have hg := integral_inner_gaugeFixedOperator (μ := μ) (x := x) hA ((hw.pow 2).smul hη₁) (.inl hAc)
   simpa only [Pi.smul_def', real_inner_smul_right, real_inner_comm] using hg.symm
 
-/-- **Weighted adjoint energy.** If the weight `w` has logarithmic gradient at most `|c|`, the
-weighted energy of `L_x* η` is controlled by the weighted pairing with `L_x L_x*`:
-`∫ w² |L_x* η|² ≤ 2 ∫ w² ⟪L_x L_x* η, η⟫ + 4 c² ∫ w² |η|²`. No equation for `x` is needed. -/
+/-- *Weighted adjoint energy.* If the weight {lean}`w` has logarithmic gradient at most $`|c|`, the
+weighted energy of $`L_x^* \eta` is controlled by the weighted pairing with $`L_x L_x^*`:
+$`\int w^2 |L_x^* \eta|^2 \le 2 \int w^2 \langle L_x L_x^* \eta, \eta \rangle + 4 c^2 \int w^2 |\eta|^2`.
+No equation for {lean}`x` is needed. -/
 theorem integral_sq_mul_norm_sq_gaugeFixedAdjoint_le
     (hx : ContDiff ℝ 1 x) (hη : ContDiff ℝ 2 η) (hc : HasCompactSupport η)
     (hw : ContDiff ℝ 1 w) {c : ℝ} (hdw : ∀ z, ‖fderiv ℝ w z‖ ^ 2 ≤ c ^ 2 * w z ^ 2) :
@@ -239,9 +257,9 @@ theorem integral_sq_mul_norm_sq_gaugeFixedAdjoint_le
   rw [integral_const_mul] at hD
   linarith
 
-/-- A real weight whose logarithmic gradient is bounded by `c` reduces the exterior
-squared mass from `a` to `a - c²`. The pairing is with the actual second-order operator
-`L_x L_x*`; no inverse or range assertion is assumed. -/
+/-- A real weight whose logarithmic gradient is bounded by {lean}`c` reduces the exterior
+squared mass from {lean}`a` to $`a - c^2`. The pairing is with the actual second-order operator
+$`L_x L_x^*`; no inverse or range assertion is assumed. -/
 theorem mul_integral_mul_norm_sq_le_integral_mul_inner_gaugeFixedOperator
     (hx : ContDiff ℝ 1 x) (hη : ContDiff ℝ 2 η) (hc : HasCompactSupport η)
     (hw : ContDiff ℝ 2 w) (hsol : ∀ z, η z ≠ 0 → equation x z = 0)
@@ -272,9 +290,9 @@ theorem mul_integral_mul_norm_sq_le_integral_mul_inner_gaugeFixedOperator
   nlinarith
 
 /-- On a vortex with unit-modulus end, the smooth exponential weight
-`exp(c √(1 + |z|²))` has exterior energy margin `a - c²` for every `a < 1/4`.
-The margin is positive when `c² < a`. The same radius works for every compactly
-supported `C²` test field vanishing on the indicated disc. -/
+$`\exp(c \sqrt{1 + |z|^2})` has exterior energy margin $`a - c^2` for every $`a < 1/4`.
+The margin is positive when $`c^2 < a`. The same radius works for every compactly
+supported $`C^2` test field vanishing on the indicated disc. -/
 theorem exists_exterior_integral_exp_mul_norm_sq_le_integral_exp_mul_inner_gaugeFixedOperator
     (hx : ContDiff ℝ 1 x) (hsol : ∀ z, equation x z = 0)
     (hlim : Tendsto (fun z ↦ 4 * (x z 2 ^ 2 + x z 3 ^ 2)) (cocompact ℂ) (𝓝 1))
@@ -302,8 +320,8 @@ theorem exists_exterior_integral_exp_mul_norm_sq_le_integral_exp_mul_inner_gauge
 
 /-! ### The global weighted estimate -/
 
-/-- Splitting of the weighted pairing: for `v₁² + v₂² = W²`, the pairing
-`W² ⟪L_x L_x* η, η⟫` is the sum of the two localized pairings. -/
+/-- Splitting of the weighted pairing: for $`v_1^2 + v_2^2 = W^2`, the pairing
+$`W^2 \langle L_x L_x^* \eta, \eta \rangle` is the sum of the two localized pairings. -/
 private theorem integral_sq_mul_inner_gaugeFixedOperator_eq_add
     (hx : ContDiff ℝ 1 x) (hη : ContDiff ℝ 2 η) (hc : HasCompactSupport η)
     {v₁ v₂ W : ℂ → ℝ} (hv₁ : Continuous v₁) (hv₂ : Continuous v₂)
@@ -321,9 +339,10 @@ private theorem integral_sq_mul_inner_gaugeFixedOperator_eq_add
   rw [← integral_add (hi hv₁) (hi hv₂)]
   simp_rw [hW, add_mul]
 
-/-- The pointwise margin on the disc: if the weight `W` and the angle `t` have small
-gradients `A` and `e`, then the localized weights `W cos t`, `W sin t` with gradients `g₁`, `g₂`
-keep half of the smaller of the two masses. -/
+/-- The pointwise margin on the disc: if the weight {lean}`W` and the angle {lean}`t` have small
+gradients {lean}`A` and {lean}`e`, then the localized weights {lean}`W * Real.cos t`,
+{lean}`W * Real.sin t` with gradients {lean}`g₁`, {lean}`g₂` keep half of the smaller of the two
+masses. -/
 private theorem half_mul_le_of_norm_le {m c₀ a W A e t g₁ g₂ : ℝ} (hm₀ : m ≤ c₀) (hma : m ≤ a)
     (hA : 0 ≤ A) (hg₁ : 0 ≤ g₁) (hg₂ : 0 ≤ g₂)
     (hA2 : A ^ 2 ≤ m / 16 * W ^ 2) (he2 : e ^ 2 ≤ m / 16)
@@ -349,10 +368,11 @@ private theorem half_mul_le_of_norm_le {m c₀ a W A e t g₁ g₂ : ℝ} (hm₀
   rw [hcs] at hg ⊢
   linarith
 
-/-- Integrating a pointwise margin: if `W² = v₁² + v₂²`, `v₂` is supported where the exterior
-mass is at least `a`, and `δ W²` is bounded by `c₀ v₁² + a v₂²` minus the squared gradients of
-`v₁` and `v₂`, then the spectral gap `c₀` for `v₁ η` and the exterior estimate for `v₂ η` give
-`δ ∫ W² |η|² ≤ ∫ W² ⟪L_x L_x* η, η⟫`. -/
+/-- Integrating a pointwise margin: if $`W^2 = v_1^2 + v_2^2`, {lean}`v₂` is supported where the
+exterior mass is at least {lean}`a`, and $`\delta W^2` is bounded by $`c_0 v_1^2 + a v_2^2` minus
+the squared gradients of {lean}`v₁` and {lean}`v₂`, then the spectral gap {lean}`c₀` for $`v_1 \eta`
+and the exterior estimate for $`v_2 \eta` give
+$`\delta \int W^2 |\eta|^2 \le \int W^2 \langle L_x L_x^* \eta, \eta \rangle`. -/
 private theorem mul_integral_sq_mul_norm_sq_le_of_forall_le
     (hx : ContDiff ℝ 1 x) (hsol : ∀ z, equation x z = 0) {c₀ : ℝ}
     (hgap : ∀ η : ℂ → EuclideanSpace ℝ (Fin 4), ContDiff ℝ 2 η → HasCompactSupport η →
@@ -397,17 +417,18 @@ private theorem mul_integral_sq_mul_norm_sq_le_of_forall_le
     integral_add' i₃ i₄, integral_const_mul, integral_const_mul] at hmono
   linarith
 
-/-- A gradient bound `t ≤ √m / 4` squares to `t² ≤ m / 16`. -/
+/-- A gradient bound $`t \le \sqrt{m} / 4` squares to $`t^2 \le m / 16`. -/
 private theorem sq_le_div_sixteen_of_le_sqrt_div_four {t m : ℝ} (ht : 0 ≤ t) (hm : 0 ≤ m)
     (h : t ≤ √m / 4) : t ^ 2 ≤ m / 16 := by
   have := pow_le_pow_left₀ ht h 2
   rw [div_pow, Real.sq_sqrt hm] at this
   linarith
 
-/-- The pointwise margin of the localization by the pair of weights `V cos θ`, `V sin θ`. Let
-`m = min c₀ a`. If `V` has logarithmic gradient at most `|c|` everywhere and at most `√m / 4` on
-a set `S`, and the angle `θ` has gradient at most `√m / 4` and equals `π / 2` near every point
-outside `S`, then the pair keeps the margin `min (m / 2) (a - c²)`. -/
+/-- The pointwise margin of the localization by the pair of weights $`V \cos \theta`,
+$`V \sin \theta`. Let $`m = \min c_0 a`. If {lean}`V` has logarithmic gradient at most $`|c|`
+everywhere and at most $`\sqrt{m} / 4` on a set {lean}`S`, and the angle {lean}`θ` has gradient at
+most $`\sqrt{m} / 4` and equals $`\pi / 2` near every point outside {lean}`S`, then the pair keeps
+the margin $`\min (m / 2) (a - c^2)`. -/
 private theorem min_mul_sq_le_sub_norm_fderiv_sq {c₀ a c : ℝ} {S : Set ℂ} {V θ : ℂ → ℝ}
     (hV : Differentiable ℝ V) (hθ : Differentiable ℝ θ) (hV₀ : ∀ z, 0 ≤ V z)
     (hdV : ∀ z, ‖fderiv ℝ V z‖ ^ 2 ≤ c ^ 2 * V z ^ 2)
@@ -452,23 +473,25 @@ private theorem min_mul_sq_le_sub_norm_fderiv_sq {c₀ a c : ℝ} {S : Set ℂ} 
     simp only [hθz, h₁, Real.cos_pi_div_two, Real.sin_pi_div_two, mul_zero, mul_one, norm_zero]
     linarith [hdV z]
 
-/-- **Weighted coercivity of `L_x L_x*` from a spectral gap and an exterior mass.** Let
-`c₀ > 0`, `c² < a ≤ 1/4` and `R` be real numbers. There are `b ≥ 1` and `δ > 0`, depending only
-on `c₀`, `a`, `c` and `R`, with the following property. Let `x` be a `C¹` vortex whose adjoint
-has spectral gap `c₀`, `c₀ ∫ |η|² ≤ ∫ |L_x* η|²` on test fields, and whose squared mass
-`|α|² / 4` is at least `a` outside the disc of radius `R`. Then
-`δ ∫ V² |η|² ≤ ∫ V² ⟪L_x L_x* η, η⟫` for every test field `η` and every nonnegative `C²` weight
-`V` whose logarithmic gradient is at most that of `exp(c √(b + |z|²))`, namely
-`|c| |z| / √(b + |z|²)`. That weight itself is allowed, and so are bounded weights such as
-`W / (1 + ε W)` for `W = exp(c √(b + |z|²))` and `ε > 0`.
+/-- *Weighted coercivity of $`L_x L_x^*` from a spectral gap and an exterior mass.* Let $`c_0 > 0`,
+$`c^2 < a \le 1/4` and {lean}`R` be real numbers. There are $`b \ge 1` and $`\delta > 0`, depending
+only on {lean}`c₀`, {lean}`a`, {lean}`c` and {lean}`R`, with the following property. Let $`x` be a
+$`C^1` vortex whose adjoint has spectral gap {lean}`c₀`,
+$`c_0 \int |\eta|^2 \le \int |L_x^* \eta|^2` on test fields, and whose squared mass
+$`|\alpha|^2 / 4` is at least {lean}`a` outside the disc of radius {lean}`R`. Then
+$`\delta \int V^2 |\eta|^2 \le \int V^2 \langle L_x L_x^* \eta, \eta \rangle` for every test field
+$`\eta` and every nonnegative $`C^2` weight $`V` whose logarithmic gradient is at most that of
+$`\exp(c \sqrt{b + |z|^2})`, namely $`|c| |z| / \sqrt{b + |z|^2}`. That weight itself is allowed,
+and so are bounded weights such as $`W / (1 + \varepsilon W)` for $`W = \exp(c \sqrt{b + |z|^2})`
+and $`\varepsilon > 0`.
 
-Since `b` and `δ` do not depend on `x`, the estimate is uniform over every family of vortices
-with a common spectral gap and a common radius beyond which the mass exceeds `a`.
+Since $`b` and $`\delta` do not depend on $`x`, the estimate is uniform over every family of
+vortices with a common spectral gap and a common radius beyond which the mass exceeds {lean}`a`.
 
-The weight is nearly flat on a large disc. There the spectral gap of `L_x L_x*` absorbs its
-gradient, while outside the disc the exterior mass `a > c²` does. The two regions are joined
-by the localization identity for the pair of weights `V cos θ`, `V sin θ`, with `θ` rising
-slowly from `0` to `π / 2` across an annulus. -/
+The weight is nearly flat on a large disc. There the spectral gap of $`L_x L_x^*` absorbs its
+gradient, while outside the disc the exterior mass $`a > c^2` does. The two regions are joined by
+the localization identity for the pair of weights $`V \cos \theta`, $`V \sin \theta`, with $`\theta`
+rising slowly from $`0` to $`\pi / 2` across an annulus. -/
 theorem exists_pos_forall_mul_integral_sq_mul_norm_sq_le_integral_sq_mul_inner_gaugeFixedOperator
     {c₀ a c : ℝ} (hc₀ : 0 < c₀) (ha : a ≤ 1 / 4) (hca : c ^ 2 < a) (R : ℝ) :
     ∃ b ≥ 1, ∃ δ > 0, ∀ x : ℂ → EuclideanSpace ℝ (Fin 4), ContDiff ℝ 1 x →
@@ -521,13 +544,14 @@ theorem exists_pos_forall_mul_integral_sq_mul_norm_sq_le_integral_sq_mul_inner_g
   have hθz : θ z ≠ 0 := fun h ↦ hz (by simp [h])
   exact hR z ((le_max_left R 0).trans_lt (lt_of_not_ge fun h ↦ hθz (hθR z h)))
 
-/-- **Weighted coercivity of `L_x L_x*` with a flattened weight.** At a vortex with
-unit-modulus end and `|c| < 1/2`, there are `b ≥ 1` and `δ > 0` such that
-`δ ∫ V² |η|² ≤ ∫ V² ⟪L_x L_x* η, η⟫` for every test field `η` and every nonnegative `C²` weight
-`V` whose logarithmic gradient is at most that of `exp(c √(b + |z|²))`, namely
-`|c| |z| / √(b + |z|²)`. This is
-`exists_pos_forall_mul_integral_sq_mul_norm_sq_le_integral_sq_mul_inner_gaugeFixedOperator` with
-the spectral gap of the vortex and an exterior mass `a` strictly between `c²` and `1 / 4`. -/
+/-- *Weighted coercivity of $`L_x L_x^*` with a flattened weight.* At a vortex with unit-modulus end
+and $`|c| < 1/2`, there are $`b \ge 1` and $`\delta > 0` such that
+$`\delta \int V^2 |\eta|^2 \le \int V^2 \langle L_x L_x^* \eta, \eta \rangle` for every test field
+$`\eta` and every nonnegative $`C^2` weight $`V` whose logarithmic gradient is at most that of
+$`\exp(c \sqrt{b + |z|^2})`, namely $`|c| |z| / \sqrt{b + |z|^2}`. This is
+{name}`exists_pos_forall_mul_integral_sq_mul_norm_sq_le_integral_sq_mul_inner_gaugeFixedOperator`
+with the spectral gap of the vortex and an exterior mass $`a` strictly between $`c^2` and $`1 / 4`.
+-/
 theorem exists_pos_mul_integral_sq_mul_norm_sq_le_integral_sq_mul_inner_gaugeFixedOperator
     (hx : ContDiff ℝ 1 x) (hsol : ∀ z, equation x z = 0)
     (hlim : Tendsto (fun z ↦ 4 * (x z 2 ^ 2 + x z 3 ^ 2)) (cocompact ℂ) (𝓝 1))
@@ -546,8 +570,9 @@ theorem exists_pos_mul_integral_sq_mul_norm_sq_le_integral_sq_mul_inner_gaugeFix
       (μ := μ) (a := (c ^ 2 + 1 / 4) / 2) (c := c) hc₀ (by linarith) (by linarith) R
   exact ⟨b, hb, δ, hδ, h x hx hsol hgap fun z hz ↦ (hR z hz).le⟩
 
-/-- **The adjoint step of the weighted estimates.** For a `C¹` weight `W` with
-`‖dW‖² ≤ c² W²`, `∫ W² |L_x* η|² ≤ ∫ W² |L_x L_x* η|² + (1 + 4 c²) ∫ W² |η|²`. -/
+/-- *The adjoint step of the weighted estimates.* For a $`C^1` weight {lean}`W` with
+$`\|dW\|^2 \le c^2 W^2`,
+$`\int W^2 |L_x^* \eta|^2 \le \int W^2 |L_x L_x^* \eta|^2 + (1 + 4 c^2) \int W^2 |\eta|^2`. -/
 private theorem integral_sq_mul_norm_sq_gaugeFixedAdjoint_le_add (hx : ContDiff ℝ 1 x)
     (hη : ContDiff ℝ 2 η) (hηc : HasCompactSupport η) {W : ℂ → ℝ} (hW : ContDiff ℝ 1 W) {c : ℝ}
     (hdW : ∀ z, ‖fderiv ℝ W z‖ ^ 2 ≤ c ^ 2 * W z ^ 2) :
@@ -563,15 +588,15 @@ private theorem integral_sq_mul_norm_sq_gaugeFixedAdjoint_le_add (hx : ContDiff 
   norm_num at hP
   linarith
 
-/-- **The exponentially weighted estimate for `L_x L_x*` at a plane vortex.** For an actual
-vortex with unit-modulus end and `|c| < 1/2`, there is `K` such that every compactly supported
-`C²` field `η` satisfies
+/-- *The exponentially weighted estimate for $`L_x L_x^*` at a plane vortex.* For an actual
+vortex with unit-modulus end and $`|c| < 1/2`, there is $`K` such that every compactly supported
+$`C^2` field $`\eta` satisfies
 
-`∫ exp(2c √(1 + |z|²)) |η|² ≤ K ∫ exp(2c √(1 + |z|²)) |L_x L_x* η|²`.
+$`\int \exp(2c \sqrt{1 + |z|^2}) |\eta|^2 \le K \int \exp(2c \sqrt{1 + |z|^2}) |L_x L_x^* \eta|^2`.
 
-The constant depends only on the vortex and `c`. Unlike the exterior estimate
-`exists_exterior_integral_exp_mul_norm_sq_le_integral_exp_mul_inner_gaugeFixedOperator`, the
-field is not required to vanish on a large disc: there the spectral gap of `L_x L_x*` replaces
+The constant depends only on the vortex and {lean}`c`. Unlike the exterior estimate
+{name}`exists_exterior_integral_exp_mul_norm_sq_le_integral_exp_mul_inner_gaugeFixedOperator`, the
+field is not required to vanish on a large disc: there the spectral gap of $`L_x L_x^*` replaces
 the exterior mass. -/
 theorem exists_integral_exp_mul_norm_sq_le_mul_integral_exp_mul_norm_sq_gaugeFixedOperator
     (hx : ContDiff ℝ 1 x) (hsol : ∀ z, equation x z = 0)
@@ -604,14 +629,14 @@ theorem exists_integral_exp_mul_norm_sq_le_mul_integral_exp_mul_norm_sq_gaugeFix
     (fun z ↦ (norm_fderiv_exp_mul_sqrt_add_norm_sq c (by linarith) z).trans_le (by
       rw [mul_right_comm])) η hη hηc
 
-/-- **The exponentially weighted estimate for `L_x*` at a plane vortex.** For an actual vortex
-with unit-modulus end and `|c| < 1/2`, there is `K` such that every compactly supported `C²`
-field `η` satisfies
+/-- *The exponentially weighted estimate for $`L_x^*` at a plane vortex.* For an actual vortex
+with unit-modulus end and $`|c| < 1/2`, there is $`K` such that every compactly supported $`C^2`
+field $`\eta` satisfies
 
-`∫ exp(2c √(1 + |z|²)) |L_x* η|² ≤ K ∫ exp(2c √(1 + |z|²)) |L_x L_x* η|²`.
+$`\int \exp(2c \sqrt{1 + |z|^2}) |L_x^* \eta|^2 \le K \int \exp(2c \sqrt{1 + |z|^2}) |L_x L_x^* \eta|^2`.
 
-With `f = L_x L_x* η`, the field `L_x* η = L_x* (L_x L_x*)⁻¹ f` is the value of the right
-inverse of `L_x` at `f`. So this is the exponentially weighted `L²` estimate for the right
+With $`f = L_x L_x^* \eta`, the field $`L_x^* \eta = L_x^* (L_x L_x^*)^{-1} f` is the value of the
+right inverse of $`L_x` at $`f`. So this is the exponentially weighted $`L^2` estimate for the right
 inverse, on inputs of this form. -/
 theorem exists_integral_exp_mul_norm_sq_gaugeFixedAdjoint_le_mul_integral_exp_mul_norm_sq
     (hx : ContDiff ℝ 1 x) (hsol : ∀ z, equation x z = 0)
@@ -637,9 +662,10 @@ theorem exists_integral_exp_mul_norm_sq_gaugeFixedAdjoint_le_mul_integral_exp_mu
 
 /-! ### Weights centred on the zeros, uniformly over the moduli space -/
 
-/-- At a vortex with the degree-`m` end framing and zero divisor `D`, let `16 m < C`, `a < 1 / 4`
-and `ρ = √(m C / (1 - 4a))`. Wherever the soft distance to the zeros differs from `√b + ρ` by more
-than `ρ + log m`, every zero is at distance at least `ρ` and the mass `|α|² / 4` is at least `a`. -/
+/-- At a vortex with the degree-{lean}`m` end framing and zero divisor {lean}`D`, let
+{lean}`16 * (m : ℝ) < C`, $`a < 1 / 4` and $`\rho = \sqrt{m C / (1 - 4a)}`. Wherever the soft
+distance to the zeros differs from $`\sqrt{b} + \rho` by more than $`\rho + \log m`, every zero is
+at distance at least $`\rho` and the mass $`|\alpha|^2 / 4` is at least {lean}`a`. -/
 private theorem le_mass_of_lt_abs_softMinDist_sub (hx : ContDiff ℝ ∞ x)
     (hsol : ∀ z, equation x z = 0) {m : ℕ}
     (hframe : Tendsto (fun z ↦ sectionValue x z * ((z / (‖z‖ : ℂ)) ^ m)⁻¹) (cocompact ℂ) (𝓝 1))
@@ -654,13 +680,15 @@ private theorem le_mass_of_lt_abs_softMinDist_sub (hx : ContDiff ℝ ∞ x)
       (Multiset.mem_toFinset.2 ha')
   linarith
 
-/-- **Weighted coercivity of `L_x L_x*` with weights centred on the zeros.** For every degree `m`
-and `|c| < 1/2` there are `b > 0` and `δ > 0` such that every smooth vortex `x` with the
-degree-`m` end framing and zero divisor `D` satisfies `δ ∫ V² |η|² ≤ ∫ V² ⟪L_x L_x* η, η⟫` for
-every test field `η` and every nonnegative `C²` weight `V` whose logarithmic gradient is at most
-`|c| ‖dΦ‖`, where `Φ = softMinDist b D.toFinset` is the smooth distance to the zeros. The weight
-`exp (c Φ)` is allowed, and so are bounded weights such as `W / (1 + ε W)` for `W = exp (c Φ)`
-and `ε > 0`. The constants do not depend on the vortex. -/
+/-- *Weighted coercivity of $`L_x L_x^*` with weights centred on the zeros.* For every degree
+{lean}`m` and $`|c| < 1/2` there are $`b > 0` and $`\delta > 0` such that every smooth vortex $`x`
+with the degree-{lean}`m` end framing and zero divisor $`D` satisfies
+$`\delta \int V^2 |\eta|^2 \le \int V^2 \langle L_x L_x^* \eta, \eta \rangle` for every test field
+$`\eta` and every nonnegative $`C^2` weight $`V` whose logarithmic gradient is at most
+$`|c| \, \|d\Phi\|`, where $`\Phi = \operatorname{softMinDist}(b, \operatorname{toFinset}(D))` is
+the smooth distance to the zeros. The weight $`\exp(c(\Phi))` is allowed, and so are bounded weights
+such as $`W / (1 + \varepsilon W)` for $`W = \exp(c(\Phi))` and $`\varepsilon > 0`. The constants do
+not depend on the vortex. -/
 theorem exists_pos_forall_mul_integral_sq_mul_norm_sq_le_gaugeFixedOperator_of_softMinDist
     (m : ℕ) {c : ℝ} (hc : |c| < 1 / 2) :
     ∃ b > 0, ∃ δ > 0, ∀ (x : ℂ → EuclideanSpace ℝ (Fin 4)) (D : Multiset ℂ),
@@ -724,21 +752,23 @@ theorem exists_pos_forall_mul_integral_sq_mul_norm_sq_le_gaugeFixedOperator_of_s
       (by linarith)).trans (sq_le_div_sixteen_of_le_sqrt_div_four (norm_nonneg _) hm.le hΦS))
       (sq_nonneg _))
 
-/-- **The weighted estimate for `L_x L_x*` with weights centred on the zeros, uniformly over the
-moduli space.** For every degree `m` and `|c| < 1/2` there is `K` such that every smooth plane
-vortex `x` with the degree-`m` end framing and zero divisor `D`, and every compactly supported
-`C²` field `η`, satisfy
+/-- *The weighted estimate for $`L_x L_x^*` with weights centred on the zeros, uniformly over the
+moduli space.* For every degree {lean}`m` and $`|c| < 1/2` there is $`K` such that every smooth
+plane vortex $`x` with the degree-{lean}`m` end framing and zero divisor $`D`, and every compactly
+supported $`C^2` field $`\eta`, satisfy
 
-`∫ exp(2c d_D(z)) |η|² ≤ K ∫ exp(2c d_D(z)) |L_x L_x* η|²`,
+$`\int \exp(2c d_D(z)) |\eta|^2 \le K \int \exp(2c d_D(z)) |L_x L_x^* \eta|^2`,
 
-where `d_D(z)` is the distance from `z` to the zeros. The constant depends only on `m` and `c`.
+where $`d_D(z)` is the distance from $`z` to the zeros. The constant depends only on {lean}`m` and
+{lean}`c`.
 
-Unlike the weight `exp(c √(1 + |z|²))` of
-`exists_integral_exp_mul_norm_sq_le_mul_integral_exp_mul_norm_sq_gaugeFixedOperator`, whose
-constant depends on `x`, and of its window-uniform version
-`exists_forall_eLpNorm_exp_mul_smul_le_of_forall_mem_norm_le`, which is centred at the origin
-and holds only over compact windows of divisors, this weight follows the zeros: it applies to
-clusters of zeros that move apart or off to infinity, where the compact-window hypotheses fail. -/
+Unlike the weight $`\exp(c \sqrt{1 + |z|^2})` of
+{name}`exists_integral_exp_mul_norm_sq_le_mul_integral_exp_mul_norm_sq_gaugeFixedOperator`, whose
+constant depends on $`x`, and of its window-uniform version
+{name (scope := "TauCeti.Analysis.PDE.Vortex.RightInverse")}`TauCeti.Vortex.exists_forall_eLpNorm_exp_mul_smul_le_of_forall_mem_norm_le`,
+which is centred at the origin and holds only over compact windows of divisors, this weight follows
+the zeros: it applies to clusters of zeros that move apart or off to infinity, where the
+compact-window hypotheses fail. -/
 theorem exists_integral_exp_mul_infDist_sq_mul_norm_sq_le_mul_integral_gaugeFixedOperator
     (m : ℕ) {c : ℝ} (hc : |c| < 1 / 2) :
     ∃ K > 0, ∀ (x : ℂ → EuclideanSpace ℝ (Fin 4)) (D : Multiset ℂ), ContDiff ℝ ∞ x →
@@ -777,17 +807,17 @@ theorem exists_integral_exp_mul_infDist_sq_mul_norm_sq_le_mul_integral_gaugeFixe
       (fun z ↦ (Real.exp_pos _).le) (fun z ↦ (norm_fderiv_exp_mul_softMinDist hb _ c z).le) η hη
       hηc)
 
-/-- **The weighted estimate for `L_x*` with weights centred on the zeros, uniformly over the
-moduli space.** For every degree `m` and `|c| < 1/2` there is `K` such that every smooth plane
-vortex `x` with the degree-`m` end framing and zero divisor `D`, and every compactly supported
-`C²` field `η`, satisfy
+/-- *The weighted estimate for $`L_x^*` with weights centred on the zeros, uniformly over the moduli
+space.* For every degree {lean}`m` and $`|c| < 1/2` there is $`K` such that every smooth plane
+vortex $`x` with the degree-{lean}`m` end framing and zero divisor $`D`, and every compactly
+supported $`C^2` field $`\eta`, satisfy
 
-`∫ exp(2c d_D(z)) |L_x* η|² ≤ K ∫ exp(2c d_D(z)) |L_x L_x* η|²`,
+$`\int \exp(2c d_D(z)) |L_x^* \eta|^2 \le K \int \exp(2c d_D(z)) |L_x L_x^* \eta|^2`,
 
-where `d_D(z)` is the distance from `z` to the zeros. With `f = L_x L_x* η`, the field `L_x* η` is
-the value at `f` of the right inverse `L_x* (L_x L_x*)⁻¹` of `L_x`, so this is the weighted output
-estimate for that inverse on such inputs, with weights that follow the zeros and a constant
-depending only on `m` and `c`. -/
+where $`d_D(z)` is the distance from $`z` to the zeros. With $`f = L_x L_x^* \eta`, the field
+$`L_x^* \eta` is the value at $`f` of the right inverse $`L_x^* (L_x L_x^*)^{-1}` of $`L_x`, so this
+is the weighted output estimate for that inverse on such inputs, with weights that follow the zeros
+and a constant depending only on {lean}`m` and {lean}`c`. -/
 theorem exists_integral_exp_mul_infDist_sq_mul_norm_sq_gaugeFixedAdjoint_le_mul_integral
     (m : ℕ) {c : ℝ} (hc : |c| < 1 / 2) :
     ∃ K > 0, ∀ (x : ℂ → EuclideanSpace ℝ (Fin 4)) (D : Multiset ℂ), ContDiff ℝ ∞ x →
@@ -850,10 +880,10 @@ theorem exists_integral_exp_mul_infDist_sq_mul_norm_sq_gaugeFixedAdjoint_le_mul_
 
 /-! ### Weighted gradient estimates -/
 
-/-- **The integrated Leibniz bound for `L_x` under a weight.** For a continuous `x`, a `C¹`
-weight `w` with `|dw| ≤ |c| |w|` and a compactly supported `C¹` variation `y`,
+/-- *The integrated Leibniz bound for $`L_x` under a weight.* For a continuous {lean}`x`, a $`C^1`
+weight {lean}`w` with $`|dw| \le |c| |w|` and a compactly supported $`C^1` variation {lean}`y`,
 
-`∫ |L_x (w y)|² ≤ 2 ∫ w² |L_x y|² + 2 c² ∫ w² |y|²`. -/
+$`\int |L_x (w y)|^2 \le 2 \int w^2 |L_x y|^2 + 2 c^2 \int w^2 |y|^2`. -/
 theorem integral_norm_sq_gaugeFixedOperator_fun_smul_le (hx : Continuous x) {c : ℝ}
     (hw : ContDiff ℝ 1 w) (hdw : ∀ z, ‖fderiv ℝ w z‖ ^ 2 ≤ c ^ 2 * w z ^ 2)
     {y : ℂ → EuclideanSpace ℝ (Fin 4)} (hy : ContDiff ℝ 1 y) (hyc : HasCompactSupport y) :
@@ -877,15 +907,15 @@ theorem integral_norm_sq_gaugeFixedOperator_fun_smul_le (hx : Continuous x) {c :
   have := mul_le_mul_of_nonneg_right (hdw z) (sq_nonneg ‖y z‖)
   nlinarith
 
-/-- **The weighted Gårding inequality at a plane vortex.** Let `x` be a `C¹` solution of the
-vortex equation with `|α| → 1` and `∇₁ α → 0` at infinity. There is a constant `K ≥ 0`,
-depending only on the vortex, such that for every `C²` weight `w` with `|dw| ≤ |c| |w|` and every
-compactly supported `C²` variation `y`,
+/-- *The weighted Gårding inequality at a plane vortex.* Let {lean}`x` be a $`C^1` solution of the
+vortex equation with $`|\alpha| \to 1` and $`\nabla_1 \alpha \to 0` at infinity. There is a constant
+$`K \ge 0`, depending only on the vortex, such that for every $`C^2` weight $`w` with
+$`|dw| \le |c| |w|` and every compactly supported $`C^2` variation $`y`,
 
-`∫ G(w y) ≤ 2 ∫ w² |L_x y|² + (2 c² + K) ∫ w² |y|²`,
+$`\int G(w y) \le 2 \int w^2 |L_x y|^2 + (2 c^2 + K) \int w^2 |y|^2`,
 
-where `G(w y) = |∇b|² + |∇_a ψ|²` is the covariant gradient density of `w y`
-(`gaugeFixedGradientDensity`). -/
+where $`G(w y) = |\nabla b|^2 + |\nabla_a \psi|^2` is the covariant gradient density of $`w y`
+({name}`gaugeFixedGradientDensity`). -/
 theorem exists_integral_gaugeFixedGradientDensity_fun_smul_le
     (hx : ContDiff ℝ 1 x) (hsol : ∀ z, equation x z = 0)
     (hlim : Tendsto (fun z ↦ 4 * (x z 2 ^ 2 + x z 3 ^ 2)) (cocompact ℂ) (𝓝 1))
@@ -926,18 +956,19 @@ theorem exists_integral_gaugeFixedGradientDensity_fun_smul_le
   rw [zero_mul, add_zero] at h
   linarith
 
-/-- **The exponentially weighted covariant `H¹` estimate for `L_x*` at a plane vortex.** Let `x`
-be a `C²` solution of the vortex equation with `|α| → 1` at infinity, let `ρ(z) = √(1 + |z|²)`
-and `|c| < 1/2`. There is `K`, depending only on the vortex and `c`, such
-that every compactly supported `C³` field `η` satisfies
+/-- *The exponentially weighted covariant $`H^1` estimate for $`L_x^*` at a plane vortex.* Let
+{lean}`x` be a $`C^2` solution of the vortex equation with $`|\alpha| \to 1` at infinity, let
+$`\rho(z) = \sqrt{1 + |z|^2}` and $`|c| < 1/2`. There is $`K`, depending only on the vortex and
+{lean}`c`, such that every compactly supported $`C^3` field $`\eta` satisfies
 
-`∫ G(exp(c ρ) L_x* η) ≤ K ∫ exp(2 c ρ) |L_x L_x* η|²`,
+$`\int G(\exp(c \rho) L_x^* \eta) \le K \int \exp(2 c \rho) |L_x L_x^* \eta|^2`,
 
-where `G` is the covariant gradient density (`gaugeFixedGradientDensity`). With
-`f = L_x L_x* η`, the field `L_x* η` is the value at `f` of the right inverse
-`L_x* (L_x L_x*)⁻¹`. Together with
-`exists_integral_exp_mul_norm_sq_gaugeFixedAdjoint_le_mul_integral_exp_mul_norm_sq` this bounds
-`exp(c ρ) L_x* η` in the covariant `H¹` norm by `exp(c ρ) f` in `L²`, on inputs of this form. -/
+where $`G` is the covariant gradient density ({name}`gaugeFixedGradientDensity`). With
+$`f = L_x L_x^* \eta`, the field $`L_x^* \eta` is the value at $`f` of the right inverse
+$`L_x^* (L_x L_x^*)^{-1}`. Together with
+{name}`exists_integral_exp_mul_norm_sq_gaugeFixedAdjoint_le_mul_integral_exp_mul_norm_sq` this
+bounds $`\exp(c \rho) L_x^* \eta` in the covariant $`H^1` norm by $`\exp(c \rho) f` in $`L^2`, on
+inputs of this form. -/
 theorem exists_integral_gaugeFixedGradientDensity_exp_smul_gaugeFixedAdjoint_le
     (hx : ContDiff ℝ 2 x) (hsol : ∀ z, equation x z = 0)
     (hlim : Tendsto (fun z ↦ 4 * (x z 2 ^ 2 + x z 3 ^ 2)) (cocompact ℂ) (𝓝 1))
@@ -969,17 +1000,18 @@ theorem exists_integral_gaugeFixedGradientDensity_exp_smul_gaugeFixedAdjoint_le
   have := mul_le_mul_of_nonneg_left h₂ this
   linarith
 
-/-- **The exponentially weighted `H¹` estimate for `L_x*` at a plane vortex.** Under the
-hypotheses of `exists_integral_gaugeFixedGradientDensity_exp_smul_gaugeFixedAdjoint_le`, if
-moreover the connection coefficients of `x` are bounded, `A₁² + A₂² ≤ M` for
-`a = i (A₁ ds + A₂ dt)`, then there is `K` such that every compactly supported `C³` field `η`
-satisfies
+/-- *The exponentially weighted $`H^1` estimate for $`L_x^*` at a plane vortex.* Under the
+hypotheses of {name}`exists_integral_gaugeFixedGradientDensity_exp_smul_gaugeFixedAdjoint_le`, if
+moreover the connection coefficients of {lean}`x` are bounded, $`A_1^2 + A_2^2 \le M` for
+$`a = i (A_1 \, ds + A_2 \, dt)`, then there is $`K` such that every compactly supported $`C^3`
+field $`\eta` satisfies
 
-`∫ |D(exp(c ρ) L_x* η)|² ≤ K ∫ exp(2 c ρ) |L_x L_x* η|²`.
+$`\int |D(\exp(c \rho) L_x^* \eta)|^2 \le K \int \exp(2 c \rho) |L_x L_x^* \eta|^2`.
 
-With `exists_integral_exp_mul_norm_sq_gaugeFixedAdjoint_le_mul_integral_exp_mul_norm_sq`, this
-bounds `‖exp(c ρ) L_x* η‖_{H¹}` by `‖exp(c ρ) L_x L_x* η‖₂`: the exponentially weighted output
-estimate for the right inverse `L_x* (L_x L_x*)⁻¹`, from `L²` to `H¹`, on inputs of this form. -/
+With {name}`exists_integral_exp_mul_norm_sq_gaugeFixedAdjoint_le_mul_integral_exp_mul_norm_sq`, this
+bounds $`\|\exp(c \rho) L_x^* \eta\|_{H^1}` by $`\|\exp(c \rho) L_x L_x^* \eta\|_2`: the
+exponentially weighted output estimate for the right inverse $`L_x^* (L_x L_x^*)^{-1}`, from $`L^2`
+to $`H^1`, on inputs of this form. -/
 theorem exists_integral_norm_fderiv_sq_exp_smul_gaugeFixedAdjoint_le
     (hx : ContDiff ℝ 2 x) (hsol : ∀ z, equation x z = 0)
     (hlim : Tendsto (fun z ↦ 4 * (x z 2 ^ 2 + x z 3 ^ 2)) (cocompact ℂ) (𝓝 1))

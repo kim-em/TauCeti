@@ -12,78 +12,89 @@ import TauCeti.Analysis.PDE.Vortex.Gauge.IntegrationByParts
 import TauCeti.Analysis.PDE.Vortex.Sobolev.Scale
 import TauCeti.Analysis.Sobolev.BesselPotential.Embedding
 import TauCeti.Analysis.PDE.Vortex.WeakKernel
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The local moduli of framed plane vortices in the Coulomb slice
 
-Let `k ≥ 2` and let `x` be a continuous framed degree-`m` plane vortex of
-`A_m^(k+1) = x_m + H^(k+1)(ℂ; ℝ⁴)` lying in every `A_m^j`, such as the smooth vortices
-normalized at their end (`TauCeti.Vortex.exists_contDiff_sobolevVortexDivisor_eq`). In the real
-chart of `A_m^(k+1)` (`TauCeti.Vortex.SobolevFieldSpace.realSubRef`), whose coordinates are the
-real Hilbert space `(H^(k+1)_ℝ)⁴`, this file shows that near `x` the vortices in the Coulomb slice
-through `x` form a real-analytic submanifold of dimension `2m`, tangent to the kernel of the
-gauge-fixed operator.
+Let $`k \ge 2` and let $`x` be a continuous framed degree-$`m` plane vortex of
+$`A_m^{k+1} = x_m + H^{k+1}(\mathbb{C}; \mathbb{R}^4)` lying in every $`A_m^j`, such as the smooth
+vortices normalized at their end
+({name (scope := "TauCeti.Analysis.PDE.Vortex.FramedGauge.Moduli")}`TauCeti.Vortex.exists_contDiff_sobolevVortexDivisor_eq`).
+In the real chart of $`A_m^{k+1}` ({name}`TauCeti.Vortex.SobolevFieldSpace.realSubRef`), whose
+coordinates are the real Hilbert space $`(H^{k+1}_{\mathbb{R}})^4`, this file shows that near $`x`
+the vortices in the Coulomb slice through $`x` form a real-analytic submanifold of dimension $`2m`,
+tangent to the kernel of the gauge-fixed operator.
 
-**The gauge-fixed operator.** At real coordinates `u`, the gauge-fixing row `d₀*`
-(`TauCeti.Vortex.realSobolevGaugeAdjoint`) and the linearized equation `d₁`
-(`TauCeti.Vortex.realSobolevLinearizedEquation`) form the bounded operator
+*The gauge-fixed operator.* At real coordinates $`u`, the gauge-fixing row $`d_0^*`
+({name}`TauCeti.Vortex.realSobolevGaugeAdjoint`) and the linearized equation $`d_1`
+({name}`TauCeti.Vortex.realSobolevLinearizedEquation`) form the bounded operator
 
-`L = d₀* ⊕ d₁ : (H^(k+1)_ℝ)⁴ → H^k_ℝ × (H^k_ℝ)³`
+$`L = d_0^* \oplus d_1 : (H^{k+1}_{\mathbb{R}})^4 \to H^k_{\mathbb{R}} \times (H^k_{\mathbb{R}})^3`
 
-(`TauCeti.Vortex.realSobolevGaugeFixedOperator`), real-analytic in `u`
-(`TauCeti.Vortex.contDiff_realSobolevGaugeFixedOperator`). At the coordinates of a field `x` it is
-the classical gauge-fixed operator `L_x` on the field `continuousRepField v` of continuous
-representatives of `v` (`realSobolevGaugeFixedOperator_apply_eq_iff`). At a vortex `x` lying in
-every `A_m^j`:
+({forward}`TauCeti.Vortex.realSobolevGaugeFixedOperator`), real-analytic in $`u`
+({forward}`TauCeti.Vortex.contDiff_realSobolevGaugeFixedOperator`). At the coordinates of a field
+$`x` it is the classical gauge-fixed operator $`L_x` on the field
+{forward_lean (ns := TauCeti.Vortex)}`continuousRepField v` of continuous representatives of $`v`
+({forward (full := TauCeti.Vortex.realSobolevGaugeFixedOperator_apply_eq_iff)}`realSobolevGaugeFixedOperator_apply_eq_iff`).
+At a vortex $`x` lying in every $`A_m^j`:
 
-* `L` is onto (`realSobolevGaugeFixedOperator_surjective`), by the weak right inverse of `L_x`,
-  which gains one Sobolev derivative (`TauCeti.Vortex.exists_continuousLinearMap_integral_inner_`
-  `gaugeFixedAdjoint_eq_and_mem_sobolevFields_add_one`), and the agreement of `C¹` weak and
-  classical solutions;
-* its kernel is the classical kernel `TauCeti.Vortex.gaugeFixedKernel x` of `L_x`, through
-  `v ↦ continuousRepField v` (`kerRealSobolevGaugeFixedOperatorEquiv`), since kernel elements are
-  smooth by elliptic regularity; so it has dimension `2m`
-  (`finrank_ker_realSobolevGaugeFixedOperator`).
+* $`L` is onto
+  ({forward (full := TauCeti.Vortex.realSobolevGaugeFixedOperator_surjective)}`realSobolevGaugeFixedOperator_surjective`),
+  by the weak right inverse of $`L_x`, which gains one Sobolev derivative
+  ({name}`TauCeti.Vortex.exists_continuousLinearMap_isMinimalGaugeFixedWeakSolution_and_mem_sobolevFields_add_one`),
+  and the agreement of $`C^1` weak and classical solutions;
+* its kernel is the classical kernel {forward_lean}`TauCeti.Vortex.gaugeFixedKernel x` of $`L_x`,
+  through $`v \mapsto` {name}`TauCeti.Vortex.continuousRepField` $`v`
+  ({forward (full := TauCeti.Vortex.kerRealSobolevGaugeFixedOperatorEquiv)}`kerRealSobolevGaugeFixedOperatorEquiv`),
+  since kernel elements are smooth by elliptic regularity; so it has dimension $`2m`
+  ({forward (full := TauCeti.Vortex.finrank_ker_realSobolevGaugeFixedOperator)}`finrank_ker_realSobolevGaugeFixedOperator`).
 
-**The slice equation.** The Coulomb slice through `x` is the affine subspace
-`d₀*_x (y - x) = 0`. On it the vortex equation is the map
+*The slice equation.* The Coulomb slice through $`x` is the affine subspace
+$`d_{0,x}^{*}(y - x) = 0`. On it the vortex equation is the map
 
-`v ↦ (d₀*_x (v - u_x), equation (x_m + v)) : (H^(k+1)_ℝ)⁴ → H^k_ℝ × (H^k_ℝ)³`
+$`v \mapsto (d_{0,x}^{*}(v - u_x), \operatorname{equation}(x_m + v)) : (H^{k+1}_{\mathbb{R}})^4 \to H^k_{\mathbb{R}} \times (H^k_{\mathbb{R}})^3`
 
-(`TauCeti.Vortex.realSobolevSliceEquation`), where `u_x` are the real coordinates of `x`. Its zeros
-at the coordinates of a field `y` are exactly the vortices in the Coulomb slice through `x`
-(`realSobolevSliceEquation_realSubRef_eq_zero_iff`). It is analytic, with derivative `L` at `u_x`
-(`hasStrictFDerivAt_realSobolevSliceEquation`). Since `L` is onto with a finite-dimensional, hence
-complemented, kernel, the implicit function theorem
-(`HasStrictFDerivAt.exists_isSliceChart_preimage_zero`) gives a **slice chart**: a real-analytic
-chart of `(H^(k+1)_ℝ)⁴` with real-analytic inverse, defined around `u_x`, which flattens the zeros
-of the slice equation onto the `2m`-dimensional space `ker L`
-(`exists_isSliceChart_realSobolevSliceEquation`).
+({forward}`TauCeti.Vortex.realSobolevSliceEquation`), where $`u_x` are the real coordinates of $`x`.
+Its zeros at the coordinates of a field $`y` are exactly the vortices in the Coulomb slice through
+$`x`
+({forward (full := TauCeti.Vortex.realSobolevSliceEquation_realSubRef_eq_zero_iff)}`realSobolevSliceEquation_realSubRef_eq_zero_iff`).
+It is analytic, with derivative $`L` at $`u_x`
+({forward (full := TauCeti.Vortex.hasStrictFDerivAt_realSobolevSliceEquation)}`hasStrictFDerivAt_realSobolevSliceEquation`).
+Since $`L` is onto with a finite-dimensional, hence complemented, kernel, the implicit function
+theorem ({name}`HasStrictFDerivAt.exists_isSliceChart_preimage_zero`) gives a *slice chart*: a
+real-analytic chart of $`(H^{k+1}_{\mathbb{R}})^4` with real-analytic inverse, defined around
+$`u_x`, which flattens the zeros of the slice equation onto the $`2m`-dimensional space $`\ker L`
+({forward (full := TauCeti.Vortex.exists_isSliceChart_realSobolevSliceEquation)}`exists_isSliceChart_realSobolevSliceEquation`).
 
 That each nearby gauge orbit meets the slice, which would make the vortices in the slice a chart of
-the quotient `A_m^(k+1) / G_(k+2)`, is not treated here.
+the quotient $`A_m^{k+1} / G_{k+2}`, is not treated here.
 
 ## Main definitions
 
-* `TauCeti.Vortex.realSobolevGaugeFixedOperator`: the gauge-fixed operator on real coordinates.
-* `TauCeti.Vortex.kerRealSobolevGaugeFixedOperatorEquiv`: its kernel at a vortex is the classical
-  kernel.
-* `TauCeti.Vortex.realSobolevSliceEquation`: the vortex equation in the Coulomb slice.
+* {forward}`TauCeti.Vortex.realSobolevGaugeFixedOperator`: the gauge-fixed operator on real
+  coordinates.
+* {forward}`TauCeti.Vortex.kerRealSobolevGaugeFixedOperatorEquiv`: its kernel at a vortex is the
+  classical kernel.
+* {forward}`TauCeti.Vortex.realSobolevSliceEquation`: the vortex equation in the Coulomb slice.
 
 ## Main results
 
-* `TauCeti.Vortex.realSobolevGaugeFixedOperator_surjective`: `L` is onto at a vortex.
-* `TauCeti.Vortex.finrank_ker_realSobolevGaugeFixedOperator`: its kernel has dimension `2m`.
-* `TauCeti.Vortex.realSobolevSliceEquation_realSubRef_eq_zero_iff`: the zeros of the slice
+* {forward}`TauCeti.Vortex.realSobolevGaugeFixedOperator_surjective`: $`L` is onto at a vortex.
+* {forward}`TauCeti.Vortex.finrank_ker_realSobolevGaugeFixedOperator`: its kernel has dimension
+  $`2m`.
+* {forward}`TauCeti.Vortex.realSobolevSliceEquation_realSubRef_eq_zero_iff`: the zeros of the slice
   equation are the vortices in the Coulomb slice.
-* `TauCeti.Vortex.exists_isSliceChart_realSobolevSliceEquation`: near a vortex, the vortices in
-  its Coulomb slice form a real-analytic submanifold of dimension `2m`.
+* {forward}`TauCeti.Vortex.exists_isSliceChart_realSobolevSliceEquation`: near a vortex, the
+  vortices in its Coulomb slice form a real-analytic submanifold of dimension $`2m`.
 
 ## References
 
-* A. Jaffe and C. H. Taubes, *Vortices and Monopoles*, Progress in Physics 2, Birkhäuser, 1980,
+* A. Jaffe and C. H. Taubes, _Vortices and Monopoles_, Progress in Physics 2, Birkhäuser, 1980,
   Chapter III.
-* C. H. Taubes, *Gr ⇒ SW: From pseudo-holomorphic curves to Seiberg–Witten solutions*,
+* C. H. Taubes, _Gr ⇒ SW: From pseudo-holomorphic curves to Seiberg–Witten solutions_,
   J. Differential Geom. 51 (1999), 203–334.
 -/
 
@@ -101,11 +112,13 @@ variable {f : ContDiffBump (0 : ℝ)} {m k : ℕ}
 /-! ### The gauge-fixed operator on real coordinates -/
 
 variable (f m) in
-/-- **The real gauge-fixed vortex operator.** For an integer `k ≥ 2` and real coordinates `u` of a
-field `x ∈ A_m^(k+1)`, the gauge-fixed operator `L_x = d₀* ⊕ d₁` as a bounded real-linear operator
-`(H^(k+1)_ℝ)⁴ → H^k_ℝ × (H^k_ℝ)³`: the gauge-fixing row `realSobolevGaugeAdjoint` followed by the
-linearized equation `realSobolevLinearizedEquation`. On the coordinates of a field it computes the
-classical operator `gaugeFixedOperator x` (`realSobolevGaugeFixedOperator_apply_eq_iff`). -/
+/-- *The real gauge-fixed vortex operator.* For an integer $`k \ge 2` and real coordinates {lean}`u`
+of a field $`x \in A_m^{k+1}`, the gauge-fixed operator $`L_x = d_0^* \oplus d_1` as a bounded
+real-linear operator $`(H^{k+1}_{\mathbb{R}})^4 \to H^k_{\mathbb{R}} \times (H^k_{\mathbb{R}})^3`:
+the gauge-fixing row {name}`realSobolevGaugeAdjoint` followed by the linearized equation
+{name}`realSobolevLinearizedEquation`. On the coordinates of a field it computes the classical
+operator {forward_lean}`gaugeFixedOperator x`
+({forward}`realSobolevGaugeFixedOperator_apply_eq_iff`). -/
 def realSobolevGaugeFixedOperator (hk : 2 ≤ k)
     (u : Fin 4 → realSubmodule ℂ (k.cast_add_one_pos (α := ℝ)).le) :
     (Fin 4 → realSubmodule ℂ (k.cast_add_one_pos (α := ℝ)).le) →L[ℝ]
@@ -120,9 +133,10 @@ theorem realSobolevGaugeFixedOperator_apply (hk : 2 ≤ k)
       (realSobolevGaugeAdjoint f m hk u v, realSobolevLinearizedEquation f m hk u v) :=
   (rfl)
 
-/-- **The real gauge-fixed operator depends analytically on the field.** For `k ≥ 2`, as a map
-from the real coordinates `u ∈ (H^(k+1)_ℝ)⁴` of `x_m + u` to the bounded operators
-`(H^(k+1)_ℝ)⁴ → H^k_ℝ × (H^k_ℝ)³`, `realSobolevGaugeFixedOperator f m hk` is real-analytic. -/
+/-- *The real gauge-fixed operator depends analytically on the field.* For $`k \ge 2`, as a map from
+the real coordinates $`u \in (H^{k+1}_{\mathbb{R}})^4` of $`x_m + u` to the bounded operators
+$`(H^{k+1}_{\mathbb{R}})^4 \to H^k_{\mathbb{R}} \times (H^k_{\mathbb{R}})^3`,
+{lean}`realSobolevGaugeFixedOperator f m hk` is real-analytic. -/
 theorem contDiff_realSobolevGaugeFixedOperator (hk : 2 ≤ k) :
     ContDiff ℝ ω (realSobolevGaugeFixedOperator f m hk) := by
   have h : realSobolevGaugeFixedOperator f m hk = fun u ↦
@@ -134,10 +148,10 @@ theorem contDiff_realSobolevGaugeFixedOperator (hk : 2 ≤ k) :
   exact (contDiff_const.clm_comp (contDiff_realSobolevGaugeAdjoint hk)).add
     (contDiff_const.clm_comp (contDiff_realSobolevLinearizedEquation hk))
 
-/-- **The real gauge-fixed operator computes `L_x`.** At the real coordinates of a field `x` of
-`A_m^(k+1)`, `k ≥ 2`, the real gauge-fixed operator sends `v` to `(g₀, g)` exactly when the
-classical operator `L_x` sends the field of real coordinates `v` to the field of real coordinates
-`(g₀, g₁, g₂, g₃)` of `H^k_ℝ`. -/
+/-- *The real gauge-fixed operator computes $`L_x`.* At the real coordinates of a field {lean}`x` of
+$`A_m^{k+1}`, $`k \ge 2`, the real gauge-fixed operator sends {lean}`v` to $`(g_0, g)` exactly when
+the classical operator $`L_x` sends the field of real coordinates {lean}`v` to the field of real
+coordinates $`(g_0, g_1, g_2, g_3)` of $`H^k_{\mathbb{R}}`. -/
 theorem realSobolevGaugeFixedOperator_apply_eq_iff (hk : 2 ≤ k)
     (x : SobolevFieldSpace f m ((k : ℝ) + 1))
     (v : Fin 4 → realSubmodule ℂ (k.cast_add_one_pos (α := ℝ)).le)
@@ -168,9 +182,10 @@ theorem realSobolevGaugeFixedOperator_apply_eq_iff (hk : 2 ≤ k)
       simpa only [gaugeFixedOperator_apply_succ, continuousRepField_apply, Fin.cons_succ] using
         congrArg (fun w ↦ w z i.succ) h
 
-/-- **The real gauge-fixed operator is onto at a vortex.** Let `k ≥ 2` and let `x` be a
-continuous plane vortex of `A_m^(k+1)` lying in every `A_m^j`. Then the gauge-fixed operator
-`L_x : (H^(k+1)_ℝ)⁴ → H^k_ℝ × (H^k_ℝ)³` at the real coordinates of `x` is onto. -/
+/-- *The real gauge-fixed operator is onto at a vortex.* Let $`k \ge 2` and let {lean}`x` be a
+continuous plane vortex of $`A_m^{k+1}` lying in every $`A_m^j`. Then the gauge-fixed operator
+$`L_x : (H^{k+1}_{\mathbb{R}})^4 \to H^k_{\mathbb{R}} \times (H^k_{\mathbb{R}})^3` at the real
+coordinates of {lean}`x` is onto. -/
 theorem realSobolevGaugeFixedOperator_surjective (hk : 2 ≤ k)
     (x : SobolevFieldSpace f m ((k : ℝ) + 1)) (hmem : ∀ j : ℕ, ⇑x ∈ framedFieldSpace f m j)
     (hsol : ∀ z, equation x z = 0) :
@@ -215,8 +230,8 @@ theorem realSobolevGaugeFixedOperator_surjective (hk : 2 ≤ k)
 
 /-! ### The kernel at a vortex -/
 
-/-- The field of real coordinates of an element of the kernel of `L` at a vortex lies in the
-classical kernel of `L_x`. -/
+/-- The field of real coordinates of an element of the kernel of $`L` at a vortex lies in the
+classical kernel of $`L_x`. -/
 private theorem continuousRepField_mem_gaugeFixedKernel (hk : 2 ≤ k)
     {x : SobolevFieldSpace f m ((k : ℝ) + 1)} (hmem : ∀ j : ℕ, ⇑x ∈ framedFieldSpace f m j)
     {v : Fin 4 → realSubmodule ℂ (k.cast_add_one_pos (α := ℝ)).le}
@@ -237,8 +252,8 @@ private theorem continuousRepField_mem_gaugeFixedKernel (hk : 2 ≤ k)
     (fun _ ↦ zero_mem _) heq
   exact mem_gaugeFixedKernel.2 ⟨hsmooth.of_le (by simp), hyL, heq⟩
 
-/-- Every element of the classical kernel of `L_x` at a vortex is the field of real coordinates
-of an element of the kernel of `L`. -/
+/-- Every element of the classical kernel of $`L_x` at a vortex is the field of real coordinates
+of an element of the kernel of $`L`. -/
 private theorem exists_continuousRepField_eq (hk : 2 ≤ k)
     {x : SobolevFieldSpace f m ((k : ℝ) + 1)} (hmem : ∀ j : ℕ, ⇑x ∈ framedFieldSpace f m j)
     {y : ℂ → EuclideanSpace ℝ (Fin 4)} (hy : y ∈ gaugeFixedKernel x) :
@@ -269,11 +284,11 @@ private theorem exists_continuousRepField_eq (hk : 2 ≤ k)
   refine Fin.cases ?_ (fun i ↦ ?_) j <;> simp
 
 variable (f m) in
-/-- **The kernel of `L` at a vortex is the classical kernel.** Let `k ≥ 2` and let `x` be a
-continuous plane vortex of `A_m^(k+1)` lying in every `A_m^j`. The field of real coordinates
-`v ↦ continuousRepField v` identifies the kernel of the real gauge-fixed operator at the
-coordinates of `x` with the kernel `gaugeFixedKernel x` of the classical operator `L_x` on `C²`,
-square-integrable fields. -/
+/-- *The kernel of $`L` at a vortex is the classical kernel.* Let $`k \ge 2` and let {lean}`x` be a
+continuous plane vortex of $`A_m^{k+1}` lying in every $`A_m^j`. The field of real coordinates
+$`v \mapsto` {name}`TauCeti.Vortex.continuousRepField` $`v` identifies the kernel of the real
+gauge-fixed operator at the coordinates of {lean}`x` with the kernel {lean}`gaugeFixedKernel x` of
+the classical operator $`L_x` on $`C^2`, square-integrable fields. -/
 def kerRealSobolevGaugeFixedOperatorEquiv (hk : 2 ≤ k) (x : SobolevFieldSpace f m ((k : ℝ) + 1))
     (hmem : ∀ j : ℕ, ⇑x ∈ framedFieldSpace f m j) :
     (realSobolevGaugeFixedOperator f m hk (x.realSubRef _)).ker ≃ₗ[ℝ] gaugeFixedKernel x :=
@@ -295,8 +310,8 @@ theorem coe_kerRealSobolevGaugeFixedOperatorEquiv_apply (hk : 2 ≤ k)
       continuousRepField (v : Fin 4 → realSubmodule ℂ (k.cast_add_one_pos (α := ℝ)).le) :=
   (rfl)
 
-/-- **The kernel of `L` at a vortex is finite dimensional.** It suffices that the section of the
-field satisfies the holomorphicity rows `∂bar_a α = 0` of the vortex equation. -/
+/-- *The kernel of $`L` at a vortex is finite dimensional.* It suffices that the section of the
+field satisfies the holomorphicity rows $`\bar\partial_a \alpha = 0` of the vortex equation. -/
 theorem finiteDimensional_ker_realSobolevGaugeFixedOperator (hk : 2 ≤ k)
     (x : SobolevFieldSpace f m ((k : ℝ) + 1)) (hmem : ∀ j : ℕ, ⇑x ∈ framedFieldSpace f m j)
     (hhol : ∀ w, equation x w 1 = 0 ∧ equation x w 2 = 0) :
@@ -307,9 +322,9 @@ theorem finiteDimensional_ker_realSobolevGaugeFixedOperator (hk : 2 ≤ k)
       x.mem_framedFieldSpace x.continuous)
   exact (kerRealSobolevGaugeFixedOperatorEquiv f m hk x hmem).symm.finiteDimensional
 
-/-- **The kernel of `L` at a vortex has dimension `2m`** (Taubes), the dimension of the divisor
-space `Sym^m ℂ`, whatever `k`. It suffices that the section of the field satisfies the
-holomorphicity rows `∂bar_a α = 0` of the vortex equation. -/
+/-- *The kernel of $`L` at a vortex has dimension $`2m`* (Taubes), the dimension of the divisor
+space $`\operatorname{Sym}^m \mathbb{C}`, whatever {lean}`k`. It suffices that the section of the
+field satisfies the holomorphicity rows $`\bar\partial_a \alpha = 0` of the vortex equation. -/
 theorem finrank_ker_realSobolevGaugeFixedOperator (hk : 2 ≤ k)
     (x : SobolevFieldSpace f m ((k : ℝ) + 1)) (hmem : ∀ j : ℕ, ⇑x ∈ framedFieldSpace f m j)
     (hhol : ∀ w, equation x w 1 = 0 ∧ equation x w 2 = 0) :
@@ -322,11 +337,12 @@ theorem finrank_ker_realSobolevGaugeFixedOperator (hk : 2 ≤ k)
 /-! ### The vortex equation in the Coulomb slice -/
 
 variable (f m) in
-/-- **The vortex equation in the Coulomb slice** through a field `x` of `A_m^(k+1)`, `k ≥ 2`, on
-real coordinates `v ∈ (H^(k+1)_ℝ)⁴`: the gauge-fixing row `d₀*_x (v - u_x)`, where `u_x` are the
-real coordinates of `x`, together with the vortex equation `realSobolevEquation` at `v`. Its zeros
-at the coordinates of a field `y` are the vortices `y` in the Coulomb slice `d₀*_x (y - x) = 0`
-(`realSobolevSliceEquation_realSubRef_eq_zero_iff`). -/
+/-- *The vortex equation in the Coulomb slice* through a field {lean}`x` of $`A_m^{k+1}`,
+$`k \ge 2`, on real coordinates $`v \in (H^{k+1}_{\mathbb{R}})^4`: the gauge-fixing row
+$`d_{0,x}^{*}(v - u_x)`, where $`u_x` are the real coordinates of {lean}`x`, together with the
+vortex equation {name}`realSobolevEquation` at {lean}`v`. Its zeros at the coordinates of a field
+$`y` are the vortices $`y` in the Coulomb slice $`d_{0,x}^{*}(y - x) = 0`
+({forward}`realSobolevSliceEquation_realSubRef_eq_zero_iff`). -/
 def realSobolevSliceEquation (hk : 2 ≤ k) (x : SobolevFieldSpace f m ((k : ℝ) + 1))
     (v : Fin 4 → realSubmodule ℂ (k.cast_add_one_pos (α := ℝ)).le) :
     realSubmodule ℂ (k.cast_nonneg : (0 : ℝ) ≤ k) ×
@@ -341,9 +357,9 @@ theorem realSobolevSliceEquation_apply (hk : 2 ≤ k) (x : SobolevFieldSpace f m
         realSobolevEquation f m hk v) :=
   (rfl)
 
-/-- **The zeros of the slice equation are the vortices in the Coulomb slice.** For fields `x` and
-`y` of `A_m^(k+1)`, `k ≥ 2`, the slice equation through `x` vanishes at the real coordinates of `y`
-exactly when `y` is a vortex with `d₀*_x (y - x) = 0`. -/
+/-- *The zeros of the slice equation are the vortices in the Coulomb slice.* For fields {lean}`x`
+and {lean}`y` of $`A_m^{k+1}`, $`k \ge 2`, the slice equation through {lean}`x` vanishes at the real
+coordinates of {lean}`y` exactly when {lean}`y` is a vortex with $`d_{0,x}^{*}(y - x) = 0`. -/
 theorem realSobolevSliceEquation_realSubRef_eq_zero_iff (hk : 2 ≤ k)
     (x y : SobolevFieldSpace f m ((k : ℝ) + 1)) :
     realSobolevSliceEquation f m hk x (y.realSubRef _) = 0 ↔
@@ -364,8 +380,8 @@ theorem contDiff_realSobolevSliceEquation (hk : 2 ≤ k) (x : SobolevFieldSpace 
   (((realSobolevGaugeAdjoint f m hk (x.realSubRef _)).contDiff).comp
     (contDiff_id.sub contDiff_const)).prodMk (contDiff_realSobolevEquation hk)
 
-/-- **The derivative of the slice equation** at real coordinates `v` is the gauge-fixing row at `x`
-followed by the linearized equation at `v`. -/
+/-- *The derivative of the slice equation* at real coordinates {lean}`v` is the gauge-fixing row at
+{lean}`x` followed by the linearized equation at {lean}`v`. -/
 theorem hasFDerivAt_realSobolevSliceEquation (hk : 2 ≤ k)
     (x : SobolevFieldSpace f m ((k : ℝ) + 1))
     (v : Fin 4 → realSubmodule ℂ (k.cast_add_one_pos (α := ℝ)).le) :
@@ -379,8 +395,8 @@ theorem hasFDerivAt_realSobolevSliceEquation (hk : 2 ≤ k)
         (realSobolevGaugeAdjoint f m hk (x.realSubRef _) (x.realSubRef _))
   exact h₁.prodMk (hasFDerivAt_realSobolevEquation hk v)
 
-/-- **The slice equation is strictly differentiable at `x`** with derivative the gauge-fixed
-operator `L` at the real coordinates of `x`. -/
+/-- *The slice equation is strictly differentiable at {lean}`x`* with derivative the gauge-fixed
+operator $`L` at the real coordinates of {lean}`x`. -/
 theorem hasStrictFDerivAt_realSobolevSliceEquation (hk : 2 ≤ k)
     (x : SobolevFieldSpace f m ((k : ℝ) + 1)) :
     HasStrictFDerivAt (realSobolevSliceEquation f m hk x)
@@ -396,15 +412,16 @@ theorem hasStrictFDerivAt_realSobolevSliceEquation (hk : 2 ≤ k)
 
 /-! ### The slice chart -/
 
-/-- **Near a vortex, the vortices in its Coulomb slice form a real-analytic submanifold of
-dimension `2m`.** Let `k ≥ 2` and let `x` be a continuous plane vortex of `A_m^(k+1)` lying in
-every `A_m^j`. There is a real-analytic chart `e` of `(H^(k+1)_ℝ)⁴` with real-analytic inverse,
-defined around the real coordinates `u_x` of `x`, which flattens the zeros of the slice equation
-through `x`, that is the vortices in the Coulomb slice through `x`
-(`realSobolevSliceEquation_realSubRef_eq_zero_iff`), onto the kernel of the gauge-fixed operator
-`L` at `u_x`, a space of dimension `2m` (`finrank_ker_realSobolevGaugeFixedOperator`). This is the
-implicit function theorem: the slice equation is analytic with derivative `L` at `u_x`, and `L` is
-onto (`realSobolevGaugeFixedOperator_surjective`) with a finite-dimensional, hence complemented,
+/-- *Near a vortex, the vortices in its Coulomb slice form a real-analytic submanifold of dimension
+$`2m`.* Let $`k \ge 2` and let {lean}`x` be a continuous plane vortex of $`A_m^{k+1}` lying in every
+$`A_m^j`. There is a real-analytic chart $`e` of $`(H^{k+1}_{\mathbb{R}})^4` with real-analytic
+inverse, defined around the real coordinates $`u_x` of {lean}`x`, which flattens the zeros of the
+slice equation through {lean}`x`, that is the vortices in the Coulomb slice through {lean}`x`
+({name}`realSobolevSliceEquation_realSubRef_eq_zero_iff`), onto the kernel of the gauge-fixed
+operator $`L` at $`u_x`, a space of dimension $`2m`
+({name}`finrank_ker_realSobolevGaugeFixedOperator`). This is the implicit function theorem: the
+slice equation is analytic with derivative $`L` at $`u_x`, and $`L` is onto
+({name}`realSobolevGaugeFixedOperator_surjective`) with a finite-dimensional, hence complemented,
 kernel. -/
 theorem exists_isSliceChart_realSobolevSliceEquation (hk : 2 ≤ k)
     (x : SobolevFieldSpace f m ((k : ℝ) + 1)) (hmem : ∀ j : ℕ, ⇑x ∈ framedFieldSpace f m j)

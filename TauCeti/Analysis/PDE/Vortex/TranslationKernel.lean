@@ -10,62 +10,73 @@ public import TauCeti.Analysis.PDE.Vortex.Gauge.Fixed
 public import Mathlib.MeasureTheory.Function.L2Space
 import TauCeti.Analysis.Complex.OperatorNorm
 import Mathlib.LinearAlgebra.Complex.FiniteDimensional
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Covariant translations of a plane vortex
 
-Translating a plane vortex `x = (a, α)` along a real tangent vector `v` gives a curve of
-vortices, and its velocity `∂_v x` solves the linearized equation. In general it does not
-satisfy the gauge-fixing condition `d₀* = 0`, so it is not in the kernel of the gauge-fixed
-operator `L_x = d₀* ⊕ d₁`. Adding the infinitesimal gauge transformation by the connection
-component `a(v)` corrects this. The result is the **covariant translation**
+Translating a plane vortex $`x = (a, \alpha)` along a real tangent vector $`v` gives a curve of
+vortices, and its velocity $`\partial_v x` solves the linearized equation. In general it does not
+satisfy the gauge-fixing condition $`d_0^* = 0`, so it is not in the kernel of the gauge-fixed
+operator $`L_x = d_0^* \oplus d_1`. Adding the infinitesimal gauge transformation by the connection
+component $`a(v)` corrects this. The result is the *covariant translation*
 
-  `y_v = (ι_v F_a, ∇_v α)`,
+  $`y_v = (\iota_v F_a, \nabla_v \alpha)`,
 
-with `∇ = d + a`. It is the variation `∂_v x + d₀ (b(v))`, where `a = i b`
-(`TauCeti.Vortex.covariantTranslation_eq_fderiv_add_gaugeDirection`).
+with $`\nabla = d + a`. It is the variation $`\partial_v x + d_0(b(v))`, where $`a = i b`
+({forward}`TauCeti.Vortex.covariantTranslation_eq_fderiv_add_gaugeDirection`).
 
-At every point where the vortex equation holds nearby, `L_x y_v = 0`
-(`TauCeti.Vortex.gaugeFixedOperator_covariantTranslation_of_equation_eq_zero`). The rows of
-`d₁` vanish because `d₁ (∂_v x)` is the derivative of the equation along `v` and `d₁ d₀ = 0`.
-The gauge-fixing row `d₀* y_v = v₁ ∂₂ κ - v₂ ∂₁ κ + Im (conj φ ∇_v φ)`, with `φ = α / 2` and
-`F_a = i κ ds ∧ dt`, vanishes by the curvature equation `κ = (|α|² - 1) / 8` and holomorphy
-`∇₂ φ = i ∇₁ φ`.
+At every point where the vortex equation holds nearby, $`L_x y_v = 0`
+({forward}`TauCeti.Vortex.gaugeFixedOperator_covariantTranslation_of_equation_eq_zero`). The rows of
+$`d_1` vanish because $`d_1(\partial_v x)` is the derivative of the equation along $`v` and
+$`d_1 d_0 = 0`. The gauge-fixing row
+$`d_0^* y_v = v_1 \partial_2 \kappa - v_2 \partial_1 \kappa + \operatorname{Im}(\overline{\varphi} \nabla_v \varphi)`,
+with $`\varphi = \alpha / 2` and $`F_a = i \kappa ds \land dt`, vanishes by the curvature equation
+$`\kappa = (|\alpha|^2 - 1) / 8` and holomorphy $`\nabla_2 \varphi = i \nabla_1 \varphi`.
 
-For a vortex with unit-modulus end, `y_v` is square integrable, since `|y_v|²` is bounded by
-`|v|²` times the energy density (`TauCeti.Vortex.memLp_covariantTranslation`). The map
-`v ↦ y_v` is real-linear. It is injective once the section has a zero
-(`TauCeti.Vortex.covariantTranslation_injective`): if `∇_v α` vanished identically, `|α|`
-would be constant along the lines in direction `v`, and could not tend to one from a zero.
-Therefore the `L²` kernel of `L_x` at such a vortex contains the two-dimensional real space of
-covariant translations. Geometrically they move all zeros of the vortex by the same vector.
-Identifying them with tangent vectors to the divisor space `Sym^m ℂ` needs the smooth family of
-vortices, which is not constructed here. The remaining kernel directions, the Fredholm property
-of `L_x` and its index are not treated here either.
+For a vortex with unit-modulus end, $`y_v` is square integrable, since $`|y_v|^2` is bounded by
+$`|v|^2` times the energy density ({forward}`TauCeti.Vortex.memLp_covariantTranslation`). The map
+$`v \mapsto y_v` is real-linear. It is injective once the section has a zero
+({forward}`TauCeti.Vortex.covariantTranslation_injective`): if $`\nabla_v \alpha` vanished
+identically, $`|\alpha|` would be constant along the lines in direction $`v`, and could not tend to
+one from a zero. Therefore the $`L^2` kernel of $`L_x` at such a vortex contains the two-dimensional
+real space of covariant translations. Geometrically they move all zeros of the vortex by the same
+vector. Identifying them with tangent vectors to the divisor space
+$`\operatorname{Sym}^m \mathbb{C}` needs the smooth family of vortices, which is not constructed
+here. The remaining kernel directions, the Fredholm property of $`L_x` and its index are not treated
+here either.
 
 ## Main declarations
 
-* `TauCeti.Vortex.covariantTranslation x v`: the variation `(ι_v F_a, ∇_v α)`, and
-  `TauCeti.Vortex.covariantTranslationLinearMap x`: the real-linear map `v ↦ y_v`.
-* `TauCeti.Vortex.contDiff_covariantTranslation`: `y_v` is `Cⁿ` when `x` is `Cⁿ⁺¹`.
-* `TauCeti.Vortex.sectionValue_covariantTranslation`: its section part is `∇_v α`.
-* `TauCeti.Vortex.gaugeAdjoint_covariantTranslation_of_equation_eq_zero` and
-  `TauCeti.Vortex.linearizedEquation_covariantTranslation_of_equation_eq_zero`: `d₀* y_v = 0`
-  and `d₁ y_v = 0` at a vortex.
-* `TauCeti.Vortex.gaugeFixedOperator_covariantTranslation_of_equation_eq_zero`: `L_x y_v = 0`.
-* `TauCeti.Vortex.memLp_covariantTranslation`: `y_v ∈ L²`.
-* `TauCeti.Vortex.covariantTranslation_injective` and
-  `TauCeti.Vortex.finrank_range_covariantTranslationLinearMap`: `v ↦ y_v` is injective when the
-  section has a zero and unit modulus at infinity, so its range has real dimension two.
-* `TauCeti.Vortex.covariantTranslation_mem_gaugeFixedKernel` and
-  `TauCeti.Vortex.range_covariantTranslationLinearMap_le`: at a `C³` vortex with unit-modulus
-  end, the covariant translations lie in `TauCeti.Vortex.gaugeFixedKernel x`.
+* {forward_lean}`TauCeti.Vortex.covariantTranslation x v`: the variation
+  $`(\iota_v F_a, \nabla_v \alpha)`, and
+  {forward_lean}`TauCeti.Vortex.covariantTranslationLinearMap x`: the real-linear map
+  $`v \mapsto y_v`.
+* {forward}`TauCeti.Vortex.contDiff_covariantTranslation`: $`y_v` is $`C^n` when $`x` is $`C^{n+1}`.
+* {forward}`TauCeti.Vortex.sectionValue_covariantTranslation`: its section part is
+  $`\nabla_v \alpha`.
+* {forward}`TauCeti.Vortex.gaugeAdjoint_covariantTranslation_of_equation_eq_zero` and
+  {forward}`TauCeti.Vortex.linearizedEquation_covariantTranslation_of_equation_eq_zero`:
+  $`d_0^* y_v = 0` and $`d_1 y_v = 0` at a vortex.
+* {forward}`TauCeti.Vortex.gaugeFixedOperator_covariantTranslation_of_equation_eq_zero`:
+  $`L_x y_v = 0`.
+* {forward}`TauCeti.Vortex.memLp_covariantTranslation`: $`y_v \in L^2`.
+* {forward}`TauCeti.Vortex.covariantTranslation_injective` and
+  {forward}`TauCeti.Vortex.finrank_range_covariantTranslationLinearMap`: $`v \mapsto y_v` is
+  injective when the section has a zero and unit modulus at infinity, so its range has real
+  dimension two.
+* {forward}`TauCeti.Vortex.covariantTranslation_mem_gaugeFixedKernel` and
+  {forward}`TauCeti.Vortex.range_covariantTranslationLinearMap_le`: at a $`C^3` vortex with
+  unit-modulus end, the covariant translations lie in
+  {forward_lean}`TauCeti.Vortex.gaugeFixedKernel x`.
 
 ## References
 
-* A. Jaffe and C. H. Taubes, *Vortices and Monopoles*, Progress in Physics 2, Birkhäuser, 1980,
+* A. Jaffe and C. H. Taubes, _Vortices and Monopoles_, Progress in Physics 2, Birkhäuser, 1980,
   Chapter III.
-* C. H. Taubes, *Arbitrary N-vortex solutions to the first order Ginzburg–Landau equations*,
+* C. H. Taubes, _Arbitrary N-vortex solutions to the first order Ginzburg–Landau equations_,
   Comm. Math. Phys. 72 (1980), 277--292.
 -/
 
@@ -79,10 +90,12 @@ open Complex Filter MeasureTheory Topology
 
 variable {x : ℂ → EuclideanSpace ℝ (Fin 4)} {z : ℂ}
 
-/-- The **covariant translation** `(ι_v F_a, ∇_v α)` of the field `x` along a real tangent
-vector `v`, as a variation in the coordinates of `linearizedEquation`. With `F_a = i κ ds ∧ dt`,
-its connection part is `ι_v F_a = i κ (-v₂ ds + v₁ dt)`, and its section part is the covariant
-derivative `∇_v α = ∂_v α + i b(v) α`, where `a = i b` (`sectionValue_covariantTranslation`). -/
+/-- The *covariant translation* $`(\iota_v F_a, \nabla_v \alpha)` of the field {lean}`x` along a
+real tangent vector {lean}`v`, as a variation in the coordinates of {name}`linearizedEquation`. With
+$`F_a = i \kappa ds \land dt`, its connection part is $`\iota_v F_a = i \kappa (-v_2 ds + v_1 dt)`,
+and its section part is the covariant derivative
+$`\nabla_v \alpha = \partial_v \alpha + i b(v) \alpha`, where $`a = i b`
+({forward}`sectionValue_covariantTranslation`). -/
 def covariantTranslation (x : ℂ → EuclideanSpace ℝ (Fin 4)) (v z : ℂ) :
     EuclideanSpace ℝ (Fin 4) :=
   !₂[-v.im * curvature x z, v.re * curvature x z,
@@ -134,7 +147,7 @@ theorem covariantTranslation_smul (x : ℂ → EuclideanSpace ℝ (Fin 4)) (c : 
   ext z i
   fin_cases i <;> simp [-Complex.real_smul, map_smul, Complex.smul_re, Complex.smul_im] <;> ring
 
-/-- The covariant translation `v ↦ y_v`, as a real-linear map from tangent vectors to
+/-- The covariant translation $`v \mapsto y_v`, as a real-linear map from tangent vectors to
 variations. -/
 def covariantTranslationLinearMap (x : ℂ → EuclideanSpace ℝ (Fin 4)) :
     ℂ →ₗ[ℝ] ℂ → EuclideanSpace ℝ (Fin 4) where
@@ -142,13 +155,13 @@ def covariantTranslationLinearMap (x : ℂ → EuclideanSpace ℝ (Fin 4)) :
   map_add' := covariantTranslation_add x
   map_smul' := covariantTranslation_smul x
 
-/-- The real-linear map `covariantTranslationLinearMap x` is the covariant translation. -/
+/-- The real-linear map {lean}`covariantTranslationLinearMap x` is the covariant translation. -/
 @[simp]
 theorem coe_covariantTranslationLinearMap (x : ℂ → EuclideanSpace ℝ (Fin 4)) :
     ⇑(covariantTranslationLinearMap x) = covariantTranslation x :=
   (rfl)
 
-/-- The covariant translation of a `Cⁿ⁺¹` field is `Cⁿ`. -/
+/-- The covariant translation of a $`C^{n+1}` field is $`C^n`. -/
 theorem contDiff_covariantTranslation {n : WithTop ℕ∞} (hx : ContDiff ℝ (n + 1) x) (v : ℂ) :
     ContDiff ℝ n (covariantTranslation x v) := by
   have hxi (i : Fin 4) : ContDiff ℝ (n + 1) (fun z ↦ x z i) := contDiff_euclidean.mp hx i
@@ -167,8 +180,8 @@ theorem contDiff_covariantTranslation {n : WithTop ℕ∞} (hx : ContDiff ℝ (n
   fin_cases i
   exacts [h₀, h₁, h₂, h₃]
 
-/-- The section part of the covariant translation along `v` is the covariant derivative
-`∇_v α`. -/
+/-- The section part of the covariant translation along {lean}`v` is the covariant derivative
+$`\nabla_v \alpha`. -/
 theorem sectionValue_covariantTranslation (hp : DifferentiableAt ℝ (fun w ↦ x w 2) z)
     (hq : DifferentiableAt ℝ (fun w ↦ x w 3) z) (v : ℂ) :
     sectionValue (covariantTranslation x v) z = covariantDerivative x z v := by
@@ -182,8 +195,8 @@ theorem sectionValue_covariantTranslation (hp : DifferentiableAt ℝ (fun w ↦ 
     hcastp, hcastq, fderiv_const_apply]
   apply Complex.ext <;> simp <;> ring
 
-/-- The covariant translation is the translation velocity `∂_v x` corrected by the
-infinitesimal gauge transformation by the connection component `b(v) = b₁ v₁ + b₂ v₂`. -/
+/-- The covariant translation is the translation velocity $`\partial_v x` corrected by the
+infinitesimal gauge transformation by the connection component $`b(v) = b_1 v_1 + b_2 v_2`. -/
 theorem covariantTranslation_eq_fderiv_add_gaugeDirection (hx : DifferentiableAt ℝ x z)
     (v : ℂ) :
     covariantTranslation x v z =
@@ -206,7 +219,7 @@ theorem covariantTranslation_eq_fderiv_add_gaugeDirection (hx : DifferentiableAt
   · simp [hdi]
 
 /-- At a point where the vortex equation holds nearby, the curvature coefficient agrees near
-the point with `|φ|² / 2 - 1 / 8`, where `φ = p + i q`. -/
+the point with $`|\varphi|^2 / 2 - 1 / 8`, where $`\varphi = p + i q`. -/
 private theorem curvature_eventuallyEq (hsol : ∀ᶠ w in 𝓝 z, equation x w = 0) :
     curvature x =ᶠ[𝓝 z] fun w ↦ (2⁻¹ * (x w 2 ^ 2 + x w 3 ^ 2) - 8⁻¹) :=
   hsol.mono fun w hw ↦ by
@@ -214,7 +227,8 @@ private theorem curvature_eventuallyEq (hsol : ∀ᶠ w in 𝓝 z, equation x w 
     ring
 
 /-- At a point where the vortex equation holds nearby, the derivative of the first connection
-component `-v₂ κ` of the covariant translation, computed from `κ = |φ|² / 2 - 1 / 8`. -/
+component $`-v_2 \kappa` of the covariant translation, computed from
+$`\kappa = |\varphi|^2 / 2 - 1 / 8`. -/
 private theorem fderiv_covariantTranslation_apply_zero
     (hp : DifferentiableAt ℝ (fun w ↦ x w 2) z) (hq : DifferentiableAt ℝ (fun w ↦ x w 3) z)
     (hsol : ∀ᶠ w in 𝓝 z, equation x w = 0) (v u : ℂ) :
@@ -228,7 +242,8 @@ private theorem fderiv_covariantTranslation_apply_zero
   ring
 
 /-- At a point where the vortex equation holds nearby, the derivative of the second connection
-component `v₁ κ` of the covariant translation, computed from `κ = |φ|² / 2 - 1 / 8`. -/
+component $`v_1 \kappa` of the covariant translation, computed from
+$`\kappa = |\varphi|^2 / 2 - 1 / 8`. -/
 private theorem fderiv_covariantTranslation_apply_one
     (hp : DifferentiableAt ℝ (fun w ↦ x w 2) z) (hq : DifferentiableAt ℝ (fun w ↦ x w 3) z)
     (hsol : ∀ᶠ w in 𝓝 z, equation x w = 0) (v u : ℂ) :
@@ -241,8 +256,8 @@ private theorem fderiv_covariantTranslation_apply_one
   simp (disch := fun_prop) [fderiv_const_mul, fderiv_sub_const, fderiv_fun_add, fderiv_fun_pow]
   ring
 
-/-- The two holomorphicity rows `∇₁ φ + i ∇₂ φ = 0` of the vortex equation, written out in the
-real coordinates `φ = p + i q`. -/
+/-- The two holomorphicity rows $`\nabla_1 \varphi + i \nabla_2 \varphi = 0` of the vortex equation,
+written out in the real coordinates $`\varphi = p + i q`. -/
 private theorem holomorphicity_rows_of_equation_eq_zero (h : equation x z = 0) :
     fderiv ℝ (fun w ↦ x w 2) z 1 - fderiv ℝ (fun w ↦ x w 3) z I -
         x z 0 * x z 3 - x z 1 * x z 2 = 0 ∧
@@ -251,8 +266,8 @@ private theorem holomorphicity_rows_of_equation_eq_zero (h : equation x z = 0) :
   ⟨by rw [← equation_apply_one, h, PiLp.zero_apply],
     by rw [← equation_apply_two, h, PiLp.zero_apply]⟩
 
-/-- **The gauge-fixing row.** At a point where the vortex equation holds nearby, the covariant
-translations satisfy the pointwise gauge-fixing condition `d₀* y_v = 0` there. -/
+/-- *The gauge-fixing row.* At a point where the vortex equation holds nearby, the covariant
+translations satisfy the pointwise gauge-fixing condition $`d_0^* y_v = 0` there. -/
 theorem gaugeAdjoint_covariantTranslation_of_equation_eq_zero
     (hp : DifferentiableAt ℝ (fun w ↦ x w 2) z) (hq : DifferentiableAt ℝ (fun w ↦ x w 3) z)
     (hsol : ∀ᶠ w in 𝓝 z, equation x w = 0) (v : ℂ) :
@@ -266,8 +281,8 @@ theorem gaugeAdjoint_covariantTranslation_of_equation_eq_zero
   linear_combination (v.re * x z 2 - v.im * x z 3) * he2 +
     (-(v.re * x z 3) - v.im * x z 2) * he1
 
-/-- **The linearized equation.** At a point where the vortex equation holds nearby, the
-covariant translations solve the linearized vortex equation: `d₁ y_v = 0`. -/
+/-- *The linearized equation.* At a point where the vortex equation holds nearby, the
+covariant translations solve the linearized vortex equation: $`d_1 y_v = 0`. -/
 theorem linearizedEquation_covariantTranslation_of_equation_eq_zero
     (hb₁ : DifferentiableAt ℝ (fun w ↦ x w 0) z) (hb₂ : DifferentiableAt ℝ (fun w ↦ x w 1) z)
     (hp : ContDiffAt ℝ 2 (fun w ↦ x w 2) z) (hq : ContDiffAt ℝ 2 (fun w ↦ x w 3) z)
@@ -315,8 +330,8 @@ theorem linearizedEquation_covariantTranslation_of_equation_eq_zero
   · linear_combination hr1 - (x z 0 * v.re + x z 1 * v.im) * he2
   · linear_combination hr2 + (x z 0 * v.re + x z 1 * v.im) * he1
 
-/-- **Covariant translations are in the kernel of the gauge-fixed operator.** At a point where
-the vortex equation holds nearby, `L_x y_v = 0` for every real tangent vector `v`. -/
+/-- *Covariant translations are in the kernel of the gauge-fixed operator.* At a point where
+the vortex equation holds nearby, $`L_x y_v = 0` for every real tangent vector {lean}`v`. -/
 theorem gaugeFixedOperator_covariantTranslation_of_equation_eq_zero
     (hb₁ : DifferentiableAt ℝ (fun w ↦ x w 0) z) (hb₂ : DifferentiableAt ℝ (fun w ↦ x w 1) z)
     (hp : ContDiffAt ℝ 2 (fun w ↦ x w 2) z) (hq : ContDiffAt ℝ 2 (fun w ↦ x w 3) z)
@@ -333,7 +348,7 @@ theorem gaugeFixedOperator_covariantTranslation_of_equation_eq_zero
   · simpa using congrArg (· 2) h
 
 /-- The pointwise size of a covariant translation is controlled by the energy density:
-`|y_v|² ≤ |v|² (|F_a|² + |d_a α|² + (1 - |α|²)²)`. -/
+$`|y_v|^2 \le |v|^2 (|F_a|^2 + |d_a \alpha|^2 + (1 - |\alpha|^2)^2)`. -/
 theorem norm_covariantTranslation_sq_le (hp : DifferentiableAt ℝ (fun w ↦ x w 2) z)
     (hq : DifferentiableAt ℝ (fun w ↦ x w 3) z) (v : ℂ) :
     ‖covariantTranslation x v z‖ ^ 2 ≤ ‖v‖ ^ 2 * energyDensity x z := by
@@ -413,8 +428,8 @@ theorem memLp_covariantTranslation
 
 end Integrability
 
-/-- **The covariant translations are independent.** If the section of `x` has a zero and unit
-modulus at infinity, then a covariant translation vanishes identically only along `v = 0`. -/
+/-- *The covariant translations are independent.* If the section of {lean}`x` has a zero and unit
+modulus at infinity, then a covariant translation vanishes identically only along $`v = 0`. -/
 theorem covariantTranslation_eq_zero_iff (hp : Differentiable ℝ (fun w ↦ x w 2))
     (hq : Differentiable ℝ (fun w ↦ x w 3))
     (hlim : Tendsto (fun z ↦ 4 * (x z 2 ^ 2 + x z 3 ^ 2)) (cocompact ℂ) (𝓝 1)) {z₀ : ℂ}
@@ -460,7 +475,7 @@ theorem covariantTranslation_eq_zero_iff (hp : Differentiable ℝ (fun w ↦ x w
     tendsto_const_nhds.congr fun t ↦ ((hconst t).trans hg0).symm
   exact one_ne_zero (tendsto_nhds_unique hlim' this)
 
-/-- If the section of `x` has a zero and unit modulus at infinity, then `v ↦ y_v` is
+/-- If the section of {lean}`x` has a zero and unit modulus at infinity, then $`v \mapsto y_v` is
 injective, so the covariant translations span a two-dimensional real space of variations. -/
 theorem covariantTranslation_injective (hp : Differentiable ℝ (fun w ↦ x w 2))
     (hq : Differentiable ℝ (fun w ↦ x w 3))
@@ -474,7 +489,7 @@ theorem covariantTranslation_injective (hp : Differentiable ℝ (fun w ↦ x w 2
     simpa using this.symm
   exact sub_eq_zero.1 ((covariantTranslation_eq_zero_iff hp hq hlim hz₀).1 hsub)
 
-/-- If the section of `x` has a zero and unit modulus at infinity, then the covariant
+/-- If the section of {lean}`x` has a zero and unit modulus at infinity, then the covariant
 translations span a real two-dimensional space of variations. -/
 theorem finrank_range_covariantTranslationLinearMap (hp : Differentiable ℝ (fun w ↦ x w 2))
     (hq : Differentiable ℝ (fun w ↦ x w 3))
@@ -493,7 +508,7 @@ variable (hx : ContDiff ℝ 3 x) (hsol : ∀ z, equation x z = 0)
 
 include hx hsol hlim
 
-/-- **Covariant translations lie in the kernel of `L_x`** at a `C³` vortex whose section has
+/-- *Covariant translations lie in the kernel of $`L_x`* at a $`C^3` vortex whose section has
 modulus tending to one at infinity. -/
 theorem covariantTranslation_mem_gaugeFixedKernel (v : ℂ) :
     covariantTranslation x v ∈ gaugeFixedKernel x := by
@@ -507,7 +522,7 @@ theorem covariantTranslation_mem_gaugeFixedKernel (v : ℂ) :
     ((hxi 2).of_le (by norm_num)).contDiffAt ((hxi 3).of_le (by norm_num)).contDiffAt
     (Eventually.of_forall hsol) v
 
-/-- The covariant translations span a subspace of the kernel of `L_x` at a `C³` vortex whose
+/-- The covariant translations span a subspace of the kernel of $`L_x` at a $`C^3` vortex whose
 section has modulus tending to one at infinity. -/
 theorem range_covariantTranslationLinearMap_le :
     LinearMap.range (covariantTranslationLinearMap x) ≤ gaugeFixedKernel x := by

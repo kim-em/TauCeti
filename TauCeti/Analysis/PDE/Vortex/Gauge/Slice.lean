@@ -10,75 +10,81 @@ import TauCeti.Analysis.PDE.Vortex.EquationMap
 import TauCeti.Analysis.PDE.Vortex.ExteriorEstimate
 import TauCeti.Analysis.Sobolev.BesselPotential.Embedding
 import TauCeti.Analysis.SpecialFunctions.Trigonometric.Sinc
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The infinitesimal Coulomb slice and local uniqueness of the Coulomb gauge
 
-The framed degree-`m` plane vortex fields form the affine space `A_m^k = x_m + H^k`
-(`TauCeti.Vortex.framedFieldSpace`), acted on by the Sobolev framed gauge group `G_(k+1)`. At a
-field `x`, the infinitesimal gauge action `d₀ = TauCeti.Vortex.gaugeDirection x` sends a real phase
-`u` to the variation `(-∂₁u, -∂₂u, -u q, u p)`, and its formal `L²` adjoint
-`d₀* = TauCeti.Vortex.gaugeAdjoint x` is the Coulomb gauge-fixing operator. Their composite is the
-gauge Laplacian `d₀* d₀ u = -Δu + (p² + q²) u` (`TauCeti.Vortex.gaugeAdjoint_gaugeDirection`).
+The framed degree-$`m` plane vortex fields form the affine space $`A_m^k = x_m + H^k`
+({name}`TauCeti.Vortex.framedFieldSpace`), acted on by the Sobolev framed gauge group $`G_{k+1}`. At
+a field $`x`, the infinitesimal gauge action {forward_lean}`d₀ = TauCeti.Vortex.gaugeDirection x`
+sends a real phase $`u` to the variation $`(-\partial_1 u, -\partial_2 u, -u q, u p)`, and its
+formal $`L^2` adjoint $`d_0^* =` {forward_lean}`TauCeti.Vortex.gaugeAdjoint x` is the Coulomb
+gauge-fixing operator. Their composite is the gauge Laplacian
+$`d_0^* d_0 u = -\Delta u + (p^2 + q^2) u` ({name}`TauCeti.Vortex.gaugeAdjoint_gaugeDirection`).
 
-This file proves that the Coulomb condition `d₀* y = 0` is a slice for the infinitesimal gauge
-action on the tangent space `H^k` of `A_m^k`: every variation splits uniquely as an infinitesimal
+This file proves that the Coulomb condition $`d_0^* y = 0` is a slice for the infinitesimal gauge
+action on the tangent space $`H^k` of $`A_m^k`: every variation splits uniquely as an infinitesimal
 gauge transformation plus a Coulomb variation,
 
-`y = d₀ u + (y - d₀ u)`,  `d₀* (y - d₀ u) = 0`,  `u ∈ H^(k+1)`.
+$`y = d_0 u + (y - d_0 u)`,  $`d_0^* (y - d_0 u) = 0`,  $`u \in H^{k+1}`.
 
-Here `x` is a continuous field of `A_m^k` and `y` a continuous variation in `H^k`, with `k ≥ 3`, so
-that `y` is `C¹` by the Sobolev embedding and `d₀* y` is defined pointwise.
+Here $`x` is a continuous field of $`A_m^k` and $`y` a continuous variation in $`H^k`, with
+$`k \ge 3`, so that $`y` is $`C^1` by the Sobolev embedding and $`d_0^* y` is defined pointwise.
 
-* **Existence** (`TauCeti.Vortex.exists_gaugeAdjoint_sub_gaugeDirection_eq_zero`). The phase `u`
-  solves `d₀* d₀ u = d₀* y`. Since `d₀* y ∈ H^(k-1)`
-  (`TauCeti.Vortex.gaugeAdjoint_mem_realSobolevFunctions`), the gauge Laplacian has a weak solution
-  `u ∈ H^(k+1)`
-  (`TauCeti.Vortex.exists_mem_realSobolevFunctions_integral_mul_gaugeAdjoint_gaugeDirection_eq`),
-  whose continuous representative is `C²`. A `C²` weak solution is a classical solution
-  (`TauCeti.Vortex.gaugeAdjoint_gaugeDirection_eq_of_integral_mul_eq`), so the Coulomb condition
-  holds at every point, and `d₀ u ∈ H^k` (`TauCeti.Vortex.gaugeDirection_mem_sobolevFields`).
-* **Uniqueness** (`TauCeti.Vortex.existsUnique_gaugeAdjoint_sub_gaugeDirection_eq_zero`). No
-  nonzero infinitesimal gauge transformation is Coulomb: a `C²` solution of `d₀* d₀ u = 0` tending
-  to zero at infinity vanishes (`TauCeti.Vortex.eq_zero_of_gaugeAdjoint_gaugeDirection_eq_zero`),
-  and a continuous `u ∈ H^(k+1)` tends to zero at infinity by the Sobolev embedding.
+* *Existence* ({forward}`TauCeti.Vortex.exists_gaugeAdjoint_sub_gaugeDirection_eq_zero`). The phase
+  $`u` solves $`d_0^* d_0 u = d_0^* y`. Since $`d_0^* y \in H^{k-1}`
+  ({name}`TauCeti.Vortex.gaugeAdjoint_mem_realSobolevFunctions`), the gauge Laplacian has a weak
+  solution $`u \in H^{k+1}`
+  ({name}`TauCeti.Vortex.exists_mem_realSobolevFunctions_integral_mul_gaugeAdjoint_gaugeDirection_eq`),
+  whose continuous representative is $`C^2`. A $`C^2` weak solution is a classical solution
+  ({name}`TauCeti.Vortex.gaugeAdjoint_gaugeDirection_eq_of_integral_mul_eq`), so the Coulomb
+  condition holds at every point, and $`d_0 u \in H^k`
+  ({name}`TauCeti.Vortex.gaugeDirection_mem_sobolevFields`).
+* *Uniqueness* ({forward}`TauCeti.Vortex.existsUnique_gaugeAdjoint_sub_gaugeDirection_eq_zero`). No
+  nonzero infinitesimal gauge transformation is Coulomb: a $`C^2` solution of $`d_0^* d_0 u = 0`
+  tending to zero at infinity vanishes
+  ({name}`TauCeti.Vortex.eq_zero_of_gaugeAdjoint_gaugeDirection_eq_zero`), and a continuous
+  $`u \in H^{k+1}` tends to zero at infinity by the Sobolev embedding.
 
-At a vortex the infinitesimal gauge transformations solve the linearized equation,
-`d₁ d₀ = 0` (`TauCeti.Vortex.linearizedEquation_gaugeDirection_eq_zero`). The splitting then
-carries a solution `y ∈ H^k` of the linearized equation `d₁ y = 0` to the element `y - d₀ u` of the
-kernel of the gauge-fixed operator `L_x = d₀* ⊕ d₁`
-(`TauCeti.Vortex.exists_gaugeFixedOperator_sub_gaugeDirection_eq_zero`). As consequences of
+At a vortex the infinitesimal gauge transformations solve the linearized equation, $`d_1 d_0 = 0`
+({name}`TauCeti.Vortex.linearizedEquation_gaugeDirection_eq_zero`). The splitting then carries a
+solution $`y \in H^k` of the linearized equation $`d_1 y = 0` to the element $`y - d_0 u` of the
+kernel of the gauge-fixed operator $`L_x = d_0^* \oplus d_1`
+({forward}`TauCeti.Vortex.exists_gaugeFixedOperator_sub_gaugeDirection_eq_zero`). As consequences of
 these results, not statements of this file: with uniqueness, the continuous solutions of
-`d₁ y = 0` in `H^k` are the direct sum of the infinitesimal gauge transformations `d₀ u`,
-`u ∈ H^(k+1)` continuous, and the continuous variations in `H^k` lying in the kernel of `L_x`;
+$`d_1 y = 0` in $`H^k` are the direct sum of the infinitesimal gauge transformations $`d_0 u`,
+$`u \in H^{k+1}` continuous, and the continuous variations in $`H^k` lying in the kernel of $`L_x`;
 so these elements of the kernel of the gauge-fixed operator represent the first cohomology
-`ker d₁ / im d₀` of the deformation complex at `x`.
+$`\ker d_1 / im d_0` of the deformation complex at $`x`.
 
-**Local uniqueness of the nonlinear Coulomb gauge.** A phase gauge transformation
-`y ↦ e^{iF} y` (`TauCeti.Vortex.phaseGauge`) changes the Coulomb defect by
+*Local uniqueness of the nonlinear Coulomb gauge.* A phase gauge transformation
+$`y \mapsto e^{iF} y` ({name}`TauCeti.Vortex.phaseGauge`) changes the Coulomb defect by
 
-`d₀* (e^{iF} y) - d₀* y = -ΔF + sin F (p y₂ + q y₃) + (cos F - 1) (p y₃ - q y₂)`
+$`d_0^* (e^{iF} y) - d_0^* y = -\Delta F + \sin F \, (p y_2 + q y_3) + (\cos F - 1) (p y_3 - q y_2)`
 
-(`TauCeti.Vortex.gaugeAdjoint_phaseGauge`), where `(p, q)` are the section coordinates of `x`.
-If the two defects agree, `F` solves `ΔF = Q F` for a potential `Q` within a constant times
-`sup |F| + sup |y_α - x_α|` of the potential `p² + q²` of the gauge Laplacian. So for a continuous
-field `x` of `A_m^s`, `s > 1`, there is `ε > 0` such that a square-integrable `C²` phase with
-`|F| ≤ ε`, acting on a field `y` whose section is within `ε` of that of `x`, preserves the
-Coulomb defect only if `F = 0`
-(`TauCeti.Vortex.exists_pos_forall_eq_zero_of_gaugeAdjoint_phaseGauge_eq`). The potential `Q` may
-be negative near the zeros of the section of `x`; the argument uses that uniqueness of weak
-solutions of `-Δh + P h = 0` survives small bounded perturbations of `P`
-(`TauCeti.exists_pos_forall_ae_eq_zero_of_integral_mul_neg_laplacian_add_mul_eq_zero`). This is the
-uniqueness half of the slice theorem; its statement for the Sobolev gauge group acting on `A_m^k`
-is in `TauCeti.Analysis.PDE.Vortex.FramedGauge.Slice`. The existence half, which puts a field of
-`A_m^k` near `x` into the Coulomb slice `d₀* (· - x) = 0` by an element of `G_(k+1)`, is not
-treated here.
+({forward}`TauCeti.Vortex.gaugeAdjoint_phaseGauge`), where $`(p, q)` are the section coordinates of
+$`x`. If the two defects agree, $`F` solves $`\Delta F = Q F` for a potential $`Q` within a constant
+times $`\sup |F| + \sup |y_{\alpha} - x_{\alpha}|` of the potential $`p^2 + q^2` of the gauge
+Laplacian. So for a continuous field $`x` of $`A_m^s`, $`s > 1`, there is $`\varepsilon > 0` such
+that a square-integrable $`C^2` phase with $`|F| \le \varepsilon`, acting on a field $`y` whose
+section is within $`\varepsilon` of that of $`x`, preserves the Coulomb defect only if $`F = 0`
+({forward}`TauCeti.Vortex.exists_pos_forall_eq_zero_of_gaugeAdjoint_phaseGauge_eq`). The potential
+$`Q` may be negative near the zeros of the section of $`x`; the argument uses that uniqueness of
+weak solutions of $`-\Delta h + P h = 0` survives small bounded perturbations of $`P`
+({name}`TauCeti.exists_pos_forall_ae_eq_zero_of_integral_mul_neg_laplacian_add_mul_eq_zero`). This
+is the uniqueness half of the slice theorem; its statement for the Sobolev gauge group acting on
+$`A_m^k` is in {module -checked}`TauCeti.Analysis.PDE.Vortex.FramedGauge.Slice`. The existence half,
+which puts a field of $`A_m^k` near $`x` into the Coulomb slice $`d_0^* (\cdot - x) = 0` by an
+element of $`G_{k+1}`, is not treated here.
 
 ## References
 
-* A. Jaffe and C. H. Taubes, *Vortices and Monopoles*, Progress in Physics 2, Birkhäuser, 1980,
+* A. Jaffe and C. H. Taubes, _Vortices and Monopoles_, Progress in Physics 2, Birkhäuser, 1980,
   Chapter III.
-* C. H. Taubes, *Gr ⇒ SW: From pseudo-holomorphic curves to Seiberg–Witten solutions*,
+* C. H. Taubes, _Gr ⇒ SW: From pseudo-holomorphic curves to Seiberg–Witten solutions_,
   J. Differential Geom. 51 (1999), 203–334.
 -/
 
@@ -93,15 +99,16 @@ open scoped Laplacian ContDiff
 
 variable {f : ContDiffBump (0 : ℝ)} {m : ℕ} {x : ℂ → EuclideanSpace ℝ (Fin 4)}
 
-/-- For `k ≥ 3`, a continuous field of `A_m^k` and a continuous variation in `H^k` are `C¹`, by
-the Sobolev embedding. -/
+/-- For $`k \ge 3`, a continuous field of $`A_m^k` and a continuous variation in $`H^k` are $`C^1`,
+by the Sobolev embedding. -/
 private theorem contDiff_one_of_three_le {k : ℕ} (hk : 3 ≤ k) (hx : x ∈ framedFieldSpace f m k)
     (hxc : Continuous x) {y : ℂ → EuclideanSpace ℝ (Fin 4)} (hy : y ∈ sobolevFields k)
     (hyc : Continuous y) : ContDiff ℝ 1 x ∧ ContDiff ℝ 1 y := by
   have hk1 : ((1 : ℕ) : ℝ) + 1 < k := by exact_mod_cast (by omega : 1 + 1 < k)
   exact ⟨contDiff_of_mem_framedFieldSpace hk1 hxc hx, contDiff_of_mem_sobolevFields hk1 hy hyc⟩
 
-/-- The Coulomb defect of `y - d₀ u` is that of `y` minus the gauge Laplacian of `u`. -/
+/-- The Coulomb defect of $`y - d_0 u` is that of {lean}`y` minus the gauge Laplacian of {lean}`u`.
+-/
 private theorem gaugeAdjoint_sub_gaugeDirection (hx : ContDiff ℝ 1 x)
     {y : ℂ → EuclideanSpace ℝ (Fin 4)} (hy : ContDiff ℝ 1 y) {u : ℂ → ℝ} (hu : ContDiff ℝ 2 u)
     (z : ℂ) :
@@ -114,11 +121,11 @@ private theorem gaugeAdjoint_sub_gaugeDirection (hx : ContDiff ℝ 1 x)
   rw [gaugeAdjoint_sub x (hy' 0) (hy' 1) (hdu 0) (hdu 1),
     gaugeAdjoint_gaugeDirection x hu.contDiffAt]
 
-/-- **The infinitesimal Coulomb slice.** Let `x` be a continuous field of `A_m^k`, `k ≥ 3`, and `y`
-a continuous variation in `H^k`. Then there is a `C²` phase `u ∈ H^(k+1)` whose infinitesimal gauge
-transformation `d₀ u` lies in `H^k` and moves `y` into the Coulomb slice: `d₀* (y - d₀ u) = 0` at
-every point. The phase is unique by
-`TauCeti.Vortex.existsUnique_gaugeAdjoint_sub_gaugeDirection_eq_zero`. -/
+/-- *The infinitesimal Coulomb slice.* Let {lean}`x` be a continuous field of $`A_m^k`, $`k \ge 3`,
+and {lean}`y` a continuous variation in $`H^k`. Then there is a $`C^2` phase $`u \in H^{k+1}` whose
+infinitesimal gauge transformation $`d_0 u` lies in $`H^k` and moves {lean}`y` into the Coulomb
+slice: $`d_0^* (y - d_0 u) = 0` at every point. The phase is unique by
+{forward}`TauCeti.Vortex.existsUnique_gaugeAdjoint_sub_gaugeDirection_eq_zero`. -/
 theorem exists_gaugeAdjoint_sub_gaugeDirection_eq_zero {k : ℕ} (hk : 3 ≤ k)
     (hx : x ∈ framedFieldSpace f m k) (hxc : Continuous x) {y : ℂ → EuclideanSpace ℝ (Fin 4)}
     (hy : y ∈ sobolevFields k) (hyc : Continuous y) :
@@ -152,9 +159,9 @@ theorem exists_gaugeAdjoint_sub_gaugeDirection_eq_zero {k : ℕ} (hk : 3 ≤ k)
   rw [gaugeAdjoint_sub_gaugeDirection hx1 hy1 hu2, ← gaugeAdjoint_gaugeDirection x hu2.contDiffAt,
     hcl z, sub_self]
 
-/-- **Uniqueness of the infinitesimal Coulomb slice.** Let `x` be a continuous field of `A_m^k`,
-`k ≥ 3`, and `y` a continuous variation in `H^k`. Exactly one continuous phase `u ∈ H^(k+1)`
-satisfies `d₀* (y - d₀ u) = 0` at every point. -/
+/-- *Uniqueness of the infinitesimal Coulomb slice.* Let {lean}`x` be a continuous field of
+$`A_m^k`, $`k \ge 3`, and {lean}`y` a continuous variation in $`H^k`. Exactly one continuous phase
+$`u \in H^{k+1}` satisfies $`d_0^* (y - d_0 u) = 0` at every point. -/
 theorem existsUnique_gaugeAdjoint_sub_gaugeDirection_eq_zero {k : ℕ} (hk : 3 ≤ k)
     (hx : x ∈ framedFieldSpace f m k) (hxc : Continuous x) {y : ℂ → EuclideanSpace ℝ (Fin 4)}
     (hy : y ∈ sobolevFields k) (hyc : Continuous y) :
@@ -185,13 +192,13 @@ theorem existsUnique_gaugeAdjoint_sub_gaugeDirection_eq_zero {k : ℕ} (hk : 3 �
     (by simpa using (hlim v hv hvc).sub (hlim u hu hu2.continuous)) hdiff
   exact sub_eq_zero.1 h0
 
-/-- **Every linearized solution is gauge-equivalent to an element of `ker L_x`.** Let `x` be a
-continuous vortex of `A_m^k`, `k ≥ 3`, and `y` a continuous variation in `H^k` solving the
-linearized equation `d₁ y = 0`. Then there is a `C²` phase `u ∈ H^(k+1)`, with `d₀ u ∈ H^k`, such
-that `y - d₀ u` lies in the kernel of the gauge-fixed operator `L_x = d₀* ⊕ d₁`. Among continuous
-phases in `H^(k+1)` this `u` is unique
-(`TauCeti.Vortex.existsUnique_gaugeAdjoint_sub_gaugeDirection_eq_zero`); in particular no nonzero
-`d₀ v` with `v` continuous in `H^(k+1)` lies in `ker L_x`. -/
+/-- *Every linearized solution is gauge-equivalent to an element of $`\ker L_x`.* Let {lean}`x` be a
+continuous vortex of $`A_m^k`, $`k \ge 3`, and {lean}`y` a continuous variation in $`H^k` solving
+the linearized equation $`d_1 y = 0`. Then there is a $`C^2` phase $`u \in H^{k+1}`, with
+$`d_0 u \in H^k`, such that $`y - d_0 u` lies in the kernel of the gauge-fixed operator
+$`L_x = d_0^* \oplus d_1`. Among continuous phases in $`H^{k+1}` this $`u` is unique
+({name}`TauCeti.Vortex.existsUnique_gaugeAdjoint_sub_gaugeDirection_eq_zero`); in particular no
+nonzero $`d_0 v` with $`v` continuous in $`H^{k+1}` lies in $`\ker L_x`. -/
 theorem exists_gaugeFixedOperator_sub_gaugeDirection_eq_zero {k : ℕ} (hk : 3 ≤ k)
     (hx : x ∈ framedFieldSpace f m k) (hxc : Continuous x) (hsol : ∀ z, equation x z = 0)
     {y : ℂ → EuclideanSpace ℝ (Fin 4)} (hy : y ∈ sobolevFields k) (hyc : Continuous y)
@@ -215,15 +222,15 @@ theorem exists_gaugeFixedOperator_sub_gaugeDirection_eq_zero {k : ℕ} (hk : 3 �
 
 /-! ### Local uniqueness of the Coulomb gauge -/
 
-/-- **The Coulomb defect of a phase gauge transformation.** Let `y` be a variation whose connection
-coordinates are differentiable at `z`, and `F` a phase which is `C²` at `z`. The gauge
-transformation `e^{iF} y` (`TauCeti.Vortex.phaseGauge`) changes the Coulomb defect at the field
-`x = (b₁, b₂, p, q)` by
+/-- *The Coulomb defect of a phase gauge transformation.* Let {lean}`y` be a variation whose
+connection coordinates are differentiable at {lean}`z`, and {lean}`F` a phase which is $`C^2` at
+{lean}`z`. The gauge transformation $`e^{iF} y` ({name}`TauCeti.Vortex.phaseGauge`) changes the
+Coulomb defect at the field $`x = (b_1, b_2, p, q)` by
 
-`d₀* (e^{iF} y) - d₀* y = -ΔF + sin F (p y₂ + q y₃) + (cos F - 1) (p y₃ - q y₂)`.
+$`d_0^* (e^{iF} y) - d_0^* y = -\Delta F + \sin F \, (p y_2 + q y_3) + (\cos F - 1) (p y_3 - q y_2)`.
 
-At `y = x` its linear part in `F` is the gauge Laplacian `-ΔF + (p² + q²) F` of
-`TauCeti.Vortex.gaugeAdjoint_gaugeDirection`. -/
+At $`y = x` its linear part in {lean}`F` is the gauge Laplacian $`-\Delta F + (p^2 + q^2) F` of
+{name}`TauCeti.Vortex.gaugeAdjoint_gaugeDirection`. -/
 theorem gaugeAdjoint_phaseGauge (x : ℂ → EuclideanSpace ℝ (Fin 4))
     {y : ℂ → EuclideanSpace ℝ (Fin 4)} {F : ℂ → ℝ} {z : ℂ}
     (hy₀ : DifferentiableAt ℝ (fun w ↦ y w 0) z) (hy₁ : DifferentiableAt ℝ (fun w ↦ y w 1) z)
@@ -242,10 +249,10 @@ theorem gaugeAdjoint_phaseGauge (x : ℂ → EuclideanSpace ℝ (Fin 4))
     Matrix.cons_val_zero, Matrix.cons_val_one]
   ring
 
-/-- The pointwise estimate behind the local uniqueness of the Coulomb gauge: if `|a|, |b| ≤ M`
-and `|y₂ - a|, |y₃ - b|, |t| ≤ ε ≤ 1 / 2`, the potential
-`sinc t (a y₂ + b y₃) - (t / 2) sinc (t / 2)² (a y₃ - b y₂)` is within `ε (2 M² + 5 M)` of
-`a² + b²`. -/
+/-- The pointwise estimate behind the local uniqueness of the Coulomb gauge: if $`|a|, |b| \le M`
+and $`|y_2 - a|, |y_3 - b|, |t| \le \varepsilon \le 1 / 2`, the potential
+$`\operatorname{sinc}(t) (a y_2 + b y_3) - (t / 2) \operatorname{sinc}(t / 2)^2 (a y_3 - b y_2)` is
+within $`\varepsilon (2 M^2 + 5 M)` of $`a^2 + b^2`. -/
 private theorem abs_sinc_mul_sub_le {M ε a b y₂ y₃ t : ℝ} (hM : 0 ≤ M) (ha : |a| ≤ M)
     (hb : |b| ≤ M) (hc : |y₂ - a| ≤ ε) (hd : |y₃ - b| ≤ ε) (ht : |t| ≤ ε) (hε : ε ≤ 1 / 2) :
     |Real.sinc t * (a * y₂ + b * y₃) - t / 2 * Real.sinc (t / 2) ^ 2 * (a * y₃ - b * y₂) -
@@ -285,13 +292,15 @@ private theorem abs_sinc_mul_sub_le {M ε a b y₂ y₃ t : ℝ} (hM : 0 ≤ M) 
   have i₂ := mul_le_mul hk h₃ (abs_nonneg _) (by positivity)
   nlinarith [mul_le_mul_of_nonneg_left hε (mul_nonneg hM hε0)]
 
-/-- **Local uniqueness of the Coulomb gauge.** Let `x` be a continuous field of `A_m^s`, `s > 1`.
-There is `ε > 0` with the following property. Let `y` be a continuous field whose connection
-coordinates are differentiable and whose section coordinates are within `ε` of those of `x`, and
-let `F` be a square-integrable `C²` phase with `|F| ≤ ε`. If the gauge transformation `e^{iF} y`
-has the same Coulomb defect at `x` as `y`, `d₀* (e^{iF} y) = d₀* y`, then `F = 0`. For the
-Coulomb slice `d₀* (· - x) = 0` of a `C¹` field `x`, see
-`TauCeti.Vortex.SobolevFieldSpace.exists_mem_nhds_forall_eq_one_of_smul_mem_coulombSlice`. -/
+/-- *Local uniqueness of the Coulomb gauge.* Let {lean}`x` be a continuous field of $`A_m^s`,
+$`s > 1`. There is $`\varepsilon > 0` with the following property. Let $`y` be a continuous field
+whose connection coordinates are differentiable and whose section coordinates are within
+$`\varepsilon` of those of {lean}`x`, and let $`F` be a square-integrable $`C^2` phase with
+$`|F| \le \varepsilon`. If the gauge transformation $`e^{iF} y` has the same Coulomb defect at
+{lean}`x` as $`y`, $`d_0^* (e^{iF} y) = d_0^* y`, then $`F = 0`. For the Coulomb slice
+$`d_0^* (\cdot - x) = 0` of a $`C^1` field {lean}`x`, see
+{name (scope := "TauCeti.Analysis.PDE.Vortex.FramedGauge.Slice")}`TauCeti.Vortex.SobolevFieldSpace.exists_mem_nhds_forall_eq_one_of_smul_mem_coulombSlice`.
+-/
 theorem exists_pos_forall_eq_zero_of_gaugeAdjoint_phaseGauge_eq {s : ℝ} (hs : 1 < s)
     (hx : x ∈ framedFieldSpace f m s) (hxc : Continuous x) :
     ∃ ε > 0, ∀ {y : ℂ → EuclideanSpace ℝ (Fin 4)} {F : ℂ → ℝ}, Continuous y →

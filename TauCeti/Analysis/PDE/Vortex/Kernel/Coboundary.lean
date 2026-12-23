@@ -10,54 +10,60 @@ public import TauCeti.Analysis.PDE.Vortex.WeakKernel
 public import TauCeti.MeasureTheory.Function.Lp.PiLp
 import TauCeti.Analysis.PDE.Vortex.Gauge.IntegrationByParts
 import TauCeti.Analysis.Sobolev.BesselPotential.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The kernel of the vortex operator is orthogonal to the gauge directions
 
-At a field `x`, the gauge-fixed operator `L_x = d₀* ⊕ d₁` (`TauCeti.Vortex.gaugeFixedOperator`)
-has the gauge-fixing row `d₀*`, the formal `L²` adjoint of the infinitesimal gauge action
-`d₀ u = gaugeDirection x u`. An element `y` of the kernel of `L_x` satisfies `d₀* y = 0`
-(`TauCeti.Vortex.gaugeAdjoint_eq_zero_of_mem_gaugeFixedKernel`), so for phases `u` in `H¹(ℂ)` of
-class `C¹`, which need not be compactly supported, it is `L²`-orthogonal to `d₀ u` and, since `J`
-is skew-adjoint and preserves the kernel, to `J d₀ u`
-(`TauCeti.Vortex.integral_inner_gaugeDirection_eq_zero_of_gaugeAdjoint_eq_zero`,
-`integral_inner_variationComplexStructure_gaugeDirection_eq_zero_of_mem_gaugeFixedKernel`).
-This file adds the integrability of these pairings and their consequence for the
-`L²`-orthogonal projection `Π` onto the weak kernel `TauCeti.Vortex.weakGaugeFixedKernel x`:
+At a field $`x`, the gauge-fixed operator $`L_x = d_0^* \oplus d_1`
+({name}`TauCeti.Vortex.gaugeFixedOperator`) has the gauge-fixing row $`d_0^*`, the formal $`L^2`
+adjoint of the infinitesimal gauge action $`d_0(u) = \operatorname{gaugeDirection}(x, u)`. An
+element $`y` of the kernel of $`L_x` satisfies $`d_0^* y = 0`
+({name}`TauCeti.Vortex.gaugeAdjoint_eq_zero_of_mem_gaugeFixedKernel`), so for phases $`u` in
+$`H^1(\mathbb{C})` of class $`C^1`, which need not be compactly supported, it is $`L^2`-orthogonal
+to $`d_0 u` and, since $`J` is skew-adjoint and preserves the kernel, to $`J d_0 u`
+({name}`TauCeti.Vortex.integral_inner_gaugeDirection_eq_zero_of_gaugeAdjoint_eq_zero`,
+{name (full := TauCeti.Vortex.integral_inner_variationComplexStructure_gaugeDirection_eq_zero_of_mem_gaugeFixedKernel)}`integral_inner_variationComplexStructure_gaugeDirection_eq_zero_of_mem_gaugeFixedKernel`).
+This file adds the integrability of these pairings and their consequence for the $`L^2`-orthogonal
+projection $`\Pi` onto the weak kernel {forward_lean}`TauCeti.Vortex.weakGaugeFixedKernel x`:
 
-`Π (y + d₀ u₁ + J d₀ u₂) = y`  for `y` in the kernel.
+$`\Pi(y + d_0 u_1 + J d_0 u_2) = y`  for $`y` in the kernel.
 
-This is how the slow part of a family of fields is read off: a variation known only up to the
-gauge directions `d₀ u₁ + J d₀ u₂`, such as the base coupling `∂_s Φ + J ∂_t Φ` of a moving family
-of plane vortices, has a well-defined projection onto the kernel.
+This is how the slow part of a family of fields is read off: a variation known only up to the gauge
+directions $`d_0 u_1 + J d_0 u_2`, such as the base coupling $`\partial_s \Phi + J \partial_t \Phi`
+of a moving family of plane vortices, has a well-defined projection onto the kernel.
 
-**Integrability.** Pointwise, `⟪d₀ u, y⟫ = u d₀* y - ∂₁ (u y₀) - ∂₂ (u y₁)`
-(`TauCeti.Vortex.mul_gaugeAdjoint_eq`). The first term vanishes when `d₀* y = 0`, and when `y` is a
-`C¹` field in `H¹(ℂ)⁴` the currents `u y₀`, `u y₁` and their derivatives are products of
-square-integrable functions. So `⟪d₀ u, y⟫` is integrable
-(`TauCeti.Vortex.integrable_inner_gaugeDirection_of_gaugeAdjoint_eq_zero`), at any field `x`. At
-an essentially bounded field, `d₀ u` itself is square integrable
-(`TauCeti.Vortex.memLp_gaugeDirection`).
-At a smooth field with bounded derivatives, such as a smooth framed vortex lying in every `A_m^s`,
-every kernel element lies in every `H^s(ℂ)⁴`
-(`TauCeti.Vortex.contDiff_and_mem_sobolevFields_of_mem_gaugeFixedKernel`), so the Sobolev
-hypothesis on `y` holds automatically there.
+*Integrability.* Pointwise,
+$`\langle d_0 u, y \rangle = u\, d_0^* y - \partial_1(u y_0) - \partial_2(u y_1)`
+({name}`TauCeti.Vortex.mul_gaugeAdjoint_eq`). The first term vanishes when $`d_0^* y = 0`, and when
+$`y` is a $`C^1` field in $`H^1(\mathbb{C})^4` the currents $`u y_0`, $`u y_1` and their derivatives
+are products of square-integrable functions. So $`\langle d_0 u, y \rangle` is integrable
+({forward}`TauCeti.Vortex.integrable_inner_gaugeDirection_of_gaugeAdjoint_eq_zero`), at any field
+$`x`. At an essentially bounded field, $`d_0 u` itself is square integrable
+({forward}`TauCeti.Vortex.memLp_gaugeDirection`). At a smooth field with bounded derivatives, such
+as a smooth framed vortex lying in every $`A_m^s`, every kernel element lies in every
+$`H^s(\mathbb{C})^4`
+({name}`TauCeti.Vortex.contDiff_and_mem_sobolevFields_of_mem_gaugeFixedKernel`), so the Sobolev
+hypothesis on $`y` holds automatically there.
 
 ## Main results
 
-* `TauCeti.Vortex.memLp_gaugeDirection`, `TauCeti.Vortex.memLp_add_gaugeDirection_add`: at an
-  essentially bounded field, `d₀ u` and `y + d₀ u₁ + J d₀ u₂` are square integrable.
-* `TauCeti.Vortex.integrable_inner_gaugeDirection_of_gaugeAdjoint_eq_zero` and
-  `integrable_inner_variationComplexStructure_gaugeDirection_of_mem_gaugeFixedKernel`: the
-  pairings of `d₀ u` with the Coulomb slice and of `J d₀ u` with the kernel are integrable.
-* `TauCeti.Vortex.starProjection_weakGaugeFixedKernel_toLp_add_gaugeDirection_add`: the
-  `L²`-orthogonal projection onto the weak kernel sends `y + d₀ u₁ + J d₀ u₂` to `y`.
+* {forward}`TauCeti.Vortex.memLp_gaugeDirection`,
+  {forward}`TauCeti.Vortex.memLp_add_gaugeDirection_add`: at an essentially bounded field, $`d_0 u`
+  and $`y + d_0 u_1 + J d_0 u_2` are square integrable.
+* {forward}`TauCeti.Vortex.integrable_inner_gaugeDirection_of_gaugeAdjoint_eq_zero` and
+  {forward (full := TauCeti.Vortex.integrable_inner_variationComplexStructure_gaugeDirection_of_mem_gaugeFixedKernel)}`integrable_inner_variationComplexStructure_gaugeDirection_of_mem_gaugeFixedKernel`:
+  the pairings of $`d_0 u` with the Coulomb slice and of $`J d_0 u` with the kernel are integrable.
+* {forward}`TauCeti.Vortex.starProjection_weakGaugeFixedKernel_toLp_add_gaugeDirection_add`: the
+  $`L^2`-orthogonal projection onto the weak kernel sends $`y + d_0 u_1 + J d_0 u_2` to $`y`.
 
 ## References
 
-* A. Jaffe and C. H. Taubes, *Vortices and Monopoles*, Progress in Physics 2, Birkhäuser, 1980,
+* A. Jaffe and C. H. Taubes, _Vortices and Monopoles_, Progress in Physics 2, Birkhäuser, 1980,
   Chapter III.
-* C. H. Taubes, *Gr ⇒ SW: From pseudo-holomorphic curves to Seiberg–Witten solutions*,
+* C. H. Taubes, _Gr ⇒ SW: From pseudo-holomorphic curves to Seiberg–Witten solutions_,
   J. Differential Geom. 51 (1999), 203–334.
 -/
 
@@ -76,9 +82,9 @@ variable {x y : ℂ → EuclideanSpace ℝ (Fin 4)} {u : ℂ → ℝ}
 
 section Orthogonal
 
-/-- **Gauge directions are square integrable.** At an essentially bounded field `x`, the
-infinitesimal gauge transformation `d₀ u` of a `C¹` phase `u ∈ H¹(ℂ)` is square integrable: its
-coordinates are `-∂₁ u`, `-∂₂ u`, `-u x₃` and `u x₂`. -/
+/-- *Gauge directions are square integrable.* At an essentially bounded field {lean}`x`, the
+infinitesimal gauge transformation $`d_0 u` of a $`C^1` phase $`u \in H^1(\mathbb{C})` is square
+integrable: its coordinates are $`-\partial_1 u`, $`-\partial_2 u`, $`-u x_3` and $`u x_2`. -/
 theorem memLp_gaugeDirection (hx : MemLp x ⊤) (hu : u ∈ realSobolevFunctions ℂ 1 2)
     (hu₁ : ContDiff ℝ 1 u) : MemLp (gaugeDirection x u) 2 := by
   have huL : MemLp u 2 := memLp_of_mem_realSobolevFunctions hu
@@ -92,8 +98,9 @@ theorem memLp_gaugeDirection (hx : MemLp x ⊤) (hu : u ∈ realSobolevFunctions
   · simpa [Pi.neg_def, Pi.mul_def] using (huL.mul (hxi 3)).neg
   · simpa [Pi.neg_def, Pi.mul_def] using huL.mul (hxi 2)
 
-/-- At an essentially bounded field `x`, the variation `y + d₀ u₁ + J d₀ u₂` is square integrable
-for a square-integrable `y` and two `C¹` phases `u₁, u₂ ∈ H¹(ℂ)`. -/
+/-- At an essentially bounded field {lean}`x`, the variation $`y + d_0 u_1 + J d_0 u_2` is square
+integrable for a square-integrable {lean}`y` and two $`C^1` phases $`u_1, u_2 \in H^1(\mathbb{C})`.
+-/
 theorem memLp_add_gaugeDirection_add (hx : MemLp x ⊤) (hy : MemLp y 2) {u₁ u₂ : ℂ → ℝ}
     (hu₁ : u₁ ∈ realSobolevFunctions ℂ 1 2) (hu₁c : ContDiff ℝ 1 u₁)
     (hu₂ : u₂ ∈ realSobolevFunctions ℂ 1 2) (hu₂c : ContDiff ℝ 1 u₂) :
@@ -103,8 +110,8 @@ theorem memLp_add_gaugeDirection_add (hx : MemLp x ⊤) (hy : MemLp y 2) {u₁ u
     (variationComplexStructure.toContinuousLinearEquiv.toContinuousLinearMap.comp_memLp'
       (memLp_gaugeDirection hx hu₂ hu₂c))
 
-/-- The currents `u yᵢ` of a `C¹` phase `u ∈ H¹(ℂ)` and a `C¹` field `y ∈ H¹(ℂ)⁴`, and their
-directional derivatives, are integrable. -/
+/-- The currents $`u y_i` of a $`C^1` phase $`u \in H^1(\mathbb{C})` and a $`C^1` field
+$`y \in H^1(\mathbb{C})^4`, and their directional derivatives, are integrable. -/
 private theorem integrable_mul_and_integrable_fderiv_mul (hyS : y ∈ sobolevFields 1)
     (hy₁ : ContDiff ℝ 1 y) (hu : u ∈ realSobolevFunctions ℂ 1 2) (hu₁ : ContDiff ℝ 1 u)
     (i : Fin 4) (v : ℂ) :
@@ -129,8 +136,9 @@ private theorem integrable_mul_and_integrable_fderiv_mul (hyS : y ∈ sobolevFie
   rw [h]
   exact (huL.integrable_mul hyL').add (huL'.integrable_mul hyL)
 
-/-- Pointwise, the pairing of a gauge direction with a `C¹` field `y` satisfying the gauge-fixing
-condition `d₀* y = 0` is the divergence `-∂₁ (u y₀) - ∂₂ (u y₁)`. -/
+/-- Pointwise, the pairing of a gauge direction with a $`C^1` field {lean}`y` satisfying the
+gauge-fixing condition $`d_0^* y = 0` is the divergence $`-\partial_1(u y_0) - \partial_2(u y_1)`.
+-/
 private theorem inner_gaugeDirection_eq_neg_fderiv_sub (hy₁ : ContDiff ℝ 1 y)
     (hyc : ∀ z, gaugeAdjoint x y z = 0) (hu₁ : ContDiff ℝ 1 u) (z : ℂ) :
     ⟪gaugeDirection x u z, y z⟫ =
@@ -140,9 +148,10 @@ private theorem inner_gaugeDirection_eq_neg_fderiv_sub (hy₁ : ContDiff ℝ 1 y
   rw [hyc z, mul_zero] at h
   linarith
 
-/-- **The pairing of a gauge direction with the Coulomb condition is integrable.** For a `C¹`
-field `y ∈ H¹(ℂ)⁴` satisfying the gauge-fixing condition `d₀* y = 0` and a `C¹` phase
-`u ∈ H¹(ℂ)`, the pointwise pairing `⟪d₀ u, y⟫` is integrable over the plane. -/
+/-- *The pairing of a gauge direction with the Coulomb condition is integrable.* For a $`C^1` field
+$`y \in H^1(\mathbb{C})^4` satisfying the gauge-fixing condition $`d_0^* y = 0` and a $`C^1` phase
+$`u \in H^1(\mathbb{C})`, the pointwise pairing $`\langle d_0 u, y \rangle` is integrable over the
+plane. -/
 theorem integrable_inner_gaugeDirection_of_gaugeAdjoint_eq_zero (hy₁ : ContDiff ℝ 1 y)
     (hyc : ∀ z, gaugeAdjoint x y z = 0) (hyS : y ∈ sobolevFields 1)
     (hu : u ∈ realSobolevFunctions ℂ 1 2) (hu₁ : ContDiff ℝ 1 u) :
@@ -151,7 +160,7 @@ theorem integrable_inner_gaugeDirection_of_gaugeAdjoint_eq_zero (hy₁ : ContDif
   exact (integrable_mul_and_integrable_fderiv_mul hyS hy₁ hu hu₁ 0 1).2.neg.sub
     (integrable_mul_and_integrable_fderiv_mul hyS hy₁ hu hu₁ 1 I).2
 
-/-- The pairing of the rotation `J d₀ u` of a gauge direction with the kernel is integrable. -/
+/-- The pairing of the rotation $`J d_0 u` of a gauge direction with the kernel is integrable. -/
 theorem integrable_inner_variationComplexStructure_gaugeDirection_of_mem_gaugeFixedKernel
     (hy : y ∈ gaugeFixedKernel x) (hyS : y ∈ sobolevFields 1)
     (hu : u ∈ realSobolevFunctions ℂ 1 2) (hu₁ : ContDiff ℝ 1 u) :
@@ -167,8 +176,8 @@ end Orthogonal
 
 /-! ### The projection onto the kernel -/
 
-/-- `starProjection_weakGaugeFixedKernel_toLp_add_gaugeDirection_add`, for a given proof that the
-variation is square integrable. -/
+/-- {forward}`starProjection_weakGaugeFixedKernel_toLp_add_gaugeDirection_add`, for a given proof
+that the variation is square integrable. -/
 private theorem starProjection_weakGaugeFixedKernel_toLp_add_gaugeDirection_add_of_memLp
     (hx : ContDiff ℝ ∞ x)
     (hbound : ∀ i n, ∃ C, ∀ z, ‖iteratedFDeriv ℝ n (fun z ↦ x z i) z‖ ≤ C)
@@ -202,10 +211,11 @@ private theorem starProjection_weakGaugeFixedKernel_toLp_add_gaugeDirection_add_
     integral_inner_variationComplexStructure_gaugeDirection_eq_zero_of_mem_gaugeFixedKernel hu₂
       hu₂c hκ (hκS 1), add_zero]
 
-/-- **The projection onto the kernel removes the gauge directions.** Let `x` be a smooth field
-whose coordinates have bounded derivatives of every order, `y` an element of the kernel of `L_x`,
-and `u₁`, `u₂` two `C¹` phases in `H¹(ℂ)`. The `L²`-orthogonal projection onto the weak kernel of
-`L_x` sends the class of `y + d₀ u₁ + J d₀ u₂` to the class of `y`. -/
+/-- *The projection onto the kernel removes the gauge directions.* Let {lean}`x` be a smooth field
+whose coordinates have bounded derivatives of every order, {lean}`y` an element of the kernel of
+$`L_x`, and {lean}`u₁`, {lean}`u₂` two $`C^1` phases in $`H^1(\mathbb{C})`. The $`L^2`-orthogonal
+projection onto the weak kernel of $`L_x` sends the class of $`y + d_0 u_1 + J d_0 u_2` to the class
+of {lean}`y`. -/
 theorem starProjection_weakGaugeFixedKernel_toLp_add_gaugeDirection_add (hx : ContDiff ℝ ∞ x)
     (hbound : ∀ i n, ∃ C, ∀ z, ‖iteratedFDeriv ℝ n (fun z ↦ x z i) z‖ ≤ C)
     (hy : y ∈ gaugeFixedKernel x) {u₁ u₂ : ℂ → ℝ} (hu₁ : u₁ ∈ realSobolevFunctions ℂ 1 2)

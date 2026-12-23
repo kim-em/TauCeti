@@ -7,35 +7,49 @@ module
 
 public import TauCeti.Analysis.PDE.Vortex.Gauge.Fixed
 import Mathlib.Analysis.InnerProductSpace.Dual
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Principal symbols and Leibniz rules of the gauge-fixed vortex operator
 
 This file computes the principal symbols and Leibniz rules for the gauge-fixed vortex operator
-`L_x = d₀* ⊕ d₁` (`gaugeFixedOperator`), its formal `L²` adjoint `L_x*` (`gaugeFixedAdjoint`), and
-the linearized vortex equation `d₁` (`linearizedEquation`), in the coordinates of
-`TauCeti.Analysis.PDE.Vortex.Gauge.Fixed`.
+$`L_x = d_0^* \oplus d_1` ({forward_lean (ns := TauCeti.Vortex)}`gaugeFixedOperator`), its formal
+$`L^2` adjoint $`L_x^*` ({forward_lean (ns := TauCeti.Vortex)}`gaugeFixedAdjoint`), and the
+linearized vortex equation $`d_1` ({forward_lean (ns := TauCeti.Vortex)}`linearizedEquation`), in
+the coordinates of {module}`TauCeti.Analysis.PDE.Vortex.Gauge.Fixed`.
 
 ## Main results
 
-* `gaugeFixedOperator_fun_smul` and `gaugeFixedAdjoint_fun_smul`: the Leibniz rules of `L_x` and
-  `L_x*` for a real weight, whose commutators are the principal symbols
-  `gaugeFixedOperatorSymbol` and `gaugeFixedAdjointSymbol`; both symbols scale norms by the norm
-  of the covector (`norm_sq_gaugeFixedOperatorSymbol`, `norm_sq_gaugeFixedAdjointSymbol`), and the
-  adjoint symbol is minus the transpose of the operator symbol (`inner_gaugeFixedOperatorSymbol`).
-* `norm_sq_gaugeFixedOperator_fun_smul_le`: the resulting Leibniz bound
-  `|L_x (w y)|² ≤ 2 w² |L_x y|² + 2 |dw|² |y|²`.
-* `linearizedEquation_fun_smul`: the Leibniz rule `d₁ (w y) = w d₁ y + σ(dw) y` of the linearized
-  equation, whose symbol `linearizedEquationSymbol` is the last three rows of
-  `gaugeFixedOperatorSymbol` (`gaugeFixedOperatorSymbol_apply_succ`). With the degree-two
-  homogeneity `quadraticTerm_fun_smul`, it gives the exact defect of an interpolation
-  `x + χ (y - x)` of two fields (`equation_lineMap`):
-  `(1 - χ) equation x + χ equation y + σ(dχ) (y - x) + (χ² - χ) quadraticTerm (y - x)`.
+* {forward (full := TauCeti.Vortex.gaugeFixedOperator_fun_smul)}`gaugeFixedOperator_fun_smul` and
+  {forward (full := TauCeti.Vortex.gaugeFixedAdjoint_fun_smul)}`gaugeFixedAdjoint_fun_smul`: the
+  Leibniz rules of $`L_x` and $`L_x^*` for a real weight, whose commutators are the principal
+  symbols {forward (full := TauCeti.Vortex.gaugeFixedOperatorSymbol)}`gaugeFixedOperatorSymbol` and
+  {forward (full := TauCeti.Vortex.gaugeFixedAdjointSymbol)}`gaugeFixedAdjointSymbol`; both symbols
+  scale norms by the norm of the covector
+  ({forward (full := TauCeti.Vortex.norm_sq_gaugeFixedOperatorSymbol)}`norm_sq_gaugeFixedOperatorSymbol`,
+  {forward (full := TauCeti.Vortex.norm_sq_gaugeFixedAdjointSymbol)}`norm_sq_gaugeFixedAdjointSymbol`),
+  and the adjoint symbol is minus the transpose of the operator symbol
+  ({forward (full := TauCeti.Vortex.inner_gaugeFixedOperatorSymbol)}`inner_gaugeFixedOperatorSymbol`).
+* {forward (full := TauCeti.Vortex.norm_sq_gaugeFixedOperator_fun_smul_le)}`norm_sq_gaugeFixedOperator_fun_smul_le`:
+  the resulting Leibniz bound $`|L_x(w y)|^2 \le 2 w^2 |L_x y|^2 + 2 |dw|^2 |y|^2`.
+* {forward (full := TauCeti.Vortex.linearizedEquation_fun_smul)}`linearizedEquation_fun_smul`: the
+  Leibniz rule $`d_1(w y) = w\, d_1 y + \sigma(dw)\, y` of the linearized equation, whose symbol
+  {forward (full := TauCeti.Vortex.linearizedEquationSymbol)}`linearizedEquationSymbol` is the last
+  three rows of
+  {forward (full := TauCeti.Vortex.gaugeFixedOperatorSymbol)}`gaugeFixedOperatorSymbol`
+  ({forward (full := TauCeti.Vortex.gaugeFixedOperatorSymbol_apply_succ)}`gaugeFixedOperatorSymbol_apply_succ`).
+  With the degree-two homogeneity
+  {name (full := TauCeti.Vortex.quadraticTerm_fun_smul)}`quadraticTerm_fun_smul`, it gives the exact
+  defect of an interpolation $`x + \chi (y - x)` of two fields
+  ({forward (full := TauCeti.Vortex.equation_lineMap)}`equation_lineMap`):
+  $`(1 - \chi) \operatorname{equation}(x) + \chi \operatorname{equation}(y) + \sigma(d\chi)(y - x) + (\chi^2 - \chi) \operatorname{quadraticTerm}(y - x)`.
 
 ## References
 
-* A. Jaffe and C. H. Taubes, *Vortices and Monopoles*, Progress in Physics 2, Birkhäuser, 1980.
-* C. H. Taubes, *Arbitrary N-vortex solutions to the first order Ginzburg–Landau equations*,
+* A. Jaffe and C. H. Taubes, _Vortices and Monopoles_, Progress in Physics 2, Birkhäuser, 1980.
+* C. H. Taubes, _Arbitrary N-vortex solutions to the first order Ginzburg–Landau equations_,
   Comm. Math. Phys. 72 (1980), 277--292.
 -/
 
@@ -227,7 +241,7 @@ theorem gaugeFixedOperator_fun_smul (x : ℂ → EuclideanSpace ℝ (Fin 4))
       hd] <;> ring
 
 /-- The Leibniz rule bounds the gauge-fixed operator on a weighted variation:
-`|L_x (w y)|² ≤ 2 w² |L_x y|² + 2 |dw|² |y|²`. No equation for `x` is needed. -/
+$`|L_x(w y)|^2 \le 2 w^2 |L_x y|^2 + 2 |dw|^2 |y|^2`. No equation for {lean}`x` is needed. -/
 theorem norm_sq_gaugeFixedOperator_fun_smul_le (x : ℂ → EuclideanSpace ℝ (Fin 4))
     {y : ℂ → EuclideanSpace ℝ (Fin 4)} {w : ℂ → ℝ} {z : ℂ} (hw : DifferentiableAt ℝ w z)
     (hy : DifferentiableAt ℝ y z) :
@@ -242,11 +256,11 @@ theorem norm_sq_gaugeFixedOperator_fun_smul_le (x : ℂ → EuclideanSpace ℝ (
     sq_nonneg (‖w z • gaugeFixedOperator x y z‖ - ‖gaugeFixedOperatorSymbol (fderiv ℝ w z) (y z)‖),
     norm_nonneg (w z • gaugeFixedOperator x y z + gaugeFixedOperatorSymbol (fderiv ℝ w z) (y z))]
 
-/-- The principal symbol of the linearized vortex equation `d₁ = TauCeti.Vortex.linearizedEquation`,
-as a bilinear map of a real covector `d` and a field value `v`: the terms of `d₁ (w v)` in the
-derivative `d = dw` of a real function `w` (`TauCeti.Vortex.linearizedEquation_fun_smul`). These
-are the last three rows of the symbol of the gauge-fixed operator
-(`TauCeti.Vortex.gaugeFixedOperatorSymbol_apply_succ`). -/
+/-- The principal symbol of the linearized vortex equation
+{forward_lean}`d₁ = TauCeti.Vortex.linearizedEquation`, as a bilinear map of a real covector $`d`
+and a field value $`v`: the terms of $`d_1(w v)` in the derivative $`d = dw` of a real function $`w`
+({forward}`TauCeti.Vortex.linearizedEquation_fun_smul`). These are the last three rows of the symbol
+of the gauge-fixed operator ({forward}`TauCeti.Vortex.gaugeFixedOperatorSymbol_apply_succ`). -/
 def linearizedEquationSymbol :
     (ℂ →L[ℝ] ℝ) →L[ℝ] EuclideanSpace ℝ (Fin 4) →L[ℝ] EuclideanSpace ℝ (Fin 3) :=
   LinearMap.toContinuousLinearMap <|
@@ -260,24 +274,24 @@ def linearizedEquationSymbol :
         (fun _ _ _ ↦ by ext i; fin_cases i <;> simp <;> ring)
         (fun _ _ _ ↦ by ext i; fin_cases i <;> simp <;> ring)
 
-/-- The defining formula of `linearizedEquationSymbol`. -/
+/-- The defining formula of {name}`linearizedEquationSymbol`. -/
 @[simp]
 theorem linearizedEquationSymbol_apply (d : ℂ →L[ℝ] ℝ) (v : EuclideanSpace ℝ (Fin 4)) :
     linearizedEquationSymbol d v =
       !₂[d I * v 0 - d 1 * v 1, d 1 * v 2 - d I * v 3, d 1 * v 3 + d I * v 2] :=
   (rfl)
 
-/-- The last three rows of the symbol of the gauge-fixed operator `L_x = d₀* ⊕ d₁` are the symbol of
-the linearized equation `d₁`, as the last three rows of `L_x` are
-`TauCeti.Vortex.linearizedEquation`. -/
+/-- The last three rows of the symbol of the gauge-fixed operator $`L_x = d_0^* \oplus d_1` are the
+symbol of the linearized equation $`d_1`, as the last three rows of $`L_x` are
+{name}`TauCeti.Vortex.linearizedEquation`. -/
 @[simp]
 theorem gaugeFixedOperatorSymbol_apply_succ (d : ℂ →L[ℝ] ℝ) (v : EuclideanSpace ℝ (Fin 4))
     (i : Fin 3) : gaugeFixedOperatorSymbol d v i.succ = linearizedEquationSymbol d v i := by
   fin_cases i <;> simp
 
-/-- **The Leibniz rule of the linearized equation** for a real weight `w`, with its exact symbol
-commutator: `d₁ (w y) = w d₁ y + σ(dw) y`. These are the last three rows of
-`TauCeti.Vortex.gaugeFixedOperator_fun_smul`. -/
+/-- *The Leibniz rule of the linearized equation* for a real weight {lean}`w`, with its exact symbol
+commutator: $`d_1(w y) = w\, d_1 y + \sigma(dw)\, y`. These are the last three rows of
+{name}`TauCeti.Vortex.gaugeFixedOperator_fun_smul`. -/
 theorem linearizedEquation_fun_smul (x : ℂ → EuclideanSpace ℝ (Fin 4))
     {y : ℂ → EuclideanSpace ℝ (Fin 4)} {w : ℂ → ℝ} {z : ℂ}
     (hw : DifferentiableAt ℝ w z) (hy : DifferentiableAt ℝ y z) :
@@ -287,10 +301,10 @@ theorem linearizedEquation_fun_smul (x : ℂ → EuclideanSpace ℝ (Fin 4))
   simpa only [gaugeFixedOperator_apply_succ, gaugeFixedOperatorSymbol_apply_succ, PiLp.add_apply,
     PiLp.smul_apply] using congr($(gaugeFixedOperator_fun_smul x hw hy) i.succ)
 
-/-- **The vortex defect of an interpolation.** For a real function `χ` and fields `x`, `y`,
-differentiable at `z`, the interpolation `x + χ (y - x)` has defect
-`(1 - χ) equation x + χ equation y + σ(dχ) (y - x) + (χ² - χ) quadraticTerm (y - x)` at `z`, with
-`σ = TauCeti.Vortex.linearizedEquationSymbol`. -/
+/-- *The vortex defect of an interpolation.* For a real function {lean}`χ` and fields {lean}`x`,
+{lean}`y`, differentiable at {lean}`z`, the interpolation $`x + \chi (y - x)` has defect
+$`(1 - \chi) \operatorname{equation}(x) + \chi \operatorname{equation}(y) + \sigma(d\chi)(y - x) + (\chi^2 - \chi) \operatorname{quadraticTerm}(y - x)`
+at {lean}`z`, with {forward_lean}`σ = TauCeti.Vortex.linearizedEquationSymbol`. -/
 theorem equation_lineMap {x y : ℂ → EuclideanSpace ℝ (Fin 4)} {χ : ℂ → ℝ} {z : ℂ}
     (hx : DifferentiableAt ℝ x z) (hy : DifferentiableAt ℝ y z) (hχ : DifferentiableAt ℝ χ z) :
     equation (fun t ↦ AffineMap.lineMap (x t) (y t) (χ t)) z =

@@ -12,76 +12,86 @@ import TauCeti.Analysis.Calculus.FDeriv.Norm
 import TauCeti.Analysis.Calculus.FDeriv.Pi.Lp
 import TauCeti.Analysis.Calculus.LineDeriv.IntegrationByParts
 import TauCeti.MeasureTheory.Function.LocallyIntegrable
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The energy identity and Gårding inequality for the gauge-fixed vortex operator
 
-In the coordinates of `TauCeti.Vortex.gaugeFixedOperator`, a field `x = (A₁, A₂, P, Q)` has
-connection `a = i (A₁ ds + A₂ dt)` and section `α = 2 (P + i Q)`, and a variation
-`y = (b₁, b₂, p, q)` has connection part `b = b₁ ds + b₂ dt` and section part `δα = 2 (p + i q)`.
-Write `φ = α / 2` and `ψ = δα / 2 = p + i q`. In complex notation the gauge-fixed operator
-`L_x = d₀* ⊕ d₁` has its four rows, paired as two complex numbers, equal to
+In the coordinates of {name}`TauCeti.Vortex.gaugeFixedOperator`, a field $`x = (A_1, A_2, P, Q)` has
+connection $`a = i (A_1 \, ds + A_2 \, dt)` and section $`\alpha = 2 (P + i Q)`, and a variation
+$`y = (b_1, b_2, p, q)` has connection part $`b = b_1 ds + b_2 dt` and section part
+$`\delta\alpha = 2 (p + i q)`. Write $`\varphi = \alpha / 2` and
+$`\psi = \delta\alpha / 2 = p + i q`. In complex notation the gauge-fixed operator
+$`L_x = d_0^* \oplus d_1` has its four rows, paired as two complex numbers, equal to
 
-`((∂₁ + i ∂₂) β + i φ conj ψ, (∇₁ + i ∇₂) ψ + i (conj β) φ)`,  `β = b₁ - i b₂`,
+$`((\partial_1 + i \partial_2) \beta + i \varphi \operatorname{conj}(\psi), (\nabla_1 + i \nabla_2) \psi + i \operatorname{conj}(\beta) \varphi)`,
+$`\beta = b_1 - i b_2`,
 
-where `∇ = d + a` acts on `ψ`.
+where $`\nabla = d + a` acts on $`\psi`.
 
-This file proves the integrated Weitzenböck formula for `L_x* L_x` at an arbitrary `C¹` field
-(`TauCeti.Vortex.integral_norm_sq_gaugeFixedOperator`): for a compactly supported `C²`
-variation `y`,
+This file proves the integrated Weitzenböck formula for $`L_x^* L_x` at an arbitrary $`C^1` field
+({forward}`TauCeti.Vortex.integral_norm_sq_gaugeFixedOperator`): for a compactly supported $`C^2`
+variation $`y`,
 
-`∫ |L_x y|² = ∫ (|∇b|² + |∇_a ψ|²) + ∫ V_x(y)`,
+$`\int |L_x y|^2 = \int (|\nabla b|^2 + |\nabla_a \psi|^2) + \int V_x(y)`,
 
-where the covariant gradient density is `TauCeti.Vortex.gaugeFixedGradientDensity` and the
-zeroth-order potential (`TauCeti.Vortex.gaugeFixedPotential`) is
+where the covariant gradient density is {forward}`TauCeti.Vortex.gaugeFixedGradientDensity` and the
+zeroth-order potential ({forward}`TauCeti.Vortex.gaugeFixedPotential`) is
 
-`V_x(y) = |φ|² |y|² + κ |ψ|² + Im ((b₁ + i b₂) conj ψ ∂_a α)`,  `∂_a α = ∇₁ α - i ∇₂ α`,
+$`V_x(y) = |\varphi|^2 |y|^2 + \kappa |\psi|^2 + \operatorname{Im}((b_1 + i b_2) \operatorname{conj}(\psi) \partial_a \alpha)`,
+$`\partial_a \alpha = \nabla_1 \alpha - i \nabla_2 \alpha`,
 
-with `κ = ∂₁ A₂ - ∂₂ A₁` the curvature coefficient `TauCeti.Vortex.curvature`. Pointwise,
-`|L_x y|²` differs from the integrand on the right by two Jacobian determinants, of `(b₁, b₂)`
-and of `(q, p)`, and by the divergence of a current linear in `x` and quadratic in `y`; both
-integrate to zero. The curvature and `∂_a α` enter when derivatives of `y` are moved onto the
-field. At the vacuum the identity reduces to `‖L₀ y‖² = ‖∇y‖² + ‖y‖² / 4`
-(`TauCeti.Vortex.integral_norm_sq_vacuumOperator`). It does not assume the vortex equation; where
-the vortex equation holds the potential simplifies
-(`TauCeti.Vortex.gaugeFixedPotential_eq_of_equation_eq_zero`), which gives the energy identity
-`TauCeti.Vortex.integral_norm_sq_gaugeFixedOperator_of_equation_eq_zero`.
+with $`\kappa = \partial_1 A_2 - \partial_2 A_1` the curvature coefficient
+{name}`TauCeti.Vortex.curvature`. Pointwise, $`|L_x y|^2` differs from the integrand on the right by
+two Jacobian determinants, of $`(b_1, b_2)` and of $`(q, p)`, and by the divergence of a current
+linear in $`x` and quadratic in $`y`; both integrate to zero. The curvature and $`\partial_a \alpha`
+enter when derivatives of $`y` are moved onto the field. At the vacuum the identity reduces to
+$`\|L_0 y\|^2 = \|\nabla y\|^2 + \|y\|^2 / 4`
+({name}`TauCeti.Vortex.integral_norm_sq_vacuumOperator`). It does not assume the vortex equation;
+where the vortex equation holds the potential simplifies
+({forward}`TauCeti.Vortex.gaugeFixedPotential_eq_of_equation_eq_zero`), which gives the energy
+identity
+{name (scope := "TauCeti.Analysis.PDE.Vortex.ExteriorEstimate")}`TauCeti.Vortex.integral_norm_sq_gaugeFixedOperator_of_equation_eq_zero`.
 
 At the zero field the potential vanishes, and changing the sign of the last coordinate turns the
-formal adjoint into the operator up to the signs of the coordinates, so their pointwise norms
-agree, and `∫ ∑ⱼ |∇ηⱼ|² = ∫ |L₀* η|²` for the adjoint `L₀*` at the zero
-field (`TauCeti.Vortex.integral_sum_norm_gradient_sq_eq_integral_norm_sq_gaugeFixedAdjoint_zero`):
-the first-order part of `L_x*` controls the gradient.
+formal adjoint into the operator up to the signs of the coordinates, so their pointwise norms agree,
+and $`\int \sum_j |\nabla \eta_j|^2 = \int |L_0^* \eta|^2` for the adjoint $`L_0^*` at the zero
+field
+({forward}`TauCeti.Vortex.integral_sum_norm_gradient_sq_eq_integral_norm_sq_gaugeFixedAdjoint_zero`):
+the first-order part of $`L_x^*` controls the gradient.
 
-At a vortex `κ = -(1 - |α|²) / 8` and `∂bar_a α = 0`, so the potential is
-`|φ|² |b|² + ((12 |φ|² - 1) / 8) |ψ|²` up to a cross term bounded by `|∇₁ α| |y|²`. When
-`|α| → 1` and `∇₁ α → 0` at infinity, the potential therefore tends to the vacuum mass `1 / 4`.
-For every `a < 1 / 4` this gives a Gårding inequality with a compact remainder
-(`TauCeti.Vortex.exists_integral_gaugeFixedGradientDensity_add_mul_integral_norm_sq_le`):
+At a vortex $`\kappa = -(1 - |\alpha|^2) / 8` and $`\bar\partial_a \alpha = 0`, so the potential is
+$`|\varphi|^2 |b|^2 + ((12 |\varphi|^2 - 1) / 8) |\psi|^2` up to a cross term bounded by
+$`|\nabla_1 \alpha| \, |y|^2`. When $`|\alpha| \to 1` and $`\nabla_1 \alpha \to 0` at infinity, the
+potential therefore tends to the vacuum mass $`1 / 4`. For every $`a < 1 / 4` this gives a Gårding
+inequality with a compact remainder
+({forward}`TauCeti.Vortex.exists_integral_gaugeFixedGradientDensity_add_mul_integral_norm_sq_le`):
 
-`∫ (|∇b|² + |∇_a ψ|²) + a ∫ |y|² ≤ ∫ |L_x y|² + K ∫_{|z| ≤ R} |y|²`.
+$`\int (|\nabla b|^2 + |\nabla_a \psi|^2) + a \int |y|^2 \le \int |L_x y|^2 + K \int_{|z| \le R} |y|^2`.
 
-Without asymptotic hypotheses, the same pointwise bound for the potential gives a Gårding
-inequality on a disc (`TauCeti.Vortex.exists_integral_norm_fderiv_sq_le`): for variations `u`
+Without asymptotic hypotheses, the same pointwise bound for the potential gives a Gårding inequality
+on a disc ({forward}`TauCeti.Vortex.exists_integral_norm_fderiv_sq_le`): for variations $`u`
 supported in a fixed closed disc, on whose support the vortex equation holds,
-`∫ |Du|² ≤ C (∫ |L_x u|² + ∫ |u|²)`.
+$`\int |Du|^2 \le C \left(\int |L_x u|^2 + \int |u|^2\right)`.
 
-For variations vanishing on the disc of radius `R` it gives the exterior bound
-`TauCeti.Vortex.exists_exterior_integral_norm_sq_gaugeFixedOperator_ge`, and in addition it
-controls the covariant gradient of the variation, which bounds the flat gradient up to the term
-`2 (A₁² + A₂²) ‖y‖²` given by the connection coefficients of the field
-(`TauCeti.Vortex.sum_norm_gradient_sq_le`).
-Combined with the compactness of `H¹ → L²` on the disc, an estimate of this form gives
-finite-dimensionality of the kernel and closedness of the range of `L_x` on the completed spaces.
-The radius and the constant depend on the vortex and on `a`. These are classical test-field
-estimates; no completed Fredholm realization is constructed here.
+For variations vanishing on the disc of radius $`R` it gives the exterior bound
+{name (scope := "TauCeti.Analysis.PDE.Vortex.ExteriorEstimate")}`TauCeti.Vortex.exists_exterior_integral_norm_sq_gaugeFixedOperator_ge`,
+and in addition it controls the covariant gradient of the variation, which bounds the flat gradient
+up to the term $`2 (A_1^2 + A_2^2) \|y\|^2` given by the connection coefficients of the field
+({forward}`TauCeti.Vortex.sum_norm_gradient_sq_le`). Combined with the compactness of $`H^1 \to L^2`
+on the disc, an estimate of this form gives finite-dimensionality of the kernel and closedness of
+the range of $`L_x` on the completed spaces. The radius and the constant depend on the vortex and on
+$`a`. These are classical test-field estimates; no completed Fredholm realization is constructed
+here.
 
 ## References
 
-* A. Jaffe and C. H. Taubes, *Vortices and Monopoles*, Progress in Physics 2, Birkhäuser, 1980.
-* E. J. Weinberg, *Multivortex solutions of the Ginzburg–Landau equations*, Phys. Rev. D 19
+* A. Jaffe and C. H. Taubes, _Vortices and Monopoles_, Progress in Physics 2, Birkhäuser, 1980.
+* E. J. Weinberg, _Multivortex solutions of the Ginzburg–Landau equations_, Phys. Rev. D 19
   (1979), 3008–3012.
-* C. H. Taubes, *Arbitrary N-vortex solutions to the first order Ginzburg–Landau equations*,
+* C. H. Taubes, _Arbitrary N-vortex solutions to the first order Ginzburg–Landau equations_,
   Comm. Math. Phys. 72 (1980), 277–292.
 -/
 
@@ -94,11 +104,13 @@ namespace TauCeti.Vortex
 open Complex MeasureTheory Filter Metric
 open scoped Topology Gradient
 
-/-- The covariant gradient density `|∇b|² + |∇_a ψ|²` of a variation `y = (b₁, b₂, p, q)` at the
-field `x`, where `ψ = p + i q` is differentiated with the connection `a = i (A₁ ds + A₂ dt)` of
-`x`: along the coordinate frame `(∂₁, ∂₂) = (1, i)`,
-`∇_j ψ = (∂_j p - A_j q) + i (∂_j q + A_j p)`. Since `ψ = δα / 2`, this is
-`|∇b|² + |∇_a δα|² / 4`, the gradient for the coefficient metric of variations. -/
+/-- The covariant gradient density $`|\nabla b|^2 + |\nabla_a \psi|^2` of a variation
+$`y = (b_1, b_2, p, q)` at the field {lean}`x`, where $`\psi = p + i q` is differentiated with the
+connection $`a = i (A_1 \, ds + A_2 \, dt)` of {lean}`x`: along the coordinate frame
+$`(\partial_1, \partial_2) = (1, i)`,
+$`\nabla_j \psi = (\partial_j p - A_j q) + i (\partial_j q + A_j p)`. Since
+$`\psi = \delta\alpha / 2`, this is $`|\nabla b|^2 + |\nabla_a \delta\alpha|^2 / 4`, the gradient
+for the coefficient metric of variations. -/
 def gaugeFixedGradientDensity (x y : ℂ → EuclideanSpace ℝ (Fin 4)) (z : ℂ) : ℝ :=
   fderiv ℝ (fun w ↦ y w 0) z 1 ^ 2 + fderiv ℝ (fun w ↦ y w 0) z I ^ 2 +
     fderiv ℝ (fun w ↦ y w 1) z 1 ^ 2 + fderiv ℝ (fun w ↦ y w 1) z I ^ 2 +
@@ -107,13 +119,14 @@ def gaugeFixedGradientDensity (x y : ℂ → EuclideanSpace ℝ (Fin 4)) (z : �
     (fderiv ℝ (fun w ↦ y w 2) z I - x z 1 * y z 3) ^ 2 +
     (fderiv ℝ (fun w ↦ y w 3) z I + x z 1 * y z 2) ^ 2
 
-/-- The zeroth-order potential of `L_x* L_x` at the field `x`, evaluated on the value
-`v = (b₁, b₂, p, q)` of a variation: with `φ = α / 2`, `ψ = p + i q`, the curvature coefficient
-`κ = curvature x z` and `∂_a α = ∇₁ α - i ∇₂ α`,
+/-- The zeroth-order potential of $`L_x^* L_x` at the field {lean}`x`, evaluated on the value
+$`v = (b_1, b_2, p, q)` of a variation: with $`\varphi = \alpha / 2`, $`\psi = p + i q`, the
+curvature coefficient {forward_lean}`κ = curvature x z` and
+$`\partial_a \alpha = \nabla_1 \alpha - i \nabla_2 \alpha`,
 
-`V_x(v) = |φ|² |v|² + κ |ψ|² + Im ((b₁ + i b₂) conj ψ ∂_a α)`.
+$`V_x(v) = |\varphi|^2 |v|^2 + \kappa |\psi|^2 + \operatorname{Im}((b_1 + i b_2) \operatorname{conj}(\psi) \partial_a \alpha)`.
 
-See `integral_norm_sq_gaugeFixedOperator`. -/
+See {forward}`integral_norm_sq_gaugeFixedOperator`. -/
 def gaugeFixedPotential (x : ℂ → EuclideanSpace ℝ (Fin 4)) (z : ℂ)
     (v : EuclideanSpace ℝ (Fin 4)) : ℝ :=
   (x z 2 ^ 2 + x z 3 ^ 2) * ‖v‖ ^ 2 + curvature x z * (v 2 ^ 2 + v 3 ^ 2) +
@@ -146,9 +159,9 @@ theorem gaugeFixedGradientDensity_nonneg (x y : ℂ → EuclideanSpace ℝ (Fin 
   rw [gaugeFixedGradientDensity_def]
   positivity
 
-/-- The covariant gradient density controls the flat gradient of a variation `y`, up to the term
-`2 (A₁² + A₂²) ‖y z‖²` given by the connection coefficients of the field, where
-`a = i (A₁ ds + A₂ dt)`. -/
+/-- The covariant gradient density controls the flat gradient of a variation {lean}`y`, up to the
+term $`2 (A_1^2 + A_2^2) \|y(z)\|^2` given by the connection coefficients of the field, where
+$`a = i (A_1 \, ds + A_2 \, dt)`. -/
 theorem sum_norm_gradient_sq_le (x y : ℂ → EuclideanSpace ℝ (Fin 4)) (z : ℂ) :
     ∑ j : Fin 4, ‖∇ (fun w ↦ y w j) z‖ ^ 2 ≤
       2 * gaugeFixedGradientDensity x y z + 2 * (x z 0 ^ 2 + x z 1 ^ 2) * ‖y z‖ ^ 2 := by
@@ -161,9 +174,10 @@ theorem sum_norm_gradient_sq_le (x y : ℂ → EuclideanSpace ℝ (Fin 4)) (z : 
     mul_nonneg (add_nonneg (sq_nonneg (x z 0)) (sq_nonneg (x z 1)))
       (add_nonneg (sq_nonneg (y z 0)) (sq_nonneg (y z 1)))]
 
-/-- The squared derivative of a variation is controlled by its covariant gradient density and
-the connection coefficients of the field:
-`|Dy|² ≤ 4 (|∇b|² + |∇_a ψ|²) + 4 (A₁² + A₂²) |y|²`, where `a = i (A₁ ds + A₂ dt)`. -/
+/-- The squared derivative of a variation is controlled by its covariant gradient density and the
+connection coefficients of the field:
+$`|Dy|^2 \le 4 (|\nabla b|^2 + |\nabla_a \psi|^2) + 4 (A_1^2 + A_2^2) |y|^2`, where
+$`a = i (A_1 \, ds + A_2 \, dt)`. -/
 theorem norm_fderiv_sq_le_gaugeFixedGradientDensity_add (x y : ℂ → EuclideanSpace ℝ (Fin 4))
     (z : ℂ) :
     ‖fderiv ℝ y z‖ ^ 2 ≤
@@ -204,10 +218,10 @@ private theorem gaugeFixedPotential_eq {z : ℂ} (hx : DifferentiableAt ℝ x z)
     h1r, h1i, hIr, hIi]
   ring
 
-/-- The remainder in the pointwise Weitzenböck identity: twice the sum of the Jacobian
-determinants of `(b₁, b₂)` and of `(q, p)`, plus the divergence `∂₁ W₁ + ∂₂ W₂` of a current that
-is linear in the field and quadratic in the variation. It integrates to zero against compactly
-supported variations (`integral_weitzenbockRemainder`). -/
+/-- The remainder in the pointwise Weitzenböck identity: twice the sum of the Jacobian determinants
+of $`(b_1, b_2)` and of $`(q, p)`, plus the divergence $`\partial_1 W_1 + \partial_2 W_2` of a
+current that is linear in the field and quadratic in the variation. It integrates to zero against
+compactly supported variations ({forward}`TauCeti.Vortex.integral_weitzenbockRemainder`). -/
 private def weitzenbockRemainder (x y : ℂ → EuclideanSpace ℝ (Fin 4)) (z : ℂ) : ℝ :=
   2 * (fderiv ℝ (fun w ↦ y w 0) z 1 * fderiv ℝ (fun w ↦ y w 1) z I -
       fderiv ℝ (fun w ↦ y w 1) z 1 * fderiv ℝ (fun w ↦ y w 0) z I +
@@ -218,8 +232,8 @@ private def weitzenbockRemainder (x y : ℂ → EuclideanSpace ℝ (Fin 4)) (z :
   fderiv ℝ (fun w ↦ 2 * y w 1 * (x w 2 * y w 3 - x w 3 * y w 2) +
       2 * y w 0 * (x w 2 * y w 2 + x w 3 * y w 3) + x w 0 * (y w 2 ^ 2 + y w 3 ^ 2)) z I
 
-/-- **The pointwise Weitzenböck identity for `L_x* L_x`.** The squared norm of `L_x y` is the
-covariant gradient density plus the potential, up to the remainder `weitzenbockRemainder`. -/
+/-- *The pointwise Weitzenböck identity for $`L_x^* L_x`.* The squared norm of $`L_x y` is the
+covariant gradient density plus the potential, up to the remainder {name}`weitzenbockRemainder`. -/
 private theorem norm_sq_gaugeFixedOperator_eq {z : ℂ} (hx : DifferentiableAt ℝ x z)
     (hy : DifferentiableAt ℝ y z) :
     ‖gaugeFixedOperator x y z‖ ^ 2 = gaugeFixedGradientDensity x y z +
@@ -233,8 +247,9 @@ private theorem norm_sq_gaugeFixedOperator_eq {z : ℂ} (hx : DifferentiableAt �
 
 /-! ### The integrated identity -/
 
-/-- The alternating form `(u, v) ↦ u₀ v₁ - u₁ v₀ + u₃ v₂ - u₂ v₃`. Its values on the two partial
-derivatives of a variation are the Jacobian determinants of `(b₁, b₂)` and of `(q, p)`. -/
+/-- The alternating form $`(u, v) \mapsto u_0 v_1 - u_1 v_0 + u_3 v_2 - u_2 v_3`. Its values on the
+two partial derivatives of a variation are the Jacobian determinants of $`(b_1, b_2)` and of
+$`(q, p)`. -/
 private def jacobianForm : LinearMap.BilinForm ℝ (EuclideanSpace ℝ (Fin 4)) :=
   LinearMap.mk₂ ℝ (fun u v ↦ u 0 * v 1 - u 1 * v 0 + u 3 * v 2 - u 2 * v 3)
     (fun _ _ _ ↦ by simp only [PiLp.add_apply]; ring)
@@ -257,7 +272,7 @@ theorem integrable_gaugeFixedPotential (hx : ContDiff ℝ 1 x) (hy : Continuous 
     (hyc.mono' <| Function.support_subset_iff'.2 fun z hz ↦ ?_)
   simp [image_eq_zero_of_notMem_tsupport hz]
 
-/-- The covariant gradient density of a compactly supported `C¹` variation is integrable. -/
+/-- The covariant gradient density of a compactly supported $`C^1` variation is integrable. -/
 theorem integrable_gaugeFixedGradientDensity (hx : Continuous x) (hy : ContDiff ℝ 1 y)
     (hyc : HasCompactSupport y) : Integrable (gaugeFixedGradientDensity x y) μ := by
   have := hy.continuous
@@ -268,9 +283,10 @@ theorem integrable_gaugeFixedGradientDensity (hx : Continuous x) (hy : ContDiff 
   · simp [gaugeFixedGradientDensity_def, (hy.differentiable one_ne_zero z).fderiv_piLp_apply,
       fderiv_of_notMem_tsupport ℝ hz, image_eq_zero_of_notMem_tsupport hz]
 
-/-- The integrated form of `norm_fderiv_sq_le_gaugeFixedGradientDensity_add`: if the connection
-coefficients of `x` satisfy `A₁² + A₂² ≤ M` wherever the compactly supported `C¹` variation `y`
-is nonzero, then `∫ |Dy|² ≤ 4 ∫ (|∇b|² + |∇_a ψ|²) + 4 M ∫ |y|²`. -/
+/-- The integrated form of {name}`norm_fderiv_sq_le_gaugeFixedGradientDensity_add`: if the
+connection coefficients of {lean}`x` satisfy $`A_1^2 + A_2^2 \le M` wherever the compactly supported
+$`C^1` variation {lean}`y` is nonzero, then
+$`\int |Dy|^2 \le 4 \int (|\nabla b|^2 + |\nabla_a \psi|^2) + 4 M \int |y|^2`. -/
 theorem integral_norm_fderiv_sq_le_gaugeFixedGradientDensity_add (hx : Continuous x)
     (hy : ContDiff ℝ 1 y) (hyc : HasCompactSupport y) {M : ℝ}
     (hM : ∀ z, y z ≠ 0 → x z 0 ^ 2 + x z 1 ^ 2 ≤ M) :
@@ -288,7 +304,7 @@ theorem integral_norm_fderiv_sq_le_gaugeFixedGradientDensity_add (hx : Continuou
   · gcongr
     exact hM z hz
 
-/-- The Jacobian form of the two partial derivatives of a compactly supported `C¹` variation is
+/-- The Jacobian form of the two partial derivatives of a compactly supported $`C^1` variation is
 integrable. -/
 private theorem integrable_jacobianForm_fderiv (hy : ContDiff ℝ 1 y) (hyc : HasCompactSupport y) :
     Integrable (fun z ↦ jacobianForm (fderiv ℝ y z 1) (fderiv ℝ y z I)) μ := by
@@ -299,8 +315,8 @@ private theorem integrable_jacobianForm_fderiv (hy : ContDiff ℝ 1 y) (hyc : Ha
     fun_prop
   · simp [jacobianForm, fderiv_of_notMem_tsupport ℝ hz]
 
-/-- The remainder of the pointwise Weitzenböck identity is integrable and integrates to zero:
-the Jacobian determinants by `integral_bilinForm_fderiv_apply_eq_zero_of_isAlt`, the divergence
+/-- The remainder of the pointwise Weitzenböck identity is integrable and integrates to zero: the
+Jacobian determinants by {name}`integral_bilinForm_fderiv_apply_eq_zero_of_isAlt`, the divergence
 because its current is compactly supported. -/
 private theorem integral_weitzenbockRemainder (hx : ContDiff ℝ 1 x) (hy : ContDiff ℝ 2 y)
     (hyc : HasCompactSupport y) :
@@ -347,11 +363,11 @@ private theorem integral_weitzenbockRemainder (hx : ContDiff ℝ 1 x) (hy : Cont
     integral_fderiv_apply_eq_zero_of_hasCompactSupport hW₂d hW₂c]
   simp
 
-/-- **The Weitzenböck formula for `L_x* L_x`.** For a `C¹` field `x` and a compactly supported
-`C²` variation `y`,
-`∫ |L_x y|² = ∫ (|∇b|² + |∇_a ψ|²) + ∫ V_x(y)`,
-with the covariant gradient density `gaugeFixedGradientDensity` and the potential
-`gaugeFixedPotential`. No vortex equation is assumed. -/
+/-- *The Weitzenböck formula for $`L_x^* L_x`.* For a $`C^1` field {lean}`x` and a compactly
+supported $`C^2` variation {lean}`y`,
+$`\int |L_x y|^2 = \int (|\nabla b|^2 + |\nabla_a \psi|^2) + \int V_x(y)`, with the covariant
+gradient density {name}`gaugeFixedGradientDensity` and the potential {name}`gaugeFixedPotential`. No
+vortex equation is assumed. -/
 theorem integral_norm_sq_gaugeFixedOperator (hx : ContDiff ℝ 1 x) (hy : ContDiff ℝ 2 y)
     (hyc : HasCompactSupport y) :
     ∫ z, ‖gaugeFixedOperator x y z‖ ^ 2 ∂μ =
@@ -369,9 +385,9 @@ theorem integral_norm_sq_gaugeFixedOperator (hx : ContDiff ℝ 1 x) (hy : ContDi
 /-! ### The potential at a vortex -/
 
 /-- The elementary inequality behind the lower bound for the potential at a vortex: with
-`s = |φ|²`, `n = |c|` and `B = |b|²`, `P = |ψ|²`, the potential
-`s (B + P) - (1 - 4 s) P / 8 + 2 Im ((b₁ + i b₂) conj ψ c)` is at least
-`(min s ((12 s - 1) / 8) - n) (B + P)`. -/
+$`s = |\varphi|^2`, $`n = |c|` and $`B = |b|^2`, $`P = |\psi|^2`, the potential
+$`s (B + P) - (1 - 4 s) P / 8 + 2 \operatorname{Im}((b_1 + i b_2) \operatorname{conj}(\psi) c)` is
+at least $`(\min(s, (12 s - 1) / 8) - n) (B + P)`. -/
 private theorem min_sub_mul_le_potential {s cr ci n v₀ v₁ v₂ v₃ : ℝ} (hn : 0 ≤ n)
     (hn' : n ^ 2 = cr ^ 2 + ci ^ 2) :
     (min s ((12 * s - 1) / 8) - n) * (v₀ ^ 2 + v₁ ^ 2 + v₂ ^ 2 + v₃ ^ 2) ≤
@@ -397,9 +413,9 @@ private theorem min_sub_mul_le_potential {s cr ci n v₀ v₁ v₂ v₃ : ℝ} (
   rw [hBP]
   nlinarith
 
-/-- **The first-order part of `L_x*` controls the gradient.** For a compactly supported `C²`
-field `η`, `∫ ∑ⱼ |∇ηⱼ|² = ∫ |L₀* η|²`, where `L₀*` is the formal adjoint at the zero field, which
-has no zeroth-order part. -/
+/-- *The first-order part of $`L_x^*` controls the gradient.* For a compactly supported $`C^2` field
+{lean}`η`, $`\int \sum_j |\nabla \eta_j|^2 = \int |L_0^* \eta|^2`, where $`L_0^*` is the formal
+adjoint at the zero field, which has no zeroth-order part. -/
 theorem integral_sum_norm_gradient_sq_eq_integral_norm_sq_gaugeFixedAdjoint_zero
     {η : ℂ → EuclideanSpace ℝ (Fin 4)} (hη : ContDiff ℝ 2 η) (hηc : HasCompactSupport η) :
     ∫ z, ∑ j : Fin 4, ‖∇ (fun w ↦ η w j) z‖ ^ 2 ∂μ = ∫ z, ‖gaugeFixedAdjoint 0 η z‖ ^ 2 ∂μ := by
@@ -431,21 +447,23 @@ theorem integral_sum_norm_gradient_sq_eq_integral_norm_sq_gaugeFixedAdjoint_zero
   simp only [hP, integral_zero, add_zero, hG, hL] at h
   exact h.symm
 
-/-- The coefficient `min (|φ|², (12 |φ|² - 1) / 8) - |∇₁ α|` bounding the potential from below
-at a vortex (`vortexMass_mul_norm_sq_le_gaugeFixedPotential`). -/
+/-- The coefficient $`\min(|\varphi|^2, (12 |\varphi|^2 - 1) / 8) - |\nabla_1 \alpha|` bounding the
+potential from below at a vortex ({forward}`vortexMass_mul_norm_sq_le_gaugeFixedPotential`). -/
 def vortexMass (x : ℂ → EuclideanSpace ℝ (Fin 4)) (z : ℂ) : ℝ :=
   min (x z 2 ^ 2 + x z 3 ^ 2) ((12 * (x z 2 ^ 2 + x z 3 ^ 2) - 1) / 8) -
     ‖covariantDerivative x z 1‖
 
-/-- The defining formula of `vortexMass`. -/
+/-- The defining formula of {name}`vortexMass`. -/
 theorem vortexMass_def (x : ℂ → EuclideanSpace ℝ (Fin 4)) (z : ℂ) :
     vortexMass x z =
       min (x z 2 ^ 2 + x z 3 ^ 2) ((12 * (x z 2 ^ 2 + x z 3 ^ 2) - 1) / 8) -
         ‖covariantDerivative x z 1‖ :=
   (rfl)
 
-/-- At a point where the vortex equation holds, `κ = -(1 - |α|²) / 8` and `∂bar_a α = 0`, so the
-potential is `|φ|² |b|² + (3 |φ|² / 2 - 1 / 8) |ψ|²` plus a coupling through `∇₁ α` alone. -/
+/-- At a point where the vortex equation holds, $`\kappa = -(1 - |\alpha|^2) / 8` and
+$`\bar\partial_a \alpha = 0`, so the potential is
+$`|\varphi|^2 |b|^2 + (3 |\varphi|^2 / 2 - 1 / 8) |\psi|^2` plus a coupling through
+$`\nabla_1 \alpha` alone. -/
 theorem gaugeFixedPotential_eq_of_equation_eq_zero {z : ℂ} (hx : DifferentiableAt ℝ x z)
     (hsol : equation x z = 0) (v : EuclideanSpace ℝ (Fin 4)) :
     gaugeFixedPotential x z v =
@@ -468,7 +486,7 @@ theorem gaugeFixedPotential_eq_of_equation_eq_zero {z : ℂ} (hx : Differentiabl
     2 * (v 0 * v 2 + v 1 * v 3) * he2
 
 /-- At a point where the vortex equation holds, the potential is bounded below by
-`min (|φ|², (12 |φ|² - 1) / 8) - |∇₁ α|` times `|v|²`. -/
+$`\min(|\varphi|^2, (12 |\varphi|^2 - 1) / 8) - |\nabla_1 \alpha|` times $`|v|^2`. -/
 theorem vortexMass_mul_norm_sq_le_gaugeFixedPotential {z : ℂ}
     (hx : DifferentiableAt ℝ x z) (hsol : equation x z = 0) (v : EuclideanSpace ℝ (Fin 4)) :
     vortexMass x z * ‖v‖ ^ 2 ≤ gaugeFixedPotential x z v := by
@@ -483,8 +501,8 @@ theorem vortexMass_mul_norm_sq_le_gaugeFixedPotential {z : ℂ}
 
 /-! ### The Gårding inequality at a vortex -/
 
-/-- When `|α| → 1` and `∇₁ α → 0`, the coefficient `vortexMass` exceeds any `a < 1 / 4` off a
-closed disc, on which it is bounded below. -/
+/-- When $`|\alpha| \to 1` and $`\nabla_1 \alpha \to 0`, the coefficient {name}`vortexMass` exceeds
+any $`a < 1 / 4` off a closed disc, on which it is bounded below. -/
 private theorem exists_lt_vortexMass (hx : ContDiff ℝ 1 x)
     (hlim : Tendsto (fun z ↦ 4 * (x z 2 ^ 2 + x z 3 ^ 2)) (cocompact ℂ) (𝓝 1))
     (hcov : Tendsto (fun z ↦ covariantDerivative x z 1) (cocompact ℂ) (𝓝 0))
@@ -513,11 +531,13 @@ private theorem exists_lt_vortexMass (hx : ContDiff ℝ 1 x)
   simp only [mem_closedBall, dist_zero_right, not_le] at hz
   exact (le_max_left R 1).trans hz.le
 
-/-- **The Gårding inequality for the gauge-fixed operator at a vortex.** Let `x` be a `C¹`
-solution of the vortex equation on the whole plane with `|α| → 1` and `∇₁ α → 0` at infinity.
-For every `a < 1 / 4` there are a radius `R > 0` and a constant `K`, depending only on the vortex
-and on `a`, such that every compactly supported `C²` variation `y` satisfies
-`∫ (|∇b|² + |∇_a ψ|²) + a ∫ |y|² ≤ ∫ |L_x y|² + K ∫_{|z| ≤ R} |y|²`. -/
+/-- *The Gårding inequality for the gauge-fixed operator at a vortex.* Let {lean}`x` be a $`C^1`
+solution of the vortex equation on the whole plane with $`|\alpha| \to 1` and
+$`\nabla_1 \alpha \to 0` at infinity. For every $`a < 1 / 4` there are a radius $`R > 0` and a
+constant $`K`, depending only on the vortex and on {lean}`a`, such that every compactly supported
+$`C^2` variation $`y` satisfies
+$`\int (|\nabla b|^2 + |\nabla_a \psi|^2) + a \int |y|^2 \le \int |L_x y|^2 + K \int_{|z| \le R} |y|^2`.
+-/
 theorem exists_integral_gaugeFixedGradientDensity_add_mul_integral_norm_sq_le
     (hx : ContDiff ℝ 1 x) (hsol : ∀ z, equation x z = 0)
     (hlim : Tendsto (fun z ↦ 4 * (x z 2 ^ 2 + x z 3 ^ 2)) (cocompact ℂ) (𝓝 1))
@@ -554,13 +574,13 @@ theorem exists_integral_gaugeFixedGradientDensity_add_mul_integral_norm_sq_le
 
 /-! ### The Gårding inequality on a disc -/
 
-/-- The integrand of the energy identity `integral_norm_sq_gaugeFixedOperator`: the covariant
-gradient density of `u` plus the zeroth-order potential. -/
+/-- The integrand of the energy identity {name}`integral_norm_sq_gaugeFixedOperator`: the covariant
+gradient density of {lean}`u` plus the zeroth-order potential. -/
 private def energyIntegrand (x u : ℂ → EuclideanSpace ℝ (Fin 4)) (z : ℂ) : ℝ :=
   gaugeFixedGradientDensity x u z + gaugeFixedPotential x z (u z)
 
-/-- Where the vortex equation holds or the value `v` of a variation vanishes, the potential is
-at least `-(1 / 8 + |∇₁ α|) |v|²`. -/
+/-- Where the vortex equation holds or the value {lean}`v` of a variation vanishes, the potential is
+at least $`-(1 / 8 + |\nabla_1 \alpha|) |v|^2`. -/
 theorem neg_mul_norm_sq_le_gaugeFixedPotential {z : ℂ} (hx : DifferentiableAt ℝ x z)
     {v : EuclideanSpace ℝ (Fin 4)} (hsol : v ≠ 0 → equation x z = 0) :
     -(1 / 8 + ‖covariantDerivative x z 1‖) * ‖v‖ ^ 2 ≤ gaugeFixedPotential x z v := by
@@ -574,10 +594,10 @@ theorem neg_mul_norm_sq_le_gaugeFixedPotential {z : ℂ} (hx : DifferentiableAt 
   rw [vortexMass_def]
   linarith
 
-/-- **The Gårding inequality for the gauge-fixed vortex operator on a disc.** For a `C¹` field `x`
-and a radius `r`, there is a constant `C` such that every `C²` variation `u` vanishing outside the
-closed disc of radius `r`, on whose support the vortex equation holds, satisfies
-`∫ |Du|² ≤ C (∫ |L_x u|² + ∫ |u|²)`. -/
+/-- *The Gårding inequality for the gauge-fixed vortex operator on a disc.* For a $`C^1` field
+{lean}`x` and a radius {lean}`r`, there is a constant $`C` such that every $`C^2` variation $`u`
+vanishing outside the closed disc of radius {lean}`r`, on whose support the vortex equation holds,
+satisfies $`\int |Du|^2 \le C \left(\int |L_x u|^2 + \int |u|^2\right)`. -/
 theorem exists_integral_norm_fderiv_sq_le (hx : ContDiff ℝ 1 x) (r : ℝ) :
     ∃ C, ∀ u : ℂ → EuclideanSpace ℝ (Fin 4), ContDiff ℝ 2 u → (∀ z, r < ‖z‖ → u z = 0) →
       (∀ z, u z ≠ 0 → equation x z = 0) →

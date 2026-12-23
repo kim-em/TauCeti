@@ -9,45 +9,49 @@ public import TauCeti.Analysis.PDE.Yamabe.Bubble.SobolevQuotient
 import TauCeti.Algebra.Order.Field.Basic
 import TauCeti.Analysis.Calculus.BumpFunction.Cutoff
 import TauCeti.Analysis.PDE.Yamabe.Bubble.Decay
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Compactly supported Yamabe bubbles
 
-Let `U_t = U_{t,b}` be the Euclidean Yamabe bubble of scale `t` centred at `b` in dimension
-`n > 2`, and let `χ` be a cutoff with values in `[-1, 1]` that equals one on the ball of radius `r`
-about `b`. This file bounds the errors made by replacing `U_t` with `χ U_t`, with their sharp
-orders in the scale and explicit constants, for every `t > 0`:
+Let $`U_t = U_{t,b}` be the Euclidean Yamabe bubble of scale $`t` centred at $`b` in dimension
+$`n > 2`, and let $`\chi` be a cutoff with values in $`[-1, 1]` that equals one on the ball of
+radius $`r` about $`b`. This file bounds the errors made by replacing $`U_t` with $`\chi U_t`, with
+their sharp orders in the scale and explicit constants, for every $`t > 0`:
 
-* the critical mass satisfies `0 ≤ |Sⁿ| - ∫ |χ U_t| ^ pₙ ≤ (2 t / r) ^ n |Sⁿ|`;
-* for compactly supported `C¹` cutoffs, the Dirichlet energy changes by at most
-  `(2 t / r) ^ (n - 2) K`, where `K` depends only on `χ` and the bubble of scale `r`.
+* the critical mass satisfies $`0 \le |S^n| - \int |\chi U_t|^{p_n} \le (2 t / r)^n |S^n|`;
+* for compactly supported $`C^1` cutoffs, the Dirichlet energy changes by at most
+  $`(2 t / r)^{n - 2} K`, where $`K` depends only on $`\chi` and the bubble of scale $`r`.
 
-Consequently the Euclidean Sobolev quotient of `χ U_t` is `Y(Sⁿ) + O(t ^ (n - 2))` as `t → 0⁺`.
-These are the cutoff errors in the test-function estimates for the Yamabe invariant: the term of
-order `t ^ (n - 2)` is negligible against the curvature correction of order `t ⁴` in dimension
-`n ≥ 7`, and comparable to it in dimension six.
+Consequently the Euclidean Sobolev quotient of $`\chi U_t` is $`Y(S^n) + O(t^{n - 2})` as
+$`t \to 0^+`. These are the cutoff errors in the test-function estimates for the Yamabe invariant:
+the term of order $`t^{n - 2}` is negligible against the curvature correction of order $`t^4` in
+dimension $`n \ge 7`, and comparable to it in dimension six.
 
-All bounds come from comparing, outside the ball of radius `r`, the bubble of scale `t` with the
-bubble of scale `r` (`TauCeti.Yamabe.bubble_rpow_criticalExponent_le_mul_of_le_norm_sub` and its
-companions), so that no radial integration is needed beyond the exact values of the critical mass
-and energy of a bubble.
+All bounds come from comparing, outside the ball of radius $`r`, the bubble of scale $`t` with the
+bubble of scale $`r` ({name}`TauCeti.Yamabe.bubble_rpow_criticalExponent_le_mul_of_le_norm_sub` and
+its companions), so that no radial integration is needed beyond the exact values of the critical
+mass and energy of a bubble.
 
 Every nonempty open set contains a nonnegative smooth compactly supported test function with
-positive critical mass and quotient below `Y(Sⁿ) + ε` for any `ε > 0`, as proved by
-`TauCeti.Yamabe.exists_contDiff_hasCompactSupport_sobolev_quotient_lt`. No comparison with a
-curved metric or manifold Yamabe invariant is asserted.
+positive critical mass and quotient below $`Y(S^n) + \varepsilon` for any $`\varepsilon > 0`, as
+proved by {forward}`TauCeti.Yamabe.exists_contDiff_hasCompactSupport_sobolev_quotient_lt`. No
+comparison with a curved metric or manifold Yamabe invariant is asserted.
 
 ## Main declarations
 
-* `TauCeti.Yamabe.abs_integral_cutoff_bubble_rpow_criticalExponent_sub_roundSphereVolume_le`:
+* {forward}`TauCeti.Yamabe.abs_integral_cutoff_bubble_rpow_criticalExponent_sub_roundSphereVolume_le`:
   the critical mass error.
-* `TauCeti.Yamabe.abs_integral_norm_fderiv_cutoff_bubble_sq_sub_le`: the Dirichlet energy error.
-* `TauCeti.Yamabe.isBigO_cutoff_bubble_sobolev_quotient_sub_sphereYamabeConstant`: the Sobolev
-  quotient of a cutoff bubble is `Y(Sⁿ) + O(t ^ (n - 2))`.
+* {forward}`TauCeti.Yamabe.abs_integral_norm_fderiv_cutoff_bubble_sq_sub_le`: the Dirichlet energy
+  error.
+* {forward}`TauCeti.Yamabe.isBigO_cutoff_bubble_sobolev_quotient_sub_sphereYamabeConstant`: the
+  Sobolev quotient of a cutoff bubble is $`Y(S^n) + O(t^{n - 2})`.
 
 ## References
 
-* J. M. Lee and T. H. Parker, *The Yamabe problem*, Bull. Amer. Math. Soc. 17 (1987), §3 and §6.
+* J. M. Lee and T. H. Parker, _The Yamabe problem_, Bull. Amer. Math. Soc. 17 (1987), §3 and §6.
 * T. Aubin, *Équations différentielles non linéaires et problème de Yamabe concernant la courbure
   scalaire*, J. Math. Pures Appl. 55 (1976), 269–296.
 -/
@@ -72,8 +76,8 @@ private lemma abs_mul_bubble_rpow_criticalExponent (c : ℝ) {t : ℝ} (ht : 0 <
 
 /-! ### The critical mass -/
 
-/-- Multiplying a bubble by a function with values in `[-1, 1]` does not increase its critical
-mass, which is the area `|Sⁿ|` of the round sphere. -/
+/-- Multiplying a bubble by a function with values in $`[-1, 1]` does not increase its critical
+mass, which is the area $`|S^n|` of the round sphere. -/
 theorem integral_cutoff_bubble_rpow_criticalExponent_le_roundSphereVolume (hn : 2 < finrank ℝ E)
     {χ : E → ℝ} (hχ : ∀ x, |χ x| ≤ 1) {t : ℝ} (ht : 0 < t) (b : E) :
     ∫ x, |χ x * bubble t b x| ^ criticalExponent (finrank ℝ E) ≤
@@ -86,9 +90,9 @@ theorem integral_cutoff_bubble_rpow_criticalExponent_le_roundSphereVolume (hn : 
   exact mul_le_of_le_one_left (Real.rpow_nonneg (bubble_pos ht b x).le _)
     (Real.rpow_le_one (abs_nonneg _) (hχ x) (criticalExponent_pos hn).le)
 
-/-- The critical mass lost by multiplying a bubble of scale `t` by a measurable cutoff with values
-in `[-1, 1]` that equals one on the ball of radius `r` about its centre is at most
-`(2 t / r) ^ n |Sⁿ|`, for every `t > 0`. -/
+/-- The critical mass lost by multiplying a bubble of scale {lean}`t` by a measurable cutoff with
+values in $`[-1, 1]` that equals one on the ball of radius {lean}`r` about its centre is at most
+$`(2 t / r)^n |S^n|`, for every $`t > 0`. -/
 theorem abs_integral_cutoff_bubble_rpow_criticalExponent_sub_roundSphereVolume_le
     (hn : 2 < finrank ℝ E) {χ : E → ℝ} (hχ : Measurable χ) (hχle : ∀ x, |χ x| ≤ 1) {b : E}
     {r : ℝ} (hr : 0 < r) (hχone : ∀ x ∈ ball b r, χ x = 1) {t : ℝ} (ht : 0 < t) :
@@ -125,7 +129,7 @@ theorem abs_integral_cutoff_bubble_rpow_criticalExponent_sub_roundSphereVolume_l
         sub_le_self _ (mul_nonneg (by positivity) (Real.rpow_nonneg (bubble_pos ht b x).le _))
       _ ≤ _ := bubble_rpow_criticalExponent_le_mul_of_le_norm_sub hn.ne' ht hr hx'
 
-/-- The critical mass of a bubble multiplied by a fixed measurable cutoff with values in `[-1, 1]`
+/-- The critical mass of a bubble multiplied by a fixed measurable cutoff with values in $`[-1, 1]`
 and equal to one near its centre converges to the area of the round sphere. -/
 theorem tendsto_integral_cutoff_bubble_rpow_criticalExponent (hn : 2 < finrank ℝ E)
     {χ : E → ℝ} (hχ : Measurable χ) (hχle : ∀ x, |χ x| ≤ 1)
@@ -149,8 +153,9 @@ theorem tendsto_integral_cutoff_bubble_rpow_criticalExponent (hn : 2 < finrank �
 /-! ### The Dirichlet energy -/
 
 omit [FiniteDimensional ℝ E] [MeasurableSpace E] [BorelSpace E] in
-/-- Outside the ball of radius `r`, the change of the squared differential of a bubble of scale `t`
-under a cutoff with values in `[-1, 1]` is controlled by the bubble of scale `r`. -/
+/-- Outside the ball of radius {lean}`r`, the change of the squared differential of a bubble of
+scale {lean}`t` under a cutoff with values in $`[-1, 1]` is controlled by the bubble of scale
+{lean}`r`. -/
 private lemma abs_norm_fderiv_cutoff_bubble_sq_sub_le (hn : 2 < finrank ℝ E) {χ : E → ℝ}
     {x : E} (hχ : DifferentiableAt ℝ χ x) (hχle : |χ x| ≤ 1) {b : E} {r t : ℝ} (hr : 0 < r)
     (ht : 0 < t) (hx : r ≤ ‖x - b‖) :
@@ -179,10 +184,10 @@ private lemma abs_norm_fderiv_cutoff_bubble_sq_sub_le (hn : 2 < finrank ℝ E) {
   rw [abs_le]
   constructor <;> nlinarith [sq_nonneg A, sq_nonneg B]
 
-/-- Multiplying a bubble of scale `t` by a compactly supported `C¹` cutoff `χ` with values in
-`[-1, 1]` that equals one on the ball of radius `r` about its centre changes its Dirichlet energy
-by at most `(2 t / r) ^ (n - 2) ∫ (12 ‖dU_r‖² + 2 ‖dχ‖² U_r²)`, for every `t > 0`. The constant
-depends only on the cutoff and the bubble `U_r` of scale `r`. -/
+/-- Multiplying a bubble of scale {lean}`t` by a compactly supported $`C^1` cutoff {lean}`χ` with
+values in $`[-1, 1]` that equals one on the ball of radius {lean}`r` about its centre changes its
+Dirichlet energy by at most $`(2 t / r)^{n - 2} \int (12 \|dU_r\|^2 + 2 \|d\chi\|^2 U_r^2)`, for
+every $`t > 0`. The constant depends only on the cutoff and the bubble $`U_r` of scale {lean}`r`. -/
 theorem abs_integral_norm_fderiv_cutoff_bubble_sq_sub_le (hn : 2 < finrank ℝ E) {χ : E → ℝ}
     (hχ : ContDiff ℝ 1 χ) (hχc : HasCompactSupport χ) (hχle : ∀ x, |χ x| ≤ 1) {b : E} {r : ℝ}
     (hr : 0 < r) (hχone : ∀ x ∈ ball b r, χ x = 1) {t : ℝ} (ht : 0 < t) :
@@ -221,9 +226,9 @@ theorem abs_integral_norm_fderiv_cutoff_bubble_sq_sub_le (hn : 2 < finrank ℝ E
   · exact abs_norm_fderiv_cutoff_bubble_sq_sub_le hn (hχ.differentiable_one x) (hχle x) hr ht
       (by simpa [mem_ball, dist_eq_norm, not_lt] using hx)
 
-/-- The conformal Dirichlet energy of a bubble multiplied by a fixed compactly supported `C¹`
-cutoff with values in `[-1, 1]` and equal to one near the centre converges to
-`n (n - 1) |Sⁿ|`, the conformal energy of an uncut bubble, in dimension `n > 2`. -/
+/-- The conformal Dirichlet energy of a bubble multiplied by a fixed compactly supported $`C^1`
+cutoff with values in $`[-1, 1]` and equal to one near the centre converges to
+$`n (n - 1) |S^n|`, the conformal energy of an uncut bubble, in dimension $`n > 2`. -/
 theorem tendsto_conformalCoefficient_mul_integral_norm_fderiv_cutoff_bubble_sq
     (hn : 2 < finrank ℝ E) {χ : E → ℝ} (hχ : ContDiff ℝ 1 χ)
     (hχc : HasCompactSupport χ) (hχle : ∀ x, |χ x| ≤ 1)
@@ -255,7 +260,7 @@ theorem tendsto_conformalCoefficient_mul_integral_norm_fderiv_cutoff_bubble_sq
 /-! ### The Sobolev quotient -/
 
 /-- The actual Euclidean Sobolev quotient of a fixed compact cutoff of the concentrating bubble
-converges to the Yamabe constant of the round sphere. The cutoff only needs to be `C¹`. -/
+converges to the Yamabe constant of the round sphere. The cutoff only needs to be $`C^1`. -/
 theorem tendsto_cutoff_bubble_sobolev_quotient (hn : 2 < finrank ℝ E)
     {χ : E → ℝ} (hχ : ContDiff ℝ 1 χ) (hχc : HasCompactSupport χ)
     (hχle : ∀ x, |χ x| ≤ 1)
@@ -276,8 +281,9 @@ theorem tendsto_cutoff_bubble_sobolev_quotient (hn : 2 < finrank ℝ E)
   simpa only [Pi.div_def, ← sphereYamabeConstant_eq_div]
     using hlim
 
-/-- Two-sided bounds for the power `2 / pₙ` of the critical mass of a cutoff bubble:
-`(1 - (2 t / r) ^ n) |Sⁿ| ^ (2 / pₙ) ≤ (∫ |χ U_t| ^ pₙ) ^ (2 / pₙ) ≤ |Sⁿ| ^ (2 / pₙ)`. -/
+/-- Two-sided bounds for the power $`2 / p_n` of the critical mass of a cutoff bubble:
+$`(1 - (2 t / r)^n) |S^n|^{2 / p_n} \le \left(\int |\chi U_t|^{p_n}\right)^{2 / p_n} \le |S^n|^{2 / p_n}`.
+-/
 private lemma cutoff_bubble_critical_norm_bounds (hn : 2 < finrank ℝ E) {χ : E → ℝ}
     (hχ : Measurable χ) (hχle : ∀ x, |χ x| ≤ 1) {b : E} {r : ℝ} (hr : 0 < r)
     (hχone : ∀ x ∈ ball b r, χ x = 1) {t : ℝ} (ht : 0 < t) (hs : (2 * t / r) ^ finrank ℝ E ≤ 1) :
@@ -311,10 +317,10 @@ private lemma cutoff_bubble_critical_norm_bounds (hn : 2 < finrank ℝ E) {χ : 
     _ = _ := (Real.mul_rpow hs0 hV.le).symm
     _ ≤ _ := Real.rpow_le_rpow (mul_nonneg hs0 hV.le) hlow hq0
 
-/-- The Euclidean Sobolev quotient `aₙ ∫ |∇(χ U_t)|² / ‖χ U_t‖_{pₙ}²` of a bubble of scale `t`
-multiplied by a fixed compactly supported `C¹` cutoff `χ` with values in `[-1, 1]`, equal to one
-near the centre, differs from the Yamabe constant `Y(Sⁿ)` of the round sphere by
-`O(t ^ (n - 2))` as `t → 0⁺`. -/
+/-- The Euclidean Sobolev quotient $`a_n \int |\nabla(\chi U_t)|^2 / \|\chi U_t\|_{p_n}^2` of a
+bubble of scale $`t` multiplied by a fixed compactly supported $`C^1` cutoff {lean}`χ` with values
+in $`[-1, 1]`, equal to one near the centre, differs from the Yamabe constant $`Y(S^n)` of the round
+sphere by $`O(t^{n - 2})` as $`t \to 0^+`. -/
 theorem isBigO_cutoff_bubble_sobolev_quotient_sub_sphereYamabeConstant (hn : 2 < finrank ℝ E)
     {χ : E → ℝ} (hχ : ContDiff ℝ 1 χ) (hχc : HasCompactSupport χ) (hχle : ∀ x, |χ x| ≤ 1)
     (b : E) (hχone : χ =ᶠ[𝓝 b] fun _ ↦ 1) :
@@ -369,10 +375,10 @@ theorem isBigO_cutoff_bubble_sobolev_quotient_sub_sphereYamabeConstant (hn : 2 <
       rw [hst]
       ring
 
-/-- Every nonempty open set in dimension greater than two contains a nonnegative smooth
-compactly supported test function with positive critical mass and Sobolev quotient less than
-`Y(Sⁿ) + ε`. Thus restricting to compactly supported smooth tests cannot improve the sphere
-constant in the Euclidean Sobolev inequality. -/
+/-- Every nonempty open set in dimension greater than two contains a nonnegative smooth compactly
+supported test function with positive critical mass and Sobolev quotient less than
+$`Y(S^n) + \varepsilon`. Thus restricting to compactly supported smooth tests cannot improve the
+sphere constant in the Euclidean Sobolev inequality. -/
 theorem exists_contDiff_hasCompactSupport_sobolev_quotient_lt (hn : 2 < finrank ℝ E)
     {Ω : Set E} (hΩ : IsOpen Ω) (hΩne : Ω.Nonempty) {ε : ℝ} (hε : 0 < ε) :
     ∃ u : E → ℝ, ContDiff ℝ ∞ u ∧ HasCompactSupport u ∧ tsupport u ⊆ Ω ∧

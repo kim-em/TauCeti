@@ -21,7 +21,8 @@ $`A_m^{k+1} = x_m + H^{k+1}(\mathbb{C})^4`
 ({name}`TauCeti.Vortex.SobolevFieldSpace.normalizedVortex`). For $`k \ge 2` the gauge-fixed operator
 at $`y_c`,
 
-$`L_c =` {name}`TauCeti.Vortex.realSobolevGaugeFixedOperator` applied to $`f`, $`m`, $`hk` and $`y_c - x_m`, of type $`(H^{k+1}_{\mathbb{R}})^4 \to H^k_{\mathbb{R}} \times (H^k_{\mathbb{R}})^3`,
+$`L_c =` {name}`TauCeti.Vortex.realSobolevGaugeFixedOperator` applied to $`f`, $`m`, $`hk` and
+$`y_c - x_m`, of type $`(H^{k+1}_{\mathbb{R}})^4 \to H^k_{\mathbb{R}} \times (H^k_{\mathbb{R}})^3`,
 
 is Fredholm and onto, with kernel of dimension $`2m`
 ({name}`TauCeti.Vortex.isFredholm_realSobolevGaugeFixedOperator`,
@@ -35,8 +36,9 @@ where $`\pi_c` is the projection onto $`\ker L_c` along the $`L^2`-orthogonal co
 the right inverse of $`L_c` with values in that complement
 ({name}`ContinuousLinearMap.orthogonalKerProjection`,
 {name}`ContinuousLinearMap.orthogonalRightInverse`). The $`L^2` pairing of real coordinates is read
-through the $`L^2` class of their field of continuous representatives in $`L^2(\mathbb{C}; \mathbb{R}^4)`, an injective
-bounded map ({name}`TauCeti.Vortex.continuousRepFieldLp`,
+through the $`L^2` class of their field of continuous representatives in
+$`L^2(\mathbb{C}; \mathbb{R}^4)`, an injective bounded map
+({name}`TauCeti.Vortex.continuousRepFieldLp`,
 {name}`TauCeti.Vortex.continuousRepFieldLp_injective`).
 
 This file proves that along any family of continuous vortices of $`A_m^{k+1}`, $`k \ge 2`, lying in
@@ -51,7 +53,8 @@ for every Sobolev order $`k \ge 2`
 In particular they and all their derivatives in $`c` are bounded over every compact window of
 divisors, its collision locus included. On the first rung $`H^1 \to L^2` of the scale the same
 statements are
-{name (scope := "TauCeti.Analysis.PDE.Vortex.Divisor.Smooth")}`TauCeti.Vortex.contDiff_orthogonalKerProjection_sobolevGaugeFixedOperator_polynomialVortexLp` and
+{name (scope := "TauCeti.Analysis.PDE.Vortex.Divisor.Smooth")}`TauCeti.Vortex.contDiff_orthogonalKerProjection_sobolevGaugeFixedOperator_polynomialVortexLp`
+and
 {name (scope := "TauCeti.Analysis.PDE.Vortex.Divisor.Smooth")}`TauCeti.Vortex.contDiff_orthogonalRightInverse_sobolevGaugeFixedOperator_polynomialVortexLp`.
 
 The proof composes three facts. The gauge-fixed operator depends analytically on the coordinates of
@@ -98,8 +101,8 @@ variable {f : ContDiffBump (0 : ℝ)} (hk : 2 ≤ k) {X : Type*} [NormedAddCommG
 include hx hmem hsol
 
 /-- *Smoothness of the kernel projections along a family of vortices on the Sobolev scale.* For
-$`k \ge 2`, along a family of continuous vortices $`x(p)` of $`A_m^{k+1}`, lying in $`A_m^j` for every
-$`j`, whose real coordinates are $`C^n` in the parameter $`p`, the projection of
+$`k \ge 2`, along a family of continuous vortices $`x(p)` of $`A_m^{k+1}`, lying in $`A_m^j` for
+every $`j`, whose real coordinates are $`C^n` in the parameter $`p`, the projection of
 $`(H^{k+1}_{\mathbb{R}})^4` onto the kernel of the gauge-fixed operator
 $`L_{x p} : (H^{k+1}_{\mathbb{R}})^4 \to H^k_{\mathbb{R}} \times (H^k_{\mathbb{R}})^3` along the
 $`L^2`-orthogonal complement of the kernel is a $`C^n` function of $`p`, in operator norm. -/
@@ -114,10 +117,11 @@ theorem contDiff_orthogonalKerProjection_realSobolevGaugeFixedOperator :
       (((contDiff_realSobolevGaugeFixedOperator hk).of_le le_top).comp hx).contDiffAt
 
 /-- *Smoothness of the right inverses along a family of vortices on the Sobolev scale.* For
-$`k \ge 2`, along a family of continuous vortices $`x(p)` of $`A_m^{k+1}`, lying in $`A_m^j` for every
-$`j`, whose real coordinates are $`C^n` in the parameter $`p`, the right inverse of the gauge-fixed
-operator $`L_{x p} : (H^{k+1}_{\mathbb{R}})^4 \to H^k_{\mathbb{R}} \times (H^k_{\mathbb{R}})^3` with
-values $`L^2`-orthogonal to its kernel is a $`C^n` function of $`p`, in operator norm. -/
+$`k \ge 2`, along a family of continuous vortices $`x(p)` of $`A_m^{k+1}`, lying in $`A_m^j` for
+every $`j`, whose real coordinates are $`C^n` in the parameter $`p`, the right inverse of the
+gauge-fixed operator
+$`L_{x p} : (H^{k+1}_{\mathbb{R}})^4 \to H^k_{\mathbb{R}} \times (H^k_{\mathbb{R}})^3` with values
+$`L^2`-orthogonal to its kernel is a $`C^n` function of $`p`, in operator norm. -/
 theorem contDiff_orthogonalRightInverse_realSobolevGaugeFixedOperator :
     ContDiff ℝ n fun p ↦
       orthogonalRightInverse (continuousRepFieldLp (k.cast_add_one_pos (α := ℝ)).le)

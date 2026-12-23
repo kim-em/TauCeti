@@ -10,49 +10,55 @@ import Mathlib.Analysis.SpecialFunctions.Gamma.Beta
 import Mathlib.MeasureTheory.Constructions.HaarToSphere
 import Mathlib.MeasureTheory.Function.L2Space
 import TauCeti.MeasureTheory.Measure.Lebesgue.VolumeOfBalls
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Gradient, integrability and energy of the Yamabe bubbles
 
-Let `E` be a real inner product space of dimension `n > 2`, and let
-`U = U_{t,b}`, `U(x) = (2 t / (t² + ‖x - b‖²)) ^ ((n - 2) / 2)`, be the bubble of scale `t > 0`
-centred at `b` (`TauCeti.Yamabe.bubble`). With `aₙ = 4 (n - 1) / (n - 2)` and
-`pₙ = 2 n / (n - 2)`, this file proves:
+Let $`E` be a real inner product space of dimension $`n > 2`, and let $`U = U_{t,b}`,
+$`U(x) = \left(\frac{2 t}{t^2 + \|x - b\|^2}\right)^{(n - 2) / 2}`, be the bubble of scale $`t > 0`
+centred at $`b` ({name}`TauCeti.Yamabe.bubble`). With $`a_n = 4 (n - 1) / (n - 2)` and
+$`p_n = 2 n / (n - 2)`, this file proves:
 
-* `U ∈ L^{pₙ}` and `dU ∈ L²` for every additive Haar measure, with
-  `U ^ pₙ = (2 t / (t² + ‖x - b‖²)) ^ n`;
-* the **energy identity** `aₙ ∫ ‖dU‖² = n (n - 1) ∫ U ^ pₙ`, again for every additive Haar
+* $`U \in L^{p_n}` and $`dU \in L^2` for every additive Haar measure, with
+  $`U^{p_n} = \left(\frac{2 t}{t^2 + \|x - b\|^2}\right)^n`;
+* the *energy identity* $`a_n \int \|dU\|^2 = n (n - 1) \int U^{p_n}`, again for every additive Haar
   measure;
-* the value `∫ U ^ pₙ = 2 π ^ ((n + 1) / 2) / Γ((n + 1) / 2)` for Lebesgue measure.
+* the value $`\int U^{p_n} = 2 \pi^{(n + 1) / 2} / \Gamma((n + 1) / 2)` for Lebesgue measure.
 
-The integrability of `U ^ pₙ` and its value hold more generally in every positive dimension
-`n ≠ 2`, including `n = 1`.
+The integrability of $`U^p_n` and its value hold more generally in every positive dimension
+$`n \ne 2`, including $`n = 1`.
 
-The value is the classical surface area `|Sⁿ|` of the unit sphere `Sⁿ ⊆ ℝⁿ⁺¹`, as it must be,
-since `U ^ (4 / (n - 2))` times the Euclidean metric is the pullback of the round metric of `Sⁿ`;
-neither the sphere nor the stereographic projection is formalized here. Classically, the two
-identities together say that `aₙ ∫ ‖dU‖² = n (n - 1) |Sⁿ|`, so that the Sobolev quotient of `U`
-is `n (n - 1) |Sⁿ| ^ (2 / n)`, the Yamabe invariant of the round sphere; this is the equality case
-of the sharp Euclidean Sobolev inequality, which is not proved here.
+The value is the classical surface area $`|S^n|` of the unit sphere
+$`S^n \subseteq \mathbb{R}^{n+1}`, as it must be, since $`U^{4 / (n - 2)}` times the Euclidean
+metric is the pullback of the round metric of $`S^n`; neither the sphere nor the stereographic
+projection is formalized here. Classically, the two identities together say that
+$`a_n \int \|dU\|^2 = n (n - 1) |S^n|`, so that the Sobolev quotient of $`U` is
+$`n (n - 1) |S^n|^{2 / n}`, the Yamabe invariant of the round sphere; this is the equality case of
+the sharp Euclidean Sobolev inequality, which is not proved here.
 
-The energy identity is proved in polar coordinates. Both integrands are radial about `b`, and
-the radial integrals are related by integrating the derivative of
-`r ↦ r ^ n (t² + r²) (2 t / (t² + r²)) ^ n`, which vanishes at `0` and at infinity exactly
-because `n > 2`. This gives the energy identity directly, without a whole-space integration by
-parts. The integrability of `U ^ pₙ` and `‖dU‖²` and the value of `∫ U ^ pₙ` are the moments of
-order `0` of `TauCeti.Analysis.PDE.Yamabe.Bubble.Moments`; the value then follows from Legendre's
-duplication formula.
+The energy identity is proved in polar coordinates. Both integrands are radial about $`b`, and the
+radial integrals are related by integrating the derivative of
+$`r \mapsto r^n (t^2 + r^2) (2 t / (t^2 + r^2))^n`, which vanishes at $`0` and at infinity exactly
+because $`n > 2`. This gives the energy identity directly, without a whole-space integration by
+parts. The integrability of $`U^p_n` and $`\|dU\|^2` and the value of $`\int U^{p_n}` are the
+moments of order $`0` of {module}`TauCeti.Analysis.PDE.Yamabe.Bubble.Moments`; the value then
+follows from Legendre's duplication formula.
 
 ## Main declarations
 
-* `TauCeti.Yamabe.memLp_bubble`, `TauCeti.Yamabe.memLp_fderiv_bubble`: `U ∈ L^{pₙ}`, `dU ∈ L²`.
-* `TauCeti.Yamabe.conformalCoefficient_mul_integral_norm_fderiv_bubble_sq`: the energy identity.
-* `TauCeti.Yamabe.integral_bubble_rpow_criticalExponent`: the value of `∫ U ^ pₙ`.
+* {forward}`TauCeti.Yamabe.memLp_bubble`, {forward}`TauCeti.Yamabe.memLp_fderiv_bubble`:
+  $`U \in L^{p_n}`, $`dU \in L^2`.
+* {forward}`TauCeti.Yamabe.conformalCoefficient_mul_integral_norm_fderiv_bubble_sq`: the energy
+  identity.
+* {forward}`TauCeti.Yamabe.integral_bubble_rpow_criticalExponent`: the value of $`\int U^{p_n}`.
 
 ## References
 
-* J. M. Lee and T. H. Parker, *The Yamabe problem*, Bull. Amer. Math. Soc. 17 (1987), §3.
-* T. Aubin, *Problèmes isopérimétriques et espaces de Sobolev*, J. Differential Geom. 11 (1976).
+* J. M. Lee and T. H. Parker, _The Yamabe problem_, Bull. Amer. Math. Soc. 17 (1987), §3.
+* T. Aubin, _Problèmes isopérimétriques et espaces de Sobolev_, J. Differential Geom. 11 (1976).
 -/
 
 public section
@@ -69,7 +75,7 @@ variable {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E]
 variable [FiniteDimensional ℝ E] [MeasurableSpace E] [BorelSpace E]
   (μ : Measure E) [μ.IsAddHaarMeasure]
 
-/-- In every positive dimension `n ≠ 2`, the critical power `U_{t,b} ^ pₙ` of a bubble is
+/-- In every positive dimension $`n \ne 2`, the critical power $`U_{t,b}^{p_n}` of a bubble is
 integrable for every additive Haar measure. -/
 theorem integrable_bubble_rpow_criticalExponent (hn₀ : 0 < finrank ℝ E) (hn : finrank ℝ E ≠ 2)
     {t : ℝ} (ht : 0 < t) (b : E) :
@@ -78,7 +84,7 @@ theorem integrable_bubble_rpow_criticalExponent (hn₀ : 0 < finrank ℝ E) (hn 
     (by exact_mod_cast hn₀) ht b
 
 omit [FiniteDimensional ℝ E] in
-/-- In dimension `n > 2`, the squared norm of the differential of a bubble is integrable for
+/-- In dimension $`n > 2`, the squared norm of the differential of a bubble is integrable for
 every additive Haar measure. -/
 theorem integrable_norm_fderiv_bubble_sq (hn : 2 < finrank ℝ E) {t : ℝ} (ht : 0 < t) (b : E) :
     Integrable (fun x ↦ ‖fderiv ℝ (bubble t b) x‖ ^ 2) μ := by
@@ -88,7 +94,7 @@ theorem integrable_norm_fderiv_bubble_sq (hn : 2 < finrank ℝ E) {t : ℝ} (ht 
     (by linarith) ht b
 
 omit [FiniteDimensional ℝ E] in
-/-- In dimension `n > 2`, a bubble lies in `L^{pₙ}` for every additive Haar measure. -/
+/-- In dimension $`n > 2`, a bubble lies in $`L^{p_n}` for every additive Haar measure. -/
 theorem memLp_bubble (hn : 2 < finrank ℝ E) {t : ℝ} (ht : 0 < t) (b : E) :
     MemLp (bubble t b) (ENNReal.ofReal (criticalExponent (finrank ℝ E))) μ := by
   have := Module.finite_of_finrank_pos (R := ℝ) (M := E) (by omega)
@@ -101,17 +107,17 @@ theorem memLp_bubble (hn : 2 < finrank ℝ E) {t : ℝ} (ht : 0 < t) (b : E) :
     (.of_forall fun x ↦ ?_)
   simp only [Real.norm_of_nonneg (bubble_pos ht b x).le]
 
-/-- In dimension `n > 2`, the differential of a bubble lies in `L²` for every additive Haar
+/-- In dimension $`n > 2`, the differential of a bubble lies in $`L^2` for every additive Haar
 measure. -/
 theorem memLp_fderiv_bubble (hn : 2 < finrank ℝ E) {t : ℝ} (ht : 0 < t) (b : E) :
     MemLp (fderiv ℝ (bubble t b)) 2 μ :=
   (memLp_two_iff_integrable_sq_norm ((contDiff_bubble (m := 1) t b).continuous_fderiv
     one_ne_zero).aestronglyMeasurable).mpr (integrable_norm_fderiv_bubble_sq μ hn ht b)
 
-/-- **The energy identity of a bubble**: in dimension `n > 2`,
-`aₙ ∫ ‖dU_{t,b}‖² = n (n - 1) ∫ U_{t,b} ^ pₙ` for every additive Haar measure. In dimension
-`n ≤ 2` both sides vanish by the conventions for division by zero and for the integral of a
-non-integrable function. -/
+/-- *The energy identity of a bubble*: in dimension $`n > 2`,
+$`a_n \int \|dU_{t,b}\|^2 = n (n - 1) \int U_{t,b}^{p_n}` for every additive Haar measure. In
+dimension $`n \le 2` both sides vanish by the conventions for division by zero and for the integral
+of a non-integrable function. -/
 theorem conformalCoefficient_mul_integral_norm_fderiv_bubble_sq {t : ℝ}
     (ht : 0 < t) (b : E) :
     conformalCoefficient (finrank ℝ E) * ∫ x, ‖fderiv ℝ (bubble t b) x‖ ^ 2 ∂μ =
@@ -170,9 +176,10 @@ theorem conformalCoefficient_mul_integral_norm_fderiv_bubble_sq {t : ℝ}
       rw [hrad]
       field_simp
 
-/-- **The critical norm of a bubble**: in every positive dimension `n ≠ 2`, for Lebesgue measure,
-`∫ U_{t,b} ^ pₙ = 2 π ^ ((n + 1) / 2) / Γ((n + 1) / 2)`, independently of the scale and the
-centre. The right-hand side is the classical surface area of the unit sphere `Sⁿ ⊆ ℝⁿ⁺¹`. -/
+/-- *The critical norm of a bubble*: in every positive dimension $`n \ne 2`, for Lebesgue measure,
+$`\int U_{t,b}^{p_n} = 2 \pi^{(n + 1) / 2} / \Gamma((n + 1) / 2)`, independently of the scale and
+the centre. The right-hand side is the classical surface area of the unit sphere
+$`S^n \subseteq \mathbb{R}^{n+1}`. -/
 theorem integral_bubble_rpow_criticalExponent (hn₀ : 0 < finrank ℝ E) (hn : finrank ℝ E ≠ 2)
     {t : ℝ} (ht : 0 < t) (b : E) :
     ∫ x, bubble t b x ^ criticalExponent (finrank ℝ E) =

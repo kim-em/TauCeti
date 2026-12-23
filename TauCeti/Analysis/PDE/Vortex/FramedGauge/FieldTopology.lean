@@ -11,73 +11,80 @@ public import TauCeti.Analysis.Sobolev.BesselPotential.Inclusion
 public import TauCeti.Analysis.Sobolev.BesselPotential.ZeroAtInfty
 import TauCeti.Analysis.Normed.Lp.PiLp.Basic
 import TauCeti.Analysis.Sobolev.BesselPotential.Embedding
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The Sobolev topology on framed plane vortex fields and the closed gauge orbit relation
 
-Framed degree-`m` plane vortex fields form the affine space `A_m^s = x_m + H^s(ℂ; ℝ⁴)`
-(`TauCeti.Vortex.framedFieldSpace`), centred at the smooth reference field `x_m`
-(`TauCeti.Vortex.referenceField`). Its elements are pointwise representatives, and for `s > 1`
-every one of them agrees almost everywhere with a continuous field, by the Sobolev embedding
-(`TemperedDistribution.exists_contDiff_ae_eq_of_mem_realSobolevFunctions`). The
-continuous fields of `A_m^s` therefore represent its classes exactly once. They form the type
-`TauCeti.Vortex.SobolevFieldSpace f m s`, and this file gives it the topology of `A_m^s` as an
-affine Hilbert space: a field `x` is recorded by the four coordinates of `x - x_m` in `H^s(ℂ)`
-(`TauCeti.Vortex.SobolevFieldSpace.subRef`), each the complexification of a real coordinate
-function, and the topology is the one induced by this map. For `s ≥ 0` this map is injective
-(`TauCeti.Vortex.SobolevFieldSpace.isEmbedding_subRef`) and the space is Hausdorff
-(`TauCeti.Vortex.SobolevFieldSpace.t2Space`).
+Framed degree-$`m` plane vortex fields form the affine space
+$`A_m^s = x_m + H^s(\mathbb{C}; \mathbb{R}^4)` ({name}`TauCeti.Vortex.framedFieldSpace`), centred at
+the smooth reference field $`x_m` ({name}`TauCeti.Vortex.referenceField`). Its elements are
+pointwise representatives, and for $`s > 1` every one of them agrees almost everywhere with a
+continuous field, by the Sobolev embedding
+({name}`TemperedDistribution.exists_contDiff_ae_eq_of_mem_realSobolevFunctions`). The continuous
+fields of $`A_m^s` therefore represent its classes exactly once. They form the type
+{forward_lean}`TauCeti.Vortex.SobolevFieldSpace f m s`, and this file gives it the topology of
+$`A_m^s` as an affine Hilbert space: a field $`x` is recorded by the four coordinates of $`x - x_m`
+in $`H^s(\mathbb{C})` ({forward}`TauCeti.Vortex.SobolevFieldSpace.subRef`), each the
+complexification of a real coordinate function, and the topology is the one induced by this map. For
+$`s \ge 0` this map is injective ({forward}`TauCeti.Vortex.SobolevFieldSpace.isEmbedding_subRef`)
+and the space is Hausdorff ({forward}`TauCeti.Vortex.SobolevFieldSpace.t2Space`).
 
-For `s > 1`, convergence in this topology implies uniform convergence of the fields
-(`TauCeti.Vortex.SobolevFieldSpace.tendstoUniformly_of_tendsto`), by the quantitative Sobolev
-embedding `|g(z)| ≤ C ‖g‖_{H^s}` for continuous representatives
-(`TemperedDistribution.tendstoUniformly_of_tendsto_toBesselPotentialSpace`). For `s ≥ 0`,
-convergence gives `L²` convergence of the coordinates of the fields
-(`TauCeti.Vortex.SobolevFieldSpace.tendsto_eLpNorm_sub_of_tendsto`). For `s > 1`, the points
-where the section of a field has modulus at most `c < 1` form a compact set
-(`TauCeti.Vortex.SobolevFieldSpace.isCompact_setOf_norm_sectionValue_le`), since `|α| → 1` at
-infinity. Two consequences for the gauge theory of `A_m^k` follow from the locally uniform
-statements already available.
+For $`s > 1`, convergence in this topology implies uniform convergence of the fields
+({forward}`TauCeti.Vortex.SobolevFieldSpace.tendstoUniformly_of_tendsto`), by the quantitative
+Sobolev embedding $`|g(z)| \le C \|g\|_{H^s}` for continuous representatives
+({name}`TemperedDistribution.tendstoUniformly_of_tendsto_toBesselPotentialSpace`). For $`s \ge 0`,
+convergence gives $`L^2` convergence of the coordinates of the fields
+({forward}`TauCeti.Vortex.SobolevFieldSpace.tendsto_eLpNorm_sub_of_tendsto`). For $`s > 1`, the
+points where the section of a field has modulus at most $`c < 1` form a compact set
+({forward}`TauCeti.Vortex.SobolevFieldSpace.isCompact_setOf_norm_sectionValue_le`), since
+$`|\alpha| \to 1` at infinity. Two consequences for the gauge theory of $`A_m^k` follow from the
+locally uniform statements already available.
 
-* **The divisor is continuous.** If fields converge in `A_m^s`, `s > 1`, the zero divisors of
-  their sections converge in `Sym ℂ m`
-  (`TauCeti.Vortex.SobolevFieldSpace.tendsto_of_tendsto`), by Hurwitz's theorem
-  (`TauCeti.Vortex.tendsto_of_tendstoLocallyUniformly`).
-* **The gauge orbit relation is closed.** For an integer `k ≥ 3`, the pairs `(x, y)` of
-  continuous fields of `A_m^k` with `y = u · x` for some `u` in the Sobolev gauge group `G_(k+1)`
-  (`TauCeti.Vortex.sobolevGaugeGroup`) form a closed subset of the product
-  (`TauCeti.Vortex.SobolevFieldSpace.isClosed_setOf_exists_gaugeTransform_eq`), by the limit
-  theorem for gauge equivalences
-  (`TauCeti.Vortex.exists_mem_sobolevGaugeGroup_gaugeTransform_eq_and_tendstoLocallyUniformly`).
-  This is the Hausdorff property of the quotient `A_m^k / G_(k+1)` once the quotient map is
-  known to be open.
+* *The divisor is continuous.* If fields converge in $`A_m^s`, $`s > 1`, the zero divisors of
+  their sections converge in $`\operatorname{Sym} \mathbb{C} m`
+  ({forward}`TauCeti.Vortex.SobolevFieldSpace.tendsto_of_tendsto`), by Hurwitz's theorem
+  ({name}`TauCeti.Vortex.tendsto_of_tendstoLocallyUniformly`).
+* *The gauge orbit relation is closed.* For an integer $`k \ge 3`, the pairs $`(x, y)` of continuous
+  fields of $`A_m^k` with $`y = u \cdot x` for some $`u` in the Sobolev gauge group $`G_{k+1}`
+  ({name}`TauCeti.Vortex.sobolevGaugeGroup`) form a closed subset of the product
+  ({forward}`TauCeti.Vortex.SobolevFieldSpace.isClosed_setOf_exists_gaugeTransform_eq`), by the
+  limit theorem for gauge equivalences
+  ({name}`TauCeti.Vortex.exists_mem_sobolevGaugeGroup_gaugeTransform_eq_and_tendstoLocallyUniformly`).
+  This is the Hausdorff property of the quotient $`A_m^k / G_{k+1}` once the quotient map is known
+  to be open.
 
-The continuity of the gauge action on `A_m^k` and the resulting Hausdorff quotient are in
-`TauCeti.Analysis.PDE.Vortex.FramedGauge.Quotient`; the slice theorem is not treated here.
+The continuity of the gauge action on $`A_m^k` and the resulting Hausdorff quotient are in
+{module -checked}`TauCeti.Analysis.PDE.Vortex.FramedGauge.Quotient`; the slice theorem is not
+treated here.
 
 ## Main definitions
 
-* `TauCeti.Vortex.SobolevFieldSpace f m s`: the continuous fields of `A_m^s`, with the topology
-  of `A_m^s`.
-* `TauCeti.Vortex.SobolevFieldSpace.subRef`: the coordinates of `x - x_m` in `H^s(ℂ)`, each
-  determined by its `L²` function (`TauCeti.Vortex.SobolevFieldSpace.subRef_eq_iff`); for
-  `s > 1` its continuous representative is `z ↦ x(z)ⱼ - x_m(z)ⱼ`
-  (`TauCeti.Vortex.SobolevFieldSpace.toZeroAtInfty_subRef_apply`).
-* `TauCeti.Vortex.SobolevFieldSpace.toFramedFieldSpace`: a continuous field as an element of
-  `A_m^s`.
-* `TauCeti.Vortex.SobolevFieldSpace.ofContDiffSub`: for an integer `k`, a field differing from a
-  continuous field of `A_m^k` by a `Cᵏ` field with square-integrable derivatives through order
-  `k`, as a continuous field of `A_m^k`.
-* `TauCeti.Vortex.SobolevFieldSpace.reference`: the reference field `x_m` as a continuous field of
-  `A_m^s`, with coordinates `0` (`TauCeti.Vortex.SobolevFieldSpace.subRef_reference`).
-* `TauCeti.Vortex.SobolevFieldSpace.congrOrder`: the identity of fields between `A_m^s` and
-  `A_m^s'` for equal orders `s = s'`, as a homeomorphism.
+* {forward_lean}`TauCeti.Vortex.SobolevFieldSpace f m s`: the continuous fields of $`A_m^s`, with
+  the topology of $`A_m^s`.
+* {forward}`TauCeti.Vortex.SobolevFieldSpace.subRef`: the coordinates of $`x - x_m` in
+  $`H^s(\mathbb{C})`, each determined by its $`L^2` function
+  ({forward}`TauCeti.Vortex.SobolevFieldSpace.subRef_eq_iff`); for $`s > 1` its continuous
+  representative is $`z \mapsto x(z)_j - x_m(z)_j`
+  ({forward}`TauCeti.Vortex.SobolevFieldSpace.toZeroAtInfty_subRef_apply`).
+* {forward}`TauCeti.Vortex.SobolevFieldSpace.toFramedFieldSpace`: a continuous field as an element
+  of $`A_m^s`.
+* {forward}`TauCeti.Vortex.SobolevFieldSpace.ofContDiffSub`: for an integer $`k`, a field differing
+  from a continuous field of $`A_m^k` by a $`C^k` field with square-integrable derivatives through
+  order $`k`, as a continuous field of $`A_m^k`.
+* {forward}`TauCeti.Vortex.SobolevFieldSpace.reference`: the reference field $`x_m` as a continuous
+  field of $`A_m^s`, with coordinates $`0`
+  ({forward}`TauCeti.Vortex.SobolevFieldSpace.subRef_reference`).
+* {forward}`TauCeti.Vortex.SobolevFieldSpace.congrOrder`: the identity of fields between $`A_m^s`
+  and $`A_m^{s'}` for equal orders $`s = s'`, as a homeomorphism.
 
 ## References
 
-* A. Jaffe and C. H. Taubes, *Vortices and Monopoles*, Progress in Physics 2, Birkhäuser, 1980,
+* A. Jaffe and C. H. Taubes, _Vortices and Monopoles_, Progress in Physics 2, Birkhäuser, 1980,
   Chapter III.
-* C. H. Taubes, *Gr ⇒ SW: From pseudo-holomorphic curves to Seiberg–Witten solutions*,
+* C. H. Taubes, _Gr ⇒ SW: From pseudo-holomorphic curves to Seiberg–Witten solutions_,
   J. Differential Geom. 51 (1999), 203–334.
 -/
 
@@ -92,12 +99,12 @@ open scoped SchwartzMap BesselPotentialSpace
 
 variable {f : ContDiffBump (0 : ℝ)} {m : ℕ} {s : ℝ}
 
-/-- **The continuous framed degree-`m` plane vortex fields of `A_m^s`**, to be given the topology
-of `A_m^s` as an affine Hilbert space (`SobolevFieldSpace.isEmbedding_subRef`). For `s > 1` every
-field of `A_m^s` agrees almost everywhere with exactly one of them: with at most one since they
-are continuous, and with one by the Sobolev embedding
-(`TemperedDistribution.exists_contDiff_ae_eq_of_mem_realSobolevFunctions`, coordinate by
-coordinate; `SobolevFieldSpace.exists_ae_eq`). -/
+/-- *The continuous framed degree-{lean}`m` plane vortex fields of $`A_m^s`*, to be given the
+topology of $`A_m^s` as an affine Hilbert space ({forward}`SobolevFieldSpace.isEmbedding_subRef`).
+For $`s > 1` every field of $`A_m^s` agrees almost everywhere with exactly one of them: with at most
+one since they are continuous, and with one by the Sobolev embedding
+({name}`TemperedDistribution.exists_contDiff_ae_eq_of_mem_realSobolevFunctions`, coordinate by
+coordinate; {forward}`SobolevFieldSpace.exists_ae_eq`). -/
 structure SobolevFieldSpace (f : ContDiffBump (0 : ℝ)) (m : ℕ) (s : ℝ) : Type where
   /-- The field. -/
   toFun : ℂ → EuclideanSpace ℝ (Fin 4)
@@ -114,14 +121,14 @@ theorem coe_mk (x : ℂ → EuclideanSpace ℝ (Fin 4)) (hx : x ∈ framedFieldS
     (hc : Continuous x) : ⇑(SobolevFieldSpace.mk x hx hc) = x :=
   rfl
 
-/-- A field of `SobolevFieldSpace` is continuous. -/
+/-- A field of {name}`SobolevFieldSpace` is continuous. -/
 theorem continuous (x : SobolevFieldSpace f m s) : Continuous x := x.continuous'
 
-/-- A field of `SobolevFieldSpace` lies in `A_m^s`. -/
+/-- A field of {name}`SobolevFieldSpace` lies in $`A_m^s`. -/
 theorem mem_framedFieldSpace (x : SobolevFieldSpace f m s) : ⇑x ∈ framedFieldSpace f m s :=
   x.mem_framedFieldSpace'
 
-/-- A field of `SobolevFieldSpace` is determined by its values. -/
+/-- A field of {name}`SobolevFieldSpace` is determined by its values. -/
 @[ext]
 theorem ext {x y : SobolevFieldSpace f m s} (h : ⇑x = ⇑y) : x = y := by
   cases x
@@ -129,19 +136,19 @@ theorem ext {x y : SobolevFieldSpace f m s} (h : ⇑x = ⇑y) : x = y := by
   cases h
   rfl
 
-/-- A field of `SobolevFieldSpace`, as an element of `A_m^s`. -/
+/-- A field of {name}`SobolevFieldSpace`, as an element of $`A_m^s`. -/
 @[expose] def toFramedFieldSpace (x : SobolevFieldSpace f m s) : framedFieldSpace f m s :=
   ⟨x, x.mem_framedFieldSpace⟩
 
-/-- The field underlying `x.toFramedFieldSpace` is `x`. -/
+/-- The field underlying {lean}`x.toFramedFieldSpace` is {lean}`x`. -/
 @[simp]
 theorem coe_toFramedFieldSpace (x : SobolevFieldSpace f m s) :
     (x.toFramedFieldSpace : ℂ → EuclideanSpace ℝ (Fin 4)) = x :=
   rfl
 
-/-- **A field differing from a field of `A_m^k` by a classical field.** If `x` is a continuous
-field of `A_m^k` and `y - x` is a `Cᵏ` field whose derivatives through order `k` are square
-integrable, then `y` is a continuous field of `A_m^k`. -/
+/-- *A field differing from a field of $`A_m^k` by a classical field.* If {lean}`x` is a continuous
+field of $`A_m^k` and $`y - x` is a $`C^k` field whose derivatives through order {lean}`k` are
+square integrable, then {lean}`y` is a continuous field of $`A_m^k`. -/
 def ofContDiffSub {k : ℕ} (x : SobolevFieldSpace f m k) (y : ℂ → EuclideanSpace ℝ (Fin 4))
     (hy : ContDiff ℝ k (y - ⇑x)) (hmem : ∀ i ≤ k, MemLp (iteratedFDeriv ℝ i (y - ⇑x)) 2 volume) :
     SobolevFieldSpace f m k where
@@ -156,8 +163,8 @@ theorem coe_ofContDiffSub {k : ℕ} (x : SobolevFieldSpace f m k) (y : ℂ → E
     ⇑(x.ofContDiffSub y hy hmem) = y :=
   (rfl)
 
-/-- For `s > 1`, every field of `A_m^s` agrees almost everywhere with a field of
-`SobolevFieldSpace`, by the Sobolev embedding applied to each coordinate of `x - x_m`. -/
+/-- For $`s > 1`, every field of $`A_m^s` agrees almost everywhere with a field of
+{name}`SobolevFieldSpace`, by the Sobolev embedding applied to each coordinate of $`x - x_m`. -/
 theorem exists_ae_eq (hs : 1 < s) {x : ℂ → EuclideanSpace ℝ (Fin 4)}
     (hx : x ∈ framedFieldSpace f m s) : ∃ y : SobolevFieldSpace f m s, x =ᵐ[volume] ⇑y := by
   have hfin : finrank ℝ ℂ + 2 * ((0 : ℕ) : ℝ) < 2 * s := by
@@ -177,21 +184,21 @@ theorem exists_ae_eq (hs : 1 < s) {x : ℂ → EuclideanSpace ℝ (Fin 4)}
   refine ⟨⟨y, hy, (contDiff_referenceField f m).continuous.add ?_⟩, hxy⟩
   exact (PiLp.continuous_toLp 2 _).comp (continuous_pi fun j ↦ (hg j).continuous)
 
-/-- The `j`-th coordinate of the difference `x - x_m` of a field from the reference field, as a
-real function. -/
+/-- The {lean}`j`-th coordinate of the difference $`x - x_m` of a field from the reference field, as
+a real function. -/
 private theorem mem_realSobolevFunctions_sub (x : SobolevFieldSpace f m s) (j : Fin 4) :
     (fun z ↦ x z j - referenceField f m z j) ∈ realSobolevFunctions ℂ s 2 :=
   mem_sobolevFields.1 (_root_.TauCeti.Vortex.mem_framedFieldSpace.1 x.mem_framedFieldSpace) j
 
-/-- **The `j`-th coordinate of `x - x_m` in `H^s(ℂ)`**: the element of the Bessel-potential space
-whose `L²` function is the complexification of `z ↦ x(z)ⱼ - x_m(z)ⱼ`
-(`SobolevFieldSpace.coeFn_inclusionLp_subRef`). -/
+/-- *The {lean}`j`-th coordinate of $`x - x_m` in $`H^s(\mathbb{C})`*: the element of the
+Bessel-potential space whose $`L^2` function is the complexification of
+$`z \mapsto x(z)_j - x_m(z)_j` ({forward}`SobolevFieldSpace.coeFn_inclusionLp_subRef`). -/
 def subRef (x : SobolevFieldSpace f m s) (j : Fin 4) : H^{s}(ℂ) :=
   (mem_realSobolevFunctions.1
     (mem_realSobolevFunctions_sub x j)).choose_spec.2.toBesselPotentialSpace
 
-/-- The coordinate `subRef x j` is the `H^s` element of the complexification of an `L²` function
-agreeing almost everywhere with `z ↦ x(z)ⱼ - x_m(z)ⱼ`. -/
+/-- The coordinate {lean}`subRef x j` is the $`H^s` element of the complexification of an $`L^2`
+function agreeing almost everywhere with $`z \mapsto x(z)_j - x_m(z)_j`. -/
 private theorem exists_eq_subRef (x : SobolevFieldSpace f m s) (j : Fin 4) :
     ∃ (u : Lp ℂ 2 (volume : Measure ℂ)) (hu : MemSobolev s 2 (u : 𝓢'(ℂ, ℂ))),
       hu.toBesselPotentialSpace = subRef x j ∧
@@ -202,8 +209,8 @@ private theorem exists_eq_subRef (x : SobolevFieldSpace f m s) (j : Fin 4) :
     (mem_realSobolevFunctions.1 (mem_realSobolevFunctions_sub x j)).choose, hae] with z h₁ h₂
   rw [h₁, Complex.ofRealCLM_apply, h₂]
 
-/-- **The coordinate `subRef x j`** is the `H^s` element of any `L²` function agreeing almost
-everywhere with the complexification of `z ↦ x(z)ⱼ - x_m(z)ⱼ`. -/
+/-- *The coordinate {lean}`subRef x j`* is the $`H^s` element of any $`L^2` function agreeing almost
+everywhere with the complexification of $`z \mapsto x(z)_j - x_m(z)_j`. -/
 theorem subRef_eq_toBesselPotentialSpace (x : SobolevFieldSpace f m s) (j : Fin 4)
     {u : Lp ℂ 2 (volume : Measure ℂ)} (hu : MemSobolev s 2 (u : 𝓢'(ℂ, ℂ)))
     (hae : u =ᵐ[volume] fun z ↦ ((x z j - referenceField f m z j : ℝ) : ℂ)) :
@@ -212,14 +219,15 @@ theorem subRef_eq_toBesselPotentialSpace (x : SobolevFieldSpace f m s) (j : Fin 
   obtain rfl : v = u := Lp.ext (hvae.trans hae.symm)
   exact hvx.symm
 
-/-- The complexified `j`-th coordinate of `x - x_m` is continuous. -/
+/-- The complexified {lean}`j`-th coordinate of $`x - x_m` is continuous. -/
 private theorem continuous_ofReal_sub (x : SobolevFieldSpace f m s) (j : Fin 4) :
     Continuous fun z ↦ ((x z j - referenceField f m z j : ℝ) : ℂ) :=
   Complex.continuous_ofReal.comp
     (((EuclideanSpace.proj j).continuous.comp x.continuous).sub
       ((EuclideanSpace.proj j).continuous.comp (contDiff_referenceField f m).continuous))
 
-/-- The `L²` function of `subRef x j` is the complexification of `z ↦ x(z)ⱼ - x_m(z)ⱼ`. -/
+/-- The $`L^2` function of {lean}`subRef x j` is the complexification of
+$`z \mapsto x(z)_j - x_m(z)_j`. -/
 theorem coeFn_inclusionLp_subRef (h : 0 ≤ s) (x : SobolevFieldSpace f m s) (j : Fin 4) :
     ⇑(inclusionLp h (subRef x j)) =ᵐ[volume]
       fun z ↦ ((x z j - referenceField f m z j : ℝ) : ℂ) := by
@@ -227,9 +235,9 @@ theorem coeFn_inclusionLp_subRef (h : 0 ≤ s) (x : SobolevFieldSpace f m s) (j 
   rw [← hux, ← toLp_inclusion, toLp_inclusion_toBesselPotentialSpace h _ rfl]
   exact hae
 
-/-- **The Sobolev embedding of the coordinate `subRef x j`**: for `s > 1`, the continuous
-representative of `subRef x j` is the complexification of `z ↦ x(z)ⱼ - x_m(z)ⱼ`, at every
-point. -/
+/-- *The Sobolev embedding of the coordinate {lean}`subRef x j`*: for $`s > 1`, the continuous
+representative of {lean}`subRef x j` is the complexification of $`z \mapsto x(z)_j - x_m(z)_j`, at
+every point. -/
 theorem toZeroAtInfty_subRef_apply (hs : finrank ℝ ℂ < 2 * s) (x : SobolevFieldSpace f m s)
     (j : Fin 4) (w : ℂ) :
     toZeroAtInfty hs (subRef x j) w = ((x w j - referenceField f m w j : ℝ) : ℂ) := by
@@ -239,9 +247,9 @@ theorem toZeroAtInfty_subRef_apply (hs : finrank ℝ ℂ < 2 * s) (x : SobolevFi
   exact congrFun ((Continuous.ae_eq_iff_eq volume (toZeroAtInfty hs _).continuous
     (continuous_ofReal_sub x j)).1 hae) w
 
-/-- **The coordinate `subRef x j` is characterized by its `L²` function**: for `s ≥ 0`, an element
-`e ∈ H^s(ℂ)` is the coordinate `j` of `x - x_m` exactly when its `L²` function is almost
-everywhere the complexification of `z ↦ x(z)ⱼ - x_m(z)ⱼ`. -/
+/-- *The coordinate {lean}`subRef x j` is characterized by its $`L^2` function*: for $`s \ge 0`, an
+element $`e \in H^s(\mathbb{C})` is the coordinate {lean}`j` of $`x - x_m` exactly when its $`L^2`
+function is almost everywhere the complexification of $`z \mapsto x(z)_j - x_m(z)_j`. -/
 theorem subRef_eq_iff (h : 0 ≤ s) (x : SobolevFieldSpace f m s) (j : Fin 4) (e : H^{s}(ℂ)) :
     subRef x j = e ↔
       ⇑(inclusion h e).toLp =ᵐ[volume] fun z ↦ ((x z j - referenceField f m z j : ℝ) : ℂ) := by
@@ -251,8 +259,8 @@ theorem subRef_eq_iff (h : 0 ≤ s) (x : SobolevFieldSpace f m s) (j : Fin 4) (e
   exact toBesselPotentialSpace_memSobolev_inclusionLp h e
 
 variable (f m s) in
-/-- **The reference field `x_m` as a continuous field of `A_m^s`**, the base point of the
-coordinates of `A_m^s` (`SobolevFieldSpace.subRef_reference`). -/
+/-- *The reference field $`x_m` as a continuous field of $`A_m^s`*, the base point of the
+coordinates of $`A_m^s` ({forward}`SobolevFieldSpace.subRef_reference`). -/
 def reference : SobolevFieldSpace f m s :=
   ⟨referenceField f m, referenceField_mem_framedFieldSpace f m s,
     (contDiff_referenceField f m).continuous⟩
@@ -261,7 +269,7 @@ def reference : SobolevFieldSpace f m s :=
 theorem coe_reference : ⇑(reference f m s) = referenceField f m :=
   (rfl)
 
-/-- As an element of `A_m^s`, the reference field is `x_m`. -/
+/-- As an element of $`A_m^s`, the reference field is $`x_m`. -/
 @[simp]
 theorem toFramedFieldSpace_reference :
     (reference f m s).toFramedFieldSpace =
@@ -274,8 +282,8 @@ theorem subRef_reference (h : 0 ≤ s) (j : Fin 4) : subRef (reference f m s) j 
   rw [subRef_eq_iff h, map_zero, toLp_zero]
   exact (Lp.coeFn_zero ℂ 2 (volume : Measure ℂ)).trans (.of_forall fun z ↦ by simp)
 
-/-- For `s ≥ 0`, a continuous field of `A_m^s` is determined by the coordinates of `x - x_m` in
-`H^s(ℂ)`. -/
+/-- For $`s \ge 0`, a continuous field of $`A_m^s` is determined by the coordinates of $`x - x_m` in
+$`H^s(\mathbb{C})`. -/
 theorem subRef_injective (h : 0 ≤ s) :
     Function.Injective (subRef : SobolevFieldSpace f m s → Fin 4 → H^{s}(ℂ)) := by
   intro x y hxy
@@ -289,36 +297,37 @@ theorem subRef_injective (h : 0 ≤ s) :
     ((continuous_ofReal_sub x j).ae_eq_iff_eq volume (continuous_ofReal_sub y j) |>.1 hae) z
   exact sub_left_inj.1 (Complex.ofReal_injective heq)
 
-/-- **The topology of `A_m^s`** on its continuous fields: the topology induced by the coordinates
-of `x - x_m` in `H^s(ℂ)`, that is, by the distance `‖x - y‖_{H^s}`. -/
+/-- *The topology of $`A_m^s`* on its continuous fields: the topology induced by the coordinates
+of $`x - x_m` in $`H^s(\mathbb{C})`, that is, by the distance $`\|x - y\|_{H^s}`. -/
 instance : TopologicalSpace (SobolevFieldSpace f m s) :=
   TopologicalSpace.induced subRef inferInstance
 
-/-- The topology of `SobolevFieldSpace` is induced by the coordinates `subRef`; for `s ≥ 0` it is
-an embedding. -/
+/-- The topology of {name}`SobolevFieldSpace` is induced by the coordinates {name}`subRef`; for
+$`s \ge 0` it is an embedding. -/
 theorem isEmbedding_subRef (h : 0 ≤ s) :
     IsEmbedding (subRef : SobolevFieldSpace f m s → Fin 4 → H^{s}(ℂ)) :=
   ⟨⟨rfl⟩, subRef_injective h⟩
 
-/-- The coordinates `subRef` are continuous. -/
+/-- The coordinates {name}`subRef` are continuous. -/
 theorem continuous_subRef : Continuous (subRef : SobolevFieldSpace f m s → Fin 4 → H^{s}(ℂ)) :=
   continuous_induced_dom
 
-/-- Fields converge in `A_m^s` exactly when each coordinate of `x - x_m` converges in `H^s(ℂ)`. -/
+/-- Fields converge in $`A_m^s` exactly when each coordinate of $`x - x_m` converges in
+$`H^s(\mathbb{C})`. -/
 theorem tendsto_iff {ι : Type*} {l : Filter ι} {xs : ι → SobolevFieldSpace f m s}
     {x : SobolevFieldSpace f m s} :
     Tendsto xs l (𝓝 x) ↔ ∀ j, Tendsto (fun i ↦ subRef (xs i) j) l (𝓝 (subRef x j)) := by
   rw [nhds_induced, tendsto_comap_iff, tendsto_pi_nhds]
   simp only [Function.comp_apply]
 
-/-- For `s ≥ 0`, the topology of `A_m^s` on its continuous fields is Hausdorff. -/
+/-- For $`s \ge 0`, the topology of $`A_m^s` on its continuous fields is Hausdorff. -/
 theorem t2Space (h : 0 ≤ s) : T2Space (SobolevFieldSpace f m s) :=
   (isEmbedding_subRef h).t2Space
 
-/-- **Equal orders give the same fields.** For `s = s'`, the continuous fields of `A_m^s` and of
-`A_m^s'` are the same functions, and this is the identity on them as a homeomorphism. It
-identifies, for instance, the spaces of order `↑(k + 1)` and `↑k + 1`, whose orders are equal but
-not definitionally. -/
+/-- *Equal orders give the same fields.* For $`s = s'`, the continuous fields of $`A_m^s` and of
+$`A_m^{s'}` are the same functions, and this is the identity on them as a homeomorphism. It
+identifies, for instance, the spaces of order {forward_lean}`↑(k + 1)` and {forward_lean}`↑k + 1`,
+whose orders are equal but not definitionally. -/
 def congrOrder {s' : ℝ} (h : s = s') : SobolevFieldSpace f m s ≃ₜ SobolevFieldSpace f m s' where
   toFun x := ⟨x, h ▸ x.mem_framedFieldSpace, x.continuous⟩
   invFun x := ⟨x, h.symm ▸ x.mem_framedFieldSpace, x.continuous⟩
@@ -337,7 +346,7 @@ theorem congrOrder_symm {s' : ℝ} (h : s = s') :
     (congrOrder (f := f) (m := m) h).symm = congrOrder h.symm :=
   (rfl)
 
-/-- **Convergence in `A_m^s`, `s > 1`, implies uniform convergence of the fields.** -/
+/-- *Convergence in $`A_m^s`, $`s > 1`, implies uniform convergence of the fields.* -/
 theorem tendstoUniformly_of_tendsto (hs : 1 < s) {ι : Type*} {l : Filter ι}
     {xs : ι → SobolevFieldSpace f m s} {x : SobolevFieldSpace f m s} (h : Tendsto xs l (𝓝 x)) :
     TendstoUniformly (fun i ↦ ⇑(xs i)) x l := by
@@ -355,14 +364,15 @@ theorem tendstoUniformly_of_tendsto (hs : 1 < s) {ι : Type*} {l : Filter ι}
   rw [Metric.tendstoUniformly_iff] at hj ⊢
   simpa only [hdist] using hj
 
-/-- The `j`-th coordinate of the difference of two continuous fields of `A_m^s` is continuous. -/
+/-- The {lean}`j`-th coordinate of the difference of two continuous fields of $`A_m^s` is
+continuous. -/
 theorem continuous_apply_sub (x y : SobolevFieldSpace f m s) (j : Fin 4) :
     Continuous fun z ↦ x z j - y z j :=
   ((EuclideanSpace.proj j).continuous.comp x.continuous).sub
     ((EuclideanSpace.proj j).continuous.comp y.continuous)
 
-/-- The `L²` function of `subRef x j - subRef y j` is the complexification of the coordinate
-difference `z ↦ x(z)ⱼ - y(z)ⱼ`. -/
+/-- The $`L^2` function of {lean}`subRef x j - subRef y j` is the complexification of the coordinate
+difference $`z \mapsto x(z)_j - y(z)_j`. -/
 theorem coeFn_inclusionLp_subRef_sub_subRef (h : 0 ≤ s) (x y : SobolevFieldSpace f m s)
     (j : Fin 4) :
     ⇑(inclusionLp h (subRef x j - subRef y j)) =ᵐ[volume] fun z ↦ ((x z j - y z j : ℝ) : ℂ) := by
@@ -372,8 +382,8 @@ theorem coeFn_inclusionLp_subRef_sub_subRef (h : 0 ≤ s) (x y : SobolevFieldSpa
   push_cast
   ring
 
-/-- **Convergence in `A_m^s` gives `L²` convergence of the coordinates**, for `s ≥ 0`: if fields
-`xᵢ → x` in `A_m^s`, then each coordinate `xᵢ(z)ⱼ - x(z)ⱼ` tends to zero in `L²`. -/
+/-- *Convergence in $`A_m^s` gives $`L^2` convergence of the coordinates*, for $`s \ge 0`: if fields
+$`x_i \to x` in $`A_m^s`, then each coordinate $`x_i(z)_j - x(z)_j` tends to zero in $`L^2`. -/
 theorem tendsto_eLpNorm_sub_of_tendsto (h : 0 ≤ s) {ι : Type*} {l : Filter ι}
     {xs : ι → SobolevFieldSpace f m s} {x : SobolevFieldSpace f m s} (hx : Tendsto xs l (𝓝 x))
     (j : Fin 4) : Tendsto (fun i ↦ eLpNorm (fun z ↦ xs i z j - x z j) 2 volume) l (𝓝 0) := by
@@ -396,9 +406,9 @@ theorem tendsto_eLpNorm_sub_of_tendsto (h : 0 ≤ s) {ι : Type*} {l : Filter ι
   exact eLpNorm_congr_norm_ae (Complex.continuous_ofReal.comp hc).aestronglyMeasurable
     hc.aestronglyMeasurable (Eventually.of_forall fun z ↦ by rw [Complex.norm_real])
 
-/-- **The set where the section is small is compact.** For `s > 1` and `c < 1`, the points where
-the section of a field of `A_m^s` has modulus at most `c` form a compact set, since `|α| → 1` at
-infinity. -/
+/-- *The set where the section is small is compact.* For $`s > 1` and $`c < 1`, the points where the
+section of a field of $`A_m^s` has modulus at most {lean}`c` form a compact set, since
+$`|\alpha| \to 1` at infinity. -/
 theorem isCompact_setOf_norm_sectionValue_le (hs : 1 < s) (x : SobolevFieldSpace f m s)
     {c : ℝ} (hc : c < 1) : IsCompact {z | ‖sectionValue x z‖ ≤ c} := by
   have hev : ∀ᶠ z in cocompact ℂ, c < ‖sectionValue x z‖ := by
@@ -414,9 +424,9 @@ theorem isCompact_setOf_norm_sectionValue_le (hs : 1 < s) (x : SobolevFieldSpace
   have h1 : c < ‖sectionValue x z‖ := hts hzt
   exact absurd hz (not_le.2 h1)
 
-/-- **Continuity of the divisor on `A_m^s`**, `s > 1`. If fields `xs i` converge to `x` in `A_m^s`,
-and the zero multiplicities of their sections are the counts of `E i` and of `D` in `Sym ℂ m`,
-then `E i → D` in `Sym ℂ m`. -/
+/-- *Continuity of the divisor on $`A_m^s`*, $`s > 1`. If fields $`\operatorname{xs}(i)` converge to
+{lean}`x` in $`A_m^s`, and the zero multiplicities of their sections are the counts of $`E(i)` and
+of {lean}`D` in {lean}`Sym ℂ m`, then $`E i \to D` in {lean}`Sym ℂ m`. -/
 theorem tendsto_of_tendsto (hs : 1 < s) {ι : Type*} {l : Filter ι}
     {xs : ι → SobolevFieldSpace f m s} {x : SobolevFieldSpace f m s} (h : Tendsto xs l (𝓝 x))
     {D : Sym ℂ m} {E : ι → Sym ℂ m}
@@ -427,9 +437,9 @@ theorem tendsto_of_tendsto (hs : 1 < s) {ι : Type*} {l : Filter ι}
   Vortex.tendsto_of_tendstoLocallyUniformly hx hxs
     (tendstoUniformly_of_tendsto hs h).tendstoLocallyUniformly
 
-/-- **The gauge orbit relation on `A_m^k` is closed**, for an integer `k ≥ 3`: the pairs `(x, y)`
-of continuous fields of `A_m^k` with `y = u · x` for some `u` in the Sobolev gauge group
-`G_(k+1)` form a closed subset of the product. -/
+/-- *The gauge orbit relation on $`A_m^k` is closed*, for an integer $`k \ge 3`: the pairs $`(x, y)`
+of continuous fields of $`A_m^k` with $`y = u \cdot x` for some $`u` in the Sobolev gauge group
+$`G_{k+1}` form a closed subset of the product. -/
 theorem isClosed_setOf_exists_gaugeTransform_eq {k : ℕ} (hk : 2 < k) :
     IsClosed {p : SobolevFieldSpace f m k × SobolevFieldSpace f m k |
       ∃ u ∈ sobolevGaugeGroup (s := k + 1) (by norm_cast; omega),

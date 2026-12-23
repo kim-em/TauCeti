@@ -12,95 +12,107 @@ import TauCeti.Analysis.Distribution.SchwartzSpace.Cutoff
 import TauCeti.Analysis.Distribution.SchwartzSpace.Deriv
 import TauCeti.Analysis.Distribution.TemperedDistribution.Bernstein
 import TauCeti.Analysis.Distribution.TemperedDistribution.Lp
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# Uniqueness of distributional solutions of the wave equation in `L¹_t L^r_x`
+# Uniqueness of distributional solutions of the wave equation in $`L^1_t L^r_x`
 
-On a finite-dimensional real inner product space `E`, a function `u` of time with values in the
-tempered distributions `𝓢'(E, F)` solves the free wave equation `∂ₜ²u = Δu` with zero Cauchy data
-`u(0) = ∂ₜu(0) = 0` in the sense of distributions in space on `[0, T]` when, for every Schwartz
-function `φ` and every `t ∈ [0, T]`,
+On a finite-dimensional real inner product space $`E`, a function $`u` of time with values in the
+tempered distributions $`\mathcal{S}'(E, F)` solves the free wave equation
+$`\partial_t^2 u = \Delta u` with zero Cauchy data $`u(0) = \partial_t u(0) = 0` in the sense of
+distributions in space on $`[0, T]` when, for every Schwartz function $`\varphi` and every
+$`t \in [0, T]`,
 
-`u(t)(φ) = ∫_{(0,t]} (t - s) u(s)(Δφ) ds`,
+$`u(t)(\varphi) = \int_{(0,t]} (t - s)\, u(s)(\Delta\varphi)\, ds`,
 
-which is Taylor's formula of order one for `t ↦ u(t)(φ)`, whose second derivative is `u(t)(Δφ)`.
-This file proves that such a solution vanishes on `[0, T]` as soon as it is integrable in time
-against an `Lᵖ` norm of the test function: `‖u(s)(φ)‖ ≤ m(s) ‖φ‖_p` for almost every
-`s ∈ (0, T]`, with `m` integrable. No continuity in time is assumed. If the identity is only known
-for almost every `t`, separately for each `φ`, then `u(t)(φ) = 0` for almost every `t`, for each
-`φ`. This is the form in which solutions obtained as limits in mixed norms satisfy the equation,
-since such limits are only determined for almost every time.
+which is Taylor's formula of order one for $`t \mapsto u(t)(\varphi)`, whose second derivative is
+$`u(t)(\Delta\varphi)`. This file proves that such a solution vanishes on $`[0, T]` as soon as it is
+integrable in time against an $`L^p` norm of the test function:
+$`\|u(s)(\varphi)\| \le m(s) \|\varphi\|_p` for almost every $`s \in (0, T]`, with $`m` integrable.
+No continuity in time is assumed. If the identity is only known for almost every $`t`, separately
+for each $`\varphi`, then $`u(t)(\varphi) = 0` for almost every $`t`, for each $`\varphi`. This is
+the form in which solutions obtained as limits in mixed norms satisfy the equation, since such
+limits are only determined for almost every time.
 
-For a function `u` of time with values in `L^r(E, F)`, `1 ≤ r ≤ ∞`, Hölder's inequality gives this
-bound with `m(s) = ‖u(s)‖_r` and the conjugate exponent `p`, so a solution in `L¹((0, T); L^r)`
-vanishes. On the bounded interval `(0, T)` this contains every Strichartz class
-`L^q((0, T); L^r)`, `q ≥ 1`. Applied to the difference of two solutions of the forced equation with
-the same Cauchy data and forcing, it gives uniqueness for the Cauchy problem in these classes, in
-which the solutions need not take values in `L²`, unlike in
-`TauCeti.eqOn_zero_of_forall_inner_toLp_eq_integral_smul_inner_toLp_laplacian`, where `u` is
-continuous with values in `L²`.
+For a function $`u` of time with values in $`L^r(E, F)`, $`1 \le r \le \infty`, Hölder's inequality
+gives this bound with $`m(s) = \|u(s)\|_r` and the conjugate exponent $`p`, so a solution in
+$`L^1((0, T); L^r)` vanishes. On the bounded interval $`(0, T)` this contains every Strichartz class
+$`L^q((0, T); L^r)`, $`q \ge 1`. Applied to the difference of two solutions of the forced equation
+with the same Cauchy data and forcing, it gives uniqueness for the Cauchy problem in these classes,
+in which the solutions need not take values in $`L^2`, unlike in
+{name (scope := "TauCeti.Analysis.PDE.Wave.Uniqueness")}`TauCeti.eqOn_zero_of_forall_inner_toLp_eq_integral_smul_inner_toLp_laplacian`,
+where $`u` is continuous with values in $`L^2`.
 
 For solutions obtained as limits in mixed norms, the natural form of the equation is the wave
-equation tested against `θ(t) φ(x)` rather than Taylor's formula. Once the Cauchy data are taken
-into account, this weak formulation with zero Cauchy data reads: for every smooth function `θ`
-with `θ(T) = θ'(T) = 0`,
+equation tested against $`\theta(t) \varphi(x)` rather than Taylor's formula. Once the Cauchy data
+are taken into account, this weak formulation with zero Cauchy data reads: for every smooth function
+$`\theta` with $`\theta(T) = \theta'(T) = 0`,
 
-`∫_{[0,T]} θ''(t) u(t)(φ) dt = ∫_{[0,T]} θ(t) u(t)(Δφ) dt`,
+$`\int_{[0,T]} \theta''(t)\, u(t)(\varphi)\, dt = \int_{[0,T]} \theta(t)\, u(t)(\Delta\varphi)\, dt`,
 
-where `θ` need not vanish near `0`, which imposes the Cauchy data. This weak formulation in time is
-Taylor's formula for almost every `t`
-(`TauCeti.ae_eq_setIntegral_sub_smul_of_forall_setIntegral_deriv_deriv_smul_eq`), so its
+where $`\theta` need not vanish near $`0`, which imposes the Cauchy data. This weak formulation in
+time is Taylor's formula for almost every $`t`
+({name}`TauCeti.ae_eq_setIntegral_sub_smul_of_forall_setIntegral_deriv_deriv_smul_eq`), so its
 solutions vanish too
-(`TauCeti.ae_apply_eq_zero_of_forall_setIntegral_deriv_deriv_smul_apply_eq`).
+({forward}`TauCeti.ae_apply_eq_zero_of_forall_setIntegral_deriv_deriv_smul_apply_eq`).
 
-For two complex `L^r`-valued solutions `u, v` with `r ≠ 1`, tested against `θ(t) ψ(x)` through the
-inner product of `ℂ`, this gives `u(t) = v(t)` in `L^r` for almost every `t ∈ [0, T]`
-(`TauCeti.ae_eq_of_forall_setIntegral_deriv_deriv_smul_integral_inner_sub_eq`): the difference has
-vanishing pairing with each Schwartz function for almost every `t`, and countably many Schwartz
-functions determine an element of `L^r`
-(`MeasureTheory.Lp.ae_eq_of_forall_ae_toTemperedDistribution_apply_eq`). This is the form in which
-weak solutions of the Cauchy problem with data in homogeneous Besov spaces, which need not lie in
-`L²`, are compared.
+For two complex $`L^r`-valued solutions $`u, v` with $`r \ne 1`, tested against $`\theta(t) \psi(x)`
+through the inner product of $`\mathbb{C}`, this gives $`u(t) = v(t)` in $`L^r` for almost every
+$`t \in [0, T]`
+({forward}`TauCeti.ae_eq_of_forall_setIntegral_deriv_deriv_smul_integral_inner_sub_eq`): the
+difference has vanishing pairing with each Schwartz function for almost every $`t`, and countably
+many Schwartz functions determine an element of $`L^r`
+({name}`MeasureTheory.Lp.ae_eq_of_forall_ae_toTemperedDistribution_apply_eq`). This is the form in
+which weak solutions of the Cauchy problem with data in homogeneous Besov spaces, which need not lie
+in $`L^2`, are compared.
 
 ## Main declarations
 
-All declarations are in the `TauCeti` namespace.
+All declarations are in the TauCeti namespace.
 
-* `eqOn_zero_of_forall_apply_eq_setIntegral_sub_smul_apply_laplacian` and
-  `ae_apply_eq_zero_of_ae_apply_eq_setIntegral_sub_smul_apply_laplacian`: uniqueness for
-  tempered-distribution-valued solutions of Taylor's formula, at every time and almost everywhere.
-* `eqOn_zero_of_forall_integral_smul_eq_setIntegral_sub_smul_integral_laplacian_smul` and
-  `ae_integral_smul_eq_zero_of_ae_integral_smul_eq_setIntegral_sub_smul_integral_laplacian_smul`:
-  the same for `L^r`-valued solutions in `L¹((0, T); L^r)`.
-* `ae_apply_eq_zero_of_forall_setIntegral_deriv_deriv_smul_apply_eq` and
-  `ae_integral_smul_eq_zero_of_forall_setIntegral_deriv_deriv_smul_integral_smul_eq`: uniqueness
-  for the weak formulation of the Cauchy problem tested against `θ(t) φ(x)`.
-* `ae_eq_of_forall_setIntegral_deriv_deriv_smul_integral_inner_sub_eq`: two solutions in
-  `L¹((0, T); L^r)`, `r ≠ 1`, with the same weak formulation agree in `L^r` at almost every time.
+* {forward (full := TauCeti.eqOn_zero_of_forall_apply_eq_setIntegral_sub_smul_apply_laplacian)}`eqOn_zero_of_forall_apply_eq_setIntegral_sub_smul_apply_laplacian`
+  and
+  {forward (full := TauCeti.ae_apply_eq_zero_of_ae_apply_eq_setIntegral_sub_smul_apply_laplacian)}`ae_apply_eq_zero_of_ae_apply_eq_setIntegral_sub_smul_apply_laplacian`:
+  uniqueness for tempered-distribution-valued solutions of Taylor's formula, at every time and
+  almost everywhere.
+* {forward (full := TauCeti.eqOn_zero_of_forall_integral_smul_eq_setIntegral_sub_smul_integral_laplacian_smul)}`eqOn_zero_of_forall_integral_smul_eq_setIntegral_sub_smul_integral_laplacian_smul`
+  and
+  {forward (full := TauCeti.ae_integral_smul_eq_zero_of_ae_integral_smul_eq_setIntegral_sub_smul_integral_laplacian_smul)}`ae_integral_smul_eq_zero_of_ae_integral_smul_eq_setIntegral_sub_smul_integral_laplacian_smul`:
+  the same for $`L^r`-valued solutions in $`L^1((0, T); L^r)`.
+* {forward (full := TauCeti.ae_apply_eq_zero_of_forall_setIntegral_deriv_deriv_smul_apply_eq)}`ae_apply_eq_zero_of_forall_setIntegral_deriv_deriv_smul_apply_eq`
+  and
+  {forward (full := TauCeti.ae_integral_smul_eq_zero_of_forall_setIntegral_deriv_deriv_smul_integral_smul_eq)}`ae_integral_smul_eq_zero_of_forall_setIntegral_deriv_deriv_smul_integral_smul_eq`:
+  uniqueness for the weak formulation of the Cauchy problem tested against $`\theta(t) \varphi(x)`.
+* {forward (full := TauCeti.ae_eq_of_forall_setIntegral_deriv_deriv_smul_integral_inner_sub_eq)}`ae_eq_of_forall_setIntegral_deriv_deriv_smul_integral_inner_sub_eq`:
+  two solutions in $`L^1((0, T); L^r)`, $`r \ne 1`, with the same weak formulation agree in $`L^r`
+  at almost every time.
 
 ## The argument
 
 The argument follows the Schrödinger analogue
-`TauCeti.eqOn_zero_of_forall_apply_eq_I_smul_setIntegral_apply_laplacian` in
-`TauCeti.Analysis.PDE.Schrodinger.Uniqueness`, with its first-order kernel `i` replaced by the
-Taylor kernel `t - s`.
+{name (scope := "TauCeti.Analysis.PDE.Schrodinger.Uniqueness")}`TauCeti.eqOn_zero_of_forall_apply_eq_I_smul_setIntegral_apply_laplacian`
+in {module -checked}`TauCeti.Analysis.PDE.Schrodinger.Uniqueness`, with its first-order kernel $`i`
+replaced by the Taylor kernel $`t - s`.
 
-The weak formulation can be iterated. Since `0 ≤ t - s ≤ T` for `0 < s ≤ t ≤ T`, by induction on
-`k`,
+The weak formulation can be iterated. Since $`0 \le t - s \le T` for $`0 < s \le t \le T`, by
+induction on $`k`,
 
-`‖u(t)(φ)‖ ≤ ‖Δᵏ⁺¹ φ‖_p M Tᵏ⁺¹ tᵏ / k!`, `M = ∫_{(0,T]} |m|`,
+$`\|u(t)(\varphi)\| \le \|\Delta^{k+1} \varphi\|_p M T^{k+1} t^k / k!`, $`M = \int_{(0,T]} |m|`,
 
-for almost every `t`. If the Fourier transform of `φ` vanishes outside a ball of radius `R`,
-Bernstein's inequality for the Laplacian
-(`TauCeti.exists_norm_toLp_iterate_laplacian_le_of_isVanishingOn_fourier`) gives
-`‖Δᵏ⁺¹ φ‖_p ≤ (C R²)ᵏ⁺¹ ‖φ‖_p`, and `(C R² T t)ᵏ / k! → 0`. So `u(t)(φ) = 0` for such `φ`. A
-general Schwartz function `φ` is the limit in Schwartz space of the band-limited functions
-`𝓕⁻ (χ(·/n) 𝓕 φ)`, for a bump function `χ` (`SchwartzMap.tendsto_smulLeftCLM_contDiffBump`), hence
-also in `Lᵖ`, and the bound `‖u(t)(ψ)‖ ≤ m(t) ‖ψ‖_p` passes the vanishing to the limit.
+for almost every $`t`. If the Fourier transform of $`\varphi` vanishes outside a ball of radius
+$`R`, Bernstein's inequality for the Laplacian
+({name}`TauCeti.exists_norm_toLp_iterate_laplacian_le_of_isVanishingOn_fourier`) gives
+$`\|\Delta^{k+1} \varphi\|_p \le (C R^2)^{k+1} \|\varphi\|_p`, and $`(C R^2 T t)^k / k! \to 0`. So
+$`u(t)(\varphi) = 0` for such $`\varphi`. A general Schwartz function $`\varphi` is the limit in
+Schwartz space of the band-limited functions $`\mathcal{F}^- (\chi(\cdot/n) \mathcal{F} \varphi)`,
+for a bump function $`\chi` ({name}`SchwartzMap.tendsto_smulLeftCLM_contDiffBump`), hence also in
+$`L^p`, and the bound $`\|u(t)(\psi)\| \le m(t) \|\psi\|_p` passes the vanishing to the limit.
 
 ## References
 
-* T. Tao, *Nonlinear Dispersive Equations: Local and Global Analysis*, CBMS Regional Conference
+* T. Tao, _Nonlinear Dispersive Equations: Local and Global Analysis_, CBMS Regional Conference
   Series in Mathematics 106, AMS, 2006, Section 2.3.
 -/
 
@@ -116,8 +128,9 @@ namespace TauCeti
 variable {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E] [FiniteDimensional ℝ E]
   [MeasurableSpace E] [BorelSpace E] {F : Type*} [NormedAddCommGroup F] [NormedSpace ℂ F]
 
-/-- The Taylor integral `∫_{(0,t]} (t - s) f(s) ds` is bounded by `T ∫_{(0,t]} B` for
-`0 < t ≤ T` when `‖f‖ ≤ B` almost everywhere on `(0, t]`, since `0 ≤ t - s ≤ T` there. -/
+/-- The Taylor integral $`\int_{(0,t]} (t - s) f(s) ds` is bounded by $`T \int_{(0,t]} B` for
+$`0 < t \le T` when $`\|f\| \le B` almost everywhere on $`(0, t]`, since $`0 \le t - s \le T` there.
+-/
 private theorem norm_setIntegral_sub_smul_le {f : ℝ → F} {B : ℝ → ℝ} {T t : ℝ}
     (ht : t ∈ Ioc 0 T) (hB : IntegrableOn B (Ioc 0 t))
     (hfB : ∀ᵐ s ∂volume.restrict (Ioc 0 t), ‖f s‖ ≤ B s) :
@@ -128,10 +141,11 @@ private theorem norm_setIntegral_sub_smul_le {f : ℝ → F} {B : ℝ → ℝ} {
   rw [norm_smul, Real.norm_eq_abs, abs_of_nonneg (sub_nonneg.2 hsI.2)]
   exact mul_le_mul (by linarith [hsI.1, ht.2]) hs (norm_nonneg _) (ht.1.le.trans ht.2)
 
-/-- **The iterated weak formulation.** A solution of `u(t)(φ) = ∫_{(0,t]} (t - s) u(s)(Δφ) ds`,
-for almost every `t ∈ (0, T]` and every `φ`, with `‖u(s)(φ)‖ ≤ m(s) ‖φ‖_p` satisfies
-`‖u(t)(φ)‖ ≤ ‖Δᵏ⁺¹ φ‖_p M Tᵏ⁺¹ tᵏ / k!` for almost every `t ∈ (0, T]`, where
-`M = ∫_{(0,T]} |m|`. -/
+/-- *The iterated weak formulation.* A solution of
+$`u(t)(\varphi) = \int_{(0,t]} (t - s)\, u(s)(\Delta\varphi)\, ds`, for almost every $`t \in (0, T]`
+and every {lean}`φ`, with $`\|u(s)(\varphi)\| \le m(s) \|\varphi\|_p` satisfies
+$`\|u(t)(\varphi)\| \le \|\Delta^{k+1} \varphi\|_p M T^{k+1} t^k / k!` for almost every
+$`t \in (0, T]`, where $`M = \int_{(0,T]} |m|`. -/
 private theorem ae_norm_apply_le_of_ae_apply_eq {u : ℝ → 𝓢'(E, F)} {T : ℝ} {p : ℝ≥0∞}
     [Fact (1 ≤ p)] {m : ℝ → ℝ} (hm : IntegrableOn m (Ioc 0 T))
     (hbound : ∀ᵐ s ∂volume.restrict (Ioc 0 T), ∀ φ : 𝓢(E, ℂ), ‖u s φ‖ ≤ m s * ‖φ.toLp p‖)
@@ -189,8 +203,8 @@ private theorem ae_norm_apply_le_of_ae_apply_eq {u : ℝ → 𝓢'(E, F)} {T : �
         field_simp
         ring
 
-/-- **The band-limited case.** If `φ` has a compactly supported Fourier transform, the iterated
-bounds and Bernstein's inequality force `u(t)(φ) = 0` for almost every `t ∈ (0, T]`. -/
+/-- *The band-limited case.* If {lean}`φ` has a compactly supported Fourier transform, the iterated
+bounds and Bernstein's inequality force $`u(t)(\varphi) = 0` for almost every $`t \in (0, T]`. -/
 private theorem ae_apply_eq_zero_of_hasCompactSupport_fourier {u : ℝ → 𝓢'(E, F)}
     {T : ℝ} {p : ℝ≥0∞} [Fact (1 ≤ p)] {m : ℝ → ℝ} (hm : IntegrableOn m (Ioc 0 T))
     (hbound : ∀ᵐ s ∂volume.restrict (Ioc 0 T), ∀ φ : 𝓢(E, ℂ), ‖u s φ‖ ≤ m s * ‖φ.toLp p‖)
@@ -203,16 +217,17 @@ private theorem ae_apply_eq_zero_of_hasCompactSupport_fourier {u : ℝ → 𝓢'
   exact eq_zero_of_forall_norm_le_norm_toLp_iterate_laplacian_mul_pow_div_factorial
     (A := (∫ s in Ioc 0 T, |m s|) * T) (B := T * t) hφ fun k ↦ (ht k).trans_eq (by ring)
 
-/-- **Uniqueness for the wave equation in the sense of distributions, almost everywhere in time.**
-Let `u : ℝ → 𝓢'(E, F)` solve the free wave equation `∂ₜ²u = Δu` with zero Cauchy data in the
-sense of distributions in space on `(0, T]`: for every Schwartz function `φ` and almost every
-`t ∈ (0, T]`,
+/-- *Uniqueness for the wave equation in the sense of distributions, almost everywhere in time.* Let
+$`u : \mathbb{R} \to \mathcal{S}'(E, F)` solve the free wave equation $`\partial_t^2 u = \Delta u`
+with zero Cauchy data in the sense of distributions in space on $`(0, T]`: for every Schwartz
+function {lean}`φ` and almost every $`t \in (0, T]`,
 
-`u(t)(φ) = ∫_{(0,t]} (t - s) u(s)(Δφ) ds`.
+$`u(t)(\varphi) = \int_{(0,t]} (t - s)\, u(s)(\Delta\varphi)\, ds`.
 
-If for some `1 ≤ p ≤ ∞` and some `m` integrable on `(0, T]` the bound `‖u(s)(φ)‖ ≤ m(s) ‖φ‖_p`
-holds for almost every `s ∈ (0, T]` and every Schwartz `φ`, then for every Schwartz `φ`,
-`u(t)(φ) = 0` for almost every `t ∈ (0, T]`. -/
+If for some $`1 \le p \le \infty` and some {lean}`m` integrable on $`(0, T]` the bound
+$`\|u(s)(\varphi)\| \le m(s) \|\varphi\|_p` holds for almost every $`s \in (0, T]` and every
+Schwartz {lean}`φ`, then for every Schwartz {lean}`φ`, $`u(t)(\varphi) = 0` for almost every
+$`t \in (0, T]`. -/
 theorem ae_apply_eq_zero_of_ae_apply_eq_setIntegral_sub_smul_apply_laplacian
     {u : ℝ → 𝓢'(E, F)} {T : ℝ} {p : ℝ≥0∞} [Fact (1 ≤ p)] {m : ℝ → ℝ}
     (hm : IntegrableOn m (Ioc 0 T))
@@ -250,14 +265,16 @@ theorem ae_apply_eq_zero_of_ae_apply_eq_setIntegral_sub_smul_apply_laplacian
   calc ‖u t φ‖ = ‖u t (φ - ψ n)‖ := by rw [map_sub, ht n, sub_zero]
     _ ≤ m t * ‖(φ - ψ n).toLp p volume‖ := htb _
 
-/-- **Uniqueness for the wave equation in the sense of distributions.** Let `u : ℝ → 𝓢'(E, F)`
-solve the free wave equation `∂ₜ²u = Δu` with zero Cauchy data in the sense of distributions in
-space on `[0, T]`: for every Schwartz function `φ` and every `t ∈ [0, T]`,
+/-- *Uniqueness for the wave equation in the sense of distributions.* Let
+$`u : \mathbb{R} \to \mathcal{S}'(E, F)` solve the free wave equation $`\partial_t^2 u = \Delta u`
+with zero Cauchy data in the sense of distributions in space on $`[0, T]`: for every Schwartz
+function $`\varphi` and every $`t \in [0, T]`,
 
-`u(t)(φ) = ∫_{(0,t]} (t - s) u(s)(Δφ) ds`.
+$`u(t)(\varphi) = \int_{(0,t]} (t - s)\, u(s)(\Delta\varphi)\, ds`.
 
-If for some `1 ≤ p ≤ ∞` and some `m` integrable on `(0, T]` the bound `‖u(s)(φ)‖ ≤ m(s) ‖φ‖_p`
-holds for almost every `s ∈ (0, T]` and every Schwartz `φ`, then `u = 0` on `[0, T]`. -/
+If for some $`1 \le p \le \infty` and some {lean}`m` integrable on $`(0, T]` the bound
+$`\|u(s)(\varphi)\| \le m(s) \|\varphi\|_p` holds for almost every $`s \in (0, T]` and every
+Schwartz $`\varphi`, then $`u = 0` on $`[0, T]`. -/
 theorem eqOn_zero_of_forall_apply_eq_setIntegral_sub_smul_apply_laplacian
     {u : ℝ → 𝓢'(E, F)} {T : ℝ} {p : ℝ≥0∞} [Fact (1 ≤ p)] {m : ℝ → ℝ}
     (hm : IntegrableOn m (Ioc 0 T))
@@ -275,16 +292,17 @@ theorem eqOn_zero_of_forall_apply_eq_setIntegral_sub_smul_apply_laplacian
     with s hs
   simp [hs]
 
-/-- **Uniqueness for the wave equation in `L¹_t L^r_x`, almost everywhere in time.** Let
-`1 ≤ r ≤ ∞` and let `u : ℝ → L^r(E, F)` have `s ↦ ‖u(s)‖_r` integrable on `(0, T]`. If `u` solves
-the free wave equation `∂ₜ²u = Δu` with zero Cauchy data in the sense of distributions in space on
-`(0, T]`: for every Schwartz function `φ` and almost every `t ∈ (0, T]`,
+/-- *Uniqueness for the wave equation in $`L^1_t L^r_x`, almost everywhere in time.* Let
+$`1 \le r \le \infty` and let $`u : \mathbb{R} \to L^r(E, F)` have $`s \mapsto \|u(s)\|_r`
+integrable on $`(0, T]`. If {lean}`u` solves the free wave equation $`\partial_t^2 u = \Delta u`
+with zero Cauchy data in the sense of distributions in space on $`(0, T]`: for every Schwartz
+function {lean}`φ` and almost every $`t \in (0, T]`,
 
-`∫ φ u(t) = ∫_{(0,t]} (t - s) ∫ (Δφ) u(s) ds`,
+$`\int \varphi\, u(t) = \int_{(0,t]} (t - s) \int (\Delta\varphi)\, u(s)\, ds`,
 
-then for every Schwartz `φ`, `∫ φ u(t) = 0` for almost every `t ∈ (0, T]`. This covers every
-Strichartz class `L^q((0, T); L^r)` with `q ≥ 1`; no continuity or measurability in time is
-assumed beyond the integrability of `‖u(s)‖_r`. -/
+then for every Schwartz {lean}`φ`, $`\int \varphi\, u(t) = 0` for almost every $`t \in (0, T]`. This
+covers every Strichartz class $`L^q((0, T); L^r)` with $`q \ge 1`; no continuity or measurability in
+time is assumed beyond the integrability of $`\|u(s)\|_r`. -/
 theorem ae_integral_smul_eq_zero_of_ae_integral_smul_eq_setIntegral_sub_smul_integral_laplacian_smul
     [CompleteSpace F] {r : ℝ≥0∞} [Fact (1 ≤ r)] {T : ℝ} {u : ℝ → Lp F r (volume : Measure E)}
     (hu : IntegrableOn (fun s ↦ ‖u s‖) (Ioc 0 T))
@@ -301,15 +319,16 @@ theorem ae_integral_smul_eq_zero_of_ae_integral_smul_eq_setIntegral_sub_smul_int
   · simpa only [Lp.toTemperedDistribution_apply] using h0
   · simpa only [Lp.toTemperedDistribution_apply] using h φ
 
-/-- **Uniqueness for the wave equation in `L¹_t L^r_x`.** Let `1 ≤ r ≤ ∞` and let
-`u : ℝ → L^r(E, F)` have `s ↦ ‖u(s)‖_r` integrable on `(0, T]`. If `u` solves the free wave
-equation `∂ₜ²u = Δu` with zero Cauchy data in the sense of distributions in space on `[0, T]`: for
-every Schwartz function `φ` and every `t ∈ [0, T]`,
+/-- *Uniqueness for the wave equation in $`L^1_t L^r_x`.* Let $`1 \le r \le \infty` and let
+$`u : \mathbb{R} \to L^r(E, F)` have $`s \mapsto \|u(s)\|_r` integrable on $`(0, T]`. If {lean}`u`
+solves the free wave equation $`\partial_t^2 u = \Delta u` with zero Cauchy data in the sense of
+distributions in space on $`[0, T]`: for every Schwartz function $`\varphi` and every
+$`t \in [0, T]`,
 
-`∫ φ u(t) = ∫_{(0,t]} (t - s) ∫ (Δφ) u(s) ds`,
+$`\int \varphi\, u(t) = \int_{(0,t]} (t - s) \int (\Delta\varphi)\, u(s)\, ds`,
 
-then `u = 0` on `[0, T]`. This covers every Strichartz class `L^q((0, T); L^r)` with `q ≥ 1`; no
-continuity in time is assumed. -/
+then $`u = 0` on $`[0, T]`. This covers every Strichartz class $`L^q((0, T); L^r)` with $`q \ge 1`;
+no continuity in time is assumed. -/
 theorem eqOn_zero_of_forall_integral_smul_eq_setIntegral_sub_smul_integral_laplacian_smul
     [CompleteSpace F] {r : ℝ≥0∞} [Fact (1 ≤ r)] {T : ℝ} {u : ℝ → Lp F r (volume : Measure E)}
     (hu : IntegrableOn (fun s ↦ ‖u s‖) (Ioc 0 T))
@@ -327,18 +346,20 @@ theorem eqOn_zero_of_forall_integral_smul_eq_setIntegral_sub_smul_integral_lapla
     exact Lp.toTemperedDistribution_injective (by simpa using h0 ht)
   · simpa only [Lp.toTemperedDistribution_apply] using h φ t ht
 
-/-- **Uniqueness for the Cauchy problem of the wave equation in the sense of distributions.** Let
-`u : ℝ → 𝓢'(E, F)` solve the free wave equation `∂ₜ²u = Δu` with zero Cauchy data
-`u(0) = ∂ₜu(0) = 0` in the weak sense on `[0, T]`: for every Schwartz function `φ` and every
-smooth function `θ` of time with `θ(T) = θ'(T) = 0`,
+/-- *Uniqueness for the Cauchy problem of the wave equation in the sense of distributions.* Let
+$`u : \mathbb{R} \to \mathcal{S}'(E, F)` solve the free wave equation $`\partial_t^2 u = \Delta u`
+with zero Cauchy data $`u(0) = \partial_t u(0) = 0` in the weak sense on $`[0, T]`: for every
+Schwartz function {lean}`φ` and every smooth function $`\theta` of time with
+$`\theta(T) = \theta'(T) = 0`,
 
-`∫_{[0,T]} θ''(t) u(t)(φ) dt = ∫_{[0,T]} θ(t) u(t)(Δφ) dt`.
+$`\int_{[0,T]} \theta''(t)\, u(t)(\varphi)\, dt = \int_{[0,T]} \theta(t)\, u(t)(\Delta\varphi)\, dt`.
 
-The test functions `θ` need not vanish near `0`, which imposes the Cauchy data. Suppose that each
-`t ↦ u(t)(φ)` is almost everywhere strongly measurable on `[0, T]` and that for some `1 ≤ p ≤ ∞`
-and some `m` integrable on `[0, T]` the bound `‖u(s)(φ)‖ ≤ m(s) ‖φ‖_p` holds for almost
-every `s ∈ [0, T]` and every Schwartz `φ`. Then for every Schwartz `φ`, `u(t)(φ) = 0` for almost
-every `t ∈ [0, T]`. -/
+The test functions $`\theta` need not vanish near $`0`, which imposes the Cauchy data. Suppose that
+each $`t \mapsto u(t)(\varphi)` is almost everywhere strongly measurable on $`[0, T]` and that for
+some $`1 \le p \le \infty` and some {lean}`m` integrable on $`[0, T]` the bound
+$`\|u(s)(\varphi)\| \le m(s) \|\varphi\|_p` holds for almost every $`s \in [0, T]` and every
+Schwartz {lean}`φ`. Then for every Schwartz {lean}`φ`, $`u(t)(\varphi) = 0` for almost every
+$`t \in [0, T]`. -/
 theorem ae_apply_eq_zero_of_forall_setIntegral_deriv_deriv_smul_apply_eq [CompleteSpace F]
     {u : ℝ → 𝓢'(E, F)} {T : ℝ} {p : ℝ≥0∞} [Fact (1 ≤ p)] {m : ℝ → ℝ}
     (hm : IntegrableOn m (Icc 0 T))
@@ -360,18 +381,19 @@ theorem ae_apply_eq_zero_of_forall_setIntegral_deriv_deriv_smul_apply_eq [Comple
     (hm.mono_set Ioc_subset_Icc_self)
     (ae_restrict_of_ae_restrict_of_subset Ioc_subset_Icc_self hbound) htaylor φ
 
-/-- **Uniqueness for the Cauchy problem of the wave equation in `L¹_t L^r_x`.** Let `1 ≤ r ≤ ∞`
-and let `u : ℝ → L^r(E, F)` have `s ↦ ‖u(s)‖_r` integrable on `[0, T]`. Suppose that `u` solves the
-free wave equation `∂ₜ²u = Δu` with zero Cauchy data `u(0) = ∂ₜu(0) = 0` in the weak sense on
-`[0, T]`: for every Schwartz function `φ` and every smooth function `θ` of time with
-`θ(T) = θ'(T) = 0`,
+/-- *Uniqueness for the Cauchy problem of the wave equation in $`L^1_t L^r_x`.* Let
+$`1 \le r \le \infty` and let $`u : \mathbb{R} \to L^r(E, F)` have $`s \mapsto \|u(s)\|_r`
+integrable on $`[0, T]`. Suppose that {lean}`u` solves the free wave equation
+$`\partial_t^2 u = \Delta u` with zero Cauchy data $`u(0) = \partial_t u(0) = 0` in the weak sense
+on $`[0, T]`: for every Schwartz function {lean}`φ` and every smooth function $`\theta` of time with
+$`\theta(T) = \theta'(T) = 0`,
 
-`∫_{[0,T]} θ''(t) ∫ φ u(t) dt = ∫_{[0,T]} θ(t) ∫ (Δφ) u(t) dt`,
+$`\int_{[0,T]} \theta''(t) \int \varphi\, u(t)\, dt = \int_{[0,T]} \theta(t) \int (\Delta\varphi)\, u(t)\, dt`,
 
-where each `t ↦ ∫ φ u(t)` is almost everywhere strongly measurable on `[0, T]`. Then for every
-Schwartz `φ`, `∫ φ u(t) = 0` for almost every `t ∈ [0, T]`. Applied to the difference of two weak
-solutions of the forced Cauchy problem with the same data and forcing, this is uniqueness in every
-Strichartz class `L^q((0, T); L^r)` with `q ≥ 1`. -/
+where each $`t \mapsto \int \varphi\, u(t)` is almost everywhere strongly measurable on $`[0, T]`.
+Then for every Schwartz {lean}`φ`, $`\int \varphi\, u(t) = 0` for almost every $`t \in [0, T]`.
+Applied to the difference of two weak solutions of the forced Cauchy problem with the same data and
+forcing, this is uniqueness in every Strichartz class $`L^q((0, T); L^r)` with $`q \ge 1`. -/
 theorem ae_integral_smul_eq_zero_of_forall_setIntegral_deriv_deriv_smul_integral_smul_eq
     [CompleteSpace F] {r : ℝ≥0∞} [Fact (1 ≤ r)] {T : ℝ} {u : ℝ → Lp F r (volume : Measure E)}
     (hu : IntegrableOn (fun s ↦ ‖u s‖) (Icc 0 T))
@@ -393,24 +415,26 @@ theorem ae_integral_smul_eq_zero_of_forall_setIntegral_deriv_deriv_smul_integral
   · simpa only [Lp.toTemperedDistribution_apply] using h φ
 
 open scoped ComplexInnerProductSpace in
-/-- **Weak solutions of the Cauchy problem for the wave equation in `L¹_t L^r_x` are unique.**
-Let `1 < r ≤ ∞` and let `u, v : ℝ → L^r(E)` have `t ↦ ‖u(t)‖_r` and `t ↦ ‖v(t)‖_r` integrable on
-`[0, T]`, with each pairing `t ↦ ∫ ⟪ψ(x), u(t)(x)⟫ dx` and `t ↦ ∫ ⟪ψ(x), v(t)(x)⟫ dx` with a
-Schwartz function `ψ` almost everywhere strongly measurable there. Suppose that `u` and `v` give the
-same left-hand side of the weak formulation of the Cauchy problem on `[0, T)`: for every Schwartz
-function `ψ` and every smooth `θ : ℝ → ℝ` with `θ(T) = θ'(T) = 0`,
+/-- *Weak solutions of the Cauchy problem for the wave equation in $`L^1_t L^r_x` are unique.* Let
+$`1 < r \le \infty` and let $`u, v : \mathbb{R} \to L^r(E)` have $`t \mapsto \|u(t)\|_r` and
+$`t \mapsto \|v(t)\|_r` integrable on $`[0, T]`, with each pairing
+$`t \mapsto \int \langle \psi(x), u(t)(x) \rangle\, dx` and
+$`t \mapsto \int \langle \psi(x), v(t)(x) \rangle\, dx` with a Schwartz function $`\psi` almost
+everywhere strongly measurable there. Suppose that {lean}`u` and {lean}`v` give the same left-hand
+side of the weak formulation of the Cauchy problem on $`[0, T)`: for every Schwartz function $`\psi`
+and every smooth $`\theta : \mathbb{R} \to \mathbb{R}` with $`\theta(T) = \theta'(T) = 0`,
 
-`∫₀ᵀ θ''(t) ∫ ⟪ψ(x), u(t)(x)⟫ dx dt - ∫₀ᵀ θ(t) ∫ ⟪Δψ(x), u(t)(x)⟫ dx dt`
+$`\int_0^T \theta''(t) \int \langle \psi(x), u(t)(x) \rangle\, dx\, dt - \int_0^T \theta(t) \int \langle \Delta\psi(x), u(t)(x) \rangle\, dx\, dt`
 
-equals the same expression for `v`. Then `u(t) = v(t)` for almost every `t ∈ [0, T]`.
+equals the same expression for {lean}`v`. Then $`u(t) = v(t)` for almost every $`t \in [0, T]`.
 
-Two weak solutions of `∂ₜ²u - Δu = F`, `u(0) = f`, `∂ₜu(0) = g` with the same data and forcing
-satisfy this hypothesis, since the weak formulation equates the expression with terms depending
-only on `θ`, `ψ`, the data and the forcing. Unlike
-`TauCeti.ae_integral_smul_eq_zero_of_forall_setIntegral_deriv_deriv_smul_integral_smul_eq`, the
-conclusion is an equality in `L^r` at almost every time, not of each pairing separately: countably
-many Schwartz functions determine an element of `L^r` when `r ≠ 1`
-(`MeasureTheory.Lp.ae_eq_of_forall_ae_toTemperedDistribution_apply_eq`). -/
+Two weak solutions of $`\partial_t^2 u - \Delta u = F`, $`u(0) = f`, $`\partial_t u(0) = g` with the
+same data and forcing satisfy this hypothesis, since the weak formulation equates the expression
+with terms depending only on $`\theta`, $`\psi`, the data and the forcing. Unlike
+{name}`TauCeti.ae_integral_smul_eq_zero_of_forall_setIntegral_deriv_deriv_smul_integral_smul_eq`,
+the conclusion is an equality in $`L^r` at almost every time, not of each pairing separately:
+countably many Schwartz functions determine an element of $`L^r` when $`r \ne 1`
+({name}`MeasureTheory.Lp.ae_eq_of_forall_ae_toTemperedDistribution_apply_eq`). -/
 theorem ae_eq_of_forall_setIntegral_deriv_deriv_smul_integral_inner_sub_eq {r : ℝ≥0∞}
     [Fact (1 ≤ r)] (hr : r ≠ 1) {T : ℝ} {u v : ℝ → Lp ℂ r (volume : Measure E)}
     (hu : IntegrableOn (fun t ↦ ‖u t‖) (Icc 0 T)) (hv : IntegrableOn (fun t ↦ ‖v t‖) (Icc 0 T))

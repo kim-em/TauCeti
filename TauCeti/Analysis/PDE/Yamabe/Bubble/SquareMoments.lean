@@ -9,22 +9,24 @@ public import TauCeti.Analysis.PDE.Yamabe.Bubble.Moments
 import TauCeti.Analysis.PDE.Yamabe.Bubble.Decay
 import Mathlib.MeasureTheory.Integral.DominatedConvergence
 
+set_option doc.verso true
+
 /-!
 # Concentration of the square moments of Yamabe bubbles
 
-For `0 ≤ p < n - 4`, the weighted square density `‖x - b‖ ^ p U_{t,b}(x)²`, divided by
-`t ^ (p + 2)`, concentrates at `b`. Against any bounded measurable function continuous at `b`,
-its integral converges to the value of that function at `b` times the exact beta moment.
+For $`0 \le p < n - 4`, the weighted square density $`\|x - b\|^p U_{t,b}(x)^2`, divided by
+$`t^{p + 2}`, concentrates at $`b`. Against any bounded measurable function continuous at $`b`,
+its integral converges to the value of that function at $`b` times the exact beta moment.
 In particular, a cutoff equal to one near the centre preserves the leading coefficient.
-When the cutoff equals one on a fixed ball of radius `r > 0`, its error is bounded by
-`(C + 1) (2t/r)^(n-2)` times the square moment at scale `r`, where `|χ| ≤ C`.
-The case `p = 2` in dimensions at least seven has scale `t⁴`, as needed for second-order
+When the cutoff equals one on a fixed ball of radius $`r > 0`, its error is bounded by
+$`(C + 1) (2t/r)^{n-2}` times the square moment at scale $`r`, where $`|\chi| \le C`.
+The case $`p = 2` in dimensions at least seven has scale $`t^4`, as needed for second-order
 potential terms in localized bubble energies.
 
 ## References
 
-* J. M. Lee and T. H. Parker, *The Yamabe problem*, Bull. Amer. Math. Soc. 17 (1987), §6.
-* T. Aubin, *Problèmes isopérimétriques et espaces de Sobolev*, J. Differential Geom. 11
+* J. M. Lee and T. H. Parker, _The Yamabe problem_, Bull. Amer. Math. Soc. 17 (1987), §6.
+* T. Aubin, _Problèmes isopérimétriques et espaces de Sobolev_, J. Differential Geom. 11
   (1976).
 -/
 
@@ -37,10 +39,10 @@ open Filter InnerProductSpace MeasureTheory Metric Module ProbabilityTheory Real
 variable {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E]
   [MeasurableSpace E] [BorelSpace E]
 
-/-- Outside a ball on which a bounded measurable cutoff equals one, its error in a finite
-square moment is bounded by `(C + 1) * (2 * t / r) ^ (n - 2)` times the moment at scale `r`,
-where `‖χ x‖ ≤ C` for every `x`. In particular the error has order `t ^ (n - 2)` at fixed
-`r > 0`. -/
+/-- Outside a ball on which a bounded measurable cutoff equals one, its error in a finite square
+moment is bounded by $`(C + 1) \cdot (2 \cdot t / r)^{n - 2}` times the moment at scale {lean}`r`,
+where $`\|\chi x\| \le C` for every $`x`. In particular the error has order $`t^{n - 2}` at fixed
+$`r > 0`. -/
 theorem abs_integral_cutoff_norm_sub_rpow_mul_bubble_sq_sub_le
     (μ : Measure E) [μ.IsAddHaarMeasure] {p : ℝ} (hp : 0 ≤ p)
     (hpn : p < (finrank ℝ E : ℝ) - 4) {χ : E → ℝ} (hχ : Measurable χ)

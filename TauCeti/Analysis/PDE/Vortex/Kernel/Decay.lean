@@ -13,91 +13,101 @@ import TauCeti.Analysis.SpecialFunctions.JapaneseBracket.Exp
 import TauCeti.Analysis.SpecialFunctions.JapaneseBracket.SoftMin
 import TauCeti.MeasureTheory.Function.L2Space
 import TauCeti.MeasureTheory.Integral.Lebesgue.Truncation
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Exponential decay of the kernel of the gauge-fixed vortex operator
 
-Let `x` be a plane vortex, in the coordinates of `TauCeti.Vortex.equation`, with `|α| → 1` and
-`∇₁ α → 0` at infinity, and let `L_x = d₀* ⊕ d₁` be its gauge-fixed operator
-(`TauCeti.Vortex.gaugeFixedOperator`). The `C²` square-integrable solutions of `L_x y = 0`
-(`TauCeti.Vortex.gaugeFixedKernel`) form the tangent space of the vortex moduli space. This file
-proves that they decay exponentially at every rate below the vacuum mass `1 / 2`: with
-`ρ(z) = √(1 + |z|²)` and `c < 1 / 2`, there is `K`, depending only on the vortex and `c`, such
-that every kernel element satisfies
+Let $`x` be a plane vortex, in the coordinates of {name}`TauCeti.Vortex.equation`, with
+$`|\alpha| \to 1` and $`\nabla_1 \alpha \to 0` at infinity, and let $`L_x = d_0^* \oplus d_1` be its
+gauge-fixed operator ({name}`TauCeti.Vortex.gaugeFixedOperator`). The $`C^2` square-integrable
+solutions of $`L_x y = 0` ({name}`TauCeti.Vortex.gaugeFixedKernel`) form the tangent space of the
+vortex moduli space. This file proves that they decay exponentially at every rate below the vacuum
+mass $`1 / 2`: with $`\rho(z) = \sqrt{1 + |z|^2}` and $`c < 1 / 2`, there is $`K`, depending only on
+the vortex and $`c`, such that every kernel element satisfies
 
-`‖exp(c ρ) y‖₂ ≤ K ‖y‖₂`
+$`\|\exp(c \rho) y\|_2 \le K \|y\|_2`
 
-(`TauCeti.Vortex.exists_eLpNorm_exp_mul_smul_le_of_mem_gaugeFixedKernel`). In particular
-`exp(c ρ) y` is square integrable
-(`TauCeti.Vortex.memLp_exp_mul_smul_of_mem_gaugeFixedKernel`). This is the decay that the kernel
-projections need in the exponentially weighted estimates for the complement inverse, whose output
-estimate is `TauCeti.Vortex.exists_eLpNorm_exp_mul_smul_le_of_integral_inner_gaugeFixedAdjoint_eq`:
-for an orthonormal basis `(eᵢ)` of the finite-dimensional kernel and `c ≥ 0`, the projection
-`Π f = ∑ ⟪f, eᵢ⟫ eᵢ` satisfies `‖exp(c ρ) Π f‖₂ ≤ (∑ᵢ ‖exp(c ρ) eᵢ‖₂) ‖f‖₂`, and the bound here
-makes the right side finite. The projection itself is not constructed here.
+({forward}`TauCeti.Vortex.exists_eLpNorm_exp_mul_smul_le_of_mem_gaugeFixedKernel`). In particular
+$`\exp(c \rho) y` is square integrable
+({forward}`TauCeti.Vortex.memLp_exp_mul_smul_of_mem_gaugeFixedKernel`). This is the decay that the
+kernel projections need in the exponentially weighted estimates for the complement inverse, whose
+output estimate is
+{name (scope := "TauCeti.Analysis.PDE.Vortex.RightInverse")}`TauCeti.Vortex.exists_eLpNorm_exp_mul_smul_le_of_integral_inner_gaugeFixedAdjoint_eq`:
+for an orthonormal basis $`(e_i)` of the finite-dimensional kernel and $`c \ge 0`, the projection
+$`\Pi f = \sum \langle f, e_i \rangle e_i` satisfies
+$`\|\exp(c \rho) \Pi f\|_2 \le (\sum_i \|\exp(c \rho) e_i\|_2) \|f\|_2`, and the bound here makes
+the right side finite. The projection itself is not constructed here.
 
-The proof is an Agmon-type estimate (Agmon 1982), which uses `ρ` only as a smooth function with
-gradient at most one, so it is carried out for any such `Φ` in place of `ρ`. Suppose the exterior
-coercivity of `L_x` holds at a mass `c₁` for variations vanishing where `|Φ - s₀| ≤ r`; for `Φ = ρ`
-this region contains the disc of radius `R` outside which
-`TauCeti.Vortex.exists_exterior_integral_norm_sq_gaugeFixedOperator_ge` gives it, at every mass
-`c₁ < 1 / 2`. Since `L_x (χ y) = σ(dχ) y` for a kernel element `y`, it gives
-`c₁² ∫ |χ y|² ≤ ∫ |dχ|² |y|²` for every bounded weight `χ` vanishing on that region
-(`TauCeti.Vortex.mul_integral_norm_sq_smul_le_of_mem_gaugeFixedKernel`). Take `χ = (1 - b) V` for
-a cutoff `b` along `Φ`, equal to one where `|Φ - s₀| ≤ r` and vanishing where `|Φ - s₀|` exceeds a
-larger `R₂` (`TauCeti.exists_contDiff_cutoff_comp_sub`), and the bounded weights
-`V = W / (1 + ε W)`, `W = exp(c (Φ - s₀))`, whose logarithmic gradient is at most `c ≥ 0`. Then
-`|dχ|² ≤ c² χ² + K₀`, where `K₀` collects the terms carrying `db`, which live where
-`|Φ - s₀| ≤ R₂`. Since `c < c₁`, the term `c² χ²` is absorbed on the left, leaving a bound on
-`∫ V² |y|²` that is uniform in `ε`, and Fatou's lemma
-(`TauCeti.lintegral_ofReal_sq_mul_le_of_forall_lintegral_div_one_add_mul_le`) lets `ε → 0`. This
-gives `‖exp(c (Φ - s₀)) y‖₂ ≤ K ‖y‖₂` with `K` depending only on `c`, `c₁` and `r`
-(`exists_forall_eLpNorm_exp_mul_sub_smul_le_of_mul_integral_norm_sq_le`). For `Φ = ρ` this gives
-the bound above with a constant depending only on `c`, the mass `c₁` and the radius `R` of the
-exterior estimate (`exists_forall_eLpNorm_exp_mul_smul_le_of_mul_integral_norm_sq_le`). For the
-smooth framed vortices of degree `m` whose zeros lie in a fixed disc, the exterior estimate holds
-with a common radius
-(`exists_forall_exterior_integral_norm_sq_gaugeFixedOperator_ge_of_forall_mem_norm_le`), so
-the decay bound holds with one constant over every compact window of divisors, collisions of zeros
-included (`exists_forall_eLpNorm_exp_mul_smul_le_of_mem_gaugeFixedKernel_of_forall_mem_norm_le`).
+The proof is an Agmon-type estimate (Agmon 1982), which uses $`\rho` only as a smooth function with
+gradient at most one, so it is carried out for any such $`\Phi` in place of $`\rho`. Suppose the
+exterior coercivity of $`L_x` holds at a mass $`c_1` for variations vanishing where
+$`|\Phi - s_0| \le r`; for $`\Phi = \rho` this region contains the disc of radius $`R` outside which
+{name}`TauCeti.Vortex.exists_exterior_integral_norm_sq_gaugeFixedOperator_ge` gives it, at every
+mass $`c_1 < 1 / 2`. Since $`L_x (\chi y) = \sigma(d\chi) y` for a kernel element $`y`, it gives
+$`c_1^2 \int |\chi y|^2 \le \int |d\chi|^2 |y|^2` for every bounded weight $`\chi` vanishing on that
+region ({name}`TauCeti.Vortex.mul_integral_norm_sq_smul_le_of_mem_gaugeFixedKernel`). Take
+$`\chi = (1 - b) V` for a cutoff $`b` along $`\Phi`, equal to one where $`|\Phi - s_0| \le r` and
+vanishing where $`|\Phi - s_0|` exceeds a larger $`R_2`
+({name}`TauCeti.exists_contDiff_cutoff_comp_sub`), and the bounded weights
+$`V = W / (1 + \varepsilon W)`, $`W = \exp(c (\Phi - s_0))`, whose logarithmic gradient is at most
+$`c \ge 0`. Then $`|d\chi|^2 \le c^2 \chi^2 + K_0`, where $`K_0` collects the terms carrying $`db`,
+which live where $`|\Phi - s_0| \le R_2`. Since $`c < c_1`, the term $`c^2 \chi^2` is absorbed on
+the left, leaving a bound on $`\int V^2 |y|^2` that is uniform in $`\varepsilon`, and Fatou's lemma
+({name}`TauCeti.lintegral_ofReal_sq_mul_le_of_forall_lintegral_div_one_add_mul_le`) lets
+$`\varepsilon \to 0`. This gives $`\|\exp(c (\Phi - s_0)) y\|_2 \le K \|y\|_2` with $`K` depending
+only on $`c`, $`c_1` and $`r`
+({forward (full := TauCeti.Vortex.exists_forall_eLpNorm_exp_mul_sub_smul_le_of_mul_integral_norm_sq_le)}`exists_forall_eLpNorm_exp_mul_sub_smul_le_of_mul_integral_norm_sq_le`).
+For $`\Phi = \rho` this gives the bound above with a constant depending only on $`c`, the mass
+$`c_1` and the radius $`R` of the exterior estimate
+({forward (full := TauCeti.Vortex.exists_forall_eLpNorm_exp_mul_smul_le_of_mul_integral_norm_sq_le)}`exists_forall_eLpNorm_exp_mul_smul_le_of_mul_integral_norm_sq_le`).
+For the smooth framed vortices of degree $`m` whose zeros lie in a fixed disc, the exterior estimate
+holds with a common radius
+({name (full := TauCeti.Vortex.exists_forall_exterior_integral_norm_sq_gaugeFixedOperator_ge_of_forall_mem_norm_le)}`exists_forall_exterior_integral_norm_sq_gaugeFixedOperator_ge_of_forall_mem_norm_le`),
+so the decay bound holds with one constant over every compact window of divisors, collisions of
+zeros included
+({forward (full := TauCeti.Vortex.exists_forall_eLpNorm_exp_mul_smul_le_of_mem_gaugeFixedKernel_of_forall_mem_norm_le)}`exists_forall_eLpNorm_exp_mul_smul_le_of_mem_gaugeFixedKernel_of_forall_mem_norm_le`).
 
-**Weights centred on the zeros.** The weight `exp(c ρ)` is centred at the origin, so it is large at
-a zero far from the origin, and no constant serves the whole noncompact moduli space. Centring
+*Weights centred on the zeros.* The weight $`\exp(c \rho)` is centred at the origin, so it is large
+at a zero far from the origin, and no constant serves the whole noncompact moduli space. Centring
 the weight on the zeros instead does. At a fixed distance from every zero the exterior estimate
-holds with constants depending only on the degree `m`
-(`exists_forall_integral_norm_sq_gaugeFixedOperator_ge_of_forall_le_norm_sub`), and the smooth soft
-minimum `Φ` of the regularized distances to the zeros (`TauCeti.softMinDist`), which is within
-`1 + log m` of the distance to the zeros, takes the place of `ρ`. So, with `d_D(z)` the distance
-from `z` to the zeros of a vortex with divisor `D`, every kernel element satisfies
-`‖exp(c d_D) y‖₂ ≤ K ‖y‖₂` with `K` depending only on `m` and `c`, uniformly over all of
-`Sym ℂ m`, including clusters of zeros that separate or move off to infinity
-(`exists_forall_eLpNorm_exp_mul_infDist_smul_le_of_mem_gaugeFixedKernel`).
+holds with constants depending only on the degree $`m`
+({name (full := TauCeti.Vortex.exists_forall_integral_norm_sq_gaugeFixedOperator_ge_of_forall_le_norm_sub)}`exists_forall_integral_norm_sq_gaugeFixedOperator_ge_of_forall_le_norm_sub`),
+and the smooth soft minimum $`\Phi` of the regularized distances to the zeros
+({name}`TauCeti.softMinDist`), which is within $`1 + \log m` of the distance to the zeros, takes the
+place of $`\rho`. So, with $`d_D(z)` the distance from $`z` to the zeros of a vortex with divisor
+$`D`, every kernel element satisfies $`\|\exp(c d_D) y\|_2 \le K \|y\|_2` with $`K` depending only
+on $`m` and $`c`, uniformly over all of $`\operatorname{Sym} \mathbb{C} m`, including clusters of
+zeros that separate or move off to infinity
+({forward (full := TauCeti.Vortex.exists_forall_eLpNorm_exp_mul_infDist_smul_le_of_mem_gaugeFixedKernel)}`exists_forall_eLpNorm_exp_mul_infDist_smul_le_of_mem_gaugeFixedKernel`).
 
 ## Main results
 
-* `TauCeti.Vortex.exists_eLpNorm_exp_mul_smul_le_of_mem_gaugeFixedKernel`: the weighted bound on
-  the kernel.
-* `TauCeti.Vortex.exists_forall_eLpNorm_exp_mul_smul_le_of_mul_integral_norm_sq_le`: the same
-  bound for every field satisfying a given exterior estimate, with a constant depending only on
+* {forward}`TauCeti.Vortex.exists_eLpNorm_exp_mul_smul_le_of_mem_gaugeFixedKernel`: the weighted
+  bound on the kernel.
+* {forward}`TauCeti.Vortex.exists_forall_eLpNorm_exp_mul_smul_le_of_mul_integral_norm_sq_le`: the
+  same bound for every field satisfying a given exterior estimate, with a constant depending only on
   the rate and the exterior estimate.
-* `TauCeti.Vortex.exists_forall_eLpNorm_exp_mul_sub_smul_le_of_mul_integral_norm_sq_le`: the
-  bound with the weight `exp(c (Φ - s₀))` for a smooth `Φ` with gradient at most one, from an
-  exterior estimate outside the region where `|Φ - s₀| ≤ r`.
-* `exists_forall_eLpNorm_exp_mul_smul_le_of_mem_gaugeFixedKernel_of_forall_mem_norm_le`: the
-  bound with one constant for all vortices of degree `m` whose zeros lie in a fixed disc.
-* `exists_forall_eLpNorm_exp_mul_infDist_smul_le_of_mem_gaugeFixedKernel`: the bound with weights
-  centred on the zeros, with one constant for all vortices of degree `m`.
-* `TauCeti.Vortex.memLp_exp_mul_smul_of_mem_gaugeFixedKernel`: kernel elements decay
-  exponentially in `L²`.
+* {forward}`TauCeti.Vortex.exists_forall_eLpNorm_exp_mul_sub_smul_le_of_mul_integral_norm_sq_le`:
+  the bound with the weight $`\exp(c (\Phi - s_0))` for a smooth $`\Phi` with gradient at most one,
+  from an exterior estimate outside the region where $`|\Phi - s_0| \le r`.
+* {forward (full := TauCeti.Vortex.exists_forall_eLpNorm_exp_mul_smul_le_of_mem_gaugeFixedKernel_of_forall_mem_norm_le)}`exists_forall_eLpNorm_exp_mul_smul_le_of_mem_gaugeFixedKernel_of_forall_mem_norm_le`:
+  the bound with one constant for all vortices of degree $`m` whose zeros lie in a fixed disc.
+* {forward (full := TauCeti.Vortex.exists_forall_eLpNorm_exp_mul_infDist_smul_le_of_mem_gaugeFixedKernel)}`exists_forall_eLpNorm_exp_mul_infDist_smul_le_of_mem_gaugeFixedKernel`:
+  the bound with weights centred on the zeros, with one constant for all vortices of degree $`m`.
+* {forward}`TauCeti.Vortex.memLp_exp_mul_smul_of_mem_gaugeFixedKernel`: kernel elements decay
+  exponentially in $`L^2`.
 
 ## References
 
 * S. Agmon, *Lectures on Exponential Decay of Solutions of Second-Order Elliptic Equations:
   Bounds on Eigenfunctions of N-Body Schrödinger Operators*, Mathematical Notes 29, Princeton
   University Press, 1982.
-* A. Jaffe and C. H. Taubes, *Vortices and Monopoles*, Progress in Physics 2, Birkhäuser, 1980,
+* A. Jaffe and C. H. Taubes, _Vortices and Monopoles_, Progress in Physics 2, Birkhäuser, 1980,
   Chapter III.
-* C. H. Taubes, *Gr ⇒ SW: from pseudo-holomorphic curves to Seiberg–Witten solutions*,
+* C. H. Taubes, _Gr ⇒ SW: from pseudo-holomorphic curves to Seiberg–Witten solutions_,
   J. Differential Geom. 51 (1999), 203–334.
 -/
 
@@ -112,11 +122,11 @@ open scoped ENNReal NNReal Topology ContDiff
 
 variable {x : ℂ → EuclideanSpace ℝ (Fin 4)}
 
-/-! ### Pointwise bounds for the weight `(1 - b) V` -/
+/-! ### Pointwise bounds for the weight $`(1 - b) V` -/
 
-/-- The derivative `(1 - β) dV - V db` of the weight `(1 - b) V` at a point, where
-`|dV| ≤ d V` and `|db| ≤ a`, is bounded by `d² ((1 - β) V)² + (2 d a + a²) E²`, provided
-`V ≤ E` wherever `db ≠ 0`. -/
+/-- The derivative $`(1 - \beta) dV - V db` of the weight $`(1 - b) V` at a point, where
+$`|dV| \le d V` and $`|db| \le a`, is bounded by $`d^2 ((1 - \beta) V)^2 + (2 d a + a^2) E^2`,
+provided $`V \le E` wherever $`db \ne 0`. -/
 private theorem norm_sq_smul_add_smul_neg_le {F : Type*} [SeminormedAddCommGroup F]
     [NormedSpace ℝ F] {β v d a E : ℝ} {p q : F} (hβ0 : 0 ≤ 1 - β) (hβ1 : 1 - β ≤ 1)
     (hv : 0 ≤ v) (hd : 0 ≤ d) (hp : ‖p‖ ≤ d * v) (hq : ‖q‖ ≤ a) (hqE : q ≠ 0 → v ≤ E) :
@@ -144,7 +154,8 @@ private theorem norm_sq_smul_add_smul_neg_le {F : Type*} [SeminormedAddCommGroup
       _ = (2 * d * a + a ^ 2) * E ^ 2 := by ring
   nlinarith [mul_nonneg (mul_nonneg hv (norm_nonneg q)) (sub_nonneg.2 hdχ)]
 
-/-- Writing `v = (1 - β) v + β v`, with `β v ≤ E`, gives `v² ≤ 2 ((1 - β) v)² + 2 E²`. -/
+/-- Writing $`v = (1 - \beta) v + \beta v`, with $`\beta v \le E`, gives
+$`v^2 \le 2 ((1 - \beta) v)^2 + 2 E^2`. -/
 private theorem sq_le_two_mul_sq_add_two_mul_sq {β v E : ℝ} (hβ0 : 0 ≤ β) (hβ1 : β ≤ 1)
     (hv : 0 ≤ v) (hβE : β ≠ 0 → v ≤ E) (hE : 0 ≤ E) :
     v ^ 2 ≤ 2 * ((1 - β) * v) ^ 2 + 2 * E ^ 2 := by
@@ -157,7 +168,8 @@ private theorem sq_le_two_mul_sq_add_two_mul_sq {β v E : ℝ} (hβ0 : 0 ≤ β)
 
 /-! ### The weighted estimate -/
 
-/-- `|χ y|²` is integrable for a kernel element `y` and a continuous weight with `χ² ≤ C`. -/
+/-- $`|\chi y|^2` is integrable for a kernel element {lean}`y` and a continuous weight with
+$`\chi^2 \le C`. -/
 private theorem integrable_norm_smul_sq_of_mem_gaugeFixedKernel {χ : ℂ → ℝ} (hχ : Continuous χ)
     {C : ℝ} (hχC : ∀ z, χ z ^ 2 ≤ C) {y : ℂ → EuclideanSpace ℝ (Fin 4)}
     (hyK : y ∈ gaugeFixedKernel x) : Integrable fun z ↦ ‖χ z • y z‖ ^ 2 :=
@@ -165,9 +177,10 @@ private theorem integrable_norm_smul_sq_of_mem_gaugeFixedKernel {χ : ℂ → �
     (ae_of_all _ hχC)).congr (ae_of_all _ fun z ↦ by
       simp only [norm_smul, mul_pow, Real.norm_eq_abs, sq_abs])
 
-/-- **Agmon's absorption.** If `L_x` satisfies the exterior estimate with mass `c₁` for variations
-vanishing on a set `S`, a kernel element `y` and a bounded `C²` weight `χ` vanishing on `S`, with
-`|dχ|² ≤ d² χ² + K₀` and `d² < c₁²`, satisfy `(c₁² - d²) ∫ |χ y|² ≤ K₀ ∫ |y|²`. -/
+/-- *Agmon's absorption.* If $`L_x` satisfies the exterior estimate with mass {lean}`c₁` for
+variations vanishing on a set {lean}`S`, a kernel element {lean}`y` and a bounded $`C^2` weight
+{lean}`χ` vanishing on {lean}`S`, with $`|d\chi|^2 \le d^2 \chi^2 + K_0` and $`d^2 < c_1^2`, satisfy
+$`(c_1^2 - d^2) \int |\chi y|^2 \le K_0 \int |y|^2`. -/
 private theorem sub_mul_integral_norm_sq_smul_le (hx : Continuous x) {S : Set ℂ} {c₁ d K₀ M : ℝ}
     (hR : ∀ u : ℂ → EuclideanSpace ℝ (Fin 4), ContDiff ℝ 2 u → HasCompactSupport u →
       (∀ z ∈ S, u z = 0) → c₁ ^ 2 * (∫ z, ‖u z‖ ^ 2) ≤ ∫ z, ‖gaugeFixedOperator x u z‖ ^ 2)
@@ -197,11 +210,11 @@ private theorem sub_mul_integral_norm_sq_smul_le (hx : Continuous x) {S : Set �
     nlinarith [mul_le_mul_of_nonneg_right (hχ' z) (sq_nonneg ‖y z‖)]
   linarith
 
-/-- **The absorption for the weight `(1 - b) V`.** Let `b` be a cutoff equal to one on the set `S`
-of the exterior estimate (mass `c₁`), whose derivative `db` is continuous, vanishes outside a set
-`T` and satisfies `|db| ≤ a`, and let `V ≥ 0` be a bounded `C²` weight with `|dV| ≤ d V` and
-`V ≤ E` on `T`. Then `(c₁² - d²) ∫ |(1 - b) V y|² ≤ (2 d a + a²) E² ∫ |y|²` on kernel
-elements. -/
+/-- *The absorption for the weight $`(1 - b) V`.* Let {lean}`b` be a cutoff equal to one on the set
+{lean}`S` of the exterior estimate (mass {lean}`c₁`), whose derivative $`db` is continuous, vanishes
+outside a set {lean}`T` and satisfies $`|db| \le a`, and let $`V \ge 0` be a bounded $`C^2` weight
+with $`|dV| \le d V` and $`V \le E` on {lean}`T`. Then
+$`(c_1^2 - d^2) \int |(1 - b) V y|^2 \le (2 d a + a^2) E^2 \int |y|^2` on kernel elements. -/
 private theorem sub_mul_integral_norm_sq_cutoff_smul_le (hx : Continuous x) {S T : Set ℂ}
     {c₁ d a E B : ℝ}
     (hR : ∀ u : ℂ → EuclideanSpace ℝ (Fin 4), ContDiff ℝ 2 u → HasCompactSupport u →
@@ -227,9 +240,9 @@ private theorem sub_mul_integral_norm_sq_cutoff_smul_le (hx : Continuous x) {S T
     (fun z ↦ norm_sq_smul_add_smul_neg_le (by linarith [hb01 z]) (by linarith [hb01 z])
       (hV0 z) hd (hdV z) (hbb z) fun hq ↦ hVE z (by_contra fun hz ↦ hq (hb'0 z hz))) hyK
 
-/-- **The estimate for a bounded weight.** Under the hypotheses of
-`sub_mul_integral_norm_sq_cutoff_smul_le`, with `d < c₁`, every kernel element satisfies
-`∫ V² |y|² ≤ K ∫ |y|²`, with `K` independent of the bound on `V`. -/
+/-- *The estimate for a bounded weight.* Under the hypotheses of
+{name}`sub_mul_integral_norm_sq_cutoff_smul_le`, with $`d < c_1`, every kernel element satisfies
+$`\int V^2 |y|^2 \le K \int |y|^2`, with $`K` independent of the bound on {lean}`V`. -/
 private theorem lintegral_ofReal_sq_mul_norm_sq_le (hx : Continuous x) {S T : Set ℂ}
     {c₁ d a E B : ℝ}
     (hR : ∀ u : ℂ → EuclideanSpace ℝ (Fin 4), ContDiff ℝ 2 u → HasCompactSupport u →
@@ -277,17 +290,18 @@ private theorem lintegral_ofReal_sq_mul_norm_sq_le (hx : Continuous x) {S T : Se
 
 /-! ### Exponential decay of the kernel -/
 
-/-- **Exponential decay of the vortex kernel from an exterior estimate, along a phase.** Let
-`0 ≤ c < c₁` and `0 ≤ r`. There is a constant `K`, depending only on `c`, `c₁` and `r`, with the
-following property. Let `Φ` be a smooth function with gradient at most one, `s₀` a real number, and
-`x` a continuous field for which `L_x` satisfies the exterior estimate `c₁² ∫ |u|² ≤ ∫ |L_x u|²`
-for every compactly supported `C²` variation `u` vanishing where `|Φ - s₀| ≤ r`. Then every `C²`
-square-integrable solution `y` of `L_x y = 0` satisfies
+/-- *Exponential decay of the vortex kernel from an exterior estimate, along a phase.* Let
+$`0 \le c < c_1` and $`0 \le r`. There is a constant $`K`, depending only on {lean}`c`, {lean}`c₁`
+and {lean}`r`, with the following property. Let $`\Phi` be a smooth function with gradient at most
+one, $`s_0` a real number, and $`x` a continuous field for which $`L_x` satisfies the exterior
+estimate $`c_1^2 \int |u|^2 \le \int |L_x u|^2` for every compactly supported $`C^2` variation $`u`
+vanishing where $`|\Phi - s_0| \le r`. Then every $`C^2` square-integrable solution $`y` of
+$`L_x y = 0` satisfies
 
-`‖exp(c (Φ - s₀)) y‖₂ ≤ K ‖y‖₂`.
+$`\|\exp(c (\Phi - s_0)) y\|_2 \le K \|y\|_2`.
 
-For `Φ(z) = √(1 + |z|²)` the region where `|Φ - s₀| ≤ r` can be taken to contain a given disc; for
-a smooth distance to the zeros of a vortex, a neighbourhood of the zeros. -/
+For $`\Phi(z) = \sqrt{1 + |z|^2}` the region where $`|\Phi - s_0| \le r` can be taken to contain a
+given disc; for a smooth distance to the zeros of a vortex, a neighbourhood of the zeros. -/
 theorem exists_forall_eLpNorm_exp_mul_sub_smul_le_of_mul_integral_norm_sq_le {c c₁ r : ℝ}
     (hc : 0 ≤ c) (hcc₁ : c < c₁) (hr : 0 ≤ r) :
     ∃ K : ℝ≥0, ∀ Φ : ℂ → ℝ, ContDiff ℝ ∞ Φ → (∀ z, ‖fderiv ℝ Φ z‖ ≤ 1) → ∀ (s₀ : ℝ)
@@ -342,12 +356,13 @@ theorem exists_forall_eLpNorm_exp_mul_sub_smul_le_of_mul_integral_norm_sq_le {c 
       hW.continuous.aemeasurable (hy.continuous.norm.pow 2).aemeasurable hVn)).trans_eq ?_
   rw [ENNReal.ofReal_eq_coe_nnreal (Real.sqrt_nonneg K)]
 
-/-- **Exponential decay of the vortex kernel from an exterior estimate.** Let `c` be a rate, `c₁`
-a mass with `max c 0 < c₁`, and `R` a radius, and put `ρ(z) = √(1 + |z|²)`. There is a constant
-`K`, depending only on `c`, `c₁` and `R`, with the following property. Let `x` be a continuous
-field for which `L_x` satisfies the exterior estimate `c₁² ∫ |u|² ≤ ∫ |L_x u|²` for every
-compactly supported `C²` variation `u` vanishing on the closed disc of radius `R`. Then every `C²`
-square-integrable solution `y` of `L_x y = 0` satisfies `‖exp(c ρ) y‖₂ ≤ K ‖y‖₂`. -/
+/-- *Exponential decay of the vortex kernel from an exterior estimate.* Let {lean}`c` be a rate,
+{lean}`c₁` a mass with {lean}`max c 0 < c₁`, and {lean}`R` a radius, and put
+$`\rho(z) = \sqrt{1 + |z|^2}`. There is a constant $`K`, depending only on {lean}`c`, {lean}`c₁` and
+{lean}`R`, with the following property. Let $`x` be a continuous field for which $`L_x` satisfies
+the exterior estimate $`c_1^2 \int |u|^2 \le \int |L_x u|^2` for every compactly supported $`C^2`
+variation $`u` vanishing on the closed disc of radius {lean}`R`. Then every $`C^2` square-integrable
+solution $`y` of $`L_x y = 0` satisfies $`\|\exp(c \rho) y\|_2 \le K \|y\|_2`. -/
 theorem exists_forall_eLpNorm_exp_mul_smul_le_of_mul_integral_norm_sq_le {c c₁ R : ℝ}
     (hc₁ : max c 0 < c₁) :
     ∃ K : ℝ≥0, ∀ x : ℂ → EuclideanSpace ℝ (Fin 4), Continuous x →
@@ -376,11 +391,12 @@ theorem exists_forall_eLpNorm_exp_mul_smul_le_of_mul_integral_norm_sq_le {c c₁
   gcongr
   exact le_max_left c 0
 
-/-- **Exponential decay of the vortex kernel, quantitatively.** Let `x` be a `C¹` plane vortex
-with `|α| → 1` and `∇₁ α → 0` at infinity, let `ρ(z) = √(1 + |z|²)` and `c < 1 / 2`. There is `K`
-such that every `C²` square-integrable solution `y` of `L_x y = 0` satisfies
+/-- *Exponential decay of the vortex kernel, quantitatively.* Let {lean}`x` be a $`C^1` plane vortex
+with $`|\alpha| \to 1` and $`\nabla_1 \alpha \to 0` at infinity, let $`\rho(z) = \sqrt{1 + |z|^2}`
+and $`c < 1 / 2`. There is $`K` such that every $`C^2` square-integrable solution $`y` of
+$`L_x y = 0` satisfies
 
-`‖exp(c ρ) y‖₂ ≤ K ‖y‖₂`. -/
+$`\|\exp(c \rho) y\|_2 \le K \|y\|_2`. -/
 theorem exists_eLpNorm_exp_mul_smul_le_of_mem_gaugeFixedKernel (hx : ContDiff ℝ 1 x)
     (hsol : ∀ z, equation x z = 0)
     (hlim : Tendsto (fun z ↦ 4 * (x z 2 ^ 2 + x z 3 ^ 2)) (cocompact ℂ) (𝓝 1))
@@ -397,16 +413,17 @@ theorem exists_eLpNorm_exp_mul_smul_le_of_mem_gaugeFixedKernel (hx : ContDiff �
     (c₁ := (max c 0 + 1 / 2) / 2) (by linarith)
   exact ⟨K, hK x hx.continuous hR⟩
 
-/-- **Exponential decay of the vortex kernel, uniformly over a window of divisors.** For every
-degree `m`, radius `R₀` and rate `c < 1 / 2` there is a constant `K` with the following property,
-where `ρ(z) = √(1 + |z|²)`. Let `x` be a smooth plane vortex with the degree-`m` end framing whose
-zeros lie in the closed disc of radius `R₀`. Then every `C²` square-integrable solution `y` of
-`L_x y = 0` satisfies
+/-- *Exponential decay of the vortex kernel, uniformly over a window of divisors.* For every degree
+{lean}`m`, radius {lean}`R₀` and rate $`c < 1 / 2` there is a constant $`K` with the following
+property, where $`\rho(z) = \sqrt{1 + |z|^2}`. Let $`x` be a smooth plane vortex with the
+degree-{lean}`m` end framing whose zeros lie in the closed disc of radius {lean}`R₀`. Then every
+$`C^2` square-integrable solution $`y` of $`L_x y = 0` satisfies
 
-`‖exp(c ρ) y‖₂ ≤ K ‖y‖₂`.
+$`\|\exp(c \rho) y\|_2 \le K \|y\|_2`.
 
-The constant depends only on `m`, `R₀` and `c`, not on the vortex or on the position of its zeros
-in the disc, collisions included. Every compact window of `Sym ℂ m` lies in such a disc. -/
+The constant depends only on {lean}`m`, {lean}`R₀` and {lean}`c`, not on the vortex or on the
+position of its zeros in the disc, collisions included. Every compact window of {lean}`Sym ℂ m` lies
+in such a disc. -/
 theorem exists_forall_eLpNorm_exp_mul_smul_le_of_mem_gaugeFixedKernel_of_forall_mem_norm_le
     (m : ℕ) (R₀ : ℝ) {c : ℝ} (hc : c < 1 / 2) :
     ∃ K : ℝ≥0, ∀ (x : ℂ → EuclideanSpace ℝ (Fin 4)) (D : Multiset ℂ), ContDiff ℝ ∞ x →
@@ -427,17 +444,18 @@ theorem exists_forall_eLpNorm_exp_mul_smul_le_of_mem_gaugeFixedKernel_of_forall_
     (c₁ := (max c 0 + 1 / 2) / 2) (by linarith)
   exact ⟨K, fun x D hx hsol hframe hD hD₀ ↦ hK x hx.continuous (hR x D hx hsol hframe hD hD₀)⟩
 
-/-- **Exponential decay of the vortex kernel away from the zeros, uniformly over the moduli
-space.** For every degree `m` and rate `c < 1 / 2` there is a constant `K` with the following
-property, where `d_D(z)` is the distance from `z` to the zeros. Let `x` be a smooth plane vortex
-with the degree-`m` end framing and zero divisor `D`. Then every `C²` square-integrable solution
-`y` of `L_x y = 0` satisfies
+/-- *Exponential decay of the vortex kernel away from the zeros, uniformly over the moduli space.*
+For every degree {lean}`m` and rate $`c < 1 / 2` there is a constant $`K` with the following
+property, where $`d_D(z)` is the distance from $`z` to the zeros. Let $`x` be a smooth plane vortex
+with the degree-{lean}`m` end framing and zero divisor $`D`. Then every $`C^2` square-integrable
+solution $`y` of $`L_x y = 0` satisfies
 
-`‖exp(c d_D) y‖₂ ≤ K ‖y‖₂`.
+$`\|\exp(c d_D) y\|_2 \le K \|y\|_2`.
 
-The constant depends only on `m` and `c`, not on the vortex: unlike the weight `exp(c ρ)` of
-`exists_forall_eLpNorm_exp_mul_smul_le_of_mem_gaugeFixedKernel_of_forall_mem_norm_le`, centred at
-the origin and uniform only over compact windows of divisors, this weight follows the zeros, and
+The constant depends only on {lean}`m` and {lean}`c`, not on the vortex: unlike the weight
+$`\exp(c \rho)` of
+{name}`exists_forall_eLpNorm_exp_mul_smul_le_of_mem_gaugeFixedKernel_of_forall_mem_norm_le`, centred
+at the origin and uniform only over compact windows of divisors, this weight follows the zeros, and
 the bound holds over the whole noncompact moduli space, including clusters of zeros that collide,
 separate or move off to infinity. -/
 theorem exists_forall_eLpNorm_exp_mul_infDist_smul_le_of_mem_gaugeFixedKernel (m : ℕ) {c : ℝ}
@@ -497,9 +515,10 @@ theorem exists_forall_eLpNorm_exp_mul_infDist_smul_le_of_mem_gaugeFixedKernel (m
   · rw [ENNReal.coe_mul, mul_assoc]
     exact mul_le_mul_right h _
 
-/-- **Kernel elements of the vortex operator decay exponentially.** Let `x` be a `C¹` plane vortex
-with `|α| → 1` and `∇₁ α → 0` at infinity, let `ρ(z) = √(1 + |z|²)` and `c < 1 / 2`. Every `C²`
-square-integrable solution `y` of `L_x y = 0` has `exp(c ρ) y` square integrable. -/
+/-- *Kernel elements of the vortex operator decay exponentially.* Let {lean}`x` be a $`C^1` plane
+vortex with $`|\alpha| \to 1` and $`\nabla_1 \alpha \to 0` at infinity, let
+$`\rho(z) = \sqrt{1 + |z|^2}` and $`c < 1 / 2`. Every $`C^2` square-integrable solution {lean}`y` of
+$`L_x y = 0` has $`\exp(c \rho) y` square integrable. -/
 theorem memLp_exp_mul_smul_of_mem_gaugeFixedKernel (hx : ContDiff ℝ 1 x)
     (hsol : ∀ z, equation x z = 0)
     (hlim : Tendsto (fun z ↦ 4 * (x z 2 ^ 2 + x z 3 ^ 2)) (cocompact ℂ) (𝓝 1))

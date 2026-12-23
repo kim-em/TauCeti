@@ -15,55 +15,62 @@ import TauCeti.Analysis.InnerProductSpace.Projection.NormalDilation
 import TauCeti.MeasureTheory.Function.Lp.Duality
 import TauCeti.MeasureTheory.Function.Lp.LIntegralRpow
 import TauCeti.MeasureTheory.Function.Lp.Translation
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# The wave Strichartz estimate fails at the excluded pair `(2, ∞)`
+# The wave Strichartz estimate fails at the excluded pair $`(2, \infty)`
 
-The wave-admissible pairs `(q, r)`, `2 / q + (n - 1) / r ≤ (n - 1) / 2`, include in dimension
-`n = 3` the boundary pair `(2, ∞)`, which is excluded from the Strichartz estimates. This file
-proves that the estimate it would give fails, even on a bounded time interval: in dimension
-`n ≥ 3` there is no constant `C` with
+The wave-admissible pairs $`(q, r)`, $`2 / q + (n - 1) / r \le (n - 1) / 2`, include in dimension
+$`n = 3` the boundary pair $`(2, \infty)`, which is excluded from the Strichartz estimates. This
+file proves that the estimate it would give fails, even on a bounded time interval: in dimension
+$`n \ge 3` there is no constant $`C` with
 
-`‖D⁻¹ sin(tD) g‖_{L²([0, 1]; L^∞)} ≤ C ‖g‖_{L²}`
+$`\|D^{-1} \sin(tD) g\|_{L^2([0, 1]; L^{\infty})} \le C \|g\|_{L^2}`
 
-for all `g ∈ L²`, where `D = √(-Δ)` and `D⁻¹ sin(tD) g` (`TauCeti.waveSinPropagator`) solves the
-wave equation with data `u(0) = 0`, `∂ₜu(0) = g`
-(`TauCeti.not_exists_lintegral_eLpNorm_waveSinPropagator_sq_le`). For `n = 3` the data space
-`L²` is `\dot H^{s - 1}` with the scaling-critical regularity `s = n / 2 - n / r - 1 / q = 1`, so
-this is the failure of the `L²_t L^∞_x` estimate with data in `\dot H¹ × L²`. The dual form fails
-as well: no constant `C` bounds `‖∫₀¹ D⁻¹ sin(sD) F(s) ds‖_{L²}` by `C ‖F‖_{L²([0, 1]; L¹)}` for all
-continuous `F : ℝ → L²` (`TauCeti.not_exists_enorm_setIntegral_waveSinPropagator_le`).
+for all $`g \in L^2`, where $`D = \sqrt{-\Delta}` and $`D^{-1} \sin(tD) g`
+({name}`TauCeti.waveSinPropagator`) solves the wave equation with data $`u(0) = 0`,
+$`\partial_t u(0) = g` ({forward}`TauCeti.not_exists_lintegral_eLpNorm_waveSinPropagator_sq_le`).
+For $`n = 3` the data space $`L^2` is $`\dot H^{s - 1}` with the scaling-critical regularity
+$`s = n / 2 - n / r - 1 / q = 1`, so this is the failure of the $`L^2_t L^{\infty}_x` estimate with
+data in $`\dot H^1 \times L^2`. The dual form fails as well: no constant $`C` bounds
+$`\|\int_0^1 D^{-1} \sin(sD) F(s) \, ds\|_{L^2}` by $`C \|F\|_{L^2([0, 1]; L^1)}` for all continuous
+$`F : \mathbb{R} \to L^2` ({forward}`TauCeti.not_exists_enorm_setIntegral_waveSinPropagator_le`).
 
-Both statements concern the Sobolev form of the estimate, with data in `L²`. The Besov form with
-data in `\dot B⁰_{2,1}`, which is how the estimates at `r = ∞` are stated in
-`TauCeti.Analysis.PDE.Wave.TimeExponentTwo` for `n ≥ 4`, is not addressed here.
+Both statements concern the Sobolev form of the estimate, with data in $`L^2`. The Besov form with
+data in $`\dot B^0_{2,1}`, which is how the estimates at $`r = \infty` are stated in
+{module -checked}`TauCeti.Analysis.PDE.Wave.TimeExponentTwo` for $`n \ge 4`, is not addressed here.
 
 ## The argument
 
-Test the dual estimate on a profile moving at unit speed along a unit vector `v`,
-`F(s) = g(· - s v)`, whose `L¹` norm does not depend on `s`. On the Fourier side the dual integral
-is multiplication of `𝓕g` by
+Test the dual estimate on a profile moving at unit speed along a unit vector $`v`,
+$`F(s) = g(\cdot - s v)`, whose $`L^1` norm does not depend on $`s`. On the Fourier side the dual
+integral is multiplication of $`\mathcal{F}g` by
 
-`A(ξ) = ∫₀¹ sin(2π s ‖ξ‖) / (2π ‖ξ‖) · e^{-2πis⟪v, ξ⟫} ds`,
+$`A(\xi) = \int_0^1 \sin(2\pi s \|\xi\|) / (2\pi \|\xi\|) \cdot e^{-2\pi i s \langle v, \xi \rangle} \, ds`,
 
-so its `L²` norm is at least `‖A · 𝓕g‖_{L²}`: pair it with the function whose Fourier transform is
-`A · 𝓕g` and use Plancherel and Fubini. Near the ray through `v`, in the paraboloid
-`‖ξ - ⟪v, ξ⟫ v‖² ≤ ⟪v, ξ⟫ / 8`, the frequency `‖ξ‖` exceeds `⟪v, ξ⟫` by at most `1 / 16`, so one
-exponential in the sine stays in phase with the transport and `|A(ξ)| ≥ 1 / (8π ‖ξ‖)`. The slab
-`l ≤ ⟪v, ξ⟫ ≤ 2l` of the paraboloid is the image of the slab at `l = 1` under the dilation
-`ξ ↦ l ⟪v, ξ⟫ v + √l (ξ - ⟪v, ξ⟫ v)`, so it has volume of order `l ^ ((n + 1) / 2) ≥ l²`, and each
-of the disjoint slabs at `l = 4, 4², 4³, …` contributes a fixed amount to `∫ |A|²`, which is
-therefore infinite. For the Gaussians `g_c(x) = exp(-c ‖x‖²)` the ratio
-`|𝓕g_c(ξ)|² / ‖g_c‖²_{L¹} = exp(-2π² ‖ξ‖² / c)` increases to `1` as `c → ∞`, so a dual estimate
-with constant `C` would bound `∫ |A|²` by `C²` (monotone convergence). The homogeneous estimate
-implies the dual one for such profiles, by pairing the dual integral with itself.
+so its $`L^2` norm is at least $`\|A \cdot \mathcal{F}g\|_{L^2}`: pair it with the function whose
+Fourier transform is $`A \cdot \mathcal{F}g` and use Plancherel and Fubini. Near the ray through
+$`v`, in the paraboloid $`\|\xi - \langle v, \xi \rangle v\|^2 \le \langle v, \xi \rangle / 8`, the
+frequency $`\|\xi\|` exceeds $`\langle v, \xi \rangle` by at most $`1 / 16`, so one exponential in
+the sine stays in phase with the transport and $`|A(\xi)| \ge 1 / (8\pi \|\xi\|)`. The slab
+$`l \le \langle v, \xi \rangle \le 2l` of the paraboloid is the image of the slab at $`l = 1` under
+the dilation $`\xi \mapsto l \langle v, \xi \rangle v + \sqrt{l} (\xi - \langle v, \xi \rangle v)`,
+so it has volume of order $`l^{(n + 1) / 2} \ge l^2`, and each of the disjoint slabs at
+$`l = 4, 4^2, 4^3, \ldots` contributes a fixed amount to $`\int |A|^2`, which is therefore infinite.
+For the Gaussians $`g_c(x) = \exp(-c \|x\|^2)` the ratio
+$`|\mathcal{F}g_c(\xi)|^2 / \|g_c\|^2_{L^1} = \exp(-2\pi^2 \|\xi\|^2 / c)` increases to $`1` as
+$`c \to \infty`, so a dual estimate with constant $`C` would bound $`\int |A|^2` by $`C^2` (monotone
+convergence). The homogeneous estimate implies the dual one for such profiles, by pairing the dual
+integral with itself.
 
 ## References
 
 * S. Klainerman and M. Machedon, *Space-time estimates for null forms and the local existence
-  theorem*, Comm. Pure Appl. Math. 46 (1993), 1221–1268 (the failure of the `L²_t L^∞_x` estimate
-  in dimension three).
-* T. Tao, *Nonlinear Dispersive Equations: Local and Global Analysis*, CBMS Regional Conference
+  theorem*, Comm. Pure Appl. Math. 46 (1993), 1221–1268 (the failure of the $`L^2_t L^{\infty}_x`
+  estimate in dimension three).
+* T. Tao, _Nonlinear Dispersive Equations: Local and Global Analysis_, CBMS Regional Conference
   Series in Mathematics 106, AMS, 2006, Section 2.3.
 -/
 
@@ -78,8 +85,8 @@ namespace TauCeti
 
 variable {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E]
 
-/-- The Fourier symbol of the dual operator `G ↦ ∫₀¹ D⁻¹ sin(sD) G(s) ds` tested on a profile moving
-along `v` at unit speed. -/
+/-- The Fourier symbol of the dual operator $`G \mapsto \int_0^1 D^{-1} \sin(sD) G(s) \, ds` tested
+on a profile moving along {lean}`v` at unit speed. -/
 private def dualSymbol (v ξ : E) : ℂ :=
   ∫ s in (0 : ℝ)..1, waveSinSymbol s ξ * (𝐞 (-(s * ⟪v, ξ⟫)) : ℂ)
 
@@ -100,7 +107,9 @@ private theorem norm_dualSymbol_le (v ξ : E) : ‖dualSymbol v ξ‖ ≤ 1 := b
       exact (norm_waveSinSymbol_le s ξ).trans (by rw [abs_of_pos hs.1]; exact hs.2)
   simpa [dualSymbol] using h
 
-/-- `sin(sω) e^{-2πisτ} = (i / 2)(e^{-is(ω + 2πτ)} - e^{is(ω - 2πτ)})`. -/
+/--
+$`\sin(s\omega) e^{-2\pi i s\tau} = (i / 2)(e^{-is(\omega + 2\pi\tau)} - e^{is(\omega - 2\pi\tau)})`.
+-/
 private theorem sin_mul_exp_eq (ω τ s : ℝ) :
     (Real.sin (s * ω) : ℂ) * Complex.exp (↑(2 * π * -(s * τ)) * Complex.I) =
       Complex.I / 2 * (Complex.exp ((-(((ω + 2 * π * τ : ℝ) : ℂ) * Complex.I)) * s) -
@@ -114,10 +123,11 @@ private theorem sin_mul_exp_eq (ω τ s : ℝ) :
   rw [h₁, h₂, Complex.ofReal_sin, Complex.sin]
   ring
 
-/-- **The scalar estimate at resonance.** If the frequency `ω` and the transport frequency `2πτ`
-differ by at most `π / 8` while `ω + 2πτ ≥ 16π`, then
-`‖∫₀¹ sin(sω) e^{-2πisτ} ds‖ ≥ 1 / 4`: the exponential `e^{is(ω - 2πτ)}` hardly rotates on
-`[0, 1]`, while `e^{-is(ω + 2πτ)}` oscillates and averages out. -/
+/-- *The scalar estimate at resonance.* If the frequency {lean}`ω` and the transport frequency
+$`2\pi\tau` differ by at most $`\pi / 8` while $`\omega + 2\pi\tau \ge 16\pi`, then
+$`\|\int_0^1 \sin(s\omega) e^{-2\pi i s\tau} \, ds\| \ge 1 / 4`: the exponential
+$`e^{is(\omega - 2\pi\tau)}` hardly rotates on $`[0, 1]`, while $`e^{-is(\omega + 2\pi\tau)}`
+oscillates and averages out. -/
 private theorem quarter_le_norm_integral_sin_mul_exp {ω τ : ℝ} (ha : |ω - 2 * π * τ| ≤ π / 8)
     (hb : 16 * π ≤ ω + 2 * π * τ) :
     1 / 4 ≤ ‖∫ s in (0 : ℝ)..1,
@@ -162,10 +172,11 @@ private theorem quarter_le_norm_integral_sin_mul_exp {ω τ : ℝ} (ha : |ω - 2
     (∫ s in (0 : ℝ)..1, Complex.exp ((-(b * Complex.I)) * s))
   nlinarith [pi_lt_d2]
 
-/-- **The dual symbol at resonance.** Near the ray through a unit vector `v`, in the paraboloid
-`‖ξ - ⟪v, ξ⟫ v‖² ≤ ⟪v, ξ⟫ / 8` with `⟪v, ξ⟫ ≥ 4`, the frequency `‖ξ‖` exceeds the transport
-frequency `⟪v, ξ⟫` by at most `1 / 16`, so one of the two exponentials in `sin(2π s ‖ξ‖)` stays in
-phase with the transport and the symbol is at least `1 / (8π ‖ξ‖)`. -/
+/-- *The dual symbol at resonance.* Near the ray through a unit vector {lean}`v`, in the paraboloid
+$`\|\xi - \langle v, \xi \rangle v\|^2 \le \langle v, \xi \rangle / 8` with {lean}`⟪v, ξ⟫ ≥ 4`, the
+frequency $`\|\xi\|` exceeds the transport frequency {lean}`⟪v, ξ⟫` by at most $`1 / 16`, so one of
+the two exponentials in $`\sin(2\pi s \|\xi\|)` stays in phase with the transport and the symbol is
+at least $`1 / (8\pi \|\xi\|)`. -/
 private theorem inv_le_norm_dualSymbol {v ξ : E} (hv : ‖v‖ = 1) (hτ : 4 ≤ ⟪v, ξ⟫)
     (hη : ‖ξ - ⟪v, ξ⟫ • v‖ ^ 2 ≤ ⟪v, ξ⟫ / 8) : (8 * π * ‖ξ‖)⁻¹ ≤ ‖dualSymbol v ξ‖ := by
   have hnorm := inner_sq_add_norm_sub_sq_eq_norm_sq ξ hv
@@ -193,7 +204,8 @@ private theorem inv_le_norm_dualSymbol {v ξ : E} (hv : ‖v‖ = 1) (hτ : 4 �
 
 /-! ### The dual symbol is not square integrable -/
 
-/-- The slab `l ≤ ⟪v, ξ⟫ ≤ 2l` of the paraboloid `‖ξ - ⟪v, ξ⟫ v‖² ≤ ⟪v, ξ⟫ / 8`. -/
+/-- The slab $`l \le \langle v, \xi \rangle \le 2l` of the paraboloid
+$`\|\xi - \langle v, \xi \rangle v\|^2 \le \langle v, \xi \rangle / 8`. -/
 private def paraboloidSlab (v : E) (l : ℝ) : Set E :=
   {ξ | l ≤ ⟪v, ξ⟫ ∧ ⟪v, ξ⟫ ≤ 2 * l ∧ ‖ξ - ⟪v, ξ⟫ • v‖ ^ 2 ≤ ⟪v, ξ⟫ / 8}
 
@@ -206,8 +218,9 @@ private theorem measurableSet_paraboloidSlab [MeasurableSpace E] [OpensMeasurabl
     (IsClosed.inter (isClosed_le hτ continuous_const)
       (isClosed_le hη (hτ.div_const 8)))).measurableSet
 
-/-- The anisotropic dilation `ξ ↦ t ⟪v, ξ⟫ v + √t (ξ - ⟪v, ξ⟫ v)`, which maps the paraboloid
-`‖ξ - ⟪v, ξ⟫ v‖² ≤ ⟪v, ξ⟫ / 8` to itself. -/
+/-- The anisotropic dilation
+$`\xi \mapsto t \langle v, \xi \rangle v + \sqrt{t} (\xi - \langle v, \xi \rangle v)`, which maps
+the paraboloid $`\|\xi - \langle v, \xi \rangle v\|^2 \le \langle v, \xi \rangle / 8` to itself. -/
 private def paraboloidDilation (v : E) (t : ℝ) : E →L[ℝ] E :=
   √t • (ℝ ∙ v).normalDilation √t
 
@@ -248,8 +261,8 @@ section Volume
 
 variable [FiniteDimensional ℝ E] [MeasurableSpace E] [BorelSpace E]
 
-/-- The slab `l ≤ ⟪v, ξ⟫ ≤ 2l` of the paraboloid has volume `l ^ ((n + 1) / 2)` times that of the
-slab `1 ≤ ⟪v, ξ⟫ ≤ 2`. -/
+/-- The slab $`l \le \langle v, \xi \rangle \le 2l` of the paraboloid has volume $`l^{(n + 1) / 2}`
+times that of the slab $`1 \le \langle v, \xi \rangle \le 2`. -/
 private theorem volume_paraboloidSlab {v : E} (hv : ‖v‖ = 1) {l : ℝ} (hl : 0 < l) :
     volume (paraboloidSlab v l) =
       ENNReal.ofReal (√l ^ (finrank ℝ E + 1)) * volume (paraboloidSlab v 1) := by
@@ -298,9 +311,10 @@ private theorem le_enorm_dualSymbol_sq {v ξ : E} (hv : ‖v‖ = 1) {l : ℝ} (
   rw [← ofReal_norm, ← ENNReal.ofReal_pow (norm_nonneg _)]
   exact ENNReal.ofReal_le_ofReal (pow_le_pow_left₀ (by positivity) h 2)
 
-/-- **The dual symbol is not square integrable** when `n ≥ 3`: on the slab `l ≤ ⟪v, ξ⟫ ≤ 2l` of the
-paraboloid it is at least `1 / (24π l)`, and the slab has volume of order `l ^ ((n + 1) / 2)`, so
-each of the disjoint slabs at `l = 4, 4², 4³, …` contributes at least a fixed amount. -/
+/-- *The dual symbol is not square integrable* when $`n \ge 3`: on the slab
+$`l \le \langle v, \xi \rangle \le 2l` of the paraboloid it is at least $`1 / (24\pi l)`, and the
+slab has volume of order $`l^{(n + 1) / 2}`, so each of the disjoint slabs at
+$`l = 4, 4^2, 4^3, \ldots` contributes at least a fixed amount. -/
 private theorem lintegral_enorm_dualSymbol_sq {v : E} (hv : ‖v‖ = 1) (hn : 3 ≤ finrank ℝ E) :
     ∫⁻ ξ, ‖dualSymbol v ξ‖ₑ ^ 2 = ∞ := by
   set S : ℕ → Set E := fun k ↦ paraboloidSlab v (4 ^ (k + 1))
@@ -352,7 +366,7 @@ section Pairing
 
 variable [FiniteDimensional ℝ E] [MeasurableSpace E] [BorelSpace E]
 
-/-- The profile `g(· - s v)` moves continuously in `L²`. -/
+/-- The profile $`g(\cdot - s v)` moves continuously in $`L^2`. -/
 private theorem continuous_translateLp_neg_smul (v : E) (g : Lp ℂ 2 (volume : Measure E)) :
     Continuous fun s : ℝ ↦ volume.translateLp 2 (-(s • v)) g :=
   (Measure.continuous_translateLp (by norm_num) g).comp (continuous_id.smul continuous_const).neg
@@ -369,11 +383,13 @@ private theorem dualSymbol_eq_setIntegral (v ξ : E) :
     dualSymbol v ξ = ∫ s in Icc (0 : ℝ) 1, waveSinSymbol s ξ * (𝐞 (-(s * ⟪v, ξ⟫)) : ℂ) := by
   rw [dualSymbol, intervalIntegral.integral_of_le zero_le_one, integral_Icc_eq_integral_Ioc]
 
-/-- **Testing the dual operator on a profile moving at unit speed.** For `g ∈ L²`, the forcing
-`G(s) = g(· - s v)` and the `L²` function `k` with Fourier transform `dualSymbol v ξ · 𝓕g(ξ)`, the
-pairing of `𝓕⁻¹ k` with `∫₀¹ D⁻¹ sin(sD) G(s) ds` is `⟪k, k⟫`: by Plancherel the pairing at time
-`s` is `∫ (D⁻¹ sin(sD)) symbol · e^{-2πis⟪v, ξ⟫} ⟪k ξ, 𝓕g ξ⟫ dξ`, and integrating in `s` first
-(Fubini) produces `dualSymbol v ξ`. -/
+/-- *Testing the dual operator on a profile moving at unit speed.* For $`g \in L^2`, the forcing
+$`G(s) = g(\cdot - s v)` and the $`L^2` function $`k` with Fourier transform
+$`\operatorname{dualSymbol}(v, \xi) \cdot \mathcal{F}g(\xi)`, the pairing of $`\mathcal{F}^{-1} k`
+with $`\int_0^1 D^{-1} \sin(sD) G(s) \, ds` is $`\langle k, k \rangle`: by Plancherel the pairing at
+time $`s` is
+$`\int (D^{-1} \sin(sD)) \operatorname{symbol} \cdot e^{-2\pi i s \langle v, \xi \rangle} \langle k(\xi), \mathcal{F}g(\xi) \rangle \, d\xi`,
+and integrating in $`s` first (Fubini) produces $`\operatorname{dualSymbol}(v, \xi)`. -/
 private theorem inner_fourierInv_setIntegral_waveSinPropagator (v : E)
     (g : Lp ℂ 2 (volume : Measure E)) :
     inner ℂ (𝓕⁻ ((memLp_dualSymbol_smul v g).toLp _) : Lp ℂ 2 (volume : Measure E))
@@ -414,9 +430,9 @@ private theorem inner_fourierInv_setIntegral_waveSinPropagator (v : E)
   simp only [G, H]
   rw [integral_mul_const, ← dualSymbol_eq_setIntegral, ← inner_smul_right, ← hξ]
 
-/-- The pairing identity `inner_fourierInv_setIntegral_waveSinPropagator` bounds the integral
-`∫₀¹ D⁻¹ sin(sD) g(· - s v) ds` below in `L²` by the function with Fourier transform
-`dualSymbol v ξ · 𝓕g(ξ)`. -/
+/-- The pairing identity {name}`inner_fourierInv_setIntegral_waveSinPropagator` bounds the integral
+$`\int_0^1 D^{-1} \sin(sD) g(\cdot - s v) \, ds` below in $`L^2` by the function with Fourier
+transform $`\operatorname{dualSymbol}(v, \xi) \cdot \mathcal{F}g(\xi)`. -/
 private theorem norm_toLp_le_norm_setIntegral (v : E) (g : Lp ℂ 2 (volume : Measure E)) :
     ‖(memLp_dualSymbol_smul v g).toLp _‖ ≤
       ‖∫ s in Icc (0 : ℝ) 1, waveSinPropagator ℂ s (volume.translateLp 2 (-(s • v)) g)‖ := by
@@ -441,9 +457,10 @@ section Main
 
 variable [FiniteDimensional ℝ E] [MeasurableSpace E] [BorelSpace E]
 
-/-- The Gaussian test: if the profiles `g_c(· - s v)`, `g_c(x) = exp(-c ‖x‖²)`, satisfy the dual
-estimate with constant `C`, then the weighted integrals
-`∫ ‖dualSymbol v ξ‖² exp(-2π² ‖ξ‖² / c) dξ` are at most `C²`. -/
+/-- The Gaussian test: if the profiles $`g_c(\cdot - s v)`, $`g_c(x) = \exp(-c \|x\|^2)`, satisfy
+the dual estimate with constant {lean}`C`, then the weighted integrals
+$`\int \|\operatorname{dualSymbol}(v, \xi)\|^2 \exp(-2\pi^2 \|\xi\|^2 / c) \, d\xi` are at most
+$`C^2`. -/
 private theorem lintegral_enorm_dualSymbol_sq_mul_le {v : E} {C : ℝ≥0} {c : ℝ} (hc : 0 < c)
     (hX : ‖∫ s in Icc (0 : ℝ) 1, waveSinPropagator ℂ s (volume.translateLp 2 (-(s • v))
       ((SchwartzMap.gaussian (V := E) (b := c) (by simpa using hc)).toLp 2 volume))‖ₑ ≤
@@ -488,10 +505,11 @@ private theorem lintegral_enorm_dualSymbol_sq_mul_le {v : E} {C : ℝ≥0} {c : 
   exact (ENNReal.mul_le_mul_iff_right (ENNReal.ofReal_pos.2 (by positivity)).ne'
     ENNReal.ofReal_ne_top).1 hsq
 
-/-- **No dual estimate holds for the moving Gaussians.** In dimension `n ≥ 3`, no constant `C`
-bounds `‖∫₀¹ D⁻¹ sin(sD) g_c(· - s v) ds‖_{L²}` by `C ‖g_c‖_{L¹}` for all the Gaussians
-`g_c(x) = exp(-c ‖x‖²)`, `c > 0`. As `c → ∞` the weighted integrals of
-`lintegral_enorm_dualSymbol_sq_mul_le` increase to `∫ ‖dualSymbol v ξ‖² dξ`, which is infinite. -/
+/-- *No dual estimate holds for the moving Gaussians.* In dimension $`n \ge 3`, no constant
+{lean}`C` bounds $`\|\int_0^1 D^{-1} \sin(sD) g_c(\cdot - s v) \, ds\|_{L^2}` by $`C \|g_c\|_{L^1}`
+for all the Gaussians $`g_c(x) = \exp(-c \|x\|^2)`, $`c > 0`. As $`c \to \infty` the weighted
+integrals of {name}`lintegral_enorm_dualSymbol_sq_mul_le` increase to
+$`\int \|\operatorname{dualSymbol}(v, \xi)\|^2 \, d\xi`, which is infinite. -/
 private theorem not_forall_enorm_setIntegral_gaussian_le {v : E} (hv : ‖v‖ = 1)
     (hn : 3 ≤ finrank ℝ E) (C : ℝ≥0) :
     ¬ ∀ (c : ℝ) (hc : 0 < c),
@@ -532,13 +550,13 @@ private theorem not_forall_enorm_setIntegral_gaussian_le {v : E} (hv : ‖v‖ =
   rw [← hlim, top_le_iff] at hle
   exact ENNReal.pow_ne_top ENNReal.coe_ne_top hle
 
-/-- **The dual Strichartz estimate for `D⁻¹ sin(tD)` fails at the pair `(2, ∞)`** in dimension
-`n ≥ 3`, already on the time interval `[0, 1]` and for continuous forcing: there is no constant
-`C` with
+/-- *The dual Strichartz estimate for $`D^{-1} \sin(tD)` fails at the pair $`(2, \infty)`* in
+dimension $`n \ge 3`, already on the time interval $`[0, 1]` and for continuous forcing: there is no
+constant $`C` with
 
-`‖∫₀¹ D⁻¹ sin(sD) F(s) ds‖_{L²} ≤ C ‖F‖_{L²([0, 1]; L¹)}`
+$`\|\int_0^1 D^{-1} \sin(sD) F(s) \, ds\|_{L^2} \le C \|F\|_{L^2([0, 1]; L^1)}`
 
-for every continuous `F : ℝ → L²(E)`. -/
+for every continuous $`F : \mathbb{R} \to L^2(E)`. -/
 theorem not_exists_enorm_setIntegral_waveSinPropagator_le (hn : 3 ≤ finrank ℝ E) :
     ¬ ∃ C : ℝ≥0, ∀ F : ℝ → Lp ℂ 2 (volume : Measure E), Continuous F →
       ‖∫ s in Icc (0 : ℝ) 1, waveSinPropagator ℂ s (F s)‖ₑ ≤
@@ -554,10 +572,11 @@ theorem not_exists_enorm_setIntegral_waveSinPropagator_le (hn : 3 ≤ finrank �
   rw [eLpNorm_congr_ae (γ.coeFn_toLp two_ne_zero volume)]
   simp [eLpNorm_const]
 
-/-- The homogeneous estimate `∫₀¹ ‖D⁻¹ sin(tD) g‖²_{L^∞} dt ≤ C² ‖g‖²_{L²}` gives the dual
-estimate `‖∫₀¹ D⁻¹ sin(sD) F(s) ds‖_{L²} ≤ C K` for continuous forcing whose values all have
-`L¹` norm `K`: pair the integral with itself, then apply Hölder's inequality in space and the
-Cauchy–Schwarz inequality in time. -/
+/-- The homogeneous estimate
+$`\int_0^1 \|D^{-1} \sin(tD) g\|^2_{L^{\infty}} \, dt \le C^2 \|g\|^2_{L^2}` gives the dual estimate
+$`\|\int_0^1 D^{-1} \sin(sD) F(s) \, ds\|_{L^2} \le C K` for continuous forcing whose values all
+have $`L^1` norm {lean}`K`: pair the integral with itself, then apply Hölder's inequality in space
+and the Cauchy–Schwarz inequality in time. -/
 private theorem enorm_setIntegral_le_of_forall_lintegral_le {C : ℝ≥0}
     (hS : ∀ g : Lp ℂ 2 (volume : Measure E),
       ∫⁻ t in Icc (0 : ℝ) 1, eLpNorm (waveSinPropagator ℂ t g) ∞ volume ^ 2 ≤
@@ -601,17 +620,17 @@ private theorem enorm_setIntegral_le_of_forall_lintegral_le {C : ℝ≥0}
   · rw [h0]; exact zero_le
   · exact (ENNReal.mul_le_mul_iff_left h0 eNorm_ne_top).1 h3
 
-/-- **The Strichartz estimate for `D⁻¹ sin(tD)` fails at the pair `(2, ∞)`** in dimension
-`n ≥ 3`, already on the time interval `[0, 1]`: there is no constant `C` with
+/-- *The Strichartz estimate for $`D^{-1} \sin(tD)` fails at the pair $`(2, \infty)`* in dimension
+$`n \ge 3`, already on the time interval $`[0, 1]`: there is no constant $`C` with
 
-`∫₀¹ ‖D⁻¹ sin(tD) g‖²_{L^∞} dt ≤ C² ‖g‖²_{L²}`
+$`\int_0^1 \|D^{-1} \sin(tD) g\|^2_{L^{\infty}} \, dt \le C^2 \|g\|^2_{L^2}`
 
-for every `g ∈ L²(E)`. The left side is the squared `L²([0, 1]; L^∞)` norm, written as a lower
-integral so that no measurability in `t` is presupposed. In dimension three `(2, ∞)` is the
-wave-admissible pair excluded from the Strichartz estimates, and this is the estimate it would
-give for the solution `u(t) = D⁻¹ sin(tD) g` of the wave equation with data `u(0) = 0`,
-`∂ₜu(0) = g`; the data space `L²` is the scaling-critical space `\dot H^{s - 1}`,
-`s = n / 2 - n / r - 1 / q = 1`. -/
+for every $`g \in L^2(E)`. The left side is the squared $`L^2([0, 1]; L^{\infty})` norm, written as
+a lower integral so that no measurability in $`t` is presupposed. In dimension three $`(2, \infty)`
+is the wave-admissible pair excluded from the Strichartz estimates, and this is the estimate it
+would give for the solution $`u(t) = D^{-1} \sin(tD) g` of the wave equation with data $`u(0) = 0`,
+$`\partial_t u(0) = g`; the data space $`L^2` is the scaling-critical space $`\dot H^{s - 1}`,
+$`s = n / 2 - n / r - 1 / q = 1`. -/
 theorem not_exists_lintegral_eLpNorm_waveSinPropagator_sq_le (hn : 3 ≤ finrank ℝ E) :
     ¬ ∃ C : ℝ≥0, ∀ g : Lp ℂ 2 (volume : Measure E),
       ∫⁻ t in Icc (0 : ℝ) 1, eLpNorm (waveSinPropagator ℂ t g) ∞ volume ^ 2 ≤

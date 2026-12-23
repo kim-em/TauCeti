@@ -14,75 +14,86 @@ import TauCeti.Analysis.Distribution.SchwartzSpace.Lp
 import TauCeti.Analysis.Fourier.Continuous
 import TauCeti.Analysis.Fourier.ParametricInversion
 import TauCeti.MeasureTheory.Integral.Bochner.Lp
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Pointwise solutions of the forced wave equation with Schwartz forcing
 
-On a finite-dimensional real inner product space `E`, let `G : ℝ → 𝓢(E, F)` be a forcing term
-continuous into the Schwartz space. Duhamel's formula gives the solution of
-`∂ₜ²u - Δu = G`, `u(0) = 0`, `∂ₜu(0) = 0`:
+On a finite-dimensional real inner product space $`E`, let $`G : \mathbb{R} \to \mathcal{S}(E, F)`
+be a forcing term continuous into the Schwartz space. Duhamel's formula gives the solution of
+$`\partial_t^2 u - \Delta u = G`, $`u(0) = 0`, $`\partial_t u(0) = 0`:
 
-`u(t) = ∫₀ᵗ D⁻¹ sin((t - s)D) G(s) ds`,  `D = √(-Δ)`.
+$`u(t) = \int_0^t D^{-1} \sin((t - s)D) G(s) \, ds`,  $`D = \sqrt{-\Delta}`.
 
 This file takes, at every time, the inverse Fourier integral of
-`∫₀ᵗ sin(2π (t - s) ‖ξ‖) / (2π ‖ξ‖) 𝓕 G(s) ξ ds` (`TauCeti.waveForcedSolution`), the forced
-counterpart of the free solution `TauCeti.waveSolution`. It shows that this function is `C²`
-jointly in time and space and smooth in space, satisfies the equation and the Cauchy data at every
-point, so that it is a classical solution, and agrees with the `L²` Duhamel solution.
+$`\int_0^t \frac{\sin(2\pi (t - s) \|\xi\|)}{2\pi \|\xi\|} \mathcal{F} G(s) \xi \, ds`
+({forward}`TauCeti.waveForcedSolution`), the forced counterpart of the free solution
+{name}`TauCeti.waveSolution`. It shows that this function is $`C^2` jointly in time and space and
+smooth in space, satisfies the equation and the Cauchy data at every point, so that it is a
+classical solution, and agrees with the $`L^2` Duhamel solution.
 
-* **Duhamel's formula** (`TauCeti.waveForcedSolution_eq_integral`).
-  `u(t, x) = ∫₀ᵗ v_s(t - s, x) ds`, where `v_s` is the free solution `TauCeti.waveSolution` with
-  data `(0, G(s))`.
-* **Smoothness in space** (`TauCeti.contDiff_waveForcedSolution`). `u(t)` is `C^∞` on `E`.
-* **Joint regularity** (`TauCeti.contDiff_uncurry_waveForcedSolution`). `(t, x) ↦ u(t, x)` is `C²`
-  on `ℝ × E`. Since `∂ₜ²u = Δu + G` and `G` is only continuous in time, this is the natural order
-  of joint regularity. With the free solution, which is `C^∞` (`TauCeti.contDiff_waveSolution`),
-  the solution `TauCeti.waveSolution f g + u` of the Cauchy problem with Schwartz data is a
-  classical `C²` solution.
-* **The time derivatives** (`TauCeti.hasDerivAt_waveForcedSolution`,
-  `TauCeti.deriv_waveForcedSolution`, `TauCeti.hasDerivAt_integral_waveSolution_sub`).
-  `∂ₜu(t, x) = ∫₀ᵗ w_s(t - s, x) ds`, where `w_s` is the free solution with data `(G(s), 0)`, and
-  this velocity has time derivative `Δu(t, x) + G(t, x)`.
-* **The equation** (`TauCeti.deriv_deriv_waveForcedSolution`). `∂ₜ²u(t, x) = Δu(t, x) + G(t, x)`
-  at every point. Moreover `Δu(t)` is the forced solution with forcing `ΔG`
-  (`TauCeti.laplacian_waveForcedSolution`).
-* **The Cauchy data** (`TauCeti.waveForcedSolution_time_zero`,
-  `TauCeti.deriv_waveForcedSolution_time_zero`). `u(0, x) = 0` and `∂ₜu(0, x) = 0`.
-* **Agreement with the `L²` solution**
-  (`TauCeti.waveForcedSolution_ae_eq_integral_waveSinPropagator`,
-  `TauCeti.waveSolution_add_waveForcedSolution_ae_eq_waveDuhamelSolution`). At every time,
-  `u(t)` represents `∫₀ᵗ D⁻¹ sin((t - s)D) G(s) ds` in `L²(E, F)`, so the pointwise solution
-  `TauCeti.waveSolution f g + u` with Schwartz data `f, g` represents Duhamel's `L²` solution
-  `TauCeti.waveDuhamelSolution`.
+* *Duhamel's formula* ({forward}`TauCeti.waveForcedSolution_eq_integral`).
+  $`u(t, x) = \int_0^t v_s(t - s, x) \, ds`, where $`v_s` is the free solution
+  {name}`TauCeti.waveSolution` with data $`(0, G(s))`.
+* *Smoothness in space* ({forward}`TauCeti.contDiff_waveForcedSolution`). $`u(t)` is $`C^{\infty}`
+  on $`E`.
+* *Joint regularity* ({forward}`TauCeti.contDiff_uncurry_waveForcedSolution`).
+  $`(t, x) \mapsto u(t, x)` is $`C^2` on $`\mathbb{R} \times E`. Since
+  $`\partial_t^2 u = \Delta u + G` and $`G` is only continuous in time, this is the natural order of
+  joint regularity. With the free solution, which is $`C^{\infty}`
+  ({name}`TauCeti.contDiff_waveSolution`), the solution {name}`TauCeti.waveSolution` (with data
+  $`f`, $`g`) plus $`u` of the Cauchy problem with Schwartz data is a classical $`C^2` solution.
+* *The time derivatives* ({forward}`TauCeti.hasDerivAt_waveForcedSolution`,
+  {forward}`TauCeti.deriv_waveForcedSolution`,
+  {forward}`TauCeti.hasDerivAt_integral_waveSolution_sub`).
+  $`\partial_t u(t, x) = \int_0^t w_s(t - s, x) \, ds`, where $`w_s` is the free solution with data
+  $`(G(s), 0)`, and this velocity has time derivative $`\Delta u(t, x) + G(t, x)`.
+* *The equation* ({forward}`TauCeti.deriv_deriv_waveForcedSolution`).
+  $`\partial_t^2 u(t, x) = \Delta u(t, x) + G(t, x)` at every point. Moreover $`\Delta u(t)` is the
+  forced solution with forcing $`\Delta G` ({forward}`TauCeti.laplacian_waveForcedSolution`).
+* *The Cauchy data* ({forward}`TauCeti.waveForcedSolution_time_zero`,
+  {forward}`TauCeti.deriv_waveForcedSolution_time_zero`). $`u(0, x) = 0` and
+  $`\partial_t u(0, x) = 0`.
+* *Agreement with the $`L^2` solution*
+  ({forward}`TauCeti.waveForcedSolution_ae_eq_integral_waveSinPropagator`,
+  {forward}`TauCeti.waveSolution_add_waveForcedSolution_ae_eq_waveDuhamelSolution`). At every time,
+  $`u(t)` represents $`\int_0^t D^{-1} \sin((t - s)D) G(s) \, ds` in $`L^2(E, F)`, so the pointwise
+  solution $`w + u`, where $`w` is the free solution {name}`TauCeti.waveSolution` with Schwartz
+  data $`f, g`, represents Duhamel's $`L^2` solution {name}`TauCeti.waveDuhamelSolution`.
 
 ## The arguments
 
-Since `G` is continuous into the Schwartz space, so is `s ↦ 𝓕 G(s)`, and each weighted norm
-`(1 + ‖ξ‖)ᵏ ‖𝓕 G(s) ξ‖` is bounded uniformly for `s` in a compact interval
-(`IsCompact.exists_one_add_norm_pow_mul_norm_iteratedFDeriv_le_of_continuousOn`). On the Fourier
-side the forced term `Φ(t, ξ) = ∫₀ᵗ sin((t - s)ω) / ω 𝓕 G(s) ξ ds`, `ω = 2π ‖ξ‖`, is therefore
-rapidly decreasing in `ξ`, locally uniformly in `t`. For each `ξ` it solves the ordinary
-differential equation `∂ₜ²Φ = -ω² Φ + 𝓕 G(t) ξ` by the Leibniz rule for parametric primitives, so
-time derivatives and the Laplacian pass under the inverse Fourier integral by dominated
-convergence, as for the free solution. Duhamel's formula is Fubini's theorem, and the agreement
-with the `L²` solution identifies the samplewise interval integral with the `L²`-valued Bochner
-integral (`MeasureTheory.Integrable.coeFn_integral_Lp`).
+Since $`G` is continuous into the Schwartz space, so is $`s \mapsto \mathcal{F} G(s)`, and each
+weighted norm $`(1 + \|\xi\|)^k \|\mathcal{F} G(s) \xi\|` is bounded uniformly for $`s` in a compact
+interval ({name}`IsCompact.exists_one_add_norm_pow_mul_norm_iteratedFDeriv_le_of_continuousOn`). On
+the Fourier side the forced term
+$`\Phi(t, \xi) = \int_0^t \frac{\sin((t - s)\omega)}{\omega} \mathcal{F} G(s) \xi \, ds`,
+$`\omega = 2\pi \|\xi\|`, is therefore rapidly decreasing in $`\xi`, locally uniformly in $`t`. For
+each $`\xi` it solves the ordinary differential equation
+$`\partial_t^2 \Phi = -\omega^2 \Phi + \mathcal{F} G(t) \xi` by the Leibniz rule for parametric
+primitives, so time derivatives and the Laplacian pass under the inverse Fourier integral by
+dominated convergence, as for the free solution. Duhamel's formula is Fubini's theorem, and the
+agreement with the $`L^2` solution identifies the samplewise interval integral with the
+$`L^2`-valued Bochner integral ({name}`MeasureTheory.Integrable.coeFn_integral_Lp`).
 
-For the joint regularity, the forced term `Φ`, its time derivative
-`∫₀ᵗ cos((t - s)ω) 𝓕 G(s) ξ ds` and the second time derivative `𝓕 G(t) ξ - ω² Φ(t, ξ)` are
-rapidly decreasing families (`TauCeti.IsRapidlyDecreasingFamily`): their moments of every order are
-dominated locally uniformly in time by integrable functions. The derivative of
-`(t, x) ↦ 𝓕⁻ (Φ t) x` in the direction `(a, v)` is then the inverse Fourier integral of the
-rapidly decreasing family `a ∂ₜΦ + 2πi ⟪ξ, v⟫ Φ`
-(`TauCeti.IsRapidlyDecreasingFamily.fderiv_fourierInv_apply`), and such integrals are jointly
-continuous (`TauCeti.IsRapidlyDecreasingFamily.continuous_fourierInv`), which proves `C²`.
+For the joint regularity, the forced term $`\Phi`, its time derivative
+$`\int_0^t \cos((t - s)\omega) \mathcal{F} G(s) \xi \, ds` and the second time derivative
+$`\mathcal{F} G(t) \xi - \omega^2 \Phi(t, \xi)` are rapidly decreasing families
+({name}`TauCeti.IsRapidlyDecreasingFamily`): their moments of every order are dominated locally
+uniformly in time by integrable functions. The derivative of
+$`(t, x) \mapsto \mathcal{F}^- (\Phi t) x` in the direction $`(a, v)` is then the inverse Fourier
+integral of the rapidly decreasing family $`a \partial_t \Phi + 2\pi i \langle \xi, v \rangle \Phi`
+({name}`TauCeti.IsRapidlyDecreasingFamily.fderiv_fourierInv_apply`), and such integrals are jointly
+continuous ({name}`TauCeti.IsRapidlyDecreasingFamily.continuous_fourierInv`), which proves $`C^2`.
 
 ## References
 
-* A. Pazy, *Semigroups of Linear Operators and Applications to Partial Differential Equations*,
+* A. Pazy, _Semigroups of Linear Operators and Applications to Partial Differential Equations_,
   Applied Mathematical Sciences 44, Springer, 1983, §4.2 (mild solutions of inhomogeneous Cauchy
   problems are classical for sufficiently regular forcing).
-* T. Tao, *Nonlinear Dispersive Equations: Local and Global Analysis*, CBMS Regional Conference
+* T. Tao, _Nonlinear Dispersive Equations: Local and Global Analysis_, CBMS Regional Conference
   Series in Mathematics 106, AMS, 2006, §2.3 (Duhamel's formula for the wave equation).
 -/
 
@@ -101,9 +112,10 @@ variable {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E] [FiniteDim
 
 /-! ### The solution -/
 
-/-- Duhamel's forced term for the wave equation `∂ₜ²u - Δu = G` on `ℝ × E` with forcing
-`G : ℝ → 𝓢(E, F)` and zero Cauchy data: the inverse Fourier integral, at every time `t`, of
-`∫₀ᵗ sin(2π (t - s) ‖ξ‖) / (2π ‖ξ‖) 𝓕 G(s) ξ ds`. -/
+/-- Duhamel's forced term for the wave equation $`\partial_t^2 u - \Delta u = G` on
+$`\mathbb{R} \times E` with forcing $`G : \mathbb{R} \to \mathcal{S}(E, F)` and zero Cauchy data:
+the inverse Fourier integral, at every time {lean}`t`, of
+$`\int_0^t \frac{\sin(2\pi (t - s) \|\xi\|)}{2\pi \|\xi\|} \mathcal{F} G(s) \xi \, ds`. -/
 def waveForcedSolution (G : ℝ → 𝓢(E, F)) (t : ℝ) (x : E) : F :=
   𝓕⁻ (fun ξ ↦ ∫ s in 0..t, waveSinSymbol (t - s) ξ • 𝓕 (G s) ξ) x
 
@@ -112,7 +124,7 @@ theorem waveForcedSolution_def (G : ℝ → 𝓢(E, F)) (t : ℝ) :
       𝓕⁻ (fun ξ ↦ ∫ s in 0..t, waveSinSymbol (t - s) ξ • 𝓕 (G s) ξ) :=
   (rfl)
 
-/-- The solution vanishes at time `0`. -/
+/-- The solution vanishes at time $`0`. -/
 @[simp]
 theorem waveForcedSolution_time_zero (G : ℝ → 𝓢(E, F)) : waveForcedSolution G 0 = 0 := by
   ext x
@@ -120,8 +132,9 @@ theorem waveForcedSolution_time_zero (G : ℝ → 𝓢(E, F)) : waveForcedSoluti
 
 /-! ### The forced term on the Fourier side -/
 
-/-- The forced term `∫₀ᵗ σ(t - s, ξ) 𝓕 G(s) ξ ds` on the Fourier side, for a time-dependent
-symbol `σ`; the solution has `σ = sin(tω) / ω` and its velocity `σ = cos(tω)`. -/
+/-- The forced term $`\int_0^t \sigma(t - s, \xi) \mathcal{F} G(s) \xi \, ds` on the Fourier side,
+for a time-dependent symbol {lean}`σ`; the solution has $`\sigma = \sin(t\omega) / \omega` and its
+velocity $`\sigma = \cos(t\omega)`. -/
 private def forcedSymbol (σ : ℝ → E → ℂ) (G : ℝ → 𝓢(E, F)) (t : ℝ) (ξ : E) : F :=
   ∫ s in 0..t, σ (t - s) ξ • 𝓕 (G s) ξ
 
@@ -136,9 +149,9 @@ private theorem continuous_fourier_apply {G : ℝ → 𝓢(E, F)} (hG : Continuo
   have h : Continuous fun s ↦ 𝓕 (G s) := (SchwartzMap.fourierTransformCLM ℂ).continuous.comp hG
   exact continuous_eval.comp (h.prodMap continuous_id)
 
-/-- The moments `‖ξ‖ⁿ ‖𝓕 G(s) ξ‖` are bounded by a multiple of `(1 + ‖ξ‖)^(-N)`, where `N` is
-Mathlib's integrable decay exponent of the volume on `E`, uniformly for `s` in a compact
-interval. -/
+/-- The moments $`\|\xi\|^n \|\mathcal{F} G(s) \xi\|` are bounded by a multiple of
+$`(1 + \|\xi\|)^{-N}`, where $`N` is Mathlib's integrable decay exponent of the volume on {lean}`E`,
+uniformly for $`s` in a compact interval. -/
 private theorem exists_pow_mul_norm_fourier_le {G : ℝ → 𝓢(E, F)} (hG : Continuous G) (T : ℝ)
     (n : ℕ) : ∃ C, 0 ≤ C ∧ ∀ s ∈ Set.Icc (-T) T, ∀ ξ,
       ‖ξ‖ ^ n * ‖𝓕 (G s) ξ‖ ≤
@@ -146,20 +159,20 @@ private theorem exists_pow_mul_norm_fourier_le {G : ℝ → 𝓢(E, F)} (hG : Co
   isCompact_Icc.exists_pow_mul_norm_le_of_continuousOn
     ((SchwartzMap.fourierTransformCLM ℂ).continuous.comp hG).continuousOn n _
 
-/-- For `s` between `0` and `t`, both `|s|` and `|t - s|` are at most `|t|`. -/
+/-- For {lean}`s` between $`0` and {lean}`t`, both $`|s|` and $`|t - s|` are at most $`|t|`. -/
 private theorem abs_le_abs_and_abs_sub_le_abs_of_mem_uIoc {s t : ℝ} (hs : s ∈ Set.uIoc 0 t) :
     |s| ≤ |t| ∧ |t - s| ≤ |t| := by
   have hs := Set.uIoc_subset_uIcc hs
   exact ⟨by simpa using Set.abs_sub_left_of_mem_uIcc hs,
     by simpa using Set.abs_sub_right_of_mem_uIcc hs⟩
 
-/-- The ball of radius `1` around `t` lies in `[-(|t| + 1), |t| + 1]`. -/
+/-- The ball of radius $`1` around {lean}`t` lies in $`[-(|t| + 1), |t| + 1]`. -/
 private theorem mem_Icc_of_mem_ball_one {r t : ℝ} (hr : r ∈ Metric.ball t 1) :
     r ∈ Set.Icc (-(|t| + 1)) (|t| + 1) := by
   rw [Metric.mem_ball, Real.dist_eq] at hr
   exact Set.mem_Icc.2 (abs_le.1 (by linarith [abs_sub_abs_le_abs_sub r t]))
 
-/-- A bound on the moments of the forcing transfers to the forced term, with a factor `|t|` for
+/-- A bound on the moments of the forcing transfers to the forced term, with a factor $`|t|` for
 the length of the time interval. -/
 private theorem pow_mul_norm_forcedSymbol_le {σ : ℝ → E → ℂ} {G : ℝ → 𝓢(E, F)} {T B M : ℝ}
     {n : ℕ} {ξ : E} (hB : 0 ≤ B) (hM : 0 ≤ M) (hσ : ∀ τ, |τ| ≤ T → ‖σ τ ξ‖ ≤ B)
@@ -229,7 +242,10 @@ private theorem integrable_forcedSymbol {σ : ℝ → E → ℂ}
   (integrable_norm_iff (continuous_forcedSymbol hσc hG t).aestronglyMeasurable).1 <| by
     simpa using integrable_pow_mul_norm_forcedSymbol hσc hσ hG t 0
 
-/-- `∂ₜ ∫₀ᵗ sin((t - s)ω) / ω a(s) ds = ∫₀ᵗ cos((t - s)ω) a(s) ds`. -/
+/--
+$`\partial_t \int_0^t \frac{\sin((t - s)\omega)}{\omega} a(s) \, ds
+  = \int_0^t \cos((t - s)\omega) a(s) \, ds`.
+-/
 private theorem hasDerivAt_forcedSymbol_waveSinSymbol [CompleteSpace F] {G : ℝ → 𝓢(E, F)}
     (hG : Continuous G) (t : ℝ) (ξ : E) :
     HasDerivAt (fun r ↦ forcedSymbol waveSinSymbol G r ξ)
@@ -246,7 +262,10 @@ private theorem hasDerivAt_forcedSymbol_waveSinSymbol [CompleteSpace F] {G : ℝ
     (hasDerivAt_id t)
   simpa [forcedSymbol] using h
 
-/-- `∂ₜ ∫₀ᵗ cos((t - s)ω) a(s) ds = a(t) - ω² ∫₀ᵗ sin((t - s)ω) / ω a(s) ds`. -/
+/--
+$`\partial_t \int_0^t \cos((t - s)\omega) a(s) \, ds
+  = a(t) - \omega^2 \int_0^t \frac{\sin((t - s)\omega)}{\omega} a(s) \, ds`.
+-/
 private theorem hasDerivAt_forcedSymbol_waveCosSymbol [CompleteSpace F] {G : ℝ → 𝓢(E, F)}
     (hG : Continuous G) (t : ℝ) (ξ : E) :
     HasDerivAt (fun r ↦ forcedSymbol waveCosSymbol G r ξ)
@@ -264,9 +283,9 @@ private theorem hasDerivAt_forcedSymbol_waveCosSymbol [CompleteSpace F] {G : ℝ
     (hasDerivAt_id t)
   simpa [forcedSymbol, intervalIntegral.integral_smul] using h
 
-/-- **Fubini's theorem for the forced term.** The inverse Fourier integral of
-`∫₀ᵗ σ(t - s, ξ) 𝓕 G(s) ξ ds` is the time integral of the inverse Fourier integrals of
-`σ(t - s, ·) 𝓕 G(s)`. -/
+/-- *Fubini's theorem for the forced term.* The inverse Fourier integral of
+$`\int_0^t \sigma(t - s, \xi) \mathcal{F} G(s) \xi \, ds` is the time integral of the inverse
+Fourier integrals of $`\sigma(t - s, \cdot) \mathcal{F} G(s)`. -/
 private theorem fourierInv_forcedSymbol {σ : ℝ → E → ℂ} (hσc : Continuous (Function.uncurry σ))
     (hσ : ∀ τ ξ, ‖σ τ ξ‖ ≤ 1 + |τ|) {G : ℝ → 𝓢(E, F)} (hG : Continuous G) (t : ℝ) (x : E) :
     𝓕⁻ (forcedSymbol σ G t) x = ∫ s in 0..t, 𝓕⁻ (fun ξ ↦ σ (t - s) ξ • 𝓕 (G s) ξ) x := by
@@ -303,17 +322,17 @@ private theorem fourierInv_forcedSymbol {σ : ℝ → E → ℂ} (hσc : Continu
   simp_rw [hpull]
   exact (intervalIntegral_integral_swap hint).symm
 
-/-- **Duhamel's formula.** The forced solution at time `t` is the integral over `s ∈ [0, t]` of
-the free solutions with data `(0, G(s))` at time `t - s`. -/
+/-- *Duhamel's formula.* The forced solution at time {lean}`t` is the integral over $`s \in [0, t]`
+of the free solutions with data $`(0, G(s))` at time $`t - s`. -/
 theorem waveForcedSolution_eq_integral {G : ℝ → 𝓢(E, F)} (hG : Continuous G) (t : ℝ) (x : E) :
     waveForcedSolution G t x = ∫ s in 0..t, waveSolution 0 (G s) (t - s) x := by
   simp only [waveSolution_zero_left]
   exact fourierInv_forcedSymbol continuous_waveSinSymbol_uncurry norm_waveSinSymbol_le_one_add hG
     t x
 
-/-- The forced terms `∫₀ᵗ σ(t - s, ξ) 𝓕 G(s) ξ ds` form a rapidly decreasing family: a bound on
-the moments of the forcing near a time `t` transfers to the forced term on the ball of radius `1`
-around `t`. -/
+/-- The forced terms $`\int_0^t \sigma(t - s, \xi) \mathcal{F} G(s) \xi \, ds` form a rapidly
+decreasing family: a bound on the moments of the forcing near a time $`t` transfers to the forced
+term on the ball of radius $`1` around $`t`. -/
 private theorem isRapidlyDecreasingFamily_forcedSymbol {σ : ℝ → E → ℂ}
     (hσc : Continuous (Function.uncurry σ)) (hσ : ∀ τ ξ, ‖σ τ ξ‖ ≤ 1 + |τ|) {G : ℝ → 𝓢(E, F)}
     (hG : Continuous G) : IsRapidlyDecreasingFamily (forcedSymbol σ G) := by
@@ -335,8 +354,8 @@ private theorem isRapidlyDecreasingFamily_forcedSymbol {σ : ℝ → E → ℂ}
       (fun τ hτ ↦ (hσ τ ξ).trans (by linarith)) (fun s hs ↦ hC s hs ξ) hr').trans_eq ?_
     ring
 
-/-- **The velocity.** The time derivative of the forced solution is the integral over
-`s ∈ [0, t]` of the free solutions with data `(G(s), 0)` at time `t - s`. -/
+/-- *The velocity.* The time derivative of the forced solution is the integral over
+$`s \in [0, t]` of the free solutions with data $`(G(s), 0)` at time $`t - s`. -/
 theorem hasDerivAt_waveForcedSolution [CompleteSpace F] {G : ℝ → 𝓢(E, F)} (hG : Continuous G)
     (t : ℝ) (x : E) :
     HasDerivAt (fun r ↦ waveForcedSolution G r x)
@@ -355,15 +374,17 @@ theorem hasDerivAt_waveForcedSolution [CompleteSpace F] {G : ℝ → 𝓢(E, F)}
   rw [← fourierInv_forcedSymbol continuous_waveCosSymbol_uncurry norm_waveCosSymbol_le_one_add hG]
   exact h
 
-/-- The time derivative of the forced solution is the integral over `s ∈ [0, t]` of the free
-solutions with data `(G(s), 0)` at time `t - s`. -/
+/-- The time derivative of the forced solution is the integral over $`s \in [0, t]` of the free
+solutions with data $`(G(s), 0)` at time $`t - s`. -/
 @[simp]
 theorem deriv_waveForcedSolution [CompleteSpace F] {G : ℝ → 𝓢(E, F)} (hG : Continuous G)
     (t : ℝ) (x : E) :
     deriv (fun r ↦ waveForcedSolution G r x) t = ∫ s in 0..t, waveSolution (G s) 0 (t - s) x :=
   (hasDerivAt_waveForcedSolution hG t x).deriv
 
-/-- `-4π² ‖ξ‖²` times the forced term with forcing `G` is the forced term with forcing `ΔG`. -/
+/-- $`-4\pi^2 \|\xi\|^2` times the forced term with forcing {lean}`G` is the forced term with
+forcing $`\Delta G`.
+-/
 private theorem laplacianSymbol_smul_forcedSymbol (G : ℝ → 𝓢(E, F)) (t : ℝ) (ξ : E) :
     (laplacianSymbol ξ : ℂ) • forcedSymbol waveSinSymbol G t ξ =
       forcedSymbol waveSinSymbol (fun s ↦ Δ (G s)) t ξ := by
@@ -372,7 +393,7 @@ private theorem laplacianSymbol_smul_forcedSymbol (G : ℝ → 𝓢(E, F)) (t : 
   congr 1 with s
   rw [smul_comm]
 
-/-- **The Laplacian of the forced solution** is the forced solution with forcing `ΔG`. -/
+/-- *The Laplacian of the forced solution* is the forced solution with forcing $`\Delta G`. -/
 @[simp]
 theorem laplacian_waveForcedSolution {G : ℝ → 𝓢(E, F)} (hG : Continuous G) (t : ℝ) :
     Δ (waveForcedSolution G t) = waveForcedSolution (fun s ↦ Δ (G s)) t := by
@@ -384,8 +405,8 @@ theorem laplacian_waveForcedSolution {G : ℝ → 𝓢(E, F)} (hG : Continuous G
   congr 1 with ξ
   exact laplacianSymbol_smul_forcedSymbol G t ξ
 
-/-- The time derivatives `𝓕 G(t) ξ - 4π² ‖ξ‖² Φ(t, ξ)` of the Fourier-side velocity form a
-rapidly decreasing family. -/
+/-- The time derivatives $`\mathcal{F} G(t) \xi - 4\pi^2 \|\xi\|^2 \Phi(t, \xi)` of the Fourier-side
+velocity form a rapidly decreasing family. -/
 private theorem isRapidlyDecreasingFamily_fourier_add_laplacianSymbol_smul {G : ℝ → 𝓢(E, F)}
     (hG : Continuous G) : IsRapidlyDecreasingFamily
       fun t ξ ↦ 𝓕 (G t) ξ + (laplacianSymbol ξ : ℂ) • forcedSymbol waveSinSymbol G t ξ :=
@@ -400,8 +421,9 @@ private theorem isRapidlyDecreasingFamily_fourier_add_laplacianSymbol_smul {G : 
         gcongr
         exact le_add_of_nonneg_left zero_le_one)
 
-/-- **The acceleration.** The velocity `∫₀ᵗ w_s(t - s, x) ds` of the forced solution, where `w_s`
-is the free solution with data `(G(s), 0)`, has time derivative `Δu(t, x) + G(t, x)`. -/
+/-- *The acceleration.* The velocity $`\int_0^t w_s(t - s, x) \, ds` of the forced solution, where
+$`w_s` is the free solution with data $`(G(s), 0)`, has time derivative $`\Delta u(t, x) + G(t, x)`.
+-/
 theorem hasDerivAt_integral_waveSolution_sub [CompleteSpace F] {G : ℝ → 𝓢(E, F)}
     (hG : Continuous G) (t : ℝ) (x : E) :
     HasDerivAt (fun r ↦ ∫ s in 0..r, waveSolution (G s) 0 (r - s) x)
@@ -436,8 +458,8 @@ theorem hasDerivAt_integral_waveSolution_sub [CompleteSpace F] {G : ℝ → 𝓢
     add_comm (𝓕⁻ (forcedSymbol waveSinSymbol (fun s ↦ Δ (G s)) t) x)]
   exact hadd
 
-/-- **The forced wave equation.** The forced solution satisfies `∂ₜ²u = Δu + G` at every
-point. -/
+/-- *The forced wave equation.* The forced solution satisfies $`\partial_t^2 u = \Delta u + G` at
+every point. -/
 theorem deriv_deriv_waveForcedSolution [CompleteSpace F] {G : ℝ → 𝓢(E, F)} (hG : Continuous G)
     (t : ℝ) (x : E) :
     deriv (fun r ↦ deriv (fun r' ↦ waveForcedSolution G r' x) r) t =
@@ -445,12 +467,12 @@ theorem deriv_deriv_waveForcedSolution [CompleteSpace F] {G : ℝ → 𝓢(E, F)
   simp only [deriv_waveForcedSolution hG]
   exact (hasDerivAt_integral_waveSolution_sub hG t x).deriv
 
-/-- The forced solution has initial velocity `0`. -/
+/-- The forced solution has initial velocity $`0`. -/
 theorem deriv_waveForcedSolution_time_zero [CompleteSpace F] {G : ℝ → 𝓢(E, F)}
     (hG : Continuous G) (x : E) : deriv (fun t ↦ waveForcedSolution G t x) 0 = 0 := by
   rw [deriv_waveForcedSolution hG, intervalIntegral.integral_same]
 
-/-- **Smoothness in space.** At every time, the forced solution is `C^∞` on `E`. -/
+/-- *Smoothness in space.* At every time, the forced solution is $`C^{\infty}` on {lean}`E`. -/
 theorem contDiff_waveForcedSolution {G : ℝ → 𝓢(E, F)} (hG : Continuous G) (t : ℝ) :
     ContDiff ℝ ∞ (waveForcedSolution G t) := by
   rw [waveForcedSolution_eq_fourierInv_forcedSymbol, Real.fourierInv_eq_fourier_comp_neg]
@@ -460,10 +482,11 @@ theorem contDiff_waveForcedSolution {G : ℝ → 𝓢(E, F)} (hG : Continuous G)
 
 /-! ### Joint regularity in time and space -/
 
-/-- **Joint regularity.** The forced solution is `C²` jointly in time and space: together with the
-equation `TauCeti.deriv_deriv_waveForcedSolution` and the Cauchy data, it is a classical solution
-of `∂ₜ²u - Δu = G`, `u(0) = 0`, `∂ₜu(0) = 0`. The forcing is only continuous in time, and `∂ₜ²u`
-contains `G` itself, so no third time derivative is available in general. -/
+/-- *Joint regularity.* The forced solution is $`C^2` jointly in time and space: together with the
+equation {name}`TauCeti.deriv_deriv_waveForcedSolution` and the Cauchy data, it is a classical
+solution of $`\partial_t^2 u - \Delta u = G`, $`u(0) = 0`, $`\partial_t u(0) = 0`. The forcing is
+only continuous in time, and $`\partial_t^2 u` contains {lean}`G` itself, so no third time
+derivative is available in general. -/
 theorem contDiff_uncurry_waveForcedSolution [CompleteSpace F] {G : ℝ → 𝓢(E, F)}
     (hG : Continuous G) : ContDiff ℝ 2 (Function.uncurry (waveForcedSolution G)) := by
   set Φ := forcedSymbol waveSinSymbol G
@@ -499,14 +522,14 @@ theorem contDiff_uncurry_waveForcedSolution [CompleteSpace F] {G : ℝ → 𝓢(
     contDiff_zero]
   exact ((hΦ.directional hΨ y).directional (hΨ.directional hΘ y) z).continuous_fourierInv
 
-/-! ### Agreement with the `L²` solution -/
+/-! ### Agreement with the $`L^2` solution -/
 
 section L2
 
 variable {F : Type*} [NormedAddCommGroup F] [InnerProductSpace ℂ F] [CompleteSpace F]
 
-/-- **Agreement with the `L²` Duhamel integral.** At every time, the forced solution is a
-representative of `∫₀ᵗ D⁻¹ sin((t - s)D) G(s) ds` in `L²(E, F)`. -/
+/-- *Agreement with the $`L^2` Duhamel integral.* At every time, the forced solution is a
+representative of $`\int_0^t D^{-1} \sin((t - s)D) G(s) \, ds` in $`L^2(E, F)`. -/
 theorem waveForcedSolution_ae_eq_integral_waveSinPropagator {G : ℝ → 𝓢(E, F)}
     (hG : Continuous G) (t : ℝ) :
     waveForcedSolution G t =ᵐ[volume]
@@ -545,11 +568,12 @@ theorem waveForcedSolution_ae_eq_integral_waveSinPropagator {G : ℝ → 𝓢(E,
   rw [h₁, Pi.smul_apply, h₂, waveForcedSolution_eq_integral hG,
     intervalIntegral.intervalIntegral_eq_integral_uIoc]
 
-/-- **Pointwise solutions of the forced problem agree with Duhamel's `L²` solution.** For
-Schwartz data `f, g` and Schwartz forcing `G` continuous into the Schwartz space, the pointwise
-solution `TauCeti.waveSolution f g t + TauCeti.waveForcedSolution G t` of `∂ₜ²u - Δu = G`,
-`u(0) = f`, `∂ₜu(0) = g` is at every time a representative of the `L²` solution
-`TauCeti.waveDuhamelSolution` with the same data and forcing. -/
+/-- *Pointwise solutions of the forced problem agree with Duhamel's $`L^2` solution.* For Schwartz
+data $`f, g` and Schwartz forcing {lean}`G` continuous into the Schwartz space, the pointwise
+solution {lean}`TauCeti.waveSolution f g t + TauCeti.waveForcedSolution G t` of
+$`\partial_t^2 u - \Delta u = G`, $`u(0) = f`, $`\partial_t u(0) = g` is at every time a
+representative of the $`L^2` solution {name}`TauCeti.waveDuhamelSolution` with the same data and
+forcing. -/
 theorem waveSolution_add_waveForcedSolution_ae_eq_waveDuhamelSolution {G : ℝ → 𝓢(E, F)}
     (hG : Continuous G) (f g : 𝓢(E, F)) (t : ℝ) :
     waveSolution f g t + waveForcedSolution G t =ᵐ[volume]

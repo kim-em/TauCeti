@@ -11,51 +11,59 @@ public import TauCeti.Analysis.InnerProductSpace.Laplacian.LocalExtr
 import Mathlib.Analysis.Calculus.ContDiff.WithLp
 import Mathlib.Analysis.Complex.CauchyIntegral
 import Mathlib.Analysis.InnerProductSpace.Harmonic.Constructions
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The scalar equation of a plane vortex
 
-In the coordinates of `TauCeti.Vortex.equation`, a field `x = (b₁, b₂, p, q)` has connection
-`a = i (b₁ ds + b₂ dt)` and section `α = 2 (p + i q)`, so `|α|² = 4 (p² + q²)`. Away from the
-zeros of `α`, the holomorphicity equation `∂bar_a α = 0` determines the connection from `α`:
-the gradient of `log |α|²` is twice the rotated sum of `b` and the phase current
-`(p ∇q - q ∇p) / (p² + q²)` of `α`. Since the phase current is curl free, the curvature
-equation `*iF_a = (1 - |α|²) / 8` becomes the scalar equation
+In the coordinates of {name}`TauCeti.Vortex.equation`, a field $`x = (b_1, b_2, p, q)` has
+connection $`a = i (b_1 \, ds + b_2 \, dt)` and section $`\alpha = 2 (p + i q)`, so
+$`|\alpha|^2 = 4 (p^2 + q^2)`. Away from the zeros of $`\alpha`, the holomorphicity equation
+$`\bar\partial_a \alpha = 0` determines the connection from $`\alpha`: the gradient of
+$`\log |\alpha|^2` is twice the rotated sum of $`b` and the phase current
+$`(p \nabla q - q \nabla p) / (p^2 + q^2)` of $`\alpha`. Since the phase current is curl free, the
+curvature equation $`{*}iF_a = (1 - |\alpha|^2) / 8` becomes the scalar equation
 
-`Δ (log |α|²) = (|α|² - 1) / 4`
+$`\Delta (\log |\alpha|^2) = (|\alpha|^2 - 1) / 4`
 
-on the open set where `α ≠ 0`. This is the reduction of the vortex equations to a single
-semilinear elliptic equation for `u = 2 log |α|`, which underlies the existence, uniqueness and
-reconstruction theory of vortices with prescribed zeros.
+on the open set where $`\alpha \ne 0`. This is the reduction of the vortex equations to a single
+semilinear elliptic equation for $`u = 2 \log |\alpha|`, which underlies the existence, uniqueness
+and reconstruction theory of vortices with prescribed zeros.
 
-If the section factors as `α = h f` with `f` holomorphic, then `log |f|` is harmonic off the zeros
-of `f`, so `u = log |h|` satisfies the regularized scalar equation `Δu = (|h|² |f|² - 1) / 8`.
-When `h` is smooth and nowhere zero, this extends by continuity across the zeros of `f`.
+If the section factors as $`\alpha = h f` with $`f` holomorphic, then $`\log |f|` is harmonic off
+the zeros of $`f`, so $`u = \log |h|` satisfies the regularized scalar equation
+$`\Delta u = (|h|^2 |f|^2 - 1) / 8`. When $`h` is smooth and nowhere zero, this extends by
+continuity across the zeros of $`f`.
 
 ## Main results
 
-* `TauCeti.Vortex.fderiv_log_normSq_apply_one`, `TauCeti.Vortex.fderiv_log_normSq_apply_I`:
-  the two partial derivatives of `log |α|²` at a nonzero point where `∂bar_a α = 0`.
-* `TauCeti.Vortex.laplacian_log_normSq`: if `∂bar_a α = 0` near a point where `α ≠ 0`, then
-  `Δ (log |α|²) = (|α|² - 1) / 4 - 2 E`, where `E` is the curvature defect `equation x z 0`.
-* `TauCeti.Vortex.laplacian_log_normSq_of_equation_eq_zero`: the scalar equation
-  `Δ (log |α|²) = (|α|² - 1) / 4` near a nonzero point of a solution.
-* `TauCeti.Vortex.laplacian_log_normSq_eq_exp`: the same equation in the form
-  `Δ ℓ = (exp ℓ - 1) / 4` for `ℓ = log |α|²`, at a point where `|α|² > 0`.
-* `TauCeti.Vortex.laplacian_log_norm_eq`: the regularized scalar equation for `log |h|`, where
-  `α = h f` with `f` holomorphic and nonzero at the point.
-* `TauCeti.Vortex.laplacian_log_norm_eq_of_dense`: the same equation everywhere on the plane, when
-  `f` is entire and its zeros have dense complement.
-* `TauCeti.Vortex.normSq_le_one_of_tendsto`: a `C²` solution on the whole plane with
-  `|α| → 1` at infinity satisfies `|α| ≤ 1` everywhere, by the maximum principle.
-* `TauCeti.Vortex.normSq_le_one_of_tendsto_sectionValue_mul_inv_pow`: the same bound for a
-  plane vortex with the degree-`m` end framing.
+* {forward}`TauCeti.Vortex.fderiv_log_normSq_apply_one`,
+  {forward}`TauCeti.Vortex.fderiv_log_normSq_apply_I`: the two partial derivatives of
+  $`\log |\alpha|^2` at a nonzero point where $`\bar\partial_a \alpha = 0`.
+* {forward}`TauCeti.Vortex.laplacian_log_normSq`: if $`\bar\partial_a \alpha = 0` near a point where
+  $`\alpha \ne 0`, then $`\Delta (\log |\alpha|^2) = (|\alpha|^2 - 1) / 4 - 2 E`, where $`E` is the
+  curvature defect {forward_lean (ns := TauCeti.Vortex)}`equation x z 0`.
+* {forward}`TauCeti.Vortex.laplacian_log_normSq_of_equation_eq_zero`: the scalar equation
+  $`\Delta (\log |\alpha|^2) = (|\alpha|^2 - 1) / 4` near a nonzero point of a solution.
+* {forward}`TauCeti.Vortex.laplacian_log_normSq_eq_exp`: the same equation in the form
+  $`\Delta \mathcal{l} = (\exp \mathcal{l} - 1) / 4` for $`\ell = \log |\alpha|^2`, at a point where
+  $`|\alpha|^2 > 0`.
+* {forward}`TauCeti.Vortex.laplacian_log_norm_eq`: the regularized scalar equation for $`\log |h|`,
+  where $`\alpha = h f` with $`f` holomorphic and nonzero at the point.
+* {forward}`TauCeti.Vortex.laplacian_log_norm_eq_of_dense`: the same equation everywhere on the
+  plane, when $`f` is entire and its zeros have dense complement.
+* {forward}`TauCeti.Vortex.normSq_le_one_of_tendsto`: a $`C^2` solution on the whole plane with
+  $`|\alpha| \to 1` at infinity satisfies $`|\alpha| \le 1` everywhere, by the maximum principle.
+* {forward}`TauCeti.Vortex.normSq_le_one_of_tendsto_sectionValue_mul_inv_pow`: the same bound for a
+  plane vortex with the degree-$`m` end framing.
 
 ## References
 
-* C. H. Taubes, *Arbitrary N-vortex solutions to the first order Ginzburg-Landau equations*,
+* C. H. Taubes, _Arbitrary N-vortex solutions to the first order Ginzburg-Landau equations_,
   Comm. Math. Phys. 72 (1980), 277–292.
-* A. Jaffe and C. H. Taubes, *Vortices and Monopoles*, Progress in Physics 2, Birkhäuser, 1980,
+* A. Jaffe and C. H. Taubes, _Vortices and Monopoles_, Progress in Physics 2, Birkhäuser, 1980,
   Chapter III.
 -/
 
@@ -67,8 +75,9 @@ namespace TauCeti.Vortex
 
 open Complex Filter Topology InnerProductSpace Laplacian
 
-/-- At a point where `α ≠ 0` and `∂bar_a α = 0`, the derivative of `log |α|²` along `∂_s` is
-`2 (p ∂_t q - q ∂_t p) / (p² + q²) + 2 b₂`. -/
+/-- At a point where $`\alpha \ne 0` and $`\bar\partial_a \alpha = 0`, the derivative of
+$`\log |\alpha|^2` along $`\partial_s` is
+$`2 (p \partial_t q - q \partial_t p) / (p^2 + q^2) + 2 b_2`. -/
 theorem fderiv_log_normSq_apply_one {x : ℂ → EuclideanSpace ℝ (Fin 4)} {z : ℂ}
     (hp : DifferentiableAt ℝ (fun w ↦ x w 2) z) (hq : DifferentiableAt ℝ (fun w ↦ x w 3) z)
     (hα : x z 2 ^ 2 + x z 3 ^ 2 ≠ 0) (h₁ : equation x z 1 = 0) (h₂ : equation x z 2 = 0) :
@@ -83,8 +92,9 @@ theorem fderiv_log_normSq_apply_one {x : ℂ → EuclideanSpace ℝ (Fin 4)} {z 
     div_add' _ _ _ hα, div_eq_div_iff (mul_ne_zero four_ne_zero hα) hα]
   linear_combination (8 * (x z 2 ^ 2 + x z 3 ^ 2)) * (x z 2 * h₁ + x z 3 * h₂)
 
-/-- At a point where `α ≠ 0` and `∂bar_a α = 0`, the derivative of `log |α|²` along `∂_t` is
-`-2 (p ∂_s q - q ∂_s p) / (p² + q²) - 2 b₁`. -/
+/-- At a point where $`\alpha \ne 0` and $`\bar\partial_a \alpha = 0`, the derivative of
+$`\log |\alpha|^2` along $`\partial_t` is
+$`-2 (p \partial_s q - q \partial_s p) / (p^2 + q^2) - 2 b_1`. -/
 theorem fderiv_log_normSq_apply_I {x : ℂ → EuclideanSpace ℝ (Fin 4)} {z : ℂ}
     (hp : DifferentiableAt ℝ (fun w ↦ x w 2) z) (hq : DifferentiableAt ℝ (fun w ↦ x w 3) z)
     (hα : x z 2 ^ 2 + x z 3 ^ 2 ≠ 0) (h₁ : equation x z 1 = 0) (h₂ : equation x z 2 = 0) :
@@ -99,10 +109,11 @@ theorem fderiv_log_normSq_apply_I {x : ℂ → EuclideanSpace ℝ (Fin 4)} {z : 
     neg_div', div_sub' hα, div_eq_div_iff (mul_ne_zero four_ne_zero hα) hα]
   linear_combination (8 * (x z 2 ^ 2 + x z 3 ^ 2)) * (x z 2 * h₂ - x z 3 * h₁)
 
-/-- Where `α ≠ 0` and `∂bar_a α = 0` holds near `z`, the connection components `b₁, b₂` are
-determined by the section: `b₁ (p² + q²) = q (∂_s p - ∂_t q) - p (∂_s q + ∂_t p)` and
-`b₂ (p² + q²) = p (∂_s p - ∂_t q) + q (∂_s q + ∂_t p)`. So they are differentiable at `z` as soon
-as the section components are `C²` at `z`. -/
+/-- Where $`\alpha \ne 0` and $`\bar\partial_a \alpha = 0` holds near {lean}`z`, the connection
+components $`b_1, b_2` are determined by the section:
+$`b_1 (p^2 + q^2) = q (\partial_s p - \partial_t q) - p (\partial_s q + \partial_t p)` and
+$`b_2 (p^2 + q^2) = p (\partial_s p - \partial_t q) + q (\partial_s q + \partial_t p)`. So they are
+differentiable at {lean}`z` as soon as the section components are $`C^2` at {lean}`z`. -/
 theorem differentiableAt_connection_of_equation {x : ℂ → EuclideanSpace ℝ (Fin 4)} {z : ℂ}
     (hp : ContDiffAt ℝ 2 (fun w ↦ x w 2) z) (hq : ContDiffAt ℝ 2 (fun w ↦ x w 3) z)
     (hα : x z 2 ^ 2 + x z 3 ^ 2 ≠ 0)
@@ -139,10 +150,11 @@ theorem differentiableAt_connection_of_equation {x : ℂ → EuclideanSpace ℝ 
     rw [eq_mul_inv_iff_mul_eq₀ hαw]
     linear_combination (-(x w 2)) * h₁ - (x w 3) * h₂
 
-/-- If `∂bar_a α = 0` near a point `z` where `α ≠ 0`, then
-`Δ (log |α|²) = (|α|² - 1) / 4 - 2 E` at `z`, where `E = equation x z 0` is the defect in the
-curvature equation `*iF_a = (1 - |α|²) / 8`. The section components are `C²` at `z`; the
-components `b` are then differentiable at `z`, being determined by the section. -/
+/-- If $`\bar\partial_a \alpha = 0` near a point {lean}`z` where $`\alpha \ne 0`, then
+$`\Delta (\log |\alpha|^2) = (|\alpha|^2 - 1) / 4 - 2 E` at {lean}`z`, where
+{forward_lean}`E = equation x z 0` is the defect in the curvature equation
+$`{*}iF_a = (1 - |\alpha|^2) / 8`. The section components are $`C^2` at {lean}`z`; the components
+$`b` are then differentiable at {lean}`z`, being determined by the section. -/
 theorem laplacian_log_normSq {x : ℂ → EuclideanSpace ℝ (Fin 4)} {z : ℂ}
     (hp : ContDiffAt ℝ 2 (fun w ↦ x w 2) z) (hq : ContDiffAt ℝ 2 (fun w ↦ x w 3) z)
     (hα : x z 2 ^ 2 + x z 3 ^ 2 ≠ 0)
@@ -198,8 +210,9 @@ theorem laplacian_log_normSq {x : ℂ → EuclideanSpace ℝ (Fin 4)} {z : ℂ}
   field_simp
   ring
 
-/-- The scalar equation of a plane vortex: if `x` solves the vortex equation near a point `z`
-where `α ≠ 0`, then `Δ (log |α|²) = (|α|² - 1) / 4` at `z`. -/
+/-- The scalar equation of a plane vortex: if {lean}`x` solves the vortex equation near a point
+{lean}`z` where $`\alpha \ne 0`, then $`\Delta (\log |\alpha|^2) = (|\alpha|^2 - 1) / 4` at
+{lean}`z`. -/
 theorem laplacian_log_normSq_of_equation_eq_zero {x : ℂ → EuclideanSpace ℝ (Fin 4)} {z : ℂ}
     (hp : ContDiffAt ℝ 2 (fun w ↦ x w 2) z) (hq : ContDiffAt ℝ 2 (fun w ↦ x w 3) z)
     (hα : x z 2 ^ 2 + x z 3 ^ 2 ≠ 0) (hsol : ∀ᶠ w in 𝓝 z, equation x w = 0) :
@@ -209,8 +222,9 @@ theorem laplacian_log_normSq_of_equation_eq_zero {x : ℂ → EuclideanSpace ℝ
     hsol.self_of_nhds]
   simp
 
-/-- The scalar equation of a vortex in exponential form: near a point where `|α|² > 0`, the
-logarithmic modulus `ℓ = log |α|²` of a solution satisfies `Δ ℓ = (exp ℓ - 1) / 4`. -/
+/-- The scalar equation of a vortex in exponential form: near a point where $`|\alpha|^2 > 0`, the
+logarithmic modulus $`\ell = \log |\alpha|^2` of a solution satisfies
+$`\Delta \mathcal{l} = (\exp \mathcal{l} - 1) / 4`. -/
 theorem laplacian_log_normSq_eq_exp {x : ℂ → EuclideanSpace ℝ (Fin 4)} {z : ℂ}
     (hp : ContDiffAt ℝ 2 (fun w ↦ x w 2) z) (hq : ContDiffAt ℝ 2 (fun w ↦ x w 3) z)
     (hα : 0 < 4 * (x z 2 ^ 2 + x z 3 ^ 2)) (hsol : ∀ᶠ w in 𝓝 z, equation x w = 0) :
@@ -219,10 +233,11 @@ theorem laplacian_log_normSq_eq_exp {x : ℂ → EuclideanSpace ℝ (Fin 4)} {z 
   rw [laplacian_log_normSq_of_equation_eq_zero hp hq (right_ne_zero_of_mul hα.ne') hsol,
     Real.exp_log hα]
 
-/-- **The scalar equation for the amplitude of a vortex.** Let `x` solve the vortex equation near
-`z`, with section `C²` at `z`, and suppose that its section is `α = h f` near `z`, where `h`
-is `C²` at `z` with `h z ≠ 0` and `f` is complex analytic at `z` with `f z ≠ 0`. Then
-`u = log |h|` satisfies the regularized scalar equation `Δu = (|h|² |f|² - 1) / 8` at `z`. -/
+/-- *The scalar equation for the amplitude of a vortex.* Let {lean}`x` solve the vortex equation
+near {lean}`z`, with section $`C^2` at {lean}`z`, and suppose that its section is $`\alpha = h f`
+near {lean}`z`, where {lean}`h` is $`C^2` at {lean}`z` with {lean}`h z ≠ 0` and {lean}`f` is complex
+analytic at {lean}`z` with {lean}`f z ≠ 0`. Then $`u = \log |h|` satisfies the regularized scalar
+equation $`\Delta u = (|h|^2 |f|^2 - 1) / 8` at {lean}`z`. -/
 theorem laplacian_log_norm_eq {x : ℂ → EuclideanSpace ℝ (Fin 4)} {h f : ℂ → ℂ} {z : ℂ}
     (hp : ContDiffAt ℝ 2 (fun w ↦ x w 2) z) (hq : ContDiffAt ℝ 2 (fun w ↦ x w 3) z)
     (hsol : ∀ᶠ w in 𝓝 z, equation x w = 0) (hh : ContDiffAt ℝ 2 h z) (hhz : h z ≠ 0)
@@ -254,10 +269,11 @@ theorem laplacian_log_norm_eq {x : ℂ → EuclideanSpace ℝ (Fin 4)} {h f : �
   simp only [Pi.zero_apply, add_zero, smul_eq_mul] at hΔ
   linarith
 
-/-- **The scalar equation for the amplitude, globally.** Let `x` be a `C²` solution of the vortex
-equation on the plane whose section is `α = h f`, where `h` is `C²` and nowhere zero and `f` is
-entire with zeros of dense complement. Then `u = log |h|` satisfies the regularized scalar equation
-`Δu = (|h|² |f|² - 1) / 8` everywhere, including at the zeros of `f`. -/
+/-- *The scalar equation for the amplitude, globally.* Let {lean}`x` be a $`C^2` solution of the
+vortex equation on the plane whose section is $`\alpha = h f`, where {lean}`h` is $`C^2` and nowhere
+zero and {lean}`f` is entire with zeros of dense complement. Then $`u = \log |h|` satisfies the
+regularized scalar equation $`\Delta u = (|h|^2 |f|^2 - 1) / 8` everywhere, including at the zeros
+of {lean}`f`. -/
 theorem laplacian_log_norm_eq_of_dense {x : ℂ → EuclideanSpace ℝ (Fin 4)} {h f : ℂ → ℂ}
     (hx : ContDiff ℝ 2 x) (hsol : ∀ z, equation x z = 0) (hh : ContDiff ℝ 2 h)
     (hh₀ : ∀ z, h z ≠ 0) (hf : Differentiable ℂ f) (hfz : Dense {z | f z ≠ 0})
@@ -272,8 +288,8 @@ theorem laplacian_log_norm_eq_of_dense {x : ℂ → EuclideanSpace ℝ (Fin 4)} 
   exact laplacian_log_norm_eq (hxi 2).contDiffAt (hxi 3).contDiffAt (.of_forall hsol)
     hh.contDiffAt (hh₀ w) (hf.analyticAt w) hw (.of_forall hα)
 
-/-- A vortex on the whole plane whose section satisfies `|α| → 1` at infinity has `|α| ≤ 1`
-everywhere. -/
+/-- A vortex on the whole plane whose section satisfies $`|\alpha| \to 1` at infinity has
+$`|\alpha| \le 1` everywhere. -/
 theorem normSq_le_one_of_tendsto {x : ℂ → EuclideanSpace ℝ (Fin 4)}
     (hp : ContDiff ℝ 2 (fun w ↦ x w 2)) (hq : ContDiff ℝ 2 (fun w ↦ x w 3))
     (hsol : ∀ z, equation x z = 0)
@@ -296,8 +312,8 @@ theorem normSq_le_one_of_tendsto {x : ℂ → EuclideanSpace ℝ (Fin 4)}
       (Eventually.of_forall hsol)]
     linarith
 
-/-- A vortex on the whole plane whose section satisfies `|α| → 1` at infinity has
-`log |α|² ≤ 0` everywhere, by `TauCeti.Vortex.normSq_le_one_of_tendsto`. -/
+/-- A vortex on the whole plane whose section satisfies $`|\alpha| \to 1` at infinity has
+$`\log |\alpha|^2 \le 0` everywhere, by {name}`TauCeti.Vortex.normSq_le_one_of_tendsto`. -/
 theorem log_normSq_nonpos {x : ℂ → EuclideanSpace ℝ (Fin 4)}
     (hp : ContDiff ℝ 2 (fun w ↦ x w 2)) (hq : ContDiff ℝ 2 (fun w ↦ x w 3))
     (hsol : ∀ z, equation x z = 0)
@@ -305,8 +321,8 @@ theorem log_normSq_nonpos {x : ℂ → EuclideanSpace ℝ (Fin 4)}
     Real.log (4 * (x z 2 ^ 2 + x z 3 ^ 2)) ≤ 0 :=
   Real.log_nonpos (by positivity) (normSq_le_one_of_tendsto hp hq hsol hlim z)
 
-/-- A plane vortex with the degree-`m` end framing satisfies `|α|² ≤ 1` everywhere: the framed
-case of `TauCeti.Vortex.normSq_le_one_of_tendsto`. -/
+/-- A plane vortex with the degree-{lean}`m` end framing satisfies $`|\alpha|^2 \le 1` everywhere:
+the framed case of {name}`TauCeti.Vortex.normSq_le_one_of_tendsto`. -/
 theorem normSq_le_one_of_tendsto_sectionValue_mul_inv_pow {x : ℂ → EuclideanSpace ℝ (Fin 4)}
     (hx : ContDiff ℝ 2 x) (hsol : ∀ z, equation x z = 0) {m : ℕ}
     (hframe : Tendsto (fun z ↦ sectionValue x z * ((z / (‖z‖ : ℂ)) ^ m)⁻¹) (cocompact ℂ) (𝓝 1))

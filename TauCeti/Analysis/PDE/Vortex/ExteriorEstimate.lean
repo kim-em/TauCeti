@@ -10,64 +10,76 @@ public import TauCeti.Analysis.PDE.Vortex.UniformDerivativeDecay
 public import TauCeti.Analysis.InnerProductSpace.Laplacian.Integral
 import TauCeti.Analysis.PDE.Vortex.Gauge.IntegrationByParts
 import TauCeti.Analysis.PDE.Vortex.Gauge.Weitzenbock
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Exterior coercivity of the plane-vortex operator and its adjoint
 
-For an actual plane vortex with `|α| → 1`, the formal adjoint of the gauge-fixed operator has
-an exterior `L²` lower bound at every mass strictly below `1/2`. The radius depends on the
+For an actual plane vortex with $`|\alpha| \to 1`, the formal adjoint of the gauge-fixed operator
+has an exterior $`L^2` lower bound at every mass strictly below $`1/2`. The radius depends on the
 vortex and the chosen mass, but not on the compactly supported test field. No decay of the
 connection, choice of winding gauge, or derivative decay is assumed.
 
 The proof uses the Weitzenböck formula at a vortex
-(`gaugeFixedOperator_gaugeFixedAdjoint_of_equation_eq_zero`). The magnetic first-order terms
-complete to covariant-gradient squares, while the two potentials are
-`P = |α|²/4` and `1/8 + P/2`. Integrating the squared-norm Bochner identity eliminates the
-Laplacian. At a continuous field with `|α| → 1`, the squared mass `P` and the section coordinates
-are bounded (`exists_forall_sq_add_sq_le`, `memLp_top_sq_add_sq`,
-`memLp_top_apply_of_eq_two_or_eq_three`), and `P` exceeds every `a < 1/4` outside a disc
-(`exists_exterior_lt_mass`); together these are the hypotheses of the stationary Schrödinger
-theory for `-Δ + P` (`exists_memLp_top_sq_add_sq_and_le`).
+({name (full := TauCeti.Vortex.gaugeFixedOperator_gaugeFixedAdjoint_of_equation_eq_zero)}`gaugeFixedOperator_gaugeFixedAdjoint_of_equation_eq_zero`).
+The magnetic first-order terms complete to covariant-gradient squares, while the two potentials are
+$`P = |\alpha|^2/4` and $`1/8 + P/2`. Integrating the squared-norm Bochner identity eliminates the
+Laplacian. At a continuous field with $`|\alpha| \to 1`, the squared mass $`P` and the section
+coordinates are bounded
+({forward (full := TauCeti.Vortex.exists_forall_sq_add_sq_le)}`exists_forall_sq_add_sq_le`,
+{forward (full := TauCeti.Vortex.memLp_top_sq_add_sq)}`memLp_top_sq_add_sq`,
+{forward (full := TauCeti.Vortex.memLp_top_apply_of_eq_two_or_eq_three)}`memLp_top_apply_of_eq_two_or_eq_three`),
+and $`P` exceeds every $`a < 1/4` outside a disc
+({forward (full := TauCeti.Vortex.exists_exterior_lt_mass)}`exists_exterior_lt_mass`); together
+these are the hypotheses of the stationary Schrödinger theory for $`-\Delta + P`
+({forward (full := TauCeti.Vortex.exists_memLp_top_sq_add_sq_and_le)}`exists_memLp_top_sq_add_sq_and_le`).
 
-The gauge-fixed operator `L_x` itself satisfies the same kind of exterior bound, at every mass
-below `1/2`, once the covariant derivative `∇₁ α` also tends to zero at infinity. At a vortex the
-potential of its Weitzenböck formula (`integral_norm_sq_gaugeFixedOperator`) is
-`P |ξ|² + (3 P / 2 - 1 / 8) |ζ|²`, with both coefficients tending to `1/4`, plus a zeroth-order
-coupling of the connection and section parts through `∇₁ α`, which has no sign. This gives the
-energy identity
-`‖L_x y‖₂² = ‖∇ξ‖₂² + ‖∇_a ζ‖₂² + ∫ P |ξ|² + ∫ (3 P / 2 - 1 / 8) |ζ|² + 2 ∫ ⟪ξ, K ζ⟫`
-(`integral_norm_sq_gaugeFixedOperator_of_equation_eq_zero`), which reduces to
-`‖L₀ y‖₂² = ‖∇y‖₂² + ‖y‖₂² / 4` at the vacuum. Where `|K| = |∇₁ α|` is small the coupling is
-absorbed by the potentials; the exterior bound
-(`exists_exterior_integral_norm_sq_gaugeFixedOperator_ge`) is the Gårding inequality
-`exists_integral_gaugeFixedGradientDensity_add_mul_integral_norm_sq_le` for variations vanishing
-on its disc.
+The gauge-fixed operator $`L_x` itself satisfies the same kind of exterior bound, at every mass
+below $`1/2`, once the covariant derivative $`\nabla_1 \alpha` also tends to zero at infinity. At a
+vortex the potential of its Weitzenböck formula
+({name (full := TauCeti.Vortex.integral_norm_sq_gaugeFixedOperator)}`integral_norm_sq_gaugeFixedOperator`)
+is $`P |\xi|^2 + (3 P / 2 - 1 / 8) |\zeta|^2`, with both coefficients tending to $`1/4`, plus a
+zeroth-order coupling of the connection and section parts through $`\nabla_1 \alpha`, which has no
+sign. This gives the energy identity
+$`\|L_x y\|_2^2 = \|\nabla\xi\|_2^2 + \|\nabla_a \zeta\|_2^2 + \int P |\xi|^2 + \int (3 P / 2 - 1 / 8) |\zeta|^2 + 2 \int \langle \xi, K \zeta \rangle`
+({forward (full := TauCeti.Vortex.integral_norm_sq_gaugeFixedOperator_of_equation_eq_zero)}`integral_norm_sq_gaugeFixedOperator_of_equation_eq_zero`),
+which reduces to $`\|L_0 y\|_2^2 = \|\nabla y\|_2^2 + \|y\|_2^2 / 4` at the vacuum. Where
+$`|K| = |\nabla_1 \alpha|` is small the coupling is absorbed by the potentials; the exterior bound
+({forward (full := TauCeti.Vortex.exists_exterior_integral_norm_sq_gaugeFixedOperator_ge)}`exists_exterior_integral_norm_sq_gaugeFixedOperator_ge`)
+is the Gårding inequality
+{name (full := TauCeti.Vortex.exists_integral_gaugeFixedGradientDensity_add_mul_integral_norm_sq_le)}`exists_integral_gaugeFixedGradientDensity_add_mul_integral_norm_sq_le`
+for variations vanishing on its disc.
 
-The radius of that bound depends on the vortex only through how fast `|α|² → 1` and `∇₁ α → 0`
-at infinity. Both are controlled by the distance to the zeros, uniformly over the smooth framed
-vortices of degree `m` (`one_sub_lt_normSq_of_forall_le_norm_sub`,
-`exists_norm_covariantDerivative_le_mul_exp_of_forall_le_norm_sub`), so the lower bound
-`vortexMass` of the potential exceeds any `a < 1/4` at a common distance from the zeros
-(`exists_forall_lt_vortexMass_of_forall_le_norm_sub`), and in particular outside a common radius
-when the zeros lie in a fixed disc (`exists_forall_lt_vortexMass_of_forall_mem_norm_le`). Since
-the potential is at least `vortexMass` times `|y|²`
-(`mul_integral_norm_sq_le_integral_norm_sq_gaugeFixedOperator_of_le_vortexMass`), the bound for
-`L_x` holds for all these vortices, collisions of zeros included, for variations vanishing within
-a common distance of the zeros
-(`exists_forall_integral_norm_sq_gaugeFixedOperator_ge_of_forall_le_norm_sub`) and, when the zeros
-lie in a fixed disc, outside a common radius
-(`exists_forall_exterior_integral_norm_sq_gaugeFixedOperator_ge_of_forall_mem_norm_le`). Every
-compact window of divisors lies in such a disc.
+The radius of that bound depends on the vortex only through how fast $`|\alpha|^2 \to 1` and
+$`\nabla_1 \alpha \to 0` at infinity. Both are controlled by the distance to the zeros, uniformly
+over the smooth framed vortices of degree $`m`
+({name (full := TauCeti.Vortex.one_sub_lt_normSq_of_forall_le_norm_sub)}`one_sub_lt_normSq_of_forall_le_norm_sub`,
+{name (full := TauCeti.Vortex.exists_norm_covariantDerivative_le_mul_exp_of_forall_le_norm_sub)}`exists_norm_covariantDerivative_le_mul_exp_of_forall_le_norm_sub`),
+so the lower bound {forward_lean (ns := TauCeti.Vortex)}`vortexMass` of the potential exceeds any
+$`a < 1/4` at a common distance from the zeros
+({forward (full := TauCeti.Vortex.exists_forall_lt_vortexMass_of_forall_le_norm_sub)}`exists_forall_lt_vortexMass_of_forall_le_norm_sub`),
+and in particular outside a common radius when the zeros lie in a fixed disc
+({forward (full := TauCeti.Vortex.exists_forall_lt_vortexMass_of_forall_mem_norm_le)}`exists_forall_lt_vortexMass_of_forall_mem_norm_le`).
+Since the potential is at least {forward_lean (ns := TauCeti.Vortex)}`vortexMass` times $`|y|^2`
+({forward (full := TauCeti.Vortex.mul_integral_norm_sq_le_integral_norm_sq_gaugeFixedOperator_of_le_vortexMass)}`mul_integral_norm_sq_le_integral_norm_sq_gaugeFixedOperator_of_le_vortexMass`),
+the bound for $`L_x` holds for all these vortices, collisions of zeros included, for variations
+vanishing within a common distance of the zeros
+({forward (full := TauCeti.Vortex.exists_forall_integral_norm_sq_gaugeFixedOperator_ge_of_forall_le_norm_sub)}`exists_forall_integral_norm_sq_gaugeFixedOperator_ge_of_forall_le_norm_sub`)
+and, when the zeros lie in a fixed disc, outside a common radius
+({forward (full := TauCeti.Vortex.exists_forall_exterior_integral_norm_sq_gaugeFixedOperator_ge_of_forall_mem_norm_le)}`exists_forall_exterior_integral_norm_sq_gaugeFixedOperator_ge_of_forall_mem_norm_le`).
+Every compact window of divisors lies in such a disc.
 
-Together, the exterior bounds for `L_x` and `L_x*` are the estimates at infinity behind the
-Fredholm property of `L_x` at a vortex.
+Together, the exterior bounds for $`L_x` and $`L_x^*` are the estimates at infinity behind the
+Fredholm property of $`L_x` at a vortex.
 
 These are classical test-field estimates; they do not assert a completed Fredholm
 realization or a uniform inverse over the noncompact vortex moduli space.
 
 ## References
 
-* A. Jaffe and C. H. Taubes, *Vortices and Monopoles*, Chapter III.
+* A. Jaffe and C. H. Taubes, _Vortices and Monopoles_, Chapter III.
 -/
 
 public section
@@ -113,7 +125,7 @@ private theorem mass_mul_norm_sq_le_inner_add_laplacian {z : ℂ} {a : ℝ}
     mul_nonneg hp (sq_nonneg (η z 0)), mul_nonneg hp (sq_nonneg (η z 1)),
     mul_nonneg hq (sq_nonneg (η z 2)), mul_nonneg hq (sq_nonneg (η z 3))]
 
-/-- At a unit-modulus end, the squared mass eventually exceeds every `a < 1/4`,
+/-- At a unit-modulus end, the squared mass eventually exceeds every $`a < 1/4`,
 with a positive radius independent of any test field. -/
 theorem exists_exterior_lt_mass
     (hlim : Tendsto (fun z ↦ 4 * (x z 2 ^ 2 + x z 3 ^ 2)) (cocompact ℂ) (𝓝 1))
@@ -127,15 +139,15 @@ theorem exists_exterior_lt_mass
     hR (le_trans (le_max_left R 1) hz.le)
   linarith
 
-/-- At a continuous field, the squared mass `P = |α|² / 4 = x₂² + x₃²` is continuous. -/
+/-- At a continuous field, the squared mass $`P = |\alpha|^2 / 4 = x_2^2 + x_3^2` is continuous. -/
 theorem continuous_sq_add_sq (hx : Continuous x) :
     Continuous fun z ↦ x z 2 ^ 2 + x z 3 ^ 2 := by
   have _ : Continuous fun z ↦ x z 2 := by fun_prop
   have _ : Continuous fun z ↦ x z 3 := by fun_prop
   fun_prop
 
-/-- At a continuous field with a unit-modulus end, the squared mass `P = |α|² / 4 = x₂² + x₃²` is
-bounded above. -/
+/-- At a continuous field with a unit-modulus end, the squared mass
+$`P = |\alpha|^2 / 4 = x_2^2 + x_3^2` is bounded above. -/
 theorem exists_forall_sq_add_sq_le (hx : Continuous x)
     (hlim : Tendsto (fun z ↦ 4 * (x z 2 ^ 2 + x z 3 ^ 2)) (cocompact ℂ) (𝓝 1)) :
     ∃ M, ∀ z, x z 2 ^ 2 + x z 3 ^ 2 ≤ M := by
@@ -147,8 +159,8 @@ theorem exists_forall_sq_add_sq_le (hx : Continuous x)
   · have h2 : 4 * (x z 2 ^ 2 + x z 3 ^ 2) ≤ 2 := hKc hz
     linarith [le_max_right M 1]
 
-/-- At a continuous field with a unit-modulus end, the squared mass `P = |α|² / 4 = x₂² + x₃²` is
-essentially bounded. -/
+/-- At a continuous field with a unit-modulus end, the squared mass
+$`P = |\alpha|^2 / 4 = x_2^2 + x_3^2` is essentially bounded. -/
 theorem memLp_top_sq_add_sq (hx : Continuous x)
     (hlim : Tendsto (fun z ↦ 4 * (x z 2 ^ 2 + x z 3 ^ 2)) (cocompact ℂ) (𝓝 1)) :
     MemLp (fun z ↦ x z 2 ^ 2 + x z 3 ^ 2) ⊤ (volume : Measure ℂ) := by
@@ -172,9 +184,10 @@ theorem memLp_top_apply_of_eq_two_or_eq_three (hx : Continuous x)
   · nlinarith [sq_nonneg (|x z 2| - 1), sq_abs (x z 2), sq_nonneg (x z 3), abs_nonneg (x z 2)]
   · nlinarith [sq_nonneg (|x z 3| - 1), sq_abs (x z 3), sq_nonneg (x z 2), abs_nonneg (x z 3)]
 
-/-- At a continuous field with a unit-modulus end, the squared mass `P = |α|² / 4 = x₂² + x₃²`
-satisfies the hypotheses of the stationary Schrödinger theory for `-Δ + P`: it is essentially
-bounded, nonnegative, and at least `1 / 8` outside some disc. -/
+/-- At a continuous field with a unit-modulus end, the squared mass
+$`P = |\alpha|^2 / 4 = x_2^2 + x_3^2` satisfies the hypotheses of the stationary Schrödinger theory
+for $`-\Delta + P`: it is essentially bounded, nonnegative, and at least $`1 / 8` outside some disc.
+-/
 theorem exists_memLp_top_sq_add_sq_and_le (hx : Continuous x)
     (hlim : Tendsto (fun z ↦ 4 * (x z 2 ^ 2 + x z 3 ^ 2)) (cocompact ℂ) (𝓝 1)) :
     ∃ R : ℝ, MemLp (fun z ↦ x z 2 ^ 2 + x z 3 ^ 2) ⊤ (volume : Measure ℂ) ∧
@@ -186,8 +199,8 @@ theorem exists_memLp_top_sq_add_sq_and_le (hx : Continuous x)
 
 variable {μ : Measure ℂ} [μ.IsAddHaarMeasure]
 
-/-- The vortex adjoint has squared `L²` lower bound `a ≤ 1/4` on any compactly supported
-`C²` test field supported where the vortex equation holds and `|α|²/4 ≥ a`.
+/-- The vortex adjoint has squared $`L^2` lower bound $`a \le 1/4` on any compactly supported
+$`C^2` test field supported where the vortex equation holds and $`|\alpha|^2/4 \ge a`.
 This is a support-local estimate, not a global spectral gap for all vortices. -/
 theorem mul_integral_norm_sq_le_integral_norm_sq_gaugeFixedAdjoint
     (hx : ContDiff ℝ 1 x) (hη : ContDiff ℝ 2 η) (hc : HasCompactSupport η)
@@ -226,9 +239,10 @@ theorem mul_integral_norm_sq_le_integral_norm_sq_gaugeFixedAdjoint
     zero_div, add_zero, integral_inner_gaugeFixedOperator hA hη₁ (.inl hAc)] at hb
   simpa only [real_inner_self_eq_norm_sq] using hb
 
-/-- For an actual vortex with unit-modulus end and `0 < c < 1/2`, there is a radius `R > 0`,
-depending only on the vortex and `c`, such that `c² ∫|η|² ≤ ∫|L_x* η|²` for every compactly
-supported `C²` field `η` vanishing on the closed disc of radius `R` about the origin. -/
+/-- For an actual vortex with unit-modulus end and $`0 < c < 1/2`, there is a radius $`R > 0`,
+depending only on the vortex and {lean}`c`, such that $`c^2 \int |\eta|^2 \le \int |L_x^* \eta|^2`
+for every compactly supported $`C^2` field $`\eta` vanishing on the closed disc of radius $`R` about
+the origin. -/
 theorem exists_exterior_integral_norm_sq_gaugeFixedAdjoint_ge
     (hx : ContDiff ℝ 1 x) (hsol : ∀ z, equation x z = 0)
     (hlim : Tendsto (fun z ↦ 4 * (x z 2 ^ 2 + x z 3 ^ 2)) (cocompact ℂ) (𝓝 1))
@@ -250,13 +264,14 @@ section Operator
 
 variable {y : ℂ → EuclideanSpace ℝ (Fin 4)}
 
-/-- **The energy identity for `L_x` at a vortex.** For a compactly supported `C²` variation
-`y = (ξ, ζ)` supported where the vortex equation holds, with `P = p² + q² = |α|² / 4`,
-`‖L_x y‖₂² = ‖∇ξ‖₂² + ‖∇_a ζ‖₂² + ∫ P |ξ|² + ∫ (3 P / 2 - 1 / 8) |ζ|² + 2 ∫ ⟪ξ, K ζ⟫`,
-where `K` is multiplication by `i conj (∇₁ α)`, written in real coordinates. It is the
-Weitzenböck formula `integral_norm_sq_gaugeFixedOperator` with the potential simplified by
-`gaugeFixedPotential_eq_of_equation_eq_zero`. At the vacuum it is the identity
-`‖L₀ y‖₂² = ‖∇y‖₂² + ‖y‖₂² / 4`. -/
+/-- *The energy identity for $`L_x` at a vortex.* For a compactly supported $`C^2` variation
+$`y = (\xi, \zeta)` supported where the vortex equation holds, with
+$`P = p^2 + q^2 = |\alpha|^2 / 4`,
+$`\|L_x y\|_2^2 = \|\nabla\xi\|_2^2 + \|\nabla_a \zeta\|_2^2 + \int P |\xi|^2 + \int (3 P / 2 - 1 / 8) |\zeta|^2 + 2 \int \langle \xi, K \zeta \rangle`,
+where $`K` is multiplication by $`i \operatorname{conj}(\nabla_1 \alpha)`, written in real
+coordinates. It is the Weitzenböck formula {name}`integral_norm_sq_gaugeFixedOperator` with the
+potential simplified by {name}`gaugeFixedPotential_eq_of_equation_eq_zero`. At the vacuum it is the
+identity $`\|L_0 y\|_2^2 = \|\nabla y\|_2^2 + \|y\|_2^2 / 4`. -/
 theorem integral_norm_sq_gaugeFixedOperator_of_equation_eq_zero
     (hx : ContDiff ℝ 1 x) (hy : ContDiff ℝ 2 y) (hc : HasCompactSupport y)
     (hsol : ∀ z, y z ≠ 0 → equation x z = 0) :
@@ -274,12 +289,13 @@ theorem integral_norm_sq_gaugeFixedOperator_of_equation_eq_zero
   · exact gaugeFixedPotential_eq_of_equation_eq_zero (hx.differentiable one_ne_zero z)
       (hsol z hz) (y z)
 
-/-- **Exterior coercivity of the gauge-fixed vortex operator.** For an actual vortex with
-`|α| → 1` and `∇₁ α → 0` at infinity, and `0 < c < 1/2`, there is a radius `R > 0`, depending
-only on the vortex and `c`, such that `c² ∫|y|² ≤ ∫|L_x y|²` for every compactly supported `C²`
-variation `y` vanishing on the closed disc of radius `R` about the origin. This is the Gårding
-inequality `exists_integral_gaugeFixedGradientDensity_add_mul_integral_norm_sq_le` at mass `c²`,
-whose compact remainder vanishes for such variations. -/
+/-- *Exterior coercivity of the gauge-fixed vortex operator.* For an actual vortex with
+$`|\alpha| \to 1` and $`\nabla_1 \alpha \to 0` at infinity, and $`0 < c < 1/2`, there is a radius
+$`R > 0`, depending only on the vortex and {lean}`c`, such that $`c^2 \int |y|^2 \le \int |L_x y|^2`
+for every compactly supported $`C^2` variation $`y` vanishing on the closed disc of radius $`R`
+about the origin. This is the Gårding inequality
+{name}`exists_integral_gaugeFixedGradientDensity_add_mul_integral_norm_sq_le` at mass $`c^2`, whose
+compact remainder vanishes for such variations. -/
 theorem exists_exterior_integral_norm_sq_gaugeFixedOperator_ge
     (hx : ContDiff ℝ 1 x) (hsol : ∀ z, equation x z = 0)
     (hlim : Tendsto (fun z ↦ 4 * (x z 2 ^ 2 + x z 3 ^ 2)) (cocompact ℂ) (𝓝 1))
@@ -302,9 +318,10 @@ theorem exists_exterior_integral_norm_sq_gaugeFixedOperator_ge
   rw [hB, mul_zero, add_zero] at h
   linarith
 
-/-- **Coercivity from a lower bound on the vortex mass.** Let `x` be a `C¹` field and `y` a
-compactly supported `C²` variation such that, wherever `y z ≠ 0`, the vortex equation holds at `z`
-and `a ≤ vortexMass x z`. Then `a ∫ |y|² ≤ ∫ |L_x y|²`. -/
+/-- *Coercivity from a lower bound on the vortex mass.* Let {lean}`x` be a $`C^1` field and
+{lean}`y` a compactly supported $`C^2` variation such that, wherever $`y z \ne 0`, the vortex
+equation holds at $`z` and {forward_lean}`a ≤ vortexMass x z`. Then
+$`a \int |y|^2 \le \int |L_x y|^2`. -/
 theorem mul_integral_norm_sq_le_integral_norm_sq_gaugeFixedOperator_of_le_vortexMass
     (hx : ContDiff ℝ 1 x) (hy : ContDiff ℝ 2 y) (hyc : HasCompactSupport y)
     (hsol : ∀ z, y z ≠ 0 → equation x z = 0) {a : ℝ}
@@ -328,11 +345,11 @@ theorem mul_integral_norm_sq_le_integral_norm_sq_gaugeFixedOperator_of_le_vortex
   rw [integral_norm_sq_gaugeFixedOperator hx hy hyc]
   linarith
 
-/-- **A lower bound on the vortex mass away from the zeros, uniformly over the moduli space.**
-For every degree `m` and `a < 1 / 4` there is a distance `ρ` such that every smooth plane vortex
-with the degree-`m` end framing satisfies `a < vortexMass x z` at every point `z` at distance at
-least `ρ` from all of its zeros. The distance depends only on `m` and `a`, not on the vortex or on
-the position of its zeros. -/
+/-- *A lower bound on the vortex mass away from the zeros, uniformly over the moduli space.* For
+every degree {lean}`m` and $`a < 1 / 4` there is a distance $`\rho` such that every smooth plane
+vortex with the degree-{lean}`m` end framing satisfies {forward_lean}`a < vortexMass x z` at every
+point $`z` at distance at least $`\rho` from all of its zeros. The distance depends only on
+{lean}`m` and {lean}`a`, not on the vortex or on the position of its zeros. -/
 theorem exists_forall_lt_vortexMass_of_forall_le_norm_sub (m : ℕ) {a : ℝ} (ha : a < 1 / 4) :
     ∃ ρ, ∀ (x : ℂ → EuclideanSpace ℝ (Fin 4)) (D : Multiset ℂ), ContDiff ℝ ∞ x →
       (∀ z, equation x z = 0) →
@@ -366,10 +383,10 @@ theorem exists_forall_lt_vortexMass_of_forall_le_norm_sub (m : ℕ) {a : ℝ} (h
   rw [vortexMass_def]
   linarith
 
-/-- **A common lower bound on the vortex mass over a window of divisors.** For every degree `m`,
-radius `R₀` and `a < 1 / 4` there is a radius `R` such that every smooth plane vortex with the
-degree-`m` end framing whose zeros lie in the closed disc of radius `R₀` satisfies
-`a < vortexMass x z` for every `z` with `‖z‖ > R`. -/
+/-- *A common lower bound on the vortex mass over a window of divisors.* For every degree {lean}`m`,
+radius {lean}`R₀` and $`a < 1 / 4` there is a radius $`R` such that every smooth plane vortex with
+the degree-{lean}`m` end framing whose zeros lie in the closed disc of radius {lean}`R₀` satisfies
+{forward_lean}`a < vortexMass x z` for every $`z` with $`\|z\| > R`. -/
 theorem exists_forall_lt_vortexMass_of_forall_mem_norm_le (m : ℕ) (R₀ : ℝ) {a : ℝ}
     (ha : a < 1 / 4) :
     ∃ R, ∀ (x : ℂ → EuclideanSpace ℝ (Fin 4)) (D : Multiset ℂ), ContDiff ℝ ∞ x →
@@ -382,13 +399,13 @@ theorem exists_forall_lt_vortexMass_of_forall_mem_norm_le (m : ℕ) (R₀ : ℝ)
   exact ⟨R₀ + ρ, fun x D hx hsol hframe hD hD₀ z hz ↦ hρ x D hx hsol hframe hD z fun b hb ↦ by
     linarith [norm_sub_norm_le z b, hD₀ b hb]⟩
 
-/-- **Exterior coercivity of the gauge-fixed vortex operator, uniformly over a window of
-divisors.** For every degree `m`, radius `R₀` and `|c| < 1/2` there is a radius `R > 0` with
-the following property. For every smooth plane vortex `x` with the degree-`m` end framing whose
-zeros lie in the closed disc of radius `R₀`, every compactly supported `C²` variation `y`
-vanishing on the closed disc of radius `R` satisfies `c² ∫ |y|² ≤ ∫ |L_x y|²`. The radius depends
-only on `m`, `R₀` and `c`; this is the uniform version of
-`exists_exterior_integral_norm_sq_gaugeFixedOperator_ge`. -/
+/-- *Exterior coercivity of the gauge-fixed vortex operator, uniformly over a window of divisors.*
+For every degree {lean}`m`, radius {lean}`R₀` and $`|c| < 1/2` there is a radius $`R > 0` with the
+following property. For every smooth plane vortex $`x` with the degree-{lean}`m` end framing whose
+zeros lie in the closed disc of radius {lean}`R₀`, every compactly supported $`C^2` variation $`y`
+vanishing on the closed disc of radius $`R` satisfies $`c^2 \int |y|^2 \le \int |L_x y|^2`. The
+radius depends only on {lean}`m`, {lean}`R₀` and {lean}`c`; this is the uniform version of
+{name}`exists_exterior_integral_norm_sq_gaugeFixedOperator_ge`. -/
 theorem exists_forall_exterior_integral_norm_sq_gaugeFixedOperator_ge_of_forall_mem_norm_le
     (m : ℕ) (R₀ : ℝ) {c : ℝ} (hc : |c| < 1 / 2) :
     ∃ R > 0, ∀ (x : ℂ → EuclideanSpace ℝ (Fin 4)) (D : Multiset ℂ), ContDiff ℝ ∞ x →
@@ -406,13 +423,14 @@ theorem exists_forall_exterior_integral_norm_sq_gaugeFixedOperator_ge_of_forall_
       fun z hz ↦ (hR x D hx hsol hframe hD hD₀ z ?_).le⟩
   exact (le_max_left R 1).trans_lt (lt_of_not_ge fun h ↦ hz (hzero z h))
 
-/-- **Exterior coercivity of the gauge-fixed vortex operator away from the zeros, uniformly over
-the moduli space.** For every degree `m` and `|c| < 1/2` there is a distance `ρ` with the following
-property. For every smooth plane vortex `x` with the degree-`m` end framing and zero divisor `D`,
-every compactly supported `C²` variation `y` vanishing within distance `ρ` of the zeros satisfies
-`c² ∫ |y|² ≤ ∫ |L_x y|²`. The distance depends only on `m` and `c`; unlike the radius of
-`exists_forall_exterior_integral_norm_sq_gaugeFixedOperator_ge_of_forall_mem_norm_le`, it allows
-zeros anywhere in the plane, including clusters that separate or move off to infinity. -/
+/-- *Exterior coercivity of the gauge-fixed vortex operator away from the zeros, uniformly over the
+moduli space.* For every degree {lean}`m` and $`|c| < 1/2` there is a distance $`\rho` with the
+following property. For every smooth plane vortex $`x` with the degree-{lean}`m` end framing and
+zero divisor $`D`, every compactly supported $`C^2` variation $`y` vanishing within distance $`\rho`
+of the zeros satisfies $`c^2 \int |y|^2 \le \int |L_x y|^2`. The distance depends only on {lean}`m`
+and {lean}`c`; unlike the radius of
+{name}`exists_forall_exterior_integral_norm_sq_gaugeFixedOperator_ge_of_forall_mem_norm_le`, it
+allows zeros anywhere in the plane, including clusters that separate or move off to infinity. -/
 theorem exists_forall_integral_norm_sq_gaugeFixedOperator_ge_of_forall_le_norm_sub (m : ℕ) {c : ℝ}
     (hc : |c| < 1 / 2) :
     ∃ ρ, ∀ (x : ℂ → EuclideanSpace ℝ (Fin 4)) (D : Multiset ℂ), ContDiff ℝ ∞ x →

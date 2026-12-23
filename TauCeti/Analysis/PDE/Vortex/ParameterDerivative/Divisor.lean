@@ -15,81 +15,89 @@ import TauCeti.Analysis.PDE.Vortex.ParameterDerivative.Adjoint.IteratedDeriv
 import TauCeti.Analysis.PDE.Vortex.ParameterDerivative.Adjoint.Sobolev
 import TauCeti.Analysis.PDE.Vortex.ParameterDerivative.IteratedDeriv
 import TauCeti.Analysis.Polynomial.Monic.OfCoeff
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Weighted estimates along curves of divisors
 
-For `c ∈ ℂᵐ`, `m ≥ 1`, let `y_c` be the normalized plane vortex whose zero divisor has the
-symmetric coordinates `c` (`TauCeti.Vortex.normalizedVortex`), collisions of zeros included, and
-let `L_c : H¹(ℂ)⁴ → L²(ℂ; ℝ⁴)` be the realization of the gauge-fixed operator at its `L∞` class
-(`TauCeti.Vortex.normalizedVortexLp`). It is Fredholm and onto, with right inverse `Q_c` with
-values `L²`-orthogonal to its kernel and kernel projection `π_c` along that complement. Gluing
-plane vortices into solutions of the four-dimensional equations moves the divisor along a curve
-`σ` in `ℂᵐ`, and uses the parameter derivatives of every finite order of `t ↦ Q_(σ t)`,
-`t ↦ π_(σ t)` and of the adjoint `t ↦ Q_(σ t)†` on errors that decay exponentially away from the
-vortex cores, measured with the weight `exp(c ρ)`, `ρ(z) = √(1 + |z|²)`, `|c| < 1/2`.
+For $`c \in \mathbb{C}^m`, $`m \ge 1`, let $`y_c` be the normalized plane vortex whose zero divisor
+has the symmetric coordinates $`c` ({name}`TauCeti.Vortex.normalizedVortex`), collisions of zeros
+included, and let $`L_c : H^1(\mathbb{C})^4 \to L^2(\mathbb{C}; \mathbb{R}^4)` be the realization of
+the gauge-fixed operator at its $`L^\infty` class ({name}`TauCeti.Vortex.normalizedVortexLp`). It is
+Fredholm and onto, with right inverse $`Q_c` with values $`L^2`-orthogonal to its kernel and kernel
+projection $`\pi_c` along that complement. Gluing plane vortices into solutions of the
+four-dimensional equations moves the divisor along a curve $`\sigma` in $`\mathbb{C}^m`, and uses
+the parameter derivatives of every finite order of $`t \mapsto Q_{\sigma t}`,
+$`t \mapsto \pi_{\sigma t}` and of the adjoint $`t \mapsto Q_{\sigma t}^\dagger` on errors that
+decay exponentially away from the vortex cores, measured with the weight $`\exp(c \rho)`,
+$`\rho(z) = \sqrt{1 + |z|^2}`, $`|c| < 1/2`.
 
 This file proves these estimates with one constant for every curve through a compact window
-`S ⊆ ℂᵐ` of divisors, collisions included. If `σ t₀ ∈ S` and `‖σ⁽ʲ⁾(t₀)‖ ≤ Nʲ` for `1 ≤ j ≤ n`,
-then
+$`S \subseteq \mathbb{C}^m` of divisors, collisions included. If $`\sigma t_0 \in S` and
+$`\|\sigma^{(j)}(t_0)\| \le N^j` for $`1 \le j \le n`, then
 
-`‖exp(c ρ) Qₙ f‖₂ ≤ K Nⁿ ‖exp(c ρ) f‖₂`,  `‖exp(c ρ) πₙ e‖₂ ≤ K Nⁿ ‖exp(c ρ) e‖₂`,
-`‖exp(c ρ) (Q†)ₙ g‖₂ ≤ K Nⁿ ‖exp(c ρ) g‖₂`,
+$`\|\exp(c \rho) Q_n f\|_2 \le K N^n \|\exp(c \rho) f\|_2`,
+$`\|\exp(c \rho) \pi_n e\|_2 \le K N^n \|\exp(c \rho) e\|_2`,
+$`\|\exp(c \rho) (Q^\dagger)_n g\|_2 \le K N^n \|\exp(c \rho) g\|_2`,
 
-where `Qₙ`, `πₙ` and `(Q†)ₙ` are the `n`-th derivatives at `t₀`, and `K` depends only on `m`, `S`,
-`c` and `n`; and, for every order `k`, with `K` depending also on `k`,
+where $`Q_n`, $`\pi_n` and $`(Q^\dagger)_n` are the $`n`-th derivatives at $`t_0`, and $`K` depends
+only on $`m`, $`S`, $`c` and $`n`; and, for every order $`k`, with $`K` depending also on $`k`,
 
-`‖exp(c ρ) Qₙ f‖_(H^(k+1)) ≤ K Nⁿ ‖exp(c ρ) f‖_(H^k)`,
-`‖exp(c ρ) πₙ e‖_(H^(k+1)) ≤ K Nⁿ ‖exp(c ρ) e‖₂`,
-`‖exp(c ρ) (Q†)ₙ g‖_(H^(k+1)) ≤ K Nⁿ ‖exp(c ρ) g‖_(H^k)`.
+$`\|\exp(c \rho) Q_n f\|_{H^{k+1}} \le K N^n \|\exp(c \rho) f\|_{H^k}`,
+$`\|\exp(c \rho) \pi_n e\|_{H^{k+1}} \le K N^n \|\exp(c \rho) e\|_2`,
+$`\|\exp(c \rho) (Q^\dagger)_n g\|_{H^{k+1}} \le K N^n \|\exp(c \rho) g\|_{H^k}`.
 
-For a line `σ t = c₀ + t v` with `‖v‖ ≤ 1` the hypothesis holds with `N = 1`, so these bound the
-directional derivatives of every order at every divisor of the window.
+For a line $`\sigma t = c_0 + t v` with $`\|v\| \le 1` the hypothesis holds with $`N = 1`, so these
+bound the directional derivatives of every order at every divisor of the window.
 
-These are the estimates of `TauCeti.Analysis.PDE.Vortex.ParameterDerivative.IteratedDeriv`,
-`TauCeti.Analysis.PDE.Vortex.ParameterDerivative.Adjoint.Sobolev` and
-`TauCeti.Analysis.PDE.Vortex.ParameterDerivative.Adjoint.IteratedDeriv`, stated there for an
-abstract curve of `L∞` coefficients `a` through a vortex with zeros in a fixed disc and with
-derivatives normalized by `‖aⱼ‖∞ ≤ Mʲ`, and, for the Sobolev estimates, with `aⱼ` the classes of
-smooth fields whose derivatives through order `k` are bounded by `Mʲ`. Here they are applied to
-the actual family `a t = [y_(σ t)]`:
+These are the estimates of {module}`TauCeti.Analysis.PDE.Vortex.ParameterDerivative.IteratedDeriv`,
+{module}`TauCeti.Analysis.PDE.Vortex.ParameterDerivative.Adjoint.Sobolev` and
+{module}`TauCeti.Analysis.PDE.Vortex.ParameterDerivative.Adjoint.IteratedDeriv`, stated there for an
+abstract curve of $`L^\infty` coefficients $`a` through a vortex with zeros in a fixed disc and with
+derivatives normalized by $`\|a_j\|\infty \le M^j`, and, for the Sobolev estimates, with $`a_j` the
+classes of smooth fields whose derivatives through order $`k` are bounded by $`M^j`. Here they are
+applied to the actual family $`a t = [y_{\sigma t}]`:
 
-* every normalized vortex `y_c` is a smooth vortex with the degree-`m` end framing and bounded
-  derivatives, whose zeros, the roots of the monic polynomial with lower coefficients `c`, lie in
-  the disc of radius `‖c‖ + 1` (`TauCeti.Polynomial.norm_lt_of_isRoot_monicOfCoeff`);
-* the `L∞` class of `y_c` is smooth in `c` (`TauCeti.Vortex.contDiff_normalizedVortexLp`), so by
-  the Faà di Bruno bound over the compact window
-  (`IsCompact.exists_norm_iteratedDeriv_comp_le_mul_pow`) the normalization `‖σ⁽ʲ⁾(t₀)‖ ≤ Nʲ`
-  gives `‖aⱼ‖∞ ≤ (A N)ʲ` with one constant `A` for the whole window;
-* for `s > 1`, `y_c` is the reference field plus the field of continuous representatives of its
-  real coordinates in `A_m^s`, which are smooth in `c`
-  (`TauCeti.Vortex.normalizedVortex_eq_referenceField_add_continuousRepField`,
-  `TauCeti.Vortex.contDiff_normalizedVortexRealCoords`). So `aⱼ` is the class of the pointwise
-  derivative `∂ₜʲ y_(σ t)`, the field of continuous representatives of the `j`-th derivative of
-  the coordinates; it is smooth, since this holds for every `s`, and with `s = k + 2` the Sobolev
-  embedding (`TauCeti.Vortex.exists_norm_iteratedFDeriv_continuousRepField_apply_le`) and the
-  Faà di Bruno bound for the coordinates bound its derivatives through order `k` by `(A N)ʲ`.
+* every normalized vortex $`y_c` is a smooth vortex with the degree-$`m` end framing and bounded
+  derivatives, whose zeros, the roots of the monic polynomial with lower coefficients $`c`, lie in
+  the disc of radius $`\|c\| + 1` ({name}`TauCeti.Polynomial.norm_lt_of_isRoot_monicOfCoeff`);
+* the $`L^\infty` class of $`y_c` is smooth in $`c`
+  ({name}`TauCeti.Vortex.contDiff_normalizedVortexLp`), so by the Faà di Bruno bound over the
+  compact window ({name}`IsCompact.exists_norm_iteratedDeriv_comp_le_mul_pow`) the normalization
+  $`\|\sigma^{(j)}(t_0)\| \le N^j` gives $`\|a_j\|\infty \le (A N)^j` with one constant $`A` for the
+  whole window;
+* for $`s > 1`, $`y_c` is the reference field plus the field of continuous representatives of its
+  real coordinates in $`A_m^s`, which are smooth in $`c`
+  ({name}`TauCeti.Vortex.normalizedVortex_eq_referenceField_add_continuousRepField`,
+  {name}`TauCeti.Vortex.contDiff_normalizedVortexRealCoords`). So $`a_j` is the class of the
+  pointwise derivative $`\partial_t^j y_{\sigma t}`, the field of continuous representatives of the
+  $`j`-th derivative of the coordinates; it is smooth, since this holds for every $`s`, and with
+  $`s = k + 2` the Sobolev embedding
+  ({name}`TauCeti.Vortex.exists_norm_iteratedFDeriv_continuousRepField_apply_le`) and the Faà di
+  Bruno bound for the coordinates bound its derivatives through order $`k` by $`(A N)^j`.
 
 ## Main results
 
-* `exists_forall_eLpNorm_exp_mul_smul_iteratedDeriv_orthogonalRightInverse_le_of_isCompact`: the
-  weighted `L²` estimate for the derivatives along a curve of divisors of the orthogonal right
+* {forward (full := TauCeti.Vortex.exists_forall_eLpNorm_exp_mul_smul_iteratedDeriv_orthogonalRightInverse_le_of_isCompact)}`exists_forall_eLpNorm_exp_mul_smul_iteratedDeriv_orthogonalRightInverse_le_of_isCompact`:
+  the weighted $`L^2` estimate for the derivatives along a curve of divisors of the orthogonal right
   inverses.
-* `exists_forall_eLpNorm_exp_mul_smul_iteratedDeriv_orthogonalKerProjection_le_of_isCompact`: the
-  same for the orthogonal kernel projections.
-* `exists_forall_eLpNorm_exp_mul_smul_iteratedDeriv_adjoint_orthogonalRightInverse_le_of_isCompact`:
+* {forward (full := TauCeti.Vortex.exists_forall_eLpNorm_exp_mul_smul_iteratedDeriv_orthogonalKerProjection_le_of_isCompact)}`exists_forall_eLpNorm_exp_mul_smul_iteratedDeriv_orthogonalKerProjection_le_of_isCompact`:
+  the same for the orthogonal kernel projections.
+* {forward (full := TauCeti.Vortex.exists_forall_eLpNorm_exp_mul_smul_iteratedDeriv_adjoint_orthogonalRightInverse_le_of_isCompact)}`exists_forall_eLpNorm_exp_mul_smul_iteratedDeriv_adjoint_orthogonalRightInverse_le_of_isCompact`:
   the same for the adjoints of the right inverses.
-* `exists_forall_norm_exp_mul_smul_iteratedDeriv_orthogonalRightInverse_le_of_isCompact`: the
-  weighted Sobolev estimate for the derivatives along a curve of divisors of the orthogonal right
-  inverses.
-* `exists_forall_norm_exp_mul_smul_iteratedDeriv_orthogonalKerProjection_le_of_isCompact`: the
-  same for the orthogonal kernel projections.
-* `exists_forall_norm_exp_mul_smul_iteratedDeriv_adjoint_orthogonalRightInverse_le_of_isCompact`:
+* {forward (full := TauCeti.Vortex.exists_forall_norm_exp_mul_smul_iteratedDeriv_orthogonalRightInverse_le_of_isCompact)}`exists_forall_norm_exp_mul_smul_iteratedDeriv_orthogonalRightInverse_le_of_isCompact`:
+  the weighted Sobolev estimate for the derivatives along a curve of divisors of the orthogonal
+  right inverses.
+* {forward (full := TauCeti.Vortex.exists_forall_norm_exp_mul_smul_iteratedDeriv_orthogonalKerProjection_le_of_isCompact)}`exists_forall_norm_exp_mul_smul_iteratedDeriv_orthogonalKerProjection_le_of_isCompact`:
+  the same for the orthogonal kernel projections.
+* {forward (full := TauCeti.Vortex.exists_forall_norm_exp_mul_smul_iteratedDeriv_adjoint_orthogonalRightInverse_le_of_isCompact)}`exists_forall_norm_exp_mul_smul_iteratedDeriv_adjoint_orthogonalRightInverse_le_of_isCompact`:
   the same for the adjoints of the right inverses.
 
 ## References
 
-* C. H. Taubes, *Gr ⇒ SW: from pseudo-holomorphic curves to Seiberg–Witten solutions*,
+* C. H. Taubes, _Gr ⇒ SW: from pseudo-holomorphic curves to Seiberg–Witten solutions_,
   J. Differential Geom. 51 (1999), 203–334.
 -/
 
@@ -109,13 +117,14 @@ variable {m : ℕ}
 
 /-! ### The normalized vortices as inputs of the weighted estimates -/
 
-/-- **The normalized vortices over a compact window as inputs of the weighted estimates.** For a
-compact window `S` of divisors there is a radius `R₀` with the following properties. For each order
-`k`, the derivatives of order at most `k` of the normalized vortices `y_c`, `c ∈ S`, are bounded by
-one constant. For every curve `σ` that is `Cⁿ` at `t₀` with `σ t₀ ∈ S`, the normalized vortex
-`y_(σ t₀)` is a smooth vortex with bounded derivatives and the degree-`m` end framing, whose zero
-divisor is the multiset of roots of `P_(σ t₀)`, all of norm at most `R₀`; and `t ↦ [y_(σ t)]` is a
-curve of `L∞` classes, `Cⁿ` at `t₀`, through the class of `y_(σ t₀)`. -/
+/-- *The normalized vortices over a compact window as inputs of the weighted estimates.* For a
+compact window {lean}`S` of divisors there is a radius $`R_0` with the following properties. For
+each order $`k`, the derivatives of order at most $`k` of the normalized vortices $`y_c`,
+$`c \in S`, are bounded by one constant. For every curve $`\sigma` that is $`C^n` at $`t_0` with
+$`\sigma t_0 \in S`, the normalized vortex $`y_{\sigma t_0}` is a smooth vortex with bounded
+derivatives and the degree-{lean}`m` end framing, whose zero divisor is the multiset of roots of
+$`P_{\sigma t_0}`, all of norm at most $`R_0`; and $`t \mapsto [y_{\sigma t}]` is a curve of
+$`L^\infty` classes, $`C^n` at $`t_0`, through the class of $`y_{\sigma t_0}`. -/
 private theorem normalizedVortex_spec (hm : 0 < m) {S : Set (Fin m → ℂ)} (hS : IsCompact S) :
     ∃ R₀ : ℝ, (∀ k, ∃ B, ∀ c ∈ S, ∀ i, ∀ l ≤ k, ∀ z,
         ‖iteratedFDeriv ℝ l (fun z ↦ normalizedVortex c z i) z‖ ≤ B) ∧
@@ -144,10 +153,11 @@ private theorem normalizedVortex_spec (hm : 0 < m) {S : Set (Fin m → ℂ)} (hS
     normalizedVortexLp_ae_eq hm (σ t₀),
     ((contDiff_normalizedVortexLp hm).of_le (by exact_mod_cast le_top)).contDiffAt.comp t₀ hσ⟩
 
-/-- **The derivatives of the coefficient along a curve of divisors.** Over a compact window `S`
-of divisors, there is a constant `A` such that, along every curve `σ` that is `Cⁿ` at `t₀` with
-`σ t₀ ∈ S` and `‖σ⁽ʲ⁾(t₀)‖ ≤ Nʲ` for `1 ≤ j ≤ n`, the `L∞` classes of the normalized vortices
-satisfy `‖(d/dt)ʲ [y_(σ t)]‖∞ ≤ (A N)ʲ` at `t₀` for `1 ≤ j ≤ n`. -/
+/-- *The derivatives of the coefficient along a curve of divisors.* Over a compact window {lean}`S`
+of divisors, there is a constant $`A` such that, along every curve $`\sigma` that is $`C^n` at
+$`t_0` with $`\sigma t_0 \in S` and $`\|\sigma^{(j)}(t_0)\| \le N^j` for $`1 \le j \le n`, the
+$`L^\infty` classes of the normalized vortices satisfy
+$`\|(d/dt)^j [y_{\sigma t}]\|\infty \le (A N)^j` at $`t_0` for $`1 \le j \le n`. -/
 private theorem exists_forall_nnnorm_iteratedDeriv_normalizedVortexLp_le (hm : 0 < m)
     {S : Set (Fin m → ℂ)} (hS : IsCompact S) (n : ℕ) :
     ∃ A : ℝ≥0, ∀ (σ : ℝ → Fin m → ℂ) (t₀ : ℝ), σ t₀ ∈ S → ContDiffAt ℝ n σ t₀ →
@@ -170,9 +180,9 @@ section Fields
 
 variable {s : ℝ}
 
-/-- Along a curve `σ` of divisors, `Cʲ` at `t₀`, `j ≥ 1`, the `j`-th derivative of `y_(σ t)` at
-each point is the field of continuous representatives of the `j`-th derivative of the real
-coordinates of `y_(σ t)` in `A_m^s`, `s > 1`. -/
+/-- Along a curve {lean}`σ` of divisors, $`C^j` at {lean}`t₀`, $`j \ge 1`, the {lean}`j`-th
+derivative of $`y_{\sigma t}` at each point is the field of continuous representatives of the
+{lean}`j`-th derivative of the real coordinates of $`y_{\sigma t}` in $`A_m^s`, $`s > 1`. -/
 private theorem iteratedDeriv_normalizedVortex_apply (hm : 0 < m) (hs : 1 < s) (h : 0 ≤ s)
     {σ : ℝ → Fin m → ℂ} {t₀ : ℝ} {j : ℕ} (hj : 1 ≤ j) (hσ : ContDiffAt ℝ j σ t₀) (z : ℂ) :
     iteratedDeriv j (fun t ↦ normalizedVortex (σ t) z) t₀ = continuousRepField
@@ -190,8 +200,9 @@ private theorem iteratedDeriv_normalizedVortex_apply (hm : 0 < m) (hs : 1 < s) (
   rw [hfun, iteratedDeriv_const_add hj, T.iteratedDeriv_comp_left hψ le_rfl]
   simp [T, continuousRepFieldBCF_apply]
 
-/-- Along a curve `σ` of divisors, `Cʲ` at `t₀`, `j ≥ 1`, the `j`-th derivative of the `L∞`
-classes `[y_(σ t)]` at `t₀` is the class of the pointwise `j`-th derivative of `y_(σ t)`. -/
+/-- Along a curve {lean}`σ` of divisors, $`C^j` at {lean}`t₀`, $`j \ge 1`, the {lean}`j`-th
+derivative of the $`L^\infty` classes $`[y_{\sigma t}]` at {lean}`t₀` is the class of the pointwise
+{lean}`j`-th derivative of $`y_{\sigma t}`. -/
 private theorem iteratedDeriv_normalizedVortexLp_ae_eq (hm : 0 < m) {σ : ℝ → Fin m → ℂ}
     {t₀ : ℝ} {j : ℕ} (hj : 1 ≤ j) (hσ : ContDiffAt ℝ j σ t₀) :
     iteratedDeriv j (fun t ↦ normalizedVortexLp hm (σ t)) t₀ =ᵐ[μ⊤]
@@ -217,8 +228,8 @@ private theorem iteratedDeriv_normalizedVortexLp_ae_eq (hm : 0 < m) {σ : ℝ �
   rw [ContinuousLinearMap.comp_apply, hz, continuousRepFieldBCF_apply,
     iteratedDeriv_normalizedVortex_apply hm one_lt_two zero_le_two hj hσ]
 
-/-- Along a curve `σ` of divisors, `Cʲ` at `t₀`, `j ≥ 1`, the pointwise `j`-th derivative of
-`y_(σ t)` at `t₀` is a smooth field. -/
+/-- Along a curve {lean}`σ` of divisors, $`C^j` at {lean}`t₀`, $`j \ge 1`, the pointwise
+{lean}`j`-th derivative of $`y_{\sigma t}` at {lean}`t₀` is a smooth field. -/
 private theorem contDiff_iteratedDeriv_normalizedVortex (hm : 0 < m) {σ : ℝ → Fin m → ℂ}
     {t₀ : ℝ} {j : ℕ} (hj : 1 ≤ j) (hσ : ContDiffAt ℝ j σ t₀) :
     ContDiff ℝ ∞ fun z ↦ iteratedDeriv j (fun t ↦ normalizedVortex (σ t) z) t₀ := by
@@ -230,11 +241,11 @@ private theorem contDiff_iteratedDeriv_normalizedVortex (hm : 0 < m) {σ : ℝ �
   rw [funext (iteratedDeriv_normalizedVortex_apply hm hs h hj hσ)]
   exact contDiff_continuousRepField (by linarith) _
 
-/-- **The parameter derivatives along a curve of divisors as fields.** Over a compact window `S`
-of divisors, there is `A ≥ 0` such that, along every curve `σ` that is `Cⁿ` at `t₀` with
-`σ t₀ ∈ S` and `‖σ⁽ʲ⁾(t₀)‖ ≤ Nʲ` for `1 ≤ j ≤ n`, the derivatives of order at most `k` of the
-coordinates of the pointwise `j`-th derivative of `y_(σ t)` at `t₀`, `1 ≤ j ≤ n`, are bounded by
-`(A N)ʲ`. -/
+/-- *The parameter derivatives along a curve of divisors as fields.* Over a compact window {lean}`S`
+of divisors, there is $`A \ge 0` such that, along every curve $`\sigma` that is $`C^n` at $`t_0`
+with $`\sigma t_0 \in S` and $`\|\sigma^{(j)}(t_0)\| \le N^j` for $`1 \le j \le n`, the derivatives
+of order at most {lean}`k` of the coordinates of the pointwise $`j`-th derivative of $`y_{\sigma t}`
+at $`t_0`, $`1 \le j \le n`, are bounded by $`(A N)^j`. -/
 private theorem exists_forall_norm_iteratedFDeriv_iteratedDeriv_normalizedVortex_apply_le
     (hm : 0 < m) {S : Set (Fin m → ℂ)} (hS : IsCompact S) (k n : ℕ) :
     ∃ A : ℝ, 0 ≤ A ∧ ∀ (σ : ℝ → Fin m → ℂ) (t₀ : ℝ), σ t₀ ∈ S → ContDiffAt ℝ n σ t₀ →
@@ -262,8 +273,9 @@ private theorem exists_forall_norm_iteratedFDeriv_iteratedDeriv_normalizedVortex
         exact (le_max_right 1 C).trans (le_self_pow₀ (le_max_left 1 C) (by omega))
     _ = (max 1 C * A * N) ^ j := by ring
 
-/-- Along a curve `σ` of divisors, `Cⁿ` at `t₀`, the pointwise derivatives of orders `1, …, n` of
-`y_(σ t)` at `t₀` are smooth fields representing the derivatives of the `L∞` classes. -/
+/-- Along a curve {lean}`σ` of divisors, $`C^n` at {lean}`t₀`, the pointwise derivatives of orders
+$`1, \ldots, n` of $`y_{\sigma t}` at {lean}`t₀` are smooth fields representing the derivatives of
+the $`L^\infty` classes. -/
 private theorem iteratedDeriv_normalizedVortex_spec (hm : 0 < m) {σ : ℝ → Fin m → ℂ} {t₀ : ℝ}
     {n : ℕ} (hσ : ContDiffAt ℝ n σ t₀) :
     (∀ j ∈ Finset.Icc 1 n, iteratedDeriv j (fun t ↦ normalizedVortexLp hm (σ t)) t₀ =ᵐ[μ⊤]
@@ -277,18 +289,20 @@ private theorem iteratedDeriv_normalizedVortex_spec (hm : 0 < m) {σ : ℝ → F
 
 end Fields
 
-/-! ### The weighted `L²` estimates -/
+/-! ### The weighted $`L^2` estimates -/
 
-/-- **The weighted estimate for the derivatives of the orthogonal right inverses along a curve of
-divisors.** For `m ≥ 1`, a compact window `S ⊆ ℂᵐ` of divisors, a rate `|c| < 1/2` and an order
-`n` there is a constant `K` with the following property, where `ρ(z) = √(1 + |z|²)`. Let `σ` be a
-curve in `ℂᵐ`, `Cⁿ` at `t₀`, with `σ t₀ ∈ S` and `‖σ⁽ʲ⁾(t₀)‖ ≤ Nʲ` for `1 ≤ j ≤ n`, and let
-`Q t` be the right inverse of the realization `L_(σ t)` at the normalized vortex `y_(σ t)` with
-values `L²`-orthogonal to its kernel. Then the `n`-th derivative `Qₙ` of `Q` at `t₀` satisfies
+/-- *The weighted estimate for the derivatives of the orthogonal right inverses along a curve of
+divisors.* For $`m \ge 1`, a compact window $`S \subseteq \mathbb{C}^m` of divisors, a rate
+$`|c| < 1/2` and an order {lean}`n` there is a constant $`K` with the following property, where
+$`\rho(z) = \sqrt{1 + |z|^2}`. Let $`\sigma` be a curve in $`\mathbb{C}^m`, $`C^n` at $`t_0`, with
+$`\sigma t_0 \in S` and $`\|\sigma^{(j)}(t_0)\| \le N^j` for $`1 \le j \le n`, and let $`Q t` be the
+right inverse of the realization $`L_{\sigma t}` at the normalized vortex $`y_{\sigma t}` with
+values $`L^2`-orthogonal to its kernel. Then the {lean}`n`-th derivative $`Q_n` of $`Q` at $`t_0`
+satisfies
 
-`‖exp(c ρ) Qₙ f‖₂ ≤ K Nⁿ ‖exp(c ρ) f‖₂`
+$`\|\exp(c \rho) Q_n f\|_2 \le K N^n \|\exp(c \rho) f\|_2`
 
-for every `f ∈ L²`, where either side may be infinite. -/
+for every $`f \in L^2`, where either side may be infinite. -/
 theorem exists_forall_eLpNorm_exp_mul_smul_iteratedDeriv_orthogonalRightInverse_le_of_isCompact
     (hm : 0 < m) {S : Set (Fin m → ℂ)} (hS : IsCompact S) {c : ℝ} (hc : |c| < 1 / 2) (n : ℕ) :
     ∃ K : ℝ≥0, ∀ (σ : ℝ → Fin m → ℂ) (t₀ : ℝ), σ t₀ ∈ S → ContDiffAt ℝ n σ t₀ →
@@ -309,17 +323,18 @@ theorem exists_forall_eLpNorm_exp_mul_smul_iteratedDeriv_orthogonalRightInverse_
   push_cast
   ring
 
-/-- **The weighted estimate for the derivatives of the orthogonal kernel projections along a curve
-of divisors.** For `m ≥ 1`, a compact window `S ⊆ ℂᵐ` of divisors, a rate `|c| < 1/2` and an order
-`n` there is a constant `K` with the following property, where `ρ(z) = √(1 + |z|²)`. Let `σ` be a
-curve in `ℂᵐ`, `Cⁿ` at `t₀`, with `σ t₀ ∈ S` and `‖σ⁽ʲ⁾(t₀)‖ ≤ Nʲ` for `1 ≤ j ≤ n`, and let
-`π t` be the projection of `H¹(ℂ)⁴` onto the kernel of the realization `L_(σ t)` at the
-normalized vortex `y_(σ t)` along its `L²`-orthogonal complement. Then the `n`-th derivative `πₙ`
-of `π` at `t₀` satisfies
+/-- *The weighted estimate for the derivatives of the orthogonal kernel projections along a curve of
+divisors.* For $`m \ge 1`, a compact window $`S \subseteq \mathbb{C}^m` of divisors, a rate
+$`|c| < 1/2` and an order {lean}`n` there is a constant $`K` with the following property, where
+$`\rho(z) = \sqrt{1 + |z|^2}`. Let $`\sigma` be a curve in $`\mathbb{C}^m`, $`C^n` at $`t_0`, with
+$`\sigma t_0 \in S` and $`\|\sigma^{(j)}(t_0)\| \le N^j` for $`1 \le j \le n`, and let $`\pi t` be
+the projection of $`H^1(\mathbb{C})^4` onto the kernel of the realization $`L_{\sigma t}` at the
+normalized vortex $`y_{\sigma t}` along its $`L^2`-orthogonal complement. Then the {lean}`n`-th
+derivative $`\pi_n` of $`\pi` at $`t_0` satisfies
 
-`‖exp(c ρ) πₙ e‖₂ ≤ K Nⁿ ‖exp(c ρ) e‖₂`
+$`\|\exp(c \rho) \pi_n e\|_2 \le K N^n \|\exp(c \rho) e\|_2`
 
-for every `e ∈ H¹(ℂ)⁴`, where either side may be infinite. -/
+for every $`e \in H^1(\mathbb{C})^4`, where either side may be infinite. -/
 theorem exists_forall_eLpNorm_exp_mul_smul_iteratedDeriv_orthogonalKerProjection_le_of_isCompact
     (hm : 0 < m) {S : Set (Fin m → ℂ)} (hS : IsCompact S) {c : ℝ} (hc : |c| < 1 / 2) (n : ℕ) :
     ∃ K : ℝ≥0, ∀ (σ : ℝ → Fin m → ℂ) (t₀ : ℝ), σ t₀ ∈ S → ContDiffAt ℝ n σ t₀ →
@@ -341,18 +356,19 @@ theorem exists_forall_eLpNorm_exp_mul_smul_iteratedDeriv_orthogonalKerProjection
   push_cast
   ring
 
-/-- **The weighted estimate for the derivatives of the adjoint right inverses along a curve of
-divisors.** For `m ≥ 1`, a compact window `S ⊆ ℂᵐ` of divisors, a rate `|c| < 1/2` and an order
-`n` there is a constant `K` with the following property, where `ρ(z) = √(1 + |z|²)`. Let `σ` be a
-curve in `ℂᵐ`, `Cⁿ` at `t₀`, with `σ t₀ ∈ S` and `‖σ⁽ʲ⁾(t₀)‖ ≤ Nʲ` for `1 ≤ j ≤ n`, and let
-`Q t† : L²(ℂ; ℝ⁴) → L²(ℂ; ℝ⁴)` be the Hilbert space adjoint of the right inverse of the
-realization `L_(σ t)` at the normalized vortex `y_(σ t)` with values `L²`-orthogonal to its
-kernel, read through the values of the fields. Then the `n`-th derivative `(Q†)ₙ` of `Q†` at `t₀`
-satisfies
+/-- *The weighted estimate for the derivatives of the adjoint right inverses along a curve of
+divisors.* For $`m \ge 1`, a compact window $`S \subseteq \mathbb{C}^m` of divisors, a rate
+$`|c| < 1/2` and an order {lean}`n` there is a constant $`K` with the following property, where
+$`\rho(z) = \sqrt{1 + |z|^2}`. Let $`\sigma` be a curve in $`\mathbb{C}^m`, $`C^n` at $`t_0`, with
+$`\sigma t_0 \in S` and $`\|\sigma^{(j)}(t_0)\| \le N^j` for $`1 \le j \le n`, and let
+$`Q t^\dagger : L^2(\mathbb{C}; \mathbb{R}^4) \to L^2(\mathbb{C}; \mathbb{R}^4)` be the Hilbert
+space adjoint of the right inverse of the realization $`L_{\sigma t}` at the normalized vortex
+$`y_{\sigma t}` with values $`L^2`-orthogonal to its kernel, read through the values of the fields.
+Then the {lean}`n`-th derivative $`(Q^\dagger)_n` of $`Q^\dagger` at $`t_0` satisfies
 
-`‖exp(c ρ) (Q†)ₙ g‖₂ ≤ K Nⁿ ‖exp(c ρ) g‖₂`
+$`\|\exp(c \rho) (Q^\dagger)_n g\|_2 \le K N^n \|\exp(c \rho) g\|_2`
 
-for every `g ∈ L²`, where either side may be infinite. -/
+for every $`g \in L^2`, where either side may be infinite. -/
 theorem
     exists_forall_eLpNorm_exp_mul_smul_iteratedDeriv_adjoint_orthogonalRightInverse_le_of_isCompact
     (hm : 0 < m) {S : Set (Fin m → ℂ)} (hS : IsCompact S) {c : ℝ} (hc : |c| < 1 / 2) (n : ℕ) :
@@ -377,17 +393,18 @@ theorem
 
 /-! ### The weighted Sobolev estimates -/
 
-/-- **The weighted Sobolev estimate for the derivatives of the orthogonal right inverses along a
-curve of divisors.** For `m ≥ 1`, a compact window `S ⊆ ℂᵐ` of divisors, a rate `|c| < 1/2` and
-orders `k` and `n` there is a constant `K` with the following property, where
-`ρ(z) = √(1 + |z|²)`. Let `σ` be a curve in `ℂᵐ`, `Cⁿ` at `t₀`, with `σ t₀ ∈ S` and
-`‖σ⁽ʲ⁾(t₀)‖ ≤ Nʲ` for `1 ≤ j ≤ n`, and let `Q t` be the right inverse of the realization `L_(σ t)`
-at the normalized vortex `y_(σ t)` with values `L²`-orthogonal to its kernel. If the coordinates
-of `exp(c ρ) f` are given by `w : Fin 4 → H^k(ℂ)`, then those of `exp(c ρ) Qₙ f`, for the `n`-th
-derivative `Qₙ` of `Q` at `t₀`, are given by some `u : Fin 4 → H^(k+1)(ℂ)` with
-`‖u‖ ≤ K Nⁿ ‖w‖`. That is,
+/-- *The weighted Sobolev estimate for the derivatives of the orthogonal right inverses along a
+curve of divisors.* For $`m \ge 1`, a compact window $`S \subseteq \mathbb{C}^m` of divisors, a rate
+$`|c| < 1/2` and orders {lean}`k` and {lean}`n` there is a constant $`K` with the following
+property, where $`\rho(z) = \sqrt{1 + |z|^2}`. Let $`\sigma` be a curve in $`\mathbb{C}^m`, $`C^n`
+at $`t_0`, with $`\sigma t_0 \in S` and $`\|\sigma^{(j)}(t_0)\| \le N^j` for $`1 \le j \le n`, and
+let $`Q t` be the right inverse of the realization $`L_{\sigma t}` at the normalized vortex
+$`y_{\sigma t}` with values $`L^2`-orthogonal to its kernel. If the coordinates of $`\exp(c \rho) f`
+are given by $`w : \operatorname{Fin} 4 \to H^k(\mathbb{C})`, then those of $`\exp(c \rho) Q_n f`,
+for the {lean}`n`-th derivative $`Q_n` of $`Q` at $`t_0`, are given by some
+$`u : \operatorname{Fin} 4 \to H^{k+1}(\mathbb{C})` with $`\|u\| \le K N^n \|w\|`. That is,
 
-`‖exp(c ρ) Qₙ f‖_(H^(k+1)) ≤ K Nⁿ ‖exp(c ρ) f‖_(H^k)`. -/
+$`\|\exp(c \rho) Q_n f\|_{H^{k+1}} \le K N^n \|\exp(c \rho) f\|_{H^k}`. -/
 theorem exists_forall_norm_exp_mul_smul_iteratedDeriv_orthogonalRightInverse_le_of_isCompact
     (hm : 0 < m) {S : Set (Fin m → ℂ)} (hS : IsCompact S) {c : ℝ} (hc : |c| < 1 / 2) (k n : ℕ) :
     ∃ K ≥ 0, ∀ (σ : ℝ → Fin m → ℂ) (t₀ : ℝ), σ t₀ ∈ S → ContDiffAt ℝ n σ t₀ →
@@ -415,17 +432,19 @@ theorem exists_forall_norm_exp_mul_smul_iteratedDeriv_orthogonalRightInverse_le_
     (hA σ t₀ hσS hσ N hN) f w hw
   exact ⟨u, hu, hnorm.trans_eq (by ring)⟩
 
-/-- **The weighted Sobolev estimate for the derivatives of the orthogonal kernel projections along
-a curve of divisors.** For `m ≥ 1`, a compact window `S ⊆ ℂᵐ` of divisors, a rate `|c| < 1/2` and
-orders `k` and `n` there is a constant `K` with the following property, where
-`ρ(z) = √(1 + |z|²)`. Let `σ` be a curve in `ℂᵐ`, `Cⁿ` at `t₀`, with `σ t₀ ∈ S` and
-`‖σ⁽ʲ⁾(t₀)‖ ≤ Nʲ` for `1 ≤ j ≤ n`, and let `π t` be the projection of `H¹(ℂ)⁴` onto the kernel of
-the realization `L_(σ t)` at the normalized vortex `y_(σ t)` along its `L²`-orthogonal
-complement. If `exp(c ρ) e` is square integrable, then the coordinates of `exp(c ρ) πₙ e`, for the
-`n`-th derivative `πₙ` of `π` at `t₀`, are given by some `u : Fin 4 → H^(k+1)(ℂ)` with
-`‖u‖ ≤ K Nⁿ ‖exp(c ρ) e‖₂`. That is,
+/-- *The weighted Sobolev estimate for the derivatives of the orthogonal kernel projections along a
+curve of divisors.* For $`m \ge 1`, a compact window $`S \subseteq \mathbb{C}^m` of divisors, a rate
+$`|c| < 1/2` and orders {lean}`k` and {lean}`n` there is a constant $`K` with the following
+property, where $`\rho(z) = \sqrt{1 + |z|^2}`. Let $`\sigma` be a curve in $`\mathbb{C}^m`, $`C^n`
+at $`t_0`, with $`\sigma t_0 \in S` and $`\|\sigma^{(j)}(t_0)\| \le N^j` for $`1 \le j \le n`, and
+let $`\pi t` be the projection of $`H^1(\mathbb{C})^4` onto the kernel of the realization
+$`L_{\sigma t}` at the normalized vortex $`y_{\sigma t}` along its $`L^2`-orthogonal complement. If
+$`\exp(c \rho) e` is square integrable, then the coordinates of $`\exp(c \rho) \pi_n e`, for the
+{lean}`n`-th derivative $`\pi_n` of $`\pi` at $`t_0`, are given by some
+$`u : \operatorname{Fin} 4 \to H^{k+1}(\mathbb{C})` with $`\|u\| \le K N^n \|\exp(c \rho) e\|_2`.
+That is,
 
-`‖exp(c ρ) πₙ e‖_(H^(k+1)) ≤ K Nⁿ ‖exp(c ρ) e‖₂`. -/
+$`\|\exp(c \rho) \pi_n e\|_{H^{k+1}} \le K N^n \|\exp(c \rho) e\|_2`. -/
 theorem exists_forall_norm_exp_mul_smul_iteratedDeriv_orthogonalKerProjection_le_of_isCompact
     (hm : 0 < m) {S : Set (Fin m → ℂ)} (hS : IsCompact S) {c : ℝ} (hc : |c| < 1 / 2) (k n : ℕ) :
     ∃ K ≥ 0, ∀ (σ : ℝ → Fin m → ℂ) (t₀ : ℝ), σ t₀ ∈ S → ContDiffAt ℝ n σ t₀ →
@@ -453,18 +472,19 @@ theorem exists_forall_norm_exp_mul_smul_iteratedDeriv_orthogonalKerProjection_le
     (hA σ t₀ hσS hσ N hN) e he
   exact ⟨u, hu, hnorm.trans_eq (by ring)⟩
 
-/-- **The weighted Sobolev estimate for the derivatives of the adjoint right inverses along a
-curve of divisors.** For `m ≥ 1`, a compact window `S ⊆ ℂᵐ` of divisors, a rate `|c| < 1/2` and
-orders `k` and `n` there is a constant `K` with the following property, where
-`ρ(z) = √(1 + |z|²)`. Let `σ` be a curve in `ℂᵐ`, `Cⁿ` at `t₀`, with `σ t₀ ∈ S` and
-`‖σ⁽ʲ⁾(t₀)‖ ≤ Nʲ` for `1 ≤ j ≤ n`, and let `Q t†` be the Hilbert space adjoint of the right
-inverse of the realization `L_(σ t)` at the normalized vortex `y_(σ t)` with values
-`L²`-orthogonal to its kernel, read through the values of the fields. If the coordinates of
-`exp(c ρ) g` are given by `w : Fin 4 → H^k(ℂ)`, then those of `exp(c ρ) (Q†)ₙ g`, for the `n`-th
-derivative `(Q†)ₙ` of `Q†` at `t₀`, are given by some `u : Fin 4 → H^(k+1)(ℂ)` with
-`‖u‖ ≤ K Nⁿ ‖w‖`. That is,
+/-- *The weighted Sobolev estimate for the derivatives of the adjoint right inverses along a curve
+of divisors.* For $`m \ge 1`, a compact window $`S \subseteq \mathbb{C}^m` of divisors, a rate
+$`|c| < 1/2` and orders {lean}`k` and {lean}`n` there is a constant $`K` with the following
+property, where $`\rho(z) = \sqrt{1 + |z|^2}`. Let $`\sigma` be a curve in $`\mathbb{C}^m`, $`C^n`
+at $`t_0`, with $`\sigma t_0 \in S` and $`\|\sigma^{(j)}(t_0)\| \le N^j` for $`1 \le j \le n`, and
+let $`Q t^\dagger` be the Hilbert space adjoint of the right inverse of the realization
+$`L_{\sigma t}` at the normalized vortex $`y_{\sigma t}` with values $`L^2`-orthogonal to its
+kernel, read through the values of the fields. If the coordinates of $`\exp(c \rho) g` are given by
+$`w : \operatorname{Fin} 4 \to H^k(\mathbb{C})`, then those of $`\exp(c \rho) (Q^\dagger)_n g`, for
+the {lean}`n`-th derivative $`(Q^\dagger)_n` of $`Q^\dagger` at $`t_0`, are given by some
+$`u : \operatorname{Fin} 4 \to H^{k+1}(\mathbb{C})` with $`\|u\| \le K N^n \|w\|`. That is,
 
-`‖exp(c ρ) (Q†)ₙ g‖_(H^(k+1)) ≤ K Nⁿ ‖exp(c ρ) g‖_(H^k)`. -/
+$`\|\exp(c \rho) (Q^\dagger)_n g\|_{H^{k+1}} \le K N^n \|\exp(c \rho) g\|_{H^k}`. -/
 theorem
     exists_forall_norm_exp_mul_smul_iteratedDeriv_adjoint_orthogonalRightInverse_le_of_isCompact
     (hm : 0 < m) {S : Set (Fin m → ℂ)} (hS : IsCompact S) {c : ℝ} (hc : |c| < 1 / 2) (k n : ℕ) :

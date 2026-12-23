@@ -12,72 +12,79 @@ import TauCeti.Algebra.Order.BigOperators.GroupWithZero.Multiset
 import TauCeti.Algebra.Order.BigOperators.Ring.Multiset
 import TauCeti.Analysis.Complex.LogOneAddNormSq
 import TauCeti.Analysis.SpecialFunctions.Exp.Shift
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # A lower bound for the modulus of a plane vortex in terms of its zeros
 
-Let `x` be a smooth plane vortex with the degree-`m` end framing and zero divisor `D`, a multiset
-of `m` points of `ℂ`, and write `α` for its section. This file proves the explicit lower bound
+Let $`x` be a smooth plane vortex with the degree-$`m` end framing and zero divisor $`D`, a multiset
+of $`m` points of $`\mathbb{C}`, and write $`\alpha` for its section. This file proves the explicit
+lower bound
 
-`|α(z)|² ≥ ∏_{a ∈ D} ‖z - a‖² / (‖z - a‖² + C)`  for every `C > 16 m`
+$`|\alpha(z)|^2 \ge \prod_{a \in D} \frac{\|z - a\|^2}{\|z - a\|^2 + C}`  for every $`C > 16 m`
 
-(`TauCeti.Vortex.prod_div_le_normSq`). It depends on the vortex only through the distances to its
-zeros, so it is uniform over all vortices and all divisors of degree `m`: the modulus is close to
-one at a definite distance from the divisor, with constants depending only on `m`. Three
+({forward}`TauCeti.Vortex.prod_div_le_normSq`). It depends on the vortex only through the distances
+to its zeros, so it is uniform over all vortices and all divisors of degree $`m`: the modulus is
+close to one at a definite distance from the divisor, with constants depending only on $`m`. Three
 consequences are drawn.
 
-* **Polynomial decay.** `1 - |α(z)|² ≤ ∑_{a ∈ D} C / (‖z - a‖² + C)`
-  (`TauCeti.Vortex.one_sub_normSq_le_sum`), by `1 - ∏ (1 - tₐ) ≤ ∑ tₐ`.
-* **Zero localization.** A point where `|α|² ≤ θ < 1` lies near the divisor:
-  `(1 - θ) ‖z - a‖² < m C` for some `a ∈ D`
-  (`TauCeti.Vortex.exists_mem_mul_norm_sub_sq_lt`). Equivalently, `|α(z)|² > 1 - δ` at every
-  point at distance at least `√(m C / δ)` from every zero, uniformly over all divisors of degree
-  `m` (`TauCeti.Vortex.one_sub_lt_normSq_of_forall_le_norm_sub`). In particular, when the zeros
-  lie in the closed disc of radius `R₀`, the region where `|α|² ≤ θ` lies in a disc whose radius
-  depends only on `m`, `R₀` and `θ`
-  (`TauCeti.Vortex.exists_forall_lt_normSq_of_forall_mem_norm_le`).
-* **Uniform exponential decay away from the zeros.** For every rate `0 ≤ c < 1 / 2` there is one
-  constant `K`, depending only on `m` and `c`, with `1 - |α(z)|² ≤ K exp (-c ρ)` for every such
-  vortex and every point `z` at distance at least `ρ` from all of its zeros
-  (`TauCeti.Vortex.exists_one_sub_normSq_le_mul_exp_of_forall_le_norm_sub`), and likewise for the
-  curvature (`TauCeti.Vortex.exists_abs_curvature_le_mul_exp_of_forall_le_norm_sub`). The
-  constant does not depend on the position of the zeros, so this holds uniformly over the
-  noncompact space of all divisors of degree `m`, for instance for clusters of zeros moving apart.
-  By zero localization, `|α|² ≥ 4 b²` for a rate `c < b < 1 / 2` on the disc about `z` of radius
-  `ρ` minus a constant depending only on `m` and `c`, and the interior estimate
-  `TauCeti.Vortex.one_sub_normSq_le_mul_exp_of_forall_le_normSq` bounds the defect at its centre.
-  In particular, for every radius `R₀` and rate `c < 1 / 2`, `1 - |α(z)|² ≤ K exp (-c |z|)` for
-  every such vortex whose zeros lie in the closed disc of radius `R₀`, with `K` depending only on
-  `m`, `R₀` and `c` (`TauCeti.Vortex.exists_one_sub_normSq_le_mul_exp_of_forall_mem_norm_le`). For
-  a single vortex this is `TauCeti.Vortex.exists_one_sub_normSq_le_mul_exp`; the point is that the
+* *Polynomial decay.* $`1 - |\alpha(z)|^2 \le \sum_{a \in D} \frac{C}{\|z - a\|^2 + C}`
+  ({forward}`TauCeti.Vortex.one_sub_normSq_le_sum`), by $`1 - \prod (1 - t_a) \le \sum t_a`.
+* *Zero localization.* A point where $`|\alpha|^2 \le \theta < 1` lies near the divisor:
+  $`(1 - \theta) \|z - a\|^2 < m C` for some $`a \in D`
+  ({forward}`TauCeti.Vortex.exists_mem_mul_norm_sub_sq_lt`). Equivalently,
+  $`|\alpha(z)|^2 > 1 - \delta` at every point at distance at least $`\sqrt{m C / \delta}` from
+  every zero, uniformly over all divisors of degree $`m`
+  ({forward}`TauCeti.Vortex.one_sub_lt_normSq_of_forall_le_norm_sub`). In particular, when the zeros
+  lie in the closed disc of radius $`R_0`, the region where $`|\alpha|^2 \le \theta` lies in a disc
+  whose radius depends only on $`m`, $`R_0` and $`\theta`
+  ({forward}`TauCeti.Vortex.exists_forall_lt_normSq_of_forall_mem_norm_le`).
+* *Uniform exponential decay away from the zeros.* For every rate $`0 \le c < 1 / 2` there is one
+  constant $`K`, depending only on $`m` and $`c`, with $`1 - |\alpha(z)|^2 \le K \exp(-c \rho)` for
+  every such vortex and every point $`z` at distance at least $`\rho` from all of its zeros
+  ({forward}`TauCeti.Vortex.exists_one_sub_normSq_le_mul_exp_of_forall_le_norm_sub`), and likewise
+  for the curvature
+  ({forward}`TauCeti.Vortex.exists_abs_curvature_le_mul_exp_of_forall_le_norm_sub`). The constant
+  does not depend on the position of the zeros, so this holds uniformly over the noncompact space of
+  all divisors of degree $`m`, for instance for clusters of zeros moving apart. By zero
+  localization, $`|\alpha|^2 \ge 4 b^2` for a rate $`c < b < 1 / 2` on the disc about $`z` of radius
+  $`\rho` minus a constant depending only on $`m` and $`c`, and the interior estimate
+  {name}`TauCeti.Vortex.one_sub_normSq_le_mul_exp_of_forall_le_normSq` bounds the defect at its
+  centre. In particular, for every radius $`R_0` and rate $`c < 1 / 2`,
+  $`1 - |\alpha(z)|^2 \le K \exp(-c |z|)` for every such vortex whose zeros lie in the closed disc
+  of radius $`R_0`, with $`K` depending only on $`m`, $`R_0` and $`c`
+  ({forward}`TauCeti.Vortex.exists_one_sub_normSq_le_mul_exp_of_forall_mem_norm_le`). For a single
+  vortex this is {name}`TauCeti.Vortex.exists_one_sub_normSq_le_mul_exp`; the point is that the
   constant is uniform over a compact window of divisors.
 
 ## The comparison argument
 
-By `TauCeti.Vortex.exists_framedGaugeGroup_smul_amplitudeField_eq` the vortex is gauge equivalent
-to an amplitude field with section `exp(u) f`, `f(z) = ∏_{a ∈ D} (z - a)`, where `u` solves the
-regularized scalar equation `Δu = (exp(2u) |f|² - 1) / 8` and `u + m log |z| → 0`. The lower bound
-says `u ≥ v` for the comparison function
+By {name}`TauCeti.Vortex.exists_framedGaugeGroup_smul_amplitudeField_eq` the vortex is gauge
+equivalent to an amplitude field with section $`\exp(u) f`, $`f(z) = \prod_{a \in D} (z - a)`, where
+$`u` solves the regularized scalar equation $`\Delta u = (\exp(2u) |f|^2 - 1) / 8` and
+$`u + m \log |z| \to 0`. The lower bound says $`u \ge v` for the comparison function
 
-`v(z) = -(1 / 2) ∑_{a ∈ D} log (‖z - a‖² + C)`,
+$`v(z) = -\frac{1}{2} \sum_{a \in D} \log(\|z - a\|^2 + C)`,
 
-since `exp(2v) |f|² = ∏ ‖z - a‖² / (‖z - a‖² + C)`
-(`TauCeti.Vortex.prod_div_le_exp_two_mul_mul_norm_prod_sq`). Both `v + m log |z|` and
-`u + m log |z|` tend to zero, so `v - u` tends to zero at infinity, and by the whole-plane maximum
-principle `TauCeti.nonpos_of_tendsto_cocompact_of_laplacian_nonneg` it suffices that `Δu < Δv`
-wherever `u < v`. With `tₐ = C / (‖z - a‖² + C) ∈ (0, 1]`,
+since $`\exp(2v) |f|^2 = \prod \frac{\|z - a\|^2}{\|z - a\|^2 + C}`
+({forward}`TauCeti.Vortex.prod_div_le_exp_two_mul_mul_norm_prod_sq`). Both $`v + m \log |z|` and
+$`u + m \log |z|` tend to zero, so $`v - u` tends to zero at infinity, and by the whole-plane
+maximum principle {name}`TauCeti.nonpos_of_tendsto_cocompact_of_laplacian_nonneg` it suffices that
+$`\Delta u < \Delta v` wherever $`u < v`. With $`t_a = \frac{C}{\|z - a\|^2 + C} \in (0, 1]`,
 
-`Δv = -(2 / C) ∑ tₐ²`,    `Δu ≤ (∏ (1 - tₐ) - 1) / 8`
+$`\Delta v = -\frac{2}{C} \sum t_a^2`,    $`\Delta u \le (\prod (1 - t_a) - 1) / 8`
 
-at such a point. Each `tₐ` is at most `1 - ∏ (1 - t_b)`, so `∑ tₐ² ≤ m (1 - ∏ (1 - tₐ))`, and
-`C > 16 m` turns these into `Δu < Δv`. (Where `f` vanishes `Δu = -1 / 8`, while
-`Δv ≥ -2 m / C > -1 / 8`.)
+at such a point. Each $`t_a` is at most $`1 - \prod (1 - t_b)`, so
+$`\sum t_a^2 \le m (1 - \prod (1 - t_a))`, and $`C > 16 m` turns these into $`\Delta u < \Delta v`.
+(Where $`f` vanishes $`\Delta u = -1 / 8`, while $`\Delta v \ge -2 m / C > -1 / 8`.)
 
 ## References
 
-* A. Jaffe and C. H. Taubes, *Vortices and Monopoles*, Progress in Physics 2, Birkhäuser, 1980,
+* A. Jaffe and C. H. Taubes, _Vortices and Monopoles_, Progress in Physics 2, Birkhäuser, 1980,
   Chapter III.
-* C. H. Taubes, *Arbitrary N-vortex solutions to the first order Ginzburg–Landau equations*,
+* C. H. Taubes, _Arbitrary N-vortex solutions to the first order Ginzburg–Landau equations_,
   Comm. Math. Phys. 72 (1980), 277–292.
 -/
 
@@ -92,8 +99,8 @@ open scoped ContDiff
 
 /-! ### The comparison function -/
 
-/-- The function `z ↦ ∑_{a ∈ D} log (‖z - a‖² + C)` is `C²`, with Laplacian
-`∑_{a ∈ D} 4 C / (‖z - a‖² + C)²`. -/
+/-- The function $`z \mapsto \sum_{a \in D} \log(\|z - a\|^2 + C)` is $`C^2`, with Laplacian
+$`\sum_{a \in D} \frac{4 C}{(\|z - a\|^2 + C)^2}`. -/
 private theorem contDiff_sum_log_and_laplacian {C : ℝ} (hC : 0 < C) (D : Multiset ℂ) :
     ContDiff ℝ 2 (fun w : ℂ ↦ (D.map fun a ↦ Real.log (‖w - a‖ ^ 2 + C)).sum) ∧
       ∀ z, Δ (fun w : ℂ ↦ (D.map fun a ↦ Real.log (‖w - a‖ ^ 2 + C)).sum) z =
@@ -112,8 +119,9 @@ private theorem contDiff_sum_log_and_laplacian {C : ℝ} (hC : 0 < C) (D : Multi
     rw [heq, hb.contDiffAt.laplacian_add ih.1.contDiffAt, laplacian_log_norm_sub_sq_add hC,
       ih.2, Multiset.map_cons, Multiset.sum_cons]
 
-/-- The comparison function: `exp (-∑ log (‖z - a‖² + C)) |∏ (z - a)|² =
-∏ ‖z - a‖² / (‖z - a‖² + C)`. -/
+/-- The comparison function:
+$`\exp(-\sum \log(\|z - a\|^2 + C)) |\prod (z - a)|^2 = \prod \frac{\|z - a\|^2}{\|z - a\|^2 + C}`.
+-/
 private theorem exp_neg_sum_log_mul_norm_prod_sq {C : ℝ} (hC : 0 < C) (D : Multiset ℂ) (z : ℂ) :
     Real.exp (-(D.map fun a ↦ Real.log (‖z - a‖ ^ 2 + C)).sum) *
         ‖(D.map fun a ↦ z - a).prod‖ ^ 2 =
@@ -127,7 +135,9 @@ private theorem exp_neg_sum_log_mul_norm_prod_sq {C : ℝ} (hC : 0 < C) (D : Mul
     field_simp
 
 /-- The comparison function has the same growth as the amplitude:
-`-(1 / 2) ∑_{a ∈ D} log (‖z - a‖² + C) + m log ‖z‖ → 0`, where `m` is the cardinality of `D`. -/
+$`-\frac{1}{2} \sum_{a \in D} \log(\|z - a\|^2 + C) + m \log \|z\| \to 0`, where $`m` is the
+cardinality of {lean}`D`.
+-/
 private theorem tendsto_neg_half_mul_sum_log_add_card_mul_log {C : ℝ} (hC : 0 < C)
     (D : Multiset ℂ) :
     Tendsto (fun z : ℂ ↦ -(1 / 2 : ℝ) * (D.map fun a ↦ Real.log (‖z - a‖ ^ 2 + C)).sum +
@@ -145,16 +155,16 @@ private theorem tendsto_neg_half_mul_sum_log_add_card_mul_log {C : ℝ} (hC : 0 
     nsmul_eq_mul]
   ring
 
-/-! ### The weights `C / (‖z - a‖² + C)` -/
+/-! ### The weights $`\frac{C}{\|z - a\|^2 + C}` -/
 
-/-- The weights `C / (‖z - a‖² + C)` lie in `[0, 1]`. -/
+/-- The weights $`\frac{C}{\|z - a\|^2 + C}` lie in $`[0, 1]`. -/
 private theorem mem_Icc_of_mem_map_div_norm_sub_sq_add {C : ℝ} (hC : 0 < C) (D : Multiset ℂ)
     (z : ℂ) : ∀ s ∈ D.map fun a ↦ C / (‖z - a‖ ^ 2 + C), s ∈ Set.Icc 0 1 := by
   intro s hs
   obtain ⟨a, -, rfl⟩ := Multiset.mem_map.1 hs
   exact ⟨by positivity, div_le_one_of_le₀ (by nlinarith [sq_nonneg ‖z - a‖]) (by positivity)⟩
 
-/-- `∏ (1 - C / (‖z - a‖² + C)) = ∏ ‖z - a‖² / (‖z - a‖² + C)`. -/
+/-- $`\prod (1 - \frac{C}{\|z - a\|^2 + C}) = \prod \frac{\|z - a\|^2}{\|z - a\|^2 + C}`. -/
 private theorem prod_map_one_sub_div_norm_sub_sq_add {C : ℝ} (hC : 0 < C) (D : Multiset ℂ)
     (z : ℂ) :
     ((D.map fun a ↦ C / (‖z - a‖ ^ 2 + C)).map fun t ↦ 1 - t).prod =
@@ -169,10 +179,10 @@ private theorem prod_map_one_sub_div_norm_sub_sq_add {C : ℝ} (hC : 0 < C) (D :
 
 /-! ### The comparison theorem for the scalar equation -/
 
-/-- **The comparison step at one point.** Let `C > 16 m`, where `m` is the cardinality of `D`. If
-`U` lies below the comparison value `-(1 / 2) ∑_{a ∈ D} log (‖z - a‖² + C)`, then the right-hand
-side of the scalar equation at `U` is smaller than the Laplacian
-`-(1 / 2) ∑_{a ∈ D} 4 C / (‖z - a‖² + C)²` of the comparison function. -/
+/-- *The comparison step at one point.* Let $`C > 16 m`, where $`m` is the cardinality of {lean}`D`.
+If {lean}`U` lies below the comparison value $`-\frac{1}{2} \sum_{a \in D} \log(\|z - a\|^2 + C)`,
+then the right-hand side of the scalar equation at {lean}`U` is smaller than the Laplacian
+$`-\frac{1}{2} \sum_{a \in D} \frac{4 C}{(\|z - a\|^2 + C)^2}` of the comparison function. -/
 private theorem rhs_lt_neg_half_mul_sum {D : Multiset ℂ} {C : ℝ}
     (hC : 16 * (Multiset.card D : ℝ) < C) {z : ℂ} {U : ℝ}
     (hU : U < -(1 / 2) * (D.map fun a ↦ Real.log (‖z - a‖ ^ 2 + C)).sum) :
@@ -221,11 +231,12 @@ private theorem rhs_lt_neg_half_mul_sum {D : Multiset ℂ} {C : ℝ}
     have : 4 / C * S ≤ (1 - P) / 4 := by rw [div_mul_eq_mul_div, div_le_iff₀ hC₀]; nlinarith
     linarith
 
-/-- **Lower bound for solutions of the regularized scalar equation.** Let `D` be a multiset of
-`m` points, `f(z) = ∏_{a ∈ D} (z - a)`, and let `u` be a `C²` solution of
-`Δu = (exp(2u) |f|² - 1) / 8` with `u + m log |z| → 0` at infinity. Then for every `C > 16 m`,
+/-- *Lower bound for solutions of the regularized scalar equation.* Let {lean}`D` be a multiset of
+$`m` points, $`f(z) = \prod_{a \in D} (z - a)`, and let {lean}`u` be a $`C^2` solution of
+$`\Delta u = (\exp(2u) |f|^2 - 1) / 8` with $`u + m \log |z| \to 0` at infinity. Then for every
+$`C > 16 m`,
 
-`∏_{a ∈ D} ‖z - a‖² / (‖z - a‖² + C) ≤ exp(2u(z)) |f(z)|²`. -/
+$`\prod_{a \in D} \frac{\|z - a\|^2}{\|z - a\|^2 + C} \le \exp(2u(z)) |f(z)|^2`. -/
 theorem prod_div_le_exp_two_mul_mul_norm_prod_sq {D : Multiset ℂ} {u : ℂ → ℝ}
     (hu : ContDiff ℝ 2 u)
     (hΔ : ∀ z, Δ u z = (Real.exp (2 * u z) * ‖(D.map fun a ↦ z - a).prod‖ ^ 2 - 1) / 8)
@@ -262,10 +273,11 @@ theorem prod_div_le_exp_two_mul_mul_norm_prod_sq {D : Multiset ℂ} {u : ℂ →
 
 /-! ### Plane vortices -/
 
-/-- **Lower bound for the modulus of a plane vortex.** Let `x` be a smooth plane vortex with the
-degree-`m` end framing and zero divisor `D`. Then for every `C > 16 m` and every `z`,
+/-- *Lower bound for the modulus of a plane vortex.* Let {lean}`x` be a smooth plane vortex with the
+degree-{lean}`m` end framing and zero divisor {lean}`D`. Then for every $`C > 16 m` and every
+{lean}`z`,
 
-`∏_{a ∈ D} ‖z - a‖² / (‖z - a‖² + C) ≤ |α(z)|²`. -/
+$`\prod_{a \in D} \frac{\|z - a\|^2}{\|z - a\|^2 + C} \le |\alpha(z)|^2`. -/
 theorem prod_div_le_normSq {x : ℂ → EuclideanSpace ℝ (Fin 4)} (hx : ContDiff ℝ ∞ x)
     (hsol : ∀ z, equation x z = 0) {m : ℕ}
     (hframe : Tendsto (fun z ↦ sectionValue x z * ((z / (‖z‖ : ℂ)) ^ m)⁻¹) (cocompact ℂ) (𝓝 1))
@@ -279,10 +291,10 @@ theorem prod_div_le_normSq {x : ℂ → EuclideanSpace ℝ (Fin 4)} (hx : ContDi
     ← Real.exp_add, ← two_mul]
   exact prod_div_le_exp_two_mul_mul_norm_prod_sq (hu.of_le (by simp)) hΔ hbc hC z
 
-/-- **Polynomial decay of the modulus defect.** For a smooth plane vortex with the degree-`m` end
-framing and zero divisor `D`, and every `C > 16 m`,
+/-- *Polynomial decay of the modulus defect.* For a smooth plane vortex with the degree-{lean}`m`
+end framing and zero divisor {lean}`D`, and every $`C > 16 m`,
 
-`1 - |α(z)|² ≤ ∑_{a ∈ D} C / (‖z - a‖² + C)`. -/
+$`1 - |\alpha(z)|^2 \le \sum_{a \in D} \frac{C}{\|z - a\|^2 + C}`. -/
 theorem one_sub_normSq_le_sum {x : ℂ → EuclideanSpace ℝ (Fin 4)} (hx : ContDiff ℝ ∞ x)
     (hsol : ∀ z, equation x z = 0) {m : ℕ}
     (hframe : Tendsto (fun z ↦ sectionValue x z * ((z / (‖z‖ : ℂ)) ^ m)⁻¹) (cocompact ℂ) (𝓝 1))
@@ -297,9 +309,10 @@ theorem one_sub_normSq_le_sum {x : ℂ → EuclideanSpace ℝ (Fin 4)} (hx : Con
   rw [prod_map_one_sub_div_norm_sub_sq_add hC₀ D z] at h
   linarith
 
-/-- **Localization of small moduli near the zeros.** For a smooth plane vortex with the degree-`m`
-end framing and zero divisor `D`, every `C > 16 m` and every `θ < 1`, a point where
-`|α(z)|² ≤ θ` lies near a zero: `(1 - θ) ‖z - a‖² < m C` for some `a ∈ D`. -/
+/-- *Localization of small moduli near the zeros.* For a smooth plane vortex with the
+degree-{lean}`m` end framing and zero divisor {lean}`D`, every $`C > 16 m` and every $`\theta < 1`,
+a point where $`|\alpha(z)|^2 \le \theta` lies near a zero: $`(1 - \theta) \|z - a\|^2 < m C` for
+some $`a \in D`. -/
 theorem exists_mem_mul_norm_sub_sq_lt {x : ℂ → EuclideanSpace ℝ (Fin 4)} (hx : ContDiff ℝ ∞ x)
     (hsol : ∀ z, equation x z = 0) {m : ℕ}
     (hframe : Tendsto (fun z ↦ sectionValue x z * ((z / (‖z‖ : ℂ)) ^ m)⁻¹) (cocompact ℂ) (𝓝 1))
@@ -325,10 +338,11 @@ theorem exists_mem_mul_norm_sub_sq_lt {x : ℂ → EuclideanSpace ℝ (Fin 4)} (
 
 /-! ### Uniform exponential decay -/
 
-/-- **The modulus near one away from the zeros.** Let `0 < δ` and `C > 16 m`. For a smooth plane
-vortex with the degree-`m` end framing and zero divisor `D`, `|α(z)|² > 1 - δ` at every point `z`
-at distance at least `√(m C / δ)` from every zero. The distance depends only on `m`, `C` and `δ`,
-so the bound is uniform over all vortices and all divisors of degree `m`. -/
+/-- *The modulus near one away from the zeros.* Let $`0 < \delta` and $`C > 16 m`. For a smooth
+plane vortex with the degree-{lean}`m` end framing and zero divisor {lean}`D`,
+$`|\alpha(z)|^2 > 1 - \delta` at every point {lean}`z` at distance at least $`\sqrt{m C / \delta}`
+from every zero. The distance depends only on {lean}`m`, {lean}`C` and {lean}`δ`, so the bound is
+uniform over all vortices and all divisors of degree {lean}`m`. -/
 theorem one_sub_lt_normSq_of_forall_le_norm_sub {x : ℂ → EuclideanSpace ℝ (Fin 4)}
     (hx : ContDiff ℝ ∞ x) (hsol : ∀ z, equation x z = 0) {m : ℕ}
     (hframe : Tendsto (fun z ↦ sectionValue x z * ((z / (‖z‖ : ℂ)) ^ m)⁻¹) (cocompact ℂ) (𝓝 1))
@@ -347,14 +361,14 @@ theorem one_sub_lt_normSq_of_forall_le_norm_sub {x : ℂ → EuclideanSpace ℝ 
   rw [sub_sub_cancel] at hlt
   nlinarith [mul_le_mul_of_nonneg_left hsq hδ.le]
 
-/-- **Uniform exponential decay of plane vortices away from their zeros.** For every degree `m`
-and rate `0 ≤ c < 1 / 2` there is a constant `K ≥ 0` such that every smooth plane vortex with the
-degree-`m` end framing and zero divisor `D` satisfies
+/-- *Uniform exponential decay of plane vortices away from their zeros.* For every degree {lean}`m`
+and rate $`0 \le c < 1 / 2` there is a constant $`K \ge 0` such that every smooth plane vortex with
+the degree-{lean}`m` end framing and zero divisor $`D` satisfies
 
-`1 - |α(z)|² ≤ K exp (-c ρ)`
+$`1 - |\alpha(z)|^2 \le K \exp(-c \rho)`
 
-at every point `z` whose distance to every zero is at least `ρ`. The constant depends only on `m`
-and `c`, not on the vortex or on the position of its zeros. -/
+at every point $`z` whose distance to every zero is at least $`\rho`. The constant depends only on
+{lean}`m` and {lean}`c`, not on the vortex or on the position of its zeros. -/
 theorem exists_one_sub_normSq_le_mul_exp_of_forall_le_norm_sub (m : ℕ) {c : ℝ} (hc₀ : 0 ≤ c)
     (hc : c < 1 / 2) :
     ∃ K, 0 ≤ K ∧ ∀ (x : ℂ → EuclideanSpace ℝ (Fin 4)) (D : Multiset ℂ), ContDiff ℝ ∞ x →
@@ -402,11 +416,11 @@ theorem exists_one_sub_normSq_le_mul_exp_of_forall_le_norm_sub (m : ℕ) {c : �
       (sub_nonneg.2 hρL.le) hball
     exact h.trans (mul_le_mul_of_nonneg_right (le_max_right 1 M) (Real.exp_pos _).le)
 
-/-- **Uniform exponential decay of the curvature of plane vortices away from their zeros.** For
-every degree `m` and rate `0 ≤ c < 1 / 2` there is a constant `K ≥ 0` such that every smooth plane
-vortex with the degree-`m` end framing and zero divisor `D` has curvature coefficient
-`∂₁ b₂ - ∂₂ b₁` at most `K exp (-c ρ)` in absolute value at every point whose distance to every
-zero is at least `ρ`. -/
+/-- *Uniform exponential decay of the curvature of plane vortices away from their zeros.* For every
+degree {lean}`m` and rate $`0 \le c < 1 / 2` there is a constant $`K \ge 0` such that every smooth
+plane vortex with the degree-{lean}`m` end framing and zero divisor $`D` has curvature coefficient
+$`\partial_1 b_2 - \partial_2 b_1` at most $`K \exp(-c \rho)` in absolute value at every point whose
+distance to every zero is at least $`\rho`. -/
 theorem exists_abs_curvature_le_mul_exp_of_forall_le_norm_sub (m : ℕ) {c : ℝ} (hc₀ : 0 ≤ c)
     (hc : c < 1 / 2) :
     ∃ K, 0 ≤ K ∧ ∀ (x : ℂ → EuclideanSpace ℝ (Fin 4)) (D : Multiset ℂ), ContDiff ℝ ∞ x →
@@ -423,10 +437,10 @@ theorem exists_abs_curvature_le_mul_exp_of_forall_le_norm_sub (m : ℕ) {c : ℝ
   rw [curvature_eq_of_equation_eq_zero (hsol z), abs_neg, abs_of_nonneg (by linarith)]
   linarith [hK x D hx hsol hframe hD z ρ hρ]
 
-/-- **Uniform exponential decay of plane vortices over a compact window of divisors.** For every
-degree `m`, radius `R₀` and rate `c < 1 / 2` there is a constant `K` such that every smooth plane
-vortex with the degree-`m` end framing whose zeros lie in the closed disc of radius `R₀` satisfies
-`1 - |α(z)|² ≤ K exp (-c |z|)` for every `z`. -/
+/-- *Uniform exponential decay of plane vortices over a compact window of divisors.* For every
+degree {lean}`m`, radius {lean}`R₀` and rate $`c < 1 / 2` there is a constant $`K` such that every
+smooth plane vortex with the degree-{lean}`m` end framing whose zeros lie in the closed disc of
+radius {lean}`R₀` satisfies $`1 - |\alpha(z)|^2 \le K \exp(-c |z|)` for every $`z`. -/
 theorem exists_one_sub_normSq_le_mul_exp_of_forall_mem_norm_le (m : ℕ) (R₀ : ℝ) {c : ℝ}
     (hc : c < 1 / 2) :
     ∃ K, ∀ (x : ℂ → EuclideanSpace ℝ (Fin 4)) (D : Multiset ℂ), ContDiff ℝ ∞ x →
@@ -444,10 +458,10 @@ theorem exists_one_sub_normSq_le_mul_exp_of_forall_mem_norm_le (m : ℕ) (R₀ :
   refine mul_le_mul_of_nonneg_left (Real.exp_le_exp.2 ?_) hK₀
   nlinarith [mul_le_mul_of_nonneg_right (le_max_left c 0) (norm_nonneg z)]
 
-/-- **A common vacuum radius over a window of divisors.** For every degree `m`, radius `R₀` and
-threshold `θ < 1` there is a radius `R` such that every smooth plane vortex with the degree-`m`
-end framing whose zeros lie in the closed disc of radius `R₀` satisfies `θ < |α(z)|²` for every
-`z` with `‖z‖ > R`. -/
+/-- *A common vacuum radius over a window of divisors.* For every degree {lean}`m`, radius
+{lean}`R₀` and threshold $`\theta < 1` there is a radius $`R` such that every smooth plane vortex
+with the degree-{lean}`m` end framing whose zeros lie in the closed disc of radius {lean}`R₀`
+satisfies $`\theta < |\alpha(z)|^2` for every $`z` with $`\|z\| > R`. -/
 theorem exists_forall_lt_normSq_of_forall_mem_norm_le (m : ℕ) (R₀ : ℝ) {θ : ℝ} (hθ : θ < 1) :
     ∃ R, ∀ (x : ℂ → EuclideanSpace ℝ (Fin 4)) (D : Multiset ℂ), ContDiff ℝ ∞ x →
       (∀ z, equation x z = 0) →

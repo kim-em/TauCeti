@@ -10,50 +10,57 @@ import TauCeti.Data.ENNReal.Mul
 import TauCeti.MeasureTheory.Function.L2Space.ExpWeight
 import TauCeti.MeasureTheory.Function.Lp.Norm
 import TauCeti.MeasureTheory.Measure.Restrict
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Exponentially weighted estimates for the parameter derivatives of the vortex splitting
 
-At a smooth plane vortex `x` with `L∞` class `a`, the realization `L_a : H¹(ℂ)⁴ → L²(ℂ; ℝ⁴)` of the
-gauge-fixed operator is Fredholm and onto
-(`TauCeti.Vortex.isFredholm_and_surjective_sobolevGaugeFixedOperator`), with kernel projection `π`
-along the `L²`-orthogonal complement and right inverse `Q` with values in that complement. Along a
-family of coefficients `a(p)` these depend smoothly on `p`. This file bounds the first and second
-parameter derivatives of `Q` and `π` in an exponentially weighted norm `‖exp(c φ) ·‖₂`, for an
-arbitrary measurable weight `φ`, in terms of four inputs at the vortex: the cost of the weights
-`exp(± c φ)` on the kernel and on `Q`, at both rates `c` and `-c`.
+At a smooth plane vortex $`x` with $`L^\infty` class $`a`, the realization
+$`L_a \colon H^1(\mathbb{C})^4 \to L^2(\mathbb{C}; \mathbb{R}^4)` of the gauge-fixed operator is
+Fredholm and onto ({name}`TauCeti.Vortex.isFredholm_and_surjective_sobolevGaugeFixedOperator`), with
+kernel projection $`\pi` along the $`L^2`-orthogonal complement and right inverse $`Q` with values
+in that complement. Along a family of coefficients $`a(p)` these depend smoothly on $`p`. This file
+bounds the first and second parameter derivatives of $`Q` and $`\pi` in an exponentially weighted
+norm $`\|\exp(c \varphi) \cdot\|_2`, for an arbitrary measurable weight $`\varphi`, in terms of four
+inputs at the vortex: the cost of the weights $`\exp(\pm c \varphi)` on the kernel and on $`Q`, at
+both rates $`c` and $`-c`.
 
-* **The base estimates from weak solutions.** A weighted bound on the weak `L²` kernel of `L_x`
+* *The base estimates from weak solutions.* A weighted bound on the weak $`L^2` kernel of $`L_x`
   holds on the kernel of the realization
-  (`TauCeti.Vortex.eLpNorm_exp_mul_smul_sobolevFieldValues_le_of_mem_ker`), and a weighted bound for
-  the weak solutions of `L_x y = f` orthogonal to the weak kernel holds for `Q`
-  (`eLpNorm_exp_mul_smul_orthogonalRightInverse_le_of_integral_inner_gaugeFixedAdjoint_eq`).
-  Bounds on the kernel at both rates `±c` bound `π`
-  (`TauCeti.Vortex.eLpNorm_exp_mul_smul_orthogonalKerProjection_le`).
-* **The first derivatives.** Write `π'`, `Q'` for the derivatives of `π`, `Q` along `v` and `b` for
-  the derivative of the coefficient. The derivative of `L_a` is the zeroth-order operator
-  `T' y = Z(b, y)`, which costs at most `‖Z‖ ‖b‖∞` in every weighted norm
-  (`TauCeti.Vortex.eLpNorm_exp_mul_smul_holderL_le`). The components of `π' e` and `Q' f` orthogonal
-  to the kernel are `-Q T' π e` and `-Q T' Q f`, and their kernel components are determined by
-  their pairings with the kernel. For a kernel element `k` the weight costs a bounded factor at
-  both rates `±c`, so moving the weight across the pairing
-  (`TauCeti.eLpNorm_exp_mul_smul_le_of_sq_le_sum_abs_inner`) bounds the kernel components. This
-  gives `‖exp(c φ) Q' f‖₂ ≤ K ‖b‖∞ ‖exp(c φ) f‖₂`
-  (`TauCeti.Vortex.eLpNorm_exp_mul_smul_fderiv_orthogonalRightInverse_le`) and the same for `π'`
-  (`TauCeti.Vortex.eLpNorm_exp_mul_smul_fderiv_orthogonalKerProjection_le`), with explicit `K`.
-* **The second derivatives.** Differentiating the splitting twice expresses the components of
-  `Q''` and `π''` through `Q`, `Q'`, `π` and `π'`, so the first-derivative estimates at both rates
-  bound them (`TauCeti.Vortex.eLpNorm_exp_mul_smul_fderiv_fun_fderiv_orthogonalRightInverse_le`,
-  `TauCeti.Vortex.eLpNorm_exp_mul_smul_fderiv_fun_fderiv_orthogonalKerProjection_le`).
+  ({forward}`TauCeti.Vortex.eLpNorm_exp_mul_smul_sobolevFieldValues_le_of_mem_ker`), and a weighted
+  bound for the weak solutions of $`L_x y = f` orthogonal to the weak kernel holds for $`Q`
+  ({forward (full := TauCeti.Vortex.eLpNorm_exp_mul_smul_orthogonalRightInverse_le_of_integral_inner_gaugeFixedAdjoint_eq)}`eLpNorm_exp_mul_smul_orthogonalRightInverse_le_of_integral_inner_gaugeFixedAdjoint_eq`).
+  Bounds on the kernel at both rates $`\pm c` bound $`\pi`
+  ({forward}`TauCeti.Vortex.eLpNorm_exp_mul_smul_orthogonalKerProjection_le`).
+* *The first derivatives.* Write $`\pi'`, $`Q'` for the derivatives of $`\pi`, $`Q` along $`v` and
+  $`b` for the derivative of the coefficient. The derivative of $`L_a` is the zeroth-order operator
+  $`T' y = Z(b, y)`, which costs at most $`\|Z\| \|b\|\infty` in every weighted norm
+  ({forward}`TauCeti.Vortex.eLpNorm_exp_mul_smul_holderL_le`). The components of $`\pi' e` and
+  $`Q' f` orthogonal to the kernel are $`-Q T' \pi e` and $`-Q T' Q f`, and their kernel components
+  are determined by their pairings with the kernel. For a kernel element $`k` the weight costs a
+  bounded factor at both rates $`\pm c`, so moving the weight across the pairing
+  ({name}`TauCeti.eLpNorm_exp_mul_smul_le_of_sq_le_sum_abs_inner`) bounds the kernel components.
+  This gives $`\|\exp(c \varphi) Q' f\|_2 \le K \|b\|_\infty \|\exp(c \varphi) f\|_2`
+  ({forward}`TauCeti.Vortex.eLpNorm_exp_mul_smul_fderiv_orthogonalRightInverse_le`) and the same for
+  $`\pi'` ({forward}`TauCeti.Vortex.eLpNorm_exp_mul_smul_fderiv_orthogonalKerProjection_le`), with
+  explicit $`K`.
+* *The second derivatives.* Differentiating the splitting twice expresses the components of $`Q''`
+  and $`\pi''` through $`Q`, $`Q'`, $`\pi` and $`\pi'`, so the first-derivative estimates at both
+  rates bound them
+  ({forward}`TauCeti.Vortex.eLpNorm_exp_mul_smul_fderiv_fun_fderiv_orthogonalRightInverse_le`,
+  {forward}`TauCeti.Vortex.eLpNorm_exp_mul_smul_fderiv_fun_fderiv_orthogonalKerProjection_le`).
 
-Two weights are used. The radial weight `φ(z) = √(1 + |z|²)` gives estimates uniform over windows
-of divisors whose zeros lie in a fixed disc (`TauCeti.Analysis.PDE.Vortex.ParameterDerivative`).
-The distance `φ(z) = d_D(z)` to the zeros of the vortex gives estimates uniform over the whole
-moduli space (`TauCeti.Analysis.PDE.Vortex.ParameterDerivative.ZeroCentred`).
+Two weights are used. The radial weight $`\varphi(z) = \sqrt{1 + |z|^2}` gives estimates uniform
+over windows of divisors whose zeros lie in a fixed disc
+({module -checked}`TauCeti.Analysis.PDE.Vortex.ParameterDerivative`). The distance
+$`\varphi(z) = d_D(z)` to the zeros of the vortex gives estimates uniform over the whole moduli
+space ({module -checked}`TauCeti.Analysis.PDE.Vortex.ParameterDerivative.ZeroCentred`).
 
 ## References
 
-* C. H. Taubes, *Gr ⇒ SW: from pseudo-holomorphic curves to Seiberg–Witten solutions*,
+* C. H. Taubes, _Gr ⇒ SW: from pseudo-holomorphic curves to Seiberg–Witten solutions_,
   J. Differential Geom. 51 (1999), 203–334.
 -/
 
@@ -72,8 +79,9 @@ variable {φ : ℂ → ℝ}
 
 /-! ### Weighted norms of the zeroth-order part and of the kernel components -/
 
-/-- **The weighted norm of the zeroth-order part.** Multiplication by `Z(b, ·)`, for an essentially
-bounded coefficient `b`, costs at most `‖Z‖ ‖b‖∞` in every weighted norm `‖exp(c φ) ·‖₂`. -/
+/-- *The weighted norm of the zeroth-order part.* Multiplication by $`Z(b, \cdot)`, for an
+essentially bounded coefficient {lean}`b`, costs at most $`\|Z\| \|b\|\infty` in every weighted norm
+$`\|\exp(c \varphi) \cdot\|_2`. -/
 theorem eLpNorm_exp_mul_smul_holderL_le (hφ : AEStronglyMeasurable φ μ⊤) (c : ℝ)
     (b : Lp (EuclideanSpace ℝ (Fin 4)) ∞ μ⊤) (g : Lp (EuclideanSpace ℝ (Fin 4)) 2 μ⊤) :
     eLpNorm (fun z ↦ Real.exp (c * φ z) •
@@ -90,8 +98,9 @@ theorem eLpNorm_exp_mul_smul_holderL_le (hφ : AEStronglyMeasurable φ μ⊤) (c
     (.of_forall fun _ ↦ gaugeFixedZerothOrder.le_opNorm₂ _ _)).trans_eq ?_
   rw [← Lp.eNorm_def, eNorm_eq_nnNorm]
 
-/-- `Q (Z(b, y))` costs at most `q ‖Z‖ ‖b‖∞ r N` in a weighted norm `‖exp(c φ) ·‖₂` in which `Q`
-costs at most `q` and `y` at most `r N`. -/
+/-- $`Q(Z(b, y))` costs at most $`q \|Z\| \|b\|\infty r N` in a weighted norm
+$`\|\exp(c \varphi) \cdot\|_2` in which {lean}`Q` costs at most {lean}`q` and {lean}`y` at most
+{lean}`(r : ℝ≥0∞) * N`. -/
 theorem eLpNorm_exp_mul_smul_sobolevFieldValues_holderL_le (hφ : AEStronglyMeasurable φ μ⊤)
     {c : ℝ} {q r : ℝ≥0} {N : ℝ≥0∞}
     {Q : Lp (EuclideanSpace ℝ (Fin 4)) 2 μ⊤ →L[ℝ] (Fin 4 → W1p (volume : Measure ℂ) ⊤ 2)}
@@ -110,13 +119,15 @@ theorem eLpNorm_exp_mul_smul_sobolevFieldValues_holderL_le (hφ : AEStronglyMeas
       push_cast
       ring
 
-/-- **The kernel component.** Let `π` be the projection onto the kernel of `T` along its
-`L²`-orthogonal complement, and let `y`, `eᵢ`, `Aᵢ` be such that the pairings of `y` with the
-kernel are bounded by sums of pairings, `|⟪y, k⟫| ≤ ∑ i ∈ s, |⟪eᵢ k, Aᵢ⟫|`. If the weight costs at
-most `kc` on the kernel at the rate `c`, and at most `qᵢ` on `eᵢ k` at the rate `-c` relative to
-`‖k‖₂`, then
+/-- *The kernel component.* Let {lean}`π` be the projection onto the kernel of {lean}`T` along its
+$`L^2`-orthogonal complement, and let {lean}`y`, $`e_i`, $`A_i` be such that the pairings of
+{lean}`y` with the kernel are bounded by sums of pairings,
+$`|\langle y, k\rangle| \le \sum_{i \in s} |\langle e_i k, A_i\rangle|`. If the weight costs at most
+{lean}`kc` on the kernel at the rate {lean}`c`, and at most $`q_i` on $`e_i k` at the rate $`-c`
+relative to $`\|k\|_2`, then
 
-`‖exp(c φ) y‖₂ ≤ kc ∑ i ∈ s, qᵢ ‖exp(c φ) Aᵢ‖₂ + ‖exp(c φ) (y - π y)‖₂`. -/
+$`\|\exp(c \varphi) y\|_2 \le kc \sum_{i \in s} q_i \|\exp(c \varphi) A_i\|_2 + \|\exp(c \varphi) (y - \pi y)\|_2`.
+-/
 theorem eLpNorm_exp_mul_smul_sobolevFieldValues_le_of_abs_inner_le_sum_abs_inner {c : ℝ}
     {kc : ℝ≥0} {ι : Type*} {s : Finset ι} {q : ι → ℝ≥0}
     {T : (Fin 4 → W1p (volume : Measure ℂ) ⊤ 2) →L[ℝ] Lp (EuclideanSpace ℝ (Fin 4)) 2 μ⊤}
@@ -141,13 +152,16 @@ theorem eLpNorm_exp_mul_smul_sobolevFieldValues_le_of_abs_inner_le_sum_abs_inner
     (TauCeti.eLpNorm_exp_mul_smul_le_of_sq_le_sum_abs_inner (hkc _ hp) (he _ hp) hinner) _)
   rw [← map_add, add_sub_cancel]
 
-/-- **The kernel component for one pairing.** Let `π` be the projection onto the kernel of `T`
-along its `L²`-orthogonal complement and `Q` a right inverse of `T`, and let `y`, `A` be such that
-the pairings of `y` with the kernel are bounded by `|⟪y, k⟫| ≤ |⟪Q (Z(b, k)), A⟫|`. If the weight
-costs at most `kc`, `kn` on the kernel at the rates `c`, `-c`, and at most `qn` on `Q` at the rate
-`-c`, then the kernel component of `y` costs at most `kc qn ‖Z‖ ‖b‖∞ kn ‖exp(c φ) A‖₂`:
+/-- *The kernel component for one pairing.* Let {lean}`π` be the projection onto the kernel of
+{lean}`T` along its $`L^2`-orthogonal complement and {lean}`Q` a right inverse of {lean}`T`, and let
+{lean}`y`, {lean}`A` be such that the pairings of {lean}`y` with the kernel are bounded by
+$`|\langle y, k\rangle| \le |\langle Q(Z(b, k)), A\rangle|`. If the weight costs at most {lean}`kc`,
+{lean}`kn` on the kernel at the rates {lean}`c`, $`-c`, and at most {lean}`qn` on {lean}`Q` at the
+rate $`-c`, then the kernel component of {lean}`y` costs at most
+$`kc\, qn \|Z\| \|b\|_\infty kn \|\exp(c \varphi) A\|_2`:
 
-`‖exp(c φ) y‖₂ ≤ kc qn ‖Z‖ ‖b‖∞ kn ‖exp(c φ) A‖₂ + ‖exp(c φ) (y - π y)‖₂`. -/
+$`\|\exp(c \varphi) y\|_2 \le kc\, qn \|Z\| \|b\|_\infty kn \|\exp(c \varphi) A\|_2 + \|\exp(c \varphi) (y - \pi y)\|_2`.
+-/
 private theorem eLpNorm_exp_mul_smul_sobolevFieldValues_le_of_abs_inner_le
     (hφ : AEStronglyMeasurable φ μ⊤) {c : ℝ} {kc kn qn : ℝ≥0}
     {T : (Fin 4 → W1p (volume : Measure ℂ) ⊤ 2) →L[ℝ] Lp (EuclideanSpace ℝ (Fin 4)) 2 μ⊤}
@@ -178,8 +192,8 @@ private theorem eLpNorm_exp_mul_smul_sobolevFieldValues_le_of_abs_inner_le
     (fun k hk _ _ ↦ eLpNorm_exp_mul_smul_sobolevFieldValues_holderL_le hφ hQn b (hkn k hk)) y
     (fun k hk ↦ by simpa using hpair k hk)
 
-/-- If `‖exp(c φ) π e‖₂ ≤ kπ ‖exp(c φ) e‖₂`, then
-`‖exp(c φ) (e - π e)‖₂ ≤ (1 + kπ) ‖exp(c φ) e‖₂`. -/
+/-- If $`\|\exp(c \varphi) \pi e\|_2 \le k_\pi \|\exp(c \varphi) e\|_2`, then
+$`\|\exp(c \varphi) (e - \pi e)\|_2 \le (1 + k_\pi) \|\exp(c \varphi) e\|_2`. -/
 private theorem eLpNorm_exp_mul_smul_sobolevFieldValues_sub_le {c : ℝ} {kπ : ℝ≥0}
     {π : (Fin 4 → W1p (volume : Measure ℂ) ⊤ 2) →L[ℝ] (Fin 4 → W1p (volume : Measure ℂ) ⊤ 2)}
     {e : Fin 4 → W1p (volume : Measure ℂ) ⊤ 2}
@@ -192,8 +206,10 @@ private theorem eLpNorm_exp_mul_smul_sobolevFieldValues_sub_le {c : ℝ} {kπ : 
   refine (Lp.eLpNorm_smul_add_le one_le_two _ _ _).trans (add_le_add le_rfl ?_)
   rwa [Lp.eLpNorm_smul_neg]
 
-/-- `Q (Z(b₀, g₀) + Z(b₁, g₁) + Z(b₂, g₂))` costs at most `q ‖Z‖ (‖b₀‖∞ r₀ + ‖b₁‖∞ r₁ + ‖b₂‖∞ r₂) N`
-in a weighted norm `‖exp(c φ) ·‖₂` in which `Q` costs at most `q` and each `gᵢ` at most `rᵢ N`. -/
+/-- $`Q (Z(b_0, g_0) + Z(b_1, g_1) + Z(b_2, g_2))` costs at most
+$`q \|Z\| (\|b_0\|\infty r_0 + \|b_1\|\infty r_1 + \|b_2\|\infty r_2) N` in a weighted norm
+$`\|\exp(c \varphi) \cdot\|_2` in which {lean}`Q` costs at most {lean}`q` and each $`g_i` at most
+$`r_i N`. -/
 private theorem eLpNorm_exp_mul_smul_sobolevFieldValues_holderL_add_add_le
     (hφ : AEStronglyMeasurable φ μ⊤) {c : ℝ} {q : ℝ≥0}
     {Q : Lp (EuclideanSpace ℝ (Fin 4)) 2 μ⊤ →L[ℝ] (Fin 4 → W1p (volume : Measure ℂ) ⊤ 2)}
@@ -228,14 +244,15 @@ private theorem eLpNorm_exp_mul_smul_sobolevFieldValues_holderL_add_add_le
         exact (Lp.eLpNorm_smul_add_le one_le_two _ _ _).trans (add_le_add (hb b₀ h₀) (hb b₁ h₁))
     _ = _ := by push_cast; ring
 
-/-- **The second-derivative estimate.** Let `π` be the projection onto the kernel of `T` along its
-`L²`-orthogonal complement and `Q` a right inverse of `T`, with weighted bounds at the rates `c`
-and `-c` on the kernel and on `Q`, and let `P₁`, `P₂` cost at most `p₁`, `p₂` from `L²` on the
-kernel at the rate `-c`. Suppose that the component of `y` orthogonal to the kernel is
-`-Q (Z(b₀, g₀) + Z(b₁, g₁) + Z(b₂, g₂))` and that its pairings with the kernel are bounded by
-`|⟪Q (Z(b₀, k) + Z(b₁, P₁ k) + Z(b₂, P₂ k)), A₀⟫| + |⟪P₁ k, A₁⟫| + |⟪P₂ k, A₂⟫|`, where the `gᵢ`
-and `Aᵢ` cost at most `rᵢ N` and `sᵢ N` at the rate `c`. Then `y` costs at most an explicit
-multiple of `N` at the rate `c`. -/
+/-- *The second-derivative estimate.* Let {lean}`π` be the projection onto the kernel of {lean}`T`
+along its $`L^2`-orthogonal complement and {lean}`Q` a right inverse of {lean}`T`, with weighted
+bounds at the rates {lean}`c` and $`-c` on the kernel and on {lean}`Q`, and let {lean}`P₁`,
+{lean}`P₂` cost at most {lean}`p₁`, {lean}`p₂` from $`L^2` on the kernel at the rate $`-c`. Suppose
+that the component of {lean}`y` orthogonal to the kernel is
+$`-Q (Z(b_0, g_0) + Z(b_1, g_1) + Z(b_2, g_2))` and that its pairings with the kernel are bounded by
+$`|\langle Q(Z(b_0, k) + Z(b_1, P_1 k) + Z(b_2, P_2 k)), A_0\rangle| + |\langle P_1 k, A_1\rangle| + |\langle P_2 k, A_2\rangle|`,
+where the $`g_i` and $`A_i` cost at most $`r_i N` and $`s_i N` at the rate {lean}`c`. Then {lean}`y`
+costs at most an explicit multiple of {lean}`N` at the rate {lean}`c`. -/
 private theorem eLpNorm_exp_mul_smul_sobolevFieldValues_le_of_sub_and_abs_inner_le
     (hφ : AEStronglyMeasurable φ μ⊤) {c : ℝ} {kc kn qc qn p₁ p₂ r₀ r₁ r₂ s₀ s₁ s₂ : ℝ≥0}
     {N : ℝ≥0∞}
@@ -310,12 +327,13 @@ private theorem eLpNorm_exp_mul_smul_sobolevFieldValues_le_of_sub_and_abs_inner_
         (qc * Z * (‖b₀‖₊ * r₀ + ‖b₁‖₊ * r₁ + ‖b₂‖₊ * r₂) : ℝ≥0) * N := by gcongr
     _ = _ := by push_cast; ring
 
-/-! ### Weighted bounds on the kernel, on `Q` and on `π` -/
+/-! ### Weighted bounds on the kernel, on $`Q` and on $`\pi` -/
 
-/-- **Weighted bounds on the kernel of the realization from the weak kernel.** At a continuous
-field `x` with `L∞` class `a`, a weighted bound `‖exp(c φ) u‖₂ ≤ K ‖u‖₂` on the weak `L²` kernel of
-`L_x` holds on the values of every element of the kernel of the realization
-`L_a : H¹(ℂ)⁴ → L²(ℂ; ℝ⁴)`. -/
+/-- *Weighted bounds on the kernel of the realization from the weak kernel.* At a continuous field
+{lean}`x` with $`L^\infty` class {lean}`a`, a weighted bound
+$`\|\exp(c \varphi) u\|_2 \le K \|u\|_2` on the weak $`L^2` kernel of $`L_x` holds on the values of
+every element of the kernel of the realization
+$`L_a \colon H^1(\mathbb{C})^4 \to L^2(\mathbb{C}; \mathbb{R}^4)`. -/
 theorem eLpNorm_exp_mul_smul_sobolevFieldValues_le_of_mem_ker {x : ℂ → EuclideanSpace ℝ (Fin 4)}
     (hx : Continuous x) {a : Lp (EuclideanSpace ℝ (Fin 4)) ∞ μ⊤} (hax : a =ᵐ[μ⊤] x) {c : ℝ}
     {K : ℝ≥0} (hK : ∀ u ∈ weakGaugeFixedKernel x,
@@ -333,11 +351,13 @@ theorem eLpNorm_exp_mul_smul_sobolevFieldValues_le_of_mem_ker {x : ℂ → Eucli
   rw [eLpNorm_congr_ae hku, eLpNorm_congr_ae (hku.mono fun z hz ↦ by rw [hz])]
   exact hK u u.property
 
-/-- **Weighted bounds on the orthogonal right inverse from weak solutions.** Let `x` be a smooth
-plane vortex with the degree-`m` end framing, with `L∞` class `a`, and suppose that every
-square-integrable weak solution `y` of `L_x y = f` orthogonal to the weak kernel of `L_x` satisfies
-`‖exp(c φ) y‖₂ ≤ K ‖exp(c φ) f‖₂`. Then so does the value `Q f` of the right inverse `Q` of the
-realization `L_a : H¹(ℂ)⁴ → L²(ℂ; ℝ⁴)` with values `L²`-orthogonal to its kernel. -/
+/-- *Weighted bounds on the orthogonal right inverse from weak solutions.* Let {lean}`x` be a smooth
+plane vortex with the degree-{lean}`m` end framing, with $`L^\infty` class {lean}`a`, and suppose
+that every square-integrable weak solution $`y` of $`L_x y = f` orthogonal to the weak kernel of
+$`L_x` satisfies $`\|\exp(c \varphi) y\|_2 \le K \|\exp(c \varphi) f\|_2`. Then so does the value
+$`Q f` of the right inverse $`Q` of the realization
+$`L_a \colon H^1(\mathbb{C})^4 \to L^2(\mathbb{C}; \mathbb{R}^4)` with values $`L^2`-orthogonal to
+its kernel. -/
 theorem eLpNorm_exp_mul_smul_orthogonalRightInverse_le_of_integral_inner_gaugeFixedAdjoint_eq
     {m : ℕ} {x : ℂ → EuclideanSpace ℝ (Fin 4)} (hx : ContDiff ℝ ∞ x)
     (hsol : ∀ z, equation x z = 0)
@@ -364,12 +384,13 @@ theorem eLpNorm_exp_mul_smul_orthogonalRightInverse_le_of_integral_inner_gaugeFi
     hx.continuous hax hQ
   exact hK f _ (hweak f) (horth f)
 
-/-- **The weighted estimate for the orthogonal kernel projection.** Let `x` be a smooth plane vortex
-with the degree-`m` end framing, with `L∞` class `a`, and let `π` be the projection of `H¹(ℂ)⁴` onto
-the kernel of the realization `L_a` along its `L²`-orthogonal complement. If the weights `exp(c φ)`
-and `exp(-c φ)` cost at most `kc` and `kn` on the kernel, relative to `‖·‖₂`, then
-`‖exp(c φ) π e‖₂ ≤ kc kn ‖exp(c φ) e‖₂` for every `e ∈ H¹(ℂ)⁴`, where either side may be
-infinite. -/
+/-- *The weighted estimate for the orthogonal kernel projection.* Let {lean}`x` be a smooth plane
+vortex with the degree-{lean}`m` end framing, with $`L^\infty` class {lean}`a`, and let $`\pi` be
+the projection of $`H^1(\mathbb{C})^4` onto the kernel of the realization $`L_a` along its
+$`L^2`-orthogonal complement. If the weights $`\exp(c \varphi)` and $`\exp(-c \varphi)` cost at most
+{lean}`kc` and {lean}`kn` on the kernel, relative to $`\|\cdot\|_2`, then
+$`\|\exp(c \varphi) \pi e\|_2 \le kc\, kn \|\exp(c \varphi) e\|_2` for every
+$`e \in H^1(\mathbb{C})^4`, where either side may be infinite. -/
 theorem eLpNorm_exp_mul_smul_orthogonalKerProjection_le {m : ℕ}
     {x : ℂ → EuclideanSpace ℝ (Fin 4)} (hx : ContDiff ℝ ∞ x) (hsol : ∀ z, equation x z = 0)
     (hframe : Tendsto (fun z ↦ sectionValue x z * ((z / (‖z‖ : ℂ)) ^ m)⁻¹) (cocompact ℂ) (𝓝 1))
@@ -397,18 +418,19 @@ theorem eLpNorm_exp_mul_smul_orthogonalKerProjection_le {m : ℕ}
 
 /-! ### The first parameter derivatives -/
 
-/-- **The weighted estimate for the parameter derivative of the orthogonal right inverses.** Let
-`x` be a smooth plane vortex with the degree-`m` end framing, let `a` be a family of `L∞`
-coefficients, differentiable at `p₀`, with `a p₀` the class of `x`, and let `Q p` be the right
-inverse of the realization `L_(a p)` with values `L²`-orthogonal to its kernel. Suppose that at
-`p₀` the weights `exp(c φ)` and `exp(-c φ)` cost at most `kc` and `kn` on the kernel, relative to
-`‖·‖₂`, and that `Q` costs at most `qc` and `qn` in the weighted norms at the rates `c` and `-c`.
-Then the derivative `Q'` of `Q` at `p₀` in the direction `v` satisfies
+/-- *The weighted estimate for the parameter derivative of the orthogonal right inverses.* Let
+{lean}`x` be a smooth plane vortex with the degree-{lean}`m` end framing, let {lean}`a` be a family
+of $`L^\infty` coefficients, differentiable at {lean}`p₀`, with {lean}`a p₀` the class of {lean}`x`,
+and let $`Q p` be the right inverse of the realization $`L_{a p}` with values $`L^2`-orthogonal to
+its kernel. Suppose that at {lean}`p₀` the weights $`\exp(c \varphi)` and $`\exp(-c \varphi)` cost
+at most {lean}`kc` and {lean}`kn` on the kernel, relative to $`\|\cdot\|_2`, and that $`Q` costs at
+most {lean}`qc` and {lean}`qn` in the weighted norms at the rates {lean}`c` and $`-c`. Then the
+derivative $`Q'` of $`Q` at {lean}`p₀` in the direction {lean}`v` satisfies
 
-`‖exp(c φ) Q' f‖₂ ≤ (kc qn ‖Z‖ kn qc + qc ‖Z‖ qc) ‖Da(p₀) v‖∞ ‖exp(c φ) f‖₂`
+$`\|\exp(c \varphi) Q' f\|_2 \le (kc\, qn \|Z\| kn\, qc + qc \|Z\| qc) \|Da(p_0) v\|_\infty \|\exp(c \varphi) f\|_2`
 
-for every `f ∈ L²`, where `Z` is the zeroth-order part of the gauge-fixed operator and either side
-may be infinite. -/
+for every $`f \in L^2`, where $`Z` is the zeroth-order part of the gauge-fixed operator and either
+side may be infinite. -/
 theorem eLpNorm_exp_mul_smul_fderiv_orthogonalRightInverse_le (hφ : AEStronglyMeasurable φ μ⊤)
     {m : ℕ} {x : ℂ → EuclideanSpace ℝ (Fin 4)} (hx : ContDiff ℝ ∞ x)
     (hsol : ∀ z, equation x z = 0)
@@ -462,19 +484,21 @@ theorem eLpNorm_exp_mul_smul_fderiv_orthogonalRightInverse_le (hφ : AEStronglyM
       push_cast
       ring
 
-/-- **The weighted estimate for the parameter derivative of the orthogonal kernel projections.**
-Let `x` be a smooth plane vortex with the degree-`m` end framing, let `a` be a family of `L∞`
-coefficients, differentiable at `p₀`, with `a p₀` the class of `x`, and let `π p` be the projection
-of `H¹(ℂ)⁴` onto the kernel of the realization `L_(a p)` along its `L²`-orthogonal complement.
-Suppose that at `p₀` the weights `exp(c φ)` and `exp(-c φ)` cost at most `kc` and `kn` on the
-kernel, relative to `‖·‖₂`, that the right inverse `Q` with values `L²`-orthogonal to the kernel
-costs at most `qc` and `qn` in the weighted norms at the rates `c` and `-c`, and that `π` costs at
-most `kπ` at the rate `c`. Then the derivative `π'` of `π` at `p₀` in the direction `v` satisfies
+/-- *The weighted estimate for the parameter derivative of the orthogonal kernel projections.* Let
+{lean}`x` be a smooth plane vortex with the degree-{lean}`m` end framing, let {lean}`a` be a family
+of $`L^\infty` coefficients, differentiable at {lean}`p₀`, with {lean}`a p₀` the class of {lean}`x`,
+and let $`\pi p` be the projection of $`H^1(\mathbb{C})^4` onto the kernel of the realization
+$`L_{a p}` along its $`L^2`-orthogonal complement. Suppose that at {lean}`p₀` the weights
+$`\exp(c \varphi)` and $`\exp(-c \varphi)` cost at most {lean}`kc` and {lean}`kn` on the kernel,
+relative to $`\|\cdot\|_2`, that the right inverse $`Q` with values $`L^2`-orthogonal to the kernel
+costs at most {lean}`qc` and {lean}`qn` in the weighted norms at the rates {lean}`c` and $`-c`, and
+that $`\pi` costs at most {lean}`kπ` at the rate {lean}`c`. Then the derivative $`\pi'` of $`\pi` at
+{lean}`p₀` in the direction {lean}`v` satisfies
 
-`‖exp(c φ) π' e‖₂ ≤ (kc qn ‖Z‖ kn (1 + kπ) + qc ‖Z‖ kπ) ‖Da(p₀) v‖∞ ‖exp(c φ) e‖₂`
+$`\|\exp(c \varphi) \pi' e\|_2 \le (kc\, qn \|Z\| kn (1 + k_\pi) + qc \|Z\| k_\pi) \|Da(p_0) v\|_\infty \|\exp(c \varphi) e\|_2`
 
-for every `e ∈ H¹(ℂ)⁴`, where `Z` is the zeroth-order part of the gauge-fixed operator and either
-side may be infinite. -/
+for every $`e \in H^1(\mathbb{C})^4`, where $`Z` is the zeroth-order part of the gauge-fixed
+operator and either side may be infinite. -/
 theorem eLpNorm_exp_mul_smul_fderiv_orthogonalKerProjection_le (hφ : AEStronglyMeasurable φ μ⊤)
     {m : ℕ} {x : ℂ → EuclideanSpace ℝ (Fin 4)} (hx : ContDiff ℝ ∞ x)
     (hsol : ∀ z, equation x z = 0)
@@ -537,21 +561,23 @@ theorem eLpNorm_exp_mul_smul_fderiv_orthogonalKerProjection_le (hφ : AEStrongly
 
 /-! ### The second parameter derivatives -/
 
-/-- **The weighted estimate for the second parameter derivative of the orthogonal right
-inverses.** Let `x` be a smooth plane vortex with the degree-`m` end framing, let `a` be a family of
-`L∞` coefficients, `C²` at `p₀`, with `a p₀` the class of `x`, and let `Q p` and `π p` be the right
-inverse of the realization `L_(a p)` with values `L²`-orthogonal to its kernel and the projection
-onto that kernel along its `L²`-orthogonal complement. Write `Q''` for the derivative at `p₀` along
-`w` of `p ↦ DQ(p) v` and `a''` for that of `p ↦ Da(p) v`. Suppose that at `p₀` the weights
-`exp(c φ)` and `exp(-c φ)` cost at most `kc` and `kn` on the kernel, relative to `‖·‖₂`, that `Q`
-costs at most `qc` and `qn` in the weighted norms at the rates `c` and `-c`, and that the first
-derivatives in every direction `u` cost at most `KQ ‖Da(p₀) u‖∞` for `Q` at the rate `c` and
-`Kπ ‖Da(p₀) u‖∞` for `π` at the rate `-c`. Then
+/-- *The weighted estimate for the second parameter derivative of the orthogonal right inverses.*
+Let {lean}`x` be a smooth plane vortex with the degree-{lean}`m` end framing, let {lean}`a` be a
+family of $`L^\infty` coefficients, $`C^2` at {lean}`p₀`, with {lean}`a p₀` the class of {lean}`x`,
+and let $`Q p` and $`\pi p` be the right inverse of the realization $`L_{a p}` with values
+$`L^2`-orthogonal to its kernel and the projection onto that kernel along its $`L^2`-orthogonal
+complement. Write $`Q''` for the derivative at {lean}`p₀` along {lean}`w` of $`p \mapsto DQ(p) v`
+and $`a''` for that of $`p \mapsto Da(p) v`. Suppose that at {lean}`p₀` the weights
+$`\exp(c \varphi)` and $`\exp(-c \varphi)` cost at most {lean}`kc` and {lean}`kn` on the kernel,
+relative to $`\|\cdot\|_2`, that $`Q` costs at most {lean}`qc` and {lean}`qn` in the weighted norms
+at the rates {lean}`c` and $`-c`, and that the first derivatives in every direction $`u` cost at
+most $`K_Q \|Da(p_0) u\|_\infty` for $`Q` at the rate {lean}`c` and $`K_\pi \|Da(p_0) u\|_\infty`
+for $`\pi` at the rate $`-c`. Then
 
-`‖exp(c φ) Q'' f‖₂ ≤ K (‖a''‖∞ + ‖Da(p₀) v‖∞ ‖Da(p₀) w‖∞) ‖exp(c φ) f‖₂`
+$`\|\exp(c \varphi) Q'' f\|_2 \le K (\|a''\|_\infty + \|Da(p_0) v\|_\infty \|Da(p_0) w\|_\infty) \|\exp(c \varphi) f\|_2`
 
-for every `f ∈ L²`, with the explicit constant `K` of the statement, where `Z` is the zeroth-order
-part of the gauge-fixed operator and either side may be infinite. -/
+for every $`f \in L^2`, with the explicit constant $`K` of the statement, where $`Z` is the
+zeroth-order part of the gauge-fixed operator and either side may be infinite. -/
 theorem eLpNorm_exp_mul_smul_fderiv_fun_fderiv_orthogonalRightInverse_le
     (hφ : AEStronglyMeasurable φ μ⊤) {m : ℕ} {x : ℂ → EuclideanSpace ℝ (Fin 4)}
     (hx : ContDiff ℝ ∞ x) (hsol : ∀ z, equation x z = 0)
@@ -619,21 +645,23 @@ theorem eLpNorm_exp_mul_smul_fderiv_fun_fderiv_orthogonalRightInverse_le
       (add_le_add ((abs_sub _ _).trans (add_le_add (hcomm _ _) (hcomm _ _))) (hcomm _ _))
   · exact ENNReal.coe_mul_le_coe_add_mul_add_mul (by ring) _
 
-/-- **The weighted estimate for the second parameter derivative of the orthogonal kernel
-projections.** Let `x` be a smooth plane vortex with the degree-`m` end framing, let `a` be a family
-of `L∞` coefficients, `C²` at `p₀`, with `a p₀` the class of `x`, and let `π p` be the projection of
-`H¹(ℂ)⁴` onto the kernel of the realization `L_(a p)` along its `L²`-orthogonal complement. Write
-`π''` for the derivative at `p₀` along `w` of `p ↦ Dπ(p) v` and `a''` for that of `p ↦ Da(p) v`.
-Suppose that at `p₀` the weights `exp(c φ)` and `exp(-c φ)` cost at most `kc` and `kn` on the
-kernel, relative to `‖·‖₂`, that the right inverse `Q` with values `L²`-orthogonal to the kernel
-costs at most `qc` and `qn` in the weighted norms at the rates `c` and `-c`, that `π` costs at most
-`kπ` at the rate `c`, and that the first derivatives of `π` in every direction `u` cost at most
-`Kc ‖Da(p₀) u‖∞` and `Kn ‖Da(p₀) u‖∞` at the rates `c` and `-c`. Then
+/-- *The weighted estimate for the second parameter derivative of the orthogonal kernel
+projections.* Let {lean}`x` be a smooth plane vortex with the degree-{lean}`m` end framing, let
+{lean}`a` be a family of $`L^\infty` coefficients, $`C^2` at {lean}`p₀`, with {lean}`a p₀` the class
+of {lean}`x`, and let $`\pi p` be the projection of $`H^1(\mathbb{C})^4` onto the kernel of the
+realization $`L_{a p}` along its $`L^2`-orthogonal complement. Write $`\pi''` for the derivative at
+{lean}`p₀` along {lean}`w` of $`p \mapsto D\pi(p) v` and $`a''` for that of $`p \mapsto Da(p) v`.
+Suppose that at {lean}`p₀` the weights $`\exp(c \varphi)` and $`\exp(-c \varphi)` cost at most
+{lean}`kc` and {lean}`kn` on the kernel, relative to $`\|\cdot\|_2`, that the right inverse $`Q`
+with values $`L^2`-orthogonal to the kernel costs at most {lean}`qc` and {lean}`qn` in the weighted
+norms at the rates {lean}`c` and $`-c`, that $`\pi` costs at most {lean}`kπ` at the rate {lean}`c`,
+and that the first derivatives of $`\pi` in every direction $`u` cost at most
+$`K_c \|Da(p_0) u\|_\infty` and $`K_n \|Da(p_0) u\|_\infty` at the rates {lean}`c` and $`-c`. Then
 
-`‖exp(c φ) π'' e‖₂ ≤ K (‖a''‖∞ + ‖Da(p₀) v‖∞ ‖Da(p₀) w‖∞) ‖exp(c φ) e‖₂`
+$`\|\exp(c \varphi) \pi'' e\|_2 \le K (\|a''\|_\infty + \|Da(p_0) v\|_\infty \|Da(p_0) w\|_\infty) \|\exp(c \varphi) e\|_2`
 
-for every `e ∈ H¹(ℂ)⁴`, with the explicit constant `K` of the statement, where `Z` is the
-zeroth-order part of the gauge-fixed operator and either side may be infinite. -/
+for every $`e \in H^1(\mathbb{C})^4`, with the explicit constant $`K` of the statement, where $`Z`
+is the zeroth-order part of the gauge-fixed operator and either side may be infinite. -/
 theorem eLpNorm_exp_mul_smul_fderiv_fun_fderiv_orthogonalKerProjection_le
     (hφ : AEStronglyMeasurable φ μ⊤) {m : ℕ} {x : ℂ → EuclideanSpace ℝ (Fin 4)}
     (hx : ContDiff ℝ ∞ x) (hsol : ∀ z, equation x z = 0)

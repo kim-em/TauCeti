@@ -14,75 +14,87 @@ import TauCeti.Analysis.SpecialFunctions.Exp.Deriv
 import TauCeti.Analysis.SpecialFunctions.Exp.Shift
 import TauCeti.Analysis.SpecialFunctions.Log.Bounds
 import TauCeti.Analysis.SpecialFunctions.Log.Deriv
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Uniform decay of the derivatives of plane vortices away from their zeros
 
-Let `x` be a smooth plane vortex with the degree-`m` end framing and zero divisor `D`, and write
-`α` for its section, so that `|α|² = 4 (p² + q²)` in the coordinates `x = (b₁, b₂, p, q)`. The
-modulus defect decays exponentially in the distance to the zeros with a constant depending only on
-`m` and the rate: for `0 ≤ c < 1 / 2`, `1 - |α(z)|² ≤ K exp (-c ρ)` whenever every zero is at
-distance at least `ρ` from `z`
-(`TauCeti.Vortex.exists_one_sub_normSq_le_mul_exp_of_forall_le_norm_sub`). This file proves the
-same uniform decay for the derivatives of every order of `log |α|²` and of the defect `1 - |α|²`,
-and, at first order, for the gradient of `|α|²`, the covariant derivative `d_a α` and the energy
-density. By the second vortex equation `*i F_a = (1 - |α|²) / 8`, the derivatives of the defect are
-those of the curvature density. In each case the constants depend only on
-`m` and the rate, not on the vortex or on the position of its zeros, so the estimates hold over
-the whole noncompact space of divisors of degree `m`, for instance for clusters of zeros moving
-apart. For a single vortex and decay in `|z|` instead, these are
-`TauCeti.Vortex.exists_eventually_norm_fderiv_log_normSq_le_mul_exp`,
-`TauCeti.Vortex.exists_norm_fderiv_normSq_le_mul_exp`,
-`TauCeti.Vortex.exists_norm_covariantDerivative_le_mul_exp` and
-`TauCeti.Vortex.exists_energyDensity_le_mul_exp`.
+Let $`x` be a smooth plane vortex with the degree-$`m` end framing and zero divisor $`D`, and write
+$`\alpha` for its section, so that $`|\alpha|^2 = 4 (p^2 + q^2)` in the coordinates
+$`x = (b_1, b_2, p, q)`. The modulus defect decays exponentially in the distance to the zeros with a
+constant depending only on $`m` and the rate: for $`0 \le c < 1 / 2`,
+$`1 - |\alpha(z)|^2 \le K \exp(-c \rho)` whenever every zero is at distance at least $`\rho` from
+$`z` ({name}`TauCeti.Vortex.exists_one_sub_normSq_le_mul_exp_of_forall_le_norm_sub`). This file
+proves the same uniform decay for the derivatives of every order of $`\log |\alpha|^2` and of the
+defect $`1 - |\alpha|^2`, and, at first order, for the gradient of $`|\alpha|^2`, the covariant
+derivative $`d_a \alpha` and the energy density. By the second vortex equation
+$`{*}\, i F_a = (1 - |\alpha|^2) / 8`, the derivatives of the defect are those of the curvature
+density. In each case the constants depend only on $`m` and the rate, not on the vortex or on the
+position of its zeros, so the estimates hold over the whole noncompact space of divisors of degree
+$`m`, for instance for clusters of zeros moving apart. For a single vortex and decay in $`|z|`
+instead, these are {name}`TauCeti.Vortex.exists_eventually_norm_fderiv_log_normSq_le_mul_exp`,
+{name}`TauCeti.Vortex.exists_norm_fderiv_normSq_le_mul_exp`,
+{name}`TauCeti.Vortex.exists_norm_covariantDerivative_le_mul_exp` and
+{name}`TauCeti.Vortex.exists_energyDensity_le_mul_exp`.
 
-The estimates hold at distance at least a fixed `R` from the zeros, with `R` depending only on `m`
-and the rate. Some threshold is needed for `log |α|²`, which tends to `-∞` at a zero.
+The estimates hold at distance at least a fixed $`R` from the zeros, with $`R` depending only on
+$`m` and the rate. Some threshold is needed for $`\log |\alpha|^2`, which tends to $`-\infty` at a
+zero.
 
-The argument is local. At distance at least `L = √(2 m (16 m + 1))` from the zeros, `|α|² > 1 / 2`
-(`TauCeti.Vortex.one_sub_lt_normSq_of_forall_le_norm_sub`). Let `z` be at distance `ρ ≥ L + 3`
-from the zeros. On the closed disc of radius `3` about `z`, the function `ℓ = log |α|²` is then
-smooth (`TauCeti.Vortex.contDiffAt_log_normSq_of_equation_eq_zero`) and solves
-`Δ ℓ = (|α|² - 1) / 4` (`TauCeti.Vortex.laplacian_log_normSq_of_equation_eq_zero`). There
-`|ℓ| ≤ 2 (1 - |α|²)` (`Real.abs_log_le_two_mul_one_sub`), and every point is at distance at least
-`ρ - 3` from the zeros, so both `ℓ` and `Δ ℓ` are at most a constant times `exp (-c (ρ - 3))`.
-The interior estimate for Poisson's equation, applied to the components of `Dⁿ ℓ`
-(`TauCeti.norm_iteratedFDeriv_succ_le_of_norm_iteratedFDeriv_laplacian_le`), bounds `Dⁿ⁺¹ ℓ (z)`
-by `Dⁿ ℓ` and `Dⁿ (Δ ℓ)` on the disc. Near the disc `Δ ℓ = (exp ℓ - 1) / 4`, so for `n ≥ 1` the
-Faà di Bruno bound for `exp ℓ` (`ContDiffAt.norm_iteratedFDeriv_exp_comp_le`) controls `Dⁿ (Δ ℓ)`
-by the derivatives of `ℓ` of orders `1` to `n`, and for `n = 0` it is the defect. By induction on
-the order, every derivative of `ℓ` is at most a constant times `exp (-c ρ)` at distance at least
-`L + 3 n` from the zeros. The derivatives of the defect `1 - |α|² = 1 - exp ℓ` follow by the same
-Faà di Bruno bound. Since `∇ |α|² = |α|² ∇ ℓ` and `|α|² ≤ 1`, the first-order bound holds for the
-gradient of `|α|²`, and where `|α|² ≥ 1 / 2` it controls the covariant derivative
-(`TauCeti.Vortex.norm_covariantDerivative_one_le_norm_fderiv_normSq`).
+The argument is local. At distance at least $`L = \sqrt{2 m (16 m + 1)}` from the zeros,
+$`|\alpha|^2 > 1 / 2` ({name}`TauCeti.Vortex.one_sub_lt_normSq_of_forall_le_norm_sub`). Let $`z` be
+at distance $`\rho \ge L + 3` from the zeros. On the closed disc of radius $`3` about $`z`, the
+function $`\ell = \log |\alpha|^2` is then smooth
+({name}`TauCeti.Vortex.contDiffAt_log_normSq_of_equation_eq_zero`) and solves
+$`\Delta \ell = (|\alpha|^2 - 1) / 4`
+({name}`TauCeti.Vortex.laplacian_log_normSq_of_equation_eq_zero`). There
+$`|\ell| \le 2 (1 - |\alpha|^2)` ({name}`Real.abs_log_le_two_mul_one_sub`), and every point is at
+distance at least $`\rho - 3` from the zeros, so both $`\mathcal{l}` and $`\Delta \mathcal{l}` are
+at most a constant times $`\exp (-c (\rho - 3))`. The interior estimate for Poisson's equation,
+applied to the components of $`D^n \mathcal{l}`
+({name}`TauCeti.norm_iteratedFDeriv_succ_le_of_norm_iteratedFDeriv_laplacian_le`), bounds
+$`D^{n+1} \mathcal{l} (z)` by $`D^n \mathcal{l}` and $`D^n (\Delta \ell)` on the disc. Near the disc
+$`\Delta \mathcal{l} = (\exp \mathcal{l} - 1) / 4`, so for $`n \ge 1` the Faà di Bruno bound for
+$`\exp \mathcal{l}` ({name}`ContDiffAt.norm_iteratedFDeriv_exp_comp_le`) controls
+$`D^n (\Delta \ell)` by the derivatives of $`\mathcal{l}` of orders $`1` to $`n`, and for $`n = 0`
+it is the defect. By induction on the order, every derivative of $`\mathcal{l}` is at most a
+constant times $`\exp(-c(\rho))` at distance at least $`L + 3 n` from the zeros. The derivatives of
+the defect $`1 - |\alpha|^2 = 1 - \exp \ell` follow by the same Faà di Bruno bound. Since
+$`\nabla |\alpha|^2 = |\alpha|^2 \nabla \ell` and $`|\alpha|^2 \le 1`, the first-order bound holds
+for the gradient of $`|\alpha|^2`, and where $`|\alpha|^2 \ge 1 / 2` it controls the covariant
+derivative ({name}`TauCeti.Vortex.norm_covariantDerivative_one_le_norm_fderiv_normSq`).
 
 ## Main results
 
-All in the namespace `TauCeti.Vortex`, for a degree `m` and a rate `0 ≤ c < 1 / 2`, with constants
-`K` and `R` depending only on `m` and `c`, at every point at distance at least `ρ ≥ R` from every
-zero:
+All in the namespace TauCeti.Vortex, for a degree $`m` and a rate $`0 \le c < 1 / 2`, with
+constants $`K` and $`R` depending only on $`m` and $`c`, at every point at distance at least
+$`\rho \ge R` from every zero:
 
-* `exists_norm_iteratedFDeriv_log_normSq_le_mul_exp_of_forall_le_norm_sub`: for every order `n`,
-  `‖Dⁿ log |α|²‖ ≤ K exp (-c ρ)`, with `K` and `R` depending also on `n`; the case `n = 1` is
-  `exists_norm_fderiv_log_normSq_le_mul_exp_of_forall_le_norm_sub`.
-* `exists_forall_le_norm_iteratedFDeriv_log_normSq_le_mul_exp`: the same bound for all orders
-  `j ≤ n` at once.
-* `exists_norm_iteratedFDeriv_one_sub_normSq_le_mul_exp_of_forall_le_norm_sub`: for every order
-  `n`, `‖Dⁿ (1 - |α|²)‖ ≤ K exp (-c ρ)`.
-* `exists_norm_fderiv_normSq_le_mul_exp_of_forall_le_norm_sub`: `|∇ |α|²| ≤ K exp (-c ρ)`.
-* `exists_norm_covariantDerivative_le_mul_exp_of_forall_le_norm_sub`:
-  `|d_a α (v)| ≤ K |v| exp (-c ρ)`.
-* `exists_energyDensity_le_mul_exp_of_forall_le_norm_sub`: the energy density
-  `|F_a|² + |d_a α|² + (1 - |α|²)²` is at most `K exp (-c ρ)`, here for every rate `0 ≤ c < 1`.
+* {forward (full := TauCeti.Vortex.exists_norm_iteratedFDeriv_log_normSq_le_mul_exp_of_forall_le_norm_sub)}`exists_norm_iteratedFDeriv_log_normSq_le_mul_exp_of_forall_le_norm_sub`:
+  for every order $`n`, $`\|D^n \log |\alpha|^2\| \le K \exp(-c \rho)`, with $`K` and $`R` depending
+  also on $`n`; the case $`n = 1` is
+  {forward (full := TauCeti.Vortex.exists_norm_fderiv_log_normSq_le_mul_exp_of_forall_le_norm_sub)}`exists_norm_fderiv_log_normSq_le_mul_exp_of_forall_le_norm_sub`.
+* {forward (full := TauCeti.Vortex.exists_forall_le_norm_iteratedFDeriv_log_normSq_le_mul_exp)}`exists_forall_le_norm_iteratedFDeriv_log_normSq_le_mul_exp`:
+  the same bound for all orders $`j \le n` at once.
+* {forward (full := TauCeti.Vortex.exists_norm_iteratedFDeriv_one_sub_normSq_le_mul_exp_of_forall_le_norm_sub)}`exists_norm_iteratedFDeriv_one_sub_normSq_le_mul_exp_of_forall_le_norm_sub`:
+  for every order $`n`, $`\|D^n (1 - |\alpha|^2)\| \le K \exp(-c \rho)`.
+* {forward (full := TauCeti.Vortex.exists_norm_fderiv_normSq_le_mul_exp_of_forall_le_norm_sub)}`exists_norm_fderiv_normSq_le_mul_exp_of_forall_le_norm_sub`:
+  $`|\nabla |\alpha|^2| \le K \exp(-c \rho)`.
+* {forward (full := TauCeti.Vortex.exists_norm_covariantDerivative_le_mul_exp_of_forall_le_norm_sub)}`exists_norm_covariantDerivative_le_mul_exp_of_forall_le_norm_sub`:
+  $`|d_a \alpha (v)| \le K |v| \exp (-c \rho)`.
+* {forward (full := TauCeti.Vortex.exists_energyDensity_le_mul_exp_of_forall_le_norm_sub)}`exists_energyDensity_le_mul_exp_of_forall_le_norm_sub`:
+  the energy density $`|F_a|^2 + |d_a \alpha|^2 + (1 - |\alpha|^2)^2` is at most $`K \exp(-c \rho)`,
+  here for every rate $`0 \le c < 1`.
 
 ## References
 
-* A. Jaffe and C. H. Taubes, *Vortices and Monopoles*, Progress in Physics 2, Birkhäuser, 1980,
+* A. Jaffe and C. H. Taubes, _Vortices and Monopoles_, Progress in Physics 2, Birkhäuser, 1980,
   Chapter III.
-* C. H. Taubes, *Arbitrary N-vortex solutions to the first order Ginzburg–Landau equations*,
+* C. H. Taubes, _Arbitrary N-vortex solutions to the first order Ginzburg–Landau equations_,
   Comm. Math. Phys. 72 (1980), 277–292.
-* D. Gilbarg, N. S. Trudinger, *Elliptic Partial Differential Equations of Second Order*,
+* D. Gilbarg, N. S. Trudinger, _Elliptic Partial Differential Equations of Second Order_,
   Section 3.4 and Theorem 4.6.
 -/
 
@@ -95,8 +107,8 @@ namespace TauCeti.Vortex
 open Complex Filter Metric Topology InnerProductSpace Laplacian
 open scoped ContDiff
 
-/-- At distance at least `√(2 m (16 m + 1))` from every zero, `|α|² > 1 / 2`: the case `δ = 1 / 2`
-of `TauCeti.Vortex.one_sub_lt_normSq_of_forall_le_norm_sub`. -/
+/-- At distance at least $`\sqrt{2 m (16 m + 1)}` from every zero, $`|\alpha|^2 > 1 / 2`: the case
+$`\delta = 1 / 2` of {name}`TauCeti.Vortex.one_sub_lt_normSq_of_forall_le_norm_sub`. -/
 private theorem half_lt_normSq_of_forall_le_norm_sub {x : ℂ → EuclideanSpace ℝ (Fin 4)}
     (hx : ContDiff ℝ ∞ x) (hsol : ∀ z, equation x z = 0) {m : ℕ}
     (hframe : Tendsto (fun z ↦ sectionValue x z * ((z / (‖z‖ : ℂ)) ^ m)⁻¹) (cocompact ℂ) (𝓝 1))
@@ -107,7 +119,7 @@ private theorem half_lt_normSq_of_forall_le_norm_sub {x : ℂ → EuclideanSpace
     (by norm_num : (0 : ℝ) < 1 / 2) hz
   linarith
 
-/-- At distance at least `√(2 m (16 m + 1))` from every zero, the section does not vanish. -/
+/-- At distance at least $`\sqrt{2 m (16 m + 1)}` from every zero, the section does not vanish. -/
 private theorem normSq_ne_zero_of_forall_le_norm_sub {x : ℂ → EuclideanSpace ℝ (Fin 4)}
     (hx : ContDiff ℝ ∞ x) (hsol : ∀ z, equation x z = 0) {m : ℕ}
     (hframe : Tendsto (fun z ↦ sectionValue x z * ((z / (‖z‖ : ℂ)) ^ m)⁻¹) (cocompact ℂ) (𝓝 1))
@@ -118,7 +130,7 @@ private theorem normSq_ne_zero_of_forall_le_norm_sub {x : ℂ → EuclideanSpace
   rw [h0, mul_zero] at this
   norm_num at this
 
-/-- Where the section does not vanish, `|α|² = 4 (p² + q²)` is positive. -/
+/-- Where the section does not vanish, $`|\alpha|^2 = 4 (p^2 + q^2)` is positive. -/
 private theorem normSq_pos_of_ne_zero {x : ℂ → EuclideanSpace ℝ (Fin 4)} {w : ℂ}
     (hw : x w 2 ^ 2 + x w 3 ^ 2 ≠ 0) : 0 < 4 * (x w 2 ^ 2 + x w 3 ^ 2) :=
   mul_pos (by norm_num) ((by positivity : (0 : ℝ) ≤ x w 2 ^ 2 + x w 3 ^ 2).lt_of_ne' hw)
@@ -129,7 +141,7 @@ private theorem isOpen_normSq_ne_zero {x : ℂ → EuclideanSpace ℝ (Fin 4)} (
   isOpen_ne_fun ((((contDiff_piLp 2).1 hx 2).continuous.pow 2).add
     (((contDiff_piLp 2).1 hx 3).continuous.pow 2)) continuous_const
 
-/-- `log |α|²` is smooth where the section of a smooth vortex does not vanish. -/
+/-- $`\log |\alpha|^2` is smooth where the section of a smooth vortex does not vanish. -/
 private theorem contDiffOn_log_normSq {x : ℂ → EuclideanSpace ℝ (Fin 4)} (hx : ContDiff ℝ ∞ x)
     (hsol : ∀ z, equation x z = 0) :
     ContDiffOn ℝ ∞ (fun w ↦ Real.log (4 * (x w 2 ^ 2 + x w 3 ^ 2)))
@@ -139,8 +151,8 @@ private theorem contDiffOn_log_normSq {x : ℂ → EuclideanSpace ℝ (Fin 4)} (
     (((contDiff_piLp 2).1 hx 3).of_le (by simp)).contDiffAt hw
     (Eventually.of_forall hsol)).contDiffWithinAt
 
-/-- Near a point where the section of a smooth vortex does not vanish, the Laplacian of `log |α|²`
-is `exp (log |α|²) / 4 - 1 / 4`. -/
+/-- Near a point where the section of a smooth vortex does not vanish, the Laplacian of
+$`\log |\alpha|^2` is $`\exp(\log |\alpha|^2) / 4 - 1 / 4`. -/
 private theorem laplacian_log_normSq_eventuallyEq_exp {x : ℂ → EuclideanSpace ℝ (Fin 4)}
     (hx : ContDiff ℝ ∞ x) (hsol : ∀ z, equation x z = 0) {y : ℂ}
     (hy : x y 2 ^ 2 + x y 3 ^ 2 ≠ 0) :
@@ -154,10 +166,11 @@ private theorem laplacian_log_normSq_eventuallyEq_exp {x : ℂ → EuclideanSpac
   ring
 
 open scoped Nat in
-/-- At a point `y` where the section of a smooth vortex does not vanish, let `f` agree near `y`
-with `a exp (log |α|²) + b`, that is with `a |α|² + b`. If the derivatives of `log |α|²` of orders
-`1` to `n` have norm at most `K E` at `y`, with `0 ≤ E ≤ 1`, then the derivative of order `n ≥ 1`
-of `f` at `y` has norm at most `|a| n! max 1 K ^ n E`. -/
+/-- At a point {lean}`y` where the section of a smooth vortex does not vanish, let {lean}`f` agree
+near {lean}`y` with $`a \exp(\log |\alpha|^2) + b`, that is with $`a |\alpha|^2 + b`. If the
+derivatives of $`\log |\alpha|^2` of orders $`1` to {lean}`n` have norm at most $`K E` at {lean}`y`,
+with $`0 \le E \le 1`, then the derivative of order $`n \ge 1` of {lean}`f` at {lean}`y` has norm at
+most $`|a| n! \max 1 K^n E`. -/
 private theorem norm_iteratedFDeriv_le_of_eventuallyEq_smul_exp_log_normSq_add
     {x : ℂ → EuclideanSpace ℝ (Fin 4)} (hx : ContDiff ℝ ∞ x) (hsol : ∀ z, equation x z = 0)
     {y : ℂ} (hy : x y 2 ^ 2 + x y 3 ^ 2 ≠ 0) (hs₁ : 4 * (x y 2 ^ 2 + x y 3 ^ 2) ≤ 1) {n : ℕ}
@@ -190,10 +203,11 @@ private theorem norm_iteratedFDeriv_le_of_eventuallyEq_smul_exp_log_normSq_add
     _ = _ := by ring
 
 open scoped Nat in
-/-- At a point where the section of a smooth vortex does not vanish, the derivative of order `n`
-of `Δ log |α|² = (|α|² - 1) / 4` has norm at most `(K₀ + n! max 1 K ^ n) E / 4` when the
-derivatives of `log |α|²` of order at most `n` have norm at most `K E` and the defect `1 - |α|²`
-is at most `K₀ E`, with `0 ≤ E ≤ 1`. -/
+/-- At a point where the section of a smooth vortex does not vanish, the derivative of order
+{lean}`n` of $`\Delta \log |\alpha|^2 = (|\alpha|^2 - 1) / 4` has norm at most
+$`(K_0 + n! \max 1 K^n) E / 4` when the derivatives of $`\log |\alpha|^2` of order at most {lean}`n`
+have norm at most $`K E` and the defect $`1 - |\alpha|^2` is at most $`K_0 E`, with
+$`0 \le E \le 1`. -/
 private theorem norm_iteratedFDeriv_laplacian_log_normSq_le {x : ℂ → EuclideanSpace ℝ (Fin 4)}
     (hx : ContDiff ℝ ∞ x) (hsol : ∀ z, equation x z = 0) {y : ℂ}
     (hy : x y 2 ^ 2 + x y 3 ^ 2 ≠ 0) (hs₁ : 4 * (x y 2 ^ 2 + x y 3 ^ 2) ≤ 1) {n : ℕ}
@@ -218,12 +232,13 @@ private theorem norm_iteratedFDeriv_laplacian_log_normSq_le {x : ℂ → Euclide
     nlinarith
 
 open scoped Nat in
-/-- The induction step for the derivatives of `log |α|²`. Let `x` be a smooth vortex with the
-degree-`m` end framing, let `R ≥ √(2 m (16 m + 1))`, and suppose that at every point at distance at
-least `ρ' ≥ R` from the zeros the derivatives of `log |α|²` of order at most `n` have norm at most
-`K exp (-c ρ')`, while the defect `1 - |α|²` is at most `K₀ exp (-c ρ')` wherever the distance is
-at least `ρ'`. Then at distance at least `ρ ≥ R + 3` the derivative of order `n + 1` has norm at
-most `exp (3 c) (8 K + 340 (K₀ + n! max 1 K ^ n) / 4) exp (-c ρ)`. -/
+/-- The induction step for the derivatives of $`\log |\alpha|^2`. Let {lean}`x` be a smooth vortex
+with the degree-{lean}`m` end framing, let $`R \ge \sqrt{2 m (16 m + 1)}`, and suppose that at every
+point at distance at least $`\rho' \ge R` from the zeros the derivatives of $`\log |\alpha|^2` of
+order at most {lean}`n` have norm at most $`K \exp(-c \rho')`, while the defect $`1 - |\alpha|^2` is
+at most $`K_0 \exp(-c \rho')` wherever the distance is at least $`\rho'`. Then at distance at least
+$`\rho \ge R + 3` the derivative of order $`n + 1` has norm at most
+$`\exp(3 c) (8 K + 340 (K_0 + n! \max(1, K)^n) / 4) \exp(-c \rho)`. -/
 private theorem norm_iteratedFDeriv_succ_log_normSq_le {x : ℂ → EuclideanSpace ℝ (Fin 4)}
     (hx : ContDiff ℝ ∞ x) (hsol : ∀ z, equation x z = 0) {m : ℕ}
     (hframe : Tendsto (fun z ↦ sectionValue x z * ((z / (‖z‖ : ℂ)) ^ m)⁻¹) (cocompact ℂ) (𝓝 1))
@@ -273,10 +288,11 @@ private theorem norm_iteratedFDeriv_succ_log_normSq_le {x : ℂ → EuclideanSpa
       ring
 
 open scoped Nat in
-/-- **Uniform decay of the derivatives of `log |α|²` up to order `n`.** One pair of constants
-`K ≥ 0` and `R` bounds `‖Dʲ log |α|²‖ ≤ K exp (-c ρ)` for every order `j ≤ n`, at every point at
-distance at least `ρ ≥ R` from the zeros of a smooth plane vortex with the degree-`m` end framing.
-The radius `R` is at least the threshold `√(2 m (16 m + 1))` beyond which `|α|² > 1 / 2`. -/
+/-- *Uniform decay of the derivatives of $`\log |\alpha|^2` up to order {lean}`n`.* One pair of
+constants $`K \ge 0` and $`R` bounds $`\|D^j \log |\alpha|^2\| \le K \exp(-c \rho)` for every order
+$`j \le n`, at every point at distance at least $`\rho \ge R` from the zeros of a smooth plane
+vortex with the degree-{lean}`m` end framing. The radius $`R` is at least the threshold
+$`\sqrt{2 m (16 m + 1)}` beyond which $`|\alpha|^2 > 1 / 2`. -/
 theorem exists_forall_le_norm_iteratedFDeriv_log_normSq_le_mul_exp (m n : ℕ) {c : ℝ}
     (hc₀ : 0 ≤ c) (hc : c < 1 / 2) :
     ∃ K R, 0 ≤ K ∧ Real.sqrt (m * (16 * m + 1) / (1 / 2)) ≤ R ∧
@@ -309,10 +325,11 @@ theorem exists_forall_le_norm_iteratedFDeriv_log_normSq_le_mul_exp (m n : ℕ) {
         (hdef x D hx hsol hframe hD) (h x D hx hsol hframe hD)).trans
         (mul_le_mul_of_nonneg_right (le_max_right _ _) (Real.exp_pos _).le)
 
-/-- **Uniform exponential decay of all derivatives of `log |α|²` away from the zeros.** For every
-degree `m`, order `n` and rate `0 ≤ c < 1 / 2` there are constants `K ≥ 0` and `R` such that every
-smooth plane vortex with the degree-`m` end framing and zero divisor `D` satisfies
-`‖Dⁿ log |α|²‖ ≤ K exp (-c ρ)` at every point whose distance to every zero is at least `ρ ≥ R`. -/
+/-- *Uniform exponential decay of all derivatives of $`\log |\alpha|^2` away from the zeros.* For
+every degree {lean}`m`, order {lean}`n` and rate $`0 \le c < 1 / 2` there are constants $`K \ge 0`
+and $`R` such that every smooth plane vortex with the degree-{lean}`m` end framing and zero divisor
+$`D` satisfies $`\|D^n \log |\alpha|^2\| \le K \exp(-c \rho)` at every point whose distance to every
+zero is at least $`\rho \ge R`. -/
 theorem exists_norm_iteratedFDeriv_log_normSq_le_mul_exp_of_forall_le_norm_sub (m n : ℕ) {c : ℝ}
     (hc₀ : 0 ≤ c) (hc : c < 1 / 2) :
     ∃ K R, 0 ≤ K ∧ ∀ (x : ℂ → EuclideanSpace ℝ (Fin 4)) (D : Multiset ℂ), ContDiff ℝ ∞ x →
@@ -327,12 +344,13 @@ theorem exists_norm_iteratedFDeriv_log_normSq_le_mul_exp_of_forall_le_norm_sub (
     h x D hx hsol hframe hD z ρ hR hρ n le_rfl⟩
 
 open scoped Nat in
-/-- **Uniform exponential decay of all derivatives of the modulus defect away from the zeros.** For
-every degree `m`, order `n` and rate `0 ≤ c < 1 / 2` there are constants `K ≥ 0` and `R` such that
-every smooth plane vortex with the degree-`m` end framing and zero divisor `D` satisfies
-`‖Dⁿ (1 - |α|²)‖ ≤ K exp (-c ρ)` at every point whose distance to every zero is at least
-`ρ ≥ R`. By the second vortex equation `*i F_a = (1 - |α|²) / 8`, these are also the bounds on
-the derivatives of the curvature density. -/
+/-- *Uniform exponential decay of all derivatives of the modulus defect away from the zeros.* For
+every degree {lean}`m`, order {lean}`n` and rate $`0 \le c < 1 / 2` there are constants $`K \ge 0`
+and $`R` such that every smooth plane vortex with the degree-{lean}`m` end framing and zero divisor
+$`D` satisfies $`\|D^n (1 - |\alpha|^2)\| \le K \exp(-c \rho)` at every point whose distance to
+every zero is at least $`\rho \ge R`. By the second vortex equation
+$`{*}\, i F_a = (1 - |\alpha|^2) / 8`, these are also the bounds on the derivatives of the curvature
+density. -/
 theorem exists_norm_iteratedFDeriv_one_sub_normSq_le_mul_exp_of_forall_le_norm_sub (m n : ℕ)
     {c : ℝ} (hc₀ : 0 ≤ c) (hc : c < 1 / 2) :
     ∃ K R, 0 ≤ K ∧ ∀ (x : ℂ → EuclideanSpace ℝ (Fin 4)) (D : Multiset ℂ), ContDiff ℝ ∞ x →
@@ -370,12 +388,12 @@ theorem exists_norm_iteratedFDeriv_one_sub_normSq_le_mul_exp_of_forall_le_norm_s
     fun i _ hi ↦ h x D hx hsol hframe hD z ρ hR hρ i hi
   rwa [abs_neg, abs_one, one_mul] at hB
 
-/-- **Uniform exponential decay of the gradient of `log |α|²` away from the zeros.** For every
-degree `m` and rate `0 ≤ c < 1 / 2` there are constants `K ≥ 0` and `R` such that every smooth plane
-vortex with the degree-`m` end framing and zero divisor `D` satisfies
-`|∇ log |α|²| ≤ K exp (-c ρ)` at every point whose distance to every zero is at least `ρ ≥ R`. This
-is the case `n = 1` of
-`TauCeti.Vortex.exists_norm_iteratedFDeriv_log_normSq_le_mul_exp_of_forall_le_norm_sub`. -/
+/-- *Uniform exponential decay of the gradient of $`\log |\alpha|^2` away from the zeros.* For every
+degree {lean}`m` and rate $`0 \le c < 1 / 2` there are constants $`K \ge 0` and $`R` such that every
+smooth plane vortex with the degree-{lean}`m` end framing and zero divisor $`D` satisfies
+$`|\nabla \log |\alpha|^2| \le K \exp(-c \rho)` at every point whose distance to every zero is at
+least $`\rho \ge R`. This is the case $`n = 1` of
+{name}`TauCeti.Vortex.exists_norm_iteratedFDeriv_log_normSq_le_mul_exp_of_forall_le_norm_sub`. -/
 theorem exists_norm_fderiv_log_normSq_le_mul_exp_of_forall_le_norm_sub (m : ℕ) {c : ℝ}
     (hc₀ : 0 ≤ c) (hc : c < 1 / 2) :
     ∃ K R, 0 ≤ K ∧ ∀ (x : ℂ → EuclideanSpace ℝ (Fin 4)) (D : Multiset ℂ), ContDiff ℝ ∞ x →
@@ -390,10 +408,11 @@ theorem exists_norm_fderiv_log_normSq_le_mul_exp_of_forall_le_norm_sub (m : ℕ)
   exact ⟨K, R, hK, fun x D hx hsol hframe hD z ρ hR hρ ↦ by
     simpa only [norm_iteratedFDeriv_one] using h x D hx hsol hframe hD z ρ hR hρ⟩
 
-/-- **Uniform exponential decay of the gradient of `|α|²` away from the zeros.** For every degree
-`m` and rate `0 ≤ c < 1 / 2` there are constants `K ≥ 0` and `R` such that every smooth plane vortex
-with the degree-`m` end framing and zero divisor `D` satisfies `|∇ |α|²| ≤ K exp (-c ρ)` at every
-point whose distance to every zero is at least `ρ ≥ R`. -/
+/-- *Uniform exponential decay of the gradient of $`|\alpha|^2` away from the zeros.* For every
+degree {lean}`m` and rate $`0 \le c < 1 / 2` there are constants $`K \ge 0` and $`R` such that every
+smooth plane vortex with the degree-{lean}`m` end framing and zero divisor $`D` satisfies
+$`|\nabla |\alpha|^2| \le K \exp(-c \rho)` at every point whose distance to every zero is at least
+$`\rho \ge R`. -/
 theorem exists_norm_fderiv_normSq_le_mul_exp_of_forall_le_norm_sub (m : ℕ) {c : ℝ}
     (hc₀ : 0 ≤ c) (hc : c < 1 / 2) :
     ∃ K R, 0 ≤ K ∧ ∀ (x : ℂ → EuclideanSpace ℝ (Fin 4)) (D : Multiset ℂ), ContDiff ℝ ∞ x →
@@ -416,10 +435,11 @@ theorem exists_norm_fderiv_normSq_le_mul_exp_of_forall_le_norm_sub (m : ℕ) {c 
     (by rwa [abs_of_pos hpos₀])).trans
     (hK x D hx hsol hframe hD z ρ ((le_max_left R L).trans hR) hρ)
 
-/-- **Uniform exponential decay of the covariant derivative of plane vortices away from the
-zeros.** For every degree `m` and rate `0 ≤ c < 1 / 2` there are constants `K ≥ 0` and `R` such that
-every smooth plane vortex with the degree-`m` end framing and zero divisor `D` satisfies
-`|d_a α (v)| ≤ K |v| exp (-c ρ)` at every point whose distance to every zero is at least `ρ ≥ R`. -/
+/-- *Uniform exponential decay of the covariant derivative of plane vortices away from the zeros.*
+For every degree {lean}`m` and rate $`0 \le c < 1 / 2` there are constants $`K \ge 0` and $`R` such
+that every smooth plane vortex with the degree-{lean}`m` end framing and zero divisor $`D` satisfies
+$`|d_a \alpha (v)| \le K |v| \exp (-c \rho)` at every point whose distance to every zero is at least
+$`\rho \ge R`. -/
 theorem exists_norm_covariantDerivative_le_mul_exp_of_forall_le_norm_sub (m : ℕ) {c : ℝ}
     (hc₀ : 0 ≤ c) (hc : c < 1 / 2) :
     ∃ K R, 0 ≤ K ∧ ∀ (x : ℂ → EuclideanSpace ℝ (Fin 4)) (D : Multiset ℂ), ContDiff ℝ ∞ x →
@@ -444,11 +464,11 @@ theorem exists_norm_covariantDerivative_le_mul_exp_of_forall_le_norm_sub (m : �
     (by simp [hsol z]) (by simp [hsol z]) hhalf).trans
     (hK x D hx hsol hframe hD z ρ ((le_max_left R L).trans hR) hρ)) (norm_nonneg v)
 
-/-- **Uniform exponential decay of the energy density of plane vortices away from the zeros.** For
-every degree `m` and rate `0 ≤ c < 1` there are constants `K ≥ 0` and `R` such that every smooth
-plane vortex with the degree-`m` end framing and zero divisor `D` has energy density
-`|F_a|² + |d_a α|² + (1 - |α|²)²` at most `K exp (-c ρ)` at every point whose distance to every zero
-is at least `ρ ≥ R`. -/
+/-- *Uniform exponential decay of the energy density of plane vortices away from the zeros.* For
+every degree {lean}`m` and rate $`0 \le c < 1` there are constants $`K \ge 0` and $`R` such that
+every smooth plane vortex with the degree-{lean}`m` end framing and zero divisor $`D` has energy
+density $`|F_a|^2 + |d_a \alpha|^2 + (1 - |\alpha|^2)^2` at most $`K \exp(-c \rho)` at every point
+whose distance to every zero is at least $`\rho \ge R`. -/
 theorem exists_energyDensity_le_mul_exp_of_forall_le_norm_sub (m : ℕ) {c : ℝ} (hc₀ : 0 ≤ c)
     (hc : c < 1) :
     ∃ K R, 0 ≤ K ∧ ∀ (x : ℂ → EuclideanSpace ℝ (Fin 4)) (D : Multiset ℂ), ContDiff ℝ ∞ x →

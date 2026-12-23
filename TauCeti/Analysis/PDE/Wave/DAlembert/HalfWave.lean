@@ -10,61 +10,66 @@ public import TauCeti.Analysis.PDE.Wave.HalfWave
 public import TauCeti.MeasureTheory.Function.Lp.Translation
 import Mathlib.Analysis.Calculus.BumpFunction.FiniteDimension
 import TauCeti.Analysis.Fourier.LpSpace
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The half-wave propagators on the line
 
-On the real line, `D = √(-Δ)` has the symbol `2π |ξ|`, and the half-wave propagator
-`W₊(t) = exp(itD)` (`TauCeti.halfWavePropagator`) is the `L²` Fourier multiplier with symbol
-`exp(2πi t |ξ|)`. This symbol is `exp(2πi t ξ)` at the positive frequencies, the symbol of the
-translation `f ↦ f (· + t)`, and `exp(-2πi t ξ)` at the negative ones, the symbol of
-`f ↦ f (· - t)`. So `W₊(t)` is not a translation, but it translates the positive and the negative
-frequencies of `f` in opposite directions. With the Riesz projection `P₊`
-(`TauCeti.rieszProjection`), which keeps the positive frequencies, and `P₋ = 1 - P₊`, this is
-d'Alembert's formula for the half-wave equation `∂ₜu = iDu`
-(`TauCeti.halfWavePropagator_real_apply`):
+On the real line, $`D = \sqrt{-\Delta}` has the symbol $`2\pi |\xi|`, and the half-wave propagator
+$`W_+(t) = \exp(itD)` ({name}`TauCeti.halfWavePropagator`) is the $`L^2` Fourier multiplier with
+symbol $`\exp(2\pi i t |\xi|)`. This symbol is $`\exp(2\pi i t \xi)` at the positive frequencies,
+the symbol of the translation $`f \mapsto f (\cdot + t)`, and $`\exp(-2\pi i t \xi)` at the negative
+ones, the symbol of $`f \mapsto f (\cdot - t)`. So $`W_+(t)` is not a translation, but it translates
+the positive and the negative frequencies of $`f` in opposite directions. With the Riesz projection
+$`P_+` ({name}`TauCeti.rieszProjection`), which keeps the positive frequencies, and
+$`P_- = 1 - P_+`, this is d'Alembert's formula for the half-wave equation $`\partial_t u = iDu`
+({forward}`TauCeti.halfWavePropagator_real_apply`):
 
-`W₊(t) f = (P₊ f)(· + t) + (P₋ f)(· - t)`.
+$`W_+(t) f = (P_+ f)(\cdot + t) + (P_- f)(\cdot - t)`.
 
-Since `W₋(t) = W₊(-t)` (`TauCeti.halfWavePropagator_neg`), the backward propagator moves the two
-halves the other way. On data with only positive, or only negative, frequencies the propagator is
-a translation (`TauCeti.halfWavePropagator_real_apply_of_rieszProjection_eq_self`,
-`TauCeti.halfWavePropagator_real_apply_of_rieszProjection_eq_zero`), so it preserves every `Lᵖ`
-norm, including `p = ∞`: such data do not disperse at all
-(`TauCeti.eLpNorm_halfWavePropagator_real_of_rieszProjection_eq_self`,
-`TauCeti.eLpNorm_halfWavePropagator_real_of_rieszProjection_eq_zero`).
+Since $`W_-(t) = W_+(-t)` ({name}`TauCeti.halfWavePropagator_neg`), the backward propagator moves
+the two halves the other way. On data with only positive, or only negative, frequencies the
+propagator is a translation
+({forward}`TauCeti.halfWavePropagator_real_apply_of_rieszProjection_eq_self`,
+{forward}`TauCeti.halfWavePropagator_real_apply_of_rieszProjection_eq_zero`), so it preserves every
+$`L^p` norm, including $`p = \infty`: such data do not disperse at all
+({forward}`TauCeti.eLpNorm_halfWavePropagator_real_of_rieszProjection_eq_self`,
+{forward}`TauCeti.eLpNorm_halfWavePropagator_real_of_rieszProjection_eq_zero`).
 
-Consequently the dispersive estimate of the wave equation in dimension `n`,
-`‖W₊(t) T f‖_∞ ≤ C (1 + |t|)^(-(n - 1)/2) ‖f‖₁` for a frequency localization `T`
-(`TauCeti.exists_eLpNorm_halfWavePropagator_fourierMultiplierCLM_le`), has the optimal exponent
-`(n - 1)/2 = 0` on the line: for every nonzero `L²` Fourier multiplier `T`, in particular for the
-Littlewood–Paley pieces, some integrable `f` has `T f ≠ 0` and `‖W₊(t) T f‖_p = ‖T f‖_p` for every
-time `t` and every `p`
-(`TauCeti.exists_integrable_fourierMultiplierCLM_ne_zero_and_eLpNorm_halfWavePropagator_eq`),
-and no decay `C (1 + |t|)^(-ε) ‖f‖₁` with `ε > 0` holds
-(`TauCeti.not_exists_eLpNorm_halfWavePropagator_fourierMultiplierCLM_real_le`). The
+Consequently the dispersive estimate of the wave equation in dimension $`n`,
+$`\|W_+(t) T f\|_\infty \le C (1 + |t|)^{-(n - 1)/2} \|f\|_1` for a frequency localization $`T`
+({name (scope := "TauCeti.Analysis.PDE.Wave.Dispersive")}`TauCeti.exists_eLpNorm_halfWavePropagator_fourierMultiplierCLM_le`),
+has the optimal exponent $`(n - 1)/2 = 0` on the line: for every nonzero $`L^2` Fourier multiplier
+$`T`, in particular for the Littlewood–Paley pieces, some integrable $`f` has $`T f \ne 0` and
+$`\|W_+(t) T f\|_p = \|T f\|_p` for every time $`t` and every $`p`
+({forward}`TauCeti.exists_integrable_fourierMultiplierCLM_ne_zero_and_eLpNorm_halfWavePropagator_eq`),
+and no decay $`C (1 + |t|)^{-\varepsilon} \|f\|_1` with $`\varepsilon > 0` holds
+({forward}`TauCeti.not_exists_eLpNorm_halfWavePropagator_fourierMultiplierCLM_real_le`). The
 one-dimensional wave equation is governed by d'Alembert's formula instead, as for the propagators
-`cos(tD)` and `D⁻¹ sin(tD)` in `TauCeti.Analysis.PDE.Wave.DAlembert.Propagator`.
+$`\cos(tD)` and $`D^{-1} \sin(tD)` in
+{module -checked}`TauCeti.Analysis.PDE.Wave.DAlembert.Propagator`.
 
 ## Main declarations
 
-* `TauCeti.halfWavePropagator_real_apply`: d'Alembert's formula for `W₊(t)` on the line.
-* `TauCeti.halfWavePropagator_real_apply_of_rieszProjection_eq_self` and
-  `TauCeti.halfWavePropagator_real_apply_of_rieszProjection_eq_zero`: on data with one-sided
-  frequencies, `W₊(t)` is a translation.
-* `TauCeti.eLpNorm_halfWavePropagator_real_of_rieszProjection_eq_self` and
-  `TauCeti.eLpNorm_halfWavePropagator_real_of_rieszProjection_eq_zero`: such data keep every `Lᵖ`
-  norm.
-* `TauCeti.exists_integrable_fourierMultiplierCLM_ne_zero_and_eLpNorm_halfWavePropagator_eq` and
-  `TauCeti.not_exists_eLpNorm_halfWavePropagator_fourierMultiplierCLM_real_le`: no frequency
-  localization makes `W₊(t)` decay on the line.
+* {forward}`TauCeti.halfWavePropagator_real_apply`: d'Alembert's formula for $`W_+(t)` on the line.
+* {forward}`TauCeti.halfWavePropagator_real_apply_of_rieszProjection_eq_self` and
+  {forward}`TauCeti.halfWavePropagator_real_apply_of_rieszProjection_eq_zero`: on data with
+  one-sided frequencies, $`W_+(t)` is a translation.
+* {forward}`TauCeti.eLpNorm_halfWavePropagator_real_of_rieszProjection_eq_self` and
+  {forward}`TauCeti.eLpNorm_halfWavePropagator_real_of_rieszProjection_eq_zero`: such data keep
+  every $`L^p` norm.
+* {forward}`TauCeti.exists_integrable_fourierMultiplierCLM_ne_zero_and_eLpNorm_halfWavePropagator_eq`
+  and {forward}`TauCeti.not_exists_eLpNorm_halfWavePropagator_fourierMultiplierCLM_real_le`: no
+  frequency localization makes $`W_+(t)` decay on the line.
 
 ## References
 
-* T. Tao, *Nonlinear Dispersive Equations: Local and Global Analysis*, CBMS Regional Conference
+* T. Tao, _Nonlinear Dispersive Equations: Local and Global Analysis_, CBMS Regional Conference
   Series in Mathematics 106, AMS, 2006, Section 2.2 (the half-wave propagators and their
   dispersive decay).
-* L. Grafakos, *Classical Fourier Analysis*, 3rd ed., Section 5.1 (the Hilbert transform and the
+* L. Grafakos, _Classical Fourier Analysis_, 3rd ed., Section 5.1 (the Hilbert transform and the
   projection onto the positive frequencies).
 -/
 
@@ -79,12 +84,13 @@ section Formula
 
 variable {F : Type*} [NormedAddCommGroup F] [InnerProductSpace ℂ F] [CompleteSpace F]
 
-/-- **d'Alembert's formula for the half-wave propagator.** On the line, `W₊(t) = exp(itD)` moves the
-positive frequencies of `f` by `t` to the left and its negative frequencies by `t` to the right:
+/-- *d'Alembert's formula for the half-wave propagator.* On the line, $`W_+(t) = \exp(itD)` moves
+the positive frequencies of {lean}`f` by {lean}`t` to the left and its negative frequencies by
+{lean}`t` to the right:
 
-`W₊(t) f = (P₊ f)(· + t) + (P₋ f)(· - t)`,
+$`W_+(t) f = (P_+ f)(\cdot + t) + (P_- f)(\cdot - t)`,
 
-where `P₊` is the Riesz projection onto the positive frequencies and `P₋ f = f - P₊ f`. -/
+where $`P_+` is the Riesz projection onto the positive frequencies and $`P_- f = f - P_+ f`. -/
 theorem halfWavePropagator_real_apply (t : ℝ) (f : Lp F 2 (volume : Measure ℝ)) :
     halfWavePropagator F t f = volume.translateLp 2 t (rieszProjection F f) +
       volume.translateLp 2 (-t) (f - rieszProjection F f) := by
@@ -107,27 +113,29 @@ theorem halfWavePropagator_real_apply (t : ℝ) (f : Lp F 2 (volume : Measure �
 
 variable {t : ℝ} {f : Lp F 2 (volume : Measure ℝ)}
 
-/-- On data with only positive frequencies, `P₊ f = f`, the half-wave propagator `W₊(t)` is the
-translation `f ↦ f (· + t)`. -/
+/-- On data with only positive frequencies, $`P_+ f = f`, the half-wave propagator $`W_+(t)` is the
+translation $`f \mapsto f (\cdot + t)`. -/
 theorem halfWavePropagator_real_apply_of_rieszProjection_eq_self (hf : rieszProjection F f = f) :
     halfWavePropagator F t f = volume.translateLp 2 t f := by
   rw [halfWavePropagator_real_apply, hf, sub_self, map_zero, add_zero]
 
-/-- On data with only negative frequencies, `P₊ f = 0`, the half-wave propagator `W₊(t)` is the
-translation `f ↦ f (· - t)`. -/
+/-- On data with only negative frequencies, $`P_+ f = 0`, the half-wave propagator $`W_+(t)` is the
+translation $`f \mapsto f (\cdot - t)`. -/
 theorem halfWavePropagator_real_apply_of_rieszProjection_eq_zero (hf : rieszProjection F f = 0) :
     halfWavePropagator F t f = volume.translateLp 2 (-t) f := by
   rw [halfWavePropagator_real_apply, hf, sub_zero, map_zero, zero_add]
 
-/-- **No dispersion on the line.** If `f` has only positive frequencies, `P₊ f = f`, then
-`‖W₊(t) f‖_p = ‖f‖_p` for every time `t` and every `p`, including `p = ∞`. -/
+/-- *No dispersion on the line.* If {lean}`f` has only positive frequencies, $`P_+ f = f`, then
+$`\|W_+(t) f\|_p = \|f\|_p` for every time {lean}`t` and every {lean}`p`, including $`p = \infty`.
+-/
 theorem eLpNorm_halfWavePropagator_real_of_rieszProjection_eq_self (hf : rieszProjection F f = f)
     (t : ℝ) (p : ℝ≥0∞) :
     eLpNorm (halfWavePropagator F t f) p volume = eLpNorm f p volume := by
   rw [halfWavePropagator_real_apply_of_rieszProjection_eq_self hf, Measure.eLpNorm_translateLp]
 
-/-- **No dispersion on the line.** If `f` has only negative frequencies, `P₊ f = 0`, then
-`‖W₊(t) f‖_p = ‖f‖_p` for every time `t` and every `p`, including `p = ∞`. -/
+/-- *No dispersion on the line.* If {lean}`f` has only negative frequencies, $`P_+ f = 0`, then
+$`\|W_+(t) f\|_p = \|f\|_p` for every time {lean}`t` and every {lean}`p`, including $`p = \infty`.
+-/
 theorem eLpNorm_halfWavePropagator_real_of_rieszProjection_eq_zero (hf : rieszProjection F f = 0)
     (t : ℝ) (p : ℝ≥0∞) :
     eLpNorm (halfWavePropagator F t f) p volume = eLpNorm f p volume := by
@@ -139,7 +147,7 @@ end Formula
 
 section Decay
 
-/-- If `m` is not almost everywhere zero, it is nonzero on a set of positive measure inside a
+/-- If {lean}`m` is not almost everywhere zero, it is nonzero on a set of positive measure inside a
 bounded interval on one side of the origin. -/
 private theorem exists_volume_setOf_ne_zero_inter_pos {m : ℝ → ℂ} (hm : ¬ m =ᵐ[volume] 0) :
     ∃ a b : ℝ, a < b ∧ (b ≤ 0 ∨ 0 ≤ a) ∧ 0 < volume ({ξ | m ξ ≠ 0} ∩ Ioo a b) := by
@@ -157,12 +165,13 @@ private theorem exists_volume_setOf_ne_zero_inter_pos {m : ℝ → ℂ} (hm : ¬
     · exact nonpos_iff_eq_zero.1 (h _ _ (by linarith) (Or.inl le_rfl))
     · exact nonpos_iff_eq_zero.1 (h _ _ (by linarith) (Or.inr le_rfl))
 
-/-- **No frequency localization makes `W₊(t)` disperse on the line.** For every nonzero `L²`
-Fourier multiplier `T` on the line, there is an integrable `f ∈ L²(ℝ)` with `T f ≠ 0` such that
+/-- *No frequency localization makes $`W_+(t)` disperse on the line.* For every nonzero $`L^2`
+Fourier multiplier $`T` on the line, there is an integrable $`f \in L^2(\mathbb{R})` with
+$`T f \ne 0` such that
 
-`‖W₊(t) T f‖_p = ‖T f‖_p` for every time `t` and every `p`, including `p = ∞`.
+$`\|W_+(t) T f\|_p = \|T f\|_p` for every time $`t` and every $`p`, including $`p = \infty`.
 
-Indeed `T f` can be chosen with frequencies on one side of the origin, where `W₊(t)` is a
+Indeed $`T f` can be chosen with frequencies on one side of the origin, where $`W_+(t)` is a
 translation. -/
 theorem exists_integrable_fourierMultiplierCLM_ne_zero_and_eLpNorm_halfWavePropagator_eq
     {m : Lp ℂ ∞ (volume : Measure ℝ)} (hm : m ≠ 0) :
@@ -214,15 +223,15 @@ theorem exists_integrable_fourierMultiplierCLM_ne_zero_and_eLpNorm_halfWavePropa
     filter_upwards [hvan] with ξ h hξ
     exact h fun hξ' ↦ (ha.trans_lt hξ'.1).not_ge hξ
 
-/-- **The dispersive estimate on the line has no decay.** In dimension `n` the frequency-localized
-half-wave propagator satisfies `‖W₊(t) T f‖_∞ ≤ C (1 + |t|)^(-(n - 1)/2) ‖f‖₁`
-(`TauCeti.exists_eLpNorm_halfWavePropagator_fourierMultiplierCLM_le`). On the line, `n = 1`, the
-exponent `(n - 1)/2 = 0` cannot be improved: for every nonzero `L²` Fourier multiplier `T` and every
-`ε > 0` there is no constant `C` with
+/-- *The dispersive estimate on the line has no decay.* In dimension $`n` the frequency-localized
+half-wave propagator satisfies $`\|W_+(t) T f\|_\infty \le C (1 + |t|)^{-(n - 1)/2} \|f\|_1`
+({name (scope := "TauCeti.Analysis.PDE.Wave.Dispersive")}`TauCeti.exists_eLpNorm_halfWavePropagator_fourierMultiplierCLM_le`).
+On the line, $`n = 1`, the exponent $`(n - 1)/2 = 0` cannot be improved: for every nonzero $`L^2`
+Fourier multiplier $`T` and every $`\varepsilon > 0` there is no constant $`C` with
 
-`‖W₊(t) T f‖_∞ ≤ C (1 + |t|)^(-ε) ‖f‖₁`
+$`\|W_+(t) T f\|_\infty \le C (1 + |t|)^{-\varepsilon} \|f\|_1`
 
-for all times `t` and all integrable `f ∈ L²(ℝ)`. -/
+for all times $`t` and all integrable $`f \in L^2(\mathbb{R})`. -/
 theorem not_exists_eLpNorm_halfWavePropagator_fourierMultiplierCLM_real_le
     {m : Lp ℂ ∞ (volume : Measure ℝ)} (hm : m ≠ 0) {ε : ℝ} (hε : 0 < ε) :
     ¬ ∃ C : ℝ, ∀ (t : ℝ) (f : Lp ℂ 2 (volume : Measure ℝ)), Integrable f →

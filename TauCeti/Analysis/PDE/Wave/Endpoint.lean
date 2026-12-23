@@ -14,76 +14,85 @@ import TauCeti.MeasureTheory.Function.Lp.Dilation
 import TauCeti.MeasureTheory.Function.Lp.MixedNorm.Bounded
 import TauCeti.MeasureTheory.Function.Lp.Star
 import TauCeti.MeasureTheory.Integral.Dilation
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The endpoint Strichartz estimate for the frequency-localized wave equation
 
-Let `E` have dimension `n ≥ 4`, let `ψ` be smooth, compactly supported and vanish near the origin,
-and for `j ∈ ℤ` let `Pⱼ` be the `L²` Fourier multiplier with the dilated symbol `ψ (2^{-j} ·)`.
-The wave-admissible pairs `(q, r)`, `2 / q + (n - 1) / r ≤ (n - 1) / 2`, include for `n ≥ 4` the
-endpoint `q = 2`, `r = 2 (n - 1) / (n - 3)`, which lies on the boundary line:
-`1 + (n - 1) / r = (n - 1) / 2`. This file proves the **endpoint Strichartz estimate** for the
-frequency-localized half-wave propagators `W₊(t) Pⱼ`, `W₊(t) = exp(itD)`, `D = √(-Δ)`,
+Let $`E` have dimension $`n \ge 4`, let $`\psi` be smooth, compactly supported and vanish near the
+origin, and for $`j \in \mathbb{Z}` let $`P_j` be the $`L^2` Fourier multiplier with the dilated
+symbol $`\psi (2^{-j} \cdot)`. The wave-admissible pairs $`(q, r)`,
+$`2 / q + (n - 1) / r \le (n - 1) / 2`, include for $`n \ge 4` the endpoint $`q = 2`,
+$`r = 2 (n - 1) / (n - 3)`, which lies on the boundary line: $`1 + (n - 1) / r = (n - 1) / 2`. This
+file proves the *endpoint Strichartz estimate* for the frequency-localized half-wave propagators
+$`W_+(t) P_j`, $`W_+(t) = \exp(itD)`, $`D = \sqrt{-\Delta}`,
 
-`‖W₊(t) Pⱼ f‖_{L²_t L^r_x} ≤ C 2^{jγ} ‖f‖₂`,  `γ = n / 2 - n / r - 1 / 2 = (n + 1) / (2 (n - 1))`,
+$`\|W_+(t) P_j f\|_{L^2_t L^r_x} \le C 2^{j\gamma} \|f\|_2`,
+$`\gamma = n / 2 - n / r - 1 / 2 = (n + 1) / (2 (n - 1))`,
 
-with `C` independent of `j`, in its dual form
-(`TauCeti.exists_enorm_integral_fourierMultiplierCLM_halfWavePropagator_neg_le_of_endpoint`) and in
-weak form tested against `L²_t L^{r'}_x`
-(`TauCeti.exists_enorm_integral_inner_halfWavePropagator_fourierMultiplierCLM_le_of_endpoint`),
+with $`C` independent of $`j`, in its dual form
+({forward}`TauCeti.exists_enorm_integral_fourierMultiplierCLM_halfWavePropagator_neg_le_of_endpoint`)
+and in weak form tested against $`L^2_t L^{r'}_x`
+({forward}`TauCeti.exists_enorm_integral_inner_halfWavePropagator_fourierMultiplierCLM_le_of_endpoint`),
 and for the Littlewood–Paley blocks, where it also holds in mixed norm
-(`ContDiffBump.exists_eLpNorm_eLpNorm_halfWavePropagator_littlewoodPaley_le_of_endpoint`). The
-endpoint exponent satisfies `2 ≤ r < ∞` (`TauCeti.two_le_and_ne_top_of_waveEndpoint`), and it is
-at most every exponent `r` beyond the endpoint, `1 + (n - 1) / r < (n - 1) / 2`
-(`TauCeti.exists_waveEndpoint_le`), hence at most every `r ≠ 0` with
-`1 + (n - 1) / r ≤ (n - 1) / 2` (`TauCeti.exists_waveEndpoint_le_of_le`). The power of `2^j` is
-the one dictated by scaling, as at the non-endpoint pairs of `TauCeti.Analysis.PDE.Wave.Strichartz`.
+({forward}`ContDiffBump.exists_eLpNorm_eLpNorm_halfWavePropagator_littlewoodPaley_le_of_endpoint`).
+The endpoint exponent satisfies $`2 \le r < \infty`
+({forward}`TauCeti.two_le_and_ne_top_of_waveEndpoint`), and it is at most every exponent $`r` beyond
+the endpoint, $`1 + (n - 1) / r < (n - 1) / 2` ({forward}`TauCeti.exists_waveEndpoint_le`), hence at
+most every $`r \ne 0` with $`1 + (n - 1) / r \le (n - 1) / 2`
+({forward}`TauCeti.exists_waveEndpoint_le_of_le`). The power of $`2^j` is the one dictated by
+scaling, as at the non-endpoint pairs of {module}`TauCeti.Analysis.PDE.Wave.Strichartz`.
 
-In dimension `3` the boundary pair with `q = 2` is `(2, ∞)`, which is excluded, and below
-dimension `3` there is no pair with `q = 2`: a pair `(2, r)` with `r ≠ 0` and `r < ∞` exists only
-in dimension `n ≥ 4` (`TauCeti.three_lt_of_le_endpoint_of_ne_top`). In dimension `3` the time
-decay `|t|^(-1)` of the dispersive estimate is not integrable at infinity, and the argument below
-needs a decay rate above `1`.
+In dimension $`3` the boundary pair with $`q = 2` is $`(2, \infty)`, which is excluded, and below
+dimension $`3` there is no pair with $`q = 2`: a pair $`(2, r)` with $`r \ne 0` and $`r < \infty`
+exists only in dimension $`n \ge 4` ({forward}`TauCeti.three_lt_of_le_endpoint_of_ne_top`). In
+dimension $`3` the time decay $`|t|^{-1}` of the dispersive estimate is not integrable at infinity,
+and the argument below needs a decay rate above $`1`.
 
-The Duhamel pairings satisfy the bilinear endpoint estimate on every measurable region `R` of pairs
-of times `(s, t)`:
+The Duhamel pairings satisfy the bilinear endpoint estimate on every measurable region $`R` of pairs
+of times $`(s, t)`:
 
-`|∫∫_R ⟪W₊(t - s) Pⱼ Pⱼ* F(s), G(t)⟫ ds dt| ≤ C 2^{2jγ} ‖F‖_{L²_t L^{r'}_x} ‖G‖_{L²_t L^{r'}_x}`.
+$`\left|\iint_R \langle W_+(t - s) P_j P_j^* F(s), G(t)\rangle \, ds \, dt\right| \le C 2^{2j\gamma} \|F\|_{L^2_t L^{r'}_x} \|G\|_{L^2_t L^{r'}_x}`.
 
 The general statement is
-`TauCeti.exists_enorm_setIntegral_inner_halfWavePropagator_sub_fourierMultiplierCLM_le_of_endpoint`
+{forward}`TauCeti.exists_enorm_setIntegral_inner_halfWavePropagator_sub_fourierMultiplierCLM_le_of_endpoint`
 and the one for the Littlewood–Paley blocks is
-`ContDiffBump.exists_enorm_setIntegral_inner_halfWavePropagator_sub_littlewoodPaley_le_of_endpoint`.
-The half plane `s < t` gives the retarded endpoint estimate, the weak form of the inhomogeneous
+{forward}`ContDiffBump.exists_enorm_setIntegral_inner_halfWavePropagator_sub_littlewoodPaley_le_of_endpoint`.
+The half plane $`s < t` gives the retarded endpoint estimate, the weak form of the inhomogeneous
 estimate with the endpoint pair on both sides.
 
 ## The argument
 
-This is the endpoint theorem of Keel and Tao, applied with the decay rate `σ = (n - 1) / 2 > 1`
-to the time-rescaled family `V(t) = W₊(μ t) Pⱼ` with `μ = 2^{2jγ}`: the endpoint bilinear estimate
-of a dispersive family, `TauCeti.exists_enorm_setIntegral_inner_adjoint_le_of_dispersive`, on the
-whole plane bounds the pairings, and `TauCeti.enorm_integral_le_sqrt_mul_of_enorm_integral_inner_le`
-turns that into the dual estimate. The constant depends only on the constants of two bounds, and
-the rescaling makes both independent of `j`:
+This is the endpoint theorem of Keel and Tao, applied with the decay rate
+$`\sigma = (n - 1) / 2 > 1` to the time-rescaled family $`V(t) = W_+(\mu t) P_j` with
+$`\mu = 2^{2j\gamma}`: the endpoint bilinear estimate of a dispersive family,
+{name}`TauCeti.exists_enorm_setIntegral_inner_adjoint_le_of_dispersive`, on the whole plane bounds
+the pairings, and {name}`TauCeti.enorm_integral_le_sqrt_mul_of_enorm_integral_inner_le` turns that
+into the dual estimate. The constant depends only on the constants of two bounds, and the rescaling
+makes both independent of $`j`:
 
-* `‖V(t)‖ ≤ sup |ψ|`;
-* the time pairings `V(s) V(t)* = W₊(μ (s - t)) Pⱼ Pⱼ*` are bounded from `L¹` to `L^∞` by
-  `C 2^{jn} (1 + 2^j μ |s - t|)^(-σ) ≤ C 2^{jn} (2^j μ)^(-σ) |s - t|^(-σ) = C |s - t|^(-σ)`
-  (`TauCeti.exists_eLpNorm_halfWavePropagator_comp_fourierMultiplierCLM_apply_adjoint_le_top`),
-  since `σ (1 + 2γ) = n`.
+* $`\|V(t)\| \le \sup |\psi|`;
+* the time pairings $`V(s) V(t)^* = W_+(\mu (s - t)) P_j P_j^*` are bounded from $`L^1` to
+  $`L^{\infty}` by
+  $`C 2^{jn} (1 + 2^j \mu |s - t|)^{-\sigma} \le C 2^{jn} (2^j \mu)^{-\sigma} |s - t|^{-\sigma} = C |s - t|^{-\sigma}`
+  ({name}`TauCeti.exists_eLpNorm_halfWavePropagator_comp_fourierMultiplierCLM_apply_adjoint_le_top`),
+  since $`\sigma (1 + 2\gamma) = n`.
 
-Undoing the rescaling costs `μ^{1/2} = 2^{jγ}`: the substitution multiplies the dual integral by
-`μ` and the `L²_t` norm by at most `μ^{-1/2}` (`MeasureTheory.Measure.eLpNorm_comp_inv_smul`).
-For the pairings on a region `R` the substitution `(s, t) = μ (s', t')` of the plane replaces `R`
-by `μ⁻¹ R` and costs `μ² μ^{-1/2} μ^{-1/2} = μ = 2^{2jγ}`. The dual estimate holds for every
-forcing term, not only integrable ones: it extends from integrable forcing terms
-(`TauCeti.enorm_integral_adjoint_le_of_forall_integrable`).
+Undoing the rescaling costs $`\mu^{1/2} = 2^{j\gamma}`: the substitution multiplies the dual
+integral by $`\mu` and the $`L^2_t` norm by at most $`\mu^{-1/2}`
+({name}`MeasureTheory.Measure.eLpNorm_comp_inv_smul`). For the pairings on a region $`R` the
+substitution $`(s, t) = \mu (s', t')` of the plane replaces $`R` by $`\mu^{-1} R` and costs
+$`\mu^2 \mu^{-1/2} \mu^{-1/2} = \mu = 2^{2j\gamma}`. The dual estimate holds for every forcing term,
+not only integrable ones: it extends from integrable forcing terms
+({name}`TauCeti.enorm_integral_adjoint_le_of_forall_integrable`).
 
 ## References
 
-* M. Keel and T. Tao, *Endpoint Strichartz estimates*, Amer. J. Math. 120 (1998), 955–980,
+* M. Keel and T. Tao, _Endpoint Strichartz estimates_, Amer. J. Math. 120 (1998), 955–980,
   Theorem 1.2 and Corollary 1.3.
-* T. Tao, *Nonlinear Dispersive Equations: Local and Global Analysis*, CBMS Regional Conference
+* T. Tao, _Nonlinear Dispersive Equations: Local and Global Analysis_, CBMS Regional Conference
   Series in Mathematics 106, AMS, 2006, Theorem 2.6.
 -/
 
@@ -99,9 +108,11 @@ variable {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E] [FiniteDim
 
 /-! ### The time-rescaled family -/
 
-/-- The decay of the dispersive bound after the time rescaling `τ ↦ c^κ τ`, `κ = (n + 1) / (n - 1)`:
+/-- The decay of the dispersive bound after the time rescaling $`\tau \mapsto c^{\kappa} \tau`,
+$`\kappa = (n + 1) / (n - 1)`:
 
-`C c^n (1 + c c^κ τ)^(-(n - 1)/2) ≤ C τ^(-(n - 1)/2)`, since `(1 + κ) (n - 1) / 2 = n`. -/
+$`C c^n (1 + c c^{\kappa} \tau)^{-(n - 1)/2} \le C \tau^{-(n - 1)/2}`, since
+$`(1 + \kappa) (n - 1) / 2 = n`. -/
 private theorem mul_pow_mul_one_add_rpow_le {n : ℕ} (hn : 1 < n) {c C τ : ℝ} (hc : 0 < c)
     (hC : 0 ≤ C) (hτ : 0 < τ) :
     C * c ^ n * (1 + c * (c ^ (((n : ℝ) + 1) / ((n : ℝ) - 1)) * τ)) ^ (-(((n : ℝ) - 1) / 2)) ≤
@@ -120,8 +131,9 @@ private theorem mul_pow_mul_one_add_rpow_le {n : ℕ} (hn : 1 < n) {c C τ : ℝ
           (Real.rpow_le_rpow_of_nonpos (by positivity) (by linarith) (by linarith)) (by positivity)
     _ = _ := by rw [Real.mul_rpow hx.le hτ.le, ← mul_assoc, mul_assoc C, hcn, mul_one]
 
-/-- The time pairings of the rescaled family `V(t) = W₊(2^{jκ} t) Pⱼ`, `κ = (n + 1) / (n - 1)`,
-decay from `L¹` to `L^∞` like `A |s - t|^(-(n - 1)/2)` with `A` independent of `j`. -/
+/-- The time pairings of the rescaled family $`V(t) = W_+(2^{j\kappa} t) P_j`,
+$`\kappa = (n + 1) / (n - 1)`, decay from $`L^1` to $`L^{\infty}` like $`A |s - t|^{-(n - 1)/2}`
+with $`A` independent of $`j`. -/
 private theorem exists_eLpNorm_halfWavePropagator_mul_comp_apply_adjoint_le_top
     (hψ : ContDiff ℝ ∞ ψ) (hψc : HasCompactSupport ψ) (hψ0 : (0 : E) ∉ tsupport ψ)
     (hn : 1 < Module.finrank ℝ E) :
@@ -143,8 +155,8 @@ private theorem exists_eLpNorm_halfWavePropagator_mul_comp_apply_adjoint_le_top
     abs_of_pos (by positivity), neg_div]
   exact ENNReal.ofReal_le_ofReal (mul_pow_mul_one_add_rpow_le hn (zpow_pos two_pos j) hC0.le hst')
 
-/-- Undoing the time rescaling `t = c^κ s` in an `L²_t` norm costs `c^{κ/2}`:
-`‖c^κ‖ C ‖h (c^κ ·)‖₂ = C c^{κ/2} ‖h‖₂`. -/
+/-- Undoing the time rescaling $`t = c^{\kappa} s` in an $`L^2_t` norm costs $`c^{\kappa/2}`:
+$`\|c^{\kappa}\| C \|h(c^{\kappa} \cdot)\|_2 = C c^{\kappa/2} \|h\|_2`. -/
 private theorem enorm_rpow_mul_eLpNorm_comp_mul_left {c κ : ℝ} (hc : 0 < c) (C : ℝ≥0∞)
     (h : ℝ → ℝ≥0∞) :
     ‖c ^ κ‖ₑ * (C * eLpNorm (fun t ↦ h (c ^ κ * t)) 2 volume) =
@@ -161,15 +173,15 @@ private theorem enorm_rpow_mul_eLpNorm_comp_mul_left {c κ : ℝ} (hc : 0 < c) (
 
 variable {r r' : ℝ≥0∞} [r'.HolderConjugate r]
 
-/-- The endpoint exponent: `1 + (n - 1) / r = (n - 1) / 2` means `1 / r = 1/2 - 1/(n - 1)`. -/
+/-- The endpoint exponent: $`1 + (n - 1) / r = (n - 1) / 2` means $`1 / r = 1/2 - 1/(n - 1)`. -/
 private theorem toReal_inv_eq_of_endpoint {n : ℝ} (hn : 1 < n)
     (hr : 1 + (n - 1) * (r⁻¹).toReal = (n - 1) / 2) : (r⁻¹).toReal = 2⁻¹ - (n - 1)⁻¹ := by
   have : n - 1 ≠ 0 := by linarith
   field_simp
   linarith
 
-/-- The endpoint exponent `r = 2 (n - 1) / (n - 3)` of the wave equation in dimension `n > 3`,
-given by `1 + (n - 1) / r = (n - 1) / 2`, satisfies `2 ≤ r < ∞`. -/
+/-- The endpoint exponent $`r = 2 (n - 1) / (n - 3)` of the wave equation in dimension $`n > 3`,
+given by $`1 + (n - 1) / r = (n - 1) / 2`, satisfies $`2 \le r < \infty`. -/
 theorem two_le_and_ne_top_of_waveEndpoint {n : ℝ} (hn : 3 < n)
     (hr : 1 + (n - 1) * (r⁻¹).toReal = (n - 1) / 2) : 2 ≤ r ∧ r ≠ (∞ : ℝ≥0∞) := by
   refine ⟨ENNReal.two_le_of_toReal_inv_le (fun h ↦ ?_) ?_, fun h ↦ ?_⟩
@@ -180,8 +192,8 @@ theorem two_le_and_ne_top_of_waveEndpoint {n : ℝ} (hn : 3 < n)
   · rw [h, ENNReal.inv_top, ENNReal.toReal_zero, mul_zero, add_zero] at hr
     linarith
 
-/-- Beyond the endpoint, `1 + (n - 1) / r < (n - 1) / 2` with `r ≠ 0`, the endpoint exponent `r₀`,
-`1 + (n - 1) / r₀ = (n - 1) / 2`, satisfies `r₀ ≤ r`. -/
+/-- Beyond the endpoint, $`1 + (n - 1) / r < (n - 1) / 2` with $`r \ne 0`, the endpoint exponent
+$`r_0`, $`1 + (n - 1) / r_0 = (n - 1) / 2`, satisfies $`r_0 \le r`. -/
 theorem exists_waveEndpoint_le {n : ℝ} (hn : 3 < n) (hr0 : r ≠ 0)
     (hr : 1 + (n - 1) * (r⁻¹).toReal < (n - 1) / 2) :
     ∃ r₀ : ℝ≥0∞, 1 + (n - 1) * (r₀⁻¹).toReal = (n - 1) / 2 ∧ r₀ ≤ r := by
@@ -200,16 +212,16 @@ theorem exists_waveEndpoint_le {n : ℝ} (hn : 3 < n) (hr0 : r ≠ 0)
       (ENNReal.inv_ne_top.2 hr0)]
     exact ENNReal.ofReal_le_ofReal hxr
 
-/-- On or beyond the endpoint, `1 + (n - 1) / r ≤ (n - 1) / 2` with `r ≠ 0`, the endpoint exponent
-`r₀`, `1 + (n - 1) / r₀ = (n - 1) / 2`, satisfies `r₀ ≤ r`. -/
+/-- On or beyond the endpoint, $`1 + (n - 1) / r \le (n - 1) / 2` with $`r \ne 0`, the endpoint
+exponent $`r_0`, $`1 + (n - 1) / r_0 = (n - 1) / 2`, satisfies $`r_0 \le r`. -/
 theorem exists_waveEndpoint_le_of_le {n : ℝ} (hn : 3 < n) (hr0 : r ≠ 0)
     (hr : 1 + (n - 1) * (r⁻¹).toReal ≤ (n - 1) / 2) :
     ∃ r₀ : ℝ≥0∞, 1 + (n - 1) * (r₀⁻¹).toReal = (n - 1) / 2 ∧ r₀ ≤ r :=
   hr.lt_or_eq.elim (exists_waveEndpoint_le hn hr0) fun h ↦ ⟨r, h, le_rfl⟩
 
-/-- In dimension `n ≥ 1`, a pair `(2, r)` with `r ≠ 0` and `r < ∞` on or beyond the endpoint line,
-`1 + (n - 1) / r ≤ (n - 1) / 2`, exists only when `n > 3`: for `n = 3` the inequality forces
-`1 / r = 0`, and for `n < 3` it has no solution. -/
+/-- In dimension $`n \ge 1`, a pair $`(2, r)` with $`r \ne 0` and $`r < \infty` on or beyond the
+endpoint line, $`1 + (n - 1) / r \le (n - 1) / 2`, exists only when $`n > 3`: for $`n = 3` the
+inequality forces $`1 / r = 0`, and for $`n < 3` it has no solution. -/
 theorem three_lt_of_le_endpoint_of_ne_top {n : ℝ} (hn : 1 ≤ n) (hr0 : r ≠ 0)
     (hr_top : r ≠ (∞ : ℝ≥0∞)) (hr : 1 + (n - 1) * (r⁻¹).toReal ≤ (n - 1) / 2) : 3 < n := by
   have hx : 0 < (r⁻¹).toReal :=
@@ -220,10 +232,10 @@ theorem three_lt_of_le_endpoint_of_ne_top {n : ℝ} (hn : 1 ≤ n) (hr0 : r ≠ 
   · linarith
 
 omit [FiniteDimensional ℝ E] [MeasurableSpace E] [BorelSpace E] in
-/-- In positive dimension `n`, a wave-admissible pair `2 / q + (n - 1) / r ≤ (n - 1) / 2` with
-`2 ≤ q < ∞` and `r ≠ 0` has `n ≥ 2` and `r ≥ 2`: the case `2 < q` is
-`TauCeti.two_le_finrank_of_waveAdmissible`, and for `q = 2` admissibility forces `n ≥ 3`, so the
-case `q = 2` is `TauCeti.two_le_of_waveAdmissible`. -/
+/-- In positive dimension $`n`, a wave-admissible pair $`2 / q + (n - 1) / r \le (n - 1) / 2` with
+$`2 \le q < \infty` and $`r \ne 0` has $`n \ge 2` and $`r \ge 2`: the case $`2 < q` is
+{name}`TauCeti.two_le_finrank_of_waveAdmissible`, and for $`q = 2` admissibility forces $`n \ge 3`,
+so the case $`q = 2` is {name}`TauCeti.two_le_of_waveAdmissible`. -/
 theorem two_le_finrank_of_waveAdmissible_of_two_le {q : ℝ≥0∞} (hq : 2 ≤ q) (hq_top : q ≠ (∞ : ℝ≥0∞))
     (hr0 : r ≠ 0)
     (hqr : 2 * (q⁻¹).toReal + ((Module.finrank ℝ E : ℝ) - 1) * (r⁻¹).toReal ≤
@@ -241,8 +253,8 @@ theorem two_le_finrank_of_waveAdmissible_of_two_le {q : ℝ≥0∞} (hq : 2 ≤ 
     exact ⟨hn, hr2⟩
 
 /-- The endpoint bilinear estimate on every region of times for the rescaled family
-`V(t) = W₊(2^{jκ} t) Pⱼ`, `κ = (n + 1) / (n - 1)`, with a constant independent of `j`: the abstract
-endpoint theorem applies with constants that do not depend on `j`. -/
+$`V(t) = W_+(2^{j\kappa} t) P_j`, $`\kappa = (n + 1) / (n - 1)`, with a constant independent of
+$`j`: the abstract endpoint theorem applies with constants that do not depend on $`j`. -/
 private theorem exists_enorm_setIntegral_inner_adjoint_halfWavePropagator_mul_comp_le
     (hψ : ContDiff ℝ ∞ ψ) (hψc : HasCompactSupport ψ) (hψ0 : (0 : E) ∉ tsupport ψ)
     (hn : 3 < Module.finrank ℝ E)
@@ -290,9 +302,9 @@ private theorem exists_enorm_setIntegral_inner_adjoint_halfWavePropagator_mul_co
           (continuous_const.mul continuous_id).neg.aestronglyMeasurable hG))
     R hR F G hF hG
 
-/-- The endpoint dual estimate for the rescaled family `V(t) = W₊(2^{jκ} t) Pⱼ`,
-`κ = (n + 1) / (n - 1)`, with a constant independent of `j`: the case of the whole plane of
-`exists_enorm_setIntegral_inner_adjoint_halfWavePropagator_mul_comp_le`, by `TT*`. -/
+/-- The endpoint dual estimate for the rescaled family $`V(t) = W_+(2^{j\kappa} t) P_j`,
+$`\kappa = (n + 1) / (n - 1)`, with a constant independent of $`j`: the case of the whole plane of
+{name}`exists_enorm_setIntegral_inner_adjoint_halfWavePropagator_mul_comp_le`, by $`TT^*`. -/
 private theorem exists_enorm_integral_fourierMultiplierCLM_halfWavePropagator_neg_mul_le
     (hψ : ContDiff ℝ ∞ ψ) (hψc : HasCompactSupport ψ) (hψ0 : (0 : E) ∉ tsupport ψ)
     (hn : 3 < Module.finrank ℝ E)
@@ -323,15 +335,17 @@ private theorem exists_enorm_integral_fourierMultiplierCLM_halfWavePropagator_ne
 
 /-! ### The endpoint estimates -/
 
-/-- **The dual endpoint Strichartz estimate for the frequency-localized wave equation.** Let `E`
-have dimension `n ≥ 4`, let `ψ` be smooth, compactly supported and vanish near the origin, and let
-`r` be the endpoint exponent, `1 + (n - 1) / r = (n - 1) / 2`, with Hölder conjugate `r'`. Put
-`γ = n / 2 - n / r - 1 / 2`. There is `C` such that for every `j ∈ ℤ`, every multiplier `Pⱼ` with
-symbol `ψ (2^{-j} ·)` and every almost everywhere strongly measurable `F : ℝ → L²(E)`,
+/-- *The dual endpoint Strichartz estimate for the frequency-localized wave equation.* Let {lean}`E`
+have dimension $`n \ge 4`, let {lean}`ψ` be smooth, compactly supported and vanish near the origin,
+and let {lean}`r` be the endpoint exponent, $`1 + (n - 1) / r = (n - 1) / 2`, with Hölder conjugate
+{lean}`r'`. Put $`\gamma = n / 2 - n / r - 1 / 2`. There is $`C` such that for every
+$`j \in \mathbb{Z}`, every multiplier $`P_j` with symbol $`\psi (2^{-j} \cdot)` and every almost
+everywhere strongly measurable $`F : \mathbb{R} \to L^2(E)`,
 
-`‖∫ Pⱼ* W₊(-s) F(s) ds‖₂ ≤ C 2^{jγ} ‖F‖_{L²_t L^{r'}_x}`.
+$`\left\|\int P_j^* W_+(-s) F(s) \, ds\right\|_2 \le C 2^{j\gamma} \|F\|_{L^2_t L^{r'}_x}`.
 
-No integrability of `s ↦ Pⱼ* W₊(-s) F(s)` is assumed: without it the Bochner integral is `0`. -/
+No integrability of $`s \mapsto P_j^* W_+(-s) F(s)` is assumed: without it the Bochner integral is
+$`0`. -/
 theorem exists_enorm_integral_fourierMultiplierCLM_halfWavePropagator_neg_le_of_endpoint
     (hψ : ContDiff ℝ ∞ ψ) (hψc : HasCompactSupport ψ) (hψ0 : (0 : E) ∉ tsupport ψ)
     (hn : 3 < Module.finrank ℝ E)
@@ -387,15 +401,16 @@ theorem exists_enorm_integral_fourierMultiplierCLM_halfWavePropagator_neg_le_of_
   · rw [integral_undef hPF, eNorm_zero]
     exact zero_le
 
-/-- **The endpoint Strichartz estimate for the frequency-localized wave equation**, in weak form.
-Let `E` have dimension `n ≥ 4`, let `ψ` be smooth, compactly supported and vanish near the origin,
-and let `r` be the endpoint exponent, `1 + (n - 1) / r = (n - 1) / 2`, with Hölder conjugate `r'`.
-Put `γ = n / 2 - n / r - 1 / 2`. There is `C` such that for every `j ∈ ℤ`, every multiplier `Pⱼ`
-with symbol `ψ (2^{-j} ·)`, every `f ∈ L²(E)` and every integrable `G : ℝ → L²(E)`,
+/-- *The endpoint Strichartz estimate for the frequency-localized wave equation*, in weak form. Let
+{lean}`E` have dimension $`n \ge 4`, let {lean}`ψ` be smooth, compactly supported and vanish near
+the origin, and let {lean}`r` be the endpoint exponent, $`1 + (n - 1) / r = (n - 1) / 2`, with
+Hölder conjugate {lean}`r'`. Put $`\gamma = n / 2 - n / r - 1 / 2`. There is $`C` such that for
+every $`j \in \mathbb{Z}`, every multiplier $`P_j` with symbol $`\psi (2^{-j} \cdot)`, every
+$`f \in L^2(E)` and every integrable $`G : \mathbb{R} \to L^2(E)`,
 
-`|∫ ⟪W₊(t) Pⱼ f, G(t)⟫ dt| ≤ C 2^{jγ} ‖f‖₂ ‖G‖_{L²_t L^{r'}_x}`.
+$`\left|\int \langle W_+(t) P_j f, G(t)\rangle \, dt\right| \le C 2^{j\gamma} \|f\|_2 \|G\|_{L^2_t L^{r'}_x}`.
 
-This is `‖W₊(t) Pⱼ f‖_{L²_t L^r_x} ≤ C 2^{jγ} ‖f‖₂` tested against `G`. -/
+This is $`\|W_+(t) P_j f\|_{L^2_t L^r_x} \le C 2^{j\gamma} \|f\|_2` tested against $`G`. -/
 theorem exists_enorm_integral_inner_halfWavePropagator_fourierMultiplierCLM_le_of_endpoint
     (hψ : ContDiff ℝ ∞ ψ) (hψc : HasCompactSupport ψ) (hψ0 : (0 : E) ∉ tsupport ψ)
     (hn : 3 < Module.finrank ℝ E)
@@ -429,19 +444,21 @@ theorem exists_enorm_integral_inner_halfWavePropagator_fourierMultiplierCLM_le_o
     _ = _ := by ring
 
 open scoped Pointwise in
-/-- **The endpoint bilinear estimate for the frequency-localized wave equation on every region of
-times.** Let `E` have dimension `n ≥ 4`, let `ψ` be smooth, compactly supported and vanish near the
-origin, and let `r` be the endpoint exponent, `1 + (n - 1) / r = (n - 1) / 2`, with Hölder conjugate
-`r'`. Put `γ = n / 2 - n / r - 1 / 2`. There is `C` such that for every `j ∈ ℤ`, every multiplier
-`Pⱼ` with symbol `ψ (2^{-j} ·)`, every measurable set `R` of pairs of times `(s, t)` and all
-integrable `F, G : ℝ → L²(E)`,
+/-- *The endpoint bilinear estimate for the frequency-localized wave equation on every region of
+times.* Let {lean}`E` have dimension $`n \ge 4`, let {lean}`ψ` be smooth, compactly supported and
+vanish near the origin, and let {lean}`r` be the endpoint exponent,
+$`1 + (n - 1) / r = (n - 1) / 2`, with Hölder conjugate {lean}`r'`. Put
+$`\gamma = n / 2 - n / r - 1 / 2`. There is $`C` such that for every $`j \in \mathbb{Z}`, every
+multiplier $`P_j` with symbol $`\psi (2^{-j} \cdot)`, every measurable set $`R` of pairs of times
+$`(s, t)` and all integrable $`F, G : \mathbb{R} \to L^2(E)`,
 
-`|∫∫_R ⟪W₊(t - s) Pⱼ Pⱼ* F(s), G(t)⟫ ds dt| ≤ C 2^{2jγ} ‖F‖_{L²_t L^{r'}_x} ‖G‖_{L²_t L^{r'}_x}`.
+$`\left|\iint_R \langle W_+(t - s) P_j P_j^* F(s), G(t)\rangle \, ds \, dt\right| \le C 2^{2j\gamma} \|F\|_{L^2_t L^{r'}_x} \|G\|_{L^2_t L^{r'}_x}`.
 
-For the half plane `s < t` this is the retarded endpoint estimate, the weak form of
-`‖∫_{s < t} W₊(t - s) Pⱼ Pⱼ* F(s) ds‖_{L²_t L^r_x} ≤ C 2^{2jγ} ‖F‖_{L²_t L^{r'}_x}`. The constant
-`C` is independent of the region `R`. At the endpoint, unlike at the non-endpoint pairs
-(`TauCeti.exists_lintegral_lintegral_enorm_inner_halfWavePropagator_sub_fourierMultiplierCLM_le`),
+For the half plane $`s < t` this is the retarded endpoint estimate, the weak form of
+$`\left\|\int_{s < t} W_+(t - s) P_j P_j^* F(s) \, ds\right\|_{L^2_t L^r_x} \le C 2^{2j\gamma} \|F\|_{L^2_t L^{r'}_x}`.
+The constant $`C` is independent of the region $`R`. At the endpoint, unlike at the non-endpoint
+pairs
+({name}`TauCeti.exists_lintegral_lintegral_enorm_inner_halfWavePropagator_sub_fourierMultiplierCLM_le`),
 the absolute values of the pairings are not controlled. -/
 theorem exists_enorm_setIntegral_inner_halfWavePropagator_sub_fourierMultiplierCLM_le_of_endpoint
     (hψ : ContDiff ℝ ∞ ψ) (hψc : HasCompactSupport ψ) (hψ0 : (0 : E) ∉ tsupport ψ)
@@ -512,17 +529,17 @@ variable {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E] [FiniteDim
   [MeasurableSpace E] [BorelSpace E] (φ : ContDiffBump (0 : E)) {r r' : ℝ≥0∞}
   [r'.HolderConjugate r]
 
-/-- **The dual endpoint Strichartz estimate for the frequency-localized wave equation**, for the
-Littlewood–Paley blocks. Let `E` have dimension `n ≥ 4`, let `Pⱼ` be the `L²` Fourier multiplier
-with the Littlewood–Paley symbol `ψⱼ` built from `φ`, and let `r` be the endpoint exponent,
-`1 + (n - 1) / r = (n - 1) / 2`, with Hölder conjugate `r'`. Put `γ = n / 2 - n / r - 1 / 2`.
-There is `C` such that for every `j ∈ ℤ` and every almost everywhere strongly measurable
-`F : ℝ → L²(E)`,
+/-- *The dual endpoint Strichartz estimate for the frequency-localized wave equation*, for the
+Littlewood–Paley blocks. Let {lean}`E` have dimension $`n \ge 4`, let $`P_j` be the $`L^2` Fourier
+multiplier with the Littlewood–Paley symbol $`\psi_j` built from {lean}`φ`, and let {lean}`r` be the
+endpoint exponent, $`1 + (n - 1) / r = (n - 1) / 2`, with Hölder conjugate {lean}`r'`. Put
+$`\gamma = n / 2 - n / r - 1 / 2`. There is $`C` such that for every $`j \in \mathbb{Z}` and every
+almost everywhere strongly measurable $`F : \mathbb{R} \to L^2(E)`,
 
-`‖∫ W₊(-s) Pⱼ F(s) ds‖₂ ≤ C 2^{jγ} ‖F‖_{L²_t L^{r'}_x}`.
+$`\left\|\int W_+(-s) P_j F(s) \, ds\right\|_2 \le C 2^{j\gamma} \|F\|_{L^2_t L^{r'}_x}`.
 
-This is the case `ψ = ψ₀` of
-`TauCeti.exists_enorm_integral_fourierMultiplierCLM_halfWavePropagator_neg_le_of_endpoint`. -/
+This is the case $`\psi = \psi_0` of
+{name}`TauCeti.exists_enorm_integral_fourierMultiplierCLM_halfWavePropagator_neg_le_of_endpoint`. -/
 theorem exists_enorm_integral_halfWavePropagator_neg_littlewoodPaley_le_of_endpoint
     (hn : 3 < Module.finrank ℝ E)
     (hr : 1 + ((Module.finrank ℝ E : ℝ) - 1) * (r⁻¹).toReal = ((Module.finrank ℝ E : ℝ) - 1) / 2) :
@@ -540,17 +557,18 @@ theorem exists_enorm_integral_halfWavePropagator_neg_littlewoodPaley_le_of_endpo
   simpa only [Lp.star_eq_self_of_ae_eq_ofReal hm, fourierMultiplierCLM_halfWavePropagator_apply,
     one_div] using hC j m (ae_eq_littlewoodPaley_zero_comp_smul hm) F hF
 
-/-- **The endpoint Strichartz estimate for the frequency-localized wave equation**, in weak form,
-for the Littlewood–Paley blocks. Let `E` have dimension `n ≥ 4`, let `Pⱼ` be the `L²` Fourier
-multiplier with the Littlewood–Paley symbol `ψⱼ` built from `φ`, and let `r` be the endpoint
-exponent, `1 + (n - 1) / r = (n - 1) / 2`, with Hölder conjugate `r'`. Put
-`γ = n / 2 - n / r - 1 / 2`. There is `C` such that for every `j ∈ ℤ`, every `f ∈ L²(E)` and
-every integrable `G : ℝ → L²(E)`,
+/-- *The endpoint Strichartz estimate for the frequency-localized wave equation*, in weak form, for
+the Littlewood–Paley blocks. Let {lean}`E` have dimension $`n \ge 4`, let $`P_j` be the $`L^2`
+Fourier multiplier with the Littlewood–Paley symbol $`\psi_j` built from {lean}`φ`, and let
+{lean}`r` be the endpoint exponent, $`1 + (n - 1) / r = (n - 1) / 2`, with Hölder conjugate
+{lean}`r'`. Put $`\gamma = n / 2 - n / r - 1 / 2`. There is $`C` such that for every
+$`j \in \mathbb{Z}`, every $`f \in L^2(E)` and every integrable $`G : \mathbb{R} \to L^2(E)`,
 
-`|∫ ⟪W₊(t) Pⱼ f, G(t)⟫ dt| ≤ C 2^{jγ} ‖f‖₂ ‖G‖_{L²_t L^{r'}_x}`.
+$`\left|\int \langle W_+(t) P_j f, G(t)\rangle \, dt\right| \le C 2^{j\gamma} \|f\|_2 \|G\|_{L^2_t L^{r'}_x}`.
 
-This is the case `ψ = ψ₀` of
-`TauCeti.exists_enorm_integral_inner_halfWavePropagator_fourierMultiplierCLM_le_of_endpoint`. -/
+This is the case $`\psi = \psi_0` of
+{name}`TauCeti.exists_enorm_integral_inner_halfWavePropagator_fourierMultiplierCLM_le_of_endpoint`.
+-/
 theorem exists_enorm_integral_inner_halfWavePropagator_littlewoodPaley_le_of_endpoint
     (hn : 3 < Module.finrank ℝ E)
     (hr : 1 + ((Module.finrank ℝ E : ℝ) - 1) * (r⁻¹).toReal = ((Module.finrank ℝ E : ℝ) - 1) / 2) :
@@ -568,13 +586,14 @@ theorem exists_enorm_integral_inner_halfWavePropagator_littlewoodPaley_le_of_end
   refine ⟨C, fun j m hm f G hG ↦ ?_⟩
   simpa only [one_div] using hC j m (ae_eq_littlewoodPaley_zero_comp_smul hm) f G hG
 
-/-- **The endpoint Strichartz estimate for the frequency-localized wave equation** in mixed norm,
-for the Littlewood–Paley blocks. Let `E` have dimension `n ≥ 4`, let `Pⱼ` be the `L²` Fourier
-multiplier with the Littlewood–Paley symbol `ψⱼ` built from `φ`, and let `r` be the endpoint
-exponent, `1 + (n - 1) / r = (n - 1) / 2`. Put `γ = n / 2 - n / r - 1 / 2`. There is `C` such that
-for every `j ∈ ℤ` and every `f ∈ L²(E)`,
+/-- *The endpoint Strichartz estimate for the frequency-localized wave equation* in mixed norm, for
+the Littlewood–Paley blocks. Let {lean}`E` have dimension $`n \ge 4`, let $`P_j` be the $`L^2`
+Fourier multiplier with the Littlewood–Paley symbol $`\psi_j` built from {lean}`φ`, and let
+{lean}`r` be the endpoint exponent, $`1 + (n - 1) / r = (n - 1) / 2`. Put
+$`\gamma = n / 2 - n / r - 1 / 2`. There is $`C` such that for every $`j \in \mathbb{Z}` and every
+$`f \in L^2(E)`,
 
-`‖W₊(t) Pⱼ f‖_{L²_t L^r_x} ≤ C 2^{jγ} ‖f‖₂`. -/
+$`\|W_+(t) P_j f\|_{L^2_t L^r_x} \le C 2^{j\gamma} \|f\|_2`. -/
 theorem exists_eLpNorm_eLpNorm_halfWavePropagator_littlewoodPaley_le_of_endpoint
     (hn : 3 < Module.finrank ℝ E)
     (hr : 1 + ((Module.finrank ℝ E : ℝ) - 1) * (r⁻¹).toReal = ((Module.finrank ℝ E : ℝ) - 1) / 2) :
@@ -593,17 +612,18 @@ theorem exists_eLpNorm_eLpNorm_halfWavePropagator_littlewoodPaley_le_of_endpoint
     |>.eLpNorm_eLpNorm_le_of_forall_enorm_integral_inner_le (p' := 2) (q' := (1 - r⁻¹)⁻¹)
       fun G hG _ ↦ hC j m hm f G hG⟩
 
-/-- **The endpoint bilinear estimate for the frequency-localized wave equation on every region of
-times**, for the Littlewood–Paley blocks. Let `E` have dimension `n ≥ 4`, let `Pⱼ` be the `L²`
-Fourier multiplier with the Littlewood–Paley symbol `ψⱼ` built from `φ`, and let `r` be the endpoint
-exponent, `1 + (n - 1) / r = (n - 1) / 2`, with Hölder conjugate `r'`. Put
-`γ = n / 2 - n / r - 1 / 2`. There is `C` such that for every `j ∈ ℤ`, every measurable set `R` of
-pairs of times `(s, t)` and all integrable `F, G : ℝ → L²(E)`,
+/-- *The endpoint bilinear estimate for the frequency-localized wave equation on every region of
+times*, for the Littlewood–Paley blocks. Let {lean}`E` have dimension $`n \ge 4`, let $`P_j` be the
+$`L^2` Fourier multiplier with the Littlewood–Paley symbol $`\psi_j` built from {lean}`φ`, and let
+{lean}`r` be the endpoint exponent, $`1 + (n - 1) / r = (n - 1) / 2`, with Hölder conjugate
+{lean}`r'`. Put $`\gamma = n / 2 - n / r - 1 / 2`. There is $`C` such that for every
+$`j \in \mathbb{Z}`, every measurable set $`R` of pairs of times $`(s, t)` and all integrable
+$`F, G : \mathbb{R} \to L^2(E)`,
 
-`|∫∫_R ⟪W₊(t - s) Pⱼ Pⱼ F(s), G(t)⟫ ds dt| ≤ C 2^{2jγ} ‖F‖_{L²_t L^{r'}_x} ‖G‖_{L²_t L^{r'}_x}`.
+$`\left|\iint_R \langle W_+(t - s) P_j P_j F(s), G(t)\rangle \, ds \, dt\right| \le C 2^{2j\gamma} \|F\|_{L^2_t L^{r'}_x} \|G\|_{L^2_t L^{r'}_x}`.
 
-This is the case `ψ = ψ₀` of
-`TauCeti.exists_enorm_setIntegral_inner_halfWavePropagator_sub_fourierMultiplierCLM_le_of_endpoint`.
+This is the case $`\psi = \psi_0` of
+{name}`TauCeti.exists_enorm_setIntegral_inner_halfWavePropagator_sub_fourierMultiplierCLM_le_of_endpoint`.
 -/
 theorem exists_enorm_setIntegral_inner_halfWavePropagator_sub_littlewoodPaley_le_of_endpoint
     (hn : 3 < Module.finrank ℝ E)

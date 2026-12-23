@@ -12,57 +12,81 @@ public import TauCeti.Analysis.PDE.Vortex.Deformation
 import Mathlib.Analysis.InnerProductSpace.Adjoint
 import TauCeti.Analysis.InnerProductSpace.Laplacian.Basic
 import TauCeti.MeasureTheory.Function.Lp.Norm
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The gauge-fixed vortex operator at a general field
 
-This file continues `TauCeti.Analysis.PDE.Vortex.Deformation`, in the same coordinates: a field
-`x = (A₁, A₂, p, q)` represents `a = i (A₁ ds + A₂ dt)` and `α = 2 (p + i q)`, and the coefficient
-metric `|b|² + |δα|² / 4` on variations is the Euclidean metric. The infinitesimal gauge action
-`d₀ = gaugeDirection x` sends a real phase `f` to `(-∂₁ f, -∂₂ f, -q f, p f)`, and its formal
-`L²` adjoint is
+This file continues {module}`TauCeti.Analysis.PDE.Vortex.Deformation`, in the same coordinates: a
+field $`x = (A_1, A_2, p, q)` represents $`a = i (A_1\, ds + A_2\, dt)` and $`\alpha = 2 (p + i q)`,
+and the coefficient metric $`|b|^2 + |\delta\alpha|^2 / 4` on variations is the Euclidean metric.
+The infinitesimal gauge action {forward_lean (ns := TauCeti.Vortex)}`d₀ = gaugeDirection x` sends a
+real phase $`f` to $`(-\partial_1 f, -\partial_2 f, -q f, p f)`, and its formal $`L^2` adjoint is
 
-  `d₀* y = ∂₁ y₀ + ∂₂ y₁ + p y₃ - q y₂` (`gaugeAdjoint`).
+  $`d_0^* y = \partial_1 y_0 + \partial_2 y_1 + p y_3 - q y_2`
+  ({forward (full := TauCeti.Vortex.gaugeAdjoint)}`gaugeAdjoint`).
 
-The gauge-fixed operator `L_x = d₀* ⊕ d₁` (`gaugeFixedOperator`) puts this gauge-fixing row in
-front of the three rows of `linearizedEquation`, and `gaugeFixedAdjoint` is its formal adjoint
-`L_x*` for the Euclidean metrics on fields and on `ℝ ⊕ ℝ ⊕ ℂ`. At the vacuum they are the operators
-`vacuumOperator` and `vacuumAdjoint` (`gaugeFixedOperator_vacuumField`,
-`gaugeFixedAdjoint_vacuumField`).
+The gauge-fixed operator $`L_x = d_0^* \oplus d_1`
+({forward (full := TauCeti.Vortex.gaugeFixedOperator)}`gaugeFixedOperator`) puts this gauge-fixing
+row in front of the three rows of {forward_lean (ns := TauCeti.Vortex)}`linearizedEquation`, and
+{forward (full := TauCeti.Vortex.gaugeFixedAdjoint)}`gaugeFixedAdjoint` is its formal adjoint
+$`L_x^*` for the Euclidean metrics on fields and on
+$`\mathbb{R} \oplus \mathbb{R} \oplus \mathbb{C}`. At the vacuum they are the operators
+{forward_lean (ns := TauCeti.Vortex)}`vacuumOperator` and
+{forward_lean (ns := TauCeti.Vortex)}`vacuumAdjoint`
+({forward (full := TauCeti.Vortex.gaugeFixedOperator_vacuumField)}`gaugeFixedOperator_vacuumField`,
+{forward (full := TauCeti.Vortex.gaugeFixedAdjoint_vacuumField)}`gaugeFixedAdjoint_vacuumField`).
 
-Principal symbols, Leibniz rules, and the interpolation defect `equation_lineMap` are in
-`TauCeti.Analysis.PDE.Vortex.Gauge.Symbol`; the pointwise Weitzenböck formulas for `L_x L_x*` and
-`L_x* L_x` are in `TauCeti.Analysis.PDE.Vortex.Gauge.Weitzenbock`; integration by parts and the
-equivalence of `C¹` weak and classical solutions are in
-`TauCeti.Analysis.PDE.Vortex.Gauge.IntegrationByParts`.
+Principal symbols, Leibniz rules, and the interpolation defect
+{name (scope := "TauCeti.Analysis.PDE.Vortex.Gauge.Symbol")}`TauCeti.Vortex.equation_lineMap` are in
+{module -checked}`TauCeti.Analysis.PDE.Vortex.Gauge.Symbol`; the pointwise Weitzenböck formulas for
+$`L_x L_x^*` and $`L_x^* L_x` are in
+{module -checked}`TauCeti.Analysis.PDE.Vortex.Gauge.Weitzenbock`; integration by parts and the
+equivalence of $`C^1` weak and classical solutions are in
+{module -checked}`TauCeti.Analysis.PDE.Vortex.Gauge.IntegrationByParts`.
 
 ## Main results
 
-* `gaugeFixedOperator_eq_gaugeFixedFirstOrder_add`: `L_x y` splits as its constant-coefficient
-  first-order part `gaugeFixedFirstOrder`, applied to the gradients of the coordinates of `y`, plus
-  its zeroth-order part `gaugeFixedZerothOrder`, bilinear in the values of `x` and `y`.
-* `gaugeFixedAdjoint_eq_gaugeFixedAdjointFirstOrder_add`: likewise `L_x* η` splits as
-  `gaugeFixedAdjointFirstOrder` of the gradients plus `gaugeFixedAdjointZerothOrder`, the
-  transpose of the zeroth-order part of `L_x` (`inner_gaugeFixedAdjointZerothOrder`).
-* `gaugeAdjoint_gaugeDirection`: `d₀* d₀ f = -Δ f + (|α|² / 4) f` pointwise, at every field.
-* `gaugeFixedOperator_eq_add_gaugeFixedZerothOrder`: `L_x` is `L_x'` plus multiplication by
-  `gaugeFixedZerothOrder (x z - x' z)`; with `x' = vacuumField`, `L_x` is the vacuum operator
-  plus this zeroth-order term.
-* `inner_gaugeFixedAdjoint_eq_add_inner_gaugeFixedZerothOrder`: `L_x*` is `L_x'*` plus the
-  transpose of `L_x - L_x'`.
-* `inner_gaugeFixedOperator_eq_add_inner_toEuclideanLin_transpose`: tested against a value `v`,
-  `L_x - L_x'` moves to `v` as the transposed matrix, which is `L_x* - L_x'*`.
-* `gaugeFixedKernel x`: the kernel of `L_x` on `C²` square-integrable variations, a real
-  subspace. Its elements are continuous, so taking `L²` classes embeds it in `L²(ℂ; ℝ⁴)`
-  (`gaugeFixedKernelToLp`, `gaugeFixedKernelToLp_injective`, `norm_gaugeFixedKernelToLp`).
+* {forward (full := TauCeti.Vortex.gaugeFixedOperator_eq_gaugeFixedFirstOrder_add)}`gaugeFixedOperator_eq_gaugeFixedFirstOrder_add`:
+  $`L_x y` splits as its constant-coefficient first-order part
+  {forward (full := TauCeti.Vortex.gaugeFixedFirstOrder)}`gaugeFixedFirstOrder`, applied to the
+  gradients of the coordinates of $`y`, plus its zeroth-order part
+  {forward (full := TauCeti.Vortex.gaugeFixedZerothOrder)}`gaugeFixedZerothOrder`, bilinear in the
+  values of $`x` and $`y`.
+* {forward (full := TauCeti.Vortex.gaugeFixedAdjoint_eq_gaugeFixedAdjointFirstOrder_add)}`gaugeFixedAdjoint_eq_gaugeFixedAdjointFirstOrder_add`:
+  likewise $`L_x^* \eta` splits as
+  {forward (full := TauCeti.Vortex.gaugeFixedAdjointFirstOrder)}`gaugeFixedAdjointFirstOrder` of the
+  gradients plus
+  {forward (full := TauCeti.Vortex.gaugeFixedAdjointZerothOrder)}`gaugeFixedAdjointZerothOrder`, the
+  transpose of the zeroth-order part of $`L_x`
+  ({forward (full := TauCeti.Vortex.inner_gaugeFixedAdjointZerothOrder)}`inner_gaugeFixedAdjointZerothOrder`).
+* {forward (full := TauCeti.Vortex.gaugeAdjoint_gaugeDirection)}`gaugeAdjoint_gaugeDirection`:
+  $`d_0^* d_0 f = -\Delta f + (|\alpha|^2 / 4) f` pointwise, at every field.
+* {forward (full := TauCeti.Vortex.gaugeFixedOperator_eq_add_gaugeFixedZerothOrder)}`gaugeFixedOperator_eq_add_gaugeFixedZerothOrder`:
+  $`L_x` is $`L_x'` plus multiplication by $`\operatorname{gaugeFixedZerothOrder}(x(z) - x'(z))`;
+  with {forward_lean (ns := TauCeti.Vortex)}`x' = vacuumField`, $`L_x` is the vacuum operator plus
+  this zeroth-order term.
+* {forward (full := TauCeti.Vortex.inner_gaugeFixedAdjoint_eq_add_inner_gaugeFixedZerothOrder)}`inner_gaugeFixedAdjoint_eq_add_inner_gaugeFixedZerothOrder`:
+  $`L_x^*` is $`L_x'\cdot` plus the transpose of $`L_x - L_x'`.
+* {forward (full := TauCeti.Vortex.inner_gaugeFixedOperator_eq_add_inner_toEuclideanLin_transpose)}`inner_gaugeFixedOperator_eq_add_inner_toEuclideanLin_transpose`:
+  tested against a value $`v`, $`L_x - L_x'` moves to $`v` as the transposed matrix, which is
+  $`L_x^* - L_x'\cdot`.
+* {forward_lean (ns := TauCeti.Vortex)}`gaugeFixedKernel x`: the kernel of $`L_x` on $`C^2`
+  square-integrable variations, a real subspace. Its elements are continuous, so taking $`L^2`
+  classes embeds it in $`L^2(\mathbb{C}; \mathbb{R}^4)`
+  ({forward (full := TauCeti.Vortex.gaugeFixedKernelToLp)}`gaugeFixedKernelToLp`,
+  {forward (full := TauCeti.Vortex.gaugeFixedKernelToLp_injective)}`gaugeFixedKernelToLp_injective`,
+  {forward (full := TauCeti.Vortex.norm_gaugeFixedKernelToLp)}`norm_gaugeFixedKernelToLp`).
 
 These are smooth differential expressions; no completed field space, Fredholm property or
 cokernel statement is asserted.
 
 ## References
 
-* A. Jaffe and C. H. Taubes, *Vortices and Monopoles*, Progress in Physics 2, Birkhäuser, 1980.
-* C. H. Taubes, *Arbitrary N-vortex solutions to the first order Ginzburg–Landau equations*,
+* A. Jaffe and C. H. Taubes, _Vortices and Monopoles_, Progress in Physics 2, Birkhäuser, 1980.
+* C. H. Taubes, _Arbitrary N-vortex solutions to the first order Ginzburg–Landau equations_,
   Comm. Math. Phys. 72 (1980), 277--292.
 -/
 
@@ -75,20 +99,25 @@ namespace TauCeti.Vortex
 open Complex MeasureTheory
 open scoped Laplacian InnerProductSpace RealInnerProductSpace Gradient
 
-/-- The formal `L²` adjoint `d₀*` of the infinitesimal gauge action `gaugeDirection x`, applied to
-a variation `y`: `d₀* y = ∂₁ y₀ + ∂₂ y₁ + p y₃ - q y₂`. See `integral_mul_gaugeAdjoint`. -/
+/-- The formal $`L^2` adjoint $`d_0^*` of the infinitesimal gauge action {lean}`gaugeDirection x`,
+applied to a variation {lean}`y`: $`d_0^* y = \partial_1 y_0 + \partial_2 y_1 + p y_3 - q y_2`. See
+{name (scope := "TauCeti.Analysis.PDE.Vortex.Gauge.IntegrationByParts")}`TauCeti.Vortex.integral_mul_gaugeAdjoint`.
+-/
 def gaugeAdjoint (x y : ℂ → EuclideanSpace ℝ (Fin 4)) (z : ℂ) : ℝ :=
   fderiv ℝ (fun w ↦ y w 0) z 1 + fderiv ℝ (fun w ↦ y w 1) z I + x z 2 * y z 3 - x z 3 * y z 2
 
-/-- The gauge-fixed linearization `L_x = d₀* ⊕ d₁` of the vortex equation at the field `x`: the
-gauge-fixing row `gaugeAdjoint x y` followed by the three rows of `linearizedEquation x y`. -/
+/-- The gauge-fixed linearization $`L_x = d_0^* \oplus d_1` of the vortex equation at the field
+{lean}`x`: the gauge-fixing row {lean}`gaugeAdjoint x y` followed by the three rows of
+{lean}`linearizedEquation x y`. -/
 def gaugeFixedOperator (x y : ℂ → EuclideanSpace ℝ (Fin 4)) (z : ℂ) :
     EuclideanSpace ℝ (Fin 4) :=
   !₂[gaugeAdjoint x y z, linearizedEquation x y z 0, linearizedEquation x y z 1,
     linearizedEquation x y z 2]
 
-/-- The formal `L²` adjoint `L_x*` of `gaugeFixedOperator x`, for the Euclidean metrics on the
-coordinates of variations and of `ℝ ⊕ ℝ ⊕ ℂ`. See `integral_inner_gaugeFixedOperator`. -/
+/-- The formal $`L^2` adjoint $`L_x^*` of {lean}`gaugeFixedOperator x`, for the Euclidean metrics on
+the coordinates of variations and of $`\mathbb{R} \oplus \mathbb{R} \oplus \mathbb{C}`. See
+{name (scope := "TauCeti.Analysis.PDE.Vortex.Gauge.IntegrationByParts")}`TauCeti.Vortex.integral_inner_gaugeFixedOperator`.
+-/
 def gaugeFixedAdjoint (x η : ℂ → EuclideanSpace ℝ (Fin 4)) (z : ℂ) :
     EuclideanSpace ℝ (Fin 4) :=
   !₂[-fderiv ℝ (fun w ↦ η w 0) z 1 - fderiv ℝ (fun w ↦ η w 1) z I +
@@ -100,72 +129,72 @@ def gaugeFixedAdjoint (x η : ℂ → EuclideanSpace ℝ (Fin 4)) (z : ℂ) :
     -fderiv ℝ (fun w ↦ η w 3) z 1 + fderiv ℝ (fun w ↦ η w 2) z I -
       x z 0 * η z 2 - x z 1 * η z 3 + x z 2 * η z 0 + x z 3 * η z 1]
 
-/-- The defining formula of `d₀*`. -/
+/-- The defining formula of $`d_0^*`. -/
 @[simp]
 theorem gaugeAdjoint_def (x y : ℂ → EuclideanSpace ℝ (Fin 4)) (z : ℂ) :
     gaugeAdjoint x y z = fderiv ℝ (fun w ↦ y w 0) z 1 + fderiv ℝ (fun w ↦ y w 1) z I +
       x z 2 * y z 3 - x z 3 * y z 2 := by
   rfl
 
-/-- The gauge-fixing row of `L_x`. -/
+/-- The gauge-fixing row of $`L_x`. -/
 @[simp]
 theorem gaugeFixedOperator_apply_zero (x y : ℂ → EuclideanSpace ℝ (Fin 4)) (z : ℂ) :
     gaugeFixedOperator x y z 0 = gaugeAdjoint x y z := by
   rfl
 
-/-- The curvature row of `L_x`. -/
+/-- The curvature row of $`L_x`. -/
 @[simp]
 theorem gaugeFixedOperator_apply_one (x y : ℂ → EuclideanSpace ℝ (Fin 4)) (z : ℂ) :
     gaugeFixedOperator x y z 1 = linearizedEquation x y z 0 := by
   rfl
 
-/-- The real `∂bar` row of `L_x`. -/
+/-- The real $`\bar\partial` row of $`L_x`. -/
 @[simp]
 theorem gaugeFixedOperator_apply_two (x y : ℂ → EuclideanSpace ℝ (Fin 4)) (z : ℂ) :
     gaugeFixedOperator x y z 2 = linearizedEquation x y z 1 := by
   rfl
 
-/-- The imaginary `∂bar` row of `L_x`. -/
+/-- The imaginary $`\bar\partial` row of $`L_x`. -/
 @[simp]
 theorem gaugeFixedOperator_apply_three (x y : ℂ → EuclideanSpace ℝ (Fin 4)) (z : ℂ) :
     gaugeFixedOperator x y z 3 = linearizedEquation x y z 2 := by
   rfl
 
-/-- The rows of `L_x` after the gauge-fixing row are those of the linearized equation. -/
+/-- The rows of $`L_x` after the gauge-fixing row are those of the linearized equation. -/
 @[simp]
 theorem gaugeFixedOperator_apply_succ (x y : ℂ → EuclideanSpace ℝ (Fin 4)) (z : ℂ) (i : Fin 3) :
     gaugeFixedOperator x y z i.succ = linearizedEquation x y z i := by
   fin_cases i <;> rfl
 
-/-- The first connection component of `L_x*`. -/
+/-- The first connection component of $`L_x^*`. -/
 @[simp]
 theorem gaugeFixedAdjoint_apply_zero (x η : ℂ → EuclideanSpace ℝ (Fin 4)) (z : ℂ) :
     gaugeFixedAdjoint x η z 0 = -fderiv ℝ (fun w ↦ η w 0) z 1 - fderiv ℝ (fun w ↦ η w 1) z I +
       x z 2 * η z 3 - x z 3 * η z 2 := by
   rfl
 
-/-- The second connection component of `L_x*`. -/
+/-- The second connection component of $`L_x^*`. -/
 @[simp]
 theorem gaugeFixedAdjoint_apply_one (x η : ℂ → EuclideanSpace ℝ (Fin 4)) (z : ℂ) :
     gaugeFixedAdjoint x η z 1 = -fderiv ℝ (fun w ↦ η w 0) z I + fderiv ℝ (fun w ↦ η w 1) z 1 -
       x z 2 * η z 2 - x z 3 * η z 3 := by
   rfl
 
-/-- The real section component of `L_x*`. -/
+/-- The real section component of $`L_x^*`. -/
 @[simp]
 theorem gaugeFixedAdjoint_apply_two (x η : ℂ → EuclideanSpace ℝ (Fin 4)) (z : ℂ) :
     gaugeFixedAdjoint x η z 2 = -fderiv ℝ (fun w ↦ η w 2) z 1 - fderiv ℝ (fun w ↦ η w 3) z I -
       x z 1 * η z 2 + x z 0 * η z 3 - x z 3 * η z 0 + x z 2 * η z 1 := by
   rfl
 
-/-- The imaginary section component of `L_x*`. -/
+/-- The imaginary section component of $`L_x^*`. -/
 @[simp]
 theorem gaugeFixedAdjoint_apply_three (x η : ℂ → EuclideanSpace ℝ (Fin 4)) (z : ℂ) :
     gaugeFixedAdjoint x η z 3 = -fderiv ℝ (fun w ↦ η w 3) z 1 + fderiv ℝ (fun w ↦ η w 2) z I -
       x z 0 * η z 2 - x z 1 * η z 3 + x z 2 * η z 0 + x z 3 * η z 1 := by
   rfl
 
-/-- `d₀*` preserves addition of variations differentiable at the point. -/
+/-- $`d_0^*` preserves addition of variations differentiable at the point. -/
 theorem gaugeAdjoint_add (x : ℂ → EuclideanSpace ℝ (Fin 4)) {y v : ℂ → EuclideanSpace ℝ (Fin 4)}
     {z : ℂ} (hy : DifferentiableAt ℝ y z) (hv : DifferentiableAt ℝ v z) :
     gaugeAdjoint x (y + v) z = gaugeAdjoint x y z + gaugeAdjoint x v z := by
@@ -176,7 +205,7 @@ theorem gaugeAdjoint_add (x : ℂ → EuclideanSpace ℝ (Fin 4)) {y v : ℂ →
   simp [fderiv_fun_add, hyi, hvi]
   ring
 
-/-- `d₀*` preserves differences of variations whose connection coordinates are differentiable at
+/-- $`d_0^*` preserves differences of variations whose connection coordinates are differentiable at
 the point; these are the only coordinates it differentiates. -/
 theorem gaugeAdjoint_sub (x : ℂ → EuclideanSpace ℝ (Fin 4)) {y v : ℂ → EuclideanSpace ℝ (Fin 4)}
     {z : ℂ} (hy₀ : DifferentiableAt ℝ (fun w ↦ y w 0) z)
@@ -186,7 +215,7 @@ theorem gaugeAdjoint_sub (x : ℂ → EuclideanSpace ℝ (Fin 4)) {y v : ℂ →
   simp [fderiv_fun_sub hy₀ hv₀, fderiv_fun_sub hy₁ hv₁]
   ring
 
-/-- `d₀*` commutes with real scalar multiplication of variations. -/
+/-- $`d_0^*` commutes with real scalar multiplication of variations. -/
 theorem gaugeAdjoint_smul (x y : ℂ → EuclideanSpace ℝ (Fin 4)) (t : ℝ) (z : ℂ) :
     gaugeAdjoint x (t • y) z = t * gaugeAdjoint x y z := by
   have hd (i : Fin 4) : fderiv ℝ (fun w ↦ t * y w i) z = t • fderiv ℝ (fun w ↦ y w i) z :=
@@ -194,7 +223,7 @@ theorem gaugeAdjoint_smul (x y : ℂ → EuclideanSpace ℝ (Fin 4)) (t : ℝ) (
   simp [hd]
   ring
 
-/-- `L_x` preserves addition of variations differentiable at the point. -/
+/-- $`L_x` preserves addition of variations differentiable at the point. -/
 theorem gaugeFixedOperator_add (x : ℂ → EuclideanSpace ℝ (Fin 4))
     {y v : ℂ → EuclideanSpace ℝ (Fin 4)} {z : ℂ} (hy : DifferentiableAt ℝ y z)
     (hv : DifferentiableAt ℝ v z) :
@@ -209,7 +238,7 @@ theorem gaugeFixedOperator_add (x : ℂ → EuclideanSpace ℝ (Fin 4))
   · simp [-gaugeAdjoint_def, gaugeAdjoint_add x hy hv]
   all_goals simp [hL]
 
-/-- `L_x y` at a point depends only on the germ of the variation `y` there. -/
+/-- $`L_x y` at a point depends only on the germ of the variation {lean}`y` there. -/
 theorem gaugeFixedOperator_congr_nhds (x : ℂ → EuclideanSpace ℝ (Fin 4))
     {y v : ℂ → EuclideanSpace ℝ (Fin 4)} {z : ℂ} (h : y =ᶠ[nhds z] v) :
     gaugeFixedOperator x y z = gaugeFixedOperator x v z := by
@@ -220,7 +249,7 @@ theorem gaugeFixedOperator_congr_nhds (x : ℂ → EuclideanSpace ℝ (Fin 4))
     simp [-gaugeAdjoint_def, gaugeAdjoint, linearizedEquation_apply_zero,
       linearizedEquation_apply_one, linearizedEquation_apply_two, h.eq_of_nhds, (hi _).fderiv_eq]
 
-/-- `L_x` commutes with real scalar multiplication of variations. -/
+/-- $`L_x` commutes with real scalar multiplication of variations. -/
 theorem gaugeFixedOperator_smul (x y : ℂ → EuclideanSpace ℝ (Fin 4)) (t : ℝ) (z : ℂ) :
     gaugeFixedOperator x (t • y) z = t • gaugeFixedOperator x y z := by
   have hL := linearizedEquation_smul x y t z
@@ -229,7 +258,7 @@ theorem gaugeFixedOperator_smul (x y : ℂ → EuclideanSpace ℝ (Fin 4)) (t : 
   · simp [-gaugeAdjoint_def, gaugeAdjoint_smul x y t z]
   all_goals simp [hL]
 
-/-- `L_x` preserves differences of variations differentiable at the point. -/
+/-- $`L_x` preserves differences of variations differentiable at the point. -/
 theorem gaugeFixedOperator_sub (x : ℂ → EuclideanSpace ℝ (Fin 4))
     {y v : ℂ → EuclideanSpace ℝ (Fin 4)} {z : ℂ} (hy : DifferentiableAt ℝ y z)
     (hv : DifferentiableAt ℝ v z) :
@@ -237,14 +266,14 @@ theorem gaugeFixedOperator_sub (x : ℂ → EuclideanSpace ℝ (Fin 4))
   rw [sub_eq_add_neg, ← neg_one_smul ℝ v, gaugeFixedOperator_add x hy (hv.const_smul _),
     gaugeFixedOperator_smul, neg_one_smul, sub_eq_add_neg]
 
-/-- `L_x` sends the zero variation to zero. -/
+/-- $`L_x` sends the zero variation to zero. -/
 @[simp]
 theorem gaugeFixedOperator_zero (x : ℂ → EuclideanSpace ℝ (Fin 4)) :
     gaugeFixedOperator x 0 = 0 := by
   funext z
   simpa using gaugeFixedOperator_smul x 0 0 z
 
-/-- `L_x*` preserves addition of arguments differentiable at the point. -/
+/-- $`L_x^*` preserves addition of arguments differentiable at the point. -/
 theorem gaugeFixedAdjoint_add (x : ℂ → EuclideanSpace ℝ (Fin 4))
     {η ν : ℂ → EuclideanSpace ℝ (Fin 4)} {z : ℂ} (hη : DifferentiableAt ℝ η z)
     (hν : DifferentiableAt ℝ ν z) :
@@ -256,7 +285,7 @@ theorem gaugeFixedAdjoint_add (x : ℂ → EuclideanSpace ℝ (Fin 4))
   ext i
   fin_cases i <;> simp [fderiv_fun_add, hηi, hνi] <;> ring
 
-/-- `L_x*` commutes with real scalar multiplication. -/
+/-- $`L_x^*` commutes with real scalar multiplication. -/
 theorem gaugeFixedAdjoint_smul (x η : ℂ → EuclideanSpace ℝ (Fin 4)) (t : ℝ) (z : ℂ) :
     gaugeFixedAdjoint x (t • η) z = t • gaugeFixedAdjoint x η z := by
   have hd (i : Fin 4) : fderiv ℝ (fun w ↦ t * η w i) z = t • fderiv ℝ (fun w ↦ η w i) z :=
@@ -264,14 +293,14 @@ theorem gaugeFixedAdjoint_smul (x η : ℂ → EuclideanSpace ℝ (Fin 4)) (t : 
   ext i
   fin_cases i <;> simp [hd] <;> ring
 
-/-- `L_x*` sends zero to zero. -/
+/-- $`L_x^*` sends zero to zero. -/
 @[simp]
 theorem gaugeFixedAdjoint_zero (x : ℂ → EuclideanSpace ℝ (Fin 4)) :
     gaugeFixedAdjoint x 0 = 0 := by
   funext z
   simpa using gaugeFixedAdjoint_smul x 0 0 z
 
-/-- `L_x* η` at a point depends only on the germ of `η` there. -/
+/-- $`L_x^* \eta` at a point depends only on the germ of {lean}`η` there. -/
 theorem gaugeFixedAdjoint_congr_nhds (x : ℂ → EuclideanSpace ℝ (Fin 4))
     {η ν : ℂ → EuclideanSpace ℝ (Fin 4)} {z : ℂ} (h : η =ᶠ[nhds z] ν) :
     gaugeFixedAdjoint x η z = gaugeFixedAdjoint x ν z := by
@@ -281,17 +310,19 @@ theorem gaugeFixedAdjoint_congr_nhds (x : ℂ → EuclideanSpace ℝ (Fin 4))
   fin_cases i <;> simp [h.eq_of_nhds, (hi _).fderiv_eq]
 
 /-- The coefficient matrix of the zeroth-order part of the gauge-fixed operator at a field with
-value `w`. It is linear in `w`, and `L_x - L₀` is multiplication by the matrix at
-`x z - vacuumField z` (`gaugeFixedOperator_eq_add_gaugeFixedZerothOrder`). -/
+value {lean}`w`. It is linear in {lean}`w`, and $`L_x - L_0` is multiplication by the matrix at
+$`x(z) - \operatorname{vacuumField}(z)`
+({forward}`gaugeFixedOperator_eq_add_gaugeFixedZerothOrder`). -/
 @[expose] def gaugeFixedZerothOrderMatrix (w : EuclideanSpace ℝ (Fin 4)) :
     Matrix (Fin 4) (Fin 4) ℝ :=
   !![0, 0, -w 3, w 2; 0, 0, w 2, w 3; -w 3, -w 2, -w 1, -w 0; w 2, -w 3, w 0, -w 1]
 
-/-- The zeroth-order part of the gauge-fixed operator `L_x`, as a bilinear map of the value `w` of
-the field and the value `v` of the variation: the matrix `gaugeFixedZerothOrderMatrix w` applied
-to `v`. These are the terms of `L_x y` without derivatives of `y`
-(`gaugeFixedOperator_eq_gaugeFixedFirstOrder_add`), and `L_x - L₀` is multiplication by
-`gaugeFixedZerothOrder (x z - vacuumField z)`. -/
+/-- The zeroth-order part of the gauge-fixed operator $`L_x`, as a bilinear map of the value $`w` of
+the field and the value $`v` of the variation: the matrix
+{forward_lean}`gaugeFixedZerothOrderMatrix w` applied to $`v`. These are the terms of $`L_x y`
+without derivatives of $`y` ({forward}`gaugeFixedOperator_eq_gaugeFixedFirstOrder_add`), and
+$`L_x - L_0` is multiplication by
+$`\operatorname{gaugeFixedZerothOrder}(x(z) - \operatorname{vacuumField}(z))`. -/
 def gaugeFixedZerothOrder :
     EuclideanSpace ℝ (Fin 4) →L[ℝ] EuclideanSpace ℝ (Fin 4) →L[ℝ] EuclideanSpace ℝ (Fin 4) :=
   LinearMap.toContinuousLinearMap <|
@@ -309,14 +340,14 @@ def gaugeFixedZerothOrder :
         (fun _ _ _ ↦ by
           ext i; fin_cases i <;> simp [gaugeFixedZerothOrderMatrix, Fin.sum_univ_four] <;> ring)
 
-/-- The defining formula of `gaugeFixedZerothOrder`. -/
+/-- The defining formula of {name}`gaugeFixedZerothOrder`. -/
 @[simp] theorem gaugeFixedZerothOrder_apply (w v : EuclideanSpace ℝ (Fin 4)) :
     gaugeFixedZerothOrder w v =
       WithLp.toLp 2 fun i ↦ ∑ j, gaugeFixedZerothOrderMatrix w i j * v j :=
   (rfl)
 
-/-- The adjoint of the zeroth-order part `Z(w, ·)` at a value `w` is multiplication by the
-transpose of the matrix `gaugeFixedZerothOrderMatrix w`. -/
+/-- The adjoint of the zeroth-order part $`Z(w, \cdot)` at a value {lean}`w` is multiplication by
+the transpose of the matrix {lean}`gaugeFixedZerothOrderMatrix w`. -/
 @[simp] theorem adjoint_gaugeFixedZerothOrder_apply (w y : EuclideanSpace ℝ (Fin 4)) :
     ContinuousLinearMap.adjoint (gaugeFixedZerothOrder w) y =
       WithLp.toLp 2 fun i ↦ ∑ j, gaugeFixedZerothOrderMatrix w j i * y j := by
@@ -329,10 +360,11 @@ transpose of the matrix `gaugeFixedZerothOrderMatrix w`. -/
     Finset.sum_ite_eq', Finset.mem_univ, ↓reduceIte, PiLp.inner_apply, RCLike.inner_apply,
     conj_trivial]
 
-/-- The first-order part of the gauge-fixed operator `L_x`, as a linear map of the gradients
-`g j = ∇y_j` of the four coordinates of the variation. Along the frame `(∂₁, ∂₂) = (1, i)`,
-`∂_k y_j = ⟪g j, e_k⟫`, and the rows are `∂₁y₀ + ∂₂y₁`, `∂₂y₀ - ∂₁y₁`, `∂₁y₂ - ∂₂y₃` and
-`∂₁y₃ + ∂₂y₂`. -/
+/-- The first-order part of the gauge-fixed operator $`L_x`, as a linear map of the gradients
+$`g j = \nabla y_j` of the four coordinates of the variation. Along the frame
+$`(\partial_1, \partial_2) = (1, i)`, $`\partial_k y_j = \langle g(j), e_k \rangle`, and the rows
+are $`\partial_1 y_0 + \partial_2 y_1`, $`\partial_2 y_0 - \partial_1 y_1`,
+$`\partial_1 y_2 - \partial_2 y_3` and $`\partial_1 y_3 + \partial_2 y_2`. -/
 def gaugeFixedFirstOrder : (Fin 4 → ℂ) →L[ℝ] EuclideanSpace ℝ (Fin 4) :=
   LinearMap.toContinuousLinearMap
     { toFun := fun g ↦ !₂[⟪g 0, 1⟫_ℝ + ⟪g 1, I⟫_ℝ, ⟪g 0, I⟫_ℝ - ⟪g 1, 1⟫_ℝ,
@@ -340,7 +372,7 @@ def gaugeFixedFirstOrder : (Fin 4 → ℂ) →L[ℝ] EuclideanSpace ℝ (Fin 4) 
       map_add' := fun _ _ ↦ by ext i; fin_cases i <;> simp [inner_add_left] <;> ring
       map_smul' := fun _ _ ↦ by ext i; fin_cases i <;> simp <;> ring }
 
-/-- The defining formula of `gaugeFixedFirstOrder`. -/
+/-- The defining formula of {name}`gaugeFixedFirstOrder`. -/
 @[simp] theorem gaugeFixedFirstOrder_apply (g : Fin 4 → ℂ) :
     gaugeFixedFirstOrder g = !₂[⟪g 0, 1⟫_ℝ + ⟪g 1, I⟫_ℝ, ⟪g 0, I⟫_ℝ - ⟪g 1, 1⟫_ℝ,
         ⟪g 2, 1⟫_ℝ - ⟪g 3, I⟫_ℝ, ⟪g 3, 1⟫_ℝ + ⟪g 2, I⟫_ℝ] :=
@@ -357,10 +389,11 @@ theorem gaugeFixedOperator_eq_gaugeFixedFirstOrder_add (x y : ℂ → EuclideanS
     simp [gaugeFixedFirstOrder_apply, gaugeFixedZerothOrder_apply, gaugeFixedZerothOrderMatrix,
       Fin.sum_univ_four, inner_gradient_left] <;> ring
 
-/-- The first-order part of the formal adjoint `L_x*`, as a linear map of the gradients
-`g j = ∇η_j` of the four coordinates of the test field. Along the frame `(∂₁, ∂₂) = (1, i)`,
-`∂_k η_j = ⟪g j, e_k⟫`, and the rows are `-∂₁η₀ - ∂₂η₁`, `∂₁η₁ - ∂₂η₀`, `-∂₁η₂ - ∂₂η₃` and
-`∂₂η₂ - ∂₁η₃`. -/
+/-- The first-order part of the formal adjoint $`L_x^*`, as a linear map of the gradients
+$`g j = \nabla\eta_j` of the four coordinates of the test field. Along the frame
+$`(\partial_1, \partial_2) = (1, i)`, $`\partial_k \eta_j = \langle g(j), e_k \rangle`, and the rows
+are $`-\partial_1 \eta_0 - \partial_2 \eta_1`, $`\partial_1 \eta_1 - \partial_2 \eta_0`,
+$`-\partial_1 \eta_2 - \partial_2 \eta_3` and $`\partial_2 \eta_2 - \partial_1 \eta_3`. -/
 def gaugeFixedAdjointFirstOrder : (Fin 4 → ℂ) →L[ℝ] EuclideanSpace ℝ (Fin 4) :=
   LinearMap.toContinuousLinearMap
     { toFun := fun g ↦ !₂[-⟪g 0, 1⟫_ℝ - ⟪g 1, I⟫_ℝ, ⟪g 1, 1⟫_ℝ - ⟪g 0, I⟫_ℝ,
@@ -368,16 +401,17 @@ def gaugeFixedAdjointFirstOrder : (Fin 4 → ℂ) →L[ℝ] EuclideanSpace ℝ (
       map_add' := fun _ _ ↦ by ext i; fin_cases i <;> simp [inner_add_left] <;> ring
       map_smul' := fun _ _ ↦ by ext i; fin_cases i <;> simp <;> ring }
 
-/-- The defining formula of `gaugeFixedAdjointFirstOrder`. -/
+/-- The defining formula of {name}`gaugeFixedAdjointFirstOrder`. -/
 @[simp] theorem gaugeFixedAdjointFirstOrder_apply (g : Fin 4 → ℂ) :
     gaugeFixedAdjointFirstOrder g = !₂[-⟪g 0, 1⟫_ℝ - ⟪g 1, I⟫_ℝ, ⟪g 1, 1⟫_ℝ - ⟪g 0, I⟫_ℝ,
         -⟪g 2, 1⟫_ℝ - ⟪g 3, I⟫_ℝ, ⟪g 2, I⟫_ℝ - ⟪g 3, 1⟫_ℝ] :=
   (rfl)
 
-/-- The zeroth-order part of the formal adjoint `L_x*`, as a bilinear map of the value `w` of the
-field and the value `v` of the test field: the adjoint of the zeroth-order part
-`gaugeFixedZerothOrder w` of `L_x` (`inner_gaugeFixedAdjointZerothOrder`), whose matrix is the
-transpose of `gaugeFixedZerothOrderMatrix w` (`gaugeFixedAdjointZerothOrder_apply`). -/
+/-- The zeroth-order part of the formal adjoint $`L_x^*`, as a bilinear map of the value $`w` of the
+field and the value $`v` of the test field: the adjoint of the zeroth-order part
+{forward_lean}`gaugeFixedZerothOrder w` of $`L_x` ({forward}`inner_gaugeFixedAdjointZerothOrder`),
+whose matrix is the transpose of {forward_lean}`gaugeFixedZerothOrderMatrix w`
+({forward}`gaugeFixedAdjointZerothOrder_apply`). -/
 def gaugeFixedAdjointZerothOrder :
     EuclideanSpace ℝ (Fin 4) →L[ℝ] EuclideanSpace ℝ (Fin 4) →L[ℝ] EuclideanSpace ℝ (Fin 4) :=
   LinearMap.toContinuousLinearMap
@@ -385,13 +419,13 @@ def gaugeFixedAdjointZerothOrder :
       map_add' := fun _ _ ↦ by simp
       map_smul' := fun _ _ ↦ by simp }
 
-/-- The zeroth-order part of `L_x*` is the transpose of the zeroth-order part of `L_x`. -/
+/-- The zeroth-order part of $`L_x^*` is the transpose of the zeroth-order part of $`L_x`. -/
 theorem inner_gaugeFixedAdjointZerothOrder (w u v : EuclideanSpace ℝ (Fin 4)) :
     ⟪gaugeFixedAdjointZerothOrder w u, v⟫ = ⟪u, gaugeFixedZerothOrder w v⟫ :=
   ContinuousLinearMap.adjoint_inner_left (gaugeFixedZerothOrder w) v u
 
-/-- The zeroth-order part of `L_x*` is multiplication by the transpose of
-`gaugeFixedZerothOrderMatrix w`. -/
+/-- The zeroth-order part of $`L_x^*` is multiplication by the transpose of
+{lean}`gaugeFixedZerothOrderMatrix w`. -/
 @[simp] theorem gaugeFixedAdjointZerothOrder_apply (w v : EuclideanSpace ℝ (Fin 4)) :
     gaugeFixedAdjointZerothOrder w v =
       WithLp.toLp 2 fun i ↦ ∑ j, gaugeFixedZerothOrderMatrix w j i * v j := by
@@ -412,8 +446,8 @@ theorem gaugeFixedAdjoint_eq_gaugeFixedAdjointFirstOrder_add (x η : ℂ → Euc
     simp [gaugeFixedAdjointFirstOrder_apply, gaugeFixedAdjointZerothOrder_apply,
       gaugeFixedZerothOrderMatrix, Fin.sum_univ_four, inner_gradient_left] <;> ring
 
-/-- The infinitesimal gauge action `d₀ f` is differentiable at a point where the phase `f` is
-`C²` and the section coordinates of the field are differentiable. -/
+/-- The infinitesimal gauge action $`d_0 f` is differentiable at a point where the phase {lean}`f`
+is $`C^2` and the section coordinates of the field are differentiable. -/
 theorem differentiableAt_gaugeDirection {x : ℂ → EuclideanSpace ℝ (Fin 4)} {f : ℂ → ℝ} {z : ℂ}
     (hf : ContDiffAt ℝ 2 f z) (hx₂ : DifferentiableAt ℝ (fun w ↦ x w 2) z)
     (hx₃ : DifferentiableAt ℝ (fun w ↦ x w 3) z) :
@@ -429,8 +463,8 @@ theorem differentiableAt_gaugeDirection {x : ℂ → EuclideanSpace ℝ (Fin 4)}
   · simpa using (hf'.fun_mul hx₃).neg
   · simpa using hf'.fun_mul hx₂
 
-/-- **The gauge Laplacian**: at every field, `d₀* d₀ f = -Δ f + (|α|² / 4) f`, where
-`|α|² / 4 = p² + q²`. No regularity of the field is needed. -/
+/-- *The gauge Laplacian*: at every field, $`d_0^* d_0 f = -\Delta f + (|\alpha|^2 / 4) f`, where
+$`|\alpha|^2 / 4 = p^2 + q^2`. No regularity of the field is needed. -/
 theorem gaugeAdjoint_gaugeDirection (x : ℂ → EuclideanSpace ℝ (Fin 4)) {f : ℂ → ℝ} {z : ℂ}
     (hf : ContDiffAt ℝ 2 f z) :
     gaugeAdjoint x (gaugeDirection x f) z = -Δ f z + (x z 2 ^ 2 + x z 3 ^ 2) * f z := by
@@ -443,13 +477,13 @@ section Vacuum
 
 open scoped SchwartzMap LineDeriv
 
-/-- At the vacuum, the gauge-fixed operator is `vacuumOperator`. -/
+/-- At the vacuum, the gauge-fixed operator is {name}`vacuumOperator`. -/
 theorem gaugeFixedOperator_vacuumField (y : 𝓢(ℂ, EuclideanSpace ℝ (Fin 4))) (z : ℂ) :
     gaugeFixedOperator vacuumField y z = vacuumOperator y z := by
   ext i
   fin_cases i <;> simp [SchwartzMap.fderiv_apply_eq_lineDerivOp_apply] <;> ring
 
-/-- At the vacuum, the formal adjoint of the gauge-fixed operator is `vacuumAdjoint`. -/
+/-- At the vacuum, the formal adjoint of the gauge-fixed operator is {name}`vacuumAdjoint`. -/
 theorem gaugeFixedAdjoint_vacuumField (η : 𝓢(ℂ, EuclideanSpace ℝ (Fin 4))) (z : ℂ) :
     gaugeFixedAdjoint vacuumField η z = vacuumAdjoint η z := by
   ext i
@@ -459,16 +493,17 @@ end Vacuum
 
 section ZerothOrder
 
-/-- `gaugeFixedZerothOrder w` is the Euclidean linear map of the matrix
-`gaugeFixedZerothOrderMatrix w`. -/
+/-- {lean}`gaugeFixedZerothOrder w` is the Euclidean linear map of the matrix
+{lean}`gaugeFixedZerothOrderMatrix w`. -/
 theorem gaugeFixedZerothOrder_eq_toEuclideanLin (w v : EuclideanSpace ℝ (Fin 4)) :
     gaugeFixedZerothOrder w v = (gaugeFixedZerothOrderMatrix w).toEuclideanLin v := by
   ext i
   simp [gaugeFixedZerothOrder_apply, Matrix.toLpLin_apply, Matrix.mulVec, dotProduct]
 
-/-- The gauge-fixed operators at two fields `x` and `x'` differ by multiplication by the
-zeroth-order part `gaugeFixedZerothOrder (x z - x' z)`, pointwise and without any regularity of the
-variation. With `x' = vacuumField`, `L_x` is the vacuum operator plus this zeroth-order term. -/
+/-- The gauge-fixed operators at two fields {lean}`x` and {lean}`x'` differ by multiplication by the
+zeroth-order part {lean}`gaugeFixedZerothOrder (x z - x' z)`, pointwise and without any regularity
+of the variation. With {lean}`x' = vacuumField`, $`L_x` is the vacuum operator plus this
+zeroth-order term. -/
 theorem gaugeFixedOperator_eq_add_gaugeFixedZerothOrder
     (x x' y : ℂ → EuclideanSpace ℝ (Fin 4)) (z : ℂ) :
     gaugeFixedOperator x y z =
@@ -481,9 +516,9 @@ theorem gaugeFixedOperator_eq_add_gaugeFixedZerothOrder
       gaugeFixedZerothOrder_apply, gaugeFixedZerothOrderMatrix, Fin.sum_univ_four] <;>
     ring
 
-/-- Changing the field by at most `ε` at every point changes the gauge-fixed operator by at most
-`‖Z‖ ε` times the variation in `Lᵖ`, where `Z` is its zeroth-order part
-(`gaugeFixedOperator_eq_add_gaugeFixedZerothOrder`). -/
+/-- Changing the field by at most {lean}`ε` at every point changes the gauge-fixed operator by at
+most $`\|Z\| \varepsilon` times the variation in $`L^p`, where $`Z` is its zeroth-order part
+({name}`gaugeFixedOperator_eq_add_gaugeFixedZerothOrder`). -/
 theorem eLpNorm_gaugeFixedOperator_le_add {p : ENNReal} (hp : 1 ≤ p)
     {x x' y : ℂ → EuclideanSpace ℝ (Fin 4)} (hx : Continuous x) (hx' : Continuous x')
     (hy : Continuous y) {ε : ℝ} (hε : ∀ z, ‖x z - x' z‖ ≤ ε) :
@@ -504,8 +539,8 @@ theorem eLpNorm_gaugeFixedOperator_le_add {p : ENNReal} (hp : 1 ≤ p)
                 gaugeFixedZerothOrder.le_opNorm₂ _ _
             _ ≤ _ := by gcongr; exact hε z
 
-/-- The formal adjoints `L_x*` and `L_x'*` at two fields differ by the transpose of the
-zeroth-order part of `L_x - L_x'`, pointwise and without any regularity of the test field. -/
+/-- The formal adjoints $`L_x^*` and $`L_x'\cdot` at two fields differ by the transpose of the
+zeroth-order part of $`L_x - L_x'`, pointwise and without any regularity of the test field. -/
 theorem inner_gaugeFixedAdjoint_eq_add_inner_gaugeFixedZerothOrder
     (x x' η : ℂ → EuclideanSpace ℝ (Fin 4)) (z : ℂ) (v : EuclideanSpace ℝ (Fin 4)) :
     ⟪v, gaugeFixedAdjoint x η z⟫ = ⟪v, gaugeFixedAdjoint x' η z⟫ +
@@ -517,10 +552,10 @@ theorem inner_gaugeFixedAdjoint_eq_add_inner_gaugeFixedZerothOrder
   simp
   ring
 
-/-- The gauge-fixed operators `L_x` and `L_x'` at two fields, tested against a value `v`, differ by
-the transposed matrix of the zeroth-order part of `L_x - L_x'`, applied to `v`, pointwise and
-without any regularity of the variation. This transposed matrix is the zeroth-order part of
-`L_x* - L_x'*`. -/
+/-- The gauge-fixed operators $`L_x` and $`L_x'` at two fields, tested against a value {lean}`v`,
+differ by the transposed matrix of the zeroth-order part of $`L_x - L_x'`, applied to {lean}`v`,
+pointwise and without any regularity of the variation. This transposed matrix is the zeroth-order
+part of $`L_x^* - L_x'\cdot`. -/
 theorem inner_gaugeFixedOperator_eq_add_inner_toEuclideanLin_transpose
     (x x' y : ℂ → EuclideanSpace ℝ (Fin 4)) (z : ℂ) (v : EuclideanSpace ℝ (Fin 4)) :
     ⟪v, gaugeFixedOperator x y z⟫ = ⟪v, gaugeFixedOperator x' y z⟫ +
@@ -535,7 +570,7 @@ section Continuity
 
 variable {x y : ℂ → EuclideanSpace ℝ (Fin 4)}
 
-/-- `d₀* y` is continuous for a continuous field and a `C¹` variation. -/
+/-- $`d_0^* y` is continuous for a continuous field and a $`C^1` variation. -/
 theorem continuous_gaugeAdjoint (hx : Continuous x) (hy : ContDiff ℝ 1 y) :
     Continuous (gaugeAdjoint x y) := by
   have (i : Fin 4) (v : ℂ) : Continuous fun z ↦ fderiv ℝ (fun w ↦ y w i) z v :=
@@ -544,7 +579,7 @@ theorem continuous_gaugeAdjoint (hx : Continuous x) (hy : ContDiff ℝ 1 y) :
   rw [funext (gaugeAdjoint_def x y)]
   fun_prop
 
-/-- The formal adjoint is `Cⁿ` when the background is `Cⁿ` and the argument is `Cⁿ⁺¹`. -/
+/-- The formal adjoint is $`C^n` when the background is $`C^n` and the argument is $`C^{n+1}`. -/
 theorem contDiff_gaugeFixedAdjoint {n : WithTop ℕ∞}
     (hx : ContDiff ℝ n x) (hy : ContDiff ℝ (n + 1) y) :
     ContDiff ℝ n (gaugeFixedAdjoint x y) := by
@@ -566,12 +601,12 @@ theorem contDiff_gaugeFixedAdjoint {n : WithTop ℕ∞}
   fin_cases i
   exacts [h₀, h₁, h₂, h₃]
 
-/-- `L_x* y` is continuous for a continuous field and a `C¹` argument. -/
+/-- $`L_x^* y` is continuous for a continuous field and a $`C^1` argument. -/
 theorem continuous_gaugeFixedAdjoint (hx : Continuous x) (hy : ContDiff ℝ 1 y) :
     Continuous (gaugeFixedAdjoint x y) :=
   (contDiff_gaugeFixedAdjoint (n := 0) (contDiff_zero.mpr hx) (by simpa using hy)).continuous
 
-/-- Outside `tsupport y`, `L_x* y` vanishes, with no regularity assumption on the field. -/
+/-- Outside {lean}`tsupport y`, $`L_x^* y` vanishes, with no regularity assumption on the field. -/
 theorem gaugeFixedAdjoint_eq_zero_of_notMem_tsupport {z : ℂ} (hz : z ∉ tsupport y) :
     gaugeFixedAdjoint x y z = 0 := by
   have hd (i : Fin 4) : fderiv ℝ (fun w ↦ y w i) z = 0 :=
@@ -585,7 +620,7 @@ theorem hasCompactSupport_gaugeFixedAdjoint (hy : HasCompactSupport y) :
     HasCompactSupport (gaugeFixedAdjoint x y) :=
   hy.mono' fun _ hz ↦ not_not.1 fun hn ↦ hz (gaugeFixedAdjoint_eq_zero_of_notMem_tsupport hn)
 
-/-- `L_x* y` lies in every `Lᵖ` space, for a continuous field and a compactly supported `C¹`
+/-- $`L_x^* y` lies in every $`L^p` space, for a continuous field and a compactly supported $`C^1`
 argument. -/
 theorem memLp_gaugeFixedAdjoint (hx : Continuous x) (hy : ContDiff ℝ 1 y)
     (hyc : HasCompactSupport y) {p : ENNReal} {μ : Measure ℂ} [IsFiniteMeasureOnCompacts μ] :
@@ -593,7 +628,8 @@ theorem memLp_gaugeFixedAdjoint (hx : Continuous x) (hy : ContDiff ℝ 1 y)
   (continuous_gaugeFixedAdjoint hx hy).memLp_of_hasCompactSupport
     (hasCompactSupport_gaugeFixedAdjoint hyc)
 
-/-- The gauge-fixed operator is `Cⁿ` when the background is `Cⁿ` and the argument is `Cⁿ⁺¹`. -/
+/-- The gauge-fixed operator is $`C^n` when the background is $`C^n` and the argument is $`C^{n+1}`.
+-/
 theorem contDiff_gaugeFixedOperator {n : WithTop ℕ∞}
     (hx : ContDiff ℝ n x) (hy : ContDiff ℝ (n + 1) y) :
     ContDiff ℝ n (gaugeFixedOperator x y) := by
@@ -633,7 +669,7 @@ theorem hasCompactSupport_gaugeFixedOperator (hy : HasCompactSupport y) :
       linearizedEquation_apply_zero, linearizedEquation_apply_one, linearizedEquation_apply_two,
       hd, image_eq_zero_of_notMem_tsupport hn]
 
-/-- `L_x y` is continuous for a continuous field and a `C¹` argument. -/
+/-- $`L_x y` is continuous for a continuous field and a $`C^1` argument. -/
 theorem continuous_gaugeFixedOperator (hx : Continuous x) (hy : ContDiff ℝ 1 y) :
     Continuous (gaugeFixedOperator x y) :=
   (contDiff_gaugeFixedOperator (n := 0) (contDiff_zero.mpr hx) (by simpa using hy)).continuous
@@ -646,7 +682,7 @@ section Kernel
 
 variable {x y : ℂ → EuclideanSpace ℝ (Fin 4)}
 
-/-- The kernel of the gauge-fixed operator `L_x = d₀* ⊕ d₁` on `C²` square-integrable
+/-- The kernel of the gauge-fixed operator $`L_x = d_0^* \oplus d_1` on $`C^2` square-integrable
 variations. -/
 def gaugeFixedKernel (x : ℂ → EuclideanSpace ℝ (Fin 4)) :
     Submodule ℝ (ℂ → EuclideanSpace ℝ (Fin 4)) where
@@ -668,21 +704,21 @@ theorem mem_gaugeFixedKernel :
       ContDiff ℝ 2 y ∧ MemLp y 2 volume ∧ ∀ z, gaugeFixedOperator x y z = 0 :=
   Iff.rfl
 
-/-- Elements of `gaugeFixedKernel x` are square integrable. -/
+/-- Elements of {lean}`gaugeFixedKernel x` are square integrable. -/
 theorem memLp_of_mem_gaugeFixedKernel (hy : y ∈ gaugeFixedKernel x) : MemLp y 2 :=
   (mem_gaugeFixedKernel.1 hy).2.1
 
-/-- Elements of `gaugeFixedKernel x` are continuous. -/
+/-- Elements of {lean}`gaugeFixedKernel x` are continuous. -/
 theorem continuous_of_mem_gaugeFixedKernel (hy : y ∈ gaugeFixedKernel x) : Continuous y :=
   (mem_gaugeFixedKernel.1 hy).1.continuous
 
-/-- Elements of `gaugeFixedKernel x` satisfy the gauge-fixing condition `d₀* y = 0`. -/
+/-- Elements of {lean}`gaugeFixedKernel x` satisfy the gauge-fixing condition $`d_0^* y = 0`. -/
 theorem gaugeAdjoint_eq_zero_of_mem_gaugeFixedKernel (hy : y ∈ gaugeFixedKernel x) (z : ℂ) :
     gaugeAdjoint x y z = 0 := by
   rw [← gaugeFixedOperator_apply_zero, (mem_gaugeFixedKernel.1 hy).2.2 z, PiLp.zero_apply]
 
-/-- The `L²` class of an element of `gaugeFixedKernel x`, as a real-linear map into
-`L²(ℂ; ℝ⁴)`. -/
+/-- The $`L^2` class of an element of {lean}`gaugeFixedKernel x`, as a real-linear map into
+$`L^2(\mathbb{C}; \mathbb{R}^4)`. -/
 def gaugeFixedKernelToLp (x : ℂ → EuclideanSpace ℝ (Fin 4)) :
     gaugeFixedKernel x →ₗ[ℝ] Lp (EuclideanSpace ℝ (Fin 4)) 2 (volume : Measure ℂ) where
   toFun y := (memLp_of_mem_gaugeFixedKernel y.property).toLp y
@@ -694,13 +730,13 @@ def gaugeFixedKernelToLp (x : ℂ → EuclideanSpace ℝ (Fin 4)) :
 theorem gaugeFixedKernelToLp_apply (y : gaugeFixedKernel x) :
     gaugeFixedKernelToLp x y = (memLp_of_mem_gaugeFixedKernel y.property).toLp y := (rfl)
 
-/-- The `L²` class of a kernel element agrees almost everywhere with the element. -/
+/-- The $`L^2` class of a kernel element agrees almost everywhere with the element. -/
 theorem coeFn_gaugeFixedKernelToLp (y : gaugeFixedKernel x) :
     gaugeFixedKernelToLp x y =ᵐ[volume] y :=
   (memLp_of_mem_gaugeFixedKernel y.property).coeFn_toLp
 
-/-- Postcomposition by an operator `T` of `ℝ⁴` sends the `L²` class of a kernel element `y` to that
-of a kernel element `y'` with `T ∘ y = y'`. -/
+/-- Postcomposition by an operator {lean}`T` of $`\mathbb{R}^4` sends the $`L^2` class of a kernel
+element {lean}`y` to that of a kernel element {lean}`y'` with $`T \circ y = y'`. -/
 theorem compLpL_gaugeFixedKernelToLp {x' : ℂ → EuclideanSpace ℝ (Fin 4)}
     (T : EuclideanSpace ℝ (Fin 4) →L[ℝ] EuclideanSpace ℝ (Fin 4)) (y : gaugeFixedKernel x)
     (y' : gaugeFixedKernel x')
@@ -711,7 +747,7 @@ theorem compLpL_gaugeFixedKernelToLp {x' : ℂ → EuclideanSpace ℝ (Fin 4)}
     coeFn_gaugeFixedKernelToLp y'] with z h₁ h₂ h₃
   rw [h₁, h₃, h₂, h]
 
-/-- The `L²` norm of the class of a kernel element is the square root of the integral of its
+/-- The $`L^2` norm of the class of a kernel element is the square root of the integral of its
 squared pointwise norm. -/
 theorem norm_gaugeFixedKernelToLp (y : gaugeFixedKernel x) :
     ‖gaugeFixedKernelToLp x y‖ = √(∫ z, ‖(y : ℂ → EuclideanSpace ℝ (Fin 4)) z‖ ^ 2) := by
@@ -719,7 +755,7 @@ theorem norm_gaugeFixedKernelToLp (y : gaugeFixedKernel x) :
     (memLp_of_mem_gaugeFixedKernel y.property).eLpNorm_two_eq_ofReal_sqrt_integral,
     ENNReal.toReal_ofReal (Real.sqrt_nonneg _)]
 
-/-- Elements of `gaugeFixedKernel x` are continuous, so they are determined by their `L²`
+/-- Elements of {lean}`gaugeFixedKernel x` are continuous, so they are determined by their $`L^2`
 classes. -/
 theorem gaugeFixedKernelToLp_injective (x : ℂ → EuclideanSpace ℝ (Fin 4)) :
     Function.Injective (gaugeFixedKernelToLp x) := by

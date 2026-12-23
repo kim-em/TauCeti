@@ -8,6 +8,8 @@ module
 public import TauCeti.Analysis.PDE.Yamabe.Bubble.Moments
 public import TauCeti.MeasureTheory.Integral.Radial.Basic
 
+set_option doc.verso true
+
 /-!
 # Quadratic moments of Yamabe bubbles
 
@@ -17,13 +19,13 @@ Taylor terms in cutoff-bubble energies.
 
 In dimension six the second moment diverges logarithmically. We give its exact truncated
 quadratic integral and an explicit error bound: the leading term is
-`8 |B(0,1)| tr(B) t⁴ log(1 + (R/t)²)`, and the error is at most
-`8 |B(0,1)| |tr(B)| t⁴ H₃`. In particular the trace-free part contributes nothing, even before
-taking a small-scale limit. The normalization is that of `TauCeti.Yamabe.bubble`.
+$`8 |B(0,1)| tr(B) t^4 \log(1 + (R/t)^2)`, and the error is at most
+$`8 |B(0,1)| |tr(B)| t^4 H_3`. In particular the trace-free part contributes nothing, even before
+taking a small-scale limit. The normalization is that of {name}`TauCeti.Yamabe.bubble`.
 
 ## References
 
-* J. M. Lee and T. H. Parker, *The Yamabe problem*, Bull. Amer. Math. Soc. 17 (1987), Section 6.
+* J. M. Lee and T. H. Parker, _The Yamabe problem_, Bull. Amer. Math. Soc. 17 (1987), Section 6.
 -/
 
 public section
@@ -68,7 +70,7 @@ theorem setIntegral_ball_bilinear_self_mul_bubble_sq_of_finrank_eq_six
   ring
 
 /-- In dimension six the quadratic moment differs from its logarithmic leading term by an
-explicit multiple of `t⁴`; there is no sign assumption on the trace. -/
+explicit multiple of $`t^4`; there is no sign assumption on the trace. -/
 theorem abs_setIntegral_ball_bilinear_self_mul_bubble_sq_sub_mul_log_le_of_finrank_eq_six
     (μ : Measure E) [μ.IsAddHaarMeasure] (hn : finrank ℝ E = 6)
     (e : OrthonormalBasis ι ℝ E) (B : E →L[ℝ] E →L[ℝ] ℝ)

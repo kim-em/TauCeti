@@ -17,78 +17,88 @@ import TauCeti.Analysis.Calculus.IteratedFDeriv.Basic
 import TauCeti.Analysis.Calculus.IteratedFDeriv.CompLinear
 import TauCeti.Analysis.Calculus.IteratedFDeriv.Prod
 import TauCeti.Analysis.PDE.Vortex.FramedGauge.CoefficientDecay
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Uniform bounds for the normalized plane vortices over compact divisor windows
 
-For lower coefficients `a ∈ ℂᵐ`, `m ≥ 1`, let `P_a` be the monic polynomial with these
-coefficients (`TauCeti.Polynomial.monicOfCoeff`), `x_a = TauCeti.Vortex.polynomialVortex P_a` the
-plane vortex with zero divisor `P_a`, and `g_a = TauCeti.Vortex.polynomialGauge a` its
-end-normalizing polynomial gauge. The normalized vortex `y_a = g_a · x_a` is smooth, and outside a
-disc its section is `|α|` times the winding phase `(z / |z|)ᵐ`. Let `x_ref` be a smooth reference
-field equal to `(-i m dθ, (z / |z|)ᵐ)` outside a disc (`TauCeti.Vortex.referenceField`).
+For lower coefficients $`a \in \mathbb{C}^m`, $`m \ge 1`, let $`P_a` be the monic polynomial with
+these coefficients ({name}`TauCeti.Polynomial.monicOfCoeff`), $`x_a` =
+{name}`TauCeti.Vortex.polynomialVortex` $`P_a` the plane vortex with zero divisor $`P_a`, and $`g_a`
+= {name}`TauCeti.Vortex.polynomialGauge` $`a` its end-normalizing polynomial gauge. The normalized
+vortex $`y_a = g_a \cdot x_a` is smooth, and outside a disc its section is $`|\alpha|` times the
+winding phase $`(z / |z|)^m`. Let $`x_{\mathrm{ref}}` be a smooth reference field equal to
+$`(-i m \, d\theta, (z / |z|)^m)` outside a disc ({name}`TauCeti.Vortex.referenceField`).
 
-For one vortex, every derivative of `y_a - x_ref` is `O(exp (-c |z|))` at infinity for every rate
-`c < 1 / 2` (`TauCeti.Vortex.isBigO_iteratedFDeriv_sub_referenceField`). This file makes the
-constant uniform over every bounded set of coefficients, and so over every compact set of divisors
-in `Sym ℂ m`, collisions of zeros included, and over the whole plane, and bounds the derivatives
-jointly in the coefficients and the point:
+For one vortex, every derivative of $`y_a - x_{\mathrm{ref}}` is $`O(\exp(-c |z|))` at infinity for
+every rate $`c < 1 / 2` ({name}`TauCeti.Vortex.isBigO_iteratedFDeriv_sub_referenceField`). This file
+makes the constant uniform over every bounded set of coefficients, and so over every compact set of
+divisors in $`\operatorname{Sym} \mathbb{C} m`, collisions of zeros included, and over the whole
+plane, and bounds the derivatives jointly in the coefficients and the point:
 
-* `exists_norm_iteratedFDeriv_uncurry_gaugeTransform_sub_referenceField_le_mul_exp_of_isBounded`:
-  for every order `n` and rate `0 ≤ c < 1 / 2` there is `K ≥ 0` with
-  `‖Dⁿ_{(a, z)} (y_a - x_ref)(z)‖ ≤ K exp (-c |z|)` for all `a` in the window and all `z ∈ ℂ`.
-* `exists_norm_iteratedFDeriv_gaugeTransform_sub_referenceField_le_mul_exp_of_isBounded` and
-  `exists_norm_iteratedFDeriv_gaugeTransform_sub_referenceField_le_mul_exp_of_isCompact`: the same
-  bound `‖Dⁿ (y_a - x_ref) (z)‖ ≤ K exp (-c |z|)` for the derivatives in the point alone, by
-  restricting the joint bound along `z ↦ (a, z)`.
+* {forward (full := TauCeti.Vortex.exists_norm_iteratedFDeriv_uncurry_gaugeTransform_sub_referenceField_le_mul_exp_of_isBounded)}`exists_norm_iteratedFDeriv_uncurry_gaugeTransform_sub_referenceField_le_mul_exp_of_isBounded`:
+  for every order $`n` and rate $`0 \le c < 1 / 2` there is $`K \ge 0` with
+  $`\|D^n_{(a, z)} (y_a - x_{\mathrm{ref}})(z)\| \le K \exp(-c |z|)` for all $`a` in the window and
+  all $`z \in \mathbb{C}`.
+* {forward (full := TauCeti.Vortex.exists_norm_iteratedFDeriv_gaugeTransform_sub_referenceField_le_mul_exp_of_isBounded)}`exists_norm_iteratedFDeriv_gaugeTransform_sub_referenceField_le_mul_exp_of_isBounded`
+  and
+  {forward (full := TauCeti.Vortex.exists_norm_iteratedFDeriv_gaugeTransform_sub_referenceField_le_mul_exp_of_isCompact)}`exists_norm_iteratedFDeriv_gaugeTransform_sub_referenceField_le_mul_exp_of_isCompact`:
+  the same bound $`\|D^n (y_a - x_{\mathrm{ref}})(z)\| \le K \exp(-c |z|)` for the derivatives in
+  the point alone, by restricting the joint bound along $`z \mapsto (a, z)`.
 
-The proof of the joint decay splits the plane once. On a disc, `(a, z) ↦ y_a z` is jointly smooth
-(`TauCeti.Vortex.contDiff_normalizedVortex_uncurry`), so its
-derivatives are bounded on the product of the closure of the window with the disc. Outside the
-disc, `y_a - x_ref` is the end trivialization `u⁻¹ · y_a - (0, 1)`, `u` the winding phase, with its
-section part multiplied by the reference section (`TauCeti.Vortex.sub_referenceField_apply_eq`);
-the joint derivatives of the end trivializations decay uniformly over the window
-(`exists_norm_iteratedFDeriv_uncurry_gaugeTransform_inv_sub_vacuumField_le_mul_exp_of_isBounded`),
+The proof of the joint decay splits the plane once. On a disc, $`(a, z) \mapsto y_a z` is jointly
+smooth ({name}`TauCeti.Vortex.contDiff_normalizedVortex_uncurry`), so its derivatives are bounded on
+the product of the closure of the window with the disc. Outside the disc, $`y_a - x_{\mathrm{ref}}`
+is the end trivialization $`u^{-1} \cdot y_a - (0, 1)`, $`u` the winding phase, with its section
+part multiplied by the reference section ({name}`TauCeti.Vortex.sub_referenceField_apply_eq`); the
+joint derivatives of the end trivializations decay uniformly over the window
+({name (full := TauCeti.Vortex.exists_norm_iteratedFDeriv_uncurry_gaugeTransform_inv_sub_vacuumField_le_mul_exp_of_isBounded)}`exists_norm_iteratedFDeriv_uncurry_gaugeTransform_inv_sub_vacuumField_le_mul_exp_of_isBounded`),
 and the reference section, a function of the point alone, has bounded derivatives, so the Leibniz
 rule gives the bound
-(`TauCeti.Vortex.exists_norm_iteratedFDeriv_uncurry_sub_referenceField_le_mul`).
+({name}`TauCeti.Vortex.exists_norm_iteratedFDeriv_uncurry_sub_referenceField_le_mul`).
 
-**Joint bounds.** The rate-`0` case of the joint decay, together with the bounded derivatives of
-the reference field (`TauCeti.Vortex.exists_norm_iteratedFDeriv_referenceField_le`), bounds the
-joint derivatives of the normalized vortices themselves. Moving
-the divisor along a family of coefficients `σ` over a base then gives a family of plane fields
-with bounded derivatives, by the Faà di Bruno bound (`norm_iteratedFDeriv_comp_le`):
+*Joint bounds.* The rate-$`0` case of the joint decay, together with the bounded derivatives of the
+reference field ({name}`TauCeti.Vortex.exists_norm_iteratedFDeriv_referenceField_le`), bounds the
+joint derivatives of the normalized vortices themselves. Moving the divisor along a family of
+coefficients $`\sigma` over a base then gives a family of plane fields with bounded derivatives, by
+the Faà di Bruno bound ({name}`norm_iteratedFDeriv_comp_le`):
 
-* `exists_norm_iteratedFDeriv_uncurry_normalizedVortex_le_of_isBounded` and
-  `exists_norm_iteratedFDeriv_uncurry_normalizedVortex_le_of_isCompact`: for every order `n` there
-  is `B` with `‖Dⁿ_{(a, z)} y_a(z)‖ ≤ B` for every `a` in the window and every `z ∈ ℂ`.
-* `exists_norm_iteratedFDeriv_normalizedVortex_comp_le`: if `σ : ℂ → ℂᵐ` takes values in the window
-  and has derivatives of orders `1` through `k` bounded by `B`, the moving family
-  `(w, z) ↦ y_{σ w}(z)` has derivatives of order at most `k` bounded by a constant depending only
-  on the window, `k` and `B`.
+* {forward (full := TauCeti.Vortex.exists_norm_iteratedFDeriv_uncurry_normalizedVortex_le_of_isBounded)}`exists_norm_iteratedFDeriv_uncurry_normalizedVortex_le_of_isBounded`
+  and
+  {forward (full := TauCeti.Vortex.exists_norm_iteratedFDeriv_uncurry_normalizedVortex_le_of_isCompact)}`exists_norm_iteratedFDeriv_uncurry_normalizedVortex_le_of_isCompact`:
+  for every order $`n` there is $`B` with $`\|D^n_{(a, z)} y_a(z)\| \le B` for every $`a` in the
+  window and every $`z \in \mathbb{C}`.
+* {forward (full := TauCeti.Vortex.exists_norm_iteratedFDeriv_normalizedVortex_comp_le)}`exists_norm_iteratedFDeriv_normalizedVortex_comp_le`:
+  if $`\sigma : \mathbb{C} \to \mathbb{C}^m` takes values in the window and has derivatives of
+  orders $`1` through $`k` bounded by $`B`, the moving family $`(w, z) \mapsto y_{\sigma w}(z)` has
+  derivatives of order at most $`k` bounded by a constant depending only on the window, $`k` and
+  $`B`.
 
 These are the bounds that make the moving vortex families of Taubes's gluing vary on the vortex
 scale after dilation of the normal plane.
 
-**Coordinates.** Restricting the joint bounds to a fixed `a`, along `z ↦ (a, z)`, the normalized
-vortices have uniformly bounded coordinates with all derivatives of bounded order:
+*Coordinates.* Restricting the joint bounds to a fixed $`a`, along $`z \mapsto (a, z)`, the
+normalized vortices have uniformly bounded coordinates with all derivatives of bounded order:
 
-* `exists_norm_iteratedFDeriv_gaugeTransform_apply_le_of_isBounded` and
-  `exists_norm_iteratedFDeriv_gaugeTransform_apply_le_of_isCompact`: for every order `k` there is
-  `B` with `‖Dⁿ (y_a)ᵢ (z)‖ ≤ B` for every coordinate `i`, every `n ≤ k`, every `a` in the window
-  and every `z ∈ ℂ`.
+* {forward (full := TauCeti.Vortex.exists_norm_iteratedFDeriv_gaugeTransform_apply_le_of_isBounded)}`exists_norm_iteratedFDeriv_gaugeTransform_apply_le_of_isBounded`
+  and
+  {forward (full := TauCeti.Vortex.exists_norm_iteratedFDeriv_gaugeTransform_apply_le_of_isCompact)}`exists_norm_iteratedFDeriv_gaugeTransform_apply_le_of_isCompact`:
+  for every order $`k` there is $`B` with $`\|D^n (y_a)_i (z)\| \le B` for every coordinate $`i`,
+  every $`n \le k`, every $`a` in the window and every $`z \in \mathbb{C}`.
 
-The zeroth-order coefficients of the gauge-fixed operator `L_{y_a}` are built from the
-coordinates of `y_a`, so these bounds control the coefficients of `L_{y_a}` uniformly over a
+The zeroth-order coefficients of the gauge-fixed operator $`L_{y_a}` are built from the
+coordinates of $`y_a`, so these bounds control the coefficients of $`L_{y_a}` uniformly over a
 compact window of divisors, as elliptic estimates with window-uniform constants require.
 
 ## References
 
-* C. H. Taubes, *Arbitrary N-vortex solutions to the first order Ginzburg–Landau equations*,
+* C. H. Taubes, _Arbitrary N-vortex solutions to the first order Ginzburg–Landau equations_,
   Comm. Math. Phys. 72 (1980), 277–292.
-* A. Jaffe and C. H. Taubes, *Vortices and Monopoles*, Progress in Physics 2, Birkhäuser, 1980,
+* A. Jaffe and C. H. Taubes, _Vortices and Monopoles_, Progress in Physics 2, Birkhäuser, 1980,
   Chapter III.
-* C. H. Taubes, *Gr ⇒ SW: From pseudo-holomorphic curves to Seiberg–Witten solutions*,
+* C. H. Taubes, _Gr ⇒ SW: From pseudo-holomorphic curves to Seiberg–Witten solutions_,
   J. Differential Geom. 51 (1999), 203–334.
 -/
 
@@ -104,7 +114,7 @@ open scoped ContDiff _root_.Polynomial
 
 /-! ### Uniform decay of the normalized vortices -/
 
-/-- The joint map `(a, z) ↦ (y_a - x_ref)(z)` is smooth. -/
+/-- The joint map $`(a, z) \mapsto (y_a - x_{\mathrm{ref}})(z)` is smooth. -/
 private theorem contDiff_uncurry_gaugeTransform_sub_referenceField {m : ℕ}
     (f : ContDiffBump (0 : ℝ)) :
     ContDiff ℝ ∞ fun q : (Fin m → ℂ) × ℂ ↦ (gaugeTransform (polynomialGauge q.1)
@@ -112,8 +122,8 @@ private theorem contDiff_uncurry_gaugeTransform_sub_referenceField {m : ℕ}
   simpa [normalizedVortex_def] using
     contDiff_normalizedVortex_uncurry.sub ((contDiff_referenceField f m).comp contDiff_snd)
 
-/-- Off `z = 0`, the end trivializations `(a, z) ↦ u⁻¹ · y_a (z) - (0, 1)` of the normalized
-vortices, `u` the winding phase, are jointly smooth. -/
+/-- Off $`z = 0`, the end trivializations $`(a, z) \mapsto u^{-1} \cdot y_a (z) - (0, 1)` of the
+normalized vortices, $`u` the winding phase, are jointly smooth. -/
 private theorem contDiffAt_uncurry_gaugeTransform_inv_sub_vacuumField {m : ℕ} {a : Fin m → ℂ}
     {z : ℂ} (hz : z ≠ 0) {n : ℕ} :
     ContDiffAt ℝ n (fun q : (Fin m → ℂ) × ℂ ↦ gaugeTransform (windingPhase m)⁻¹
@@ -131,12 +141,13 @@ private theorem contDiffAt_uncurry_gaugeTransform_inv_sub_vacuumField {m : ℕ} 
   simp only [vacuumField_apply]
   exact contDiffAt_const
 
-/-- **Joint uniform decay of the normalized vortices over a bounded window of coefficients.**
-Let `m ≥ 1`, and for lower coefficients `a ∈ ℂᵐ` let `y_a = g_a · x_a` be the normalized plane
-vortex with divisor coefficients `a`. For every bounded set `S` of coefficients, order `n` and rate
-`0 ≤ c < 1 / 2` there is `K ≥ 0` such that the `n`-th joint derivative in the coefficients and the
-point of `(a, z) ↦ (y_a - x_ref)(z)` has norm at most `K exp (-c |z|)` at every `(a, z)` with
-`a ∈ S`. -/
+/-- *Joint uniform decay of the normalized vortices over a bounded window of coefficients.* Let
+$`m \ge 1`, and for lower coefficients $`a \in \mathbb{C}^m` let $`y_a = g_a \cdot x_a` be the
+normalized plane vortex with divisor coefficients $`a`. For every bounded set {lean}`S` of
+coefficients, order {lean}`n` and rate $`0 \le c < 1 / 2` there is $`K \ge 0` such that the
+{lean}`n`-th joint derivative in the coefficients and the point of
+$`(a, z) \mapsto (y_a - x_{\mathrm{ref}})(z)` has norm at most $`K \exp(-c |z|)` at every $`(a, z)`
+with $`a \in S`. -/
 theorem exists_norm_iteratedFDeriv_uncurry_gaugeTransform_sub_referenceField_le_mul_exp_of_isBounded
     {m : ℕ} (hm : 0 < m) (f : ContDiffBump (0 : ℝ)) {S : Set (Fin m → ℂ)}
     (hS : Bornology.IsBounded S) (n : ℕ) {c : ℝ} (hc₀ : 0 ≤ c) (hc : c < 1 / 2) :
@@ -184,14 +195,15 @@ theorem exists_norm_iteratedFDeriv_uncurry_gaugeTransform_sub_referenceField_le_
       _ = C * K₁ * Real.exp (-(c * ‖z‖)) := by ring
       _ ≤ _ := by gcongr; exact le_max_right _ _
 
-/-- **Uniform decay of the normalized vortices over a bounded window of coefficients.** Let
-`m ≥ 1`, and for lower coefficients `a ∈ ℂᵐ` let `y_a = g_a · x_a` be the plane vortex whose zero
-divisor is the monic polynomial `P_a` with these coefficients, normalized at its end by the
-polynomial gauge `g_a`. For every bounded set `S` of coefficients, order `n` and rate
-`0 ≤ c < 1 / 2` there is `K ≥ 0` such that `‖Dⁿ (y_a - x_ref) (z)‖ ≤ K exp (-c |z|)` for every
-`a ∈ S` and every `z ∈ ℂ`. This is the joint bound
-(`exists_norm_iteratedFDeriv_uncurry_gaugeTransform_sub_referenceField_le_mul_exp_of_isBounded`)
-restricted along `z ↦ (a, z)`. -/
+/-- *Uniform decay of the normalized vortices over a bounded window of coefficients.* Let
+$`m \ge 1`, and for lower coefficients $`a \in \mathbb{C}^m` let $`y_a = g_a \cdot x_a` be the plane
+vortex whose zero divisor is the monic polynomial $`P_a` with these coefficients, normalized at its
+end by the polynomial gauge $`g_a`. For every bounded set {lean}`S` of coefficients, order {lean}`n`
+and rate $`0 \le c < 1 / 2` there is $`K \ge 0` such that
+$`\|D^n (y_a - x_{\mathrm{ref}})(z)\| \le K \exp(-c |z|)` for every $`a \in S` and every
+$`z \in \mathbb{C}`. This is the joint bound
+({name}`exists_norm_iteratedFDeriv_uncurry_gaugeTransform_sub_referenceField_le_mul_exp_of_isBounded`)
+restricted along $`z \mapsto (a, z)`. -/
 theorem exists_norm_iteratedFDeriv_gaugeTransform_sub_referenceField_le_mul_exp_of_isBounded
     {m : ℕ} (hm : 0 < m) (f : ContDiffBump (0 : ℝ)) {S : Set (Fin m → ℂ)}
     (hS : Bornology.IsBounded S) (n : ℕ) {c : ℝ} (hc₀ : 0 ≤ c) (hc : c < 1 / 2) :
@@ -207,10 +219,11 @@ theorem exists_norm_iteratedFDeriv_gaugeTransform_sub_referenceField_le_mul_exp_
     (contDiff_uncurry_gaugeTransform_sub_referenceField (m := m) f).contDiffAt (x := (a, z))
   exact (hd.norm_iteratedFDeriv_prod_right_le n (by exact_mod_cast le_top)).trans (h a ha z)
 
-/-- **Uniform decay of the normalized vortices over a compact window of divisors.** For `m ≥ 1`,
-a compact set `S` of divisors in `Sym ℂ m`, collisions of zeros included, an order `n` and a rate
-`0 ≤ c < 1 / 2`, there is `K ≥ 0` such that the normalized vortex `y_D` with zero divisor `D`
-satisfies `‖Dⁿ (y_D - x_ref) (z)‖ ≤ K exp (-c |z|)` for every `D ∈ S` and every `z ∈ ℂ`. -/
+/-- *Uniform decay of the normalized vortices over a compact window of divisors.* For $`m \ge 1`, a
+compact set {lean}`S` of divisors in {lean}`Sym ℂ m`, collisions of zeros included, an order
+{lean}`n` and a rate $`0 \le c < 1 / 2`, there is $`K \ge 0` such that the normalized vortex $`y_D`
+with zero divisor $`D` satisfies $`\|D^n (y_D - x_{\mathrm{ref}})(z)\| \le K \exp(-c |z|)` for every
+$`D \in S` and every $`z \in \mathbb{C}`. -/
 theorem exists_norm_iteratedFDeriv_gaugeTransform_sub_referenceField_le_mul_exp_of_isCompact
     {m : ℕ} (hm : 0 < m) (f : ContDiffBump (0 : ℝ)) {S : Set (Sym ℂ m)} (hS : IsCompact S)
     (n : ℕ) {c : ℝ} (hc₀ : 0 ≤ c) (hc : c < 1 / 2) :
@@ -231,10 +244,11 @@ theorem exists_norm_iteratedFDeriv_gaugeTransform_sub_referenceField_le_mul_exp_
 
 section Joint
 
-/-- **Joint bounds on the normalized vortices over a bounded window of coefficients.** For
-`m ≥ 1`, a bounded set `S` of coefficients and an order `n`, there is `B` such that the `n`-th
-joint derivative in the coefficients and the point of `(a, z) ↦ y_a(z)`, `y_a` the normalized
-vortex with divisor coefficients `a`, is bounded by `B` at every `(a, z)` with `a ∈ S`. -/
+/-- *Joint bounds on the normalized vortices over a bounded window of coefficients.* For $`m \ge 1`,
+a bounded set {lean}`S` of coefficients and an order {lean}`n`, there is $`B` such that the
+{lean}`n`-th joint derivative in the coefficients and the point of $`(a, z) \mapsto y_a(z)`, $`y_a`
+the normalized vortex with divisor coefficients $`a`, is bounded by $`B` at every $`(a, z)` with
+$`a \in S`. -/
 theorem exists_norm_iteratedFDeriv_uncurry_normalizedVortex_le_of_isBounded {m : ℕ} (hm : 0 < m)
     {S : Set (Fin m → ℂ)} (hS : Bornology.IsBounded S) (n : ℕ) :
     ∃ B, ∀ a ∈ S, ∀ z : ℂ,
@@ -264,10 +278,11 @@ theorem exists_norm_iteratedFDeriv_uncurry_normalizedVortex_le_of_isBounded {m :
   rw [zero_mul, neg_zero, Real.exp_zero, mul_one] at h₂
   exact (norm_add_le _ _).trans (add_le_add h₁ h₂)
 
-/-- **Joint bounds on the normalized vortices over a compact window of divisors.** For `m ≥ 1`, a
-compact set `S` of divisors in `Sym ℂ m`, collisions of zeros included, and an order `n`, there is
-`B` such that the `n`-th joint derivative in the coefficients and the point of `(a, z) ↦ y_a(z)` is
-bounded by `B` at the symmetric coordinates `a` of every `D ∈ S` and every `z ∈ ℂ`. -/
+/-- *Joint bounds on the normalized vortices over a compact window of divisors.* For $`m \ge 1`, a
+compact set {lean}`S` of divisors in {lean}`Sym ℂ m`, collisions of zeros included, and an order
+{lean}`n`, there is $`B` such that the {lean}`n`-th joint derivative in the coefficients and the
+point of $`(a, z) \mapsto y_a(z)` is bounded by $`B` at the symmetric coordinates $`a` of every
+$`D \in S` and every $`z \in \mathbb{C}`. -/
 theorem exists_norm_iteratedFDeriv_uncurry_normalizedVortex_le_of_isCompact {m : ℕ} (hm : 0 < m)
     {S : Set (Sym ℂ m)} (hS : IsCompact S) (n : ℕ) :
     ∃ B, ∀ D ∈ S, ∀ z : ℂ,
@@ -279,11 +294,12 @@ theorem exists_norm_iteratedFDeriv_uncurry_normalizedVortex_le_of_isCompact {m :
     exists_norm_iteratedFDeriv_uncurry_normalizedVortex_le_of_isBounded hm hS'.isBounded n
   exact ⟨B, fun D hD z ↦ h _ ⟨D, hD, rfl⟩ z⟩
 
-/-- **Bounds on moving families of normalized vortices.** For `m ≥ 1`, a bounded set `S` of
-coefficients, an order `k` and a bound `B`, there is `B'` such that for every `Cᵏ` family
-`σ : ℂ → ℂᵐ` of divisor coefficients over the base with values in `S` and derivatives of orders
-`1` through `k` bounded by `B`, the family `(w, z) ↦ y_{σ w}(z)` of normalized vortices has
-derivatives of order at most `k` bounded by `B'` on all of `ℂ × ℂ`. -/
+/-- *Bounds on moving families of normalized vortices.* For $`m \ge 1`, a bounded set {lean}`S` of
+coefficients, an order {lean}`k` and a bound {lean}`B`, there is $`B'` such that for every $`C^k`
+family $`\sigma : \mathbb{C} \to \mathbb{C}^m` of divisor coefficients over the base with values in
+{lean}`S` and derivatives of orders $`1` through {lean}`k` bounded by {lean}`B`, the family
+$`(w, z) \mapsto y_{\sigma w}(z)` of normalized vortices has derivatives of order at most {lean}`k`
+bounded by $`B'` on all of $`\mathbb{C} \times \mathbb{C}`. -/
 theorem exists_norm_iteratedFDeriv_normalizedVortex_comp_le {m : ℕ} (hm : 0 < m)
     {S : Set (Fin m → ℂ)} (hS : Bornology.IsBounded S) (k : ℕ) (B : ℝ) :
     ∃ B', ∀ σ : ℂ → Fin m → ℂ, ContDiff ℝ k σ → (∀ w, σ w ∈ S) →
@@ -318,10 +334,10 @@ end Joint
 
 /-! ### Uniform bounds on the coordinates -/
 
-/-- **Uniform bounds on the normalized vortices over a bounded window of coefficients.** For
-`m ≥ 1`, a bounded set `S` of coefficients and an order `k`, there is `B` such that every
-coordinate of every normalized vortex `y_a = g_a · x_a`, `a ∈ S`, has all derivatives of order at
-most `k` bounded by `B` on the whole plane. -/
+/-- *Uniform bounds on the normalized vortices over a bounded window of coefficients.* For
+$`m \ge 1`, a bounded set {lean}`S` of coefficients and an order {lean}`k`, there is $`B` such that
+every coordinate of every normalized vortex $`y_a = g_a \cdot x_a`, $`a \in S`, has all derivatives
+of order at most {lean}`k` bounded by $`B` on the whole plane. -/
 theorem exists_norm_iteratedFDeriv_gaugeTransform_apply_le_of_isBounded {m : ℕ} (hm : 0 < m)
     {S : Set (Fin m → ℂ)} (hS : Bornology.IsBounded S) (k : ℕ) :
     ∃ B, ∀ a ∈ S, ∀ i : Fin 4, ∀ n ≤ k, ∀ z : ℂ,
@@ -352,10 +368,10 @@ theorem exists_norm_iteratedFDeriv_gaugeTransform_apply_le_of_isBounded {m : ℕ
         h₂.trans (mul_le_mul_of_nonneg_left (hC n a ha z) (norm_nonneg _))
     _ ≤ B := hB (⟨n, Nat.lt_succ_iff.2 hn⟩, i)
 
-/-- **Uniform bounds on the normalized vortices over a compact window of divisors.** For `m ≥ 1`,
-a compact set `S` of divisors in `Sym ℂ m`, collisions of zeros included, and an order `k`, there
-is `B` such that every coordinate of every normalized vortex `y_D`, `D ∈ S`, has all derivatives
-of order at most `k` bounded by `B` on the whole plane. -/
+/-- *Uniform bounds on the normalized vortices over a compact window of divisors.* For $`m \ge 1`, a
+compact set {lean}`S` of divisors in {lean}`Sym ℂ m`, collisions of zeros included, and an order
+{lean}`k`, there is $`B` such that every coordinate of every normalized vortex $`y_D`, $`D \in S`,
+has all derivatives of order at most {lean}`k` bounded by $`B` on the whole plane. -/
 theorem exists_norm_iteratedFDeriv_gaugeTransform_apply_le_of_isCompact {m : ℕ} (hm : 0 < m)
     {S : Set (Sym ℂ m)} (hS : IsCompact S) (k : ℕ) :
     ∃ B, ∀ D ∈ S, ∀ i : Fin 4, ∀ n ≤ k, ∀ z : ℂ,

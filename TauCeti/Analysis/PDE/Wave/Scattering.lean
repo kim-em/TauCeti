@@ -7,19 +7,24 @@ module
 
 public import TauCeti.Analysis.PDE.Wave.HalfWave
 import TauCeti.Analysis.Sobolev.Homogeneous.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Fourier profiles for the wave equation
 
-The sign-parameterized `waveProfile` takes the `L²` Fourier data `D f̂` and `ĝ`, where
-`sqrtNegLaplacianSymbol ξ = 2π ‖ξ‖` is the symbol of `D`. The identity
-`norm_waveProfile_one_sq_add_norm_waveProfile_neg_one_sq` gives the combined squared norm of the
-two profiles. Its Schwartz specialization uses `SchwartzMap.norm_sqrtNegLaplacianFourierToLp_sq`
-to identify the displacement term with gradient energy via the homogeneous Sobolev norm.
+The sign-parameterized {forward (full := TauCeti.waveProfile)}`waveProfile` takes the $`L^2` Fourier
+data $`D \hat{f}` and {forward_lean}`ĝ`, where
+$`\operatorname{sqrtNegLaplacianSymbol}(\xi) = 2\pi \|\xi\|` is the symbol of $`D`. The identity
+{forward (full := TauCeti.norm_waveProfile_one_sq_add_norm_waveProfile_neg_one_sq)}`norm_waveProfile_one_sq_add_norm_waveProfile_neg_one_sq`
+gives the combined squared norm of the two profiles. Its Schwartz specialization uses
+{name}`SchwartzMap.norm_sqrtNegLaplacianFourierToLp_sq` to identify the displacement term with
+gradient energy via the homogeneous Sobolev norm.
 
 ## References
 
-* T. Tao, *Nonlinear Dispersive Equations: Local and Global Analysis*, CBMS Regional Conference
+* T. Tao, _Nonlinear Dispersive Equations: Local and Global Analysis_, CBMS Regional Conference
   Series in Mathematics 106, AMS, 2006, equations (3.12)–(3.14).
 -/
 
@@ -35,8 +40,9 @@ namespace TauCeti
 variable {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E] [FiniteDimensional ℝ E]
   [MeasurableSpace E] [BorelSpace E]
 
-/-- The Fourier profile with phase parameter `s` for weighted displacement `a = D f̂` and
-Fourier-transformed velocity `b = ĝ` in `L²`. The two wave profiles use `s = 1` and `s = -1`. -/
+/-- The Fourier profile with phase parameter {lean}`s` for weighted displacement $`a = D \hat{f}`
+and Fourier-transformed velocity {forward_lean}`b = ĝ` in $`L^2`. The two wave profiles use $`s = 1`
+and $`s = -1`. -/
 def waveProfile (s t : ℝ) (a b : Lp ℂ 2 (volume : Measure E)) : Lp ℂ 2 (volume : Measure E) :=
   𝓕 (halfWavePropagator ℂ (s * t) (𝓕⁻ (a + ((s : ℂ) * Complex.I) • b)))
 
@@ -66,7 +72,7 @@ theorem coeFn_waveProfile (s t : ℝ) (a b : Lp ℂ 2 (volume : Measure E)) :
   simp only [hphase, hadd, Pi.add_apply, hsmul, Pi.smul_apply, smul_eq_mul]
 
 /-- For Schwartz data, the profile weights the displacement Fourier transform by
-`sqrtNegLaplacianSymbol` and combines it with the velocity Fourier transform. -/
+{name}`sqrtNegLaplacianSymbol` and combines it with the velocity Fourier transform. -/
 theorem coeFn_waveProfile_schwartz (s t : ℝ) (f g : 𝓢(E, ℂ)) :
     waveProfile s t (SchwartzMap.sqrtNegLaplacianFourierToLp f) ((𝓕 g).toLp 2) =ᵐ[volume] fun ξ ↦
       phaseSymbol sqrtNegLaplacianSymbol (s * t) ξ *

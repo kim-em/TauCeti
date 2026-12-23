@@ -17,131 +17,148 @@ import TauCeti.MeasureTheory.Function.Lp.Norm
 import TauCeti.MeasureTheory.Function.Lp.Operator.LpMultiplication
 import TauCeti.MeasureTheory.Function.Lp.PiLp
 import TauCeti.MeasureTheory.Measure.Restrict
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Weighted estimates for the parameter derivatives of the vortex splitting
 
-At a plane vortex `x` with `L∞` class `a`, the realization `L_a : H¹(ℂ)⁴ → L²(ℂ; ℝ⁴)` of the
-gauge-fixed operator (`sobolevGaugeFixedOperator`) is Fredholm and onto. Its kernel projection `π`
-along the `L²`-orthogonal complement (`ContinuousLinearMap.orthogonalKerProjection`) and its
-right inverse `Q` with values in that complement (`ContinuousLinearMap.orthogonalRightInverse`)
-split every `y ∈ H¹` as `y = π y + Q (L_a y)`. Along a family of coefficients `a(p)`, such as the
-vortices of a family of divisors, `π` and `Q` depend smoothly on `p`. Gluing plane vortices into
-solutions of the four-dimensional equations uses these operators and their derivatives in `p` on
-errors that decay exponentially away from the vortex cores, measured with the weight
-`exp(c ρ)`, `ρ(z) = √(1 + |z|²)`, `|c| < 1/2`. This file proves the weighted `L²` estimates for
-`π`, `Q` and their first and second derivatives in `p`, and the weighted Sobolev estimates for
-the first derivatives, with constants that depend only on the degree `m`, a radius `R₀`
-containing the zeros, and `c` (and, for the Sobolev estimates, the order and a bound on the
-derivatives of the vortex). They hold uniformly over a window of divisors, collisions included,
-and their size is proportional to the size of the derivatives of the coefficient. Here `‖g‖_c`
-denotes the weighted norm `‖exp(c ρ) g‖₂` of the values of `g`.
+At a plane vortex $`x` with $`L^\infty` class $`a`, the realization
+$`L_a : H^1(\mathbb{C})^4 \to L^2(\mathbb{C}; \mathbb{R}^4)` of the gauge-fixed operator
+({forward_lean (ns := TauCeti.Vortex)}`sobolevGaugeFixedOperator`) is Fredholm and onto. Its kernel
+projection $`\pi` along the $`L^2`-orthogonal complement
+({name}`ContinuousLinearMap.orthogonalKerProjection`) and its right inverse $`Q` with values in that
+complement ({name}`ContinuousLinearMap.orthogonalRightInverse`) split every $`y \in H^1` as
+$`y = \pi y + Q (L_a y)`. Along a family of coefficients $`a(p)`, such as the vortices of a family
+of divisors, $`\pi` and $`Q` depend smoothly on $`p`. Gluing plane vortices into solutions of the
+four-dimensional equations uses these operators and their derivatives in $`p` on errors that decay
+exponentially away from the vortex cores, measured with the weight $`\exp(c \rho)`,
+$`\rho(z) = \sqrt{1 + |z|^2}`, $`|c| < 1/2`. This file proves the weighted $`L^2` estimates for
+$`\pi`, $`Q` and their first and second derivatives in $`p`, and the weighted Sobolev estimates for
+the first derivatives, with constants that depend only on the degree $`m`, a radius $`R_0`
+containing the zeros, and $`c` (and, for the Sobolev estimates, the order and a bound on the
+derivatives of the vortex). They hold uniformly over a window of divisors, collisions included, and
+their size is proportional to the size of the derivatives of the coefficient. Here $`\|g\|_c`
+denotes the weighted norm $`\|\exp(c \rho) g\|_2` of the values of $`g`.
 
-* **The splitting.** The kernel of `L_a` is the weak `L²` kernel (`sobolevGaugeFixedKernelEquiv`),
-  whose elements decay at every rate below `1/2` uniformly over the window
-  (`exists_forall_eLpNorm_exp_mul_smul_le_of_mem_weakGaugeFixedKernel_of_forall_mem_norm_le`), so
-  `‖k‖_c ≤ K ‖k‖₂` on the kernel of `L_a`
-  (`exists_forall_eLpNorm_exp_mul_smul_le_of_mem_ker_of_forall_mem_norm_le`). The values of
-  `Q f` are the weak solution of `L_x y = f` orthogonal to that kernel, so the weighted estimate
-  for the weak right inverse (`exists_forall_eLpNorm_exp_mul_smul_le_of_forall_mem_norm_le`)
-  applies to them. This gives
-  `‖Q f‖_c ≤ K ‖f‖_c`
-  (`exists_forall_eLpNorm_exp_mul_smul_orthogonalRightInverse_le_of_forall_mem_norm_le`)
-  and `‖π e‖_c ≤ K ‖e‖_c`
-  (`exists_forall_eLpNorm_exp_mul_smul_orthogonalKerProjection_le_of_forall_mem_norm_le`).
-* **The derivatives.** Write `π'`, `Q'` for the derivatives of `π`, `Q` along `v` and `b` for the
-  derivative of the coefficient. The derivative of `L_a` is the zeroth-order operator
-  `T' y = Z(b, y)` (`fderiv_sobolevGaugeFixedOperator_comp_apply`), so `‖T' y‖_c ≤ ‖Z‖ ‖b‖∞ ‖y‖_c`.
-  The components of `π' e` and `Q' f` orthogonal to the kernel are `-Q T' π e` and `-Q T' Q f`,
-  and their kernel components are determined by the pairings with the kernel
-  `⟪π' e, k⟫ = -⟪e - π e, Q T' k⟫` and `⟪Q' f, k⟫ = ⟪Q f, Q T' k⟫`
-  (`ContinuousLinearMap.IsFredholm.sub_orthogonalKerProjection_fderiv_orthogonalRightInverse_apply`,
-  `ContinuousLinearMap.IsFredholm.inner_fderiv_orthogonalRightInverse_apply` and their analogues
-  for `π`). For a kernel element `k` the weight costs a bounded factor at both rates `±c`, so
-  moving the weight across the pairing
-  (`TauCeti.eLpNorm_exp_mul_smul_le_of_sq_le_abs_inner`) bounds the kernel components. This gives
-  `‖Q' f‖_c ≤ K ‖b‖∞ ‖f‖_c`
-  (`exists_forall_eLpNorm_exp_mul_smul_fderiv_orthogonalRightInverse_le_of_forall_mem_norm_le`)
-  and `‖π' e‖_c ≤ K ‖b‖∞ ‖e‖_c`
-  (`exists_forall_eLpNorm_exp_mul_smul_fderiv_orthogonalKerProjection_le_of_forall_mem_norm_le`).
-* **The adjoints.** Read through the values of the fields, `Q` is an operator on `L²(ℂ; ℝ⁴)`
-  with Hilbert space adjoint `Q†`, formally `(L_a L_a*)⁻¹ L_a`. The derivative of `p ↦ Q†` is
-  `(Q')†` (`fderiv_adjoint_orthogonalRightInverse_apply`, from `fderiv_clm_adjoint`). Both rates
-  `±c` are allowed above, so the estimates for `Q` and `Q'` at the rate `-c` pass to their adjoints
-  by duality
-  (`ContinuousLinearMap.eLpNorm_exp_mul_smul_adjoint_apply_le`). This gives `‖Q† g‖_c ≤ K ‖g‖_c`
-  (`exists_forall_eLpNorm_exp_mul_smul_adjoint_orthogonalRightInverse_le_of_forall_mem_norm_le`)
-  and `‖(Q†)' g‖_c ≤ K ‖b‖∞ ‖g‖_c` (the same name with `fderiv_adjoint` in place of `adjoint`).
-* **Weighted Sobolev estimates for the derivatives.** Suppose the derivative of the coefficient is
-  the class of a smooth field `β` whose coordinates have derivatives bounded by `M` through order
-  `k`. Differentiating `L Q = 1` and `L π = 0` gives `L_x (Q' f) = -Z(b, Q f)` and
-  `L_x (π' e) = -Z(b, π e)`
-  (`ContinuousLinearMap.IsFredholm.apply_fderiv_orthogonalRightInverse_apply`,
-  `ContinuousLinearMap.IsFredholm.apply_fderiv_orthogonalKerProjection_apply`). The weighted
+* *The splitting.* The kernel of $`L_a` is the weak $`L^2` kernel
+  ({forward_lean (ns := TauCeti.Vortex)}`sobolevGaugeFixedKernelEquiv`), whose elements decay at
+  every rate below $`1/2` uniformly over the window
+  ({name (full := TauCeti.Vortex.exists_forall_eLpNorm_exp_mul_smul_le_of_mem_weakGaugeFixedKernel_of_forall_mem_norm_le)}`exists_forall_eLpNorm_exp_mul_smul_le_of_mem_weakGaugeFixedKernel_of_forall_mem_norm_le`),
+  so $`\|k\|_c \le K \|k\|_2` on the kernel of $`L_a`
+  ({forward (full := TauCeti.Vortex.exists_forall_eLpNorm_exp_mul_smul_le_of_mem_ker_of_forall_mem_norm_le)}`exists_forall_eLpNorm_exp_mul_smul_le_of_mem_ker_of_forall_mem_norm_le`).
+  The values of $`Q f` are the weak solution of $`L_x y = f` orthogonal to that kernel, so the
+  weighted estimate for the weak right inverse
+  ({name (full := TauCeti.Vortex.exists_forall_eLpNorm_exp_mul_smul_le_of_forall_mem_norm_le)}`exists_forall_eLpNorm_exp_mul_smul_le_of_forall_mem_norm_le`)
+  applies to them. This gives $`\|Q f\|_c \le K \|f\|_c`
+  ({forward (full := TauCeti.Vortex.exists_forall_eLpNorm_exp_mul_smul_orthogonalRightInverse_le_of_forall_mem_norm_le)}`exists_forall_eLpNorm_exp_mul_smul_orthogonalRightInverse_le_of_forall_mem_norm_le`)
+  and $`\|\pi e\|_c \le K \|e\|_c`
+  ({forward (full := TauCeti.Vortex.exists_forall_eLpNorm_exp_mul_smul_orthogonalKerProjection_le_of_forall_mem_norm_le)}`exists_forall_eLpNorm_exp_mul_smul_orthogonalKerProjection_le_of_forall_mem_norm_le`).
+* *The derivatives.* Write $`\pi'`, $`Q'` for the derivatives of $`\pi`, $`Q` along $`v` and $`b`
+  for the derivative of the coefficient. The derivative of $`L_a` is the zeroth-order operator
+  $`T' y = Z(b, y)`
+  ({name (full := TauCeti.Vortex.fderiv_sobolevGaugeFixedOperator_comp_apply)}`fderiv_sobolevGaugeFixedOperator_comp_apply`),
+  so $`\|T' y\|_c \le \|Z\| \|b\|\infty \|y\|_c`. The components of $`\pi' e` and $`Q' f` orthogonal
+  to the kernel are $`-Q T' \pi e` and $`-Q T' Q f`, and their kernel components are determined by
+  the pairings with the kernel $`\langle \pi' e, k \rangle = -\langle e - \pi e, Q T' k \rangle` and
+  $`\langle Q' f, k \rangle = \langle Q f, Q T' k \rangle`
+  ({name}`ContinuousLinearMap.IsFredholm.sub_orthogonalKerProjection_fderiv_orthogonalRightInverse_apply`,
+  {name}`ContinuousLinearMap.IsFredholm.inner_fderiv_orthogonalRightInverse_apply` and their
+  analogues for $`\pi`). For a kernel element $`k` the weight costs a bounded factor at both rates
+  $`\pm c`, so moving the weight across the pairing
+  ({name (scope := "TauCeti.MeasureTheory.Function.L2Space.ExpWeight")}`TauCeti.eLpNorm_exp_mul_smul_le_of_sq_le_abs_inner`)
+  bounds the kernel components. This gives $`\|Q' f\|_c \le K \|b\|\infty \|f\|_c`
+  ({forward (full := TauCeti.Vortex.exists_forall_eLpNorm_exp_mul_smul_fderiv_orthogonalRightInverse_le_of_forall_mem_norm_le)}`exists_forall_eLpNorm_exp_mul_smul_fderiv_orthogonalRightInverse_le_of_forall_mem_norm_le`)
+  and $`\|\pi' e\|_c \le K \|b\|\infty \|e\|_c`
+  ({forward (full := TauCeti.Vortex.exists_forall_eLpNorm_exp_mul_smul_fderiv_orthogonalKerProjection_le_of_forall_mem_norm_le)}`exists_forall_eLpNorm_exp_mul_smul_fderiv_orthogonalKerProjection_le_of_forall_mem_norm_le`).
+* *The adjoints.* Read through the values of the fields, $`Q` is an operator on
+  $`L^2(\mathbb{C}; \mathbb{R}^4)` with Hilbert space adjoint $`Q^\dagger`, formally
+  $`(L_a L_a^*)^{-1} L_a`. The derivative of $`p \mapsto Q^\dagger` is $`(Q')^\dagger`
+  ({forward (full := TauCeti.Vortex.fderiv_adjoint_orthogonalRightInverse_apply)}`fderiv_adjoint_orthogonalRightInverse_apply`,
+  from {name}`fderiv_clm_adjoint`). Both rates $`\pm c` are allowed above, so the estimates for $`Q`
+  and $`Q'` at the rate $`-c` pass to their adjoints by duality
+  ({name}`ContinuousLinearMap.eLpNorm_exp_mul_smul_adjoint_apply_le`). This gives
+  $`\|Q^\dagger g\|_c \le K \|g\|_c`
+  ({forward (full := TauCeti.Vortex.exists_forall_eLpNorm_exp_mul_smul_adjoint_orthogonalRightInverse_le_of_forall_mem_norm_le)}`exists_forall_eLpNorm_exp_mul_smul_adjoint_orthogonalRightInverse_le_of_forall_mem_norm_le`)
+  and $`\|(Q^\dagger)' g\|_c \le K \|b\|_\infty \|g\|_c`
+  ({forward (full := TauCeti.Vortex.exists_forall_eLpNorm_exp_mul_smul_fderiv_adjoint_orthogonalRightInverse_le_of_forall_mem_norm_le)}`exists_forall_eLpNorm_exp_mul_smul_fderiv_adjoint_orthogonalRightInverse_le_of_forall_mem_norm_le`).
+* *Weighted Sobolev estimates for the derivatives.* Suppose the derivative of the coefficient is the
+  class of a smooth field $`\beta` whose coordinates have derivatives bounded by $`M` through order
+  $`k`. Differentiating $`L Q = 1` and $`L \pi = 0` gives $`L_x (Q' f) = -Z(b, Q f)` and
+  $`L_x (\pi' e) = -Z(b, \pi e)`
+  ({name}`ContinuousLinearMap.IsFredholm.apply_fderiv_orthogonalRightInverse_apply`,
+  {name}`ContinuousLinearMap.IsFredholm.apply_fderiv_orthogonalKerProjection_apply`). The weighted
   elliptic estimate with a constant uniform in the field
-  (`exists_forall_exists_inclusionLp_ae_eq_and_norm_le_add_eLpNorm_exp_mul_smul`), applied to
-  `Q f`, to the kernel element `π e` and then to the derivatives, together with multiplication by
-  `β` on `H^k` and the weighted `L²` bounds above, gives
-  `‖exp(c ρ) Q f‖_(H^(k+1)) ≤ K ‖exp(c ρ) f‖_(H^k)`
-  (`exists_forall_norm_exp_mul_smul_orthogonalRightInverse_le_of_forall_mem_norm_le`),
-  `‖exp(c ρ) Q' f‖_(H^(k+1)) ≤ K M ‖exp(c ρ) f‖_(H^k)`
-  (`exists_forall_norm_exp_mul_smul_fderiv_orthogonalRightInverse_le_of_forall_mem_norm_le`) and
-  `‖exp(c ρ) π' e‖_(H^(k+1)) ≤ K M ‖e‖_c`
-  (`exists_forall_norm_exp_mul_smul_fderiv_orthogonalKerProjection_le_of_forall_mem_norm_le`),
-  with `K` depending only on `m`, `R₀`, `c`, `k` and a bound on the derivatives of the vortex
-  through order `k`. Sobolev norms are those of the coordinates in Mathlib's Bessel-potential
-  spaces `H^s(ℂ)`. The step from the weighted `L²` bound on a solution of
-  `L_a y = -∑ⱼ Z(bⱼ, eⱼ)` to its weighted Sobolev bound holds for any weight satisfying the
+  ({name (full := TauCeti.Vortex.exists_forall_exists_inclusionLp_ae_eq_and_norm_le_add_eLpNorm_exp_mul_smul)}`exists_forall_exists_inclusionLp_ae_eq_and_norm_le_add_eLpNorm_exp_mul_smul`),
+  applied to $`Q f`, to the kernel element $`\pi e` and then to the derivatives, together with
+  multiplication by $`\beta` on $`H^k` and the weighted $`L^2` bounds above, gives
+  $`\|\exp(c \rho) Q f\|_{H^{k+1}} \le K \|\exp(c \rho) f\|_{H^k}`
+  ({forward (full := TauCeti.Vortex.exists_forall_norm_exp_mul_smul_orthogonalRightInverse_le_of_forall_mem_norm_le)}`exists_forall_norm_exp_mul_smul_orthogonalRightInverse_le_of_forall_mem_norm_le`),
+  $`\|\exp(c \rho) Q' f\|_{H^{k+1}} \le K M \|\exp(c \rho) f\|_{H^k}`
+  ({forward (full := TauCeti.Vortex.exists_forall_norm_exp_mul_smul_fderiv_orthogonalRightInverse_le_of_forall_mem_norm_le)}`exists_forall_norm_exp_mul_smul_fderiv_orthogonalRightInverse_le_of_forall_mem_norm_le`)
+  and $`\|\exp(c \rho) \pi' e\|_{H^{k+1}} \le K M \|e\|_c`
+  ({forward (full := TauCeti.Vortex.exists_forall_norm_exp_mul_smul_fderiv_orthogonalKerProjection_le_of_forall_mem_norm_le)}`exists_forall_norm_exp_mul_smul_fderiv_orthogonalKerProjection_le_of_forall_mem_norm_le`),
+  with $`K` depending only on $`m`, $`R_0`, $`c`, $`k` and a bound on the derivatives of the vortex
+  through order $`k`. Sobolev norms are those of the coordinates in Mathlib's Bessel-potential
+  spaces $`H^s(\mathbb{C})`. The step from the weighted $`L^2` bound on a solution of
+  $`L_a y = -\sum_j Z(b_j, e_j)` to its weighted Sobolev bound holds for any weight satisfying the
   weighted elliptic estimate
-  (`exists_inclusionLp_ae_eq_of_sobolevGaugeFixedOperator_eq_neg_sum`, with the three terms of the
-  second derivatives in `exists_inclusionLp_ae_eq_of_sobolevGaugeFixedOperator_eq_neg_add_add`),
-  and so does the step from weighted `L²` bounds on `Q f` and `π e` to their weighted Sobolev bounds
-  (`exists_inclusionLp_ae_eq_orthogonalRightInverse_and_norm_le`,
-  `exists_inclusionLp_ae_eq_orthogonalKerProjection_and_norm_le`).
-* **Weighted Sobolev estimates for the adjoints** are in
-  `TauCeti.Analysis.PDE.Vortex.ParameterDerivative.Adjoint.Sobolev`.
+  ({forward (full := TauCeti.Vortex.exists_inclusionLp_ae_eq_of_sobolevGaugeFixedOperator_eq_neg_sum)}`exists_inclusionLp_ae_eq_of_sobolevGaugeFixedOperator_eq_neg_sum`,
+  with the three terms of the second derivatives in
+  {forward (full := TauCeti.Vortex.exists_inclusionLp_ae_eq_of_sobolevGaugeFixedOperator_eq_neg_add_add)}`exists_inclusionLp_ae_eq_of_sobolevGaugeFixedOperator_eq_neg_add_add`),
+  and so does the step from weighted $`L^2` bounds on $`Q f` and $`\pi e` to their weighted Sobolev
+  bounds
+  ({forward (full := TauCeti.Vortex.exists_inclusionLp_ae_eq_orthogonalRightInverse_and_norm_le)}`exists_inclusionLp_ae_eq_orthogonalRightInverse_and_norm_le`,
+  {forward (full := TauCeti.Vortex.exists_inclusionLp_ae_eq_orthogonalKerProjection_and_norm_le)}`exists_inclusionLp_ae_eq_orthogonalKerProjection_and_norm_le`).
+* *Weighted Sobolev estimates for the adjoints* are in
+  {module -checked}`TauCeti.Analysis.PDE.Vortex.ParameterDerivative.Adjoint.Sobolev`.
 
-* **Second derivatives.** For a family `a` that is `C²` at `p₀`, write `Q''` and `π''` for the
-  derivatives along `w` of `p ↦ DQ(p) v` and `p ↦ Dπ(p) v`, and `a''` for that of `p ↦ Da(p) v`.
-  Differentiating the identities `L Q = 1`, `L π = 0` and the orthogonality relations twice gives
-  the components of `Q'' f` and `π'' e` orthogonal to the kernel, `-Q (Z(a'', g₀) + Z(Da v, g₁) +
-  Z(Da w, g₂))` with `gᵢ` among `Q f`, `Q' f`, `π e`, `π' e`, and the pairings of their kernel
-  components with a kernel element `k` as sums of three pairings involving `Q (Z(·, k))` and `π' k`
-  (`IsFredholm.sub_orthogonalKerProjection_fderiv_fun_fderiv_orthogonalRightInverse_apply`,
-  `ContinuousLinearMap.IsFredholm.inner_fderiv_fun_fderiv_orthogonalRightInverse_apply` and their
-  analogues for `π`). Moving the weight across each pairing
-  (`TauCeti.eLpNorm_exp_mul_smul_le_of_sq_le_sum_abs_inner`), with the first-derivative estimates
-  at both rates `±c`, gives
-  `‖exp(c ρ) Q'' f‖₂ ≤ K (‖a''‖∞ + ‖Da v‖∞ ‖Da w‖∞) ‖exp(c ρ) f‖₂`
-  (`exists_forall_eLpNorm_exp_mul_smul_fderiv_fun_fderiv_orthogonalRightInverse_le`) and
-  `‖exp(c ρ) π'' e‖₂ ≤ K (‖a''‖∞ + ‖Da v‖∞ ‖Da w‖∞) ‖exp(c ρ) e‖₂`
-  (`exists_forall_eLpNorm_exp_mul_smul_fderiv_fun_fderiv_orthogonalKerProjection_le`), with `K`
-  depending only on `m`, `R₀` and `c`.
+* *Second derivatives.* For a family $`a` that is $`C^2` at $`p_0`, write $`Q''` and $`\pi''` for
+  the derivatives along $`w` of $`p \mapsto DQ(p) v` and $`p \mapsto D\pi(p) v`, and $`a''` for that
+  of $`p \mapsto Da(p) v`. Differentiating the identities $`L Q = 1`, $`L \pi = 0` and the
+  orthogonality relations twice gives the components of $`Q'' f` and $`\pi'' e` orthogonal to the
+  kernel, $`-Q (Z(a'', g_0) + Z(Da v, g_1) + Z(Da w, g_2))` with $`g_i` among $`Q f`, $`Q' f`,
+  $`\pi e`, $`\pi' e`, and the pairings of their kernel components with a kernel element $`k` as
+  sums of three pairings involving $`Q (Z(\cdot, k))` and $`\pi' k`
+  ({name (full := ContinuousLinearMap.IsFredholm.sub_orthogonalKerProjection_fderiv_fun_fderiv_orthogonalRightInverse_apply)}`IsFredholm.sub_orthogonalKerProjection_fderiv_fun_fderiv_orthogonalRightInverse_apply`,
+  {name}`ContinuousLinearMap.IsFredholm.inner_fderiv_fun_fderiv_orthogonalRightInverse_apply` and
+  their analogues for $`\pi`). Moving the weight across each pairing
+  ({name (scope := "TauCeti.MeasureTheory.Function.L2Space.ExpWeight")}`TauCeti.eLpNorm_exp_mul_smul_le_of_sq_le_sum_abs_inner`),
+  with the first-derivative estimates at both rates $`\pm c`, gives
+  $`\|\exp(c \rho) Q'' f\|_2 \le K (\|a''\|_\infty + \|Da v\|_\infty \|Da w\|_\infty) \|\exp(c \rho) f\|_2`
+  ({forward (full := TauCeti.Vortex.exists_forall_eLpNorm_exp_mul_smul_fderiv_fun_fderiv_orthogonalRightInverse_le)}`exists_forall_eLpNorm_exp_mul_smul_fderiv_fun_fderiv_orthogonalRightInverse_le`)
+  and
+  $`\|\exp(c \rho) \pi'' e\|_2 \le K (\|a''\|_\infty + \|Da v\|_\infty \|Da w\|_\infty) \|\exp(c \rho) e\|_2`
+  ({forward (full := TauCeti.Vortex.exists_forall_eLpNorm_exp_mul_smul_fderiv_fun_fderiv_orthogonalKerProjection_le)}`exists_forall_eLpNorm_exp_mul_smul_fderiv_fun_fderiv_orthogonalKerProjection_le`),
+  with $`K` depending only on $`m`, $`R_0` and $`c`.
 
-* **The second derivative of the adjoints.** The derivative `(Q†)''` along `w` of
-  `p ↦ D(Q†)(p) v` is the adjoint of `Q''`, and its weighted `L²` and Sobolev estimates are in
-  `TauCeti.Analysis.PDE.Vortex.ParameterDerivative.Adjoint.Second`.
+* *The second derivative of the adjoints.* The derivative $`(Q^\dagger)''` along $`w` of
+  $`p \mapsto D(Q^\dagger)(p) v` is the adjoint of $`Q''`, and its weighted $`L^2` and Sobolev
+  estimates are in
+  {module -checked}`TauCeti.Analysis.PDE.Vortex.ParameterDerivative.Adjoint.Second`.
 
-The weighted Sobolev versions of the second derivative estimates for `Q` and `π` are in
-`TauCeti.Analysis.PDE.Vortex.SecondParameterDerivative`. The weighted `L²` estimates for the
-derivatives of every order along curves are in
-`TauCeti.Analysis.PDE.Vortex.ParameterDerivative.IteratedDeriv`
-(`exists_forall_eLpNorm_exp_mul_smul_iteratedDeriv_orthogonalRightInverse_le` and
-`exists_forall_eLpNorm_exp_mul_smul_iteratedDeriv_orthogonalKerProjection_le`), with their
-weighted Sobolev versions. Those for the adjoints are in
-`TauCeti.Analysis.PDE.Vortex.ParameterDerivative.Adjoint.IteratedDeriv`.
+The weighted Sobolev versions of the second derivative estimates for $`Q` and $`\pi` are in
+{module -checked}`TauCeti.Analysis.PDE.Vortex.SecondParameterDerivative`. The weighted $`L^2`
+estimates for the derivatives of every order along curves are in
+{module -checked}`TauCeti.Analysis.PDE.Vortex.ParameterDerivative.IteratedDeriv`
+({name (scope := "TauCeti.Analysis.PDE.Vortex.ParameterDerivative.IteratedDeriv")}`TauCeti.Vortex.exists_forall_eLpNorm_exp_mul_smul_iteratedDeriv_orthogonalRightInverse_le`
+and
+{name (scope := "TauCeti.Analysis.PDE.Vortex.ParameterDerivative.IteratedDeriv")}`TauCeti.Vortex.exists_forall_eLpNorm_exp_mul_smul_iteratedDeriv_orthogonalKerProjection_le`),
+with their weighted Sobolev versions. Those for the adjoints are in
+{module -checked}`TauCeti.Analysis.PDE.Vortex.ParameterDerivative.Adjoint.IteratedDeriv`.
 
-The weighted `L²` estimates for the first and second derivatives are proved for an arbitrary
-exponential weight in `TauCeti.Analysis.PDE.Vortex.ParameterDerivative.ExpWeight`, from the
-estimates for the kernel and for `Q` at both rates; this file supplies those inputs for the radial
+The weighted $`L^2` estimates for the first and second derivatives are proved for an arbitrary
+exponential weight in {module}`TauCeti.Analysis.PDE.Vortex.ParameterDerivative.ExpWeight`, from the
+estimates for the kernel and for $`Q` at both rates; this file supplies those inputs for the radial
 weight. Their counterparts with the weight centred on the zeros, uniform over the whole moduli
-space, are in `TauCeti.Analysis.PDE.Vortex.ParameterDerivative.ZeroCentred`.
+space, are in {module -checked}`TauCeti.Analysis.PDE.Vortex.ParameterDerivative.ZeroCentred`.
 
 ## References
 
-* C. H. Taubes, *Gr ⇒ SW: from pseudo-holomorphic curves to Seiberg–Witten solutions*,
+* C. H. Taubes, _Gr ⇒ SW: from pseudo-holomorphic curves to Seiberg–Witten solutions_,
   J. Differential Geom. 51 (1999), 203–334.
-* A. Jaffe and C. H. Taubes, *Vortices and Monopoles*, Progress in Physics 2, Birkhäuser, 1980,
+* A. Jaffe and C. H. Taubes, _Vortices and Monopoles_, Progress in Physics 2, Birkhäuser, 1980,
   Chapter III.
 -/
 
@@ -158,12 +175,14 @@ local notation "μ⊤" => Measure.restrict (volume : Measure ℂ) ((⊤ : Opens 
 
 /-! ### The splitting at a vortex of a window -/
 
-/-- **Exponential decay of the kernel of the realization, uniformly over a window of divisors.**
-For every degree `m`, radius `R₀` and rate `c < 1/2` there is a constant `K` with the following
-property, where `ρ(z) = √(1 + |z|²)`. Let `x` be a smooth plane vortex with the degree-`m` end
-framing whose zeros lie in the closed disc of radius `R₀` and whose coordinates have bounded
-derivatives of every order, and let `a` be its `L∞` class. Then the values of every element `k` of
-the kernel of the realization `L_a : H¹(ℂ)⁴ → L²(ℂ; ℝ⁴)` satisfy `‖exp(c ρ) k‖₂ ≤ K ‖k‖₂`. -/
+/-- *Exponential decay of the kernel of the realization, uniformly over a window of divisors.* For
+every degree {lean}`m`, radius {lean}`R₀` and rate $`c < 1/2` there is a constant $`K` with the
+following property, where $`\rho(z) = \sqrt{1 + |z|^2}`. Let $`x` be a smooth plane vortex with the
+degree-{lean}`m` end framing whose zeros lie in the closed disc of radius {lean}`R₀` and whose
+coordinates have bounded derivatives of every order, and let $`a` be its $`L^\infty` class. Then the
+values of every element $`k` of the kernel of the realization
+$`L_a : H^1(\mathbb{C})^4 \to L^2(\mathbb{C}; \mathbb{R}^4)` satisfy
+$`\|\exp(c \rho) k\|_2 \le K \|k\|_2`. -/
 theorem exists_forall_eLpNorm_exp_mul_smul_le_of_mem_ker_of_forall_mem_norm_le
     (m : ℕ) (R₀ : ℝ) {c : ℝ} (hc : c < 1 / 2) :
     ∃ K : ℝ≥0, ∀ (x : ℂ → EuclideanSpace ℝ (Fin 4)) (D : Multiset ℂ), ContDiff ℝ ∞ x →
@@ -182,12 +201,13 @@ theorem exists_forall_eLpNorm_exp_mul_smul_le_of_mem_ker_of_forall_mem_norm_le
     eLpNorm_exp_mul_smul_sobolevFieldValues_le_of_mem_ker hx.continuous hax
       (hK x D hx hbound hsol hframe hD hD₀) hk⟩
 
-/-- **The weighted estimate for the orthogonal right inverse, uniformly over a window of
-divisors.** For every degree `m`, radius `R₀` and rate `|c| < 1/2` there is a constant `K` with the
-following property, where `ρ(z) = √(1 + |z|²)`. Let `x` be a smooth plane vortex with the
-degree-`m` end framing whose zeros lie in the closed disc of radius `R₀`, let `a` be its `L∞`
-class, and let `Q` be the right inverse of the realization `L_a : H¹(ℂ)⁴ → L²(ℂ; ℝ⁴)` with values
-`L²`-orthogonal to its kernel. Then `‖exp(c ρ) Q f‖₂ ≤ K ‖exp(c ρ) f‖₂` for every `f ∈ L²`, where
+/-- *The weighted estimate for the orthogonal right inverse, uniformly over a window of divisors.*
+For every degree {lean}`m`, radius {lean}`R₀` and rate $`|c| < 1/2` there is a constant $`K` with
+the following property, where $`\rho(z) = \sqrt{1 + |z|^2}`. Let $`x` be a smooth plane vortex with
+the degree-{lean}`m` end framing whose zeros lie in the closed disc of radius {lean}`R₀`, let $`a`
+be its $`L^\infty` class, and let $`Q` be the right inverse of the realization
+$`L_a : H^1(\mathbb{C})^4 \to L^2(\mathbb{C}; \mathbb{R}^4)` with values $`L^2`-orthogonal to its
+kernel. Then $`\|\exp(c \rho) Q f\|_2 \le K \|\exp(c \rho) f\|_2` for every $`f \in L^2`, where
 either side may be infinite. -/
 theorem exists_forall_eLpNorm_exp_mul_smul_orthogonalRightInverse_le_of_forall_mem_norm_le
     (m : ℕ) (R₀ : ℝ) {c : ℝ} (hc : |c| < 1 / 2) :
@@ -209,8 +229,8 @@ theorem exists_forall_eLpNorm_exp_mul_smul_orthogonalRightInverse_le_of_forall_m
       hframe hax (hK x D hx hsol hframe hD hD₀)⟩
 
 /-- The weighted estimates for the kernel of the realization and for its orthogonal right inverse,
-at the rates `c` and `-c`, with constants common to a window of divisors, in the volume restricted
-to the plane. -/
+at the rates {lean}`c` and $`-c`, with constants common to a window of divisors, in the volume
+restricted to the plane. -/
 theorem exists_forall_ker_and_orthogonalRightInverse_le (m : ℕ) (R₀ : ℝ) {c : ℝ}
     (hc : |c| < 1 / 2) :
     ∃ kc kn qc qn : ℝ≥0, ∀ (x : ℂ → EuclideanSpace ℝ (Fin 4)) (D : Multiset ℂ), ContDiff ℝ ∞ x →
@@ -247,13 +267,14 @@ theorem exists_forall_ker_and_orthogonalRightInverse_le (m : ℕ) (R₀ : ℝ) {
     hkn x D hx hbound hsol hframe hD hD₀ a hax k hk, hqc x D hx hsol hframe hD hD₀ a hax g,
     hqn x D hx hsol hframe hD hD₀ a hax g]
 
-/-- **The weighted estimate for the orthogonal kernel projection, uniformly over a window of
-divisors.** For every degree `m`, radius `R₀` and rate `|c| < 1/2` there is a constant `K` with the
-following property, where `ρ(z) = √(1 + |z|²)`. Let `x` be a smooth plane vortex with the
-degree-`m` end framing whose zeros lie in the closed disc of radius `R₀` and whose coordinates have
-bounded derivatives of every order, let `a` be its `L∞` class, and let `π` be the projection of
-`H¹(ℂ)⁴` onto the kernel of the realization `L_a` along its `L²`-orthogonal complement. Then every
-`e ∈ H¹(ℂ)⁴` satisfies `‖exp(c ρ) π e‖₂ ≤ K ‖exp(c ρ) e‖₂`, where either side may be infinite. -/
+/-- *The weighted estimate for the orthogonal kernel projection, uniformly over a window of
+divisors.* For every degree {lean}`m`, radius {lean}`R₀` and rate $`|c| < 1/2` there is a constant
+$`K` with the following property, where $`\rho(z) = \sqrt{1 + |z|^2}`. Let $`x` be a smooth plane
+vortex with the degree-{lean}`m` end framing whose zeros lie in the closed disc of radius {lean}`R₀`
+and whose coordinates have bounded derivatives of every order, let $`a` be its $`L^\infty` class,
+and let $`\pi` be the projection of $`H^1(\mathbb{C})^4` onto the kernel of the realization $`L_a`
+along its $`L^2`-orthogonal complement. Then every $`e \in H^1(\mathbb{C})^4` satisfies
+$`\|\exp(c \rho) \pi e\|_2 \le K \|\exp(c \rho) e\|_2`, where either side may be infinite. -/
 theorem exists_forall_eLpNorm_exp_mul_smul_orthogonalKerProjection_le_of_forall_mem_norm_le
     (m : ℕ) (R₀ : ℝ) {c : ℝ} (hc : |c| < 1 / 2) :
     ∃ K : ℝ≥0, ∀ (x : ℂ → EuclideanSpace ℝ (Fin 4)) (D : Multiset ℂ), ContDiff ℝ ∞ x →
@@ -273,18 +294,18 @@ theorem exists_forall_eLpNorm_exp_mul_smul_orthogonalKerProjection_le_of_forall_
   simp only [← eLpNorm_restrict_coe_opens_top (volume : Measure ℂ)]
   exact eLpNorm_exp_mul_smul_orthogonalKerProjection_le hx hsol hframe hax hkc hkn e
 
-/-- **The weighted estimate for the parameter derivative of the orthogonal right inverses,
-uniformly over a window of divisors.** For every degree `m`, radius `R₀` and rate `|c| < 1/2`
-there is a constant `K` with the following property, where `ρ(z) = √(1 + |z|²)`. Let `x` be a
-smooth plane vortex with the degree-`m` end framing whose zeros lie in the closed disc of radius
-`R₀` and whose coordinates have bounded derivatives of every order. Let `a` be a family of `L∞`
-coefficients, differentiable at `p₀`, with `a p₀` the class of `x`, and let `Q p` be the right
-inverse of the realization `L_(a p)` with values `L²`-orthogonal to its kernel. Then the
-derivative `Q'` of `Q` at `p₀` in the direction `v` satisfies
+/-- *The weighted estimate for the parameter derivative of the orthogonal right inverses, uniformly
+over a window of divisors.* For every degree {lean}`m`, radius {lean}`R₀` and rate $`|c| < 1/2`
+there is a constant $`K` with the following property, where $`\rho(z) = \sqrt{1 + |z|^2}`. Let $`x`
+be a smooth plane vortex with the degree-{lean}`m` end framing whose zeros lie in the closed disc of
+radius {lean}`R₀` and whose coordinates have bounded derivatives of every order. Let $`a` be a
+family of $`L^\infty` coefficients, differentiable at $`p_0`, with $`a p_0` the class of $`x`, and
+let $`Q p` be the right inverse of the realization $`L_{a p}` with values $`L^2`-orthogonal to its
+kernel. Then the derivative $`Q'` of $`Q` at $`p_0` in the direction $`v` satisfies
 
-`‖exp(c ρ) Q' f‖₂ ≤ K ‖Da(p₀) v‖∞ ‖exp(c ρ) f‖₂`
+$`\|\exp(c \rho) Q' f\|_2 \le K \|Da(p_0) v\|_\infty \|\exp(c \rho) f\|_2`
 
-for every `f ∈ L²`, where either side may be infinite. -/
+for every $`f \in L^2`, where either side may be infinite. -/
 theorem exists_forall_eLpNorm_exp_mul_smul_fderiv_orthogonalRightInverse_le_of_forall_mem_norm_le
     (m : ℕ) (R₀ : ℝ) {c : ℝ} (hc : |c| < 1 / 2) :
     ∃ K : ℝ≥0, ∀ (x : ℂ → EuclideanSpace ℝ (Fin 4)) (D : Multiset ℂ), ContDiff ℝ ∞ x →
@@ -308,18 +329,19 @@ theorem exists_forall_eLpNorm_exp_mul_smul_fderiv_orthogonalRightInverse_le_of_f
   exact eLpNorm_exp_mul_smul_fderiv_orthogonalRightInverse_le (by fun_prop) hx hsol hframe hax ha
     hkc hkn hqc hqn v f
 
-/-- **The weighted estimate for the parameter derivative of the orthogonal kernel projections,
-uniformly over a window of divisors.** For every degree `m`, radius `R₀` and rate `|c| < 1/2`
-there is a constant `K` with the following property, where `ρ(z) = √(1 + |z|²)`. Let `x` be a
-smooth plane vortex with the degree-`m` end framing whose zeros lie in the closed disc of radius
-`R₀` and whose coordinates have bounded derivatives of every order. Let `a` be a family of `L∞`
-coefficients, differentiable at `p₀`, with `a p₀` the class of `x`, and let `π p` be the projection
-of `H¹(ℂ)⁴` onto the kernel of the realization `L_(a p)` along its `L²`-orthogonal complement. Then
-the derivative `π'` of `π` at `p₀` in the direction `v` satisfies
+/-- *The weighted estimate for the parameter derivative of the orthogonal kernel projections,
+uniformly over a window of divisors.* For every degree {lean}`m`, radius {lean}`R₀` and rate
+$`|c| < 1/2` there is a constant $`K` with the following property, where
+$`\rho(z) = \sqrt{1 + |z|^2}`. Let $`x` be a smooth plane vortex with the degree-{lean}`m` end
+framing whose zeros lie in the closed disc of radius {lean}`R₀` and whose coordinates have bounded
+derivatives of every order. Let $`a` be a family of $`L^\infty` coefficients, differentiable at
+$`p_0`, with $`a p_0` the class of $`x`, and let $`\pi p` be the projection of $`H^1(\mathbb{C})^4`
+onto the kernel of the realization $`L_{a p}` along its $`L^2`-orthogonal complement. Then the
+derivative $`\pi'` of $`\pi` at $`p_0` in the direction $`v` satisfies
 
-`‖exp(c ρ) π' e‖₂ ≤ K ‖Da(p₀) v‖∞ ‖exp(c ρ) e‖₂`
+$`\|\exp(c \rho) \pi' e\|_2 \le K \|Da(p_0) v\|_\infty \|\exp(c \rho) e\|_2`
 
-for every `e ∈ H¹(ℂ)⁴`, where either side may be infinite. -/
+for every $`e \in H^1(\mathbb{C})^4`, where either side may be infinite. -/
 theorem exists_forall_eLpNorm_exp_mul_smul_fderiv_orthogonalKerProjection_le_of_forall_mem_norm_le
     (m : ℕ) (R₀ : ℝ) {c : ℝ} (hc : |c| < 1 / 2) :
     ∃ K : ℝ≥0, ∀ (x : ℂ → EuclideanSpace ℝ (Fin 4)) (D : Multiset ℂ), ContDiff ℝ ∞ x →
@@ -349,18 +371,19 @@ theorem exists_forall_eLpNorm_exp_mul_smul_fderiv_orthogonalKerProjection_le_of_
 
 /-! ### The weighted estimates for the second parameter derivatives -/
 
-/-- **The weighted estimate for the second parameter derivative of the orthogonal right inverses,
-uniformly over a window of divisors.** For every degree `m`, radius `R₀` and rate `|c| < 1/2`
-there is a constant `K` with the following property, where `ρ(z) = √(1 + |z|²)`. Let `x` be a
-smooth plane vortex with the degree-`m` end framing whose zeros lie in the closed disc of radius
-`R₀` and whose coordinates have bounded derivatives of every order. Let `a` be a family of `L∞`
-coefficients, `C²` at `p₀`, with `a p₀` the class of `x`, and let `Q p` be the right inverse of
-the realization `L_(a p)` with values `L²`-orthogonal to its kernel. Write `Q''` for the derivative
-at `p₀` along `w` of `p ↦ DQ(p) v` and `a''` for that of `p ↦ Da(p) v`. Then
+/-- *The weighted estimate for the second parameter derivative of the orthogonal right inverses,
+uniformly over a window of divisors.* For every degree {lean}`m`, radius {lean}`R₀` and rate
+$`|c| < 1/2` there is a constant $`K` with the following property, where
+$`\rho(z) = \sqrt{1 + |z|^2}`. Let $`x` be a smooth plane vortex with the degree-{lean}`m` end
+framing whose zeros lie in the closed disc of radius {lean}`R₀` and whose coordinates have bounded
+derivatives of every order. Let $`a` be a family of $`L^\infty` coefficients, $`C^2` at $`p_0`, with
+$`a p_0` the class of $`x`, and let $`Q p` be the right inverse of the realization $`L_{a p}` with
+values $`L^2`-orthogonal to its kernel. Write $`Q''` for the derivative at $`p_0` along $`w` of
+$`p \mapsto DQ(p) v` and $`a''` for that of $`p \mapsto Da(p) v`. Then
 
-`‖exp(c ρ) Q'' f‖₂ ≤ K (‖a''‖∞ + ‖Da(p₀) v‖∞ ‖Da(p₀) w‖∞) ‖exp(c ρ) f‖₂`
+$`\|\exp(c \rho) Q'' f\|_2 \le K (\|a''\|_\infty + \|Da(p_0) v\|_\infty \|Da(p_0) w\|_\infty) \|\exp(c \rho) f\|_2`
 
-for every `f ∈ L²`, where either side may be infinite. -/
+for every $`f \in L^2`, where either side may be infinite. -/
 theorem exists_forall_eLpNorm_exp_mul_smul_fderiv_fun_fderiv_orthogonalRightInverse_le
     (m : ℕ) (R₀ : ℝ) {c : ℝ} (hc : |c| < 1 / 2) :
     ∃ K : ℝ≥0, ∀ (x : ℂ → EuclideanSpace ℝ (Fin 4)) (D : Multiset ℂ), ContDiff ℝ ∞ x →
@@ -396,19 +419,20 @@ theorem exists_forall_eLpNorm_exp_mul_smul_fderiv_fun_fderiv_orthogonalRightInve
   exact eLpNorm_exp_mul_smul_fderiv_fun_fderiv_orthogonalRightInverse_le (by fun_prop) hx hsol
     hframe hax ha hkc hkn hqc hqn hQ' hπ' v w f
 
-/-- **The weighted estimate for the second parameter derivative of the orthogonal kernel
-projections, uniformly over a window of divisors.** For every degree `m`, radius `R₀` and rate
-`|c| < 1/2` there is a constant `K` with the following property, where `ρ(z) = √(1 + |z|²)`. Let
-`x` be a smooth plane vortex with the degree-`m` end framing whose zeros lie in the closed disc of
-radius `R₀` and whose coordinates have bounded derivatives of every order. Let `a` be a family of
-`L∞` coefficients, `C²` at `p₀`, with `a p₀` the class of `x`, and let `π p` be the projection of
-`H¹(ℂ)⁴` onto the kernel of the realization `L_(a p)` along its `L²`-orthogonal complement. Write
-`π''` for the derivative at `p₀` along `w` of `p ↦ Dπ(p) v` and `a''` for that of `p ↦ Da(p) v`.
-Then
+/-- *The weighted estimate for the second parameter derivative of the orthogonal kernel projections,
+uniformly over a window of divisors.* For every degree {lean}`m`, radius {lean}`R₀` and rate
+$`|c| < 1/2` there is a constant $`K` with the following property, where
+$`\rho(z) = \sqrt{1 + |z|^2}`. Let $`x` be a smooth plane vortex with the degree-{lean}`m` end
+framing whose zeros lie in the closed disc of radius {lean}`R₀` and whose coordinates have bounded
+derivatives of every order. Let $`a` be a family of $`L^\infty` coefficients, $`C^2` at $`p_0`, with
+$`a p_0` the class of $`x`, and let $`\pi p` be the projection of $`H^1(\mathbb{C})^4` onto the
+kernel of the realization $`L_{a p}` along its $`L^2`-orthogonal complement. Write $`\pi''` for the
+derivative at $`p_0` along $`w` of $`p \mapsto D\pi(p) v` and $`a''` for that of
+$`p \mapsto Da(p) v`. Then
 
-`‖exp(c ρ) π'' e‖₂ ≤ K (‖a''‖∞ + ‖Da(p₀) v‖∞ ‖Da(p₀) w‖∞) ‖exp(c ρ) e‖₂`
+$`\|\exp(c \rho) \pi'' e\|_2 \le K (\|a''\|_\infty + \|Da(p_0) v\|_\infty \|Da(p_0) w\|_\infty) \|\exp(c \rho) e\|_2`
 
-for every `e ∈ H¹(ℂ)⁴`, where either side may be infinite. -/
+for every $`e \in H^1(\mathbb{C})^4`, where either side may be infinite. -/
 theorem exists_forall_eLpNorm_exp_mul_smul_fderiv_fun_fderiv_orthogonalKerProjection_le
     (m : ℕ) (R₀ : ℝ) {c : ℝ} (hc : |c| < 1 / 2) :
     ∃ K : ℝ≥0, ∀ (x : ℂ → EuclideanSpace ℝ (Fin 4)) (D : Multiset ℂ), ContDiff ℝ ∞ x →
@@ -449,11 +473,11 @@ theorem exists_forall_eLpNorm_exp_mul_smul_fderiv_fun_fderiv_orthogonalKerProjec
 
 /-! ### The weighted Sobolev estimate for the parameter derivative -/
 
-/-- **The `L∞` norm of a coefficient with bounded derivatives.** If `b` is the class of a field
-`β` whose coordinates have derivatives bounded by `M` through order `k`, as in the hypotheses of
-the weighted Sobolev estimates below, then `0 ≤ M` and `‖b‖∞ ≤ 2 M`. Only the order-zero bound
-is used; the general coordinatewise bound is
-`MeasureTheory.Lp.norm_le_sqrt_card_mul_of_ae_norm_apply_le`. -/
+/-- *The $`L^\infty` norm of a coefficient with bounded derivatives.* If {lean}`b` is the class of a
+field {lean}`β` whose coordinates have derivatives bounded by {lean}`M` through order {lean}`k`, as
+in the hypotheses of the weighted Sobolev estimates below, then $`0 \le M` and
+$`\|b\|\infty \le 2 M`. Only the order-zero bound is used; the general coordinatewise bound is
+{name}`MeasureTheory.Lp.norm_le_sqrt_card_mul_of_ae_norm_apply_le`. -/
 theorem nonneg_and_norm_le_two_mul_of_ae_eq_of_forall_norm_iteratedFDeriv_le {k : ℕ}
     {b : Lp (EuclideanSpace ℝ (Fin 4)) ∞ μ⊤} {β : ℂ → EuclideanSpace ℝ (Fin 4)} {M : ℝ}
     (hb : b =ᵐ[μ⊤] β) (hβb : ∀ i, ∀ n ≤ k, ∀ z, ‖iteratedFDeriv ℝ n (fun z ↦ β z i) z‖ ≤ M) :
@@ -463,10 +487,11 @@ theorem nonneg_and_norm_le_two_mul_of_ae_eq_of_forall_norm_iteratedFDeriv_le {k 
     simpa only [norm_iteratedFDeriv_zero] using hβb i 0 (Nat.zero_le k) z)).trans_eq ?_⟩
   norm_num [Real.sqrt_eq_iff_mul_self_eq_of_pos]
 
-/-- **The coordinates of the zeroth-order term.** For every order `k` there is a constant `C` with
-the following property. If `β` is a smooth field whose coordinates have derivatives bounded by `M`
-through order `k`, and `u : Fin 4 → H^(k+1)(ℂ)` are coordinates of a field `Y`, then
-`-Z(β, Y)` has coordinates `W : Fin 4 → H^k(ℂ)` with `‖W‖ ≤ C M ‖u‖`. -/
+/-- *The coordinates of the zeroth-order term.* For every order {lean}`k` there is a constant $`C`
+with the following property. If $`\beta` is a smooth field whose coordinates have derivatives
+bounded by $`M` through order {lean}`k`, and $`u : \operatorname{Fin}(4) \to H^{k+1}(\mathbb{C})`
+are coordinates of a field $`Y`, then $`-Z(\beta, Y)` has coordinates
+$`W : \operatorname{Fin}(4) \to H^k(\mathbb{C})` with $`\|W\| \le C M \|u\|`. -/
 theorem exists_forall_exists_inclusionLp_ae_eq_neg_gaugeFixedZerothOrder (k : ℕ) :
     ∃ C ≥ 0, ∀ β : ℂ → EuclideanSpace ℝ (Fin 4), ContDiff ℝ ∞ β → ∀ M : ℝ,
       (∀ i, ∀ n ≤ k, ∀ z, ‖iteratedFDeriv ℝ n (fun z ↦ β z i) z‖ ≤ M) →
@@ -494,11 +519,13 @@ theorem exists_forall_exists_inclusionLp_ae_eq_neg_gaugeFixedZerothOrder (k : �
     exact (pi_norm_le_iff_of_nonneg (norm_nonneg u)).2 fun a ↦
       (norm_inclusion_apply_le hk _).trans (norm_le_pi_norm u a)
 
-/-- **The coordinates of the zeroth-order term.** For every order `k` there is a constant `C` with
-the following property. Let `b` be the `L∞` class of a smooth field `β` whose coordinates have
-derivatives bounded by `M` through order `k`, let `φ : ℂ → ℝ` be any weight, such as
-`ρ(z) = √(1 + |z|²)`, and let `u : Fin 4 → H^(k+1)(ℂ)` be coordinates of `exp(c φ) y` for some
-`y ∈ L²`. Then `exp(c φ) Z(b, y)` has coordinates `W : Fin 4 → H^k(ℂ)` with `‖W‖ ≤ C M ‖u‖`. -/
+/-- *The coordinates of the zeroth-order term.* For every order {lean}`k` there is a constant $`C`
+with the following property. Let $`b` be the $`L^\infty` class of a smooth field $`\beta` whose
+coordinates have derivatives bounded by $`M` through order {lean}`k`, let
+$`\varphi : \mathbb{C} \to \mathbb{R}` be any weight, such as $`\rho(z) = \sqrt{1 + |z|^2}`, and let
+$`u : \operatorname{Fin}(4) \to H^{k+1}(\mathbb{C})` be coordinates of $`\exp(c \varphi) y` for some
+$`y \in L^2`. Then $`\exp(c \varphi) Z(b, y)` has coordinates
+$`W : \operatorname{Fin}(4) \to H^k(\mathbb{C})` with $`\|W\| \le C M \|u\|`. -/
 theorem exists_forall_exists_inclusionLp_ae_eq_holderL (k : ℕ) :
     ∃ C ≥ 0, ∀ (b : Lp (EuclideanSpace ℝ (Fin 4)) ∞ μ⊤) (β : ℂ → EuclideanSpace ℝ (Fin 4))
       (M c : ℝ) {φ : ℂ → ℝ}, b =ᵐ[μ⊤] β → ContDiff ℝ ∞ β →
@@ -522,20 +549,24 @@ theorem exists_forall_exists_inclusionLp_ae_eq_holderL (k : ℕ) :
     hb.filter_mono (ae_mono (Measure.restrict_coe_opens_top _).ge)] with z h₁ h₂ h₃
   rw [h₁, holderL_apply_apply, h₂, h₃, map_smul, PiLp.neg_apply, ofReal_neg, neg_neg]
 
-/-- **The weighted Sobolev estimate for a solution of `L_a y = -∑ⱼ Z(bⱼ, eⱼ)`, for any weight.**
-Let `x` be a continuous field with `L∞` class `a`, let `φ` be a real function and `c` a rate, and
-suppose that `x` and the weight `exp(c φ)` satisfy the weighted elliptic estimate with constant
-`K₁`: every square-integrable weak solution `y` of `L_x y = f` with `exp(c φ) y` square
-integrable and coordinates `v` of `exp(c φ) f` in `H^k` has coordinates `u` of `exp(c φ) y` in
-`H^(k+1)` with `‖u‖ ≤ K₁ (‖v‖ + ‖exp(c φ) y‖₂)`. Let `C` be a constant for multiplication by the
-zeroth-order term, as given by `exists_forall_exists_inclusionLp_ae_eq_neg_gaugeFixedZerothOrder`.
-For `j < l` let `bⱼ` be the class of a smooth field `βⱼ` whose coordinates have derivatives bounded
-by `Mⱼ` through order `k`. Let `eⱼ, y ∈ H¹(ℂ)⁴` with `L_a y = -∑ⱼ Z(bⱼ, eⱼ)`, where the
-coordinates of `exp(c φ) eⱼ` are given by `u₀ⱼ : Fin 4 → H^(k+1)(ℂ)` and `‖exp(c φ) y‖₂ ≤ N`.
-Then the coordinates of `exp(c φ) y` are given by some `u : Fin 4 → H^(k+1)(ℂ)` with
-`‖u‖ ≤ K₁ (C + 1) (∑ⱼ Mⱼ ‖u₀ⱼ‖ + N)`. This is the step shared by the weighted Sobolev estimates
-for the parameter derivatives of the right inverse and of the kernel projection, which differ in
-the weight and in where `K₁` comes from. -/
+/-- *The weighted Sobolev estimate for a solution of $`L_a y = -\sum_j Z(b_j, e_j)`, for any
+weight.* Let {lean}`x` be a continuous field with $`L^\infty` class {lean}`a`, let {lean}`φ` be a
+real function and {lean}`c` a rate, and suppose that {lean}`x` and the weight $`\exp(c \varphi)`
+satisfy the weighted elliptic estimate with constant {lean}`K₁`: every square-integrable weak
+solution {lean}`y` of $`L_x y = f` with $`\exp(c \varphi) y` square integrable and coordinates $`v`
+of $`\exp(c \varphi) f` in $`H^k` has coordinates $`u` of $`\exp(c \varphi) y` in $`H^{k+1}` with
+$`\|u\| \le K_1 (\|v\| + \|\exp(c \varphi) y\|_2)`. Let {lean}`C` be a constant for multiplication
+by the zeroth-order term, as given by
+{name}`exists_forall_exists_inclusionLp_ae_eq_neg_gaugeFixedZerothOrder`. For $`j < l` let $`b_j` be
+the class of a smooth field $`\beta_j` whose coordinates have derivatives bounded by $`M_j` through
+order {lean}`k`. Let $`e_j, y \in H^1(\mathbb{C})^4` with $`L_a y = -\sum_j Z(b_j, e_j)`, where the
+coordinates of $`\exp(c \varphi) e_j` are given by
+$`u_{0j} : \operatorname{Fin}(4) \to H^{k+1}(\mathbb{C})` and $`\|\exp(c \varphi) y\|_2 \le N`. Then
+the coordinates of $`\exp(c \varphi) y` are given by some
+$`u : \operatorname{Fin}(4) \to H^{k+1}(\mathbb{C})` with
+$`\|u\| \le K_1 (C + 1) (\sum_j M_j \|u_{0j}\| + N)`. This is the step shared by the weighted
+Sobolev estimates for the parameter derivatives of the right inverse and of the kernel projection,
+which differ in the weight and in where {lean}`K₁` comes from. -/
 theorem exists_inclusionLp_ae_eq_of_sobolevGaugeFixedOperator_eq_neg_sum {k l : ℕ}
     {x : ℂ → EuclideanSpace ℝ (Fin 4)} (hx : Continuous x) {φ : ℂ → ℝ} {c K₁ C : ℝ}
     (hK₁ : 0 ≤ K₁)
@@ -616,21 +647,27 @@ theorem exists_inclusionLp_ae_eq_of_sobolevGaugeFixedOperator_eq_neg_sum {k l : 
     _ ≤ K₁ * ((C + 1) * (∑ j, M j * ‖u₀ j‖ + N)) := by gcongr; nlinarith
     _ = K₁ * (C + 1) * (∑ j, M j * ‖u₀ j‖ + N) := by ring
 
-/-- **The weighted Sobolev estimate for a solution of the twice differentiated equation, for any
-weight.** Let `x` be a continuous field with `L∞` class `a p₀`, let `φ` be a real function and `c`
-a rate, and suppose that `x` and the weight `exp(c φ)` satisfy the weighted elliptic estimate with
-constant `K₁`, and that `C` is a constant for multiplication by the zeroth-order term, as in
-`exists_inclusionLp_ae_eq_of_sobolevGaugeFixedOperator_eq_neg_sum`. Let `Da(p₀) v`, `Da(p₀) w` and
-the derivative `a''` along `w` of `p ↦ Da(p) v` be the classes of smooth fields whose coordinates
-have derivatives bounded through order `k` by `Mv`, `Mw` and `M₂`. Let `y` solve
-`L_(a p₀) y = -(Z(a'', e₁) + Z(Da v, e₂) + Z(Da w, e₃))`, where the coordinates of `exp(c φ) eⱼ`
-are given by `uⱼ : Fin 4 → H^(k+1)(ℂ)` with `‖u₁‖ ≤ A N`, `‖u₂‖ ≤ S Mw N` and `‖u₃‖ ≤ S Mv N`,
-and let `‖exp(c φ) y‖₂ ≤ K₂ (‖a''‖∞ + ‖Da v‖∞ ‖Da w‖∞) ‖g‖₂` with `‖g‖₂ ≤ G N`. Then the
-coordinates of `exp(c φ) y` are given by some `u : Fin 4 → H^(k+1)(ℂ)` with
-`‖u‖ ≤ 4 K₁ (C + 1) (A + S + K₂ G) (M₂ + Mv Mw) N`. This is the step shared by the weighted
-Sobolev estimates for the second derivatives of the right inverse and of the kernel projection,
-with the weight centred at the origin in `TauCeti.Analysis.PDE.Vortex.SecondParameterDerivative`
-and centred on the zeros in `TauCeti.Analysis.PDE.Vortex.ParameterDerivative.ZeroCentred.Second`.
+/-- *The weighted Sobolev estimate for a solution of the twice differentiated equation, for any
+weight.* Let {lean}`x` be a continuous field with $`L^\infty` class {lean}`a p₀`, let {lean}`φ` be a
+real function and {lean}`c` a rate, and suppose that {lean}`x` and the weight $`\exp(c \varphi)`
+satisfy the weighted elliptic estimate with constant {lean}`K₁`, and that {lean}`C` is a constant
+for multiplication by the zeroth-order term, as in
+{name}`exists_inclusionLp_ae_eq_of_sobolevGaugeFixedOperator_eq_neg_sum`. Let $`Da(p_0) v`,
+$`Da(p_0) w` and the derivative $`a''` along {lean}`w` of $`p \mapsto Da(p) v` be the classes of
+smooth fields whose coordinates have derivatives bounded through order {lean}`k` by {lean}`Mv`,
+{lean}`Mw` and {lean}`M₂`. Let {lean}`y` solve
+$`L_{a p_0} y = -(Z(a'', e_1) + Z(Da v, e_2) + Z(Da w, e_3))`, where the coordinates of
+$`\exp(c \varphi) e_j` are given by $`u_j : \operatorname{Fin}(4) \to H^{k+1}(\mathbb{C})` with
+$`\|u_1\| \le A N`, $`\|u_2\| \le S M_w N` and $`\|u_3\| \le S M_v N`, and let
+$`\|\exp(c \varphi) y\|_2 \le K_2 (\|a''\|_\infty + \|Da v\|_\infty \|Da w\|_\infty) \|g\|_2` with
+$`\|g\|_2 \le G N`. Then the coordinates of $`\exp(c \varphi) y` are given by some
+$`u : \operatorname{Fin}(4) \to H^{k+1}(\mathbb{C})` with
+$`\|u\| \le 4 K_1 (C + 1) (A + S + K_2 G) (M_2 + M_v M_w) N`. This is the step shared by the
+weighted Sobolev estimates for the second derivatives of the right inverse and of the kernel
+projection, with the weight centred at the origin
+in {Lean.Doc.module -checked}`TauCeti.Analysis.PDE.Vortex.SecondParameterDerivative` and
+centred on the zeros in
+{Lean.Doc.module -checked}`TauCeti.Analysis.PDE.Vortex.ParameterDerivative.ZeroCentred.Second`.
 -/
 theorem exists_inclusionLp_ae_eq_of_sobolevGaugeFixedOperator_eq_neg_add_add {k : ℕ}
     {x : ℂ → EuclideanSpace ℝ (Fin 4)} (hx : Continuous x) {φ : ℂ → ℝ} {c K₁ C : ℝ}
@@ -726,17 +763,20 @@ theorem exists_inclusionLp_ae_eq_of_sobolevGaugeFixedOperator_eq_neg_add_add {k 
           mul_nonneg (mul_nonneg hK₃ hN) (mul_nonneg hS (mul_nonneg hMv hMw)),
           mul_nonneg (mul_nonneg hK₃ hN) (mul_nonneg hK₂G hM₂)]
 
-/-- **The weighted Sobolev estimate for a solution of `L_a y = -∑ⱼ Z(bⱼ, eⱼ)`.** For every order
-`k`, number `l` of terms, bound `B` and rate `c` there is a constant `K` with the following
-property, where `ρ(z) = √(1 + |z|²)`. Let `x` be a smooth field with `L∞` class `a` whose
-coordinates have derivatives bounded by `B` through order `k`, and for `j < l` let `bⱼ` be the
-class of a smooth field `βⱼ` whose coordinates have derivatives bounded by `Mⱼ` through order `k`.
-Let `eⱼ, y ∈ H¹(ℂ)⁴` with `L_a y = -∑ⱼ Z(bⱼ, eⱼ)`, where the coordinates of `exp(c ρ) eⱼ` are
-given by `u₀ⱼ : Fin 4 → H^(k+1)(ℂ)` and `‖exp(c ρ) y‖₂ ≤ N`. Then the coordinates of `exp(c ρ) y`
-are given by some `u : Fin 4 → H^(k+1)(ℂ)` with `‖u‖ ≤ K (∑ⱼ Mⱼ ‖u₀ⱼ‖ + N)`. The first
-derivatives of the right inverse and of the kernel projection have one term, with `e₀` equal to
-`Q f` or `π e`, and the second derivatives three. For any weight this is
-`exists_inclusionLp_ae_eq_of_sobolevGaugeFixedOperator_eq_neg_sum`. -/
+/-- *The weighted Sobolev estimate for a solution of $`L_a y = -\sum_j Z(b_j, e_j)`.* For every
+order {lean}`k`, number {lean}`l` of terms, bound {lean}`B` and rate {lean}`c` there is a constant
+$`K` with the following property, where $`\rho(z) = \sqrt{1 + |z|^2}`. Let $`x` be a smooth field
+with $`L^\infty` class $`a` whose coordinates have derivatives bounded by {lean}`B` through order
+{lean}`k`, and for $`j < l` let $`b_j` be the class of a smooth field $`\beta_j` whose coordinates
+have derivatives bounded by $`M_j` through order {lean}`k`. Let $`e_j, y \in H^1(\mathbb{C})^4` with
+$`L_a y = -\sum_j Z(b_j, e_j)`, where the coordinates of $`\exp(c \rho) e_j` are given by
+$`u_{0j} : \operatorname{Fin}(4) \to H^{k+1}(\mathbb{C})` and $`\|\exp(c \rho) y\|_2 \le N`. Then
+the coordinates of $`\exp(c \rho) y` are given by some
+$`u : \operatorname{Fin}(4) \to H^{k+1}(\mathbb{C})` with
+$`\|u\| \le K (\sum_j M_j \|u_{0j}\| + N)`. The first derivatives of the right inverse and of the
+kernel projection have one term, with $`e_0` equal to $`Q f` or $`\pi e`, and the second derivatives
+three. For any weight this is
+{name}`exists_inclusionLp_ae_eq_of_sobolevGaugeFixedOperator_eq_neg_sum`. -/
 theorem exists_forall_exists_inclusionLp_ae_eq_of_sobolevGaugeFixedOperator_eq_neg_sum
     (k l : ℕ) (B c : ℝ) :
     ∃ K ≥ 0, ∀ x : ℂ → EuclideanSpace ℝ (Fin 4), ContDiff ℝ ∞ x →
@@ -766,15 +806,16 @@ theorem exists_forall_exists_inclusionLp_ae_eq_of_sobolevGaugeFixedOperator_eq_n
     exists_inclusionLp_ae_eq_of_sobolevGaugeFixedOperator_eq_neg_sum hx.continuous hK₁
       (hK₁b x hx hxb) hC hCb hax hb hβ hβb hu₀ hTy hym hyn⟩
 
-/-- **The weighted Sobolev estimate for the orthogonal right inverse, for any weight.** Let `x` be a
-smooth plane vortex with the degree-`m` end framing and `L∞` class `a`, let `φ` be a real function
-and `c` a rate, and suppose that `x` and the weight `exp(c φ)` satisfy the weighted elliptic
-estimate with constant `K₁ ≥ 0`, as in
-`exists_inclusionLp_ae_eq_of_sobolevGaugeFixedOperator_eq_neg_sum`. Let `Q` be the right inverse of
-the realization `L_a` with values `L²`-orthogonal to its kernel, and suppose
-`‖exp(c φ) Q f‖₂ ≤ L ‖exp(c φ) f‖₂`. If the coordinates of `exp(c φ) f` are given by
-`w : Fin 4 → H^k(ℂ)`, then those of `exp(c φ) Q f` are given by some `u : Fin 4 → H^(k+1)(ℂ)` with
-`‖u‖ ≤ K₁ (1 + 4 L) ‖w‖`: the values of `Q f` solve `L_x Y = f` weakly. -/
+/-- *The weighted Sobolev estimate for the orthogonal right inverse, for any weight.* Let {lean}`x`
+be a smooth plane vortex with the degree-{lean}`m` end framing and $`L^\infty` class {lean}`a`, let
+{lean}`φ` be a real function and {lean}`c` a rate, and suppose that {lean}`x` and the weight
+$`\exp(c \varphi)` satisfy the weighted elliptic estimate with constant $`K_1 \ge 0`, as in
+{name}`exists_inclusionLp_ae_eq_of_sobolevGaugeFixedOperator_eq_neg_sum`. Let $`Q` be the right
+inverse of the realization $`L_a` with values $`L^2`-orthogonal to its kernel, and suppose
+$`\|\exp(c \varphi) Q f\|_2 \le L \|\exp(c \varphi) f\|_2`. If the coordinates of
+$`\exp(c \varphi) f` are given by $`w : \operatorname{Fin}(4) \to H^k(\mathbb{C})`, then those of
+$`\exp(c \varphi) Q f` are given by some $`u : \operatorname{Fin}(4) \to H^{k+1}(\mathbb{C})` with
+$`\|u\| \le K_1 (1 + 4 L) \|w\|`: the values of $`Q f` solve $`L_x Y = f` weakly. -/
 theorem exists_inclusionLp_ae_eq_orthogonalRightInverse_and_norm_le {k m : ℕ}
     {x : ℂ → EuclideanSpace ℝ (Fin 4)} (hx : ContDiff ℝ ∞ x) (hsol : ∀ z, equation x z = 0)
     (hframe : Tendsto (fun z ↦ sectionValue x z * ((z / (‖z‖ : ℂ)) ^ m)⁻¹) (cocompact ℂ) (𝓝 1))
@@ -818,15 +859,16 @@ theorem exists_inclusionLp_ae_eq_orthogonalRightInverse_and_norm_le {k m : ℕ}
   calc K₁ * (‖w‖ + _) ≤ K₁ * (‖w‖ + L * (4 * ‖w‖)) := by gcongr
     _ = K₁ * (1 + 4 * L) * ‖w‖ := by ring
 
-/-- **The weighted Sobolev estimate for the orthogonal kernel projection, for any weight.** Let `x`
-be a smooth plane vortex with the degree-`m` end framing and `L∞` class `a`, let `φ` be a real
-function and `c` a rate, and suppose that `x` and the weight `exp(c φ)` satisfy the weighted
-elliptic estimate with constant `K₁ ≥ 0`, as in
-`exists_inclusionLp_ae_eq_of_sobolevGaugeFixedOperator_eq_neg_sum`. Let `π` be the projection onto
-the kernel of `L_a` along its `L²`-orthogonal complement, and suppose
-`‖exp(c φ) π e‖₂ ≤ L ‖exp(c φ) e‖₂` with `exp(c φ) e` square integrable. Then the coordinates of
-`exp(c φ) π e` are given by some `u : Fin 4 → H^(k+1)(ℂ)` with `‖u‖ ≤ K₁ L ‖exp(c φ) e‖₂`: the
-values of `π e` solve `L_x Y = 0` weakly. -/
+/-- *The weighted Sobolev estimate for the orthogonal kernel projection, for any weight.* Let
+{lean}`x` be a smooth plane vortex with the degree-{lean}`m` end framing and $`L^\infty` class
+{lean}`a`, let {lean}`φ` be a real function and {lean}`c` a rate, and suppose that {lean}`x` and the
+weight $`\exp(c \varphi)` satisfy the weighted elliptic estimate with constant $`K_1 \ge 0`, as in
+{name}`exists_inclusionLp_ae_eq_of_sobolevGaugeFixedOperator_eq_neg_sum`. Let $`\pi` be the
+projection onto the kernel of $`L_a` along its $`L^2`-orthogonal complement, and suppose
+$`\|\exp(c \varphi) \pi e\|_2 \le L \|\exp(c \varphi) e\|_2` with $`\exp(c \varphi) e` square
+integrable. Then the coordinates of $`\exp(c \varphi) \pi e` are given by some
+$`u : \operatorname{Fin}(4) \to H^{k+1}(\mathbb{C})` with
+$`\|u\| \le K_1 L \|\exp(c \varphi) e\|_2`: the values of $`\pi e` solve $`L_x Y = 0` weakly. -/
 theorem exists_inclusionLp_ae_eq_orthogonalKerProjection_and_norm_le {k m : ℕ}
     {x : ℂ → EuclideanSpace ℝ (Fin 4)} (hx : ContDiff ℝ ∞ x) (hsol : ∀ z, equation x z = 0)
     (hframe : Tendsto (fun z ↦ sectionValue x z * ((z / (‖z‖ : ℂ)) ^ m)⁻¹) (cocompact ℂ) (𝓝 1))
@@ -871,19 +913,22 @@ theorem exists_inclusionLp_ae_eq_orthogonalKerProjection_and_norm_le {k m : ℕ}
   rw [norm_zero, zero_add] at hun
   exact ⟨u, hu, hun.trans (by rw [mul_assoc]; gcongr)⟩
 
-/-- **The weighted Sobolev estimate for the orthogonal right inverse, uniformly over a window of
-divisors.** For every degree `m`, radius `R₀`, bound `B`, rate `|c| < 1/2` and order `k` there is
-a constant `K` with the following property, where `ρ(z) = √(1 + |z|²)`. Let `x` be a smooth plane
-vortex with the degree-`m` end framing whose zeros lie in the closed disc of radius `R₀`, with
-coordinates whose derivatives through order `k` are bounded by `B`, let `a` be its `L∞` class and
-`Q` the right inverse of the realization `L_a` with values `L²`-orthogonal to its kernel. If the
-coordinates of `exp(c ρ) f` are given by `w : Fin 4 → H^k(ℂ)`, then those of `exp(c ρ) Q f` are
-given by some `u : Fin 4 → H^(k+1)(ℂ)` with `‖u‖ ≤ K ‖w‖`. That is,
+/-- *The weighted Sobolev estimate for the orthogonal right inverse, uniformly over a window of
+divisors.* For every degree {lean}`m`, radius {lean}`R₀`, bound {lean}`B`, rate $`|c| < 1/2` and
+order {lean}`k` there is a constant $`K` with the following property, where
+$`\rho(z) = \sqrt{1 + |z|^2}`. Let $`x` be a smooth plane vortex with the degree-{lean}`m` end
+framing whose zeros lie in the closed disc of radius {lean}`R₀`, with coordinates whose derivatives
+through order {lean}`k` are bounded by {lean}`B`, let $`a` be its $`L^\infty` class and $`Q` the
+right inverse of the realization $`L_a` with values $`L^2`-orthogonal to its kernel. If the
+coordinates of $`\exp(c \rho) f` are given by $`w : \operatorname{Fin}(4) \to H^k(\mathbb{C})`, then
+those of $`\exp(c \rho) Q f` are given by some $`u : \operatorname{Fin}(4) \to H^{k+1}(\mathbb{C})`
+with $`\|u\| \le K \|w\|`. That is,
 
-`‖exp(c ρ) Q f‖_(H^(k+1)) ≤ K ‖exp(c ρ) f‖_(H^k)`,
+$`\|\exp(c \rho) Q f\|_{H^{k+1}} \le K \|\exp(c \rho) f\|_{H^k}`,
 
-with `K` depending only on `m`, `R₀`, `B`, `c` and `k`. The weighted `L²` estimate is
-`exists_forall_eLpNorm_exp_mul_smul_orthogonalRightInverse_le_of_forall_mem_norm_le`. -/
+with $`K` depending only on {lean}`m`, {lean}`R₀`, {lean}`B`, {lean}`c` and {lean}`k`. The weighted
+$`L^2` estimate is
+{name}`exists_forall_eLpNorm_exp_mul_smul_orthogonalRightInverse_le_of_forall_mem_norm_le`. -/
 theorem exists_forall_norm_exp_mul_smul_orthogonalRightInverse_le_of_forall_mem_norm_le
     (m : ℕ) (R₀ B : ℝ) {c : ℝ} (hc : |c| < 1 / 2) (k : ℕ) :
     ∃ K ≥ 0, ∀ (x : ℂ → EuclideanSpace ℝ (Fin 4)) (D : Multiset ℂ), ContDiff ℝ ∞ x →
@@ -908,19 +953,22 @@ theorem exists_forall_norm_exp_mul_smul_orthogonalRightInverse_le_of_forall_mem_
     exists_inclusionLp_ae_eq_orthogonalRightInverse_and_norm_le hx hsol hframe hK₁
       (hK₁b x hx hxb) hax (hqc x D hx hsol hframe hD hD₀ a hax f) hw⟩
 
-/-- **The weighted Sobolev estimate for the orthogonal kernel projection, uniformly over a window
-of divisors.** For every degree `m`, radius `R₀`, bound `B`, rate `|c| < 1/2` and order `k` there
-is a constant `K` with the following property, where `ρ(z) = √(1 + |z|²)`. Let `x` be a smooth
-plane vortex with the degree-`m` end framing whose zeros lie in the closed disc of radius `R₀` and
-whose coordinates have bounded derivatives of every order, bounded by `B` through order `k`, let
-`a` be its `L∞` class and `π` the projection onto the kernel of `L_a` along its `L²`-orthogonal
-complement. If `exp(c ρ) e` is square integrable, then the coordinates of `exp(c ρ) π e` are given
-by some `u : Fin 4 → H^(k+1)(ℂ)` with `‖u‖ ≤ K ‖exp(c ρ) e‖₂`. That is,
+/-- *The weighted Sobolev estimate for the orthogonal kernel projection, uniformly over a window of
+divisors.* For every degree {lean}`m`, radius {lean}`R₀`, bound {lean}`B`, rate $`|c| < 1/2` and
+order {lean}`k` there is a constant $`K` with the following property, where
+$`\rho(z) = \sqrt{1 + |z|^2}`. Let $`x` be a smooth plane vortex with the degree-{lean}`m` end
+framing whose zeros lie in the closed disc of radius {lean}`R₀` and whose coordinates have bounded
+derivatives of every order, bounded by {lean}`B` through order {lean}`k`, let $`a` be its
+$`L^\infty` class and $`\pi` the projection onto the kernel of $`L_a` along its $`L^2`-orthogonal
+complement. If $`\exp(c \rho) e` is square integrable, then the coordinates of $`\exp(c \rho) \pi e`
+are given by some $`u : \operatorname{Fin}(4) \to H^{k+1}(\mathbb{C})` with
+$`\|u\| \le K \|\exp(c \rho) e\|_2`. That is,
 
-`‖exp(c ρ) π e‖_(H^(k+1)) ≤ K ‖exp(c ρ) e‖₂`,
+$`\|\exp(c \rho) \pi e\|_{H^{k+1}} \le K \|\exp(c \rho) e\|_2`,
 
-with `K` depending only on `m`, `R₀`, `B`, `c` and `k`. The weighted `L²` estimate is
-`exists_forall_eLpNorm_exp_mul_smul_orthogonalKerProjection_le_of_forall_mem_norm_le`. -/
+with $`K` depending only on {lean}`m`, {lean}`R₀`, {lean}`B`, {lean}`c` and {lean}`k`. The weighted
+$`L^2` estimate is
+{name}`exists_forall_eLpNorm_exp_mul_smul_orthogonalKerProjection_le_of_forall_mem_norm_le`. -/
 theorem exists_forall_norm_exp_mul_smul_orthogonalKerProjection_le_of_forall_mem_norm_le
     (m : ℕ) (R₀ B : ℝ) {c : ℝ} (hc : |c| < 1 / 2) (k : ℕ) :
     ∃ K ≥ 0, ∀ (x : ℂ → EuclideanSpace ℝ (Fin 4)) (D : Multiset ℂ), ContDiff ℝ ∞ x →
@@ -947,23 +995,27 @@ theorem exists_forall_norm_exp_mul_smul_orthogonalKerProjection_le_of_forall_mem
     exists_inclusionLp_ae_eq_orthogonalKerProjection_and_norm_le hx hsol hframe hK₁
       (hK₁b x hx hxb) hax he (hkπ x D hx hbound hsol hframe hD hD₀ a hax e)⟩
 
-/-- **The weighted Sobolev estimate for the parameter derivative of the orthogonal right
-inverses, uniformly over a window of divisors.** For every degree `m`, radius `R₀`, bound `B`,
-rate `|c| < 1/2` and order `k` there is a constant `K` with the following property, where
-`ρ(z) = √(1 + |z|²)`. Let `x` be a smooth plane vortex with the degree-`m` end framing whose zeros
-lie in the closed disc of radius `R₀` and whose coordinates have bounded derivatives of every
-order, bounded by `B` through order `k`. Let `a` be a family of `L∞` coefficients, differentiable
-at `p₀`, with `a p₀` the class of `x`, and let `Q p` be the right inverse of the realization
-`L_(a p)` with values `L²`-orthogonal to its kernel. Suppose the derivative `Da(p₀) v` of the
-coefficient is the class of a smooth field `β` whose coordinates have derivatives bounded by `M`
-through order `k`. If the coordinates of `exp(c ρ) f` are given by `w : Fin 4 → H^k(ℂ)`, then
-those of `exp(c ρ) Q' f`, for the derivative `Q'` of `Q` at `p₀` in the direction `v`, are given
-by some `u : Fin 4 → H^(k+1)(ℂ)` with `‖u‖ ≤ K M ‖w‖`. That is,
+/-- *The weighted Sobolev estimate for the parameter derivative of the orthogonal right inverses,
+uniformly over a window of divisors.* For every degree {lean}`m`, radius {lean}`R₀`, bound
+{lean}`B`, rate $`|c| < 1/2` and order {lean}`k` there is a constant $`K` with the following
+property, where $`\rho(z) = \sqrt{1 + |z|^2}`. Let $`x` be a smooth plane vortex with the
+degree-{lean}`m` end framing whose zeros lie in the closed disc of radius {lean}`R₀` and whose
+coordinates have bounded derivatives of every order, bounded by {lean}`B` through order {lean}`k`.
+Let $`a` be a family of $`L^\infty` coefficients, differentiable at $`p_0`, with $`a p_0` the class
+of $`x`, and let $`Q p` be the right inverse of the realization $`L_{a p}` with values
+$`L^2`-orthogonal to its kernel. Suppose the derivative $`Da(p_0) v` of the coefficient is the class
+of a smooth field $`\beta` whose coordinates have derivatives bounded by $`M` through order
+{lean}`k`. If the coordinates of $`\exp(c \rho) f` are given by
+$`w : \operatorname{Fin}(4) \to H^k(\mathbb{C})`, then those of $`\exp(c \rho) Q' f`, for the
+derivative $`Q'` of $`Q` at $`p_0` in the direction $`v`, are given by some
+$`u : \operatorname{Fin}(4) \to H^{k+1}(\mathbb{C})` with $`\|u\| \le K M \|w\|`. That is,
 
-`‖exp(c ρ) Q' f‖_(H^(k+1)) ≤ K M ‖exp(c ρ) f‖_(H^k)`,
+$`\|\exp(c \rho) Q' f\|_{H^{k+1}} \le K M \|\exp(c \rho) f\|_{H^k}`,
 
-with `K` depending only on `m`, `R₀`, `B`, `c` and `k`. The weighted `L²` estimate is
-`exists_forall_eLpNorm_exp_mul_smul_fderiv_orthogonalRightInverse_le_of_forall_mem_norm_le`. -/
+with $`K` depending only on {lean}`m`, {lean}`R₀`, {lean}`B`, {lean}`c` and {lean}`k`. The weighted
+$`L^2` estimate is
+{name}`exists_forall_eLpNorm_exp_mul_smul_fderiv_orthogonalRightInverse_le_of_forall_mem_norm_le`.
+-/
 theorem exists_forall_norm_exp_mul_smul_fderiv_orthogonalRightInverse_le_of_forall_mem_norm_le
     (m : ℕ) (R₀ B : ℝ) {c : ℝ} (hc : |c| < 1 / 2) (k : ℕ) :
     ∃ K ≥ 0, ∀ (x : ℂ → EuclideanSpace ℝ (Fin 4)) (D : Multiset ℂ), ContDiff ℝ ∞ x →
@@ -1022,23 +1074,27 @@ theorem exists_forall_norm_exp_mul_smul_fderiv_orthogonalRightInverse_le_of_fora
         gcongr
     _ = K₃ * (KQ + 8 * K₂) * M * ‖w‖ := by ring
 
-/-- **The weighted Sobolev estimate for the parameter derivative of the orthogonal kernel
-projections, uniformly over a window of divisors.** For every degree `m`, radius `R₀`, bound `B`,
-rate `|c| < 1/2` and order `k` there is a constant `K` with the following property, where
-`ρ(z) = √(1 + |z|²)`. Let `x` be a smooth plane vortex with the degree-`m` end framing whose zeros
-lie in the closed disc of radius `R₀` and whose coordinates have bounded derivatives of every
-order, bounded by `B` through order `k`. Let `a` be a family of `L∞` coefficients, differentiable
-at `p₀`, with `a p₀` the class of `x`, and let `π p` be the projection of `H¹(ℂ)⁴` onto the kernel
-of the realization `L_(a p)` along its `L²`-orthogonal complement. Suppose the derivative
-`Da(p₀) v` of the coefficient is the class of a smooth field `β` whose coordinates have derivatives
-bounded by `M` through order `k`. If `exp(c ρ) e` is square integrable, then the coordinates of
-`exp(c ρ) π' e`, for the derivative `π'` of `π` at `p₀` in the direction `v`, are given by some
-`u : Fin 4 → H^(k+1)(ℂ)` with `‖u‖ ≤ K M ‖exp(c ρ) e‖₂`. That is,
+/-- *The weighted Sobolev estimate for the parameter derivative of the orthogonal kernel
+projections, uniformly over a window of divisors.* For every degree {lean}`m`, radius {lean}`R₀`,
+bound {lean}`B`, rate $`|c| < 1/2` and order {lean}`k` there is a constant $`K` with the following
+property, where $`\rho(z) = \sqrt{1 + |z|^2}`. Let $`x` be a smooth plane vortex with the
+degree-{lean}`m` end framing whose zeros lie in the closed disc of radius {lean}`R₀` and whose
+coordinates have bounded derivatives of every order, bounded by {lean}`B` through order {lean}`k`.
+Let $`a` be a family of $`L^\infty` coefficients, differentiable at $`p_0`, with $`a p_0` the class
+of $`x`, and let $`\pi p` be the projection of $`H^1(\mathbb{C})^4` onto the kernel of the
+realization $`L_{a p}` along its $`L^2`-orthogonal complement. Suppose the derivative $`Da(p_0) v`
+of the coefficient is the class of a smooth field $`\beta` whose coordinates have derivatives
+bounded by $`M` through order {lean}`k`. If $`\exp(c \rho) e` is square integrable, then the
+coordinates of $`\exp(c \rho) \pi' e`, for the derivative $`\pi'` of $`\pi` at $`p_0` in the
+direction $`v`, are given by some $`u : \operatorname{Fin}(4) \to H^{k+1}(\mathbb{C})` with
+$`\|u\| \le K M \|\exp(c \rho) e\|_2`. That is,
 
-`‖exp(c ρ) π' e‖_(H^(k+1)) ≤ K M ‖exp(c ρ) e‖₂`,
+$`\|\exp(c \rho) \pi' e\|_{H^{k+1}} \le K M \|\exp(c \rho) e\|_2`,
 
-with `K` depending only on `m`, `R₀`, `B`, `c` and `k`. The weighted `L²` estimate is
-`exists_forall_eLpNorm_exp_mul_smul_fderiv_orthogonalKerProjection_le_of_forall_mem_norm_le`. -/
+with $`K` depending only on {lean}`m`, {lean}`R₀`, {lean}`B`, {lean}`c` and {lean}`k`. The weighted
+$`L^2` estimate is
+{name}`exists_forall_eLpNorm_exp_mul_smul_fderiv_orthogonalKerProjection_le_of_forall_mem_norm_le`.
+-/
 theorem exists_forall_norm_exp_mul_smul_fderiv_orthogonalKerProjection_le_of_forall_mem_norm_le
     (m : ℕ) (R₀ B : ℝ) {c : ℝ} (hc : |c| < 1 / 2) (k : ℕ) :
     ∃ K ≥ 0, ∀ (x : ℂ → EuclideanSpace ℝ (Fin 4)) (D : Multiset ℂ), ContDiff ℝ ∞ x →
@@ -1100,14 +1156,16 @@ theorem exists_forall_norm_exp_mul_smul_fderiv_orthogonalKerProjection_le_of_for
 
 /-! ### The adjoints of the right inverses -/
 
-/-- **The weighted estimate for the adjoint of the orthogonal right inverse, uniformly over a
-window of divisors.** For every degree `m`, radius `R₀` and rate `|c| < 1/2` there is a constant
-`K` with the following property, where `ρ(z) = √(1 + |z|²)`. Let `x` be a smooth plane vortex with
-the degree-`m` end framing whose zeros lie in the closed disc of radius `R₀`, let `a` be its `L∞`
-class, and let `Q` be the right inverse of the realization `L_a : H¹(ℂ)⁴ → L²(ℂ; ℝ⁴)` with values
-`L²`-orthogonal to its kernel, read as an operator on `L²(ℂ; ℝ⁴)` through the values of the
-fields. Then its Hilbert space adjoint satisfies `‖exp(c ρ) Q† g‖₂ ≤ K ‖exp(c ρ) g‖₂` for every
-`g ∈ L²`, where either side may be infinite. -/
+/-- *The weighted estimate for the adjoint of the orthogonal right inverse, uniformly over a window
+of divisors.* For every degree {lean}`m`, radius {lean}`R₀` and rate $`|c| < 1/2` there is a
+constant $`K` with the following property, where $`\rho(z) = \sqrt{1 + |z|^2}`. Let $`x` be a smooth
+plane vortex with the degree-{lean}`m` end framing whose zeros lie in the closed disc of radius
+{lean}`R₀`, let $`a` be its $`L^\infty` class, and let $`Q` be the right inverse of the realization
+$`L_a : H^1(\mathbb{C})^4 \to L^2(\mathbb{C}; \mathbb{R}^4)` with values $`L^2`-orthogonal to its
+kernel, read as an operator on $`L^2(\mathbb{C}; \mathbb{R}^4)` through the values of the fields.
+Then its Hilbert space adjoint satisfies
+$`\|\exp(c \rho) Q^\dagger g\|_2 \le K \|\exp(c \rho) g\|_2` for every $`g \in L^2`, where either
+side may be infinite. -/
 theorem exists_forall_eLpNorm_exp_mul_smul_adjoint_orthogonalRightInverse_le_of_forall_mem_norm_le
     (m : ℕ) (R₀ : ℝ) {c : ℝ} (hc : |c| < 1 / 2) :
     ∃ K : ℝ≥0, ∀ (x : ℂ → EuclideanSpace ℝ (Fin 4)) (D : Multiset ℂ), ContDiff ℝ ∞ x →
@@ -1129,9 +1187,9 @@ theorem exists_forall_eLpNorm_exp_mul_smul_adjoint_orthogonalRightInverse_le_of_
   have h := hK x D hx hsol hframe hD hD₀ a hax f
   simpa only [ContinuousLinearMap.comp_apply] using h
 
-/-- The derivative along `u` of the adjoints `(ι ∘ Q p)†` of the orthogonal right inverses, read as
-operators on `L²(ℂ; ℝ⁴)` through the values `ι` of the fields, is the adjoint `(ι ∘ Q'_u)†` of the
-derivative of the right inverses. -/
+/-- The derivative along {lean}`u` of the adjoints $`(\iota \circ Q p)^\dagger` of the orthogonal
+right inverses, read as operators on $`L^2(\mathbb{C}; \mathbb{R}^4)` through the values $`\iota` of
+the fields, is the adjoint $`(\iota \circ Q'_u)^\dagger` of the derivative of the right inverses. -/
 theorem fderiv_adjoint_orthogonalRightInverse_apply {m : ℕ}
     {x : ℂ → EuclideanSpace ℝ (Fin 4)} (hx : ContDiff ℝ ∞ x) (hsol : ∀ z, equation x z = 0)
     (hframe : Tendsto (fun z ↦ sectionValue x z * ((z / (‖z‖ : ℂ)) ^ m)⁻¹) (cocompact ℂ) (𝓝 1))
@@ -1152,19 +1210,20 @@ theorem fderiv_adjoint_orthogonalRightInverse_apply {m : ℕ}
   simp only [ContinuousLinearMap.comp_zero, add_zero, ContinuousLinearMap.comp_apply,
     adjointRealCLM_apply, compL_apply]
 
-/-- **The weighted estimate for the parameter derivative of the adjoints of the orthogonal right
-inverses, uniformly over a window of divisors.** For every degree `m`, radius `R₀` and rate
-`|c| < 1/2` there is a constant `K` with the following property, where `ρ(z) = √(1 + |z|²)`. Let
-`x` be a smooth plane vortex with the degree-`m` end framing whose zeros lie in the closed disc of
-radius `R₀` and whose coordinates have bounded derivatives of every order. Let `a` be a family of
-`L∞` coefficients, differentiable at `p₀`, with `a p₀` the class of `x`, and let `Q p` be the right
-inverse of the realization `L_(a p)` with values `L²`-orthogonal to its kernel, read as an operator
-on `L²(ℂ; ℝ⁴)` through the values of the fields. Then the derivative `(Q†)'` of the adjoints at
-`p₀` in the direction `v` satisfies
+/-- *The weighted estimate for the parameter derivative of the adjoints of the orthogonal right
+inverses, uniformly over a window of divisors.* For every degree {lean}`m`, radius {lean}`R₀` and
+rate $`|c| < 1/2` there is a constant $`K` with the following property, where
+$`\rho(z) = \sqrt{1 + |z|^2}`. Let $`x` be a smooth plane vortex with the degree-{lean}`m` end
+framing whose zeros lie in the closed disc of radius {lean}`R₀` and whose coordinates have bounded
+derivatives of every order. Let $`a` be a family of $`L^\infty` coefficients, differentiable at
+$`p_0`, with $`a p_0` the class of $`x`, and let $`Q p` be the right inverse of the realization
+$`L_{a p}` with values $`L^2`-orthogonal to its kernel, read as an operator on
+$`L^2(\mathbb{C}; \mathbb{R}^4)` through the values of the fields. Then the derivative
+$`(Q^\dagger)'` of the adjoints at $`p_0` in the direction $`v` satisfies
 
-`‖exp(c ρ) (Q†)' g‖₂ ≤ K ‖Da(p₀) v‖∞ ‖exp(c ρ) g‖₂`
+$`\|\exp(c \rho) (Q^\dagger)' g\|_2 \le K \|Da(p_0) v\|_\infty \|\exp(c \rho) g\|_2`
 
-for every `g ∈ L²`, where either side may be infinite. -/
+for every $`g \in L^2`, where either side may be infinite. -/
 theorem
   exists_forall_eLpNorm_exp_mul_smul_fderiv_adjoint_orthogonalRightInverse_le_of_forall_mem_norm_le
     (m : ℕ) (R₀ : ℝ) {c : ℝ} (hc : |c| < 1 / 2) :
@@ -1193,9 +1252,10 @@ theorem
   have h := hK x D hx hbound hsol hframe hD hD₀ hax ha v f
   simpa only [ContinuousLinearMap.comp_apply] using h
 
-/-- Along a family of coefficients `Cⁿ` at `p₀`, whose value at `p₀` is the class of a smooth plane
-vortex with the degree-`m` end framing, the orthogonal right inverses `Q p` and their adjoints
-`(ι ∘ Q p)†`, read as operators on `L²(ℂ; ℝ⁴)`, are `Cⁿ` at `p₀`. -/
+/-- Along a family of coefficients $`C^n` at {lean}`p₀`, whose value at {lean}`p₀` is the class of a
+smooth plane vortex with the degree-{lean}`m` end framing, the orthogonal right inverses $`Q p` and
+their adjoints $`(\iota \circ Q p)^\dagger`, read as operators on $`L^2(\mathbb{C}; \mathbb{R}^4)`,
+are $`C^n` at {lean}`p₀`. -/
 theorem contDiffAt_adjoint_orthogonalRightInverse {m : ℕ}
     {x : ℂ → EuclideanSpace ℝ (Fin 4)} (hx : ContDiff ℝ ∞ x) (hsol : ∀ z, equation x z = 0)
     (hframe : Tendsto (fun z ↦ sectionValue x z * ((z / (‖z‖ : ℂ)) ^ m)⁻¹) (cocompact ℂ) (𝓝 1))

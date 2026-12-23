@@ -12,77 +12,83 @@ public import TauCeti.Topology.Algebra.ProperAction.TransverseSlice
 import Mathlib.Topology.LocalAtTarget
 import TauCeti.Analysis.PDE.Vortex.FramedGauge.Proper
 import TauCeti.Analysis.PDE.Vortex.FramedGauge.Slice
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The Coulomb slices chart the orbit space of framed plane vortex fields and the vortex moduli
 
-For an integer `k ≥ 3`, the Sobolev framed gauge group `G_(k+1)`
-(`TauCeti.Vortex.SobolevTopologicalGaugeGroup`) acts freely and continuously on the continuous
-fields of the affine space `A_m^k = x_m + H^k(ℂ; iT*ℂ ⊕ ℂ)`
-(`TauCeti.Vortex.SobolevFieldSpace`). At a field `x` the Coulomb slice is cut out by the
-gauge-fixing condition `d₀* (y - x) = 0`, with `d₀* = gaugeAdjoint x` the formal `L²` adjoint of
-the infinitesimal gauge action at `x`. This file proves the slice theorem: near `x`, the Coulomb
-slice is a chart of the orbit space `A_m^k / G_(k+1)`.
+For an integer $`k \ge 3`, the Sobolev framed gauge group $`G_{k+1}`
+({name}`TauCeti.Vortex.SobolevTopologicalGaugeGroup`) acts freely and continuously on the continuous
+fields of the affine space $`A_m^k = x_m + H^k(\mathbb{C}; iT^*\mathbb{C} \oplus \mathbb{C})`
+({name}`TauCeti.Vortex.SobolevFieldSpace`). At a field $`x` the Coulomb slice is cut out by the
+gauge-fixing condition $`d_0^* (y - x) = 0`, with $`d_0^* = \operatorname{gaugeAdjoint}(x)` the
+formal $`L^2` adjoint of the infinitesimal gauge action at $`x`. This file proves the slice theorem:
+near $`x`, the Coulomb slice is a chart of the orbit space $`A_m^k / G_{k+1}`.
 
-There is an open neighbourhood `V` of `x` such that `y ↦ [y]` is an open embedding of the fields
-of `V` in the Coulomb slice of `x` into `A_m^k / G_(k+1)`
-(`TauCeti.Vortex.SobolevFieldSpace.`
-`exists_isOpen_isOpenEmbedding_quotientMk_gaugeAdjoint_sub_eq_zero`). So each gauge orbit near the
-orbit of `x` meets the slice near `x` exactly once, and the slice near `x` is homeomorphic to an
-open neighbourhood of `[x]`. The inputs are the existence of the Coulomb gauge near `x`, a
-continuous gauge moving each nearby field into the slice
-(`TauCeti.Vortex.SobolevFieldSpace.exists_mem_nhds_continuousOn_forall_smul_mem_coulombSlice`),
-its local uniqueness near `1`
-(`TauCeti.Vortex.SobolevFieldSpace.exists_mem_nhds_forall_eq_one_of_smul_mem_coulombSlice`),
-and the properness of the action (`TauCeti.Vortex.SobolevFieldSpace.properSMul`), which excludes
-gauges far from `1` between fields near `x`. The topological argument is
-`ProperSMul.exists_isOpen_isOpenEmbedding_quotientMk_inter`. Consequently the smooth Coulomb
-projection `π` near `x`, carrying the real coordinates of each nearby field `y` to those of its
+There is an open neighbourhood $`V` of $`x` such that $`y \mapsto [y]` is an open embedding of the
+fields of $`V` in the Coulomb slice of $`x` into $`A_m^k / G_{k+1}`
+({name}`TauCeti.Vortex.SobolevFieldSpace`.
+{forward (full := TauCeti.Vortex.SobolevFieldSpace.exists_isOpen_isOpenEmbedding_quotientMk_gaugeAdjoint_sub_eq_zero)}`exists_isOpen_isOpenEmbedding_quotientMk_gaugeAdjoint_sub_eq_zero`).
+So each gauge orbit near the orbit of $`x` meets the slice near $`x` exactly once, and the slice
+near $`x` is homeomorphic to an open neighbourhood of $`[x]`. The inputs are the existence of the
+Coulomb gauge near $`x`, a continuous gauge moving each nearby field into the slice
+({name}`TauCeti.Vortex.SobolevFieldSpace.exists_mem_nhds_continuousOn_forall_smul_mem_coulombSlice`),
+its local uniqueness near $`1`
+({name}`TauCeti.Vortex.SobolevFieldSpace.exists_mem_nhds_forall_eq_one_of_smul_mem_coulombSlice`),
+and the properness of the action ({name}`TauCeti.Vortex.SobolevFieldSpace.properSMul`), which
+excludes gauges far from $`1` between fields near $`x`. The topological argument is
+{name}`ProperSMul.exists_isOpen_isOpenEmbedding_quotientMk_inter`. Consequently the smooth Coulomb
+projection $`\pi` near $`x`, carrying the real coordinates of each nearby field $`y` to those of its
 gauge transform in the slice, takes the same value on gauge equivalent nearby fields
-(`TauCeti.Vortex.SobolevFieldSpace.`
-`exists_isOpen_contDiffOn_forall_realSubRef_smul_eq_and_forall_apply_smul_eq`).
+({name}`TauCeti.Vortex.SobolevFieldSpace`.
+{forward (full := TauCeti.Vortex.SobolevFieldSpace.exists_isOpen_contDiffOn_forall_realSubRef_smul_eq_and_forall_apply_smul_eq)}`exists_isOpen_contDiffOn_forall_realSubRef_smul_eq_and_forall_apply_smul_eq`).
 
-**The vortex moduli.** At a plane vortex `x₀` of `A_m^(k+1)`, `k ≥ 2`, lying in every `A_m^j`,
-the vortices in its Coulomb slice form a `2m`-dimensional analytic submanifold near it, with the
-chart `TauCeti.Vortex.coulombSliceChart` on their real coordinates. The slice theorem carries this
-chart to the orbit space. A gauge orbit of a field in the slice near `x₀` is a vortex orbit exactly
-when that field is a vortex, since the vortex equation is gauge invariant
-(`TauCeti.Vortex.SobolevFieldSpace.mk_mem_vortexModuli_iff`). So the open embedding of the slice
-near `x₀` into `A_m^(k+1) / G_(k+2)` restricts to an open embedding of the vortices of the slice
-near `x₀` into the moduli space `TauCeti.Vortex.SobolevFieldSpace.vortexModuli` of vortex orbits.
-Composed with the Coulomb slice chart, it gives a chart of the vortex moduli at the orbit of `x₀`,
-modelled on `ℝ^(2m)` and sending that orbit to `0`
-(`TauCeti.Vortex.SobolevFieldSpace.exists_openPartialHomeomorph_vortexModuli`). The chart reads an
-orbit through its representative in the Coulomb slice near `x₀`, and on such a representative it is
-the Coulomb slice chart
-(`TauCeti.Vortex.SobolevFieldSpace.exists_isOpen_openPartialHomeomorph_vortexModuli_eq`). The two
-orders of the same field space, `↑(k + 1)` for the gauge action and `↑k + 1` for the real chart,
-are identified by `TauCeti.Vortex.SobolevFieldSpace.congrOrder`.
+*The vortex moduli.* At a plane vortex $`x_0` of $`A_m^{k+1}`, $`k \ge 2`, lying in every $`A_m^j`,
+the vortices in its Coulomb slice form a $`2m`-dimensional analytic submanifold near it, with the
+chart {name}`TauCeti.Vortex.coulombSliceChart` on their real coordinates. The slice theorem carries
+this chart to the orbit space. A gauge orbit of a field in the slice near $`x_0` is a vortex orbit
+exactly when that field is a vortex, since the vortex equation is gauge invariant
+({name}`TauCeti.Vortex.SobolevFieldSpace.mk_mem_vortexModuli_iff`). So the open embedding of the
+slice near $`x_0` into $`A_m^{k+1} / G_{k+2}` restricts to an open embedding of the vortices of the
+slice near $`x_0` into the moduli space {name}`TauCeti.Vortex.SobolevFieldSpace.vortexModuli` of
+vortex orbits. Composed with the Coulomb slice chart, it gives a chart of the vortex moduli at the
+orbit of $`x_0`, modelled on $`\mathbb{R}^{2m}` and sending that orbit to $`0`
+({forward}`TauCeti.Vortex.SobolevFieldSpace.exists_openPartialHomeomorph_vortexModuli`). The chart
+reads an orbit through its representative in the Coulomb slice near $`x_0`, and on such a
+representative it is the Coulomb slice chart
+({forward}`TauCeti.Vortex.SobolevFieldSpace.exists_isOpen_openPartialHomeomorph_vortexModuli_eq`).
+The two orders of the same field space, {forward_lean}`↑(k + 1)` for the gauge action and
+{forward_lean}`↑k + 1` for the real chart, are identified by
+{name}`TauCeti.Vortex.SobolevFieldSpace.congrOrder`.
 
 With these charts, invariance of domain makes the zero divisor a homeomorphism from the vortex
-moduli onto `Sym^m ℂ` (`TauCeti.Analysis.PDE.Vortex.FramedGauge.SymmetricPower`). Cut down to a
+moduli onto $`\operatorname{Sym}^m \mathbb{C}`
+({module -checked}`TauCeti.Analysis.PDE.Vortex.FramedGauge.SymmetricPower`). Cut down to a
 neighbourhood of the orbit, these charts are smoothly compatible
-(`TauCeti.Analysis.PDE.Vortex.FramedGauge.SmoothChart`).
+({module -checked}`TauCeti.Analysis.PDE.Vortex.FramedGauge.SmoothChart`).
 
 ## Main results
 
-* `TauCeti.Vortex.SobolevFieldSpace.`
-  `exists_isOpen_isOpenEmbedding_quotientMk_gaugeAdjoint_sub_eq_zero`: near a field, its Coulomb
-  slice embeds openly into the orbit space.
-* `TauCeti.Vortex.SobolevFieldSpace.`
-  `exists_isOpen_contDiffOn_forall_realSubRef_smul_eq_and_forall_apply_smul_eq`: the smooth Coulomb
-  projection near a field is gauge invariant.
-* `TauCeti.Vortex.SobolevFieldSpace.exists_isOpen_openPartialHomeomorph_vortexModuli_eq`: near a
-  vortex lying in every `A_m^j`, the Coulomb slice chart induces a chart of the vortex moduli
-  space.
-* `TauCeti.Vortex.SobolevFieldSpace.exists_openPartialHomeomorph_vortexModuli`: the vortex moduli
-  space is locally homeomorphic to `ℝ^(2m)` at the orbit of every vortex lying in every `A_m^j`.
+* {name}`TauCeti.Vortex.SobolevFieldSpace`.
+  {forward (full := TauCeti.Vortex.SobolevFieldSpace.exists_isOpen_isOpenEmbedding_quotientMk_gaugeAdjoint_sub_eq_zero)}`exists_isOpen_isOpenEmbedding_quotientMk_gaugeAdjoint_sub_eq_zero`:
+  near a field, its Coulomb slice embeds openly into the orbit space.
+* {name}`TauCeti.Vortex.SobolevFieldSpace`.
+  {forward (full := TauCeti.Vortex.SobolevFieldSpace.exists_isOpen_contDiffOn_forall_realSubRef_smul_eq_and_forall_apply_smul_eq)}`exists_isOpen_contDiffOn_forall_realSubRef_smul_eq_and_forall_apply_smul_eq`:
+  the smooth Coulomb projection near a field is gauge invariant.
+* {forward}`TauCeti.Vortex.SobolevFieldSpace.exists_isOpen_openPartialHomeomorph_vortexModuli_eq`:
+  near a vortex lying in every $`A_m^j`, the Coulomb slice chart induces a chart of the vortex
+  moduli space.
+* {forward}`TauCeti.Vortex.SobolevFieldSpace.exists_openPartialHomeomorph_vortexModuli`: the vortex
+  moduli space is locally homeomorphic to $`\mathbb{R}^{2m}` at the orbit of every vortex lying in
+  every $`A_m^j`.
 
 ## References
 
-* A. Jaffe and C. H. Taubes, *Vortices and Monopoles*, Progress in Physics 2, Birkhäuser, 1980,
+* A. Jaffe and C. H. Taubes, _Vortices and Monopoles_, Progress in Physics 2, Birkhäuser, 1980,
   Chapter III.
-* S. K. Donaldson and P. B. Kronheimer, *The Geometry of Four-Manifolds*, Oxford University Press,
+* S. K. Donaldson and P. B. Kronheimer, _The Geometry of Four-Manifolds_, Oxford University Press,
   1990, Section 4.2.
 -/
 
@@ -101,10 +107,10 @@ section
 
 variable [Fact (1 < k)]
 
-/-- **The slice theorem for framed plane vortex fields.** Let `x` be a continuous field of
-`A_m^k`, `k ≥ 3`. There is an open neighbourhood `V` of `x` such that `y ↦ [y]` is an open
-embedding into the orbit space `A_m^k / G_(k+1)` of the fields `y ∈ V` in the Coulomb slice
-`d₀* (y - x) = 0` of `x`. -/
+/-- *The slice theorem for framed plane vortex fields.* Let {lean}`x` be a continuous field of
+$`A_m^k`, $`k \ge 3`. There is an open neighbourhood $`V` of {lean}`x` such that $`y \mapsto [y]` is
+an open embedding into the orbit space $`A_m^k / G_{k+1}` of the fields $`y \in V` in the Coulomb
+slice $`d_0^* (y - x) = 0` of {lean}`x`. -/
 theorem exists_isOpen_isOpenEmbedding_quotientMk_gaugeAdjoint_sub_eq_zero
     (hs : 1 < (k : ℝ) + 1) (hk : 3 ≤ k) (x : SobolevFieldSpace f m k) :
     ∃ V : Set (SobolevFieldSpace f m k), IsOpen V ∧ x ∈ V ∧
@@ -123,12 +129,13 @@ theorem exists_isOpen_isOpenEmbedding_quotientMk_gaugeAdjoint_sub_eq_zero
       huniq y hy.2 u hu (mem_coulombSlice.2 hy₀) (mem_coulombSlice.2 huy₀)
   exact ⟨V, hV, hxV, hemb⟩
 
-/-- **The smooth Coulomb projection is gauge invariant.** Let `x` be a continuous field of
-`A_m^k`, `k ≥ 3`. In the real chart of `A_m^k`, there are an open neighbourhood `U` of the
-coordinates of `x` and a map `π` of the real coordinates, smooth on `U` and fixing the coordinates
-of `x`, such that `π` sends the coordinates of every field `y` with coordinates in `U` to those of a
-gauge transform `g · y` lying in the Coulomb slice of `x`, and takes the same value at `y` and at
-`g · y` for every gauge `g` keeping the coordinates in `U`. -/
+/-- *The smooth Coulomb projection is gauge invariant.* Let {lean}`x` be a continuous field of
+$`A_m^k`, $`k \ge 3`. In the real chart of $`A_m^k`, there are an open neighbourhood $`U` of the
+coordinates of {lean}`x` and a map $`\pi` of the real coordinates, smooth on $`U` and fixing the
+coordinates of {lean}`x`, such that $`\pi` sends the coordinates of every field $`y` with
+coordinates in $`U` to those of a gauge transform $`g \cdot y` lying in the Coulomb slice of
+{lean}`x`, and takes the same value at $`y` and at $`g \cdot y` for every gauge $`g` keeping the
+coordinates in $`U`. -/
 theorem exists_isOpen_contDiffOn_forall_realSubRef_smul_eq_and_forall_apply_smul_eq
     (hs : 1 < (k : ℝ) + 1) (hk : 3 ≤ k) (x : SobolevFieldSpace f m k) :
     ∃ U : Set (Fin 4 → realSubmodule ℂ (Nat.cast_nonneg k : (0 : ℝ) ≤ k)), IsOpen U ∧
@@ -173,10 +180,10 @@ end
 
 /-! ### Charts of the vortex moduli -/
 
-/-- The real coordinates of a field `y` of `A_m^(k+1)` are a zero of the slice equation through a
-field `x` exactly when `y` is a vortex in the Coulomb slice of `x`. This is
-`TauCeti.Vortex.realSobolevSliceEquation_realSubRef_eq_zero_iff` for the fields of order
-`↑(k + 1)`, on which `G_(k+2)` acts, read at the order `↑k + 1` of the real chart. -/
+/-- The real coordinates of a field {lean}`y` of $`A_m^{k+1}` are a zero of the slice equation
+through a field {lean}`x` exactly when {lean}`y` is a vortex in the Coulomb slice of {lean}`x`. This
+is {name}`TauCeti.Vortex.realSobolevSliceEquation_realSubRef_eq_zero_iff` for the fields of order
+{lean}`↑(k + 1)`, on which $`G_{k+2}` acts, read at the order {lean}`↑k + 1` of the real chart. -/
 theorem realSobolevSliceEquation_realSubRef_congrOrder_eq_zero_iff (hk : 2 ≤ k)
     (x y : SobolevFieldSpace f m (k + 1 : ℕ)) :
     realSobolevSliceEquation f m hk (congrOrder (Nat.cast_succ k) x)
@@ -185,22 +192,23 @@ theorem realSobolevSliceEquation_realSubRef_congrOrder_eq_zero_iff (hk : 2 ≤ k
   simp only [realSobolevSliceEquation_realSubRef_eq_zero_iff, mem_coulombSlice, coe_congrOrder,
     funext_iff, Pi.zero_apply]
 
-/-- The real coordinates, at the order `↑k + 1` of the slice equation, of the fields of
-`A_m^(k+1)`. -/
+/-- The real coordinates, at the order {lean}`↑k + 1` of the slice equation, of the fields of
+$`A_m^{k+1}`. -/
 noncomputable def sliceCoords (hk : 2 ≤ k) :
     SobolevFieldSpace f m (k + 1 : ℕ) ≃ₜ
       (Fin 4 → realSubmodule ℂ (k.cast_add_one_pos (α := ℝ)).le) :=
   (congrOrder (s := ((k + 1 : ℕ) : ℝ)) (Nat.cast_succ k)).trans
     (realSubRefHomeomorph (by linarith [(Nat.ofNat_le_cast.2 hk : (2 : ℝ) ≤ k)]))
 
-/-- The slice coordinates of `y` are the real coordinates of `y` at the order `↑k + 1`. -/
+/-- The slice coordinates of {lean}`y` are the real coordinates of {lean}`y` at the order
+{lean}`↑k + 1`. -/
 @[simp]
 theorem sliceCoords_apply (hk : 2 ≤ k) (y : SobolevFieldSpace f m (k + 1 : ℕ)) :
     sliceCoords hk y = (congrOrder (Nat.cast_succ k) y).realSubRef _ := by
   simp [sliceCoords]
 
-/-- The field with slice coordinates `u` is the field with real coordinates `u` at the order
-`↑k + 1`, read at the order `↑(k + 1)`. -/
+/-- The field with slice coordinates {lean}`u` is the field with real coordinates {lean}`u` at the
+order {lean}`↑k + 1`, read at the order {lean}`↑(k + 1)`. -/
 @[simp]
 theorem sliceCoords_symm_apply (hk : 2 ≤ k)
     (u : Fin 4 → realSubmodule ℂ (k.cast_add_one_pos (α := ℝ)).le) :
@@ -208,8 +216,8 @@ theorem sliceCoords_symm_apply (hk : 2 ≤ k)
       (ofRealSubRef (by linarith [(Nat.ofNat_le_cast.2 hk : (2 : ℝ) ≤ k)]) u) := by
   simp [sliceCoords]
 
-/-- The slice coordinates of `y` are its real coordinates at the order `↑(k + 1)`, carried to the
-order `↑k + 1` by `realSubmoduleCongr`. -/
+/-- The slice coordinates of {lean}`y` are its real coordinates at the order {lean}`↑(k + 1)`,
+carried to the order {lean}`↑k + 1` by {name}`realSubmoduleCongr`. -/
 theorem sliceCoords_eq_piCongrRight_realSubRef (hk : 2 ≤ k)
     (y : SobolevFieldSpace f m (k + 1 : ℕ)) :
     sliceCoords hk y = ContinuousLinearEquiv.piCongrRight (fun _ : Fin 4 ↦ realSubmoduleCongr ℂ
@@ -217,8 +225,8 @@ theorem sliceCoords_eq_piCongrRight_realSubRef (hk : 2 ≤ k)
         (y.realSubRef (Nat.cast_nonneg (k + 1))) :=
   (sliceCoords_apply hk y).trans (funext fun j ↦ realSubRef_congrOrder _ _ _ y j)
 
-/-- The real coordinates at the order `↑(k + 1)` of the field with slice coordinates `u` are `u`
-carried back from the order `↑k + 1` by `realSubmoduleCongr`. -/
+/-- The real coordinates at the order {lean}`↑(k + 1)` of the field with slice coordinates {lean}`u`
+are {lean}`u` carried back from the order {lean}`↑k + 1` by {name}`realSubmoduleCongr`. -/
 theorem realSubRef_sliceCoords_symm (hk : 2 ≤ k)
     (u : Fin 4 → realSubmodule ℂ (k.cast_add_one_pos (α := ℝ)).le) :
     ((sliceCoords (f := f) (m := m) hk).symm u).realSubRef (Nat.cast_nonneg (k + 1)) =
@@ -228,8 +236,9 @@ theorem realSubRef_sliceCoords_symm (hk : 2 ≤ k)
 
 variable [Fact (1 < k + 1)] {hs : 1 < ((k + 1 : ℕ) : ℝ) + 1}
 
-/-- The real coordinates, at the order `↑k + 1`, of the vortices in the Coulomb slice of `x₀` that
-lie in an open set `V` embed them openly into the zero set of the slice equation through `x₀`. -/
+/-- The real coordinates, at the order {lean}`↑k + 1`, of the vortices in the Coulomb slice of
+{lean}`x₀` that lie in an open set {lean}`V` embed them openly into the zero set of the slice
+equation through {lean}`x₀`. -/
 private theorem isOpenEmbedding_realSubRef_congrOrder (hk : 2 ≤ k)
     (x₀ : SobolevFieldSpace f m (k + 1 : ℕ)) {V : Set (SobolevFieldSpace f m (k + 1 : ℕ))}
     (hV : IsOpen V) :
@@ -259,15 +268,15 @@ private theorem isOpenEmbedding_realSubRef_congrOrder (hk : 2 ≤ k)
     exact ⟨⟨⟨φ.symm u, hu, mem_coulombSlice.1 h0.1⟩, mk_mem_vortexModuli h0.2⟩,
       Subtype.ext ((hφ _).symm.trans (φ.apply_symm_apply u.val))⟩
 
-/-- **The Coulomb slice chart is a chart of the vortex moduli.** Let `x₀` be a continuous vortex
-of `A_m^(k+1)`, `k ≥ 2`, lying in `A_m^j` for every `j`. There are an open neighbourhood `V` of
-`x₀` and a chart `e` of the vortex moduli space in `A_m^(k+1) / G_(k+2)` with values in `ℝ^(2m)`,
-such that
+/-- *The Coulomb slice chart is a chart of the vortex moduli.* Let {lean}`x₀` be a continuous vortex
+of $`A_m^{k+1}`, $`k \ge 2`, lying in $`A_m^j` for every $`j`. There are an open neighbourhood $`V`
+of {lean}`x₀` and a chart $`e` of the vortex moduli space in $`A_m^{k+1} / G_{k+2}` with values in
+$`\mathbb{R}^{2m}`, such that
 
-* every orbit in the source of `e` has a representative in `V` in the Coulomb slice of `x₀`;
-* on the orbit of a vortex `y ∈ V` in the Coulomb slice of `x₀`, `e` is the Coulomb slice chart
-  `coulombSliceChart` at the real coordinates of `y`, and the orbit lies in the source of `e`
-  exactly when these coordinates lie in the source of the Coulomb slice chart. -/
+* every orbit in the source of $`e` has a representative in $`V` in the Coulomb slice of {lean}`x₀`;
+* on the orbit of a vortex $`y \in V` in the Coulomb slice of {lean}`x₀`, $`e` is the Coulomb slice
+  chart {name}`coulombSliceChart` at the real coordinates of $`y`, and the orbit lies in the source
+  of $`e` exactly when these coordinates lie in the source of the Coulomb slice chart. -/
 theorem exists_isOpen_openPartialHomeomorph_vortexModuli_eq (hk : 2 ≤ k)
     (x₀ : SobolevFieldSpace f m (k + 1 : ℕ)) (hmem : ∀ j : ℕ, ⇑x₀ ∈ framedFieldSpace f m j)
     (hsol : ∀ z, equation x₀ z = 0) :
@@ -328,11 +337,12 @@ theorem exists_isOpen_openPartialHomeomorph_vortexModuli_eq (hk : 2 ≤ k)
         hψp, Set.mem_univ, true_and, hq]
     · rw [OpenPartialHomeomorph.trans_apply, OpenPartialHomeomorph.trans_apply, hp, hψp]
 
-/-- **The vortex moduli space is locally homeomorphic to `ℝ^(2m)`.** Let `x₀` be a continuous
-vortex of `A_m^(k+1)`, `k ≥ 2`, lying in `A_m^j` for every `j`, such as the smooth end-normalized
-vortices of `TauCeti.Vortex.exists_contDiff_sobolevVortexDivisor_eq`. Then the vortex moduli space
-in `A_m^(k+1) / G_(k+2)` has a chart at the orbit of `x₀` with values in `ℝ^(2m)`, sending that
-orbit to `0`. -/
+/-- *The vortex moduli space is locally homeomorphic to $`\mathbb{R}^{2m}`.* Let {lean}`x₀` be a
+continuous vortex of $`A_m^{k+1}`, $`k \ge 2`, lying in $`A_m^j` for every $`j`, such as the smooth
+end-normalized vortices of
+{name (scope := "TauCeti.Analysis.PDE.Vortex.FramedGauge.Moduli")}`TauCeti.Vortex.exists_contDiff_sobolevVortexDivisor_eq`.
+Then the vortex moduli space in $`A_m^{k+1} / G_{k+2}` has a chart at the orbit of {lean}`x₀` with
+values in $`\mathbb{R}^{2m}`, sending that orbit to $`0`. -/
 theorem exists_openPartialHomeomorph_vortexModuli (hk : 2 ≤ k)
     (x₀ : SobolevFieldSpace f m (k + 1 : ℕ)) (hmem : ∀ j : ℕ, ⇑x₀ ∈ framedFieldSpace f m j)
     (hsol : ∀ z, equation x₀ z = 0) :

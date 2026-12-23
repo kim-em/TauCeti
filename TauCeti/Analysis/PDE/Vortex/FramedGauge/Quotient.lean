@@ -9,68 +9,78 @@ public import TauCeti.Analysis.PDE.Vortex.EquationMap
 public import TauCeti.Analysis.PDE.Vortex.FramedGauge.FieldTopology
 public import TauCeti.Analysis.PDE.Vortex.FramedGauge.Topology
 import TauCeti.Analysis.Complex.Circle.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The continuous gauge action on the framed vortex fields and its Hausdorff quotient
 
-For an integer `k > 1`, the Sobolev framed gauge group `G_(k+1)` acts on the affine field space
-`A_m^k = x_m + H^k(ℂ; iT*ℂ ⊕ ℂ)` of framed degree-`m` plane vortex fields by the charge-one
-transformation `(a, α) ↦ (a - u⁻¹ du, u α)` (`TauCeti.Vortex.gaugeTransform`). Both carry Sobolev
-topologies: `G_(k+1)` that of `u - 1 ∈ H^(k+1)(ℂ)`
-(`TauCeti.Vortex.SobolevTopologicalGaugeGroup`), and the continuous fields of `A_m^k` that of
-`x - x_m ∈ H^k(ℂ)⁴` (`TauCeti.Vortex.SobolevFieldSpace`). This file shows that the action is
-jointly continuous for these topologies, and draws the consequences for the quotient
-`A_m^k / G_(k+1)`, the Sobolev moduli space of framed fields.
+For an integer $`k > 1`, the Sobolev framed gauge group $`G_{k+1}` acts on the affine field space
+$`A_m^k = x_m + H^k(\mathbb{C}; iT^*\mathbb{C} \oplus \mathbb{C})` of framed degree-$`m` plane
+vortex fields by the charge-one transformation $`(a, \alpha) \mapsto (a - u^{-1} du, u \alpha)`
+({name}`TauCeti.Vortex.gaugeTransform`). Both carry Sobolev topologies: $`G_{k+1}` that of
+$`u - 1 \in H^{k+1}(\mathbb{C})` ({name}`TauCeti.Vortex.SobolevTopologicalGaugeGroup`), and the
+continuous fields of $`A_m^k` that of $`x - x_m \in H^k(\mathbb{C})^4`
+({name}`TauCeti.Vortex.SobolevFieldSpace`). This file shows that the action is jointly continuous
+for these topologies, and draws the consequences for the quotient $`A_m^k / G_{k+1}`, the Sobolev
+moduli space of framed fields.
 
-**Continuity.** Write `R = Re u - 1` and `J = Im u`, which lie in `H^(k+1)`; in terms of
-`u - 1` and `u⁻¹ - 1 = conj (u - 1)` they are `R = ((u - 1) + (u⁻¹ - 1)) / 2` and
-`J = -i ((u - 1) - (u⁻¹ - 1)) / 2`, so they depend continuously on `u`
-(`TauCeti.Vortex.SobolevTopologicalGaugeGroup.reSubOne`,
-`TauCeti.Vortex.SobolevTopologicalGaugeGroup.imPart`). With `y = x - x_m` and
-`x_m = (b_m, p_m, q_m)` the coordinates of the transformed field
-(`TauCeti.Vortex.SobolevFieldSpace.smulCoord`, `TauCeti.Vortex.SobolevFieldSpace.subRef_smul`) are
+*Continuity.* Write $`R = \operatorname{Re} u - 1` and $`J = \operatorname{Im} u`, which lie in
+$`H^{k+1}`; in terms of $`u - 1` and $`u^{-1} - 1 = \operatorname{conj}(u - 1)` they are
+$`R = ((u - 1) + (u^{-1} - 1)) / 2` and $`J = -i ((u - 1) - (u^{-1} - 1)) / 2`, so they depend
+continuously on $`u` ({name}`TauCeti.Vortex.SobolevTopologicalGaugeGroup.reSubOne`,
+{name}`TauCeti.Vortex.SobolevTopologicalGaugeGroup.imPart`). With $`y = x - x_m` and
+$`x_m = (b_m, p_m, q_m)` the coordinates of the transformed field
+({forward}`TauCeti.Vortex.SobolevFieldSpace.smulCoord`,
+{forward}`TauCeti.Vortex.SobolevFieldSpace.subRef_smul`) are
 
-* `y_b(v) - Im (u⁻¹ ∂_v u) = y_b(v) - (∂_v J + R ∂_v J - J ∂_v R)` for the connection,
-* `y_p + R y_p - J y_q + p_m R - q_m J` and `y_q + J y_p + R y_q + p_m J + q_m R` for the section.
+* $`y_b(v) - \operatorname{Im}(u^{-1} \partial_v u) = y_b(v) - (\partial_v J + R \partial_v J - J \partial_v R)`
+  for the connection,
+* $`y_p + R y_p - J y_q + p_m R - q_m J` and $`y_q + J y_p + R y_q + p_m J + q_m R` for the section.
 
 Each term is a continuous operation on the Sobolev scale: the derivative
-`∂_v : H^(k+1) → H^k` (`BesselPotentialSpace.lineDerivCLM`), the products on the algebra `H^k(ℂ)`,
-`k > 1` (`BesselPotentialSpace.mulCLM`), and the multiplication by a reference coordinate, which is
-smooth with bounded derivatives (`TauCeti.Vortex.referenceMulCLM`). Hence
-`(u, x) ↦ u · x` is continuous (`TauCeti.Vortex.SobolevFieldSpace.instContinuousSMul`).
+$`\partial_v : H^{k+1} \to H^k` ({name}`BesselPotentialSpace.lineDerivCLM`), the products on the
+algebra $`H^k(\mathbb{C})`, $`k > 1` ({name}`BesselPotentialSpace.mulCLM`), and the multiplication
+by a reference coordinate, which is smooth with bounded derivatives
+({name}`TauCeti.Vortex.referenceMulCLM`). Hence $`(u, x) \mapsto u \cdot x` is continuous
+({forward}`TauCeti.Vortex.SobolevFieldSpace.instContinuousSMul`).
 
-**The quotient.** The action is free, and two fields lie in the same orbit exactly when a gauge
-of `G_(k+1)` carries one to the other (`TauCeti.Vortex.SobolevFieldSpace.orbitRel_iff`). Since
-every `x ↦ u · x` is a homeomorphism, the quotient map onto the orbit space is open
-(`MulAction.isOpenQuotientMap_quotientMk`). For `k ≥ 3` the orbit relation is moreover closed
-(`TauCeti.Vortex.SobolevFieldSpace.isClosed_setOf_exists_gaugeTransform_eq`), so the quotient is
-Hausdorff (`TauCeti.Vortex.SobolevFieldSpace.t2Space_quotient`).
+*The quotient.* The action is free, and two fields lie in the same orbit exactly when a gauge of
+$`G_{k+1}` carries one to the other ({forward}`TauCeti.Vortex.SobolevFieldSpace.orbitRel_iff`).
+Since every $`x \mapsto u \cdot x` is a homeomorphism, the quotient map onto the orbit space is open
+({name}`MulAction.isOpenQuotientMap_quotientMk`). For $`k \ge 3` the orbit relation is moreover
+closed ({name}`TauCeti.Vortex.SobolevFieldSpace.isClosed_setOf_exists_gaugeTransform_eq`), so the
+quotient is Hausdorff ({forward}`TauCeti.Vortex.SobolevFieldSpace.t2Space_quotient`).
 
-**The vortex orbits.** For `k ≥ 3` the gauges of `G_(k+1)` are `C²` and the fields of `A_m^k` are
-`C¹`, so the vortex equation is gauge invariant
-(`TauCeti.Vortex.SobolevFieldSpace.equation_smul_eq_zero_iff`). The orbits of vortices therefore
-form a subset of the quotient, the Sobolev moduli space of framed vortices
-(`TauCeti.Vortex.SobolevFieldSpace.vortexModuli`), which contains the orbit of a field exactly
-when the field is a vortex (`TauCeti.Vortex.SobolevFieldSpace.mk_mem_vortexModuli_iff`). Its
-charts, from the slice theorem, are in `TauCeti.Analysis.PDE.Vortex.FramedGauge.OrbitChart`.
+*The vortex orbits.* For $`k \ge 3` the gauges of $`G_{k+1}` are $`C^2` and the fields of $`A_m^k`
+are $`C^1`, so the vortex equation is gauge invariant
+({forward}`TauCeti.Vortex.SobolevFieldSpace.equation_smul_eq_zero_iff`). The orbits of vortices
+therefore form a subset of the quotient, the Sobolev moduli space of framed vortices
+({forward}`TauCeti.Vortex.SobolevFieldSpace.vortexModuli`), which contains the orbit of a field
+exactly when the field is a vortex
+({forward}`TauCeti.Vortex.SobolevFieldSpace.mk_mem_vortexModuli_iff`). Its charts, from the slice
+theorem, are in {module -checked}`TauCeti.Analysis.PDE.Vortex.FramedGauge.OrbitChart`.
 
 ## Main results
 
-* `TauCeti.Vortex.SobolevFieldSpace.instMulAction`: the free action of `G_(k+1)` on the
-  continuous fields of `A_m^k`, `k > 1`, with `TauCeti.Vortex.SobolevFieldSpace.coe_smul`.
-* `TauCeti.Vortex.SobolevFieldSpace.subRef_smul`: the coordinates of `u · x - x_m` in `H^k(ℂ)` are
-  `TauCeti.Vortex.SobolevFieldSpace.smulCoord` of `Re u - 1`, `Im u` and those of `x - x_m`.
-* `TauCeti.Vortex.SobolevFieldSpace.instContinuousSMul`: the action is jointly continuous.
-* `TauCeti.Vortex.SobolevFieldSpace.t2Space_quotient`: for `k ≥ 3`, `A_m^k / G_(k+1)` is
-  Hausdorff.
-* `TauCeti.Vortex.SobolevFieldSpace.vortexModuli`: the vortex orbits in `A_m^k / G_(k+1)`, with
-  `TauCeti.Vortex.SobolevFieldSpace.mk_mem_vortexModuli_iff` for `k ≥ 3`.
+* {forward}`TauCeti.Vortex.SobolevFieldSpace.instMulAction`: the free action of $`G_{k+1}` on the
+  continuous fields of $`A_m^k`, $`k > 1`, with
+  {forward}`TauCeti.Vortex.SobolevFieldSpace.coe_smul`.
+* {forward}`TauCeti.Vortex.SobolevFieldSpace.subRef_smul`: the coordinates of $`u \cdot x - x_m` in
+  $`H^k(\mathbb{C})` are {forward}`TauCeti.Vortex.SobolevFieldSpace.smulCoord` of
+  $`\operatorname{Re} u - 1`, $`\operatorname{Im} u` and those of $`x - x_m`.
+* {forward}`TauCeti.Vortex.SobolevFieldSpace.instContinuousSMul`: the action is jointly continuous.
+* {forward}`TauCeti.Vortex.SobolevFieldSpace.t2Space_quotient`: for $`k \ge 3`, $`A_m^k / G_{k+1}`
+  is Hausdorff.
+* {forward}`TauCeti.Vortex.SobolevFieldSpace.vortexModuli`: the vortex orbits in $`A_m^k / G_{k+1}`,
+  with {forward}`TauCeti.Vortex.SobolevFieldSpace.mk_mem_vortexModuli_iff` for $`k \ge 3`.
 
 ## References
 
-* A. Jaffe and C. H. Taubes, *Vortices and Monopoles*, Progress in Physics 2, Birkhäuser, 1980,
+* A. Jaffe and C. H. Taubes, _Vortices and Monopoles_, Progress in Physics 2, Birkhäuser, 1980,
   Chapter III.
-* C. H. Taubes, *Gr ⇒ SW: From pseudo-holomorphic curves to Seiberg–Witten solutions*,
+* C. H. Taubes, _Gr ⇒ SW: From pseudo-holomorphic curves to Seiberg–Witten solutions_,
   J. Differential Geom. 51 (1999), 203–334.
 -/
 
@@ -95,7 +105,7 @@ private theorem two_lt_natCast_add_one : (2 : ℝ) < k + 1 := by
   have : (1 : ℝ) < k := by exact_mod_cast (Fact.out : 1 < k)
   linarith
 
-/-- A gauge of `G_(k+1)`, `k > 1`, is `C¹`. -/
+/-- A gauge of $`G_{k+1}`, $`k > 1`, is $`C^1`. -/
 private theorem contDiff_one_coe (u : SobolevTopologicalGaugeGroup hs) :
     ContDiff ℝ 1 fun z ↦ ((toSubgroup hs u : ℂ → Circle) z : ℂ) :=
   contDiff_of_mem_sobolevGaugeGroup (k := 1)
@@ -107,20 +117,20 @@ instance : SMul (SobolevTopologicalGaugeGroup hs) (SobolevFieldSpace f m k) wher
     (contDiff_gaugeTransform (n := 0) (by simpa using contDiff_one_coe u)
       (contDiff_zero.2 x.continuous)).continuous⟩
 
-/-- A gauge `u ∈ G_(k+1)` acts on a continuous field of `A_m^k` by the charge-one transformation
-`(a, α) ↦ (a - u⁻¹ du, u α)`. -/
+/-- A gauge $`u \in G_{k+1}` acts on a continuous field of $`A_m^k` by the charge-one transformation
+$`(a, \alpha) \mapsto (a - u^{-1} du, u \alpha)`. -/
 @[simp]
 theorem coe_smul (u : SobolevTopologicalGaugeGroup hs) (x : SobolevFieldSpace f m k) :
     ⇑(u • x) = gaugeTransform (toSubgroup hs u) x :=
   (rfl)
 
-/-- A gauge of `G_(k+1)` preserves the norm of the section of a field. -/
+/-- A gauge of $`G_{k+1}` preserves the norm of the section of a field. -/
 theorem norm_sectionValue_smul (u : SobolevTopologicalGaugeGroup hs) (x : SobolevFieldSpace f m k)
     (z : ℂ) : ‖sectionValue ⇑(u • x) z‖ = ‖sectionValue x z‖ := by
   rw [coe_smul, sectionValue_gaugeTransform, norm_mul, Circle.norm_coe, one_mul]
 
-/-- **The action of `G_(k+1)` on the continuous fields of `A_m^k`**, for an integer `k > 1`, by the
-charge-one transformation `(a, α) ↦ (a - u⁻¹ du, u α)`. -/
+/-- *The action of $`G_{k+1}` on the continuous fields of $`A_m^k`*, for an integer $`k > 1`, by the
+charge-one transformation $`(a, \alpha) \mapsto (a - u^{-1} du, u \alpha)`. -/
 instance instMulAction : MulAction (SobolevTopologicalGaugeGroup hs) (SobolevFieldSpace f m k) where
   one_smul x := ext <| by
     rw [coe_smul, map_one]
@@ -130,7 +140,7 @@ instance instMulAction : MulAction (SobolevTopologicalGaugeGroup hs) (SobolevFie
     exact gaugeTransform_mul ((contDiff_one_coe u).differentiable one_ne_zero)
       ((contDiff_one_coe v).differentiable one_ne_zero) x
 
-/-- **The action of `G_(k+1)` on `A_m^k` is free**: a gauge fixing one field is the identity. -/
+/-- *The action of $`G_{k+1}` on $`A_m^k` is free*: a gauge fixing one field is the identity. -/
 instance : IsCancelSMul (SobolevTopologicalGaugeGroup hs) (SobolevFieldSpace f m k) := by
   refine isCancelSMul_iff_eq_one_of_smul_eq.mpr fun u x hux ↦ (toSubgroup hs).injective ?_
   rw [map_one]
@@ -141,17 +151,18 @@ instance : IsCancelSMul (SobolevTopologicalGaugeGroup hs) (SobolevFieldSpace f m
 
 /-! ### The coordinates of the transformed field -/
 
-/-- The Sobolev threshold `dim_ℝ ℂ < 2k` for the field exponent `k > 1`, needed for the
-multiplication `H^k(ℂ) × H^k(ℂ) → H^k(ℂ)`. -/
+/-- The Sobolev threshold $`\dim_{\mathbb{R}} \mathbb{C} < 2k` for the field exponent $`k > 1`,
+needed for the multiplication $`H^k(\mathbb{C}) \times H^k(\mathbb{C}) \to H^k(\mathbb{C})`. -/
 theorem finrank_lt : (finrank ℝ ℂ : ℝ) < 2 * (k : ℝ) :=
   finrank_real_complex_lt_two_mul (by exact_mod_cast (Fact.out : 1 < k))
 
 variable (f m) in
-/-- **The coordinates of the transformed field.** The coordinates of `u · x - x_m` in `H^k(ℂ)⁴`,
-in terms of `R = Re u - 1` and `J = Im u` in `H^(k+1)(ℂ)` and the coordinates `y` of `x - x_m`
-(`TauCeti.Vortex.SobolevFieldSpace.subRef_smul`). Its entries are given by
-`TauCeti.Vortex.SobolevFieldSpace.smulCoord_zero` to
-`TauCeti.Vortex.SobolevFieldSpace.smulCoord_three`. -/
+/-- *The coordinates of the transformed field.* The coordinates of $`u \cdot x - x_m` in
+$`H^k(\mathbb{C})^4`, in terms of $`R = \operatorname{Re} u - 1` and $`J = \operatorname{Im} u` in
+$`H^{k+1}(\mathbb{C})` and the coordinates {lean}`y` of $`x - x_m`
+({forward}`TauCeti.Vortex.SobolevFieldSpace.subRef_smul`). Its entries are given by
+{forward}`TauCeti.Vortex.SobolevFieldSpace.smulCoord_zero` to
+{forward}`TauCeti.Vortex.SobolevFieldSpace.smulCoord_three`. -/
 def smulCoord (R J : H^{(k : ℝ) + 1}(ℂ)) (y : Fin 4 → H^{(k : ℝ)}(ℂ)) :
     Fin 4 → H^{(k : ℝ)}(ℂ) :=
   let ι : H^{(k : ℝ) + 1}(ℂ) →L[ℂ] H^{(k : ℝ)}(ℂ) := inclusion (lt_add_one _).le
@@ -171,7 +182,7 @@ variable (hs' : (finrank ℝ ℂ : ℝ) < 2 * (k : ℝ)) (R J : H^{(k : ℝ) + 1
   (y : Fin 4 → H^{(k : ℝ)}(ℂ))
 
 /-- The first connection coordinate of the transformed field is
-`y_0 - (∂_1 J + R ∂_1 J - J ∂_1 R)`. -/
+$`y_0 - (\partial_1 J + R \partial_1 J - J \partial_1 R)`. -/
 theorem smulCoord_zero :
     smulCoord f m R J y 0 = y 0 -
       (lineDerivCLM ENNReal.one_lt_two ENNReal.ofNat_ne_top 1 J +
@@ -182,7 +193,7 @@ theorem smulCoord_zero :
   (rfl)
 
 /-- The second connection coordinate of the transformed field is
-`y_1 - (∂_i J + R ∂_i J - J ∂_i R)`. -/
+$`y_1 - (\partial_i J + R \partial_i J - J \partial_i R)`. -/
 theorem smulCoord_one :
     smulCoord f m R J y 1 = y 1 -
       (lineDerivCLM ENNReal.one_lt_two ENNReal.ofNat_ne_top I J +
@@ -193,7 +204,7 @@ theorem smulCoord_one :
   (rfl)
 
 /-- The first section coordinate of the transformed field is
-`y_2 + R y_2 - J y_3 + p_m R - q_m J`. -/
+$`y_2 + R y_2 - J y_3 + p_m R - q_m J`. -/
 theorem smulCoord_two :
     smulCoord f m R J y 2 =
       y 2 + mulCLM hs' (inclusion (lt_add_one (k : ℝ)).le R) (y 2) -
@@ -203,7 +214,7 @@ theorem smulCoord_two :
   (rfl)
 
 /-- The second section coordinate of the transformed field is
-`y_3 + J y_2 + R y_3 + p_m J + q_m R`. -/
+$`y_3 + J y_2 + R y_3 + p_m J + q_m R`. -/
 theorem smulCoord_three :
     smulCoord f m R J y 3 =
       y 3 + mulCLM hs' (inclusion (lt_add_one (k : ℝ)).le J) (y 2) +
@@ -214,8 +225,8 @@ theorem smulCoord_three :
 
 end smulCoord
 
-/-- The coordinates `smulCoord` of the transformed field depend continuously on `Re u - 1`, `Im u`
-and the coordinates of `x - x_m`. -/
+/-- The coordinates {name}`smulCoord` of the transformed field depend continuously on
+$`\operatorname{Re} u - 1`, $`\operatorname{Im} u` and the coordinates of $`x - x_m`. -/
 theorem continuous_smulCoord :
     Continuous fun p : H^{(k : ℝ) + 1}(ℂ) × H^{(k : ℝ) + 1}(ℂ) × (Fin 4 → H^{(k : ℝ)}(ℂ)) ↦
       smulCoord f m p.1 p.2.1 p.2.2 := by
@@ -223,7 +234,7 @@ theorem continuous_smulCoord :
   fin_cases j <;> simp only [smulCoord] <;> fun_prop
 
 omit [Fact (1 < k)] in
-/-- The `L²` function of `Re u - 1`, included in `H^k(ℂ)`. -/
+/-- The $`L^2` function of $`\operatorname{Re} u - 1`, included in $`H^k(\mathbb{C})`. -/
 private theorem coeFn_inclusionLp_inclusion_reSubOne (u : SobolevTopologicalGaugeGroup hs) :
     ⇑(inclusionLp k.cast_nonneg (inclusion (lt_add_one (k : ℝ)).le (reSubOne u))) =ᵐ[volume]
       fun z ↦ ((((toSubgroup hs u : ℂ → Circle) z : ℂ).re - 1 : ℝ) : ℂ) := by
@@ -231,14 +242,15 @@ private theorem coeFn_inclusionLp_inclusion_reSubOne (u : SobolevTopologicalGaug
   exact coeFn_inclusionLp_reSubOne _ u
 
 omit [Fact (1 < k)] in
-/-- The `L²` function of `Im u`, included in `H^k(ℂ)`. -/
+/-- The $`L^2` function of $`\operatorname{Im} u`, included in $`H^k(\mathbb{C})`. -/
 private theorem coeFn_inclusionLp_inclusion_imPart (u : SobolevTopologicalGaugeGroup hs) :
     ⇑(inclusionLp k.cast_nonneg (inclusion (lt_add_one (k : ℝ)).le (imPart u))) =ᵐ[volume]
       fun z ↦ ((((toSubgroup hs u : ℂ → Circle) z : ℂ).im : ℝ) : ℂ) := by
   rw [inclusionLp_inclusion]
   exact coeFn_inclusionLp_imPart _ u
 
-/-- The `L²` function of `∂_v (Re u - 1)` is `-Im u · Im (u⁻¹ ∂_v u)`. -/
+/-- The $`L^2` function of $`\partial_v (\operatorname{Re} u - 1)` is
+$`-\operatorname{Im} u \cdot \operatorname{Im}(u^{-1} \partial_v u)`. -/
 private theorem coeFn_inclusionLp_lineDerivCLM_reSubOne (u : SobolevTopologicalGaugeGroup hs)
     (v : ℂ) :
     ⇑(inclusionLp k.cast_nonneg
@@ -253,7 +265,8 @@ private theorem coeFn_inclusionLp_lineDerivCLM_reSubOne (u : SobolevTopologicalG
   rw [hz, fderiv_sub_const,
     fderiv_re_coe_eq_neg_im_mul_gaugeForm (hC1.differentiable one_ne_zero z)]
 
-/-- The `L²` function of `∂_v Im u` is `Re u · Im (u⁻¹ ∂_v u)`. -/
+/-- The $`L^2` function of $`\partial_v \operatorname{Im} u` is
+$`\operatorname{Re} u \cdot \operatorname{Im}(u^{-1} \partial_v u)`. -/
 private theorem coeFn_inclusionLp_lineDerivCLM_imPart (u : SobolevTopologicalGaugeGroup hs)
     (v : ℂ) :
     ⇑(inclusionLp k.cast_nonneg
@@ -266,8 +279,9 @@ private theorem coeFn_inclusionLp_lineDerivCLM_imPart (u : SobolevTopologicalGau
     (imCLM.contDiff.comp hC1) (coeFn_inclusionLp_imPart _ u) v] with z hz
   rw [hz, fderiv_im_coe_eq_re_mul_gaugeForm (hC1.differentiable one_ne_zero z)]
 
-/-- **The connection increment in `H^k(ℂ)`.** The `L²` function of
-`∂_v J + R ∂_v J - J ∂_v R`, with `R = Re u - 1` and `J = Im u`, is `Im (u⁻¹ ∂_v u)`. -/
+/-- *The connection increment in $`H^k(\mathbb{C})`.* The $`L^2` function of
+$`\partial_v J + R \partial_v J - J \partial_v R`, with $`R = \operatorname{Re} u - 1` and
+$`J = \operatorname{Im} u`, is $`\operatorname{Im}(u^{-1} \partial_v u)`. -/
 private theorem coeFn_inclusionLp_gaugeFormCoord (u : SobolevTopologicalGaugeGroup hs) (v : ℂ) :
     ⇑(inclusionLp k.cast_nonneg
       (lineDerivCLM ENNReal.one_lt_two ENNReal.ofNat_ne_top v (imPart u) +
@@ -292,9 +306,10 @@ private theorem coeFn_inclusionLp_gaugeFormCoord (u : SobolevTopologicalGaugeGro
   push_cast
   linear_combination ((gaugeForm (toSubgroup hs u) z v : ℝ) : ℂ) * hn
 
-/-- **The connection coordinates of the transformed field.** If the coordinate `j` of `u · x` is
-`x_j - Im (u⁻¹ ∂_v u)`, then the `L²` function of `y_j - (∂_v J + R ∂_v J - J ∂_v R)`, with
-`R = Re u - 1`, `J = Im u` and `y = x - x_m`, is the coordinate `j` of `u · x - x_m`. -/
+/-- *The connection coordinates of the transformed field.* If the coordinate {lean}`j` of
+$`u \cdot x` is $`x_j - \operatorname{Im}(u^{-1} \partial_v u)`, then the $`L^2` function of
+$`y_j - (\partial_v J + R \partial_v J - J \partial_v R)`, with $`R = \operatorname{Re} u - 1`,
+$`J = \operatorname{Im} u` and $`y = x - x_m`, is the coordinate {lean}`j` of $`u \cdot x - x_m`. -/
 private theorem coeFn_inclusionLp_connectionCoord (u : SobolevTopologicalGaugeGroup hs)
     (x : SobolevFieldSpace f m k) {j : Fin 4} {v : ℂ}
     (hj : ∀ z, (u • x) z j = x z j - gaugeForm (toSubgroup hs u) z v) :
@@ -312,10 +327,12 @@ private theorem coeFn_inclusionLp_connectionCoord (u : SobolevTopologicalGaugeGr
   push_cast
   ring
 
-/-- **The section coordinates of the transformed field.** With `R = Re u - 1`, `J = Im u` and
-`y = x - x_m`, the `L²` functions of `y_p + R y_p - J y_q + p_m R - q_m J` and of
-`y_q + J y_p + R y_q + p_m J + q_m R` are the section coordinates `Re u · p - Im u · q` and
-`Im u · p + Re u · q` of `u · x`, minus those of `x_m`. -/
+/-- *The section coordinates of the transformed field.* With $`R = \operatorname{Re} u - 1`,
+$`J = \operatorname{Im} u` and $`y = x - x_m`, the $`L^2` functions of
+$`y_p + R y_p - J y_q + p_m R - q_m J` and of $`y_q + J y_p + R y_q + p_m J + q_m R` are the section
+coordinates $`\operatorname{Re} u \cdot p - \operatorname{Im} u \cdot q` and
+$`\operatorname{Im} u \cdot p + \operatorname{Re} u \cdot q` of $`u \cdot x`, minus those of $`x_m`.
+-/
 private theorem coeFn_inclusionLp_sectionCoord (u : SobolevTopologicalGaugeGroup hs)
     (x : SobolevFieldSpace f m k) :
     (⇑(inclusionLp k.cast_nonneg (smulCoord f m (reSubOne u) (imPart u) (subRef x) 2)) =ᵐ[volume]
@@ -342,9 +359,10 @@ private theorem coeFn_inclusionLp_sectionCoord (u : SobolevTopologicalGaugeGroup
       push_cast
       ring
 
-/-- **The coordinates of the transformed field.** For `u ∈ G_(k+1)` and a continuous field `x` of
-`A_m^k`, the coordinates of `u · x - x_m` in `H^k(ℂ)` are `smulCoord` of `Re u - 1`, `Im u` and
-the coordinates of `x - x_m`. -/
+/-- *The coordinates of the transformed field.* For $`u \in G_{k+1}` and a continuous field
+{lean}`x` of $`A_m^k`, the coordinates of $`u \cdot x - x_m` in $`H^k(\mathbb{C})` are
+{name}`smulCoord` of $`\operatorname{Re} u - 1`, $`\operatorname{Im} u` and the coordinates of
+$`x - x_m`. -/
 theorem subRef_smul (u : SobolevTopologicalGaugeGroup hs) (x : SobolevFieldSpace f m k) :
     subRef (u • x) = smulCoord f m (reSubOne u) (imPart u) (subRef x) := by
   funext j
@@ -359,9 +377,9 @@ theorem subRef_smul (u : SobolevTopologicalGaugeGroup hs) (x : SobolevFieldSpace
 
 /-! ### Continuity and the quotient -/
 
-/-- **The action of `G_(k+1)` on `A_m^k` is continuous**, for an integer `k > 1`: the coordinates
-of `u · x - x_m` in `H^k(ℂ)` are continuous functions of `u - 1 ∈ H^(k+1)(ℂ)` and of the
-coordinates of `x - x_m` in `H^k(ℂ)`. -/
+/-- *The action of $`G_{k+1}` on $`A_m^k` is continuous*, for an integer $`k > 1`: the coordinates
+of $`u \cdot x - x_m` in $`H^k(\mathbb{C})` are continuous functions of
+$`u - 1 \in H^{k+1}(\mathbb{C})` and of the coordinates of $`x - x_m` in $`H^k(\mathbb{C})`. -/
 instance instContinuousSMul :
     ContinuousSMul (SobolevTopologicalGaugeGroup hs) (SobolevFieldSpace f m k) where
   continuous_smul := (isEmbedding_subRef k.cast_nonneg).continuous_iff.2 <| by
@@ -369,8 +387,8 @@ instance instContinuousSMul :
     exact continuous_smulCoord.comp ((continuous_reSubOne.comp continuous_fst).prodMk
       ((continuous_imPart.comp continuous_fst).prodMk (continuous_subRef.comp continuous_snd)))
 
-/-- Two continuous fields of `A_m^k` lie in the same orbit of `G_(k+1)` exactly when a gauge of
-`G_(k+1)` carries the first to the second. -/
+/-- Two continuous fields of $`A_m^k` lie in the same orbit of $`G_{k+1}` exactly when a gauge of
+$`G_{k+1}` carries the first to the second. -/
 theorem orbitRel_iff {x y : SobolevFieldSpace f m k} :
     MulAction.orbitRel (SobolevTopologicalGaugeGroup hs) (SobolevFieldSpace f m k) x y ↔
       ∃ u ∈ sobolevGaugeGroup hs, gaugeTransform u x = y := by
@@ -385,8 +403,8 @@ theorem orbitRel_iff {x y : SobolevFieldSpace f m k} :
     ext1
     simp [hxy]
 
-/-- **The Sobolev moduli space of framed fields is Hausdorff**: for an integer `k ≥ 3`, the
-quotient `A_m^k / G_(k+1)` of the continuous fields of `A_m^k` by the Sobolev gauge group is a
+/-- *The Sobolev moduli space of framed fields is Hausdorff*: for an integer $`k \ge 3`, the
+quotient $`A_m^k / G_{k+1}` of the continuous fields of $`A_m^k` by the Sobolev gauge group is a
 Hausdorff space. -/
 theorem t2Space_quotient (hk : 2 < k) :
     T2Space (MulAction.orbitRel.Quotient (SobolevTopologicalGaugeGroup hs)
@@ -399,9 +417,9 @@ theorem t2Space_quotient (hk : 2 < k) :
 
 /-! ### The vortex orbits -/
 
-/-- **The vortex equation is gauge invariant on `A_m^k`**, for an integer `k ≥ 3`: a field and its
-transform by a gauge of `G_(k+1)` solve the vortex equation at the same points. The gauge is `C²`
-and the field `C¹` by the Sobolev embedding. -/
+/-- *The vortex equation is gauge invariant on $`A_m^k`*, for an integer $`k \ge 3`: a field and its
+transform by a gauge of $`G_{k+1}` solve the vortex equation at the same points. The gauge is $`C^2`
+and the field $`C^1` by the Sobolev embedding. -/
 theorem equation_smul_eq_zero_iff (hk : 3 ≤ k) (u : SobolevTopologicalGaugeGroup hs)
     (x : SobolevFieldSpace f m k) (z : ℂ) : equation ⇑(u • x) z = 0 ↔ equation x z = 0 := by
   have hk' : (3 : ℝ) ≤ k := by exact_mod_cast hk
@@ -413,29 +431,29 @@ theorem equation_smul_eq_zero_iff (hk : 3 ≤ k) (u : SobolevTopologicalGaugeGro
     fun i ↦ (differentiable_euclidean.1 (hx.differentiable one_ne_zero) i).differentiableAt]
 
 variable (f m hs) in
-/-- **The Sobolev moduli space of framed vortices** in the orbit space `A_m^k / G_(k+1)`: the
-orbits of the continuous fields of `A_m^k` solving the vortex equations (`mem_vortexModuli_iff`).
-For `k ≥ 3` an orbit lies in it exactly when each of its fields is a vortex
-(`mk_mem_vortexModuli_iff`). -/
+/-- *The Sobolev moduli space of framed vortices* in the orbit space $`A_m^k / G_{k+1}`: the orbits
+of the continuous fields of $`A_m^k` solving the vortex equations ({forward}`mem_vortexModuli_iff`).
+For $`k \ge 3` an orbit lies in it exactly when each of its fields is a vortex
+({forward}`mk_mem_vortexModuli_iff`). -/
 def vortexModuli :
     Set (MulAction.orbitRel.Quotient (SobolevTopologicalGaugeGroup hs) (SobolevFieldSpace f m k)) :=
   Quotient.mk _ '' {x | ∀ z, equation x z = 0}
 
 /-- An orbit lies in the vortex moduli space exactly when it is the orbit of a continuous field of
-`A_m^k` solving the vortex equations. -/
+$`A_m^k` solving the vortex equations. -/
 theorem mem_vortexModuli_iff
     {q : MulAction.orbitRel.Quotient (SobolevTopologicalGaugeGroup hs) (SobolevFieldSpace f m k)} :
     q ∈ vortexModuli f m hs ↔ ∃ x : SobolevFieldSpace f m k, (∀ z, equation x z = 0) ∧
       Quotient.mk _ x = q :=
   Iff.rfl
 
-/-- The orbit of a continuous vortex of `A_m^k` lies in the vortex moduli space. -/
+/-- The orbit of a continuous vortex of $`A_m^k` lies in the vortex moduli space. -/
 theorem mk_mem_vortexModuli {x : SobolevFieldSpace f m k} (h : ∀ z, equation x z = 0) :
     Quotient.mk _ x ∈ vortexModuli f m hs :=
   mem_vortexModuli_iff.2 ⟨x, h, rfl⟩
 
-/-- For `k ≥ 3`, the orbit of a continuous field of `A_m^k` lies in the vortex moduli space exactly
-when the field solves the vortex equations. -/
+/-- For $`k \ge 3`, the orbit of a continuous field of $`A_m^k` lies in the vortex moduli space
+exactly when the field solves the vortex equations. -/
 @[simp]
 theorem mk_mem_vortexModuli_iff (hk : 3 ≤ k) {x : SobolevFieldSpace f m k} :
     Quotient.mk _ x ∈ vortexModuli f m hs ↔ ∀ z, equation x z = 0 := by

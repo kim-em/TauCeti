@@ -9,19 +9,23 @@ public import TauCeti.Analysis.PDE.Wave.WaveMap.Basic
 import Mathlib.Analysis.InnerProductSpace.Calculus
 import TauCeti.Analysis.Calculus.Gradient
 import TauCeti.Analysis.InnerProductSpace.Calculus
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Wave maps into the sphere
 
-A smooth map `u : I × E → Sᵐ⁻¹` into the unit sphere of `ℝᵐ` is a wave map exactly when
-`Pu = (|∇u|² - |∂ₜu|²) u` (`TauCeti.isWaveMapOn_sphere_iff`). This is the case
-`g(z) = |z|² - 1` of `TauCeti.isWaveMapOn_setOf_eq_zero_iff`, with `∇g(z) = 2z` and
-`D²g(z)(X, Y) = 2⟪X, Y⟫`.
+A smooth map $`u : I \times E \to S^{m-1}` into the unit sphere of $`\mathbb{R}^m` is a wave map
+exactly when $`Pu = (|\nabla u|^2 - |\partial_t u|^2) u`
+({forward}`TauCeti.isWaveMapOn_sphere_iff`). This is the case $`g(z) = |z|^2 - 1` of
+{name}`TauCeti.isWaveMapOn_setOf_eq_zero_iff`, with $`\nabla g(z) = 2z` and
+$`D^2 g(z)(X, Y) = 2\langle X, Y \rangle`.
 
 ## References
 
-* D. Tataru, *The wave maps equation*, Bull. Amer. Math. Soc. 41 (2004), 185–204, p. 187.
-* J. Shatah, M. Struwe, *Geometric Wave Equations*, Courant Lecture Notes 2 (1998), p. 17.
+* D. Tataru, _The wave maps equation_, Bull. Amer. Math. Soc. 41 (2004), 185–204, p. 187.
+* J. Shatah, M. Struwe, _Geometric Wave Equations_, Courant Lecture Notes 2 (1998), p. 17.
 -/
 
 public section
@@ -34,8 +38,8 @@ namespace TauCeti
 variable {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E] [FiniteDimensional ℝ E]
   {m : ℕ}
 
-/-- **Wave maps into the sphere**: a smooth map into the unit sphere of `ℝᵐ` is a wave map exactly
-when `Pu = (|∇u|² - |∂ₜu|²) u`. -/
+/-- *Wave maps into the sphere*: a smooth map into the unit sphere of $`\mathbb{R}^m` is a wave map
+exactly when $`Pu = (|\nabla u|^2 - |\partial_t u|^2) u`. -/
 theorem isWaveMapOn_sphere_iff {I : Set ℝ} (hI : IsOpen I)
     {u : ℝ → E → EuclideanSpace ℝ (Fin m)} (hu : ContDiffOn ℝ ∞ (Function.uncurry u) (I ×ˢ univ))
     (h1 : ∀ t ∈ I, ∀ x, u t x ∈ sphere 0 1) :

@@ -10,83 +10,96 @@ public import TauCeti.Analysis.PDE.Vortex.Gauge.Symbol
 public import TauCeti.Analysis.PDE.Vortex.PrincipalPart
 public import TauCeti.Analysis.PDE.Vortex.Sobolev.Realization
 public import TauCeti.Geometry.Symplectic.AlmostComplex.Lp
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The gauge-fixed vortex operator is complex linear
 
-In the coordinates of `TauCeti.Vortex.equation`, a variation `y = (y₀, y₁, y₂, y₃)` of a plane
-vortex field represents the connection variation `δa = i (y₀ ds + y₁ dt)` and the section variation
-`δα = 2 (y₂ + i y₃)`. Both carry natural complex structures: the Hodge star `⋆` on one-forms, which
-is multiplication by `i` in the complex coordinate `y₀ + i y₁`, and multiplication by `i` on `δα`.
-Together they give the complex structure
+In the coordinates of {name}`TauCeti.Vortex.equation`, a variation $`y = (y_0, y_1, y_2, y_3)` of a
+plane vortex field represents the connection variation $`\delta a = i (y_0\, ds + y_1\, dt)` and the
+section variation $`\delta\alpha = 2 (y_2 + i y_3)`. Both carry natural complex structures: the
+Hodge star $`\star` on one-forms, which is multiplication by $`i` in the complex coordinate
+$`y_0 + i y_1`, and multiplication by $`i` on $`\delta\alpha`. Together they give the complex
+structure
 
-`J (y₀, y₁, y₂, y₃) = (-y₁, y₀, -y₃, y₂)`
+$`J (y_0, y_1, y_2, y_3) = (-y_1, y_0, -y_3, y_2)`
 
-on variations (`TauCeti.Vortex.variationComplexStructure`). The target of the gauge-fixed operator
-`L_x = d₀* ⊕ d₁` (`TauCeti.Vortex.gaugeFixedOperator`) is `ℝ ⊕ ℝ ⊕ ℂ`: the gauge-fixing row, the
-curvature row and the complex row `∂bar_a α`. Its complex structure pairs the first two rows,
-in the complex coordinate `v₁ + i v₀` (curvature plus `i` times gauge), and multiplies the complex
-row by `i`:
+on variations ({forward}`TauCeti.Vortex.variationComplexStructure`). The target of the gauge-fixed
+operator $`L_x = d_0^* \oplus d_1` ({name}`TauCeti.Vortex.gaugeFixedOperator`) is
+$`\mathbb{R} \oplus \mathbb{R} \oplus \mathbb{C}`: the gauge-fixing row, the curvature row and the
+complex row $`\bar\partial_a \alpha`. Its complex structure pairs the first two rows, in the complex
+coordinate $`v_1 + i v_0` (curvature plus $`i` times gauge), and multiplies the complex row by $`i`:
 
-`J' (v₀, v₁, v₂, v₃) = (v₁, -v₀, -v₃, v₂)`
+$`J' (v_0, v_1, v_2, v_3) = (v_1, -v_0, -v_3, v_2)`
 
-(`TauCeti.Vortex.targetComplexStructure`). Both are orthogonal and square to `-1`, so they are
-almost complex structures (`TauCeti.Vortex.variationAlmostComplexStructure`,
-`TauCeti.Vortex.targetAlmostComplexStructure`).
+({forward}`TauCeti.Vortex.targetComplexStructure`). Both are orthogonal and square to $`-1`, so they
+are almost complex structures ({forward}`TauCeti.Vortex.variationAlmostComplexStructure`,
+{forward}`TauCeti.Vortex.targetAlmostComplexStructure`).
 
-At every field `x`, with no equation or regularity assumption, the gauge-fixed operator is complex
-linear for these structures, `L_x (J y) = J' (L_x y)`
-(`TauCeti.Vortex.gaugeFixedOperator_variationComplexStructure`), and so is its formal adjoint,
-`L_x* (J' η) = J (L_x* η)` (`TauCeti.Vortex.gaugeFixedAdjoint_targetComplexStructure`). The same
-holds for its first-order and zeroth-order parts and for both principal symbols. This is the
-complex linearity of the deformation theory of plane vortices behind the complex structure of
-the vortex moduli space `Sym^m ℂ`: the complex row of `L_x` is the linearization of the
-holomorphicity equation `∂bar_a α = 0`, and the pair of real rows is the linearization of the
-(real) moment-map, i.e. curvature, equation and the gauge-fixing equation.
+At every field $`x`, with no equation or regularity assumption, the gauge-fixed operator is complex
+linear for these structures, $`L_x (J y) = J' (L_x y)`
+({forward}`TauCeti.Vortex.gaugeFixedOperator_variationComplexStructure`), and so is its formal
+adjoint, $`L_x^* (J' \eta) = J (L_x^* \eta)`
+({forward}`TauCeti.Vortex.gaugeFixedAdjoint_targetComplexStructure`). The same holds for its
+first-order and zeroth-order parts and for both principal symbols. This is the complex linearity of
+the deformation theory of plane vortices behind the complex structure of the vortex moduli space
+$`\operatorname{Sym}^m \mathbb{C}`: the complex row of $`L_x` is the linearization of the
+holomorphicity equation $`\bar\partial_a \alpha = 0`, and the pair of real rows is the linearization
+of the (real) moment-map, i.e. curvature, equation and the gauge-fixing equation.
 
 Consequences:
 
-* **The kernel is a complex vector space.** The `C²` square-integrable kernel of `L_x`
-  (`TauCeti.Vortex.gaugeFixedKernel`) is preserved by `J`, which restricts to an almost complex
-  structure on the kernel (`TauCeti.Vortex.gaugeFixedKernelAlmostComplexStructure`), making it a
-  complex vector space by `TauCeti.AlmostComplexStructure.complexModule`. Weak solutions
-  of `L_x y = f` are carried to weak solutions of `L_x (J y) = J' f`
-  (`TauCeti.Vortex.integral_inner_variationComplexStructure_gaugeFixedAdjoint_eq_integral_inner`).
-  `J` also preserves the Sobolev fields `H^s(ℂ)⁴`, permuting the coordinates up to sign
-  (`TauCeti.Vortex.variationComplexStructure_comp_mem_sobolevFields`).
-* **The principal-part map is complex linear.** The section variation of `J y` is
-  `δα(J y) = i δα(y)` (`TauCeti.Vortex.sectionValue_variationComplexStructure`), so the principal
-  parts of `δα / α` at the zeros of `α` are multiplied by `i`
-  (`TauCeti.Vortex.principalPart_variationComplexStructure`,
-  `TauCeti.Vortex.principalPartMap_variationComplexStructure`). At a vortex with divisor `D` the
-  principal-part map is injective on the kernel of `L_x`, which has real dimension `2 |D|`
-  (`TauCeti.Vortex.finrank_gaugeFixedKernel_eq_two_mul_card`), so it identifies the kernel with
-  the space `ℂ^|D|` of principal parts, the tangent space of the divisor space `Sym^|D| ℂ` at `D`.
-  By the above, this identification respects the complex structures.
-* **The Sobolev realization is complex linear.** On `H¹(ℂ)⁴`, `J` acts by the same signed
+* *The kernel is a complex vector space.* The $`C^2` square-integrable kernel of $`L_x`
+  ({name}`TauCeti.Vortex.gaugeFixedKernel`) is preserved by $`J`, which restricts to an almost
+  complex structure on the kernel
+  ({forward}`TauCeti.Vortex.gaugeFixedKernelAlmostComplexStructure`), making it a complex vector
+  space by
+  {name (scope := "TauCeti.Geometry.Symplectic.Complex.Module.Basic")}`TauCeti.AlmostComplexStructure.complexModule`.
+  Weak solutions of $`L_x y = f` are carried to weak solutions of $`L_x (J y) = J' f`
+  ({forward}`TauCeti.Vortex.integral_inner_variationComplexStructure_gaugeFixedAdjoint_eq_integral_inner`).
+  $`J` also preserves the Sobolev fields $`H^s(\mathbb{C})^4`, permuting the coordinates up to sign
+  ({forward}`TauCeti.Vortex.variationComplexStructure_comp_mem_sobolevFields`).
+* *The principal-part map is complex linear.* The section variation of $`J y` is
+  $`\delta\alpha(J y) = i\, \delta\alpha(y)`
+  ({forward}`TauCeti.Vortex.sectionValue_variationComplexStructure`), so the principal parts of
+  $`\delta\alpha / \alpha` at the zeros of $`\alpha` are multiplied by $`i`
+  ({forward}`TauCeti.Vortex.principalPart_variationComplexStructure`,
+  {forward}`TauCeti.Vortex.principalPartMap_variationComplexStructure`). At a vortex with divisor
+  $`D` the principal-part map is injective on the kernel of $`L_x`, which has real dimension
+  $`2 |D|`
+  ({name (scope := "TauCeti.Analysis.PDE.Vortex.Kernel.Dimension")}`TauCeti.Vortex.finrank_gaugeFixedKernel_eq_two_mul_card`),
+  so it identifies the kernel with the space $`\mathbb{C}^{|D|}` of principal parts, the tangent
+  space of the divisor space $`\operatorname{Sym}^{|D|} \mathbb{C}` at $`D`. By the above, this
+  identification respects the complex structures.
+* *The Sobolev realization is complex linear.* On $`H^1(\mathbb{C})^4`, $`J` acts by the same signed
   permutation of coordinates, an almost complex structure
-  (`TauCeti.Vortex.sobolevVariationAlmostComplexStructure`) whose `L²` values are `J` applied
-  pointwise (`TauCeti.Vortex.sobolevFieldValues_sobolevVariationAlmostComplexStructure`), and the
-  realization `TauCeti.Vortex.sobolevGaugeFixedOperator a : H¹(ℂ)⁴ → L²(ℂ; ℝ⁴)` intertwines it with
-  `J'` (`TauCeti.Vortex.sobolevGaugeFixedOperator_sobolevVariationAlmostComplexStructure`), which
-  acts pointwise on `L²(ℂ; ℝ⁴)` as an almost complex structure
-  (`TauCeti.Vortex.lpTargetAlmostComplexStructure`), so the realization is a complex-linear map
-  (`TauCeti.Vortex.isComplexLinearMap_sobolevGaugeFixedOperator`). Both almost complex structures
-  are continuous (`TauCeti.Vortex.continuous_sobolevVariationAlmostComplexStructure`,
-  `TauCeti.Vortex.continuous_lpTargetAlmostComplexStructure`). In particular its kernel is
-  preserved by `J`
-  (`TauCeti.Vortex.sobolevVariationAlmostComplexStructure_mem_ker_sobolevGaugeFixedOperator`), and
-  `J` restricts to an almost complex structure on that kernel
-  (`TauCeti.Vortex.sobolevGaugeFixedKernelAlmostComplexStructure`).
+  ({forward}`TauCeti.Vortex.sobolevVariationAlmostComplexStructure`) whose $`L^2` values are $`J`
+  applied pointwise
+  ({forward}`TauCeti.Vortex.sobolevFieldValues_sobolevVariationAlmostComplexStructure`), and the
+  realization {name}`TauCeti.Vortex.sobolevGaugeFixedOperator`
+  $`a \colon H^1(\mathbb{C})^4 \to L^2(\mathbb{C}; \mathbb{R}^4)` intertwines it with $`J'`
+  ({forward}`TauCeti.Vortex.sobolevGaugeFixedOperator_sobolevVariationAlmostComplexStructure`),
+  which acts pointwise on $`L^2(\mathbb{C}; \mathbb{R}^4)` as an almost complex structure
+  ({forward}`TauCeti.Vortex.lpTargetAlmostComplexStructure`), so the realization is a complex-linear
+  map ({forward}`TauCeti.Vortex.isComplexLinearMap_sobolevGaugeFixedOperator`). Both almost complex
+  structures are continuous
+  ({forward}`TauCeti.Vortex.continuous_sobolevVariationAlmostComplexStructure`,
+  {forward}`TauCeti.Vortex.continuous_lpTargetAlmostComplexStructure`). In particular its kernel is
+  preserved by $`J`
+  ({forward}`TauCeti.Vortex.sobolevVariationAlmostComplexStructure_mem_ker_sobolevGaugeFixedOperator`),
+  and $`J` restricts to an almost complex structure on that kernel
+  ({forward}`TauCeti.Vortex.sobolevGaugeFixedKernelAlmostComplexStructure`).
 
 These are the inputs for orienting the determinant line of the vortex deformation operator by
 the complex orientation of its kernel.
 
 ## References
 
-* A. Jaffe and C. H. Taubes, *Vortices and Monopoles*, Progress in Physics 2, Birkhäuser, 1980,
+* A. Jaffe and C. H. Taubes, _Vortices and Monopoles_, Progress in Physics 2, Birkhäuser, 1980,
   Chapter III.
-* T. M. Samols, *Vortex scattering*, Comm. Math. Phys. 145 (1992), 149–179.
+* T. M. Samols, _Vortex scattering_, Comm. Math. Phys. 145 (1992), 149–179.
 -/
 
 public section
@@ -100,9 +113,9 @@ open scoped ENNReal InnerProductSpace RealInnerProductSpace
 
 /-! ### The complex structures on variations and on the target -/
 
-/-- The complex structure `J (y₀, y₁, y₂, y₃) = (-y₁, y₀, -y₃, y₂)` on variations of plane vortex
-fields: the Hodge star on the connection variation `i (y₀ ds + y₁ dt)` and multiplication by `i`
-on the section variation `2 (y₂ + i y₃)`. -/
+/-- The complex structure $`J (y_0, y_1, y_2, y_3) = (-y_1, y_0, -y_3, y_2)` on variations of plane
+vortex fields: the Hodge star on the connection variation $`i (y_0\, ds + y_1\, dt)` and
+multiplication by $`i` on the section variation $`2 (y_2 + i y_3)`. -/
 def variationComplexStructure : EuclideanSpace ℝ (Fin 4) ≃ₗᵢ[ℝ] EuclideanSpace ℝ (Fin 4) where
   toFun v := !₂[-v 1, v 0, -v 3, v 2]
   invFun v := !₂[v 1, -v 0, v 3, -v 2]
@@ -116,9 +129,10 @@ def variationComplexStructure : EuclideanSpace ℝ (Fin 4) ≃ₗᵢ[ℝ] Euclid
     simp
     ring
 
-/-- The complex structure `J' (v₀, v₁, v₂, v₃) = (v₁, -v₀, -v₃, v₂)` on the target `ℝ ⊕ ℝ ⊕ ℂ` of
-the gauge-fixed operator: multiplication by `i` in the complex coordinate `v₁ + i v₀` of the
-curvature and gauge-fixing rows, and on the complex row `v₂ + i v₃`. -/
+/-- The complex structure $`J' (v_0, v_1, v_2, v_3) = (v_1, -v_0, -v_3, v_2)` on the target
+$`\mathbb{R} \oplus \mathbb{R} \oplus \mathbb{C}` of the gauge-fixed operator: multiplication by
+$`i` in the complex coordinate $`v_1 + i v_0` of the curvature and gauge-fixing rows, and on the
+complex row $`v_2 + i v_3`. -/
 def targetComplexStructure : EuclideanSpace ℝ (Fin 4) ≃ₗᵢ[ℝ] EuclideanSpace ℝ (Fin 4) where
   toFun v := !₂[v 1, -v 0, -v 3, v 2]
   invFun v := !₂[-v 1, v 0, v 3, -v 2]
@@ -132,7 +146,7 @@ def targetComplexStructure : EuclideanSpace ℝ (Fin 4) ≃ₗᵢ[ℝ] Euclidean
     simp
     ring
 
-/-- The coordinates of `J v`. -/
+/-- The coordinates of $`J v`. -/
 theorem variationComplexStructure_apply (v : EuclideanSpace ℝ (Fin 4)) :
     variationComplexStructure v = !₂[-v 1, v 0, -v 3, v 2] :=
   (rfl)
@@ -149,7 +163,7 @@ theorem variationComplexStructure_apply (v : EuclideanSpace ℝ (Fin 4)) :
 @[simp] theorem variationComplexStructure_apply_three (v : EuclideanSpace ℝ (Fin 4)) :
     variationComplexStructure v 3 = v 2 := (rfl)
 
-/-- The coordinates of `J' v`. -/
+/-- The coordinates of $`J' v`. -/
 theorem targetComplexStructure_apply (v : EuclideanSpace ℝ (Fin 4)) :
     targetComplexStructure v = !₂[v 1, -v 0, -v 3, v 2] :=
   (rfl)
@@ -166,97 +180,100 @@ theorem targetComplexStructure_apply (v : EuclideanSpace ℝ (Fin 4)) :
 @[simp] theorem targetComplexStructure_apply_three (v : EuclideanSpace ℝ (Fin 4)) :
     targetComplexStructure v 3 = v 2 := (rfl)
 
-/-- `J` as an almost complex structure on `ℝ⁴`, for the `TauCeti.AlmostComplexStructure` API
-(for instance the complex vector space structure `TauCeti.AlmostComplexStructure.complexModule`).
+/-- $`J` as an almost complex structure on $`\mathbb{R}^4`, for the
+{name}`TauCeti.AlmostComplexStructure` API (for instance the complex vector space structure
+{name (scope := "TauCeti.Geometry.Symplectic.Complex.Module.Basic")}`TauCeti.AlmostComplexStructure.complexModule`).
 -/
 def variationAlmostComplexStructure : AlmostComplexStructure (EuclideanSpace ℝ (Fin 4)) where
   toLinearMap := variationComplexStructure.toLinearEquiv.toLinearMap
   square_neg := LinearMap.ext fun v ↦ by ext i; fin_cases i <;> simp
 
-/-- `J'` as an almost complex structure on `ℝ⁴`, for the `TauCeti.AlmostComplexStructure` API
-(for instance the complex vector space structure `TauCeti.AlmostComplexStructure.complexModule`).
+/-- $`J'` as an almost complex structure on $`\mathbb{R}^4`, for the
+{name}`TauCeti.AlmostComplexStructure` API (for instance the complex vector space structure
+{name (scope := "TauCeti.Geometry.Symplectic.Complex.Module.Basic")}`TauCeti.AlmostComplexStructure.complexModule`).
 -/
 def targetAlmostComplexStructure : AlmostComplexStructure (EuclideanSpace ℝ (Fin 4)) where
   toLinearMap := targetComplexStructure.toLinearEquiv.toLinearMap
   square_neg := LinearMap.ext fun v ↦ by ext i; fin_cases i <;> simp
 
-/-- The almost complex structure `variationAlmostComplexStructure` acts by `J`. -/
+/-- The almost complex structure {name}`variationAlmostComplexStructure` acts by $`J`. -/
 @[simp]
 theorem variationAlmostComplexStructure_apply (v : EuclideanSpace ℝ (Fin 4)) :
     variationAlmostComplexStructure v = variationComplexStructure v :=
   (rfl)
 
-/-- The almost complex structure `targetAlmostComplexStructure` acts by `J'`. -/
+/-- The almost complex structure {name}`targetAlmostComplexStructure` acts by $`J'`. -/
 @[simp]
 theorem targetAlmostComplexStructure_apply (v : EuclideanSpace ℝ (Fin 4)) :
     targetAlmostComplexStructure v = targetComplexStructure v :=
   (rfl)
 
-/-- `J` is a complex structure: `J (J v) = -v`. -/
+/-- $`J` is a complex structure: $`J (J v) = -v`. -/
 @[simp]
 theorem variationComplexStructure_variationComplexStructure (v : EuclideanSpace ℝ (Fin 4)) :
     variationComplexStructure (variationComplexStructure v) = -v :=
   variationAlmostComplexStructure.apply_apply v
 
-/-- `J'` is a complex structure: `J' (J' v) = -v`. -/
+/-- $`J'` is a complex structure: $`J' (J' v) = -v`. -/
 @[simp]
 theorem targetComplexStructure_targetComplexStructure (v : EuclideanSpace ℝ (Fin 4)) :
     targetComplexStructure (targetComplexStructure v) = -v :=
   targetAlmostComplexStructure.apply_apply v
 
-/-- The inverse of `J` is `-J`. -/
+/-- The inverse of $`J` is $`-J`. -/
 @[simp]
 theorem variationComplexStructure_symm_apply (v : EuclideanSpace ℝ (Fin 4)) :
     variationComplexStructure.symm v = -variationComplexStructure v :=
   variationComplexStructure.symm_apply_eq.2 (by simp)
 
-/-- The inverse of `J'` is `-J'`. -/
+/-- The inverse of $`J'` is $`-J'`. -/
 @[simp]
 theorem targetComplexStructure_symm_apply (v : EuclideanSpace ℝ (Fin 4)) :
     targetComplexStructure.symm v = -targetComplexStructure v :=
   targetComplexStructure.symm_apply_eq.2 (by simp)
 
-/-- `J` is skew-adjoint: `⟪J v, w⟫ = -⟪v, J w⟫`. -/
+/-- $`J` is skew-adjoint: $`\langle J v, w \rangle = -\langle v, J w \rangle`. -/
 theorem inner_variationComplexStructure_left (v w : EuclideanSpace ℝ (Fin 4)) :
     ⟪variationComplexStructure v, w⟫ = -⟪v, variationComplexStructure w⟫ := by
   simp only [variationComplexStructure_apply, PiLp.inner_apply, Fin.sum_univ_four]
   simp
   ring
 
-/-- `J'` is skew-adjoint: `⟪J' v, w⟫ = -⟪v, J' w⟫`. -/
+/-- $`J'` is skew-adjoint: $`\langle J' v, w \rangle = -\langle v, J' w \rangle`. -/
 theorem inner_targetComplexStructure_left (v w : EuclideanSpace ℝ (Fin 4)) :
     ⟪targetComplexStructure v, w⟫ = -⟪v, targetComplexStructure w⟫ := by
   simp only [targetComplexStructure_apply, PiLp.inner_apply, Fin.sum_univ_four]
   simp
   ring
 
-/-- `J v` is orthogonal to `v`, as `J` is skew-adjoint. -/
+/-- $`J v` is orthogonal to {lean}`v`, as $`J` is skew-adjoint. -/
 theorem inner_variationComplexStructure_self (v : EuclideanSpace ℝ (Fin 4)) :
     ⟪v, variationComplexStructure v⟫ = 0 := by
   have h := inner_variationComplexStructure_left v v
   rw [real_inner_comm] at h
   linarith
 
-/-- `J' v` is orthogonal to `v`, as `J'` is skew-adjoint. -/
+/-- $`J' v` is orthogonal to {lean}`v`, as $`J'` is skew-adjoint. -/
 theorem inner_targetComplexStructure_self (v : EuclideanSpace ℝ (Fin 4)) :
     ⟪v, targetComplexStructure v⟫ = 0 := by
   have h := inner_targetComplexStructure_left v v
   rw [real_inner_comm] at h
   linarith
 
-/-- The pairing `⟪v, J w⟫` is alternating, as `J` is skew-adjoint. -/
+/-- The pairing $`\langle v, J w \rangle` is alternating, as $`J` is skew-adjoint. -/
 theorem isAlt_compl₂_variationComplexStructure :
     ((innerₗ (EuclideanSpace ℝ (Fin 4))).compl₂
       variationComplexStructure.toLinearEquiv.toLinearMap).IsAlt :=
   inner_variationComplexStructure_self
 
-/-- The pairing `⟪v, J' w⟫` is alternating, as `J'` is skew-adjoint. -/
+/-- The pairing $`\langle v, J' w \rangle` is alternating, as $`J'` is skew-adjoint. -/
 theorem isAlt_compl₂_targetComplexStructure :
     ((innerₗ (EuclideanSpace ℝ (Fin 4))).compl₂
       targetComplexStructure.toLinearEquiv.toLinearMap).IsAlt :=
   inner_targetComplexStructure_self
 
-/-- **`J` multiplies the section variation by `i`**: `δα (J y) = i δα (y)`. -/
+/-- *$`J` multiplies the section variation by $`i`*: $`\delta\alpha (J y) = i\, \delta\alpha (y)`.
+-/
 @[simp]
 theorem sectionValue_variationComplexStructure (y : ℂ → EuclideanSpace ℝ (Fin 4)) (z : ℂ) :
     sectionValue (fun w ↦ variationComplexStructure (y w)) z = I * sectionValue y z := by
@@ -266,23 +283,23 @@ theorem sectionValue_variationComplexStructure (y : ℂ → EuclideanSpace ℝ (
 
 /-! ### Complex linearity of the gauge-fixed operator -/
 
-/-- **The first-order part of `L_x` is complex linear.** On the gradients `g` of the coordinates
-of a variation, `J` acts by `(g₀, g₁, g₂, g₃) ↦ (-g₁, g₀, -g₃, g₂)`, and the first-order part
-intertwines this with `J'`. -/
+/-- *The first-order part of $`L_x` is complex linear.* On the gradients {lean}`g` of the
+coordinates of a variation, $`J` acts by $`(g_0, g_1, g_2, g_3) \mapsto (-g_1, g_0, -g_3, g_2)`, and
+the first-order part intertwines this with $`J'`. -/
 theorem gaugeFixedFirstOrder_eq_targetComplexStructure (g : Fin 4 → ℂ) :
     gaugeFixedFirstOrder ![-g 1, g 0, -g 3, g 2] =
       targetComplexStructure (gaugeFixedFirstOrder g) := by
   ext i; fin_cases i <;> simp [inner_neg_left] <;> ring
 
-/-- **The zeroth-order part of `L_x` is complex linear**: for every field value `w`,
-`Z(w) (J v) = J' (Z(w) v)`. -/
+/-- *The zeroth-order part of $`L_x` is complex linear*: for every field value {lean}`w`,
+$`Z(w) (J v) = J' (Z(w) v)`. -/
 theorem gaugeFixedZerothOrder_variationComplexStructure (w v : EuclideanSpace ℝ (Fin 4)) :
     gaugeFixedZerothOrder w (variationComplexStructure v) =
       targetComplexStructure (gaugeFixedZerothOrder w v) := by
   ext i; fin_cases i <;> simp [gaugeFixedZerothOrderMatrix, Fin.sum_univ_four] <;> ring
 
-/-- **The gauge-fixed vortex operator is complex linear.** At every field `x`,
-`L_x (J y) = J' (L_x y)`. No regularity of `x` or `y` and no equation is assumed. -/
+/-- *The gauge-fixed vortex operator is complex linear.* At every field {lean}`x`,
+$`L_x (J y) = J' (L_x y)`. No regularity of {lean}`x` or {lean}`y` and no equation is assumed. -/
 theorem gaugeFixedOperator_variationComplexStructure (x y : ℂ → EuclideanSpace ℝ (Fin 4))
     (z : ℂ) :
     gaugeFixedOperator x (fun w ↦ variationComplexStructure (y w)) z =
@@ -290,21 +307,22 @@ theorem gaugeFixedOperator_variationComplexStructure (x y : ℂ → EuclideanSpa
   ext i; fin_cases i <;> simp [linearizedEquation_apply_zero, linearizedEquation_apply_one,
     linearizedEquation_apply_two] <;> ring
 
-/-- **The formal adjoint of the gauge-fixed vortex operator is complex linear.** At every field
-`x`, `L_x* (J' η) = J (L_x* η)`. -/
+/-- *The formal adjoint of the gauge-fixed vortex operator is complex linear.* At every field
+{lean}`x`, $`L_x^* (J' \eta) = J (L_x^* \eta)`. -/
 theorem gaugeFixedAdjoint_targetComplexStructure (x η : ℂ → EuclideanSpace ℝ (Fin 4)) (z : ℂ) :
     gaugeFixedAdjoint x (fun w ↦ targetComplexStructure (η w)) z =
       variationComplexStructure (gaugeFixedAdjoint x η z) := by
   ext i; fin_cases i <;> simp <;> ring
 
-/-- **The principal symbol of `L_x` is complex linear**: `σ(d) (J v) = J' (σ(d) v)`. -/
+/-- *The principal symbol of $`L_x` is complex linear*: $`\sigma(d) (J v) = J' (\sigma(d) v)`. -/
 theorem gaugeFixedOperatorSymbol_variationComplexStructure (d : ℂ →L[ℝ] ℝ)
     (v : EuclideanSpace ℝ (Fin 4)) :
     gaugeFixedOperatorSymbol d (variationComplexStructure v) =
       targetComplexStructure (gaugeFixedOperatorSymbol d v) := by
   ext i; fin_cases i <;> simp [gaugeFixedOperatorSymbol_def] <;> ring
 
-/-- **The principal symbol of `L_x*` is complex linear**: `σ*(d) (J' v) = J (σ*(d) v)`. -/
+/-- *The principal symbol of $`L_x^*` is complex linear*:
+$`\sigma\cdot(d)(J'(v)) = J(\sigma\cdot(d)(v))`. -/
 theorem gaugeFixedAdjointSymbol_targetComplexStructure (d : ℂ →L[ℝ] ℝ)
     (v : EuclideanSpace ℝ (Fin 4)) :
     gaugeFixedAdjointSymbol d (targetComplexStructure v) =
@@ -313,8 +331,8 @@ theorem gaugeFixedAdjointSymbol_targetComplexStructure (d : ℂ →L[ℝ] ℝ)
 
 /-! ### Weak solutions and the kernel -/
 
-/-- Pairing `J u` with `L_x* η` is pairing `u` with `-L_x* (J' η)`, pointwise and hence after
-integration. -/
+/-- Pairing $`J u` with $`L_x^* \eta` is pairing {lean}`u` with $`-L_x^* (J' \eta)`, pointwise and
+hence after integration. -/
 theorem integral_inner_variationComplexStructure_gaugeFixedAdjoint_eq_neg_integral
     (x u η : ℂ → EuclideanSpace ℝ (Fin 4)) :
     ∫ z, ⟪variationComplexStructure (u z), gaugeFixedAdjoint x η z⟫ =
@@ -323,8 +341,8 @@ theorem integral_inner_variationComplexStructure_gaugeFixedAdjoint_eq_neg_integr
   congr 1 with z
   rw [inner_variationComplexStructure_left, gaugeFixedAdjoint_targetComplexStructure]
 
-/-- **`J` carries weak solutions to weak solutions.** If `y` solves `L_x y = f` weakly against
-`Cⁿ` compactly supported test fields, then `J y` solves `L_x (J y) = J' f` weakly. -/
+/-- *$`J` carries weak solutions to weak solutions.* If {lean}`y` solves $`L_x y = f` weakly against
+$`C^n` compactly supported test fields, then $`J y` solves $`L_x (J y) = J' f` weakly. -/
 theorem integral_inner_variationComplexStructure_gaugeFixedAdjoint_eq_integral_inner
     {x y f : ℂ → EuclideanSpace ℝ (Fin 4)} {n : WithTop ℕ∞}
     (hweak : ∀ η : ℂ → EuclideanSpace ℝ (Fin 4), ContDiff ℝ n η → HasCompactSupport η →
@@ -341,7 +359,7 @@ theorem integral_inner_variationComplexStructure_gaugeFixedAdjoint_eq_integral_i
   congr 1 with z
   rw [inner_targetComplexStructure_left]
 
-/-- **The kernel of `L_x` is preserved by `J`.** -/
+/-- *The kernel of $`L_x` is preserved by $`J`.* -/
 theorem variationComplexStructure_comp_mem_gaugeFixedKernel {x y : ℂ → EuclideanSpace ℝ (Fin 4)}
     (hy : y ∈ gaugeFixedKernel x) :
     (fun w ↦ variationComplexStructure (y w)) ∈ gaugeFixedKernel x := by
@@ -351,7 +369,7 @@ theorem variationComplexStructure_comp_mem_gaugeFixedKernel {x y : ℂ → Eucli
     fun z ↦ ?_⟩
   rw [gaugeFixedOperator_variationComplexStructure, hyk, map_zero]
 
-/-- `J` preserves the Sobolev fields: it permutes the coordinates of a variation up to sign. -/
+/-- $`J` preserves the Sobolev fields: it permutes the coordinates of a variation up to sign. -/
 theorem variationComplexStructure_comp_mem_sobolevFields {s : ℝ}
     {y : ℂ → EuclideanSpace ℝ (Fin 4)} (hy : y ∈ sobolevFields s) :
     (fun z ↦ variationComplexStructure (y z)) ∈ sobolevFields s := by
@@ -367,9 +385,10 @@ theorem variationComplexStructure_comp_mem_sobolevFields {s : ℝ}
     simp
   · simpa using hy' 2
 
-/-- **The complex structure of the kernel of `L_x`.** The restriction of `J` to the `C²`
+/-- *The complex structure of the kernel of $`L_x`.* The restriction of $`J` to the $`C^2`
 square-integrable kernel of the gauge-fixed operator, an almost complex structure; through
-`TauCeti.AlmostComplexStructure.complexModule` it makes the kernel a complex vector space. -/
+{name (scope := "TauCeti.Geometry.Symplectic.Complex.Module.Basic")}`TauCeti.AlmostComplexStructure.complexModule`
+it makes the kernel a complex vector space. -/
 def gaugeFixedKernelAlmostComplexStructure (x : ℂ → EuclideanSpace ℝ (Fin 4)) :
     AlmostComplexStructure (gaugeFixedKernel x) where
   toLinearMap := (variationComplexStructure.toLinearEquiv.toLinearMap.compLeft ℂ).restrict
@@ -377,7 +396,7 @@ def gaugeFixedKernelAlmostComplexStructure (x : ℂ → EuclideanSpace ℝ (Fin 
   square_neg := LinearMap.ext fun y ↦ Subtype.ext <| funext fun z ↦
     variationComplexStructure_variationComplexStructure ((y : ℂ → EuclideanSpace ℝ (Fin 4)) z)
 
-/-- The complex structure of the kernel acts by `J` pointwise. -/
+/-- The complex structure of the kernel acts by $`J` pointwise. -/
 @[simp]
 theorem coe_gaugeFixedKernelAlmostComplexStructure_apply (x : ℂ → EuclideanSpace ℝ (Fin 4))
     (y : gaugeFixedKernel x) (z : ℂ) :
@@ -391,10 +410,10 @@ section PrincipalPart
 
 variable {x y : ℂ → EuclideanSpace ℝ (Fin 4)}
 
-/-- **The principal parts of `J y` are `i` times those of `y`.** If the section variation of `y`
-decomposes as `δα = α G + e^ν H` with `G` continuous and `H` entire, then below the zero
-multiplicity of `α` the principal-part data of `J y` are `i` times those of `y`, since
-`δα (J y) = α (i G) + e^ν (i H)`. -/
+/-- *The principal parts of $`J y` are $`i` times those of {lean}`y`.* If the section variation of
+{lean}`y` decomposes as $`\delta\alpha = \alpha G + e^\nu H` with {lean}`G` continuous and {lean}`H`
+entire, then below the zero multiplicity of $`\alpha` the principal-part data of $`J y` are $`i`
+times those of {lean}`y`, since $`\delta\alpha (J y) = \alpha (i G) + e^\nu (i H)`. -/
 theorem principalPart_variationComplexStructure {n : ℂ → ℕ}
     (hα : IsZeroMultiplicity (sectionValue x) n) {ν G H : ℂ → ℂ} (hν : Continuous ν)
     (hG : Continuous G) (hH : Differentiable ℂ H)
@@ -405,9 +424,9 @@ theorem principalPart_variationComplexStructure {n : ℂ → ℕ}
   principalPart_eq_mul_of_sectionValue_eq_mul hα hν hG hH hy I
     (sectionValue_variationComplexStructure y) hj
 
-/-- **The principal-part map is complex linear.** On a real vector space `V` of variations whose
-section variations decompose as `δα = α G + e^ν H`, the principal-part map sends `J y` to `i`
-times the principal parts of `y`, whenever `J y` lies in `V` as well. -/
+/-- *The principal-part map is complex linear.* On a real vector space {lean}`V` of variations whose
+section variations decompose as $`\delta\alpha = \alpha G + e^\nu H`, the principal-part map sends
+$`J y` to $`i` times the principal parts of {lean}`y`, whenever $`J y` lies in {lean}`V` as well. -/
 theorem principalPartMap_variationComplexStructure {D : Multiset ℂ}
     (hα : IsZeroMultiplicity (sectionValue x) fun z ↦ Multiset.count z D) {ν : ℂ → ℂ}
     (hν : Continuous ν) {V : Submodule ℝ (ℂ → EuclideanSpace ℝ (Fin 4))}
@@ -428,15 +447,16 @@ section Sobolev
 
 local notation "μ⊤" => Measure.restrict (volume : Measure ℂ) ((⊤ : Opens ℂ) : Set ℂ)
 
-/-- The almost complex structure `J` on `H¹(ℂ)⁴`, the domain of `sobolevGaugeFixedOperator`: the
-signed permutation `(y₀, y₁, y₂, y₃) ↦ (-y₁, y₀, -y₃, y₂)` of the four coordinates. -/
+/-- The almost complex structure $`J` on $`H^1(\mathbb{C})^4`, the domain of
+{name}`sobolevGaugeFixedOperator`: the signed permutation
+$`(y_0, y_1, y_2, y_3) \mapsto (-y_1, y_0, -y_3, y_2)` of the four coordinates. -/
 def sobolevVariationAlmostComplexStructure :
     AlmostComplexStructure (Fin 4 → W1p (volume : Measure ℂ) ⊤ 2) where
   toLinearMap := LinearMap.pi (R := ℝ) (φ := fun _ : Fin 4 ↦ W1p (volume : Measure ℂ) ⊤ 2)
     ![-LinearMap.proj 1, LinearMap.proj 0, -LinearMap.proj 3, LinearMap.proj 2]
   square_neg := LinearMap.ext fun y ↦ by funext j; fin_cases j <;> simp
 
-/-- The coordinates of `J y` in `H¹(ℂ)⁴`. -/
+/-- The coordinates of $`J y` in $`H^1(\mathbb{C})^4`. -/
 theorem sobolevVariationAlmostComplexStructure_apply (y : Fin 4 → W1p (volume : Measure ℂ) ⊤ 2) :
     sobolevVariationAlmostComplexStructure y = ![-y 1, y 0, -y 3, y 2] := by
   funext j; fin_cases j <;> rfl
@@ -459,8 +479,8 @@ theorem sobolevVariationAlmostComplexStructure_apply (y : Fin 4 → W1p (volume 
     (y : Fin 4 → W1p (volume : Measure ℂ) ⊤ 2) : sobolevVariationAlmostComplexStructure y 3 = y 2 :=
   (rfl)
 
-/-- The values of `J y`, for `y ∈ H¹(ℂ)⁴`, are almost everywhere `J` applied to the values of
-`y`. -/
+/-- The values of $`J y`, for $`y \in H^1(\mathbb{C})^4`, are almost everywhere $`J` applied to the
+values of {lean}`y`. -/
 theorem values_sobolevVariationAlmostComplexStructure_ae
     (y : Fin 4 → W1p (volume : Measure ℂ) ⊤ 2) :
     (fun z ↦ (WithLp.toLp 2 fun j ↦ W1p.value (sobolevVariationAlmostComplexStructure y j) z :
@@ -470,7 +490,8 @@ theorem values_sobolevVariationAlmostComplexStructure_ae
   ext j
   fin_cases j <;> simp [h₁, h₃, -map_neg]
 
-/-- The `L²` values of `J y`, for `y ∈ H¹(ℂ)⁴`, are `J` applied pointwise to the values of `y`. -/
+/-- The $`L^2` values of $`J y`, for $`y \in H^1(\mathbb{C})^4`, are $`J` applied pointwise to the
+values of {lean}`y`. -/
 theorem sobolevFieldValues_sobolevVariationAlmostComplexStructure
     (y : Fin 4 → W1p (volume : Measure ℂ) ⊤ 2) :
     sobolevFieldValues (sobolevVariationAlmostComplexStructure y) =
@@ -485,15 +506,16 @@ theorem sobolevFieldValues_sobolevVariationAlmostComplexStructure
   rw [h₁, h₃, h₂, h₄]
   simp
 
-/-- The almost complex structure `J` on `H¹(ℂ)⁴` is continuous. -/
+/-- The almost complex structure $`J` on $`H^1(\mathbb{C})^4` is continuous. -/
 theorem continuous_sobolevVariationAlmostComplexStructure :
     Continuous sobolevVariationAlmostComplexStructure := by
   rw [show ⇑sobolevVariationAlmostComplexStructure = fun y ↦ ![-y 1, y 0, -y 3, y 2] from
     funext sobolevVariationAlmostComplexStructure_apply]
   fun_prop
 
-/-- **The Sobolev realization of `L_x` is complex linear.** For every `L∞` coefficient class `a`,
-the realization `H¹(ℂ)⁴ → L²(ℂ; ℝ⁴)` sends `J y` to `J' (L_a y)`. -/
+/-- *The Sobolev realization of $`L_x` is complex linear.* For every $`L^\infty` coefficient class
+{lean}`a`, the realization $`H^1(\mathbb{C})^4 \to L^2(\mathbb{C}; \mathbb{R}^4)` sends $`J y` to
+$`J' (L_a y)`. -/
 theorem sobolevGaugeFixedOperator_sobolevVariationAlmostComplexStructure
     (a : Lp (EuclideanSpace ℝ (Fin 4)) ∞ μ⊤) (y : Fin 4 → W1p (volume : Measure ℂ) ⊤ 2) :
     sobolevGaugeFixedOperator a (sobolevVariationAlmostComplexStructure y) =
@@ -517,7 +539,7 @@ theorem sobolevGaugeFixedOperator_sobolevVariationAlmostComplexStructure
     gaugeFixedZerothOrder_variationComplexStructure]
   simp
 
-/-- **The kernel of the Sobolev realization is preserved by `J`.** -/
+/-- *The kernel of the Sobolev realization is preserved by $`J`.* -/
 theorem sobolevVariationAlmostComplexStructure_mem_ker_sobolevGaugeFixedOperator
     {a : Lp (EuclideanSpace ℝ (Fin 4)) ∞ μ⊤} {y : Fin 4 → W1p (volume : Measure ℂ) ⊤ 2}
     (hy : y ∈ (sobolevGaugeFixedOperator a).ker) :
@@ -527,53 +549,57 @@ theorem sobolevVariationAlmostComplexStructure_mem_ker_sobolevGaugeFixedOperator
   exact (targetComplexStructure.toContinuousLinearEquiv.toContinuousLinearMap.compLpₗ (p := 2)
     (μ := μ⊤)).map_zero
 
-/-- **The complex structure of the kernel of the Sobolev realization.** The restriction of `J` to
-the kernel of `sobolevGaugeFixedOperator a`, an almost complex structure; through
-`TauCeti.AlmostComplexStructure.complexModule` it makes the kernel a complex vector space. -/
+/-- *The complex structure of the kernel of the Sobolev realization.* The restriction of $`J` to the
+kernel of {lean}`sobolevGaugeFixedOperator a`, an almost complex structure; through
+{name (scope := "TauCeti.Geometry.Symplectic.Complex.Module.Basic")}`TauCeti.AlmostComplexStructure.complexModule`
+it makes the kernel a complex vector space. -/
 def sobolevGaugeFixedKernelAlmostComplexStructure (a : Lp (EuclideanSpace ℝ (Fin 4)) ∞ μ⊤) :
     AlmostComplexStructure (sobolevGaugeFixedOperator a).ker :=
   sobolevVariationAlmostComplexStructure.restrict _ fun _ ↦
     sobolevVariationAlmostComplexStructure_mem_ker_sobolevGaugeFixedOperator
 
-/-- The complex structure of the kernel of the Sobolev realization acts by `J`. This is not a
-`simp` lemma: the carrier of the kernel mentions `((⊤ : Opens ℂ) : Set ℂ)`, which `simp` rewrites
-to `Set.univ` inside the type, so the left-hand side is not in `simp` normal form. -/
+/-- The complex structure of the kernel of the Sobolev realization acts by $`J`. This is not a
+{tactic}`simp` lemma: the carrier of the kernel mentions {lean}`((⊤ : Opens ℂ) : Set ℂ)`, which
+{tactic}`simp` rewrites to {name}`Set.univ` inside the type, so the left-hand side is not in
+{tactic}`simp` normal form. -/
 theorem coe_sobolevGaugeFixedKernelAlmostComplexStructure_apply
     (a : Lp (EuclideanSpace ℝ (Fin 4)) ∞ μ⊤) (y : (sobolevGaugeFixedOperator a).ker) :
     (sobolevGaugeFixedKernelAlmostComplexStructure a y : Fin 4 → W1p (volume : Measure ℂ) ⊤ 2) =
       sobolevVariationAlmostComplexStructure y :=
   AlmostComplexStructure.coe_restrict_apply _ _ _ y
 
-/-- The complex structure `J'` of the target `ℝ ⊕ ℝ ⊕ ℂ` of the gauge-fixed operator, acting
-pointwise on `L²(ℂ; ℝ⁴)`, as an almost complex structure: `TauCeti.AlmostComplexStructure.compLp`
-for `J'`. -/
+/-- The complex structure $`J'` of the target $`\mathbb{R} \oplus \mathbb{R} \oplus \mathbb{C}` of
+the gauge-fixed operator, acting pointwise on $`L^2(\mathbb{C}; \mathbb{R}^4)`, as an almost complex
+structure: {name}`TauCeti.AlmostComplexStructure.compLp` for $`J'`. -/
 def lpTargetAlmostComplexStructure :
     AlmostComplexStructure (Lp (EuclideanSpace ℝ (Fin 4)) 2 μ⊤) :=
   AlmostComplexStructure.compLp
     targetComplexStructure.toContinuousLinearEquiv.toContinuousLinearMap
     targetAlmostComplexStructure.apply_apply 2 μ⊤
 
-/-- The almost complex structure of `L²(ℂ; ℝ⁴)` is `J'` composed with the classes. This is not a
-`simp` lemma: `μ⊤` mentions `((⊤ : Opens ℂ) : Set ℂ)`, which `simp` rewrites to `Set.univ` inside
-the type, so the left-hand side is not in `simp` normal form. -/
+/-- The almost complex structure of $`L^2(\mathbb{C}; \mathbb{R}^4)` is $`J'` composed with the
+classes. This is not a {tactic}`simp` lemma: $`\mu\top` mentions {lean}`((⊤ : Opens ℂ) : Set ℂ)`,
+which {tactic}`simp` rewrites to {name}`Set.univ` inside the type, so the left-hand side is not in
+{tactic}`simp` normal form. -/
 theorem lpTargetAlmostComplexStructure_apply (g : Lp (EuclideanSpace ℝ (Fin 4)) 2 μ⊤) :
     lpTargetAlmostComplexStructure g =
       targetComplexStructure.toContinuousLinearEquiv.toContinuousLinearMap.compLp g :=
   AlmostComplexStructure.compLp_apply _ _ _ _ g
 
-/-- The almost complex structure of `L²(ℂ; ℝ⁴)` acts by `J'` pointwise. -/
+/-- The almost complex structure of $`L^2(\mathbb{C}; \mathbb{R}^4)` acts by $`J'` pointwise. -/
 theorem coeFn_lpTargetAlmostComplexStructure (g : Lp (EuclideanSpace ℝ (Fin 4)) 2 μ⊤) :
     lpTargetAlmostComplexStructure g =ᵐ[μ⊤] fun z ↦ targetComplexStructure (g z) :=
   AlmostComplexStructure.coeFn_compLp _ _ _ _ g
 
-/-- The almost complex structure `J'` on `L²(ℂ; ℝ⁴)` is continuous. -/
+/-- The almost complex structure $`J'` on $`L^2(\mathbb{C}; \mathbb{R}^4)` is continuous. -/
 theorem continuous_lpTargetAlmostComplexStructure :
     Continuous lpTargetAlmostComplexStructure :=
   (targetComplexStructure.toContinuousLinearEquiv.toContinuousLinearMap.compLpL 2
     μ⊤).continuous.congr fun g ↦ (lpTargetAlmostComplexStructure_apply g).symm
 
-/-- **The Sobolev realization of `L_x` is complex linear**: it intertwines the almost complex
-structure `J` of `H¹(ℂ)⁴` with the almost complex structure `J'` of `L²(ℂ; ℝ⁴)`. -/
+/-- *The Sobolev realization of $`L_x` is complex linear*: it intertwines the almost complex
+structure $`J` of $`H^1(\mathbb{C})^4` with the almost complex structure $`J'` of
+$`L^2(\mathbb{C}; \mathbb{R}^4)`. -/
 theorem isComplexLinearMap_sobolevGaugeFixedOperator (a : Lp (EuclideanSpace ℝ (Fin 4)) ∞ μ⊤) :
     IsComplexLinearMap sobolevVariationAlmostComplexStructure lpTargetAlmostComplexStructure
       (sobolevGaugeFixedOperator a : (Fin 4 → W1p (volume : Measure ℂ) ⊤ 2) →ₗ[ℝ] _) :=

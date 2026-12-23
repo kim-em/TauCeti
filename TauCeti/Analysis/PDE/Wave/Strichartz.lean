@@ -11,84 +11,92 @@ import TauCeti.Analysis.Fourier.LittlewoodPaley
 import TauCeti.Data.ENNReal.Inv
 import TauCeti.MeasureTheory.Function.Lp.Linfty.Algebra
 import TauCeti.MeasureTheory.Integral.RieszThorin
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Frequency-localized Strichartz estimates for the wave equation
 
-Let `E` have dimension `n`, let `ψ` be smooth, compactly supported and vanish near the origin, and
-for `j ∈ ℤ` let `Pⱼ` be the `L²` Fourier multiplier with the dilated symbol `ψ (2^{-j} ·)`, which
-localizes to frequencies `‖ξ‖ ≈ 2^j`; the Littlewood–Paley blocks are the case where `ψ` is the
-cutoff `ψ₀` of `ContDiffBump.littlewoodPaley`. This file proves the Strichartz estimates for the
-frequency-localized half-wave propagators `W₊(t) Pⱼ`, `W₊(t) = exp(itD)`, `D = √(-Δ)`, with
-constants independent of `j`.
+Let $`E` have dimension $`n`, let $`\psi` be smooth, compactly supported and vanish near the origin,
+and for $`j \in \mathbb{Z}` let $`P_j` be the $`L^2` Fourier multiplier with the dilated symbol
+$`\psi (2^{-j} \cdot)`, which localizes to frequencies $`\|\xi\| \approx 2^j`; the Littlewood–Paley
+blocks are the case where $`\psi` is the cutoff $`\psi_0` of {name}`ContDiffBump.littlewoodPaley`.
+This file proves the Strichartz estimates for the frequency-localized half-wave propagators
+$`W_+(t) P_j`, $`W_+(t) = \exp(itD)`, $`D = \sqrt{-\Delta}`, with constants independent of $`j`.
 
-A pair `(q, r)` is *wave-admissible* when `2 < q < ∞` and
+A pair $`(q, r)` is _wave-admissible_ when $`2 < q < \infty` and
 
-`2 / q + (n - 1) / r ≤ (n - 1) / 2`,
+$`2 / q + (n - 1) / r \le (n - 1) / 2`,
 
-the non-endpoint, finite-`q` part of the region of Tao, Theorem 2.6 (the excluded pair
-`(2, ∞)` in dimension `3` has `q = 2`). In positive dimension admissibility forces `n ≥ 2`
-and `r > 2`; in dimension `0` the cutoffs, and with them the estimates, vanish. The regularity
-exponent is the scaling-critical `γ = n / 2 - n / r - 1 / q`; the power of `2^j` is the one
-dictated by scaling, since `x ↦ 2^j x` maps `ψ` to its dilate. The main estimate is
+the non-endpoint, finite-$`q` part of the region of Tao, Theorem 2.6 (the excluded pair
+$`(2, \infty)` in dimension $`3` has $`q = 2`). In positive dimension admissibility forces
+$`n \ge 2` and $`r > 2`; in dimension $`0` the cutoffs, and with them the estimates, vanish. The
+regularity exponent is the scaling-critical $`\gamma = n / 2 - n / r - 1 / q`; the power of $`2^j`
+is the one dictated by scaling, since $`x \mapsto 2^j x` maps $`\psi` to its dilate. The main
+estimate is
 
-`‖W₊(t) Pⱼ f‖_{L^q_t L^r_x} ≤ C 2^{jγ} ‖f‖₂`,
+$`\|W_+(t) P_j f\|_{L^q_t L^r_x} \le C 2^{j\gamma} \|f\|_2`,
 
-stated, like the Schrödinger estimates of `TauCeti.Analysis.PDE.Schrodinger.Strichartz`, in weak
-form against `G ∈ L^{q'}_t L^{r'}_x`, together with its dual form, the bilinear bound for the
-Duhamel pairings `⟪W₊(t - s) Pⱼ F(s), G(t)⟫` and its retarded restriction to `s < t`. These are
-the frequency-localized estimates from which the wave Strichartz estimates with data in the
-homogeneous Sobolev space of order `γ` are assembled by Littlewood–Paley summation.
+stated, like the Schrödinger estimates of
+{module -checked}`TauCeti.Analysis.PDE.Schrodinger.Strichartz`, in weak form against
+$`G \in L^{q'}_t L^{r'}_x`, together with its dual form, the bilinear bound for the Duhamel pairings
+$`\langle W_+(t - s) P_j F(s), G(t) \rangle` and its retarded restriction to $`s < t`. These are the
+frequency-localized estimates from which the wave Strichartz estimates with data in the homogeneous
+Sobolev space of order $`\gamma` are assembled by Littlewood–Paley summation.
 
-At `q = ∞` every `r ≥ 2` is admissible (`TauCeti.waveAdmissible_top_of_two_le`), and for the
-Littlewood–Paley blocks the homogeneous and dual estimates hold with `γ = n / 2 - n / r` and `L¹` in
-time on the dual side. The endpoint `q = 2`, admissible in dimension `n ≥ 4`, is treated in
-`TauCeti.Analysis.PDE.Wave.Endpoint`.
+At $`q = \infty` every $`r \ge 2` is admissible ({forward}`TauCeti.waveAdmissible_top_of_two_le`),
+and for the Littlewood–Paley blocks the homogeneous and dual estimates hold with
+$`\gamma = n / 2 - n / r` and $`L^1` in time on the dual side. The endpoint $`q = 2`, admissible in
+dimension $`n \ge 4`, is treated in {module -checked}`TauCeti.Analysis.PDE.Wave.Endpoint`.
 
 ## The argument
 
 The dispersive estimate for dilated cutoffs
-(`TauCeti.exists_eLpNorm_halfWavePropagator_fourierMultiplierCLM_le`) bounds `W₊(τ) Pⱼ` from `L¹`
-to `L^∞` by `C 2^{jn} (1 + 2^j |τ|)^(-(n - 1)/2)`, and it is bounded on `L²` uniformly in `j`. The
-Riesz–Thorin theorem interpolates the two to an `L^{r'} → L^r` bound with the factor
-`(1 + 2^j |τ|)^(-(n - 1)(1/2 - 1/r))`, and admissibility makes this at most `(2^j |τ|)^(-2/q)`.
-So `W₊(τ) Pⱼ` decays like `A 2^{2jγ} |τ|^(-2/q)`. The Duhamel kernel `W₊(t - s) Pⱼ` then meets the
-hypothesis of the two-time bilinear estimate `TauCeti.exists_lintegral_lintegral_enorm_inner_le`.
-The time pairings of `U(t) = W₊(t) Pⱼ` are `U(s) U(t)* = W₊(s - t) Pⱼ Pⱼ*`, and `Pⱼ Pⱼ*` is the
-multiplier with the dilated symbol `|ψ|² (2^{-j} ·)`, again a smooth cutoff vanishing near the
-origin, so they decay in the same way; this is the hypothesis of the abstract `TT*` estimates of
-`TauCeti.Analysis.PDE.Strichartz.TTStar`. The constants are linear in `A` for the bilinear bound
-and in `A ^ (1/2)` for the others, which produces the factors `2^{2jγ}` and `2^{jγ}`.
-At `q = ∞` only the pairings at equal times enter, where the dispersive factor is `1`, and the
-single-time `TT*` argument applies.
+({name}`TauCeti.exists_eLpNorm_halfWavePropagator_fourierMultiplierCLM_le`) bounds $`W_+(\tau) P_j`
+from $`L^1` to $`L^{\infty}` by $`C 2^{jn} (1 + 2^j |\tau|)^{-(n - 1)/2}`, and it is bounded on
+$`L^2` uniformly in $`j`. The Riesz–Thorin theorem interpolates the two to an $`L^{r'} \to L^r`
+bound with the factor $`(1 + 2^j |\tau|)^{-(n - 1)(1/2 - 1/r)}`, and admissibility makes this at
+most $`(2^j |\tau|)^{-2/q}`. So $`W_+(\tau) P_j` decays like $`A 2^{2j\gamma} |\tau|^{-2/q}`. The
+Duhamel kernel $`W_+(t - s) P_j` then meets the hypothesis of the two-time bilinear estimate
+{name}`TauCeti.exists_lintegral_lintegral_enorm_inner_le`. The time pairings of $`U(t) = W_+(t) P_j`
+are $`U(s) U(t)^* = W_+(s - t) P_j P_j^*`, and $`P_j P_j^*` is the multiplier with the dilated
+symbol $`|\psi|^2 (2^{-j} \cdot)`, again a smooth cutoff vanishing near the origin, so they decay in
+the same way; this is the hypothesis of the abstract $`TT^*` estimates of
+{module}`TauCeti.Analysis.PDE.Strichartz.TTStar`. The constants are linear in $`A` for the bilinear
+bound and in $`A^{1/2}` for the others, which produces the factors $`2^{2j\gamma}` and
+$`2^{j\gamma}`. At $`q = \infty` only the pairings at equal times enter, where the dispersive factor
+is $`1`, and the single-time $`TT^*` argument applies.
 
 ## Main declarations
 
-* `TauCeti.exists_lintegral_lintegral_enorm_inner_halfWavePropagator_sub_fourierMultiplierCLM_le`:
+* {forward}`TauCeti.exists_lintegral_lintegral_enorm_inner_halfWavePropagator_sub_fourierMultiplierCLM_le`:
   the bilinear estimate for the frequency-localized Duhamel pairings.
-* `exists_enorm_integral_setIntegral_Iio_inner_halfWavePropagator_sub_fourierMultiplierCLM_le`:
+* {forward (full := TauCeti.exists_enorm_integral_setIntegral_Iio_inner_halfWavePropagator_sub_fourierMultiplierCLM_le)}`exists_enorm_integral_setIntegral_Iio_inner_halfWavePropagator_sub_fourierMultiplierCLM_le`:
   the retarded estimate, in weak form.
-* `TauCeti.exists_enorm_integral_fourierMultiplierCLM_halfWavePropagator_neg_le`: the dual
-  estimate `‖∫ Pⱼ* W₊(-s) F(s) ds‖₂ ≤ C 2^{jγ} ‖F‖_{L^{q'}_t L^{r'}_x}`.
-* `TauCeti.exists_enorm_integral_inner_halfWavePropagator_fourierMultiplierCLM_le`: the
+* {forward}`TauCeti.exists_enorm_integral_fourierMultiplierCLM_halfWavePropagator_neg_le`: the dual
+  estimate $`\|\int P_j^* W_+(-s) F(s) \, ds\|_2 \le C 2^{j\gamma} \|F\|_{L^{q'}_t L^{r'}_x}`.
+* {forward}`TauCeti.exists_enorm_integral_inner_halfWavePropagator_fourierMultiplierCLM_le`: the
   homogeneous estimate, in weak form.
-* `exists_eLpNorm_halfWavePropagator_fourierMultiplierCLM_littlewoodPaley_le_of_two_le` (in
-  `ContDiffBump`): the dispersive estimate for the Littlewood–Paley blocks from `Lᵖ` to `L^q`.
-* `ContDiffBump.exists_lintegral_lintegral_enorm_inner_halfWavePropagator_sub_littlewoodPaley_le`,
-  `exists_enorm_integral_setIntegral_Iio_inner_halfWavePropagator_sub_littlewoodPaley_le`,
-  `ContDiffBump.exists_enorm_integral_halfWavePropagator_neg_littlewoodPaley_le` and
-  `ContDiffBump.exists_enorm_integral_inner_halfWavePropagator_littlewoodPaley_le`: the four
-  estimates for the Littlewood–Paley blocks along wave-admissible pairs. The symbols `ψⱼ`
-  are real, so `Pⱼ* = Pⱼ`.
-* `ContDiffBump.exists_enorm_integral_halfWavePropagator_neg_littlewoodPaley_le_eLpNorm_one` and
-  `ContDiffBump.exists_enorm_integral_inner_halfWavePropagator_littlewoodPaley_le_eLpNorm_one`:
-  the dual and homogeneous estimates for the Littlewood–Paley blocks at the pairs `(∞, r)`.
+* {forward (full := ContDiffBump.exists_eLpNorm_halfWavePropagator_fourierMultiplierCLM_littlewoodPaley_le_of_two_le)}`exists_eLpNorm_halfWavePropagator_fourierMultiplierCLM_littlewoodPaley_le_of_two_le`
+  (in {name}`ContDiffBump`): the dispersive estimate for the Littlewood–Paley blocks from $`L^p` to
+  $`L^q`.
+* {forward}`ContDiffBump.exists_lintegral_lintegral_enorm_inner_halfWavePropagator_sub_littlewoodPaley_le`,
+  {forward (full := ContDiffBump.exists_enorm_integral_setIntegral_Iio_inner_halfWavePropagator_sub_littlewoodPaley_le)}`exists_enorm_integral_setIntegral_Iio_inner_halfWavePropagator_sub_littlewoodPaley_le`,
+  {forward}`ContDiffBump.exists_enorm_integral_halfWavePropagator_neg_littlewoodPaley_le` and
+  {forward}`ContDiffBump.exists_enorm_integral_inner_halfWavePropagator_littlewoodPaley_le`: the
+  four estimates for the Littlewood–Paley blocks along wave-admissible pairs. The symbols $`\psi_j`
+  are real, so $`P_j^* = P_j`.
+* {forward}`ContDiffBump.exists_enorm_integral_halfWavePropagator_neg_littlewoodPaley_le_eLpNorm_one`
+  and
+  {forward}`ContDiffBump.exists_enorm_integral_inner_halfWavePropagator_littlewoodPaley_le_eLpNorm_one`:
+  the dual and homogeneous estimates for the Littlewood–Paley blocks at the pairs $`(\infty, r)`.
 
 ## References
 
-* T. Tao, *Nonlinear Dispersive Equations: Local and Global Analysis*, CBMS Regional Conference
+* T. Tao, _Nonlinear Dispersive Equations: Local and Global Analysis_, CBMS Regional Conference
   Series in Mathematics 106, AMS, 2006, Sections 2.2–2.3 and Theorem 2.6.
-* M. Keel and T. Tao, *Endpoint Strichartz estimates*, Amer. J. Math. 120 (1998), 955–980.
+* M. Keel and T. Tao, _Endpoint Strichartz estimates_, Amer. J. Math. 120 (1998), 955–980.
 -/
 
 public section
@@ -102,8 +110,8 @@ section WaveAdmissible
 
 variable {E : Type*} [AddCommGroup E] [Module ℝ E] {q : ℝ≥0} {r : ℝ≥0∞}
 
-/-- In positive dimension `n`, a wave-admissible pair `2 / q + (n - 1) / r ≤ (n - 1) / 2` with
-`2 < q` and `r ≠ 0` has `n ≥ 2` and `r > 2`. -/
+/-- In positive dimension $`n`, a wave-admissible pair $`2 / q + (n - 1) / r \le (n - 1) / 2` with
+$`2 < q` and $`r \ne 0` has $`n \ge 2` and $`r > 2`. -/
 theorem two_le_finrank_of_waveAdmissible (hq : 2 < q) (hr0 : r ≠ 0)
     (hqr : 2 / (q : ℝ) + ((Module.finrank ℝ E : ℝ) - 1) * (r⁻¹).toReal ≤
       ((Module.finrank ℝ E : ℝ) - 1) / 2) (hE : 0 < Module.finrank ℝ E) :
@@ -122,9 +130,9 @@ theorem two_le_finrank_of_waveAdmissible (hq : 2 < q) (hr0 : r ≠ 0)
     linarith [pos_of_mul_pos_right h (by linarith)]
   exact ⟨hn, hρ, ENNReal.two_le_of_toReal_inv_le hr0 hρ.le⟩
 
-/-- A wave-admissible pair `(q, r)` in dimension `n`, `2 / q + (n - 1) / r ≤ (n - 1) / 2`, with
-`2 < q < ∞` in extended reals is wave-admissible for the real exponent `q.toNNReal`, in the form of
-`TauCeti.two_le_finrank_of_waveAdmissible`. -/
+/-- A wave-admissible pair $`(q, r)` in dimension {lean}`n`, $`2 / q + (n - 1) / r \le (n - 1) / 2`,
+with $`2 < q < \infty` in extended reals is wave-admissible for the real exponent
+{lean}`q.toNNReal`, in the form of {name}`TauCeti.two_le_finrank_of_waveAdmissible`. -/
 theorem waveAdmissible_toNNReal {n : ℝ} {q r : ℝ≥0∞} (hq : 2 < q) (hq_top : q ≠ ⊤)
     (hqr : 2 * (q⁻¹).toReal + (n - 1) * (r⁻¹).toReal ≤ (n - 1) / 2) :
     2 < q.toNNReal ∧ 2 / (q.toNNReal : ℝ) + (n - 1) * (r⁻¹).toReal ≤ (n - 1) / 2 := by
@@ -133,10 +141,10 @@ theorem waveAdmissible_toNNReal {n : ℝ} {q r : ℝ≥0∞} (hq : 2 < q) (hq_to
     exact_mod_cast hq
   · rwa [ENNReal.coe_toNNReal_eq_toReal, div_eq_mul_inv, ← ENNReal.toReal_inv]
 
-/-- In dimension `n ≥ 2`, a wave-admissible pair `2 / q + (n - 1) / r ≤ (n - 1) / 2` with
-extended real exponents and `r ≠ 0` has `r ≥ 2`, also for `q = ∞`. This is the form of
-`TauCeti.two_le_finrank_of_waveAdmissible` with `q ∈ ℝ≥0∞`, where the dimension bound is a
-hypothesis since the pairs `(∞, r)` are admissible in dimension `1`. -/
+/-- In dimension $`n \ge 2`, a wave-admissible pair $`2 / q + (n - 1) / r \le (n - 1) / 2` with
+extended real exponents and $`r \ne 0` has $`r \ge 2`, also for $`q = \infty`. This is the form of
+{name}`TauCeti.two_le_finrank_of_waveAdmissible` with $`q \in \mathbb{R}\ge0\infty`, where the
+dimension bound is a hypothesis since the pairs $`(\infty, r)` are admissible in dimension $`1`. -/
 theorem two_le_of_waveAdmissible {q r : ℝ≥0∞} (hr0 : r ≠ 0)
     (hqr : 2 * (q⁻¹).toReal + ((Module.finrank ℝ E : ℝ) - 1) * (r⁻¹).toReal ≤
       ((Module.finrank ℝ E : ℝ) - 1) / 2) (hn : 2 ≤ Module.finrank ℝ E) :
@@ -147,9 +155,9 @@ theorem two_le_of_waveAdmissible {q r : ℝ≥0∞} (hr0 : r ≠ 0)
   refine ENNReal.two_le_of_toReal_inv_le hr0 (le_of_mul_le_mul_left ?_ hn')
   linarith [ENNReal.toReal_nonneg (a := q⁻¹)]
 
-/-- In positive dimension `n`, every pair `(∞, r)` with `2 ≤ r` is wave-admissible:
-`2 / ∞ + (n - 1) / r ≤ (n - 1) / 2`. This is the converse of `TauCeti.two_le_of_waveAdmissible` at
-`q = ∞`, where dimension `1` is allowed. -/
+/-- In positive dimension $`n`, every pair $`(\infty, r)` with $`2 \le r` is wave-admissible:
+$`2 / \infty + (n - 1) / r \le (n - 1) / 2`. This is the converse of
+{name}`TauCeti.two_le_of_waveAdmissible` at $`q = \infty`, where dimension $`1` is allowed. -/
 theorem waveAdmissible_top_of_two_le (hr : 2 ≤ r) (hE : 0 < Module.finrank ℝ E) :
     2 * ((∞ : ℝ≥0∞)⁻¹).toReal + ((Module.finrank ℝ E : ℝ) - 1) * (r⁻¹).toReal ≤
       ((Module.finrank ℝ E : ℝ) - 1) / 2 := by
@@ -165,12 +173,12 @@ variable {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E] [FiniteDim
 
 /-! ### Decay estimates -/
 
-/-- The decay of the Riesz–Thorin bound: if `(q, r)` is wave-admissible, `a = 1 / r` and
-`c = 2^j`, then
+/-- The decay of the Riesz–Thorin bound: if $`(q, r)` is wave-admissible, $`a = 1 / r` and
+$`c = 2^j`, then
 
-`(C₁ c^n (1 + c |τ|)^(-(n - 1)/2))^(1 - 2a) B₁^(2a) ≤ C₁^(1 - 2a) B₁^(2a) c^{2γ} |τ|^(-2/q)`
+$`(C_1 c^n (1 + c |\tau|)^{-(n - 1)/2})^{1 - 2a} B_1^{2a} \le C_1^{1 - 2a} B_1^{2a} c^{2\gamma} |\tau|^{-2/q}`
 
-with `γ = n / 2 - n a - 1 / q`. -/
+with $`\gamma = n / 2 - n a - 1 / q`. -/
 private theorem rpow_mul_rpow_le {n : ℕ} {a c C₁ B₁ τ : ℝ} {q : ℝ≥0} (hq : 2 < q)
     (hqr : 2 / (q : ℝ) + ((n : ℝ) - 1) * a ≤ ((n : ℝ) - 1) / 2) (hc : 0 < c)
     (hC₁ : 0 ≤ C₁) (hB₁ : 0 ≤ B₁) (hτ : 0 < |τ|) :
@@ -201,7 +209,7 @@ private theorem rpow_mul_rpow_le {n : ℕ} {a c C₁ B₁ τ : ℝ} {q : ℝ≥0
         gcongr
     _ = _ := by rw [hpow]; ring
 
-/-- The square root of `A c^{2s}` is `√A c^s`. -/
+/-- The square root of $`A c^{2s}` is $`\sqrt{A} c^s`. -/
 private theorem ofReal_rpow_mul_rpow_two_mul {A c s : ℝ} (hA : 0 ≤ A) (hc : 0 < c) :
     ENNReal.ofReal ((A * c ^ (2 * s)) ^ (2⁻¹ : ℝ)) =
       ENNReal.ofReal √A * ENNReal.ofReal (c ^ s) := by
@@ -211,12 +219,13 @@ private theorem ofReal_rpow_mul_rpow_two_mul {A c s : ℝ} (hA : 0 ≤ A) (hc : 
 
 variable {ψ : E → ℂ} {q : ℝ≥0} {r r' : ℝ≥0∞} [r'.HolderConjugate r]
 
-/-- **Interpolated dispersive decay.** Let `(q, r)` be wave-admissible in dimension `n`, and let
-`T` be bounded on `L²` with `‖T‖ ≤ B₁` and `‖T f‖_∞ ≤ C₁ c^n (1 + c |τ|)^(-(n - 1)/2) ‖f‖₁`. Then
+/-- *Interpolated dispersive decay.* Let $`(q, r)` be wave-admissible in dimension $`n`, and let
+{lean}`T` be bounded on $`L^2` with $`\|T\| \le B_1` and
+$`\|T f\|_\infty \le C_1 c^n (1 + c |\tau|)^{-(n - 1)/2} \|f\|_1`. Then
 
-`‖T g‖_r ≤ C₁^(1 - 2/r) B₁^(2/r) c^{2γ} |τ|^(-2/q) ‖g‖_{r'}`,
+$`\|T g\|_r \le C_1^{1 - 2/r} B_1^{2/r} c^{2\gamma} |\tau|^{-2/q} \|g\|_{r'}`,
 
-with `γ = n / 2 - n / r - 1 / q`: the Riesz–Thorin theorem followed by admissibility. -/
+with $`\gamma = n / 2 - n / r - 1 / q`: the Riesz–Thorin theorem followed by admissibility. -/
 private theorem eLpNorm_apply_le_of_eLpNorm_top_le (hq : 2 < q) (hr : 2 ≤ r)
     (hqr : 2 / (q : ℝ) + ((Module.finrank ℝ E : ℝ) - 1) * (r⁻¹).toReal ≤
       ((Module.finrank ℝ E : ℝ) - 1) / 2)
@@ -241,8 +250,9 @@ private theorem eLpNorm_apply_le_of_eLpNorm_top_le (hq : 2 < q) (hr : 2 ≤ r)
   rw [Real.coe_toNNReal _ (by positivity), Real.coe_toNNReal _ hB₁.le]
   exact rpow_mul_rpow_le hq hqr hc hC₁.le hB₁.le hτ'
 
-/-- The frequency-localized half-wave propagators `W₊(τ) Pⱼ` decay from `L^{r'}` to `L^r` like
-`A 2^{2jγ} |τ| ^ (-2 / q)` along a wave-admissible pair, with `A` independent of `j`. -/
+/-- The frequency-localized half-wave propagators $`W_+(\tau) P_j` decay from $`L^{r'}` to $`L^r`
+like $`A 2^{2j\gamma} |\tau|^{-2 / q}` along a wave-admissible pair, with $`A` independent of $`j`.
+-/
 private theorem exists_eLpNorm_halfWavePropagator_fourierMultiplierCLM_le_rpow
     (hψ : ContDiff ℝ ∞ ψ) (hψc : HasCompactSupport ψ) (hψ0 : (0 : E) ∉ tsupport ψ) (hq : 2 < q)
     (hqr : 2 / (q : ℝ) + ((Module.finrank ℝ E : ℝ) - 1) * (r⁻¹).toReal ≤
@@ -281,10 +291,10 @@ private theorem exists_eLpNorm_halfWavePropagator_fourierMultiplierCLM_le_rpow
   gcongr ?_ * _
   exact ENNReal.ofReal_le_ofReal (by gcongr; linarith)
 
-/-- The time pairings `U(s) U(t)*` of the frequency-localized half-wave propagators
-`U(t) = W₊(t) Pⱼ` decay from `L^{r'}` to `L^r` like `A 2^{2jγ} |s - t| ^ (-2 / q)` along a
-wave-admissible pair, with `A` independent of `j`: they are `W₊(s - t)` composed with the
-multiplier `Pⱼ Pⱼ*`, whose symbol is the dilate of the cutoff `|ψ|²`. -/
+/-- The time pairings $`U(s) U(t)^*` of the frequency-localized half-wave propagators
+$`U(t) = W_+(t) P_j` decay from $`L^{r'}` to $`L^r` like $`A 2^{2j\gamma} |s - t|^{-2 / q}` along a
+wave-admissible pair, with $`A` independent of $`j`: they are $`W_+(s - t)` composed with the
+multiplier $`P_j P_j^*`, whose symbol is the dilate of the cutoff $`|\psi|^2`. -/
 private theorem exists_eLpNorm_halfWavePropagator_comp_fourierMultiplierCLM_apply_adjoint_le
     (hψ : ContDiff ℝ ∞ ψ) (hψc : HasCompactSupport ψ) (hψ0 : (0 : E) ∉ tsupport ψ) (hq : 2 < q)
     (hqr : 2 / (q : ℝ) + ((Module.finrank ℝ E : ℝ) - 1) * (r⁻¹).toReal ≤
@@ -307,18 +317,19 @@ private theorem exists_eLpNorm_halfWavePropagator_comp_fourierMultiplierCLM_appl
 
 /-! ### The Strichartz estimates -/
 
-/-- **The bilinear frequency-localized Strichartz estimate for the wave equation.** Let `E` have
-dimension `n`, let `ψ` be smooth, compactly supported and vanish near the origin, and let
-`(q, r)` be wave-admissible: `2 < q < ∞` and `2 / q + (n - 1) / r ≤ (n - 1) / 2`, with `p`
-and `r'` the Hölder conjugates of `q` and `r`. Put `γ = n / 2 - n / r - 1 / q`. There is `C` such
-that for every `j ∈ ℤ`, every multiplier `Pⱼ` with symbol `ψ (2^{-j} ·)` and all almost
-everywhere strongly measurable `F, G : ℝ → L²(E)`,
+/-- *The bilinear frequency-localized Strichartz estimate for the wave equation.* Let {lean}`E` have
+dimension $`n`, let {lean}`ψ` be smooth, compactly supported and vanish near the origin, and let
+$`(q, r)` be wave-admissible: $`2 < q < \infty` and $`2 / q + (n - 1) / r \le (n - 1) / 2`, with
+{lean}`p` and {lean}`r'` the Hölder conjugates of {lean}`q` and {lean}`r`. Put
+$`\gamma = n / 2 - n / r - 1 / q`. There is $`C` such that for every $`j \in \mathbb{Z}`, every
+multiplier $`P_j` with symbol $`\psi (2^{-j} \cdot)` and all almost everywhere strongly measurable
+$`F, G : \mathbb{R} \to L^2(E)`,
 
-`∫∫ |⟪W₊(t - s) Pⱼ F(s), G(t)⟫| ds dt ≤ C 2^{2jγ} ‖F‖_{L^p_t L^{r'}_x} ‖G‖_{L^p_t L^{r'}_x}`.
+$`\int\int |\langle W_+(t - s) P_j F(s), G(t) \rangle| \, ds \, dt \le C 2^{2j\gamma} \|F\|_{L^p_t L^{r'}_x} \|G\|_{L^p_t L^{r'}_x}`.
 
 Since the integrand is the absolute value of the Duhamel pairing, the bound also controls the
-integral over any part of the `(s, t)` plane, such as the retarded region `s < t`
-(`exists_enorm_integral_setIntegral_Iio_inner_halfWavePropagator_sub_fourierMultiplierCLM_le`).
+integral over any part of the $`(s, t)` plane, such as the retarded region $`s < t`
+({forward}`exists_enorm_integral_setIntegral_Iio_inner_halfWavePropagator_sub_fourierMultiplierCLM_le`).
 -/
 theorem exists_lintegral_lintegral_enorm_inner_halfWavePropagator_sub_fourierMultiplierCLM_le
     (hψ : ContDiff ℝ ∞ ψ) (hψc : HasCompactSupport ψ) (hψ0 : (0 : E) ∉ tsupport ψ) {p : ℝ≥0}
@@ -351,19 +362,19 @@ theorem exists_lintegral_lintegral_enorm_inner_halfWavePropagator_sub_fourierMul
         rw [ENNReal.ofReal_mul hA0.le, ENNReal.coe_mul, ENNReal.ofNNReal_toNNReal]
         ring
 
-/-- **The retarded frequency-localized Strichartz estimate for the wave equation**, in weak form.
-Let `E` have dimension `n`, let `ψ` be smooth, compactly supported and vanish near the origin, and
-let `(q, r)` be wave-admissible: `2 < q < ∞` and `2 / q + (n - 1) / r ≤ (n - 1) / 2`, with
-`p` and `r'` the Hölder conjugates of `q` and `r`. Put `γ = n / 2 - n / r - 1 / q`. There is `C`
-such that for every `j ∈ ℤ`, every multiplier `Pⱼ` with symbol `ψ (2^{-j} ·)` and all almost
-everywhere strongly measurable `F, G : ℝ → L²(E)`,
+/-- *The retarded frequency-localized Strichartz estimate for the wave equation*, in weak form. Let
+{lean}`E` have dimension $`n`, let {lean}`ψ` be smooth, compactly supported and vanish near the
+origin, and let $`(q, r)` be wave-admissible: $`2 < q < \infty` and
+$`2 / q + (n - 1) / r \le (n - 1) / 2`, with {lean}`p` and {lean}`r'` the Hölder conjugates of
+{lean}`q` and {lean}`r`. Put $`\gamma = n / 2 - n / r - 1 / q`. There is $`C` such that for every
+$`j \in \mathbb{Z}`, every multiplier $`P_j` with symbol $`\psi (2^{-j} \cdot)` and all almost
+everywhere strongly measurable $`F, G : \mathbb{R} \to L^2(E)`,
 
-`|∫ ∫_{s < t} ⟪W₊(t - s) Pⱼ F(s), G(t)⟫ ds dt| ≤
-  C 2^{2jγ} ‖F‖_{L^p_t L^{r'}_x} ‖G‖_{L^p_t L^{r'}_x}`.
+$`\left|\int \int_{s < t} \langle W_+(t - s) P_j F(s), G(t) \rangle \, ds \, dt\right| \le C 2^{2j\gamma} \|F\|_{L^p_t L^{r'}_x} \|G\|_{L^p_t L^{r'}_x}`.
 
 This is the Duhamel estimate
-`‖∫_{s < t} W₊(t - s) Pⱼ F(s) ds‖_{L^q_t L^r_x} ≤ C 2^{2jγ} ‖F‖_{L^p_t L^{r'}_x}` tested
-against `G`. -/
+$`\left\|\int_{s < t} W_+(t - s) P_j F(s) \, ds\right\|_{L^q_t L^r_x} \le C 2^{2j\gamma} \|F\|_{L^p_t L^{r'}_x}`
+tested against $`G`. -/
 theorem exists_enorm_integral_setIntegral_Iio_inner_halfWavePropagator_sub_fourierMultiplierCLM_le
     (hψ : ContDiff ℝ ∞ ψ) (hψc : HasCompactSupport ψ) (hψ0 : (0 : E) ∉ tsupport ψ) {p : ℝ≥0}
     (hq : 2 < q) (hpq : p.HolderConjugate q)
@@ -384,16 +395,18 @@ theorem exists_enorm_integral_setIntegral_Iio_inner_halfWavePropagator_sub_fouri
   exact ⟨C, fun j m hm F G hF hG ↦
     (enorm_integral_setIntegral_Iio_le_lintegral_lintegral_enorm _).trans (hC j m hm F G hF hG)⟩
 
-/-- **The dual frequency-localized Strichartz estimate for the wave equation.** Let `E` have
-dimension `n`, let `ψ` be smooth, compactly supported and vanish near the origin, and let
-`(q, r)` be wave-admissible: `2 < q < ∞` and `2 / q + (n - 1) / r ≤ (n - 1) / 2`, with `p`
-and `r'` the Hölder conjugates of `q` and `r`. Put `γ = n / 2 - n / r - 1 / q`. There is `C` such
-that for every `j ∈ ℤ`, every multiplier `Pⱼ` with symbol `ψ (2^{-j} ·)` and every almost
-everywhere strongly measurable `F : ℝ → L²(E)`,
+/-- *The dual frequency-localized Strichartz estimate for the wave equation.* Let {lean}`E` have
+dimension $`n`, let {lean}`ψ` be smooth, compactly supported and vanish near the origin, and let
+$`(q, r)` be wave-admissible: $`2 < q < \infty` and $`2 / q + (n - 1) / r \le (n - 1) / 2`, with
+{lean}`p` and {lean}`r'` the Hölder conjugates of {lean}`q` and {lean}`r`. Put
+$`\gamma = n / 2 - n / r - 1 / q`. There is $`C` such that for every $`j \in \mathbb{Z}`, every
+multiplier $`P_j` with symbol $`\psi (2^{-j} \cdot)` and every almost everywhere strongly measurable
+$`F : \mathbb{R} \to L^2(E)`,
 
-`‖∫ Pⱼ* W₊(-s) F(s) ds‖₂ ≤ C 2^{jγ} ‖F‖_{L^p_t L^{r'}_x}`.
+$`\|\int P_j^* W_+(-s) F(s) \, ds\|_2 \le C 2^{j\gamma} \|F\|_{L^p_t L^{r'}_x}`.
 
-No integrability of `s ↦ Pⱼ* W₊(-s) F(s)` is assumed: without it the Bochner integral is `0`. -/
+No integrability of $`s \mapsto P_j^* W_+(-s) F(s)` is assumed: without it the Bochner integral is
+$`0`. -/
 theorem exists_enorm_integral_fourierMultiplierCLM_halfWavePropagator_neg_le
     (hψ : ContDiff ℝ ∞ ψ) (hψc : HasCompactSupport ψ) (hψ0 : (0 : E) ∉ tsupport ψ) {p : ℝ≥0}
     (hq : 2 < q) (hpq : p.HolderConjugate q)
@@ -420,17 +433,18 @@ theorem exists_enorm_integral_fourierMultiplierCLM_halfWavePropagator_neg_le
     ENNReal.ofNNReal_toNNReal]
   ring
 
-/-- **The frequency-localized Strichartz estimate for the wave equation**, in weak form. Let `E`
-have dimension `n`, let `ψ` be smooth, compactly supported and vanish near the origin, and let
-`(q, r)` be wave-admissible: `2 < q < ∞` and `2 / q + (n - 1) / r ≤ (n - 1) / 2`, with `p`
-and `r'` the Hölder conjugates of `q` and `r`. Put `γ = n / 2 - n / r - 1 / q`. There is `C` such
-that for every `j ∈ ℤ`, every multiplier `Pⱼ` with symbol `ψ (2^{-j} ·)`, every `f ∈ L²(E)` and
-every almost everywhere strongly measurable `G : ℝ → L²(E)` for which `t ↦ Pⱼ* W₊(-t) G(t)` is
-integrable,
+/-- *The frequency-localized Strichartz estimate for the wave equation*, in weak form. Let {lean}`E`
+have dimension $`n`, let {lean}`ψ` be smooth, compactly supported and vanish near the origin, and
+let $`(q, r)` be wave-admissible: $`2 < q < \infty` and $`2 / q + (n - 1) / r \le (n - 1) / 2`, with
+{lean}`p` and {lean}`r'` the Hölder conjugates of {lean}`q` and {lean}`r`. Put
+$`\gamma = n / 2 - n / r - 1 / q`. There is $`C` such that for every $`j \in \mathbb{Z}`, every
+multiplier $`P_j` with symbol $`\psi (2^{-j} \cdot)`, every $`f \in L^2(E)` and every almost
+everywhere strongly measurable $`G : \mathbb{R} \to L^2(E)` for which
+$`t \mapsto P_j^* W_+(-t) G(t)` is integrable,
 
-`|∫ ⟪W₊(t) Pⱼ f, G(t)⟫ dt| ≤ C 2^{jγ} ‖f‖₂ ‖G‖_{L^p_t L^{r'}_x}`.
+$`\left|\int \langle W_+(t) P_j f, G(t) \rangle \, dt\right| \le C 2^{j\gamma} \|f\|_2 \|G\|_{L^p_t L^{r'}_x}`.
 
-This is `‖W₊(t) Pⱼ f‖_{L^q_t L^r_x} ≤ C 2^{jγ} ‖f‖₂` tested against `G`. -/
+This is $`\|W_+(t) P_j f\|_{L^q_t L^r_x} \le C 2^{j\gamma} \|f\|_2` tested against $`G`. -/
 theorem exists_enorm_integral_inner_halfWavePropagator_fourierMultiplierCLM_le
     (hψ : ContDiff ℝ ∞ ψ) (hψc : HasCompactSupport ψ) (hψ0 : (0 : E) ∉ tsupport ψ) {p : ℝ≥0}
     (hq : 2 < q) (hpq : p.HolderConjugate q)
@@ -470,16 +484,16 @@ open TauCeti
 variable {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E] [FiniteDimensional ℝ E]
   [MeasurableSpace E] [BorelSpace E] (φ : ContDiffBump (0 : E))
 
-/-- **The dispersive estimate for the frequency-localized half-wave propagator from `Lᵖ` to
-`L^q`.** Let `E` have dimension `n`, let `ψⱼ` be the Littlewood–Paley cutoffs built from `φ`, and
-let `Pⱼ` be the `L²` Fourier multiplier with symbol `ψⱼ`. There is `C > 0` such that for every
-`j ∈ ℤ`, every time `t`, all conjugate exponents `p` and `q` with `2 ≤ q ≤ ∞` and every
-`f ∈ L²`,
+/-- *The dispersive estimate for the frequency-localized half-wave propagator from $`L^p` to
+$`L^q`.* Let {lean}`E` have dimension $`n`, let $`\psi_j` be the Littlewood–Paley cutoffs built from
+{lean}`φ`, and let $`P_j` be the $`L^2` Fourier multiplier with symbol $`\psi_j`. There is $`C > 0`
+such that for every $`j \in \mathbb{Z}`, every time $`t`, all conjugate exponents $`p` and $`q` with
+$`2 \le q \le \infty` and every $`f \in L^2`,
 
-`‖W₊(t) Pⱼ f‖_q ≤ (C 2^{jn} (1 + 2^j |t|)^(-(n - 1)/2))^(1 - 2/q) ‖f‖_p`.
+$`\|W_+(t) P_j f\|_q \le (C 2^{jn} (1 + 2^j |t|)^{-(n - 1)/2})^{1 - 2/q} \|f\|_p`.
 
-This interpolates, by the Riesz–Thorin theorem, between the dispersive estimate from `L¹` to
-`L^∞` and the bound `‖W₊(t) Pⱼ‖ ≤ 1` on `L²`. -/
+This interpolates, by the Riesz–Thorin theorem, between the dispersive estimate from $`L^1` to
+$`L^{\infty}` and the bound $`\|W_+(t) P_j\| \le 1` on $`L^2`. -/
 theorem exists_eLpNorm_halfWavePropagator_fourierMultiplierCLM_littlewoodPaley_le_of_two_le :
     ∃ C, 0 < C ∧ ∀ (j : ℤ) (m : Lp ℂ ∞ (volume : Measure E)),
       m =ᵐ[volume] (fun ξ ↦ (φ.littlewoodPaley j ξ : ℂ)) → ∀ (t : ℝ) {p q : ℝ≥0∞}
@@ -516,17 +530,19 @@ variable {φ} {p q : ℝ≥0} {r r' : ℝ≥0∞} [r'.HolderConjugate r]
 
 variable (φ)
 
-/-- **The bilinear Strichartz estimate for the frequency-localized wave equation.** Let `E` have
-dimension `n`, let `ψⱼ` be the Littlewood–Paley cutoffs built from `φ`, and let `Pⱼ` be the `L²`
-Fourier multiplier with symbol `ψⱼ`. Let `(q, r)` be wave-admissible,
-`2 / q + (n - 1) / r ≤ (n - 1) / 2`, with `2 < q < ∞`, let `p` and `r'` be the Hölder conjugates
-of `q` and `r`, and let `γ = n / 2 - n / r - 1 / q`. There is `C` such that for every `j ∈ ℤ` and
-all almost everywhere strongly measurable `F, G : ℝ → L²(E)`,
+/-- *The bilinear Strichartz estimate for the frequency-localized wave equation.* Let {lean}`E` have
+dimension $`n`, let $`\psi_j` be the Littlewood–Paley cutoffs built from {lean}`φ`, and let $`P_j`
+be the $`L^2` Fourier multiplier with symbol $`\psi_j`. Let $`(q, r)` be wave-admissible,
+$`2 / q + (n - 1) / r \le (n - 1) / 2`, with $`2 < q < \infty`, let {lean}`p` and {lean}`r'` be the
+Hölder conjugates of {lean}`q` and {lean}`r`, and let $`\gamma = n / 2 - n / r - 1 / q`. There is
+$`C` such that for every $`j \in \mathbb{Z}` and all almost everywhere strongly measurable
+$`F, G : \mathbb{R} \to L^2(E)`,
 
-`∫∫ |⟪W₊(t - s) Pⱼ F(s), G(t)⟫| ds dt ≤ C 2^{2jγ} ‖F‖_{L^p_t L^{r'}_x} ‖G‖_{L^p_t L^{r'}_x}`.
+$`\int\int |\langle W_+(t - s) P_j F(s), G(t) \rangle| \, ds \, dt \le C 2^{2j\gamma} \|F\|_{L^p_t L^{r'}_x} \|G\|_{L^p_t L^{r'}_x}`.
 
-This is the case `ψ = ψ₀` of
-`TauCeti.exists_lintegral_lintegral_enorm_inner_halfWavePropagator_sub_fourierMultiplierCLM_le`. -/
+This is the case $`\psi = \psi_0` of
+{name}`TauCeti.exists_lintegral_lintegral_enorm_inner_halfWavePropagator_sub_fourierMultiplierCLM_le`.
+-/
 theorem exists_lintegral_lintegral_enorm_inner_halfWavePropagator_sub_littlewoodPaley_le
     (hq : 2 < q) (hpq : p.HolderConjugate q)
     (hqr : 2 / (q : ℝ) + ((Module.finrank ℝ E : ℝ) - 1) * (r⁻¹).toReal ≤
@@ -547,18 +563,18 @@ theorem exists_lintegral_lintegral_enorm_inner_halfWavePropagator_sub_littlewood
   refine ⟨C, fun j m hm F G hF hG ↦ ?_⟩
   simpa only [one_div] using hC j m (ae_eq_littlewoodPaley_zero_comp_smul hm) F G hF hG
 
-/-- **The retarded Strichartz estimate for the frequency-localized wave equation**, in weak form.
+/-- *The retarded Strichartz estimate for the frequency-localized wave equation*, in weak form.
 Under the hypotheses of
-`ContDiffBump.exists_lintegral_lintegral_enorm_inner_halfWavePropagator_sub_littlewoodPaley_le`,
-there is `C` such that for every `j ∈ ℤ` and all almost everywhere strongly measurable
-`F, G : ℝ → L²(E)`,
+{name}`ContDiffBump.exists_lintegral_lintegral_enorm_inner_halfWavePropagator_sub_littlewoodPaley_le`,
+there is $`C` such that for every $`j \in \mathbb{Z}` and all almost everywhere strongly measurable
+$`F, G : \mathbb{R} \to L^2(E)`,
 
-`|∫ ∫_{s < t} ⟪W₊(t - s) Pⱼ F(s), G(t)⟫ ds dt|`
-`  ≤ C 2^{2jγ} ‖F‖_{L^p_t L^{r'}_x} ‖G‖_{L^p_t L^{r'}_x}`.
+$`\left|\int \int_{s < t} \langle W_+(t - s) P_j F(s), G(t) \rangle \, ds \, dt\right|`
+$`\le C 2^{2j\gamma} \|F\|_{L^p_t L^{r'}_x} \|G\|_{L^p_t L^{r'}_x}`.
 
 This is the Duhamel estimate
-`‖∫_{s < t} W₊(t - s) Pⱼ F(s) ds‖_{L^q_t L^r_x} ≤ C 2^{2jγ} ‖F‖_{L^p_t L^{r'}_x}` tested
-against `G`. -/
+$`\left\|\int_{s < t} W_+(t - s) P_j F(s) \, ds\right\|_{L^q_t L^r_x} \le C 2^{2j\gamma} \|F\|_{L^p_t L^{r'}_x}`
+tested against $`G`. -/
 theorem exists_enorm_integral_setIntegral_Iio_inner_halfWavePropagator_sub_littlewoodPaley_le
     (hq : 2 < q) (hpq : p.HolderConjugate q)
     (hqr : 2 / (q : ℝ) + ((Module.finrank ℝ E : ℝ) - 1) * (r⁻¹).toReal ≤
@@ -578,17 +594,18 @@ theorem exists_enorm_integral_setIntegral_Iio_inner_halfWavePropagator_sub_littl
   exact ⟨C, fun j m hm F G hF hG ↦
     (enorm_integral_setIntegral_Iio_le_lintegral_lintegral_enorm _).trans (hC j m hm F G hF hG)⟩
 
-/-- **The dual Strichartz estimate for the frequency-localized wave equation.** Let `E` have
-dimension `n`, let `ψⱼ` be the Littlewood–Paley cutoffs built from `φ`, and let `Pⱼ` be the `L²`
-Fourier multiplier with symbol `ψⱼ`. Let `(q, r)` be wave-admissible,
-`2 / q + (n - 1) / r ≤ (n - 1) / 2`, with `2 < q < ∞`, let `p` and `r'` be the Hölder conjugates
-of `q` and `r`, and let `γ = n / 2 - n / r - 1 / q`. There is `C` such that for every `j ∈ ℤ` and
-every almost everywhere strongly measurable `F : ℝ → L²(E)`,
+/-- *The dual Strichartz estimate for the frequency-localized wave equation.* Let {lean}`E` have
+dimension $`n`, let $`\psi_j` be the Littlewood–Paley cutoffs built from {lean}`φ`, and let $`P_j`
+be the $`L^2` Fourier multiplier with symbol $`\psi_j`. Let $`(q, r)` be wave-admissible,
+$`2 / q + (n - 1) / r \le (n - 1) / 2`, with $`2 < q < \infty`, let {lean}`p` and {lean}`r'` be the
+Hölder conjugates of {lean}`q` and {lean}`r`, and let $`\gamma = n / 2 - n / r - 1 / q`. There is
+$`C` such that for every $`j \in \mathbb{Z}` and every almost everywhere strongly measurable
+$`F : \mathbb{R} \to L^2(E)`,
 
-`‖∫ W₊(-s) Pⱼ F(s) ds‖₂ ≤ C 2^{jγ} ‖F‖_{L^p_t L^{r'}_x}`.
+$`\|\int W_+(-s) P_j F(s) \, ds\|_2 \le C 2^{j\gamma} \|F\|_{L^p_t L^{r'}_x}`.
 
-This is the case `ψ = ψ₀` of
-`TauCeti.exists_enorm_integral_fourierMultiplierCLM_halfWavePropagator_neg_le`. -/
+This is the case $`\psi = \psi_0` of
+{name}`TauCeti.exists_enorm_integral_fourierMultiplierCLM_halfWavePropagator_neg_le`. -/
 theorem exists_enorm_integral_halfWavePropagator_neg_littlewoodPaley_le (hq : 2 < q)
     (hpq : p.HolderConjugate q)
     (hqr : 2 / (q : ℝ) + ((Module.finrank ℝ E : ℝ) - 1) * (r⁻¹).toReal ≤
@@ -607,18 +624,20 @@ theorem exists_enorm_integral_halfWavePropagator_neg_littlewoodPaley_le (hq : 2 
   simpa only [Lp.star_eq_self_of_ae_eq_ofReal hm, fourierMultiplierCLM_halfWavePropagator_apply,
     one_div] using hC j m (ae_eq_littlewoodPaley_zero_comp_smul hm) F hF
 
-/-- **The Strichartz estimate for the frequency-localized wave equation**, in weak form. Let `E`
-have dimension `n`, let `ψⱼ` be the Littlewood–Paley cutoffs built from `φ`, and let `Pⱼ` be the
-`L²` Fourier multiplier with symbol `ψⱼ`. Let `(q, r)` be wave-admissible,
-`2 / q + (n - 1) / r ≤ (n - 1) / 2`, with `2 < q < ∞`, let `p` and `r'` be the Hölder conjugates
-of `q` and `r`, and let `γ = n / 2 - n / r - 1 / q`. There is `C` such that for every `j ∈ ℤ`,
-every `f ∈ L²(E)` and every almost everywhere strongly measurable `G : ℝ → L²(E)` for which
-`t ↦ W₊(-t) Pⱼ G(t)` is integrable,
+/-- *The Strichartz estimate for the frequency-localized wave equation*, in weak form. Let {lean}`E`
+have dimension $`n`, let $`\psi_j` be the Littlewood–Paley cutoffs built from {lean}`φ`, and let
+$`P_j` be the $`L^2` Fourier multiplier with symbol $`\psi_j`. Let $`(q, r)` be wave-admissible,
+$`2 / q + (n - 1) / r \le (n - 1) / 2`, with $`2 < q < \infty`, let {lean}`p` and {lean}`r'` be the
+Hölder conjugates of {lean}`q` and {lean}`r`, and let $`\gamma = n / 2 - n / r - 1 / q`. There is
+$`C` such that for every $`j \in \mathbb{Z}`, every $`f \in L^2(E)` and every almost everywhere
+strongly measurable $`G : \mathbb{R} \to L^2(E)` for which $`t \mapsto W_+(-t) P_j G(t)` is
+integrable,
 
-`|∫ ⟪W₊(t) Pⱼ f, G(t)⟫ dt| ≤ C 2^{jγ} ‖f‖₂ ‖G‖_{L^p_t L^{r'}_x}`.
+$`\left|\int \langle W_+(t) P_j f, G(t) \rangle \, dt\right| \le C 2^{j\gamma} \|f\|_2 \|G\|_{L^p_t L^{r'}_x}`.
 
-This is `‖W₊(t) Pⱼ f‖_{L^q_t L^r_x} ≤ C 2^{jγ} ‖f‖₂` tested against `G`, the case `ψ = ψ₀` of
-`TauCeti.exists_enorm_integral_inner_halfWavePropagator_fourierMultiplierCLM_le`. -/
+This is $`\|W_+(t) P_j f\|_{L^q_t L^r_x} \le C 2^{j\gamma} \|f\|_2` tested against $`G`, the case
+$`\psi = \psi_0` of
+{name}`TauCeti.exists_enorm_integral_inner_halfWavePropagator_fourierMultiplierCLM_le`. -/
 theorem exists_enorm_integral_inner_halfWavePropagator_littlewoodPaley_le (hq : 2 < q)
     (hpq : p.HolderConjugate q)
     (hqr : 2 / (q : ℝ) + ((Module.finrank ℝ E : ℝ) - 1) * (r⁻¹).toReal ≤
@@ -644,15 +663,15 @@ end Admissible
 
 section TimeExponentTop
 
-/-! ### The pairs `(∞, r)`
+/-! ### The pairs $`(\infty, r)`
 
-At `q = ∞` the wave-admissibility condition reduces to `r ≥ 2`, and the frequency-localized
-estimates only need the time pairings at equal times, `U(t) U(t)* = W₊(0) Pⱼ Pⱼ`, bounded from
-`L^{r'}` to `L^r` by the dispersive estimate at time `0`. -/
+At $`q = \infty` the wave-admissibility condition reduces to $`r \ge 2`, and the frequency-localized
+estimates only need the time pairings at equal times, $`U(t) U(t)^* = W_+(0) P_j P_j`, bounded from
+$`L^{r'}` to $`L^r` by the dispersive estimate at time $`0`. -/
 
 variable {φ} {r r' : ℝ≥0∞} [r'.HolderConjugate r]
 
-/-- The square root of the constant `A 2^{2ja}` of the time pairings is `√A 2^{ja}`. -/
+/-- The square root of the constant $`A 2^{2ja}` of the time pairings is $`\sqrt{A} 2^{ja}`. -/
 private theorem coe_mul_ofReal_rpow_two_mul_rpow_inv_two (A : ℝ≥0) {x : ℝ} (hx : 0 ≤ x)
     (a : ℝ) :
     ((A : ℝ≥0∞) * ENNReal.ofReal (x ^ (2 * a))) ^ (2⁻¹ : ℝ) =
@@ -665,9 +684,9 @@ private theorem coe_mul_ofReal_rpow_two_mul_rpow_inv_two (A : ℝ≥0) {x : ℝ}
 
 variable (φ)
 
-/-- **The time pairings at equal times**: for `r ≥ 2` there is `A` such that for every scale `j`,
-every time `t` and every `g ∈ L²`, `‖U(t) U(t)* g‖_r ≤ A 2^{2jγ} ‖g‖_{r'}`, where `U(t) = W₊(t) Pⱼ`
-and `γ = n / 2 - n / r`. -/
+/-- *The time pairings at equal times*: for $`r \ge 2` there is $`A` such that for every scale $`j`,
+every time $`t` and every $`g \in L^2`, $`\|U(t) U(t)^* g\|_r \le A 2^{2j\gamma} \|g\|_{r'}`, where
+$`U(t) = W_+(t) P_j` and $`\gamma = n / 2 - n / r`. -/
 private theorem exists_eLpNorm_halfWavePropagator_comp_adjoint_self_le (hr : 2 ≤ r) :
     ∃ A : ℝ≥0, ∀ (j : ℤ) (m : Lp ℂ ∞ (volume : Measure E)),
       m =ᵐ[volume] (fun ξ ↦ (φ.littlewoodPaley j ξ : ℂ)) → ∀ (t : ℝ)
@@ -707,13 +726,14 @@ private theorem exists_eLpNorm_halfWavePropagator_comp_adjoint_self_le (hr : 2 �
           ENNReal.ofReal_mul (by positivity)]
         ring
 
-/-- **The dual Strichartz estimate for the frequency-localized wave equation at the pairs
-`(∞, r)`.** Let `E` have dimension `n`, let `ψⱼ` be the Littlewood–Paley cutoffs built from `φ`,
-and let `Pⱼ` be the `L²` Fourier multiplier with symbol `ψⱼ`. Let `2 ≤ r ≤ ∞`, let `r'` be its
-Hölder conjugate, and let `γ = n / 2 - n / r`. There is `C` such that for every `j ∈ ℤ` and every
-almost everywhere strongly measurable `F : ℝ → L²(E)`,
+/-- *The dual Strichartz estimate for the frequency-localized wave equation at the pairs
+$`(\infty, r)`.* Let {lean}`E` have dimension $`n`, let $`\psi_j` be the Littlewood–Paley cutoffs
+built from {lean}`φ`, and let $`P_j` be the $`L^2` Fourier multiplier with symbol $`\psi_j`. Let
+$`2 \le r \le \infty`, let {lean}`r'` be its Hölder conjugate, and let $`\gamma = n / 2 - n / r`.
+There is $`C` such that for every $`j \in \mathbb{Z}` and every almost everywhere strongly
+measurable $`F : \mathbb{R} \to L^2(E)`,
 
-`‖∫ W₊(-s) Pⱼ F(s) ds‖₂ ≤ C 2^{jγ} ‖F‖_{L¹_t L^{r'}_x}`. -/
+$`\|\int W_+(-s) P_j F(s) \, ds\|_2 \le C 2^{j\gamma} \|F\|_{L^1_t L^{r'}_x}`. -/
 theorem exists_enorm_integral_halfWavePropagator_neg_littlewoodPaley_le_eLpNorm_one
     (hr : 2 ≤ r) :
     ∃ C : ℝ≥0, ∀ (j : ℤ) (m : Lp ℂ ∞ (volume : Measure E)),
@@ -732,15 +752,16 @@ theorem exists_enorm_integral_halfWavePropagator_neg_littlewoodPaley_le_eLpNorm_
     Lp.star_eq_self_of_ae_eq_ofReal hm, fourierMultiplierCLM_halfWavePropagator_apply] at h
   rwa [coe_mul_ofReal_rpow_two_mul_rpow_inv_two A (by positivity)] at h
 
-/-- **The Strichartz estimate for the frequency-localized wave equation at the pairs `(∞, r)`**,
-in weak form. Let `E` have dimension `n`, let `ψⱼ` be the Littlewood–Paley cutoffs built from `φ`,
-and let `Pⱼ` be the `L²` Fourier multiplier with symbol `ψⱼ`. Let `2 ≤ r ≤ ∞`, let `r'` be its
-Hölder conjugate, and let `γ = n / 2 - n / r`. There is `C` such that for every `j ∈ ℤ`, every
-`f ∈ L²(E)` and every almost everywhere strongly measurable `G : ℝ → L²(E)`,
+/-- *The Strichartz estimate for the frequency-localized wave equation at the pairs $`(\infty, r)`*,
+in weak form. Let {lean}`E` have dimension $`n`, let $`\psi_j` be the Littlewood–Paley cutoffs built
+from {lean}`φ`, and let $`P_j` be the $`L^2` Fourier multiplier with symbol $`\psi_j`. Let
+$`2 \le r \le \infty`, let {lean}`r'` be its Hölder conjugate, and let $`\gamma = n / 2 - n / r`.
+There is $`C` such that for every $`j \in \mathbb{Z}`, every $`f \in L^2(E)` and every almost
+everywhere strongly measurable $`G : \mathbb{R} \to L^2(E)`,
 
-`|∫ ⟪W₊(t) Pⱼ f, G(t)⟫ dt| ≤ C 2^{jγ} ‖f‖₂ ‖G‖_{L¹_t L^{r'}_x}`.
+$`\left|\int \langle W_+(t) P_j f, G(t) \rangle \, dt\right| \le C 2^{j\gamma} \|f\|_2 \|G\|_{L^1_t L^{r'}_x}`.
 
-This is `‖W₊(t) Pⱼ f‖_{L^∞_t L^r_x} ≤ C 2^{jγ} ‖f‖₂` tested against `G`. -/
+This is $`\|W_+(t) P_j f\|_{L^\infty_t L^r_x} \le C 2^{j\gamma} \|f\|_2` tested against $`G`. -/
 theorem exists_enorm_integral_inner_halfWavePropagator_littlewoodPaley_le_eLpNorm_one
     (hr : 2 ≤ r) :
     ∃ C : ℝ≥0, ∀ (j : ℤ) (m : Lp ℂ ∞ (volume : Measure E)),

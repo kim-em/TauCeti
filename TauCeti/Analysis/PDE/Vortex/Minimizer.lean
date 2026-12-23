@@ -17,53 +17,58 @@ import TauCeti.Analysis.PDE.Vortex.Potential
 import TauCeti.Analysis.Sobolev.Poincare.Wirtinger.W1p
 import TauCeti.MeasureTheory.Function.Lp.Integral.Functional
 import TauCeti.MeasureTheory.Function.Lp.Norm
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# The minimizer of Taubes's functional on `H¹(ℂ)`
+# The minimizer of Taubes's functional on $`H^1(\mathbb{C})`
 
-Let `P` be a complex polynomial of degree `m ≥ 1`. A plane vortex with zero divisor `P` is
-obtained from a solution `w` of the reduced equation `Δw = (exp (2w) h - 1) / 8 + g`, with
-`h = ‖P‖² / (1 + ‖P‖²)` and `g = 2 ‖P'‖² / (1 + ‖P‖²)²`, and Taubes obtains `w` as a minimizer
-of the functional `I` of `TauCeti.Vortex.sobolevReducedFunctional` on `H¹(ℂ) = W^{1,2}(ℂ)`.
+Let $`P` be a complex polynomial of degree $`m \ge 1`. A plane vortex with zero divisor $`P` is
+obtained from a solution $`w` of the reduced equation $`\Delta w = (\exp(2w) h - 1) / 8 + g`, with
+$`h = \|P\|^2 / (1 + \|P\|^2)` and $`g = 2 \|P'\|^2 / (1 + \|P\|^2)^2`, and Taubes obtains $`w` as a
+minimizer of the functional $`I` of {name}`TauCeti.Vortex.sobolevReducedFunctional` on
+$`H^1(\mathbb{C}) = W^{1,2}(\mathbb{C})`.
 
 This file carries out the direct method of the calculus of variations:
 
-* `TauCeti.Vortex.lowerSemicontinuous_sobolevReducedFunctional`: `I` is lower semicontinuous for
-  the weak topology of `H¹(ℂ)`. The Dirichlet energy and the potential are convex integral
-  functionals of the weak gradient and of the value, and the linear term is a continuous linear
-  functional.
-* `TauCeti.Vortex.exists_forall_sobolevReducedFunctional_le`: `I` attains its minimum on
-  `H¹(ℂ)`. Its sublevel sets are bounded
-  (`TauCeti.Vortex.exists_norm_le_of_sobolevReducedFunctional_le`), and closed balls of the
-  Hilbert space `H¹(ℂ)` are weakly compact.
+* {forward}`TauCeti.Vortex.lowerSemicontinuous_sobolevReducedFunctional`: $`I` is lower
+  semicontinuous for the weak topology of $`H^1(\mathbb{C})`. The Dirichlet energy and the potential
+  are convex integral functionals of the weak gradient and of the value, and the linear term is a
+  continuous linear functional.
+* {forward}`TauCeti.Vortex.exists_forall_sobolevReducedFunctional_le`: $`I` attains its minimum on
+  $`H^1(\mathbb{C})`. Its sublevel sets are bounded
+  ({name}`TauCeti.Vortex.exists_norm_le_of_sobolevReducedFunctional_le`), and closed balls of the
+  Hilbert space $`H^1(\mathbb{C})` are weakly compact.
 
-The minimizer is unique. The Dirichlet energy `‖∇u‖₂² / 2` is a quadratic form, the potential is
-the integral of the convex function `h (exp (2t) - 1 - 2t)` and the linear term is linear, so at
-the midpoint `m` of `u` and `v` the parallelogram law gives
+The minimizer is unique. The Dirichlet energy $`\|\nabla u\|_2^2 / 2` is a quadratic form, the
+potential is the integral of the convex function $`h(\exp(2t) - 1 - 2t)` and the linear term is
+linear, so at the midpoint $`m` of $`u` and $`v` the parallelogram law gives
 
-`2 I(m) + ‖∇(u - v)‖₂² / 4 ≤ I(u) + I(v)`
+$`2 I(m) + \|\nabla(u - v)\|_2^2 / 4 \le I(u) + I(v)`
 
-(`TauCeti.Vortex.sobolevReducedFunctional_midpoint_add_add_le`). At a minimizer `u` this becomes
-the quadratic growth bound `I(u) + ‖∇(v - u)‖₂² / 4 ≤ I(v)` for every `v`
-(`TauCeti.Vortex.sobolevReducedFunctional_add_le_of_forall_le`). Two minimizers therefore have
-the same weak gradient, so they differ by a constant, which vanishes because both are square
-integrable on the plane (`TauCeti.Vortex.eq_of_forall_sobolevReducedFunctional_le`,
-`TauCeti.Vortex.existsUnique_forall_sobolevReducedFunctional_le`). The solution of the reduced
-equation obtained by minimization is thus a function of `P`, `TauCeti.Vortex.reducedMinimizer`,
-characterized by `TauCeti.Vortex.eq_reducedMinimizer_iff`; it depends on `P` only through `I`
-(`TauCeti.Vortex.reducedMinimizer_eq_of_forall_sobolevReducedFunctional_eq`). Its laws under
-translations, rotations and constant changes of the line frame are in
-`TauCeti.Analysis.PDE.Vortex.Equivariance`.
+({name}`TauCeti.Vortex.sobolevReducedFunctional_midpoint_add_add_le`). At a minimizer $`u` this
+becomes the quadratic growth bound $`I(u) + \|\nabla(v - u)\|_2^2 / 4 \le I(v)` for every $`v`
+({forward}`TauCeti.Vortex.sobolevReducedFunctional_add_le_of_forall_le`). Two minimizers therefore
+have the same weak gradient, so they differ by a constant, which vanishes because both are square
+integrable on the plane ({forward}`TauCeti.Vortex.eq_of_forall_sobolevReducedFunctional_le`,
+{forward}`TauCeti.Vortex.existsUnique_forall_sobolevReducedFunctional_le`). The solution of the
+reduced equation obtained by minimization is thus a function of $`P`,
+{forward}`TauCeti.Vortex.reducedMinimizer`, characterized by
+{forward}`TauCeti.Vortex.eq_reducedMinimizer_iff`; it depends on $`P` only through $`I`
+({forward}`TauCeti.Vortex.reducedMinimizer_eq_of_forall_sobolevReducedFunctional_eq`). Its laws
+under translations, rotations and constant changes of the line frame are in
+{module -checked}`TauCeti.Analysis.PDE.Vortex.Equivariance`.
 
-Since `I(0) = 0`, the minimum is at most `0`; in particular the potential of a minimizer is
+Since $`I(0) = 0`, the minimum is at most $`0`; in particular the potential of a minimizer is
 integrable. The weak Euler–Lagrange equation of the minimizer is in
-`TauCeti.Analysis.PDE.Vortex.EulerLagrange`; its regularity is not treated here.
+{module -checked}`TauCeti.Analysis.PDE.Vortex.EulerLagrange`; its regularity is not treated here.
 
 ## References
 
-* C. H. Taubes, *Arbitrary N-vortex solutions to the first order Ginzburg–Landau equations*,
+* C. H. Taubes, _Arbitrary N-vortex solutions to the first order Ginzburg–Landau equations_,
   Comm. Math. Phys. 72 (1980), 277–292.
-* A. Jaffe and C. H. Taubes, *Vortices and Monopoles*, Progress in Physics 2, Birkhäuser, 1980,
+* A. Jaffe and C. H. Taubes, _Vortices and Monopoles_, Progress in Physics 2, Birkhäuser, 1980,
   Chapter III, Section 4. The functional is strictly convex there, which gives uniqueness.
 -/
 
@@ -96,9 +101,9 @@ private theorem sobolevReducedFunctional_eq_add (P : Polynomial ℂ)
   rw [sobolevReducedFunctional_def, EReal.coe_ennreal_add, hgrad, EReal.coe_ennreal_ofReal,
     max_eq_left (by positivity), EReal.coe_add, add_right_comm]
 
-/-- **Weak lower semicontinuity of Taubes's functional.** For a complex polynomial `P` of degree
-at least one, the functional `TauCeti.Vortex.sobolevReducedFunctional P` is lower semicontinuous
-for the weak topology of `H¹(ℂ) = W^{1,2}(ℂ)`. -/
+/-- *Weak lower semicontinuity of Taubes's functional.* For a complex polynomial {lean}`P` of degree
+at least one, the functional {lean}`TauCeti.Vortex.sobolevReducedFunctional P` is lower
+semicontinuous for the weak topology of $`H^1(\mathbb{C}) = W^{1,2}(\mathbb{C})`. -/
 theorem lowerSemicontinuous_sobolevReducedFunctional {P : Polynomial ℂ} (hm : 0 < P.natDegree) :
     LowerSemicontinuous fun u : WeakSpace ℝ (W1p (volume : Measure ℂ) ⊤ 2) ↦
       sobolevReducedFunctional P ((toWeakSpace ℝ (W1p (volume : Measure ℂ) ⊤ 2)).symm u) := by
@@ -153,9 +158,9 @@ theorem lowerSemicontinuous_sobolevReducedFunctional {P : Polynomial ℂ} (hm : 
   rw [funext fun u ↦ sobolevReducedFunctional_eq_add P (e u)]
   exact hsum
 
-/-- **Existence of a minimizer of Taubes's functional.** For a complex polynomial `P` of degree
-at least one, the functional `TauCeti.Vortex.sobolevReducedFunctional P` attains its minimum on
-`H¹(ℂ) = W^{1,2}(ℂ)`. -/
+/-- *Existence of a minimizer of Taubes's functional.* For a complex polynomial {lean}`P` of degree
+at least one, the functional {lean}`TauCeti.Vortex.sobolevReducedFunctional P` attains its minimum
+on $`H^1(\mathbb{C}) = W^{1,2}(\mathbb{C})`. -/
 theorem exists_forall_sobolevReducedFunctional_le {P : Polynomial ℂ} (hm : 0 < P.natDegree) :
     ∃ u : W1p (volume : Measure ℂ) ⊤ 2,
       ∀ v, sobolevReducedFunctional P u ≤ sobolevReducedFunctional P v := by
@@ -184,7 +189,8 @@ theorem exists_forall_sobolevReducedFunctional_le {P : Polynomial ℂ} (hm : 0 <
 
 /-! ### Uniqueness of the minimizer -/
 
-/-- The minimum of Taubes's functional is a real number: it lies between `⊥` and `I(0) = 0`. -/
+/-- The minimum of Taubes's functional is a real number: it lies between {lean}`(⊥ : EReal)` and
+$`I(0) = 0`. -/
 private theorem exists_coe_eq_of_forall_le {P : Polynomial ℂ} {u : W1p (volume : Measure ℂ) ⊤ 2}
     (hu : ∀ w, sobolevReducedFunctional P u ≤ sobolevReducedFunctional P w) :
     ∃ a : ℝ, sobolevReducedFunctional P u = a :=
@@ -192,8 +198,9 @@ private theorem exists_coe_eq_of_forall_le {P : Polynomial ℂ} {u : W1p (volume
     (((hu 0).trans_eq sobolevReducedFunctional_zero).trans_lt EReal.zero_lt_top).ne
     (sobolevReducedFunctional_ne_bot P u)).symm⟩
 
-/-- **Quadratic growth of Taubes's functional at its minimizer.** If `u` minimizes Taubes's
-functional on `H¹(ℂ)`, then `I(u) + ‖∇(v - u)‖₂² / 4 ≤ I(v)` for every `v ∈ H¹(ℂ)`. -/
+/-- *Quadratic growth of Taubes's functional at its minimizer.* If {lean}`u` minimizes Taubes's
+functional on $`H^1(\mathbb{C})`, then $`I(u) + \|\nabla(v - u)\|_2^2 / 4 \le I(v)` for every
+$`v \in H^1(\mathbb{C})`. -/
 theorem sobolevReducedFunctional_add_le_of_forall_le {P : Polynomial ℂ} (hm : 0 < P.natDegree)
     {u : W1p (volume : Measure ℂ) ⊤ 2} (hu : ∀ w, sobolevReducedFunctional P u ≤
       sobolevReducedFunctional P w) (v : W1p (volume : Measure ℂ) ⊤ 2) :
@@ -219,8 +226,8 @@ theorem sobolevReducedFunctional_add_le_of_forall_le {P : Polynomial ℂ} (hm : 
       norm_cast at hle hmid ⊢
       linarith
 
-/-- **Uniqueness of the minimizer of Taubes's functional.** Two minimizers of Taubes's functional
-on `H¹(ℂ)` are equal. -/
+/-- *Uniqueness of the minimizer of Taubes's functional.* Two minimizers of Taubes's functional
+on $`H^1(\mathbb{C})` are equal. -/
 theorem eq_of_forall_sobolevReducedFunctional_le {P : Polynomial ℂ} (hm : 0 < P.natDegree)
     {u v : W1p (volume : Measure ℂ) ⊤ 2}
     (hu : ∀ w, sobolevReducedFunctional P u ≤ sobolevReducedFunctional P w)
@@ -235,8 +242,9 @@ theorem eq_of_forall_sobolevReducedFunctional_le {P : Polynomial ℂ} (hm : 0 < 
   -- So `v - u` vanishes, since the only square integrable constant on `ℂ` is `0`.
   exact (sub_eq_zero.1 (W1p.eq_zero_of_gradient_eq_zero ENNReal.ofNat_ne_top hgrad)).symm
 
-/-- **Existence and uniqueness of the minimizer of Taubes's functional.** For a complex polynomial
-`P` of degree at least one, Taubes's functional has exactly one minimizer on `H¹(ℂ)`. -/
+/-- *Existence and uniqueness of the minimizer of Taubes's functional.* For a complex polynomial
+{lean}`P` of degree at least one, Taubes's functional has exactly one minimizer on
+$`H^1(\mathbb{C})`. -/
 theorem existsUnique_forall_sobolevReducedFunctional_le {P : Polynomial ℂ}
     (hm : 0 < P.natDegree) :
     ∃! u : W1p (volume : Measure ℂ) ⊤ 2,
@@ -247,12 +255,12 @@ theorem existsUnique_forall_sobolevReducedFunctional_le {P : Polynomial ℂ}
 /-! ### The minimizer -/
 
 variable (P : Polynomial ℂ) in
-/-- **The minimizer of Taubes's functional** `TauCeti.Vortex.sobolevReducedFunctional P` on
-`H¹(ℂ)`. When `P` has degree at least one, it is the unique minimizer
-(`TauCeti.Vortex.eq_reducedMinimizer_iff`); its smooth representative corrects the background
-amplitude of `P` to the amplitude of a vortex with zero divisor `P`
-(`TauCeti.Vortex.exists_contDiff_ae_eq_and_laplacian_eq_of_forall_sobolevReducedFunctional_le`).
-For constant `P` it is an arbitrary element of `H¹(ℂ)`. -/
+/-- *The minimizer of Taubes's functional* {lean}`TauCeti.Vortex.sobolevReducedFunctional P` on
+$`H^1(\mathbb{C})`. When {lean}`P` has degree at least one, it is the unique minimizer
+({forward}`TauCeti.Vortex.eq_reducedMinimizer_iff`); its smooth representative corrects the
+background amplitude of {lean}`P` to the amplitude of a vortex with zero divisor {lean}`P`
+({name (scope := "TauCeti.Analysis.PDE.Vortex.Existence")}`TauCeti.Vortex.exists_contDiff_ae_eq_and_laplacian_eq_of_forall_sobolevReducedFunctional_le`).
+For constant {lean}`P` it is an arbitrary element of $`H^1(\mathbb{C})`. -/
 def reducedMinimizer : W1p (volume : Measure ℂ) ⊤ 2 :=
   Classical.epsilon fun u ↦ ∀ v, sobolevReducedFunctional P u ≤ sobolevReducedFunctional P v
 
@@ -262,7 +270,8 @@ theorem forall_sobolevReducedFunctional_reducedMinimizer_le {P : Polynomial ℂ}
     sobolevReducedFunctional P (reducedMinimizer P) ≤ sobolevReducedFunctional P v :=
   Classical.epsilon_spec (exists_forall_sobolevReducedFunctional_le hm) v
 
-/-- An element of `H¹(ℂ)` is the minimizer of Taubes's functional exactly when it minimizes it. -/
+/-- An element of $`H^1(\mathbb{C})` is the minimizer of Taubes's functional exactly when it
+minimizes it. -/
 theorem eq_reducedMinimizer_iff {P : Polynomial ℂ} (hm : 0 < P.natDegree)
     {u : W1p (volume : Measure ℂ) ⊤ 2} :
     u = reducedMinimizer P ↔ ∀ v, sobolevReducedFunctional P u ≤ sobolevReducedFunctional P v :=
@@ -270,7 +279,7 @@ theorem eq_reducedMinimizer_iff {P : Polynomial ℂ} (hm : 0 < P.natDegree)
     fun hu ↦ eq_of_forall_sobolevReducedFunctional_le hm hu
       (forall_sobolevReducedFunctional_reducedMinimizer_le hm)⟩
 
-/-- The minimizer depends on `P` only through Taubes's functional: polynomials with the same
+/-- The minimizer depends on {lean}`P` only through Taubes's functional: polynomials with the same
 functional have the same minimizer. -/
 theorem reducedMinimizer_eq_of_forall_sobolevReducedFunctional_eq {P Q : Polynomial ℂ}
     (h : ∀ u, sobolevReducedFunctional Q u = sobolevReducedFunctional P u) :

@@ -8,71 +8,80 @@ module
 public import Mathlib.Analysis.SpecialFunctions.Pow.Deriv
 public import TauCeti.Analysis.InnerProductSpace.Laplacian.Basic
 import TauCeti.Analysis.SpecialFunctions.Pow.Real
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The Euclidean Yamabe bubbles
 
-On a real inner product space `E` of dimension `n`, the *conformal coefficient* and the
-*critical Sobolev exponent* are
+On a real inner product space $`E` of dimension $`n`, the _conformal coefficient_ and the
+_critical Sobolev exponent_ are
 
-`aₙ = 4 (n - 1) / (n - 2)`,  `pₙ = 2 n / (n - 2)`,
+$`a_n = 4 (n - 1) / (n - 2)`,  $`p_n = 2 n / (n - 2)`,
 
-so that, for `n > 2`, the conformal Laplacian of a metric `g` is `aₙ Δ⁺_g + Scal_g`, with
-`Δ⁺ = -Δ` the nonnegative Laplacian. The *bubble* of scale `t > 0` centred at `b` is
+so that, for $`n > 2`, the conformal Laplacian of a metric $`g` is
+$`a_n \Delta^+_g + \operatorname{Scal}_g`, with $`\Delta^+ = -\Delta` the nonnegative Laplacian. The
+_bubble_ of scale $`t > 0` centred at $`b` is
 
-`U_{t,b}(x) = (2 t / (t² + ‖x - b‖²)) ^ ((n - 2) / 2)`.
+$`U_{t,b}(x) = \left(\frac{2t}{t^2 + \|x - b\|^2}\right)^{(n - 2)/2}`.
 
-The definitions are total: they make sense in every dimension, and at `n = 2` the divisions by
-`n - 2` evaluate to `0` by Lean's convention. Their geometric and analytic meaning is classical
-only for `n > 2`, which is the setting of the Yamabe problem.
+The definitions are total: they make sense in every dimension, and at $`n = 2` the divisions by
+$`n - 2` evaluate to $`0` by Lean's convention. Their geometric and analytic meaning is classical
+only for $`n > 2`, which is the setting of the Yamabe problem.
 
-Classically, for `n > 2`, `U_{t,b} ^ (4 / (n - 2))` times the Euclidean metric is the pullback of
-the unit round metric of `Sⁿ` under `x ↦ σ⁻¹ ((2 / t) • (x - b))`, where `σ = stereographic' n v`
-is Mathlib's stereographic chart from a unit vector `v`; this identification is
-`TauCeti.Yamabe.inner_mfderiv_stereographic'_symm_smul_sub`. Accordingly, the bubble solves the
-conformal Laplacian equation whose right-hand side carries the scalar curvature `n (n - 1)` of the
-unit sphere:
+Classically, for $`n > 2`, $`U_{t,b}^{4 / (n - 2)}` times the Euclidean metric is the pullback of
+the unit round metric of $`S^n` under $`x \mapsto \sigma^{-1} ((2 / t) \cdot (x - b))`, where
+$`\sigma = \operatorname{stereographic'}(n, v)` is Mathlib's stereographic chart from a unit vector
+$`v`; this identification is
+{name (scope := "TauCeti.Analysis.PDE.Yamabe.Bubble.Stereographic")}`TauCeti.Yamabe.inner_mfderiv_stereographic'_symm_smul_sub`.
+Accordingly, the bubble solves the conformal Laplacian equation whose right-hand side carries the
+scalar curvature $`n(n - 1)` of the unit sphere:
 
-`aₙ (-Δ U_{t,b}) = n (n - 1) U_{t,b} ^ (pₙ - 1)`.
+$`a_n (-\Delta U_{t,b}) = n(n - 1) U_{t,b}^{p_n - 1}`.
 
-As stated, this equation is proved here for every `n ≠ 2`; in dimensions `0` and `1` both sides
+As stated, this equation is proved here for every $`n \ne 2`; in dimensions $`0` and $`1` both sides
 vanish, and it carries no geometric content.
 
-For `n > 2`, these functions are the extremals of the sharp Euclidean Sobolev inequality and the
+For $`n > 2`, these functions are the extremals of the sharp Euclidean Sobolev inequality and the
 local models for the test functions of the Yamabe problem.
 
 ## Main declarations
 
-* `TauCeti.Yamabe.conformalCoefficient`, `TauCeti.Yamabe.criticalExponent`: the constants `aₙ`
-  and `pₙ`.
-* `TauCeti.Yamabe.bubble`: the bubble `U_{t,b}`.
-* `TauCeti.Yamabe.bubble_pos`, `TauCeti.Yamabe.contDiff_bubble`: positivity and smoothness.
-* `TauCeti.Yamabe.bubble_zero_sub`, `TauCeti.Yamabe.bubble_zero_smul`: every bubble is a
-  translate of a rescaled standard bubble `U_{1,0}`.
-* `TauCeti.Yamabe.bubble_rpow_criticalExponent`,
-  `TauCeti.Yamabe.bubble_rpow_criticalExponent_eq_mul_rpow_neg_one_add_norm_sq`: the critical
-  power of a bubble, and its form as a rescaled translate of a Japanese bracket power.
-* `TauCeti.Yamabe.bubbleRadialWeight`, `TauCeti.Yamabe.continuous_bubbleRadialWeight`,
-  `TauCeti.Yamabe.bubbleRadialWeight_pos`, `TauCeti.Yamabe.bubbleRadialWeight_norm_eq`: the
-  radial critical-mass density of the unit bubble, its regularity, positivity, and identification
-  with the polar Jacobian times the unit bubble's critical power.
-* `TauCeti.Yamabe.bubble_sq`: the square of a bubble as a power of its profile.
-* `TauCeti.Yamabe.bubble_rpow_four_div_finrank_sub_two`: the conformal factor
-  `U_{t,b} ^ (4 / (n - 2))` of a bubble.
-* `TauCeti.Yamabe.hasFDerivAt_bubble`: the differential of a bubble without completeness.
-* `TauCeti.Yamabe.hasGradientAt_bubble`, `TauCeti.Yamabe.norm_fderiv_bubble`,
-  `TauCeti.Yamabe.norm_fderiv_bubble_sq`: the gradient of a bubble and the norm and squared norm
-  of its differential.
-* `TauCeti.Yamabe.laplacian_div_add_norm_sub_sq_rpow`: the Laplacian of an arbitrary real power
-  of the bubble profile `y ↦ 2 t / (t² + ‖y - b‖²)`.
-* `TauCeti.Yamabe.laplacian_bubble`: `Δ U_{t,b} = -(n (n - 2) / 4) U_{t,b} ^ (pₙ - 1)`.
-* `TauCeti.Yamabe.conformalCoefficient_mul_neg_laplacian_bubble`: the bubble equation
-  `aₙ (-Δ U_{t,b}) = n (n - 1) U_{t,b} ^ (pₙ - 1)`.
+* {forward}`TauCeti.Yamabe.conformalCoefficient`, {forward}`TauCeti.Yamabe.criticalExponent`: the
+  constants $`a_n` and $`p_n`.
+* {forward}`TauCeti.Yamabe.bubble`: the bubble $`U_{t,b}`.
+* {forward}`TauCeti.Yamabe.bubble_pos`, {forward}`TauCeti.Yamabe.contDiff_bubble`: positivity and
+  smoothness.
+* {forward}`TauCeti.Yamabe.bubble_zero_sub`, {forward}`TauCeti.Yamabe.bubble_zero_smul`: every
+  bubble is a translate of a rescaled standard bubble $`U_{1,0}`.
+* {forward}`TauCeti.Yamabe.bubble_rpow_criticalExponent`,
+  {forward}`TauCeti.Yamabe.bubble_rpow_criticalExponent_eq_mul_rpow_neg_one_add_norm_sq`: the
+  critical power of a bubble, and its form as a rescaled translate of a Japanese bracket power.
+* {forward}`TauCeti.Yamabe.bubbleRadialWeight`,
+  {forward}`TauCeti.Yamabe.continuous_bubbleRadialWeight`,
+  {forward}`TauCeti.Yamabe.bubbleRadialWeight_pos`,
+  {forward}`TauCeti.Yamabe.bubbleRadialWeight_norm_eq`: the radial critical-mass density of the unit
+  bubble, its regularity, positivity, and identification with the polar Jacobian times the unit
+  bubble's critical power.
+* {forward}`TauCeti.Yamabe.bubble_sq`: the square of a bubble as a power of its profile.
+* {forward}`TauCeti.Yamabe.bubble_rpow_four_div_finrank_sub_two`: the conformal factor
+  $`U_{t,b}^{4 / (n - 2)}` of a bubble.
+* {forward}`TauCeti.Yamabe.hasFDerivAt_bubble`: the differential of a bubble without completeness.
+* {forward}`TauCeti.Yamabe.hasGradientAt_bubble`, {forward}`TauCeti.Yamabe.norm_fderiv_bubble`,
+  {forward}`TauCeti.Yamabe.norm_fderiv_bubble_sq`: the gradient of a bubble and the norm and squared
+  norm of its differential.
+* {forward}`TauCeti.Yamabe.laplacian_div_add_norm_sub_sq_rpow`: the Laplacian of an arbitrary real
+  power of the bubble profile $`y \mapsto 2t / (t^2 + \|y - b\|^2)`.
+* {forward}`TauCeti.Yamabe.laplacian_bubble`:
+  $`\Delta U_{t,b} = -(n (n - 2) / 4) U_{t,b}^{p_n - 1}`.
+* {forward}`TauCeti.Yamabe.conformalCoefficient_mul_neg_laplacian_bubble`: the bubble equation
+  $`a_n (-\Delta U_{t,b}) = n(n - 1) U_{t,b}^{p_n - 1}`.
 
 ## References
 
-* J. M. Lee and T. H. Parker, *The Yamabe problem*, Bull. Amer. Math. Soc. 17 (1987), §2–§3.
-* T. Aubin, *Problèmes isopérimétriques et espaces de Sobolev*, J. Differential Geom. 11 (1976).
+* J. M. Lee and T. H. Parker, _The Yamabe problem_, Bull. Amer. Math. Soc. 17 (1987), §2–§3.
+* T. Aubin, _Problèmes isopérimétriques et espaces de Sobolev_, J. Differential Geom. 11 (1976).
 -/
 
 public section
@@ -84,35 +93,35 @@ namespace TauCeti.Yamabe
 open InnerProductSpace Laplacian Module
 open scoped ENNReal Gradient
 
-/-- The exponent `pₙ = 2 n / (n - 2)`; for `n > 2` it is the critical Sobolev exponent of `H¹` in
-dimension `n`. At `n = 2` it is `0` by the convention for division by zero. -/
+/-- The exponent $`p_n = 2 n / (n - 2)`; for $`n > 2` it is the critical Sobolev exponent of $`H^1`
+in dimension {lean}`n`. At $`n = 2` it is $`0` by the convention for division by zero. -/
 def criticalExponent (n : ℕ) : ℝ := 2 * n / (n - 2)
 
-/-- Unfolding lemma for `TauCeti.Yamabe.criticalExponent`. -/
+/-- Unfolding lemma for {name}`TauCeti.Yamabe.criticalExponent`. -/
 theorem criticalExponent_def (n : ℕ) : criticalExponent n = 2 * n / (n - 2) := (rfl)
 
-/-- The critical exponent is positive in every dimension `n > 2`. -/
+/-- The critical exponent is positive in every dimension $`n > 2`. -/
 theorem criticalExponent_pos {n : ℕ} (hn : 2 < n) : 0 < criticalExponent n := by
   have h : (2 : ℝ) < n := by exact_mod_cast hn
   rw [criticalExponent_def]
   exact div_pos (by linarith) (by linarith)
 
-/-- The critical exponent is positive exactly in the dimensions `n > 2`; it is `0` for `n = 0` and
-`n = 2`, and `-2` for `n = 1`. -/
+/-- The critical exponent is positive exactly in the dimensions $`n > 2`; it is $`0` for $`n = 0`
+and $`n = 2`, and $`-2` for $`n = 1`. -/
 theorem criticalExponent_pos_iff {n : ℕ} : 0 < criticalExponent n ↔ 2 < n := by
   refine ⟨fun h ↦ ?_, criticalExponent_pos⟩
   by_contra hn
   obtain rfl | rfl | rfl : n = 0 ∨ n = 1 ∨ n = 2 := by omega
   all_goals norm_num [criticalExponent_def] at h
 
-/-- The critical exponent exceeds `2` in every dimension `n > 2`. -/
+/-- The critical exponent exceeds $`2` in every dimension $`n > 2`. -/
 theorem two_lt_criticalExponent {n : ℕ} (hn : 2 < n) : 2 < criticalExponent n := by
   have h : (2 : ℝ) < n := by exact_mod_cast hn
   rw [criticalExponent_def, lt_div_iff₀ (by linarith)]
   linarith
 
-/-- The exponent `2 / pₙ` of the critical norm is `(n - 2) / n`; at `n = 0` and `n = 2` both sides
-vanish by the convention for division by zero. -/
+/-- The exponent $`2 / p_n` of the critical norm is $`(n - 2) / n`; at $`n = 0` and $`n = 2` both
+sides vanish by the convention for division by zero. -/
 theorem two_div_criticalExponent (n : ℕ) : 2 / criticalExponent n = ((n : ℝ) - 2) / n := by
   rcases eq_or_ne n 0 with rfl | h₀
   · simp [criticalExponent_def]
@@ -123,8 +132,8 @@ theorem two_div_criticalExponent (n : ℕ) : 2 / criticalExponent n = ((n : ℝ)
   rw [criticalExponent_def]
   field_simp
 
-/-- The exponent `1 - 2 / pₙ`, by which a total volume scales the Yamabe quotient, is `2 / n`; at
-`n = 2` both sides are `1` by the convention for division by zero. -/
+/-- The exponent $`1 - 2 / p_n`, by which a total volume scales the Yamabe quotient, is $`2 / n`; at
+$`n = 2` both sides are $`1` by the convention for division by zero. -/
 theorem one_sub_two_div_criticalExponent {n : ℕ} (hn : n ≠ 0) :
     1 - 2 / criticalExponent n = 2 / (n : ℝ) := by
   have hn' : (n : ℝ) ≠ 0 := by exact_mod_cast hn
@@ -132,7 +141,7 @@ theorem one_sub_two_div_criticalExponent {n : ℕ} (hn : n ≠ 0) :
   field_simp
   ring
 
-/-- The critical exponent, viewed in `ℝ≥0∞`, is Sobolev conjugate to `2`. -/
+/-- The critical exponent, viewed in $`\mathbb{R}\ge0\infty`, is Sobolev conjugate to $`2`. -/
 theorem inv_ofReal_criticalExponent_add_inv_eq_inv {n : ℕ} (hn : 2 < n) :
     (ENNReal.ofReal (criticalExponent n))⁻¹ + (n : ℝ≥0∞)⁻¹ = (2 : ℝ≥0∞)⁻¹ := by
   have hn0 : n ≠ 0 := by omega
@@ -147,57 +156,58 @@ theorem inv_ofReal_criticalExponent_add_inv_eq_inv {n : ℕ} (hn : 2 < n) :
   field_simp
   ring
 
-/-- The coefficient `aₙ = 4 (n - 1) / (n - 2)`; for `n > 2` it is the coefficient of the
-nonnegative Laplacian in the conformal Laplacian `aₙ Δ⁺ + Scal` in dimension `n`. At `n = 2` it is
-`0` by the convention for division by zero. -/
+/-- The coefficient $`a_n = 4 (n - 1) / (n - 2)`; for $`n > 2` it is the coefficient of the
+nonnegative Laplacian in the conformal Laplacian $`a_n \Delta^+ + \operatorname{Scal}` in dimension
+{lean}`n`. At $`n = 2` it is $`0` by the convention for division by zero. -/
 def conformalCoefficient (n : ℕ) : ℝ := 4 * (n - 1) / (n - 2)
 
-/-- Unfolding lemma for `TauCeti.Yamabe.conformalCoefficient`. -/
+/-- Unfolding lemma for {name}`TauCeti.Yamabe.conformalCoefficient`. -/
 theorem conformalCoefficient_def (n : ℕ) :
     conformalCoefficient n = 4 * (n - 1) / (n - 2) := (rfl)
 
-/-- The conformal coefficient is positive in every dimension `n > 2`. -/
+/-- The conformal coefficient is positive in every dimension $`n > 2`. -/
 theorem conformalCoefficient_pos {n : ℕ} (hn : 2 < n) : 0 < conformalCoefficient n := by
   have h : (2 : ℝ) < n := by exact_mod_cast hn
   rw [conformalCoefficient_def]
   exact div_pos (by linarith) (by linarith)
 
-/-- The conformal coefficient is nonnegative in every dimension: positive for `n > 2`, `0` for
-`n = 1` and (by division by zero) `n = 2`, and `2` for `n = 0`. -/
+/-- The conformal coefficient is nonnegative in every dimension: positive for $`n > 2`, $`0` for
+$`n = 1` and (by division by zero) $`n = 2`, and $`2` for $`n = 0`. -/
 theorem conformalCoefficient_nonneg (n : ℕ) : 0 ≤ conformalCoefficient n := by
   rcases lt_or_ge 2 n with hn | hn
   · exact (conformalCoefficient_pos hn).le
   · interval_cases n <;> norm_num [conformalCoefficient_def]
 
-/-- Radial critical-mass density `s ^ (n - 1) * (2 / (1 + s²)) ^ n` of the unit bubble `U_{1,0}`. -/
+/-- Radial critical-mass density $`s^{n - 1} \cdot (2 / (1 + s^2))^n` of the unit bubble $`U_{1,0}`.
+-/
 def bubbleRadialWeight (n : ℕ) (s : ℝ) : ℝ := s ^ (n - 1) * (2 / (1 + s ^ 2)) ^ n
 
-/-- Unfolding lemma for `TauCeti.Yamabe.bubbleRadialWeight`. -/
+/-- Unfolding lemma for {name}`TauCeti.Yamabe.bubbleRadialWeight`. -/
 theorem bubbleRadialWeight_def (n : ℕ) (s : ℝ) :
     bubbleRadialWeight n s = s ^ (n - 1) * (2 / (1 + s ^ 2)) ^ n := (rfl)
 
-/-- The radial bubble weight `bubbleRadialWeight n` is continuous on `ℝ`. -/
+/-- The radial bubble weight {lean}`bubbleRadialWeight n` is continuous on $`\mathbb{R}`. -/
 @[fun_prop]
 theorem continuous_bubbleRadialWeight (n : ℕ) : Continuous (bubbleRadialWeight n) :=
   (continuous_pow (n - 1)).mul ((continuous_const.div
     (continuous_const.add (continuous_pow 2)) fun _ ↦ by dsimp; positivity).pow n)
 
-/-- The radial bubble weight `bubbleRadialWeight n s` is positive for `s > 0`. -/
+/-- The radial bubble weight {lean}`bubbleRadialWeight n s` is positive for $`s > 0`. -/
 theorem bubbleRadialWeight_pos {n : ℕ} {s : ℝ} (hs : 0 < s) : 0 < bubbleRadialWeight n s := by
   rw [bubbleRadialWeight_def]; positivity
 
-/-- The radial bubble weight `bubbleRadialWeight n s` is nonnegative for `s ≥ 0`. -/
+/-- The radial bubble weight {lean}`bubbleRadialWeight n s` is nonnegative for $`s \ge 0`. -/
 theorem bubbleRadialWeight_nonneg {n : ℕ} {s : ℝ} (hs : 0 ≤ s) : 0 ≤ bubbleRadialWeight n s := by
   rw [bubbleRadialWeight_def]; positivity
 
 variable {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E]
 
-/-- The **bubble** `U_{t,b}(x) = (2 t / (t² + ‖x - b‖²)) ^ ((n - 2) / 2)` of scale `t` centred at
-`b`, where `n` is the dimension of `E`. -/
+/-- The *bubble* $`U_{t,b}(x) = \left(\frac{2t}{t^2 + \|x - b\|^2}\right)^{(n - 2)/2}` of scale
+{lean}`t` centred at {lean}`b`, where $`n` is the dimension of {lean}`E`. -/
 def bubble (t : ℝ) (b x : E) : ℝ :=
   (2 * t / (t ^ 2 + ‖x - b‖ ^ 2)) ^ (((Module.finrank ℝ E : ℝ) - 2) / 2)
 
-/-- Unfolding lemma for `TauCeti.Yamabe.bubble`. -/
+/-- Unfolding lemma for {name}`TauCeti.Yamabe.bubble`. -/
 theorem bubble_apply (t : ℝ) (b x : E) :
     bubble t b x = (2 * t / (t ^ 2 + ‖x - b‖ ^ 2)) ^ (((Module.finrank ℝ E : ℝ) - 2) / 2) :=
   (rfl)
@@ -207,13 +217,13 @@ theorem bubble_pos {t : ℝ} (ht : 0 < t) (b x : E) : 0 < bubble t b x := by
   rw [bubble_apply]
   positivity
 
-/-- A bubble of scale `0` is constant, equal to `0 ^ ((n - 2) / 2)`. -/
+/-- A bubble of scale $`0` is constant, equal to $`0^{(n - 2) / 2}`. -/
 theorem bubble_zero_left (b : E) :
     bubble 0 b = fun _ ↦ (0 : ℝ) ^ (((Module.finrank ℝ E : ℝ) - 2) / 2) := by
   funext x
   simp [bubble_apply]
 
-/-- A bubble is smooth. For `t = 0` it is constant, equal to `0 ^ ((n - 2) / 2)`. -/
+/-- A bubble is smooth. For $`t = 0` it is constant, equal to $`0^{(n - 2) / 2}`. -/
 theorem contDiff_bubble (t : ℝ) (b : E) {m : WithTop ℕ∞} : ContDiff ℝ m (bubble t b) := by
   rcases eq_or_ne t 0 with rfl | ht
   · rw [bubble_zero_left]
@@ -226,13 +236,14 @@ theorem contDiff_bubble (t : ℝ) (b : E) {m : WithTop ℕ∞} : ContDiff ℝ m 
       (contDiffAt_const.add ((contDiff_id.sub contDiff_const).norm_sq ℝ).contDiffAt) (hq x)
   exact hcd.rpow_const_of_ne (div_ne_zero (mul_ne_zero two_ne_zero ht) (hq x))
 
-/-- The bubble centred at `b` is the translate by `b` of the bubble centred at the origin. -/
+/-- The bubble centred at {lean}`b` is the translate by {lean}`b` of the bubble centred at the
+origin. -/
 theorem bubble_zero_sub (t : ℝ) (b x : E) : bubble t 0 (x - b) = bubble t b x := by
   rw [bubble_apply, bubble_apply, sub_zero]
 
-/-- The bubble of scale `t` centred at the origin is the rescaled standard bubble:
-`U_{t,0}(t x) = t ^ (-(n - 2) / 2) U_{1,0}(x)`. For `t = 0` both sides are the constant
-`0 ^ ((n - 2) / 2)`, and for `t < 0` the real powers of negative numbers agree as well. -/
+/-- The bubble of scale {lean}`t` centred at the origin is the rescaled standard bubble:
+$`U_{t,0}(t x) = t^{-(n - 2) / 2} U_{1,0}(x)`. For $`t = 0` both sides are the constant
+$`0^{(n - 2) / 2}`, and for $`t < 0` the real powers of negative numbers agree as well. -/
 theorem bubble_zero_smul (t : ℝ) (x : E) :
     bubble t 0 (t • x) = t ^ (-(((Module.finrank ℝ E : ℝ) - 2) / 2)) * bubble 1 0 x := by
   rcases eq_or_ne t 0 with rfl | ht
@@ -247,7 +258,7 @@ theorem bubble_zero_smul (t : ℝ) (x : E) :
     ← Real.rpow_neg_eq_inv_rpow, mul_comm]
 
 /-- The square of a bubble under translation and dilation:
-`U_{t,b}(b + t x)² = t ^ (-(n - 2)) U_{1,0}(x)²`. -/
+$`U_{t,b}(b + t x)^2 = t^{-(n - 2)} U_{1,0}(x)^2`. -/
 theorem bubble_sq_add_smul {t : ℝ} (ht : 0 < t) (b x : E) :
     bubble t b (b + t • x) ^ 2 =
       t ^ (-((finrank ℝ E : ℝ) - 2)) * bubble 1 0 x ^ 2 := by
@@ -258,8 +269,8 @@ theorem bubble_sq_add_smul {t : ℝ} (ht : 0 < t) (b x : E) :
       -((finrank ℝ E : ℝ) - 2) := by push_cast; ring
   rw [hb, mul_pow, ← Real.rpow_mul_natCast ht.le, hexp]
 
-/-- In dimension `n ≠ 2`, the critical power of a bubble is
-`U_{t,b} ^ pₙ = (2 t / (t² + ‖x - b‖²)) ^ n`. -/
+/-- In dimension $`n \ne 2`, the critical power of a bubble is
+$`U_{t,b}^{p_n} = \left(\frac{2t}{t^2 + \|x - b\|^2}\right)^n`. -/
 theorem bubble_rpow_criticalExponent (hn : finrank ℝ E ≠ 2) {t : ℝ} (ht : 0 < t) (b x : E) :
     bubble t b x ^ criticalExponent (finrank ℝ E) =
       (2 * t / (t ^ 2 + ‖x - b‖ ^ 2)) ^ finrank ℝ E := by
@@ -269,16 +280,17 @@ theorem bubble_rpow_criticalExponent (hn : finrank ℝ E ≠ 2) {t : ℝ} (ht : 
   congr 1
   field_simp
 
-/-- In dimension `n ≠ 2`, `bubbleRadialWeight n ‖x‖` equals the polar Jacobian `‖x‖ ^ (n - 1)`
-times the critical power `bubble 1 0 x ^ pₙ` of the standard unit bubble. -/
+/-- In dimension $`n \ne 2`, {name}`bubbleRadialWeight` applied to $`n` and $`\|x\|` equals the
+polar Jacobian $`\|x\|^{n - 1}` times the critical power $`\operatorname{bubble}(1, 0, x)^{p_n}` of
+the standard unit bubble. -/
 theorem bubbleRadialWeight_norm_eq (hn : finrank ℝ E ≠ 2) (x : E) :
     bubbleRadialWeight (finrank ℝ E) ‖x‖ =
       ‖x‖ ^ (finrank ℝ E - 1) * bubble 1 0 x ^ criticalExponent (finrank ℝ E) := by
   rw [bubbleRadialWeight_def, bubble_rpow_criticalExponent hn one_pos 0 x]
   simp
 
-/-- In dimension `n ≥ 2`, the square of a bubble is a power of its profile:
-`U_{t,b} ^ 2 = (2 t / (t² + ‖x - b‖²)) ^ (n - 2)`. -/
+/-- In dimension $`n \ge 2`, the square of a bubble is a power of its profile:
+$`U_{t,b}^2 = \left(\frac{2t}{t^2 + \|x - b\|^2}\right)^{n - 2}`. -/
 theorem bubble_sq (hn : 2 ≤ finrank ℝ E) {t : ℝ} (ht : 0 ≤ t) (b x : E) :
     bubble t b x ^ 2 = (2 * t / (t ^ 2 + ‖x - b‖ ^ 2)) ^ (finrank ℝ E - 2) := by
   rw [bubble_apply, ← Real.rpow_mul_natCast (by positivity), ← Real.rpow_natCast _ (_ - 2)]
@@ -286,8 +298,8 @@ theorem bubble_sq (hn : 2 ≤ finrank ℝ E) {t : ℝ} (ht : 0 ≤ t) (b x : E) 
   push_cast [Nat.cast_sub hn]
   ring
 
-/-- In dimension `n ≠ 2`, the critical power of a bubble is a rescaled translate of a power of the
-Japanese bracket: `U_{t,b}(x) ^ pₙ = (2 / t) ^ n (1 + ‖t⁻¹ (x - b)‖²) ^ (-n)`. -/
+/-- In dimension $`n \ne 2`, the critical power of a bubble is a rescaled translate of a power of
+the Japanese bracket: $`U_{t,b}(x)^{p_n} = (2 / t)^n (1 + \|t^{-1} (x - b)\|^2)^{-n}`. -/
 theorem bubble_rpow_criticalExponent_eq_mul_rpow_neg_one_add_norm_sq (hn : finrank ℝ E ≠ 2)
     {t : ℝ} (ht : 0 < t) (b x : E) :
     bubble t b x ^ criticalExponent (finrank ℝ E) =
@@ -297,8 +309,8 @@ theorem bubble_rpow_criticalExponent_eq_mul_rpow_neg_one_add_norm_sq (hn : finra
   congr 1
   field_simp
 
-/-- In dimension `n ≠ 2`, the Yamabe conformal factor of a bubble is
-`U_{t,b} ^ (4 / (n - 2)) = (2 t / (t² + ‖x - b‖²)) ^ 2`. -/
+/-- In dimension $`n \ne 2`, the Yamabe conformal factor of a bubble is
+$`U_{t,b}^{4 / (n - 2)} = \left(\frac{2t}{t^2 + \|x - b\|^2}\right)^2`. -/
 theorem bubble_rpow_four_div_finrank_sub_two (hn : finrank ℝ E ≠ 2) {t : ℝ} (ht : 0 < t)
     (b x : E) :
     bubble t b x ^ (4 / ((finrank ℝ E : ℝ) - 2)) = (2 * t / (t ^ 2 + ‖x - b‖ ^ 2)) ^ 2 := by
@@ -308,11 +320,11 @@ theorem bubble_rpow_four_div_finrank_sub_two (hn : finrank ℝ E ≠ 2) {t : ℝ
     norm_num
   rw [bubble_apply, ← Real.rpow_mul (by positivity), hexp, Real.rpow_natCast]
 
-/-- **The differential of a bubble**:
-`D U_{t,b}(x)[v] = -((n - 2) / (t² + ‖x - b‖²)) U_{t,b}(x) ⟪x - b, v⟫`,
-where `n = finrank ℝ E`. The canonical map to the dual gives this formula without
-completeness; only its Riesz inverse, used to define the gradient, needs completeness. For `t = 0`
-the bubble is constant and both sides vanish. -/
+/-- *The differential of a bubble*:
+$`D U_{t,b}(x)[v] = -\frac{n - 2}{t^2 + \|x - b\|^2} U_{t,b}(x) \langle x - b, v \rangle`, where
+$`n = \operatorname{finrank}(\mathbb{R}, E)`. The canonical map to the dual gives this formula
+without completeness; only its Riesz inverse, used to define the gradient, needs completeness. For
+$`t = 0` the bubble is constant and both sides vanish. -/
 theorem hasFDerivAt_bubble (t : ℝ) (b x : E) :
     HasFDerivAt (bubble t b)
       (toDualMap ℝ E
@@ -355,9 +367,9 @@ theorem hasFDerivAt_bubble (t : ℝ) (b x : E) :
 section Gradient
 
 variable [CompleteSpace E] in
-/-- **The gradient of a bubble**:
-`∇U_{t,b}(x) = -((n - 2) / (t² + ‖x - b‖²)) U_{t,b}(x) (x - b)`, where `n` is the dimension of
-`E`. -/
+/-- *The gradient of a bubble*:
+$`\nabla U_{t,b}(x) = -\frac{n - 2}{t^2 + \|x - b\|^2} U_{t,b}(x) (x - b)`, where $`n` is the
+dimension of {lean}`E`. -/
 theorem hasGradientAt_bubble (t : ℝ) (b x : E) :
     HasGradientAt (bubble t b)
       (-(((finrank ℝ E : ℝ) - 2) / (t ^ 2 + ‖x - b‖ ^ 2) * bubble t b x) • (x - b)) x := by
@@ -365,7 +377,7 @@ theorem hasGradientAt_bubble (t : ℝ) (b x : E) :
   exact hasFDerivAt_bubble t b x
 
 variable [CompleteSpace E] in
-/-- The gradient of a bubble, as a value of `gradient`. -/
+/-- The gradient of a bubble, as a value of {name}`gradient`. -/
 theorem gradient_bubble (t : ℝ) (b x : E) :
     ∇ (bubble t b) x =
       -(((finrank ℝ E : ℝ) - 2) / (t ^ 2 + ‖x - b‖ ^ 2) * bubble t b x) • (x - b) :=
@@ -382,7 +394,7 @@ theorem norm_fderiv_bubble {t : ℝ} (ht : 0 < t) (b x : E) :
   ring
 
 /-- The squared norm of the differential of a bubble is the radial function
-`((n - 2) / (2 t)) ² ‖x - b‖² (2 t / (t² + ‖x - b‖²)) ^ n`. -/
+$`\left(\frac{n - 2}{2t}\right)^2 \|x - b\|^2 \left(\frac{2t}{t^2 + \|x - b\|^2}\right)^n`. -/
 theorem norm_fderiv_bubble_sq {t : ℝ} (ht : 0 < t) (b x : E) :
     ‖fderiv ℝ (bubble t b) x‖ ^ 2 = (((finrank ℝ E : ℝ) - 2) / (2 * t)) ^ 2 * ‖x - b‖ ^ 2 *
       (2 * t / (t ^ 2 + ‖x - b‖ ^ 2)) ^ finrank ℝ E := by
@@ -398,8 +410,9 @@ end Gradient
 
 variable [FiniteDimensional ℝ E]
 
-/-- The Laplacian of a real power of the bubble profile `y ↦ 2 t / (t² + ‖y - b‖²)`, by the chain
-rule through the squared distance to `b`. For `t = 0` the profile is `0` and both sides vanish. -/
+/-- The Laplacian of a real power of the bubble profile $`y \mapsto 2t / (t^2 + \|y - b\|^2)`, by
+the chain rule through the squared distance to {lean}`b`. For $`t = 0` the profile is $`0` and both
+sides vanish. -/
 theorem laplacian_div_add_norm_sub_sq_rpow (t k : ℝ) (b x : E) :
     Δ (fun y : E ↦ ((2 * t / (t ^ 2 + ‖y - b‖ ^ 2)) ^ k : ℝ)) x =
       (2 * t) ^ k * (t ^ 2 + ‖x - b‖ ^ 2) ^ (-k - 2) *
@@ -457,9 +470,10 @@ theorem laplacian_div_add_norm_sub_sq_rpow (t k : ℝ) (b x : E) :
   rw [show (-k - 1 - 1 : ℝ) = -k - 2 by ring, h1]
   ring
 
-/-- **The Laplacian of a bubble**: `Δ U_{t,b} = -(n (n - 2) / 4) U_{t,b} ^ (pₙ - 1)`, where
-`n` is the dimension of `E` and `pₙ = 2 n / (n - 2)` is the exponent `criticalExponent n`. The
-identity holds in every dimension; at `n = 2` both sides vanish. -/
+/-- *The Laplacian of a bubble*: $`\Delta U_{t,b} = -(n (n - 2) / 4) U_{t,b}^{p_n - 1}`, where $`n`
+is the dimension of {lean}`E` and $`p_n = 2 n / (n - 2)` is the exponent
+{forward_lean}`criticalExponent n`. The identity holds in every dimension; at $`n = 2` both sides
+vanish. -/
 theorem laplacian_bubble {t : ℝ} (ht : 0 < t) (b x : E) :
     Δ (bubble t b) x = -((Module.finrank ℝ E : ℝ) * (Module.finrank ℝ E - 2) / 4) *
       bubble t b x ^ (criticalExponent (Module.finrank ℝ E) - 1) := by
@@ -480,8 +494,8 @@ theorem laplacian_bubble {t : ℝ} (ht : 0 < t) (b x : E) :
     show -((n - 2) / 2) - 2 = -((n - 2) / 2 + 2) by ring, Real.rpow_neg hQ.le]
   ring
 
-/-- **The bubble equation**: in dimension `n ≠ 2`, every bubble of positive scale solves the
-Yamabe equation of the unit round sphere, `aₙ (-Δ U_{t,b}) = n (n - 1) U_{t,b} ^ (pₙ - 1)`. -/
+/-- *The bubble equation*: in dimension $`n \ne 2`, every bubble of positive scale solves the
+Yamabe equation of the unit round sphere, $`a_n (-\Delta U_{t,b}) = n(n - 1) U_{t,b}^{p_n - 1}`. -/
 theorem conformalCoefficient_mul_neg_laplacian_bubble (hn : Module.finrank ℝ E ≠ 2) {t : ℝ}
     (ht : 0 < t) (b x : E) :
     conformalCoefficient (Module.finrank ℝ E) * -Δ (bubble t b) x =
