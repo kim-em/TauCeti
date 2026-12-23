@@ -13,55 +13,65 @@ import TauCeti.AlgebraicGeometry.Cohomology.Cech.Basic
 import TauCeti.AlgebraicGeometry.Cohomology.ClosedImmersion.Linear
 import TauCeti.AlgebraicGeometry.Cohomology.Spec
 import TauCeti.AlgebraicGeometry.IdealSheaf.Over
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Cohomology of the conductor-cokernel of a finite modification
 
-Let `f : Y ⟶ X` be a finite modification of a Noetherian scheme `X` of Krull dimension at most
-one, and let `Q = coker(𝒪_X ⟶ f_* 𝒪_Y)` be the cokernel of
-`SheafOfModules.unitToPushforwardObjUnit f.toRingCatSheafHom`. By
-`AlgebraicGeometry.Scheme.Hom.cokernelUnitToPushforwardIsoPushforward` and
-`AlgebraicGeometry.Scheme.Hom.isArtinianScheme_conductor_subscheme`, `Q` is canonically pushed
-forward along the closed immersion `f.conductor.subschemeι` from the Artinian (hence affine)
-conductor closed subscheme `V(f.conductor)`. The scheme `X` need not be irreducible: no
-irreducible component of `X` lies in the support of the conductor, so the conductor subscheme has
-dimension at most zero all the same. This covers the normalization of a reducible curve, such as
-a nodal curve with several components, whose source is a disjoint union of curves.
+Let $`f : Y \longrightarrow X` be a finite modification of a Noetherian scheme $`X` of Krull
+dimension at most one, and let
+$`Q = \operatorname{coker}(\mathcal{O}_X \longrightarrow f_* \mathcal{O}_Y)` be the cokernel of
+$`\operatorname{unitToPushforwardObjUnit}(\operatorname{toRingCatSheafHom}(f))`. By
+{name}`AlgebraicGeometry.Scheme.Hom.cokernelUnitToPushforwardIsoPushforward` and
+{name}`AlgebraicGeometry.Scheme.Hom.isArtinianScheme_conductor_subscheme`, $`Q` is canonically
+pushed forward along the closed immersion {name}`AlgebraicGeometry.Scheme.IdealSheafData.subschemeι`
+of {name}`AlgebraicGeometry.Scheme.Hom.conductor` of $`f` from the Artinian (hence affine) conductor
+closed subscheme $`V(\operatorname{conductor}(f))`. The scheme $`X` need not be irreducible: no
+irreducible component of $`X` lies in the support of the conductor, so the conductor subscheme has
+dimension at most zero all the same. This covers the normalization of a reducible curve, such as a
+nodal curve with several components, whose source is a disjoint union of curves.
 
 Combining affine vanishing and pushforward comparison along closed immersions with the long exact
-sequence of `0 ⟶ 𝒪_X ⟶ f_* 𝒪_Y ⟶ Q ⟶ 0` (when `f` is scheme-theoretically dominant) yields the
-general cohomological properties of finite modifications in dimension at most one, with no curve,
-regularity, or base-field assumptions where unnecessary:
+sequence of
+$`0 \longrightarrow \mathcal{O}_X \longrightarrow f_* \mathcal{O}_Y \longrightarrow Q \longrightarrow 0`
+(when $`f` is scheme-theoretically dominant) yields the general cohomological properties of finite
+modifications in dimension at most one, with no curve, regularity, or base-field assumptions where
+unnecessary:
 
 ## Main results
 
-* `AlgebraicGeometry.Scheme.Hom.subsingleton_cohomology_succ_cokernel_unitToPushforwardObjUnit`:
-  `Hⁿ⁺¹(X, Q) = 0` for all `n`.
-* `AlgebraicGeometry.Scheme.Hom.moduleFinite_cohomology_cokernel_unitToPushforwardObjUnit` and
-  `AlgebraicGeometry.Scheme.Hom.moduleFinite_globalSections_cokernel_unitToPushforwardObjUnit`:
-  over an Artinian commutative ring `R` (such as a field), when `X` is locally of finite type over
-  `Spec R`, every cohomology group `Hⁿ(X, Q)` and the global sections `Γ(Q, ⊤)` are finitely
-  generated `R`-modules.
-* `AlgebraicGeometry.Scheme.Hom.eulerCharBelow_cokernel_unitToPushforwardObjUnit`: over a field `k`,
-  the truncated Euler characteristic of `Q` at any positive degree `m + 1` equals `dim_k Γ(Q, ⊤)`.
-* `AlgebraicGeometry.Scheme.Hom.cohomologyMap_unitToPushforwardObjUnit_one_surjective` and
-  `AlgebraicGeometry.Scheme.Hom.cohomologyMap_unitToPushforwardObjUnit_add_two_bijective`: when `f`
-  is scheme-theoretically dominant, `H¹(X, 𝒪_X) → H¹(X, f_* 𝒪_Y)` is surjective and
-  `Hⁿ⁺²(X, 𝒪_X) → Hⁿ⁺²(X, f_* 𝒪_Y)` is bijective for every `n`.
-* `AlgebraicGeometry.Scheme.Modules.subsingleton_cohomology_unit_iff_of_two_le_of_isModification`:
-  pushforward comparison along the affine morphism `f` identifies vanishing of `Hⁿ(X, 𝒪_X)` with
-  vanishing of `Hⁿ(Y, 𝒪_Y)` for every `n ≥ 2`.
-* `AlgebraicGeometry.Scheme.Modules.finiteDimensional_cohomology_trivial_of_isModification`: over
-  a field `k`, when `X` is locally of finite type over `k`, `Hⁿ(X, 𝒪_X)` is finite-dimensional as
-  soon as `Hⁿ(Y, 𝒪_Y)` is.
-* `AlgebraicGeometry.Scheme.Modules.eulerCharBelow_trivial_eq_add_of_isModification`: if moreover
-  `H⁰(Y, 𝒪_Y)` and `H¹(Y, 𝒪_Y)` are finite-dimensional, then
-  `χ(Y, 𝒪_Y) = χ(X, 𝒪_X) + dim_k Γ(Q, ⊤)`.
+* {forward}`AlgebraicGeometry.Scheme.Hom.subsingleton_cohomology_succ_cokernel_unitToPushforwardObjUnit`:
+  $`H^{n+1}(X, Q) = 0` for all $`n`.
+* {forward}`AlgebraicGeometry.Scheme.Hom.moduleFinite_cohomology_cokernel_unitToPushforwardObjUnit`
+  and
+  {forward}`AlgebraicGeometry.Scheme.Hom.moduleFinite_globalSections_cokernel_unitToPushforwardObjUnit`:
+  over an Artinian commutative ring $`R` (such as a field), when $`X` is locally of finite type over
+  $`\operatorname{Spec} R`, every cohomology group $`H^n(X, Q)` and the global sections
+  $`\Gamma(Q, \top)` are finitely generated $`R`-modules.
+* {forward}`AlgebraicGeometry.Scheme.Hom.eulerCharBelow_cokernel_unitToPushforwardObjUnit`: over a
+  field $`k`, the truncated Euler characteristic of $`Q` at any positive degree $`m + 1` equals
+  $`\dim_k \Gamma(Q, \top)`.
+* {forward}`AlgebraicGeometry.Scheme.Hom.cohomologyMap_unitToPushforwardObjUnit_one_surjective` and
+  {forward}`AlgebraicGeometry.Scheme.Hom.cohomologyMap_unitToPushforwardObjUnit_add_two_bijective`:
+  when $`f` is scheme-theoretically dominant, $`H^1(X, \mathcal{O}_X) \to H^1(X, f_* \mathcal{O}_Y)`
+  is surjective and $`H^{n+2}(X, \mathcal{O}_X) \to H^{n+2}(X, f_* \mathcal{O}_Y)` is bijective for
+  every $`n`.
+* {forward}`AlgebraicGeometry.Scheme.Modules.subsingleton_cohomology_unit_iff_of_two_le_of_isModification`:
+  pushforward comparison along the affine morphism $`f` identifies vanishing of
+  $`H^n(X, \mathcal{O}_X)` with vanishing of $`H^n(Y, \mathcal{O}_Y)` for every $`n \ge 2`.
+* {forward}`AlgebraicGeometry.Scheme.Modules.finiteDimensional_cohomology_trivial_of_isModification`:
+  over a field $`k`, when $`X` is locally of finite type over $`k`, $`H^n(X, \mathcal{O}_X)` is
+  finite-dimensional as soon as $`H^n(Y, \mathcal{O}_Y)` is.
+* {forward}`AlgebraicGeometry.Scheme.Modules.eulerCharBelow_trivial_eq_add_of_isModification`: if
+  moreover $`H^0(Y, \mathcal{O}_Y)` and $`H^1(Y, \mathcal{O}_Y)` are finite-dimensional, then
+  $`\chi(Y, \mathcal{O}_Y) = \chi(X, \mathcal{O}_X) + \dim_k \Gamma(Q, \top)`.
 
 ## References
 
-* J.-P. Serre, *Algebraic Groups and Class Fields*, GTM 117, Chapter IV, §1, Proposition 1.
-* R. Hartshorne, *Algebraic Geometry*, GTM 52, Chapter IV, Exercise 1.8.
+* J.-P. Serre, _Algebraic Groups and Class Fields_, GTM 117, Chapter IV, §1, Proposition 1.
+* R. Hartshorne, _Algebraic Geometry_, GTM 52, Chapter IV, Exercise 1.8.
 * [Stacks Project, Lemma 33.41.1](https://stacks.math.columbia.edu/tag/0C45) and
   [Lemma 53.19.3](https://stacks.math.columbia.edu/tag/0CE4).
 -/
@@ -84,10 +94,11 @@ section ConductorCohomology
 
 variable {X Y : Scheme.{u}} (f : Y ⟶ X) [IsFinite f] [IsModification f] [IsNoetherian X]
 
-/-- **Vanishing of higher cohomology of the conductor-cokernel.** For a finite modification
-`f : Y ⟶ X` of a Noetherian scheme `X` of Krull dimension at most one, the cokernel
-`coker(𝒪_X ⟶ f_* 𝒪_Y)` has vanishing cohomology in all positive degrees, since it is pushed
-forward along a closed immersion from the Artinian (hence affine) conductor subscheme. -/
+/-- *Vanishing of higher cohomology of the conductor-cokernel.* For a finite modification
+$`f : Y \longrightarrow X` of a Noetherian scheme {lean}`X` of Krull dimension at most one, the
+cokernel $`\operatorname{coker}(\mathcal{O}_X \longrightarrow f_* \mathcal{O}_Y)` has vanishing
+cohomology in all positive degrees, since it is pushed forward along a closed immersion from the
+Artinian (hence affine) conductor subscheme. -/
 theorem subsingleton_cohomology_succ_cokernel_unitToPushforwardObjUnit
     (hX : topologicalKrullDim X ≤ 1) (n : ℕ) :
     Subsingleton (Cohomology
@@ -105,9 +116,10 @@ theorem subsingleton_cohomology_succ_cokernel_unitToPushforwardObjUnit
     cohomologyPushforwardIso i G (n + 1)).addCommGroupIsoToAddEquiv
   exact e.toEquiv.subsingleton
 
-/-- Over an Artinian commutative ring `R` (for instance a field), if `X` is locally of finite type
-over `Spec R`, then every cohomology group of `coker(𝒪_X ⟶ f_* 𝒪_Y)` is a finitely generated
-`R`-module. -/
+/-- Over an Artinian commutative ring {lean}`R` (for instance a field), if {lean}`X` is locally of
+finite type over $`\operatorname{Spec} R`, then every cohomology group of
+$`\operatorname{coker}(\mathcal{O}_X \longrightarrow f_* \mathcal{O}_Y)` is a finitely generated
+{lean}`R`-module. -/
 theorem moduleFinite_cohomology_cokernel_unitToPushforwardObjUnit
     (R : Type u) [CommRing R] [IsArtinianRing R] [X.Over (Spec (.of R))]
     [LocallyOfFiniteType (X ↘ Spec (.of R))]
@@ -130,8 +142,9 @@ theorem moduleFinite_cohomology_cokernel_unitToPushforwardObjUnit
   exact Module.Finite.equiv
     (cohomologyBaseLinearEquivOfIso R f.cokernelUnitToPushforwardIsoPushforward.symm n)
 
-/-- Over an Artinian commutative ring `R` (for instance a field), the global sections of
-`coker(𝒪_X ⟶ f_* 𝒪_Y)` form a finitely generated `R`-module. -/
+/-- Over an Artinian commutative ring {lean}`R` (for instance a field), the global sections of
+$`\operatorname{coker}(\mathcal{O}_X \longrightarrow f_* \mathcal{O}_Y)` form a finitely generated
+{lean}`R`-module. -/
 theorem moduleFinite_globalSections_cokernel_unitToPushforwardObjUnit
     (R : Type u) [CommRing R] [IsArtinianRing R] [X.Over (Spec (.of R))]
     [LocallyOfFiniteType (X ↘ Spec (.of R))]
@@ -143,8 +156,11 @@ theorem moduleFinite_globalSections_cokernel_unitToPushforwardObjUnit
   exact Module.Finite.equiv (cohomologyZeroBaseLinearEquiv R X
     (cokernel (SheafOfModules.unitToPushforwardObjUnit f.toRingCatSheafHom)))
 
-/-- Over a field `k`, the Euler characteristic of `coker(𝒪_X ⟶ f_* 𝒪_Y)` truncated at any positive
-degree `m + 1` equals `dim_k Γ(coker(𝒪_X ⟶ f_* 𝒪_Y), ⊤)`, since all higher cohomology vanishes. -/
+/-- Over a field {lean}`k`, the Euler characteristic of
+$`\operatorname{coker}(\mathcal{O}_X \longrightarrow f_* \mathcal{O}_Y)` truncated at any positive
+degree $`m + 1` equals
+$`\dim_k \Gamma(\operatorname{coker}(\mathcal{O}_X \longrightarrow f_* \mathcal{O}_Y), \top)`, since
+all higher cohomology vanishes. -/
 theorem eulerCharBelow_cokernel_unitToPushforwardObjUnit
     (k : Type u) [Field k] [X.Over (Spec (.of k))]
     (hX : topologicalKrullDim X ≤ 1) (m : ℕ) :
@@ -164,8 +180,9 @@ theorem eulerCharBelow_cokernel_unitToPushforwardObjUnit
     rw [eulerCharBelow_succ, ih, Module.finrank_zero_of_subsingleton (M := Cohomology Q (m + 1)),
       Nat.cast_zero, mul_zero, add_zero]
 
-/-- **Surjectivity on `H¹` along a finite modification in dimension at most one.** Because
-`H¹(X, coker(𝒪_X ⟶ f_* 𝒪_Y)) = 0`, the map `H¹(X, 𝒪_X) → H¹(X, f_* 𝒪_Y)` is surjective. -/
+/-- *Surjectivity on $`H^1` along a finite modification in dimension at most one.* Because
+$`H^1(X, \operatorname{coker}(\mathcal{O}_X \longrightarrow f_* \mathcal{O}_Y)) = 0`, the map
+$`H^1(X, \mathcal{O}_X) \to H^1(X, f_* \mathcal{O}_Y)` is surjective. -/
 theorem cohomologyMap_unitToPushforwardObjUnit_one_surjective
     [IsSchemeTheoreticallyDominant f] (hX : topologicalKrullDim X ≤ 1) :
     Function.Surjective (cohomologyMap
@@ -182,9 +199,10 @@ theorem cohomologyMap_unitToPushforwardObjUnit_one_surjective
   intro y
   exact (exact_cohomologyMap_cohomologyMap hS 1 y).mp (hQ.elim _ _)
 
-/-- **Bijectivity in degrees `≥ 2` along a finite modification in dimension at most one.** Because
-`coker(𝒪_X ⟶ f_* 𝒪_Y)` has no cohomology in positive degrees, `Hⁿ⁺²(X, 𝒪_X) → Hⁿ⁺²(X, f_* 𝒪_Y)`
-is bijective for every `n`. -/
+/-- *Bijectivity in degrees $`\ge 2` along a finite modification in dimension at most one.* Because
+$`\operatorname{coker}(\mathcal{O}_X \longrightarrow f_* \mathcal{O}_Y)` has no cohomology in
+positive degrees, $`H^{n+2}(X, \mathcal{O}_X) \to H^{n+2}(X, f_* \mathcal{O}_Y)` is bijective for
+every {lean}`n`. -/
 theorem cohomologyMap_unitToPushforwardObjUnit_add_two_bijective
     [IsSchemeTheoreticallyDominant f] (hX : topologicalKrullDim X ≤ 1) (n : ℕ) :
     Function.Bijective (cohomologyMap
@@ -208,9 +226,9 @@ end Hom
 
 namespace Modules
 
-/-- Along a finite modification `f : Y ⟶ X` of a Noetherian scheme `X` of dimension at most one
-with `[IsSchemeTheoreticallyDominant f]`, `Hⁿ(X, 𝒪_X)` vanishes if and only if `Hⁿ(Y, 𝒪_Y)`
-vanishes in every degree `n ≥ 2`. -/
+/-- Along a finite modification $`f : Y \longrightarrow X` of a Noetherian scheme {lean}`X` of
+dimension at most one with {lean}`[IsSchemeTheoreticallyDominant f]`, $`H^n(X, \mathcal{O}_X)`
+vanishes if and only if $`H^n(Y, \mathcal{O}_Y)` vanishes in every degree $`n \ge 2`. -/
 theorem subsingleton_cohomology_unit_iff_of_two_le_of_isModification {X Y : Scheme.{u}}
     [IsNoetherian X] (hX : topologicalKrullDim X ≤ 1)
     (f : Y ⟶ X) [IsFinite f] [IsModification f] [IsSchemeTheoreticallyDominant f]
@@ -233,11 +251,12 @@ variable (k : Type u) [Field k] {X Y : Scheme.{u}} [X.Over (Spec (.of k))]
   [IsSchemeTheoreticallyDominant f] [f.IsOver (Spec (.of k))]
 
 include hX f in
-/-- **Finite-dimensionality of structure-sheaf cohomology descends along a finite modification in
-dimension at most one.** Let `f : Y ⟶ X` be a finite scheme-theoretically dominant modification
-over a field `k` of a Noetherian scheme `X` of dimension at most one, locally of finite type over
-`k`. If `Hⁿ(Y, 𝒪_Y)` is finite-dimensional over `k`, then so is `Hⁿ(X, 𝒪_X)`. Neither `X` nor
-`Y` need be irreducible. -/
+/-- *Finite-dimensionality of structure-sheaf cohomology descends along a finite modification in
+dimension at most one.* Let $`f : Y \longrightarrow X` be a finite scheme-theoretically dominant
+modification over a field {lean}`k` of a Noetherian scheme {lean}`X` of dimension at most one,
+locally of finite type over {lean}`k`. If $`H^n(Y, \mathcal{O}_Y)` is finite-dimensional over
+{lean}`k`, then so is $`H^n(X, \mathcal{O}_X)`. Neither {lean}`X` nor {lean}`Y` need be irreducible.
+-/
 theorem finiteDimensional_cohomology_trivial_of_isModification (n : ℕ)
     [FiniteDimensional k (Cohomology (InvertibleSheaf.trivial Y).obj n)] :
     FiniteDimensional k (Cohomology (InvertibleSheaf.trivial X).obj n) := by
@@ -270,15 +289,18 @@ theorem finiteDimensional_cohomology_trivial_of_isModification (n : ℕ)
     exact (f.cohomologyMap_unitToPushforwardObjUnit_add_two_bijective hX m).1
 
 include hX in
-/-- **Euler-characteristic comparison along a finite modification in dimension at most one.** Let
-`f : Y ⟶ X` be a finite scheme-theoretically dominant modification over a field `k` of a
-Noetherian scheme `X` of dimension at most one, locally of finite type over `k`, and suppose that
-`H⁰(Y, 𝒪_Y)` and `H¹(Y, 𝒪_Y)` are finite-dimensional. Then the short exact sequence
-`0 ⟶ 𝒪_X ⟶ f_* 𝒪_Y ⟶ Q ⟶ 0`, with `Q = coker(𝒪_X ⟶ f_* 𝒪_Y)`, gives
-`χ(Y, 𝒪_Y) = χ(X, 𝒪_X) + dim_k Γ(Q, ⊤)` for the Euler characteristics truncated at degree `2`.
-No vanishing of `H²` is needed: the connecting map `H¹(X, Q) → H²(X, 𝒪_X)` that the truncation
-cuts off has zero source. Neither `X` nor `Y` need be irreducible: this applies to the
-normalization of a reducible curve, whose source is a disjoint union of curves. -/
+/-- *Euler-characteristic comparison along a finite modification in dimension at most one.* Let
+$`f : Y \longrightarrow X` be a finite scheme-theoretically dominant modification over a field
+{lean}`k` of a Noetherian scheme {lean}`X` of dimension at most one, locally of finite type over
+{lean}`k`, and suppose that $`H^0(Y, \mathcal{O}_Y)` and $`H^1(Y, \mathcal{O}_Y)` are
+finite-dimensional. Then the short exact sequence
+$`0 \longrightarrow \mathcal{O}_X \longrightarrow f_* \mathcal{O}_Y \longrightarrow Q \longrightarrow 0`,
+with $`Q = \operatorname{coker}(\mathcal{O}_X \longrightarrow f_* \mathcal{O}_Y)`, gives
+$`\chi(Y, \mathcal{O}_Y) = \chi(X, \mathcal{O}_X) + \dim_k \Gamma(Q, \top)` for the Euler
+characteristics truncated at degree $`2`. No vanishing of $`H^2` is needed: the connecting map
+$`H^1(X, Q) \to H^2(X, \mathcal{O}_X)` that the truncation cuts off has zero source. Neither
+{lean}`X` nor {lean}`Y` need be irreducible: this applies to the normalization of a reducible curve,
+whose source is a disjoint union of curves. -/
 theorem eulerCharBelow_trivial_eq_add_of_isModification
     [FiniteDimensional k (Cohomology (InvertibleSheaf.trivial Y).obj 0)]
     [FiniteDimensional k (Cohomology (InvertibleSheaf.trivial Y).obj 1)] :

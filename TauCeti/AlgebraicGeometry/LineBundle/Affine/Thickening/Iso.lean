@@ -7,6 +7,8 @@ module
 
 public import TauCeti.AlgebraicGeometry.LineBundle.Affine.Thickening.Basic
 
+set_option doc.verso true
+
 /-!
 # Lifting line-bundle isomorphisms on affine thickenings
 

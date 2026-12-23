@@ -17,6 +17,8 @@ import TauCeti.AlgebraicGeometry.IdealSheaf.VanishingIdeal
 import TauCeti.AlgebraicGeometry.Modules.Quasicoherent.FiniteType
 import TauCeti.AlgebraicGeometry.Modules.Quasicoherent.Extension.FiniteType
 
+set_option doc.verso true
+
 /-!
 # Finite-type ideal sheaves and constructible closed subsets
 
@@ -25,7 +27,7 @@ generated. On a quasi-compact quasi-separated scheme, finite-type ideals extend 
 quasi-compact open immersions, including prescribed subideals of a restricted ideal.
 Every closed subset with quasi-compact complement is the support of a finite-type ideal
 sheaf. The application to separating closed subsets by blowups is in
-`TauCeti.AlgebraicGeometry.Blowup.Separation.Closed`.
+{module -checked}`TauCeti.AlgebraicGeometry.Blowup.Separation.Closed`.
 
 ## References
 
@@ -49,7 +51,7 @@ variable {X Y : Scheme.{u}}
 
 /-- An ideal sheaf is a finite-type module exactly when its ideals on affine opens are
 finitely generated. This is the ideal-sheaf specialization of
-`Scheme.Modules.isFiniteType_iff_finite_sections`. -/
+{name}`Scheme.Modules.isFiniteType_iff_finite_sections`. -/
 theorem isFiniteType_sheaf_iff {X : Scheme.{u}} (I : X.IdealSheafData) :
     I.sheaf.IsFiniteType ↔ ∀ U : X.affineOpens, (I.ideal U).FG := by
   rw [Scheme.Modules.isFiniteType_iff_finite_sections]
@@ -64,7 +66,7 @@ theorem isFiniteType_sheaf_iff {X : Scheme.{u}} (I : X.IdealSheafData) :
 
 /-- A finite-type subideal of the restriction of an ideal on a qcqs scheme extends to a
 finite-type subideal of that ideal. This applies
-`Scheme.Modules.exists_isFiniteType_mono_restrict_iso` to the prescribed inclusion. -/
+{name}`Scheme.Modules.exists_isFiniteType_mono_restrict_iso` to the prescribed inclusion. -/
 theorem exists_fg_le_comap_eq [CompactSpace Y] [QuasiSeparatedSpace Y]
     (K : Y.IdealSheafData) (j : X ⟶ Y) [IsOpenImmersion j] [QuasiCompact j]
     (I : X.IdealSheafData) (hIK : I ≤ K.comap j)

@@ -18,19 +18,21 @@ set_option doc.verso true
 # The closed subscheme of Hopf ideals in the Grassmannian scheme
 
 Let $`H` be a Hopf algebra over a commutative ring $`R`. A point of the Grassmannian scheme
-`G(k, H) = Module.Grassmannian.scheme R H k` over $`\operatorname{Spec} A` is an $`A`-submodule $`N`
-of $`A \otimes_{R} H` whose quotient is finite projective of constant rank $`k`
-({name}`Module.Grassmannian.schemeHomEquiv`). When $`N` is a two-sided Hopf ideal, the quotient is a
-Hopf algebra over $`A`; for commutative $`H`, $`\operatorname{Spec} ((A \otimes_{R} H) / N)` is then
-a subgroup scheme of $`\operatorname{Spec} (A \otimes_{R} H)`, finite locally free of rank $`k` over
-$`A`. This file cuts out the closed subscheme of $`G(k, H)` over which the universal submodule is a
-Hopf ideal; for commutative $`H` it parametrises these subgroup schemes.
+$`G(k, H)`, that is {name}`Module.Grassmannian.scheme` applied to $`R`, $`H` and $`k` over
+$`\operatorname{Spec} A` is an $`A`-submodule $`N` of $`A \otimes_{R} H` whose quotient is finite
+projective of constant rank $`k` ({name}`Module.Grassmannian.schemeHomEquiv`). When $`N` is a
+two-sided Hopf ideal, the quotient is a Hopf algebra over $`A`; for commutative $`H`,
+$`\operatorname{Spec} ((A \otimes_{R} H) / N)` is then a subgroup scheme of
+$`\operatorname{Spec} (A \otimes_{R} H)`, finite locally free of rank $`k` over $`A`. This file cuts
+out the closed subscheme of $`G(k, H)` over which the universal submodule is a Hopf ideal; for
+commutative $`H` it parametrises these subgroup schemes.
 
 The closed subscheme is the instance {name}`Module.Grassmannian.schemeIdealLocus` of the general
 construction of closed subschemes of $`G(k, H)` cut out by ideals of points: being a two-sided Hopf
 ideal is cut out by the ideal {name}`Module.Grassmannian.hopfIdealLocus`, whose formation commutes
 with base change ({name}`Module.Grassmannian.hopfIdealLocus_map`). Over an affine open $`U` of
-$`G(k, H)`, the ideal of the closed subscheme is `hopfIdealLocus` of the point over
+$`G(k, H)`, the ideal of the closed subscheme is
+{name (full := Module.Grassmannian.hopfIdealLocus)}`hopfIdealLocus` of the point over
 $`\Gamma(G(k, H), U)` classifying the inclusion of $`U`.
 
 For $`H` finite over $`R`, the Hopf-ideal equations are finitely generated, so the inclusion of
@@ -38,32 +40,34 @@ the locus is of finite presentation. When $`H` is finitely presented as an $`R`-
 is also of finite presentation over $`\operatorname{Spec} R`, and is proper over it.
 
 The closed subscheme commutes with base change along
-$`\operatorname{Spec} R' \longrightarrow \operatorname{Spec} R`, because the ideal `hopfIdealLocus`
-of a point of the Grassmannian of $`R' \otimes_{R} H` agrees with that of its image in the
-Grassmannian of $`H` ({name}`IsBaseChange.hopfIdealLocus_grassmannianEquiv`).
+$`\operatorname{Spec} R' \longrightarrow \operatorname{Spec} R`, because the ideal
+{name (full := Module.Grassmannian.hopfIdealLocus)}`hopfIdealLocus` of a point of the Grassmannian
+of $`R' \otimes_{R} H` agrees with that of its image in the Grassmannian of $`H`
+({name}`IsBaseChange.hopfIdealLocus_grassmannianEquiv`).
 
 ## Main definitions
 
-* `Module.Grassmannian.schemeHopfIdealLocus R H k`: the ideal sheaf on $`G(k, H)` of the closed
-  subscheme of Hopf ideals.
-* `Module.Grassmannian.schemeHopfIdealLocusHomEquiv R H k A`: the points of `G(k, A ⊗[R] H; A)`
-  which are two-sided Hopf ideals are the morphisms from $`\operatorname{Spec} A` to this closed
-  subscheme over $`\operatorname{Spec} R`.
+* {forward}`Module.Grassmannian.schemeHopfIdealLocus` applied to $`R`, $`H` and $`k`: the ideal
+  sheaf on $`G(k, H)` of the closed subscheme of Hopf ideals.
+* {forward}`Module.Grassmannian.schemeHopfIdealLocusHomEquiv` applied to $`R`, $`H`, $`k` and $`A`:
+  the points of $`G(k, A \otimes_{R} H; A)` which are two-sided Hopf ideals are the morphisms from
+  $`\operatorname{Spec} A` to this closed subscheme over $`\operatorname{Spec} R`.
 
 ## Main results
 
 * {forward}`Module.Grassmannian.comap_toSchemeHom_schemeHopfIdealLocus`: the inverse image of the
   closed subscheme along the morphism $`\operatorname{Spec} A \longrightarrow G(k, H)` classifying a
-  point $`N` is the zero scheme of `N.hopfIdealLocus`.
+  point $`N` is the zero scheme of the ideal
+  {name (full := Module.Grassmannian.hopfIdealLocus)}`hopfIdealLocus` of $`N`.
 * {forward}`Module.Grassmannian.schemeHopfIdealLocus_le_ker_toSchemeHom_iff`: *the universal
   property*; the morphism classifying $`N` factors through the closed subscheme exactly when $`N` is
   a two-sided Hopf ideal of $`A \otimes_{R} H`.
 * {forward}`Module.Grassmannian.isProper_subschemeι_schemeHopfIdealLocus_toSpec`: for $`H` finite
   over $`R`, the closed subscheme is proper over $`\operatorname{Spec} R`.
 * {forward}`Module.Grassmannian.comap_schemeIsoOfLinearEquiv_hom_schemeHopfIdealLocus`: along the
-  isomorphism $`G(k, M) \cong G(k, H)` induced by a linear equivalence `M ≃ₗ[R] H`, the closed
-  subscheme of Hopf ideals pulls back to the closed subscheme of $`G(k, M)` cut out by the
-  Hopf-ideal condition on the transported points;
+  isomorphism $`G(k, M) \cong G(k, H)` induced by a linear equivalence $`M \simeq H` of
+  $`R`-modules, the closed subscheme of Hopf ideals pulls back to the closed subscheme of $`G(k, M)`
+  cut out by the Hopf-ideal condition on the transported points;
   {forward}`Module.Grassmannian.comap_schemeIsoOfLinearEquiv_hom_schemeHopfIdealLocus_of_bialgEquiv`:
   along an isomorphism of Hopf algebras it pulls back to the closed subscheme of Hopf ideals.
 * {forward}`Module.Grassmannian.comap_baseChangeHom_schemeHopfIdealLocus` and
@@ -92,8 +96,8 @@ variable (R H k) in
 /-- The ideal sheaf of the *closed subscheme of Hopf ideals* in the Grassmannian scheme $`G(k, H)`
 of a Hopf algebra {lean}`H` over {lean}`R`. A morphism
 $`\operatorname{Spec} A \longrightarrow G(k, H)` over $`\operatorname{Spec} R`, classifying a point
-$`N` of `G(k, A ⊗[R] H; A)`, factors through this closed subscheme exactly when $`N` is a two-sided
-Hopf ideal of $`A \otimes_{R} H`
+$`N` of $`G(k, A \otimes_{R} H; A)`, factors through this closed subscheme exactly when $`N` is a
+two-sided Hopf ideal of $`A \otimes_{R} H`
 ({forward}`Module.Grassmannian.schemeHopfIdealLocus_le_ker_toSchemeHom_iff`). Over an affine open
 $`U`, its ideal is {name}`Module.Grassmannian.hopfIdealLocus` of the point over
 $`\Gamma(G(k, H), U)` classifying the inclusion of $`U`. -/
@@ -126,7 +130,7 @@ theorem schemeHopfIdealLocus_le_ker_toSchemeHom_iff {A : Type u} [CommRing A] [A
 variable (R H k) in
 /-- *The closed subscheme of Hopf ideals represents the Hopf ideals in the Grassmannian.* For an
 {lean}`R`-algebra {lean}`A`, the points $`N` of {lean}`G(k, A ⊗[R] H; A)` which are two-sided Hopf
-ideals, that is, with `N.hopfIdealLocus = ⊥`
+ideals, that is, with {name}`Module.Grassmannian.hopfIdealLocus` of $`N` equal to $`\bot`
 ({name}`Module.Grassmannian.hopfIdealLocus_eq_bot_iff`), are in bijection with the morphisms from
 $`\operatorname{Spec} A` to the closed subscheme of Hopf ideals over $`\operatorname{Spec} R`. The
 bijection composes with the inclusion into $`G(k, H)` to the morphism classifying $`N`

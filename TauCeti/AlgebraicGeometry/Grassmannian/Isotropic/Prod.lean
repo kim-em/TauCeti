@@ -7,6 +7,9 @@ module
 
 public import TauCeti.AlgebraicGeometry.Grassmannian.Isotropic.Basic
 public import TauCeti.AlgebraicGeometry.Schubert.AffineFlag.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Products of isotropic Grassmannians
@@ -17,11 +20,12 @@ Grassmannian, where one can impose incidence conditions on the tuple.
 
 ## Main results
 
-* `Module.Grassmannian.isotropicProductLift` and `Module.Grassmannian.isotropicProduct_hom_ext`
-  characterize maps into the product, including the empty product.
-* `Module.Grassmannian.schemeIsotropicLocus_le_ker_isotropicProductπ` shows that each
+* {forward}`Module.Grassmannian.isotropicProductLift` and
+  {forward}`Module.Grassmannian.isotropicProduct_hom_ext` characterize maps into the product,
+  including the empty product.
+* {forward}`Module.Grassmannian.schemeIsotropicLocus_le_ker_isotropicProductπ` shows that each
   projection factors through the isotropic Grassmannian.
-* `Module.Grassmannian.exists_isotropicProductPoint` constructs a point from a tuple of
+* {forward}`Module.Grassmannian.exists_isotropicProductPoint` constructs a point from a tuple of
   isotropic submodules over any test algebra.
 -/
 
@@ -41,8 +45,8 @@ private noncomputable def isotropicProductIdeal :
     (flagGrassmannianProduct R M (fun _ : Fin r ↦ d)).left.IdealSheafData :=
   ⨆ i, (schemeIsotropicLocus d ω).comap (flagGrassmannianProductπ R M (fun _ : Fin r ↦ d) i)
 
-/-- The product over the base of `r` copies of the isotropic Grassmannian of
-quotient rank `d`. In a symplectic space of dimension `2 * d` the factors are
+/-- The product over the base of {lean}`r` copies of the isotropic Grassmannian of
+quotient rank {lean}`d`. In a symplectic space of dimension $`2 \cdot d` the factors are
 Lagrangian Grassmannians. -/
 noncomputable def isotropicProduct : Over (Spec (.of R)) :=
   Over.mk ((isotropicProductIdeal ω d r).subschemeι ≫
@@ -99,7 +103,7 @@ private theorem isotropicProductIdeal_le_ker :
   exact (Scheme.IdealSheafData.ker_subschemeι _).symm.trans_le (Scheme.Hom.le_ker_comp _ _)
 
 /-- A family of morphisms to the isotropic Grassmannian with common structure map
-`p` induces a morphism to the product over the base, including when `r = 0`. -/
+{lean}`p` induces a morphism to the product over the base, including when $`r = 0`. -/
 noncomputable def isotropicProductLift : X ⟶ (isotropicProduct ω d r).left :=
   IsClosedImmersion.lift (isotropicProductι ω d r).left
     (isotropicAmbientLift ω d r p f hf).left
@@ -137,7 +141,7 @@ theorem isotropicProduct_hom_ext {x y : X ⟶ (isotropicProduct ω d r).left}
 
 end Lift
 
-/-- Every tuple of isotropic subspaces of quotient rank `d` over a test
+/-- Every tuple of isotropic subspaces of quotient rank {lean}`d` over a test
 algebra gives a point of the product with the prescribed projections. -/
 theorem exists_isotropicProductPoint {A : Type u} [CommRing A] [Algebra R A]
     (P : Fin r → G(d, A ⊗[R] M; A))

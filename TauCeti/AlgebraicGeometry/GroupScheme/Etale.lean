@@ -9,6 +9,8 @@ public import TauCeti.AlgebraicGeometry.GroupScheme.Kernel.Basic
 public import Mathlib.AlgebraicGeometry.Morphisms.LocalFlatDescent
 import TauCeti.CategoryTheory.Monoidal.Grp.KernelPair
 
+set_option doc.verso true
+
 /-!
 # Étale homomorphisms and their kernels
 
@@ -18,15 +20,16 @@ kernel, without the fpqc hypotheses. This criterion applies over arbitrary schem
 not require commutativity, smoothness, or finiteness of either group.
 
 The kernel is the fibre over the identity, giving the forward implication. The identity
-`G ×_H G ≅ ker(f) ×_S G`, with its second projection, gives the converse by fpqc descent
-of étaleness. In particular, the criterion transfers étaleness of elliptic torsion to
+$`G \times_H G \cong \ker(f) \times_S G`, with its second projection, gives the converse by fpqc
+descent of étaleness. In particular, the criterion transfers étaleness of elliptic torsion to
 multiplication on the whole elliptic curve.
 
 ## References
 
-* N. M. Katz and B. Mazur, *Arithmetic Moduli of Elliptic Curves*, 2.3.1.
-* The kernel-pair identity is `TauCeti.isPullback_mul_of_isPullback_one`; fpqc descent
-  is Mathlib's `MorphismProperty.of_isPullback_of_descendsAlong`.
+* N. M. Katz and B. Mazur, _Arithmetic Moduli of Elliptic Curves_, 2.3.1.
+* The kernel-pair identity is {name}`TauCeti.isPullback_mul_of_isPullback_one`; fpqc descent is
+  Mathlib's
+  {name (full := CategoryTheory.MorphismProperty.of_isPullback_of_descendsAlong)}`MorphismProperty.of_isPullback_of_descendsAlong`.
 -/
 
 public section

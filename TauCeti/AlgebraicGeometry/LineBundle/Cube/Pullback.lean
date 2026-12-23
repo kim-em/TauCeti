@@ -9,19 +9,21 @@ public import TauCeti.AlgebraicGeometry.LineBundle.Cube.Basic
 import TauCeti.Data.Int.MulPred
 import Mathlib.Tactic.Abel
 
+set_option doc.verso true
+
 /-!
 # Integer multiplication and the cube identity
 
 When a line-bundle class on a group scheme has trivial cube class, its pullback along the
 integer powers of a test point is determined by its pullbacks along the point, its inverse,
-and the unit. The unit contributes the factor with exponent `1 - n²`. With a trivial pullback
-at the unit, inversion-invariant and inversion-anti-invariant classes give exponents `n²`
-and `n`, respectively.
+and the unit. The unit contributes the factor with exponent $`1 - n^2`. With a trivial pullback
+at the unit, inversion-invariant and inversion-anti-invariant classes give exponents $`n^2`
+and $`n`, respectively.
 
 ## References
 
-* J. S. Milne, *Abelian Varieties* (2022), Corollaries 6.4–6.6.
-* B. Conrad, *Abelian Varieties*, notes by T. Feng (2015), Theorems 3.1.6 and 4.1.4.
+* J. S. Milne, _Abelian Varieties_ (2022), Corollaries 6.4–6.6.
+* B. Conrad, _Abelian Varieties_, notes by T. Feng (2015), Theorems 3.1.6 and 4.1.4.
 -/
 
 public section
@@ -63,9 +65,9 @@ private lemma zpow_div_pullback_one (hc : cubeClass c = 1) (x : T ⟶ G) (n : �
     apply mul_right_cancel (b := q 1 * b ^ (-(k : ℤ) - 1))
     rw [← hq, ← hr, sub_add_cancel, ih]
 
-/-- For a class with trivial cube, its pullback at `xⁿ` is determined by its pullbacks at
-`x`, `x⁻¹` and the unit. This formula works for every integer and for an arbitrary test scheme
-over the base of the group scheme. -/
+/-- For a class with trivial cube, its pullback at $`x^n` is determined by its pullbacks at
+{lean}`x`, $`x^{-1}` and the unit. This formula works for every integer and for an arbitrary test
+scheme over the base of the group scheme. -/
 lemma pullback_zpow_of_cubeClass_eq_one (hc : cubeClass c = 1) (x : T ⟶ G) (n : ℤ) :
     pullback (x ^ n).left c =
       pullback x.left c ^ (n * (n + 1) / 2) *
@@ -90,7 +92,7 @@ lemma pullback_zpow_of_cubeClass_eq_one_of_unit_eq_one (hc : cubeClass c = 1)
     pullback_zpow_of_cubeClass_eq_one hc x n
 
 /-- For a symmetric class trivial along the unit, the cube identity makes pullback along
-`xⁿ` the `n²`-th power of pullback along `x`. -/
+$`x^n` the $`n^2`-th power of pullback along {lean}`x`. -/
 lemma pullback_zpow_of_cubeClass_eq_one_of_symmetric (hc : cubeClass c = 1)
     (hunit : pullback η[G].left c = 1) (hsym : pullback ι[G].left c = c)
     (x : T ⟶ G) (n : ℤ) :
@@ -99,7 +101,7 @@ lemma pullback_zpow_of_cubeClass_eq_one_of_symmetric (hc : cubeClass c = 1)
     ← zpow_add, Int.mul_add_one_ediv_two_add_mul_sub_one_ediv_two]
 
 /-- For an antisymmetric class trivial along the unit, the cube identity makes pullback
-along `xⁿ` the `n`-th power of pullback along `x`. -/
+along $`x^n` the {lean}`n`-th power of pullback along {lean}`x`. -/
 lemma pullback_zpow_of_cubeClass_eq_one_of_antisymmetric (hc : cubeClass c = 1)
     (hunit : pullback η[G].left c = 1) (hanti : pullback ι[G].left c = c⁻¹)
     (x : T ⟶ G) (n : ℤ) :

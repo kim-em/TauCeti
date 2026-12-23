@@ -10,24 +10,26 @@ public import TauCeti.AlgebraicGeometry.IdealSheaf.SubschemeMap
 public import TauCeti.CategoryTheory.Monoidal.Cartesian.Over
 public import Mathlib.AlgebraicGeometry.Pullbacks
 
+set_option doc.verso true
+
 /-!
 # The closed transporter of a subscheme
 
-Let a monoid scheme `G` over a field act on `X`, let `j : Y ⟶ X` be a morphism,
-and let `Z` be a closed subscheme of `X`. Those elements of `G` that carry
-`Y` into `Z` form a closed subscheme of `G`. The criterion is scheme-theoretic
-and holds on arbitrary test schemes. For a closed immersion `j` this is the
+Let a monoid scheme $`G` over a field act on $`X`, let $`j : Y \longrightarrow X` be a morphism,
+and let $`Z` be a closed subscheme of $`X`. Those elements of $`G` that carry
+$`Y` into $`Z` form a closed subscheme of $`G`. The criterion is scheme-theoretic
+and holds on arbitrary test schemes. For a closed immersion $`j` this is the
 transporter of one closed subscheme into another.
 
 The ideal is the closed Weil restriction along the first projection of the
-pullback of the ideal of `Z` along the action restricted to `G × Y`.
+pullback of the ideal of $`Z` along the action restricted to $`G \times Y`.
 
 ## References
 
-* J. S. Milne, *Algebraic Groups*, version 2.00 (2015),
+* J. S. Milne, _Algebraic Groups_, version 2.00 (2015),
   [Proposition 1.58, p. 32](https://jmilne.org/math/CourseNotes/iAG200.pdf#page=32).
   Here the action may be by a monoid scheme and the source may be any morphism
-  into `X`. No finite type hypotheses are needed.
+  into $`X`. No finite type hypotheses are needed.
 -/
 
 public noncomputable section
@@ -43,19 +45,19 @@ variable {k : Type u} [Field k] (G : Over (Spec (.of k)))
   {X Y T : Over (Spec (.of k))} [MonObj G] [ModObj G X]
   (j : Y ⟶ X) (Z : X.left.IdealSheafData)
 
-/-- The defining ideal of the closed transporter carrying `Y` into the closed
-subscheme cut out by `Z`. The morphism `j` need not be an immersion. -/
+/-- The defining ideal of the closed transporter carrying {lean}`Y` into the closed
+subscheme cut out by {lean}`Z`. The morphism {lean}`j` need not be an immersion. -/
 def transporterIdeal : G.left.IdealSheafData :=
   (Z.comap (G ◁ j ≫ γ[G, X]).left).weilRestriction (pullback.fst G.hom Y.hom)
 
 /-- The transporter is cut out by the closed Weil restriction of the ideal pulled
-back along the action restricted to `G × Y`. -/
+back along the action restricted to $`G \times Y`. -/
 theorem transporterIdeal_def :
     transporterIdeal G j Z =
       (Z.comap (G ◁ j ≫ γ[G, X]).left).weilRestriction (pullback.fst G.hom Y.hom) := (rfl)
 
-/-- A family `g` belongs to the transporter if and only if acting by `g` on
-the family `Y` factors through the closed subscheme defined by `Z`. -/
+/-- A family {lean}`g` belongs to the transporter if and only if acting by {lean}`g` on
+the family {lean}`Y` factors through the closed subscheme defined by {lean}`Z`. -/
 theorem transporterIdeal_le_ker_iff (g : T ⟶ G) :
     transporterIdeal G j Z ≤ g.left.ker ↔ Z ≤ ((g ⊗ₘ j) ≫ γ[G, X]).left.ker := by
   have H := isWeilRestriction_of_isPullback_spec_field

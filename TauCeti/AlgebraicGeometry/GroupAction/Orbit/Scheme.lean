@@ -9,6 +9,8 @@ public import TauCeti.AlgebraicGeometry.GroupAction.LocallyClosed
 public import TauCeti.AlgebraicGeometry.Morphisms.Immersion
 public import TauCeti.AlgebraicGeometry.SchemeTheoreticImage.LocallyClosed
 
+set_option doc.verso true
+
 /-!
 # Scheme models of locally closed orbits
 
@@ -20,16 +22,18 @@ when the ambient scheme is not. Translation by rational group points restricts t
 of the orbit scheme, which act transitively on its closed points when the ground field is
 algebraically closed.
 
-This construction uses `Scheme.Hom.locallyClosedImage` and the lifting property of
-immersions after surjective, scheme-theoretically dominant morphisms, paralleling
-`TauCeti.Comodule.projectiveOrbitTranslation`.
-It does not assume that a quotient by the stabilizer is represented, and does not
-assert that the orbit morphism is smooth. Smoothness of the orbit scheme is proved
-in `TauCeti.AlgebraicGeometry.GroupAction.Orbit.Smooth`.
+This construction uses
+{name (full := AlgebraicGeometry.Scheme.Hom.locallyClosedImage)}`Scheme.Hom.locallyClosedImage` and
+the lifting property of immersions after surjective, scheme-theoretically dominant morphisms,
+paralleling
+{name (scope := "TauCeti.Algebra.AlgebraicGroup.Representation.ProjectiveOrbit.Action")}`TauCeti.Comodule.projectiveOrbitTranslation`.
+It does not assume that a quotient by the stabilizer is represented, and does not assert that the
+orbit morphism is smooth. Smoothness of the orbit scheme is proved in
+{module -checked}`TauCeti.AlgebraicGeometry.GroupAction.Orbit.Smooth`.
 
 ## References
 
-* J. S. Milne, *Algebraic Groups* (2017), §§7.c–7.f.
+* J. S. Milne, _Algebraic Groups_ (2017), §§7.c–7.f.
 -/
 
 public noncomputable section

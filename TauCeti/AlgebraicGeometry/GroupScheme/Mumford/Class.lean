@@ -8,26 +8,31 @@ module
 public import Mathlib.AlgebraicGeometry.Over
 public import TauCeti.AlgebraicGeometry.LineBundle.PairingKernel
 public import TauCeti.CategoryTheory.Monoidal.Grp.Translation
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The Mumford correspondence on line-bundle classes
 
-On a monoid scheme `G` over `S`, the normalized Mumford construction is a homomorphism from
-`Pic(G)` to `Pic(G ×ₛ G)`. It kills classes pulled back from `S`, commutes with pullback along
-homomorphisms, also along those lying over a change of base such as the passage to a fibre, so
-isomorphisms of monoid schemes preserve its triviality, and it is invariant under interchange of
-the factors when `G` is commutative. For a class with trivial cube class it is also invariant
-under left multiplication by an `S`-point (`mumfordClass_pullback_mulLeft_of_cubeClass_eq_one`).
+On a monoid scheme $`G` over $`S`, the normalized Mumford construction is a homomorphism from
+$`\operatorname{Pic}(G)` to $`\operatorname{Pic}(G \times_S G)`. It kills classes pulled back from
+$`S`, commutes with pullback along homomorphisms, also along those lying over a change of base such
+as the passage to a fibre, so isomorphisms of monoid schemes preserve its triviality, and it is
+invariant under interchange of the factors when $`G` is commutative. For a class with trivial cube
+class it is also invariant under left multiplication by an $`S`-point
+({forward (full := TauCeti.GroupScheme.mumfordClass_pullback_mulLeft_of_cubeClass_eq_one)}`mumfordClass_pullback_mulLeft_of_cubeClass_eq_one`).
 
-On a group scheme, the kernel `K(c)` of the pairing of a class `c`
-(`TauCeti.AlgebraicGeometry.LineBundleClass.pairingKernel`) consists of the `T`-points `a` along
-which `a × id : T ×ₛ G ⟶ G ×ₛ G` pulls the Mumford class of `c` back to the trivial class. Hence
-`K(c)` is everything exactly when the Mumford class of `c` is trivial, and pulling `c` back along a
-homomorphism `f` enlarges its kernel to contain `f⁻¹ K(c)`.
+On a group scheme, the kernel $`K(c)` of the pairing of a class $`c`
+({name}`TauCeti.AlgebraicGeometry.LineBundleClass.pairingKernel`) consists of the $`T`-points $`a`
+along which $`a \times \operatorname{id} : T \times_S G \longrightarrow G \times_S G` pulls the
+Mumford class of $`c` back to the trivial class. Hence $`K(c)` is everything exactly when the
+Mumford class of $`c` is trivial, and pulling $`c` back along a homomorphism $`f` enlarges its
+kernel to contain $`f^{-1} K(c)`.
 
 ## References
 
-* D. Mumford, *Abelian Varieties*, §6, Corollary 4.
+* D. Mumford, _Abelian Varieties_, §6, Corollary 4.
 -/
 
 public section
@@ -51,7 +56,7 @@ noncomputable def mumfordClass (G : Over S) [MonObj G] :
     LineBundleClass G.left →* LineBundleClass (Limits.pullback G.hom G.hom) :=
   pairingClassHom (fst G G) (snd G G)
 
-/-- The normalized Mumford class is the pairing of the two projections of `G ×ₛ G`. -/
+/-- The normalized Mumford class is the pairing of the two projections of $`G \times_S G`. -/
 theorem mumfordClass_eq_pairing (G : Over S) [MonObj G] (L : LineBundleClass G.left) :
     mumfordClass G L = pairing L (fst G G) (snd G G) :=
   pairingClassHom_apply L (fst G G) (snd G G)
@@ -66,7 +71,7 @@ theorem mumfordClass_apply (G : Over S) [MonObj G] (L : LineBundleClass G.left) 
   simp only [mumfordClass_eq_pairing, pairing_def, hmul, Hom.one_def, div_eq_mul_inv,
     mul_inv, mul_assoc]
 
-/-- The Mumford class restricts to the trivial class along `x ↦ (x, 1)`. -/
+/-- The Mumford class restricts to the trivial class along $`x \mapsto (x, 1)`. -/
 -- Rewrite before `Over.lift_left` expands the slice lift.
 @[simp↓]
 theorem pullback_lift_id_unit_mumfordClass (G : Over S) [MonObj G] (L : LineBundleClass G.left) :
@@ -74,7 +79,7 @@ theorem pullback_lift_id_unit_mumfordClass (G : Over S) [MonObj G] (L : LineBund
   rw [mumfordClass_eq_pairing, pullback_pairing, lift_fst, lift_snd, ← Hom.one_def]
   exact pairing_one_right L _
 
-/-- The Mumford class restricts to the trivial class along `x ↦ (1, x)`. -/
+/-- The Mumford class restricts to the trivial class along $`x \mapsto (1, x)`. -/
 -- Rewrite before `Over.lift_left` expands the slice lift.
 @[simp↓]
 theorem pullback_lift_unit_id_mumfordClass (G : Over S) [MonObj G] (L : LineBundleClass G.left) :
@@ -93,9 +98,10 @@ theorem pullback_pullbackSymmetry_hom_mumfordClass (G : Over S) [MonObj G] [IsCo
     ← Over.comp_left, IsCommMonObj.mul_comm, braiding_hom_fst, braiding_hom_snd, comp_toUnit_assoc,
     mul_comm (pullback (fst G G).left L) (pullback (snd G G).left L)]
 
-/-- The Mumford correspondence commutes with pullback along a morphism of monoid schemes lying
-over a morphism of bases: a scheme morphism `ψ : H ⟶ G` over `b : S' ⟶ S` compatible with the
-units and the multiplications. Base changes and fibres of a monoid scheme are the main examples. -/
+/-- The Mumford correspondence commutes with pullback along a morphism of monoid schemes lying over
+a morphism of bases: a scheme morphism $`\psi : H \longrightarrow G` over
+$`b : S' \longrightarrow S` compatible with the units and the multiplications. Base changes and
+fibres of a monoid scheme are the main examples. -/
 theorem pullback_map_mumfordClass {S' : Scheme.{u}} {G : Over S} {H : Over S'} [MonObj G]
     [MonObj H] (b : S' ⟶ S) (ψ : H.left ⟶ G.left) (hψ : H.hom ≫ b = ψ ≫ G.hom)
     (hone : η[H].left ≫ ψ = b ≫ η[G].left)
@@ -125,9 +131,9 @@ theorem pullback_mumfordClass {G H : Over S} [MonObj G] [MonObj H] (f : G ⟶ H)
     (by rw [Category.id_comp, ← Over.comp_left, IsMonHom.one_hom])
     (by rw [← Over.comp_left, IsMonHom.mul_hom, Over.comp_left, Over.tensorHom_left]) L
 
-/-- Pullback along an isomorphism of monoid schemes over `S`, given as a scheme isomorphism
-`ψ : H ⟶ G` over `S` compatible with the units and the multiplications, preserves and reflects
-triviality of the Mumford class. -/
+/-- Pullback along an isomorphism of monoid schemes over {lean}`S`, given as a scheme isomorphism
+$`\psi : H \longrightarrow G` over {lean}`S` compatible with the units and the multiplications,
+preserves and reflects triviality of the Mumford class. -/
 theorem mumfordClass_pullback_eq_one_iff_of_isIso {G H : Over S} [MonObj G] [MonObj H]
     (ψ : H.left ⟶ G.left) [IsIso ψ] (hψ : H.hom ≫ 𝟙 S = ψ ≫ G.hom)
     (hone : η[H].left ≫ ψ = 𝟙 S ≫ η[G].left)
@@ -145,9 +151,10 @@ theorem mumfordClass_pullback_hom (G : Over S) [MonObj G] (L : LineBundleClass S
     mumfordClass G (pullback G.hom L) = 1 := by
   rw [mumfordClass_eq_pairing, pairing_pullback_hom]
 
-/-- **Translation invariance of the Mumford class.** For a class `c` with trivial cube class and
-an `S`-point `a` of `G`, the left translate `t_a^*c`, the pullback of `c` along left multiplication
-`t_a = TauCeti.MonObj.mulLeft a : x ↦ a x`, has the same Mumford class as `c`. -/
+/-- *Translation invariance of the Mumford class.* For a class {lean}`c` with trivial cube class and
+an {lean}`S`-point {lean}`a` of {lean}`G`, the left translate $`t_a^* c`, the pullback of {lean}`c`
+along left multiplication $`t_a` = {lean}`TauCeti.MonObj.mulLeft a`, $`x \mapsto a x`, has the same
+Mumford class as {lean}`c`. -/
 @[simp]
 theorem mumfordClass_pullback_mulLeft_of_cubeClass_eq_one (G : Over S) [MonObj G]
     {c : LineBundleClass G.left} (h : cubeClass c = 1) (a : 𝟙_ (Over S) ⟶ G) :
@@ -159,15 +166,16 @@ section Group
 
 variable {G : Over S} [GrpObj G]
 
-/-- A `T`-point `a` is in the kernel of the pairing of `c` exactly when the Mumford class of `c`
-pulls back to the trivial class along `a × id : T ×ₛ G ⟶ G ×ₛ G`. -/
+/-- A {lean}`T`-point {lean}`a` is in the kernel of the pairing of {lean}`c` exactly when the
+Mumford class of {lean}`c` pulls back to the trivial class along
+$`a \times \operatorname{id} : T \times_S G \longrightarrow G \times_S G`. -/
 theorem mem_pairingKernel_iff_pullback_mumfordClass {c : LineBundleClass G.left} {T : Over S}
     {a : T ⟶ G} : a ∈ pairingKernel c T ↔ pullback (a ▷ G).left (mumfordClass G c) = 1 := by
   rw [mem_pairingKernel_iff, mumfordClass_eq_pairing, pullback_pairing, whiskerRight_fst,
     whiskerRight_snd]
 
-/-- Every point is in the kernel of the pairing of `c`, over every test object, exactly when the
-Mumford class of `c` is trivial. -/
+/-- Every point is in the kernel of the pairing of {lean}`c`, over every test object, exactly when
+the Mumford class of {lean}`c` is trivial. -/
 theorem forall_pairingKernel_eq_top_iff {c : LineBundleClass G.left} :
     (∀ T : Over S, pairingKernel c T = ⊤) ↔ mumfordClass G c = 1 := by
   refine ⟨fun h ↦ ?_, fun h T ↦ ?_⟩
@@ -177,8 +185,8 @@ theorem forall_pairingKernel_eq_top_iff {c : LineBundleClass G.left} :
   · ext a
     simp only [mem_pairingKernel_iff_pullback_mumfordClass, h, pullback_one, Subgroup.mem_top]
 
-/-- Pulling a class back along a homomorphism `f : G ⟶ H` of group schemes enlarges its kernel:
-`f⁻¹ K(c) ⊆ K(f^*c)`. -/
+/-- Pulling a class back along a homomorphism $`f : G \longrightarrow H` of group schemes enlarges
+its kernel: $`f^{-1} K(c) \subseteq K(f^* c)`. -/
 theorem comap_pairingKernel_le_pairingKernel_pullback {H : Over S} [GrpObj H] (f : G ⟶ H)
     [IsMonHom f] (c : LineBundleClass H.left) (T : Over S) :
     (pairingKernel c T).comap (IsMonHom.monoidHom f T) ≤ pairingKernel (pullback f.left c) T := by

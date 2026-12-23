@@ -7,50 +7,56 @@ module
 
 public import TauCeti.AlgebraicGeometry.GroupScheme.ClosedSubgroup.Criterion
 public import TauCeti.AlgebraicGeometry.GroupScheme.Kernel.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The common kernel of a family of homomorphisms of group schemes
 
-Let `G` be a group scheme over an arbitrary base `S` and let `fᵢ : G ⟶ Hᵢ` be a family of
-homomorphisms of group schemes, indexed by an arbitrary type, whose kernel inclusions are closed
-immersions. This holds when every `Hᵢ` is separated over `S`, since `ker fᵢ` is then the base
-change of the closed unit section of `Hᵢ`
-(`TauCeti.GroupScheme.isClosedImmersion_kernel_ι_hom_hom_left` of
-`TauCeti/AlgebraicGeometry/GroupScheme/Kernel/Basic.lean`). The intersection of the kernels is the
-closed subscheme of `G` cut out by the supremum of the ideal sheaves of the kernels, and it is a
-closed subgroup scheme of `G` (`TauCeti.GroupScheme.commonKernel`). Its points with values in any
-`Z` over `S` are the points of `G` killed by every `fᵢ`
-(`TauCeti.GroupScheme.exists_comp_commonKernelι_iff`), as a group
-(`TauCeti.GroupScheme.commonKernelPointsMulEquiv`). This generalizes, from one homomorphism to a
-family, the description of the points of a single kernel in `Kernel/Basic.lean`
-(`TauCeti.GroupScheme.kernelPointsMulEquiv`, `TauCeti.GroupScheme.kernelLift` and
-`TauCeti.GroupScheme.exists_comp_kernel_ι_hom_iff`); for a family with exactly one member the
-common kernel is the kernel of that member (`TauCeti.GroupScheme.commonKernelIsoKernel`).
+Let $`G` be a group scheme over an arbitrary base $`S` and let $`f_i : G \longrightarrow H_i` be a
+family of homomorphisms of group schemes, indexed by an arbitrary type, whose kernel inclusions are
+closed immersions. This holds when every $`H_i` is separated over $`S`, since $`\ker f_i` is then
+the base change of the closed unit section of $`H_i`
+({name}`TauCeti.GroupScheme.isClosedImmersion_kernel_ι_hom_hom_left` of
+{module}`TauCeti.AlgebraicGeometry.GroupScheme.Kernel.Basic`). The intersection of the kernels is
+the closed subscheme of $`G` cut out by the supremum of the ideal sheaves of the kernels, and it is
+a closed subgroup scheme of $`G` ({forward}`TauCeti.GroupScheme.commonKernel`). Its points with
+values in any $`Z` over $`S` are the points of $`G` killed by every $`f_i`
+({forward}`TauCeti.GroupScheme.exists_comp_commonKernelι_iff`), as a group
+({forward}`TauCeti.GroupScheme.commonKernelPointsMulEquiv`). This generalizes, from one homomorphism
+to a family, the description of the points of a single kernel in
+{module}`TauCeti.AlgebraicGeometry.GroupScheme.Kernel.Basic`
+({name}`TauCeti.GroupScheme.kernelPointsMulEquiv`, {name}`TauCeti.GroupScheme.kernelLift` and
+{name}`TauCeti.GroupScheme.exists_comp_kernel_ι_hom_iff`); for a family with exactly one member the
+common kernel is the kernel of that member ({forward}`TauCeti.GroupScheme.commonKernelIsoKernel`).
 
 For finitely many homomorphisms the common kernel is also the kernel of the homomorphism to the
 product, but an infinite intersection of closed subschemes is not a finite limit, and infinite
-products of schemes over `S` need not exist. Cutting the subscheme out by the supremum of the
+products of schemes over $`S` need not exist. Cutting the subscheme out by the supremum of the
 ideal sheaves avoids both: the defining ideal vanishes on a morphism exactly when each of the
 ideals does. The group law comes from the closed-subgroup criterion
-(`TauCeti.GroupScheme.grpObjOfClosedImmersion`).
+({name}`TauCeti.GroupScheme.grpObjOfClosedImmersion`).
 
-The main application is the kernel `A[𝔞]` of a left ideal `𝔞` of a ring acting on a commutative
-group scheme `A`, which is the common kernel of the actions of the elements of `𝔞`.
+The main application is the kernel $`A[\mathfrak{a}]` of a left ideal $`\mathfrak{a}` of a ring
+acting on a commutative group scheme $`A`, which is the common kernel of the actions of the elements
+of $`\mathfrak{a}`.
 
 ## Main declarations
 
-* `TauCeti.GroupScheme.commonKernel`: the common kernel of a family of homomorphisms, a group
-  object of `Over S`, with its inclusion `TauCeti.GroupScheme.commonKernelι` into `G`.
-* `TauCeti.GroupScheme.commonKernelLift`: the universal property of the common kernel.
-* `TauCeti.GroupScheme.commonKernelPointsMulEquiv`: the points of the common kernel form the
-  intersection of the kernels of the induced homomorphisms of point groups.
-* `TauCeti.GroupScheme.commonKernelIsoKernel`: the common kernel of a one-member family is the
-  kernel of its member.
+* {forward}`TauCeti.GroupScheme.commonKernel`: the common kernel of a family of homomorphisms, a
+  group object of $`\operatorname{Over}(S)`, with its inclusion
+  {forward}`TauCeti.GroupScheme.commonKernelι` into $`G`.
+* {forward}`TauCeti.GroupScheme.commonKernelLift`: the universal property of the common kernel.
+* {forward}`TauCeti.GroupScheme.commonKernelPointsMulEquiv`: the points of the common kernel form
+  the intersection of the kernels of the induced homomorphisms of point groups.
+* {forward}`TauCeti.GroupScheme.commonKernelIsoKernel`: the common kernel of a one-member family is
+  the kernel of its member.
 
 ## References
 
-* The group law is the closed-subgroup criterion `TauCeti.GroupScheme.grpObjOfClosedImmersion`
-  of `TauCeti/AlgebraicGeometry/GroupScheme/ClosedSubgroup/Criterion.lean`, which applies to any
+* The group law is the closed-subgroup criterion {name}`TauCeti.GroupScheme.grpObjOfClosedImmersion`
+  of {module}`TauCeti.AlgebraicGeometry.GroupScheme.ClosedSubgroup.Criterion`, which applies to any
   closed subscheme and cites its sources; no Cartier, smoothness or finiteness hypothesis is used.
 -/
 
@@ -67,10 +73,11 @@ variable {S : Scheme.{u}} {G : Grp (Over S)} {I : Type v} {H : I → Grp (Over S
 
 variable (f : ∀ i, G ⟶ H i)
 
-/-- The ideal sheaf of the common kernel of the family `f`: the supremum of the ideal sheaves of
-the scheme-theoretic images of the kernel inclusions of its members. When these inclusions are
+/-- The ideal sheaf of the common kernel of the family {lean}`f`: the supremum of the ideal sheaves
+of the scheme-theoretic images of the kernel inclusions of its members. When these inclusions are
 closed immersions, for instance when every target is separated, it cuts out the common kernel
-`TauCeti.GroupScheme.commonKernel` (`TauCeti.GroupScheme.ker_commonKernelι_left`). -/
+{forward}`TauCeti.GroupScheme.commonKernel` ({forward}`TauCeti.GroupScheme.ker_commonKernelι_left`).
+-/
 noncomputable def commonKernelIdeal : G.X.left.IdealSheafData :=
   ⨆ i, (kernel.ι (f i)).hom.hom.left.ker
 
@@ -80,16 +87,16 @@ theorem commonKernelIdeal_def :
     commonKernelIdeal f = ⨆ i, (kernel.ι (f i)).hom.hom.left.ker :=
   (rfl)
 
-/-- A point of `G` lies in the intersection of the kernels of the homomorphisms induced by the
-members of `f` on points exactly when every member of `f` kills it. -/
+/-- A point of {lean}`G` lies in the intersection of the kernels of the homomorphisms induced by the
+members of {lean}`f` on points exactly when every member of {lean}`f` kills it. -/
 theorem mem_iInf_ker_monoidHom_iff {Z : Over S} (x : Z ⟶ G.X) :
     x ∈ ⨅ i, (IsMonHom.monoidHom (f i).hom.hom Z).ker ↔ ∀ i, x ≫ (f i).hom.hom = 1 := by
   simp only [Subgroup.mem_iInf, MonoidHom.mem_ker, IsMonHom.monoidHom_apply]
 
 variable [∀ i, IsClosedImmersion (kernel.ι (f i)).hom.hom.left]
 
-/-- **The ideal of the common kernel vanishes on a point exactly when every member of the family
-kills the point.** -/
+/-- *The ideal of the common kernel vanishes on a point exactly when every member of the family
+kills the point.* -/
 theorem commonKernelIdeal_le_ker_iff {Z : Over S} (x : Z ⟶ G.X) :
     commonKernelIdeal f ≤ x.left.ker ↔ ∀ i, x ≫ (f i).hom.hom = 1 := by
   refine iSup_le_iff.trans (forall_congr' fun i ↦ ?_)
@@ -98,8 +105,8 @@ theorem commonKernelIdeal_le_ker_iff {Z : Over S} (x : Z ⟶ G.X) :
   rintro ⟨y, rfl⟩
   exact Scheme.Hom.le_ker_comp y.left _
 
-/-- The closed subscheme of `G` cut out by the ideal of the common kernel, as an object of
-`Over S`. -/
+/-- The closed subscheme of {lean}`G` cut out by the ideal of the common kernel, as an object of
+{lean}`Over S`. -/
 private noncomputable abbrev commonKernelCarrier : Over S :=
   Over.mk ((commonKernelIdeal f).subschemeι ≫ G.X.hom)
 
@@ -134,15 +141,16 @@ private noncomputable def commonKernelGrpObj : GrpObj (commonKernelCarrier f) :=
   · rw [GrpObj.inv_eq_inv, GrpObj.comp_inv, GrpObj.inv_comp]
     simp [commonKernelCarrierι_comp]
 
-/-- **The common kernel of a family of homomorphisms of group schemes** `fᵢ : G ⟶ Hᵢ` whose kernel
-inclusions are closed immersions, for instance homomorphisms into separated group schemes: the
-closed subgroup scheme of `G` cut out by the supremum of the ideal sheaves of the kernels
-`ker fᵢ`. -/
+/-- *The common kernel of a family of homomorphisms of group schemes* $`f_i : G \longrightarrow H_i`
+whose kernel inclusions are closed immersions, for instance homomorphisms into separated group
+schemes: the closed subgroup scheme of {lean}`G` cut out by the supremum of the ideal sheaves of the
+kernels $`\ker f_i`. -/
 noncomputable def commonKernel : Grp (Over S) :=
   letI := commonKernelGrpObj f
   ⟨commonKernelCarrier f⟩
 
-/-- The inclusion of the common kernel of the family `f` into `G`, a morphism of `Over S`. -/
+/-- The inclusion of the common kernel of the family {lean}`f` into {lean}`G`, a morphism of
+{lean}`Over S`. -/
 noncomputable def commonKernelι : (commonKernel f).X ⟶ G.X :=
   commonKernelCarrierι f
 
@@ -150,7 +158,7 @@ noncomputable def commonKernelι : (commonKernel f).X ⟶ G.X :=
 instance isClosedImmersion_commonKernelι_left : IsClosedImmersion (commonKernelι f).left :=
   inferInstanceAs (IsClosedImmersion (commonKernelCarrierι f).left)
 
-/-- The inclusion of the common kernel is a homomorphism of group schemes over `S`. -/
+/-- The inclusion of the common kernel is a homomorphism of group schemes over {lean}`S`. -/
 instance isMonHom_commonKernelι : IsMonHom (commonKernelι f) :=
   isMonHom_grpObjOfClosedImmersion (commonKernelCarrierι f) _ _ _
 
@@ -160,7 +168,7 @@ kernel. -/
 theorem ker_commonKernelι_left : (commonKernelι f).left.ker = commonKernelIdeal f :=
   Scheme.IdealSheafData.ker_subschemeι _
 
-/-- The inclusion of the common kernel is a monomorphism of `Over S`. -/
+/-- The inclusion of the common kernel is a monomorphism of {lean}`Over S`. -/
 instance mono_commonKernelι : Mono (commonKernelι f) :=
   Over.mono_of_mono_left _
 
@@ -171,30 +179,30 @@ theorem commonKernelι_comp (i : I) : commonKernelι f ≫ (f i).hom.hom = 1 :=
 
 variable {f} {Z : Over S}
 
-/-- The point of the common kernel of `f` given by a point `x` of `G` with values in `Z` which is
-killed by every member of `f`. -/
+/-- The point of the common kernel of {lean}`f` given by a point {lean}`x` of {lean}`G` with values
+in {lean}`Z` which is killed by every member of {lean}`f`. -/
 noncomputable def commonKernelLift (x : Z ⟶ G.X) (hx : ∀ i, x ≫ (f i).hom.hom = 1) :
     Z ⟶ (commonKernel f).X :=
   closedImmersionOverLift (commonKernelι f) x <| by
     rw [ker_commonKernelι_left]
     exact (commonKernelIdeal_le_ker_iff f x).2 hx
 
-/-- The point `commonKernelLift x hx` of the common kernel maps to `x` in `G`. -/
+/-- The point {lean}`commonKernelLift x hx` of the common kernel maps to {lean}`x` in {lean}`G`. -/
 @[reassoc (attr := simp)]
 theorem commonKernelLift_ι (x : Z ⟶ G.X) (hx : ∀ i, x ≫ (f i).hom.hom = 1) :
     commonKernelLift x hx ≫ commonKernelι f = x :=
   closedImmersionOverLift_comp _ _ _
 
-/-- **The points of the common kernel.** A point `x` of `G` with values in `Z` factors through the
-common kernel of `f` if and only if every member of `f` kills it. -/
+/-- *The points of the common kernel.* A point {lean}`x` of {lean}`G` with values in {lean}`Z`
+factors through the common kernel of {lean}`f` if and only if every member of {lean}`f` kills it. -/
 theorem exists_comp_commonKernelι_iff (x : Z ⟶ G.X) :
     (∃ y, y ≫ commonKernelι f = x) ↔ ∀ i, x ≫ (f i).hom.hom = 1 := by
   refine ⟨?_, fun hx ↦ ⟨commonKernelLift x hx, commonKernelLift_ι x hx⟩⟩
   rintro ⟨y, rfl⟩ i
   rw [Category.assoc, commonKernelι_comp, MonObj.comp_one]
 
-/-- A homomorphism into `G` killed by every member of `f` factors through the common kernel as a
-homomorphism. -/
+/-- A homomorphism into {lean}`G` killed by every member of {lean}`f` factors through the common
+kernel as a homomorphism. -/
 instance isMonHom_commonKernelLift [MonObj Z] (x : Z ⟶ G.X) [IsMonHom x]
     (hx : ∀ i, x ≫ (f i).hom.hom = 1) : IsMonHom (commonKernelLift x hx) where
   one_hom := (cancel_mono (commonKernelι f)).1 (by simp)
@@ -202,9 +210,9 @@ instance isMonHom_commonKernelLift [MonObj Z] (x : Z ⟶ G.X) [IsMonHom x]
 
 variable (f Z)
 
-/-- **The points of the common kernel.** The points of the common kernel of `f` with values in
-`Z` form the intersection of the kernels of the homomorphisms induced by the members of `f` on the
-points with values in `Z`. -/
+/-- *The points of the common kernel.* The points of the common kernel of {lean}`f` with values in
+{lean}`Z` form the intersection of the kernels of the homomorphisms induced by the members of
+{lean}`f` on the points with values in {lean}`Z`. -/
 noncomputable def commonKernelPointsMulEquiv :
     (Z ⟶ (commonKernel f).X) ≃* ↥(⨅ i, (IsMonHom.monoidHom (f i).hom.hom Z).ker) where
   toFun y := ⟨y ≫ commonKernelι f, (mem_iInf_ker_monoidHom_iff f _).2 fun i ↦ by simp⟩
@@ -213,21 +221,21 @@ noncomputable def commonKernelPointsMulEquiv :
   right_inv x := Subtype.ext (commonKernelLift_ι _ _)
   map_mul' y y' := Subtype.ext (MonObj.mul_comp _ _ _)
 
-/-- A point of the common kernel corresponds to its image in `G`. -/
+/-- A point of the common kernel corresponds to its image in {lean}`G`. -/
 @[simp]
 theorem coe_commonKernelPointsMulEquiv_apply (y : Z ⟶ (commonKernel f).X) :
     (commonKernelPointsMulEquiv f Z y : Z ⟶ G.X) = y ≫ commonKernelι f :=
   (rfl)
 
-/-- The point of the common kernel corresponding to a point `x` of `G` killed by every member of
-`f` maps to `x` in `G`. -/
+/-- The point of the common kernel corresponding to a point {lean}`x` of {lean}`G` killed by every
+member of {lean}`f` maps to {lean}`x` in {lean}`G`. -/
 @[simp]
 theorem commonKernelPointsMulEquiv_symm_apply_ι
     (x : ↥(⨅ i, (IsMonHom.monoidHom (f i).hom.hom Z).ker)) :
     (commonKernelPointsMulEquiv f Z).symm x ≫ commonKernelι f = x :=
   commonKernelLift_ι x.val ((mem_iInf_ker_monoidHom_iff f x.val).1 x.property)
 
-/-- **The common kernel of homomorphisms out of a commutative group scheme is commutative**: its
+/-- *The common kernel of homomorphisms out of a commutative group scheme is commutative*: its
 group law is the restriction of that of the source. -/
 instance isCommMonObj_commonKernel [IsCommMonObj G.X] : IsCommMonObj (commonKernel f).X :=
   isCommMonObj_of_mono (commonKernelι f)
@@ -246,7 +254,7 @@ private theorem homMk_commonKernelι_comp_default :
     Hom.one_def]
 
 /-- The lift of the common kernel of a one-member family to the kernel of its member commutes with
-the inclusions into `G`. -/
+the inclusions into {lean}`G`. -/
 @[reassoc]
 private theorem kernel_lift_hom_hom_ι :
     (kernel.lift _ _ (homMk_commonKernelι_comp_default f)).hom.hom ≫
@@ -260,8 +268,8 @@ private theorem kernel_ι_hom_hom_comp (i : I) :
   rw [Subsingleton.elim i default]
   exact kernel_ι_comp_hom _
 
-/-- **The common kernel of a one-member family is the kernel of its member**, as group schemes
-over `S`. -/
+/-- *The common kernel of a one-member family is the kernel of its member*, as group schemes
+over {lean}`S`. -/
 noncomputable def commonKernelIsoKernel : commonKernel f ≅ kernel (f default) where
   hom := kernel.lift _ _ (homMk_commonKernelι_comp_default f)
   inv := Grp.homMk (commonKernelLift _ (kernel_ι_hom_hom_comp f))
@@ -271,14 +279,14 @@ noncomputable def commonKernelIsoKernel : commonKernel f ≅ kernel (f default) 
     simp [kernel_lift_hom_hom_ι]
 
 /-- The comparison of the common kernel of a one-member family with the kernel of its member
-commutes with the inclusions into `G`. -/
+commutes with the inclusions into {lean}`G`. -/
 @[reassoc (attr := simp)]
 theorem commonKernelIsoKernel_hom_hom_hom_ι :
     (commonKernelIsoKernel f).hom.hom.hom ≫ (kernel.ι (f default)).hom.hom = commonKernelι f :=
   kernel_lift_hom_hom_ι f
 
 /-- The inverse comparison of the kernel of the member of a one-member family with the common
-kernel commutes with the inclusions into `G`. -/
+kernel commutes with the inclusions into {lean}`G`. -/
 @[reassoc (attr := simp)]
 theorem commonKernelIsoKernel_inv_hom_hom_ι :
     (commonKernelIsoKernel f).inv.hom.hom ≫ commonKernelι f = (kernel.ι (f default)).hom.hom :=

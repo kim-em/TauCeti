@@ -11,43 +11,54 @@ public import TauCeti.AlgebraicGeometry.IdealSheaf.EulerCharacteristic
 public import TauCeti.AlgebraicGeometry.IdealSheaf.Pullback
 import TauCeti.AlgebraicGeometry.Cohomology.PushforwardAcyclic.Affine
 import TauCeti.AlgebraicGeometry.Modules.AffineRestriction
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The conductor ideal as a direct image
 
-Let `f : X ⟶ Y` be a finite scheme-theoretically dominant morphism, `I = f.conductor` its
-conductor ideal sheaf on `Y` and `J = I.comap f` its inverse image on `X`. Over an affine open
-`U` of `Y`, with `A = Γ(Y, U)` and `B = Γ(X, f⁻¹ U)`, the ideal `I(U)` is the conductor
-`{a ∈ A | a B ⊆ A}`, and `J(f⁻¹ U)` is the ambient conductor of the image of `A`. The
-injective map `A → B` carries the first bijectively onto the second
-(`TauCeti.Algebra.image_conductor`): the conductor is an ideal of both rings at once. Hence `I`,
-as an `𝒪_Y`-module, is the direct image `f_* J`
-(`AlgebraicGeometry.Scheme.Hom.conductorSheafIso`).
+Let $`f : X \longrightarrow Y` be a finite scheme-theoretically dominant morphism,
+$`I = \operatorname{conductor}(f)` its conductor ideal sheaf on $`Y` and
+$`J = \operatorname{comap}(I, f)` its inverse image on $`X`. Over an affine open $`U` of $`Y`, with
+$`A = \Gamma(Y, U)` and $`B = \Gamma(X, f^{-1} U)`, the ideal $`I(U)` is the conductor
+$`\{a \in A \mid a B \subseteq A\}`, and $`J(f^{-1} U)` is the ambient conductor of the image of
+$`A`. The injective map $`A \to B` carries the first bijectively onto the second
+({name}`TauCeti.Algebra.image_conductor`): the conductor is an ideal of both rings at once. Hence
+$`I`, as an $`\mathcal{O}_Y`-module, is the direct image $`f_* J`
+({forward}`AlgebraicGeometry.Scheme.Hom.conductorSheafIso`).
 
-Let `C = V(I)` and `D = V(J)` be the two conductor subschemes. Since `I ≅ f_* J` and `f` is
-affine, `I` and `J` have the same cohomology, and comparing the ideal sequences
-`0 ⟶ I ⟶ 𝒪_Y ⟶ 𝒪_C ⟶ 0` and `0 ⟶ J ⟶ 𝒪_X ⟶ 𝒪_D ⟶ 0` with the sequence
-`0 ⟶ 𝒪_Y ⟶ f_* 𝒪_X ⟶ Q ⟶ 0` computes the global sections of `Q = coker(𝒪_Y ⟶ f_* 𝒪_X)`. For a finite
-modification `f` of a Noetherian scheme of dimension at most one over a field `k`, with
-`H⁰(X, 𝒪_X)` and `H¹(X, 𝒪_X)` finite-dimensional,
+Let $`C = V(I)` and $`D = V(J)` be the two conductor subschemes. Since $`I \cong f_* J` and $`f` is
+affine, $`I` and $`J` have the same cohomology, and comparing the ideal sequences
+$`0 \longrightarrow I \longrightarrow \mathcal{O}_Y \longrightarrow \mathcal{O}_C \longrightarrow 0`
+and
+$`0 \longrightarrow J \longrightarrow \mathcal{O}_X \longrightarrow \mathcal{O}_D \longrightarrow 0`
+with the sequence
+$`0 \longrightarrow \mathcal{O}_Y \longrightarrow f_* \mathcal{O}_X \longrightarrow Q \longrightarrow 0`
+computes the global sections of
+$`Q = \operatorname{coker}(\mathcal{O}_Y \longrightarrow f_* \mathcal{O}_X)`. For a finite
+modification $`f` of a Noetherian scheme of dimension at most one over a field $`k`, with
+$`H^0(X, \mathcal{O}_X)` and $`H^1(X, \mathcal{O}_X)` finite-dimensional,
 
-  `dim_k Γ(Y, Q) + dim_k Γ(C, 𝒪_C) = dim_k Γ(D, 𝒪_D)`
+  $`\dim_k \Gamma(Y, Q) + \dim_k \Gamma(C, \mathcal{O}_C) = \dim_k \Gamma(D, \mathcal{O}_D)`
 
-(`AlgebraicGeometry.Scheme.Hom.finrank_globalSections_cokernel_add_finrank_conductor`). For the
-normalization of a curve this is the classical computation of the `δ`-invariant from the
-conductor: `δ = dim_k (Õ ⧸ 𝔠) - dim_k (𝒪 ⧸ 𝔠)`, summed over the singular points.
+({forward}`AlgebraicGeometry.Scheme.Hom.finrank_globalSections_cokernel_add_finrank_conductor`). For
+the normalization of a curve this is the classical computation of the $`\delta`-invariant from the
+conductor:
+$`\delta = \dim_k(\widetilde{\mathcal{O}} / \mathfrak{c}) - \dim_k(\mathcal{O} / \mathfrak{c})`,
+summed over the singular points.
 
 ## Main results
 
-* `AlgebraicGeometry.Scheme.Hom.conductorSheafIso`: the conductor ideal sheaf of `f` is the direct
-  image of its inverse image, compatibly with the inclusions into `𝒪_Y` and `f_* 𝒪_X`
-  (`AlgebraicGeometry.Scheme.Hom.conductorSheafIso_hom_comp`).
-* `AlgebraicGeometry.Scheme.Hom.finrank_globalSections_cokernel_add_finrank_conductor`: the
+* {forward}`AlgebraicGeometry.Scheme.Hom.conductorSheafIso`: the conductor ideal sheaf of $`f` is
+  the direct image of its inverse image, compatibly with the inclusions into $`\mathcal{O}_Y` and
+  $`f_* \mathcal{O}_X` ({forward}`AlgebraicGeometry.Scheme.Hom.conductorSheafIso_hom_comp`).
+* {forward}`AlgebraicGeometry.Scheme.Hom.finrank_globalSections_cokernel_add_finrank_conductor`: the
   dimension count above.
 
 ## References
 
-* J.-P. Serre, *Algebraic Groups and Class Fields*, GTM 117, Chapter IV, §1.
+* J.-P. Serre, _Algebraic Groups and Class Fields_, GTM 117, Chapter IV, §1.
 * [The Stacks Project, Section 53.19, Tag 0C46](https://stacks.math.columbia.edu/tag/0C46):
   nodal curves, and [Lemma 53.19.3, Tag 0CE4](https://stacks.math.columbia.edu/tag/0CE4).
 -/
@@ -67,16 +78,16 @@ namespace Hom
 
 variable {X Y : Scheme.{u}} (f : X ⟶ Y) [IsFinite f]
 
-/-- The map `I ⟶ f_* J` from the conductor ideal sheaf `I` of `f` to the direct image of its
-inverse image `J`: the adjoint of the comparison `f^* I ⟶ J`
-(`AlgebraicGeometry.Scheme.IdealSheafData.pullbackSheafHom`). -/
+/-- The map $`I \longrightarrow f_* J` from the conductor ideal sheaf $`I` of {lean}`f` to the
+direct image of its inverse image $`J`: the adjoint of the comparison $`f^* I \longrightarrow J`
+({name}`AlgebraicGeometry.Scheme.IdealSheafData.pullbackSheafHom`). -/
 private def conductorSheafToPushforward :
     f.conductor.sheaf ⟶ (Scheme.Modules.pushforward f).obj (f.conductor.comap f).sheaf :=
   (Scheme.Modules.pullbackPushforwardAdjunction f).unit.app f.conductor.sheaf ≫
     (Scheme.Modules.pushforward f).map (f.conductor.pullbackSheafHom f)
 
-/-- On sections over `U`, the map `I ⟶ f_* J` sends a section of the conductor to its pullback
-along `f`. -/
+/-- On sections over {lean}`U`, the map $`I \longrightarrow f_* J` sends a section of the conductor
+to its pullback along {lean}`f`. -/
 private theorem sheafι_app_conductorSheafToPushforward_app (U : Y.Opens)
     (t : Γ(f.conductor.sheaf, U)) :
     Scheme.Modules.Hom.app (f.conductor.comap f).sheafι (f ⁻¹ᵁ U)
@@ -93,9 +104,9 @@ private theorem sheafι_app_conductorSheafToPushforward_app (U : Y.Opens)
   exact (congrArg _ (f.conductor.pullbackSheafHom_app_unit_app f U t)).trans
     ((f.conductor.comap f).sheafι_app_sectionMk _ _)
 
-/-- Over an affine open `U`, the map `I ⟶ f_* J` is bijective on sections: `f.app U` is
-injective, and carries the conductor `I(U)` onto the ambient conductor `J(f⁻¹ U)` of its
-image. -/
+/-- Over an affine open {lean}`U`, the map $`I \longrightarrow f_* J` is bijective on sections:
+{lean}`f.app U` is injective, and carries the conductor $`I(U)` onto the ambient conductor
+$`J(f^{-1} U)` of its image. -/
 private theorem bijective_conductorSheafToPushforward_app [IsSchemeTheoreticallyDominant f]
     (U : Y.affineOpens) :
     Function.Bijective (Scheme.Modules.Hom.app (conductorSheafToPushforward f) U) := by
@@ -116,10 +127,11 @@ private theorem bijective_conductorSheafToPushforward_app [IsSchemeTheoretically
     rw [key, IdealSheafData.sheafι_app_sectionMk]
     exact ha'
 
-/-- **The conductor ideal is a direct image.** For a finite scheme-theoretically dominant
-morphism `f : X ⟶ Y`, the conductor ideal sheaf `I = f.conductor` of `Y`, as an `𝒪_Y`-module, is
-isomorphic to the direct image `f_* J` of its inverse image `J = I.comap f`, by pulling back
-functions along `f` (`AlgebraicGeometry.Scheme.Hom.conductorSheafIso_hom_comp`). -/
+/-- *The conductor ideal is a direct image.* For a finite scheme-theoretically dominant morphism
+$`f : X \longrightarrow Y`, the conductor ideal sheaf $`I = \operatorname{conductor}(f)` of
+{lean}`Y`, as an $`\mathcal{O}_Y`-module, is isomorphic to the direct image $`f_* J` of its inverse
+image $`J = \operatorname{comap}(I, f)`, by pulling back functions along {lean}`f`
+({forward}`AlgebraicGeometry.Scheme.Hom.conductorSheafIso_hom_comp`). -/
 def conductorSheafIso [IsSchemeTheoreticallyDominant f] :
     f.conductor.sheaf ≅ (Scheme.Modules.pushforward f).obj (f.conductor.comap f).sheaf :=
   have : IsIso (conductorSheafToPushforward f) :=
@@ -128,9 +140,9 @@ def conductorSheafIso [IsSchemeTheoreticallyDominant f] :
       (bijective_conductorSheafToPushforward_app f)
   asIso (conductorSheafToPushforward f)
 
-/-- `conductorSheafIso` is compatible with the inclusions of the two conductor ideals into `𝒪_Y`
-and `f_* 𝒪_X`, and pulling back functions along `f`. Since `f_*` of the inclusion of `J` is a
-monomorphism, this characterizes it. -/
+/-- {name}`conductorSheafIso` is compatible with the inclusions of the two conductor ideals into
+$`\mathcal{O}_Y` and $`f_* \mathcal{O}_X`, and pulling back functions along {lean}`f`. Since $`f_*`
+of the inclusion of $`J` is a monomorphism, this characterizes it. -/
 @[reassoc]
 theorem conductorSheafIso_hom_comp [IsSchemeTheoreticallyDominant f] :
     f.conductorSheafIso.hom ≫
@@ -156,13 +168,15 @@ variable (k : Type u) [Field k] {X Y : Scheme.{u}} [X.Over (Spec (.of k))]
   (f : Y ⟶ X) [IsFinite f] [IsModification f] [IsSchemeTheoreticallyDominant f]
   [f.IsOver (Spec (.of k))]
 
-/-- **The global sections of the conductor cokernel.** Let `f : Y ⟶ X` be a finite
-scheme-theoretically dominant modification over a field `k` of a Noetherian scheme `X` of
-dimension at most one, locally of finite type over `k`, with `H⁰(Y, 𝒪_Y)` and `H¹(Y, 𝒪_Y)`
-finite-dimensional. Let `C = V(f.conductor)` and `D = V(f.conductor.comap f)` be its conductor
-subschemes, both finite over `k`, and `Q = coker(𝒪_X ⟶ f_* 𝒪_Y)`. Then
-`dim_k Γ(X, Q) + dim_k Γ(C, 𝒪_C) = dim_k Γ(D, 𝒪_D)`, the dimensions of `Γ(C, 𝒪_C)` and
-`Γ(D, 𝒪_D)` written as the ranks of `C` and `D` over `Spec k` at its point `s`. -/
+/-- *The global sections of the conductor cokernel.* Let $`f : Y \longrightarrow X` be a finite
+scheme-theoretically dominant modification over a field {lean}`k` of a Noetherian scheme {lean}`X`
+of dimension at most one, locally of finite type over {lean}`k`, with $`H^0(Y, \mathcal{O}_Y)` and
+$`H^1(Y, \mathcal{O}_Y)` finite-dimensional. Let $`C = V(I)`, where $`I` is {lean}`f.conductor`, and
+$`D = V(J)`, where $`J` is {lean}`f.conductor.comap f`, be its conductor subschemes, both finite
+over {lean}`k`, and $`Q = \operatorname{coker}(\mathcal{O}_X \longrightarrow f_* \mathcal{O}_Y)`.
+Then $`\dim_k \Gamma(X, Q) + \dim_k \Gamma(C, \mathcal{O}_C) = \dim_k \Gamma(D, \mathcal{O}_D)`, the
+dimensions of $`\Gamma(C, \mathcal{O}_C)` and $`\Gamma(D, \mathcal{O}_D)` written as the ranks of
+$`C` and $`D` over $`\operatorname{Spec} k` at its point {lean}`s`. -/
 theorem finrank_globalSections_cokernel_add_finrank_conductor (hX : topologicalKrullDim X ≤ 1)
     [FiniteDimensional k (Cohomology (InvertibleSheaf.trivial Y).obj 0)]
     [FiniteDimensional k (Cohomology (InvertibleSheaf.trivial Y).obj 1)] (s : Spec (.of k)) :

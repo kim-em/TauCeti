@@ -8,49 +8,54 @@ module
 public import TauCeti.AlgebraicGeometry.EffectiveCartierDivisor.Cohomology
 public import TauCeti.AlgebraicGeometry.IntersectionNumber.Basic
 import TauCeti.AlgebraicGeometry.Curves.Normalization
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Degrees of line bundles on sums of effective Cartier divisors
 
-Let `X` be a scheme over a field `k`, let `D = V(J)` be an effective Cartier divisor on `X` and let
-`V(I)` be a closed subscheme, for instance a second effective Cartier divisor `E`. The degree of a
-line bundle `a` on the closed subscheme `V(I * J)`, the divisor `D + E` when `I` is effective
-Cartier, is computed from the degree of `a` on `D` and the degrees on `V(I)` of its twist
-`a · 𝒪_X(-D)` and of `𝒪_X(-D)`:
+Let $`X` be a scheme over a field $`k`, let $`D = V(J)` be an effective Cartier divisor on $`X` and
+let $`V(I)` be a closed subscheme, for instance a second effective Cartier divisor $`E`. The degree
+of a line bundle $`a` on the closed subscheme $`V(I \cdot J)`, the divisor $`D + E` when $`I` is
+effective Cartier, is computed from the degree of $`a` on $`D` and the degrees on $`V(I)` of its
+twist $`a \cdot \mathcal{O}_X(-D)` and of $`\mathcal{O}_X(-D)`:
 
-`(a · V(I * J)) = (a · V(J)) + ((a · 𝒪_X(-D)) · V(I)) - (𝒪_X(-D) · V(I))`
+$`(a \cdot V(I \cdot J)) = (a \cdot V(J)) + ((a \cdot \mathcal{O}_X(-D)) \cdot V(I)) - (\mathcal{O}_X(-D) \cdot V(I))`
 
-(`TauCeti.AlgebraicGeometry.LineBundleClass.intersectionNumber_subschemeι_mul`), as soon as line
-bundles on `V(I)` and `V(J)` have finite-dimensional `H⁰` and `H¹` and line bundles on `V(I)` have
-no `H²`. When the degree on `V(I)` is additive, as it is on an integral proper curve, this is the
-additivity of degrees in the curve,
+({forward}`TauCeti.AlgebraicGeometry.LineBundleClass.intersectionNumber_subschemeι_mul`), as soon as
+line bundles on $`V(I)` and $`V(J)` have finite-dimensional $`H^0` and $`H^1` and line bundles on
+$`V(I)` have no $`H^2`. When the degree on $`V(I)` is additive, as it is on an integral proper
+curve, this is the additivity of degrees in the curve,
 
-`(a · (D + E)) = (a · D) + (a · E)`
+$`(a \cdot (D + E)) = (a \cdot D) + (a \cdot E)`
 
-(`TauCeti.AlgebraicGeometry.LineBundleClass.intersectionNumber_subschemeι_mul_of_isIntegral`, for
-`V(I)` an integral proper curve, possibly singular, with no hypothesis on its cohomology). The
+({forward}`TauCeti.AlgebraicGeometry.LineBundleClass.intersectionNumber_subschemeι_mul_of_isIntegral`,
+for $`V(I)` an integral proper curve, possibly singular, with no hypothesis on its cohomology). The
 curves are not assumed reduced: by induction, the degree on the effective Cartier divisor
-`Σᵢ mᵢ Cᵢ` is `Σᵢ mᵢ (a · Cᵢ)`
-(`TauCeti.AlgebraicGeometry.LineBundleClass.intersectionNumber_subschemeι_prod_pow`), provided
-that each `Cᵢ` is an effective Cartier divisor, that line bundles restricted to `Cᵢ` have
-finite-dimensional `H⁰` and `H¹` and no `H²`, and that the degree on `Cᵢ` is additive, as it is on
-an integral proper curve. Under these conditions on its components, this is how the degree of a
-line bundle on a nonreduced curve, such as a fibre of a fibred surface over `k`, is expressed
-through its degrees on the components weighted by their multiplicities.
+$`\Sigma_i m_i C_i` is $`\Sigma_i m_i (a \cdot C_i)`
+({forward}`TauCeti.AlgebraicGeometry.LineBundleClass.intersectionNumber_subschemeι_prod_pow`),
+provided that each $`C_i` is an effective Cartier divisor, that line bundles restricted to $`C_i`
+have finite-dimensional $`H^0` and $`H^1` and no $`H^2`, and that the degree on $`C_i` is additive,
+as it is on an integral proper curve. Under these conditions on its components, this is how the
+degree of a line bundle on a nonreduced curve, such as a fibre of a fibred surface over $`k`, is
+expressed through its degrees on the components weighted by their multiplicities.
 
 The proof twists the exact sequence of a sum of divisors
-`0 ⟶ J ⊗ ι_* 𝒪_{V(I)} ⟶ ι_* 𝒪_{V(I * J)} ⟶ ι_* 𝒪_{V(J)} ⟶ 0`
-(`AlgebraicGeometry.Scheme.IdealSheafData.shortExact_mulSequence`) by a line bundle `L`. By the
-projection formula its terms are the direct images of the restrictions of `L ⊗ J`, `L` and `L` to
-`V(I)`, `V(I * J)` and `V(J)`, so the Euler characteristics `χ = dim H⁰ - dim H¹` satisfy
+$`0 \to J \otimes \iota_* \mathcal{O}_{V(I)} \to \iota_* \mathcal{O}_{V(I \cdot J)} \to \iota_* \mathcal{O}_{V(J)} \to 0`
+({name}`AlgebraicGeometry.Scheme.IdealSheafData.shortExact_mulSequence`) by a line bundle $`L`. By
+the projection formula its terms are the direct images of the restrictions of $`L \otimes J`, $`L`
+and $`L` to $`V(I)`, $`V(I \cdot J)` and $`V(J)`, so the Euler characteristics
+$`\chi = \dim H^0 - \dim H^1` satisfy
 
-`χ(L|_{V(I * J)}) = χ(L|_{V(J)}) + χ((L ⊗ J)|_{V(I)})`
+$`\chi(L|_{V(I \cdot J)}) = \chi(L|_{V(J)}) + \chi((L \otimes J)|_{V(I)})`
 
-(`TauCeti.AlgebraicGeometry.InvertibleSheaf.eulerCharBelow_pullback_subschemeι_mul` at `n = 2`), and
-subtracting the same identity for `𝒪_X` gives the formula for degrees. The vanishing of `H²` on
-`V(I)` is what makes the truncated Euler characteristic additive along the sequence, so it is a
-hypothesis of the general formula. On an integral proper curve it holds for every line bundle
-(`TauCeti.AlgebraicGeometry.InvertibleSheaf.subsingleton_cohomology_of_isIntegral`), so the
+({name}`TauCeti.AlgebraicGeometry.InvertibleSheaf.eulerCharBelow_pullback_subschemeι_mul` at
+$`n = 2`), and subtracting the same identity for $`\mathcal{O}_X` gives the formula for degrees. The
+vanishing of $`H^2` on $`V(I)` is what makes the truncated Euler characteristic additive along the
+sequence, so it is a hypothesis of the general formula. On an integral proper curve it holds for
+every line bundle
+({name}`TauCeti.AlgebraicGeometry.InvertibleSheaf.subsingleton_cohomology_of_isIntegral`), so the
 additivity along such a curve needs no cohomological hypothesis on it.
 
 ## References
@@ -58,8 +63,8 @@ additivity along such a curve needs no cohomological hypothesis on it.
 * [The Stacks Project, Section 33.44, Tag 0AYQ](https://stacks.math.columbia.edu/tag/0AYQ):
   degrees of invertible modules on proper curves, and their expression through the irreducible
   components with multiplicities.
-* Q. Liu, *Algebraic Geometry and Arithmetic Curves*, Section 9.1, on intersection numbers with
-  vertical divisors `Σᵢ mᵢ Cᵢ` on arithmetic surfaces and their linearity in the divisor.
+* Q. Liu, _Algebraic Geometry and Arithmetic Curves_, Section 9.1, on intersection numbers with
+  vertical divisors $`\Sigma_i m_i C_i` on arithmetic surfaces and their linearity in the divisor.
 -/
 
 public section
@@ -80,11 +85,13 @@ variable (k : Type u) [Field k] {X : Scheme.{u}} [X.Over (Spec (.of k))]
 
 namespace LineBundleClass
 
-/-- **Degrees on a sum of divisors.** Let `J` be the ideal sheaf of an effective Cartier divisor
-`D` on a scheme `X` over `k` and `I` an ideal sheaf, such that line bundles restricted to `V(I)`
-and `V(J)` have finite-dimensional `H⁰` and `H¹`, and line bundles restricted to `V(I)` have no
-`H²`. Then the degree of a line-bundle class `a` on `V(I * J)` is
-`(a · V(I * J)) = (a · V(J)) + ((a · 𝒪_X(-D)) · V(I)) - (𝒪_X(-D) · V(I))`. -/
+/-- *Degrees on a sum of divisors.* Let {lean}`J` be the ideal sheaf of an effective Cartier divisor
+$`D` on a scheme {lean}`X` over {lean}`k` and {lean}`I` an ideal sheaf, such that line bundles
+restricted to $`V(I)` and $`V(J)` have finite-dimensional $`H^0` and $`H^1`, and line bundles
+restricted to $`V(I)` have no $`H^2`. Then the degree of a line-bundle class {lean}`a` on
+$`V(I \cdot J)` is
+$`(a \cdot V(I \cdot J)) = (a \cdot V(J)) + ((a \cdot \mathcal{O}_X(-D)) \cdot V(I)) - (\mathcal{O}_X(-D) \cdot V(I))`.
+-/
 theorem intersectionNumber_subschemeι_mul
     (hI : ∀ (L : InvertibleSheaf X), ∀ i < 2, FiniteDimensional k
       (Cohomology ((InvertibleSheaf.pullback I.subschemeι).obj L).obj i))
@@ -111,11 +118,12 @@ theorem intersectionNumber_subschemeι_mul
   linarith
 
 include hJ in
-/-- **Additivity of degrees in the curve.** Let `J` be the ideal sheaf of an effective Cartier
-divisor on a scheme `X` over `k` and `I` an ideal sheaf, such that line bundles restricted to
-`V(I)` and `V(J)` have finite-dimensional `H⁰` and `H¹` and line bundles restricted to `V(I)` have
-no `H²`. If the degree on `V(I)` is additive on `a` and the class of `J`, then the degree of `a` on
-`V(I * J)` is the sum of its degrees on `V(I)` and on `V(J)`. -/
+/-- *Additivity of degrees in the curve.* Let {lean}`J` be the ideal sheaf of an effective Cartier
+divisor on a scheme {lean}`X` over {lean}`k` and {lean}`I` an ideal sheaf, such that line bundles
+restricted to $`V(I)` and $`V(J)` have finite-dimensional $`H^0` and $`H^1` and line bundles
+restricted to $`V(I)` have no $`H^2`. If the degree on $`V(I)` is additive on {lean}`a` and the
+class of {lean}`J`, then the degree of {lean}`a` on $`V(I \cdot J)` is the sum of its degrees on
+$`V(I)` and on $`V(J)`. -/
 theorem intersectionNumber_subschemeι_mul_eq_add
     (hI : ∀ (L : InvertibleSheaf X), ∀ i < 2, FiniteDimensional k
       (Cohomology ((InvertibleSheaf.pullback I.subschemeι).obj L).obj i))
@@ -133,11 +141,12 @@ theorem intersectionNumber_subschemeι_mul_eq_add
   ring
 
 include hJ in
-/-- **Additivity of degrees along an integral curve.** Let `J` be the ideal sheaf of an effective
-Cartier divisor `D` on a scheme `X` over `k`, such that line bundles restricted to `D` have
-finite-dimensional `H⁰` and `H¹`, and let `C = V(I)` be an integral proper curve over `k`,
-possibly singular. Then `(a · V(I * J)) = (a · C) + (a · D)`; when `I` is effective Cartier,
-`V(I * J)` is the divisor `C + D`. -/
+/-- *Additivity of degrees along an integral curve.* Let {lean}`J` be the ideal sheaf of an
+effective Cartier divisor $`D` on a scheme {lean}`X` over {lean}`k`, such that line bundles
+restricted to $`D` have finite-dimensional $`H^0` and $`H^1`, and let $`C = V(I)` be an integral
+proper curve over {lean}`k`, possibly singular. Then
+$`(a \cdot V(I \cdot J)) = (a \cdot C) + (a \cdot D)`; when {lean}`I` is effective Cartier,
+$`V(I \cdot J)` is the divisor $`C + D`. -/
 theorem intersectionNumber_subschemeι_mul_of_isIntegral [IsIntegral I.subscheme]
     [IsProper (I.subscheme ↘ Spec (.of k))] [RelativeDimensionLE 1 (I.subscheme ↘ Spec (.of k))]
     (hJ' : ∀ (L : InvertibleSheaf X), ∀ i < 2, FiniteDimensional k
@@ -161,9 +170,9 @@ theorem intersectionNumber_subschemeι_mul_of_isIntegral [IsIntegral I.subscheme
 
 variable {I} in
 include hJ in
-/-- Peeling off multiples of a curve `V(I)` along which the degree of `a` is additive: the degree
-of `a` on `V(Iⁿ * J)` is `n` times its degree on `V(I)` plus its degree on `V(J)`, with
-finite-dimensional cohomology on `V(Iⁿ * J)`. -/
+/-- Peeling off multiples of a curve $`V(I)` along which the degree of {lean}`a` is additive: the
+degree of {lean}`a` on $`V(I^n \cdot J)` is {lean}`n` times its degree on $`V(I)` plus its degree on
+$`V(J)`, with finite-dimensional cohomology on $`V(I^n \cdot J)`. -/
 private lemma intersectionNumber_subschemeι_pow_mul (hI : I.IsEffectiveCartier)
     (hIfin : ∀ (L : InvertibleSheaf X), ∀ i < 2, FiniteDimensional k
       (Cohomology ((InvertibleSheaf.pullback I.subschemeι).obj L).obj i))
@@ -190,12 +199,12 @@ private lemma intersectionNumber_subschemeι_pow_mul (hI : I.IsEffectiveCartier)
     push_cast
     ring
 
-/-- **Degrees on a divisor with multiplicities.** Let `X` be a scheme over `k` and `Cᵢ = V(Iᵢ)`,
-for `i ∈ s`, effective Cartier divisors such that line bundles restricted to `Cᵢ` have
-finite-dimensional `H⁰` and `H¹` and no `H²`, and such that the degree on `Cᵢ` is additive on `a`
-and any other class; for instance integral proper curves over `k`. Then the degree of the
-line-bundle class `a` on the divisor `Σᵢ mᵢ Cᵢ`, cut out by `∏ᵢ Iᵢ ^ mᵢ`, is `Σᵢ mᵢ (a · Cᵢ)`. The
-divisor need not be reduced. -/
+/-- *Degrees on a divisor with multiplicities.* Let {lean}`X` be a scheme over {lean}`k` and
+$`C_i = V(I_i)`, for $`i \in s`, effective Cartier divisors such that line bundles restricted to
+$`C_i` have finite-dimensional $`H^0` and $`H^1` and no $`H^2`, and such that the degree on $`C_i`
+is additive on {lean}`a` and any other class; for instance integral proper curves over {lean}`k`.
+Then the degree of the line-bundle class {lean}`a` on the divisor $`\Sigma_i m_i C_i`, cut out by
+$`\prod_i I_i^{m_i}`, is $`\Sigma_i m_i (a \cdot C_i)`. The divisor need not be reduced. -/
 theorem intersectionNumber_subschemeι_prod_pow {ι : Type*} (s : Finset ι)
     (I : ι → X.IdealSheafData) (m : ι → ℕ) (hI : ∀ i ∈ s, (I i).IsEffectiveCartier)
     (hIfin : ∀ i ∈ s, ∀ (L : InvertibleSheaf X), ∀ j < 2, FiniteDimensional k

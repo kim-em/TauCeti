@@ -10,6 +10,8 @@ public import TauCeti.AlgebraicGeometry.GroupAction.Orbit.Stabilizer
 import TauCeti.AlgebraicGeometry.Fibers.TotalDimension
 import TauCeti.Topology.KrullDimension.Local
 
+set_option doc.verso true
+
 /-!
 # Dimension of a geometric orbit closure
 
@@ -24,8 +26,8 @@ including passage to an algebraic closure.
 
 ## References
 
-* J. S. Milne, *Algebraic Groups* (2017), Proposition 1.58, (9.40) and Appendix A.99.
-* B. Lawrence and A. Venkatesh, *Diophantine problems and p-adic period mappings*, §2.7.
+* J. S. Milne, _Algebraic Groups_ (2017), Proposition 1.58, (9.40) and Appendix A.99.
+* B. Lawrence and A. Venkatesh, _Diophantine problems and p-adic period mappings_, §2.7.
 -/
 
 public section

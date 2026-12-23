@@ -11,11 +11,13 @@ import Mathlib.AlgebraicGeometry.Morphisms.ClosedImmersion
 import TauCeti.AlgebraicGeometry.Morphisms.Smooth.StandardSmooth
 import TauCeti.AlgebraicGeometry.Restrict
 
+set_option doc.verso true
+
 /-!
 # Smooth relative codimension of closed subschemes
 
-A closed subscheme smooth over a base has smooth relative codimension `k` when the smooth
-relative dimensions of the ambient scheme and the closed subscheme differ by `k` near each
+A closed subscheme smooth over a base has smooth relative codimension $`k` when the smooth
+relative dimensions of the ambient scheme and the closed subscheme differ by $`k` near each
 point of the closed subscheme. This describes the strata of a relatively transverse family.
 -/
 
@@ -29,9 +31,9 @@ namespace AlgebraicGeometry.Scheme.IdealSheafData
 
 variable {X S : Scheme.{u}} (I : X.IdealSheafData) (f : X ⟶ S) (k : ℕ)
 
-/-- The closed subscheme of `I` is smooth over `S` of relative codimension `k` if, near each of
-its points, both the ambient scheme and the closed subscheme are smooth over `S` with relative
-dimensions differing by `k`. -/
+/-- The closed subscheme of {lean}`I` is smooth over {lean}`S` of relative codimension {lean}`k` if,
+near each of its points, both the ambient scheme and the closed subscheme are smooth over {lean}`S`
+with relative dimensions differing by {lean}`k`. -/
 def IsSmoothOfRelativeCodimension : Prop :=
   Smooth (I.subschemeι ≫ f) ∧
   ∀ y : I.subscheme, ∃ (U : X.Opens) (n m : ℕ),
@@ -48,8 +50,8 @@ theorem isSmoothOfRelativeCodimension_iff :
         SmoothOfRelativeDimension m ((I.subschemeι ⁻¹ᵁ U).ι ≫ I.subschemeι ≫ f) ∧ n = m + k :=
   Iff.rfl
 
-/-- Given smooth ambient and closed subschemes, a dimension difference of `k` for smooth
-open neighbourhoods of each point gives smooth relative codimension `k`. -/
+/-- Given smooth ambient and closed subschemes, a dimension difference of {lean}`k` for smooth
+open neighbourhoods of each point gives smooth relative codimension {lean}`k`. -/
 theorem isSmoothOfRelativeCodimension_of_local_dimensions {X S : Scheme.{u}}
     (I : X.IdealSheafData) (f : X ⟶ S) [Smooth f] [Smooth (I.subschemeι ≫ f)] {k : ℕ}
     (hdim : ∀ (y : I.subscheme) (U₁ : X.Opens) (V₁ : I.subscheme.Opens) (n m : ℕ),

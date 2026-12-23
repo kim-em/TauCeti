@@ -8,6 +8,8 @@ module
 public import TauCeti.AlgebraicGeometry.Hilbert.ClosedImmersion
 public import TauCeti.AlgebraicGeometry.Hilbert.AffineSpace.Representability
 
+set_option doc.verso true
+
 /-!
 # Hilbert functors of affine schemes
 
@@ -32,7 +34,7 @@ open AlgebraicGeometry
 
 namespace TauCeti.AlgebraicGeometry.Hilbert
 
-/-- The Hilbert functor of finite locally free degree-`d` closed subschemes of an affine
+/-- The Hilbert functor of finite locally free degree-{lean}`d` closed subschemes of an affine
 scheme over an affine base is representable. -/
 theorem isRepresentable_hilbertFunctor_of_isAffine {X S : Scheme.{u}} (f : X ⟶ S)
     [IsAffine X] [IsAffine S] (d : ℕ) : (hilbertFunctor f d).IsRepresentable := by

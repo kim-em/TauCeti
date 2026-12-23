@@ -10,37 +10,42 @@ public import TauCeti.Topology.Algebra.PointTopology.Scheme.AnalyticFamily.Fiber
 public import TauCeti.Topology.Algebra.PointTopology.Scheme.AnalyticFamily.HomogeneousCoordinates
 public import TauCeti.Topology.Algebra.PointTopology.Scheme.FiberProduct
 public import TauCeti.Topology.Algebra.PointTopology.Scheme.Group
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The parallelogram law along analytic families of points
 
-Let `A` be a group scheme over a commutative ring `k`, let `𝕜` be a nontrivially normed field
-that is a `k`-algebra, for instance `k = 𝕜 = ℂ`, and let `N` be a line bundle on `A` whose class
-satisfies the parallelogram law (`TauCeti.AlgebraicGeometry.LineBundleClass.ParallelogramLaw`).
-Choose a vector `v g` of homogeneous coordinates of every `𝕜`-point `g` of `A` for sections `s i`
-of `N`. Read on `A × A` in homogeneous coordinates
-(`TauCeti.AlgebraicGeometry.LineBundleClass.ParallelogramLaw.exists_isHomogeneousCoordinates`),
-the law gives a line bundle on `A × A` for which both the products
-`v (g h) k * v (g / h) l * v 1 m ^ 2` and the squares `(v g i * v h j) ^ 2` are homogeneous
-coordinates of the point `(g, h)`. So the two systems fit together after the first is multiplied
-by a number `C (g, h) ≠ 0`. Along a pair of analytic families of points `φ` and `ψ`, the quotient
-of the two is analytic at every parameter `w` where the denominator `v (φ w) i * v (ψ w) j` does
-not vanish
-(`TauCeti.SchemePointTopology.IsAnalyticFamilyAt.analyticAt_div_of_isHomogeneousCoordinates`).
+Let $`A` be a group scheme over a commutative ring $`k`, let $`\mathbb{k}` be a nontrivially normed
+field that is a $`k`-algebra, for instance $`k = \mathbb{k} = \mathbb{C}`, and let $`N` be a line
+bundle on $`A` whose class satisfies the parallelogram law
+({name}`TauCeti.AlgebraicGeometry.LineBundleClass.ParallelogramLaw`). Choose a vector $`v(g)` of
+homogeneous coordinates of every $`\mathbb{k}`-point $`g` of $`A` for sections $`s(i)` of $`N`. Read
+on $`A \times A` in homogeneous coordinates
+({name}`TauCeti.AlgebraicGeometry.LineBundleClass.ParallelogramLaw.exists_isHomogeneousCoordinates`),
+the law gives a line bundle on $`A \times A` for which both the products
+$`v(g(h), k) \cdot v(g / h, l) \cdot v(1, m)^2` and the squares $`(v(g, i) \cdot v(h, j))^2` are
+homogeneous coordinates of the point $`(g, h)`. So the two systems fit together after the first is
+multiplied by a number $`C (g, h) \ne 0`. Along a pair of analytic families of points $`\varphi` and
+$`\psi`, the quotient of the two is analytic at every parameter $`w` where the denominator
+$`v(\varphi(w), i) \cdot v(\psi(w), j)` does not vanish
+({name}`TauCeti.SchemePointTopology.IsAnalyticFamilyAt.analyticAt_div_of_isHomogeneousCoordinates`).
 This is the functional equation behind the factor of automorphy of a line bundle with the
 parallelogram law along a uniformisation.
 
 ## Main results
 
-* `TauCeti.AlgebraicGeometry.LineBundleClass.ParallelogramLaw.exists_ne_zero_analyticAt_mul_div`:
-  for a line bundle with the parallelogram law, a function `C` without zeros on pairs of
-  `𝕜`-points such that, for families `φ` and `ψ` analytic at `w` with `v (φ w) i ≠ 0` and
-  `v (ψ w) j ≠ 0`, the quotient
-  `C (φ, ψ) * (v (φ ψ) k * v (φ / ψ) l * v 1 m ^ 2) / (v φ i * v ψ j) ^ 2` is analytic at `w`.
+* {forward}`TauCeti.AlgebraicGeometry.LineBundleClass.ParallelogramLaw.exists_ne_zero_analyticAt_mul_div`:
+  for a line bundle with the parallelogram law, a function $`C` without zeros on pairs of
+  $`\mathbb{k}`-points such that, for families $`\varphi` and $`\psi` analytic at $`w` with
+  $`v(\varphi(w), i) \ne 0` and $`v(\psi(w), j) \ne 0`, the quotient
+  $`C(\varphi, \psi) \cdot (v(\varphi \psi, k) \cdot v(\varphi / \psi, l) \cdot v(1, m)^2) / (v(\varphi, i) \cdot v(\psi, j))^2`
+  is analytic at $`w`.
 
 ## References
 
-* D. Mumford, *Abelian varieties*, Section 6.
+* D. Mumford, _Abelian varieties_, Section 6.
 -/
 
 public section
@@ -59,14 +64,16 @@ variable {k 𝕜 : Type u} [CommRing k] [NontriviallyNormedField 𝕜] [Algebra 
   {A : Over (Spec (.of k))} [GrpObj A] {N : InvertibleSheaf A.left} {I : Type*}
   {s : I → Γ(N.obj, ⊤)}
 
-/-- **The parallelogram law along analytic families.** Let `N` be a line bundle on a group scheme
-`A` over a commutative ring `k` whose class satisfies the parallelogram law, let `𝕜` be a
-nontrivially normed field that is a `k`-algebra, and let `v g` be a vector of homogeneous
-coordinates of every `𝕜`-point `g` of `A` for sections `s i` of `N`. There is a function `C`
-without zeros on pairs of `𝕜`-points, independent of the parameter space, such that, for
-families `φ` and `ψ` of `𝕜`-points on any normed space over `𝕜`, analytic at `w`, and
-indices with `v (φ w) i ≠ 0` and `v (ψ w) j ≠ 0`, the function
-`C (φ, ψ) * (v (φ ψ) k * v (φ / ψ) l * v 1 m ^ 2) / (v φ i * v ψ j) ^ 2` is analytic at `w`. -/
+/-- *The parallelogram law along analytic families.* Let {lean}`N` be a line bundle on a group
+scheme {lean}`A` over a commutative ring {lean}`k` whose class satisfies the parallelogram law, let
+{lean}`𝕜` be a nontrivially normed field that is a {lean}`k`-algebra, and let $`v(g)` be a vector of
+homogeneous coordinates of every {lean}`𝕜`-point $`g` of {lean}`A` for sections $`s(i)` of
+{lean}`N`. There is a function $`C` without zeros on pairs of {lean}`𝕜`-points, independent of the
+parameter space, such that, for families $`\varphi` and $`\psi` of {lean}`𝕜`-points on any normed
+space over {lean}`𝕜`, analytic at $`w`, and indices with $`v(\varphi(w), i) \ne 0` and
+$`v(\psi(w), j) \ne 0`, the function
+$`C(\varphi, \psi) \cdot (v(\varphi \psi, k) \cdot v(\varphi / \psi, l) \cdot v(1, m)^2) / (v(\varphi, i) \cdot v(\psi, j))^2`
+is analytic at $`w`. -/
 theorem exists_ne_zero_analyticAt_mul_div
     (hN : (LineBundleClass.mk N).ParallelogramLaw) {v : Points (R := 𝕜) A.hom → I → 𝕜}
     (hv : ∀ g : Points (R := 𝕜) A.hom, g.val.IsHomogeneousCoordinates N.obj s fun i ↦

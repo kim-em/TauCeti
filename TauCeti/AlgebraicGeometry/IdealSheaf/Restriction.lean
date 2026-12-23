@@ -7,6 +7,9 @@ module
 
 public import TauCeti.AlgebraicGeometry.IdealSheaf.Pullback
 public import TauCeti.AlgebraicGeometry.Modules.Restriction.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Restriction of ideal sheaves
@@ -14,17 +17,20 @@ public import TauCeti.AlgebraicGeometry.Modules.Restriction.Basic
 Along an open immersion, the module sheaf of the inverse-image ideal is the restriction of
 the original ideal module. The comparison respects their inclusions into the structure sheaf.
 
-The section ring isomorphism identifies the ideal sections over an open in the source with the
-ideal sections over its image. This extends the affine-open formula
-`Scheme.IdealSheafData.ideal_comap_of_isOpenImmersion` to arbitrary opens.
+The section ring isomorphism identifies the ideal sections over an open in the source with the ideal
+sections over its image. This extends the affine-open formula
+{name (full := AlgebraicGeometry.Scheme.IdealSheafData.ideal_comap_of_isOpenImmersion)}`Scheme.IdealSheafData.ideal_comap_of_isOpenImmersion`
+to arbitrary opens.
 
-So the inverse image of an ideal sheaf along an open immersion `f` determines the ideal sheaf on the
-image of `f`: two ideal sheaves with the same inverse image along `f` have the same sections over
-every open inside the image of `f` (`Scheme.IdealSheafData.sections_eq_of_comap_eq`), and the same
-inverse image along every morphism whose image lies in that of `f`
-(`Scheme.IdealSheafData.comap_eq_comap_of_range_subset`).
+So the inverse image of an ideal sheaf along an open immersion $`f` determines the ideal sheaf on
+the image of $`f`: two ideal sheaves with the same inverse image along $`f` have the same sections
+over every open inside the image of $`f`
+({forward (full := AlgebraicGeometry.Scheme.IdealSheafData.sections_eq_of_comap_eq)}`Scheme.IdealSheafData.sections_eq_of_comap_eq`),
+and the same inverse image along every morphism whose image lies in that of $`f`
+({forward (full := AlgebraicGeometry.Scheme.IdealSheafData.comap_eq_comap_of_range_subset)}`Scheme.IdealSheafData.comap_eq_comap_of_range_subset`).
 
-The section formulas are adapted from [jizhi-de-jichi's formalization](https://github.com/TauCetiProject/TauCeti/pull/46534).
+The section formulas are adapted from [jizhi-de-jichi's
+formalization](https://github.com/TauCetiProject/TauCeti/pull/46534).
 -/
 
 public section
@@ -112,8 +118,8 @@ section ComapEq
 
 variable {X Y : Scheme.{u}} {I J : Y.IdealSheafData} {f : X ⟶ Y} [IsOpenImmersion f]
 
-/-- Ideal sheaves with the same pullback along an open immersion `f` have the same sections over
-the opens inside the image of `f`. -/
+/-- Ideal sheaves with the same pullback along an open immersion {lean}`f` have the same sections
+over the opens inside the image of {lean}`f`. -/
 theorem sections_eq_of_comap_eq (h : I.comap f = J.comap f) {W : Y.Opens}
     (hW : W ≤ f.opensRange) : I.sections W = J.sections W := by
   obtain ⟨W, rfl⟩ : ∃ W' : X.Opens, W = f ''ᵁ W' :=
@@ -121,14 +127,14 @@ theorem sections_eq_of_comap_eq (h : I.comap f = J.comap f) {W : Y.Opens}
   ext s
   rw [← appIso_hom_mem_sections_comap_iff, h, appIso_hom_mem_sections_comap_iff]
 
-/-- Ideal sheaves with the same pullback along an open immersion `f` have the same ideals over the
-affine opens inside the image of `f`. -/
+/-- Ideal sheaves with the same pullback along an open immersion {lean}`f` have the same ideals over
+the affine opens inside the image of {lean}`f`. -/
 theorem ideal_eq_of_comap_eq (h : I.comap f = J.comap f) {W : Y.affineOpens}
     (hW : W.val ≤ f.opensRange) : I.ideal W = J.ideal W := by
   rw [← sections_eq_ideal, ← sections_eq_ideal, sections_eq_of_comap_eq h hW]
 
-/-- Ideal sheaves with the same pullback along an open immersion `f` have the same pullback along
-every morphism whose image lies in that of `f`. -/
+/-- Ideal sheaves with the same pullback along an open immersion {lean}`f` have the same pullback
+along every morphism whose image lies in that of {lean}`f`. -/
 theorem comap_eq_comap_of_range_subset {T : Scheme.{u}} (h : I.comap f = J.comap f) (g : T ⟶ Y)
     (hg : Set.range g ⊆ Set.range f) : I.comap g = J.comap g := by
   rw [← IsOpenImmersion.lift_fac f g hg, comap_comp, comap_comp, h]

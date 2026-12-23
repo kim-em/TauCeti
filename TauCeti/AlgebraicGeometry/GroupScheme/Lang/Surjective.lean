@@ -13,55 +13,61 @@ import Mathlib.FieldTheory.IsAlgClosed.AlgebraicClosure
 import TauCeti.AlgebraicGeometry.GroupScheme.Surjective.UniversallyOpen
 import TauCeti.AlgebraicGeometry.Morphisms.Epi
 import TauCeti.AlgebraicGeometry.RationalPoint.Image
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Lang's theorem for commutative group schemes over a finite field
 
-Let `k` be a finite field with `q` elements and `G` a commutative group scheme over `k`, locally
-of finite presentation and geometrically connected, with `q`-power Frobenius `F`. **Lang's
-theorem** says that the Lang map `L = F − id` of `G` is surjective. With the étaleness of `L` and
-the description of its kernel as the constant group `G(k)`, it makes `L` an étale `G(k)`-torsor,
-the Lang torsor of `G`, finite when `G` is of finite type.
+Let $`k` be a finite field with $`q` elements and $`G` a commutative group scheme over $`k`, locally
+of finite presentation and geometrically connected, with $`q`-power Frobenius $`F`. *Lang's
+theorem* says that the Lang map $`L = F - id` of $`G` is surjective. With the étaleness of $`L` and
+the description of its kernel as the constant group $`G(k)`, it makes $`L` an étale $`G(k)`-torsor,
+the Lang torsor of $`G`, finite when $`G` is of finite type.
 
-The Lang map is étale (`TauCeti.GroupScheme.etale_langMap`), hence universally open. A universally
-open homomorphism `G ⟶ H` of group schemes locally of finite type over a field, with `H`
-geometrically connected, is surjective (`TauCeti.GroupScheme.surjective_of_universallyOpen`): its
-base change to an algebraic closure `K` is open onto the connected group scheme `H_K`, hence
-surjective (`TauCeti.GroupScheme.surjective_of_isOpen_range`), because its image is an open
-subgroup, which is closed since its translates by the `K`-points of `H_K` cover `H_K`.
-Surjectivity descends from `K` to `k`. The same argument applies to `F ≫ ψ − id` for every
-endomorphism `ψ` of `G`, which is étale as well; for `ψ = F ^ (n - 1)` this is Lang's theorem for
-the `q ^ n`-power Frobenius `F ^ n`.
+The Lang map is étale ({name}`TauCeti.GroupScheme.etale_langMap`), hence universally open. A
+universally open homomorphism $`G \longrightarrow H` of group schemes locally of finite type over a
+field, with $`H` geometrically connected, is surjective
+({name}`TauCeti.GroupScheme.surjective_of_universallyOpen`): its base change to an algebraic closure
+$`K` is open onto the connected group scheme $`H_K`, hence surjective
+({name (scope := "TauCeti.AlgebraicGeometry.GroupScheme.Surjective.AlgClosed")}`TauCeti.GroupScheme.surjective_of_isOpen_range`),
+because its image is an open subgroup, which is closed since its translates by the $`K`-points of
+$`H_K` cover $`H_K`. Surjectivity descends from $`K` to $`k`. The same argument applies to
+$`F \gg \psi - id` for every endomorphism $`\psi` of $`G`, which is étale as well; for
+$`\psi = F^{n - 1}` this is Lang's theorem for the $`q^n`-power Frobenius $`F^n`.
 
-With the cartesian square `G ×_{L, G, L} G ≅ ker L × G`
-(`TauCeti.GroupScheme.isPullback_langMap`), this makes `L` a torsor under the constant group
-`G(k)`, the kernel of `L`, which is the disjoint union of copies of `Spec k` indexed by the
-`k`-rational points of `G` (`TauCeti.GroupScheme.isIso_sigmaDesc_langKernelLift`).
+With the cartesian square $`G \times_{L, G, L} G \cong \ker L \times G`
+({name}`TauCeti.GroupScheme.isPullback_langMap`), this makes $`L` a torsor under the constant group
+$`G(k)`, the kernel of $`L`, which is the disjoint union of copies of $`\operatorname{Spec} k`
+indexed by the $`k`-rational points of $`G`
+({name}`TauCeti.GroupScheme.isIso_sigmaDesc_langKernelLift`).
 
-Since `L ∘ N = F ^ n − id` for the norm `N = 1 + F + ⋯ + F^{n-1}`, the norm is surjective for
-`n ≠ 0`. On rational points this gives the surjectivity of the norm `G(E) → G(k)` for every
-finite extension `E` of `k`: a point of `G(k)` lifts through `N` to a point with values in an
-algebraic closure of `k`, which is fixed by `F ^ n` and so is defined over `E`.
+Since $`L \circ N = F^n - id` for the norm $`N = 1 + F + \cdots + F^{n-1}`, the norm is surjective
+for $`n \ne 0`. On rational points this gives the surjectivity of the norm $`G(E) \to G(k)` for
+every finite extension $`E` of $`k`: a point of $`G(k)` lifts through $`N` to a point with values in
+an algebraic closure of $`k`, which is fixed by $`F^n` and so is defined over $`E`.
 
-Connectedness is needed: for the constant group `ℤ/2` over `k`, Frobenius is the identity and the
-Lang map is zero.
+Connectedness is needed: for the constant group $`\mathbb{Z}/2` over $`k`, Frobenius is the identity
+and the Lang map is zero.
 
 ## Main results
 
-* `TauCeti.GroupScheme.surjective_qPowerFrobeniusCommGrpHom_comp_sub_id`: the endomorphism
-  `F ≫ ψ − id` of a geometrically connected commutative group scheme locally of finite
-  presentation over `k` is surjective, for every endomorphism `ψ`.
-* `TauCeti.GroupScheme.surjective_langMap`: **Lang's theorem**, the Lang map of a geometrically
-  connected commutative group scheme locally of finite presentation over `k` is surjective.
-* `TauCeti.GroupScheme.surjective_frobeniusNorm`: the norm `1 + F + ⋯ + F^{n-1}` is surjective
-  for `n ≠ 0`.
-* `TauCeti.GroupScheme.surjective_rationalPointsNorm`: the norm `G(E) → G(k)` is surjective for
-  every finite extension `E` of `k`.
+* {forward}`TauCeti.GroupScheme.surjective_qPowerFrobeniusCommGrpHom_comp_sub_id`: the endomorphism
+  $`F \gg \psi - id` of a geometrically connected commutative group scheme locally of finite
+  presentation over $`k` is surjective, for every endomorphism $`\psi`.
+* {forward}`TauCeti.GroupScheme.surjective_langMap`: *Lang's theorem*, the Lang map of a
+  geometrically connected commutative group scheme locally of finite presentation over $`k` is
+  surjective.
+* {forward}`TauCeti.GroupScheme.surjective_frobeniusNorm`: the norm $`1 + F + \cdots + F^{n-1}` is
+  surjective for $`n \ne 0`.
+* {forward}`TauCeti.GroupScheme.surjective_rationalPointsNorm`: the norm $`G(E) \to G(k)` is
+  surjective for every finite extension $`E` of $`k`.
 
 ## References
 
-* S. Lang, *Algebraic groups over finite fields*, Amer. J. Math. 78 (1956), 555–563.
-* J. S. Milne, *Algebraic Groups*, Cambridge Stud. Adv. Math. 170 (2017), Theorem 16.1 (Lang's
+* S. Lang, _Algebraic groups over finite fields_, Amer. J. Math. 78 (1956), 555–563.
+* J. S. Milne, _Algebraic Groups_, Cambridge Stud. Adv. Math. 170 (2017), Theorem 16.1 (Lang's
   theorem for algebraic groups over a finite field).
 * G. Laumon, *Transformation de Fourier, constantes d'équations fonctionnelles et conjecture de
   Weil*, Publ. Math. IHÉS 65 (1987), §1.1.3 (the Lang torsor and the character sheaves built from
@@ -80,9 +86,9 @@ universe u
 variable (k : Type u) [Field k] {p : ℕ} [Fact p.Prime] [CharP k p] (a : ℕ)
   (ha : Nat.card k = p ^ a) (G : CommGrp (Over (Spec (CommRingCat.of k))))
 
-/-- For every endomorphism `ψ` of a geometrically connected commutative group scheme `G` locally
-of finite presentation over a finite field `k`, the endomorphism `F ≫ ψ − id` of `G` is
-surjective, where `F` is the `q`-power Frobenius. -/
+/-- For every endomorphism {lean}`ψ` of a geometrically connected commutative group scheme {lean}`G`
+locally of finite presentation over a finite field {lean}`k`, the endomorphism $`F \gg \psi - id` of
+{lean}`G` is surjective, where $`F` is the $`q`-power Frobenius. -/
 theorem surjective_qPowerFrobeniusCommGrpHom_comp_sub_id [LocallyOfFinitePresentation G.X.hom]
     [GeometricallyConnected G.X.hom] (ψ : G ⟶ G) :
     Surjective (qPowerFrobeniusCommGrpHom k a ha G ≫ ψ - 𝟙 G).hom.hom.hom.left := by
@@ -99,16 +105,16 @@ theorem surjective_qPowerFrobeniusCommGrpHom_comp_sub_id [LocallyOfFinitePresent
   exact surjective_of_universallyOpen
     ((CommGrp.forget₂Grp _).map (qPowerFrobeniusCommGrpHom k a ha G ≫ ψ - 𝟙 G))
 
-/-- **Lang's theorem** for commutative group schemes. The Lang map `F − id` of a geometrically
-connected commutative group scheme `G` locally of finite presentation over a finite field `k` is
-surjective. -/
+/-- *Lang's theorem* for commutative group schemes. The Lang map $`F - id` of a geometrically
+connected commutative group scheme {lean}`G` locally of finite presentation over a finite field
+{lean}`k` is surjective. -/
 theorem surjective_langMap [LocallyOfFinitePresentation G.X.hom]
     [GeometricallyConnected G.X.hom] : Surjective (langMap k a ha G).hom.hom.hom.left := by
   simpa [langMap_def] using surjective_qPowerFrobeniusCommGrpHom_comp_sub_id k a ha G (𝟙 G)
 
-/-- **The norm `1 + F + ⋯ + F^{n-1}` is surjective** for `n ≠ 0`, on a geometrically connected
-commutative group scheme `G` locally of finite presentation over a finite field `k`, where `F` is
-the `q`-power Frobenius. -/
+/-- *The norm $`1 + F + \cdots + F^{n-1}` is surjective* for $`n \ne 0`, on a geometrically
+connected commutative group scheme {lean}`G` locally of finite presentation over a finite field
+{lean}`k`, where $`F` is the $`q`-power Frobenius. -/
 theorem surjective_frobeniusNorm [LocallyOfFinitePresentation G.X.hom]
     [GeometricallyConnected G.X.hom] {n : ℕ} (hn : n ≠ 0) :
     Surjective (frobeniusNorm k a ha G n).hom.hom.hom.left := by
@@ -124,8 +130,9 @@ theorem surjective_frobeniusNorm [LocallyOfFinitePresentation G.X.hom]
 
 variable (E : Type u) [Field E] [Algebra k E] [Module.Finite k E]
 
-/-- **The norm `G(E) → G(k)` is surjective** for a finite extension `E` of a finite field `k` and
-a geometrically connected commutative group scheme `G` locally of finite presentation over `k`. -/
+/-- *The norm $`G(E) \to G(k)` is surjective* for a finite extension {lean}`E` of a finite field
+{lean}`k` and a geometrically connected commutative group scheme {lean}`G` locally of finite
+presentation over {lean}`k`. -/
 theorem surjective_rationalPointsNorm [LocallyOfFinitePresentation G.X.hom]
     [GeometricallyConnected G.X.hom] : Function.Surjective (rationalPointsNorm k a ha G E) := by
   intro y

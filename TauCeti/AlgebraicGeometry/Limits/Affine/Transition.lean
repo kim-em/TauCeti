@@ -7,44 +7,47 @@ module
 
 public import Mathlib.AlgebraicGeometry.AffineTransitionLimit
 public import TauCeti.AlgebraicGeometry.ResidueField
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Points and geometry of cofiltered limits of schemes
 
-Let `c` be a limit cone over a cofiltered diagram `D : I ⥤ Scheme`. A point of the limit
-amounts to a compatible family of points in the members, with no condition on the transition
-maps. The residue fields of such a family form a filtered diagram of fields.
+Let $`c` be a limit cone over a cofiltered diagram $`D`, a functor from $`I` to
+{name}`AlgebraicGeometry.Scheme`,. A point of the limit amounts to a compatible family of points in
+the members, with no condition on the transition maps. The residue fields of such a family form a
+filtered diagram of fields.
 
-If the transition maps are affine, the underlying space of the limit is the limit of the
-underlying spaces (Stacks, Lemma 32.4.2 (0CUF)). Each projection is affine
-(`TauCeti.AlgebraicGeometry.Scheme.isAffineHom_π_app`), so separatedness, quasi-separatedness,
-affineness and quasi-affineness pass from any one member to the limit (Stacks, Lemmas 32.2.2
-(01YX) and 29.11.2 (01S7)).
-For quasi-compact quasi-separated members, the limit is affine (respectively quasi-affine)
-if and only if some member is.
+If the transition maps are affine, the underlying space of the limit is the limit of the underlying
+spaces (Stacks, Lemma 32.4.2 (0CUF)). Each projection is affine
+({forward}`TauCeti.AlgebraicGeometry.Scheme.isAffineHom_π_app`), so separatedness,
+quasi-separatedness, affineness and quasi-affineness pass from any one member to the limit (Stacks,
+Lemmas 32.2.2 (01YX) and 29.11.2 (01S7)). For quasi-compact quasi-separated members, the limit is
+affine (respectively quasi-affine) if and only if some member is.
 
 ## Main declarations
 
 ### Arbitrary transition maps
 
-* `TauCeti.AlgebraicGeometry.Scheme.residueFieldDiagram` and
-  `TauCeti.AlgebraicGeometry.Scheme.fromSpecResidueFieldDiagram` assemble the residue fields
-  and the maps `Spec κ(xᵢ) ⟶ Dᵢ` of a compatible family.
-* `TauCeti.AlgebraicGeometry.Scheme.exists_π_app_eq_of_isLimit` and
-  `TauCeti.AlgebraicGeometry.Scheme.isLimit_ext` give existence and uniqueness of a point
+* {forward}`TauCeti.AlgebraicGeometry.Scheme.residueFieldDiagram` and
+  {forward}`TauCeti.AlgebraicGeometry.Scheme.fromSpecResidueFieldDiagram` assemble the residue
+  fields and the maps $`\operatorname{Spec} \kappa(x_i) \longrightarrow D_i` of a compatible family.
+* {forward}`TauCeti.AlgebraicGeometry.Scheme.exists_π_app_eq_of_isLimit` and
+  {forward}`TauCeti.AlgebraicGeometry.Scheme.isLimit_ext` give existence and uniqueness of a point
   with the prescribed projections.
-* `TauCeti.AlgebraicGeometry.Scheme.preservesCofilteredLimits_forget` expresses this
+* {forward}`TauCeti.AlgebraicGeometry.Scheme.preservesCofilteredLimits_forget` expresses this
   correspondence as preservation of cofiltered limits by the underlying set functor.
 
 ### Affine transition maps
 
-* `TauCeti.AlgebraicGeometry.Scheme.isSeparated_of_isLimit` and
-  `TauCeti.AlgebraicGeometry.Scheme.quasiSeparatedSpace_of_isLimit` transfer separation
+* {forward}`TauCeti.AlgebraicGeometry.Scheme.isSeparated_of_isLimit` and
+  {forward}`TauCeti.AlgebraicGeometry.Scheme.quasiSeparatedSpace_of_isLimit` transfer separation
   properties from a member to the limit.
-* `TauCeti.AlgebraicGeometry.Scheme.isAffine_iff_exists_of_isLimit` and
-  `TauCeti.AlgebraicGeometry.Scheme.isQuasiAffine_iff_exists_of_isLimit` characterize
+* {forward}`TauCeti.AlgebraicGeometry.Scheme.isAffine_iff_exists_of_isLimit` and
+  {forward}`TauCeti.AlgebraicGeometry.Scheme.isQuasiAffine_iff_exists_of_isLimit` characterize
   affineness and quasi-affineness for limits of quasi-compact quasi-separated schemes.
-* `TauCeti.AlgebraicGeometry.Scheme.preservesLimit_forgetToTop` identifies the limit
+* {forward}`TauCeti.AlgebraicGeometry.Scheme.preservesLimit_forgetToTop` identifies the limit
   in topological spaces.
 -/
 
@@ -61,8 +64,8 @@ section ResidueFields
 variable {I : Type v} [Category.{w} I] (D : I ⥤ Scheme.{u}) (x : ∀ i, D.obj i)
   (hx : ∀ {i j} (f : i ⟶ j), D.map f (x i) = x j)
 
-/-- The residue fields `κ(xᵢ)` of a compatible family of points of a diagram of schemes, as a
-diagram in `CommRingCatᵒᵖ` along the residue field maps of the transition maps. -/
+/-- The residue fields $`\kappa(x_i)` of a compatible family of points of a diagram of schemes, as a
+diagram in {lean}`CommRingCatᵒᵖ` along the residue field maps of the transition maps. -/
 @[expose, simps, implicit_reducible]
 noncomputable def residueFieldDiagram : I ⥤ CommRingCat.{u}ᵒᵖ where
   obj i := op ((D.obj i).residueField (x i))
@@ -79,8 +82,9 @@ noncomputable def residueFieldDiagram : I ⥤ CommRingCat.{u}ᵒᵖ where
         (by rw [Scheme.Hom.comp_apply, hx f, hx g]),
       Scheme.Hom.residueFieldCongr_inv_residueFieldMap_comp (D.map f) (D.map g) (hx f) (hx g)]
 
-/-- The morphisms `Spec κ(xᵢ) ⟶ Dᵢ` from the spectra of the residue fields of a compatible family
-of points, as a natural transformation out of the spectrum of `residueFieldDiagram`. -/
+/-- The morphisms $`\operatorname{Spec} \kappa(x_i) \longrightarrow D_i` from the spectra of the
+residue fields of a compatible family of points, as a natural transformation out of the spectrum of
+{name}`residueFieldDiagram`. -/
 @[expose, simps]
 noncomputable def fromSpecResidueFieldDiagram :
     residueFieldDiagram D x hx ⋙ Scheme.Spec ⟶ D where
@@ -211,8 +215,8 @@ theorem quasiSeparatedSpace_of_isLimit (i : I) [QuasiSeparatedSpace (D.obj i)] :
   exact quasiSeparatedSpace_of_quasiSeparated (c.π.app i)
 
 /-- The limit of a cofiltered diagram of schemes with affine transition maps is affine as soon as
-one member is. Compare Mathlib's `AlgebraicGeometry.Scheme.isAffine_of_isLimit`, which needs every
-member to be affine but no condition on the transition maps. -/
+one member is. Compare Mathlib's {name}`AlgebraicGeometry.Scheme.isAffine_of_isLimit`, which needs
+every member to be affine but no condition on the transition maps. -/
 theorem isAffine_of_isLimit_of_isAffineHom (i : I) [IsAffine (D.obj i)] : IsAffine c.pt :=
   have := isAffineHom_π_app hc i
   isAffine_of_isAffineHom (c.π.app i)

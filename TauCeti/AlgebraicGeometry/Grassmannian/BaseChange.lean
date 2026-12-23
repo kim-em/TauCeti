@@ -15,9 +15,9 @@ set_option doc.verso true
 
 Let $`R \to R'` be a map of commutative rings, $`M` an $`R`-module, $`M'` an $`R'`-module and
 $`f \colon M \to M'` an $`R`-linear map exhibiting $`M'` as the base change of $`M` to $`R'`
-(`hf : IsBaseChange R' f`), and let $`k` be a natural number. This file constructs the morphism of
-Grassmannian schemes {forward}`IsBaseChange.grassmannianSchemeHom` of $`hf` and $`k`, a morphism
-$`G(k, M') \longrightarrow G(k, M)` over
+(a proof $`hf` of {name}`IsBaseChange`), and let $`k` be a natural number. This file constructs the
+morphism of Grassmannian schemes {forward}`IsBaseChange.grassmannianSchemeHom` of $`hf` and $`k`,
+a morphism $`G(k, M') \longrightarrow G(k, M)` over
 $`\operatorname{Spec} R' \longrightarrow \operatorname{Spec} R` and proves that it exhibits
 $`G(k, M')` as the fibre product $`\operatorname{Spec} R' \times_{\operatorname{Spec} R} G(k, M)`
 ({forward}`IsBaseChange.isPullback_grassmannianSchemeHom`): the formation of the Grassmannian scheme

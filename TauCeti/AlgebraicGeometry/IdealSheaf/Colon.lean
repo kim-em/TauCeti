@@ -10,11 +10,13 @@ import TauCeti.RingTheory.Localization.Colon
 import TauCeti.RingTheory.Ideal.Colon
 import TauCeti.AlgebraicGeometry.Morphisms.ClosedImmersion.FinitePresentation
 
+set_option doc.verso true
+
 /-!
 # Colon ideal sheaves
 
-The colon `(D : E)` is the largest quasi-coherent ideal sheaf whose product with `E` is
-contained in `D`. It exists without finiteness assumptions. If the section ideals of `E` are
+The colon $`(D : E)` is the largest quasi-coherent ideal sheaf whose product with $`E` is
+contained in $`D`. It exists without finiteness assumptions. If the section ideals of $`E` are
 finitely generated, its section ideals on affine opens are the ordinary colon ideals.
 This construction is the ideal-sheaf form of subtraction of effective Cartier divisors.
 -/
@@ -29,7 +31,8 @@ universe u
 
 variable {X : Scheme.{u}} {D D' E E' F : X.IdealSheafData}
 
-/-- The largest quasi-coherent ideal sheaf whose product with `E` is contained in `D`. -/
+/-- The largest quasi-coherent ideal sheaf whose product with {lean}`E` is contained in {lean}`D`.
+-/
 noncomputable def colon (D E : X.IdealSheafData) : X.IdealSheafData :=
   ofIdeals fun U ↦ (D.ideal U).colon (E.ideal U : Set Γ(X, U))
 
@@ -51,7 +54,7 @@ theorem le_colon_iff : F ≤ D.colon E ↔ F * E ≤ D := by
 theorem gc_mul_colon (E : X.IdealSheafData) :
     GaloisConnection (· * E) (·.colon E) := fun _ _ ↦ le_colon_iff.symm
 
-/-- A product contained in `D` gives an inclusion into the colon by its second factor. -/
+/-- A product contained in {lean}`D` gives an inclusion into the colon by its second factor. -/
 theorem le_colon_of_mul_le (h : F * E ≤ D) : F ≤ D.colon E := le_colon_iff.mpr h
 
 /-- Multiplying the colon by its denominator gives an ideal sheaf contained in the numerator. -/
@@ -214,7 +217,7 @@ theorem eq_colon_mul (D E : X.IdealSheafData)
     D = D.colon E * E := by
   rw [← inf_eq_colon_mul D E hE, inf_eq_left.mpr hle]
 
-/-- **Colon ideal sheaves commute with restriction along open immersions** when the denominator
+/-- *Colon ideal sheaves commute with restriction along open immersions* when the denominator
 is finitely generated on every affine open. -/
 theorem comap_colon_of_isOpenImmersion {Y : Scheme.{u}} (D E : Y.IdealSheafData)
     (hE : ∀ U : Y.affineOpens, (E.ideal U).FG) (f : X ⟶ Y) [IsOpenImmersion f] :

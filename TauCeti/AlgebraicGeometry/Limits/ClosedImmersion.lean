@@ -11,14 +11,17 @@ public import TauCeti.AlgebraicGeometry.Limits.Finite.Presentation
 import TauCeti.CategoryTheory.MorphismProperty.Limits
 import TauCeti.AlgebraicGeometry.Pullback.Over
 
+set_option doc.verso true
+
 /-!
 # Closed immersions at a finite stage
 
-A finite type morphism of quasi-compact quasi-separated schemes that becomes a closed
-immersion over an affine-transition inverse limit is a closed immersion at a finite stage.
-The proof combines `IsLimit.exists_isFinite_baseChange` and
-`IsLimit.exists_mono_pullbackMap`. This is the closed-immersion clause of the Stacks Project,
-Tag 01ZP.
+A finite type morphism of quasi-compact quasi-separated schemes that becomes a closed immersion over
+an affine-transition inverse limit is a closed immersion at a finite stage. The proof combines
+{name (full := CategoryTheory.Limits.IsLimit.exists_isFinite_baseChange)}`IsLimit.exists_isFinite_baseChange`
+and
+{name (full := CategoryTheory.Limits.IsLimit.exists_mono_pullbackMap)}`IsLimit.exists_mono_pullbackMap`.
+This is the closed-immersion clause of the Stacks Project, Tag 01ZP.
 -/
 
 public section

@@ -9,27 +9,32 @@ public import TauCeti.AlgebraicGeometry.GroupScheme.Torsion.Point
 public import Mathlib.AlgebraicGeometry.Morphisms.Separated
 public import TauCeti.AlgebraicGeometry.Morphisms.Unramified.Basic
 import TauCeti.AlgebraicGeometry.Morphisms.FormallyUnramified.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Torsion points of a group scheme with unramified multiplication
 
-Let `G` be a group scheme over `S` and `n` an integer such that multiplication by `n` on `G` is
-unramified, for instance étale. Two points `x y : Z ⟶ G` with values in some `Z` over `S`, both
-killed by `n`, agree on an open subscheme of `Z`: they factor
-through the `n`-torsion `G[n]`, which is unramified over `S`, and the equalizer of two morphisms
-into an unramified scheme is open (`isOpenImmersion_equalizer_ι_left`). If `G` is separated over
-`S` the equalizer is also closed. So over a connected `Z` two such points that agree somewhere
-are equal: the `n`-torsion does not ramify when multiplication by `n` is unramified, for instance
-étale, as on an abelian scheme with `n` invertible on the base.
+Let $`G` be a group scheme over $`S` and $`n` an integer such that multiplication by $`n` on $`G` is
+unramified, for instance étale. Two points $`x y : Z \longrightarrow G` with values in some $`Z`
+over $`S`, both killed by $`n`, agree on an open subscheme of $`Z`: they factor through the
+$`n`-torsion $`G[n]`, which is unramified over $`S`, and the equalizer of two morphisms into an
+unramified scheme is open
+({name (full := AlgebraicGeometry.isOpenImmersion_equalizer_ι_left)}`isOpenImmersion_equalizer_ι_left`).
+If $`G` is separated over $`S` the equalizer is also closed. So over a connected $`Z` two such
+points that agree somewhere are equal: the $`n`-torsion does not ramify when multiplication by $`n`
+is unramified, for instance étale, as on an abelian scheme with $`n` invertible on the base.
 
 ## Main results
 
-* `TauCeti.GroupScheme.isOpenImmersion_equalizer_ι_left_of_zpow_eq_one`: two points killed by `n`
-  agree on an open subscheme.
-* `TauCeti.GroupScheme.isClopen_range_equalizer_ι_left_of_zpow_eq_one`: for `G` separated, the
-  set where two points killed by `n` agree is open and closed.
-* `TauCeti.GroupScheme.eq_of_zpow_eq_one_of_comp_eq`: for `G` separated and `Z` connected, two
-  points killed by `n` that agree after composition with some `W ⟶ Z`, `W` nonempty, are equal.
+* {forward}`TauCeti.GroupScheme.isOpenImmersion_equalizer_ι_left_of_zpow_eq_one`: two points killed
+  by $`n` agree on an open subscheme.
+* {forward}`TauCeti.GroupScheme.isClopen_range_equalizer_ι_left_of_zpow_eq_one`: for $`G` separated,
+  the set where two points killed by $`n` agree is open and closed.
+* {forward}`TauCeti.GroupScheme.eq_of_zpow_eq_one_of_comp_eq`: for $`G` separated and $`Z`
+  connected, two points killed by $`n` that agree after composition with some
+  $`W \longrightarrow Z`, $`W` nonempty, are equal.
 
 ## References
 
@@ -47,9 +52,9 @@ namespace TauCeti.GroupScheme
 
 variable {S : Scheme.{u}} {G : Over S} [GrpObj G] {n : ℤ} {Z : Over S}
 
-/-- **Torsion points agree on an open subscheme.** If multiplication by `n` on the group scheme
-`G` is unramified, two points of `G` with values in `Z` that are killed by `n` agree on an open
-subscheme of `Z`: their equalizer is an open immersion. -/
+/-- *Torsion points agree on an open subscheme.* If multiplication by {lean}`n` on the group scheme
+{lean}`G` is unramified, two points of {lean}`G` with values in {lean}`Z` that are killed by
+{lean}`n` agree on an open subscheme of {lean}`Z`: their equalizer is an open immersion. -/
 theorem isOpenImmersion_equalizer_ι_left_of_zpow_eq_one [Unramified (𝟙 G ^ n).left]
     {x y : Z ⟶ G} (hx : x ^ n = 1) (hy : y ^ n = 1) :
     IsOpenImmersion (equalizer.ι x y).left := by
@@ -70,9 +75,10 @@ theorem isOpenImmersion_equalizer_ι_left_of_zpow_eq_one [Unramified (𝟙 G ^ n
   rw [he', Over.comp_left]
   infer_instance
 
-/-- **Torsion points agree on an open and closed set.** Let `G` be a separated group scheme over
-`S` on which multiplication by `n` is unramified. The set of points of `Z` over which two points
-of `G` with values in `Z`, both killed by `n`, agree is open and closed. -/
+/-- *Torsion points agree on an open and closed set.* Let {lean}`G` be a separated group scheme over
+{lean}`S` on which multiplication by {lean}`n` is unramified. The set of points of {lean}`Z` over
+which two points of {lean}`G` with values in {lean}`Z`, both killed by {lean}`n`, agree is open and
+closed. -/
 theorem isClopen_range_equalizer_ι_left_of_zpow_eq_one [IsSeparated G.hom]
     [Unramified (𝟙 G ^ n).left] {x y : Z ⟶ G} (hx : x ^ n = 1) (hy : y ^ n = 1) :
     IsClopen (Set.range (equalizer.ι x y).left) := by
@@ -80,10 +86,10 @@ theorem isClopen_range_equalizer_ι_left_of_zpow_eq_one [IsSeparated G.hom]
   exact ⟨(equalizer.ι x y).left.isClosedEmbedding.isClosed_range,
     (equalizer.ι x y).left.isOpenEmbedding.isOpen_range⟩
 
-/-- **Torsion points that agree somewhere are equal.** Let `G` be a separated group scheme over
-`S` on which multiplication by `n` is unramified, and let `Z` be connected. Two points of `G`
-with values in `Z` that are killed by `n`, and that agree after composition with some
-`q : W ⟶ Z` with `W` nonempty, are equal. -/
+/-- *Torsion points that agree somewhere are equal.* Let {lean}`G` be a separated group scheme over
+{lean}`S` on which multiplication by {lean}`n` is unramified, and let {lean}`Z` be connected. Two
+points of {lean}`G` with values in {lean}`Z` that are killed by {lean}`n`, and that agree after
+composition with some $`q : W \longrightarrow Z` with {lean}`W` nonempty, are equal. -/
 theorem eq_of_zpow_eq_one_of_comp_eq [IsSeparated G.hom] [Unramified (𝟙 G ^ n).left]
     [PreconnectedSpace Z.left] {x y : Z ⟶ G} (hx : x ^ n = 1) (hy : y ^ n = 1) {W : Over S}
     [Nonempty W.left] (q : W ⟶ Z) (hq : q ≫ x = q ≫ y) : x = y := by

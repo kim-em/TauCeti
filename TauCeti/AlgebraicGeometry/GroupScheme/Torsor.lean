@@ -14,65 +14,79 @@ public import TauCeti.AlgebraicGeometry.Morphisms.Flat.Descent
 public import TauCeti.CategoryTheory.Monoidal.Mod.Faithful
 public import TauCeti.CategoryTheory.Sites.NonabelianCohomology.GrpObj
 public import TauCeti.CategoryTheory.Sites.Over.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Torsors under a group scheme
 
-Let `G` be a group scheme over a scheme `S`, that is, a group object of `Over S`. Its functor of
-points is a sheaf of groups `h_G` on the big fppf site `(Sch/S)_fppf`, whose underlying category is
-`Over S` with the topology `Scheme.fppfTopology.over S`. A scheme `X` over `S` with an action of
-`G` is a `G`-torsor, `(Scheme.fppfTopology.over S).IsTorsor G X`, when `(g, x) ↦ (g • x, x)` is an
-isomorphism `G ×_S X ≅ X ×_S X` and `X` has sections fppf-locally on `S`. Its functor of points is
-then a torsor under `h_G` (`CategoryTheory.GrothendieckTopology.IsTorsor.toTorsor`), whose class
-lies in `CategoryTheory.Sheaf.NonabelianH1` of the sheaf of points; with the sheaf of points
-valued in groups of the universe `u + 1` these classes are functorial in `G`. The comparison
-between geometric torsors and torsors of sheaves, which is fully faithful, is developed for an
-arbitrary subcanonical site in `TauCeti.CategoryTheory.Sites.NonabelianCohomology.GrpObj`.
+Let $`G` be a group scheme over a scheme $`S`, that is, a group object of
+{name}`CategoryTheory.Over` $`S`. Its functor of points is a sheaf of groups $`h_G` on the big fppf
+site $`(\mathrm{Sch}/S)_{\mathrm{fppf}}`, whose underlying category is {name}`CategoryTheory.Over`
+$`S` with the topology {name}`AlgebraicGeometry.Scheme.fppfTopology` restricted with
+{name}`CategoryTheory.GrothendieckTopology.over` to $`S`. A scheme $`X` over $`S` with an action of
+$`G` is a $`G`-torsor, {name}`CategoryTheory.GrothendieckTopology.IsTorsor` $`G` $`X` for
+{name}`AlgebraicGeometry.Scheme.fppfTopology` over $`S`, when $`(g, x) \mapsto (g \cdot x, x)` is an
+isomorphism $`G \times_S X \cong X \times_S X` and $`X` has sections fppf-locally on $`S`. Its
+functor of points is then a torsor under $`h_G`
+({name}`CategoryTheory.GrothendieckTopology.IsTorsor.toTorsor`), whose class lies in
+{name}`CategoryTheory.Sheaf.NonabelianH1` of the sheaf of points; with the sheaf of points valued in
+groups of the universe $`u + 1` these classes are functorial in $`G`. The comparison between
+geometric torsors and torsors of sheaves, which is fully faithful, is developed for an arbitrary
+subcanonical site in {module}`TauCeti.CategoryTheory.Sites.NonabelianCohomology.GrpObj`.
 
-This file supplies the scheme-theoretic input. A pseudo-torsor `X` whose structure morphism is
+This file supplies the scheme-theoretic input. A pseudo-torsor $`X` whose structure morphism is
 flat, surjective and locally of finite presentation is a torsor: it trivialises over the fppf
-covering `X ⟶ S` itself, along the tautological section. Conversely, the structure morphism of a
-torsor inherits from that of `G` every property that is stable under base change and descends
-along fppf coverings: over an fppf covering `Z ⟶ S` on which `X` has a section, `X ×_S Z` is
-isomorphic to `G ×_S Z`. So for `G` flat and locally of finite presentation, the torsors are
-exactly the pseudo-torsors which are flat, surjective and locally of finite presentation over `S`.
-Torsors are stable under base change, a torsor is trivial exactly when its structure morphism has
-a section, and the empty scheme over a nonempty base is never a torsor.
+covering $`X \longrightarrow S` itself, along the tautological section. Conversely, the structure
+morphism of a torsor inherits from that of $`G` every property that is stable under base change and
+descends along fppf coverings: over an fppf covering $`Z \longrightarrow S` on which $`X` has a
+section, $`X \times_S Z` is isomorphic to $`G \times_S Z`. So for $`G` flat and locally of finite
+presentation, the torsors are exactly the pseudo-torsors which are flat, surjective and locally of
+finite presentation over $`S`. Torsors are stable under base change, a torsor is trivial exactly
+when its structure morphism has a section, and the empty scheme over a nonempty base is never a
+torsor.
 
-For `G` affine over `S`, every torsor under the sheaf of points `h_G` is the functor of points of
-a `G`-torsor affine over `S`, by fppf descent of schemes affine over the base and Zariski gluing
-(`CategoryTheory.Sheaf.Torsor.exists_isAffineHom_nonempty_representableBy`). So the functor of
-points `CategoryTheory.GrothendieckTopology.toTorsorFunctor` is an equivalence between the
-category of `G`-torsors and the category of torsors under `h_G`. No Noetherian hypothesis on `S`
-and no flatness of `G` is needed.
+For $`G` affine over $`S`, every torsor under the sheaf of points $`h_G` is the functor of points of
+a $`G`-torsor affine over $`S`, by fppf descent of schemes affine over the base and Zariski gluing
+({name}`CategoryTheory.Sheaf.Torsor.exists_isAffineHom_nonempty_representableBy`). So the functor of
+points {name}`CategoryTheory.GrothendieckTopology.toTorsorFunctor` is an equivalence between the
+category of $`G`-torsors and the category of torsors under $`h_G`. No Noetherian hypothesis on $`S`
+and no flatness of $`G` is needed.
 
 ## Main declarations
 
-* `TauCeti.GroupScheme.isTorsor_of_isIso_leftSMul`: a pseudo-torsor which is flat, surjective and
-  locally of finite presentation over `S` is a torsor.
-* `CategoryTheory.MorphismProperty.of_isTorsor`: a property of the structure morphism of `G`
-  which is stable under base change and descends along fppf coverings passes to every `G`-torsor;
-  in particular `flat_of_isTorsor`, `surjective_of_isTorsor`,
-  `locallyOfFinitePresentation_of_isTorsor`, `isProper_of_isTorsor` and `smooth_of_isTorsor`.
-* `TauCeti.GroupScheme.isTorsor_iff`: for `G` flat and locally of finite presentation, the
-  torsors are the flat, surjective pseudo-torsors locally of finite presentation over `S`.
-* `TauCeti.GroupScheme.isTorsor_pullback_obj`: the base change of a torsor is a torsor under the
-  base change of `G`.
-* `TauCeti.GroupScheme.mk_toTorsor_eq_one_iff`: a torsor has the trivial class if and only if its
-  structure morphism has a section.
-* `TauCeti.GroupScheme.not_isTorsor_of_isEmpty`: the empty scheme over a nonempty base is not a
-  torsor.
-* `TauCeti.GroupScheme.exists_isTorsor_nonempty_toTorsor_iso`: for `G` affine over `S`, every
-  torsor under the sheaf of points of `G` is the torsor of points of a `G`-torsor affine over `S`.
-* `TauCeti.GroupScheme.isAffineHom_of_isTorsor`: for `G` affine over `S`, every `G`-torsor is
-  affine over `S`.
-* `TauCeti.GroupScheme.isEquivalence_toTorsorFunctor`: for `G` affine over `S`, the functor of
-  points is an equivalence from `G`-torsors to torsors under the sheaf of points of `G`.
+* {forward}`TauCeti.GroupScheme.isTorsor_of_isIso_leftSMul`: a pseudo-torsor which is flat,
+  surjective and locally of finite presentation over $`S` is a torsor.
+* {forward}`CategoryTheory.MorphismProperty.of_isTorsor`: a property of the structure morphism of
+  $`G` which is stable under base change and descends along fppf coverings passes to every
+  $`G`-torsor; in particular
+  {forward (full := TauCeti.GroupScheme.flat_of_isTorsor)}`flat_of_isTorsor`,
+  {forward (full := TauCeti.GroupScheme.surjective_of_isTorsor)}`surjective_of_isTorsor`,
+  {forward (full := TauCeti.GroupScheme.locallyOfFinitePresentation_of_isTorsor)}`locallyOfFinitePresentation_of_isTorsor`,
+  {forward (full := TauCeti.GroupScheme.isProper_of_isTorsor)}`isProper_of_isTorsor` and
+  {forward (full := TauCeti.GroupScheme.smooth_of_isTorsor)}`smooth_of_isTorsor`.
+* {forward}`TauCeti.GroupScheme.isTorsor_iff`: for $`G` flat and locally of finite presentation, the
+  torsors are the flat, surjective pseudo-torsors locally of finite presentation over $`S`.
+* {forward}`TauCeti.GroupScheme.isTorsor_pullback_obj`: the base change of a torsor is a torsor
+  under the base change of $`G`.
+* {forward}`TauCeti.GroupScheme.mk_toTorsor_eq_one_iff`: a torsor has the trivial class if and only
+  if its structure morphism has a section.
+* {forward}`TauCeti.GroupScheme.not_isTorsor_of_isEmpty`: the empty scheme over a nonempty base is
+  not a torsor.
+* {forward}`TauCeti.GroupScheme.exists_isTorsor_nonempty_toTorsor_iso`: for $`G` affine over $`S`,
+  every torsor under the sheaf of points of $`G` is the torsor of points of a $`G`-torsor affine
+  over $`S`.
+* {forward}`TauCeti.GroupScheme.isAffineHom_of_isTorsor`: for $`G` affine over $`S`, every
+  $`G`-torsor is affine over $`S`.
+* {forward}`TauCeti.GroupScheme.isEquivalence_toTorsorFunctor`: for $`G` affine over $`S`, the
+  functor of points is an equivalence from $`G`-torsors to torsors under the sheaf of points of
+  $`G`.
 
 ## References
 
 * [The Stacks project, Definition 78.9.3 (04TY)](https://stacks.math.columbia.edu/tag/04TY).
-* B. Poonen, *Rational points on varieties*, Section 5.12 and Section 6.5; Theorem 6.5.10 (i)
+* B. Poonen, _Rational points on varieties_, Section 5.12 and Section 6.5; Theorem 6.5.10 (i)
   for the representability of torsors under an affine group scheme.
 -/
 
@@ -89,10 +103,10 @@ variable {S : Scheme.{u}}
 
 variable {G : Grp (Over S)} {X : Over S} [ModObj G.X X]
 
-/-- A scheme `X` over `S` with an action of `G` for which `(g, x) ↦ (g • x, x)` is an isomorphism
-`G ×_S X ≅ X ×_S X`, and whose structure morphism is flat, surjective and locally of finite
-presentation, is a `G`-torsor for the fppf topology: it has a section over the fppf covering
-`X ⟶ S`. -/
+/-- A scheme {lean}`X` over {lean}`S` with an action of {lean}`G` for which
+$`(g, x) \mapsto (g \cdot x, x)` is an isomorphism $`G \times_S X \cong X \times_S X`, and whose
+structure morphism is flat, surjective and locally of finite presentation, is a {lean}`G`-torsor for
+the fppf topology: it has a section over the fppf covering $`X \longrightarrow S`. -/
 theorem isTorsor_of_isIso_leftSMul (h : IsIso (ModObj.leftSMul G.X X)) [Flat X.hom]
     [Surjective X.hom] [LocallyOfFinitePresentation X.hom] :
     (Scheme.fppfTopology.over S).IsTorsor G X where
@@ -100,16 +114,16 @@ theorem isTorsor_of_isIso_leftSMul (h : IsIso (ModObj.leftSMul G.X X)) [Flat X.h
   coversTop := (Scheme.fppfTopology.coversTop_over_iff X).2
     (Precoverage.generate_mem_toGrothendieck X.hom.singleton_mem_fppfPrecoverage)
 
-/-- A `G`-torsor `X` over `S` has the trivial class if and only if its structure morphism has a
-section (Stacks, Lemma 21.4.2 (03AI)). -/
+/-- A {lean}`G`-torsor {lean}`X` over {lean}`S` has the trivial class if and only if its structure
+morphism has a section (Stacks, Lemma 21.4.2 (03AI)). -/
 theorem mk_toTorsor_eq_one_iff (h : (Scheme.fppfTopology.over S).IsTorsor G X) :
     Sheaf.NonabelianH1.mk (GrothendieckTopology.IsTorsor.toTorsor.{w} h) = 1 ↔
       ∃ s : S ⟶ X.left, s ≫ X.hom = 𝟙 S := by
   rw [GrothendieckTopology.IsTorsor.mk_toTorsor_eq_one_iff]
   exact ⟨fun ⟨s⟩ ↦ ⟨s.left, Over.w s⟩, fun ⟨s, hs⟩ ↦ ⟨Over.homMk s hs⟩⟩
 
-/-- The local sections of a torsor `X`, as a covering family of the fppf precoverage of `S`
-each of whose members `Z ⟶ S` lifts to `X`. -/
+/-- The local sections of a torsor {lean}`X`, as a covering family of the fppf precoverage of
+{lean}`S` each of whose members $`Z \longrightarrow S` lifts to {lean}`X`. -/
 private lemma exists_mem_fppfPrecoverage
     (h : (Scheme.fppfTopology.over S).IsTorsor G X) :
     ∃ R ∈ Scheme.fppfPrecoverage S, ∀ ⦃Z : Scheme.{u}⦄ (f : Z ⟶ S), R f →
@@ -120,8 +134,8 @@ private lemma exists_mem_fppfPrecoverage
   obtain ⟨_, x, _, ⟨⟩, hx⟩ := hRS _ f hf
   exact ⟨x, hx⟩
 
-/-- The empty scheme over a nonempty base is not a `G`-torsor for any action: it has no section
-fppf-locally on `S`. -/
+/-- The empty scheme over a nonempty base is not a {lean}`G`-torsor for any action: it has no
+section fppf-locally on {lean}`S`. -/
 theorem not_isTorsor_of_isEmpty [Nonempty S] [IsEmpty X.left] :
     ¬ (Scheme.fppfTopology.over S).IsTorsor G X := by
   intro h
@@ -131,8 +145,8 @@ theorem not_isTorsor_of_isEmpty [Nonempty S] [IsEmpty X.left] :
   obtain ⟨x, -⟩ := hRX f hf
   exact isEmptyElim (x z)
 
-/-- A torsor `X` has a section over a single fppf covering `q : Z ⟶ S`: the coproduct of members
-of a covering family through which the points of `S` are reached. -/
+/-- A torsor {lean}`X` has a section over a single fppf covering $`q : Z \longrightarrow S`: the
+coproduct of members of a covering family through which the points of {lean}`S` are reached. -/
 private lemma exists_cover_section
     (h : (Scheme.fppfTopology.over S).IsTorsor G X) :
     ∃ (Z : Scheme.{u}) (q : Z ⟶ S) (x : Z ⟶ X.left), Flat q ∧ Surjective q ∧
@@ -158,10 +172,11 @@ namespace CategoryTheory.MorphismProperty
 
 variable {S : Scheme.{u}} {G : Grp (Over S)} {X : Over S} [ModObj G.X X]
 
-/-- Let `P` be a property of morphisms of schemes which is stable under base change and descends
-along flat, surjective morphisms locally of finite presentation. If the structure morphism of the
-group scheme `G` has `P`, so does that of every `G`-torsor `X`: over an fppf covering
-`q : Z ⟶ S` on which `X` has a section, `X ×_S Z` is isomorphic to `G ×_S Z`. -/
+/-- Let {lean}`P` be a property of morphisms of schemes which is stable under base change and
+descends along flat, surjective morphisms locally of finite presentation. If the structure morphism
+of the group scheme {lean}`G` has {lean}`P`, so does that of every {lean}`G`-torsor {lean}`X`: over
+an fppf covering $`q : Z \longrightarrow S` on which {lean}`X` has a section, $`X \times_S Z` is
+isomorphic to $`G \times_S Z`. -/
 theorem of_isTorsor (P : MorphismProperty Scheme.{u}) [P.IsStableUnderBaseChange]
     [P.DescendsAlong (@Surjective ⊓ @Flat ⊓ @LocallyOfFinitePresentation)] (hG : P G.X.hom)
     (h : (Scheme.fppfTopology.over S).IsTorsor G X) : P X.hom := by
@@ -233,10 +248,10 @@ theorem smooth_of_isTorsor [Smooth G.X.hom] (h : (Scheme.fppfTopology.over S).Is
     @Smooth.{u}
   exact MorphismProperty.of_isTorsor @Smooth ‹_› h
 
-/-- For a group scheme `G` flat and locally of finite presentation over `S`, a scheme `X` over `S`
-with an action of `G` is a `G`-torsor for the fppf topology if and only if
-`(g, x) ↦ (g • x, x)` is an isomorphism `G ×_S X ≅ X ×_S X` and `X` is flat, surjective and
-locally of finite presentation over `S`. -/
+/-- For a group scheme {lean}`G` flat and locally of finite presentation over {lean}`S`, a scheme
+{lean}`X` over {lean}`S` with an action of {lean}`G` is a {lean}`G`-torsor for the fppf topology if
+and only if $`(g, x) \mapsto (g \cdot x, x)` is an isomorphism $`G \times_S X \cong X \times_S X`
+and {lean}`X` is flat, surjective and locally of finite presentation over {lean}`S`. -/
 theorem isTorsor_iff [Flat G.X.hom] [LocallyOfFinitePresentation G.X.hom] :
     (Scheme.fppfTopology.over S).IsTorsor G X ↔ IsIso (ModObj.leftSMul G.X X) ∧ Flat X.hom ∧
       Surjective X.hom ∧ LocallyOfFinitePresentation X.hom := by
@@ -245,8 +260,9 @@ theorem isTorsor_iff [Flat G.X.hom] [LocallyOfFinitePresentation G.X.hom] :
   exact isTorsor_of_isIso_leftSMul h
 
 open scoped Obj in
-/-- The base change `X ×_S S'` of a `G`-torsor `X` along a morphism `p : S' ⟶ S` is a torsor under
-the base change `G ×_S S'`, acting by the base change of the action. -/
+/-- The base change $`X \times_S S'` of a {lean}`G`-torsor {lean}`X` along a morphism
+$`p : S' \longrightarrow S` is a torsor under the base change $`G \times_S S'`, acting by the base
+change of the action. -/
 theorem isTorsor_pullback_obj {S' : Scheme.{u}} (p : S' ⟶ S)
     (h : (Scheme.fppfTopology.over S).IsTorsor G X) :
     letI : ModObj ((Over.pullback p).mapGrp.obj G).X ((Over.pullback p).obj X) :=
@@ -275,10 +291,10 @@ section Representability
 
 variable [IsAffineHom G.X.hom]
 
-/-- **Torsors under an affine group scheme are representable.** For a group scheme `G` affine over
-`S`, every torsor `P` under the sheaf of points of `G` on the big fppf site of `S` is the torsor of
-points of a `G`-torsor `X` affine over `S` (Poonen, Theorem 6.5.10 (i), here without Noetherian
-hypotheses). -/
+/-- *Torsors under an affine group scheme are representable.* For a group scheme {lean}`G` affine
+over {lean}`S`, every torsor {lean}`P` under the sheaf of points of {lean}`G` on the big fppf site
+of {lean}`S` is the torsor of points of a {lean}`G`-torsor $`X` affine over {lean}`S` (Poonen,
+Theorem 6.5.10 (i), here without Noetherian hypotheses). -/
 theorem exists_isTorsor_nonempty_toTorsor_iso
     (P : Sheaf.Torsor ((Scheme.fppfTopology.over S).uliftYonedaGrp.{w}.obj G)) :
     ∃ (X : Over S) (_ : ModObj G.X X) (h : (Scheme.fppfTopology.over S).IsTorsor G X),
@@ -288,8 +304,8 @@ theorem exists_isTorsor_nonempty_toTorsor_iso
   exact ⟨X, P.modObjOfRepresentableBy e, P.isTorsor_of_representableBy e, hX,
     ⟨P.toTorsorIsoOfRepresentableBy e⟩⟩
 
-/-- A torsor under a group scheme affine over `S` is affine over `S`: its torsor of points is
-represented by a scheme affine over `S`, which is then isomorphic to it. -/
+/-- A torsor under a group scheme affine over {lean}`S` is affine over {lean}`S`: its torsor of
+points is represented by a scheme affine over {lean}`S`, which is then isomorphic to it. -/
 theorem isAffineHom_of_isTorsor (h : (Scheme.fppfTopology.over S).IsTorsor G X) :
     IsAffineHom X.hom := by
   obtain ⟨X₀, _, ⟨e⟩⟩ := (h.toTorsor.{u}).exists_isAffineHom_nonempty_representableBy
@@ -300,14 +316,16 @@ theorem isAffineHom_of_isTorsor (h : (Scheme.fppfTopology.over S).IsTorsor G X) 
   rw [← Over.w (e'.uniqueUpToIso e).hom]
   infer_instance
 
-/-- An object of the category of `G`-torsors, for `G` affine over `S`, is affine over `S`. -/
+/-- An object of the category of {lean}`G`-torsors, for {lean}`G` affine over {lean}`S`, is affine
+over {lean}`S`. -/
 instance isAffineHom_torsorProperty
     (X : ((Scheme.fppfTopology.over S).torsorProperty G).FullSubcategory) :
     IsAffineHom X.obj.X.hom :=
   isAffineHom_of_isTorsor X.property
 
-/-- For a group scheme `G` affine over `S`, the functor of points from `G`-torsors to torsors under
-the sheaf of points of `G` on the big fppf site of `S` is essentially surjective. -/
+/-- For a group scheme {lean}`G` affine over {lean}`S`, the functor of points from {lean}`G`-torsors
+to torsors under the sheaf of points of {lean}`G` on the big fppf site of {lean}`S` is essentially
+surjective. -/
 instance essSurj_toTorsorFunctor :
     ((Scheme.fppfTopology.over S).toTorsorFunctor.{w} G).EssSurj where
   mem_essImage P := (P.toTorsorFunctor_essImage_iff).2 <| by
@@ -315,9 +333,9 @@ instance essSurj_toTorsorFunctor :
       (GrothendieckTopology.uliftYonedaGrpObjRepresentableBy G)
     exact e.isRepresentable
 
-/-- For a group scheme `G` affine over `S`, the functor of points is an equivalence between the
-category of `G`-torsors, with `G`-equivariant morphisms, and the category of torsors under the
-sheaf of points of `G` on the big fppf site of `S`. -/
+/-- For a group scheme {lean}`G` affine over {lean}`S`, the functor of points is an equivalence
+between the category of {lean}`G`-torsors, with {lean}`G`-equivariant morphisms, and the category of
+torsors under the sheaf of points of {lean}`G` on the big fppf site of {lean}`S`. -/
 instance isEquivalence_toTorsorFunctor :
     ((Scheme.fppfTopology.over S).toTorsorFunctor.{w} G).IsEquivalence where
 

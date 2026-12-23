@@ -12,72 +12,86 @@ public import TauCeti.AlgebraicGeometry.GroupScheme.ClosedSubgroup.Criterion
 public import TauCeti.AlgebraicGeometry.Morphisms.Flat.Rank
 import TauCeti.AlgebraicGeometry.IdealSheaf.Locality
 import TauCeti.AlgebraicGeometry.Morphisms.QuasiCompact
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The universal subgroup over the Hopf-ideal locus
 
-Let `H` be a commutative Hopf algebra over a commutative ring `R`, so that `Spec H` is an affine
-group scheme over `Spec R`, and let `L ⊆ G(k, H)` be the closed subscheme of Hopf ideals of the
-Grassmannian scheme (`Module.Grassmannian.schemeHopfIdealLocus`). The universal family
-`Z ⟶ L` over it (`Module.Grassmannian.schemeHopfIdealLocusFamily`) is finite locally free of rank
-`k`, and its fibre over a point `N` of `L` is `Spec ((A ⊗[R] H) ⧸ N)`. This file proves that `Z`
-is a closed subgroup scheme of the base change `Spec H ×_{Spec R} L` of `Spec H` to `L`
-(`Module.Grassmannian.schemeHopfIdealLocusGrp`): the universal subgroup
-`Module.Grassmannian.universalSubgroup R H k`, finite locally free of rank `k` over `L`.
+Let $`H` be a commutative Hopf algebra over a commutative ring $`R`, so that
+$`\operatorname{Spec} H` is an affine group scheme over $`\operatorname{Spec} R`, and let
+$`L \subseteq G(k, H)` be the closed subscheme of Hopf ideals of the Grassmannian scheme
+({name}`Module.Grassmannian.schemeHopfIdealLocus`). The universal family $`Z \longrightarrow L` over
+it ({name}`Module.Grassmannian.schemeHopfIdealLocusFamily`) is finite locally free of rank $`k`, and
+its fibre over a point $`N` of $`L` is $`\operatorname{Spec} ((A \otimes_{R} H) / N)`. This file
+proves that $`Z` is a closed subgroup scheme of the base change
+$`\operatorname{Spec} H \times_{\operatorname{Spec} R} L` of $`\operatorname{Spec} H` to $`L`
+({forward}`Module.Grassmannian.schemeHopfIdealLocusGrp`): the universal subgroup
+{forward}`Module.Grassmannian.universalSubgroup` of $`R`, $`H` and $`k`, finite locally free of rank
+$`k` over $`L`.
 
-The proof applies the closed-subgroup criterion
-`TauCeti.GroupScheme.grpObjOfClosedImmersion`: the ideal sheaf of `Z` must vanish on the identity,
-on the multiplication of two points of `Z`, and on the inverse of a point of `Z`. Each condition
-says that a morphism `f : T ⟶ Spec H ×_{Spec R} L` factors through `Z`. This is local on `T`
-(`AlgebraicGeometry.Scheme.Hom.iInf_ker_openCover_map_comp`), so it suffices to treat the
-restrictions of `f` to affine opens `Spec C ⟶ T`. There, `f` is a point `N` of the Hopf-ideal
-locus over `C` together with a `C`-point `x` of `Spec H`, and it factors through `Z` exactly when
-`N.evalIdeal x = ⊥` (`Module.Grassmannian.schemeUniversalIdeal_le_ker_toPullbackHom_iff`). On
-points, the group law of the base change is that of `Spec H`
-(`TauCeti.GroupScheme.baseChangePointMulEquiv`), which is the convolution product of algebra maps
-(`AlgebraicGeometry.Spec.mapMulEquiv`). So the three conditions become the facts that the points
-`x` with `N.evalIdeal x = ⊥` contain the identity and are stable under convolution and the antipode
-(`Module.Grassmannian.evalIdeal_counit_eq_bot`, `Module.Grassmannian.evalIdeal_convMul_eq_bot` and
-`Module.Grassmannian.evalIdeal_comp_antipode_eq_bot`). These hold because `N` is a Hopf ideal.
+The proof applies the closed-subgroup criterion {name}`TauCeti.GroupScheme.grpObjOfClosedImmersion`:
+the ideal sheaf of $`Z` must vanish on the identity, on the multiplication of two points of $`Z`,
+and on the inverse of a point of $`Z`. Each condition says that a morphism
+$`f : T \longrightarrow \operatorname{Spec} H \times_{\operatorname{Spec} R} L` factors through
+$`Z`. This is local on $`T` ({name}`AlgebraicGeometry.Scheme.Hom.iInf_ker_openCover_map_comp`), so
+it suffices to treat the restrictions of $`f` to affine opens
+$`\operatorname{Spec} C \longrightarrow T`. There, $`f` is a point $`N` of the Hopf-ideal locus over
+$`C` together with a $`C`-point $`x` of $`\operatorname{Spec} H`, and it factors through $`Z`
+exactly when $`N`'s ideal {name}`Module.Grassmannian.evalIdeal` at $`x` is $`\bot`
+({name}`Module.Grassmannian.schemeUniversalIdeal_le_ker_toPullbackHom_iff`). On points, the group
+law of the base change is that of $`\operatorname{Spec} H`
+({name}`TauCeti.GroupScheme.baseChangePointMulEquiv`), which is the convolution product of algebra
+maps ({name}`AlgebraicGeometry.Spec.mapMulEquiv`). So the three conditions become the facts that the
+points $`x` with $`N`'s ideal {name}`Module.Grassmannian.evalIdeal` at $`x` is $`\bot` contain the
+identity and are stable under convolution and the antipode
+({name}`Module.Grassmannian.evalIdeal_counit_eq_bot`,
+{name}`Module.Grassmannian.evalIdeal_convMul_eq_bot` and
+{name}`Module.Grassmannian.evalIdeal_comp_antipode_eq_bot`). These hold because $`N` is a Hopf
+ideal.
 
-The scheme-level statements use Mathlib's `hopfSpec`, which requires the base ring and the Hopf
-algebra to lie in the same universe. The construction is over the Grassmannian of `H` over an
-affine base `Spec R`. The fibre comparison preserving its closed-subgroup inclusion is proved in
-`TauCeti.AlgebraicGeometry.Grassmannian.Fiber`; the relative construction over a non-affine base
-is not treated here.
+The scheme-level statements use Mathlib's {name}`AlgebraicGeometry.hopfSpec`, which requires the
+base ring and the Hopf algebra to lie in the same universe. The construction is over the
+Grassmannian of $`H` over an affine base $`\operatorname{Spec} R`. The fibre comparison preserving
+its closed-subgroup inclusion is proved in
+{module -checked}`TauCeti.AlgebraicGeometry.Grassmannian.Fiber`; the relative construction over a
+non-affine base is not treated here.
 
 ## Main definitions
 
-* `Module.Grassmannian.schemeHopfIdealLocusGrp R H k`: the base change of the group scheme
-  `Spec H` to the closed subscheme of Hopf ideals.
-* `Module.Grassmannian.schemeHopfIdealLocusFamilyToGrp R H k`: the inclusion of the universal family
-  over the Hopf-ideal locus into this base change, a closed immersion.
-* `Module.Grassmannian.universalSubgroup R H k`: the universal family as a closed subgroup scheme
-  of the base change, identified with the universal family by
-  `Module.Grassmannian.universalSubgroupIso`.
+* {forward}`Module.Grassmannian.schemeHopfIdealLocusGrp` of $`R`, $`H` and $`k`: the base change of
+  the group scheme $`\operatorname{Spec} H` to the closed subscheme of Hopf ideals.
+* {forward}`Module.Grassmannian.schemeHopfIdealLocusFamilyToGrp` of $`R`, $`H` and $`k`: the
+  inclusion of the universal family over the Hopf-ideal locus into this base change, a closed
+  immersion.
+* {forward}`Module.Grassmannian.universalSubgroup` of $`R`, $`H` and $`k`: the universal family as a
+  closed subgroup scheme of the base change, identified with the universal family by
+  {forward}`Module.Grassmannian.universalSubgroupIso`.
 
 ## Main results
 
-* `Module.Grassmannian.ker_schemeHopfIdealLocusFamilyToGrp_left_le_one`,
-  `Module.Grassmannian.ker_schemeHopfIdealLocusFamilyToGrp_left_le_mul` and
-  `Module.Grassmannian.ker_schemeHopfIdealLocusFamilyToGrp_left_le_inv`: the identity, the product
-  of two points of the universal family and the inverse of a point of the universal family factor
-  through the universal family.
+* {forward}`Module.Grassmannian.ker_schemeHopfIdealLocusFamilyToGrp_left_le_one`,
+  {forward}`Module.Grassmannian.ker_schemeHopfIdealLocusFamilyToGrp_left_le_mul` and
+  {forward}`Module.Grassmannian.ker_schemeHopfIdealLocusFamilyToGrp_left_le_inv`: the identity, the
+  product of two points of the universal family and the inverse of a point of the universal family
+  factor through the universal family.
 * The resulting group structure on the universal family (an instance), for which
-  `Module.Grassmannian.schemeHopfIdealLocusFamilyToGrp` is a homomorphism
-  (`Module.Grassmannian.isMonHom_schemeHopfIdealLocusFamilyToGrp`).
-* `Module.Grassmannian.isFinite_universalSubgroup`, `Module.Grassmannian.flat_universalSubgroup`,
-  `Module.Grassmannian.locallyOfFinitePresentation_universalSubgroup` and
-  `Module.Grassmannian.finrank_universalSubgroup`: the universal subgroup is finite locally free of
-  constant rank `k` over the closed subscheme of Hopf ideals.
+  {forward}`Module.Grassmannian.schemeHopfIdealLocusFamilyToGrp` is a homomorphism
+  ({forward}`Module.Grassmannian.isMonHom_schemeHopfIdealLocusFamilyToGrp`).
+* {forward}`Module.Grassmannian.isFinite_universalSubgroup`,
+  {forward}`Module.Grassmannian.flat_universalSubgroup`,
+  {forward}`Module.Grassmannian.locallyOfFinitePresentation_universalSubgroup` and
+  {forward}`Module.Grassmannian.finrank_universalSubgroup`: the universal subgroup is finite locally
+  free of constant rank $`k` over the closed subscheme of Hopf ideals.
 
 ## References
 
-* N. M. Katz and B. Mazur, *Arithmetic Moduli of Elliptic Curves*, §1.1 and §1.3, for finite
+* N. M. Katz and B. Mazur, _Arithmetic Moduli of Elliptic Curves_, §1.1 and §1.3, for finite
   locally free subgroup schemes and the closed-subgroup criterion.
-* W. C. Waterhouse, *Introduction to Affine Group Schemes* (Springer, 1979), §2.1, for closed
+* W. C. Waterhouse, _Introduction to Affine Group Schemes_ (Springer, 1979), §2.1, for closed
   subgroup schemes of affine group schemes as quotients by Hopf ideals.
-* A. Grothendieck, J. Dieudonné, *Éléments de géométrie algébrique I* (Springer, 1971), 9.7, for
+* A. Grothendieck, J. Dieudonné, _Éléments de géométrie algébrique I_ (Springer, 1971), 9.7, for
   the Grassmannian and its universal quotient.
 -/
 
@@ -94,9 +108,11 @@ variable {R : Type u} [CommRing R] {H : Type u} [CommRing H] [HopfAlgebra R H] {
 
 variable (R H k) in
 -- exposed so that its underlying scheme is the fibre product `Spec H ×_{Spec R} L`
-/-- The base change `Spec H ×_{Spec R} L` of the affine group scheme `Spec H` to the closed
-subscheme `L` of Hopf ideals of the Grassmannian scheme `G(k, H)`, as a group scheme over `L`. Its
-underlying scheme is the fibre product of `Spec H ⟶ Spec R` and `L ⟶ Spec R`. -/
+/-- The base change $`\operatorname{Spec} H \times_{\operatorname{Spec} R} L` of the affine group
+scheme $`\operatorname{Spec} H` to the closed subscheme $`L` of Hopf ideals of the Grassmannian
+scheme $`G(k, H)`, as a group scheme over $`L`. Its underlying scheme is the fibre product of
+$`\operatorname{Spec} H \longrightarrow \operatorname{Spec} R` and
+$`L \longrightarrow \operatorname{Spec} R`. -/
 @[expose] noncomputable def schemeHopfIdealLocusGrp :
     Grp (Over (schemeHopfIdealLocus R H k).subscheme) :=
   (Over.pullback ((schemeHopfIdealLocus R H k).subschemeι ≫ toSpec R H k)).mapGrp.obj
@@ -106,8 +122,9 @@ section Inclusion
 
 variable (R H k) in
 /-- The inclusion of the universal family over the Hopf-ideal locus into
-`Spec H ×_{Spec R} L`: its second component is the projection to `L`, and its first component is
-the projection of the universal quotient closed subscheme to `Spec H`. -/
+$`\operatorname{Spec} H \times_{\operatorname{Spec} R} L`: its second component is the projection to
+$`L`, and its first component is the projection of the universal quotient closed subscheme to
+$`\operatorname{Spec} H`. -/
 private noncomputable def familyToPullback :
     schemeHopfIdealLocusFamily R H k ⟶ pullback (Spec.map (CommRingCat.ofHom (algebraMap R H)))
       ((schemeHopfIdealLocus R H k).subschemeι ≫ toSpec R H k) :=
@@ -129,9 +146,10 @@ private theorem familyToPullback_snd :
   pullback.lift_snd _ _ _
 
 variable (R H k) in
-/-- The base change of the inclusion `L ⟶ G(k, H)` along
-`G(k, H) ×_{Spec R} Spec H ⟶ G(k, H)`, from `Spec H ×_{Spec R} L` to
-`G(k, H) ×_{Spec R} Spec H`. -/
+/-- The base change of the inclusion $`L \longrightarrow G(k, H)` along
+$`G(k, H) \times_{\operatorname{Spec} R} \operatorname{Spec} H \longrightarrow G(k, H)`, from
+$`\operatorname{Spec} H \times_{\operatorname{Spec} R} L` to
+$`G(k, H) \times_{\operatorname{Spec} R} \operatorname{Spec} H`. -/
 private noncomputable def pullbackToGrassmannian :
     pullback (Spec.map (CommRingCat.ofHom (algebraMap R H)))
         ((schemeHopfIdealLocus R H k).subschemeι ≫ toSpec R H k) ⟶
@@ -175,9 +193,9 @@ private instance isClosedImmersion_familyToPullback :
 
 variable (R H k) in
 /-- The inclusion of the universal family over the Hopf-ideal locus into the base change
-`Spec H ×_{Spec R} L` of `Spec H`, as a morphism over `L`. It is a closed immersion, and a
-homomorphism for the group structure on the universal family
-(`Module.Grassmannian.isMonHom_schemeHopfIdealLocusFamilyToGrp`). -/
+$`\operatorname{Spec} H \times_{\operatorname{Spec} R} L` of $`\operatorname{Spec} H`, as a morphism
+over $`L`. It is a closed immersion, and a homomorphism for the group structure on the universal
+family ({forward}`Module.Grassmannian.isMonHom_schemeHopfIdealLocusFamilyToGrp`). -/
 noncomputable def schemeHopfIdealLocusFamilyToGrp :
     Over.mk (schemeHopfIdealLocusFamilyHom R H k) ⟶ (schemeHopfIdealLocusGrp R H k).X :=
   Over.homMk (familyToPullback R H k) familyToPullback_snd
@@ -186,9 +204,9 @@ private theorem schemeHopfIdealLocusFamilyToGrp_left_eq :
     (schemeHopfIdealLocusFamilyToGrp R H k).left = familyToPullback R H k :=
   Over.homMk_left _ _
 
-/-- The component in `Spec H` of the inclusion of the universal family into
-`Spec H ×_{Spec R} L` is the projection of the universal quotient closed subscheme to
-`Spec H`. -/
+/-- The component in $`\operatorname{Spec} H` of the inclusion of the universal family into
+$`\operatorname{Spec} H \times_{\operatorname{Spec} R} L` is the projection of the universal
+quotient closed subscheme to $`\operatorname{Spec} H`. -/
 @[simp, reassoc]
 theorem schemeHopfIdealLocusFamilyToGrp_left_fst :
     (schemeHopfIdealLocusFamilyToGrp R H k).left ≫
@@ -199,8 +217,9 @@ theorem schemeHopfIdealLocusFamilyToGrp_left_fst :
   rw [schemeHopfIdealLocusFamilyToGrp_left_eq]
   exact familyToPullback_fst
 
-/-- The component in `L` of the inclusion of the universal family into `Spec H ×_{Spec R} L` is
-the projection of the universal family to `L`. -/
+/-- The component in $`L` of the inclusion of the universal family into
+$`\operatorname{Spec} H \times_{\operatorname{Spec} R} L` is the projection of the universal family
+to $`L`. -/
 @[simp, reassoc]
 theorem schemeHopfIdealLocusFamilyToGrp_left_snd :
     (schemeHopfIdealLocusFamilyToGrp R H k).left ≫
@@ -210,7 +229,8 @@ theorem schemeHopfIdealLocusFamilyToGrp_left_snd :
   rw [schemeHopfIdealLocusFamilyToGrp_left_eq]
   exact familyToPullback_snd
 
-/-- The inclusion of the universal family into `Spec H ×_{Spec R} L` is a closed immersion. -/
+/-- The inclusion of the universal family into
+$`\operatorname{Spec} H \times_{\operatorname{Spec} R} L` is a closed immersion. -/
 instance isClosedImmersion_schemeHopfIdealLocusFamilyToGrp_left :
     IsClosedImmersion (schemeHopfIdealLocusFamilyToGrp R H k).left := by
   rw [schemeHopfIdealLocusFamilyToGrp_left_eq]
@@ -220,8 +240,9 @@ end Inclusion
 
 section Criterion
 
-/-- A `C`-point of `Spec H ×_{Spec R} L`, given by a point `N` of the Grassmannian functor and a
-`C`-point `x` of `Spec H`, lies in the universal family exactly when `N.evalIdeal x = ⊥`. -/
+/-- A {lean}`C`-point of $`\operatorname{Spec} H \times_{\operatorname{Spec} R} L`, given by a point
+{lean}`N` of the Grassmannian functor and a {lean}`C`-point {lean}`x` of $`\operatorname{Spec} H`,
+lies in the universal family exactly when {lean}`N.evalIdeal x = ⊥`. -/
 private theorem ker_familyToPullback_le_ker_iff {C : Type u} [CommRing C] [Algebra R C]
     (N : G(k, C ⊗[R] H; C)) (x : H →ₐ[R] C)
     (g : Spec (.of C) ⟶ pullback (Spec.map (CommRingCat.ofHom (algebraMap R H)))
@@ -255,8 +276,8 @@ private theorem ker_familyToPullback_le_ker_iff {C : Type u} [CommRing C] [Algeb
     have := Scheme.Hom.le_ker_comp m (familyToPullback R H k)
     rwa [hm] at this
 
-/-- The composite of a point of `Spec H ×_{Spec R} L` with `Spec H ⟶ Spec R` is that of its
-projection to `L`. -/
+/-- The composite of a point of $`\operatorname{Spec} H \times_{\operatorname{Spec} R} L` with
+$`\operatorname{Spec} H \longrightarrow \operatorname{Spec} R` is that of its projection to $`L`. -/
 private theorem fst_comp_specMap {T : Over (schemeHopfIdealLocus R H k).subscheme}
     (p : T ⟶ (schemeHopfIdealLocusGrp R H k).X) :
     (p.left ≫ pullback.fst (Spec.map (CommRingCat.ofHom (algebraMap R H)))
@@ -270,8 +291,8 @@ private theorem fst_comp_specMap {T : Over (schemeHopfIdealLocus R H k).subschem
     rw [Category.assoc, Category.assoc, pullback.condition]
   exact (h p.left).trans (congrArg (· ≫ _) (Over.w p))
 
-/-- The product of two points of `Spec H ×_{Spec R} L` projects to the product in `Spec H` of
-their projections. -/
+/-- The product of two points of $`\operatorname{Spec} H \times_{\operatorname{Spec} R} L` projects
+to the product in $`\operatorname{Spec} H` of their projections. -/
 private theorem mul_left_fst {T : Over (schemeHopfIdealLocus R H k).subscheme}
     (p q : T ⟶ (schemeHopfIdealLocusGrp R H k).X) :
     (p * q).left ≫ pullback.fst (Spec.map (CommRingCat.ofHom (algebraMap R H)))
@@ -285,7 +306,8 @@ private theorem mul_left_fst {T : Over (schemeHopfIdealLocus R H k).subscheme}
   -- the structure morphism of `Spec H` over `Spec R` is `Spec` of the algebra map by definition
   TauCeti.GroupScheme.pullback_mapGrp_mul_left_fst _ _ _ p q
 
-/-- The identity point of `Spec H ×_{Spec R} L` projects to the identity of `Spec H`. -/
+/-- The identity point of $`\operatorname{Spec} H \times_{\operatorname{Spec} R} L` projects to the
+identity of $`\operatorname{Spec} H`. -/
 private theorem one_left_fst {T : Over (schemeHopfIdealLocus R H k).subscheme} :
     (1 : T ⟶ (schemeHopfIdealLocusGrp R H k).X).left ≫
         pullback.fst (Spec.map (CommRingCat.ofHom (algebraMap R H)))
@@ -297,8 +319,8 @@ private theorem one_left_fst {T : Over (schemeHopfIdealLocus R H k).subscheme} :
     -- the identity of `hopfSpec` is `Spec` of the counit by definition
     rfl
 
-/-- The inverse of a point of `Spec H ×_{Spec R} L` projects to the antipode of its projection
-to `Spec H`. -/
+/-- The inverse of a point of $`\operatorname{Spec} H \times_{\operatorname{Spec} R} L` projects to
+the antipode of its projection to $`\operatorname{Spec} H`. -/
 private theorem inv_left_fst {T : Over (schemeHopfIdealLocus R H k).subscheme}
     (p : T ⟶ (schemeHopfIdealLocusGrp R H k).X) :
     p⁻¹.left ≫ pullback.fst (Spec.map (CommRingCat.ofHom (algebraMap R H)))
@@ -309,8 +331,9 @@ private theorem inv_left_fst {T : Over (schemeHopfIdealLocus R H k).subscheme}
   -- the inverse of `hopfSpec` is `Spec` of the antipode by definition
   TauCeti.GroupScheme.pullback_mapGrp_inv_left_fst _ _ T p
 
-/-- A `C`-point of the universal family over the point `N` of the Hopf-ideal locus is a `C`-point
-`y` of `Spec H` with `N.evalIdeal y = ⊥`. -/
+/-- A {lean}`C`-point of the universal family over the point {lean}`N` of the Hopf-ideal locus is a
+{lean}`C`-point $`y` of $`\operatorname{Spec} H` with $`N`'s ideal
+{name}`Module.Grassmannian.evalIdeal` at $`y` is $`\bot`. -/
 private theorem exists_family_point {C : CommRingCat.{u}} [Algebra R C] (N : G(k, C ⊗[R] H; C))
     (hN : N.hopfIdealLocus = ⊥) (g : Spec C ⟶ schemeHopfIdealLocusFamily R H k)
     (hg : g ≫ schemeHopfIdealLocusFamilyHom R H k =
@@ -335,9 +358,11 @@ private theorem exists_family_point {C : CommRingCat.{u}} [Algebra R C] (N : G(k
     (Scheme.Hom.le_ker_comp _ _)⟩
   rw [Category.assoc, hy]
 
-/-- **Locality of the criterion.** A point `p` of `Spec H ×_{Spec R} L` with values in `T` lies in
-the universal family as soon as, over every affine scheme `Spec C ⟶ T` lying over a point `N` of
-the Hopf-ideal locus, its projection to `Spec H` is a point `x` with `N.evalIdeal x = ⊥`. -/
+/-- *Locality of the criterion.* A point {lean}`p` of
+$`\operatorname{Spec} H \times_{\operatorname{Spec} R} L` with values in {lean}`T` lies in the
+universal family as soon as, over every affine scheme $`\operatorname{Spec} C \longrightarrow T`
+lying over a point $`N` of the Hopf-ideal locus, its projection to $`\operatorname{Spec} H` is a
+point {lean}`x` with $`N`'s ideal {name}`Module.Grassmannian.evalIdeal` at $`x` is $`\bot`. -/
 private theorem ker_familyToPullback_le_of_forall
     {T : Over (schemeHopfIdealLocus R H k).subscheme}
     (p : T ⟶ (schemeHopfIdealLocusGrp R H k).X) [QuasiCompact p.left]
@@ -370,13 +395,15 @@ private theorem ker_familyToPullback_le_of_forall
   · exact (Category.assoc _ _ _).trans hx
 
 variable (R H k) in
-/-- The structure map of `Spec H ×_{Spec R} L` over `L` is quasi-separated, as it is affine. -/
+/-- The structure map of $`\operatorname{Spec} H \times_{\operatorname{Spec} R} L` over $`L` is
+quasi-separated, as it is affine. -/
 private theorem quasiSeparated_hom_grp :
     QuasiSeparated (schemeHopfIdealLocusGrp R H k).X.hom :=
   inferInstanceAs (QuasiSeparated (pullback.snd (Spec.map (CommRingCat.ofHom (algebraMap R H)))
       ((schemeHopfIdealLocus R H k).subschemeι ≫ toSpec R H k)))
 
-/-- The identity section of `Spec H ×_{Spec R} L` factors through the universal family. -/
+/-- The identity section of $`\operatorname{Spec} H \times_{\operatorname{Spec} R} L` factors
+through the universal family. -/
 theorem ker_schemeHopfIdealLocusFamilyToGrp_left_le_one :
     (schemeHopfIdealLocusFamilyToGrp R H k).left.ker ≤
       η[(schemeHopfIdealLocusGrp R H k).X].left.ker := by
@@ -475,14 +502,16 @@ theorem ker_schemeHopfIdealLocusFamilyToGrp_left_le_mul :
 end Criterion
 
 /-- The universal family over the Hopf-ideal locus is a group scheme over the closed subscheme of
-Hopf ideals: the group law of `Spec H ×_{Spec R} L` restricts to it. -/
+Hopf ideals: the group law of $`\operatorname{Spec} H \times_{\operatorname{Spec} R} L` restricts to
+it. -/
 noncomputable instance : GrpObj (Over.mk (schemeHopfIdealLocusFamilyHom R H k)) :=
   TauCeti.GroupScheme.grpObjOfClosedImmersion (schemeHopfIdealLocusFamilyToGrp R H k)
     ker_schemeHopfIdealLocusFamilyToGrp_left_le_one ker_schemeHopfIdealLocusFamilyToGrp_left_le_mul
     ker_schemeHopfIdealLocusFamilyToGrp_left_le_inv
 
-/-- The inclusion of the universal family into `Spec H ×_{Spec R} L` is a homomorphism of group
-schemes over the closed subscheme of Hopf ideals. -/
+/-- The inclusion of the universal family into
+$`\operatorname{Spec} H \times_{\operatorname{Spec} R} L` is a homomorphism of group schemes over
+the closed subscheme of Hopf ideals. -/
 instance isMonHom_schemeHopfIdealLocusFamilyToGrp :
     IsMonHom (schemeHopfIdealLocusFamilyToGrp R H k) :=
   TauCeti.GroupScheme.isMonHom_grpObjOfClosedImmersion _ _ _ _
@@ -494,12 +523,13 @@ private instance : IsClosedImmersion (Grp.homMk
   infer_instance
 
 variable (R H k) in
-/-- **The universal subgroup over the Hopf-ideal locus.** The universal family over the closed
-subscheme `L` of Hopf ideals of `G(k, H)`, as a closed subgroup scheme of the base change
-`Spec H ×_{Spec R} L` of `Spec H` (`Module.Grassmannian.universalSubgroupIso`). Its fibre over a
-point `N` of `L` is the subgroup scheme `Spec ((A ⊗[R] H) ⧸ N)`
-(`Module.Grassmannian.isPullback_schemeHopfIdealLocusFamilyHom`), and it is finite locally free of
-rank `k` over `L` (`Module.Grassmannian.finrank_universalSubgroup`). -/
+/-- *The universal subgroup over the Hopf-ideal locus.* The universal family over the closed
+subscheme $`L` of Hopf ideals of $`G(k, H)`, as a closed subgroup scheme of the base change
+$`\operatorname{Spec} H \times_{\operatorname{Spec} R} L` of $`\operatorname{Spec} H`
+({forward}`Module.Grassmannian.universalSubgroupIso`). Its fibre over a point $`N` of $`L` is the
+subgroup scheme $`\operatorname{Spec} ((A \otimes_{R} H) / N)`
+({name}`Module.Grassmannian.isPullback_schemeHopfIdealLocusFamilyHom`), and it is finite locally
+free of rank {lean}`k` over $`L` ({forward}`Module.Grassmannian.finrank_universalSubgroup`). -/
 noncomputable def universalSubgroup :
     TauCeti.ClosedSubgroupScheme (schemeHopfIdealLocusGrp R H k) :=
   TauCeti.ClosedSubgroupScheme.mk
@@ -514,16 +544,16 @@ noncomputable def universalSubgroupIso :
       Grp.mk (Over.mk (schemeHopfIdealLocusFamilyHom R H k)) :=
   TauCeti.ClosedSubgroupScheme.mkIso _
 
-/-- Under `Module.Grassmannian.universalSubgroupIso`, the inclusion of the universal subgroup is
-the inclusion of the universal family. -/
+/-- Under {name}`Module.Grassmannian.universalSubgroupIso`, the inclusion of the universal subgroup
+is the inclusion of the universal family. -/
 @[reassoc (attr := simp)]
 theorem universalSubgroupIso_inv_arrow :
     (universalSubgroupIso R H k).inv ≫ (universalSubgroup R H k).val.arrow =
       Grp.homMk (schemeHopfIdealLocusFamilyToGrp R H k) :=
   TauCeti.ClosedSubgroupScheme.mkIso_inv_comp_arrow _
 
-/-- The universal subgroup is finite locally free of rank `k`, read off from the universal family
-through the canonical isomorphism `TauCeti.ClosedSubgroupScheme.mkIso`. -/
+/-- The universal subgroup is finite locally free of rank {lean}`k`, read off from the universal
+family through the canonical isomorphism {name}`TauCeti.ClosedSubgroupScheme.mkIso`. -/
 private theorem finiteLocallyFree_universalSubgroup :
     IsFinite ((universalSubgroup R H k).val :
         Grp (Over (schemeHopfIdealLocus R H k).subscheme)).X.hom ∧
@@ -558,7 +588,7 @@ instance locallyOfFinitePresentation_universalSubgroup :
       Grp (Over (schemeHopfIdealLocus R H k).subscheme)).X.hom :=
   finiteLocallyFree_universalSubgroup.2.2.1
 
-/-- The universal subgroup has constant rank `k` over the closed subscheme of Hopf ideals. -/
+/-- The universal subgroup has constant rank {lean}`k` over the closed subscheme of Hopf ideals. -/
 theorem finrank_universalSubgroup (s : (schemeHopfIdealLocus R H k).subscheme) :
     (((universalSubgroup R H k).val :
       Grp (Over (schemeHopfIdealLocus R H k).subscheme)).X.hom).finrank s = k :=

@@ -10,19 +10,21 @@ public import TauCeti.AlgebraicGeometry.GroupScheme.Torsor
 public import TauCeti.CategoryTheory.Comma.Over
 import TauCeti.CategoryTheory.Monoidal.Grp.KernelPair
 
+set_option doc.verso true
+
 /-!
 # The kernel action of a group-scheme homomorphism
 
-For a group-scheme homomorphism `f : G ⟶ H` over `S`, its kernel after base change to `H`
-acts on `G` over `H` by left multiplication. The action is simply transitive on each fibre
-on all test schemes. If `f` is flat, surjective and locally of finite presentation, then
-`G ⟶ H` is an fppf torsor under this action. The kernel retains its scheme structure,
+For a group-scheme homomorphism $`f : G \longrightarrow H` over $`S`, its kernel after base change
+to $`H` acts on $`G` over $`H` by left multiplication. The action is simply transitive on each fibre
+on all test schemes. If $`f` is flat, surjective and locally of finite presentation, then
+$`G \longrightarrow H` is an fppf torsor under this action. The kernel retains its scheme structure,
 including when it is nonreduced.
 
 ## References
 
-* N. M. Katz and B. Mazur, *Arithmetic Moduli of Elliptic Curves*, §2.4.
-* G. Faltings and C.-L. Chai, *Degeneration of Abelian Varieties*, Chapter I, §1.
+* N. M. Katz and B. Mazur, _Arithmetic Moduli of Elliptic Curves_, §2.4.
+* G. Faltings and C.-L. Chai, _Degeneration of Abelian Varieties_, Chapter I, §1.
 -/
 
 public section
@@ -94,7 +96,8 @@ private theorem kernelPointMonoidHom_comp_hom {T : Over H.X.left}
     kernelPointMonoidHom f T m ≫ f.hom.hom = 1 := by
   simp [kernelPointMonoidHom_apply]
 
-/-- The kernel point `m` moves a point `x` of the source over the target to `m * x`. -/
+/-- The kernel point {lean}`m` moves a point {lean}`x` of the source over the target to
+$`m \cdot x`. -/
 private def kernelSMul {T : Over H.X.left}
     (m : T ⟶ ((Over.pullback H.X.hom).mapGrp.obj (kernel f)).X)
     (x : T ⟶ Over.mk f.hom.hom.left) : T ⟶ Over.mk f.hom.hom.left :=
@@ -121,8 +124,8 @@ private def kernelMulAction (T : Over H.X.left) :
 
 attribute [local instance] kernelMulAction
 
-/-- The scalar multiplication of `kernelMulAction` is `kernelSMul` by construction, so this is
-`sourcePoint_kernelSMul`. -/
+/-- The scalar multiplication of {name}`kernelMulAction` is {name}`kernelSMul` by construction, so
+this is {name}`sourcePoint_kernelSMul`. -/
 private theorem sourcePoint_kernel_smul {T : Over H.X.left}
     (m : T ⟶ ((Over.pullback H.X.hom).mapGrp.obj (kernel f)).X)
     (x : (yoneda.obj (Over.mk f.hom.hom.left)).obj (Opposite.op T)) :
@@ -141,7 +144,7 @@ private theorem kernelMulAction_natural {T U : Over H.X.left} (t : U ⟶ T)
     ← sourcePoint_comp] at h
   exact h
 
-/-- The kernel of `f`, pulled back to the target, acts on the source over the target by
+/-- The kernel of {lean}`f`, pulled back to the target, acts on the source over the target by
 left multiplication. -/
 @[instance_reducible]
 def kernelAction :
@@ -160,7 +163,7 @@ private theorem sourcePoint_kernelAction_smul {T : Over H.X.left}
   simp only [Functor.RepresentableBy.coyoneda_homEquiv, Equiv.refl_apply] at h
   exact (congrArg (sourcePoint f) h).trans (sourcePoint_kernel_smul f m x)
 
-/-- On test points the kernel action takes `(m, x)` to `m * x`, with the kernel point
+/-- On test points the kernel action takes $`(m, x)` to $`m \cdot x`, with the kernel point
 viewed in the source group over the original base. -/
 @[simp]
 theorem kernelAction_smul_left {T : Over H.X.left}
@@ -174,8 +177,8 @@ theorem kernelAction_smul_left {T : Over H.X.left}
   simpa only [sourcePoint_left, kernelPointMonoidHom_apply, sourcePoint] using
     congrArg Over.Hom.left (sourcePoint_kernelAction_smul f m x)
 
-/-- For the kernel action, the map `(m, x) ↦ (m • x, x)` from the product of the
-base-changed kernel and the source to the fibre square of `f` is an isomorphism. -/
+/-- For the kernel action, the map $`(m, x) \mapsto (m \cdot x, x)` from the product of the
+base-changed kernel and the source to the fibre square of {lean}`f` is an isomorphism. -/
 theorem isIso_leftSMul_kernelAction :
     let := kernelAction f
     IsIso (ModObj.leftSMul ((Over.pullback H.X.hom).mapGrp.obj (kernel f)).X

@@ -10,6 +10,8 @@ public import TauCeti.AlgebraicGeometry.Hilbert.Basic
 import TauCeti.AlgebraicGeometry.EffectiveCartierDivisor.Graph
 import TauCeti.AlgebraicGeometry.IdealSheaf.Section
 
+set_option doc.verso true
+
 /-!
 # Degree-one Hilbert families
 

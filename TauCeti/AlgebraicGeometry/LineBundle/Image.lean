@@ -7,6 +7,8 @@ module
 
 public import TauCeti.AlgebraicGeometry.IdealSheaf.Image.Basic
 
+set_option doc.verso true
+
 /-!
 # Image ideals of line-bundle functionals
 

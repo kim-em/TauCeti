@@ -10,19 +10,20 @@ public import TauCeti.AlgebraicGeometry.LineBundle.Hom.Pullback
 public import TauCeti.AlgebraicGeometry.Modules.Pushforward.BaseChange
 public import TauCeti.AlgebraicGeometry.ProjectiveBundle.QuotientOfMap.ClassifyingMap
 
+set_option doc.verso true
+
 /-!
 # The tautological evaluation of a complete linear system
 
-For a morphism `f : X ⟶ S` and an invertible sheaf `L` on `X` with finite locally free
-pushforward `E`, the projective bundle of `Eᵛ` carries its tautological quotient line.
-Dualizing its tautological quotient gives a line in the pullback of `E`. On the
-base-changed family this line evaluates in the pullback of `L`.
-For a test family `qY : Y ⟶ T` with integral total space `Y`, the zero scheme of the
-evaluation pulls back to an effective Cartier divisor if the section comparison is
-nonzero on the selected tautological line.
+For a morphism $`f : X \longrightarrow S` and an invertible sheaf $`L` on $`X` with finite locally
+free pushforward $`E`, the projective bundle of $`E^v` carries its tautological quotient line.
+Dualizing its tautological quotient gives a line in the pullback of $`E`. On the base-changed family
+this line evaluates in the pullback of $`L`. For a test family $`q_Y : Y \longrightarrow T` with
+integral total space $`Y`, the zero scheme of the evaluation pulls back to an effective Cartier
+divisor if the section comparison is nonzero on the selected tautological line.
 
 See [Stacks, Section 27.21](https://stacks.math.columbia.edu/tag/01OA) and
-S. Kleiman, *The Picard scheme*, proof of Theorem 3.13 and Exercise 3.14.
+S. Kleiman, _The Picard scheme_, proof of Theorem 3.13 and Exercise 3.14.
 -/
 
 public noncomputable section
@@ -56,8 +57,8 @@ def completeLinearSystemEvaluation :
     (projectiveBundle.tautologicalLineInclusionOfDual E ≫ (Scheme.Modules.pullback π).map e.hom ≫
       (pushforwardBaseChange w₀).app L.obj)
 
-/-- The evaluation is adjoint to `projectiveBundle.tautologicalLineInclusionOfDual` (which includes
-the bidual identification), followed by the pullback of `e.hom` and the pushforward
+/-- The evaluation is adjoint to {name}`projectiveBundle.tautologicalLineInclusionOfDual` (which
+includes the bidual identification), followed by the pullback of {lean}`e.hom` and the pushforward
 base-change map. -/
 @[simp↓]
 theorem homEquiv_completeLinearSystemEvaluation :
@@ -157,7 +158,7 @@ local notation "evaluationSource" =>
   Functor.obj (InvertibleSheaf.pullback q) (InvertibleSheaf.dual 𝒯)
 local notation "evaluationTarget" => Functor.obj (InvertibleSheaf.pullback p) L
 
-/-- On a test family with integral total space `Y`, evaluation is injective when the
+/-- On a test family with integral total space {lean}`Y`, evaluation is injective when the
 comparison is nonzero on the selected line. -/
 theorem mono_pullback_map_completeLinearSystemEvaluation_of_sectionMap_ne_zero
     (w : CommSq i qY q g) [IsIntegral Y]
@@ -173,7 +174,7 @@ theorem mono_pullback_map_completeLinearSystemEvaluation_of_sectionMap_ne_zero
     ((N.mono_iff_homEquiv_pullbackPushforwardAdjunction_ne_zero qY B (c ≫ a)).mpr h)
 
 /-- Monicity of the selected section comparison implies injectivity of evaluation on an
-integral total space `Y`. -/
+integral total space {lean}`Y`. -/
 theorem mono_pullback_map_completeLinearSystemEvaluation_of_mono_sectionMap
     (w : CommSq i qY q g) [IsIntegral Y]
     [Mono (completeLinearSystemSectionMap E f L e w)] :
@@ -183,7 +184,7 @@ theorem mono_pullback_map_completeLinearSystemEvaluation_of_mono_sectionMap
     (fun h ↦ Scheme.Modules.not_isZero_of_isInvertible _ (IsZero.of_mono_eq_zero _ h))
 
 /-- Monicity of the full comparison suffices for injectivity of evaluation on an
-integral total space `Y`. -/
+integral total space {lean}`Y`. -/
 theorem mono_pullback_map_completeLinearSystemEvaluation
     (w : CommSq i qY q g) [IsIntegral Y]
     [Mono ((pushforwardBaseChange (w.horiz_comp w₀)).app L.obj)] :
@@ -222,7 +223,7 @@ theorem isEffectiveCartier_comap_completeLinearSystemZeroIdealSheaf_of_mono_sect
     evaluationSource i evaluationTarget (completeLinearSystemEvaluation E f L e)
     (ha := mono_pullback_map_completeLinearSystemEvaluation_of_mono_sectionMap E f L e w)
 
-/-- For a test family with integral total space `Y`, monicity of the full comparison makes the
+/-- For a test family with integral total space {lean}`Y`, monicity of the full comparison makes the
 pulled-back zero scheme effective Cartier. -/
 theorem isEffectiveCartier_comap_completeLinearSystemZeroIdealSheaf
     (w : CommSq i qY q g) [IsIntegral Y]

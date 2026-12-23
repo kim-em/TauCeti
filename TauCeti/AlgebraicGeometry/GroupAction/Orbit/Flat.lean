@@ -15,25 +15,29 @@ import TauCeti.AlgebraicGeometry.GroupAction.Orbit.BaseChange
 import TauCeti.AlgebraicGeometry.Morphisms.Flat.Descent
 import TauCeti.AlgebraicGeometry.Morphisms.Flat.Equivariance
 
+set_option doc.verso true
+
 /-!
 # Flat orbit projections
 
-Over any field `k`, the map from a geometrically reduced finite-type group scheme onto the scheme
+Over any field $`k`, the map from a geometrically reduced finite-type group scheme onto the scheme
 of any of its orbits is faithfully flat and locally of finite presentation. In particular, this
-holds whenever `G` is smooth over `k`, or reduced over a perfect field. Thus it gives an fppf
+holds whenever $`G` is smooth over $`k`, or reduced over a perfect field. Thus it gives an fppf
 cover of the actual locally closed orbit, even in positive characteristic and with nonreduced
 stabilizers. Neither connectedness of the group nor reducedness of the ambient scheme is
 required, and local finite presentation holds without any reducedness assumption.
 
-Over an algebraically closed field, generic flatness on the reduced orbit scheme propagates by
-orbit translations (`Scheme.Hom.flat_of_transitive_closedPoints_of_finiteType`). Over a general
-field `k`, extending scalars to `AlgebraicClosure k` identifies the orbit projection with the
-base change of `toOrbit` (`isPullback_toOrbit_baseChange`), and flatness descends along the
-faithfully flat base-change projection.
+Over an algebraically closed field, generic flatness on the reduced orbit scheme propagates by orbit
+translations
+({name (full := AlgebraicGeometry.Scheme.Hom.flat_of_transitive_closedPoints_of_finiteType)}`Scheme.Hom.flat_of_transitive_closedPoints_of_finiteType`).
+Over a general field $`k`, extending scalars to {name}`AlgebraicClosure` $`k` identifies the orbit
+projection with the base change of {name (full := TauCeti.SchemeAction.toOrbit)}`toOrbit`
+({name (full := TauCeti.SchemeAction.isPullback_toOrbit_baseChange)}`isPullback_toOrbit_baseChange`),
+and flatness descends along the faithfully flat base-change projection.
 
 ## References
 
-* J. S. Milne, *Algebraic Groups* (2017), §§7.c–7.f, orbits and homogeneous spaces.
+* J. S. Milne, _Algebraic Groups_ (2017), §§7.c–7.f, orbits and homogeneous spaces.
 -/
 
 public section

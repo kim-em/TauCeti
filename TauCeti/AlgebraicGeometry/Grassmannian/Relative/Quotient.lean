@@ -11,15 +11,18 @@ public import TauCeti.AlgebraicGeometry.Grassmannian.Relative.HopfIdeal
 
 import TauCeti.AlgebraicGeometry.IdealSheaf.Locality
 import TauCeti.AlgebraicGeometry.IdealSheaf.SubschemeMap
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Sections of the relative Grassmannian defined by quotients
 
-A surjection `p : E ⟶ Q` from a quasi-coherent sheaf onto a finite locally free sheaf of
-constant rank `k` defines a section of the relative Grassmannian `G(k, E)`. The construction
-uses the closed immersion `G(k, Q) ⟶ G(k, E)` induced by `p` and the fact that
-`G(k, Q) ⟶ X` is an isomorphism. On every affine open, the section classifies the kernel
-of the map on sections of `p`.
+A surjection $`p : E \longrightarrow Q` from a quasi-coherent sheaf onto a finite locally free sheaf
+of constant rank $`k` defines a section of the relative Grassmannian $`G(k, E)`. The construction
+uses the closed immersion $`G(k, Q) \longrightarrow G(k, E)` induced by $`p` and the fact that
+$`G(k, Q) \longrightarrow X` is an isomorphism. On every affine open, the section classifies the
+kernel of the map on sections of $`p`.
 
 The section factors through the relative Hopf-ideal locus precisely when its affine kernels,
 transported to the coordinate Hopf algebras, satisfy the Hopf-ideal equations. In that case the
@@ -28,16 +31,16 @@ over arbitrary base schemes.
 
 ## Main declarations
 
-* `AlgebraicGeometry.Scheme.Modules.Hom.grassmannianSection`: the classifying section.
-* `AlgebraicGeometry.Scheme.Modules.Hom.fromSpec_grassmannianSection`: its affine formula.
-* `AlgebraicGeometry.Scheme.Modules.Hom.grassmannianSection_eq_iff`: equality is equality of
-  affine kernels.
-* `AlgebraicGeometry.Scheme.Modules.Hom.existsUnique_grassmannianHopfSection`: unique
+* {forward}`AlgebraicGeometry.Scheme.Modules.Hom.grassmannianSection`: the classifying section.
+* {forward}`AlgebraicGeometry.Scheme.Modules.Hom.fromSpec_grassmannianSection`: its affine formula.
+* {forward}`AlgebraicGeometry.Scheme.Modules.Hom.grassmannianSection_eq_iff`: equality is equality
+  of affine kernels.
+* {forward}`AlgebraicGeometry.Scheme.Modules.Hom.existsUnique_grassmannianHopfSection`: unique
   factorization through the Hopf-ideal locus for Hopf-compatible quotients.
 
 ## References
 
-* A. Grothendieck, J. Dieudonné, *Éléments de géométrie algébrique I* (Springer, 1971), 9.7.
+* A. Grothendieck, J. Dieudonné, _Éléments de géométrie algébrique I_ (Springer, 1971), 9.7.
 * The Stacks Project, Tag 089R, for the quotient convention for Grassmannians.
 -/
 
@@ -58,7 +61,7 @@ variable {X : Scheme.{u}} {E : X.Modules} [E.IsQuasicoherent]
   (hk : ∀ x, Q.rank x = k)
 
 /-- The section of the relative quotient Grassmannian defined by a finite locally free
-quotient of constant rank `k`. -/
+quotient of constant rank {lean}`k`. -/
 def grassmannianSection : X ⟶ grassmannian E k :=
   haveI := Q.isIso_grassmannianToBase_of_rank_eq hk
   inv (grassmannianToBase Q.obj k) ≫ p.grassmannianComap k

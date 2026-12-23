@@ -9,11 +9,13 @@ public import Mathlib.AlgebraicGeometry.Morphisms.FinitePresentation
 public import TauCeti.RingTheory.RingHom.VCover
 import TauCeti.Algebra.Category.Ring.Approximation
 
+set_option doc.verso true
+
 /-!
 # Affine approximation of v-covers
 
 An affine v-cover is a cofiltered limit of affine v-covers of finite presentation,
-as in Bhatt–Scholze, *Projectivity of the Witt vector affine Grassmannian*, Lemma 2.12.
+as in Bhatt–Scholze, _Projectivity of the Witt vector affine Grassmannian_, Lemma 2.12.
 This allows finitary descent arguments to use refinements of finitely presented covers.
 Keeping the base fixed is essential: each valuation lift to the limit then projects to a
 lift of the same test at every stage.
@@ -23,8 +25,10 @@ open CategoryTheory Limits AlgebraicGeometry
 
 universe u
 
-/-- The spectrum map of an affine v-cover is a cofiltered limit over `Spec A` of spectra
-of finitely presented v-covers. The maps `p.app i` are the stage ring maps out of `A`. -/
+/-- The spectrum map of an affine v-cover is a cofiltered limit over $`\operatorname{Spec} A` of
+spectra of finitely presented v-covers. The maps {name}`CategoryTheory.NatTrans.app` of $`p` at $`i`
+are the stage ring maps out of {lean}`A`.
+-/
 public theorem RingHom.IsVCover.exists_isLimit_spec_finitePresentation
     {A B : Type u} [CommRing A] [CommRing B] {f : A →+* B} (hf : f.IsVCover) :
     ∃ (I : Type u) (_ : SmallCategory I) (_ : IsFiltered I) (D : I ⥤ CommRingCat.{u})

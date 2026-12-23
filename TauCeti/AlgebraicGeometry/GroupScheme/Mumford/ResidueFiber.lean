@@ -13,6 +13,8 @@ import TauCeti.AlgebraicGeometry.LineBundle.TrivialLocus
 import TauCeti.CategoryTheory.Comma.Over
 import TauCeti.CategoryTheory.Limits.Shapes.Pullback.Map
 
+set_option doc.verso true
+
 /-!
 # Residue fibres of the Mumford class
 

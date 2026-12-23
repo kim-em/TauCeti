@@ -8,13 +8,17 @@ module
 public import Mathlib.AlgebraicGeometry.Morphisms.ClosedImmersion
 public import Mathlib.AlgebraicGeometry.Morphisms.OpenImmersion
 public import Mathlib.AlgebraicGeometry.Morphisms.Separated
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Diagonals of coproducts of scheme morphisms
 
-`diagonal_sigmaDesc_mem` gives a criterion for the diagonal of a coproduct map to satisfy a
-Zariski-local property. In particular, the coproduct of separated morphisms to a common base
-is separated, and if the component diagonals are open immersions, so is the coproduct diagonal.
+{forward (full := TauCeti.AlgebraicGeometry.diagonal_sigmaDesc_mem)}`diagonal_sigmaDesc_mem` gives a
+criterion for the diagonal of a coproduct map to satisfy a Zariski-local property. In particular,
+the coproduct of separated morphisms to a common base is separated, and if the component diagonals
+are open immersions, so is the coproduct diagonal.
 -/
 
 public section

@@ -11,44 +11,48 @@ public import TauCeti.AlgebraicGeometry.Scheme.Regular.Scheme
 import TauCeti.AlgebraicGeometry.Curves.Normalization
 import TauCeti.AlgebraicGeometry.IntersectionNumber.ProjectionFormula
 import TauCeti.AlgebraicGeometry.Morphisms.Smooth.Regular
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Testing nefness and numerical triviality on regular curves
 
-Let `Y` be a scheme over a field `k`. Nefness and numerical triviality of a line-bundle class `a`
-on `Y` are defined by the degrees `(a · C) = deg_k (a|_C)` on the integral closed curves `C ⊆ Y`,
-which may be singular. This file shows that it suffices to test regular curves, at the price of
-testing morphisms rather than closed immersions: a class is nef exactly when
-`deg_k (g^* a) ≥ 0` for every morphism `g : C' ⟶ Y` over `k` from a regular proper integral curve
-`C'` over `k`, and, when `Y` is proper over `k`, numerically trivial exactly when all these degrees
-vanish. Constant morphisms `g` are included; they contribute degree zero.
+Let $`Y` be a scheme over a field $`k`. Nefness and numerical triviality of a line-bundle class $`a`
+on $`Y` are defined by the degrees $`(a \cdot C) = \deg_k (a|_C)` on the integral closed curves
+$`C \subseteq Y`, which may be singular. This file shows that it suffices to test regular curves, at
+the price of testing morphisms rather than closed immersions: a class is nef exactly when
+$`\deg_k (g^* a) \ge 0` for every morphism $`g : C' \longrightarrow Y` over $`k` from a regular
+proper integral curve $`C'` over $`k`, and, when $`Y` is proper over $`k`, numerically trivial
+exactly when all these degrees vanish. Constant morphisms $`g` are included; they contribute degree
+zero.
 
-The reason is that the normalization `ν : C^ν ⟶ C` of an integral proper curve in its function
-field is a finite modification from a regular curve
-(`AlgebraicGeometry.Scheme.exists_isRegular_isModification_of_isCurveOver`), and pulling back along
-a finite modification does not change degrees
-(`TauCeti.AlgebraicGeometry.LineBundleClass.intersectionNumber_comp_of_isModification`), so
-`(a · C) = deg_k (ν^* (a|_C))`. Over an imperfect field a regular curve need not be smooth, so
-regular curves are the general test objects. Over a perfect field a regular curve is smooth,
-and the test curves may be taken smooth.
+The reason is that the normalization $`\nu : C^{\nu} \longrightarrow C` of an integral proper curve
+in its function field is a finite modification from a regular curve
+({name}`AlgebraicGeometry.Scheme.exists_isRegular_isModification_of_isCurveOver`), and pulling back
+along a finite modification does not change degrees
+({name}`TauCeti.AlgebraicGeometry.LineBundleClass.intersectionNumber_comp_of_isModification`), so
+$`(a \cdot C) = \deg_k (\nu^* (a|_C))`. Over an imperfect field a regular curve need not be smooth,
+so regular curves are the general test objects. Over a perfect field a regular curve is smooth, and
+the test curves may be taken smooth.
 
-Applied to the fibres `X_s` of a morphism `f : X ⟶ S`, with degrees over the residue fields
-`κ(s)`, this tests relative nefness and relative numerical triviality on morphisms from regular
-proper integral `κ(s)`-curves to the fibres.
+Applied to the fibres $`X_s` of a morphism $`f : X \longrightarrow S`, with degrees over the residue
+fields $`\kappa(s)`, this tests relative nefness and relative numerical triviality on morphisms from
+regular proper integral $`\kappa(s)`-curves to the fibres.
 
 ## Main results
 
-* `TauCeti.AlgebraicGeometry.LineBundleClass.isNef_iff_forall_isRegular`: on a separated scheme
-  locally of finite type over `k`, nefness is nonnegativity of the degree along every morphism over
-  `k` from a regular curve;
-* `TauCeti.AlgebraicGeometry.LineBundleClass.numericallyTrivial_iff_forall_isRegular`: on a proper
-  `k`-scheme, numerical triviality is vanishing of these degrees;
-* `TauCeti.AlgebraicGeometry.LineBundleClass.isNef_iff_forall_smooth` and
-  `TauCeti.AlgebraicGeometry.LineBundleClass.numericallyTrivial_iff_forall_smooth`: over a perfect
-  field the test curves may be taken smooth;
-* `TauCeti.AlgebraicGeometry.LineBundleClass.isRelNef_iff_forall_isRegular` and
-  `TauCeti.AlgebraicGeometry.LineBundleClass.relNumericallyTrivial_iff_forall_isRegular`: the
-  relative versions, tested on regular curves in the fibres.
+* {forward}`TauCeti.AlgebraicGeometry.LineBundleClass.isNef_iff_forall_isRegular`: on a separated
+  scheme locally of finite type over $`k`, nefness is nonnegativity of the degree along every
+  morphism over $`k` from a regular curve;
+* {forward}`TauCeti.AlgebraicGeometry.LineBundleClass.numericallyTrivial_iff_forall_isRegular`: on a
+  proper $`k`-scheme, numerical triviality is vanishing of these degrees;
+* {forward}`TauCeti.AlgebraicGeometry.LineBundleClass.isNef_iff_forall_smooth` and
+  {forward}`TauCeti.AlgebraicGeometry.LineBundleClass.numericallyTrivial_iff_forall_smooth`: over a
+  perfect field the test curves may be taken smooth;
+* {forward}`TauCeti.AlgebraicGeometry.LineBundleClass.isRelNef_iff_forall_isRegular` and
+  {forward}`TauCeti.AlgebraicGeometry.LineBundleClass.relNumericallyTrivial_iff_forall_isRegular`:
+  the relative versions, tested on regular curves in the fibres.
 
 ## References
 
@@ -70,8 +74,8 @@ section Absolute
 
 variable {k : Type u} [Field k] {Y : Scheme.{u}} {y : Y ⟶ Spec (.of k)} {a : LineBundleClass Y}
 
-/-- A morphism over `k` from a proper integral curve has the same degrees as the morphism from the
-normalization of the curve, which is a regular curve over `k`. -/
+/-- A morphism over {lean}`k` from a proper integral curve has the same degrees as the morphism from
+the normalization of the curve, which is a regular curve over {lean}`k`. -/
 private theorem exists_isRegular_intersectionNumber_eq (C : Scheme.{u}) [C.Over (Spec (.of k))]
     [C.IsCurveOver k] (i : C ⟶ Y) (hi : C ↘ Spec (.of k) = i ≫ y) :
     ∃ (C' : Scheme.{u}) (_ : C'.Over (Spec (.of k))) (_ : C'.IsCurveOver k) (_ : IsRegular C')
@@ -85,9 +89,9 @@ private theorem exists_isRegular_intersectionNumber_eq (C : Scheme.{u}) [C.Over 
     by rw [← comp_over ν (Spec (.of k)), hi, Category.assoc],
     intersectionNumber_comp_of_isModification k ν i⟩
 
-/-- **Nefness tested on regular curves.** On a separated scheme locally of finite type over `k`,
-a class is nef exactly when its degree is nonnegative along every morphism over `k` from a
-regular proper integral curve over `k`. -/
+/-- *Nefness tested on regular curves.* On a separated scheme locally of finite type over {lean}`k`,
+a class is nef exactly when its degree is nonnegative along every morphism over {lean}`k` from a
+regular proper integral curve over {lean}`k`. -/
 theorem isNef_iff_forall_isRegular [IsSeparated y] [LocallyOfFiniteType y] :
     IsNef k y a ↔
       ∀ (C : Scheme.{u}) [C.Over (Spec (.of k))] [C.IsCurveOver k] [IsRegular C] (i : C ⟶ Y),
@@ -98,9 +102,9 @@ theorem isNef_iff_forall_isRegular [IsSeparated y] [LocallyOfFiniteType y] :
   rw [← hdeg a]
   exact h C' i' hi'
 
-/-- **Nefness tested on smooth curves.** On a separated scheme locally of finite type over a
-perfect field `k`, a class is nef exactly when its degree is nonnegative along every morphism over
-`k` from a smooth proper integral curve over `k`. -/
+/-- *Nefness tested on smooth curves.* On a separated scheme locally of finite type over a perfect
+field {lean}`k`, a class is nef exactly when its degree is nonnegative along every morphism over
+{lean}`k` from a smooth proper integral curve over {lean}`k`. -/
 theorem isNef_iff_forall_smooth [PerfectField k] [IsSeparated y] [LocallyOfFiniteType y] :
     IsNef k y a ↔
       ∀ (C : Scheme.{u}) [C.Over (Spec (.of k))] [C.IsCurveOver k] [Smooth (C ↘ Spec (.of k))]
@@ -114,9 +118,9 @@ section Proper
 
 variable [IsProper y]
 
-/-- **Numerical triviality tested on regular curves.** On a proper scheme over `k`, a class is
-numerically trivial exactly when its degree vanishes along every morphism over `k` from a regular
-proper integral curve over `k`. -/
+/-- *Numerical triviality tested on regular curves.* On a proper scheme over {lean}`k`, a class is
+numerically trivial exactly when its degree vanishes along every morphism over {lean}`k` from a
+regular proper integral curve over {lean}`k`. -/
 theorem numericallyTrivial_iff_forall_isRegular :
     NumericallyTrivial k y a ↔
       ∀ (C : Scheme.{u}) [C.Over (Spec (.of k))] [C.IsCurveOver k] [IsRegular C] (i : C ⟶ Y),
@@ -127,9 +131,9 @@ theorem numericallyTrivial_iff_forall_isRegular :
   rw [← hdeg a]
   exact h C' i' hi'
 
-/-- **Numerical triviality tested on smooth curves.** On a proper scheme over a perfect field `k`,
-a class is numerically trivial exactly when its degree vanishes along every morphism over `k` from
-a smooth proper integral curve over `k`. -/
+/-- *Numerical triviality tested on smooth curves.* On a proper scheme over a perfect field
+{lean}`k`, a class is numerically trivial exactly when its degree vanishes along every morphism over
+{lean}`k` from a smooth proper integral curve over {lean}`k`. -/
 theorem numericallyTrivial_iff_forall_smooth [PerfectField k] :
     NumericallyTrivial k y a ↔
       ∀ (C : Scheme.{u}) [C.Over (Spec (.of k))] [C.IsCurveOver k] [Smooth (C ↘ Spec (.of k))]
@@ -147,10 +151,10 @@ section Relative
 
 variable {X S : Scheme.{u}} {f : X ⟶ S} {a : LineBundleClass X}
 
-/-- **Relative nefness tested on regular curves in the fibres.** For a separated morphism `f`
-locally of finite type, a class is relatively nef exactly when, for every point `s` of the base,
-its pullback to the fibre `X_s` has nonnegative degree over `κ(s)` along every morphism over `κ(s)`
-from a regular proper integral `κ(s)`-curve to `X_s`. -/
+/-- *Relative nefness tested on regular curves in the fibres.* For a separated morphism {lean}`f`
+locally of finite type, a class is relatively nef exactly when, for every point $`s` of the base,
+its pullback to the fibre $`X_s` has nonnegative degree over $`\kappa(s)` along every morphism over
+$`\kappa(s)` from a regular proper integral $`\kappa(s)`-curve to $`X_s`. -/
 theorem isRelNef_iff_forall_isRegular [IsSeparated f] [LocallyOfFiniteType f] :
     IsRelNef f a ↔
       ∀ (s : S) (C : Scheme.{u}) [C.Over (Spec (.of (S.residueField s)))]
@@ -164,10 +168,10 @@ theorem isRelNef_iff_forall_isRegular [IsSeparated f] [LocallyOfFiniteType f] :
     MorphismProperty.of_isPullback (.of_hasPullback _ _) ‹_›
   exact isNef_iff_forall_isRegular
 
-/-- **Relative numerical triviality tested on regular curves in the fibres.** For a proper
-morphism `f`, a class `a` satisfies `a ≡_f 0` exactly when, for every point `s` of the base, its
-pullback to the fibre `X_s` has degree zero over `κ(s)` along every morphism over `κ(s)` from a
-regular proper integral `κ(s)`-curve to `X_s`. -/
+/-- *Relative numerical triviality tested on regular curves in the fibres.* For a proper morphism
+{lean}`f`, a class {lean}`a` satisfies $`a \equiv_f 0` exactly when, for every point $`s` of the
+base, its pullback to the fibre $`X_s` has degree zero over $`\kappa(s)` along every morphism over
+$`\kappa(s)` from a regular proper integral $`\kappa(s)`-curve to $`X_s`. -/
 theorem relNumericallyTrivial_iff_forall_isRegular [IsProper f] :
     RelNumericallyTrivial f a ↔
       ∀ (s : S) (C : Scheme.{u}) [C.Over (Spec (.of (S.residueField s)))]

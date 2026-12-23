@@ -8,28 +8,31 @@ module
 public import Mathlib.AlgebraicGeometry.IdealSheaf.Subscheme
 public import Mathlib.AlgebraicGeometry.Over
 public import Mathlib.AlgebraicGeometry.Morphisms.QuasiFinite
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Closed subschemes of a scheme over a base
 
-If `X` is a scheme over `S` and `I` is an ideal sheaf on `X`, the closed subscheme `V(I)` is a
-scheme over `S` through its inclusion `V(I) ⟶ X ⟶ S`, and the inclusion is then an
-`S`-morphism.
+If $`X` is a scheme over $`S` and $`I` is an ideal sheaf on $`X`, the closed subscheme $`V(I)` is a
+scheme over $`S` through its inclusion $`V(I) \longrightarrow X \longrightarrow S`, and the
+inclusion is then an $`S`-morphism.
 
 ## Main definitions
 
-* `AlgebraicGeometry.Scheme.IdealSheafData.instOverSubscheme`: the structure of scheme over `S`
-  on `V(I)`.
+* {forward}`AlgebraicGeometry.Scheme.IdealSheafData.instOverSubscheme`: the structure of scheme over
+  $`S` on $`V(I)`.
 
 ## Main results
 
-* `AlgebraicGeometry.Scheme.IdealSheafData.over_eq_subschemeι_comp`: the structure morphism of
-  `V(I)` is the inclusion followed by the structure morphism of `X`.
-* `AlgebraicGeometry.Scheme.Hom.isOver_toImage`: the factorization of a morphism over `S` through
-  its scheme-theoretic image is a morphism over `S`.
-* `AlgebraicGeometry.Scheme.IdealSheafData.isFinite_subschemeι_comp_of_finite_support`: a closed
-  subscheme with finitely many points of a scheme locally of finite type over a field is finite
-  over the field.
+* {forward}`AlgebraicGeometry.Scheme.IdealSheafData.over_eq_subschemeι_comp`: the structure morphism
+  of $`V(I)` is the inclusion followed by the structure morphism of $`X`.
+* {forward}`AlgebraicGeometry.Scheme.Hom.isOver_toImage`: the factorization of a morphism over $`S`
+  through its scheme-theoretic image is a morphism over $`S`.
+* {forward}`AlgebraicGeometry.Scheme.IdealSheafData.isFinite_subschemeι_comp_of_finite_support`: a
+  closed subscheme with finitely many points of a scheme locally of finite type over a field is
+  finite over the field.
 -/
 
 public section
@@ -44,18 +47,19 @@ namespace AlgebraicGeometry.Scheme.IdealSheafData
 
 variable {X S : Scheme.{u}} [X.Over S] (I : X.IdealSheafData)
 
-/-- A closed subscheme of a scheme over `S` is a scheme over `S` through its inclusion. -/
+/-- A closed subscheme of a scheme over {lean}`S` is a scheme over {lean}`S` through its inclusion.
+-/
 instance instOverSubscheme : I.subscheme.Over S :=
   ⟨I.subschemeι ≫ X ↘ S⟩
 
-/-- The structure morphism of a closed subscheme over `S` is its inclusion followed by the
+/-- The structure morphism of a closed subscheme over {lean}`S` is its inclusion followed by the
 structure morphism of the ambient scheme. -/
 -- Not `@[simp]`: `CategoryTheory.comp_over` with `isOver_subschemeι` rewrites the right side
 -- back to the left side.
 theorem over_eq_subschemeι_comp : I.subscheme ↘ S = I.subschemeι ≫ X ↘ S :=
   (rfl)
 
-/-- The inclusion of a closed subscheme is a morphism over `S`. -/
+/-- The inclusion of a closed subscheme is a morphism over {lean}`S`. -/
 instance isOver_subschemeι : I.subschemeι.IsOver S :=
   ⟨rfl⟩
 
@@ -80,8 +84,8 @@ end AlgebraicGeometry.Scheme.IdealSheafData
 
 namespace AlgebraicGeometry.Scheme.Hom
 
-/-- The factorization of a morphism over `S` through its scheme-theoretic image is a morphism
-over `S`. -/
+/-- The factorization of a morphism over {lean}`S` through its scheme-theoretic image is a morphism
+over {lean}`S`. -/
 instance isOver_toImage {X Y S : Scheme.{u}} [X.Over S] [Y.Over S] (f : X ⟶ Y) [f.IsOver S] :
     f.toImage.IsOver S :=
   ⟨by rw [IdealSheafData.over_eq_subschemeι_comp, ← Category.assoc, f.toImage_imageι,

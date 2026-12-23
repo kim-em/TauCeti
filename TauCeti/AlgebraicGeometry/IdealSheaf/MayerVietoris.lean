@@ -7,40 +7,47 @@ module
 
 public import TauCeti.AlgebraicGeometry.IdealSheaf.Sequence
 public import Mathlib.CategoryTheory.Abelian.Refinements
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The Mayer–Vietoris sequence of two closed subschemes
 
-Let `I` and `J` be ideal sheaves on a scheme `X`. The closed subschemes `V(I)` and `V(J)` have the
-union `V(I ⊓ J)` and the intersection `V(I ⊔ J)`. Write `𝒪_{V(I)}` for the direct image on `X` of
-the structure sheaf of `V(I)`; it is the quotient `𝒪_X ⧸ I`
-(`Scheme.IdealSheafData.shortExact_toPushforwardSubscheme`). For `I ≤ J` the restriction
-`𝒪_X ⟶ 𝒪_{V(J)}` kills `I`, so it factors through `𝒪_{V(I)}`
-(`Scheme.IdealSheafData.pushforwardSubschemeMap`, characterized by
-`Scheme.IdealSheafData.toPushforwardSubscheme_pushforwardSubschemeMap`): this is restriction of
-functions from `V(I)` to the smaller closed subscheme `V(J)`.
+Let $`I` and $`J` be ideal sheaves on a scheme $`X`. The closed subschemes $`V(I)` and $`V(J)` have
+the union $`V(I \sqcap J)` and the intersection $`V(I \sqcup J)`. Write $`\mathcal{O}_{V(I)}` for
+the direct image on $`X` of the structure sheaf of $`V(I)`; it is the quotient $`\mathcal{O}_X / I`
+({name (full := AlgebraicGeometry.Scheme.IdealSheafData.shortExact_toPushforwardSubscheme)}`Scheme.IdealSheafData.shortExact_toPushforwardSubscheme`).
+For $`I \le J` the restriction $`\mathcal{O}_X \longrightarrow \mathcal{O}_{V(J)}` kills $`I`, so it
+factors through $`\mathcal{O}_{V(I)}`
+({name (full := AlgebraicGeometry.Scheme.IdealSheafData.pushforwardSubschemeMap)}`Scheme.IdealSheafData.pushforwardSubschemeMap`,
+characterized by
+{name (full := AlgebraicGeometry.Scheme.IdealSheafData.toPushforwardSubscheme_pushforwardSubschemeMap)}`Scheme.IdealSheafData.toPushforwardSubscheme_pushforwardSubschemeMap`):
+this is restriction of functions from $`V(I)` to the smaller closed subscheme $`V(J)`.
 
 The restrictions give the sequence
 
-`0 ⟶ 𝒪_{V(I ⊓ J)} ⟶ 𝒪_{V(I)} ⊞ 𝒪_{V(J)} ⟶ 𝒪_{V(I ⊔ J)} ⟶ 0`
+$`0 \longrightarrow \mathcal{O}_{V(I \sqcap J)} \longrightarrow \mathcal{O}_{V(I)} \boxplus \mathcal{O}_{V(J)} \longrightarrow \mathcal{O}_{V(I \sqcup J)} \longrightarrow 0`
 
-(`Scheme.IdealSheafData.mayerVietoris`), with a sign on `𝒪_{V(J)}` in the first map, and it is
-short exact (`Scheme.IdealSheafData.shortExact_mayerVietoris`). A function vanishing on `V(I)` and
-on `V(J)` vanishes on `V(I ⊓ J)`, since the sections of `I ⊓ J` are those of both `I` and `J`
-(`Scheme.IdealSheafData.sections_inf`); this makes the first map a monomorphism. Exactness in the
-middle and at the end comes from the sections of `I ⊔ J` over an affine open, which are sums of
-sections of `I` and of `J`. The proof works with morphisms up to refinements of their sources, as
-in an arbitrary abelian category.
+({forward (full := AlgebraicGeometry.Scheme.IdealSheafData.mayerVietoris)}`Scheme.IdealSheafData.mayerVietoris`),
+with a sign on $`\mathcal{O}_{V(J)}` in the first map, and it is short exact
+({forward (full := AlgebraicGeometry.Scheme.IdealSheafData.shortExact_mayerVietoris)}`Scheme.IdealSheafData.shortExact_mayerVietoris`).
+A function vanishing on $`V(I)` and on $`V(J)` vanishes on $`V(I \sqcap J)`, since the sections of
+$`I \sqcap J` are those of both $`I` and $`J`
+({name (full := AlgebraicGeometry.Scheme.IdealSheafData.sections_inf)}`Scheme.IdealSheafData.sections_inf`);
+this makes the first map a monomorphism. Exactness in the middle and at the end comes from the
+sections of $`I \sqcup J` over an affine open, which are sums of sections of $`I` and of $`J`. The
+proof works with morphisms up to refinements of their sources, as in an arbitrary abelian category.
 
 This is the sequence through which Euler characteristics, and so degrees of line bundles, on a
 union of closed subschemes are computed from those on the pieces and on their intersection. No
-hypothesis on `X`, `I` or `J` is needed.
+hypothesis on $`X`, $`I` or $`J` is needed.
 
 ## References
 
 * [The Stacks Project, Lemma 33.4.6, Tag 0C4J](https://stacks.math.columbia.edu/tag/0C4J): the
-  scheme-theoretic union `Y ∪ Z` of two closed subschemes and the short exact sequence
-  `0 → 𝒪_{Y ∪ Z} → 𝒪_Y × 𝒪_Z → 𝒪_{Y ∩ Z} → 0`.
+  scheme-theoretic union $`Y \cup Z` of two closed subschemes and the short exact sequence
+  $`0 \to \mathcal{O}_{Y \cup Z} \to \mathcal{O}_Y \times \mathcal{O}_Z \to \mathcal{O}_{Y \cap Z} \to 0`.
 -/
 
 public section
@@ -55,17 +62,18 @@ noncomputable section
 
 variable {X : Scheme.{u}} (I J : X.IdealSheafData)
 
-/-- The inclusion `I ⟶ 𝒪_X` as a morphism of `X.Modules`. `I.sheafι` is a morphism of
-`SheafOfModules X.ringCatSheaf`, whose category structure is not reducibly that of `X.Modules`.
-Stated with `I.sheafι`, the sums of composites below find no `Add` instance on morphisms, and `rw`
-does not match the composites with morphisms of `X.Modules` such as `toPushforwardSubscheme`. -/
+/-- The inclusion $`I \longrightarrow \mathcal{O}_X` as a morphism of {lean}`X.Modules`.
+{lean}`I.sheafι` is a morphism of {lean}`SheafOfModules X.ringCatSheaf`, whose category structure is
+not reducibly that of {lean}`X.Modules`. Stated with {lean}`I.sheafι`, the sums of composites below
+find no {name}`Add` instance on morphisms, and {tactic}`rw` does not match the composites with
+morphisms of {lean}`X.Modules` such as {name}`toPushforwardSubscheme`. -/
 private abbrev sheafι' : I.sheaf ⟶ Scheme.Modules.unit X := I.sheafι
 
 variable {I J}
 
 /-! ### The Mayer–Vietoris sequence -/
 
-/-- The sum map `I ⊞ J ⟶ I ⊔ J` of the inclusions. -/
+/-- The sum map $`I \boxplus J \longrightarrow I \sqcup J` of the inclusions. -/
 private def sumToSup : I.sheaf ⊞ J.sheaf ⟶ (I ⊔ J).sheaf :=
   biprod.desc ((I ⊔ J).sheafLift I.sheafι fun U s ↦
       sections_mono le_sup_left U (I.sheafι_app_mem U s))
@@ -86,8 +94,8 @@ private lemma sumToSup_sheafι :
   · rw [inl_sumToSup_sheafι, biprod.inl_desc]
   · rw [inr_sumToSup_sheafι, biprod.inr_desc]
 
-/-- Over an affine open the sections of `I ⊔ J` are sums of sections of `I` and of `J`, so the sum
-map `I ⊞ J ⟶ I ⊔ J` is an epimorphism. -/
+/-- Over an affine open the sections of $`I \sqcup J` are sums of sections of {lean}`I` and of
+{lean}`J`, so the sum map $`I \boxplus J \longrightarrow I \sqcup J` is an epimorphism. -/
 private lemma epi_sumToSup : Epi (sumToSup (I := I) (J := J)) := by
   refine Scheme.Modules.Hom.epi_of_surjective_on_affineOpens _ fun U hU t ↦ ?_
   -- On the affine open `U` the section `t` of `I ⊔ J` is a sum of sections of `I` and of `J`.
@@ -109,8 +117,8 @@ private lemma epi_sumToSup : Epi (sumToSup (I := I) (J := J)) := by
   rw [map_add, map_add, hl, hr, sheafι_app_sectionMk, sheafι_app_sectionMk]
   exact hab
 
-/-- A regular function restricting to zero on `V(I)` and on `V(J)` restricts to zero on
-`V(I ⊓ J)`. -/
+/-- A regular function restricting to zero on $`V(I)` and on $`V(J)` restricts to zero on
+$`V(I \sqcap J)`. -/
 private lemma toPushforwardSubscheme_inf_eq_zero {T : X.Modules} (x : T ⟶ Scheme.Modules.unit X)
     (hI : x ≫ I.toPushforwardSubscheme = 0) (hJ : x ≫ J.toPushforwardSubscheme = 0) :
     x ≫ (I ⊓ J).toPushforwardSubscheme = 0 := by
@@ -126,9 +134,10 @@ private lemma toPushforwardSubscheme_inf_eq_zero {T : X.Modules} (x : T ⟶ Sche
   exact ⟨I.subschemeι_app_eq_zero_iff.mp hI', J.subschemeι_app_eq_zero_iff.mp hJ'⟩
 
 variable (I J) in
-/-- **The Mayer–Vietoris sequence of two closed subschemes**
-`ι_* 𝒪_{V(I ⊓ J)} ⟶ ι_* 𝒪_{V(I)} ⊞ ι_* 𝒪_{V(J)} ⟶ ι_* 𝒪_{V(I ⊔ J)}`, whose maps are the
-restrictions of functions, with a sign on `ι_* 𝒪_{V(J)}` in the first map. -/
+/-- *The Mayer–Vietoris sequence of two closed subschemes*
+$`\iota_* \mathcal{O}_{V(I \sqcap J)} \longrightarrow \iota_* \mathcal{O}_{V(I)} \boxplus \iota_* \mathcal{O}_{V(J)} \longrightarrow \iota_* \mathcal{O}_{V(I \sqcup J)}`,
+whose maps are the restrictions of functions, with a sign on $`\iota_* \mathcal{O}_{V(J)}` in the
+first map. -/
 @[expose] def mayerVietoris : ShortComplex X.Modules where
   f := biprod.lift (pushforwardSubschemeMap inf_le_left) (-pushforwardSubschemeMap inf_le_right)
   g := biprod.desc (pushforwardSubschemeMap (le_sup_left : I ≤ I ⊔ J))
@@ -138,20 +147,21 @@ restrictions of functions, with a sign on `ι_* 𝒪_{V(J)}` in the first map. -
     simp
 
 variable (I J) in
-/-- The first term of the Mayer–Vietoris sequence is `ι_* 𝒪_{V(I ⊓ J)}`. -/
+/-- The first term of the Mayer–Vietoris sequence is $`\iota_* \mathcal{O}_{V(I \sqcap J)}`. -/
 @[simp]
 lemma mayerVietoris_X₁ : (mayerVietoris I J).X₁ = (I ⊓ J).pushforwardSubscheme :=
   rfl
 
 variable (I J) in
-/-- The middle term of the Mayer–Vietoris sequence is `ι_* 𝒪_{V(I)} ⊞ ι_* 𝒪_{V(J)}`. -/
+/-- The middle term of the Mayer–Vietoris sequence is
+$`\iota_* \mathcal{O}_{V(I)} \boxplus \iota_* \mathcal{O}_{V(J)}`. -/
 @[simp]
 lemma mayerVietoris_X₂ :
     (mayerVietoris I J).X₂ = (I.pushforwardSubscheme ⊞ J.pushforwardSubscheme) :=
   rfl
 
 variable (I J) in
-/-- The last term of the Mayer–Vietoris sequence is `ι_* 𝒪_{V(I ⊔ J)}`. -/
+/-- The last term of the Mayer–Vietoris sequence is $`\iota_* \mathcal{O}_{V(I \sqcup J)}`. -/
 @[simp]
 lemma mayerVietoris_X₃ : (mayerVietoris I J).X₃ = (I ⊔ J).pushforwardSubscheme :=
   rfl
@@ -171,8 +181,8 @@ lemma mayerVietoris_g : (mayerVietoris I J).g =
       (pushforwardSubschemeMap (le_sup_right : J ≤ I ⊔ J)) :=
   rfl
 
-/-- A regular function vanishing on `V(I ⊔ J)` is, after refining its source, a sum of a section of
-`I` and a section of `J`. -/
+/-- A regular function vanishing on $`V(I \sqcup J)` is, after refining its source, a sum of a
+section of {lean}`I` and a section of {lean}`J`. -/
 private lemma exists_eq_add_of_comp_toPushforwardSubscheme_sup_eq_zero {A : X.Modules}
     (y : A ⟶ Scheme.Modules.unit X) (hy : y ≫ (I ⊔ J).toPushforwardSubscheme = 0) :
     ∃ (A' : X.Modules) (π : A' ⟶ A) (_ : Epi π) (c : A' ⟶ I.sheaf) (e : A' ⟶ J.sheaf),
@@ -189,8 +199,8 @@ private lemma exists_eq_add_of_comp_toPushforwardSubscheme_sup_eq_zero {A : X.Mo
 
 variable (I J)
 
-/-- The first map of the Mayer–Vietoris sequence is a monomorphism: a function vanishing on `V(I)`
-and on `V(J)` vanishes on `V(I ⊓ J)`. -/
+/-- The first map of the Mayer–Vietoris sequence is a monomorphism: a function vanishing on $`V(I)`
+and on $`V(J)` vanishes on $`V(I \sqcap J)`. -/
 private lemma mono_mayerVietoris_f : Mono (mayerVietoris I J).f := by
   dsimp only [mayerVietoris_X₁, mayerVietoris_X₂, mayerVietoris_f]
   refine Preadditive.mono_of_cancel_zero _ fun {T} h hh ↦ ?_
@@ -256,8 +266,9 @@ private lemma exact_mayerVietoris : (mayerVietoris I J).Exact := by
       toPushforwardSubscheme_pushforwardSubschemeMap, Preadditive.sub_comp]
     rw [hb, sheafι_toPushforwardSubscheme_of_le le_rfl, comp_zero, neg_zero, zero_sub, neg_neg]
 
-/-- **The Mayer–Vietoris sequence of two closed subschemes is short exact**:
-`0 ⟶ ι_* 𝒪_{V(I ⊓ J)} ⟶ ι_* 𝒪_{V(I)} ⊞ ι_* 𝒪_{V(J)} ⟶ ι_* 𝒪_{V(I ⊔ J)} ⟶ 0`. -/
+/-- *The Mayer–Vietoris sequence of two closed subschemes is short exact*:
+$`0 \longrightarrow \iota_* \mathcal{O}_{V(I \sqcap J)} \longrightarrow \iota_* \mathcal{O}_{V(I)} \boxplus \iota_* \mathcal{O}_{V(J)} \longrightarrow \iota_* \mathcal{O}_{V(I \sqcup J)} \longrightarrow 0`.
+-/
 theorem shortExact_mayerVietoris : (mayerVietoris I J).ShortExact where
   mono_f := mono_mayerVietoris_f I J
   epi_g := epi_mayerVietoris_g I J

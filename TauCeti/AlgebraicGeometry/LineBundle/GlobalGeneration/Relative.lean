@@ -8,56 +8,63 @@ module
 public import Mathlib.AlgebraicGeometry.Morphisms.QuasiSeparated
 public import TauCeti.AlgebraicGeometry.LineBundle.GlobalGeneration.Class
 import TauCeti.AlgebraicGeometry.LineBundle.GlobalGeneration.Pullback
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Relatively globally generated line bundles
 
-Let `f : X ⟶ S` be a morphism of schemes. A line-bundle class `a` on `X` is *relatively globally
-generated* for `f`, or `f`-globally generated, if for every affine open `V` of `S` its restriction
-to the open subscheme `f⁻¹ V` of `X` is globally generated. Over an affine open `V` the sections
-of `f_* L` are `Γ(f⁻¹ V, L)`, so global generation of `L` on `f⁻¹ V` makes the evaluation map
-`f^* f_* L ⟶ L` surjective over `f⁻¹ V`. For quasi-compact quasi-separated `f`, where relative
-global generation is local on the base, the definition is the usual affine-local form of the
-surjectivity of the evaluation map: it tests that map, not only the fibres of `f`. The definition
-follows the one of relative ampleness, `LineBundleClass.IsRelativelyAmple`. A positive
-power of a relatively globally generated class defines the relative morphism to a projective bundle
-over `S`, and relative semiampleness is the existence of such a power.
+Let $`f : X \longrightarrow S` be a morphism of schemes. A line-bundle class $`a` on $`X` is
+*relatively globally generated* for $`f`, or $`f`-globally generated, if for every affine open $`V`
+of $`S` its restriction to the open subscheme $`f^{-1} V` of $`X` is globally generated. Over an
+affine open $`V` the sections of $`f_* L` are $`\Gamma(f^{-1} V, L)`, so global generation of $`L`
+on $`f^{-1} V` makes the evaluation map $`f^* f_* L \longrightarrow L` surjective over $`f^{-1} V`.
+For quasi-compact quasi-separated $`f`, where relative global generation is local on the base, the
+definition is the usual affine-local form of the surjectivity of the evaluation map: it tests that
+map, not only the fibres of $`f`. The definition follows the one of relative ampleness,
+{name (scope := "TauCeti.AlgebraicGeometry.LineBundle.RelativelyAmple")}`TauCeti.AlgebraicGeometry.LineBundleClass.IsRelativelyAmple`.
+A positive power of a relatively globally generated class defines the relative morphism to a
+projective bundle over $`S`, and relative semiampleness is the existence of such a power.
 
 Relatively globally generated classes form a submonoid of the Picard group. Globally generated
-classes and pullbacks `f^* b` of classes on the base are relatively globally generated, and
-relative global generation is preserved by pullback along every morphism `g : X' ⟶ X`, for the
-composite `g ≫ f`. Over an affine base it is global generation. Every class is relatively
-globally generated for an affine morphism, in particular for the identity.
+classes and pullbacks $`f^* b` of classes on the base are relatively globally generated, and
+relative global generation is preserved by pullback along every morphism
+$`g : X' \longrightarrow X`, for the composite $`g \gg f`. Over an affine base it is global
+generation. Every class is relatively globally generated for an affine morphism, in particular for
+the identity.
 
-For quasi-compact quasi-separated `f`, relative global generation may be tested on a single affine
-open cover of the base, so it is local on the base. If `L` is generated near a point `x` over the
-basic open `D(r)` of an affine open `V` of `S`, then, since `f⁻¹ D(r)` is a basic open of the
-quasi-compact quasi-separated open `f⁻¹ V`, some section of `L` over `f⁻¹ V` does not vanish at `x`
-(`AlgebraicGeometry.Scheme.Modules.exists_mem_nonvanishingLocus_of_basicOpen`).
+For quasi-compact quasi-separated $`f`, relative global generation may be tested on a single affine
+open cover of the base, so it is local on the base. If $`L` is generated near a point $`x` over the
+basic open $`D(r)` of an affine open $`V` of $`S`, then, since $`f^{-1} D(r)` is a basic open of the
+quasi-compact quasi-separated open $`f^{-1} V`, some section of $`L` over $`f^{-1} V` does not
+vanish at $`x` ({name}`AlgebraicGeometry.Scheme.Modules.exists_mem_nonvanishingLocus_of_basicOpen`).
 
 ## Main definitions
 
-* `LineBundleClass.IsRelativelyGloballyGenerated f a`: the restriction
-  of `a` to the preimage under `f` of every affine open of the base is globally generated.
+* {forward_lean (ns := TauCeti.AlgebraicGeometry.LineBundleClass.IsRelativelyGloballyGenerated)}`LineBundleClass.IsRelativelyGloballyGenerated f a`:
+  the restriction of $`a` to the preimage under $`f` of every affine open of the base is globally
+  generated.
 
 ## Main results
 
-* `LineBundleClass.IsRelativelyGloballyGenerated.pullback`: relative
-  global generation is preserved by pullback along any morphism.
-* `LineBundleClass.isRelativelyGloballyGenerated_pullback`: pullbacks
-  of classes on the base are relatively globally generated.
-* `LineBundleClass.isRelativelyGloballyGenerated_iff_isGloballyGenerated`:
+* {forward (full := TauCeti.AlgebraicGeometry.LineBundleClass.IsRelativelyGloballyGenerated.pullback)}`LineBundleClass.IsRelativelyGloballyGenerated.pullback`:
+  relative global generation is preserved by pullback along any morphism.
+* {forward (full := TauCeti.AlgebraicGeometry.LineBundleClass.isRelativelyGloballyGenerated_pullback)}`LineBundleClass.isRelativelyGloballyGenerated_pullback`:
+  pullbacks of classes on the base are relatively globally generated.
+* {forward (full := TauCeti.AlgebraicGeometry.LineBundleClass.isRelativelyGloballyGenerated_iff_isGloballyGenerated)}`LineBundleClass.isRelativelyGloballyGenerated_iff_isGloballyGenerated`:
   over an affine base, relative global generation is global generation.
-* `LineBundleClass.isRelativelyGloballyGenerated_iff_of_iSup_eq_top_of_isAffineOpen`
-  and `LineBundleClass.isRelativelyGloballyGenerated_iff_of_iSup_eq_top`:
-  for quasi-compact quasi-separated `f`, relative global generation can be tested on one affine
+* {forward (full := TauCeti.AlgebraicGeometry.LineBundleClass.isRelativelyGloballyGenerated_iff_of_iSup_eq_top_of_isAffineOpen)}`LineBundleClass.isRelativelyGloballyGenerated_iff_of_iSup_eq_top_of_isAffineOpen`
+  and
+  {forward (full := TauCeti.AlgebraicGeometry.LineBundleClass.isRelativelyGloballyGenerated_iff_of_iSup_eq_top)}`LineBundleClass.isRelativelyGloballyGenerated_iff_of_iSup_eq_top`:
+  for quasi-compact quasi-separated $`f`, relative global generation can be tested on one affine
   open cover of the base, and is local on the base.
 
 ## References
 
-* R. Hartshorne, *Algebraic Geometry*, Chapter II, Section 5 for global generation and Section 7
+* R. Hartshorne, _Algebraic Geometry_, Chapter II, Section 5 for global generation and Section 7
   for relative notions.
-* A. Grothendieck, *EGA II*, Section 3.4.
+* A. Grothendieck, _EGA II_, Section 3.4.
 -/
 
 public section
@@ -72,11 +79,12 @@ variable {X Y S : Scheme.{u}}
 
 /-! ### Relative global generation -/
 
-/-- A line-bundle class `a` on `X` is **relatively globally generated** for a morphism
-`f : X ⟶ S`, or `f`-globally generated, if for every affine open `V` of `S` the restriction of `a`
-to the open subscheme `f⁻¹ V` of `X` is globally generated. -/
+/-- A line-bundle class {lean}`a` on {lean}`X` is *relatively globally generated* for a morphism
+$`f : X \longrightarrow S`, or {lean}`f`-globally generated, if for every affine open $`V` of
+{lean}`S` the restriction of {lean}`a` to the open subscheme $`f^{-1} V` of {lean}`X` is globally
+generated. -/
 structure IsRelativelyGloballyGenerated (f : X ⟶ S) (a : LineBundleClass X) : Prop where
-  /-- The restriction of `a` to the preimage of every affine open of the base is globally
+  /-- The restriction of {lean}`a` to the preimage of every affine open of the base is globally
   generated. -/
   isGloballyGenerated_pullback (V : S.Opens) (hV : IsAffineOpen V) :
     (pullback (f ⁻¹ᵁ V).ι a).IsGloballyGenerated
@@ -116,8 +124,8 @@ theorem IsRelativelyGloballyGenerated.pow {f : X ⟶ S} {a : LineBundleClass X}
     rw [pullback_pow]
     exact (ha.isGloballyGenerated_pullback V hV).pow n
 
-/-- The **relatively globally generated classes** for `f : X ⟶ S`, a submonoid of the Picard
-group of `X`. -/
+/-- The *relatively globally generated classes* for $`f : X \longrightarrow S`, a submonoid of the
+Picard group of {lean}`X`. -/
 def relativelyGloballyGeneratedClasses (f : X ⟶ S) : Submonoid (LineBundleClass X) where
   carrier := {a | a.IsRelativelyGloballyGenerated f}
   one_mem' := isRelativelyGloballyGenerated_one f
@@ -130,9 +138,9 @@ theorem mem_relativelyGloballyGeneratedClasses {f : X ⟶ S} {a : LineBundleClas
     a ∈ relativelyGloballyGeneratedClasses f ↔ a.IsRelativelyGloballyGenerated f :=
   Iff.rfl
 
-/-- **Relative global generation is preserved by pullback.** If `a` is relatively globally
-generated for `f : X ⟶ S`, then for every morphism `g : Y ⟶ X` the pullback of `a` is relatively
-globally generated for `g ≫ f`. -/
+/-- *Relative global generation is preserved by pullback.* If {lean}`a` is relatively globally
+generated for $`f : X \longrightarrow S`, then for every morphism $`g : Y \longrightarrow X` the
+pullback of {lean}`a` is relatively globally generated for $`g \gg f`. -/
 theorem IsRelativelyGloballyGenerated.pullback {f : X ⟶ S} {a : LineBundleClass X}
     (h : a.IsRelativelyGloballyGenerated f) (g : Y ⟶ X) :
     (LineBundleClass.pullback g a).IsRelativelyGloballyGenerated (g ≫ f) where
@@ -142,9 +150,9 @@ theorem IsRelativelyGloballyGenerated.pullback {f : X ⟶ S} {a : LineBundleClas
     -- `(g ≫ f) ⁻¹ᵁ V` is `g ⁻¹ᵁ f ⁻¹ᵁ V` by definition (`Scheme.Hom.comp_preimage`)
     exact h'
 
-/-- **Pullbacks from the base are relatively globally generated**: for every class `b` on `S`,
-`f^* b` is relatively globally generated for `f`, since `b` is globally generated on every affine
-open of `S`. -/
+/-- *Pullbacks from the base are relatively globally generated*: for every class {lean}`b` on
+{lean}`S`, $`f^* b` is relatively globally generated for {lean}`f`, since {lean}`b` is globally
+generated on every affine open of {lean}`S`. -/
 theorem isRelativelyGloballyGenerated_pullback (f : X ⟶ S) (b : LineBundleClass S) :
     (pullback f b).IsRelativelyGloballyGenerated f where
   isGloballyGenerated_pullback V hV := by
@@ -152,7 +160,7 @@ theorem isRelativelyGloballyGenerated_pullback (f : X ⟶ S) (b : LineBundleClas
     rw [pullback_comp, ← morphismRestrict_ι, ← pullback_comp]
     exact (isGloballyGenerated_of_isAffine _).pullback _
 
-/-- **Every class is relatively globally generated for an affine morphism**, for instance the
+/-- *Every class is relatively globally generated for an affine morphism*, for instance the
 identity: the preimage of an affine open is affine, and every class on an affine scheme is globally
 generated. -/
 theorem isRelativelyGloballyGenerated_of_isAffineHom (f : X ⟶ S) [IsAffineHom f]
@@ -161,7 +169,7 @@ theorem isRelativelyGloballyGenerated_of_isAffineHom (f : X ⟶ S) [IsAffineHom 
     have : IsAffine (f ⁻¹ᵁ V) := hV.preimage f
     isGloballyGenerated_of_isAffine _
 
-/-- **Over an affine base, relative global generation is global generation.** -/
+/-- *Over an affine base, relative global generation is global generation.* -/
 theorem isRelativelyGloballyGenerated_iff_isGloballyGenerated [IsAffine S] (f : X ⟶ S)
     (a : LineBundleClass X) : a.IsRelativelyGloballyGenerated f ↔ a.IsGloballyGenerated := by
   refine ⟨fun h ↦ ?_, fun h ↦ h.isRelativelyGloballyGenerated f⟩
@@ -172,18 +180,21 @@ theorem isRelativelyGloballyGenerated_iff_isGloballyGenerated [IsAffine S] (f : 
 
 /-! ### Locality on the base -/
 
-/-- Over an open `U` of the base, the preimage under `f ∣_ U` of an open `V` of `U` is the preimage
-under `f` of the image of `V`; so the restriction of `a` to `f⁻¹ U`, further restricted to
-`(f ∣_ U)⁻¹ V`, is globally generated exactly when `a` is globally generated on `f⁻¹ (U.ι V)`. -/
+/-- Over an open {lean}`U` of the base, the preimage under {lean}`f ∣_ U` of an open {lean}`V` of
+{lean}`U` is the preimage under {lean}`f` of the image of {lean}`V`; so the restriction of {lean}`a`
+to $`f^{-1} U`, further restricted to $`(f|_U)^{-1} V`, is globally generated exactly when {lean}`a`
+is globally generated on $`f^{-1}(\iota_U(V))`. -/
 private theorem isGloballyGenerated_pullback_morphismRestrict_preimage_ι_iff {f : X ⟶ S}
     {a : LineBundleClass X} (U : S.Opens) (V : U.toScheme.Opens) :
     (pullback ((f ∣_ U) ⁻¹ᵁ V).ι (pullback (f ⁻¹ᵁ U).ι a)).IsGloballyGenerated ↔
       (pullback (f ⁻¹ᵁ (U.ι ''ᵁ V)).ι a).IsGloballyGenerated := by
   rw [isGloballyGenerated_pullback_ι_pullback_ι_iff, image_morphismRestrict_preimage]
 
-/-- **Relative global generation restricts to open subschemes of the base.** If `a` is relatively
-globally generated for `f`, then for every open `U` of `S` the restriction of `a` to `f⁻¹ U` is
-relatively globally generated for `f ∣_ U : f⁻¹ U ⟶ U`. -/
+/-- *Relative global generation restricts to open subschemes of the base.* If {lean}`a` is
+relatively globally generated for {lean}`f`, then for every open {lean}`U` of {lean}`S` the
+restriction of {lean}`a` to $`f^{-1} U` is relatively globally generated for
+$`f|_U : f^{-1} U \longrightarrow U`.
+-/
 theorem IsRelativelyGloballyGenerated.morphismRestrict {f : X ⟶ S} {a : LineBundleClass X}
     (h : a.IsRelativelyGloballyGenerated f) (U : S.Opens) :
     (LineBundleClass.pullback (f ⁻¹ᵁ U).ι a).IsRelativelyGloballyGenerated (f ∣_ U) where
@@ -191,10 +202,10 @@ theorem IsRelativelyGloballyGenerated.morphismRestrict {f : X ⟶ S} {a : LineBu
     (isGloballyGenerated_pullback_morphismRestrict_preimage_ι_iff U V).mpr
       (h.isGloballyGenerated_pullback _ (hV.image_of_isOpenImmersion U.ι))
 
-/-- **Relative global generation can be checked on one affine open cover of the base**, for a
-quasi-compact quasi-separated morphism. If the affine opens `V i` cover `S`, then `a` is
-relatively globally generated for `f` exactly when its restriction to every `f⁻¹ (V i)` is
-globally generated. -/
+/-- *Relative global generation can be checked on one affine open cover of the base*, for a
+quasi-compact quasi-separated morphism. If the affine opens $`V(i)` cover {lean}`S`, then {lean}`a`
+is relatively globally generated for {lean}`f` exactly when its restriction to every $`f^{-1}(V(i))`
+is globally generated. -/
 theorem isRelativelyGloballyGenerated_iff_of_iSup_eq_top_of_isAffineOpen {f : X ⟶ S}
     [QuasiCompact f] [QuasiSeparated f] {a : LineBundleClass X} {ι : Type*} (V : ι → S.Opens)
     (hV : ⨆ i, V i = ⊤) (hVa : ∀ i, IsAffineOpen (V i)) :
@@ -225,10 +236,10 @@ theorem isRelativelyGloballyGenerated_iff_of_iSup_eq_top_of_isAffineOpen {f : X 
     rw [Scheme.Modules.nonvanishingLocus_map]
     exact ⟨he.le (Scheme.Modules.nonvanishingLocus_le t ht), ht⟩
 
-/-- **Relative global generation is local on the base**, for a quasi-compact quasi-separated
-morphism. If the opens `U i` cover `S`, then `a` is relatively globally generated for `f` exactly
-when, for every `i`, its restriction to `f⁻¹ (U i)` is relatively globally generated for
-`f ∣_ U i : f⁻¹ (U i) ⟶ U i`. -/
+/-- *Relative global generation is local on the base*, for a quasi-compact quasi-separated morphism.
+If the opens $`U(i)` cover {lean}`S`, then {lean}`a` is relatively globally generated for {lean}`f`
+exactly when, for every $`i`, its restriction to $`f^{-1}(U(i))` is relatively globally generated
+for $`f|_{U(i)} : f^{-1}(U(i)) \longrightarrow U(i)`. -/
 theorem isRelativelyGloballyGenerated_iff_of_iSup_eq_top {f : X ⟶ S} [QuasiCompact f]
     [QuasiSeparated f] {a : LineBundleClass X} {ι : Type*} (U : ι → S.Opens)
     (hU : ⨆ i, U i = ⊤) :

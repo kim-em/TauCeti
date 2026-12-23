@@ -20,38 +20,47 @@ import TauCeti.AlgebraicGeometry.Modules.Pullback.InternalHom.Coherence
 import TauCeti.AlgebraicGeometry.VectorBundle.InternalHom.Pullback
 import TauCeti.CategoryTheory.Monoidal.InvertibleObject
 import TauCeti.Topology.Sets.Closeds
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Base ideals of sections of a line bundle
 
-A section of a line bundle has a zero scheme whose ideal sheaf is the image of evaluation at
-the section on the dual bundle (`InvertibleSheaf.evaluationEquiv`). The zero scheme is unchanged
-by transport along a line-bundle isomorphism (`InvertibleSheaf.zeroIdealSheaf_hom_app`) and by
-multiplication by a global unit
-(`InvertibleSheaf.zeroIdealSheaf_units_smul`). On an integral scheme, two sections have the
-same zero scheme exactly when they differ by a global unit
-(`InvertibleSheaf.zeroIdealSheaf_eq_zeroIdealSheaf_iff`). The base ideal of a family of sections
-is the sum of their zero ideals. It defines the scheme-theoretic base locus used as the centre
-of a blowup resolving a linear system.
+A section of a line bundle has a zero scheme whose ideal sheaf is the image of evaluation at the
+section on the dual bundle
+({name (full := TauCeti.AlgebraicGeometry.InvertibleSheaf.evaluationEquiv)}`InvertibleSheaf.evaluationEquiv`).
+The zero scheme is unchanged by transport along a line-bundle isomorphism
+({forward (full := TauCeti.AlgebraicGeometry.InvertibleSheaf.zeroIdealSheaf_hom_app)}`InvertibleSheaf.zeroIdealSheaf_hom_app`)
+and by multiplication by a global unit
+({forward (full := TauCeti.AlgebraicGeometry.InvertibleSheaf.zeroIdealSheaf_units_smul)}`InvertibleSheaf.zeroIdealSheaf_units_smul`).
+On an integral scheme, two sections have the same zero scheme exactly when they differ by a global
+unit
+({forward (full := TauCeti.AlgebraicGeometry.InvertibleSheaf.zeroIdealSheaf_eq_zeroIdealSheaf_iff)}`InvertibleSheaf.zeroIdealSheaf_eq_zeroIdealSheaf_iff`).
+The base ideal of a family of sections is the sum of their zero ideals. It defines the
+scheme-theoretic base locus used as the centre of a blowup resolving a linear system.
 
-More generally, a morphism `ev : F ⟶ L` from a quasicoherent module pairs with the dual line
-bundle to a functional `F ⊗ L∨ ⟶ 𝒪_X` (`InvertibleSheaf.dualEvaluation`). The morphism `ev`
-factors through `J ⊗ L`, where `J` is the image ideal of this functional, by an epimorphism
-(`InvertibleSheaf.toImageIdealSheafTensor`). For the evaluation of a family of sections on the
-free module, `J` is the base ideal of the family.
-For a map of line bundles, `InvertibleSheaf.comap_imageIdealSheaf_twistedToUnit` computes this
-image ideal after pullback.
+More generally, a morphism $`ev : F \longrightarrow L` from a quasicoherent module pairs with the
+dual line bundle to a functional $`F \otimes L\lor \longrightarrow \mathcal{O}_X`
+({forward (full := TauCeti.AlgebraicGeometry.InvertibleSheaf.dualEvaluation)}`InvertibleSheaf.dualEvaluation`).
+The morphism $`ev` factors through $`J \otimes L`, where $`J` is the image ideal of this functional,
+by an epimorphism
+({forward (full := TauCeti.AlgebraicGeometry.InvertibleSheaf.toImageIdealSheafTensor)}`InvertibleSheaf.toImageIdealSheafTensor`).
+For the evaluation of a family of sections on the free module, $`J` is the base ideal of the family.
+For a map of line bundles,
+{forward (full := TauCeti.AlgebraicGeometry.InvertibleSheaf.comap_imageIdealSheaf_twistedToUnit)}`InvertibleSheaf.comap_imageIdealSheaf_twistedToUnit`
+computes this image ideal after pullback.
 
 ## References
 
 * The zero ideal and its comparison up to global units follow the construction and
-  `zeroDivisor_eq_iff_exists_smul` in
-  `QPainleve/AlgebraicGeometry/CartierDivisor/ZeroDivisor.lean`.
-* The pullback comparison is adapted from
-  `QPainleve/AlgebraicGeometry/VectorBundle/SectionZeroLocus.lean`, and the factorization through
-  the tensor product with the image ideal follows `exists_tensorLift_iff` in
-  `QPainleve/AlgebraicGeometry/IdealSheaf/Tensor/Product.lean`, all from
-  [QPainleve](https://github.com/q-painleve-lean/QPainleve) (Apache-2.0).
+  the source's lemma comparing zero divisors of sections that differ by a global unit in
+  the file QPainleve/AlgebraicGeometry/CartierDivisor/ZeroDivisor.lean.
+* The pullback comparison is adapted from the file
+  QPainleve/AlgebraicGeometry/VectorBundle/SectionZeroLocus.lean, and the factorization through the
+  tensor product with the image ideal follows the source's criterion for lifting through a tensor
+  product with an ideal in the file QPainleve/AlgebraicGeometry/IdealSheaf/Tensor/Product.lean, all
+  from [QPainleve](https://github.com/q-painleve-lean/QPainleve) (Apache-2.0).
 -/
 
 public noncomputable section
@@ -200,7 +209,7 @@ theorem zeroIdealSheaf_eq_bot_iff (s : Γ(L.obj, ⊤)) : L.zeroIdealSheaf s = �
   rw [zeroIdealSheaf_def, Hom.imageIdealSheaf_eq_bot_iff, ← L.evaluationEquiv_zero,
     Equiv.apply_eq_iff_eq]
 
-/-- The zero section cuts out the whole scheme, with ideal sheaf `⊥`. -/
+/-- The zero section cuts out the whole scheme, with ideal sheaf {lean}`(⊥ : X.IdealSheafData)`. -/
 @[simp]
 theorem zeroIdealSheaf_zero : L.zeroIdealSheaf 0 = ⊥ :=
   (L.zeroIdealSheaf_eq_bot_iff 0).2 rfl
@@ -294,13 +303,14 @@ section Evaluation
 
 variable {F G : X.Modules}
 
-/-- A morphism `ev : F ⟶ L` paired with the dual line bundle: the functional
-`F ⊗ L∨ ⟶ L ⊗ L∨ ⟶ 𝒪_X`. -/
+/-- A morphism $`ev : F \longrightarrow L` paired with the dual line bundle: the functional
+$`F \otimes L\lor \longrightarrow L \otimes L\lor \longrightarrow \mathcal{O}_X`. -/
 def dualEvaluation (ev : F ⟶ L.obj) :
     F ⊗ (ihom L.obj).obj (𝟙_ X.Modules) ⟶ 𝟙_ X.Modules :=
   ev ▷ (ihom L.obj).obj (𝟙_ X.Modules) ≫ (ihom.ev L.obj).app (𝟙_ X.Modules)
 
-/-- The pairing of `ev : F ⟶ L` with the dual line bundle is `ev ⊗ L∨` followed by evaluation. -/
+/-- The pairing of $`ev : F \longrightarrow L` with the dual line bundle is $`ev \otimes L\lor`
+followed by evaluation. -/
 @[reassoc]
 theorem dualEvaluation_def (ev : F ⟶ L.obj) :
     L.dualEvaluation ev =
@@ -342,16 +352,17 @@ theorem imageIdealSheaf_dualEvaluation_eq_top_iff (ev : F ⟶ L.obj) :
   rw [Hom.imageIdealSheaf_eq_top_iff, dualEvaluation, he, epi_comp_iff_of_isIso _ e.hom]
   exact ⟨fun h ↦ T.functor.epi_of_epi_map h, fun _ ↦ T.functor.map_epi ev⟩
 
-/-- A morphism `ev : F ⟶ L` factors through `J ⊗ L`, where `J` is the image ideal of its pairing
-with the dual line bundle (`toImageIdealSheafTensor_comp`). It corresponds to the factorization
-of the pairing through `J` under `tensorRightHomEquivOfIso`. -/
+/-- A morphism $`ev : F \longrightarrow L` factors through $`J \otimes L`, where $`J` is the image
+ideal of its pairing with the dual line bundle ({forward}`toImageIdealSheafTensor_comp`). It
+corresponds to the factorization of the pairing through $`J` under {name}`tensorRightHomEquivOfIso`.
+-/
 def toImageIdealSheafTensor (ev : F ⟶ L.obj) :
     F ⟶ (L.dualEvaluation ev).imageIdealSheaf.sheaf ⊗ L.obj :=
   (tensorRightHomEquivOfIso (β_ _ L.obj ≪≫ L.evaluationDualIsoSheaf) L.evaluationDualIsoSheaf F
     _).symm (L.dualEvaluation ev).toImageIdealSheaf
 
-/-- Pairing the factorization of `ev` through `J ⊗ L` with the dual line bundle gives the
-factorization of the pairing of `ev` through its image ideal. -/
+/-- Pairing the factorization of {lean}`ev` through $`J \otimes L` with the dual line bundle gives
+the factorization of the pairing of {lean}`ev` through its image ideal. -/
 private theorem toImageIdealSheafTensor_whiskerRight (ev : F ⟶ L.obj) :
     L.toImageIdealSheafTensor ev ▷ (ihom L.obj).obj (𝟙_ X.Modules) ≫ (α_ _ L.obj _).hom ≫
         _ ◁ L.evaluationDualIsoSheaf.hom ≫ (ρ_ _).hom =
@@ -360,7 +371,8 @@ private theorem toImageIdealSheafTensor_whiskerRight (ev : F ⟶ L.obj) :
     ((tensorRightHomEquivOfIso (β_ _ L.obj ≪≫ L.evaluationDualIsoSheaf)
       L.evaluationDualIsoSheaf F _).apply_symm_apply _)
 
-/-- The factorization of `ev` through `J ⊗ L`, followed by the inclusion `J ⊗ L ⟶ L`, is `ev`. -/
+/-- The factorization of {lean}`ev` through $`J \otimes L`, followed by the inclusion
+$`J \otimes L \longrightarrow L`, is {lean}`ev`. -/
 @[reassoc (attr := simp)]
 theorem toImageIdealSheafTensor_comp (ev : F ⟶ L.obj) :
     L.toImageIdealSheafTensor ev ≫
@@ -392,7 +404,7 @@ theorem toImageIdealSheafTensor_comp (ev : F ⟶ L.obj) :
     rw [tensorRightHomEquivOfIso_apply, tensorRightHomEquivOfIso_apply, h₁, h₂]
   rw [← Category.assoc, h, Category.assoc, Iso.inv_hom_id, Category.comp_id]
 
-/-- The factorization of `ev` through `J ⊗ L` is an epimorphism. -/
+/-- The factorization of {lean}`ev` through $`J \otimes L` is an epimorphism. -/
 instance epi_toImageIdealSheafTensor (ev : F ⟶ L.obj) : Epi (L.toImageIdealSheafTensor ev) := by
   let D := (ihom L.obj).obj (𝟙_ X.Modules)
   let e : L.obj ⊗ D ≅ 𝟙_ X.Modules := L.evaluationDualIsoSheaf

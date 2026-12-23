@@ -9,15 +9,21 @@ public import TauCeti.AlgebraicGeometry.IdealSheaf.Conductor.Basic
 public import TauCeti.AlgebraicGeometry.IdealSheaf.SubschemeMap
 
 import TauCeti.AlgebraicGeometry.IdealSheaf.Affine
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The canonical map between conductor subschemes
 
-Let `f : X ⟶ Y` be a finite morphism of schemes with conductor ideal sheaf `I = f.conductor` on
-`Y`, and let `J = I.comap f` be its inverse image on `X`. The closed subschemes `C = V(I)` of `Y`
-and `D = V(J)` of `X` are the **conductor subschemes** of `f`, and `f` restricts to the
-**conductor map** `f.conductorSubschemeMap : D ⟶ C`. Together with `f` and the two closed
-immersions it forms the cartesian square
+Let $`f : X \longrightarrow Y` be a finite morphism of schemes with conductor ideal sheaf $`I` =
+{name}`AlgebraicGeometry.Scheme.Hom.conductor` of $`f` on $`Y`, and let $`J` =
+{name}`AlgebraicGeometry.Scheme.IdealSheafData.comap` of $`I` along $`f` be its inverse image on
+$`X`. The closed subschemes $`C = V(I)` of $`Y` and $`D = V(J)` of $`X` are the *conductor
+subschemes* of $`f`, and $`f` restricts to the *conductor map*
+{forward}`AlgebraicGeometry.Scheme.Hom.conductorSubschemeMap` of $`f`, a morphism
+$`D \longrightarrow C`. Together with $`f` and the two closed immersions it forms the cartesian
+square
 
 ```
 D ──→ X
@@ -26,45 +32,47 @@ D ──→ X
 C ──→ Y
 ```
 
-(`AlgebraicGeometry.Scheme.Hom.isPullback_conductorSubschemeMap`), so the conductor map is finite.
-For the normalization of a reduced curve this is the map from the conductor subscheme of the
+({forward}`AlgebraicGeometry.Scheme.Hom.isPullback_conductorSubschemeMap`), so the conductor map is
+finite. For the normalization of a reduced curve this is the map from the conductor subscheme of the
 normalization to the conductor subscheme of the curve, along which the curve is recovered from its
 normalization by pinching.
 
-Over an affine open `U` of `Y`, put `A = Γ(Y, U)`, `B = Γ(X, f⁻¹ U)` and `f_U : A → B`. The ideal
-`J(f⁻¹ U)` is exactly the ambient conductor `K = c(f_U(A), B)` of the image of `A`, the largest
-ideal of `B` contained in `f_U(A)`, and not just an ideal with the same radical
-(`AlgebraicGeometry.Scheme.Hom.ideal_comap_conductor`). Under the identifications
-`Γ(C, U) ≅ A ⧸ I(U)` and `Γ(D, f⁻¹ U) ≅ B ⧸ K`, the conductor map is the map `A ⧸ I(U) → B ⧸ K`
-induced by `f_U` (`AlgebraicGeometry.Scheme.Hom.conductorSubschemeMap_appLE`).
+Over an affine open $`U` of $`Y`, put $`A = \Gamma(Y, U)`, $`B = \Gamma(X, f^{-1} U)` and
+$`f_U : A \to B`. The ideal $`J(f^{-1} U)` is exactly the ambient conductor $`K = c(f_U(A), B)` of
+the image of $`A`, the largest ideal of $`B` contained in $`f_U(A)`, and not just an ideal with the
+same radical ({forward}`AlgebraicGeometry.Scheme.Hom.ideal_comap_conductor`). Under the
+identifications $`\Gamma(C, U) \cong A / I(U)` and $`\Gamma(D, f^{-1} U) \cong B / K`, the conductor
+map is the map $`A / I(U) \to B / K` induced by $`f_U`
+({forward}`AlgebraicGeometry.Scheme.Hom.conductorSubschemeMap_appLE`).
 
 No reducedness, Noetherian, birationality or schematic dominance hypothesis is needed.
 
 ## Main definitions
 
-* `AlgebraicGeometry.Scheme.Hom.conductorSubschemeMap f`: the conductor map `V(f.conductor.comap f)
-  ⟶ V(f.conductor)` of a finite morphism `f`.
-* `AlgebraicGeometry.Scheme.Hom.conductorComapObjIso f U`: the sections of the source conductor
-  subscheme over `f⁻¹ U` are `Γ(X, f⁻¹ U)` modulo the ambient conductor.
+* {forward}`AlgebraicGeometry.Scheme.Hom.conductorSubschemeMap` $`f`: the conductor map
+  $`V(\operatorname{comap}_f(\operatorname{conductor}(f))) \longrightarrow V(\operatorname{conductor}(f))`
+  of a finite morphism $`f`.
+* {forward}`AlgebraicGeometry.Scheme.Hom.conductorComapObjIso` $`f` $`U`: the sections of the source
+  conductor subscheme over $`f^{-1} U` are $`\Gamma(X, f^{-1} U)` modulo the ambient conductor.
 
 ## Main results
 
-* `AlgebraicGeometry.Scheme.Hom.isPullback_conductorSubschemeMap`: the conductor square is
+* {forward}`AlgebraicGeometry.Scheme.Hom.isPullback_conductorSubschemeMap`: the conductor square is
   cartesian.
-* `AlgebraicGeometry.Scheme.Hom.ideal_comap_conductor`: the source conductor ideal over `f⁻¹ U`
-  is the ambient conductor of the image of `Γ(Y, U)`.
-* `AlgebraicGeometry.Scheme.Hom.map_conductor_ideal`: the target conductor ideal extends to the
-  ambient conductor.
-* `AlgebraicGeometry.Scheme.Hom.conductorSubschemeMap_appLE`: on affine charts the conductor map is
-  the induced map of quotient rings.
-* `AlgebraicGeometry.Scheme.Hom.isIso_conductorSubschemeMap_iff_of_conductor_eq_bot`: when the
-  conductor is zero, the conductor map is an isomorphism exactly when `f` is.
+* {forward}`AlgebraicGeometry.Scheme.Hom.ideal_comap_conductor`: the source conductor ideal over
+  $`f^{-1} U` is the ambient conductor of the image of $`\Gamma(Y, U)`.
+* {forward}`AlgebraicGeometry.Scheme.Hom.map_conductor_ideal`: the target conductor ideal extends to
+  the ambient conductor.
+* {forward}`AlgebraicGeometry.Scheme.Hom.conductorSubschemeMap_appLE`: on affine charts the
+  conductor map is the induced map of quotient rings.
+* {forward}`AlgebraicGeometry.Scheme.Hom.isIso_conductorSubschemeMap_iff_of_conductor_eq_bot`: when
+  the conductor is zero, the conductor map is an isomorphism exactly when $`f` is.
 
 ## References
 
-* D. Ferrand, *Conducteur, descente et pincement*, Bull. Soc. Math. France 131 (2003),
+* D. Ferrand, _Conducteur, descente et pincement_, Bull. Soc. Math. France 131 (2003),
   Introduction and Théorème 5.1.
-* J. Witaszek, *Relative semiampleness in mixed characteristic*, Definition 2.27.
+* J. Witaszek, _Relative semiampleness in mixed characteristic_, Definition 2.27.
 * [Stacks Project, Lemma 0C6L](https://stacks.math.columbia.edu/tag/0C6L).
 -/
 
@@ -82,41 +90,43 @@ variable {X Y : Scheme.{u}} (f : X ⟶ Y) [IsFinite f]
 
 section Ideal
 
-/-- The image of the conductor ideal over an affine open `U` under the section map of `f` is the
-ambient conductor of the image of `Γ(Y, U)` in `Γ(X, f⁻¹ U)`, as a set. -/
+/-- The image of the conductor ideal over an affine open {lean}`U` under the section map of
+{lean}`f` is the ambient conductor of the image of $`\Gamma(Y, U)` in $`\Gamma(X, f^{-1} U)`, as a
+set. -/
 theorem image_conductor_ideal (U : Y.affineOpens) :
     (f.app U).hom '' f.conductor.ideal U = (f.app U).hom.range.conductor := by
   let := (f.app U).hom.toAlgebra
   rw [conductor_ideal]
   exact TauCeti.Algebra.image_conductor
 
-/-- Extending the conductor ideal over an affine open `U` along the section map of `f` gives the
-ambient conductor of the image of `Γ(Y, U)` in `Γ(X, f⁻¹ U)`. -/
+/-- Extending the conductor ideal over an affine open {lean}`U` along the section map of {lean}`f`
+gives the ambient conductor of the image of $`\Gamma(Y, U)` in $`\Gamma(X, f^{-1} U)`. -/
 theorem map_conductor_ideal (U : Y.affineOpens) :
     (f.conductor.ideal U).map (f.app U).hom = (f.app U).hom.range.conductor := by
   let := (f.app U).hom.toAlgebra
   rw [conductor_ideal]
   exact TauCeti.Algebra.map_conductor
 
-/-- **The source conductor ideal.** Over the inverse image of an affine open `U`, the inverse image
-of the conductor ideal sheaf of `f` is the ambient conductor of the image of `Γ(Y, U)` in
-`Γ(X, f⁻¹ U)`: the largest ideal of `Γ(X, f⁻¹ U)` contained in that image. -/
+/-- *The source conductor ideal.* Over the inverse image of an affine open {lean}`U`, the inverse
+image of the conductor ideal sheaf of {lean}`f` is the ambient conductor of the image of
+$`\Gamma(Y, U)` in $`\Gamma(X, f^{-1} U)`: the largest ideal of $`\Gamma(X, f^{-1} U)` contained in
+that image. -/
 theorem ideal_comap_conductor (U : Y.affineOpens) :
     (f.conductor.comap f).ideal ⟨f ⁻¹ᵁ U, U.property.preimage f⟩ =
       (f.app U).hom.range.conductor := by
   rw [f.conductor.ideal_comap_of_le f U ⟨f ⁻¹ᵁ U, U.property.preimage f⟩ le_rfl,
     Scheme.Hom.appLE_eq_app, map_conductor_ideal]
 
-/-- The section map of `f` over an affine open `U` carries the conductor ideal into the ambient
-conductor of its image. -/
+/-- The section map of {lean}`f` over an affine open {lean}`U` carries the conductor ideal into the
+ambient conductor of its image. -/
 theorem conductor_ideal_le_comap (U : Y.affineOpens) :
     f.conductor.ideal U ≤ (f.app U).hom.range.conductor.comap (f.app U).hom := by
   simpa [ideal_comap_conductor, Scheme.Hom.appLE_eq_app] using
     Scheme.IdealSheafData.ideal_le_comap_ideal_of_le_map (f.conductor.le_map_comap f) U
       ⟨f ⁻¹ᵁ U, U.property.preimage f⟩ le_rfl
 
-/-- A section `b` over `f⁻¹ U` lies in the source conductor ideal exactly when `b * c` lies in the
-image of `Γ(Y, U)` for every section `c` over `f⁻¹ U`. -/
+/-- A section {lean}`b` over $`f^{-1} U` lies in the source conductor ideal exactly when
+$`b \cdot c` lies in the image of $`\Gamma(Y, U)` for every section $`c` over $`f^{-1} U`. -/
 theorem mem_ideal_comap_conductor_iff {U : Y.affineOpens} {b : Γ(X, f ⁻¹ᵁ U)} :
     b ∈ (f.conductor.comap f).ideal ⟨f ⁻¹ᵁ U, U.property.preimage f⟩ ↔
       ∀ c : Γ(X, f ⁻¹ᵁ U), ∃ a : Γ(Y, U), f.app U a = b * c := by
@@ -124,38 +134,38 @@ theorem mem_ideal_comap_conductor_iff {U : Y.affineOpens} {b : Γ(X, f ⁻¹ᵁ 
 
 end Ideal
 
-/-- The **conductor map** of a finite morphism `f : X ⟶ Y`: the restriction of `f` to the closed
-subscheme of `X` cut out by the inverse image of the conductor of `f`, landing in the conductor
-closed subscheme of `Y`. -/
+/-- The *conductor map* of a finite morphism $`f : X \longrightarrow Y`: the restriction of
+{lean}`f` to the closed subscheme of {lean}`X` cut out by the inverse image of the conductor of
+{lean}`f`, landing in the conductor closed subscheme of {lean}`Y`. -/
 def conductorSubschemeMap : (f.conductor.comap f).subscheme ⟶ f.conductor.subscheme :=
   Scheme.IdealSheafData.subschemeMap _ _ f (f.conductor.le_map_comap f)
 
-/-- The conductor map is the map of closed subschemes induced by `f`. -/
+/-- The conductor map is the map of closed subschemes induced by {lean}`f`. -/
 theorem conductorSubschemeMap_eq_subschemeMap :
     f.conductorSubschemeMap =
       Scheme.IdealSheafData.subschemeMap _ _ f (f.conductor.le_map_comap f) :=
   (rfl)
 
 /-- The conductor map followed by the target conductor inclusion is the source conductor inclusion
-followed by `f`. -/
+followed by {lean}`f`. -/
 @[reassoc (attr := simp)]
 theorem conductorSubschemeMap_subschemeι :
     f.conductorSubschemeMap ≫ f.conductor.subschemeι = (f.conductor.comap f).subschemeι ≫ f :=
   Scheme.IdealSheafData.subschemeMap_subschemeι _ _ _ _
 
-/-- **The conductor square is cartesian.** The source conductor subscheme is the fibre product of
-`f` with the target conductor subscheme. -/
+/-- *The conductor square is cartesian.* The source conductor subscheme is the fibre product of
+{lean}`f` with the target conductor subscheme. -/
 theorem isPullback_conductorSubschemeMap :
     IsPullback (f.conductor.comap f).subschemeι f.conductorSubschemeMap f
       f.conductor.subschemeι :=
   f.conductor.isPullback_comap_subschemeι f
 
-/-- The conductor map is finite, being a base change of `f`. -/
+/-- The conductor map is finite, being a base change of {lean}`f`. -/
 instance : IsFinite f.conductorSubschemeMap :=
   MorphismProperty.of_isPullback (P := @IsFinite) f.isPullback_conductorSubschemeMap ‹_›
 
-/-- The conductor map is the only morphism between the conductor subschemes compatible with `f`
-and the closed immersions. -/
+/-- The conductor map is the only morphism between the conductor subschemes compatible with
+{lean}`f` and the closed immersions. -/
 theorem eq_conductorSubschemeMap
     {g : (f.conductor.comap f).subscheme ⟶ f.conductor.subscheme}
     (hg : g ≫ f.conductor.subschemeι = (f.conductor.comap f).subschemeι ≫ f) :
@@ -163,15 +173,15 @@ theorem eq_conductorSubschemeMap
   rw [← cancel_mono f.conductor.subschemeι, hg, conductorSubschemeMap_subschemeι]
 
 /-- The inverse image under the conductor map of the part of the target conductor subscheme over
-an open `U` is the part of the source conductor subscheme over `f⁻¹ U`. -/
+an open {lean}`U` is the part of the source conductor subscheme over $`f^{-1} U`. -/
 theorem preimage_conductorSubschemeMap (U : Y.Opens) :
     f.conductorSubschemeMap ⁻¹ᵁ (f.conductor.subschemeι ⁻¹ᵁ U) =
       (f.conductor.comap f).subschemeι ⁻¹ᵁ (f ⁻¹ᵁ U) :=
   Scheme.IdealSheafData.preimage_subschemeMap _ U
 
-/-- On sections over an open `U` of `Y`, restricting to the target conductor subscheme and then
-applying the conductor map agrees with applying `f` and then restricting to the source conductor
-subscheme. -/
+/-- On sections over an open {lean}`U` of {lean}`Y`, restricting to the target conductor subscheme
+and then applying the conductor map agrees with applying {lean}`f` and then restricting to the
+source conductor subscheme. -/
 @[reassoc]
 theorem subschemeι_app_conductorSubschemeMap_appLE (U : Y.Opens) :
     f.conductor.subschemeι.app U ≫ f.conductorSubschemeMap.appLE (f.conductor.subschemeι ⁻¹ᵁ U)
@@ -185,16 +195,17 @@ section Chart
 
 variable (U : Y.affineOpens)
 
-/-- Over the inverse image of an affine open `U`, the sections of the source conductor subscheme
-are `Γ(X, f⁻¹ U)` modulo the ambient conductor of the image of `Γ(Y, U)`. -/
+/-- Over the inverse image of an affine open {lean}`U`, the sections of the source conductor
+subscheme are $`\Gamma(X, f^{-1} U)` modulo the ambient conductor of the image of $`\Gamma(Y, U)`.
+-/
 def conductorComapObjIso :
     Γ((f.conductor.comap f).subscheme, (f.conductor.comap f).subschemeι ⁻¹ᵁ (f ⁻¹ᵁ U)) ≅
       CommRingCat.of (Γ(X, f ⁻¹ᵁ U) ⧸ (f.app U).hom.range.conductor) :=
   (f.conductor.comap f).subschemeObjIso ⟨f ⁻¹ᵁ U, U.property.preimage f⟩ ≪≫
     (Ideal.quotEquivOfEq (f.ideal_comap_conductor U)).toCommRingCatIso
 
-/-- Restricting a section over `f⁻¹ U` to the source conductor subscheme and reading it in the
-chart `conductorComapObjIso` gives its class modulo the ambient conductor. -/
+/-- Restricting a section over $`f^{-1} U` to the source conductor subscheme and reading it in the
+chart {name}`conductorComapObjIso` gives its class modulo the ambient conductor. -/
 @[reassoc (attr := simp)]
 theorem subschemeι_app_conductorComapObjIso_hom :
     (f.conductor.comap f).subschemeι.app (f ⁻¹ᵁ U) ≫ (f.conductorComapObjIso U).hom =
@@ -205,10 +216,11 @@ theorem subschemeι_app_conductorComapObjIso_hom :
   ext b
   exact Ideal.quotEquivOfEq_mk (f.ideal_comap_conductor U) b
 
-/-- **The conductor map on affine charts.** Over an affine open `U`, under the identifications
-`Γ(V(f.conductor), U) ≅ Γ(Y, U) ⧸ f.conductor(U)` and `conductorComapObjIso`, the conductor map is
-the map `Γ(Y, U) ⧸ f.conductor(U) → Γ(X, f⁻¹ U) ⧸ K` induced by the section map of `f`, where `K`
-is the ambient conductor of its image. -/
+/-- *The conductor map on affine charts.* Over an affine open {lean}`U`, under the identifications
+$`\Gamma(V(\operatorname{conductor}(f)), U) \cong \Gamma(Y, U) / \operatorname{conductor}(f)(U)` and
+{name}`conductorComapObjIso`, the conductor map is the map
+$`\Gamma(Y, U) / \operatorname{conductor}(f)(U) \to \Gamma(X, f^{-1} U) / K` induced by the section
+map of {lean}`f`, where $`K` is the ambient conductor of its image. -/
 theorem conductorSubschemeMap_appLE :
     f.conductorSubschemeMap.appLE (f.conductor.subschemeι ⁻¹ᵁ U)
         ((f.conductor.comap f).subschemeι ⁻¹ᵁ (f ⁻¹ᵁ U))
@@ -231,9 +243,9 @@ section Iso
 instance [IsIso f] : IsIso f.conductorSubschemeMap :=
   f.isPullback_conductorSubschemeMap.isIso_snd_of_isIso
 
-/-- **The conductor map when the conductor vanishes.** If the conductor of `f` is zero, both
+/-- *The conductor map when the conductor vanishes.* If the conductor of {lean}`f` is zero, both
 conductor subschemes are the whole schemes, and the conductor map is an isomorphism exactly when
-`f` is. -/
+{lean}`f` is. -/
 theorem isIso_conductorSubschemeMap_iff_of_conductor_eq_bot (h : f.conductor = ⊥) :
     IsIso f.conductorSubschemeMap ↔ IsIso f := by
   have : IsIso f.conductor.subschemeι :=

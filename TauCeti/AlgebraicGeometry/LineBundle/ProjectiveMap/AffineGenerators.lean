@@ -9,6 +9,8 @@ public import TauCeti.AlgebraicGeometry.LineBundle.NonvanishingLocus
 public import TauCeti.AlgebraicGeometry.LineBundle.Twisted.Sections
 public import TauCeti.AlgebraicGeometry.Morphisms.FiniteType.Basic
 
+set_option doc.verso true
+
 /-!
 # Finite affine generators extended as sections of a tensor power
 
@@ -18,7 +20,7 @@ coordinates used to construct a projective immersion.
 
 ## References
 
-* R. Hartshorne, *Algebraic Geometry*, Chapter II, Proposition 5.14 and the proof of
+* R. Hartshorne, _Algebraic Geometry_, Chapter II, Proposition 5.14 and the proof of
   Proposition 7.6.
 -/
 
@@ -34,9 +36,9 @@ namespace TauCeti.AlgebraicGeometry.InvertibleSheaf
 
 variable {X : Scheme.{u}} (L : InvertibleSheaf X)
 
-/-- The global section `t i k` of the `N`th tensor power restricts on the nonvanishing locus
-of `s i` to `f i k • (s i)^{⊗N}`, with `s i` restricted to that locus before taking its
-power. A generation condition on the coefficients `f i k` is a separate hypothesis. -/
+/-- The global section $`t(i, k)` of the {lean}`N`th tensor power restricts on the nonvanishing
+locus of $`s(i)` to $`f i k \cdot (s i)^{\otimes N}`, with $`s(i)` restricted to that locus before
+taking its power. A generation condition on the coefficients $`f(i, k)` is a separate hypothesis. -/
 def IsTensorPowExtension {I : Type u} (s : I → Γ(L.obj, ⊤))
     {K : I → Type u} (f : ∀ i, K i → Γ(X, L.obj.nonvanishingLocus (s i)))
     (N : ℕ) (t : ∀ i, K i → Γ(TauCeti.tensorPow L.obj N, ⊤)) : Prop :=

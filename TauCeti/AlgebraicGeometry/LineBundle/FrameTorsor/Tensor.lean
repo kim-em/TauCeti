@@ -8,53 +8,67 @@ module
 public import TauCeti.AlgebraicGeometry.LineBundle.FrameTorsor
 public import TauCeti.AlgebraicGeometry.LineBundle.Monoidal
 public import TauCeti.CategoryTheory.Sites.NonabelianCohomology.Abelian.ContractedProduct
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The frame torsor of a tensor product
 
-Let `S` be a scheme and `J` a topology between the Zariski and the fpqc topology. The frame torsor
-`Isom(𝒪_S, M)` of an invertible sheaf `M` is a torsor under `𝔾_m` on the big `J`-site of `S`
-(`AlgebraicGeometry.Scheme.Modules.frameTorsor`), and taking its class is a bijection from the line
-bundle classes of `S` to the torsor classes of `𝔾_m`
-(`TauCeti.AlgebraicGeometry.LineBundleClass.frameTorsorClassEquiv`). This file shows that this
-bijection is an isomorphism of monoids, from tensor product of line bundles to contracted product
-of torsors (`TauCeti.AlgebraicGeometry.LineBundleClass.frameTorsorClassMulEquiv`).
+Let $`S` be a scheme and $`J` a topology between the Zariski and the fpqc topology. The frame torsor
+$`\operatorname{Isom}(\mathcal{O}_S, M)` of an invertible sheaf $`M` is a torsor under
+$`\mathbb{G}_m` on the big $`J`-site of $`S` ({name}`AlgebraicGeometry.Scheme.Modules.frameTorsor`),
+and taking its class is a bijection from the line bundle classes of $`S` to the torsor classes of
+$`\mathbb{G}_m` ({name}`TauCeti.AlgebraicGeometry.LineBundleClass.frameTorsorClassEquiv`). This file
+shows that this bijection is an isomorphism of monoids, from tensor product of line bundles to
+contracted product of torsors
+({forward}`TauCeti.AlgebraicGeometry.LineBundleClass.frameTorsorClassMulEquiv`).
 
-Frames `φ : h^* 𝒪_S ≅ h^* M` and `ψ : h^* 𝒪_S ≅ h^* N` over an `S`-scheme `h : T ⟶ S` have a
-tensor product `φ ⊗ ψ : h^* 𝒪_S ≅ h^* (𝒪_S ⊗ 𝒪_S) ≅ h^* 𝒪_S ⊗ h^* 𝒪_S ≅ h^* M ⊗ h^* N ≅ h^* (M ⊗ N)`
-(`AlgebraicGeometry.Scheme.Modules.frameTensor`), formed with the strong monoidal structure of
-pullback. It commutes with restriction, because the composition isomorphisms of pullback are
-monoidal (`AlgebraicGeometry.Scheme.Modules.pullHom_δ_comp_tensorHom_comp_μ`). It is equivariant
-in each variable: multiplying either factor of `h^* 𝒪_S ⊗ h^* 𝒪_S` by a unit is multiplying
-`h^* 𝒪_S` by it, as `h^* 𝒪_S ≅ 𝒪_T`. So it descends to an isomorphism of `𝔾_m`-torsors from the
-contracted product `Isom(𝒪_S, M) ∧ Isom(𝒪_S, N)` to `Isom(𝒪_S, M ⊗ N)`.
+Frames $`\varphi : h^* \mathcal{O}_S \cong h^* M` and $`\psi : h^* \mathcal{O}_S \cong h^* N` over
+an $`S`-scheme $`h : T \longrightarrow S` have a tensor product
+$`\varphi \otimes \psi : h^* \mathcal{O}_S \cong h^* (\mathcal{O}_S \otimes \mathcal{O}_S) \cong h^* \mathcal{O}_S \otimes h^* \mathcal{O}_S \cong h^* M \otimes h^* N \cong h^* (M \otimes N)`
+({forward}`AlgebraicGeometry.Scheme.Modules.frameTensor`), formed with the strong monoidal structure
+of pullback. It commutes with restriction, because the composition isomorphisms of pullback are
+monoidal ({name}`AlgebraicGeometry.Scheme.Modules.pullHom_δ_comp_tensorHom_comp_μ`). It is
+equivariant in each variable: multiplying either factor of
+$`h^* \mathcal{O}_S \otimes h^* \mathcal{O}_S` by a unit is multiplying $`h^* \mathcal{O}_S` by it,
+as $`h^* \mathcal{O}_S \cong \mathcal{O}_T`. So it descends to an isomorphism of
+$`\mathbb{G}_m`-torsors from the contracted product
+$`\operatorname{Isom}(\mathcal{O}_S, M) \wedge \operatorname{Isom}(\mathcal{O}_S, N)` to
+$`\operatorname{Isom}(\mathcal{O}_S, M \otimes N)`.
 
-The contracted product needs the sheafification of presheaves of sets in `Type u` on the big
-`J`-site, which is not automatic as the objects of `Scheme.{u}` live in `Type (u + 1)`; it is
-provided for the Zariski, étale and fppf topologies by
-`AlgebraicGeometry.Scheme.hasCofinalSmallCovers_etaleTopology` and its companions.
+The contracted product needs the sheafification of presheaves of sets in {forward_lean}`Type u` on
+the big $`J`-site, which is not automatic as the objects of
+{forward_lean (ns := AlgebraicGeometry.Scheme.Modules)}`Scheme.{u}` live in
+{forward_lean}`Type (u + 1)`; it is provided for the Zariski, étale and fppf topologies by
+{name (scope := "TauCeti.AlgebraicGeometry.Sites.Big.Sheafify")}`AlgebraicGeometry.Scheme.hasCofinalSmallCovers_etaleTopology`
+and its companions.
 
 ## Main declarations
 
-* `AlgebraicGeometry.Scheme.Modules.frameTensor`: the tensor product of two frames, with its
-  compatibility with restriction (`pullHom_frameTensor`) and with multiplication by global
-  functions (`frameTensor_globalSectionsSmul_comp_left`,
-  `frameTensor_globalSectionsSmul_comp_right`).
-* `AlgebraicGeometry.Scheme.Modules.frameSheafTensor`: the tensor product of frames as a morphism
-  of sheaves `Isom(𝒪_S, M) × Isom(𝒪_S, N) ⟶ Isom(𝒪_S, M ⊗ N)`.
-* `AlgebraicGeometry.Scheme.Modules.frameTorsorMulIso`: the isomorphism of `𝔾_m`-torsors
-  `Isom(𝒪_S, M) ∧ Isom(𝒪_S, N) ≅ Isom(𝒪_S, M ⊗ N)`.
-* `TauCeti.AlgebraicGeometry.LineBundleClass.frameTorsorClass_mul`: the frame torsor class map
-  is multiplicative.
-* `TauCeti.AlgebraicGeometry.LineBundleClass.frameTorsorClassMulEquiv`: the isomorphism of monoids
-  between the line bundle classes and the torsor classes of `𝔾_m`.
+* {forward}`AlgebraicGeometry.Scheme.Modules.frameTensor`: the tensor product of two frames, with
+  its compatibility with restriction
+  ({forward (full := AlgebraicGeometry.Scheme.Modules.pullHom_frameTensor)}`pullHom_frameTensor`)
+  and with multiplication by global functions
+  ({forward (full := AlgebraicGeometry.Scheme.Modules.frameTensor_globalSectionsSmul_comp_left)}`frameTensor_globalSectionsSmul_comp_left`,
+  {forward (full := AlgebraicGeometry.Scheme.Modules.frameTensor_globalSectionsSmul_comp_right)}`frameTensor_globalSectionsSmul_comp_right`).
+* {forward}`AlgebraicGeometry.Scheme.Modules.frameSheafTensor`: the tensor product of frames as a
+  morphism of sheaves
+  $`\operatorname{Isom}(\mathcal{O}_S, M) \times \operatorname{Isom}(\mathcal{O}_S, N) \longrightarrow \operatorname{Isom}(\mathcal{O}_S, M \otimes N)`.
+* {forward}`AlgebraicGeometry.Scheme.Modules.frameTorsorMulIso`: the isomorphism of
+  $`\mathbb{G}_m`-torsors
+  $`\operatorname{Isom}(\mathcal{O}_S, M) \wedge \operatorname{Isom}(\mathcal{O}_S, N) \cong \operatorname{Isom}(\mathcal{O}_S, M \otimes N)`.
+* {forward}`TauCeti.AlgebraicGeometry.LineBundleClass.frameTorsorClass_mul`: the frame torsor class
+  map is multiplicative.
+* {forward}`TauCeti.AlgebraicGeometry.LineBundleClass.frameTorsorClassMulEquiv`: the isomorphism of
+  monoids between the line bundle classes and the torsor classes of $`\mathbb{G}_m`.
 
 ## References
 
 * [Stacks Project, Theorem 59.24.1 (03P8)](https://stacks.math.columbia.edu/tag/03P8), the
-  identification of `Pic(S)` with the group of `𝔾_m`-torsor classes, of which the compatibility of
-  the frame torsor bijection with the group laws, on the big `J`-site of `S` for every topology
-  `J` between the Zariski and the fpqc topology, is proved here.
+  identification of $`\operatorname{Pic}(S)` with the group of $`\mathbb{G}_m`-torsor classes, of
+  which the compatibility of the frame torsor bijection with the group laws, on the big $`J`-site of
+  $`S` for every topology $`J` between the Zariski and the fpqc topology, is proved here.
 * [Stacks Project, Section 21.4 (03AG)](https://stacks.math.columbia.edu/tag/03AG), torsors under
   a sheaf of groups.
 -/
@@ -75,9 +89,10 @@ section Unitors
 
 variable {X : Scheme.{u}} {P : X.Modules}
 
-/-- On a module `P` isomorphic to `𝒪_X`, multiplying the factor `𝒪_X` of `𝒪_X ⊗ P` by a global
-function is multiplying `P` by it, through the left unitor. The statement holds for every `P`, by
-bilinearity of the tensor product, but the isomorphism `e` makes the proof purely formal. -/
+/-- On a module {lean}`P` isomorphic to $`\mathcal{O}_X`, multiplying the factor $`\mathcal{O}_X` of
+$`\mathcal{O}_X \otimes P` by a global function is multiplying {lean}`P` by it, through the left
+unitor. The statement holds for every {lean}`P`, by bilinearity of the tensor product, but the
+isomorphism {lean}`e` makes the proof purely formal. -/
 private lemma leftUnitor_inv_comp_whiskerRight_globalSectionsSmul (e : P ≅ 𝟙_ X.Modules)
     (r : Γ(X, ⊤)) :
     (λ_ P).inv ≫ globalSectionsSmul (𝟙_ X.Modules) r ▷ P = globalSectionsSmul P r ≫ (λ_ P).inv := by
@@ -88,9 +103,10 @@ private lemma leftUnitor_inv_comp_whiskerRight_globalSectionsSmul (e : P ≅ �
     ← rightUnitor_inv_naturality_assoc, ← unitors_inv_equal,
     globalSectionsSmul_naturality_assoc e.hom]
 
-/-- On a module `P` isomorphic to `𝒪_X`, multiplying the factor `𝒪_X` of `P ⊗ 𝒪_X` by a global
-function is multiplying `P` by it, through the right unitor. Like its left counterpart, it is
-stated for `P ≅ 𝒪_X` only so that the proof is purely formal. -/
+/-- On a module {lean}`P` isomorphic to $`\mathcal{O}_X`, multiplying the factor $`\mathcal{O}_X` of
+$`P \otimes \mathcal{O}_X` by a global function is multiplying {lean}`P` by it, through the right
+unitor. Like its left counterpart, it is stated for $`P \cong \mathcal{O}_X` only so that the proof
+is purely formal. -/
 private lemma rightUnitor_inv_comp_whiskerLeft_globalSectionsSmul (e : P ≅ 𝟙_ X.Modules)
     (r : Γ(X, ⊤)) :
     (ρ_ P).inv ≫ P ◁ globalSectionsSmul (𝟙_ X.Modules) r = globalSectionsSmul P r ≫ (ρ_ P).inv := by
@@ -107,8 +123,9 @@ section Tensor
 
 variable {S T : Scheme.{u}} (h : T ⟶ S) {M N : S.Modules}
 
-/-- The tensor product of frames: morphisms `φ : h^* 𝒪_S ⟶ h^* M` and `ψ : h^* 𝒪_S ⟶ h^* N` give
-the morphism `h^* 𝒪_S ≅ h^* (𝒪_S ⊗ 𝒪_S) ≅ h^* 𝒪_S ⊗ h^* 𝒪_S ⟶ h^* M ⊗ h^* N ≅ h^* (M ⊗ N)`,
+/-- The tensor product of frames: morphisms $`\varphi : h^* \mathcal{O}_S \longrightarrow h^* M` and
+$`\psi : h^* \mathcal{O}_S \longrightarrow h^* N` give the morphism
+$`h^* \mathcal{O}_S \cong h^* (\mathcal{O}_S \otimes \mathcal{O}_S) \cong h^* \mathcal{O}_S \otimes h^* \mathcal{O}_S \longrightarrow h^* M \otimes h^* N \cong h^* (M \otimes N)`,
 through the strong monoidal structure of pullback. -/
 noncomputable def frameTensor (φ : (pullback h).obj (𝟙_ S.Modules) ⟶ (pullback h).obj M)
     (ψ : (pullback h).obj (𝟙_ S.Modules) ⟶ (pullback h).obj N) :
@@ -155,7 +172,7 @@ lemma frameTensor_globalSectionsSmul_comp_right (r : Γ(T, ⊤))
   rw [frameTensor, frameTensor, ← Category.id_comp φ, ← tensorHom_comp_tensorHom, Category.id_comp,
     id_tensorHom, Category.assoc, reassoc_of% key]
 
-/-- Restricting the tensor product of two frames along `g` gives the tensor product of their
+/-- Restricting the tensor product of two frames along {lean}`g` gives the tensor product of their
 restrictions. -/
 lemma pullHom_frameTensor (φ : (pullback h).obj (𝟙_ S.Modules) ⟶ (pullback h).obj M)
     (ψ : (pullback h).obj (𝟙_ S.Modules) ⟶ (pullback h).obj N) {T' : Scheme.{u}} (g : T' ⟶ T)
@@ -196,7 +213,8 @@ private lemma frameSheafTensor_naturality {T T' : Over S} (f : T ⟶ T')
 
 variable (M N hJ) in
 /-- The tensor product of frames, as a morphism of sheaves
-`Isom(𝒪_S, M) × Isom(𝒪_S, N) ⟶ Isom(𝒪_S, M ⊗ N)` on the big site of `S`. -/
+$`\operatorname{Isom}(\mathcal{O}_S, M) \times \operatorname{Isom}(\mathcal{O}_S, N) \longrightarrow \operatorname{Isom}(\mathcal{O}_S, M \otimes N)`
+on the big site of {lean}`S`. -/
 noncomputable def frameSheafTensor :
     frameSheaf M hJ ⊗ frameSheaf N hJ ⟶ frameSheaf (M ⊗ N) hJ :=
   ObjectProperty.homMk
@@ -207,9 +225,10 @@ noncomputable def frameSheafTensor :
         ext x
         exact frameSheafTensor_naturality f.unop x.1 x.2 }
 
-/-- The tensor product of frames sends a pair `(φ, ψ)` of frames to `φ ⊗ ψ`. Not `@[simp]`: the
-domain of `frameSheafTensor` is a tensor product of sheaves, whose type `simp` unfolds with
-`ObjectProperty.tensorObj_obj`, so its left-hand side is never in simp normal form. -/
+/-- The tensor product of frames sends a pair $`(\varphi, \psi)` of frames to
+$`\varphi \otimes \psi`. Not {attr}`@[simp]`: the domain of {name}`frameSheafTensor` is a tensor
+product of sheaves, whose type {tactic}`simp` unfolds with {name}`ObjectProperty.tensorObj_obj`, so
+its left-hand side is never in simp normal form. -/
 lemma frameSheafObjEquiv_frameSheafTensor_hom_app (T : Over S)
     (x : (frameSheaf M hJ ⊗ frameSheaf N hJ).obj.obj (op T)) :
     frameSheafObjEquiv (M ⊗ N) T ((frameSheafTensor M N hJ).hom.app (op T) x) =
@@ -246,16 +265,19 @@ variable {S : Scheme.{u}} {J : GrothendieckTopology Scheme.{u}} (hJ : J ≤ fpqc
   [(J.over S).WEqualsLocallyBijective (Type u)] (M N : S.Modules) [isInvertible S M]
   [isInvertible S N]
 
-/-- **The frame torsor of a tensor product is the contracted product of the frame torsors.** For
-invertible sheaves `M` and `N`, the tensor product of frames `[φ, ψ] ↦ φ ⊗ ψ` is an isomorphism
-`Isom(𝒪_S, M) ∧ Isom(𝒪_S, N) ≅ Isom(𝒪_S, M ⊗ N)` of `𝔾_m`-torsors. -/
+/-- *The frame torsor of a tensor product is the contracted product of the frame torsors.* For
+invertible sheaves {lean}`M` and {lean}`N`, the tensor product of frames
+$`[\varphi, \psi] \mapsto \varphi \otimes \psi` is an isomorphism
+$`\operatorname{Isom}(\mathcal{O}_S, M) \wedge \operatorname{Isom}(\mathcal{O}_S, N) \cong \operatorname{Isom}(\mathcal{O}_S, M \otimes N)`
+of $`\mathbb{G}_m`-torsors. -/
 noncomputable def frameTorsorMulIso :
     (frameTorsor M hJ hZ).mul (frameTorsor N hJ hZ) ≅ frameTorsor (M ⊗ N) hJ hZ :=
   asIso (Sheaf.Torsor.mulLift (frameSheafTensor M N hJ)
     (fun T g e e' ↦ frameSheafTensor_hom_app_smul_left T g e e')
     (fun T g e e' ↦ frameSheafTensor_hom_app_smul_right T g e e'))
 
-/-- The isomorphism `frameTorsorMulIso` sends the class `[φ, ψ]` to `φ ⊗ ψ`. -/
+/-- The isomorphism {name}`frameTorsorMulIso` sends the class $`[\varphi, \psi]` to
+$`\varphi \otimes \psi`. -/
 @[simp]
 lemma frameTorsorMulIso_hom_hom_hom_app_mulMk (T : (Over S)ᵒᵖ)
     (e : (frameSheaf M hJ).obj.obj T) (e' : (frameSheaf N hJ).obj.obj T) :
@@ -276,7 +298,7 @@ variable {S : Scheme.{u}} {J : GrothendieckTopology Scheme.{u}} (hJ : J ≤ fpqc
   (hZ : zariskiTopology ≤ J) [HasWeakSheafify (J.over S) (Type u)]
   [(J.over S).WEqualsLocallyBijective (Type u)]
 
-/-- **The frame torsor class map is multiplicative**: the frame torsor of a tensor product of line
+/-- *The frame torsor class map is multiplicative*: the frame torsor of a tensor product of line
 bundles is the contracted product of their frame torsors. -/
 @[simp]
 theorem frameTorsorClass_mul (x y : LineBundleClass S) :
@@ -288,10 +310,11 @@ theorem frameTorsorClass_mul (x y : LineBundleClass S) :
   exact ⟨frameTorsorIsoOfIso hJ hZ (InvertibleSheaf.tensorProductObjIso L K) ≪≫
     (frameTorsorMulIso hJ hZ L.obj K.obj).symm⟩
 
-/-- **Line bundle classes and `𝔾_m`-torsor classes are isomorphic monoids.** For a topology `J`
-between the Zariski and the fpqc topology, `L ↦ [Isom(𝒪_S, L)]` is an isomorphism of monoids from
-the line bundle classes of `S`, under tensor product, to the torsor classes of `𝔾_m` on the big
-`J`-site of `S`, under contracted product. -/
+/-- *Line bundle classes and $`\mathbb{G}_m`-torsor classes are isomorphic monoids.* For a topology
+{lean}`J` between the Zariski and the fpqc topology,
+$`L \mapsto [\operatorname{Isom}(\mathcal{O}_S, L)]` is an isomorphism of monoids from the line
+bundle classes of {lean}`S`, under tensor product, to the torsor classes of $`\mathbb{G}_m` on the
+big {lean}`J`-site of {lean}`S`, under contracted product. -/
 noncomputable def frameTorsorClassMulEquiv :
     LineBundleClass S ≃* Sheaf.NonabelianH1 (GmGrp S J hJ) :=
   MulEquiv.mk' (frameTorsorClassEquiv hJ hZ) fun x y ↦ by

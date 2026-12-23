@@ -8,6 +8,8 @@ module
 public import TauCeti.AlgebraicGeometry.LineBundle.Cube.Basic
 public import TauCeti.CategoryTheory.Monoidal.Grp.Translation
 
+set_option doc.verso true
+
 /-!
 # Opposite translates of a line bundle with trivial cube
 
@@ -16,7 +18,7 @@ line-bundle class with trivial cube is its square.
 
 ## References
 
-* D. Mumford, *Abelian Varieties*, §6, the theorem of the square and its corollaries.
+* D. Mumford, _Abelian Varieties_, §6, the theorem of the square and its corollaries.
 -/
 
 public section

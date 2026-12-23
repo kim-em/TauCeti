@@ -10,28 +10,33 @@ public import TauCeti.CategoryTheory.Comma.Over
 public import TauCeti.CategoryTheory.Limits.Shapes.Pullback.Cofiltered
 
 import TauCeti.CategoryTheory.MorphismProperty.Limits
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Base change of a cofiltered diagram of schemes
 
-Let `D : I ⥤ Scheme` be a diagram, `i : I`, and `r : Z ⟶ Dᵢ`. The base change
-`D.pullbackOver r : Over i ⥤ Scheme`, `j ↦ Dⱼ ×_{Dᵢ} Z`, has limit `S ×_{Dᵢ} Z` when `D` is
-cofiltered with limit `S` (Stacks, Section 32.10 (01ZL)). This file records that affine
-transition maps, quasi-compactness and quasi-separation of the members pass to the base change, so
-that the descent results for such limits apply to it.
+Let $`D : I \to \mathrm{Scheme}` be a diagram, $`i : I`, and $`r : Z \longrightarrow D_i`. The base
+change $`\operatorname{pullbackOver}(D, r) : \operatorname{Over}(i) \to \mathrm{Scheme}`,
+$`j \mapsto D_j \times_{D_i} Z`, has limit $`S \times_{D_i} Z` when $`D` is cofiltered with limit
+$`S` (Stacks, Section 32.10 (01ZL)). This file records that affine transition maps,
+quasi-compactness and quasi-separation of the members pass to the base change, so that the descent
+results for such limits apply to it.
 
-Two quasi-compact opens of a scheme `Z` over `Dᵢ` whose inverse images in `Z ×_{Dᵢ} S` agree
-already have equal inverse images in `Z ×_{Dᵢ} Dⱼ` for some `Dⱼ` over `Dᵢ`
-(`CategoryTheory.Limits.IsLimit.exists_pullbackFst_preimage_eq_pullbackFst_preimage`), by
-Mathlib's `AlgebraicGeometry.exists_map_preimage_eq_map_preimage` for the base-changed diagram.
+Two quasi-compact opens of a scheme $`Z` over $`D_i` whose inverse images in $`Z \times_{D_i} S`
+agree already have equal inverse images in $`Z \times_{D_i} D_j` for some $`D_j` over $`D_i`
+({forward}`CategoryTheory.Limits.IsLimit.exists_pullbackFst_preimage_eq_pullbackFst_preimage`), by
+Mathlib's {name}`AlgebraicGeometry.exists_map_preimage_eq_map_preimage` for the base-changed
+diagram.
 
 Inheritance of a morphism property may be reduced to the diagram base changed along its target
-using `CategoryTheory.MorphismProperty.exists_pullbackMap_of_pullbackOver`. The transport is
+using {name}`CategoryTheory.MorphismProperty.exists_pullbackMap_of_pullbackOver`. The transport is
 available through this module and applies to arbitrary categories with pullbacks, without a
 cofilteredness or limit assumption.
 
 For a property local on the target, inheritance by a finite stage reduces to diagrams of affine
-schemes (`CategoryTheory.Limits.IsLimit.exists_pullback_snd_of_forall_isAffine`): cover a
+schemes ({forward}`CategoryTheory.Limits.IsLimit.exists_pullback_snd_of_forall_isAffine`): cover a
 quasi-compact member by finitely many affine opens and base change the diagram to each of them.
 -/
 
@@ -69,10 +74,10 @@ namespace CategoryTheory.Limits.IsLimit
 variable {I : Type u} [Category.{u} I] [IsCofiltered I] {D : I ⥤ Scheme.{u}}
   [∀ {i j} (f : i ⟶ j), IsAffineHom (D.map f)] {c : Cone D}
 
-/-- Let `S = lim Dⱼ` be a cofiltered limit of schemes with affine transition maps and `Z` a
-scheme over a member `Dᵢ`. If two quasi-compact opens of `Z` have the same inverse image in
-`Z ×_{Dᵢ} S`, then they have the same inverse image in `Z ×_{Dᵢ} Dⱼ` for some `Dⱼ` over `Dᵢ`.
-Stacks, Lemma 32.4.11 (01Z4). -/
+/-- Let $`S = \lim D_j` be a cofiltered limit of schemes with affine transition maps and {lean}`Z` a
+scheme over a member $`D_i`. If two quasi-compact opens of {lean}`Z` have the same inverse image in
+$`Z \times_{D_i} S`, then they have the same inverse image in $`Z \times_{D_i} D_j` for some $`D_j`
+over $`D_i`. Stacks, Lemma 32.4.11 (01Z4). -/
 theorem exists_pullbackFst_preimage_eq_pullbackFst_preimage (hc : IsLimit c) {i : I}
     {Z : Scheme.{u}} (q : Z ⟶ D.obj i) {U V : Z.Opens} (hU : IsCompact (U : Set Z))
     (hV : IsCompact (V : Set Z))
@@ -96,12 +101,12 @@ theorem exists_pullbackFst_preimage_eq_pullbackFst_preimage (hc : IsLimit c) {i 
   refine ⟨j.left, j.hom, ?_⟩
   simp only [ht, Scheme.Hom.comp_preimage, e]
 
-/-- **Reduction to affine diagrams.** Let `P` be a property of morphisms of schemes, local on the
-target and stable under base change, and `R` a property stable under base change. Suppose that for
-every cofiltered limit of affine schemes with affine transition maps, `P` passes from the base
-change to the limit to the base change to a stage, for morphisms to a member satisfying `R`. Then
-the same holds for every cofiltered limit with affine transition maps and every morphism `p`
-satisfying `R` to a quasi-compact member. -/
+/-- *Reduction to affine diagrams.* Let {lean}`P` be a property of morphisms of schemes, local on
+the target and stable under base change, and {lean}`R` a property stable under base change. Suppose
+that for every cofiltered limit of affine schemes with affine transition maps, {lean}`P` passes from
+the base change to the limit to the base change to a stage, for morphisms to a member satisfying
+{lean}`R`. Then the same holds for every cofiltered limit with affine transition maps and every
+morphism {lean}`p` satisfying {lean}`R` to a quasi-compact member. -/
 theorem exists_pullback_snd_of_forall_isAffine (P R : MorphismProperty Scheme.{u})
     [IsZariskiLocalAtTarget P] [P.IsStableUnderBaseChange] [R.IsStableUnderBaseChange]
     (H : ∀ {J : Type u} [SmallCategory J] [IsCofiltered J] (E : J ⥤ Scheme.{u})

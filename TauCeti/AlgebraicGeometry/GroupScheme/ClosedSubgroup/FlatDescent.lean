@@ -10,33 +10,39 @@ public import TauCeti.AlgebraicGeometry.Morphisms.SchemeTheoreticallyDominant
 import TauCeti.AlgebraicGeometry.GroupScheme.ClosedSubgroup.Criterion
 import TauCeti.AlgebraicGeometry.IdealSheaf.BaseChange
 import TauCeti.CategoryTheory.Limits.Shapes.Pullback.Map
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Flat descent of closed subgroup schemes
 
-Let `g : G' ⟶ G` be a morphism of group schemes lying over `f : S' ⟶ S`, compatible with
-multiplication, such that the square formed by `g`, `f` and the structure morphisms is a pullback
-square. The inverse image along `g` of a closed subgroup scheme `V(D)` of `G` is a closed subgroup
-scheme of `G'` (`TauCeti.GroupScheme.exists_grpObj_isMonHom_comap`). Conversely, if every base
-change of `f` is scheme-theoretically dominant, then `V(D)` is a subgroup scheme as soon as its
-inverse image in `G'` is (`TauCeti.GroupScheme.exists_grpObj_isMonHom_comap_iff`). This applies to
-flat surjective `f`, which is universally scheme-theoretically dominant
-(`AlgebraicGeometry.IsSchemeTheoreticallyDominant.universally_of_flat_of_surjective`).
+Let $`g : G' \longrightarrow G` be a morphism of group schemes lying over
+$`f : S' \longrightarrow S`, compatible with multiplication, such that the square formed by $`g`,
+$`f` and the structure morphisms is a pullback square. The inverse image along $`g` of a closed
+subgroup scheme $`V(D)` of $`G` is a closed subgroup scheme of $`G'`
+({name}`TauCeti.GroupScheme.exists_grpObj_isMonHom_comap`). Conversely, if every base change of $`f`
+is scheme-theoretically dominant, then $`V(D)` is a subgroup scheme as soon as its inverse image in
+$`G'` is ({forward}`TauCeti.GroupScheme.exists_grpObj_isMonHom_comap_iff`). This applies to flat
+surjective $`f`, which is universally scheme-theoretically dominant
+({name (scope := "TauCeti.AlgebraicGeometry.Morphisms.Flat.SchemeTheoreticallyDominant")}`AlgebraicGeometry.IsSchemeTheoreticallyDominant.universally_of_flat_of_surjective`).
 
-No finiteness or flatness hypothesis is placed on `V(D)`, and `f` need not be quasi-compact. The
-result is not an instance of effective descent either: the closed subscheme `V(D)` is already given
-on `G`, and the theorem only reflects its being a subgroup scheme from `G'` to `G`, without
-constructing a descended subscheme from data on `G'`.
+No finiteness or flatness hypothesis is placed on $`V(D)`, and $`f` need not be quasi-compact. The
+result is not an instance of effective descent either: the closed subscheme $`V(D)` is already given
+on $`G`, and the theorem only reflects its being a subgroup scheme from $`G'` to $`G`, without
+constructing a descended subscheme from data on $`G'`.
 
-Each of the three conditions of the closed-subgroup criterion for `V(D.comap g)`
-(`TauCeti.GroupScheme.exists_grpObj_isMonHom_comap_iff_le`) says that `D` vanishes on a morphism
-`p ≫ φ`, where `φ` is the corresponding morphism for `V(D)` and `p` is `f` or a base change of
-`f`. When `p` is scheme-theoretically dominant, `p ≫ φ` and `φ` have the same kernel
-(`AlgebraicGeometry.Scheme.Hom.ker_comp_of_isSchemeTheoreticallyDominant`).
+Each of the three conditions of the closed-subgroup criterion for $`V` of
+{name}`AlgebraicGeometry.Scheme.IdealSheafData.comap` applied to $`D` and $`g`
+({name}`TauCeti.GroupScheme.exists_grpObj_isMonHom_comap_iff_le`) says that $`D` vanishes on a
+morphism $`p \gg \varphi`, where $`\varphi` is the corresponding morphism for $`V(D)` and $`p` is
+$`f` or a base change of $`f`. When $`p` is scheme-theoretically dominant, $`p \gg \varphi` and
+$`\varphi` have the same kernel
+({name}`AlgebraicGeometry.Scheme.Hom.ker_comp_of_isSchemeTheoreticallyDominant`).
 
 ## References
 
-* N. M. Katz and B. Mazur, *Arithmetic Moduli of Elliptic Curves*, §1.3.
+* N. M. Katz and B. Mazur, _Arithmetic Moduli of Elliptic Curves_, §1.3.
 -/
 
 public section
@@ -51,13 +57,13 @@ universe u
 variable {S S' : Scheme.{u}} {f : S' ⟶ S} {G : Over S} {G' : Over S'} [GrpObj G] [GrpObj G']
   {g : G'.left ⟶ G.left}
 
-/-- **Subgroup schemes descend along universally scheme-theoretically dominant morphisms.** Let
-`g : G' ⟶ G` be a morphism of group schemes lying over `f : S' ⟶ S`, all of whose base changes are
-scheme-theoretically dominant, forming a pullback square with the structure morphisms and
-compatible with multiplication, and let `V(D) ⊆ G` be a closed subscheme. Then `V(D)` is a subgroup
-scheme of `G` exactly when its inverse image in `G'` is a subgroup scheme of `G'`. The base-change
-direction (`.mpr`) is `TauCeti.GroupScheme.exists_grpObj_isMonHom_comap`, which needs no
-hypothesis on `f`. -/
+/-- *Subgroup schemes descend along universally scheme-theoretically dominant morphisms.* Let
+$`g : G' \longrightarrow G` be a morphism of group schemes lying over $`f : S' \longrightarrow S`,
+all of whose base changes are scheme-theoretically dominant, forming a pullback square with the
+structure morphisms and compatible with multiplication, and let $`V(D) \subseteq G` be a closed
+subscheme. Then $`V(D)` is a subgroup scheme of {lean}`G` exactly when its inverse image in
+{lean}`G'` is a subgroup scheme of {lean}`G'`. The base-change direction ({name}`Iff.mpr`) is
+{name}`TauCeti.GroupScheme.exists_grpObj_isMonHom_comap`, which needs no hypothesis on {lean}`f`. -/
 theorem exists_grpObj_isMonHom_comap_iff
     (hf : MorphismProperty.universally @IsSchemeTheoreticallyDominant f)
     (hg : IsPullback g G'.hom G.hom f)

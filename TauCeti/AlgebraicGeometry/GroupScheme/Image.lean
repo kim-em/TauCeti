@@ -9,17 +9,20 @@ public import TauCeti.AlgebraicGeometry.GroupScheme.ClosedSubgroup.Criterion
 public import TauCeti.AlgebraicGeometry.SchemeTheoreticImage.Over
 import TauCeti.AlgebraicGeometry.Morphisms.SchemeTheoreticallyDominant
 
+set_option doc.verso true
+
 /-!
 # Scheme-theoretic images of group scheme homomorphisms
 
-The scheme-theoretic image of a quasi-compact homomorphism of group schemes over `S` is a
-closed subgroup scheme when the source and image are flat over `S`. In particular, the
-flatness hypotheses hold over a field. The source-to-image map is a homomorphism, and the
-underlying scheme factorization is Mathlib's `Scheme.Hom.toImage` followed by `Scheme.Hom.imageι`.
+The scheme-theoretic image of a quasi-compact homomorphism of group schemes over $`S` is a closed
+subgroup scheme when the source and image are flat over $`S`. In particular, the flatness hypotheses
+hold over a field. The source-to-image map is a homomorphism, and the underlying scheme
+factorization is Mathlib's {name (full := AlgebraicGeometry.Scheme.Hom.toImage)}`Scheme.Hom.toImage`
+followed by {name (full := AlgebraicGeometry.Scheme.Hom.imageι)}`Scheme.Hom.imageι`.
 
 Flat base change preserves schematic dominance of the source-to-image map. Consequently its
-fibre square over `S` is schematically dominant, allowing multiplication to descend to the
-image through `TauCeti.GroupScheme.grpObjOfClosedImmersion`.
+fibre square over $`S` is schematically dominant, allowing multiplication to descend to the
+image through {name}`TauCeti.GroupScheme.grpObjOfClosedImmersion`.
 
 ## References
 

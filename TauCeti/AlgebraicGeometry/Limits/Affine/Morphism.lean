@@ -9,6 +9,8 @@ public import Mathlib.AlgebraicGeometry.AffineTransitionLimit
 public import TauCeti.AlgebraicGeometry.Morphisms.Affine.BaseChange
 public import Mathlib.AlgebraicGeometry.Pullbacks
 
+set_option doc.verso true
+
 /-!
 # Affine morphisms at a finite stage
 

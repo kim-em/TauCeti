@@ -13,6 +13,8 @@ public import Mathlib.AlgebraicGeometry.Morphisms.LocalFlatDescent
 import TauCeti.AlgebraicGeometry.Morphisms.Flat.Descent
 import TauCeti.AlgebraicGeometry.Morphisms.Smooth.GeometricallyReduced
 
+set_option doc.verso true
+
 /-!
 # Smooth orbit maps and scheme-theoretic stabilizers
 
@@ -22,16 +24,17 @@ characteristic zero, an affine acting group is smooth and has smooth stabilizers
 theorem, so its orbit projections are smooth. The target here is the locally closed orbit scheme,
 rather than the possibly larger ambient scheme.
 
-The actual relation over the orbit is `G × Stab(x) ≅ G ×_O G`, with maps
-`(g,h) ↦ g` and `(g,h) ↦ gh`. It is obtained from `stabilizer.isPullback_rightMul` by
-cancelling the orbit immersion. The projection from this product is smooth when the
-stabilizer is; smoothness descends along the faithfully flat orbit projection. Conversely,
-the stabilizer is the fibre over the base point. All these squares are scheme-theoretic,
-so the criterion retains infinitesimal stabilizers in positive characteristic.
+The actual relation over the orbit is $`G \times \operatorname{Stab}(x) \cong G \times_O G`, with
+maps $`(g,h) \mapsto g` and $`(g,h) \mapsto gh`. It is obtained from
+{name (full := TauCeti.stabilizer.isPullback_rightMul)}`stabilizer.isPullback_rightMul` by
+cancelling the orbit immersion. The projection from this product is smooth when the stabilizer is;
+smoothness descends along the faithfully flat orbit projection. Conversely, the stabilizer is the
+fibre over the base point. All these squares are scheme-theoretic, so the criterion retains
+infinitesimal stabilizers in positive characteristic.
 
 ## References
 
-* J. S. Milne, *Algebraic Groups* (2017), §§7.c–7.f, orbits and homogeneous spaces.
+* J. S. Milne, _Algebraic Groups_ (2017), §§7.c–7.f, orbits and homogeneous spaces.
 -/
 
 public noncomputable section

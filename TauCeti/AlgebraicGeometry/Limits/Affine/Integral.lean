@@ -10,6 +10,8 @@ public import TauCeti.Algebra.Category.Ring.AdjoinFinset
 
 import Mathlib.AlgebraicGeometry.Limits
 
+set_option doc.verso true
+
 /-!
 # Affine approximation of integral morphisms
 

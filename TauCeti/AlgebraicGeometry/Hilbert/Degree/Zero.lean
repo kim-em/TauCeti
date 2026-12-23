@@ -8,6 +8,8 @@ module
 public import TauCeti.AlgebraicGeometry.Hilbert.Basic
 import TauCeti.CategoryTheory.Yoneda
 
+set_option doc.verso true
+
 /-!
 # Degree-zero Hilbert families
 

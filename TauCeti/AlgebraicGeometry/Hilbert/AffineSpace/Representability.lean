@@ -9,6 +9,8 @@ public import TauCeti.AlgebraicGeometry.Hilbert.AffineSpace.Basic
 public import TauCeti.AlgebraicGeometry.Hilbert.Sheaf
 public import TauCeti.AlgebraicGeometry.Sites.Big.OpenRepresentability
 
+set_option doc.verso true
+
 /-!
 # The Hilbert scheme of points of affine space
 
@@ -31,7 +33,7 @@ open AlgebraicGeometry
 
 namespace TauCeti.AlgebraicGeometry.Hilbert
 
-/-- The degree-`d` Hilbert functor of affine space over an affine base is representable
+/-- The degree-{lean}`d` Hilbert functor of affine space over an affine base is representable
 on all test schemes. -/
 theorem isRepresentable_hilbertFunctor_affineSpace (n : Type u) (S : Scheme.{u})
     [IsAffine S] (d : ℕ) : (hilbertFunctor (𝔸(n; S) ↘ S) d).IsRepresentable := by

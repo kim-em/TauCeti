@@ -11,6 +11,8 @@ public import Mathlib.CategoryTheory.Subfunctor.Basic
 public import Mathlib.CategoryTheory.Yoneda
 import TauCeti.CategoryTheory.Comma.Over
 
+set_option doc.verso true
+
 /-!
 # Universal ideals of represented families
 

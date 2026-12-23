@@ -7,15 +7,21 @@ module
 
 public import TauCeti.AlgebraicGeometry.IdealSheaf.Locality
 public import TauCeti.AlgebraicGeometry.IdealSheaf.OfIdealTop
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Inverse images of ideal sheaves
 
-For a morphism of schemes `f : X ⟶ Y`, the inverse image `I.comap f` of an ideal sheaf `I` on `Y`
-is the ideal sheaf `f⁻¹I·𝒪_X`. This file shows that it is multiplicative:
-`(I * J).comap f = I.comap f * J.comap f`. Mathlib already has `comap_sup`, `comap_bot` and
-`comap_top`. With multiplicativity, taking inverse images respects all the semiring operations on
-ideal sheaves.
+For a morphism of schemes $`f : X \longrightarrow Y`, the inverse image $`\operatorname{comap}_f(I)`
+of an ideal sheaf $`I` on $`Y` is the ideal sheaf $`f^{-1}I\cdot\mathcal{O}_X`. This file shows that
+it is multiplicative:
+$`\operatorname{comap}_f(I J) = \operatorname{comap}_f(I) \cdot \operatorname{comap}_f(J)`. Mathlib
+already has {forward_lean (ns := AlgebraicGeometry.Scheme.IdealSheafData)}`comap_sup`,
+{forward_lean (ns := AlgebraicGeometry.Scheme.IdealSheafData)}`comap_bot` and
+{forward_lean (ns := AlgebraicGeometry.Scheme.IdealSheafData)}`comap_top`. With multiplicativity,
+taking inverse images respects all the semiring operations on ideal sheaves.
 
 These are unconditional identities of ideal sheaves. When the ideals involved, including their
 inverse images, define effective Cartier divisors, they give the corresponding compatibility of
@@ -23,21 +29,24 @@ divisor sums with pullback.
 
 ## Main results
 
-* `AlgebraicGeometry.Scheme.IdealSheafData.comap_mul`: `(I * J).comap f = I.comap f * J.comap f`.
-* `AlgebraicGeometry.Scheme.IdealSheafData.comap_inf_of_isOpenImmersion`,
-  `AlgebraicGeometry.Scheme.IdealSheafData.comap_iInf_of_isOpenImmersion`: inverse image along an
-  open immersion preserves finite meets.
-* `AlgebraicGeometry.Scheme.IdealSheafData.comap_pow`: `(I ^ n).comap f = I.comap f ^ n`.
-* `AlgebraicGeometry.Scheme.IdealSheafData.pow_le_map_pow`: if `J.comap f ≤ I`, then
-  `J ^ n ≤ (I ^ n).map f`.
-* `AlgebraicGeometry.Scheme.IdealSheafData.comap_prod`: the inverse image of a finite product is
-  the product of the inverse images.
-* `AlgebraicGeometry.Scheme.IdealSheafData.compl_support_comap`: the complement of the support of
-  `I.comap f` is the inverse image of the complement of the support of `I`.
-* `AlgebraicGeometry.Scheme.IdealSheafData.comap_eq_top_iff`: `I.comap f` is the unit ideal sheaf
-  exactly when `f` maps into the complement of the support of `I`.
-* `AlgebraicGeometry.Scheme.IdealSheafData.comap_injective_of_isIso`,
-  `AlgebraicGeometry.Scheme.IdealSheafData.comap_inj_of_isIso`: pulling back along an
+* {forward}`AlgebraicGeometry.Scheme.IdealSheafData.comap_mul`:
+  $`\operatorname{comap}_f(I J) = \operatorname{comap}_f(I) \cdot \operatorname{comap}_f(J)`.
+* {forward}`AlgebraicGeometry.Scheme.IdealSheafData.comap_inf_of_isOpenImmersion`,
+  {forward}`AlgebraicGeometry.Scheme.IdealSheafData.comap_iInf_of_isOpenImmersion`: inverse image
+  along an open immersion preserves finite meets.
+* {forward}`AlgebraicGeometry.Scheme.IdealSheafData.comap_pow`:
+  $`\operatorname{comap}_f(I^n) = \operatorname{comap}_f(I)^n`.
+* {forward}`AlgebraicGeometry.Scheme.IdealSheafData.pow_le_map_pow`: if
+  $`\operatorname{comap}_f(J) \le I`, then $`J^n \le \operatorname{map}_f(I^n)`.
+* {forward}`AlgebraicGeometry.Scheme.IdealSheafData.comap_prod`: the inverse image of a finite
+  product is the product of the inverse images.
+* {forward}`AlgebraicGeometry.Scheme.IdealSheafData.compl_support_comap`: the complement of the
+  support of $`\operatorname{comap}_f(I)` is the inverse image of the complement of the support of
+  $`I`.
+* {forward}`AlgebraicGeometry.Scheme.IdealSheafData.comap_eq_top_iff`: $`\operatorname{comap}_f(I)`
+  is the unit ideal sheaf exactly when $`f` maps into the complement of the support of $`I`.
+* {forward}`AlgebraicGeometry.Scheme.IdealSheafData.comap_injective_of_isIso`,
+  {forward}`AlgebraicGeometry.Scheme.IdealSheafData.comap_inj_of_isIso`: pulling back along an
   isomorphism of schemes is injective on ideal sheaves.
 -/
 
@@ -101,9 +110,10 @@ private lemma comap_mul_of_isAffine [IsAffine Y] (I J : Y.IdealSheafData) (f : X
       rw [comap_ofIdealTop, comap_ofIdealTop]
     _ = I.comap f * J.comap f := by rw [← hI, ← hJ]
 
-/-- **Inverse images of ideal sheaves are multiplicative.** For every morphism `f : X ⟶ Y`, the
-inverse image of `I * J` is `I.comap f * J.comap f`. If these ideals define effective Cartier
-divisors, this is the ideal-sheaf identity underlying compatibility of their sum with pullback. -/
+/-- *Inverse images of ideal sheaves are multiplicative.* For every morphism
+$`f : X \longrightarrow Y`, the inverse image of $`I \cdot J` is {lean}`I.comap f * J.comap f`. If
+these ideals define effective Cartier divisors, this is the ideal-sheaf identity underlying
+compatibility of their sum with pullback. -/
 @[simp]
 theorem comap_mul (I J : Y.IdealSheafData) (f : X ⟶ Y) :
     (I * J).comap f = I.comap f * J.comap f := by
@@ -135,8 +145,8 @@ theorem comap_mul (I J : Y.IdealSheafData) (f : X ⟶ Y) :
     _ = (I.comap f * J.comap f).comap g := (comap_mul_of_isOpenImmersion _ _ _).symm
 
 /-- The inverse image of a power of an ideal sheaf is the power of the inverse image. When the
-ideals define effective Cartier divisors, this identifies the inverse image of `n • D` with `n`
-times the inverse image of `D`. -/
+ideals define effective Cartier divisors, this identifies the inverse image of $`n \cdot D` with
+{lean}`n` times the inverse image of $`D`. -/
 @[simp]
 theorem comap_pow (I : Y.IdealSheafData) (f : X ⟶ Y) (n : ℕ) :
     (I ^ n).comap f = I.comap f ^ n := by
@@ -144,8 +154,8 @@ theorem comap_pow (I : Y.IdealSheafData) (f : X ⟶ Y) (n : ℕ) :
   | zero => simp
   | succ n hn => rw [pow_succ, pow_succ, comap_mul, hn]
 
-/-- If `J.comap f ≤ I`, i.e. `f` carries `V(I)` into `V(J)` scheme-theoretically, then
-`J ^ n ≤ (I ^ n).map f`, so `f` carries `V(I ^ n)` into `V(J ^ n)`. -/
+/-- If {lean}`J.comap f ≤ I`, i.e. {lean}`f` carries $`V(I)` into $`V(J)` scheme-theoretically, then
+{lean}`J ^ n ≤ (I ^ n).map f`, so {lean}`f` carries $`V(I^n)` into $`V(J^n)`. -/
 theorem pow_le_map_pow {I : X.IdealSheafData} {J : Y.IdealSheafData} {f : X ⟶ Y}
     (hf : J.comap f ≤ I) (n : ℕ) : J ^ n ≤ (I ^ n).map f :=
   le_map_iff_comap_le.mpr ((comap_pow J f n).trans_le (pow_le_pow_left₀ bot_le hf n))
@@ -161,15 +171,15 @@ theorem comap_prod {ι : Type*} (s : Finset ι) (I : ι → Y.IdealSheafData) (f
   | empty => simp
   | insert i s hi hs => rw [Finset.prod_insert hi, Finset.prod_insert hi, comap_mul, hs]
 
-/-- The open complement of the support of `I.comap f` is the inverse image of the open complement
-of the support of `I`. -/
+/-- The open complement of the support of {lean}`I.comap f` is the inverse image of the open
+complement of the support of {lean}`I`. -/
 theorem compl_support_comap (I : Y.IdealSheafData) (f : X ⟶ Y) :
     (I.comap f).support.compl = f ⁻¹ᵁ I.support.compl := by
   ext x
   simp [support_comap]
 
-/-- The inverse image of an ideal sheaf `I` along `f` is the unit ideal sheaf exactly when `f`
-maps into the open complement of `V(I)`. -/
+/-- The inverse image of an ideal sheaf {lean}`I` along {lean}`f` is the unit ideal sheaf exactly
+when {lean}`f` maps into the open complement of $`V(I)`. -/
 theorem comap_eq_top_iff (I : Y.IdealSheafData) (f : X ⟶ Y) :
     I.comap f = ⊤ ↔ f ⁻¹ᵁ I.support.compl = ⊤ := by
   rw [← support_eq_bot_iff, ← compl_support_comap, ← TopologicalSpace.Closeds.coe_eq_empty,
@@ -199,10 +209,11 @@ theorem comap_inj_of_isIso {I J : Y.IdealSheafData} (f : X ⟶ Y) [IsIso f] :
     I.comap f = J.comap f ↔ I = J :=
   (comap_injective_of_isIso f).eq_iff
 
-/-- **The inclusion of an inverse image lies over the inclusion of the closed subscheme.** For a
-commutative square `g ≫ q = q' ≫ f`, the closed subscheme of the inverse image `I.comap g`, as a
-scheme over `S'` through `q'`, maps to the closed subscheme of `I`, as a scheme over `S` through
-`q`, over `f`. The square need not be a pullback square. -/
+/-- *The inclusion of an inverse image lies over the inclusion of the closed subscheme.* For a
+commutative square $`g \gg q = q' \gg f`, the closed subscheme of the inverse image
+{lean}`I.comap g`, as a scheme over {lean}`S'` through {lean}`q'`, maps to the closed subscheme of
+{lean}`I`, as a scheme over {lean}`S` through {lean}`q`, over {lean}`f`. The square need not be a
+pullback square. -/
 theorem comap_subschemeι_comp_comp {X' S S' : Scheme.{u}} (I : X.IdealSheafData) {g : X' ⟶ X}
     {q : X ⟶ S} {q' : X' ⟶ S'} {f : S' ⟶ S} (w : g ≫ q = q' ≫ f) :
     ((I.comap g).subschemeι ≫ q') ≫ f =

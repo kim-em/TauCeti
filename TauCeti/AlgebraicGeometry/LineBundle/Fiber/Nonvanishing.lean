@@ -12,6 +12,8 @@ import TauCeti.AlgebraicGeometry.IdealSheaf.SchemeTheoreticallyDominant
 import TauCeti.AlgebraicGeometry.LineBundle.BaseIdeal.Basic
 import TauCeti.AlgebraicGeometry.Morphisms.SchemeTheoreticallyDominant
 
+set_option doc.verso true
+
 /-!
 # Nonzero sections on residue fibres
 

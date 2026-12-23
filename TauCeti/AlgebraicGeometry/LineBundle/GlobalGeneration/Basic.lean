@@ -10,28 +10,31 @@ public import Mathlib.Topology.JacobsonSpace
 public import TauCeti.AlgebraicGeometry.LineBundle.NonvanishingLocus
 public import TauCeti.AlgebraicGeometry.Modules.Sections
 public import TauCeti.AlgebraicGeometry.Modules.Skyscraper
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Global generation of line bundles
 
-A line bundle is globally generated if every point has a global section which generates its
-stalk. Equivalently, the nonvanishing loci of its global sections cover the scheme. A morphism
-to the residue skyscraper detects a generating section whenever its image is nonzero. This
-criterion turns surjectivity of restriction to a point into generation of the line bundle there.
-Global generation is equivalent to the existence of Mathlib's
-`SheafOfModules.GeneratingSections`, including the epimorphism from a free sheaf onto the
-line bundle; more generally, any indexed family of global sections whose nonvanishing loci cover
-`X` determines morphisms out of the invertible sheaf and induces an epimorphism from the free
-sheaf (`TauCeti.AlgebraicGeometry.hom_ext_of_iSup_nonvanishingLocus_eq_top`,
-`TauCeti.AlgebraicGeometry.epi_freeHomEquiv_symm_of_iSup_nonvanishingLocus_eq_top`). The trivial
-line bundle is globally generated
-(`TauCeti.AlgebraicGeometry.InvertibleSheaf.isGloballyGenerated_trivial`), and so is every line
-bundle on an affine scheme
-(`TauCeti.AlgebraicGeometry.InvertibleSheaf.isGloballyGenerated_of_isAffine`).
+A line bundle is globally generated if every point has a global section which generates its stalk.
+Equivalently, the nonvanishing loci of its global sections cover the scheme. A morphism to the
+residue skyscraper detects a generating section whenever its image is nonzero. This criterion turns
+surjectivity of restriction to a point into generation of the line bundle there. Global generation
+is equivalent to the existence of Mathlib's {name}`SheafOfModules.GeneratingSections`, including the
+epimorphism from a free sheaf onto the line bundle; more generally, any indexed family of global
+sections whose nonvanishing loci cover $`X` determines morphisms out of the invertible sheaf and
+induces an epimorphism from the free sheaf
+({forward}`TauCeti.AlgebraicGeometry.hom_ext_of_iSup_nonvanishingLocus_eq_top`,
+{forward}`TauCeti.AlgebraicGeometry.epi_freeHomEquiv_symm_of_iSup_nonvanishingLocus_eq_top`). The
+trivial line bundle is globally generated
+({forward}`TauCeti.AlgebraicGeometry.InvertibleSheaf.isGloballyGenerated_trivial`), and so is every
+line bundle on an affine scheme
+({forward}`TauCeti.AlgebraicGeometry.InvertibleSheaf.isGloballyGenerated_of_isAffine`).
 
 ## References
 
-* R. Hartshorne, *Algebraic Geometry*, Chapter II, Section 7.
+* R. Hartshorne, _Algebraic Geometry_, Chapter II, Section 7.
 -/
 
 public section
@@ -98,8 +101,8 @@ theorem exists_skyscraperResidueFieldHom_ne_zero (x : X) :
   rw [hf hx, hs, e.symm_apply_apply, map_one, map_zero] at this
   exact one_ne_zero this
 
-/-- A section of an invertible sheaf generates at `x` if some morphism to the residue
-skyscraper at `x` sends it to a nonzero element. -/
+/-- A section of an invertible sheaf generates at {lean}`x` if some morphism to the residue
+skyscraper at {lean}`x` sends it to a nonzero element. -/
 theorem mem_nonvanishingLocus_of_app_ne_zero {U : X.Opens}
     {x : X} (hx : x ∈ U) (φ : M ⟶ Scheme.skyscraperResidueField x)
     (s : Γ(M, U)) (hs : φ.app U s ≠ 0) : x ∈ M.nonvanishingLocus s := by
@@ -136,7 +139,7 @@ theorem mem_nonvanishingLocus_of_app_ne_zero {U : X.Opens}
   exact hmem.right
 
 /-- Morphisms out of an invertible sheaf are determined by their values on a family of global
-sections whose nonvanishing loci cover `X`. -/
+sections whose nonvanishing loci cover {lean}`X`. -/
 theorem hom_ext_of_iSup_nonvanishingLocus_eq_top {ι : Type*} {f : ι → Γ(M, ⊤)}
     (hcover : (⨆ i, M.nonvanishingLocus (f i)) = ⊤) {N : X.Modules} (p q : M ⟶ N)
     (htop : ∀ i, p.app ⊤ (f i) = q.app ⊤ (f i)) : p = q := by
@@ -163,8 +166,8 @@ theorem hom_ext_of_iSup_nonvanishingLocus_eq_top {ι : Type*} {f : ι → Γ(M, 
     ← TopCat.Presheaf.germ_res_apply N.presheaf k x hxV]
   exact congrArg _ heq
 
-/-- A family of global sections of an invertible sheaf whose nonvanishing loci cover `X` induces an
-epimorphism from the free sheaf onto `M`. -/
+/-- A family of global sections of an invertible sheaf whose nonvanishing loci cover {lean}`X`
+induces an epimorphism from the free sheaf onto {lean}`M`. -/
 theorem epi_freeHomEquiv_symm_of_iSup_nonvanishingLocus_eq_top {ι : Type u} (f : ι → Γ(M, ⊤))
     (hcover : (⨆ i, M.nonvanishingLocus (f i)) = ⊤) :
     Epi (M.freeHomEquiv.symm (fun i ↦ M.sectionsEquivTop.symm (f i))) := by
@@ -197,7 +200,8 @@ theorem isGloballyGenerated_iff {L : InvertibleSheaf X} :
     L.IsGloballyGenerated ↔ ∀ x : X, ∃ s : Γ(L.obj, ⊤), x ∈ L.obj.nonvanishingLocus s :=
   Iff.rfl
 
-/-- Global generation is equivalent to the nonvanishing loci of global sections covering `X`. -/
+/-- Global generation is equivalent to the nonvanishing loci of global sections covering {lean}`X`.
+-/
 theorem isGloballyGenerated_iff_iSup_nonvanishingLocus_eq_top {L : InvertibleSheaf X} :
     L.IsGloballyGenerated ↔ (⨆ s : Γ(L.obj, ⊤), L.obj.nonvanishingLocus s) = ⊤ := by
   constructor

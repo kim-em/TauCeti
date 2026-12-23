@@ -16,7 +16,7 @@ set_option doc.verso true
 # The isotropic Grassmannian
 
 Let $`\omega` be a bilinear form on a module $`M` over a commutative ring $`R`. A point of the
-Grassmannian scheme `G(k, M) = Module.Grassmannian.scheme R M k` over $`\operatorname{Spec} A` is an
+Grassmannian scheme $`G(k, M) = \operatorname{scheme}(R, M, k)` over $`\operatorname{Spec} A` is an
 $`A`-submodule $`N` of $`A \otimes_{R} M` whose quotient is finite projective of constant rank $`k`
 ({name}`Module.Grassmannian.schemeHomEquiv`); it is _isotropic_ when the base change $`\omega_A` of
 $`\omega` vanishes on $`N \times N`. This file constructs the *isotropic Grassmannian*, the closed
@@ -31,22 +31,23 @@ The closed subscheme is the instance {name}`Module.Grassmannian.schemeIdealLocus
 construction of closed subschemes of $`G(k, M)` cut out by ideals of points: isotropy is cut out by
 the ideal {name}`Module.Grassmannian.isotropicLocus` of the values of $`\omega_A` on $`N \times N`,
 whose formation commutes with base change ({name}`Module.Grassmannian.isotropicLocus_map`). Over an
-affine open $`U` of $`G(k, M)`, the ideal of the isotropic Grassmannian is `isotropicLocus` of the
-point over $`\Gamma(G(k, M), U)` classifying the inclusion of $`U`.
+affine open $`U` of $`G(k, M)`, the ideal of the isotropic Grassmannian is
+{name (full := Module.Grassmannian.isotropicLocus)}`isotropicLocus` of the point over
+$`\Gamma(G(k, M), U)` classifying the inclusion of $`U`.
 
 ## Main definitions
 
-* `Module.Grassmannian.schemeIsotropicLocus k ω`: the ideal sheaf on $`G(k, M)` of the isotropic
-  Grassmannian.
-* `Module.Grassmannian.schemeIsotropicLocusHomEquiv k ω A`: the isotropic points of
-  `G(k, A ⊗[R] M; A)` are the morphisms from $`\operatorname{Spec} A` to the isotropic Grassmannian
-  over $`\operatorname{Spec} R`.
+* {forward}`Module.Grassmannian.schemeIsotropicLocus`: the ideal sheaf on $`G(k, M)` of the
+  isotropic Grassmannian of $`\omega`.
+* {forward}`Module.Grassmannian.schemeIsotropicLocusHomEquiv`: for an $`R`-algebra $`A`, the
+  isotropic points of $`G(k, A \otimes_{R} M; A)` are the morphisms from $`\operatorname{Spec} A`
+  to the isotropic Grassmannian over $`\operatorname{Spec} R`.
 
 ## Main results
 
 * {forward}`Module.Grassmannian.comap_toSchemeHom_schemeIsotropicLocus`: the inverse image of the
   isotropic Grassmannian along the morphism $`\operatorname{Spec} A \longrightarrow G(k, M)`
-  classifying a point $`N` is the zero scheme of `N.isotropicLocus ω`.
+  classifying a point $`N` is the zero scheme of $`\operatorname{isotropicLocus}(N, \omega)`.
 * {forward}`Module.Grassmannian.schemeIsotropicLocus_le_ker_toSchemeHom_iff`: *the universal
   property*; the morphism classifying $`N` factors through the isotropic Grassmannian exactly when
   $`N` is isotropic for $`\omega_A`.
@@ -54,7 +55,7 @@ point over $`\Gamma(G(k, M), U)` classifying the inclusion of $`U`.
   isotropic subspace over a field and identifies its image in the ambient Grassmannian.
 * {forward}`Module.Grassmannian.isEmpty_subscheme_schemeIsotropicLocus_of_two_mul_lt_card`: the
   isotropic Grassmannian of a form with unit Gram determinant on a free module of rank $`n` is empty
-  when `2 k < n`.
+  when $`2 k < n`.
 * {forward}`Module.Grassmannian.nonempty_subscheme_schemeIsotropicLocus_of_toMatrix_eq_J`: for a
   symplectic basis of a module of rank $`2m`, it is nonempty over a nontrivial ring when
   $`m \le k \le 2m`.
@@ -62,7 +63,7 @@ point over $`\Gamma(G(k, M), U)` classifying the inclusion of $`U`.
   of a module of rank $`2m` over a nontrivial ring, it is nonempty exactly when $`m \le k \le 2m`.
 
 For a form with unit Gram determinant on a free module of rank $`n`, the isotropic Grassmannian of
-quotient rank $`k` is empty when `2 k < n`, since its points over residue fields would be isotropic
+quotient rank $`k` is empty when $`2 k < n`, since its points over residue fields would be isotropic
 subspaces of more than half the dimension
 ({forward}`Module.Grassmannian.isEmpty_subscheme_schemeIsotropicLocus_of_two_mul_lt_card`); it is
 also empty when $`k > n`, since a quotient of an $`n`-dimensional space has dimension at most $`n`.
@@ -75,7 +76,7 @@ $`2m` over a nontrivial ring is empty exactly when $`r > m`.
 
 For $`M` finite over $`R`, the isotropic Grassmannian is proper over $`\operatorname{Spec} R` by
 instance inference, as a closed subscheme of the proper Grassmannian scheme
-(`Module.Grassmannian.isProper_toSpec`).
+({name (scope := "TauCeti.AlgebraicGeometry.Grassmannian.Proper")}`Module.Grassmannian.isProper_toSpec`).
 
 ## References
 
@@ -101,8 +102,8 @@ variable (k) in
 /-- The ideal sheaf of the *isotropic Grassmannian* of a bilinear form {lean}`ω` on {lean}`M`: the
 closed subscheme of the Grassmannian scheme $`G(k, M)` over which the tautological submodule is
 isotropic for {lean}`ω`. A morphism $`\operatorname{Spec} A \longrightarrow G(k, M)` over
-$`\operatorname{Spec} R`, classifying a point $`N` of `G(k, A ⊗[R] M; A)`, factors through this
-closed subscheme exactly when $`N` is isotropic for the base change of {lean}`ω` to $`A`
+$`\operatorname{Spec} R`, classifying a point $`N` of $`G(k, A \otimes_{R} M; A)`, factors through
+this closed subscheme exactly when $`N` is isotropic for the base change of {lean}`ω` to $`A`
 ({forward}`Module.Grassmannian.schemeIsotropicLocus_le_ker_toSchemeHom_iff`). Over an affine open
 $`U`, its ideal is {name}`Module.Grassmannian.isotropicLocus` of the point over
 $`\Gamma(G(k, M), U)` classifying the inclusion of $`U`. -/
@@ -184,8 +185,8 @@ theorem toSchemeHom_schemeIsotropicLocusHomEquiv_symm_apply (ω : LinearMap.Bili
     (fun N ↦ N.isotropicLocus ω) (fun f N ↦ isotropicLocus_map f N ω) h
 
 /-- A point of the isotropic Grassmannian gives, at its residue field $`K`, a point of
-`G(k, K ⊗[R] M; K)` that is isotropic for $`\omega_K` and maps to the image of the given point
-in the ambient Grassmannian. -/
+$`G(k, K \otimes_{R} M; K)` that is isotropic for $`\omega_K` and maps to the image of the given
+point in the ambient Grassmannian. -/
 theorem exists_field_point_le_orthogonal {ω : LinearMap.BilinForm R M}
     (x : (schemeIsotropicLocus k ω).subscheme) :
     ∃ (K : Type u) (_ : Field K) (_ : Algebra R K) (N : G(k, K ⊗[R] M; K))
@@ -229,8 +230,10 @@ theorem isEmpty_subscheme_schemeIsotropicLocus_of_two_mul_lt_card {ι : Type*} [
 {lean}`b` be a symplectic basis of {lean}`M` indexed by $`\iota \oplus \iota`, with Gram matrix
 {name}`Matrix.J` for {lean}`ω`, so {lean}`M` has rank $`2m` with $`m = |\iota|`. Over a nontrivial
 ring, the isotropic Grassmannian of quotient rank {lean}`k` with $`m \le k \le 2m` is nonempty:
-relabelling {lean}`b` by `ι ≃ Fin (2m - k) ⊕ Fin (k - m)`, it has the point over {lean}`R` given by
-the span of the first $`2m - k` vectors `b (inl i)`, the base point of the standard isotropic chart.
+relabelling {lean}`b` by
+$`\iota \simeq \operatorname{Fin}(2m - k) \oplus \operatorname{Fin}(k - m)`, it has the point over
+{lean}`R` given by the span of the first $`2m - k` vectors $`b(\operatorname{inl}(i))`, the base
+point of the standard isotropic chart.
 -/
 theorem nonempty_subscheme_schemeIsotropicLocus_of_toMatrix_eq_J [Nontrivial R] {ι : Type*}
     [Fintype ι] [DecidableEq ι] (b : Basis (ι ⊕ ι) R M) {ω : LinearMap.BilinForm R M}

@@ -7,12 +7,15 @@ module
 
 public import TauCeti.AlgebraicGeometry.GroupScheme.Diagonalizable.MultiplicativeType
 public import TauCeti.Algebra.AlgebraicGroup.DiagonalizableGroup.Equivalence
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Diagonalizable group schemes over fields
 
-`isDiagonalizable_iff_diagonalizableGroupSchemeProperty` compares scheme-level
-diagonalizability with the Hopf-spectrum criterion over a field.
+{forward (full := TauCeti.GroupScheme.isDiagonalizable_iff_diagonalizableGroupSchemeProperty)}`isDiagonalizable_iff_diagonalizableGroupSchemeProperty`
+compares scheme-level diagonalizability with the Hopf-spectrum criterion over a field.
 -/
 
 public section
@@ -24,8 +27,8 @@ universe u
 namespace TauCeti.GroupScheme
 
 open Opposite DiagonalizableGroup in
-/-- Over a field `k`, `IsDiagonalizable` agrees with the Hopf-spectrum criterion
-`diagonalizableGroupSchemeProperty`. -/
+/-- Over a field {lean}`k`, {name}`IsDiagonalizable` agrees with the Hopf-spectrum criterion
+{name}`diagonalizableGroupSchemeProperty`. -/
 theorem isDiagonalizable_iff_diagonalizableGroupSchemeProperty {k : Type u} [Field k]
     {G : Grp (Over (Spec (CommRingCat.of k)))} :
     IsDiagonalizable G ↔ diagonalizableGroupSchemeProperty k G := by

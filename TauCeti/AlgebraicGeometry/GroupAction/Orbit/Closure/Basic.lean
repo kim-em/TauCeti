@@ -9,6 +9,8 @@ public import TauCeti.AlgebraicGeometry.GroupAction.ClosedOrbit
 public import TauCeti.AlgebraicGeometry.SchemeTheoreticImage.Basic
 public import Mathlib.AlgebraicGeometry.Morphisms.Proper
 
+set_option doc.verso true
+
 /-!
 # Scheme-theoretic orbit closures and closed orbit schemes
 
@@ -29,8 +31,8 @@ for nonreduced groups.
 
 ## References
 
-* J. S. Milne, *Algebraic Groups* (2017), §§7.c–7.f.
-* A. Borel, *Linear Algebraic Groups*, 2nd ed., §1.8 (the closed-orbit lemma).
+* J. S. Milne, _Algebraic Groups_ (2017), §§7.c–7.f.
+* A. Borel, _Linear Algebraic Groups_, 2nd ed., §1.8 (the closed-orbit lemma).
 * The Stacks Project, Tag 01R5 (scheme-theoretic images).
 -/
 

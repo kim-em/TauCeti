@@ -12,6 +12,8 @@ import TauCeti.AlgebraicGeometry.GroupScheme.Infinitesimal.Derivation
 import TauCeti.AlgebraicGeometry.TangentSpace.SplitSquareZero
 import TauCeti.AlgebraicGeometry.TangentSpace.NontrivialLift
 
+set_option doc.verso true
+
 /-!
 # Ramification of power maps on smooth group schemes
 

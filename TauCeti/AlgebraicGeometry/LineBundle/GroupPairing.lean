@@ -11,46 +11,73 @@ public import TauCeti.AlgebraicGeometry.LineBundle.Functoriality
 import Mathlib.Tactic.Abel
 import TauCeti.CategoryTheory.Comma.Over.Pullback
 import TauCeti.CategoryTheory.Monoidal.Cartesian.Over
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The pairing of a line bundle class on a group scheme
 
-Let `G` be a monoid object of `Over S`, for instance a group scheme over `S`. Its `T`-points
-`x y : T ⟶ G`, for `T` over `S`, form a monoid (Mathlib's scoped instance
-`CategoryTheory.Hom.monoid`), written multiplicatively like the Picard group
-`LineBundleClass`. A class `c` of line bundles on `G` pulls back along a `T`-point `x` to the
-class `x^*c = LineBundleClass.pullback x.left c` on `T`. This file defines
+Let $`G` be a monoid object of
+{forward_lean (ns := TauCeti.AlgebraicGeometry)}`CategoryTheory.Over (S : AlgebraicGeometry.Scheme)`,
+for instance a group scheme over $`S`. Its $`T`-points $`x y : T \longrightarrow G`, for $`T` over
+$`S`, form a monoid (Mathlib's scoped instance {name}`CategoryTheory.Hom.monoid`), written
+multiplicatively like the Picard group
+{forward_lean (ns := TauCeti.AlgebraicGeometry.LineBundleClass.ParallelogramLaw)}`LineBundleClass`.
+A class $`c` of line bundles on $`G` pulls back along a $`T`-point $`x` to the class $`x^*c` =
+{name}`TauCeti.AlgebraicGeometry.LineBundleClass.pullback` of $`c` along the underlying scheme
+morphism of $`x` on $`T`. This file defines
 
-* `LineBundleClass.pairing c x y = (x y)^*c · (x^*c)⁻¹ · (y^*c)⁻¹ · 1^*c`, a class on `T`, which
-  measures how far `x ↦ x^*c` is from being multiplicative; written additively it is
-  `⟨x, y⟩_c = (x + y)^*c − x^*c − y^*c + 0^*c`;
-* `LineBundleClass.ParallelogramLaw c`, for a group object `G`: for every `T` over `S` and all
-  `T`-points `x`, `y`, `(x y)^*c · (x / y)^*c · (1^*c)² = (x^*c · y^*c)²`; additively,
-  `(x + y)^*c + (x − y)^*c + 2·0^*c = 2(x^*c + y^*c)`.
+* $`\operatorname{pairing}(c, x, y) = (xy)^*c \cdot (x^*c)^{-1} \cdot (y^*c)^{-1} \cdot 1^*c`, a
+  class on $`T`, which measures how far $`x \mapsto x^*c` is from being multiplicative; written
+  additively it is $`\langle x, y\rangle_c = (x + y)^*c - x^*c - y^*c + 0^*c`;
+* {forward (full := TauCeti.AlgebraicGeometry.LineBundleClass.ParallelogramLaw)}`LineBundleClass.ParallelogramLaw`
+  of $`c`, for a group object $`G`: for every $`T` over $`S` and all $`T`-points $`x`, $`y`,
+  $`(xy)^*c \cdot (x / y)^*c \cdot (1^*c)^2 = (x^*c \cdot y^*c)^2`; additively,
+  $`(x + y)^*c + (x - y)^*c + 2 \cdot 0^*c = 2(x^*c + y^*c)`.
 
-The pairing is natural in `T` (`LineBundleClass.pullback_pairing`), trivial when one point is the
-unit (`LineBundleClass.pairing_one_left`, `LineBundleClass.pairing_one_right`), and a group
-homomorphism in the class (`LineBundleClass.pairingClassHom`, with `LineBundleClass.pairing_pow`
-and `LineBundleClass.pairing_zpow`), compatible with pullback along monoid homomorphisms
-(`LineBundleClass.pairing_pullback`), and symmetric on a commutative monoid object
-(`LineBundleClass.pairing_comm`). Pullback along the inverse of a
-point is pullback along the point of the pullback along the inversion
-(`LineBundleClass.pullback_inv_point`). The classes satisfying the
-parallelogram law form a subgroup (`LineBundleClass.ParallelogramLaw.one`,
-`LineBundleClass.ParallelogramLaw.mul`, `LineBundleClass.ParallelogramLaw.inv`).
+The pairing is natural in $`T`
+({forward (full := TauCeti.AlgebraicGeometry.LineBundleClass.pullback_pairing)}`LineBundleClass.pullback_pairing`),
+trivial when one point is the unit
+({forward (full := TauCeti.AlgebraicGeometry.LineBundleClass.pairing_one_left)}`LineBundleClass.pairing_one_left`,
+{forward (full := TauCeti.AlgebraicGeometry.LineBundleClass.pairing_one_right)}`LineBundleClass.pairing_one_right`),
+and a group homomorphism in the class
+({forward (full := TauCeti.AlgebraicGeometry.LineBundleClass.pairingClassHom)}`LineBundleClass.pairingClassHom`,
+with
+{forward (full := TauCeti.AlgebraicGeometry.LineBundleClass.pairing_pow)}`LineBundleClass.pairing_pow`
+and
+{forward (full := TauCeti.AlgebraicGeometry.LineBundleClass.pairing_zpow)}`LineBundleClass.pairing_zpow`),
+compatible with pullback along monoid homomorphisms
+({forward (full := TauCeti.AlgebraicGeometry.LineBundleClass.pairing_pullback)}`LineBundleClass.pairing_pullback`),
+and symmetric on a commutative monoid object
+({forward (full := TauCeti.AlgebraicGeometry.LineBundleClass.pairing_comm)}`LineBundleClass.pairing_comm`).
+Pullback along the inverse of a point is pullback along the point of the pullback along the
+inversion
+({forward (full := TauCeti.AlgebraicGeometry.LineBundleClass.pullback_inv_point)}`LineBundleClass.pullback_inv_point`).
+The classes satisfying the parallelogram law form a subgroup
+({forward (full := TauCeti.AlgebraicGeometry.LineBundleClass.ParallelogramLaw.one)}`LineBundleClass.ParallelogramLaw.one`,
+{forward (full := TauCeti.AlgebraicGeometry.LineBundleClass.ParallelogramLaw.mul)}`LineBundleClass.ParallelogramLaw.mul`,
+{forward (full := TauCeti.AlgebraicGeometry.LineBundleClass.ParallelogramLaw.inv)}`LineBundleClass.ParallelogramLaw.inv`).
 
 ## References
 
-* The definitions follow the folder `grh` of https://github.com/lsernau/grh-lean at commit
-  72fead102f663d5c7a407964a13dc0cf9d977207 (`New.Pic.atPoint`, `New.Pic.pairing`,
-  `New.Pic.ParallelogramLaw`).
-* `LineBundleClass.pairing_comm` and `LineBundleClass.pairing_pullback` state
-  `New.Variety.pairing_comm` and `New.Variety.pairing_comp` of `Lib/Shimura/AbelianScheme/Pairings`
-  in the same repository and commit.
-* `LineBundleClass.pairing_pow`, `LineBundleClass.pairing_zpow`, `LineBundleClass.pairing_pullback`
-  and `LineBundleClass.pairing_comm` are adapted from
-  [Tau Ceti PR #50491](https://github.com/TauCetiProject/TauCeti/pull/50491) by @righi, at commit
-  `b1e5eb414b97dbb97f7504de32a1d9aea49718da`.
+* The definitions follow the folder grh of https://github.com/lsernau/grh-lean at commit
+  72fead102f663d5c7a407964a13dc0cf9d977207 (the source's New.Pic.atPoint, the source's
+  New.Pic.pairing, the source's New.Pic.ParallelogramLaw).
+* {forward (full := TauCeti.AlgebraicGeometry.LineBundleClass.pairing_comm)}`LineBundleClass.pairing_comm`
+  and
+  {forward (full := TauCeti.AlgebraicGeometry.LineBundleClass.pairing_pullback)}`LineBundleClass.pairing_pullback`
+  state the source's lemma New.Variety.pairing_comm and the source's lemma New.Variety.pairing_comp
+  of the source file Lib/Shimura/AbelianScheme/Pairings in the same repository and commit.
+* {forward (full := TauCeti.AlgebraicGeometry.LineBundleClass.pairing_pow)}`LineBundleClass.pairing_pow`,
+  {forward (full := TauCeti.AlgebraicGeometry.LineBundleClass.pairing_zpow)}`LineBundleClass.pairing_zpow`,
+  {forward (full := TauCeti.AlgebraicGeometry.LineBundleClass.pairing_pullback)}`LineBundleClass.pairing_pullback`
+  and
+  {forward (full := TauCeti.AlgebraicGeometry.LineBundleClass.pairing_comm)}`LineBundleClass.pairing_comm`
+  are adapted from [Tau Ceti PR #50491](https://github.com/TauCetiProject/TauCeti/pull/50491) by
+  @righi, at commit [b1e5eb414b97dbb97f7504de32a1d9aea49718da][TauCeti-b1e5eb4].
+
+[TauCeti-b1e5eb4]: https://github.com/TauCetiProject/TauCeti/tree/b1e5eb414b97dbb97f7504de32a1d9aea49718da
 -/
 
 public section
@@ -73,16 +100,16 @@ section Monoid
 
 variable [MonObj G] {T : Over S}
 
-/-- The **pairing** `⟨x, y⟩_c` of a line bundle class `c` on a monoid object `G` of `Over S`
-(for instance a group scheme), evaluated at two `T`-points `x` and `y`: the class
-`(x y)^*c · (x^*c)⁻¹ · (y^*c)⁻¹ · 1^*c` on `T`. Additively,
-`⟨x, y⟩_c = (x + y)^*c − x^*c − y^*c + 0^*c`. -/
+/-- The *pairing* $`\langle x, y\rangle_c` of a line bundle class {lean}`c` on a monoid object
+{lean}`G` of {lean}`Over S` (for instance a group scheme), evaluated at two {lean}`T`-points
+{lean}`x` and {lean}`y`: the class $`(xy)^*c \cdot (x^*c)^{-1} \cdot (y^*c)^{-1} \cdot 1^*c` on
+{lean}`T`. Additively, $`\langle x, y\rangle_c = (x + y)^*c - x^*c - y^*c + 0^*c`. -/
 noncomputable def pairing (c : LineBundleClass G.left) {T : Over S} (x y : T ⟶ G) :
     LineBundleClass T.left :=
   pullback (x * y).left c * (pullback x.left c)⁻¹ * (pullback y.left c)⁻¹ *
     pullback (1 : T ⟶ G).left c
 
-/-- Unfolding lemma for `LineBundleClass.pairing`. -/
+/-- Unfolding lemma for {name}`LineBundleClass.pairing`. -/
 lemma pairing_def (c : LineBundleClass G.left) {T : Over S} (x y : T ⟶ G) :
     pairing c x y = pullback (x * y).left c * (pullback x.left c)⁻¹ * (pullback y.left c)⁻¹ *
       pullback (1 : T ⟶ G).left c :=
@@ -100,8 +127,8 @@ lemma pullback_one_point {c : LineBundleClass G.left} (hunit : pullback η[G].le
     pullback (1 : T ⟶ G).left c = 1 := by
   rw [pullback_one_point_eq, hunit, pullback_one]
 
-/-- After normalization at the unit point, the discrepancy between pullback at `x * y` and
-the product of pullbacks at `x` and `y` is the pairing. -/
+/-- After normalization at the unit point, the discrepancy between pullback at $`x \cdot y` and
+the product of pullbacks at {lean}`x` and {lean}`y` is the pairing. -/
 lemma div_pullback_one_mul (c : LineBundleClass G.left) (x y : T ⟶ G) :
     pullback (x * y).left c / pullback (1 : T ⟶ G).left c =
       (pullback x.left c / pullback (1 : T ⟶ G).left c) *
@@ -117,8 +144,8 @@ lemma pairing_mul_pairing_assoc (c : LineBundleClass G.left) (x y z : T ⟶ G) :
   simp only [pairing_def, _root_.mul_assoc, ofMul_mul, ofMul_inv]
   abel
 
-/-- The pairing is natural in the test object: pulling `⟨x, y⟩_c` back along `g : T' ⟶ T` gives
-the pairing of the composites `g ≫ x` and `g ≫ y`. -/
+/-- The pairing is natural in the test object: pulling $`\langle x, y\rangle_c` back along
+$`g : T' \longrightarrow T` gives the pairing of the composites $`g \gg x` and $`g \gg y`. -/
 @[simp]
 lemma pullback_pairing (c : LineBundleClass G.left) {T T' : Over S} (g : T' ⟶ T)
     (x y : T ⟶ G) : pullback g.left (pairing c x y) = pairing c (g ≫ x) (g ≫ y) := by
@@ -149,7 +176,8 @@ lemma pairing_pullback_hom (d : LineBundleClass S) (x y : T ⟶ G) :
 lemma pairing_one {T : Over S} (x y : T ⟶ G) : pairing (1 : LineBundleClass G.left) x y = 1 := by
   simp only [pairing_def, pullback_one, inv_one, _root_.mul_one]
 
-/-- The pairing is multiplicative in the class: `⟨x, y⟩_{c d} = ⟨x, y⟩_c · ⟨x, y⟩_d`. -/
+/-- The pairing is multiplicative in the class:
+$`\langle x, y\rangle_{c d} = \langle x, y\rangle_c \cdot \langle x, y\rangle_d`. -/
 @[simp]
 lemma pairing_mul (c d : LineBundleClass G.left) {T : Over S} (x y : T ⟶ G) :
     pairing (c * d) x y = pairing c x y * pairing d x y := by
@@ -175,28 +203,29 @@ lemma pairing_inv (c : LineBundleClass G.left) {T : Over S} (x y : T ⟶ G) :
   map_inv (pairingClassHom x y) c
 
 /-- The pairing of a power of a class is the power of the pairing:
-`⟨x, y⟩_{c ^ n} = ⟨x, y⟩_c ^ n`. -/
+$`\langle x, y\rangle_{c^n} = \langle x, y\rangle_c^n`. -/
 @[simp]
 lemma pairing_pow (c : LineBundleClass G.left) (n : ℕ) {T : Over S} (x y : T ⟶ G) :
     pairing (c ^ n) x y = pairing c x y ^ n :=
   map_pow (pairingClassHom x y) c n
 
 /-- The pairing of an integer power of a class is the integer power of the pairing:
-`⟨x, y⟩_{c ^ n} = ⟨x, y⟩_c ^ n`. -/
+$`\langle x, y\rangle_{c^n} = \langle x, y\rangle_c^n`. -/
 @[simp]
 lemma pairing_zpow (c : LineBundleClass G.left) (n : ℤ) {T : Over S} (x y : T ⟶ G) :
     pairing (c ^ n) x y = pairing c x y ^ n :=
   map_zpow (pairingClassHom x y) c n
 
-/-- The pairing of a pulled-back class: for a homomorphism `f : H ⟶ G` of monoid objects,
-`⟨x, y⟩_{f^*c} = ⟨f x, f y⟩_c`. -/
+/-- The pairing of a pulled-back class: for a homomorphism $`f : H \longrightarrow G` of monoid
+objects, $`\langle x, y\rangle_{f^*c} = \langle f(x), f(y)\rangle_c`. -/
 @[simp]
 lemma pairing_pullback {H : Over S} [MonObj H] (f : H ⟶ G) [IsMonHom f]
     (c : LineBundleClass G.left) {T : Over S} (x y : T ⟶ H) :
     pairing (pullback f.left c) x y = pairing c (x ≫ f) (y ≫ f) := by
   simp only [pairing_def, pullback_comp, ← Over.comp_left, MonObj.mul_comp, MonObj.one_comp]
 
-/-- On a commutative monoid object the pairing is symmetric: `⟨x, y⟩_c = ⟨y, x⟩_c`. -/
+/-- On a commutative monoid object the pairing is symmetric:
+$`\langle x, y\rangle_c = \langle y, x\rangle_c`. -/
 lemma pairing_comm [IsCommMonObj G] (c : LineBundleClass G.left) {T : Over S} (x y : T ⟶ G) :
     pairing c x y = pairing c y x := by
   rw [pairing_def, pairing_def, mul_comm x y, mul_right_comm _ (pullback x.left c)⁻¹]
@@ -230,19 +259,20 @@ section Group
 variable [GrpObj G]
 
 /-- Pullback along the inverse of a point is pullback along the point of the pullback along the
-inversion of `G`. -/
+inversion of {lean}`G`. -/
 lemma pullback_inv_point (c : LineBundleClass G.left) {T : Over S} (x : T ⟶ G) :
     pullback (x⁻¹).left c = pullback x.left (pullback ι[G].left c) := by
   rw [Hom.inv_def, Over.comp_left, pullback_comp]
 
-/-- A line bundle class `c` on a group object `G` of `Over S` satisfies the **parallelogram law**
-if `(x y)^*c · (x / y)^*c · (1^*c)² = (x^*c · y^*c)²` for every `T` over `S` and all `T`-points
-`x` and `y`; additively, `(x + y)^*c + (x − y)^*c + 2·0^*c = 2(x^*c + y^*c)`. -/
+/-- A line bundle class {lean}`c` on a group object {lean}`G` of {lean}`Over S` satisfies the
+*parallelogram law* if $`(xy)^*c \cdot (x / y)^*c \cdot (1^*c)^2 = (x^*c \cdot y^*c)^2` for every
+$`T` over {lean}`S` and all $`T`-points $`x` and $`y`; additively,
+$`(x + y)^*c + (x - y)^*c + 2 \cdot 0^*c = 2(x^*c + y^*c)`. -/
 def ParallelogramLaw (c : LineBundleClass G.left) : Prop :=
   ∀ (T : Over S) (x y : T ⟶ G), pullback (x * y).left c * pullback (x / y).left c *
     pullback (1 : T ⟶ G).left c ^ 2 = (pullback x.left c * pullback y.left c) ^ 2
 
-/-- Unfolding lemma for `LineBundleClass.ParallelogramLaw`. -/
+/-- Unfolding lemma for {name}`LineBundleClass.ParallelogramLaw`. -/
 lemma parallelogramLaw_iff (c : LineBundleClass G.left) :
     ParallelogramLaw c ↔ ∀ (T : Over S) (x y : T ⟶ G), pullback (x * y).left c *
       pullback (x / y).left c * pullback (1 : T ⟶ G).left c ^ 2 =

@@ -11,6 +11,8 @@ public import TauCeti.AlgebraicGeometry.LineBundle.Germ
 public import TauCeti.AlgebraicGeometry.LineBundle.NonvanishingLocus
 import TauCeti.AlgebraicGeometry.Modules.Sheaf
 
+set_option doc.verso true
+
 /-!
 # Morphisms of line bundles on integral schemes
 
@@ -22,7 +24,7 @@ do not require Noetherianity or regularity.
 
 ## References
 
-* The Stacks Project, Section 31.14, *Effective Cartier divisors and invertible sheaves*.
+* The Stacks Project, Section 31.14, _Effective Cartier divisors and invertible sheaves_.
 -/
 
 public section

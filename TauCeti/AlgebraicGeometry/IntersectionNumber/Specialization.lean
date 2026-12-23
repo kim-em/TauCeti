@@ -11,29 +11,41 @@ public import TauCeti.AlgebraicGeometry.IntersectionNumber.Weight.Matrix
 public import TauCeti.AlgebraicGeometry.SpecialFiber.Picard
 import Mathlib.Algebra.Order.Field.Rat
 import TauCeti.LinearAlgebra.Matrix.MulVec.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Line-bundle specialization on regular models
 
-Let `R` be a discrete valuation ring with fraction field `K` and residue field `k`, and let
-`toBase : X ⟶ Spec R` be a proper regular integral Noetherian scheme of dimension at most two
-whose generic point lies over the generic point of `Spec R`. Building on generic-fibre Picard
-excision (`TauCeti.AlgebraicGeometry.SpecialFiber.Picard`) and following
-[Stacks, Chapter 55](https://stacks.math.columbia.edu/tag/0C2P) (specifically
-[Tag 0CEI](https://stacks.math.columbia.edu/tag/0CEI)) and Liu, Section 9.1, this file establishes:
+Let $`R` be a discrete valuation ring with fraction field $`K` and residue field $`k`, and let
+$`\operatorname{toBase} : X \to \operatorname{Spec} R` be a proper regular integral Noetherian
+scheme of dimension at most two whose generic point lies over the generic point of
+$`\operatorname{Spec} R`. Building on generic-fibre Picard excision
+({module}`TauCeti.AlgebraicGeometry.SpecialFiber.Picard`) and following [Stacks, Chapter
+55](https://stacks.math.columbia.edu/tag/0C2P) (specifically [Tag
+0CEI](https://stacks.math.columbia.edu/tag/0CEI)) and Liu, Section 9.1, this file establishes:
 
-* **Multidegrees and weighted intersection matrix** (`SpecialFiberCohomologyFiniteDimensional`,
-  `reducedSpecialFiberMultidegree`, `specialFiberMultidegreeOnFiber`, `specialFiberMultidegree`,
-  `specialFiberWeightedIntersectionMatrix`, `specialFiberMultidegree_verticalLineBundleLinear`):
-  compatible multidegree homomorphisms across `(X_s)_red`, `X_s`, and `X` sending
-  `∏_i [𝒪_X(C_i)]^{v_i}` to `v ᵥ* A'` where `a'_{ij} = a_{ij} / w_j`.
-* **Picard specialization and torsion lifting** (`specialFiberPicardSpecialization`,
-  `mem_ker_specialFiberPicardSpecialization_iff`,
-  `exists_dvd_specialFiberMultiplicity_and_pow_eq_one`,
-  `existsUnique_pullback_genericFiberι_eq_and_specialFiberMultidegree_eq_zero_and_pow_eq_one`):
-  descent of `specialFiberMultidegree` to `Pic(X_K) → (Component → ℤ) ⧸ range(vecMulLinear A')`,
-  characterization of its kernel by multidegree-zero extensions to `X`, and unique `n`-torsion
-  multidegree-zero model lifts on a proper flat regular model with connected special fibre when `n`
+* *Multidegrees and weighted intersection matrix*
+  ({forward (full := AlgebraicGeometry.Scheme.Hom.SpecialFiberCohomologyFiniteDimensional)}`SpecialFiberCohomologyFiniteDimensional`,
+  {forward (full := AlgebraicGeometry.Scheme.Hom.reducedSpecialFiberMultidegree)}`reducedSpecialFiberMultidegree`,
+  {forward (full := AlgebraicGeometry.Scheme.Hom.specialFiberMultidegreeOnFiber)}`specialFiberMultidegreeOnFiber`,
+  {forward (full := AlgebraicGeometry.Scheme.Hom.specialFiberMultidegree)}`specialFiberMultidegree`,
+  {forward (full := AlgebraicGeometry.Scheme.Hom.specialFiberWeightedIntersectionMatrix)}`specialFiberWeightedIntersectionMatrix`,
+  {forward (full := AlgebraicGeometry.Scheme.Hom.specialFiberMultidegree_verticalLineBundleLinear)}`specialFiberMultidegree_verticalLineBundleLinear`):
+  compatible multidegree homomorphisms across $`(X_s)_{\mathrm{red}}`, $`X_s`, and $`X` sending
+  $`\prod_i [\mathcal{O}_X(C_i)]^{v_i}` to $`v \cdot A'` where $`a'_{ij} = a_{ij} / w_j`.
+* *Picard specialization and torsion lifting*
+  ({forward (full := AlgebraicGeometry.Scheme.Hom.specialFiberPicardSpecialization)}`specialFiberPicardSpecialization`,
+  {forward (full := AlgebraicGeometry.Scheme.Hom.mem_ker_specialFiberPicardSpecialization_iff)}`mem_ker_specialFiberPicardSpecialization_iff`,
+  {forward (full := AlgebraicGeometry.Scheme.Hom.exists_dvd_specialFiberMultiplicity_and_pow_eq_one)}`exists_dvd_specialFiberMultiplicity_and_pow_eq_one`,
+  {forward (full := AlgebraicGeometry.Scheme.Hom.existsUnique_pullback_genericFiberι_eq_and_specialFiberMultidegree_eq_zero_and_pow_eq_one)}`existsUnique_pullback_genericFiberι_eq_and_specialFiberMultidegree_eq_zero_and_pow_eq_one`):
+  descent of
+  {forward (full := AlgebraicGeometry.Scheme.Hom.specialFiberMultidegree)}`specialFiberMultidegree`
+  to
+  $`\operatorname{Pic}(X_K) \to (\operatorname{Component} \to \mathbb{Z}) / \operatorname{range}(\operatorname{vecMulLinear}(A'))`,
+  characterization of its kernel by multidegree-zero extensions to $`X`, and unique $`n`-torsion
+  multidegree-zero model lifts on a proper flat regular model with connected special fibre when $`n`
   is coprime to every common divisor of the component multiplicities.
 
 ## References
@@ -44,7 +56,7 @@ excision (`TauCeti.AlgebraicGeometry.SpecialFiber.Picard`) and following
   [Tag 0C66](https://stacks.math.columbia.edu/tag/0C66)),
   [Tag 0C7H](https://stacks.math.columbia.edu/tag/0C7H), and
   [Tag 0CEI](https://stacks.math.columbia.edu/tag/0CEI).
-* Q. Liu, *Algebraic Geometry and Arithmetic Curves*, Section 9.1.
+* Q. Liu, _Algebraic Geometry and Arithmetic Curves_, Section 9.1.
 -/
 
 public section
@@ -63,8 +75,8 @@ universe u
 
 namespace AlgebraicGeometry.Scheme.Hom
 
-/-- Every irreducible component `C` of the special fibre of `toBase` has finite-dimensional
-`n`-th cohomology `H^n(C, 𝒪_C)` over the residue field of `R`. -/
+/-- Every irreducible component $`C` of the special fibre of {lean}`toBase` has finite-dimensional
+{lean}`n`-th cohomology $`H^n(C, \mathcal{O}_C)` over the residue field of {lean}`R`. -/
 abbrev SpecialFiberCohomologyFiniteDimensional {R : Type u} [CommRing R] [IsLocalRing R]
     {X : Scheme.{u}} (toBase : X ⟶ Spec (.of R)) (n : ℕ) : Prop :=
   ∀ (η : CodimensionOnePoint X) (hc : toBase η = closedPoint R),
@@ -75,10 +87,10 @@ abbrev SpecialFiberCohomologyFiniteDimensional {R : Type u} [CommRing R] [IsLoca
 
 namespace HasFiniteDimensionalSpecialFiberComponentTrivialCohomologyOne
 
-/-- `HasFiniteDimensionalSpecialFiberComponentTrivialCohomologyOne` restated as
-`SpecialFiberCohomologyFiniteDimensional 1`. The kernel needs several seconds to identify the two
-types, so pass this lemma instead of `hC.finiteDimensional_one` where the latter is expected; the
-identification is then checked only once. -/
+/-- {name}`HasFiniteDimensionalSpecialFiberComponentTrivialCohomologyOne` restated as
+{lean}`toBase.SpecialFiberCohomologyFiniteDimensional 1`. The kernel needs several seconds to
+identify the two types, so pass this lemma instead of {lean}`hC.finiteDimensional_one` where the
+latter is expected; the identification is then checked only once. -/
 theorem specialFiberCohomologyFiniteDimensional_one
     {R : Type u} [CommRing R] [IsLocalRing R] {X : Scheme.{u}} {toBase : X ⟶ Spec (.of R)}
     (hC : toBase.HasFiniteDimensionalSpecialFiberComponentTrivialCohomologyOne) :
@@ -87,19 +99,21 @@ theorem specialFiberCohomologyFiniteDimensional_one
 
 end HasFiniteDimensionalSpecialFiberComponentTrivialCohomologyOne
 
-/-! ### Multidegrees across `X`, `X_s`, and `(X_s)_red`, and the weighted intersection matrix -/
+/-! ### Multidegrees across $`X`, $`X_s`, and $`(X_s)_{\mathrm{red}}`, and the weighted intersection
+matrix -/
 
 section Multidegree
 
 variable {R : Type u} [CommRing R] [IsLocalRing R] [Ring.DimensionLEOne R]
   {X : Scheme.{u}} (toBase : X ⟶ Spec (.of R)) [IsIntegral X] [IsNoetherian X]
 
-/-- The **weighted intersection matrix** `a'_{ij} = a_{ij} / w_j` of the special fibre of a regular
-model, defined by integer division of the Euler-characteristic degree `a_{ij}` of
-`𝒪_X(C_j)|_{C_i}` over the residue field `k` by the weight `w_j`. For a proper model of dimension
-at most two whose components have finite-dimensional `H¹` of their structure sheaves (`H⁰`
-finiteness follows from properness), `A` is symmetric, `w_j ∣ a_{ij}`, and `a'_{ij}` is the degree
-of `𝒪_X(C_i)|_{C_j}` over the constant field `κ_j = H⁰(C_j, 𝒪_{C_j})`. -/
+/-- The *weighted intersection matrix* $`a'_{ij} = a_{ij} / w_j` of the special fibre of a regular
+model, defined by integer division of the Euler-characteristic degree $`a_{ij}` of
+$`\mathcal{O}_X(C_j)|_{C_i}` over the residue field $`k` by the weight $`w_j`. For a proper model of
+dimension at most two whose components have finite-dimensional $`H^1` of their structure sheaves
+($`H^0` finiteness follows from properness), $`A` is symmetric, $`w_j \mid a_{ij}`, and $`a'_{ij}`
+is the degree of $`\mathcal{O}_X(C_i)|_{C_j}` over the constant field
+$`\kappa_j = H^0(C_j, \mathcal{O}_{C_j})`. -/
 def specialFiberWeightedIntersectionMatrix [TauCeti.AlgebraicGeometry.IsRegular X]
     (hη : toBase (genericPoint X) ≠ closedPoint R) :
     Matrix (toBase.finite_setOf_base_eq_closedPoint
@@ -109,7 +123,7 @@ def specialFiberWeightedIntersectionMatrix [TauCeti.AlgebraicGeometry.IsRegular 
   Matrix.of fun i j ↦ toBase.specialFiberIntersectionMatrix hη i j /
     (toBase.specialFiberWeight ((mem_toFinset _).mp j.property) : ℤ)
 
-/-- Entrywise formula for `specialFiberWeightedIntersectionMatrix`. -/
+/-- Entrywise formula for {name}`specialFiberWeightedIntersectionMatrix`. -/
 @[simp]
 theorem specialFiberWeightedIntersectionMatrix_apply [TauCeti.AlgebraicGeometry.IsRegular X]
     (hη : toBase (genericPoint X) ≠ closedPoint R) (i j) :
@@ -122,8 +136,8 @@ variable [IsProper toBase] (hX : ∀ x : X, coheight x ≤ 2)
   (hη : toBase (genericPoint X) ≠ closedPoint R)
   (h₁ : toBase.SpecialFiberCohomologyFiniteDimensional 1)
 
-/-- Multidegree homomorphism `Additive (LineBundleClass Y) →+ (_ → ℤ)` for a scheme `Y` receiving
-morphisms from the special-fibre components `C_i`. -/
+/-- Multidegree homomorphism {lean}`Additive (LineBundleClass Y) →+ (_ → ℤ)` for a scheme {lean}`Y`
+receiving morphisms from the special-fibre components $`C_i`. -/
 private def componentMultidegreeHom {Y : Scheme.{u}}
     (f : ∀ i : (toBase.finite_setOf_base_eq_closedPoint
         (toBase.maximalIdeal_ne_bot_of_base_ne_closedPoint hη) hη).toFinset,
@@ -160,7 +174,7 @@ private def componentMultidegreeHom {Y : Scheme.{u}}
     rw [toMul_add, LineBundleClass.intersectionNumber_mul_of_isIntegral,
       Int.add_ediv_of_dvd_left hdvd, Pi.add_apply]
 
-/-- Componentwise evaluation of `componentMultidegreeHom`. -/
+/-- Componentwise evaluation of {name}`componentMultidegreeHom`. -/
 private lemma componentMultidegreeHom_apply {Y : Scheme.{u}} {f}
     (a : Additive (LineBundleClass Y)) (i) :
     toBase.componentMultidegreeHom hX hη h₁ f a i =
@@ -170,8 +184,8 @@ private lemma componentMultidegreeHom_apply {Y : Scheme.{u}} {f}
       intersectionNumber (ResidueField R) (f i) a.toMul /
         (toBase.specialFiberWeight ((mem_toFinset _).mp i.property) : ℤ) := rfl
 
-/-- Multiplying the `i`-th coordinate of `componentMultidegreeHom` by `w_i` recovers the
-intersection number over the residue field. -/
+/-- Multiplying the {lean}`i`-th coordinate of {name}`componentMultidegreeHom` by $`w_i` recovers
+the intersection number over the residue field. -/
 private lemma componentMultidegreeHom_mul_specialFiberWeight {Y : Scheme.{u}} {f}
     (a : Additive (LineBundleClass Y)) (i) :
     toBase.componentMultidegreeHom hX hη h₁ f a i *
@@ -187,7 +201,7 @@ private lemma componentMultidegreeHom_mul_specialFiberWeight {Y : Scheme.{u}} {f
     exact LineBundleClass.finrank_cohomology_zero_trivial_dvd_intersectionNumber (ResidueField R) _
       (toBase.isField_globalSections_subscheme_closure_singleton hi) a.toMul)
 
-/-- `componentMultidegreeHom` vanishes if and only if every component intersection number
+/-- {name}`componentMultidegreeHom` vanishes if and only if every component intersection number
 vanishes. -/
 private lemma componentMultidegreeHom_eq_zero_iff {Y : Scheme.{u}} {f} (a : LineBundleClass Y) :
     toBase.componentMultidegreeHom hX hη h₁ f (Additive.ofMul a) = 0 ↔
@@ -204,7 +218,7 @@ private lemma componentMultidegreeHom_eq_zero_iff {Y : Scheme.{u}} {f} (a : Line
    fun h ↦ funext fun i ↦ by
     rw [componentMultidegreeHom_apply, toMul_ofMul, h i, Int.zero_ediv, Pi.zero_apply]⟩
 
-/-- Functoriality of `componentMultidegreeHom` along a morphism `g : Y ⟶ Z`. -/
+/-- Functoriality of {name}`componentMultidegreeHom` along a morphism $`g : Y \longrightarrow Z`. -/
 private lemma componentMultidegreeHom_pullback {Y Z : Scheme.{u}} {f} {g : Y ⟶ Z} {f'}
     (hfg : ∀ i, f i ≫ g = f' i) (a : LineBundleClass Z) :
     toBase.componentMultidegreeHom hX hη h₁ f (Additive.ofMul (pullback g a)) =
@@ -214,8 +228,8 @@ private lemma componentMultidegreeHom_pullback {Y Z : Scheme.{u}} {f} {g : Y ⟶
   rw [componentMultidegreeHom_apply, componentMultidegreeHom_apply, toMul_ofMul, toMul_ofMul,
     LineBundleClass.intersectionNumber_pullback, hfg i]
 
-/-- The **multidegree on the reduced special fibre** `X_{s,red}`, sending `c` to the tuple of
-degrees `deg_{κ_i}(c|_{C_i}) = (c · C_i)_k / w_i`. -/
+/-- The *multidegree on the reduced special fibre* $`X_{s,\mathrm{red}}`, sending $`c` to the tuple
+of degrees $`\deg_{\kappa_i}(c|_{C_i}) = (c \cdot C_i)_k / w_i`. -/
 def reducedSpecialFiberMultidegree :
     Additive (LineBundleClass (reducedSpecialFiber R toBase)) →+
       ((toBase.finite_setOf_base_eq_closedPoint
@@ -223,7 +237,7 @@ def reducedSpecialFiberMultidegree :
   toBase.componentMultidegreeHom hX hη h₁ fun i ↦
     toBase.subschemeClosureToReducedSpecialFiber ((mem_toFinset _).mp i.property)
 
-/-- Componentwise formula for `reducedSpecialFiberMultidegree`. -/
+/-- Componentwise formula for {name}`reducedSpecialFiberMultidegree`. -/
 @[simp]
 theorem reducedSpecialFiberMultidegree_apply
     (c : Additive (LineBundleClass (reducedSpecialFiber R toBase))) (i) :
@@ -236,8 +250,9 @@ theorem reducedSpecialFiberMultidegree_apply
         (toBase.specialFiberWeight ((mem_toFinset _).mp i.property) : ℤ) :=
   (rfl)
 
-/-- Multiplying the `i`-th coordinate of `reducedSpecialFiberMultidegree c` by `w_i` recovers the
-intersection number of `c` with `C_i` over the residue field. -/
+/-- Multiplying the {lean}`i`-th coordinate of {name}`reducedSpecialFiberMultidegree` applied to
+{lean}`c` by $`w_i` recovers the intersection number of {lean}`c` with $`C_i` over the residue
+field. -/
 theorem reducedSpecialFiberMultidegree_mul_specialFiberWeight
     (c : Additive (LineBundleClass (reducedSpecialFiber R toBase))) (i) :
     toBase.reducedSpecialFiberMultidegree hX hη h₁ c i *
@@ -249,8 +264,8 @@ theorem reducedSpecialFiberMultidegree_mul_specialFiberWeight
         (toBase.subschemeClosureToReducedSpecialFiber ((mem_toFinset _).mp i.property)) c.toMul :=
   toBase.componentMultidegreeHom_mul_specialFiberWeight hX hη h₁ c i
 
-/-- A line-bundle class on `X_{s,red}` has multidegree zero if and only if its intersection number
-with every component `C_i` vanishes. -/
+/-- A line-bundle class on $`X_{s,\mathrm{red}}` has multidegree zero if and only if its
+intersection number with every component $`C_i` vanishes. -/
 theorem reducedSpecialFiberMultidegree_eq_zero_iff
     (c : LineBundleClass (reducedSpecialFiber R toBase)) :
     toBase.reducedSpecialFiberMultidegree hX hη h₁ (Additive.ofMul c) = 0 ↔
@@ -263,8 +278,8 @@ theorem reducedSpecialFiberMultidegree_eq_zero_iff
           (toBase.subschemeClosureToReducedSpecialFiber ((mem_toFinset _).mp i.property)) c = 0 :=
   toBase.componentMultidegreeHom_eq_zero_iff hX hη h₁ c
 
-/-- The **multidegree on the scheme-theoretic special fibre** `X_s`, sending `b` to its component
-degrees `deg_{κ_i}(b|_{C_i})`. -/
+/-- The *multidegree on the scheme-theoretic special fibre* $`X_s`, sending $`b` to its component
+degrees $`\deg_{\kappa_i}(b|_{C_i})`. -/
 def specialFiberMultidegreeOnFiber :
     Additive (LineBundleClass (specialFiber R toBase).left) →+
       ((toBase.finite_setOf_base_eq_closedPoint
@@ -273,9 +288,9 @@ def specialFiberMultidegreeOnFiber :
     subschemeToSpecialFiber (toBase.ker_specialFiberι_le_vanishingIdeal_closure_singleton
       ((mem_toFinset _).mp i.property))
 
-/-- Componentwise formula for `specialFiberMultidegreeOnFiber` (not `@[simp]` because `specialFiber`
-is an `Over.pullback` abbreviation, so `simp` rewrites its scheme inside the domain of
-`DFunLike.coe`). -/
+/-- Componentwise formula for {name}`specialFiberMultidegreeOnFiber` (not {attr}`@[simp]` because
+{name}`specialFiber` is an {name}`Over.pullback` abbreviation, so {tactic}`simp` rewrites its scheme
+inside the domain of {name}`DFunLike.coe`). -/
 theorem specialFiberMultidegreeOnFiber_apply
     (b : Additive (LineBundleClass (specialFiber R toBase).left)) (i) :
     toBase.specialFiberMultidegreeOnFiber hX hη h₁ b i =
@@ -288,8 +303,9 @@ theorem specialFiberMultidegreeOnFiber_apply
         (toBase.specialFiberWeight ((mem_toFinset _).mp i.property) : ℤ) :=
   (rfl)
 
-/-- Multiplying the `i`-th coordinate of `specialFiberMultidegreeOnFiber b` by `w_i` recovers the
-intersection number of `b` with `C_i` over the residue field. -/
+/-- Multiplying the {lean}`i`-th coordinate of {name}`specialFiberMultidegreeOnFiber` applied to
+{lean}`b` by $`w_i` recovers the intersection number of {lean}`b` with $`C_i` over the residue
+field. -/
 theorem specialFiberMultidegreeOnFiber_mul_specialFiberWeight
     (b : Additive (LineBundleClass (specialFiber R toBase).left)) (i) :
     toBase.specialFiberMultidegreeOnFiber hX hη h₁ b i *
@@ -302,8 +318,8 @@ theorem specialFiberMultidegreeOnFiber_mul_specialFiberWeight
           ((mem_toFinset _).mp i.property))) b.toMul :=
   toBase.componentMultidegreeHom_mul_specialFiberWeight hX hη h₁ b i
 
-/-- A line-bundle class on `X_s` has multidegree zero if and only if its intersection number with
-every component `C_i` vanishes. -/
+/-- A line-bundle class on $`X_s` has multidegree zero if and only if its intersection number with
+every component $`C_i` vanishes. -/
 theorem specialFiberMultidegreeOnFiber_eq_zero_iff
     (b : LineBundleClass (specialFiber R toBase).left) :
     toBase.specialFiberMultidegreeOnFiber hX hη h₁ (Additive.ofMul b) = 0 ↔
@@ -317,8 +333,9 @@ theorem specialFiberMultidegreeOnFiber_eq_zero_iff
             ((mem_toFinset _).mp i.property))) b = 0 :=
   toBase.componentMultidegreeHom_eq_zero_iff hX hη h₁ b
 
-/-- The **special-fibre multidegree** of a line-bundle class on `X`, sending `a` to the tuple
-`i ↦ (a · C_i)_k / w_i` of degrees of `a|_{C_i}` over the constant fields `κ_i`. -/
+/-- The *special-fibre multidegree* of a line-bundle class on {lean}`X`, sending $`a` to the tuple
+$`i \mapsto (a \cdot C_i)_k / w_i` of degrees of $`a|_{C_i}` over the constant fields $`\kappa_i`.
+-/
 def specialFiberMultidegree :
     Additive (LineBundleClass X) →+
       ((toBase.finite_setOf_base_eq_closedPoint
@@ -326,7 +343,7 @@ def specialFiberMultidegree :
   toBase.componentMultidegreeHom hX hη h₁ fun i ↦
     (vanishingIdeal ⟨closure {(i.val : X)}, isClosed_closure⟩).subschemeι
 
-/-- Componentwise formula for `specialFiberMultidegree`. -/
+/-- Componentwise formula for {name}`specialFiberMultidegree`. -/
 @[simp]
 theorem specialFiberMultidegree_apply (a : Additive (LineBundleClass X)) (i) :
     toBase.specialFiberMultidegree hX hη h₁ a i =
@@ -338,7 +355,9 @@ theorem specialFiberMultidegree_apply (a : Additive (LineBundleClass X)) (i) :
         (toBase.specialFiberWeight ((mem_toFinset _).mp i.property) : ℤ) :=
   (rfl)
 
-/-- `specialFiberMultidegreeOnFiber` factors through restriction from `X_s` to `(X_s)_red`. -/
+/-- {name}`specialFiberMultidegreeOnFiber` factors through restriction from $`X_s` to
+$`(X_s)_{\mathrm{red}}`.
+-/
 theorem specialFiberMultidegreeOnFiber_eq_reducedSpecialFiberMultidegree_pullback
     (b : LineBundleClass (specialFiber R toBase).left) :
     toBase.specialFiberMultidegreeOnFiber hX hη h₁ (Additive.ofMul b) =
@@ -347,7 +366,7 @@ theorem specialFiberMultidegreeOnFiber_eq_reducedSpecialFiberMultidegree_pullbac
   (toBase.componentMultidegreeHom_pullback hX hη h₁
     (fun _ ↦ subschemeClosureToReducedSpecialFiber_reducedSpecialFiberToSpecialFiber _) b).symm
 
-/-- `specialFiberMultidegree` factors through restriction from `X` to `X_s`. -/
+/-- {name}`specialFiberMultidegree` factors through restriction from {lean}`X` to $`X_s`. -/
 theorem specialFiberMultidegree_eq_specialFiberMultidegreeOnFiber_pullback
     (a : LineBundleClass X) :
     toBase.specialFiberMultidegree hX hη h₁ (Additive.ofMul a) =
@@ -356,7 +375,8 @@ theorem specialFiberMultidegree_eq_specialFiberMultidegreeOnFiber_pullback
   (toBase.componentMultidegreeHom_pullback hX hη h₁
     (fun _ ↦ subschemeToSpecialFiber_specialFiberι _) a).symm
 
-/-- Pulling back a line-bundle class from `X` to `X_{s,red}` preserves its multidegree. -/
+/-- Pulling back a line-bundle class from {lean}`X` to $`X_{s,\mathrm{red}}` preserves its
+multidegree. -/
 @[simp]
 theorem reducedSpecialFiberMultidegree_pullback_reducedSpecialFiberι (a : LineBundleClass X) :
     toBase.reducedSpecialFiberMultidegree hX hη h₁
@@ -365,8 +385,8 @@ theorem reducedSpecialFiberMultidegree_pullback_reducedSpecialFiberι (a : LineB
   toBase.componentMultidegreeHom_pullback hX hη h₁
     (fun _ ↦ subschemeClosureToReducedSpecialFiber_reducedSpecialFiberι _) a
 
-/-- Multiplying the `i`-th coordinate of `specialFiberMultidegree a` by `w_i` recovers
-`(a · C_i)_k` over the residue field. -/
+/-- Multiplying the {lean}`i`-th coordinate of {name}`specialFiberMultidegree` applied to {lean}`a`
+by $`w_i` recovers $`(a \cdot C_i)_k` over the residue field. -/
 theorem specialFiberMultidegree_mul_specialFiberWeight (a : Additive (LineBundleClass X)) (i) :
     toBase.specialFiberMultidegree hX hη h₁ a i *
         (toBase.specialFiberWeight ((mem_toFinset _).mp i.property) : ℤ) =
@@ -377,8 +397,8 @@ theorem specialFiberMultidegree_mul_specialFiberWeight (a : Additive (LineBundle
         (vanishingIdeal ⟨closure {(i.val : X)}, isClosed_closure⟩).subschemeι a.toMul :=
   toBase.componentMultidegreeHom_mul_specialFiberWeight hX hη h₁ a i
 
-/-- A line-bundle class on `X` has special-fibre multidegree zero if and only if its intersection
-number with every component `C_i` vanishes. -/
+/-- A line-bundle class on {lean}`X` has special-fibre multidegree zero if and only if its
+intersection number with every component $`C_i` vanishes. -/
 theorem specialFiberMultidegree_eq_zero_iff (a : LineBundleClass X) :
     toBase.specialFiberMultidegree hX hη h₁ (Additive.ofMul a) = 0 ↔
       ∀ i : (toBase.finite_setOf_base_eq_closedPoint
@@ -395,8 +415,8 @@ section RegularMatrix
 variable [TauCeti.AlgebraicGeometry.IsRegular X]
 
 include hX h₁ in
-/-- The weight `w_j` of `C_j` divides every entry `a_{ij}` in column `j` of the intersection
-matrix. -/
+/-- The weight $`w_j` of $`C_j` divides every entry $`a_{ij}` in column {lean}`j` of the
+intersection matrix. -/
 theorem specialFiberWeight_dvd_specialFiberIntersectionMatrix_right (i j) :
     (toBase.specialFiberWeight ((mem_toFinset _).mp j.property) : ℤ) ∣
       toBase.specialFiberIntersectionMatrix hη i j := by
@@ -404,8 +424,8 @@ theorem specialFiberWeight_dvd_specialFiberIntersectionMatrix_right (i j) :
   exact toBase.specialFiberWeight_dvd_specialFiberIntersectionMatrix hη j i
 
 include hX h₁ in
-/-- Multiplying column `j` of `specialFiberWeightedIntersectionMatrix` by `w_j` recovers
-`specialFiberIntersectionMatrix`. -/
+/-- Multiplying column {lean}`j` of {name}`specialFiberWeightedIntersectionMatrix` by $`w_j`
+recovers {name}`specialFiberIntersectionMatrix`. -/
 theorem specialFiberWeightedIntersectionMatrix_mul_specialFiberWeight (i j) :
     toBase.specialFiberWeightedIntersectionMatrix hη i j *
         (toBase.specialFiberWeight ((mem_toFinset _).mp j.property) : ℤ) =
@@ -413,8 +433,8 @@ theorem specialFiberWeightedIntersectionMatrix_mul_specialFiberWeight (i j) :
   Int.ediv_mul_cancel
     (toBase.specialFiberWeight_dvd_specialFiberIntersectionMatrix_right hX hη h₁ i j)
 
-/-- **Multidegree of a component line bundle.** The multidegree of `[𝒪_X(C_i)]` is the `i`-th row
-of `specialFiberWeightedIntersectionMatrix`. -/
+/-- *Multidegree of a component line bundle.* The multidegree of $`[\mathcal{O}_X(C_i)]` is the
+{lean}`i`-th row of {name}`specialFiberWeightedIntersectionMatrix`. -/
 theorem specialFiberMultidegree_inv_mk_toInvertibleSheaf (i) :
     toBase.specialFiberMultidegree hX hη h₁ (Additive.ofMul (LineBundleClass.mk
         (isEffectiveCartier_vanishingIdeal_closure_singleton
@@ -425,8 +445,8 @@ theorem specialFiberMultidegree_inv_mk_toInvertibleSheaf (i) :
     (toBase.specialFiberIntersectionMatrix_isSymm hX hη h₁).apply i j,
     specialFiberWeightedIntersectionMatrix_apply]
 
-/-- Simp normal form of `specialFiberMultidegree_inv_mk_toInvertibleSheaf` after
-`LineBundleClass.inv_mk`. -/
+/-- Simp normal form of {name}`specialFiberMultidegree_inv_mk_toInvertibleSheaf` after
+{name}`LineBundleClass.inv_mk`. -/
 @[simp]
 theorem specialFiberMultidegree_mk_toInvertibleSheaf_dual (i) :
     toBase.specialFiberMultidegree hX hη h₁ (Additive.ofMul (LineBundleClass.mk
@@ -435,7 +455,7 @@ theorem specialFiberMultidegree_mk_toInvertibleSheaf_dual (i) :
       toBase.specialFiberWeightedIntersectionMatrix hη i := by
   rw [← LineBundleClass.inv_mk, specialFiberMultidegree_inv_mk_toInvertibleSheaf]
 
-/-- Pointwise multidegree formula for `verticalLineBundleLinear`. -/
+/-- Pointwise multidegree formula for {name}`verticalLineBundleLinear`. -/
 @[simp]
 theorem specialFiberMultidegree_verticalLineBundleLinear
     (v : (toBase.finite_setOf_base_eq_closedPoint
@@ -450,8 +470,9 @@ theorem specialFiberMultidegree_verticalLineBundleLinear
   rw [ofMul_zpow, map_zsmul, Pi.smul_apply, smul_eq_mul,
     specialFiberMultidegree_inv_mk_toInvertibleSheaf]
 
-/-- **Multidegree of a vertical Cartier divisor.** Composing `specialFiberMultidegree` with
-`verticalLineBundleLinear` equals multiplication by `specialFiberWeightedIntersectionMatrix`. -/
+/-- *Multidegree of a vertical Cartier divisor.* Composing {name}`specialFiberMultidegree` with
+{name}`verticalLineBundleLinear` equals multiplication by
+{name}`specialFiberWeightedIntersectionMatrix`. -/
 theorem toIntLinearMap_specialFiberMultidegree_comp_verticalLineBundleLinear :
     (toBase.specialFiberMultidegree hX hη h₁).toIntLinearMap ∘ₗ
         toBase.verticalLineBundleLinear hη =
@@ -473,8 +494,9 @@ variable {R : Type u} (K : Type u) [CommRing R] [IsDomain R] [IsDiscreteValuatio
   (hX : ∀ x : X, coheight x ≤ 2) (hη : toBase (genericPoint X) ≠ closedPoint R)
   (h₁ : toBase.SpecialFiberCohomologyFiniteDimensional 1)
 
-/-- Every model line-bundle class in the kernel of `Pic(X) → Pic(X_K)` has multidegree in the row
-space of `specialFiberWeightedIntersectionMatrix`. -/
+/-- Every model line-bundle class in the kernel of
+$`\operatorname{Pic}(X) \to \operatorname{Pic}(X_K)` has multidegree in the row space of
+{name}`specialFiberWeightedIntersectionMatrix`. -/
 theorem specialFiberMultidegree_mem_range_of_pullback_genericFiberι_eq_one {a : LineBundleClass X}
     (ha : pullback (genericFiberι R K toBase) a = 1) :
     toBase.specialFiberMultidegree hX hη h₁ (Additive.ofMul a) ∈
@@ -487,10 +509,11 @@ theorem specialFiberMultidegree_mem_range_of_pullback_genericFiberι_eq_one {a :
   exact ⟨v, by
     rw [← hv, specialFiberMultidegree_verticalLineBundleLinear, Matrix.vecMulLinear_apply]⟩
 
-/-- The **Picard specialization homomorphism**
-([Stacks, Tag 0CEI](https://stacks.math.columbia.edu/tag/0CEI); Liu, Section 9.1) from `Pic(X_K)`
-to the cokernel of the weighted intersection matrix `A'`, obtained by lifting a class on `X_K` to
-the regular model `X` and taking its multidegree on `(X_s)_red` modulo vertical classes. -/
+/-- The *Picard specialization homomorphism* ([Stacks, Tag
+0CEI](https://stacks.math.columbia.edu/tag/0CEI); Liu, Section 9.1) from $`\operatorname{Pic}(X_K)`
+to the cokernel of the weighted intersection matrix $`A'`, obtained by lifting a class on $`X_K` to
+the regular model {lean}`X` and taking its multidegree on $`(X_s)_{\mathrm{red}}` modulo vertical
+classes. -/
 def specialFiberPicardSpecialization :
     Additive (LineBundleClass (genericFiber R K toBase).left) →+
       (((toBase.finite_setOf_base_eq_closedPoint
@@ -509,10 +532,10 @@ def specialFiberPicardSpecialization :
       toMul_zero] using congrArg Additive.toMul (AddMonoidHom.mem_ker.mp ha)
   exact p.liftOfSurjective (toBase.surjective_picardPullbackLinearMap_genericFiberι K) ⟨φ, hker⟩
 
-/-- `specialFiberPicardSpecialization` sends the restriction of `a : LineBundleClass X` to the
-quotient class of `specialFiberMultidegree a` (not `@[simp]` because `genericFiber` is an
-`Over.pullback` abbreviation, so `simp` rewrites its scheme inside the domain of
-`DFunLike.coe`). -/
+/-- {name}`specialFiberPicardSpecialization` sends the restriction of {lean}`a : LineBundleClass X`
+to the quotient class of {name}`specialFiberMultidegree` applied to {lean}`a` (not {attr}`@[simp]`
+because {name}`genericFiber` is an {name}`Over.pullback` abbreviation, so {tactic}`simp` rewrites
+its scheme inside the domain of {name}`DFunLike.coe`). -/
 theorem specialFiberPicardSpecialization_pullback (a : LineBundleClass X) :
     toBase.specialFiberPicardSpecialization K hX hη h₁
         (Additive.ofMul (pullback (genericFiberι R K toBase) a)) =
@@ -524,10 +547,10 @@ theorem specialFiberPicardSpecialization_pullback (a : LineBundleClass X) :
     AddMonoidHom.liftOfRightInverse_comp_apply]
   rfl
 
-/-- **Exact kernel of `specialFiberPicardSpecialization`**
-([Stacks, Tag 0CEI](https://stacks.math.columbia.edu/tag/0CEI); Liu, Section 9.1). A line-bundle
-class `b` on `X_K` lies in `ker specialFiberPicardSpecialization` if and only if it extends to a
-class `a` on the regular model `X` of multidegree zero on `(X_s)_red`. -/
+/-- *Exact kernel of {name}`specialFiberPicardSpecialization`* ([Stacks, Tag
+0CEI](https://stacks.math.columbia.edu/tag/0CEI); Liu, Section 9.1). A line-bundle class {lean}`b`
+on $`X_K` lies in the kernel of {name}`specialFiberPicardSpecialization` if and only if it extends
+to a class $`a` on the regular model {lean}`X` of multidegree zero on $`(X_s)_{\mathrm{red}}`. -/
 theorem mem_ker_specialFiberPicardSpecialization_iff
     {b : LineBundleClass (genericFiber R K toBase).left} :
     Additive.ofMul b ∈ (toBase.specialFiberPicardSpecialization K hX hη h₁).ker ↔
@@ -559,9 +582,9 @@ section Connected
 variable [Flat toBase] {π : R}
 
 include hX h₁ in
-/-- On a regular proper flat model with connected special fibre, an integer vector `v` in the left
-kernel of `specialFiberWeightedIntersectionMatrix` is a rational multiple of the multiplicity
-vector `m`. -/
+/-- On a regular proper flat model with connected special fibre, an integer vector {lean}`v` in the
+left kernel of {name}`specialFiberWeightedIntersectionMatrix` is a rational multiple of the
+multiplicity vector $`m`. -/
 private lemma exists_rat_mul_specialFiberMultiplicity_of_vecMul_eq_zero
     (hπ : maximalIdeal R = Ideal.span {π})
     (hconn : _root_.IsPreconnected (toBase ⁻¹' {closedPoint R}))
@@ -596,10 +619,10 @@ private lemma exists_rat_mul_specialFiberMultiplicity_of_vecMul_eq_zero
   rw [div_mul_eq_mul_div, eq_div_iff hm]
   linear_combination h j i₀
 
-/-- **Isotropic vertical kernel on a connected special fibre.** On a regular proper flat model with
-connected special fibre `X_s = ∑_i m_i C_i`, any model line-bundle class `a` that is trivial on
-`X_K` and has multidegree zero on `(X_s)_red` satisfies `a ^ d = 1` for a positive integer `d`
-dividing every component multiplicity `m_j`. -/
+/-- *Isotropic vertical kernel on a connected special fibre.* On a regular proper flat model with
+connected special fibre $`X_s = \sum_i m_i C_i`, any model line-bundle class {lean}`a` that is
+trivial on $`X_K` and has multidegree zero on $`(X_s)_{\mathrm{red}}` satisfies $`a^d = 1` for a
+positive integer $`d` dividing every component multiplicity $`m_j`. -/
 theorem exists_dvd_specialFiberMultiplicity_and_pow_eq_one
     (hπ : maximalIdeal R = Ideal.span {π})
     (hconn : _root_.IsPreconnected (toBase ⁻¹' {closedPoint R})) {a : LineBundleClass X}
@@ -634,9 +657,9 @@ theorem exists_dvd_specialFiberMultiplicity_and_pow_eq_one
       LinearMap.mem_ker.mp (toBase.multiplicity_mem_ker_verticalLineBundleLinear hη hπ),
       smul_zero]
 
-/-- An `n`-torsion model line bundle on a regular proper flat model with connected special fibre
-that restricts to `1` on `X_K` and has multidegree `0` on `(X_s)_red` is trivial whenever `n` is
-coprime to every common divisor of the component multiplicities. -/
+/-- An {lean}`n`-torsion model line bundle on a regular proper flat model with connected special
+fibre that restricts to $`1` on $`X_K` and has multidegree $`0` on $`(X_s)_{\mathrm{red}}` is
+trivial whenever {lean}`n` is coprime to every common divisor of the component multiplicities. -/
 theorem eq_one_of_pullback_genericFiberι_eq_one_of_coprime_specialFiberMultiplicity
     (hπ : maximalIdeal R = Ideal.span {π})
     (hconn : _root_.IsPreconnected (toBase ⁻¹' {closedPoint R})) {n : ℕ}
@@ -650,13 +673,13 @@ theorem eq_one_of_pullback_genericFiberι_eq_one_of_coprime_specialFiberMultipli
     toBase.exists_dvd_specialFiberMultiplicity_and_pow_eq_one K hX hη h₁ hπ hconn haK ha0
   exact (pow_eq_one_iff_of_coprime (hcop d hdvd)).mp ⟨han, had⟩
 
-/-- **Unique `n`-torsion multidegree-zero lifting**
-([Stacks, Chapter 55](https://stacks.math.columbia.edu/tag/0C2P),
-[Tag 0CEI](https://stacks.math.columbia.edu/tag/0CEI); Liu, Section 9.1). On a regular proper flat
-model with connected special fibre `X_s = ∑_i m_i C_i`, if `n` is coprime to every common divisor
-of the multiplicities `m_i`, every `n`-torsion generic-fibre class `b` in
-`ker specialFiberPicardSpecialization` admits a unique `n`-torsion extension `a` to `X` of
-multidegree zero on `(X_s)_red`. -/
+/-- *Unique {lean}`n`-torsion multidegree-zero lifting* ([Stacks, Chapter
+55](https://stacks.math.columbia.edu/tag/0C2P), [Tag
+0CEI](https://stacks.math.columbia.edu/tag/0CEI); Liu, Section 9.1). On a regular proper flat model
+with connected special fibre $`X_s = \sum_i m_i C_i`, if {lean}`n` is coprime to every common
+divisor of the multiplicities $`m_i`, every {lean}`n`-torsion generic-fibre class {lean}`b` in the
+kernel of {name}`specialFiberPicardSpecialization` admits a unique {lean}`n`-torsion extension $`a`
+to {lean}`X` of multidegree zero on $`(X_s)_{\mathrm{red}}`. -/
 theorem existsUnique_pullback_genericFiberι_eq_and_specialFiberMultidegree_eq_zero_and_pow_eq_one
     (hπ : maximalIdeal R = Ideal.span {π})
     (hconn : _root_.IsPreconnected (toBase ⁻¹' {closedPoint R})) {n : ℕ}

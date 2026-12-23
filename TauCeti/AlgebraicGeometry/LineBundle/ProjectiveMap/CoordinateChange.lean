@@ -8,6 +8,8 @@ module
 public import TauCeti.AlgebraicGeometry.LineBundle.ProjectiveMap.UniversalProperty
 public import TauCeti.AlgebraicGeometry.ProjectiveSpectrum.TwistingSheaf.Pullback
 
+set_option doc.verso true
+
 /-!
 # Changes of homogeneous coordinates for projective maps
 
@@ -16,7 +18,7 @@ the substituted linear forms in the generating sections of the line bundle. This
 the maps obtained from different frames of a linear system.
 
 Adapted from [QPainleve](https://github.com/q-painleve-lean/QPainleve) (Apache-2.0),
-`QPainleve/AlgebraicGeometry/ProjectiveSpectrum/Sections/CoordinateChange.lean`.
+[QPainleve/AlgebraicGeometry/ProjectiveSpectrum/Sections/CoordinateChange.lean](https://github.com/q-painleve-lean/QPainleve/blob/main/QPainleve/AlgebraicGeometry/ProjectiveSpectrum/Sections/CoordinateChange.lean).
 -/
 
 public section

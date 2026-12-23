@@ -11,18 +11,20 @@ import TauCeti.AlgebraicGeometry.EffectiveCartierDivisor.LocalEquation
 import TauCeti.AlgebraicGeometry.IdealSheaf.Pullback
 import TauCeti.AlgebraicGeometry.IdealSheaf.Reduced
 
+set_option doc.verso true
+
 /-!
 # Cartier divisors as fibres of projective maps
 
 Suppose a reduced effective Cartier divisor is the set-theoretic fibre over a closed point of a
-projective map defined by sections of a line bundle `L`. If some coordinates arise from sections of
-`I ⊗ L` generating along the divisor, their ratios in a coordinate chart generate its ideal
+projective map defined by sections of a line bundle $`L`. If some coordinates arise from sections of
+$`I \otimes L` generating along the divisor, their ratios in a coordinate chart generate its ideal
 there. The divisor is then the scheme-theoretic fibre. This is the fibre calculation needed when
 a linear system collapses an exceptional curve.
 
 The argument adapts [QPainleve](https://github.com/q-painleve-lean/QPainleve) (Apache-2.0),
-`QPainleve/AlgebraicGeometry/ProjectiveSpectrum/Sections/Fiber.lean`, using the projective
-chart ratios over an arbitrary coefficient ring.
+[QPainleve/AlgebraicGeometry/ProjectiveSpectrum/Sections/Fiber.lean](https://github.com/q-painleve-lean/QPainleve/blob/HEAD/QPainleve/AlgebraicGeometry/ProjectiveSpectrum/Sections/Fiber.lean),
+using the projective chart ratios over an arbitrary coefficient ring.
 -/
 
 public section
@@ -118,7 +120,7 @@ private theorem sectionRatio_mem_sections_comap
 
 /-- A reduced effective Cartier divisor that supports the fibre over a closed point of a projective
 map is the scheme-theoretic fibre if, in a coordinate chart containing the divisor, some of the
-coordinates are images of sections of `I ⊗ L` that generate along it. -/
+coordinates are images of sections of $`I \otimes L` that generate along it. -/
 theorem comap_ker_fromSpecResidueField_projectiveMap_eq
     {R : Type u} [CommRing R] (c : R →+* Γ(X, ⊤))
     (hcover : ⨆ j, L.obj.nonvanishingLocus (s j) = ⊤) (hE : E.IsEffectiveCartier)

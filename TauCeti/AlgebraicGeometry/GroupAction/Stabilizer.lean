@@ -10,6 +10,8 @@ public import TauCeti.CategoryTheory.Comma.Over
 public import TauCeti.AlgebraicGeometry.Group.Cartier
 public import TauCeti.AlgebraicGeometry.Morphisms.ClosedImmersion.Basic
 
+set_option doc.verso true
+
 /-!
 # Geometry of scheme-theoretic stabilizers
 
@@ -21,17 +23,17 @@ group scheme. Stabilizers commute with arbitrary base change, with a cartesian
 square of the actual subgroup inclusions. In characteristic zero Cartier's theorem makes it smooth,
 without assuming it reduced or connected.
 
-The stabilizer and its group structure are `TauCeti.stabilizer`, constructed from
+The stabilizer and its group structure are {name}`TauCeti.stabilizer`, constructed from
 the native action on all test-scheme points. Its closed immersion follows from
 its defining pullback square. The isomorphism
-`TauCeti.stabilizer.fiberSmulIso` transports these properties to the orbit fibre
+{name}`TauCeti.stabilizer.fiberSmulIso` transports these properties to the orbit fibre
 over every translate of the base section. This supplies smooth fibres for the
 characteristic-zero study of orbit maps; it does not assert that an arbitrary
 orbit map to the ambient scheme is smooth.
 
 ## References
 
-* J. S. Milne, *Algebraic Groups* (2017), Chapter 7, actions and homogeneous spaces.
+* J. S. Milne, _Algebraic Groups_ (2017), Chapter 7, actions and homogeneous spaces.
 -/
 
 public noncomputable section

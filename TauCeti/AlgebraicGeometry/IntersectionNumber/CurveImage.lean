@@ -13,6 +13,8 @@ import TauCeti.AlgebraicGeometry.Curves.Normalization
 import TauCeti.AlgebraicGeometry.IntersectionNumber.ProjectionFormula
 import TauCeti.AlgebraicGeometry.Scheme.ConstantOnClosed
 
+set_option doc.verso true
+
 /-!
 # Intersection numbers along maps from curves
 
@@ -24,8 +26,8 @@ the residue degree at the generic point for the curve-to-curve case.
 
 ## References
 
-* W. Fulton, *Intersection Theory*, Proposition 2.5 (c), the projection formula.
-* Q. Liu, *Algebraic Geometry and Arithmetic Curves*, Section 9.2.
+* W. Fulton, _Intersection Theory_, Proposition 2.5 (c), the projection formula.
+* Q. Liu, _Algebraic Geometry and Arithmetic Curves_, Section 9.2.
 * Adapted from QPainleve (Apache-2.0),
   [IntersectionNumber/CurveImage](https://github.com/q-painleve-lean/QPainleve/blob/fbf24d0498f093cb364f38006b99a5182db89c71/QPainleve/AlgebraicGeometry/IntersectionNumber/CurveImage.lean).
 -/
@@ -75,9 +77,10 @@ variable {X : Scheme.{u}} [X.Over (Spec (.of k))] [IsProper (X ↘ Spec (.of k))
 open Chow
 
 omit [X.Over (Spec (.of k))] [IsProper (X ↘ Spec (.of k))] in
-/-- **Contracted curves.** If a morphism `f : Y ⟶ X` sends a point `x` to a point of height zero,
-then the pullback along `f` of every line-bundle class has degree zero on the reduced closure of
-`x`: this curve maps into the closed point `f x`, on which every line bundle is trivial. -/
+/-- *Contracted curves.* If a morphism $`f : Y \longrightarrow X` sends a point {lean}`x` to a point
+of height zero, then the pullback along {lean}`f` of every line-bundle class has degree zero on the
+reduced closure of {lean}`x`: this curve maps into the closed point {lean}`f x`, on which every line
+bundle is trivial. -/
 theorem intersectionNumber_pullback_eq_zero_of_height_eq_zero (f : Y ⟶ X) (x : Y)
     (hx : Order.height (f x) = 0) (a : LineBundleClass X) :
     intersectionNumber k (vanishingIdeal ⟨closure {x}, isClosed_closure⟩).subschemeι
@@ -94,10 +97,11 @@ theorem intersectionNumber_pullback_eq_zero_of_height_eq_zero (f : Y ⟶ X) (x :
 
 variable [IsProper (Y ↘ Spec (.of k))]
 
-/-- **The projection formula for a curve mapping onto a curve.** Let `f : Y ⟶ X` be a morphism of
-proper schemes over `k`, and let `x` and `y = f x` be points of dimension one. Then the pullback
-along `f` of a line-bundle class has degree `[κ(x) : κ(y)] · (a · C)` on the reduced closure of
-`x`, where `C` is the reduced closure of `y`. -/
+/-- *The projection formula for a curve mapping onto a curve.* Let $`f : Y \longrightarrow X` be a
+morphism of proper schemes over {lean}`k`, and let {lean}`x` and {lean}`y = f x` be points of
+dimension one. Then the pullback along {lean}`f` of a line-bundle class has degree
+$`[\kappa(x) : \kappa(y)] \cdot (a \cdot C)` on the reduced closure of {lean}`x`, where $`C` is the
+reduced closure of {lean}`y`. -/
 theorem intersectionNumber_pullback_eq_residueDegree_mul (f : Y ⟶ X) [f.IsOver (Spec (.of k))]
     (x : pointsOfDimension Y 1) (y : pointsOfDimension X 1) (hxy : f x = y)
     (a : LineBundleClass X) :

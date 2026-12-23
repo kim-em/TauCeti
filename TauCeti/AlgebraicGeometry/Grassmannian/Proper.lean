@@ -10,39 +10,45 @@ public import Mathlib.AlgebraicGeometry.Morphisms.FiniteType
 public import Mathlib.AlgebraicGeometry.ValuativeCriterion
 public import TauCeti.AlgebraicGeometry.Grassmannian.Points
 public import TauCeti.RingTheory.Grassmannian.ValuationRing
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The Grassmannian scheme is proper
 
-Let `M` be a module over a commutative ring `R` and `k` a natural number. This file proves that the
-Grassmannian scheme `Module.Grassmannian.scheme R M k` is separated over `Spec R`
-(`Module.Grassmannian.isSeparated_toSpec`), and that it is proper over `Spec R` when `M` is a
-finite module (`Module.Grassmannian.isProper_toSpec`).
+Let $`M` be a module over a commutative ring $`R` and $`k` a natural number. This file proves that
+the Grassmannian scheme {name}`Module.Grassmannian.scheme` of $`R`, $`M` and $`k` is separated over
+$`\operatorname{Spec} R` ({forward}`Module.Grassmannian.isSeparated_toSpec`), and that it is proper
+over $`\operatorname{Spec} R` when $`M` is a finite module
+({forward}`Module.Grassmannian.isProper_toSpec`).
 
 The file also records that the structure morphism satisfies the uniqueness part of the valuative
-criterion for every `M` and the full valuative criterion for finite `M`, and that the charts at
-subfamilies of a generating family of `M` cover the Grassmannian. For finite `M`, this makes the
-Grassmannian available as a proper parameter scheme over `Spec R`. For finitely presented `M`, the
-Grassmannian is moreover locally of finite presentation over `Spec R`
-(`Module.Grassmannian.locallyOfFinitePresentation_toSpec`).
+criterion for every $`M` and the full valuative criterion for finite $`M`, and that the charts at
+subfamilies of a generating family of $`M` cover the Grassmannian. For finite $`M`, this makes the
+Grassmannian available as a proper parameter scheme over $`\operatorname{Spec} R`. For finitely
+presented $`M`, the Grassmannian is moreover locally of finite presentation over
+$`\operatorname{Spec} R` ({forward}`Module.Grassmannian.locallyOfFinitePresentation_toSpec`).
 
 ## Main results
 
-* `Module.Grassmannian.valuativeCriterion_uniqueness_toSpec`: lifts in the valuative criterion are
-  unique.
-* `Module.Grassmannian.valuativeCriterion_toSpec`: for finite `M`, the structure morphism satisfies
-  the valuative criterion.
-* `Module.Grassmannian.isSeparated_toSpec`: the Grassmannian is separated over `Spec R`.
-* `Module.Grassmannian.exists_mem_range_chartι_comp` and
-  `Module.Grassmannian.iSup_opensRange_chartι_comp_eq_top`: the charts at subfamilies of a
+* {forward}`Module.Grassmannian.valuativeCriterion_uniqueness_toSpec`: lifts in the valuative
+  criterion are unique.
+* {forward}`Module.Grassmannian.valuativeCriterion_toSpec`: for finite $`M`, the structure morphism
+  satisfies the valuative criterion.
+* {forward}`Module.Grassmannian.isSeparated_toSpec`: the Grassmannian is separated over
+  $`\operatorname{Spec} R`.
+* {forward}`Module.Grassmannian.exists_mem_range_chartι_comp` and
+  {forward}`Module.Grassmannian.iSup_opensRange_chartι_comp_eq_top`: the charts at subfamilies of a
   generating family cover the Grassmannian.
-* `Module.Grassmannian.isProper_toSpec`: for finite `M`, the Grassmannian is proper over `Spec R`.
-* `Module.Grassmannian.locallyOfFinitePresentation_toSpec`: for finitely presented `M`, the
-  Grassmannian is locally of finite presentation over `Spec R`.
+* {forward}`Module.Grassmannian.isProper_toSpec`: for finite $`M`, the Grassmannian is proper over
+  $`\operatorname{Spec} R`.
+* {forward}`Module.Grassmannian.locallyOfFinitePresentation_toSpec`: for finitely presented $`M`,
+  the Grassmannian is locally of finite presentation over $`\operatorname{Spec} R`.
 
 ## References
 
-* A. Grothendieck, J. Dieudonné, *Éléments de géométrie algébrique I* (Springer, 1971), 9.7.
+* A. Grothendieck, J. Dieudonné, _Éléments de géométrie algébrique I_ (Springer, 1971), 9.7.
 * [The Stacks Project, Tag 089R](https://stacks.math.columbia.edu/tag/089R), for the Grassmannian
   functor, and [Tag 0BX5](https://stacks.math.columbia.edu/tag/0BX5) for the valuative criterion
   of properness.
@@ -62,7 +68,7 @@ open ChartAlgebra
 
 section QuasiSeparated
 
-/-- The charts at `x` and `y` meet in the image of their overlap. -/
+/-- The charts at {lean}`x` and {lean}`y` meet in the image of their overlap. -/
 private lemma range_chartι_inter_range_chartι (x y : Fin k → M) :
     Set.range (chartι R x) ∩ Set.range (chartι R y) =
       Set.range (Spec.map (CommRingCat.ofHom
@@ -87,7 +93,7 @@ end QuasiSeparated
 
 section Valuative
 
-/-- **Uniqueness in the valuative criterion.** For every module `M`, a valuative square over the
+/-- *Uniqueness in the valuative criterion.* For every module {lean}`M`, a valuative square over the
 structure morphism of the Grassmannian has at most one lift. -/
 theorem valuativeCriterion_uniqueness_toSpec :
     ValuativeCriterion.Uniqueness (toSpec R M k) := by
@@ -108,8 +114,8 @@ theorem valuativeCriterion_uniqueness_toSpec :
         l₂.fac_left]
   rw [← hN₁, ← hN₂, map_injective (IsFractionRing.injective S.R S.K) h]
 
-/-- **Existence in the valuative criterion.** For a finite module `M`, every valuative square over
-the structure morphism of the Grassmannian has a lift. -/
+/-- *Existence in the valuative criterion.* For a finite module {lean}`M`, every valuative square
+over the structure morphism of the Grassmannian has a lift. -/
 theorem valuativeCriterion_existence_toSpec [Module.Finite R M] :
     ValuativeCriterion.Existence (toSpec R M k) := by
   intro S
@@ -128,13 +134,13 @@ theorem valuativeCriterion_existence_toSpec [Module.Finite R M] :
   · rw [toSchemeHom_toSpec, ← hφ]
     rfl
 
-/-- **The valuative criterion for the Grassmannian.** For a finite module `M`, every valuative
+/-- *The valuative criterion for the Grassmannian.* For a finite module {lean}`M`, every valuative
 square over the structure morphism of the Grassmannian has a unique lift. -/
 theorem valuativeCriterion_toSpec [Module.Finite R M] : ValuativeCriterion (toSpec R M k) :=
   ValuativeCriterion.iff.mpr
     ⟨valuativeCriterion_existence_toSpec, valuativeCriterion_uniqueness_toSpec⟩
 
-/-- **The Grassmannian is separated** over `Spec R`, for every module `M`. -/
+/-- *The Grassmannian is separated* over $`\operatorname{Spec} R`, for every module {lean}`M`. -/
 instance isSeparated_toSpec : IsSeparated (toSpec R M k) :=
   IsSeparated.of_valuativeCriterion _ valuativeCriterion_uniqueness_toSpec
 
@@ -142,9 +148,9 @@ end Valuative
 
 section Finite
 
-/-- **The charts at subfamilies of a generating family cover the Grassmannian.** If `m : ι → M`
-generates `M`, then every point of the Grassmannian lies in the chart at `m ∘ y` for some
-`y : Fin k → ι`. -/
+/-- *The charts at subfamilies of a generating family cover the Grassmannian.* If $`m : \iota \to M`
+generates {lean}`M`, then every point of the Grassmannian lies in the chart at $`m \circ y` for some
+$`y` in {lean}`Fin k → ι`. -/
 theorem exists_mem_range_chartι_comp {ι : Type*} (m : ι → M)
     (hm : Submodule.span R (Set.range m) = ⊤) (z : scheme R M k) :
     ∃ y : Fin k → ι, z ∈ Set.range (chartι R (m ∘ y)) := by
@@ -183,16 +189,16 @@ theorem exists_mem_range_chartι_comp {ι : Type*} (m : ι → M)
     exact hap
   exact ⟨y, _, congrArg (fun f : Spec (CommRingCat.of B) ⟶ scheme R M k ↦ f q) hg.symm⟩
 
-/-- **The charts at subfamilies of a generating family cover the Grassmannian**, as an equality of
-opens: if `m : ι → M` generates `M`, the images of the charts at `m ∘ y`, `y : Fin k → ι`, cover
-`G(k, M)`. -/
+/-- *The charts at subfamilies of a generating family cover the Grassmannian*, as an equality of
+opens: if $`m : \iota \to M` generates {lean}`M`, the images of the charts at $`m \circ y`,
+$`y` in {lean}`Fin k → ι`, cover $`G(k, M)`. -/
 theorem iSup_opensRange_chartι_comp_eq_top {ι : Type*} (m : ι → M)
     (hm : Submodule.span R (Set.range m) = ⊤) :
     ⨆ y : Fin k → ι, (chartι R (m ∘ y)).opensRange = ⊤ :=
   eq_top_iff.2 fun z _ ↦ TopologicalSpace.Opens.mem_iSup.2 (exists_mem_range_chartι_comp m hm z)
 
-/-- For `M` finitely generated, the Grassmannian is quasi-compact: the charts at `k`-tuples of a
-finite generating family form a finite affine open cover. -/
+/-- For {lean}`M` finitely generated, the Grassmannian is quasi-compact: the charts at
+{lean}`k`-tuples of a finite generating family form a finite affine open cover. -/
 instance [Module.Finite R M] : CompactSpace (scheme R M k) := by
   obtain ⟨n, m, hm⟩ := Module.Finite.exists_fin (R := R) (M := M)
   let 𝒰 : (scheme R M k).OpenCover := Scheme.Cover.mkOfCovers (Fin k → Fin n) _
@@ -225,14 +231,14 @@ instance locallyOfFiniteType_toSpec [Module.Finite R M] :
     LocallyOfFiniteType (toSpec R M k) :=
   toSpec_of_chartAlgebra fun _ ↦ RingHom.finiteType_algebraMap.mpr inferInstance
 
-/-- For a finitely presented module `M`, the Grassmannian is locally of finite presentation over
-`Spec R`. Being also quasi-compact and quasi-separated, it is of finite presentation over
-`Spec R`. -/
+/-- For a finitely presented module {lean}`M`, the Grassmannian is locally of finite presentation
+over $`\operatorname{Spec} R`. Being also quasi-compact and quasi-separated, it is of finite
+presentation over $`\operatorname{Spec} R`. -/
 instance locallyOfFinitePresentation_toSpec [Module.FinitePresentation R M] :
     LocallyOfFinitePresentation (toSpec R M k) :=
   toSpec_of_chartAlgebra fun _ ↦ RingHom.finitePresentation_algebraMap.mpr inferInstance
 
-/-- **The Grassmannian of a finite module is proper** over `Spec R`. -/
+/-- *The Grassmannian of a finite module is proper* over $`\operatorname{Spec} R`. -/
 instance isProper_toSpec [Module.Finite R M] : IsProper (toSpec R M k) :=
   IsProper.of_valuativeCriterion _ valuativeCriterion_toSpec
 

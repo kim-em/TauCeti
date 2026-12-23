@@ -17,41 +17,45 @@ import TauCeti.AlgebraicGeometry.IntersectionNumber.ExceptionalCurve.Twist
 import TauCeti.AlgebraicGeometry.IdealSheaf.ResidueField
 import TauCeti.AlgebraicGeometry.Normalization.Proper
 import TauCeti.AlgebraicGeometry.ProjectiveSpectrum.Proper
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Castelnuovo's contraction of an exceptional curve
 
-Let `X` be an integral scheme, proper over a Noetherian ring `R`, and let `E ⊆ X` be an
-exceptional curve of the first kind. If `X` carries an ample line bundle, then `E` can be
-contracted to a regular point: there is a contraction `c : X ⟶ Y`
-(`TauCeti.AlgebraicGeometry.IsContraction`) onto a scheme `Y` proper over `R`, whose centre is a
-single closed point `q`, whose scheme-theoretic fibre over `q` is `E`, and such that the local ring
-of `Y` at `q` is a regular local ring of dimension two.
+Let $`X` be an integral scheme, proper over a Noetherian ring $`R`, and let $`E \subseteq X` be an
+exceptional curve of the first kind. If $`X` carries an ample line bundle, then $`E` can be
+contracted to a regular point: there is a contraction $`c : X \longrightarrow Y`
+({name}`TauCeti.AlgebraicGeometry.IsContraction`) onto a scheme $`Y` proper over $`R`, whose centre
+is a single closed point $`q`, whose scheme-theoretic fibre over $`q` is $`E`, and such that the
+local ring of $`Y` at $`q` is a regular local ring of dimension two.
 
 The proof assembles the steps of [Stacks, Lemma 54.16.8](https://stacks.math.columbia.edu/tag/0C2M).
-By Serre vanishing, some power `L` of the ample bundle has `H¹(X, L) = 0`, and sections of `L`
-cover `X` by affine nonvanishing loci; it has positive degree `n` on `E`. The twist `L(nE)` is
-trivial on `E` and has a section vanishing nowhere on `E`, while `L((n - 1)E)` is generated along
-`E` (`TauCeti.AlgebraicGeometry.IntersectionNumber.ExceptionalCurve.Twist`). These sections define
-a proper map to projective space with `E` as the fibre over a closed point, quasi-finite elsewhere
-(`IsExceptionalCurveOfFirstKind.exists_projective_morphism_with_exceptional_fiber_of_twist`). Its
-relative normalization contracts `E` to a single point
-(`exists_centre_toNormalization_eq_singleton_and_comap_ker_fromSpecResidueField_eq`),
+By Serre vanishing, some power $`L` of the ample bundle has $`H^1(X, L) = 0`, and sections of $`L`
+cover $`X` by affine nonvanishing loci; it has positive degree $`n` on $`E`. The twist $`L(nE)` is
+trivial on $`E` and has a section vanishing nowhere on $`E`, while $`L((n - 1)E)` is generated along
+$`E` ({module}`TauCeti.AlgebraicGeometry.IntersectionNumber.ExceptionalCurve.Twist`). These sections
+define a proper map to projective space with $`E` as the fibre over a closed point, quasi-finite
+elsewhere
+({name (full := AlgebraicGeometry.Scheme.IdealSheafData.IsExceptionalCurveOfFirstKind.exists_projective_morphism_with_exceptional_fiber_of_twist)}`IsExceptionalCurveOfFirstKind.exists_projective_morphism_with_exceptional_fiber_of_twist`).
+Its relative normalization contracts $`E` to a single point
+({name (full := AlgebraicGeometry.Scheme.IdealSheafData.IsExceptionalCurveOfFirstKind.exists_centre_toNormalization_eq_singleton_and_comap_ker_fromSpecResidueField_eq)}`exists_centre_toNormalization_eq_singleton_and_comap_ker_fromSpecResidueField_eq`),
 which is regular of dimension two
-(`IsExceptionalCurveOfFirstKind.isRegularLocalRing_stalk_and_ringKrullDim_eq_two`).
+({name (full := AlgebraicGeometry.Scheme.IdealSheafData.IsExceptionalCurveOfFirstKind.isRegularLocalRing_stalk_and_ringKrullDim_eq_two)}`IsExceptionalCurveOfFirstKind.isRegularLocalRing_stalk_and_ringKrullDim_eq_two`).
 
 ## Main results
 
-* `IsExceptionalCurveOfFirstKind.exists_contraction_of_subsingleton_cohomology_one`: the
-  contraction, from a line bundle `L` with `H¹(X, L) = 0`, positive degree on `E`, and sections
-  whose nonvanishing loci are affine and cover `X`.
-* `IsExceptionalCurveOfFirstKind.exists_contraction_of_isAmple`: the contraction, when `X` carries
-  an ample line bundle.
+* {forward (full := AlgebraicGeometry.Scheme.IdealSheafData.IsExceptionalCurveOfFirstKind.exists_contraction_of_subsingleton_cohomology_one)}`IsExceptionalCurveOfFirstKind.exists_contraction_of_subsingleton_cohomology_one`:
+  the contraction, from a line bundle $`L` with $`H^1(X, L) = 0`, positive degree on $`E`, and
+  sections whose nonvanishing loci are affine and cover $`X`.
+* {forward (full := AlgebraicGeometry.Scheme.IdealSheafData.IsExceptionalCurveOfFirstKind.exists_contraction_of_isAmple)}`IsExceptionalCurveOfFirstKind.exists_contraction_of_isAmple`:
+  the contraction, when $`X` carries an ample line bundle.
 
 ## References
 
 * [The Stacks Project, Lemma 54.16.8](https://stacks.math.columbia.edu/tag/0C2M).
-* Q. Liu, *Algebraic Geometry and Arithmetic Curves*, Section 9.3.2, Castelnuovo's criterion.
+* Q. Liu, _Algebraic Geometry and Arithmetic Curves_, Section 9.3.2, Castelnuovo's criterion.
 -/
 
 public section
@@ -69,10 +73,10 @@ open AlgebraicGeometry.Scheme.Modules
 
 variable {X : Scheme.{u}} {E : X.IdealSheafData} {R : Type u} [CommRing R]
 
-/-- The linear system of Castelnuovo's contraction: if `L` has `H¹(X, L) = 0`, degree `n + 1` on
-`E`, and sections whose nonvanishing loci cover `X`, then some line bundle `M` in the class of
-`L((n + 1)E)` has a section vanishing nowhere on `E`, and the twist `𝒪_X(-E) ⊗ M`, in the class of
-`L(nE)`, is generated along `E`. -/
+/-- The linear system of Castelnuovo's contraction: if {lean}`L` has $`H^1(X, L) = 0`, degree
+$`n + 1` on {lean}`E`, and sections whose nonvanishing loci cover {lean}`X`, then some line bundle
+$`M` in the class of $`L((n + 1)E)` has a section vanishing nowhere on {lean}`E`, and the twist
+$`\mathcal{O}_X(-E) \otimes M`, in the class of $`L(nE)`, is generated along {lean}`E`. -/
 private theorem exists_mk_eq_and_sections_of_subsingleton_cohomology_one
     (hE : E.IsExceptionalCurveOfFirstKind) {κ : Type u} [Field κ]
     (e : projectiveLine κ ≅ E.subscheme) (L : InvertibleSheaf X)
@@ -113,12 +117,13 @@ private theorem exists_mk_eq_and_sections_of_subsingleton_cohomology_one
     whiskerRightIso (eqToIso hE.isEffectiveCartier.toInvertibleSheaf_obj) M.obj
   exact ⟨φ.hom.app ⊤ t, by rwa [nonvanishingLocus_hom_app]⟩
 
-/-- **Castelnuovo's contraction from a line bundle.** Let `X` be an integral scheme proper over a
-Noetherian ring `R`, and `E` an exceptional curve of the first kind on `X`, with `e : ℙ¹_κ ≅ E`.
-Let `L` be a line bundle with `H¹(X, L) = 0` and positive degree on `E` over `κ`, whose global
-sections cover `X` by affine nonvanishing loci. Then there is a contraction `c : X ⟶ Y` over `R`,
-with `Y` projective over `R`, whose centre is a closed point `q` with scheme-theoretic fibre
-`E`, and the local ring of `Y` at `q` is regular of dimension two. -/
+/-- *Castelnuovo's contraction from a line bundle.* Let {lean}`X` be an integral scheme proper over
+a Noetherian ring {lean}`R`, and {lean}`E` an exceptional curve of the first kind on {lean}`X`, with
+$`e : \mathbb{P}^1_{\kappa} \cong E`. Let {lean}`L` be a line bundle with $`H^1(X, L) = 0` and
+positive degree on {lean}`E` over {lean}`κ`, whose global sections cover {lean}`X` by affine
+nonvanishing loci. Then there is a contraction $`c : X \longrightarrow Y` over {lean}`R`, with $`Y`
+projective over {lean}`R`, whose centre is a closed point $`q` with scheme-theoretic fibre
+{lean}`E`, and the local ring of $`Y` at $`q` is regular of dimension two. -/
 theorem exists_contraction_of_subsingleton_cohomology_one [IsNoetherianRing R] [IsIntegral X]
     (hE : E.IsExceptionalCurveOfFirstKind) (f : X ⟶ Spec (.of R)) [IsProper f]
     {κ : Type u} [Field κ] (e : projectiveLine κ ≅ E.subscheme) (L : InvertibleSheaf X)
@@ -163,11 +168,11 @@ theorem exists_contraction_of_subsingleton_cohomology_one [IsNoetherianRing R] [
     inferInstance, hproj, by rw [g.toNormalization_fromNormalization_assoc, hgf],
     hqc, hc, hq, hreg⟩
 
-/-- **Castelnuovo's contraction.** Let `X` be an integral scheme proper over a Noetherian ring `R`
-and carrying an ample line bundle, and let `E` be an exceptional curve of the first kind on `X`.
-Then there is a contraction `c : X ⟶ Y` over `R`, with `Y` projective over `R`, whose centre is a
-closed point `q` with scheme-theoretic fibre `E`, and the local ring of `Y` at `q` is regular of
-dimension two. -/
+/-- *Castelnuovo's contraction.* Let {lean}`X` be an integral scheme proper over a Noetherian ring
+{lean}`R` and carrying an ample line bundle, and let {lean}`E` be an exceptional curve of the first
+kind on {lean}`X`. Then there is a contraction $`c : X \longrightarrow Y` over {lean}`R`, with $`Y`
+projective over {lean}`R`, whose centre is a closed point $`q` with scheme-theoretic fibre
+{lean}`E`, and the local ring of $`Y` at $`q` is regular of dimension two. -/
 theorem exists_contraction_of_isAmple [IsNoetherianRing R] [IsIntegral X]
     (hE : E.IsExceptionalCurveOfFirstKind) (f : X ⟶ Spec (.of R)) [IsProper f]
     {a : LineBundleClass X} (ha : a.IsAmple) :

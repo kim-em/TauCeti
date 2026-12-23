@@ -10,18 +10,23 @@ public import TauCeti.AlgebraicGeometry.IdealSheaf.Conductor.Subscheme
 public import TauCeti.Algebra.Category.Ring.Pullback
 
 import TauCeti.RingTheory.Ideal.Quotient.Pullback
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Sections of the conductor square
 
-Let `f : X ⟶ Y` be a finite morphism of schemes, `I = f.conductor` its conductor ideal sheaf on
-`Y` and `J = I.comap f`. The conductor subschemes `C = V(I)` and `D = V(J)` form, with `f`, the
-conductor map `g : D ⟶ C` and the two closed immersions, the cartesian square of
-`isPullback_conductorSubschemeMap`. This file computes its sections, chiefly over an affine open
-`U` of `Y`.
+Let $`f : X \longrightarrow Y` be a finite morphism of schemes, $`I` =
+{name (full := AlgebraicGeometry.Scheme.Hom.conductor)}`conductor` of $`f` its conductor ideal sheaf
+on $`Y` and $`J` = {name (full := AlgebraicGeometry.Scheme.IdealSheafData.comap)}`comap` of $`I`
+along $`f`. The conductor subschemes $`C = V(I)` and $`D = V(J)` form, with $`f`, the conductor map
+$`g : D \longrightarrow C` and the two closed immersions, the cartesian square of
+{name (full := AlgebraicGeometry.Scheme.Hom.isPullback_conductorSubschemeMap)}`isPullback_conductorSubschemeMap`.
+This file computes its sections, chiefly over an affine open $`U` of $`Y`.
 
-Put `A = Γ(Y, U)`, `B = Γ(X, f⁻¹ U)`, `C_U = Γ(C, U)` and `D_U = Γ(D, f⁻¹ U)`. The square of
-section rings
+Put $`A = \Gamma(Y, U)`, $`B = \Gamma(X, f^{-1} U)`, $`C_U = \Gamma(C, U)` and
+$`D_U = \Gamma(D, f^{-1} U)`. The square of section rings
 
 ```
   A ───f───▶ B
@@ -30,23 +35,27 @@ section rings
  C_U ──g──▶ D_U
 ```
 
-is a pullback square in `CommRingCat` exactly when `f` is injective on sections over `U`
-(`isPullback_conductorSubschemeMap_appLE_iff`). Under the chart identifications
-`C_U ≅ A ⧸ I(U)` and `D_U ≅ B ⧸ K`, where `K` is the ambient conductor of the image of `A`, this
-is the quotient square of `f_U` along `I(U)` and `K`. The image of `I(U)` is
-always the ideal `K`, and the kernel of `f_U` always lies in `I(U)`, so injectivity is the only
-condition. Hence the square is cartesian over every affine open exactly when `f` is
-scheme-theoretically dominant
-(`isSchemeTheoreticallyDominant_iff_isPullback_conductorSubschemeMap_appLE`).
-In that case `Γ(Y, U)` is recovered from the conductor rings as the fibre product
-`B ×_{D_U} C_U` (`conductorSectionsIso`).
+is a pullback square in {name}`CommRingCat` exactly when $`f` is injective on sections over $`U`
+({forward (full := AlgebraicGeometry.Scheme.Hom.isPullback_conductorSubschemeMap_appLE_iff)}`isPullback_conductorSubschemeMap_appLE_iff`).
+Under the chart identifications $`C_U \cong A / I(U)` and $`D_U \cong B / K`, where $`K` is the
+ambient conductor of the image of $`A`, this is the quotient square of $`f_U` along $`I(U)` and
+$`K`. The image of $`I(U)` is always the ideal $`K`, and the kernel of $`f_U` always lies in
+$`I(U)`, so injectivity is the only condition. Hence the square is cartesian over every affine open
+exactly when $`f` is scheme-theoretically dominant
+({forward (full := AlgebraicGeometry.Scheme.Hom.isSchemeTheoreticallyDominant_iff_isPullback_conductorSubschemeMap_appLE)}`isSchemeTheoreticallyDominant_iff_isPullback_conductorSubschemeMap_appLE`).
+In that case $`\Gamma(Y, U)` is recovered from the conductor rings as the fibre product
+$`B \times_{D_U} C_U`
+({forward (full := AlgebraicGeometry.Scheme.Hom.conductorSectionsIso)}`conductorSectionsIso`).
 
-Additively, the same sections form the conductor sequence `A → B × C_U → D_U`: the first map is
-`a ↦ (f a, a|_C)` and the second is the signed conductor difference `(b, c) ↦ b|_D - g c`
-(`conductorSectionDiff`), defined over every open. Over an affine open the difference is
-surjective and the sequence is exact at `B × C_U` for every finite `f`
-(`exact_conductorSectionDiff`); the first map is injective exactly when `f` is injective on
-sections. Surjectivity of the difference over arbitrary opens is not claimed.
+Additively, the same sections form the conductor sequence $`A \to B \times C_U \to D_U`: the first
+map is $`a \mapsto (f a, a|_C)` and the second is the signed conductor difference
+$`(b, c) \mapsto b|_D - g c`
+({forward (full := AlgebraicGeometry.Scheme.Hom.conductorSectionDiff)}`conductorSectionDiff`),
+defined over every open. Over an affine open the difference is surjective and the sequence is exact
+at $`B \times C_U` for every finite $`f`
+({forward (full := AlgebraicGeometry.Scheme.Hom.exact_conductorSectionDiff)}`exact_conductorSectionDiff`);
+the first map is injective exactly when $`f` is injective on sections. Surjectivity of the
+difference over arbitrary opens is not claimed.
 
 No reducedness, Noetherian or birationality hypothesis is used, and the rings may be zero or have
 nilpotents. These are the affine section identities from which the target of a finite
@@ -55,33 +64,34 @@ conductor.
 
 ## Main definitions
 
-All declarations are in the namespace `AlgebraicGeometry.Scheme.Hom`.
+All declarations are in the namespace {name}`AlgebraicGeometry.Scheme.Hom`.
 
 
-* `conductorSectionsIso f U`: for `f` scheme-theoretically dominant
-  and `U` affine, the isomorphism of `Γ(Y, U)` with the fibre product of `Γ(X, f⁻¹ U)` and
-  `Γ(V(I), U)` over `Γ(V(J), f⁻¹ U)`, whose coordinates are the actual section maps.
-* `conductorSectionDiff f U`: the signed conductor difference over
-  an open `U`.
+* {forward (full := AlgebraicGeometry.Scheme.Hom.conductorSectionsIso)}`conductorSectionsIso` $`f`
+  $`U`: for $`f` scheme-theoretically dominant and $`U` affine, the isomorphism of $`\Gamma(Y, U)`
+  with the fibre product of $`\Gamma(X, f^{-1} U)` and $`\Gamma(V(I), U)` over
+  $`\Gamma(V(J), f^{-1} U)`, whose coordinates are the actual section maps.
+* {forward (full := AlgebraicGeometry.Scheme.Hom.conductorSectionDiff)}`conductorSectionDiff` $`f`
+  $`U`: the signed conductor difference over an open $`U`.
 
 ## Main results
 
-* `isPullback_conductorSubschemeMap_appLE_iff`: over an affine open,
-  the square of section rings is a pullback square exactly when `f` is injective on sections.
-* `isPullback_conductorSubschemeMap_appLE`: it is a pullback square
-  when `f` is scheme-theoretically dominant.
-* `isSchemeTheoreticallyDominant_iff_isPullback_conductorSubschemeMap_appLE`:
-  it is a pullback square over every affine open exactly when `f` is scheme-theoretically
-  dominant.
-* `map_conductorSectionDiff`: the signed conductor difference
-  commutes with restriction.
-* `conductorSectionDiff_surjective`,
-  `exact_conductorSectionDiff`: over an affine open the difference
-  is surjective and the conductor sequence is exact.
+* {forward (full := AlgebraicGeometry.Scheme.Hom.isPullback_conductorSubschemeMap_appLE_iff)}`isPullback_conductorSubschemeMap_appLE_iff`:
+  over an affine open, the square of section rings is a pullback square exactly when $`f` is
+  injective on sections.
+* {forward (full := AlgebraicGeometry.Scheme.Hom.isPullback_conductorSubschemeMap_appLE)}`isPullback_conductorSubschemeMap_appLE`:
+  it is a pullback square when $`f` is scheme-theoretically dominant.
+* {forward (full := AlgebraicGeometry.Scheme.Hom.isSchemeTheoreticallyDominant_iff_isPullback_conductorSubschemeMap_appLE)}`isSchemeTheoreticallyDominant_iff_isPullback_conductorSubschemeMap_appLE`:
+  it is a pullback square over every affine open exactly when $`f` is scheme-theoretically dominant.
+* {forward (full := AlgebraicGeometry.Scheme.Hom.map_conductorSectionDiff)}`map_conductorSectionDiff`:
+  the signed conductor difference commutes with restriction.
+* {forward (full := AlgebraicGeometry.Scheme.Hom.conductorSectionDiff_surjective)}`conductorSectionDiff_surjective`,
+  {forward (full := AlgebraicGeometry.Scheme.Hom.exact_conductorSectionDiff)}`exact_conductorSectionDiff`:
+  over an affine open the difference is surjective and the conductor sequence is exact.
 
 ## References
 
-* D. Ferrand, *Conducteur, descente et pincement*, Bull. Soc. Math. France 131 (2003),
+* D. Ferrand, _Conducteur, descente et pincement_, Bull. Soc. Math. France 131 (2003),
   553–585, Introduction, Lemme 1.3 and Théorème 5.1.
 * [Stacks Project, Lemma 0C6L](https://stacks.math.columbia.edu/tag/0C6L).
 * [Stacks Project, Lemma 0ET0](https://stacks.math.columbia.edu/tag/0ET0).
@@ -99,9 +109,10 @@ universe u
 
 variable {X Y : Scheme.{u}} (f : X ⟶ Y) [IsFinite f]
 
-/-- **The conductor square on affine sections.** Over an affine open `U` of `Y`, the square of
-section rings formed by `f`, the two conductor closed immersions and the conductor map is a
-pullback square in `CommRingCat` exactly when the section map of `f` over `U` is injective. -/
+/-- *The conductor square on affine sections.* Over an affine open {lean}`U` of {lean}`Y`, the
+square of section rings formed by {lean}`f`, the two conductor closed immersions and the conductor
+map is a pullback square in {name}`CommRingCat` exactly when the section map of {lean}`f` over
+{lean}`U` is injective. -/
 theorem isPullback_conductorSubschemeMap_appLE_iff (U : Y.affineOpens) :
     IsPullback (f.app U) (f.conductor.subschemeι.app U)
         ((f.conductor.comap f).subschemeι.app (f ⁻¹ᵁ U))
@@ -127,7 +138,7 @@ theorem isPullback_conductorSubschemeMap_appLE_iff (U : Y.affineOpens) :
       (by simp) (f.conductorSubschemeMap_appLE U).symm⟩
 
 /-- Over every affine open, the square of section rings of the conductor square of a finite
-scheme-theoretically dominant morphism is a pullback square in `CommRingCat`. -/
+scheme-theoretically dominant morphism is a pullback square in {name}`CommRingCat`. -/
 theorem isPullback_conductorSubschemeMap_appLE [IsSchemeTheoreticallyDominant f]
     (U : Y.affineOpens) :
     IsPullback (f.app U) (f.conductor.subschemeι.app U)
@@ -154,11 +165,12 @@ section Iso
 
 variable [IsSchemeTheoreticallyDominant f] (U : Y.affineOpens)
 
-/-- **Reconstruction of sections from the conductor rings.** For a finite scheme-theoretically
-dominant `f : X ⟶ Y` and an affine open `U` of `Y`, the ring `Γ(Y, U)` is the fibre product of
-`Γ(X, f⁻¹ U)` and the sections of the target conductor subscheme over `U`, over the sections of
-the source conductor subscheme over `f⁻¹ U`. Its two coordinates are the section map of `f` and
-restriction to the target conductor subscheme. -/
+/-- *Reconstruction of sections from the conductor rings.* For a finite scheme-theoretically
+dominant $`f : X \longrightarrow Y` and an affine open {lean}`U` of {lean}`Y`, the ring
+$`\Gamma(Y, U)` is the fibre product of $`\Gamma(X, f^{-1} U)` and the sections of the target
+conductor subscheme over {lean}`U`, over the sections of the source conductor subscheme over
+$`f^{-1} U`. Its two coordinates are the section map of {lean}`f` and restriction to the target
+conductor subscheme. -/
 def conductorSectionsIso :
     Γ(Y, U) ≅ CommRingCat.of (((f.conductor.comap f).subschemeι.app (f ⁻¹ᵁ U)).hom.pullback
       (f.conductorSubschemeMap.appLE (f.conductor.subschemeι ⁻¹ᵁ U)
@@ -166,13 +178,13 @@ def conductorSectionsIso :
         (f.preimage_conductorSubschemeMap U).ge).hom) :=
   (f.isPullback_conductorSubschemeMap_appLE U).isoIsPullback _ _ (RingHom.isPullback_pullback _ _)
 
-/-- The first coordinate of `conductorSectionsIso` is the section map of `f`. -/
+/-- The first coordinate of {name}`conductorSectionsIso` is the section map of {lean}`f`. -/
 @[reassoc]
 theorem conductorSectionsIso_hom_fst :
     (f.conductorSectionsIso U).hom ≫ CommRingCat.ofHom (RingHom.pullbackFst _ _) = f.app U :=
   IsPullback.isoIsPullback_hom_fst ..
 
-/-- The second coordinate of `conductorSectionsIso` is restriction to the target conductor
+/-- The second coordinate of {name}`conductorSectionsIso` is restriction to the target conductor
 subscheme. -/
 @[reassoc]
 theorem conductorSectionsIso_hom_snd :
@@ -180,15 +192,15 @@ theorem conductorSectionsIso_hom_snd :
       f.conductor.subschemeι.app U :=
   IsPullback.isoIsPullback_hom_snd ..
 
-/-- The first coordinate of the image of a section under `conductorSectionsIso` is its image
-under `f`. -/
+/-- The first coordinate of the image of a section under {name}`conductorSectionsIso` is its image
+under {lean}`f`. -/
 @[simp]
 theorem coe_conductorSectionsIso_hom_apply_fst (a : Γ(Y, U)) :
     ((f.conductorSectionsIso U).hom a :
       Γ(X, f ⁻¹ᵁ U) × Γ(f.conductor.subscheme, f.conductor.subschemeι ⁻¹ᵁ U)).1 = f.app U a :=
   ConcreteCategory.congr_hom (f.conductorSectionsIso_hom_fst U) a
 
-/-- The second coordinate of the image of a section under `conductorSectionsIso` is its
+/-- The second coordinate of the image of a section under {name}`conductorSectionsIso` is its
 restriction to the target conductor subscheme. -/
 @[simp]
 theorem coe_conductorSectionsIso_hom_apply_snd (a : Γ(Y, U)) :
@@ -197,40 +209,40 @@ theorem coe_conductorSectionsIso_hom_apply_snd (a : Γ(Y, U)) :
       f.conductor.subschemeι.app U a :=
   ConcreteCategory.congr_hom (f.conductorSectionsIso_hom_snd U) a
 
-/-- The section map of `f` sends the inverse of `conductorSectionsIso` to the first
+/-- The section map of {lean}`f` sends the inverse of {name}`conductorSectionsIso` to the first
 coordinate. -/
 @[reassoc (attr := simp)]
 theorem conductorSectionsIso_inv_app :
     (f.conductorSectionsIso U).inv ≫ f.app U = CommRingCat.ofHom (RingHom.pullbackFst _ _) :=
   IsPullback.isoIsPullback_inv_fst ..
 
-/-- Restriction to the target conductor subscheme sends the inverse of `conductorSectionsIso` to
-the second coordinate. -/
+/-- Restriction to the target conductor subscheme sends the inverse of {name}`conductorSectionsIso`
+to the second coordinate. -/
 @[reassoc (attr := simp)]
 theorem conductorSectionsIso_inv_subschemeι_app :
     (f.conductorSectionsIso U).inv ≫ f.conductor.subschemeι.app U =
       CommRingCat.ofHom (RingHom.pullbackSnd _ _) :=
   IsPullback.isoIsPullback_inv_snd ..
 
-/-- The section map of `f` sends the preimage of a point `p` of the fibre product under
-`conductorSectionsIso` to the first coordinate of `p`. -/
+/-- The section map of {lean}`f` sends the preimage of a point {lean}`p` of the fibre product under
+{name}`conductorSectionsIso` to the first coordinate of {lean}`p`. -/
 @[simp]
 theorem conductorSectionsIso_inv_app_apply (p) :
     f.app U ((f.conductorSectionsIso U).inv p) =
       (p : Γ(X, f ⁻¹ᵁ U) × Γ(f.conductor.subscheme, f.conductor.subschemeι ⁻¹ᵁ U)).1 :=
   ConcreteCategory.congr_hom (f.conductorSectionsIso_inv_app U) p
 
-/-- Restriction to the target conductor subscheme sends the preimage of a point `p` of the fibre
-product under `conductorSectionsIso` to the second coordinate of `p`. -/
+/-- Restriction to the target conductor subscheme sends the preimage of a point {lean}`p` of the
+fibre product under {name}`conductorSectionsIso` to the second coordinate of {lean}`p`. -/
 @[simp]
 theorem conductorSectionsIso_inv_subschemeι_app_apply (p) :
     f.conductor.subschemeι.app U ((f.conductorSectionsIso U).inv p) =
       (p : Γ(X, f ⁻¹ᵁ U) × Γ(f.conductor.subscheme, f.conductor.subschemeι ⁻¹ᵁ U)).2 :=
   ConcreteCategory.congr_hom (f.conductorSectionsIso_inv_subschemeι_app U) p
 
-/-- A section over `U` whose image under `f` is the first coordinate of a point `p` of the fibre
-product is the preimage of `p` under `conductorSectionsIso`. The second coordinate of `p` is then
-determined by the first. -/
+/-- A section over {lean}`U` whose image under {lean}`f` is the first coordinate of a point
+{lean}`p` of the fibre product is the preimage of {lean}`p` under {name}`conductorSectionsIso`. The
+second coordinate of {lean}`p` is then determined by the first. -/
 theorem conductorSectionsIso_inv_apply_eq {p} {a : Γ(Y, U)}
     (ha : f.app U a = RingHom.pullbackFst _ _ p) :
     (f.conductorSectionsIso U).inv p = a := by
@@ -242,10 +254,10 @@ end Iso
 
 section Difference
 
-/-- The **signed conductor difference** over an open `U` of `Y`: the additive map
-`Γ(X, f⁻¹ U) × Γ(V(I), U) → Γ(V(J), f⁻¹ U)` sending `(b, c)` to the restriction of `b` to the
-source conductor subscheme minus the image of `c` under the conductor map. It is additive but not
-multiplicative. -/
+/-- The *signed conductor difference* over an open {lean}`U` of {lean}`Y`: the additive map
+$`\Gamma(X, f^{-1} U) \times \Gamma(V(I), U) \to \Gamma(V(J), f^{-1} U)` sending $`(b, c)` to the
+restriction of $`b` to the source conductor subscheme minus the image of $`c` under the conductor
+map. It is additive but not multiplicative. -/
 def conductorSectionDiff (U : Y.Opens) :
     Γ(X, f ⁻¹ᵁ U) × Γ(f.conductor.subscheme, f.conductor.subschemeι ⁻¹ᵁ U) →+
       Γ((f.conductor.comap f).subscheme, (f.conductor.comap f).subschemeι ⁻¹ᵁ (f ⁻¹ᵁ U)) :=
@@ -255,7 +267,7 @@ def conductorSectionDiff (U : Y.Opens) :
       ((f.conductor.comap f).subschemeι ⁻¹ᵁ (f ⁻¹ᵁ U))
       (f.preimage_conductorSubschemeMap U).ge).hom.toAddMonoidHom.comp (AddMonoidHom.snd _ _)
 
-/-- The signed conductor difference of `(b, c)` is `b|_D - g c`. -/
+/-- The signed conductor difference of $`(b, c)` is $`b|_D - g c`. -/
 @[simp]
 theorem conductorSectionDiff_apply (U : Y.Opens)
     (p : Γ(X, f ⁻¹ᵁ U) × Γ(f.conductor.subscheme, f.conductor.subschemeι ⁻¹ᵁ U)) :
@@ -265,8 +277,8 @@ theorem conductorSectionDiff_apply (U : Y.Opens)
         (f.preimage_conductorSubschemeMap U).ge p.2 :=
   (rfl)
 
-/-- On a pair whose second coordinate is the restriction of a section `a` of `Y`, the signed
-conductor difference is the restriction to the source conductor subscheme of `b - f a`. -/
+/-- On a pair whose second coordinate is the restriction of a section {lean}`a` of {lean}`Y`, the
+signed conductor difference is the restriction to the source conductor subscheme of $`b - f(a)`. -/
 theorem conductorSectionDiff_apply_subschemeι_app (U : Y.Opens) (b : Γ(X, f ⁻¹ᵁ U))
     (a : Γ(Y, U)) :
     f.conductorSectionDiff U (b, f.conductor.subschemeι.app U a) =
@@ -274,13 +286,13 @@ theorem conductorSectionDiff_apply_subschemeι_app (U : Y.Opens) (b : Γ(X, f �
   rw [conductorSectionDiff_apply, ← CommRingCat.comp_apply,
     subschemeι_app_conductorSubschemeMap_appLE, CommRingCat.comp_apply, map_sub]
 
-/-- The signed conductor difference vanishes on the two images of a section of `Y`. -/
+/-- The signed conductor difference vanishes on the two images of a section of {lean}`Y`. -/
 theorem conductorSectionDiff_app_subschemeι_app (U : Y.Opens) (a : Γ(Y, U)) :
     f.conductorSectionDiff U (f.app U a, f.conductor.subschemeι.app U a) = 0 := by
   rw [conductorSectionDiff_apply_subschemeι_app, sub_self, map_zero]
 
-/-- Restricting the signed conductor difference over `V` to an open `U ≤ V` gives the signed
-conductor difference over `U` of the restricted sections. -/
+/-- Restricting the signed conductor difference over {lean}`V` to an open $`U \le V` gives the
+signed conductor difference over {lean}`U` of the restricted sections. -/
 theorem map_conductorSectionDiff {U V : Y.Opens} (hUV : U ≤ V)
     (p : Γ(X, f ⁻¹ᵁ V) × Γ(f.conductor.subscheme, f.conductor.subschemeι ⁻¹ᵁ V)) :
     (f.conductor.comap f).subscheme.presheaf.map
@@ -301,9 +313,10 @@ theorem conductorSectionDiff_surjective (U : Y.affineOpens) :
     ⟨f ⁻¹ᵁ U, U.property.preimage f⟩ d
   exact ⟨(b, 0), by simp⟩
 
-/-- **The conductor sequence on affine sections.** Over an affine open `U`, a pair of sections of
-`X` over `f⁻¹ U` and of the target conductor subscheme over `U` has signed conductor difference
-zero exactly when it is the pair of images of a section of `Y` over `U`. -/
+/-- *The conductor sequence on affine sections.* Over an affine open {lean}`U`, a pair of sections
+of {lean}`X` over $`f^{-1} U` and of the target conductor subscheme over {lean}`U` has signed
+conductor difference zero exactly when it is the pair of images of a section of {lean}`Y` over
+{lean}`U`. -/
 theorem exact_conductorSectionDiff (U : Y.affineOpens) :
     Function.Exact ((f.app U).hom.prod (f.conductor.subschemeι.app U).hom)
       (f.conductorSectionDiff U) := by

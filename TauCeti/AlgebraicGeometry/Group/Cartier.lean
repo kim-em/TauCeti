@@ -7,17 +7,19 @@ module
 
 public import TauCeti.Algebra.AlgebraicGroup.Smooth.CharZero
 
+set_option doc.verso true
+
 /-!
 # Cartier's theorem for affine group schemes
 
 Every affine group scheme of finite type over a field of characteristic zero is smooth.
-This transports `TauCeti.smoothCommHopfAlgProperty_of_charZero` from coordinate Hopf
+This transports {name}`TauCeti.smoothCommHopfAlgProperty_of_charZero` from coordinate Hopf
 algebras to native group objects in schemes. In particular it applies to closed subgroup
 schemes without a prior reducedness or smoothness assumption.
 
 ## References
 
-* J. S. Milne, *Algebraic Groups* (2017), Chapter 3, Cartier's theorem.
+* J. S. Milne, _Algebraic Groups_ (2017), Chapter 3, Cartier's theorem.
 -/
 
 public section

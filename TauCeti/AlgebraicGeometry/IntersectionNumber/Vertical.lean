@@ -12,61 +12,66 @@ public import TauCeti.AlgebraicGeometry.IntersectionNumber.Cycle
 public import TauCeti.AlgebraicGeometry.SpecialFiber.Decomposition
 public import TauCeti.AlgebraicGeometry.SpecialFiber.Dimension
 import TauCeti.AlgebraicGeometry.Curves.Normalization
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Degrees on vertical divisors
 
-Let `R` be a local ring with residue field `κ`, and let `X` be a scheme over `R`, such as a
-regular model of a curve over a discrete valuation ring. A closed subscheme `V(I)` of `X`
+Let $`R` be a local ring with residue field $`\kappa`, and let $`X` be a scheme over $`R`, such as a
+regular model of a curve over a discrete valuation ring. A closed subscheme $`V(I)` of $`X`
 contained in the special fibre, in the sense that its ideal sheaf contains the ideal sheaf of the
-special fibre, is a scheme over `κ` (`TauCeti.subschemeOverResidueField`), so a line-bundle class
-`a` on `X` has a degree `(a · V(I))` over `κ`. The vertical divisors `Σᵢ nᵢ Cᵢ` with `nᵢ ≤ mᵢ`,
-where `Cᵢ` are the components of the special fibre and `mᵢ` their multiplicities, are of this
-kind, the special fibre `Σᵢ mᵢ Cᵢ` itself included. This file proves that the degree is additive
-in such divisors, multiplicities included:
+special fibre, is a scheme over $`\kappa` ({name}`TauCeti.subschemeOverResidueField`), so a
+line-bundle class $`a` on $`X` has a degree $`(a \cdot V(I))` over $`\kappa`. The vertical divisors
+$`\Sigma_i n_i C_i` with $`n_i \le m_i`, where $`C_i` are the components of the special fibre and
+$`m_i` their multiplicities, are of this kind, the special fibre $`\Sigma_i m_i C_i` itself
+included. This file proves that the degree is additive in such divisors, multiplicities included:
 
-`(a · Σᵢ nᵢ Cᵢ) = Σᵢ nᵢ (a · Cᵢ)`
+$`(a \cdot \Sigma_i n_i C_i) = \Sigma_i n_i (a \cdot C_i)`
 
-(`AlgebraicGeometry.Scheme.Hom.intersectionNumber_subschemeι_prod_pow_of_ker_specialFiberι_le`),
-and in particular, for a proper regular model, that the degree of `a` on the special fibre is
-`Σᵢ mᵢ (a · Cᵢ)`
-(`AlgebraicGeometry.Scheme.Hom.intersectionNumber_subschemeι_ker_specialFiberι_eq_sum`).
+({forward}`AlgebraicGeometry.Scheme.Hom.intersectionNumber_subschemeι_prod_pow_of_ker_specialFiberι_le`),
+and in particular, for a proper regular model, that the degree of $`a` on the special fibre is
+$`\Sigma_i m_i (a \cdot C_i)`
+({forward}`AlgebraicGeometry.Scheme.Hom.intersectionNumber_subschemeι_ker_specialFiberι_eq_sum`).
 
-For a scheme over the field `κ` itself this is
-`TauCeti.AlgebraicGeometry.LineBundleClass.intersectionNumber_subschemeι_prod_pow`. Here `X` is
-not a scheme over `κ`: only its closed subschemes inside the special fibre are. So the exact
-sequence `0 ⟶ J ⊗ ι_* 𝒪_{V(I)} ⟶ ι_* 𝒪_{V(I * J)} ⟶ ι_* 𝒪_{V(J)} ⟶ 0` of a sum of divisors,
-whose ambient scheme is `X`, gives a long exact cohomology sequence of `R`-modules rather than of
-`κ`-vector spaces. Lengths over `R` are additive along it
-(`TauCeti.AlgebraicGeometry.InvertibleSheaf.length_cohomology_pullback_subschemeι_mul`), and on the
-cohomology of a scheme over `κ`, through which `R` acts, the `R`-length is the `κ`-dimension
-(`AlgebraicGeometry.Scheme.Modules.length_cohomology_eq_of_surjective`). This gives
+For a scheme over the field $`\kappa` itself this is
+{name (scope := "TauCeti.AlgebraicGeometry.IntersectionNumber.Sum")}`TauCeti.AlgebraicGeometry.LineBundleClass.intersectionNumber_subschemeι_prod_pow`.
+Here $`X` is not a scheme over $`\kappa`: only its closed subschemes inside the special fibre are.
+So the exact sequence
+$`0 \to J \otimes \iota_* \mathcal{O}_{V(I)} \to \iota_* \mathcal{O}_{V(I J)} \to \iota_* \mathcal{O}_{V(J)} \to 0`
+of a sum of divisors, whose ambient scheme is $`X`, gives a long exact cohomology sequence of
+$`R`-modules rather than of $`\kappa`-vector spaces. Lengths over $`R` are additive along it
+({name}`TauCeti.AlgebraicGeometry.InvertibleSheaf.length_cohomology_pullback_subschemeι_mul`), and
+on the cohomology of a scheme over $`\kappa`, through which $`R` acts, the $`R`-length is the
+$`\kappa`-dimension ({name}`AlgebraicGeometry.Scheme.Modules.length_cohomology_eq_of_surjective`).
+This gives
 
-`(a · V(I * J)) = (a · V(J)) + ((a · 𝒪_X(-D)) · V(I)) - (𝒪_X(-D) · V(I))`
+$`(a \cdot V(I \cdot J)) = (a \cdot V(J)) + ((a \cdot \mathcal{O}_X(-D)) \cdot V(I)) - (\mathcal{O}_X(-D) \cdot V(I))`
 
-for the effective Cartier divisor `D = V(J)` and `V(I * J)` inside the special fibre, when line
-bundles restricted to `V(I)` and `V(J)` have finite-dimensional `H⁰` and `H¹` over `κ` and those
-restricted to `V(I)` have no `H²`
-(`AlgebraicGeometry.Scheme.Hom.intersectionNumber_subschemeι_mul_of_ker_specialFiberι_le`), and
-additivity `(a · V(I * J)) = (a · V(I)) + (a · V(J))` when moreover `V(I)` is an integral proper
-curve over `κ`, which supplies the hypotheses on `V(I)`
-(`Scheme.Hom.intersectionNumber_subschemeι_mul_of_isIntegral_of_ker_specialFiberι_le`).
+for the effective Cartier divisor $`D = V(J)` and $`V(I \cdot J)` inside the special fibre, when
+line bundles restricted to $`V(I)` and $`V(J)` have finite-dimensional $`H^0` and $`H^1` over
+$`\kappa` and those restricted to $`V(I)` have no $`H^2`
+({forward}`AlgebraicGeometry.Scheme.Hom.intersectionNumber_subschemeι_mul_of_ker_specialFiberι_le`),
+and additivity $`(a \cdot V(I \cdot J)) = (a \cdot V(I)) + (a \cdot V(J))` when moreover $`V(I)` is
+an integral proper curve over $`\kappa`, which supplies the hypotheses on $`V(I)`
+({forward (full := AlgebraicGeometry.Scheme.Hom.intersectionNumber_subschemeι_mul_of_isIntegral_of_ker_specialFiberι_le)}`Scheme.Hom.intersectionNumber_subschemeι_mul_of_isIntegral_of_ker_specialFiberι_le`).
 
 Vertical one-cycles are the algebraic one-cycles on the special fibre. When that fibre is proper
 over the residue field, the pairing
-`AlgebraicGeometry.Scheme.Hom.verticalCycleIntersectionNumber` extends intersection with prime
-vertical curves to arbitrary integer coefficients, additively in both arguments. Its value on a
-prime cycle is the degree on the reduced closure in the total space
-(`AlgebraicGeometry.Scheme.Hom.verticalCycleIntersectionNumber_single`). It satisfies the projection
-formula for compatible morphisms of special fibres
-(`AlgebraicGeometry.Scheme.Hom.verticalCycleIntersectionNumber_cyclesMap`). No structure over the
-residue field is required on the total space.
+{forward}`AlgebraicGeometry.Scheme.Hom.verticalCycleIntersectionNumber` extends intersection with
+prime vertical curves to arbitrary integer coefficients, additively in both arguments. Its value on
+a prime cycle is the degree on the reduced closure in the total space
+({forward}`AlgebraicGeometry.Scheme.Hom.verticalCycleIntersectionNumber_single`). It satisfies the
+projection formula for compatible morphisms of special fibres
+({forward}`AlgebraicGeometry.Scheme.Hom.verticalCycleIntersectionNumber_cyclesMap`). No structure
+over the residue field is required on the total space.
 
 ## References
 
-* Q. Liu, *Algebraic Geometry and Arithmetic Curves*, Section 9.1, on intersection numbers of
-  divisors with vertical divisors `Σᵢ nᵢ Cᵢ` on arithmetic surfaces and their additivity, and
-  Section 9.2 for the projection formula.
+* Q. Liu, _Algebraic Geometry and Arithmetic Curves_, Section 9.1, on intersection numbers of
+  divisors with vertical divisors $`\Sigma_i n_i C_i` on arithmetic surfaces and their additivity,
+  and Section 9.2 for the projection formula.
 * The vertical-cycle pairing is adapted from the Tau Ceti contributors' formalization in
   [TauCeti PR 12299](https://git.taucetiproject.org/TauCetiProject/TauCeti/pulls/12299)
   (Apache-2.0).
@@ -91,9 +96,9 @@ namespace AlgebraicGeometry.Scheme.Hom
 
 variable {R : Type u} [CommRing R] [IsLocalRing R] {X : Scheme.{u}} (toBase : X ⟶ Spec (.of R))
 
-/-- A closed subscheme `C = V(I)` of the special fibre, integral, proper and of dimension at most
-one over the residue field `κ`, has finite-dimensional `H⁰(C, 𝒪_C)` and `H¹(C, 𝒪_C)` and
-`H²(C, 𝒪_C) = 0`. -/
+/-- A closed subscheme $`C = V(I)` of the special fibre, integral, proper and of dimension at most
+one over the residue field $`\kappa`, has finite-dimensional $`H^0(C, \mathcal{O}_C)` and
+$`H^1(C, \mathcal{O}_C)` and $`H^2(C, \mathcal{O}_C) = 0`. -/
 private lemma cohomology_trivial_of_isIntegral {I : X.IdealSheafData}
     (hKI : (specialFiberι R toBase).ker ≤ I) [IsIntegral I.subscheme]
     (hprop : letI := subschemeOverResidueField hKI
@@ -121,11 +126,12 @@ variable (I : X.IdealSheafData) {J : X.IdealSheafData} (hJ : J.IsEffectiveCartie
   (hK : (specialFiberι R toBase).ker ≤ I * J)
 
 include hK in
-/-- **Euler characteristics on a sum of vertical divisors.** For `V(I * J)` inside the special
-fibre, with `J` effective Cartier, the Euler characteristics `χ = dim_κ H⁰ - dim_κ H¹` of the
-restrictions satisfy `χ(L|_{V(I * J)}) = χ(L|_{V(J)}) + χ((L ⊗ J)|_{V(I)})`, and the restriction of
-`L` to `V(I * J)` has finite-dimensional `H⁰` and `H¹`, as soon as the restrictions of `L ⊗ J` to
-`V(I)` and of `L` to `V(J)` have, and the former has no `H²`. -/
+/-- *Euler characteristics on a sum of vertical divisors.* For $`V(I \cdot J)` inside the special
+fibre, with {lean}`J` effective Cartier, the Euler characteristics
+$`\chi = \dim_{\kappa} H^0 - \dim_{\kappa} H^1` of the restrictions satisfy
+$`\chi(L|_{V(I \cdot J)}) = \chi(L|_{V(J)}) + \chi((L \otimes J)|_{V(I)})`, and the restriction of
+{lean}`L` to $`V(I \cdot J)` has finite-dimensional $`H^0` and $`H^1`, as soon as the restrictions
+of $`L \otimes J` to $`V(I)` and of {lean}`L` to $`V(J)` have, and the former has no $`H^2`. -/
 private lemma eulerCharBelow_pullback_subschemeι_mul (L : InvertibleSheaf X)
     (hIL : letI := subschemeOverResidueField (hK.trans (mul_le_of_le_one_right bot_le le_top))
       ∀ i < 2, FiniteDimensional (ResidueField R) (Cohomology
@@ -188,13 +194,15 @@ private lemma eulerCharBelow_pullback_subschemeι_mul (L : InvertibleSheaf X)
   omega
 
 include hK in
-/-- **Degrees on a sum of vertical divisors.** Let `X` be a scheme over a local ring `R`, let `J`
-be the ideal sheaf of an effective Cartier divisor `D` and `I` an ideal sheaf such that `V(I * J)`
-lies in the special fibre, so that `V(I)`, `V(J)` and `V(I * J)` are schemes over the residue field
-`κ` of `R`. Suppose that line bundles restricted to `V(I)` and `V(J)` have finite-dimensional `H⁰`
-and `H¹` over `κ`, and line bundles restricted to `V(I)` have no `H²`. Then the degree over `κ` of
-a line-bundle class `a` on `V(I * J)` is
-`(a · V(I * J)) = (a · V(J)) + ((a · 𝒪_X(-D)) · V(I)) - (𝒪_X(-D) · V(I))`. -/
+/-- *Degrees on a sum of vertical divisors.* Let {lean}`X` be a scheme over a local ring {lean}`R`,
+let {lean}`J` be the ideal sheaf of an effective Cartier divisor $`D` and {lean}`I` an ideal sheaf
+such that $`V(I \cdot J)` lies in the special fibre, so that $`V(I)`, $`V(J)` and $`V(I \cdot J)`
+are schemes over the residue field $`\kappa` of {lean}`R`. Suppose that line bundles restricted to
+$`V(I)` and $`V(J)` have finite-dimensional $`H^0` and $`H^1` over $`\kappa`, and line bundles
+restricted to $`V(I)` have no $`H^2`. Then the degree over $`\kappa` of a line-bundle class
+{lean}`a` on $`V(I \cdot J)` is
+$`(a \cdot V(I \cdot J)) = (a \cdot V(J)) + ((a \cdot \mathcal{O}_X(-D)) \cdot V(I)) - (\mathcal{O}_X(-D) \cdot V(I))`.
+-/
 theorem intersectionNumber_subschemeι_mul_of_ker_specialFiberι_le
     (hI : letI := subschemeOverResidueField (hK.trans (mul_le_of_le_one_right bot_le le_top))
       ∀ (L : InvertibleSheaf X), ∀ i < 2, FiniteDimensional (ResidueField R)
@@ -233,12 +241,13 @@ theorem intersectionNumber_subschemeι_mul_of_ker_specialFiberι_le
   linarith
 
 include hJ hK in
-/-- **Additivity of degrees along a vertical curve.** Let `X` be a scheme over a local ring `R`,
-let `J` be the ideal sheaf of an effective Cartier divisor `D` such that line bundles restricted
-to `D` have finite-dimensional `H⁰` and `H¹` over the residue field `κ` of `R`, and let `C = V(I)`
-be an integral proper curve over `κ`, possibly singular, with `V(I * J)` in the special fibre.
-Then the degrees over `κ` satisfy `(a · V(I * J)) = (a · C) + (a · D)`; when `I` is effective
-Cartier, `V(I * J)` is the divisor `C + D`. -/
+/-- *Additivity of degrees along a vertical curve.* Let {lean}`X` be a scheme over a local ring
+{lean}`R`, let {lean}`J` be the ideal sheaf of an effective Cartier divisor $`D` such that line
+bundles restricted to $`D` have finite-dimensional $`H^0` and $`H^1` over the residue field
+$`\kappa` of {lean}`R`, and let $`C = V(I)` be an integral proper curve over $`\kappa`, possibly
+singular, with $`V(I \cdot J)` in the special fibre. Then the degrees over $`\kappa` satisfy
+$`(a \cdot V(I \cdot J)) = (a \cdot C) + (a \cdot D)`; when {lean}`I` is effective Cartier,
+$`V(I \cdot J)` is the divisor $`C + D`. -/
 theorem intersectionNumber_subschemeι_mul_of_isIntegral_of_ker_specialFiberι_le
     [IsIntegral I.subscheme]
     (hprop : letI := subschemeOverResidueField (hK.trans (mul_le_of_le_one_right bot_le le_top))
@@ -272,13 +281,13 @@ end Sum
 
 section Prod
 
-/-- Peeling off multiples of a curve `C = V(I)` in the special fibre, an integral proper curve over
-the residue field: if `V(Iᵐ * P)` lies in the special fibre, where `P` is effective Cartier and line
-bundles restricted to `V(P)` have finite-dimensional `H⁰` and `H¹`, then
-`(a · V(Iᵐ * P)) = m (a · C) + (a · V(P))`, and line bundles restricted to `V(Iᵐ * P)` have
-finite-dimensional `H⁰` and `H¹`. The ideal `N = Iᵐ * P` is a variable, so that the structure over
-the residue field of `V(N)`, which depends on the proof that `N` contains the ideal of the
-special fibre, can be transported along `N = Iᵐ * P`. -/
+/-- Peeling off multiples of a curve $`C = V(I)` in the special fibre, an integral proper curve over
+the residue field: if $`V(I^m \cdot P)` lies in the special fibre, where {lean}`P` is effective
+Cartier and line bundles restricted to $`V(P)` have finite-dimensional $`H^0` and $`H^1`, then
+$`(a \cdot V(I^m \cdot P)) = m(a \cdot C) + (a \cdot V(P))`, and line bundles restricted to
+$`V(I^m \cdot P)` have finite-dimensional $`H^0` and $`H^1`. The ideal $`N = I^m \cdot P` is a
+variable, so that the structure over the residue field of $`V(N)`, which depends on the proof that
+{lean}`N` contains the ideal of the special fibre, can be transported along $`N = I^m \cdot P`. -/
 private lemma intersectionNumber_subschemeι_pow_mul {I P : X.IdealSheafData}
     (hI : I.IsEffectiveCartier) (hP : P.IsEffectiveCartier)
     (hKI : (specialFiberι R toBase).ker ≤ I) (hKP : (specialFiberι R toBase).ker ≤ P)
@@ -323,10 +332,10 @@ private lemma intersectionNumber_subschemeι_pow_mul {I P : X.IdealSheafData}
     push_cast
     ring
 
-/-- The degree on `V(N)` for `N = ∏ᵢ Iᵢ ^ nᵢ` in the special fibre, by induction on the index
-set, together with the finiteness of the cohomology of line bundles restricted to `V(N)` that the
-induction carries along. As in `intersectionNumber_subschemeι_pow_mul`, the ideal `N` is a
-variable. -/
+/-- The degree on $`V(N)` for $`N = \prod_i I_i^{n_i}` in the special fibre, by induction on the
+index set, together with the finiteness of the cohomology of line bundles restricted to $`V(N)` that
+the induction carries along. As in {name}`intersectionNumber_subschemeι_pow_mul`, the ideal
+{lean}`N` is a variable. -/
 private lemma intersectionNumber_subschemeι_prod_pow_aux {ι : Type*} (I : ι → X.IdealSheafData)
     (n : ι → ℕ) (hI : ∀ i, (I i).IsEffectiveCartier)
     (hKI : ∀ i, (specialFiberι R toBase).ker ≤ I i) [∀ i, IsIntegral (I i).subscheme]
@@ -365,14 +374,15 @@ private lemma intersectionNumber_subschemeι_prod_pow_aux {ι : Type*} (I : ι �
       (hprop j) (hdim j) hfin a (n j) hN hK
     exact ⟨hNfin, by rw [hN', h, Finset.sum_insert hj]⟩
 
-/-- **Degrees on vertical divisors with multiplicities.** Let `X` be a scheme over a local ring `R`
-with residue field `κ`, and let `Cᵢ = V(Iᵢ)` for `i ∈ s` be effective Cartier divisors contained in
-the special fibre that are integral proper curves over `κ`, such as the components of the special
-fibre of a proper regular model. If the divisor `Σᵢ nᵢ Cᵢ`, cut out by `∏ᵢ Iᵢ ^ nᵢ`, is contained in
-the special fibre, as it is when `nᵢ` is at most the multiplicity of `Cᵢ`, then the degree over `κ`
-of a line-bundle class `a` on it is `Σᵢ nᵢ (a · Cᵢ)`. The divisor need not be reduced. The sum
-runs over the subtype `↑s`, so that each `Cᵢ` is a scheme over `κ` through the hypotheses on
-`i ∈ s` alone. -/
+/-- *Degrees on vertical divisors with multiplicities.* Let {lean}`X` be a scheme over a local ring
+{lean}`R` with residue field $`\kappa`, and let $`C_i = V(I_i)` for $`i \in s` be effective Cartier
+divisors contained in the special fibre that are integral proper curves over $`\kappa`, such as the
+components of the special fibre of a proper regular model. If the divisor $`\Sigma_i n_i C_i`, cut
+out by $`\prod_i I_i^{n_i}`, is contained in the special fibre, as it is when $`n_i` is at most the
+multiplicity of $`C_i`, then the degree over $`\kappa` of a line-bundle class {lean}`a` on it is
+$`\Sigma_i n_i (a \cdot C_i)`. The divisor need not be reduced. The sum runs over the subtype
+{lean}`↑s`, so that each $`C_i` is a scheme over $`\kappa` through the hypotheses on $`i \in s`
+alone. -/
 theorem intersectionNumber_subschemeι_prod_pow_of_ker_specialFiberι_le {ι : Type*}
     (s : Finset ι) (I : ι → X.IdealSheafData) (n : ι → ℕ)
     (hI : ∀ i ∈ s, (I i).IsEffectiveCartier)
@@ -392,12 +402,13 @@ theorem intersectionNumber_subschemeι_prod_pow_of_ker_specialFiberι_le {ι : T
     (fun i ↦ hI i i.property) (fun i ↦ hKI i i.property) (fun i ↦ hprop i i.property)
     (fun i ↦ hdim i i.property) a Finset.univ (Finset.prod_coe_sort s _).symm hK).2
 
-/-- **The degree on the special fibre.** Let `X` be a regular Noetherian integral scheme, proper
-over a local ring `R` of dimension at most one whose maximal ideal is generated by `π`, with all
-points of codimension at most two and generic point away from the closed point, such as a proper
-regular model of a curve over a discrete valuation ring. Then the degree over the residue field of
-a line-bundle class `a` on the special fibre `X_s = Σᵢ mᵢ Cᵢ` is `Σᵢ mᵢ (a · Cᵢ)`, where `Cᵢ` are
-the components of the special fibre, with their reduced structures, and `mᵢ` their multiplicities.
+/-- *The degree on the special fibre.* Let {lean}`X` be a regular Noetherian integral scheme, proper
+over a local ring {lean}`R` of dimension at most one whose maximal ideal is generated by {lean}`π`,
+with all points of codimension at most two and generic point away from the closed point, such as a
+proper regular model of a curve over a discrete valuation ring. Then the degree over the residue
+field of a line-bundle class {lean}`a` on the special fibre $`X_s = \Sigma_i m_i C_i` is
+$`\Sigma_i m_i (a \cdot C_i)`, where $`C_i` are the components of the special fibre, with their
+reduced structures, and $`m_i` their multiplicities.
 -/
 theorem intersectionNumber_subschemeι_ker_specialFiberι_eq_sum [IsProper toBase]
     [Ring.DimensionLEOne R] [IsIntegral X] [IsNoetherian X] [TauCeti.AlgebraicGeometry.IsRegular X]
@@ -492,8 +503,8 @@ theorem verticalCycleIntersectionNumber_single [DecidableEq (specialFiber R toBa
     LineBundleClass.intersectionNumber_pullback, subschemeToSpecialFiber_specialFiberι]
 
 /-- The projection formula for vertical one-cycles: for a morphism of schemes over a local ring
-with proper special fibres and a compatible morphism `g` of those fibres,
-`(a · g_* α) = (f^* a · α)`.
+with proper special fibres and a compatible morphism {lean}`g` of those fibres,
+$`(a \cdot g_* \alpha) = (f^* a \cdot \alpha)`.
 The pushforward includes the residue degree of each noncontracted prime curve and kills the
 contracted ones. -/
 theorem verticalCycleIntersectionNumber_cyclesMap {Y : Scheme.{u}} (toBase' : Y ⟶ Spec (.of R))

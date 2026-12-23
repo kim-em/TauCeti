@@ -9,6 +9,8 @@ public import TauCeti.AlgebraicGeometry.GroupScheme.Multiplication.Basic
 public import TauCeti.AlgebraicGeometry.GroupScheme.Multiplication.Unramified
 import TauCeti.AlgebraicGeometry.Morphisms.LocallyQuasiFinite
 
+set_option doc.verso true
+
 /-!
 # Finite multiplication on group schemes
 

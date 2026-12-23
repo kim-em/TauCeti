@@ -8,6 +8,8 @@ module
 public import TauCeti.AlgebraicGeometry.Hilbert.Curve.Basic
 public import TauCeti.AlgebraicGeometry.Hilbert.RelativeDivisor
 
+set_option doc.verso true
+
 /-!
 # Representing relative divisors on smooth proper curves
 

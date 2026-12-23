@@ -7,25 +7,33 @@ module
 
 public import TauCeti.AlgebraicGeometry.GroupScheme.FiniteFlat
 public import TauCeti.AlgebraicGeometry.AffineGroupScheme.CartierDuality.FiniteLocallyFree
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Finite locally free group schemes over an affine base
 
 A finite scheme over an affine scheme is affine. Consequently the category
-`FiniteFlatCommGroupScheme (Spec R)` is equivalent to
-`FiniteLocallyFreeCommAffineGroupSchemeCat R`: the two descriptions retain the same scheme,
-structure morphism, group law and homomorphisms. This comparison allows the coordinate-Hopf-algebra
-and Cartier-duality constructions to be used with the carrier defined over arbitrary schemes.
+{forward_lean (ns := TauCeti.AlgebraicGeometry)}`FiniteFlatCommGroupScheme (AlgebraicGeometry.Spec R)`
+is equivalent to
+{forward_lean (ns := TauCeti.AlgebraicGeometry.FiniteFlatCommGroupScheme)}`FiniteLocallyFreeCommAffineGroupSchemeCat R`:
+the two descriptions retain the same scheme, structure morphism, group law and homomorphisms. This
+comparison allows the coordinate-Hopf-algebra and Cartier-duality constructions to be used with the
+carrier defined over arbitrary schemes.
 
-The functors `FiniteFlatCommGroupScheme.toAffine` and
-`FiniteFlatCommGroupScheme.fromAffine` change only the bundling. Their composites with the
-forgetful functors to group objects are identified by natural isomorphisms. In particular the
-comparison does not choose an isomorphism with a spectrum or a presentation of a coordinate ring.
+The functors
+{forward (full := TauCeti.AlgebraicGeometry.FiniteFlatCommGroupScheme.toAffine)}`FiniteFlatCommGroupScheme.toAffine`
+and
+{forward (full := TauCeti.AlgebraicGeometry.FiniteFlatCommGroupScheme.fromAffine)}`FiniteFlatCommGroupScheme.fromAffine`
+change only the bundling. Their composites with the forgetful functors to group objects are
+identified by natural isomorphisms. In particular the comparison does not choose an isomorphism with
+a spectrum or a presentation of a coordinate ring.
 
 ## References
 
-* N. M. Katz and B. Mazur, *Arithmetic Moduli of Elliptic Curves*, §1.12.
-* W. C. Waterhouse, *Introduction to Affine Group Schemes*, Chapter 2.
+* N. M. Katz and B. Mazur, _Arithmetic Moduli of Elliptic Curves_, §1.12.
+* W. C. Waterhouse, _Introduction to Affine Group Schemes_, Chapter 2.
 -/
 
 public section

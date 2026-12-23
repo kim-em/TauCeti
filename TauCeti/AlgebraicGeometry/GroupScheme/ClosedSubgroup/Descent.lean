@@ -8,26 +8,28 @@ module
 public import TauCeti.AlgebraicGeometry.Descent.OverBaseChange
 public import TauCeti.CategoryTheory.Monoidal.Grp.Pullback
 
+set_option doc.verso true
+
 /-!
 # Effective fpqc descent of closed subgroup schemes
 
-Let `G` be a group scheme over `S` and let `p : S' ⟶ S` be surjective, flat and quasi-compact.
-A closed subgroup of `G ×_S S'` stable under the canonical descent datum descends to a closed
-subgroup of `G`. The comparison preserves both the descent datum and the group law. If the
-subgroup is finite locally free over `S'`, the descended subgroup is finite locally free over
-`S`, with its rank pulled back to the original rank.
+Let $`G` be a group scheme over $`S` and let $`p : S' \longrightarrow S` be surjective, flat and
+quasi-compact. A closed subgroup of $`G \times_S S'` stable under the canonical descent datum
+descends to a closed subgroup of $`G`. The comparison preserves both the descent datum and the group
+law. If the subgroup is finite locally free over $`S'`, the descended subgroup is finite locally
+free over $`S`, with its rank pulled back to the original rank.
 
 Effective descent for closed subschemes supplies the carrier and inclusion. Being a subgroup
 is then checked after base change, using descent of factorization through a monomorphism.
 In particular, compatibility of the local operations with descent is a consequence of the
 subgroup inclusion, rather than an additional assumption. The group structure is unique by
-`TauCeti.grpObj_eq_of_mono`; uniqueness of the descended carrier with its descent comparison
-is `TauCeti.DescentDatum.Hom.descendIso`.
+{name}`TauCeti.grpObj_eq_of_mono`; uniqueness of the descended carrier with its descent comparison
+is {name}`TauCeti.DescentDatum.Hom.descendIso`.
 
 ## References
 
-* A. Grothendieck, *Revêtements étales et groupe fondamental* (SGA 1), Exposé VIII, §2.
-* N. M. Katz and B. Mazur, *Arithmetic Moduli of Elliptic Curves*, §1.3.
+* A. Grothendieck, _Revêtements étales et groupe fondamental_ (SGA 1), Exposé VIII, §2.
+* N. M. Katz and B. Mazur, _Arithmetic Moduli of Elliptic Curves_, §1.3.
 * The Stacks Project, Tag 0245 (effective descent for affine morphisms).
 -/
 
@@ -43,8 +45,8 @@ universe u
 variable {S S' : Scheme.{u}} {p : S' ⟶ S} [Surjective p] [Flat p] [QuasiCompact p]
   {G : Grp (Over S)} {H : Over S'} [GrpObj H] {D : DescentDatum p H}
 
-/-- **Effective fpqc descent of a stable closed subgroup.** A closed subgroup of the base change
-of `G`, whose inclusion respects a descent datum, descends to a closed subgroup of `G`.
+/-- *Effective fpqc descent of a stable closed subgroup.* A closed subgroup of the base change
+of {lean}`G`, whose inclusion respects a descent datum, descends to a closed subgroup of {lean}`G`.
 The comparison is simultaneously an isomorphism of descent data and a group homomorphism. -/
 theorem Hom.exists_grp_baseChange_hom_isIso_of_isClosedImmersion
     (i : Hom D (baseChange p G.X)) [IsClosedImmersion i.hom.left] [IsMonHom i.hom] :
@@ -82,7 +84,7 @@ theorem Hom.exists_grp_baseChange_hom_isIso_of_isClosedImmersion
   · simpa only [Grp.homMk_hom_hom] using hj₀
   · simpa only [Grp.homMk_hom_hom, j₀] using hfac
 
-/-- **Effective fpqc descent of finite locally free subgroup schemes, with rank.** A stable
+/-- *Effective fpqc descent of finite locally free subgroup schemes, with rank.* A stable
 closed subgroup which is finite, flat and locally of finite presentation over the cover descends
 with these three properties. Its finite-flat rank is pulled back from the descended subgroup. -/
 theorem Hom.exists_finiteLocallyFree_grp_baseChange_hom_isIso_of_isClosedImmersion

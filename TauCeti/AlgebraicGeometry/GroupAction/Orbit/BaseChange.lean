@@ -10,6 +10,8 @@ public import TauCeti.AlgebraicGeometry.Pullback.Over
 public import TauCeti.AlgebraicGeometry.SchemeTheoreticImage.Uniqueness
 public import TauCeti.CategoryTheory.Comma.Over
 
+set_option doc.verso true
+
 /-!
 # Orbit schemes under field extensions
 
@@ -17,7 +19,7 @@ Extending the ground field commutes with the locally closed scheme image of an
 orbit morphism. The comparison respects the immersion into the ambient scheme,
 the parametrization by the acting group, and the restricted algebraic action on
 the orbit scheme. It preserves the entire scheme structure across any field
-extension `K / k`, without algebraic closedness, reducedness or smoothness
+extension $`K / k`, without algebraic closedness, reducedness or smoothness
 assumptions on the ground fields, the group or the acted-on scheme.
 
 The action after base change is the native action transported by the monoidal
@@ -29,7 +31,7 @@ equivariance.
 
 ## References
 
-* J. S. Milne, *Algebraic Groups* (2017), §§7.c–7.f.
+* J. S. Milne, _Algebraic Groups_ (2017), §§7.c–7.f.
 * The Stacks Project, Tag 01R5 (flat base change of scheme-theoretic images).
 -/
 
@@ -152,8 +154,8 @@ theorem orbitBaseChangeIso_inv_toBase :
       pullback.snd (orbitToBase G x) f := by
   rw [Iso.inv_comp_eq, orbitBaseChangeIso_hom_snd]
 
-/-- Extending the ground field identifies the orbit scheme over `K` with the pullback of the
-original orbit scheme, as schemes over `Spec K`. -/
+/-- Extending the ground field identifies the orbit scheme over {lean}`K` with the pullback of the
+original orbit scheme, as schemes over $`\operatorname{Spec} K`. -/
 def orbitOverBaseChangeIso :
     letI := (Over.pullback f).modObjObj G X
     orbitOver ((Over.pullback f).obj G)
@@ -161,17 +163,18 @@ def orbitOverBaseChangeIso :
       (Over.pullback f).obj (orbitOver G x) :=
   Over.isoMk (orbitBaseChangeIso f G x) (orbitBaseChangeIso_hom_snd f G x)
 
-/-- Forgetting the extended ground field recovers `orbitBaseChangeIso.hom`. -/
+/-- Forgetting the extended ground field recovers {lean}`(orbitBaseChangeIso f G x).hom`. -/
 @[simp]
 theorem orbitOverBaseChangeIso_hom_left :
     (orbitOverBaseChangeIso f G x).hom.left = (orbitBaseChangeIso f G x).hom := (rfl)
 
-/-- Forgetting the extended ground field on the inverse recovers `orbitBaseChangeIso.inv`. -/
+/-- Forgetting the extended ground field on the inverse recovers
+{lean}`(orbitBaseChangeIso f G x).inv`. -/
 @[simp]
 theorem orbitOverBaseChangeIso_inv_left :
     (orbitOverBaseChangeIso f G x).inv.left = (orbitBaseChangeIso f G x).inv := (rfl)
 
-/-- The comparison over `Spec K` intertwines the orbit inclusions. -/
+/-- The comparison over $`\operatorname{Spec} K` intertwines the orbit inclusions. -/
 @[reassoc]
 theorem orbitOverBaseChangeIso_hom_inclusion :
     (orbitOverBaseChangeIso f G x).hom ≫ (Over.pullback f).map (orbitInclusion G x) =
@@ -180,7 +183,7 @@ theorem orbitOverBaseChangeIso_hom_inclusion :
   ext
   simpa using orbitBaseChangeIso_hom_inclusion f G x
 
-/-- The inverse comparison over `Spec K` intertwines the orbit inclusions. -/
+/-- The inverse comparison over $`\operatorname{Spec} K` intertwines the orbit inclusions. -/
 @[reassoc (attr := simp)]
 theorem orbitOverBaseChangeIso_inv_inclusion :
     (orbitOverBaseChangeIso f G x).inv ≫
@@ -189,7 +192,8 @@ theorem orbitOverBaseChangeIso_inv_inclusion :
       (Over.pullback f).map (orbitInclusion G x) := by
   rw [Iso.inv_comp_eq, orbitOverBaseChangeIso_hom_inclusion]
 
-/-- The comparison over `Spec K` intertwines the projections from the base-changed group. -/
+/-- The comparison over $`\operatorname{Spec} K` intertwines the projections from the base-changed
+group. -/
 @[reassoc (attr := simp)]
 theorem orbitProjection_orbitOverBaseChangeIso_hom :
     orbitProjection ((Over.pullback f).obj G)

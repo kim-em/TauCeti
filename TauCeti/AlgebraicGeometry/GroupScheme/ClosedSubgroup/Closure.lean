@@ -10,19 +10,21 @@ public import TauCeti.AlgebraicGeometry.GroupScheme.ClosedSubgroup.Basic
 public import TauCeti.AlgebraicGeometry.GroupScheme.Reduced
 public import TauCeti.AlgebraicGeometry.RationalPoint.Dense
 
+set_option doc.verso true
+
 /-!
 # Zariski closures of subgroups of rational points
 
-Over a perfect field, the Zariski closure of a subgroup of rational points of a group scheme
-has a canonical reduced closed subgroup scheme structure.
-For an abelian variety, this construction applies to the prime-to-characteristic torsion
-subgroup and makes it possible to compare torsion inside the closure with ambient torsion.
-The affine counterpart is `TauCeti.HopfIdeal.vanishingIdeal`.
+Over a perfect field, the Zariski closure of a subgroup of rational points of a group scheme has a
+canonical reduced closed subgroup scheme structure. For an abelian variety, this construction
+applies to the prime-to-characteristic torsion subgroup and makes it possible to compare torsion
+inside the closure with ambient torsion. The affine counterpart is
+{name (scope := "TauCeti.Algebra.AlgebraicGroup.HopfIdeal.Points.Vanishing")}`TauCeti.HopfIdeal.vanishingIdeal`.
 
 ## References
 
-* J. S. Milne, *Algebraic Groups* (2022), Corollary 1.46 and Definition 1.48.
-* J. S. Milne, *Abelian Varieties* (2022), §12, the lemma on density of prime-to-characteristic
+* J. S. Milne, _Algebraic Groups_ (2022), Corollary 1.46 and Definition 1.48.
+* J. S. Milne, _Abelian Varieties_ (2022), §12, the lemma on density of prime-to-characteristic
   torsion.
 -/
 
@@ -90,8 +92,9 @@ private theorem exists_point_lift (H : Subgroup (𝟙_ (Over (Spec (.of K))) ⟶
   exact ⟨closedImmersionOverLift (closureInclusion H) p hker,
     closedImmersionOverLift_comp (closureInclusion H) p hker⟩
 
-/-- The rational points of a closed subscheme whose support is the closure of the points of `H`,
-and through which every point of `H` factors, that lie over `H` are dense in it. -/
+/-- The rational points of a closed subscheme whose support is the closure of the points of
+{lean}`H`, and through which every point of {lean}`H` factors, that lie over {lean}`H` are dense in
+it. -/
 private theorem dense_pointValue_of_isClosedEmbedding
     (H : Subgroup (𝟙_ (Over (Spec (.of K))) ⟶ G.X)) {Z : Over (Spec (.of K))} (i : Z ⟶ G.X)
     (hi : Topology.IsClosedEmbedding i.left)

@@ -7,18 +7,21 @@ module
 
 public import TauCeti.AlgebraicGeometry.LineBundle.ProjectiveMap.HomogeneousCoordinates
 public import TauCeti.AlgebraicGeometry.Morphisms.ClosedImmersion.Reduced
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Morphisms into a projectively embedded scheme from matching homogeneous coordinates
 
-Let `L` be a line bundle on a scheme `X` with sections `s i` without common zero, and `L'` a line
-bundle on a scheme `Y` with sections `s' i`, indexed by the same set, whose projective map is a
-closed immersion. Suppose that there are points `x j` of `X` and `y j` of `Y` such that `x j` and
+Let $`L` be a line bundle on a scheme $`X` with sections `s i` without common zero, and $`L'` a line
+bundle on a scheme $`Y` with sections `s' i`, indexed by the same set, whose projective map is a
+closed immersion. Suppose that there are points `x j` of $`X` and `y j` of $`Y` such that `x j` and
 `y j` have a common vector of homogeneous coordinates, for the `s i` and for the `s' i`, and the
-same composite with the coefficient maps of the two projective maps. If `X` is
-reduced and the `x j` are dense in `X`, there is a morphism `ψ : X ⟶ Y` with `ψ (x j) = y j` whose
-composite with the projective map of the `s' i` is the projective map of the `s i`; and for such a
-morphism `ψ^* L' ≅ L`, by an isomorphism that carries the pull-back of each `s' i` to `s i`.
+same composite with the coefficient maps of the two projective maps. If $`X` is reduced and the
+`x j` are dense in $`X`, there is a morphism $`\psi : X \longrightarrow Y` with `ψ (x j) = y j`
+whose composite with the projective map of the `s' i` is the projective map of the `s i`; and for
+such a morphism `ψ^* L' ≅ L`, by an isomorphism that carries the pull-back of each `s' i` to `s i`.
 
 This is how a map between the points of two projectively embedded schemes that is given by a
 change of sections, such as a map of complex tori written in theta functions, is shown to be a
@@ -26,18 +29,18 @@ morphism of schemes that respects the two line bundles.
 
 ## Main results
 
-* `TauCeti.AlgebraicGeometry.InvertibleSheaf.exists_comp_projectiveMap_eq_of_dense`:
-  the morphism `ψ`, from a dense family of pairs of points with common homogeneous coordinates.
-* `TauCeti.AlgebraicGeometry.InvertibleSheaf.exists_isSectionLift_projectiveMap`: the projective
-  map of the `s i` has a lift to sections from `𝒪(1)` to `L` that sends the coordinates to the
-  `s i`.
-* `TauCeti.AlgebraicGeometry.InvertibleSheaf.exists_isSectionLift_of_comp_projectiveMap_eq`: a
-  morphism `ψ` whose composite with the projective map of the `s' i` is the projective map of the
-  `s i` has a lift to sections that sends each `s' i` to `s i`; in particular `ψ^* L' ≅ L`.
+* {forward}`TauCeti.AlgebraicGeometry.InvertibleSheaf.exists_comp_projectiveMap_eq_of_dense`:
+  the morphism $`\psi`, from a dense family of pairs of points with common homogeneous coordinates.
+* {forward}`TauCeti.AlgebraicGeometry.InvertibleSheaf.exists_isSectionLift_projectiveMap`: the
+  projective map of the `s i` has a lift to sections from $`\mathcal{O}(1)` to $`L` that sends the
+  coordinates to the `s i`.
+* {forward}`TauCeti.AlgebraicGeometry.InvertibleSheaf.exists_isSectionLift_of_comp_projectiveMap_eq`:
+  a morphism $`\psi` whose composite with the projective map of the `s' i` is the projective map of
+  the `s i` has a lift to sections that sends each `s' i` to `s i`; in particular `ψ^* L' ≅ L`.
 
 ## References
 
-* R. Hartshorne, *Algebraic Geometry*, II.7.1 and II.7.12, for morphisms to projective space and
+* R. Hartshorne, _Algebraic Geometry_, II.7.1 and II.7.12, for morphisms to projective space and
   sections of line bundles.
 -/
 
@@ -56,8 +59,8 @@ variable {X Y T : Scheme.{u}} (L : InvertibleSheaf X) (L' : InvertibleSheaf Y) {
   (c' : R →+* Γ(Y, ⊤)) (hcover : ⨆ i, L.obj.nonvanishingLocus (s i) = ⊤)
   (hcover' : ⨆ i, L'.obj.nonvanishingLocus (s' i) = ⊤)
 
-/-- The projective map of the sections `s i` of `L` has a lift to sections, from `𝒪(1)` to `L`,
-that sends the `i`-th coordinate to `s i`. -/
+/-- The projective map of the sections `s i` of {lean}`L` has a lift to sections, from
+$`\mathcal{O}(1)` to {lean}`L`, that sends the $`i`-th coordinate to `s i`. -/
 theorem exists_isSectionLift_projectiveMap :
     ∃ Φ, (L.projectiveMap s c hcover).IsSectionLift
         (Proj.twistingSheaf (MvPolynomial.homogeneousSubmodule I R) 1) L.obj Φ ∧
@@ -67,9 +70,10 @@ theorem exists_isSectionLift_projectiveMap :
       rw [Scheme.Hom.pullbackSectionsLE_top]
       exact L.projectiveMapPullbackTwistingSheafIso_hom_coordinate_top s c hcover i⟩
 
-/-- A morphism `ψ : X ⟶ Y` whose composite with the projective map of the sections `s' i` of `L'`
-is the projective map of the sections `s i` of `L` has a lift to sections, from `L'` to `L`, that
-sends each `s' i` to `s i`. In particular `ψ^* L' ≅ L`. -/
+/-- A morphism $`\psi : X \longrightarrow Y` whose composite with the projective map of the sections
+`s' i` of {lean}`L'` is the projective map of the sections `s i` of {lean}`L` has a lift to
+sections, from {lean}`L'` to {lean}`L`, that sends each `s' i` to `s i`. In particular `ψ^* L' ≅ L`.
+-/
 theorem exists_isSectionLift_of_comp_projectiveMap_eq (ψ : X ⟶ Y)
     (h : ψ ≫ L'.projectiveMap s' c' hcover' = L.projectiveMap s c hcover) :
     ∃ Φ : Γ(L'.obj, ⊤) → Γ(L.obj, ⊤), ψ.IsSectionLift L'.obj L.obj Φ ∧ ∀ i, Φ (s' i) = s i := by
@@ -78,13 +82,14 @@ theorem exists_isSectionLift_of_comp_projectiveMap_eq (ψ : X ⟶ Y)
   obtain ⟨Ψ, hΨ, hΨΦ⟩ := hΦ'.exists_isSectionLift_comp_eq (g := ψ) (h ▸ hΦ)
   exact ⟨Ψ, hΨ, fun i ↦ by rw [← hΦs' i, hΨΦ, hΦs i]⟩
 
-/-- **A morphism from matching homogeneous coordinates.** Let `X` be a reduced scheme, `L` a line
-bundle on `X` with sections `s i` without common zero, and `L'` a line bundle on `Y` whose
-sections `s' i` define a closed immersion into projective space. Let `x j` be points of `X` whose
-images are dense, and `y j` points of `Y`, such that `x j` and `y j` have a common vector of
-homogeneous coordinates, for the `s i` and for the `s' i`, and the same composite with the
-coefficient maps. Then there is a morphism `ψ : X ⟶ Y` with `x j ≫ ψ = y j` for all `j`, whose
-composite with the projective map of the `s' i` is the projective map of the `s i`. -/
+/-- *A morphism from matching homogeneous coordinates.* Let {lean}`X` be a reduced scheme, {lean}`L`
+a line bundle on {lean}`X` with sections `s i` without common zero, and {lean}`L'` a line bundle on
+{lean}`Y` whose sections `s' i` define a closed immersion into projective space. Let `x j` be points
+of {lean}`X` whose images are dense, and `y j` points of {lean}`Y`, such that `x j` and `y j` have a
+common vector of homogeneous coordinates, for the `s i` and for the `s' i`, and the same composite
+with the coefficient maps. Then there is a morphism $`\psi : X \longrightarrow Y` with
+$`x j \gg \psi = y j` for all $`j`, whose composite with the projective map of the `s' i` is the
+projective map of the `s i`. -/
 theorem exists_comp_projectiveMap_eq_of_dense [IsReduced X]
     [IsClosedImmersion (L'.projectiveMap s' c' hcover')]
     {J : Type*} {x : J → (T ⟶ X)} {y : J → (T ⟶ Y)} {v : J → I → Γ(T, ⊤)}

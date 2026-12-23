@@ -11,11 +11,13 @@ public import Mathlib.AlgebraicGeometry.Morphisms.FiniteType
 public import Mathlib.CategoryTheory.Monoidal.Cartesian.Over
 public import TauCeti.CategoryTheory.Monoidal.Cartesian.TensorPow
 
+set_option doc.verso true
+
 /-!
 # Fibre powers of schemes
 
-The `n`-fold fibre power of `f : X ⟶ S` is formed by repeatedly taking the fibre
-product with `X` over `S`. The structure morphism inherits properness and separatedness.
+The $`n`-fold fibre power of $`f : X \longrightarrow S` is formed by repeatedly taking the fibre
+product with $`X` over $`S`. The structure morphism inherits properness and separatedness.
 Coordinate permutations act on the underlying scheme and preserve the structure morphism.
 Over a locally Noetherian base, fibre powers of a locally finite type morphism are locally
 Noetherian. They are integral if the base is integral and the morphism is also flat and

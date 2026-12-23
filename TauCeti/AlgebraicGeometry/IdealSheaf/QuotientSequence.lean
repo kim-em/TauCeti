@@ -12,14 +12,17 @@ import TauCeti.AlgebraicGeometry.Modules.Pullback.BaseChange
 import TauCeti.AlgebraicGeometry.Modules.Restriction.Exactness
 import TauCeti.LinearAlgebra.TensorProduct.Quotient
 
+set_option doc.verso true
+
 /-!
 # Restricting an ideal module to a closed subscheme
 
-For ideal sheaves `I` and `J` on a scheme `X`, with `i : V(I) ⟶ X`, there is a short exact
-sequence `0 ⟶ IJ ⟶ J ⟶ i_* i^* J ⟶ 0`. In particular a section of `J` vanishes on restriction
-to `V(I)` exactly when its underlying function is a section of `IJ`. Vanishing of `H¹(X, IJ)`
-allows sections of the restriction to lift. These results apply to the consecutive layers of the
-powers of a Cartier ideal.
+For ideal sheaves $`I` and $`J` on a scheme $`X`, with $`i : V(I) \longrightarrow X`, there is a
+short exact sequence
+$`0 \longrightarrow IJ \longrightarrow J \longrightarrow i_* i^* J \longrightarrow 0`. In particular
+a section of $`J` vanishes on restriction to $`V(I)` exactly when its underlying function is a
+section of $`IJ`. Vanishing of $`H^1(X, IJ)` allows sections of the restriction to lift. These
+results apply to the consecutive layers of the powers of a Cartier ideal.
 
 The restriction and lifting statements are adapted from
 [QPainleve](https://github.com/q-painleve-lean/QPainleve/blob/fbf24d0498f093cb364f38006b99a5182db89c71/QPainleve/AlgebraicGeometry/IdealSheaf/Tensor/Restriction.lean)
@@ -100,7 +103,8 @@ private lemma sheafHomOfLE_mul_comp_unit :
   rw [sheafι_app_sheafHomOfLE_app]
   exact (I * J).sheafι_app_mem V _
 
-/-- The restriction sequence `IJ ⟶ J ⟶ i_* i^* J` for `i : V(I) ⟶ X`. -/
+/-- The restriction sequence $`IJ \longrightarrow J \longrightarrow i_* i^* J` for
+$`i : V(I) \longrightarrow X`. -/
 @[expose, simps] def restrictionSequence : ShortComplex X.Modules :=
   ShortComplex.mk ((I * J).sheafHomOfLE (mul_le_of_le_one_left bot_le le_top))
     ((pullbackPushforwardAdjunction I.subschemeι).unit.app J.sheaf)
@@ -112,7 +116,7 @@ theorem restrictionSequence_f_sheafι :
     (I.restrictionSequence J).f ≫ J.sheafι = (I * J).sheafι :=
   (I * J).sheafHomOfLE_sheafι _
 
-/-- The restriction sequence of the ideal module `J` on `V(I)` is short exact. -/
+/-- The restriction sequence of the ideal module {lean}`J` on $`V(I)` is short exact. -/
 theorem shortExact_restrictionSequence : (I.restrictionSequence J).ShortExact := by
   refine {
     exact := (I.restrictionSequence J).exact_of_isBasis_sectionsFunctor X.isBasis_affineOpens ?_
@@ -141,8 +145,9 @@ theorem shortExact_restrictionSequence : (I.restrictionSequence J).ShortExact :=
     exact ⟨s, (i.pullbackSections_apply J.sheaf U s).symm.trans
       ((i.pullbackSectionsEquiv_one_tmul J.sheaf hU (hU.preimage i) s).symm.trans hs)⟩
 
-/-- A section of `J` over `U` restricts to zero on the part of `V(I)` over `U` exactly when
-its underlying function is a section of the product ideal sheaf `IJ` over `U`. -/
+/-- A section of {lean}`J` over {lean}`U` restricts to zero on the part of $`V(I)` over {lean}`U`
+exactly when its underlying function is a section of the product ideal sheaf $`IJ` over {lean}`U`.
+-/
 theorem pullbackSections_sheaf_eq_zero_iff {U : X.Opens} (s : Γ(J.sheaf, U)) :
     I.subschemeι.pullbackSections J.sheaf U s = 0 ↔
       J.sheafι.app U s ∈ (I * J).sections U := by
@@ -152,8 +157,8 @@ theorem pullbackSections_sheaf_eq_zero_iff {U : X.Opens} (s : Γ(J.sheaf, U)) :
   rw [I.subschemeι.pullbackSections_apply J.sheaf U s]
   exact (hex s).trans ((I * J).mem_range_sheafHomOfLE_app_iff _ U s)
 
-/-- Sections of the restriction of `J` to `V(I)` lift to global sections of `J` when the product
-ideal sheaf `IJ` has vanishing first cohomology. -/
+/-- Sections of the restriction of {lean}`J` to $`V(I)` lift to global sections of {lean}`J` when
+the product ideal sheaf $`IJ` has vanishing first cohomology. -/
 theorem surjective_pullbackSections_sheaf_of_subsingleton_cohomology_one
     (h : Subsingleton (Cohomology (I * J).sheaf 1)) :
     Function.Surjective (I.subschemeι.pullbackSections J.sheaf ⊤) := by

@@ -8,6 +8,8 @@ module
 public import TauCeti.AlgebraicGeometry.GroupAction.Orbit.Scheme
 import TauCeti.CategoryTheory.Monoidal.Cartesian.Over
 
+set_option doc.verso true
+
 /-!
 # The algebraic action on an orbit scheme
 
@@ -21,13 +23,13 @@ scheme-theoretically dominant cover from the group. Flatness over the ground fie
 preserves schematic dominance when taking the product with the group. Neither the
 group nor the acted-on scheme is required to be reduced or connected.
 
-Use the existing `orbitScheme` and
-`Scheme.Hom.existsUnique_lift_of_surjective_of_isSchemeTheoreticallyDominant`,
+Use the existing {name (full := TauCeti.SchemeAction.orbitScheme)}`orbitScheme` and
+{name (full := AlgebraicGeometry.Scheme.Hom.existsUnique_lift_of_surjective_of_isSchemeTheoreticallyDominant)}`Scheme.Hom.existsUnique_lift_of_surjective_of_isSchemeTheoreticallyDominant`,
 together with Mathlib's flat-base-change theorem for schematic dominance.
 
 ## References
 
-* J. S. Milne, *Algebraic Groups* (2017), §§7.c–7.f.
+* J. S. Milne, _Algebraic Groups_ (2017), §§7.c–7.f.
 -/
 
 public noncomputable section

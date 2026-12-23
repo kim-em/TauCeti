@@ -12,6 +12,8 @@ public import TauCeti.RingTheory.PiTensorProduct.FiberwiseMul
 import Mathlib.CategoryTheory.Limits.Shapes.Opposites.Products
 import Mathlib.CategoryTheory.Limits.Preserves.Shapes.Products
 
+set_option doc.verso true
+
 /-!
 # Finite products of spectra over an affine base
 

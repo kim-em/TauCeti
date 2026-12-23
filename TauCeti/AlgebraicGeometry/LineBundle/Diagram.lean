@@ -7,6 +7,9 @@ module
 
 public import TauCeti.AlgebraicGeometry.LineBundle.Limit.Basic
 import Mathlib.CategoryTheory.Comma.CardinalArrow
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Finite diagrams of line bundles over inverse limits
@@ -19,11 +22,11 @@ inverse maps and their identities.
 
 This is the finite diagram argument of the Stacks Project, Lemma 32.10.2 (01ZR),
 applied to line bundles. We use the object, morphism and equality results of
-`TauCeti.AlgebraicGeometry.LineBundle.Limit.Basic`. The intermediate result
-`CategoryTheory.Limits.IsLimit.exists_forall_pullback_map_eq_of_invertibleSheaf`
+{module}`TauCeti.AlgebraicGeometry.LineBundle.Limit.Basic`. The intermediate result
+{forward}`CategoryTheory.Limits.IsLimit.exists_forall_pullback_map_eq_of_invertibleSheaf`
 also applies to a finite family of maps between fixed models, even when the maps
 generate infinitely many composites. For isomorphisms,
-`CategoryTheory.Limits.IsLimit.exists_forall_pullback_mapIso_eq_of_invertibleSheaf`
+{forward}`CategoryTheory.Limits.IsLimit.exists_forall_pullback_mapIso_eq_of_invertibleSheaf`
 retains both the fixed models and the specified isomorphisms.
 -/
 

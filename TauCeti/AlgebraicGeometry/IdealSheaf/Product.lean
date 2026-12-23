@@ -9,20 +9,25 @@ public import Mathlib.AlgebraicGeometry.IdealSheaf.Basic
 public import Mathlib.AlgebraicGeometry.Morphisms.Finite
 public import Mathlib.AlgebraicGeometry.Morphisms.Separated
 import Mathlib.AlgebraicGeometry.ZariskisMainTheorem
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Finite products of ideal sheaves
 
 The support of a finite product of ideal sheaves is the union of their supports, and the open
-complement of the support of a product of two is the intersection of theirs (`compl_support_mul`).
-When the supports of finitely many ideal sheaves are pairwise disjoint, their
-product equals their intersection.
-This identifies the sum of section divisors with their set-theoretic union, and of disjoint
-section divisors with their scheme-theoretic union.
+complement of the support of a product of two is the intersection of theirs
+({forward (full := AlgebraicGeometry.Scheme.IdealSheafData.compl_support_mul)}`compl_support_mul`).
+When the supports of finitely many ideal sheaves are pairwise disjoint, their product equals their
+intersection. This identifies the sum of section divisors with their set-theoretic union, and of
+disjoint section divisors with their scheme-theoretic union.
 
-On a separated morphism `f : X ⟶ S` locally of finite type, if the closed subschemes of ideal
-sheaves are finite over `S`, then so is the closed subscheme of their product, without assuming `f`
-proper (`isFinite_mul_subschemeι_comp`, `isFinite_prod_subschemeι_comp`).
+On a separated morphism $`f : X \longrightarrow S` locally of finite type, if the closed subschemes
+of ideal sheaves are finite over $`S`, then so is the closed subscheme of their product, without
+assuming $`f` proper
+({forward (full := AlgebraicGeometry.Scheme.IdealSheafData.isFinite_mul_subschemeι_comp)}`isFinite_mul_subschemeι_comp`,
+{forward (full := TauCeti.isFinite_prod_subschemeι_comp)}`isFinite_prod_subschemeι_comp`).
 -/
 
 public section
@@ -82,9 +87,10 @@ theorem prod_eq_iInf_of_pairwise_disjoint_support
 
 universe u
 
-/-- **The closed subscheme of a product of two finite ideal sheaves is finite.** Let `f : X ⟶ S` be
-separated and locally of finite type, without assuming `f` proper. If `V(I)` and `V(J)` are finite
-over `S`, then `V(I * J)` is finite over `S`. -/
+/-- *The closed subscheme of a product of two finite ideal sheaves is finite.* Let
+$`f : X \longrightarrow S` be separated and locally of finite type, without assuming {lean}`f`
+proper. If $`V(I)` and $`V(J)` are finite over {lean}`S`, then $`V(I \cdot J)` is finite over
+{lean}`S`. -/
 theorem isFinite_mul_subschemeι_comp {X S : Scheme.{u}} (I J : X.IdealSheafData) {f : X ⟶ S}
     [LocallyOfFiniteType f] [IsSeparated f]
     [IsFinite (I.subschemeι ≫ f)] [IsFinite (J.subschemeι ≫ f)] :
@@ -129,9 +135,10 @@ open AlgebraicGeometry.Scheme.IdealSheafData
 
 universe u
 
-/-- **The closed subscheme of a finite product of finite ideal sheaves is finite.** Let `f : X ⟶ S`
-be separated and locally of finite type; properness of `f` is not assumed. If `V(I i)` is finite
-over `S` for each `i ∈ s`, then `V(∏ i ∈ s, I i)` is finite over `S`. -/
+/-- *The closed subscheme of a finite product of finite ideal sheaves is finite.* Let
+$`f : X \longrightarrow S` be separated and locally of finite type; properness of {lean}`f` is not
+assumed. If $`V(I(i))` is finite over {lean}`S` for each $`i \in s`, then
+$`V\left(\prod_{i \in s} I(i)\right)` is finite over {lean}`S`. -/
 theorem isFinite_prod_subschemeι_comp {X S : Scheme.{u}} {f : X ⟶ S}
     [LocallyOfFiniteType f] [IsSeparated f] {ι : Type*} (s : Finset ι)
     {I : ι → X.IdealSheafData} (hfin : ∀ i ∈ s, IsFinite ((I i).subschemeι ≫ f)) :

@@ -9,6 +9,8 @@ public import TauCeti.AlgebraicGeometry.LineBundle.ProjectiveLine.Cohomology
 import TauCeti.AlgebraicGeometry.CartierDivisor.Effective.Degree
 import TauCeti.AlgebraicGeometry.LineBundle.SectionDegree
 
+set_option doc.verso true
+
 /-!
 # Morphisms between line bundles on the projective line
 
@@ -18,8 +20,8 @@ degree of a twisting sheaf admitting a nonzero morphism into the sum is the larg
 
 ## References
 
-* Adapted from
-  [QPainleve's `hom_twistingSheaf_eq_zero_of_lt`](https://github.com/q-painleve-lean/QPainleve/blob/fbf24d0498f093cb364f38006b99a5182db89c71/QPainleve/AlgebraicGeometry/ProjectiveSpectrum/ProjectiveLine/MaximalTwist.lean#L77-L91)
+* Adapted from \[QPainleve's
+  `hom_twistingSheaf_eq_zero_of_lt`](https://github.com/q-painleve-lean/QPainleve/blob/fbf24d0498f093cb364f38006b99a5182db89c71/QPainleve/AlgebraicGeometry/ProjectiveSpectrum/ProjectiveLine/MaximalTwist.lean#L77-L91)
   (Apache-2.0).
 -/
 
@@ -39,8 +41,8 @@ local notation "𝒪(" n ")" => Proj.twistingSheaf 𝒜 n
 local notation "ℒ" => fun n : ℤ ↦
   (ObjectProperty.FullSubcategory.mk (𝒪(n)) inferInstance : InvertibleSheaf (projectiveLine k))
 
-/-- **Morphisms of line bundles on `ℙ¹_k`.** There is a nonzero morphism `A ⟶ B` of line bundles
-on the projective line exactly when `deg A ≤ deg B`. -/
+/-- *Morphisms of line bundles on $`\mathbb{P}^1_k`.* There is a nonzero morphism
+$`A \longrightarrow B` of line bundles on the projective line exactly when $`\deg A \le \deg B`. -/
 theorem nontrivial_hom_iff_eulerDegree_le {A B : InvertibleSheaf (projectiveLine k)} :
     Nontrivial (A.obj ⟶ B.obj) ↔ A.eulerDegree k ≤ B.eulerDegree k := by
   constructor
@@ -57,14 +59,15 @@ theorem nontrivial_hom_iff_eulerDegree_le {A B : InvertibleSheaf (projectiveLine
       InvertibleSheaf.eulerDegree_tensorProduct, InvertibleSheaf.eulerDegree_dual]
     omega
 
-/-- There is a nonzero morphism `𝒪(m) ⟶ 𝒪(n)` of twisting sheaves on the projective line exactly
-when `m ≤ n`. -/
+/-- There is a nonzero morphism $`\mathcal{O}(m) \longrightarrow \mathcal{O}(n)` of twisting sheaves
+on the projective line exactly when $`m \le n`. -/
 @[simp]
 theorem nontrivial_hom_twistingSheaf_iff {m n : ℤ} : Nontrivial (𝒪(m) ⟶ 𝒪(n)) ↔ m ≤ n := by
   simpa only [eulerDegree_twistingSheaf] using
     nontrivial_hom_iff_eulerDegree_le k (A := ℒ m) (B := ℒ n)
 
-/-- There is a nonzero morphism `𝒪(n) ⟶ 𝒪(a) ⊞ 𝒪(b)` exactly when `n ≤ max a b`. -/
+/-- There is a nonzero morphism $`\mathcal{O}(n) \to \mathcal{O}(a) \oplus \mathcal{O}(b)` exactly
+when {lean}`n ≤ max a b`. -/
 @[simp]
 theorem nontrivial_hom_biprod_twistingSheaf_iff {n a b : ℤ} :
     Nontrivial (𝒪(n) ⟶ 𝒪(a) ⊞ 𝒪(b)) ↔ n ≤ max a b := by

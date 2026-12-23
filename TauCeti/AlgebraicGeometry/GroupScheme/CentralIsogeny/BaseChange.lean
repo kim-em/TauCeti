@@ -8,35 +8,37 @@ module
 public import TauCeti.AlgebraicGeometry.GroupScheme.BaseChange
 public import TauCeti.AlgebraicGeometry.GroupScheme.CentralIsogeny.Basic
 public import TauCeti.AlgebraicGeometry.GroupScheme.Isogeny.BaseChange
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Base change of central isogenies of group schemes
 
-This file proves that central kernels of group-scheme morphisms remain central after arbitrary
-base change, by identifying the point groups before and after base change through the pullback
-adjunction (`TauCeti.GroupScheme.baseChangePointMulEquiv`). Consequently, central isogenies over
-a commutative ring remain so after base change along a morphism between affine bases. For a
-commutative source, the base-changed isogeny is central without any centrality
-hypothesis. The group-scheme base change is the pullback functor on the over category, lifted to
-group objects.
+This file proves that central kernels of group-scheme morphisms remain central after arbitrary base
+change, by identifying the point groups before and after base change through the pullback adjunction
+({name}`TauCeti.GroupScheme.baseChangePointMulEquiv`). Consequently, central isogenies over a
+commutative ring remain so after base change along a morphism between affine bases. For a
+commutative source, the base-changed isogeny is central without any centrality hypothesis. The
+group-scheme base change is the pullback functor on the over category, lifted to group objects.
 
 ## Main declarations
 
-* `TauCeti.GroupScheme.baseChangePointMulEquiv_pointMap`: the point-group identification
+* {forward}`TauCeti.GroupScheme.baseChangePointMulEquiv_pointMap`: the point-group identification
   intertwines a base-changed morphism with the original morphism.
-* `TauCeti.GroupScheme.HasCentralKernel.baseChange`: central kernels remain central after arbitrary
+* {forward}`TauCeti.GroupScheme.HasCentralKernel.baseChange`: central kernels remain central after
+  arbitrary base change.
+* {forward}`TauCeti.GroupScheme.IsCentralIsogeny.baseChange`: central isogenies remain central after
   base change.
-* `TauCeti.GroupScheme.IsCentralIsogeny.baseChange`: central isogenies remain central after base
-  change.
-* `TauCeti.GroupScheme.IsIsogeny.baseChange_isCentral_of_isCommMonObj`: the base change of an
-  isogeny from a commutative source is a central isogeny.
+* {forward}`TauCeti.GroupScheme.IsIsogeny.baseChange_isCentral_of_isCommMonObj`: the base change of
+  an isogeny from a commutative source is a central isogeny.
 
 ## References
 
-* J. S. Milne, *Algebraic Groups* (2017), §18.a.
+* J. S. Milne, _Algebraic Groups_ (2017), §18.a.
 
 The base-change argument follows
-`TauCeti.AlgebraicGeometry.AbelianVariety.IsIsogeny.baseChange`.
+{name (scope := "TauCeti.AlgebraicGeometry.GroupScheme.Isogeny.BaseChange")}`TauCeti.AlgebraicGeometry.AbelianVariety.IsIsogeny.baseChange`.
 -/
 
 public section

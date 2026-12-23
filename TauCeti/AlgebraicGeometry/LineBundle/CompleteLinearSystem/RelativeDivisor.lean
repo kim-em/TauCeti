@@ -17,6 +17,8 @@ import TauCeti.AlgebraicGeometry.IdealSheaf.Image.Pullback
 import TauCeti.AlgebraicGeometry.LineBundle.LocalRing
 import TauCeti.AlgebraicGeometry.LineBundle.Pullback.Dual
 
+set_option doc.verso true
+
 /-!
 # The universal relative divisor of a complete linear system
 
@@ -30,7 +32,7 @@ fixed degree divisor functor there.
 
 ## References
 
-* S. L. Kleiman, *The Picard scheme*, Theorem 3.13 and Exercise 3.14.
+* S. L. Kleiman, _The Picard scheme_, Theorem 3.13 and Exercise 3.14.
 * The Stacks Project, [Projective bundles](https://stacks.math.columbia.edu/tag/01OA)
   and [Degrees on curves, Lemma 33.44.9](https://stacks.math.columbia.edu/tag/0AYY).
 -/
@@ -153,7 +155,7 @@ theorem finrank_completeLinearSystemZeroIdealSheaf
 
 variable (d : ℕ)
 
-/-- The universal zero divisor of the complete linear system, as a point of the degree-`d`
+/-- The universal zero divisor of the complete linear system, as a point of the degree-{lean}`d`
 divisor functor over the projective bundle. -/
 def relativeEffectiveCartierDegreeOfCompleteLinearSystem
     (hInt : ∀ s : projectiveBundle S Eᵛ, IsIntegral ((q).fiber s))
@@ -193,7 +195,7 @@ theorem relativeEffectiveCartierDegreeOfCompleteLinearSystem_val
 variable {H : Over S}
   (eH : (relativeEffectiveCartierDegreeSubfunctor f d).toFunctor.RepresentableBy H)
 
-/-- The map from the complete linear system to a scheme representing degree-`d` divisors. -/
+/-- The map from the complete linear system to a scheme representing degree-{lean}`d` divisors. -/
 def completeLinearSystemDivisorClassifyingHom
     (hInt : ∀ s : projectiveBundle S Eᵛ, IsIntegral ((q).fiber s))
     (hne : ∀ s : projectiveBundle S Eᵛ, completeLinearSystemSectionMap E f L e (wₛ s) ≠ 0)

@@ -15,15 +15,18 @@ public import TauCeti.CategoryTheory.Sites.NonabelianCohomology.Abelian.Map
 public import TauCeti.CategoryTheory.Sites.NonabelianCohomology.SheafH.Basic
 public import TauCeti.CategoryTheory.Sites.NonabelianCohomology.Torsor.ULift
 
+set_option doc.verso true
+
 /-!
 # The Picard group as degree-one cohomology of the multiplicative group
 
 An invertible sheaf determines its frame torsor. On any big site between the Zariski and fpqc
-topologies, the negative of the cohomology class of the universe lift of that torsor identifies
-the Picard group with `H¹(𝔾_m)`. The inverse action on frames uses `φ ↦ φ ∘ g⁻¹`, whereas the
-usual Picard comparison uses multiplication of local generators by `g`. Negation compensates
-for this convention. The tensor pairing of frames defines the contracted product in the lifted
-universe, which contains the objects of the site. This applies to both the fppf and fpqc sites.
+topologies, the negative of the cohomology class of the universe lift of that torsor identifies the
+Picard group with $`H^1(\mathbb{G}_m)`. The inverse action on frames uses
+$`\varphi \mapsto \varphi \circ g^{-1}`, whereas the usual Picard comparison uses multiplication of
+local generators by $`g`. Negation compensates for this convention. The tensor pairing of frames
+defines the contracted product in the lifted universe, which contains the objects of the site. This
+applies to both the fppf and fpqc sites.
 
 ## References
 

@@ -18,6 +18,8 @@ public import Mathlib.CategoryTheory.Comma.Over.Pullback
 import Mathlib.CategoryTheory.Presentable.Directed
 import TauCeti.CategoryTheory.MorphismProperty.Limits
 
+set_option doc.verso true
+
 /-!
 # Finite morphisms at a finite stage
 

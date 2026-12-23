@@ -11,29 +11,38 @@ public import TauCeti.Topology.LocallyConstant.Fiber
 import TauCeti.AlgebraicGeometry.IdealSheaf.SchemeTheoreticallyDominant
 import TauCeti.AlgebraicGeometry.Morphisms.ClosedImmersion.FinitePresentation
 import TauCeti.AlgebraicGeometry.Scheme.LocallyConstant
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Piecewise ideal sheaves
 
-Let `φ` be a locally constant function on a scheme `X` and `I i` a family of ideal sheaves on `X`
-indexed by the values of `φ`. Since the fibres of `φ` are open and disjoint and cover `X`, there is
-a unique ideal sheaf `piecewise φ I` that agrees with `I i` on the fibre `φ⁻¹(i)` for every `i`.
-Its formation commutes with pullback.
+Let $`\varphi` be a locally constant function on a scheme $`X` and $`I(i)` a family of ideal sheaves
+on $`X` indexed by the values of $`\varphi`. Since the fibres of $`\varphi` are open and disjoint
+and cover $`X`, there is a unique ideal sheaf
+{forward_lean (ns := AlgebraicGeometry.Scheme.IdealSheafData)}`piecewise φ I` that agrees with
+$`I(i)` on the fibre $`\varphi^{-1}(i)` for every $`i`. Its formation commutes with pullback.
 
 ## Main declarations
 
-All names are in the namespace `AlgebraicGeometry.Scheme.IdealSheafData`.
+All names are in the namespace {name}`AlgebraicGeometry.Scheme.IdealSheafData`.
 
-* `piecewise`: the ideal sheaf that agrees with `I i` on `φ⁻¹(i)`.
-* `piecewise_eq_iff`: the characterization by its restrictions to the fibres of `φ`.
-* `comap_piecewise`: the pullback of a piecewise ideal sheaf is piecewise.
-* `mem_support_piecewise`: a point `x` lies in its support if and only if it lies in the support of
-  `I (φ x)`.
-* `ideal_piecewise`, `fg_ideal_piecewise`: its ideal over an affine open inside `φ⁻¹(i)` is that of
-  `I i`, and it is of finite type if all the `I i` are.
-* `comap_fiberClopens_ι_eq_bot_iff_of_isSchemeTheoreticallyDominant`: whether an ideal sheaf
-  vanishes on the fibre `φ⁻¹(i)` can be tested after pullback along a scheme-theoretically dominant
-  morphism.
+* {forward (full := AlgebraicGeometry.Scheme.IdealSheafData.piecewise)}`piecewise`: the ideal sheaf
+  that agrees with $`I(i)` on $`\varphi^{-1}(i)`.
+* {forward (full := AlgebraicGeometry.Scheme.IdealSheafData.piecewise_eq_iff)}`piecewise_eq_iff`:
+  the characterization by its restrictions to the fibres of $`\varphi`.
+* {forward (full := AlgebraicGeometry.Scheme.IdealSheafData.comap_piecewise)}`comap_piecewise`: the
+  pullback of a piecewise ideal sheaf is piecewise.
+* {forward (full := AlgebraicGeometry.Scheme.IdealSheafData.mem_support_piecewise)}`mem_support_piecewise`:
+  a point $`x` lies in its support if and only if it lies in the support of $`I(\varphi(x))`.
+* {forward (full := AlgebraicGeometry.Scheme.IdealSheafData.ideal_piecewise)}`ideal_piecewise`,
+  {forward (full := AlgebraicGeometry.Scheme.IdealSheafData.fg_ideal_piecewise)}`fg_ideal_piecewise`:
+  its ideal over an affine open inside $`\varphi^{-1}(i)` is that of $`I(i)`, and it is of finite
+  type if all the $`I(i)` are.
+* {forward (full := AlgebraicGeometry.Scheme.IdealSheafData.comap_fiberClopens_ι_eq_bot_iff_of_isSchemeTheoreticallyDominant)}`comap_fiberClopens_ι_eq_bot_iff_of_isSchemeTheoreticallyDominant`:
+  whether an ideal sheaf vanishes on the fibre $`\varphi^{-1}(i)` can be tested after pullback along
+  a scheme-theoretically dominant morphism.
 -/
 
 public section
@@ -48,7 +57,8 @@ namespace AlgebraicGeometry.Scheme.IdealSheafData
 
 variable {X Y : Scheme.{u}} {ι : Type*} (φ : LocallyConstant X ι) (I : ι → X.IdealSheafData)
 
-/-- The fibres of `φ` are disjoint, so the restrictions of the `I i` to them are compatible. -/
+/-- The fibres of {lean}`φ` are disjoint, so the restrictions of the {lean}`I i` to them are
+compatible. -/
 private theorem compatible_comap_fiberClopens_ι (i j : ι) {W : Scheme.{u}}
     (a : W ⟶ Scheme.Opens.toScheme (φ.fiberClopens i).toOpens)
     (b : W ⟶ Scheme.Opens.toScheme (φ.fiberClopens j).toOpens)
@@ -66,22 +76,23 @@ private theorem compatible_comap_fiberClopens_ι (i j : ι) {W : Scheme.{u}}
     have hij : i = j := (h i a t).symm.trans (hab ▸ h j b t)
     exact congrArg (fun k ↦ (I k).comap _) hij
 
-/-- The **piecewise ideal sheaf**: for a locally constant function `φ` on `X` and ideal sheaves
-`I i` indexed by its values, the ideal sheaf that agrees with `I i` on the fibre `φ⁻¹(i)`. -/
+/-- The *piecewise ideal sheaf*: for a locally constant function {lean}`φ` on {lean}`X` and ideal
+sheaves $`I(i)` indexed by its values, the ideal sheaf that agrees with $`I(i)` on the fibre
+$`\varphi^{-1}(i)`. -/
 def piecewise : X.IdealSheafData :=
   glue (fun i ↦ (φ.fiberClopens i).toOpens)
     (fun i ↦ (I i).comap (Scheme.Opens.ι (φ.fiberClopens i).toOpens))
     (compatible_comap_fiberClopens_ι φ I) φ.iSup_toOpens_fiberClopens
 
-/-- The piecewise ideal sheaf restricts to `I i` on the fibre `φ⁻¹(i)`. -/
+/-- The piecewise ideal sheaf restricts to {lean}`I i` on the fibre $`\varphi^{-1}(i)`. -/
 @[simp]
 theorem comap_fiberClopens_ι_piecewise (i : ι) :
     (piecewise φ I).comap (Scheme.Opens.ι (φ.fiberClopens i).toOpens) =
       (I i).comap (Scheme.Opens.ι (φ.fiberClopens i).toOpens) :=
   comap_glue ..
 
-/-- Along a morphism whose image lies in the fibre `φ⁻¹(i)`, the piecewise ideal sheaf and `I i`
-have the same pullback. -/
+/-- Along a morphism whose image lies in the fibre $`\varphi^{-1}(i)`, the piecewise ideal sheaf and
+{lean}`I i` have the same pullback. -/
 theorem comap_piecewise_of_forall_eq (g : Y ⟶ X) {i : ι} (hg : ∀ y, φ (g y) = i) :
     (piecewise φ I).comap g = (I i).comap g := by
   refine comap_eq_comap_of_range_subset (comap_fiberClopens_ι_piecewise φ I i) g ?_
@@ -89,8 +100,8 @@ theorem comap_piecewise_of_forall_eq (g : Y ⟶ X) {i : ι} (hg : ∀ y, φ (g y
   exact Set.range_subset_iff.2 hg
 
 variable {φ I} in
-/-- An ideal sheaf is the piecewise one exactly when it agrees with `I i` on `φ⁻¹(i)` for
-every `i`. -/
+/-- An ideal sheaf is the piecewise one exactly when it agrees with $`I(i)` on $`\varphi^{-1}(i)`
+for every $`i`. -/
 theorem piecewise_eq_iff {J : X.IdealSheafData} :
     piecewise φ I = J ↔ ∀ i, (I i).comap (Scheme.Opens.ι (φ.fiberClopens i).toOpens) =
       J.comap (Scheme.Opens.ι (φ.fiberClopens i).toOpens) := by
@@ -98,8 +109,8 @@ theorem piecewise_eq_iff {J : X.IdealSheafData} :
   exact (existsUnique_comap_ι_eq _ _ (compatible_comap_fiberClopens_ι φ I)
     φ.iSup_toOpens_fiberClopens).unique (comap_fiberClopens_ι_piecewise φ I) fun i ↦ (h i).symm
 
-/-- A point `x` lies in the support of the piecewise ideal sheaf if and only if it lies in the
-support of `I (φ x)`. -/
+/-- A point {lean}`x` lies in the support of the piecewise ideal sheaf if and only if it lies in the
+support of {lean}`I (φ x)`. -/
 @[simp]
 theorem mem_support_piecewise {x : X} :
     x ∈ (piecewise φ I).support ↔ x ∈ (I (φ x)).support := by
@@ -108,19 +119,19 @@ theorem mem_support_piecewise {x : X} :
   have h := SetLike.ext_iff.1 (congrArg support (comap_fiberClopens_ι_piecewise φ I (φ x))) y
   simpa only [support_comap, ← SetLike.mem_coe, Closeds.coe_preimage, Set.mem_preimage, hy] using h
 
-/-- If all the `I i` are equal, the piecewise ideal sheaf is their common value. -/
+/-- If all the $`I(i)` are equal, the piecewise ideal sheaf is their common value. -/
 @[simp]
 theorem piecewise_const (J : X.IdealSheafData) : piecewise φ (fun _ ↦ J) = J :=
   piecewise_eq_iff.2 fun _ ↦ rfl
 
-/-- For the constant function with value `i`, the piecewise ideal sheaf is `I i`. -/
+/-- For the constant function with value {lean}`i`, the piecewise ideal sheaf is {lean}`I i`. -/
 @[simp]
 theorem piecewise_locallyConstant_const (i : ι) :
     piecewise (LocallyConstant.const X i) I = I i := by
   simpa using comap_piecewise_of_forall_eq (LocallyConstant.const X i) I (𝟙 X) fun _ ↦ rfl
 
-/-- Ideal sheaves that agree on the fibre `φ⁻¹(i)` pull back along `g` to ideal sheaves that agree
-on the fibre of `φ ∘ g` over `i`. -/
+/-- Ideal sheaves that agree on the fibre $`\varphi^{-1}(i)` pull back along {lean}`g` to ideal
+sheaves that agree on the fibre of $`\varphi \circ g` over {lean}`i`. -/
 theorem comap_comap_fiberClopens_ι_eq {J K : X.IdealSheafData} {i : ι}
     (h : J.comap (Scheme.Opens.ι (φ.fiberClopens i).toOpens) =
       K.comap (Scheme.Opens.ι (φ.fiberClopens i).toOpens)) (g : Y ⟶ X) :
@@ -139,8 +150,9 @@ theorem comap_piecewise (g : Y ⟶ X) :
   (piecewise_eq_iff.2 fun i ↦
     (comap_comap_fiberClopens_ι_eq φ (comap_fiberClopens_ι_piecewise φ I i) g).symm).symm
 
-/-- Let `g : Y ⟶ X` be scheme-theoretically dominant. An ideal sheaf on `X` vanishes on the fibre
-`φ⁻¹(i)` if and only if its pullback to `Y` vanishes on the fibre of `φ ∘ g` over `i`. -/
+/-- Let $`g : Y \longrightarrow X` be scheme-theoretically dominant. An ideal sheaf on {lean}`X`
+vanishes on the fibre $`\varphi^{-1}(i)` if and only if its pullback to {lean}`Y` vanishes on the
+fibre of $`\varphi \circ g` over {lean}`i`. -/
 theorem comap_fiberClopens_ι_eq_bot_iff_of_isSchemeTheoreticallyDominant (g : Y ⟶ X)
     [IsSchemeTheoreticallyDominant g] {J : X.IdealSheafData} {i : ι} :
     J.comap (Scheme.Opens.ι (φ.fiberClopens i).toOpens) = ⊥ ↔
@@ -158,14 +170,14 @@ theorem comap_fiberClopens_ι_eq_bot_iff_of_isSchemeTheoreticallyDominant (g : Y
   rw [← h, ← h, ← comap_eq_bot_iff_of_isSchemeTheoreticallyDominant g, comap_piecewise]
   simp only [apply_ite (comap · g), comap_bot]
 
-/-- Over an affine open inside the fibre `φ⁻¹(i)`, the piecewise ideal sheaf has the same ideal
-as `I i`. -/
+/-- Over an affine open inside the fibre $`\varphi^{-1}(i)`, the piecewise ideal sheaf has the same
+ideal as {lean}`I i`. -/
 theorem ideal_piecewise {W : X.affineOpens} {i : ι} (hW : ∀ x ∈ W.val, φ x = i) :
     (piecewise φ I).ideal W = (I i).ideal W :=
   ideal_eq_of_comap_eq (comap_fiberClopens_ι_piecewise φ I i) fun x hx ↦
     (LocallyConstant.mem_opensRange_ι_fiberClopens φ i).2 (hW x hx)
 
-/-- If the ideal sheaves `I i` are of finite type, so is the piecewise ideal sheaf. -/
+/-- If the ideal sheaves $`I(i)` are of finite type, so is the piecewise ideal sheaf. -/
 theorem fg_ideal_piecewise (hI : ∀ i (W : X.affineOpens), ((I i).ideal W).FG)
     (W : X.affineOpens) : ((piecewise φ I).ideal W).FG := by
   refine fg_ideal_of_forall_exists_fg _ (fun x ↦ ?_) W

@@ -9,6 +9,8 @@ public import TauCeti.AlgebraicGeometry.Grassmannian.Plucker
 public import TauCeti.AlgebraicGeometry.Grassmannian.RankOne
 public import TauCeti.AlgebraicGeometry.ProjectiveSpectrum.ProjectiveOver.Basic
 
+set_option doc.verso true
+
 /-!
 # Projectivity of the Grassmannian
 

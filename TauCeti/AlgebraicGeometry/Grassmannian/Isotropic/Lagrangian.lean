@@ -12,6 +12,8 @@ import TauCeti.LinearAlgebra.BilinearForm.BaseChange
 import TauCeti.LinearAlgebra.BilinearForm.Isotropic
 import Mathlib.FieldTheory.IsAlgClosed.AlgebraicClosure
 
+set_option doc.verso true
+
 /-!
 # Isotropic subspaces meeting a tuple of Lagrangians
 
@@ -25,7 +27,7 @@ Lagrangians. The isotropy of the witness makes these four factors sufficient.
 
 ## References
 
-* Brian Lawrence and Akshay Venkatesh, *Diophantine problems and p-adic period mappings*,
+* Brian Lawrence and Akshay Venkatesh, _Diophantine problems and p-adic period mappings_,
   [arXiv:1807.02721v3](https://arxiv.org/abs/1807.02721v3), §6, Lemma 6.4 and its proof,
   pp. 33–34.
 -/
@@ -41,7 +43,7 @@ universe u
 variable {k V : Type u} [Field k] [AddCommGroup V] [Module k V]
 
 /-- The locus of tuples admitting a nonzero isotropic witness to all half-dimension
-bounds. For a symplectic space of dimension `2 * d` this is a locus of Lagrangian tuples. -/
+bounds. For a symplectic space of dimension $`2 \cdot d` this is a locus of Lagrangian tuples. -/
 noncomputable def lagrangianHalfDimensionLocus (B : LinearMap.BilinForm k V) (d r : ℕ) :
     Set (isotropicProduct B d r).left :=
   isotropicHalfDimensionLocus (isotropicProduct B d r).hom (isotropicProductπ B d r)

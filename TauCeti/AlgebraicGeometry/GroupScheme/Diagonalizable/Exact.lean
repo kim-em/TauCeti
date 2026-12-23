@@ -12,46 +12,53 @@ public import Mathlib.GroupTheory.Finiteness
 import TauCeti.Algebra.AlgebraicGroup.DiagonalizableGroup.Scheme.Exact
 import TauCeti.AlgebraicGeometry.GroupScheme.BaseChange
 import TauCeti.CategoryTheory.Limits.Shapes.Pullback.Kernel
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Exactness of diagonalizable group schemes over a base
 
-The diagonalizable group scheme `D_S(M)` of `TauCeti.GroupScheme.diagonalizable` is a
-contravariant exact functor of the finitely generated abelian group `M`, over every base scheme
-`S`:
+The diagonalizable group scheme $`D_S(M)` of {name}`TauCeti.GroupScheme.diagonalizable` is a
+contravariant exact functor of the finitely generated abelian group $`M`, over every base scheme
+$`S`:
 
-* for `φ : N →+ M` injective, `D(φ) : D_S(M) ⟶ D_S(N)` is flat and surjective, that is,
-  faithfully flat;
-* for `N → M → P → 0` exact, `D(ψ) : D_S(P) ⟶ D_S(M)` is the kernel of `D(φ)` in the category of
-  group schemes over `S`; in particular the kernel of `D(φ)` is `D_S(M ⧸ φ.range)`, embedded by
-  the quotient map.
+* for an additive group homomorphism $`\varphi` from $`N` to $`M`, if injective,
+  $`D(\varphi) : D_S(M) \longrightarrow D_S(N)` is flat and surjective, that is, faithfully flat;
+* for $`N \to M \to P \to 0` exact, $`D(\psi) : D_S(P) \longrightarrow D_S(M)` is the kernel of
+  $`D(\varphi)` in the category of group schemes over $`S`; in particular the kernel of
+  $`D(\varphi)` is $`D_S(M / \operatorname{range}(\varphi))`, embedded by the quotient map.
 
-So a short exact sequence `0 → L → M → P → 0` gives a kernel `D(P) ⟶ D(M)` of the faithfully
-flat `D(M) ⟶ D(L)`. For the multiplication by `n ≠ 0` on `ℤ`, this says that `t ↦ tⁿ` is a
-faithfully flat endomorphism of `𝔾_m = D_S(ℤ)` with kernel `D_S(ℤ/n)`, whether or not `n` is
-invertible on `S`. The kernel statement needs no injectivity: for `φ : ℤ → 0`, `D(φ)` is the unit
-section `S ⟶ 𝔾_m`, with kernel `D_S(0)`, and it is not flat in general.
+So a short exact sequence $`0 \to L \to M \to P \to 0` gives a kernel $`D(P) \longrightarrow D(M)`
+of the faithfully flat $`D(M) \longrightarrow D(L)`. For the multiplication by $`n \ne 0` on
+$`\mathbb{Z}`, this says that $`t \mapsto t^n` is a faithfully flat endomorphism of
+$`\mathbb{G}_m = D_S(\mathbb{Z})` with kernel $`D_S(\mathbb{Z}/n)`, whether or not $`n` is
+invertible on $`S`. The kernel statement needs no injectivity: for $`\varphi : \mathbb{Z} \to 0`,
+$`D(\varphi)` is the unit section $`S \longrightarrow \mathbb{G}_m`, with kernel $`D_S(0)`, and it
+is not flat in general.
 
-Over `Spec ℤ` these are `TauCeti.DiagonalizableGroup.flat_groupSchemeMap_of_injective`,
-`TauCeti.DiagonalizableGroup.surjective_groupSchemeMap_of_injective` and
-`TauCeti.DiagonalizableGroup.isPullback_groupSchemeMap_of_exact`; base change along
-`S ⟶ Spec ℤ` preserves flat and surjective morphisms and finite limits.
+Over $`\operatorname{Spec} \mathbb{Z}` these are
+{name}`TauCeti.DiagonalizableGroup.flat_groupSchemeMap_of_injective`,
+{name}`TauCeti.DiagonalizableGroup.surjective_groupSchemeMap_of_injective` and
+{name}`TauCeti.DiagonalizableGroup.isPullback_groupSchemeMap_of_exact`; base change along
+$`S \longrightarrow \operatorname{Spec} \mathbb{Z}` preserves flat and surjective morphisms and
+finite limits.
 
 ## Main declarations
 
-* `TauCeti.GroupScheme.flat_diagonalizableMap` and
-  `TauCeti.GroupScheme.surjective_diagonalizableMap`: `D(φ)` is faithfully flat for `φ`
-  injective.
-* `TauCeti.GroupScheme.diagonalizableMap_comp_diagonalizableMap_eq_zero`: `D(ψ) ≫ D(φ)` is
-  trivial when `ψ ∘ φ = 0`.
-* `TauCeti.GroupScheme.isKernelDiagonalizableMapOfExact`: `D(ψ)` is a kernel of `D(φ)` for
-  `N → M → P → 0` exact.
-* `TauCeti.GroupScheme.isKernelDiagonalizableMap`: `D_S(M ⧸ φ.range) ⟶ D_S(M)` is a kernel of
-  `D(φ)`.
+* {forward}`TauCeti.GroupScheme.flat_diagonalizableMap` and
+  {forward}`TauCeti.GroupScheme.surjective_diagonalizableMap`: $`D(\varphi)` is faithfully flat for
+  $`\varphi` injective.
+* {forward}`TauCeti.GroupScheme.diagonalizableMap_comp_diagonalizableMap_eq_zero`:
+  $`D(\psi) \gg D(\varphi)` is trivial when $`\psi \circ \varphi = 0`.
+* {forward}`TauCeti.GroupScheme.isKernelDiagonalizableMapOfExact`: $`D(\psi)` is a kernel of
+  $`D(\varphi)` for $`N \to M \to P \to 0` exact.
+* {forward}`TauCeti.GroupScheme.isKernelDiagonalizableMap`:
+  $`D_S(M / \operatorname{range}(\varphi)) \longrightarrow D_S(M)` is a kernel of $`D(\varphi)`.
 
 ## References
 
-* M. Demazure, A. Grothendieck et al., *Schémas en groupes* (SGA 3), Exp. VIII, 3.1 and 3.2 a).
+* M. Demazure, A. Grothendieck et al., _Schémas en groupes_ (SGA 3), Exp. VIII, 3.1 and 3.2 a).
 -/
 
 public section
@@ -65,23 +72,25 @@ universe u
 variable (S : Scheme.{u}) {M N P : Type u} [AddCommGroup M] [AddGroup.FG M]
   [AddCommGroup N] [AddGroup.FG N] [AddCommGroup P] [AddGroup.FG P]
 
-/-- For `φ : N →+ M` injective, `D(φ) : D_S(M) ⟶ D_S(N)` is flat. -/
+/-- For {lean}`φ : N →+ M` injective, $`D(\varphi) : D_S(M) \longrightarrow D_S(N)` is flat. -/
 theorem flat_diagonalizableMap {φ : N →+ M} (hφ : Function.Injective φ) :
     Flat (diagonalizableMap S φ).hom.hom.left := by
   rw [diagonalizableMap_def, Functor.mapGrp_map_hom_hom]
   exact MorphismProperty.overPullbackMap _ _
     (DiagonalizableGroup.flat_groupSchemeMap_of_injective _ _ hφ)
 
-/-- For `φ : N →+ M` injective, `D(φ) : D_S(M) ⟶ D_S(N)` is surjective. -/
+/-- For {lean}`φ : N →+ M` injective, $`D(\varphi) : D_S(M) \longrightarrow D_S(N)` is surjective.
+-/
 theorem surjective_diagonalizableMap {φ : N →+ M} (hφ : Function.Injective φ) :
     Surjective (diagonalizableMap S φ).hom.hom.left := by
   rw [diagonalizableMap_def, Functor.mapGrp_map_hom_hom]
   exact MorphismProperty.overPullbackMap _ _
     (DiagonalizableGroup.surjective_groupSchemeMap_of_injective _ _ hφ)
 
-/-- For `N → M → P → 0` exact, the square formed by `D(ψ) : D_S(P) ⟶ D_S(M)`, `D(φ)` and the
-unit section of `D_S(N)` is a pullback: it is the base change of the square over `Spec ℤ`, whose
-corner is the base change of the trivial group, a zero object. -/
+/-- For $`N \to M \to P \to 0` exact, the square formed by
+$`D(\psi) : D_S(P) \longrightarrow D_S(M)`, $`D(\varphi)` and the unit section of $`D_S(N)` is a
+pullback: it is the base change of the square over $`\operatorname{Spec} \mathbb{Z}`, whose corner
+is the base change of the trivial group, a zero object. -/
 private theorem isPullback_diagonalizableMap_of_exact {φ : N →+ M} {ψ : M →+ P}
     (hψ : Function.Surjective ψ) (h : Function.Exact φ ψ) :
     IsPullback (diagonalizableMap S ψ)
@@ -99,7 +108,8 @@ private theorem isPullback_diagonalizableMap_of_exact {φ : N →+ M} {ψ : M �
   rw [Functor.map_zero, Functor.map_zero] at hsq
   rwa [diagonalizableMap_def, diagonalizableMap_def]
 
-/-- If `ψ ∘ φ = 0`, then `D(ψ) ≫ D(φ) : D_S(P) ⟶ D_S(N)` is the trivial homomorphism. -/
+/-- If $`\psi \circ \varphi = 0`, then $`D(\psi) \gg D(\varphi) : D_S(P) \longrightarrow D_S(N)` is
+the trivial homomorphism. -/
 theorem diagonalizableMap_comp_diagonalizableMap_eq_zero {φ : N →+ M} {ψ : M →+ P}
     (h : ψ.comp φ = 0) : diagonalizableMap S ψ ≫ diagonalizableMap S φ = 0 := by
   -- `ψ` factors through the quotient `M ⧸ φ.range`, whose `D` is the kernel of `D(φ)`.
@@ -111,8 +121,8 @@ theorem diagonalizableMap_comp_diagonalizableMap_eq_zero {φ : N →+ M} {ψ : M
       (AddMonoidHom.exact_iff.2 (QuotientAddGroup.ker_mk' φ.range))).w,
     zero_comp, comp_zero]
 
-/-- For `N → M → P → 0` exact, `D(ψ) : D_S(P) ⟶ D_S(M)` is a kernel of
-`D(φ) : D_S(M) ⟶ D_S(N)` in the category of group schemes over `S`. -/
+/-- For $`N \to M \to P \to 0` exact, $`D(\psi) : D_S(P) \longrightarrow D_S(M)` is a kernel of
+$`D(\varphi) : D_S(M) \longrightarrow D_S(N)` in the category of group schemes over {lean}`S`. -/
 noncomputable def isKernelDiagonalizableMapOfExact {φ : N →+ M} {ψ : M →+ P}
     (hψ : Function.Surjective ψ) (h : Function.Exact φ ψ) :
     IsLimit (KernelFork.ofι (diagonalizableMap S ψ)
@@ -120,8 +130,9 @@ noncomputable def isKernelDiagonalizableMapOfExact {φ : N →+ M} {ψ : M →+ 
   (isPullback_diagonalizableMap_of_exact S hψ h).isLimitKernelForkOfIsZero
     (Functor.map_isZero _ (Grp.isZero_trivial _))
 
-/-- The kernel of `D(φ) : D_S(M) ⟶ D_S(N)` is `D_S(M ⧸ φ.range)`, embedded by the homomorphism
-induced by the quotient map `M → M ⧸ φ.range`. -/
+/-- The kernel of $`D(\varphi) : D_S(M) \longrightarrow D_S(N)` is
+$`D_S(M / \operatorname{range}(\varphi))`, embedded by the homomorphism induced by the quotient map
+{lean}`M → M ⧸ φ.range`. -/
 noncomputable def isKernelDiagonalizableMap (φ : N →+ M) :
     IsLimit (KernelFork.ofι (diagonalizableMap S (QuotientAddGroup.mk' φ.range))
       (diagonalizableMap_comp_diagonalizableMap_eq_zero S

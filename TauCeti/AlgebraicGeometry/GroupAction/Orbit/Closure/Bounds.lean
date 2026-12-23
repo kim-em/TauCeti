@@ -12,6 +12,8 @@ import TauCeti.Topology.Spectral.Prespectral
 import TauCeti.AlgebraicGeometry.Pullback.Over
 import TauCeti.CategoryTheory.Monoidal.Cartesian.Over
 
+set_option doc.verso true
+
 /-!
 # Dimension bounds for unions of orbits and translates
 
@@ -28,9 +30,9 @@ field.
 
 ## References
 
-* J. S. Milne, *Algebraic Groups*, 2015 course notes, (9.40) and A.99, for the classical
+* J. S. Milne, _Algebraic Groups_, 2015 course notes, (9.40) and A.99, for the classical
   orbit and image-dimension arguments for algebraic varieties.
-* B. Lawrence and A. Venkatesh, *Diophantine problems and p-adic period mappings*, §2.7.
+* B. Lawrence and A. Venkatesh, _Diophantine problems and p-adic period mappings_, §2.7.
 -/
 
 public section
@@ -114,9 +116,10 @@ theorem topologicalKrullDim_closure_range_smul_left_apply_le {J : Type v}
   have h := topologicalKrullDim_closure_orbitMap_image_le G x (Set.range coeff) hc
   rwa [← Set.range_comp, hmap] at h
 
-/-- The closure of the translates of `x` by the base-changed rational sections `points i`
-has dimension at most that of the quasi-compact closure of the original sections. A subgroup
-of rational points gives the special case indexed by the elements of the subgroup. -/
+/-- The closure of the translates of {lean}`x` by the base-changed rational sections
+$`\operatorname{points}(i)` has dimension at most that of the quasi-compact closure of the original
+sections. A subgroup of rational points gives the special case indexed by the elements of the
+subgroup. -/
 theorem topologicalKrullDim_closure_range_smul_left_apply_baseChange_le {J : Type v}
     (K : Type u) [Field K] [Algebra k K]
     (G : Over (Spec (.of k))) [MonObj G] [LocallyOfFiniteType G.hom]

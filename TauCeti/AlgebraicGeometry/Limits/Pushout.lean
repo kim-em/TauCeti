@@ -8,6 +8,9 @@ module
 public import TauCeti.AlgebraicGeometry.Scheme.Opens
 
 import Mathlib.CategoryTheory.Limits.Types.Pushouts
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Recognising pushouts of schemes
@@ -23,7 +26,7 @@ Y ──g──▶ Z
 ```
 
 Suppose that its underlying square of topological spaces is a pushout, and that for every open
-`U` of `Z` the square of section rings
+$`U` of $`Z` the square of section rings
 
 ```
 Γ(Z, U) ──────▶ Γ(X, f⁻¹ U)
@@ -33,8 +36,8 @@ Suppose that its underlying square of topological spaces is a pushout, and that 
 ```
 
 is a pullback of commutative rings. Then the square is a pushout in the category of schemes
-(`CategoryTheory.CommSq.isPushout_of_isPushout_base`): `Z` is glued from `X` and `Y` along `W`
-both as a space and as a ringed space, and the gluing is automatically compatible with
+({forward}`CategoryTheory.CommSq.isPushout_of_isPushout_base`): $`Z` is glued from $`X` and $`Y`
+along $`W` both as a space and as a ringed space, and the gluing is automatically compatible with
 locality of stalks.
 
 This is the criterion by which a ring fibre product along a surjection gives a pushout of
@@ -42,14 +45,15 @@ affine schemes, which is the affine case of Ferrand's pinching construction.
 
 ## Implementation notes
 
-Given `a : X ⟶ T` and `b : Y ⟶ T` with `i ≫ a = j ≫ b`, the continuous map
-`Z → T` comes from the topological pushout and the section map `Γ(T, V) → Γ(Z, U)` is the
-pullback lift of the section maps of `a` and `b`. Every point of `Z` comes from `X` or `Y`,
-so the stalk maps are local because those of `a` and `b` are.
+Given $`a : X \longrightarrow T` and $`b : Y \longrightarrow T` with $`i \gg a = j \gg b`, the
+continuous map $`Z \to T` comes from the topological pushout and the section map
+$`\Gamma(T, V) \to \Gamma(Z, U)` is the pullback lift of the section maps of $`a` and $`b`. Every
+point of $`Z` comes from $`X` or $`Y`, so the stalk maps are local because those of $`a` and $`b`
+are.
 
 ## References
 
-* [D. Ferrand, *Conducteur, descente et pincement*][ferrand], Théorème 5.1 and its proof.
+* [D. Ferrand, _Conducteur, descente et pincement_][ferrand], Théorème 5.1 and its proof.
 
 [ferrand]: https://www.numdam.org/articles/10.24033/bsmf.2455/
 -/
@@ -70,19 +74,19 @@ variable {W X Y Z : Scheme.{u}} {i : W ⟶ X} {j : W ⟶ Y} {f : X ⟶ Z} {g : Y
     (j.appLE (g ⁻¹ᵁ U) (i ⁻¹ᵁ f ⁻¹ᵁ U) (h.preimage_preimage_eq U).le))
   {T : Scheme.{u}} {a : X ⟶ T} {b : Y ⟶ T} (hab : i ≫ a = j ≫ b)
 
-/-- The continuous map `Z → T` induced by the topological pushout. -/
+/-- The continuous map $`Z \to T` induced by the topological pushout. -/
 private abbrev descBase : Z.carrier ⟶ T.carrier :=
   hbase.desc a.base b.base (Scheme.Hom.base_comp_base_eq_base_comp_base hab)
 
-/-- If `φ.base ≫ e = c.base`, then the inverse image along `φ` of the inverse image along `e` of
-an open is its inverse image along `c`. -/
+/-- If {lean}`φ.base ≫ e = c.base`, then the inverse image along {lean}`φ` of the inverse image
+along {lean}`e` of an open is its inverse image along {lean}`c`. -/
 private theorem preimage_eq_of_base_comp {X' : Scheme.{u}} {φ : X' ⟶ Z} {c : X' ⟶ T}
     {e : Z.carrier ⟶ T.carrier} (hφ : φ.base ≫ e = c.base) (V : T.Opens) :
     φ ⁻¹ᵁ (Opens.map e).obj V = c ⁻¹ᵁ V :=
   congrArg (fun k ↦ (Opens.map k).obj V) hφ
 
-/-- The section map `Γ(T, V) ⟶ Γ(Z, U)`, for `U` the inverse image of `V`, as the pullback lift
-of the section maps of `a` and `b`. -/
+/-- The section map $`\Gamma(T, V) \longrightarrow \Gamma(Z, U)`, for $`U` the inverse image of
+{lean}`V`, as the pullback lift of the section maps of {lean}`a` and {lean}`b`. -/
 private def descApp (V : T.Opens) : Γ(T, V) ⟶ Γ(Z, (Opens.map (descBase hbase hab)).obj V) :=
   (hsec _).lift (a.appLE V _ (preimage_eq_of_base_comp (hbase.inl_desc _ _ _) V).le)
     (b.appLE V _ (preimage_eq_of_base_comp (hbase.inr_desc _ _ _) V).le) (by
@@ -99,9 +103,9 @@ private theorem descApp_app_right (V : T.Opens) :
       b.appLE V _ (preimage_eq_of_base_comp (hbase.inr_desc _ _ _) V).le :=
   (hsec _).lift_snd _ _ _
 
-/-! The lemmas below concern one side `φ : X' ⟶ Z` of the square (`f` or `g`), together with the
-morphism `c : X' ⟶ T` (`a` or `b`) that it should compose with the glued morphism to. Each is
-stated once and applied to both sides. -/
+/-! The lemmas below concern one side $`\varphi : X' \longrightarrow Z` of the square ($`f` or
+$`g`), together with the morphism $`c : X' \longrightarrow T` ($`a` or $`b`) that it should compose
+with the glued morphism to. Each is stated once and applied to both sides. -/
 
 private theorem descApp_naturality_comp_app {X' : Scheme.{u}} {φ : X' ⟶ Z} {c : X' ⟶ T}
     (hφ : φ.base ≫ descBase hbase hab = c.base)
@@ -115,8 +119,8 @@ private theorem descApp_naturality_comp_app {X' : Scheme.{u}} {φ : X' ⟶ Z} {c
   rw [Category.assoc, Category.assoc, hs, Scheme.Hom.naturality, reassoc_of% hs,
     Scheme.Hom.map_appLE, Scheme.Hom.appLE_map]
 
-/-- A point of `X'` whose image in `Z` lies where the section `descApp t` is invertible is mapped
-into the locus on which `t` is invertible. -/
+/-- A point of {lean}`X'` whose image in {lean}`Z` lies where the section {name}`descApp` applied to
+{lean}`t` is invertible is mapped into the locus on which {lean}`t` is invertible. -/
 private theorem descBase_mem_basicOpen_of_side {X' : Scheme.{u}} {φ : X' ⟶ Z} {c : X' ⟶ T}
     (hφ : φ.base ≫ descBase hbase hab = c.base)
     (hs : ∀ V, descApp h hbase hsec hab V ≫ φ.app ((Opens.map (descBase hbase hab)).obj V) =
@@ -141,14 +145,14 @@ private theorem descApp_naturality {V V' : T.Opens} (k : V' ⟶ V) :
     (descApp_naturality_comp_app h hbase hsec hab (hbase.inr_desc _ _ _)
       (descApp_app_right h hbase hsec hab) k)
 
-/-- The section maps `descApp` as a morphism of presheaves on `T`. -/
+/-- The section maps {name}`descApp` as a morphism of presheaves on {lean}`T`. -/
 private def descC : T.presheaf ⟶ (descBase hbase hab) _* Z.presheaf where
   app V := descApp h hbase hsec hab V.unop
   naturality _ _ k := descApp_naturality h hbase hsec hab k.unop
 
-/-- A point of `Z` on which the section `descApp t` is invertible maps into the locus on which
-`t` is invertible, because the same holds for `a` and `b` and every point of `Z` comes from `X`
-or `Y`. -/
+/-- A point of {lean}`Z` on which the section {name}`descApp` applied to {lean}`t` is invertible
+maps into the locus on which {lean}`t` is invertible, because the same holds for {lean}`a` and
+{lean}`b` and every point of {lean}`Z` comes from {lean}`X` or {lean}`Y`. -/
 private theorem descBase_mem_basicOpen {V : T.Opens} (t : Γ(T, V)) {z : Z}
     (hz : z ∈ Z.basicOpen (descApp h hbase hsec hab V t)) :
     descBase hbase hab z ∈ T.basicOpen t := by
@@ -167,7 +171,7 @@ private theorem isLocalHom_stalkMap (z : Z) :
   exact (T.mem_basicOpen t _ hz).1
     (descBase_mem_basicOpen h hbase hsec hab t ((Z.mem_basicOpen _ z _).2 hs))
 
-/-- The morphism of schemes `Z ⟶ T` induced by `a` and `b`. -/
+/-- The morphism of schemes $`Z \longrightarrow T` induced by {lean}`a` and {lean}`b`. -/
 private def desc : Z ⟶ T :=
   ⟨⟨⟨descBase hbase hab, descC h hbase hsec hab⟩, isLocalHom_stalkMap h hbase hsec hab⟩⟩
 
@@ -182,8 +186,8 @@ private theorem comp_desc_of_side {X' : Scheme.{u}} {φ : X' ⟶ Z} {c : X' ⟶ 
         congrArg (· ≫ _) (hs V)
     _ = c.app V := (Scheme.Hom.appLE_map _ _ _).trans (Scheme.Hom.appLE_eq_app _)
 
-/-- A morphism `m : Z ⟶ T` with `φ ≫ m = c` has, after restriction, the same section maps
-along `φ` as the glued morphism. -/
+/-- A morphism $`m : Z \longrightarrow T` with $`\varphi \gg m = c` has, after restriction, the same
+section maps along {lean}`φ` as the glued morphism. -/
 private theorem app_map_app_of_side {X' : Scheme.{u}} {φ : X' ⟶ Z} {c : X' ⟶ T}
     (hφ : φ.base ≫ descBase hbase hab = c.base)
     (hs : ∀ V, descApp h hbase hsec hab V ≫ φ.app ((Opens.map (descBase hbase hab)).obj V) =
@@ -209,7 +213,7 @@ private theorem eq_desc {m : Z ⟶ T} (hm₁ : f ≫ m = a) (hm₂ : g ≫ m = b
 
 omit hab in
 include hbase hsec in
-/-- **Recognising pushouts of schemes.** A commutative square of schemes is a pushout if its
+/-- *Recognising pushouts of schemes.* A commutative square of schemes is a pushout if its
 underlying square of topological spaces is a pushout and its section rings over every open of
 the bottom-right corner form a pullback square. -/
 theorem isPushout_of_isPushout_base : IsPushout i j f g :=

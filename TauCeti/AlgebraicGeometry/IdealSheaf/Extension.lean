@@ -10,6 +10,9 @@ public import Mathlib.AlgebraicGeometry.Morphisms.Proper
 public import TauCeti.AlgebraicGeometry.IdealSheaf.BaseChange
 
 import TauCeti.AlgebraicGeometry.Morphisms.Finite.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Schematic images of closed subschemes and restriction to opens
@@ -26,18 +29,21 @@ When the image of an open immersion contains the entire support of a closed subs
 restriction gives an isomorphic closed subscheme, extending it back recovers the original ideal
 sheaf, and restriction preserves finiteness and the rank of a finite flat closed subscheme.
 
-Taking schematic closure along any quasi-compact morphism preserves avoidance of an open subset
-of the ambient scheme (`Scheme.IdealSheafData.disjoint_support_map_iff`). Combined with the
-fact that the closure across a quasi-compact open immersion restricts back to the original
-closed subscheme (`Scheme.IdealSheafData.comap_map_of_flat_of_mono`, proved in
-`TauCeti.AlgebraicGeometry.SchemeTheoreticImage.FlatBaseChange` along any flat monomorphism
-whose composite with the subscheme inclusion is quasi-compact), this allows one to extend the
-centre of a blowup without introducing a centre on an open subset that must remain unchanged.
+Taking schematic closure along any quasi-compact morphism preserves avoidance of an open subset of
+the ambient scheme
+({forward (full := AlgebraicGeometry.Scheme.IdealSheafData.disjoint_support_map_iff)}`Scheme.IdealSheafData.disjoint_support_map_iff`).
+Combined with the fact that the closure across a quasi-compact open immersion restricts back to the
+original closed subscheme
+({name (scope := "TauCeti.AlgebraicGeometry.SchemeTheoreticImage.FlatBaseChange")}`AlgebraicGeometry.Scheme.IdealSheafData.comap_map_of_flat_of_mono`,
+proved in {module -checked}`TauCeti.AlgebraicGeometry.SchemeTheoreticImage.FlatBaseChange` along any
+flat monomorphism whose composite with the subscheme inclusion is quasi-compact), this allows one to
+extend the centre of a blowup without introducing a centre on an open subset that must remain
+unchanged.
 
 ## References
 
-* The Stacks Project, Section 29.6, *Scheme theoretic image* (tag 01R5).
-* The Stacks Project, Section 38.33, *Nagata compactification* (tag 0F41).
+* The Stacks Project, Section 29.6, _Scheme theoretic image_ (tag 01R5).
+* The Stacks Project, Section 38.33, _Nagata compactification_ (tag 0F41).
 -/
 
 public section

@@ -16,54 +16,74 @@ public import TauCeti.Topology.KrullDimension.Irreducible
 import Mathlib.AlgebraicGeometry.Morphisms.QuasiFinite
 import TauCeti.AlgebraicGeometry.IdealSheaf.Conductor.Subscheme
 import TauCeti.AlgebraicGeometry.IdealSheaf.Noetherian
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The conductor as the annihilator of the structure-sheaf cokernel
 
-For a finite morphism of schemes `f : X ⟶ Y`, let `Q = coker(𝒪_Y ⟶ f_* 𝒪_X)` be the cokernel of
-`SheafOfModules.unitToPushforwardObjUnit f.toRingCatSheafHom`. By
-`AlgebraicGeometry.Scheme.Hom.cokernelUnitToPushforwardSectionsEquiv` and
-`AlgebraicGeometry.Scheme.Hom.isFiniteType_cokernel_unitToPushforwardObjUnit`, `Q` is quasicoherent
-of finite type and its sections over every affine open `U` of `Y` identify `Γ(Y, U)`-linearly with
-`Γ(X, f ⁻¹ᵁ U) ⧸ Γ(Y, U)`.
+For a finite morphism of schemes $`f : X \longrightarrow Y`, let
+$`Q = \operatorname{coker}(\mathcal{O}_Y \longrightarrow f_* \mathcal{O}_X)` be the cokernel of
+{name}`SheafOfModules.unitToPushforwardObjUnit` applied to the ring-sheaf morphism underlying $`f`
+(f.toRingCatSheafHom). By
+{name}`AlgebraicGeometry.Scheme.Hom.cokernelUnitToPushforwardSectionsEquiv` and
+{name}`AlgebraicGeometry.Scheme.Hom.isFiniteType_cokernel_unitToPushforwardObjUnit`, $`Q` is
+quasicoherent of finite type and its sections over every affine open $`U` of $`Y` identify
+$`\Gamma(Y, U)`-linearly with $`\Gamma(X, f^{-1} U) / \Gamma(Y, U)`.
 
-Hence its annihilator ideal sheaf `Ann(Q)` is the conductor `f.conductor`
-(`annihilator_cokernel_unitToPushforwardObjUnit`), and `Q` is canonically isomorphic to the
-pushforward of its pullback to the conductor closed subscheme `V(f.conductor)`
-(`cokernelUnitToPushforwardIsoPushforward`).
+Hence its annihilator ideal sheaf $`\operatorname{Ann}(Q)` is the conductor
+{name}`AlgebraicGeometry.Scheme.Hom.conductor` of $`f`
+({forward (full := AlgebraicGeometry.Scheme.Hom.annihilator_cokernel_unitToPushforwardObjUnit)}`annihilator_cokernel_unitToPushforwardObjUnit`),
+and $`Q` is canonically isomorphic to the pushforward of its pullback to the conductor closed
+subscheme $`V(\operatorname{conductor}(f))`
+({forward (full := AlgebraicGeometry.Scheme.Hom.cokernelUnitToPushforwardIsoPushforward)}`cokernelUnitToPushforwardIsoPushforward`).
 
-Geometrically, the support of `f.conductor` is contained in the centre `f.centre` outside which `f`
-is an isomorphism (`support_conductor_subset_centre`), with equality when `f` is
-scheme-theoretically dominant (`support_conductor_eq_centre`). For a finite modification of a
-Noetherian scheme `Y` of Krull dimension at most one, possibly reducible, the support of the
-conductor contains no irreducible component of `Y`, so the conductor closed subscheme has Krull
-dimension at most zero, hence is an Artinian (and in particular affine) scheme
-(`isArtinianScheme_conductor_subscheme`); when `f` is also scheme-theoretically dominant, `f` is
-an isomorphism if and only if `Γ(Q, ⊤)` vanishes
-(`subsingleton_globalSections_cokernel_unitToPushforwardObjUnit_iff_isIso`).
+Geometrically, the support of $`\operatorname{conductor}(f)` is contained in the centre
+{name (scope := "TauCeti.AlgebraicGeometry.Morphisms.IsoLocus")}`AlgebraicGeometry.Scheme.Hom.centre`
+of $`f` outside which $`f` is an isomorphism
+({forward (full := AlgebraicGeometry.Scheme.Hom.support_conductor_subset_centre)}`support_conductor_subset_centre`),
+with equality when $`f` is scheme-theoretically dominant
+({forward (full := AlgebraicGeometry.Scheme.Hom.support_conductor_eq_centre)}`support_conductor_eq_centre`).
+For a finite modification of a Noetherian scheme $`Y` of Krull dimension at most one, possibly
+reducible, the support of the conductor contains no irreducible component of $`Y`, so the conductor
+closed subscheme has Krull dimension at most zero, hence is an Artinian (and in particular affine)
+scheme
+({forward (full := AlgebraicGeometry.Scheme.Hom.isArtinianScheme_conductor_subscheme)}`isArtinianScheme_conductor_subscheme`);
+when $`f` is also scheme-theoretically dominant, $`f` is an isomorphism if and only if
+$`\Gamma(Q, \top)` vanishes
+({forward (full := AlgebraicGeometry.Scheme.Hom.subsingleton_globalSections_cokernel_unitToPushforwardObjUnit_iff_isIso)}`subsingleton_globalSections_cokernel_unitToPushforwardObjUnit_iff_isIso`).
 
 ## Main results
 
-* `AlgebraicGeometry.Scheme.Hom.annihilator_cokernel_unitToPushforwardObjUnit`: the annihilator
-  ideal sheaf of `coker(𝒪_Y ⟶ f_* 𝒪_X)` is `f.conductor`.
-* `AlgebraicGeometry.Scheme.Hom.cokernelUnitToPushforwardIsoPushforward`: canonical presentation
-  of `coker(𝒪_Y ⟶ f_* 𝒪_X)` as a pushforward from `f.conductor.subscheme`.
-* `AlgebraicGeometry.Scheme.Hom.support_conductor_eq_centre` and
-  `AlgebraicGeometry.Scheme.Hom.conductor_eq_top_iff_isIso`: for a finite scheme-theoretically
-  dominant morphism, `supp(f.conductor) = f.centre`, and `f.conductor = ⊤ ↔ IsIso f`.
-* `AlgebraicGeometry.Scheme.Hom.isArtinianScheme_conductor_subscheme` and
-  `AlgebraicGeometry.Scheme.Hom.isFinite_conductor_subschemeι_comp`: for a finite modification in
-  dimension at most one, `f.conductor.subscheme` is Artinian, and finite over any locally Artinian
-  base over which `Y` is locally of finite type; so is its inverse image in `X`
-  (`AlgebraicGeometry.Scheme.Hom.isFinite_conductor_comap_subschemeι_comp`).
-* `Hom.subsingleton_globalSections_cokernel_unitToPushforwardObjUnit_iff_isIso`:
+* {forward}`AlgebraicGeometry.Scheme.Hom.annihilator_cokernel_unitToPushforwardObjUnit`: the
+  annihilator ideal sheaf of
+  $`\operatorname{coker}(\mathcal{O}_Y \longrightarrow f_* \mathcal{O}_X)` is
+  {name}`AlgebraicGeometry.Scheme.Hom.conductor` of $`f`.
+* {forward}`AlgebraicGeometry.Scheme.Hom.cokernelUnitToPushforwardIsoPushforward`: canonical
+  presentation of $`\operatorname{coker}(\mathcal{O}_Y \longrightarrow f_* \mathcal{O}_X)` as a
+  pushforward from {name}`AlgebraicGeometry.Scheme.IdealSheafData.subscheme` of
+  {name}`AlgebraicGeometry.Scheme.Hom.conductor` of $`f`.
+* {forward}`AlgebraicGeometry.Scheme.Hom.support_conductor_eq_centre` and
+  {forward}`AlgebraicGeometry.Scheme.Hom.conductor_eq_top_iff_isIso`: for a finite
+  scheme-theoretically dominant morphism,
+  $`\operatorname{supp}(\operatorname{conductor}(f)) = \operatorname{centre}(f)`, and
+  $`\operatorname{conductor}(f) = \top \iff \operatorname{IsIso}(f)`.
+* {forward}`AlgebraicGeometry.Scheme.Hom.isArtinianScheme_conductor_subscheme` and
+  {forward}`AlgebraicGeometry.Scheme.Hom.isFinite_conductor_subschemeι_comp`: for a finite
+  modification in dimension at most one, {name}`AlgebraicGeometry.Scheme.IdealSheafData.subscheme`
+  of {name}`AlgebraicGeometry.Scheme.Hom.conductor` of $`f` is Artinian, and finite over any locally
+  Artinian base over which $`Y` is locally of finite type; so is its inverse image in $`X`
+  ({forward}`AlgebraicGeometry.Scheme.Hom.isFinite_conductor_comap_subschemeι_comp`).
+* {forward (full := AlgebraicGeometry.Scheme.Hom.subsingleton_globalSections_cokernel_unitToPushforwardObjUnit_iff_isIso)}`Hom.subsingleton_globalSections_cokernel_unitToPushforwardObjUnit_iff_isIso`:
   for a finite scheme-theoretically dominant modification of a Noetherian scheme of dimension at
-  most one, `Subsingleton Γ(coker(𝒪_Y ⟶ f_* 𝒪_X), ⊤) ↔ IsIso f`.
+  most one,
+  $`\operatorname{Subsingleton}(\Gamma(\operatorname{coker}(\mathcal{O}_Y \longrightarrow f_* \mathcal{O}_X), \top)) \iff \operatorname{IsIso}(f)`.
 
 ## References
 
-* J.-P. Serre, *Algebraic Groups and Class Fields*, Chapter IV, §1, Proposition 1.
-* R. Hartshorne, *Algebraic Geometry*, Chapter IV, Exercise 1.8.
+* J.-P. Serre, _Algebraic Groups and Class Fields_, Chapter IV, §1, Proposition 1.
+* R. Hartshorne, _Algebraic Geometry_, Chapter IV, Exercise 1.8.
 * [Stacks Project, Definition 29.52.11](https://stacks.math.columbia.edu/tag/0AAZ).
 -/
 
@@ -80,9 +100,10 @@ namespace AlgebraicGeometry.Scheme.Hom
 
 variable {X Y : Scheme.{u}} (f : X ⟶ Y) [IsFinite f]
 
-/-- **The conductor is the annihilator of the structure-sheaf cokernel.** For a finite morphism
-`f : X ⟶ Y`, the annihilator ideal sheaf of `coker(𝒪_Y ⟶ f_* 𝒪_X)` is the conductor ideal sheaf
-`f.conductor`. -/
+/-- *The conductor is the annihilator of the structure-sheaf cokernel.* For a finite morphism
+$`f : X \longrightarrow Y`, the annihilator ideal sheaf of
+$`\operatorname{coker}(\mathcal{O}_Y \longrightarrow f_* \mathcal{O}_X)` is the conductor ideal
+sheaf {lean}`f.conductor`. -/
 @[simp]
 theorem annihilator_cokernel_unitToPushforwardObjUnit
     [(cokernel (SheafOfModules.unitToPushforwardObjUnit f.toRingCatSheafHom) :
@@ -99,9 +120,10 @@ theorem annihilator_cokernel_unitToPushforwardObjUnit
     TauCeti.Algebra.conductor_eq_annihilator]
   exact (f.cokernelUnitToPushforwardSectionsEquiv U.property).annihilator_eq
 
-/-- If `i : Z ⟶ Y` is a closed immersion whose ideal sheaf is contained in `f.conductor`, then the
-adjunction unit on `coker(𝒪_Y ⟶ f_* 𝒪_X)` is an isomorphism, presenting the cokernel as a
-pushforward from `Z`. -/
+/-- If $`i : Z \longrightarrow Y` is a closed immersion whose ideal sheaf is contained in
+{lean}`f.conductor`, then the adjunction unit on
+$`\operatorname{coker}(\mathcal{O}_Y \longrightarrow f_* \mathcal{O}_X)` is an isomorphism,
+presenting the cokernel as a pushforward from {lean}`Z`. -/
 theorem isIso_unit_app_cokernel_unitToPushforwardObjUnit_of_ker_le_conductor
     {Z : Scheme.{u}} (i : Z ⟶ Y) [IsClosedImmersion i] (hi : i.ker ≤ f.conductor) :
     IsIso ((Scheme.Modules.pullbackPushforwardAdjunction i).unit.app
@@ -117,17 +139,18 @@ theorem isIso_unit_app_cokernel_unitToPushforwardObjUnit_of_ker_le_conductor
     f.annihilator_cokernel_unitToPushforwardObjUnit]
   exact Scheme.IdealSheafData.le_def.mp hi U
 
-/-- The adjunction unit on `coker(𝒪_Y ⟶ f_* 𝒪_X)` for the conductor closed subscheme is an
-isomorphism. -/
+/-- The adjunction unit on $`\operatorname{coker}(\mathcal{O}_Y \longrightarrow f_* \mathcal{O}_X)`
+for the conductor closed subscheme is an isomorphism. -/
 instance isIso_unit_app_cokernel_unitToPushforwardObjUnit_conductor_subschemeι :
     IsIso ((Scheme.Modules.pullbackPushforwardAdjunction f.conductor.subschemeι).unit.app
       (cokernel (SheafOfModules.unitToPushforwardObjUnit f.toRingCatSheafHom))) :=
   f.isIso_unit_app_cokernel_unitToPushforwardObjUnit_of_ker_le_conductor f.conductor.subschemeι
     f.conductor.ker_subschemeι.le
 
-/-- **Scheme-theoretic support on the conductor.** For a finite morphism `f : X ⟶ Y`, the cokernel
-`coker(𝒪_Y ⟶ f_* 𝒪_X)` is canonically isomorphic to the pushforward of its pullback to the
-conductor closed subscheme `V(f.conductor)`. -/
+/-- *Scheme-theoretic support on the conductor.* For a finite morphism $`f : X \longrightarrow Y`,
+the cokernel $`\operatorname{coker}(\mathcal{O}_Y \longrightarrow f_* \mathcal{O}_X)` is canonically
+isomorphic to the pushforward of its pullback to the conductor closed subscheme
+$`V(\operatorname{conductor}(f))`. -/
 def cokernelUnitToPushforwardIsoPushforward :
     (cokernel (SheafOfModules.unitToPushforwardObjUnit f.toRingCatSheafHom) : Y.Modules) ≅
       (Scheme.Modules.pushforward f.conductor.subschemeι).obj
@@ -136,8 +159,8 @@ def cokernelUnitToPushforwardIsoPushforward :
   asIso ((Scheme.Modules.pullbackPushforwardAdjunction f.conductor.subschemeι).unit.app
     (cokernel (SheafOfModules.unitToPushforwardObjUnit f.toRingCatSheafHom)))
 
-/-- The forward map of `cokernelUnitToPushforwardIsoPushforward` is the unit of the
-pullback-pushforward adjunction along `f.conductor.subschemeι`. -/
+/-- The forward map of {name}`cokernelUnitToPushforwardIsoPushforward` is the unit of the
+pullback-pushforward adjunction along {lean}`f.conductor.subschemeι`. -/
 @[simp]
 theorem cokernelUnitToPushforwardIsoPushforward_hom :
     f.cokernelUnitToPushforwardIsoPushforward.hom =
@@ -158,16 +181,17 @@ theorem support_conductor_subset_centre : (f.conductor.support : Set Y) ⊆ f.ce
   exact f.notMem_support_conductor_iff.mpr
     ⟨⟨V, hV⟩, hyV, (ConcreteCategory.bijective_of_isIso (f.app V)).surjective⟩ hy
 
-/-- Over any open `U` where `f` restricts to an isomorphism, no point lies in the support of the
-conductor of `f`. -/
+/-- Over any open {lean}`U` where {lean}`f` restricts to an isomorphism, no point lies in the
+support of the conductor of {lean}`f`. -/
 theorem notMem_support_conductor_of_isIso_morphismRestrict {U : Y.Opens} [IsIso (f ∣_ U)]
     {y : Y} (hy : y ∈ U) : y ∉ f.conductor.support := fun hyc ↦
   (f.mem_centre_iff.mp (f.support_conductor_subset_centre hyc)) U hy inferInstance
 
-/-- **The support of the conductor is the centre.** For a finite scheme-theoretically dominant
-morphism `f : X ⟶ Y`, the support of `f.conductor` is precisely `f.centre`, the set of points over
-which `f` fails to be an isomorphism: over an affine open `V`, the pullback `Γ(Y, V) → Γ(X, f⁻¹ V)`
-is already injective, so it is surjective if and only if `f ∣_ V` is an isomorphism. -/
+/-- *The support of the conductor is the centre.* For a finite scheme-theoretically dominant
+morphism $`f : X \longrightarrow Y`, the support of {lean}`f.conductor` is precisely
+{lean}`f.centre`, the set of points over which {lean}`f` fails to be an isomorphism: over an affine
+open $`V`, the pullback $`\Gamma(Y, V) \to \Gamma(X, f^{-1} V)` is already injective, so it is
+surjective if and only if {forward_lean}`f ∣_ V` is an isomorphism. -/
 theorem support_conductor_eq_centre [IsSchemeTheoreticallyDominant f] :
     (f.conductor.support : Set Y) = f.centre := by
   refine Set.Subset.antisymm f.support_conductor_subset_centre fun y hyc ↦ ?_
@@ -178,7 +202,7 @@ theorem support_conductor_eq_centre [IsSchemeTheoreticallyDominant f] :
   have : IsIso (f ∣_ V.val) := (isIso_morphismRestrict_iff_isIso_app f V.property).mpr inferInstance
   exact (f.mem_centre_iff.mp hyc) V.val hyV inferInstance
 
-/-- **The conductor detects isomorphisms among finite scheme-theoretically dominant morphisms.**
+/-- *The conductor detects isomorphisms among finite scheme-theoretically dominant morphisms.*
 A finite scheme-theoretically dominant morphism is an isomorphism if and only if its conductor is
 the unit ideal sheaf. -/
 theorem conductor_eq_top_iff_isIso [IsSchemeTheoreticallyDominant f] :
@@ -187,11 +211,12 @@ theorem conductor_eq_top_iff_isIso [IsSchemeTheoreticallyDominant f] :
   rw [← f.centre_eq_empty_iff, ← f.support_conductor_eq_centre, h]
   simp
 
-/-- For a finite morphism `f : X ⟶ Y` such that no irreducible component of `Y` lies in
-the support of the conductor,
-`topologicalKrullDim f.conductor.subscheme + 1 ≤ topologicalKrullDim Y`. The hypothesis holds when
-`Y` is locally Noetherian (`not_subset_support_conductor_of_isLocallyNoetherian`) or irreducible
-(`not_subset_support_conductor_of_irreducibleSpace`). -/
+/-- For a finite morphism $`f : X \longrightarrow Y` such that no irreducible component of {lean}`Y`
+lies in the support of the conductor,
+{lean}`topologicalKrullDim f.conductor.subscheme + 1 ≤ topologicalKrullDim Y`. The hypothesis holds
+when {lean}`Y` is locally Noetherian
+({forward}`not_subset_support_conductor_of_isLocallyNoetherian`) or irreducible
+({forward}`not_subset_support_conductor_of_irreducibleSpace`). -/
 theorem topologicalKrullDim_conductor_subscheme_add_one_le
     (hC : ∀ C ∈ irreducibleComponents Y, ¬C ⊆ f.conductor.support) :
     topologicalKrullDim f.conductor.subscheme + 1 ≤ topologicalKrullDim Y := by
@@ -223,9 +248,9 @@ theorem support_conductor_ne_top_of_isModification [Nonempty Y] : f.conductor.su
   intro htop
   exact f.notMem_support_conductor_of_isIso_morphismRestrict hy (htop ▸ trivial)
 
-/-- For a finite modification of a locally Noetherian scheme `Y`, no irreducible component of `Y`
-lies in the support of the conductor: its generic point lies in every dense open of `Y`, in
-particular in one over which `f` is an isomorphism. -/
+/-- For a finite modification of a locally Noetherian scheme {lean}`Y`, no irreducible component of
+{lean}`Y` lies in the support of the conductor: its generic point lies in every dense open of
+{lean}`Y`, in particular in one over which {lean}`f` is an isomorphism. -/
 theorem not_subset_support_conductor_of_isLocallyNoetherian [IsLocallyNoetherian Y] {C : Set Y}
     (hC : C ∈ irreducibleComponents Y) : ¬C ⊆ f.conductor.support := fun hCsub ↦ by
   obtain ⟨U, hU, -, _⟩ := IsModification.exists_isIso_morphismRestrict (f := f)
@@ -235,8 +260,8 @@ theorem not_subset_support_conductor_of_isLocallyNoetherian [IsLocallyNoetherian
   exact f.notMem_support_conductor_of_isIso_morphismRestrict hηU
     (hCsub (genericPoints.isGenericPoint_ofComponent C').mem)
 
-/-- For a finite modification of an irreducible scheme `Y`, the only irreducible component of `Y`,
-the whole space, does not lie in the support of the conductor. -/
+/-- For a finite modification of an irreducible scheme {lean}`Y`, the only irreducible component of
+{lean}`Y`, the whole space, does not lie in the support of the conductor. -/
 theorem not_subset_support_conductor_of_irreducibleSpace [IrreducibleSpace Y] {C : Set Y}
     (hC : C ∈ irreducibleComponents Y) : ¬C ⊆ f.conductor.support := fun hCsub ↦ by
   rw [irreducibleComponents_eq_singleton, Set.mem_singleton_iff] at hC
@@ -253,7 +278,7 @@ theorem isLocallyArtinian_conductor_subscheme [IsLocallyNoetherian Y]
   .of_topologicalKrullDim_le_zero <| f.topologicalKrullDim_conductor_subscheme_le_zero
     (fun _ ↦ f.not_subset_support_conductor_of_isLocallyNoetherian) hY
 
-/-- **The conductor closed subscheme on a one-dimensional scheme is Artinian.** For a finite
+/-- *The conductor closed subscheme on a one-dimensional scheme is Artinian.* For a finite
 modification of a Noetherian scheme of Krull dimension at most one, the conductor closed subscheme
 is an Artinian scheme (and therefore finite, discrete, and affine). -/
 theorem isArtinianScheme_conductor_subscheme [IsNoetherian Y]
@@ -264,9 +289,10 @@ theorem isArtinianScheme_conductor_subscheme [IsNoetherian Y]
     QuasiCompact.compactSpace_of_compactSpace f.conductor.subschemeι
   {}
 
-/-- If `Y` is a Noetherian scheme of dimension at most one and `g : Y ⟶ S` is locally of finite
-type over a locally Artinian base `S` (such as `Spec k` for a field `k`), then for any finite
-modification `f : X ⟶ Y` the conductor closed subscheme of `f` is finite over `S`. -/
+/-- If {lean}`Y` is a Noetherian scheme of dimension at most one and $`g : Y \longrightarrow S` is
+locally of finite type over a locally Artinian base {lean}`S` (such as $`\operatorname{Spec} k` for
+a field $`k`), then for any finite modification $`f : X \longrightarrow Y` the conductor closed
+subscheme of {lean}`f` is finite over {lean}`S`. -/
 theorem isFinite_conductor_subschemeι_comp [IsNoetherian Y]
     (hY : topologicalKrullDim Y ≤ 1) {S : Scheme.{u}} [IsLocallyArtinian S] (g : Y ⟶ S)
     [LocallyOfFiniteType g] :
@@ -277,11 +303,12 @@ theorem isFinite_conductor_subschemeι_comp [IsNoetherian Y]
       fun _ ↦ Set.toFinite _
   exact .of_locallyQuasiFinite _
 
-/-- If `Y` is a Noetherian scheme of dimension at most one and `g : Y ⟶ S` is locally of finite
-type over a locally Artinian base `S` (such as `Spec k` for a field `k`), then for any finite
-modification `f : X ⟶ Y` the inverse image in `X` of the conductor closed subscheme of `f` is
-finite over `S`, being finite over the conductor closed subscheme
-(`AlgebraicGeometry.Scheme.Hom.isFinite_conductor_subschemeι_comp`). -/
+/-- If {lean}`Y` is a Noetherian scheme of dimension at most one and $`g : Y \longrightarrow S` is
+locally of finite type over a locally Artinian base {lean}`S` (such as $`\operatorname{Spec} k` for
+a field $`k`), then for any finite modification $`f : X \longrightarrow Y` the inverse image in
+{lean}`X` of the conductor closed subscheme of {lean}`f` is finite over {lean}`S`, being finite over
+the conductor closed subscheme
+({name}`AlgebraicGeometry.Scheme.Hom.isFinite_conductor_subschemeι_comp`). -/
 theorem isFinite_conductor_comap_subschemeι_comp [IsNoetherian Y]
     (hY : topologicalKrullDim Y ≤ 1) {S : Scheme.{u}} [IsLocallyArtinian S] (g : Y ⟶ S)
     [LocallyOfFiniteType g] :
@@ -290,11 +317,12 @@ theorem isFinite_conductor_comap_subschemeι_comp [IsNoetherian Y]
   rw [← Category.assoc, ← f.conductorSubschemeMap_subschemeι, Category.assoc]
   infer_instance
 
-/-- **Vanishing of the global conductor-cokernel sections detects isomorphisms.** Let `f : X ⟶ Y`
-be a finite scheme-theoretically dominant modification of a Noetherian scheme `Y` of Krull
-dimension at most one. Because `coker(𝒪_Y ⟶ f_* 𝒪_X)` is pushed forward from the
-affine Artinian scheme `V(f.conductor)`, its global sections vanish if and only if `f` is an
-isomorphism. -/
+/-- *Vanishing of the global conductor-cokernel sections detects isomorphisms.* Let
+$`f : X \longrightarrow Y` be a finite scheme-theoretically dominant modification of a Noetherian
+scheme {lean}`Y` of Krull dimension at most one. Because
+$`\operatorname{coker}(\mathcal{O}_Y \longrightarrow f_* \mathcal{O}_X)` is pushed forward from the
+affine Artinian scheme $`V(\operatorname{conductor}(f))`, its global sections vanish if and only if
+{lean}`f` is an isomorphism. -/
 theorem subsingleton_globalSections_cokernel_unitToPushforwardObjUnit_iff_isIso
     [IsSchemeTheoreticallyDominant f] [IsNoetherian Y] (hY : topologicalKrullDim Y ≤ 1) :
     Subsingleton Γ(cokernel (SheafOfModules.unitToPushforwardObjUnit f.toRingCatSheafHom), ⊤) ↔

@@ -8,25 +8,30 @@ module
 public import TauCeti.Algebra.Category.ModuleCat.Sheaf.TensorProduct.Presentation
 public import TauCeti.AlgebraicGeometry.LineBundle.GlobalGeneration.Basic
 public import TauCeti.AlgebraicGeometry.LineBundle.TensorProduct
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Global generation of tensor products and tensor powers
 
 The tensor product of two globally generated line bundles is globally generated, and so is every
-tensor power `L^{⊗n}` of a globally generated line bundle `L`. These closure properties apply to
-`InvertibleSheaf.tensorProduct` and `TauCeti.tensorPow` and support the study of global
-generation of ample twists `L^{⊗n} ⊗ K`.
+tensor power $`L^{\otimes n}` of a globally generated line bundle $`L`. These closure properties
+apply to
+{name (full := TauCeti.AlgebraicGeometry.InvertibleSheaf.tensorProduct)}`InvertibleSheaf.tensorProduct`
+and {name}`TauCeti.tensorPow` and support the study of global generation of ample twists
+$`L^{\otimes n} \otimes K`.
 
 ## Main results
 
-* `TauCeti.AlgebraicGeometry.InvertibleSheaf.IsGloballyGenerated.tensorProduct`: `L ⊗ K` is
-  globally generated when `L` and `K` are;
-* `TauCeti.AlgebraicGeometry.InvertibleSheaf.IsGloballyGenerated.tensorPow`: `L^{⊗n}` is globally
-  generated when `L` is.
+* {forward}`TauCeti.AlgebraicGeometry.InvertibleSheaf.IsGloballyGenerated.tensorProduct`:
+  $`L \otimes K` is globally generated when $`L` and $`K` are;
+* {forward}`TauCeti.AlgebraicGeometry.InvertibleSheaf.IsGloballyGenerated.tensorPow`:
+  $`L^{\otimes n}` is globally generated when $`L` is.
 
 ## References
 
-* R. Hartshorne, *Algebraic Geometry*, Chapter II, Section 7.
+* R. Hartshorne, _Algebraic Geometry_, Chapter II, Section 7.
 -/
 
 public section

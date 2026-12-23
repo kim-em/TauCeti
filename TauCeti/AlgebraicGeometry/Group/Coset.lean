@@ -10,41 +10,48 @@ public import TauCeti.AlgebraicGeometry.Group.Cartier
 public import TauCeti.AlgebraicGeometry.Morphisms.Smooth.GeometricallyReduced
 public import TauCeti.CategoryTheory.Monoidal.Cartesian.Grp.OfCoset
 public import TauCeti.RingTheory.FiniteType.PointSeparation
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Cartier's theorem for cosets in a group scheme
 
-Let `A` be a group scheme over a ring `V`, and `Spec S ⟶ A` a monomorphism over `V`, with `S` of
-finite type over `V`, whose image is stable under `(x, y, z) ↦ x * y⁻¹ * z` on `T`-points for every
-scheme `T` over `V`. After a base change where `Spec S` has a point, it is a coset of a subgroup
-scheme, in the sense of the functor of points. Let `K` be a field of characteristic zero over `V`.
+Let $`A` be a group scheme over a ring $`V`, and $`\operatorname{Spec} S \longrightarrow A` a
+monomorphism over $`V`, with $`S` of finite type over $`V`, whose image is stable under
+$`(x, y, z) \mapsto x \cdot y^{-1} \cdot z` on $`T`-points for every scheme $`T` over $`V`. After a
+base change where $`\operatorname{Spec} S` has a point, it is a coset of a subgroup scheme, in the
+sense of the functor of points. Let $`K` be a field of characteristic zero over $`V`.
 
-The base change of `Spec S` to `K` is smooth over `K`. Over an algebraic closure `L` of `K`, the
-base change is empty or has an `L`-point; a point turns it into a group scheme over `L`
-(`CategoryTheory.Adjunction.grpObjOfPointedCoset`), which is smooth by Cartier's theorem
-(`TauCeti.AlgebraicGeometry.smooth_of_grpObj_of_charZero`); and smoothness descends from `L` to
-`K`. So `K ⊗[V] S` is reduced. For `K` algebraically closed, a reduced algebra of finite type over
-`K` is separated by its `K`-points; so if moreover `S` is flat over `V` and `V ⟶ K` is injective,
-then `S` embeds in `K ⊗[V] S`, and every nonzero element of `S` is nonzero at some `V`-algebra map
-`S ⟶ K`.
+The base change of $`\operatorname{Spec} S` to $`K` is smooth over $`K`. Over an algebraic closure
+$`L` of $`K`, the base change is empty or has an $`L`-point; a point turns it into a group scheme
+over $`L` ({name}`CategoryTheory.Adjunction.grpObjOfPointedCoset`), which is smooth by Cartier's
+theorem ({name}`TauCeti.AlgebraicGeometry.smooth_of_grpObj_of_charZero`); and smoothness descends
+from $`L` to $`K`. So $`K \otimes_{V} S` is reduced. For $`K` algebraically closed, a reduced
+algebra of finite type over $`K` is separated by its $`K`-points; so if moreover $`S` is flat over
+$`V` and $`V \longrightarrow K` is injective, then $`S` embeds in $`K \otimes_{V} S`, and every
+nonzero element of $`S` is nonzero at some $`V`-algebra map $`S \longrightarrow K`.
 
 ## Main results
 
-* `TauCeti.AlgebraicGeometry.smooth_pullback_snd_of_coset`: the base change of `Spec S` to a field
-  `K` of characteristic zero is smooth over `K`.
-* `TauCeti.AlgebraicGeometry.isReduced_tensorProduct_of_coset`: `K ⊗[V] S` is reduced.
-* `TauCeti.AlgebraicGeometry.exists_algHom_apply_ne_zero_of_coset`: for `S` flat over `V ⊆ K` and
-  `K` algebraically closed, every nonzero element of `S` is nonzero at a `V`-algebra map `S ⟶ K`.
+* {forward}`TauCeti.AlgebraicGeometry.smooth_pullback_snd_of_coset`: the base change of
+  $`\operatorname{Spec} S` to a field $`K` of characteristic zero is smooth over $`K`.
+* {forward}`TauCeti.AlgebraicGeometry.isReduced_tensorProduct_of_coset`: $`K \otimes_{V} S` is
+  reduced.
+* {forward}`TauCeti.AlgebraicGeometry.exists_algHom_apply_ne_zero_of_coset`: for $`S` flat over
+  $`V \subseteq K` and $`K` algebraically closed, every nonzero element of $`S` is nonzero at a
+  $`V`-algebra map $`S \longrightarrow K`.
 
 ## References
 
-* P. Cartier, *Groupes algébriques et groupes formels*, Colloque sur la théorie des groupes
+* P. Cartier, _Groupes algébriques et groupes formels_, Colloque sur la théorie des groupes
   algébriques (Bruxelles, 1962), pp. 87–111, for the theorem that group schemes of finite type
   over a field of characteristic zero are smooth.
-* Compare `New.Variety.cartier` (`Lib/Shimura/CongruenceRelation/KernelReduction`, in the folder
-  `grh` of https://github.com/lsernau/grh-lean, commit 72fead102f663d5c7a407964a13dc0cf9d977207,
-  Apache 2.0, Copyright 2026 Anthropic, PBC), cited for Cartier's theorem for finite flat schemes
-  with a monomorphism to a group scheme whose image is stable under `x − y + z`.
+* Compare the external lemma New.Variety.cartier (file
+  Lib/Shimura/CongruenceRelation/KernelReduction, in the folder grh of
+  https://github.com/lsernau/grh-lean, commit 72fead102f663d5c7a407964a13dc0cf9d977207, Apache 2.0,
+  Copyright 2026 Anthropic, PBC), cited for Cartier's theorem for finite flat schemes with a
+  monomorphism to a group scheme whose image is stable under $`x - y + z`.
 -/
 
 public section
@@ -60,10 +67,12 @@ variable {V K S : Type u} [CommRing V] [Field K] [CharZero K] [Algebra V K] [Com
   [Algebra V S] [Algebra.FiniteType V S] {A : Over (Spec (.of V))} [GrpObj A]
   {i : Over.mk (Spec.map (CommRingCat.ofHom (algebraMap V S))) ⟶ A} [Mono i]
 
-/-- **A coset in a group scheme is smooth in characteristic zero.** Let `Spec S ⟶ A` be a
-monomorphism over `V` to a group scheme, with `S` of finite type, whose image is stable under
-`(x, y, z) ↦ x * y⁻¹ * z` on `T`-points for every scheme `T` over `V`. For every field `K` of
-characteristic zero over `V`, the base change of `Spec S` to `K` is smooth over `K`. -/
+/-- *A coset in a group scheme is smooth in characteristic zero.* Let
+$`\operatorname{Spec} S \longrightarrow A` be a monomorphism over {lean}`V` to a group scheme, with
+{lean}`S` of finite type, whose image is stable under $`(x, y, z) \mapsto x \cdot y^{-1} \cdot z` on
+$`T`-points for every scheme $`T` over {lean}`V`. For every field {lean}`K` of characteristic zero
+over {lean}`V`, the base change of $`\operatorname{Spec} S` to {lean}`K` is smooth over {lean}`K`.
+-/
 theorem smooth_pullback_snd_of_coset
     (hi : ∀ ⦃T : Over (Spec (.of V))⦄
       (x y z : T ⟶ Over.mk (Spec.map (CommRingCat.ofHom (algebraMap V S)))),
@@ -114,9 +123,10 @@ theorem smooth_pullback_snd_of_coset
   rw [← pullbackLeftPullbackSndIso_hom_snd]
   infer_instance
 
-/-- Let `Spec S ⟶ A` be a monomorphism over `V` to a group scheme, with `S` of finite type, whose
-image is stable under `(x, y, z) ↦ x * y⁻¹ * z` on `T`-points for every scheme `T` over `V`. For
-every field `K` of characteristic zero over `V`, `K ⊗[V] S` is reduced. -/
+/-- Let $`\operatorname{Spec} S \longrightarrow A` be a monomorphism over {lean}`V` to a group
+scheme, with {lean}`S` of finite type, whose image is stable under
+$`(x, y, z) \mapsto x \cdot y^{-1} \cdot z` on $`T`-points for every scheme $`T` over {lean}`V`. For
+every field {lean}`K` of characteristic zero over {lean}`V`, $`K \otimes_{V} S` is reduced. -/
 theorem isReduced_tensorProduct_of_coset
     (hi : ∀ ⦃T : Over (Spec (.of V))⦄
       (x y z : T ⟶ Over.mk (Spec.map (CommRingCat.ofHom (algebraMap V S)))),
@@ -136,11 +146,12 @@ theorem isReduced_tensorProduct_of_coset
 
 variable [IsAlgClosed K]
 
-/-- **Cartier's theorem for cosets.** Let `V` be a subring of an algebraically closed field `K` of
-characteristic zero, `S` a flat `V`-algebra of finite type, and `Spec S ⟶ A` a monomorphism over
-`V` to a group scheme whose image is stable under `(x, y, z) ↦ x * y⁻¹ * z` on `T`-points for every
-scheme `T` over `V`. Then every nonzero element of `S` is nonzero at some `V`-algebra map
-`S ⟶ K`. -/
+/-- *Cartier's theorem for cosets.* Let {lean}`V` be a subring of an algebraically closed field
+{lean}`K` of characteristic zero, {lean}`S` a flat {lean}`V`-algebra of finite type, and
+$`\operatorname{Spec} S \longrightarrow A` a monomorphism over {lean}`V` to a group scheme whose
+image is stable under $`(x, y, z) \mapsto x \cdot y^{-1} \cdot z` on $`T`-points for every scheme
+$`T` over {lean}`V`. Then every nonzero element of {lean}`S` is nonzero at some {lean}`V`-algebra
+map $`S \longrightarrow K`. -/
 theorem exists_algHom_apply_ne_zero_of_coset [Module.Flat V S] [FaithfulSMul V K]
     (hi : ∀ ⦃T : Over (Spec (.of V))⦄
       (x y z : T ⟶ Over.mk (Spec.map (CommRingCat.ofHom (algebraMap V S)))),

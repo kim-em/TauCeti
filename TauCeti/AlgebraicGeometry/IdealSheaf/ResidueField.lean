@@ -13,17 +13,21 @@ import TauCeti.AlgebraicGeometry.IdealSheaf.Comap
 import TauCeti.AlgebraicGeometry.IdealSheaf.Reduced
 import TauCeti.AlgebraicGeometry.IdealSheaf.VanishingIdeal
 import TauCeti.AlgebraicGeometry.ResidueField
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Ideal sheaves of residue-field points
 
-The scheme-theoretic image of a residue-field point is its reduced closure. For a closed point
-this gives the ideal of a reduced point, and its pullback along a closed subscheme containing
-the point is the corresponding residue-field ideal on that subscheme. For a closed point,
-containment in a power of its ideal can be checked at its stalk
-(`IdealSheafData.le_vanishingIdeal_closure_singleton_pow_iff`).
+The scheme-theoretic image of a residue-field point is its reduced closure. For a closed point this
+gives the ideal of a reduced point, and its pullback along a closed subscheme containing the point
+is the corresponding residue-field ideal on that subscheme. For a closed point, containment in a
+power of its ideal can be checked at its stalk
+({forward (full := AlgebraicGeometry.Scheme.IdealSheafData.le_vanishingIdeal_closure_singleton_pow_iff)}`IdealSheafData.le_vanishingIdeal_closure_singleton_pow_iff`).
 
-Adapted from [QPainleve, IdealSheaf/ResidueField](https://github.com/q-painleve-lean/QPainleve/blob/fbf24d0498f093cb364f38006b99a5182db89c71/QPainleve/AlgebraicGeometry/IdealSheaf/ResidueField.lean)
+Adapted from [QPainleve,
+IdealSheaf/ResidueField](https://github.com/q-painleve-lean/QPainleve/blob/fbf24d0498f093cb364f38006b99a5182db89c71/QPainleve/AlgebraicGeometry/IdealSheaf/ResidueField.lean)
 (Apache-2.0).
 -/
 
@@ -94,8 +98,9 @@ theorem exists_maximalIdeal_pow_le_stalkIdeal_of_support_subset_singleton
     I.map_radical_ideal_germ ⟨U, hU⟩ p hpU, ← I.stalkIdeal_eq_map ⟨U, hU⟩ p hpU] at h
   exact Ideal.exists_pow_le_of_le_radical_of_fg h (IsNoetherian.noetherian _)
 
-/-- For a closed point `x`, an ideal sheaf lies in the `r`th power of the ideal sheaf of `x`
-exactly when its stalk ideal at `x` lies in the `r`th power of the maximal ideal of `𝒪_{X,x}`. -/
+/-- For a closed point {lean}`x`, an ideal sheaf lies in the {lean}`r`th power of the ideal sheaf of
+{lean}`x` exactly when its stalk ideal at {lean}`x` lies in the {lean}`r`th power of the maximal
+ideal of $`\mathcal{O}_{X,x}`. -/
 theorem le_vanishingIdeal_closure_singleton_pow_iff {x : X} (hx : IsClosed ({x} : Set X))
     {I : X.IdealSheafData} {r : ℕ} :
     I ≤ vanishingIdeal ⟨closure {x}, isClosed_closure⟩ ^ r ↔

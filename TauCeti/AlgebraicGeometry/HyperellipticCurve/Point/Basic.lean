@@ -7,16 +7,26 @@ module
 
 public import TauCeti.AlgebraicGeometry.HyperellipticCurve.Model
 import Mathlib.Tactic.Ring
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Affine points on a hyperelliptic model
 
-For a Weierstrass `Model` over a commutative ring, `Model.AffinePoint` consists of the
-solutions of `y² + h(x) y = f(x)`. The map `Model.AffinePoint.involution` fixes the
-x-coordinate (`Model.AffinePoint.involution_x`) and sends `y` to `-h(x) - y`
-(`Model.AffinePoint.involution_y`). Applying it twice gives back the original point
-(`Model.AffinePoint.involution_involution`), so the map is involutive
-(`Model.AffinePoint.involution_involutive`).
+For a Weierstrass {forward_lean (ns := TauCeti.HyperellipticCurve.Model.AffinePoint)}`Model` over a
+commutative ring,
+{forward (full := TauCeti.HyperellipticCurve.Model.AffinePoint)}`Model.AffinePoint` consists of the
+solutions of $`y^2 + h(x) y = f(x)`. The map
+{forward (full := TauCeti.HyperellipticCurve.Model.AffinePoint.involution)}`Model.AffinePoint.involution`
+fixes the x-coordinate
+({forward (full := TauCeti.HyperellipticCurve.Model.AffinePoint.involution_x)}`Model.AffinePoint.involution_x`)
+and sends {forward (full := TauCeti.HyperellipticCurve.Model.AffinePoint.y)}`y` to $`-h(x) - y`
+({forward (full := TauCeti.HyperellipticCurve.Model.AffinePoint.involution_y)}`Model.AffinePoint.involution_y`).
+Applying it twice gives back the original point
+({forward (full := TauCeti.HyperellipticCurve.Model.AffinePoint.involution_involution)}`Model.AffinePoint.involution_involution`),
+so the map is involutive
+({forward (full := TauCeti.HyperellipticCurve.Model.AffinePoint.involution_involutive)}`Model.AffinePoint.involution_involutive`).
 -/
 
 public section
@@ -25,31 +35,31 @@ namespace TauCeti.HyperellipticCurve.Model
 
 variable {R : Type*} [CommRing R] {g : ℕ}
 
-/-- An affine point of `W` is a pair of coordinates satisfying `y² + h(x) y = f(x)`. -/
+/-- An affine point of {lean}`W` is a pair of coordinates satisfying $`y^2 + h(x) y = f(x)`. -/
 @[ext]
 structure AffinePoint (W : Model R g) where
-  /-- The `x`-coordinate. -/
+  /-- The {forward (full := TauCeti.HyperellipticCurve.Model.AffinePoint.x)}`x`-coordinate. -/
   x : R
-  /-- The `y`-coordinate. -/
+  /-- The {forward (full := TauCeti.HyperellipticCurve.Model.AffinePoint.y)}`y`-coordinate. -/
   y : R
-  /-- The Weierstrass equation at `(x, y)`. -/
+  /-- The Weierstrass equation at $`(x, y)`. -/
   equation : y ^ 2 + W.h.eval x * y = W.f.eval x
 
 namespace AffinePoint
 
 variable {W : Model R g}
 
-/-- The hyperelliptic involution sends the affine point `(x, y)` to `(x, -h(x) - y)`. -/
+/-- The hyperelliptic involution sends the affine point $`(x, y)` to $`(x, -h(x) - y)`. -/
 def involution (P : W.AffinePoint) : W.AffinePoint where
   x := P.x
   y := -W.h.eval P.x - P.y
   equation := Eq.trans (by ring1) P.equation
 
-/-- The hyperelliptic involution fixes the `x`-coordinate. -/
+/-- The hyperelliptic involution fixes the {name}`x`-coordinate. -/
 @[simp] theorem involution_x (P : W.AffinePoint) : P.involution.x = P.x := by
   rw [involution]
 
-/-- The `y`-coordinate of the image under the hyperelliptic involution is `-h(x) - y`. -/
+/-- The {name}`y`-coordinate of the image under the hyperelliptic involution is $`-h(x) - y`. -/
 @[simp] theorem involution_y (P : W.AffinePoint) : P.involution.y = -W.h.eval P.x - P.y := by
   rw [involution]
 
@@ -59,7 +69,7 @@ def involution (P : W.AffinePoint) : W.AffinePoint where
   · rw [involution_x, involution_x]
   · simp only [involution_y, involution_x, sub_sub_cancel]
 
-/-- The hyperelliptic involution is an involutive function on the affine points of `W`. -/
+/-- The hyperelliptic involution is an involutive function on the affine points of {lean}`W`. -/
 theorem involution_involutive : Function.Involutive (involution (W := W)) :=
   involution_involution
 

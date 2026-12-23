@@ -10,34 +10,42 @@ public import Mathlib.AlgebraicGeometry.Noetherian
 public import Mathlib.AlgebraicGeometry.Morphisms.ClosedImmersion
 public import Mathlib.Topology.LocallyConstant.Basic
 public import TauCeti.Topology.ContinuousMap.Sigma
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The summands of a coproduct of schemes
 
-For a family of schemes `X : σ → Scheme` indexed by a type that is small relative to the universe
-of the schemes, Mathlib constructs the coproduct `∐ X`, whose coprojections
-`Sigma.ι X i : X i ⟶ ∐ X` are open immersions that cover `∐ X` (`AlgebraicGeometry.sigmaOpenCover`)
-and are disjoint (`AlgebraicGeometry.sigmaι_eq_iff`). This file records the point-set consequences
-used to work one summand at a time:
+For a family of schemes $`X : \sigma \to \operatorname{Scheme}` indexed by a type that is small
+relative to the universe of the schemes, Mathlib constructs the coproduct $`\coprod X`, whose
+coprojections {name (full := CategoryTheory.Limits.Sigma.ι)}`Sigma.ι` applied to $`X` and $`i`, a
+morphism $`X(i) \longrightarrow \coprod X` are open immersions that cover $`\coprod X`
+({name}`AlgebraicGeometry.sigmaOpenCover`) and are disjoint
+({name}`AlgebraicGeometry.sigmaι_eq_iff`). This file records the point-set consequences used to work
+one summand at a time:
 
-* `TauCeti.AlgebraicGeometry.sigmaι_jointly_surjective`: every point of `∐ X` lies in some summand;
-* `TauCeti.AlgebraicGeometry.sigmaι_apply_mem_range_sigmaι_iff`: the point `Sigma.ι X i x` lies in
-  the summand `X j` only for `j = i`;
-* `TauCeti.AlgebraicGeometry.isClopen_range_sigmaι`: each summand is open and closed, so each
-  coprojection is a closed immersion (`TauCeti.AlgebraicGeometry.isClosedImmersion_sigmaι`), and
-  so are the inclusions of the two summands of a binary coproduct
-  (`TauCeti.AlgebraicGeometry.isClosedImmersion_coprodInl`,
-  `TauCeti.AlgebraicGeometry.isClosedImmersion_coprodInr`);
-* `TauCeti.AlgebraicGeometry.sigmaIndex`: the locally constant summand index of a point, whose
-  fibres are the summands (`TauCeti.AlgebraicGeometry.sigmaIndex_fiber`);
-* `TauCeti.AlgebraicGeometry.exists_range_subset_range_sigmaι`: a morphism from a connected scheme
-  to `∐ X` lands in a single summand;
-* `TauCeti.AlgebraicGeometry.locallyFinite_range_sigmaι`: the summands form a locally finite
-  family;
-* `AlgebraicGeometry.isClosedImmersion_sigmaDesc`: a locally finite disjoint family of closed
-  immersions gives a closed immersion from the coproduct;
-* `TauCeti.AlgebraicGeometry.isLocallyNoetherian_sigma`: a coproduct of locally Noetherian schemes
-  is locally Noetherian.
+* {forward}`TauCeti.AlgebraicGeometry.sigmaι_jointly_surjective`: every point of $`\coprod X` lies
+  in some summand;
+* {forward}`TauCeti.AlgebraicGeometry.sigmaι_apply_mem_range_sigmaι_iff`: the point
+  {name (full := CategoryTheory.Limits.Sigma.ι)}`Sigma.ι` of $`X` and $`i` applied to $`x` lies in
+  the summand $`X(j)` only for $`j = i`;
+* {forward}`TauCeti.AlgebraicGeometry.isClopen_range_sigmaι`: each summand is open and closed, so
+  each coprojection is a closed immersion
+  ({forward}`TauCeti.AlgebraicGeometry.isClosedImmersion_sigmaι`), and so are the inclusions of the
+  two summands of a binary coproduct
+  ({forward}`TauCeti.AlgebraicGeometry.isClosedImmersion_coprodInl`,
+  {forward}`TauCeti.AlgebraicGeometry.isClosedImmersion_coprodInr`);
+* {forward}`TauCeti.AlgebraicGeometry.sigmaIndex`: the locally constant summand index of a point,
+  whose fibres are the summands ({forward}`TauCeti.AlgebraicGeometry.sigmaIndex_fiber`);
+* {forward}`TauCeti.AlgebraicGeometry.exists_range_subset_range_sigmaι`: a morphism from a connected
+  scheme to $`\coprod X` lands in a single summand;
+* {forward}`TauCeti.AlgebraicGeometry.locallyFinite_range_sigmaι`: the summands form a locally
+  finite family;
+* {forward}`AlgebraicGeometry.isClosedImmersion_sigmaDesc`: a locally finite disjoint family of
+  closed immersions gives a closed immersion from the coproduct;
+* {forward}`TauCeti.AlgebraicGeometry.isLocallyNoetherian_sigma`: a coproduct of locally Noetherian
+  schemes is locally Noetherian.
 -/
 
 public section
@@ -51,7 +59,7 @@ namespace TauCeti.AlgebraicGeometry
 variable {σ : Type v} (X : σ → Scheme.{u}) [Small.{u} σ]
 
 /-- Every point of a coproduct of schemes lies in some summand: the coprojections are jointly
-surjective, since they form the open cover `AlgebraicGeometry.sigmaOpenCover X`. -/
+surjective, since they form the open cover {lean}`AlgebraicGeometry.sigmaOpenCover X`. -/
 theorem sigmaι_jointly_surjective (x : ↑(∐ X)) : ∃ i y, Sigma.ι X i y = x :=
   -- `(sigmaOpenCover X).X i` and `(sigmaOpenCover X).f i` are `X i` and `Sigma.ι X i` by
   -- definition (`sigmaOpenCover_X`, `sigmaOpenCover_f`), so the statement of `Cover.exists_eq`
@@ -59,8 +67,8 @@ theorem sigmaι_jointly_surjective (x : ↑(∐ X)) : ∃ i y, Sigma.ι X i y = 
   (sigmaOpenCover X).exists_eq x
 
 variable {X} in
-/-- The image of a point of the summand `X i` lies in the summand `X j` exactly when `j = i`: the
-summands of a coproduct are pairwise disjoint. -/
+/-- The image of a point of the summand {lean}`X i` lies in the summand {lean}`X j` exactly when
+$`j = i`: the summands of a coproduct are pairwise disjoint. -/
 theorem sigmaι_apply_mem_range_sigmaι_iff {i j : σ} (x : X i) :
     Sigma.ι X i x ∈ Set.range (Sigma.ι X j) ↔ i = j := by
   refine ⟨fun ⟨y, hy⟩ ↦ (Sigma.mk.inj_iff.mp ((sigmaι_eq_iff X j i y x).mp hy)).left.symm, ?_⟩
@@ -100,12 +108,12 @@ noncomputable def sigmaIndex : LocallyConstant ↑(∐ X) σ where
   isLocallyConstant := IsLocallyConstant.iff_isOpen_fiber.mpr fun i ↦
     (preimage_choose_sigmaι_jointly_surjective X i).symm ▸ (isClopen_range_sigmaι X i).isOpen
 
-/-- A point of the summand `X i` has summand index `i`. -/
+/-- A point of the summand {lean}`X i` has summand index {lean}`i`. -/
 @[simp]
 theorem sigmaIndex_ι (i : σ) (x : X i) : sigmaIndex X (Sigma.ι X i x) = i :=
   choose_sigmaι_jointly_surjective X i x
 
-/-- The fibre of the summand index over `i` is the summand `X i`. -/
+/-- The fibre of the summand index over {lean}`i` is the summand {lean}`X i`. -/
 @[simp]
 theorem sigmaIndex_fiber (i : σ) : sigmaIndex X ⁻¹' {i} = Set.range (Sigma.ι X i) :=
   preimage_choose_sigmaι_jointly_surjective X i

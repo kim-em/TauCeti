@@ -10,60 +10,87 @@ public import TauCeti.Algebra.Polynomial.Homogenize.Substitution
 public import TauCeti.AlgebraicGeometry.HyperellipticCurve.Model
 public import Mathlib.Algebra.Group.MinimalAxioms
 import TauCeti.RingTheory.Polynomial.Resultant.Covariance
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Changes of coordinates of hyperelliptic Weierstrass models
 
-A change of coordinates of genus `g` over a commutative ring `R` is a triple `(M, e, t)` with
-`M = [[a, b], [c, d]] ∈ GL₂(R)`, `e ∈ Rˣ` and `t ∈ R[X]` of degree at most `g + 1`. It substitutes
-`x = (a x' + b) / (c x' + d)` and `y = (e y' + t(x')) / (c x' + d) ^ (g + 1)` into the equation
-`y² + h(x) y = f(x)` of a model `W : Model R g`, and clearing denominators gives the new model
-`h' = e⁻¹ (2t + H)`, `f' = e⁻² (F - t² - H t)`, where `F = f ∘_{2g+2} M` and `H = h ∘_{g+1} M` are
-the homogeneous substitutions `Polynomial.homogSubst` (division-free, so that this makes sense over
-every ring). These are the changes of coordinates preserving the shape of a Weierstrass model,
-parallel to Mathlib's `WeierstrassCurve.VariableChange` in genus one.
+A change of coordinates of genus $`g` over a commutative ring $`R` is a triple $`(M, e, t)` with
+$`M = [[a, b], [c, d]] \in \operatorname{GL}_2(R)`, $`e \in R^x` and $`t \in R[X]` of degree at most
+$`g + 1`. It substitutes $`x = (a x' + b) / (c x' + d)` and
+$`y = (e y' + t(x')) / (c x' + d)^{g + 1}` into the equation $`y^2 + h(x) y = f(x)` of a model $`W`,
+a {name (full := TauCeti.HyperellipticCurve.Model)}`Model` over $`R` of genus $`g`, and clearing
+denominators gives the new model $`h' = e^{-1} (2t + H)`, $`f' = e^{-2} (F - t^2 - H t)`, where
+$`F = f \circ_{2g+2} M` and $`H = h \circ_{g+1} M` are the homogeneous substitutions
+{name}`Polynomial.homogSubst` (division-free, so that this makes sense over every ring). These are
+the changes of coordinates preserving the shape of a Weierstrass model, parallel to Mathlib's
+{name (scope := "Mathlib.AlgebraicGeometry.EllipticCurve.VariableChange")}`WeierstrassCurve.VariableChange`
+in genus one.
 
-The composition law `(M₁, e₁, t₁) * (M₂, e₂, t₂) = (M₂ M₁, e₁ e₂, e₂ t₁ + t₂ ∘_{g+1} M₁)` makes
-the triples a group for which the substitution is a left action on models; the matrices multiply
-in the opposite order, so the Möbius part is a homomorphism to `GL₂(R)ᵐᵒᵖ`. The scalar triples
-`(λ, λ ^ (g + 1), 0)` are central and act trivially on every model, and the hyperelliptic involution
-`(1, -1, -h)` fixes its model.
+The composition law
+$`(M_1, e_1, t_1) \cdot (M_2, e_2, t_2) = (M_2 M_1, e_1 e_2, e_2 t_1 + t_2 \circ_{g+1} M_1)` makes
+the triples a group for which the substitution is a left action on models; the matrices multiply in
+the opposite order, so the Möbius part is a homomorphism to $`\operatorname{GL}_2(R)^{mop}`. The
+scalar triples $`(\lambda, \lambda^{g + 1}, 0)` are central and act trivially on every model, and
+the hyperelliptic involution $`(1, -1, -h)` fixes its model.
 
 ## Main definitions
 
-* `TauCeti.HyperellipticCurve.CoordChange R g`: the group of changes of coordinates.
-* `CoordChange.map`: applying a ring homomorphism to a change of coordinates.
-* `CoordChange.toGL`: the Möbius part, a homomorphism to `(GL (Fin 2) R)ᵐᵒᵖ`.
-* `CoordChange.scalar`: the central scalar triples `(λ, λ ^ (g + 1), 0)`.
-* `CoordChange.rescale`: the rescaling `x = x' / u`, `y = y' / u` by a unit `u`.
-* `Model.involution`: the hyperelliptic involution `(1, -1, -h)` of a model.
-* `Model.transform`: the substitution formula for an arbitrary matrix, scalar and shear.
-* The left action `γ • W` of `CoordChange R g` on `Model R g`.
+* {forward}`TauCeti.HyperellipticCurve.CoordChange` over $`R` of genus $`g`: the group of changes of
+  coordinates.
+* {forward (full := TauCeti.HyperellipticCurve.CoordChange.map)}`CoordChange.map`: applying a ring
+  homomorphism to a change of coordinates.
+* {forward (full := TauCeti.HyperellipticCurve.CoordChange.toGL)}`CoordChange.toGL`: the Möbius
+  part, a homomorphism to $`\operatorname{GL}(\operatorname{Fin} 2, R)^{\mathrm{mop}}`.
+* {forward (full := TauCeti.HyperellipticCurve.CoordChange.scalar)}`CoordChange.scalar`: the central
+  scalar triples $`(\lambda, \lambda^{g + 1}, 0)`.
+* {forward (full := TauCeti.HyperellipticCurve.CoordChange.rescale)}`CoordChange.rescale`: the
+  rescaling $`x = x' / u`, $`y = y' / u` by a unit $`u`.
+* {forward (full := TauCeti.HyperellipticCurve.Model.involution)}`Model.involution`: the
+  hyperelliptic involution $`(1, -1, -h)` of a model.
+* {forward (full := TauCeti.HyperellipticCurve.Model.transform)}`Model.transform`: the substitution
+  formula for an arbitrary matrix, scalar and shear.
+* The left action $`\gamma \cdot W` of
+  {forward_lean (ns := TauCeti.HyperellipticCurve)}`CoordChange R g` on the models
+  {name}`TauCeti.HyperellipticCurve.Model` over $`R` of genus $`g`.
 
 ## Main results
 
-* `CoordChange.weierstrassForm_smul`: `4f' + h'² = e⁻² · (4f + h²) ∘_{2g+2} M`.
-* `CoordChange.map_smul`: the action commutes with ring homomorphisms.
-* `CoordChange.Δ_smul`: **the transformation law of the discriminant**,
-  `Δ(γ • W) = e^{-4(2g+1)} det(M)^{(2g+1)(2g+2)} Δ(W)`, valid in every characteristic.
-* `Model.weierstrassForm_transform`, `Model.map_transform`, `Model.Δ_transform`: the same results
-  for `Model.transform` with an arbitrary matrix and scalar.
-* `CoordChange.scalar_smul`, `Model.involution_smul`: these changes of coordinates fix the model.
+* {forward (full := TauCeti.HyperellipticCurve.CoordChange.weierstrassForm_smul)}`CoordChange.weierstrassForm_smul`:
+  $`4f' + h'^2 = e^{-2} \cdot (4f + h^2) \circ_{2g+2} M`.
+* {forward (full := TauCeti.HyperellipticCurve.CoordChange.map_smul)}`CoordChange.map_smul`: the
+  action commutes with ring homomorphisms.
+* {forward (full := TauCeti.HyperellipticCurve.CoordChange.Δ_smul)}`CoordChange.Δ_smul`: *the
+  transformation law of the discriminant*,
+  $`\Delta(\gamma \cdot W) = e^{-4(2g+1)} \det(M)^{(2g+1)(2g+2)} \Delta(W)`, valid in every
+  characteristic.
+* {forward (full := TauCeti.HyperellipticCurve.Model.weierstrassForm_transform)}`Model.weierstrassForm_transform`,
+  {forward (full := TauCeti.HyperellipticCurve.Model.map_transform)}`Model.map_transform`,
+  {forward (full := TauCeti.HyperellipticCurve.Model.Δ_transform)}`Model.Δ_transform`: the same
+  results for {forward (full := TauCeti.HyperellipticCurve.Model.transform)}`Model.transform` with
+  an arbitrary matrix and scalar.
+* {forward (full := TauCeti.HyperellipticCurve.CoordChange.scalar_smul)}`CoordChange.scalar_smul`,
+  {forward (full := TauCeti.HyperellipticCurve.Model.involution_smul)}`Model.involution_smul`: these
+  changes of coordinates fix the model.
 
 ## Implementation notes
 
-The transformation law is first proved for arbitrary `M`, `u` in place of `e⁻¹`, and `t` over a
-domain of characteristic zero, where it follows from the covariance of the binary-form
-discriminant (`Polynomial.formDiscr_homogSubst`) after cancelling the power of `2` relating `Δ` to
-`disc_{2g+2}(4f + h²)`. It is then specialised from the polynomial ring over `ℤ` in all the
-coefficients, which reaches characteristic `2` as well.
+The transformation law is first proved for arbitrary
+{forward (full := TauCeti.HyperellipticCurve.CoordChange.M)}`M`, $`u` in place of $`e^{-1}`, and
+{forward (full := TauCeti.HyperellipticCurve.CoordChange.t)}`t` over a domain of characteristic
+zero, where it follows from the covariance of the binary-form discriminant
+({name}`Polynomial.formDiscr_homogSubst`) after cancelling the power of $`2` relating $`\Delta` to
+$`\operatorname{disc}_{2g+2}(4f + h^2)`. It is then specialised from the polynomial ring over
+$`\mathbb{Z}` in all the coefficients, which reaches characteristic $`2` as well.
 
 ## References
 
-* Q. Liu, *Global Weierstrass equations of hyperelliptic curves*, arXiv:2109.07318, Remark 3.6.
-* Q. Liu, *Conducteur et discriminant minimal de courbes de genre 2*, Compositio Math. 94 (1994),
+* Q. Liu, _Global Weierstrass equations of hyperelliptic curves_, arXiv:2109.07318, Remark 3.6.
+* Q. Liu, _Conducteur et discriminant minimal de courbes de genre 2_, Compositio Math. 94 (1994),
   51–79, §1.3.
-* P. Lockhart, *On the discriminant of a hyperelliptic curve*, Trans. Amer. Math. Soc. 342
+* P. Lockhart, _On the discriminant of a hyperelliptic curve_, Trans. Amer. Math. Soc. 342
   (1994).
 -/
 
@@ -73,17 +100,17 @@ open Polynomial
 
 namespace TauCeti.HyperellipticCurve
 
-/-- A **change of coordinates** of genus `g` over `R`: a triple `(M, e, t)` with
-`M = [[a, b], [c, d]] ∈ GL₂(R)`, `e ∈ Rˣ` and `t ∈ R[X]` of degree at most `g + 1`. It acts on the
-coordinates of a model `y² + h(x) y = f(x)` by `x = (a x' + b) / (c x' + d)` and
-`y = (e y' + t(x')) / (c x' + d) ^ (g + 1)`. -/
+/-- A *change of coordinates* of genus {lean}`g` over {lean}`R`: a triple $`(M, e, t)` with
+$`M = [[a, b], [c, d]] \in \operatorname{GL}_2(R)`, $`e \in R^x` and $`t \in R[X]` of degree at most
+$`g + 1`. It acts on the coordinates of a model $`y^2 + h(x) y = f(x)` by
+$`x = (a x' + b) / (c x' + d)` and $`y = (e y' + t(x')) / (c x' + d)^{g + 1}`. -/
 @[ext]
 structure CoordChange (R : Type*) [CommRing R] (g : ℕ) where
-  /-- The Möbius part `[[a, b], [c, d]]`, substituting `x = (a x' + b) / (c x' + d)`. -/
+  /-- The Möbius part $`[[a, b], [c, d]]`, substituting $`x = (a x' + b) / (c x' + d)`. -/
   M : GL (Fin 2) R
-  /-- The scaling of `y`. -/
+  /-- The scaling of $`y`. -/
   e : Rˣ
-  /-- The shear of `y`, a polynomial in `x'`. -/
+  /-- The shear of $`y`, a polynomial in $`x'`. -/
   t : R[X]
   natDegree_t_le : t.natDegree ≤ g + 1
 
@@ -96,14 +123,15 @@ variable {R S A : Type*} [CommRing R] [CommRing S] [CommRing A] {g : ℕ}
 noncomputable instance : One (CoordChange R g) :=
   ⟨⟨1, 1, 0, by simp⟩⟩
 
-/-- The composition `(M₁, e₁, t₁) * (M₂, e₂, t₂) = (M₂ M₁, e₁ e₂, e₂ t₁ + t₂ ∘_{g+1} M₁)`: acting
+/-- The composition
+$`(M_1, e_1, t_1) \cdot (M_2, e_2, t_2) = (M_2 M_1, e_1 e_2, e_2 t_1 + t_2 \circ_{g+1} M_1)`: acting
 by the product is acting by the second factor first. -/
 noncomputable instance : Mul (CoordChange R g) :=
   ⟨fun γ₁ γ₂ ↦ ⟨γ₂.M * γ₁.M, γ₁.e * γ₂.e, C (γ₂.e : R) * γ₁.t + γ₂.t.homogSubst (g + 1) γ₁.M,
     (natDegree_add_le _ _).trans (max_le ((natDegree_C_mul_le _ _).trans γ₁.natDegree_t_le)
       (natDegree_homogSubst_le _ _ _))⟩⟩
 
-/-- The inverse `(M, e, t)⁻¹ = (M⁻¹, e⁻¹, -e⁻¹ (t ∘_{g+1} M⁻¹))`. -/
+/-- The inverse $`(M, e, t)^{-1} = (M^{-1}, e^{-1}, -e^{-1} (t \circ_{g+1} M^{-1}))`. -/
 noncomputable instance : Inv (CoordChange R g) :=
   ⟨fun γ ↦ ⟨γ.M⁻¹, γ.e⁻¹, -(C ((γ.e⁻¹ : Rˣ) : R) * γ.t.homogSubst (g + 1) γ.M⁻¹), by
     rw [natDegree_neg]
@@ -165,8 +193,9 @@ noncomputable instance : Group (CoordChange R g) :=
 
 /-! ### The Möbius part -/
 
-/-- The Möbius part `(M, e, t) ↦ M` of a change of coordinates, a homomorphism to the opposite of
-`GL₂(R)`: the matrices of a composition multiply in the reverse order. -/
+/-- The Möbius part $`(M, e, t) \mapsto M` of a change of coordinates, a homomorphism to the
+opposite of $`\operatorname{GL}_2(R)`: the matrices of a composition multiply in the reverse order.
+-/
 noncomputable def toGL : CoordChange R g →* (GL (Fin 2) R)ᵐᵒᵖ where
   toFun γ := MulOpposite.op γ.M
   map_one' := rfl
@@ -179,13 +208,14 @@ theorem toGL_apply (γ : CoordChange R g) : toGL γ = MulOpposite.op γ.M :=
 theorem toGL_surjective : Function.Surjective (toGL : CoordChange R g →* _) :=
   fun M ↦ ⟨⟨M.unop, 1, 0, by simp⟩, rfl⟩
 
-/-- The kernel of the Möbius part consists of the triples `(1, e, t)`. -/
+/-- The kernel of the Möbius part consists of the triples $`(1, e, t)`. -/
 theorem mem_ker_toGL {γ : CoordChange R g} : γ ∈ (toGL : CoordChange R g →* _).ker ↔ γ.M = 1 := by
   simp [MonoidHom.mem_ker]
 
 /-! ### Base change -/
 
-/-- The change of coordinates obtained by applying a ring homomorphism to `M`, `e` and `t`. -/
+/-- The change of coordinates obtained by applying a ring homomorphism to {name}`M`, {name}`e` and
+{name}`t`. -/
 noncomputable def map (φ : R →+* S) : CoordChange R g →* CoordChange S g where
   toFun γ := ⟨Matrix.GeneralLinearGroup.map φ γ.M, Units.map φ γ.e, γ.t.map φ,
     natDegree_map_le.trans γ.natDegree_t_le⟩
@@ -221,9 +251,10 @@ theorem map_comp (φ : R →+* S) (ψ : S →+* A) :
 
 /-! ### The scalar triples -/
 
-/-- The **scalar triple** `(λ, λ ^ (g + 1), 0)`, the change of coordinates `x = x'`, `y = y'`
-written with the scalar matrix `λ · 1`. These form a central subgroup acting trivially on every
-model (`CoordChange.scalar_mem_center`, `CoordChange.scalar_smul`). -/
+/-- The *scalar triple* $`(\lambda, \lambda^{g + 1}, 0)`, the change of coordinates $`x = x'`,
+$`y = y'` written with the scalar matrix $`\lambda \cdot 1`. These form a central subgroup acting
+trivially on every model ({forward}`CoordChange.scalar_mem_center`,
+{forward}`CoordChange.scalar_smul`). -/
 noncomputable def scalar : Rˣ →* CoordChange R g where
   toFun l := ⟨Matrix.GeneralLinearGroup.scalar (Fin 2) l, l ^ (g + 1), 0, by simp⟩
   map_one' := by ext : 1 <;> simp
@@ -270,8 +301,9 @@ theorem scalar_mem_center (l : Rˣ) :
 
 /-! ### Rescaling -/
 
-/-- The **rescaling** `([[1, 0], [0, u]], u ^ g, 0)` by a unit `u`, the change of coordinates
-`x = x' / u`, `y = y' / u` (`CoordChange.rescale_smul_f`, `CoordChange.rescale_smul_h`). -/
+/-- The *rescaling* $`([[1, 0], [0, u]], u^g, 0)` by a unit $`u`, the change of coordinates
+$`x = x' / u`, $`y = y' / u` ({forward}`CoordChange.rescale_smul_f`,
+{forward}`CoordChange.rescale_smul_h`). -/
 noncomputable def rescale : Rˣ →* CoordChange R g where
   toFun u := ⟨Matrix.GeneralLinearGroup.mk'' !![1, 0; 0, (u : R)] (by simp [Matrix.det_fin_two]),
     u ^ g, 0, by simp⟩
@@ -293,8 +325,8 @@ theorem coe_rescale_M (u : Rˣ) :
     ((rescale u : CoordChange R g).M : Matrix (Fin 2) (Fin 2) R) = !![1, 0; 0, (u : R)] :=
   (rfl)
 
-/-- Up to the scalar `u`, the matrix `[[1, 0], [0, u]]` of a rescaling is `[[u⁻¹, 0], [0, 1]]`,
-which substitutes `x = u⁻¹ x'`. -/
+/-- Up to the scalar {lean}`u`, the matrix $`[[1, 0], [0, u]]` of a rescaling is
+$`[[u^{-1}, 0], [0, 1]]`, which substitutes $`x = u^{-1} x'`. -/
 private theorem rescale_M_eq_smul (u : Rˣ) :
     ((rescale u : CoordChange R g).M : Matrix (Fin 2) (Fin 2) R) =
       (u : R) • !![((u⁻¹ : Rˣ) : R), 0; 0, 1] := by
@@ -326,9 +358,10 @@ variable {R S : Type*} [CommRing R] [CommRing S] {g : ℕ}
 
 /-! ### Transforming a model -/
 
-/-- The model `(u² (F - t² - H t), u (2t + H))` with `F = f ∘_{2g+2} M`, `H = h ∘_{g+1} M`, for an
-arbitrary matrix `M`, scalar `u` and polynomial `t` of degree at most `g + 1`. The action of a
-change of coordinates `(M, e, t)` is this model with `u = e⁻¹` (`CoordChange.smul_eq_transform`). -/
+/-- The model $`(u^2 (F - t^2 - H t), u (2t + H))` with $`F = f \circ_{2g+2} M`,
+$`H = h \circ_{g+1} M`, for an arbitrary matrix {lean}`M`, scalar {lean}`u` and polynomial {lean}`t`
+of degree at most $`g + 1`. The action of a change of coordinates $`(M, e, t)` is this model with
+$`u = e^{-1}` ({forward}`CoordChange.smul_eq_transform`). -/
 noncomputable def transform (M : Matrix (Fin 2) (Fin 2) R) (u : R) (t : R[X])
     (ht : t.natDegree ≤ g + 1) (W : Model R g) : Model R g where
   f := C u ^ 2 * (W.f.homogSubst (2 * g + 2) M - t ^ 2 - W.h.homogSubst (g + 1) M * t)
@@ -356,9 +389,9 @@ theorem transform_h (M : Matrix (Fin 2) (Fin 2) R) (u : R) (t : R[X]) (ht : t.na
     (W : Model R g) : (W.transform M u t ht).h = C u * (2 * t + W.h.homogSubst (g + 1) M) :=
   (rfl)
 
-/-- **The Weierstrass form of a transformed model.** The form `4f' + h'²` of
-`W.transform M u t ht` is `u² · (4f + h²) ∘_{2g+2} M`; in particular the shear `t` does not
-change it. -/
+/-- *The Weierstrass form of a transformed model.* The form $`4f' + h'^2` of
+{lean}`W.transform M u t ht` is $`u^2 \cdot (4f + h^2) \circ_{2g+2} M`; in particular the shear
+{lean}`t` does not change it. -/
 theorem weierstrassForm_transform (M : Matrix (Fin 2) (Fin 2) R) (u : R) (t : R[X])
     (ht : t.natDegree ≤ g + 1) (W : Model R g) :
     (W.transform M u t ht).weierstrassForm =
@@ -377,8 +410,9 @@ theorem map_transform (φ : R →+* S) (M : Matrix (Fin 2) (Fin 2) R) (u : R) (t
 
 /-! ### The transformation law of the discriminant -/
 
-/-- The transformation law for `transform` over a domain of characteristic zero, where the power
-of `2` relating `Δ` to the binary-form discriminant of the Weierstrass form can be cancelled. -/
+/-- The transformation law for {name}`transform` over a domain of characteristic zero, where the
+power of $`2` relating {name}`Δ` to the binary-form discriminant of the Weierstrass form can be
+cancelled. -/
 private theorem Δ_transform_of_charZero [IsDomain R] [CharZero R] (M : Matrix (Fin 2) (Fin 2) R)
     (u : R) (t : R[X]) (ht : t.natDegree ≤ g + 1) (W : Model R g) :
     (W.transform M u t ht).Δ =
@@ -391,15 +425,18 @@ private theorem Δ_transform_of_charZero [IsDomain R] [CharZero R] (M : Matrix (
       rw [show 2 * g + 2 - 1 = 2 * g + 1 by omega, mul_comm]]
   ring
 
-/-- The ring of universal coefficients for `transform`: polynomials in the entries of `M`, in `u`
-and in the coefficients of `t`, over the coefficient ring of the universal model. -/
+/-- The ring of universal coefficients for {name}`transform`: polynomials in the entries of
+{name (full := TauCeti.HyperellipticCurve.CoordChange.M)}`M`, in $`u` and in the coefficients of
+{name (full := TauCeti.HyperellipticCurve.CoordChange.t)}`t`, over the coefficient ring of the
+universal model. -/
 private abbrev UnivRing (g : ℕ) : Type :=
   MvPolynomial ((Fin 2 × Fin 2) ⊕ Option (Fin (g + 2)))
     (MvPolynomial (Fin (2 * g + 3) ⊕ Fin (g + 2)) ℤ)
 
-/-- **The transformation law of the discriminant for `transform`.** For an arbitrary matrix `M`,
-scalar `u` and shear `t`, `Δ(W.transform M u t ht) = u^{4(2g+1)} det(M)^{(2g+1)(2g+2)} Δ(W)`, in
-every characteristic. -/
+/-- *The transformation law of the discriminant for {name}`transform`.* For an arbitrary matrix
+{lean}`M`, scalar {lean}`u` and shear {lean}`t`,
+{lean}`(W.transform M u t ht).Δ = u ^ (4 * (2 * g + 1)) * M.det ^ ((2 * g + 1) * (2 * g + 2)) * W.Δ`,
+in every characteristic. -/
 theorem Δ_transform (M : Matrix (Fin 2) (Fin 2) R) (u : R) (t : R[X])
     (ht : t.natDegree ≤ g + 1) (W : Model R g) :
     (W.transform M u t ht).Δ =
@@ -443,8 +480,9 @@ variable {R S A : Type*} [CommRing R] [CommRing S] [CommRing A] {g : ℕ}
 
 /-! ### The action on models -/
 
-/-- A change of coordinates `γ = (M, e, t)` sends the model `y² + h y = f` to
-`y² + e⁻¹ (2t + H) y = e⁻² (F - t² - H t)` with `F = f ∘_{2g+2} M` and `H = h ∘_{g+1} M`. -/
+/-- A change of coordinates $`\gamma = (M, e, t)` sends the model $`y^2 + h y = f` to
+$`y^2 + e^{-1} (2t + H) y = e^{-2} (F - t^2 - H t)` with $`F = f \circ_{2g+2} M` and
+$`H = h \circ_{g+1} M`. -/
 noncomputable instance : SMul (CoordChange R g) (Model R g) :=
   ⟨fun γ W ↦ W.transform γ.M ((γ.e⁻¹ : Rˣ) : R) γ.t γ.natDegree_t_le⟩
 
@@ -493,8 +531,9 @@ noncomputable instance : MulAction (CoordChange R g) (Model R g) where
 
 /-! ### The Weierstrass form and base change -/
 
-/-- **The Weierstrass form after a change of coordinates.** The form `4f' + h'²` of `γ • W` is
-`e⁻² · (4f + h²) ∘_{2g+2} M`; in particular the shear `t` does not change it. -/
+/-- *The Weierstrass form after a change of coordinates.* The form $`4f' + h'^2` of
+$`\gamma \cdot W` is $`e^{-2} \cdot (4f + h^2) \circ_{2g+2} M`; in particular the shear {name}`t`
+does not change it. -/
 theorem weierstrassForm_smul (γ : CoordChange R g) (W : Model R g) :
     (γ • W).weierstrassForm =
       C ((γ.e⁻¹ : Rˣ) : R) ^ 2 * W.weierstrassForm.homogSubst (2 * g + 2) γ.M := by
@@ -508,8 +547,9 @@ theorem map_smul (φ : R →+* S) (γ : CoordChange R g) (W : Model R g) :
 
 /-! ### The transformation law of the discriminant -/
 
-/-- **The transformation law of the discriminant.** For `γ = (M, e, t)`,
-`Δ(γ • W) = e^{-4(2g+1)} det(M)^{(2g+1)(2g+2)} Δ(W)`, in every characteristic. -/
+/-- *The transformation law of the discriminant.* For $`\gamma = (M, e, t)`,
+$`\Delta(\gamma \cdot W) = e^{-4(2g+1)} \det(M)^{(2g+1)(2g+2)} \Delta(W)`, in every characteristic.
+-/
 theorem Δ_smul (γ : CoordChange R g) (W : Model R g) :
     (γ • W).Δ = ((γ.e⁻¹ : Rˣ) : R) ^ (4 * (2 * g + 1)) *
       (γ.M : Matrix (Fin 2) (Fin 2) R).det ^ ((2 * g + 1) * (2 * g + 2)) * W.Δ := by
@@ -526,7 +566,7 @@ theorem isUnit_Δ_smul_iff (γ : CoordChange R g) (W : Model R g) :
 
 /-! ### The action of a rescaling -/
 
-/-- The rescaling `x = x' / u`, `y = y' / u` sends `f(x)` to `u² f(x / u)`. -/
+/-- The rescaling $`x = x' / u`, $`y = y' / u` sends $`f(x)` to $`u^2 f(x / u)`. -/
 theorem rescale_smul_f (u : Rˣ) (W : Model R g) :
     ((rescale u : CoordChange R g) • W).f =
       C ((u : R) ^ 2) * W.f.comp (C ((u⁻¹ : Rˣ) : R) * X) := by
@@ -539,7 +579,7 @@ theorem rescale_smul_f (u : Rˣ) (W : Model R g) :
   simp only [map_mul, map_pow, map_zero, add_zero]
   ring
 
-/-- The rescaling `x = x' / u`, `y = y' / u` sends `h(x)` to `u h(x / u)`. -/
+/-- The rescaling $`x = x' / u`, $`y = y' / u` sends $`h(x)` to $`u \, h(x / u)`. -/
 theorem rescale_smul_h (u : Rˣ) (W : Model R g) :
     ((rescale u : CoordChange R g) • W).h = C (u : R) * W.h.comp (C ((u⁻¹ : Rˣ) : R) * X) := by
   have hu : (((u ^ g)⁻¹ : Rˣ) : R) * (u : R) ^ (g + 1) = u := by
@@ -553,8 +593,9 @@ theorem rescale_smul_h (u : Rˣ) (W : Model R g) :
 
 /-! ### Changes of coordinates fixing every model -/
 
-/-- The scalar triples `(λ, λ ^ (g + 1), 0)` act trivially on every model, so the action of
-`CoordChange R g` on models is not faithful as soon as `R` has a unit `λ ≠ 1`. -/
+/-- The scalar triples $`(\lambda, \lambda^{g + 1}, 0)` act trivially on every model, so the action
+of {lean}`CoordChange R g` on models is not faithful as soon as {lean}`R` has a unit
+$`\lambda \ne 1`. -/
 @[simp]
 theorem scalar_smul (l : Rˣ) (W : Model R g) : (scalar l : CoordChange R g) • W = W := by
   have hl : C (((l ^ (g + 1))⁻¹ : Rˣ) : R) * C (l : R) ^ (g + 1) = 1 := by
@@ -573,9 +614,10 @@ namespace Model
 
 variable {R : Type*} [CommRing R] {g : ℕ}
 
-/-- The **hyperelliptic involution** `(x, y) ↦ (x, -y - h(x))` of a model `y² + h(x) y = f(x)`, as
-the change of coordinates `(1, -1, -h)`. It fixes the model (`Model.involution_smul`) and is its
-own inverse (`Model.involution_mul_involution`). -/
+/-- The *hyperelliptic involution* $`(x, y) \mapsto (x, -y - h(x))` of a model
+$`y^2 + h(x) y = f(x)`, as the change of coordinates $`(1, -1, -h)`. It fixes the model
+({forward}`Model.involution_smul`) and is its own inverse
+({forward}`Model.involution_mul_involution`). -/
 noncomputable def involution (W : Model R g) : CoordChange R g :=
   ⟨1, -1, -W.h, by simpa using W.natDegree_h_le⟩
 

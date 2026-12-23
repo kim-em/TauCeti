@@ -8,6 +8,8 @@ module
 public import TauCeti.AlgebraicGeometry.Limits.Descent
 public import TauCeti.AlgebraicGeometry.Limits.Noetherian.Approximation
 
+set_option doc.verso true
+
 /-!
 # Noetherian models of finitely presented families
 

@@ -18,39 +18,45 @@ import TauCeti.AlgebraicGeometry.RationalPoint.Over
 import TauCeti.AlgebraicGeometry.Scheme.KrullDimension
 import TauCeti.Topology.Algebra.MulAction.Orbit
 import TauCeti.Topology.Maps.OpenQuotient
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Orbits of algebraic group actions are locally closed
 
-Let a group scheme `G` act on a scheme `X` over `S`. Global points of `G` act on the underlying
-space of `X` by the translation homeomorphisms, and they preserve every geometric orbit
-`TauCeti.SchemeAction.orbit G x`.
+Let a group scheme $`G` act on a scheme $`X` over $`S`. Global points of $`G` act on the underlying
+space of $`X` by the translation homeomorphisms, and they preserve every geometric orbit
+$`\operatorname{orbit}(G, x)`.
 
-When `G` is of finite type and `X` is quasi-compact and locally Noetherian, the geometric orbit
-is constructible, by Chevalley's theorem. Over an arbitrary field `k`, when `G` and `X` are
-locally of finite type with quasi-compact underlying spaces and `x` is a `k`-rational point of
-`X`, the geometric orbit `orbit G x` is locally closed (`isLocallyClosed_orbit`): it is open in
-its closure, and its boundary is closed and of strictly smaller dimension.
+When $`G` is of finite type and $`X` is quasi-compact and locally Noetherian, the geometric orbit is
+constructible, by Chevalley's theorem. Over an arbitrary field $`k`, when $`G` and $`X` are locally
+of finite type with quasi-compact underlying spaces and $`x` is a $`k`-rational point of $`X`, the
+geometric orbit $`\operatorname{orbit}(G, x)` is locally closed
+({forward (full := TauCeti.SchemeAction.isLocallyClosed_orbit)}`isLocallyClosed_orbit`): it is open
+in its closure, and its boundary is closed and of strictly smaller dimension.
 
-No algebraic closedness of `k`, smoothness, reducedness, affineness, separatedness or
-connectedness hypothesis is needed, and `X` need not be irreducible. The orbit is the full
+No algebraic closedness of $`k`, smoothness, reducedness, affineness, separatedness or
+connectedness hypothesis is needed, and $`X` need not be irreducible. The orbit is the full
 topological image of the orbit morphism, including its nonclosed points; it is not replaced by
 the set of rational points. No subscheme structure on the orbit is constructed here.
 
 Over an algebraically closed field, a closed point of the orbit lifts to a closed point of the
-Jacobson scheme `G` (`Continuous.exists_isClosed_singleton_of_mem_range`), which is a rational
-point of `G`; thus the rational points of `G` act transitively on the closed points of the orbit,
-and local closedness follows from
-`TauCeti.isLocallyClosed_of_isConstructible_of_closedPoints_transitive`. Over a general field `k`,
-base change to `AlgebraicClosure k` pulls the orbit back along the projection
-`X ×_k Spec (AlgebraicClosure k) ⟶ X` (`orbit_pullback`). Because every morphism to `Spec k` is
-universally open and `Spec (AlgebraicClosure k) ⟶ Spec k` is surjective, this projection is an
-open quotient map on underlying topological spaces, so local closedness descends by
-`IsOpenQuotientMap.isLocallyClosed_preimage_iff`.
+Jacobson scheme $`G` ({name}`Continuous.exists_isClosed_singleton_of_mem_range`), which is a
+rational point of $`G`; thus the rational points of $`G` act transitively on the closed points of
+the orbit, and local closedness follows from
+{name}`TauCeti.isLocallyClosed_of_isConstructible_of_closedPoints_transitive`. Over a general field
+$`k`, base change to {name}`AlgebraicClosure` $`k` pulls the orbit back along the projection
+$`X \times_k \operatorname{Spec}(\operatorname{AlgebraicClosure}(k)) \to X`
+({name (full := TauCeti.SchemeAction.orbit_pullback)}`orbit_pullback`). Because every morphism to
+$`\operatorname{Spec} k` is universally open and
+$`\operatorname{Spec}(\operatorname{AlgebraicClosure}(k)) \to \operatorname{Spec} k` is surjective,
+this projection is an open quotient map on underlying topological spaces, so local closedness
+descends by {name}`IsOpenQuotientMap.isLocallyClosed_preimage_iff`.
 
 ## References
 
-* J. S. Milne, *Algebraic Groups* (2017), Proposition 1.65(b), pp. 26–27, and §7.c.
+* J. S. Milne, _Algebraic Groups_ (2017), Proposition 1.65(b), pp. 26–27, and §7.c.
 -/
 
 public section
@@ -86,8 +92,9 @@ section RationalPoints
 
 variable [MonObj G] [ModObj G X] [LocallyOfFiniteType G.hom]
 
-/-- Over an algebraically closed field, with `G` locally of finite type, the orbit morphism sends
-every closed point of `G` to a translate of `x` by a rational point of `G`. -/
+/-- Over an algebraically closed field, with {lean}`G` locally of finite type, the orbit morphism
+sends every closed point of {lean}`G` to a translate of {lean}`x` by a rational point of {lean}`G`.
+-/
 theorem exists_orbitMap_left_apply_eq_smul_left_apply (x : 𝟙_ (Over (Spec (.of k))) ⟶ X)
     {c : G.left} (hc : IsClosed {c}) (a : (𝟙_ (Over (Spec (.of k)))).left) :
     ∃ g : 𝟙_ (Over (Spec (.of k))) ⟶ G, (orbitMap G x).left c = (g • x).left a := by
@@ -97,9 +104,9 @@ theorem exists_orbitMap_left_apply_eq_smul_left_apply (x : 𝟙_ (Over (Spec (.o
   rw [← left_comp_orbitMap_left, Scheme.Hom.comp_apply]
   exact congrArg _ (TauCeti.RationalPoint.pointOfClosedPoint_apply (A := G) c hc a).symm
 
-/-- Over an algebraically closed field, with `G` locally of finite type, the closed points of the
-geometric orbit of `x` are exactly the points underlying its translates by rational points of
-`G`. -/
+/-- Over an algebraically closed field, with {lean}`G` locally of finite type, the closed points of
+the geometric orbit of {lean}`x` are exactly the points underlying its translates by rational points
+of {lean}`G`. -/
 theorem orbit_inter_closedPoints (x : 𝟙_ (Over (Spec (.of k))) ⟶ X) :
     orbit G x ∩ closedPoints X.left =
       ⋃ g : 𝟙_ (Over (Spec (.of k))) ⟶ G, Set.range (g • x).left := by
@@ -119,9 +126,9 @@ theorem orbit_inter_closedPoints (x : 𝟙_ (Over (Spec (.of k))) ⟶ X) :
   exact mem_closedPoints_iff.mpr
     (TauCeti.AlgebraicGeometry.isClosed_singleton_of_section (Over.w (g • x)))
 
-/-- Over an algebraically closed field, with `G` locally of finite type, a rational point of `X`
-lies in the geometric orbit of `x` exactly when it is a translate of `x` by a rational point of
-`G`. -/
+/-- Over an algebraically closed field, with {lean}`G` locally of finite type, a rational point of
+{lean}`X` lies in the geometric orbit of {lean}`x` exactly when it is a translate of {lean}`x` by a
+rational point of {lean}`G`. -/
 theorem left_apply_mem_orbit_iff (x y : 𝟙_ (Over (Spec (.of k))) ⟶ X)
     (a : (𝟙_ (Over (Spec (.of k)))).left) :
     y.left a ∈ orbit G x ↔ ∃ g : 𝟙_ (Over (Spec (.of k))) ⟶ G, g • x = y := by
@@ -148,8 +155,8 @@ variable [GrpObj G] [ModObj G X] [LocallyOfFiniteType G.hom]
   [LocallyOfFiniteType X.hom]
 
 omit [LocallyOfFiniteType X.hom] in
-/-- Over an algebraically closed field, with `G` locally of finite type, any two closed
-points of the geometric orbit of `x` are related by translation by a rational point of `G`. -/
+/-- Over an algebraically closed field, with {lean}`G` locally of finite type, any two closed points
+of the geometric orbit of {lean}`x` are related by translation by a rational point of {lean}`G`. -/
 theorem exists_translation_eq_of_mem_orbit_inter_closedPoints
     (x : 𝟙_ (Over (Spec (.of k))) ⟶ X) {p q : X.left}
     (hp : p ∈ orbit G x ∩ closedPoints X.left)
@@ -164,9 +171,10 @@ theorem exists_translation_eq_of_mem_orbit_inter_closedPoints
   rw [← translationMulAction_smul, translationMulAction_smul_apply,
     mul_smul, inv_smul_smul]
 
-/-- Over an algebraically closed field, with `G` and `X` locally of finite type, an immersed
-scheme lying in the geometric orbit of `x` inherits transitivity on closed points from any family
-of automorphisms intertwining the ambient translations by rational points of `G`. -/
+/-- Over an algebraically closed field, with {lean}`G` and {lean}`X` locally of finite type, an
+immersed scheme lying in the geometric orbit of {lean}`x` inherits transitivity on closed points
+from any family of automorphisms intertwining the ambient translations by rational points of
+{lean}`G`. -/
 theorem exists_eq_of_equivariant_of_range_subset_orbit
     (x : 𝟙_ (Over (Spec (.of k))) ⟶ X) {Y : Scheme.{u}} (i : Y ⟶ X.left)
     [IsImmersion i] (hrange : Set.range i ⊆ orbit G x)

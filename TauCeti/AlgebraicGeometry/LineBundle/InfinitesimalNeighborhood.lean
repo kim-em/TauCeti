@@ -10,44 +10,47 @@ public import TauCeti.AlgebraicGeometry.LineBundle.NonvanishingLocus
 import TauCeti.AlgebraicGeometry.Cohomology.Cech.InfinitesimalLift
 import TauCeti.AlgebraicGeometry.Scheme.JacobsonRadical
 import TauCeti.RingTheory.Ideal.Quotient.Nilpotent
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Line bundles trivial on infinitesimal neighbourhoods
 
-Let `R` be a Noetherian ring, `I` an ideal of `R` contained in its Jacobson radical, and `X` a
-scheme proper over `Spec R`. Write `X ×_R (R ⧸ I ^ n)` for the base change of `X` along
-`Spec (R ⧸ I ^ n) → Spec R`, the `n`-th infinitesimal neighbourhood of the inverse image of `V(I)`
-in `X`; when `R` is local and `I` is its maximal ideal, these are the infinitesimal neighbourhoods
-of the closed fibre. For a line bundle `L` on `X` flat over `R` there is a bound `c`, depending
-on `L`, such that triviality of `L` on `X ×_R (R ⧸ I ^ n)` for a single `n > c` already implies
-triviality of `L`.
+Let $`R` be a Noetherian ring, $`I` an ideal of $`R` contained in its Jacobson radical, and $`X` a
+scheme proper over $`\operatorname{Spec} R`. Write $`X \times_R (R / I^n)` for the base change of
+$`X` along $`\operatorname{Spec} (R / I^n) \to \operatorname{Spec} R`, the $`n`-th infinitesimal
+neighbourhood of the inverse image of $`V(I)` in $`X`; when $`R` is local and $`I` is its maximal
+ideal, these are the infinitesimal neighbourhoods of the closed fibre. For a line bundle $`L` on
+$`X` flat over $`R` there is a bound $`c`, depending on $`L`, such that triviality of $`L` on
+$`X \times_R (R / I^n)` for a single $`n > c` already implies triviality of $`L`.
 
-This is the step of the theorem of the cube which passes from the Artinian rings `R ⧸ m ^ n` to a
-neighbourhood of a point (Mumford, §10). A nowhere vanishing section on `X ×_R (R ⧸ I ^ n)` agrees
-modulo `I` with the pullback of a global section `s` of `L`
-(`TauCeti.AlgebraicGeometry.exists_forall_sub_pullbackSectionsLE_mem`, by the Artin–Rees lemma on
-a finite complex of projective modules computing the cohomology of every base change of `L`).
+This is the step of the theorem of the cube which passes from the Artinian rings $`R / m^n` to a
+neighbourhood of a point (Mumford, §10). A nowhere vanishing section on $`X \times_R (R / I^n)`
+agrees modulo $`I` with the pullback of a global section $`s` of $`L`
+({name}`TauCeti.AlgebraicGeometry.exists_forall_sub_pullbackSectionsLE_mem`, by the Artin–Rees lemma
+on a finite complex of projective modules computing the cohomology of every base change of $`L`).
 The difference is a nilpotent multiple, whose nonvanishing locus is empty
-(`AlgebraicGeometry.Scheme.Modules.nonvanishingLocus_eq_bot_of_mem_smul_top`), so the pullback of
-`s` vanishes nowhere. Hence the nonvanishing locus of `s` is an open set containing the inverse
-image of `V(I)`; as `X` is universally closed over `R` and `I` lies in the Jacobson radical, it is
-all of `X` (`TauCeti.AlgebraicGeometry.eq_top_of_forall_pullback_fst_mem`).
+({name}`AlgebraicGeometry.Scheme.Modules.nonvanishingLocus_eq_bot_of_mem_smul_top`), so the pullback
+of $`s` vanishes nowhere. Hence the nonvanishing locus of $`s` is an open set containing the inverse
+image of $`V(I)`; as $`X` is universally closed over $`R` and $`I` lies in the Jacobson radical, it
+is all of $`X` ({name}`TauCeti.AlgebraicGeometry.eq_top_of_forall_pullback_fst_mem`).
 
 ## Main results
 
-In the namespace `TauCeti.AlgebraicGeometry.InvertibleSheaf`:
+In the namespace {name}`TauCeti.AlgebraicGeometry.InvertibleSheaf`:
 
-* `exists_forall_infinitesimalNeighborhood_trivial_imp_mk_eq_one`: for a line bundle `L` on `X`
-  flat over `R`, there is `c`, depending on `L`, such that if `L` is trivial on
-  `X ×_R (R ⧸ I ^ n)` for some `n > c`, then `L` is trivial;
-* `mk_eq_one_of_forall_infinitesimalNeighborhood_trivial`: a line bundle trivial on every
-  `X ×_R (R ⧸ I ^ n)` is trivial.
+* {forward (full := TauCeti.AlgebraicGeometry.InvertibleSheaf.exists_forall_infinitesimalNeighborhood_trivial_imp_mk_eq_one)}`exists_forall_infinitesimalNeighborhood_trivial_imp_mk_eq_one`:
+  for a line bundle $`L` on $`X` flat over $`R`, there is $`c`, depending on $`L`, such that if $`L`
+  is trivial on $`X \times_R (R / I^n)` for some $`n > c`, then $`L` is trivial;
+* {forward (full := TauCeti.AlgebraicGeometry.InvertibleSheaf.mk_eq_one_of_forall_infinitesimalNeighborhood_trivial)}`mk_eq_one_of_forall_infinitesimalNeighborhood_trivial`:
+  a line bundle trivial on every $`X \times_R (R / I^n)` is trivial.
 
 ## References
 
-* D. Mumford, *Abelian Varieties*, §5 (the complex computing the cohomology of all base changes)
+* D. Mumford, _Abelian Varieties_, §5 (the complex computing the cohomology of all base changes)
   and §10 (the theorem of the cube).
-* R. Hartshorne, *Algebraic Geometry*, III.12 (cohomology and base change).
+* R. Hartshorne, _Algebraic Geometry_, III.12 (cohomology and base change).
 * [Stacks Project, Tag 0BF4](https://stacks.math.columbia.edu/tag/0BF4) (the theorem of the
   cube).
 -/
@@ -63,10 +66,11 @@ namespace TauCeti.AlgebraicGeometry.InvertibleSheaf
 
 variable {R : Type u} [CommRing R] {X : Scheme.{u}} [X.Over (Spec (.of R))]
 
-/-- **A line bundle trivial on a deep enough infinitesimal neighbourhood is trivial.** Let `R` be
-a Noetherian ring, `I` an ideal contained in the Jacobson radical of `R`, and `X` a scheme proper
-over `Spec R`. For a line bundle `L` on `X` flat over `R` there is a bound `c` such that, for every
-`n > c`, if the restriction of `L` to `X ×_R (R ⧸ I ^ n)` is trivial, then `L` is trivial. -/
+/-- *A line bundle trivial on a deep enough infinitesimal neighbourhood is trivial.* Let {lean}`R`
+be a Noetherian ring, {lean}`I` an ideal contained in the Jacobson radical of {lean}`R`, and
+{lean}`X` a scheme proper over $`\operatorname{Spec} R`. For a line bundle {lean}`L` on {lean}`X`
+flat over {lean}`R` there is a bound $`c` such that, for every $`n > c`, if the restriction of
+{lean}`L` to $`X \times_R (R / I^n)` is trivial, then {lean}`L` is trivial. -/
 theorem exists_forall_infinitesimalNeighborhood_trivial_imp_mk_eq_one [IsNoetherianRing R]
     [IsProper (X ↘ Spec (.of R))] (L : InvertibleSheaf X)
     (hL : ∀ x : X, Module.Flat R (L.obj.presheaf.stalk x)) {I : Ideal R}
@@ -115,10 +119,11 @@ theorem exists_forall_infinitesimalNeighborhood_trivial_imp_mk_eq_one [IsNoether
     (eq_top_of_forall_pullback_fst_mem _ (X ↘ Spec (.of R)).isClosedMap
       ((Ideal.pow_le_self (by omega)).trans hI) _ hY).ge
 
-/-- **A line bundle trivial on every infinitesimal neighbourhood is trivial.** Let `R` be a
-Noetherian ring, `I` an ideal contained in the Jacobson radical of `R`, for instance the maximal
-ideal of a local ring, and `X` a scheme proper over `Spec R`. A line bundle `L` on `X` flat over
-`R` whose restriction to `X ×_R (R ⧸ I ^ n)` is trivial for every `n` is trivial. -/
+/-- *A line bundle trivial on every infinitesimal neighbourhood is trivial.* Let {lean}`R` be a
+Noetherian ring, {lean}`I` an ideal contained in the Jacobson radical of {lean}`R`, for instance the
+maximal ideal of a local ring, and {lean}`X` a scheme proper over $`\operatorname{Spec} R`. A line
+bundle {lean}`L` on {lean}`X` flat over {lean}`R` whose restriction to $`X \times_R (R / I^n)` is
+trivial for every $`n` is trivial. -/
 theorem mk_eq_one_of_forall_infinitesimalNeighborhood_trivial [IsNoetherianRing R]
     [IsProper (X ↘ Spec (.of R))] (L : InvertibleSheaf X)
     (hL : ∀ x : X, Module.Flat R (L.obj.presheaf.stalk x)) {I : Ideal R}

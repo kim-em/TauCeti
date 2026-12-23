@@ -9,134 +9,158 @@ public import Mathlib.AlgebraicGeometry.QuasiAffine
 public import TauCeti.AlgebraicGeometry.LineBundle.GlobalGeneration.Basic
 import Mathlib.Topology.Separation.Basic
 import TauCeti.AlgebraicGeometry.LineBundle.Twisted.Sections
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Ample line bundles
 
-An invertible sheaf `L` on a scheme `X` is *ample* if `X` is quasi-compact and every point `x` of
-`X` lies in the nonvanishing locus `X_s` of a global section `s` of some positive tensor power
-`L^⊗n` such that `X_s` is affine. This is the positivity notion through which projective
-morphisms, relative `Proj` and the stability of curves are expressed: a stable curve is one whose
-(log-)dualizing sheaf is ample on every fibre.
+An invertible sheaf $`L` on a scheme $`X` is _ample_ if $`X` is quasi-compact and every point $`x`
+of $`X` lies in the nonvanishing locus $`X_s` of a global section $`s` of some positive tensor power
+$`L^{\otimes n}` such that $`X_s` is affine. This is the positivity notion through which projective
+morphisms, relative $`\operatorname{Proj}` and the stability of curves are expressed: a stable curve
+is one whose (log-)dualizing sheaf is ample on every fibre.
 
-Ampleness depends only on the isomorphism class of `L`, and tensor powers are available on
+Ampleness depends only on the isomorphism class of $`L`, and tensor powers are available on
 isomorphism classes, where they are powers in the Picard group. So ampleness is defined here as a
-predicate `LineBundleClass.IsAmple` on line-bundle classes; for a line bundle `L` it reads
-`(LineBundleClass.mk L).IsAmple`. The nonvanishing loci of the global sections of a line bundle
-depend only on its isomorphism class (`Scheme.Modules.range_nonvanishingLocus_eq_of_iso`), so in the
-definition any representative of the class of `L^⊗n` may be used
-(`LineBundleClass.IsAmple.exists_pos_forall_mk_eq`).
+predicate
+{forward (full := TauCeti.AlgebraicGeometry.LineBundleClass.IsAmple)}`LineBundleClass.IsAmple` on
+line-bundle classes; for a line bundle $`L` it reads
+{forward_lean (ns := TauCeti.AlgebraicGeometry.LineBundleClass.IsAmple)}`(LineBundleClass.mk L).IsAmple`.
+The nonvanishing loci of the global sections of a line bundle depend only on its isomorphism class
+({name (full := AlgebraicGeometry.Scheme.Modules.range_nonvanishingLocus_eq_of_iso)}`Scheme.Modules.range_nonvanishingLocus_eq_of_iso`),
+so in the definition any representative of the class of $`L^{\otimes n}` may be used
+({forward (full := TauCeti.AlgebraicGeometry.LineBundleClass.IsAmple.exists_pos_forall_mk_eq)}`LineBundleClass.IsAmple.exists_pos_forall_mk_eq`).
 
-For the trivial class the definition recovers quasi-affineness: the global sections of `𝒪_X` are
-the regular functions `r` on `X`, whose nonvanishing loci are the basic open sets `X_r`, so `𝒪_X` is
-ample exactly when `X` is quasi-compact and covered by affine basic open sets of global functions,
-that is, when `X` is quasi-affine (`LineBundleClass.isAmple_one_iff`). In particular `𝒪_X` is ample
-on every affine scheme, and so is every torsion class there
-(`LineBundleClass.isAmple_of_pow_eq_one`). More generally, every line-bundle class on an affine
-scheme is ample (`LineBundleClass.isAmple_of_isAffine`): the global sections of a line bundle
-generate its stalks, and their nonvanishing loci are affine.
+For the trivial class the definition recovers quasi-affineness: the global sections of
+$`\mathcal{O}_X` are the regular functions $`r` on $`X`, whose nonvanishing loci are the basic open
+sets $`X_r`, so $`\mathcal{O}_X` is ample exactly when $`X` is quasi-compact and covered by affine
+basic open sets of global functions, that is, when $`X` is quasi-affine
+({forward (full := TauCeti.AlgebraicGeometry.LineBundleClass.isAmple_one_iff)}`LineBundleClass.isAmple_one_iff`).
+In particular $`\mathcal{O}_X` is ample on every affine scheme, and so is every torsion class there
+({forward (full := TauCeti.AlgebraicGeometry.LineBundleClass.isAmple_of_pow_eq_one)}`LineBundleClass.isAmple_of_pow_eq_one`).
+More generally, every line-bundle class on an affine scheme is ample
+({forward (full := TauCeti.AlgebraicGeometry.LineBundleClass.isAmple_of_isAffine)}`LineBundleClass.isAmple_of_isAffine`):
+the global sections of a line bundle generate its stalks, and their nonvanishing loci are affine.
 
 A scheme carrying an ample line bundle is quasi-separated
-(`LineBundleClass.IsAmple.quasiSeparatedSpace`): it is covered by affine nonvanishing loci `X_s`,
-and `X_s ∩ X_t` is the nonvanishing locus of the restriction of `t` to the affine scheme `X_s`,
-hence affine. It is even separated (`LineBundleClass.IsAmple.isSeparated`): taking `s` and `t` to
-be sections of one common power `L^{⊗D}`, the functions on `X_s ∩ X_t` are products of functions
-on `X_s` and on `X_t`, since `X_s ∩ X_t` is the basic open set of `t / s` in `X_s` and `s / t` is
-a function on `X_t`.
+({forward (full := TauCeti.AlgebraicGeometry.LineBundleClass.IsAmple.quasiSeparatedSpace)}`LineBundleClass.IsAmple.quasiSeparatedSpace`):
+it is covered by affine nonvanishing loci $`X_s`, and $`X_s \cap X_t` is the nonvanishing locus of
+the restriction of $`t` to the affine scheme $`X_s`, hence affine. It is even separated
+({forward (full := TauCeti.AlgebraicGeometry.LineBundleClass.IsAmple.isSeparated)}`LineBundleClass.IsAmple.isSeparated`):
+taking $`s` and $`t` to be sections of one common power $`L^{\otimes D}`, the functions on
+$`X_s \cap X_t` are products of functions on $`X_s` and on $`X_t`, since $`X_s \cap X_t` is the
+basic open set of $`t / s` in $`X_s` and $`s / t` is a function on $`X_t`.
 
-Ampleness restricts to the nonvanishing locus `X_s` of a global section `s` of any line bundle
-by `LineBundleClass.IsAmple.pullback`, since the inclusion `X_s ⟶ X` is affine. If `s` is a section
-of a positive power of an ample class, its restriction trivializes that power on `X_s`, so the
-restricted class is torsion and `X_s` is quasi-affine
-(`LineBundleClass.IsAmple.isQuasiAffine_nonvanishingLocus`). These quasi-affine opens are the
-pieces from which schemes with an ample line bundle are descended along flat coverings.
-Conversely, on a quasi-compact scheme it suffices for ampleness that the defining nonvanishing loci
-be quasi-affine (`LineBundleClass.isAmple_iff_forall_exists_isQuasiAffine_nonvanishingLocus`). Such
-a scheme is quasi-separated, being covered by the quasi-separated retrocompact opens `X_s`; an
-affine basic open `D(r)` of a quasi-affine `X_s` is then the nonvanishing locus of `s ⊗ t`, where
-`t` is a global section of a positive power extending `r ⊗ sᵐ`.
+Ampleness restricts to the nonvanishing locus $`X_s` of a global section $`s` of any line bundle by
+{forward (full := TauCeti.AlgebraicGeometry.LineBundleClass.IsAmple.pullback)}`LineBundleClass.IsAmple.pullback`,
+since the inclusion $`X_s \longrightarrow X` is affine. If $`s` is a section of a positive power of
+an ample class, its restriction trivializes that power on $`X_s`, so the restricted class is torsion
+and $`X_s` is quasi-affine
+({forward (full := TauCeti.AlgebraicGeometry.LineBundleClass.IsAmple.isQuasiAffine_nonvanishingLocus)}`LineBundleClass.IsAmple.isQuasiAffine_nonvanishingLocus`).
+These quasi-affine opens are the pieces from which schemes with an ample line bundle are descended
+along flat coverings. Conversely, on a quasi-compact scheme it suffices for ampleness that the
+defining nonvanishing loci be quasi-affine
+({forward (full := TauCeti.AlgebraicGeometry.LineBundleClass.isAmple_iff_forall_exists_isQuasiAffine_nonvanishingLocus)}`LineBundleClass.isAmple_iff_forall_exists_isQuasiAffine_nonvanishingLocus`).
+Such a scheme is quasi-separated, being covered by the quasi-separated retrocompact opens $`X_s`; an
+affine basic open $`D(r)` of a quasi-affine $`X_s` is then the nonvanishing locus of $`s \otimes t`,
+where $`t` is a global section of a positive power extending $`r \otimes s^m`.
 
-On a quasi-compact scheme, the affine nonvanishing neighbourhoods need only be
-constructed at closed points (`LineBundleClass.isAmple_iff_forall_isClosed_singleton`).
-No common tensor
-power is required. Every ample class also admits a finite affine cover by such nonvanishing
-loci (`LineBundleClass.IsAmple.exists_finset_isAffineOpen_nonvanishingLocus`).
+On a quasi-compact scheme, the affine nonvanishing neighbourhoods need only be constructed at closed
+points
+({forward (full := TauCeti.AlgebraicGeometry.LineBundleClass.isAmple_iff_forall_isClosed_singleton)}`LineBundleClass.isAmple_iff_forall_isClosed_singleton`).
+No common tensor power is required. Every ample class also admits a finite affine cover by such
+nonvanishing loci
+({forward (full := TauCeti.AlgebraicGeometry.LineBundleClass.IsAmple.exists_finset_isAffineOpen_nonvanishingLocus)}`LineBundleClass.IsAmple.exists_finset_isAffineOpen_nonvanishingLocus`).
 
 Ampleness is preserved by positive tensor powers, tensoring with a globally generated line
 bundle, products of ample classes, and pullback along affine morphisms. In particular it is
 invariant under isomorphisms of schemes. These closure properties are the inputs to transporting
 relative ampleness over affine opens of the base.
 
-These closure properties are ported from `roed-math/TauCeti-w2-fresh`, branch
-`lookahead/StableReduction/relative-ampleness`, commit `efa6fc8f3735`.
+These closure properties are ported from
+[roed-math/TauCeti-w2-fresh](https://github.com/roed-math/TauCeti-w2-fresh), branch
+[lookahead/StableReduction/relative-ampleness](https://github.com/roed-math/TauCeti-w2-fresh/tree/lookahead/StableReduction/relative-ampleness),
+commit [efa6fc8f3735][TauCeti-w2-efa6fc8].
 
 Ampleness on an open subscheme depends only on the underlying open
-(`LineBundleClass.isAmple_pullback_iff_of_isOpenImmersion`), and passes to its basic opens
-(`LineBundleClass.IsAmple.pullback_basicOpen_ι`). Conversely, it can be checked on a finite cover
-of `X` by basic opens `X_g` of global functions
-(`LineBundleClass.IsAmple.of_iSup_basicOpen_eq_top`): such a cover makes `X` quasi-compact and
-quasi-separated, so a section over `X_g` extends to `X` after multiplication by a power of `g`.
-This is the gluing step showing that relative ampleness may be tested on one affine open cover of
-the base.
+({forward (full := TauCeti.AlgebraicGeometry.LineBundleClass.isAmple_pullback_iff_of_isOpenImmersion)}`LineBundleClass.isAmple_pullback_iff_of_isOpenImmersion`),
+and passes to its basic opens
+({forward (full := TauCeti.AlgebraicGeometry.LineBundleClass.IsAmple.pullback_basicOpen_ι)}`LineBundleClass.IsAmple.pullback_basicOpen_ι`).
+Conversely, it can be checked on a finite cover of $`X` by basic opens $`X_g` of global functions
+({forward (full := TauCeti.AlgebraicGeometry.LineBundleClass.IsAmple.of_iSup_basicOpen_eq_top)}`LineBundleClass.IsAmple.of_iSup_basicOpen_eq_top`):
+such a cover makes $`X` quasi-compact and quasi-separated, so a section over $`X_g` extends to $`X`
+after multiplication by a power of $`g`. This is the gluing step showing that relative ampleness may
+be tested on one affine open cover of the base.
 
 ## Main definitions
 
-* `TauCeti.AlgebraicGeometry.LineBundleClass.IsAmple a`: the line-bundle class `a` is ample.
+* {forward_lean}`TauCeti.AlgebraicGeometry.LineBundleClass.IsAmple a`: the line-bundle class $`a` is
+  ample.
 
 ## Main results
 
-* `LineBundleClass.isAmple_pow_iff`: a positive power is ample exactly when the class is.
-* `LineBundleClass.IsAmple.mul_mk_of_isGloballyGenerated` and `LineBundleClass.IsAmple.mul`:
+* {forward (full := TauCeti.AlgebraicGeometry.LineBundleClass.isAmple_pow_iff)}`LineBundleClass.isAmple_pow_iff`:
+  a positive power is ample exactly when the class is.
+* {forward (full := TauCeti.AlgebraicGeometry.LineBundleClass.IsAmple.mul_mk_of_isGloballyGenerated)}`LineBundleClass.IsAmple.mul_mk_of_isGloballyGenerated`
+  and
+  {forward (full := TauCeti.AlgebraicGeometry.LineBundleClass.IsAmple.mul)}`LineBundleClass.IsAmple.mul`:
   tensoring with a globally generated line bundle, or another ample class, preserves ampleness.
-* `LineBundleClass.IsAmple.pow_mul_pow`: a product `aᵐ bⁿ` of powers of two ample classes, not
-  both exponents zero, is ample.
-* `LineBundleClass.IsAmple.mul_pullback`: an ample class tensored with the pullback of an ample
-  class along any morphism is ample.
-* `LineBundleClass.IsAmple.pullback` and `LineBundleClass.isAmple_pullback_iff_of_isIso`:
+* {forward (full := TauCeti.AlgebraicGeometry.LineBundleClass.IsAmple.pow_mul_pow)}`LineBundleClass.IsAmple.pow_mul_pow`:
+  a product $`a^m b^n` of powers of two ample classes, not both exponents zero, is ample.
+* {forward (full := TauCeti.AlgebraicGeometry.LineBundleClass.IsAmple.mul_pullback)}`LineBundleClass.IsAmple.mul_pullback`:
+  an ample class tensored with the pullback of an ample class along any morphism is ample.
+* {forward (full := TauCeti.AlgebraicGeometry.LineBundleClass.IsAmple.pullback)}`LineBundleClass.IsAmple.pullback`
+  and
+  {forward (full := TauCeti.AlgebraicGeometry.LineBundleClass.isAmple_pullback_iff_of_isIso)}`LineBundleClass.isAmple_pullback_iff_of_isIso`:
   affine pullback preserves ampleness, and isomorphic schemes have corresponding ample classes.
 
-* `TauCeti.AlgebraicGeometry.LineBundleClass.IsAmple.exists_pos_forall_mk_eq`: the defining
+* {forward}`TauCeti.AlgebraicGeometry.LineBundleClass.IsAmple.exists_pos_forall_mk_eq`: the defining
   sections can be taken in any line bundle representing the relevant power.
-* `TauCeti.AlgebraicGeometry.LineBundleClass.IsAmple.of_pow`: if a positive power `aⁿ` is ample,
-  then so is `a`.
-* `TauCeti.AlgebraicGeometry.LineBundleClass.isAmple_one_iff`: the structure sheaf is ample
-  exactly when `X` is quasi-affine.
-* `LineBundleClass.isAmple_iff_forall_isClosed_singleton`: on a quasi-compact
-  scheme, the defining affine nonvanishing neighbourhoods need only cover the closed points.
-* `TauCeti.AlgebraicGeometry.LineBundleClass.IsAmple.exists_finset_isAffineOpen_nonvanishingLocus`:
+* {forward}`TauCeti.AlgebraicGeometry.LineBundleClass.IsAmple.of_pow`: if a positive power $`a^n` is
+  ample, then so is $`a`.
+* {forward}`TauCeti.AlgebraicGeometry.LineBundleClass.isAmple_one_iff`: the structure sheaf is ample
+  exactly when $`X` is quasi-affine.
+* {forward (full := TauCeti.AlgebraicGeometry.LineBundleClass.isAmple_iff_forall_isClosed_singleton)}`LineBundleClass.isAmple_iff_forall_isClosed_singleton`:
+  on a quasi-compact scheme, the defining affine nonvanishing neighbourhoods need only cover the
+  closed points.
+* {forward}`TauCeti.AlgebraicGeometry.LineBundleClass.IsAmple.exists_finset_isAffineOpen_nonvanishingLocus`:
   finitely many such nonvanishing loci cover a scheme carrying an ample class.
-* `TauCeti.AlgebraicGeometry.InvertibleSheaf.exists_finset_nonvanishingLocus_eq_of_dvd`:
-  a finite affine open cover of `X` and a positive exponent `D` such that every member of the
-  cover is the nonvanishing locus of a global section of `L^{⊗P}`, for every positive multiple
-  `P` of `D`.
-* `TauCeti.AlgebraicGeometry.InvertibleSheaf.exists_common_power_nonvanishing_cover`:
-  some positive tensor power `L^{⊗D}` admits global sections with affine nonvanishing loci
-  covering `X`.
-* `TauCeti.AlgebraicGeometry.LineBundleClass.isAmple_of_isAffine`: on an affine scheme every
-  line-bundle class is ample.
-* `TauCeti.AlgebraicGeometry.LineBundleClass.IsAmple.quasiSeparatedSpace`: a scheme with an ample
-  line-bundle class is quasi-separated.
-* `TauCeti.AlgebraicGeometry.LineBundleClass.IsAmple.isSeparated`: a scheme with an ample
+* {forward}`TauCeti.AlgebraicGeometry.InvertibleSheaf.exists_finset_nonvanishingLocus_eq_of_dvd`: a
+  finite affine open cover of $`X` and a positive exponent $`D` such that every member of the cover
+  is the nonvanishing locus of a global section of $`L^{\otimes P}`, for every positive multiple
+  $`P` of $`D`.
+* {forward}`TauCeti.AlgebraicGeometry.InvertibleSheaf.exists_common_power_nonvanishing_cover`:
+  some positive tensor power $`L^{\otimes D}` admits global sections with affine nonvanishing loci
+  covering $`X`.
+* {forward}`TauCeti.AlgebraicGeometry.LineBundleClass.isAmple_of_isAffine`: on an affine scheme
+  every line-bundle class is ample.
+* {forward}`TauCeti.AlgebraicGeometry.LineBundleClass.IsAmple.quasiSeparatedSpace`: a scheme with an
+  ample line-bundle class is quasi-separated.
+* {forward}`TauCeti.AlgebraicGeometry.LineBundleClass.IsAmple.isSeparated`: a scheme with an ample
   line-bundle class is separated.
-* `TauCeti.AlgebraicGeometry.LineBundleClass.IsAmple.isQuasiAffine_nonvanishingLocus`: the
+* {forward}`TauCeti.AlgebraicGeometry.LineBundleClass.IsAmple.isQuasiAffine_nonvanishingLocus`: the
   nonvanishing locus of a global section of a positive power of an ample class is quasi-affine.
-* `LineBundleClass.isAmple_iff_forall_exists_isQuasiAffine_nonvanishingLocus`: on a
-  quasi-compact scheme, quasi-affine nonvanishing loci suffice for ampleness.
-* `TauCeti.AlgebraicGeometry.LineBundleClass.isAmple_pullback_iff_of_isOpenImmersion`: ampleness
-  on an open subscheme depends only on the open.
-* `TauCeti.AlgebraicGeometry.LineBundleClass.IsAmple.pullback_basicOpen_ι`: ampleness on an open
-  passes to the basic opens of its regular functions.
-* `TauCeti.AlgebraicGeometry.LineBundleClass.IsAmple.of_iSup_basicOpen_eq_top`: ampleness on the
-  members of a finite cover by basic opens of global functions implies ampleness.
+* {forward (full := TauCeti.AlgebraicGeometry.LineBundleClass.isAmple_iff_forall_exists_isQuasiAffine_nonvanishingLocus)}`LineBundleClass.isAmple_iff_forall_exists_isQuasiAffine_nonvanishingLocus`:
+  on a quasi-compact scheme, quasi-affine nonvanishing loci suffice for ampleness.
+* {forward}`TauCeti.AlgebraicGeometry.LineBundleClass.isAmple_pullback_iff_of_isOpenImmersion`:
+  ampleness on an open subscheme depends only on the open.
+* {forward}`TauCeti.AlgebraicGeometry.LineBundleClass.IsAmple.pullback_basicOpen_ι`: ampleness on an
+  open passes to the basic opens of its regular functions.
+* {forward}`TauCeti.AlgebraicGeometry.LineBundleClass.IsAmple.of_iSup_basicOpen_eq_top`: ampleness
+  on the members of a finite cover by basic opens of global functions implies ampleness.
 
 ## References
 
 * [The Stacks Project, Tag 01PS](https://stacks.math.columbia.edu/tag/01PS), the definition of an
   ample invertible sheaf, and the section of the same chapter on affine and quasi-affine schemes,
-  where quasi-affineness is characterized by ampleness of `𝒪_X`.
-* The Stacks Project, *Properties of Schemes*, Section *Ample invertible sheaves*, where a scheme
+  where quasi-affineness is characterized by ampleness of $`\mathcal{O}_X`.
+* The Stacks Project, _Properties of Schemes_, Section _Ample invertible sheaves_, where a scheme
   with an ample invertible sheaf is shown to be separated.
-* R. Hartshorne, *Algebraic Geometry*, Chapter II, Section 7.
+* R. Hartshorne, _Algebraic Geometry_, Chapter II, Section 7.
+
+[TauCeti-w2-efa6fc8]: https://github.com/roed-math/TauCeti-w2-fresh/tree/efa6fc8f3735429eb3c763c1304db4db05ff5394
 -/
 
 public section
@@ -149,10 +173,10 @@ universe u
 
 variable {X : Scheme.{u}}
 
-/-- A line-bundle class `a` on `X` is **ample** if `X` is quasi-compact and every point `x` lies in
-the nonvanishing locus `X_s` of a global section `s` of a line bundle of class `aⁿ`, for some
-`n > 0`, such that `X_s` is affine. For a line bundle `L`, this says that `L` is ample, with
-`L^⊗n` represented by any line bundle of class `(mk L)ⁿ`. -/
+/-- A line-bundle class {lean}`a` on {lean}`X` is *ample* if {lean}`X` is quasi-compact and every
+point $`x` lies in the nonvanishing locus $`X_s` of a global section $`s` of a line bundle of class
+$`a^n`, for some $`n > 0`, such that $`X_s` is affine. For a line bundle $`L`, this says that $`L`
+is ample, with $`L^{\otimes n}` represented by any line bundle of class $`(mk L)^n`. -/
 structure IsAmple (a : LineBundleClass X) : Prop where
   /-- A scheme carrying an ample line bundle is quasi-compact. -/
   compactSpace : CompactSpace X
@@ -161,9 +185,9 @@ structure IsAmple (a : LineBundleClass X) : Prop where
     ∃ n : ℕ, 0 < n ∧ ∃ (L : InvertibleSheaf X) (_ : mk L = a ^ n) (s : Γ(L.obj, ⊤)),
       x ∈ L.obj.nonvanishingLocus s ∧ IsAffineOpen (L.obj.nonvanishingLocus s)
 
-/-- The sections defining ampleness can be found in every line bundle of the relevant class: if `a`
-is ample, then each point `x` has some `n > 0` such that every line bundle `L` of class `aⁿ` has a
-global section `s` with `x ∈ X_s` and `X_s` affine. -/
+/-- The sections defining ampleness can be found in every line bundle of the relevant class: if
+{lean}`a` is ample, then each point {lean}`x` has some $`n > 0` such that every line bundle $`L` of
+class $`a^n` has a global section $`s` with $`x \in X_s` and $`X_s` affine. -/
 theorem IsAmple.exists_pos_forall_mk_eq {a : LineBundleClass X} (h : a.IsAmple) (x : X) :
     ∃ n : ℕ, 0 < n ∧ ∀ L : InvertibleSheaf X, LineBundleClass.mk L = a ^ n →
       ∃ s : Γ(L.obj, ⊤),
@@ -177,7 +201,7 @@ theorem IsAmple.exists_pos_forall_mk_eq {a : LineBundleClass X} (h : a.IsAmple) 
     exact ⟨s₀, rfl⟩
   exact ⟨s, hs ▸ hx, hs ▸ hs₀⟩
 
-/-- If a positive power `aⁿ` of a line-bundle class is ample, then so is `a`. -/
+/-- If a positive power $`a^n` of a line-bundle class is ample, then so is {lean}`a`. -/
 theorem IsAmple.of_pow {a : LineBundleClass X} {n : ℕ} (hn : 0 < n) (h : (a ^ n).IsAmple) :
     a.IsAmple where
   compactSpace := h.compactSpace
@@ -185,8 +209,8 @@ theorem IsAmple.of_pow {a : LineBundleClass X} {n : ℕ} (hn : 0 < n) (h : (a ^ 
     obtain ⟨m, hm, L, hL, s, hx, hs⟩ := h.exists_isAffineOpen_nonvanishingLocus x
     exact ⟨n * m, Nat.mul_pos hn hm, L, hL.trans (pow_mul a n m).symm, s, hx, hs⟩
 
-/-- **Positive powers of an ample class are ample.** If `a` is ample and `k > 0`, then `aᵏ` is
-ample. -/
+/-- *Positive powers of an ample class are ample.* If {lean}`a` is ample and $`k > 0`, then $`a^k`
+is ample. -/
 theorem IsAmple.pow {a : LineBundleClass X} (h : a.IsAmple) {k : ℕ} (hk : 0 < k) :
     (a ^ k).IsAmple where
   compactSpace := h.compactSpace
@@ -199,7 +223,7 @@ theorem IsAmple.pow {a : LineBundleClass X} (h : a.IsAmple) {k : ℕ} (hk : 0 < 
       (by rw [hL', hL, ← pow_mul, ← pow_mul, mul_comm]) s
     exact ⟨n, hn, L', hL', s', hs' ▸ hx, hs' ▸ hs⟩
 
-/-- For `k > 0`, the power `aᵏ` of a line-bundle class is ample exactly when `a` is. -/
+/-- For $`k > 0`, the power $`a^k` of a line-bundle class is ample exactly when {lean}`a` is. -/
 @[simp]
 theorem isAmple_pow_iff {a : LineBundleClass X} {k : ℕ} (hk : 0 < k) :
     (a ^ k).IsAmple ↔ a.IsAmple :=
@@ -234,22 +258,23 @@ theorem IsAmple.mul_of_forall_exists_nonvanishingLocus {a b : LineBundleClass X}
     · rw [mk_tensorObj, hL', hM', mul_pow]
     · exact hu ▸ hs.inf_nonvanishingLocus le_top t
 
-/-- **An ample class times a globally generated line bundle is ample.** If `a` is ample and the
-line bundle `K` is globally generated, then `a · [K]` is ample. -/
+/-- *An ample class times a globally generated line bundle is ample.* If {lean}`a` is ample and the
+line bundle {lean}`K` is globally generated, then $`a \cdot [K]` is ample. -/
 theorem IsAmple.mul_mk_of_isGloballyGenerated {a : LineBundleClass X} (h : a.IsAmple)
     {K : InvertibleSheaf X} (hK : K.IsGloballyGenerated) : (a * LineBundleClass.mk K).IsAmple :=
   h.mul_of_forall_exists_nonvanishingLocus fun x ↦ by
     obtain ⟨t, hxt⟩ := InvertibleSheaf.isGloballyGenerated_iff.mp hK x
     exact ⟨1, Nat.one_pos, K, (pow_one _).symm, t, hxt⟩
 
-/-- **Products of ample classes are ample.** If `a` and `b` are ample, then so is `a * b`. -/
+/-- *Products of ample classes are ample.* If {lean}`a` and {lean}`b` are ample, then so is
+$`a \cdot b`. -/
 theorem IsAmple.mul {a b : LineBundleClass X} (ha : a.IsAmple) (hb : b.IsAmple) :
     (a * b).IsAmple :=
   ha.mul_of_forall_exists_nonvanishingLocus fun x ↦ by
     obtain ⟨m, hm, M, hM, t, hxt, -⟩ := hb.exists_isAffineOpen_nonvanishingLocus x
     exact ⟨m, hm, M, hM, t, hxt⟩
 
-/-- A product `aᵐ bⁿ` of powers of two ample classes is ample unless both exponents vanish. -/
+/-- A product $`a^m b^n` of powers of two ample classes is ample unless both exponents vanish. -/
 theorem IsAmple.pow_mul_pow {a b : LineBundleClass X} (ha : a.IsAmple) (hb : b.IsAmple)
     {m n : ℕ} (hmn : 0 < m + n) : (a ^ m * b ^ n).IsAmple := by
   rcases Nat.eq_zero_or_pos m with rfl | hm
@@ -258,7 +283,7 @@ theorem IsAmple.pow_mul_pow {a b : LineBundleClass X} (ha : a.IsAmple) (hb : b.I
   · simpa using ha.pow hm
   exact (ha.pow hm).mul (hb.pow hn)
 
-/-- **An ample class times the pullback of an ample class is ample.** -/
+/-- *An ample class times the pullback of an ample class is ample.* -/
 theorem IsAmple.mul_pullback {Y : Scheme.{u}} {f : X ⟶ Y} {a : LineBundleClass X}
     {b : LineBundleClass Y} (ha : a.IsAmple) (hb : b.IsAmple) :
     (a * LineBundleClass.pullback f b).IsAmple :=
@@ -275,9 +300,9 @@ theorem IsAmple.mul_pullback {Y : Scheme.{u}} {f : X ⟶ Y} {a : LineBundleClass
     rw [Scheme.Hom.nonvanishingLocus_pullbackSectionsLE f (U := ⊤) (V := ⊤) (by simp) t]
     exact ⟨TopologicalSpace.Opens.mem_top x, hxt⟩
 
-/-- **Ampleness is preserved by pullback along an affine morphism.** If `a` is ample on `Y` and
-`e : X ⟶ Y` is an affine morphism, for instance a closed immersion or an isomorphism, then the
-pullback of `a` to `X` is ample. -/
+/-- *Ampleness is preserved by pullback along an affine morphism.* If {lean}`a` is ample on
+{lean}`Y` and $`e : X \longrightarrow Y` is an affine morphism, for instance a closed immersion or
+an isomorphism, then the pullback of {lean}`a` to {lean}`X` is ample. -/
 theorem IsAmple.pullback {Y : Scheme.{u}} {a : LineBundleClass Y} (h : a.IsAmple) (e : X ⟶ Y)
     [IsAffineHom e] : (pullback e a).IsAmple where
   compactSpace := by
@@ -296,17 +321,18 @@ theorem IsAmple.pullback {Y : Scheme.{u}} {a : LineBundleClass Y} (h : a.IsAmple
     refine ⟨n, hn, (InvertibleSheaf.pullback e).obj L, ?_, s', hs' ▸ hx, hs' ▸ hs.preimage e⟩
     rw [← pullback_mk, hL, pullback_pow]
 
-/-- **Ampleness is invariant under isomorphisms of schemes**: for an isomorphism `e : X ⟶ Y`, the
-pullback of `a` to `X` is ample exactly when `a` is ample. -/
+/-- *Ampleness is invariant under isomorphisms of schemes*: for an isomorphism
+$`e : X \longrightarrow Y`, the pullback of {lean}`a` to {lean}`X` is ample exactly when {lean}`a`
+is ample. -/
 @[simp]
 theorem isAmple_pullback_iff_of_isIso {Y : Scheme.{u}} (e : X ⟶ Y) [IsIso e]
     (a : LineBundleClass Y) : (pullback e a).IsAmple ↔ a.IsAmple := by
   refine ⟨fun h ↦ ?_, fun h ↦ h.pullback e⟩
   simpa using h.pullback (inv e)
 
-/-- The structure sheaf `𝒪_X` is ample exactly when `X` is quasi-affine: the nonvanishing loci of
-global sections of a line bundle isomorphic to `𝒪_X` are the basic open sets of global regular
-functions. -/
+/-- The structure sheaf $`\mathcal{O}_X` is ample exactly when {lean}`X` is quasi-affine: the
+nonvanishing loci of global sections of a line bundle isomorphic to $`\mathcal{O}_X` are the basic
+open sets of global regular functions. -/
 @[simp]
 theorem isAmple_one_iff : (1 : LineBundleClass X).IsAmple ↔ X.IsQuasiAffine := by
   refine ⟨fun h ↦ ?_, fun h ↦ ⟨inferInstance, fun x ↦ ?_⟩⟩
@@ -383,7 +409,7 @@ theorem IsAmple.exists_finset_isAffineOpen_nonvanishingLocus {a : LineBundleClas
     obtain ⟨x, -, rfl⟩ := Finset.mem_image.mp hU
     exact ⟨hs x, n x, hn x, L x, hL x, s x, rfl⟩
 
-/-- **Every line bundle on an affine scheme is ample.** The global sections of a line bundle `L` on
+/-- *Every line bundle on an affine scheme is ample.* The global sections of a line bundle $`L` on
 an affine scheme generate every stalk, and their nonvanishing loci are affine. -/
 theorem isAmple_of_isAffine [IsAffine X] (a : LineBundleClass X) : a.IsAmple where
   compactSpace := inferInstance
@@ -401,9 +427,9 @@ universe u
 
 variable {X : Scheme.{u}}
 
-/-- For an ample line bundle `L`, there are a positive exponent `D` and a finite cover of `X` by
-affine opens such that, for every positive multiple `P` of `D`, each member of the cover is the
-nonvanishing locus of a global section of `L^{⊗P}`. -/
+/-- For an ample line bundle {lean}`L`, there are a positive exponent $`D` and a finite cover of
+{lean}`X` by affine opens such that, for every positive multiple $`P` of $`D`, each member of the
+cover is the nonvanishing locus of a global section of $`L^{\otimes P}`. -/
 theorem exists_finset_nonvanishingLocus_eq_of_dvd (L : InvertibleSheaf X)
     (hL : (LineBundleClass.mk L).IsAmple) :
     ∃ (D : ℕ) (_ : 0 < D) (S : Finset X.Opens), (∀ U ∈ S, IsAffineOpen U) ∧
@@ -424,8 +450,8 @@ theorem exists_finset_nonvanishingLocus_eq_of_dvd (L : InvertibleSheaf X)
   refine ⟨(eqToIso (tensorPow_obj L P)).hom.app ⊤ t, ?_⟩
   rw [Scheme.Modules.nonvanishingLocus_hom_app, ht, hs]
 
-/-- For an ample line bundle `L`, some positive power `L^{⊗D}` admits global sections whose
-affine nonvanishing loci cover `X`. -/
+/-- For an ample line bundle {lean}`L`, some positive power $`L^{\otimes D}` admits global sections
+whose affine nonvanishing loci cover {lean}`X`. -/
 theorem exists_common_power_nonvanishing_cover (L : InvertibleSheaf X)
     (hL : (LineBundleClass.mk L).IsAmple) :
     ∃ (D : ℕ) (_ : 0 < D), ∀ x : X, ∃ t : Γ(TauCeti.tensorPow L.obj D, ⊤),
@@ -445,38 +471,39 @@ universe u
 
 variable {X : Scheme.{u}}
 
-/-- **A scheme carrying an ample line bundle is separated.** Some positive power `L^{⊗D}` of a line
-bundle `L` of the ample class has global sections whose affine nonvanishing loci cover `X`
-(`InvertibleSheaf.exists_common_power_nonvanishing_cover`), and a scheme covered by affine
-nonvanishing loci of global sections of one invertible sheaf is separated
-(`Scheme.Modules.isSeparated_of_forall_isAffineOpen_nonvanishingLocus`). -/
+/-- *A scheme carrying an ample line bundle is separated.* Some positive power $`L^{\otimes D}` of a
+line bundle $`L` of the ample class has global sections whose affine nonvanishing loci cover
+{lean}`X` ({name}`InvertibleSheaf.exists_common_power_nonvanishing_cover`), and a scheme covered by
+affine nonvanishing loci of global sections of one invertible sheaf is separated
+({name}`Scheme.Modules.isSeparated_of_forall_isAffineOpen_nonvanishingLocus`). -/
 theorem IsAmple.isSeparated {a : LineBundleClass X} (h : a.IsAmple) : X.IsSeparated := by
   obtain ⟨L, rfl⟩ := mk_surjective a
   obtain ⟨D, -, hD⟩ := L.exists_common_power_nonvanishing_cover h
   exact Scheme.Modules.isSeparated_of_forall_isAffineOpen_nonvanishingLocus hD
 
-/-- **A scheme carrying an ample line bundle is quasi-separated**, since it is even separated
-(`LineBundleClass.IsAmple.isSeparated`). -/
+/-- *A scheme carrying an ample line bundle is quasi-separated*, since it is even separated
+({name}`LineBundleClass.IsAmple.isSeparated`). -/
 theorem IsAmple.quasiSeparatedSpace {a : LineBundleClass X} (h : a.IsAmple) :
     QuasiSeparatedSpace X :=
   have := h.isSeparated
   inferInstance
 
-/-- **Nonvanishing loci of sections of positive powers of an ample class are quasi-affine.** If `a`
-is ample, `n > 0` and `s` is a global section of a line bundle `L` of class `aⁿ`, then the open
-subscheme `X_s` is quasi-affine. The restriction of `a` to `X_s` is ample, and its `n`-th power is
-trivial there, since `s` vanishes nowhere on `X_s`; so the trivial class is ample on `X_s`. -/
+/-- *Nonvanishing loci of sections of positive powers of an ample class are quasi-affine.* If
+{lean}`a` is ample, $`n > 0` and {lean}`s` is a global section of a line bundle {lean}`L` of class
+$`a^n`, then the open subscheme $`X_s` is quasi-affine. The restriction of {lean}`a` to $`X_s` is
+ample, and its {lean}`n`-th power is trivial there, since {lean}`s` vanishes nowhere on $`X_s`; so
+the trivial class is ample on $`X_s`. -/
 theorem IsAmple.isQuasiAffine_nonvanishingLocus {a : LineBundleClass X} (ha : a.IsAmple)
     {n : ℕ} (hn : 0 < n) {L : InvertibleSheaf X} (hL : LineBundleClass.mk L = a ^ n)
     (s : Γ(L.obj, ⊤)) : (L.obj.nonvanishingLocus s).toScheme.IsQuasiAffine := by
   rw [← isAmple_one_iff, ← pullback_nonvanishingLocus_ι_pow_eq_one hL s]
   exact (ha.pullback _).pow hn
 
-/-- A point of a quasi-affine nonvanishing locus `X_s` of a global section `s` of a line bundle `L`
-lies in an affine nonvanishing locus `X_u` of a global section `u` of a positive tensor power of
-`L`. The point has an affine neighbourhood in `X_s` cut out by a function `r` on `X_s`; some
-`r ⊗ sᵐ` with `m > 0` extends to a global section `t` of `L^{⊗m}`, and `u = s ⊗ t` vanishes nowhere
-exactly on that neighbourhood. -/
+/-- A point of a quasi-affine nonvanishing locus $`X_s` of a global section {lean}`s` of a line
+bundle {lean}`L` lies in an affine nonvanishing locus $`X_u` of a global section $`u` of a positive
+tensor power of {lean}`L`. The point has an affine neighbourhood in $`X_s` cut out by a function
+$`r` on $`X_s`; some $`r \otimes s^m` with $`m > 0` extends to a global section $`t` of
+$`L^{\otimes m}`, and $`u = s \otimes t` vanishes nowhere exactly on that neighbourhood. -/
 private theorem exists_isAffineOpen_nonvanishingLocus_of_isQuasiAffine [CompactSpace X]
     [QuasiSeparatedSpace X] (L : InvertibleSheaf X) (s : Γ(L.obj, ⊤))
     [(L.obj.nonvanishingLocus s).toScheme.IsQuasiAffine] {x : X}
@@ -511,10 +538,10 @@ private theorem exists_isAffineOpen_nonvanishingLocus_of_isQuasiAffine [CompactS
     (Scheme.Modules.nonvanishingLocus_tmulRight s t).trans hVt
   exact ⟨m + 1, m.succ_pos, _, hu ▸ hxr₀, hu ▸ haff⟩
 
-/-- **Ampleness from quasi-affine nonvanishing loci.** On a quasi-compact scheme, a line-bundle
-class `a` is ample exactly when every point lies in the nonvanishing locus `X_s` of a global
-section `s` of a line bundle of class `aⁿ`, for some `n > 0`, such that `X_s` is quasi-affine.
-This weakens the defining condition, which asks for `X_s` to be affine. -/
+/-- *Ampleness from quasi-affine nonvanishing loci.* On a quasi-compact scheme, a line-bundle
+class {lean}`a` is ample exactly when every point lies in the nonvanishing locus $`X_s` of a global
+section $`s` of a line bundle of class $`a^n`, for some $`n > 0`, such that $`X_s` is quasi-affine.
+This weakens the defining condition, which asks for $`X_s` to be affine. -/
 theorem isAmple_iff_forall_exists_isQuasiAffine_nonvanishingLocus [CompactSpace X]
     {a : LineBundleClass X} :
     a.IsAmple ↔ ∀ x : X, ∃ n : ℕ, 0 < n ∧ ∃ (L : InvertibleSheaf X) (_ : mk L = a ^ n)
@@ -544,9 +571,9 @@ theorem isAmple_iff_forall_exists_isQuasiAffine_nonvanishingLocus [CompactSpace 
   refine ⟨n * m, Nat.mul_pos hn hm, L.objTensorPow m, ?_, u, hxu, hu⟩
   rw [mk_objTensorPow, hL, pow_mul]
 
-/-- **Ampleness on an open subscheme depends only on the open.** For an open immersion
-`j : Y ⟶ X`, the pullback of `a` to `Y` is ample exactly when the restriction of `a` to the open
-subscheme `j(Y)` of `X` is ample. -/
+/-- *Ampleness on an open subscheme depends only on the open.* For an open immersion
+$`j : Y \longrightarrow X`, the pullback of {lean}`a` to {lean}`Y` is ample exactly when the
+restriction of {lean}`a` to the open subscheme $`j(Y)` of {lean}`X` is ample. -/
 theorem isAmple_pullback_iff_of_isOpenImmersion {Y : Scheme.{u}} (j : Y ⟶ X) [IsOpenImmersion j]
     (a : LineBundleClass X) :
     (pullback j a).IsAmple ↔ (pullback j.opensRange.ι a).IsAmple := by
@@ -554,8 +581,8 @@ theorem isAmple_pullback_iff_of_isOpenImmersion {Y : Scheme.{u}} (j : Y ⟶ X) [
   rw [← isAmple_pullback_iff_of_isIso (IsOpenImmersion.isoOfRangeEq j _ e).hom
     (pullback j.opensRange.ι a), pullback_comp, IsOpenImmersion.isoOfRangeEq_hom_fac]
 
-/-- Restricting a line-bundle class to an open `U` and then to an open `V` of `U` is ample
-exactly when its restriction to the image of `V` in the ambient scheme is ample. -/
+/-- Restricting a line-bundle class to an open {lean}`U` and then to an open {lean}`V` of {lean}`U`
+is ample exactly when its restriction to the image of {lean}`V` in the ambient scheme is ample. -/
 theorem isAmple_pullback_ι_pullback_ι_iff {a : LineBundleClass X}
     (U : X.Opens) (V : U.toScheme.Opens) :
     (pullback V.ι (pullback U.ι a)).IsAmple ↔
@@ -563,17 +590,18 @@ theorem isAmple_pullback_ι_pullback_ι_iff {a : LineBundleClass X}
   rw [pullback_comp, isAmple_pullback_iff_of_isOpenImmersion, Scheme.Hom.opensRange_comp,
     Scheme.Opens.opensRange_ι]
 
-/-- **Ampleness restricts to basic opens.** If `a` is ample on an open subscheme `U` of `X`, then
-it is ample on the basic open `X_r` of every regular function `r` on `U`. -/
+/-- *Ampleness restricts to basic opens.* If {lean}`a` is ample on an open subscheme {lean}`U` of
+{lean}`X`, then it is ample on the basic open $`X_r` of every regular function {lean}`r` on
+{lean}`U`. -/
 theorem IsAmple.pullback_basicOpen_ι {U : X.Opens} {a : LineBundleClass X}
     (h : (LineBundleClass.pullback U.ι a).IsAmple) (r : Γ(X, U)) :
     (LineBundleClass.pullback (X.basicOpen r).ι a).IsAmple := by
   have h' := h.pullback (U.toScheme.basicOpen (U.topIso.inv r)).ι
   rwa [isAmple_pullback_ι_pullback_ι_iff, Scheme.Opens.ι_image_basicOpen_topIso_inv] at h'
 
-/-- On a quasi-compact quasi-separated scheme `X`, if `a` is ample on the basic open `X_g` of a
-global function `g`, then every point of `X_g` lies in an affine nonvanishing locus of a global
-section of a line bundle of class `aⁿ` for some `n > 0`. -/
+/-- On a quasi-compact quasi-separated scheme {lean}`X`, if {lean}`a` is ample on the basic open
+$`X_g` of a global function {lean}`g`, then every point of $`X_g` lies in an affine nonvanishing
+locus of a global section of a line bundle of class $`a^n` for some $`n > 0`. -/
 private theorem exists_isAffineOpen_nonvanishingLocus_of_mem_basicOpen [CompactSpace X]
     [QuasiSeparatedSpace X] {a : LineBundleClass X} {g : Γ(X, ⊤)}
     (h : (LineBundleClass.pullback (X.basicOpen g).ι a).IsAmple) {x : X} (hi : x ∈ X.basicOpen g) :
@@ -605,9 +633,9 @@ private theorem exists_isAffineOpen_nonvanishingLocus_of_mem_basicOpen [CompactS
   · rw [Scheme.Modules.nonvanishingLocus_smul, hts, ← himage]
     exact hs'.image_of_isOpenImmersion D.ι
 
-/-- **Ampleness can be checked on a finite cover by basic opens.** Let `g i` be finitely many
-regular functions on `X` whose basic opens `X_{g i}` cover `X`. If `a` is ample on every `X_{g i}`,
-then `a` is ample on `X`. -/
+/-- *Ampleness can be checked on a finite cover by basic opens.* Let $`g(i)` be finitely many
+regular functions on {lean}`X` whose basic opens $`X_{g i}` cover {lean}`X`. If {lean}`a` is ample
+on every $`X_{g i}`, then {lean}`a` is ample on {lean}`X`. -/
 theorem IsAmple.of_iSup_basicOpen_eq_top {ι : Type*} [Finite ι] (g : ι → Γ(X, ⊤))
     (hg : ⨆ i, X.basicOpen (g i) = ⊤) {a : LineBundleClass X}
     (h : ∀ i, (LineBundleClass.pullback (X.basicOpen (g i)).ι a).IsAmple) : a.IsAmple := by

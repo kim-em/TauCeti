@@ -9,6 +9,8 @@ public import TauCeti.AlgebraicGeometry.Limits.Affine.Transition
 
 import TauCeti.Topology.Spectral.Limits.Detection
 
+set_option doc.verso true
+
 /-!
 # Open families and constructible containment under affine inverse limits
 

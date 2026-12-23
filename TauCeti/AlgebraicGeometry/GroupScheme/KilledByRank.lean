@@ -12,41 +12,47 @@ import TauCeti.Algebra.AlgebraicGroup.CommHopfAlgCat.SchemePoints
 import TauCeti.AlgebraicGeometry.AffineGroupScheme.CartierDuality.Rank
 import TauCeti.AlgebraicGeometry.GroupScheme.FiniteFlat.Affine
 import TauCeti.CategoryTheory.Monoidal.Mon
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Finite locally free commutative group schemes are killed by their rank
 
-Let `G` be a finite locally free commutative group scheme over an arbitrary scheme `S`, of
-constant rank `n`. Then every point of `G` is killed by `n`: for every scheme `X` over `S` and
-every `x : X ⟶ G` over `S`, the `n`-th power of `x` in the group of `X`-valued points is the
-unit. This is Deligne's theorem. It is what makes a point of exact order `n` of an elliptic curve
-an `n`-torsion point, and the kernel of an isogeny of degree `n` a subgroup killed by `n`.
+Let $`G` be a finite locally free commutative group scheme over an arbitrary scheme $`S`, of
+constant rank $`n`. Then every point of $`G` is killed by $`n`: for every scheme $`X` over $`S` and
+every $`x : X \longrightarrow G` over $`S`, the $`n`-th power of $`x` in the group of $`X`-valued
+points is the unit. This is Deligne's theorem. It is what makes a point of exact order $`n` of an
+elliptic curve an $`n`-torsion point, and the kernel of an isogeny of degree $`n` a subgroup killed
+by $`n`.
 
-The affine case is `TauCeti.AlgHom.convPow_eq_one_of_rankAtStalk`, stated for a commutative and
-cocommutative Hopf algebra which is finite flat of constant stalk rank. Over `Spec R`, the
-group scheme `G` is the Hopf spectrum of its coordinate Hopf algebra
-(`TauCeti.FiniteLocallyFreeCommAffineGroupSchemeCat.hopfSpecCoordinateHopfAlgebraGrpIso`), whose
-local rank is the rank of `G` (`finrank_eq_rankAtStalk_coordinateHopfAlgebra`), and Mathlib's
-`AlgebraicGeometry.Spec.mapMulEquiv` identifies the points of a Hopf spectrum with the
-convolution group, so every point of the Hopf spectrum is killed by `n`. Over a general base, it
-suffices to show that the identity of `G` is killed by `n`. This is checked on the cover of `G` by
-its base changes to the affine opens of `S`: base change is a monoidal functor, so it commutes with
-powers in the groups of points.
+The affine case is {name}`TauCeti.AlgHom.convPow_eq_one_of_rankAtStalk`, stated for a commutative
+and cocommutative Hopf algebra which is finite flat of constant stalk rank. Over
+$`\operatorname{Spec} R`, the group scheme $`G` is the Hopf spectrum of its coordinate Hopf algebra
+({name}`TauCeti.FiniteLocallyFreeCommAffineGroupSchemeCat.hopfSpecCoordinateHopfAlgebraGrpIso`),
+whose local rank is the rank of $`G`
+({name (full := TauCeti.FiniteLocallyFreeCommAffineGroupSchemeCat.finrank_eq_rankAtStalk_coordinateHopfAlgebra)}`finrank_eq_rankAtStalk_coordinateHopfAlgebra`),
+and Mathlib's {name}`AlgebraicGeometry.Spec.mapMulEquiv` identifies the points of a Hopf spectrum
+with the convolution group, so every point of the Hopf spectrum is killed by $`n`. Over a general
+base, it suffices to show that the identity of $`G` is killed by $`n`. This is checked on the cover
+of $`G` by its base changes to the affine opens of $`S`: base change is a monoidal functor, so it
+commutes with powers in the groups of points.
 
 ## Main results
 
-* `TauCeti.AlgebraicGeometry.Spec.pow_eq_one_of_rankAtStalk`: the Hopf spectrum of a commutative
-  and cocommutative Hopf algebra which is finite flat of constant stalk rank `n` is killed by `n`.
-* `TauCeti.AlgebraicGeometry.FiniteFlatCommGroupScheme.pow_eq_one_of_finrank`: a finite locally
-  free commutative group scheme of constant rank `n` is killed by `n`.
-* `TauCeti.GroupScheme.pow_eq_one_of_finrank_of_mono`: a finite locally free subgroup of constant
-  rank `n` in a commutative group scheme is killed by `n` after its inclusion.
+* {forward}`TauCeti.AlgebraicGeometry.Spec.pow_eq_one_of_rankAtStalk`: the Hopf spectrum of a
+  commutative and cocommutative Hopf algebra which is finite flat of constant stalk rank $`n` is
+  killed by $`n`.
+* {forward}`TauCeti.AlgebraicGeometry.FiniteFlatCommGroupScheme.pow_eq_one_of_finrank`: a finite
+  locally free commutative group scheme of constant rank $`n` is killed by $`n`.
+* {forward}`TauCeti.GroupScheme.pow_eq_one_of_finrank_of_mono`: a finite locally free subgroup of
+  constant rank $`n` in a commutative group scheme is killed by $`n` after its inclusion.
 
 ## References
 
-* J. Tate and F. Oort, *Group schemes of prime order*, Ann. Sci. École Norm. Sup. (4) 3 (1970),
+* J. Tate and F. Oort, _Group schemes of prime order_, Ann. Sci. École Norm. Sup. (4) 3 (1970),
   1–21, §1.
-* N. M. Katz and B. Mazur, *Arithmetic Moduli of Elliptic Curves*, §1.12.
+* N. M. Katz and B. Mazur, _Arithmetic Moduli of Elliptic Curves_, §1.12.
 -/
 
 public section
@@ -60,10 +66,11 @@ namespace TauCeti.AlgebraicGeometry
 
 namespace Spec
 
-/-- Every point of the Hopf spectrum of a commutative and cocommutative Hopf algebra which is
-finite flat of constant stalk rank `n` is killed by `n`: for every scheme `X` over `Spec R` and
-every `x : X ⟶ Spec H` over `Spec R`, the `n`-th power of `x` in the group of `X`-valued points is
-the unit. -/
+/-- Every point of the Hopf spectrum of a commutative and cocommutative Hopf algebra which is finite
+flat of constant stalk rank {lean}`n` is killed by {lean}`n`: for every scheme {lean}`X` over
+$`\operatorname{Spec} R` and every $`x : X \longrightarrow \operatorname{Spec} H` over
+$`\operatorname{Spec} R`, the {lean}`n`-th power of {lean}`x` in the group of {lean}`X`-valued
+points is the unit. -/
 theorem pow_eq_one_of_rankAtStalk {R H : Type u} [CommRing R] [CommRing H] [HopfAlgebra R H]
     [Coalgebra.IsCocomm R H] [Module.Finite R H] [Module.Flat R H] {n : ℕ}
     (hn : ∀ p, Module.rankAtStalk (R := R) H p = n) {X : Over (Spec (CommRingCat.of R))}
@@ -83,8 +90,8 @@ end Spec
 
 namespace FiniteFlatCommGroupScheme
 
-/-- The identity of a finite locally free commutative group scheme of constant rank `n` over an
-affine base is killed by `n`. -/
+/-- The identity of a finite locally free commutative group scheme of constant rank {lean}`n` over
+an affine base is killed by {lean}`n`. -/
 private theorem pow_id_eq_one_of_isAffine {R : CommRingCat.{u}}
     (G : FiniteFlatCommGroupScheme (Spec R)) {n : ℕ} (hn : ∀ s, G.structureMap.finrank s = n) :
     (𝟙 G.toOver) ^ n = 1 := by
@@ -110,9 +117,10 @@ private theorem pow_id_eq_one_of_isAffine {R : CommRingCat.{u}}
     _ = e.inv.hom.hom ≫ e.hom.hom.hom ^ n := (MonObj.comp_pow _ _ _).symm
     _ = 1 := by rw [hφ, MonObj.comp_one]
 
-/-- **Deligne's theorem.** Let `G` be a finite locally free commutative group scheme over `S`
-whose rank is `n` at every point of `S`. Then every point `x : X ⟶ G` over `S` is killed by
-`n`: its `n`-th power in the group of `X`-valued points of `G` is the unit. -/
+/-- *Deligne's theorem.* Let {lean}`G` be a finite locally free commutative group scheme over
+{lean}`S` whose rank is {lean}`n` at every point of {lean}`S`. Then every point
+$`x : X \longrightarrow G` over {lean}`S` is killed by {lean}`n`: its {lean}`n`-th power in the
+group of {lean}`X`-valued points of {lean}`G` is the unit. -/
 theorem pow_eq_one_of_finrank {S : Scheme.{u}} (G : FiniteFlatCommGroupScheme S) {n : ℕ}
     (hn : ∀ s, G.structureMap.finrank s = n) {X : Over S} (x : X ⟶ G.toOver) : x ^ n = 1 := by
   -- It suffices to treat the universal point, the identity of `G`.
@@ -143,10 +151,10 @@ end TauCeti.AlgebraicGeometry
 
 namespace TauCeti.GroupScheme
 
-/-- Let `i : H ⟶ G` be a monomorphism of group schemes into a commutative group scheme. If
-`H` is finite locally free of constant rank `n`, then the point of `G` given by `i` is killed by
-`n`. This is the form of Deligne's rank theorem used to place finite locally free subgroup schemes
-inside torsion subgroup schemes. -/
+/-- Let $`i : H \longrightarrow G` be a monomorphism of group schemes into a commutative group
+scheme. If $`H` is finite locally free of constant rank {lean}`n`, then the point of $`G` given by
+{lean}`i` is killed by {lean}`n`. This is the form of Deligne's rank theorem used to place finite
+locally free subgroup schemes inside torsion subgroup schemes. -/
 theorem pow_eq_one_of_finrank_of_mono {S X Y : Scheme.{u}} {p : X ⟶ S} {q : Y ⟶ S}
     [GrpObj (Over.mk p)] [GrpObj (Over.mk q)] [IsCommMonObj (Over.mk q)]
     (i : Over.mk p ⟶ Over.mk q) [IsMonHom i] [Mono i] {n : ℕ}

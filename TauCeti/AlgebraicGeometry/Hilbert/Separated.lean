@@ -8,6 +8,8 @@ module
 public import TauCeti.AlgebraicGeometry.Hilbert.Basic
 public import TauCeti.AlgebraicGeometry.IdealSheaf.Functor.Diagonal
 
+set_option doc.verso true
+
 /-!
 # The diagonal of the Hilbert functor of points
 
@@ -30,7 +32,7 @@ namespace TauCeti.AlgebraicGeometry.Hilbert
 
 variable {X S : Scheme.{u}} (f : X ⟶ S) (d : ℕ)
 
-/-- The diagonal of the degree-`d` Hilbert functor is representable by closed immersions
+/-- The diagonal of the degree-{lean}`d` Hilbert functor is representable by closed immersions
 over the base. -/
 theorem relative_isClosedImmersion_diag_hilbertFunctor :
     MorphismProperty.relative yoneda
@@ -41,7 +43,7 @@ theorem relative_isClosedImmersion_diag_hilbertFunctor :
   have hI := (mem_hilbertSubfunctor_obj_iff f d).mp I.property
   exact ⟨hI.isFinite, hI.flat, hI.locallyOfFinitePresentation⟩
 
-/-- A scheme representing the degree-`d` Hilbert functor is separated over the base. -/
+/-- A scheme representing the degree-{lean}`d` Hilbert functor is separated over the base. -/
 theorem isSeparated_of_representableBy_hilbertFunctor {H : Over S}
     (e : (hilbertFunctor f d).RepresentableBy H) : IsSeparated H.hom :=
   isSeparated_of_representableBy_of_relative_diag

@@ -12,59 +12,83 @@ public import Mathlib.AlgebraicGeometry.Modules.Sheaf
 public import Mathlib.AlgebraicGeometry.Properties
 public import TauCeti.AlgebraicGeometry.Modules.FinitePresentation.Instances
 public import TauCeti.AlgebraicGeometry.Modules.Tensor.Product
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Invertible sheaves on a scheme
 
 This file begins the scheme-level line-bundle lane of the Jacobian challenge. An invertible
-sheaf on a scheme `X` is an `𝒪_X`-module which is locally free of rank one.
+sheaf on a scheme $`X` is an $`\mathcal{O}_X`-module which is locally free of rank one.
 
 The rank-one condition itself is not specific to schemes: it is
-`TauCeti.SheafOfModules.IsInvertible` from
-`TauCeti/Algebra/Category/ModuleCat/Sheaf/Invertible/Basic.lean`, stated for a sheaf of modules
+{name}`TauCeti.SheafOfModules.IsInvertible` from
+{module}`TauCeti.Algebra.Category.ModuleCat.Sheaf.Invertible.Basic`, stated for a sheaf of modules
 over an arbitrary site. This file only packages it over a scheme:
 
-* `TauCeti.AlgebraicGeometry.SheafOfModules.isInvertible X` is the `ObjectProperty` on `X.Modules`
-  cut out by the predicate (closed under isomorphisms, by the site-level transport theorem, so
-  `ObjectProperty.prop_of_iso` and `ObjectProperty.prop_iff_of_iso` apply to it);
-* `TauCeti.AlgebraicGeometry.InvertibleSheaf X` is the full subcategory it cuts out, whose
-  underlying sheaves are automatically quasi-coherent, finitely presented, and of finite type;
-* `InvertibleSheaf.free X I` is the free sheaf on an indexing type with exactly one element, and
-  `InvertibleSheaf.trivial X` is the globally free rank-one sheaf;
-* `SheafOfModules.isInvertible_unit` records that the structure sheaf `𝒪_X`, as a sheaf of
-  modules over itself, is invertible;
-* `Scheme.Modules.isLocallyFree_of_isInvertible`,
-  `Scheme.Modules.isFinitePresentation_of_isInvertible`,
-  `SheafOfModules.isQuasicoherent_of_isInvertible` and
-  `SheafOfModules.isFiniteType_of_isInvertible` record that an invertible `𝒪_X`-module is
-  locally free, finitely presented, quasi-coherent, and of finite type;
-* `SheafOfModules.isInvertible_iff_exists_isOpenCover` characterizes invertible sheaves on a
-  scheme as those whose restrictions to the open subschemes of some open cover are isomorphic to
-  the structure sheaves of those open subschemes;
-* `SheafOfModules.LocalTrivializations.ofIsOpenCover` and
-  `SheafOfModules.LocalTrivializations.ofForallMem` build a rank-one atlas of an `𝒪_X`-module
-  from an open cover, respectively from a neighbourhood of each point, together with a
-  trivialization over each member, and `TauCeti.SheafOfModules.LocalTrivializations.unitIsoRestrict`
-  turns a free rank-one trivialization over an open `U` into an isomorphism from the structure
-  sheaf of the open subscheme `U` to the restriction of the module to `U`.
+* {forward_lean}`TauCeti.AlgebraicGeometry.SheafOfModules.isInvertible X` is the
+  {name (full := CategoryTheory.ObjectProperty)}`ObjectProperty` on
+  {name}`AlgebraicGeometry.Scheme.Modules` of $`X` cut out by the predicate (closed under
+  isomorphisms, by the site-level transport theorem, so
+  {name (full := CategoryTheory.ObjectProperty.prop_of_iso)}`ObjectProperty.prop_of_iso` and
+  {name (full := CategoryTheory.ObjectProperty.prop_iff_of_iso)}`ObjectProperty.prop_iff_of_iso`
+  apply to it);
+* {forward_lean}`TauCeti.AlgebraicGeometry.InvertibleSheaf X` is the full subcategory it cuts out,
+  whose underlying sheaves are automatically quasi-coherent, finitely presented, and of finite type;
+* {forward}`TauCeti.AlgebraicGeometry.InvertibleSheaf.free` applied to $`X` and $`I` is the free
+  sheaf on an indexing type with exactly one element, and
+  {forward_lean (ns := TauCeti.AlgebraicGeometry.SheafOfModules.LocalTrivializations)}`InvertibleSheaf.trivial X`
+  is the globally free rank-one sheaf;
+* {forward (full := TauCeti.AlgebraicGeometry.SheafOfModules.isInvertible_unit)}`SheafOfModules.isInvertible_unit`
+  records that the structure sheaf $`\mathcal{O}_X`, as a sheaf of modules over itself, is
+  invertible;
+* {forward (full := AlgebraicGeometry.Scheme.Modules.isLocallyFree_of_isInvertible)}`Scheme.Modules.isLocallyFree_of_isInvertible`,
+  {forward (full := AlgebraicGeometry.Scheme.Modules.isFinitePresentation_of_isInvertible)}`Scheme.Modules.isFinitePresentation_of_isInvertible`,
+  {forward (full := TauCeti.AlgebraicGeometry.SheafOfModules.isQuasicoherent_of_isInvertible)}`SheafOfModules.isQuasicoherent_of_isInvertible`
+  and
+  {forward (full := TauCeti.AlgebraicGeometry.SheafOfModules.isFiniteType_of_isInvertible)}`SheafOfModules.isFiniteType_of_isInvertible`
+  record that an invertible $`\mathcal{O}_X`-module is locally free, finitely presented,
+  quasi-coherent, and of finite type;
+* {forward (full := TauCeti.AlgebraicGeometry.SheafOfModules.isInvertible_iff_exists_isOpenCover)}`SheafOfModules.isInvertible_iff_exists_isOpenCover`
+  characterizes invertible sheaves on a scheme as those whose restrictions to the open subschemes of
+  some open cover are isomorphic to the structure sheaves of those open subschemes;
+* {forward (full := TauCeti.AlgebraicGeometry.SheafOfModules.LocalTrivializations.ofIsOpenCover)}`SheafOfModules.LocalTrivializations.ofIsOpenCover`
+  and
+  {forward (full := TauCeti.AlgebraicGeometry.SheafOfModules.LocalTrivializations.ofForallMem)}`SheafOfModules.LocalTrivializations.ofForallMem`
+  build a rank-one atlas of an $`\mathcal{O}_X`-module from an open cover, respectively from a
+  neighbourhood of each point, together with a trivialization over each member, and
+  {forward}`TauCeti.SheafOfModules.LocalTrivializations.unitIsoRestrict` turns a free rank-one
+  trivialization over an open $`U` into an isomorphism from the structure sheaf of the open
+  subscheme $`U` to the restriction of the module to $`U`.
 
-A free rank-one trivialization of an `𝒪_X`-module `M` over an open `V` gives local coordinates:
+A free rank-one trivialization of an $`\mathcal{O}_X`-module $`M` over an open $`V` gives local
+coordinates:
 
-* `Scheme.Modules.trivializationCoordinate` is the linear isomorphism `Γ(M, W) ≃ Γ(X, W)` it
-  induces on every open `W ≤ V`, compatible with restriction in both directions
-  (`Scheme.Modules.trivializationCoordinate_map` and
-  `Scheme.Modules.map_trivializationCoordinate_symm`), and
-  `Scheme.Modules.trivializationGenerator` is the basis section of `M` over `V` with coordinate
-  one;
-* `Scheme.Modules.existsUnique_eq_smul_map_trivializationGenerator` writes every section over
-  `W ≤ V` uniquely as a regular multiple of the restricted basis section, and
-  `Scheme.Modules.existsUnique_map_trivializationGenerator_eq_smul` shows that the basis sections
-  of two trivializations differ by a unique regular unit on any common open subset;
-* `Scheme.Modules.trivializationCoordinateIso` is the isomorphism `M.over U ≅ 𝒪_U` from which
-  `Scheme.Modules.trivializationCoordinate` is read off on each open `W ≤ U`;
-* `Scheme.Modules.trivializationGenerator_ne_zero` says that the basis section is nonzero on a
-  nonempty open subset, and `Scheme.Modules.exists_mem_trivialization` that every point of a
-  scheme lies in the domain of a rank-one trivialization of an invertible sheaf.
+* {forward (full := AlgebraicGeometry.Scheme.Modules.trivializationCoordinate)}`Scheme.Modules.trivializationCoordinate`
+  is the linear isomorphism $`\Gamma(M, W) \simeq \Gamma(X, W)` it induces on every open $`W \le V`,
+  compatible with restriction in both directions
+  ({forward (full := AlgebraicGeometry.Scheme.Modules.trivializationCoordinate_map)}`Scheme.Modules.trivializationCoordinate_map`
+  and
+  {forward (full := AlgebraicGeometry.Scheme.Modules.map_trivializationCoordinate_symm)}`Scheme.Modules.map_trivializationCoordinate_symm`),
+  and
+  {forward (full := AlgebraicGeometry.Scheme.Modules.trivializationGenerator)}`Scheme.Modules.trivializationGenerator`
+  is the basis section of $`M` over $`V` with coordinate one;
+* {forward (full := AlgebraicGeometry.Scheme.Modules.existsUnique_eq_smul_map_trivializationGenerator)}`Scheme.Modules.existsUnique_eq_smul_map_trivializationGenerator`
+  writes every section over $`W \le V` uniquely as a regular multiple of the restricted basis
+  section, and
+  {forward (full := AlgebraicGeometry.Scheme.Modules.existsUnique_map_trivializationGenerator_eq_smul)}`Scheme.Modules.existsUnique_map_trivializationGenerator_eq_smul`
+  shows that the basis sections of two trivializations differ by a unique regular unit on any common
+  open subset;
+* {forward (full := AlgebraicGeometry.Scheme.Modules.trivializationCoordinateIso)}`Scheme.Modules.trivializationCoordinateIso`
+  is the isomorphism $`M|_U \cong \mathcal{O}_U` from which
+  {forward (full := AlgebraicGeometry.Scheme.Modules.trivializationCoordinate)}`Scheme.Modules.trivializationCoordinate`
+  is read off on each open $`W \le U`;
+* {forward (full := AlgebraicGeometry.Scheme.Modules.trivializationGenerator_ne_zero)}`Scheme.Modules.trivializationGenerator_ne_zero`
+  says that the basis section is nonzero on a nonempty open subset, and
+  {forward (full := AlgebraicGeometry.Scheme.Modules.exists_mem_trivialization)}`Scheme.Modules.exists_mem_trivialization`
+  that every point of a scheme lies in the domain of a rank-one trivialization of an invertible
+  sheaf.
 
 These local rank-one coordinates describe transition functions between local bases and provide
 normal forms for sections used in line-bundle constructions.
@@ -124,8 +148,9 @@ instance isInvertible_unit :
     (TauCeti.SheafOfModules.freePUnitIsoUnit X.ringCatSheaf)
 
 open MonoidalCategory in
-/-- The monoidal unit `𝟙_ X.Modules`, the structure sheaf, is an invertible sheaf. Instance search
-does not identify it with `SheafOfModules.unit X.ringCatSheaf` of `isInvertible_unit`. -/
+/-- The monoidal unit {lean}`𝟙_ X.Modules`, the structure sheaf, is an invertible sheaf. Instance
+search does not identify it with {lean}`SheafOfModules.unit X.ringCatSheaf` of
+{name}`isInvertible_unit`. -/
 instance isInvertible_tensorUnit : isInvertible X (𝟙_ X.Modules) :=
   isInvertible_unit X
 
@@ -146,7 +171,7 @@ instance (priority := 100)
   TauCeti.SheafOfModules.IsInvertible.isFinitePresentation (M := M)
 
 variable {X} in
-/-- An invertible `𝒪_X`-module is quasicoherent. -/
+/-- An invertible $`\mathcal{O}_X`-module is quasicoherent. -/
 instance (priority := 100) isQuasicoherent_of_isInvertible
     {M : X.Modules} [hM : isInvertible X M] : M.IsQuasicoherent :=
   have : TauCeti.SheafOfModules.IsInvertible (R := X.ringCatSheaf) M := hM
@@ -154,7 +179,7 @@ instance (priority := 100) isQuasicoherent_of_isInvertible
   inferInstanceAs F.IsQuasicoherent
 
 variable {X} in
-/-- An invertible `𝒪_X`-module is of finite type. -/
+/-- An invertible $`\mathcal{O}_X`-module is of finite type. -/
 instance (priority := 100) isFiniteType_of_isInvertible
     {M : X.Modules} [hM : isInvertible X M] : M.IsFiniteType :=
   have : TauCeti.SheafOfModules.IsInvertible (R := X.ringCatSheaf) M := hM
@@ -165,8 +190,8 @@ end SheafOfModules
 
 variable {X : Scheme.{u}}
 
-/-- The full category of invertible sheaves on `X`. Its morphisms are morphisms of
-`𝒪_X`-modules. -/
+/-- The full category of invertible sheaves on {lean}`X`. Its morphisms are morphisms of
+$`\mathcal{O}_X`-modules. -/
 abbrev InvertibleSheaf (X : Scheme.{u}) : Type _ :=
   ObjectProperty.FullSubcategory (SheafOfModules.isInvertible X)
 
@@ -239,8 +264,8 @@ universe u
 variable {X : Scheme.{u}} {M : X.Modules}
 
 /-- A sheaf of modules on a scheme is invertible exactly when an open cover of the scheme
-trivializes it: on every member `W` of the cover, its restriction to the open subscheme `W` is
-isomorphic to the structure sheaf `𝒪_W`. -/
+trivializes it: on every member $`W` of the cover, its restriction to the open subscheme $`W` is
+isomorphic to the structure sheaf $`\mathcal{O}_W`. -/
 theorem isInvertible_iff_exists_isOpenCover :
     isInvertible X M ↔ ∃ (ι : Type u) (W : ι → X.Opens), IsOpenCover W ∧
       ∀ i, Nonempty (_root_.SheafOfModules.unit (W i : Scheme).ringCatSheaf ≅
@@ -278,8 +303,8 @@ def trivializationCoordinateIso (M : X.Modules) {U : X.Opens}
     M.over U ≅ SheafOfModules.unit (X.ringCatSheaf.over U) :=
   e.symm ≪≫ TauCeti.SheafOfModules.freePUnitIsoUnit (X.ringCatSheaf.over U)
 
-/-- For a trivialization obtained from an isomorphism `e` of the structure sheaf with `M` over `U`,
-the coordinate isomorphism is the inverse of `e`. -/
+/-- For a trivialization obtained from an isomorphism {lean}`e` of the structure sheaf with
+{lean}`M` over {lean}`U`, the coordinate isomorphism is the inverse of {lean}`e`. -/
 @[simp]
 theorem trivializationCoordinateIso_freePUnitIsoUnit_trans (M : X.Modules) {U : X.Opens}
     (e : SheafOfModules.unit (X.ringCatSheaf.over U) ≅ M.over U) :
@@ -288,8 +313,9 @@ theorem trivializationCoordinateIso_freePUnitIsoUnit_trans (M : X.Modules) {U : 
   ext1
   simp [trivializationCoordinateIso]
 
-/-- The coordinate of a free rank-one trivialization over `U`, read on an open subset `W ≤ U`:
-the linear isomorphism between sections of the module sheaf and regular functions on `W`. -/
+/-- The coordinate of a free rank-one trivialization over {lean}`U`, read on an open subset
+$`W \le U`: the linear isomorphism between sections of the module sheaf and regular functions on
+{lean}`W`. -/
 def trivializationCoordinate (M : X.Modules) {U W : X.Opens}
     (e : SheafOfModules.free (R := X.ringCatSheaf.over U) PUnit ≅ M.over U) (i : W ⟶ U) :
     Γ(M, W) ≃ₗ[Γ(X, W)] Γ(X, W) where
@@ -307,7 +333,7 @@ def trivializationCoordinate (M : X.Modules) {U W : X.Opens}
     PresheafOfModules.toPresheaf _).mapIso (trivializationCoordinateIso M e) |>.app
       (op (Over.mk i))) (r : Γ(X, W))
 
-/-- The coordinate on `W ≤ U` is the component of the coordinate isomorphism at `W`. -/
+/-- The coordinate on $`W \le U` is the component of the coordinate isomorphism at {lean}`W`. -/
 theorem trivializationCoordinate_apply (M : X.Modules) {U W : X.Opens}
     (e : SheafOfModules.free (R := X.ringCatSheaf.over U) PUnit ≅ M.over U) (i : W ⟶ U)
     (s : Γ(M, W)) :
@@ -346,7 +372,7 @@ def trivializationGenerator (M : X.Modules) {V : X.Opens}
   (trivializationCoordinate M t (𝟙 V)).symm 1
 
 /-- The chosen trivialization reads the restriction of its basis section to any open subset
-`W ≤ V` as the constant coordinate one. -/
+$`W \le V` as the constant coordinate one. -/
 @[simp]
 theorem trivializationCoordinate_map_trivializationGenerator (M : X.Modules) {V W : X.Opens}
     (t : SheafOfModules.free (R := X.ringCatSheaf.over V) PUnit ≅ M.over V) (i : W ⟶ V) :
@@ -388,8 +414,8 @@ theorem eq_trivializationCoordinate_smul_map_trivializationGenerator (M : X.Modu
   rw [LinearEquiv.map_smul, trivializationCoordinate_map_trivializationGenerator,
     smul_eq_mul, mul_one]
 
-/-- On an open subset `W ≤ V`, every section is a unique regular-function multiple of the
-restriction of the basis section of a rank-one trivialization over `V`. -/
+/-- On an open subset $`W \le V`, every section is a unique regular-function multiple of the
+restriction of the basis section of a rank-one trivialization over {lean}`V`. -/
 theorem existsUnique_eq_smul_map_trivializationGenerator (M : X.Modules) {V W : X.Opens}
     (t : SheafOfModules.free (R := X.ringCatSheaf.over V) PUnit ≅ M.over V) (i : W ⟶ V)
     (s : Γ(M, W)) :
@@ -400,8 +426,9 @@ theorem existsUnique_eq_smul_map_trivializationGenerator (M : X.Modules) {V W : 
   rw [hr, LinearEquiv.map_smul, trivializationCoordinate_map_trivializationGenerator,
     smul_eq_mul, mul_one]
 
-/-- On an open subset `W` contained in the domains of two rank-one trivializations, the
-restrictions of their basis sections differ by a unique unit of the regular functions on `W`. -/
+/-- On an open subset {lean}`W` contained in the domains of two rank-one trivializations, the
+restrictions of their basis sections differ by a unique unit of the regular functions on {lean}`W`.
+-/
 theorem existsUnique_map_trivializationGenerator_eq_smul (M : X.Modules) {V₁ V₂ W : X.Opens}
     (t₁ : SheafOfModules.free (R := X.ringCatSheaf.over V₁) PUnit ≅ M.over V₁)
     (t₂ : SheafOfModules.free (R := X.ringCatSheaf.over V₂) PUnit ≅ M.over V₂)

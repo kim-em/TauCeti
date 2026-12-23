@@ -7,6 +7,8 @@ module
 
 public import TauCeti.AlgebraicGeometry.LineBundle.Hom.Basic
 
+set_option doc.verso true
+
 /-!
 # Line-bundle functionals on residue-field fibres
 

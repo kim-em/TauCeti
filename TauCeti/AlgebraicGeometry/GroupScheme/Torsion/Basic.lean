@@ -11,80 +11,95 @@ public import TauCeti.CategoryTheory.Monoidal.Cartesian.CommGrp
 import TauCeti.Algebra.Group.Coprime
 import TauCeti.CategoryTheory.Linear.CoprimeKernels
 import TauCeti.CategoryTheory.Preadditive.NSMul
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Torsion of commutative group schemes, transitions, and the coprime splitting
 
-Let `G` be a commutative group scheme over a scheme `S`, that is, a commutative group object of
-`Over S`, and let `n` be an integer. The `n`-torsion `G[n]` is the scheme-theoretic kernel of
-multiplication by `n`, the integer `n` of the endomorphism ring `End_S(G)`. Its points with values
-in any `Z` over `S` are the points of `G` killed by `n`.
+Let $`G` be a commutative group scheme over a scheme $`S`, that is, a commutative group object of
+{forward_lean (ns := TauCeti.GroupScheme)}`CategoryTheory.Over (S : AlgebraicGeometry.Scheme)`, and
+let $`n` be an integer. The $`n`-torsion $`G[n]` is the scheme-theoretic kernel of multiplication by
+$`n`, the integer $`n` of the endomorphism ring $`\operatorname{End}_S(G)`. Its points with values
+in any $`Z` over $`S` are the points of $`G` killed by $`n`.
 
-Multiplication by `m` restricts to a homomorphism `G[mn] ⟶ G[n]`, and `G[m]` includes into
-`G[mn]`. The transitions satisfy identity and composition laws, with transports between equal
-indices. These laws supply the coherence of towers of prime-power torsion.
-The transition is a base change of multiplication by `m`, and its scheme-theoretic kernel is
-the included `G[m]`.
+Multiplication by $`m` restricts to a homomorphism $`G[mn] \longrightarrow G[n]`, and $`G[m]`
+includes into $`G[mn]`. The transitions satisfy identity and composition laws, with transports
+between equal indices. These laws supply the coherence of towers of prime-power torsion. The
+transition is a base change of multiplication by $`m`, and its scheme-theoretic kernel is the
+included $`G[m]`.
 
-If `G` is killed by `m * n`, with `m` and `n` coprime, then addition `G[m] ×_S G[n] ⟶ G` is an
-isomorphism of group schemes over `S`. If `a * m + b * n = 1`, the projection of `G` to `G[m]` is
-multiplication by `b * n`, and the projection to `G[n]` is multiplication by `a * m`. By Deligne's
-theorem this applies to every finite locally free commutative group scheme over `S` of constant rank
-`m * n`. Katz and Mazur use this splitting to reduce statements about level structures, such as the
-generators of a finite locally free group scheme, to the prime-power case.
+If $`G` is killed by $`m \cdot n`, with $`m` and $`n` coprime, then addition
+$`G[m] \times_S G[n] \longrightarrow G` is an isomorphism of group schemes over $`S`. If
+$`a \cdot m + b \cdot n = 1`, the projection of $`G` to $`G[m]` is multiplication by $`b \cdot n`,
+and the projection to $`G[n]` is multiplication by $`a \cdot m`. By Deligne's theorem this applies
+to every finite locally free commutative group scheme over $`S` of constant rank $`m \cdot n`. Katz
+and Mazur use this splitting to reduce statements about level structures, such as the generators of
+a finite locally free group scheme, to the prime-power case.
 
 The argument is the splitting of an object of a preadditive category killed by a product of coprime
-integers (`CategoryTheory.Limits.BinaryBicone.isBilimitOfCoprimeKernelForks`), applied in the
-preadditive category `CommGrp (Over S)`.
+integers ({name}`CategoryTheory.Limits.BinaryBicone.isBilimitOfCoprimeKernelForks`), applied in the
+preadditive category
+{forward_lean (ns := TauCeti.GroupScheme)}`CategoryTheory.CommGrp (CategoryTheory.Over (S : AlgebraicGeometry.Scheme))`.
 
-The definition of `G[n]` and its points API generalize the `n`-torsion of an elliptic curve in
-`TauCeti/AlgebraicGeometry/EllipticCurve/Scheme/Geom/Torsion.lean`
-(`TauCeti.AlgebraicGeometry.EllipticCurveGeom.torsion`, identified with a kernel by
-`TauCeti.AlgebraicGeometry.EllipticCurveGeom.torsion_eq_kernel`, together with its `torsionι`,
-`torsionLift`, `torsionPointsMulEquiv`, and `torsionMap`) from elliptic curves to arbitrary
+The definition of $`G[n]` and its points API generalize the $`n`-torsion of an elliptic curve in
+{module -checked}`TauCeti.AlgebraicGeometry.EllipticCurve.Scheme.Geom.Torsion`
+({name (scope := "TauCeti.AlgebraicGeometry.EllipticCurve.Scheme.Geom.Torsion")}`TauCeti.AlgebraicGeometry.EllipticCurveGeom.torsion`,
+identified with a kernel by
+{name (scope := "TauCeti.AlgebraicGeometry.EllipticCurve.Scheme.Geom.Torsion")}`TauCeti.AlgebraicGeometry.EllipticCurveGeom.torsion_eq_kernel`,
+together with its {forward (full := TauCeti.GroupScheme.torsionι)}`torsionι`,
+{forward (full := TauCeti.GroupScheme.torsionLift)}`torsionLift`,
+{forward (full := TauCeti.GroupScheme.torsionPointsMulEquiv)}`torsionPointsMulEquiv`, and
+{forward (full := TauCeti.GroupScheme.torsionMap)}`torsionMap`) from elliptic curves to arbitrary
 commutative group schemes.
 
 ## Main definitions
 
-* `TauCeti.GroupScheme.torsion G n`: the `n`-torsion `G[n]`, a group object of `Over S`.
-* `TauCeti.GroupScheme.torsionι G n`: its inclusion `G[n] ⟶ G`.
-* `TauCeti.GroupScheme.torsionLift`: the point of `G[n]` given by a point of `G` killed by `n`.
-* `TauCeti.GroupScheme.torsionMap`: the homomorphism `G[n] ⟶ H[n]` induced by a homomorphism
-  `G ⟶ H`.
-* `TauCeti.GroupScheme.torsionPointsMulEquiv`: the points of `G[n]` with values in `Z`, as a group,
-  are the `n`-torsion of the points of `G` with values in `Z`.
-* `TauCeti.GroupScheme.torsionBaseChangeIso`: formation of `G[n]` commutes with base change.
-* `TauCeti.GroupScheme.torsionMulBy`: multiplication `G[mn] ⟶ G[n]` between torsion levels.
-* `TauCeti.GroupScheme.torsionInclusion`: the inclusion `G[m] ⟶ G[mn]`.
-* `TauCeti.GroupScheme.torsionTensorIso`: for `G` killed by `m * n` with `m` and `n` coprime, the
-  isomorphism `G[m] ×_S G[n] ≅ G` of group schemes given by addition.
+* {forward_lean}`TauCeti.GroupScheme.torsion G n`: the $`n`-torsion $`G[n]`, a group object of
+  {forward_lean (ns := TauCeti.GroupScheme)}`CategoryTheory.Over (S : AlgebraicGeometry.Scheme)`.
+* {forward_lean}`TauCeti.GroupScheme.torsionι G n`: its inclusion $`G[n] \longrightarrow G`.
+* {forward}`TauCeti.GroupScheme.torsionLift`: the point of $`G[n]` given by a point of $`G` killed
+  by $`n`.
+* {forward}`TauCeti.GroupScheme.torsionMap`: the homomorphism $`G[n] \longrightarrow H[n]` induced
+  by a homomorphism $`G \longrightarrow H`.
+* {forward}`TauCeti.GroupScheme.torsionPointsMulEquiv`: the points of $`G[n]` with values in $`Z`,
+  as a group, are the $`n`-torsion of the points of $`G` with values in $`Z`.
+* {forward}`TauCeti.GroupScheme.torsionBaseChangeIso`: formation of $`G[n]` commutes with base
+  change.
+* {forward}`TauCeti.GroupScheme.torsionMulBy`: multiplication $`G[mn] \longrightarrow G[n]` between
+  torsion levels.
+* {forward}`TauCeti.GroupScheme.torsionInclusion`: the inclusion $`G[m] \longrightarrow G[mn]`.
+* {forward}`TauCeti.GroupScheme.torsionTensorIso`: for $`G` killed by $`m \cdot n` with $`m` and
+  $`n` coprime, the isomorphism $`G[m] \times_S G[n] \cong G` of group schemes given by addition.
 
 ## Main results
 
-* `TauCeti.GroupScheme.exists_comp_torsionι_iff`: the points of `G[n]` are the points of `G`
-  killed by `n`.
-* `TauCeti.GroupScheme.torsion_zpow_eq_one`: `G[n]` is killed by `n`.
-* `TauCeti.GroupScheme.isIso_torsionMap_of_comp_eq_intCast`: homomorphisms `f : G ⟶ H` and
-  `g : H ⟶ G` whose two composites are multiplication by an integer prime to `n` induce an
-  isomorphism `G[n] ≅ H[n]`.
-* `TauCeti.GroupScheme.isPullback_torsionι`: `G[n]` is the fibre of multiplication by `n` over the
-  unit section.
-* `TauCeti.GroupScheme.isPullback_pullback_map_zpow`: base change preserves fibres of
-  multiplication by `n` over the unit section.
-* `TauCeti.GroupScheme.torsionBaseChangeIso_hom_hom_hom_comp_torsionMap`: the base-change
-  comparison for the `n`-torsion is natural in `G`.
-* `TauCeti.GroupScheme.isIso_tensorHom_torsionι_comp_mul`: for `G` killed by `m * n` with `m` and
-  `n` coprime, addition `G[m] ×_S G[n] ⟶ G` is an isomorphism.
-* `TauCeti.GroupScheme.torsionTensorIso_inv_hom_hom_fst_torsionι` and
-  `TauCeti.GroupScheme.torsionTensorIso_inv_hom_hom_snd_torsionι`: its inverse is given by
-  multiplication by `b * n` and by `a * m`, for every Bézout identity `a * m + b * n = 1`.
-* `TauCeti.AlgebraicGeometry.FiniteFlatCommGroupScheme.isIso_tensorHom_torsionι_comp_mul`: a finite
-  locally free commutative group scheme of constant rank `m * n`, with `m` and `n` coprime, is the
-  product of its `m`-torsion and its `n`-torsion.
+* {forward}`TauCeti.GroupScheme.exists_comp_torsionι_iff`: the points of $`G[n]` are the points of
+  $`G` killed by $`n`.
+* {forward}`TauCeti.GroupScheme.torsion_zpow_eq_one`: $`G[n]` is killed by $`n`.
+* {forward}`TauCeti.GroupScheme.isIso_torsionMap_of_comp_eq_intCast`: homomorphisms
+  $`f : G \longrightarrow H` and $`g : H \longrightarrow G` whose two composites are multiplication
+  by an integer prime to $`n` induce an isomorphism $`G[n] \cong H[n]`.
+* {forward}`TauCeti.GroupScheme.isPullback_torsionι`: $`G[n]` is the fibre of multiplication by $`n`
+  over the unit section.
+* {forward}`TauCeti.GroupScheme.isPullback_pullback_map_zpow`: base change preserves fibres of
+  multiplication by $`n` over the unit section.
+* {forward}`TauCeti.GroupScheme.torsionBaseChangeIso_hom_hom_hom_comp_torsionMap`: the base-change
+  comparison for the $`n`-torsion is natural in $`G`.
+* {forward}`TauCeti.GroupScheme.isIso_tensorHom_torsionι_comp_mul`: for $`G` killed by $`m \cdot n`
+  with $`m` and $`n` coprime, addition $`G[m] \times_S G[n] \longrightarrow G` is an isomorphism.
+* {forward}`TauCeti.GroupScheme.torsionTensorIso_inv_hom_hom_fst_torsionι` and
+  {forward}`TauCeti.GroupScheme.torsionTensorIso_inv_hom_hom_snd_torsionι`: its inverse is given by
+  multiplication by $`b \cdot n` and by $`a \cdot m`, for every Bézout identity
+  $`a \cdot m + b \cdot n = 1`.
+* {forward}`TauCeti.AlgebraicGeometry.FiniteFlatCommGroupScheme.isIso_tensorHom_torsionι_comp_mul`:
+  a finite locally free commutative group scheme of constant rank $`m \cdot n`, with $`m` and $`n`
+  coprime, is the product of its $`m`-torsion and its $`n`-torsion.
 
 ## References
 
-* N. M. Katz and B. Mazur, *Arithmetic Moduli of Elliptic Curves*, Annals of Mathematics
+* N. M. Katz and B. Mazur, _Arithmetic Moduli of Elliptic Curves_, Annals of Mathematics
   Studies 108, Princeton University Press, 1985, 1.10.14–1.10.15, 2.3.1 and Chapter 5.
 -/
 
@@ -100,11 +115,11 @@ universe u
 
 variable {S : Scheme.{u}} (G : CommGrp (Over S))
 
-/-! ### The `n`-torsion of a commutative group scheme -/
+/-! ### The $`n`-torsion of a commutative group scheme -/
 
-/-- **The `n`-torsion `G[n]` of a commutative group scheme** `G` over `S`: the scheme-theoretic
-kernel of multiplication by `n`, the integer `n` of the endomorphism ring of `G`, as a group object
-of `Over S`. -/
+/-- *The {lean}`n`-torsion $`G[n]` of a commutative group scheme* {lean}`G` over {lean}`S`: the
+scheme-theoretic kernel of multiplication by {lean}`n`, the integer {lean}`n` of the endomorphism
+ring of {lean}`G`, as a group object of {lean}`Over S`. -/
 noncomputable def torsion (n : ℤ) : Grp (Over S) :=
   kernel ((CommGrp.forget₂Grp (Over S)).map (n : End G).asHom)
 
@@ -113,75 +128,81 @@ theorem torsion_eq_kernel (n : ℤ) :
     torsion G n = kernel ((CommGrp.forget₂Grp (Over S)).map (n : End G).asHom) :=
   (rfl)
 
-/-- The inclusion `G[n] ⟶ G` of the `n`-torsion of `G`, a morphism of `Over S`. -/
+/-- The inclusion $`G[n] \longrightarrow G` of the {lean}`n`-torsion of {lean}`G`, a morphism of
+{lean}`Over S`. -/
 noncomputable def torsionι (n : ℤ) : (torsion G n).X ⟶ G.X :=
   (kernel.ι ((CommGrp.forget₂Grp (Over S)).map (n : End G).asHom)).hom.hom
 
-/-- The inclusion of the `n`-torsion is a homomorphism of group schemes over `S`. -/
+/-- The inclusion of the {lean}`n`-torsion is a homomorphism of group schemes over {lean}`S`. -/
 instance isMonHom_torsionι (n : ℤ) : IsMonHom (torsionι G n) :=
   (kernel.ι ((CommGrp.forget₂Grp (Over S)).map (n : End G).asHom)).hom.isMonHom_hom
 
-/-- The inclusion of the `n`-torsion is a monomorphism. -/
+/-- The inclusion of the {lean}`n`-torsion is a monomorphism. -/
 instance mono_torsionι (n : ℤ) : Mono (torsionι G n) :=
   mono_kernel_ι_hom _
 
-/-- **The `n`-torsion is commutative.** Its group law is the restriction of that of `G`. -/
+/-- *The {lean}`n`-torsion is commutative.* Its group law is the restriction of that of {lean}`G`.
+-/
 instance isCommMonObj_torsion (n : ℤ) : IsCommMonObj (torsion G n).X :=
   isCommMonObj_kernel _
 
-/-- The inclusion of the `n`-torsion, followed by multiplication by `n`, is the unit point. -/
+/-- The inclusion of the {lean}`n`-torsion, followed by multiplication by {lean}`n`, is the unit
+point. -/
 @[reassoc]
 theorem torsionι_comp_zpow (n : ℤ) : torsionι G n ≫ 𝟙 G.X ^ n = 1 := by
   have h := kernel_ι_comp_hom ((CommGrp.forget₂Grp (Over S)).map (n : End G).asHom)
   rw [CommGrp.forget₂Grp_map_hom, CommGrp.intCast_hom_hom_hom] at h
   exact h
 
-/-- The inclusion of the `n`-torsion, as a point of `G` with values in `G[n]`, is killed by `n`. -/
+/-- The inclusion of the {lean}`n`-torsion, as a point of {lean}`G` with values in $`G[n]`, is
+killed by {lean}`n`. -/
 @[simp]
 theorem torsionι_zpow (n : ℤ) : torsionι G n ^ n = 1 := by
   rw [← torsionι_comp_zpow G n, GrpObj.comp_zpow, Category.comp_id]
 
-/-- **The `n`-torsion is the fibre of multiplication by `n` over the unit section.** -/
+/-- *The {lean}`n`-torsion is the fibre of multiplication by {lean}`n` over the unit section.* -/
 theorem isPullback_torsionι (n : ℤ) :
     IsPullback (torsionι G n) (toUnit _) (𝟙 G.X ^ n) η[G.X] := by
   have h := isPullback_kernel_hom ((CommGrp.forget₂Grp (Over S)).map (n : End G).asHom)
   rw [CommGrp.forget₂Grp_map_hom, CommGrp.intCast_hom_hom_hom] at h
   exact h
 
-/-- Two points of the `n`-torsion agree if their images in `G` do. -/
+/-- Two points of the {lean}`n`-torsion agree if their images in {lean}`G` do. -/
 theorem torsion_hom_ext {n : ℤ} {Z : Over S} {y y' : Z ⟶ (torsion G n).X}
     (h : y ≫ torsionι G n = y' ≫ torsionι G n) : y = y' :=
   kernel_hom_ext h
 
 variable {G} {n : ℤ} {Z : Over S}
 
-/-- The point of the `n`-torsion of `G` given by a point `x` of `G` killed by `n`. -/
+/-- The point of the {lean}`n`-torsion of {lean}`G` given by a point {lean}`x` of {lean}`G` killed
+by {lean}`n`. -/
 noncomputable def torsionLift (x : Z ⟶ G.X) (hx : x ^ n = 1) : Z ⟶ (torsion G n).X :=
   kernelLift x (by
     have h : x ≫ 𝟙 G.X ^ n = 1 := by rw [GrpObj.comp_zpow, Category.comp_id, hx]
     rw [CommGrp.forget₂Grp_map_hom, CommGrp.intCast_hom_hom_hom]
     exact h)
 
-/-- The point `torsionLift x hx` of the `n`-torsion maps to `x` in `G`. -/
+/-- The point {lean}`torsionLift x hx` of the {lean}`n`-torsion maps to {lean}`x` in {lean}`G`. -/
 @[reassoc (attr := simp)]
 theorem torsionLift_ι (x : Z ⟶ G.X) (hx : x ^ n = 1) : torsionLift x hx ≫ torsionι G n = x :=
   kernelLift_ι _ _
 
-/-- **The points of the `n`-torsion.** A point of `G` factors through `G[n]` if and only if it is
-killed by `n`. -/
+/-- *The points of the {lean}`n`-torsion.* A point of {lean}`G` factors through $`G[n]` if and only
+if it is killed by {lean}`n`. -/
 theorem exists_comp_torsionι_iff (x : Z ⟶ G.X) : (∃ y, y ≫ torsionι G n = x) ↔ x ^ n = 1 := by
   refine ⟨?_, fun hx ↦ ⟨torsionLift x hx, torsionLift_ι x hx⟩⟩
   rintro ⟨y, rfl⟩
   rw [← GrpObj.comp_zpow, torsionι_zpow, comp_one]
 
-/-- **The `n`-torsion is killed by `n`.** Every point of `G[n]` is killed by `n` in the group of
-points of `G[n]`. -/
+/-- *The {lean}`n`-torsion is killed by {lean}`n`.* Every point of $`G[n]` is killed by {lean}`n` in
+the group of points of $`G[n]`. -/
 @[simp]
 theorem torsion_zpow_eq_one (y : Z ⟶ (torsion G n).X) : y ^ n = 1 :=
   torsion_hom_ext G (by rw [GrpObj.zpow_comp, ← GrpObj.comp_zpow, torsionι_zpow, comp_one,
     MonObj.one_comp])
 
-/-- A homomorphism into `G` killed by `n` factors through the `n`-torsion as a homomorphism. -/
+/-- A homomorphism into {lean}`G` killed by {lean}`n` factors through the {lean}`n`-torsion as a
+homomorphism. -/
 instance isMonHom_torsionLift {Z : Over S} [MonObj Z] (x : Z ⟶ G.X) [IsMonHom x]
     (hx : x ^ n = 1) : IsMonHom (torsionLift x hx) where
   one_hom := torsion_hom_ext G (by simp)
@@ -193,12 +214,13 @@ section Transitions
 
 variable (G) (m n : ℤ)
 
-/-- Multiplication by `m` restricted to `G[mn]`, with values in `G[n]`. -/
+/-- Multiplication by {lean}`m` restricted to $`G[mn]`, with values in $`G[n]`. -/
 noncomputable def torsionMulBy : (torsion G (m * n)).X ⟶ (torsion G n).X :=
   torsionLift (torsionι G (m * n) ≫ 𝟙 G.X ^ m) (by
     rw [GrpObj.comp_zpow, Category.comp_id, ← zpow_mul, torsionι_zpow])
 
-/-- The transition `G[mn] ⟶ G[n]` sends a torsion point to its multiple by `m`. -/
+/-- The transition $`G[mn] \longrightarrow G[n]` sends a torsion point to its multiple by {lean}`m`.
+-/
 @[reassoc (attr := simp)]
 theorem torsionMulBy_torsionι :
     torsionMulBy G m n ≫ torsionι G n = torsionι G (m * n) ^ m := by
@@ -209,11 +231,11 @@ instance isMonHom_torsionMulBy : IsMonHom (torsionMulBy G m n) := by
   unfold torsionMulBy
   infer_instance
 
-/-- The inclusion of `G[m]` in `G[mn]`. -/
+/-- The inclusion of $`G[m]` in $`G[mn]`. -/
 noncomputable def torsionInclusion : (torsion G m).X ⟶ (torsion G (m * n)).X :=
   torsionLift (torsionι G m) (by rw [zpow_mul, torsionι_zpow, one_zpow])
 
-/-- The inclusion between torsion levels preserves the underlying point of `G`. -/
+/-- The inclusion between torsion levels preserves the underlying point of {lean}`G`. -/
 @[reassoc (attr := simp)]
 theorem torsionInclusion_torsionι :
     torsionInclusion G m n ≫ torsionι G (m * n) = torsionι G m :=
@@ -228,20 +250,20 @@ instance isMonHom_torsionInclusion : IsMonHom (torsionInclusion G m n) := by
   unfold torsionInclusion
   infer_instance
 
-/-- The transition kills the included `m`-torsion. -/
+/-- The transition kills the included {lean}`m`-torsion. -/
 @[reassoc (attr := simp)]
 theorem torsionInclusion_torsionMulBy :
     torsionInclusion G m n ≫ torsionMulBy G m n = 1 := by
   apply torsion_hom_ext G
   simp [GrpObj.comp_zpow]
 
-/-- The inclusion `G[m] ⟶ G[mn]` is killed by `m`, as a point of `G[mn]`. -/
+/-- The inclusion $`G[m] \longrightarrow G[mn]` is killed by {lean}`m`, as a point of $`G[mn]`. -/
 @[simp]
 theorem torsionInclusion_zpow : torsionInclusion G m n ^ m = 1 := by
   apply torsion_hom_ext G
   simp [GrpObj.zpow_comp]
 
-/-- The torsion transition is the base change of multiplication by `m` on `G`. -/
+/-- The torsion transition is the base change of multiplication by {lean}`m` on {lean}`G`. -/
 theorem isPullback_torsionMulBy :
     IsPullback (torsionι G (m * n)) (torsionMulBy G m n)
       (𝟙 G.X ^ m) (torsionι G n) := by
@@ -250,7 +272,7 @@ theorem isPullback_torsionMulBy :
       (isPullback_torsionι G (m * n)).flip
   · simp [GrpObj.comp_zpow]
 
-/-- The scheme-theoretic kernel of `G[mn] ⟶ G[n]` is the included `G[m]`. -/
+/-- The scheme-theoretic kernel of $`G[mn] \longrightarrow G[n]` is the included $`G[m]`. -/
 theorem isPullback_torsionInclusion :
     IsPullback (torsionInclusion G m n) (toUnit _)
       (torsionMulBy G m n) η[(torsion G n).X] := by
@@ -258,14 +280,15 @@ theorem isPullback_torsionInclusion :
   · simpa using isPullback_torsionι G m
   · rw [torsionInclusion_torsionMulBy, Hom.one_def]
 
-/-- Transport between equal torsion indices preserves the underlying point of `G`. -/
+/-- Transport between equal torsion indices preserves the underlying point of {lean}`G`. -/
 @[reassoc (attr := simp)]
 theorem eqToHom_torsionι {a b : ℤ} (h : a = b) :
     eqToHom (congrArg (fun k ↦ (torsion G k).X) h) ≫ torsionι G b = torsionι G a := by
   subst b
   simp
 
-/-- Inclusion into the same torsion level is the identity, after identifying `m * 1` with `m`. -/
+/-- Inclusion into the same torsion level is the identity, after identifying $`m \cdot 1` with
+{lean}`m`. -/
 @[simp]
 theorem torsionInclusion_one :
     torsionInclusion G m 1 = eqToHom (congrArg (fun k ↦ (torsion G k).X) (mul_one m).symm) := by
@@ -282,7 +305,8 @@ theorem torsionInclusion_comp (l : ℤ) :
   simp only [Category.assoc, torsionInclusion_torsionι,
     eqToHom_torsionι G (mul_assoc m n l).symm]
 
-/-- Multiplication by one on torsion is the identity, after identifying `1 * n` with `n`. -/
+/-- Multiplication by one on torsion is the identity, after identifying $`1 \cdot n` with {lean}`n`.
+-/
 @[simp]
 theorem torsionMulBy_one :
     torsionMulBy G 1 n = eqToHom (congrArg (fun k ↦ (torsion G k).X) (one_mul n)) := by
@@ -303,8 +327,9 @@ end Transitions
 
 variable (G n Z)
 
-/-- **The points of the `n`-torsion.** The points of `G[n]` with values in `Z` form the `n`-torsion
-subgroup of the commutative group of points of `G` with values in `Z`. -/
+/-- *The points of the {lean}`n`-torsion.* The points of $`G[n]` with values in {lean}`Z` form the
+{lean}`n`-torsion subgroup of the commutative group of points of {lean}`G` with values in {lean}`Z`.
+-/
 noncomputable def torsionPointsMulEquiv :
     (Z ⟶ (torsion G n).X) ≃* (zpowGroupHom n : (Z ⟶ G.X) →* (Z ⟶ G.X)).ker :=
   (kernelPointsMulEquiv _ Z).trans <| MulEquiv.subgroupCongr <|
@@ -312,14 +337,14 @@ noncomputable def torsionPointsMulEquiv :
       (congrArg (x ≫ ·) (CommGrp.intCast_hom_hom_hom G n)).trans <|
         (GrpObj.comp_zpow x (𝟙 G.X) n).trans (congrArg (· ^ n) (Category.comp_id x))
 
-/-- A point of the `n`-torsion corresponds to its image in `G`. -/
+/-- A point of the {lean}`n`-torsion corresponds to its image in {lean}`G`. -/
 @[simp]
 theorem coe_torsionPointsMulEquiv_apply (y : Z ⟶ (torsion G n).X) :
     (torsionPointsMulEquiv G n Z y : Z ⟶ G.X) = y ≫ torsionι G n :=
   coe_kernelPointsMulEquiv_apply _ Z y
 
-/-- The point of the `n`-torsion corresponding to a point `x` of `G` killed by `n` maps to `x` in
-`G`. -/
+/-- The point of the {lean}`n`-torsion corresponding to a point {lean}`x` of {lean}`G` killed by
+{lean}`n` maps to {lean}`x` in {lean}`G`. -/
 @[simp]
 theorem torsionPointsMulEquiv_symm_apply_torsionι
     (x : (zpowGroupHom n : (Z ⟶ G.X) →* (Z ⟶ G.X)).ker) :
@@ -328,30 +353,31 @@ theorem torsionPointsMulEquiv_symm_apply_torsionι
 
 variable {n Z}
 
-/-! ### Functoriality of the `n`-torsion -/
+/-! ### Functoriality of the $`n`-torsion -/
 
 variable {G} {H K : CommGrp (Over S)}
 
-/-- A homomorphism of commutative group schemes commutes with multiplication by `n`. -/
+/-- A homomorphism of commutative group schemes commutes with multiplication by {lean}`n`. -/
 private theorem forget₂Grp_map_intCast_comp (f : G ⟶ H) (n : ℤ) :
     (CommGrp.forget₂Grp (Over S)).map (n : End G).asHom ≫ (CommGrp.forget₂Grp (Over S)).map f =
       (CommGrp.forget₂Grp (Over S)).map f ≫
         (CommGrp.forget₂Grp (Over S)).map (n : End H).asHom := by
   rw [← Functor.map_comp, ← Functor.map_comp, End.intCast_asHom_comp]
 
-/-- The homomorphism `G[n] ⟶ H[n]` induced by a homomorphism `f : G ⟶ H` of commutative group
-schemes over `S`, the restriction of `f` to the `n`-torsion. -/
+/-- The homomorphism $`G[n] \longrightarrow H[n]` induced by a homomorphism
+$`f : G \longrightarrow H` of commutative group schemes over {lean}`S`, the restriction of {lean}`f`
+to the {lean}`n`-torsion. -/
 noncomputable def torsionMap (f : G ⟶ H) (n : ℤ) : (torsion G n).X ⟶ (torsion H n).X :=
   (kernel.map _ _ _ _ (forget₂Grp_map_intCast_comp f n)).hom.hom
 
-/-- The map induced on the `n`-torsion by `f` is the restriction of `f`. -/
+/-- The map induced on the {lean}`n`-torsion by {lean}`f` is the restriction of {lean}`f`. -/
 @[reassoc (attr := simp)]
 theorem torsionMap_ι (f : G ⟶ H) (n : ℤ) :
     torsionMap f n ≫ torsionι H n = torsionι G n ≫ f.hom.hom.hom :=
   congrArg (fun g ↦ g.hom.hom) (kernel.lift_ι _ _ _ :
     kernel.map _ _ _ _ (forget₂Grp_map_intCast_comp f n) ≫ kernel.ι _ = _)
 
-/-- The map induced on the `n`-torsion is a homomorphism of group schemes over `S`. -/
+/-- The map induced on the {lean}`n`-torsion is a homomorphism of group schemes over {lean}`S`. -/
 instance isMonHom_torsionMap (f : G ⟶ H) (n : ℤ) : IsMonHom (torsionMap f n) :=
   (kernel.map _ _ _ _ (forget₂Grp_map_intCast_comp f n)).hom.isMonHom_hom
 
@@ -371,27 +397,27 @@ theorem torsionInclusion_comp_torsionMap (f : G ⟶ H) (m n : ℤ) :
   apply torsion_hom_ext H
   simp
 
-/-- The identity of `G` induces the identity of `G[n]`. -/
+/-- The identity of {lean}`G` induces the identity of $`G[n]`. -/
 @[simp]
 theorem torsionMap_id (n : ℤ) : torsionMap (𝟙 G) n = 𝟙 _ :=
   torsion_hom_ext G (by simp)
 
-/-- The map induced on the `n`-torsion by a composite is the composite of the induced maps. -/
+/-- The map induced on the {lean}`n`-torsion by a composite is the composite of the induced maps. -/
 @[simp]
 theorem torsionMap_comp (f : G ⟶ H) (g : H ⟶ K) (n : ℤ) :
     torsionMap (f ≫ g) n = torsionMap f n ≫ torsionMap g n :=
   torsion_hom_ext K (by simp)
 
 variable (G) in
-/-- Multiplication by `d` on `G` induces multiplication by `d` on `G[n]`. -/
+/-- Multiplication by {lean}`d` on {lean}`G` induces multiplication by {lean}`d` on $`G[n]`. -/
 @[simp]
 theorem torsionMap_intCast (d n : ℤ) :
     torsionMap (d : End G).asHom n = 𝟙 (torsion G n).X ^ d :=
   torsion_hom_ext G (by simp [CommGrp.intCast_hom_hom_hom, GrpObj.comp_zpow, GrpObj.zpow_comp])
 
-/-- **Homomorphisms inverse to each other up to an integer prime to `n` are isomorphisms on the
-`n`-torsion.** If `g ≫ f` and `f ≫ g` are multiplication by `d`, with `d` and `n` coprime, then
-`f` induces an isomorphism `G[n] ≅ H[n]`. -/
+/-- *Homomorphisms inverse to each other up to an integer prime to {lean}`n` are isomorphisms on the
+{lean}`n`-torsion.* If $`g \gg f` and $`f \gg g` are multiplication by {lean}`d`, with {lean}`d` and
+{lean}`n` coprime, then {lean}`f` induces an isomorphism $`G[n] \cong H[n]`. -/
 theorem isIso_torsionMap_of_comp_eq_intCast (f : G ⟶ H) (g : H ⟶ G) {d n : ℤ}
     (hfg : f ≫ g = (d : End G).asHom) (hgf : g ≫ f = (d : End H).asHom) (h : IsCoprime d n) :
     IsIso (torsionMap f n) := by
@@ -408,11 +434,12 @@ theorem isIso_torsionMap_of_comp_eq_intCast (f : G ⟶ H) (g : H ⟶ G) {d n : �
 
 variable (G)
 
-/-! ### Base change of the `n`-torsion -/
+/-! ### Base change of the $`n`-torsion -/
 
-/-- **Base change of the kernel of multiplication by `n`.** If `i : A ⟶ B` is the fibre of
-multiplication by `n` on a group object `B` of `Over S` over the unit section, then its base
-change along `f : T ⟶ S` is the fibre of multiplication by `n` on the base change of `B`. -/
+/-- *Base change of the kernel of multiplication by {lean}`n`.* If $`i : A \longrightarrow B` is the
+fibre of multiplication by {lean}`n` on a group object {lean}`B` of {lean}`Over S` over the unit
+section, then its base change along $`f : T \longrightarrow S` is the fibre of multiplication by
+{lean}`n` on the base change of {lean}`B`. -/
 theorem isPullback_pullback_map_zpow {T : Scheme.{u}} (f : T ⟶ S) {A B : Over S} [GrpObj B]
     {i : A ⟶ B} {n : ℤ} (hi : IsPullback i (toUnit A) (𝟙 B ^ n) η[B]) :
     IsPullback ((Over.pullback f).map i) (toUnit ((Over.pullback f).obj A))
@@ -424,21 +451,22 @@ theorem isPullback_pullback_map_zpow {T : Scheme.{u}} (f : T ⟶ S) {A B : Over 
   · simp
   · simp
 
-/-- Base change along `s : T ⟶ S` takes multiplication by `n` on `G` to multiplication by `n` on
-the base change of `G`. -/
+/-- Base change along $`s : T \longrightarrow S` takes multiplication by {lean}`n` on {lean}`G` to
+multiplication by {lean}`n` on the base change of {lean}`G`. -/
 private theorem pullback_mapGrp_map_intCast {T : Scheme.{u}} (s : T ⟶ S) (n : ℤ) :
     (Over.pullback s).mapGrp.map ((CommGrp.forget₂Grp (Over S)).map (n : End G).asHom) =
       (CommGrp.forget₂Grp (Over T)).map (n : End ((Over.pullback s).mapCommGrp.obj G)).asHom :=
   congrArg (CommGrp.forget₂Grp (Over T)).map ((Over.pullback s).mapCommGrp_map_intCast G n)
 
-/-- **Formation of the `n`-torsion commutes with base change.** The canonical isomorphism from the
-base change of `G[n]` along `s : T ⟶ S` to the `n`-torsion of the base change of `G`. -/
+/-- *Formation of the {lean}`n`-torsion commutes with base change.* The canonical isomorphism from
+the base change of $`G[n]` along $`s : T \longrightarrow S` to the {lean}`n`-torsion of the base
+change of {lean}`G`. -/
 noncomputable def torsionBaseChangeIso {T : Scheme.{u}} (s : T ⟶ S) (n : ℤ) :
     (Over.pullback s).mapGrp.obj (torsion G n) ≅
       torsion ((Over.pullback s).mapCommGrp.obj G) n :=
   kernelBaseChangeIso s _ ≪≫ kernelIsoOfEq (pullback_mapGrp_map_intCast G s n)
 
-/-- The base-change comparison for the `n`-torsion intertwines the two inclusions. -/
+/-- The base-change comparison for the {lean}`n`-torsion intertwines the two inclusions. -/
 @[reassoc (attr := simp)]
 theorem torsionBaseChangeIso_hom_hom_hom_torsionι {T : Scheme.{u}} (s : T ⟶ S) (n : ℤ) :
     (torsionBaseChangeIso G s n).hom.hom.hom ≫ torsionι ((Over.pullback s).mapCommGrp.obj G) n =
@@ -448,8 +476,9 @@ theorem torsionBaseChangeIso_hom_hom_hom_torsionι {T : Scheme.{u}} (s : T ⟶ S
       (pullback_mapGrp_map_intCast G s n))
 
 variable {G} in
-/-- The base-change comparison for the `n`-torsion is natural: it intertwines the base change of
-the map induced on the `n`-torsion by `f` with the map induced by the base change of `f`. -/
+/-- The base-change comparison for the {lean}`n`-torsion is natural: it intertwines the base change
+of the map induced on the {lean}`n`-torsion by {lean}`f` with the map induced by the base change of
+{lean}`f`. -/
 @[reassoc]
 theorem torsionBaseChangeIso_hom_hom_hom_comp_torsionMap (f : G ⟶ H) {T : Scheme.{u}}
     (s : T ⟶ S) (n : ℤ) :
@@ -465,32 +494,34 @@ theorem torsionBaseChangeIso_hom_hom_hom_comp_torsionMap (f : G ⟶ H) {T : Sche
       (congrArg (Over.pullback s).map (torsionMap_ι f n).symm).trans
         ((Over.pullback s).map_comp _ _)
 
-/-! ### The `n`-torsion as a kernel in `CommGrp (Over S)` -/
+/-! ### The $`n`-torsion as a kernel in $`\operatorname{CommGrp}(\operatorname{Over}(S))` -/
 
-/-- The `n`-torsion of `G`, as a commutative group object of `Over S`. -/
+/-- The {lean}`n`-torsion of {lean}`G`, as a commutative group object of {lean}`Over S`. -/
 noncomputable abbrev torsionCommGrp (n : ℤ) : CommGrp (Over S) :=
   { X := (torsion G n).X }
 
-/-- The `n`-torsion of `G` as a kernel fork of multiplication by `n` in the preadditive category
-`CommGrp (Over S)`. -/
+/-- The {lean}`n`-torsion of {lean}`G` as a kernel fork of multiplication by {lean}`n` in the
+preadditive category {lean}`CommGrp (Over S)`. -/
 private noncomputable abbrev torsionKernelFork (n : ℤ) : KernelFork (n • 𝟙 G) :=
   KernelFork.ofι (Z := torsionCommGrp G n) (CommGrp.homMk (torsionι G n))
     (by ext; simp)
 
-/-- A morphism into `G` of `CommGrp (Over S)` killed by multiplication by `n` is, as a point of
-`G`, killed by `n`. -/
+/-- A morphism into {lean}`G` of {lean}`CommGrp (Over S)` killed by multiplication by {lean}`n` is,
+as a point of {lean}`G`, killed by {lean}`n`. -/
 private theorem hom_hom_hom_zpow_eq_one {n : ℤ} {W : CommGrp (Over S)} {k : W ⟶ G}
     (hk : k ≫ (n • 𝟙 G) = 0) : k.hom.hom.hom ^ n = 1 := by
   rw [← CommGrp.zsmul_hom_hom_hom, ← Category.comp_id k, ← Preadditive.comp_zsmul, hk,
     CommGrp.zero_hom_hom_hom]
 
-/-- The inclusion of `torsionKernelFork` is `torsionι` on underlying morphisms of `Over S`. -/
+/-- The inclusion of {name}`torsionKernelFork` is {name}`torsionι` on underlying morphisms of
+{lean}`Over S`. -/
 private theorem comp_homMk_torsionι_hom_hom_hom {n : ℤ} {W : CommGrp (Over S)}
     (l : W ⟶ torsionCommGrp G n) :
     (l ≫ CommGrp.homMk (torsionι G n)).hom.hom.hom = l.hom.hom.hom ≫ torsionι G n := by
   simp only [CommGrp.comp_hom, Grp.comp', Mon.comp_hom', CommGrp.homMk_hom_hom_hom]
 
-/-- The `n`-torsion of `G` is a kernel of multiplication by `n` in `CommGrp (Over S)`. -/
+/-- The {lean}`n`-torsion of {lean}`G` is a kernel of multiplication by {lean}`n` in
+{lean}`CommGrp (Over S)`. -/
 private noncomputable def isLimitTorsionKernelFork (n : ℤ) : IsLimit (torsionKernelFork G n) :=
   KernelFork.IsLimit.ofι _ _
     (fun {W} k hk ↦ CommGrp.homMk (A := W) (B := torsionCommGrp G n)
@@ -504,24 +535,25 @@ private noncomputable def isLimitTorsionKernelFork (n : ℤ) : IsLimit (torsionK
 
 variable {G} {a b m n : ℤ}
 
-/-- A commutative group scheme whose points are killed by `k` is killed by the integer `k` of its
-endomorphism ring. -/
+/-- A commutative group scheme whose points are killed by {lean}`k` is killed by the integer
+{lean}`k` of its endomorphism ring. -/
 private theorem zsmul_id_eq_zero {k : ℤ} (hG : 𝟙 G.X ^ k = 1) : k • 𝟙 G = 0 :=
   CommGrp.hom_ext _ _ (by simpa using hG)
 
 variable (hab : a * m + b * n = 1) (hG : 𝟙 G.X ^ (m * n) = 1)
 
-/-- The splitting of `G` as the biproduct of `G[m]` and `G[n]` in `CommGrp (Over S)`. -/
+/-- The splitting of {lean}`G` as the biproduct of $`G[m]` and $`G[n]` in {lean}`CommGrp (Over S)`.
+-/
 private noncomputable abbrev torsionBicone :
     BinaryBicone (torsionCommGrp G m) (torsionCommGrp G n) :=
   BinaryBicone.ofCoprimeKernelForks hab (zsmul_id_eq_zero hG) (isLimitTorsionKernelFork G m)
     (isLimitTorsionKernelFork G n)
 
-/-- The projection of `G` to `G[m]`, the first projection of `torsionBicone`. -/
+/-- The projection of {lean}`G` to $`G[m]`, the first projection of {name}`torsionBicone`. -/
 private noncomputable def torsionFst : G.X ⟶ (torsion G m).X :=
   (torsionBicone hab hG).fst.hom.hom.hom
 
-/-- The projection of `G` to `G[n]`, the second projection of `torsionBicone`. -/
+/-- The projection of {lean}`G` to $`G[n]`, the second projection of {name}`torsionBicone`. -/
 private noncomputable def torsionSnd : G.X ⟶ (torsion G n).X :=
   (torsionBicone hab hG).snd.hom.hom.hom
 
@@ -531,52 +563,52 @@ private instance : IsMonHom (torsionFst hab hG) :=
 private instance : IsMonHom (torsionSnd hab hG) :=
   (torsionBicone hab hG).snd.hom.hom.isMonHom_hom
 
-/-- The projection of `G` to `G[m]` is multiplication by `b * n`. -/
+/-- The projection of {lean}`G` to $`G[m]` is multiplication by $`b \cdot n`. -/
 @[reassoc]
 private theorem torsionFst_torsionι : torsionFst hab hG ≫ torsionι G m = 𝟙 G.X ^ (b * n) := by
   simpa [torsionFst, torsionSnd, Grp.comp_hom_hom] using congrArg (fun f ↦ f.hom.hom.hom)
     (BinaryBicone.ofCoprimeKernelForks_fst_ι hab (zsmul_id_eq_zero hG)
       (isLimitTorsionKernelFork G m) (isLimitTorsionKernelFork G n))
 
-/-- The projection of `G` to `G[n]` is multiplication by `a * m`. -/
+/-- The projection of {lean}`G` to $`G[n]` is multiplication by $`a \cdot m`. -/
 @[reassoc]
 private theorem torsionSnd_torsionι : torsionSnd hab hG ≫ torsionι G n = 𝟙 G.X ^ (a * m) := by
   simpa [torsionFst, torsionSnd, Grp.comp_hom_hom] using congrArg (fun f ↦ f.hom.hom.hom)
     (BinaryBicone.ofCoprimeKernelForks_snd_ι hab (zsmul_id_eq_zero hG)
       (isLimitTorsionKernelFork G m) (isLimitTorsionKernelFork G n))
 
-/-- The projection to `G[m]` restricts to the identity on `G[m]`. -/
+/-- The projection to $`G[m]` restricts to the identity on $`G[m]`. -/
 @[reassoc]
 private theorem torsionι_torsionFst : torsionι G m ≫ torsionFst hab hG = 𝟙 _ := by
   simpa [torsionFst, torsionSnd, Grp.comp_hom_hom] using
     congrArg (fun f ↦ f.hom.hom.hom) (torsionBicone hab hG).inl_fst
 
-/-- The projection to `G[n]` kills `G[m]`. -/
+/-- The projection to $`G[n]` kills $`G[m]`. -/
 @[reassoc]
 private theorem torsionι_torsionSnd : torsionι G m ≫ torsionSnd hab hG = 1 := by
   simpa [torsionFst, torsionSnd, Grp.comp_hom_hom] using
     congrArg (fun f ↦ f.hom.hom.hom) (torsionBicone hab hG).inl_snd
 
-/-- The projection to `G[m]` kills `G[n]`. -/
+/-- The projection to $`G[m]` kills $`G[n]`. -/
 @[reassoc]
 private theorem torsionι_torsionFst' : torsionι G n ≫ torsionFst hab hG = 1 := by
   simpa [torsionFst, torsionSnd, Grp.comp_hom_hom] using
     congrArg (fun f ↦ f.hom.hom.hom) (torsionBicone hab hG).inr_fst
 
-/-- The projection to `G[n]` restricts to the identity on `G[n]`. -/
+/-- The projection to $`G[n]` restricts to the identity on $`G[n]`. -/
 @[reassoc]
 private theorem torsionι_torsionSnd' : torsionι G n ≫ torsionSnd hab hG = 𝟙 _ := by
   simpa [torsionFst, torsionSnd, Grp.comp_hom_hom] using
     congrArg (fun f ↦ f.hom.hom.hom) (torsionBicone hab hG).inr_snd
 
-/-- Addition `G[m] ×_S G[n] ⟶ G` is the product of the two inclusions for the group law on
-points. -/
+/-- Addition $`G[m] \times_S G[n] \longrightarrow G` is the product of the two inclusions for the
+group law on points. -/
 private theorem tensorHom_torsionι_comp_mul :
     (torsionι G m ⊗ₘ torsionι G n) ≫ μ[G.X] =
       (fst _ _ ≫ torsionι G m) * (snd _ _ ≫ torsionι G n) := by
   rw [Hom.mul_def, lift_fst_comp_snd_comp]
 
-/-- The two projections invert addition `G[m] ×_S G[n] ⟶ G` on the right. -/
+/-- The two projections invert addition $`G[m] \times_S G[n] \longrightarrow G` on the right. -/
 private theorem tensorHom_torsionι_comp_mul_comp_lift :
     ((torsionι G m ⊗ₘ torsionι G n) ≫ μ[G.X]) ≫ lift (torsionFst hab hG) (torsionSnd hab hG) =
       𝟙 _ := by
@@ -585,7 +617,7 @@ private theorem tensorHom_torsionι_comp_mul_comp_lift :
     simp [MonObj.mul_comp, torsionι_torsionFst, torsionι_torsionSnd, torsionι_torsionFst',
       torsionι_torsionSnd']
 
-/-- The two projections invert addition `G[m] ×_S G[n] ⟶ G` on the left. -/
+/-- The two projections invert addition $`G[m] \times_S G[n] \longrightarrow G` on the left. -/
 private theorem lift_comp_tensorHom_torsionι_comp_mul :
     lift (torsionFst hab hG) (torsionSnd hab hG) ≫ (torsionι G m ⊗ₘ torsionι G n) ≫ μ[G.X] =
       𝟙 _ := by
@@ -594,36 +626,39 @@ private theorem lift_comp_tensorHom_torsionι_comp_mul :
 
 variable {hab hG}
 
-/-- **A commutative group scheme killed by `m * n`, with `m` and `n` coprime, is the product of its
-`m`-torsion and its `n`-torsion.** Addition `G[m] ×_S G[n] ⟶ G` is an isomorphism. -/
+/-- *A commutative group scheme killed by $`m \cdot n`, with {lean}`m` and {lean}`n` coprime, is the
+product of its {lean}`m`-torsion and its {lean}`n`-torsion.* Addition
+$`G[m] \times_S G[n] \longrightarrow G` is an isomorphism. -/
 theorem isIso_tensorHom_torsionι_comp_mul (h : IsCoprime m n) (hG : 𝟙 G.X ^ (m * n) = 1) :
     IsIso ((torsionι G m ⊗ₘ torsionι G n) ≫ μ[G.X]) := by
   obtain ⟨a, b, hab⟩ := h
   exact ⟨lift (torsionFst hab hG) (torsionSnd hab hG), tensorHom_torsionι_comp_mul_comp_lift hab hG,
     lift_comp_tensorHom_torsionι_comp_mul hab hG⟩
 
-/-- **The coprime splitting of a commutative group scheme.** If `G` is killed by `m * n`, with `m`
-and `n` coprime, then addition is an isomorphism `G[m] ×_S G[n] ≅ G` of group schemes over `S`. -/
+/-- *The coprime splitting of a commutative group scheme.* If {lean}`G` is killed by $`m \cdot n`,
+with {lean}`m` and {lean}`n` coprime, then addition is an isomorphism $`G[m] \times_S G[n] \cong G`
+of group schemes over {lean}`S`. -/
 noncomputable def torsionTensorIso (h : IsCoprime m n) (hG : 𝟙 G.X ^ (m * n) = 1) :
     torsion G m ⊗ torsion G n ≅ (CommGrp.forget₂Grp (Over S)).obj G :=
   have := isIso_tensorHom_torsionι_comp_mul h hG
   Grp.mkIso' (asIso ((torsionι G m ⊗ₘ torsionι G n) ≫ μ[G.X]))
 
-/-- The isomorphism `G[m] ×_S G[n] ≅ G` is addition. -/
+/-- The isomorphism $`G[m] \times_S G[n] \cong G` is addition. -/
 @[simp]
 theorem torsionTensorIso_hom_hom_hom (h : IsCoprime m n) (hG : 𝟙 G.X ^ (m * n) = 1) :
     (torsionTensorIso h hG).hom.hom.hom = (torsionι G m ⊗ₘ torsionι G n) ≫ μ[G.X] :=
   (rfl)
 
-/-- The inverse of `G[m] ×_S G[n] ≅ G` is given by the two projections of `torsionBicone`. -/
+/-- The inverse of $`G[m] \times_S G[n] \cong G` is given by the two projections of
+{name}`torsionBicone`. -/
 private theorem torsionTensorIso_inv_hom_hom (hab : a * m + b * n = 1)
     (hG : 𝟙 G.X ^ (m * n) = 1) :
     (torsionTensorIso ⟨a, b, hab⟩ hG).inv.hom.hom = lift (torsionFst hab hG) (torsionSnd hab hG) :=
   Iso.inv_ext (f := (Grp.forget (Over S)).mapIso (torsionTensorIso ⟨a, b, hab⟩ hG))
     (tensorHom_torsionι_comp_mul_comp_lift hab hG)
 
-/-- If `a * m + b * n = 1`, the projection of `G` to `G[m]` under `G ≅ G[m] ×_S G[n]` is
-multiplication by `b * n`. -/
+/-- If $`a \cdot m + b \cdot n = 1`, the projection of {lean}`G` to $`G[m]` under
+$`G \cong G[m] \times_S G[n]` is multiplication by $`b \cdot n`. -/
 @[reassoc]
 theorem torsionTensorIso_inv_hom_hom_fst_torsionι (hab : a * m + b * n = 1)
     (hG : 𝟙 G.X ^ (m * n) = 1) :
@@ -631,8 +666,8 @@ theorem torsionTensorIso_inv_hom_hom_fst_torsionι (hab : a * m + b * n = 1)
   rw [torsionTensorIso_inv_hom_hom hab]
   exact (lift_fst_assoc _ _ _).trans (torsionFst_torsionι hab hG)
 
-/-- If `a * m + b * n = 1`, the projection of `G` to `G[n]` under `G ≅ G[m] ×_S G[n]` is
-multiplication by `a * m`. -/
+/-- If $`a \cdot m + b \cdot n = 1`, the projection of {lean}`G` to $`G[n]` under
+$`G \cong G[m] \times_S G[n]` is multiplication by $`a \cdot m`. -/
 @[reassoc]
 theorem torsionTensorIso_inv_hom_hom_snd_torsionι (hab : a * m + b * n = 1)
     (hG : 𝟙 G.X ^ (m * n) = 1) :
@@ -646,10 +681,10 @@ namespace TauCeti.AlgebraicGeometry.FiniteFlatCommGroupScheme
 
 universe u
 
-/-- **A finite locally free commutative group scheme of rank `m * n`, with `m` and `n` coprime, is
-the product of its `m`-torsion and its `n`-torsion.** Let `G` be a finite locally free commutative
-group scheme over `S` whose rank is `m * n` at every point of `S`. Then addition
-`G[m] ×_S G[n] ⟶ G` is an isomorphism. -/
+/-- *A finite locally free commutative group scheme of rank $`m \cdot n`, with {lean}`m` and
+{lean}`n` coprime, is the product of its {lean}`m`-torsion and its {lean}`n`-torsion.* Let {lean}`G`
+be a finite locally free commutative group scheme over {lean}`S` whose rank is $`m \cdot n` at every
+point of {lean}`S`. Then addition $`G[m] \times_S G[n] \longrightarrow G` is an isomorphism. -/
 theorem isIso_tensorHom_torsionι_comp_mul {S : Scheme.{u}} (G : FiniteFlatCommGroupScheme S)
     {m n : ℕ} (h : m.Coprime n) (hG : ∀ s, G.structureMap.finrank s = m * n) :
     IsIso ((GroupScheme.torsionι { X := G.toOver } m ⊗ₘ GroupScheme.torsionι { X := G.toOver } n) ≫

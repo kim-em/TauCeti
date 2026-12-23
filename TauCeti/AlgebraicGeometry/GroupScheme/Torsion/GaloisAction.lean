@@ -8,6 +8,8 @@ module
 public import TauCeti.AlgebraicGeometry.GroupScheme.Torsion.Basic
 public import TauCeti.AlgebraicGeometry.RationalPoint.Galois
 
+set_option doc.verso true
+
 /-!
 # The action of algebra automorphisms on torsion points
 
@@ -28,7 +30,7 @@ universe u
 variable (R B : Type u) [CommRing R] [CommRing B] [Algebra R B]
   (A : CommGrp (Over (Spec (.of R)))) (n : ℤ)
 
-/-- The action of algebra automorphisms on the kernel of the power map on points of `A`.
+/-- The action of algebra automorphisms on the kernel of the power map on points of {lean}`A`.
 It is transported from the action on the points of the torsion group scheme. -/
 noncomputable def algebraTorsionPointsMulAut :
     (B ≃ₐ[R] B) →* MulAut ((zpowGroupHom n :

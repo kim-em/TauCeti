@@ -20,17 +20,20 @@ import TauCeti.AlgebraicGeometry.Morphisms.Smooth.GeometricallyIntegral
 import TauCeti.AlgebraicGeometry.Morphisms.Smooth.GeometricallyReduced
 import TauCeti.AlgebraicGeometry.Morphisms.Smooth.RelativeDimension
 
+set_option doc.verso true
+
 /-!
 # Geometry of the Hilbert schemes of smooth proper curves
 
-When the lower-degree Hilbert functors are representable, a degree-`d` Hilbert representative of
-a smooth proper curve is proper and smooth of relative dimension `d`. For a geometrically connected
+When the lower-degree Hilbert functors are representable, a degree-$`d` Hilbert representative of a
+smooth proper curve is proper and smooth of relative dimension $`d`. For a geometrically connected
 curve, the representative is also geometrically integral. Smoothness and properness follow from the
 comparison with the effective Cartier divisor functor. Geometric integrality uses induction through
-the finite locally free surjection `effectiveCartierAddition`. Over a field, curve Hilbert
-representability supplies the representatives in all degrees, so the Hilbert scheme `Hilbᵈ` of a
-smooth proper curve is smooth and proper of relative dimension `d`, and it has dimension `d` when
-the curve is nonempty.
+the finite locally free surjection
+{name}`CategoryTheory.Functor.RepresentableBy.effectiveCartierAddition`. Over a field, curve Hilbert
+representability supplies the representatives in all degrees, so the Hilbert scheme
+$`\operatorname{Hilb}^d` of a smooth proper curve is smooth and proper of relative dimension $`d`,
+and it has dimension $`d` when the curve is nonempty.
 
 ## References
 
@@ -55,8 +58,8 @@ private noncomputable abbrev hilbertAddition {d : ℕ} {D H : Over S}
     |>.effectiveCartierAddition (e.ofIso
       (hilbertFunctorIsoRelativeEffectiveCartierDegreeSubfunctor f (d + 1)))
 
-/-- Every degree-`d` Hilbert representative of a smooth proper curve is smooth of relative
-dimension `d` if the Hilbert functors in lower degrees are representable. -/
+/-- Every degree-{lean}`d` Hilbert representative of a smooth proper curve is smooth of relative
+dimension {lean}`d` if the Hilbert functors in lower degrees are representable. -/
 theorem smoothOfRelativeDimension_of_representableBy_hilbertFunctor
     (d : ℕ) (hrep : ∀ n < d, (hilbertFunctor f n).IsRepresentable)
     {H : Over S} (e : (hilbertFunctor f d).RepresentableBy H) :
@@ -67,7 +70,7 @@ theorem smoothOfRelativeDimension_of_representableBy_hilbertFunctor
   let := hrep n hn
   exact isRepresentable_of_natIso _ (hilbertFunctorIsoRelativeEffectiveCartierDegreeSubfunctor f n)
 
-/-- Every degree-`d` Hilbert representative of a smooth proper curve with geometrically
+/-- Every degree-{lean}`d` Hilbert representative of a smooth proper curve with geometrically
 connected fibres is geometrically integral if the lower-degree Hilbert functors are
 representable. -/
 theorem geometricallyIntegral_of_representableBy_hilbertFunctor [GeometricallyConnected f]
@@ -96,7 +99,7 @@ theorem geometricallyIntegral_of_representableBy_hilbertFunctor [GeometricallyCo
       GeometricallyIrreducible.of_comp_of_surjective a.left H.hom
     exact .of_geometricallyReduced_of_geometricallyIrreducible _
 
-/-- Every degree-`d` Hilbert representative of a smooth proper curve is proper over the base
+/-- Every degree-{lean}`d` Hilbert representative of a smooth proper curve is proper over the base
 if the Hilbert functors in lower degrees are representable. -/
 theorem isProper_of_representableBy_hilbertFunctor
     (d : ℕ) (hrep : ∀ n < d, (hilbertFunctor f n).IsRepresentable)
@@ -108,8 +111,8 @@ theorem isProper_of_representableBy_hilbertFunctor
   let := hrep n hn
   exact isRepresentable_of_natIso _ (hilbertFunctorIsoRelativeEffectiveCartierDegreeSubfunctor f n)
 
-/-- The chosen degree-`d` Hilbert representative of a smooth proper curve over a field
-is smooth of relative dimension `d`. -/
+/-- The chosen degree-{lean}`d` Hilbert representative of a smooth proper curve over a field
+is smooth of relative dimension {lean}`d`. -/
 theorem smoothOfRelativeDimension_reprX_hilbertFunctor_of_isProper
     {k : Type u} [Field k] {C : Scheme.{u}} (g : C ⟶ Spec (.of k))
     [IsProper g] [SmoothOfRelativeDimension 1 g] (d : ℕ) :
@@ -120,7 +123,7 @@ theorem smoothOfRelativeDimension_reprX_hilbertFunctor_of_isProper
     (fun n _ ↦ isRepresentable_hilbertFunctor_of_smoothOfRelativeDimension_one_of_isProper g n)
     (Functor.representableBy _)
 
-/-- The chosen degree-`d` Hilbert representative of a smooth proper geometrically connected
+/-- The chosen degree-{lean}`d` Hilbert representative of a smooth proper geometrically connected
 curve over a field is geometrically integral. -/
 theorem geometricallyIntegral_reprX_hilbertFunctor_of_isProper
     {k : Type u} [Field k] {C : Scheme.{u}} (g : C ⟶ Spec (.of k))
@@ -132,7 +135,7 @@ theorem geometricallyIntegral_reprX_hilbertFunctor_of_isProper
     (fun n _ ↦ isRepresentable_hilbertFunctor_of_smoothOfRelativeDimension_one_of_isProper g n)
     (Functor.representableBy _)
 
-/-- The chosen degree-`d` Hilbert representative of a smooth proper curve over a field
+/-- The chosen degree-{lean}`d` Hilbert representative of a smooth proper curve over a field
 is proper. -/
 theorem isProper_reprX_hilbertFunctor_of_isProper
     {k : Type u} [Field k] {C : Scheme.{u}} (g : C ⟶ Spec (.of k))
@@ -144,8 +147,8 @@ theorem isProper_reprX_hilbertFunctor_of_isProper
     (fun n _ ↦ isRepresentable_hilbertFunctor_of_smoothOfRelativeDimension_one_of_isProper g n)
     (Functor.representableBy _)
 
-/-- The chosen degree-`d` Hilbert representative of a nonempty smooth proper curve over a field
-has dimension `d`. -/
+/-- The chosen degree-{lean}`d` Hilbert representative of a nonempty smooth proper curve over a
+field has dimension {lean}`d`. -/
 theorem topologicalKrullDim_reprX_hilbertFunctor_of_isProper
     {k : Type u} [Field k] {C : Scheme.{u}} (g : C ⟶ Spec (.of k))
     [IsProper g] [SmoothOfRelativeDimension 1 g] [Nonempty C] (d : ℕ) :

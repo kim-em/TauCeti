@@ -9,13 +9,15 @@ public import TauCeti.AlgebraicGeometry.Limits.ClosedImmersion
 public import TauCeti.AlgebraicGeometry.Morphisms.Separated
 import TauCeti.CategoryTheory.MorphismProperty.Limits
 
+set_option doc.verso true
+
 /-!
 # Separated families at a finite stage
 
 A quasi-compact stage morphism with quasi-compact quasi-separated source that becomes
 separated over a cofiltered limit with affine transition maps is separated at a finite stage.
 Apply closed-immersion descent to the diagonal, using
-`CategoryTheory.Limits.diagonal_pullback_fst`.
+{name}`CategoryTheory.Limits.diagonal_pullback_fst`.
 
 References: The Stacks Project, Tag 01ZQ.
 -/

@@ -13,25 +13,29 @@ public import TauCeti.AlgebraicGeometry.Cohomology.ProjectiveSpace.HigherCohomol
 public import TauCeti.AlgebraicGeometry.Cohomology.ProjectiveSpace.TwistingSheaf
 public import TauCeti.AlgebraicGeometry.ProjectiveSpectrum.TwistingSheaf.TensorProduct
 public import TauCeti.AlgebraicGeometry.ProjectiveSpectrum.ProjectiveLine.TwistingSheaf.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Line bundles on the projective line
 
-Over any nontrivial commutative ring the twists `𝒪(m)` are pairwise non-isomorphic.
+Over any nontrivial commutative ring the twists $`\mathcal{O}(m)` are pairwise non-isomorphic.
 The proof reduces a putative isomorphism to the residue field of a maximal ideal.
 
-Degree identifies `Pic(ℙ¹_k)` with `ℤ`, and its inverse sends `n` to the class of `𝒪(n)`.
-Consequently every line bundle on `ℙ¹_k` is isomorphic to exactly one twisting sheaf.
-In particular, a rational point defines the class of `𝒪(1)`, not the trivial class, and
-the abstract degree-zero Picard group is trivial.
-A scheme identified with the projective line over `κ` is a scheme over `κ` through that
-identification (`projectiveLine.overOfIso`).
+Degree identifies $`\operatorname{Pic}(\mathbb{P}^1_k)` with $`\mathbb{Z}`, and its inverse sends
+$`n` to the class of $`\mathcal{O}(n)`. Consequently every line bundle on $`\mathbb{P}^1_k` is
+isomorphic to exactly one twisting sheaf. In particular, a rational point defines the class of
+$`\mathcal{O}(1)`, not the trivial class, and the abstract degree-zero Picard group is trivial. A
+scheme identified with the projective line over $`\kappa` is a scheme over $`\kappa` through that
+identification
+({forward (full := TauCeti.AlgebraicGeometry.projectiveLine.overOfIso)}`projectiveLine.overOfIso`).
 
 The Picard group computation applies over arbitrary fields, including imperfect fields.
 
 ## References
 
-* R. Hartshorne, *Algebraic Geometry*, Chapter II, Proposition 6.17 and Chapter III,
+* R. Hartshorne, _Algebraic Geometry_, Chapter II, Proposition 6.17 and Chapter III,
   Theorem 5.1.
 -/
 
@@ -53,7 +57,7 @@ local notation "ℒ" m => (ObjectProperty.FullSubcategory.mk
   (Proj.twistingSheaf (SymmetricAlgebra.homogeneousSubmodule R (Fin 2 → R)) m) inferInstance :
     InvertibleSheaf (projectiveLine R))
 
-/-- The line-bundle class of the degree `n` twisting sheaf on the projective line. -/
+/-- The line-bundle class of the degree {lean}`n` twisting sheaf on the projective line. -/
 def twistingSheafClass (n : ℤ) : LineBundleClass (projectiveLine R) :=
   LineBundleClass.mk (ℒ n)
 
@@ -71,8 +75,8 @@ theorem pullback_twistingSheafClass_baseChangeProjection
   simp only [twistingSheafClass_eq_mk, LineBundleClass.pullback_mk, LineBundleClass.mk_eq_mk_iff]
   exact ⟨pullbackBaseChangeProjectionTwistingSheafIso R S n⟩
 
-/-- In the Picard group of the projective line, the class of `𝒪(m)` is the `m`th power
-of the class of `𝒪(1)`. -/
+/-- In the Picard group of the projective line, the class of $`\mathcal{O}(m)` is the {lean}`m`th
+power of the class of $`\mathcal{O}(1)`. -/
 theorem lineBundleClass_twistingSheaf_eq_zpow (m : ℤ) :
     LineBundleClass.mk (ℒ m) = LineBundleClass.mk (ℒ 1) ^ m :=
   Proj.lineBundleClass_twistingSheaf_eq_zpow
@@ -102,14 +106,14 @@ private theorem eulerDegree_injective :
     (Scheme.IsCurveOver.coheight_le_one (k := k))
     (bijective_baseRingToGlobalSections k).surjective (genus_eq_zero k)
 
-/-- The global functions on the projective line over a field `k` form a one-dimensional
-`k`-vector space: `dim_k H⁰(ℙ¹_k, 𝒪) = 1`. -/
+/-- The global functions on the projective line over a field {lean}`k` form a one-dimensional
+{lean}`k`-vector space: $`\dim_k H^0(\mathbb{P}^1_k, \mathcal{O}) = 1`. -/
 theorem finrank_cohomology_zero_trivial :
     Module.finrank k
       (Scheme.Modules.Cohomology (InvertibleSheaf.trivial (projectiveLine k)).obj 0) = 1 :=
   (cohomologyZeroTrivialLinearEquiv k).finrank_eq.trans (Module.finrank_self k)
 
-/-- The degree of `𝒪(1)` on the projective line is one. -/
+/-- The degree of $`\mathcal{O}(1)` on the projective line is one. -/
 private theorem eulerDegree_twistingSheaf_one : InvertibleSheaf.eulerDegree k (ℒ 1) = 1 := by
   have : Subsingleton (Scheme.Modules.Cohomology (Proj.twistingSheaf 𝒜 1) 1) :=
     (Pi.basisFun k (Fin 2)).subsingleton_cohomology_twistingSheaf_of_neg_card_lt
@@ -119,7 +123,8 @@ private theorem eulerDegree_twistingSheaf_one : InvertibleSheaf.eulerDegree k (�
     finrank_cohomology_zero_trivial]
   norm_num
 
-/-- Every twisting sheaf `𝒪(n)` on the projective line has degree `n`, for `n : ℤ`. -/
+/-- Every twisting sheaf $`\mathcal{O}(n)` on the projective line has degree {lean}`n`, for
+$`n : \mathbb{Z}`. -/
 @[simp]
 theorem eulerDegree_twistingSheaf (n : ℤ) : InvertibleSheaf.eulerDegree k (ℒ n) = n := by
   rw [← LineBundleClass.eulerDegree_mk, lineBundleClass_twistingSheaf_eq_zpow k n,
@@ -132,21 +137,23 @@ theorem eulerDegree_twistingSheafClass (n : ℤ) :
     LineBundleClass.eulerDegree k (twistingSheafClass k n) = n := by
   rw [twistingSheafClass_eq_mk, LineBundleClass.eulerDegree_mk, eulerDegree_twistingSheaf]
 
-/-- **`Pic(ℙ¹_k) ≃ ℤ`**, via degree; tensor product is written additively on the source.
-The inverse sends an integer `n` to the class of the twisting sheaf `𝒪(n)`. -/
+/-- *$`\operatorname{Pic}(\mathbb{P}^1_k) \simeq \mathbb{Z}`*, via degree; tensor product is written
+additively on the source. The inverse sends an integer $`n` to the class of the twisting sheaf
+$`\mathcal{O}(n)`. -/
 def picardDegreeEquiv : Additive (LineBundleClass (projectiveLine k)) ≃+ ℤ :=
   LineBundleClass.picardDegreeEquivOfGenusZero
     (bijective_baseRingToGlobalSections k).surjective (genus_eq_zero k)
     (LineBundleClass.mk (ℒ 1)) (by
       simpa only [LineBundleClass.eulerDegree_mk] using eulerDegree_twistingSheaf_one k)
 
-/-- The Picard-group identification with `ℤ` evaluates to the Euler-characteristic degree. -/
+/-- The Picard-group identification with $`\mathbb{Z}` evaluates to the Euler-characteristic degree.
+-/
 @[simp]
 lemma picardDegreeEquiv_apply (a : Additive (LineBundleClass (projectiveLine k))) :
     picardDegreeEquiv k a = LineBundleClass.eulerDegree k a.toMul :=
   LineBundleClass.picardDegreeEquivOfGenusZero_apply _ _ _ _ a
 
-/-- The inverse Picard-group identification sends `n` to `[𝒪(n)]`. -/
+/-- The inverse Picard-group identification sends {lean}`n` to $`[\mathcal{O}(n)]`. -/
 @[simp]
 lemma picardDegreeEquiv_symm_apply (n : ℤ) :
     (picardDegreeEquiv k).symm n = Additive.ofMul (LineBundleClass.mk (ℒ n)) := by
@@ -159,15 +166,15 @@ lemma eulerDegree_inv (a : LineBundleClass (projectiveLine k)) :
     LineBundleClass.eulerDegree k a⁻¹ = -LineBundleClass.eulerDegree k a := by
   simpa using map_neg (picardDegreeEquiv k) (Additive.ofMul a)
 
-/-- A line bundle on the projective line is isomorphic to `𝒪(n)` exactly when its degree is `n`.
-Thus the integer in the twisting-sheaf classification is unique. -/
+/-- A line bundle on the projective line is isomorphic to $`\mathcal{O}(n)` exactly when its degree
+is {lean}`n`. Thus the integer in the twisting-sheaf classification is unique. -/
 @[simp]
 theorem nonempty_iso_twistingSheaf_iff (L : InvertibleSheaf (projectiveLine k)) (n : ℤ) :
     Nonempty (L.obj ≅ Proj.twistingSheaf 𝒜 n) ↔ L.eulerDegree k = n := by
   rw [← LineBundleClass.mk_eq_mk_iff (L := L) (K := ℒ n)]
   exact (eulerDegree_injective k).eq_iff.symm.trans (by simp)
 
-/-- The line-bundle class of every rational point of the projective line is `[𝒪(1)]`. -/
+/-- The line-bundle class of every rational point of the projective line is $`[\mathcal{O}(1)]`. -/
 theorem toLineBundleClass_ofPoint_eq_twistingSheaf_one
     (x : CodimensionOnePoint (projectiveLine k))
     (hx : (projectiveLine k ↘ Spec (.of k)).residueDegree x = 1) :
@@ -187,12 +194,13 @@ section OverOfIso
 
 variable {Y : Scheme.{u}} {κ : Type u} [Field κ]
 
-/-- A scheme `Y` identified with `ℙ¹_κ` by `e : ℙ¹_κ ≅ Y` is a scheme over `κ` through `e`. -/
+/-- A scheme {lean}`Y` identified with $`\mathbb{P}^1_{\kappa}` by
+$`e : \mathbb{P}^1_{\kappa} \cong Y` is a scheme over {lean}`κ` through {lean}`e`. -/
 abbrev overOfIso (e : projectiveLine κ ≅ Y) : Y.Over (Spec (.of κ)) :=
   ⟨e.inv ≫ (projectiveLine κ ↘ Spec (.of κ))⟩
 
-/-- For the `κ`-scheme structure `overOfIso e` transported along `e`, the isomorphism `e` is a
-morphism over `κ`. -/
+/-- For the {lean}`κ`-scheme structure {lean}`overOfIso e` transported along {lean}`e`, the
+isomorphism {lean}`e` is a morphism over {lean}`κ`. -/
 theorem isOver_hom_of_iso (e : projectiveLine κ ≅ Y) :
     letI := overOfIso e
     e.hom.IsOver (Spec (.of κ)) :=
@@ -209,8 +217,8 @@ variable (R : Type u) [CommRing R]
 
 local notation "O" m => Proj.twistingSheaf (SymmetricAlgebra.homogeneousSubmodule R (Fin 2 → R)) m
 
-/-- Over a nontrivial ring, the twists `𝒪(m)` and `𝒪(d)` are isomorphic exactly when
-`m = d`. -/
+/-- Over a nontrivial ring, the twists $`\mathcal{O}(m)` and $`\mathcal{O}(d)` are isomorphic
+exactly when $`m = d`. -/
 @[simp]
 theorem nonempty_iso_twistingSheaf_iff_eq [Nontrivial R] (m d : ℤ) :
     Nonempty ((O m) ≅ (O d)) ↔ m = d := by

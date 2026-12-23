@@ -9,6 +9,9 @@ public import TauCeti.AlgebraicGeometry.LineBundle.GlobalGeneration.Fiber
 public import TauCeti.AlgebraicGeometry.LineBundle.ProjectiveMap.Embedding
 import Mathlib.AlgebraicGeometry.Restrict
 import TauCeti.AlgebraicGeometry.Scheme.Opens
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Projective maps over the fibrewise generation locus
@@ -75,10 +78,10 @@ theorem exists_projectiveMap_of_le_fiberSectionGenerationLocus
   L.exists_projectiveMap_of_preimage_le_iSup_nonvanishingLocus σ f
     ((L.obj.le_fiberSectionGenerationLocus_iff σ f U).mp hgen)
 
-/-- If the sections generate on the fibre over `s`, some finite subfamily indexed by `t`
-generates over an affine neighbourhood `U` of `s`. It gives a map from the preimage of `U`
-to `Proj` of the polynomial ring in variables indexed by `t` over `Γ(U.toScheme, ⊤)`.
-Composing with the coefficient projection gives `(f ∣_ U) ≫ U.toScheme.toSpecΓ`. Each
+/-- If the sections generate on the fibre over {lean}`s`, some finite subfamily indexed by $`t`
+generates over an affine neighbourhood $`U` of {lean}`s`. It gives a map from the preimage of $`U`
+to {name}`Proj` of the polynomial ring in variables indexed by $`t` over $`\Gamma(U, \top)`.
+Composing with the coefficient projection gives {forward_lean}`(f ∣_ U) ≫ U.toScheme.toSpecΓ`. Each
 coordinate open pulls back to the restriction of the corresponding nonvanishing locus. -/
 theorem exists_projectiveMap_of_mem_fiberSectionGenerationLocus
     {X S : Scheme.{u}} {ι : Type u} (L : InvertibleSheaf X) (σ : ι → Γ(L.obj, ⊤))
@@ -96,9 +99,9 @@ theorem exists_projectiveMap_of_mem_fiberSectionGenerationLocus
   exact ⟨t, U, hU, hsU, hgen,
     L.exists_projectiveMap_of_le_fiberSectionGenerationLocus (fun i : t ↦ σ i) f hgen⟩
 
-/-- On an affine open `U` in the fibrewise generation locus, properness and nonvanishing
-opens affine over the base give projectivity over the ring of functions `Γ(U.toScheme, ⊤)`.
-The structure map is `(f ∣_ U) ≫ U.toScheme.toSpecΓ`. -/
+/-- On an affine open {lean}`U` in the fibrewise generation locus, properness and nonvanishing
+opens affine over the base give projectivity over the ring of functions {lean}`Γ(U.toScheme, ⊤)`.
+The structure map is {lean}`(f ∣_ U) ≫ U.toScheme.toSpecΓ`. -/
 theorem isProjectiveOver_of_le_fiberSectionGenerationLocus
     {X S : Scheme.{u}} {ι : Type*} (L : InvertibleSheaf X)
     (σ : ι → Γ(L.obj, ⊤)) (f : X ⟶ S) [IsProper f]

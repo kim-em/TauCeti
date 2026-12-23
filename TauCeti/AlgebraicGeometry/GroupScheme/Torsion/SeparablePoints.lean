@@ -9,18 +9,20 @@ public import TauCeti.AlgebraicGeometry.FiniteEtale.Fiber
 public import TauCeti.AlgebraicGeometry.GroupScheme.Torsion.Basic
 import TauCeti.GroupTheory.ExponentPrime.Basic
 
+set_option doc.verso true
+
 /-!
 # Geometric points of finite étale torsion
 
 The number of points of a finite étale torsion group scheme above a geometric point
-`x : Spec Ω ⟶ S` with `Ω` separably closed equals its rank at the image of `x`.
-For torsion killed by a prime `ℓ` of rank `ℓ ^ r` at that point, the group of torsion
-points is isomorphic to `(ℤ/ℓℤ)^r`.
-For an affine base, this count applies to the kernel acted on by algebra automorphisms.
+$`x : \operatorname{Spec} \Omega \longrightarrow S` with $`\Omega` separably closed equals its rank
+at the image of $`x`. For torsion killed by a prime $`\mathcal{l}` of rank $`\mathcal{l}^r` at that
+point, the group of torsion points is isomorphic to $`(\mathbb{Z}/\ell\mathbb{Z})^r`. For an affine
+base, this count applies to the kernel acted on by algebra automorphisms.
 
 ## References
 
-* J. S. Milne, *Abelian Varieties*, §7, Remark 7.3.
+* J. S. Milne, _Abelian Varieties_, §7, Remark 7.3.
 * The Stacks Project, [Tag 03QR](https://stacks.math.columbia.edu/tag/03QR).
 -/
 
@@ -36,8 +38,8 @@ section Cardinalities
 
 variable {S : Scheme.{u}} {Ω : Type u} [Field Ω] [IsSepClosed Ω]
 
-/-- The cardinality of the kernel of the power map on points above `x` equals the rank of
-the finite étale torsion scheme at the image of `x`. -/
+/-- The cardinality of the kernel of the power map on points above {lean}`x` equals the rank of
+the finite étale torsion scheme at the image of {lean}`x`. -/
 theorem natCard_ker_zpowGroupHom_of_isSepClosed (A : CommGrp (Over S)) (n : ℤ)
     [IsFinite (torsion A n).X.hom] [Etale (torsion A n).X.hom] (x : Spec (.of Ω) ⟶ S) :
     Nat.card ((zpowGroupHom n : (Over.mk x ⟶ A.X) →* (Over.mk x ⟶ A.X)).ker) =
@@ -50,8 +52,8 @@ theorem natCard_ker_zpowGroupHom_of_isSepClosed (A : CommGrp (Over S)) (n : ℤ)
       Nat.card_congr (e.toEquiv.symm.trans i.symm)
     _ = _ := FiniteEtaleScheme.natCard_fiber_obj T x
 
-/-- If the finite étale `ℓ`-torsion has rank `ℓ ^ r` at the image of `x`, its points above `x`
-form an elementary abelian group of rank `r`. -/
+/-- If the finite étale {lean}`ℓ`-torsion has rank $`\mathcal{l}^r` at the image of {lean}`x`, its
+points above {lean}`x` form an elementary abelian group of rank {lean}`r`. -/
 theorem nonempty_mulEquiv_ker_zpowGroupHom_of_isSepClosed
     (A : CommGrp (Over S)) {ℓ : ℕ} (hℓ : ℓ.Prime)
     [IsFinite (torsion A ℓ).X.hom] [Etale (torsion A ℓ).X.hom]

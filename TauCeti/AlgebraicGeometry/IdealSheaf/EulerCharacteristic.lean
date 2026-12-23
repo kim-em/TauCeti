@@ -15,70 +15,86 @@ public import TauCeti.AlgebraicGeometry.IdealSheaf.TensorSequence
 public import TauCeti.AlgebraicGeometry.VectorBundle.ProjectionFormula
 public import TauCeti.AlgebraicGeometry.VectorBundle.Affine.Semilocal
 public import TauCeti.AlgebraicGeometry.Cohomology.Biproduct
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The Euler characteristic of an ideal sheaf
 
-Let `X` be a scheme over a field `k` and `I ⊆ 𝒪_X` an ideal sheaf whose closed subscheme
-`D = V(I)` is finite over `k`, of rank `dim_k Γ(D, 𝒪_D)`. The exact sequence
-`0 ⟶ I ⟶ 𝒪_X ⟶ ι_* 𝒪_D ⟶ 0` and the vanishing of higher cohomology on the affine Noetherian
-scheme `D` give
+Let $`X` be a scheme over a field $`k` and $`I \subseteq \mathcal{O}_X` an ideal sheaf whose closed
+subscheme $`D = V(I)` is finite over $`k`, of rank $`\dim_k \Gamma(D, \mathcal{O}_D)`. The exact
+sequence
+$`0 \longrightarrow I \longrightarrow \mathcal{O}_X \longrightarrow \iota_* \mathcal{O}_D \longrightarrow 0`
+and the vanishing of higher cohomology on the affine Noetherian scheme $`D` give
 
-  `χ(I) = χ(𝒪_X) - dim_k Γ(D, 𝒪_D)`
+  $`\chi(I) = \chi(\mathcal{O}_X) - \dim_k \Gamma(D, \mathcal{O}_D)`
 
-(`Scheme.IdealSheafData.eulerCharBelow_sheaf`), where `χ` is the degree-`2` truncation
-`dim H⁰ - dim H¹` and `H⁰(X, 𝒪_X)`, `H¹(X, 𝒪_X)` are assumed finite-dimensional; then
-`H⁰(X, I)` and `H¹(X, I)` are finite-dimensional too
-(`Scheme.IdealSheafData.finiteDimensional_cohomology_sheaf`).
+({forward (full := AlgebraicGeometry.Scheme.IdealSheafData.eulerCharBelow_sheaf)}`Scheme.IdealSheafData.eulerCharBelow_sheaf`),
+where $`\chi` is the degree-$`2` truncation $`\dim H^0 - \dim H^1` and $`H^0(X, \mathcal{O}_X)`,
+$`H^1(X, \mathcal{O}_X)` are assumed finite-dimensional; then $`H^0(X, I)` and $`H^1(X, I)` are
+finite-dimensional too
+({forward (full := AlgebraicGeometry.Scheme.IdealSheafData.finiteDimensional_cohomology_sheaf)}`Scheme.IdealSheafData.finiteDimensional_cohomology_sheaf`).
 
-More generally, for a vector bundle `E` of constant rank `r` on `X`, tensoring the sequence with
-`E` gives `0 ⟶ E ⊗ I ⟶ E ⟶ E ⊗ ι_* 𝒪_D ⟶ 0`. By the projection formula the last term is the
-direct image of the pullback of `E` to `D` (`Scheme.IdealSheafData.tensorPushforwardSubschemeIso`),
-so its cohomology is that of the pullback of `E` to `D`
-(`Scheme.IdealSheafData.finiteDimensional_cohomology_tensor_pushforwardSubscheme_iff`,
-`Scheme.IdealSheafData.subsingleton_cohomology_tensor_pushforwardSubscheme_iff` and
-`Scheme.IdealSheafData.eulerCharBelow_tensor_pushforwardSubscheme`). The pullback is
-a vector bundle of rank `r` on a scheme finite over `k`
-and hence free (`FiniteLocallyFreeSheaf.FixedRank.nonempty_iso_free_of_isFinite`), so the last
-term has finite-dimensional `H⁰`, no cohomology in positive degrees and Euler characteristic
-`r · dim_k Γ(D, 𝒪_D)`
-(`Scheme.IdealSheafData.finiteDimensional_cohomology_zero_tensor_pushforwardSubscheme`,
-`Scheme.IdealSheafData.subsingleton_cohomology_succ_tensor_pushforwardSubscheme` and
-`Scheme.IdealSheafData.eulerCharBelow_tensor_pushforwardSubscheme_eq_mul_finrank`). So `E ⊗ I` has
-finite-dimensional `H⁰` and `H¹` exactly when `E` does
-(`Scheme.IdealSheafData.finiteDimensional_cohomology_tensor_sheaf_iff`), has vanishing `Hⁿ` for
-a given `n ≥ 2` exactly when `E` does
-(`Scheme.IdealSheafData.subsingleton_cohomology_tensor_sheaf_iff`), and then
+More generally, for a vector bundle $`E` of constant rank $`r` on $`X`, tensoring the sequence with
+$`E` gives
+$`0 \longrightarrow E \otimes I \longrightarrow E \longrightarrow E \otimes \iota_* \mathcal{O}_D \longrightarrow 0`.
+By the projection formula the last term is the direct image of the pullback of $`E` to $`D`
+({name (full := AlgebraicGeometry.Scheme.IdealSheafData.tensorPushforwardSubschemeIso)}`Scheme.IdealSheafData.tensorPushforwardSubschemeIso`),
+so its cohomology is that of the pullback of $`E` to $`D`
+({forward (full := AlgebraicGeometry.Scheme.IdealSheafData.finiteDimensional_cohomology_tensor_pushforwardSubscheme_iff)}`Scheme.IdealSheafData.finiteDimensional_cohomology_tensor_pushforwardSubscheme_iff`,
+{forward (full := AlgebraicGeometry.Scheme.IdealSheafData.subsingleton_cohomology_tensor_pushforwardSubscheme_iff)}`Scheme.IdealSheafData.subsingleton_cohomology_tensor_pushforwardSubscheme_iff`
+and
+{forward (full := AlgebraicGeometry.Scheme.IdealSheafData.eulerCharBelow_tensor_pushforwardSubscheme)}`Scheme.IdealSheafData.eulerCharBelow_tensor_pushforwardSubscheme`).
+The pullback is a vector bundle of rank $`r` on a scheme finite over $`k` and hence free
+({name (full := TauCeti.AlgebraicGeometry.FiniteLocallyFreeSheaf.FixedRank.nonempty_iso_free_of_isFinite)}`FiniteLocallyFreeSheaf.FixedRank.nonempty_iso_free_of_isFinite`),
+so the last term has finite-dimensional $`H^0`, no cohomology in positive degrees and Euler
+characteristic $`r \cdot \dim_k \Gamma(D, \mathcal{O}_D)`
+({forward (full := AlgebraicGeometry.Scheme.IdealSheafData.finiteDimensional_cohomology_zero_tensor_pushforwardSubscheme)}`Scheme.IdealSheafData.finiteDimensional_cohomology_zero_tensor_pushforwardSubscheme`,
+{forward (full := AlgebraicGeometry.Scheme.IdealSheafData.subsingleton_cohomology_succ_tensor_pushforwardSubscheme)}`Scheme.IdealSheafData.subsingleton_cohomology_succ_tensor_pushforwardSubscheme`
+and
+{forward (full := AlgebraicGeometry.Scheme.IdealSheafData.eulerCharBelow_tensor_pushforwardSubscheme_eq_mul_finrank)}`Scheme.IdealSheafData.eulerCharBelow_tensor_pushforwardSubscheme_eq_mul_finrank`).
+So $`E \otimes I` has finite-dimensional $`H^0` and $`H^1` exactly when $`E` does
+({forward (full := AlgebraicGeometry.Scheme.IdealSheafData.finiteDimensional_cohomology_tensor_sheaf_iff)}`Scheme.IdealSheafData.finiteDimensional_cohomology_tensor_sheaf_iff`),
+has vanishing $`H^n` for a given $`n \ge 2` exactly when $`E` does
+({forward (full := AlgebraicGeometry.Scheme.IdealSheafData.subsingleton_cohomology_tensor_sheaf_iff)}`Scheme.IdealSheafData.subsingleton_cohomology_tensor_sheaf_iff`),
+and then
 
-  `χ(E ⊗ I) = χ(E) - r · dim_k Γ(D, 𝒪_D)`
+  $`\chi(E \otimes I) = \chi(E) - r \cdot \dim_k \Gamma(D, \mathcal{O}_D)`
 
-(`Scheme.IdealSheafData.eulerCharBelow_tensor_sheaf`). No hypothesis on `X` is needed.
+({forward (full := AlgebraicGeometry.Scheme.IdealSheafData.eulerCharBelow_tensor_sheaf)}`Scheme.IdealSheafData.eulerCharBelow_tensor_sheaf`).
+No hypothesis on $`X` is needed.
 
 The same argument applies to the Mayer–Vietoris sequence
-`0 ⟶ 𝒪_{V(I ⊓ J)} ⟶ 𝒪_{V(I)} ⊞ 𝒪_{V(J)} ⟶ 𝒪_{V(I ⊔ J)} ⟶ 0`
-(`Scheme.IdealSheafData.shortExact_mayerVietoris`) of two closed subschemes meeting in a scheme
-`V(I ⊔ J)` finite over `k`. Tensoring it with `E`, if the restrictions of `E` to `V(I)` and
-`V(J)` have finite-dimensional `H⁰` and `H¹` then so does its restriction to `V(I ⊓ J)`
-(`FiniteLocallyFreeSheaf.FixedRank.finiteDimensional_cohomology_pullback_subschemeι_inf`), and
+$`0 \longrightarrow \mathcal{O}_{V(I \sqcap J)} \longrightarrow \mathcal{O}_{V(I)} \boxplus \mathcal{O}_{V(J)} \longrightarrow \mathcal{O}_{V(I \sqcup J)} \longrightarrow 0`
+({name (full := AlgebraicGeometry.Scheme.IdealSheafData.shortExact_mayerVietoris)}`Scheme.IdealSheafData.shortExact_mayerVietoris`)
+of two closed subschemes meeting in a scheme $`V(I \sqcup J)` finite over $`k`. Tensoring it with
+$`E`, if the restrictions of $`E` to $`V(I)` and $`V(J)` have finite-dimensional $`H^0` and $`H^1`
+then so does its restriction to $`V(I \sqcap J)`
+({forward (full := TauCeti.AlgebraicGeometry.FiniteLocallyFreeSheaf.FixedRank.finiteDimensional_cohomology_pullback_subschemeι_inf)}`FiniteLocallyFreeSheaf.FixedRank.finiteDimensional_cohomology_pullback_subschemeι_inf`),
+and
 
-  `χ(E|_{V(I ⊓ J)}) + r · dim_k Γ(V(I ⊔ J), 𝒪) = χ(E|_{V(I)}) + χ(E|_{V(J)})`
+  $`\chi(E|_{V(I \sqcap J)}) + r \cdot \dim_k \Gamma(V(I \sqcup J), \mathcal{O}) = \chi(E|_{V(I)}) + \chi(E|_{V(J)})`
 
-(`FiniteLocallyFreeSheaf.FixedRank.eulerCharBelow_pullback_subschemeι_inf_add`).
+({forward (full := TauCeti.AlgebraicGeometry.FiniteLocallyFreeSheaf.FixedRank.eulerCharBelow_pullback_subschemeι_inf_add)}`FiniteLocallyFreeSheaf.FixedRank.eulerCharBelow_pullback_subschemeι_inf_add`).
 
-The rank is Mathlib's `Scheme.Hom.finrank` of the finite morphism `D ⟶ Spec k`, evaluated at a
-point of `Spec k`; it is `dim_k Γ(D, 𝒪_D)` by
-`AlgebraicGeometry.Scheme.Hom.finrank_eq_finrank_of_field`.
+The rank is Mathlib's {name (full := AlgebraicGeometry.Scheme.Hom.finrank)}`Scheme.Hom.finrank` of
+the finite morphism $`D \longrightarrow \operatorname{Spec} k`, evaluated at a point of
+$`\operatorname{Spec} k`; it is $`\dim_k \Gamma(D, \mathcal{O}_D)` by
+{name}`AlgebraicGeometry.Scheme.Hom.finrank_eq_finrank_of_field`.
 
 ## References
 
-* R. Hartshorne, *Algebraic Geometry*: Lemma III.2.10 and Theorem III.3.5 (the cohomology of
-  `𝒪_D`), and the proof of Theorem IV.1.3 (Riemann–Roch), where degrees are computed from the
-  same kind of exact sequence.
+* R. Hartshorne, _Algebraic Geometry_: Lemma III.2.10 and Theorem III.3.5 (the cohomology of
+  $`\mathcal{O}_D`), and the proof of Theorem IV.1.3 (Riemann–Roch), where degrees are computed from
+  the same kind of exact sequence.
 * [The Stacks Project, Section 33.44](https://stacks.math.columbia.edu/tag/0AYQ): degrees on
   proper curves, and the change of Euler characteristic under twisting by an effective Cartier
   divisor.
-* [The Stacks Project, Lemma 33.4.6, Tag 0C4J](https://stacks.math.columbia.edu/tag/0C4J): the
-  exact sequence `0 → 𝒪_{Y ∪ Z} → 𝒪_Y × 𝒪_Z → 𝒪_{Y ∩ Z} → 0` of two closed subschemes.
+* [The Stacks Project, Lemma 33.4.6, Tag 0C4J](https://stacks.math.columbia.edu/tag/0C4J): the exact
+  sequence
+  $`0 \to \mathcal{O}_{Y \cup Z} \to \mathcal{O}_Y \times \mathcal{O}_Z \to \mathcal{O}_{Y \cap Z} \to 0`
+  of two closed subschemes.
 -/
 
 public section
@@ -94,16 +110,18 @@ noncomputable section
 
 variable (k : Type u) [Field k] {X : Scheme.{u}} [X.Over (Spec (.of k))] (I : X.IdealSheafData)
 
-/-- For the structure of scheme over `k` on `V(I)` given by `V(I) ⟶ X ⟶ Spec k`, the `k`-algebra
-structure on its global functions is the map of global sections of that morphism. -/
+/-- For the structure of scheme over {lean}`k` on $`V(I)` given by
+$`V(I) \longrightarrow X \longrightarrow \operatorname{Spec} k`, the {lean}`k`-algebra structure on
+its global functions is the map of global sections of that morphism. -/
 private lemma algebraMap_eq :
     letI : Algebra k Γ(I.subscheme, ⊤) := (baseRingToGlobalSections k I.subscheme).toAlgebra
     algebraMap k Γ(I.subscheme, ⊤) =
       ((Scheme.ΓSpecIso (.of k)).inv ≫ (I.subschemeι ≫ X ↘ Spec (.of k)).appTop).hom := by
   exact RingHom.ext fun r ↦ baseRingToGlobalSections_apply k I.subscheme r
 
-/-- `χ(X, E ⊗ ι_* 𝒪_{V(I)}) = χ(V(I), ι^* E)` for a vector bundle `E` on `X`: by the projection
-formula `E ⊗ ι_* 𝒪_{V(I)}` is the direct image of `ι^* E` along the closed immersion `ι`. -/
+/-- $`\chi(X, E \otimes \iota_* \mathcal{O}_{V(I)}) = \chi(V(I), \iota^* E)` for a vector bundle
+{lean}`E` on {lean}`X`: by the projection formula $`E \otimes \iota_* \mathcal{O}_{V(I)}` is the
+direct image of $`\iota^* E` along the closed immersion $`\iota`. -/
 theorem eulerCharBelow_tensor_pushforwardSubscheme (E : FiniteLocallyFreeSheaf X) (n : ℕ) :
     eulerCharBelow k X (E.obj ⊗ I.pushforwardSubscheme) n =
       eulerCharBelow k I.subscheme
@@ -111,9 +129,10 @@ theorem eulerCharBelow_tensor_pushforwardSubscheme (E : FiniteLocallyFreeSheaf X
   rw [eulerCharBelow_congr k (I.tensorPushforwardSubschemeIso E) n,
     Scheme.Hom.eulerCharBelow_pushforward I.subschemeι k]
 
-/-- `H^i(X, E ⊗ ι_* 𝒪_{V(I)})` is finite-dimensional over `k` exactly when `H^i(V(I), ι^* E)` is,
-for a vector bundle `E` on `X`: by the projection formula `E ⊗ ι_* 𝒪_{V(I)}` is the direct image
-of `ι^* E` along the closed immersion `ι`. -/
+/-- $`H^i(X, E \otimes \iota_* \mathcal{O}_{V(I)})` is finite-dimensional over {lean}`k` exactly
+when $`H^i(V(I), \iota^* E)` is, for a vector bundle {lean}`E` on {lean}`X`: by the projection
+formula $`E \otimes \iota_* \mathcal{O}_{V(I)}` is the direct image of $`\iota^* E` along the closed
+immersion $`\iota`. -/
 theorem finiteDimensional_cohomology_tensor_pushforwardSubscheme_iff
     (E : FiniteLocallyFreeSheaf X) (i : ℕ) :
     FiniteDimensional k (Cohomology (E.obj ⊗ I.pushforwardSubscheme) i) ↔
@@ -122,9 +141,10 @@ theorem finiteDimensional_cohomology_tensor_pushforwardSubscheme_iff
   (finiteDimensional_cohomology_congr k (I.tensorPushforwardSubschemeIso E) i).trans
     (Scheme.Hom.moduleFinite_cohomology_pushforward_iff I.subschemeι k _ i)
 
-/-- `H^i(X, E ⊗ ι_* 𝒪_{V(I)})` vanishes exactly when `H^i(V(I), ι^* E)` does, for a vector bundle
-`E` on `X`: by the projection formula `E ⊗ ι_* 𝒪_{V(I)}` is the direct image of `ι^* E` along the
-closed immersion `ι`. -/
+/-- $`H^i(X, E \otimes \iota_* \mathcal{O}_{V(I)})` vanishes exactly when $`H^i(V(I), \iota^* E)`
+does, for a vector bundle {lean}`E` on {lean}`X`: by the projection formula
+$`E \otimes \iota_* \mathcal{O}_{V(I)}` is the direct image of $`\iota^* E` along the closed
+immersion $`\iota`. -/
 theorem subsingleton_cohomology_tensor_pushforwardSubscheme_iff (E : FiniteLocallyFreeSheaf X)
     (i : ℕ) : Subsingleton (Cohomology (E.obj ⊗ I.pushforwardSubscheme) i) ↔
       Subsingleton
@@ -138,8 +158,8 @@ section Finite
 
 variable [IsFinite (I.subschemeι ≫ X ↘ Spec (.of k))]
 
-/-- `H⁰` of the direct image `ι_* 𝒪_{V(I)}` of the structure sheaf of a closed subscheme finite
-over `k` is finite-dimensional. -/
+/-- $`H^0` of the direct image $`\iota_* \mathcal{O}_{V(I)}` of the structure sheaf of a closed
+subscheme finite over {lean}`k` is finite-dimensional. -/
 private lemma finiteDimensional_cohomology_zero_pushforward :
     FiniteDimensional k (Cohomology ((Scheme.Modules.pushforward I.subschemeι).obj
       (SheafOfModules.unit I.subscheme.ringCatSheaf)) 0) := by
@@ -153,8 +173,8 @@ private lemma finiteDimensional_cohomology_zero_pushforward :
   refine (Scheme.Hom.moduleFinite_cohomology_pushforward_iff I.subschemeι k M 0).mpr ?_
   exact Module.Finite.equiv (cohomologyZeroBaseLinearEquiv k I.subscheme M).symm
 
-/-- The truncated Euler characteristic of the direct image `ι_* 𝒪_{V(I)}` is the rank of the
-closed subscheme `V(I)` over `k`. -/
+/-- The truncated Euler characteristic of the direct image $`\iota_* \mathcal{O}_{V(I)}` is the rank
+of the closed subscheme $`V(I)` over {lean}`k`. -/
 private lemma eulerCharBelow_pushforward (s : Spec (.of k)) :
     eulerCharBelow k X ((Scheme.Modules.pushforward I.subschemeι).obj
       (SheafOfModules.unit I.subscheme.ringCatSheaf)) 2 =
@@ -168,17 +188,18 @@ section Tensor
 
 variable {r : ℕ} (E : FiniteLocallyFreeSheaf.FixedRank X r)
 
-/-- The direct image `ι_* 𝒪_{V(I)}^r` of the free sheaf of rank `r` on the closed subscheme
-`V(I)`. -/
+/-- The direct image $`\iota_* \mathcal{O}_{V(I)}^r` of the free sheaf of rank {lean}`r` on the
+closed subscheme $`V(I)`. -/
 private abbrev freePushforward (r : ℕ) : X.Modules :=
   (Scheme.Modules.pushforward I.subschemeι).obj
     (FiniteLocallyFreeSheaf.FixedRank.free I.subscheme r).obj.obj
 
 include k in
-/-- On the closed subscheme `V(I)`, finite over `k`, every vector bundle of constant rank `r` is
-trivial (`FiniteLocallyFreeSheaf.FixedRank.nonempty_iso_free_of_isFinite`); so tensoring
-`ι_* 𝒪_{V(I)}` with a vector bundle `E` of rank `r` on `X`, which by the projection formula is the
-direct image of the pullback of `E` to `V(I)`, gives `ι_* 𝒪_{V(I)}^r`. -/
+/-- On the closed subscheme $`V(I)`, finite over {lean}`k`, every vector bundle of constant rank
+{lean}`r` is trivial ({name}`FiniteLocallyFreeSheaf.FixedRank.nonempty_iso_free_of_isFinite`); so
+tensoring $`\iota_* \mathcal{O}_{V(I)}` with a vector bundle {lean}`E` of rank {lean}`r` on
+{lean}`X`, which by the projection formula is the direct image of the pullback of {lean}`E` to
+$`V(I)`, gives $`\iota_* \mathcal{O}_{V(I)}^r`. -/
 private lemma nonempty_tensor_pushforward_iso :
     Nonempty (E.obj.obj ⊗ I.pushforwardSubscheme ≅ freePushforward I r) := by
   let _ : IsFinite (I.subscheme ↘ Spec (.of k)) :=
@@ -192,7 +213,7 @@ private lemma nonempty_tensor_pushforward_iso :
         (Scheme.Modules.isFiniteLocallyFree _).ι.mapIso
           ((FiniteLocallyFreeSheaf.isConstantRank _ r).ι.mapIso e))⟩
 
-/-- `H⁰` of `ι_* 𝒪_{V(I)}^r` is finite-dimensional. -/
+/-- $`H^0` of $`\iota_* \mathcal{O}_{V(I)}^r` is finite-dimensional. -/
 private lemma finiteDimensional_cohomology_zero_freePushforward :
     FiniteDimensional k (Cohomology (freePushforward I r) 0) := by
   let M : I.subscheme.Modules := SheafOfModules.unit I.subscheme.ringCatSheaf
@@ -211,7 +232,8 @@ private lemma finiteDimensional_cohomology_zero_freePushforward :
     cohomologyBaseLinearEquivOfIso k e 0)
 
 include k in
-/-- `ι_* 𝒪_{V(I)}^r` has no cohomology in positive degrees, the closed subscheme being affine. -/
+/-- $`\iota_* \mathcal{O}_{V(I)}^r` has no cohomology in positive degrees, the closed subscheme
+being affine. -/
 private lemma subsingleton_cohomology_succ_freePushforward (n : ℕ) :
     Subsingleton (Cohomology (freePushforward I r) (n + 1)) := by
   let _ : IsFinite (I.subscheme ↘ Spec (.of k)) :=
@@ -221,8 +243,8 @@ private lemma subsingleton_cohomology_succ_freePushforward (n : ℕ) :
   exact (cohomologyPushforwardIso I.subschemeι M
     (n + 1)).addCommGroupIsoToAddEquiv.toEquiv.subsingleton
 
-/-- The truncated Euler characteristic of `ι_* 𝒪_{V(I)}^r` is `r` times the rank of the closed
-subscheme `V(I)` over `k`. -/
+/-- The truncated Euler characteristic of $`\iota_* \mathcal{O}_{V(I)}^r` is {lean}`r` times the
+rank of the closed subscheme $`V(I)` over {lean}`k`. -/
 private lemma eulerCharBelow_freePushforward (s : Spec (.of k)) :
     eulerCharBelow k X (freePushforward I r) 2 =
       r * (I.subschemeι ≫ X ↘ Spec (.of k)).finrank s := by
@@ -232,31 +254,35 @@ private lemma eulerCharBelow_freePushforward (s : Spec (.of k)) :
     FiniteLocallyFreeSheaf.FixedRank.free_obj, FiniteLocallyFreeSheaf.free_obj,
     eulerCharBelow_free, Fintype.card_ulift, Fintype.card_fin]
 
-/-- The right unitor `E ⊗ 𝒪_X ≅ E`, with `𝒪_X` written as the structure sheaf
-`SheafOfModules.unit X.ringCatSheaf` appearing in the exact sequence of `V(I)` rather than as the
-monoidal unit `𝟙_ X.Modules`; the two agree by `TauCeti.SheafOfModules.tensorUnit_eq`. -/
+/-- The right unitor $`E \otimes \mathcal{O}_X \cong E`, with $`\mathcal{O}_X` written as the
+structure sheaf {lean}`SheafOfModules.unit X.ringCatSheaf` appearing in the exact sequence of
+$`V(I)` rather than as the monoidal unit {lean}`𝟙_ X.Modules`; the two agree by
+{name}`TauCeti.SheafOfModules.tensorUnit_eq`. -/
 private def tensorUnitIso : E.obj.obj ⊗ SheafOfModules.unit X.ringCatSheaf ≅ E.obj.obj :=
   eqToIso (congrArg (E.obj.obj ⊗ ·) (TauCeti.SheafOfModules.tensorUnit_eq X.sheaf).symm) ≪≫
     ρ_ E.obj.obj
 
-/-- The exact sequence of `V(I)` tensored with `E`:
-`0 ⟶ E ⊗ I ⟶ E ⊗ 𝒪_X ⟶ E ⊗ ι_* 𝒪_{V(I)} ⟶ 0`. -/
+/-- The exact sequence of $`V(I)` tensored with {lean}`E`:
+$`0 \longrightarrow E \otimes I \longrightarrow E \otimes \mathcal{O}_X \longrightarrow E \otimes \iota_* \mathcal{O}_{V(I)} \longrightarrow 0`.
+-/
 private abbrev tensorSequence : ShortComplex X.Modules :=
   (ShortComplex.mk _ _ I.sheafι_toPushforwardSubscheme).map (tensorLeft E.obj.obj)
 
-/-- `E` is finite locally free, so tensoring with it preserves the exact sequence of `V(I)`. -/
+/-- {lean}`E` is finite locally free, so tensoring with it preserves the exact sequence of $`V(I)`.
+-/
 private lemma shortExact_tensorSequence : (tensorSequence I E).ShortExact :=
   I.shortExact_tensor_toPushforwardSubscheme E.obj.obj
 
 omit [IsFinite (I.subschemeι ≫ X ↘ Spec (.of k))] in
-/-- The middle term of the tensored sequence is `E ⊗ 𝒪_X ≅ E`. -/
+/-- The middle term of the tensored sequence is $`E \otimes \mathcal{O}_X \cong E`. -/
 private lemma finiteDimensional_cohomology_tensorSequence_X₂_iff (i : ℕ) :
     FiniteDimensional k (Cohomology (tensorSequence I E).X₂ i) ↔
       FiniteDimensional k (Cohomology E.obj.obj i) :=
   finiteDimensional_cohomology_congr k (tensorUnitIso E) i
 
-/-- If `V(I)` is finite over `k` and `E` is a vector bundle of constant rank, then
-`H⁰(X, E ⊗ ι_* 𝒪_{V(I)})` is finite-dimensional, as `E ⊗ ι_* 𝒪_{V(I)} ≅ ι_* 𝒪_{V(I)}^r`. -/
+/-- If $`V(I)` is finite over {lean}`k` and {lean}`E` is a vector bundle of constant rank, then
+$`H^0(X, E \otimes \iota_* \mathcal{O}_{V(I)})` is finite-dimensional, as
+$`E \otimes \iota_* \mathcal{O}_{V(I)} \cong \iota_* \mathcal{O}_{V(I)}^r`. -/
 theorem finiteDimensional_cohomology_zero_tensor_pushforwardSubscheme :
     FiniteDimensional k (Cohomology (E.obj.obj ⊗ I.pushforwardSubscheme) 0) := by
   obtain ⟨e₃⟩ := nonempty_tensor_pushforward_iso k I E
@@ -264,17 +290,20 @@ theorem finiteDimensional_cohomology_zero_tensor_pushforwardSubscheme :
     (finiteDimensional_cohomology_zero_freePushforward k I)
 
 include k in
-/-- If `V(I)` is finite over `k` and `E` is a vector bundle of constant rank, then
-`H^(n + 1)(X, E ⊗ ι_* 𝒪_{V(I)})` vanishes, as `E ⊗ ι_* 𝒪_{V(I)} ≅ ι_* 𝒪_{V(I)}^r`. -/
+/-- If $`V(I)` is finite over {lean}`k` and {lean}`E` is a vector bundle of constant rank, then
+$`H^{n + 1}(X, E \otimes \iota_* \mathcal{O}_{V(I)})` vanishes, as
+$`E \otimes \iota_* \mathcal{O}_{V(I)} \cong \iota_* \mathcal{O}_{V(I)}^r`. -/
 theorem subsingleton_cohomology_succ_tensor_pushforwardSubscheme (n : ℕ) :
     Subsingleton (Cohomology (E.obj.obj ⊗ I.pushforwardSubscheme) (n + 1)) := by
   obtain ⟨e₃⟩ := nonempty_tensor_pushforward_iso k I E
   have := subsingleton_cohomology_succ_freePushforward k I (r := r) n
   exact (cohomologyBaseLinearEquivOfIso k e₃ (n + 1)).subsingleton
 
-/-- If `V(I)` is finite over `k` and `E` is a vector bundle of constant rank `r`, then
-`χ(X, E ⊗ ι_* 𝒪_{V(I)}) = r · dim_k Γ(V(I), 𝒪_{V(I)})`, the dimension being the rank of
-`V(I) ⟶ Spec k` at the point `s`. -/
+/-- If $`V(I)` is finite over {lean}`k` and {lean}`E` is a vector bundle of constant rank {lean}`r`,
+then
+$`\chi(X, E \otimes \iota_* \mathcal{O}_{V(I)}) = r \cdot \dim_k \Gamma(V(I), \mathcal{O}_{V(I)})`,
+the dimension being the rank of $`V(I) \longrightarrow \operatorname{Spec} k` at the point
+{lean}`s`. -/
 theorem eulerCharBelow_tensor_pushforwardSubscheme_eq_mul_finrank (s : Spec (.of k)) :
     eulerCharBelow k X (E.obj.obj ⊗ I.pushforwardSubscheme) 2 =
       r * (I.subschemeι ≫ X ↘ Spec (.of k)).finrank s := by
@@ -282,9 +311,10 @@ theorem eulerCharBelow_tensor_pushforwardSubscheme_eq_mul_finrank (s : Spec (.of
   rw [eulerCharBelow_congr k e₃ 2, eulerCharBelow_freePushforward k I s]
 
 variable {k E} in
-/-- **Twisting by an ideal sheaf preserves finiteness of cohomology.** If `I ⊆ 𝒪_X` cuts out a
-closed subscheme finite over the field `k` and `E` is a vector bundle of constant rank on `X`,
-then `H⁰` and `H¹` of `E ⊗ I` are finite-dimensional exactly when those of `E` are. -/
+/-- *Twisting by an ideal sheaf preserves finiteness of cohomology.* If $`I \subseteq \mathcal{O}_X`
+cuts out a closed subscheme finite over the field {lean}`k` and {lean}`E` is a vector bundle of
+constant rank on {lean}`X`, then $`H^0` and $`H^1` of $`E \otimes I` are finite-dimensional exactly
+when those of {lean}`E` are. -/
 theorem finiteDimensional_cohomology_tensor_sheaf_iff :
     (∀ i < 2, FiniteDimensional k (Cohomology (E.obj.obj ⊗ I.sheaf) i)) ↔
       ∀ i < 2, FiniteDimensional k (Cohomology E.obj.obj i) := by
@@ -310,9 +340,10 @@ theorem finiteDimensional_cohomology_tensor_sheaf_iff :
 
 variable {E} in
 include k in
-/-- **Twisting by an ideal sheaf preserves vanishing of higher cohomology.** If `I ⊆ 𝒪_X` cuts out
-a closed subscheme finite over the field `k` and `E` is a vector bundle of constant rank on `X`,
-then for `n ≥ 2` the cohomology `Hⁿ(E ⊗ I)` vanishes exactly when `Hⁿ(E)` does. -/
+/-- *Twisting by an ideal sheaf preserves vanishing of higher cohomology.* If
+$`I \subseteq \mathcal{O}_X` cuts out a closed subscheme finite over the field {lean}`k` and
+{lean}`E` is a vector bundle of constant rank on {lean}`X`, then for $`n \ge 2` the cohomology
+$`H^n(E \otimes I)` vanishes exactly when $`H^n(E)` does. -/
 theorem subsingleton_cohomology_tensor_sheaf_iff {n : ℕ} (hn : 2 ≤ n) :
     Subsingleton (Cohomology (E.obj.obj ⊗ I.sheaf) n) ↔ Subsingleton (Cohomology E.obj.obj n) := by
   obtain ⟨m, rfl⟩ : ∃ m, n = m + 1 + 1 := ⟨n - 2, by omega⟩
@@ -326,11 +357,13 @@ theorem subsingleton_cohomology_tensor_sheaf_iff {n : ℕ} (hn : 2 ≤ n) :
   exact ⟨fun h ↦ h₂.mp (subsingleton_cohomology_X₂ hS _ h (h₃ _)),
     fun h ↦ subsingleton_cohomology_X₁ hS (m + 1) (m + 1 + 1) rfl (h₃ m) (h₂.mpr h)⟩
 
-/-- **The Euler characteristic of a twisted ideal sheaf.** If `I ⊆ 𝒪_X` cuts out a closed
-subscheme `D` finite over the field `k` and `E` is a vector bundle of constant rank `r` on `X`
-with finite-dimensional `H⁰(X, E)` and `H¹(X, E)`, then `χ(E ⊗ I) = χ(E) - r · dim_k Γ(D, 𝒪_D)`,
-with `χ = dim H⁰ - dim H¹` and the dimension of `Γ(D, 𝒪_D)` written as the rank of `D ⟶ Spec k` at
-the point `s`. For the trivial line bundle this is `eulerCharBelow_sheaf`. -/
+/-- *The Euler characteristic of a twisted ideal sheaf.* If $`I \subseteq \mathcal{O}_X` cuts out a
+closed subscheme $`D` finite over the field {lean}`k` and {lean}`E` is a vector bundle of constant
+rank {lean}`r` on {lean}`X` with finite-dimensional $`H^0(X, E)` and $`H^1(X, E)`, then
+$`\chi(E \otimes I) = \chi(E) - r \cdot \dim_k \Gamma(D, \mathcal{O}_D)`, with
+$`\chi = \dim H^0 - \dim H^1` and the dimension of $`\Gamma(D, \mathcal{O}_D)` written as the rank
+of $`D \longrightarrow \operatorname{Spec} k` at the point {lean}`s`. For the trivial line bundle
+this is {forward}`eulerCharBelow_sheaf`. -/
 theorem eulerCharBelow_tensor_sheaf [FiniteDimensional k (Cohomology E.obj.obj 0)]
     [FiniteDimensional k (Cohomology E.obj.obj 1)] (s : Spec (.of k)) :
     eulerCharBelow k X (E.obj.obj ⊗ I.sheaf) 2 =
@@ -363,11 +396,13 @@ section FiniteCohomology
 variable [FiniteDimensional k (Cohomology (InvertibleSheaf.trivial X).obj 0)]
   [FiniteDimensional k (Cohomology (InvertibleSheaf.trivial X).obj 1)]
 
-/-- **The Euler characteristic of an ideal sheaf.** If `I ⊆ 𝒪_X` cuts out a closed subscheme
-`D` finite over the field `k`, and `H⁰(X, 𝒪_X)` and `H¹(X, 𝒪_X)` are finite-dimensional, then
-`χ(I) = χ(𝒪_X) - dim_k Γ(D, 𝒪_D)`, with `χ = dim H⁰ - dim H¹` and the dimension of `Γ(D, 𝒪_D)`
-written as the rank of `D ⟶ Spec k` at the point `s`. No dimension or properness hypothesis on
-`X` is needed. -/
+/-- *The Euler characteristic of an ideal sheaf.* If $`I \subseteq \mathcal{O}_X` cuts out a closed
+subscheme $`D` finite over the field {lean}`k`, and $`H^0(X, \mathcal{O}_X)` and
+$`H^1(X, \mathcal{O}_X)` are finite-dimensional, then
+$`\chi(I) = \chi(\mathcal{O}_X) - \dim_k \Gamma(D, \mathcal{O}_D)`, with
+$`\chi = \dim H^0 - \dim H^1` and the dimension of $`\Gamma(D, \mathcal{O}_D)` written as the rank
+of $`D \longrightarrow \operatorname{Spec} k` at the point {lean}`s`. No dimension or properness
+hypothesis on {lean}`X` is needed. -/
 theorem eulerCharBelow_sheaf (s : Spec (.of k)) :
     eulerCharBelow k X I.sheaf 2 =
       eulerCharBelow k X (InvertibleSheaf.trivial X).obj 2 -
@@ -385,9 +420,10 @@ theorem eulerCharBelow_sheaf (s : Spec (.of k)) :
   exact eulerCharBelow_congr k
     (whiskerRightIso (InvertibleSheaf.trivialObjIsoUnit X) I.sheaf ≪≫ λ_ _).symm 2
 
-/-- **An ideal sheaf of finite colength has finite-dimensional cohomology.** If `I ⊆ 𝒪_X` cuts out
-a closed subscheme finite over the field `k`, and `H⁰(X, 𝒪_X)` and `H¹(X, 𝒪_X)` are
-finite-dimensional, then so are `H⁰(X, I)` and `H¹(X, I)`. -/
+/-- *An ideal sheaf of finite colength has finite-dimensional cohomology.* If
+$`I \subseteq \mathcal{O}_X` cuts out a closed subscheme finite over the field {lean}`k`, and
+$`H^0(X, \mathcal{O}_X)` and $`H^1(X, \mathcal{O}_X)` are finite-dimensional, then so are
+$`H^0(X, I)` and $`H^1(X, I)`. -/
 theorem finiteDimensional_cohomology_sheaf {i : ℕ} (hi : i < 2) :
     FiniteDimensional k (Cohomology I.sheaf i) := by
   -- `𝒪_X` is a vector bundle of rank one, and `I` is `𝒪_X ⊗ I`.
@@ -427,14 +463,15 @@ variable {r : ℕ} (E : FiniteLocallyFreeSheaf.FixedRank X r) (I J : X.IdealShea
   (hJ : ∀ i < 2, FiniteDimensional k
     (Cohomology ((FiniteLocallyFreeSheaf.pullback J.subschemeι).obj E.obj).obj i))
 
-/-- The Mayer–Vietoris sequence of `V(I)` and `V(J)` tensored with `E`. -/
+/-- The Mayer–Vietoris sequence of $`V(I)` and $`V(J)` tensored with {lean}`E`. -/
 private abbrev tensorMayerVietoris : ShortComplex X.Modules :=
   (mayerVietoris I J).map (tensorLeft E.obj.obj)
 
 private lemma shortExact_tensorMayerVietoris : (tensorMayerVietoris E I J).ShortExact :=
   shortExact_map_tensorLeft E.obj.obj (shortExact_mayerVietoris I J)
 
-/-- The middle term of the tensored sequence is `E ⊗ 𝒪_{V(I)} ⊞ E ⊗ 𝒪_{V(J)}`. -/
+/-- The middle term of the tensored sequence is
+$`E \otimes \mathcal{O}_{V(I)} \boxplus E \otimes \mathcal{O}_{V(J)}`. -/
 private def tensorMayerVietorisX₂Iso :
     (tensorMayerVietoris E I J).X₂ ≅
       (E.obj.obj ⊗ I.pushforwardSubscheme) ⊞ (E.obj.obj ⊗ J.pushforwardSubscheme) :=
@@ -470,9 +507,10 @@ private lemma finiteDimensional_cohomology_tensorMayerVietoris_X₁ {i : ℕ} (h
     exact finite_cohomology_X₁ k X hS 0 1 rfl
 
 include hI hJ in
-/-- **Finiteness of cohomology on a union.** If the closed subschemes `V(I)` and `V(J)` meet in a
-scheme finite over `k`, and the restrictions of a vector bundle `E` to them have
-finite-dimensional cohomology, then so do `H⁰` and `H¹` of its restriction to `V(I ⊓ J)`. -/
+/-- *Finiteness of cohomology on a union.* If the closed subschemes $`V(I)` and $`V(J)` meet in a
+scheme finite over {lean}`k`, and the restrictions of a vector bundle {lean}`E` to them have
+finite-dimensional cohomology, then so do $`H^0` and $`H^1` of its restriction to $`V(I \sqcap J)`.
+-/
 theorem FiniteLocallyFreeSheaf.FixedRank.finiteDimensional_cohomology_pullback_subschemeι_inf
     {i : ℕ} (hi : i < 2) : FiniteDimensional k
       (Cohomology ((FiniteLocallyFreeSheaf.pullback (I ⊓ J).subschemeι).obj E.obj).obj i) :=
@@ -481,11 +519,12 @@ theorem FiniteLocallyFreeSheaf.FixedRank.finiteDimensional_cohomology_pullback_s
     rwa [ShortComplex.map_X₁, mayerVietoris_X₁] at this
 
 include hI hJ in
-/-- **Euler characteristics on a union of closed subschemes.** If the closed subschemes `V(I)`
-and `V(J)` of `X` meet in a scheme finite over `k`, and the restrictions of a vector bundle `E` of
-constant rank `r` to them have finite-dimensional cohomology, then
-`χ(E|_{V(I ⊓ J)}) + r · dim_k Γ(V(I ⊔ J), 𝒪) = χ(E|_{V(I)}) + χ(E|_{V(J)})`, with
-`χ = dim H⁰ - dim H¹` and the dimension written as the rank of `V(I ⊔ J) ⟶ Spec k` at `s`. -/
+/-- *Euler characteristics on a union of closed subschemes.* If the closed subschemes $`V(I)` and
+$`V(J)` of {lean}`X` meet in a scheme finite over {lean}`k`, and the restrictions of a vector bundle
+{lean}`E` of constant rank {lean}`r` to them have finite-dimensional cohomology, then
+$`\chi(E|_{V(I \sqcap J)}) + r \cdot \dim_k \Gamma(V(I \sqcup J), \mathcal{O}) = \chi(E|_{V(I)}) + \chi(E|_{V(J)})`,
+with $`\chi = \dim H^0 - \dim H^1` and the dimension written as the rank of
+$`V(I \sqcup J) \longrightarrow \operatorname{Spec} k` at {lean}`s`. -/
 theorem FiniteLocallyFreeSheaf.FixedRank.eulerCharBelow_pullback_subschemeι_inf_add
     (s : Spec (.of k)) :
     eulerCharBelow k (I ⊓ J).subscheme

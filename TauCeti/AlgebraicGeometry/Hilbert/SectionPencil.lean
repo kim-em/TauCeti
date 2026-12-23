@@ -26,16 +26,18 @@ import TauCeti.AlgebraicGeometry.Modules.Pullback.BaseChange
 import TauCeti.AlgebraicGeometry.Modules.Pullback.TensorSections
 import TauCeti.AlgebraicGeometry.Morphisms.Finite.Flat.Reduced
 
+set_option doc.verso true
+
 /-!
 # Hilbert families from pencils of sections
 
-Two sections of a line bundle define a section of the external tensor product of that bundle
-with the degree-one twist over the parameter line. The two homogeneous coordinates give its
-coefficients. On a smooth proper geometrically integral curve, independent sections give a
-finite locally free Hilbert family of degree equal to the Euler degree of the line bundle.
-Its coordinate fibers are the zero schemes of the two sections. A morphism from a representing
-Hilbert scheme to an abelian variety gives equal composites at every pair of rational parameters
-by `projectiveLine.homEquiv_symm_map_comp_eq`.
+Two sections of a line bundle define a section of the external tensor product of that bundle with
+the degree-one twist over the parameter line. The two homogeneous coordinates give its coefficients.
+On a smooth proper geometrically integral curve, independent sections give a finite locally free
+Hilbert family of degree equal to the Euler degree of the line bundle. Its coordinate fibers are the
+zero schemes of the two sections. A morphism from a representing Hilbert scheme to an abelian
+variety gives equal composites at every pair of rational parameters by
+{name (full := TauCeti.AlgebraicGeometry.projectiveLine.homEquiv_symm_map_comp_eq)}`projectiveLine.homEquiv_symm_map_comp_eq`.
 -/
 
 public section
@@ -76,8 +78,9 @@ theorem pencilLineBundle_obj (L : InvertibleSheaf X) :
     (pencilLineBundle k L).obj = (F₂).obj L.obj ⊗ (F₁).obj (𝒯).obj :=
   (rfl)
 
-/-- The universal section `∑ i, sᵢ ⊗ xᵢ` of `pr₂^* L ⊗ pr₁^* 𝒪(1)`, pairing the
-`i`th section with the `i`th homogeneous coordinate. -/
+/-- The universal section $`\sum_i s_i \otimes x_i` of
+$`\operatorname{pr}_2^* L \otimes \operatorname{pr}_1^* \mathcal{O}(1)`, pairing the $`i`th section
+with the $`i`th homogeneous coordinate. -/
 def pencilSection (L : InvertibleSheaf X) (s : Fin 2 → Γ(L.obj, ⊤)) :
     Γ((pencilLineBundle k L).obj, ⊤) :=
   ∑ i : Fin 2,
@@ -261,8 +264,8 @@ private theorem exists_chartOriginBaseChangeSection_pullbackSections_pencilSecti
     (Scheme.Hom.pullbackSections (𝟙 X) L.obj ⊤ (s i))]
   exact Scheme.Hom.pullbackSections_id L.obj ⊤ (s i)
 
-/-- The zero scheme of the pencil specializes at the `i`th coordinate fiber to the zero scheme of
-the `i`th section. -/
+/-- The zero scheme of the pencil specializes at the {lean}`i`th coordinate fiber to the zero scheme
+of the {lean}`i`th section. -/
 @[simp]
 theorem pencilIdeal_comap_chartOriginBaseChangeSection (L : InvertibleSheaf X)
     (s : Fin 2 → Γ(L.obj, ⊤)) (i : Fin 2) :

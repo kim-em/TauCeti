@@ -8,21 +8,23 @@ module
 public import TauCeti.AlgebraicGeometry.GroupScheme.Torsion.Basic
 import Mathlib.CategoryTheory.Category.Preorder
 
+set_option doc.verso true
+
 /-!
 # The prime-power torsion tower
 
-For a commutative group scheme `G/S`, `G.torsionTower p` is the functor on the ordered
-natural numbers with value `G[pⁿ]` at `n`. Its arrows are inclusions, not multiplication
-transitions. Homomorphisms induce natural transformations of these towers. Thus an
-isomorphism of towers is a compatible system of finite-level group-scheme isomorphisms,
-as used in deformation theory of elliptic curves.
+For a commutative group scheme $`G/S`, {forward}`CategoryTheory.CommGrp.torsionTower` of $`G` and
+$`p` is the functor on the ordered natural numbers with value $`G[p^n]` at $`n`. Its arrows are
+inclusions, not multiplication transitions. Homomorphisms induce natural transformations of these
+towers. Thus an isomorphism of towers is a compatible system of finite-level group-scheme
+isomorphisms, as used in deformation theory of elliptic curves.
 
-The construction makes sense for any natural number `p` and any commutative group scheme;
+The construction makes sense for any natural number $`p` and any commutative group scheme;
 no finiteness, flatness, or divisibility is asserted here.
 
 ## References
 
-* N. M. Katz and B. Mazur, *Arithmetic Moduli of Elliptic Curves*, Chapter 5.
+* N. M. Katz and B. Mazur, _Arithmetic Moduli of Elliptic Curves_, Chapter 5.
 -/
 
 public section
@@ -36,7 +38,7 @@ namespace CategoryTheory.CommGrp
 
 variable {S : Scheme.{u}} (G : CommGrp (Over S)) (p : ℕ)
 
-/-- The tower `G[pⁿ]`, with the canonical inclusions as its transition arrows.
+/-- The tower $`G[p^n]`, with the canonical inclusions as its transition arrows.
 The object formula is exposed so that finite-level morphisms have their usual types. -/
 @[expose]
 noncomputable def torsionTower : ℕ ⥤ Grp (Over S) where
@@ -53,13 +55,13 @@ noncomputable def torsionTower : ℕ ⥤ Grp (Over S) where
     apply torsion_hom_ext G
     simp
 
-/-- The value of the torsion tower at `n` is `G[pⁿ]`. -/
+/-- The value of the torsion tower at {lean}`n` is $`G[p^n]`. -/
 @[simp]
 theorem torsionTower_obj (n : ℕ) :
     (G.torsionTower p).obj n = torsion G ((p : ℤ) ^ n) :=
   (rfl)
 
-/-- Every arrow in the torsion tower preserves the underlying point of `G`. -/
+/-- Every arrow in the torsion tower preserves the underlying point of {lean}`G`. -/
 @[reassoc, simp]
 theorem torsionTower_map_ι {m n : ℕ} (f : m ⟶ n) :
     ((G.torsionTower p).map f).hom.hom ≫ torsionι G ((p : ℤ) ^ n) =
@@ -146,7 +148,7 @@ noncomputable def torsionTowerBaseChangeIso {T : Scheme.{u}} (s : T ⟶ S) :
     exact ((Over.pullback s).map_comp _ _).symm.trans
       (congrArg (Over.pullback s).map (torsionLift_ι _ _)))
 
-/-- The base-change comparison at level `n` is the canonical comparison for `G[pⁿ]`. -/
+/-- The base-change comparison at level {lean}`n` is the canonical comparison for $`G[p^n]`. -/
 @[simp]
 theorem torsionTowerBaseChangeIso_app {T : Scheme.{u}} (s : T ⟶ S) (n : ℕ) :
     (G.torsionTowerBaseChangeIso p s).app n = torsionBaseChangeIso G s ((p : ℤ) ^ n) :=

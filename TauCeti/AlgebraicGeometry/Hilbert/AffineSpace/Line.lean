@@ -17,23 +17,29 @@ import TauCeti.AlgebraicGeometry.Scheme.SpecAlgHom
 import TauCeti.AlgebraicGeometry.Sites.Big.Zariski.LocallyBijective
 import TauCeti.CategoryTheory.Yoneda
 import Mathlib.CategoryTheory.Sites.SubcanonicalOver
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Hilbert families on the affine line
 
-Over any parameter scheme, a closed subscheme of the affine line finite locally free of
-constant rank `d` has a unique monic equation. Its lower coefficients determine the family.
-`TauCeti.AlgebraicGeometry.Hilbert.affineLineSectionsEquiv` identifies such families with
-tuples of global sections, and `TauCeti.AlgebraicGeometry.Hilbert.affineLineRepresentableByOver`
-identifies the relative affine space of coefficients as a representing object over any base.
+Over any parameter scheme, a closed subscheme of the affine line finite locally free of constant
+rank $`d` has a unique monic equation. Its lower coefficients determine the family.
+{forward}`TauCeti.AlgebraicGeometry.Hilbert.affineLineSectionsEquiv` identifies such families with
+tuples of global sections, and
+{forward}`TauCeti.AlgebraicGeometry.Hilbert.affineLineRepresentableByOver` identifies the relative
+affine space of coefficients as a representing object over any base.
 
-Over `Spec R`, `TauCeti.AlgebraicGeometry.Hilbert.affineLineCoefficientsEquiv` identifies
-families on affine tests with their lower polynomial coefficients, and
-`TauCeti.AlgebraicGeometry.Hilbert.affineLineRepresentableBy` represents the degree-`d` Hilbert
-functor of `Spec R[X] → Spec R` by the spectrum of the polynomial ring in `d` variables.
-The theorem `TauCeti.AlgebraicGeometry.Hilbert.exists_dualNumber_doubleOrigin` constructs
-the family `X² - ε` over the dual numbers. It specializes to the doubled origin `X²`, and its
-classifying point has coefficients `(-ε, 0)`.
+Over $`\operatorname{Spec} R`,
+{forward}`TauCeti.AlgebraicGeometry.Hilbert.affineLineCoefficientsEquiv` identifies families on
+affine tests with their lower polynomial coefficients, and
+{forward}`TauCeti.AlgebraicGeometry.Hilbert.affineLineRepresentableBy` represents the degree-$`d`
+Hilbert functor of $`\operatorname{Spec} R[X] \to \operatorname{Spec} R` by the spectrum of the
+polynomial ring in $`d` variables. The theorem
+{forward}`TauCeti.AlgebraicGeometry.Hilbert.exists_dualNumber_doubleOrigin` constructs the family
+$`X^2 - \varepsilon` over the dual numbers. It specializes to the doubled origin $`X^2`, and its
+classifying point has coefficients $`(-\varepsilon, 0)`.
 
 ## References
 
@@ -108,7 +114,7 @@ private lemma affineLineSectionsEquivOfIsAffine_val (T : Over S) [IsAffine T.lef
     hilbertFunctorObjEquivOfIso_symm_apply_val, Iso.symm_inv,
     relativeEffectiveCartierIdealEquivFiniteLocallyFreeOfDegree_apply_val]
 
-/-- The family cut out by the monic polynomial with lower coefficients `c` on the
+/-- The family cut out by the monic polynomial with lower coefficients {lean}`c` on the
 base-changed affine line over the test scheme. -/
 def affineLineFamilyOfSections (T : Over S) {d : ℕ} (c : Fin d → Γ(T.left, ⊤)) :
     (hilbertFunctor (𝔸¹ ↘ S) d).obj (op T) := by
@@ -189,7 +195,7 @@ private theorem isIso_affineLineClassifyingMapOver (d : ℕ) :
       exact ((homAsOverULiftEquiv T).trans (affineLineSectionsEquivOfIsAffine T d)).bijective
 
 variable (S) in
-/-- The degree-`d` Hilbert functor of the relative affine line is represented by
+/-- The degree-{lean}`d` Hilbert functor of the relative affine line is represented by
 the relative affine space of its lower coefficients over any base scheme. -/
 def affineLineRepresentableByOver (d : ℕ) :
     (hilbertFunctor (𝔸¹ ↘ S) d).RepresentableBy (𝔸(ULift (Fin d); S).asOver S) :=
@@ -205,8 +211,8 @@ theorem affineLineRepresentableByOver_homEquiv_apply {T : Over S} {d : ℕ}
       affineLineFamilyOfSections T (fun i ↦ a.left.appTop (coord S (ULift.up i))) :=
   affineLineClassifyingMapOver_app T d a
 
-/-- Degree-`d` Hilbert families are classified by the lower coefficients of their monic equation,
-over any test scheme. -/
+/-- Degree-{lean}`d` Hilbert families are classified by the lower coefficients of their monic
+equation, over any test scheme. -/
 def affineLineSectionsEquiv (T : Over S) (d : ℕ) :
     (Fin d → Γ(T.left, ⊤)) ≃ (hilbertFunctor (𝔸¹ ↘ S) d).obj (op T) :=
   (homAsOverULiftEquiv T).symm.trans (affineLineRepresentableByOver S d).homEquiv
@@ -249,7 +255,8 @@ theorem affineLineFamilyOfSections_affineLineSectionsEquiv_symm_apply (T : Over 
     affineLineFamilyOfSections T ((affineLineSectionsEquiv T d).symm I) = I := by
   rw [← affineLineSectionsEquiv_apply, Equiv.apply_symm_apply]
 
-/-- A family has lower coefficients `c` exactly when it is the monic family cut out by `c`. -/
+/-- A family has lower coefficients {lean}`c` exactly when it is the monic family cut out by
+{lean}`c`. -/
 theorem affineLineSectionsEquiv_symm_apply_eq_iff (T : Over S) {d : ℕ}
     (I : (hilbertFunctor (𝔸¹ ↘ S) d).obj (op T)) (c : Fin d → Γ(T.left, ⊤)) :
     (affineLineSectionsEquiv T d).symm I = c ↔ I = affineLineFamilyOfSections T c := by
@@ -290,8 +297,9 @@ open AffineSpace
 
 variable (R : Type u) [CommRing R]
 
-/-- Over `Spec R`, the degree-`d` Hilbert functor of `Spec R[X]` is represented by the spectrum
-of the polynomial algebra on its `d` lower coefficients. -/
+/-- Over $`\operatorname{Spec} R`, the degree-{lean}`d` Hilbert functor of
+$`\operatorname{Spec} R[X]` is represented by the spectrum of the polynomial algebra on its
+{lean}`d` lower coefficients. -/
 def affineLineRepresentableBy (d : ℕ) :
     (hilbertFunctor (Spec.algebraMap R R[X]) d).RepresentableBy
       (Over.mk (Spec.algebraMap R (MvPolynomial (Fin d) R))) :=
@@ -300,7 +308,8 @@ def affineLineRepresentableBy (d : ℕ) :
       (specMvPolynomialIsoAffineSpaceULift R (Fin d))
 
 /-- The representing map classifies the monic family whose coefficients pull back the polynomial
-variables along `a`, transported to `Spec R[X]` along `affineLineOverSpecIso R`. -/
+variables along {lean}`a`, transported to $`\operatorname{Spec} R[X]` along
+{lean}`affineLineOverSpecIso R`. -/
 theorem affineLineRepresentableBy_homEquiv_apply {T : Over (Spec (.of R))} (d : ℕ)
     (a : T ⟶ Over.mk (Spec.algebraMap R (MvPolynomial (Fin d) R))) :
     (affineLineRepresentableBy R d).homEquiv a =
@@ -332,7 +341,7 @@ theorem affineLineRepresentableBy_homEquiv_id (d : ℕ) :
 
 variable (A : Type u) [CommRing A] [Algebra R A]
 
-/-- The lower coefficients of a monic equation classify its degree-`d` Hilbert family
+/-- The lower coefficients of a monic equation classify its degree-{lean}`d` Hilbert family
 over the spectrum of an algebra. -/
 def affineLineCoefficientsEquiv (d : ℕ) :
     (Fin d → A) ≃
@@ -452,9 +461,9 @@ open AffineSpace DualNumber
 
 variable (R : Type u) [CommRing R]
 
-/-- The first-order family cut out by `X² - ε` on the affine line over the dual numbers is a
-relative effective Cartier divisor of degree two. It specializes to the double origin and is
-classified by the coefficient point `(-ε, 0)`. The specialization is pullback along the
+/-- The first-order family cut out by $`X^2 - \varepsilon` on the affine line over the dual numbers
+is a relative effective Cartier divisor of degree two. It specializes to the double origin and is
+classified by the coefficient point $`(-\varepsilon, 0)`. The specialization is pullback along the
 augmentation of the dual numbers. -/
 theorem exists_dualNumber_doubleOrigin :
     ∃ I : (hilbertFunctor (Spec.algebraMap R R[X]) 2).obj

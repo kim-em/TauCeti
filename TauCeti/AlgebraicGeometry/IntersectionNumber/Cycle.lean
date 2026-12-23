@@ -12,39 +12,48 @@ public import TauCeti.AlgebraicGeometry.IntersectionNumber.CurveImage
 import TauCeti.AlgebraicGeometry.Chow.PointCycle
 import TauCeti.AlgebraicGeometry.LineBundle.BaseChange
 import TauCeti.AlgebraicGeometry.Morphisms.Proper
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Intersection numbers with one-cycles
 
-On a proper scheme `X` over a field `k`, a line-bundle class pairs with a one-cycle by
-`(L · ∑ nᵢ [Cᵢ]) = ∑ nᵢ deg_k (L|_{Cᵢ})`. Here the cycles are the existing
-`Chow.cyclesOfDimension X 1`, and each prime cycle is evaluated on the reduced closed
-subscheme of its generic point. Thus the pairing includes negative coefficients and is
-additive in the cycle as well as in the line bundle.
+On a proper scheme $`X` over a field $`k`, a line-bundle class pairs with a one-cycle by
+$`(L \cdot \sum n_i [C_i]) = \sum n_i \deg_k(L|_{C_i})`. Here the cycles are the existing
+{forward_lean (ns := TauCeti.AlgebraicGeometry.LineBundleClass)}`Chow.cyclesOfDimension X 1`, and
+each prime cycle is evaluated on the reduced closed subscheme of its generic point. Thus the pairing
+includes negative coefficients and is additive in the cycle as well as in the line bundle.
 
-`LineBundleClass.cycleIntersectionNumber` bundles this bilinear pairing. Its value on a
-prime cycle is the existing `LineBundleClass.intersectionNumber`, and the characterization
-by integral closed curves makes it usable independently of the chosen presentation of a
-curve as a reduced closed subscheme.
+{forward (full := TauCeti.AlgebraicGeometry.LineBundleClass.cycleIntersectionNumber)}`LineBundleClass.cycleIntersectionNumber`
+bundles this bilinear pairing. Its value on a prime cycle is the existing
+{name (full := TauCeti.AlgebraicGeometry.LineBundleClass.intersectionNumber)}`LineBundleClass.intersectionNumber`,
+and the characterization by integral closed curves makes it usable independently of the chosen
+presentation of a curve as a reduced closed subscheme.
 
-The pairing satisfies the **projection formula** for every morphism `f : Y ⟶ X` of proper
-schemes over `k` (`LineBundleClass.cycleIntersectionNumber_cyclesMap`):
+The pairing satisfies the *projection formula* for every morphism $`f : Y \longrightarrow X` of
+proper schemes over $`k`
+({forward (full := TauCeti.AlgebraicGeometry.LineBundleClass.cycleIntersectionNumber_cyclesMap)}`LineBundleClass.cycleIntersectionNumber_cyclesMap`):
 
-`(a · f_* α) = (f^* a · α)`,
+$`(a \cdot f_* \alpha) = (f^* a \cdot \alpha)`,
 
-where `f_*` is the pushforward of cycles `Chow.cyclesMap`. On a prime curve `C'` of `Y` it reduces
-to two cases. If `f` maps `C'` onto a curve `C`, the induced morphism `C' ⟶ C` is finite, and
-`(f^* a · C') = [κ(C') : κ(C)] · (a · C)` is the projection formula for finite dominant maps
-(`LineBundleClass.intersectionNumber_pullback_eq_residueDegree_mul`); the degree is the residue
-degree at the generic point that the pushforward of cycles uses. If `f` contracts `C'` to a closed
-point, both sides vanish (`LineBundleClass.intersectionNumber_pullback_eq_zero_of_height_eq_zero`).
+where $`f_*` is the pushforward of cycles
+{name (full := TauCeti.AlgebraicGeometry.Chow.cyclesMap)}`Chow.cyclesMap`. On a prime curve $`C'` of
+$`Y` it reduces to two cases. If $`f` maps $`C'` onto a curve $`C`, the induced morphism
+$`C' \longrightarrow C` is finite, and
+$`(f^* a \cdot C') = [\kappa(C') : \kappa(C)] \cdot (a \cdot C)` is the projection formula for
+finite dominant maps
+({name (full := TauCeti.AlgebraicGeometry.LineBundleClass.intersectionNumber_pullback_eq_residueDegree_mul)}`LineBundleClass.intersectionNumber_pullback_eq_residueDegree_mul`);
+the degree is the residue degree at the generic point that the pushforward of cycles uses. If $`f`
+contracts $`C'` to a closed point, both sides vanish
+({name (full := TauCeti.AlgebraicGeometry.LineBundleClass.intersectionNumber_pullback_eq_zero_of_height_eq_zero)}`LineBundleClass.intersectionNumber_pullback_eq_zero_of_height_eq_zero`).
 Restriction to a closed subscheme is the case of a closed immersion.
 
 ## References
 
-* Q. Liu, *Algebraic Geometry and Arithmetic Curves*, Section 9.1, intersection numbers
+* Q. Liu, _Algebraic Geometry and Arithmetic Curves_, Section 9.1, intersection numbers
   of line bundles with cycles of proper curves, and Section 9.2, the projection formula.
-* W. Fulton, *Intersection Theory*, Proposition 2.5 (c), the projection formula for
+* W. Fulton, _Intersection Theory_, Proposition 2.5 (c), the projection formula for
   intersections of Cartier divisors with cycles under proper pushforward.
 * The Stacks Project, Section 33.44 (Tag 0AYQ), degrees on proper curves.
 -/
@@ -160,10 +169,11 @@ variable {X} {Y : Scheme.{u}} [Y.Over (Spec (.of k))]
 
 variable [IsProper (Y ↘ Spec (.of k))]
 
-/-- **The projection formula for one-cycles.** For a morphism `f : Y ⟶ X` of proper schemes over
-`k`, a line-bundle class `a` on `X` and a one-cycle `α` on `Y`, `(a · f_* α) = (f^* a · α)`, where
-`f_*` is the pushforward of cycles: a prime curve `C'` on `Y` mapping onto a curve `C` is sent to
-`[κ(C') : κ(C)] C`, and one contracted to a point is sent to zero. -/
+/-- *The projection formula for one-cycles.* For a morphism $`f : Y \longrightarrow X` of proper
+schemes over {lean}`k`, a line-bundle class {lean}`a` on {lean}`X` and a one-cycle {lean}`α` on
+{lean}`Y`, $`(a \cdot f_* \alpha) = (f^* a \cdot \alpha)`, where $`f_*` is the pushforward of
+cycles: a prime curve $`C'` on {lean}`Y` mapping onto a curve $`C` is sent to
+$`[\kappa(C') : \kappa(C)] C`, and one contracted to a point is sent to zero. -/
 theorem cycleIntersectionNumber_cyclesMap (f : Y ⟶ X) [f.IsOver (Spec (.of k))]
     (a : LineBundleClass X) (α : cyclesOfDimension Y 1) :
     letI : IsProper f := f.isProper_of_isOver (Spec (.of k))

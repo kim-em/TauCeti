@@ -10,16 +10,23 @@ public import TauCeti.AlgebraicGeometry.GroupScheme.RootsOfUnity
 import TauCeti.Algebra.AlgebraicGroup.RootsOfUnity.Basic
 import TauCeti.Algebra.Group.ULift
 import TauCeti.AlgebraicGeometry.Scheme.SpecOver.Sections
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Sections of the group scheme of roots of unity
 
-For positive `N`, a section of `μ_N` over `Spec R` gives a character of the lifted cyclic
-group `ℤ/Nℤ` with values in `Rˣ` (`muSectionCharacterMulEquiv`). The power map acts by
-precomposition with multiplication on the cyclic group (`muSectionCharacterMulEquiv_muPow`).
-Evaluation at the lift of one identifies sections with `rootsOfUnity N R` (`muPointsMulEquiv`).
-Under this identification `muPow` acts by the corresponding power
-(`muPointsMulEquiv_muPow`), even when the level is not invertible.
+For positive $`N`, a section of $`\mu_N` over $`\operatorname{Spec} R` gives a character of the
+lifted cyclic group $`\mathbb{Z}/N\mathbb{Z}` with values in $`R^x`
+({forward (full := TauCeti.GroupScheme.muSectionCharacterMulEquiv)}`muSectionCharacterMulEquiv`).
+The power map acts by precomposition with multiplication on the cyclic group
+({forward (full := TauCeti.GroupScheme.muSectionCharacterMulEquiv_muPow)}`muSectionCharacterMulEquiv_muPow`).
+Evaluation at the lift of one identifies sections with $`\operatorname{rootsOfUnity}(N, R)`
+({forward (full := TauCeti.GroupScheme.muPointsMulEquiv)}`muPointsMulEquiv`). Under this
+identification {forward_lean (ns := TauCeti.GroupScheme)}`muPow` acts by the corresponding power
+({forward (full := TauCeti.GroupScheme.muPointsMulEquiv_muPow)}`muPointsMulEquiv_muPow`), even when
+the level is not invertible.
 -/
 
 public section
@@ -33,7 +40,8 @@ namespace TauCeti.GroupScheme
 
 variable (R : Type u) [CommRing R] (N : ℕ) [NeZero N]
 
-/-- Sections of `μ_N` correspond to characters of the lifted cyclic group with values in `Rˣ`. -/
+/-- Sections of $`\mu_N` correspond to characters of the lifted cyclic group with values in $`R^x`.
+-/
 noncomputable def muSectionCharacterMulEquiv :
     (𝟙_ (Over (Spec (.of R))) ⟶ (mu (Spec (.of R)) N).X) ≃*
       (Multiplicative (ULift.{u} (ZMod N)) →* Rˣ) :=
@@ -62,7 +70,7 @@ theorem muSectionCharacterMulEquiv_apply
     _ = _ := by
       simp only [MonCat.hom_ofHom, IsMonHom.monoidHom_apply, Category.assoc, e, asIso_hom]
 
-/-- The power map acts on section characters by precomposition with multiplication by `a`. -/
+/-- The power map acts on section characters by precomposition with multiplication by {lean}`a`. -/
 @[simp]
 theorem muSectionCharacterMulEquiv_muPow (a : ZMod N)
     (x : 𝟙_ (Over (Spec (.of R))) ⟶ (mu (Spec (.of R)) N).X) :
@@ -77,7 +85,8 @@ theorem muSectionCharacterMulEquiv_muPow (a : ZMod N)
     DiagonalizableGroup.schemePointsMulEquiv_groupSchemeMap, Category.assoc,
     FGCommGrpCat.hom_hom_ofHom]
 
-/-- Sections of `μ_N` over `Spec R` are the `N`-th roots of unity in `R`. -/
+/-- Sections of $`\mu_N` over $`\operatorname{Spec} R` are the {lean}`N`-th roots of unity in
+{lean}`R`. -/
 noncomputable def muPointsMulEquiv :
     (𝟙_ (Over (Spec (.of R))) ⟶ (mu (Spec (.of R)) N).X) ≃* rootsOfUnity N R :=
   (muSectionCharacterMulEquiv R N).trans <|
@@ -103,7 +112,7 @@ theorem muPointsMulEquiv_symm_apply_generator (ζ : rootsOfUnity N R) :
       (Multiplicative.ofAdd (ULift.up 1)) = (ζ : Rˣ) := by
   rw [← muPointsMulEquiv_apply, MulEquiv.apply_symm_apply]
 
-/-- The power map on `μ_N` raises the corresponding root to the least residue. -/
+/-- The power map on $`\mu_N` raises the corresponding root to the least residue. -/
 @[simp]
 theorem muPointsMulEquiv_muPow (a : ZMod N)
     (x : 𝟙_ (Over (Spec (.of R))) ⟶ (mu (Spec (.of R)) N).X) :

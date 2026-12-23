@@ -8,15 +8,18 @@ module
 public import TauCeti.AlgebraicGeometry.GroupScheme.BaseChange.Monoid
 public import TauCeti.AlgebraicGeometry.GroupScheme.Mumford.Class
 
+set_option doc.verso true
+
 /-!
 # The Mumford correspondence under base change
 
-For a monoid scheme `G` over `S` and a morphism `g : S₁ ⟶ S`, the base change
-`G_{S₁} = S₁ ×_S G` carries the monoid structure `baseChangeMonObj`. This file records how the
-Mumford class of `G_{S₁}` behaves under the comparison morphisms between base changes: it
-commutes with the restriction `G_{S₂} ⟶ G_{S₁}` along `b : S₂ ⟶ S₁`, and its triviality is
-preserved by the identification of the base changes along equal morphisms and by the iterated
-base change `S₂ ×_{S₁} G_{S₁} ≅ S₂ ×_S G`.
+For a monoid scheme $`G` over $`S` and a morphism $`g : S_1 \longrightarrow S`, the base change
+$`G_{S_1} = S_1 \times_S G` carries the monoid structure
+{name}`TauCeti.GroupScheme.baseChangeMonObj`. This file records how the Mumford class of $`G_{S_1}`
+behaves under the comparison morphisms between base changes: it commutes with the restriction
+$`G_{S_2} \longrightarrow G_{S_1}` along $`b : S_2 \longrightarrow S_1`, and its triviality is
+preserved by the identification of the base changes along equal morphisms and by the iterated base
+change $`S_2 \times_{S_1} G_{S_1} \cong S_2 \times_S G`.
 -/
 
 public section
@@ -32,8 +35,8 @@ attribute [local instance] baseChangeMonObj
 
 variable {S : Scheme.{u}} {G : Over S} [MonObj G]
 
-/-- Restriction to the base change along `b ≫ g` of a line-bundle class on the base change of `G`
-along `g` commutes with the Mumford class. -/
+/-- Restriction to the base change along $`b \gg g` of a line-bundle class on the base change of
+{lean}`G` along {lean}`g` commutes with the Mumford class. -/
 theorem pullback_map_mumfordClass_baseChange {S₁ S₂ : Scheme.{u}} (g : S₁ ⟶ S)
     (b : S₂ ⟶ S₁) (c : LineBundleClass (pullback g G.hom)) :
     LineBundleClass.pullback
@@ -51,7 +54,7 @@ theorem pullback_map_mumfordClass_baseChange {S₁ S₂ : Scheme.{u}} (g : S₁ 
     (baseChangeMonObj_one_left_comp_pullbackMap g b)
     (baseChangeMonObj_mul_left_comp_pullbackMap g b) c
 
-/-- Transporting a line-bundle class along the identification of the base changes of `G` along
+/-- Transporting a line-bundle class along the identification of the base changes of {lean}`G` along
 two equal morphisms does not change whether its Mumford class is trivial. -/
 theorem mumfordClass_pullback_congrHom_eq_one_iff {S' : Scheme.{u}} {g₁ g₂ : S' ⟶ S}
     (h : g₁ = g₂) (c : LineBundleClass (pullback g₂ G.hom)) :
@@ -61,9 +64,9 @@ theorem mumfordClass_pullback_congrHom_eq_one_iff {S' : Scheme.{u}} {g₁ g₂ :
   Iff.of_eq (LineBundleClass.apply_pullback_congrHom_hom h
     (fun g c ↦ mumfordClass (Over.mk (pullback.fst g G.hom)) c = 1) c)
 
-/-- The base change along `t` of the base change of `G` along `g` is the base change of `G` along
-`t ≫ g`, through `pullbackRightPullbackFstIso`, and this identification preserves triviality of
-Mumford classes. -/
+/-- The base change along {lean}`t` of the base change of {lean}`G` along {lean}`g` is the base
+change of {lean}`G` along $`t \gg g`, through {name}`pullbackRightPullbackFstIso`, and this
+identification preserves triviality of Mumford classes. -/
 theorem mumfordClass_pullback_pullbackRightPullbackFstIso_inv_eq_one_iff
     {S₁ S₂ : Scheme.{u}} (g : S₁ ⟶ S) (t : S₂ ⟶ S₁)
     (x : LineBundleClass (pullback t (Over.mk (pullback.fst g G.hom)).hom)) :

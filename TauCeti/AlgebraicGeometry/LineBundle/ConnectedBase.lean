@@ -10,57 +10,62 @@ public import TauCeti.AlgebraicGeometry.LineBundle.TrivialLocus
 import TauCeti.AlgebraicGeometry.LineBundle.AlongSection
 import TauCeti.AlgebraicGeometry.LineBundle.LocalRing
 import TauCeti.AlgebraicGeometry.Morphisms.Flat.StructureSheaf
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Line bundles over a connected base
 
-Let `π : X ⟶ S` be a proper flat morphism with geometrically integral fibres over a locally
-Noetherian scheme `S`, and `c` a line-bundle class on `X`. Consider the two sets of points
-`s ∈ S` at which `c` is trivial
+Let $`\pi : X \longrightarrow S` be a proper flat morphism with geometrically integral fibres over a
+locally Noetherian scheme $`S`, and $`c` a line-bundle class on $`X`. Consider the two sets of
+points $`s \in S` at which $`c` is trivial
 
-* on the fibre `X_s = X ×_S Spec κ(s)`, a closed set
-  (`TauCeti.AlgebraicGeometry.LineBundleClass.isClosed_setOf_pullback_fiberι_eq_one`);
-* over the local scheme `X ×_S Spec 𝒪_{S,s}`, an open set
-  (`AlgebraicGeometry.Scheme.Hom.isOpen_setOf_lineBundleClass_pullback_fromSpecStalk_eq`).
+* on the fibre $`X_s = X \times_S \operatorname{Spec} \kappa(s)`, a closed set
+  ({name}`TauCeti.AlgebraicGeometry.LineBundleClass.isClosed_setOf_pullback_fiberι_eq_one`);
+* over the local scheme $`X \times_S \operatorname{Spec} \mathcal{O}_{S,s}`, an open set
+  ({name}`AlgebraicGeometry.Scheme.Hom.isOpen_setOf_lineBundleClass_pullback_fromSpecStalk_eq`).
 
 The second set is contained in the first, since the fibre lies over the local scheme
-(`TauCeti.AlgebraicGeometry.LineBundleClass.pullback_fiberι_eq_one_of_pullback_fromSpecStalk`). When
-they coincide, that is when every fibre on which `c` is trivial has a trivialization of `c` over
-its local scheme, the set is open and closed. Over a connected base it is then empty or all of
-`S`. In the second case `c` is trivial over the preimages of an open cover of `S`; if moreover
-`π_* 𝒪_X = 𝒪_S` and `π` has a section `e`, these trivializations glue, and `c` is pulled back
-from `S`, namely `c = π^* e^* c`.
+({name}`TauCeti.AlgebraicGeometry.LineBundleClass.pullback_fiberι_eq_one_of_pullback_fromSpecStalk`).
+When they coincide, that is when every fibre on which $`c` is trivial has a trivialization of $`c`
+over its local scheme, the set is open and closed. Over a connected base it is then empty or all of
+$`S`. In the second case $`c` is trivial over the preimages of an open cover of $`S`; if moreover
+$`\pi_* \mathcal{O}_X = \mathcal{O}_S` and $`\pi` has a section $`e`, these trivializations glue,
+and $`c` is pulled back from $`S`, namely $`c = \pi^* e^* c`.
 
 This is the connectedness argument in the proof of the theorem of the cube (Stacks, Tag 0BF4;
-Mumford, *Abelian Varieties*, §10): for a line bundle on `U ×_K V ×_K W` with `W` connected, the
-deformation-theoretic input is that triviality on a fibre `U × V × {w}` propagates to
-`U × V × Spec 𝒪_{W,w}`, and the theorem then follows from triviality on the single fibre over the
-base point of `W` and along the section through the base points of `U` and `V`. Over a field `K`
-and a scheme `X` proper and geometrically integral over `K` with a rational point, the hypothesis
-`π_* 𝒪 = 𝒪` holds for the projection `S ×_K X ⟶ S`, which gives the form
-`TauCeti.AlgebraicGeometry.LineBundleClass.eq_pullback_fst_of_pullback_fiberι_eq_one`.
+Mumford, _Abelian Varieties_, §10): for a line bundle on $`U \times_K V \times_K W` with $`W`
+connected, the deformation-theoretic input is that triviality on a fibre $`U \times V \times \{w\}`
+propagates to $`U \times V \times \operatorname{Spec} \mathcal{O}_{W,w}`, and the theorem then
+follows from triviality on the single fibre over the base point of $`W` and along the section
+through the base points of $`U` and $`V`. Over a field $`K` and a scheme $`X` proper and
+geometrically integral over $`K` with a rational point, the hypothesis
+$`\pi_* \mathcal{O} = \mathcal{O}` holds for the projection $`S \times_K X \to S`, which gives the
+form {forward}`TauCeti.AlgebraicGeometry.LineBundleClass.eq_pullback_fst_of_pullback_fiberι_eq_one`.
 
-Without the propagation hypothesis, triviality on one fibre over a connected base says nothing
-about the other fibres: for an elliptic curve `E`, identified with its dual, the Poincaré bundle
-on `E × E` is trivial on the fibre `E × {0}` and on no fibre `E × {a}` with `a ≠ 0`.
+Without the propagation hypothesis, triviality on one fibre over a connected base says nothing about
+the other fibres: for an elliptic curve $`E`, identified with its dual, the Poincaré bundle on
+$`E \times E` is trivial on the fibre $`E \times \{0\}` and on no fibre $`E \times \{a\}` with
+$`a \ne 0`.
 
 ## Main results
 
-* `TauCeti.AlgebraicGeometry.LineBundleClass.isClopen_setOf_pullback_fiberι_eq_one`: if
+* {forward}`TauCeti.AlgebraicGeometry.LineBundleClass.isClopen_setOf_pullback_fiberι_eq_one`: if
   triviality on each fibre propagates to the local scheme, the fibrewise trivial locus is open and
   closed.
-* `TauCeti.AlgebraicGeometry.LineBundleClass.eq_pullback_of_pullback_fiberι_eq_one`: over a
-  connected base, with a section `e` and `π_* 𝒪_X = 𝒪_S`, such a class trivial on one fibre is
-  `π^* e^* c`.
-* `TauCeti.AlgebraicGeometry.LineBundleClass.eq_pullback_fst_of_pullback_fiberι_eq_one`: the
-  same for the projection `S ×_K X ⟶ S`, with `X` proper and geometrically integral over a field
-  `K` with a rational point.
+* {forward}`TauCeti.AlgebraicGeometry.LineBundleClass.eq_pullback_of_pullback_fiberι_eq_one`: over a
+  connected base, with a section $`e` and $`\pi_* \mathcal{O}_X = \mathcal{O}_S`, such a class
+  trivial on one fibre is $`\pi^* e^* c`.
+* {forward}`TauCeti.AlgebraicGeometry.LineBundleClass.eq_pullback_fst_of_pullback_fiberι_eq_one`:
+  the same for the projection $`S \times_K X \to S`, with $`X` proper and geometrically integral
+  over a field $`K` with a rational point.
 
 ## References
 
 * [Stacks Project, Tag 0BF4](https://stacks.math.columbia.edu/tag/0BF4) (the theorem of the cube).
-* D. Mumford, *Abelian Varieties*, §10, the theorem of the cube.
-* J. S. Milne, *Abelian Varieties* (2008), I, Theorem 5.1.
+* D. Mumford, _Abelian Varieties_, §10, the theorem of the cube.
+* J. S. Milne, _Abelian Varieties_ (2008), I, Theorem 5.1.
 -/
 
 public section
@@ -77,11 +82,12 @@ variable {X S : Scheme.{u}}
 
 variable [IsLocallyNoetherian S] (π : X ⟶ S) [IsProper π] [Flat π] [GeometricallyIntegral π]
 
-/-- **The fibrewise trivial locus is open and closed** when triviality propagates from fibres to
-local schemes. Let `π` be proper and flat with geometrically integral fibres over a locally
-Noetherian scheme, and `c` a line-bundle class on its source such that `c` is trivial over the local
-scheme `X ×_S Spec 𝒪_{S,s}` whenever it is trivial on the fibre `X_s`. Then the set of points over
-which `c` is trivial on the fibre is open and closed. -/
+/-- *The fibrewise trivial locus is open and closed* when triviality propagates from fibres to local
+schemes. Let {lean}`π` be proper and flat with geometrically integral fibres over a locally
+Noetherian scheme, and {lean}`c` a line-bundle class on its source such that {lean}`c` is trivial
+over the local scheme $`X \times_S \operatorname{Spec} \mathcal{O}_{S,s}` whenever it is trivial on
+the fibre $`X_s`. Then the set of points over which {lean}`c` is trivial on the fibre is open and
+closed. -/
 theorem isClopen_setOf_pullback_fiberι_eq_one (c : LineBundleClass X)
     (hloc : ∀ s, pullback (π.fiberι s) c = 1 →
       pullback (Limits.pullback.fst π (S.fromSpecStalk s)) c = 1) :
@@ -99,11 +105,13 @@ theorem isClopen_setOf_pullback_fiberι_eq_one (c : LineBundleClass X)
 
 variable [PreconnectedSpace S]
 
-/-- **Triviality on one fibre over a connected base.** Let `π` be proper and flat with
-geometrically integral fibres over a connected locally Noetherian scheme, with a section `e` and
-with `π_* 𝒪_X = 𝒪_S` in the form that every `π.app V` is surjective. Let `c` be a line-bundle class
-on `X` that is trivial over the local scheme `X ×_S Spec 𝒪_{S,s}` whenever it is trivial on the
-fibre `X_s`. If `c` is trivial along `e` and on one fibre, then `c` is trivial. -/
+/-- *Triviality on one fibre over a connected base.* Let {lean}`π` be proper and flat with
+geometrically integral fibres over a connected locally Noetherian scheme, with a section {lean}`e`
+and with $`\pi_* \mathcal{O}_X = \mathcal{O}_S` in the form that every
+{name (full := AlgebraicGeometry.Scheme.Hom.app)}`app` of {lean}`π` at an open $`V` is surjective.
+Let {lean}`c` be a line-bundle class on {lean}`X` that is trivial over the local scheme
+$`X \times_S \operatorname{Spec} \mathcal{O}_{S,s}` whenever it is trivial on the fibre $`X_s`. If
+{lean}`c` is trivial along {lean}`e` and on one fibre, then {lean}`c` is trivial. -/
 theorem eq_one_of_pullback_fiberι_eq_one {e : S ⟶ X} (he : e ≫ π = 𝟙 S)
     (hπ : ∀ V, Function.Surjective (π.app V)) (c : LineBundleClass X)
     (hloc : ∀ s, pullback (π.fiberι s) c = 1 →
@@ -119,11 +127,13 @@ theorem eq_one_of_pullback_fiberι_eq_one {e : S ⟶ X} (he : e ≫ π = 𝟙 S)
     (top_unique fun s _ ↦ TopologicalSpace.Opens.mem_iSup.mpr ⟨s, hsU s⟩) (fun s ↦ ?_) hec
   rw [hU s, pullback_one]
 
-/-- **The seesaw principle over a connected base.** Let `π` be proper and flat with geometrically
-integral fibres over a connected locally Noetherian scheme, with a section `e` and with
-`π_* 𝒪_X = 𝒪_S` in the form that every `π.app V` is surjective. Let `c` be a line-bundle class
-on `X` that is trivial over the local scheme `X ×_S Spec 𝒪_{S,s}` whenever it is trivial on the
-fibre `X_s`. If `c` is trivial on one fibre, then `c = π^* e^* c`. -/
+/-- *The seesaw principle over a connected base.* Let {lean}`π` be proper and flat with
+geometrically integral fibres over a connected locally Noetherian scheme, with a section {lean}`e`
+and with $`\pi_* \mathcal{O}_X = \mathcal{O}_S` in the form that every
+{name (full := AlgebraicGeometry.Scheme.Hom.app)}`app` of {lean}`π` at an open $`V` is surjective.
+Let {lean}`c` be a line-bundle class on {lean}`X` that is trivial over the local scheme
+$`X \times_S \operatorname{Spec} \mathcal{O}_{S,s}` whenever it is trivial on the fibre $`X_s`. If
+{lean}`c` is trivial on one fibre, then $`c = \pi^* e^* c`. -/
 theorem eq_pullback_of_pullback_fiberι_eq_one {e : S ⟶ X} (he : e ≫ π = 𝟙 S)
     (hπ : ∀ V, Function.Surjective (π.app V)) (c : LineBundleClass X)
     (hloc : ∀ s, pullback (π.fiberι s) c = 1 →
@@ -153,12 +163,13 @@ theorem eq_pullback_of_pullback_fiberι_eq_one {e : S ⟶ X} (he : e ≫ π = �
 
 variable {K : Type u} [Field K] [X.Over (Spec (.of K))] [S.Over (Spec (.of K))]
 
-/-- **The seesaw principle over a connected base, for a product over a field.** Let `X` be proper
-and geometrically integral over a field `K` with a rational point `x₀`, and `S` a connected locally
-Noetherian scheme over `K`. Let `c` be a line-bundle class on `S ×_K X` that is trivial over
-`Spec 𝒪_{S,s} ×_K X` whenever it is trivial on the fibre over `s`. If `c` is trivial on one fibre
-of the projection to `S`, then `c` is pulled back from `S`, namely from its restriction along the
-section `s ↦ (s, x₀)`. -/
+/-- *The seesaw principle over a connected base, for a product over a field.* Let {lean}`X` be
+proper and geometrically integral over a field {lean}`K` with a rational point {lean}`x₀`, and
+{lean}`S` a connected locally Noetherian scheme over {lean}`K`. Let {lean}`c` be a line-bundle class
+on $`S \times_K X` that is trivial over $`\operatorname{Spec} \mathcal{O}_{S,s} \times_K X` whenever
+it is trivial on the fibre over $`s`. If {lean}`c` is trivial on one fibre of the projection to
+{lean}`S`, then {lean}`c` is pulled back from {lean}`S`, namely from its restriction along the
+section $`s \mapsto (s, x_0)`. -/
 theorem eq_pullback_fst_of_pullback_fiberι_eq_one
     [IsProper (X ↘ Spec (.of K))] [GeometricallyIntegral (X ↘ Spec (.of K))]
     {x₀ : Spec (.of K) ⟶ X} (hx₀ : x₀ ≫ (X ↘ Spec (.of K)) = 𝟙 _)

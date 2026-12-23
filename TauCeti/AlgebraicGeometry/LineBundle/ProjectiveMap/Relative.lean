@@ -10,25 +10,30 @@ public import TauCeti.AlgebraicGeometry.LineBundle.RelativelyAmple.GlobalGenerat
 public import TauCeti.AlgebraicGeometry.ProjectiveBundle.UniversalProperty
 import TauCeti.AlgebraicGeometry.Modules.Quasicoherent.Pushforward.QuasiSeparated
 
+set_option doc.verso true
+
 /-!
 # Relative projective maps from generated line bundles
 
-For a relatively globally generated invertible sheaf `L` on `X` over `S`, evaluation
-`f^* f_* L ⟶ L` is an invertible quotient. When `f_* L` is quasi-coherent, its classifying map
-is the canonical morphism `X ⟶ P_S(f_* L)`. It lies over `S`, pulls the twisting sheaf `𝒪(1)`
-back to `L`, and is characterized by recovering evaluation from the tautological quotient.
-Quasi-coherence of the pushforward holds, in particular, for quasi-compact quasi-separated `f`.
+For a relatively globally generated invertible sheaf $`L` on $`X` over $`S`, evaluation
+`f^* f_* L ⟶ L` is an invertible quotient. When `f_* L` is quasi-coherent, its classifying map is
+the canonical morphism `X ⟶ P_S(f_* L)`. It lies over $`S`, pulls the twisting sheaf
+$`\mathcal{O}(1)` back to $`L`, and is characterized by recovering evaluation from the tautological
+quotient. Quasi-coherence of the pushforward holds, in particular, for quasi-compact quasi-separated
+$`f`.
 
 Over a quasi-compact base, sufficiently high relatively ample twists of any invertible sheaf
 therefore come from morphisms to projective bundles. These are morphisms with a specified
-pullback of `𝒪(1)`; no immersion property is asserted.
+pullback of $`\mathcal{O}(1)`; no immersion property is asserted.
 
-The construction uses `projectiveBundle.classifyingMap` and its universal property.
+The construction uses
+{name (full := TauCeti.AlgebraicGeometry.ProjectiveBundles.projectiveBundle.classifyingMap)}`projectiveBundle.classifyingMap`
+and its universal property.
 
 ## References
 
-* The Stacks Project, Section 27.21, *Projective bundles*.
-* R. Hartshorne, *Algebraic Geometry*, Chapter II, Sections 5 and 7.
+* The Stacks Project, Section 27.21, _Projective bundles_.
+* R. Hartshorne, _Algebraic Geometry_, Chapter II, Sections 5 and 7.
 -/
 
 public section
@@ -91,8 +96,8 @@ theorem epi_relativeEvaluation
   rw [relativeEvaluation_def]
   exact epi_comp (C := X.Modules) _ _
 
-/-- The morphism over `S` defined by the complete relative linear system of `L`, using the
-invertible evaluation quotient `f^* f_* L ⟶ L`. -/
+/-- The morphism over {lean}`S` defined by the complete relative linear system of {lean}`L`, using
+the invertible evaluation quotient `f^* f_* L ⟶ L`. -/
 noncomputable def relativeProjectiveMap
     (hL : (LineBundleClass.mk L).IsRelativelyGloballyGenerated f) :
     X ⟶ projectiveBundle S ((pushforward f).obj L.obj) := by
@@ -119,7 +124,8 @@ theorem relativeProjectiveMap_projection :
   exact projectiveBundle.classifyingMap_projection f ⟨(pushforward f).obj L.obj, inferInstance⟩ L
     (L.relativeEvaluation f)
 
-/-- Pulling `𝒪(1)` back along the morphism of the relative linear system recovers `L`. -/
+/-- Pulling $`\mathcal{O}(1)` back along the morphism of the relative linear system recovers
+{lean}`L`. -/
 noncomputable def relativeProjectiveMapTwistIso :
     (Scheme.Modules.pullback (L.relativeProjectiveMap f hL)).obj
       (projectiveBundle.twistingSheaf S ((pushforward f).obj L.obj) 1).obj ≅ L.obj := by
@@ -128,7 +134,7 @@ noncomputable def relativeProjectiveMapTwistIso :
     (L.relativeEvaluation f)
 
 /-- The morphism of the relative linear system pulls the tautological quotient back to evaluation,
-under the canonical identification of its quotient line with `L`. -/
+under the canonical identification of its quotient line with {lean}`L`. -/
 @[reassoc (attr := simp)]
 theorem quotientOfMap_relativeProjectiveMap :
     projectiveBundle.quotientOfMap ⟨(pushforward f).obj L.obj, inferInstance⟩
@@ -141,8 +147,8 @@ theorem quotientOfMap_relativeProjectiveMap :
     projectiveBundle.quotientOfMap_classifyingMap f
       ⟨(pushforward f).obj L.obj, inferInstance⟩ L (L.relativeEvaluation f)
 
-/-- A morphism over `S` equals the morphism of the relative linear system exactly when its
-invertible quotient identifies with the evaluation quotient of `L`. -/
+/-- A morphism over {lean}`S` equals the morphism of the relative linear system exactly when its
+invertible quotient identifies with the evaluation quotient of {lean}`L`. -/
 theorem eq_relativeProjectiveMap_iff
     {a : X ⟶ projectiveBundle S ((pushforward f).obj L.obj)}
     (ha : a ≫ projectiveBundle.projection S ((pushforward f).obj L.obj) = f) :
@@ -162,7 +168,7 @@ end Generated
 variable {X S : Scheme.{u}} {f : X ⟶ S}
 
 /-- Over a quasi-compact base, sufficiently high relatively ample twists of any invertible
-sheaf are pullbacks of `𝒪(1)` along morphisms to projective bundles over that base. -/
+sheaf are pullbacks of $`\mathcal{O}(1)` along morphisms to projective bundles over that base. -/
 theorem eventually_exists_projectiveBundleMap_of_isRelativelyAmple [CompactSpace S]
     (L : InvertibleSheaf X)
     (hL : (LineBundleClass.mk L).IsRelativelyAmple f) (K : InvertibleSheaf X) :

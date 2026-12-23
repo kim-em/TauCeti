@@ -7,46 +7,56 @@ module
 
 public import TauCeti.AlgebraicGeometry.Grassmannian.Quotient.Bundle
 public import TauCeti.AlgebraicGeometry.Modules.Pullback.BaseChange
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Base change of classified quotients
 
-Let `R` be a commutative ring, `M` an `R`-module and `k` a natural number, and write
-`G(k, M) = Module.Grassmannian.scheme R M k` for the Grassmannian scheme over `Spec R`. For a
-scheme `Y` over `Spec R` with structure morphism `π` and a morphism `f : Y ⟶ G(k, M)` over
-`Spec R`, `Module.Grassmannian.classifiedQuotient f hf` is the finite locally free quotient `Q_f`
-of `π^* M~` classified by `f`. This file proves that the formation of `Q_f` commutes with
-arbitrary base change: for a morphism of schemes `g : Y' ⟶ Y`, the quotient of `(g ≫ π)^* M~`
-classified by `g ≫ f` is the pullback `g^* Q_f`, compatibly with the projections from
-`(g ≫ π)^* M~ ≅ g^* π^* M~`. Taking `f` to be the identity of `G(k, M)`, the quotient classified
-by any `f` is the pullback along `f` of the universal quotient.
+Let $`R` be a commutative ring, $`M` an $`R`-module and $`k` a natural number, and write $`G(k, M)`
+(that is, {name}`Module.Grassmannian.scheme` applied to $`R`, $`M` and $`k`) for the Grassmannian
+scheme over $`\operatorname{Spec} R`. For a scheme $`Y` over $`\operatorname{Spec} R` with structure
+morphism $`\pi` and a morphism $`f : Y \longrightarrow G(k, M)` over $`\operatorname{Spec} R`,
+{name}`Module.Grassmannian.classifiedQuotient` (with arguments f and hf) is the finite locally free
+quotient $`Q_f` of $`\pi^* \widetilde{M}` classified by $`f`. This file proves that the formation of
+$`Q_f` commutes with arbitrary base change: for a morphism of schemes $`g : Y' \longrightarrow Y`,
+the quotient of $`(g \gg \pi)^* \widetilde{M}` classified by $`g \gg f` is the pullback $`g^* Q_f`,
+compatibly with the projections from $`(g \gg \pi)^* \widetilde{M} \cong g^* \pi^* \widetilde{M}`.
+Taking $`f` to be the identity of $`G(k, M)`, the quotient classified by any $`f` is the pullback
+along $`f` of the universal quotient.
 
-Over affine opens `U` of `Y` and `V ≤ g⁻¹ U` of `Y'`, the point of the Grassmannian classified by
-the restriction of `g ≫ f` to `V` is the base change of the point classified by the restriction
-of `f` to `U` (`Module.Grassmannian.sectionsPoint_comp`), and the sections of `g^* Q_f` over `V`
-are the base change of the sections of `Q_f` over `U`
-(`AlgebraicGeometry.Scheme.Hom.isBaseChange_pullbackSectionsLE`). By right exactness of the tensor
-product, the kernel of `(g ≫ π)^* M~ ⟶ g^* Q_f` over `V` is therefore the classified kernel of
-`g ≫ f` (`Module.Grassmannian.ker_pullbackClassifiedQuotientπ`), and the induced morphism
-`Q_{g ≫ f} ⟶ g^* Q_f` is bijective on the sections over such `V`, which cover `Y'`.
+Over affine opens $`U` of $`Y` and $`V \le g^{-1} U` of $`Y'`, the point of the Grassmannian
+classified by the restriction of $`g \gg f` to $`V` is the base change of the point classified by
+the restriction of $`f` to $`U` ({forward}`Module.Grassmannian.sectionsPoint_comp`), and the
+sections of $`g^* Q_f` over $`V` are the base change of the sections of $`Q_f` over $`U`
+({name}`AlgebraicGeometry.Scheme.Hom.isBaseChange_pullbackSectionsLE`). By right exactness of the
+tensor product, the kernel of $`(g \gg \pi)^* \widetilde{M} \longrightarrow g^* Q_f` over $`V` is
+therefore the classified kernel of $`g \gg f`
+({forward}`Module.Grassmannian.ker_pullbackClassifiedQuotientπ`), and the induced morphism
+$`Q_{g \gg f} \longrightarrow g^* Q_f` is bijective on the sections over such $`V`, which cover
+$`Y'`.
 
 ## Main definitions
 
-* `Module.Grassmannian.pullbackClassifiedQuotientπ g hπ f hf`: the pullback along `g` of the
-  projection `π^* M~ ⟶ Q_f`, as a morphism `π'^* M~ ⟶ g^* Q_f` for `π' = g ≫ π`.
-* `Module.Grassmannian.classifiedQuotientPullbackIso g hπ f hf hf' h`: for `g ≫ f = f'`, the
-  isomorphism `Q_{f'} ≅ g^* Q_f`.
-* `Module.Grassmannian.classifiedQuotientIsoPullbackSchemeUniversalQuotient f hf`: the
-  isomorphism of `Q_f` with the pullback along `f` of the universal quotient.
+* {forward}`Module.Grassmannian.pullbackClassifiedQuotientπ` (with arguments g, hπ, f, hf): the
+  pullback along $`g` of the projection $`\pi^* \widetilde{M} \longrightarrow Q_f`, as a morphism
+  $`\pi'^* \widetilde{M} \longrightarrow g^* Q_f` for $`\pi' = g \gg \pi`.
+* {forward}`Module.Grassmannian.classifiedQuotientPullbackIso` (with arguments g, hπ, f, hf, hf',
+  h): for $`g \gg f = f'`, the isomorphism $`Q_{f'} \cong g^* Q_f`.
+* {forward}`Module.Grassmannian.classifiedQuotientIsoPullbackSchemeUniversalQuotient` (with
+  arguments f and hf): the isomorphism of $`Q_f` with the pullback along $`f` of the universal
+  quotient.
 
 ## Main results
 
-* `Module.Grassmannian.sectionsPoint_comp`: naturality of the classified points along `g`.
-* `Module.Grassmannian.ker_pullbackClassifiedQuotientπ`: over affine opens `V ≤ g⁻¹ U`, the kernel
-  of the pulled-back projection is the point classified by the restriction of `g ≫ f`.
-* `Module.Grassmannian.classifiedQuotientπ_classifiedQuotientPullbackIso_hom`: the isomorphism
-  carries the classified projection of `g ≫ f` to the pullback of the classified projection of
-  `f`.
+* {forward}`Module.Grassmannian.sectionsPoint_comp`: naturality of the classified points along $`g`.
+* {forward}`Module.Grassmannian.ker_pullbackClassifiedQuotientπ`: over affine opens
+  $`V \le g^{-1} U`, the kernel of the pulled-back projection is the point classified by the
+  restriction of $`g \gg f`.
+* {forward}`Module.Grassmannian.classifiedQuotientπ_classifiedQuotientPullbackIso_hom`: the
+  isomorphism carries the classified projection of $`g \gg f` to the pullback of the classified
+  projection of $`f`.
 
 ## References
 
@@ -69,9 +79,10 @@ variable {R : CommRingCat.{u}} {M : ModuleCat.{u} R} {k : ℕ}
   (f : Y ⟶ scheme R M k) (hf : f ≫ toSpec R M k = π) {f' : Y' ⟶ scheme R M k}
   (hf' : f' ≫ toSpec R M k = π')
 
-/-- **Naturality of the classified points along a morphism of schemes.** For `g : Y' ⟶ Y` and
-affine opens `U` of `Y` and `V ≤ g⁻¹ U` of `Y'`, the point classified by the restriction of
-`g ≫ f` to `V` is the base change of the point classified by the restriction of `f` to `U`. -/
+/-- *Naturality of the classified points along a morphism of schemes.* For
+$`g : Y' \longrightarrow Y` and affine opens {lean}`U` of {lean}`Y` and $`V \le g^{-1} U` of
+{lean}`Y'`, the point classified by the restriction of $`g \gg f` to {lean}`V` is the base change of
+the point classified by the restriction of {lean}`f` to {lean}`U`. -/
 theorem sectionsPoint_comp (h : g ≫ f = f') {U : Y.Opens} (hU : IsAffineOpen U) {V : Y'.Opens}
     (hV : IsAffineOpen V) (hVU : V ≤ g ⁻¹ᵁ U) :
     letI := π.sectionsAlgebra U
@@ -85,8 +96,8 @@ theorem sectionsPoint_comp (h : g ≫ f = f') {U : Y.Opens} (hU : IsAffineOpen U
     CommRingCat.ofHom_hom]
   exact toSchemeHom_sectionsPoint_comp f hf g hU hV hVU
 
-/-- The pullback along `g` of the projection onto the quotient classified by `f`, as a quotient
-of `π'^* M~` for `π' = g ≫ π`. -/
+/-- The pullback along {lean}`g` of the projection onto the quotient classified by {lean}`f`, as a
+quotient of $`\pi'^* \widetilde{M}` for $`\pi' = g \gg \pi`. -/
 def pullbackClassifiedQuotientπ :
     (Scheme.Modules.pullback π').obj (tilde M) ⟶
       (Scheme.Modules.pullback g).obj (classifiedQuotient f hf) :=
@@ -94,8 +105,9 @@ def pullbackClassifiedQuotientπ :
     (Scheme.Modules.pullbackComp g π).inv.app _ ≫
     (Scheme.Modules.pullback g).map (classifiedQuotientπ f hf)
 
-/-- The pulled-back projection is the pullback along `g` of `classifiedQuotientπ f hf`, read on
-`π'^* M~` through `π'^* M~ ≅ (g ≫ π)^* M~ ≅ g^* π^* M~`. -/
+/-- The pulled-back projection is the pullback along {lean}`g` of {lean}`classifiedQuotientπ f hf`,
+read on $`\pi'^* \widetilde{M}` through
+$`\pi'^* \widetilde{M} \cong (g \gg \pi)^* \widetilde{M} \cong g^* \pi^* \widetilde{M}`. -/
 theorem pullbackClassifiedQuotientπ_def :
     pullbackClassifiedQuotientπ g hπ f hf =
       (Scheme.Modules.pullbackCongr hπ.symm).hom.app _ ≫
@@ -109,8 +121,8 @@ instance : Epi (pullbackClassifiedQuotientπ g hπ f hf) := by
     (Scheme.Modules.pullbackPushforwardAdjunction g).isLeftAdjoint
   infer_instance
 
-/-- The pulled-back projection sends the pullback of a global section `m` of `M~` to the
-pullback along `g` of the image of `m` in the classified quotient. -/
+/-- The pulled-back projection sends the pullback of a global section {lean}`m` of $`\widetilde{M}`
+to the pullback along {lean}`g` of the image of {lean}`m` in the classified quotient. -/
 theorem pullbackClassifiedQuotientπ_app_pullbackTildeSections {U : Y.Opens} {V : Y'.Opens}
     (hVU : V ≤ g ⁻¹ᵁ U) (m : M) :
     (pullbackClassifiedQuotientπ g hπ f hf).app V (π'.pullbackTildeSections M V m) =
@@ -125,9 +137,10 @@ theorem pullbackClassifiedQuotientπ_app_pullbackTildeSections {U : Y.Opens} {V 
   rw [h1, Scheme.Hom.pullbackSectionsLE_comp π (tilde M) ⊤ g U le_top hVU,
     Scheme.Hom.pullbackSectionsLE_naturality]
 
-/-- **The kernel of the pulled-back projection over an affine open.** For affine opens `U` of `Y`
-and `V ≤ g⁻¹ U` of `Y'`, the kernel of the pulled-back projection on the sections over `V`, read
-on `Γ(Y', V) ⊗[R] M`, is the point classified by the restriction of `g ≫ f` to `V`. -/
+/-- *The kernel of the pulled-back projection over an affine open.* For affine opens {lean}`U` of
+{lean}`Y` and $`V \le g^{-1} U` of {lean}`Y'`, the kernel of the pulled-back projection on the
+sections over {lean}`V`, read on $`\Gamma(Y', V) \otimes_{R} M`, is the point classified by the
+restriction of $`g \gg f` to {lean}`V`. -/
 theorem ker_pullbackClassifiedQuotientπ (h : g ≫ f = f') {U : Y.Opens} (hU : IsAffineOpen U)
     {V : Y'.Opens} (hV : IsAffineOpen V) (hVU : V ≤ g ⁻¹ᵁ U) :
     letI := π'.sectionsAlgebra V
@@ -185,8 +198,10 @@ theorem ker_pullbackClassifiedQuotientπ (h : g ≫ f = f') {U : Y.Opens} (hU : 
     baseChangeMkQ Γ(Y', V) (sectionsPoint f hf hU).toSubmodule x = 0
   rw [key, LinearEquiv.map_eq_zero_iff]
 
-/-- Over affine opens `U` of `Y` and `V ≤ g⁻¹ U` of `Y'`, the pulled-back projection kills a section
-of `π'^* M~` exactly when it lies in the classified kernel of `g ≫ f`. -/
+/-- Over affine opens {lean}`U` of {lean}`Y` and $`V \le g^{-1} U` of {lean}`Y'`, the pulled-back
+projection kills a section of $`\pi'^* \widetilde{M}` exactly when it lies in the classified kernel
+of $`g \gg f`.
+-/
 theorem pullbackClassifiedQuotientπ_app_eq_zero_iff (h : g ≫ f = f') {U : Y.Opens}
     (hU : IsAffineOpen U) {V : Y'.Opens} (hV : IsAffineOpen V) (hVU : V ≤ g ⁻¹ᵁ U)
     (s : Γ((Scheme.Modules.pullback π').obj (tilde M), V)) :
@@ -201,7 +216,7 @@ theorem pullbackClassifiedQuotientπ_app_eq_zero_iff (h : g ≫ f = f') {U : Y.O
   refine ⟨fun ⟨y, hy, hyx⟩ ↦ ?_, fun hx ↦ ⟨_, hx, LinearEquiv.symm_apply_apply _ x⟩⟩
   rwa [← hyx, LinearEquiv.coe_toLinearMap, LinearEquiv.apply_symm_apply]
 
-/-- **The pulled-back projection kills the classified kernel of `g ≫ f`.** -/
+/-- *The pulled-back projection kills the classified kernel of $`g \gg f`.* -/
 theorem classifiedKernelι_pullbackClassifiedQuotientπ (h : g ≫ f = f') :
     classifiedKernelι f' hf' ≫ pullbackClassifiedQuotientπ g hπ f hf = 0 :=
   classifiedKernelι_comp_eq_zero_of_app_eq_zero f' hf' _
@@ -210,8 +225,8 @@ theorem classifiedKernelι_pullbackClassifiedQuotientπ (h : g ≫ f = f') :
       (pullbackClassifiedQuotientπ_app_eq_zero_iff g hπ f hf hf' h U.property V.property hVU
         s).2 hs
 
-/-- The morphism from the quotient classified by `g ≫ f` to the pullback along `g` of the quotient
-classified by `f`, induced by the pulled-back projection. -/
+/-- The morphism from the quotient classified by $`g \gg f` to the pullback along {lean}`g` of the
+quotient classified by {lean}`f`, induced by the pulled-back projection. -/
 def classifiedQuotientPullbackHom (h : g ≫ f = f') :
     classifiedQuotient f' hf' ⟶ (Scheme.Modules.pullback g).obj (classifiedQuotient f hf) :=
   classifiedQuotientDesc f' hf' (pullbackClassifiedQuotientπ g hπ f hf)
@@ -230,31 +245,32 @@ instance isIso_classifiedQuotientPullbackHom (h : g ≫ f = f') :
     (fun V ↦ V.val.property) g.iSup_affineOpens_le_preimage_eq_top fun ⟨V, U, hVU⟩ s ↦
       (pullbackClassifiedQuotientπ_app_eq_zero_iff g hπ f hf hf' h U.property V.property hVU s).1
 
-/-- **Base change of classified quotients.** For a morphism `g : Y' ⟶ Y` and `f : Y ⟶ G(k, M)`
-over `Spec R`, the quotient of `π'^* M~` classified by `g ≫ f` is the pullback along `g` of the
-quotient classified by `f`, compatibly with the projections
-(`Module.Grassmannian.classifiedQuotientπ_classifiedQuotientPullbackIso_hom`). -/
+/-- *Base change of classified quotients.* For a morphism $`g : Y' \longrightarrow Y` and
+$`f : Y \longrightarrow G(k, M)` over {lean}`Spec R`, the quotient of $`\pi'^* \widetilde{M}`
+classified by $`g \gg f` is the pullback along {lean}`g` of the quotient classified by {lean}`f`,
+compatibly with the projections
+({forward}`Module.Grassmannian.classifiedQuotientπ_classifiedQuotientPullbackIso_hom`). -/
 def classifiedQuotientPullbackIso (h : g ≫ f = f') :
     classifiedQuotient f' hf' ≅ (Scheme.Modules.pullback g).obj (classifiedQuotient f hf) :=
   asIso (classifiedQuotientPullbackHom g hπ f hf hf' h)
 
-/-- Under the base change isomorphism, the classified projection of `g ≫ f` is the pullback of the
-classified projection of `f`. -/
+/-- Under the base change isomorphism, the classified projection of $`g \gg f` is the pullback of
+the classified projection of {lean}`f`. -/
 @[reassoc (attr := simp)]
 theorem classifiedQuotientπ_classifiedQuotientPullbackIso_hom (h : g ≫ f = f') :
     classifiedQuotientπ f' hf' ≫ (classifiedQuotientPullbackIso g hπ f hf hf' h).hom =
       pullbackClassifiedQuotientπ g hπ f hf :=
   classifiedQuotientπ_classifiedQuotientPullbackHom g hπ f hf hf' h
 
-/-- **The classified quotient is the pullback of the universal quotient.** For `f : Y ⟶ G(k, M)`
-over `Spec R`, the quotient classified by `f` is the pullback along `f` of the universal quotient
-of `G(k, M)`. -/
+/-- *The classified quotient is the pullback of the universal quotient.* For
+$`f : Y \longrightarrow G(k, M)` over {lean}`Spec R`, the quotient classified by {lean}`f` is the
+pullback along {lean}`f` of the universal quotient of $`G(k, M)`. -/
 def classifiedQuotientIsoPullbackSchemeUniversalQuotient :
     classifiedQuotient f hf ≅ (Scheme.Modules.pullback f).obj (schemeUniversalQuotient R M k) :=
   classifiedQuotientPullbackIso f hf (𝟙 _) (Category.id_comp _) hf (Category.comp_id f)
 
 /-- Under the isomorphism with the pullback of the universal quotient, the classified projection of
-`f` is the pullback along `f` of the universal projection. -/
+{lean}`f` is the pullback along {lean}`f` of the universal projection. -/
 @[reassoc (attr := simp)]
 theorem classifiedQuotientπ_classifiedQuotientIsoPullbackSchemeUniversalQuotient_hom :
     classifiedQuotientπ f hf ≫ (classifiedQuotientIsoPullbackSchemeUniversalQuotient f hf).hom =

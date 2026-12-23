@@ -10,39 +10,63 @@ public import Mathlib.AlgebraicGeometry.Morphisms.FormallyUnramified
 public import TauCeti.AlgebraicGeometry.Limits.FiberPower
 public import TauCeti.AlgebraicGeometry.Morphisms.Unramified.Basic
 import TauCeti.AlgebraicGeometry.Pullback.Carrier
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Distinct fibre powers of separated morphisms
 
-For a separated morphism of schemes `f : Y ⟶ X` and a natural number `m`, the *ordered distinct
-`m`-th fibre power* `TauCeti.AlgebraicGeometry.distinctFiberPower f m` is the open subscheme of
-the `m`-fold fibre power `(tensorPow (Over.mk f) m).left` obtained by removing the ranges of all
-partial diagonals `Δ_{i,j}` for `i ≠ j`. For `m = 0` it is `X`, and for `m = 1` it is `Y`.
+For a separated morphism of schemes $`f : Y \longrightarrow X` and a natural number $`m`, the
+*ordered distinct $`m`-th fibre power* {forward}`TauCeti.AlgebraicGeometry.distinctFiberPower` $`f`
+$`m` is the open subscheme of the $`m`-fold fibre power
+{forward_lean (ns := TauCeti.AlgebraicGeometry)}`(tensorPow (Over.mk (T := AlgebraicGeometry.Scheme) f) m).left`
+obtained by removing the ranges of all partial diagonals $`\Delta_{i,j}` for $`i \ne j`. For
+$`m = 0` it is $`X`, and for $`m = 1` it is $`Y`.
 
-When `f` is also locally of finite type and formally unramified, its diagonal is both an open
-immersion and a closed immersion, so each partial diagonal is clopen and `distinctFiberPower.ι f m`
-is a clopen immersion. When `f` is finite and unramified, `distinctFiberPower.toBase f m` and every
-coordinate-selection map `distinctFiberPower.mapEmb f a` (for `a : Fin k ↪ Fin m`) are finite and
-unramified.
+When $`f` is also locally of finite type and formally unramified, its diagonal is both an open
+immersion and a closed immersion, so each partial diagonal is clopen and
+{forward (full := TauCeti.AlgebraicGeometry.distinctFiberPower.ι)}`distinctFiberPower.ι` $`f` $`m`
+is a clopen immersion. When $`f` is finite and unramified,
+{forward (full := TauCeti.AlgebraicGeometry.distinctFiberPower.toBase)}`distinctFiberPower.toBase`
+$`f` $`m` and every coordinate-selection map
+{forward (full := TauCeti.AlgebraicGeometry.distinctFiberPower.mapEmb)}`distinctFiberPower.mapEmb`
+of $`f` and $`a` (for $`a : \operatorname{Fin}(k) \hookrightarrow \operatorname{Fin}(m)`) are finite
+and unramified.
 
-The symmetric group `Equiv.Perm (Fin m)` acts freely on `distinctFiberPower f m` over `X` by
-permuting the factors (`distinctFiberPower.permAction`), and formation of `distinctFiberPower f m`
-commutes with arbitrary base change `g : X' ⟶ X` (`distinctFiberPower.baseChangeIso`).
+The symmetric group {forward_lean}`Equiv.Perm (Fin m)` acts freely on
+{forward (full := TauCeti.AlgebraicGeometry.distinctFiberPower)}`distinctFiberPower` $`f` $`m` over
+$`X` by permuting the factors
+({forward (full := TauCeti.AlgebraicGeometry.distinctFiberPower.permAction)}`distinctFiberPower.permAction`),
+and formation of
+{forward (full := TauCeti.AlgebraicGeometry.distinctFiberPower)}`distinctFiberPower` $`f` $`m`
+commutes with arbitrary base change $`g : X' \longrightarrow X`
+({forward (full := TauCeti.AlgebraicGeometry.distinctFiberPower.baseChangeIso)}`distinctFiberPower.baseChangeIso`).
 
 ## Main definitions
 
-* `TauCeti.AlgebraicGeometry.fiberPowerPairProj`: projection onto a pair of factors `(i, j)`.
-* `TauCeti.AlgebraicGeometry.distinctFiberPowerOpens`: open complement of all partial diagonals.
-* `TauCeti.AlgebraicGeometry.distinctFiberPower`: the scheme of ordered distinct `m`-tuples over
-  `X`, with `ι`, `toBase`, `proj`, `lift`, `zeroIso`, and `oneIso`.
-* `TauCeti.AlgebraicGeometry.distinctFiberPower.mapEmb`, `forgetLast`, `forgetAt`, and
-  `permAction`: contravariant functoriality along injections, forgetful maps, and the free
-  `Equiv.Perm (Fin m)` action.
-* `TauCeti.AlgebraicGeometry.distinctFiberPower.baseChangeIso`: arbitrary base change.
+* {forward}`TauCeti.AlgebraicGeometry.fiberPowerPairProj`: projection onto a pair of factors
+  $`(i, j)`.
+* {forward}`TauCeti.AlgebraicGeometry.distinctFiberPowerOpens`: open complement of all partial
+  diagonals.
+* {forward}`TauCeti.AlgebraicGeometry.distinctFiberPower`: the scheme of ordered distinct
+  $`m`-tuples over $`X`, with {forward (full := TauCeti.AlgebraicGeometry.distinctFiberPower.ι)}`ι`,
+  {forward (full := TauCeti.AlgebraicGeometry.distinctFiberPower.toBase)}`toBase`,
+  {forward (full := TauCeti.AlgebraicGeometry.distinctFiberPower.proj)}`proj`,
+  {forward (full := TauCeti.AlgebraicGeometry.distinctFiberPower.lift)}`lift`,
+  {forward (full := TauCeti.AlgebraicGeometry.distinctFiberPower.zeroIso)}`zeroIso`, and
+  {forward (full := TauCeti.AlgebraicGeometry.distinctFiberPower.oneIso)}`oneIso`.
+* {forward}`TauCeti.AlgebraicGeometry.distinctFiberPower.mapEmb`,
+  {forward (full := TauCeti.AlgebraicGeometry.distinctFiberPower.forgetLast)}`forgetLast`,
+  {forward (full := TauCeti.AlgebraicGeometry.distinctFiberPower.forgetAt)}`forgetAt`, and
+  {forward (full := TauCeti.AlgebraicGeometry.distinctFiberPower.permAction)}`permAction`:
+  contravariant functoriality along injections, forgetful maps, and the free
+  {forward_lean}`Equiv.Perm (Fin m)` action.
+* {forward}`TauCeti.AlgebraicGeometry.distinctFiberPower.baseChangeIso`: arbitrary base change.
 
 ## References
 
-* P. Deligne, *Théorie de Hodge II*, Publ. Math. IHÉS 40 (1971), (3.1.4).
+* P. Deligne, _Théorie de Hodge II_, Publ. Math. IHÉS 40 (1971), (3.1.4).
 -/
 
 public section
@@ -55,18 +79,19 @@ universe u
 
 variable {Y X : Scheme.{u}} (f : Y ⟶ X)
 
-/-- Projection of the `m`-fold fibre power of `f : Y ⟶ X` onto its `(i, j)` pair of factors. -/
+/-- Projection of the {lean}`m`-fold fibre power of $`f : Y \longrightarrow X` onto its $`(i, j)`
+pair of factors. -/
 noncomputable def fiberPowerPairProj (m : ℕ) (i j : Fin m) :
     (tensorPow (Over.mk f) m).left ⟶ pullback f f :=
   pullback.lift (tensorPow.π (Over.mk f) m i).left (tensorPow.π (Over.mk f) m j).left
     ((Over.w (tensorPow.π (Over.mk f) m i)).trans (Over.w (tensorPow.π (Over.mk f) m j)).symm)
 
-/-- The first component of `fiberPowerPairProj` is the `i`-th coordinate projection. -/
+/-- The first component of {name}`fiberPowerPairProj` is the {lean}`i`-th coordinate projection. -/
 @[reassoc (attr := simp)] theorem fiberPowerPairProj_fst (m : ℕ) (i j : Fin m) :
     fiberPowerPairProj f m i j ≫ pullback.fst f f = (tensorPow.π (Over.mk f) m i).left :=
   pullback.lift_fst _ _ _
 
-/-- The second component of `fiberPowerPairProj` is the `j`-th coordinate projection. -/
+/-- The second component of {name}`fiberPowerPairProj` is the {lean}`j`-th coordinate projection. -/
 @[reassoc (attr := simp)] theorem fiberPowerPairProj_snd (m : ℕ) (i j : Fin m) :
     fiberPowerPairProj f m i j ≫ pullback.snd f f = (tensorPow.π (Over.mk f) m j).left :=
   pullback.lift_snd _ _ _
@@ -75,8 +100,8 @@ section DistinctOpens
 
 variable [IsSeparated f]
 
-/-- Open subscheme of the `m`-fold fibre power of `f` obtained by removing all partial diagonals
-`Δ_{i,j}` for `i ≠ j`. -/
+/-- Open subscheme of the {lean}`m`-fold fibre power of {lean}`f` obtained by removing all partial
+diagonals $`\Delta_{i,j}` for $`i \ne j`. -/
 noncomputable def distinctFiberPowerOpens (m : ℕ) : (tensorPow (Over.mk f) m).left.Opens :=
   ⟨⋂ (i : Fin m) (j : Fin m) (_ : i ≠ j),
       (fiberPowerPairProj f m i j ⁻¹' Set.range (pullback.diagonal f))ᶜ,
@@ -85,25 +110,27 @@ noncomputable def distinctFiberPowerOpens (m : ℕ) : (tensorPow (Over.mk f) m).
         ((pullback.diagonal f).isClosedEmbedding.isClosed_range.preimage
           (fiberPowerPairProj f m i j).continuous).isOpen_compl⟩
 
-/-- Underlying set of `distinctFiberPowerOpens f m`: the complement of all partial diagonals. -/
+/-- Underlying set of {lean}`distinctFiberPowerOpens f m`: the complement of all partial diagonals.
+-/
 @[simp] theorem coe_distinctFiberPowerOpens (m : ℕ) :
     (distinctFiberPowerOpens f m : Set (tensorPow (Over.mk f) m).left) =
       ⋂ (i : Fin m) (j : Fin m) (_ : i ≠ j),
         (fiberPowerPairProj f m i j ⁻¹' Set.range (pullback.diagonal f))ᶜ := (rfl)
 
-/-- A point lies in `distinctFiberPowerOpens f m` iff no distinct pair maps to the diagonal. -/
+/-- A point lies in {lean}`distinctFiberPowerOpens f m` iff no distinct pair maps to the diagonal.
+-/
 @[simp] theorem mem_distinctFiberPowerOpens_iff (m : ℕ) (x : (tensorPow (Over.mk f) m).left) :
     x ∈ distinctFiberPowerOpens f m ↔
       ∀ i j : Fin m, i ≠ j → fiberPowerPairProj f m i j x ∉ Set.range (pullback.diagonal f) := by
   rw [← SetLike.mem_coe, coe_distinctFiberPowerOpens]
   simp only [Set.mem_iInter, Set.mem_compl_iff, Set.mem_preimage]
 
-/-- In degree `0` there are no partial diagonals, so the distinct locus is the whole scheme. -/
+/-- In degree $`0` there are no partial diagonals, so the distinct locus is the whole scheme. -/
 @[simp] theorem distinctFiberPowerOpens_zero : distinctFiberPowerOpens f 0 = ⊤ :=
   SetLike.ext fun x ↦ (mem_distinctFiberPowerOpens_iff f 0 x).trans
     ⟨fun _ ↦ trivial, fun _ i ↦ Fin.elim0 i⟩
 
-/-- In degree `1` there are no distinct index pairs, so the distinct locus is the whole scheme. -/
+/-- In degree $`1` there are no distinct index pairs, so the distinct locus is the whole scheme. -/
 @[simp] theorem distinctFiberPowerOpens_one : distinctFiberPowerOpens f 1 = ⊤ :=
   SetLike.ext fun x ↦ (mem_distinctFiberPowerOpens_iff f 1 x).trans
     ⟨fun _ ↦ trivial, fun _ i j hij ↦ absurd (Subsingleton.elim i j) hij⟩
@@ -123,8 +150,8 @@ theorem isClopen_distinctFiberPowerOpens [FormallyUnramified f] [LocallyOfFinite
 
 end DistinctOpens
 
-/-- The scheme of ordered distinct `m`-tuples of `f : Y ⟶ X`: the open complement of all partial
-diagonals in the `m`-fold fibre power of `f`. -/
+/-- The scheme of ordered distinct {lean}`m`-tuples of $`f : Y \longrightarrow X`: the open
+complement of all partial diagonals in the {lean}`m`-fold fibre power of {lean}`f`. -/
 noncomputable def distinctFiberPower [IsSeparated f] (m : ℕ) : Scheme.{u} :=
   (distinctFiberPowerOpens f m).toScheme
 
@@ -132,34 +159,35 @@ namespace distinctFiberPower
 
 variable [IsSeparated f]
 
-/-- The open immersion of `distinctFiberPower f m` into the `m`-fold fibre power of `f`. -/
+/-- The open immersion of {lean}`distinctFiberPower f m` into the {lean}`m`-fold fibre power of
+{lean}`f`. -/
 noncomputable def ι (m : ℕ) : distinctFiberPower f m ⟶ (tensorPow (Over.mk f) m).left :=
   (distinctFiberPowerOpens f m).ι
 
 instance isOpenImmersion_ι (m : ℕ) : IsOpenImmersion (ι f m) :=
   inferInstanceAs (IsOpenImmersion (distinctFiberPowerOpens f m).ι)
 
-/-- The canonical morphism from `distinctFiberPower f m` to the base `X`. -/
+/-- The canonical morphism from {lean}`distinctFiberPower f m` to the base {lean}`X`. -/
 noncomputable def toBase (m : ℕ) : distinctFiberPower f m ⟶ X :=
   ι f m ≫ (tensorPow (Over.mk f) m).hom
 
-/-- Unfolding lemma for `distinctFiberPower.toBase`. -/
+/-- Unfolding lemma for {name}`distinctFiberPower.toBase`. -/
 lemma toBase_def (m : ℕ) : toBase f m = ι f m ≫ (tensorPow (Over.mk f) m).hom := (rfl)
 
-/-- The `i`-th coordinate projection from `distinctFiberPower f m` to `Y`. -/
+/-- The {lean}`i`-th coordinate projection from {lean}`distinctFiberPower f m` to {lean}`Y`. -/
 noncomputable def proj (m : ℕ) (i : Fin m) : distinctFiberPower f m ⟶ Y :=
   ι f m ≫ (tensorPow.π (Over.mk f) m i).left
 
-/-- Unfolding lemma for `distinctFiberPower.proj`. -/
+/-- Unfolding lemma for {name}`distinctFiberPower.proj`. -/
 lemma proj_def (m : ℕ) (i : Fin m) : proj f m i = ι f m ≫ (tensorPow.π (Over.mk f) m i).left :=
   (rfl)
 
-/-- Each coordinate projection lies over `toBase`. -/
+/-- Each coordinate projection lies over {name}`toBase`. -/
 @[reassoc (attr := simp)]
 theorem proj_comp (m : ℕ) (i : Fin m) : proj f m i ≫ f = toBase f m := by
   simp only [proj, toBase, Category.assoc]; congr 1; exact Over.w (tensorPow.π (Over.mk f) m i)
 
-/-- The image of `ι f m` is the open complement of all partial diagonals. -/
+/-- The image of {lean}`ι f m` is the open complement of all partial diagonals. -/
 theorem range_ι (m : ℕ) :
     Set.range (ι f m) = (distinctFiberPowerOpens f m : Set (tensorPow (Over.mk f) m).left) :=
   (distinctFiberPowerOpens f m).range_ι
@@ -171,7 +199,7 @@ instance isClosedImmersion_ι [FormallyUnramified f] [LocallyOfFiniteType f] (m 
 @[simp↓] lemma ι_mem_distinctFiberPowerOpens (m : ℕ) (x : distinctFiberPower f m) :
     ι f m x ∈ distinctFiberPowerOpens f m := x.property
 
-/-- No point of `distinctFiberPower f m` maps to the diagonal under distinct projections. -/
+/-- No point of {lean}`distinctFiberPower f m` maps to the diagonal under distinct projections. -/
 theorem fiberPowerPairProj_notMem_range_diagonal (m : ℕ) (x : distinctFiberPower f m) {i j : Fin m}
     (hij : i ≠ j) :
     fiberPowerPairProj f m i j (ι f m x) ∉ Set.range (pullback.diagonal f) :=
@@ -183,7 +211,7 @@ theorem fiberPowerPairProj_notMem_range_diagonal (m : ℕ) (x : distinctFiberPow
     pullback.lift (proj f m i) (proj f m j) (by rw [proj_comp, proj_comp]) =
       ι f m ≫ fiberPowerPairProj f m i j := by apply pullback.hom_ext <;> simp [proj]
 
-/-- Morphisms into `distinctFiberPower f m` are determined by their base and projections. -/
+/-- Morphisms into {lean}`distinctFiberPower f m` are determined by their base and projections. -/
 theorem hom_ext {T : Scheme.{u}} (m : ℕ) {a b : T ⟶ distinctFiberPower f m}
     (hbase : a ≫ toBase f m = b ≫ toBase f m)
     (hproj : ∀ i : Fin m, a ≫ proj f m i = b ≫ proj f m i) : a = b := by
@@ -193,13 +221,14 @@ theorem hom_ext {T : Scheme.{u}} (m : ℕ) {a b : T ⟶ distinctFiberPower f m}
   · intro i
     simpa only [Category.assoc, ← proj_def] using hproj i
 
-/-- For `m ≥ 1`, morphisms into `distinctFiberPower f m` are determined by their projections. -/
+/-- For $`m \ge 1`, morphisms into {lean}`distinctFiberPower f m` are determined by their
+projections. -/
 theorem hom_ext_of_neZero {T : Scheme.{u}} (m : ℕ) [NeZero m] {a b : T ⟶ distinctFiberPower f m}
     (hproj : ∀ i : Fin m, a ≫ proj f m i = b ≫ proj f m i) : a = b :=
   hom_ext f m (by rw [← proj_comp f m 0, ← Category.assoc, hproj 0, Category.assoc]) hproj
 
-/-- Universal property of `distinctFiberPower f m`: lift a tuple over `g₀ : T ⟶ X` whose pairwise
-projections avoid the diagonal of `f`. -/
+/-- Universal property of {lean}`distinctFiberPower f m`: lift a tuple over
+$`g_0 : T \longrightarrow X` whose pairwise projections avoid the diagonal of {lean}`f`. -/
 noncomputable def lift {T : Scheme.{u}} (m : ℕ) (g₀ : T ⟶ X) (g : Fin m → (T ⟶ Y))
     (hg : ∀ i, g i ≫ f = g₀)
     (hdisj : ∀ (t : T) (i j : Fin m), i ≠ j →
@@ -222,20 +251,20 @@ noncomputable def lift {T : Scheme.{u}} (m : ℕ) (g₀ : T ⟶ X) (g : Fin m �
           tensorPow.lift_left_comp_π_left m g' j
     rw [← Scheme.Hom.comp_apply, hp]; exact hdisj t i j hij
 
-/-- The lift to `distinctFiberPower f m` followed by `ι` recovers the tuple lift. -/
+/-- The lift to {lean}`distinctFiberPower f m` followed by {name}`ι` recovers the tuple lift. -/
 @[reassoc (attr := simp)] theorem lift_ι {T : Scheme.{u}} (m : ℕ) (g₀ : T ⟶ X)
     (g : Fin m → (T ⟶ Y)) (hg : ∀ i, g i ≫ f = g₀) (hdisj) :
     lift f m g₀ g hg hdisj ≫ ι f m = (tensorPow.lift m (X := Over.mk f) (T := Over.mk g₀)
       fun i ↦ Over.homMk (g i) (hg i)).left := IsOpenImmersion.lift_fac _ _ _
 
-/-- The lift to `distinctFiberPower f m` lies over `g₀`. -/
+/-- The lift to {lean}`distinctFiberPower f m` lies over {lean}`g₀`. -/
 @[reassoc (attr := simp)] theorem lift_toBase {T : Scheme.{u}} (m : ℕ) (g₀ : T ⟶ X)
     (g : Fin m → (T ⟶ Y)) (hg : ∀ i, g i ≫ f = g₀) (hdisj) :
     lift f m g₀ g hg hdisj ≫ toBase f m = g₀ := by
   rw [toBase, lift_ι_assoc]
   exact Over.w (tensorPow.lift m (X := Over.mk f) (T := Over.mk g₀) fun i ↦ Over.homMk (g i) (hg i))
 
-/-- Projecting a lift to the `i`-th coordinate recovers `g i`. -/
+/-- Projecting a lift to the {lean}`i`-th coordinate recovers {lean}`g i`. -/
 @[reassoc (attr := simp)] theorem lift_proj {T : Scheme.{u}} (m : ℕ) (g₀ : T ⟶ X)
     (g : Fin m → (T ⟶ Y)) (hg : ∀ i, g i ≫ f = g₀) (hdisj) (i : Fin m) :
     lift f m g₀ g hg hdisj ≫ proj f m i = g i := by
@@ -244,17 +273,17 @@ noncomputable def lift {T : Scheme.{u}} (m : ℕ) (g₀ : T ⟶ X) (g : Fin m �
     (tensorPow.lift_left_comp_π_left m (X := Over.mk f) (T := Over.mk g₀)
       (fun i ↦ Over.homMk (g i) (hg i)) i)
 
-/-- The `0`-th distinct fibre power is canonically isomorphic to the base `X`. -/
+/-- The $`0`-th distinct fibre power is canonically isomorphic to the base {lean}`X`. -/
 noncomputable def zeroIso : distinctFiberPower f 0 ≅ X where
   hom := toBase f 0
   inv := lift f 0 (𝟙 X) Fin.elim0 (fun i ↦ Fin.elim0 i) (fun _ i ↦ Fin.elim0 i)
   hom_inv_id := hom_ext f 0 (by simp) (fun i ↦ Fin.elim0 i)
   inv_hom_id := lift_toBase f 0 (𝟙 X) Fin.elim0 (fun i ↦ Fin.elim0 i) _
 
-/-- The forward map of `zeroIso` is `toBase f 0`. -/
+/-- The forward map of {name}`zeroIso` is {lean}`toBase f 0`. -/
 @[simp] theorem zeroIso_hom : (zeroIso f).hom = toBase f 0 := (rfl)
 
-/-- The `1`-st distinct fibre power is canonically isomorphic to `Y`. -/
+/-- The $`1`-st distinct fibre power is canonically isomorphic to {lean}`Y`. -/
 noncomputable def oneIso : distinctFiberPower f 1 ≅ Y where
   hom := proj f 1 0
   inv := lift f 1 f (fun _ ↦ 𝟙 Y) (fun _ ↦ Category.id_comp f)
@@ -263,25 +292,26 @@ noncomputable def oneIso : distinctFiberPower f 1 ≅ Y where
     rw [Subsingleton.elim i 0, Category.assoc, lift_proj, Category.comp_id, Category.id_comp]
   inv_hom_id := lift_proj f 1 f (fun _ ↦ 𝟙 Y) _ _ 0
 
-/-- The forward map of `oneIso` is the unique coordinate projection `proj f 1 0`. -/
+/-- The forward map of {name}`oneIso` is the unique coordinate projection {lean}`proj f 1 0`. -/
 @[simp] theorem oneIso_hom : (oneIso f).hom = proj f 1 0 := (rfl)
 
-/-- Contravariant functoriality of `distinctFiberPower` along an injection `a : Fin k ↪ Fin m`. -/
+/-- Contravariant functoriality of {name}`distinctFiberPower` along an injection
+{lean}`a : Fin k ↪ Fin m`. -/
 noncomputable def mapEmb {k m : ℕ} (a : Fin k ↪ Fin m) :
     distinctFiberPower f m ⟶ distinctFiberPower f k :=
   lift f k (toBase f m) (fun i ↦ proj f m (a i)) (fun i ↦ proj_comp f m (a i)) fun t i j hij ↦ by
     rw [lift_proj_pair_eq, Scheme.Hom.comp_apply]
     exact fiberPowerPairProj_notMem_range_diagonal f m t (a.injective.ne hij)
 
-/-- The `i`-th coordinate of `mapEmb f a` is `proj f m (a i)`. -/
+/-- The {lean}`i`-th coordinate of {lean}`mapEmb f a` is {lean}`proj f m (a i)`. -/
 @[reassoc (attr := simp)] theorem mapEmb_proj {k m : ℕ} (a : Fin k ↪ Fin m) (i : Fin k) :
     mapEmb f a ≫ proj f k i = proj f m (a i) := lift_proj _ _ _ _ _ _ _
 
-/-- `mapEmb f a` lies over the base `X`. -/
+/-- {lean}`mapEmb f a` lies over the base {lean}`X`. -/
 @[reassoc (attr := simp)] theorem mapEmb_toBase {k m : ℕ} (a : Fin k ↪ Fin m) :
     mapEmb f a ≫ toBase f k = toBase f m := lift_toBase _ _ _ _ _ _
 
-/-- `mapEmb f a` commutes with `ι` and coordinate selection on fibre powers. -/
+/-- {lean}`mapEmb f a` commutes with {name}`ι` and coordinate selection on fibre powers. -/
 @[reassoc (attr := simp)]
 theorem mapEmb_ι {k m : ℕ} (a : Fin k ↪ Fin m) :
     mapEmb f a ≫ ι f k =
@@ -297,19 +327,21 @@ theorem mapEmb_ι {k m : ℕ} (a : Fin k ↪ Fin m) :
         (fun j ↦ tensorPow.π (Over.mk f) m (a j)) i
     rw [Category.assoc, Category.assoc, hr, ← proj_def, ← proj_def, mapEmb_proj]
 
-/-- The identity embedding induces the identity morphism on `distinctFiberPower`. -/
+/-- The identity embedding induces the identity morphism on {name}`distinctFiberPower`. -/
 @[simp] theorem mapEmb_refl (m : ℕ) : mapEmb f (Function.Embedding.refl (Fin m)) = 𝟙 _ :=
   hom_ext f m (by simp) (by simp)
 
-/-- Composition of embeddings corresponds contravariantly to composition of `mapEmb`. -/
+/-- Composition of embeddings corresponds contravariantly to composition of {name}`mapEmb`. -/
 @[reassoc (attr := simp)] theorem mapEmb_trans {j k m : ℕ} (a : Fin j ↪ Fin k) (b : Fin k ↪ Fin m) :
     mapEmb f b ≫ mapEmb f a = mapEmb f (a.trans b) := hom_ext f j (by simp) (by simp)
 
-/-- Forgetting the last branch maps `distinctFiberPower f (m + 1)` to `distinctFiberPower f m`. -/
+/-- Forgetting the last branch maps {lean}`distinctFiberPower f (m + 1)` to
+{lean}`distinctFiberPower f m`. -/
 noncomputable def forgetLast (m : ℕ) : distinctFiberPower f (m + 1) ⟶ distinctFiberPower f m :=
   mapEmb f Fin.castSuccEmb
 
-/-- Forgetting the `i`-th branch maps `distinctFiberPower f (m + 1)` to `distinctFiberPower f m`. -/
+/-- Forgetting the {lean}`i`-th branch maps {lean}`distinctFiberPower f (m + 1)` to
+{lean}`distinctFiberPower f m`. -/
 noncomputable def forgetAt {m : ℕ} (i : Fin (m + 1)) :
     distinctFiberPower f (m + 1) ⟶ distinctFiberPower f m := mapEmb f (Fin.succAboveEmb i)
 
@@ -336,7 +368,8 @@ theorem forgetAt_def {m : ℕ} (i : Fin (m + 1)) :
 @[reassoc (attr := simp)] theorem forgetAt_toBase {m : ℕ} (i : Fin (m + 1)) :
     forgetAt f i ≫ toBase f m = toBase f (m + 1) := mapEmb_toBase f _
 
-/-- For `m = 0`, forgetting the last branch recovers `f : Y ⟶ X` via `zeroIso` and `oneIso`. -/
+/-- For $`m = 0`, forgetting the last branch recovers $`f : Y \longrightarrow X` via {name}`zeroIso`
+and {name}`oneIso`. -/
 @[reassoc]
 theorem forgetLast_zero_comp_zeroIso_hom :
     forgetLast f 0 ≫ (zeroIso f).hom = (oneIso f).hom ≫ f := by simp [forgetLast]
@@ -354,7 +387,8 @@ private lemma mapEmb_perm_one (m : ℕ) :
     mapEmb f (1 : Equiv.Perm (Fin m)).toEmbedding = 𝟙 _ :=
   mapEmb_refl f m
 
-/-- The permutation action of `Equiv.Perm (Fin m)` on `distinctFiberPower f m` over `X`. -/
+/-- The permutation action of {lean}`Equiv.Perm (Fin m)` on {lean}`distinctFiberPower f m` over
+{lean}`X`. -/
 noncomputable def permAction (m : ℕ) : Equiv.Perm (Fin m) →* Aut (distinctFiberPower f m) where
   toFun σ := Aut.of
     { hom := mapEmb f σ⁻¹.toEmbedding
@@ -368,22 +402,22 @@ noncomputable def permAction (m : ℕ) : Equiv.Perm (Fin m) →* Aut (distinctFi
     apply Aut.ext; apply Iso.ext
     simp only [Aut.mul_asIso, Iso.trans_hom, mapEmb_perm_mul, mul_inv_rev]
 
-/-- The underlying morphism of `permAction f m σ` is `mapEmb f σ⁻¹.toEmbedding`. -/
+/-- The underlying morphism of {lean}`permAction f m σ` is {lean}`mapEmb f σ⁻¹.toEmbedding`. -/
 @[simp] theorem permAction_asIso_hom (m : ℕ) (σ : Equiv.Perm (Fin m)) :
     (permAction f m σ).asIso.hom = mapEmb f σ⁻¹.toEmbedding := (rfl)
 
-/-- Permutations preserve the structure morphism to `X`. -/
+/-- Permutations preserve the structure morphism to {lean}`X`. -/
 @[reassoc] theorem permAction_comp_toBase (m : ℕ) (σ : Equiv.Perm (Fin m)) :
     (permAction f m σ).asIso.hom ≫ toBase f m = toBase f m := by simp [permAction_asIso_hom]
 
-/-- The permutation action commutes with `ι` and `tensorPowPermAction`. -/
+/-- The permutation action commutes with {name}`ι` and {name}`tensorPowPermAction`. -/
 @[reassoc] theorem permAction_comp_ι (m : ℕ) (σ : Equiv.Perm (Fin m)) :
     (permAction f m σ).asIso.hom ≫ ι f m = ι f m ≫ (tensorPowPermAction f m σ).asIso.hom := by
   rw [permAction_asIso_hom, mapEmb_ι, tensorPowPermAction_asIso_hom]
   congr 2; exact tensorPow.hom_ext m _ _ fun i ↦ by simp
 
-/-- **Freeness of the permutation action.** If a nontrivial permutation fixes a morphism
-`g : T ⟶ distinctFiberPower f m`, then `T` is empty. -/
+/-- *Freeness of the permutation action.* If a nontrivial permutation fixes a morphism
+{lean}`g : T ⟶ distinctFiberPower f m`, then {lean}`T` is empty. -/
 theorem isEmpty_of_comp_permAction_eq {T : Scheme.{u}} (m : ℕ) {σ : Equiv.Perm (Fin m)}
     (hσ : σ ≠ 1) (g : T ⟶ distinctFiberPower f m)
     (hg : g ≫ (permAction f m σ).asIso.hom = g) : IsEmpty T := by
@@ -402,7 +436,7 @@ theorem isEmpty_of_comp_permAction_eq {T : Scheme.{u}} (m : ℕ) {σ : Equiv.Per
   exact fiberPowerPairProj_notMem_range_diagonal f m (g t) hi ⟨(g ≫ proj f m i) t, by
     simpa only [← Scheme.Hom.comp_apply] using congrArg (fun k : T ⟶ pullback f f ↦ k t) hdiag.symm⟩
 
-/-- For every nontrivial permutation `σ`, the fixed-point equalizer is empty. -/
+/-- For every nontrivial permutation {lean}`σ`, the fixed-point equalizer is empty. -/
 theorem isEmpty_equalizer_permAction (m : ℕ) {σ : Equiv.Perm (Fin m)} (hσ : σ ≠ 1) :
     IsEmpty ↑(equalizer (permAction f m σ).asIso.hom (𝟙 _)) :=
   isEmpty_of_comp_permAction_eq f m hσ (equalizer.ι _ _) (by
@@ -412,7 +446,7 @@ section FiniteUnramified
 
 variable [FormallyUnramified f]
 
-/-- For a finite unramified morphism `f`, `distinctFiberPower.toBase f m` is finite. -/
+/-- For a finite unramified morphism {lean}`f`, {lean}`distinctFiberPower.toBase f m` is finite. -/
 instance isFinite_toBase [IsFinite f] (m : ℕ) : IsFinite (toBase f m) :=
   MorphismProperty.comp_mem @IsFinite _ _ (inferInstance : IsFinite (ι f m))
     (tensorPow_hom_of_hom (P := @IsFinite) (X := Over.mk f) (by simpa only [Over.mk_hom]) m)
@@ -423,19 +457,19 @@ instance formallyUnramified_toBase (m : ℕ) : FormallyUnramified (toBase f m) :
     (tensorPow_hom_of_hom (P := @FormallyUnramified) (X := Over.mk f)
       (by simpa only [Over.mk_hom]) m)
 
-/-- For an unramified morphism `f`, `distinctFiberPower.toBase f m` is unramified. -/
+/-- For an unramified morphism {lean}`f`, {lean}`distinctFiberPower.toBase f m` is unramified. -/
 instance unramified_toBase [LocallyOfFiniteType f] (m : ℕ) : Unramified (toBase f m) where
   toLocallyOfFiniteType := MorphismProperty.comp_mem @LocallyOfFiniteType _ _
     (inferInstance : LocallyOfFiniteType (ι f m))
     (tensorPow_hom_of_hom (P := @LocallyOfFiniteType) (X := Over.mk f)
       (by simpa only [Over.mk_hom]) m)
 
-/-- For a finite unramified morphism `f`, every `mapEmb f a` is finite. -/
+/-- For a finite unramified morphism {lean}`f`, every {lean}`mapEmb f a` is finite. -/
 instance isFinite_mapEmb [IsFinite f] {k m : ℕ} (a : Fin k ↪ Fin m) : IsFinite (mapEmb f a) :=
   MorphismProperty.of_postcomp (W := @IsFinite) (W' := @IsSeparated) (mapEmb f a) (toBase f k)
     (inferInstanceAs (IsSeparated (toBase f k))) (by rw [mapEmb_toBase]; infer_instance)
 
-/-- For an unramified morphism `f`, every `mapEmb f a` is unramified. -/
+/-- For an unramified morphism {lean}`f`, every {lean}`mapEmb f a` is unramified. -/
 instance unramified_mapEmb [LocallyOfFiniteType f] {k m : ℕ} (a : Fin k ↪ Fin m) :
     Unramified (mapEmb f a) :=
   have : Unramified (mapEmb f a ≫ toBase f k) := by rw [mapEmb_toBase]; infer_instance
@@ -482,8 +516,8 @@ private lemma baseChangeIso_inv_disj (m : ℕ) (t : ↑(pullback (toBase f m) g)
   rw [hfac, Scheme.Hom.comp_apply] at hmem'
   exact fiberPowerPairProj_notMem_range_diagonal f m (pullback.fst (toBase f m) g t) hij hmem'
 
-/-- **Base change of distinct fibre powers.** Formation of `distinctFiberPower f m` commutes with
-arbitrary base change `g : X' ⟶ X`. -/
+/-- *Base change of distinct fibre powers.* Formation of {lean}`distinctFiberPower f m` commutes
+with arbitrary base change $`g : X' \longrightarrow X`. -/
 noncomputable def baseChangeIso (m : ℕ) :
     distinctFiberPower (pullback.snd f g) m ≅ pullback (toBase f m) g where
   hom := pullback.lift
@@ -502,12 +536,13 @@ noncomputable def baseChangeIso (m : ℕ) :
     · apply hom_ext f m <;> simp [pullback.condition]
     · simp
 
-/-- The second projection of `baseChangeIso` is the structure map to `X'`. -/
+/-- The second projection of {name}`baseChangeIso` is the structure map to {lean}`X'`. -/
 @[reassoc (attr := simp)] theorem baseChangeIso_hom_snd (m : ℕ) :
     (baseChangeIso f g m).hom ≫ pullback.snd (toBase f m) g = toBase (pullback.snd f g) m :=
   pullback.lift_snd _ _ _
 
-/-- Composing `baseChangeIso` with `pullback.fst` and `proj` yields `proj ≫ pullback.fst`. -/
+/-- Composing {name}`baseChangeIso` with {name}`pullback.fst` and {name}`proj` yields
+{lean}`proj (pullback.snd f g) m i ≫ pullback.fst f g`. -/
 @[reassoc (attr := simp)] theorem baseChangeIso_hom_fst_proj (m : ℕ) (i : Fin m) :
     (baseChangeIso f g m).hom ≫ pullback.fst (toBase f m) g ≫ proj f m i =
       proj (pullback.snd f g) m i ≫ pullback.fst f g := by

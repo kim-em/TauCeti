@@ -13,67 +13,98 @@ public import Mathlib.AlgebraicGeometry.Noetherian
 import TauCeti.AlgebraicGeometry.GroupScheme.BaseChange
 import TauCeti.CategoryTheory.Comma.Over.Pullback
 import TauCeti.RingTheory.Noetherian.ULift
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Diagonalizable group schemes over a base
 
-For a finitely generated abelian group `M` and a scheme `S`, the diagonalizable group scheme
-`D_S(M)` is the spectrum of the group algebra `O_S[M]` over `S`, with `M` written multiplicatively
-in the group algebra. It is defined here as the base change along `S ⟶ Spec ℤ` of the diagonalizable
-group scheme `Spec ℤ[M]` of `TauCeti.DiagonalizableGroup.groupScheme`; for instance `D_S(ℤ)` is
-the spectrum of `O_S[t, t⁻¹]` and `D_S(ℤ/n)` that of `O_S[t]/(tⁿ - 1)`. A homomorphism
-`φ : N →+ M` induces `D(φ) : D_S(M) ⟶ D_S(N)`, contravariantly.
+For a finitely generated abelian group $`M` and a scheme $`S`, the diagonalizable group scheme
+$`D_S(M)` is the spectrum of the group algebra $`O_S[M]` over $`S`, with $`M` written
+multiplicatively in the group algebra. It is defined here as the base change along
+$`S \longrightarrow \operatorname{Spec} \mathbb{Z}` of the diagonalizable group scheme
+$`\operatorname{Spec} \mathbb{Z}[M]` of {name}`TauCeti.DiagonalizableGroup.groupScheme`; for
+instance $`D_S(\mathbb{Z})` is the spectrum of $`O_S[t, t^{-1}]` and $`D_S(\mathbb{Z}/n)` that of
+$`O_S[t]/(t^n - 1)`. A homomorphism $`\varphi : N \to M` induces
+$`D(\varphi) : D_S(M) \longrightarrow D_S(N)`, contravariantly.
 
-The structure morphism of `D_S(M)` is affine, flat and locally of finite presentation, and `D_S(M)`
-is commutative: each property is stable under base change and holds over `Spec ℤ`, where `ℤ[M]` is
-a free `ℤ`-module and a finitely generated algebra over a Noetherian ring. Like every group scheme,
-`D_S(M)` is also surjective over `S`, by `TauCeti.GroupScheme.surjective_hom_of_monObj`. The
-formation of `D_S(M)` commutes with base change, over an affine base `Spec R` it is `Spec R[M]`, and
-so its fibre at a point `s` is `Spec κ(s)[M]`; these identifications are natural in `M`.
+The structure morphism of $`D_S(M)` is affine, flat and locally of finite presentation, and
+$`D_S(M)` is commutative: each property is stable under base change and holds over
+$`\operatorname{Spec} \mathbb{Z}`, where $`\mathbb{Z}[M]` is a free $`\mathbb{Z}`-module and a
+finitely generated algebra over a Noetherian ring. Like every group scheme, $`D_S(M)` is also
+surjective over $`S`, by {name}`TauCeti.GroupScheme.surjective_hom_of_monObj`. The formation of
+$`D_S(M)` commutes with base change, over an affine base $`\operatorname{Spec} R` it is
+$`\operatorname{Spec} R[M]`, and so its fibre at a point $`s` is
+$`\operatorname{Spec} \kappa(s)[M]`; these identifications are natural in $`M`.
 
-When `M` is finite the group algebra has a finite basis, so `D_S(M)` is finite over `S`.
+When $`M` is finite the group algebra has a finite basis, so $`D_S(M)` is finite over $`S`.
 
 ## Main declarations
 
-* `TauCeti.GroupScheme.diagonalizable`: the group scheme `D_S(M)` over `S`.
-* `TauCeti.GroupScheme.diagonalizableMap`: the homomorphism `D_S(M) ⟶ D_S(N)` induced by
-  `N →+ M`, with `diagonalizableMap_id` and `diagonalizableMap_comp`.
-* `TauCeti.GroupScheme.isAffineHom_diagonalizable`, `flat_diagonalizable` and
-  `locallyOfFinitePresentation_diagonalizable`: `D_S(M)` is affine, flat and of finite
-  presentation over `S`; it is commutative by `TauCeti.GroupScheme.isCommMonObj_ofSpecZ`. With
-  `TauCeti.GroupScheme.surjective_hom_of_monObj`, it is faithfully flat over `S`.
-* `TauCeti.GroupScheme.isFinite_diagonalizable`: finiteness for finite `M`.
-* `TauCeti.GroupScheme.diagonalizableFst`: the projection `D_S(M) ⟶ D_ℤ(M)`, with the
-  extensionality lemma `diagonalizable_hom_ext`.
-* `TauCeti.GroupScheme.diagonalizableBaseChangeIso`: the base change of `D_S(M)` along
-  `S' ⟶ S` is `D_{S'}(M)`.
-* `TauCeti.GroupScheme.diagonalizableToPullback M f`: the isomorphism of `D_{S'}(M)` with
-  `D_S(M) ×_S S'`, with `diagonalizableToPullback_fst` and `diagonalizableToPullback_snd`.
-* `TauCeti.GroupScheme.diagonalizableBaseChangeMap M f`: the morphism `D_{S'}(M) ⟶ D_S(M)` over
-  `f : S' ⟶ S`, with `isPullback_diagonalizableBaseChangeMap`, its compatibility with the group
-  laws (`mul_left_diagonalizableBaseChangeMap`, `one_left_diagonalizableBaseChangeMap`), with the
-  projections to `D_ℤ(M)` (`diagonalizableBaseChangeMap_diagonalizableFst`) and with the
-  homomorphisms `D(φ)` (`diagonalizableMap_left_diagonalizableBaseChangeMap`), and its
-  functoriality (`diagonalizableBaseChangeMap_id`, `diagonalizableBaseChangeMap_comp`).
-* `TauCeti.GroupScheme.diagonalizableSpecIso`: `D_{Spec R}(M)` is
-  `TauCeti.DiagonalizableGroup.groupScheme R M`, the spectrum of `R[M]`.
-* `TauCeti.GroupScheme.diagonalizableFiberIso`: the fibre of `D_S(M)` at `s` is the spectrum of
-  `κ(s)[M]`.
+* {forward}`TauCeti.GroupScheme.diagonalizable`: the group scheme $`D_S(M)` over $`S`.
+* {forward}`TauCeti.GroupScheme.diagonalizableMap`: the homomorphism
+  $`D_S(M) \longrightarrow D_S(N)` induced by an additive homomorphism from $`N` to $`M`, with
+  {forward (full := TauCeti.GroupScheme.diagonalizableMap_id)}`diagonalizableMap_id` and
+  {forward (full := TauCeti.GroupScheme.diagonalizableMap_comp)}`diagonalizableMap_comp`.
+* {forward}`TauCeti.GroupScheme.isAffineHom_diagonalizable`,
+  {forward (full := TauCeti.GroupScheme.flat_diagonalizable)}`flat_diagonalizable` and
+  {forward (full := TauCeti.GroupScheme.locallyOfFinitePresentation_diagonalizable)}`locallyOfFinitePresentation_diagonalizable`:
+  $`D_S(M)` is affine, flat and of finite presentation over $`S`; it is commutative by
+  {name}`TauCeti.GroupScheme.isCommMonObj_ofSpecZ`. With
+  {name}`TauCeti.GroupScheme.surjective_hom_of_monObj`, it is faithfully flat over $`S`.
+* {forward}`TauCeti.GroupScheme.isFinite_diagonalizable`: finiteness for finite $`M`.
+* {forward}`TauCeti.GroupScheme.diagonalizableFst`: the projection
+  $`D_S(M) \longrightarrow D_{\mathbb{Z}}(M)`, with the extensionality lemma
+  {forward (full := TauCeti.GroupScheme.diagonalizable_hom_ext)}`diagonalizable_hom_ext`.
+* {forward}`TauCeti.GroupScheme.diagonalizableBaseChangeIso`: the base change of $`D_S(M)` along
+  $`S' \longrightarrow S` is $`D_{S'}(M)`.
+* {forward}`TauCeti.GroupScheme.diagonalizableToPullback` applied to $`M` and $`f`: the isomorphism
+  of $`D_{S'}(M)` with $`D_S(M) \times_S S'`, with
+  {forward (full := TauCeti.GroupScheme.diagonalizableToPullback_fst)}`diagonalizableToPullback_fst`
+  and
+  {forward (full := TauCeti.GroupScheme.diagonalizableToPullback_snd)}`diagonalizableToPullback_snd`.
+* {forward}`TauCeti.GroupScheme.diagonalizableBaseChangeMap` applied to $`M` and $`f`: the morphism
+  $`D_{S'}(M) \longrightarrow D_S(M)` over $`f : S' \longrightarrow S`, with
+  {forward (full := TauCeti.GroupScheme.isPullback_diagonalizableBaseChangeMap)}`isPullback_diagonalizableBaseChangeMap`,
+  its compatibility with the group laws
+  ({forward (full := TauCeti.GroupScheme.mul_left_diagonalizableBaseChangeMap)}`mul_left_diagonalizableBaseChangeMap`,
+  {forward (full := TauCeti.GroupScheme.one_left_diagonalizableBaseChangeMap)}`one_left_diagonalizableBaseChangeMap`),
+  with the projections to $`D_{\mathbb{Z}}(M)`
+  ({forward (full := TauCeti.GroupScheme.diagonalizableBaseChangeMap_diagonalizableFst)}`diagonalizableBaseChangeMap_diagonalizableFst`)
+  and with the homomorphisms $`D(\varphi)`
+  ({forward (full := TauCeti.GroupScheme.diagonalizableMap_left_diagonalizableBaseChangeMap)}`diagonalizableMap_left_diagonalizableBaseChangeMap`),
+  and its functoriality
+  ({forward (full := TauCeti.GroupScheme.diagonalizableBaseChangeMap_id)}`diagonalizableBaseChangeMap_id`,
+  {forward (full := TauCeti.GroupScheme.diagonalizableBaseChangeMap_comp)}`diagonalizableBaseChangeMap_comp`).
+* {forward}`TauCeti.GroupScheme.diagonalizableSpecIso`: $`D_{\operatorname{Spec} R}(M)` is
+  {name}`TauCeti.DiagonalizableGroup.groupScheme` applied to $`R` and $`M`, the spectrum of $`R[M]`.
+* {forward}`TauCeti.GroupScheme.diagonalizableFiberIso`: the fibre of $`D_S(M)` at $`s` is the
+  spectrum of $`\kappa(s)[M]`.
 
 ## Implementation notes
 
-The base change `(Over.pullback f).mapGrp.obj (diagonalizable S M)` agrees with
-`pullback (diagonalizable S M).X.hom f` only at default transparency, since `Functor.mapGrp` is not
-reducible, and likewise `(diagonalizable S M).X.left` agrees with the fibre product
-`D_ℤ(M) ×_{Spec ℤ} S` only at default transparency. So `rw` and `simp` cannot rewrite composites
-that pass between the two forms. `diagonalizableToPullback` and `diagonalizableFst` are therefore
-stated with their sources and targets written out, and the facts about
-`diagonalizableBaseChangeIso` are restated through `diagonalizableToPullback` once, with `change`.
+The base change
+{forward_lean (ns := TauCeti.GroupScheme)}`(CategoryTheory.Over.pullback f).mapGrp.obj (diagonalizable S M)`
+agrees with the fibre product
+{name}`CategoryTheory.Limits.pullback` of the structure morphism of
+{forward}`TauCeti.GroupScheme.diagonalizable` $`S` $`M` and $`f` only at default transparency, since
+{name (full := CategoryTheory.Functor.mapGrp)}`Functor.mapGrp` is not reducible, and likewise the
+underlying scheme of {forward}`TauCeti.GroupScheme.diagonalizable` $`S` $`M` agrees with the fibre
+product $`D_{\mathbb{Z}}(M) \times_{\operatorname{Spec} \mathbb{Z}} S` only at default transparency.
+So {tactic}`rw` and {tactic}`simp` cannot rewrite composites that pass between the two forms.
+{forward (full := TauCeti.GroupScheme.diagonalizableToPullback)}`diagonalizableToPullback` and
+{forward (full := TauCeti.GroupScheme.diagonalizableFst)}`diagonalizableFst` are therefore stated
+with their sources and targets written out, and the facts about
+{forward (full := TauCeti.GroupScheme.diagonalizableBaseChangeIso)}`diagonalizableBaseChangeIso` are
+restated through
+{forward (full := TauCeti.GroupScheme.diagonalizableToPullback)}`diagonalizableToPullback` once,
+with {tactic}`change`.
 
 ## References
 
-* M. Demazure, A. Grothendieck et al., *Schémas en groupes* (SGA 3), Exp. VIII, 1.1 and 2.1:
-  the definition of `D_S(M)`, its base change and its affineness, flatness and finite
+* M. Demazure, A. Grothendieck et al., _Schémas en groupes_ (SGA 3), Exp. VIII, 1.1 and 2.1:
+  the definition of $`D_S(M)`, its base change and its affineness, flatness and finite
   presentation.
 -/
 
@@ -89,24 +120,28 @@ universe u
 variable (S : Scheme.{u}) (M N P : Type u) [AddCommGroup M] [AddGroup.FG M]
   [AddCommGroup N] [AddGroup.FG N] [AddCommGroup P] [AddGroup.FG P]
 
-/-- The diagonalizable group scheme `D_S(M)` of a finitely generated abelian group `M`: the base
-change along `S ⟶ Spec ℤ` of `Spec ℤ[M]`, where `M` is written multiplicatively in the group
-algebra. It is a reducible abbreviation so that the base-change API of `Over.pullback` applies to
-it directly. -/
+/-- The diagonalizable group scheme $`D_S(M)` of a finitely generated abelian group {lean}`M`: the
+base change along $`S \longrightarrow \operatorname{Spec} \mathbb{Z}` of
+$`\operatorname{Spec} \mathbb{Z}[M]`, where {lean}`M` is written multiplicatively in the group
+algebra. It is a reducible abbreviation so that the base-change API of {name}`Over.pullback` applies
+to it directly. -/
 noncomputable abbrev diagonalizable : Grp (Over S) :=
   (Over.pullback (specULiftZIsTerminal.from S)).mapGrp.obj
     (DiagonalizableGroup.groupScheme (ULift.{u} ℤ) (FGCommGrpCat.of (Multiplicative M)))
 
 variable {M N P} in
-/-- The homomorphism `D(φ) : D_S(M) ⟶ D_S(N)` induced by `φ : N →+ M`: the base change of the
-homomorphism of `Spec ℤ[M] ⟶ Spec ℤ[N]` induced by `φ` on group algebras. -/
+/-- The homomorphism $`D(\varphi) : D_S(M) \longrightarrow D_S(N)` induced by {lean}`φ : N →+ M`:
+the base change of the homomorphism of
+$`\operatorname{Spec} \mathbb{Z}[M] \longrightarrow \operatorname{Spec} \mathbb{Z}[N]` induced by
+{lean}`φ` on group algebras. -/
 noncomputable def diagonalizableMap (φ : N →+ M) : diagonalizable S M ⟶ diagonalizable S N :=
   (Over.pullback (specULiftZIsTerminal.from S)).mapGrp.map
     (DiagonalizableGroup.groupSchemeMap (ULift.{u} ℤ)
       (FGCommGrpCat.ofHom (AddMonoidHom.toMultiplicative φ)))
 
 variable {M N P} in
-/-- `diagonalizableMap` is the base change of the corresponding morphism over `Spec ℤ`. -/
+/-- {name}`diagonalizableMap` is the base change of the corresponding morphism over
+$`\operatorname{Spec} \mathbb{Z}`. -/
 theorem diagonalizableMap_def (φ : N →+ M) :
     diagonalizableMap S φ =
       (Over.pullback (specULiftZIsTerminal.from S)).mapGrp.map
@@ -114,7 +149,7 @@ theorem diagonalizableMap_def (φ : N →+ M) :
           (FGCommGrpCat.ofHom (AddMonoidHom.toMultiplicative φ))) :=
   (rfl)
 
-/-- The identity of `M` induces the identity of `D_S(M)`. -/
+/-- The identity of {lean}`M` induces the identity of $`D_S(M)`. -/
 @[simp]
 theorem diagonalizableMap_id : diagonalizableMap S (AddMonoidHom.id M) = 𝟙 _ := by
   have : FGCommGrpCat.ofHom (AddMonoidHom.toMultiplicative (AddMonoidHom.id M)) = 𝟙 _ :=
@@ -123,7 +158,8 @@ theorem diagonalizableMap_id : diagonalizableMap S (AddMonoidHom.id M) = 𝟙 _ 
     CategoryTheory.Functor.map_id]
 
 variable {M N P} in
-/-- `D(φ ∘ ψ) = D(φ) ≫ D(ψ)`: the assignment `φ ↦ D(φ)` is contravariant. -/
+/-- $`D(\varphi \circ \psi) = D(\varphi) \gg D(\psi)`: the assignment $`\varphi \mapsto D(\varphi)`
+is contravariant. -/
 @[simp]
 theorem diagonalizableMap_comp (φ : N →+ M) (ψ : P →+ N) :
     diagonalizableMap S (φ.comp ψ) = diagonalizableMap S φ ≫ diagonalizableMap S ψ := by
@@ -134,7 +170,7 @@ theorem diagonalizableMap_comp (φ : N →+ M) (ψ : P →+ N) :
   rw [diagonalizableMap_def, diagonalizableMap_def, diagonalizableMap_def, this,
     DiagonalizableGroup.groupSchemeMap_comp, CategoryTheory.Functor.map_comp]
 
-/-- `D_S(M)` is affine over `S`. -/
+/-- $`D_S(M)` is affine over {lean}`S`. -/
 instance isAffineHom_diagonalizable : IsAffineHom (diagonalizable S M).X.hom :=
   ofSpecZ_X_hom_of_isStableUnderBaseChange (P := @IsAffineHom) S <| by
     rw [DiagonalizableGroup.groupScheme_def,
@@ -148,29 +184,30 @@ instance isFinite_diagonalizable (A : Type u) [AddCommGroup A] [Finite A] :
     rw [DiagonalizableGroup.groupScheme_def, ← moduleFinite_iff_isFinite_hopfSpec]
     infer_instance
 
-/-- `D_S(M)` is flat over `S`, since `ℤ[M]` is a free `ℤ`-module. -/
+/-- $`D_S(M)` is flat over {lean}`S`, since $`\mathbb{Z}[M]` is a free $`\mathbb{Z}`-module. -/
 instance flat_diagonalizable : Flat (diagonalizable S M).X.hom :=
   ofSpecZ_X_hom_of_isStableUnderBaseChange (P := @Flat) S <| by
     rw [DiagonalizableGroup.groupScheme_def, ← moduleFlat_iff_flat_hopfSpec]
     infer_instance
 
-/-- `D_S(M)` is locally of finite presentation over `S`, since `ℤ[M]` is a finitely generated
-algebra over the Noetherian ring `ℤ`. -/
+/-- $`D_S(M)` is locally of finite presentation over {lean}`S`, since $`\mathbb{Z}[M]` is a finitely
+generated algebra over the Noetherian ring $`\mathbb{Z}`. -/
 instance locallyOfFinitePresentation_diagonalizable :
     LocallyOfFinitePresentation (diagonalizable S M).X.hom :=
   ofSpecZ_X_hom_of_isStableUnderBaseChange (P := @LocallyOfFinitePresentation) S <| by
     infer_instance
 
-/-- The projection `D_S(M) ⟶ D_ℤ(M)` of `D_S(M) = D_ℤ(M) ×_{Spec ℤ} S` to the diagonalizable group
-scheme over `Spec ℤ`. -/
+/-- The projection $`D_S(M) \longrightarrow D_{\mathbb{Z}}(M)` of
+$`D_S(M) = D_{\mathbb{Z}}(M) \times_{\operatorname{Spec} \mathbb{Z}} S` to the diagonalizable group
+scheme over $`\operatorname{Spec} \mathbb{Z}`. -/
 noncomputable def diagonalizableFst :
     (diagonalizable S M).X.left ⟶
       (DiagonalizableGroup.groupScheme (ULift.{u} ℤ) (FGCommGrpCat.of (Multiplicative M))).X.left :=
   pullback.fst _ _
 
 variable {S M} in
-/-- Morphisms into `D_S(M) = D_ℤ(M) ×_{Spec ℤ} S` are determined by their components in `D_ℤ(M)`
-and in `S`. -/
+/-- Morphisms into $`D_S(M) = D_{\mathbb{Z}}(M) \times_{\operatorname{Spec} \mathbb{Z}} S` are
+determined by their components in $`D_{\mathbb{Z}}(M)` and in {lean}`S`. -/
 theorem diagonalizable_hom_ext {T : Scheme.{u}} {k l : T ⟶ (diagonalizable S M).X.left}
     (h₁ : k ≫ diagonalizableFst S M = l ≫ diagonalizableFst S M)
     (h₂ : k ≫ (diagonalizable S M).X.hom = l ≫ (diagonalizable S M).X.hom) : k = l :=
@@ -180,15 +217,15 @@ section BaseChange
 
 variable {S} {S' S'' : Scheme.{u}} (f : S' ⟶ S)
 
-/-- The formation of `D_S(M)` commutes with base change: pulling `D_S(M)` back along
-`f : S' ⟶ S` gives `D_{S'}(M)`. It is a reducible abbreviation of a component of
-`ofSpecZBaseChangeIso`, whose simp lemmas describe it. -/
+/-- The formation of $`D_S(M)` commutes with base change: pulling $`D_S(M)` back along
+$`f : S' \longrightarrow S` gives $`D_{S'}(M)`. It is a reducible abbreviation of a component of
+{name}`ofSpecZBaseChangeIso`, whose simp lemmas describe it. -/
 noncomputable abbrev diagonalizableBaseChangeIso :
     (Over.pullback f).mapGrp.obj (diagonalizable S M) ≅ diagonalizable S' M :=
   (ofSpecZBaseChangeIso f).app _
 
 variable {M N} in
-/-- The base-change isomorphism `diagonalizableBaseChangeIso` is natural in the character
+/-- The base-change isomorphism {name}`diagonalizableBaseChangeIso` is natural in the character
 group. -/
 @[reassoc]
 theorem diagonalizableBaseChangeIso_hom_naturality (φ : N →+ M) :
@@ -197,39 +234,40 @@ theorem diagonalizableBaseChangeIso_hom_naturality (φ : N →+ M) :
       (diagonalizableBaseChangeIso M f).hom ≫ diagonalizableMap S' φ :=
   (ofSpecZBaseChangeIso f).hom.naturality _
 
-/-- The identification of `D_{S'}(M)` with the base change `D_S(M) ×_S S'` of `D_S(M)` along
-`f : S' ⟶ S`: the inverse of `diagonalizableBaseChangeIso` on underlying schemes. -/
+/-- The identification of $`D_{S'}(M)` with the base change $`D_S(M) \times_S S'` of $`D_S(M)` along
+$`f : S' \longrightarrow S`: the inverse of {name}`diagonalizableBaseChangeIso` on underlying
+schemes. -/
 noncomputable def diagonalizableToPullback :
     (diagonalizable S' M).X.left ⟶ pullback (diagonalizable S M).X.hom f :=
   (diagonalizableBaseChangeIso M f).inv.hom.hom.left
 
-/-- `diagonalizableToPullback` is an isomorphism: it underlies the inverse of
-`diagonalizableBaseChangeIso`. -/
+/-- {name}`diagonalizableToPullback` is an isomorphism: it underlies the inverse of
+{name}`diagonalizableBaseChangeIso`. -/
 instance isIso_diagonalizableToPullback : IsIso (diagonalizableToPullback M f) :=
   inferInstanceAs <|
     IsIso ((Grp.forget _ ⋙ Over.forget _).map (diagonalizableBaseChangeIso M f).inv)
 
-/-- The morphism `D_{S'}(M) ⟶ D_S(M)` induced by `f : S' ⟶ S`: the identification
-`diagonalizableToPullback` of `D_{S'}(M)` with the base change of `D_S(M)` along `f`, followed by
-the projection to `D_S(M)`. -/
+/-- The morphism $`D_{S'}(M) \longrightarrow D_S(M)` induced by $`f : S' \longrightarrow S`: the
+identification {name}`diagonalizableToPullback` of $`D_{S'}(M)` with the base change of $`D_S(M)`
+along {lean}`f`, followed by the projection to $`D_S(M)`. -/
 noncomputable def diagonalizableBaseChangeMap :
     (diagonalizable S' M).X.left ⟶ (diagonalizable S M).X.left :=
   diagonalizableToPullback M f ≫ pullback.fst _ _
 
-/-- `diagonalizableToPullback` followed by the projection to `D_S(M)` is
-`diagonalizableBaseChangeMap`. -/
+/-- {name}`diagonalizableToPullback` followed by the projection to $`D_S(M)` is
+{name}`diagonalizableBaseChangeMap`. -/
 @[reassoc (attr := simp)]
 theorem diagonalizableToPullback_fst :
     diagonalizableToPullback M f ≫ pullback.fst _ _ = diagonalizableBaseChangeMap M f :=
   (rfl)
 
-/-- `diagonalizableToPullback` lies over `S'`. -/
+/-- {name}`diagonalizableToPullback` lies over {lean}`S'`. -/
 @[reassoc (attr := simp)]
 theorem diagonalizableToPullback_snd :
     diagonalizableToPullback M f ≫ pullback.snd _ _ = (diagonalizable S' M).X.hom :=
   Over.w (diagonalizableBaseChangeIso M f).inv.hom.hom
 
-/-- The morphism `D_{S'}(M) ⟶ D_S(M)` lies over `f`. -/
+/-- The morphism $`D_{S'}(M) \longrightarrow D_S(M)` lies over {lean}`f`. -/
 @[reassoc (attr := simp)]
 theorem diagonalizableBaseChangeMap_hom :
     diagonalizableBaseChangeMap M f ≫ (diagonalizable S M).X.hom =
@@ -237,15 +275,16 @@ theorem diagonalizableBaseChangeMap_hom :
   rw [← diagonalizableToPullback_fst, Category.assoc, pullback.condition,
     diagonalizableToPullback_snd_assoc]
 
-/-- **`D_{S'}(M)` is the base change of `D_S(M)` along `f : S' ⟶ S`.** -/
+/-- *$`D_{S'}(M)` is the base change of $`D_S(M)` along $`f : S' \longrightarrow S`.* -/
 theorem isPullback_diagonalizableBaseChangeMap :
     IsPullback (diagonalizableBaseChangeMap M f) (diagonalizable S' M).X.hom
       (diagonalizable S M).X.hom f :=
   .of_iso_pullback ⟨diagonalizableBaseChangeMap_hom M f⟩ (asIso (diagonalizableToPullback M f))
     (diagonalizableToPullback_fst M f) (diagonalizableToPullback_snd M f)
 
-/-- The morphism `D_{S'}(M) ⟶ D_S(M)` is the identity on the factor `D_ℤ(M)` of
-`D_{S'}(M) = D_ℤ(M) ×_{Spec ℤ} S'` and `D_S(M) = D_ℤ(M) ×_{Spec ℤ} S`. -/
+/-- The morphism $`D_{S'}(M) \longrightarrow D_S(M)` is the identity on the factor
+$`D_{\mathbb{Z}}(M)` of $`D_{S'}(M) = D_{\mathbb{Z}}(M) \times_{\operatorname{Spec} \mathbb{Z}} S'`
+and $`D_S(M) = D_{\mathbb{Z}}(M) \times_{\operatorname{Spec} \mathbb{Z}} S`. -/
 @[reassoc (attr := simp)]
 theorem diagonalizableBaseChangeMap_diagonalizableFst :
     diagonalizableBaseChangeMap M f ≫ diagonalizableFst S M = diagonalizableFst S' M := by
@@ -258,8 +297,8 @@ theorem diagonalizableBaseChangeMap_diagonalizableFst :
   rw [← diagonalizableToPullback_fst, Category.assoc, h']
   exact Over.pullbackCompIsoOfEq_inv_app_left_fst_fst _ _
 
-/-- The morphism `D_{S'}(M) ⟶ D_S(M)` carries the multiplication of `D_{S'}(M)` to that of
-`D_S(M)`. -/
+/-- The morphism $`D_{S'}(M) \longrightarrow D_S(M)` carries the multiplication of $`D_{S'}(M)` to
+that of $`D_S(M)`. -/
 @[reassoc]
 theorem mul_left_diagonalizableBaseChangeMap :
     μ[(diagonalizable S' M).X].left ≫ diagonalizableBaseChangeMap M f =
@@ -282,7 +321,8 @@ theorem mul_left_diagonalizableBaseChangeMap :
   simpa using h
 
 open MonoidalCategory in
-/-- The morphism `D_{S'}(M) ⟶ D_S(M)` carries the identity of `D_{S'}(M)` to that of `D_S(M)`. -/
+/-- The morphism $`D_{S'}(M) \longrightarrow D_S(M)` carries the identity of $`D_{S'}(M)` to that of
+$`D_S(M)`. -/
 @[reassoc]
 theorem one_left_diagonalizableBaseChangeMap :
     η[(diagonalizable S' M).X].left ≫ diagonalizableBaseChangeMap M f =
@@ -294,7 +334,7 @@ theorem one_left_diagonalizableBaseChangeMap :
     𝟙 S' ≫ f ≫ η[(diagonalizable S M).X].left at h
   simpa using h
 
-/-- The morphism induced by the identity of `S` is the identity. -/
+/-- The morphism induced by the identity of {lean}`S` is the identity. -/
 @[simp]
 theorem diagonalizableBaseChangeMap_id : diagonalizableBaseChangeMap M (𝟙 S) = 𝟙 _ :=
   diagonalizable_hom_ext (by simp) (by simp)
@@ -307,8 +347,8 @@ theorem diagonalizableBaseChangeMap_comp (f' : S'' ⟶ S') :
   diagonalizable_hom_ext (by simp) (by simp)
 
 variable {M N} in
-/-- The morphisms `D_{S'}(M) ⟶ D_S(M)` commute with the homomorphisms `D(φ)` induced by
-`φ : N →+ M`. -/
+/-- The morphisms $`D_{S'}(M) \longrightarrow D_S(M)` commute with the homomorphisms $`D(\varphi)`
+induced by {lean}`φ : N →+ M`. -/
 @[reassoc]
 theorem diagonalizableMap_left_diagonalizableBaseChangeMap (φ : N →+ M) :
     (diagonalizableMap S' φ).hom.hom.left ≫ diagonalizableBaseChangeMap N f =
@@ -330,8 +370,9 @@ section Spec
 
 variable (R : Type u) [CommRing R]
 
-/-- Over an affine base `Spec R`, `D_{Spec R}(M)` is the diagonalizable group scheme
-`Spec R[M]` of `TauCeti.DiagonalizableGroup.groupScheme`. -/
+/-- Over an affine base $`\operatorname{Spec} R`, $`D_{\operatorname{Spec} R}(M)` is the
+diagonalizable group scheme $`\operatorname{Spec} R[M]` of
+{name}`TauCeti.DiagonalizableGroup.groupScheme`. -/
 noncomputable def diagonalizableSpecIso :
     diagonalizable (Spec (CommRingCat.of R)) M ≅
       DiagonalizableGroup.groupScheme R (FGCommGrpCat.of (Multiplicative M)) :=
@@ -345,7 +386,8 @@ noncomputable def diagonalizableSpecIso :
     eqToIso (DiagonalizableGroup.groupScheme_def R _).symm
 
 variable {M N} in
-/-- The comparison `diagonalizableSpecIso` with `Spec R[M]` is natural in the character group. -/
+/-- The comparison {name}`diagonalizableSpecIso` with $`\operatorname{Spec} R[M]` is natural in the
+character group. -/
 @[reassoc]
 theorem diagonalizableSpecIso_hom_naturality (φ : N →+ M) :
     diagonalizableMap (Spec (CommRingCat.of R)) φ ≫ (diagonalizableSpecIso N R).hom =
@@ -364,8 +406,8 @@ end Spec
 
 variable {S}
 
-/-- The fibre of `D_S(M)` at a point `s : S` is the diagonalizable group scheme `Spec κ(s)[M]`
-over the residue field. -/
+/-- The fibre of $`D_S(M)` at a point $`s : S` is the diagonalizable group scheme
+$`\operatorname{Spec} \kappa(s)[M]` over the residue field. -/
 noncomputable def diagonalizableFiberIso (s : S) :
     (Over.pullback (S.fromSpecResidueField s)).mapGrp.obj (diagonalizable S M) ≅
       DiagonalizableGroup.groupScheme (S.residueField s) (FGCommGrpCat.of (Multiplicative M)) :=
@@ -373,7 +415,7 @@ noncomputable def diagonalizableFiberIso (s : S) :
     diagonalizableSpecIso M (S.residueField s)
 
 variable {M N} in
-/-- The fibre comparison `diagonalizableFiberIso` is natural in the character group. -/
+/-- The fibre comparison {name}`diagonalizableFiberIso` is natural in the character group. -/
 @[reassoc]
 theorem diagonalizableFiberIso_hom_naturality (s : S) (φ : N →+ M) :
     (Over.pullback (S.fromSpecResidueField s)).mapGrp.map (diagonalizableMap S φ) ≫

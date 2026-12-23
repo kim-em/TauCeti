@@ -37,11 +37,12 @@ identifies descent data along a single map with these coalgebras.
 ## Main declarations
 
 * {forward}`TauCeti.CommAlgCat.moduleAdjFamily_comp_forget₁_isEquivalence_toDescentData_of_faithfullyFlat`:
-  effective descent of modules along a faithfully flat map, for
-  `(moduleAdjFamily R).comp Adj.forget₁`.
+  effective descent of modules along a faithfully flat map, for the composite of
+  {name}`TauCeti.CommAlgCat.moduleAdjFamily` (over $`R`) with
+  {name}`CategoryTheory.Bicategory.Adj.forget₁`.
 * {forward}`TauCeti.CommAlgCat.moduleAdjFamilyForgetStrongTrans`: the strong transformation with
-  identity components from `(moduleAdjFamily R).comp Adj.forget₁` to
-  $`\operatorname{moduleFamily}(R)`.
+  identity components from the composite of {name}`TauCeti.CommAlgCat.moduleAdjFamily` (over $`R`)
+  with {name}`CategoryTheory.Bicategory.Adj.forget₁` to $`\operatorname{moduleFamily}(R)`.
 * {forward}`TauCeti.CommAlgCat.moduleFamily_isEquivalence_toDescentData_of_faithfullyFlat`: the same
   descent statement for $`\operatorname{moduleFamily}(R)`, transported along it.
 -/

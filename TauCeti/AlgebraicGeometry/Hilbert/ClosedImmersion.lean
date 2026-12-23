@@ -11,6 +11,8 @@ public import TauCeti.AlgebraicGeometry.Morphisms.Flat.Rank
 public import TauCeti.AlgebraicGeometry.Morphisms.ClosedImmersion.Map
 public import Mathlib.CategoryTheory.RepresentedBy
 
+set_option doc.verso true
+
 /-!
 # Hilbert functors of closed subschemes
 

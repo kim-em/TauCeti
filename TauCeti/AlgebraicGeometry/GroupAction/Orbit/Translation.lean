@@ -7,6 +7,8 @@ module
 
 public import TauCeti.AlgebraicGeometry.GroupAction.Orbit.Closure.Basic
 
+set_option doc.verso true
+
 /-!
 # Translations of scheme-theoretic orbit closures
 
@@ -20,13 +22,15 @@ For a closed orbit over an algebraically closed field, these automorphisms act
 transitively on its closed points. This supplies the homogeneity needed to
 spread local geometric properties over a closed orbit scheme.
 
-The construction uses Mathlib's `IsClosedImmersion.lift` and the schematic
-dominance of `Scheme.Hom.toImage`. It parallels the immersion lifting used for
-`TauCeti.Comodule.projectiveOrbitTranslation`.
+The construction uses Mathlib's
+{name (full := AlgebraicGeometry.IsClosedImmersion.lift)}`IsClosedImmersion.lift` and the schematic
+dominance of {name (full := AlgebraicGeometry.Scheme.Hom.toImage)}`Scheme.Hom.toImage`. It parallels
+the immersion lifting used for
+{name (scope := "TauCeti.Algebra.AlgebraicGroup.Representation.ProjectiveOrbit.Action")}`TauCeti.Comodule.projectiveOrbitTranslation`.
 
 ## References
 
-* J. S. Milne, *Algebraic Groups* (2017), §§7.c–7.f.
+* J. S. Milne, _Algebraic Groups_ (2017), §§7.c–7.f.
 -/
 
 public noncomputable section

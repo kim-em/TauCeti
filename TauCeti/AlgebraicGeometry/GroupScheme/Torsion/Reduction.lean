@@ -12,6 +12,8 @@ import Mathlib.Data.Nat.Factors
 import TauCeti.AlgebraicGeometry.SpecialFiber.FinitePeriod
 import TauCeti.CategoryTheory.Monoidal.Grp.Translation
 
+set_option doc.verso true
+
 /-!
 # Torsion in the kernel of reduction of group-scheme points
 
@@ -22,10 +24,12 @@ bounds the order of every torsion point in the reduction kernel.
 
 ## References
 
-* AxiomMath, *Mordell*, `Mordell/AbelianVariety/Reduction/Torsion.lean` at commit
-  `5678849972bbad0fb58362c61b553f413a33c86a`, for the good-reduction torsion statement.
-* J. H. Silverman, *The Arithmetic of Elliptic Curves*, Proposition VII.3.1.
-* J. S. Milne, *Abelian Varieties*, proof of Theorem IV.3.5.
+* AxiomMath, _Mordell_, [Mordell/AbelianVariety/Reduction/Torsion.lean][Mordell-Torsion] at
+  commit 5678849972bbad0fb58362c61b553f413a33c86a, for the good-reduction torsion statement.
+* J. H. Silverman, _The Arithmetic of Elliptic Curves_, Proposition VII.3.1.
+* J. S. Milne, _Abelian Varieties_, proof of Theorem IV.3.5.
+
+[Mordell-Torsion]: https://github.com/AxiomMath/Mordell/blob/5678849972bbad0fb58362c61b553f413a33c86a/Mordell/AbelianVariety/Reduction/Torsion.lean
 -/
 
 public section

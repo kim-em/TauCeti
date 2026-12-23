@@ -11,6 +11,8 @@ public import TauCeti.AlgebraicGeometry.Morphisms.IsoLocus
 import TauCeti.AlgebraicGeometry.IdealSheaf.BaseChange
 import TauCeti.AlgebraicGeometry.Scheme.LocalSpectrum
 
+set_option doc.verso true
+
 /-!
 # Closed subschemes over a local spectrum
 
@@ -21,8 +23,9 @@ at a point preserves that subscheme if its support maps into the generizations o
 An isomorphism away from a closed point localizes to an isomorphism away from the closed point
 of its local spectrum.
 
-Adapted from `QPainleve/AlgebraicGeometry/IdealSheaf/ResidueField.lean` in
-[QPainleve](https://github.com/q-painleve-lean/QPainleve) (Apache-2.0).
+Adapted from
+[QPainleve/AlgebraicGeometry/IdealSheaf/ResidueField.lean](https://github.com/q-painleve-lean/QPainleve/blob/main/QPainleve/AlgebraicGeometry/IdealSheaf/ResidueField.lean)
+in [QPainleve](https://github.com/q-painleve-lean/QPainleve) (Apache-2.0).
 -/
 
 public section
@@ -49,9 +52,9 @@ namespace IdealSheafData
 
 variable {X S : Scheme.{u}}
 
-/-- Localizing the base of `f : X ⟶ S` at `s` preserves the closed subscheme of `I` if its
-support maps into the generizations of `s`. In particular, this applies to every positive
-thickening of a closed subscheme supported over `s`. -/
+/-- Localizing the base of $`f : X \longrightarrow S` at {lean}`s` preserves the closed subscheme of
+{lean}`I` if its support maps into the generizations of {lean}`s`. In particular, this applies to
+every positive thickening of a closed subscheme supported over {lean}`s`. -/
 theorem isIso_subschemeMap_comap_fromSpecStalk (I : X.IdealSheafData) (f : X ⟶ S) {s : S}
     (hs : ∀ x ∈ (I.support : Set X), f x ⤳ s) :
     IsIso (subschemeMap (I.comap (pullback.fst f (S.fromSpecStalk s))) I
@@ -80,10 +83,11 @@ theorem comap_ker_residue_pullback_snd_fromSpecStalk (hp : IsClosed ({p} : Set Y
   rw [← Y.ker_fromSpecResidueField_comap_fromSpecStalk hp, ← comap_comp, ← pullback.condition,
     comap_comp]
 
-/-- If `f` is an isomorphism away from a closed point, its localization at that point is
+/-- If {lean}`f` is an isomorphism away from a closed point, its localization at that point is
 an isomorphism off the closed point of the local spectrum.
 
-Adapted from `QPainleve/AlgebraicGeometry/IntersectionNumber/ExceptionalCurve/Localization.lean`
+Adapted from
+[QPainleve/AlgebraicGeometry/IntersectionNumber/ExceptionalCurve/Localization.lean](https://github.com/q-painleve-lean/QPainleve/blob/main/QPainleve/AlgebraicGeometry/IntersectionNumber/ExceptionalCurve/Localization.lean)
 in [QPainleve](https://github.com/q-painleve-lean/QPainleve) (Apache-2.0). -/
 theorem support_ker_residue_compl_le_isoLocus_pullback_snd_fromSpecStalk
     (hp : IsClosed ({p} : Set Y)) (hU : (J).support.compl ≤ f.isoLocus) :

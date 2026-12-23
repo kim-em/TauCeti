@@ -6,57 +6,66 @@ Authors: The Tau Ceti contributors
 module
 
 public import TauCeti.AlgebraicGeometry.LineBundle.Cube.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The kernel of the pairing of a line bundle class on a group scheme
 
-Let `G` be a group object of `Over S`, for instance a group scheme over `S`, and `c` a class of
-line bundles on `G`, with pairing `⟨x, y⟩_c` (`LineBundleClass.pairing`). For `T` over `S`, a
-`T`-point `a` of `G` gives the point `a ∘ pr₁` of `G` over `T ×_S G`, and `pr₂` is the
-tautological point of `G` there. The `T`-points `a` with `⟨a ∘ pr₁, pr₂⟩_c = 1` on `T ×_S G` form
-a subgroup `K(c)(T)` of the `T`-points of `G`, the *kernel of the pairing* of `c`
-(`LineBundleClass.pairingKernel c T`). Its members are the `T`-points that pair trivially with
-every point of `G` over every `T`-scheme, so these subgroups are stable under pullback along every
-morphism of test schemes. No theorem of the cube is needed for them to be subgroups: the cocycle
-identity of the pairing suffices.
+Let $`G` be a group object of {name}`CategoryTheory.Over` $`S`, for instance a group scheme over
+$`S`, and $`c` a class of line bundles on $`G`, with pairing $`\langle x, y\rangle_c`
+({name (full := TauCeti.AlgebraicGeometry.LineBundleClass.pairing)}`LineBundleClass.pairing`). For
+$`T` over $`S`, a $`T`-point $`a` of $`G` gives the point $`a \circ pr_1` of $`G` over
+$`T \times_S G`, and $`pr_2` is the tautological point of $`G` there. The $`T`-points $`a` with
+$`\langle a \circ pr_1, pr_2\rangle_c = 1` on $`T \times_S G` form a subgroup $`K(c)(T)` of the
+$`T`-points of $`G`, the _kernel of the pairing_ of $`c` ($`\operatorname{pairingKernel}(c, T)`).
+Its members are the $`T`-points that pair trivially with every point of $`G` over every $`T`-scheme,
+so these subgroups are stable under pullback along every morphism of test schemes. No theorem of the
+cube is needed for them to be subgroups: the cocycle identity of the pairing suffices.
 
-The pairing `⟨a ∘ pr₁, pr₂⟩_c` is the class `t_a^*c · c⁻¹` on `T ×_S G`, corrected by classes
-pulled back from `T`, where `t_a` is the translation by `a`. So `a` lies in `K(c)(T)` exactly when
-`t_a^*c` is `c` up to a class pulled back from `T`, and exactly when `t_a^*c = c` if the Picard
-group of `T` is trivial. For a line bundle `L` on `G` with class `c`, the subgroups `K(c)(T)` are
-the kernels of the Mumford family `φ_L` from the points of `G` to its rigidified Picard functor
-(`TauCeti.GroupScheme.mumfordPicardMap_app_eq_one_iff`). For an abelian scheme they are the
-`T`-points of the kernel `K(L)` of the homomorphism `φ_L` to the dual; that this group functor is
-represented by a closed subgroup scheme is not proved here.
+The pairing $`\langle a \circ pr_1, pr_2\rangle_c` is the class $`t_a^*c \cdot c^{-1}` on
+$`T \times_S G`, corrected by classes pulled back from $`T`, where $`t_a` is the translation by
+$`a`. So $`a` lies in $`K(c)(T)` exactly when $`t_a^*c` is $`c` up to a class pulled back from $`T`,
+and exactly when $`t_a^*c = c` if the Picard group of $`T` is trivial. For a line bundle $`L` on
+$`G` with class $`c`, the subgroups $`K(c)(T)` are the kernels of the Mumford family $`\varphi_L`
+from the points of $`G` to its rigidified Picard functor
+({name (scope := "TauCeti.AlgebraicGeometry.PicardFunctor.Mumford")}`TauCeti.GroupScheme.mumfordPicardMap_app_eq_one_iff`).
+For an abelian scheme they are the $`T`-points of the kernel $`K(L)` of the homomorphism
+$`\varphi_L` to the dual; that this group functor is represented by a closed subgroup scheme is not
+proved here.
 
 ## Main definitions
 
-* `TauCeti.AlgebraicGeometry.LineBundleClass.pairingKernel c T`: the subgroup of the `T`-points
-  `a` of `G` with `⟨a ∘ pr₁, pr₂⟩_c = 1` on `T ×_S G`.
+* {forward}`TauCeti.AlgebraicGeometry.LineBundleClass.pairingKernel` of $`c` and $`T`: the subgroup
+  of the $`T`-points $`a` of $`G` with $`\langle a \circ pr_1, pr_2\rangle_c = 1` on
+  $`T \times_S G`.
 
 ## Main results
 
-* `TauCeti.AlgebraicGeometry.LineBundleClass.mem_pairingKernel_iff_forall`: a `T`-point is in the
-  kernel exactly when its pullback along every `g : T' ⟶ T` pairs trivially with every `T'`-point.
-* `TauCeti.AlgebraicGeometry.LineBundleClass.comp_mem_pairingKernel`: the kernels are stable
-  under pullback of test schemes.
-* `TauCeti.AlgebraicGeometry.LineBundleClass.pairing_comp_mul_of_mem_pairingKernel`: translating
-  the first argument of the pairing by a point of the kernel does not change the pairing.
-* `TauCeti.AlgebraicGeometry.LineBundleClass.mem_pairingKernel_iff_exists_pullback_mul` and
-  `TauCeti.AlgebraicGeometry.LineBundleClass.mem_pairingKernel_iff_of_subsingleton`: the kernel
-  consists of the points whose translation fixes `c` up to a class from the test scheme.
-* `TauCeti.AlgebraicGeometry.LineBundleClass.zpow_mem_pairingKernel_iff_of_cubeClass_eq_one` and
-  `TauCeti.AlgebraicGeometry.LineBundleClass.mem_pairingKernel_zpow_of_zpow_eq_one`: when the cube
-  class of `c` is trivial, `aⁿ ∈ K(c)` exactly when `a ∈ K(cⁿ)`, and so the `n`-torsion points lie
-  in `K(cⁿ)`.
-* `TauCeti.AlgebraicGeometry.LineBundleClass.mem_pairingKernel_pullback_fst_iff`: the formation
-  of the kernel commutes with arbitrary base change of `G`.
+* {forward}`TauCeti.AlgebraicGeometry.LineBundleClass.mem_pairingKernel_iff_forall`: a $`T`-point is
+  in the kernel exactly when its pullback along every $`g : T' \longrightarrow T` pairs trivially
+  with every $`T'`-point.
+* {forward}`TauCeti.AlgebraicGeometry.LineBundleClass.comp_mem_pairingKernel`: the kernels are
+  stable under pullback of test schemes.
+* {forward}`TauCeti.AlgebraicGeometry.LineBundleClass.pairing_comp_mul_of_mem_pairingKernel`:
+  translating the first argument of the pairing by a point of the kernel does not change the
+  pairing.
+* {forward}`TauCeti.AlgebraicGeometry.LineBundleClass.mem_pairingKernel_iff_exists_pullback_mul` and
+  {forward}`TauCeti.AlgebraicGeometry.LineBundleClass.mem_pairingKernel_iff_of_subsingleton`: the
+  kernel consists of the points whose translation fixes $`c` up to a class from the test scheme.
+* {forward}`TauCeti.AlgebraicGeometry.LineBundleClass.zpow_mem_pairingKernel_iff_of_cubeClass_eq_one`
+  and {forward}`TauCeti.AlgebraicGeometry.LineBundleClass.mem_pairingKernel_zpow_of_zpow_eq_one`:
+  when the cube class of $`c` is trivial, $`a^n \in K(c)` exactly when $`a \in K(c^n)`, and so the
+  $`n`-torsion points lie in $`K(c^n)`.
+* {forward}`TauCeti.AlgebraicGeometry.LineBundleClass.mem_pairingKernel_pullback_fst_iff`: the
+  formation of the kernel commutes with arbitrary base change of $`G`.
 
 ## References
 
-* D. Mumford, *Abelian Varieties*, §6 (the definition of `K(L)` following the theorem of the
-  square) and §13 (`K(L)` as a closed subgroup scheme).
-* G. Faltings and C.-L. Chai, *Degeneration of Abelian Varieties*, Chapter I, §1 and the
+* D. Mumford, _Abelian Varieties_, §6 (the definition of $`K(L)` following the theorem of the
+  square) and §13 ($`K(L)` as a closed subgroup scheme).
+* G. Faltings and C.-L. Chai, _Degeneration of Abelian Varieties_, Chapter I, §1 and the
   introduction to §5.
 -/
 
@@ -76,8 +85,8 @@ section Group
 
 variable [GrpObj G] {c : LineBundleClass G.left} {T : Over S}
 
-/-- Pulling the identity `⟨a ∘ pr₁, pr₂⟩_c = 1` back along `(g, y) : T' ⟶ T ×_S G` shows that
-`g ≫ a` pairs trivially with `y`. -/
+/-- Pulling the identity $`\langle a \circ pr_1, pr_2\rangle_c = 1` back along
+$`(g, y) : T' \longrightarrow T \times_S G` shows that $`g \gg a` pairs trivially with {lean}`y`. -/
 private lemma pairing_comp_eq_one_of_pairing_fst_snd_eq_one {a : T ⟶ G}
     (ha : pairing c (fst T G ≫ a) (snd T G) = 1) {T' : Over S} (g : T' ⟶ T) (y : T' ⟶ G) :
     pairing c (g ≫ a) y = 1 := by
@@ -85,11 +94,12 @@ private lemma pairing_comp_eq_one_of_pairing_fst_snd_eq_one {a : T ⟶ G}
   rwa [pullback_pairing, lift_fst_assoc, lift_snd, pullback_one] at h
 
 variable (c T) in
-/-- The **kernel of the pairing** of a line bundle class `c` on a group object `G` of `Over S`,
-at a test object `T`: the subgroup of the `T`-points `a` of `G` with `⟨a ∘ pr₁, pr₂⟩_c = 1` on
-`T ×_S G`. Its members pair trivially with every point over every `T`-scheme
-(`LineBundleClass.mem_pairingKernel_iff_forall`). For the class of a line bundle `L` this is the
-kernel at `T` of the Mumford family `φ_L`, the group `K(L)(T)`. -/
+/-- The *kernel of the pairing* of a line bundle class {lean}`c` on a group object {lean}`G` of
+{lean}`Over S`, at a test object {lean}`T`: the subgroup of the {lean}`T`-points $`a` of {lean}`G`
+with $`\langle a \circ pr_1, pr_2\rangle_c = 1` on $`T \times_S G`. Its members pair trivially with
+every point over every {lean}`T`-scheme ({forward}`LineBundleClass.mem_pairingKernel_iff_forall`).
+For the class of a line bundle $`L` this is the kernel at {lean}`T` of the Mumford family
+$`\varphi_L`, the group $`K(L)(T)`. -/
 def pairingKernel : Subgroup (T ⟶ G) where
   carrier := {a | pairing c (fst T G ≫ a) (snd T G) = 1}
   one_mem' := by simp
@@ -107,15 +117,15 @@ def pairingKernel : Subgroup (T ⟶ G) where
       MonObj.comp_one, pairing_one_left] at h
     simpa only [Set.mem_ofPred_eq, _root_.one_mul] using h.symm
 
-/-- A `T`-point `a` is in the kernel of the pairing of `c` exactly when `⟨a ∘ pr₁, pr₂⟩_c = 1`
-on `T ×_S G`. -/
+/-- A {lean}`T`-point {lean}`a` is in the kernel of the pairing of {lean}`c` exactly when
+$`\langle a \circ pr_1, pr_2\rangle_c = 1` on $`T \times_S G`. -/
 @[simp]
 lemma mem_pairingKernel_iff {a : T ⟶ G} :
     a ∈ pairingKernel c T ↔ pairing c (fst T G ≫ a) (snd T G) = 1 :=
   Iff.rfl
 
-/-- A `T`-point `a` is in the kernel of the pairing of `c` exactly when, for every `g : T' ⟶ T`,
-the point `g ≫ a` pairs trivially with every `T'`-point. -/
+/-- A {lean}`T`-point {lean}`a` is in the kernel of the pairing of {lean}`c` exactly when, for every
+$`g : T' \longrightarrow T`, the point $`g \gg a` pairs trivially with every $`T'`-point. -/
 lemma mem_pairingKernel_iff_forall {a : T ⟶ G} :
     a ∈ pairingKernel c T ↔
       ∀ ⦃T' : Over S⦄ (g : T' ⟶ T) (y : T' ⟶ G), pairing c (g ≫ a) y = 1 :=
@@ -128,7 +138,7 @@ lemma comp_mem_pairingKernel {a : T ⟶ G} (ha : a ∈ pairingKernel c T) {T' : 
     simpa only [Category.assoc] using mem_pairingKernel_iff_forall.mp ha (g' ≫ g) y
 
 /-- Translating the first argument of the pairing by a point of the kernel does not change the
-pairing: `⟨(g ≫ a) x, y⟩_c = ⟨x, y⟩_c`. -/
+pairing: $`\langle(g \gg a) x, y\rangle_c = \langle x, y\rangle_c`. -/
 lemma pairing_comp_mul_of_mem_pairingKernel {a : T ⟶ G} (ha : a ∈ pairingKernel c T)
     {T' : Over S} (g : T' ⟶ T) (x y : T' ⟶ G) :
     pairing c ((g ≫ a) * x) y = pairing c x y := by
@@ -136,8 +146,9 @@ lemma pairing_comp_mul_of_mem_pairingKernel {a : T ⟶ G} (ha : a ∈ pairingKer
   rwa [mem_pairingKernel_iff_forall.mp ha, mem_pairingKernel_iff_forall.mp ha, _root_.one_mul,
     _root_.one_mul] at h
 
-/-- For an `S`-point `z`, membership in the kernel of the pairing is the single identity
-`⟨z, id⟩_c = 1` on `G`, where `z` stands for the constant point `G ⟶ S ⟶ G`. -/
+/-- For an {lean}`S`-point {lean}`z`, membership in the kernel of the pairing is the single identity
+$`\langle z, id\rangle_c = 1` on {lean}`G`, where {lean}`z` stands for the constant point
+$`G \longrightarrow S \longrightarrow G`. -/
 lemma mem_pairingKernel_tensorUnit_iff {z : 𝟙_ (Over S) ⟶ G} :
     z ∈ pairingKernel c (𝟙_ (Over S)) ↔ pairing c (toUnit G ≫ z) (𝟙 G) = 1 := by
   refine ⟨fun hz ↦ mem_pairingKernel_iff_forall.mp hz (toUnit G) (𝟙 G), fun hz ↦ ?_⟩
@@ -158,14 +169,14 @@ lemma pairingKernel_inv (c : LineBundleClass G.left) (T : Over S) :
   ext
   simp
 
-/-- A point in the kernels of the pairings of `c` and of `d` is in the kernel of the pairing of
-`c * d`. -/
+/-- A point in the kernels of the pairings of {lean}`c` and of {lean}`d` is in the kernel of the
+pairing of $`c \cdot d`. -/
 lemma inf_le_pairingKernel_mul (c d : LineBundleClass G.left) (T : Over S) :
     pairingKernel c T ⊓ pairingKernel d T ≤ pairingKernel (c * d) T := by
   intro a ha
   simp_all [Subgroup.mem_inf, pairing_mul]
 
-/-- The kernel of the pairing of `c` is contained in that of every power of `c`. -/
+/-- The kernel of the pairing of {lean}`c` is contained in that of every power of {lean}`c`. -/
 lemma pairingKernel_le_pairingKernel_zpow (c : LineBundleClass G.left) (T : Over S) (n : ℤ) :
     pairingKernel c T ≤ pairingKernel (c ^ n) T := by
   intro a ha
@@ -186,9 +197,10 @@ lemma pairingKernel_mul_pullback_hom (c : LineBundleClass G.left) (d : LineBundl
   ext
   simp
 
-/-- **Translations by points of the kernel.** A `T`-point `a` is in the kernel of the pairing of
-`c` exactly when the translation `(t, x) ↦ (t, a(t) x)` of `T ×_S G` pulls `c` back to `c` up to
-a class pulled back from `T`: `(a ∘ pr₁ · pr₂)^*c = pr₂^*c · pr₁^*d` for some class `d` on `T`. -/
+/-- *Translations by points of the kernel.* A {lean}`T`-point {lean}`a` is in the kernel of the
+pairing of {lean}`c` exactly when the translation $`(t, x) \mapsto (t, a(t) x)` of $`T \times_S G`
+pulls {lean}`c` back to {lean}`c` up to a class pulled back from {lean}`T`:
+$`(a \circ pr_1 \cdot pr_2)^*c = pr_2^*c \cdot pr_1^*d` for some class $`d` on {lean}`T`. -/
 lemma mem_pairingKernel_iff_exists_pullback_mul {a : T ⟶ G} :
     a ∈ pairingKernel c T ↔ ∃ d : LineBundleClass T.left,
       pullback ((fst T G ≫ a) * snd T G).left c =
@@ -223,9 +235,10 @@ lemma mem_pairingKernel_iff_exists_pullback_mul {a : T ⟶ G} :
         pullback_comp, ← Over.comp_left, lift_fst, Over.id_left, pullback_id, eq_comm] at h
     rw [hpair, he, pullback_one]
 
-/-- When the Picard group of `T` is trivial, a `T`-point `a` is in the kernel of the pairing of `c`
-exactly when the translation `(t, x) ↦ (t, a(t) x)` of `T ×_S G` fixes the pullback of `c`. Over a
-field this is the classical description `K(L) = {a | t_a^*L ≅ L}`. -/
+/-- When the Picard group of {lean}`T` is trivial, a {lean}`T`-point {lean}`a` is in the kernel of
+the pairing of {lean}`c` exactly when the translation $`(t, x) \mapsto (t, a(t) x)` of
+$`T \times_S G` fixes the pullback of {lean}`c`. Over a field this is the classical description
+$`K(L) = \{a \mid t_a^*L \cong L\}`. -/
 lemma mem_pairingKernel_iff_of_subsingleton [Subsingleton (LineBundleClass T.left)] {a : T ⟶ G} :
     a ∈ pairingKernel c T ↔
       pullback ((fst T G ≫ a) * snd T G).left c = pullback (snd T G).left c := by
@@ -233,8 +246,9 @@ lemma mem_pairingKernel_iff_of_subsingleton [Subsingleton (LineBundleClass T.lef
   refine ⟨fun ⟨d, hd⟩ ↦ ?_, fun h ↦ ⟨1, by rw [h, pullback_one, _root_.mul_one]⟩⟩
   rwa [Subsingleton.elim d 1, pullback_one, _root_.mul_one] at hd
 
-/-- **Powers of points in the kernel.** When the cube class of `c` is trivial, `aⁿ` is in the
-kernel of the pairing of `c` exactly when `a` is in the kernel of the pairing of `cⁿ`. -/
+/-- *Powers of points in the kernel.* When the cube class of {lean}`c` is trivial, $`a^n` is in the
+kernel of the pairing of {lean}`c` exactly when {lean}`a` is in the kernel of the pairing of $`c^n`.
+-/
 lemma zpow_mem_pairingKernel_iff_of_cubeClass_eq_one (hc : cubeClass c = 1) (a : T ⟶ G) (n : ℤ) :
     a ^ n ∈ pairingKernel c T ↔ a ∈ pairingKernel (c ^ n) T := by
   have hl : pairing c (fst T G ≫ a ^ n) (snd T G) = pairing c (fst T G ≫ a) (snd T G) ^ n := by
@@ -242,9 +256,9 @@ lemma zpow_mem_pairingKernel_iff_of_cubeClass_eq_one (hc : cubeClass c = 1) (a :
       pairingHom_apply]
   rw [mem_pairingKernel_iff, mem_pairingKernel_iff, hl, pairing_zpow]
 
-/-- **Torsion points lie in the kernel of a power.** When the cube class of `c` is trivial, every
-`T`-point killed by `n` is in the kernel of the pairing of `cⁿ`. For an abelian scheme this is the
-inclusion `A[n] ⊆ K(Lⁿ)`. -/
+/-- *Torsion points lie in the kernel of a power.* When the cube class of {lean}`c` is trivial,
+every {lean}`T`-point killed by {lean}`n` is in the kernel of the pairing of $`c^n`. For an abelian
+scheme this is the inclusion $`A[n] \subseteq K(L^n)`. -/
 lemma mem_pairingKernel_zpow_of_zpow_eq_one (hc : cubeClass c = 1) {a : T ⟶ G} {n : ℤ}
     (ha : a ^ n = 1) : a ∈ pairingKernel (c ^ n) T := by
   rw [← zpow_mem_pairingKernel_iff_of_cubeClass_eq_one hc, ha]
@@ -258,10 +272,11 @@ open scoped CategoryTheory.Obj
 
 variable {S' : AlgebraicGeometry.Scheme.{u}} (s : S' ⟶ S) [GrpObj G]
 
-/-- **Base change of the kernel of the pairing.** Let `G' = S' ×_S G` be the base change of `G`
-along `s : S' ⟶ S`, and `c'` the pullback of `c` to `G'`. A `T`-point `a` of `G'`, for `T` over
-`S'`, is in the kernel of the pairing of `c'` exactly when the corresponding point of `G` over the
-`S`-scheme `T` is in the kernel of the pairing of `c`. -/
+/-- *Base change of the kernel of the pairing.* Let $`G' = S' \times_S G` be the base change of
+{lean}`G` along $`s : S' \longrightarrow S`, and $`c'` the pullback of {lean}`c` to $`G'`. A
+{lean}`T`-point {lean}`a` of $`G'`, for {lean}`T` over {lean}`S'`, is in the kernel of the pairing
+of $`c'` exactly when the corresponding point of {lean}`G` over the {lean}`S`-scheme {lean}`T` is in
+the kernel of the pairing of {lean}`c`. -/
 lemma mem_pairingKernel_pullback_fst_iff {c : LineBundleClass G.left} {T : Over S'}
     {a : T ⟶ (Over.pullback s).obj G} :
     a ∈ pairingKernel (pullback (Limits.pullback.fst G.hom s) c) T ↔

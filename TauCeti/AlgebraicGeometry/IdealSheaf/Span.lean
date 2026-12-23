@@ -7,36 +7,44 @@ module
 
 public import TauCeti.AlgebraicGeometry.IdealSheaf.Comap
 public import TauCeti.CategoryTheory.Bicategory.Span.Iterate
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Inverse images of an ideal sheaf under composites of spans
 
-An ideal sheaf `I` on a scheme `Z` has two inverse images on a span `Z ⟵ U ⟶ Z`, under the left
-leg and under the right leg. Three relations between them pass to composites of spans: an
-inclusion of their supports, an inequality between their powers, whose exponents multiply, and the
-containment of one support in the interior of the other, which is needed for only one of the two
-spans. The first two also pass to iterates of a span, with exponents `a ^ n` and `b ^ n`.
+An ideal sheaf $`I` on a scheme $`Z` has two inverse images on a span
+$`Z \longleftarrow U \longrightarrow Z`, under the left leg and under the right leg. Three relations
+between them pass to composites of spans: an inclusion of their supports, an inequality between
+their powers, whose exponents multiply, and the containment of one support in the interior of the
+other, which is needed for only one of the two spans. The first two also pass to iterates of a span,
+with exponents $`a^n` and $`b^n`.
 
-A composite is given here by a scheme `P` with maps `π₁ : P ⟶ U` and `π₂ : P ⟶ V` to the sources of
-two spans, with legs `(a₁, a₂)` and `(b₁, b₂)`, such that `π₁ ≫ a₂ = π₂ ≫ b₁`. Its legs are
-`π₁ ≫ a₁` and `π₂ ≫ b₂`. The results bound the inverse image under one composite leg by that under
-the other. They are stated in one direction, since exchanging the two spans, and the two legs of
-each, gives the other direction.
+A composite is given here by a scheme $`P` with maps $`\pi_1 : P \longrightarrow U` and
+$`\pi_2 : P \longrightarrow V` to the sources of two spans, with legs $`(a_1, a_2)` and
+$`(b_1, b_2)`, such that $`\pi_1 \gg a_2 = \pi_2 \gg b_1`. Its legs are $`\pi_1 \gg a_1` and
+$`\pi_2 \gg b_2`. The results bound the inverse image under one composite leg by that under the
+other. They are stated in one direction, since exchanging the two spans, and the two legs of each,
+gives the other direction.
 
 ## Main results
 
-* `AlgebraicGeometry.Scheme.IdealSheafData.coe_support_comap_comp`: the support of the inverse image
-  under a composite, as a preimage.
-* `AlgebraicGeometry.Scheme.IdealSheafData.support_comap_comp_le`: inclusions of supports compose.
-* `AlgebraicGeometry.Scheme.IdealSheafData.comap_comp_pow_le`: inequalities between powers compose.
-* `AlgebraicGeometry.Scheme.IdealSheafData.support_comap_comp_subset_interior_left`,
-  `AlgebraicGeometry.Scheme.IdealSheafData.support_comap_comp_subset_interior_right`: the
+* {forward}`AlgebraicGeometry.Scheme.IdealSheafData.coe_support_comap_comp`: the support of the
+  inverse image under a composite, as a preimage.
+* {forward}`AlgebraicGeometry.Scheme.IdealSheafData.support_comap_comp_le`: inclusions of supports
+  compose.
+* {forward}`AlgebraicGeometry.Scheme.IdealSheafData.comap_comp_pow_le`: inequalities between powers
+  compose.
+* {forward}`AlgebraicGeometry.Scheme.IdealSheafData.support_comap_comp_subset_interior_left`,
+  {forward}`AlgebraicGeometry.Scheme.IdealSheafData.support_comap_comp_subset_interior_right`: the
   containment of one support in the interior of the other, for one of the two spans, passes to the
   composite.
-* `AlgebraicGeometry.Scheme.IdealSheafData.support_comap_iterate_r_le`,
-  `AlgebraicGeometry.Scheme.IdealSheafData.support_comap_iterate_l_le`,
-  `AlgebraicGeometry.Scheme.IdealSheafData.comap_iterate_l_pow_le`,
-  `AlgebraicGeometry.Scheme.IdealSheafData.comap_iterate_r_pow_le`: the statements for iterates.
+* {forward}`AlgebraicGeometry.Scheme.IdealSheafData.support_comap_iterate_r_le`,
+  {forward}`AlgebraicGeometry.Scheme.IdealSheafData.support_comap_iterate_l_le`,
+  {forward}`AlgebraicGeometry.Scheme.IdealSheafData.comap_iterate_l_pow_le`,
+  {forward}`AlgebraicGeometry.Scheme.IdealSheafData.comap_iterate_r_pow_le`: the statements for
+  iterates.
 -/
 
 public section
@@ -52,15 +60,15 @@ section Composite
 variable {P U V Z : Scheme.{u}} {π₁ : P ⟶ U} {π₂ : P ⟶ V} {a₁ a₂ : U ⟶ Z} {b₁ b₂ : V ⟶ Z}
   {I : Z.IdealSheafData}
 
-/-- The support of the inverse image of `I` under `π ≫ a` is the preimage under `π` of the support
-of its inverse image under `a`. -/
+/-- The support of the inverse image of {lean}`I` under $`\pi \gg a` is the preimage under {lean}`π`
+of the support of its inverse image under {lean}`a`. -/
 theorem coe_support_comap_comp (π : P ⟶ U) (a : U ⟶ Z) :
     ((I.comap (π ≫ a)).support : Set P) = π ⁻¹' (I.comap a).support := by
   rw [comap_comp, support_comap, TopologicalSpace.Closeds.coe_preimage]
 
-/-- Inclusions of supports compose. Suppose that `V(I)` has a smaller inverse image under `a₂` than
-under `a₁`, and a smaller one under `b₂` than under `b₁`. Then it has a smaller inverse image under
-the right composite leg than under the left one. -/
+/-- Inclusions of supports compose. Suppose that $`V(I)` has a smaller inverse image under
+{lean}`a₂` than under {lean}`a₁`, and a smaller one under {lean}`b₂` than under {lean}`b₁`. Then it
+has a smaller inverse image under the right composite leg than under the left one. -/
 theorem support_comap_comp_le (h : π₁ ≫ a₂ = π₂ ≫ b₁)
     (ha : (I.comap a₂).support ≤ (I.comap a₁).support)
     (hb : (I.comap b₂).support ≤ (I.comap b₁).support) :
@@ -87,9 +95,9 @@ theorem comap_comp_pow_le (h : π₁ ≫ a₂ = π₂ ≫ b₁) {a b a' b' : ℕ
     _ = (I.comap (π₂ ≫ b₁) ^ a') ^ b := pow_right_comm _ _ _
     _ ≤ I.comap (π₂ ≫ b₂) ^ (b * b') := by rw [pow_mul']; exact pow_le_pow_left hb' b
 
-/-- If the inverse image of `V(I)` under `a₂` lies in the interior of that under `a₁`, and the one
-under `b₂` lies in that under `b₁`, then the inverse image under the right composite leg lies in
-the interior of that under the left one. -/
+/-- If the inverse image of $`V(I)` under {lean}`a₂` lies in the interior of that under {lean}`a₁`,
+and the one under {lean}`b₂` lies in that under {lean}`b₁`, then the inverse image under the right
+composite leg lies in the interior of that under the left one. -/
 theorem support_comap_comp_subset_interior_left (h : π₁ ≫ a₂ = π₂ ≫ b₁)
     (ha : ((I.comap a₂).support : Set U) ⊆ interior ((I.comap a₁).support : Set U))
     (hb : (I.comap b₂).support ≤ (I.comap b₁).support) :
@@ -104,9 +112,9 @@ theorem support_comap_comp_subset_interior_left (h : π₁ ≫ a₂ = π₂ ≫ 
         rw [coe_support_comap_comp]
         exact preimage_interior_subset_interior_preimage π₁.continuous
 
-/-- If the inverse image of `V(I)` under `a₂` lies in that under `a₁`, and the one under `b₂` lies
-in the interior of that under `b₁`, then the inverse image under the right composite leg lies in
-the interior of that under the left one. -/
+/-- If the inverse image of $`V(I)` under {lean}`a₂` lies in that under {lean}`a₁`, and the one
+under {lean}`b₂` lies in the interior of that under {lean}`b₁`, then the inverse image under the
+right composite leg lies in the interior of that under the left one. -/
 theorem support_comap_comp_subset_interior_right (h : π₁ ≫ a₂ = π₂ ≫ b₁)
     (ha : (I.comap a₂).support ≤ (I.comap a₁).support)
     (hb : ((I.comap b₂).support : Set V) ⊆ interior ((I.comap b₁).support : Set V)) :
@@ -129,7 +137,7 @@ open Limits
 
 variable {Z : Scheme.{u}} {t : Span (⊤ : MorphismProperty Scheme.{u}) ⊤ Z Z} {I : Z.IdealSheafData}
 
-/-- If the inverse image of `V(I)` under the right leg of a span lies in that under the left leg,
+/-- If the inverse image of $`V(I)` under the right leg of a span lies in that under the left leg,
 the same holds for the iterates of the span. -/
 theorem support_comap_iterate_r_le (h : (I.comap t.r).support ≤ (I.comap t.l).support) (n : ℕ) :
     (I.comap (t.iterate n).r).support ≤ (I.comap (t.iterate n).l).support := by
@@ -139,7 +147,7 @@ theorem support_comap_iterate_r_le (h : (I.comap t.r).support ≤ (I.comap t.l).
     rw [Span.iterate_succ, Span.comp_l, Span.comp_r]
     exact support_comap_comp_le pullback.condition ih h
 
-/-- If the inverse image of `V(I)` under the left leg of a span lies in that under the right leg,
+/-- If the inverse image of $`V(I)` under the left leg of a span lies in that under the right leg,
 the same holds for the iterates of the span. -/
 theorem support_comap_iterate_l_le (h : (I.comap t.l).support ≤ (I.comap t.r).support) (n : ℕ) :
     (I.comap (t.iterate n).l).support ≤ (I.comap (t.iterate n).r).support := by
@@ -149,8 +157,8 @@ theorem support_comap_iterate_l_le (h : (I.comap t.l).support ≤ (I.comap t.r).
     rw [Span.iterate_succ, Span.comp_l, Span.comp_r]
     exact support_comap_comp_le pullback.condition.symm h ih
 
-/-- An inequality between powers of the inverse images of `I` under the left and the right leg of a
-span gives one for its `n`-th iterate, with the `n`-th powers of the exponents. -/
+/-- An inequality between powers of the inverse images of {lean}`I` under the left and the right leg
+of a span gives one for its {lean}`n`-th iterate, with the {lean}`n`-th powers of the exponents. -/
 theorem comap_iterate_l_pow_le {a b : ℕ} (h : I.comap t.l ^ a ≤ I.comap t.r ^ b) (n : ℕ) :
     I.comap (t.iterate n).l ^ a ^ n ≤ I.comap (t.iterate n).r ^ b ^ n := by
   induction n with
@@ -159,8 +167,8 @@ theorem comap_iterate_l_pow_le {a b : ℕ} (h : I.comap t.l ^ a ≤ I.comap t.r 
     rw [Span.iterate_succ, Span.comp_l, Span.comp_r, pow_succ, pow_succ]
     exact comap_comp_pow_le pullback.condition ih h
 
-/-- An inequality between powers of the inverse images of `I` under the right and the left leg of a
-span gives one for its `n`-th iterate, with the `n`-th powers of the exponents. -/
+/-- An inequality between powers of the inverse images of {lean}`I` under the right and the left leg
+of a span gives one for its {lean}`n`-th iterate, with the {lean}`n`-th powers of the exponents. -/
 theorem comap_iterate_r_pow_le {a b : ℕ} (h : I.comap t.r ^ a ≤ I.comap t.l ^ b) (n : ℕ) :
     I.comap (t.iterate n).r ^ a ^ n ≤ I.comap (t.iterate n).l ^ b ^ n := by
   induction n with

@@ -18,6 +18,9 @@ import TauCeti.AlgebraicGeometry.Limits.Finite.Presentation
 import TauCeti.AlgebraicGeometry.Limits.Noetherian.Approximation
 import TauCeti.AlgebraicGeometry.Noetherian
 import TauCeti.CategoryTheory.MorphismProperty.Limits
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Proper families at a finite stage
@@ -26,10 +29,10 @@ For a cofiltered diagram with affine transition maps, a finitely presented famil
 quasi-compact stage that becomes proper over the limit is proper at a later stage.
 For a finitely presented morphism between models, properness descends from the limit to a
 later stage if the target model is quasi-compact and the transition maps become affine after
-base change to that model (`CategoryTheory.Limits.IsLimit.exists_isProper_baseChange`).
+base change to that model ({forward}`CategoryTheory.Limits.IsLimit.exists_isProper_baseChange`).
 
 Over an affine Noetherian base, the formal Chow construction
-`TauCeti.AlgebraicGeometry.exists_chowModification_of_finite_irreducibleComponents`
+{name}`TauCeti.AlgebraicGeometry.exists_chowModification_of_finite_irreducibleComponents`
 supplies a proper surjective modification with a projective immersion. That immersion is closed
 over the limit, hence closed at a finite stage. For a general affine base, a proper model over
 a finitely presented ℤ-scheme supplies the comparison at a finite stage. Properness is local
@@ -37,17 +40,17 @@ at the target, and finitely many affine pieces admit a common stage.
 If one stage is quasi-compact and quasi-separated, a proper finitely presented family over the
 limit descends to a proper finitely presented Cartesian model.
 
-Presenting the local scheme `Spec 𝒪_{S,s}` as the cofiltered limit of principal open
-neighbourhoods of `s` spreads properness out from the localization at `s` to an affine open
-neighbourhood of `s`
-(`AlgebraicGeometry.Scheme.Hom.exists_isAffineOpen_isProper_morphismRestrict`).
-Consequently, a morphism of finite presentation is proper if and only if its base changes to
-the local rings of `S` are proper
-(`AlgebraicGeometry.Scheme.Hom.isProper_iff_forall_fromSpecStalk`), and whenever every point of
-`S` specializes to a closed point — for instance when `S` is quasi-compact — it suffices to check
-the closed points
-(`AlgebraicGeometry.Scheme.Hom.isProper_iff_forall_isClosed_fromSpecStalk_of_forall_specializes`,
-`AlgebraicGeometry.Scheme.Hom.isProper_iff_forall_isClosed_fromSpecStalk`).
+Presenting the local scheme $`\operatorname{Spec} \mathcal{O}_{S,s}` as the cofiltered limit of
+principal open neighbourhoods of $`s` spreads properness out from the localization at $`s` to an
+affine open neighbourhood of $`s`
+({forward}`AlgebraicGeometry.Scheme.Hom.exists_isAffineOpen_isProper_morphismRestrict`).
+Consequently, a morphism of finite presentation is proper if and only if its base changes to the
+local rings of $`S` are proper
+({forward}`AlgebraicGeometry.Scheme.Hom.isProper_iff_forall_fromSpecStalk`), and whenever every
+point of $`S` specializes to a closed point — for instance when $`S` is quasi-compact — it suffices
+to check the closed points
+({forward}`AlgebraicGeometry.Scheme.Hom.isProper_iff_forall_isClosed_fromSpecStalk_of_forall_specializes`,
+{forward}`AlgebraicGeometry.Scheme.Hom.isProper_iff_forall_isClosed_fromSpecStalk`).
 
 References: The Stacks Project, Tags 081F and 01ZA.
 -/
@@ -206,7 +209,7 @@ private theorem exists_properModel_of_stageProperness
 
 /-- A proper finitely presented family over an affine scheme is the Cartesian base change of
 a proper finitely presented family of Noetherian schemes over an affine base finitely presented
-over `Spec ℤ`. -/
+over $`\operatorname{Spec} \mathbb{Z}`. -/
 theorem _root_.AlgebraicGeometry.Scheme.Hom.exists_isPullback_over_finitePresentation_of_isProper
     {X S : Scheme.{u}} [IsAffine S]
     (f : X ⟶ S) [IsProper f] [LocallyOfFinitePresentation f] :
@@ -282,11 +285,11 @@ theorem exists_isProper_pullback_snd
   have : LocallyOfFinitePresentation q := hR.2
   exact Functor.exists_isProper_pullback_snd_of_isLimit_affine E d hd j₀ q
 
-/-- Let `A ⟶ B` be a morphism of finite presentation over stage `i` of a cofiltered diagram.
-Suppose `B` is quasi-compact and the diagram over `i` has affine transition maps after base
-change to `B`. If the morphism becomes proper over the limit, it becomes proper at some
-later stage. Taking `B` to be the identity model recovers the family case
-(`exists_isProper_pullback_snd`, Stacks Project, Tag 081F). -/
+/-- Let $`A \longrightarrow B` be a morphism of finite presentation over stage {lean}`i` of a
+cofiltered diagram. Suppose {lean}`B` is quasi-compact and the diagram over {lean}`i` has affine
+transition maps after base change to {lean}`B`. If the morphism becomes proper over the limit, it
+becomes proper at some later stage. Taking {lean}`B` to be the identity model recovers the family
+case ({name}`exists_isProper_pullback_snd`, Stacks Project, Tag 081F). -/
 theorem exists_isProper_baseChange
     {I : Type u} [SmallCategory I] [IsCofilteredOrEmpty I] {D : I ⥤ Scheme.{u}}
     {c : Cone D} (hc : IsLimit c) {i : I} {A B : Over (D.obj i)}
@@ -324,9 +327,9 @@ end CategoryTheory.Limits.IsLimit
 
 namespace AlgebraicGeometry.Scheme.Hom
 
-/-- **Spreading out properness from a local scheme.** If `f : X ⟶ S` is of finite presentation and
-its base change to `Spec 𝒪_{S,s}` is proper, then `f` is proper over some affine open
-neighbourhood of `s`. -/
+/-- *Spreading out properness from a local scheme.* If $`f : X \longrightarrow S` is of finite
+presentation and its base change to $`\operatorname{Spec} \mathcal{O}_{S,s}` is proper, then
+{lean}`f` is proper over some affine open neighbourhood of {lean}`s`. -/
 theorem exists_isAffineOpen_isProper_morphismRestrict {X S : Scheme.{u}} (f : X ⟶ S)
     [LocallyOfFinitePresentation f] [QuasiCompact f] [QuasiSeparated f] (s : S)
     [IsProper (pullback.snd f (S.fromSpecStalk s))] :
@@ -355,8 +358,10 @@ theorem exists_isAffineOpen_isProper_morphismRestrict {X S : Scheme.{u}} (f : X 
     (MorphismProperty.arrow_mk_iso_iff (@IsProper) (morphismRestrictOpensRange f (g j))).mpr
       inferInstance⟩
 
-/-- **Local properness criterion.** A morphism of finite presentation `f : X ⟶ S` is proper if
-and only if its base change `X ×_S Spec 𝒪_{S,s} ⟶ Spec 𝒪_{S,s}` is proper for every `s : S`. -/
+/-- *Local properness criterion.* A morphism of finite presentation $`f : X \longrightarrow S` is
+proper if and only if its base change
+$`X \times_S \operatorname{Spec} \mathcal{O}_{S,s} \longrightarrow \operatorname{Spec} \mathcal{O}_{S,s}`
+is proper for every $`s : S`. -/
 theorem isProper_iff_forall_fromSpecStalk {X S : Scheme.{u}} (f : X ⟶ S)
     [LocallyOfFinitePresentation f] [QuasiCompact f] [QuasiSeparated f] :
     IsProper f ↔ ∀ s : S, IsProper (pullback.snd f (S.fromSpecStalk s)) := by
@@ -368,9 +373,10 @@ theorem isProper_iff_forall_fromSpecStalk {X S : Scheme.{u}} (f : X ⟶ S)
   exact IsZariskiLocalAtTarget.of_iSup_eq_top U
     (eq_top_iff.mpr fun s _ ↦ Opens.mem_iSup.mpr ⟨s, hsU s⟩) hprop
 
-/-- **Local properness criterion at closed points.** If every point of `S` specializes to a closed
-point, then a morphism of finite presentation `f : X ⟶ S` is proper if and only if its base change
-to `Spec 𝒪_{S,s}` is proper for every closed point `s : S`. -/
+/-- *Local properness criterion at closed points.* If every point of {lean}`S` specializes to a
+closed point, then a morphism of finite presentation $`f : X \longrightarrow S` is proper if and
+only if its base change to $`\operatorname{Spec} \mathcal{O}_{S,s}` is proper for every closed point
+$`s : S`. -/
 theorem isProper_iff_forall_isClosed_fromSpecStalk_of_forall_specializes {X S : Scheme.{u}}
     (f : X ⟶ S) [LocallyOfFinitePresentation f] [QuasiCompact f] [QuasiSeparated f]
     (hclosed : ∀ x : S, ∃ s : S, x ⤳ s ∧ IsClosed ({s} : Set S)) :
@@ -386,9 +392,10 @@ theorem isProper_iff_forall_isClosed_fromSpecStalk_of_forall_specializes {X S : 
   obtain ⟨s, hxs, hs⟩ := hclosed x
   exact Opens.mem_iSup.mpr ⟨⟨s, hs⟩, hxs.mem_open (U ⟨s, hs⟩).isOpen (hsU ⟨s, hs⟩)⟩
 
-/-- **Local properness criterion at closed points over a quasi-compact base.** Over a
-quasi-compact base `S`, a morphism of finite presentation `f : X ⟶ S` is proper if and only if its
-base change to `Spec 𝒪_{S,s}` is proper for every closed point `s : S`. -/
+/-- *Local properness criterion at closed points over a quasi-compact base.* Over a quasi-compact
+base {lean}`S`, a morphism of finite presentation $`f : X \longrightarrow S` is proper if and only
+if its base change to $`\operatorname{Spec} \mathcal{O}_{S,s}` is proper for every closed point
+$`s : S`. -/
 theorem isProper_iff_forall_isClosed_fromSpecStalk {X S : Scheme.{u}} [CompactSpace S]
     (f : X ⟶ S) [LocallyOfFinitePresentation f] [QuasiCompact f] [QuasiSeparated f] :
     IsProper f ↔

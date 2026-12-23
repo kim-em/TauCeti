@@ -8,30 +8,34 @@ module
 public import TauCeti.AlgebraicGeometry.IntersectionNumber.ExceptionalCurve.Basic
 public import TauCeti.AlgebraicGeometry.IntersectionNumber.Matrix
 public import TauCeti.AlgebraicGeometry.SpecialFiber.Weight
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Exceptional components of the special fibre
 
-Let `X` be a regular model over a local ring `R` of dimension at most one. If a component `Cⱼ` of
-the special fibre, with its reduced structure, is an exceptional curve of the first kind, then its
-diagonal entry `aⱼⱼ` of the intersection matrix is minus its weight `wⱼ`
-(`AlgebraicGeometry.Scheme.Hom.specialFiberIntersectionMatrix_self_eq_neg_specialFiberWeight`).
-Together with the vanishing of the genus of `Cⱼ` over its constant field
-(`IsExceptionalCurveOfFirstKind.finrank_globalSections_cohomology_one_trivial_eq_zero`), this
-says that `j` is a `(-1)`-index of the numerical type
-(`TauCeti.NumericalType.IsMinusOneIndex`). This is the numerical shadow of an exceptional curve
-on which the combinatorial theory of minimal numerical types rests.
+Let $`X` be a regular model over a local ring $`R` of dimension at most one. If a component $`C_j`
+of the special fibre, with its reduced structure, is an exceptional curve of the first kind, then
+its diagonal entry $`a_{jj}` of the intersection matrix is minus its weight $`w_j`
+({forward}`AlgebraicGeometry.Scheme.Hom.specialFiberIntersectionMatrix_self_eq_neg_specialFiberWeight`).
+Together with the vanishing of the genus of $`C_j` over its constant field
+({name (full := AlgebraicGeometry.Scheme.IdealSheafData.IsExceptionalCurveOfFirstKind.finrank_globalSections_cohomology_one_trivial_eq_zero)}`IsExceptionalCurveOfFirstKind.finrank_globalSections_cohomology_one_trivial_eq_zero`),
+this says that $`j` is a $`(-1)`-index of the numerical type
+({name (scope := "TauCeti.AlgebraicGeometry.Curves.StableReduction.NumericalType.Minimal")}`TauCeti.NumericalType.IsMinusOneIndex`).
+This is the numerical shadow of an exceptional curve on which the combinatorial theory of minimal
+numerical types rests.
 
 ## Main results
 
-* `AlgebraicGeometry.Scheme.Hom.specialFiberIntersectionMatrix_self_eq_neg_specialFiberWeight`:
+* {forward}`AlgebraicGeometry.Scheme.Hom.specialFiberIntersectionMatrix_self_eq_neg_specialFiberWeight`:
   the diagonal entry of the intersection matrix of a regular model at an exceptional component.
 
 ## References
 
-* [The Stacks Project, Tag 0C76](https://stacks.math.columbia.edu/tag/0C76): `(-1)`-indices of
+* [The Stacks Project, Tag 0C76](https://stacks.math.columbia.edu/tag/0C76): $`(-1)`-indices of
   numerical types, the numerical counterpart of exceptional curves.
-* Q. Liu, *Algebraic Geometry and Arithmetic Curves*, Section 9.3, on exceptional divisors and
+* Q. Liu, _Algebraic Geometry and Arithmetic Curves_, Section 9.3, on exceptional divisors and
   Castelnuovo's criterion on regular fibred surfaces.
 -/
 
@@ -50,15 +54,15 @@ variable {R : Type u} [CommRing R] [IsLocalRing R] [Ring.DimensionLEOne R]
   {X : Scheme.{u}} (toBase : X ⟶ Spec (.of R)) [IsIntegral X] [IsNoetherian X]
   [TauCeti.AlgebraicGeometry.IsRegular X]
 
-/-- **An exceptional component of the special fibre is a `(-1)`-component.** Let `X` be a regular
-Noetherian integral scheme over a local ring `R` of dimension at most one, with generic point
-away from the closed point. If the component `Cⱼ` of
-the special fibre, with its reduced structure, is an exceptional curve of the first kind, then the
-diagonal entry `aⱼⱼ = (Cⱼ · Cⱼ)` of the intersection matrix of the special fibre is minus the
-weight `wⱼ = dim_k H⁰(Cⱼ, 𝒪_{Cⱼ})` over the residue field `k` of `R`. Together with
-`IsExceptionalCurveOfFirstKind.finrank_globalSections_cohomology_one_trivial_eq_zero`, which
-makes the genus of `Cⱼ` over its constant field zero, this is the condition of a `(-1)`-index of
-the numerical type. -/
+/-- *An exceptional component of the special fibre is a $`(-1)`-component.* Let {lean}`X` be a
+regular Noetherian integral scheme over a local ring {lean}`R` of dimension at most one, with
+generic point away from the closed point. If the component $`C_j` of the special fibre, with its
+reduced structure, is an exceptional curve of the first kind, then the diagonal entry
+$`a_{jj} = (C_j \cdot C_j)` of the intersection matrix of the special fibre is minus the weight
+$`w_j = \dim_k H^0(C_j, \mathcal{O}_{C_j})` over the residue field $`k` of {lean}`R`. Together with
+{name (full := AlgebraicGeometry.Scheme.IdealSheafData.IsExceptionalCurveOfFirstKind.finrank_globalSections_cohomology_one_trivial_eq_zero)}`IsExceptionalCurveOfFirstKind.finrank_globalSections_cohomology_one_trivial_eq_zero`,
+which makes the genus of $`C_j` over its constant field zero, this is the condition of a
+$`(-1)`-index of the numerical type. -/
 theorem specialFiberIntersectionMatrix_self_eq_neg_specialFiberWeight
     (hη : toBase (genericPoint X) ≠ closedPoint R)
     (j : (toBase.finite_setOf_base_eq_closedPoint

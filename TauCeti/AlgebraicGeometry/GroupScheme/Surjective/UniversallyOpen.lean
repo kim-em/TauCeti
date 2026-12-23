@@ -12,28 +12,32 @@ public import Mathlib.CategoryTheory.Monoidal.Grp
 import Mathlib.FieldTheory.IsAlgClosed.AlgebraicClosure
 import TauCeti.AlgebraicGeometry.GroupScheme.Surjective.AlgClosed
 import TauCeti.CategoryTheory.Comma.Over
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Universally open homomorphisms onto geometrically connected group schemes
 
-Let `φ : G ⟶ H` be a homomorphism of group schemes locally of finite type over a field `k`, with
-`H` geometrically connected. If `φ` is universally open, for instance flat and locally of finite
-presentation, then `φ` is surjective.
+Let $`\varphi : G \longrightarrow H` be a homomorphism of group schemes locally of finite type over
+a field $`k`, with $`H` geometrically connected. If $`\varphi` is universally open, for instance
+flat and locally of finite presentation, then $`\varphi` is surjective.
 
-The base change of `φ` to an algebraic closure `K` of `k` is open onto the connected group scheme
-`H_K`, hence surjective (`TauCeti.GroupScheme.surjective_of_isOpen_range`), and surjectivity
-descends from `K` to `k`.
+The base change of $`\varphi` to an algebraic closure $`K` of $`k` is open onto the connected group
+scheme $`H_K`, hence surjective ({name}`TauCeti.GroupScheme.surjective_of_isOpen_range`), and
+surjectivity descends from $`K` to $`k`.
 
 This applies to the Lang map of a commutative group scheme over a finite field, which is étale.
 
 ## Main results
 
-* `TauCeti.GroupScheme.surjective_of_universallyOpen`: a universally open homomorphism of group
-  schemes locally of finite type over a field onto a geometrically connected one is surjective.
+* {forward}`TauCeti.GroupScheme.surjective_of_universallyOpen`: a universally open homomorphism of
+  group schemes locally of finite type over a field onto a geometrically connected one is
+  surjective.
 
 ## References
 
-* J. S. Milne, *Algebraic Groups*, Cambridge Stud. Adv. Math. 170 (2017), the proof of
+* J. S. Milne, _Algebraic Groups_, Cambridge Stud. Adv. Math. 170 (2017), the proof of
   Theorem 16.1.
 -/
 
@@ -45,10 +49,10 @@ namespace TauCeti.GroupScheme
 
 universe u
 
-/-- **A universally open homomorphism onto a geometrically connected group scheme is
-surjective.** Let `φ : G ⟶ H` be a homomorphism of group schemes locally of finite type over a
-field `k`, with `H` geometrically connected. If `φ` is universally open, for instance flat and
-locally of finite presentation, then `φ` is surjective. -/
+/-- *A universally open homomorphism onto a geometrically connected group scheme is surjective.* Let
+$`\varphi : G \longrightarrow H` be a homomorphism of group schemes locally of finite type over a
+field {lean}`k`, with {lean}`H` geometrically connected. If {lean}`φ` is universally open, for
+instance flat and locally of finite presentation, then {lean}`φ` is surjective. -/
 theorem surjective_of_universallyOpen {k : Type u} [Field k]
     {G H : Grp (Over (Spec (CommRingCat.of k)))} (φ : G ⟶ H) [LocallyOfFiniteType G.X.hom]
     [LocallyOfFiniteType H.X.hom] [GeometricallyConnected H.X.hom]

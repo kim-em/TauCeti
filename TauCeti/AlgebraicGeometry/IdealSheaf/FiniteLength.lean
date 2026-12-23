@@ -10,6 +10,8 @@ public import Mathlib.AlgebraicGeometry.Artinian
 import TauCeti.RingTheory.Length
 import TauCeti.Topology.KrullDimension.Basic
 
+set_option doc.verso true
+
 /-!
 # Ideal sheaves with finite colength at every stalk
 
@@ -85,9 +87,10 @@ theorem isClosed_singleton_of_length_stalkIdeal_lt_top
   simpa only [Set.image_singleton] using
     I.subschemeι.isClosedEmbedding.isClosedMap _ hclosed
 
-/-- **The order at a point of finite colength.** At a point of the support where the ideal sheaf
-has finite colength and the Noetherian local ring has positive dimension, the order of the ideal
-sheaf is a positive natural number `r`: the stalk ideal lies in `𝔪ʳ` but not in `𝔪ʳ⁺¹`. -/
+/-- *The order at a point of finite colength.* At a point of the support where the ideal sheaf has
+finite colength and the Noetherian local ring has positive dimension, the order of the ideal sheaf
+is a positive natural number $`r`: the stalk ideal lies in $`\mathfrak{m}^r` but not in
+$`\mathfrak{m}^{r+1}`. -/
 theorem exists_le_maximalIdeal_pow_not_le_succ_of_length_stalkIdeal_lt_top {x : X}
     [IsNoetherianRing (X.presheaf.stalk x)] (hx : x ∈ I.support)
     (h : Module.length (X.presheaf.stalk x) (X.presheaf.stalk x ⧸ I.stalkIdeal x) < ⊤)
@@ -110,7 +113,7 @@ theorem exists_le_maximalIdeal_pow_not_le_succ_of_length_stalkIdeal_lt_top {x : 
     rw [← hr, Nat.cast_le] at this
     omega
 
-/-- **Closed points in the support give finite colength.** If the closed subscheme of an
+/-- *Closed points in the support give finite colength.* If the closed subscheme of an
 ideal sheaf is locally Noetherian and every point of its support is closed in the ambient scheme,
 every stalk quotient of the ideal sheaf has finite length. -/
 theorem length_stalkIdeal_lt_top_of_forall_isClosed_singleton

@@ -11,6 +11,8 @@ public import TauCeti.AlgebraicGeometry.LineBundle.Functoriality
 public import TauCeti.AlgebraicGeometry.LineBundle.LocalRing
 import TauCeti.AlgebraicGeometry.LineBundle.NonvanishingLocus
 
+set_option doc.verso true
+
 /-!
 # Trivializations of line bundles near a fibre
 

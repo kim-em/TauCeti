@@ -8,6 +8,8 @@ module
 public import TauCeti.AlgebraicGeometry.Hilbert.Basic
 public import TauCeti.AlgebraicGeometry.Morphisms.Flat.Rank
 
+set_option doc.verso true
+
 /-!
 # Finite locally free closed subschemes on affine schemes
 
@@ -27,8 +29,8 @@ namespace AlgebraicGeometry
 
 variable {X S : Scheme.{u}}
 
-/-- Over affine schemes, a closed subscheme is finite locally free of degree `d` exactly
-when its quotient coordinate algebra is finite, flat and of rank `d`. -/
+/-- Over affine schemes, a closed subscheme is finite locally free of degree {lean}`d` exactly
+when its quotient coordinate algebra is finite, flat and of rank {lean}`d`. -/
 theorem Scheme.IdealSheafData.isFiniteLocallyFreeOfDegree_iff_of_isAffine
     [IsAffine X] [IsAffine S] (I : X.IdealSheafData) (f : X ⟶ S) (d : ℕ) :
     I.IsFiniteLocallyFreeOfDegree f d ↔

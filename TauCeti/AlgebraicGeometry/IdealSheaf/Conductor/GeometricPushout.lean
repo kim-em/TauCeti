@@ -8,27 +8,29 @@ module
 public import TauCeti.AlgebraicGeometry.IdealSheaf.Conductor.Sections
 public import TauCeti.AlgebraicGeometry.Gluing.AffinePushout.Recognition
 
+set_option doc.verso true
+
 /-!
 # Reconstruction from the conductor square
 
-For a finite schematically dominant morphism `f : X ⟶ Y`, its actual conductor
-subschemes reconstruct `Y` as a geometric pushout: both the topology and the
-structure sheaf are obtained by gluing `X` and the target conductor along the
+For a finite schematically dominant morphism $`f : X \longrightarrow Y`, its actual conductor
+subschemes reconstruct $`Y` as a geometric pushout: both the topology and the
+structure sheaf are obtained by gluing $`X` and the target conductor along the
 source conductor. Consequently, compatible morphisms from these schemes to any
-scheme descend uniquely to `Y`.
+scheme descend uniquely to $`Y`.
 
 No reducedness, Noetherianity or birationality is required. In particular, this
 applies to finite surjective morphisms with reduced target, using
-`AlgebraicGeometry.IsSchemeTheoreticallyDominant.of_isDominant`. The conductor
+{name}`AlgebraicGeometry.IsSchemeTheoreticallyDominant.of_isDominant`. The conductor
 ideals retain their full scheme structures, including nilpotents.
 
 The affine section comparison is
-`AlgebraicGeometry.Scheme.Hom.isPullback_conductorSubschemeMap_appLE`;
+{name}`AlgebraicGeometry.Scheme.Hom.isPullback_conductorSubschemeMap_appLE`;
 the affine Ferrand theorem and gluing on the affine basis give the global result.
 
 ## References
 
-* D. Ferrand, *Conducteur, descente et pincement*, Bull. Soc. Math. France 131
+* D. Ferrand, _Conducteur, descente et pincement_, Bull. Soc. Math. France 131
   (2003), Introduction and Théorème 5.1.
 * The Stacks Project, [Lemma 37.14.1](https://stacks.math.columbia.edu/tag/0ET0).
 -/

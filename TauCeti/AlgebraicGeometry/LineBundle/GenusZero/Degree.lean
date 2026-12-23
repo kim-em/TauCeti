@@ -19,20 +19,22 @@ import TauCeti.AlgebraicGeometry.Geometrically.GlobalSections
 import TauCeti.AlgebraicGeometry.Curves.Degree.RationalPoint
 import Mathlib.Algebra.Ring.Int.Parity
 
+set_option doc.verso true
+
 /-!
 # The image of degree on a smooth curve of genus zero
 
-Euler degree is injective on a smooth proper geometrically connected curve of genus zero,
-and on every field-valued base change of that curve. A degree-one class exists exactly when
-the curve has a rational point. For a curve without a rational point, the image is the even
-integers. The surjectivity result in the presence of a rational point is
-`LineBundleClass.eulerDegree_surjective_of_smooth_of_section` in
-`TauCeti.AlgebraicGeometry.Curves.Degree.RationalPoint`.
+Euler degree is injective on a smooth proper geometrically connected curve of genus zero, and on
+every field-valued base change of that curve. A degree-one class exists exactly when the curve has a
+rational point. For a curve without a rational point, the image is the even integers. The
+surjectivity result in the presence of a rational point is
+{name (full := TauCeti.AlgebraicGeometry.LineBundleClass.eulerDegree_surjective_of_smooth_of_section)}`LineBundleClass.eulerDegree_surjective_of_smooth_of_section`
+in {module}`TauCeti.AlgebraicGeometry.Curves.Degree.RationalPoint`.
 
 A degree-two effective Cartier divisor always exists; without a rational point every effective
 Cartier divisor has even degree.
 
-The canonical line bundle has degree `-2`. Twisting an odd-degree class by an
+The canonical line bundle has degree $`-2`. Twisting an odd-degree class by an
 appropriate power of the canonical bundle gives degree one. The degree-one
 line-bundle criterion then gives a rational point.
 

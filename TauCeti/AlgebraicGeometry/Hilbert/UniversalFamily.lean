@@ -8,6 +8,8 @@ module
 public import TauCeti.AlgebraicGeometry.Hilbert.Basic
 public import TauCeti.AlgebraicGeometry.IdealSheaf.Functor.UniversalFamily
 
+set_option doc.verso true
+
 /-!
 # Universal families of the Hilbert functor of points
 

@@ -7,6 +7,9 @@ module
 
 public import TauCeti.AlgebraicGeometry.LineBundle.Cocycle
 public import TauCeti.AlgebraicGeometry.BaseChangeSection
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Descent of unit cocycles along base change
@@ -14,13 +17,16 @@ public import TauCeti.AlgebraicGeometry.BaseChangeSection
 When a morphism preserves global functions after every base change through the test scheme, a
 unit cocycle on the base change of a family is induced by a unique cocycle on the original family.
 
-`UnitCocycle.pullBaseChange` pulls a cocycle back along the projections from the base changed
-family. `UnitCocycle.ofBaseChange` recovers its values on the original family by inverting the
-pullback on global functions. The two operations form `UnitCocycle.baseChangeEquiv`.
+{forward (full := TauCeti.AlgebraicGeometry.UnitCocycle.pullBaseChange)}`UnitCocycle.pullBaseChange`
+pulls a cocycle back along the projections from the base changed family.
+{forward (full := TauCeti.AlgebraicGeometry.UnitCocycle.ofBaseChange)}`UnitCocycle.ofBaseChange`
+recovers its values on the original family by inverting the pullback on global functions. The two
+operations form
+{forward (full := TauCeti.AlgebraicGeometry.UnitCocycle.baseChangeEquiv)}`UnitCocycle.baseChangeEquiv`.
 
 This construction adapts two declarations from the Jacobian formalization:
-`AlgebraicGeometry.DescentCocycle.ofBaseChange` and
-`AlgebraicGeometry.DescentCocycle.pull_ofBaseChange`.
+{forward}`AlgebraicGeometry.DescentCocycle.ofBaseChange` and
+{forward}`AlgebraicGeometry.DescentCocycle.pull_ofBaseChange`.
 -/
 
 public noncomputable section

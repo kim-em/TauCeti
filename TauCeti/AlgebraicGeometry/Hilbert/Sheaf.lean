@@ -11,6 +11,8 @@ public import Mathlib.AlgebraicGeometry.Sites.BigZariski
 public import TauCeti.AlgebraicGeometry.Morphisms.OpenImmersion
 import TauCeti.AlgebraicGeometry.BaseChangeSection
 
+set_option doc.verso true
+
 /-!
 # The Hilbert functor is a Zariski sheaf
 

@@ -10,6 +10,8 @@ public import TauCeti.AlgebraicGeometry.Fibers.Finite
 public import Mathlib.AlgebraicGeometry.Morphisms.Finite
 import TauCeti.AlgebraicGeometry.LineBundle.Fiber.Triviality
 
+set_option doc.verso true
+
 /-!
 # Local triviality of line bundles over finite morphisms
 
@@ -27,8 +29,8 @@ open _root_.AlgebraicGeometry Scheme
 
 universe u
 
-/-- For a finite morphism `f : X ⟶ Y`, each point of `Y` has a neighborhood whose
-inverse image trivializes a given line bundle on `X`. -/
+/-- For a finite morphism $`f : X \longrightarrow Y`, each point of {lean}`Y` has a neighborhood
+whose inverse image trivializes a given line bundle on {lean}`X`. -/
 theorem exists_preimage_trivialization_of_isFinite {X Y : Scheme.{u}} (f : X ⟶ Y)
     [IsFinite f] (L : InvertibleSheaf X) (y : Y) :
     ∃ W : Y.Opens, y ∈ W ∧

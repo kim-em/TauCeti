@@ -8,12 +8,15 @@ module
 public import Mathlib.CategoryTheory.Monoidal.Cartesian.CommGrp_
 public import Mathlib.GroupTheory.Subgroup.Center
 public import TauCeti.AlgebraicGeometry.GroupScheme.Isogeny.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Central isogenies of group schemes
 
 Over the spectrum of a commutative ring, an isogeny of group schemes
-(`TauCeti.GroupScheme.IsIsogeny`) is central when its scheme-theoretic kernel is central. We
+({name}`TauCeti.GroupScheme.IsIsogeny`) is central when its scheme-theoretic kernel is central. We
 express the latter condition intrinsically through the functor of points: for every test scheme
 over the base, every point killed by the homomorphism commutes with every other point of the
 source.
@@ -29,19 +32,19 @@ central kernel and that every isogeny out of a commutative group scheme is centr
 
 ## Main declarations
 
-* `TauCeti.GroupScheme.pointMap`: the homomorphism induced on points over a test scheme.
-* `TauCeti.GroupScheme.pointMap_injective_of_mono`: a morphism monic in `Over X` induces an
-  injective map on points over every test scheme.
-* `TauCeti.GroupScheme.HasCentralKernel`: every functor-of-points kernel is central.
-* `TauCeti.GroupScheme.hasCentralKernel`: the corresponding morphism property.
-* `TauCeti.GroupScheme.centralIsogenies`: the central-isogeny morphism property.
-* `TauCeti.GroupScheme.IsCentralIsogeny`: an isogeny with central kernel.
-* `TauCeti.GroupScheme.isCentralIsogeny_iff_isIsogeny_and_hasCentralKernel`: the predicate-level
-  bridge to the two constituent properties.
+* {forward}`TauCeti.GroupScheme.pointMap`: the homomorphism induced on points over a test scheme.
+* {forward}`TauCeti.GroupScheme.pointMap_injective_of_mono`: a morphism monic in
+  {name}`CategoryTheory.Over` $`X` induces an injective map on points over every test scheme.
+* {forward}`TauCeti.GroupScheme.HasCentralKernel`: every functor-of-points kernel is central.
+* {forward}`TauCeti.GroupScheme.hasCentralKernel`: the corresponding morphism property.
+* {forward}`TauCeti.GroupScheme.centralIsogenies`: the central-isogeny morphism property.
+* {forward}`TauCeti.GroupScheme.IsCentralIsogeny`: an isogeny with central kernel.
+* {forward}`TauCeti.GroupScheme.isCentralIsogeny_iff_isIsogeny_and_hasCentralKernel`: the
+  predicate-level bridge to the two constituent properties.
 
 ## References
 
-* J. S. Milne, *Algebraic Groups* (2017), §18.a.
+* J. S. Milne, _Algebraic Groups_ (2017), §18.a.
 -/
 
 public section
@@ -83,8 +86,8 @@ theorem pointMap_comp (f : G ⟶ H) (g : H ⟶ K) (T : Over X) :
   ext h
   simp
 
-/-- A group-scheme morphism monic in `Over X` induces an injective map on points over every test
-scheme. -/
+/-- A group-scheme morphism monic in {lean}`Over X` induces an injective map on points over every
+test scheme. -/
 theorem pointMap_injective_of_mono (e : G ⟶ H) [Mono e.hom.hom] (T : Over X) :
     Function.Injective (pointMap e T) := by
   intro g h hgh
@@ -100,7 +103,7 @@ def hasCentralKernel (X : Scheme) : MorphismProperty (Grp (Over X)) :=
   fun G _ f ↦
     ∀ (T : Over X) (g : T ⟶ G.X), g ≫ f.hom.hom = 1 → ∀ h : T ⟶ G.X, Commute g h
 
-/-- A group-scheme morphism has central kernel when it belongs to `hasCentralKernel X`. -/
+/-- A group-scheme morphism has central kernel when it belongs to {lean}`hasCentralKernel X`. -/
 abbrev HasCentralKernel (f : G ⟶ H) : Prop :=
   hasCentralKernel X f
 

@@ -9,45 +9,49 @@ public import TauCeti.AlgebraicGeometry.LineBundle.GlobalGeneration.Class
 public import TauCeti.AlgebraicGeometry.Modules.Pullback.FlatBaseChange
 import TauCeti.AlgebraicGeometry.LineBundle.GlobalGeneration.Pullback
 import TauCeti.AlgebraicGeometry.Morphisms.Flat.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Global generation descends along flat base change
 
-Let `X` be a quasi-compact quasi-separated scheme over a commutative ring `R`, let `R → S` be a
-flat ring map and let `g : Y = X ×_R S ⟶ X` be the base change. This file proves that a line
-bundle `L` on `X` is globally generated as soon as its pullback `g^* L` is, provided `g` is
-surjective; for a faithfully flat `R → S`, for instance a field extension `K / k`, the base change
-`g` is surjective, so `L` is globally generated exactly when `g^* L` is.
+Let $`X` be a quasi-compact quasi-separated scheme over a commutative ring $`R`, let $`R \to S` be a
+flat ring map and let $`g : Y = X \times_R S \to X` be the base change. This file proves that a line
+bundle $`L` on $`X` is globally generated as soon as its pullback $`g^* L` is, provided $`g` is
+surjective; for a faithfully flat $`R \to S`, for instance a field extension $`K / k`, the base
+change $`g` is surjective, so $`L` is globally generated exactly when $`g^* L` is.
 
 The proof reads global generation pointwise. By flat base change of sections
-(`AlgebraicGeometry.Scheme.Hom.span_range_pullbackSections_of_isPullback`), the global sections
-of `g^* L` are `S`-linear combinations of pullbacks `g^* s` of global sections `s` of `L`. Vanishing
-at a point `y` of `Y` is a linear condition on sections of an invertible sheaf: the sections that
-vanish at `y` are closed under sums and under multiplication by functions. Hence, if every
-pullback `g^* s` vanished at `y`, every global section of `g^* L` would vanish at `y`. Since the
-nonvanishing locus of `g^* s` is the preimage of that of `s`, a section of `g^* L` generating at
-`y` produces a section of `L` generating at `g y`, and every point of `X` is of this form.
+({name}`AlgebraicGeometry.Scheme.Hom.span_range_pullbackSections_of_isPullback`), the global
+sections of $`g^* L` are $`S`-linear combinations of pullbacks $`g^* s` of global sections $`s` of
+$`L`. Vanishing at a point $`y` of $`Y` is a linear condition on sections of an invertible sheaf:
+the sections that vanish at $`y` are closed under sums and under multiplication by functions. Hence,
+if every pullback $`g^* s` vanished at $`y`, every global section of $`g^* L` would vanish at $`y`.
+Since the nonvanishing locus of $`g^* s` is the preimage of that of $`s`, a section of $`g^* L`
+generating at $`y` produces a section of $`L` generating at $`g(y)`, and every point of $`X` is of
+this form.
 
-On line-bundle classes this says that global generation of a class on `X` can be tested after any
-faithfully flat base change, in particular after any extension of the ground field. It is the
-input that makes semiampleness over a field independent of the ground field
-(`TauCeti.AlgebraicGeometry.LineBundleClass.isSemiample_pullback_iff_of_isPullback`).
+On line-bundle classes this says that global generation of a class on $`X` can be tested after any
+faithfully flat base change, in particular after any extension of the ground field. It is the input
+that makes semiampleness over a field independent of the ground field
+({name (scope := "TauCeti.AlgebraicGeometry.LineBundle.Semiample.Basic")}`TauCeti.AlgebraicGeometry.LineBundleClass.isSemiample_pullback_iff_of_isPullback`).
 
 ## Main results
 
-* `TauCeti.AlgebraicGeometry.InvertibleSheaf.IsGloballyGenerated.of_pullback`: for flat `R → S`
-  and surjective `g`, global generation of `g^* L` implies that of `L`;
-* `TauCeti.AlgebraicGeometry.InvertibleSheaf.isGloballyGenerated_pullback_iff_of_isPullback`: for
-  faithfully flat `R → S`, `g^* L` is globally generated exactly when `L` is;
-* `TauCeti.AlgebraicGeometry.LineBundleClass.IsGloballyGenerated.of_pullback` and
-  `TauCeti.AlgebraicGeometry.LineBundleClass.isGloballyGenerated_pullback_iff_of_isPullback`: the
-  same statements for line-bundle classes.
+* {forward}`TauCeti.AlgebraicGeometry.InvertibleSheaf.IsGloballyGenerated.of_pullback`: for flat
+  $`R \to S` and surjective $`g`, global generation of $`g^* L` implies that of $`L`;
+* {forward}`TauCeti.AlgebraicGeometry.InvertibleSheaf.isGloballyGenerated_pullback_iff_of_isPullback`:
+  for faithfully flat $`R \to S`, $`g^* L` is globally generated exactly when $`L` is;
+* {forward}`TauCeti.AlgebraicGeometry.LineBundleClass.IsGloballyGenerated.of_pullback` and
+  {forward}`TauCeti.AlgebraicGeometry.LineBundleClass.isGloballyGenerated_pullback_iff_of_isPullback`:
+  the same statements for line-bundle classes.
 
 ## References
 
 * The Stacks Project, Lemma 30.5.2 (Tag 02KH), flat base change of cohomology, here of global
   sections.
-* R. Hartshorne, *Algebraic Geometry*, Chapter II, Section 7, for globally generated sheaves, and
+* R. Hartshorne, _Algebraic Geometry_, Chapter II, Section 7, for globally generated sheaves, and
   Proposition III.9.3, flat base change.
 -/
 
@@ -70,10 +74,10 @@ namespace InvertibleSheaf
 variable [CompactSpace X] [QuasiSeparatedSpace X]
 
 include H in
-/-- **Global generation descends along flat surjective base change.** Let `X` be a quasi-compact
-quasi-separated scheme over `R`, let `R → S` be flat and let `g : Y = X ×_R S ⟶ X` be the base
-change, assumed surjective. If the pullback `g^* L` of a line bundle `L` on `X` is globally
-generated, then so is `L`. -/
+/-- *Global generation descends along flat surjective base change.* Let {lean}`X` be a quasi-compact
+quasi-separated scheme over {lean}`R`, let $`R \to S` be flat and let $`g : Y = X \times_R S \to X`
+be the base change, assumed surjective. If the pullback $`g^* L` of a line bundle {lean}`L` on
+{lean}`X` is globally generated, then so is {lean}`L`. -/
 theorem IsGloballyGenerated.of_pullback [Module.Flat R S] [Surjective g] {L : InvertibleSheaf X}
     (h : ((InvertibleSheaf.pullback g).obj L).IsGloballyGenerated) : L.IsGloballyGenerated := by
   rw [isGloballyGenerated_iff] at h ⊢
@@ -113,10 +117,10 @@ theorem IsGloballyGenerated.of_pullback [Module.Flat R S] [Surjective g] {L : In
   exact ⟨TopologicalSpace.Opens.mem_top y, ht⟩
 
 include H in
-/-- **Global generation is tested after faithfully flat base change.** Let `X` be a quasi-compact
-quasi-separated scheme over `R`, let `R → S` be faithfully flat, for instance a field extension,
-and let `g : Y = X ×_R S ⟶ X` be the base change. A line bundle `L` on `X` is globally generated
-exactly when its pullback `g^* L` is. -/
+/-- *Global generation is tested after faithfully flat base change.* Let {lean}`X` be a
+quasi-compact quasi-separated scheme over {lean}`R`, let $`R \to S` be faithfully flat, for instance
+a field extension, and let $`g : Y = X \times_R S \to X` be the base change. A line bundle {lean}`L`
+on {lean}`X` is globally generated exactly when its pullback $`g^* L` is. -/
 theorem isGloballyGenerated_pullback_iff_of_isPullback [Module.FaithfullyFlat R S]
     {L : InvertibleSheaf X} :
     ((InvertibleSheaf.pullback g).obj L).IsGloballyGenerated ↔ L.IsGloballyGenerated := by
@@ -133,10 +137,10 @@ namespace LineBundleClass
 variable [CompactSpace X] [QuasiSeparatedSpace X]
 
 include H in
-/-- **Global generation of classes descends along flat surjective base change.** Let `X` be a
-quasi-compact quasi-separated scheme over `R`, let `R → S` be flat and let `g : Y = X ×_R S ⟶ X`
-be the base change, assumed surjective. If the pullback of a class `a` on `X` is globally
-generated, then so is `a`. -/
+/-- *Global generation of classes descends along flat surjective base change.* Let {lean}`X` be a
+quasi-compact quasi-separated scheme over {lean}`R`, let $`R \to S` be flat and let
+$`g : Y = X \times_R S \to X` be the base change, assumed surjective. If the pullback of a class
+{lean}`a` on {lean}`X` is globally generated, then so is {lean}`a`. -/
 theorem IsGloballyGenerated.of_pullback [Module.Flat R S] [Surjective g] {a : LineBundleClass X}
     (h : (LineBundleClass.pullback g a).IsGloballyGenerated) : a.IsGloballyGenerated := by
   obtain ⟨L, rfl⟩ := mk_surjective a
@@ -144,10 +148,10 @@ theorem IsGloballyGenerated.of_pullback [Module.Flat R S] [Surjective g] {a : Li
   exact isGloballyGenerated_mk_iff.mpr (InvertibleSheaf.IsGloballyGenerated.of_pullback H h)
 
 include H in
-/-- **Global generation of classes is tested after faithfully flat base change.** Let `X` be a
-quasi-compact quasi-separated scheme over `R`, let `R → S` be faithfully flat, for instance a field
-extension, and let `g : Y = X ×_R S ⟶ X` be the base change. A class `a` on `X` is globally
-generated exactly when its pullback to `Y` is. -/
+/-- *Global generation of classes is tested after faithfully flat base change.* Let {lean}`X` be a
+quasi-compact quasi-separated scheme over {lean}`R`, let $`R \to S` be faithfully flat, for instance
+a field extension, and let $`g : Y = X \times_R S \to X` be the base change. A class {lean}`a` on
+{lean}`X` is globally generated exactly when its pullback to {lean}`Y` is. -/
 theorem isGloballyGenerated_pullback_iff_of_isPullback [Module.FaithfullyFlat R S]
     {a : LineBundleClass X} :
     (LineBundleClass.pullback g a).IsGloballyGenerated ↔ a.IsGloballyGenerated := by

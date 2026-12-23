@@ -8,6 +8,8 @@ module
 public import TauCeti.AlgebraicGeometry.GroupAction.Orbit.Closure.Bounds
 public import Mathlib.Topology.KrullDimension
 
+set_option doc.verso true
+
 /-!
 # Finiteness from a dimension gap and finitely many orbits
 
@@ -21,7 +23,7 @@ in a given isomorphism class.
 
 ## References
 
-* B. Lawrence and A. Venkatesh, *Diophantine problems and p-adic period mappings*,
+* B. Lawrence and A. Venkatesh, _Diophantine problems and p-adic period mappings_,
   [arXiv:1807.02721v3](https://arxiv.org/abs/1807.02721v3), §3.5, proof of
   Proposition 3.4, and §6, proof of Lemma 6.2.
 -/

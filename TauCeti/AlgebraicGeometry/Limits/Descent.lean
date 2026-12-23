@@ -12,6 +12,9 @@ public import TauCeti.AlgebraicGeometry.Gluing.Separated
 public import TauCeti.AlgebraicGeometry.Morphisms.FinitePresentation.Basic
 public import Mathlib.AlgebraicGeometry.Morphisms.QuasiCompact
 import TauCeti.AlgebraicGeometry.Scheme.Opens
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Descent of finitely presented schemes
@@ -26,9 +29,9 @@ of the rings in the system.
 
 ## Main results
 
-* `CategoryTheory.Limits.IsLimit.exists_isPullback_of_finitePresentation`: a finitely presented
-  scheme over a cofiltered affine-transition limit with at least one quasi-compact quasi-separated
-  member is the base change of a finitely presented scheme over some stage.
+* {forward}`CategoryTheory.Limits.IsLimit.exists_isPullback_of_finitePresentation`: a finitely
+  presented scheme over a cofiltered affine-transition limit with at least one quasi-compact
+  quasi-separated member is the base change of a finitely presented scheme over some stage.
 
 ## References
 
@@ -49,8 +52,9 @@ variable {I : Type u} [Category.{u} I] {D : I ⥤ Scheme.{u}}
 
 section ModelData
 
-/-- The property that `f : X ⟶ c.pt` is the base change along `c.π.app i : c.pt ⟶ D.obj i` of a
-locally finitely presented, quasi-compact, quasi-separated scheme over some stage `D.obj i`. -/
+/-- The property that {lean}`f : X ⟶ c.pt` is the base change along
+{lean}`fun i : I => (c.π.app i : c.pt ⟶ D.obj i)` of a locally finitely presented, quasi-compact,
+quasi-separated scheme over some stage {lean}`fun i : I => D.obj i`. -/
 private def HasFiniteStageModel (c : Cone D) {X : Scheme.{u}} (f : X ⟶ c.pt) : Prop :=
   ∃ (i : I) (Y : Scheme.{u}) (p : Y ⟶ D.obj i) (a : X ⟶ Y),
     LocallyOfFinitePresentation p ∧ CompactSpace Y ∧ QuasiSeparatedSpace Y ∧

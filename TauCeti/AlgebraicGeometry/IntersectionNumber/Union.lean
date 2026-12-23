@@ -7,60 +7,65 @@ module
 
 public import TauCeti.AlgebraicGeometry.IntersectionNumber.Basic
 public import TauCeti.AlgebraicGeometry.LineBundle.BaseChange
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Degrees of line bundles on unions of closed subschemes
 
-Let `X` be a scheme over a field `k` and let `V(I)`, `V(J)` be closed subschemes of `X` meeting in
-a scheme `V(I ⊔ J)` finite over `k` (for instance in finitely many points, when `X` is locally of
-finite type over `k`: `Scheme.IdealSheafData.isFinite_subschemeι_comp_of_finite_support`). Then the
-degree of a line bundle on the union `V(I ⊓ J)` is the sum of its degrees on `V(I)` and on
-`V(J)`:
+Let $`X` be a scheme over a field $`k` and let $`V(I)`, $`V(J)` be closed subschemes of $`X` meeting
+in a scheme $`V(I \sqcup J)` finite over $`k` (for instance in finitely many points, when $`X` is
+locally of finite type over $`k`:
+{name (full := AlgebraicGeometry.Scheme.IdealSheafData.isFinite_subschemeι_comp_of_finite_support)}`Scheme.IdealSheafData.isFinite_subschemeι_comp_of_finite_support`).
+Then the degree of a line bundle on the union $`V(I \sqcap J)` is the sum of its degrees on $`V(I)`
+and on $`V(J)`:
 
-`(a · V(I ⊓ J)) = (a · V(I)) + (a · V(J))`
+$`(a \cdot V(I \sqcap J)) = (a \cdot V(I)) + (a \cdot V(J))`
 
-(`TauCeti.AlgebraicGeometry.LineBundleClass.intersectionNumber_subschemeι_inf`), as soon as line
-bundles on `V(I)` and `V(J)` have finite-dimensional `H⁰` and `H¹`. Here `(a · C)` is the
-Euler-characteristic degree of the pullback of `a` to `C`
-(`TauCeti.AlgebraicGeometry.LineBundleClass.intersectionNumber`).
+({forward}`TauCeti.AlgebraicGeometry.LineBundleClass.intersectionNumber_subschemeι_inf`), as soon as
+line bundles on $`V(I)` and $`V(J)` have finite-dimensional $`H^0` and $`H^1`. Here $`(a \cdot C)`
+is the Euler-characteristic degree of the pullback of $`a` to $`C`
+({name}`TauCeti.AlgebraicGeometry.LineBundleClass.intersectionNumber`).
 
 The proof tensors the Mayer–Vietoris sequence
-`0 ⟶ 𝒪_{V(I ⊓ J)} ⟶ 𝒪_{V(I)} ⊞ 𝒪_{V(J)} ⟶ 𝒪_{V(I ⊔ J)} ⟶ 0`
-(`AlgebraicGeometry.Scheme.IdealSheafData.shortExact_mayerVietoris`) with a line bundle `L`. By the
-projection formula its terms are the direct images of the restrictions of `L`. The last one lives
-on the finite scheme `V(I ⊔ J)`, where `L` is trivial, so it has no `H¹` and its Euler
-characteristic `dim_k Γ(V(I ⊔ J), 𝒪)` does not depend on `L`. Hence the Euler characteristics are
-additive along the sequence,
+$`0 \to \mathcal{O}_{V(I \sqcap J)} \to \mathcal{O}_{V(I)} \boxplus \mathcal{O}_{V(J)} \to \mathcal{O}_{V(I \sqcup J)} \to 0`
+({name}`AlgebraicGeometry.Scheme.IdealSheafData.shortExact_mayerVietoris`) with a line bundle $`L`.
+By the projection formula its terms are the direct images of the restrictions of $`L`. The last one
+lives on the finite scheme $`V(I \sqcup J)`, where $`L` is trivial, so it has no $`H^1` and its
+Euler characteristic $`\dim_k \Gamma(V(I \sqcup J), \mathcal{O})` does not depend on $`L`. Hence the
+Euler characteristics are additive along the sequence,
 
-`χ(L|_{V(I ⊓ J)}) + dim_k Γ(V(I ⊔ J), 𝒪) = χ(L|_{V(I)}) + χ(L|_{V(J)})`
+$`\chi(L|_{V(I \sqcap J)}) + \dim_k \Gamma(V(I \sqcup J), \mathcal{O}) = \chi(L|_{V(I)}) + \chi(L|_{V(J)})`
 
-(`FiniteLocallyFreeSheaf.FixedRank.eulerCharBelow_pullback_subschemeι_inf_add`), and subtracting
-the same identity for `𝒪_X` gives additivity of degrees. No vanishing of `H²` is needed, so `X`
-is not assumed to be a curve, and no hypothesis on the singularities of `V(I)` and `V(J)`
-enters.
+({name (full := TauCeti.AlgebraicGeometry.FiniteLocallyFreeSheaf.FixedRank.eulerCharBelow_pullback_subschemeι_inf_add)}`FiniteLocallyFreeSheaf.FixedRank.eulerCharBelow_pullback_subschemeι_inf_add`),
+and subtracting the same identity for $`\mathcal{O}_X` gives additivity of degrees. No vanishing of
+$`H^2` is needed, so $`X` is not assumed to be a curve, and no hypothesis on the singularities of
+$`V(I)` and $`V(J)` enters.
 
-By induction this gives additivity of degrees over a closed cover. Let `X` be a reduced scheme,
-quasi-compact and locally of finite type over `k`, covered by a nonempty finite
-family of closed subsets which pairwise meet in finitely many points, and such that line bundles
-restricted to the reduced closed subschemes on these subsets have finite-dimensional `H⁰` and `H¹`.
-Then the degree of a line bundle on `X` is the sum of its
-degrees on these reduced closed subschemes
-(`TauCeti.AlgebraicGeometry.LineBundleClass.eulerDegree_eq_sum_intersectionNumber_vanishingIdeal`).
-Applied to a reduced proper curve over `k`, such as a nodal curve, and the cover by its irreducible
+By induction this gives additivity of degrees over a closed cover. Let $`X` be a reduced scheme,
+quasi-compact and locally of finite type over $`k`, covered by a nonempty finite family of closed
+subsets which pairwise meet in finitely many points, and such that line bundles restricted to the
+reduced closed subschemes on these subsets have finite-dimensional $`H^0` and $`H^1`. Then the
+degree of a line bundle on $`X` is the sum of its degrees on these reduced closed subschemes
+({forward}`TauCeti.AlgebraicGeometry.LineBundleClass.eulerDegree_eq_sum_intersectionNumber_vanishingIdeal`).
+Applied to a reduced proper curve over $`k`, such as a nodal curve, and the cover by its irreducible
 components, this expresses the degree of a line bundle as the sum of its degrees on the components,
 as soon as the components meet in finitely many points and line bundles on them have
-finite-dimensional cohomology. The last step uses that on a reduced scheme the degree on the
-reduced closed subscheme on `⊤` is the degree on the whole scheme
-(`TauCeti.AlgebraicGeometry.LineBundleClass.intersectionNumber_vanishingIdeal_top`).
+finite-dimensional cohomology. The last step uses that on a reduced scheme the degree on the reduced
+closed subscheme on $`\top` is the degree on the whole scheme
+({forward}`TauCeti.AlgebraicGeometry.LineBundleClass.intersectionNumber_vanishingIdeal_top`).
 
 ## References
 
 * [The Stacks Project, Section 33.44, Tag 0AYQ](https://stacks.math.columbia.edu/tag/0AYQ):
   degrees of invertible modules on proper curves, and their additivity over the irreducible
   components.
-* [The Stacks Project, Lemma 33.4.6, Tag 0C4J](https://stacks.math.columbia.edu/tag/0C4J): the
-  exact sequence `0 → 𝒪_{Y ∪ Z} → 𝒪_Y × 𝒪_Z → 𝒪_{Y ∩ Z} → 0` of two closed subschemes.
-* R. Hartshorne, *Algebraic Geometry*, Lemma III.2.10: the cohomology of a sheaf supported on a
+* [The Stacks Project, Lemma 33.4.6, Tag 0C4J](https://stacks.math.columbia.edu/tag/0C4J): the exact
+  sequence
+  $`0 \to \mathcal{O}_{Y \cup Z} \to \mathcal{O}_Y \times \mathcal{O}_Z \to \mathcal{O}_{Y \cap Z} \to 0`
+  of two closed subschemes.
+* R. Hartshorne, _Algebraic Geometry_, Lemma III.2.10: the cohomology of a sheaf supported on a
   closed subscheme.
 -/
 
@@ -83,8 +88,8 @@ variable (k : Type u) [Field k] {X : Scheme.{u}} [X.Over (Spec (.of k))]
 
 variable {k} (I J : X.IdealSheafData) [IsFinite ((I ⊔ J).subschemeι ≫ X ↘ Spec (.of k))]
 
-/-- The finiteness hypothesis on `V(I)` for a line bundle `L`, for the vector bundle underlying
-`L`. -/
+/-- The finiteness hypothesis on $`V(I)` for a line bundle {lean}`L`, for the vector bundle
+underlying {lean}`L`. -/
 private lemma finiteDimensional_cohomology_pullback_toFixedRankOne {L : InvertibleSheaf X}
     (hI : ∀ i < 2, FiniteDimensional k
       (Cohomology ((InvertibleSheaf.pullback I.subschemeι).obj L).obj i)) :
@@ -95,9 +100,10 @@ private lemma finiteDimensional_cohomology_pullback_toFixedRankOne {L : Invertib
 
 namespace InvertibleSheaf
 
-/-- **Finiteness of cohomology on a union.** If the closed subschemes `V(I)` and `V(J)` meet in a
-scheme finite over `k`, and the restrictions of a line bundle `L` to them have finite-dimensional
-cohomology, then so do `H⁰` and `H¹` of its restriction to `V(I ⊓ J)`. -/
+/-- *Finiteness of cohomology on a union.* If the closed subschemes $`V(I)` and $`V(J)` meet in a
+scheme finite over {lean}`k`, and the restrictions of a line bundle {lean}`L` to them have
+finite-dimensional cohomology, then so do $`H^0` and $`H^1` of its restriction to $`V(I \sqcap J)`.
+-/
 theorem finiteDimensional_cohomology_pullback_subschemeι_inf (L : InvertibleSheaf X)
     (hI : ∀ i < 2, FiniteDimensional k
       (Cohomology ((InvertibleSheaf.pullback I.subschemeι).obj L).obj i))
@@ -116,10 +122,11 @@ end InvertibleSheaf
 
 namespace LineBundleClass
 
-/-- **Additivity of degrees on a union of closed subschemes.** If the closed subschemes `V(I)` and
-`V(J)` of a scheme over `k` meet in a scheme finite over `k`, and the restrictions to them of line
-bundles on `X` have finite-dimensional cohomology, then the degree of a line-bundle class on the
-union `V(I ⊓ J)` is the sum of its degrees on `V(I)` and on `V(J)`. -/
+/-- *Additivity of degrees on a union of closed subschemes.* If the closed subschemes $`V(I)` and
+$`V(J)` of a scheme over {lean}`k` meet in a scheme finite over {lean}`k`, and the restrictions to
+them of line bundles on {lean}`X` have finite-dimensional cohomology, then the degree of a
+line-bundle class on the union $`V(I \sqcap J)` is the sum of its degrees on $`V(I)` and on $`V(J)`.
+-/
 theorem intersectionNumber_subschemeι_inf
     (hI : ∀ (L : InvertibleSheaf X), ∀ i < 2, FiniteDimensional k
       (Cohomology ((InvertibleSheaf.pullback I.subschemeι).obj L).obj i))
@@ -143,8 +150,9 @@ theorem intersectionNumber_subschemeι_inf
     intersectionNumber_mk_eq_eulerCharBelow_sub]
   linarith
 
-/-- **The degree on the whole of a reduced scheme.** On a reduced scheme `X` the reduced closed
-subscheme on `⊤` is `X` itself, so the degree of a line-bundle class on it is its degree on `X`. -/
+/-- *The degree on the whole of a reduced scheme.* On a reduced scheme {lean}`X` the reduced closed
+subscheme on $`\top` is {lean}`X` itself, so the degree of a line-bundle class on it is its degree
+on {lean}`X`. -/
 @[simp]
 theorem intersectionNumber_vanishingIdeal_top [IsReduced X] (a : LineBundleClass X) :
     intersectionNumber k (vanishingIdeal ⊤).subschemeι a = eulerDegree k a := by
@@ -188,14 +196,15 @@ private lemma intersectionNumber_vanishingIdeal_finset_sup (s : Finset (Closeds 
     rw [Finset.sum_cons, ← ihd a]
     exact intersectionNumber_subschemeι_inf _ _ (hcoh W hWs) ihc a
 
-/-- **Additivity of degrees over a closed cover.** Let `X` be a reduced scheme over a field `k`,
-quasi-compact and locally of finite type over `k`, covered by a nonempty finite
-family `s` of closed subsets which pairwise meet in finitely many points, and such that line
-bundles restricted to the reduced closed subschemes on the members of `s` have finite-dimensional
-`H⁰` and `H¹`. Then the degree of a line-bundle class on `X` is the sum of its degrees on these
-reduced closed subschemes. For a reduced proper curve, such as a nodal curve, and the cover by its
-irreducible components, this is the additivity of degrees over the components, once the components
-meet in finitely many points and line bundles on them have finite-dimensional cohomology. -/
+/-- *Additivity of degrees over a closed cover.* Let {lean}`X` be a reduced scheme over a field
+{lean}`k`, quasi-compact and locally of finite type over {lean}`k`, covered by a nonempty finite
+family {lean}`s` of closed subsets which pairwise meet in finitely many points, and such that line
+bundles restricted to the reduced closed subschemes on the members of {lean}`s` have
+finite-dimensional $`H^0` and $`H^1`. Then the degree of a line-bundle class on {lean}`X` is the sum
+of its degrees on these reduced closed subschemes. For a reduced proper curve, such as a nodal
+curve, and the cover by its irreducible components, this is the additivity of degrees over the
+components, once the components meet in finitely many points and line bundles on them have
+finite-dimensional cohomology. -/
 theorem eulerDegree_eq_sum_intersectionNumber_vanishingIdeal [QuasiCompact (X ↘ Spec (.of k))]
     [IsReduced X] (s : Finset (Closeds X)) (hs : s.Nonempty)
     (hcover : s.sup id = ⊤)

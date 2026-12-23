@@ -9,25 +9,29 @@ public import Mathlib.RingTheory.RegularLocalRing.Defs
 public import TauCeti.AlgebraicGeometry.IntersectionNumber.ExceptionalCurve.Thickening
 
 import TauCeti.RingTheory.LocalRing.HilbertSamuel
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Local ring regularity from exceptional thickenings
 
-If `E` is an exceptional curve of the first kind over a ring `R`, the length over `R` of the
-global functions on `nE` is `(n + 1).choose 2` times the length of the global functions on `E`
-(`IsExceptionalCurveOfFirstKind.length_cohomology_zero_trivial_thickening`).
+If $`E` is an exceptional curve of the first kind over a ring $`R`, the length over $`R` of the
+global functions on $`nE` is {forward_lean}`(n + 1).choose 2` times the length of the global
+functions on $`E`
+({name (full := AlgebraicGeometry.Scheme.IdealSheafData.IsExceptionalCurveOfFirstKind.length_cohomology_zero_trivial_thickening)}`IsExceptionalCurveOfFirstKind.length_cohomology_zero_trivial_thickening`).
 
-When `R` is Noetherian local and the thickenings compute the quotients by the powers of its
-maximal ideal, this length formula gives the Hilbert–Samuel function of a regular surface point.
-Consequently `R` is regular of dimension two
-(`IsExceptionalCurveOfFirstKind.isRegularLocalRing_and_ringKrullDim_eq_two_of_quotient_equiv`).
+When $`R` is Noetherian local and the thickenings compute the quotients by the powers of its maximal
+ideal, this length formula gives the Hilbert–Samuel function of a regular surface point.
+Consequently $`R` is regular of dimension two
+({forward (full := AlgebraicGeometry.Scheme.IdealSheafData.IsExceptionalCurveOfFirstKind.isRegularLocalRing_and_ringKrullDim_eq_two_of_quotient_equiv)}`IsExceptionalCurveOfFirstKind.isRegularLocalRing_and_ringKrullDim_eq_two_of_quotient_equiv`).
 
 ## References
 
 * The Stacks Project, [Lemmas 54.16.3](https://stacks.math.columbia.edu/tag/0C2K)
   and [54.16.4](https://stacks.math.columbia.edu/tag/0C2L).
-* Adapted from
-  [QPainleve's completed local ring calculation](https://github.com/q-painleve-lean/QPainleve/blob/fbf24d0498f093cb364f38006b99a5182db89c71/QPainleve/AlgebraicGeometry/IntersectionNumber/ExceptionalCurve/CompletedStalk.lean)
+* Adapted from [QPainleve's completed local ring
+  calculation](https://github.com/q-painleve-lean/QPainleve/blob/fbf24d0498f093cb364f38006b99a5182db89c71/QPainleve/AlgebraicGeometry/IntersectionNumber/ExceptionalCurve/CompletedStalk.lean)
   (Apache-2.0), using lengths in place of dimensions over a ground field.
 -/
 

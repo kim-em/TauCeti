@@ -8,37 +8,41 @@ module
 public import TauCeti.AlgebraicGeometry.Limits.Finite.Presentation
 public import TauCeti.CategoryTheory.Limits.Shapes.Pullback.Map
 import TauCeti.AlgebraicGeometry.Morphisms.QuasiSeparated
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Open immersions of finitely presented schemes descend along cofiltered limits
 
-Let `D : I ⥤ Scheme` be a cofiltered diagram of schemes with affine transition maps and limit
-`S = lim Dⱼ`, and let `g : X ⟶ Y` be a locally finitely presented morphism of schemes over a member
-`Dᵢ`, with `X` quasi-compact and `Y` quasi-separated. If the base change `g_S` of `g` to `S` is an
-open immersion, then so is the base change of `g` to some `Dⱼ` (Stacks, Lemma 32.8.12 (0EUU)).
+Let $`D \colon I \to \operatorname{Scheme}` be a cofiltered diagram of schemes with affine
+transition maps and limit $`S = \lim D_j`, and let $`g : X \longrightarrow Y` be a locally finitely
+presented morphism of schemes over a member $`D_i`, with $`X` quasi-compact and $`Y`
+quasi-separated. If the base change $`g_S` of $`g` to $`S` is an open immersion, then so is the base
+change of $`g` to some $`D_j` (Stacks, Lemma 32.8.12 (0EUU)).
 
-The image of `g_S` is a quasi-compact open of `S ×_{Dᵢ} Y`, which is the limit of the base changes
-`Dₗ ×_{Dᵢ} Y`. Quasi-compact opens of such a limit come from a member (Stacks, Tag 01Z4,
-Mathlib's `AlgebraicGeometry.exists_preimage_eq`), so the image is the preimage of a
-quasi-compact open `V ⊆ Dₗ ×_{Dᵢ} Y`; after enlarging `l`, the base change of `g` to `Dₗ` lands
-in `V` (Mathlib's `AlgebraicGeometry.exists_map_eq_top`). The corestriction to `V` becomes an
-isomorphism over the limit, hence is an isomorphism at a later stage by
-`CategoryTheory.Limits.IsLimit.exists_isIso_pullbackMap` (Stacks, Lemma 32.8.11 (081E)), and
-the base change of `g` is this isomorphism followed by the inclusion of `V`.
+The image of $`g_S` is a quasi-compact open of $`S \times_{D_i} Y`, which is the limit of the base
+changes $`D_l \times_{D_i} Y`. Quasi-compact opens of such a limit come from a member (Stacks, Tag
+01Z4, Mathlib's {name}`AlgebraicGeometry.exists_preimage_eq`), so the image is the preimage of a
+quasi-compact open $`V \subseteq D_l \times_{D_i} Y`; after enlarging $`l`, the base change of $`g`
+to $`D_l` lands in $`V` (Mathlib's {name}`AlgebraicGeometry.exists_map_eq_top`). The corestriction
+to $`V` becomes an isomorphism over the limit, hence is an isomorphism at a later stage by
+{name}`CategoryTheory.Limits.IsLimit.exists_isIso_pullbackMap` (Stacks, Lemma 32.8.11 (081E)), and
+the base change of $`g` is this isomorphism followed by the inclusion of $`V`.
 
 Combined with the descent of morphisms
-(`CategoryTheory.Limits.IsLimit.exists_pullbackMap_comp_eq`, Stacks, Lemma 32.10.1 (01ZM)), this
-descends open immersions: an open immersion over `S` between the base changes of a finitely
-presented scheme and a quasi-separated locally finitely presented scheme over `Dᵢ` is the base
-change of an open immersion over some `Dⱼ`.
+({name}`CategoryTheory.Limits.IsLimit.exists_pullbackMap_comp_eq`, Stacks, Lemma 32.10.1 (01ZM)),
+this descends open immersions: an open immersion over $`S` between the base changes of a finitely
+presented scheme and a quasi-separated locally finitely presented scheme over $`D_i` is the base
+change of an open immersion over some $`D_j`.
 
 ## Main declarations
 
-* `CategoryTheory.Limits.IsLimit.exists_isOpenImmersion_pullbackMap`: a morphism over `Dᵢ` whose
-  base change to the limit is an open immersion is an open immersion over some `Dⱼ`.
-* `CategoryTheory.Limits.IsLimit.exists_isOpenImmersion_pullbackMap_comp_eq`: an open immersion
-  over `S` between base changes of finitely presented schemes over `Dᵢ` is the base change of an
-  open immersion over some `Dⱼ`.
+* {forward}`CategoryTheory.Limits.IsLimit.exists_isOpenImmersion_pullbackMap`: a morphism over
+  $`D_i` whose base change to the limit is an open immersion is an open immersion over some $`D_j`.
+* {forward}`CategoryTheory.Limits.IsLimit.exists_isOpenImmersion_pullbackMap_comp_eq`: an open
+  immersion over $`S` between base changes of finitely presented schemes over $`D_i` is the base
+  change of an open immersion over some $`D_j`.
 -/
 
 public section
@@ -53,9 +57,9 @@ variable {I : Type u} [Category.{u} I] [IsCofiltered I] {D : I ⥤ Scheme.{u}}
   [∀ {i j} (f : i ⟶ j), IsAffineHom (D.map f)] {c : Cone D} (hc : IsLimit c)
 
 include hc in
-/-- The case of `exists_isOpenImmersion_pullbackMap` in which some quasi-compact open `V` of `Y`
-contains the image of `g`, and its preimage in `S ×_{Dᵢ} Y` lies in the image of the base change
-of `g` to `S`. -/
+/-- The case of {forward}`exists_isOpenImmersion_pullbackMap` in which some quasi-compact open
+{lean}`V` of {lean}`Y` contains the image of {lean}`g`, and its preimage in $`S \times_{D_i} Y` lies
+in the image of the base change of {lean}`g` to $`S`. -/
 private lemma exists_isOpenImmersion_pullbackMap_of_le_opensRange {i : I}
     {X Y : Scheme.{u}} {p : X ⟶ D.obj i} {q : Y ⟶ D.obj i} [CompactSpace X]
     [QuasiSeparatedSpace Y] (g : X ⟶ Y) (hg : g ≫ q = p) [LocallyOfFinitePresentation g]
@@ -114,9 +118,9 @@ private lemma exists_isOpenImmersion_pullbackMap_of_le_opensRange {i : I}
   infer_instance
 
 include hc in
-/-- If the base change of `g` to the limit is an open immersion, its image is the preimage of a
-quasi-compact open `V` of the base change of `Y` to some `Dₗ` over `Dᵢ` which contains the image
-of the base change of `g` to `Dₗ`. -/
+/-- If the base change of {lean}`g` to the limit is an open immersion, its image is the preimage of
+a quasi-compact open $`V` of the base change of {lean}`Y` to some $`D_l` over $`D_i` which contains
+the image of the base change of {lean}`g` to $`D_l`. -/
 private lemma exists_opens_preimage_eq_opensRange {i : I}
     {X Y : Scheme.{u}} {p : X ⟶ D.obj i} {q : Y ⟶ D.obj i} [CompactSpace X] (g : X ⟶ Y)
     (hg : g ≫ q = p)
@@ -160,11 +164,11 @@ private lemma exists_opens_preimage_eq_opensRange {i : I}
     exact congrArg (· ⁻¹ᵁ V) ((c.pullbackOver q).w f)
 
 include hc in
-/-- Let `S = lim Dⱼ` be a cofiltered limit of schemes with affine transition maps, and
-`g : X ⟶ Y` a locally finitely presented morphism of schemes over a member `Dᵢ`, from a
-quasi-compact scheme to a quasi-separated scheme. If the base change of `g` to `S` is an open
-immersion, then so is its base change to some `Dⱼ`. The members of the base diagram need not be
-quasi-compact or quasi-separated. Stacks, Lemma 32.8.12 (0EUU). -/
+/-- Let $`S = \lim D_j` be a cofiltered limit of schemes with affine transition maps, and
+$`g : X \longrightarrow Y` a locally finitely presented morphism of schemes over a member $`D_i`,
+from a quasi-compact scheme to a quasi-separated scheme. If the base change of {lean}`g` to $`S` is
+an open immersion, then so is its base change to some $`D_j`. The members of the base diagram need
+not be quasi-compact or quasi-separated. Stacks, Lemma 32.8.12 (0EUU). -/
 theorem exists_isOpenImmersion_pullbackMap {i : I} {X Y : Scheme.{u}} {p : X ⟶ D.obj i}
     {q : Y ⟶ D.obj i} [CompactSpace X] [QuasiSeparatedSpace Y] (g : X ⟶ Y) (hg : g ≫ q = p)
     [LocallyOfFinitePresentation g]
@@ -222,11 +226,12 @@ theorem exists_isOpenImmersion_pullbackMap {i : I} {X Y : Scheme.{u}} {p : X ⟶
   exact key _ (D.map_comp hjl l.hom).symm
 
 include hc in
-/-- Let `S = lim Dⱼ` be a cofiltered limit of quasi-compact quasi-separated schemes with affine
-transition maps, and let `X` and `Y` be schemes over a member `Dᵢ`, with `X` of finite
-presentation over `Dᵢ` and `Y` quasi-separated and locally of finite presentation over `Dᵢ`.
-Every open immersion `X ×_{Dᵢ} S ⟶ Y ×_{Dᵢ} S` over `S` is the base change of an open immersion
-`X ×_{Dᵢ} Dⱼ ⟶ Y ×_{Dᵢ} Dⱼ` over some `Dⱼ`. Stacks, Lemmas 32.10.1 (01ZM) and 32.8.12 (0EUU). -/
+/-- Let $`S = \lim D_j` be a cofiltered limit of quasi-compact quasi-separated schemes with affine
+transition maps, and let {lean}`X` and {lean}`Y` be schemes over a member $`D_i`, with {lean}`X` of
+finite presentation over $`D_i` and {lean}`Y` quasi-separated and locally of finite presentation
+over $`D_i`. Every open immersion $`X \times_{D_i} S \longrightarrow Y \times_{D_i} S` over $`S` is
+the base change of an open immersion $`X \times_{D_i} D_j \longrightarrow Y \times_{D_i} D_j` over
+some $`D_j`. Stacks, Lemmas 32.10.1 (01ZM) and 32.8.12 (0EUU). -/
 theorem exists_isOpenImmersion_pullbackMap_comp_eq [∀ i, CompactSpace (D.obj i)]
     [∀ i, QuasiSeparatedSpace (D.obj i)] {i : I} {X Y : Scheme.{u}} {p : X ⟶ D.obj i}
     {q : Y ⟶ D.obj i} [QuasiCompact p] [QuasiSeparated p] [LocallyOfFinitePresentation p]

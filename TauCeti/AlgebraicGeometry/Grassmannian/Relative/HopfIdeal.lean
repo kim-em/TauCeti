@@ -13,67 +13,76 @@ public import TauCeti.Algebra.Bialgebra.BaseChange
 
 import TauCeti.AlgebraicGeometry.IdealSheaf.BaseChange
 import TauCeti.AlgebraicGeometry.Modules.FinitePresentation.Instances
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The closed subscheme of Hopf ideals in the relative Grassmannian
 
-Let `E` be a quasi-coherent `𝒪_X`-module on a scheme `X` whose sections over the affine opens are
-Hopf algebras, compatibly with restriction: for each affine open `U` a Hopf algebra `H U` over
-`Γ(X, U)` with a linear equivalence `e U : Γ(E, U) ≃ H U`, and for affine opens `V ≤ U` an
-isomorphism of bialgebras `φ h : Γ(X, V) ⊗[Γ(X, U)] H U ≃ H V` extending the restriction of
-sections. The motivating example is the pushforward `π_* 𝒪_G` of the structure sheaf of an affine
-group scheme `π : G ⟶ X`, whose sections over `U` are the coordinate Hopf algebra of `π⁻¹ U`. The
-example treated here is the pullback `f^* H~` of a Hopf algebra `H` over `R` along
-`f : X ⟶ Spec R`, the case of the base change of `Spec H` to `X`: its sections over `U` are
-`Γ(X, U) ⊗[R] H`, and restriction is the bialgebra isomorphism comparing the two-step and one-step
-base changes of `H`.
+Let $`E` be a quasi-coherent $`\mathcal{O}_X`-module on a scheme $`X` whose sections over the affine
+opens are Hopf algebras, compatibly with restriction: for each affine open $`U` a Hopf algebra
+$`H(U)` over $`\Gamma(X, U)` with a linear equivalence $`e U : \Gamma(E, U) \simeq H U`, and for
+affine opens $`V \le U` an isomorphism of bialgebras
+$`\varphi h : \Gamma(X, V) \otimes_{\Gamma(X, U)} H U \simeq H V` extending the restriction of
+sections. The motivating example is the pushforward $`\pi_* \mathcal{O}_G` of the structure sheaf of
+an affine group scheme $`\pi : G \longrightarrow X`, whose sections over $`U` are the coordinate
+Hopf algebra of $`\pi^{-1} U`. The example treated here is the pullback $`f^* \widetilde{H}` of a
+Hopf algebra $`H` over $`R` along $`f : X \longrightarrow \operatorname{Spec} R`, the case of the
+base change of $`\operatorname{Spec} H` to $`X`: its sections over $`U` are
+$`\Gamma(X, U) \otimes_{R} H`, and restriction is the bialgebra isomorphism comparing the two-step
+and one-step base changes of $`H`.
 
-This file cuts out the closed subscheme of the relative Grassmannian `G(k, E)` over which the
-universal submodule is a Hopf ideal (`AlgebraicGeometry.Scheme.Modules.grassmannianHopfIdealLocus`).
-Over each affine open `U`, the condition is Tau Ceti's closed condition
-`Module.Grassmannian.hopfIdealLocus` on the points of the Grassmannian of `H U`, read through
-`e U`. Being a Hopf ideal is preserved by the comparison of the Grassmannians of `Γ(E, V)` and
-`Γ(E, U)` because `φ h` is an isomorphism of bialgebras
-(`IsBaseChange.hopfIdealLocus_grassmannianEquiv`), so these conditions glue along the affine opens
-of `X` (`AlgebraicGeometry.Scheme.Modules.grassmannianIdealLocus`). Its part over an affine open
-`U` is the closed subscheme of Hopf ideals `Module.Grassmannian.schemeHopfIdealLocus` of the
-Grassmannian scheme of `H U`, transported along the isomorphism `G(k, Γ(E, U)) ≅ G(k, H U)`
-induced by `e U`.
+This file cuts out the closed subscheme of the relative Grassmannian $`G(k, E)` over which the
+universal submodule is a Hopf ideal
+({forward}`AlgebraicGeometry.Scheme.Modules.grassmannianHopfIdealLocus`). Over each affine open
+$`U`, the condition is Tau Ceti's closed condition {name}`Module.Grassmannian.hopfIdealLocus` on the
+points of the Grassmannian of $`H(U)`, read through $`e(U)`. Being a Hopf ideal is preserved by the
+comparison of the Grassmannians of $`\Gamma(E, V)` and $`\Gamma(E, U)` because $`\varphi h` is an
+isomorphism of bialgebras ({name}`IsBaseChange.hopfIdealLocus_grassmannianEquiv`), so these
+conditions glue along the affine opens of $`X`
+({name}`AlgebraicGeometry.Scheme.Modules.grassmannianIdealLocus`). Its part over an affine open $`U`
+is the closed subscheme of Hopf ideals {name}`Module.Grassmannian.schemeHopfIdealLocus` of the
+Grassmannian scheme of $`H(U)`, transported along the isomorphism
+$`G(k, \Gamma(E, U)) \cong G(k, H U)` induced by $`e(U)`.
 
-For `E` of finite type the closed subscheme is proper over `X`, as a closed subscheme of the
+For $`E` of finite type the closed subscheme is proper over $`X`, as a closed subscheme of the
 relative Grassmannian, which is proper
-(`AlgebraicGeometry.Scheme.Modules.isProper_grassmannianToBase`); instance inference finds this.
-If `E` is of finite presentation, the Hopf-ideal locus is of finite presentation over `X`
-(`AlgebraicGeometry.Scheme.Modules.locallyOfFinitePresentation_subschemeι_grassmannianHopfIdealLocus_toBase`).
+({name}`AlgebraicGeometry.Scheme.Modules.isProper_grassmannianToBase`); instance inference finds
+this. If $`E` is of finite presentation, the Hopf-ideal locus is of finite presentation over $`X`
+({forward}`AlgebraicGeometry.Scheme.Modules.locallyOfFinitePresentation_subschemeι_grassmannianHopfIdealLocus_toBase`).
 
 ## Main definitions
 
-* `AlgebraicGeometry.Scheme.Modules.grassmannianHopfIdealLocus E k H e φ hφ`: the closed
-  subscheme of Hopf ideals in the relative Grassmannian `G(k, E)`.
-* `AlgebraicGeometry.Scheme.Hom.pullbackTildeGrassmannianHopfIdealLocus f H k`: the closed
-  subscheme of Hopf ideals in `G(k, f^* H~)` for a Hopf algebra `H` over `R`.
+* {forward}`AlgebraicGeometry.Scheme.Modules.grassmannianHopfIdealLocus` applied to E, k, H, e, φ
+  and hφ: the closed subscheme of Hopf ideals in the relative Grassmannian $`G(k, E)`.
+* {forward}`AlgebraicGeometry.Scheme.Hom.pullbackTildeGrassmannianHopfIdealLocus` applied to f, H
+  and k: the closed subscheme of Hopf ideals in $`G(k, f^* \widetilde{H})` for a Hopf algebra $`H`
+  over $`R`.
 
 ## Main results
 
-* `AlgebraicGeometry.Scheme.Modules.comap_grassmannianι_grassmannianHopfIdealLocus`: its inverse
-  image on the part `G(k, Γ(E, U))` over an affine open `U` is the closed subscheme of Hopf ideals
-  of `G(k, H U)`, transported along `e U`.
-* `AlgebraicGeometry.Scheme.Modules.isPullback_grassmannianHopfIdealLocus_fromSpec`: its part over
-  an affine open `U` is the closed subscheme of Hopf ideals of `G(k, H U)`, over `Spec Γ(X, U)`.
-* `AlgebraicGeometry.Scheme.Modules.grassmannianHopfIdealLocus_le_ker_toSchemeHom_comp_iff`:
-  **the universal property on points**; the morphism from `Spec A` classifying a point `N` over
-  an affine open `U` factors through the closed subscheme exactly when the image of `N` in
-  `A ⊗[Γ(X, U)] H U` underlies a two-sided Hopf ideal.
-* `AlgebraicGeometry.Scheme.Hom.baseChangeTowerBialgEquiv_one_tmul_pullbackTildeSectionsEquiv_symm`:
-  the sections `Γ(X, U) ⊗[R] H` of `f^* H~` are compatible with restriction;
-  `AlgebraicGeometry.Scheme.Hom.pullbackTildeGrassmannianHopfIdealLocus_le_ker_toSchemeHom_comp_iff`
+* {forward}`AlgebraicGeometry.Scheme.Modules.comap_grassmannianι_grassmannianHopfIdealLocus`: its
+  inverse image on the part $`G(k, \Gamma(E, U))` over an affine open $`U` is the closed subscheme
+  of Hopf ideals of $`G(k, H(U))`, transported along $`e(U)`.
+* {forward}`AlgebraicGeometry.Scheme.Modules.isPullback_grassmannianHopfIdealLocus_fromSpec`: its
+  part over an affine open $`U` is the closed subscheme of Hopf ideals of $`G(k, H(U))`, over
+  $`\operatorname{Spec} \Gamma(X, U)`.
+* {forward}`AlgebraicGeometry.Scheme.Modules.grassmannianHopfIdealLocus_le_ker_toSchemeHom_comp_iff`:
+  *the universal property on points*; the morphism from $`\operatorname{Spec} A` classifying a point
+  $`N` over an affine open $`U` factors through the closed subscheme exactly when the image of $`N`
+  in $`A \otimes_{\Gamma(X, U)} H U` underlies a two-sided Hopf ideal.
+* {forward}`AlgebraicGeometry.Scheme.Hom.baseChangeTowerBialgEquiv_one_tmul_pullbackTildeSectionsEquiv_symm`:
+  the sections $`\Gamma(X, U) \otimes_{R} H` of $`f^* \widetilde{H}` are compatible with
+  restriction;
+  {forward}`AlgebraicGeometry.Scheme.Hom.pullbackTildeGrassmannianHopfIdealLocus_le_ker_toSchemeHom_comp_iff`
   is the universal property on points in that case.
 
 ## References
 
-* N. M. Katz and B. Mazur, *Arithmetic Moduli of Elliptic Curves*, §1.1 and §6.5, for finite
+* N. M. Katz and B. Mazur, _Arithmetic Moduli of Elliptic Curves_, §1.1 and §6.5, for finite
   locally free subgroup schemes and their parameter scheme.
-* A. Grothendieck, J. Dieudonné, *Éléments de géométrie algébrique I* (Springer, 1971), 9.7, for
+* A. Grothendieck, J. Dieudonné, _Éléments de géométrie algébrique I_ (Springer, 1971), 9.7, for
   closed conditions on the Grassmannian.
 -/
 
@@ -100,8 +109,9 @@ section
 
 variable [E.IsQuasicoherent]
 
-/-- The closed condition over an affine open `U`: the ideal cutting out the Hopf ideals of
-`A ⊗[Γ(X, U)] H U`, at the image of a point under `A ⊗[Γ(X, U)] Γ(E, U) ≃ A ⊗[Γ(X, U)] H U`. -/
+/-- The closed condition over an affine open {lean}`U`: the ideal cutting out the Hopf ideals of
+{lean}`A ⊗[Γ(X, U)] H U`, at the image of a point under
+{lean}`A ⊗[Γ(X, U)] Γ(E, U) ≃ A ⊗[Γ(X, U)] H U`. -/
 private noncomputable def hopfPointIdeal (U : X.affineOpens) {A : Type u} [CommRing A]
     [Algebra Γ(X, U.val) A] (N : G(k, A ⊗[Γ(X, U.val)] Γ(E, U.val); A)) : Ideal A :=
   (((e U).baseChange Γ(X, U.val) A _ _).grassmannianCongr N).hopfIdealLocus
@@ -114,9 +124,9 @@ private theorem hopfPointIdeal_map (U : X.affineOpens) {A B : Type u} [CommRing 
   rw [hopfPointIdeal, hopfPointIdeal, ← map_grassmannianCongr_baseChange, hopfIdealLocus_map]
 
 include hφ in
-/-- The closed conditions over affine opens `V ≤ U` are compatible: the restriction of sections,
-read through `e U` and `e V`, extends to the bialgebra isomorphism `φ h`, so it preserves the
-locus of Hopf ideals. -/
+/-- The closed conditions over affine opens $`V \le U` are compatible: the restriction of sections,
+read through {lean}`e U` and {lean}`e V`, extends to the bialgebra isomorphism {lean}`φ h`, so it
+preserves the locus of Hopf ideals. -/
 private theorem hopfPointIdeal_restrict {U V : X.affineOpens} (h : V.val ≤ U.val) :
     letI := restrictionAlgebra h
     letI := restrictionModule E h
@@ -155,21 +165,24 @@ private theorem hopfPointIdeal_restrict {U V : X.affineOpens} (h : V.val ≤ U.v
         IsBaseChange.cancelBaseChange_tmul, LinearEquiv.baseChange_tmul, hs]
   rw [hopfPointIdeal, hpt, hf.hopfIdealLocus_grassmannianEquiv (φ h) fun _ ↦ rfl, hopfPointIdeal]
 
-/-- The **closed subscheme of Hopf ideals in the relative Grassmannian** `G(k, E)` of a
-quasi-coherent sheaf `E` whose sections over the affine opens `U` are identified with Hopf
-algebras `H U` by `e U`, compatibly with restriction (`φ`, `hφ`). Its part over an affine open `U`
-is the closed subscheme of Hopf ideals of the Grassmannian of `H U`
-(`AlgebraicGeometry.Scheme.Modules.isPullback_grassmannianHopfIdealLocus_fromSpec`), and a point
-over `U` lies in it exactly when it is a two-sided Hopf ideal of `A ⊗[Γ(X, U)] H U`
-(`AlgebraicGeometry.Scheme.Modules.grassmannianHopfIdealLocus_le_ker_toSchemeHom_comp_iff`). -/
+/-- The *closed subscheme of Hopf ideals in the relative Grassmannian* $`G(k, E)` of a
+quasi-coherent sheaf {lean}`E` whose sections over the affine opens $`U` are identified with Hopf
+algebras $`H(U)` by $`e(U)`, compatibly with restriction ({lean}`φ`, {lean}`hφ`). Its part over an
+affine open $`U` is the closed subscheme of Hopf ideals of the Grassmannian of $`H(U)`
+({forward}`AlgebraicGeometry.Scheme.Modules.isPullback_grassmannianHopfIdealLocus_fromSpec`), and a
+point over $`U` lies in it exactly when it is a two-sided Hopf ideal of
+$`A \otimes_{\Gamma(X, U)} H U`
+({forward}`AlgebraicGeometry.Scheme.Modules.grassmannianHopfIdealLocus_le_ker_toSchemeHom_comp_iff`).
+-/
 noncomputable def grassmannianHopfIdealLocus : (grassmannian E k).IdealSheafData :=
   grassmannianIdealLocus E (fun U _ _ _ N ↦ hopfPointIdeal E k H e U N)
     (fun U _ _ _ _ _ _ f N ↦ hopfPointIdeal_map E k H e U f N)
     (fun h ↦ hopfPointIdeal_restrict E k H e φ hφ h)
 
-/-- The inverse image of `grassmannianHopfIdealLocus` on the part `G(k, Γ(E, U))` of the relative
-Grassmannian over an affine open `U` is the closed subscheme of Hopf ideals of `G(k, H U)`,
-transported along the isomorphism `G(k, Γ(E, U)) ≅ G(k, H U)` induced by `e U`. -/
+/-- The inverse image of {name}`grassmannianHopfIdealLocus` on the part $`G(k, \Gamma(E, U))` of the
+relative Grassmannian over an affine open {lean}`U` is the closed subscheme of Hopf ideals of
+$`G(k, H(U))`, transported along the isomorphism $`G(k, \Gamma(E, U)) \cong G(k, H U)` induced by
+{lean}`e U`. -/
 @[simp]
 theorem comap_grassmannianι_grassmannianHopfIdealLocus (U : X.affineOpens) :
     (grassmannianHopfIdealLocus E k H e φ hφ).comap (grassmannianι E k U) =
@@ -178,8 +191,8 @@ theorem comap_grassmannianι_grassmannianHopfIdealLocus (U : X.affineOpens) :
   rw [comap_schemeIsoOfLinearEquiv_hom_schemeHopfIdealLocus]
   exact comap_grassmannianι_grassmannianIdealLocus E _ _ (hopfPointIdeal_restrict E k H e φ hφ) U
 
-/-- Transporting the affine chart of the relative Hopf-ideal locus to `G(k, H U)` gives the
-affine Hopf-ideal locus of `H U`. -/
+/-- Transporting the affine chart of the relative Hopf-ideal locus to $`G(k, H(U))` gives the
+affine Hopf-ideal locus of {lean}`H U`. -/
 theorem comap_schemeIsoOfLinearEquiv_inv_grassmannianι_grassmannianHopfIdealLocus
     (U : X.affineOpens) :
     (grassmannianHopfIdealLocus E k H e φ hφ).comap
@@ -188,10 +201,11 @@ theorem comap_schemeIsoOfLinearEquiv_inv_grassmannianι_grassmannianHopfIdealLoc
   rw [comap_comp, comap_grassmannianι_grassmannianHopfIdealLocus, ← comap_comp,
     Iso.inv_hom_id, comap_id]
 
-/-- **The closed subscheme of Hopf ideals over an affine open.** For an affine open `U` of `X`, the
-part of `grassmannianHopfIdealLocus` over `U` is the closed subscheme of Hopf ideals of the
-Grassmannian scheme `G(k, H U)` over `Spec Γ(X, U)`: the square formed by `Spec Γ(X, U) ⟶ X` and
-the structure morphisms of the two closed subschemes is a pullback square. -/
+/-- *The closed subscheme of Hopf ideals over an affine open.* For an affine open {lean}`U` of
+{lean}`X`, the part of {name}`grassmannianHopfIdealLocus` over {lean}`U` is the closed subscheme of
+Hopf ideals of the Grassmannian scheme $`G(k, H(U))` over {lean}`Spec Γ(X, U)`: the square formed by
+{lean}`Spec Γ(X, U) ⟶ X` and the structure morphisms of the two closed subschemes is a pullback
+square. -/
 theorem isPullback_grassmannianHopfIdealLocus_fromSpec (U : X.affineOpens) :
     IsPullback
       (subschemeMap (schemeHopfIdealLocus Γ(X, U.val) (H U) k)
@@ -214,10 +228,11 @@ theorem isPullback_grassmannianHopfIdealLocus_fromSpec (U : X.affineOpens) :
   · simpa only [Category.id_comp] using
       h₁.paste_horiz (isPullback_grassmannianι_fromSpec E k U).flip
 
-/-- **The universal property of `grassmannianHopfIdealLocus` on points.** For an affine open `U`
-of `X`, a `Γ(X, U)`-algebra `A` and a point `N` of `G(k, A ⊗[Γ(X, U)] Γ(E, U); A)`, the morphism
-`Spec A ⟶ G(k, E)` classifying `N` through the part over `U` factors through the closed subscheme
-of Hopf ideals exactly when the image of `N` under `A ⊗[Γ(X, U)] Γ(E, U) ≃ A ⊗[Γ(X, U)] H U`
+/-- *The universal property of {name}`grassmannianHopfIdealLocus` on points.* For an affine open
+{lean}`U` of {lean}`X`, a $`\Gamma(X, U)`-algebra {lean}`A` and a point {lean}`N` of
+{lean}`G(k, A ⊗[Γ(X, U)] Γ(E, U); A)`, the morphism $`\operatorname{Spec} A \longrightarrow G(k, E)`
+classifying {lean}`N` through the part over {lean}`U` factors through the closed subscheme of Hopf
+ideals exactly when the image of {lean}`N` under {lean}`A ⊗[Γ(X, U)] Γ(E, U) ≃ A ⊗[Γ(X, U)] H U`
 underlies a two-sided Hopf ideal. -/
 theorem grassmannianHopfIdealLocus_le_ker_toSchemeHom_comp_iff (U : X.affineOpens) {A : Type u}
     [CommRing A] [Algebra Γ(X, U.val) A] (N : G(k, A ⊗[Γ(X, U.val)] Γ(E, U.val); A)) :
@@ -252,11 +267,13 @@ namespace AlgebraicGeometry.Scheme.Hom
 variable {R : CommRingCat.{u}} {X : Scheme.{u}} (f : X ⟶ Spec R) (H : Type u) [Ring H]
   [HopfAlgebra R H]
 
-/-- **The sections of a pulled-back Hopf algebra are compatible with restriction.** For a Hopf
-algebra `H` over `R` and affine opens `V ≤ U` of `X`, the bialgebra isomorphism
-`Γ(X, V) ⊗[Γ(X, U)] (Γ(X, U) ⊗[R] H) ≃ Γ(X, V) ⊗[R] H` extends, through the identifications
-`Γ(f^* H~, U) ≃ Γ(X, U) ⊗[R] H` (`AlgebraicGeometry.Scheme.Hom.pullbackTildeSectionsEquiv`), the
-restriction of sections of `f^* H~`. -/
+/-- *The sections of a pulled-back Hopf algebra are compatible with restriction.* For a Hopf algebra
+{lean}`H` over {lean}`R` and affine opens $`V \le U` of {lean}`X`, the bialgebra isomorphism
+$`\Gamma(X, V) \otimes_{\Gamma(X, U)} (\Gamma(X, U) \otimes_{R} H) \simeq \Gamma(X, V) \otimes_{R} H`
+extends, through the identifications
+$`\Gamma(f^* \widetilde{H}, U) \simeq \Gamma(X, U) \otimes_{R} H`
+({name}`AlgebraicGeometry.Scheme.Hom.pullbackTildeSectionsEquiv`), the restriction of sections of
+$`f^* \widetilde{H}`. -/
 theorem baseChangeTowerBialgEquiv_one_tmul_pullbackTildeSectionsEquiv_symm {U V : X.Opens}
     (hU : IsAffineOpen U) (hV : IsAffineOpen V) (h : V ≤ U)
     (s : Γ((Modules.pullback f).obj (tilde (.of R H)), U)) :
@@ -287,14 +304,15 @@ theorem baseChangeTowerBialgEquiv_one_tmul_pullbackTildeSectionsEquiv_symm {U V 
 
 variable (k : ℕ)
 
-/-- The **closed subscheme of Hopf ideals in the relative Grassmannian of a pulled-back Hopf
-algebra**: for a Hopf algebra `H` over `R` and `f : X ⟶ Spec R`, the sections of `f^* H~` over an
-affine open `U` are the Hopf algebra `Γ(X, U) ⊗[R] H`, compatibly with restriction
-(`AlgebraicGeometry.Scheme.Hom.baseChangeTowerBialgEquiv_one_tmul_pullbackTildeSectionsEquiv_symm`),
-and this is `AlgebraicGeometry.Scheme.Modules.grassmannianHopfIdealLocus` for these Hopf algebras.
-A point over an affine open `U` lies in it exactly when the corresponding submodule of
-`A ⊗[Γ(X, U)] (Γ(X, U) ⊗[R] H)` is a two-sided Hopf ideal
-(`pullbackTildeGrassmannianHopfIdealLocus_le_ker_toSchemeHom_comp_iff`). -/
+/-- The *closed subscheme of Hopf ideals in the relative Grassmannian of a pulled-back Hopf
+algebra*: for a Hopf algebra {lean}`H` over {lean}`R` and {lean}`f : X ⟶ Spec R`, the sections of
+$`f^* \widetilde{H}` over an affine open $`U` are the Hopf algebra $`\Gamma(X, U) \otimes_{R} H`,
+compatibly with restriction
+({name}`AlgebraicGeometry.Scheme.Hom.baseChangeTowerBialgEquiv_one_tmul_pullbackTildeSectionsEquiv_symm`),
+and this is {name}`AlgebraicGeometry.Scheme.Modules.grassmannianHopfIdealLocus` for these Hopf
+algebras. A point over an affine open $`U` lies in it exactly when the corresponding submodule of
+$`A \otimes_{\Gamma(X, U)} (\Gamma(X, U) \otimes_{R} H)` is a two-sided Hopf ideal
+({forward}`pullbackTildeGrassmannianHopfIdealLocus_le_ker_toSchemeHom_comp_iff`). -/
 noncomputable def pullbackTildeGrassmannianHopfIdealLocus :
     (((Modules.pullback f).obj (tilde (.of R H))).grassmannian k).IdealSheafData :=
   letI (U : X.Opens) : Algebra R Γ(X, U) := f.sectionsAlgebra U
@@ -320,11 +338,13 @@ theorem pullbackTildeGrassmannianHopfIdealLocus_def :
         (fun h s ↦
           f.baseChangeTowerBialgEquiv_one_tmul_pullbackTildeSectionsEquiv_symm H _ _ h s) := (rfl)
 
-/-- **The universal property of `pullbackTildeGrassmannianHopfIdealLocus` on points.** For an
-affine open `U` of `X`, a `Γ(X, U)`-algebra `A` and a point `N` of
-`G(k, A ⊗[Γ(X, U)] Γ(f^* H~, U); A)`, the morphism `Spec A ⟶ G(k, f^* H~)` classifying `N` through
-the part over `U` factors through the closed subscheme of Hopf ideals exactly when the image of `N`
-in `A ⊗[Γ(X, U)] (Γ(X, U) ⊗[R] H)` underlies a two-sided Hopf ideal. -/
+/-- *The universal property of {name}`pullbackTildeGrassmannianHopfIdealLocus` on points.* For an
+affine open {lean}`U` of {lean}`X`, a $`\Gamma(X, U)`-algebra {lean}`A` and a point {lean}`N` of
+$`G(k, A \otimes_{\Gamma(X, U)} \Gamma(f^* \widetilde{H}, U); A)`, the morphism
+$`\operatorname{Spec} A \longrightarrow G(k, f^* \widetilde{H})` classifying {lean}`N` through the
+part over {lean}`U` factors through the closed subscheme of Hopf ideals exactly when the image of
+{lean}`N` in $`A \otimes_{\Gamma(X, U)} (\Gamma(X, U) \otimes_{R} H)` underlies a two-sided Hopf
+ideal. -/
 theorem pullbackTildeGrassmannianHopfIdealLocus_le_ker_toSchemeHom_comp_iff (U : X.affineOpens)
     {A : Type u} [CommRing A] [Algebra Γ(X, U.val) A]
     (N : G(k, A ⊗[Γ(X, U.val)] Γ((Modules.pullback f).obj (tilde (.of R H)), U.val); A)) :

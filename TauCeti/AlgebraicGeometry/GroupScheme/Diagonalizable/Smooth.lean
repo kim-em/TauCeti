@@ -16,45 +16,50 @@ import TauCeti.AlgebraicGeometry.Morphisms.Etale.Basic
 import TauCeti.AlgebraicGeometry.Morphisms.Smooth.Basic
 import TauCeti.GroupTheory.Finiteness
 import TauCeti.GroupTheory.Torsion.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Smooth and étale diagonalizable group schemes over a base
 
-For a finitely generated abelian group `M` and a scheme `S`, the diagonalizable group scheme
-`D_S(M)` is smooth over `S` exactly when the order of the torsion subgroup of `M` is invertible on
-`S`, and étale exactly when the order of `M` itself is invertible on `S`. Invertibility on `S` is
-`AlgebraicGeometry.Scheme.IsInvertibleOn`: being a unit in `Γ(S, ⊤)`, equivalently nonzero in
-every residue field of `S`. Since the order of an infinite group is `0`, over a nonempty base an
-étale `D_S(M)` has `M` finite. For example `𝔾_m = D_S(ℤ)` is smooth over every base and étale
-over no nonempty base, while `D_S(ℤ/6)` is smooth, and étale, exactly where `6` is invertible.
+For a finitely generated abelian group $`M` and a scheme $`S`, the diagonalizable group scheme
+$`D_S(M)` is smooth over $`S` exactly when the order of the torsion subgroup of $`M` is invertible
+on $`S`, and étale exactly when the order of $`M` itself is invertible on $`S`. Invertibility on
+$`S` is {name}`AlgebraicGeometry.Scheme.IsInvertibleOn`: being a unit in $`\Gamma(S, \top)`,
+equivalently nonzero in every residue field of $`S`. Since the order of an infinite group is $`0`,
+over a nonempty base an étale $`D_S(M)` has $`M` finite. For example
+$`\mathbb{G}_m = D_S(\mathbb{Z})` is smooth over every base and étale over no nonempty base, while
+$`D_S(\mathbb{Z}/6)` is smooth, and étale, exactly where $`6` is invertible.
 
-Smoothness is checked on fibres: `D_S(M)` is flat and locally of finite presentation over `S`, so
-by Mathlib's `AlgebraicGeometry.Smooth.of_smooth_fiberToSpecResidueField` it is smooth when every
-fibre is, and the fibre at `s` is `Spec κ(s)[M]`, which is smooth exactly when `M` has no
-`p`-torsion for the exponential characteristic `p` of `κ(s)`
-(`TauCeti.DiagonalizableGroup.smooth_groupScheme_iff`). Étaleness of the fibres is
-`TauCeti.MonoidAlgebra.etale_iff_isUnit_card`; conversely, when the order of `M` is a unit of
-`Γ(S, ⊤)`, `D_S(M)` is the base change along `S ⟶ Spec Γ(S, ⊤)` of the spectrum of the group
-algebra `Γ(S, ⊤)[M]`, which is étale by `TauCeti.MonoidAlgebra.etale_of_isUnit_card`.
+Smoothness is checked on fibres: $`D_S(M)` is flat and locally of finite presentation over $`S`, so
+by Mathlib's {name}`AlgebraicGeometry.Smooth.of_smooth_fiberToSpecResidueField` it is smooth when
+every fibre is, and the fibre at $`s` is $`\operatorname{Spec} \kappa(s)[M]`, which is smooth
+exactly when $`M` has no $`p`-torsion for the exponential characteristic $`p` of $`\kappa(s)`
+({name}`TauCeti.DiagonalizableGroup.smooth_groupScheme_iff`). Étaleness of the fibres is
+{name}`TauCeti.MonoidAlgebra.etale_iff_isUnit_card`; conversely, when the order of $`M` is a unit of
+$`\Gamma(S, \top)`, $`D_S(M)` is the base change along
+$`S \longrightarrow \operatorname{Spec} \Gamma(S, \top)` of the spectrum of the group algebra
+$`\Gamma(S, \top)[M]`, which is étale by {name}`TauCeti.MonoidAlgebra.etale_of_isUnit_card`.
 
 ## Main declarations
 
-* `TauCeti.GroupScheme.smooth_diagonalizable_iff`: `D_S(M)` is smooth over `S` iff the order of
-  the torsion subgroup of `M` is invertible on `S`.
-* `TauCeti.GroupScheme.smooth_diagonalizable`: for torsion-free `M`, such as `ℤⁿ`, `D_S(M)` is
-  smooth over every base.
-* `TauCeti.GroupScheme.algebraSmooth_monoidAlgebra`: for torsion-free `M`, the group algebra
-  `R[M]` is smooth over every commutative ring `R`.
-* `TauCeti.GroupScheme.etale_diagonalizable_iff`: `D_S(M)` is étale over `S` iff the order of `M`
-  is invertible on `S`.
-* `TauCeti.GroupScheme.etale_mu_of_ne_zero`: over a field in which the positive integer `N`
-  is nonzero, `μ_N` is étale.
-* `TauCeti.GroupScheme.finite_of_etale_diagonalizable`: over a nonempty base, if `D_S(M)` is étale
-  then `M` is finite.
+* {forward}`TauCeti.GroupScheme.smooth_diagonalizable_iff`: $`D_S(M)` is smooth over $`S` iff the
+  order of the torsion subgroup of $`M` is invertible on $`S`.
+* {forward}`TauCeti.GroupScheme.smooth_diagonalizable`: for torsion-free $`M`, such as
+  $`\mathbb{Z}^n`, $`D_S(M)` is smooth over every base.
+* {forward}`TauCeti.GroupScheme.algebraSmooth_monoidAlgebra`: for torsion-free $`M`, the group
+  algebra $`R[M]` is smooth over every commutative ring $`R`.
+* {forward}`TauCeti.GroupScheme.etale_diagonalizable_iff`: $`D_S(M)` is étale over $`S` iff the
+  order of $`M` is invertible on $`S`.
+* {forward}`TauCeti.GroupScheme.etale_mu_of_ne_zero`: over a field in which the positive integer
+  $`N` is nonzero, $`\mu_N` is étale.
+* {forward}`TauCeti.GroupScheme.finite_of_etale_diagonalizable`: over a nonempty base, if $`D_S(M)`
+  is étale then $`M` is finite.
 
 ## References
 
-* M. Demazure, A. Grothendieck et al., *Schémas en groupes* (SGA 3), Exp. VIII, 2.1 c) and e).
+* M. Demazure, A. Grothendieck et al., _Schémas en groupes_ (SGA 3), Exp. VIII, 2.1 c) and e).
 -/
 
 public section
@@ -67,8 +72,8 @@ universe u
 
 variable {S : Scheme.{u}} (M : Type u) [AddCommGroup M] [AddGroup.FG M]
 
-/-- The fibre of `D_S(M)` at `s` is smooth exactly when the order of the torsion subgroup of `M`
-is invertible in the residue field `κ(s)`. -/
+/-- The fibre of $`D_S(M)` at {lean}`s` is smooth exactly when the order of the torsion subgroup of
+{lean}`M` is invertible in the residue field $`\kappa(s)`. -/
 private theorem smooth_fiberToSpecResidueField_diagonalizable_iff (s : S) :
     Smooth ((diagonalizable S M).X.hom.fiberToSpecResidueField s) ↔
       (Nat.card (AddCommGroup.torsion M) : S.residueField s) ≠ 0 := by
@@ -90,11 +95,12 @@ private theorem smooth_fiberToSpecResidueField_diagonalizable_iff (s : S) :
     simp only [FGCommGrpCat.carrier, Multiplicative.forall, ← ofAdd_nsmul, ofAdd_eq_one,
       not_exists, not_and, not_imp_not]
 
-/-- **Smoothness of diagonalizable group schemes** (SGA 3, Exp. VIII, 2.1 e)). For a finitely
-generated abelian group `M`, the diagonalizable group scheme `D_S(M)` is smooth over `S` exactly
-when the order of the torsion subgroup of `M` is invertible on `S`, that is, nonzero in every
-residue field of `S`. For instance `𝔾_m = D_S(ℤ)` is smooth over every base, while for `n ≥ 1`
-the group `μ_n = D_S(ℤ/n)` is smooth exactly where `n` is invertible. -/
+/-- *Smoothness of diagonalizable group schemes* (SGA 3, Exp. VIII, 2.1 e)). For a finitely
+generated abelian group {lean}`M`, the diagonalizable group scheme $`D_S(M)` is smooth over
+{lean}`S` exactly when the order of the torsion subgroup of {lean}`M` is invertible on {lean}`S`,
+that is, nonzero in every residue field of {lean}`S`. For instance $`\mathbb{G}_m = D_S(\mathbb{Z})`
+is smooth over every base, while for $`n \ge 1` the group $`\mu_n = D_S(\mathbb{Z}/n)` is smooth
+exactly where $`n` is invertible. -/
 theorem smooth_diagonalizable_iff :
     Smooth (diagonalizable S M).X.hom ↔ S.IsInvertibleOn (Nat.card (AddCommGroup.torsion M)) := by
   simp_rw [Scheme.isInvertibleOn_iff_forall_residueField_ne_zero,
@@ -103,16 +109,18 @@ theorem smooth_diagonalizable_iff :
   dsimp only [Scheme.Hom.fiberToSpecResidueField, Scheme.Hom.fiber]
   infer_instance
 
-/-- For a torsion-free finitely generated abelian group `M`, such as `ℤⁿ`, the diagonalizable
-group scheme `D_S(M)` is smooth over every base `S`. In particular `𝔾_m = D_S(ℤ)` is smooth. -/
+/-- For a torsion-free finitely generated abelian group {lean}`M`, such as $`\mathbb{Z}^n`, the
+diagonalizable group scheme $`D_S(M)` is smooth over every base {lean}`S`. In particular
+$`\mathbb{G}_m = D_S(\mathbb{Z})` is smooth. -/
 instance smooth_diagonalizable [IsAddTorsionFree M] : Smooth (diagonalizable S M).X.hom := by
   rw [smooth_diagonalizable_iff, (AddCommGroup.isAddTorsionFree_iff_torsion_eq_bot).mp ‹_›,
     AddSubgroup.card_bot]
   infer_instance
 
-/-- **The group algebra of a torsion-free finitely generated abelian group is smooth over every
-commutative ring.** For such `M`, such as `ℤⁿ`, `R[M]` is the coordinate algebra of `D_{Spec R}(M)`
-(`diagonalizableSpecIso`), which is smooth over `Spec R` by `smooth_diagonalizable`. -/
+/-- *The group algebra of a torsion-free finitely generated abelian group is smooth over every
+commutative ring.* For such {lean}`M`, such as $`\mathbb{Z}^n`, $`R[M]` is the coordinate algebra of
+$`D_{\operatorname{Spec} R}(M)` ({name}`diagonalizableSpecIso`), which is smooth over
+$`\operatorname{Spec} R` by {name}`smooth_diagonalizable`. -/
 instance algebraSmooth_monoidAlgebra (R : Type u) [CommRing R] [IsAddTorsionFree M] :
     Algebra.Smooth R (MonoidAlgebra R (Multiplicative M)) := by
   have h := (MorphismProperty.over_iso_iff (@Smooth)
@@ -122,11 +130,11 @@ instance algebraSmooth_monoidAlgebra (R : Type u) [CommRing R] [IsAddTorsionFree
   exact (smoothCommHopfAlgProperty_iff _).mp <| (algebraSmooth_iff_smooth_hopfSpec R _).mpr <|
     (smoothAffineGroupSchemeProperty_iff _ _).mpr h
 
-/-- **Étale diagonalizable group schemes** (SGA 3, Exp. VIII, 2.1 c)). For a finitely generated
-abelian group `M`, the diagonalizable group scheme `D_S(M)` is étale over `S` exactly when the
-order of `M` is invertible on `S`, that is, nonzero in every residue field of `S`. For infinite `M`
-the order `Nat.card M` is `0`, so over a nonempty base `D_S(M)` is étale only if `M` is finite
-(`finite_of_etale_diagonalizable`). -/
+/-- *Étale diagonalizable group schemes* (SGA 3, Exp. VIII, 2.1 c)). For a finitely generated
+abelian group {lean}`M`, the diagonalizable group scheme $`D_S(M)` is étale over {lean}`S` exactly
+when the order of {lean}`M` is invertible on {lean}`S`, that is, nonzero in every residue field of
+{lean}`S`. For infinite {lean}`M` the order {lean}`Nat.card M` is $`0`, so over a nonempty base
+$`D_S(M)` is étale only if {lean}`M` is finite ({forward}`finite_of_etale_diagonalizable`). -/
 theorem etale_diagonalizable_iff :
     Etale (diagonalizable S M).X.hom ↔ S.IsInvertibleOn (Nat.card M) := by
   refine ⟨fun _ ↦ (Scheme.isInvertibleOn_iff_forall_residueField_ne_zero _ S).mpr fun s ↦ ?_,
@@ -155,14 +163,15 @@ theorem etale_diagonalizable_iff :
     exact (MorphismProperty.over_iso_iff (@Etale)
       ((Grp.forget _).mapIso (diagonalizableBaseChangeIso M S.toSpecΓ))).mp this
 
-/-- The group scheme of `N`-th roots of unity is étale over a field in which `N` is nonzero. -/
+/-- The group scheme of {lean}`N`-th roots of unity is étale over a field in which {lean}`N` is
+nonzero. -/
 theorem etale_mu_of_ne_zero {F : Type u} [Field F] {N : ℕ} [NeZero N] (hN : (N : F) ≠ 0) :
     Etale (mu (Spec (.of F)) N).X.hom := by
   rw [etale_diagonalizable_iff, Nat.card_ulift, Nat.card_zmod, Scheme.isInvertibleOn_Spec_iff]
   exact isUnit_iff_ne_zero.mpr hN
 
-/-- Over a nonempty base, an étale diagonalizable group scheme `D_S(M)` has finite character
-group `M`. -/
+/-- Over a nonempty base, an étale diagonalizable group scheme $`D_S(M)` has finite character
+group {lean}`M`. -/
 theorem finite_of_etale_diagonalizable [Nonempty S] [Etale (diagonalizable S M).X.hom] :
     Finite M := by
   have := (etale_diagonalizable_iff M).mp ‹_›

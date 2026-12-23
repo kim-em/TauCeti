@@ -17,50 +17,67 @@ public import Mathlib.Algebra.Category.ModuleCat.Sheaf.PullbackFree
 public import TauCeti.AlgebraicGeometry.Modules.Quasicoherent.FiniteType
 public import Mathlib.AlgebraicGeometry.Noetherian
 import TauCeti.AlgebraicGeometry.Modules.Pushforward.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The exact sequence of a closed subscheme
 
-Let `I ⊆ 𝒪_X` be an ideal sheaf on a scheme `X`, cutting out the closed subscheme
-`ι : V(I) ⟶ X`. Restricting regular functions to `V(I)` is the morphism of `𝒪_X`-modules
-`𝒪_X ⟶ ι_* 𝒪_{V(I)}`, whose kernel is `I` by definition of the sections of `I`. It is an
-epimorphism because on every affine open `U` the restriction `Γ(X, U) ⟶ Γ(V(I), U ∩ V(I))` is the
-quotient map by `I(U)`. This gives the short exact sequence of `𝒪_X`-modules
+Let $`I \subseteq \mathcal{O}_X` be an ideal sheaf on a scheme $`X`, cutting out the closed
+subscheme $`\iota : V(I) \longrightarrow X`. Restricting regular functions to $`V(I)` is the
+morphism of $`\mathcal{O}_X`-modules $`\mathcal{O}_X \longrightarrow \iota_* \mathcal{O}_{V(I)}`,
+whose kernel is $`I` by definition of the sections of $`I`. It is an epimorphism because on every
+affine open $`U` the restriction $`\Gamma(X, U) \longrightarrow \Gamma(V(I), U \cap V(I))` is the
+quotient map by $`I(U)`. This gives the short exact sequence of $`\mathcal{O}_X`-modules
 
-  `0 ⟶ I ⟶ 𝒪_X ⟶ ι_* 𝒪_{V(I)} ⟶ 0`,
+  $`0 \longrightarrow I \longrightarrow \mathcal{O}_X \longrightarrow \iota_* \mathcal{O}_{V(I)} \longrightarrow 0`,
 
-through which the cohomology of `I` is compared with the cohomology of `𝒪_X` and of the closed
-subscheme `V(I)`. Since `ι` is affine, `ι_* 𝒪_{V(I)}` is quasi-coherent, and hence so is the kernel
-`I` of a morphism between quasi-coherent sheaves.
+through which the cohomology of $`I` is compared with the cohomology of $`\mathcal{O}_X` and of the
+closed subscheme $`V(I)`. Since $`\iota` is affine, $`\iota_* \mathcal{O}_{V(I)}` is quasi-coherent,
+and hence so is the kernel $`I` of a morphism between quasi-coherent sheaves.
 
 ## Main declarations
 
-* `Scheme.IdealSheafData.pushforwardSubscheme`: the direct image `ι_* 𝒪_{V(I)}`, with the
-  restriction `Scheme.IdealSheafData.toPushforwardSubscheme : 𝒪_X ⟶ ι_* 𝒪_{V(I)}`, given on
-  sections by restriction of functions (`Scheme.IdealSheafData.toPushforwardSubscheme_app`).
-* `Scheme.IdealSheafData.sheafι_toPushforwardSubscheme_of_le`: for `I ≤ J`, the composite
-  `I ⟶ 𝒪_X ⟶ ι_* 𝒪_{V(J)}` vanishes.
-* `Scheme.IdealSheafData.shortExact_toPushforwardSubscheme`: the sequence
-  `I ⟶ 𝒪_X ⟶ ι_* 𝒪_{V(I)}` is short exact.
-* `Scheme.IdealSheafData.pushforwardSubschemeMap`: for `I ≤ J`, the restriction
-  `ι_* 𝒪_{V(I)} ⟶ ι_* 𝒪_{V(J)}` of functions to the smaller closed subscheme, through which
-  `𝒪_X ⟶ ι_* 𝒪_{V(J)}` factors
-  (`Scheme.IdealSheafData.toPushforwardSubscheme_pushforwardSubschemeMap`). On sections it is the
-  pullback of functions along the inclusion `V(J) ⟶ V(I)`
-  (`Scheme.IdealSheafData.pushforwardSubschemeMap_app`).
-* `Scheme.IdealSheafData.isQuasicoherent_sheaf`: the ideal sheaf `I` is quasi-coherent.
-* `Scheme.IdealSheafData.isFiniteType_sheaf`: on a locally Noetherian scheme, `I` is of finite
-  type.
+* {forward (full := AlgebraicGeometry.Scheme.IdealSheafData.pushforwardSubscheme)}`Scheme.IdealSheafData.pushforwardSubscheme`:
+  the direct image $`\iota_* \mathcal{O}_{V(I)}`, with the restriction
+  $`\mathcal{O}_X \longrightarrow \iota_* \mathcal{O}_{V(I)}`
+  ({forward (full := AlgebraicGeometry.Scheme.IdealSheafData.toPushforwardSubscheme)}`Scheme.IdealSheafData.toPushforwardSubscheme`),
+  given on sections by restriction of functions
+  ({forward (full := AlgebraicGeometry.Scheme.IdealSheafData.toPushforwardSubscheme_app)}`Scheme.IdealSheafData.toPushforwardSubscheme_app`).
+* {forward (full := AlgebraicGeometry.Scheme.IdealSheafData.sheafι_toPushforwardSubscheme_of_le)}`Scheme.IdealSheafData.sheafι_toPushforwardSubscheme_of_le`:
+  for $`I \le J`, the composite
+  $`I \longrightarrow \mathcal{O}_X \longrightarrow \iota_* \mathcal{O}_{V(J)}` vanishes.
+* {forward (full := AlgebraicGeometry.Scheme.IdealSheafData.shortExact_toPushforwardSubscheme)}`Scheme.IdealSheafData.shortExact_toPushforwardSubscheme`:
+  the sequence $`I \longrightarrow \mathcal{O}_X \longrightarrow \iota_* \mathcal{O}_{V(I)}` is
+  short exact.
+* {forward (full := AlgebraicGeometry.Scheme.IdealSheafData.pushforwardSubschemeMap)}`Scheme.IdealSheafData.pushforwardSubschemeMap`:
+  for $`I \le J`, the restriction
+  $`\iota_* \mathcal{O}_{V(I)} \longrightarrow \iota_* \mathcal{O}_{V(J)}` of functions to the
+  smaller closed subscheme, through which
+  $`\mathcal{O}_X \longrightarrow \iota_* \mathcal{O}_{V(J)}` factors
+  ({forward (full := AlgebraicGeometry.Scheme.IdealSheafData.toPushforwardSubscheme_pushforwardSubschemeMap)}`Scheme.IdealSheafData.toPushforwardSubscheme_pushforwardSubschemeMap`).
+  On sections it is the pullback of functions along the inclusion $`V(J) \longrightarrow V(I)`
+  ({forward (full := AlgebraicGeometry.Scheme.IdealSheafData.pushforwardSubschemeMap_app)}`Scheme.IdealSheafData.pushforwardSubschemeMap_app`).
+* {forward (full := AlgebraicGeometry.Scheme.IdealSheafData.isQuasicoherent_sheaf)}`Scheme.IdealSheafData.isQuasicoherent_sheaf`:
+  the ideal sheaf $`I` is quasi-coherent.
+* {forward (full := AlgebraicGeometry.Scheme.IdealSheafData.isFiniteType_sheaf)}`Scheme.IdealSheafData.isFiniteType_sheaf`:
+  on a locally Noetherian scheme, $`I` is of finite type.
 
 ## References
 
-* R. Hartshorne, *Algebraic Geometry*, Section II.5: the ideal sheaf `𝓘_Y` of a closed subscheme
-  `Y` is the kernel of `𝒪_X ⟶ i_* 𝒪_Y`, which is surjective (Proposition II.5.9).
-* The section formula `Scheme.IdealSheafData.pushforwardSubschemeMap_app` is adapted from
-  [QPainleve's quotients of ideal sheaves](https://github.com/q-painleve-lean/QPainleve/blob/fbf24d0498f093cb364f38006b99a5182db89c71/QPainleve/AlgebraicGeometry/IdealSheaf/Quotient.lean)
+* R. Hartshorne, _Algebraic Geometry_, Section II.5: the ideal sheaf $`\mathcal{I}_Y` of a closed
+  subscheme $`Y` is the kernel of $`\mathcal{O}_X \longrightarrow i_* \mathcal{O}_Y`, which is
+  surjective (Proposition II.5.9).
+* The section formula
+  {forward (full := AlgebraicGeometry.Scheme.IdealSheafData.pushforwardSubschemeMap_app)}`Scheme.IdealSheafData.pushforwardSubschemeMap_app`
+  is adapted from [QPainleve's quotients of ideal
+  sheaves](https://github.com/q-painleve-lean/QPainleve/blob/fbf24d0498f093cb364f38006b99a5182db89c71/QPainleve/AlgebraicGeometry/IdealSheaf/Quotient.lean)
   (Apache-2.0).
-* The instance `Scheme.IdealSheafData.isFiniteType_sheaf` is adapted from
-  [QPainleve's finite-type ideal sheaves](https://github.com/q-painleve-lean/QPainleve/blob/fbf24d0498f093cb364f38006b99a5182db89c71/QPainleve/AlgebraicGeometry/IdealSheaf/FiniteType.lean)
+* The instance
+  {forward (full := AlgebraicGeometry.Scheme.IdealSheafData.isFiniteType_sheaf)}`Scheme.IdealSheafData.isFiniteType_sheaf`
+  is adapted from [QPainleve's finite-type ideal
+  sheaves](https://github.com/q-painleve-lean/QPainleve/blob/fbf24d0498f093cb364f38006b99a5182db89c71/QPainleve/AlgebraicGeometry/IdealSheaf/FiniteType.lean)
   (Apache-2.0).
 -/
 
@@ -76,39 +93,45 @@ noncomputable section
 
 variable {X : Scheme.{u}} (I : X.IdealSheafData)
 
-/-- The direct image `ι_* 𝒪_{V(I)}` on `X` of the structure sheaf of the closed subscheme
-`V(I)`. -/
+/-- The direct image $`\iota_* \mathcal{O}_{V(I)}` on {lean}`X` of the structure sheaf of the closed
+subscheme $`V(I)`. -/
 abbrev pushforwardSubscheme : X.Modules :=
   (Scheme.Modules.pushforward I.subschemeι).obj (SheafOfModules.unit I.subscheme.ringCatSheaf)
 
-/-- The restriction `𝒪_X ⟶ ι_* 𝒪_{V(I)}` of regular functions to the closed subscheme `V(I)`, as
-a morphism of `𝒪_X`-modules. Its target is pinned to `Scheme.Modules.pushforward`: `simp` does not
-identify sections of it with those of the defeq target `SheafOfModules.pushforward` that Mathlib
-gives `SheafOfModules.unitToPushforwardObjUnit`, and no zero morphism is synthesized there. -/
+/-- The restriction $`\mathcal{O}_X \longrightarrow \iota_* \mathcal{O}_{V(I)}` of regular functions
+to the closed subscheme $`V(I)`, as a morphism of $`\mathcal{O}_X`-modules. Its target is pinned to
+{name}`Scheme.Modules.pushforward`: {tactic}`simp` does not identify sections of it with those of
+the defeq target {name}`SheafOfModules.pushforward` that Mathlib gives
+{name}`SheafOfModules.unitToPushforwardObjUnit`, and no zero morphism is synthesized there. -/
 def toPushforwardSubscheme : Scheme.Modules.unit X ⟶ I.pushforwardSubscheme :=
   SheafOfModules.unitToPushforwardObjUnit I.subschemeι.toRingCatSheafHom
 
-/-- The restriction `𝒪_X ⟶ ι_* 𝒪_{V(I)}` is Mathlib's unit map `𝒪_X ⟶ ι_* 𝒪_{V(I)}` of the
-direct image along `ι`, through which its `SheafOfModules.unitToPushforwardObjUnit` API applies. -/
+/-- The restriction $`\mathcal{O}_X \longrightarrow \iota_* \mathcal{O}_{V(I)}` is Mathlib's unit
+map $`\mathcal{O}_X \longrightarrow \iota_* \mathcal{O}_{V(I)}` of the direct image along $`\iota`,
+through which its {name}`SheafOfModules.unitToPushforwardObjUnit` API applies.
+-/
 lemma toPushforwardSubscheme_def :
     I.toPushforwardSubscheme =
       SheafOfModules.unitToPushforwardObjUnit I.subschemeι.toRingCatSheafHom := by
   rfl
 
-/-- On sections over `U`, the restriction `𝒪_X ⟶ ι_* 𝒪_{V(I)}` is the restriction
-`Γ(X, U) ⟶ Γ(V(I), ι⁻¹ U)` of regular functions. It is not `@[simp]`: rewriting with it would
-preempt the simp lemma `subschemeι_app_eq_zero_iff`. -/
+/-- On sections over {lean}`U`, the restriction
+$`\mathcal{O}_X \longrightarrow \iota_* \mathcal{O}_{V(I)}` is the restriction
+$`\Gamma(X, U) \longrightarrow \Gamma(V(I), \iota^{-1} U)` of regular functions. It is not
+{attr}`@[simp]`: rewriting with it would preempt the simp lemma
+{forward}`subschemeι_app_eq_zero_iff`. -/
 lemma toPushforwardSubscheme_app {U : X.Opens} (s : Γ(X, U)) :
     Scheme.Modules.Hom.app I.toPushforwardSubscheme U s = I.subschemeι.app U s := by
   rfl
 
-/-- A section of `𝒪_X` restricts to zero on `V(I)` exactly when it is a section of `I`. -/
+/-- A section of $`\mathcal{O}_X` restricts to zero on $`V(I)` exactly when it is a section of
+{lean}`I`. -/
 @[simp]
 lemma subschemeι_app_eq_zero_iff {U : X.Opens} {s : Γ(X, U)} :
     Scheme.Modules.Hom.app I.toPushforwardSubscheme U s = 0 ↔ s ∈ I.sections U :=
   I.mem_sections_iff.symm
 
-/-- Regular functions in `I` vanish on `V(I)`. -/
+/-- Regular functions in {lean}`I` vanish on $`V(I)`. -/
 @[simp, reassoc]
 lemma sheafι_toPushforwardSubscheme : I.sheafι ≫ I.toPushforwardSubscheme = 0 := by
   refine Scheme.Modules.hom_ext _ _ fun U ↦ ConcreteCategory.hom_ext _ _ fun t ↦ ?_
@@ -119,14 +142,16 @@ lemma sheafι_toPushforwardSubscheme : I.sheafι ≫ I.toPushforwardSubscheme = 
   exact (I.subschemeι_app_eq_zero_iff).mpr (I.sheafι_app_mem U t)
 
 variable {I} in
-/-- For `I ≤ J`, regular functions in `I` vanish on the smaller closed subscheme `V(J)`. -/
+/-- For $`I \le J`, regular functions in {lean}`I` vanish on the smaller closed subscheme $`V(J)`.
+-/
 @[simp, reassoc]
 lemma sheafι_toPushforwardSubscheme_of_le {J : X.IdealSheafData} (h : I ≤ J) :
     (I.sheafι : I.sheaf ⟶ Scheme.Modules.unit X) ≫ J.toPushforwardSubscheme = 0 :=
   Scheme.Modules.hom_ext _ _ fun U ↦ ConcreteCategory.hom_ext _ _ fun t ↦
     (J.subschemeι_app_eq_zero_iff).mpr (sections_mono h U (I.sheafι_app_mem U t))
 
-/-- `I` is the kernel of the restriction `𝒪_X ⟶ ι_* 𝒪_{V(I)}`. -/
+/-- {lean}`I` is the kernel of the restriction
+$`\mathcal{O}_X \longrightarrow \iota_* \mathcal{O}_{V(I)}`. -/
 def isLimitKernelForkSheafι :
     IsLimit (KernelFork.ofι I.sheafι I.sheafι_toPushforwardSubscheme) :=
   KernelFork.IsLimit.ofι _ _
@@ -139,14 +164,16 @@ def isLimitKernelForkSheafι :
       rw [← cancel_mono I.sheafι, sheafLift_ι]
       exact hm)
 
-/-- The restriction `𝒪_X ⟶ ι_* 𝒪_{V(I)}` is an epimorphism: on an affine open it is the
-quotient map `Γ(X, U) ⟶ Γ(X, U) ⧸ I(U)`, and affine opens form a basis. -/
+/-- The restriction $`\mathcal{O}_X \longrightarrow \iota_* \mathcal{O}_{V(I)}` is an epimorphism:
+on an affine open it is the quotient map $`\Gamma(X, U) \longrightarrow \Gamma(X, U) / I(U)`, and
+affine opens form a basis. -/
 instance epi_toPushforwardSubscheme : Epi I.toPushforwardSubscheme :=
   Scheme.Modules.Hom.epi_of_surjective_on_affineOpens _ fun U hU ↦
     I.subschemeι_app_surjective ⟨U, hU⟩
 
-/-- **The exact sequence of a closed subscheme**
-`0 ⟶ I ⟶ 𝒪_X ⟶ ι_* 𝒪_{V(I)} ⟶ 0`. -/
+/-- *The exact sequence of a closed subscheme*
+$`0 \longrightarrow I \longrightarrow \mathcal{O}_X \longrightarrow \iota_* \mathcal{O}_{V(I)} \longrightarrow 0`.
+-/
 theorem shortExact_toPushforwardSubscheme :
     (ShortComplex.mk _ _ I.sheafι_toPushforwardSubscheme).ShortExact where
   exact := ShortComplex.exact_of_f_is_kernel _ I.isLimitKernelForkSheafι
@@ -159,21 +186,25 @@ section PushforwardSubschemeMap
 
 variable {I} {J : X.IdealSheafData}
 
-/-- For `I ≤ J`, the restriction `ι_* 𝒪_{V(I)} ⟶ ι_* 𝒪_{V(J)}` of functions on `V(I)` to the
-smaller closed subscheme `V(J)`. It is the morphism through which the restriction
-`𝒪_X ⟶ ι_* 𝒪_{V(J)}` factors (`toPushforwardSubscheme_pushforwardSubschemeMap`). -/
+/-- For $`I \le J`, the restriction
+$`\iota_* \mathcal{O}_{V(I)} \longrightarrow \iota_* \mathcal{O}_{V(J)}` of functions on $`V(I)` to
+the smaller closed subscheme $`V(J)`. It is the morphism through which the restriction
+$`\mathcal{O}_X \longrightarrow \iota_* \mathcal{O}_{V(J)}` factors
+({forward}`toPushforwardSubscheme_pushforwardSubschemeMap`). -/
 def pushforwardSubschemeMap (h : I ≤ J) : I.pushforwardSubscheme ⟶ J.pushforwardSubscheme :=
   (CokernelCofork.IsColimit.desc' I.shortExact_toPushforwardSubscheme.gIsCokernel
     J.toPushforwardSubscheme (sheafι_toPushforwardSubscheme_of_le h)).val
 
-/-- Restricting functions from `X` to `V(I)` and then to `V(J)` is restricting them to `V(J)`. -/
+/-- Restricting functions from {lean}`X` to $`V(I)` and then to $`V(J)` is restricting them to
+$`V(J)`. -/
 @[reassoc (attr := simp)]
 lemma toPushforwardSubscheme_pushforwardSubschemeMap (h : I ≤ J) :
     I.toPushforwardSubscheme ≫ pushforwardSubschemeMap h = J.toPushforwardSubscheme :=
   (CokernelCofork.IsColimit.desc' I.shortExact_toPushforwardSubscheme.gIsCokernel
     J.toPushforwardSubscheme (sheafι_toPushforwardSubscheme_of_le h)).property
 
-/-- The restriction `ι_* 𝒪_{V(I)} ⟶ ι_* 𝒪_{V(J)}` is an epimorphism. -/
+/-- The restriction $`\iota_* \mathcal{O}_{V(I)} \longrightarrow \iota_* \mathcal{O}_{V(J)}` is an
+epimorphism. -/
 instance epi_pushforwardSubschemeMap (h : I ≤ J) : Epi (pushforwardSubschemeMap h) :=
   have : Epi (I.toPushforwardSubscheme ≫ pushforwardSubschemeMap h) := by
     rw [toPushforwardSubscheme_pushforwardSubschemeMap]
@@ -181,13 +212,13 @@ instance epi_pushforwardSubschemeMap (h : I ≤ J) : Epi (pushforwardSubschemeMa
   epi_of_epi I.toPushforwardSubscheme _
 
 variable (I) in
-/-- Restricting functions from `V(I)` to `V(I)` is the identity. -/
+/-- Restricting functions from $`V(I)` to $`V(I)` is the identity. -/
 @[simp]
 lemma pushforwardSubschemeMap_refl : pushforwardSubschemeMap (le_refl I) = 𝟙 _ := by
   rw [← cancel_epi I.toPushforwardSubscheme, toPushforwardSubscheme_pushforwardSubschemeMap,
     Category.comp_id]
 
-/-- Restriction from `V(I)` to `V(J)` and then to `V(K)` is restriction to `V(K)`. -/
+/-- Restriction from $`V(I)` to $`V(J)` and then to $`V(K)` is restriction to $`V(K)`. -/
 @[reassoc (attr := simp)]
 lemma pushforwardSubschemeMap_comp {K : X.IdealSheafData} (h : I ≤ J) (h' : J ≤ K) :
     pushforwardSubschemeMap h ≫ pushforwardSubschemeMap h' =
@@ -195,8 +226,9 @@ lemma pushforwardSubschemeMap_comp {K : X.IdealSheafData} (h : I ≤ J) (h' : J 
   rw [← cancel_epi I.toPushforwardSubscheme, toPushforwardSubscheme_pushforwardSubschemeMap_assoc,
     toPushforwardSubscheme_pushforwardSubschemeMap, toPushforwardSubscheme_pushforwardSubschemeMap]
 
-/-- On sections over `U`, the restriction `ι_* 𝒪_{V(I)} ⟶ ι_* 𝒪_{V(J)}` is the pullback of
-functions along the inclusion `V(J) ⟶ V(I)` of closed subschemes. -/
+/-- On sections over {lean}`U`, the restriction
+$`\iota_* \mathcal{O}_{V(I)} \longrightarrow \iota_* \mathcal{O}_{V(J)}` is the pullback of
+functions along the inclusion $`V(J) \longrightarrow V(I)` of closed subschemes. -/
 lemma pushforwardSubschemeMap_app (h : I ≤ J) (U : X.Opens)
     (s : Γ(I.subscheme, I.subschemeι ⁻¹ᵁ U)) :
     (pushforwardSubschemeMap h).app U s =
@@ -234,8 +266,9 @@ lemma pushforwardSubschemeMap_app (h : I ≤ J) (U : X.Opens)
 
 end PushforwardSubschemeMap
 
-/-- An ideal sheaf is quasi-coherent: it is the kernel of the morphism `𝒪_X ⟶ ι_* 𝒪_{V(I)}`
-between quasi-coherent sheaves, the target being quasi-coherent as `ι` is affine. -/
+/-- An ideal sheaf is quasi-coherent: it is the kernel of the morphism
+$`\mathcal{O}_X \longrightarrow \iota_* \mathcal{O}_{V(I)}` between quasi-coherent sheaves, the
+target being quasi-coherent as $`\iota` is affine. -/
 instance isQuasicoherent_sheaf : I.sheaf.IsQuasicoherent := by
   -- The quasi-coherence of the target `ι_* 𝒪_{V(I)}` is supplied by hand, as instance search
   -- does not find `Scheme.Modules.isQuasicoherent_pushforward` for it.
@@ -245,8 +278,8 @@ instance isQuasicoherent_sheaf : I.sheaf.IsQuasicoherent := by
     (IsLimit.conePointUniqueUpToIso (kernelIsKernel _) I.isLimitKernelForkSheafι)
     (Scheme.Modules.isQuasicoherent_kernel (N := I.pushforwardSubscheme) I.toPushforwardSubscheme)
 
-/-- On a locally Noetherian scheme an ideal sheaf is of finite type: over an affine open `U` its
-sections form an ideal of the Noetherian ring `Γ(X, U)`. -/
+/-- On a locally Noetherian scheme an ideal sheaf is of finite type: over an affine open $`U` its
+sections form an ideal of the Noetherian ring $`\Gamma(X, U)`. -/
 instance isFiniteType_sheaf [IsLocallyNoetherian X] : I.sheaf.IsFiniteType :=
   Scheme.Modules.isFiniteType_of_finite_sections I.sheaf fun U hU ↦ by
     have := IsLocallyNoetherian.component_noetherian ⟨U, hU⟩

@@ -8,21 +8,25 @@ module
 public import TauCeti.AlgebraicGeometry.LineBundle.Basic
 public import TauCeti.AlgebraicGeometry.Modules.Pullback.Basic
 
+set_option doc.verso true
+
 /-!
 # Morphisms from a line bundle onto local bases
 
-Let `L` be an invertible sheaf on a scheme `X` and `φ : L ⟶ N` a morphism of `𝒪_X`-modules.
-Suppose that every point of `X` has an open neighbourhood `V` and a section `s` of `L` over `V`
-whose image `φ(s)` is a basis of `N` over `V`: on every open `W ⊆ V`, every section of `N` is a
-unique regular multiple of the restriction of `φ(s)`. Then `φ` is an isomorphism.
+Let $`L` be an invertible sheaf on a scheme $`X` and $`\varphi : L \longrightarrow N` a morphism of
+$`\mathcal{O}_X`-modules. Suppose that every point of $`X` has an open neighbourhood $`V` and a
+section $`s` of $`L` over $`V` whose image $`\varphi(s)` is a basis of $`N` over $`V`: on every open
+$`W \subseteq V`, every section of $`N` is a unique regular multiple of the restriction of
+$`\varphi(s)`. Then $`\varphi` is an isomorphism.
 
-Near a point, write `s = r • e` for a basis section `e` of `L`. Then `φ(e) = c • φ(s)` for a
-regular function `c`, and `φ(s) = r c • φ(s)` forces `r c = 1`, so `φ` sends the basis `e` of `L`
-to the basis `c • φ(s)` of `N`. Hence `φ` is bijective on sections over every small enough open,
-and being an isomorphism is local.
+Near a point, write $`s = r \cdot e` for a basis section $`e` of $`L`. Then
+$`\varphi(e) = c \cdot \varphi(s)` for a regular function $`c`, and
+$`\varphi(s) = r c \cdot \varphi(s)` forces $`r c = 1`, so $`\varphi` sends the basis $`e` of $`L`
+to the basis $`c \cdot \varphi(s)` of $`N`. Hence $`\varphi` is bijective on sections over every
+small enough open, and being an isomorphism is local.
 
 This recognizes a morphism of line bundles as an isomorphism from the image of a single local
-section, without knowing the sections of the source `L` explicitly. It applies when `L` is a
+section, without knowing the sections of the source $`L` explicitly. It applies when $`L` is a
 pullback, whose sections are not described concretely.
 -/
 
@@ -36,8 +40,8 @@ universe u
 
 variable {X : Scheme.{u}}
 
-/-- The local step: near a point where `φ` carries a section of `L` to a basis of `N`, the morphism
-`φ` is bijective on sections over every small enough open. -/
+/-- The local step: near a point where {lean}`φ` carries a section of {lean}`L` to a basis of
+{lean}`N`, the morphism {lean}`φ` is bijective on sections over every small enough open. -/
 private theorem exists_forall_bijective_app {L N : X.Modules}
     [TauCeti.AlgebraicGeometry.SheafOfModules.isInvertible X L] (φ : L ⟶ N) {x : X}
     {V : X.Opens} (hxV : x ∈ V) (s : Γ(L, V))
@@ -78,11 +82,11 @@ private theorem exists_forall_bijective_app {L N : X.Modules}
       ?_⟩
     rw [hφ, mul_assoc, ← map_mul, hrc, map_one, mul_one]
 
-/-- **A morphism from a line bundle onto local bases is an isomorphism.** Let `L` be an invertible
-sheaf. If every point has an open neighbourhood `V` and a section `s` of `L` over `V` such that
-`φ(s)` is a basis of `N` over `V`, in the sense that for every open `W ⊆ V` every section of `N`
-over `W` is a unique regular multiple of the restriction of `φ(s)`, then `φ : L ⟶ N` is an
-isomorphism. -/
+/-- *A morphism from a line bundle onto local bases is an isomorphism.* Let {lean}`L` be an
+invertible sheaf. If every point has an open neighbourhood $`V` and a section $`s` of {lean}`L` over
+$`V` such that $`\varphi(s)` is a basis of {lean}`N` over $`V`, in the sense that for every open
+$`W \subseteq V` every section of {lean}`N` over $`W` is a unique regular multiple of the
+restriction of $`\varphi(s)`, then $`\varphi : L \longrightarrow N` is an isomorphism. -/
 theorem isIso_of_forall_exists_bijective_smul {L N : X.Modules}
     [TauCeti.AlgebraicGeometry.SheafOfModules.isInvertible X L] (φ : L ⟶ N)
     (h : ∀ x : X, ∃ (V : X.Opens) (_ : x ∈ V) (s : Γ(L, V)), ∀ (W : X.Opens) (i : W ⟶ V),

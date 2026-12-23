@@ -8,56 +8,66 @@ module
 public import TauCeti.AlgebraicGeometry.Grassmannian.CompatiblePoints
 public import TauCeti.AlgebraicGeometry.Grassmannian.Quotient.Bundle
 import TauCeti.AlgebraicGeometry.Modules.Sheaf
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The morphism to the Grassmannian scheme classifying a locally free quotient
 
-Let `R` be a commutative ring, `M` an `R`-module and `k` a natural number, and let `Y` be a scheme
-over `Spec R`, with structure morphism `π`. Let `q : π^* M~ ⟶ Q` be an epimorphism onto a finite
-locally free `𝒪_Y`-module `Q` whose sections over every affine open have rank `k` at every
-prime. This file constructs the morphism `Y ⟶ G(k, M)` over `Spec R` classifying
-`q` (`Module.Grassmannian.ofQuotient`), the quotient-to-morphism direction of the universal
-property of the Grassmannian scheme `G(k, M) = Module.Grassmannian.scheme R M k` over an arbitrary
-scheme `Y`.
+Let $`R` be a commutative ring, $`M` an $`R`-module and $`k` a natural number, and let $`Y` be a
+scheme over $`\operatorname{Spec} R`, with structure morphism $`\pi`. Let
+$`q \colon \pi^* \widetilde{M} \longrightarrow Q` be an epimorphism onto a finite locally free
+$`\mathcal{O}_Y`-module $`Q` whose sections over every affine open have rank $`k` at every prime.
+This file constructs the morphism $`Y \longrightarrow G(k, M)` over $`\operatorname{Spec} R`
+classifying $`q` ({forward}`Module.Grassmannian.ofQuotient`), the quotient-to-morphism direction of
+the universal property of the Grassmannian scheme $`G(k, M)`, which is
+{name}`Module.Grassmannian.scheme` applied to $`R`, $`M` and $`k`, over an arbitrary scheme $`Y`.
 
-Over an affine open `U` of `Y`, `q` is surjective on sections, so under
-`Γ(π^* M~, U) ≃ Γ(Y, U) ⊗[R] M` (`AlgebraicGeometry.Scheme.Hom.pullbackTildeSectionsEquiv`) its
-kernel `N_U` is a submodule of `Γ(Y, U) ⊗[R] M` with quotient `Γ(Q, U)`, finitely generated and
-projective of rank `k`: a point of `G(k, Γ(Y, U) ⊗[R] M)` (`Module.Grassmannian.quotientPoint`,
-built with `Module.Grassmannian.ofSurjective`).
-For affine opens `V ≤ U`, the base change of `N_U` is contained in `N_V`, since `q` commutes with
-restriction; two points of the same rank, one contained in the other, are equal
-(`Module.Grassmannian.eq_of_le`). So the `N_U` form a compatible family of points
-(`Module.Grassmannian.quotientCompatiblePoints`), which glues to a morphism
-(`Module.Grassmannian.ofCompatiblePoints`).
+Over an affine open $`U` of $`Y`, $`q` is surjective on sections, so under
+$`\Gamma(\pi^* \widetilde{M}, U) \simeq \Gamma(Y, U) \otimes_{R} M`
+({name}`AlgebraicGeometry.Scheme.Hom.pullbackTildeSectionsEquiv`) its kernel $`N_U` is a submodule
+of $`\Gamma(Y, U) \otimes_{R} M` with quotient $`\Gamma(Q, U)`, finitely generated and projective of
+rank $`k`: a point of $`G(k, \Gamma(Y, U) \otimes_{R} M)`
+({forward}`Module.Grassmannian.quotientPoint`, built with {name}`Module.Grassmannian.ofSurjective`).
+For affine opens $`V \le U`, the base change of $`N_U` is contained in $`N_V`, since $`q` commutes
+with restriction; two points of the same rank, one contained in the other, are equal
+({name}`Module.Grassmannian.eq_of_le`). So the $`N_U` form a compatible family of points
+({forward}`Module.Grassmannian.quotientCompatiblePoints`), which glues to a morphism
+({name}`Module.Grassmannian.ofCompatiblePoints`).
 
-The quotient classified by this morphism (`Module.Grassmannian.classifiedQuotient`) is `Q`: the
-classified kernel has the sections `ker q` over every affine open
-(`Module.Grassmannian.classifiedSectionsKernel_ofQuotient`), so `q` factors through the classified
-quotient (`Module.Grassmannian.ofQuotientQuotientIso`), by a morphism that is bijective on the
-sections over every affine open, hence an isomorphism. A morphism `Y ⟶ G(k, M)` over `Spec R`
-whose classified kernel is `ker q` over every affine open is the classifying morphism
-(`Module.Grassmannian.eq_ofQuotient`).
+The quotient classified by this morphism ({name}`Module.Grassmannian.classifiedQuotient`) is $`Q`:
+the classified kernel has the sections $`\ker q` over every affine open
+({forward}`Module.Grassmannian.classifiedSectionsKernel_ofQuotient`), so $`q` factors through the
+classified quotient ({forward}`Module.Grassmannian.ofQuotientQuotientIso`), by a morphism that is
+bijective on the sections over every affine open, hence an isomorphism. A morphism
+$`Y \longrightarrow G(k, M)` over $`\operatorname{Spec} R` whose classified kernel is $`\ker q` over
+every affine open is the classifying morphism ({forward}`Module.Grassmannian.eq_ofQuotient`).
 
 ## Main definitions
 
-* `Module.Grassmannian.quotientPoint q hQ hk U`: the point `N_U = ker q` of
-  `G(k, Γ(Y, U) ⊗[R] M)` over an affine open `U`.
-* `Module.Grassmannian.quotientCompatiblePoints q hQ hk`: these points, as a compatible family.
-* `Module.Grassmannian.ofQuotient q hQ hk`: the morphism `Y ⟶ G(k, M)` classifying `q`.
-* `Module.Grassmannian.ofQuotientQuotientIso q hQ hk`: the isomorphism between the quotient
-  classified by `ofQuotient q hQ hk` and `Q`, compatible with the projections from `π^* M~`.
+* {forward}`Module.Grassmannian.quotientPoint` applied to $`q`, the hypotheses hQ and hk, and an
+  affine open $`U`: the point $`N_U = \ker q` of $`G(k, \Gamma(Y, U) \otimes_{R} M)`.
+* {forward}`Module.Grassmannian.quotientCompatiblePoints` applied to $`q` and the hypotheses hQ and
+  hk: these points, as a compatible family.
+* {forward}`Module.Grassmannian.ofQuotient` applied to $`q` and the hypotheses hQ and hk: the
+  morphism $`Y \longrightarrow G(k, M)` classifying $`q`.
+* {forward}`Module.Grassmannian.ofQuotientQuotientIso` applied to $`q` and the hypotheses hQ and
+  hk: the isomorphism between the quotient classified by this morphism and $`Q`, compatible with
+  the projections from $`\pi^* \widetilde{M}`.
 
 ## Main results
 
-* `Module.Grassmannian.ofQuotient_toSpec`: the classifying morphism lies over `Spec R`.
-* `Module.Grassmannian.classifiedSectionsKernel_ofQuotient`: its classified kernel is `ker q`
-  over every affine open; equivalently, the inclusion of the classified kernel has image `ker q`
-  on sections (`Module.Grassmannian.range_sectionsFunctor_map_classifiedKernelι_ofQuotient`,
-  pointwise `Module.Grassmannian.app_eq_zero_iff_exists_classifiedKernelι_ofQuotient_app`).
-* `Module.Grassmannian.classifiedQuotientπ_ofQuotientQuotientIso_hom`: under the isomorphism of
-  quotients, the classified projection is `q`.
-* `Module.Grassmannian.eq_ofQuotient`: uniqueness of the classifying morphism.
+* {forward}`Module.Grassmannian.ofQuotient_toSpec`: the classifying morphism lies over
+  $`\operatorname{Spec} R`.
+* {forward}`Module.Grassmannian.classifiedSectionsKernel_ofQuotient`: its classified kernel is
+  $`\ker q` over every affine open; equivalently, the inclusion of the classified kernel has image
+  $`\ker q` on sections
+  ({forward}`Module.Grassmannian.range_sectionsFunctor_map_classifiedKernelι_ofQuotient`, pointwise
+  {forward}`Module.Grassmannian.app_eq_zero_iff_exists_classifiedKernelι_ofQuotient_app`).
+* {forward}`Module.Grassmannian.classifiedQuotientπ_ofQuotientQuotientIso_hom`: under the
+  isomorphism of quotients, the classified projection is $`q`.
+* {forward}`Module.Grassmannian.eq_ofQuotient`: uniqueness of the classifying morphism.
 
 ## References
 
@@ -79,8 +89,9 @@ variable {R : CommRingCat.{u}} {M : ModuleCat.{u} R} {k : ℕ}
   {Y : Scheme.{u}} {π : Y ⟶ Spec R} {Q : Y.Modules}
   (q : (Scheme.Modules.pullback π).obj (tilde M) ⟶ Q)
 
-/-- The sections of `q : π^* M~ ⟶ Q` over an affine open `U`, read on `Γ(Y, U) ⊗[R] M` through
-`Γ(π^* M~, U) ≃ Γ(Y, U) ⊗[R] M`. -/
+/-- The sections of $`q \colon \pi^* \widetilde{M} \longrightarrow Q` over an affine open {lean}`U`,
+read on $`\Gamma(Y, U) \otimes_{R} M` through
+$`\Gamma(\pi^* \widetilde{M}, U) \simeq \Gamma(Y, U) \otimes_{R} M`. -/
 def quotientSectionsMap (U : Y.affineOpens) :
     letI := π.sectionsAlgebra U
     Γ(Y, U) ⊗[R] M →ₗ[Γ(Y, U)] Γ(Q, U) :=
@@ -103,8 +114,9 @@ variable (hQ : Scheme.Modules.isFiniteLocallyFree Y Q)
   (hk : ∀ (U : Y.affineOpens) (p : PrimeSpectrum Γ(Y, U)),
     Module.rankAtStalk (R := Γ(Y, U)) Γ(Q, U) p = k)
 
-/-- The point of `G(k, Γ(Y, U) ⊗[R] M)` cut out by `q` over an affine open `U`: the kernel of
-`q` on sections, whose quotient `Γ(Q, U)` is finitely generated and projective of rank `k`. -/
+/-- The point of $`G(k, \Gamma(Y, U) \otimes_{R} M)` cut out by {lean}`q` over an affine open
+{lean}`U`: the kernel of {lean}`q` on sections, whose quotient $`\Gamma(Q, U)` is finitely generated
+and projective of rank {lean}`k`. -/
 def quotientPoint [Epi q] (U : Y.affineOpens) :
     letI := π.sectionsAlgebra U
     G(k, Γ(Y, U) ⊗[R] M; Γ(Y, U)) :=
@@ -121,8 +133,8 @@ theorem quotientPoint_toSubmodule [Epi q] (U : Y.affineOpens) :
     (quotientPoint q hQ hk U).toSubmodule = LinearMap.ker (quotientSectionsMap q U) := by
   simp only [quotientPoint, toSubmodule_ofSurjective]
 
-/-- **The points cut out by `q` are compatible with restriction**: for affine opens `V ≤ U`, the
-point over `V` is the base change of the point over `U`. -/
+/-- *The points cut out by {lean}`q` are compatible with restriction*: for affine opens $`V \le U`,
+the point over {lean}`V` is the base change of the point over {lean}`U`. -/
 theorem map_quotientPoint [Epi q] (U V : Y.affineOpens) (h : V.val ≤ U.val) :
     letI := π.sectionsAlgebra U
     letI := π.sectionsAlgebra V
@@ -137,22 +149,23 @@ theorem map_quotientPoint [Epi q] (U V : Y.affineOpens) (h : V.val ≤ U.val) :
   rw [π.pullbackTildeSectionsEquiv_rTensor M U.property V.property h,
     Scheme.Modules.Hom.naturality_apply, hx, map_zero]
 
-/-- The points cut out by `q` over the affine opens of `Y`, as a compatible family. -/
+/-- The points cut out by {lean}`q` over the affine opens of {lean}`Y`, as a compatible family. -/
 def quotientCompatiblePoints [Epi q] : CompatiblePoints π M k where
   point := quotientPoint q hQ hk
   map_point := map_quotientPoint q hQ hk
 
-/-- **The morphism to the Grassmannian scheme classifying a locally free quotient**
-`q : π^* M~ ⟶ Q` of rank `k`, glued from the points cut out by `q` over the affine opens. -/
+/-- *The morphism to the Grassmannian scheme classifying a locally free quotient*
+$`q \colon \pi^* \widetilde{M} \longrightarrow Q` of rank {lean}`k`, glued from the points cut out
+by {lean}`q` over the affine opens. -/
 def ofQuotient [Epi q] : Y ⟶ scheme R M k :=
   ofCompatiblePoints (quotientCompatiblePoints q hQ hk)
 
-/-- **The classifying morphism lies over `Spec R`.** -/
+/-- *The classifying morphism lies over {lean}`Spec R`.* -/
 @[reassoc (attr := simp)]
 theorem ofQuotient_toSpec [Epi q] : ofQuotient q hQ hk ≫ toSpec R M k = π :=
   ofCompatiblePoints_toSpec _
 
-/-- Over an affine open `U`, the classifying morphism classifies the kernel of `q`. -/
+/-- Over an affine open {lean}`U`, the classifying morphism classifies the kernel of {lean}`q`. -/
 @[simp]
 theorem sectionsPoint_ofQuotient [Epi q] (U : Y.affineOpens) :
     letI := π.sectionsAlgebra U
@@ -160,7 +173,7 @@ theorem sectionsPoint_ofQuotient [Epi q] (U : Y.affineOpens) :
       quotientPoint q hQ hk U :=
   sectionsPoint_ofCompatiblePoints _ U
 
-/-- **The classified kernel of the classifying morphism is the kernel of `q`** over every affine
+/-- *The classified kernel of the classifying morphism is the kernel of {lean}`q`* over every affine
 open. -/
 theorem classifiedSectionsKernel_ofQuotient [Epi q] (U : Y.affineOpens) :
     classifiedSectionsKernel (ofQuotient q hQ hk) (ofQuotient_toSpec q hQ hk) U =
@@ -172,8 +185,9 @@ theorem classifiedSectionsKernel_ofQuotient [Epi q] (U : Y.affineOpens) :
   exact (congrArg _ (LinearMap.ker_comp _ _)).trans
     (Submodule.map_comap_eq_of_surjective (LinearEquiv.surjective _) _)
 
-/-- **Uniqueness of the classifying morphism.** A morphism `f : Y ⟶ G(k, M)` over `Spec R` whose
-classified kernel is the kernel of `q` over every affine open is the classifying morphism. -/
+/-- *Uniqueness of the classifying morphism.* A morphism $`f : Y \longrightarrow G(k, M)` over
+{lean}`Spec R` whose classified kernel is the kernel of {lean}`q` over every affine open is the
+classifying morphism. -/
 theorem eq_ofQuotient [Epi q] {f : Y ⟶ scheme R M k} (hf : f ≫ toSpec R M k = π)
     (h : ∀ U : Y.affineOpens, classifiedSectionsKernel f hf U =
       LinearMap.ker ((Scheme.Modules.sectionsFunctor (U : Y.Opens)).map q).hom) :
@@ -181,16 +195,16 @@ theorem eq_ofQuotient [Epi q] {f : Y ⟶ scheme R M k} (hf : f ≫ toSpec R M k 
   eq_of_classifiedSectionsKernel_eq f hf (ofQuotient_toSpec q hQ hk) fun U ↦
     (h U).trans (classifiedSectionsKernel_ofQuotient q hQ hk U).symm
 
-/-- Over an affine open `U`, the image of the inclusion of the classified kernel of the
-classifying morphism is the kernel of `q`. -/
+/-- Over an affine open {lean}`U`, the image of the inclusion of the classified kernel of the
+classifying morphism is the kernel of {lean}`q`. -/
 theorem range_sectionsFunctor_map_classifiedKernelι_ofQuotient [Epi q] (U : Y.affineOpens) :
     LinearMap.range ((Scheme.Modules.sectionsFunctor (U : Y.Opens)).map
       (classifiedKernelι (ofQuotient q hQ hk) (ofQuotient_toSpec q hQ hk))).hom =
       LinearMap.ker ((Scheme.Modules.sectionsFunctor (U : Y.Opens)).map q).hom := by
   rw [range_sectionsFunctor_map_classifiedKernelι, classifiedSectionsKernel_ofQuotient]
 
-/-- Over an affine open `U`, a section of `π^* M~` is killed by `q` exactly when it is a section
-of the classified kernel of the classifying morphism. -/
+/-- Over an affine open {lean}`U`, a section of $`\pi^* \widetilde{M}` is killed by {lean}`q`
+exactly when it is a section of the classified kernel of the classifying morphism. -/
 theorem app_eq_zero_iff_exists_classifiedKernelι_ofQuotient_app [Epi q] (U : Y.affineOpens)
     (s : Γ((Scheme.Modules.pullback π).obj (tilde M), U)) :
     q.app U s = 0 ↔ ∃ c : Γ(classifiedKernel (ofQuotient q hQ hk) (ofQuotient_toSpec q hQ hk), U),
@@ -200,7 +214,7 @@ theorem app_eq_zero_iff_exists_classifiedKernelι_ofQuotient_app [Epi q] (U : Y.
   simp only [← Scheme.Modules.sectionsFunctor_map_hom_apply]
   exact (h s).symm
 
-/-- The classified kernel of the classifying morphism is killed by `q`. -/
+/-- The classified kernel of the classifying morphism is killed by {lean}`q`. -/
 theorem classifiedKernelι_ofQuotient_comp_eq_zero [Epi q] :
     classifiedKernelι (ofQuotient q hQ hk) (ofQuotient_toSpec q hQ hk) ≫ q = 0 :=
   classifiedKernelι_comp_eq_zero_of_app_eq_zero _ _ q (U := fun U : Y.affineOpens ↦ U.val)
@@ -208,7 +222,8 @@ theorem classifiedKernelι_ofQuotient_comp_eq_zero [Epi q] :
       (Scheme.Modules.sectionsFunctor_map_hom_apply _ q s).symm.trans
         (LinearMap.mem_ker.1 ((classifiedSectionsKernel_ofQuotient q hQ hk U).le hs))
 
-/-- The morphism from the quotient classified by `ofQuotient q hQ hk` to `Q` induced by `q`. -/
+/-- The morphism from the quotient classified by {lean}`ofQuotient q hQ hk` to {lean}`Q` induced by
+{lean}`q`. -/
 def ofQuotientQuotientHom [Epi q] :
     classifiedQuotient (ofQuotient q hQ hk) (ofQuotient_toSpec q hQ hk) ⟶ Q :=
   classifiedQuotientDesc _ _ q (classifiedKernelι_ofQuotient_comp_eq_zero q hQ hk)
@@ -226,12 +241,12 @@ instance isIso_ofQuotientQuotientHom [Epi q] : IsIso (ofQuotientQuotientHom q hQ
       ((LinearMap.mem_ker (f := ((Scheme.Modules.sectionsFunctor (U : Y.Opens)).map q).hom)).2
         ((Scheme.Modules.sectionsFunctor_map_hom_apply _ q s).trans hs))
 
-/-- **The quotient classified by `ofQuotient q hQ hk` is `Q`.** -/
+/-- *The quotient classified by {lean}`ofQuotient q hQ hk` is {lean}`Q`.* -/
 def ofQuotientQuotientIso [Epi q] :
     classifiedQuotient (ofQuotient q hQ hk) (ofQuotient_toSpec q hQ hk) ≅ Q :=
   asIso (ofQuotientQuotientHom q hQ hk)
 
-/-- Under the isomorphism of quotients, the classified projection is `q`. -/
+/-- Under the isomorphism of quotients, the classified projection is {lean}`q`. -/
 @[reassoc (attr := simp)]
 theorem classifiedQuotientπ_ofQuotientQuotientIso_hom [Epi q] :
     classifiedQuotientπ (ofQuotient q hQ hk) (ofQuotient_toSpec q hQ hk) ≫

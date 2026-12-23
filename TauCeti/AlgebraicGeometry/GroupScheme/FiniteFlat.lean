@@ -7,41 +7,56 @@ module
 
 public import Mathlib.AlgebraicGeometry.Morphisms.FlatRank
 public import TauCeti.AlgebraicGeometry.GroupScheme.Kernel.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Finite flat commutative group schemes
 
-This file defines finite locally free commutative group schemes over a base scheme `S`: schemes
-finite, flat and locally of finite presentation over `S`, with a commutative group-object
-structure in `Over S`, together with their homomorphisms, isomorphisms and base change, and the
-kernels of finite locally free homomorphisms of commutative group schemes. Over an
-affine base, see `TauCeti.FiniteLocallyFreeCommAffineGroupSchemeCat`.
+This file defines finite locally free commutative group schemes over a base scheme $`S`: schemes
+finite, flat and locally of finite presentation over $`S`, with a commutative group-object structure
+in the category of schemes over $`S`, together with their homomorphisms, isomorphisms and base
+change, and the kernels of finite locally free homomorphisms of commutative group schemes. Over an
+affine base, see
+{name (scope := "TauCeti.AlgebraicGeometry.AffineGroupScheme.CartierDuality.FiniteLocallyFree")}`TauCeti.FiniteLocallyFreeCommAffineGroupSchemeCat`.
 
 ## Main definitions
 
-* `TauCeti.AlgebraicGeometry.FiniteFlatCommGroupScheme S`: finite locally free commutative group
-  schemes over `S`.
-* `TauCeti.AlgebraicGeometry.FiniteFlatCommGroupScheme.toOver`: the underlying object of
-  `Over S`, with its commutative group-object instances `grpObj` and `isCommMonObj`.
-* `TauCeti.AlgebraicGeometry.FiniteFlatCommGroupScheme.Section`: sections of the structure
+* {forward_lean}`TauCeti.AlgebraicGeometry.FiniteFlatCommGroupScheme S`: finite locally free
+  commutative group schemes over $`S`.
+* {forward}`TauCeti.AlgebraicGeometry.FiniteFlatCommGroupScheme.toOver`: the underlying object of
+  {forward_lean (ns := CategoryTheory)}`Over S`, with its commutative group-object instances
+  {forward (full := TauCeti.AlgebraicGeometry.FiniteFlatCommGroupScheme.grpObj)}`grpObj` and
+  {forward (full := TauCeti.AlgebraicGeometry.FiniteFlatCommGroupScheme.isCommMonObj)}`isCommMonObj`.
+* {forward}`TauCeti.AlgebraicGeometry.FiniteFlatCommGroupScheme.Section`: sections of the structure
   morphism.
-* Group-scheme homomorphisms give the category structure. The functor `toGrp` to `Grp (Over S)`
-  is fully faithful.
-* The comparison with the affine category is in `GroupScheme/FiniteFlat/Affine.lean`.
-* `TauCeti.AlgebraicGeometry.FiniteFlatCommGroupScheme.baseChange`: base change along a morphism
-  of schemes, with `grpMk_baseChange` identifying its group object with the image of that of `G`
-  under `(Over.pullback f).mapGrp`. The functor `baseChangeFunctor` bundles base change on
-  objects and homomorphisms.
-* `TauCeti.AlgebraicGeometry.FiniteFlatCommGroupScheme.ofGrp`: a commutative group object of
-  `Over S` with finite locally free structure morphism, as a finite flat group scheme.
-* `TauCeti.AlgebraicGeometry.FiniteFlatCommGroupScheme.ofKernel`: the scheme-theoretic kernel of a
-  finite locally free homomorphism out of a commutative group scheme, with `grpMk_ofKernel`
-  identifying its group object with the categorical kernel, and its inclusion `ofKernelι`, a kernel
-  of the homomorphism (`isLimitOfKernelι`).
+* Group-scheme homomorphisms give the category structure. The functor
+  {forward (full := TauCeti.AlgebraicGeometry.FiniteFlatCommGroupScheme.toGrp)}`toGrp` to
+  the category of group objects in the category of schemes over $`S` is fully faithful.
+* The comparison with the affine category is in
+  {module -checked}`TauCeti.AlgebraicGeometry.GroupScheme.FiniteFlat.Affine`.
+* {forward}`TauCeti.AlgebraicGeometry.FiniteFlatCommGroupScheme.baseChange`: base change along a
+  morphism of schemes, with
+  {forward (full := TauCeti.AlgebraicGeometry.FiniteFlatCommGroupScheme.grpMk_baseChange)}`grpMk_baseChange`
+  identifying its group object with the image of that of $`G` under
+  {forward_lean (ns := CategoryTheory)}`(Over.pullback f).mapGrp`. The functor
+  {forward (full := TauCeti.AlgebraicGeometry.FiniteFlatCommGroupScheme.baseChangeFunctor)}`baseChangeFunctor`
+  bundles base change on objects and homomorphisms.
+* {forward}`TauCeti.AlgebraicGeometry.FiniteFlatCommGroupScheme.ofGrp`: a commutative group object
+  of {forward_lean (ns := CategoryTheory)}`Over S` with finite locally free structure morphism, as
+  a finite flat group scheme.
+* {forward}`TauCeti.AlgebraicGeometry.FiniteFlatCommGroupScheme.ofKernel`: the scheme-theoretic
+  kernel of a finite locally free homomorphism out of a commutative group scheme, with
+  {forward (full := TauCeti.AlgebraicGeometry.FiniteFlatCommGroupScheme.grpMk_ofKernel)}`grpMk_ofKernel`
+  identifying its group object with the categorical kernel, and its inclusion
+  {forward (full := TauCeti.AlgebraicGeometry.FiniteFlatCommGroupScheme.ofKernelι)}`ofKernelι`, a
+  kernel of the homomorphism
+  ({forward (full := TauCeti.AlgebraicGeometry.FiniteFlatCommGroupScheme.isLimitOfKernelι)}`isLimitOfKernelι`).
 
 ## References
 
-* N. M. Katz and B. Mazur, *Arithmetic Moduli of Elliptic Curves*, §1.12.
+* N. M. Katz and B. Mazur, _Arithmetic Moduli of Elliptic Curves_, §1.12.
 * The Stacks Project, [Tag 02KB](https://stacks.math.columbia.edu/tag/02KB), for finite locally
   free morphisms as the finite, flat morphisms locally of finite presentation.
 -/
@@ -54,15 +69,15 @@ universe u
 
 namespace TauCeti.AlgebraicGeometry
 
-/-- A finite locally free commutative group scheme over `S`: a scheme over `S` whose structure
-morphism is finite, flat, and locally of finite presentation, with a commutative group-object
-structure in `Over S`. -/
+/-- A finite locally free commutative group scheme over {lean}`S`: a scheme over {lean}`S` whose
+structure morphism is finite, flat, and locally of finite presentation, with a commutative
+group-object structure in {lean}`Over S`. -/
 structure FiniteFlatCommGroupScheme (S : Scheme.{u}) where
   /-- The underlying scheme. -/
   carrier : Scheme.{u}
   /-- The structure morphism to the base. -/
   structureMap : carrier ⟶ S
-  /-- The group law, as a group object in the category of schemes over `S`. -/
+  /-- The group law, as a group object in the category of schemes over {lean}`S`. -/
   grp : GrpObj (Over.mk structureMap)
   /-- The group law is commutative. -/
   comm : IsCommMonObj (Over.mk structureMap)
@@ -78,11 +93,11 @@ attribute [instance] FiniteFlatCommGroupScheme.finite FiniteFlatCommGroupScheme.
 
 namespace FiniteFlatCommGroupScheme
 
-/-- The underlying object of `Over S`. -/
+/-- The underlying object of {lean}`Over S`. -/
 noncomputable abbrev toOver {S : Scheme.{u}} (G : FiniteFlatCommGroupScheme S) : Over S :=
   Over.mk G.structureMap
 
-/-- The group law of a finite flat commutative group scheme, as a group object over `S`. -/
+/-- The group law of a finite flat commutative group scheme, as a group object over {lean}`S`. -/
 noncomputable instance grpObj {S : Scheme.{u}} (G : FiniteFlatCommGroupScheme S) :
     GrpObj G.toOver :=
   G.grp
@@ -91,8 +106,8 @@ noncomputable instance grpObj {S : Scheme.{u}} (G : FiniteFlatCommGroupScheme S)
 instance isCommMonObj {S : Scheme.{u}} (G : FiniteFlatCommGroupScheme S) : IsCommMonObj G.toOver :=
   G.comm
 
-/-- Sections of the structure morphism of a finite flat group scheme: morphisms `s : S ⟶ G.carrier`
-with `s ≫ G.structureMap = 𝟙 S`. -/
+/-- Sections of the structure morphism of a finite flat group scheme: morphisms $`s` :
+{lean}`S ⟶ G.carrier` with {lean}`∀ s : S ⟶ G.carrier, s ≫ G.structureMap = 𝟙 S`. -/
 @[expose]
 def Section {S : Scheme.{u}} (G : FiniteFlatCommGroupScheme S) :=
   {s : S ⟶ G.carrier // s ≫ G.structureMap = 𝟙 S}
@@ -193,14 +208,14 @@ instance {S : Scheme.{u}} : (toGrp S).Full := (fullyFaithfulToGrp S).full
 instance {S : Scheme.{u}} : (toGrp S).Faithful := (fullyFaithfulToGrp S).faithful
 
 /-- The explicit fully faithful structure lifts a group-object homomorphism by bundling it
-with `homMk`. -/
+with {name}`homMk`. -/
 @[simp]
 theorem fullyFaithfulToGrp_preimage {S : Scheme.{u}} {G H : FiniteFlatCommGroupScheme S}
     (f : (toGrp S).obj G ⟶ (toGrp S).obj H) :
     (fullyFaithfulToGrp S).preimage f = homMk f :=
   (rfl)
 
-/-- The forgetful functor lifts a group-object homomorphism by bundling it with `homMk`. -/
+/-- The forgetful functor lifts a group-object homomorphism by bundling it with {name}`homMk`. -/
 @[simp]
 theorem toGrp_preimage {S : Scheme.{u}} {G H : FiniteFlatCommGroupScheme S}
     (f : (toGrp S).obj G ⟶ (toGrp S).obj H) : (toGrp S).preimage f = homMk f :=
@@ -243,9 +258,10 @@ theorem isoInv_hom_id_hom {S : Scheme.{u}} {G H : FiniteFlatCommGroupScheme S} (
     e.inv.hom ≫ e.hom.hom = 𝟙 (Grp.mk H.toOver) := by
   rw [← comp_hom, e.inv_hom_id, id_hom]
 
-/-- The base change of a finite flat commutative group scheme `G` over `S` along `f : T ⟶ S`: the
-fibre product of `G.structureMap` and `f`, with the second projection as structure morphism and
-the group law obtained by applying the pullback functor `Over.pullback f`. -/
+/-- The base change of a finite flat commutative group scheme {lean}`G` over {lean}`S` along
+$`f : T \longrightarrow S`: the fibre product of {lean}`G.structureMap` and {lean}`f`, with the
+second projection as structure morphism and the group law obtained by applying the pullback functor
+{lean}`Over.pullback f`. -/
 noncomputable def baseChange {S T : Scheme.{u}} (G : FiniteFlatCommGroupScheme S) (f : T ⟶ S) :
     FiniteFlatCommGroupScheme T where
   carrier := pullback G.structureMap f
@@ -256,26 +272,27 @@ noncomputable def baseChange {S T : Scheme.{u}} (G : FiniteFlatCommGroupScheme S
   flat := inferInstance
   locallyOfFinitePresentation := inferInstance
 
-/-- The underlying scheme of the base change of `G` along `f` is the fibre product of
-`G.structureMap` and `f`. -/
+/-- The underlying scheme of the base change of {lean}`G` along {lean}`f` is the fibre product of
+{lean}`G.structureMap` and {lean}`f`. -/
 theorem baseChange_carrier {S T : Scheme.{u}} (G : FiniteFlatCommGroupScheme S) (f : T ⟶ S) :
     (G.baseChange f).carrier = pullback G.structureMap f :=
   (rfl)
 
-/-- The rank of the base change of `G` along `f` at a point `t` is the rank of `G` at `f t`. -/
+/-- The rank of the base change of {lean}`G` along {lean}`f` at a point {lean}`t` is the rank of
+{lean}`G` at {lean}`f t`. -/
 @[simp]
 theorem finrank_structureMap_baseChange {S T : Scheme.{u}} (G : FiniteFlatCommGroupScheme S)
     (f : T ⟶ S) (t : T) : (G.baseChange f).structureMap.finrank t = G.structureMap.finrank (f t) :=
   Scheme.Hom.finrank_pullback_snd G.structureMap f t
 
-/-- The group object underlying the base change of `G` along `f` is the image of the group object
-underlying `G` under the pullback functor `Over.pullback f`. -/
+/-- The group object underlying the base change of {lean}`G` along {lean}`f` is the image of the
+group object underlying {lean}`G` under the pullback functor {lean}`Over.pullback f`. -/
 theorem grpMk_baseChange {S T : Scheme.{u}} (G : FiniteFlatCommGroupScheme S) (f : T ⟶ S) :
     Grp.mk (G.baseChange f).toOver = (Over.pullback f).mapGrp.obj (Grp.mk G.toOver) :=
   (rfl)
 
 /-- Base change of finite locally free commutative group schemes and their homomorphisms.
-The object map is exposed so its morphisms can be read through `grpMk_baseChange` without
+The object map is exposed so its morphisms can be read through {name}`grpMk_baseChange` without
 additional dependent transports. -/
 @[expose, implicit_reducible]
 noncomputable def baseChangeFunctor {S T : Scheme.{u}} (f : T ⟶ S) :
@@ -325,9 +342,9 @@ theorem baseChangeFunctorCompToGrpIso_inv_app {S T : Scheme.{u}} (f : T ⟶ S)
     (baseChangeFunctorCompToGrpIso f).inv.app G = eqToHom (G.grpMk_baseChange f).symm :=
   (rfl)
 
-/-- A commutative group object of `Over S` whose structure morphism is finite, flat, and locally
-of finite presentation, as a finite locally free commutative group scheme over `S`. Its group
-object is `G` itself (`grpMk_ofGrp`). -/
+/-- A commutative group object of {lean}`Over S` whose structure morphism is finite, flat, and
+locally of finite presentation, as a finite locally free commutative group scheme over {lean}`S`.
+Its group object is {lean}`G` itself ({forward}`grpMk_ofGrp`). -/
 @[expose]
 noncomputable def ofGrp {S : Scheme.{u}} (G : Grp (Over S)) [IsCommMonObj G.X] [IsFinite G.X.hom]
     [Flat G.X.hom] [LocallyOfFinitePresentation G.X.hom] : FiniteFlatCommGroupScheme S where
@@ -339,13 +356,13 @@ noncomputable def ofGrp {S : Scheme.{u}} (G : Grp (Over S)) [IsCommMonObj G.X] [
   flat := inferInstanceAs (Flat G.X.hom)
   locallyOfFinitePresentation := inferInstanceAs (LocallyOfFinitePresentation G.X.hom)
 
-/-- The scheme over `S` underlying `ofGrp G` is that of `G`. -/
+/-- The scheme over {lean}`S` underlying {lean}`ofGrp G` is that of {lean}`G`. -/
 @[simp]
 theorem ofGrp_toOver {S : Scheme.{u}} (G : Grp (Over S)) [IsCommMonObj G.X] [IsFinite G.X.hom]
     [Flat G.X.hom] [LocallyOfFinitePresentation G.X.hom] : (ofGrp G).toOver = G.X :=
   (rfl)
 
-/-- The group object underlying `ofGrp G` is `G`. -/
+/-- The group object underlying {lean}`ofGrp G` is {lean}`G`. -/
 @[simp]
 theorem grpMk_ofGrp {S : Scheme.{u}} (G : Grp (Over S)) [IsCommMonObj G.X] [IsFinite G.X.hom]
     [Flat G.X.hom] [LocallyOfFinitePresentation G.X.hom] : Grp.mk (ofGrp G).toOver = G :=
@@ -356,35 +373,37 @@ section Kernel
 variable {S : Scheme.{u}} {G H : Grp (Over S)} (f : G ⟶ H) [IsCommMonObj G.X]
   [IsFinite f.hom.hom.left] [Flat f.hom.hom.left] [LocallyOfFinitePresentation f.hom.hom.left]
 
-/-- **The kernel of a finite locally free homomorphism of group schemes** out of a commutative group
+/-- *The kernel of a finite locally free homomorphism of group schemes* out of a commutative group
 scheme, as a finite locally free commutative group scheme over the base. Its group object is the
-categorical kernel `Limits.kernel f` (`grpMk_ofKernel`). -/
+categorical kernel {lean}`Limits.kernel f` ({forward}`grpMk_ofKernel`). -/
 noncomputable def ofKernel : FiniteFlatCommGroupScheme S :=
   ofGrp (kernel f)
 
-/-- The underlying scheme of `ofKernel f` is that of the categorical kernel of `f`. -/
+/-- The underlying scheme of {lean}`ofKernel f` is that of the categorical kernel of {lean}`f`. -/
 theorem ofKernel_carrier : (ofKernel f).carrier = (kernel f).X.left :=
   (rfl)
 
-/-- The scheme over `S` underlying `ofKernel f` is that of the categorical kernel of `f`. -/
+/-- The scheme over {lean}`S` underlying {lean}`ofKernel f` is that of the categorical kernel of
+{lean}`f`. -/
 theorem ofKernel_toOver : (ofKernel f).toOver = (kernel f).X :=
   (rfl)
 
-/-- The group object underlying `ofKernel f` is the categorical kernel of `f` in `Grp (Over S)`. -/
+/-- The group object underlying {lean}`ofKernel f` is the categorical kernel of {lean}`f` in
+{lean}`Grp (Over S)`. -/
 theorem grpMk_ofKernel : Grp.mk (ofKernel f).toOver = kernel f :=
   (rfl)
 
-/-- The inclusion of `ofKernel f` into the source of `f`, the inclusion `Limits.kernel.ι f` of the
-categorical kernel. -/
+/-- The inclusion of {lean}`ofKernel f` into the source of {lean}`f`, the inclusion
+{lean}`Limits.kernel.ι f` of the categorical kernel. -/
 noncomputable def ofKernelι : Grp.mk (ofKernel f).toOver ⟶ G :=
   kernel.ι f
 
-/-- The inclusion of `ofKernel f` is killed by `f`. -/
+/-- The inclusion of {lean}`ofKernel f` is killed by {lean}`f`. -/
 @[reassoc (attr := simp)]
 theorem ofKernelι_comp : ofKernelι f ≫ f = 0 :=
   kernel.condition f
 
-/-- `ofKernelι f` is a kernel of `f` in `Grp (Over S)`. -/
+/-- {lean}`ofKernelι f` is a kernel of {lean}`f` in {lean}`Grp (Over S)`. -/
 noncomputable def isLimitOfKernelι :
     IsLimit (KernelFork.ofι (ofKernelι f) (ofKernelι_comp f)) :=
   kernelIsKernel f

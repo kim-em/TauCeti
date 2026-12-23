@@ -7,58 +7,82 @@ module
 
 public import TauCeti.AlgebraicGeometry.LineBundle.Affine.Basic
 public import TauCeti.AlgebraicGeometry.LineBundle.Functoriality
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The Picard group of an affine scheme
 
-For a commutative ring `R`, passing to isomorphism classes across the monoidal equivalence
-`InvertibleSheaf.invertibleModuleEquiv` identifies the Picard group `LineBundleClass (Spec (.of R))`
-of line bundles on `Spec R` with Mathlib's algebraic Picard group `CommRing.Pic R` by a
-multiplicative equivalence `LineBundleClass.specEquivPic`. It sends the class of an invertible sheaf
-`L` to `CommRing.Pic.mk R (Γ L)`, and sends a Picard class `P` to the class of `P~`, so
-`specEquivPic R (mk L) = P` holds precisely when `L ≅ P~`
-(`LineBundleClass.specEquivPic_mk_eq_iff`).
+For a commutative ring $`R`, passing to isomorphism classes across the monoidal equivalence
+{name (full := TauCeti.AlgebraicGeometry.InvertibleSheaf.invertibleModuleEquiv)}`InvertibleSheaf.invertibleModuleEquiv`
+identifies the Picard group $`\operatorname{LineBundleClass}(\operatorname{Spec} R)` of line bundles
+on $`\operatorname{Spec} R` with Mathlib's algebraic Picard group {name}`CommRing.Pic` $`R` by a
+multiplicative equivalence
+{forward (full := TauCeti.AlgebraicGeometry.LineBundleClass.specEquivPic)}`LineBundleClass.specEquivPic`.
+It sends the class of an invertible sheaf $`L` to
+$`\operatorname{CommRing.Pic.mk}(R, \Gamma(L))`, and sends a Picard class $`P` to the class of
+$`\widetilde{P}`, so
+$`\operatorname{specEquivPic}(R, \operatorname{mk}(L)) = P` holds precisely when
+$`L \cong \widetilde{P}`
+({forward (full := TauCeti.AlgebraicGeometry.LineBundleClass.specEquivPic_mk_eq_iff)}`LineBundleClass.specEquivPic_mk_eq_iff`).
 
-Pullback of line-bundle classes along `Spec φ : Spec S ⟶ Spec R` corresponds under
-`LineBundleClass.specEquivPic` to extension of scalars `CommRing.Pic.mapRingHom φ`
-(`LineBundleClass.specEquivPic_pullback`). For an arbitrary affine scheme `X`, composing with
-pullback along `X.isoSpec : X ≅ Spec Γ(X, ⊤)` yields a canonical group isomorphism
-`LineBundleClass.equivPicOfIsAffine : LineBundleClass X ≃* CommRing.Pic Γ(X, ⊤)` natural in
-morphisms of affine schemes (`LineBundleClass.equivPicOfIsAffine_pullback`).
+Pullback of line-bundle classes along
+$`\operatorname{Spec} \varphi : \operatorname{Spec} S \longrightarrow \operatorname{Spec} R`
+corresponds under
+{forward (full := TauCeti.AlgebraicGeometry.LineBundleClass.specEquivPic)}`LineBundleClass.specEquivPic`
+to extension of scalars {name}`CommRing.Pic.mapRingHom` φ
+({forward (full := TauCeti.AlgebraicGeometry.LineBundleClass.specEquivPic_pullback)}`LineBundleClass.specEquivPic_pullback`).
+For an arbitrary affine scheme $`X`, composing with pullback along
+{name}`AlgebraicGeometry.Scheme.isoSpec` $`X \cong \operatorname{Spec} \Gamma(X, \top)` yields a
+canonical group isomorphism
+{forward (full := TauCeti.AlgebraicGeometry.LineBundleClass.equivPicOfIsAffine)}`LineBundleClass.equivPicOfIsAffine`
+$`\operatorname{LineBundleClass}(X) \simeq_{*} \operatorname{Pic} \Gamma(X, \top)` natural in
+morphisms of affine schemes
+({forward (full := TauCeti.AlgebraicGeometry.LineBundleClass.equivPicOfIsAffine_pullback)}`LineBundleClass.equivPicOfIsAffine_pullback`).
 
-As consequences, `LineBundleClass X` is `Small.{u}` for any affine scheme `X : Scheme.{u}`, and
-`LineBundleClass X` is trivial whenever `CommRing.Pic Γ(X, ⊤)` is a subsingleton (in particular over
-local rings, semilocal rings, and GCD/factorial domains).
+As consequences, {forward_lean (ns := TauCeti.AlgebraicGeometry.LineBundleClass)}`LineBundleClass X`
+is {forward_lean}`Small.{u}` for any affine scheme
+{forward_lean (ns := AlgebraicGeometry)}`(X : Scheme.{u})`, and
+{forward_lean (ns := TauCeti.AlgebraicGeometry.LineBundleClass)}`LineBundleClass X` is trivial
+whenever {name}`CommRing.Pic` $`\Gamma(X, \top)` is a subsingleton (in particular over local rings,
+semilocal rings, and GCD/factorial domains).
 
 ## Main declarations
 
-* `TauCeti.AlgebraicGeometry.LineBundleClass.specEquivPic`: the multiplicative equivalence
-  `LineBundleClass (Spec (.of R)) ≃* CommRing.Pic R`;
-* `TauCeti.AlgebraicGeometry.LineBundleClass.specEquivPic_mk`,
-  `TauCeti.AlgebraicGeometry.LineBundleClass.specEquivPic_tilde`,
-  `TauCeti.AlgebraicGeometry.LineBundleClass.specEquivPic_symm_mk`,
-  `TauCeti.AlgebraicGeometry.LineBundleClass.specEquivPic_mk_eq_iff`, and
-  `TauCeti.AlgebraicGeometry.LineBundleClass.mk_eq_one_iff_free`: action of `specEquivPic` and its
+* {forward}`TauCeti.AlgebraicGeometry.LineBundleClass.specEquivPic`: the multiplicative equivalence
+  $`\operatorname{LineBundleClass}(\operatorname{Spec} R) \simeq_{*} \operatorname{Pic}(R)`;
+* {forward}`TauCeti.AlgebraicGeometry.LineBundleClass.specEquivPic_mk`,
+  {forward}`TauCeti.AlgebraicGeometry.LineBundleClass.specEquivPic_tilde`,
+  {forward}`TauCeti.AlgebraicGeometry.LineBundleClass.specEquivPic_symm_mk`,
+  {forward}`TauCeti.AlgebraicGeometry.LineBundleClass.specEquivPic_mk_eq_iff`, and
+  {forward}`TauCeti.AlgebraicGeometry.LineBundleClass.mk_eq_one_iff_free`: action of
+  {forward (full := TauCeti.AlgebraicGeometry.LineBundleClass.specEquivPic)}`specEquivPic` and its
   inverse on line bundles and invertible modules, and characterization of trivial line-bundle
   classes;
-* `TauCeti.AlgebraicGeometry.LineBundleClass.skeletonMulEquiv_trans_specEquivPic`: agreement of
-  `specEquivPic` with the categorical equivalence `Skeleton.mulEquiv` applied to
-  `InvertibleSheaf.invertibleModuleEquiv`;
-* `TauCeti.AlgebraicGeometry.LineBundleClass.specEquivPic_pullback` and
-  `TauCeti.AlgebraicGeometry.LineBundleClass.specEquivPic_comp_pullbackHom`: compatibility of
-  `specEquivPic` with pullback along `Spec.map` and `CommRing.Pic.mapRingHom`;
-* `TauCeti.AlgebraicGeometry.LineBundleClass.equivPicOfIsAffine` and
-  `TauCeti.AlgebraicGeometry.LineBundleClass.equivPicOfIsAffine_pullback`: the isomorphism
-  `LineBundleClass X ≃* CommRing.Pic Γ(X, ⊤)` for any affine scheme `X` and its naturality;
-* `TauCeti.AlgebraicGeometry.LineBundleClass.small_spec`,
-  `TauCeti.AlgebraicGeometry.LineBundleClass.small_of_isAffine`,
-  `TauCeti.AlgebraicGeometry.LineBundleClass.subsingleton_spec`, and
-  `TauCeti.AlgebraicGeometry.LineBundleClass.subsingleton_of_isAffine`: smallness and vanishing of
-  Picard groups of affine schemes.
+* {forward}`TauCeti.AlgebraicGeometry.LineBundleClass.skeletonMulEquiv_trans_specEquivPic`:
+  agreement of
+  {forward (full := TauCeti.AlgebraicGeometry.LineBundleClass.specEquivPic)}`specEquivPic` with the
+  categorical equivalence {name (full := CategoryTheory.Skeleton.mulEquiv)}`Skeleton.mulEquiv`
+  applied to
+  {name (full := TauCeti.AlgebraicGeometry.InvertibleSheaf.invertibleModuleEquiv)}`InvertibleSheaf.invertibleModuleEquiv`;
+* {forward}`TauCeti.AlgebraicGeometry.LineBundleClass.specEquivPic_pullback` and
+  {forward}`TauCeti.AlgebraicGeometry.LineBundleClass.specEquivPic_comp_pullbackHom`: compatibility
+  of {forward (full := TauCeti.AlgebraicGeometry.LineBundleClass.specEquivPic)}`specEquivPic` with
+  pullback along {name}`AlgebraicGeometry.Spec.map` and {name}`CommRing.Pic.mapRingHom`;
+* {forward}`TauCeti.AlgebraicGeometry.LineBundleClass.equivPicOfIsAffine` and
+  {forward}`TauCeti.AlgebraicGeometry.LineBundleClass.equivPicOfIsAffine_pullback`: the isomorphism
+  $`\operatorname{LineBundleClass}(X) \simeq_{*} \operatorname{Pic} \Gamma(X, \top)` for any affine
+  scheme $`X` and its naturality;
+* {forward}`TauCeti.AlgebraicGeometry.LineBundleClass.small_spec`,
+  {forward}`TauCeti.AlgebraicGeometry.LineBundleClass.small_of_isAffine`,
+  {forward}`TauCeti.AlgebraicGeometry.LineBundleClass.subsingleton_spec`, and
+  {forward}`TauCeti.AlgebraicGeometry.LineBundleClass.subsingleton_of_isAffine`: smallness and
+  vanishing of Picard groups of affine schemes.
 
 ## References
 
-* R. Hartshorne, *Algebraic Geometry*, Chapter II, Proposition 6.2 and Exercise 6.2
+* R. Hartshorne, _Algebraic Geometry_, Chapter II, Proposition 6.2 and Exercise 6.2
 * [The Stacks Project, Tag 0AFW](https://stacks.math.columbia.edu/tag/0AFW)
 * [The Stacks Project, Tag 0B8I](https://stacks.math.columbia.edu/tag/0B8I)
 -/
@@ -81,16 +105,17 @@ section Spec
 
 variable (R : Type u) [CommRing R]
 
-/-- **The Picard group of `Spec R` is canonically isomorphic to `CommRing.Pic R`.** It sends the
-class of a line bundle `L` on `Spec R` to the Picard class of its invertible `R`-module of global
-sections, with inverse `P ↦ [P~]`. -/
+/-- *The Picard group of $`\operatorname{Spec} R` is canonically isomorphic to
+{lean}`CommRing.Pic R`.* It sends the class of a line bundle $`L` on $`\operatorname{Spec} R` to the
+Picard class of its invertible {lean}`R`-module of global sections, with inverse
+$`P \mapsto [\widetilde{P}]`. -/
 def specEquivPic : LineBundleClass (Spec (.of R)) ≃* CommRing.Pic R :=
   ((skeletonMulEquiv (Spec (.of R))).symm.trans
     (Skeleton.mulEquiv (InvertibleSheaf.invertibleModuleEquiv (.of R))).symm).trans
     (InvertibleModules.skeletonEquivPic R)
 
-/-- `specEquivPic R` sends the class of a line bundle `L` on `Spec R` to the Picard class of its
-module of global sections. -/
+/-- {lean}`specEquivPic R` sends the class of a line bundle {lean}`L` on $`\operatorname{Spec} R` to
+the Picard class of its module of global sections. -/
 @[simp]
 theorem specEquivPic_mk (L : InvertibleSheaf (Spec (.of R))) :
     specEquivPic R (mk L) = CommRing.Pic.mk R ((moduleSpecΓFunctor (R := .of R)).obj L.obj) := by
@@ -105,8 +130,8 @@ theorem specEquivPic_mk (L : InvertibleSheaf (Spec (.of R))) :
   -- `moduleSpecΓFunctor.obj L.obj` (see `invertibleModuleEquiv_inverse_obj_obj`).
   rfl
 
-/-- `specEquivPic R` sends the class of `M~` for an invertible `R`-module `M` to
-`CommRing.Pic.mk R M`. -/
+/-- {lean}`specEquivPic R` sends the class of $`\widetilde{M}` for an invertible {lean}`R`-module
+{lean}`M` to {lean}`CommRing.Pic.mk R M`. -/
 theorem specEquivPic_tilde (M : ModuleCat.{u} R) [Module.Invertible R M] :
     specEquivPic R (mk ⟨tilde (R := .of R) M, isInvertible_tilde (R := .of R) M⟩) =
       CommRing.Pic.mk R M := by
@@ -118,7 +143,8 @@ theorem specEquivPic_tilde (M : ModuleCat.{u} R) [Module.Invertible R M] :
   exact CommRing.Pic.mk_eq_mk_iff.mpr
     ⟨((tilde.toTildeΓNatIso (R := .of R)).app M).symm.toLinearEquiv⟩
 
-/-- The inverse of `specEquivPic R` sends `P : CommRing.Pic R` to the class of `(ofPic R P)~`. -/
+/-- The inverse of {lean}`specEquivPic R` sends {lean}`P : CommRing.Pic R` to the class of
+$`\widetilde{\operatorname{ofPic}(R, P)}`. -/
 theorem specEquivPic_symm_apply (P : CommRing.Pic R) :
     (specEquivPic R).symm P =
       mk ((InvertibleSheaf.invertibleModuleEquiv (.of R)).functor.obj
@@ -133,7 +159,8 @@ theorem specEquivPic_symm_apply (P : CommRing.Pic R) :
   simp only [specEquivPic, MulEquiv.symm_trans_apply, MulEquiv.symm_symm,
     InvertibleModules.skeletonEquivPic_symm_apply, hfwd, skeletonMulEquiv_toSkeleton]
 
-/-- The inverse of `specEquivPic R` sends `CommRing.Pic.mk R M` to the class of `M~`. -/
+/-- The inverse of {lean}`specEquivPic R` sends {lean}`CommRing.Pic.mk R M` to the class of
+$`\widetilde{M}`. -/
 @[simp]
 theorem specEquivPic_symm_mk (M : Type u) [AddCommGroup M] [Module R M] [Module.Invertible R M] :
     (specEquivPic R).symm (CommRing.Pic.mk R M) =
@@ -141,7 +168,8 @@ theorem specEquivPic_symm_mk (M : Type u) [AddCommGroup M] [Module R M] [Module.
         isInvertible_tilde (R := .of R) (ModuleCat.of R M)⟩ :=
   (specEquivPic R).symm_apply_eq.mpr (specEquivPic_tilde R (ModuleCat.of R M)).symm
 
-/-- `specEquivPic R` sends the class of `L` to `P` if and only if `L` is isomorphic to `P~`. -/
+/-- {lean}`specEquivPic R` sends the class of {lean}`L` to {lean}`P` if and only if {lean}`L` is
+isomorphic to $`\widetilde{P}`. -/
 theorem specEquivPic_mk_eq_iff (L : InvertibleSheaf (Spec (.of R))) (P : CommRing.Pic R) :
     specEquivPic R (mk L) = P ↔
       Nonempty (L.obj ≅ tilde (R := .of R) (ModuleCat.of R P)) := by
@@ -151,15 +179,17 @@ theorem specEquivPic_mk_eq_iff (L : InvertibleSheaf (Spec (.of R))) (P : CommRin
   exact ⟨fun ⟨e⟩ ↦ ⟨e ≪≫ (tilde.functor (.of R)).mapIso (eqToIso hP)⟩,
     fun ⟨e⟩ ↦ ⟨e ≪≫ (tilde.functor (.of R)).mapIso (eqToIso hP.symm)⟩⟩
 
-/-- The class of a line bundle `L` on `Spec (.of R)` is trivial in `LineBundleClass (Spec (.of R))`
-if and only if its `R`-module of global sections is free. -/
+/-- The class of a line bundle {lean}`L` on {lean}`Spec (.of R)` is trivial in
+{lean}`LineBundleClass (Spec (.of R))` if and only if its {lean}`R`-module of global sections is
+free. -/
 theorem mk_eq_one_iff_free (L : InvertibleSheaf (Spec (.of R))) :
     mk L = 1 ↔ Module.Free R ((moduleSpecΓFunctor (R := .of R)).obj L.obj) := by
   rw [← (specEquivPic R).map_eq_one_iff, specEquivPic_mk, CommRing.Pic.mk_eq_one_iff_free]
 
-/-- Composing `LineBundleClass.skeletonMulEquiv` with `specEquivPic R` agrees with the categorical
-monoid equivalence `Skeleton.mulEquiv` induced by `InvertibleSheaf.invertibleModuleEquiv` followed
-by `InvertibleModules.skeletonEquivPic R`. -/
+/-- Composing {name}`LineBundleClass.skeletonMulEquiv` with {lean}`specEquivPic R` agrees with the
+categorical monoid equivalence {name}`Skeleton.mulEquiv` induced by
+{name}`InvertibleSheaf.invertibleModuleEquiv` followed by
+{lean}`InvertibleModules.skeletonEquivPic R`. -/
 theorem skeletonMulEquiv_trans_specEquivPic :
     (skeletonMulEquiv (Spec (.of R))).trans (specEquivPic R) =
       (Skeleton.mulEquiv (InvertibleSheaf.invertibleModuleEquiv (.of R))).symm.trans
@@ -167,8 +197,8 @@ theorem skeletonMulEquiv_trans_specEquivPic :
   ext x
   simp only [specEquivPic, MulEquiv.trans_apply, MulEquiv.symm_apply_apply]
 
-/-- Pullback of line-bundle classes along `Spec f` corresponds under `specEquivPic` to
-`CommRing.Pic.mapRingHom f`. -/
+/-- Pullback of line-bundle classes along $`\operatorname{Spec} f` corresponds under
+{name}`specEquivPic` to {lean}`CommRing.Pic.mapRingHom f`. -/
 @[simp]
 theorem specEquivPic_pullback {R S : Type u} [CommRing R] [CommRing S] (f : R →+* S)
     (a : LineBundleClass (Spec (.of R))) :
@@ -194,8 +224,8 @@ theorem specEquivPic_pullback {R S : Type u} [CommRing R] [CommRing S] (f : R �
   rw [htilde, InvertibleModules.skeletonEquivPic_extendScalars_mapSkeleton,
     ← InvertibleModules.skeletonEquivPic_symm_apply, MulEquiv.apply_symm_apply]
 
-/-- As group homomorphisms, `specEquivPic` intertwines `pullbackHom (Spec.map (ofHom f))` with
-`CommRing.Pic.mapRingHom f`. -/
+/-- As group homomorphisms, {name}`specEquivPic` intertwines
+{lean}`pullbackHom (Spec.map (CommRingCat.ofHom f))` with {lean}`CommRing.Pic.mapRingHom f`. -/
 theorem specEquivPic_comp_pullbackHom {R S : Type u} [CommRing R] [CommRing S] (f : R →+* S) :
     (specEquivPic S : LineBundleClass (Spec (.of S)) →* CommRing.Pic S).comp
       (pullbackHom (Spec.map (CommRingCat.ofHom f))) =
@@ -203,13 +233,13 @@ theorem specEquivPic_comp_pullbackHom {R S : Type u} [CommRing R] [CommRing S] (
   ext a
   simp [specEquivPic_pullback]
 
-/-- `LineBundleClass (Spec (.of R))` is `u`-small, since `specEquivPic R` embeds it into
-`CommRing.Pic R : Type u`. -/
+/-- {lean}`LineBundleClass (Spec (.of R))` is $`u`-small, since {lean}`specEquivPic R` embeds it
+into {lean}`CommRing.Pic R : Type u`. -/
 instance small_spec : Small.{u} (LineBundleClass (Spec (.of R))) :=
   small_of_injective (specEquivPic R).injective
 
-/-- If `CommRing.Pic R` is trivial (for instance when `R` is local, semilocal, or a GCD domain),
-then every line bundle on `Spec R` is trivial up to isomorphism. -/
+/-- If {lean}`CommRing.Pic R` is trivial (for instance when {lean}`R` is local, semilocal, or a GCD
+domain), then every line bundle on $`\operatorname{Spec} R` is trivial up to isomorphism. -/
 instance subsingleton_spec [Subsingleton (CommRing.Pic R)] :
     Subsingleton (LineBundleClass (Spec (.of R))) :=
   (specEquivPic R).toEquiv.subsingleton
@@ -220,26 +250,27 @@ section IsAffine
 
 variable (X : Scheme.{u}) [IsAffine X]
 
-/-- **The Picard group of an affine scheme `X` is canonically isomorphic to
-`CommRing.Pic Γ(X, ⊤)`.** It pulls back line-bundle classes along `X.isoSpec.inv : Spec Γ(X, ⊤) ⟶ X`
-and applies `specEquivPic Γ(X, ⊤)`. -/
+/-- *The Picard group of an affine scheme {lean}`X` is canonically isomorphic to
+{lean}`CommRing.Pic Γ(X, ⊤)`.* It pulls back line-bundle classes along
+{lean}`X.isoSpec.inv : Spec Γ(X, ⊤) ⟶ X` and applies {lean}`specEquivPic Γ(X, ⊤)`. -/
 def equivPicOfIsAffine : LineBundleClass X ≃* CommRing.Pic Γ(X, ⊤) :=
   (pullbackEquiv X.isoSpec.symm).trans (specEquivPic Γ(X, ⊤))
 
-/-- `equivPicOfIsAffine X` pulls back along `X.isoSpec.inv` and applies `specEquivPic Γ(X, ⊤)`. -/
+/-- {lean}`equivPicOfIsAffine X` pulls back along {lean}`X.isoSpec.inv` and applies
+{lean}`specEquivPic Γ(X, ⊤)`. -/
 theorem equivPicOfIsAffine_apply (a : LineBundleClass X) :
     equivPicOfIsAffine X a = specEquivPic Γ(X, ⊤) (pullback X.isoSpec.inv a) := by
   simp [equivPicOfIsAffine]
 
-/-- The inverse of `equivPicOfIsAffine X` pulls back the class on `Spec Γ(X, ⊤)` along
-`X.isoSpec.hom`. -/
+/-- The inverse of {lean}`equivPicOfIsAffine X` pulls back the class on {lean}`Spec Γ(X, ⊤)` along
+{lean}`X.isoSpec.hom`. -/
 theorem equivPicOfIsAffine_symm_apply (P : CommRing.Pic Γ(X, ⊤)) :
     (equivPicOfIsAffine X).symm P = pullback X.isoSpec.hom ((specEquivPic Γ(X, ⊤)).symm P) := by
   simp only [equivPicOfIsAffine, MulEquiv.symm_trans_apply, pullbackEquiv_symm, Iso.symm_symm_eq,
     pullbackEquiv_apply]
 
-/-- On `Spec (.of R)`, `equivPicOfIsAffine` differs from `specEquivPic R` by the canonical ring
-isomorphism `(Scheme.ΓSpecIso (.of R)).inv : R ⟶ Γ(Spec (.of R), ⊤)`. -/
+/-- On {lean}`Spec (.of R)`, {name}`equivPicOfIsAffine` differs from {lean}`specEquivPic R` by the
+canonical ring isomorphism {lean}`(Scheme.ΓSpecIso (.of R)).inv : R ⟶ Γ(Spec (.of R), ⊤)`. -/
 theorem equivPicOfIsAffine_spec (R : Type u) [CommRing R]
     (a : LineBundleClass (Spec (.of R))) :
     equivPicOfIsAffine (Spec (.of R)) a =
@@ -247,8 +278,9 @@ theorem equivPicOfIsAffine_spec (R : Type u) [CommRing R]
   rw [equivPicOfIsAffine_apply, Scheme.isoSpec_Spec_inv]
   exact specEquivPic_pullback (Scheme.ΓSpecIso (.of R)).inv.hom a
 
-/-- `equivPicOfIsAffine` is natural with respect to morphisms between affine schemes: pullback along
-`f : X ⟶ Y` corresponds to extension of scalars along `f.appTop : Γ(Y, ⊤) ⟶ Γ(X, ⊤)`. -/
+/-- {name}`equivPicOfIsAffine` is natural with respect to morphisms between affine schemes: pullback
+along $`f : X \longrightarrow Y` corresponds to extension of scalars along
+{lean}`f.appTop : Γ(Y, ⊤) ⟶ Γ(X, ⊤)`. -/
 @[simp]
 theorem equivPicOfIsAffine_pullback {X Y : Scheme.{u}} [IsAffine X] [IsAffine Y] (f : X ⟶ Y)
     (a : LineBundleClass Y) :
@@ -258,12 +290,12 @@ theorem equivPicOfIsAffine_pullback {X Y : Scheme.{u}} [IsAffine X] [IsAffine Y]
     ← Scheme.isoSpec_inv_naturality f, ← pullback_comp]
   exact specEquivPic_pullback f.appTop.hom (pullback Y.isoSpec.inv a)
 
-/-- `LineBundleClass X` is `u`-small for any affine scheme `X : Scheme.{u}`. -/
+/-- {lean}`LineBundleClass X` is $`u`-small for any affine scheme {lean}`X : Scheme.{u}`. -/
 instance small_of_isAffine : Small.{u} (LineBundleClass X) :=
   small_of_injective (equivPicOfIsAffine X).injective
 
-/-- For an affine scheme `X` whose coordinate ring has trivial Picard group, `LineBundleClass X` is
-trivial. -/
+/-- For an affine scheme {lean}`X` whose coordinate ring has trivial Picard group,
+{lean}`LineBundleClass X` is trivial. -/
 instance subsingleton_of_isAffine [Subsingleton (CommRing.Pic Γ(X, ⊤))] :
     Subsingleton (LineBundleClass X) :=
   (equivPicOfIsAffine X).toEquiv.subsingleton

@@ -8,6 +8,8 @@ module
 public import TauCeti.AlgebraicGeometry.GroupScheme.Infinitesimal.Basic
 public import TauCeti.AlgebraicGeometry.Morphisms.FormallySmooth.Lift.Derivation.Module
 
+set_option doc.verso true
+
 /-!
 # Derivations and first-order points of a group scheme
 
@@ -17,7 +19,7 @@ multiplication.
 
 ## References
 
-* J. S. Milne, *Abelian Varieties* (2008), Chapter I, §7, for the integer action on the
+* J. S. Milne, _Abelian Varieties_ (2008), Chapter I, §7, for the integer action on the
   tangent space at the identity.
 -/
 

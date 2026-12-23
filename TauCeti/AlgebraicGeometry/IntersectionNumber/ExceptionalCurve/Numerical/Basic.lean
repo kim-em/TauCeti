@@ -8,48 +8,54 @@ module
 public import TauCeti.AlgebraicGeometry.IntersectionNumber.ExceptionalCurve.Basic
 import TauCeti.AlgebraicGeometry.Curves.Genus.DegreeOne
 import TauCeti.AlgebraicGeometry.Curves.Normalization
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Numerical recognition of exceptional curves
 
-An exceptional curve of the first kind `E` is, by definition, an effective Cartier divisor
-isomorphic to a projective line `ℙ¹_κ` on which the normal bundle `𝒪_X(E)|_E` is `𝒪(-1)`
-(`AlgebraicGeometry.Scheme.IdealSheafData.IsExceptionalCurveOfFirstKind`). Over any base field `k`
-this can be read off from numerical invariants: an integral effective Cartier divisor `E`, proper
-of dimension at most one over `k`, is exceptional of the first kind exactly when
-`H¹(E, 𝒪_E) = 0` and `E · E = -dim_k H⁰(E, 𝒪_E)`. The conormal bundle then has degree one over
-the constant field `Γ(E, 𝒪_E)`, so the genus-zero curve is a projective line over that field.
-Over an algebraically closed field `k` the criterion for a curve over `k` becomes arithmetic
-genus zero, `dim_k H¹(E, 𝒪_E) = 0`, and self-intersection `E · E = -1`.
+An exceptional curve of the first kind $`E` is, by definition, an effective Cartier divisor
+isomorphic to a projective line $`\mathbb{P}^1_{\kappa}` on which the normal bundle
+$`\mathcal{O}_X(E)|_E` is $`\mathcal{O}(-1)`
+({name}`AlgebraicGeometry.Scheme.IdealSheafData.IsExceptionalCurveOfFirstKind`). Over any base field
+$`k` this can be read off from numerical invariants: an integral effective Cartier divisor $`E`,
+proper of dimension at most one over $`k`, is exceptional of the first kind exactly when
+$`H^1(E, \mathcal{O}_E) = 0` and $`E \cdot E = -\dim_k H^0(E, \mathcal{O}_E)`. The conormal bundle
+then has degree one over the constant field $`\Gamma(E, \mathcal{O}_E)`, so the genus-zero curve is
+a projective line over that field. Over an algebraically closed field $`k` the criterion for a curve
+over $`k` becomes arithmetic genus zero, $`\dim_k H^1(E, \mathcal{O}_E) = 0`, and self-intersection
+$`E \cdot E = -1`.
 
-The self-intersection is the degree `deg_k 𝒪_X(E)|_E` of the normal bundle. Its comparison with
-the surface intersection pairing of a projective scheme is in
-`TauCeti.AlgebraicGeometry.IntersectionNumber.ExceptionalCurve.Numerical.Projective`.
+The self-intersection is the degree $`\deg_k \mathcal{O}_X(E)|_E` of the normal bundle. Its
+comparison with the surface intersection pairing of a projective scheme is in
+{module -checked}`TauCeti.AlgebraicGeometry.IntersectionNumber.ExceptionalCurve.Numerical.Projective`.
 
 ## Main results
 
-In the namespace `AlgebraicGeometry.Scheme.IdealSheafData.IsEffectiveCartier`:
+In the namespace {name}`AlgebraicGeometry.Scheme.IdealSheafData.IsEffectiveCartier`:
 
-* `isExceptionalCurveOfFirstKind_iff_finrank_cohomology_one_and_selfIntersection`:
+* {forward (full := AlgebraicGeometry.Scheme.IdealSheafData.IsEffectiveCartier.isExceptionalCurveOfFirstKind_iff_finrank_cohomology_one_and_selfIntersection)}`isExceptionalCurveOfFirstKind_iff_finrank_cohomology_one_and_selfIntersection`:
   the criterion over any ground field, with self-intersection weighted by the constant field.
-* `isExceptionalCurveOfFirstKind_iff_finrank_cohomology_one_and_intersectionNumber`: over an
-  algebraically closed field, an effective Cartier divisor that is a curve is exceptional of the
-  first kind if and only if it has genus zero and normal bundle of degree `-1`.
+* {forward (full := AlgebraicGeometry.Scheme.IdealSheafData.IsEffectiveCartier.isExceptionalCurveOfFirstKind_iff_finrank_cohomology_one_and_intersectionNumber)}`isExceptionalCurveOfFirstKind_iff_finrank_cohomology_one_and_intersectionNumber`:
+  over an algebraically closed field, an effective Cartier divisor that is a curve is exceptional of
+  the first kind if and only if it has genus zero and normal bundle of degree $`-1`.
 
-In the namespace `AlgebraicGeometry.Scheme.IdealSheafData.IsExceptionalCurveOfFirstKind`:
+In the namespace {name}`AlgebraicGeometry.Scheme.IdealSheafData.IsExceptionalCurveOfFirstKind`:
 
-* `exists_iso_projectiveLine`: an exceptional curve proper over an algebraically closed field `k`
-  is the projective line over `k` itself.
+* {forward (full := AlgebraicGeometry.Scheme.IdealSheafData.IsExceptionalCurveOfFirstKind.exists_iso_projectiveLine)}`exists_iso_projectiveLine`:
+  an exceptional curve proper over an algebraically closed field $`k` is the projective line over
+  $`k` itself.
 
 ## References
 
-* R. Hartshorne, *Algebraic Geometry*, GTM 52, Springer, 1977, Theorem V.5.7 (Castelnuovo) and
+* R. Hartshorne, _Algebraic Geometry_, GTM 52, Springer, 1977, Theorem V.5.7 (Castelnuovo) and
   Example IV.1.3.5.
 * [The Stacks Project, Lemma 55.11.5 (Tag 0CA6)](https://stacks.math.columbia.edu/tag/0CA6),
   whose proof recognizes a component of genus zero and self-intersection minus its weight as an
   exceptional curve of the first kind.
 * Adapted from [QPainleve](https://github.com/q-painleve-lean/QPainleve) (Apache-2.0),
-  `QPainleve/AlgebraicGeometry/IntersectionNumber/ExceptionalCurve/Numerical.lean`.
+  [QPainleve/AlgebraicGeometry/IntersectionNumber/ExceptionalCurve/Numerical.lean](https://github.com/q-painleve-lean/QPainleve/blob/HEAD/QPainleve/AlgebraicGeometry/IntersectionNumber/ExceptionalCurve/Numerical.lean).
 -/
 
 public section
@@ -65,10 +71,10 @@ namespace AlgebraicGeometry.Scheme.IdealSheafData
 
 namespace IsEffectiveCartier
 
-/-- An integral effective Cartier divisor, proper of dimension at most one over a field `k`,
+/-- An integral effective Cartier divisor, proper of dimension at most one over a field {lean}`k`,
 is exceptional of the first kind exactly when its first structure-sheaf cohomology vanishes
-and its self-intersection is minus the degree of its constant field over `k`. The converse
-direction is the argument for `(-1)`-indices in the proof of
+and its self-intersection is minus the degree of its constant field over {lean}`k`. The converse
+direction is the argument for $`(-1)`-indices in the proof of
 [Stacks, Lemma 55.11.5 (Tag 0CA6)](https://stacks.math.columbia.edu/tag/0CA6): the conormal
 bundle has degree one over the constant field, so the genus-zero curve is a projective line
 over that field. -/
@@ -132,10 +138,11 @@ theorem isExceptionalCurveOfFirstKind_iff_finrank_cohomology_one_and_selfInterse
 
 variable {k : Type u} [Field k] [IsAlgClosed k] {X : Scheme.{u}} {I : X.IdealSheafData}
 
-/-- **Numerical recognition of exceptional curves.** Over an algebraically closed field `k`, an
-effective Cartier divisor `E` on `X` that is a curve over `k` is an exceptional curve of the first
-kind if and only if it has genus zero, `dim_k H¹(E, 𝒪_E) = 0`, and self-intersection `-1`: the
-normal bundle `𝒪_X(E)|_E` has degree `-1` over `k`. -/
+/-- *Numerical recognition of exceptional curves.* Over an algebraically closed field {lean}`k`, an
+effective Cartier divisor $`E` on {lean}`X` that is a curve over {lean}`k` is an exceptional curve
+of the first kind if and only if it has genus zero, $`\dim_k H^1(E, \mathcal{O}_E) = 0`, and
+self-intersection $`-1`: the normal bundle $`\mathcal{O}_X(E)|_E` has degree $`-1` over {lean}`k`.
+-/
 theorem isExceptionalCurveOfFirstKind_iff_finrank_cohomology_one_and_intersectionNumber
     [I.subscheme.Over (Spec (.of k))] [I.subscheme.IsCurveOver k] (hI : I.IsEffectiveCartier) :
     I.IsExceptionalCurveOfFirstKind ↔
@@ -155,10 +162,10 @@ namespace IsExceptionalCurveOfFirstKind
 
 variable {k : Type u} [Field k] [IsAlgClosed k] {X : Scheme.{u}} {I : X.IdealSheafData}
 
-/-- **An exceptional curve over an algebraically closed field is the projective line over that
-field.** If an exceptional curve of the first kind `E` is proper over an algebraically closed field
-`k`, then `E` is isomorphic to `ℙ¹_k` over `k`: the field `κ` with `E ≅ ℙ¹_κ` can be taken to be
-`k`. -/
+/-- *An exceptional curve over an algebraically closed field is the projective line over that
+field.* If an exceptional curve of the first kind $`E` is proper over an algebraically closed field
+{lean}`k`, then $`E` is isomorphic to $`\mathbb{P}^1_k` over {lean}`k`: the field $`\kappa` with
+$`E \cong \mathbb{P}^1_{\kappa}` can be taken to be {lean}`k`. -/
 theorem exists_iso_projectiveLine [I.subscheme.Over (Spec (.of k))]
     [IsProper (I.subscheme ↘ Spec (.of k))] (hE : I.IsExceptionalCurveOfFirstKind) :
     ∃ e : I.subscheme ≅ projectiveLine k, e.hom.IsOver (Spec (.of k)) := by

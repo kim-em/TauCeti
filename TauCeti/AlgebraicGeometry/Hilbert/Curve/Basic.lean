@@ -8,6 +8,8 @@ module
 public import TauCeti.AlgebraicGeometry.Hilbert.Representability
 public import TauCeti.AlgebraicGeometry.Curves.AffineCover.FiniteSet
 
+set_option doc.verso true
+
 /-!
 # Representability of the Hilbert functor of a smooth proper curve
 

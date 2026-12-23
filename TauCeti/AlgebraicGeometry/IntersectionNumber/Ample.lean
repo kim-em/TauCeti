@@ -16,51 +16,57 @@ import TauCeti.AlgebraicGeometry.Morphisms.Finite.ContractedCurve
 import TauCeti.AlgebraicGeometry.ProjectiveSpectrum.Proper
 import TauCeti.AlgebraicGeometry.ProjectiveSpectrum.TwistingSheaf.Ample
 import TauCeti.Topology.KrullDimension.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Ampleness of globally generated line bundles that are positive on curves
 
-Let `X` be a proper scheme over a field `k`. This file proves that a globally generated line
-bundle `L` on `X` is ample exactly when its degree `(L · C) = deg_k (L|_C)` is positive on every
-integral closed curve `C ⊆ X`, singular curves included
-(`TauCeti.AlgebraicGeometry.InvertibleSheaf.IsGloballyGenerated.isAmple_mk_iff`).
+Let $`X` be a proper scheme over a field $`k`. This file proves that a globally generated line
+bundle $`L` on $`X` is ample exactly when its degree $`(L \cdot C) = \deg_k (L|_C)` is positive on
+every integral closed curve $`C \subseteq X`, singular curves included
+({forward}`TauCeti.AlgebraicGeometry.InvertibleSheaf.IsGloballyGenerated.isAmple_mk_iff`).
 
-One direction holds for every ample class: an ample class restricts to an ample class on `C`,
-which has positive degree
-(`TauCeti.AlgebraicGeometry.LineBundleClass.IsAmple.intersectionNumber_pos`).
-For the other, finitely many global sections of `L` generate it and define a morphism
-`p : X ⟶ ℙⁿ_k` with `p^* 𝒪(1) ≅ L`. A proper morphism that is not finite contracts an integral
-curve into a fibre over a closed point
-(`AlgebraicGeometry.Scheme.Hom.exists_curve_in_fiber_of_not_isFinite`), and every line bundle
-pulled back along it has degree zero on that curve. Positivity on curves thus makes `p` finite
-(`AlgebraicGeometry.Scheme.Hom.isFinite_of_intersectionNumber_pullback_pos`), and the pullback of
-the ample sheaf `𝒪(1)` along the finite, hence affine, morphism `p` is ample.
+One direction holds for every ample class: an ample class restricts to an ample class on $`C`, which
+has positive degree
+({forward}`TauCeti.AlgebraicGeometry.LineBundleClass.IsAmple.intersectionNumber_pos`). For the
+other, finitely many global sections of $`L` generate it and define a morphism
+$`p : X \longrightarrow \mathbb{P}^n_k` with $`p^* \mathcal{O}(1) \cong L`. A proper morphism that
+is not finite contracts an integral curve into a fibre over a closed point
+({name}`AlgebraicGeometry.Scheme.Hom.exists_curve_in_fiber_of_not_isFinite`), and every line bundle
+pulled back along it has degree zero on that curve. Positivity on curves thus makes $`p` finite
+({forward}`AlgebraicGeometry.Scheme.Hom.isFinite_of_intersectionNumber_pullback_pos`), and the
+pullback of the ample sheaf $`\mathcal{O}(1)` along the finite, hence affine, morphism $`p` is
+ample.
 
 The criterion only needs some positive power of a class to be globally generated
-(`TauCeti.AlgebraicGeometry.LineBundleClass.isAmple_iff_intersectionNumber_pos_of_pow_eq_mk`). This
-is the final step of the proof of the Nakai–Moishezon criterion on a projective surface: once a
-positive power of a class `D` with `D² > 0` and `D · C > 0` for all curves `C` is known to be
-globally generated, `D` is ample.
+({forward}`TauCeti.AlgebraicGeometry.LineBundleClass.isAmple_iff_intersectionNumber_pos_of_pow_eq_mk`).
+This is the final step of the proof of the Nakai–Moishezon criterion on a projective surface: once a
+positive power of a class $`D` with $`D^2 > 0` and $`D \cdot C > 0` for all curves $`C` is known to
+be globally generated, $`D` is ample.
 
 ## Main declarations
 
-* `AlgebraicGeometry.Scheme.Hom.isFinite_of_intersectionNumber_pullback_pos`: a proper morphism
-  along which some class pulls back to a class positive on curves is finite;
-* `TauCeti.AlgebraicGeometry.LineBundleClass.IsAmple.intersectionNumber_pos`: an ample class has
-  positive degree on every integral proper curve mapping affinely to `X`;
-* `TauCeti.AlgebraicGeometry.InvertibleSheaf.IsGloballyGenerated.isAmple_mk_iff`: a globally
-  generated line bundle on a proper `k`-scheme is ample exactly when it is positive on curves;
-* `TauCeti.AlgebraicGeometry.LineBundleClass.isAmple_iff_intersectionNumber_pos_of_pow_eq_mk`: the
-  same for a class with a globally generated positive power.
+* {forward}`AlgebraicGeometry.Scheme.Hom.isFinite_of_intersectionNumber_pullback_pos`: a proper
+  morphism along which some class pulls back to a class positive on curves is finite;
+* {forward}`TauCeti.AlgebraicGeometry.LineBundleClass.IsAmple.intersectionNumber_pos`: an ample
+  class has positive degree on every integral proper curve mapping affinely to $`X`;
+* {forward}`TauCeti.AlgebraicGeometry.InvertibleSheaf.IsGloballyGenerated.isAmple_mk_iff`: a
+  globally generated line bundle on a proper $`k`-scheme is ample exactly when it is positive on
+  curves;
+* {forward}`TauCeti.AlgebraicGeometry.LineBundleClass.isAmple_iff_intersectionNumber_pos_of_pow_eq_mk`:
+  the same for a class with a globally generated positive power.
 
 ## References
 
-* R. Hartshorne, *Algebraic Geometry*, Chapter III, Exercise 5.7, and Chapter V, proof of
+* R. Hartshorne, _Algebraic Geometry_, Chapter III, Exercise 5.7, and Chapter V, proof of
   Theorem 1.10.
-* R. Lazarsfeld, *Positivity in Algebraic Geometry I*, Corollary 1.2.15.
-* O. Debarre, *Introduction to Mori Theory*, proof of Theorem 4.1.
-* The finiteness criterion and the ampleness criterion are adapted from
-  [QPainleve's ampleness of globally generated line bundles positive on curves](https://github.com/q-painleve-lean/QPainleve/blob/fbf24d0498f093cb364f38006b99a5182db89c71/QPainleve/AlgebraicGeometry/IntersectionNumber/Ample.lean)
+* R. Lazarsfeld, _Positivity in Algebraic Geometry I_, Corollary 1.2.15.
+* O. Debarre, _Introduction to Mori Theory_, proof of Theorem 4.1.
+* The finiteness criterion and the ampleness criterion are adapted from [QPainleve's ampleness of
+  globally generated line bundles positive on
+  curves](https://github.com/q-painleve-lean/QPainleve/blob/fbf24d0498f093cb364f38006b99a5182db89c71/QPainleve/AlgebraicGeometry/IntersectionNumber/Ample.lean)
   (Apache-2.0).
 -/
 
@@ -76,10 +82,10 @@ namespace AlgebraicGeometry.Scheme.Hom
 variable {k : Type u} [Field k] {X Y : Scheme.{u}} [X.Over (Spec (.of k))]
   [IsProper (X ↘ Spec (.of k))]
 
-/-- **Finiteness from positivity on curves.** Let `f : X ⟶ Y` be a proper morphism from a proper
-`k`-scheme to a quasi-compact scheme. If the pullback along `f` of some line-bundle class `a` has
-positive degree on every integral closed curve of `X`, then `f` is finite: a curve contracted by
-`f` would have degree zero. -/
+/-- *Finiteness from positivity on curves.* Let $`f : X \longrightarrow Y` be a proper morphism from
+a proper {lean}`k`-scheme to a quasi-compact scheme. If the pullback along {lean}`f` of some
+line-bundle class {lean}`a` has positive degree on every integral closed curve of {lean}`X`, then
+{lean}`f` is finite: a curve contracted by {lean}`f` would have degree zero. -/
 theorem isFinite_of_intersectionNumber_pullback_pos [CompactSpace Y] (f : X ⟶ Y) [IsProper f]
     (a : LineBundleClass Y)
     (ha : ∀ (C : Scheme.{u}) [IsIntegral C] [C.Over (Spec (.of k))] [IsProper (C ↘ Spec (.of k))]
@@ -111,9 +117,9 @@ variable {k : Type u} [Field k] {X : Scheme.{u}}
 
 namespace LineBundleClass
 
-/-- **Ample classes are positive on curves.** An ample class on `X` has positive degree on every
-integral scheme `C` of dimension one, proper over `k`, mapping to `X` by an affine morphism, for
-instance an integral closed curve of `X`. -/
+/-- *Ample classes are positive on curves.* An ample class on {lean}`X` has positive degree on every
+integral scheme {lean}`C` of dimension one, proper over {lean}`k`, mapping to {lean}`X` by an affine
+morphism, for instance an integral closed curve of {lean}`X`. -/
 theorem IsAmple.intersectionNumber_pos {a : LineBundleClass X} (ha : a.IsAmple)
     {C : Scheme.{u}} [IsIntegral C] [C.Over (Spec (.of k))] [IsProper (C ↘ Spec (.of k))]
     (i : C ⟶ X) [IsAffineHom i] (hC : topologicalKrullDim C = 1) :
@@ -132,10 +138,11 @@ attribute [local instance] MvPolynomial.gradedAlgebra
 
 variable [X.Over (Spec (.of k))] [IsProper (X ↘ Spec (.of k))]
 
-/-- **A globally generated line bundle positive on curves is ample.** Let `L` be a globally
-generated line bundle on a proper `k`-scheme `X` whose degree is positive on every integral closed
-curve of `X`. Then `L` is ample: its sections define a morphism to projective space pulling `𝒪(1)`
-back to `L`, which is finite since it contracts no curve. -/
+/-- *A globally generated line bundle positive on curves is ample.* Let {lean}`L` be a globally
+generated line bundle on a proper {lean}`k`-scheme {lean}`X` whose degree is positive on every
+integral closed curve of {lean}`X`. Then {lean}`L` is ample: its sections define a morphism to
+projective space pulling $`\mathcal{O}(1)` back to {lean}`L`, which is finite since it contracts no
+curve. -/
 theorem IsGloballyGenerated.isAmple_mk {L : InvertibleSheaf X} (hL : L.IsGloballyGenerated)
     (hpos : ∀ (C : Scheme.{u}) [IsIntegral C] [C.Over (Spec (.of k))]
       [IsProper (C ↘ Spec (.of k))] (i : C ⟶ X) [IsClosedImmersion i],
@@ -169,9 +176,9 @@ theorem IsGloballyGenerated.isAmple_mk {L : InvertibleSheaf X} (hL : L.IsGloball
     fun C _ _ _ i _ hi hC ↦ hpM ▸ hpos C i hi hC
   exact hpM ▸ hM.pullback p
 
-/-- **Ampleness of a globally generated line bundle is positivity on curves.** A globally
-generated line bundle on a proper `k`-scheme `X` is ample exactly when its degree is positive on
-every integral closed curve of `X`. -/
+/-- *Ampleness of a globally generated line bundle is positivity on curves.* A globally generated
+line bundle on a proper {lean}`k`-scheme {lean}`X` is ample exactly when its degree is positive on
+every integral closed curve of {lean}`X`. -/
 theorem IsGloballyGenerated.isAmple_mk_iff {L : InvertibleSheaf X} (hL : L.IsGloballyGenerated) :
     (LineBundleClass.mk L).IsAmple ↔
       ∀ (C : Scheme.{u}) [IsIntegral C] [C.Over (Spec (.of k))] [IsProper (C ↘ Spec (.of k))]
@@ -186,10 +193,10 @@ namespace LineBundleClass
 
 variable [X.Over (Spec (.of k))] [IsProper (X ↘ Spec (.of k))]
 
-/-- **Ampleness from a globally generated power.** Let `a` be a line-bundle class on a proper
-`k`-scheme `X` such that some positive power `aⁿ` is the class of a globally generated line bundle.
-Then `a` is ample exactly when its degree is positive on every integral closed curve of `X`. This
-is the final step of the Nakai–Moishezon criterion. -/
+/-- *Ampleness from a globally generated power.* Let {lean}`a` be a line-bundle class on a proper
+{lean}`k`-scheme {lean}`X` such that some positive power $`a^n` is the class of a globally generated
+line bundle. Then {lean}`a` is ample exactly when its degree is positive on every integral closed
+curve of {lean}`X`. This is the final step of the Nakai–Moishezon criterion. -/
 theorem isAmple_iff_intersectionNumber_pos_of_pow_eq_mk {a : LineBundleClass X} {n : ℕ}
     (hn : 0 < n) {L : InvertibleSheaf X} (haL : a ^ n = mk L) (hL : L.IsGloballyGenerated) :
     a.IsAmple ↔

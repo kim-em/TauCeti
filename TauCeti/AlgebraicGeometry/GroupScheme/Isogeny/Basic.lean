@@ -8,6 +8,9 @@ module
 public import Mathlib.AlgebraicGeometry.Morphisms.Finite
 public import Mathlib.AlgebraicGeometry.Morphisms.Flat
 public import Mathlib.CategoryTheory.Monoidal.Cartesian.Grp
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Isogenies of group schemes
@@ -18,12 +21,13 @@ and shows that isogenies contain the isomorphisms and are closed under compositi
 
 ## Main declarations
 
-* `TauCeti.GroupScheme.isogenies`: the finite, flat, surjective morphism property on group schemes.
-* `TauCeti.GroupScheme.IsIsogeny`: the corresponding predicate on a group-scheme morphism.
+* {forward}`TauCeti.GroupScheme.isogenies`: the finite, flat, surjective morphism property on group
+  schemes.
+* {forward}`TauCeti.GroupScheme.IsIsogeny`: the corresponding predicate on a group-scheme morphism.
 
 ## References
 
-* J. S. Milne, *Algebraic Groups* (2017), §18.a.
+* J. S. Milne, _Algebraic Groups_ (2017), §18.a.
 -/
 
 -- The property-level isogeny API is adapted from
@@ -41,7 +45,7 @@ universe u
 
 variable {X : Scheme.{u}} {G H K : Grp (Over X)}
 
-/-- The morphism property of being an isogeny of group schemes over a scheme `X`: the
+/-- The morphism property of being an isogeny of group schemes over a scheme {lean}`X`: the
 underlying scheme morphism is finite, flat, and surjective. -/
 def isogenies (X : Scheme.{u}) : MorphismProperty (Grp (Over X)) :=
   (@IsFinite ⊓ (@Flat ⊓ @Surjective) : MorphismProperty Scheme).inverseImage

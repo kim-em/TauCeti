@@ -13,18 +13,21 @@ public import Mathlib.CategoryTheory.Monoidal.CommGrp_
 public import TauCeti.CategoryTheory.Monoidal.Grp.Translation
 import TauCeti.AlgebraicGeometry.Morphisms.Separated
 import TauCeti.CategoryTheory.Limits.Shapes.Pullback.SplitEpi
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Separated group schemes
 
 The identity section of a group scheme is always an immersion, and the group scheme is separated
-whenever it is a closed immersion.
-Translation by the tautological point carries the base change of the identity section to the
-relative diagonal. The resulting pullback square identifies the diagonal with the inverse image
-of the identity section under `(x, y) ↦ y⁻¹x`. Over a base with at most one point, every section
-is closed, so every group scheme is separated. This includes spectra of fields and Artinian local
-rings. Neither finite type nor commutativity is needed. A separated commutative group scheme is
-separated as a group scheme (`TauCeti.AlgebraicGeometry.isSeparated_forget₂Grp_obj`).
+whenever it is a closed immersion. Translation by the tautological point carries the base change of
+the identity section to the relative diagonal. The resulting pullback square identifies the diagonal
+with the inverse image of the identity section under $`(x, y) \mapsto y^{-1}x`. Over a base with at
+most one point, every section is closed, so every group scheme is separated. This includes spectra
+of fields and Artinian local rings. Neither finite type nor commutativity is needed. A separated
+commutative group scheme is separated as a group scheme
+({forward}`TauCeti.AlgebraicGeometry.isSeparated_forget₂Grp_obj`).
 
 ## References
 
@@ -44,7 +47,7 @@ namespace TauCeti.GroupScheme
 open _root_.AlgebraicGeometry
 
 /-- The diagonal of a group scheme is the pullback of the identity section along the morphism
-`(x, y) ↦ y⁻¹x`. -/
+$`(x, y) \mapsto y^{-1}x`. -/
 theorem isPullback_diagonal_one {S : Scheme.{u}} (G : Over S) [GrpObj G] :
     IsPullback (pullback.diagonal G.hom) G.hom
       ((leftTranslationProd (𝟙 G)).inv ≫ fst G G).left η[G].left := by

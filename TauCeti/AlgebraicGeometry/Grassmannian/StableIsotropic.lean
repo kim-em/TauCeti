@@ -10,24 +10,26 @@ public import TauCeti.AlgebraicGeometry.Grassmannian.Isotropic.Basic
 public import TauCeti.RingTheory.Grassmannian.StableIsotropic.Field
 import TauCeti.LinearAlgebra.BilinearForm.Isotropic
 
+set_option doc.verso true
+
 /-!
 # The stable isotropic Grassmannian
 
-Let `M` be a module over a finite projective `R`-algebra `E`, with pairing `B` valued in `E`.
+Let $`M` be a module over a finite projective $`R`-algebra $`E`, with pairing $`B` valued in $`E`.
 The stable isotropic Grassmannian is the closed subscheme of the isotropic Grassmannian
 for the projective trace pairing cut out by stability under multiplication by elements
-of `E`. No global basis of the coefficient algebra is needed.
+of $`E`. No global basis of the coefficient algebra is needed.
 
-For a finite projective étale algebra, its points over an arbitrary algebra `A` are exactly
-the `A ⊗[R] E`-submodules isotropic for the extended pairing, with quotient finite locally
-free of the specified rank over `A`. Over a field `R`, when `M` is free of rank `2d` over `E`
-and `B` is perfect alternating, quotient rank `d * Module.finrank R E` gives the Lagrangian
-period variety of Lawrence and Venkatesh. Over any field extension its points are
-exactly the free isotropic submodules of rank `d` over the extended étale algebra.
+For a finite projective étale algebra, its points over an arbitrary algebra $`A` are exactly the
+$`A \otimes_{R} E`-submodules isotropic for the extended pairing, with quotient finite locally free
+of the specified rank over $`A`. Over a field $`R`, when $`M` is free of rank $`2d` over $`E` and
+$`B` is perfect alternating, quotient rank $`d` times {name}`Module.finrank` of $`E` over $`R` gives
+the Lagrangian period variety of Lawrence and Venkatesh. Over any field extension its points are
+exactly the free isotropic submodules of rank $`d` over the extended étale algebra.
 
 ## References
 
-* B. Lawrence and A. Venkatesh, *Diophantine problems and p-adic period mappings*,
+* B. Lawrence and A. Venkatesh, _Diophantine problems and p-adic period mappings_,
   §6, proof of Proposition 5.3.
 -/
 
@@ -65,7 +67,7 @@ theorem comap_toSchemeHom_schemeStableIsotropicLocus (B : LinearMap.BilinForm E 
 
 variable (k) in
 /-- Inclusion of the ideal of the ambient isotropic Grassmannian. The resulting
-`Scheme.IdealSheafData.inclusion` is a closed immersion into that Grassmannian. -/
+{name}`Scheme.IdealSheafData.inclusion` is a closed immersion into that Grassmannian. -/
 theorem schemeIsotropicLocus_le_schemeStableIsotropicLocus (B : LinearMap.BilinForm E M) :
     schemeIsotropicLocus k ((Algebra.projectiveTrace R E).compBilinForm B) ≤
       schemeStableIsotropicLocus R k B := by
@@ -104,7 +106,7 @@ theorem schemeStableIsotropicLocus_le_ker_toSchemeHom_iff (B : LinearMap.BilinFo
 
 variable (R k) in
 /-- The stable isotropic Grassmannian represents the isotropic submodules over the
-extended étale algebra with quotient locally free of rank `k` over `A`. -/
+extended étale algebra with quotient locally free of rank {lean}`k` over {lean}`A`. -/
 noncomputable def schemeStableIsotropicLocusHomEquiv (B : LinearMap.BilinForm E M) (A : Type u)
     [CommRing A] [Algebra R A] :
     {N : G(k, A ⊗[R] M; A) //

@@ -8,13 +8,16 @@ module
 public import TauCeti.Algebra.Category.CommAlgCat.Fppf
 public import TauCeti.AlgebraicGeometry.GroupAction.Orbit.Stabilizer
 import TauCeti.AlgebraicGeometry.RationalPoint.Image
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Transitive actions and orbit covers
 
-Let `G` be a group scheme of finite type over an algebraically closed field acting on a
-scheme `X` locally of finite type. Transitivity on rational points makes the geometric orbit
-of a rational point the whole ambient scheme. If `X` is moreover reduced and of finite type,
+Let $`G` be a group scheme of finite type over an algebraically closed field acting on a
+scheme $`X` locally of finite type. Transitivity on rational points makes the geometric orbit
+of a rational point the whole ambient scheme. If $`X` is moreover reduced and of finite type,
 its orbit immersion is an isomorphism. The orbit map to the original scheme is then a
 faithfully flat morphism locally of finite presentation, and is smooth exactly when the
 scheme-theoretic stabilizer is smooth. The acting group need not be reduced.
@@ -23,11 +26,11 @@ These statements transfer the orbit projection's scheme-theoretic properties to 
 variety. In particular they provide the cover needed to descend morphisms from the group to
 the variety; a bijection on rational points alone would not provide such descent: the orbit
 map induces a locally surjective map of fppf sheaves of points
-(`TauCeti.SchemeAction.isLocallySurjective_pointsSheafFunctor_map_orbitMap`).
+({forward}`TauCeti.SchemeAction.isLocallySurjective_pointsSheafFunctor_map_orbitMap`).
 
 ## References
 
-* J. S. Milne, *Algebraic Groups* (2017), §7.c, Proposition 7.4, and §7.e,
+* J. S. Milne, _Algebraic Groups_ (2017), §7.c, Proposition 7.4, and §7.e,
   Propositions 7.11 and 7.15.
 -/
 
@@ -131,9 +134,10 @@ theorem smooth_orbitMap_iff_of_transitive [IsReduced X.left]
     (inferInstance : Smooth ((toOrbit G x ≫ orbitι G x) ≫ inv (orbitι G x)))
 
 omit [CompactSpace X.left] in
-/-- **Transitive orbit maps are fppf covers.** For a finite-type group acting transitively on the
+/-- *Transitive orbit maps are fppf covers.* For a finite-type group acting transitively on the
 rational points of a reduced finite-type scheme over an algebraically closed field, every
-`A`-valued point of the scheme lifts along the orbit map after an fppf cover of `Spec A`. -/
+$`A`-valued point of the scheme lifts along the orbit map after an fppf cover of
+$`\operatorname{Spec} A`. -/
 theorem isLocallySurjective_pointsSheafFunctor_map_orbitMap [IsReduced X.left]
     (h : ∀ y : 𝟙_ (Over (Spec (.of k))) ⟶ X,
       ∃ g : 𝟙_ (Over (Spec (.of k))) ⟶ G, g • x = y) :

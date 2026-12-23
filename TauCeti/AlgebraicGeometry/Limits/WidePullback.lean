@@ -7,15 +7,23 @@ module
 
 public import Mathlib.AlgebraicGeometry.Limits
 public import TauCeti.CategoryTheory.Limits.Shapes.WidePullback.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Wide pullbacks of open subschemes
 
-Given a finite family of coordinatewise open immersions `u j : Y j ⟶ Z j` over a base scheme
-`X`, with `u j ≫ g j = f j`, the induced morphism `widePullbackMap f g u hu` identifies the
-wide pullback `widePullback X Y f` with the open subscheme `widePullbackOpensRange g u` of
-`widePullback X Z g` where every projection lands in `Set.range (u j)`
-(`widePullbackIsoOpensRange`, `isOpenImmersion_widePullbackMap`).
+Given a finite family of coordinatewise open immersions $`u j : Y j \longrightarrow Z j` over a base
+scheme $`X`, with $`u j \gg g j = f j`, the induced morphism
+{forward (full := TauCeti.AlgebraicGeometry.widePullbackMap)}`widePullbackMap` applied to $`f`,
+$`g`, $`u` and the hypothesis hu identifies the wide pullback
+$`\operatorname{widePullback}(X, Y, f)` with the open subscheme
+{forward (full := TauCeti.AlgebraicGeometry.widePullbackOpensRange)}`widePullbackOpensRange`
+applied to $`g` and $`u` of $`\operatorname{widePullback}(X, Z, g)` where every projection lands
+in $`\operatorname{range}(u j)`
+({forward (full := TauCeti.AlgebraicGeometry.widePullbackIsoOpensRange)}`widePullbackIsoOpensRange`,
+{forward (full := TauCeti.AlgebraicGeometry.isOpenImmersion_widePullbackMap)}`isOpenImmersion_widePullbackMap`).
 -/
 
 public section
@@ -32,8 +40,8 @@ variable {X : Scheme.{u}} {J : Type} [Finite J] {Y Z : J → Scheme.{u}}
   (f : ∀ j : J, Y j ⟶ X) (g : ∀ j : J, Z j ⟶ X) (u : ∀ j : J, Y j ⟶ Z j)
   [∀ j : J, IsOpenImmersion (u j)]
 
-/-- The open subscheme of `widePullback X Z g` where every `j`-th projection lands in the range
-of `u j`. -/
+/-- The open subscheme of {lean}`widePullback X Z g` where every $`j`-th projection lands in the
+range of $`u j`. -/
 noncomputable def widePullbackOpensRange : (widePullback X Z g).Opens where
   carrier := ⋂ j : J, (WidePullback.π g j) ⁻¹' Set.range (u j)
   is_open' := isOpen_iInter_of_finite fun j ↦
@@ -46,8 +54,8 @@ theorem mem_widePullbackOpensRange_iff (x : ↑(widePullback X Z g)) :
 
 variable (hu : ∀ j : J, u j ≫ g j = f j)
 
-/-- A coordinatewise family of open immersions identifies `widePullback X Y f` with the open
-subscheme `widePullbackOpensRange g u` of `widePullback X Z g`. -/
+/-- A coordinatewise family of open immersions identifies {lean}`widePullback X Y f` with the open
+subscheme {lean}`widePullbackOpensRange g u` of {lean}`widePullback X Z g`. -/
 noncomputable def widePullbackIsoOpensRange :
     widePullback X Y f ≅ (widePullbackOpensRange g u).toScheme :=
   let U := widePullbackOpensRange g u

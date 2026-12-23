@@ -8,6 +8,8 @@ module
 public import TauCeti.AlgebraicGeometry.IdealSheaf.WeilRestriction.Basic
 import TauCeti.AlgebraicGeometry.Morphisms.Affine.BaseChange
 
+set_option doc.verso true
+
 /-!
 # Closed Weil restrictions on an open cover of the source
 

@@ -7,18 +7,20 @@ module
 
 public import TauCeti.AlgebraicGeometry.GroupScheme.Torsion.Basic
 
+set_option doc.verso true
+
 /-!
 # Iterated torsion of commutative group schemes
 
-For a commutative group scheme `G` over an arbitrary base, the `m`-torsion of `G[mn]`
-is canonically `G[m]`. The comparison identifies the kernel inclusion with the usual
-inclusion `G[m] ⟶ G[mn]`, not just the abstract group schemes. In particular, with
-`m = p^r` and `n = p`, this gives the kernel condition in the prime-power torsion tower
+For a commutative group scheme $`G` over an arbitrary base, the $`m`-torsion of $`G[mn]`
+is canonically $`G[m]`. The comparison identifies the kernel inclusion with the usual
+inclusion $`G[m] \longrightarrow G[mn]`, not just the abstract group schemes. In particular, with
+$`m = p^r` and $`n = p`, this gives the kernel condition in the prime-power torsion tower
 of an elliptic curve. No invertibility or nonvanishing hypothesis on the indices is needed.
 
 ## References
 
-* N. M. Katz and B. Mazur, *Arithmetic Moduli of Elliptic Curves*, 2.3.1 and Chapter 5.
+* N. M. Katz and B. Mazur, _Arithmetic Moduli of Elliptic Curves_, 2.3.1 and Chapter 5.
 -/
 
 public section
@@ -32,8 +34,8 @@ universe u
 
 variable {S : Scheme.{u}} (G : CommGrp (Over S)) (m n : ℤ)
 
-/-- The map from the iterated torsion to `G[m]`, obtained by forgetting the intermediate
-membership in `G[mn]`. -/
+/-- The map from the iterated torsion to $`G[m]`, obtained by forgetting the intermediate
+membership in $`G[mn]`. -/
 private noncomputable def iteratedToTorsion :
     (torsion (torsionCommGrp G (m * n)) m).X ⟶ (torsion G m).X :=
   torsionLift (torsionι (torsionCommGrp G (m * n)) m ≫ torsionι G (m * n)) (by
@@ -48,8 +50,8 @@ private instance : IsMonHom (iteratedToTorsion G m n) := by
   unfold iteratedToTorsion
   infer_instance
 
-/-- The `m`-torsion of `G[mn]` is canonically the `m`-torsion of `G`, including over
-nonreduced bases and when the residue characteristic divides either index. -/
+/-- The {lean}`m`-torsion of $`G[mn]` is canonically the {lean}`m`-torsion of {lean}`G`, including
+over nonreduced bases and when the residue characteristic divides either index. -/
 noncomputable def torsionIteratedIso :
     torsion (torsionCommGrp G (m * n)) m ≅ torsion G m :=
   Grp.mkIso' {
@@ -79,8 +81,8 @@ theorem torsionIteratedIso_inv_hom_hom_torsionι :
       torsionι (torsionCommGrp G (m * n)) m = torsionInclusion G m n :=
   torsionLift_ι _ _
 
-/-- The usual inclusion of torsion levels realizes `G[m]` as the scheme-theoretic kernel
-of multiplication by `m` on `G[mn]`. -/
+/-- The usual inclusion of torsion levels realizes $`G[m]` as the scheme-theoretic kernel
+of multiplication by {lean}`m` on $`G[mn]`. -/
 theorem isPullback_torsionInclusion_zpow :
     IsPullback (torsionInclusion G m n) (CartesianMonoidalCategory.toUnit _)
       (𝟙 (torsion G (m * n)).X ^ m) η[(torsion G (m * n)).X] := by

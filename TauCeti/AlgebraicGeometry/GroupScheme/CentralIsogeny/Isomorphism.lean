@@ -7,39 +7,44 @@ module
 
 public import Mathlib.AlgebraicGeometry.Morphisms.FlatMono
 public import TauCeti.AlgebraicGeometry.GroupScheme.CentralIsogeny.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Central isogenies and isomorphisms
 
 An isogeny with monic underlying scheme morphism is an isomorphism. Central isogenies are also
 unchanged by replacing their source or target by an isomorphic group scheme. This file proves the
-corresponding `MorphismProperty.RespectsIso` instance and records the underlying fact that the
-all-test-schemes central-kernel condition is invariant under pre- and postcomposition with an
-isomorphism.
+corresponding
+{name (full := CategoryTheory.MorphismProperty.RespectsIso)}`MorphismProperty.RespectsIso` instance
+and records the underlying fact that the all-test-schemes central-kernel condition is invariant
+under pre- and postcomposition with an isomorphism.
 
-The proofs stay at the functor-of-points level used by `GroupScheme.HasCentralKernel`. A morphism
-monic in `Over X` induces an injective map on points over every test scheme. On the source this
-reflects commutativity, while on the target it shows that postcomposition does not change the
-pointwise kernel.
+The proofs stay at the functor-of-points level used by
+{name (full := TauCeti.GroupScheme.HasCentralKernel)}`GroupScheme.HasCentralKernel`. A morphism
+monic in {name (full := CategoryTheory.Over)}`Over` $`X` induces an injective map on points over
+every test scheme. On the source this reflects commutativity, while on the target it shows that
+postcomposition does not change the pointwise kernel.
 
 ## Main declarations
 
-* `TauCeti.GroupScheme.HasCentralKernel.precomp_of_mono`: central kernels are preserved by
-  precomposition with a morphism monic in `Over X`.
-* `TauCeti.GroupScheme.HasCentralKernel.postcomp_of_mono`: central kernels are preserved by
-  postcomposition with a morphism monic in `Over X`.
-* `TauCeti.GroupScheme.hasCentralKernel_comp_iff_of_mono`: postcomposition by a morphism monic in
-  `Over X` preserves and reflects central kernels.
-* `TauCeti.GroupScheme.hasCentralKernel_respectsIso`: having central kernel respects isomorphisms
-  of arrows.
-* `TauCeti.GroupScheme.IsIsogeny.isIso_of_mono`: an isogeny whose underlying scheme morphism is
-  monic is an isomorphism.
-* `TauCeti.GroupScheme.centralIsogenies_respectsIso`: central isogenies respect isomorphisms of
-  arrows.
+* {forward}`TauCeti.GroupScheme.HasCentralKernel.precomp_of_mono`: central kernels are preserved by
+  precomposition with a morphism monic in {name (full := CategoryTheory.Over)}`Over` $`X`.
+* {forward}`TauCeti.GroupScheme.HasCentralKernel.postcomp_of_mono`: central kernels are preserved by
+  postcomposition with a morphism monic in {name (full := CategoryTheory.Over)}`Over` $`X`.
+* {forward}`TauCeti.GroupScheme.hasCentralKernel_comp_iff_of_mono`: postcomposition by a morphism
+  monic in {name (full := CategoryTheory.Over)}`Over` $`X` preserves and reflects central kernels.
+* {forward}`TauCeti.GroupScheme.hasCentralKernel_respectsIso`: having central kernel respects
+  isomorphisms of arrows.
+* {forward}`TauCeti.GroupScheme.IsIsogeny.isIso_of_mono`: an isogeny whose underlying scheme
+  morphism is monic is an isomorphism.
+* {forward}`TauCeti.GroupScheme.centralIsogenies_respectsIso`: central isogenies respect
+  isomorphisms of arrows.
 
 ## References
 
-* J. S. Milne, *Algebraic Groups* (2017), §18.a.
+* J. S. Milne, _Algebraic Groups_ (2017), §18.a.
 -/
 
 public section
@@ -55,7 +60,7 @@ universe u
 
 variable {X : Scheme.{u}} {F G H K : Grp (Over X)}
 
-/-- Precomposing with a morphism monic in `Over X` preserves the central-kernel condition. -/
+/-- Precomposing with a morphism monic in {lean}`Over X` preserves the central-kernel condition. -/
 theorem HasCentralKernel.precomp_of_mono (e : F ⟶ G) [Mono e.hom.hom] (f : G ⟶ H)
     (hf : HasCentralKernel f) : HasCentralKernel (e ≫ f) := by
   rw [hasCentralKernel_iff_pointMap_ker_le_center] at hf ⊢
@@ -70,7 +75,7 @@ theorem HasCentralKernel.precomp_of_mono (e : F ⟶ G) [Mono e.hom.hom] (f : G �
   exact (Subgroup.mem_center_iff.mp (hf T <| MonoidHom.mem_ker.mpr hg')
     (pointMap e T h))
 
-/-- Postcomposing with a morphism monic in `Over X` preserves the central-kernel condition. -/
+/-- Postcomposing with a morphism monic in {lean}`Over X` preserves the central-kernel condition. -/
 theorem HasCentralKernel.postcomp_of_mono (f : G ⟶ H) (e : H ⟶ K) [Mono e.hom.hom]
     (hf : HasCentralKernel f) : HasCentralKernel (f ≫ e) := by
   rw [hasCentralKernel_iff_pointMap_ker_le_center] at hf ⊢
@@ -81,7 +86,7 @@ theorem HasCentralKernel.postcomp_of_mono (f : G ⟶ H) (e : H ⟶ K) [Mono e.ho
   rw [map_one, ← MonoidHom.comp_apply, ← pointMap_comp]
   exact MonoidHom.mem_ker.mp hg
 
-/-- Postcomposition by a morphism monic in `Over X` preserves and reflects the central-kernel
+/-- Postcomposition by a morphism monic in {lean}`Over X` preserves and reflects the central-kernel
 condition. -/
 theorem hasCentralKernel_comp_iff_of_mono (f : G ⟶ H) (e : H ⟶ K) [Mono e.hom.hom] :
     HasCentralKernel (f ≫ e) ↔ HasCentralKernel f := by

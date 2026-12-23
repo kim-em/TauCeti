@@ -16,24 +16,26 @@ import TauCeti.AlgebraicGeometry.IdealSheaf.TensorSequence
 import TauCeti.AlgebraicGeometry.IntersectionNumber.ExceptionalCurve.Thickening
 import TauCeti.AlgebraicGeometry.LineBundle.Functoriality
 
+set_option doc.verso true
+
 /-!
 # Cohomology of powers of an ample exceptional ideal
 
-Let `X` be proper over a Noetherian ring and let `E ⊆ X` be an exceptional curve of the first
-kind whose ideal `I = 𝒪_X(-E)` is ample. Every nonnegative power of `I` has vanishing higher
-cohomology. The successive quotients `I^n/I^{n+1}` are the sheaves `𝒪(n)` on the exceptional
-projective line. Their vanishing allows Serre vanishing for large powers to descend to every
-power. In particular every function on the closed subscheme cut out by `I^n` lifts to `X`.
-This restriction is used to compare maximal-ideal quotients at the contraction point with
-functions on the thickenings of `E`. When the proper morphism induces a surjection on
-global functions, pullback from the corresponding thickenings of the centre is surjective. A
-finite lift to the affine Rees blowup ensures ampleness of the exceptional ideal.
+Let $`X` be proper over a Noetherian ring and let $`E \subseteq X` be an exceptional curve of the
+first kind whose ideal $`I = \mathcal{O}_X(-E)` is ample. Every nonnegative power of $`I` has
+vanishing higher cohomology. The successive quotients $`I^n/I^{n+1}` are the sheaves
+$`\mathcal{O}(n)` on the exceptional projective line. Their vanishing allows Serre vanishing for
+large powers to descend to every power. In particular every function on the closed subscheme cut out
+by $`I^n` lifts to $`X`. This restriction is used to compare maximal-ideal quotients at the
+contraction point with functions on the thickenings of $`E`. When the proper morphism induces a
+surjection on global functions, pullback from the corresponding thickenings of the centre is
+surjective. A finite lift to the affine Rees blowup ensures ampleness of the exceptional ideal.
 
 ## References
 
 * [The Stacks Project, Lemma 54.16.3](https://stacks.math.columbia.edu/tag/0C2K).
-* Adapted from
-  [QPainleve's exceptional contraction cohomology](https://github.com/q-painleve-lean/QPainleve/blob/fbf24d0498f093cb364f38006b99a5182db89c71/QPainleve/AlgebraicGeometry/IntersectionNumber/ExceptionalCurve/Cohomology.lean)
+* Adapted from [QPainleve's exceptional contraction
+  cohomology](https://github.com/q-painleve-lean/QPainleve/blob/fbf24d0498f093cb364f38006b99a5182db89c71/QPainleve/AlgebraicGeometry/IntersectionNumber/ExceptionalCurve/Cohomology.lean)
   (Apache-2.0).
 -/
 

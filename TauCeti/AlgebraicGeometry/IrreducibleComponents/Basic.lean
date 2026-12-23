@@ -9,6 +9,8 @@ public import Mathlib.AlgebraicGeometry.PullbackCarrier
 public import Mathlib.AlgebraicGeometry.Properties
 public import TauCeti.Topology.Sober
 
+set_option doc.verso true
+
 /-!
 # Gluing bijections of irreducible components
 

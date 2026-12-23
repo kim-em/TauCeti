@@ -15,22 +15,26 @@ import TauCeti.AlgebraicGeometry.LineBundle.ProjectiveMap.TwistingSheaf
 import TauCeti.AlgebraicGeometry.ProjectiveSpectrum.Polynomial.Basic
 import TauCeti.AlgebraicGeometry.ProjectiveSpectrum.Proper
 import TauCeti.AlgebraicGeometry.ProjectiveSpectrum.TwistingSheaf.Pullback
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Finite projective maps from ample line bundles
 
-Let `X` be proper over a ring `R` and `L` an ample line bundle on `X`. Some positive power
-`L^{⊗d}` has finitely many global sections whose nonvanishing loci are affine and cover `X`. The
-resulting morphism to projective space is finite and pulls `𝒪(1)` back to `L^{⊗d}`.
+Let $`X` be proper over a ring $`R` and $`L` an ample line bundle on $`X`. Some positive power
+$`L^{\otimes d}` has finitely many global sections whose nonvanishing loci are affine and cover
+$`X`. The resulting morphism to projective space is finite and pulls $`\mathcal{O}(1)` back to
+$`L^{\otimes d}`.
 
-Its properness holds for every family of sections of a line bundle on a proper scheme: a
-morphism to projective space over `Spec R` from a scheme proper over `Spec R` is proper
-(`TauCeti.AlgebraicGeometry.InvertibleSheaf.isProper_projectiveMap_appTop`).
+Its properness holds for every family of sections of a line bundle on a proper scheme: a morphism to
+projective space over $`\operatorname{Spec} R` from a scheme proper over $`\operatorname{Spec} R` is
+proper ({forward}`TauCeti.AlgebraicGeometry.InvertibleSheaf.isProper_projectiveMap_appTop`).
 
 This construction is adapted from the QPainleve project
 (https://github.com/q-painleve-lean/QPainleve, Apache-2.0), files
-`QPainleve/AlgebraicGeometry/LineBundle/Ample.lean` and
-`QPainleve/AlgebraicGeometry/Cohomology/SerreVanishing.lean`.
+[QPainleve/AlgebraicGeometry/LineBundle/Ample.lean](https://github.com/q-painleve-lean/QPainleve/blob/HEAD/QPainleve/AlgebraicGeometry/LineBundle/Ample.lean) and
+[QPainleve/AlgebraicGeometry/Cohomology/SerreVanishing.lean](https://github.com/q-painleve-lean/QPainleve/blob/HEAD/QPainleve/AlgebraicGeometry/Cohomology/SerreVanishing.lean).
 
 ## References
 
@@ -52,9 +56,9 @@ attribute [local instance] MvPolynomial.gradedAlgebra
 
 variable {X : Scheme.{u}} {R : Type u} [CommRing R]
 
-/-- **Projective maps from proper schemes are proper.** If `X` is proper over `Spec R` via `f`,
-the morphism to projective space defined by sections of `L`, with the coefficient map induced by
-`f`, is proper. -/
+/-- *Projective maps from proper schemes are proper.* If {lean}`X` is proper over
+$`\operatorname{Spec} R` via {lean}`f`, the morphism to projective space defined by sections of
+{lean}`L`, with the coefficient map induced by {lean}`f`, is proper. -/
 theorem isProper_projectiveMap_appTop (L : InvertibleSheaf X) {I : Type u}
     (s : I → Γ(L.obj, ⊤)) (hcover : ⨆ i, L.obj.nonvanishingLocus (s i) = ⊤)
     (f : X ⟶ Spec (.of R)) [IsProper f] :
@@ -65,11 +69,11 @@ theorem isProper_projectiveMap_appTop (L : InvertibleSheaf X) {I : Type u}
     infer_instance
   exact IsProper.of_comp _ (Proj.toSpecCoeff _)
 
-/-- **A power of an ample line bundle is pulled back from projective space along a finite
-morphism.** If `L` is ample on a scheme `X` proper over `Spec R`, then for some `d > 0` there are
-a finite type `ι` and a finite morphism `g : X ⟶ Proj (Sym_R (ι →₀ R))` over `Spec R`, to the
-projective space over `R` with homogeneous coordinates indexed by `ι`, such that
-`g^* 𝒪(1) ≅ L^{⊗d}`. -/
+/-- *A power of an ample line bundle is pulled back from projective space along a finite morphism.*
+If {lean}`L` is ample on a scheme {lean}`X` proper over $`\operatorname{Spec} R`, then for some
+$`d > 0` there are a finite type $`\iota` and a finite morphism $`g \colon X \to \operatorname{Proj}(\operatorname{Sym}_R(\iota \to_0 R))` over
+$`\operatorname{Spec} R`, to the projective space over {lean}`R` with homogeneous coordinates
+indexed by $`\iota`, such that $`g^* \mathcal{O}(1) \cong L^{\otimes d}`. -/
 theorem exists_isFinite_pullback_twistingSheaf_of_isAmple (L : InvertibleSheaf X)
     (hL : (LineBundleClass.mk L).IsAmple) (f : X ⟶ Spec (.of R)) [IsProper f] :
     ∃ (d : ℕ) (_ : 0 < d) (ι : Type u) (_ : Finite ι)

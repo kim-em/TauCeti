@@ -10,32 +10,38 @@ public import TauCeti.CategoryTheory.Monoidal.Grp.Translation
 import Mathlib.Tactic.Abel
 import TauCeti.CategoryTheory.Comma.Over.Pullback
 import TauCeti.CategoryTheory.Monoidal.Cartesian.Over
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The cube class of a line bundle
 
-For a class `c` on a monoid scheme `G` over `S`, the cube class is the alternating product of the
-pullbacks of `c` along the partial products of the three coordinates of `G ×ₛ G ×ₛ G`. The term
-for the empty product accounts for the restriction of the line bundle to the unit section.
+For a class $`c` on a monoid scheme $`G` over $`S`, the cube class is the alternating product of the
+pullbacks of $`c` along the partial products of the three coordinates of $`G \times_S G \times_S G`.
+The term for the empty product accounts for the restriction of the line bundle to the unit section.
 
-The cube class tests multiplicativity of `LineBundleClass.pairing`. Its pullback by three
-`T`-points is the quotient of the pairing on the product of the first two points by the product
-of their individual pairings. If the cube class is trivial, the pairing is multiplicative in
-both arguments on all test schemes over `S`; on a group scheme, the pairing of a point with
-itself is then determined by pullbacks along the point and its inverse, and a symmetric class
-satisfies the parallelogram law. Translating a class by an `S`-point of `G` does not change its
-pairing (`pairing_pullback_mulLeft_of_cubeClass_eq_one`). Cube classes are natural along
-homomorphisms of monoid schemes, so trivial cube classes are preserved by pullback along them.
-Cube classes are compatible with arbitrary base change of a monoid scheme.
+The cube class tests multiplicativity of
+{name (full := TauCeti.AlgebraicGeometry.LineBundleClass.pairing)}`LineBundleClass.pairing`. Its
+pullback by three $`T`-points is the quotient of the pairing on the product of the first two points
+by the product of their individual pairings. If the cube class is trivial, the pairing is
+multiplicative in both arguments on all test schemes over $`S`; on a group scheme, the pairing of a
+point with itself is then determined by pullbacks along the point and its inverse, and a symmetric
+class satisfies the parallelogram law. Translating a class by an $`S`-point of $`G` does not change
+its pairing
+({forward (full := TauCeti.AlgebraicGeometry.LineBundleClass.pairing_pullback_mulLeft_of_cubeClass_eq_one)}`pairing_pullback_mulLeft_of_cubeClass_eq_one`).
+Cube classes are natural along homomorphisms of monoid schemes, so trivial cube classes are
+preserved by pullback along them. Cube classes are compatible with arbitrary base change of a monoid
+scheme.
 
 A trivial cube class gives the theorem of the square on test points,
-`(x y z)^*c · z^*c = (x z)^*c · (y z)^*c · ⟨x, y⟩_c`
-(`pullback_mul_mul_mul_pullback_of_cubeClass_eq_one`).
+$`(x y z)^*c \cdot z^*c = (x z)^*c \cdot (y z)^*c \cdot \langle x, y\rangle_c`
+({forward (full := TauCeti.AlgebraicGeometry.LineBundleClass.pullback_mul_mul_mul_pullback_of_cubeClass_eq_one)}`pullback_mul_mul_mul_pullback_of_cubeClass_eq_one`).
 
 ## References
 
-* J. S. Milne, *Abelian Varieties* (2008), Corollary 5.2 and Theorem 5.5.
-* B. Conrad, *Abelian Varieties*, notes by T. Feng (2015), Theorem 3.1.6.
+* J. S. Milne, _Abelian Varieties_ (2008), Corollary 5.2 and Theorem 5.5.
+* B. Conrad, _Abelian Varieties_, notes by T. Feng (2015), Theorem 3.1.6.
 -/
 
 public section
@@ -53,8 +59,8 @@ section Monoid
 
 variable {G : Over S} [MonObj G]
 
-/-- The cube construction as a homomorphism from the Picard group of `G` to that of
-`G ×ₛ G ×ₛ G`. The empty subset contributes the inverse of the pullback by the unit
+/-- The cube construction as a homomorphism from the Picard group of {lean}`G` to that of
+$`G \times_S G \times_S G`. The empty subset contributes the inverse of the pullback by the unit
 section composed with the structure morphism. -/
 noncomputable def cubeClass : LineBundleClass G.left →* LineBundleClass ((G ⊗ G) ⊗ G).left :=
   let x := fst (G ⊗ G) G ≫ fst G G
@@ -114,11 +120,12 @@ lemma pairing_mul_right_of_cubeClass_eq_one {c : LineBundleClass G.left} (h : cu
   rw [pairing_mul_left_of_cubeClass_eq_one h, ← mul_assoc] at hAssoc
   exact (mul_right_cancel hAssoc).symm
 
-/-- **The theorem of the square** on test points. For a class with trivial cube,
-`(x y z)^*c · z^*c = (x z)^*c · (y z)^*c · ⟨x, y⟩_c` for all `T`-points `x`, `y`, `z`. Taking
-`T = G`, `z = 𝟙 G` and for `x`, `y` the constant points at `S`-points `a`, `b`, this says that the
-left translates satisfy `t_{a b}^*c · c = t_a^*c · t_b^*c` up to the pullback of the class
-`⟨a, b⟩_c` from the base. -/
+/-- *The theorem of the square* on test points. For a class with trivial cube,
+$`(x y z)^*c \cdot z^*c = (x z)^*c \cdot (y z)^*c \cdot \langle x, y\rangle_c` for all
+{lean}`T`-points {lean}`x`, {lean}`y`, {lean}`z`. Taking $`T = G`, $`z = \operatorname{id}_G` and
+for {lean}`x`, {lean}`y` the constant points at {lean}`S`-points $`a`, $`b`, this says that the left
+translates satisfy $`t_{a b}^*c \cdot c = t_a^*c \cdot t_b^*c` up to the pullback of the class
+$`\langle a, b\rangle_c` from the base. -/
 lemma pullback_mul_mul_mul_pullback_of_cubeClass_eq_one {c : LineBundleClass G.left}
     (h : cubeClass c = 1) {T : Over S} (x y z : T ⟶ G) :
     pullback (x * y * z).left c * pullback z.left c =
@@ -130,9 +137,9 @@ lemma pullback_mul_mul_mul_pullback_of_cubeClass_eq_one {c : LineBundleClass G.l
   simp only [pairing_def, ofMul_div, ofMul_mul, ofMul_inv]
   abel
 
-/-- For a class with trivial cube, translating the class by an `S`-point `a` of `G` does not
-change its pairing: `⟨x, y⟩_{t_a^*c} = ⟨x, y⟩_c`, where `t_a = TauCeti.MonObj.mulLeft a` is left
-multiplication `g ↦ a g`. -/
+/-- For a class with trivial cube, translating the class by an {lean}`S`-point {lean}`a` of
+{lean}`G` does not change its pairing: $`\langle x, y\rangle_{t_a^*c} = \langle x, y\rangle_c`,
+where $`t_a` = {lean}`TauCeti.MonObj.mulLeft a` is left multiplication $`g \mapsto a g`. -/
 lemma pairing_pullback_mulLeft_of_cubeClass_eq_one {c : LineBundleClass G.left}
     (hc : cubeClass c = 1) (a : 𝟙_ (Over S) ⟶ G) {T : Over S} (x y : T ⟶ G) :
     pairing (pullback (MonObj.mulLeft a).left c) x y = pairing c x y := by
@@ -175,8 +182,9 @@ lemma cubeClass_mul_pullback (c : LineBundleClass G.left) (d : LineBundleClass S
     cubeClass (c * pullback G.hom d) = cubeClass c := by
   simp only [map_mul, cubeClass_pullback_hom, mul_one]
 
-/-- The cube class is natural along homomorphisms of monoid schemes: the cube of the pullback
-of `c` along `f : H ⟶ G` is the pullback of the cube of `c` along `f × f × f`. -/
+/-- The cube class is natural along homomorphisms of monoid schemes: the cube of the pullback of
+{lean}`c` along $`f : H \longrightarrow G` is the pullback of the cube of {lean}`c` along
+$`f \times f \times f`. -/
 lemma cubeClass_pullback {H : Over S} [MonObj H] (f : H ⟶ G) [IsMonHom f]
     (c : LineBundleClass G.left) :
     cubeClass (pullback f.left c) = pullback ((f ⊗ₘ f) ⊗ₘ f).left (cubeClass c) := by
@@ -202,7 +210,7 @@ lemma pairing_inv_right_of_cubeClass_eq_one {G : Over S} [GrpObj G] {c : LineBun
   simpa only [pairingHom_apply] using map_inv (pairingHom hc T x) y
 
 /-- For a class with trivial cube, the pairing is bimultiplicative also for integer powers:
-`⟨xᵐ, yⁿ⟩_c = ⟨x, y⟩_c ^ (m n)`. -/
+$`\langle x^m, y^n\rangle_c = \langle x, y\rangle_c^{m n}`. -/
 lemma pairing_zpow_zpow_of_cubeClass_eq_one {G : Over S} [GrpObj G] {c : LineBundleClass G.left}
     (hc : cubeClass c = 1) {T : Over S} (x y : T ⟶ G) (m n : ℤ) :
     pairing c (x ^ m) (y ^ n) = pairing c x y ^ (m * n) := by

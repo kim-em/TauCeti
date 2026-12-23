@@ -10,27 +10,35 @@ public import Mathlib.CategoryTheory.Sites.SubcanonicalOver
 public import TauCeti.AlgebraicGeometry.GroupScheme.BaseChange
 public import TauCeti.CategoryTheory.Comma.Over.IteratedSlice
 public import TauCeti.CategoryTheory.Sites.NonabelianCohomology.GrpObj
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The sheaf of points of a base change of a group scheme
 
-Let `G` be a group scheme over `S` and `T` a scheme over `S`. Over a scheme `W` over `T`, the
-morphisms `W ⟶ G` over `S` correspond to the morphisms `W ⟶ G_T` over `T`, where
-`G_T = G ×_S T` is the base change, multiplicatively
-(`TauCeti.GroupScheme.baseChangePointMulEquiv`). This file states this comparison for sheaves of
-points on the big fppf sites: the restriction of the sheaf of points of `G` to the slice of the big
-fppf site of `S` over `T`, transported to the big fppf site of `T` along
-`Over.iteratedSliceEquiv`, is the sheaf of points of `G_T`. For `g : T' ⟶ T` over `S`, the
-restriction of the sheaf of points of `G_T` along `Over.map g.left` is the sheaf of points of
-`G_{T'}`, compatibly with these comparisons.
+Let $`G` be a group scheme over $`S` and $`T` a scheme over $`S`. Over a scheme $`W` over $`T`, the
+morphisms $`W \longrightarrow G` over $`S` correspond to the morphisms $`W \longrightarrow G_T` over
+$`T`, where $`G_T = G \times_S T` is the base change, multiplicatively
+({name}`TauCeti.GroupScheme.baseChangePointMulEquiv`). This file states this comparison for sheaves
+of points on the big fppf sites: the restriction of the sheaf of points of $`G` to the slice of the
+big fppf site of $`S` over $`T`, transported to the big fppf site of $`T` along
+{name (full := CategoryTheory.Over.iteratedSliceEquiv)}`Over.iteratedSliceEquiv`, is the sheaf of
+points of $`G_T`. For $`g : T' \longrightarrow T` over $`S`, the restriction of the sheaf of points
+of $`G_T` along {name (full := CategoryTheory.Over.map)}`Over.map` of
+{name (full := CategoryTheory.Comma.left)}`left` of $`g` is the sheaf of points of $`G_{T'}`,
+compatibly with these comparisons.
 
 ## Main declarations
 
-* `TauCeti.GroupScheme.uliftYonedaGrpOverIso`: the restriction of the sheaf of points of `G` to the
-  slice over `T`, transported to the big site of `T`, is the sheaf of points of `G_T`.
-* `TauCeti.GroupScheme.uliftYonedaGrpOverMapIso`: the restriction of the sheaf of points of `G_T`
-  along `Over.map g.left` is the sheaf of points of `G_{T'}`, characterized by
-  `TauCeti.GroupScheme.uliftYonedaGrpOverIso_inv_uliftYonedaGrpOverMapIso_inv`.
+* {forward}`TauCeti.GroupScheme.uliftYonedaGrpOverIso`: the restriction of the sheaf of points of
+  $`G` to the slice over $`T`, transported to the big site of $`T`, is the sheaf of points of
+  $`G_T`.
+* {forward}`TauCeti.GroupScheme.uliftYonedaGrpOverMapIso`: the restriction of the sheaf of points of
+  $`G_T` along {name (full := CategoryTheory.Over.map)}`Over.map` of
+  {name (full := CategoryTheory.Comma.left)}`left` of $`g` is the sheaf of points of $`G_{T'}`,
+  characterized by
+  {forward}`TauCeti.GroupScheme.uliftYonedaGrpOverIso_inv_uliftYonedaGrpOverMapIso_inv`.
 -/
 
 public section
@@ -46,9 +54,11 @@ open GrothendieckTopology
 
 variable {S : Scheme.{u}} (G : Grp (Over S)) (T : Over S)
 
-/-- The sections of the sheaf of points of `G` over `(Over.map T.hom).obj W`, for a scheme `W` over
-`T`, are the points of the base change `G_T` with values in `W`: the inverse of
-`baseChangePointMulEquiv`, between the groups of sections of the sheaves of points. -/
+/-- The sections of the sheaf of points of {lean}`G` over {lean}`(Over.map T.hom).obj W.unop`, for a
+scheme {name}`W` over {lean}`T`, are the points of the base change $`G_T` with values in {name}`W`:
+the inverse of {name}`baseChangePointMulEquiv`, between the groups of sections of the sheaves of
+points.
+-/
 noncomputable def uliftYonedaGrpOverMulEquiv (W : (Over T.left)ᵒᵖ) :
     ((Scheme.fppfTopology.over S).uliftYonedaGrp.{w}.obj G).obj.obj
         (op ((Over.map T.hom).obj W.unop)) ≃*
@@ -66,10 +76,11 @@ lemma uliftYonedaGrpObjEquiv_uliftYonedaGrpOverMulEquiv (W : (Over T.left)ᵒᵖ
   rw [uliftYonedaGrpOverMulEquiv, MulEquiv.trans_apply, MulEquiv.trans_apply,
     MulEquiv.apply_symm_apply, baseChangePointMulEquiv_symm_apply]
 
-/-- **The sheaf of points of a base change.** The restriction of the sheaf of points of `G` to the
-slice of the big fppf site of `S` over `T`, transported to the big fppf site of `T` along
-`Over.iteratedSliceEquiv`, is the sheaf of points of the base change `G_T = G ×_S T`: over a
-scheme `W` over `T`, a morphism `W ⟶ G` over `S` is a morphism `W ⟶ G_T` over `T`. -/
+/-- *The sheaf of points of a base change.* The restriction of the sheaf of points of {lean}`G` to
+the slice of the big fppf site of {lean}`S` over {lean}`T`, transported to the big fppf site of
+{lean}`T` along {name}`Over.iteratedSliceEquiv`, is the sheaf of points of the base change
+$`G_T = G \times_S T`: over a scheme {name}`W` over {lean}`T`, a morphism $`W \longrightarrow G`
+over {lean}`S` is a morphism $`W \longrightarrow G_T` over {lean}`T`. -/
 noncomputable def uliftYonedaGrpOverIso :
     (T.iteratedSliceBackward.sheafPushforwardContinuous GrpCat.{max u w}
         (Scheme.fppfTopology.over T.left) ((Scheme.fppfTopology.over S).over T)).obj
@@ -102,8 +113,8 @@ lemma uliftYonedaGrpObjEquiv_uliftYonedaGrpOverIso_hom (W : (Over T.left)ᵒᵖ)
       (Over.mapPullbackAdj T.hom).homEquiv _ _ (uliftYonedaGrpObjEquiv G _ g) :=
   uliftYonedaGrpObjEquiv_uliftYonedaGrpOverMulEquiv G T W g
 
-/-- The inverse of `uliftYonedaGrpOverIso` sends a point `W ⟶ G_T` over `T` to its transpose
-`W ⟶ G` over `S`. -/
+/-- The inverse of {name}`uliftYonedaGrpOverIso` sends a point $`W \longrightarrow G_T` over
+{lean}`T` to its transpose $`W \longrightarrow G` over {lean}`S`. -/
 @[simp]
 lemma uliftYonedaGrpObjEquiv_uliftYonedaGrpOverIso_inv (W : (Over T.left)ᵒᵖ)
     (h : ((Scheme.fppfTopology.over T.left).uliftYonedaGrp.{w}.obj
@@ -123,11 +134,11 @@ section Naturality
 
 variable {T} {T' : Over S} (g : T' ⟶ T)
 
-/-- **The sheaf of points of a base change, along a base change.** For `g : T' ⟶ T` over `S`, the
-sheaf of points of `G_T` restricted along `Over.map g.left` is the sheaf of points of `G_{T'}`.
-Over a scheme `W` over `T'`, both groups of sections are, by `uliftYonedaGrpOverIso`, the morphisms
-from `W` to `G` over `S`, through the identification `Over.map g.left ⋙ Over.map T.hom ≅
-Over.map T'.hom`. -/
+/-- *The sheaf of points of a base change, along a base change.* For $`g : T' \longrightarrow T`
+over {lean}`S`, the sheaf of points of $`G_T` restricted along {lean}`Over.map g.left` is the sheaf
+of points of $`G_{T'}`. Over a scheme {name}`W` over {lean}`T'`, both groups of sections are, by
+{name}`uliftYonedaGrpOverIso`, the morphisms from {name}`W` to {lean}`G` over {lean}`S`, through the
+identification {lean}`Over.map g.left ⋙ Over.map T.hom ≅ Over.map T'.hom`. -/
 noncomputable def uliftYonedaGrpOverMapIso :
     ((Over.map g.left).sheafPushforwardContinuous GrpCat.{max u w}
         (Scheme.fppfTopology.over T'.left) (Scheme.fppfTopology.over T.left)).obj
@@ -147,9 +158,10 @@ noncomputable def uliftYonedaGrpOverMapIso :
     ((Scheme.fppfTopology.over S).uliftYonedaGrp.{w}.obj G) ≪≫
   uliftYonedaGrpOverIso G T'
 
-/-- The inverse of `uliftYonedaGrpOverMapIso`, followed by the inverse of `uliftYonedaGrpOverIso`
-for `T`, is the inverse of `uliftYonedaGrpOverIso` for `T'` followed by the restriction along the
-identification of `W` over `T'` with `W` over `T`. -/
+/-- The inverse of {name}`uliftYonedaGrpOverMapIso`, followed by the inverse of
+{name}`uliftYonedaGrpOverIso` for {lean}`T`, is the inverse of {name}`uliftYonedaGrpOverIso` for
+{lean}`T'` followed by the restriction along the identification of {name}`W` over {lean}`T'` with
+{name}`W` over {lean}`T`. -/
 lemma uliftYonedaGrpOverIso_inv_uliftYonedaGrpOverMapIso_inv (W : (Over T'.left)ᵒᵖ)
     (h : ((Scheme.fppfTopology.over T'.left).uliftYonedaGrp.{w}.obj
       ((Over.pullback T'.hom).mapGrp.obj G)).obj.obj W) :

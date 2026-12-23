@@ -17,15 +17,18 @@ import TauCeti.RingTheory.TensorProduct.LocalizationPolynomial
 import Mathlib.AlgebraicGeometry.Morphisms.Affine
 import Mathlib.RingTheory.PicardGroup
 public import Mathlib.FieldTheory.IsAlgClosed.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Line bundles over principal opens of affine space
 
-Let the base be an integral locally factorial scheme over a field `K`. The pullbacks
-of a line bundle along the sections at two rational points are isomorphic for the
-principal open of the affine line defined by a split polynomial. Over an algebraically
-closed field the comparison holds on any principal open of affine space. The sections
-at the two rational points are given by `baseChangeSection`.
+Let the base be an integral locally factorial scheme over a field $`K`. The pullbacks of a line
+bundle along the sections at two rational points are isomorphic for the principal open of the affine
+line defined by a split polynomial. Over an algebraically closed field the comparison holds on any
+principal open of affine space. The sections at the two rational points are given by
+{forward_lean (ns := TauCeti.AlgebraicGeometry.InvertibleSheaf)}`baseChangeSection`.
 
 ## References
 

@@ -14,6 +14,8 @@ import TauCeti.AlgebraicGeometry.Scheme.Opens
 import TauCeti.CategoryTheory.Thin
 import TauCeti.RingTheory.MvPolynomial.HomogeneousLocalization
 
+set_option doc.verso true
+
 /-!
 # Morphisms to projective space defined by sections of a line bundle
 
@@ -23,7 +25,7 @@ the ratios of the other sections to that section.
 
 ## References
 
-* R. Hartshorne, *Algebraic Geometry*, Chapter II, Theorem 7.1.
+* R. Hartshorne, _Algebraic Geometry_, Chapter II, Theorem 7.1.
 -/
 
 public section
@@ -39,7 +41,7 @@ namespace TauCeti.AlgebraicGeometry.InvertibleSheaf
 variable {X : Scheme.{u}} (L : InvertibleSheaf X) {I : Type u}
   (s : I → Γ(L.obj, ⊤))
 
-/-- The restriction of a global section to the locus where `s i` generates. -/
+/-- The restriction of a global section to the locus where {lean}`s i` generates. -/
 def sectionOnNonvanishing (i j : I) : Γ(L.obj, L.obj.nonvanishingLocus (s i)) :=
   L.obj.presheaf.map (L.obj.nonvanishingLocus (s i)).leTop.op (s j)
 
@@ -54,7 +56,7 @@ private theorem le_nonvanishing_sectionOnNonvanishing (i : I) :
   rw [sectionOnNonvanishing, Scheme.Modules.nonvanishingLocus_map]
   exact le_inf le_rfl le_rfl
 
-/-- The coefficient of `s j` in the basis `s i` over its nonvanishing locus. -/
+/-- The coefficient of {lean}`s j` in the basis {lean}`s i` over its nonvanishing locus. -/
 def sectionRatio (i j : I) : Γ(X, L.obj.nonvanishingLocus (s i)) :=
   Classical.choose (Scheme.Modules.surjective_smul_of_le_nonvanishingLocus
     (L.le_nonvanishing_sectionOnNonvanishing s i) (L.sectionOnNonvanishing s i j))
@@ -129,7 +131,8 @@ attribute [local instance] MvPolynomial.gradedAlgebra
 
 variable {R : Type u} [CommRing R] (c : R →+* Γ(X, ⊤))
 
-/-- Evaluation at the ratios in a nonvanishing chart, with coefficients pulled back from `R`. -/
+/-- Evaluation at the ratios in a nonvanishing chart, with coefficients pulled back from {lean}`R`.
+-/
 def coordinateRingHom (i : I) :
     MvPolynomial I R →+* Γ((L.obj.nonvanishingLocus (s i)).toScheme, ⊤) :=
   MvPolynomial.eval₂Hom
@@ -369,7 +372,7 @@ theorem projectiveMap_appLE_awayToSection (i : I)
   rw [hcomp, Scheme.Hom.congr_appLE _ (L.ι_projectiveMap s c hcover i) _ _ _ hlocal,
     L.localProjectiveMap_appLE_awayToSection]
 
-/-- Pulling back the ratio `Xⱼ / Xᵢ` recovers the ratio of the corresponding sections. -/
+/-- Pulling back the ratio $`X_j / X_i` recovers the ratio of the corresponding sections. -/
 @[simp]
 theorem projectiveMap_appLE_awayXRatio (i j : I) :
     (L.projectiveMap s c hcover).appLE
@@ -433,8 +436,8 @@ theorem projectiveMap_toSpecCoeff :
   simp only [Scheme.Opens.ι_appTop, Scheme.Opens.topIso_inv]
   exact X.presheaf.map_map_apply _ _ _ (c r)
 
-/-- With the coefficient map induced by a morphism `f : X ⟶ Spec R`, the projective map lies
-over `f`. -/
+/-- With the coefficient map induced by a morphism $`f : X \longrightarrow \operatorname{Spec} R`,
+the projective map lies over {lean}`f`. -/
 theorem projectiveMap_appTop_toSpecCoeff (f : X ⟶ Spec (.of R)) :
     L.projectiveMap s ((Scheme.ΓSpecIso (.of R)).inv ≫ f.appTop).hom hcover ≫
       Proj.toSpecCoeff (MvPolynomial.homogeneousSubmodule I R) = f := by

@@ -7,23 +7,30 @@ module
 
 public import TauCeti.AlgebraicGeometry.Grassmannian.Relative.Properties
 public import TauCeti.AlgebraicGeometry.VectorBundle.Free.OpenSections
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Grassmannians of finite free sheaves
 
-For a finite type `I` and a scheme `X`, the sections of the free sheaf `𝒪_X^I` over every affine
-open are free (`FiniteLocallyFreeSheaf.free_freeSections`), of rank `#I` at every prime
-(`FiniteLocallyFreeSheaf.rankAtStalk_freeSections`). So the extreme ranks of the relative
-Grassmannian give the computations
+For a finite type $`I` and a scheme $`X`, the sections of the free sheaf $`\mathcal{O}_X^I` over
+every affine open are free
+({name (full := TauCeti.AlgebraicGeometry.FiniteLocallyFreeSheaf.free_freeSections)}`FiniteLocallyFreeSheaf.free_freeSections`),
+of rank $`\#I` at every prime
+({name (full := TauCeti.AlgebraicGeometry.FiniteLocallyFreeSheaf.rankAtStalk_freeSections)}`FiniteLocallyFreeSheaf.rankAtStalk_freeSections`).
+So the extreme ranks of the relative Grassmannian give the computations
 
-* `G(#I, 𝒪_X^I) = X`: its structure morphism is an isomorphism
-  (`FiniteLocallyFreeSheaf.isIso_grassmannianToBase_free`);
-* `G(k, 𝒪_X^I) = ∅` for `k > #I` (`FiniteLocallyFreeSheaf.isEmpty_grassmannian_free_of_lt`).
+* $`G(\#I, \mathcal{O}_X^I) = X`: its structure morphism is an isomorphism
+  ({forward (full := TauCeti.AlgebraicGeometry.FiniteLocallyFreeSheaf.isIso_grassmannianToBase_free)}`FiniteLocallyFreeSheaf.isIso_grassmannianToBase_free`);
+* $`G(k, \mathcal{O}_X^I) = \emptyset` for $`k > \#I`
+  ({forward (full := TauCeti.AlgebraicGeometry.FiniteLocallyFreeSheaf.isEmpty_grassmannian_free_of_lt)}`FiniteLocallyFreeSheaf.isEmpty_grassmannian_free_of_lt`).
 
-Together with `G(0, E) = X` for every quasi-coherent `E`
-(`AlgebraicGeometry.Scheme.Modules.isIso_grassmannianToBase_zero`) these compute the Grassmannian
-of the trivial bundle `𝒪_X^n` in the extreme ranks: `Grass_n(𝒪_X^n) = X` and `Grass_N(𝒪_X^n) = ∅`
-for `N > n`.
+Together with $`G(0, E) = X` for every quasi-coherent $`E`
+({name}`AlgebraicGeometry.Scheme.Modules.isIso_grassmannianToBase_zero`) these compute the
+Grassmannian of the trivial bundle $`\mathcal{O}_X^n` in the extreme ranks:
+$`\operatorname{Grass}_n(\mathcal{O}_X^n) = X` and
+$`\operatorname{Grass}_N(\mathcal{O}_X^n) = \emptyset` for $`N > n`.
 -/
 
 public section
@@ -38,14 +45,14 @@ open _root_.AlgebraicGeometry Scheme.Modules
 
 variable {X : Scheme.{u}} (I : Type u) [Finite I]
 
-/-- **`G(#I, 𝒪_X^I) = X`.** The relative Grassmannian of rank-`#I` quotients of the free sheaf
-`𝒪_X^I` is the base. -/
+/-- *$`G(\#I, \mathcal{O}_X^I) = X`.* The relative Grassmannian of rank-$`\#I` quotients of the free
+sheaf $`\mathcal{O}_X^I` is the base. -/
 instance isIso_grassmannianToBase_free : IsIso (grassmannianToBase (free X I).obj (Nat.card I)) :=
   isIso_grassmannianToBase_of_rankAtStalk_eq (fun _ ↦ inferInstance)
     fun U p ↦ rankAtStalk_freeSections I U.val p
 
-/-- **`G(k, 𝒪_X^I) = ∅` for `k > #I`.** The free sheaf `𝒪_X^I` has no locally free quotients of
-rank larger than `#I`. -/
+/-- *$`G(k, \mathcal{O}_X^I) = \emptyset` for $`k > \#I`.* The free sheaf $`\mathcal{O}_X^I` has no
+locally free quotients of rank larger than $`\#I`. -/
 theorem isEmpty_grassmannian_free_of_lt {k : ℕ} (hk : Nat.card I < k) :
     IsEmpty (grassmannian (free X I).obj k) :=
   isEmpty_grassmannian_of_rankAtStalk_lt (fun _ ↦ inferInstance)

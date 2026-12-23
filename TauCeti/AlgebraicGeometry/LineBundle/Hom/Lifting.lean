@@ -8,21 +8,26 @@ module
 public import TauCeti.AlgebraicGeometry.Cohomology.LongExactSequence
 public import TauCeti.AlgebraicGeometry.LineBundle.Dual
 import TauCeti.AlgebraicGeometry.Modules.Sections
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Lifting morphisms out of a line bundle
 
-The duality equivalence `InvertibleSheaf.homEquivUnitHom` and the long exact cohomology sequence
-give a lifting criterion for maps out of a line bundle. In a short exact sequence
-`0 ⟶ M₁ ⟶ M₂ ⟶ M₃ ⟶ 0`, every morphism `L ⟶ M₃` lifts to `M₂` as soon as
-`H¹(X, M₁ ⊗ L^∨) = 0`
-(`CategoryTheory.ShortComplex.ShortExact.surjective_comp_of_subsingleton_cohomology_tensor_dual`).
+The duality equivalence
+{name (full := TauCeti.AlgebraicGeometry.InvertibleSheaf.homEquivUnitHom)}`InvertibleSheaf.homEquivUnitHom`
+and the long exact cohomology sequence give a lifting criterion for maps out of a line bundle. In a
+short exact sequence
+$`0 \longrightarrow M_1 \longrightarrow M_2 \longrightarrow M_3 \longrightarrow 0`, every morphism
+$`L \longrightarrow M_3` lifts to $`M_2` as soon as $`H^1(X, M_1 \otimes L^\vee) = 0`
+({forward}`CategoryTheory.ShortComplex.ShortExact.surjective_comp_of_subsingleton_cohomology_tensor_dual`).
 Applying the criterion to the identity of the quotient gives a splitting of the extension.
 
 ## References
 
-* Adapted from
-  [QPainleve's line bundle lifting](https://github.com/q-painleve-lean/QPainleve/blob/fbf24d0498f093cb364f38006b99a5182db89c71/QPainleve/AlgebraicGeometry/Cohomology/LineBundleLifting.lean)
+* Adapted from [QPainleve's line bundle
+  lifting](https://github.com/q-painleve-lean/QPainleve/blob/fbf24d0498f093cb364f38006b99a5182db89c71/QPainleve/AlgebraicGeometry/Cohomology/LineBundleLifting.lean)
   (Apache-2.0).
 -/
 
@@ -37,9 +42,11 @@ namespace CategoryTheory.ShortComplex.ShortExact
 
 variable {X : Scheme.{u}}
 
-/-- **Lifting maps out of a line bundle.** In a short exact sequence `0 ⟶ M₁ ⟶ M₂ ⟶ M₃ ⟶ 0` of
-`𝒪_X`-modules, every morphism `L ⟶ M₃` from a line bundle `L` lifts through `M₂ ⟶ M₃` when the
-first cohomology of the twist `M₁ ⊗ L^∨` vanishes. -/
+/-- *Lifting maps out of a line bundle.* In a short exact sequence
+$`0 \longrightarrow M_1 \longrightarrow M_2 \longrightarrow M_3 \longrightarrow 0` of
+$`\mathcal{O}_X`-modules, every morphism $`L \longrightarrow M_3` from a line bundle {lean}`L` lifts
+through $`M_2 \longrightarrow M_3` when the first cohomology of the twist $`M_1 \otimes L^\vee`
+vanishes. -/
 theorem surjective_comp_of_subsingleton_cohomology_tensor_dual {S : ShortComplex X.Modules}
     (hS : S.ShortExact) (L : InvertibleSheaf X)
     (h : Subsingleton (Cohomology (S.X₁ ⊗ L.dual.obj) 1)) :

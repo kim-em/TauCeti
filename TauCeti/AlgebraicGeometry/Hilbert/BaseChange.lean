@@ -10,6 +10,8 @@ public import TauCeti.AlgebraicGeometry.IdealSheaf.Functor.BaseChange
 import TauCeti.CategoryTheory.Adjunction.Representable
 import TauCeti.CategoryTheory.Subfunctor.Iso
 
+set_option doc.verso true
+
 /-!
 # Base change of Hilbert functors of points
 
@@ -67,7 +69,7 @@ def hilbertFunctorBaseChangeIso :
   Subfunctor.compIso (baseChangeIdealSheafFunctorIso f g) (hilbertSubfunctor (pullback.fst g f) d)
     (hilbertSubfunctor f d) (fun T ↦ mem_hilbertSubfunctor_baseChange_iff f g d T.unop)
 
-/-- The forward comparison pulls the ideal back along `T ×_S X ≅ T ×_{S'} X'`. -/
+/-- The forward comparison pulls the ideal back along $`T \times_S X \cong T \times_{S'} X'`. -/
 @[simp↓]
 theorem hilbertFunctorBaseChangeIso_hom_app_val (T : Over S')
     (I : (hilbertFunctor (pullback.fst g f) d).obj (op T)) :
@@ -76,7 +78,7 @@ theorem hilbertFunctorBaseChangeIso_hom_app_val (T : Over S')
   rw [hilbertFunctorBaseChangeIso, Subfunctor.compIso_hom_app_val,
     baseChangeIdealSheafFunctorIso_hom_app]
 
-/-- The inverse comparison pulls the ideal back along `T ×_{S'} X' ≅ T ×_S X`. -/
+/-- The inverse comparison pulls the ideal back along $`T \times_{S'} X' \cong T \times_S X`. -/
 @[simp↓]
 theorem hilbertFunctorBaseChangeIso_inv_app_val (T : Over S')
     (I : (hilbertFunctor f d).obj (op ((Over.map g).obj T))) :

@@ -7,29 +7,38 @@ module
 
 public import TauCeti.AlgebraicGeometry.GroupScheme.Diagonalizable
 import TauCeti.Algebra.AlgebraicGroup.DiagonalizableGroup.Scheme.Product
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Products of diagonalizable group schemes over a base
 
-For finitely generated abelian groups `M` and `N` and a scheme `S`, the diagonalizable group
-`D_S(M × N)` is the product `D_S(M) ×_S D_S(N)` of group schemes over `S`, the projections being
-the homomorphisms `D(inl) : D_S(M × N) ⟶ D_S(M)` and `D(inr) : D_S(M × N) ⟶ D_S(N)` induced by
-the two inclusions. For instance `D_S(ℤ × ℤ/n) ≅ 𝔾_{m,S} ×_S μ_{n,S}` and `D_S(ℤ²) ≅ 𝔾_{m,S}²`.
+For finitely generated abelian groups $`M` and $`N` and a scheme $`S`, the diagonalizable group
+$`D_S(M \times N)` is the product $`D_S(M) \times_S D_S(N)` of group schemes over $`S`, the
+projections being the homomorphisms $`D(\mathrm{inl}) : D_S(M \times N) \longrightarrow D_S(M)` and
+$`D(\mathrm{inr}) : D_S(M \times N) \longrightarrow D_S(N)` induced by the two inclusions. For
+instance $`D_S(\mathbb{Z} \times \mathbb{Z}/n) \cong \mathbb{G}_{m,S} \times_S \mu_{n,S}` and
+$`D_S(\mathbb{Z}^2) \cong \mathbb{G}_{m,S}^2`.
 
-Over `Spec ℤ` this is `TauCeti.DiagonalizableGroup.isIso_lift_groupSchemeMap`, the identification
-`ℤ[M × N] ≅ ℤ[M] ⊗ ℤ[N]` of group algebras. Base change along `S ⟶ Spec ℤ` is a right adjoint,
-so it preserves products of group schemes, and the statement over `S` follows.
+Over $`\operatorname{Spec} \mathbb{Z}` this is
+{name}`TauCeti.DiagonalizableGroup.isIso_lift_groupSchemeMap`, the identification
+$`\mathbb{Z}[M \times N] \cong \mathbb{Z}[M] \otimes \mathbb{Z}[N]` of group algebras. Base change
+along $`S \longrightarrow \operatorname{Spec} \mathbb{Z}` is a right adjoint, so it preserves
+products of group schemes, and the statement over $`S` follows.
 
 ## Main declarations
 
-* `TauCeti.GroupScheme.diagonalizableProdIso`: the isomorphism `D_S(M × N) ≅ D_S(M) ⊗ D_S(N)`,
-  whose components are `D(inl)` and `D(inr)` (`diagonalizableProdIso_hom_fst`,
-  `diagonalizableProdIso_hom_snd`).
+* {forward}`TauCeti.GroupScheme.diagonalizableProdIso`: the isomorphism
+  $`D_S(M \times N) \cong D_S(M) \otimes D_S(N)`, whose components are $`D(\mathrm{inl})` and
+  $`D(\mathrm{inr})`
+  ({forward (full := TauCeti.GroupScheme.diagonalizableProdIso_hom_fst)}`diagonalizableProdIso_hom_fst`,
+  {forward (full := TauCeti.GroupScheme.diagonalizableProdIso_hom_snd)}`diagonalizableProdIso_hom_snd`).
 
 ## References
 
-* M. Demazure, A. Grothendieck et al., *Schémas en groupes* (SGA 3), Exp. VIII, §1: the
-  diagonalizable groups `D_S(M)`.
+* M. Demazure, A. Grothendieck et al., _Schémas en groupes_ (SGA 3), Exp. VIII, §1: the
+  diagonalizable groups $`D_S(M)`.
 -/
 
 public section
@@ -43,8 +52,8 @@ universe u
 variable (S : Scheme.{u}) (M N : Type u) [AddCommGroup M] [AddGroup.FG M] [AddCommGroup N]
   [AddGroup.FG N]
 
-/-- The homomorphism `D_S(M × N) ⟶ D_S(M) × D_S(N)` with components `D(inl)` and `D(inr)` is an
-isomorphism. -/
+/-- The homomorphism $`D_S(M \times N) \longrightarrow D_S(M) \times D_S(N)` with components
+$`D(\mathrm{inl})` and $`D(\mathrm{inr})` is an isomorphism. -/
 instance isIso_lift_diagonalizableMap_inl_inr :
     IsIso (lift (diagonalizableMap S (AddMonoidHom.inl M N))
       (diagonalizableMap S (AddMonoidHom.inr M N))) := by
@@ -69,33 +78,38 @@ instance isIso_lift_diagonalizableMap_inl_inr :
     infer_instance
   exact IsIso.of_isIso_comp_right _ (Functor.LaxMonoidal.μ _ _ _)
 
-/-- **`D_S(M × N)` is the product of `D_S(M)` and `D_S(N)`**: the isomorphism
-`D_S(M × N) ≅ D_S(M) ×_S D_S(N)` whose components are the homomorphisms `D(inl)` and `D(inr)`
-induced by the two inclusions `M →+ M × N` and `N →+ M × N`. -/
+/-- *$`D_S(M \times N)` is the product of $`D_S(M)` and $`D_S(N)`*: the isomorphism
+$`D_S(M \times N) \cong D_S(M) \times_S D_S(N)` whose components are the homomorphisms
+$`D(\mathrm{inl})` and $`D(\mathrm{inr})` induced by the two inclusions {lean}`M →+ M × N` and
+{lean}`N →+ M × N`. -/
 noncomputable def diagonalizableProdIso :
     diagonalizable S (M × N) ≅ diagonalizable S M ⊗ diagonalizable S N :=
   asIso (lift (diagonalizableMap S (AddMonoidHom.inl M N))
     (diagonalizableMap S (AddMonoidHom.inr M N)))
 
-/-- The first component of `diagonalizableProdIso` is `D(inl) : D_S(M × N) ⟶ D_S(M)`. -/
+/-- The first component of {name}`diagonalizableProdIso` is
+$`D(\mathrm{inl}) : D_S(M \times N) \longrightarrow D_S(M)`. -/
 @[reassoc (attr := simp)]
 theorem diagonalizableProdIso_hom_fst :
     (diagonalizableProdIso S M N).hom ≫ fst _ _ = diagonalizableMap S (AddMonoidHom.inl M N) :=
   lift_fst _ _
 
-/-- The second component of `diagonalizableProdIso` is `D(inr) : D_S(M × N) ⟶ D_S(N)`. -/
+/-- The second component of {name}`diagonalizableProdIso` is
+$`D(\mathrm{inr}) : D_S(M \times N) \longrightarrow D_S(N)`. -/
 @[reassoc (attr := simp)]
 theorem diagonalizableProdIso_hom_snd :
     (diagonalizableProdIso S M N).hom ≫ snd _ _ = diagonalizableMap S (AddMonoidHom.inr M N) :=
   lift_snd _ _
 
-/-- The inverse of `diagonalizableProdIso` followed by `D(inl)` is the first projection. -/
+/-- The inverse of {name}`diagonalizableProdIso` followed by $`D(\mathrm{inl})` is the first
+projection. -/
 @[reassoc (attr := simp)]
 theorem diagonalizableProdIso_inv_diagonalizableMap_inl :
     (diagonalizableProdIso S M N).inv ≫ diagonalizableMap S (AddMonoidHom.inl M N) = fst _ _ := by
   rw [Iso.inv_comp_eq, diagonalizableProdIso_hom_fst]
 
-/-- The inverse of `diagonalizableProdIso` followed by `D(inr)` is the second projection. -/
+/-- The inverse of {name}`diagonalizableProdIso` followed by $`D(\mathrm{inr})` is the second
+projection. -/
 @[reassoc (attr := simp)]
 theorem diagonalizableProdIso_inv_diagonalizableMap_inr :
     (diagonalizableProdIso S M N).inv ≫ diagonalizableMap S (AddMonoidHom.inr M N) = snd _ _ := by

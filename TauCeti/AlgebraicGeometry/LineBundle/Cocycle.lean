@@ -9,35 +9,44 @@ public import TauCeti.AlgebraicGeometry.Descent.FiniteLocallyFreeSheaf.Fpqc
 public import TauCeti.AlgebraicGeometry.Descent.QuasicoherentSheaf.PullHom
 public import TauCeti.AlgebraicGeometry.LineBundle.Endomorphisms
 public import TauCeti.CategoryTheory.Sites.Descent.DescentData
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Line bundles glued from unit cocycles
 
-Let `f i : X i ⟶ S` be a family of morphisms of schemes. A *unit cocycle* on `f`
-(`TauCeti.AlgebraicGeometry.UnitCocycle f`) assigns to every scheme `Y` with two maps
-`f₁ : Y ⟶ X i₁`, `f₂ : Y ⟶ X i₂` agreeing over `S` a regular function `c(f₁, f₂)` on `Y`,
-compatibly with pullback along `Y' ⟶ Y`, with `c(g, g) = 1` and
-`c(f₁, f₂) c(f₂, f₃) = c(f₁, f₃)`. It is a Čech `1`-cocycle of `𝔾_m` read on all test schemes;
-the cocycle identities force its values to be units.
+Let $`f i : X i \longrightarrow S` be a family of morphisms of schemes. A _unit cocycle_ on $`f`
+({forward_lean}`TauCeti.AlgebraicGeometry.UnitCocycle f`) assigns to every scheme $`Y` with two maps
+$`f_1 : Y \longrightarrow X i_1`, $`f_2 : Y \longrightarrow X i_2` agreeing over $`S` a regular
+function $`c(f_1, f_2)` on $`Y`, compatibly with pullback along $`Y' \longrightarrow Y`, with
+$`c(g, g) = 1` and $`c(f_1, f_2) c(f_2, f_3) = c(f_1, f_3)`. It is a Čech $`1`-cocycle of
+$`\mathbb{G}_m` read on all test schemes; the cocycle identities force its values to be units.
 
-Multiplying the gluing isomorphisms of a descent datum of quasi-coherent modules along `f` by the
-values of a unit cocycle gives a new descent datum, its *twist*
-(`TauCeti.AlgebraicGeometry.UnitCocycle.twist`). Twisting commutes with pulling back descent data
-along a morphism of families (`UnitCocycle.pullFunctorObjTwistIso`). The components of a
-morphism from the twist of the descent datum of `N` to that of `M` differ by the values of the
-cocycle (`UnitCocycle.pullHom_hom_eq_globalSectionsSmul_comp`). Conversely, two descent data
-with the same objects up to isomorphism differ by a unique unit cocycle as soon as their objects
-are invertible, because the automorphisms of a line bundle are the global units
-(`UnitCocycle.ofIso`, `UnitCocycle.isoTwistOfIso`).
+Multiplying the gluing isomorphisms of a descent datum of quasi-coherent modules along $`f` by the
+values of a unit cocycle gives a new descent datum, its _twist_
+({forward}`TauCeti.AlgebraicGeometry.UnitCocycle.twist`). Twisting commutes with pulling back
+descent data along a morphism of families
+({forward (full := TauCeti.AlgebraicGeometry.UnitCocycle.pullFunctorObjTwistIso)}`UnitCocycle.pullFunctorObjTwistIso`).
+The components of a morphism from the twist of the descent datum of $`N` to that of $`M` differ by
+the values of the cocycle
+({forward (full := TauCeti.AlgebraicGeometry.UnitCocycle.pullHom_hom_eq_globalSectionsSmul_comp)}`UnitCocycle.pullHom_hom_eq_globalSectionsSmul_comp`).
+Conversely, two descent data with the same objects up to isomorphism differ by a unique unit cocycle
+as soon as their objects are invertible, because the automorphisms of a line bundle are the global
+units ({forward (full := TauCeti.AlgebraicGeometry.UnitCocycle.ofIso)}`UnitCocycle.ofIso`,
+{forward (full := TauCeti.AlgebraicGeometry.UnitCocycle.isoTwistOfIso)}`UnitCocycle.isoTwistOfIso`).
 
-When `f` is an fpqc covering family, quasi-coherent modules satisfy effective descent along `f`
-(`TauCeti.AlgebraicGeometry.Descent.qcohPseudofunctor_isStack_fpqcTopology`), so the twist of the
-trivial descent datum by a unit cocycle is the descent datum of an invertible sheaf on `S`
-(`UnitCocycle.exists_isInvertible_iso_twist`): every unit cocycle glues to a line bundle. For an
-open cover `U` of `S`, a unit cocycle is the same as a family of functions `g a b` on the pairwise
-intersections `U a ⊓ U b` with `g a a = 1` and the cocycle identity on triple intersections
-(`UnitCocycle.ofOpens`, `UnitCocycle.valInf`, `UnitCocycle.eq_ofOpens`). These are the transition
-functions of the glued line bundle.
+When $`f` is an fpqc covering family, quasi-coherent modules satisfy effective descent along $`f`
+({name}`TauCeti.AlgebraicGeometry.Descent.qcohPseudofunctor_isStack_fpqcTopology`), so the twist of
+the trivial descent datum by a unit cocycle is the descent datum of an invertible sheaf on $`S`
+({forward (full := TauCeti.AlgebraicGeometry.UnitCocycle.exists_isInvertible_iso_twist)}`UnitCocycle.exists_isInvertible_iso_twist`):
+every unit cocycle glues to a line bundle. For an open cover $`U` of $`S`, a unit cocycle is the
+same as a family of functions $`g(a, b)` on the pairwise intersections $`U a \sqcap U b` with
+$`g(a, a) = 1` and the cocycle identity on triple intersections
+({forward (full := TauCeti.AlgebraicGeometry.UnitCocycle.ofOpens)}`UnitCocycle.ofOpens`,
+{forward (full := TauCeti.AlgebraicGeometry.UnitCocycle.valInf)}`UnitCocycle.valInf`,
+{forward (full := TauCeti.AlgebraicGeometry.UnitCocycle.eq_ofOpens)}`UnitCocycle.eq_ofOpens`). These
+are the transition functions of the glued line bundle.
 
 This is the form in which line bundles are descended along cofiltered limits of schemes: the
 transition functions of a line bundle on the limit are functions on finitely many quasi-compact
@@ -45,28 +54,32 @@ opens, which come from a finite stage, and they glue there.
 
 ## Main declarations
 
-* `TauCeti.AlgebraicGeometry.UnitCocycle`: unit cocycles on a family of morphisms of schemes.
-* `TauCeti.AlgebraicGeometry.UnitCocycle.twist`: the twist of a quasi-coherent descent datum.
-* `TauCeti.AlgebraicGeometry.UnitCocycle.pull` and `UnitCocycle.pullFunctorObjTwistIso`: pulling
-  back unit cocycles, compatibly with twisting.
-* `UnitCocycle.pullbackTwistOfTrivial`: pulling back a quasi-coherent trivialization with prescribed
-  transition functions.
-* `TauCeti.AlgebraicGeometry.UnitCocycle.ofIso` and `UnitCocycle.isoTwistOfIso`: the unit cocycle
-  by which two descent data with invertible objects differ.
-* `TauCeti.AlgebraicGeometry.UnitCocycle.exists_isInvertible_iso_twist`: unit cocycles on fpqc
-  covering families glue to line bundles.
-* `TauCeti.AlgebraicGeometry.UnitCocycle.ofOpens`: the unit cocycle on an open cover given by
-  transition functions.
+* {forward}`TauCeti.AlgebraicGeometry.UnitCocycle`: unit cocycles on a family of morphisms of
+  schemes.
+* {forward}`TauCeti.AlgebraicGeometry.UnitCocycle.twist`: the twist of a quasi-coherent descent
+  datum.
+* {forward}`TauCeti.AlgebraicGeometry.UnitCocycle.pull` and
+  {forward (full := TauCeti.AlgebraicGeometry.UnitCocycle.pullFunctorObjTwistIso)}`UnitCocycle.pullFunctorObjTwistIso`:
+  pulling back unit cocycles, compatibly with twisting.
+* {forward (full := TauCeti.AlgebraicGeometry.UnitCocycle.pullbackTwistOfTrivial)}`UnitCocycle.pullbackTwistOfTrivial`:
+  pulling back a quasi-coherent trivialization with prescribed transition functions.
+* {forward}`TauCeti.AlgebraicGeometry.UnitCocycle.ofIso` and
+  {forward (full := TauCeti.AlgebraicGeometry.UnitCocycle.isoTwistOfIso)}`UnitCocycle.isoTwistOfIso`:
+  the unit cocycle by which two descent data with invertible objects differ.
+* {forward}`TauCeti.AlgebraicGeometry.UnitCocycle.exists_isInvertible_iso_twist`: unit cocycles on
+  fpqc covering families glue to line bundles.
+* {forward}`TauCeti.AlgebraicGeometry.UnitCocycle.ofOpens`: the unit cocycle on an open cover given
+  by transition functions.
 
 ## References
 
-* R. Hartshorne, *Algebraic Geometry*, GTM 52, Springer, 1977, Exercise III.4.5.
+* R. Hartshorne, _Algebraic Geometry_, GTM 52, Springer, 1977, Exercise III.4.5.
 * The Stacks Project, Proposition 35.5.2 (023T), descent of quasi-coherent modules along fpqc
   coverings.
 
-Descent data are Mathlib's `CategoryTheory.Pseudofunctor.DescentData`, with its pullback functor
-`CategoryTheory.Pseudofunctor.DescentData.pullFunctor` and the comparison
-`CategoryTheory.Pseudofunctor.DescentData.toDescentDataCompPullFunctorIso`.
+Descent data are Mathlib's {name}`CategoryTheory.Pseudofunctor.DescentData`, with its pullback
+functor {name}`CategoryTheory.Pseudofunctor.DescentData.pullFunctor` and the comparison
+{name}`CategoryTheory.Pseudofunctor.DescentData.toDescentDataCompPullFunctorIso`.
 -/
 
 public section
@@ -83,10 +96,12 @@ noncomputable section
 
 variable {ι : Type*} {S : Scheme.{u}} {X : ι → Scheme.{u}} {f : ∀ i, X i ⟶ S}
 
-/-- A *unit cocycle* on a family of morphisms `f i : X i ⟶ S`: a regular function `val f₁ f₂` on
-every scheme `Y` with two maps `f₁ : Y ⟶ X i₁` and `f₂ : Y ⟶ X i₂` that agree over `S`, compatible
-with pullback, equal to `1` on the diagonal and multiplicative. It is a Čech `1`-cocycle with values
-in `𝔾_m` on the covering family `f`, evaluated on all test schemes. -/
+/-- A _unit cocycle_ on a family of morphisms $`f i : X i \longrightarrow S`: a regular function
+{forward_lean (ns := TauCeti.AlgebraicGeometry.UnitCocycle)}`val f₁ f₂` on every scheme $`Y` with
+two maps $`f_1 : Y \longrightarrow X i_1` and $`f_2 : Y \longrightarrow X i_2` that agree over
+{lean}`S`, compatible with pullback, equal to $`1` on the diagonal and multiplicative. It is a Čech
+$`1`-cocycle with values in $`\mathbb{G}_m` on the covering family {lean}`f`, evaluated on all test
+schemes. -/
 structure UnitCocycle (f : ∀ i, X i ⟶ S) where
   /-- The value on a scheme with two compatible maps to members of the family. -/
   val ⦃Y : Scheme.{u}⦄ ⦃i₁ i₂ : ι⦄ (f₁ : Y ⟶ X i₁) (f₂ : Y ⟶ X i₂)
@@ -132,8 +147,9 @@ namespace UnitCocycle
 -- Exposed, because the statement of `twist_hom` only typechecks through `(c.twist D).obj = D.obj`.
 -- Reducible, so that the objects of a twisted descent datum are syntactically those of `D` when
 -- reassociating composites in the proofs below (`twistIso`, `isoTwistOfIso`).
-/-- The twist of a descent datum of quasi-coherent modules along `f` by a unit cocycle `c`: the
-same objects, with the gluing morphisms over `Y` multiplied by `c.val f₁ f₂`. -/
+/-- The twist of a descent datum of quasi-coherent modules along {lean}`f` by a unit cocycle
+{lean}`c`: the same objects, with the gluing morphisms over $`Y` multiplied by {lean}`c.val` applied
+to f₁, f₂. -/
 @[reducible, expose] def twist (c : UnitCocycle f) (D : qcohPseudofunctor.DescentData f) :
     qcohPseudofunctor.DescentData f where
   obj := D.obj
@@ -175,9 +191,10 @@ lemma twistIso_hom_hom (c : UnitCocycle f) {D D' : qcohPseudofunctor.DescentData
 lemma twistIso_inv_hom (c : UnitCocycle f) {D D' : qcohPseudofunctor.DescentData f} (e : D ≅ D')
     (i : ι) : (c.twistIso e).inv.hom i = (DescentData.isoApp e i).inv := (rfl)
 
-/-- The components `ψ i` of a morphism from a twisted descent datum `c.twist (N|_f)` to `M|_f`
-satisfy `ψ i₁ = c(f₁, f₂) · ψ i₂` over every `Y` with maps `f₁`, `f₂` to the family, as
-morphisms of modules `q^* N ⟶ q^* M` restricted by `pullHom`. -/
+/-- The components $`\psi i` of a morphism from a twisted descent datum the twist of $`N|_f` by
+{lean}`c` to $`M|_f` satisfy $`\psi i_1 = c(f_1, f_2) \cdot \psi i_2` over every {lean}`Y` with maps
+{lean}`f₁`, {lean}`f₂` to the family, as morphisms of modules $`q^* N \longrightarrow q^* M`
+restricted by {name}`pullHom`. -/
 lemma pullHom_hom_eq_globalSectionsSmul_comp (c : UnitCocycle f)
     (N M : qcohPseudofunctor.obj (.mk (op S)))
     (ψ : c.twist ((qcohPseudofunctor.toDescentData f).obj N) ⟶
@@ -204,8 +221,9 @@ variable {S' : Scheme.{u}} {p : S' ⟶ S} {ι' : Type*} {X' : ι' → Scheme.{u}
   {f' : ∀ j, X' j ⟶ S'} {α : ι' → ι} {p' : ∀ j, X' j ⟶ X (α j)}
   (w : ∀ j, p' j ≫ f (α j) = f' j ≫ p)
 
-/-- The pullback of a unit cocycle on `f` along a morphism of families `p' j : X' j ⟶ X (α j)`
-over `p : S' ⟶ S`: its value on `f₁`, `f₂` is the value of `c` on `f₁ ≫ p' j₁`, `f₂ ≫ p' j₂`. -/
+/-- The pullback of a unit cocycle on {lean}`f` along a morphism of families
+$`p'(j) : X'(j) \longrightarrow X(\alpha(j))` over $`p : S' \longrightarrow S`: its value on $`f_1`,
+$`f_2` is the value of {lean}`c` on $`f_1 \gg p' j_1`, $`f_2 \gg p' j_2`. -/
 def pull (c : UnitCocycle f) : UnitCocycle f' where
   val Y j₁ j₂ f₁ f₂ h := c.val (f₁ ≫ p' j₁) (f₂ ≫ p' j₂)
     (by simp only [Category.assoc, w, reassoc_of% h])
@@ -322,8 +340,8 @@ section ofIso
 variable (E E' : qcohPseudofunctor.DescentData f) (τ : ∀ i, E.obj i ≅ E'.obj i)
   (hE' : ∀ i, SheafOfModules.isInvertible (X i) (E'.obj i : QuasicoherentSheaf (X i)).obj)
 
-/-- The automorphism of `f₁^* (E'.obj i₁)` comparing the gluing morphisms of `E` and `E'` through
-the isomorphisms `τ`. -/
+/-- The automorphism of $`f_1^*(E'_{i_1})` comparing the gluing morphisms of {lean}`E` and
+{lean}`E'` through the isomorphisms {lean}`τ`. -/
 private def ofIsoEnd ⦃Y : Scheme.{u}⦄ ⦃i₁ i₂ : ι⦄ (f₁ : Y ⟶ X i₁) (f₂ : Y ⟶ X i₂)
     (h : f₁ ≫ f i₁ = f₂ ≫ f i₂) :
     (qcohPseudofunctor.map f₁.op.toLoc).toFunctor.obj (E'.obj i₁) ⟶
@@ -331,7 +349,8 @@ private def ofIsoEnd ⦃Y : Scheme.{u}⦄ ⦃i₁ i₂ : ι⦄ (f₁ : Y ⟶ X i
   (qcohPseudofunctor.map f₁.op.toLoc).toFunctor.map (τ i₁).inv ≫ E.hom _ f₁ f₂ rfl h.symm ≫
     (qcohPseudofunctor.map f₂.op.toLoc).toFunctor.map (τ i₂).hom ≫ E'.hom _ f₂ f₁ h.symm rfl
 
-/-- Restricting `ofIsoEnd` along `g` gives `ofIsoEnd` of the composites with `g`. -/
+/-- Restricting {name}`ofIsoEnd` along {lean}`g` gives {name}`ofIsoEnd` of the composites with
+{lean}`g`. -/
 private lemma pullHom_ofIsoEnd ⦃Y' Y : Scheme.{u}⦄ (g : Y' ⟶ Y) ⦃i₁ i₂ : ι⦄ (f₁ : Y ⟶ X i₁)
     (f₂ : Y ⟶ X i₂) (h : f₁ ≫ f i₁ = f₂ ≫ f i₂) :
     pullHom (ofIsoEnd E E' τ f₁ f₂ h) g (g ≫ f₁) (g ≫ f₁) rfl rfl =
@@ -345,7 +364,7 @@ private lemma pullHom_ofIsoEnd ⦃Y' Y : Scheme.{u}⦄ (g : Y' ⟶ Y) ⦃i₁ i�
     E.pullHom_hom g _ _ (Category.assoc _ _ _).symm f₁ f₂ rfl h.symm _ _ rfl rfl,
     E'.pullHom_hom g _ _ (Category.assoc _ _ _).symm f₂ f₁ h.symm rfl _ _ rfl rfl, ofIsoEnd]
 
-/-- The function by which `ofIsoEnd` multiplies. -/
+/-- The function by which {name}`ofIsoEnd` multiplies. -/
 private def ofIsoVal ⦃Y : Scheme.{u}⦄ ⦃i₁ i₂ : ι⦄ (f₁ : Y ⟶ X i₁) (f₂ : Y ⟶ X i₂)
     (h : f₁ ≫ f i₁ = f₂ ≫ f i₂) : Γ(Y, ⊤) :=
   (@globalSectionsActionRingEquiv Y
@@ -366,10 +385,12 @@ private lemma ofIsoVal_eq_iff ⦃Y : Scheme.{u}⦄ ⦃i₁ i₂ : ι⦄ (f₁ : 
   exact (@qcohSmul_injective _ ((qcohPseudofunctor.map f₁.op.toLoc).toFunctor.obj (E'.obj i₁))
     (@SheafOfModules.isInvertible_pullback _ _ f₁ _ (hE' i₁))).eq_iff.symm
 
-/-- The unit cocycle by which a descent datum `E` differs from a descent datum `E'` with
-invertible objects, through isomorphisms `τ i : E.obj i ≅ E'.obj i`: its value on `f₁`, `f₂` is
-the function by which the composite `f₁^* τ⁻¹ ≫ E.hom ≫ f₂^* τ ≫ E'.hom⁻¹`, an automorphism of
-the line bundle `f₁^* (E'.obj i₁)`, multiplies. -/
+/-- The unit cocycle by which a descent datum {lean}`E` differs from a descent datum {lean}`E'` with
+invertible objects, through isomorphisms {lean}`τ : ∀ i, E.obj i ≅ E'.obj i`: its value on $`f_1`,
+$`f_2` is the function by which the composite
+$`f_1^* \tau^{-1} \gg \operatorname{hom}_E \gg f_2^* \tau \gg \operatorname{hom}_{E'}^{-1}`, an
+automorphism of the line bundle $`f_1^*` applied to the object of {lean}`E'` at $`i_1`, multiplies.
+-/
 def ofIso : UnitCocycle f where
   val := ofIsoVal E E' τ hE'
   appTop_val Y' Y g i₁ i₂ f₁ f₂ h := by
@@ -392,8 +413,9 @@ def ofIso : UnitCocycle f where
     rw [DescentData.hom_comp_hom_assoc, DescentData.hom_comp_hom,
       E'.hom_congr (f₂ ≫ f i₂) (f₁ ≫ f i₁) f₃ f₁ _ _ h₁₂.symm]
 
-/-- The defining property of `ofIso`: multiplication by its value on `f₁`, `f₂` is the composite
-of `f₁^* τ⁻¹`, the gluing morphism of `E`, `f₂^* τ` and the inverse gluing morphism of `E'`. -/
+/-- The defining property of {name}`ofIso`: multiplication by its value on {lean}`f₁`, {lean}`f₂` is
+the composite of $`f_1^* \tau^{-1}`, the gluing morphism of {lean}`E`, $`f_2^* \tau` and the inverse
+gluing morphism of {lean}`E'`. -/
 lemma qcohSmul_ofIso_val ⦃Y : Scheme.{u}⦄ ⦃i₁ i₂ : ι⦄ (f₁ : Y ⟶ X i₁) (f₂ : Y ⟶ X i₂)
     (h : f₁ ≫ f i₁ = f₂ ≫ f i₂) :
     qcohSmul _ ((ofIso E E' τ hE').val f₁ f₂ h) =
@@ -402,8 +424,8 @@ lemma qcohSmul_ofIso_val ⦃Y : Scheme.{u}⦄ ⦃i₁ i₂ : ι⦄ (f₁ : Y ⟶
           E'.hom _ f₂ f₁ h.symm rfl :=
   qcohSmul_ofIsoVal E E' τ hE' f₁ f₂ h
 
-/-- A descent datum `E` is the twist of a descent datum `E'` with invertible objects by the unit
-cocycle `ofIso E E' τ hE'`, through the isomorphisms `τ`. -/
+/-- A descent datum {lean}`E` is the twist of a descent datum {lean}`E'` with invertible objects by
+the unit cocycle {lean}`ofIso E E' τ hE'`, through the isomorphisms {lean}`τ`. -/
 def isoTwistOfIso : E ≅ (ofIso E E' τ hE').twist E' :=
   DescentData.isoMk τ fun Y q i₁ i₂ f₁ f₂ hf₁ hf₂ ↦ by
     subst hf₁
@@ -421,8 +443,8 @@ end ofIso
 
 /-! ### Gluing -/
 
-/-- **Unit cocycles glue to line bundles.** For an fpqc covering family `f`, the twist of the
-trivial descent datum by a unit cocycle is the descent datum of an invertible sheaf on `S`. -/
+/-- *Unit cocycles glue to line bundles.* For an fpqc covering family {lean}`f`, the twist of the
+trivial descent datum by a unit cocycle is the descent datum of an invertible sheaf on {lean}`S`. -/
 theorem exists_isInvertible_iso_twist (c : UnitCocycle f)
     (hf : Sieve.ofArrows X f ∈ Scheme.fpqcTopology S) :
     ∃ M : QuasicoherentSheaf S, SheafOfModules.isInvertible S M.obj ∧
@@ -531,8 +553,8 @@ lemma smulToTwistHom_hom_hom
     ((c.smulToTwistHom D s hs).hom i).hom = globalSectionsSmul (D.obj i).obj (s i) :=
   congrArg InducedCategory.Hom.hom (c.smulToTwistHom_hom D s hs i)
 
-/-- The unit cocycle on an open cover with transition functions `g a b` on `U a ⊓ U b`, given
-`g a a = 1` and the cocycle identity on triple intersections. -/
+/-- The unit cocycle on an open cover with transition functions $`g(a, b)` on $`U a \sqcap U b`,
+given $`g(a, a) = 1` and the cocycle identity on triple intersections. -/
 def ofOpens (g : ∀ a b, Γ((U a ⊓ U b : S.Opens), ⊤)) (hg_self : ∀ a, g a a = 1)
     (hg_mul : ∀ a b d,
       (S.homOfLE (le_inf (inf_le_left.trans inf_le_left) (inf_le_left.trans inf_le_right) :

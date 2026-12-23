@@ -9,13 +9,16 @@ public import TauCeti.AlgebraicGeometry.BaseChangeSection
 public import TauCeti.CategoryTheory.Comma.Over.Pullback
 import TauCeti.CategoryTheory.Monoidal.Cartesian.Over.MonHom
 
+set_option doc.verso true
+
 /-!
 # Base change of a monoid scheme with the base as the first factor
 
-The monoid structure on `S' ×_S G` over `S'` is transported from the monoidal pullback functor
-through pullback symmetry. Its unit is the base change of the unit section of `G`. The morphisms
-`S'' ×_S G ⟶ S' ×_S G` induced by `S'' ⟶ S'` and the iterated base change
-`S'' ×_{S'} (S' ×_S G) ≅ S'' ×_S G` are compatible with the units and the multiplications.
+The monoid structure on $`S' \times_S G` over $`S'` is transported from the monoidal pullback
+functor through pullback symmetry. Its unit is the base change of the unit section of $`G`. The
+morphisms $`S'' \times_S G \longrightarrow S' \times_S G` induced by $`S'' \longrightarrow S'` and
+the iterated base change $`S'' \times_{S'} (S' \times_S G) \cong S'' \times_S G` are compatible with
+the units and the multiplications.
 -/
 
 public section
@@ -31,8 +34,8 @@ noncomputable section
 
 variable {S S' : Scheme.{u}} {G : Over S} [MonObj G] (g : S' ⟶ S)
 
-/-- The monoid structure on `S' ×_S G` over `S'`, with the base change of the unit
-section of `G` as its unit. -/
+/-- The monoid structure on $`S' \times_S G` over {lean}`S'`, with the base change of the unit
+section of {lean}`G` as its unit. -/
 abbrev baseChangeMonObj : MonObj (Over.mk (pullback.fst g G.hom)) :=
   letI := Functor.monObjObj (F := Over.pullback g) G
   let e : (Over.pullback g).obj G ≅ Over.mk (pullback.fst g G.hom) :=
@@ -67,26 +70,26 @@ abbrev baseChangeMonObj : MonObj (Over.mk (pullback.fst g G.hom)) :=
 
 attribute [local instance] baseChangeMonObj
 
-/-- The unit on `S' ×_S G` projects to the base morphism followed by the unit of `G`. -/
+/-- The unit on $`S' \times_S G` projects to the base morphism followed by the unit of {lean}`G`. -/
 @[reassoc (attr := simp)]
 theorem baseChangeMonObj_one_left_snd :
     η[Over.mk (pullback.fst g G.hom)].left ≫ pullback.snd g G.hom = g ≫ η[G].left :=
   baseChangeSection_snd G.hom η[G].left (η[G].w.trans Over.tensorUnit_hom) (Over.mk g)
 
-/-- The unit on `S' ×_S G` is a section of the projection to `S'`. -/
+/-- The unit on $`S' \times_S G` is a section of the projection to {lean}`S'`. -/
 @[reassoc (attr := simp)]
 theorem baseChangeMonObj_one_left_fst :
     η[Over.mk (pullback.fst g G.hom)].left ≫ pullback.fst g G.hom = 𝟙 S' :=
   baseChangeSection_fst G.hom η[G].left (η[G].w.trans Over.tensorUnit_hom) (Over.mk g)
 
-/-- The multiplication on `S' ×_S G` lies over `S'`. -/
+/-- The multiplication on $`S' \times_S G` lies over {lean}`S'`. -/
 @[reassoc (attr := simp)]
 theorem baseChangeMonObj_mul_left_fst :
     μ[Over.mk (pullback.fst g G.hom)].left ≫ pullback.fst g G.hom =
       pullback.fst (pullback.fst g G.hom) (pullback.fst g G.hom) ≫ pullback.fst g G.hom :=
   Over.w μ[Over.mk (pullback.fst g G.hom)]
 
-/-- The multiplication on `S' ×_S G` projects to the multiplication on `G`
+/-- The multiplication on $`S' \times_S G` projects to the multiplication on {lean}`G`
 applied to the projections of both inputs. -/
 @[reassoc (attr := simp)]
 theorem baseChangeMonObj_mul_left_snd :
@@ -110,7 +113,7 @@ theorem baseChangeMonObj_mul_left_snd :
       pullback.map, pullback.lift_snd, pullback.lift_snd_assoc, Over.mk_hom,
       Over.isoMk_inv_left, pullbackSymmetry_inv_comp_fst]
 
-/-- The point of `G` underlying a product of points of `S' ×_S G` is the product of the
+/-- The point of {lean}`G` underlying a product of points of $`S' \times_S G` is the product of the
 underlying points. -/
 @[simp]
 theorem baseChangePointToBase_mul {T : Over S'} (x y : T ⟶ Over.mk (pullback.fst g G.hom)) :
@@ -124,7 +127,7 @@ theorem baseChangePointToBase_mul {T : Over S'} (x y : T ⟶ Over.mk (pullback.f
   congr 1
   apply pullback.hom_ext <;> simp
 
-/-- The point of `G` underlying the unit point of `S' ×_S G` is the unit point. -/
+/-- The point of {lean}`G` underlying the unit point of $`S' \times_S G` is the unit point. -/
 @[simp]
 theorem baseChangePointToBase_one {T : Over S'} :
     baseChangePointToBase G.hom g (1 : T ⟶ Over.mk (pullback.fst g G.hom)) =
@@ -166,8 +169,8 @@ instance _root_.AlgebraicGeometry.Scheme.Hom.isMonHom_pullbackLeftHom {H : Over 
 
 variable {S'' : Scheme.{u}}
 
-/-- The morphism `S'' ×_S G ⟶ S' ×_S G` induced by `b : S'' ⟶ S'` carries the unit of
-`S'' ×_S G` to that of `S' ×_S G`. -/
+/-- The morphism $`S'' \times_S G \longrightarrow S' \times_S G` induced by
+$`b : S'' \longrightarrow S'` carries the unit of $`S'' \times_S G` to that of $`S' \times_S G`. -/
 @[reassoc]
 theorem baseChangeMonObj_one_left_comp_pullbackMap (b : S'' ⟶ S') :
     η[Over.mk (pullback.fst (b ≫ g) G.hom)].left ≫
@@ -175,8 +178,8 @@ theorem baseChangeMonObj_one_left_comp_pullbackMap (b : S'' ⟶ S') :
       b ≫ η[Over.mk (pullback.fst g G.hom)].left := by
   apply pullback.hom_ext <;> simp
 
-/-- The morphism `S'' ×_S G ⟶ S' ×_S G` induced by `b : S'' ⟶ S'` is compatible with the
-multiplications. -/
+/-- The morphism $`S'' \times_S G \longrightarrow S' \times_S G` induced by
+$`b : S'' \longrightarrow S'` is compatible with the multiplications. -/
 @[reassoc]
 theorem baseChangeMonObj_mul_left_comp_pullbackMap (b : S'' ⟶ S') :
     μ[Over.mk (pullback.fst (b ≫ g) G.hom)].left ≫
@@ -194,8 +197,8 @@ theorem baseChangeMonObj_mul_left_comp_pullbackMap (b : S'' ⟶ S') :
     congr 1
     apply pullback.hom_ext <;> simp
 
-/-- The iterated base change `S'' ×_{S'} (S' ×_S G) ≅ S'' ×_S G` carries the unit to the
-unit. -/
+/-- The iterated base change $`S'' \times_{S'} (S' \times_S G) \cong S'' \times_S G` carries the
+unit to the unit. -/
 @[reassoc]
 theorem baseChangeMonObj_one_left_comp_pullbackRightPullbackFstIso_hom (t : S'' ⟶ S') :
     η[Over.mk (pullback.fst t (Over.mk (pullback.fst g G.hom)).hom)].left ≫
@@ -210,8 +213,8 @@ theorem baseChangeMonObj_one_left_comp_pullbackRightPullbackFstIso_hom (t : S'' 
     rw [Category.assoc, pullbackRightPullbackFstIso_hom_snd, reassoc_of% h]
     simp
 
-/-- The iterated base change `S'' ×_{S'} (S' ×_S G) ≅ S'' ×_S G` is compatible with the
-multiplications. -/
+/-- The iterated base change $`S'' \times_{S'} (S' \times_S G) \cong S'' \times_S G` is compatible
+with the multiplications. -/
 @[reassoc]
 theorem baseChangeMonObj_mul_left_comp_pullbackRightPullbackFstIso_hom (t : S'' ⟶ S') :
     μ[Over.mk (pullback.fst t (Over.mk (pullback.fst g G.hom)).hom)].left ≫

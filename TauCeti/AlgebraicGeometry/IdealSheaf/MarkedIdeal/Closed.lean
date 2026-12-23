@@ -12,6 +12,9 @@ public import TauCeti.AlgebraicGeometry.IdealSheaf.MarkedIdeal.Basic
 import Mathlib.Topology.LocalAtTarget
 import TauCeti.AlgebraicGeometry.Morphisms.Smooth.StandardSmooth
 import TauCeti.RingTheory.Derivation.Order.Topology
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Zariski closedness of ideal sheaf cosupports
@@ -21,14 +24,17 @@ In particular, every cosupport is Zariski closed.
 
 ## Main results
 
-* `IdealSheafData.upperSemicontinuous_stalkOrder`: upper semicontinuity of stalk order,
-  including at the infinite threshold.
-* `IdealSheafData.isClosed_cosupport`: Zariski closedness of cosupport at every natural mark.
+* {forward (full := AlgebraicGeometry.Scheme.IdealSheafData.upperSemicontinuous_stalkOrder)}`IdealSheafData.upperSemicontinuous_stalkOrder`:
+  upper semicontinuity of stalk order, including at the infinite threshold.
+* {forward (full := AlgebraicGeometry.Scheme.IdealSheafData.isClosed_cosupport)}`IdealSheafData.isClosed_cosupport`:
+  Zariski closedness of cosupport at every natural mark.
 
 ## References
 
-* AxiomMath, *MMP*, `MMP/AlgebraicGeometry/Resolution/OrderUpperSemicontinuous.lean`,
-  `isClosed_setOf_le_multAt` at commit `53e5ba1a99cff54a19cae10b910942ef991710e2`.
+* AxiomMath, _MMP_,
+  [MMP/AlgebraicGeometry/Resolution/OrderUpperSemicontinuous.lean](https://github.com/AxiomMath/MMP/blob/53e5ba1a99cff54a19cae10b910942ef991710e2/MMP/AlgebraicGeometry/Resolution/OrderUpperSemicontinuous.lean),
+  the source's closedness lemma for multiplicity sublevel sets at commit
+  53e5ba1a99cff54a19cae10b910942ef991710e2.
 -/
 
 public section

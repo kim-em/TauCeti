@@ -7,31 +7,36 @@ module
 
 public import TauCeti.AlgebraicGeometry.IntersectionNumber.FieldTower
 public import TauCeti.AlgebraicGeometry.SpecialFiber.Weight
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Divisibility of intersection numbers by component weights
 
-Let `X` be a proper scheme over a local ring `R` with residue field `k`, and let `C` be the reduced
-closure of a point of the special fibre, with constant field `κ = H⁰(C, 𝒪_C)` and weight
-`w = [κ : k]` (`AlgebraicGeometry.Scheme.Hom.specialFiberWeight`). This file proves that `w`
-divides the intersection number `(a · C)_k` along any morphism `ι : C ⟶ Y`, as an application of
-`TauCeti.AlgebraicGeometry.LineBundleClass.finrank_cohomology_zero_trivial_dvd_intersectionNumber`.
+Let $`X` be a proper scheme over a local ring $`R` with residue field $`k`, and let $`C` be the
+reduced closure of a point of the special fibre, with constant field
+$`\kappa = H^0(C, \mathcal{O}_C)` and weight $`w = [\kappa : k]`
+({name}`AlgebraicGeometry.Scheme.Hom.specialFiberWeight`). This file proves that $`w` divides the
+intersection number $`(a \cdot C)_k` along any morphism $`\iota : C \longrightarrow Y`, as an
+application of
+{name}`TauCeti.AlgebraicGeometry.LineBundleClass.finrank_cohomology_zero_trivial_dvd_intersectionNumber`.
 
 The matrix corollary for the components of a regular model lives in
-`TauCeti.AlgebraicGeometry.IntersectionNumber.Weight.Matrix`.
+{module -checked}`TauCeti.AlgebraicGeometry.IntersectionNumber.Weight.Matrix`.
 
 ## Main declarations
 
-* `AlgebraicGeometry.Scheme.Hom.specialFiberWeight_dvd_intersectionNumber`: the weight of the
-  reduced closure of any point in the special fibre divides its intersection number with any line
-  bundle.
+* {forward}`AlgebraicGeometry.Scheme.Hom.specialFiberWeight_dvd_intersectionNumber`: the weight of
+  the reduced closure of any point in the special fibre divides its intersection number with any
+  line bundle.
 
 ## References
 
 * [The Stacks Project, Section 55.3](https://stacks.math.columbia.edu/tag/0C6Y) and
   [Section 55.9](https://stacks.math.columbia.edu/tag/0C5Y), for the numerical type of a regular
   model.
-* Q. Liu, *Algebraic Geometry and Arithmetic Curves*, Section 9.1.
+* Q. Liu, _Algebraic Geometry and Arithmetic Curves_, Section 9.1.
 -/
 
 public section
@@ -46,9 +51,10 @@ universe u
 
 namespace AlgebraicGeometry.Scheme.Hom
 
-/-- **The weight of a component divides any intersection number on it.** For a proper scheme `X`
-over a local ring `R` and a point `x` of the special fibre with reduced closure `C`, the weight
-`w = dim_k H⁰(C, 𝒪_C)` divides `(a · C)_k` along any morphism `ι : C ⟶ Y`. -/
+/-- *The weight of a component divides any intersection number on it.* For a proper scheme {lean}`X`
+over a local ring {lean}`R` and a point {lean}`x` of the special fibre with reduced closure $`C`,
+the weight $`w = \dim_k H^0(C, \mathcal{O}_C)` divides $`(a \cdot C)_k` along any morphism
+$`\iota : C \longrightarrow Y`. -/
 theorem specialFiberWeight_dvd_intersectionNumber {R : Type u} [CommRing R] [IsLocalRing R]
     {X : Scheme.{u}} (toBase : X ⟶ Spec (.of R)) [IsProper toBase] {x : X}
     (hx : toBase x = closedPoint R) {Y : Scheme.{u}}

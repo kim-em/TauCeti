@@ -12,39 +12,45 @@ import TauCeti.AlgebraicGeometry.EffectiveCartierDivisor.IsoLocus
 import TauCeti.AlgebraicGeometry.EffectiveCartierDivisor.Pullback
 import TauCeti.AlgebraicGeometry.EffectiveCartierDivisor.TensorProduct
 import TauCeti.AlgebraicGeometry.IdealSheaf.IsoLocus
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Exceptional curves away from the centre of a contraction
 
-Let `f : X ⟶ Y` be a morphism of schemes, for instance the contraction of an exceptional curve
-on a regular surface or on a regular model of a curve over a discrete valuation ring. Over its iso
-locus `f.isoLocus` the morphism `f` is an isomorphism, and its complement is the centre `f.centre`.
-A closed subscheme `E ⊆ X` whose image `f(E)` is closed and lies in the iso locus is carried
-isomorphically onto the closed subscheme of `Y` cut out by the pushforward ideal `E.map f`, and
-`E` is recovered as its inverse image: `(E.map f).comap f = E`
-(`TauCeti/AlgebraicGeometry/IdealSheaf/IsoLocus.lean`). Since `f` is an isomorphism near
-`f(E)`, the image is an effective Cartier divisor exactly when `E` is, and its conormal bundle
-pulls back to that of `E`. Hence the image of an exceptional curve of the first kind is again
-one.
+Let $`f : X \longrightarrow Y` be a morphism of schemes, for instance the contraction of an
+exceptional curve on a regular surface or on a regular model of a curve over a discrete valuation
+ring. Over its iso locus
+{name (scope := "TauCeti.AlgebraicGeometry.Morphisms.IsoLocus")}`AlgebraicGeometry.Scheme.Hom.isoLocus`
+of $`f` the morphism $`f` is an isomorphism, and its complement is the centre
+{name (scope := "TauCeti.AlgebraicGeometry.Morphisms.IsoLocus")}`AlgebraicGeometry.Scheme.Hom.centre`
+of $`f`. A closed subscheme $`E \subseteq X` whose image $`f(E)` is closed and lies in the iso locus
+is carried isomorphically onto the closed subscheme of $`Y` cut out by the pushforward ideal
+{name}`AlgebraicGeometry.Scheme.IdealSheafData.map` of $`E` along $`f`, and $`E` is recovered as its
+inverse image: $`\operatorname{comap}(\operatorname{map}(E, f), f) = E`
+({module}`TauCeti.AlgebraicGeometry.IdealSheaf.IsoLocus`). Since $`f` is an isomorphism near
+$`f(E)`, the image is an effective Cartier divisor exactly when $`E` is, and its conormal bundle
+pulls back to that of $`E`. Hence the image of an exceptional curve of the first kind is again one.
 
-For a universally closed `f` (such as a proper contraction) the hypotheses hold as soon as `E` is
-disjoint from the preimage `f⁻¹(f.centre)` of the centre, and distinct such curves keep disjoint
-images (`AlgebraicGeometry.Scheme.IdealSheafData.disjoint_support_map`). This is the step that
-allows contractions of exceptional curves to be iterated: when an exceptional curve `E₁` of a
-configuration of pairwise disjoint exceptional curves is contracted, the preimage of the centre is
-`E₁`, so the remaining curves descend to pairwise disjoint exceptional curves on the contracted
-scheme, which can be contracted in turn. On a regular model of a curve of positive genus over a
-discrete valuation ring, distinct exceptional curves are disjoint, and this is how all of them are
-contracted to reach the minimal model.
+For a universally closed $`f` (such as a proper contraction) the hypotheses hold as soon as $`E` is
+disjoint from the preimage $`f^{-1}(\operatorname{centre}(f))` of the centre, and distinct such
+curves keep disjoint images ({name}`AlgebraicGeometry.Scheme.IdealSheafData.disjoint_support_map`).
+This is the step that allows contractions of exceptional curves to be iterated: when an exceptional
+curve $`E_1` of a configuration of pairwise disjoint exceptional curves is contracted, the preimage
+of the centre is $`E_1`, so the remaining curves descend to pairwise disjoint exceptional curves on
+the contracted scheme, which can be contracted in turn. On a regular model of a curve of positive
+genus over a discrete valuation ring, distinct exceptional curves are disjoint, and this is how all
+of them are contracted to reach the minimal model.
 
 ## Main results
 
-* `IsExceptionalCurveOfFirstKind.map_of_image_subset_isoLocus`, in the namespace
-  `AlgebraicGeometry.Scheme.IdealSheafData`: the image of an exceptional curve of the first kind
-  with closed image in the iso locus is an exceptional curve of the first kind.
-* `AlgebraicGeometry.Scheme.IdealSheafData.IsExceptionalCurveOfFirstKind.map_of_disjoint_centre`:
-  the same for a universally closed morphism and a curve disjoint from the preimage of its
-  centre.
+* {forward (full := AlgebraicGeometry.Scheme.IdealSheafData.IsExceptionalCurveOfFirstKind.map_of_image_subset_isoLocus)}`IsExceptionalCurveOfFirstKind.map_of_image_subset_isoLocus`,
+  in the namespace {name}`AlgebraicGeometry.Scheme.IdealSheafData`: the image of an exceptional
+  curve of the first kind with closed image in the iso locus is an exceptional curve of the first
+  kind.
+* {forward}`AlgebraicGeometry.Scheme.IdealSheafData.IsExceptionalCurveOfFirstKind.map_of_disjoint_centre`:
+  the same for a universally closed morphism and a curve disjoint from the preimage of its centre.
 
 ## References
 
@@ -52,9 +58,12 @@ contracted to reach the minimal model.
   contraction of an exceptional curve, and
   [Lemmas 55.10.1 and 55.10.2](https://stacks.math.columbia.edu/tag/0C6B), the contraction of
   the disjoint exceptional curves of a regular model to its minimal model.
-* Adapted from `QPainleve/AlgebraicGeometry/IntersectionNumber/ExceptionalCurve/Disjoint.lean` of
+* Adapted from
+  [QPainleve/AlgebraicGeometry/IntersectionNumber/ExceptionalCurve/Disjoint.lean][Disjoint] of
   [QPainleve](https://github.com/q-painleve-lean/QPainleve/blob/fbf24d0498f093cb364f38006b99a5182db89c71/QPainleve/AlgebraicGeometry/IntersectionNumber/ExceptionalCurve/Disjoint.lean)
   (Apache-2.0).
+
+[Disjoint]: https://github.com/q-painleve-lean/QPainleve/blob/fbf24d0498f093cb364f38006b99a5182db89c71/QPainleve/AlgebraicGeometry/IntersectionNumber/ExceptionalCurve/Disjoint.lean
 -/
 
 public section
@@ -71,9 +80,10 @@ namespace IsExceptionalCurveOfFirstKind
 
 variable {E : X.IdealSheafData}
 
-/-- **Exceptional curves away from a contraction.** If `E` is an exceptional curve of the first
-kind on `X` and `f : X ⟶ Y` is an isomorphism near `f(E)`, that is, `f(E)` is closed and lies in
-the iso locus of `f`, then the image `E.map f` is an exceptional curve of the first kind on `Y`. -/
+/-- *Exceptional curves away from a contraction.* If {lean}`E` is an exceptional curve of the first
+kind on {lean}`X` and $`f : X \longrightarrow Y` is an isomorphism near $`f(E)`, that is, $`f(E)` is
+closed and lies in the iso locus of {lean}`f`, then the image {lean}`E.map f` is an exceptional
+curve of the first kind on {lean}`Y`. -/
 theorem map_of_image_subset_isoLocus (hE : E.IsExceptionalCurveOfFirstKind) (f : X ⟶ Y)
     (hclosed : IsClosed (f '' E.support)) (h : f '' E.support ⊆ f.isoLocus) :
     (E.map f).IsExceptionalCurveOfFirstKind := by
@@ -99,10 +109,10 @@ theorem map_of_image_subset_isoLocus (hE : E.IsExceptionalCurveOfFirstKind) (f :
   rw [Iso.trans_hom, Category.assoc, heJ, ← Category.assoc,
     ← LineBundleClass.intersectionNumber_pullback, LineBundleClass.pullback_inv, hclass, he]
 
-/-- **Exceptional curves disjoint from a contraction.** If `E` is an exceptional curve of the
-first kind on `X` and `f : X ⟶ Y` is universally closed, for instance proper, with `E` disjoint
-from the preimage of the centre of `f`, then the image `E.map f` is an exceptional curve of the
-first kind on `Y`. -/
+/-- *Exceptional curves disjoint from a contraction.* If {lean}`E` is an exceptional curve of the
+first kind on {lean}`X` and $`f : X \longrightarrow Y` is universally closed, for instance proper,
+with {lean}`E` disjoint from the preimage of the centre of {lean}`f`, then the image {lean}`E.map f`
+is an exceptional curve of the first kind on {lean}`Y`. -/
 theorem map_of_disjoint_centre (hE : E.IsExceptionalCurveOfFirstKind) (f : X ⟶ Y)
     [UniversallyClosed f] (hd : Disjoint (E.support : Set X) (f ⁻¹' f.centre)) :
     (E.map f).IsExceptionalCurveOfFirstKind :=

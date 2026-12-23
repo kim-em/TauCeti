@@ -13,6 +13,8 @@ import TauCeti.AlgebraicGeometry.LineBundle.LocalRing
 import TauCeti.AlgebraicGeometry.Morphisms.Affine.QuasiAffine
 import TauCeti.AlgebraicGeometry.Morphisms.Proper
 
+set_option doc.verso true
+
 /-!
 # Finiteness from an ample pullback
 
@@ -25,9 +27,9 @@ For a source proper over an affine scheme and a separated target, the same ample
 condition makes the morphism affine. Apply finiteness to the graph over the affine base.
 
 This is the geometric step that turns ampleness of the pullback along a multiplication map of an
-abelian variety into finiteness. See [Stacks Project, Tag 0BFG](https://stacks.math.columbia.edu/tag/0BFG)
-for that application and [Tag 02LS](https://stacks.math.columbia.edu/tag/02LS) for the proper
-finite-fibre criterion.
+abelian variety into finiteness. See [Stacks Project, Tag
+0BFG](https://stacks.math.columbia.edu/tag/0BFG) for that application and [Tag
+02LS](https://stacks.math.columbia.edu/tag/02LS) for the proper finite-fibre criterion.
 -/
 
 public section

@@ -11,35 +11,39 @@ public import TauCeti.AlgebraicGeometry.AffineScheme.QuasiAffineChart
 import TauCeti.AlgebraicGeometry.Gluing.Pushout
 import TauCeti.AlgebraicGeometry.Gluing.Separated
 import TauCeti.AlgebraicGeometry.Morphisms.Affine.TargetLocal
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Absolute Noetherian approximation
 
-Every quasi-compact quasi-separated scheme `X` is the limit of a cofiltered diagram, with affine
-transition maps, of Noetherian schemes of finite presentation over `ℤ`
-(`AlgebraicGeometry.Scheme.exists_isLimit_noetherian`). This generalizes the affine case
-`AlgebraicGeometry.Scheme.exists_isLimit_noetherian_of_isAffine`.
+Every quasi-compact quasi-separated scheme $`X` is the limit of a cofiltered diagram, with affine
+transition maps, of Noetherian schemes of finite presentation over $`\mathbb{Z}`
+({forward}`AlgebraicGeometry.Scheme.exists_isLimit_noetherian`). This generalizes the affine case
+{name}`AlgebraicGeometry.Scheme.exists_isLimit_noetherian_of_isAffine`.
 
-The proof first shows that `X` admits an affine morphism to a Noetherian scheme of finite type
-over `ℤ` (`AlgebraicGeometry.Scheme.exists_isAffineHom_isNoetherian`), by induction on the number
-of affine opens covering `X`. A scheme affine over a Noetherian scheme of finite type over `ℤ` is
-such a limit by `AlgebraicGeometry.Scheme.Hom.exists_isLimit_noetherian_of_isAffineHom`.
+The proof first shows that $`X` admits an affine morphism to a Noetherian scheme of finite type over
+$`\mathbb{Z}` ({forward}`AlgebraicGeometry.Scheme.exists_isAffineHom_isNoetherian`), by induction on
+the number of affine opens covering $`X`. A scheme affine over a Noetherian scheme of finite type
+over $`\mathbb{Z}` is such a limit by
+{name}`AlgebraicGeometry.Scheme.Hom.exists_isLimit_noetherian_of_isAffineHom`.
 
-For the inductive step, let `X` be
-glued from `V` and an affine `U` along a quasi-compact open `W`, with `V` affine over a Noetherian
-scheme of finite type over `ℤ`. Writing `V` as a limit of finite-type stages, `W` is the inverse
-image of a quasi-affine open `O` of some stage `V'`, and finitely many basic opens of `U` covering
-`W` come from functions on `O`. Then `O` is an open of `Spec A` for a ring `A` of finite type over
-`ℤ` through which `U` maps
-(`AlgebraicGeometry.Scheme.Hom.exists_isPullback_isOpenImmersion_of_isQuasiAffine`), and gluing
-`V'` and `Spec A` along `O` gives a Noetherian scheme of finite type over `ℤ` to which `X` maps by
-an affine morphism.
+For the inductive step, let $`X` be glued from $`V` and an affine $`U` along a quasi-compact open
+$`W`, with $`V` affine over a Noetherian scheme of finite type over $`\mathbb{Z}`. Writing $`V` as a
+limit of finite-type stages, $`W` is the inverse image of a quasi-affine open $`O` of some stage
+$`V'`, and finitely many basic opens of $`U` covering $`W` come from functions on $`O`. Then $`O` is
+an open of $`\operatorname{Spec} A` for a ring $`A` of finite type over $`\mathbb{Z}` through which
+$`U` maps ({name}`AlgebraicGeometry.Scheme.Hom.exists_isPullback_isOpenImmersion_of_isQuasiAffine`),
+and gluing $`V'` and $`\operatorname{Spec} A` along $`O` gives a Noetherian scheme of finite type
+over $`\mathbb{Z}` to which $`X` maps by an affine morphism.
 
 ## Main results
 
-* `AlgebraicGeometry.Scheme.exists_isAffineHom_isNoetherian`: a quasi-compact quasi-separated
-  scheme is affine over a Noetherian scheme of finite type over `ℤ`.
-* `AlgebraicGeometry.Scheme.exists_isLimit_noetherian`: **absolute Noetherian approximation**.
+* {forward}`AlgebraicGeometry.Scheme.exists_isAffineHom_isNoetherian`: a quasi-compact
+  quasi-separated scheme is affine over a Noetherian scheme of finite type over $`\mathbb{Z}`.
+* {forward}`AlgebraicGeometry.Scheme.exists_isLimit_noetherian`: *absolute Noetherian
+  approximation*.
 
 ## References
 
@@ -56,11 +60,12 @@ universe u
 
 namespace AlgebraicGeometry
 
-/-- Let `V` be affine over a Noetherian scheme of finite type over `ℤ`, `W ⊆ V` a quasi-affine
-open and `s` a finite family of functions on `W` whose basic opens cover `W`. Then `V` maps by an
-affine morphism to a Noetherian scheme `V'` of finite type over `ℤ` such that `W` is the inverse
-image of a quasi-affine open `O ⊆ V'` and the `s l` are pullbacks of functions on `O` whose basic
-opens cover `O`. -/
+/-- Let {lean}`V` be affine over a Noetherian scheme of finite type over $`\mathbb{Z}`,
+$`W \subseteq V` a quasi-affine open and {lean}`s` a finite family of functions on {lean}`W` whose
+basic opens cover {lean}`W`. Then {lean}`V` maps by an affine morphism to a Noetherian scheme $`V'`
+of finite type over $`\mathbb{Z}` such that {lean}`W` is the inverse image of a quasi-affine open
+$`O \subseteq V'` and the $`s(l)` are pullbacks of functions on $`O` whose basic opens cover $`O`.
+-/
 private theorem exists_isPullback_opens_of_isQuasiAffine {W V V₀ : Scheme.{u}} (iV : W ⟶ V)
     [IsOpenImmersion iV] [W.IsQuasiAffine] (g : V ⟶ V₀) [IsAffineHom g] [IsNoetherian V₀]
     [LocallyOfFiniteType (terminal.from V₀)]
@@ -111,11 +116,11 @@ private theorem exists_isPullback_opens_of_isQuasiAffine {W V V₀ : Scheme.{u}}
   · rw [Scheme.Opens.opensRange_ι, ← hW₁, ← Scheme.Hom.comp_preimage]
     exact congrArg (· ⁻¹ᵁ W₁) (c.w k.hom)
 
-/-- **Adding an affine open.** Let `V` and an affine scheme `U` be glued along a quasi-compact
-open `W`. If `V` is affine over a Noetherian scheme of finite type over `ℤ`, then so is the glued
-scheme. This is the inductive step of absolute Noetherian approximation; once that is proved,
-the hypothesis on `V` can be weakened to quasi-compactness and quasi-separatedness.
-Stacks, Lemma 32.5.3 (07RN). -/
+/-- *Adding an affine open.* Let {lean}`V` and an affine scheme {lean}`U` be glued along a
+quasi-compact open {lean}`W`. If {lean}`V` is affine over a Noetherian scheme of finite type over
+$`\mathbb{Z}`, then so is the glued scheme. This is the inductive step of absolute Noetherian
+approximation; once that is proved, the hypothesis on {lean}`V` can be weakened to quasi-compactness
+and quasi-separatedness. Stacks, Lemma 32.5.3 (07RN). -/
 private theorem exists_isAffineHom_pushout_isNoetherian {W V U V₀ : Scheme.{u}} (iV : W ⟶ V)
     (iU : W ⟶ U) [IsOpenImmersion iV] [IsOpenImmersion iU] [IsAffine U] [CompactSpace W]
     (g : V ⟶ V₀) [IsAffineHom g] [IsNoetherian V₀] [LocallyOfFiniteType (terminal.from V₀)] :
@@ -163,7 +168,8 @@ private theorem exists_isAffineHom_pushout_isNoetherian {W V U V₀ : Scheme.{u}
     infer_instance
 
 /-- A quasi-compact quasi-separated scheme admits an affine morphism to a Noetherian scheme of
-finite type over `ℤ`. Compare Stacks, Lemma 32.5.3 (07RN), and Thomason–Trobaugh, Theorem C.9. -/
+finite type over $`\mathbb{Z}`. Compare Stacks, Lemma 32.5.3 (07RN), and Thomason–Trobaugh, Theorem
+C.9. -/
 theorem Scheme.exists_isAffineHom_isNoetherian (X : Scheme.{u}) [CompactSpace X]
     [QuasiSeparatedSpace X] :
     ∃ (X₀ : Scheme.{u}) (f : X ⟶ X₀), IsAffineHom f ∧ IsNoetherian X₀ ∧
@@ -191,9 +197,9 @@ theorem Scheme.exists_isAffineHom_isNoetherian (X : Scheme.{u}) [CompactSpace X]
         (Scheme.Opens.opensRange_ι _).symm))
     exact ⟨T, e.inv ≫ f, inferInstance, inferInstance, inferInstance⟩
 
-/-- **Absolute Noetherian approximation.** Every quasi-compact quasi-separated scheme `X` is the
+/-- *Absolute Noetherian approximation.* Every quasi-compact quasi-separated scheme {lean}`X` is the
 limit of a cofiltered diagram, with affine transition maps, of Noetherian schemes of finite
-presentation over `ℤ`. Stacks, Proposition 32.5.4 (01ZA). -/
+presentation over $`\mathbb{Z}`. Stacks, Proposition 32.5.4 (01ZA). -/
 @[stacks 01ZA]
 theorem Scheme.exists_isLimit_noetherian (X : Scheme.{u}) [CompactSpace X]
     [QuasiSeparatedSpace X] :

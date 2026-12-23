@@ -8,16 +8,19 @@ module
 public import TauCeti.AlgebraicGeometry.LineBundle.Cocycle.BaseChange
 import TauCeti.CategoryTheory.Sites.Over.Pullback
 
+set_option doc.verso true
+
 /-!
 # Descent of line bundles trivialized on a base changed cover
 
-Suppose `X ⟶ S` preserves global functions after every base change through `T`. A line bundle on
-`T ×[S] X` that is trivialized over the pullback of an fpqc cover of `T` comes from `T`.
-The transition functions of the line bundle give a unit cocycle on the pulled back family.
-The cocycle descends to the original family and glues to the desired line bundle on `T`.
+Suppose $`X \longrightarrow S` preserves global functions after every base change through $`T`. A
+line bundle on $`T \times[S] X` that is trivialized over the pullback of an fpqc cover of $`T` comes
+from $`T`. The transition functions of the line bundle give a unit cocycle on the pulled back
+family. The cocycle descends to the original family and glues to the desired line bundle on $`T`.
 
-The argument adapts the Jacobian formalization's `AlgebraicGeometry.DescentCocycle.ofBaseChange`
-and `AlgebraicGeometry.DescentCocycle.pull_ofBaseChange`.
+The argument adapts the Jacobian formalization's
+{name (scope := "TauCeti.AlgebraicGeometry.LineBundle.Cocycle.BaseChange")}`AlgebraicGeometry.DescentCocycle.ofBaseChange`
+and lemma on pulling back that base-change descent cocycle.
 -/
 
 public noncomputable section
@@ -59,8 +62,9 @@ private def pullbackTwistIso
     (fun i ↦ (Over.isPullback_pullback_map_left f (g i)).w.symm)
     (ofBaseChange f g c hf) c hc eN
 
-/-- If `f` preserves global functions after every base change through `T`, a quasi-coherent
-sheaf trivial on the pullback of an fpqc cover of `T` descends to a line bundle on `T`. -/
+/-- If {lean}`f` preserves global functions after every base change through {lean}`T`, a
+quasi-coherent sheaf trivial on the pullback of an fpqc cover of {lean}`T` descends to a line bundle
+on {lean}`T`. -/
 theorem exists_pullback_iso_of_locally_trivial
     (hf : ∀ {Y : Scheme.{u}} (p : Y ⟶ T.left),
       Function.Bijective (pullback.fst (p ≫ T.hom) f).appTop)

@@ -10,6 +10,8 @@ public import TauCeti.AlgebraicGeometry.Modules.Pullback.Basic
 
 import TauCeti.AlgebraicGeometry.Modules.FittingIdeal.Pullback
 
+set_option doc.verso true
+
 /-!
 # Pullback of image ideal sheaves
 
@@ -18,7 +20,8 @@ arbitrary pullback. This is base change for the zeroth Fitting ideal of its coke
 
 ## References
 
-* Adapted from [QPainleve](https://github.com/q-painleve-lean/QPainleve/blob/fbf24d0498f093cb364f38006b99a5182db89c71/QPainleve/AlgebraicGeometry/IdealSheaf/Image/Pullback.lean)
+* Adapted from
+  [QPainleve](https://github.com/q-painleve-lean/QPainleve/blob/fbf24d0498f093cb364f38006b99a5182db89c71/QPainleve/AlgebraicGeometry/IdealSheaf/Image/Pullback.lean)
   (Apache-2.0).
 * The Stacks Project, Section 31.9 (Tag 0C3C), and Tag 07ZA (base change of Fitting ideals).
 -/

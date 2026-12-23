@@ -9,57 +9,67 @@ public import Mathlib.AlgebraicGeometry.IdealSheaf.Functorial
 public import Mathlib.AlgebraicGeometry.IdealSheaf.Subscheme
 public import Mathlib.AlgebraicGeometry.Morphisms.Immersion
 import Mathlib.AlgebraicGeometry.Morphisms.ClosedImmersion
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The reduced induced closed subscheme
 
-For a closed subset `Z` of a scheme `X`, Mathlib's vanishing ideal sheaf
-`Scheme.IdealSheafData.vanishingIdeal Z` cuts out the reduced induced closed subscheme structure
-on `Z`. On an affine open `U` its ideal is the vanishing ideal of a set of primes of `Γ(X, U)`,
-hence radical, so this closed subscheme is reduced. When `Z` is irreducible it is therefore an
-integral scheme, and its generic point is the generic point of `Z`. In particular, the closure of
-a point `η`, with its reduced induced structure, is an integral scheme whose generic point maps
-to `η`.
+For a closed subset $`Z` of a scheme $`X`, Mathlib's vanishing ideal sheaf
+{forward_lean (ns := AlgebraicGeometry.Scheme.IdealSheafData)}`Scheme.IdealSheafData.vanishingIdeal Z`
+cuts out the reduced induced closed subscheme structure on $`Z`. On an affine open $`U` its ideal is
+the vanishing ideal of a set of primes of $`\Gamma(X, U)`, hence radical, so this closed subscheme
+is reduced. When $`Z` is irreducible it is therefore an integral scheme, and its generic point is
+the generic point of $`Z`. In particular, the closure of a point $`\eta`, with its reduced induced
+structure, is an integral scheme whose generic point maps to $`\eta`.
 
-These facts let a prime divisor `closure {η}` be used as an integral curve on a surface, for
-instance an irreducible component of the special fibre of a regular model of a curve over a
-discrete valuation ring.
+These facts let a prime divisor $`\operatorname{closure}(\{\eta\})` be used as an integral curve on
+a surface, for instance an irreducible component of the special fibre of a regular model of a curve
+over a discrete valuation ring.
 
 ## Main results
 
-* `Scheme.IdealSheafData.isReduced_subscheme_vanishingIdeal`: the reduced induced closed
-  subscheme is reduced.
-* `Scheme.IdealSheafData.isIntegral_subscheme_vanishingIdeal`: on an irreducible closed subset it
-  is integral.
-* `Scheme.IdealSheafData.subschemeι_genericPoint_vanishingIdeal_closure_singleton`: the generic
-  point of the reduced closure of `η` maps to `η`.
-* `Scheme.IdealSheafData.mem_range_subschemeι_vanishingIdeal_compl_iff`: the reduced closed
-  complement of an open `V` consists of the points outside `V`.
-* `Scheme.IdealSheafData.mem_range_subschemeι_vanishingIdeal_opensRange_compl_iff`: the reduced
-  closed complement of the range of an open immersion consists of the points outside that range.
-* `Scheme.Hom.sdiffι`: for a morphism `f : Z ⟶ X` and an open `W` of `X`, the reduced closed
-  subscheme of `Z` on the complement of `f ⁻¹ᵁ W`, mapped to `X` by `f`; its image is
-  `Set.range f \ W` (`Scheme.Hom.range_sdiffι`), and it is an immersion when `f` is.
-* `Scheme.IdealSheafData.vanishingIdeal_le_ker_of_range_subset`: a morphism from a reduced scheme
-  with image in `Z` kills the vanishing ideal of `Z`, so it factors through the reduced induced
-  closed subscheme.
-* `Scheme.IdealSheafData.vanishingIdeal_le_map_vanishingIdeal`: a morphism mapping `Z` into a
-  closed subset `W` restricts to a morphism of the reduced induced closed subschemes.
-* `Scheme.Hom.ker_eq_vanishingIdeal_closure_range`: the kernel of a morphism from a reduced
-  scheme is the vanishing ideal of the closure of its image, so its scheme-theoretic image is the
-  reduced induced closed subscheme on that closure.
-* `Scheme.IdealSheafData.existsUnique_comp_subschemeι_vanishingIdeal_iff`: universal property of
-  the reduced induced closed subscheme on `Z` for morphisms from reduced schemes.
-* `Scheme.Hom.isIso_lift_subschemeι_vanishingIdeal`: a reduced closed subscheme
-  with image `Z` is isomorphic to the reduced induced closed subscheme on `Z`.
-* `Scheme.IdealSheafData.comap_vanishingIdeal_of_isOpenImmersion`,
-  `Scheme.IdealSheafData.comap_vanishingIdeal_closure_singleton_eq_top_of_notMem_range`, and
-  `Scheme.IdealSheafData.comap_vanishingIdeal_closure_singleton_apply`: pullback of vanishing
-  ideals along an open immersion.
+* {forward (full := AlgebraicGeometry.Scheme.IdealSheafData.isReduced_subscheme_vanishingIdeal)}`Scheme.IdealSheafData.isReduced_subscheme_vanishingIdeal`:
+  the reduced induced closed subscheme is reduced.
+* {forward (full := AlgebraicGeometry.Scheme.IdealSheafData.isIntegral_subscheme_vanishingIdeal)}`Scheme.IdealSheafData.isIntegral_subscheme_vanishingIdeal`:
+  on an irreducible closed subset it is integral.
+* {forward (full := AlgebraicGeometry.Scheme.IdealSheafData.subschemeι_genericPoint_vanishingIdeal_closure_singleton)}`Scheme.IdealSheafData.subschemeι_genericPoint_vanishingIdeal_closure_singleton`:
+  the generic point of the reduced closure of $`\eta` maps to $`\eta`.
+* {forward (full := AlgebraicGeometry.Scheme.IdealSheafData.mem_range_subschemeι_vanishingIdeal_compl_iff)}`Scheme.IdealSheafData.mem_range_subschemeι_vanishingIdeal_compl_iff`:
+  the reduced closed complement of an open $`V` consists of the points outside $`V`.
+* {forward (full := AlgebraicGeometry.Scheme.IdealSheafData.mem_range_subschemeι_vanishingIdeal_opensRange_compl_iff)}`Scheme.IdealSheafData.mem_range_subschemeι_vanishingIdeal_opensRange_compl_iff`:
+  the reduced closed complement of the range of an open immersion consists of the points outside
+  that range.
+* {forward (full := AlgebraicGeometry.Scheme.Hom.sdiffι)}`Scheme.Hom.sdiffι`: for a morphism
+  $`f : Z \longrightarrow X` and an open $`W` of $`X`, the reduced closed subscheme of $`Z` on the
+  complement of $`f^{-1}(W)`, mapped to $`X` by $`f`; its image is {forward_lean}`Set.range f \ W`
+  ({forward (full := AlgebraicGeometry.Scheme.Hom.range_sdiffι)}`Scheme.Hom.range_sdiffι`), and it
+  is an immersion when $`f` is.
+* {forward (full := AlgebraicGeometry.Scheme.IdealSheafData.vanishingIdeal_le_ker_of_range_subset)}`Scheme.IdealSheafData.vanishingIdeal_le_ker_of_range_subset`:
+  a morphism from a reduced scheme with image in $`Z` kills the vanishing ideal of $`Z`, so it
+  factors through the reduced induced closed subscheme.
+* {forward (full := AlgebraicGeometry.Scheme.IdealSheafData.vanishingIdeal_le_map_vanishingIdeal)}`Scheme.IdealSheafData.vanishingIdeal_le_map_vanishingIdeal`:
+  a morphism mapping $`Z` into a closed subset $`W` restricts to a morphism of the reduced induced
+  closed subschemes.
+* {forward (full := AlgebraicGeometry.Scheme.Hom.ker_eq_vanishingIdeal_closure_range)}`Scheme.Hom.ker_eq_vanishingIdeal_closure_range`:
+  the kernel of a morphism from a reduced scheme is the vanishing ideal of the closure of its image,
+  so its scheme-theoretic image is the reduced induced closed subscheme on that closure.
+* {forward (full := AlgebraicGeometry.Scheme.IdealSheafData.existsUnique_comp_subschemeι_vanishingIdeal_iff)}`Scheme.IdealSheafData.existsUnique_comp_subschemeι_vanishingIdeal_iff`:
+  universal property of the reduced induced closed subscheme on $`Z` for morphisms from reduced
+  schemes.
+* {forward (full := AlgebraicGeometry.Scheme.Hom.isIso_lift_subschemeι_vanishingIdeal)}`Scheme.Hom.isIso_lift_subschemeι_vanishingIdeal`:
+  a reduced closed subscheme with image $`Z` is isomorphic to the reduced induced closed subscheme
+  on $`Z`.
+* {forward (full := AlgebraicGeometry.Scheme.IdealSheafData.comap_vanishingIdeal_of_isOpenImmersion)}`Scheme.IdealSheafData.comap_vanishingIdeal_of_isOpenImmersion`,
+  {forward (full := AlgebraicGeometry.Scheme.IdealSheafData.comap_vanishingIdeal_closure_singleton_eq_top_of_notMem_range)}`Scheme.IdealSheafData.comap_vanishingIdeal_closure_singleton_eq_top_of_notMem_range`,
+  and
+  {forward (full := AlgebraicGeometry.Scheme.IdealSheafData.comap_vanishingIdeal_closure_singleton_apply)}`Scheme.IdealSheafData.comap_vanishingIdeal_closure_singleton_apply`:
+  pullback of vanishing ideals along an open immersion.
 
 ## References
 
-* R. Hartshorne, *Algebraic Geometry*, GTM 52, Springer, 1977, Example II.3.2.6: the reduced
+* R. Hartshorne, _Algebraic Geometry_, GTM 52, Springer, 1977, Example II.3.2.6: the reduced
   induced closed subscheme structure.
 -/
 
@@ -143,8 +153,8 @@ instance isIntegral_subscheme_vanishingIdeal_closure_singleton (η : X) :
     IsIntegral (vanishingIdeal ⟨closure {η}, isClosed_closure⟩).subscheme :=
   isIntegral_subscheme_vanishingIdeal isIrreducible_singleton.closure
 
-/-- The generic point of the closure of a point `η`, with its reduced induced closed subscheme
-structure, maps to `η`. -/
+/-- The generic point of the closure of a point {lean}`η`, with its reduced induced closed subscheme
+structure, maps to {lean}`η`. -/
 @[simp]
 theorem subschemeι_genericPoint_vanishingIdeal_closure_singleton (η : X) :
     (vanishingIdeal ⟨closure {η}, isClosed_closure⟩).subschemeι
@@ -155,24 +165,25 @@ theorem subschemeι_genericPoint_vanishingIdeal_closure_singleton (η : X) :
     closure_closure] at h
   exact h.eq isGenericPoint_closure
 
-/-- A point of `X` lies in the reduced closed complement of an open `V` if and only if it lies
-outside `V`. -/
+/-- A point of {lean}`X` lies in the reduced closed complement of an open {lean}`V` if and only if
+it lies outside {lean}`V`. -/
 theorem mem_range_subschemeι_vanishingIdeal_compl_iff (V : X.Opens) (x : X) :
     x ∈ Set.range (vanishingIdeal V.compl).subschemeι ↔ x ∉ V := by
   rw [range_subschemeι, coe_support_vanishingIdeal]
   simp
 
-/-- A point of `X` lies in the reduced closed complement of the range of an open immersion `j` if
-and only if it lies outside the range of `j`. -/
+/-- A point of {lean}`X` lies in the reduced closed complement of the range of an open immersion
+{lean}`j` if and only if it lies outside the range of {lean}`j`. -/
 theorem mem_range_subschemeι_vanishingIdeal_opensRange_compl_iff {Y : Scheme.{u}} (j : Y ⟶ X)
     [IsOpenImmersion j] (x : X) :
     x ∈ Set.range (vanishingIdeal j.opensRange.compl).subschemeι ↔ x ∉ Set.range j := by
   rw [mem_range_subschemeι_vanishingIdeal_compl_iff, Scheme.Hom.mem_opensRange, Set.mem_range]
 
-/-- A morphism `f` from a reduced scheme whose image lies in a closed subset `Z` kills the
-vanishing ideal of `Z`, so it factors through the reduced induced closed subscheme on `Z`
-(`IsClosedImmersion.lift` along `subschemeι`): a section vanishing on `Z` pulls back to a section
-with empty nonvanishing locus, which is zero on a reduced scheme. -/
+/-- A morphism {lean}`f` from a reduced scheme whose image lies in a closed subset {lean}`Z` kills
+the vanishing ideal of {lean}`Z`, so it factors through the reduced induced closed subscheme on
+{lean}`Z` ({name}`IsClosedImmersion.lift` along {name}`subschemeι`): a section vanishing on
+{lean}`Z` pulls back to a section with empty nonvanishing locus, which is zero on a reduced scheme.
+-/
 theorem vanishingIdeal_le_ker_of_range_subset {Y : Scheme.{u}} [IsReduced Y] (f : Y ⟶ X)
     {Z : Closeds X} (h : Set.range f ⊆ Z) : vanishingIdeal Z ≤ f.ker := by
   refine le_ofIdeals_iff.mpr fun U s hs ↦ RingHom.mem_ker.mpr (eq_zero_of_basicOpen_eq_bot _ ?_)
@@ -184,9 +195,10 @@ theorem vanishingIdeal_le_ker_of_range_subset {Y : Scheme.{u}} [IsReduced Y] (f 
       exact h ⟨y, rfl⟩
   exact (X.mem_zeroLocus_iff _ _).mp hZ s hs hy
 
-/-- If a morphism `f : Y ⟶ X` maps a closed subset `Z` of `Y` into a closed subset `W` of `X`,
-then the vanishing ideal of `W` is contained in the pushforward along `f` of the vanishing ideal of
-`Z`, so `f` restricts to a morphism `subschemeMap` of the reduced induced closed subschemes. -/
+/-- If a morphism $`f : Y \longrightarrow X` maps a closed subset {lean}`Z` of {lean}`Y` into a
+closed subset {lean}`W` of {lean}`X`, then the vanishing ideal of {lean}`W` is contained in the
+pushforward along {lean}`f` of the vanishing ideal of {lean}`Z`, so {lean}`f` restricts to a
+morphism {name}`subschemeMap` of the reduced induced closed subschemes. -/
 theorem vanishingIdeal_le_map_vanishingIdeal {Y : Scheme.{u}} (f : Y ⟶ X) {Z : Closeds Y}
     {W : Closeds X} (h : Set.MapsTo f Z W) : vanishingIdeal W ≤ (vanishingIdeal Z).map f := by
   rw [map_vanishingIdeal]
@@ -204,9 +216,9 @@ theorem _root_.AlgebraicGeometry.Scheme.Hom.ker_eq_vanishingIdeal_closure_range 
     _ = vanishingIdeal (.closure (f '' (⊤ : Closeds Y))) := map_vanishingIdeal f ⊤
     _ = vanishingIdeal (.closure (Set.range f)) := by rw [Closeds.coe_top, Set.image_univ]
 
-/-- A morphism `f : Y ⟶ X` from a reduced scheme factors uniquely through the reduced induced
-closed subscheme `(vanishingIdeal Z).subschemeι` on a closed subset `Z` if and only if its
-set-theoretic image lies in `Z`. -/
+/-- A morphism $`f : Y \longrightarrow X` from a reduced scheme factors uniquely through the reduced
+induced closed subscheme {lean}`(vanishingIdeal Z).subschemeι` on a closed subset {lean}`Z` if and
+only if its set-theoretic image lies in {lean}`Z`. -/
 theorem existsUnique_comp_subschemeι_vanishingIdeal_iff {Y : Scheme.{u}} [IsReduced Y]
     (f : Y ⟶ X) (Z : Closeds X) :
     (∃! g : Y ⟶ (vanishingIdeal Z).subscheme, g ≫ (vanishingIdeal Z).subschemeι = f) ↔
@@ -222,9 +234,9 @@ theorem existsUnique_comp_subschemeι_vanishingIdeal_iff {Y : Scheme.{u}} [IsRed
       IsClosedImmersion.lift_fac _ _ _, fun g hg ↦ ?_⟩
     rw [← cancel_mono (vanishingIdeal Z).subschemeι, hg, IsClosedImmersion.lift_fac]
 
-/-- A closed immersion from a reduced scheme with image `Z` identifies its source with the
-reduced induced closed subscheme on `Z`. The canonical lift commutes with the inclusions by
-`IsClosedImmersion.lift_fac`. -/
+/-- A closed immersion from a reduced scheme with image {lean}`Z` identifies its source with the
+reduced induced closed subscheme on {lean}`Z`. The canonical lift commutes with the inclusions by
+{name}`IsClosedImmersion.lift_fac`. -/
 theorem _root_.AlgebraicGeometry.Scheme.Hom.isIso_lift_subschemeι_vanishingIdeal
     {Y : Scheme.{u}} [IsReduced Y] (f : Y ⟶ X)
     [IsClosedImmersion f] {Z : Closeds X} (h : Set.range f = Z) :
@@ -245,22 +257,25 @@ theorem _root_.AlgebraicGeometry.Scheme.Hom.isIso_lift_subschemeι_vanishingIdea
     rw [← Scheme.Hom.comp_apply, he, subschemeι_apply, hz]
   exact isIso_of_isClosedImmersion_of_surjective e
 
-/-- The reduction `X.nilradical.subscheme` of a scheme is reduced. -/
+/-- The reduction {lean}`X.nilradical.subscheme` of a scheme is reduced. -/
 instance _root_.AlgebraicGeometry.Scheme.isReduced_subscheme_nilradical (X : Scheme.{u}) :
     IsReduced X.nilradical.subscheme := by
   rw [← vanishingIdeal_top]
   infer_instance
 
-/-- A morphism from a reduced scheme kills the nilradical of its target, so it factors
-through the reduction `X.nilradical.subscheme` (`IsClosedImmersion.lift` along `subschemeι`). -/
+/-- A morphism from a reduced scheme kills the nilradical of its target, so it factors through the
+reduction {lean}`X.nilradical.subscheme` ({name}`IsClosedImmersion.lift` along {name}`subschemeι`).
+-/
 theorem _root_.AlgebraicGeometry.Scheme.Hom.nilradical_le_ker {Y : Scheme.{u}} [IsReduced Y]
     (f : Y ⟶ X) : X.nilradical ≤ f.ker := by
   rw [← vanishingIdeal_top]
   exact vanishingIdeal_le_ker_of_range_subset f (by simp)
 
-/-- Over an affine open `i : Spec A ⟶ X`, a lift `j` of `Spec (A ⧸ nilradical A) ⟶ Spec A ⟶ X`
-to the reduction `X.nilradical.subscheme` is an open immersion: it identifies
-`Spec (A ⧸ nilradical A)` with the pullback of `i` along `X.nilradical.subschemeι`. -/
+/-- Over an affine open {lean}`i : Spec A ⟶ X`, a lift {lean}`j` of
+$`\operatorname{Spec}(A / \operatorname{nilradical}(A)) \longrightarrow \operatorname{Spec} A \longrightarrow X`
+to the reduction {lean}`X.nilradical.subscheme` is an open immersion: it identifies
+$`\operatorname{Spec}(A / \operatorname{nilradical}(A))` with the pullback of {lean}`i` along
+{lean}`X.nilradical.subschemeι`. -/
 theorem _root_.AlgebraicGeometry.Scheme.isOpenImmersion_of_comp_nilradical_subschemeι
     {A : CommRingCat.{u}} (i : Spec A ⟶ X) [IsOpenImmersion i]
     (j : Spec (.of (A ⧸ _root_.nilradical A)) ⟶ X.nilradical.subscheme)
@@ -294,8 +309,8 @@ theorem _root_.AlgebraicGeometry.Scheme.isOpenImmersion_of_comp_nilradical_subsc
   rw [← Limits.pullback.lift_snd q j hj.symm]
   infer_instance
 
-/-- Along an open immersion `j : U ⟶ X`, `(vanishingIdeal Z).comap j` is
-`vanishingIdeal (j ⁻¹' Z)`. -/
+/-- Along an open immersion $`j : U \longrightarrow X`, {lean}`(vanishingIdeal Z).comap j` is
+{lean}`vanishingIdeal ⟨j ⁻¹' Z, Z.isClosed'.preimage j.continuous⟩`. -/
 theorem comap_vanishingIdeal_of_isOpenImmersion {U : Scheme.{u}} (j : U ⟶ X) [IsOpenImmersion j]
     (Z : Closeds X) :
     (vanishingIdeal Z).comap j = vanishingIdeal ⟨j ⁻¹' Z, Z.isClosed'.preimage j.continuous⟩ := by
@@ -306,8 +321,9 @@ theorem comap_vanishingIdeal_of_isOpenImmersion {U : Scheme.{u}} (j : U ⟶ X) [
   rw [← hrad, ← vanishingIdeal_support]
   congr 1; ext u; simp [support_comap]
 
-/-- If `η ∉ Set.range j` for an open immersion `j : U ⟶ X`, then `vanishingIdeal (closure {η})`
-pulls back to `⊤` on `U`. -/
+/-- If {lean}`η ∉ Set.range j` for an open immersion $`j : U \longrightarrow X`, then
+{lean}`vanishingIdeal ⟨closure {η}, isClosed_closure⟩` pulls back to {lean}`(⊤ : U.IdealSheafData)`
+on {lean}`U`. -/
 theorem comap_vanishingIdeal_closure_singleton_eq_top_of_notMem_range {U : Scheme.{u}}
     (j : U ⟶ X) [IsOpenImmersion j] {η : X} (hη : η ∉ Set.range j) :
     (vanishingIdeal ⟨closure {η}, isClosed_closure⟩).comap j = ⊤ := by
@@ -317,8 +333,9 @@ theorem comap_vanishingIdeal_closure_singleton_eq_top_of_notMem_range {U : Schem
   exact fun hmem ↦
     hη ((specializes_iff_mem_closure.mpr hmem).mem_open j.isOpenEmbedding.isOpen_range ⟨u, rfl⟩)
 
-/-- Along an open immersion `j : U ⟶ X`, `vanishingIdeal (closure {j u})` pulls back to
-`vanishingIdeal (closure {u})`. -/
+/-- Along an open immersion $`j : U \longrightarrow X`, {name}`vanishingIdeal` of
+$`\operatorname{closure}(\{j(u)\})` pulls back to {name}`vanishingIdeal` of
+$`\operatorname{closure}(\{u\})`. -/
 @[simp] theorem comap_vanishingIdeal_closure_singleton_apply {U : Scheme.{u}} (j : U ⟶ X)
     [IsOpenImmersion j] (u : U) :
     (vanishingIdeal ⟨closure {j u}, isClosed_closure⟩).comap j =
@@ -337,14 +354,15 @@ namespace AlgebraicGeometry.Scheme.Hom
 
 variable {X Z : Scheme.{u}} (f : Z ⟶ X) (W : X.Opens)
 
-/-- For a morphism `f : Z ⟶ X` and an open `W` of `X`, the reduced closed subscheme of `Z` on the
-complement of `f ⁻¹ᵁ W`, mapped to `X` by `f`. Its image is `Set.range f \ W` (`range_sdiffι`),
-and it is an immersion when `f` is. -/
+/-- For a morphism $`f : Z \longrightarrow X` and an open {lean}`W` of {lean}`X`, the reduced closed
+subscheme of {lean}`Z` on the complement of {lean}`f ⁻¹ᵁ W`, mapped to {lean}`X` by {lean}`f`. Its
+image is {lean}`Set.range f \ W` ({forward}`range_sdiffι`), and it is an immersion when {lean}`f`
+is. -/
 noncomputable def sdiffι : (IdealSheafData.vanishingIdeal (f ⁻¹ᵁ W).compl).subscheme ⟶ X :=
   (IdealSheafData.vanishingIdeal (f ⁻¹ᵁ W).compl).subschemeι ≫ f
 
-/-- `f.sdiffι W` is the inclusion of the reduced closed subscheme on the complement of `f ⁻¹ᵁ W`
-followed by `f`. -/
+/-- {lean}`f.sdiffι W` is the inclusion of the reduced closed subscheme on the complement of
+{lean}`f ⁻¹ᵁ W` followed by {lean}`f`. -/
 @[reassoc]
 lemma subschemeι_comp_eq_sdiffι :
     (IdealSheafData.vanishingIdeal (f ⁻¹ᵁ W).compl).subschemeι ≫ f = f.sdiffι W :=

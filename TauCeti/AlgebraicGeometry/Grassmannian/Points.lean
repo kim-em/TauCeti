@@ -12,72 +12,88 @@ public import TauCeti.AlgebraicGeometry.Scheme.SpecOver
 public import TauCeti.RingTheory.Grassmannian.Chart.Locus
 public import TauCeti.RingTheory.Grassmannian.Localization
 import Mathlib.AlgebraicGeometry.ResidueField
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The points of the Grassmannian scheme
 
-Let `M` be a module over a commutative ring `R` and `k` a natural number. This file proves that the
-Grassmannian scheme `Module.Grassmannian.scheme R M k`, glued from the standard charts, represents
-the Grassmannian functor `A ↦ G(k, A ⊗[R] M; A)` on affine schemes over `Spec R`: for an
-`R`-algebra `A`, the points `N ∈ G(k, A ⊗[R] M; A)` correspond to the morphisms
-`Spec A ⟶ G(k, M)` over `Spec R` (`Module.Grassmannian.schemeHomEquiv`), naturally in `A`.
+Let $`M` be a module over a commutative ring $`R` and $`k` a natural number. This file proves that
+the Grassmannian scheme {name}`Module.Grassmannian.scheme` of $`R`, $`M` and $`k`, glued from the
+standard charts, represents the Grassmannian functor $`A \mapsto G(k, A \otimes_{R} M; A)` on affine
+schemes over $`\operatorname{Spec} R`: for an $`R`-algebra $`A`, the points
+$`N \in G(k, A \otimes_{R} M; A)` correspond to the morphisms
+$`\operatorname{Spec} A \longrightarrow G(k, M)` over $`\operatorname{Spec} R`
+({forward}`Module.Grassmannian.schemeHomEquiv`), naturally in $`A`.
 
-The comparison rests on `Module.Grassmannian.specMap_comp_chartι_eq_iff`: two morphisms
-`Spec A ⟶ G(k, M)` through the charts at `x` and `y`, classified by `R`-algebra maps out of the
-chart algebras, agree exactly when they classify the same point of `G(k, A ⊗[R] M; A)`, because
-the two charts meet along their overlap. A point `N` lies in some chart over each basic open of a
-cover of `Spec A` (`Module.Grassmannian.iSup_chartLocus_tmul_eq_top`), and the morphisms to these
-charts glue to the morphism `Module.Grassmannian.toSchemeHom N` classifying `N`. Conversely, a
-morphism over `Spec R` lands in a chart over each basic open of a cover of `Spec A`, and the points
-it classifies there glue along the Zariski cover
-(`Module.Grassmannian.exists_map_eq_of_isLocalized_span`).
+The comparison rests on {forward}`Module.Grassmannian.specMap_comp_chartι_eq_iff`: two morphisms
+$`\operatorname{Spec} A \longrightarrow G(k, M)` through the charts at $`x` and $`y`, classified by
+$`R`-algebra maps out of the chart algebras, agree exactly when they classify the same point of
+$`G(k, A \otimes_{R} M; A)`, because the two charts meet along their overlap. A point $`N` lies in
+some chart over each basic open of a cover of $`\operatorname{Spec} A`
+({name}`Module.Grassmannian.iSup_chartLocus_tmul_eq_top`), and the morphisms to these charts glue to
+the morphism {forward}`Module.Grassmannian.toSchemeHom` of $`N` classifying $`N`. Conversely, a
+morphism over $`\operatorname{Spec} R` lands in a chart over each basic open of a cover of
+$`\operatorname{Spec} A`, and the points it classifies there glue along the Zariski cover
+({name}`Module.Grassmannian.exists_map_eq_of_isLocalized_span`).
 
 Consequently, a map on points natural in the algebra is induced by a morphism of schemes out of
-`G(k, M)` (`Module.Grassmannian.homOfPoints`), glued over the affine points over `Spec R`
-(`AlgebraicGeometry.Scheme.homOfAffinePointsOver`).
+$`G(k, M)` ({forward}`Module.Grassmannian.homOfPoints`), glued over the affine points over
+$`\operatorname{Spec} R` ({name}`AlgebraicGeometry.Scheme.homOfAffinePointsOver`).
 
 ## Main definitions
 
-* `Module.Grassmannian.toSchemeHom N`: the morphism `Spec A ⟶ G(k, M)` classifying a point `N`.
-* `Module.Grassmannian.schemeHomEquiv R M k A`: the points of `G(k, A ⊗[R] M; A)` are the
-  morphisms `Spec A ⟶ G(k, M)` over `Spec R`.
-* `Module.Grassmannian.homOfPoints F hF`: the morphism out of `G(k, M)` given on points by a
-  family of maps `F` natural in the algebra.
-* `Module.Grassmannian.sectionsPoint f hf hU`: the point of `G(k, Γ(X, U) ⊗[R] M)` classified by
-  the restriction of a morphism `f : X ⟶ G(k, M)` to an affine open `U` of `X`.
+* {forward}`Module.Grassmannian.toSchemeHom` of $`N`: the morphism
+  $`\operatorname{Spec} A \longrightarrow G(k, M)` classifying a point $`N`.
+* {forward}`Module.Grassmannian.schemeHomEquiv` of $`R`, $`M`, $`k` and $`A`: the points of
+  $`G(k, A \otimes_{R} M; A)` are the morphisms $`\operatorname{Spec} A \longrightarrow G(k, M)`
+  over $`\operatorname{Spec} R`.
+* {forward}`Module.Grassmannian.homOfPoints` of $`F` and its naturality hypothesis hF: the morphism
+  out of $`G(k, M)` given on points by a family of maps $`F` natural in the algebra.
+* {forward}`Module.Grassmannian.sectionsPoint` of $`f`, hf and hU: the point of
+  $`G(k, \Gamma(X, U) \otimes_{R} M)` classified by the restriction of a morphism
+  $`f : X \longrightarrow G(k, M)` to an affine open $`U` of $`X`.
 
 ## Main results
 
-* `Module.Grassmannian.specMap_comp_chartι_eq_iff`: morphisms through two charts agree exactly when
-  they classify the same point.
-* `Module.Grassmannian.specMap_comp_toSchemeHom_eq_iff`: the morphism classifying `N`, restricted
-  along `Spec B ⟶ Spec A`, is a morphism through a chart exactly when that chart morphism
-  classifies the base change of `N` to `B`.
-* `Module.Grassmannian.toSchemeHom_chartHomEquiv_id`: `chartι R x` classifies the universal point
-  of `ChartAlgebra R x`.
-* `Module.Grassmannian.toSchemeHom_map`: naturality of `toSchemeHom` in the algebra.
-* `Module.Grassmannian.map_sectionsPoint`: the points classified by the restrictions of a
+* {forward}`Module.Grassmannian.specMap_comp_chartι_eq_iff`: morphisms through two charts agree
+  exactly when they classify the same point.
+* {forward}`Module.Grassmannian.specMap_comp_toSchemeHom_eq_iff`: the morphism classifying $`N`,
+  restricted along $`\operatorname{Spec} B \longrightarrow \operatorname{Spec} A`, is a morphism
+  through a chart exactly when that chart morphism classifies the base change of $`N` to $`B`.
+* {forward}`Module.Grassmannian.toSchemeHom_chartHomEquiv_id`: {name}`Module.Grassmannian.chartι` of
+  $`R` and $`x` classifies the universal point of $`\operatorname{ChartAlgebra}(R, x)`.
+* {forward}`Module.Grassmannian.toSchemeHom_map`: naturality of
+  {forward (full := Module.Grassmannian.toSchemeHom)}`toSchemeHom` in the algebra.
+* {forward}`Module.Grassmannian.map_sectionsPoint`: the points classified by the restrictions of a
   morphism to nested affine opens are related by restriction of functions.
-* `Module.Grassmannian.toSchemeHom_sectionsPoint_comp`: the points classified by the restrictions
-  of `g ≫ f` are those of `f` pulled back along `g`.
-* `Module.Grassmannian.toSchemeHom_injective` and `Module.Grassmannian.exists_toSchemeHom_eq`:
-  every morphism over `Spec R` classifies a unique point.
-* `Module.Grassmannian.toSchemeHom_apply_mem_opensRange_chartι_iff`: a field-valued point lies in
-  the image of the chart at `x` exactly when it lies in the chart at `x`.
-* `Module.Grassmannian.exists_toSchemeHom_apply_eq`: every point of `G(k, M)` is the image of a
-  field-valued point, over its residue field.
-* `Module.Grassmannian.affinePoint_induction`: a property of all morphisms `Spec B ⟶ G(k, M)` holds
-  once it holds for the morphisms `toSchemeHom N`.
-* `Module.Grassmannian.scheme_hom_ext` and `Module.Grassmannian.toSchemeHom_comp_homOfPoints`:
-  morphisms out of `G(k, M)` are determined by, and can be built from, their points.
-* `Module.Grassmannian.eq_homOfPoints`: `homOfPoints F hF` is the unique morphism inducing `F`
-  on points.
-* `Module.Grassmannian.isEmpty_scheme_of_rankAtStalk_lt`, `Module.Grassmannian.isIso_toSpec_zero`,
-  and `Module.Grassmannian.isIso_toSpec_of_rankAtStalk_eq`: extreme-dimension Grassmannian schemes.
+* {forward}`Module.Grassmannian.toSchemeHom_sectionsPoint_comp`: the points classified by the
+  restrictions of $`g \gg f` are those of $`f` pulled back along $`g`.
+* {forward}`Module.Grassmannian.toSchemeHom_injective` and
+  {forward}`Module.Grassmannian.exists_toSchemeHom_eq`: every morphism over $`\operatorname{Spec} R`
+  classifies a unique point.
+* {forward}`Module.Grassmannian.toSchemeHom_apply_mem_opensRange_chartι_iff`: a field-valued point
+  lies in the image of the chart at $`x` exactly when it lies in the chart at $`x`.
+* {forward}`Module.Grassmannian.exists_toSchemeHom_apply_eq`: every point of $`G(k, M)` is the image
+  of a field-valued point, over its residue field.
+* {forward}`Module.Grassmannian.affinePoint_induction`: a property of all morphisms
+  $`\operatorname{Spec} B \longrightarrow G(k, M)` holds once it holds for the morphisms
+  {forward (full := Module.Grassmannian.toSchemeHom)}`toSchemeHom` of $`N`.
+* {forward}`Module.Grassmannian.scheme_hom_ext` and
+  {forward}`Module.Grassmannian.toSchemeHom_comp_homOfPoints`: morphisms out of $`G(k, M)` are
+  determined by, and can be built from, their points.
+* {forward}`Module.Grassmannian.eq_homOfPoints`:
+  {forward (full := Module.Grassmannian.homOfPoints)}`homOfPoints` of $`F` and hF is the unique
+  morphism inducing $`F` on points.
+* {forward}`Module.Grassmannian.isEmpty_scheme_of_rankAtStalk_lt`,
+  {forward}`Module.Grassmannian.isIso_toSpec_zero`, and
+  {forward}`Module.Grassmannian.isIso_toSpec_of_rankAtStalk_eq`: extreme-dimension Grassmannian
+  schemes.
 
 ## References
 
-* A. Grothendieck, J. Dieudonné, *Éléments de géométrie algébrique I* (Springer, 1971), 9.7.
+* A. Grothendieck, J. Dieudonné, _Éléments de géométrie algébrique I_ (Springer, 1971), 9.7.
 * [The Stacks Project, Tag 089R](https://stacks.math.columbia.edu/tag/089R), for the Grassmannian
   functor and its representability.
 -/
@@ -112,9 +128,10 @@ private lemma specMap_comp_chartι_of_overlap (x y : Fin k → M)
     IsScalarTower.coe_toAlgHom]
   exact congrArg (_ ≫ ·) (transition_chartι x y).symm
 
-/-- **Two charts meet along their overlap.** The morphisms `Spec A ⟶ G(k, M)` through the charts at
-`x` and at `y` classified by `g` and `g'` agree exactly when `g` and `g'` classify the same point of
-`G(k, A ⊗[R] M; A)`. -/
+/-- *Two charts meet along their overlap.* The morphisms
+$`\operatorname{Spec} A \longrightarrow G(k, M)` through the charts at {lean}`x` and at {lean}`y`
+classified by {lean}`g` and {lean}`g'` agree exactly when {lean}`g` and {lean}`g'` classify the same
+point of {lean}`G(k, A ⊗[R] M; A)`. -/
 theorem specMap_comp_chartι_eq_iff (x y : Fin k → M) (g : ChartAlgebra R x →ₐ[R] A)
     (g' : ChartAlgebra R y →ₐ[R] A) :
     Spec.map (CommRingCat.ofHom (g : ChartAlgebra R x →+* A)) ≫ chartι R x =
@@ -171,8 +188,9 @@ theorem specMap_comp_chartι_eq_iff (x y : Fin k → M) (g : ChartAlgebra R x �
     rw [← hg, ← hg']
     exact specMap_comp_chartι_of_overlap x y φ
 
-/-- The morphisms `Spec D ⟶ G(k, M)` obtained from points of charts over `B` and `C` along
-`f : B → D` and `f' : C → D` agree exactly when the two points have the same base change to `D`. -/
+/-- The morphisms $`\operatorname{Spec} D \longrightarrow G(k, M)` obtained from points of charts
+over {lean}`B` and {lean}`C` along $`f : B \to D` and $`f' : C \to D` agree exactly when the two
+points have the same base change to {lean}`D`. -/
 private lemma specMap_comp_specMap_comp_chartι_eq_iff {x y : Fin k → M} (f : B →ₐ[R] D)
     (f' : C →ₐ[R] D) (g : ChartAlgebra R x →ₐ[R] B) (g' : ChartAlgebra R y →ₐ[R] C) :
     Spec.map (CommRingCat.ofHom (f : B →+* D)) ≫ Spec.map (CommRingCat.ofHom (g : _ →+* B)) ≫
@@ -188,7 +206,8 @@ end Chart
 
 section ToSchemeHom
 
-/-- The `a : A` over whose basic open `D(a)` the point `N` lies in one of the standard charts. -/
+/-- The $`a : A` over whose basic open $`D(a)` the point {lean}`N` lies in one of the standard
+charts. -/
 private def chartSet (N : G(k, A ⊗[R] M; A)) : Set A :=
   {a | ∃ x : Fin k → M, a ∈ chartLocus N (fun i ↦ (1 : A) ⊗ₜ[R] x i)}
 
@@ -203,7 +222,7 @@ private lemma map_mem_chart {N : G(k, A ⊗[R] M; A)} (a : chartSet N) :
   (map_mem_chart_iff _ N _).2 <| Ideal.eq_top_of_isUnit_mem _
     (Ideal.mem_map_of_mem _ a.property.choose_spec) (IsLocalization.Away.algebraMap_isUnit a.val)
 
-/-- The map classifying the base change of `N` to `A[1/a]` in its chart. -/
+/-- The map classifying the base change of {lean}`N` to $`A[1/a]` in its chart. -/
 private noncomputable def chartPoint {N : G(k, A ⊗[R] M; A)} (a : chartSet N) :
     ChartAlgebra R a.property.choose →ₐ[R] Localization.Away a.val :=
   (chartHomEquiv R _ _).symm ⟨_, map_mem_chart a⟩
@@ -213,17 +232,19 @@ private lemma coe_chartHomEquiv_chartPoint {N : G(k, A ⊗[R] M; A)} (a : chartS
       map (IsScalarTower.toAlgHom R A (Localization.Away a.val)) N := by
   simp [chartPoint]
 
-/-- The basic opens of `Spec A` over which `N` lies in a chart. -/
+/-- The basic opens of $`\operatorname{Spec} A` over which {lean}`N` lies in a chart. -/
 private noncomputable def chartCover (N : G(k, A ⊗[R] M; A)) : (Spec (.of A)).OpenCover :=
   (Scheme.affineOpenCoverOfSpanRangeEqTop (R := .of A) (fun a : chartSet N ↦ a.val)
     (by rw [Subtype.range_coe]; exact span_chartSet N)).openCover
 
-/-- The **morphism to the Grassmannian scheme classifying a point**. For an `R`-algebra `A` and
-`N ∈ G(k, A ⊗[R] M; A)`, this is the morphism `Spec A ⟶ G(k, M)` which, over each basic open of
-`Spec A` on which `N` lies in the chart at `x`, is the morphism to that chart classifying `N`. It is
-characterised by `Module.Grassmannian.specMap_comp_toSchemeHom_eq_iff`, and
-`Module.Grassmannian.schemeHomEquiv` shows that every morphism over `Spec R` arises from a unique
-point. -/
+/-- The *morphism to the Grassmannian scheme classifying a point*. For an {lean}`R`-algebra
+{lean}`A` and $`N \in G(k, A \otimes_{R} M; A)`, this is the morphism
+$`\operatorname{Spec} A \longrightarrow G(k, M)` which, over each basic open of
+$`\operatorname{Spec} A` on which {lean}`N` lies in the chart at $`x`, is the morphism to that chart
+classifying {lean}`N`. It is characterised by
+{forward}`Module.Grassmannian.specMap_comp_toSchemeHom_eq_iff`, and
+{forward}`Module.Grassmannian.schemeHomEquiv` shows that every morphism over
+$`\operatorname{Spec} R` arises from a unique point. -/
 noncomputable def toSchemeHom (N : G(k, A ⊗[R] M; A)) : Spec (.of A) ⟶ scheme R M k :=
   (chartCover N).glueMorphisms
     (fun a : chartSet N ↦
@@ -283,10 +304,11 @@ private lemma specMap_comp_toSchemeHom_eq_iff_of_comp {N : G(k, A ⊗[R] M; A)} 
   refine (Eq.congr_left hl).trans <| (specMap_comp_specMap_comp_chartι_eq_iff u v _ g).trans ?_
   rw [coe_chartHomEquiv_chartPoint, ← map_comp, huv, map_comp]
 
-/-- **The morphism classifying a point is characterised by its restrictions to the charts.** For
-`f : A →ₐ[R] B`, the composite `Spec B ⟶ Spec A ⟶ G(k, M)` of the morphism classifying `N` is the
-morphism through the chart at `x` classified by `g` exactly when `g` classifies the base change of
-`N` to `B`. -/
+/-- *The morphism classifying a point is characterised by its restrictions to the charts.* For
+{lean}`f : A →ₐ[R] B`, the composite
+$`\operatorname{Spec} B \longrightarrow \operatorname{Spec} A \longrightarrow G(k, M)` of the
+morphism classifying {lean}`N` is the morphism through the chart at {lean}`x` classified by
+{lean}`g` exactly when {lean}`g` classifies the base change of {lean}`N` to {lean}`B`. -/
 theorem specMap_comp_toSchemeHom_eq_iff (N : G(k, A ⊗[R] M; A)) (f : A →ₐ[R] B) (x : Fin k → M)
     (g : ChartAlgebra R x →ₐ[R] B) :
     Spec.map (CommRingCat.ofHom (f : A →+* B)) ≫ toSchemeHom N =
@@ -312,7 +334,7 @@ theorem specMap_comp_toSchemeHom_eq_iff (N : G(k, A ⊗[R] M; A)) (f : A →ₐ[
   · intro h
     exact TauCeti.AlgebraicGeometry.Spec.hom_ext_of_span_eq_top _ hs fun r ↦ (key r).2 (by rw [h])
 
-/-- The morphism classifying a point of the chart at `x` is the morphism to that chart. -/
+/-- The morphism classifying a point of the chart at {lean}`x` is the morphism to that chart. -/
 @[simp]
 theorem toSchemeHom_chartHomEquiv (x : Fin k → M) (g : ChartAlgebra R x →ₐ[R] A) :
     toSchemeHom (chartHomEquiv R x A g).val =
@@ -323,13 +345,15 @@ theorem toSchemeHom_chartHomEquiv (x : Fin k → M) (g : ChartAlgebra R x →ₐ
   rwa [show CommRingCat.ofHom ((AlgHom.id R A : A →ₐ[R] A) : A →+* A) = 𝟙 _ from rfl,
     Spec.map_id, Category.id_comp] at h
 
-/-- The chart open immersion `chartι R x` classifies the universal point of `ChartAlgebra R x`. -/
+/-- The chart open immersion {lean}`chartι R x` classifies the universal point of
+{lean}`ChartAlgebra R x`. -/
 theorem toSchemeHom_chartHomEquiv_id (x : Fin k → M) :
     toSchemeHom (chartHomEquiv R x (ChartAlgebra R x) (AlgHom.id R _)).val = chartι R x := by
   simp
 
-/-- **Naturality.** The morphism classifying the base change of `N` along `f : A →ₐ[R] B` is the
-composite of `Spec B ⟶ Spec A` with the morphism classifying `N`. -/
+/-- *Naturality.* The morphism classifying the base change of {lean}`N` along {lean}`f : A →ₐ[R] B`
+is the composite of $`\operatorname{Spec} B \longrightarrow \operatorname{Spec} A` with the morphism
+classifying {lean}`N`. -/
 theorem toSchemeHom_map (f : A →ₐ[R] B) (N : G(k, A ⊗[R] M; A)) :
     toSchemeHom (map f N) = Spec.map (CommRingCat.ofHom (f : A →+* B)) ≫ toSchemeHom N := by
   refine TauCeti.AlgebraicGeometry.Spec.hom_ext_of_span_eq_top _ (span_chartSet (map f N))
@@ -338,7 +362,7 @@ theorem toSchemeHom_map (f : A →ₐ[R] B) (N : G(k, A ⊗[R] M; A)) :
   refine ((specMap_comp_toSchemeHom_eq_iff N ((IsScalarTower.toAlgHom R B _).comp f) _ _).2 ?_).symm
   rw [map_comp, coe_chartHomEquiv_chartPoint]
 
-/-- The morphism classifying a point lies over `Spec R`. -/
+/-- The morphism classifying a point lies over $`\operatorname{Spec} R`. -/
 @[reassoc (attr := simp)]
 theorem toSchemeHom_toSpec (N : G(k, A ⊗[R] M; A)) :
     toSchemeHom N ≫ toSpec R M k = Spec.map (CommRingCat.ofHom (algebraMap R A)) := by
@@ -365,8 +389,9 @@ theorem toSchemeHom_injective :
   exact ((specMap_comp_toSchemeHom_eq_iff N' _ _ _).1
     (h ▸ specMap_comp_toSchemeHom_chartSet a)).symm
 
-/-- A morphism `Spec A ⟶ G(k, M)` over `Spec R` whose image lies in the chart at `x` is `Spec` of
-an `R`-algebra map out of the chart algebra, followed by the chart. -/
+/-- A morphism $`\operatorname{Spec} A \longrightarrow G(k, M)` over $`\operatorname{Spec} R` whose
+image lies in the chart at {lean}`x` is {name}`Spec` of an {lean}`R`-algebra map out of the chart
+algebra, followed by the chart. -/
 private lemma exists_algHom_comp_chartι_eq (h : Spec (.of A) ⟶ scheme R M k)
     (hh : h ≫ toSpec R M k = Spec.map (CommRingCat.ofHom (algebraMap R A))) (x : Fin k → M)
     (hrange : Set.range h ⊆ Set.range (chartι R x)) :
@@ -386,8 +411,9 @@ private lemma exists_algHom_comp_chartι_eq (h : Spec (.of A) ⟶ scheme R M k)
   have hgφ : CommRingCat.ofHom (g : ChartAlgebra R x →+* A) = φ := CommRingCat.ofHom_hom φ
   exact ⟨g, hgφ ▸ hl⟩
 
-/-- The elements `a : A` such that a morphism `Spec A ⟶ G(k, M)` over `Spec R` restricts on the
-basic open `D(a)` to a morphism into a chart generate the unit ideal. -/
+/-- The elements $`a : A` such that a morphism $`\operatorname{Spec} A \longrightarrow G(k, M)` over
+$`\operatorname{Spec} R` restricts on the basic open $`D(a)` to a morphism into a chart generate the
+unit ideal. -/
 private lemma span_factorsThroughChart_eq_top (h : Spec (.of A) ⟶ scheme R M k)
     (hh : h ≫ toSpec R M k = Spec.map (CommRingCat.ofHom (algebraMap R A))) :
     Ideal.span {a : A | ∃ (x : Fin k → M) (g : ChartAlgebra R x →ₐ[R] Localization.Away a),
@@ -414,7 +440,8 @@ private lemma span_factorsThroughChart_eq_top (h : Spec (.of A) ⟶ scheme R M k
     congr 1) x hrange
   exact (PrimeSpectrum.mem_basicOpen _ _).1 hpa (hsm (Ideal.subset_span ⟨x, g, hg.symm⟩))
 
-/-- Every morphism `Spec A ⟶ G(k, M)` over `Spec R` classifies a point. -/
+/-- Every morphism $`\operatorname{Spec} A \longrightarrow G(k, M)` over $`\operatorname{Spec} R`
+classifies a point. -/
 theorem exists_toSchemeHom_eq (h : Spec (.of A) ⟶ scheme R M k)
     (hh : h ≫ toSpec R M k = Spec.map (CommRingCat.ofHom (algebraMap R A))) :
     ∃ N : G(k, A ⊗[R] M; A), toSchemeHom N = h := by
@@ -448,12 +475,14 @@ theorem exists_toSchemeHom_eq (h : Spec (.of A) ⟶ scheme R M k)
   exact ⟨N, TauCeti.AlgebraicGeometry.Spec.hom_ext_of_span_eq_top s hs fun r ↦
     ((specMap_comp_toSchemeHom_eq_iff N _ _ (g r)).2 (hN r)).trans (hg r).symm⟩
 
-/-- **Induction on affine points of the Grassmannian scheme.** Every morphism
-`a : Spec B ⟶ G(k, M)` classifies a point over `B`, for the algebra structure of `B` over `R` read
-off from the composite `Spec B ⟶ G(k, M) ⟶ Spec R`, and for an `R₀`-algebra `R` the induced one
-over `R₀`. So a property of such morphisms holds as soon as it holds for every morphism
-`toSchemeHom N` classifying a point `N` over an `R`-algebra `A` with a compatible `R₀`-algebra
-structure. -/
+/-- *Induction on affine points of the Grassmannian scheme.* Every morphism
+$`a : \operatorname{Spec} B \longrightarrow G(k, M)` classifies a point over {lean}`B`, for the
+algebra structure of {lean}`B` over {lean}`R` read off from the composite
+$`\operatorname{Spec} B \longrightarrow G(k, M) \longrightarrow \operatorname{Spec} R`, and for an
+{lean}`R₀`-algebra {lean}`R` the induced one over {lean}`R₀`. So a property of such morphisms holds
+as soon as it holds for every morphism
+{forward (full := Module.Grassmannian.toSchemeHom)}`toSchemeHom` of $`N` classifying a point $`N`
+over an {lean}`R`-algebra $`A` with a compatible {lean}`R₀`-algebra structure. -/
 @[elab_as_elim]
 theorem affinePoint_induction {R₀ : Type u} [CommRing R₀] [Algebra R₀ R]
     {motive : ∀ {B : CommRingCat.{u}}, (Spec B ⟶ scheme R M k) → Prop}
@@ -470,10 +499,11 @@ theorem affinePoint_induction {R₀ : Type u} [CommRing R₀] [Algebra R₀ R]
 end ToSchemeHom
 
 variable (R M k) in
-/-- **The universal property of the Grassmannian scheme.** For an `R`-algebra `A`, the points of
-`G(k, A ⊗[R] M; A)` are in bijection with the morphisms `Spec A ⟶ G(k, M)` over `Spec R`, by
-`Module.Grassmannian.toSchemeHom`. The bijection is natural in `A`
-(`Module.Grassmannian.toSchemeHom_map`). -/
+/-- *The universal property of the Grassmannian scheme.* For an {lean}`R`-algebra {lean}`A`, the
+points of {lean}`G(k, A ⊗[R] M; A)` are in bijection with the morphisms
+$`\operatorname{Spec} A \longrightarrow G(k, M)` over $`\operatorname{Spec} R`, by
+{name}`Module.Grassmannian.toSchemeHom`. The bijection is natural in {lean}`A`
+({name}`Module.Grassmannian.toSchemeHom_map`). -/
 noncomputable def schemeHomEquiv (A : Type u) [CommRing A] [Algebra R A] :
     G(k, A ⊗[R] M; A) ≃ {h : Spec (.of A) ⟶ scheme R M k //
       h ≫ toSpec R M k = Spec.map (CommRingCat.ofHom (algebraMap R A))} :=
@@ -493,7 +523,7 @@ theorem toSchemeHom_schemeHomEquiv_symm_apply
     toSchemeHom ((schemeHomEquiv R M k A).symm h) = h.val :=
   congrArg Subtype.val ((schemeHomEquiv R M k A).apply_symm_apply h)
 
-/-- The point classified by `toSchemeHom N` is `N`. -/
+/-- The point classified by {lean}`toSchemeHom N` is {lean}`N`. -/
 @[simp]
 theorem schemeHomEquiv_symm_toSchemeHom (N : G(k, A ⊗[R] M; A))
     (h : toSchemeHom N ≫ toSpec R M k = Spec.map (CommRingCat.ofHom (algebraMap R A))) :
@@ -505,9 +535,11 @@ section SectionsPoint
 variable {X : Scheme.{u}} {π : X ⟶ Spec (.of R)} (f : X ⟶ scheme R M k)
   (hf : f ≫ toSpec R M k = π)
 
-/-- The point of `G(k, Γ(X, U) ⊗[R] M)` classified by the restriction
-`Spec Γ(X, U) ⟶ X ⟶ G(k, M)` of a morphism `f` over `Spec R` to an affine open `U` of `X`, for the
-`R`-algebra structure on `Γ(X, U)` induced by the structure morphism `π = f ≫ toSpec R M k`. -/
+/-- The point of $`G(k, \Gamma(X, U) \otimes_{R} M)` classified by the restriction
+$`\operatorname{Spec} \Gamma(X, U) \longrightarrow X \longrightarrow G(k, M)` of a morphism
+{lean}`f` over $`\operatorname{Spec} R` to an affine open {lean}`U` of {lean}`X`, for the
+{lean}`R`-algebra structure on $`\Gamma(X, U)` induced by the structure morphism
+{lean}`π = f ≫ toSpec R M k`. -/
 noncomputable def sectionsPoint {U : X.Opens} (hU : IsAffineOpen U) :
     letI := π.sectionsAlgebra U
     G(k, Γ(X, U) ⊗[R] M; Γ(X, U)) :=
@@ -515,7 +547,8 @@ noncomputable def sectionsPoint {U : X.Opens} (hU : IsAffineOpen U) :
   (schemeHomEquiv R M k Γ(X, U)).symm
     ⟨hU.fromSpec ≫ f, by rw [Category.assoc, hf, π.fromSpec_toSpec hU]⟩
 
-/-- **The point `sectionsPoint f hf hU` classifies the restriction of `f` to `U`.** -/
+/-- *The point {lean}`sectionsPoint f hf hU` classifies the restriction of {lean}`f` to {lean}`U`.*
+-/
 @[simp]
 theorem toSchemeHom_sectionsPoint {U : X.Opens} (hU : IsAffineOpen U) :
     letI := π.sectionsAlgebra U
@@ -523,9 +556,9 @@ theorem toSchemeHom_sectionsPoint {U : X.Opens} (hU : IsAffineOpen U) :
   letI := π.sectionsAlgebra U
   toSchemeHom_schemeHomEquiv_symm_apply _
 
-/-- **The points classified by the restrictions of `f` are compatible with restriction.** For
-affine opens `V ≤ U` of `X`, the point classified by `V` is the base change of the point
-classified by `U` along restriction of functions. -/
+/-- *The points classified by the restrictions of {lean}`f` are compatible with restriction.* For
+affine opens $`V \le U` of {lean}`X`, the point classified by {lean}`V` is the base change of the
+point classified by {lean}`U` along restriction of functions. -/
 theorem map_sectionsPoint {U V : X.Opens} (hU : IsAffineOpen U) (hV : IsAffineOpen V)
     (h : V ≤ U) :
     letI := π.sectionsAlgebra U
@@ -538,9 +571,10 @@ theorem map_sectionsPoint {U V : X.Opens} (hU : IsAffineOpen U) (hV : IsAffineOp
     CommRingCat.ofHom_hom, toSchemeHom_sectionsPoint, toSchemeHom_sectionsPoint]
   exact hU.map_fromSpec_assoc hV (homOfLE h).op f
 
-/-- **Naturality of the classified points.** For a morphism `g : Z ⟶ X` and affine opens `U` of
-`X` and `V ≤ g⁻¹ U` of `Z`, the restriction of `g ≫ f` to `V` is the restriction of `f` to `U`
-precomposed with `Spec Γ(Z, V) ⟶ Spec Γ(X, U)`. -/
+/-- *Naturality of the classified points.* For a morphism $`g : Z \longrightarrow X` and affine
+opens {lean}`U` of {lean}`X` and $`V \le g^{-1} U` of {lean}`Z`, the restriction of $`g \gg f` to
+{lean}`V` is the restriction of {lean}`f` to {lean}`U` precomposed with
+{lean}`Spec Γ(Z, V) ⟶ Spec Γ(X, U)`. -/
 theorem toSchemeHom_sectionsPoint_comp {Z : Scheme.{u}} (g : Z ⟶ X) {U : X.Opens}
     (hU : IsAffineOpen U) {V : Z.Opens} (hV : IsAffineOpen V) (hVU : V ≤ g ⁻¹ᵁ U) :
     letI := (g ≫ π).sectionsAlgebra V
@@ -556,10 +590,10 @@ end SectionsPoint
 
 section FieldPoints
 
-/-- A field-valued point lies in the chart at `x` exactly when the morphism classifying it lands in
-the chart: for a field `K` and `N ∈ G(k, K ⊗[R] M; K)`, the image of the point of `Spec K` under
-`toSchemeHom N` lies in the open of `G(k, M)` that is the image of `chartι R x` exactly when `N`
-lies in the chart at `1 ⊗ₜ x`. -/
+/-- A field-valued point lies in the chart at {lean}`x` exactly when the morphism classifying it
+lands in the chart: for a field {lean}`K` and {lean}`(N : G(k, K ⊗[R] M; K))`, the image of the
+point of $`\operatorname{Spec} K` under {lean}`toSchemeHom N` lies in the open of $`G(k, M)` that is
+the image of {lean}`chartι R x` exactly when {lean}`N` lies in the chart at $`1 \otimes x`. -/
 theorem toSchemeHom_apply_mem_opensRange_chartι_iff {K : Type u} [Field K] [Algebra R K]
     (N : G(k, K ⊗[R] M; K)) (x : Fin k → M) (p : Spec (.of K)) :
     toSchemeHom N p ∈ (chartι R x).opensRange ↔ N ∈ chart K (fun i ↦ (1 : K) ⊗ₜ[R] x i) := by
@@ -577,8 +611,9 @@ theorem toSchemeHom_apply_mem_opensRange_chartι_iff {K : Type u} [Field K] [Alg
     rw [← Scheme.Hom.comp_apply, ← toSchemeHom_chartHomEquiv, Equiv.apply_symm_apply]
 
 variable (R M k) in
-/-- Every point of `G(k, M)` is the image of the point of `Spec K` under the morphism classifying a
-point of `G(k, K ⊗[R] M; K)`, for a field `K` (its residue field). -/
+/-- Every point of $`G(k, M)` is the image of the point of $`\operatorname{Spec} K` under the
+morphism classifying a point of $`G(k, K \otimes_{R} M; K)`, for a field $`K` (its residue field).
+-/
 theorem exists_toSchemeHom_apply_eq (z : scheme R M k) :
     ∃ (K : Type u) (_ : Field K) (_ : Algebra R K) (N : G(k, K ⊗[R] M; K)) (p : Spec (.of K)),
       toSchemeHom N p = z := by
@@ -598,9 +633,9 @@ section HomOfPoints
 
 variable {X : Scheme.{u}}
 
-/-- **Morphisms out of the Grassmannian are determined by its points.** Two morphisms out of
-`G(k, M)` which agree after composition with the morphism classifying every point over every
-`R`-algebra are equal. -/
+/-- *Morphisms out of the Grassmannian are determined by its points.* Two morphisms out of
+$`G(k, M)` which agree after composition with the morphism classifying every point over every
+{lean}`R`-algebra are equal. -/
 theorem scheme_hom_ext {f g : scheme R M k ⟶ X}
     (h : ∀ (A : Type u) [CommRing A] [Algebra R A] (N : G(k, A ⊗[R] M; A)),
       toSchemeHom N ≫ f = toSchemeHom N ≫ g) : f = g :=
@@ -608,10 +643,10 @@ theorem scheme_hom_ext {f g : scheme R M k ⟶ X}
     obtain ⟨N, rfl⟩ := exists_toSchemeHom_eq a ha
     exact h A N
 
-/-- **A morphism out of the Grassmannian from its points.** A family of maps `F A` from the
-points of `G(k, M)` over each `R`-algebra `A` to the morphisms `Spec A ⟶ X`, natural in `A`,
-is composition with a unique morphism `G(k, M) ⟶ X` (`toSchemeHom_comp_homOfPoints`,
-`scheme_hom_ext`). -/
+/-- *A morphism out of the Grassmannian from its points.* A family of maps $`F(A)` from the points
+of $`G(k, M)` over each {lean}`R`-algebra $`A` to the morphisms
+$`\operatorname{Spec} A \longrightarrow X`, natural in $`A`, is composition with a unique morphism
+$`G(k, M) \longrightarrow X` ({forward}`toSchemeHom_comp_homOfPoints`, {name}`scheme_hom_ext`). -/
 noncomputable def homOfPoints
     (F : ∀ (A : Type u) [CommRing A] [Algebra R A], G(k, A ⊗[R] M; A) → (Spec (.of A) ⟶ X))
     (hF : ∀ (A B : Type u) [CommRing A] [Algebra R A] [CommRing B] [Algebra R B]
@@ -623,8 +658,8 @@ noncomputable def homOfPoints
       obtain ⟨N, rfl⟩ := exists_toSchemeHom_eq a ha
       simp only [← toSchemeHom_map, schemeHomEquiv_symm_toSchemeHom, hF]
 
-/-- **`homOfPoints` on points.** The morphism classifying `N` over an `R`-algebra `A`, composed
-with `homOfPoints F hF`, is `F A N`. -/
+/-- *{name}`homOfPoints` on points.* The morphism classifying {lean}`N` over an {lean}`R`-algebra
+{lean}`A`, composed with {lean}`homOfPoints F hF`, is {lean}`F A N`. -/
 @[reassoc (attr := simp)]
 theorem toSchemeHom_comp_homOfPoints
     (F : ∀ (A : Type u) [CommRing A] [Algebra R A], G(k, A ⊗[R] M; A) → (Spec (.of A) ⟶ X))
@@ -636,8 +671,9 @@ theorem toSchemeHom_comp_homOfPoints
   (Scheme.comp_homOfAffinePointsOver _ _ _ _ (toSchemeHom_toSpec N)).trans
     (by rw [schemeHomEquiv_symm_toSchemeHom])
 
-/-- **Uniqueness of `homOfPoints`.** A morphism `g : G(k, M) ⟶ X` with `toSchemeHom N ≫ g = F A N`
-for every point `N` over every `R`-algebra `A` is `homOfPoints F hF`. -/
+/-- *Uniqueness of {name}`homOfPoints`.* A morphism $`g : G(k, M) \longrightarrow X` with
+{lean}`∀ (A : Type u) [CommRing A] [Algebra R A] (N : G(k, A ⊗[R] M; A)), toSchemeHom N ≫ g = F A N`
+for every point $`N` over every {lean}`R`-algebra $`A` is {lean}`homOfPoints F hF`. -/
 theorem eq_homOfPoints
     (F : ∀ (A : Type u) [CommRing A] [Algebra R A], G(k, A ⊗[R] M; A) → (Spec (.of A) ⟶ X))
     (hF : ∀ (A B : Type u) [CommRing A] [Algebra R A] [CommRing B] [Algebra R B]
@@ -652,8 +688,8 @@ end HomOfPoints
 
 section Extreme
 
-/-- When `M` is finite flat over `R` and has rank strictly less than `k` at every prime of `R`,
-the Grassmannian scheme `G(k, M)` is empty. -/
+/-- When {lean}`M` is finite flat over {lean}`R` and has rank strictly less than {lean}`k` at every
+prime of {lean}`R`, the Grassmannian scheme $`G(k, M)` is empty. -/
 theorem isEmpty_scheme_of_rankAtStalk_lt [Module.Finite R M] [Module.Flat R M]
     (h : ∀ p, Module.rankAtStalk (R := R) M p < k) : IsEmpty (scheme R M k) := by
   refine ⟨fun z ↦ ?_⟩
@@ -667,8 +703,9 @@ theorem isEmpty_scheme_of_rankAtStalk_lt [Module.Finite R M] [Module.Flat R M]
   exact (isEmpty_of_rankAtStalk_lt (R := B) (M := B ⊗[R] M) ⟨q, hlt⟩).false
     (chartHomEquiv R x B (Ideal.Quotient.mkₐ R y.asIdeal)).val
 
-/-- If `G(k, A ⊗[R] M; A)` is a singleton for every `R`-algebra `A`, then the structure morphism
-`toSpec R M k : G(k, M) ⟶ Spec R` is an isomorphism. -/
+/-- If $`G(k, A \otimes_{R} M; A)` is a singleton for every {lean}`R`-algebra $`A`, then the
+structure morphism $`\operatorname{toSpec}(R, M, k) : G(k, M) \longrightarrow \operatorname{Spec} R`
+is an isomorphism. -/
 theorem isIso_toSpec_of_unique
     (hU : ∀ (A : Type u) [CommRing A] [Algebra R A], Unique G(k, A ⊗[R] M; A)) :
     IsIso (toSpec R M k) := by
@@ -681,12 +718,13 @@ theorem isIso_toSpec_of_unique
     exact congrArg toSchemeHom (Subsingleton.elim _ _)
   · rw [toSchemeHom_toSpec, Algebra.algebraMap_self, CommRingCat.ofHom_id, Spec.map_id]
 
-/-- For every module `M`, the structure morphism `G(0, M) ⟶ Spec R` is an isomorphism. -/
+/-- For every module {lean}`M`, the structure morphism
+$`G(0, M) \longrightarrow \operatorname{Spec} R` is an isomorphism. -/
 instance isIso_toSpec_zero : IsIso (toSpec R M 0) :=
   isIso_toSpec_of_unique fun _ _ _ ↦ uniqueZero
 
-/-- When `M` is finite projective over `R` of constant rank `n`, the structure morphism
-`G(n, M) ⟶ Spec R` is an isomorphism. -/
+/-- When {lean}`M` is finite projective over {lean}`R` of constant rank {lean}`n`, the structure
+morphism $`G(n, M) \longrightarrow \operatorname{Spec} R` is an isomorphism. -/
 theorem isIso_toSpec_of_rankAtStalk_eq [Module.Finite R M] [Module.Projective R M] {n : ℕ}
     (h : ∀ p, Module.rankAtStalk (R := R) M p = n) : IsIso (toSpec R M n) :=
   isIso_toSpec_of_unique fun A _ _ ↦ uniqueOfRankAtStalkEq fun q ↦ by

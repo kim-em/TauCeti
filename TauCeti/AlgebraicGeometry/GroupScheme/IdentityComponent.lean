@@ -15,6 +15,8 @@ import TauCeti.AlgebraicGeometry.Morphisms.OverTensorUnit
 import TauCeti.AlgebraicGeometry.Noetherian
 import TauCeti.AlgebraicGeometry.Scheme.Connected.Component
 
+set_option doc.verso true
+
 /-!
 # The identity component of a group scheme
 
@@ -165,7 +167,7 @@ theorem range_identityComponentι :
 
 /-- A morphism over the field whose image lies in the connected component of the identity point
 factors through the identity component. Uniqueness follows by cancelling the monomorphism
-`identityComponentι`. -/
+{name}`identityComponentι`. -/
 def identityComponentLiftOfRange {X : Over (Spec (.of k))} (f : X ⟶ G.X)
     (hf : Set.range f.left ⊆ connectedComponent (Over.pointValue η[G.X])) :
     X ⟶ G.identityComponent.X :=
@@ -195,7 +197,7 @@ theorem exists_comp_identityComponentι_iff {p : 𝟙_ (Over (Spec (.of k))) ⟶
       G.identityComponentLiftOfRange_identityComponentι p hf⟩
 
 /-- A homomorphism from a connected group scheme factors uniquely through the identity component.
-Uniqueness follows by cancelling the monomorphism `identityComponentι`. -/
+Uniqueness follows by cancelling the monomorphism {name}`identityComponentι`. -/
 def identityComponentLift {H : Grp (Over (Spec (.of k)))} [PreconnectedSpace H.X.left]
     (f : H ⟶ G) : H ⟶ G.identityComponent := by
   let g := liftIdentityOver G f.hom.hom

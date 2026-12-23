@@ -10,23 +10,26 @@ public import TauCeti.AlgebraicGeometry.LineBundle.Rigidified.Basic
 public import TauCeti.AlgebraicGeometry.Modules.GlobalSections
 import TauCeti.AlgebraicGeometry.LineBundle.Endomorphisms
 
+set_option doc.verso true
+
 /-!
 # The normalized Mumford line bundle
 
-For a monoid scheme `G` over `S` with unit section `e` and a line bundle `L` on `G`, the normalized
-Mumford line bundle on `G ×_S G` is `(m^*L ⊗ π^*e^*L) ⊗ (p₁^*L⁻¹ ⊗ p₂^*L⁻¹)`. Here `m` is
-multiplication, `p₁` and `p₂` are the projections, and `π` is the structure morphism of the
-product. The base correction gives evaluation trivializations along both embeddings of `G`
-obtained by inserting the unit. Normalize the second by a scalar from the base so that they agree
-when restricted to `(e, e)`.
+For a monoid scheme $`G` over $`S` with unit section $`e` and a line bundle $`L` on $`G`, the
+normalized Mumford line bundle on $`G \times_S G` is
+$`(m^*L \otimes \pi^*e^*L) \otimes (p_1^*L^{-1} \otimes p_2^*L^{-1})`. Here $`m` is multiplication,
+$`p_1` and $`p_2` are the projections, and $`\pi` is the structure morphism of the product. The base
+correction gives evaluation trivializations along both embeddings of $`G` obtained by inserting the
+unit. Normalize the second by a scalar from the base so that they agree when restricted to
+$`(e, e)`.
 
 For an abelian scheme this is the bundle used to define the Mumford map to the dual abelian
 scheme. Its construction here uses only the monoid structure.
 
 ## References
 
-* G. Faltings and C.-L. Chai, *Degeneration of Abelian Varieties*, Chapter I, §1.
-* B. Conrad, *Polarizations*, Example 2.2.
+* G. Faltings and C.-L. Chai, _Degeneration of Abelian Varieties_, Chapter I, §1.
+* B. Conrad, _Polarizations_, Example 2.2.
 -/
 
 public section
@@ -43,8 +46,10 @@ noncomputable section
 
 variable {S : Scheme.{u}} (G : Over S) [MonObj G]
 
-/-- The normalized Mumford line bundle `(m^*L ⊗ π^*e^*L) ⊗ (p₁^*L⁻¹ ⊗ p₂^*L⁻¹)` on the product of
-`G` with itself over the base. The second factor is the pullback of the fibre of `L` at the unit. -/
+/-- The normalized Mumford line bundle
+$`(m^*L \otimes \pi^*e^*L) \otimes (p_1^*L^{-1} \otimes p_2^*L^{-1})` on the product of {lean}`G`
+with itself over the base. The second factor is the pullback of the fibre of {lean}`L` at the unit.
+-/
 def mumfordLineBundle (L : InvertibleSheaf G.left) : InvertibleSheaf (G ⊗ G).left :=
   (((pullback μ[G].left).obj L) ⊗ ((pullback (toUnit (G ⊗ G) ≫ η[G]).left).obj L)) ⊗
     (((pullback (fst G G).left).obj L.dual) ⊗ ((pullback (snd G G).left).obj L.dual))
@@ -66,8 +71,8 @@ theorem mk_mumfordLineBundle (L : InvertibleSheaf G.left) :
     div_eq_mul_inv, mul_inv_rev]
   ac_rfl
 
-/-- Pulling back the Mumford line bundle along `i` gives the four factors pulled back along
-the corresponding composites with `i`. -/
+/-- Pulling back the Mumford line bundle along {lean}`i` gives the four factors pulled back along
+the corresponding composites with {lean}`i`. -/
 def pullbackMumfordLineBundleIso {T : Scheme.{u}} (i : T ⟶ (G ⊗ G).left)
     (L : InvertibleSheaf G.left) :
     (pullback i).obj (mumfordLineBundle G L) ≅
@@ -88,7 +93,7 @@ def pullbackMumfordLineBundleIso {T : Scheme.{u}} (i : T ⟶ (G ⊗ G).left)
         ((pullbackComp i (fst G G).left).app L.dual ⊗ᵢ
           (pullbackComp i (snd G G).left).app L.dual)))
 
-/-- The evaluation trivialization that pairs `L` and the constant pullback of its fibre
+/-- The evaluation trivialization that pairs {lean}`L` and the constant pullback of its fibre
 at the unit with their respective duals. -/
 def mumfordAxisEvaluation (L : InvertibleSheaf G.left) :
     ((pullback (𝟙 G.left)).obj L ⊗ (pullback (toUnit G ≫ η[G]).left).obj L) ⊗
@@ -145,7 +150,7 @@ private def mumfordLineBundleSndEvaluation (L : InvertibleSheaf G.left) :
 
 open AlgebraicGeometry.Scheme.Modules
 
-/-- The rigidification along `x ↦ (x, 1)` pairs `L` and its fibre at the unit with
+/-- The rigidification along $`x \mapsto (x, 1)` pairs {lean}`L` and its fibre at the unit with
 their respective duals. -/
 def mumfordLineBundleFstRigidification (L : InvertibleSheaf G.left) :
     (Scheme.Modules.pullback (lift (𝟙 G) (toUnit G ≫ η[G])).left).obj
@@ -202,8 +207,8 @@ private lemma mumfordSndEvalAtUnit_hom_comp_globalSectionsSmul (L : InvertibleSh
   simp only [mumfordAxisCorrection, globalSectionsSmul_unitsGlobalSectionsMulEquivAut_symm,
     Iso.trans_hom, Iso.symm_hom, Iso.hom_inv_id_assoc]
 
-/-- The rigidification along `x ↦ (1, x)`, given by evaluation and normalized by a scalar from
-the base to agree with the first rigidification at the unit. -/
+/-- The rigidification along $`x \mapsto (1, x)`, given by evaluation and normalized by a scalar
+from the base to agree with the first rigidification at the unit. -/
 def mumfordLineBundleSndRigidification (L : InvertibleSheaf G.left) :
     (Scheme.Modules.pullback (lift (toUnit G ≫ η[G]) (𝟙 G)).left).obj
       (mumfordLineBundle G L).obj ≅ 𝟙_ G.left.Modules :=

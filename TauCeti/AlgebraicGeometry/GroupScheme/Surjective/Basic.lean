@@ -9,13 +9,15 @@ public import Mathlib.AlgebraicGeometry.Morphisms.UnderlyingMap
 public import Mathlib.AlgebraicGeometry.Pullbacks
 public import Mathlib.CategoryTheory.Monoidal.Cartesian.Over
 
+set_option doc.verso true
+
 /-!
 # Monoid schemes are surjective over their base
 
-The unit section of a monoid object `X` in `Over S` is a section of its structure morphism
-`X.hom : X.left ⟶ S`, so the structure morphism is surjective. In particular every group scheme
-over `S` is surjective over `S`, and a flat group scheme is faithfully flat. No finiteness,
-flatness or commutativity is needed.
+The unit section of a monoid object $`X` in {name}`CategoryTheory.Over` $`S` is a section of its
+structure morphism $`X.\mathrm{hom} \colon X.\mathrm{left} \to S`, so the structure morphism is
+surjective. In particular every group scheme over $`S` is surjective over $`S`, and a flat group
+scheme is faithfully flat. No finiteness, flatness or commutativity is needed.
 -/
 
 public section
@@ -27,8 +29,8 @@ namespace TauCeti.GroupScheme
 
 universe u
 
-/-- The structure morphism of a monoid object in `Over S` is surjective, since its unit section is
-a section of it. -/
+/-- The structure morphism of a monoid object in {lean}`Over S` is surjective, since its unit
+section is a section of it. -/
 instance surjective_hom_of_monObj {S : Scheme.{u}} (X : Over S) [MonObj X] : Surjective X.hom := by
   have : Surjective (η[X].left ≫ X.hom) := by
     rw [Over.w, Over.tensorUnit_hom]

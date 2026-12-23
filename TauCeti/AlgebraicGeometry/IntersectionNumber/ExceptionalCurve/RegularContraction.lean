@@ -16,6 +16,8 @@ import TauCeti.AlgebraicGeometry.EffectiveCartierDivisor.SchematicDensity
 import TauCeti.AlgebraicGeometry.IdealSheaf.ResidueField
 import TauCeti.AlgebraicGeometry.SchemeTheoreticImage.Basic
 
+set_option doc.verso true
+
 /-!
 # Contraction on regular schemes
 
@@ -108,8 +110,9 @@ theorem pullback_isoBlowupOfIsContraction_mul_zpow (a : LineBundleClass Y') (m :
     LineBundleClass.pullback_comp, isoBlowupOfIsContraction_hom_comp,
     pullback_isoBlowupOfIsContraction_exceptionalClass]
 
-/-- **Picard group of a contracted scheme.** `Pic(Y) ≃+ Pic(Y') × ℤ` via pullback and the class
-of the contracted curve. -/
+/-- *Picard group of a contracted scheme.*
+$`\operatorname{Pic}(Y) \simeq_{+} \operatorname{Pic}(Y') \times \mathbb{Z}` via pullback and the
+class of the contracted curve. -/
 noncomputable def picardContractionEquiv [CompactSpace Y'] :
     Additive (LineBundleClass Y') × ℤ ≃+ Additive (LineBundleClass Y) :=
   let hfacts := hE.isRegular_of_isContraction_exceptionalCurve b hc hfib
@@ -120,7 +123,7 @@ noncomputable def picardContractionEquiv [CompactSpace Y'] :
   let φ := isoBlowupOfIsContraction hE b hc hfib
   (Y'.picardPointBlowupEquiv hx hfacts.2.2.2).trans (LineBundleClass.pullbackEquiv φ).toAdditive
 
-/-- The Picard group isomorphism decomposes a class as `b^* a + m [C]`. -/
+/-- The Picard group isomorphism decomposes a class as $`b^* a + m [C]`. -/
 @[simp]
 theorem picardContractionEquiv_apply_toMul [CompactSpace Y']
     (a : Additive (LineBundleClass Y') × ℤ) :
@@ -132,7 +135,7 @@ theorem picardContractionEquiv_apply_toMul [CompactSpace Y']
     Scheme.picardPointBlowupEquiv_apply_toMul, pullback_isoBlowupOfIsContraction_mul_zpow]
 
 include hE hc hfib in
-/-- Higher direct images of `𝒪_Y` along a contraction of an exceptional curve vanish. -/
+/-- Higher direct images of $`\mathcal{O}_Y` along a contraction of an exceptional curve vanish. -/
 theorem isZero_higherDirectImage_of_isContraction_exceptionalCurve (q : ℕ) :
     IsZero ((b.higherDirectImage (q + 1)).obj (SheafOfModules.unit Y.ringCatSheaf)) := by
   obtain ⟨_, hx, _, hdim⟩ := hE.isRegular_of_isContraction_exceptionalCurve b hc hfib
@@ -174,9 +177,9 @@ theorem isoBlowupOfIsContraction_hom_isOver
     rw [← HomIsOver.comp_over (f := (Y'.fromSpecResidueField x).ker.blowupToBase),
       ← Category.assoc, isoBlowupOfIsContraction_hom_comp, HomIsOver.comp_over]⟩
 include hOverB hE hc hfib in
-/-- **Cohomology comparison for a contraction.** For every finite locally free sheaf `E` on `Y'`
-and every degree `i`, the projection formula and Leray comparison give a `R`-linear equivalence
-`Hⁱ(Y', E) ≃ₗ[R] Hⁱ(Y, b^* E)`. -/
+/-- *Cohomology comparison for a contraction.* For every finite locally free sheaf {lean}`E` on
+{lean}`Y'` and every degree {lean}`i`, the projection formula and Leray comparison give a
+{lean}`R`-linear equivalence $`H^i(Y', E) \simeq_{R} H^i(Y, b^* E)`. -/
 noncomputable def cohomologyPullbackLinearEquivOfIsContraction
     [IsRegular Y] [IsLocallyNoetherian Y'] (E : FiniteLocallyFreeSheaf Y') (i : ℕ) :
     Cohomology E.obj i ≃ₗ[R] Cohomology ((FiniteLocallyFreeSheaf.pullback b).obj E).obj i :=
@@ -184,8 +187,9 @@ noncomputable def cohomologyPullbackLinearEquivOfIsContraction
     (fun q ↦ isZero_higherDirectImage_of_isContraction_exceptionalCurve hE b hc hfib q) E i
 
 include hOverB hE hc hfib in
-/-- **Structure sheaf cohomology is preserved by contracting an exceptional curve.**
-`Hⁱ(Y', 𝒪_{Y'}) ≃ₗ[R] Hⁱ(Y, 𝒪_Y)` in every degree `i`. -/
+/-- *Structure sheaf cohomology is preserved by contracting an exceptional curve.*
+$`H^i(Y', \mathcal{O}_{Y'}) \simeq_{R} H^i(Y, \mathcal{O}_Y)` as $`R`-modules in every degree
+{lean}`i`. -/
 noncomputable def cohomologyTrivialLinearEquivOfIsContraction [IsRegular Y] [IsLocallyNoetherian Y']
     (i : ℕ) :
     Cohomology (InvertibleSheaf.trivial Y').obj i ≃ₗ[R]
@@ -235,8 +239,8 @@ variable (R : Type u) [CommRing R] {Y Y' : Scheme.{u}} [hOverY : Y.Over (Spec (.
   {x : Y'} (hc : b.centre = {x}) (hfib : (Y'.fromSpecResidueField x).ker.comap b = I)
 
 include hOverB hE hc hfib in
-/-- The ramification ideal of a contraction of an exceptional curve over `R` is the ideal of the
-contracted curve. -/
+/-- The ramification ideal of a contraction of an exceptional curve over {lean}`R` is the ideal of
+the contracted curve. -/
 theorem ramificationIdealSheaf_of_isContraction_exceptionalCurve
     [IsRegular Y] [IsLocallyNoetherian Y'] :
     ramificationIdealSheaf R b = I := by

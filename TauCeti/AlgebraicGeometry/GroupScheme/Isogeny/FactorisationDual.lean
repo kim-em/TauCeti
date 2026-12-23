@@ -10,49 +10,54 @@ public import TauCeti.CategoryTheory.Monoidal.Cartesian.CommGrp
 import TauCeti.AlgebraicGeometry.GroupScheme.Cokernel
 import TauCeti.AlgebraicGeometry.Morphisms.Flat.Basic
 import TauCeti.CategoryTheory.Preadditive.NSMul
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The factorisation dual of an isogeny of commutative group schemes
 
-For a locally finitely presented isogeny `f : A ⟶ B` of commutative group schemes of
-constant degree `n`, its kernel is killed by `n`.
-Multiplication by `n` therefore factors uniquely through `f`, giving a homomorphism
-`factorisationDual f hf : B ⟶ A`. Both composites are multiplication by `n`, on their
-respective group schemes. The construction uses fpqc descent, so also applies in
+For a locally finitely presented isogeny $`f : A \longrightarrow B` of commutative group schemes of
+constant degree $`n`, its kernel is killed by $`n`. Multiplication by $`n` therefore factors
+uniquely through $`f`, giving a homomorphism
+$`\operatorname{factorisationDual}(f, hf) : B \longrightarrow A`. Both composites are multiplication
+by $`n`, on their respective group schemes. The construction uses fpqc descent, so also applies in
 characteristics dividing the degree and over nonreduced bases.
 
-Uniqueness of the factorisation gives the formal properties of the dual. It reverses
-composition, commutes with arbitrary base change, and is computed on multiplication maps. If
-multiplication by `n` on `A` is an isogeny of degree `n * k` and multiplication by `n` on `B` is
-finite, the dual is an isogeny of degree `k`. When the dual again has degree `n`, its own
-factorisation dual is `f`.
+Uniqueness of the factorisation gives the formal properties of the dual. It reverses composition,
+commutes with arbitrary base change, and is computed on multiplication maps. If multiplication by
+$`n` on $`A` is an isogeny of degree $`n \cdot k` and multiplication by $`n` on $`B` is finite, the
+dual is an isogeny of degree $`k`. When the dual again has degree $`n`, its own factorisation dual
+is $`f`.
 
-For elliptic curves, apply this API to `A = E.toCommGrp` and `B = E'.toCommGrp`;
-local finite presentation is automatic, and multiplication by `n` has degree `n²`. This gives the
-factorisation construction before comparison with the Picard dual.
+For elliptic curves, apply this API to $`A = E`, viewed as a commutative group scheme and $`B = E'`,
+viewed as a commutative group scheme; local finite presentation is automatic, and multiplication by
+$`n` has degree $`n^2`. This gives the factorisation construction before comparison with the Picard
+dual.
 
 ## Main definitions
 
-* `TauCeti.GroupScheme.factorisationDual`: the factorisation dual `B ⟶ A` of an isogeny
-  `f : A ⟶ B` of constant degree.
+* {forward}`TauCeti.GroupScheme.factorisationDual`: the factorisation dual $`B \longrightarrow A` of
+  an isogeny $`f : A \longrightarrow B` of constant degree.
 
 ## Main results
 
-* `TauCeti.GroupScheme.comp_factorisationDual`, `TauCeti.GroupScheme.factorisationDual_comp`:
-  both composites of `f` with its dual are multiplication by the degree.
-* `TauCeti.GroupScheme.eq_factorisationDual`: uniqueness of the factorisation.
-* `TauCeti.GroupScheme.isogenyOfDegree_factorisationDual`: the dual is an isogeny, and its
+* {forward}`TauCeti.GroupScheme.comp_factorisationDual`,
+  {forward}`TauCeti.GroupScheme.factorisationDual_comp`: both composites of $`f` with its dual are
+  multiplication by the degree.
+* {forward}`TauCeti.GroupScheme.eq_factorisationDual`: uniqueness of the factorisation.
+* {forward}`TauCeti.GroupScheme.isogenyOfDegree_factorisationDual`: the dual is an isogeny, and its
   degree.
-* `TauCeti.GroupScheme.factorisationDual_factorisationDual`: involutivity.
-* `TauCeti.GroupScheme.factorisationDual_comp_eq_comp`: the dual of a composite is the composite
-  of the duals in the opposite order.
-* `TauCeti.GroupScheme.factorisationDual_intCast`: the dual of multiplication by `m`.
-* `TauCeti.GroupScheme.pullback_mapCommGrp_map_factorisationDual`: compatibility with arbitrary
-  base change.
+* {forward}`TauCeti.GroupScheme.factorisationDual_factorisationDual`: involutivity.
+* {forward}`TauCeti.GroupScheme.factorisationDual_comp_eq_comp`: the dual of a composite is the
+  composite of the duals in the opposite order.
+* {forward}`TauCeti.GroupScheme.factorisationDual_intCast`: the dual of multiplication by $`m`.
+* {forward}`TauCeti.GroupScheme.pullback_mapCommGrp_map_factorisationDual`: compatibility with
+  arbitrary base change.
 
 ## References
 
-* N. M. Katz and B. Mazur, *Arithmetic Moduli of Elliptic Curves*, §2.4.
+* N. M. Katz and B. Mazur, _Arithmetic Moduli of Elliptic Curves_, §2.4.
 -/
 
 public section
@@ -81,18 +86,20 @@ private noncomputable def factorisationLift (hf : IsogenyOfDegree f.hom n) :=
     (n : End A).asHom.hom (kernel_ι_comp_natCast_eq_zero f hf)
 
 /-- The factorisation dual of a constant-degree isogeny, characterized by
-`comp_factorisationDual`. It is a homomorphism from `B` to `A`. -/
+{forward}`comp_factorisationDual`. It is a homomorphism from {lean}`B` to {lean}`A`. -/
 noncomputable def factorisationDual (hf : IsogenyOfDegree f.hom n) :
     B ⟶ A :=
   InducedCategory.homMk (factorisationLift f hf).val
 
-/-- Composing `f : A ⟶ B` with its factorisation dual `B ⟶ A` is `[n]` on `A`. -/
+/-- Composing $`f : A \longrightarrow B` with its factorisation dual $`B \longrightarrow A` is
+$`[n]` on {lean}`A`. -/
 @[reassoc]
 theorem comp_factorisationDual (hf : IsogenyOfDegree f.hom n) :
     f ≫ factorisationDual f hf = (n : End A).asHom :=
   InducedCategory.hom_ext (factorisationLift f hf).property
 
-/-- A homomorphism `B ⟶ A` whose composite with `f` is `[n]` equals the factorisation dual. -/
+/-- A homomorphism $`B \longrightarrow A` whose composite with {lean}`f` is $`[n]` equals the
+factorisation dual. -/
 theorem eq_factorisationDual (hf : IsogenyOfDegree f.hom n)
     (g : B ⟶ A) (hg : f ≫ g = (n : End A).asHom) :
     g = factorisationDual f hf := by
@@ -104,7 +111,8 @@ theorem eq_factorisationDual (hf : IsogenyOfDegree f.hom n)
   apply (cancel_epi f.hom.hom.hom.left).mp
   exact congrArg (fun k ↦ k.hom.hom.hom.left) (hg.trans (comp_factorisationDual f hf).symm)
 
-/-- Composing the factorisation dual `B ⟶ A` with `f : A ⟶ B` is `[n]` on `B`. -/
+/-- Composing the factorisation dual $`B \longrightarrow A` with $`f : A \longrightarrow B` is
+$`[n]` on {lean}`B`. -/
 @[reassoc]
 theorem factorisationDual_comp (hf : IsogenyOfDegree f.hom n) :
     factorisationDual f hf ≫ f = (n : End B).asHom := by
@@ -122,11 +130,12 @@ theorem factorisationDual_comp (hf : IsogenyOfDegree f.hom n) :
 
 /-! ### Isogeny, degree and involutivity -/
 
-/-- **The factorisation dual is an isogeny.** Let `f : A ⟶ B` be an isogeny of degree `n`. If
-multiplication by `n` on `A` is an isogeny of degree `n * k` and multiplication by `n` on `B` is
-finite, then the factorisation dual `B ⟶ A` is an isogeny of degree `k`. For elliptic curves,
-multiplication by `n` has degree `n²`, so the dual of an isogeny of degree `n` again has degree
-`n`. -/
+/-- *The factorisation dual is an isogeny.* Let $`f : A \longrightarrow B` be an isogeny of degree
+{lean}`n`. If multiplication by {lean}`n` on {lean}`A` is an isogeny of degree $`n \cdot k` and
+multiplication by {lean}`n` on {lean}`B` is finite, then the factorisation dual
+$`B \longrightarrow A` is an isogeny of degree {lean}`k`. For elliptic curves, multiplication by
+{lean}`n` has degree $`n^2`, so the dual of an isogeny of degree {lean}`n` again has degree
+{lean}`n`. -/
 theorem isogenyOfDegree_factorisationDual (hf : IsogenyOfDegree f.hom n) {k : ℕ}
     (hA : IsogenyOfDegree (n : End A).asHom.hom (n * k))
     [IsFinite (n : End B).asHom.hom.hom.hom.left] :
@@ -164,8 +173,9 @@ theorem isogenyOfDegree_factorisationDual (hf : IsogenyOfDegree f.hom n) {k : �
     hf.degree_eq] at h
   exact (Nat.eq_of_mul_eq_mul_left hn h).symm
 
-/-- **The factorisation dual is involutive.** If the factorisation dual of an isogeny `f` of
-degree `n` is again an isogeny of degree `n`, then its own factorisation dual is `f`. -/
+/-- *The factorisation dual is involutive.* If the factorisation dual of an isogeny {lean}`f` of
+degree {lean}`n` is again an isogeny of degree {lean}`n`, then its own factorisation dual is
+{lean}`f`. -/
 @[simp]
 theorem factorisationDual_factorisationDual (hf : IsogenyOfDegree f.hom n)
     [LocallyOfFinitePresentation (factorisationDual f hf).hom.hom.hom.left]
@@ -175,9 +185,11 @@ theorem factorisationDual_factorisationDual (hf : IsogenyOfDegree f.hom n)
 
 /-! ### Composition and multiplication maps -/
 
-/-- **The factorisation dual reverses composition.** For isogenies `f : A ⟶ B` of degree `m`
-and `g : B ⟶ C` of degree `n`, the factorisation dual of `f ≫ g : A ⟶ C`, of degree `m * n`, is
-the composite `C ⟶ B ⟶ A` of the factorisation duals of `g` and of `f`. -/
+/-- *The factorisation dual reverses composition.* For isogenies $`f : A \longrightarrow B` of
+degree {lean}`m` and $`g : B \longrightarrow C` of degree {lean}`n`, the factorisation dual of
+$`f \gg g : A \longrightarrow C`, of degree $`m \cdot n`, is the composite
+$`C \longrightarrow B \longrightarrow A` of the factorisation duals of {lean}`g` and of {lean}`f`.
+-/
 theorem factorisationDual_comp_eq_comp {C : CommGrp (Over S)} (g : B ⟶ C)
     [LocallyOfFinitePresentation g.hom.hom.hom.left]
     [LocallyOfFinitePresentation (f ≫ g).hom.hom.hom.left] {m : ℕ}
@@ -188,9 +200,10 @@ theorem factorisationDual_comp_eq_comp {C : CommGrp (Over S)} (g : B ⟶ C)
   rw [Category.assoc, comp_factorisationDual_assoc, ← End.natCast_asHom_comp_assoc,
     comp_factorisationDual, ← End.mul_asHom, ← Nat.cast_mul, mul_comm]
 
-/-- **The factorisation dual of a multiplication map.** If multiplication by an integer `m` is an
-isogeny of degree `d` with `d = m * k`, then its factorisation dual is multiplication by `k`. For
-elliptic curves, multiplication by `m ≠ 0` has degree `m²`, so it is its own factorisation dual. -/
+/-- *The factorisation dual of a multiplication map.* If multiplication by an integer {lean}`m` is
+an isogeny of degree {lean}`d` with $`d = m \cdot k`, then its factorisation dual is multiplication
+by {lean}`k`. For elliptic curves, multiplication by $`m \ne 0` has degree $`m^2`, so it is its own
+factorisation dual. -/
 theorem factorisationDual_intCast (m k : ℤ) {d : ℕ}
     [LocallyOfFinitePresentation (m : End A).asHom.hom.hom.hom.left]
     (h : IsogenyOfDegree (m : End A).asHom.hom d) (hd : (d : ℤ) = m * k) :
@@ -200,9 +213,9 @@ theorem factorisationDual_intCast (m k : ℤ) {d : ℕ}
 
 /-! ### Base change -/
 
-/-- **The factorisation dual commutes with base change.** For an isogeny `f` of degree `n` and a
-morphism `s : T ⟶ S`, the factorisation dual of the base change of `f` along `s` is the base change
-of the factorisation dual of `f`. -/
+/-- *The factorisation dual commutes with base change.* For an isogeny {lean}`f` of degree {lean}`n`
+and a morphism $`s : T \longrightarrow S`, the factorisation dual of the base change of {lean}`f`
+along {lean}`s` is the base change of the factorisation dual of {lean}`f`. -/
 theorem pullback_mapCommGrp_map_factorisationDual {T : Scheme.{u}} (s : T ⟶ S)
     (hf : IsogenyOfDegree f.hom n)
     [LocallyOfFinitePresentation ((Over.pullback s).mapCommGrp.map f).hom.hom.hom.left]

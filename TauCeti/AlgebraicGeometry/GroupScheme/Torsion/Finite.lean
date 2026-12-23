@@ -8,6 +8,8 @@ module
 public import TauCeti.AlgebraicGeometry.GroupScheme.Torsion.Basic
 public import TauCeti.AlgebraicGeometry.GroupScheme.Multiplication.Finite
 
+set_option doc.verso true
+
 /-!
 # Finite torsion of group schemes
 

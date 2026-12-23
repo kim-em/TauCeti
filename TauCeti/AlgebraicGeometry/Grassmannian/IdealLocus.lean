@@ -20,19 +20,22 @@ set_option doc.verso true
 /-!
 # Closed subschemes of the Grassmannian scheme cut out by ideals of points
 
-Let $`M` be a module over a commutative ring $`R`. A point of the Grassmannian scheme
-`G(k, M) = Module.Grassmannian.scheme R M k` over $`\operatorname{Spec} A` is an $`A`-submodule $`N`
-of $`A \otimes_{R} M` whose quotient is finite projective of constant rank $`k`
-({name}`Module.Grassmannian.schemeHomEquiv`). Many conditions on such points are closed conditions
-in the following sense: there is an ideal `I N` of $`A` such that, for every $`R`-algebra map
-$`f : A \to B`, the base change of $`N` to $`B` satisfies the condition exactly when $`f` kills
-`I N`. Examples are being a two-sided Hopf ideal (`Module.Grassmannian.hopfIdealLocus`) and being
-isotropic for a bilinear form (`Module.Grassmannian.isotropicLocus`).
+Let $`M` be a module over a commutative ring $`R`. A point of the Grassmannian scheme $`G(k, M)`,
+i.e. {name}`Module.Grassmannian.scheme` applied to $`R`, $`M` and $`k`, over
+$`\operatorname{Spec} A` is an $`A`-submodule $`N` of $`A \otimes_{R} M` whose quotient is finite
+projective of constant rank $`k` ({name}`Module.Grassmannian.schemeHomEquiv`). Many conditions on
+such points are closed conditions in the following sense: there is an ideal $`I N` of $`A` such
+that, for every $`R`-algebra map $`f : A \to B`, the base change of $`N` to $`B` satisfies the
+condition exactly when $`f` kills $`I N`. Examples are being a two-sided Hopf ideal
+({name (scope := "TauCeti.RingTheory.Grassmannian.HopfIdeal")}`Module.Grassmannian.hopfIdealLocus`)
+and being isotropic for a bilinear form
+({name (scope := "TauCeti.RingTheory.Grassmannian.Isotropic")}`Module.Grassmannian.isotropicLocus`).
 
-Whenever the formation of `I N` commutes with base change, `I (map f N) = (I N).map f`, this file
-glues these ideals into the ideal sheaf of a closed subscheme of $`G(k, M)`
-({forward}`Module.Grassmannian.schemeIdealLocus`) and proves that it represents the points $`N` with
-$`I N = \bot`. If each `I N` is finitely generated, its closed inclusion is of finite presentation
+Whenever the formation of $`I N` commutes with base change,
+$`I(\operatorname{map}(f, N)) = \operatorname{map}(f, I N)`, this file glues these ideals into the
+ideal sheaf of a closed subscheme of $`G(k, M)` ({forward}`Module.Grassmannian.schemeIdealLocus`)
+and proves that it represents the points $`N` with $`I N = \bot`. If each $`I N` is finitely
+generated, its closed inclusion is of finite presentation
 ({forward}`Module.Grassmannian.locallyOfFinitePresentation_schemeIdealLocus_subschemeι`).
 
 Over an affine open $`U` of $`G(k, M)`, the inclusion
@@ -45,9 +48,9 @@ These closed subschemes are compatible with base change along
 $`\operatorname{Spec} R' \longrightarrow \operatorname{Spec} R`: for a base change $`f : M \to M'`
 of modules along $`R \to R'` ({name}`IsBaseChange.grassmannianSchemeHom`), if the ideal $`I'` of a
 point of $`G(k, M')` over an $`R'`-algebra $`A` is the ideal $`I` of its image in
-`G(k, A ⊗[R] M; A)`, then the closed subscheme cut out by $`I'` is the inverse image of the one cut
-out by $`I` ({forward}`IsBaseChange.comap_grassmannianSchemeHom_schemeIdealLocus`), hence its base
-change to $`\operatorname{Spec} R'`
+$`G(k, A \otimes_{R} M; A)`, then the closed subscheme cut out by $`I'` is the inverse image of the
+one cut out by $`I` ({forward}`IsBaseChange.comap_grassmannianSchemeHom_schemeIdealLocus`), hence
+its base change to $`\operatorname{Spec} R'`
 ({forward}`IsBaseChange.isPullback_grassmannianSchemeHom_schemeIdealLocus`). The tensor product
 $`M' = R' \otimes_{R} M` ({name}`Module.Grassmannian.baseChangeHom`) is the special case
 {forward}`Module.Grassmannian.comap_baseChangeHom_schemeIdealLocus`. Both ideal sheaves are
@@ -55,11 +58,11 @@ determined by their inverse images along morphisms from affine schemes, which cl
 
 ## Main definitions
 
-* `Module.Grassmannian.schemeIdealLocus I hI`: the ideal sheaf on $`G(k, M)` glued from the ideals
-  `I N`.
-* `Module.Grassmannian.schemeIdealLocusHomEquiv I hI A`: the points $`N` of `G(k, A ⊗[R] M; A)` with
-  $`I N = \bot` are the morphisms from $`\operatorname{Spec} A` to the closed subscheme over
-  $`\operatorname{Spec} R`.
+* {forward}`Module.Grassmannian.schemeIdealLocus` applied to $`I` and $`hI`: the ideal sheaf on
+  $`G(k, M)` glued from the ideals $`I N`.
+* {forward}`Module.Grassmannian.schemeIdealLocusHomEquiv` applied to $`I`, $`hI` and $`A`: the
+  points $`N` of $`G(k, A \otimes_{R} M; A)` with $`I N = \bot` are the morphisms from
+  $`\operatorname{Spec} A` to the closed subscheme over $`\operatorname{Spec} R`.
 * {forward}`Module.Grassmannian.chartToLocus`: a morphism to a chart whose kernel contains the
   restricted ideal factors through the closed locus.
 * {forward}`Module.Grassmannian.chartToLocusIso`: a closed immersion whose kernel equals the
@@ -74,7 +77,7 @@ determined by their inverse images along morphisms from affine schemes, which cl
   immersion.
 * {forward}`Module.Grassmannian.comap_toSchemeHom_schemeIdealLocus`: the inverse image of the closed
   subscheme along the morphism $`\operatorname{Spec} A \longrightarrow G(k, M)` classifying a point
-  $`N` is the zero scheme of `I N`.
+  $`N` is the zero scheme of $`I N`.
 * {forward}`Module.Grassmannian.comap_chartι_schemeIdealLocus_eq_ker`: the closed immersion of the
   universal chart quotient has the pullback ideal as its kernel.
 * {forward}`Module.Grassmannian.comap_chartι_schemeIdealLocus`,
@@ -145,11 +148,12 @@ private theorem schemePointIdeal_map
   simp only [schemePointIdeal, hN, hI]
 
 /-- The ideal sheaf of the *closed subscheme of the Grassmannian scheme $`G(k, M)` cut out by a
-base-change-compatible ideal `I N` of each point $`N`*. A morphism
+base-change-compatible ideal $`I N` of each point $`N`*. A morphism
 $`\operatorname{Spec} A \longrightarrow G(k, M)` over $`\operatorname{Spec} R`, classifying a point
-$`N` of `G(k, A ⊗[R] M; A)`, factors through this closed subscheme exactly when $`I N = \bot`
-({forward}`Module.Grassmannian.schemeIdealLocus_le_ker_toSchemeHom_iff`). Over an affine open $`U`,
-its ideal is $`I` of the point over $`\Gamma(G(k, M), U)` classifying the inclusion of $`U`. -/
+$`N` of $`G(k, A \otimes_{R} M; A)`, factors through this closed subscheme exactly when
+$`I N = \bot` ({forward}`Module.Grassmannian.schemeIdealLocus_le_ker_toSchemeHom_iff`). Over an
+affine open $`U`, its ideal is $`I` of the point over $`\Gamma(G(k, M), U)` classifying the
+inclusion of $`U`. -/
 noncomputable def schemeIdealLocus : (scheme R M k).IdealSheafData :=
   (toSpec R M k).idealSheafOfAffinePoints (schemePointIdeal I) (schemePointIdeal_map I hI)
 
@@ -175,7 +179,7 @@ theorem comap_toSchemeHom_schemeIdealLocus {A : Type u} [CommRing A] [Algebra R 
       (schemePointIdeal_map I hI) ⟨toSchemeHom N, toSchemeHom_toSpec N⟩
 
 /-- An inequality of ideal sheaves on $`G(k, M)` can be checked after pulling back along every
-standard chart `chartι R x`. -/
+standard chart {name}`chartι` at $`R` and $`x`. -/
 theorem idealSheafData_le_of_comap_chartι {J₁ J₂ : (scheme R M k).IdealSheafData}
     (h : ∀ x : Fin k → M, J₁.comap (chartι R x) ≤ J₂.comap (chartι R x)) : J₁ ≤ J₂ := by
   rw [← J₁.iInf_map_comap_openCover (chartOpenCover R M k),
@@ -486,8 +490,8 @@ variable {R R' : Type u} [CommRing R] [CommRing R'] [Algebra R R'] {M : Type u} 
 /-- *Base change of a closed subscheme cut out by ideals of points.* Let $`I` be a
 base-change-compatible ideal of points of $`G(k, M)`, and $`I'` one of points of
 $`G(k, R' \otimes_{R} M)`, such that $`I'` of a point over an {lean}`R'`-algebra is $`I` of its
-image in `G(k, A ⊗[R] M; A)`. Then the inverse image of the closed subscheme cut out by $`I` along
-{name}`baseChangeHom` is the closed subscheme cut out by $`I'`. -/
+image in $`G(k, A \otimes_{R} M; A)`. Then the inverse image of the closed subscheme cut out by $`I`
+along {name}`baseChangeHom` is the closed subscheme cut out by $`I'`. -/
 theorem comap_baseChangeHom_schemeIdealLocus
     (h : ∀ {A : Type u} [CommRing A] [Algebra R' A] [Algebra R A] [IsScalarTower R R' A]
       (N : G(k, A ⊗[R'] (R' ⊗[R] M); A)), I (baseChangeEquiv R' N) = I' N) :

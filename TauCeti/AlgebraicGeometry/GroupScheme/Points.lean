@@ -7,6 +7,8 @@ module
 
 public import Mathlib.AlgebraicGeometry.Group.Affine
 
+set_option doc.verso true
+
 /-!
 # Algebra-valued points of group schemes
 
@@ -14,7 +16,7 @@ Restricting group-valued Yoneda along relative spectrum gives a group-valued fun
 commutative algebras. The group law is supplied by the native group object, rather than a
 chosen coordinate presentation. The value-algebra map is relative-spectrum precomposition.
 
-This is `CategoryTheory.yonedaGrp` restricted along relative spectrum. It is defined
+This is {name}`CategoryTheory.yonedaGrp` restricted along relative spectrum. It is defined
 for arbitrary group schemes, without affineness, smoothness or finite type.
 -/
 
@@ -29,8 +31,9 @@ universe u
 
 namespace GroupScheme
 
-/-- The group-valued functor of algebra-valued points of a group scheme over `Spec R`.
-A value-algebra morphism acts by precomposition with its relative spectrum map. -/
+/-- The group-valued functor of algebra-valued points of a group scheme over
+$`\operatorname{Spec} R`. A value-algebra morphism acts by precomposition with its relative spectrum
+map. -/
 noncomputable abbrev algebraPointsFunctor (R : Type u) [CommRing R]
     (G : Grp (Over (Spec (CommRingCat.of R)))) : CommAlgCat.{u} R ⥤ GrpCat.{u} :=
   (opOp (CommAlgCat.{u} R) ⋙ (algSpec (CommRingCat.of R)).op) ⋙ yonedaGrp.obj G

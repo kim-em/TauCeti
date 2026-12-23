@@ -18,26 +18,29 @@ import TauCeti.AlgebraicGeometry.Pullback.Over
 import TauCeti.CategoryTheory.Comma.Over
 import TauCeti.CategoryTheory.Monoidal.Cartesian.ComapRegular
 import TauCeti.CategoryTheory.Monoidal.Grp.Translation
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Surjective homomorphisms of algebraic groups are flat
 
-Let `f : G ⟶ H` be a finite-type homomorphism of group schemes over a field `k`, with `H`
-geometrically reduced and locally of finite type over `k`. If `f` is surjective, then it is
-faithfully flat. The result allows arbitrary dimensions and needs no reducedness, smoothness,
-connectedness or commutativity of `G`.
+Let $`f : G \longrightarrow H` be a finite-type homomorphism of group schemes over a field $`k`,
+with $`H` geometrically reduced and locally of finite type over $`k`. If $`f` is surjective, then it
+is faithfully flat. The result allows arbitrary dimensions and needs no reducedness, smoothness,
+connectedness or commutativity of $`G`.
 
-Over an algebraically closed field the proof is the translation argument. Through `f`, the group
-`G` acts on `H` by left multiplication (`CategoryTheory.Mod.comapRegular`), and the orbit
-morphism of the unit point is `f` (`TauCeti.orbitMap_one_comapRegular`). Left translation by a
-rational point `g` of `G` commutes with `f` and with translation by `f(g)` on `H`. Since `f` is
-surjective, every point of `H` lies in the orbit of the unit, so the translations by rational
-points of `G` act transitively on the closed points of `H`. Generic flatness gives a nonempty open
-subset of `H` over which `f` is flat, and its translates cover `H`
-(`AlgebraicGeometry.Scheme.Hom.flat_of_transitive_closedPoints_of_finiteType`). Over a general
-field, the base change of `f` to an algebraic closure `k^alg` is again a surjective homomorphism
-with geometrically reduced target, and flatness descends along the faithfully flat projection
-from the base change.
+Over an algebraically closed field the proof is the translation argument. Through $`f`, the group
+$`G` acts on $`H` by left multiplication ({name}`CategoryTheory.Mod.comapRegular`), and the orbit
+morphism of the unit point is $`f` ({name}`TauCeti.orbitMap_one_comapRegular`). Left translation by
+a rational point $`g` of $`G` commutes with $`f` and with translation by $`f(g)` on $`H`. Since $`f`
+is surjective, every point of $`H` lies in the orbit of the unit, so the translations by rational
+points of $`G` act transitively on the closed points of $`H`. Generic flatness gives a nonempty open
+subset of $`H` over which $`f` is flat, and its translates cover $`H`
+({name}`AlgebraicGeometry.Scheme.Hom.flat_of_transitive_closedPoints_of_finiteType`). Over a general
+field, the base change of $`f` to an algebraic closure $`k^{\mathrm{alg}}` is again a surjective
+homomorphism with geometrically reduced target, and flatness descends along the faithfully flat
+projection from the base change.
 
 Over an arbitrary base, a finite, locally finitely presented surjective homomorphism is flat
 by the fibrewise criterion when the source is flat and the target is geometrically reduced
@@ -45,18 +48,19 @@ and locally of finite type over the base.
 
 ## Main results
 
-In the namespace `TauCeti.GroupScheme`:
+In the namespace TauCeti.GroupScheme:
 
-* `flat_of_surjective_of_isAlgClosed`: the case of an algebraically closed field, where a reduced
-  target suffices.
-* `flat_of_surjective`: a surjective finite-type homomorphism over a field, with geometrically
-  reduced and locally finite-type target, is flat, hence faithfully flat.
+* {forward (full := TauCeti.GroupScheme.flat_of_surjective_of_isAlgClosed)}`flat_of_surjective_of_isAlgClosed`:
+  the case of an algebraically closed field, where a reduced target suffices.
+* {forward (full := TauCeti.GroupScheme.flat_of_surjective)}`flat_of_surjective`: a surjective
+  finite-type homomorphism over a field, with geometrically reduced and locally finite-type target,
+  is flat, hence faithfully flat.
 
-`CategoryTheory.Over.Hom.flat_left_of_finite_of_surjective` is the arbitrary-base result.
+{forward}`CategoryTheory.Over.Hom.flat_left_of_finite_of_surjective` is the arbitrary-base result.
 
 ## References
 
-* J. S. Milne, *Algebraic Groups* (2017), Proposition 1.65(a), flatness of equivariant
+* J. S. Milne, _Algebraic Groups_ (2017), Proposition 1.65(a), flatness of equivariant
   morphisms.
 * The Stacks Project, Tag 0529, generic flatness over a reduced locally Noetherian base, and
   Lemma 35.23.17 (Tag 02L2), descent of flatness.
@@ -77,7 +81,7 @@ section AlgClosed
 
 variable [IsAlgClosed k] (f : G ⟶ H) [IsMonHom f]
 
-/-- **Surjective homomorphisms of algebraic groups are flat**, over an algebraically closed
+/-- *Surjective homomorphisms of algebraic groups are flat*, over an algebraically closed
 field: a surjective finite-type homomorphism with reduced, locally finite-type target is flat. -/
 theorem flat_of_surjective_of_isAlgClosed [QuasiCompact f.left] [LocallyOfFiniteType f.left]
     [LocallyOfFiniteType H.hom] [IsReduced H.left] [Surjective f.left] : Flat f.left := by
@@ -106,7 +110,7 @@ end AlgClosed
 
 variable (f : G ⟶ H) [IsMonHom f]
 
-/-- **Surjective homomorphisms of algebraic groups are flat.** Over any field, a surjective
+/-- *Surjective homomorphisms of algebraic groups are flat.* Over any field, a surjective
 finite-type homomorphism with geometrically reduced, locally finite-type target is flat. -/
 theorem flat_of_surjective [QuasiCompact f.left] [LocallyOfFiniteType f.left]
     [LocallyOfFiniteType H.hom] [GeometricallyReduced H.hom] [Surjective f.left] :

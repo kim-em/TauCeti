@@ -10,18 +10,20 @@ public import TauCeti.AlgebraicGeometry.GroupScheme.Torsion.Basic
 -- The restriction and its inclusion formula use the kernel presentations of torsion and torsionι.
 import all TauCeti.AlgebraicGeometry.GroupScheme.Torsion.Basic
 
+set_option doc.verso true
+
 /-!
 # Torsion and the kernel of the factorisation dual
 
-For a degree `n` isogeny `f : A ⟶ B` of commutative group schemes, the restriction
-`A[n] ⟶ ker f̂` is a base change of `f`. In particular, a section of the dual kernel
-lifts fpqc-locally to an `n`-torsion section, with ambiguity exactly `ker f`.
-This allows identities of pairings on the dual kernel to be tested on torsion sections
-even when the degree is not invertible on the base.
+For a degree $`n` isogeny $`f : A \longrightarrow B` of commutative group schemes, the restriction
+$`A[n] \longrightarrow \ker \hat{f}` is a base change of $`f`. In particular, a section of the dual
+kernel lifts fpqc-locally to an $`n`-torsion section, with ambiguity exactly $`\ker f`. This allows
+identities of pairings on the dual kernel to be tested on torsion sections even when the degree is
+not invertible on the base.
 
 ## References
 
-* N. M. Katz and B. Mazur, *Arithmetic Moduli of Elliptic Curves*, §2.8.
+* N. M. Katz and B. Mazur, _Arithmetic Moduli of Elliptic Curves_, §2.8.
 -/
 
 public section
@@ -54,7 +56,7 @@ theorem torsionToFactorisationDualKernel_ι :
       (kernel.ι (factorisationDual f hf).hom).hom.hom = torsionι A n ≫ f.hom.hom.hom :=
   congrArg (fun k : torsion A n ⟶ B.toGrp ↦ k.hom.hom) (kernel.lift_ι _ _ _)
 
-/-- The inverse image of the dual kernel under a degree `n` isogeny is `A[n]`. -/
+/-- The inverse image of the dual kernel under a degree {lean}`n` isogeny is $`A[n]`. -/
 theorem isPullback_torsionToFactorisationDualKernel :
     IsPullback (torsionι A n) (torsionToFactorisationDualKernel f hf).hom.hom
       f.hom.hom.hom (kernel.ι (factorisationDual f hf).hom).hom.hom := by

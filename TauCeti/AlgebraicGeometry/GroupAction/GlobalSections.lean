@@ -7,16 +7,20 @@ module
 
 public import TauCeti.AlgebraicGeometry.AffineScheme.Basic
 public import TauCeti.AlgebraicGeometry.Quotient.Affine
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Equivariance of the canonical map to the spectrum of global sections
 
-Let a group `G` act on a scheme `X` by automorphisms, `σ : G →* Aut X`. Then `G` acts on the
-ring of global sections `Γ(X, ⊤)` by pullback along inverses
-(`AlgebraicGeometry.Scheme.globalSectionsMulSemiringAction`), and therefore by automorphisms on
-`Spec Γ(X, ⊤)` (`TauCeti.AffineInvariantQuotient.specAction`). This file proves that the
-canonical morphism `X ⟶ Spec Γ(X, ⊤)` is `G`-equivariant for these two actions
-(`AlgebraicGeometry.Scheme.toSpecΓ_equivariant`).
+Let a group $`G` act on a scheme $`X` by automorphisms, a monoid homomorphism $`\sigma` from $`G` to
+$`\operatorname{Aut}(X)`. Then $`G` acts on the ring of global sections $`\Gamma(X, \top)` by
+pullback along inverses ({name}`AlgebraicGeometry.Scheme.globalSectionsMulSemiringAction`), and
+therefore by automorphisms on $`\operatorname{Spec} \Gamma(X, \top)`
+({name}`TauCeti.AffineInvariantQuotient.specAction`). This file proves that the canonical morphism
+$`X \longrightarrow \operatorname{Spec} \Gamma(X, \top)` is $`G`-equivariant for these two actions
+({forward}`AlgebraicGeometry.Scheme.toSpecΓ_equivariant`).
 -/
 
 public section
@@ -27,9 +31,9 @@ namespace AlgebraicGeometry
 
 universe u v
 
-/-- For a group acting on a scheme `X`, the canonical morphism `X ⟶ Spec Γ(X, ⊤)` is
-`G`-equivariant for `σ` and the induced action `TauCeti.AffineInvariantQuotient.specAction` on
-`Spec Γ(X, ⊤)`. -/
+/-- For a group acting on a scheme {lean}`X`, the canonical morphism {lean}`X ⟶ Spec Γ(X, ⊤)` is
+{lean}`G`-equivariant for {lean}`σ` and the induced action
+{name}`TauCeti.AffineInvariantQuotient.specAction` on {lean}`Spec Γ(X, ⊤)`. -/
 @[reassoc]
 theorem Scheme.toSpecΓ_equivariant {X : Scheme.{u}} {G : Type v} [Group G]
     (σ : G →* Aut X) (g : G) :

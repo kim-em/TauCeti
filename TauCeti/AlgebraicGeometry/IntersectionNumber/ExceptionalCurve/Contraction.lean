@@ -10,6 +10,8 @@ public import TauCeti.AlgebraicGeometry.Normalization.Proper
 import TauCeti.AlgebraicGeometry.Fibers.Composition
 import TauCeti.Topology.KrullDimension.Irreducible
 
+set_option doc.verso true
+
 /-!
 # A normal contraction from a morphism with exceptional fibre
 
@@ -24,8 +26,9 @@ the pulled-back point ideal, as needed to study regularity at the contracted poi
 
 * [The Stacks Project, Lemma 54.16.8](https://stacks.math.columbia.edu/tag/0C2M)
   for the use of the proper–finite factorization to contract the exceptional curve.
-* Adapted from `QPainleve/AlgebraicGeometry/IntersectionNumber/ExceptionalCurve/NormalModel.lean`
-  of [QPainleve](https://github.com/q-painleve-lean/QPainleve) (Apache-2.0).
+* Adapted from the file
+  QPainleve/AlgebraicGeometry/IntersectionNumber/ExceptionalCurve/NormalModel.lean of
+  [QPainleve](https://github.com/q-painleve-lean/QPainleve) (Apache-2.0).
 -/
 
 public section
@@ -40,7 +43,7 @@ variable {X Y : Scheme.{u}} {E : X.IdealSheafData}
 
 namespace IsExceptionalCurveOfFirstKind
 
-/-- If a proper morphism `g` is quasi-finite off an exceptional curve, the source map of its
+/-- If a proper morphism {lean}`g` is quasi-finite off an exceptional curve, the source map of its
 relative normalization is a modification. -/
 theorem isModification_toNormalization [IsIntegral X] (hE : E.IsExceptionalCurveOfFirstKind)
     (g : X ⟶ Y) [IsProper g] (hquasi : ∀ x, x ∉ E.support → g.QuasiFiniteAt x) :
@@ -48,13 +51,13 @@ theorem isModification_toNormalization [IsIntegral X] (hE : E.IsExceptionalCurve
   g.isModification_toNormalization_of_quasiFiniteAt
     (hquasi _ hE.isEffectiveCartier.genericPoint_notMem_support)
 
-/-- If an exceptional curve is the scheme-theoretic fibre over the closed point `p` of a
-proper morphism `g` that is quasi-finite off the curve, the source map `g.toNormalization` of
-the relative normalization has singleton centre `{q}` over `p`, and the scheme-theoretic fibre
-over `q` is the curve. The map `g.fromNormalization` is finite. For integral `X`, the map
-`g.toNormalization` is a modification by `isModification_toNormalization`; if `X` is moreover
-normal, so is the relative normalization, by
-`Scheme.Hom.isNormalScheme_normalization_of_isNormalScheme`. -/
+/-- If an exceptional curve is the scheme-theoretic fibre over the closed point {lean}`p` of a
+proper morphism {lean}`g` that is quasi-finite off the curve, the source map
+{lean}`g.toNormalization` of the relative normalization has singleton centre $`\{q\}` over
+{lean}`p`, and the scheme-theoretic fibre over $`q` is the curve. The map
+{lean}`g.fromNormalization` is finite. For integral {lean}`X`, the map {lean}`g.toNormalization` is
+a modification by {name}`isModification_toNormalization`; if {lean}`X` is moreover normal, so is the
+relative normalization, by {name}`Scheme.Hom.isNormalScheme_normalization_of_isNormalScheme`. -/
 theorem exists_centre_toNormalization_eq_singleton_and_comap_ker_fromSpecResidueField_eq
     [IsLocallyNoetherian Y] (hE : E.IsExceptionalCurveOfFirstKind) (g : X ⟶ Y) [IsProper g] {p : Y}
     (hp : IsClosed ({p} : Set Y)) (hEeq : (Y.fromSpecResidueField p).ker.comap g = E)

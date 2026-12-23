@@ -9,13 +9,15 @@ public import Mathlib.CategoryTheory.Action.Basic
 public import TauCeti.AlgebraicGeometry.Limits.Descent
 public import TauCeti.CategoryTheory.Filtered.Basic
 
+set_option doc.verso true
+
 /-!
 # Spreading out finite monoid actions
 
-Let `S = lim Dᵢ` be a cofiltered limit of quasi-compact quasi-separated schemes with affine
-transition maps. A scheme of finite presentation over `S`, together with an action of a finite
-monoid, comes from a scheme of finite presentation with an action over some `Dᵢ`. In particular,
-this applies to finite group actions. The comparison is an isomorphism of actions over `S`, so
+Let $`S = \lim D_i` be a cofiltered limit of quasi-compact quasi-separated schemes with affine
+transition maps. A scheme of finite presentation over $`S`, together with an action of a finite
+monoid, comes from a scheme of finite presentation with an action over some $`D_i`. In particular,
+this applies to finite group actions. The comparison is an isomorphism of actions over $`S`, so
 it preserves the action maps as scheme morphisms, including over nonreduced bases.
 
 The underlying scheme first spreads out by finite presentation. The finitely many action maps
@@ -23,15 +25,18 @@ then lift to one common stage, and the unit and multiplication equations hold at
 common stage. This supplies equivariant models for constructions involving finite group
 quotients.
 
-The construction uses `IsLimit.exists_isPullback_of_finitePresentation` for the underlying
-scheme, `IsLimit.exists_overPullback_map_comp_eq` for its endomorphisms, and
-`IsLimit.exists_overPullback_map_eq_map` for the action equations. It follows the same
-finite-stage construction as spreading out group laws in
-`TauCeti.AlgebraicGeometry.Limits.GrpObj`.
+The construction uses
+{name (full := CategoryTheory.Limits.IsLimit.exists_isPullback_of_finitePresentation)}`IsLimit.exists_isPullback_of_finitePresentation`
+for the underlying scheme,
+{name (full := CategoryTheory.Limits.IsLimit.exists_overPullback_map_comp_eq)}`IsLimit.exists_overPullback_map_comp_eq`
+for its endomorphisms, and
+{name (full := CategoryTheory.Limits.IsLimit.exists_overPullback_map_eq_map)}`IsLimit.exists_overPullback_map_eq_map`
+for the action equations. It follows the same finite-stage construction as spreading out group laws
+in {module -checked}`TauCeti.AlgebraicGeometry.Limits.GrpObj`.
 
 ## References
 
-* A. Grothendieck, *Éléments de géométrie algébrique IV*, Troisième partie, §8.8.
+* A. Grothendieck, _Éléments de géométrie algébrique IV_, Troisième partie, §8.8.
 * The Stacks Project, Tags 01ZM and 01ZC.
 -/
 

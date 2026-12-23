@@ -8,6 +8,8 @@ module
 public import TauCeti.AlgebraicGeometry.Pullback.AffineCoordinates
 public import TauCeti.AlgebraicGeometry.Limits.Affine.Basic
 
+set_option doc.verso true
+
 /-!
 # Tensor coordinates on affine-transition inverse limits
 

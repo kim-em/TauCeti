@@ -8,11 +8,14 @@ module
 public import TauCeti.AlgebraicGeometry.GroupScheme.Separated
 public import TauCeti.AlgebraicGeometry.NormalCone.Pullback
 
+set_option doc.verso true
+
 /-!
 # The conormal sheaf at the identity of a group scheme
 
-For a group scheme over `S`, `isPullback_diagonal_one` identifies its relative diagonal with the
-inverse image of the identity section under `(x, y) ↦ y⁻¹x`.
+For a group scheme over $`S`,
+{name (full := TauCeti.GroupScheme.isPullback_diagonal_one)}`isPullback_diagonal_one` identifies its
+relative diagonal with the inverse image of the identity section under $`(x, y) \mapsto y^{-1}x`.
 
 If the group scheme is flat, the conormal sheaf of the diagonal is thus the
 pullback of the conormal sheaf of the identity section. This is the left-translation trivialization
@@ -33,7 +36,7 @@ namespace TauCeti.GroupScheme
 
 universe u
 
-/-- The difference map `(x, y) ↦ y⁻¹x` of a flat group scheme is flat. -/
+/-- The difference map $`(x, y) \mapsto y^{-1}x` of a flat group scheme is flat. -/
 instance flat_leftTranslationProd_inv_fst {S : Scheme.{u}} (G : Over S) [GrpObj G]
     [Flat G.hom] : Flat ((leftTranslationProd (𝟙 G)).inv ≫ fst G G).left := by
   rw [Over.comp_left, Over.fst_left]
@@ -42,7 +45,7 @@ instance flat_leftTranslationProd_inv_fst {S : Scheme.{u}} (G : Over S) [GrpObj 
     infer_instance
   infer_instance
 
-/-- For a flat group scheme over `S`, the conormal sheaf of its relative diagonal is
+/-- For a flat group scheme over {lean}`S`, the conormal sheaf of its relative diagonal is
 the pullback of the conormal sheaf of its identity section along the structure morphism. -/
 def conormalDiagonalIsoPullbackOne {S : Scheme.{u}} (G : Over S) [GrpObj G]
     [Flat G.hom] :

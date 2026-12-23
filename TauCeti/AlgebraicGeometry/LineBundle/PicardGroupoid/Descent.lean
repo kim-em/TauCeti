@@ -8,15 +8,20 @@ module
 public import TauCeti.AlgebraicGeometry.Descent.FiniteLocallyFreeSheaf.Fpqc
 public import TauCeti.AlgebraicGeometry.LineBundle.PicardGroupoid.Pseudofunctor
 public import TauCeti.CategoryTheory.Sites.Descent.Core
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The fpqc and fppf stack of Picard groupoids
 
-This module gives the fpqc and fppf stack instances for `picardGroupoidPseudofunctor`.
-The fpqc instance follows from the fpqc stack of invertible modules by
-`Pseudofunctor.core_isStack`; the fppf instance follows by restriction of the topology.
-The fibre equivalence `picardGroupoidPseudofunctorEquiv` is defined in
-`PicardGroupoid/Pseudofunctor.lean`.
+This module gives the fpqc and fppf stack instances for
+{forward_lean (ns := TauCeti.AlgebraicGeometry)}`picardGroupoidPseudofunctor`. The fpqc instance
+follows from the fpqc stack of invertible modules by
+{name (full := CategoryTheory.Pseudofunctor.core_isStack)}`Pseudofunctor.core_isStack`; the fppf
+instance follows by restriction of the topology. The fibre equivalence
+{forward_lean (ns := TauCeti.AlgebraicGeometry)}`picardGroupoidPseudofunctorEquiv` is defined in
+{module}`TauCeti.AlgebraicGeometry.LineBundle.PicardGroupoid.Pseudofunctor`.
 
 ## References
 

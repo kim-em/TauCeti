@@ -7,20 +7,27 @@ module
 
 public import TauCeti.AlgebraicGeometry.Cohomology.EulerCharacteristic
 public import TauCeti.AlgebraicGeometry.LineBundle.Class
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Euler characteristics of line-bundle classes
 
-The truncated Euler characteristic `Scheme.Modules.eulerCharBelow` of an invertible sheaf only
-depends on its class in the Picard group `LineBundleClass X`.
+The truncated Euler characteristic
+{name (full := AlgebraicGeometry.Scheme.Modules.eulerCharBelow)}`Scheme.Modules.eulerCharBelow` of
+an invertible sheaf only depends on its class in the Picard group
+{forward_lean (ns := TauCeti.AlgebraicGeometry.InvertibleSheaf)}`LineBundleClass X`.
 
 ## Main results
 
-* `TauCeti.AlgebraicGeometry.InvertibleSheaf.eulerCharBelow_eq_of_mk_eq`: invertible sheaves with
-  the same class in the Picard group have the same truncated Euler characteristic.
-* `TauCeti.AlgebraicGeometry.LineBundleClass.eulerCharBelow`: the truncated Euler characteristic
-  descended to line-bundle classes, with `LineBundleClass.eulerCharBelow_mk` and
-  `LineBundleClass.eulerCharBelow_one`.
+* {forward}`TauCeti.AlgebraicGeometry.InvertibleSheaf.eulerCharBelow_eq_of_mk_eq`: invertible
+  sheaves with the same class in the Picard group have the same truncated Euler characteristic.
+* {forward}`TauCeti.AlgebraicGeometry.LineBundleClass.eulerCharBelow`: the truncated Euler
+  characteristic descended to line-bundle classes, with
+  {forward (full := TauCeti.AlgebraicGeometry.LineBundleClass.eulerCharBelow_mk)}`LineBundleClass.eulerCharBelow_mk`
+  and
+  {forward (full := TauCeti.AlgebraicGeometry.LineBundleClass.eulerCharBelow_one)}`LineBundleClass.eulerCharBelow_one`.
 -/
 
 public section
@@ -49,8 +56,8 @@ universe u
 
 variable (k : Type u) [Field k] {X : Scheme.{u}} [X.Over (Spec (.of k))]
 
-/-- The truncated Euler characteristic `Σ_{i<n} (−1)ⁱ dim_k Hⁱ` of a line-bundle class, descended
-from `Scheme.Modules.eulerCharBelow`. -/
+/-- The truncated Euler characteristic $`\Sigma_{i<n} (-1)^i \dim_k H^i` of a line-bundle class,
+descended from {name}`Scheme.Modules.eulerCharBelow`. -/
 noncomputable def eulerCharBelow (a : LineBundleClass X) (n : ℕ) : ℤ :=
   lift (fun L ↦ Scheme.Modules.eulerCharBelow k X L.obj n)
     (fun _ _ h ↦ InvertibleSheaf.eulerCharBelow_eq_of_mk_eq k (mk_eq_mk_iff.2 h) n) a

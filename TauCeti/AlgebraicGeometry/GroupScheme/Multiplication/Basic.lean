@@ -8,6 +8,8 @@ module
 public import TauCeti.AlgebraicGeometry.Morphisms.Proper
 public import Mathlib.CategoryTheory.Monoidal.Cartesian.Grp
 
+set_option doc.verso true
+
 /-!
 # Power maps on group schemes
 

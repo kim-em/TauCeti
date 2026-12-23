@@ -10,6 +10,8 @@ public import TauCeti.AlgebraicGeometry.Grassmannian.Projective
 public import TauCeti.AlgebraicGeometry.IdealSheaf.Over
 public import TauCeti.AlgebraicGeometry.ProjectiveSpectrum.ProjectiveOver.Coproduct
 
+set_option doc.verso true
+
 /-!
 # Projectivity of finite coproducts of stable Grassmannians
 
@@ -25,7 +27,7 @@ identification of the rank-one Grassmannian with the projective spectrum of a sy
 
 ## References
 
-* X. Zhu, *An introduction to affine Grassmannians and the geometric Satake equivalence*,
+* X. Zhu, _An introduction to affine Grassmannians and the geometric Satake equivalence_,
   §1.1, for stable Grassmannians in finite lattice charts.
 -/
 
@@ -39,9 +41,9 @@ namespace Module.Grassmannian
 
 variable {R : Type u} [CommRing R] {M : Type u} [AddCommGroup M] [Module R M]
 
-/-- A finite scheme coproduct of stable Grassmannians is projective over `Spec R`, for any
-finite family of quotient ranks with finite Plücker coordinate modules. Its structure map
-is induced by the native structure maps. Repeated ranks retain separate summands. -/
+/-- A finite scheme coproduct of stable Grassmannians is projective over $`\operatorname{Spec} R`,
+for any finite family of quotient ranks with finite Plücker coordinate modules. Its structure map is
+induced by the native structure maps. Repeated ranks retain separate summands. -/
 theorem isProjectiveOver_sigma_schemeStableLocus {ι : Type v} [Finite ι]
     (r : ι → ℕ) (t : Module.End R M) [∀ i, Module.Finite R (⋀[R]^(r i) M)] :
     (∐ fun i ↦ (schemeStableLocus (r i) t).subscheme).IsProjectiveOver R := by

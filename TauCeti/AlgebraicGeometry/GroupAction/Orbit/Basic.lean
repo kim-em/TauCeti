@@ -11,22 +11,26 @@ public import Mathlib.CategoryTheory.Comma.Over.Pullback
 public import TauCeti.CategoryTheory.Monoidal.Cartesian.Action
 import TauCeti.AlgebraicGeometry.Pullback.Carrier
 import TauCeti.CategoryTheory.Comma.Over
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Geometric orbit images of scheme actions
 
-For a group object `G` acting on `X` in schemes over `S`, a section `x` gives an
-orbit morphism `G ⟶ X`. Its geometric orbit is the image of the underlying scheme
-map, including nonclosed points. Define its closure and boundary in the same
-underlying topological space. Under any base change `f : S' ⟶ S`, the orbit of the
-pulled-back section is the preimage of the original orbit (`orbit_pullback`), and
-when `f` is universally open the same holds for the orbit closure and boundary
-(`orbitClosure_pullback`, `orbitBoundary_pullback`).
+For a group object $`G` acting on $`X` in schemes over $`S`, a section $`x` gives an orbit morphism
+$`G \longrightarrow X`. Its geometric orbit is the image of the underlying scheme map, including
+nonclosed points. Define its closure and boundary in the same underlying topological space. Under
+any base change $`f : S' \longrightarrow S`, the orbit of the pulled-back section is the preimage of
+the original orbit ({forward (full := TauCeti.SchemeAction.orbit_pullback)}`orbit_pullback`), and
+when $`f` is universally open the same holds for the orbit closure and boundary
+({forward (full := TauCeti.SchemeAction.orbitClosure_pullback)}`orbitClosure_pullback`,
+{forward (full := TauCeti.SchemeAction.orbitBoundary_pullback)}`orbitBoundary_pullback`).
 
-Translation by any section of `G` preserves all
+Translation by any section of $`G` preserves all
 three sets, and moving the base section by the action gives the same orbit.
-The translation homeomorphisms assemble into an action of the sections of `G`
-on the underlying space of `X`, under which the orbit is invariant.
+The translation homeomorphisms assemble into an action of the sections of $`G`
+on the underlying space of $`X`, under which the orbit is invariant.
 Equivariant morphisms carry orbit images onto orbit images. Lifts of ambient
 translations through a monomorphism give automorphisms with the same group laws
 and preserve the induced base morphism.
@@ -36,8 +40,8 @@ These statements supply the invariant sets on which local closedness and
 orbit-dimension arguments can be made with additional geometric hypotheses;
 no subscheme structure or comparison with rational-point orbits is asserted here.
 
-The morphism identities come from `TauCeti.orbitMap` and
-`TauCeti.translation`, using Mathlib's native internal actions.
+The morphism identities come from {name}`TauCeti.orbitMap` and
+{name}`TauCeti.translation`, using Mathlib's native internal actions.
 -/
 
 public noncomputable section
@@ -68,16 +72,16 @@ theorem mem_orbit (x : 𝟙_ (Over S) ⟶ X) (p : X.left) :
 theorem orbit_def (x : 𝟙_ (Over S) ⟶ X) :
     orbit G x = Set.range (orbitMap G x).left := (rfl)
 
-/-- The orbit morphism sends a section `g` of `G` to the translate `g • x`, as a morphism of
-underlying schemes. -/
+/-- The orbit morphism sends a section {lean}`g` of {lean}`G` to the translate $`g \cdot x`, as a
+morphism of underlying schemes. -/
 @[reassoc (attr := simp)]
 theorem left_comp_orbitMap_left (x : 𝟙_ (Over S) ⟶ X) (g : 𝟙_ (Over S) ⟶ G) :
     g.left ≫ (orbitMap G x).left = (g • x).left := by
   simpa only [toUnit_unit, Category.id_comp, Over.comp_left] using
     congrArg (fun f ↦ f.left) (comp_orbitMap G g x)
 
-/-- The points underlying a translate of a section `x` by a section of `G` lie in the geometric
-orbit of `x`. -/
+/-- The points underlying a translate of a section {lean}`x` by a section of {lean}`G` lie in the
+geometric orbit of {lean}`x`. -/
 theorem smul_left_apply_mem_orbit (x : 𝟙_ (Over S) ⟶ X) (g : 𝟙_ (Over S) ⟶ G)
     (a : (𝟙_ (Over S)).left) :
     (g • x).left a ∈ orbit G x :=

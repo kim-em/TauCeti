@@ -10,20 +10,23 @@ public import TauCeti.AlgebraicGeometry.Hilbert.Basic
 public import TauCeti.AlgebraicGeometry.Hilbert.Curve.Basic
 public import TauCeti.AlgebraicGeometry.Morphisms.Smooth.RelativeDimension
 import TauCeti.AlgebraicGeometry.EffectiveCartierDivisor.QuasiFiniteSubscheme
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Hilbert families and relative divisors on smooth curves
 
-On a smooth relative curve, finite locally free closed subschemes of degree `d` correspond
-to relative effective Cartier divisors finite over the base and of degree `d`.
+On a smooth relative curve, finite locally free closed subschemes of degree $`d` correspond
+to relative effective Cartier divisors finite over the base and of degree $`d`.
 For a proper smooth relative curve finiteness of the divisors follows from properness,
 giving a natural isomorphism of the Hilbert functor and the degree subfunctor.
 A representation of the Hilbert functor therefore supplies the universal effective
 Cartier divisor on its representing object.
 
 Over a field, the Hilbert functor of a proper smooth curve is representable in every degree,
-so the degree-`d` relative effective Cartier divisors form a representable functor
-(`TauCeti.AlgebraicGeometry.isRepresentable_relativeEffectiveCartierDegreeSubfunctor`).
+so the degree-$`d` relative effective Cartier divisors form a representable functor
+({forward}`TauCeti.AlgebraicGeometry.isRepresentable_relativeEffectiveCartierDegreeSubfunctor`).
 
 ## References
 
@@ -44,9 +47,9 @@ section SmoothCurve
 
 variable {X S : Scheme.{u}} (f : X ⟶ S) [SmoothOfRelativeDimension 1 f] (d : ℕ)
 
-/-- On a smooth relative curve, a relative effective Cartier divisor finite over the base
-and of constant rank `d` is exactly a finite locally free closed subscheme of degree `d`.
-Both directions keep the defining ideal sheaf. -/
+/-- On a smooth relative curve, a relative effective Cartier divisor finite over the base and of
+constant rank {lean}`d` is exactly a finite locally free closed subscheme of degree {lean}`d`. Both
+directions keep the defining ideal sheaf. -/
 def relativeEffectiveCartierIdealEquivFiniteLocallyFreeOfDegree :
     {I : X.IdealSheafData // I.IsRelativeEffectiveCartier f ∧ IsFinite (I.subschemeι ≫ f) ∧
       (I.subschemeι ≫ f).finrank = fun _ ↦ d} ≃
@@ -96,8 +99,8 @@ private def hilbertRelativeEffectiveCartierEquiv (T : (Over S)ᵒᵖ) :
   left_inv _ := Subtype.ext rfl
   right_inv _ := Subtype.ext (Subtype.ext rfl)
 
-/-- On a proper smooth relative curve, finite locally free closed subschemes of degree `d`
-and relative effective Cartier divisors of degree `d` define naturally isomorphic functors. -/
+/-- On a proper smooth relative curve, finite locally free closed subschemes of degree {lean}`d`
+and relative effective Cartier divisors of degree {lean}`d` define naturally isomorphic functors. -/
 def hilbertFunctorIsoRelativeEffectiveCartierDegreeSubfunctor :
     hilbertFunctor f d ≅ (relativeEffectiveCartierDegreeSubfunctor f d).toFunctor :=
   NatIso.ofComponents (fun T ↦ (hilbertRelativeEffectiveCartierEquiv f d T).toIso) (by
@@ -140,9 +143,9 @@ section Field
 variable {k : Type u} [Field k] {C : Scheme.{u}} (g : C ⟶ Spec (.of k))
   [SmoothOfRelativeDimension 1 g] [IsProper g]
 
-/-- **The Hilbert scheme of points of a curve.** For a proper curve smooth of relative dimension
-one over a field, the relative effective Cartier divisors of degree `d` form a representable functor
-on all test schemes, in every degree. -/
+/-- *The Hilbert scheme of points of a curve.* For a proper curve smooth of relative dimension one
+over a field, the relative effective Cartier divisors of degree {lean}`d` form a representable
+functor on all test schemes, in every degree. -/
 instance isRepresentable_relativeEffectiveCartierDegreeSubfunctor (d : ℕ) :
     (relativeEffectiveCartierDegreeSubfunctor g d).toFunctor.IsRepresentable :=
   have := Hilbert.isRepresentable_hilbertFunctor_of_smoothOfRelativeDimension_one_of_isProper g d

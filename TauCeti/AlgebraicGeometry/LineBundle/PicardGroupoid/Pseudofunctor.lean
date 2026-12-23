@@ -9,6 +9,8 @@ public import TauCeti.AlgebraicGeometry.Descent.FiniteLocallyFreeSheaf.Basic
 public import TauCeti.AlgebraicGeometry.LineBundle.PicardGroupoid.Basic
 public import TauCeti.CategoryTheory.Bicategory.Functor.Core
 
+set_option doc.verso true
+
 /-!
 # The pseudofunctor of Picard groupoids
 
@@ -103,7 +105,7 @@ instance picardGroupoidPseudofunctor_isGroupoid (T : LocallyDiscrete Scheme.{u}�
   Descent.invertiblePseudofunctor.core_obj_isGroupoid T
 
 /-- Over each scheme the fibre of the pseudofunctor is its Picard groupoid.
-The equivalence is the core of `Descent.invertiblePseudofunctorEquiv`. -/
+The equivalence is the core of {name}`Descent.invertiblePseudofunctorEquiv`. -/
 -- The morphism and pullback comparison equations use the functor's object map in their types.
 @[expose]
 noncomputable def picardGroupoidPseudofunctorEquiv (X : Scheme.{u}) :
@@ -148,7 +150,7 @@ theorem picardGroupoidPseudofunctorEquiv_inverse_map_iso_hom (X : Scheme.{u})
     ((picardGroupoidPseudofunctorEquiv X).inverse.map φ).iso.hom =
       (Descent.invertiblePseudofunctorEquiv X).inverse.map φ.iso.hom := (rfl)
 
-/-- Restricting the Picard pseudofunctor along `f` agrees with Picard groupoid pullback
+/-- Restricting the Picard pseudofunctor along {lean}`f` agrees with Picard groupoid pullback
 under the fibre equivalences. -/
 noncomputable def picardGroupoidPseudofunctorEquivPullbackIso {X Y : Scheme.{u}} (f : X ⟶ Y) :
     (picardGroupoidPseudofunctor.map f.op.toLoc).toFunctor ⋙

@@ -8,23 +8,27 @@ module
 public import TauCeti.AlgebraicGeometry.LineBundle.Functoriality
 public import TauCeti.AlgebraicGeometry.LineBundle.NonvanishingLocus
 public import TauCeti.AlgebraicGeometry.BaseChangeSection
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Line bundles along a section of a morphism
 
-Let `π : X ⟶ S` have a section `e`. Over an open `W` of `S` on which every function on `π⁻¹ W`
-is pulled back from `W`, a section of a line bundle `L` over `π⁻¹ W`, on which `L` is trivial, is
-determined by its pullback along `e`
-(`AlgebraicGeometry.Scheme.Modules.eq_of_pullbackSectionsLE_eq`): the difference of two such
-sections is a function on `π⁻¹ W`, hence pulled back from `W`, where `e` recovers it. Every
-generator of `e^* L` over `W` is the pullback of a generator of `L` over `π⁻¹ W`
-(`AlgebraicGeometry.Scheme.Modules.exists_pullbackSectionsLE_eq_of_le_nonvanishingLocus`).
+Let $`\pi : X \longrightarrow S` have a section $`e`. Over an open $`W` of $`S` on which every
+function on $`\pi^{-1} W` is pulled back from $`W`, a section of a line bundle $`L` over
+$`\pi^{-1} W`, on which $`L` is trivial, is determined by its pullback along $`e`
+({forward}`AlgebraicGeometry.Scheme.Modules.eq_of_pullbackSectionsLE_eq`): the difference of two
+such sections is a function on $`\pi^{-1} W`, hence pulled back from $`W`, where $`e` recovers it.
+Every generator of $`e^* L` over $`W` is the pullback of a generator of $`L` over $`\pi^{-1} W`
+({forward}`AlgebraicGeometry.Scheme.Modules.exists_pullbackSectionsLE_eq_of_le_nonvanishingLocus`).
 
-Suppose now that `π_* 𝒪_X = 𝒪_S`, in the form that every `π.app V : Γ(S, V) ⟶ Γ(X, π⁻¹ V)` is
-surjective. If `L` is trivial over `π⁻¹ U` for every member `U` of an open cover of `S`, and
-along `e`, then local lifts of a fixed generator of `e^* L` glue to a nowhere vanishing global
-section, and `L` is trivial
-(`TauCeti.AlgebraicGeometry.LineBundleClass.eq_one_of_pullback_ι_eq_one`). This is how the
+Suppose now that $`\pi_* \mathcal{O}_X = \mathcal{O}_S`, in the form that every map
+{name}`AlgebraicGeometry.Scheme.Hom.app` of $`\pi` at $`V`, from $`\Gamma(S, V)` to
+$`\Gamma(X, \pi^{-1} V)`, is surjective. If $`L` is trivial over $`\pi^{-1} U` for every member $`U`
+of an open cover of $`S`, and along $`e`, then local lifts of a fixed generator of $`e^* L` glue to
+a nowhere vanishing global section, and $`L` is trivial
+({forward}`TauCeti.AlgebraicGeometry.LineBundleClass.eq_one_of_pullback_ι_eq_one`). This is how the
 seesaw principle over an affine base is glued over a general base.
 -/
 
@@ -53,10 +57,11 @@ theorem _root_.AlgebraicGeometry.Scheme.Hom.nonvanishingLocus_pullbackSectionsLE
   rw [Scheme.Hom.nonvanishingLocus_pullbackSectionsLE, ha,
     preimage_preimage_of_comp_eq_id π he U, inf_eq_left.mpr h]
 
-/-- **Sections are determined along a section of the base.** Let `π : X ⟶ S` have a section `e`,
-and let `W` be an open of `S` over which every function on `π⁻¹ W` is pulled back from `W`. If a
-line bundle `L` on `X` is trivial over `π⁻¹ W`, two of its sections over `π⁻¹ W` with the same
-pullback along `e` are equal. -/
+/-- *Sections are determined along a section of the base.* Let $`\pi : X \longrightarrow S` have a
+section {lean}`e`, and let {lean}`W` be an open of {lean}`S` over which every function on
+$`\pi^{-1} W` is pulled back from {lean}`W`. If a line bundle {lean}`L` on {lean}`X` is trivial over
+$`\pi^{-1} W`, two of its sections over $`\pi^{-1} W` with the same pullback along {lean}`e` are
+equal. -/
 theorem eq_of_pullbackSectionsLE_eq (he : e ≫ π = 𝟙 S) {W : S.Opens}
     (hπ : Function.Surjective (π.app W)) {L : X.Modules}
     [TauCeti.AlgebraicGeometry.SheafOfModules.isInvertible X L]
@@ -78,10 +83,11 @@ theorem eq_of_pullbackSectionsLE_eq (he : e ≫ π = 𝟙 S) {W : S.Opens}
     (hzero.trans (zero_smul _ _).symm)
   rw [← sub_eq_zero, ← hf, hg, map_zero, zero_smul]
 
-/-- **Trivializations along a section extend over the preimage.** Let `π : X ⟶ S` have a section
-`e`, and let `L` be a line bundle on `X` trivial over `π⁻¹ W`. Every section of `e^* L` over `W`
-vanishing nowhere on `W` is the pullback along `e` of a section of `L` over `π⁻¹ W` vanishing
-nowhere on `π⁻¹ W`. -/
+/-- *Trivializations along a section extend over the preimage.* Let $`\pi : X \longrightarrow S`
+have a section {lean}`e`, and let {lean}`L` be a line bundle on {lean}`X` trivial over
+$`\pi^{-1} W`. Every section of $`e^* L` over {lean}`W` vanishing nowhere on {lean}`W` is the
+pullback along {lean}`e` of a section of {lean}`L` over $`\pi^{-1} W` vanishing nowhere on
+$`\pi^{-1} W`. -/
 theorem exists_pullbackSectionsLE_eq_of_le_nonvanishingLocus (he : e ≫ π = 𝟙 S) {W : S.Opens}
     (hW : W ≤ e ⁻¹ᵁ π ⁻¹ᵁ W) {L : X.Modules}
     [TauCeti.AlgebraicGeometry.SheafOfModules.isInvertible X L] {t : Γ(L, π ⁻¹ᵁ W)}
@@ -112,10 +118,12 @@ open TauCeti.AlgebraicGeometry.Scheme.Modules
 
 variable {X S : Scheme.{u}}
 
-/-- **Triviality is local on the base, given triviality along a section.** Let `π : X ⟶ S` have a
-section `e` and satisfy `π_* 𝒪_X = 𝒪_S`, in the form that every `π.app V` is surjective. If a
-line-bundle class `c` on `X` is trivial over `π⁻¹ Uᵢ` for every member of an open cover `(Uᵢ)` of
-`S`, and its pullback along `e` is trivial, then `c` is trivial. -/
+/-- *Triviality is local on the base, given triviality along a section.* Let
+$`\pi : X \longrightarrow S` have a section {lean}`e` and satisfy
+$`\pi_* \mathcal{O}_X = \mathcal{O}_S`, in the form that every map
+{name}`AlgebraicGeometry.Scheme.Hom.app` of $`\pi` at an open $`V` is surjective. If a line-bundle
+class {lean}`c` on {lean}`X` is trivial over $`\pi^{-1} U_i` for every member of an open cover
+$`(U_i)` of {lean}`S`, and its pullback along {lean}`e` is trivial, then {lean}`c` is trivial. -/
 theorem eq_one_of_pullback_ι_eq_one {π : X ⟶ S} {e : S ⟶ X} (he : e ≫ π = 𝟙 S)
     (hπ : ∀ V, Function.Surjective (π.app V)) (c : LineBundleClass X) {ι : Type*}
     (U : ι → S.Opens) (hU : ⨆ i, U i = ⊤)

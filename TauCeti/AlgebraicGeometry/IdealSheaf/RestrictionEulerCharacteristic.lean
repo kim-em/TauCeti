@@ -7,15 +7,17 @@ module
 
 public import TauCeti.AlgebraicGeometry.IdealSheaf.EulerCharacteristic
 
+set_option doc.verso true
+
 /-!
 # Euler characteristics of restriction to a closed subscheme
 
-Tensoring the ideal sequence of a closed subscheme `D = V(I)` with a vector bundle
-`E` gives `0 → E ⊗ I → E → i_* (E|D) → 0`. If `Hⁿ(D, E|D)` vanishes, its
-connecting map is zero. Thus the degree-`n + 1` Euler characteristics on the ambient
-scheme differ by the degree-`n` Euler characteristic of the restriction. If instead
-`Hⁿ(X, E ⊗ I)` vanishes, the degree-`n` Euler characteristics on the ambient scheme differ by
-the degree-`n` Euler characteristic of the restriction.
+Tensoring the ideal sequence of a closed subscheme $`D = V(I)` with a vector bundle $`E` gives
+$`0 \to E \otimes I \to E \to i_*(E|_D) \to 0`. If $`H^n(D, E|D)` vanishes, its connecting map is
+zero. Thus the degree-$`n + 1` Euler characteristics on the ambient scheme differ by the degree-$`n`
+Euler characteristic of the restriction. If instead $`H^n(X, E \otimes I)` vanishes, the degree-$`n`
+Euler characteristics on the ambient scheme differ by the degree-$`n` Euler characteristic of the
+restriction.
 
 ## References
 

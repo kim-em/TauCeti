@@ -10,6 +10,8 @@ public import TauCeti.AlgebraicGeometry.GroupScheme.Kernel.Basic
 public import TauCeti.AlgebraicGeometry.GroupScheme.Torsion.Basic
 import TauCeti.AlgebraicGeometry.Morphisms.Thickening
 
+set_option doc.verso true
+
 /-!
 # Formal unramifiedness of a group scheme homomorphism
 

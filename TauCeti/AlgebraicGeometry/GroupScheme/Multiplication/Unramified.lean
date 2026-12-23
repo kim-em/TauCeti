@@ -12,6 +12,8 @@ import TauCeti.AlgebraicGeometry.GroupScheme.Infinitesimal.Derivation
 import TauCeti.CategoryTheory.Comma.Over
 import TauCeti.CategoryTheory.Monoidal.Cartesian.Mon
 
+set_option doc.verso true
+
 /-!
 # Formally unramified multiplication on commutative group schemes
 

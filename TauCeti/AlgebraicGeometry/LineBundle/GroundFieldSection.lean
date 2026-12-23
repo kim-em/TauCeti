@@ -17,6 +17,8 @@ import TauCeti.AlgebraicGeometry.Modules.Sections
 import TauCeti.AlgebraicGeometry.Morphisms.Smooth.GeometricallyReduced
 import TauCeti.AlgebraicGeometry.Morphisms.Smooth.RationalPoint
 
+set_option doc.verso true
+
 /-!
 # Nonvanishing sections at points descended from the ground field
 

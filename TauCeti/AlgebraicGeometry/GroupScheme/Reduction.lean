@@ -12,6 +12,8 @@ public import Mathlib.RingTheory.Valuation.ValuationRing
 import Mathlib.AlgebraicGeometry.ValuativeCriterion
 import TauCeti.AlgebraicGeometry.Morphisms.SchemeTheoreticallyDominant
 
+set_option doc.verso true
+
 /-!
 # Reduction of monoid-scheme points over a valuation ring
 
@@ -23,8 +25,8 @@ points.
 
 ## References
 
-* AxiomMath, *Mordell*, `Mordell/AbelianVariety/Reduction/Basic.lean` at commit
-  `5678849972bbad0fb58362c61b553f413a33c86a`.
+* AxiomMath, _Mordell_, Mordell/AbelianVariety/Reduction/Basic.lean at commit
+  5678849972bbad0fb58362c61b553f413a33c86a.
 -/
 
 public section
@@ -43,7 +45,8 @@ section Restriction
 
 variable (B : Type u) [CommRing B] [Algebra R B]
 
-/-- Restriction of integral points of a monoid scheme along the spectrum map of an `R`-algebra. -/
+/-- Restriction of integral points of a monoid scheme along the spectrum map of an
+{lean}`R`-algebra. -/
 noncomputable def restrictIntegralPointsHom :
     (𝟙_ (Over (Spec (.of R))) ⟶ G) →*
       (Over.mk (Spec.map (CommRingCat.ofHom (algebraMap R B))) ⟶ G) :=

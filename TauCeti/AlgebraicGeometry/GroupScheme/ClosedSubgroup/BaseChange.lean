@@ -13,44 +13,50 @@ public import TauCeti.AlgebraicGeometry.IdealSheaf.Comap
 public import TauCeti.CategoryTheory.Comma.Over
 import TauCeti.CategoryTheory.Monoidal.Cartesian.Over
 import TauCeti.AlgebraicGeometry.GroupScheme.ClosedSubgroup.Criterion
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Base change of closed subgroup schemes
 
-Let `G` be a group scheme over `X` and `s : Y ⟶ X` a morphism of schemes. The base change of `G`
-to `Y` is the group scheme `(Over.pullback s).mapGrp.obj G` over `Y`. This file shows that a closed
-subgroup scheme `P` of `G` base-changes to a closed subgroup scheme of the base change of `G`: the
-base change of a closed immersion of group schemes is again a closed immersion, since its
-underlying morphism is the pullback of the original one along the projection
-`G ×_X Y ⟶ G`.
+Let $`G` be a group scheme over $`X` and $`s : Y \longrightarrow X` a morphism of schemes. The base
+change of $`G` to $`Y` is the group scheme the image of $`G` under
+{name}`CategoryTheory.Functor.mapGrp` of the functor {name}`CategoryTheory.Over.pullback` $`s` over
+$`Y`. This file shows that a closed subgroup scheme $`P` of $`G` base-changes to a closed subgroup
+scheme of the base change of $`G`: the base change of a closed immersion of group schemes is again a
+closed immersion, since its underlying morphism is the pullback of the original one along the
+projection $`G \times_X Y \longrightarrow G`.
 
-More generally, let `g : G' ⟶ G` be a morphism of group schemes lying over `f : S' ⟶ S` and
-compatible with multiplication, let `V(D)` be a closed subscheme of `G`, and let
-`ρ : V(D.comap g) ⟶ V(D)` be induced by `g`. Then `V(D.comap g)` is a subgroup scheme of `G'`
-exactly when `D` vanishes on three morphisms to `G`: the identity of `G` composed with `f`; the
-product of the two points of `G` with values in `V(D.comap g) ×_{S'} V(D.comap g)` obtained by
-composing its two projections with `ρ` and the inclusion of `V(D)` into `G`, which lie over the
-same morphism to `S`; and the inverse of the point `ρ` composed with that inclusion
-(`TauCeti.GroupScheme.exists_grpObj_isMonHom_comap_iff_le`). In
-particular the inverse image of a closed subgroup scheme is a closed subgroup scheme
-(`TauCeti.GroupScheme.exists_grpObj_isMonHom_comap`); the converse holds along flat surjective
-base changes (`TauCeti.AlgebraicGeometry.GroupScheme.ClosedSubgroup.FlatDescent`).
+More generally, let $`g : G' \longrightarrow G` be a morphism of group schemes lying over
+$`f : S' \longrightarrow S` and compatible with multiplication, let $`V(D)` be a closed subscheme of
+$`G`, and let $`\rho : V(\operatorname{comap}(D, g)) \longrightarrow V(D)` be induced by $`g`. Then
+$`V(\operatorname{comap}(D, g))` is a subgroup scheme of $`G'` exactly when $`D` vanishes on three
+morphisms to $`G`: the identity of $`G` composed with $`f`; the product of the two points of $`G`
+with values in $`V(\operatorname{comap}(D, g)) \times_{S'} V(\operatorname{comap}(D, g))` obtained
+by composing its two projections with $`\rho` and the inclusion of $`V(D)` into $`G`, which lie over
+the same morphism to $`S`; and the inverse of the point $`\rho` composed with that inclusion
+({forward}`TauCeti.GroupScheme.exists_grpObj_isMonHom_comap_iff_le`). In particular the inverse
+image of a closed subgroup scheme is a closed subgroup scheme
+({forward}`TauCeti.GroupScheme.exists_grpObj_isMonHom_comap`); the converse holds along flat
+surjective base changes
+({module -checked}`TauCeti.AlgebraicGeometry.GroupScheme.ClosedSubgroup.FlatDescent`).
 
 ## Main declarations
 
-* `TauCeti.ClosedSubgroupScheme.baseChange s P`: the base change of a closed subgroup scheme `P`
-  of `G` along `s`, a closed subgroup scheme of the base change of `G`.
-* `TauCeti.ClosedSubgroupScheme.baseChange_mk`: the base change of the closed subgroup scheme
-  represented by a closed immersion `i` is represented by the base change of `i`.
-* `TauCeti.ClosedSubgroupScheme.baseChange_mono`: base change preserves inclusions of closed
-  subgroup schemes.
-* `TauCeti.GroupScheme.exists_grpObj_isMonHom_comap_iff_le`: the closed-subgroup criterion for an
-  inverse image `V(D.comap g)`, stated in terms of `D`.
-* `TauCeti.GroupScheme.exists_grpObj_isMonHom_comap`: inverse images of closed subgroup schemes
-  are closed subgroup schemes.
-* `TauCeti.GroupScheme.exists_grpObj_isMonHom_comap_pullback_fst_iff`: the inverse image of `V(D)`
-  in the base change of `G` is a subgroup scheme exactly when the base change of `V(D)` is one, with
-  the base change of the inclusion as homomorphism.
+* {forward_lean}`TauCeti.ClosedSubgroupScheme.baseChange s P`: the base change of a closed subgroup
+  scheme $`P` of $`G` along $`s`, a closed subgroup scheme of the base change of $`G`.
+* {forward}`TauCeti.ClosedSubgroupScheme.baseChange_mk`: the base change of the closed subgroup
+  scheme represented by a closed immersion $`i` is represented by the base change of $`i`.
+* {forward}`TauCeti.ClosedSubgroupScheme.baseChange_mono`: base change preserves inclusions of
+  closed subgroup schemes.
+* {forward}`TauCeti.GroupScheme.exists_grpObj_isMonHom_comap_iff_le`: the closed-subgroup criterion
+  for an inverse image $`V(\operatorname{comap}(D, g))`, stated in terms of $`D`.
+* {forward}`TauCeti.GroupScheme.exists_grpObj_isMonHom_comap`: inverse images of closed subgroup
+  schemes are closed subgroup schemes.
+* {forward}`TauCeti.GroupScheme.exists_grpObj_isMonHom_comap_pullback_fst_iff`: the inverse image of
+  $`V(D)` in the base change of $`G` is a subgroup scheme exactly when the base change of $`V(D)` is
+  one, with the base change of the inclusion as homomorphism.
 -/
 
 public section
@@ -69,20 +75,21 @@ instance isClosedImmersion_pullback_mapGrp_map (i : K ⟶ G) [IsClosedImmersion 
   MorphismProperty.of_isPullback (Over.isPullback_pullback_map_left s i.hom.hom).flip
     inferInstance
 
-/-- The **base change of a closed subgroup scheme** `P` of `G` along `s : Y ⟶ X`: the closed
-subgroup scheme of the base change `(Over.pullback s).mapGrp.obj G` represented by the base change
-of the inclusion of `P`. -/
+/-- The *base change of a closed subgroup scheme* {lean}`P` of {lean}`G` along
+$`s : Y \longrightarrow X`: the closed subgroup scheme of the base change
+{lean}`(Over.pullback s).mapGrp.obj G` represented by the base change of the inclusion of {lean}`P`.
+-/
 noncomputable def baseChange (P : ClosedSubgroupScheme G) :
     ClosedSubgroupScheme ((Over.pullback s).mapGrp.obj G) :=
   mk ((Over.pullback s).mapGrp.map P.val.arrow)
 
-/-- The base change of `P` is represented by the base change of the inclusion of `P`. -/
+/-- The base change of {lean}`P` is represented by the base change of the inclusion of {lean}`P`. -/
 theorem baseChange_def (P : ClosedSubgroupScheme G) :
     baseChange s P = mk ((Over.pullback s).mapGrp.map P.val.arrow) :=
   (rfl)
 
-/-- The base change of the closed subgroup scheme represented by a closed immersion `i` is
-represented by the base change of `i`. -/
+/-- The base change of the closed subgroup scheme represented by a closed immersion {lean}`i` is
+represented by the base change of {lean}`i`. -/
 @[simp]
 theorem baseChange_mk (i : K ⟶ G) [IsClosedImmersion i.hom.hom.left] :
     baseChange s (mk i) = mk ((Over.pullback s).mapGrp.map i) := by
@@ -116,13 +123,15 @@ variable {S S' : Scheme.{u}} {f : S' ⟶ S} {G : Over S} {G' : Over S'} [GrpObj 
 
 include hμ
 
-/-- **The closed-subgroup criterion for an inverse image.** Let `g : G' ⟶ G` be a morphism of
-group schemes lying over `f : S' ⟶ S` and compatible with multiplication, let `V(D) ⊆ G` be a
-closed subscheme, and let `ρ : V(D.comap g) ⟶ V(D)` be induced by `g`. Then `V(D.comap g)` is a
-subgroup scheme of `G'` exactly when `D` vanishes on the identity of `G` composed with `f`, on the
-product of the two points of `G` with values in `V(D.comap g) ×_{S'} V(D.comap g)` obtained by
-composing its two projections with `ρ` and the inclusion of `V(D)` into `G`, and on the inverse of
-the point `ρ` composed with that inclusion. -/
+/-- *The closed-subgroup criterion for an inverse image.* Let $`g : G' \longrightarrow G` be a
+morphism of group schemes lying over $`f : S' \longrightarrow S` and compatible with multiplication,
+let $`V(D) \subseteq G` be a closed subscheme, and let
+$`\rho : V(\operatorname{comap}(D, g)) \longrightarrow V(D)` be induced by {lean}`g`. Then
+$`V(\operatorname{comap}(D, g))` is a subgroup scheme of {lean}`G'` exactly when {lean}`D` vanishes
+on the identity of {lean}`G` composed with {lean}`f`, on the product of the two points of {lean}`G`
+with values in $`V(\operatorname{comap}(D, g)) \times_{S'} V(\operatorname{comap}(D, g))` obtained
+by composing its two projections with $`\rho` and the inclusion of $`V(D)` into {lean}`G`, and on
+the inverse of the point $`\rho` composed with that inclusion. -/
 theorem exists_grpObj_isMonHom_comap_iff_le :
     (∃ _ : GrpObj (Over.mk ((D.comap g).subschemeι ≫ G'.hom)),
       IsMonHom (Over.homMk (D.comap g).subschemeι :
@@ -141,9 +150,10 @@ theorem exists_grpObj_isMonHom_comap_iff_le :
     Over.inv_left_comp_of_mul_left_comp w hμ, subschemeMap_subschemeι_assoc, hμ,
     pullback.map_comp_assoc, subschemeMap_subschemeι, Category.id_comp, Category.comp_id]
 
-/-- **Closed subgroup schemes are stable under inverse image.** Let `g : G' ⟶ G` be a morphism of
-group schemes lying over `f : S' ⟶ S` and compatible with multiplication. If the closed subscheme
-of `G` cut out by `D` is a subgroup scheme, then so is its inverse image in `G'`. -/
+/-- *Closed subgroup schemes are stable under inverse image.* Let $`g : G' \longrightarrow G` be a
+morphism of group schemes lying over $`f : S' \longrightarrow S` and compatible with multiplication.
+If the closed subscheme of {lean}`G` cut out by {lean}`D` is a subgroup scheme, then so is its
+inverse image in {lean}`G'`. -/
 theorem exists_grpObj_isMonHom_comap
     (hD : ∃ _ : GrpObj (Over.mk (D.subschemeι ≫ G.hom)),
       IsMonHom (Over.homMk D.subschemeι : Over.mk (D.subschemeι ≫ G.hom) ⟶ G)) :
@@ -156,12 +166,12 @@ theorem exists_grpObj_isMonHom_comap
 
 omit hμ [GrpObj G] in
 open scoped Obj in
-/-- **Inverse images in a base change are base changes.** For a monoid object `G` over `S`, such as
-a group scheme, a closed subscheme `V(D)` of `G` and a morphism `f : S' ⟶ S`, the inverse image of
-`V(D)` in the base change `G ×_S S'` is a subgroup scheme exactly when the base change of `V(D)`
-along `f` carries a group law for which the base change of the inclusion of `V(D)` is a
-homomorphism. The two are identified by the canonical isomorphism of the inverse image with the base
-change of `V(D)`. -/
+/-- *Inverse images in a base change are base changes.* For a monoid object {lean}`G` over
+{lean}`S`, such as a group scheme, a closed subscheme $`V(D)` of {lean}`G` and a morphism
+$`f : S' \longrightarrow S`, the inverse image of $`V(D)` in the base change $`G \times_S S'` is a
+subgroup scheme exactly when the base change of $`V(D)` along {lean}`f` carries a group law for
+which the base change of the inclusion of $`V(D)` is a homomorphism. The two are identified by the
+canonical isomorphism of the inverse image with the base change of $`V(D)`. -/
 theorem exists_grpObj_isMonHom_comap_pullback_fst_iff [MonObj G] (f : S' ⟶ S) :
     (∃ _ : GrpObj (Over.mk ((D.comap (pullback.fst G.hom f)).subschemeι ≫
         ((Over.pullback f).obj G).hom)),

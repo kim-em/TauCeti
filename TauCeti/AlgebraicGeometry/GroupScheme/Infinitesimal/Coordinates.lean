@@ -9,51 +9,56 @@ public import TauCeti.AlgebraicGeometry.GroupScheme.Infinitesimal.Basic
 public import TauCeti.AlgebraicGeometry.Morphisms.Etale.Coordinates
 import Mathlib.Algebra.TrivSqZeroExt.Ideal
 import TauCeti.Algebra.TrivSqZeroExt.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Unit coordinates of infinitesimal points
 
-The subgroup `TauCeti.GroupScheme.infinitesimalPoints` is defined along a morphism of schemes in
-`Infinitesimal.Basic`. Here we use it along `Spec.map ψ`, for a ring homomorphism `ψ : C ⟶ C'`
-and a `C`-valued point `t` of the base of `G`. For regular functions `z i` on an open `U` of `G`,
-this file defines the *coordinates relative to the unit* of a point `y` as the differences
-`z i (y) - z i (1)` and proves their properties.
+The subgroup {name}`TauCeti.GroupScheme.infinitesimalPoints` is defined along a morphism of schemes
+in {module}`TauCeti.AlgebraicGeometry.GroupScheme.Infinitesimal.Basic`. Here we use it along
+$`\operatorname{Spec}(\psi)`, for a ring homomorphism $`\psi : C \longrightarrow C'` and a
+$`C`-valued point $`t` of the base of $`G`. For regular functions $`z(i)` on an open $`U` of $`G`,
+this file defines the _coordinates relative to the unit_ of a point $`y` as the differences
+$`z(i)(y) - z(i)(1)` and proves their properties.
 
-When `ψ` is surjective with kernel of square zero, the `z i` are étale coordinates on `U` and the
-unit point lies in `U`, the coordinates relative to the unit identify the infinitesimal points with
-the vectors with entries in the kernel of `ψ`: this is the first step towards the Lie algebra of
-`G` read on points with values in square-zero extensions.
+When $`\psi` is surjective with kernel of square zero, the $`z(i)` are étale coordinates on $`U` and
+the unit point lies in $`U`, the coordinates relative to the unit identify the infinitesimal points
+with the vectors with entries in the kernel of $`\psi`: this is the first step towards the Lie
+algebra of $`G` read on points with values in square-zero extensions.
 
 ## Main definitions
 
-* `TauCeti.GroupScheme.unitCoordinates`: the coordinates `z i (y) - z i (1)` of a point `y`
-  relative to the unit point.
+* {forward}`TauCeti.GroupScheme.unitCoordinates`: the coordinates $`z(i)(y) - z(i)(1)` of a point
+  $`y` relative to the unit point.
 
 ## Main results
 
-* `TauCeti.GroupScheme.unitCoordinates_comp`: the coordinates relative to the unit are compatible
-  with change of rings.
-* `TauCeti.GroupScheme.unitCoordinates_mem_ker`: the coordinates relative to the unit of an
-  infinitesimal point lie in the kernel of `ψ`, when the point and the unit point lie in the domain
-  of the functions.
-* `TauCeti.GroupScheme.existsUnique_mem_infinitesimalPoints_unitCoordinates_eq`: for étale
-  coordinates around the unit point and `ψ` surjective with kernel of square zero, every vector
-  with entries in the kernel of `ψ` is the vector of coordinates relative to the unit of exactly
+* {forward}`TauCeti.GroupScheme.unitCoordinates_comp`: the coordinates relative to the unit are
+  compatible with change of rings.
+* {forward}`TauCeti.GroupScheme.unitCoordinates_mem_ker`: the coordinates relative to the unit of an
+  infinitesimal point lie in the kernel of $`\psi`, when the point and the unit point lie in the
+  domain of the functions.
+* {forward}`TauCeti.GroupScheme.existsUnique_mem_infinitesimalPoints_unitCoordinates_eq`: for étale
+  coordinates around the unit point and $`\psi` surjective with kernel of square zero, every vector
+  with entries in the kernel of $`\psi` is the vector of coordinates relative to the unit of exactly
   one infinitesimal point.
-* `TauCeti.GroupScheme.exists_unitCoordinates_mul_comp_eq`: **linearization.** For étale
-  coordinates `z` around the unit point over `s : Spec B ⟶ S` and an endomorphism `f` of `G`, the
-  coordinates of `f (y * x)` are linear forms over `B` in those of `y` and `x`, for all points
-  `y`, `x` infinitesimal for a surjection with square-zero kernel. The proof pulls `y` and `x`
-  back from two universal infinitesimal points over `B ⊕ B ^ (n ⊕ n)`.
+* {forward}`TauCeti.GroupScheme.exists_unitCoordinates_mul_comp_eq`: *linearization.* For étale
+  coordinates $`z` around the unit point over $`s : \operatorname{Spec} B \longrightarrow S` and an
+  endomorphism $`f` of $`G`, the coordinates of $`f(y \cdot x)` are linear forms over $`B` in those
+  of $`y` and $`x`, for all points $`y`, $`x` infinitesimal for a surjection with square-zero
+  kernel. The proof pulls $`y` and $`x` back from two universal infinitesimal points over
+  $`B \oplus B^{n \oplus n}`.
 
 ## References
 
-* Compare `New.IsInfinitesimal`, `New.tangentCoords` and
-  `New.IsEtaleChart.existsUnique_tangentCoords_eq`
-  (`Lib/Shimura/AbelianScheme/TangentCoordinates`, in the folder `grh` of
-  https://github.com/lsernau/grh-lean, commit 72fead102f663d5c7a407964a13dc0cf9d977207, Apache 2.0,
-  Copyright 2026 Anthropic, PBC), cited for infinitesimal points of a group scheme and their
-  coordinates.
+* Compare the source's predicate of infinitesimal points, its tangent coordinates and its uniqueness
+  lemma for the tangent coordinates of an étale chart
+  ([Lib/Shimura/AbelianScheme/TangentCoordinates](https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/Lib/Shimura/AbelianScheme/TangentCoordinates.lean),
+  in the folder grh of https://github.com/lsernau/grh-lean, commit
+  72fead102f663d5c7a407964a13dc0cf9d977207, Apache 2.0, Copyright 2026 Anthropic, PBC), cited for
+  infinitesimal points of a group scheme and their coordinates.
 -/
 
 public section
@@ -76,30 +81,30 @@ section Monoid
 
 variable [MonObj G]
 
-/-- The *coordinates relative to the unit* of a ring-valued point `y` of a group scheme `G`, for
-regular functions `z i` on an open `U` of `G`: the differences of the values of the `z i` at `y`
-and at the unit point. -/
+/-- The _coordinates relative to the unit_ of a ring-valued point {lean}`y` of a group scheme
+{lean}`G`, for regular functions $`z(i)` on an open {lean}`U` of {lean}`G`: the differences of the
+values of the $`z(i)` at {lean}`y` and at the unit point. -/
 noncomputable def unitCoordinates (z : n → Γ(G.left, U)) (y : Over.mk t ⟶ G) : n → C :=
   fun i ↦ Scheme.Hom.sectionValue (R := C) y.left (z i) -
     Scheme.Hom.sectionValue (R := C) (1 : Over.mk t ⟶ G).left (z i)
 
-/-- The `i`-th coordinate relative to the unit of a point `y` is the difference of the values of
-`z i` at `y` and at the unit point. -/
+/-- The {lean}`i`-th coordinate relative to the unit of a point {lean}`y` is the difference of the
+values of {lean}`z i` at {lean}`y` and at the unit point. -/
 theorem unitCoordinates_apply (z : n → Γ(G.left, U)) (y : Over.mk t ⟶ G) (i : n) :
     unitCoordinates z y i = Scheme.Hom.sectionValue (R := C) y.left (z i) -
       Scheme.Hom.sectionValue (R := C) (1 : Over.mk t ⟶ G).left (z i) :=
   (rfl)
 
-/-- The coordinates relative to the unit of the unit point are `0`. -/
+/-- The coordinates relative to the unit of the unit point are $`0`. -/
 @[simp]
 theorem unitCoordinates_one (z : n → Γ(G.left, U)) :
     unitCoordinates z (1 : Over.mk t ⟶ G) = 0 :=
   funext fun i ↦ by rw [unitCoordinates_apply, sub_self, Pi.zero_apply]
 
-/-- **Change of rings for coordinates relative to the unit.** For a morphism `q` over `S` induced
-by a ring homomorphism `χ : C ⟶ D`, the coordinates relative to the unit of the restriction
-`q ≫ y` are the images under `χ` of those of `y`, when `y` and the unit point factor through the
-domain of the functions. -/
+/-- *Change of rings for coordinates relative to the unit.* For a morphism {lean}`q` over {lean}`S`
+induced by a ring homomorphism $`\chi : C \longrightarrow D`, the coordinates relative to the unit
+of the restriction $`q \gg y` are the images under {lean}`χ` of those of {lean}`y`, when {lean}`y`
+and the unit point factor through the domain of the functions. -/
 theorem unitCoordinates_comp (z : n → Γ(G.left, U)) {y : Over.mk t ⟶ G}
     (hU : (1 : Over.mk t ⟶ G).left ⁻¹ᵁ U = ⊤) (hyU : y.left ⁻¹ᵁ U = ⊤)
     {D : CommRingCat.{u}} {t' : Spec D ⟶ S} {χ : C ⟶ D} (q : Over.mk t' ⟶ Over.mk t)
@@ -114,8 +119,9 @@ end Monoid
 
 variable [GrpObj G]
 
-/-- The coordinates relative to the unit of a point that is infinitesimal for `ψ` lie in the
-kernel of `ψ`, when the point and the unit point factor through the domain of the functions. -/
+/-- The coordinates relative to the unit of a point that is infinitesimal for {lean}`ψ` lie in the
+kernel of {lean}`ψ`, when the point and the unit point factor through the domain of the functions.
+-/
 theorem unitCoordinates_mem_ker (z : n → Γ(G.left, U))
     (hU : (1 : Over.mk t ⟶ G).left ⁻¹ᵁ U = ⊤) {y : Over.mk t ⟶ G} (hyU : y.left ⁻¹ᵁ U = ⊤)
     (hy : y ∈ infinitesimalPoints G (Spec.map ψ) t) (i : n) :
@@ -126,10 +132,10 @@ theorem unitCoordinates_mem_ker (z : n → Γ(G.left, U))
 
 end Coordinates
 
-/-- For étale coordinates `z` on an open `U` of a group scheme `G` through which the unit point
-factors, and a surjective ring homomorphism `ψ : C ⟶ C'` whose kernel has square zero, every vector
-with entries in the kernel of `ψ` is the vector of coordinates relative to the unit of exactly one
-point that is infinitesimal for `ψ`. -/
+/-- For étale coordinates {lean}`z` on an open {lean}`U` of a group scheme {lean}`G` through which
+the unit point factors, and a surjective ring homomorphism $`\psi : C \longrightarrow C'` whose
+kernel has square zero, every vector with entries in the kernel of {lean}`ψ` is the vector of
+coordinates relative to the unit of exactly one point that is infinitesimal for {lean}`ψ`. -/
 theorem existsUnique_mem_infinitesimalPoints_unitCoordinates_eq [GrpObj G] {n : Type u}
     {U : G.left.Opens} {z : n → Γ(G.left, U)} (hz : G.hom.IsEtaleCoordinates U z)
     (hψ : Function.Surjective ψ) (hker : RingHom.ker ψ.hom ^ 2 = ⊥)
@@ -155,8 +161,9 @@ section Linearization
 
 variable [GrpObj G] {n : Type u} [Fintype n] {B : CommRingCat.{u}}
 
-/-- Sending the basis vectors of `B ^ (n ⊕ n)` to elements `L j` of the square-zero kernel of
-`ψ` defines a ring homomorphism `χ` from `B ⊕ B ^ (n ⊕ n)` to `C`, extending `φ : B ⟶ C`. -/
+/-- Sending the basis vectors of $`B^{n \oplus n}` to elements $`L(j)` of the square-zero kernel of
+{lean}`ψ` defines a ring homomorphism $`\chi` from $`B \oplus B^{n \oplus n}` to {lean}`C`,
+extending $`\varphi : B \longrightarrow C`. -/
 private lemma exists_trivSqZeroExt_hom (φ : B ⟶ C) (ψ : C ⟶ C')
     (hker : RingHom.ker ψ.hom ^ 2 = ⊥) (L : n ⊕ n → C) (hL : ∀ j, L j ∈ RingHom.ker ψ.hom) :
     ∃ χ : CommRingCat.of (TrivSqZeroExt B (n ⊕ n → B)) ⟶ C,
@@ -176,12 +183,14 @@ private lemma exists_trivSqZeroExt_hom (φ : B ⟶ C) (ψ : C ⟶ C')
   · ext e
     simp [TrivSqZeroExt.liftOfMulEqZero_apply, hψL]
 
-/-- **Pull-back from the universal points.** Let `Y k` be points of `G` over
-`Spec (B ⊕ B ^ (n ⊕ n)) ⟶ Spec B ⟶ S`, infinitesimal for the projection to `B`, whose
-coordinates relative to the unit are the basis vectors `k i`. For points `y`, `x` over
-`Spec.map φ ≫ s`, infinitesimal for a surjective `ψ` with kernel of square zero, there is a ring
-homomorphism `χ` sending the basis vectors to the coordinates of `y` and `x` and a morphism `q`
-over `S` with `q.left = Spec.map χ` that pulls `Y Sum.inl` and `Y Sum.inr` back to `y` and `x`. -/
+/-- *Pull-back from the universal points.* Let $`Y(k)` be points of {lean}`G` over
+$`\operatorname{Spec} (B \oplus B^{n \oplus n}) \longrightarrow \operatorname{Spec} B \longrightarrow S`,
+infinitesimal for the projection to {lean}`B`, whose coordinates relative to the unit are the basis
+vectors $`k(i)`. For points {lean}`y`, {lean}`x` over {lean}`Spec.map φ ≫ s`, infinitesimal for a
+surjective {lean}`ψ` with kernel of square zero, there is a ring homomorphism $`\chi` sending the
+basis vectors to the coordinates of {lean}`y` and {lean}`x` and a morphism $`q` over {lean}`S` with
+underlying morphism of schemes $`\operatorname{Spec}(\chi)` that pulls {lean}`Y Sum.inl` and
+{lean}`Y Sum.inr` back to {lean}`y` and {lean}`x`. -/
 private lemma exists_comp_eq_of_universal [DecidableEq n] {s : Spec B ⟶ S} {U : G.left.Opens}
     {z : n → Γ(G.left, U)} (hz : G.hom.IsEtaleCoordinates U z)
     (hU : ∀ ⦃C : CommRingCat.{u}⦄ (φ : B ⟶ C), (1 : Over.mk (Spec.map φ ≫ s) ⟶ G).left ⁻¹ᵁ U = ⊤)
@@ -229,12 +238,13 @@ private lemma exists_comp_eq_of_universal [DecidableEq n] {s : Spec B ⟶ S} {U 
     simp [hχ, Pi.single_apply]
   exact ⟨χ, hχ, q, rfl, hpull Sum.inl hy rfl, hpull Sum.inr hx rfl⟩
 
-/-- **Linearization on infinitesimal points.** Let `z` be étale coordinates on an open `U` of a
-group scheme `G` through which the unit point over `s : Spec B ⟶ S` factors, and `f` an
-endomorphism of `G`. There are elements `b i j` of `B` such that for every `φ : B ⟶ C`, every
-surjective `ψ : C ⟶ C'` with kernel of square zero and points `y`, `x` over `Spec.map φ ≫ s`
-infinitesimal for `ψ`, the coordinates relative to the unit of `f (y * x)` are the linear forms
-`∑ j, φ (b i j) * L j` in the coordinates `L` of `y` and `x`. -/
+/-- *Linearization on infinitesimal points.* Let {lean}`z` be étale coordinates on an open {lean}`U`
+of a group scheme {lean}`G` through which the unit point over {lean}`s : Spec B ⟶ S` factors, and
+{lean}`f` an endomorphism of {lean}`G`. There are elements $`b(i, j)` of {lean}`B` such that for
+every $`\varphi : B \longrightarrow C`, every surjective $`\psi : C \longrightarrow C'` with kernel
+of square zero and points $`y`, $`x` over {forward_lean}`Spec.map φ ≫ s` infinitesimal for $`\psi`,
+the coordinates relative to the unit of $`f(y \cdot x)` are the linear forms
+$`\sum_j \varphi(b(i, j)) \cdot L(j)` in the coordinates $`L` of $`y` and $`x`. -/
 theorem exists_unitCoordinates_mul_comp_eq {s : Spec B ⟶ S} {U : G.left.Opens}
     {z : n → Γ(G.left, U)} (hz : G.hom.IsEtaleCoordinates U z)
     (h₁ : (1 : Over.mk s ⟶ G).left ⁻¹ᵁ U = ⊤) (f : G ⟶ G) [IsMonHom f] :

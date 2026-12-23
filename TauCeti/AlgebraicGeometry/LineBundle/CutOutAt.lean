@@ -8,40 +8,49 @@ module
 public import TauCeti.AlgebraicGeometry.LineBundle.HomogeneousCoordinates
 public import TauCeti.AlgebraicGeometry.Scheme.SectionValue
 public import TauCeti.RingTheory.MvPolynomial.CutOut
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Ideals cut out at a point by linear systems
 
-Let `Z ⊆ K ^ J` be a set of vectors over a field `K`, with its ideal `TauCeti.chartIdeal Z c` in
-the chart `c ∈ J`. Let `X` be a scheme with linear systems: line bundles `L a` with global sections
-`s a j`, `j ∈ J`, and let `t` be a `K`-point of `X`. The ideals of `Z` are *cut out at `t` by the
-linear systems*, with ranks `n` up to `i` in the degrees `r ^ j`
-(`AlgebraicGeometry.Scheme.Hom.IsCutOutAt`), if `t` is not a base point of any `L a`, and for
-every choice of homogeneous coordinates `w a` of `t` for the sections `s a`, of charts `l a`
-containing `t` (that is, with `w a (l a) ≠ 0`), and of a chart `c`, the ideal of `Z` in the chart
-`c` is cut out (`TauCeti.IsCutOut`) in that chart by the affine coordinates `w a / w a (l a)` of
-the linear systems at `t`. Homogeneous coordinates at a point with values in a field exist and
-are unique up to a unit, which does not change the affine coordinates, so one choice suffices.
+Let $`Z \subseteq K^J` be a set of vectors over a field $`K`, with its ideal
+{name}`TauCeti.chartIdeal` of $`Z` and $`c` in the chart $`c \in J`. Let $`X` be a scheme with
+linear systems: line bundles $`L(a)` with global sections $`s(a, j)`, $`j \in J`, and let $`t` be a
+$`K`-point of $`X`. The ideals of $`Z` are *cut out at $`t` by the linear systems*, with ranks $`n`
+up to $`i` in the degrees $`r^j` ({forward}`AlgebraicGeometry.Scheme.Hom.IsCutOutAt`), if $`t` is
+not a base point of any $`L(a)`, and for every choice of homogeneous coordinates $`w(a)` of $`t` for
+the sections $`s(a)`, of charts $`l(a)` containing $`t` (that is, with $`w(a, l(a)) \neq 0`), and of
+a chart $`c`, the ideal of $`Z` in the chart $`c` is cut out ({name}`TauCeti.IsCutOut`) in that
+chart by the affine coordinates $`w(a) / w(a, l(a))` of the linear systems at $`t`. Homogeneous
+coordinates at a point with values in a field exist and are unique up to a unit, which does not
+change the affine coordinates, so one choice suffices.
 
 ## Main definitions and results
 
-* `AlgebraicGeometry.Scheme.Hom.IsCutOutAt`: the ideals of a set are cut out at a point by linear
-  systems.
-* `AlgebraicGeometry.Scheme.Hom.isCutOutAt_iff`,
-  `AlgebraicGeometry.Scheme.Hom.isCutOutAt_iff_exists`: it suffices to test one choice of
+* {forward}`AlgebraicGeometry.Scheme.Hom.IsCutOutAt`: the ideals of a set are cut out at a point by
+  linear systems.
+* {forward}`AlgebraicGeometry.Scheme.Hom.isCutOutAt_iff`,
+  {forward}`AlgebraicGeometry.Scheme.Hom.isCutOutAt_iff_exists`: it suffices to test one choice of
   homogeneous coordinates.
-* `AlgebraicGeometry.Scheme.Hom.IsCutOutAt.isCutOut`: base change along `φ : R → K`; at a `K`-point
-  `Spec φ ≫ x`, the ideals are cut out by the images under `φ` of the affine coordinates at `x`.
+* {forward}`AlgebraicGeometry.Scheme.Hom.IsCutOutAt.isCutOut`: base change along
+  $`\varphi : R \to K`; at a $`K`-point $`\operatorname{Spec} \varphi \gg x`, the ideals are cut out
+  by the images under $`\varphi` of the affine coordinates at $`x`.
 
 ## Attribution
 
-Adapted from `New.Variety.ThetaNull.IsCutOutAt` and `New.Variety.ThetaNull.isCutOut_of_isCutOutAt`
-in `src/Lib/Shimura/ThetaModuli/FlatClosure.lean` of `lsernau/grh-lean`, commit `72fead1`
+Adapted from the source's definition of ideals cut out at a point (New.Variety.ThetaNull.IsCutOutAt)
+and the source's lemma deriving cut-out ideals from ideals cut out at a point in
+[src/Lib/Shimura/ThetaModuli/FlatClosure.lean](https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/src/Lib/Shimura/ThetaModuli/FlatClosure.lean)
+of [lsernau/grh-lean](https://github.com/lsernau/grh-lean), commit [72fead1][grhlean-72fead1]
 (Apache 2.0, Copyright 2026 Anthropic, PBC):
 https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/src/Lib/Shimura/ThetaModuli/FlatClosure.lean
 There the linear systems are maps to projective space with transition functions; here they are
 global sections of line bundles, read at the point through homogeneous coordinates
-(`AlgebraicGeometry.Scheme.Hom.IsHomogeneousCoordinates`).
+({name}`AlgebraicGeometry.Scheme.Hom.IsHomogeneousCoordinates`).
+
+[grhlean-72fead1]: https://github.com/lsernau/grh-lean/tree/72fead102f663d5c7a407964a13dc0cf9d977207
 -/
 
 public section
@@ -56,12 +65,13 @@ namespace AlgebraicGeometry.Scheme.Hom
 
 variable {X : Scheme.{u}} {K : Type u} [Field K] {ι J : Type*}
 
-/-- The ideals of `Z ⊆ K ^ J` are *cut out at the `K`-point `t` by the linear systems* `(L a, s a)`,
-with ranks `n` up to `i` in the degrees `r ^ j`: `t` is not a base point of any of them (for
-homogeneous coordinates `w a` of `t` for the sections `s a`, some chart `l a` has
-`w a (l a) ≠ 0`), and for all homogeneous coordinates `w a`, all charts `l a` containing `t` and
-every chart `c`, the ideal of `Z` in the chart `c` is cut out in the chart `c` by the affine
-coordinates `w a / w a (l a)` of the linear systems at `t`, with ranks `n` up to `i`. -/
+/-- The ideals of $`Z \subseteq K^J` are _cut out at the {lean}`K`-point {lean}`t` by the linear
+systems_ $`(L(a), s(a))`, with ranks {lean}`n` up to {lean}`i` in the degrees $`r^j`: {lean}`t` is
+not a base point of any of them (for homogeneous coordinates $`w(a)` of {lean}`t` for the sections
+$`s(a)`, some chart $`l(a)` has $`w(a, l(a)) \neq 0`), and for all homogeneous coordinates $`w(a)`,
+all charts $`l(a)` containing {lean}`t` and every chart $`c`, the ideal of {lean}`Z` in the chart
+$`c` is cut out in the chart $`c` by the affine coordinates $`w(a) / w(a, l(a))` of the linear
+systems at {lean}`t`, with ranks {lean}`n` up to {lean}`i`. -/
 def IsCutOutAt (r i : ℕ) (n : ℕ → ℕ) (L : ι → InvertibleSheaf X) (s : ∀ a, J → Γ((L a).obj, ⊤))
     (t : Spec (.of K) ⟶ X) (Z : Set (J → K)) : Prop :=
   (∀ w : ι → J → Γ(Spec (.of K), ⊤), (∀ a, t.IsHomogeneousCoordinates (L a).obj (s a) (w a)) →
@@ -76,9 +86,9 @@ def IsCutOutAt (r i : ℕ) (n : ℕ → ℕ) (L : ι → InvertibleSheaf X) (s :
 variable {r i : ℕ} {n : ℕ → ℕ} {L : ι → InvertibleSheaf X} {s : ∀ a, J → Γ((L a).obj, ⊤)}
   {t : Spec (.of K) ⟶ X} {Z : Set (J → K)}
 
-/-- To check that the ideals of `Z` are cut out at `t` by linear systems, it suffices to use one
-choice `w` of homogeneous coordinates of `t`: the others are unit multiples of it, with the same
-charts and the same affine coordinates. -/
+/-- To check that the ideals of {lean}`Z` are cut out at {lean}`t` by linear systems, it suffices to
+use one choice {lean}`w` of homogeneous coordinates of {lean}`t`: the others are unit multiples of
+it, with the same charts and the same affine coordinates. -/
 theorem isCutOutAt_iff {w : ι → J → Γ(Spec (.of K), ⊤)}
     (hw : ∀ a, t.IsHomogeneousCoordinates (L a).obj (s a) (w a)) :
     t.IsCutOutAt r i n L s Z ↔ (∃ l : ι → J, ∀ a, (ΓSpecIso (.of K)).hom (w a (l a)) ≠ 0) ∧
@@ -109,8 +119,9 @@ theorem isCutOutAt_iff {w : ι → J → Γ(Spec (.of K), ⊤)}
     rw [heq]
     exact h.2 l hl c
 
-/-- The ideals of `Z` are cut out at `t` by linear systems iff they are so for some choice of
-homogeneous coordinates of `t`, which exist since `t` has values in a field. -/
+/-- The ideals of {lean}`Z` are cut out at {lean}`t` by linear systems iff they are so for some
+choice of homogeneous coordinates of {lean}`t`, which exist since {lean}`t` has values in a field.
+-/
 theorem isCutOutAt_iff_exists : t.IsCutOutAt r i n L s Z ↔
     ∃ w : ι → J → Γ(Spec (.of K), ⊤), (∀ a, t.IsHomogeneousCoordinates (L a).obj (s a) (w a)) ∧
       (∃ l : ι → J, ∀ a, (ΓSpecIso (.of K)).hom (w a (l a)) ≠ 0) ∧
@@ -121,11 +132,12 @@ theorem isCutOutAt_iff_exists : t.IsCutOutAt r i n L s Z ↔
   choose w hw using fun a ↦ exists_isHomogeneousCoordinates_of_isLocalRing t (L a) (s a)
   exact ⟨w, hw, (isCutOutAt_iff hw).1 h⟩
 
-/-- **Base change of cut-out ideals.** Let `x` be an `R`-point of `X` with homogeneous coordinates
-`w a` for the sections `s a`, and `φ : R → K` a ring map such that the images under `φ` of the
-coordinates `w a (l a)` are nonzero. If the ideals of `Z` are cut out at the `K`-point
-`Spec φ ≫ x` by the linear systems, then in each chart `c` they are cut out by the images under
-`φ` of the affine coordinates `w a / w a (l a)` of the linear systems at `x`. -/
+/-- *Base change of cut-out ideals.* Let {lean}`x` be an {lean}`R`-point of {name}`X` with
+homogeneous coordinates $`w(a)` for the sections $`s(a)`, and $`\varphi : R \to K` a ring map such
+that the images under {lean}`φ` of the coordinates $`w(a, l(a))` are nonzero. If the ideals of
+{lean}`Z` are cut out at the {lean}`K`-point $`\operatorname{Spec} \varphi \gg x` by the linear
+systems, then in each chart {lean}`c` they are cut out by the images under {lean}`φ` of the affine
+coordinates $`w(a) / w(a, l(a))` of the linear systems at {lean}`x`. -/
 theorem IsCutOutAt.isCutOut {R : Type u} [CommRing R] (φ : R →+* K) {x : Spec (.of R) ⟶ X}
     {w : ι → J → Γ(Spec (.of R), ⊤)} (hw : ∀ a, x.IsHomogeneousCoordinates (L a).obj (s a) (w a))
     {l : ι → J} (hl : ∀ a, φ ((ΓSpecIso (.of R)).hom (w a (l a))) ≠ 0)

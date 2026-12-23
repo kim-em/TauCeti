@@ -7,6 +7,9 @@ module
 
 public import Mathlib.AlgebraicGeometry.Morphisms.ClosedImmersion
 public import Mathlib.CategoryTheory.Limits.Shapes.WidePullbacks
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Wide pullbacks of closed subschemes
@@ -25,14 +28,15 @@ namespace AlgebraicGeometry.Scheme.IdealSheafData
 
 variable {X : Scheme.{u}} {J : Type v} (I : J → X.IdealSheafData)
 
-/-- The wide pullback cone over `X` with vertex `(⨆ j, I j).subscheme` and legs
-`inclusion (le_iSup I j)`. -/
+/-- The wide pullback cone over {lean}`X` with vertex {lean}`(⨆ j, I j).subscheme` and legs
+{forward_lean}`inclusion (le_iSup I j)`. -/
 noncomputable abbrev widePullbackCone : WidePullbackCone (fun j : J ↦ (I j).subschemeι) :=
   WidePullbackCone.mk (⨆ j : J, I j).subschemeι (fun j ↦ inclusion (le_iSup I j))
     (fun _ ↦ inclusion_subschemeι _)
 
-/-- The cone `widePullbackCone I` is limiting: `(⨆ j, I j).subscheme` is the wide pullback
-of the closed subschemes `(I j).subscheme` over `X`. -/
+/-- The cone {lean}`widePullbackCone I` is limiting: {lean}`(⨆ j, I j).subscheme` is the wide
+pullback of the closed subschemes {name}`AlgebraicGeometry.Scheme.IdealSheafData.subscheme` of
+$`I(j)`, for $`j` in $`J`, over {lean}`X`. -/
 noncomputable def isLimitWidePullbackCone : IsLimit (widePullbackCone I) :=
   let liftCone : ∀ s : WidePullbackCone (fun j : J ↦ (I j).subschemeι),
       s.pt ⟶ (⨆ j : J, I j).subscheme := fun s ↦
@@ -60,8 +64,8 @@ instance hasWidePullback_subschemeι :
     HasWidePullback X (fun j : J ↦ (I j).subscheme) (fun j : J ↦ (I j).subschemeι) :=
   ⟨⟨_, isLimitWidePullbackCone I⟩⟩
 
-/-- The wide pullback over `X` of closed subschemes `I : J → X.IdealSheafData` is isomorphic to
-the closed subscheme of `⨆ j, I j`. -/
+/-- The wide pullback over {lean}`X` of closed subschemes {lean}`I : J → X.IdealSheafData` is
+isomorphic to the closed subscheme of {lean}`⨆ j, I j`. -/
 noncomputable def widePullbackSubschemeIso :
     widePullback X (fun j : J ↦ (I j).subscheme) (fun j : J ↦ (I j).subschemeι) ≅
       (⨆ j : J, I j).subscheme :=

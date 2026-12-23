@@ -17,59 +17,68 @@ import TauCeti.AlgebraicGeometry.Curves.Degree.Power
 import TauCeti.AlgebraicGeometry.EffectiveCartierDivisor.TensorProduct
 import TauCeti.Data.Nat.Choose.Sum
 import TauCeti.RingTheory.Length.Free
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The thickenings of an exceptional curve
 
-Let `E ⊆ X` be an exceptional curve of the first kind, with ideal sheaf `I = 𝒪_X(-E)`, so that
-`E ≅ ℙ¹_κ` and the conormal bundle `𝒪_X(-E)|_E` is `𝒪(1)`. Its `n`-th infinitesimal thickening
-`nE` is the closed subscheme cut out by `I ^ n`. Consecutive thickenings differ by the exact
-sequence
+Let $`E \subseteq X` be an exceptional curve of the first kind, with ideal sheaf
+$`I = \mathcal{O}_X(-E)`, so that $`E \cong \mathbb{P}^1_{\kappa}` and the conormal bundle
+$`\mathcal{O}_X(-E)|_E` is $`\mathcal{O}(1)`. Its $`n`-th infinitesimal thickening $`nE` is the
+closed subscheme cut out by $`I^n`. Consecutive thickenings differ by the exact sequence
 
-`0 ⟶ 𝒪_X(-nE)|_E ⟶ 𝒪_{(n+1)E} ⟶ 𝒪_{nE} ⟶ 0`
+$`0 \longrightarrow \mathcal{O}_X(-nE)|_E \longrightarrow \mathcal{O}_{(n+1)E} \longrightarrow \mathcal{O}_{nE} \longrightarrow 0`
 
-(`AlgebraicGeometry.Scheme.IdealSheafData.shortExact_mulSequence` for `I * I ^ n = I ^ (n + 1)`),
-whose kernel is `𝒪(n)` on `ℙ¹_κ` and so has no higher cohomology for `n ≥ 0`. Induction on `n`
-gives:
+({name}`AlgebraicGeometry.Scheme.IdealSheafData.shortExact_mulSequence` for
+$`I \cdot I^n = I^{n + 1}`), whose kernel is $`\mathcal{O}(n)` on $`\mathbb{P}^1_{\kappa}` and so
+has no higher cohomology for $`n \ge 0`. Induction on $`n` gives:
 
-* the restriction `𝒪_X(-dE)|_E ≅ 𝒪(d)` has no higher cohomology for `d ≥ 0`
-  (`IsExceptionalCurveOfFirstKind.subsingleton_cohomology_succ_pullback_pow`), and neither has
-  the structure sheaf of any thickening `nE`
-  (`IsExceptionalCurveOfFirstKind.subsingleton_cohomology_succ_trivial_thickening`);
+* the restriction $`\mathcal{O}_X(-dE)|_E \cong \mathcal{O}(d)` has no higher cohomology for
+  $`d \ge 0`
+  ({forward (full := AlgebraicGeometry.Scheme.IdealSheafData.IsExceptionalCurveOfFirstKind.subsingleton_cohomology_succ_pullback_pow)}`IsExceptionalCurveOfFirstKind.subsingleton_cohomology_succ_pullback_pow`),
+  and neither has the structure sheaf of any thickening $`nE`
+  ({forward (full := AlgebraicGeometry.Scheme.IdealSheafData.IsExceptionalCurveOfFirstKind.subsingleton_cohomology_succ_trivial_thickening)}`IsExceptionalCurveOfFirstKind.subsingleton_cohomology_succ_trivial_thickening`);
 * regular functions on a thickening restrict surjectively to every smaller thickening
-  (`IsExceptionalCurveOfFirstKind.appTop_inclusion_pow_surjective`);
-* over the constant field `Γ(E, 𝒪_E)`, with no base field required, the restriction
-  `𝒪_X(-dE)|_E` has `d + 1` independent sections
-  (`IsExceptionalCurveOfFirstKind.finrank_globalSections_cohomology_zero_pullback_pow`);
-* over a commutative ring `R` over which `X` lies, with `ℓ` the length of `H⁰(E, 𝒪_E)` over `R`,
-  the sections of `𝒪_X(-dE)|_E` have length `(d + 1) · ℓ`
-  (`IsExceptionalCurveOfFirstKind.length_cohomology_zero_pullback_pow`), and those of its
-  restriction to `nE` have length `ℓ · ∑_{j < n} (d + j + 1)`, the layers being `𝒪(d + j)`
-  (`IsExceptionalCurveOfFirstKind.length_cohomology_zero_pullback_pow_thickening`); in particular
-  the ring of regular functions on `nE` has length `ℓ · (n + 1).choose 2`
-  (`IsExceptionalCurveOfFirstKind.length_cohomology_zero_trivial_thickening`);
-* consequently, over a field `k` over which `X` lies, with `w = dim_k H⁰(E, 𝒪_E)` finite, the
-  restriction of `𝒪_X(-dE)` to `E` has `(d + 1) · w` independent sections
-  (`IsExceptionalCurveOfFirstKind.finrank_cohomology_zero_pullback_pow`), and its restriction to
-  `nE` has `w · ∑_{j < n} (d + j + 1)`
-  (`IsExceptionalCurveOfFirstKind.finrank_cohomology_zero_pullback_pow_thickening`); the ring of
-  regular functions on `nE` has dimension `w · (n + 1).choose 2`
-  (`IsExceptionalCurveOfFirstKind.finrank_cohomology_zero_trivial_thickening`).
+  ({forward (full := AlgebraicGeometry.Scheme.IdealSheafData.IsExceptionalCurveOfFirstKind.appTop_inclusion_pow_surjective)}`IsExceptionalCurveOfFirstKind.appTop_inclusion_pow_surjective`);
+* over the constant field $`\Gamma(E, \mathcal{O}_E)`, with no base field required, the restriction
+  $`\mathcal{O}_X(-dE)|_E` has $`d + 1` independent sections
+  ({forward (full := AlgebraicGeometry.Scheme.IdealSheafData.IsExceptionalCurveOfFirstKind.finrank_globalSections_cohomology_zero_pullback_pow)}`IsExceptionalCurveOfFirstKind.finrank_globalSections_cohomology_zero_pullback_pow`);
+* over a commutative ring $`R` over which $`X` lies, with $`\mathcal{l}` the length of
+  $`H^0(E, \mathcal{O}_E)` over $`R`, the sections of $`\mathcal{O}_X(-dE)|_E` have length
+  $`(d + 1) \cdot \mathcal{l}`
+  ({forward (full := AlgebraicGeometry.Scheme.IdealSheafData.IsExceptionalCurveOfFirstKind.length_cohomology_zero_pullback_pow)}`IsExceptionalCurveOfFirstKind.length_cohomology_zero_pullback_pow`),
+  and those of its restriction to $`nE` have length $`\mathcal{l} \cdot \sum_{j < n} (d + j + 1)`,
+  the layers being $`\mathcal{O}(d + j)`
+  ({forward (full := AlgebraicGeometry.Scheme.IdealSheafData.IsExceptionalCurveOfFirstKind.length_cohomology_zero_pullback_pow_thickening)}`IsExceptionalCurveOfFirstKind.length_cohomology_zero_pullback_pow_thickening`);
+  in particular the ring of regular functions on $`nE` has length
+  $`\mathcal{l} \cdot \binom{n + 1}{2}`
+  ({forward (full := AlgebraicGeometry.Scheme.IdealSheafData.IsExceptionalCurveOfFirstKind.length_cohomology_zero_trivial_thickening)}`IsExceptionalCurveOfFirstKind.length_cohomology_zero_trivial_thickening`);
+* consequently, over a field $`k` over which $`X` lies, with $`w = \dim_k H^0(E, \mathcal{O}_E)`
+  finite, the restriction of $`\mathcal{O}_X(-dE)` to $`E` has $`(d + 1) \cdot w` independent
+  sections
+  ({forward (full := AlgebraicGeometry.Scheme.IdealSheafData.IsExceptionalCurveOfFirstKind.finrank_cohomology_zero_pullback_pow)}`IsExceptionalCurveOfFirstKind.finrank_cohomology_zero_pullback_pow`),
+  and its restriction to $`nE` has $`w \cdot \sum_{j < n} (d + j + 1)`
+  ({forward (full := AlgebraicGeometry.Scheme.IdealSheafData.IsExceptionalCurveOfFirstKind.finrank_cohomology_zero_pullback_pow_thickening)}`IsExceptionalCurveOfFirstKind.finrank_cohomology_zero_pullback_pow_thickening`);
+  the ring of regular functions on $`nE` has dimension $`w \cdot \binom{n + 1}{2}`
+  ({forward (full := AlgebraicGeometry.Scheme.IdealSheafData.IsExceptionalCurveOfFirstKind.finrank_cohomology_zero_trivial_thickening)}`IsExceptionalCurveOfFirstKind.finrank_cohomology_zero_trivial_thickening`).
 
-For Castelnuovo's contractibility criterion, surjectivity gives the Mittag-Leffler condition
-for the inverse system of rings `Γ(nE, 𝒪)`. Over a field `k` with `w = 1`, the dimension formula
-gives these rings the same dimensions as `k[[x, y]]/(x, y)ⁿ` in the comparison with the completed
-local ring of the contracted point.
+For Castelnuovo's contractibility criterion, surjectivity gives the Mittag-Leffler condition for the
+inverse system of rings $`\Gamma(nE, \mathcal{O})`. Over a field $`k` with $`w = 1`, the dimension
+formula gives these rings the same dimensions as $`k[[x, y]]/(x, y)^n` in the comparison with the
+completed local ring of the contracted point.
 
 ## References
 
 * The Stacks Project, [Lemma 54.16.3](https://stacks.math.columbia.edu/tag/0C2K), on the
   thickenings of an exceptional curve of the first kind.
-* Q. Liu, *Algebraic Geometry and Arithmetic Curves*, Section 9.3.2, Castelnuovo's criterion.
-* The statements and the induction over the layers `𝒪_X(-nE)|_E` are adapted from
-  [QPainleve's exceptional-curve thickenings](https://github.com/q-painleve-lean/QPainleve/blob/fbf24d0498f093cb364f38006b99a5182db89c71/QPainleve/AlgebraicGeometry/IntersectionNumber/ExceptionalCurve/Thickening.lean)
-  and
-  [Hilbert function](https://github.com/q-painleve-lean/QPainleve/blob/fbf24d0498f093cb364f38006b99a5182db89c71/QPainleve/AlgebraicGeometry/IntersectionNumber/ExceptionalCurve/HilbertFunction.lean)
+* Q. Liu, _Algebraic Geometry and Arithmetic Curves_, Section 9.3.2, Castelnuovo's criterion.
+* The statements and the induction over the layers $`\mathcal{O}_X(-nE)|_E` are adapted from
+  [QPainleve's exceptional-curve
+  thickenings](https://github.com/q-painleve-lean/QPainleve/blob/fbf24d0498f093cb364f38006b99a5182db89c71/QPainleve/AlgebraicGeometry/IntersectionNumber/ExceptionalCurve/Thickening.lean)
+  and [Hilbert
+  function](https://github.com/q-painleve-lean/QPainleve/blob/fbf24d0498f093cb364f38006b99a5182db89c71/QPainleve/AlgebraicGeometry/IntersectionNumber/ExceptionalCurve/HilbertFunction.lean)
   (Apache-2.0).
 -/
 
@@ -89,9 +98,9 @@ namespace AlgebraicGeometry.Scheme.IdealSheafData.IsExceptionalCurveOfFirstKind
 variable {X : Scheme.{u}} {I : X.IdealSheafData} (hE : I.IsExceptionalCurveOfFirstKind)
 include hE
 
-/-- An exceptional curve is isomorphic over its constant field `κ` to `ℙ¹_κ`, with
-`𝒪_X(-dE)|_E` corresponding to `𝒪(d)` for every `d`. The isomorphism induces the
-`κ`-scheme structure on the exceptional curve. -/
+/-- An exceptional curve is isomorphic over its constant field $`\kappa` to
+$`\mathbb{P}^1_{\kappa}`, with $`\mathcal{O}_X(-dE)|_E` corresponding to $`\mathcal{O}(d)` for every
+$`d`. The isomorphism induces the $`\kappa`-scheme structure on the exceptional curve. -/
 theorem exists_iso_twistingSheaf :
     ∃ (κ : Type u) (_ : Field κ) (e : projectiveLine κ ≅ I.subscheme)
       (hOver : I.subscheme.Over (Spec (.of κ))),
@@ -124,9 +133,10 @@ theorem exists_iso_twistingSheaf :
   simpa only [f, ← LineBundleClass.eulerDegree_mk, ← LineBundleClass.pullback_mk,
     LineBundleClass.pullback_comp] using hdegree d
 
-/-- **The restrictions of `𝒪_X(-dE)` to an exceptional curve have no higher cohomology.** For an
-exceptional curve of the first kind `E ≅ ℙ¹_κ` and `d ≥ 0`, the restriction `𝒪_X(-dE)|_E` is
-`𝒪(d)` on `ℙ¹_κ`, so `Hᵠ(E, 𝒪_X(-dE)|_E) = 0` for `q ≥ 1`. -/
+/-- *The restrictions of $`\mathcal{O}_X(-dE)` to an exceptional curve have no higher cohomology.*
+For an exceptional curve of the first kind $`E \cong \mathbb{P}^1_{\kappa}` and $`d \ge 0`, the
+restriction $`\mathcal{O}_X(-dE)|_E` is $`\mathcal{O}(d)` on $`\mathbb{P}^1_{\kappa}`, so
+$`H^q(E, \mathcal{O}_X(-dE)|_E) = 0` for $`q \ge 1`. -/
 theorem subsingleton_cohomology_succ_pullback_pow (d q : ℕ) :
     Subsingleton (Cohomology ((InvertibleSheaf.pullback I.subschemeι).obj
       (isEffectiveCartier_pow hE.isEffectiveCartier d).toInvertibleSheaf).obj (q + 1)) := by
@@ -140,7 +150,8 @@ theorem subsingleton_cohomology_succ_pullback_pow (d q : ℕ) :
   exact (e.hom.cohomologyPullbackBaseLinearEquivOfIsIso κ _ (q + 1)).toEquiv.subsingleton_congr.mp
     ((cohomologyBaseLinearEquivOfIso κ (he d).some (q + 1)).toEquiv.subsingleton_congr.mpr h)
 
-/-- The restriction of `𝒪_X(-dE) ⊗ 𝒪_X(-nE)` to `E` has no higher cohomology. -/
+/-- The restriction of $`\mathcal{O}_X(-dE) \otimes \mathcal{O}_X(-nE)` to $`E` has no higher
+cohomology. -/
 private lemma subsingleton_cohomology_succ_pullback_tensorProduct_pow (d n q : ℕ) :
     Subsingleton (Cohomology ((InvertibleSheaf.pullback I.subschemeι).obj
       ((isEffectiveCartier_pow hE.isEffectiveCartier d).toInvertibleSheaf.tensorProduct
@@ -150,8 +161,8 @@ private lemma subsingleton_cohomology_succ_pullback_tensorProduct_pow (d n q : �
   exact (subsingleton_cohomology_congr t (q + 1)).mpr
     (hE.subsingleton_cohomology_succ_pullback_pow (d + n) q)
 
-/-- The kernel `𝒪_X(-nE)|_E` of the restriction from `(n + 1)E` to `nE`, the first term of the
-sequence of `I * I ^ n`, has no higher cohomology. -/
+/-- The kernel $`\mathcal{O}_X(-nE)|_E` of the restriction from $`(n + 1)E` to $`nE`, the first term
+of the sequence of $`I \cdot I^n`, has no higher cohomology. -/
 theorem subsingleton_cohomology_succ_mulSequence_X₁ (n q : ℕ) :
     Subsingleton (Cohomology (mulSequence I (I ^ n)).X₁ (q + 1)) := by
   have h := hE.subsingleton_cohomology_succ_pullback_pow n q
@@ -160,10 +171,11 @@ theorem subsingleton_cohomology_succ_mulSequence_X₁ (n q : ℕ) :
   rwa [mulSequence_X₁,
     ← IsEffectiveCartier.toInvertibleSheaf_obj (isEffectiveCartier_pow hE.isEffectiveCartier n)]
 
-/-- **The thickenings of an exceptional curve have no higher cohomology.** For an exceptional
-curve of the first kind `E` and every `n`, the `n`-th thickening `nE`, the closed subscheme cut out
-by `I ^ n`, satisfies `Hᵠ(nE, 𝒪_{nE}) = 0` for `q ≥ 1`. Its successive layers are the
-restrictions `𝒪_X(-jE)|_E`, the positive twists `𝒪(j)` on `E ≅ ℙ¹_κ`. -/
+/-- *The thickenings of an exceptional curve have no higher cohomology.* For an exceptional curve of
+the first kind $`E` and every {lean}`n`, the {lean}`n`-th thickening $`nE`, the closed subscheme cut
+out by $`I^n`, satisfies $`H^q(nE, \mathcal{O}_{nE}) = 0` for $`q \ge 1`. Its successive layers are
+the restrictions $`\mathcal{O}_X(-jE)|_E`, the positive twists $`\mathcal{O}(j)` on
+$`E \cong \mathbb{P}^1_{\kappa}`. -/
 theorem subsingleton_cohomology_succ_trivial_thickening (n q : ℕ) :
     Subsingleton (Cohomology (InvertibleSheaf.trivial (I ^ n).subscheme).obj (q + 1)) := by
   suffices h : Subsingleton (Cohomology (I ^ n).pushforwardSubscheme (q + 1)) by
@@ -186,8 +198,8 @@ theorem subsingleton_cohomology_succ_trivial_thickening (n q : ℕ) :
       subsingleton_cohomology_X₂ (shortExact_mulSequence I (I ^ n)) (q + 1)
         (hE.subsingleton_cohomology_succ_mulSequence_X₁ n q) h₃
 
-/-- Regular functions on `(n + 1)E` restrict surjectively to `nE`: the kernel `𝒪_X(-nE)|_E` of
-the restriction has no first cohomology. -/
+/-- Regular functions on $`(n + 1)E` restrict surjectively to $`nE`: the kernel
+$`\mathcal{O}_X(-nE)|_E` of the restriction has no first cohomology. -/
 private lemma pushforwardSubschemeMap_pow_succ_app_top_surjective (n : ℕ) :
     Function.Surjective
       ((pushforwardSubschemeMap (I.pow_le_pow_right n.le_succ)).app ⊤) := by
@@ -202,9 +214,10 @@ private lemma pushforwardSubschemeMap_pow_succ_app_top_surjective (n : ℕ) :
       (hE.subsingleton_cohomology_succ_mulSequence_X₁ n 0)
   exact key _ (pow_succ' I n) _
 
-/-- **Regular functions on the thickenings of an exceptional curve lift.** For an exceptional curve
-of the first kind `E` and `m ≤ n`, every regular function on the thickening `mE` extends to the
-larger thickening `nE`: the restriction `Γ(nE, 𝒪) ⟶ Γ(mE, 𝒪)` is surjective. -/
+/-- *Regular functions on the thickenings of an exceptional curve lift.* For an exceptional curve of
+the first kind $`E` and $`m \le n`, every regular function on the thickening $`mE` extends to the
+larger thickening $`nE`: the restriction
+$`\Gamma(nE, \mathcal{O}) \longrightarrow \Gamma(mE, \mathcal{O})` is surjective. -/
 theorem appTop_inclusion_pow_surjective {m n : ℕ} (hmn : m ≤ n) :
     Function.Surjective (inclusion (I.pow_le_pow_right hmn)).appTop := by
   have hsurj : Function.Surjective ((pushforwardSubschemeMap (I.pow_le_pow_right hmn)).app ⊤) := by
@@ -225,7 +238,7 @@ theorem appTop_inclusion_pow_surjective {m n : ℕ} (hmn : m ≤ n) :
     (U := (⊤ : (I ^ n).subscheme.Opens))
   exact (ConcreteCategory.congr_hom htop s).symm.trans (h.symm.trans hs)
 
-/-- The `d`-th conormal power has `d + 1` independent sections over the constant field of the
+/-- The {lean}`d`-th conormal power has $`d + 1` independent sections over the constant field of the
 exceptional curve. -/
 theorem finrank_globalSections_cohomology_zero_pullback_pow (d : ℕ) :
     finrank Γ(I.subscheme, ⊤) (Cohomology ((InvertibleSheaf.pullback I.subschemeι).obj
@@ -250,7 +263,7 @@ section Ring
 
 variable (R : Type u) [CommRing R] [X.Over (Spec (.of R))]
 
-/-- The sections of the `d`-th conormal power have length `d + 1` times the length of the
+/-- The sections of the {lean}`d`-th conormal power have length $`d + 1` times the length of the
 constant field of the exceptional curve. -/
 theorem length_cohomology_zero_pullback_pow (d : ℕ) :
     Module.length R (Cohomology ((InvertibleSheaf.pullback I.subschemeι).obj
@@ -275,8 +288,8 @@ theorem length_cohomology_zero_pullback_pow (d : ℕ) :
     hdim, finrank_globalSections_cohomology_zero_trivial_eq_one, Nat.cast_one, one_mul,
     Nat.cast_add, Nat.cast_one]
 
-/-- The restriction of `𝒪_X(-dE) ⊗ 𝒪_X(-nE)` to `E` has sections of length `d + n + 1` times
-that of `H⁰(E, 𝒪_E)`. -/
+/-- The restriction of $`\mathcal{O}_X(-dE) \otimes \mathcal{O}_X(-nE)` to $`E` has sections of
+length $`d + n + 1` times that of $`H^0(E, \mathcal{O}_E)`. -/
 private lemma length_cohomology_zero_pullback_tensorProduct_pow (d n : ℕ) :
     Module.length R (Cohomology ((InvertibleSheaf.pullback I.subschemeι).obj
       ((isEffectiveCartier_pow hE.isEffectiveCartier d).toInvertibleSheaf.tensorProduct
@@ -332,10 +345,12 @@ private lemma subsingleton_and_length_cohomology_pullback_pow_thickening (d n : 
     rw [← h, hE.length_cohomology_zero_pullback_tensorProduct_pow R d n, ih.2,
       Finset.sum_range_succ, ← add_mul, ← Nat.cast_add, add_comm (d + n + 1)]
 
-/-- **The lengths of the sections of `𝒪_X(-dE)` on the thickenings of an exceptional curve.**
-Over a commutative ring `R` over which `X` lies, the restriction of `𝒪_X(-dE)` to the `n`-th
-thickening `nE` has sections of length `ℓ · ∑_{j < n} (d + j + 1)` over `R`, where
-`ℓ = ℓ_R H⁰(E, 𝒪_E)`: the layer `𝒪_X(-(d + j)E)|_E` contributes `(d + j + 1) · ℓ`. -/
+/-- *The lengths of the sections of $`\mathcal{O}_X(-dE)` on the thickenings of an exceptional
+curve.* Over a commutative ring {lean}`R` over which {lean}`X` lies, the restriction of
+$`\mathcal{O}_X(-dE)` to the {lean}`n`-th thickening $`nE` has sections of length
+$`\mathcal{l} \cdot \sum_{j < n} (d + j + 1)` over {lean}`R`, where
+$`\mathcal{l} = \mathcal{l}_R H^0(E, \mathcal{O}_E)`: the layer $`\mathcal{O}_X(-(d + j)E)|_E`
+contributes $`(d + j + 1) \cdot \mathcal{l}`. -/
 theorem length_cohomology_zero_pullback_pow_thickening (d n : ℕ) :
     Module.length R (Cohomology ((InvertibleSheaf.pullback (I ^ n).subschemeι).obj
       (isEffectiveCartier_pow hE.isEffectiveCartier d).toInvertibleSheaf).obj 0) =
@@ -343,7 +358,8 @@ theorem length_cohomology_zero_pullback_pow_thickening (d n : ℕ) :
         Module.length R (Cohomology (InvertibleSheaf.trivial I.subscheme).obj 0) :=
   (hE.subsingleton_and_length_cohomology_pullback_pow_thickening R d n).2
 
-/-- The ideal sheaf of `0 • E` is trivial, so its restriction to `nE` is the structure sheaf. -/
+/-- The ideal sheaf of $`0 \cdot E` is trivial, so its restriction to $`nE` is the structure sheaf.
+-/
 private lemma mk_pullback_pow_zero_eq_mk_trivial (n : ℕ) :
     LineBundleClass.mk ((InvertibleSheaf.pullback (I ^ n).subschemeι).obj
       (isEffectiveCartier_pow hE.isEffectiveCartier 0).toInvertibleSheaf) =
@@ -352,10 +368,10 @@ private lemma mk_pullback_pow_zero_eq_mk_trivial (n : ℕ) :
     LineBundleClass.mk_toInvertibleSheaf_pow hE.isEffectiveCartier, pow_zero,
     LineBundleClass.pullback_one, LineBundleClass.mk_trivial]
 
-/-- **The length of the functions on the thickenings of an exceptional curve.** Over a
-commutative ring `R` over which `X` lies, the global functions on the `n`-th thickening `nE` of an
-exceptional curve of the first kind `E` have length over `R` equal to `(n + 1).choose 2` times the
-length of the global functions on `E`. -/
+/-- *The length of the functions on the thickenings of an exceptional curve.* Over a commutative
+ring {lean}`R` over which {lean}`X` lies, the global functions on the {lean}`n`-th thickening $`nE`
+of an exceptional curve of the first kind $`E` have length over {lean}`R` equal to
+{lean}`(n + 1).choose 2` times the length of the global functions on $`E`. -/
 theorem length_cohomology_zero_trivial_thickening (n : ℕ) :
     Module.length R (Cohomology (InvertibleSheaf.trivial (I ^ n).subscheme).obj 0) =
       ((n + 1).choose 2 : ℕ) *
@@ -371,10 +387,10 @@ section Field
 
 variable (k : Type u) [Field k] [X.Over (Spec (.of k))]
 
-/-- **The sections of `𝒪_X(-dE)` on an exceptional curve.** Over a field `k` over which `X` lies,
-the restriction of `𝒪_X(-dE)` to an exceptional curve of the first kind `E ≅ ℙ¹_κ` is `𝒪(d)`,
-with `d + 1` sections over `κ`, so
-`dim_k H⁰(E, 𝒪_X(-dE)|_E) = (d + 1) · dim_k H⁰(E, 𝒪_E)`. -/
+/-- *The sections of $`\mathcal{O}_X(-dE)` on an exceptional curve.* Over a field {lean}`k` over
+which {lean}`X` lies, the restriction of $`\mathcal{O}_X(-dE)` to an exceptional curve of the first
+kind $`E \cong \mathbb{P}^1_{\kappa}` is $`\mathcal{O}(d)`, with $`d + 1` sections over $`\kappa`,
+so $`\dim_k H^0(E, \mathcal{O}_X(-dE)|_E) = (d + 1) \cdot \dim_k H^0(E, \mathcal{O}_E)`. -/
 theorem finrank_cohomology_zero_pullback_pow (d : ℕ) :
     finrank k (Cohomology ((InvertibleSheaf.pullback I.subschemeι).obj
       (isEffectiveCartier_pow hE.isEffectiveCartier d).toInvertibleSheaf).obj 0) =
@@ -385,7 +401,7 @@ theorem finrank_cohomology_zero_pullback_pow (d : ℕ) :
 variable [FiniteDimensional k (Cohomology (InvertibleSheaf.trivial I.subscheme).obj 0)]
 
 /-- Finiteness and the dimension formula for the sections on thickenings, read off from the
-length formula over `k`. -/
+length formula over {lean}`k`. -/
 private lemma finiteDimensional_and_finrank_cohomology_zero_pullback_pow_thickening (d n : ℕ) :
     FiniteDimensional k (Cohomology ((InvertibleSheaf.pullback (I ^ n).subschemeι).obj
       (isEffectiveCartier_pow hE.isEffectiveCartier d).toInvertibleSheaf).obj 0) ∧
@@ -402,17 +418,19 @@ private lemma finiteDimensional_and_finrank_cohomology_zero_pullback_pow_thicken
   rw [Module.length_eq_finrank] at h
   exact ⟨inferInstance, by exact_mod_cast h⟩
 
-/-- The sections of `𝒪_X(-dE)` on the thickenings of an exceptional curve `E` are
-finite-dimensional over a field `k` over which `X` lies, provided that `H⁰(E, 𝒪_E)` is. -/
+/-- The sections of $`\mathcal{O}_X(-dE)` on the thickenings of an exceptional curve $`E` are
+finite-dimensional over a field {lean}`k` over which {lean}`X` lies, provided that
+$`H^0(E, \mathcal{O}_E)` is. -/
 theorem finiteDimensional_cohomology_zero_pullback_pow_thickening (d n : ℕ) :
     FiniteDimensional k (Cohomology ((InvertibleSheaf.pullback (I ^ n).subschemeι).obj
       (isEffectiveCartier_pow hE.isEffectiveCartier d).toInvertibleSheaf).obj 0) :=
   (hE.finiteDimensional_and_finrank_cohomology_zero_pullback_pow_thickening k d n).1
 
-/-- **The sections of `𝒪_X(-dE)` on the thickenings of an exceptional curve.** Over a field `k`
-over which `X` lies, with `w = dim_k H⁰(E, 𝒪_E)` finite, the restriction of `𝒪_X(-dE)` to the
-`n`-th thickening `nE` has `w · ∑_{j < n} (d + j + 1)` independent sections: the layer
-`𝒪_X(-(d + j)E)|_E` contributes `(d + j + 1) · w`. -/
+/-- *The sections of $`\mathcal{O}_X(-dE)` on the thickenings of an exceptional curve.* Over a field
+{lean}`k` over which {lean}`X` lies, with $`w = \dim_k H^0(E, \mathcal{O}_E)` finite, the
+restriction of $`\mathcal{O}_X(-dE)` to the {lean}`n`-th thickening $`nE` has
+$`w \cdot \sum_{j < n} (d + j + 1)` independent sections: the layer $`\mathcal{O}_X(-(d + j)E)|_E`
+contributes $`(d + j + 1) \cdot w`. -/
 theorem finrank_cohomology_zero_pullback_pow_thickening (d n : ℕ) :
     finrank k (Cohomology ((InvertibleSheaf.pullback (I ^ n).subschemeι).obj
       (isEffectiveCartier_pow hE.isEffectiveCartier d).toInvertibleSheaf).obj 0) =
@@ -420,11 +438,11 @@ theorem finrank_cohomology_zero_pullback_pow_thickening (d n : ℕ) :
         finrank k (Cohomology (InvertibleSheaf.trivial I.subscheme).obj 0) :=
   (hE.finiteDimensional_and_finrank_cohomology_zero_pullback_pow_thickening k d n).2
 
-/-- **The Hilbert function of an exceptional curve.** Over a field `k` over which `X` lies, with
-`w = dim_k H⁰(E, 𝒪_E)` finite, the ring of regular functions on the `n`-th thickening `nE` of an
-exceptional curve of the first kind `E` has dimension `w · (n + 1).choose 2` over `k`. For
-`w = 1` these are the dimensions of the truncations `k[[x, y]]/(x, y)ⁿ` of a power series ring in
-two variables. -/
+/-- *The Hilbert function of an exceptional curve.* Over a field {lean}`k` over which {lean}`X`
+lies, with $`w = \dim_k H^0(E, \mathcal{O}_E)` finite, the ring of regular functions on the
+{lean}`n`-th thickening $`nE` of an exceptional curve of the first kind $`E` has dimension
+$`w \cdot \binom{n + 1}{2}` over {lean}`k`. For $`w = 1` these are the dimensions of the truncations
+$`k[[x, y]]/(x, y)^n` of a power series ring in two variables. -/
 theorem finrank_cohomology_zero_trivial_thickening (n : ℕ) :
     finrank k (Cohomology (InvertibleSheaf.trivial (I ^ n).subscheme).obj 0) =
       (n + 1).choose 2 * finrank k (Cohomology (InvertibleSheaf.trivial I.subscheme).obj 0) := by

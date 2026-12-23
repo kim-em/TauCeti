@@ -11,6 +11,8 @@ import TauCeti.AlgebraicGeometry.Modules.FittingIdeal.Pullback
 import TauCeti.AlgebraicGeometry.Modules.Quasicoherent.Pushforward.BaseChange
 import TauCeti.AlgebraicGeometry.Modules.Quasicoherent.FiniteType
 
+set_option doc.verso true
+
 /-!
 # Base change of norm ideals
 

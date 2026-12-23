@@ -10,39 +10,44 @@ public import TauCeti.AlgebraicGeometry.GroupScheme.Kernel.Basic
 public import TauCeti.CategoryTheory.Monoidal.Grp.Translation
 import TauCeti.AlgebraicGeometry.Morphisms.Flat.Rank
 import TauCeti.CategoryTheory.Monoidal.Cartesian.Over
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The rank of a homomorphism of group schemes
 
-Let `f : G ⟶ H` be a homomorphism of group schemes over a scheme `S` whose underlying morphism of
-schemes is finite and flat, so that it has a rank `Scheme.Hom.finrank` at every point of `H`. This
-file proves that the rank of `f` at every point of its image is the rank at the identity of the
-fibre: for a point `x` of `G` over `s ∈ S`, the rank of `f` at `f x` is the rank of `f` at `e_H(s)`.
-The latter is the rank at `s` of the kernel of `f`, the fibre of `f` over the identity section,
-which is finite and flat over `S`. In particular, when `f` is surjective its rank is constant along
-the fibres of `H ⟶ S`, and it is a function on the base `S`: this is how the degree of an isogeny
-is defined.
+Let $`f : G \longrightarrow H` be a homomorphism of group schemes over a scheme $`S` whose
+underlying morphism of schemes is finite and flat, so that it has a rank
+{name (full := AlgebraicGeometry.Scheme.Hom.finrank)}`Scheme.Hom.finrank` at every point of $`H`.
+This file proves that the rank of $`f` at every point of its image is the rank at the identity of
+the fibre: for a point $`x` of $`G` over $`s \in S`, the rank of $`f` at $`f(x)` is the rank of $`f`
+at $`e_H(s)`. The latter is the rank at $`s` of the kernel of $`f`, the fibre of $`f` over the
+identity section, which is finite and flat over $`S`. In particular, when $`f` is surjective its
+rank is constant along the fibres of $`H \longrightarrow S`, and it is a function on the base $`S`:
+this is how the degree of an isogeny is defined.
 
-The proof is a translation argument after base change to `G`. The base change
-`f ▷ G : G ×_S G ⟶ H ×_S G` of `f` intertwines left translation by the tautological point on
-`G ×_S G` with left translation by its image under `f` on `H ×_S G` (`leftTranslationProd`),
-because `f` is a homomorphism. The latter carries the section `a ↦ (1, a)` of `H ×_S G` to the
-section `a ↦ (f a, a)`. Translations are isomorphisms, so the base change of `f` has the same rank
-at the images of these two sections at `x`, and those are the ranks of `f` at `e_H(s)` and at
-`f x`.
+The proof is a translation argument after base change to $`G`. The base change
+$`f \triangleright G : G \times_S G \longrightarrow H \times_S G` of $`f` intertwines left
+translation by the tautological point on $`G \times_S G` with left translation by its image under
+$`f` on $`H \times_S G` ({name}`TauCeti.leftTranslationProd`), because $`f` is a homomorphism. The
+latter carries the section $`a \mapsto (1, a)` of $`H \times_S G` to the section
+$`a \mapsto (f a, a)`. Translations are isomorphisms, so the base change of $`f` has the same rank
+at the images of these two sections at $`x`, and those are the ranks of $`f` at $`e_H(s)` and at
+$`f(x)`.
 
 ## Main results
 
-* `TauCeti.GroupScheme.finrank_left_apply`: the rank of `f` at `f x` is the rank of `f` at the
-  identity of the fibre through `f x`.
-* `TauCeti.GroupScheme.finrank_left_eq`: for surjective `f`, the rank of `f` at any point `y` of
-  `H` is the rank at the identity of the fibre through `y`.
-* `TauCeti.GroupScheme.finrank_kernel_hom`: the rank of the kernel of `f` over `S` at `s` is the
-  rank of `f` at the identity of the fibre over `s`.
+* {forward}`TauCeti.GroupScheme.finrank_left_apply`: the rank of $`f` at $`f(x)` is the rank of $`f`
+  at the identity of the fibre through $`f(x)`.
+* {forward}`TauCeti.GroupScheme.finrank_left_eq`: for surjective $`f`, the rank of $`f` at any point
+  $`y` of $`H` is the rank at the identity of the fibre through $`y`.
+* {forward}`TauCeti.GroupScheme.finrank_kernel_hom`: the rank of the kernel of $`f` over $`S` at
+  $`s` is the rank of $`f` at the identity of the fibre over $`s`.
 
 ## References
 
-* N. M. Katz and B. Mazur, *Arithmetic Moduli of Elliptic Curves*, §1.12 and 2.4.
+* N. M. Katz and B. Mazur, _Arithmetic Moduli of Elliptic Curves_, §1.12 and 2.4.
 -/
 
 public section
@@ -58,10 +63,11 @@ section Rank
 variable {S : Scheme.{u}} {G H : Over S} [GrpObj G] [GrpObj H] (f : G ⟶ H) [IsMonHom f]
   [IsFinite f.left] [Flat f.left]
 
-/-- **The rank of a homomorphism of group schemes is translation invariant.** If `f : G ⟶ H` is a
-homomorphism of group schemes over `S` whose underlying morphism is finite and flat, then for a
-point `x` of `G` over `s ∈ S`, the rank of `f` at `f x` equals its rank at the identity `e_H(s)` of
-the fibre of `H` over `s`. -/
+/-- *The rank of a homomorphism of group schemes is translation invariant.* If
+$`f : G \longrightarrow H` is a homomorphism of group schemes over {lean}`S` whose underlying
+morphism is finite and flat, then for a point {lean}`x` of {lean}`G` over $`s \in S`, the rank of
+{lean}`f` at $`f(x)` equals its rank at the identity $`e_H(s)` of the fibre of {lean}`H` over $`s`.
+-/
 theorem finrank_left_apply (x : G.left) :
     f.left.finrank (f.left x) = f.left.finrank (η[H].left (G.hom x)) := by
   -- `f ▷ G : G ⊗ G ⟶ H ⊗ G` is the base change of `f` along the first projection of `H ⊗ G`
@@ -95,10 +101,10 @@ theorem finrank_left_apply (x : G.left) :
   rwa [Scheme.Hom.finrank_of_isPullback _ _ _ _ hpb, Scheme.Hom.finrank_of_isPullback _ _ _ _ hpb,
     hσe, he] at h
 
-/-- **The rank of a surjective homomorphism of group schemes is constant along fibres.** If
-`f : G ⟶ H` is a surjective homomorphism of group schemes over `S` whose underlying morphism is
-finite and flat, then its rank at a point `y` of `H` over `s ∈ S` is its rank at the identity of
-the fibre of `H` over `s`. -/
+/-- *The rank of a surjective homomorphism of group schemes is constant along fibres.* If
+$`f : G \longrightarrow H` is a surjective homomorphism of group schemes over {lean}`S` whose
+underlying morphism is finite and flat, then its rank at a point {lean}`y` of {lean}`H` over
+$`s \in S` is its rank at the identity of the fibre of {lean}`H` over $`s`. -/
 theorem finrank_left_eq [Surjective f.left] (y : H.left) :
     f.left.finrank y = f.left.finrank (η[H].left (H.hom y)) := by
   obtain ⟨x, rfl⟩ := f.left.surjective y
@@ -110,9 +116,10 @@ section Kernel
 
 variable {S : Scheme.{u}} {G H : Grp (Over S)} (f : G ⟶ H)
 
-/-- **The rank of the kernel.** If `f : G ⟶ H` is a homomorphism of group schemes over `S` whose
-underlying morphism is finite and flat, the rank of its kernel over `S` at `s` is the rank of `f`
-at the identity `e_H(s)`: the kernel is the fibre of `f` over the identity section. -/
+/-- *The rank of the kernel.* If $`f : G \longrightarrow H` is a homomorphism of group schemes over
+{lean}`S` whose underlying morphism is finite and flat, the rank of its kernel over {lean}`S` at
+{lean}`s` is the rank of {lean}`f` at the identity $`e_H(s)`: the kernel is the fibre of {lean}`f`
+over the identity section. -/
 theorem finrank_kernel_hom [IsFinite f.hom.hom.left] [Flat f.hom.hom.left] (s : S) :
     (kernel f).X.hom.finrank s = f.hom.hom.left.finrank (η[H.X].left s) :=
   Scheme.Hom.finrank_of_isPullback _ _ _ _ (isPullback_kernel_left f) s

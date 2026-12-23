@@ -8,53 +8,63 @@ module
 public import Mathlib.AlgebraicGeometry.EllipticCurve.VariableChange
 public import TauCeti.AlgebraicGeometry.HyperellipticCurve.CoordChange
 import TauCeti.AlgebraicGeometry.EllipticCurve.Universal
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Weierstrass curves as genus-one hyperelliptic models
 
-A Weierstrass curve `y² + a₁xy + a₃y = x³ + a₂x² + a₄x + a₆` (Mathlib's `WeierstrassCurve`) is the
-genus-one model `y² + h(x) y = f(x)` with `f = x³ + a₂x² + a₄x + a₆` monic cubic and
-`h = a₁x + a₃` of degree at most one. This file makes that identification precise and shows that
-it respects the two discriminants and the two groups of changes of coordinates, so that statements
-about hyperelliptic models specialise in genus one to Mathlib's statements about Weierstrass
-curves.
+A Weierstrass curve $`y^2 + a_1xy + a_3y = x^3 + a_2x^2 + a_4x + a_6` (Mathlib's
+{name}`WeierstrassCurve`) is the genus-one model $`y^2 + h(x) y = f(x)` with
+$`f = x^3 + a_2x^2 + a_4x + a_6` monic cubic and $`h = a_1x + a_3` of degree at most one. This file
+makes that identification precise and shows that it respects the two discriminants and the two
+groups of changes of coordinates, so that statements about hyperelliptic models specialise in genus
+one to Mathlib's statements about Weierstrass curves.
 
-Not every genus-one model comes from a Weierstrass curve: `y² = -(x⁴ + 1)` has `f` of degree four,
-and over `ℝ` it is a smooth curve of genus one without real points, hence without the rational
-point at infinity that a Weierstrass curve has.
+Not every genus-one model comes from a Weierstrass curve: $`y^2 = -(x^4 + 1)` has $`f` of degree
+four, and over $`\mathbb{R}` it is a smooth curve of genus one without real points, hence without
+the rational point at infinity that a Weierstrass curve has.
 
 ## Main definitions
 
-* `TauCeti.HyperellipticCurve.Model.ofWeierstrass`: the genus-one model of a Weierstrass curve.
-* `TauCeti.HyperellipticCurve.Model.toWeierstrass`: the Weierstrass curve read off the
-  coefficients of a genus-one model, a left inverse of `ofWeierstrass`.
-* `TauCeti.HyperellipticCurve.CoordChange.ofVariableChange`: the embedding of Mathlib's group of
-  variable changes `(u, r, s, t)` into the genus-one changes of coordinates, as the triple
-  `([[u², r], [0, 1]], u³, s u² X + t)`.
+* {forward}`TauCeti.HyperellipticCurve.Model.ofWeierstrass`: the genus-one model of a Weierstrass
+  curve.
+* {forward}`TauCeti.HyperellipticCurve.Model.toWeierstrass`: the Weierstrass curve read off the
+  coefficients of a genus-one model, a left inverse of
+  {forward (full := TauCeti.HyperellipticCurve.Model.ofWeierstrass)}`ofWeierstrass`.
+* {forward}`TauCeti.HyperellipticCurve.CoordChange.ofVariableChange`: the embedding of Mathlib's
+  group of variable changes $`(u, r, s, t)` into the genus-one changes of coordinates, as the triple
+  $`([[u^2, r], [0, 1]], u^3, s u^2 X + t)`.
 
 ## Main results
 
-* `Model.mem_range_ofWeierstrass_iff`: the image of `ofWeierstrass` consists of the models with
-  `f` monic cubic and `natDegree h ≤ 1`.
-* `Model.weierstrassForm_ofWeierstrass`: the Weierstrass form `4f + h²` is Mathlib's 2-torsion
-  polynomial `4x³ + b₂x² + 2b₄x + b₆`.
-* `Model.Δ_ofWeierstrass`: the discriminant of the model is the discriminant `WeierstrassCurve.Δ`,
-  in every characteristic.
-* `Model.ofWeierstrass_smul`: `ofWeierstrass` intertwines the action of Mathlib's variable changes
-  with the action of the changes of coordinates of genus one.
+* {forward (full := TauCeti.HyperellipticCurve.Model.mem_range_ofWeierstrass_iff)}`Model.mem_range_ofWeierstrass_iff`:
+  the image of {forward (full := TauCeti.HyperellipticCurve.Model.ofWeierstrass)}`ofWeierstrass`
+  consists of the models with $`f` monic cubic and $`\operatorname{natDegree}(h) \le 1`.
+* {forward (full := TauCeti.HyperellipticCurve.Model.weierstrassForm_ofWeierstrass)}`Model.weierstrassForm_ofWeierstrass`:
+  the Weierstrass form $`4f + h^2` is Mathlib's 2-torsion polynomial $`4x^3 + b_2x^2 + 2b_4x + b_6`.
+* {forward (full := TauCeti.HyperellipticCurve.Model.Δ_ofWeierstrass)}`Model.Δ_ofWeierstrass`: the
+  discriminant of the model is the discriminant {name}`WeierstrassCurve.Δ`, in every characteristic.
+* {forward (full := TauCeti.HyperellipticCurve.Model.ofWeierstrass_smul)}`Model.ofWeierstrass_smul`:
+  {forward (full := TauCeti.HyperellipticCurve.Model.ofWeierstrass)}`ofWeierstrass` intertwines the
+  action of Mathlib's variable changes with the action of the changes of coordinates of genus one.
 
 ## Implementation notes
 
-Over a domain of characteristic zero, `2⁸ Δ = disc₄(4f + h²)`, and the binary quartic `4f + h²`
-has a simple root at infinity, so its discriminant is `4²` times the discriminant of the cubic
-`4x³ + b₂x² + 2b₄x + b₆`, which is `16 · WeierstrassCurve.Δ` (`twoTorsionPolynomial_discr`). The
-identity is then specialised from the universal Weierstrass curve over `ℤ[A₁, A₂, A₃, A₄, A₆]`
-(`WeierstrassCurve.Universal.curve`), which reaches characteristic two as well.
+Over a domain of characteristic zero, $`2^8 \Delta = \operatorname{disc}_4(4f + h^2)`, and the
+binary quartic $`4f + h^2` has a simple root at infinity, so its discriminant is $`4^2` times the
+discriminant of the cubic $`4x^3 + b_2x^2 + 2b_4x + b_6`, which is $`16` times
+{name}`WeierstrassCurve.Δ`
+({name (full := WeierstrassCurve.twoTorsionPolynomial_discr)}`twoTorsionPolynomial_discr`). The
+identity is then specialised from the universal Weierstrass curve over
+$`\mathbb{Z}[A_1, A_2, A_3, A_4, A_6]` ({name}`WeierstrassCurve.Universal.curve`), which reaches
+characteristic two as well.
 
 ## References
 
-* J. H. Silverman, *The Arithmetic of Elliptic Curves*, 2nd ed., GTM 106, Springer, 2009, §III.1.
-* Q. Liu, *Global Weierstrass equations of hyperelliptic curves*, arXiv:2109.07318, Remark 3.6.
+* J. H. Silverman, _The Arithmetic of Elliptic Curves_, 2nd ed., GTM 106, Springer, 2009, §III.1.
+* Q. Liu, _Global Weierstrass equations of hyperelliptic curves_, arXiv:2109.07318, Remark 3.6.
 -/
 
 public section
@@ -69,7 +79,8 @@ variable {R S : Type*} [CommRing R] [CommRing S]
 
 /-! ### The model of a Weierstrass curve -/
 
-/-- The genus-one model `y² + (a₁x + a₃) y = x³ + a₂x² + a₄x + a₆` of a Weierstrass curve. -/
+/-- The genus-one model $`y^2 + (a_1x + a_3) y = x^3 + a_2x^2 + a_4x + a_6` of a Weierstrass curve.
+-/
 noncomputable def ofWeierstrass (E : WeierstrassCurve R) : Model R 1 where
   f := X ^ 3 + C E.a₂ * X ^ 2 + C E.a₄ * X + C E.a₆
   h := C E.a₁ * X + C E.a₃
@@ -85,10 +96,11 @@ theorem ofWeierstrass_f (E : WeierstrassCurve R) :
 theorem ofWeierstrass_h (E : WeierstrassCurve R) : (ofWeierstrass E).h = C E.a₁ * X + C E.a₃ :=
   (rfl)
 
-/-- The Weierstrass curve `y² + h₁xy + h₀y = x³ + f₂x² + f₁x + f₀` read off the coefficients of a
-genus-one model. It is a left inverse of `ofWeierstrass` (`Model.toWeierstrass_ofWeierstrass`),
-and a right inverse on the models with `f` monic cubic and `natDegree h ≤ 1`
-(`Model.ofWeierstrass_toWeierstrass`); the coefficients `f₃`, `f₄` and `h₂` are discarded. -/
+/-- The Weierstrass curve $`y^2 + h_1xy + h_0y = x^3 + f_2x^2 + f_1x + f_0` read off the
+coefficients of a genus-one model. It is a left inverse of {name}`ofWeierstrass`
+({forward}`Model.toWeierstrass_ofWeierstrass`), and a right inverse on the models with {name}`f`
+monic cubic and $`\operatorname{natDegree}(h) \le 1` ({forward}`Model.ofWeierstrass_toWeierstrass`);
+the coefficients $`f_3`, $`f_4` and $`h_2` are discarded. -/
 def toWeierstrass (W : Model R 1) : WeierstrassCurve R :=
   ⟨W.h.coeff 1, W.f.coeff 2, W.h.coeff 0, W.f.coeff 1, W.f.coeff 0⟩
 
@@ -125,9 +137,9 @@ theorem ofWeierstrass_inj {E E' : WeierstrassCurve R} :
     ofWeierstrass E = ofWeierstrass E' ↔ E = E' :=
   ofWeierstrass_injective.eq_iff
 
-/-- A genus-one model with `f` monic cubic and `natDegree h ≤ 1` is the model of its Weierstrass
-curve. The leading coefficient is stated as `f₃ = 1` together with `natDegree f ≤ 3`, which also
-covers the zero ring. -/
+/-- A genus-one model with {name}`f` monic cubic and $`\operatorname{natDegree}(h) \le 1` is the
+model of its Weierstrass curve. The leading coefficient is stated as $`f_3 = 1` together with
+$`\operatorname{natDegree}(f) \le 3`, which also covers the zero ring. -/
 theorem ofWeierstrass_toWeierstrass {W : Model R 1} (hf : W.f.natDegree ≤ 3)
     (hf₃ : W.f.coeff 3 = 1) (hh : W.h.natDegree ≤ 1) : ofWeierstrass W.toWeierstrass = W := by
   ext : 1
@@ -138,8 +150,8 @@ theorem ofWeierstrass_toWeierstrass {W : Model R 1} (hf : W.f.natDegree ≤ 3)
     simp [Finset.sum_range_succ, ← C_mul_X_pow_eq_monomial]
     ring
 
-/-- The models of Weierstrass curves are exactly the genus-one models with `f` monic cubic and
-`natDegree h ≤ 1`. -/
+/-- The models of Weierstrass curves are exactly the genus-one models with {name}`f` monic cubic and
+$`\operatorname{natDegree}(h) \le 1`. -/
 theorem mem_range_ofWeierstrass_iff {W : Model R 1} :
     W ∈ Set.range ofWeierstrass ↔
       W.f.natDegree ≤ 3 ∧ W.f.coeff 3 = 1 ∧ W.h.natDegree ≤ 1 := by
@@ -162,8 +174,8 @@ theorem map_toWeierstrass (W : Model R 1) (φ : R →+* S) :
 
 /-! ### The Weierstrass form and the discriminant -/
 
-/-- The Weierstrass form `4f + h²` of the model of a Weierstrass curve is its 2-torsion polynomial
-`4x³ + b₂x² + 2b₄x + b₆`. -/
+/-- The Weierstrass form $`4f + h^2` of the model of a Weierstrass curve is its 2-torsion polynomial
+$`4x^3 + b_2x^2 + 2b_4x + b_6`. -/
 theorem weierstrassForm_ofWeierstrass (E : WeierstrassCurve R) :
     (ofWeierstrass E).weierstrassForm = E.twoTorsionPolynomial.toPoly := by
   simp only [weierstrassForm_def, ofWeierstrass_f, ofWeierstrass_h, Cubic.toPoly,
@@ -171,8 +183,8 @@ theorem weierstrassForm_ofWeierstrass (E : WeierstrassCurve R) :
     WeierstrassCurve.b₆, map_add, map_mul, map_pow, map_ofNat]
   ring
 
-/-- The two discriminants agree over a domain of characteristic zero, where the power of `2`
-relating `Δ` to the binary-form discriminant of the Weierstrass form can be cancelled. -/
+/-- The two discriminants agree over a domain of characteristic zero, where the power of $`2`
+relating {name}`Δ` to the binary-form discriminant of the Weierstrass form can be cancelled. -/
 private theorem Δ_ofWeierstrass_of_charZero [IsDomain R] [CharZero R] (E : WeierstrassCurve R) :
     (ofWeierstrass E).Δ = E.Δ := by
   have h4 : E.twoTorsionPolynomial.a ≠ 0 := by
@@ -187,9 +199,9 @@ private theorem Δ_ofWeierstrass_of_charZero [IsDomain R] [CharZero R] (E : Weie
   simp only [Cubic.discr, WeierstrassCurve.twoTorsionPolynomial] at h ⊢
   linear_combination 16 * h
 
-/-- **The discriminant of a Weierstrass curve as a genus-one model.** The discriminant
-`2⁻⁸ disc₄(4f + h²)` of the model `ofWeierstrass E` is the discriminant `WeierstrassCurve.Δ` of `E`,
-in every characteristic. -/
+/-- *The discriminant of a Weierstrass curve as a genus-one model.* The discriminant
+$`2^{-8} \operatorname{disc}_4(4f + h^2)` of the model {lean}`ofWeierstrass E` is the discriminant
+{name}`WeierstrassCurve.Δ` of {lean}`E`, in every characteristic. -/
 @[simp]
 theorem Δ_ofWeierstrass (E : WeierstrassCurve R) : (ofWeierstrass E).Δ = E.Δ := by
   -- Specialise from the universal Weierstrass curve over the domain `ℤ[A₁, A₂, A₃, A₄, A₆]`.
@@ -206,11 +218,11 @@ open WeierstrassCurve
 
 variable {R S : Type*} [CommRing R] [CommRing S]
 
-/-- **Mathlib's variable changes as changes of coordinates of genus one.** The variable change
-`(u, r, s, t)`, substituting `x = u² x' + r` and `y = u³ y' + s u² x' + t`, is the change of
-coordinates `([[u², r], [0, 1]], u³, s u² X + t)`. This is an injective group homomorphism
-(`CoordChange.ofVariableChange_injective`), and it intertwines the two actions
-(`Model.ofWeierstrass_smul`). -/
+/-- *Mathlib's variable changes as changes of coordinates of genus one.* The variable change
+$`(u, r, s, t)`, substituting $`x = u^2 x' + r` and $`y = u^3 y' + s u^2 x' + t`, is the change of
+coordinates $`([[u^2, r], [0, 1]], u^3, s u^2 X + t)`. This is an injective group homomorphism
+({forward}`CoordChange.ofVariableChange_injective`), and it intertwines the two actions
+({forward}`Model.ofWeierstrass_smul`). -/
 noncomputable def ofVariableChange : VariableChange R →* CoordChange R 1 where
   toFun γ := ⟨Matrix.GeneralLinearGroup.mk'' !![(γ.u : R) ^ 2, γ.r; 0, 1]
       (by simp [Matrix.det_fin_two]), γ.u ^ 3, C (γ.s * γ.u ^ 2) * X + C γ.t, by compute_degree!⟩
@@ -287,8 +299,9 @@ open WeierstrassCurve
 
 variable {R : Type*} [CommRing R]
 
-/-- **Variable changes of Weierstrass curves are changes of coordinates of their models.** The model
-of `γ • E` is the image of the model of `E` under `CoordChange.ofVariableChange γ`. -/
+/-- *Variable changes of Weierstrass curves are changes of coordinates of their models.* The model
+of $`\gamma \cdot E` is the image of the model of {lean}`E` under
+{lean}`CoordChange.ofVariableChange γ`. -/
 theorem ofWeierstrass_smul (γ : VariableChange R) (E : WeierstrassCurve R) :
     ofWeierstrass (γ • E) = CoordChange.ofVariableChange γ • ofWeierstrass E := by
   -- Mathlib's `variableChange_aᵢ` scale the `i`-th coefficient by `u⁻ⁱ`, while the substitution

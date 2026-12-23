@@ -11,6 +11,8 @@ import TauCeti.AlgebraicGeometry.Descent.FiniteLocallyFreeSheaf.Fpqc
 import TauCeti.CategoryTheory.EqToHom
 import TauCeti.CategoryTheory.Sites.Descent.Pair
 
+set_option doc.verso true
+
 /-!
 # Gluing a line bundle on an fpqc cover by two subobjects
 

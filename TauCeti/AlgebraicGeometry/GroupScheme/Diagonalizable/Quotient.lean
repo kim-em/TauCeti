@@ -10,18 +10,21 @@ public import Mathlib.AlgebraicGeometry.Morphisms.SchemeTheoreticallyDominant
 import TauCeti.Algebra.AlgebraicGroup.DiagonalizableGroup.QuotientGroup
 import TauCeti.AlgebraicGeometry.AffineGroupScheme.HopfSpec
 import TauCeti.CategoryTheory.Comma.Over
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Quotients of diagonalizable group schemes
 
-`TauCeti.GroupScheme.IsDiagonalizable.of_isSchemeTheoreticallyDominant` shows that over a
+{forward}`TauCeti.GroupScheme.IsDiagonalizable.of_isSchemeTheoreticallyDominant` shows that over a
 field, a schematically dominant homomorphism from a diagonalizable group scheme to an affine
 group scheme has diagonalizable target. The Hopf algebra argument uses
-`TauCeti.DiagonalizableGroup.groupLikeSpannedProperty.of_injective`.
+{name}`TauCeti.DiagonalizableGroup.groupLikeSpannedProperty.of_injective`.
 
 ## References
 
-* J. S. Milne, *Algebraic Groups*, Theorem 12.9(c).
+* J. S. Milne, _Algebraic Groups_, Theorem 12.9(c).
 -/
 
 public section
@@ -32,9 +35,10 @@ universe u
 
 namespace TauCeti.GroupScheme
 
-/-- Over a field `k`, an affine group scheme `Q` is diagonalizable if it admits a schematically
-dominant homomorphism `q : G ⟶ Q` from a diagonalizable group scheme `G`
-(Milne, Theorem 12.9(c)). In particular, a faithfully flat quotient projection suffices. -/
+/-- Over a field {lean}`k`, an affine group scheme {lean}`Q` is diagonalizable if it admits a
+schematically dominant homomorphism $`q : G \longrightarrow Q` from a diagonalizable group scheme
+{lean}`G` (Milne, Theorem 12.9(c)). In particular, a faithfully flat quotient projection suffices.
+-/
 theorem IsDiagonalizable.of_isSchemeTheoreticallyDominant {k : Type u} [Field k]
     {G Q : Grp (Over (Spec (CommRingCat.of k)))} (hG : IsDiagonalizable G)
     (q : G ⟶ Q) [IsAffine Q.X.left] [IsSchemeTheoreticallyDominant q.hom.hom.left] :

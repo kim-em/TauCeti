@@ -8,12 +8,14 @@ module
 public import TauCeti.AlgebraicGeometry.LineBundle.Stalk
 import Mathlib.RingTheory.PicardGroup
 
+set_option doc.verso true
+
 /-!
 # Epimorphisms of line bundles
 
 An invertible sheaf has no proper invertible quotient. On stalks,
-`Module.Invertible.bijective_of_surjective` gives bijectivity of a surjective linear map between
-invertible modules.
+{name}`Module.Invertible.bijective_of_surjective` gives bijectivity of a surjective linear map
+between invertible modules.
 -/
 
 public section

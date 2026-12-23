@@ -14,12 +14,14 @@ import TauCeti.AlgebraicGeometry.Morphisms.Flat.Rank
 import TauCeti.AlgebraicGeometry.Sites.Big.OpenRepresentability
 import Mathlib.AlgebraicGeometry.Morphisms.QuasiFinite
 
+set_option doc.verso true
+
 /-!
 # Representability of Hilbert functors by affine charts
 
-Suppose every set of at most `d` points in a fibre of a separated morphism admits an
+Suppose every set of at most $`d` points in a fibre of a separated morphism admits an
 affine neighborhood in the source. The affine Hilbert schemes then give open charts
-covering the degree-`d` Hilbert functor.
+covering the degree-$`d` Hilbert functor.
 
 ## References
 
@@ -155,8 +157,8 @@ private lemma exists_affineChart_mem
   obtain ⟨w, rfl⟩ := hz'
   exact ⟨w, hzt, rfl⟩
 
-/-- The degree-`d` Hilbert functor of a separated morphism is representable if every
-set of at most `d` points within a fibre is contained in an affine open of the source. -/
+/-- The degree-{lean}`d` Hilbert functor of a separated morphism is representable if every
+set of at most {lean}`d` points within a fibre is contained in an affine open of the source. -/
 theorem isRepresentable_hilbertFunctor_of_forall_subset_affineOpens (d : ℕ)
     (neighborhoods : ∀ (s : S) (A : Set X), A.Finite → A ⊆ f ⁻¹' {s} → A.ncard ≤ d →
       ∃ U : X.affineOpens, A ⊆ U.val) : (hilbertFunctor f d).IsRepresentable := by

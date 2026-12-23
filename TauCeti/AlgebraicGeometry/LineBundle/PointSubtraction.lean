@@ -12,12 +12,14 @@ import TauCeti.AlgebraicGeometry.IdealSheaf.EulerCharacteristic
 import TauCeti.AlgebraicGeometry.IdealSheaf.Section
 import TauCeti.AlgebraicGeometry.IdealSheaf.TensorSequence
 
+set_option doc.verso true
+
 /-!
 # Subtracting a rational point from an invertible sheaf
 
-Let `L` be an invertible sheaf on a scheme `X` over a field `k`, with finite-dimensional global
-sections and vanishing first cohomology. If a `k`-rational point `p` avoids the zero locus of a
-section of `L`, then tensoring `L` with the ideal sheaf of `p` lowers the dimension of global
+Let $`L` be an invertible sheaf on a scheme $`X` over a field $`k`, with finite-dimensional global
+sections and vanishing first cohomology. If a $`k`-rational point $`p` avoids the zero locus of a
+section of $`L`, then tensoring $`L` with the ideal sheaf of $`p` lowers the dimension of global
 sections by one and preserves the vanishing of first cohomology.
 
 The proof combines the exact sequence of the point ideal with the Euler-characteristic
@@ -25,7 +27,7 @@ formula for tensoring an invertible sheaf with a finite subscheme's ideal sheaf.
 
 ## References
 
-* R. Hartshorne, *Algebraic Geometry*, Chapter IV, Section 1.
+* R. Hartshorne, _Algebraic Geometry_, Chapter IV, Section 1.
 -/
 
 public section

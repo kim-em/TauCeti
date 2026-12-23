@@ -12,64 +12,74 @@ public import TauCeti.AlgebraicGeometry.GroupScheme.Kernel.Basic
 public import TauCeti.AlgebraicGeometry.GroupScheme.Rank
 import TauCeti.AlgebraicGeometry.GroupScheme.KilledByRank
 import TauCeti.AlgebraicGeometry.Morphisms.Flat.Rank
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The degree of a finite locally free homomorphism of group schemes
 
-Let `f : G ⟶ H` be a homomorphism of group schemes over a scheme `S` whose underlying morphism of
-schemes is finite and flat. Its scheme-theoretic kernel is the base change of `f` along the unit
-section of `H` (`TauCeti.GroupScheme.isPullback_kernel_left`), so it is finite and flat over
-`S`. The **degree** of `f` is the function `GroupScheme.degree f : S → ℕ` whose value at `s` is the
-rank of the kernel at `s`. When `f` is also locally of finite presentation it is locally constant,
-but over a disconnected base it need not be constant. For an isogeny of elliptic curves, a finite,
-flat and surjective homomorphism, this is its degree.
+Let $`f : G \longrightarrow H` be a homomorphism of group schemes over a scheme $`S` whose
+underlying morphism of schemes is finite and flat. Its scheme-theoretic kernel is the base change of
+$`f` along the unit section of $`H` ({name}`TauCeti.GroupScheme.isPullback_kernel_left`), so it is
+finite and flat over $`S`. The *degree* of $`f` is the function
+{forward_lean}`TauCeti.GroupScheme.degree f` from $`S` to $`\mathbb{N}` whose value at $`s` is the
+rank of the kernel at $`s`. When $`f` is also locally of finite presentation it
+is locally constant, but over a disconnected base it need not be constant. For an isogeny of
+elliptic curves, a finite, flat and surjective homomorphism, this is its degree.
 
-The degree of `f` controls the rank of `f` itself. If `f` is moreover surjective, then the rank of
-`f` at a point `x` of `H` is the degree of `f` at the image of `x` in `S`
-(`GroupScheme.finrank_hom_hom_left`), by translation invariance of the rank
-(`TauCeti.GroupScheme.finrank_left_eq`). Hence the degree is multiplicative under composition, and
-`f` is an isomorphism exactly when its degree is `1`.
+The degree of $`f` controls the rank of $`f` itself. If $`f` is moreover surjective, then the rank
+of $`f` at a point $`x` of $`H` is the degree of $`f` at the image of $`x` in $`S`
+({forward (full := TauCeti.GroupScheme.finrank_hom_hom_left)}`GroupScheme.finrank_hom_hom_left`), by
+translation invariance of the rank ({name}`TauCeti.GroupScheme.finrank_left_eq`). Hence the degree
+is multiplicative under composition, and $`f` is an isomorphism exactly when its degree is $`1`.
 
-If `G` is commutative and `f` is locally of finite presentation, the kernel is a finite locally
-free commutative group scheme (`TauCeti.AlgebraicGeometry.FiniteFlatCommGroupScheme.ofKernel`),
-whose rank is the degree. By Deligne's theorem
-(`TauCeti.AlgebraicGeometry.FiniteFlatCommGroupScheme.pow_eq_one_of_finrank`), if `f` has
-constant degree `n` then its kernel is killed by `n`. For an isogeny of elliptic curves this says
-that its kernel lies in the `n`-torsion, which is what makes the dual isogeny of a degree-`n`
-isogeny constructible as a factorisation of multiplication by `n`.
+If $`G` is commutative and $`f` is locally of finite presentation, the kernel is a finite locally
+free commutative group scheme
+({name}`TauCeti.AlgebraicGeometry.FiniteFlatCommGroupScheme.ofKernel`), whose rank is the degree. By
+Deligne's theorem
+({name}`TauCeti.AlgebraicGeometry.FiniteFlatCommGroupScheme.pow_eq_one_of_finrank`), if $`f` has
+constant degree $`n` then its kernel is killed by $`n`. For an isogeny of elliptic curves this says
+that its kernel lies in the $`n`-torsion, which is what makes the dual isogeny of a degree-$`n`
+isogeny constructible as a factorisation of multiplication by $`n`.
 
-An isogeny (`TauCeti.GroupScheme.IsIsogeny`: finite, flat and surjective) whose degree is `n` at
-every point of `S` is an **isogeny of degree `n`** (`GroupScheme.IsogenyOfDegree f n`). Over a
-disconnected base this constant-degree case is the one in which a single integer degree makes sense.
+An isogeny ({name}`TauCeti.GroupScheme.IsIsogeny`: finite, flat and surjective) whose degree is $`n`
+at every point of $`S` is an *isogeny of degree $`n`*
+({forward_lean (ns := TauCeti.GroupScheme.IsogenyOfDegree)}`GroupScheme.IsogenyOfDegree f n`). Over
+a disconnected base this constant-degree case is the one in which a single integer degree makes
+sense.
 
 ## Main definitions
 
-* `TauCeti.GroupScheme.degree f`: the rank of the kernel of `f`, a function on the base.
-* `TauCeti.GroupScheme.IsogenyOfDegree f n`: `f` is an isogeny of constant degree `n`.
+* {forward_lean}`TauCeti.GroupScheme.degree f`: the rank of the kernel of $`f`, a function on the
+  base.
+* {forward_lean}`TauCeti.GroupScheme.IsogenyOfDegree f n`: $`f` is an isogeny of constant degree
+  $`n`.
 
 ## Main results
 
-* `TauCeti.GroupScheme.isLocallyConstant_degree`: the degree is locally constant.
-* `TauCeti.GroupScheme.degree_pos`: the degree is positive.
-* `TauCeti.GroupScheme.degree_pullback_mapGrp_map`: the degree is stable under base change.
-* `TauCeti.GroupScheme.finrank_hom_hom_left`: for surjective `f`, the rank of `f` at a point is the
-  degree at its image in the base.
-* `TauCeti.GroupScheme.degree_comp`: the degree is multiplicative under composition.
-* `TauCeti.GroupScheme.isIso_iff_degree_eq_one`: a finite, flat and surjective homomorphism is an
-  isomorphism exactly when its degree is `1`; in particular an isomorphism has degree `1`
-  (`TauCeti.GroupScheme.degree_eq_one_of_isIso`).
-* `TauCeti.GroupScheme.kernel_ι_pow_eq_one`: the kernel of a homomorphism of constant degree `n`
-  out of a commutative group scheme is killed by `n`.
-* `TauCeti.GroupScheme.IsogenyOfDegree.comp`, `TauCeti.GroupScheme.isogenyOfDegree_one_iff`, and
-  `TauCeti.GroupScheme.IsogenyOfDegree.kernel_ι_pow_eq_one`: degrees of isogenies multiply, the
-  isogenies of degree `1` are the isomorphisms, and the kernel of an isogeny of degree `n` is killed
-  by `n`.
-* `TauCeti.GroupScheme.IsogenyOfDegree.baseChange`: isogenies of degree `n` remain so after
-  arbitrary base change.
+* {forward}`TauCeti.GroupScheme.isLocallyConstant_degree`: the degree is locally constant.
+* {forward}`TauCeti.GroupScheme.degree_pos`: the degree is positive.
+* {forward}`TauCeti.GroupScheme.degree_pullback_mapGrp_map`: the degree is stable under base change.
+* {forward}`TauCeti.GroupScheme.finrank_hom_hom_left`: for surjective $`f`, the rank of $`f` at a
+  point is the degree at its image in the base.
+* {forward}`TauCeti.GroupScheme.degree_comp`: the degree is multiplicative under composition.
+* {forward}`TauCeti.GroupScheme.isIso_iff_degree_eq_one`: a finite, flat and surjective homomorphism
+  is an isomorphism exactly when its degree is $`1`; in particular an isomorphism has degree $`1`
+  ({forward}`TauCeti.GroupScheme.degree_eq_one_of_isIso`).
+* {forward}`TauCeti.GroupScheme.kernel_ι_pow_eq_one`: the kernel of a homomorphism of constant
+  degree $`n` out of a commutative group scheme is killed by $`n`.
+* {forward}`TauCeti.GroupScheme.IsogenyOfDegree.comp`,
+  {forward}`TauCeti.GroupScheme.isogenyOfDegree_one_iff`, and
+  {forward}`TauCeti.GroupScheme.IsogenyOfDegree.kernel_ι_pow_eq_one`: degrees of isogenies multiply,
+  the isogenies of degree $`1` are the isomorphisms, and the kernel of an isogeny of degree $`n` is
+  killed by $`n`.
+* {forward}`TauCeti.GroupScheme.IsogenyOfDegree.baseChange`: isogenies of degree $`n` remain so
+  after arbitrary base change.
 
 ## References
 
-* N. M. Katz and B. Mazur, *Arithmetic Moduli of Elliptic Curves*, Annals of Mathematics
+* N. M. Katz and B. Mazur, _Arithmetic Moduli of Elliptic Curves_, Annals of Mathematics
   Studies 108, Princeton University Press, 1985, §1.12 and Chapter 2.
 * The Stacks Project, [Tag 02KA](https://stacks.math.columbia.edu/tag/02KA), for the rank of a
   finite locally free morphism.
@@ -85,13 +95,14 @@ namespace TauCeti.GroupScheme
 
 variable {S : Scheme.{u}} {G H K : Grp (Over S)} (f : G ⟶ H)
 
-/-- **The degree of a homomorphism of group schemes** `f : G ⟶ H` over `S`: the function on `S`
-whose value at `s` is the rank of the kernel of `f` at `s`. It is meaningful when `f` is finite and
-flat, so that its kernel is finite and flat over `S`. -/
+/-- *The degree of a homomorphism of group schemes* $`f : G \longrightarrow H` over {lean}`S`: the
+function on {lean}`S` whose value at $`s` is the rank of the kernel of {lean}`f` at $`s`. It is
+meaningful when {lean}`f` is finite and flat, so that its kernel is finite and flat over {lean}`S`.
+-/
 noncomputable def degree : S → ℕ :=
   (kernel f).X.hom.finrank
 
-/-- The degree of `f` at `s` is the rank of the kernel of `f` at `s`. -/
+/-- The degree of {lean}`f` at {lean}`s` is the rank of the kernel of {lean}`f` at {lean}`s`. -/
 theorem degree_apply (s : S) : degree f s = (kernel f).X.hom.finrank s :=
   (rfl)
 
@@ -99,12 +110,13 @@ section FiniteFlat
 
 variable [IsFinite f.hom.hom.left] [Flat f.hom.hom.left]
 
-/-- **The degree is the rank over the unit section.** For a finite flat homomorphism `f : G ⟶ H`,
-the degree of `f` at `s` is the rank of `f` at the image of `s` under the unit section of `H`. -/
+/-- *The degree is the rank over the unit section.* For a finite flat homomorphism
+$`f : G \longrightarrow H`, the degree of {lean}`f` at {lean}`s` is the rank of {lean}`f` at the
+image of {lean}`s` under the unit section of {lean}`H`. -/
 theorem degree_eq_finrank (s : S) : degree f s = f.hom.hom.left.finrank (η[H.X].left s) :=
   finrank_kernel_hom f s
 
-/-- **The degree is locally constant** for a finite locally free homomorphism of group schemes. -/
+/-- *The degree is locally constant* for a finite locally free homomorphism of group schemes. -/
 theorem isLocallyConstant_degree [LocallyOfFinitePresentation f.hom.hom.left] :
     IsLocallyConstant (degree f) :=
   (kernel f).X.hom.isLocallyConstant_finrank
@@ -115,10 +127,10 @@ theorem degree_pos (s : S) : 0 < degree f s := by
   rw [degree_eq_finrank, ← IsMonHom.one_hom f.hom.hom, Over.comp_left, Scheme.Hom.comp_apply]
   exact f.hom.hom.left.one_le_finrank_map _
 
-/-- **The degree is stable under base change.** For a finite flat homomorphism `f : G ⟶ H` over
-`S` and a morphism `s : T ⟶ S`, the degree of the base change of `f` to `T` at `t` is the degree
-of `f` at `s t`: the kernel of the base change is the base change of the kernel
-(`kernelBaseChangeIso`). -/
+/-- *The degree is stable under base change.* For a finite flat homomorphism
+$`f : G \longrightarrow H` over {lean}`S` and a morphism $`s : T \longrightarrow S`, the degree of
+the base change of {lean}`f` to {lean}`T` at {lean}`t` is the degree of {lean}`f` at {lean}`s t`:
+the kernel of the base change is the base change of the kernel ({name}`kernelBaseChangeIso`). -/
 @[simp]
 theorem degree_pullback_mapGrp_map {T : Scheme.{u}} (s : T ⟶ S) (t : T) :
     degree ((Over.pullback s).mapGrp.map f) t = degree f (s t) := by
@@ -136,16 +148,17 @@ theorem degree_pullback_mapGrp_map {T : Scheme.{u}} (s : T ⟶ S) (t : T) :
 
 variable [Surjective f.hom.hom.left]
 
-/-- **The rank of a finite flat surjective homomorphism is its degree, fibrewise.** For a finite,
-flat and surjective homomorphism `f : G ⟶ H` of group schemes over `S`, the rank of `f` at a point
-`x` of `H` is the degree of `f` at the image of `x` in `S`. -/
+/-- *The rank of a finite flat surjective homomorphism is its degree, fibrewise.* For a finite, flat
+and surjective homomorphism $`f : G \longrightarrow H` of group schemes over {lean}`S`, the rank of
+{lean}`f` at a point {lean}`x` of {lean}`H` is the degree of {lean}`f` at the image of {lean}`x` in
+{lean}`S`. -/
 theorem finrank_hom_hom_left (x : H.X.left) :
     f.hom.hom.left.finrank x = degree f (H.X.hom x) := by
   rw [finrank_left_eq f.hom.hom x, degree_eq_finrank]
 
-/-- **The degree is multiplicative.** If `f : G ⟶ H` is finite, flat and surjective and
-`g : H ⟶ K` is finite and flat, the degree of `f ≫ g` at `s` is the product of the degrees of `f`
-and of `g` at `s`. -/
+/-- *The degree is multiplicative.* If $`f : G \longrightarrow H` is finite, flat and surjective and
+$`g : H \longrightarrow K` is finite and flat, the degree of $`f \gg g` at {lean}`s` is the product
+of the degrees of {lean}`f` and of {lean}`g` at {lean}`s`. -/
 @[simp]
 theorem degree_comp (g : H ⟶ K) [IsFinite g.hom.hom.left] [Flat g.hom.hom.left] (s : S) :
     degree (f ≫ g) s = degree f s * degree g s := by
@@ -159,8 +172,8 @@ theorem degree_comp (g : H ⟶ K) [IsFinite g.hom.hom.left] [Flat g.hom.hom.left
     ← Scheme.Hom.comp_apply, Over.w η[K.X]]
   simp
 
-/-- **A homomorphism of degree one is an isomorphism.** A finite, flat and surjective
-homomorphism of group schemes is an isomorphism exactly when its degree is `1` at every point. -/
+/-- *A homomorphism of degree one is an isomorphism.* A finite, flat and surjective
+homomorphism of group schemes is an isomorphism exactly when its degree is $`1` at every point. -/
 theorem isIso_iff_degree_eq_one : IsIso f ↔ degree f = 1 := by
   -- `f` is an isomorphism exactly when its underlying morphism of schemes is.
   have hiso : IsIso f ↔ IsIso f.hom.hom.left := by
@@ -176,7 +189,7 @@ theorem isIso_iff_degree_eq_one : IsIso f ↔ degree f = 1 := by
 
 end FiniteFlat
 
-/-- An isomorphism of group schemes has degree `1`. -/
+/-- An isomorphism of group schemes has degree $`1`. -/
 @[simp]
 theorem degree_eq_one_of_isIso [IsIso f] : degree f = 1 :=
   have : IsIso f.hom.hom.left := inferInstanceAs (IsIso ((Over.forget S).map f.hom.hom))
@@ -189,18 +202,18 @@ section Commutative
 variable [IsCommMonObj G.X] [IsFinite f.hom.hom.left] [Flat f.hom.hom.left]
   [LocallyOfFinitePresentation f.hom.hom.left]
 
-/-- The rank of the kernel of `f`, as a finite locally free commutative group scheme, is the degree
-of `f`. -/
+/-- The rank of the kernel of {lean}`f`, as a finite locally free commutative group scheme, is the
+degree of {lean}`f`. -/
 @[simp]
 theorem finrank_ofKernel_structureMap :
     (AlgebraicGeometry.FiniteFlatCommGroupScheme.ofKernel f).structureMap.finrank = degree f :=
   congrArg (fun X : Over S ↦ X.hom.finrank)
     (AlgebraicGeometry.FiniteFlatCommGroupScheme.ofKernel_toOver f)
 
-/-- **The kernel of a homomorphism of degree `n` is killed by `n`.** Let `f : G ⟶ H` be a finite
-locally free homomorphism of group schemes over `S`, with `G` commutative, whose degree is `n` at
-every point of `S`. Then the kernel inclusion, as a point of `G` with values in the kernel, is
-killed by `n`. -/
+/-- *The kernel of a homomorphism of degree {lean}`n` is killed by {lean}`n`.* Let
+$`f : G \longrightarrow H` be a finite locally free homomorphism of group schemes over {lean}`S`,
+with {lean}`G` commutative, whose degree is {lean}`n` at every point of {lean}`S`. Then the kernel
+inclusion, as a point of {lean}`G` with values in the kernel, is killed by {lean}`n`. -/
 theorem kernel_ι_pow_eq_one {n : ℕ} (hn : ∀ s, degree f s = n) :
     (kernel.ι f).hom.hom ^ n = 1 := by
   -- transport Deligne's theorem from `ofKernel f` to `kernel f` along `grpMk_ofKernel`
@@ -218,22 +231,22 @@ end Commutative
 
 /-! ### Isogenies of constant degree -/
 
-/-- **An isogeny of degree `n`**: a homomorphism `f : G ⟶ H` of group schemes over `S` that is an
-isogeny (finite, flat and surjective) and whose degree is `n` at every point of `S`. Over a
-disconnected base the degree of an isogeny is only locally constant; this is the constant-degree
-case. -/
+/-- *An isogeny of degree {lean}`n`*: a homomorphism $`f : G \longrightarrow H` of group schemes
+over {lean}`S` that is an isogeny (finite, flat and surjective) and whose degree is {lean}`n` at
+every point of {lean}`S`. Over a disconnected base the degree of an isogeny is only locally
+constant; this is the constant-degree case. -/
 structure IsogenyOfDegree (n : ℕ) : Prop where
-  /-- An isogeny of degree `n` is an isogeny. -/
+  /-- An isogeny of degree {lean}`n` is an isogeny. -/
   isIsogeny : IsIsogeny f
-  /-- The degree of an isogeny of degree `n` is `n` at every point of the base. -/
+  /-- The degree of an isogeny of degree {lean}`n` is {lean}`n` at every point of the base. -/
   degree_eq (s : S) : degree f s = n
 
 variable {f}
 
 namespace IsogenyOfDegree
 
-/-- **Degrees of isogenies multiply.** The composite of an isogeny of degree `m` and an isogeny of
-degree `n` is an isogeny of degree `m * n`. -/
+/-- *Degrees of isogenies multiply.* The composite of an isogeny of degree {lean}`m` and an isogeny
+of degree {lean}`n` is an isogeny of degree $`m \cdot n`. -/
 theorem comp {g : H ⟶ K} {m n : ℕ} (hf : IsogenyOfDegree f m) (hg : IsogenyOfDegree g n) :
     IsogenyOfDegree (f ≫ g) (m * n) where
   isIsogeny := hf.isIsogeny.comp hg.isIsogeny
@@ -264,7 +277,7 @@ theorem of_isPullback {G' H' : Grp (Over S)} {g : G' ⟶ H'} {i : G'.X ⟶ G.X}
   rw [degree_eq_finrank, Scheme.Hom.finrank_of_isPullback _ _ _ _ h, finrank_hom_hom_left,
     hf.degree_eq]
 
-/-- **Base change preserves isogenies of degree `n`.** -/
+/-- *Base change preserves isogenies of degree {lean}`n`.* -/
 theorem baseChange {T : Scheme.{u}} (s : T ⟶ S) {n : ℕ} (hf : IsogenyOfDegree f n) :
     IsogenyOfDegree ((Over.pullback s).mapGrp.map f) n where
   isIsogeny := hf.isIsogeny.baseChange s
@@ -273,8 +286,8 @@ theorem baseChange {T : Scheme.{u}} (s : T ⟶ S) {n : ℕ} (hf : IsogenyOfDegre
     have := hf.isIsogeny.flat
     rw [degree_pullback_mapGrp_map, hf.degree_eq]
 
-/-- The kernel of an isogeny of degree `n` out of a commutative group scheme, locally of finite
-presentation, is killed by `n`. -/
+/-- The kernel of an isogeny of degree {lean}`n` out of a commutative group scheme, locally of
+finite presentation, is killed by {lean}`n`. -/
 theorem kernel_ι_pow_eq_one [IsCommMonObj G.X] [LocallyOfFinitePresentation f.hom.hom.left]
     {n : ℕ} (hf : IsogenyOfDegree f n) : (kernel.ι f).hom.hom ^ n = 1 :=
   have := hf.isIsogeny.isFinite
@@ -283,12 +296,12 @@ theorem kernel_ι_pow_eq_one [IsCommMonObj G.X] [LocallyOfFinitePresentation f.h
 
 end IsogenyOfDegree
 
-/-- An isomorphism of group schemes is an isogeny of degree `1`. -/
+/-- An isomorphism of group schemes is an isogeny of degree $`1`. -/
 theorem isogenyOfDegree_one_of_isIso [IsIso f] : IsogenyOfDegree f 1 where
   isIsogeny := isIsogeny_of_isIso f
   degree_eq s := congrFun (degree_eq_one_of_isIso f) s
 
-/-- **The isogenies of degree `1` are the isomorphisms.** -/
+/-- *The isogenies of degree $`1` are the isomorphisms.* -/
 theorem isogenyOfDegree_one_iff : IsogenyOfDegree f 1 ↔ IsIso f := by
   refine ⟨fun hf ↦ ?_, fun _ ↦ isogenyOfDegree_one_of_isIso⟩
   have := hf.isIsogeny.isFinite

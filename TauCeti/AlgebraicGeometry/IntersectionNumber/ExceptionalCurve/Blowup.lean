@@ -19,44 +19,52 @@ import TauCeti.AlgebraicGeometry.Morphisms.Modification.Composition
 import TauCeti.AlgebraicGeometry.Morphisms.Modification.Finite
 import TauCeti.AlgebraicGeometry.Scheme.GenericPoint.Basic
 import TauCeti.AlgebraicGeometry.SchemeTheoreticImage.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Contractions of exceptional curves factor through blowups
 
-Let `f : X ⟶ Y` be a proper morphism and `I` an ideal sheaf on `Y` whose inverse image
-`E = f⁻¹(I)` is an exceptional curve of the first kind on `X`, with `f` an isomorphism over the
-complement of `V(I)`. Since `E` is an effective Cartier divisor, the universal property of the
-blowup lifts `f` to a morphism `g : X ⟶ Bl_I Y` over `Y`
-(`AlgebraicGeometry.Scheme.IdealSheafData.blowupLift`). This file shows that `g` is finite
-(`IsExceptionalCurveOfFirstKind.isFinite_blowupLift`), and that it is an isomorphism when `f` is a
-modification of a locally Noetherian integral scheme `Y` by a reduced scheme `X` and `Bl_I Y` is
-normal (`IsExceptionalCurveOfFirstKind.isIso_blowupLift`): under these hypotheses, `X` is the
-blowup `Bl_I Y` along `I`. When `Y` is affine and locally Noetherian, the exceptional ideal of
-`Bl_I Y` is ample and pulls back along the finite morphism `g` to the ideal of `E`, so the ideal
-sheaf `𝒪_X(-E)` is ample (`IsExceptionalCurveOfFirstKind.isAmple_of_support_compl_le_isoLocus`).
+Let $`f : X \longrightarrow Y` be a proper morphism and $`I` an ideal sheaf on $`Y` whose inverse
+image $`E = f^{-1}(I)` is an exceptional curve of the first kind on $`X`, with $`f` an isomorphism
+over the complement of $`V(I)`. Since $`E` is an effective Cartier divisor, the universal property
+of the blowup lifts $`f` to a morphism $`g : X \longrightarrow \operatorname{Bl}_I Y` over $`Y`
+({name}`AlgebraicGeometry.Scheme.IdealSheafData.blowupLift`). This file shows that $`g` is finite
+({forward (full := AlgebraicGeometry.Scheme.IdealSheafData.IsExceptionalCurveOfFirstKind.isFinite_blowupLift)}`IsExceptionalCurveOfFirstKind.isFinite_blowupLift`),
+and that it is an isomorphism when $`f` is a modification of a locally Noetherian integral scheme
+$`Y` by a reduced scheme $`X` and $`\operatorname{Bl}_I Y` is normal
+({forward (full := AlgebraicGeometry.Scheme.IdealSheafData.IsExceptionalCurveOfFirstKind.isIso_blowupLift)}`IsExceptionalCurveOfFirstKind.isIso_blowupLift`):
+under these hypotheses, $`X` is the blowup $`\operatorname{Bl}_I Y` along $`I`. When $`Y` is affine
+and locally Noetherian, the exceptional ideal of $`\operatorname{Bl}_I Y` is ample and pulls back
+along the finite morphism $`g` to the ideal of $`E`, so the ideal sheaf $`\mathcal{O}_X(-E)` is
+ample
+({forward (full := AlgebraicGeometry.Scheme.IdealSheafData.IsExceptionalCurveOfFirstKind.isAmple_of_support_compl_le_isoLocus)}`IsExceptionalCurveOfFirstKind.isAmple_of_support_compl_le_isoLocus`).
 
-The finiteness is the heart of the argument. Over the complement of `V(I)` the lift is injective.
-Over `V(I)` its fibres lie in `E`, and `g` cannot contract `E` to a point: the exceptional divisor
-of the blowup pulls back along `g` to `E`, so its line bundle `𝒪(1)` pulls back to the conormal
-bundle of `E`, which has degree one on `E ≅ ℙ¹_κ`, whereas a line bundle pulled back from a point
-has degree zero. Hence the fibre of `g` over a closed point is a proper closed subset of the curve
-`E`, which is finite. The fibre over a point that is not closed contains at most the generic point
-of `E`, because `g` is a closed map. A proper morphism with finite fibres is finite.
+The finiteness is the heart of the argument. Over the complement of $`V(I)` the lift is injective.
+Over $`V(I)` its fibres lie in $`E`, and $`g` cannot contract $`E` to a point: the exceptional
+divisor of the blowup pulls back along $`g` to $`E`, so its line bundle $`\mathcal{O}(1)` pulls back
+to the conormal bundle of $`E`, which has degree one on $`E \cong \mathbb{P}^1_{\kappa}`, whereas a
+line bundle pulled back from a point has degree zero. Hence the fibre of $`g` over a closed point is
+a proper closed subset of the curve $`E`, which is finite. The fibre over a point that is not closed
+contains at most the generic point of $`E`, because $`g` is a closed map. A proper morphism with
+finite fibres is finite.
 
 ## Main results
 
-* `AlgebraicGeometry.Scheme.IdealSheafData.IsExceptionalCurveOfFirstKind.isFinite_blowupLift`:
+* {forward}`AlgebraicGeometry.Scheme.IdealSheafData.IsExceptionalCurveOfFirstKind.isFinite_blowupLift`:
   the lift of a proper morphism contracting an exceptional curve to the blowup is finite.
-* `IsExceptionalCurveOfFirstKind.isAmple_of_support_compl_le_isoLocus`: over an affine locally
-  Noetherian base, the ideal of a contracted exceptional curve is ample.
-* `AlgebraicGeometry.Scheme.IdealSheafData.IsExceptionalCurveOfFirstKind.isIso_blowupLift`: the
-  lift of a modification contracting an exceptional curve to a normal blowup is an isomorphism.
+* {forward (full := AlgebraicGeometry.Scheme.IdealSheafData.IsExceptionalCurveOfFirstKind.isAmple_of_support_compl_le_isoLocus)}`IsExceptionalCurveOfFirstKind.isAmple_of_support_compl_le_isoLocus`:
+  over an affine locally Noetherian base, the ideal of a contracted exceptional curve is ample.
+* {forward}`AlgebraicGeometry.Scheme.IdealSheafData.IsExceptionalCurveOfFirstKind.isIso_blowupLift`:
+  the lift of a modification contracting an exceptional curve to a normal blowup is an isomorphism.
 
 ## References
 
 * [The Stacks Project, Lemma 54.16.4](https://stacks.math.columbia.edu/tag/0C2L) (identification
   step; normality of the blowup is assumed).
-* This file adapts `QPainleve/AlgebraicGeometry/IntersectionNumber/ExceptionalCurve/Blowup.lean`
+* This file adapts
+  [QPainleve/AlgebraicGeometry/IntersectionNumber/ExceptionalCurve/Blowup.lean](https://github.com/q-painleve-lean/QPainleve/blob/main/QPainleve/AlgebraicGeometry/IntersectionNumber/ExceptionalCurve/Blowup.lean)
   of [QPainleve](https://github.com/q-painleve-lean/QPainleve) (Apache-2.0).
 -/
 
@@ -72,8 +80,8 @@ open LineBundleClass
 
 variable {X Y : Scheme.{u}} {E : X.IdealSheafData} {I : Y.IdealSheafData}
 
-/-- The lift to the blowup does not contract an exceptional curve of the first kind to a point:
-the exceptional divisor of the blowup pulls back to the curve, so `𝒪(1)` pulls back to its
+/-- The lift to the blowup does not contract an exceptional curve of the first kind to a point: the
+exceptional divisor of the blowup pulls back to the curve, so $`\mathcal{O}(1)` pulls back to its
 conormal bundle, which has degree one. -/
 private theorem not_subsingleton_range_blowupLift (hE : E.IsExceptionalCurveOfFirstKind)
     (f : X ⟶ Y) (hI : I.comap f = E) (H : (I.comap f).IsEffectiveCartier)
@@ -110,11 +118,11 @@ private theorem not_subsingleton_range_blowupLift (hE : E.IsExceptionalCurveOfFi
       (by rw [Category.assoc, Category.assoc, r.toImage_imageι]) hspec L
   exact zero_ne_one (h0.symm.trans hd)
 
-/-- The lift of `f` to the blowup has finite fibres inside an exceptional curve `E = f⁻¹(I)`:
-the fibre over a closed point misses the generic point of `E`, since otherwise the whole curve
-would be contracted, so it is a proper closed subset of the curve `E`; a closed point of `E` maps
-to a closed point of the blowup, so the fibre over a non-closed point contains at most the generic
-point of `E`. -/
+/-- The lift of {lean}`f` to the blowup has finite fibres inside an exceptional curve
+$`E = f^{-1}(I)`: the fibre over a closed point misses the generic point of {lean}`E`, since
+otherwise the whole curve would be contracted, so it is a proper closed subset of the curve
+{lean}`E`; a closed point of {lean}`E` maps to a closed point of the blowup, so the fibre over a
+non-closed point contains at most the generic point of {lean}`E`. -/
 private theorem finite_preimage_singleton_blowupLift (hE : E.IsExceptionalCurveOfFirstKind)
     (f : X ⟶ Y) (hI : I.comap f = E) (H : (I.comap f).IsEffectiveCartier)
     [IsProper (I.blowupLift f H)] (y : I.blowup) :
@@ -138,10 +146,12 @@ private theorem finite_preimage_singleton_blowupLift (hE : E.IsExceptionalCurveO
     rw [← Set.mem_singleton_iff.mp hz, ← Set.image_singleton]
     exact r.isClosedMap _ (Scheme.isClosed_singleton_of_ne_genericPoint hdim hzη)
 
-/-- **Contractions of an exceptional curve lift finitely to the blowup.** Let `f : X ⟶ Y` be a
-proper morphism and `I` an ideal sheaf on `Y` whose inverse image is an exceptional curve of the
-first kind `E` on `X`. If `f` is an isomorphism over the complement of `V(I)`, the lift of `f` to
-the blowup `Bl_I Y` is finite. -/
+/-- *Contractions of an exceptional curve lift finitely to the blowup.* Let
+$`f : X \longrightarrow Y` be a proper morphism and {lean}`I` an ideal sheaf on {lean}`Y` whose
+inverse image is an exceptional curve of the first kind {lean}`E` on {lean}`X`. If {lean}`f` is an
+isomorphism over the complement of $`V(I)`, the lift of {lean}`f` to the blowup
+$`\operatorname{Bl}_I Y` is finite.
+-/
 theorem isFinite_blowupLift (hE : E.IsExceptionalCurveOfFirstKind) (f : X ⟶ Y) [IsProper f]
     (hI : I.comap f = E) (hU : I.support.compl ≤ f.isoLocus) :
     IsFinite (I.blowupLift f (hI.symm ▸ hE.isEffectiveCartier)) := by
@@ -173,10 +183,10 @@ theorem isFinite_blowupLift (hE : E.IsExceptionalCurveOfFirstKind) (f : X ⟶ Y)
   have : LocallyQuasiFinite g := .of_finite_preimage_singleton g hfib
   exact .of_isProper_of_locallyQuasiFinite g
 
-/-- **The ideal of a contracted exceptional curve is ample.** Let `f : X ⟶ Y` be a proper
-morphism to an affine locally Noetherian scheme which is an isomorphism off `V(I)`, and such that
-the inverse image of `I` is an exceptional curve of the first kind `E`. Then the ideal sheaf
-`𝒪_X(-E)` is ample on `X`. -/
+/-- *The ideal of a contracted exceptional curve is ample.* Let $`f : X \longrightarrow Y` be a
+proper morphism to an affine locally Noetherian scheme which is an isomorphism off $`V(I)`, and such
+that the inverse image of {lean}`I` is an exceptional curve of the first kind {lean}`E`. Then the
+ideal sheaf $`\mathcal{O}_X(-E)` is ample on {lean}`X`. -/
 theorem isAmple_of_support_compl_le_isoLocus [IsAffine Y] [IsLocallyNoetherian Y]
     (hE : E.IsExceptionalCurveOfFirstKind) (f : X ⟶ Y) [IsProper f] (hI : I.comap f = E)
     (hU : I.support.compl ≤ f.isoLocus) :
@@ -196,12 +206,13 @@ theorem isAmple_of_support_compl_le_isoLocus [IsAffine Y] [IsLocallyNoetherian Y
   rw [LineBundleClass.mk_toInvertibleSheaf_congr _ hE.isEffectiveCartier hcomap] at hg
   exact hg ▸ hA.pullback g
 
-/-- **A contraction of an exceptional curve is the blowup along `I` when that blowup is normal.**
-Let `f : X ⟶ Y` be a modification of a locally Noetherian integral scheme `Y` by a reduced scheme
-`X`, and `I` an ideal sheaf on `Y` whose inverse image is an exceptional curve of the first kind
-`E` on `X`, with `f` an isomorphism over the complement of `V(I)`. If the blowup `Bl_I Y` is
-normal, the lift of `f` to it is an isomorphism: `X` is the blowup of `Y` along `I` (cf. Stacks,
-Lemma 54.16.4, identification step; normality of the blowup is assumed). -/
+/-- *A contraction of an exceptional curve is the blowup along {lean}`I` when that blowup is
+normal.* Let $`f : X \longrightarrow Y` be a modification of a locally Noetherian integral scheme
+{lean}`Y` by a reduced scheme {lean}`X`, and {lean}`I` an ideal sheaf on {lean}`Y` whose inverse
+image is an exceptional curve of the first kind {lean}`E` on {lean}`X`, with {lean}`f` an
+isomorphism over the complement of $`V(I)`. If the blowup $`\operatorname{Bl}_I Y` is normal, the
+lift of {lean}`f` to it is an isomorphism: {lean}`X` is the blowup of {lean}`Y` along {lean}`I` (cf.
+Stacks, Lemma 54.16.4, identification step; normality of the blowup is assumed). -/
 theorem isIso_blowupLift [IsReduced X] [IsIntegral Y] [IsLocallyNoetherian Y]
     [IsNormalScheme I.blowup] (hE : E.IsExceptionalCurveOfFirstKind) (f : X ⟶ Y)
     [IsModification f] (hI : I.comap f = E) (hU : I.support.compl ≤ f.isoLocus) :

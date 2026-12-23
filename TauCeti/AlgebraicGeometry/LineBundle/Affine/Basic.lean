@@ -11,49 +11,63 @@ public import TauCeti.AlgebraicGeometry.LineBundle.Pullback
 public import TauCeti.AlgebraicGeometry.VectorBundle.Affine.Dual
 public import TauCeti.RingTheory.PicardGroup.RankOne
 import TauCeti.AlgebraicGeometry.Modules.Localization
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Invertible sheaves on an affine scheme
 
-For a commutative ring `R`, Mathlib's associated-sheaf equivalence `AlgebraicGeometry.tildeEquiv`
-restricts to a monoidal equivalence between invertible `R`-modules and invertible sheaves on
-`Spec R`, sending `M` to `M~` and `L` to its module of global sections.
+For a commutative ring $`R`, Mathlib's associated-sheaf equivalence
+{name}`AlgebraicGeometry.tildeEquiv` restricts to a monoidal equivalence between invertible
+$`R`-modules and invertible sheaves on $`\operatorname{Spec} R`, sending $`M` to $`\widetilde{M}`
+and $`L` to its module of global sections.
 
-By `TauCeti.AlgebraicGeometry.FiniteLocallyFreeSheaf.isInvertible_iff_forall_rank_eq_one`, a sheaf
-of modules on `Spec R` is invertible precisely when it is finite locally free of rank one at every
-point. Combined with `TauCeti.AlgebraicGeometry.isFiniteLocallyFree_tilde_iff`, the stalk-rank
-formula `TauCeti.AlgebraicGeometry.FiniteLocallyFreeSheaf.rank_apply_eq_rankAtStalk`, and the
-algebraic characterization `Module.invertible_iff_rankAtStalk_eq_one`, this shows that `M~` is
-invertible if and only if `M` is an invertible `R`-module, and that the global sections of any
-invertible sheaf on `Spec R` form an invertible `R`-module.
+By {name}`TauCeti.AlgebraicGeometry.FiniteLocallyFreeSheaf.isInvertible_iff_forall_rank_eq_one`, a
+sheaf of modules on $`\operatorname{Spec} R` is invertible precisely when it is finite locally free
+of rank one at every point. Combined with
+{name}`TauCeti.AlgebraicGeometry.isFiniteLocallyFree_tilde_iff`, the stalk-rank formula
+{name}`TauCeti.AlgebraicGeometry.FiniteLocallyFreeSheaf.rank_apply_eq_rankAtStalk`, and the
+algebraic characterization {name}`Module.invertible_iff_rankAtStalk_eq_one`, this shows that
+$`\widetilde{M}` is invertible if and only if $`M` is an invertible $`R`-module, and that the global
+sections of any invertible sheaf on $`\operatorname{Spec} R` form an invertible $`R`-module.
 
-The resulting equivalence `InvertibleSheaf.invertibleModuleEquiv` inherits the monoidal comparisons
-of `AlgebraicGeometry.tilde.functor`, intertwines linear dualization on invertible modules with the
-internal-Hom dual of invertible sheaves, characterizes globally trivial line bundles on `Spec R` as
-those whose global sections are free, and commutes with pullback along affine scheme morphisms
-`Spec φ : Spec S ⟶ Spec R` via extension of scalars.
+The resulting equivalence
+{forward (full := TauCeti.AlgebraicGeometry.InvertibleSheaf.invertibleModuleEquiv)}`InvertibleSheaf.invertibleModuleEquiv`
+inherits the monoidal comparisons of {name}`AlgebraicGeometry.tilde.functor`, intertwines linear
+dualization on invertible modules with the internal-Hom dual of invertible sheaves, characterizes
+globally trivial line bundles on $`\operatorname{Spec} R` as those whose global sections are free,
+and commutes with pullback along affine scheme morphisms
+$`\operatorname{Spec} \varphi : \operatorname{Spec} S \longrightarrow \operatorname{Spec} R` via
+extension of scalars.
 
 ## Main declarations
 
-* `TauCeti.AlgebraicGeometry.InvertibleSheaf.invertible_moduleSpecΓ`: the global sections of an
-  invertible sheaf on `Spec R` form an invertible `R`-module;
-* `TauCeti.AlgebraicGeometry.isInvertible_tilde` and
-  `TauCeti.AlgebraicGeometry.isInvertible_tilde_iff`: `M~` is an invertible sheaf on `Spec R` if
-  and only if `M` is an invertible `R`-module;
-* `TauCeti.AlgebraicGeometry.InvertibleSheaf.invertibleModuleEquiv`: the monoidal equivalence
-  `(invertibleModules R).FullSubcategory ≌ InvertibleSheaf (Spec R)`;
-* `TauCeti.AlgebraicGeometry.InvertibleSheaf.invertibleModuleEquivDualIso`: compatibility of
-  `invertibleModuleEquiv` with duals of invertible modules and line bundles;
-* `TauCeti.AlgebraicGeometry.InvertibleSheaf.isoFreeOfBasis`,
-  `TauCeti.AlgebraicGeometry.InvertibleSheaf.isoTrivialOfLinearEquiv`, and
-  `TauCeti.AlgebraicGeometry.InvertibleSheaf.nonempty_iso_trivial_iff_free`: global
-  trivializations of line bundles on `Spec R` from bases of global sections;
-* `TauCeti.AlgebraicGeometry.InvertibleSheaf.invertibleModuleEquivCompPullbackIso`: compatibility
-  of `invertibleModuleEquiv` with affine pullback and `InvertibleModules.extendScalars`.
+* {forward}`TauCeti.AlgebraicGeometry.InvertibleSheaf.invertible_moduleSpecΓ`: the global sections
+  of an invertible sheaf on $`\operatorname{Spec} R` form an invertible $`R`-module;
+* {forward}`TauCeti.AlgebraicGeometry.isInvertible_tilde` and
+  {forward}`TauCeti.AlgebraicGeometry.isInvertible_tilde_iff`: $`\widetilde{M}` is an invertible
+  sheaf on $`\operatorname{Spec} R` if and only if $`M` is an invertible $`R`-module;
+* {forward}`TauCeti.AlgebraicGeometry.InvertibleSheaf.invertibleModuleEquiv`: the monoidal
+  equivalence
+  {forward_lean (ns := TauCeti.AlgebraicGeometry)}`(invertibleModules (R : CommRingCat)).FullSubcategory ≌ InvertibleSheaf (AlgebraicGeometry.Spec R)`;
+* {forward}`TauCeti.AlgebraicGeometry.InvertibleSheaf.invertibleModuleEquivDualIso`: compatibility
+  of
+  {forward (full := TauCeti.AlgebraicGeometry.InvertibleSheaf.invertibleModuleEquiv)}`invertibleModuleEquiv`
+  with duals of invertible modules and line bundles;
+* {forward}`TauCeti.AlgebraicGeometry.InvertibleSheaf.isoFreeOfBasis`,
+  {forward}`TauCeti.AlgebraicGeometry.InvertibleSheaf.isoTrivialOfLinearEquiv`, and
+  {forward}`TauCeti.AlgebraicGeometry.InvertibleSheaf.nonempty_iso_trivial_iff_free`: global
+  trivializations of line bundles on $`\operatorname{Spec} R` from bases of global sections;
+* {forward}`TauCeti.AlgebraicGeometry.InvertibleSheaf.invertibleModuleEquivCompPullbackIso`:
+  compatibility of
+  {forward (full := TauCeti.AlgebraicGeometry.InvertibleSheaf.invertibleModuleEquiv)}`invertibleModuleEquiv`
+  with affine pullback and
+  {name (full := TauCeti.InvertibleModules.extendScalars)}`InvertibleModules.extendScalars`.
 
 ## References
 
-* R. Hartshorne, *Algebraic Geometry*, Proposition II.5.2 and Corollary II.5.5
+* R. Hartshorne, _Algebraic Geometry_, Proposition II.5.2 and Corollary II.5.5
 * [The Stacks Project, Tag 00NX](https://stacks.math.columbia.edu/tag/00NX)
 * [The Stacks Project, Tag 01IB](https://stacks.math.columbia.edu/tag/01IB)
 * [The Stacks Project, Tag 0B8I](https://stacks.math.columbia.edu/tag/0B8I)
@@ -76,7 +90,8 @@ variable {R : CommRingCat.{u}}
 
 namespace InvertibleSheaf
 
-/-- The global sections of an invertible sheaf on `Spec R` form an invertible `R`-module. -/
+/-- The global sections of an invertible sheaf on {lean}`Spec R` form an invertible
+{lean}`R`-module. -/
 instance invertible_moduleSpecΓ (L : InvertibleSheaf (Spec R)) :
     Module.Invertible R (moduleSpecΓFunctor.obj L.obj) := by
   let E : FiniteLocallyFreeSheaf (Spec R) := (toFiniteLocallyFree (Spec R)).obj L
@@ -86,8 +101,9 @@ instance invertible_moduleSpecΓ (L : InvertibleSheaf (Spec R)) :
     FiniteLocallyFreeSheaf.rank_apply_eq_rankAtStalk E p
   exact hrank.symm.trans (rank_toFiniteLocallyFree_apply L p)
 
-/-- Unbundled-ring form of `invertible_moduleSpecΓ`, allowing `CommRing.Pic.mk R` to synthesize
-invertibility of global sections on `Spec (.of R)` directly. -/
+/-- Unbundled-ring form of {name}`invertible_moduleSpecΓ`, allowing
+{forward_lean}`CommRing.Pic.mk R` to synthesize invertibility of global sections on
+$`\operatorname{Spec} R` directly. -/
 instance invertible_moduleSpecΓ_of {R₀ : Type u} [CommRing R₀]
     (L : InvertibleSheaf (Spec (.of R₀))) :
     Module.Invertible R₀ ((moduleSpecΓFunctor (R := .of R₀)).obj L.obj) :=
@@ -103,8 +119,8 @@ theorem invertible_sections_of_isAffineOpen {X : Scheme.{u}} (L : InvertibleShea
 
 end InvertibleSheaf
 
-/-- The sheaf `M~` on `Spec R` associated with an invertible `R`-module `M` is an invertible
-sheaf. -/
+/-- The sheaf $`\widetilde{M}` on {lean}`Spec R` associated with an invertible {lean}`R`-module
+{lean}`M` is an invertible sheaf. -/
 instance isInvertible_tilde (M : ModuleCat.{u} R) [Module.Invertible R M] :
     SheafOfModules.isInvertible (Spec R) (tilde M) := by
   let A : Type u := M
@@ -117,8 +133,8 @@ instance isInvertible_tilde (M : ModuleCat.{u} R) [Module.Invertible R M] :
   rw [FiniteLocallyFreeSheaf.rank_finiteProjectiveEquiv_functor_obj_apply]
   exact Module.Invertible.rankAtStalk_eq_one p
 
-/-- The sheaf `M~` on `Spec R` associated with an `R`-module `M` is invertible if and only if `M`
-is an invertible `R`-module. -/
+/-- The sheaf $`\widetilde{M}` on {lean}`Spec R` associated with an {lean}`R`-module {lean}`M` is
+invertible if and only if {lean}`M` is an invertible {lean}`R`-module. -/
 theorem isInvertible_tilde_iff (M : ModuleCat.{u} R) :
     SheafOfModules.isInvertible (Spec R) (tilde M) ↔ Module.Invertible R M := by
   refine ⟨fun h ↦ ?_, fun _ ↦ isInvertible_tilde M⟩
@@ -131,9 +147,9 @@ namespace InvertibleSheaf
 -- Exposed so the dependent unit and counit equations reduce on functor and inverse projections,
 -- matching `FiniteLocallyFreeSheaf.finiteProjectiveEquiv`.
 variable (R) in
-/-- Invertible `R`-modules are equivalent to invertible sheaves on `Spec R`, via `M ↦ M~` with
-inverse the global-sections functor. This is the restriction of
-`FiniteLocallyFreeSheaf.finiteProjectiveEquiv` to rank-one objects. -/
+/-- Invertible {lean}`R`-modules are equivalent to invertible sheaves on {lean}`Spec R`, via
+$`M \mapsto \widetilde{M}` with inverse the global-sections functor. This is the restriction of
+{name}`FiniteLocallyFreeSheaf.finiteProjectiveEquiv` to rank-one objects. -/
 @[expose, simps! functor_obj_obj functor_map_hom inverse_obj_obj inverse_map_hom
   unitIso_hom_app_hom]
 def invertibleModuleEquiv :
@@ -156,22 +172,23 @@ def invertibleModuleEquiv :
   functor_unitIso_comp M :=
     ObjectProperty.hom_ext _ (tilde.adjunction.left_triangle_components M.obj)
 
-/-- The counit of `invertibleModuleEquiv` is the canonical isomorphism `(Γ L)~ ≅ L`. -/
+/-- The counit of {name}`invertibleModuleEquiv` is the canonical isomorphism
+$`\widetilde{\Gamma(L)} \cong L`. -/
 @[simp]
 theorem invertibleModuleEquiv_counitIso_hom_app_hom (L : InvertibleSheaf (Spec R)) :
     ((invertibleModuleEquiv R).counitIso.hom.app L).hom = Scheme.Modules.fromTildeΓ L.obj :=
   (rfl)
 
-/-- `invertibleModuleEquiv` commutes with the inclusions into finite projective modules and finite
-locally free sheaves. -/
+/-- {name}`invertibleModuleEquiv` commutes with the inclusions into finite projective modules and
+finite locally free sheaves. -/
 theorem invertibleModuleEquiv_functor_comp_toFiniteLocallyFree (R : CommRingCat.{u}) :
     (invertibleModuleEquiv R).functor ⋙ toFiniteLocallyFree (Spec R) =
       InvertibleModules.toFiniteProjective R ⋙
         (FiniteLocallyFreeSheaf.finiteProjectiveEquiv R).functor :=
   (rfl)
 
-/-- The inverse of `invertibleModuleEquiv` commutes with the inclusions into finite locally free
-sheaves and finite projective modules. -/
+/-- The inverse of {name}`invertibleModuleEquiv` commutes with the inclusions into finite locally
+free sheaves and finite projective modules. -/
 theorem toFiniteLocallyFree_comp_finiteProjectiveEquiv_inverse (R : CommRingCat.{u}) :
     toFiniteLocallyFree (Spec R) ⋙ (FiniteLocallyFreeSheaf.finiteProjectiveEquiv R).inverse =
       (invertibleModuleEquiv R).inverse ⋙ InvertibleModules.toFiniteProjective R :=
@@ -181,8 +198,8 @@ section Monoidal
 
 variable (R : CommRingCat.{u})
 
-/-- The forward functor of `invertibleModuleEquiv` is strong monoidal, with unit and tensor
-comparisons restricted from `AlgebraicGeometry.tilde.functor`. -/
+/-- The forward functor of {name}`invertibleModuleEquiv` is strong monoidal, with unit and tensor
+comparisons restricted from {name}`AlgebraicGeometry.tilde.functor`. -/
 instance invertibleModuleEquivFunctorMonoidal : (invertibleModuleEquiv R).functor.Monoidal :=
   Functor.CoreMonoidal.toMonoidal
     { εIso := ObjectProperty.isoMk (SheafOfModules.isInvertible (Spec R))
@@ -205,29 +222,29 @@ instance invertibleModuleEquivFunctorMonoidal : (invertibleModuleEquiv R).functo
         apply ObjectProperty.hom_ext
         exact Functor.LaxMonoidal.right_unitality (tilde.functor R) M.obj }
 
-/-- On underlying sheaves, the lax unit comparison of `(invertibleModuleEquiv R).functor` is that
-of `tilde.functor R`. -/
+/-- On underlying sheaves, the lax unit comparison of {lean}`(invertibleModuleEquiv R).functor` is
+that of {lean}`tilde.functor R`. -/
 @[simp]
 theorem invertibleModuleEquiv_functor_ε_hom :
     (ε (invertibleModuleEquiv R).functor).hom = ε (tilde.functor R) :=
   (rfl)
 
-/-- On underlying sheaves, the lax tensor comparison of `(invertibleModuleEquiv R).functor` is that
-of `tilde.functor R`. -/
+/-- On underlying sheaves, the lax tensor comparison of {lean}`(invertibleModuleEquiv R).functor` is
+that of {lean}`tilde.functor R`. -/
 @[simp]
 theorem invertibleModuleEquiv_functor_μ_hom (M N : (invertibleModules R).FullSubcategory) :
     (μ (invertibleModuleEquiv R).functor M N).hom = μ (tilde.functor R) M.obj N.obj :=
   (rfl)
 
-/-- On underlying sheaves, the oplax unit comparison of `(invertibleModuleEquiv R).functor` is that
-of `tilde.functor R`. -/
+/-- On underlying sheaves, the oplax unit comparison of {lean}`(invertibleModuleEquiv R).functor` is
+that of {lean}`tilde.functor R`. -/
 @[simp]
 theorem invertibleModuleEquiv_functor_η_hom :
     (η (invertibleModuleEquiv R).functor).hom = η (tilde.functor R) :=
   (rfl)
 
-/-- On underlying sheaves, the oplax tensor comparison of `(invertibleModuleEquiv R).functor` is
-that of `tilde.functor R`. -/
+/-- On underlying sheaves, the oplax tensor comparison of {lean}`(invertibleModuleEquiv R).functor`
+is that of {lean}`tilde.functor R`. -/
 @[simp]
 theorem invertibleModuleEquiv_functor_δ_hom (M N : (invertibleModules R).FullSubcategory) :
     (δ (invertibleModuleEquiv R).functor M N).hom = δ (tilde.functor R) M.obj N.obj :=
@@ -242,19 +259,21 @@ instance invertibleModuleEquivInverseMonoidal : (invertibleModuleEquiv R).invers
 instance invertibleModuleEquiv_isMonoidal : (invertibleModuleEquiv R).IsMonoidal :=
   inferInstance
 
-/-- Unbundled-ring form of `invertibleModuleEquivFunctorMonoidal`, allowing typeclass search on
-`Spec (.of R₀)` where `(CommRingCat.of R₀).carrier` reduces to `R₀` in `DiscrTree` keys. -/
+/-- Unbundled-ring form of {name}`invertibleModuleEquivFunctorMonoidal`, allowing typeclass search
+on {lean}`Spec (.of R₀)` where {lean}`(CommRingCat.of R₀).carrier` reduces to {lean}`R₀` in
+{name}`Lean.Meta.DiscrTree` keys. -/
 instance invertibleModuleEquivFunctorMonoidalOf {R₀ : Type u} [CommRing R₀] :
     (invertibleModuleEquiv (.of R₀)).functor.Monoidal :=
   invertibleModuleEquivFunctorMonoidal (.of R₀)
 
-/-- Unbundled-ring form of `invertibleModuleEquivInverseMonoidal`, allowing typeclass search on
-`Spec (.of R₀)` where `(CommRingCat.of R₀).carrier` reduces to `R₀` in `DiscrTree` keys. -/
+/-- Unbundled-ring form of {name}`invertibleModuleEquivInverseMonoidal`, allowing typeclass search
+on {lean}`Spec (.of R₀)` where {lean}`(CommRingCat.of R₀).carrier` reduces to {lean}`R₀` in
+{name}`Lean.Meta.DiscrTree` keys. -/
 instance invertibleModuleEquivInverseMonoidalOf {R₀ : Type u} [CommRing R₀] :
     (invertibleModuleEquiv (.of R₀)).inverse.Monoidal :=
   invertibleModuleEquivInverseMonoidal (.of R₀)
 
-/-- Unbundled-ring form of `invertibleModuleEquiv_isMonoidal`. -/
+/-- Unbundled-ring form of {name}`invertibleModuleEquiv_isMonoidal`. -/
 instance invertibleModuleEquiv_isMonoidal_of {R₀ : Type u} [CommRing R₀] :
     (invertibleModuleEquiv (.of R₀)).IsMonoidal :=
   invertibleModuleEquiv_isMonoidal (.of R₀)
@@ -265,8 +284,8 @@ section Dual
 
 variable (R : CommRingCat.{u})
 
-/-- The sheaf associated with the linear dual of an invertible `R`-module is canonically isomorphic
-to the dual line bundle of its associated invertible sheaf. -/
+/-- The sheaf associated with the linear dual of an invertible {lean}`R`-module is canonically
+isomorphic to the dual line bundle of its associated invertible sheaf. -/
 def invertibleModuleEquivDualIso (M : (invertibleModules R).FullSubcategory) :
     (invertibleModuleEquiv R).functor.obj (InvertibleModules.dual R M) ≅
       dual ((invertibleModuleEquiv R).functor.obj M) :=
@@ -276,8 +295,8 @@ def invertibleModuleEquivDualIso (M : (invertibleModules R).FullSubcategory) :
         ((InvertibleModules.toFiniteProjective R).obj M))) ≪≫
       eqToIso (dual_obj ((invertibleModuleEquiv R).functor.obj M)).symm)
 
-/-- On underlying sheaves, `invertibleModuleEquivDualIso R M` agrees with
-`FiniteLocallyFreeSheaf.finiteProjectiveEquivDualIso` up to `dual_obj`. -/
+/-- On underlying sheaves, {lean}`invertibleModuleEquivDualIso R M` agrees with
+{name}`FiniteLocallyFreeSheaf.finiteProjectiveEquivDualIso` up to {name}`dual_obj`. -/
 @[simp]
 theorem invertibleModuleEquivDualIso_hom_hom (M : (invertibleModules R).FullSubcategory) :
     (invertibleModuleEquivDualIso R M).hom.hom =
@@ -314,8 +333,8 @@ end Dual
 
 section Trivialization
 
-/-- An invertible sheaf `L` on `Spec R` whose global sections have a basis indexed by a
-one-element type `I` is isomorphic to `InvertibleSheaf.free (Spec R) I`. -/
+/-- An invertible sheaf {lean}`L` on {lean}`Spec R` whose global sections have a basis indexed by a
+one-element type {lean}`I` is isomorphic to {lean}`InvertibleSheaf.free (Spec R) I`. -/
 def isoFreeOfBasis (L : InvertibleSheaf (Spec R)) {I : Type u} [Nonempty I] [Subsingleton I]
     (b : Module.Basis I R (moduleSpecΓFunctor.obj L.obj)) : L ≅ free (Spec R) I :=
   have : Finite I := Finite.of_subsingleton
@@ -324,7 +343,8 @@ def isoFreeOfBasis (L : InvertibleSheaf (Spec R)) {I : Type u} [Nonempty I] [Sub
       (FiniteLocallyFreeSheaf.isoFreeOfBasis ((toFiniteLocallyFree (Spec R)).obj L) b)) ≪≫
       eqToIso ((FiniteLocallyFreeSheaf.free_obj (Spec R) I).trans (free_obj (Spec R) I).symm))
 
-/-- A linear equivalence between the global sections of `L` and `R` trivializes `L` on `Spec R`. -/
+/-- A linear equivalence between the global sections of {lean}`L` and {lean}`R` trivializes
+{lean}`L` on {lean}`Spec R`. -/
 def isoTrivialOfLinearEquiv (L : InvertibleSheaf (Spec R))
     (e : (moduleSpecΓFunctor.obj L.obj) ≃ₗ[R] R) : L ≅ trivial (Spec R) :=
   ((invertibleModuleEquiv R).counitIso.app L).symm ≪≫
@@ -333,8 +353,8 @@ def isoTrivialOfLinearEquiv (L : InvertibleSheaf (Spec R))
         Functor.Monoidal.εIso (tilde.functor R) ≪≫
         (trivialObjIsoUnit (Spec R)).symm)
 
-/-- An invertible sheaf on `Spec R` is isomorphic to the trivial line bundle if and only if its
-`R`-module of global sections is free. -/
+/-- An invertible sheaf on {lean}`Spec R` is isomorphic to the trivial line bundle if and only if
+its {lean}`R`-module of global sections is free. -/
 theorem nonempty_iso_trivial_iff_free (L : InvertibleSheaf (Spec R)) :
     Nonempty (L ≅ trivial (Spec R)) ↔ Module.Free R (moduleSpecΓFunctor.obj L.obj) := by
   rw [Module.Invertible.free_iff_linearEquiv]
@@ -352,9 +372,10 @@ section BaseChange
 
 variable {S : CommRingCat.{u}} (φ : R ⟶ S)
 
-/-- Pulling back the invertible sheaf associated with an invertible `R`-module along
-`Spec φ : Spec S ⟶ Spec R` agrees with extending scalars along `φ.hom` and then taking the
-associated invertible sheaf on `Spec S`. -/
+/-- Pulling back the invertible sheaf associated with an invertible {lean}`R`-module along
+$`\operatorname{Spec} \varphi : \operatorname{Spec} S \longrightarrow \operatorname{Spec} R` agrees
+with extending scalars along {lean}`φ.hom` and then taking the associated invertible sheaf on
+{lean}`Spec S`. -/
 def invertibleModuleEquivCompPullbackIso :
     (invertibleModuleEquiv R).functor ⋙ pullback (Spec.map φ) ≅
       InvertibleModules.extendScalars φ.hom ⋙ (invertibleModuleEquiv S).functor :=
@@ -379,8 +400,8 @@ def invertibleModuleEquivCompPullbackIso :
         ((congrArg (eqToHom _ ≫ ·) ((tildeFunctorCompPullbackIso φ).hom.naturality f.hom)).trans
           (Category.assoc _ _ _).symm))
 
-/-- On underlying sheaves, `invertibleModuleEquivCompPullbackIso φ` is
-`tildeFunctorCompPullbackIso φ`. -/
+/-- On underlying sheaves, {lean}`invertibleModuleEquivCompPullbackIso φ` is
+{lean}`tildeFunctorCompPullbackIso φ`. -/
 @[simp]
 theorem invertibleModuleEquivCompPullbackIso_hom_app_hom
     (M : (invertibleModules R).FullSubcategory) :
@@ -389,8 +410,8 @@ theorem invertibleModuleEquivCompPullbackIso_hom_app_hom
         (tildeFunctorCompPullbackIso φ).hom.app M.obj :=
   (rfl)
 
-/-- On underlying sheaves, the inverse of `invertibleModuleEquivCompPullbackIso φ` is the inverse
-of `tildeFunctorCompPullbackIso φ`. -/
+/-- On underlying sheaves, the inverse of {lean}`invertibleModuleEquivCompPullbackIso φ` is the
+inverse of {lean}`tildeFunctorCompPullbackIso φ`. -/
 @[simp]
 theorem invertibleModuleEquivCompPullbackIso_inv_app_hom
     (M : (invertibleModules R).FullSubcategory) :

@@ -13,6 +13,8 @@ public import TauCeti.AlgebraicGeometry.LineBundle.Pullback
 import Mathlib.AlgebraicGeometry.AffineScheme
 import TauCeti.Topology.Sets.OpenCover
 
+set_option doc.verso true
+
 /-!
 # Generation by sections on fibres
 

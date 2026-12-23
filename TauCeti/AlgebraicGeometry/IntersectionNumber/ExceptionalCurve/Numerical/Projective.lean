@@ -9,35 +9,40 @@ public import TauCeti.AlgebraicGeometry.Chow.SurfaceIntersection.Basic
 public import TauCeti.AlgebraicGeometry.IntersectionNumber.ExceptionalCurve.Numerical.Basic
 import TauCeti.AlgebraicGeometry.Chow.SurfaceIntersection.Restriction
 import TauCeti.AlgebraicGeometry.Cohomology.ClosedImmersion.Linear
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Numerical recognition of exceptional curves on a projective scheme
 
-On a projective scheme `X` over an algebraically closed field `k`, the self-intersection of an
-effective Cartier divisor `E` that is a curve over `k` is the square of the class of `𝒪_X(E)`
-under the surface intersection pairing `TauCeti.AlgebraicGeometry.Chow.classIntersectionNumber`.
-So `E` is an exceptional curve of the first kind exactly when it has arithmetic genus zero and
-this square is `-1`. This is the form in which Castelnuovo's contractibility criterion is usually
-stated.
+On a projective scheme $`X` over an algebraically closed field $`k`, the self-intersection of an
+effective Cartier divisor $`E` that is a curve over $`k` is the square of the class of
+$`\mathcal{O}_X(E)` under the surface intersection pairing
+{name}`TauCeti.AlgebraicGeometry.Chow.classIntersectionNumber`. So $`E` is an exceptional curve of
+the first kind exactly when it has arithmetic genus zero and this square is $`-1`. This is the form
+in which Castelnuovo's contractibility criterion is usually stated.
 
 ## Main results
 
-In the namespace `AlgebraicGeometry.Scheme.IdealSheafData.IsEffectiveCartier`:
+In the namespace {name}`AlgebraicGeometry.Scheme.IdealSheafData.IsEffectiveCartier`:
 
-* `isExceptionalCurveOfFirstKind_iff_finrank_cohomology_one_and_classIntersectionNumber`: the
-  numerical recognition of exceptional curves with the self-intersection computed by the
-  surface intersection pairing.
+* {forward (full := AlgebraicGeometry.Scheme.IdealSheafData.IsEffectiveCartier.isExceptionalCurveOfFirstKind_iff_finrank_cohomology_one_and_classIntersectionNumber)}`isExceptionalCurveOfFirstKind_iff_finrank_cohomology_one_and_classIntersectionNumber`:
+  the numerical recognition of exceptional curves with the self-intersection computed by the surface
+  intersection pairing.
 
-For curves over any field `k` isomorphic to `ℙ¹_k`, the namespace
-`Scheme.IdealSheafData.IsExceptionalCurveOfFirstKind` provides
-`isExceptionalCurveOfFirstKind_iff_selfIntersection_eq_neg_one` and
-`not_isExceptionalCurveOfFirstKind_of_iso_projectiveLine_of_selfIntersection_eq_neg_two`.
+For curves over any field $`k` isomorphic to $`\mathbb{P}^1_k`, the namespace
+{name (full := AlgebraicGeometry.Scheme.IdealSheafData.IsExceptionalCurveOfFirstKind)}`Scheme.IdealSheafData.IsExceptionalCurveOfFirstKind`
+provides
+{forward (full := AlgebraicGeometry.Scheme.IdealSheafData.IsExceptionalCurveOfFirstKind.isExceptionalCurveOfFirstKind_iff_selfIntersection_eq_neg_one)}`isExceptionalCurveOfFirstKind_iff_selfIntersection_eq_neg_one`
+and
+{forward (full := AlgebraicGeometry.Scheme.IdealSheafData.IsExceptionalCurveOfFirstKind.not_isExceptionalCurveOfFirstKind_of_iso_projectiveLine_of_selfIntersection_eq_neg_two)}`not_isExceptionalCurveOfFirstKind_of_iso_projectiveLine_of_selfIntersection_eq_neg_two`.
 
 ## References
 
-* R. Hartshorne, *Algebraic Geometry*, GTM 52, Springer, 1977, Theorem V.5.7 (Castelnuovo).
+* R. Hartshorne, _Algebraic Geometry_, GTM 52, Springer, 1977, Theorem V.5.7 (Castelnuovo).
 * Adapted from [QPainleve](https://github.com/q-painleve-lean/QPainleve) (Apache-2.0),
-  `QPainleve/AlgebraicGeometry/IntersectionNumber/ExceptionalCurve/Numerical.lean`.
+  [QPainleve/AlgebraicGeometry/IntersectionNumber/ExceptionalCurve/Numerical.lean](https://github.com/q-painleve-lean/QPainleve/blob/main/QPainleve/AlgebraicGeometry/IntersectionNumber/ExceptionalCurve/Numerical.lean).
 -/
 
 public section
@@ -52,11 +57,11 @@ namespace AlgebraicGeometry.Scheme.IdealSheafData.IsEffectiveCartier
 
 variable {k : Type u} [Field k] [IsAlgClosed k] {X : Scheme.{u}} {I : X.IdealSheafData}
 
-/-- **Numerical recognition of exceptional curves on a projective scheme.** Over an algebraically
-closed field `k`, an effective Cartier divisor `E` on a projective `k`-scheme `X` that is a curve
-over `k` is an exceptional curve of the first kind if and only if it has genus zero,
-`dim_k H¹(E, 𝒪_E) = 0`, and the class of `𝒪_X(E)` has square `-1` under the surface intersection
-pairing. -/
+/-- *Numerical recognition of exceptional curves on a projective scheme.* Over an algebraically
+closed field {lean}`k`, an effective Cartier divisor $`E` on a projective {lean}`k`-scheme {lean}`X`
+that is a curve over {lean}`k` is an exceptional curve of the first kind if and only if it has genus
+zero, $`\dim_k H^1(E, \mathcal{O}_E) = 0`, and the class of $`\mathcal{O}_X(E)` has square $`-1`
+under the surface intersection pairing. -/
 theorem isExceptionalCurveOfFirstKind_iff_finrank_cohomology_one_and_classIntersectionNumber
     [X.Over (Spec (.of k))] [X.IsProjectiveOver k] [I.subscheme.IsCurveOver k]
     (hI : I.IsEffectiveCartier) :
@@ -78,8 +83,8 @@ variable {k : Type u} [Field k] {Y : Scheme.{u}} [Y.Over (Spec (.of k))] [Y.IsPr
   (e : projectiveLine k ≅ I.subscheme) [e.hom.IsOver (Spec (.of k))]
 
 include e in
-/-- A curve `C ≅ ℙ¹_k` on a projective scheme over `k` is an exceptional curve of the first kind
-if and only if `C · C = -1`. -/
+/-- A curve $`C \cong \mathbb{P}^1_k` on a projective scheme over {lean}`k` is an exceptional curve
+of the first kind if and only if $`C \cdot C = -1`. -/
 theorem isExceptionalCurveOfFirstKind_iff_selfIntersection_eq_neg_one :
     I.IsExceptionalCurveOfFirstKind ↔
       Chow.classIntersectionNumber k Y (LineBundleClass.mk hI.toInvertibleSheaf)⁻¹
@@ -100,8 +105,8 @@ theorem isExceptionalCurveOfFirstKind_iff_selfIntersection_eq_neg_one :
     rwa [LineBundleClass.intersectionNumber_comp_of_isIso e.hom HomIsOver.comp_over]
 
 include e in
-/-- A smooth rational curve `C ≅ ℙ¹_k` on a projective scheme over `k` with `C · C = -2` is not an
-exceptional curve of the first kind. -/
+/-- A smooth rational curve $`C \cong \mathbb{P}^1_k` on a projective scheme over {lean}`k` with
+$`C \cdot C = -2` is not an exceptional curve of the first kind. -/
 theorem not_isExceptionalCurveOfFirstKind_of_iso_projectiveLine_of_selfIntersection_eq_neg_two
     (hself : Chow.classIntersectionNumber k Y (LineBundleClass.mk hI.toInvertibleSheaf)⁻¹
       (LineBundleClass.mk hI.toInvertibleSheaf)⁻¹ = -2) :

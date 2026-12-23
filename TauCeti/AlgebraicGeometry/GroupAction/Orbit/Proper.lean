@@ -9,6 +9,8 @@ public import TauCeti.AlgebraicGeometry.GroupAction.Orbit.Scheme
 public import TauCeti.AlgebraicGeometry.GroupAction.ClosedOrbit
 public import Mathlib.AlgebraicGeometry.Morphisms.Proper
 
+set_option doc.verso true
+
 /-!
 # Proper orbit schemes
 
@@ -18,18 +20,19 @@ immersion, so properness holds for the actual locally closed orbit model, not ju
 scheme-theoretic closure. Over an algebraically closed field, every orbit closure consequently
 contains a proper orbit scheme.
 
-The group need not be reduced, smooth or connected. When it is geometrically reduced over the
-ground field, the smoothness instance in `TauCeti.AlgebraicGeometry.GroupAction.Orbit.Smooth`
-makes these proper orbit schemes smooth as well.
+The group need not be reduced, smooth or connected. When it is geometrically reduced over the ground
+field, the smoothness instance in
+{module -checked}`TauCeti.AlgebraicGeometry.GroupAction.Orbit.Smooth` makes these proper orbit
+schemes smooth as well.
 
-The construction uses `TauCeti.SchemeAction.orbitScheme` and the closed-orbit
+The construction uses {name}`TauCeti.SchemeAction.orbitScheme` and the closed-orbit
 existence theorem, together with Mathlib's closed-immersion criterion and
-`AlgebraicGeometry.IsProper.of_comp` for a separated target.
+{name}`AlgebraicGeometry.IsProper.of_comp` for a separated target.
 
 ## References
 
-* J. S. Milne, *Algebraic Groups* (2017), §§7.c–7.f, orbits and homogeneous spaces.
-* A. Borel, *Linear Algebraic Groups*, 2nd ed., §1.8, the closed-orbit lemma.
+* J. S. Milne, _Algebraic Groups_ (2017), §§7.c–7.f, orbits and homogeneous spaces.
+* A. Borel, _Linear Algebraic Groups_, 2nd ed., §1.8, the closed-orbit lemma.
 -/
 
 public section

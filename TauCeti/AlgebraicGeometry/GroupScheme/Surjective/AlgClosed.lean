@@ -10,21 +10,24 @@ public import Mathlib.CategoryTheory.Monoidal.Cartesian.Over
 public import TauCeti.CategoryTheory.Monoidal.Grp.Translation
 import Mathlib.AlgebraicGeometry.Morphisms.UniversallyOpen
 import TauCeti.AlgebraicGeometry.RationalPoint.Image
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Homomorphisms with open image onto connected group schemes over an algebraically closed field
 
-Let `K` be an algebraically closed field and `f : G ⟶ H` a homomorphism of group schemes locally
-of finite type over `K`. If the image of `f` is open and `H` is connected, then `f` is
-surjective.
+Let $`K` be an algebraically closed field and $`f : G \longrightarrow H` a homomorphism of group
+schemes locally of finite type over $`K`. If the image of $`f` is open and $`H` is connected, then
+$`f` is surjective.
 
-The image `U` of `f` is open, and so are its translates `a · U` by the `K`-points `a` of `H`. Two
-translates which meet are equal: they share a `K`-point, which lifts to `K`-points of `G` through
-the two translates of `f` since `K` is algebraically closed, so that `a` and `b` differ by a
-`K`-point of the image of `f`. Every `K`-point `a` of `H` lies in its translate `a · U`, and every
-nonempty closed subset of `H` contains a `K`-point, so the translates cover `H`. Thus `U` and the
-union of the translates disjoint from `U` are complementary open sets, and `U`, which contains the
-identity, is all of `H` by connectedness.
+The image $`U` of $`f` is open, and so are its translates $`a \cdot U` by the $`K`-points $`a` of
+$`H`. Two translates which meet are equal: they share a $`K`-point, which lifts to $`K`-points of
+$`G` through the two translates of $`f` since $`K` is algebraically closed, so that $`a` and $`b`
+differ by a $`K`-point of the image of $`f`. Every $`K`-point $`a` of $`H` lies in its translate
+$`a \cdot U`, and every nonempty closed subset of $`H` contains a $`K`-point, so the translates
+cover $`H`. Thus $`U` and the union of the translates disjoint from $`U` are complementary open
+sets, and $`U`, which contains the identity, is all of $`H` by connectedness.
 
 This is the topological half of Lang's theorem: the Lang map of a commutative group scheme over a
 finite field is étale, hence open, and so is its base change to an algebraic closure, which is
@@ -32,13 +35,13 @@ therefore surjective when the group scheme is geometrically connected.
 
 ## Main results
 
-* `TauCeti.GroupScheme.surjective_of_isOpen_range`: a homomorphism with open image of group
+* {forward}`TauCeti.GroupScheme.surjective_of_isOpen_range`: a homomorphism with open image of group
   schemes locally of finite type over an algebraically closed field, onto a connected group
   scheme, is surjective.
 
 ## References
 
-* J. S. Milne, *Algebraic Groups*, Cambridge Stud. Adv. Math. 170 (2017), Proposition 1.34 (open
+* J. S. Milne, _Algebraic Groups_, Cambridge Stud. Adv. Math. 170 (2017), Proposition 1.34 (open
   subgroups of algebraic groups are closed) and the proof of Theorem 16.1.
 -/
 
@@ -59,8 +62,8 @@ variable {G H : Over (Spec (CommRingCat.of K))} [GrpObj G] [GrpObj H]
 
 omit [IsAlgClosed K] [GrpObj G] [LocallyOfFiniteType G.hom] [LocallyOfFiniteType H.hom]
   [IsMonHom f] in
-/-- The image of `f` translated by a `K`-point `a` of `H`, the image of `x ↦ a * f x`, is open if
-the image of `f` is. -/
+/-- The image of {lean}`f` translated by a {lean}`K`-point {lean}`a` of {lean}`H`, the image of
+$`x \mapsto a \cdot f(x)`, is open if the image of {lean}`f` is. -/
 private theorem isOpen_range_mul (hf : IsOpen (Set.range f.left))
     (a : 𝟙_ (Over (Spec (CommRingCat.of K))) ⟶ H) :
     IsOpen (Set.range ((toUnit G ≫ a) * f).left) := by
@@ -73,15 +76,16 @@ private theorem isOpen_range_mul (hf : IsOpen (Set.range f.left))
 
 omit [IsAlgClosed K] [GrpObj G] [LocallyOfFiniteType G.hom] [LocallyOfFiniteType H.hom]
   [IsMonHom f] in
-/-- On a `K`-point `x` of `G`, the translate `x ↦ c * f x` of `f` by a `K`-point `c` of `H` is
-`c * f x`. -/
+/-- On a {lean}`K`-point {lean}`x` of {lean}`G`, the translate $`x \mapsto c \cdot f(x)` of
+{lean}`f` by a {lean}`K`-point {lean}`c` of {lean}`H` is $`c \cdot f(x)`. -/
 private theorem comp_mul_eq (c : 𝟙_ (Over (Spec (CommRingCat.of K))) ⟶ H)
     (x : 𝟙_ (Over (Spec (CommRingCat.of K))) ⟶ G) :
     x ≫ ((toUnit G ≫ c) * f) = c * (x ≫ f) := by
   simp only [MonObj.comp_mul, ← Category.assoc, toUnit_unique (x ≫ toUnit G) (𝟙 _),
     Category.id_comp]
 
-/-- Two translates of the open image of `f` by `K`-points of `H` which meet are equal. -/
+/-- Two translates of the open image of {lean}`f` by {lean}`K`-points of {lean}`H` which meet are
+equal. -/
 private theorem range_mul_eq_of_nonempty_inter (hf : IsOpen (Set.range f.left))
     {a b : 𝟙_ (Over (Spec (CommRingCat.of K))) ⟶ H}
     (hab : (Set.range ((toUnit G ≫ a) * f).left ∩
@@ -116,10 +120,11 @@ private theorem range_mul_eq_of_nonempty_inter (hf : IsOpen (Set.range f.left))
   simp only [hc, Over.comp_left, Scheme.Hom.comp_base, TopCat.hom_comp,
     ContinuousMap.coe_comp, Set.range_comp, hsurj.range_eq, Set.image_univ]
 
-/-- **A homomorphism with open image onto a connected group scheme is surjective.** Let
-`f : G ⟶ H` be a homomorphism of group schemes locally of finite type over an algebraically closed
-field `K`, with `H` connected. If the image of `f` is open, for instance if `f` is flat and locally
-of finite presentation, then `f` is surjective. -/
+/-- *A homomorphism with open image onto a connected group scheme is surjective.* Let
+$`f : G \longrightarrow H` be a homomorphism of group schemes locally of finite type over an
+algebraically closed field {lean}`K`, with {lean}`H` connected. If the image of {lean}`f` is open,
+for instance if {lean}`f` is flat and locally of finite presentation, then {lean}`f` is surjective.
+-/
 theorem surjective_of_isOpen_range [ConnectedSpace H.left] (hf : IsOpen (Set.range f.left)) :
     Surjective f.left := by
   -- The translates of the image of `f` by the `K`-points `a` of `H`.

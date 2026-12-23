@@ -11,6 +11,9 @@ public import Mathlib.AlgebraicGeometry.Properties
 public import TauCeti.RingTheory.Ideal.MinimalPrime.Basic
 public import TauCeti.RingTheory.RegularLocalRing.Basic
 public import TauCeti.Topology.Irreducible
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Irreducibility of connected schemes with domain stalks
@@ -18,19 +21,22 @@ public import TauCeti.Topology.Irreducible
 We show that a locally noetherian connected scheme whose stalks are domains is irreducible;
 when its stalks are regular local rings, it is integral.
 
-We prove that a locally noetherian connected scheme whose stalks have unique
-minimal primes is irreducible (`irreducibleSpace_of_connected_of_unique_minimalPrime_stalk`),
-from which we deduce that such a scheme is irreducible if its stalks are
-integral domains (`irreducibleSpace_of_connected_of_isDomain_stalk`). On the way, a point whose
-stalk has a unique minimal prime lies on exactly one irreducible component
-(`existsUnique_mem_irreducibleComponents_of_unique_minimalPrime_stalk`), and if the scheme is
-locally noetherian and all its stalks have unique minimal primes, its irreducible components are
-open (`isOpen_of_mem_irreducibleComponents_of_unique_minimalPrime_stalk`). The component
-containing such a point is `TauCeti.irreducibleComponentOf x` (`irreducibleComponentOf_eq_iff`).
-Both apply to integral-domain stalks through the instance `IsDomain.uniqueMinimalPrimes`.
-Since regular local rings are domains (`TauCeti.IsRegularLocalRing.isDomain`), a locally
+We prove that a locally noetherian connected scheme whose stalks have unique minimal primes is
+irreducible
+({forward (full := TauCeti.AlgebraicGeometry.irreducibleSpace_of_connected_of_unique_minimalPrime_stalk)}`irreducibleSpace_of_connected_of_unique_minimalPrime_stalk`),
+from which we deduce that such a scheme is irreducible if its stalks are integral domains
+({forward (full := TauCeti.AlgebraicGeometry.irreducibleSpace_of_connected_of_isDomain_stalk)}`irreducibleSpace_of_connected_of_isDomain_stalk`).
+On the way, a point whose stalk has a unique minimal prime lies on exactly one irreducible component
+({forward (full := TauCeti.AlgebraicGeometry.existsUnique_mem_irreducibleComponents_of_unique_minimalPrime_stalk)}`existsUnique_mem_irreducibleComponents_of_unique_minimalPrime_stalk`),
+and if the scheme is locally noetherian and all its stalks have unique minimal primes, its
+irreducible components are open
+({forward (full := TauCeti.AlgebraicGeometry.isOpen_of_mem_irreducibleComponents_of_unique_minimalPrime_stalk)}`isOpen_of_mem_irreducibleComponents_of_unique_minimalPrime_stalk`).
+The component containing such a point is {name}`TauCeti.irreducibleComponentOf` applied to $`x`
+({forward (full := TauCeti.AlgebraicGeometry.irreducibleComponentOf_eq_iff)}`irreducibleComponentOf_eq_iff`).
+Both apply to integral-domain stalks through the instance {name}`IsDomain.uniqueMinimalPrimes`.
+Since regular local rings are domains ({name}`TauCeti.IsRegularLocalRing.isDomain`), a locally
 noetherian connected scheme whose stalks are regular local rings is integral
-(`isIntegral_of_connected_of_isRegularLocalRing_stalk`).
+({forward (full := TauCeti.AlgebraicGeometry.isIntegral_of_connected_of_isRegularLocalRing_stalk)}`isIntegral_of_connected_of_isRegularLocalRing_stalk`).
 
 The proof proceeds by showing that the irreducible components of such
 a scheme are pairwise disjoint and open (hence clopen), so
@@ -74,8 +80,8 @@ private lemma closure_image_mem_irreducibleComponents {α β : Type*}
     exact this.symm
   rwa [← hC_eq]
 
-/-- Given an open embedding, irreducible components containing a point `x` are
-in bijection with irreducible components containing `f x`. -/
+/-- Given an open embedding, irreducible components containing a point {lean}`x` are
+in bijection with irreducible components containing {lean}`f x`. -/
 private def irreducibleComponents_containing_equiv_of_isOpenEmbedding
     {α β : Type*} [TopologicalSpace α] [TopologicalSpace β]
     {f : α → β} (hf : IsOpenEmbedding f) (x : α) :
@@ -103,8 +109,8 @@ private def irreducibleComponents_containing_equiv_of_isOpenEmbedding
       ⟨x, c'.property⟩ c'.val.property.1.2
       (isClosed_of_mem_irreducibleComponents c'.val.val c'.val.property)
 
-/-- The minimal primes of the localization `A` of a ring `R` at the prime complement of `p`
-are in bijection with the minimal primes of `R` contained in `p`. -/
+/-- The minimal primes of the localization {lean}`A` of a ring {lean}`R` at the prime complement of
+{lean}`p` are in bijection with the minimal primes of {lean}`R` contained in {lean}`p`. -/
 private def minimalPrimesEquivMinimalPrimesLe {R : Type*} [CommRing R] (p : PrimeSpectrum R)
     (S : Submonoid R) (A : Type*) [CommRing A] [Algebra R A] [IsLocalization S A]
     (hS : S = p.asIdeal.primeCompl) :
@@ -149,8 +155,9 @@ private lemma val_mpr_orderIso {α : Type u} [LE α] {Y : Type u} [LE Y] {P Q : 
   subst h
   rfl
 
-/-- Evaluating the `equivIrreducibleComponents` bijection on a minimal prime
-yields its `zeroLocus`. -/
+/-- Evaluating the
+{name (full := minimalPrimes.equivIrreducibleComponents)}`equivIrreducibleComponents` bijection on a
+minimal prime yields its {name}`zeroLocus`. -/
 private theorem val_equivIrreducibleComponents (R : Type*) [CommRing R] (q : minimalPrimes R) :
     (OrderDual.ofDual ((minimalPrimes.equivIrreducibleComponents R).toEquiv q)).val =
       zeroLocus q.val := by
@@ -167,8 +174,8 @@ private theorem val_equivIrreducibleComponents (R : Type*) [CommRing R] (q : min
   dsimp [PrimeSpectrum.pointsEquivIrreducibleCloseds]
   exact PrimeSpectrum.closure_singleton ⟨q.val, q.property.1.1⟩
 
-/-- Irreducible components of `Spec R` containing a point `p`
-are in bijection with minimal primes of `R` contained in `p`. -/
+/-- Irreducible components of $`\operatorname{Spec} R` containing a point {lean}`p`
+are in bijection with minimal primes of {lean}`R` contained in {lean}`p`. -/
 private noncomputable def
     irreducibleComponentsContainingEquivMinimalPrimesLe
     (R : Type*) [CommRing R] (p : PrimeSpectrum R) :
@@ -186,8 +193,9 @@ private noncomputable def
     rfl
   · exact Equiv.refl _
 
-/-- For an affine scheme `Spec R`, the minimal prime ideals of the local ring (stalk)
-at a point `p` are in bijection with the irreducible components of `Spec R` containing `p`. -/
+/-- For an affine scheme $`\operatorname{Spec} R`, the minimal prime ideals of the local ring
+(stalk) at a point {lean}`p` are in bijection with the irreducible components of
+$`\operatorname{Spec} R` containing {lean}`p`. -/
 private noncomputable def stalkMinimalPrimesEquivIrreducibleComponentsContainingSpec
     (R : Type*) [CommRing R] (p : PrimeSpectrum R) :
     minimalPrimes (Localization.AtPrime p.asIdeal) ≃
@@ -196,8 +204,8 @@ private noncomputable def stalkMinimalPrimesEquivIrreducibleComponentsContaining
     (Localization.AtPrime p.asIdeal) rfl).trans
     (irreducibleComponentsContainingEquivMinimalPrimesLe R p).symm
 
-/-- The minimal primes of the stalk of a scheme at a point `x`
-are in bijection with the irreducible components containing `x`. -/
+/-- The minimal primes of the stalk of a scheme at a point {lean}`x`
+are in bijection with the irreducible components containing {lean}`x`. -/
 private lemma
     nonempty_stalkMinimalPrimesEquivIrreducibleComponentsContaining
     {X : Scheme} (x : X.carrier) :
@@ -241,8 +249,8 @@ private lemma
     rwa [hy] at this
   exact ⟨hEq1.trans (hEq2.trans (hEq3.trans (hEq4.trans hEq5)))⟩
 
-/-- If the stalk at `x` has a unique minimal prime, then
-`x` belongs to a unique irreducible component. -/
+/-- If the stalk at {lean}`x` has a unique minimal prime, then
+{lean}`x` belongs to a unique irreducible component. -/
 theorem existsUnique_mem_irreducibleComponents_of_unique_minimalPrime_stalk {X : Scheme}
     (x : X.carrier) [Unique (minimalPrimes (X.presheaf.stalk x))] :
     ∃! c : irreducibleComponents X.carrier,
@@ -392,8 +400,8 @@ theorem irreducibleSpace_of_connected_of_isDomain_stalk (Z : Scheme.{u}) [IsLoca
     have := hStalks x
     inferInstance
 
-/-- If the stalk at `x` has a unique minimal prime (for instance, is an integral domain), then
-`irreducibleComponentOf x` is the irreducible component containing `x`. -/
+/-- If the stalk at {lean}`x` has a unique minimal prime (for instance, is an integral domain), then
+{lean}`irreducibleComponentOf x` is the irreducible component containing {lean}`x`. -/
 theorem irreducibleComponentOf_eq_iff {Z : Scheme.{u}} {x : Z}
     [Unique (minimalPrimes (Z.presheaf.stalk x))] {c : irreducibleComponents Z.carrier} :
     irreducibleComponentOf x = c ↔ x ∈ (c : Set Z.carrier) :=

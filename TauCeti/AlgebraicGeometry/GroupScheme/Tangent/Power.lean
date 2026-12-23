@@ -9,13 +9,15 @@ public import TauCeti.AlgebraicGeometry.TangentSpace.SplitSquareZero
 import TauCeti.AlgebraicGeometry.GroupScheme.Infinitesimal.Derivation
 import TauCeti.AlgebraicGeometry.AffineScheme.Basic
 
+set_option doc.verso true
+
 /-!
 # Integer powers on first-order points of group schemes
 
-For a group scheme over a commutative ring `K`, a point over the split square-zero extension `K ⊕ M`
-reducing to the identity is a first-order point. Rescaling its square-zero coordinates by
-scalars gives an additive family for the multiplication, already for monoid schemes. In
-particular, raising it to the `n`th power rescales its square-zero coordinates by `(n : K)`.
+For a group scheme over a commutative ring $`K`, a point over the split square-zero extension
+$`K \oplus M` reducing to the identity is a first-order point. Rescaling its square-zero coordinates
+by scalars gives an additive family for the multiplication, already for monoid schemes. In
+particular, raising it to the $`n`th power rescales its square-zero coordinates by $`(n : K)`.
 
 The argument uses the two unit axes of the group multiplication, as in
 [Stacks Project, Tag 0BF5](https://stacks.math.columbia.edu/tag/0BF5).
@@ -80,8 +82,8 @@ theorem zpow_tangentTest (x : tangentTest K M ⟶ G)
   rw [← hscale, ← map_zpow]
   simp [scale]
 
-/-- A first-order point at the identity whose `n`-th power is trivial is itself trivial, whenever
-`n` is a unit in the base ring. -/
+/-- A first-order point at the identity whose {lean}`n`-th power is trivial is itself trivial,
+whenever {lean}`n` is a unit in the base ring. -/
 theorem eq_one_of_zpow_eq_one_of_tangentTestReduction_comp_eq_one (x : tangentTest K M ⟶ G)
     (hx : tangentTestReduction K M ≫ x = 1) {n : ℤ} (hn : IsUnit (n : K)) (hxn : x ^ n = 1) :
     x = 1 := by
@@ -97,8 +99,8 @@ theorem eq_one_of_zpow_eq_one_of_tangentTestReduction_comp_eq_one (x : tangentTe
   have hsub := (bijective_zpow_infinitesimalPoints_of_isUnit i.left h G hu).injective
   exact congrArg Subtype.val (hsub (hp.trans (one_zpow n).symm))
 
-/-- A first-order point at the identity whose `n`-th natural power is trivial is itself trivial,
-whenever `n` is a unit in the base ring. -/
+/-- A first-order point at the identity whose {lean}`n`-th natural power is trivial is itself
+trivial, whenever {lean}`n` is a unit in the base ring. -/
 theorem eq_one_of_pow_eq_one_of_tangentTestReduction_comp_eq_one (x : tangentTest K M ⟶ G)
     (hx : tangentTestReduction K M ≫ x = 1) {n : ℕ} (hn : IsUnit (n : K)) (hxn : x ^ n = 1) :
     x = 1 :=

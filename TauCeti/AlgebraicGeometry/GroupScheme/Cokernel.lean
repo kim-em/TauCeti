@@ -10,6 +10,9 @@ import TauCeti.CategoryTheory.Monoidal.Grp.Cokernel
 import TauCeti.CategoryTheory.EffectiveEpi.Over
 import TauCeti.CategoryTheory.Monoidal.Grp.KernelPair
 import Mathlib.AlgebraicGeometry.Sites.Fpqc
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Faithfully flat homomorphisms as cokernels
@@ -20,14 +23,15 @@ uniquely through the quotient. No smoothness or reducedness is required.
 
 The factorization transfers along any fully faithful functor into group schemes, such as the
 inclusions of abelian schemes and of abelian varieties
-(`TauCeti.GroupScheme.existsUnique_comp_eq_iff_kernel_ι_comp_eq_zero_of_fullyFaithful`).
+({forward}`TauCeti.GroupScheme.existsUnique_comp_eq_iff_kernel_ι_comp_eq_zero_of_fullyFaithful`).
 
-The proof uses the kernel-pair translation square and Mathlib's effective-epimorphism
-theorem for fpqc morphisms, via `Grp.isColimitCokernelCoforkOfTorsor`.
+The proof uses the kernel-pair translation square and Mathlib's effective-epimorphism theorem for
+fpqc morphisms, via
+{name (full := CategoryTheory.Grp.isColimitCokernelCoforkOfTorsor)}`Grp.isColimitCokernelCoforkOfTorsor`.
 
 ## References
 
-* N. M. Katz and B. Mazur, *Arithmetic Moduli of Elliptic Curves*, §2.4.
+* N. M. Katz and B. Mazur, _Arithmetic Moduli of Elliptic Curves_, §2.4.
 -/
 
 public section
@@ -73,10 +77,11 @@ noncomputable def isColimitKernelCofork :
 
 variable {C : Type*} [Category C] {F : C ⥤ Grp (Over S)} {X Y Z : C}
 
-/-- **Factorization through a faithfully flat homomorphism.** Let `F` be a fully faithful functor
-into group schemes over `S`, and let `f : X ⟶ Y` be such that `F.map f` is quasi-compact and
-faithfully flat. A morphism `g : X ⟶ Z` factors uniquely through `f` if and only if `F.map g`
-vanishes on the scheme-theoretic kernel of `F.map f`. -/
+/-- *Factorization through a faithfully flat homomorphism.* Let {lean}`F` be a fully faithful
+functor into group schemes over {lean}`S`, and let $`f : X \longrightarrow Y` be such that
+{lean}`F.map f` is quasi-compact and faithfully flat. A morphism $`g : X \longrightarrow Z` factors
+uniquely through {lean}`f` if and only if {lean}`F.map g` vanishes on the scheme-theoretic kernel of
+{lean}`F.map f`. -/
 theorem existsUnique_comp_eq_iff_kernel_ι_comp_eq_zero_of_fullyFaithful (hF : F.FullyFaithful)
     (f : X ⟶ Y) (g : X ⟶ Z) [QuasiCompact (F.map f).hom.hom.left]
     [Flat (F.map f).hom.hom.left] [Surjective (F.map f).hom.hom.left] :

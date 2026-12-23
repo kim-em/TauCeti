@@ -11,13 +11,15 @@ import TauCeti.AlgebraicGeometry.IdealSheaf.Affine
 import TauCeti.AlgebraicGeometry.Morphisms.ClosedImmersion.FinitePresentation
 import TauCeti.RingTheory.Flat.QuotientRegular
 
+set_option doc.verso true
+
 /-!
 # Flatness of colon subschemes
 
 For a locally principal denominator, flatness of a closed subscheme and its intersection with
 the denominator implies flatness of the colon subscheme. The ideal sheaves need not be Cartier.
 The affine reduction adapts the product-flatness argument of the Tau Ceti contributors in
-`TauCeti.AlgebraicGeometry.EffectiveCartierDivisor.Sum`.
+{module -checked}`TauCeti.AlgebraicGeometry.EffectiveCartierDivisor.Sum`.
 -/
 
 public section

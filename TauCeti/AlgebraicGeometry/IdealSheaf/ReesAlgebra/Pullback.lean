@@ -10,45 +10,61 @@ public import TauCeti.AlgebraicGeometry.IdealSheaf.Pullback
 public import TauCeti.AlgebraicGeometry.IdealSheaf.ReesAlgebra.Basic
 public import TauCeti.AlgebraicGeometry.Modules.Quasicoherent.GradedAlgebra.Pullback
 public import TauCeti.CategoryTheory.Monoidal.Functor
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Pullback of the Rees algebra of an ideal sheaf
 
-Let `f : X ⟶ Y` be a morphism of schemes and `I ⊆ 𝒪_Y` an ideal sheaf. Pulling back the Rees
-algebra `⨁ₙ Iⁿ` of `I` along `f` gives the graded quasi-coherent `𝒪_X`-algebra `f^* (⨁ₙ Iⁿ)`
-with components `f^* Iⁿ`. In each degree, the comparison `f^* Iⁿ ⟶ Iⁿ.comap f` of
-`Scheme.IdealSheafData.pullbackSheafHom`, followed by `Iⁿ.comap f = (I.comap f)ⁿ`
-(`Scheme.IdealSheafData.comap_pow`), maps `f^* Iⁿ` to the degree-`n` component of the Rees
-algebra of the inverse image ideal sheaf `I.comap f`. These maps preserve the unit and the
-multiplication, since both are restrictions of those of the structure sheaves and `f^*` carries
-the multiplication of `𝒪_Y` to that of `𝒪_X`. They therefore assemble into a morphism of graded
-quasi-coherent algebras
+Let $`f : X \longrightarrow Y` be a morphism of schemes and $`I \subseteq \mathcal{O}_Y` an ideal
+sheaf. Pulling back the Rees algebra $`\bigoplus_n I^n` of $`I` along $`f` gives the graded
+quasi-coherent $`\mathcal{O}_X`-algebra $`f^* \left(\bigoplus_n I^n\right)` with components
+$`f^* I^n`. In each degree, the comparison $`f^* I^n \longrightarrow \operatorname{comap}_f(I^n)` of
+{name (full := AlgebraicGeometry.Scheme.IdealSheafData.pullbackSheafHom)}`Scheme.IdealSheafData.pullbackSheafHom`,
+followed by $`\operatorname{comap}_f(I^n) = (\operatorname{comap}_f(I))^n`
+({name (full := AlgebraicGeometry.Scheme.IdealSheafData.comap_pow)}`Scheme.IdealSheafData.comap_pow`),
+maps $`f^* I^n` to the degree-$`n` component of the Rees algebra of the inverse image ideal sheaf
+{name (full := AlgebraicGeometry.Scheme.IdealSheafData.comap)}`Scheme.IdealSheafData.comap` of $`I`
+along $`f`. These maps preserve the unit and the multiplication, since both are restrictions of
+those of the structure sheaves and $`f^*` carries the multiplication of $`\mathcal{O}_Y` to that of
+$`\mathcal{O}_X`. They therefore assemble into a morphism of graded quasi-coherent algebras
 
-`f^* (⨁ₙ Iⁿ) ⟶ ⨁ₙ (I.comap f)ⁿ`,
+$`f^* \left(\bigoplus_n I^n\right) \longrightarrow \bigoplus_n (\operatorname{comap}_f(I))^n`,
 
-which is an epimorphism in every degree (`epi_reesAlgebraPullbackHom_hom_hom_hom`), since each
-`pullbackSheafHom` is. For flat `f` it is an isomorphism (`isIso_reesAlgebraPullbackHom`), since
-then each `pullbackSheafHom` is.
+which is an epimorphism in every degree
+({forward (full := AlgebraicGeometry.Scheme.IdealSheafData.epi_reesAlgebraPullbackHom_hom_hom_hom)}`epi_reesAlgebraPullbackHom_hom_hom_hom`),
+since each {forward_lean (ns := AlgebraicGeometry.Scheme.IdealSheafData)}`pullbackSheafHom` is. For
+flat $`f` it is an isomorphism
+({forward (full := AlgebraicGeometry.Scheme.IdealSheafData.isIso_reesAlgebraPullbackHom)}`isIso_reesAlgebraPullbackHom`),
+since then each {forward_lean (ns := AlgebraicGeometry.Scheme.IdealSheafData)}`pullbackSheafHom` is.
 
-For a closed immersion `i : Z ⟶ Y` with ideal sheaf `I` and its base change `i' : Z' ⟶ Y'` along
-`f : Y' ⟶ Y`, the ideal sheaf of `i'` is `I.comap f`. Pulling this morphism back along `i'` is the
-algebra side of the comparison `C_{Z'} Y' ⟶ Z' ×_Z C_Z Y` of normal cones, and its surjectivity
-in each degree is what makes that comparison a closed immersion.
+For a closed immersion $`i : Z \longrightarrow Y` with ideal sheaf $`I` and its base change
+$`i' : Z' \longrightarrow Y'` along $`f : Y' \longrightarrow Y`, the ideal sheaf of $`i'` is
+{name (full := AlgebraicGeometry.Scheme.IdealSheafData.comap)}`Scheme.IdealSheafData.comap` of $`I`
+along $`f`. Pulling this morphism back along $`i'` is the algebra side of the comparison
+$`C_{Z'} Y' \longrightarrow Z' \times_Z C_Z Y` of normal cones, and its surjectivity in each degree
+is what makes that comparison a closed immersion.
 
 ## Main declarations
 
-* `Scheme.IdealSheafData.reesPullbackComponent I f n`: the degree-`n` comparison
-  `f^* Iⁿ ⟶ (I.comap f)ⁿ`, characterized by `reesPullbackComponent_sheafι`;
-* `Scheme.IdealSheafData.reesAlgebraPullbackHom I f`: the morphism of graded quasi-coherent
-  algebras `f^* (⨁ₙ Iⁿ) ⟶ ⨁ₙ (I.comap f)ⁿ`, with components computed by
-  `reesAlgebraPullbackHom_hom_hom_hom`;
-* `Scheme.IdealSheafData.epi_reesAlgebraPullbackHom_hom_hom_hom`: it is an epimorphism in each
-  degree.
-* `Scheme.IdealSheafData.isIso_reesAlgebraPullbackHom`: for flat `f` it is an isomorphism.
+* {forward_lean (ns := AlgebraicGeometry.Scheme.IdealSheafData)}`Scheme.IdealSheafData.reesPullbackComponent I f n`:
+  the degree-$`n` comparison $`f^* I^n \longrightarrow (\operatorname{comap}_f(I))^n`, characterized
+  by
+  {forward (full := AlgebraicGeometry.Scheme.IdealSheafData.reesPullbackComponent_sheafι)}`reesPullbackComponent_sheafι`;
+* {forward_lean (ns := AlgebraicGeometry.Scheme.IdealSheafData)}`Scheme.IdealSheafData.reesAlgebraPullbackHom I f`:
+  the morphism of graded quasi-coherent algebras
+  $`f^* \left(\bigoplus_n I^n\right) \longrightarrow \bigoplus_n (\operatorname{comap}_f(I))^n`,
+  with components computed by
+  {forward (full := AlgebraicGeometry.Scheme.IdealSheafData.reesAlgebraPullbackHom_hom_hom_hom)}`reesAlgebraPullbackHom_hom_hom_hom`;
+* {forward (full := AlgebraicGeometry.Scheme.IdealSheafData.epi_reesAlgebraPullbackHom_hom_hom_hom)}`Scheme.IdealSheafData.epi_reesAlgebraPullbackHom_hom_hom_hom`:
+  it is an epimorphism in each degree.
+* {forward (full := AlgebraicGeometry.Scheme.IdealSheafData.isIso_reesAlgebraPullbackHom)}`Scheme.IdealSheafData.isIso_reesAlgebraPullbackHom`:
+  for flat $`f` it is an isomorphism.
 
 ## References
 
-* W. Fulton, *Intersection Theory*, 2nd ed., §4.1 and Appendix B.6.
+* W. Fulton, _Intersection Theory_, 2nd ed., §4.1 and Appendix B.6.
 -/
 
 public section
@@ -65,22 +81,24 @@ open TauCeti.AlgebraicGeometry
 
 variable {X Y : Scheme.{u}} (I : Y.IdealSheafData) (f : X ⟶ Y)
 
-/-- The degree-`n` comparison `f^* Iⁿ ⟶ (I.comap f)ⁿ` between the pullback of the Rees algebra of
-`I` and the Rees algebra of `I.comap f`: the comparison `f^* Iⁿ ⟶ Iⁿ.comap f` of
-`pullbackSheafHom`, followed by `Iⁿ.comap f = (I.comap f)ⁿ`. -/
+/-- The degree-{lean}`n` comparison $`f^* I^n \longrightarrow (\operatorname{comap}_f(I))^n` between
+the pullback of the Rees algebra of {lean}`I` and the Rees algebra of {lean}`I.comap f`: the
+comparison $`f^* I^n \longrightarrow \operatorname{comap}_f(I^n)` of {name}`pullbackSheafHom`,
+followed by $`\operatorname{comap}_f(I^n) = (\operatorname{comap}_f(I))^n`. -/
 def reesPullbackComponent (n : ℕ) :
     (Scheme.Modules.pullback f).obj (I ^ n).sheaf ⟶ (I.comap f ^ n).sheaf :=
   (I ^ n).pullbackSheafHom f ≫ eqToHom (congrArg sheaf (comap_pow I f n))
 
-/-- The degree-`n` comparison is `pullbackSheafHom` for `Iⁿ`, followed by
-`Iⁿ.comap f = (I.comap f)ⁿ`. -/
+/-- The degree-{lean}`n` comparison is {name}`pullbackSheafHom` for $`I^n`, followed by
+$`\operatorname{comap}_f(I^n) = (\operatorname{comap}_f(I))^n`. -/
 theorem reesPullbackComponent_def (n : ℕ) :
     I.reesPullbackComponent f n =
       (I ^ n).pullbackSheafHom f ≫ eqToHom (congrArg sheaf (comap_pow I f n)) :=
   (rfl)
 
-/-- The degree-`n` comparison, followed by the inclusion `(I.comap f)ⁿ ⟶ 𝒪_X`, is the pullback of
-the inclusion `Iⁿ ⟶ 𝒪_Y`, followed by `f^* 𝒪_Y ≅ 𝒪_X`. -/
+/-- The degree-{lean}`n` comparison, followed by the inclusion
+$`(\operatorname{comap}_f(I))^n \longrightarrow \mathcal{O}_X`, is the pullback of the inclusion
+$`I^n \longrightarrow \mathcal{O}_Y`, followed by $`f^* \mathcal{O}_Y \cong \mathcal{O}_X`. -/
 @[reassoc, simp]
 theorem reesPullbackComponent_sheafι (n : ℕ) :
     I.reesPullbackComponent f n ≫ (I.comap f ^ n).sheafι =
@@ -91,21 +109,22 @@ theorem reesPullbackComponent_sheafι (n : ℕ) :
   exact (Category.assoc _ _ _).trans
     ((congrArg (_ ≫ ·) h).trans ((I ^ n).pullbackSheafHom_sheafι f))
 
-/-- `reesPullbackComponent_sheafι`, stated with the inclusions read as morphisms to the monoidal
-unit and with `f^* 𝒪_Y ≅ 𝒪_X` written as the unit comparison `η` of `f^*`. -/
+/-- {name}`reesPullbackComponent_sheafι`, stated with the inclusions read as morphisms to the
+monoidal unit and with $`f^* \mathcal{O}_Y \cong \mathcal{O}_X` written as the unit comparison
+{name}`η` of $`f^*`. -/
 @[reassoc]
 private lemma reesPullbackComponent_sheafιUnit (n : ℕ) :
     I.reesPullbackComponent f n ≫ (I.comap f ^ n).sheafιUnit =
       (Scheme.Modules.pullback f).map (I ^ n).sheafιUnit ≫ η (Scheme.Modules.pullback f) := by
   rw [sheafιUnit_def, sheafιUnit_def, reesPullbackComponent_sheafι, Scheme.Modules.pullback_η]
 
-/-- The degree-`n` comparison is an epimorphism. -/
+/-- The degree-{lean}`n` comparison is an epimorphism. -/
 instance epi_reesPullbackComponent (n : ℕ) : Epi (I.reesPullbackComponent f n) := by
   rw [reesPullbackComponent_def]
   infer_instance
 
-/-- The degree-zero comparison carries the pulled-back unit of the Rees algebra of `I` to the unit
-of the Rees algebra of `I.comap f`. -/
+/-- The degree-zero comparison carries the pulled-back unit of the Rees algebra of {lean}`I` to the
+unit of the Rees algebra of {lean}`I.comap f`. -/
 private lemma reesOne_reesPullbackComponent :
     ((Scheme.Modules.pullbackObjUnitIso f).inv ≫ (Scheme.Modules.pullback f).map I.reesOne) ≫
         I.reesPullbackComponent f 0 = (I.comap f).reesOne := by
@@ -116,8 +135,8 @@ private lemma reesOne_reesPullbackComponent :
   -- What remains is `𝒪_X ≅ f^* 𝒪_Y` followed by its inverse `η`.
   rw [CategoryTheory.Functor.map_id, Category.id_comp, Scheme.Modules.pullback_η, Iso.inv_hom_id]
 
-/-- The comparisons carry the pulled-back multiplication of the Rees algebra of `I` to the
-multiplication of the Rees algebra of `I.comap f`. -/
+/-- The comparisons carry the pulled-back multiplication of the Rees algebra of {lean}`I` to the
+multiplication of the Rees algebra of {lean}`I.comap f`. -/
 private lemma reesPullbackComponent_reesMul (i j : ℕ) :
     (I.reesPullbackComponent f i ⊗ₘ I.reesPullbackComponent f j) ≫ (I.comap f).reesMul i j =
       (inv (δ (Scheme.Modules.pullback f) (I ^ i).sheaf (I ^ j).sheaf) ≫
@@ -133,15 +152,15 @@ private lemma reesPullbackComponent_reesMul (i j : ℕ) :
   -- Naturality of `δ`, and compatibility of `η` with the multiplication of the unit.
   rw [δ_natural_assoc, Functor.map_comp_assoc, δ_comp_η_tensorHom_comp_leftUnitor_hom]
 
-/-- The components of the pullback of the Rees algebra of `I` are the pullbacks `f^* Iⁿ`. -/
+/-- The components of the pullback of the Rees algebra of {lean}`I` are the pullbacks $`f^* I^n`. -/
 theorem pullback_obj_reesAlgebra_obj_X :
     ((GradedQuasicoherentAlgebra.pullback f).obj I.reesAlgebra).obj.X =
       fun n ↦ (Scheme.Modules.pullback f).obj (I ^ n).sheaf := by
   funext n
   rw [GradedQuasicoherentAlgebra.pullback_obj_obj_X, reesAlgebra_obj_X]
 
-/-- The unit of the pullback of the Rees algebra of `I` is the pullback of `reesOne`, preceded by
-`𝒪_X ≅ f^* 𝒪_Y`. -/
+/-- The unit of the pullback of the Rees algebra of {lean}`I` is the pullback of {name}`reesOne`,
+preceded by $`\mathcal{O}_X \cong f^* \mathcal{O}_Y`. -/
 private lemma one_pullback_reesAlgebra :
     ((GradedQuasicoherentAlgebra.pullback f).obj I.reesAlgebra).obj.toMon.one =
       ((Scheme.Modules.pullbackObjUnitIso f).inv ≫ (Scheme.Modules.pullback f).map I.reesOne) ≫
@@ -151,8 +170,8 @@ private lemma one_pullback_reesAlgebra :
   -- `reesAlgebra.obj.toMon.X 0`; these agree only by definition, so `rw` needs `erw` here.
   erw [Functor.map_comp, Category.assoc, eqToHom_map, eqToHom_trans]
 
-/-- The homogeneous multiplication of the pullback of the Rees algebra of `I` is the pullback of
-`reesMul`, preceded by the inverse tensor comparison of `f^*`. -/
+/-- The homogeneous multiplication of the pullback of the Rees algebra of {lean}`I` is the pullback
+of {name}`reesMul`, preceded by the inverse tensor comparison of $`f^*`. -/
 private lemma mul_pullback_reesAlgebra (i j : ℕ) :
     ((GradedQuasicoherentAlgebra.pullback f).obj I.reesAlgebra).obj.toMon.mul i j =
       (eqToHom (by rw [pullback_obj_reesAlgebra_obj_X]) :
@@ -172,10 +191,12 @@ private lemma mul_pullback_reesAlgebra (i j : ℕ) :
   -- agree by definition.
   rfl
 
-/-- **Pullback of the Rees algebra.** For a morphism of schemes `f : X ⟶ Y` and an ideal sheaf
-`I` on `Y`, the morphism of graded quasi-coherent algebras `f^* (⨁ₙ Iⁿ) ⟶ ⨁ₙ (I.comap f)ⁿ` from
-the pullback of the Rees algebra of `I` to the Rees algebra of the inverse image `I.comap f`,
-given in degree `n` by `reesPullbackComponent` (`reesAlgebraPullbackHom_hom_hom_hom`). -/
+/-- *Pullback of the Rees algebra.* For a morphism of schemes $`f : X \longrightarrow Y` and an
+ideal sheaf {lean}`I` on {lean}`Y`, the morphism of graded quasi-coherent algebras
+$`f^* \left(\bigoplus_n I^n\right) \longrightarrow \bigoplus_n (\operatorname{comap}_f(I))^n` from
+the pullback of the Rees algebra of {lean}`I` to the Rees algebra of the inverse image
+{lean}`I.comap f`, given in degree $`n` by {name}`reesPullbackComponent`
+({forward}`reesAlgebraPullbackHom_hom_hom_hom`). -/
 def reesAlgebraPullbackHom :
     (GradedQuasicoherentAlgebra.pullback f).obj I.reesAlgebra ⟶ (I.comap f).reesAlgebra :=
   GradedQuasicoherentAlgebra.homMkOfEq (pullback_obj_reesAlgebra_obj_X I f)
@@ -183,9 +204,9 @@ def reesAlgebraPullbackHom :
     (mul_pullback_reesAlgebra I f) (I.comap f).mul_reesAlgebra (I.reesPullbackComponent f)
     (reesOne_reesPullbackComponent I f) (reesPullbackComponent_reesMul I f)
 
-/-- In degree `n`, the morphism `reesAlgebraPullbackHom` is the comparison
-`reesPullbackComponent`, up to the identifications of the components with `f^* Iⁿ` and
-`(I.comap f)ⁿ`. -/
+/-- In degree {lean}`n`, the morphism {name}`reesAlgebraPullbackHom` is the comparison
+{name}`reesPullbackComponent`, up to the identifications of the components with $`f^* I^n` and
+$`(\operatorname{comap}_f(I))^n`. -/
 @[simp]
 theorem reesAlgebraPullbackHom_hom_hom_hom (n : ℕ) :
     (I.reesAlgebraPullbackHom f).hom.hom.hom n =
@@ -194,7 +215,7 @@ theorem reesAlgebraPullbackHom_hom_hom_hom (n : ℕ) :
           eqToHom (congrFun (I.comap f).reesAlgebra_obj_X n).symm :=
   GradedQuasicoherentAlgebra.homMkOfEq_hom_hom_hom _ _ _ _ _ _ _ _ _ n
 
-/-- The morphism `reesAlgebraPullbackHom` is an epimorphism in every degree. -/
+/-- The morphism {name}`reesAlgebraPullbackHom` is an epimorphism in every degree. -/
 instance epi_reesAlgebraPullbackHom_hom_hom_hom (n : ℕ) :
     Epi ((I.reesAlgebraPullbackHom f).hom.hom.hom n) := by
   rw [reesAlgebraPullbackHom_hom_hom_hom]
@@ -204,15 +225,17 @@ instance epi_reesAlgebraPullbackHom_hom_hom_hom (n : ℕ) :
     (epi_comp' inferInstance
       (IsIso.epi_of_iso (eqToIso (congrFun (I.comap f).reesAlgebra_obj_X n).symm).hom))
 
-/-- Along a flat morphism the degree-`n` comparison `f^* Iⁿ ⟶ (I.comap f)ⁿ` is an isomorphism,
-since pullback along a flat morphism preserves the inclusion `Iⁿ ⟶ 𝒪_Y`
-(`isIso_pullbackSheafHom_of_flat`). -/
+/-- Along a flat morphism the degree-{lean}`n` comparison
+$`f^* I^n \longrightarrow (\operatorname{comap}_f(I))^n` is an isomorphism, since pullback along a
+flat morphism preserves the inclusion $`I^n \longrightarrow \mathcal{O}_Y`
+({name}`isIso_pullbackSheafHom_of_flat`). -/
 instance isIso_reesPullbackComponent [Flat f] (n : ℕ) : IsIso (I.reesPullbackComponent f n) := by
   rw [reesPullbackComponent_def]
   infer_instance
 
-/-- **Pullback of the Rees algebra along a flat morphism.** For flat `f`, the comparison
-`f^* (⨁ₙ Iⁿ) ⟶ ⨁ₙ (I.comap f)ⁿ` is an isomorphism of graded quasi-coherent algebras. -/
+/-- *Pullback of the Rees algebra along a flat morphism.* For flat {lean}`f`, the comparison
+$`f^* \left(\bigoplus_n I^n\right) \longrightarrow \bigoplus_n (\operatorname{comap}_f(I))^n` is an
+isomorphism of graded quasi-coherent algebras. -/
 instance isIso_reesAlgebraPullbackHom [Flat f] : IsIso (I.reesAlgebraPullbackHom f) := by
   refine GradedQuasicoherentAlgebra.isIso_of_isIso_hom_hom_hom _ fun n ↦ ?_
   rw [reesAlgebraPullbackHom_hom_hom_hom]

@@ -8,27 +8,33 @@ module
 public import Mathlib.AlgebraicGeometry.Sites.Fpqc
 public import Mathlib.CategoryTheory.Monoidal.Cartesian.Over
 import TauCeti.CategoryTheory.Monoidal.Cartesian.Over
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Predicates on group schemes holding after base change to an fppf cover
 
-Let `P` be a predicate on group schemes over every base scheme, invariant under isomorphism and
-stable under base change. A group scheme `G` over `S` satisfies `P` *fppf-locally* when there is
-an fppf cover `{Uᵢ ⟶ S}` such that every base change `G_{Uᵢ}` satisfies `P`. Groups of
-multiplicative type and tori (`TauCeti.GroupScheme.IsMultiplicativeType`,
-`TauCeti.GroupScheme.IsTorus`) are defined this way from diagonalizable groups and split tori.
+Let $`P` be a predicate on group schemes over every base scheme, invariant under isomorphism and
+stable under base change. A group scheme $`G` over $`S` satisfies $`P` _fppf-locally_ when there is
+an fppf cover $`\{U_i \to S\}` such that every base change $`G_{U_i}` satisfies $`P`. Groups of
+multiplicative type and tori
+({name (scope := "TauCeti.AlgebraicGeometry.GroupScheme.Diagonalizable.MultiplicativeType")}`TauCeti.GroupScheme.IsMultiplicativeType`,
+{name (scope := "TauCeti.AlgebraicGeometry.GroupScheme.Diagonalizable.MultiplicativeType")}`TauCeti.GroupScheme.IsTorus`)
+are defined this way from diagonalizable groups and split tori.
 
-This file proves the formal properties of this construction, for an arbitrary such `P`:
+This file proves the formal properties of this construction, for an arbitrary such $`P`:
 
-* `TauCeti.GroupScheme.exists_cover_of_mem`: if `G` satisfies `P`, it does so fppf-locally,
-  over the trivial cover.
-* `TauCeti.GroupScheme.exists_cover_of_iso`: holding fppf-locally is invariant under isomorphism.
-* `TauCeti.GroupScheme.exists_cover_baseChange`: holding fppf-locally is stable under base change,
-  since an fppf cover pulls back to an fppf cover.
-* `TauCeti.GroupScheme.exists_cover_of_cover`: holding fppf-locally is fppf-local on the base,
-  since fppf covers of the members of an fppf cover compose to an fppf cover.
-* `TauCeti.GroupScheme.exists_cover_tensorObj`: if `P` is stable under products, so is holding
-  fppf-locally, over a common refinement of the two covers.
+* {forward}`TauCeti.GroupScheme.exists_cover_of_mem`: if $`G` satisfies $`P`, it does so
+  fppf-locally, over the trivial cover.
+* {forward}`TauCeti.GroupScheme.exists_cover_of_iso`: holding fppf-locally is invariant under
+  isomorphism.
+* {forward}`TauCeti.GroupScheme.exists_cover_baseChange`: holding fppf-locally is stable under base
+  change, since an fppf cover pulls back to an fppf cover.
+* {forward}`TauCeti.GroupScheme.exists_cover_of_cover`: holding fppf-locally is fppf-local on the
+  base, since fppf covers of the members of an fppf cover compose to an fppf cover.
+* {forward}`TauCeti.GroupScheme.exists_cover_tensorObj`: if $`P` is stable under products, so is
+  holding fppf-locally, over a common refinement of the two covers.
 -/
 
 public section
@@ -92,8 +98,9 @@ theorem exists_cover_of_cover {G : Grp (Over S)}
     hiso ((Over.mapGrpPullbackComp ((𝒱 i).f j) (𝒰.f i)).app G).symm (h𝒱 i j)⟩
 
 include hiso hbc in
-/-- A predicate stable under products, holding for `G` and for `H` after base change to the members
-of fppf covers, holds for `G ⊗ H` after base change to the members of a common refinement. -/
+/-- A predicate stable under products, holding for {lean}`G` and for {lean}`H` after base change to
+the members of fppf covers, holds for $`G \otimes H` after base change to the members of a common
+refinement. -/
 theorem exists_cover_tensorObj
     (hprod : ∀ {T : Scheme.{u}} {G H : Grp (Over T)}, P G → P H → P (G ⊗ H))
     {G H : Grp (Over S)}

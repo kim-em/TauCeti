@@ -13,6 +13,8 @@ import TauCeti.AlgebraicGeometry.Morphisms.LocallyQuasiFinite
 import TauCeti.AlgebraicGeometry.Morphisms.RelativeDimension
 import TauCeti.CategoryTheory.Monoidal.Grp.KernelPair
 
+set_option doc.verso true
+
 /-!
 # Homomorphisms with locally quasi-finite or finite kernel
 
@@ -23,7 +25,7 @@ varieties.
 
 ## References
 
-* J. S. Milne, *Abelian Varieties*, §8, Proposition 8.1.
+* J. S. Milne, _Abelian Varieties_, §8, Proposition 8.1.
 -/
 
 public section

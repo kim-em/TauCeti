@@ -14,6 +14,8 @@ import Mathlib.Topology.Compactness.LocallyFinite
 import TauCeti.AlgebraicGeometry.Morphisms.FinitePresentation.Basic
 import TauCeti.AlgebraicGeometry.Sites.Zariski.Coproduct
 
+set_option doc.verso true
+
 /-!
 # Coproducts of copies of a base scheme
 

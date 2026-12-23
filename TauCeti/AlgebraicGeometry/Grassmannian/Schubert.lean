@@ -14,73 +14,103 @@ import Mathlib.AlgebraicGeometry.ResidueField
 import TauCeti.AlgebraicGeometry.Grassmannian.Proper
 import TauCeti.AlgebraicGeometry.IdealSheaf.OfIdealTop
 import TauCeti.AlgebraicGeometry.IdealSheaf.VanishingIdeal
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Schubert cells and Schubert rank subschemes of the Grassmannian
 
-Let `M` be a free module over a commutative ring `R` with a basis `b` indexed by `Fin n`, and let
-`F_j = b.flag j` be the complete flag spanned by its first `j` basis vectors. For strictly
-increasing zero-based pivot positions `p : Fin r → Fin n`, `Module.Grassmannian.schemeSchubertLocus`
-cuts out the determinantal Schubert rank subscheme `X_p` of `G(k, M) = Module.Grassmannian.scheme`
-where each `F_{p i + 1}` maps to the universal quotient with rank at most `p i - i`.
+Let $`M` be a free module over a commutative ring $`R` with a basis $`b` indexed by
+{forward_lean}`Fin n`, and let $`F_j`, the $`j`-th step of the flag of $`b`, be the complete flag
+spanned by its first $`j` basis vectors. For strictly increasing zero-based pivot positions
+$`p : \operatorname{Fin}(r) \to \operatorname{Fin}(n)`,
+{name}`Module.Grassmannian.schemeSchubertLocus` cuts out the determinantal Schubert rank subscheme
+$`X_p` of $`G(k, M)` = {name}`Module.Grassmannian.scheme` where each $`F_{p i + 1}` maps to the
+universal quotient with rank at most $`p(i) - i`.
 
 This file establishes the scheme-theoretic properties of Schubert rank subschemes and Schubert
 cells:
 
-* **Full-flag presentation and Bruhat order:** `schemeSchubertLocus k b p` agrees with the
-  rank-condition subscheme imposing the rank bounds at all `n + 1` steps of `b.flag`
-  (`schemeSchubertLocus_eq_schemeRankLocus_flag`), is antitone in `p` as an ideal sheaf
-  (`schemeSchubertLocus_anti`), satisfies `schemeSchubertLocus k b p ≤ schemeSchubertLocus k b p' ↔
-  ∀ i, p' i ≤ p i` under `[Nontrivial R]` and `r + k = n` (`schemeSchubertLocus_le_iff`), and
-  vanishes whenever `k ≤ (p i : ℕ) - i` for all `i` (`schemeSchubertLocus_eq_bot_of_le`).
-* **Schubert cell scheme and open immersion:** when `r + k = n`, the affine space
-  `Spec (MvPolynomial (Finset.univ.image p).echelonFreeEntries R)` embeds as a closed subscheme of
-  the adapted standard chart (`schubertCellToChart`) and as an open subscheme of
-  `(schemeSchubertLocus k b p).subscheme` (`schubertCellToLocus`), forming a Cartesian square over
-  `G(k, M)` (`isPullback_schubertCellToChart_schubertCellToLocus`).
-* **Zariski closure and reduced schematic image:** the Zariski closure of the Schubert cell
-  `schubertCellι b hp hnk` in `G(k, M)` is the support of `schemeSchubertLocus k b p` over any
-  commutative ring `R` (`closure_range_schubertCellι`). Consequently, the schematic image ideal
-  sheaf `(schubertCellι b hp hnk).ker` and `schemeSchubertLocus k b p` have the same radical
-  (`radical_ker_schubertCellι`), and when `R` is reduced the schematic image ideal sheaf of the
-  Schubert cell equals the radical ideal sheaf `(schemeSchubertLocus k b p).radical`
-  (`ker_schubertCellι_eq_radical`). Whenever `PrimeSpectrum R` is irreducible, the support is
-  irreducible (`isIrreducible_support_schemeSchubertLocus`) and the reduced Schubert subscheme
-  `(schemeSchubertLocus k b p).radical.subscheme` is integral
-  (`isIntegral_subscheme_radical_schemeSchubertLocus`).
+* *Full-flag presentation and Bruhat order:* $`\operatorname{schemeSchubertLocus}(k, b, p)` agrees
+  with the rank-condition subscheme imposing the rank bounds at all $`n + 1` steps of
+  the flag {name (full := Module.Basis.flag)}`flag` of $`b`
+  ({forward (full := Module.Grassmannian.schemeSchubertLocus_eq_schemeRankLocus_flag)}`schemeSchubertLocus_eq_schemeRankLocus_flag`),
+  is antitone in $`p` as an ideal sheaf
+  ({forward (full := Module.Grassmannian.schemeSchubertLocus_anti)}`schemeSchubertLocus_anti`),
+  satisfies
+  $`\operatorname{schemeSchubertLocus}(k, b, p) \le \operatorname{schemeSchubertLocus}(k, b, p') \iff \forall i,\ p'(i) \le p(i)`
+  under {name}`Nontrivial` $`R` and $`r + k = n`
+  ({forward (full := Module.Grassmannian.schemeSchubertLocus_le_iff)}`schemeSchubertLocus_le_iff`),
+  and vanishes whenever $`k \le (p i : \mathbb{N}) - i` for all $`i`
+  ({forward (full := Module.Grassmannian.schemeSchubertLocus_eq_bot_of_le)}`schemeSchubertLocus_eq_bot_of_le`).
+* *Schubert cell scheme and open immersion:* when $`r + k = n`, the affine space
+  $`\operatorname{Spec}(\operatorname{MvPolynomial}(\operatorname{echelonFreeEntries}(\operatorname{image}(p)), R))`
+  embeds as a closed subscheme of the adapted standard chart
+  ({forward (full := Module.Grassmannian.schubertCellToChart)}`schubertCellToChart`) and as an open
+  subscheme of $`\operatorname{subscheme}(\operatorname{schemeSchubertLocus}(k, b, p))`
+  ({forward (full := Module.Grassmannian.schubertCellToLocus)}`schubertCellToLocus`), forming a
+  Cartesian square over $`G(k, M)`
+  ({forward (full := Module.Grassmannian.isPullback_schubertCellToChart_schubertCellToLocus)}`isPullback_schubertCellToChart_schubertCellToLocus`).
+* *Zariski closure and reduced schematic image:* the Zariski closure of the Schubert cell
+  {forward}`Module.Grassmannian.schubertCellι` of $`b`, $`\mathit{hp}` and $`\mathit{hnk}` in
+  $`G(k, M)` is the support of $`\operatorname{schemeSchubertLocus}(k, b, p)` over any commutative
+  ring $`R`
+  ({forward (full := Module.Grassmannian.closure_range_schubertCellι)}`closure_range_schubertCellι`).
+  Consequently, the schematic image ideal sheaf
+  $`\ker(\operatorname{schubertCell}_\iota(b, \mathit{hp}, \mathit{hnk}))` and
+  $`\operatorname{schemeSchubertLocus}(k, b, p)` have the same radical
+  ({forward (full := Module.Grassmannian.radical_ker_schubertCellι)}`radical_ker_schubertCellι`),
+  and when $`R` is reduced the schematic image ideal sheaf of the Schubert cell equals the radical
+  ideal sheaf {name (full := AlgebraicGeometry.Scheme.IdealSheafData.radical)}`radical` of
+  $`\operatorname{schemeSchubertLocus}(k, b, p)`
+  ({forward (full := Module.Grassmannian.ker_schubertCellι_eq_radical)}`ker_schubertCellι_eq_radical`).
+  Whenever {name}`PrimeSpectrum` of $`R` is irreducible, the support is irreducible
+  ({forward (full := Module.Grassmannian.isIrreducible_support_schemeSchubertLocus)}`isIrreducible_support_schemeSchubertLocus`)
+  and the reduced Schubert subscheme
+  {name (full := AlgebraicGeometry.Scheme.IdealSheafData.subscheme)}`subscheme` of the radical of
+  $`\operatorname{schemeSchubertLocus}(k, b, p)` is integral
+  ({forward (full := Module.Grassmannian.isIntegral_subscheme_radical_schemeSchubertLocus)}`isIntegral_subscheme_radical_schemeSchubertLocus`).
 
 ## Main definitions
 
-* `Module.Grassmannian.schubertCellToChart b hp hnk`: the closed immersion from the Schubert cell
-  affine space into the adapted standard chart.
-* `Module.Grassmannian.schubertCellι b hp hnk`: the immersion of the Schubert cell into `G(k, M)`.
-* `Module.Grassmannian.schubertCellToLocus b hp hnk`: the open immersion of the Schubert cell into
-  `(schemeSchubertLocus k b p).subscheme`.
+* {forward}`Module.Grassmannian.schubertCellToChart` of $`b`, $`\mathit{hp}` and $`\mathit{hnk}`:
+  the closed immersion from the Schubert cell affine space into the adapted standard chart.
+* {forward}`Module.Grassmannian.schubertCellι` of $`b`, $`\mathit{hp}` and $`\mathit{hnk}`: the
+  immersion of the Schubert cell into $`G(k, M)`.
+* {forward}`Module.Grassmannian.schubertCellToLocus` of $`b`, $`\mathit{hp}` and $`\mathit{hnk}`:
+  the open immersion of the Schubert cell into
+  {name (full := AlgebraicGeometry.Scheme.IdealSheafData.subscheme)}`subscheme` of
+  $`\operatorname{schemeSchubertLocus}(k, b, p)`.
 
 ## Main results
 
-* `Module.Grassmannian.schemeSchubertLocus_eq_schemeRankLocus_flag`,
-  `Module.Grassmannian.schemeSchubertLocus_anti`, `Module.Grassmannian.schemeSchubertLocus_le_iff`,
-  and `Module.Grassmannian.schemeSchubertLocus_eq_bot_of_le`: full-flag presentation and Bruhat
+* {forward}`Module.Grassmannian.schemeSchubertLocus_eq_schemeRankLocus_flag`,
+  {forward}`Module.Grassmannian.schemeSchubertLocus_anti`,
+  {forward}`Module.Grassmannian.schemeSchubertLocus_le_iff`, and
+  {forward}`Module.Grassmannian.schemeSchubertLocus_eq_bot_of_le`: full-flag presentation and Bruhat
   order.
-* `Module.Grassmannian.isPullback_schubertCellToChart_schubertCellToLocus`: the Schubert cell is the
-  intersection of `schemeSchubertLocus k b p` with the adapted chart, hence an open subscheme of
-  `(schemeSchubertLocus k b p).subscheme`.
-* `Module.Grassmannian.closure_range_schubertCellι`: the Zariski closure of the Schubert cell is
-  `(schemeSchubertLocus k b p).support`.
-* `Module.Grassmannian.radical_ker_schubertCellι` and
-  `Module.Grassmannian.ker_schubertCellι_eq_radical`: comparison of the schematic image of the
-  Schubert cell with the radical of `schemeSchubertLocus k b p`.
-* `Module.Grassmannian.isIrreducible_support_schemeSchubertLocus` and
-  `Module.Grassmannian.isIntegral_subscheme_radical_schemeSchubertLocus`: irreducibility of the
-  support and integrality of the reduced Schubert subscheme when `PrimeSpectrum R` is irreducible.
+* {forward}`Module.Grassmannian.isPullback_schubertCellToChart_schubertCellToLocus`: the Schubert
+  cell is the intersection of $`\operatorname{schemeSchubertLocus}(k, b, p)` with the adapted chart,
+  hence an open subscheme of
+  $`\operatorname{subscheme}(\operatorname{schemeSchubertLocus}(k, b, p))`.
+* {forward}`Module.Grassmannian.closure_range_schubertCellι`: the Zariski closure of the Schubert
+  cell is {name (full := AlgebraicGeometry.Scheme.IdealSheafData.support)}`support` of
+  $`\operatorname{schemeSchubertLocus}(k, b, p)`.
+* {forward}`Module.Grassmannian.radical_ker_schubertCellι` and
+  {forward}`Module.Grassmannian.ker_schubertCellι_eq_radical`: comparison of the schematic image of
+  the Schubert cell with the radical of $`\operatorname{schemeSchubertLocus}(k, b, p)`.
+* {forward}`Module.Grassmannian.isIrreducible_support_schemeSchubertLocus` and
+  {forward}`Module.Grassmannian.isIntegral_subscheme_radical_schemeSchubertLocus`: irreducibility of
+  the support and integrality of the reduced Schubert subscheme when {name}`PrimeSpectrum` of $`R`
+  is irreducible.
 
 ## References
 
-* W. Fulton, *Young tableaux*, London Mathematical Society Student Texts 35, Cambridge University
+* W. Fulton, _Young tableaux_, London Mathematical Society Student Texts 35, Cambridge University
   Press (1997), §9.4.
-* A. Grothendieck, J. Dieudonné, *Éléments de géométrie algébrique I* (Springer, 1971), 9.7.
-* J. C. Jantzen, *Representations of Algebraic Groups*, 2nd ed., Mathematical Surveys and
+* A. Grothendieck, J. Dieudonné, _Éléments de géométrie algébrique I_ (Springer, 1971), 9.7.
+* J. C. Jantzen, _Representations of Algebraic Groups_, 2nd ed., Mathematical Surveys and
   Monographs 107, American Mathematical Society (2003), Part II, Chapter 13.
 -/
 
@@ -100,10 +130,10 @@ section Bruhat
 
 variable {n r : ℕ}
 
-/-- **Full-flag presentation of the Schubert rank subscheme.** For strictly increasing pivot
-positions `p : Fin r → Fin n`, the Schubert rank locus `schemeSchubertLocus k b p` cut out by the
-`r` jump conditions agrees with the rank-condition subscheme imposing the rank bounds at all
-`n + 1` subspaces of the complete flag `b.flag`. -/
+/-- *Full-flag presentation of the Schubert rank subscheme.* For strictly increasing pivot positions
+{lean}`p : Fin r → Fin n`, the Schubert rank locus {lean}`schemeSchubertLocus k b p` cut out by the
+{lean}`r` jump conditions agrees with the rank-condition subscheme imposing the rank bounds at all
+$`n + 1` subspaces of the complete flag {lean}`b.flag`. -/
 theorem schemeSchubertLocus_eq_schemeRankLocus_flag (b : Basis (Fin n) R M)
     {p : Fin r → Fin n} (hp : StrictMono p) :
     schemeSchubertLocus k b p =
@@ -113,9 +143,10 @@ theorem schemeSchubertLocus_eq_schemeRankLocus_flag (b : Basis (Fin n) R M)
     (schemeRankLocus_le_of_iSup_le _ _ _ _ fun _ ↦ (iSup_rankLocus_flag_succ_eq b hp _).le)
     (schemeRankLocus_le_of_iSup_le _ _ _ _ fun _ ↦ (iSup_rankLocus_flag_succ_eq b hp _).ge)
 
-/-- **Bruhat monotonicity of Schubert rank subschemes.** If `p' i ≤ p i` for every `i`, then the
-ideal sheaf `schemeSchubertLocus k b p` is contained in `schemeSchubertLocus k b p'`, so the closed
-subscheme `X_{p'}` is a closed subscheme of `X_p`. -/
+/-- *Bruhat monotonicity of Schubert rank subschemes.* If $`p' i \le p i` for every {lean}`i`, then
+the ideal sheaf {lean}`schemeSchubertLocus k b p` is contained in
+{lean}`schemeSchubertLocus k b p'`, so the closed subscheme $`X_{p'}` is a closed subscheme of
+$`X_p`. -/
 theorem schemeSchubertLocus_anti (b : Basis (Fin n) R M) {p p' : Fin r → Fin n}
     (hp : StrictMono p) (hp' : StrictMono p') (hle : ∀ i, p' i ≤ p i) :
     schemeSchubertLocus k b p ≤ schemeSchubertLocus k b p' := by
@@ -123,9 +154,9 @@ theorem schemeSchubertLocus_anti (b : Basis (Fin n) R M) {p p' : Fin r → Fin n
   exact schemeRankLocus_le_of_iSup_le _ _ _ _ fun _ ↦
     iSup_rankLocus_flag_succ_anti b hp hp' hle _
 
-/-- **Bruhat order characterization of Schubert rank subschemes.** Over a nontrivial ring `R`, when
-`r + k = n`, `schemeSchubertLocus k b p ≤ schemeSchubertLocus k b p'` holds if and only if
-`p' i ≤ p i` for every `i`. -/
+/-- *Bruhat order characterization of Schubert rank subschemes.* Over a nontrivial ring {lean}`R`,
+when $`r + k = n`, {lean}`schemeSchubertLocus k b p ≤ schemeSchubertLocus k b p'` holds if and only
+if $`p' i \le p i` for every $`i`. -/
 theorem schemeSchubertLocus_le_iff [Nontrivial R] (b : Basis (Fin n) R M) {p p' : Fin r → Fin n}
     (hp : StrictMono p) (hp' : StrictMono p') (hnk : r + k = n) :
     schemeSchubertLocus k b p ≤ schemeSchubertLocus k b p' ↔ ∀ i, p' i ≤ p i := by
@@ -149,8 +180,9 @@ theorem schemeSchubertLocus_le_iff [Nontrivial R] (b : Basis (Fin n) R M) {p p' 
       congrArg (↑· : Finset (Fin n) → Set (Fin n)) (hpiv'.symm.trans hpiv₁)
   exact heq ▸ hle₁
 
-/-- Whenever every rank bound `(p i : ℕ) - i` is at least `k`, the Schubert rank ideal sheaf
-vanishes identically, so the corresponding closed subscheme is the whole Grassmannian `G(k, M)`. -/
+/-- Whenever every rank bound $`(p i : \mathbb{N}) - i` is at least {lean}`k`, the Schubert rank
+ideal sheaf vanishes identically, so the corresponding closed subscheme is the whole Grassmannian
+$`G(k, M)`. -/
 theorem schemeSchubertLocus_eq_bot_of_le (b : Basis (Fin n) R M) {p : Fin r → Fin n}
     (hp : ∀ i, k ≤ (p i : ℕ) - i) :
     schemeSchubertLocus k b p = ⊥ :=
@@ -161,7 +193,7 @@ theorem schemeSchubertLocus_eq_bot_of_le (b : Basis (Fin n) R M) {p : Fin r → 
 
 end Bruhat
 
-/-! ### Schubert cell scheme and open immersion into `schemeSchubertLocus` -/
+/-! ### Schubert cell scheme and open immersion into {name}`schemeSchubertLocus` -/
 
 section Cell
 
@@ -169,14 +201,16 @@ variable {n r : ℕ} (b : Basis (Fin n) R M) {p : Fin r → Fin n} (hp : StrictM
   (hnk : r + k = n)
 
 /-- The closed immersion from the Schubert cell affine space
-`Spec (MvPolynomial (Finset.univ.image p).echelonFreeEntries R)` into the adapted standard chart of
-`G(k, M)`, induced by `Module.Grassmannian.schubertChartAlgHom`. -/
+$`\operatorname{Spec}(\operatorname{MvPolynomial}(\operatorname{echelonFreeEntries}(\operatorname{image}(p)), R))`
+into the adapted standard chart of $`G(k, M)`, induced by
+{name}`Module.Grassmannian.schubertChartAlgHom`. -/
 noncomputable def schubertCellToChart :
     Spec (.of (MvPolynomial (Finset.univ.image p).echelonFreeEntries R)) ⟶
       Spec (.of (ChartAlgebra R (fun j ↦ schubertChartBasis b hp hnk (.inr j)))) :=
   Spec.map (CommRingCat.ofHom (schubertChartAlgHom b hp hnk : _ →+* _))
 
-/-- The closed immersion `schubertCellToChart` is the spectrum map of `schubertChartAlgHom`. -/
+/-- The closed immersion {name}`schubertCellToChart` is the spectrum map of
+{name}`schubertChartAlgHom`. -/
 theorem schubertCellToChart_def :
     schubertCellToChart b hp hnk =
       Spec.map (CommRingCat.ofHom (schubertChartAlgHom b hp hnk : _ →+* _)) :=
@@ -186,13 +220,16 @@ instance isClosedImmersion_schubertCellToChart :
     IsClosedImmersion (schubertCellToChart b hp hnk) :=
   IsClosedImmersion.spec_of_surjective _ (schubertChartAlgHom_surjective b hp hnk)
 
-/-- The immersion of the Schubert cell `C_p ≅ 𝔸^{∑ i, (p i - i)}_R` into the Grassmannian scheme
-`G(k, M)`, obtained by composing `schubertCellToChart` with the adapted chart open immersion. -/
+/-- The immersion of the Schubert cell $`C_p \cong \mathbb{A}^{\sum_i (p(i) - i)}_R` into the
+Grassmannian scheme $`G(k, M)`, obtained by composing {name}`schubertCellToChart` with the adapted
+chart open immersion.
+-/
 noncomputable def schubertCellι :
     Spec (.of (MvPolynomial (Finset.univ.image p).echelonFreeEntries R)) ⟶ scheme R M k :=
   schubertCellToChart b hp hnk ≫ chartι R (fun j ↦ schubertChartBasis b hp hnk (.inr j))
 
-/-- Composing `schubertCellToChart` with the adapted chart immersion yields `schubertCellι`. -/
+/-- Composing {name}`schubertCellToChart` with the adapted chart immersion yields
+{name}`schubertCellι`. -/
 @[reassoc (attr := simp)]
 theorem schubertCellToChart_chartι :
     schubertCellToChart b hp hnk ≫ chartι R (fun j ↦ schubertChartBasis b hp hnk (.inr j)) =
@@ -203,7 +240,7 @@ instance isPreimmersion_schubertCellι : IsPreimmersion (schubertCellι b hp hnk
   rw [← schubertCellToChart_chartι]
   infer_instance
 
-/-- `schubertCellι` is a morphism over `Spec R`. -/
+/-- {name}`schubertCellι` is a morphism over $`\operatorname{Spec} R`. -/
 @[reassoc (attr := simp)]
 theorem schubertCellι_toSpec :
     schubertCellι b hp hnk ≫ toSpec R M k =
@@ -214,8 +251,9 @@ theorem schubertCellι_toSpec :
   congr 1
   exact CommRingCat.hom_ext (RingHom.ext fun r ↦ (schubertChartAlgHom b hp hnk).commutes r)
 
-/-- The morphism `Spec A ⟶ G(k, M)` classifying the Schubert cell point associated to an
-`R`-algebra map `g` is `Spec.map g ≫ schubertCellι b hp hnk`. -/
+/-- The morphism $`\operatorname{Spec} A \longrightarrow G(k, M)` classifying the Schubert cell
+point associated to an {lean}`R`-algebra map {lean}`g` is
+{lean}`Spec.map (CommRingCat.ofHom (g : _ →+* A)) ≫ schubertCellι b hp hnk`. -/
 @[simp]
 theorem toSchemeHom_schubertCellHomEquiv {A : Type u} [CommRing A] [Algebra R A]
     (g : MvPolynomial (Finset.univ.image p).echelonFreeEntries R →ₐ[R] A) :
@@ -225,9 +263,9 @@ theorem toSchemeHom_schubertCellHomEquiv {A : Type u} [CommRing A] [Algebra R A]
     ← schubertCellToChart_chartι, schubertCellToChart_def, ← Spec.map_comp_assoc,
     ← CommRingCat.ofHom_comp, AlgHom.comp_toRingHom]
 
-/-- **Scheme-theoretic intersection of `schemeSchubertLocus` with the adapted chart.** Pulling back
-`schemeSchubertLocus k b p` along the adapted chart open immersion gives the kernel ideal sheaf of
-the closed immersion `schubertCellToChart b hp hnk`. -/
+/-- *Scheme-theoretic intersection of {name}`schemeSchubertLocus` with the adapted chart.* Pulling
+back {lean}`schemeSchubertLocus k b p` along the adapted chart open immersion gives the kernel ideal
+sheaf of the closed immersion {lean}`schubertCellToChart b hp hnk`. -/
 theorem comap_chartι_schemeSchubertLocus :
     (schemeSchubertLocus k b p).comap
       (chartι R (fun j ↦ schubertChartBasis b hp hnk (.inr j))) =
@@ -235,14 +273,15 @@ theorem comap_chartι_schemeSchubertLocus :
   rw [schemeSchubertLocus_def, comap_chartι_schemeRankLocus, ← ker_schubertChartAlgHom b hp hnk,
     schubertCellToChart_def, Scheme.Hom.ker_Spec_map, CommRingCat.hom_ofHom]
 
-/-- The open immersion of the Schubert cell `Spec (MvPolynomial ... R)` into the Schubert rank
-subscheme `(schemeSchubertLocus k b p).subscheme`. -/
+/-- The open immersion of the Schubert cell
+$`\operatorname{Spec}(\operatorname{MvPolynomial}(\ldots, R))` into the Schubert rank subscheme
+{lean}`(schemeSchubertLocus k b p).subscheme`. -/
 noncomputable def schubertCellToLocus :
     Spec (.of (MvPolynomial (Finset.univ.image p).echelonFreeEntries R)) ⟶
       (schemeSchubertLocus k b p).subscheme :=
   chartToLocus (comap_chartι_schemeSchubertLocus b hp hnk).le
 
-/-- Composing `schubertCellToLocus` with `subschemeι` yields `schubertCellι`. -/
+/-- Composing {name}`schubertCellToLocus` with {name}`subschemeι` yields {name}`schubertCellι`. -/
 @[reassoc (attr := simp)]
 theorem schubertCellToLocus_subschemeι :
     schubertCellToLocus b hp hnk ≫ (schemeSchubertLocus k b p).subschemeι =
@@ -250,20 +289,22 @@ theorem schubertCellToLocus_subschemeι :
   (chartToLocus_subschemeι (comap_chartι_schemeSchubertLocus b hp hnk).le).trans
     (schubertCellToChart_chartι b hp hnk)
 
-/-- **The Schubert cell is the pullback of `schemeSchubertLocus` to the adapted chart.** -/
+/-- *The Schubert cell is the pullback of {name}`schemeSchubertLocus` to the adapted chart.* -/
 theorem isPullback_schubertCellToChart_schubertCellToLocus :
     IsPullback (schubertCellToChart b hp hnk) (schubertCellToLocus b hp hnk)
       (chartι R (fun j ↦ schubertChartBasis b hp hnk (.inr j)))
       (schemeSchubertLocus k b p).subschemeι :=
   isPullback_chartToLocus (comap_chartι_schemeSchubertLocus b hp hnk)
 
-/-- **The Schubert cell embeds as an open subscheme of `(schemeSchubertLocus k b p).subscheme`.** -/
+/-- *The Schubert cell embeds as an open subscheme of
+{lean}`(schemeSchubertLocus k b p).subscheme`.* -/
 instance isOpenImmersion_schubertCellToLocus : IsOpenImmersion (schubertCellToLocus b hp hnk) :=
   isOpenImmersion_chartToLocus (comap_chartι_schemeSchubertLocus b hp hnk)
 
-/-- **Functor-of-points characterization of `schubertCellι`.** A morphism `Spec A ⟶ G(k, M)`
-classifying `N ∈ G(k, A ⊗[R] M; A)` factors through `schubertCellι b hp hnk` if and only if `N`
-lies in the adapted chart and all Schubert rank loci of `p` vanish on `N`. -/
+/-- *Functor-of-points characterization of {name}`schubertCellι`.* A morphism
+$`\operatorname{Spec} A \longrightarrow G(k, M)` classifying $`N \in G(k, A \otimes_R M; A)` factors
+through {lean}`schubertCellι b hp hnk` if and only if {lean}`N` lies in the adapted chart and all
+Schubert rank loci of {lean}`p` vanish on {lean}`N`. -/
 theorem exists_comp_schubertCellι_eq_toSchemeHom_iff {A : Type u} [CommRing A] [Algebra R A]
     (N : G(k, A ⊗[R] M; A)) :
     (∃ f : Spec (.of A) ⟶ Spec (.of (MvPolynomial (Finset.univ.image p).echelonFreeEntries R)),
@@ -292,9 +333,10 @@ theorem exists_comp_schubertCellι_eq_toSchemeHom_iff {A : Type u} [CommRing A] 
     rw [← toSchemeHom_schubertCellHomEquiv b hp hnk g]
     simp [g]
 
-/-- **Field points of `schubertCellι` via `flagPivots`.** Over a field `K`, the morphism
-classifying `N ∈ G(k, K ⊗[R] M; K)` factors through `schubertCellι b hp hnk` if and only if
-`(b.baseChange K).flagPivots N.toSubmodule = Finset.univ.image p`. -/
+/-- *Field points of {name}`schubertCellι` via
+{name (full := Module.Basis.flagPivots)}`flagPivots`.* Over a field {lean}`K`, the morphism
+classifying $`N \in G(k, K \otimes_R M; K)` factors through {lean}`schubertCellι b hp hnk` if and
+only if {lean}`(b.baseChange K).flagPivots N.toSubmodule = Finset.univ.image p`. -/
 theorem exists_comp_schubertCellι_eq_toSchemeHom_iff_flagPivots {K : Type u} [Field K]
     [Algebra R K] (N : G(k, K ⊗[R] M; K)) :
     (∃ f : Spec (.of K) ⟶ Spec (.of (MvPolynomial (Finset.univ.image p).echelonFreeEntries R)),
@@ -303,10 +345,11 @@ theorem exists_comp_schubertCellι_eq_toSchemeHom_iff_flagPivots {K : Type u} [F
   (exists_comp_schubertCellι_eq_toSchemeHom_iff b hp hnk N).trans
     (mem_chart_and_rankLocus_eq_bot_iff_flagPivots b hp hnk N)
 
-/-- **Field points of `schemeSchubertLocus` via `flagPivots`.** Over a field `K` (with `r + k = n`),
-the morphism classifying `N ∈ G(k, K ⊗[R] M; K)` factors through `schemeSchubertLocus k b p` if and
-only if the strictly increasing pivot tuple `p'` of `N.toSubmodule` satisfies `p' ≤ p`
-coordinatewise. -/
+/-- *Field points of {name}`schemeSchubertLocus` via
+{name (full := Module.Basis.flagPivots)}`flagPivots`.* Over a field {lean}`K` (with $`r + k = n`),
+the morphism classifying $`N \in G(k, K \otimes_R M; K)` factors through
+{lean}`schemeSchubertLocus k b p` if and only if the strictly increasing pivot tuple $`p'` of
+{lean}`N.toSubmodule` satisfies $`p' \le p` coordinatewise. -/
 theorem schemeSchubertLocus_le_ker_toSchemeHom_iff_exists_flagPivots (hp : StrictMono p)
     (hnk : r + k = n) {K : Type u} [Field K] [Algebra R K] (N : G(k, K ⊗[R] M; K)) :
     schemeSchubertLocus k b p ≤ (toSchemeHom N).ker ↔
@@ -326,9 +369,9 @@ section Closure
 variable {n r : ℕ} (b : Basis (Fin n) R M) {p : Fin r → Fin n} (hp : StrictMono p)
   (hnk : r + k = n)
 
-/-- Induction on the Bruhat gap `∑ i, (p i - p' i)` using one-step `𝔸¹`-families shows that
-every field-valued point with pivot tuple `p' ≤ p` lands in the Zariski closure of
-`schubertCellι b hp hnk`. -/
+/-- Induction on the Bruhat gap $`\sum_i (p(i) - p'(i))` using one-step $`\mathbb{A}^1`-families
+shows that every field-valued point with pivot tuple $`p' \le p` lands in the Zariski closure of
+{lean}`schubertCellι b hp hnk`. -/
 private theorem range_toSchemeHom_subset_closure_aux :
     ∀ (d : ℕ) {K : Type u} [Field K] [Algebra R K] (N : G(k, K ⊗[R] M; K))
       {p' : Fin r → Fin n}, StrictMono p' → (∀ i, p' i ≤ p i) →
@@ -372,8 +415,8 @@ private theorem range_toSchemeHom_subset_closure_aux :
         rw [← hN₀, toSchemeHom_map, Scheme.Hom.comp_apply]
       exact heq₀ ▸ hspec.mem_closed isClosed_closure (heq_gen ▸ hgen ⟨q_L, rfl⟩)
 
-/-- Every field-valued point of `schemeSchubertLocus k b p` lands in the Zariski closure of the
-Schubert cell `schubertCellι b hp hnk`. -/
+/-- Every field-valued point of {lean}`schemeSchubertLocus k b p` lands in the Zariski closure of
+the Schubert cell {lean}`schubertCellι b hp hnk`. -/
 theorem range_toSchemeHom_subset_closure_range_schubertCellι {K : Type u} [Field K] [Algebra R K]
     (N : G(k, K ⊗[R] M; K)) (hN : schemeSchubertLocus k b p ≤ (toSchemeHom N).ker) :
     Set.range (toSchemeHom N) ⊆ closure (Set.range (schubertCellι b hp hnk)) := by
@@ -381,9 +424,9 @@ theorem range_toSchemeHom_subset_closure_range_schubertCellι {K : Type u} [Fiel
     (schemeSchubertLocus_le_ker_toSchemeHom_iff_exists_flagPivots b hp hnk N).mp hN
   exact range_toSchemeHom_subset_closure_aux b hp hnk _ N hp' hle hpiv rfl
 
-/-- **The Zariski closure of the Schubert cell is the Schubert rank locus.** Over any commutative
-ring `R`, when `r + k = n`, the closure of `Set.range (schubertCellι b hp hnk)` in `G(k, M)` equals
-the underlying closed subset `(schemeSchubertLocus k b p).support`. -/
+/-- *The Zariski closure of the Schubert cell is the Schubert rank locus.* Over any commutative ring
+{lean}`R`, when $`r + k = n`, the closure of {lean}`Set.range (schubertCellι b hp hnk)` in
+$`G(k, M)` equals the underlying closed subset {lean}`(schemeSchubertLocus k b p).support`. -/
 theorem closure_range_schubertCellι :
     closure (Set.range (schubertCellι b hp hnk)) = (schemeSchubertLocus k b p).support := by
   refine Set.Subset.antisymm ?_ fun z hz ↦ ?_
@@ -406,22 +449,22 @@ theorem closure_range_schubertCellι :
           (Z.fromSpecResidueField_apply z₀ default)⟩
     exact range_toSchemeHom_subset_closure_range_schubertCellι b hp hnk N hker hpt
 
-/-- The support of the schematic image of `schubertCellι b hp hnk` equals the support of
-`schemeSchubertLocus k b p`. -/
+/-- The support of the schematic image of {lean}`schubertCellι b hp hnk` equals the support of
+{lean}`schemeSchubertLocus k b p`. -/
 theorem support_ker_schubertCellι :
     (schubertCellι b hp hnk).ker.support = (schemeSchubertLocus k b p).support := by
   ext1
   exact (Scheme.Hom.support_ker (schubertCellι b hp hnk)).trans
     (closure_range_schubertCellι b hp hnk)
 
-/-- **Over any commutative ring `R`, the schematic image of the Schubert cell and the determinantal
-Schubert locus have the same radical.** -/
+/-- *Over any commutative ring {lean}`R`, the schematic image of the Schubert cell and the
+determinantal Schubert locus have the same radical.* -/
 theorem radical_ker_schubertCellι :
     (schubertCellι b hp hnk).ker.radical = (schemeSchubertLocus k b p).radical := by
   rw [← vanishingIdeal_support, ← vanishingIdeal_support, support_ker_schubertCellι]
 
-/-- **When `R` is reduced, the schematic image ideal sheaf of the Schubert cell equals the radical
-of `schemeSchubertLocus k b p`.** -/
+/-- *When {lean}`R` is reduced, the schematic image ideal sheaf of the Schubert cell equals the
+radical of {lean}`schemeSchubertLocus k b p`.* -/
 theorem ker_schubertCellι_eq_radical [_root_.IsReduced R] :
     (schubertCellι b hp hnk).ker = (schemeSchubertLocus k b p).radical := by
   refine le_antisymm ?_ ?_
@@ -431,8 +474,8 @@ theorem ker_schubertCellι_eq_radical [_root_.IsReduced R] :
     exact vanishingIdeal_le_ker_of_range_subset (schubertCellι b hp hnk)
       (subset_closure.trans_eq (closure_range_schubertCellι b hp hnk))
 
-/-- Whenever `PrimeSpectrum R` is irreducible, the support of `schemeSchubertLocus k b p` is
-irreducible. -/
+/-- Whenever {lean}`PrimeSpectrum R` is irreducible, the support of
+{lean}`schemeSchubertLocus k b p` is irreducible. -/
 theorem isIrreducible_support_schemeSchubertLocus [IrreducibleSpace (PrimeSpectrum R)]
     (hp : StrictMono p) (hnk : r + k = n) :
     IsIrreducible ((schemeSchubertLocus k b p).support : Set (scheme R M k)) := by
@@ -449,8 +492,8 @@ theorem isIrreducible_support_schemeSchubertLocus [IrreducibleSpace (PrimeSpectr
   exact ((IrreducibleSpace.isIrreducible_univ _).image _
     (schubertCellι b hp hnk).continuous.continuousOn).closure
 
-/-- Whenever `PrimeSpectrum R` is irreducible, the reduced Schubert subscheme
-`(schemeSchubertLocus k b p).radical.subscheme` is an integral scheme. -/
+/-- Whenever {lean}`PrimeSpectrum R` is irreducible, the reduced Schubert subscheme
+{lean}`(schemeSchubertLocus k b p).radical.subscheme` is an integral scheme. -/
 theorem isIntegral_subscheme_radical_schemeSchubertLocus [IrreducibleSpace (PrimeSpectrum R)]
     (hp : StrictMono p) (hnk : r + k = n) :
     IsIntegral (schemeSchubertLocus k b p).radical.subscheme := by

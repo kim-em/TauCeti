@@ -10,62 +10,70 @@ public import Mathlib.AlgebraicGeometry.Morphisms.Affine
 public import TauCeti.RingTheory.FittingIdeal.Content
 import Mathlib.AlgebraicGeometry.Morphisms.Flat
 import TauCeti.AlgebraicGeometry.Morphisms.Affine.BaseChange
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Weil restriction of a closed subscheme along an affine morphism
 
-Let `g : Y ⟶ S` be affine. Suppose that, on each affine open `U` of `S`, the ring of sections
-`Γ(Y, g⁻¹ U)` is projective over `Γ(S, U)`. For a closed subscheme `Z = V(I) ⊆ Y`, the locus
-on which the base change of `Y` lies in `Z` is a closed subscheme of `S`. Its ideal sheaf is
-`I.weilRestriction g`.
+Let $`g : Y \longrightarrow S` be affine. Suppose that, on each affine open $`U` of $`S`, the ring
+of sections $`\Gamma(Y, g^{-1} U)` is projective over $`\Gamma(S, U)`. For a closed subscheme
+$`Z = V(I) \subseteq Y`, the locus on which the base change of $`Y` lies in $`Z` is a closed
+subscheme of $`S`. Its ideal sheaf is
+{forward}`AlgebraicGeometry.Scheme.IdealSheafData.weilRestriction` of $`I` along $`g`.
 
-For an arbitrary morphism, the same ideal defines the scheme-theoretic closure of the functor.
-The closure after base change lies in the pullback of the original closure. This inclusion can
-be strict: for the empty closed subscheme of the fiber at two in `Spec ℤ`, the generic point
-forces the closure to be all of `Spec ℤ`, while the closure over the fiber itself is empty.
+For an arbitrary morphism, the same ideal defines the scheme-theoretic closure of the functor. The
+closure after base change lies in the pullback of the original closure. This inclusion can be
+strict: for the empty closed subscheme of the fiber at two in $`\operatorname{Spec} \mathbb{Z}`, the
+generic point forces the closure to be all of $`\operatorname{Spec} \mathbb{Z}`, while the closure
+over the fiber itself is empty.
 
-Projective sections alone do not ensure representability. Remove the closed point from the
-spectrum of the regular local ring `R = k[x,y]_(x,y)`. The restriction on sections is an isomorphism
-on every affine open. Only the whole base contains the closed point, where Hartogs' lemma
-applies ([Stacks, Tag 0BCS](https://stacks.math.columbia.edu/tag/0BCS)).
-Every thickening defined by a power of the maximal ideal misses the punctured spectrum, so
-a closed subscheme representing the empty-fiber condition would have ideal in every such power.
-Their intersection is zero, yet the identity of the base has nonempty pullback.
+Projective sections alone do not ensure representability. Remove the closed point from the spectrum
+of the regular local ring $`R = k[x,y]_{x,y}`. The restriction on sections is an isomorphism on
+every affine open. Only the whole base contains the closed point, where Hartogs' lemma applies
+([Stacks, Tag 0BCS](https://stacks.math.columbia.edu/tag/0BCS)). Every thickening defined by a power
+of the maximal ideal misses the punctured spectrum, so a closed subscheme representing the
+empty-fiber condition would have ideal in every such power. Their intersection is zero, yet the
+identity of the base has nonempty pullback.
 
-For affine `g` with projective sections, the ideal over `U` is the content of `I(g⁻¹ U)`. Its
-generators are `φ(x)` for all `Γ(S, U)`-linear functionals `φ` on `Γ(Y, g⁻¹ U)` and all sections
-`x` of the ideal.
-The construction allows arbitrary projective rank. A finite locally free morphism satisfies
-the hypothesis by `AlgebraicGeometry.Scheme.Hom.projective_app`. In this case the construction
-gives the incidence and subgroup loci of Katz and Mazur.
+For affine $`g` with projective sections, the ideal over $`U` is the content of $`I(g^{-1} U)`. Its
+generators are $`\varphi(x)` for all $`\Gamma(S, U)`-linear functionals $`\varphi` on
+$`\Gamma(Y, g^{-1} U)` and all sections $`x` of the ideal. The construction allows arbitrary
+projective rank. A finite locally free morphism satisfies the hypothesis by
+{name (scope := "TauCeti.AlgebraicGeometry.Morphisms.Finite.Basic")}`AlgebraicGeometry.Scheme.Hom.projective_app`.
+In this case the construction gives the incidence and subgroup loci of Katz and Mazur.
 
 ## Main definitions
 
-* `weilRestriction` is the infimum of the kernels of all base maps whose pullback family
-  factors through the given closed subscheme.
-* `IsWeilRestriction` is the universal property of an ideal representing these base maps.
+* {forward (full := AlgebraicGeometry.Scheme.IdealSheafData.weilRestriction)}`weilRestriction` is
+  the infimum of the kernels of all base maps whose pullback family factors through the given closed
+  subscheme.
+* {forward (full := AlgebraicGeometry.Scheme.IdealSheafData.IsWeilRestriction)}`IsWeilRestriction`
+  is the universal property of an ideal representing these base maps.
 
 ## Main results
 
-* `isWeilRestriction_weilRestriction` proves representability for affine morphisms whose
-  sections over affine opens are projective modules.
-* `weilRestriction_ideal` computes the representing ideal on an affine open as the content
-  of the given ideal of sections.
-* `AlgebraicGeometry.Scheme.IdealSheafData.IsWeilRestriction.comap` transports a representing
-  closed subscheme through any base change, using only its universal property.
-* `AlgebraicGeometry.Scheme.IdealSheafData.weilRestriction_le_ker_iff` gives the universal
+* {forward (full := AlgebraicGeometry.Scheme.IdealSheafData.isWeilRestriction_weilRestriction)}`isWeilRestriction_weilRestriction`
+  proves representability for affine morphisms whose sections over affine opens are projective
+  modules.
+* {forward (full := AlgebraicGeometry.Scheme.IdealSheafData.weilRestriction_ideal)}`weilRestriction_ideal`
+  computes the representing ideal on an affine open as the content of the given ideal of sections.
+* {forward}`AlgebraicGeometry.Scheme.IdealSheafData.IsWeilRestriction.comap` transports a
+  representing closed subscheme through any base change, using only its universal property.
+* {forward}`AlgebraicGeometry.Scheme.IdealSheafData.weilRestriction_le_ker_iff` gives the universal
   factorization property after arbitrary base change.
-* `AlgebraicGeometry.Scheme.IdealSheafData.weilRestriction_comap_le_ker_iff` applies it to a
-  family mapping to another scheme.
-* `AlgebraicGeometry.Scheme.IdealSheafData.weilRestriction_comap` identifies the inverse image
-  ideal with the Weil restriction along the base-changed morphism for every base change.
+* {forward}`AlgebraicGeometry.Scheme.IdealSheafData.weilRestriction_comap_le_ker_iff` applies it to
+  a family mapping to another scheme.
+* {forward}`AlgebraicGeometry.Scheme.IdealSheafData.weilRestriction_comap` identifies the inverse
+  image ideal with the Weil restriction along the base-changed morphism for every base change.
 
 ## References
 
-* S. Bosch, W. Lütkebohmert and M. Raynaud, *Néron Models*, §7.6, for Weil restriction.
-* N. M. Katz and B. Mazur, *Arithmetic Moduli of Elliptic Curves*, Annals of Mathematics Studies
+* S. Bosch, W. Lütkebohmert and M. Raynaud, _Néron Models_, §7.6, for Weil restriction.
+* N. M. Katz and B. Mazur, _Arithmetic Moduli of Elliptic Curves_, Annals of Mathematics Studies
   108, §1.6, where closed conditions on finite locally free families cut out the scheme of
-  `A`-structures.
+  $`A`-structures.
 -/
 
 public section
@@ -80,9 +88,10 @@ variable {Y S : Scheme.{u}} (g : Y ⟶ S)
 
 namespace Scheme.IdealSheafData
 
-/-- The ideal of the scheme-theoretic closure of the Weil restriction of `V(I)`. It is the
-intersection of the kernels of the maps `t : T ⟶ S` for which `T ×_S Y ⟶ Y` factors through
-`V(I)`. When this condition is represented by a closed subscheme, this is its defining ideal. -/
+/-- The ideal of the scheme-theoretic closure of the Weil restriction of $`V(I)`. It is the
+intersection of the kernels of the maps $`t : T \longrightarrow S` for which
+$`T \times_S Y \longrightarrow Y` factors through $`V(I)`. When this condition is represented by a
+closed subscheme, this is its defining ideal. -/
 noncomputable def weilRestriction (I : Y.IdealSheafData) : S.IdealSheafData :=
   sInf {J | ∃ (T : Scheme.{u}) (t : T ⟶ S), I ≤ (pullback.snd t g).ker ∧ t.ker = J}
 
@@ -119,10 +128,11 @@ theorem comap_weilRestriction_le (I : Y.IdealSheafData) {T : Scheme.{u}} (t : T 
   apply weilRestriction_le_ker_of_le
   rwa [← pullbackRightPullbackFstIso_hom_snd, Scheme.Hom.ker_comp_of_isIso] at hs
 
-/-- The closed subscheme defined by `J` represents the Weil restriction of `V(I)` along `g`
-when a morphism factors through `V(J)` precisely if its base change factors through `V(I)`. -/
+/-- The closed subscheme defined by {lean}`J` represents the Weil restriction of $`V(I)` along
+{lean}`g` when a morphism factors through $`V(J)` precisely if its base change factors through
+$`V(I)`. -/
 structure IsWeilRestriction (J : S.IdealSheafData) (g : Y ⟶ S) (I : Y.IdealSheafData) : Prop where
-  /-- A test map factors through the base ideal exactly when its pullback kills `I`. -/
+  /-- A test map factors through the base ideal exactly when its pullback kills {lean}`I`. -/
   le_ker_iff {T : Scheme.{u}} (t : T ⟶ S) : J ≤ t.ker ↔ I ≤ (pullback.snd t g).ker
 
 variable {g} in
@@ -186,7 +196,7 @@ theorem weilRestriction_mono : Monotone (weilRestriction g) := by
   rintro _ ⟨T, t, ht, rfl⟩
   exact ⟨T, t, h.trans ht, rfl⟩
 
-/-- The Weil restriction of `Y` itself is `S`. -/
+/-- The Weil restriction of {lean}`Y` itself is {lean}`S`. -/
 @[simp] theorem weilRestriction_bot : (⊥ : Y.IdealSheafData).weilRestriction g = ⊥ :=
   IsWeilRestriction.weilRestriction_eq ⟨fun _ ↦ by simp⟩
 
@@ -194,9 +204,9 @@ variable [IsAffineHom g] (hg : ∀ U : S.affineOpens,
   letI := (g.app U).hom.toAlgebra
   Module.Projective Γ(S, U) Γ(Y, g ⁻¹ᵁ U))
 
-/-- The Weil restriction of the closed subscheme defined by `I` along an affine morphism
+/-- The Weil restriction of the closed subscheme defined by {lean}`I` along an affine morphism
 whose modules of sections on affine opens of the base are projective. Its ideal on an affine
-open `U` is the ideal of coefficients of `I(g⁻¹ U)` in `Γ(S, U)`. -/
+open $`U` is the ideal of coefficients of $`I(g^{-1} U)` in $`\Gamma(S, U)`. -/
 private noncomputable def coefficientIdealSheaf (I : Y.IdealSheafData) : S.IdealSheafData where
   ideal U := letI := (g.app U).hom.toAlgebra
     ((I.ideal ⟨g ⁻¹ᵁ U, U.property.preimage g⟩).restrictScalars Γ(S, U)).minorsIdeal 1
@@ -226,15 +236,16 @@ private noncomputable def coefficientIdealSheaf (I : Y.IdealSheafData) : S.Ideal
       (congrArg (fun J ↦ (Submodule.restrictScalars Γ(S, S.basicOpen f) J).minorsIdeal 1) hI)
 
 /-- On affine opens of the base, the Weil restriction is defined by the content
-(the ideal of `1 × 1` minors) of the inverse-image ideal. -/
+(the ideal of $`1 \times 1` minors) of the inverse-image ideal. -/
 private theorem coefficientIdealSheaf_ideal (I : Y.IdealSheafData) (U : S.affineOpens) :
     (coefficientIdealSheaf g hg I).ideal U = letI := (g.app U).hom.toAlgebra
       ((I.ideal ⟨g ⁻¹ᵁ U, U.property.preimage g⟩).restrictScalars Γ(S, U)).minorsIdeal 1 :=
   (rfl)
 
 variable {g} in
-/-- For affine opens `V ⊆ T` and `U ⊆ S` with `t(V) ⊆ U`, the coefficients of `I(g⁻¹ U)`
-vanish on `V` exactly when the base-changed ideal vanishes on the corresponding pullback open. -/
+/-- For affine opens $`V \subseteq T` and $`U \subseteq S` with $`t(V) \subseteq U`, the
+coefficients of $`I(g^{-1} U)` vanish on {lean}`V` exactly when the base-changed ideal vanishes on
+the corresponding pullback open. -/
 private theorem coefficientIdealSheaf_ideal_le_ker_iff (I : Y.IdealSheafData) {T : Scheme.{u}}
     (t : T ⟶ S) (U : S.affineOpens) (V : T.affineOpens) (hV : V.val ≤ t ⁻¹ᵁ U) :
     (coefficientIdealSheaf g hg I).ideal U ≤ RingHom.ker (t.appLE U V hV).hom ↔
@@ -263,8 +274,8 @@ private theorem coefficientIdealSheaf_ideal_le_ker_iff (I : Y.IdealSheafData) {T
   -- the two sides agree after unfolding `P`
   rfl
 
-/-- A morphism `t : T ⟶ S` whose kernel contains the Weil restriction of `I` kills `I` after base
-change along `g`. -/
+/-- A morphism $`t : T \longrightarrow S` whose kernel contains the Weil restriction of {lean}`I`
+kills {lean}`I` after base change along {lean}`g`. -/
 private theorem le_ker_snd_of_coefficientIdealSheaf_le_ker (I : Y.IdealSheafData) {T : Scheme.{u}}
     (t : T ⟶ S) (h : coefficientIdealSheaf g hg I ≤ t.ker) : I ≤ (pullback.snd t g).ker := by
   refine I.le_ker_of_forall_exists _ fun p ↦ ?_
@@ -283,8 +294,8 @@ private theorem le_ker_snd_of_coefficientIdealSheaf_le_ker (I : Y.IdealSheafData
     (coefficientIdealSheaf_ideal_le_ker_iff hg I t ⟨US, hUS⟩ ⟨UT, hUT⟩ hUTle').1
       ((coefficientIdealSheaf g hg I).ideal_le_ker_appLE h ⟨US, hUS⟩ hUTle')⟩
 
-/-- The converse: if `I` vanishes after base change along `g`, the Weil restriction of `I`
-vanishes on `T`. -/
+/-- The converse: if {lean}`I` vanishes after base change along {lean}`g`, the Weil restriction of
+{lean}`I` vanishes on {lean}`T`. -/
 private theorem coefficientIdealSheaf_le_ker_of_le_ker_snd (I : Y.IdealSheafData) {T : Scheme.{u}}
     (t : T ⟶ S) (h : I ≤ (pullback.snd t g).ker) : coefficientIdealSheaf g hg I ≤ t.ker :=
   (coefficientIdealSheaf g hg I).le_ker_iff t |>.2 fun U UT hUTle _ ha ↦
@@ -309,14 +320,14 @@ theorem weilRestriction_ideal (I : Y.IdealSheafData) (U : S.affineOpens) :
     coefficientIdealSheaf_ideal]
 
 /-- For an affine morphism with projective sections over every affine open of the base, the
-restriction ideal represents the Weil restriction of the closed subscheme `V(I)`. -/
+restriction ideal represents the Weil restriction of the closed subscheme $`V(I)`. -/
 theorem isWeilRestriction_weilRestriction (I : Y.IdealSheafData) :
     (I.weilRestriction g).IsWeilRestriction g I := by
   rw [(isWeilRestriction_coefficientIdealSheaf g hg I).weilRestriction_eq]
   exact isWeilRestriction_coefficientIdealSheaf g hg I
 
-/-- A map `T ⟶ S` factors through the Weil restriction of `V(I)` exactly when
-`T ×_S Y ⟶ Y` factors through `V(I)`. -/
+/-- A map $`T \longrightarrow S` factors through the Weil restriction of $`V(I)` exactly when
+$`T \times_S Y \longrightarrow Y` factors through $`V(I)`. -/
 theorem weilRestriction_le_ker_iff (I : Y.IdealSheafData) {T : Scheme.{u}} (t : T ⟶ S) :
     I.weilRestriction g ≤ t.ker ↔ I ≤ (pullback.snd t g).ker :=
   (isWeilRestriction_weilRestriction g hg I).le_ker_iff t
@@ -330,22 +341,22 @@ theorem weilRestriction_le_ker_iff_of_isPullback (I : Y.IdealSheafData)
   (isWeilRestriction_weilRestriction g hg I).le_ker_iff_of_isPullback h
 
 variable {g} in
-/-- For a family `k : Y ⟶ X`, the Weil restriction of `V(J.comap k)` cuts out the locus
-where the base-changed family factors through the base change of `V(J)`. -/
+/-- For a family $`k : Y \longrightarrow X`, the Weil restriction of $`V`({lean}`J.comap k`) cuts
+out the locus where the base-changed family factors through the base change of $`V(J)`. -/
 theorem weilRestriction_comap_le_ker_iff {X : Scheme.{u}} (J : X.IdealSheafData)
     (k : Y ⟶ X) {S' Y' X' : Scheme.{u}} {f : S' ⟶ S} {g' : Y' ⟶ S'} {gY : Y' ⟶ Y}
     (h : IsPullback g' gY f g) {k' : Y' ⟶ X'} {gX : X' ⟶ X} (w : k' ≫ gX = gY ≫ k) :
     (J.comap k).weilRestriction g ≤ f.ker ↔ J.comap gX ≤ k'.ker :=
   (isWeilRestriction_weilRestriction g hg _).comap_le_ker_iff_of_isPullback h w
 
-/-- Over the closed subscheme of `I.weilRestriction g`, the base change of `Y` lies in the closed
-subscheme `V(I)`: the universal family of the Weil restriction. -/
+/-- Over the closed subscheme of {lean}`I.weilRestriction g`, the base change of {lean}`Y` lies in
+the closed subscheme $`V(I)`: the universal family of the Weil restriction. -/
 theorem le_ker_pullback_snd_subschemeι_weilRestriction (I : Y.IdealSheafData) :
     I ≤ (pullback.snd (I.weilRestriction g).subschemeι g).ker :=
   (isWeilRestriction_weilRestriction g hg I).le_ker_pullback_snd_subschemeι
 
 /-- Weil restriction of a closed subscheme commutes with arbitrary base change. Projectivity
-of sections is needed only for the original morphism `g`. -/
+of sections is needed only for the original morphism {lean}`g`. -/
 theorem weilRestriction_comap (I : Y.IdealSheafData) {T : Scheme.{u}} (t : T ⟶ S) :
     (I.comap (pullback.snd t g)).weilRestriction (pullback.fst t g) =
       (I.weilRestriction g).comap t :=

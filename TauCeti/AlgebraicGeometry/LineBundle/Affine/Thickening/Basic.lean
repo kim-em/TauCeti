@@ -9,6 +9,8 @@ public import TauCeti.AlgebraicGeometry.LineBundle.Affine.Picard
 public import TauCeti.AlgebraicGeometry.Morphisms.Thickening
 import TauCeti.RingTheory.PicardGroup.AdicComplete
 
+set_option doc.verso true
+
 /-!
 # Lifting line bundles on affine thickenings
 

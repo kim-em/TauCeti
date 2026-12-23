@@ -14,6 +14,8 @@ import Mathlib.Topology.JacobsonSpace
 import TauCeti.AlgebraicGeometry.Curves.Normalization
 import TauCeti.AlgebraicGeometry.EffectiveCartierDivisor.TensorProduct
 
+set_option doc.verso true
+
 /-!
 # Intersections with exceptional divisors and strict transforms of point blowups
 
@@ -21,13 +23,13 @@ A regular proper curve embedded in a scheme lifts to its strict transform in the
 at a reduced closed point. Its intersection with the exceptional divisor is the residue
 degree of the point on the curve if the center lies on the curve, and zero otherwise.
 
-For an effective Cartier divisor `D`, its strict transform meets the lifted regular curve
-`C` with intersection number `(D · C) - ord_p(D) [κ(q) : k]`, where `q` is the point of `C`
-above the center `p`. In particular, blowing up a point on a regular effective Cartier curve
-decreases its self-intersection by the residue degree of the point. The ambient scheme need
-not be a scheme over `k`; this includes vertical curves on arithmetic surfaces. These formulas
+For an effective Cartier divisor $`D`, its strict transform meets the lifted regular curve $`C` with
+intersection number $`(D \cdot C) - \operatorname{ord}_p(D) [\kappa(q) : k]`, where $`q` is the
+point of $`C` above the center $`p`. In particular, blowing up a point on a regular effective
+Cartier curve decreases its self-intersection by the residue degree of the point. The ambient scheme
+need not be a scheme over $`k`; this includes vertical curves on arithmetic surfaces. These formulas
 combine the exceptional intersection with the total-transform factorization
-`D* = E^{ord_p(D)} * D′`.
+$`D^* = E^{\operatorname{ord}_p(D)} \cdot D'`.
 
 The exceptional-divisor cases follow from two general facts. The exceptional divisor meets the
 lift of any morphism as the inverse image of the center meets its source, because the exceptional
@@ -35,8 +37,8 @@ ideal restricts along the lift to that inverse image. The reduced divisor of a c
 proper curve has degree the residue degree of the point, because its local ring at the point
 has length one.
 
-The restriction of the exceptional ideal along the lift follows
-[QPainleve, Blowup/Tower/CurveIntersection](https://github.com/q-painleve-lean/QPainleve/blob/fbf24d0498f093cb364f38006b99a5182db89c71/QPainleve/AlgebraicGeometry/Blowup/Tower/CurveIntersection.lean)
+The restriction of the exceptional ideal along the lift follows [QPainleve,
+Blowup/Tower/CurveIntersection](https://github.com/q-painleve-lean/QPainleve/blob/fbf24d0498f093cb364f38006b99a5182db89c71/QPainleve/AlgebraicGeometry/Blowup/Tower/CurveIntersection.lean)
 (Apache-2.0).
 
 The total-transform and intersection formulas follow Q. Liu, *Algebraic Geometry and
@@ -54,8 +56,8 @@ universe u
 
 variable (k : Type u) [Field k] {C X : Scheme.{u}} [C.Over (Spec (.of k))] (i : C ⟶ X)
 
-/-- The exceptional divisor meets the lift of `i` to the blowup exactly as the inverse image of
-the center, an effective Cartier divisor on `C`, meets `C`. -/
+/-- The exceptional divisor meets the lift of {lean}`i` to the blowup exactly as the inverse image
+of the center, an effective Cartier divisor on {lean}`C`, meets {lean}`C`. -/
 theorem intersectionNumber_blowupLift_exceptional_eq_intersectionNumber_id (I : X.IdealSheafData)
     (hi : (I.comap i).IsEffectiveCartier) :
     intersectionNumber k (I.blowupLift i hi)
@@ -79,7 +81,7 @@ theorem intersectionNumber_blowupLift_exceptional_eq_zero_of_comap_eq_top
     mk_toInvertibleSheaf_congr _ (isEffectiveCartier_top C) hi]
   simp
 
-/-- The reduced divisor of a closed point on a proper curve over `k` has degree the residue
+/-- The reduced divisor of a closed point on a proper curve over {lean}`k` has degree the residue
 degree of the point. -/
 theorem intersectionNumber_id_inv_mk_ker_fromSpecResidueField_eq_residueDegree
     [IsProper (C ↘ Spec (.of k))] [RelativeDimensionLE 1 (C ↘ Spec (.of k))]
@@ -127,9 +129,10 @@ theorem intersectionNumber_blowupLift_exceptional_eq_residueDegree (hC : topolog
 
 variable [IsLocallyNoetherian X]
 
-/-- Blowing up a regular closed point on a regular proper curve changes its intersection with
-an effective Cartier divisor `D` by `ord_p(D) [κ(q) : k]`. The strict transform is represented
-by the kernel of the morphism of blowups, and the original curve by its lift. -/
+/-- Blowing up a regular closed point on a regular proper curve changes its intersection with an
+effective Cartier divisor {lean}`D` by $`\operatorname{ord}_p(D) [\kappa(q) : k]`. The strict
+transform is represented by the kernel of the morphism of blowups, and the original curve by its
+lift. -/
 theorem intersectionNumber_blowupLift_ker_blowupMap_eq_sub (hC : topologicalKrullDim C = 1)
     {D : X.IdealSheafData} (hD : D.IsEffectiveCartier)
     (q : C) (hq : IsClosed ({i q} : Set X))

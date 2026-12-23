@@ -10,39 +10,45 @@ public import TauCeti.AlgebraicGeometry.VectorBundle.EulerCharacteristic
 import TauCeti.AlgebraicGeometry.Cohomology.PushforwardAcyclic.Affine
 import Mathlib.CategoryTheory.Monoidal.Preadditive
 import TauCeti.AlgebraicGeometry.Modules.Tensor.Product
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Vector bundles along a finite modification in dimension at most one
 
-Let `f : Y ⟶ X` be a finite scheme-theoretically dominant modification of a Noetherian scheme `X`
-of Krull dimension at most one, for instance the normalization of a curve, and let `E` be a vector
-bundle of constant rank `r` on `X`. Tensoring the conductor sequence
-`0 ⟶ 𝒪_X ⟶ f_* 𝒪_Y ⟶ Q ⟶ 0` with `E` gives the short exact sequence
+Let $`f : Y \longrightarrow X` be a finite scheme-theoretically dominant modification of a
+Noetherian scheme $`X` of Krull dimension at most one, for instance the normalization of a curve,
+and let $`E` be a vector bundle of constant rank $`r` on $`X`. Tensoring the conductor sequence
+$`0 \longrightarrow \mathcal{O}_X \longrightarrow f_* \mathcal{O}_Y \longrightarrow Q \longrightarrow 0`
+with $`E` gives the short exact sequence
 
-`0 ⟶ E ⟶ E ⊗ f_* 𝒪_Y ⟶ E ⊗ Q ⟶ 0`.
+$`0 \longrightarrow E \longrightarrow E \otimes f_* \mathcal{O}_Y \longrightarrow E \otimes Q \longrightarrow 0`.
 
-Its middle term is `f_* (f^* E)` by the projection formula, whose cohomology is that of `f^* E` on
-`Y` because `f` is affine. Its last term is `Q^{⊕r}`, since `Q` is pushed forward from the
-Artinian, hence affine and semilocal, conductor subscheme, on which `E` is trivial
-(`AlgebraicGeometry.Scheme.Hom.tensorPushforwardIsoBiproduct`); so `E ⊗ Q` has no cohomology in
-positive degrees and its Euler characteristic is `r · dim_k Γ(Q, ⊤)`.
+Its middle term is $`f_* (f^* E)` by the projection formula, whose cohomology is that of $`f^* E` on
+$`Y` because $`f` is affine. Its last term is $`Q^{\oplus r}`, since $`Q` is pushed forward from the
+Artinian, hence affine and semilocal, conductor subscheme, on which $`E` is trivial
+({name}`AlgebraicGeometry.Scheme.Hom.tensorPushforwardIsoBiproduct`); so $`E \otimes Q` has no
+cohomology in positive degrees and its Euler characteristic is $`r \cdot \dim_k \Gamma(Q, \top)`.
 
 This extends the comparison of the structure sheaves in
-`TauCeti.AlgebraicGeometry.IdealSheaf.Conductor.Cohomology` to vector bundles. Over a field `k`,
-if `X` is locally of finite type over `k` and `H⁰(Y, f^* E)` and `H¹(Y, f^* E)` are
-finite-dimensional, then `χ(Y, f^* E) = χ(X, E) + r · dim_k Γ(Q, ⊤)` for the Euler characteristics
-truncated at degree `2`, where, as for the structure sheaf, no vanishing of `H²(X, E)` is needed.
-Together with `χ(Y, 𝒪_Y) = χ(X, 𝒪_X) + dim_k Γ(Q, ⊤)` this shows that the degree of a vector
-bundle on a curve is unchanged by pulling back to its normalization.
+{module}`TauCeti.AlgebraicGeometry.IdealSheaf.Conductor.Cohomology` to vector bundles. Over a field
+$`k`, if $`X` is locally of finite type over $`k` and $`H^0(Y, f^* E)` and $`H^1(Y, f^* E)` are
+finite-dimensional, then $`\chi(Y, f^* E) = \chi(X, E) + r \cdot \dim_k \Gamma(Q, \top)` for the
+Euler characteristics truncated at degree $`2`, where, as for the structure sheaf, no vanishing of
+$`H^2(X, E)` is needed. Together with
+$`\chi(Y, \mathcal{O}_Y) = \chi(X, \mathcal{O}_X) + \dim_k \Gamma(Q, \top)` this shows that the
+degree of a vector bundle on a curve is unchanged by pulling back to its normalization.
 
 ## Main results
 
-* `FiniteLocallyFreeSheaf.FixedRank.subsingleton_cohomology_iff_of_two_le_of_isModification`:
-  `Hⁿ(X, E)` vanishes if and only if `Hⁿ(Y, f^* E)` does, for every `n ≥ 2`.
-* `FiniteLocallyFreeSheaf.FixedRank.eulerCharBelow_pullback_eq_add_of_isModification`: over a
-  field `k`, if `X` is locally of finite type over `k` and `H⁰(Y, f^* E)` and `H¹(Y, f^* E)` are
-  finite-dimensional, then `χ(Y, f^* E) = χ(X, E) + r · dim_k Γ(Q, ⊤)` for the Euler
-  characteristics truncated at degree `2`.
+* {forward (full := TauCeti.AlgebraicGeometry.FiniteLocallyFreeSheaf.FixedRank.subsingleton_cohomology_iff_of_two_le_of_isModification)}`FiniteLocallyFreeSheaf.FixedRank.subsingleton_cohomology_iff_of_two_le_of_isModification`:
+  $`H^n(X, E)` vanishes if and only if $`H^n(Y, f^* E)` does, for every $`n \ge 2`.
+* {forward (full := TauCeti.AlgebraicGeometry.FiniteLocallyFreeSheaf.FixedRank.eulerCharBelow_pullback_eq_add_of_isModification)}`FiniteLocallyFreeSheaf.FixedRank.eulerCharBelow_pullback_eq_add_of_isModification`:
+  over a field $`k`, if $`X` is locally of finite type over $`k` and $`H^0(Y, f^* E)` and
+  $`H^1(Y, f^* E)` are finite-dimensional, then
+  $`\chi(Y, f^* E) = \chi(X, E) + r \cdot \dim_k \Gamma(Q, \top)` for the Euler characteristics
+  truncated at degree $`2`.
 
 ## References
 
@@ -64,9 +70,10 @@ namespace TauCeti.AlgebraicGeometry.FiniteLocallyFreeSheaf.FixedRank
 variable {X Y : Scheme.{u}} {r : ℕ} (E : FixedRank X r) [IsNoetherian X]
   (hX : topologicalKrullDim X ≤ 1) (f : Y ⟶ X) [IsFinite f] [IsModification f]
 
-/-- Twisting the conductor-cokernel `Q = coker(𝒪_X ⟶ f_* 𝒪_Y)` by a vector bundle `E` of constant
-rank `r` gives `E ⊗ Q ≅ Q^{⊕r}`, as `Q` is pushed forward from the Artinian conductor
-subscheme. -/
+/-- Twisting the conductor-cokernel
+$`Q = \operatorname{coker}(\mathcal{O}_X \longrightarrow f_* \mathcal{O}_Y)` by a vector bundle
+{lean}`E` of constant rank {lean}`r` gives $`E \otimes Q \cong Q^{\oplus r}`, as $`Q` is pushed
+forward from the Artinian conductor subscheme. -/
 private def tensorCokernelIsoBiproduct :
     E.obj.obj ⊗
         (cokernel (SheafOfModules.unitToPushforwardObjUnit f.toRingCatSheafHom) : X.Modules) ≅
@@ -78,8 +85,9 @@ private def tensorCokernelIsoBiproduct :
     biproduct.mapIso fun _ ↦ f.cokernelUnitToPushforwardIsoPushforward.symm
 
 include hX in
-/-- Twisting the conductor-cokernel `Q = coker(𝒪_X ⟶ f_* 𝒪_Y)` by a vector bundle `E` keeps
-its cohomology zero in positive degrees. -/
+/-- Twisting the conductor-cokernel
+$`Q = \operatorname{coker}(\mathcal{O}_X \longrightarrow f_* \mathcal{O}_Y)` by a vector bundle
+{lean}`E` keeps its cohomology zero in positive degrees. -/
 private theorem subsingleton_cohomology_succ_tensor_cokernel (n : ℕ) :
     Subsingleton (Cohomology (E.obj.obj ⊗
       (cokernel (SheafOfModules.unitToPushforwardObjUnit f.toRingCatSheafHom) : X.Modules))
@@ -96,10 +104,10 @@ private theorem subsingleton_cohomology_succ_tensor_cokernel (n : ℕ) :
 variable [IsSchemeTheoreticallyDominant f]
 
 include hX in
-/-- **Vanishing of `Hⁿ` for `n ≥ 2` descends along a finite modification in dimension at most
-one.** For a finite scheme-theoretically dominant modification `f : Y ⟶ X` of a Noetherian scheme
-of dimension at most one and a vector bundle `E` of constant rank on `X`, `Hⁿ(X, E)` vanishes if
-and only if `Hⁿ(Y, f^* E)` vanishes, for every `n ≥ 2`. -/
+/-- *Vanishing of $`H^n` for $`n \ge 2` descends along a finite modification in dimension at most
+one.* For a finite scheme-theoretically dominant modification $`f : Y \longrightarrow X` of a
+Noetherian scheme of dimension at most one and a vector bundle {lean}`E` of constant rank on
+{lean}`X`, $`H^n(X, E)` vanishes if and only if $`H^n(Y, f^* E)` vanishes, for every $`n \ge 2`. -/
 theorem subsingleton_cohomology_iff_of_two_le_of_isModification (n : ℕ) (hn : 2 ≤ n) :
     Subsingleton (Cohomology E.obj.obj n) ↔
       Subsingleton (Cohomology ((pullback f).obj E).obj.obj n) := by
@@ -128,14 +136,16 @@ variable (k : Type u) [Field k] [X.Over (Spec (.of k))] [Y.Over (Spec (.of k))]
   [LocallyOfFiniteType (X ↘ Spec (.of k))] [f.IsOver (Spec (.of k))]
 
 include hX in
-/-- **Euler characteristic of a vector bundle along a finite modification in dimension at most
-one.** Let `f : Y ⟶ X` be a finite scheme-theoretically dominant modification over a field `k` of
-a Noetherian scheme `X` of dimension at most one, locally of finite type over `k`, and let `E` be
-a vector bundle of constant rank `r` on `X` such that `H⁰(Y, f^* E)` and `H¹(Y, f^* E)` are
-finite-dimensional. Then `χ(Y, f^* E) = χ(X, E) + r · dim_k Γ(Q, ⊤)` for the Euler
-characteristics truncated at degree `2`, where `Q = coker(𝒪_X ⟶ f_* 𝒪_Y)`. No vanishing of
-`H²(X, E)` is assumed. For `E = 𝒪_X` this is
-`AlgebraicGeometry.Scheme.Modules.eulerCharBelow_trivial_eq_add_of_isModification`. -/
+/-- *Euler characteristic of a vector bundle along a finite modification in dimension at most one.*
+Let $`f : Y \longrightarrow X` be a finite scheme-theoretically dominant modification over a field
+{lean}`k` of a Noetherian scheme {lean}`X` of dimension at most one, locally of finite type over
+{lean}`k`, and let {lean}`E` be a vector bundle of constant rank {lean}`r` on {lean}`X` such that
+$`H^0(Y, f^* E)` and $`H^1(Y, f^* E)` are finite-dimensional. Then
+$`\chi(Y, f^* E) = \chi(X, E) + r \cdot \dim_k \Gamma(Q, \top)` for the Euler characteristics
+truncated at degree $`2`, where
+$`Q = \operatorname{coker}(\mathcal{O}_X \longrightarrow f_* \mathcal{O}_Y)`. No vanishing of
+$`H^2(X, E)` is assumed. For $`E = \mathcal{O}_X` this is
+{name}`AlgebraicGeometry.Scheme.Modules.eulerCharBelow_trivial_eq_add_of_isModification`. -/
 theorem eulerCharBelow_pullback_eq_add_of_isModification
     [FiniteDimensional k (Cohomology ((pullback f).obj E).obj.obj 0)]
     [FiniteDimensional k (Cohomology ((pullback f).obj E).obj.obj 1)] :

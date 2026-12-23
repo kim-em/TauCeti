@@ -9,16 +9,21 @@ public import TauCeti.AlgebraicGeometry.LineBundle.Limit.Basic
 import Mathlib.CategoryTheory.Limits.Opposites
 import TauCeti.Algebra.Category.Grp.FilteredColimits
 
+set_option doc.verso true
+
 /-!
 # Picard groups over cofiltered limits of schemes
 
-The Picard group of a cofiltered limit with affine transitions and a quasi-compact
-quasi-separated stage is the filtered colimit of the Picard groups. The comparison
-uses `IsLimit.exists_lineBundleClass_pullback_eq` and
-`IsLimit.exists_lineBundleClass_pullback_eq_pullback_of_limit_eq`. These rely on
-`IsLimit.exists_pullback_obj_iso_of_invertibleSheaf` and
-`IsLimit.exists_lineBundleClass_pullback_eq_pullback` for invertible-module descent
-and equality at a finite stage.
+The Picard group of a cofiltered limit with affine transitions and a quasi-compact quasi-separated
+stage is the filtered colimit of the Picard groups. The comparison uses
+{name (full := CategoryTheory.Limits.IsLimit.exists_lineBundleClass_pullback_eq)}`IsLimit.exists_lineBundleClass_pullback_eq`
+and
+{name (full := CategoryTheory.Limits.IsLimit.exists_lineBundleClass_pullback_eq_pullback_of_limit_eq)}`IsLimit.exists_lineBundleClass_pullback_eq_pullback_of_limit_eq`.
+These rely on
+{name (full := CategoryTheory.Limits.IsLimit.exists_pullback_obj_iso_of_invertibleSheaf)}`IsLimit.exists_pullback_obj_iso_of_invertibleSheaf`
+and
+{name (full := CategoryTheory.Limits.IsLimit.exists_lineBundleClass_pullback_eq_pullback)}`IsLimit.exists_lineBundleClass_pullback_eq_pullback`
+for invertible-module descent and equality at a finite stage.
 
 ## References
 

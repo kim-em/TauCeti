@@ -15,25 +15,28 @@ import TauCeti.AlgebraicGeometry.Morphisms.Separated
 import TauCeti.AlgebraicGeometry.RationalPoint.Image
 import TauCeti.Topology.JacobsonSpace
 
+set_option doc.verso true
+
 /-!
 # Affine covers from finite families of translates
 
-A chart `i : C ⟶ G` and a universally closed parameter map `p : C ⟶ T` define an open
-in `G × T`. At a point of `G × T`, this open requires the entire fibre of
-`id_G × p : G × C ⟶ G × T` to map into `U` under multiplication induced by `i`.
-For a group scheme `G` and a flat chart `C` over the base, this multiplication map is flat.
+A chart $`i : C \longrightarrow G` and a universally closed parameter map $`p : C \longrightarrow T`
+define an open in $`G \times T`. At a point of $`G \times T`, this open requires the entire fibre of
+$`id_G \times p : G \times C \longrightarrow G \times T` to map into $`U` under multiplication
+induced by $`i`. For a group scheme $`G` and a flat chart $`C` over the base, this multiplication
+map is flat.
 
 Over an algebraically closed field, the restriction at a rational parameter is the infimum
 of the translates when the group and the rational fibre are locally of finite type.
 If the parameter map is universally closed, locally quasi-finite and surjective and
-`U` is affine, each restriction is affine when `G` is locally of finite type over the field.
-If both `G` and `T` are locally of finite type over the field and the parameter morphism is
-universally closed and locally quasi-finite, the restrictions cover `G` when the chart has
-irreducible source and dense image and `U` is nonempty.
+$`U` is affine, each restriction is affine when $`G` is locally of finite type over the field.
+If both $`G` and $`T` are locally of finite type over the field and the parameter morphism is
+universally closed and locally quasi-finite, the restrictions cover $`G` when the chart has
+irreducible source and dense image and $`U` is nonempty.
 
 ## References
 
-* J. S. Milne, *Abelian Varieties*, Chapter I, §6, Theorem 6.4, for affine translates in
+* J. S. Milne, _Abelian Varieties_, Chapter I, §6, Theorem 6.4, for affine translates in
   the projectivity argument.
 -/
 
@@ -56,8 +59,8 @@ instance flat_whiskerLeft_comp_mul {S : Scheme.{u}} (G : Over S) {C : Over S}
 
 variable {S : Scheme.{u}} (G : Over S) {C T : Over S}
 
-/-- The open of points of `G × T` whose entire fibre under `id_G × p` maps into `U`
-under the multiplication map induced by `i`. -/
+/-- The open of points of $`G \times T` whose entire fibre under $`id_G \times p` maps into
+{lean}`U` under the multiplication map induced by {lean}`i`. -/
 def translatedFiberSubsetOpen [MonObj G] (i : C ⟶ G) (p : C ⟶ T)
     [UniversallyClosed p.left] (U : G.left.Opens) : (G ⊗ T).left.Opens :=
   (G ◁ p).left.fiberSubsetOpen (((G ◁ i) ≫ μ[G]).left ⁻¹ᵁ U)
@@ -69,8 +72,8 @@ theorem translatedFiberSubsetOpen_def [MonObj G] (i : C ⟶ G) (p : C ⟶ T)
       (G ◁ p).left.fiberSubsetOpen (((G ◁ i) ≫ μ[G]).left ⁻¹ᵁ U) :=
   (rfl)
 
-/-- The translated open excludes the image under `id_G × p` of the points where multiplication
-induced by `i` lands outside `U`. -/
+/-- The translated open excludes the image under $`id_G \times p` of the points where multiplication
+induced by {lean}`i` lands outside {lean}`U`. -/
 @[simp]
 theorem coe_translatedFiberSubsetOpen [MonObj G] (i : C ⟶ G) (p : C ⟶ T)
     [UniversallyClosed p.left] (U : G.left.Opens) :
@@ -78,8 +81,8 @@ theorem coe_translatedFiberSubsetOpen [MonObj G] (i : C ⟶ G) (p : C ⟶ T)
       ((G ◁ p).left '' (((G ◁ i) ≫ μ[G]).left ⁻¹' (U : Set G.left))ᶜ)ᶜ := by
   rw [translatedFiberSubsetOpen_def, Scheme.Hom.coe_fiberSubsetOpen, Scheme.Hom.coe_preimage]
 
-/-- Membership means that the entire fibre of `id_G × p` over the given point maps into
-`U` under multiplication induced by `i`. -/
+/-- Membership means that the entire fibre of $`id_G \times p` over the given point maps into
+{lean}`U` under multiplication induced by {lean}`i`. -/
 @[simp]
 theorem mem_translatedFiberSubsetOpen_iff [MonObj G] (i : C ⟶ G) (p : C ⟶ T)
     [UniversallyClosed p.left] (U : G.left.Opens) (x : (G ⊗ T).left) :
@@ -87,8 +90,8 @@ theorem mem_translatedFiberSubsetOpen_iff [MonObj G] (i : C ⟶ G) (p : C ⟶ T)
       ∀ y : (G ⊗ C).left, (G ◁ p).left y = x → ((G ◁ i) ≫ μ[G]).left y ∈ U := by
   simp only [translatedFiberSubsetOpen_def, Scheme.Hom.mem_fiberSubsetOpen, Scheme.Hom.mem_preimage]
 
-/-- Restriction along the section `a` is the fibre-containment open of `p` for the preimage of
-`U` under `i` followed by left translation by `a`. -/
+/-- Restriction along the section {lean}`a` is the fibre-containment open of {lean}`p` for the
+preimage of {lean}`U` under {lean}`i` followed by left translation by {lean}`a`. -/
 theorem preimage_translatedFiberSubsetOpen_along_section [GrpObj G] (i : C ⟶ G)
     (p : C ⟶ T) [UniversallyClosed p.left] (U : G.left.Opens) (a : 𝟙_ (Over S) ⟶ G) :
     (lift (toUnit T ≫ a) (𝟙 T)).left ⁻¹ᵁ translatedFiberSubsetOpen G i p U =
@@ -136,8 +139,8 @@ private theorem mem_preimage_translatedFiberSubsetOpen_iff_mem_fiberSubsetOpen
 
 variable [IsAlgClosed k]
 
-/-- At a pair of rational points `(a, q)`, membership tests the translates of `a` by every
-rational lift of `q`. -/
+/-- At a pair of rational points $`(a, q)`, membership tests the translates of {lean}`a` by every
+rational lift of {lean}`q`. -/
 theorem mem_translatedFiberSubsetOpen_iff_forall_rationalPoint
     (i : C ⟶ G) (p : C ⟶ T) [UniversallyClosed p.left] (U : G.left.Opens)
     (a : 𝟙_ (Over (Spec (.of k))) ⟶ G) (q : 𝟙_ (Over (Spec (.of k))) ⟶ T)
@@ -170,7 +173,7 @@ theorem mem_preimage_translatedFiberSubsetOpen_iff
     mem_translatedFiberSubsetOpen_iff_forall_rationalPoint i p U a q
 
 /-- Over an algebraically closed field, restriction at a rational parameter is the infimum
-of the translates of `U` indexed by its rational lifts when the group and the rational
+of the translates of {lean}`U` indexed by its rational lifts when the group and the rational
 fibre are locally of finite type. -/
 theorem preimage_translatedFiberSubsetOpen_eq_iInf
     [LocallyOfFiniteType G.hom] (i : C ⟶ G) (p : C ⟶ T)

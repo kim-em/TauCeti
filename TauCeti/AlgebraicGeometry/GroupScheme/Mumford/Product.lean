@@ -8,6 +8,8 @@ module
 public import TauCeti.AlgebraicGeometry.GroupScheme.Mumford.Kernel
 public import TauCeti.CategoryTheory.Monoidal.Cartesian.Mon
 
+set_option doc.verso true
+
 /-!
 # The Mumford kernel on a product
 
@@ -30,7 +32,7 @@ universe u
 
 variable {S : Scheme.{u}} (G H : Over S) [MonObj G] [MonObj H]
 
-/-- For a class in the Mumford kernel on `G ×ₛ H`, the two restrictions, pulled back along
+/-- For a class in the Mumford kernel on $`G \times_S H`, the two restrictions, pulled back along
 the projections, multiply to the class times the pullback of its unit restriction. -/
 theorem pullback_fst_axis_mul_pullback_snd_axis_eq_of_mem_ker_mumfordClass
     {c : LineBundleClass (G ⊗ H).left} (hc : c ∈ (mumfordClass (G ⊗ H)).ker) :

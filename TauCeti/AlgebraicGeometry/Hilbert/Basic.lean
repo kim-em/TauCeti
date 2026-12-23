@@ -13,12 +13,15 @@ public import Mathlib.AlgebraicGeometry.Morphisms.FinitePresentation
 public import Mathlib.CategoryTheory.Subfunctor.Basic
 import Mathlib.AlgebraicGeometry.Limits
 
+set_option doc.verso true
+
 /-!
 # The Hilbert functor of points
 
-The degree-`d` Hilbert functor of `X ⟶ S` parametrizes closed subschemes of `T ×_S X`
-finite locally free of degree `d` over `T`. It is a subfunctor of the native functor of ideal
-sheaves on base changes, so its restrictions use the same pullback of closed subschemes.
+The degree-$`d` Hilbert functor of $`X \longrightarrow S` parametrizes closed subschemes of
+$`T \times_S X` finite locally free of degree $`d` over $`T`. It is a subfunctor of the native
+functor of ideal sheaves on base changes, so its restrictions use the same pullback of closed
+subschemes.
 
 ## References
 
@@ -37,13 +40,13 @@ namespace AlgebraicGeometry.Scheme.IdealSheafData
 
 variable {X S : Scheme.{u}}
 
-/-- The closed subscheme cut out by an ideal sheaf is finite locally free of degree `d`
+/-- The closed subscheme cut out by an ideal sheaf is finite locally free of degree {lean}`d`
 over the base. Finite presentation follows from the constant-rank condition. -/
 def IsFiniteLocallyFreeOfDegree (I : X.IdealSheafData) (f : X ⟶ S) (d : ℕ) : Prop :=
   IsFinite (I.subschemeι ≫ f) ∧ Flat (I.subschemeι ≫ f) ∧
     (I.subschemeι ≫ f).finrank = fun _ ↦ d
 
-/-- The characteristic conditions of a finite locally free closed family of degree `d`. -/
+/-- The characteristic conditions of a finite locally free closed family of degree {lean}`d`. -/
 theorem isFiniteLocallyFreeOfDegree_iff {I : X.IdealSheafData} {f : X ⟶ S} {d : ℕ} :
     I.IsFiniteLocallyFreeOfDegree f d ↔
       IsFinite (I.subschemeι ≫ f) ∧ Flat (I.subschemeι ≫ f) ∧
@@ -207,9 +210,9 @@ open _root_.AlgebraicGeometry
 
 variable {X S : Scheme.{u}} (f : X ⟶ S) (d : ℕ)
 
-/-- The degree-`d` Hilbert functor of points of `X` over `S`, as a subfunctor of ideal sheaves
-on base changes: its points over `T` are the closed subschemes of `T ×_S X` finite locally
-free of degree `d` over `T`. -/
+/-- The degree-{lean}`d` Hilbert functor of points of {lean}`X` over {lean}`S`, as a subfunctor of
+ideal sheaves on base changes: its points over $`T` are the closed subschemes of $`T \times_S X`
+finite locally free of degree {lean}`d` over $`T`. -/
 def hilbertSubfunctor : Subfunctor (baseChangeIdealSheafFunctor f) where
   obj T := {I | I.IsFiniteLocallyFreeOfDegree (pullback.fst T.unop.hom f) d}
   map φ _ hI := hI.comap_of_isPullback (Over.isPullback_pullback_map_left f φ.unop)
@@ -223,8 +226,8 @@ theorem mem_hilbertSubfunctor_obj_iff {T : (Over S)ᵒᵖ}
       I.IsFiniteLocallyFreeOfDegree (pullback.fst T.unop.hom f) d :=
   Iff.rfl
 
-/-- The functor of finite locally free degree-`d` closed subschemes of the base changes of `X`.
-Its values retain their defining ideal sheaf and finite locally free degree condition. -/
+/-- The functor of finite locally free degree-{lean}`d` closed subschemes of the base changes of
+{lean}`X`. Its values retain their defining ideal sheaf and finite locally free degree condition. -/
 abbrev hilbertFunctor : (Over S)ᵒᵖ ⥤ Type u :=
   (hilbertSubfunctor f d).toFunctor
 
@@ -289,7 +292,7 @@ def hilbertFunctorObjEquivOfOverIso {Y Z : Over S} (e : Y ≅ Z) (d : ℕ) (T : 
     (Equiv.subtypeEquivRight (fun _ ↦ (mem_hilbertSubfunctor_obj_iff Z.hom d).symm))
 
 /-- Forward transport pulls the defining ideal back along the pullback comparison
-induced by `e.symm`. -/
+induced by {lean}`e.symm`. -/
 @[simp]
 theorem hilbertFunctorObjEquivOfOverIso_apply_val {Y Z : Over S} (e : Y ≅ Z) (d : ℕ) (T : Over S)
     (I : (hilbertFunctor Y.hom d).obj (Opposite.op T)) :
@@ -301,7 +304,7 @@ theorem hilbertFunctorObjEquivOfOverIso_apply_val {Y Z : Over S} (e : Y ≅ Z) (
   (rfl)
 
 /-- Reverse transport pulls the ideal back along the inverse of the comparison induced by
-`e.symm`. -/
+{lean}`e.symm`. -/
 @[simp]
 theorem hilbertFunctorObjEquivOfOverIso_symm_apply_val {Y Z : Over S}
     (e : Y ≅ Z) (d : ℕ) (T : Over S)

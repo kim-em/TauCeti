@@ -10,6 +10,8 @@ public import TauCeti.AlgebraicGeometry.GroupScheme.TranslatedAffineCover.Chart
 import TauCeti.AlgebraicGeometry.EffectiveCartierDivisor.AffineComplement
 import TauCeti.AlgebraicGeometry.Scheme.GenericPoint.Basic
 
+set_option doc.verso true
+
 /-!
 # Cartier ideals for finite families of translates
 
@@ -22,7 +24,7 @@ complements are affine and cover any smooth integral group scheme.
 
 ## References
 
-* J. S. Milne, *Abelian Varieties*, Chapter I, §6, Theorem 6.4.
+* J. S. Milne, _Abelian Varieties_, Chapter I, §6, Theorem 6.4.
 -/
 
 public noncomputable section
@@ -44,7 +46,7 @@ map. -/
 def translatedNormIdeal : (G ⊗ T).left.IdealSheafData :=
   (I.comap ((G ◁ i) ≫ μ[G]).left).normIdeal (G ◁ p).left
 
-/-- The translated norm ideal is the norm of the pullback of `I` along multiplication by the
+/-- The translated norm ideal is the norm of the pullback of {lean}`I` along multiplication by the
 chart. -/
 theorem translatedNormIdeal_def :
     translatedNormIdeal G i p I = (I.comap ((G ◁ i) ≫ μ[G]).left).normIdeal (G ◁ p).left :=

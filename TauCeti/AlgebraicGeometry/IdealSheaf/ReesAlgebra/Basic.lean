@@ -12,75 +12,100 @@ public import TauCeti.AlgebraicGeometry.Modules.GradedAlgebra.DegreeOne
 public import TauCeti.AlgebraicGeometry.Modules.GradedAlgebra.Sections
 public import TauCeti.AlgebraicGeometry.Modules.Quasicoherent.GradedAlgebra.Basic
 public import TauCeti.RingTheory.ReesAlgebra.Grading
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The Rees algebra of an ideal sheaf
 
-Let `I ⊆ 𝒪_X` be an ideal sheaf on a scheme `X`. Its *Rees algebra* is the graded
-`𝒪_X`-algebra
+Let $`I \subseteq \mathcal{O}_X` be an ideal sheaf on a scheme $`X`. Its _Rees algebra_ is the
+graded $`\mathcal{O}_X`-algebra
 
-`𝒪_X ⊕ I ⊕ I² ⊕ ⋯ = ⨁ₙ Iⁿ`,
+$`\mathcal{O}_X \oplus I \oplus I^2 \oplus \cdots = \bigoplus_n I^n`,
 
-whose degree-`n` component is the ideal sheaf `Iⁿ` and whose multiplication `Iⁱ ⊗ Iʲ ⟶ Iⁱ⁺ʲ`
-multiplies local functions. It is the graded subalgebra of the polynomial algebra `𝒪_X[t]` with
-`Iⁿ tⁿ` in degree `n`. Every ideal sheaf is quasi-coherent
-(`Scheme.IdealSheafData.isQuasicoherent_sheaf`), so the Rees algebra is a graded quasi-coherent
-algebra, and its relative `Proj` over `X` is the blowup of `X` along the closed subscheme `V(I)`.
-Over an affine open `U` its sections in degree `n` are the ideal `I(U)ⁿ`
-(`Scheme.IdealSheafData.range_sheafι_app_pow`).
+whose degree-$`n` component is the ideal sheaf $`I^n` and whose multiplication
+$`I^i \otimes I^j \longrightarrow I^{i+j}` multiplies local functions. It is the graded subalgebra
+of the polynomial algebra $`\mathcal{O}_X[t]` with $`I^n t^n` in degree $`n`. Every ideal sheaf is
+quasi-coherent
+({name (full := AlgebraicGeometry.Scheme.IdealSheafData.isQuasicoherent_sheaf)}`Scheme.IdealSheafData.isQuasicoherent_sheaf`),
+so the Rees algebra is a graded quasi-coherent algebra, and its relative $`\operatorname{Proj}` over
+$`X` is the blowup of $`X` along the closed subscheme $`V(I)`. Over an affine open $`U` its sections
+in degree $`n` are the ideal $`I(U)^n`
+({name (full := AlgebraicGeometry.Scheme.IdealSheafData.range_sheafι_app_pow)}`Scheme.IdealSheafData.range_sheafι_app_pow`).
 
-The homogeneous multiplication is `Scheme.IdealSheafData.sheafMul` for the ideal sheaves `Iⁱ` and
-`Iʲ`, read through `Iⁱ * Iʲ = Iⁱ⁺ʲ`, and the unit is the identification `𝒪_X = I⁰`. Each `Iⁿ`
-includes into `𝒪_X` by a monomorphism, under which the multiplication becomes the multiplication
-`𝒪_X ⊗ 𝒪_X ≅ 𝒪_X` of the structure sheaf (`Scheme.IdealSheafData.reesMul_sheafι`). The graded
-unit, associativity and commutativity laws are therefore those of the commutative monoid `𝒪_X`
-in the symmetric monoidal category of `𝒪_X`-modules.
+The homogeneous multiplication is
+{name (full := AlgebraicGeometry.Scheme.IdealSheafData.sheafMul)}`Scheme.IdealSheafData.sheafMul`
+for the ideal sheaves $`I^i` and $`I^j`, read through $`I^i \cdot I^j = I^{i+j}`, and the unit is
+the identification $`\mathcal{O}_X = I^0`. Each $`I^n` includes into $`\mathcal{O}_X` by a
+monomorphism, under which the multiplication becomes the multiplication
+$`\mathcal{O}_X \otimes \mathcal{O}_X \cong \mathcal{O}_X` of the structure sheaf
+({forward (full := AlgebraicGeometry.Scheme.IdealSheafData.reesMul_sheafι)}`Scheme.IdealSheafData.reesMul_sheafι`).
+The graded unit, associativity and commutativity laws are therefore those of the commutative monoid
+$`\mathcal{O}_X` in the symmetric monoidal category of $`\mathcal{O}_X`-modules.
 
-Over an affine open `U`, the graded ring of sections `⨁ n, Γ(Iⁿ, U)` of the Rees algebra is the
-Rees algebra `Γ(X, U)[I(U)t] ⊆ Γ(X, U)[t]` of the ideal `I(U) ⊆ Γ(X, U)`
-(`Scheme.IdealSheafData.reesAlgebraSectionsEquiv`): reading sections of `Iⁿ` as regular functions,
-a section `x` of `Iⁿ` corresponds to the monomial `x tⁿ`. This identifies the affine charts of the
-relative `Proj` of the Rees algebra with the blowups of affine schemes.
+Over an affine open $`U`, the graded ring of sections $`\bigoplus n, \Gamma(I^n, U)` of the Rees
+algebra is the Rees algebra $`\Gamma(X, U)[I(U)t] \subseteq \Gamma(X, U)[t]` of the ideal
+$`I(U) \subseteq \Gamma(X, U)`
+({forward (full := AlgebraicGeometry.Scheme.IdealSheafData.reesAlgebraSectionsEquiv)}`Scheme.IdealSheafData.reesAlgebraSectionsEquiv`):
+reading sections of $`I^n` as regular functions, a section $`x` of $`I^n` corresponds to the
+monomial $`x t^n`. This identifies the affine charts of the relative $`\operatorname{Proj}` of the
+Rees algebra with the blowups of affine schemes.
 
 ## Main definitions
 
-* `Scheme.IdealSheafData.reesComponent I n`: the homogeneous component `Iⁿ`.
-* `Scheme.IdealSheafData.reesMul I i j`: the multiplication `Iⁱ ⊗ Iʲ ⟶ Iⁱ⁺ʲ`.
-* `Scheme.IdealSheafData.reesOne I`: the unit `𝒪_X ⟶ I⁰`.
-* `Scheme.IdealSheafData.reesAlgebra I`: the Rees algebra `⨁ₙ Iⁿ`, as a graded quasi-coherent
-  `𝒪_X`-algebra.
-* `Scheme.IdealSheafData.reesAlgebraSectionsEquiv I hU`: over an affine open `U`, the isomorphism
-  of `Γ(X, U)`-algebras from `⨁ n, Γ(Iⁿ, U)` to the Rees algebra `Γ(X, U)[I(U)t]`.
+* {forward_lean (ns := AlgebraicGeometry.Scheme.IdealSheafData)}`Scheme.IdealSheafData.reesComponent I n`:
+  the homogeneous component $`I^n`.
+* {forward_lean (ns := AlgebraicGeometry.Scheme.IdealSheafData)}`Scheme.IdealSheafData.reesMul I i j`:
+  the multiplication $`I^i \otimes I^j \longrightarrow I^{i+j}`.
+* {forward_lean (ns := AlgebraicGeometry.Scheme.IdealSheafData)}`Scheme.IdealSheafData.reesOne I`:
+  the unit $`\mathcal{O}_X \longrightarrow I^0`.
+* {forward_lean (ns := AlgebraicGeometry.Scheme.IdealSheafData)}`Scheme.IdealSheafData.reesAlgebra I`:
+  the Rees algebra $`\bigoplus_n I^n`, as a graded quasi-coherent $`\mathcal{O}_X`-algebra.
+* {forward}`AlgebraicGeometry.Scheme.IdealSheafData.reesAlgebraSectionsEquiv` applied to $`I` and
+  $`hU`: over an affine open $`U`, the isomorphism of $`\Gamma(X, U)`-algebras from
+  $`\bigoplus n, \Gamma(I^n, U)` to the Rees algebra $`\Gamma(X, U)[I(U)t]`.
 
 ## Main results
 
-* `Scheme.IdealSheafData.reesMul_sheafι` and `Scheme.IdealSheafData.reesOne_sheafι`: the
-  multiplication and the unit are the restrictions of those of `𝒪_X`.
-* `Scheme.IdealSheafData.reesAlgebra_obj_X`, `Scheme.IdealSheafData.mul_reesAlgebra` and
-  `Scheme.IdealSheafData.one_reesAlgebra`: the homogeneous components, multiplication and unit of
-  the Rees algebra.
-* `Scheme.IdealSheafData.coe_reesAlgebraSectionsEquiv_of` and
-  `Scheme.IdealSheafData.reesAlgebraSectionsEquiv_mem_grade_iff`: the isomorphism
-  `reesAlgebraSectionsEquiv` sends a section `x` of `Iⁿ` to `x tⁿ`, and matches the gradings.
-* `Scheme.IdealSheafData.isGeneratedInDegreeOne_reesAlgebra`: the Rees algebra is generated in
-  degree one.
+* {forward (full := AlgebraicGeometry.Scheme.IdealSheafData.reesMul_sheafι)}`Scheme.IdealSheafData.reesMul_sheafι`
+  and
+  {forward (full := AlgebraicGeometry.Scheme.IdealSheafData.reesOne_sheafι)}`Scheme.IdealSheafData.reesOne_sheafι`:
+  the multiplication and the unit are the restrictions of those of $`\mathcal{O}_X`.
+* {forward (full := AlgebraicGeometry.Scheme.IdealSheafData.reesAlgebra_obj_X)}`Scheme.IdealSheafData.reesAlgebra_obj_X`,
+  {forward (full := AlgebraicGeometry.Scheme.IdealSheafData.mul_reesAlgebra)}`Scheme.IdealSheafData.mul_reesAlgebra`
+  and
+  {forward (full := AlgebraicGeometry.Scheme.IdealSheafData.one_reesAlgebra)}`Scheme.IdealSheafData.one_reesAlgebra`:
+  the homogeneous components, multiplication and unit of the Rees algebra.
+* {forward (full := AlgebraicGeometry.Scheme.IdealSheafData.coe_reesAlgebraSectionsEquiv_of)}`Scheme.IdealSheafData.coe_reesAlgebraSectionsEquiv_of`
+  and
+  {forward (full := AlgebraicGeometry.Scheme.IdealSheafData.reesAlgebraSectionsEquiv_mem_grade_iff)}`Scheme.IdealSheafData.reesAlgebraSectionsEquiv_mem_grade_iff`:
+  the isomorphism
+  {forward (full := AlgebraicGeometry.Scheme.IdealSheafData.reesAlgebraSectionsEquiv)}`reesAlgebraSectionsEquiv`
+  sends a section $`x` of $`I^n` to $`x t^n`, and matches the gradings.
+* {forward (full := AlgebraicGeometry.Scheme.IdealSheafData.isGeneratedInDegreeOne_reesAlgebra)}`Scheme.IdealSheafData.isGeneratedInDegreeOne_reesAlgebra`:
+  the Rees algebra is generated in degree one.
 
 ## Implementation notes
 
-The Rees algebra is built from the named family `Scheme.IdealSheafData.reesComponent I`, not
-from `fun n ↦ (I ^ n).sheaf`. `GradedQuasicoherentAlgebra.ofHomogeneous` states its unit,
-associativity and commutativity laws through the family applied to degrees, and the kernel
-instantiates them without beta-reducing, so with a `fun` it must match each law against
-beta-redexes. Where the monoidal structure of `X.Modules` can be unfolded, as when a non-module
-file or the API documentation asks for the equation lemma of `reesAlgebra`, the kernel unfolds
-that structure instead and does not finish. With the named family, each law is literally the
-hypothesis it discharges.
+The Rees algebra is built from the named family
+{forward_lean (ns := AlgebraicGeometry.Scheme.IdealSheafData)}`Scheme.IdealSheafData.reesComponent I`,
+not from
+{forward_lean (ns := AlgebraicGeometry.Scheme.IdealSheafData)}`fun (n : ℕ) ↦ ((I : AlgebraicGeometry.Scheme.IdealSheafData X) ^ n).sheaf`.
+{name (full := TauCeti.AlgebraicGeometry.GradedQuasicoherentAlgebra.ofHomogeneous)}`GradedQuasicoherentAlgebra.ofHomogeneous`
+states its unit, associativity and commutativity laws through the family applied to degrees, and the
+kernel instantiates them without beta-reducing, so with a {name (full := Lean.Parser.Term.fun)}`fun`
+it must match each law against beta-redexes. Where the monoidal structure of the category
+{name (full := AlgebraicGeometry.Scheme.Modules)}`Scheme.Modules` of $`X`-modules can be unfolded,
+as when a non-module file or the API documentation asks for the equation lemma of
+{name}`reesAlgebra`, the kernel unfolds that structure instead and does not finish. With the named
+family, each law is literally the hypothesis it discharges.
 
 ## References
 
 * [The Stacks Project, Tag 01OF](https://stacks.math.columbia.edu/tag/01OF): the blowing up of a
-  quasi-coherent sheaf of ideals is the relative `Proj` of `⨁ₙ Iⁿ`.
-* R. Hartshorne, *Algebraic Geometry*, Section II.7, *Blowing up*.
+  quasi-coherent sheaf of ideals is the relative $`\operatorname{Proj}` of $`\bigoplus_n I^n`.
+* R. Hartshorne, _Algebraic Geometry_, Section II.7, _Blowing up_.
 -/
 
 public section
@@ -97,34 +122,36 @@ open TauCeti.AlgebraicGeometry
 
 variable {X : Scheme.{u}} (I : X.IdealSheafData)
 
-/-- The homogeneous component `Iⁿ` of the Rees algebra of `I`: the ideal sheaf `Iⁿ`, as an
-`𝒪_X`-module. -/
+/-- The homogeneous component $`I^n` of the Rees algebra of {lean}`I`: the ideal sheaf $`I^n`, as an
+$`\mathcal{O}_X`-module. -/
 abbrev reesComponent (n : ℕ) : X.Modules :=
   (I ^ n).sheaf
 
-/-- Transport along an equality of exponents commutes with the inclusions of the powers of `I`
-into `𝒪_X`. The equality of exponents is a side condition, so that `simp` can apply this to any
-transport between powers of `I`. -/
+/-- Transport along an equality of exponents commutes with the inclusions of the powers of {lean}`I`
+into $`\mathcal{O}_X`. The equality of exponents is a side condition, so that {tactic}`simp` can
+apply this to any transport between powers of {lean}`I`. -/
 @[reassoc]
 private lemma eqToHom_pow_sheafιUnit {m n : ℕ} (h : m = n) (h' : (I ^ m).sheaf = (I ^ n).sheaf) :
     eqToHom h' ≫ (I ^ n).sheafιUnit = (I ^ m).sheafιUnit := by
   subst h
   exact Category.id_comp _
 
-/-- The multiplication `Iⁱ ⊗ Iʲ ⟶ Iⁱ⁺ʲ` of the Rees algebra of `I`: multiplication of local
-functions, through `Iⁱ * Iʲ = Iⁱ⁺ʲ`. -/
+/-- The multiplication $`I^i \otimes I^j \longrightarrow I^{i+j}` of the Rees algebra of {lean}`I`:
+multiplication of local functions, through $`I^i \cdot I^j = I^{i+j}`. -/
 def reesMul (i j : ℕ) : I.reesComponent i ⊗ I.reesComponent j ⟶ I.reesComponent (i + j) :=
   sheafMul (I ^ i) (I ^ j) ≫ eqToHom (congrArg sheaf (pow_add I i j).symm)
 
-/-- The multiplication `Iⁱ ⊗ Iʲ ⟶ Iⁱ⁺ʲ` of the Rees algebra is the multiplication
-`Iⁱ ⊗ Iʲ ⟶ Iⁱ * Iʲ` of ideal sheaves, followed by `Iⁱ * Iʲ = Iⁱ⁺ʲ`. -/
+/-- The multiplication $`I^i \otimes I^j \longrightarrow I^{i+j}` of the Rees algebra is the
+multiplication $`I^i \otimes I^j \longrightarrow I^i \cdot I^j` of ideal sheaves, followed by
+$`I^i \cdot I^j = I^{i+j}`. -/
 lemma reesMul_def (i j : ℕ) :
     I.reesMul i j = sheafMul (I ^ i) (I ^ j) ≫ eqToHom (congrArg sheaf (pow_add I i j).symm) :=
   (rfl)
 
-/-- The multiplication of the Rees algebra, followed by the inclusion `Iⁱ⁺ʲ ⟶ 𝒪_X`, is the
-inclusion `Iⁱ ⊗ Iʲ ⟶ 𝒪_X ⊗ 𝒪_X` followed by the multiplication of `𝒪_X`, with the inclusions read
-as morphisms to the monoidal unit. -/
+/-- The multiplication of the Rees algebra, followed by the inclusion
+$`I^{i+j} \longrightarrow \mathcal{O}_X`, is the inclusion
+$`I^i \otimes I^j \longrightarrow \mathcal{O}_X \otimes \mathcal{O}_X` followed by the
+multiplication of $`\mathcal{O}_X`, with the inclusions read as morphisms to the monoidal unit. -/
 @[reassoc]
 lemma reesMul_sheafιUnit (i j : ℕ) :
     I.reesMul i j ≫ (I ^ (i + j)).sheafιUnit =
@@ -135,8 +162,10 @@ lemma reesMul_sheafιUnit (i j : ℕ) :
         rw [sheafιUnit_def, sheafιUnit_def, sheafιUnit_def]
         exact sheafMul_sheafι (I ^ i) (I ^ j)))
 
-/-- The multiplication of the Rees algebra, followed by the inclusion `Iⁱ⁺ʲ ⟶ 𝒪_X`, is the
-inclusion `Iⁱ ⊗ Iʲ ⟶ 𝒪_X ⊗ 𝒪_X` followed by the multiplication of `𝒪_X`. -/
+/-- The multiplication of the Rees algebra, followed by the inclusion
+$`I^{i+j} \longrightarrow \mathcal{O}_X`, is the inclusion
+$`I^i \otimes I^j \longrightarrow \mathcal{O}_X \otimes \mathcal{O}_X` followed by the
+multiplication of $`\mathcal{O}_X`. -/
 @[reassoc]
 theorem reesMul_sheafι (i j : ℕ) :
     I.reesMul i j ≫ (I ^ (i + j)).sheafι =
@@ -154,19 +183,20 @@ lemma sheafι_app_reesMul_μ_tmul {m n : ℕ} (U : X.Opens) (s : Γ((I ^ m).shea
         (· * · : Γ(X, U) → Γ(X, U) → Γ(X, U)) ((I ^ m).sheafι.app U s) ((I ^ n).sheafι.app U t) :=
   Scheme.app_μ_tmul_eq_mul_of_comp_eq (I.reesMul_sheafι m n) U s t
 
-/-- The unit `𝒪_X ⟶ I⁰` of the Rees algebra of `I`: every regular function is a section of
-`I⁰ = 𝒪_X`. -/
+/-- The unit $`\mathcal{O}_X \longrightarrow I^0` of the Rees algebra of {lean}`I`: every regular
+function is a section of $`I^0 = \mathcal{O}_X`. -/
 def reesOne : 𝟙_ X.Modules ⟶ I.reesComponent 0 :=
   (I ^ 0).sheafLift (𝟙 _) fun U _ ↦ by
     rw [pow_zero, one_eq_top, sections_top]
     trivial
 
-/-- The unit of the Rees algebra, followed by the inclusion `I⁰ ⟶ 𝒪_X`, is the identity. -/
+/-- The unit of the Rees algebra, followed by the inclusion $`I^0 \longrightarrow \mathcal{O}_X`, is
+the identity. -/
 @[simp, reassoc]
 theorem reesOne_sheafι : I.reesOne ≫ (I ^ 0).sheafι = 𝟙 _ :=
   sheafLift_ι _ _ _
 
-/-- `reesOne_sheafι`, stated with the inclusion read as a morphism to the monoidal unit. -/
+/-- {name}`reesOne_sheafι`, stated with the inclusion read as a morphism to the monoidal unit. -/
 @[reassoc]
 lemma reesOne_sheafιUnit : I.reesOne ≫ (I ^ 0).sheafιUnit = 𝟙 _ := by
   rw [sheafιUnit_def]
@@ -211,22 +241,23 @@ private lemma braiding_reesMul (i j : ℕ) :
   -- The remaining identity is the commutativity of the multiplication of `𝒪_X`.
   exact congrArg (_ ≫ ·) (IsCommMonObj.mul_comm (𝟙_ X.Modules))
 
-/-- The Rees algebra `⨁ₙ Iⁿ` of an ideal sheaf `I`, as a graded quasi-coherent `𝒪_X`-algebra.
-Its degree-`n` component is the ideal sheaf `Iⁿ` (`reesAlgebra_obj_X`), its multiplication is
-multiplication of local functions (`mul_reesAlgebra`, `reesMul_sheafι`) and its unit is the
-identification `𝒪_X = I⁰` (`one_reesAlgebra`, `reesOne_sheafι`). -/
+/-- The Rees algebra $`\bigoplus_n I^n` of an ideal sheaf {lean}`I`, as a graded quasi-coherent
+$`\mathcal{O}_X`-algebra. Its degree-$`n` component is the ideal sheaf $`I^n`
+({forward}`reesAlgebra_obj_X`), its multiplication is multiplication of local functions
+({forward}`mul_reesAlgebra`, {name}`reesMul_sheafι`) and its unit is the identification
+$`\mathcal{O}_X = I^0` ({forward}`one_reesAlgebra`, {name}`reesOne_sheafι`). -/
 def reesAlgebra : GradedQuasicoherentAlgebra X :=
   GradedQuasicoherentAlgebra.ofHomogeneous I.reesComponent I.reesOne I.reesMul
     I.reesOne_whiskerRight_reesMul I.whiskerLeft_reesOne_reesMul I.reesMul_assoc
     I.braiding_reesMul
 
-/-- The homogeneous components of the Rees algebra of `I` are the powers `Iⁿ`. -/
+/-- The homogeneous components of the Rees algebra of {lean}`I` are the powers $`I^n`. -/
 @[simp]
 theorem reesAlgebra_obj_X : I.reesAlgebra.obj.X = fun n ↦ (I ^ n).sheaf :=
   GradedQuasicoherentAlgebra.ofHomogeneous_obj_X _ _ _ _ _ _ _
 
-/-- The homogeneous multiplication of the Rees algebra of `I` is `reesMul`, up to the
-identification `reesAlgebra_obj_X` of its components with the powers of `I`. -/
+/-- The homogeneous multiplication of the Rees algebra of {lean}`I` is {name}`reesMul`, up to the
+identification {name}`reesAlgebra_obj_X` of its components with the powers of {lean}`I`. -/
 @[simp]
 theorem mul_reesAlgebra (i j : ℕ) :
     I.reesAlgebra.obj.toMon.mul i j =
@@ -235,15 +266,15 @@ theorem mul_reesAlgebra (i j : ℕ) :
         eqToHom (congrFun I.reesAlgebra_obj_X (i + j)).symm :=
   GradedQuasicoherentAlgebra.mul_ofHomogeneous _ _ _ _ _ _ _ i j
 
-/-- The unit of the Rees algebra of `I` is `reesOne`, up to the identification
-`reesAlgebra_obj_X` of its degree-zero component with `I⁰`. -/
+/-- The unit of the Rees algebra of {lean}`I` is {name}`reesOne`, up to the identification
+{name}`reesAlgebra_obj_X` of its degree-zero component with $`I^0`. -/
 @[simp]
 theorem one_reesAlgebra :
     I.reesAlgebra.obj.toMon.one = I.reesOne ≫ eqToHom (congrFun I.reesAlgebra_obj_X 0).symm :=
   GradedQuasicoherentAlgebra.one_ofHomogeneous _ _ _ _ _ _ _
 
-/-- The unit `𝒪_X ⟶ I⁰` of the Rees algebra is an isomorphism, inverse to the inclusion
-`I⁰ ⟶ 𝒪_X` of the unit ideal sheaf. -/
+/-- The unit $`\mathcal{O}_X \longrightarrow I^0` of the Rees algebra is an isomorphism, inverse to
+the inclusion $`I^0 \longrightarrow \mathcal{O}_X` of the unit ideal sheaf. -/
 instance isIso_reesOne : IsIso I.reesOne := by
   have : IsIso (I ^ 0).sheafι := by
     rw [pow_zero, one_eq_top]
@@ -253,8 +284,8 @@ instance isIso_reesOne : IsIso I.reesOne := by
     infer_instance
   exact IsIso.of_isIso_comp_right _ (I ^ 0).sheafι
 
-/-- The unit `𝒪_X ⟶ I⁰` of the Rees algebra, as a commutative monoid object, is an
-isomorphism. -/
+/-- The unit $`\mathcal{O}_X \longrightarrow I^0` of the Rees algebra, as a commutative monoid
+object, is an isomorphism. -/
 instance isIso_one_reesAlgebra : IsIso I.reesAlgebra.obj.toMon.one := by
   rw [one_reesAlgebra]
   exact (asIso I.reesOne ≪≫ eqToIso (congrFun I.reesAlgebra_obj_X 0).symm).isIso_hom
@@ -263,12 +294,14 @@ instance isIso_one_reesAlgebra : IsIso I.reesAlgebra.obj.toMon.one := by
 
 section Sections
 
-/-- The inclusion `Iⁿ ⟶ 𝒪_X` of the degree-`n` component of the Rees algebra of `I`. -/
+/-- The inclusion $`I^n \longrightarrow \mathcal{O}_X` of the degree-{lean}`n` component of the Rees
+algebra of {lean}`I`. -/
 private def reesι (n : ℕ) : I.reesAlgebra.obj.X n ⟶ 𝟙_ X.Modules :=
   eqToHom (congrFun I.reesAlgebra_obj_X n) ≫ (I ^ n).sheafι
 
-/-- The multiplicativity of the inclusions `Iⁿ ⟶ 𝒪_X`, stated for an arbitrary family `M` of
-modules identified with the powers of `I`, so that the identification can be eliminated. -/
+/-- The multiplicativity of the inclusions $`I^n \longrightarrow \mathcal{O}_X`, stated for an
+arbitrary family {lean}`M` of modules identified with the powers of {lean}`I`, so that the
+identification can be eliminated. -/
 private lemma eqToHom_comp_sheafι_mul {M : ℕ → X.Modules} (hM : M = fun n ↦ (I ^ n).sheaf)
     {i j : ℕ} {mul : M i ⊗ M j ⟶ M (i + j)}
     (hmul : mul = eqToHom (by rw [hM]) ≫ I.reesMul i j ≫ eqToHom (congrFun hM (i + j)).symm) :
@@ -282,14 +315,16 @@ private lemma eqToHom_comp_sheafι_mul {M : ℕ → X.Modules} (hM : M = fun n �
   erw [Category.id_comp, Category.id_comp, Category.id_comp, Category.comp_id]
   exact I.reesMul_sheafι i j
 
-/-- The inclusions of the components of the Rees algebra into `𝒪_X` are multiplicative. -/
+/-- The inclusions of the components of the Rees algebra into $`\mathcal{O}_X` are multiplicative.
+-/
 private lemma reesι_mul (i j : ℕ) :
     I.reesAlgebra.obj.toMon.mul i j ≫ I.reesι (i + j) =
       (I.reesι i ⊗ₘ I.reesι j) ≫ (λ_ (𝟙_ X.Modules)).hom :=
   I.eqToHom_comp_sheafι_mul I.reesAlgebra_obj_X (I.mul_reesAlgebra i j)
 
-/-- The unit law of the inclusion `I⁰ ⟶ 𝒪_X`, stated for an arbitrary family `M` of modules
-identified with the powers of `I`, so that the identification can be eliminated. -/
+/-- The unit law of the inclusion $`I^0 \longrightarrow \mathcal{O}_X`, stated for an arbitrary
+family {lean}`M` of modules identified with the powers of {lean}`I`, so that the identification can
+be eliminated. -/
 private lemma one_comp_eqToHom_comp_sheafι {M : ℕ → X.Modules} (hM : M = fun n ↦ (I ^ n).sheaf)
     {one : 𝟙_ X.Modules ⟶ M 0} (hone : one = I.reesOne ≫ eqToHom (congrFun hM 0).symm) :
     one ≫ eqToHom (congrFun hM 0) ≫ (I ^ 0).sheafι = 𝟙 _ := by
@@ -299,20 +334,20 @@ private lemma one_comp_eqToHom_comp_sheafι {M : ℕ → X.Modules} (hM : M = fu
   erw [Category.id_comp, Category.comp_id]
   exact I.reesOne_sheafι
 
-/-- The inclusion of the degree-zero component of the Rees algebra into `𝒪_X` is a left inverse
-of its unit. -/
+/-- The inclusion of the degree-zero component of the Rees algebra into $`\mathcal{O}_X` is a left
+inverse of its unit. -/
 private lemma reesι_one : I.reesAlgebra.obj.toMon.one ≫ I.reesι 0 = 𝟙 _ :=
   I.one_comp_eqToHom_comp_sheafι I.reesAlgebra_obj_X I.one_reesAlgebra
 
 variable (U : X.Opens)
 
-/-- The inclusion `Iⁿ ⟶ 𝒪_X` on sections over `U`, with values in the regular functions
-`Γ(X, U)`. -/
+/-- The inclusion $`I^n \longrightarrow \mathcal{O}_X` on sections over {lean}`U`, with values in
+the regular functions $`\Gamma(X, U)`. -/
 private def reesSec (n : ℕ) : Γ(I.reesAlgebra.obj.X n, U) →+ Γ(X, U) :=
   ((I.reesι n).app U).hom
 
-/-- The inclusion `Iⁱ⁺ʲ ⟶ 𝒪_X` sends a product of sections of `Iⁱ` and `Iʲ` in the graded ring of
-sections of the Rees algebra to the product of regular functions. -/
+/-- The inclusion $`I^{i+j} \longrightarrow \mathcal{O}_X` sends a product of sections of $`I^i` and
+$`I^j` in the graded ring of sections of the Rees algebra to the product of regular functions. -/
 private lemma reesSec_gMul {i j : ℕ} (x : Γ(I.reesAlgebra.obj.X i, U))
     (y : Γ(I.reesAlgebra.obj.X j, U)) :
     I.reesSec U (i + j) (GradedMonoid.GMul.mul (A := fun n ↦ Γ(I.reesAlgebra.obj.X n, U)) x y) =
@@ -320,8 +355,8 @@ private lemma reesSec_gMul {i j : ℕ} (x : Γ(I.reesAlgebra.obj.X i, U))
   rw [CommMon.sections_gMul_def]
   exact Scheme.app_μ_tmul_eq_mul_of_comp_eq (I.reesι_mul i j) U x y
 
-/-- The inclusion `I⁰ ⟶ 𝒪_X` sends the structure map of the graded ring of sections of the Rees
-algebra to the identity of `Γ(X, U)`. -/
+/-- The inclusion $`I^0 \longrightarrow \mathcal{O}_X` sends the structure map of the graded ring of
+sections of the Rees algebra to the identity of $`\Gamma(X, U)`. -/
 private lemma reesSec_toFun (r : Γ(X, U)) :
     I.reesSec U 0
         (GAlgebra.toFun (R := Γ(X, U)) (A := fun n ↦ Γ(I.reesAlgebra.obj.X n, U)) r) = r := by
@@ -332,20 +367,20 @@ private lemma reesSec_toFun (r : Γ(X, U)) :
   rw [Scheme.Modules.sectionsFunctor_ε]
   rfl
 
-/-- The inclusion `Iⁿ ⟶ 𝒪_X` is injective on sections. -/
+/-- The inclusion $`I^n \longrightarrow \mathcal{O}_X` is injective on sections. -/
 private lemma reesSec_injective (n : ℕ) : Function.Injective (I.reesSec U n) := fun _ _ h ↦
   (ConcreteCategory.bijective_of_isIso
     ((eqToHom (congrFun I.reesAlgebra_obj_X n)).app U)).1 ((I ^ n).sheafι_app_injective U h)
 
-/-- Over an affine open `U`, the sections of `Iⁿ` are the regular functions in `I(U)ⁿ`. -/
+/-- Over an affine open {lean}`U`, the sections of $`I^n` are the regular functions in $`I(U)^n`. -/
 private lemma range_reesSec (U : X.affineOpens) (n : ℕ) :
     Set.range (I.reesSec U n) = ((I.ideal U ^ n : Ideal Γ(X, U)) : Set Γ(X, U)) := by
   rw [← range_sheafι_app_pow]
   exact (ConcreteCategory.bijective_of_isIso
     ((eqToHom (congrFun I.reesAlgebra_obj_X n)).app U)).2.range_comp _
 
-/-- The inclusion `I⁰ ⟶ 𝒪_X` sends the unit of the graded ring of sections of the Rees algebra to
-`1`. -/
+/-- The inclusion $`I^0 \longrightarrow \mathcal{O}_X` sends the unit of the graded ring of sections
+of the Rees algebra to $`1`. -/
 private lemma reesSec_gOne :
     I.reesSec U 0 (GradedMonoid.GOne.one (A := fun n ↦ Γ(I.reesAlgebra.obj.X n, U))) = 1 := by
   have h := I.reesSec_toFun U 1
@@ -360,20 +395,21 @@ section Affine
 
 variable (U : X.Opens)
 
-/-- The ring homomorphism `⨁ n, Γ(Iⁿ, U) →+* Γ(X, U)[t]` sending a section `x` of `Iⁿ` to the
-monomial `x tⁿ`. -/
+/-- The ring homomorphism from $`\bigoplus_n \Gamma(I^n, U)` to $`\Gamma(X, U)[t]` sending a section
+$`x` of $`I^n` to the monomial $`x t^n`. -/
 private def toPolynomial : (⨁ n, Γ(I.reesAlgebra.obj.X n, U)) →+* Γ(X, U)[X] :=
   DirectSum.toSemiring (fun n ↦ (monomial n).toAddMonoidHom.comp (I.reesSec U n))
     ((congrArg (monomial 0) (I.reesSec_gOne U)).trans monomial_zero_one)
     (fun x y ↦ (congrArg (monomial _) (I.reesSec_gMul U x y)).trans
       (monomial_mul_monomial _ _ _ _).symm)
 
-/-- `toPolynomial` sends a section `x` of `Iⁿ` to the monomial `x tⁿ`. -/
+/-- {name}`toPolynomial` sends a section {lean}`x` of $`I^n` to the monomial $`x t^n`. -/
 private lemma toPolynomial_of (n : ℕ) (x : Γ(I.reesAlgebra.obj.X n, U)) :
     I.toPolynomial U (DirectSum.of _ n x) = monomial n (I.reesSec U n x) :=
   DirectSum.toSemiring_of _ _ _ _ _
 
-/-- The coefficient of `tⁿ` in the image under `toPolynomial` is the degree-`n` component. -/
+/-- The coefficient of $`t^n` in the image under {name}`toPolynomial` is the degree-{lean}`n`
+component. -/
 private lemma coeff_toPolynomial (x : ⨁ n, Γ(I.reesAlgebra.obj.X n, U)) (n : ℕ) :
     (I.toPolynomial U x).coeff n = I.reesSec U n (x n) := by
   classical
@@ -384,7 +420,7 @@ private lemma coeff_toPolynomial (x : ⨁ n, Γ(I.reesAlgebra.obj.X n, U)) (n : 
   · rw [h, map_zero]
   · rfl
 
-/-- `toPolynomial` is a homomorphism of `Γ(X, U)`-algebras. -/
+/-- {name}`toPolynomial` is a homomorphism of $`\Gamma(X, U)`-algebras. -/
 private lemma toPolynomial_algebraMap (r : Γ(X, U)) :
     I.toPolynomial U (algebraMap Γ(X, U) _ r) = C r := by
   rw [DirectSum.algebraMap_apply, toPolynomial_of, reesSec_toFun, monomial_zero_left]
@@ -392,14 +428,14 @@ private lemma toPolynomial_algebraMap (r : Γ(X, U)) :
 variable {U} (hU : IsAffineOpen U)
 include hU
 
-/-- Over an affine open, `toPolynomial` takes values in the Rees algebra of `I(U)`. -/
+/-- Over an affine open, {name}`toPolynomial` takes values in the Rees algebra of $`I(U)`. -/
 private lemma toPolynomial_mem (x : ⨁ n, Γ(I.reesAlgebra.obj.X n, U)) :
     I.toPolynomial U x ∈ _root_.reesAlgebra (I.ideal ⟨U, hU⟩) := by
   refine (mem_reesAlgebra_iff _ _).mpr fun n ↦ ?_
   rw [coeff_toPolynomial, ← SetLike.mem_coe, ← range_reesSec I ⟨U, hU⟩]
   exact Set.mem_range_self _
 
-/-- Over an affine open, `toPolynomial` is a bijection onto the Rees algebra of `I(U)`. -/
+/-- Over an affine open, {name}`toPolynomial` is a bijection onto the Rees algebra of $`I(U)`. -/
 private lemma bijective_toPolynomial :
     Function.Bijective fun x ↦ (⟨I.toPolynomial U x, I.toPolynomial_mem hU x⟩ :
       _root_.reesAlgebra (I.ideal ⟨U, hU⟩)) := by
@@ -420,11 +456,11 @@ private lemma bijective_toPolynomial :
     · rfl
     · exact (notMem_support_iff.mp h).symm
 
-/-- **The sections of the Rees algebra over an affine open.** Over an affine open `U` of `X`, the
-graded ring of sections `⨁ n, Γ(Iⁿ, U)` of the Rees algebra of `I` is the Rees algebra
-`Γ(X, U)[I(U)t]` of the ideal `I(U)`: a section `x` of `Iⁿ` corresponds to the monomial `x tⁿ`
-(`coe_reesAlgebraSectionsEquiv_of`), and this isomorphism matches the gradings
-(`reesAlgebraSectionsEquiv_mem_grade_iff`). -/
+/-- *The sections of the Rees algebra over an affine open.* Over an affine open {lean}`U` of
+{name}`X`, the graded ring of sections $`\bigoplus n, \Gamma(I^n, U)` of the Rees algebra of
+{lean}`I` is the Rees algebra $`\Gamma(X, U)[I(U)t]` of the ideal $`I(U)`: a section $`x` of $`I^n`
+corresponds to the monomial $`x t^n` ({forward}`coe_reesAlgebraSectionsEquiv_of`), and this
+isomorphism matches the gradings ({forward}`reesAlgebraSectionsEquiv_mem_grade_iff`). -/
 def reesAlgebraSectionsEquiv :
     (⨁ n, Γ(I.reesAlgebra.obj.X n, U)) ≃ₐ[Γ(X, U)] _root_.reesAlgebra (I.ideal ⟨U, hU⟩) :=
   AlgEquiv.ofBijective
@@ -438,8 +474,9 @@ def reesAlgebraSectionsEquiv :
         exact I.toPolynomial_algebraMap U r }
     (I.bijective_toPolynomial hU)
 
-/-- The isomorphism `reesAlgebraSectionsEquiv` sends a section `x` of `Iⁿ` over `U` to the monomial
-`x tⁿ`, where `x` is read as a regular function through the inclusion `Iⁿ ⟶ 𝒪_X`. -/
+/-- The isomorphism {name}`reesAlgebraSectionsEquiv` sends a section {lean}`x` of $`I^n` over
+{lean}`U` to the monomial $`x t^n`, where {lean}`x` is read as a regular function through the
+inclusion $`I^n \longrightarrow \mathcal{O}_X`. -/
 @[simp]
 theorem coe_reesAlgebraSectionsEquiv_of (n : ℕ) (x : Γ(I.reesAlgebra.obj.X n, U)) :
     (I.reesAlgebraSectionsEquiv hU (DirectSum.of _ n x) : Γ(X, U)[X]) =
@@ -447,8 +484,9 @@ theorem coe_reesAlgebraSectionsEquiv_of (n : ℕ) (x : Γ(I.reesAlgebra.obj.X n,
         ((I ^ n).sheafι.app U ((eqToHom (congrFun I.reesAlgebra_obj_X n)).app U x)) :=
   I.toPolynomial_of U n x
 
-/-- The isomorphism `reesAlgebraSectionsEquiv` matches the grading of `⨁ n, Γ(Iⁿ, U)` by its
-summands with the grading of the Rees algebra `Γ(X, U)[I(U)t]` by the power of `t`. -/
+/-- The isomorphism {name}`reesAlgebraSectionsEquiv` matches the grading of
+$`\bigoplus n, \Gamma(I^n, U)` by its summands with the grading of the Rees algebra
+$`\Gamma(X, U)[I(U)t]` by the power of $`t`. -/
 theorem reesAlgebraSectionsEquiv_mem_grade_iff {n : ℕ} {x : ⨁ n, Γ(I.reesAlgebra.obj.X n, U)} :
     I.reesAlgebraSectionsEquiv hU x ∈ reesAlgebra.grade (I.ideal ⟨U, hU⟩) n ↔
       x ∈ I.reesAlgebra.obj.gradedSectionsGrading U n := by
@@ -466,9 +504,10 @@ theorem reesAlgebraSectionsEquiv_mem_grade_iff {n : ℕ} {x : ⨁ n, Γ(I.reesAl
 
 end Affine
 
-/-- **The Rees algebra is generated in degree one.** Over every affine open `U`, the graded ring of
-sections `⨁ n, Γ(Iⁿ, U)` is generated by `Γ(I, U)`, since it is the Rees algebra `Γ(X, U)[I(U)t]`
-(`reesAlgebraSectionsEquiv`), which is generated by its elements `a t` of degree one. -/
+/-- *The Rees algebra is generated in degree one.* Over every affine open {lean}`U`, the graded ring
+of sections $`\bigoplus n, \Gamma(I^n, U)` is generated by $`\Gamma(I, U)`, since it is the Rees
+algebra $`\Gamma(X, U)[I(U)t]` ({name}`reesAlgebraSectionsEquiv`), which is generated by its
+elements $`a t` of degree one. -/
 theorem isGeneratedInDegreeOne_reesAlgebra : I.reesAlgebra.obj.IsGeneratedInDegreeOne := by
   refine CommMon.isGeneratedInDegreeOne_of_adjoin_eq_top fun U hU ↦ ?_
   let e := I.reesAlgebraSectionsEquiv hU

@@ -10,6 +10,8 @@ public import TauCeti.AlgebraicGeometry.LineBundle.Pullback
 import Mathlib.CategoryTheory.Adjunction.Additive
 import TauCeti.AlgebraicGeometry.VectorBundle.Rank
 
+set_option doc.verso true
+
 /-!
 # Adjuncts of morphisms of line bundles
 

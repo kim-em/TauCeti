@@ -15,6 +15,8 @@ import TauCeti.AlgebraicGeometry.Modules.FittingIdeal.Pushforward
 import TauCeti.AlgebraicGeometry.Modules.Pushforward.Unit
 import TauCeti.RingTheory.FittingIdeal.Projective.Determinant
 
+set_option doc.verso true
+
 /-!
 # The norm ideal of a closed subscheme under a finite morphism
 

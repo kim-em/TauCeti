@@ -14,44 +14,49 @@ import Mathlib.AlgebraicGeometry.Morphisms.Flat
 import TauCeti.Algebra.TensorProduct.CommonOverfield
 import TauCeti.AlgebraicGeometry.Scheme.SpecAlgHom
 import TauCeti.Topology.Irreducible
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Geometric irreducible components over a finite separable extension
 
-Let `X` be a quasi-compact scheme locally of finite type over a field `K`. Its irreducible
+Let $`X` be a quasi-compact scheme locally of finite type over a field $`K`. Its irreducible
 components need not be geometrically irreducible, but they become so after one finite separable
-extension: there is a finite separable `L / K` such that, for every tower of field extensions
-`M / F / L`, taking preimages under `X_M ⟶ X_F` is a bijection between the irreducible components
-of `X_F` and those of `X_M`. This splits and labels the geometric irreducible components of `X`,
-and the splitting persists after enlarging `L`.
+extension: there is a finite separable $`L / K` such that, for every tower of field extensions
+$`M / F / L`, taking preimages under $`X_M \longrightarrow X_F` is a bijection between the
+irreducible components of $`X_F` and those of $`X_M`. This splits and labels the geometric
+irreducible components of $`X`, and the splitting persists after enlarging $`L`.
 
 The argument runs in two steps.
 
-* For an algebraic extension `Ω / K`, the components of `X_Ω` are already distinguished over a
-  finite intermediate field `E`: closure of image under `X_Ω ⟶ X_F` is a bijection on
-  irreducible components for every intermediate field `F ⊇ E`. On a finite affine cover of `X` by
-  charts `Spec A`, this is the finite affine descent
-  `PrimeSpectrum.exists_finiteDimensional_forall_bijOn_closure_image_comap_irreducibleComponents`,
-  since the base changes of `Spec A` are the charts `Spec (F ⊗[K] A)` of `X_F`; the chartwise
-  bijections glue by
-  `AlgebraicGeometry.Scheme.Hom.bijOn_closure_image_irreducibleComponents_iff_of_isPullback`.
-* Take `Ω` to be the separable closure of `K`. Over `Ω` every irreducible component is
+* For an algebraic extension $`\Omega / K`, the components of $`X_{\Omega}` are already
+  distinguished over a finite intermediate field $`E`: closure of image under
+  $`X_{\Omega} \longrightarrow X_F` is a bijection on irreducible components for every intermediate
+  field $`F \supseteq E`. On a finite affine cover of $`X` by charts $`\operatorname{Spec} A`, this
+  is the finite affine descent
+  {name}`PrimeSpectrum.exists_finiteDimensional_forall_bijOn_closure_image_comap_irreducibleComponents`,
+  since the base changes of $`\operatorname{Spec} A` are the charts
+  $`\operatorname{Spec} (F \otimes_{K} A)` of $`X_F`; the chartwise bijections glue by
+  {name}`AlgebraicGeometry.Scheme.Hom.bijOn_closure_image_irreducibleComponents_iff_of_isPullback`.
+* Take $`\Omega` to be the separable closure of $`K`. Over $`\Omega` every irreducible component is
   geometrically irreducible
-  (`TauCeti.AlgebraicGeometry.bijOn_preimage_irreducibleComponents_of_isSepClosed`). For a field
-  `M ⊇ E`, choose a field `N` containing both `M` and `Ω` over `E`; the preimage of a component of
-  `X_E` in `X_N` is a component, because `X_N ⟶ X_E` factors through `X_Ω`, so its preimage in
-  `X_M` is irreducible, and `X_M ⟶ X_E` is surjective.
+  ({name}`TauCeti.AlgebraicGeometry.bijOn_preimage_irreducibleComponents_of_isSepClosed`). For a
+  field $`M \supseteq E`, choose a field $`N` containing both $`M` and $`\Omega` over $`E`; the
+  preimage of a component of $`X_E` in $`X_N` is a component, because $`X_N \longrightarrow X_E`
+  factors through $`X_{\Omega}`, so its preimage in $`X_M` is irreducible, and
+  $`X_M \longrightarrow X_E` is surjective.
 
 ## Main results
 
-* `Scheme.Hom.exists_finiteDimensional_forall_bijOn_closure_image_irreducibleComponents`: the
-  components over an algebraic extension are distinguished over a finite intermediate field.
-* `Scheme.Hom.exists_forall_bijOn_preimage_irreducibleComponents`: the irreducible components
-  become geometrically irreducible over a finite separable extension.
+* {forward (full := AlgebraicGeometry.Scheme.Hom.exists_finiteDimensional_forall_bijOn_closure_image_irreducibleComponents)}`Scheme.Hom.exists_finiteDimensional_forall_bijOn_closure_image_irreducibleComponents`:
+  the components over an algebraic extension are distinguished over a finite intermediate field.
+* {forward (full := AlgebraicGeometry.Scheme.Hom.exists_forall_bijOn_preimage_irreducibleComponents)}`Scheme.Hom.exists_forall_bijOn_preimage_irreducibleComponents`:
+  the irreducible components become geometrically irreducible over a finite separable extension.
 
 ## References
 
-* The Stacks Project, Section 33.8, *Geometrically irreducible schemes*, Lemmas 33.8.15–16.
+* The Stacks Project, Section 33.8, _Geometrically irreducible schemes_, Lemmas 33.8.15–16.
 -/
 
 public section
@@ -63,11 +68,12 @@ universe u
 
 namespace AlgebraicGeometry.Scheme.Hom
 
-/-- **Components over an algebraic extension are distinguished over a finite subextension.**
-Let `f : X ⟶ Spec K` be quasi-compact and locally of finite type, and let `L / K` be algebraic.
-There is a finite intermediate field `E` such that for every intermediate field `F ⊇ E`, every
-base change `X_F` of `X` to `F` and every base change `X_L ⟶ X_F` of `Spec L ⟶ Spec F`, closure
-of image is a bijection from the irreducible components of `X_L` onto those of `X_F`. -/
+/-- *Components over an algebraic extension are distinguished over a finite subextension.* Let
+$`f : X \longrightarrow \operatorname{Spec} K` be quasi-compact and locally of finite type, and let
+$`L / K` be algebraic. There is a finite intermediate field $`E` such that for every intermediate
+field $`F \supseteq E`, every base change $`X_F` of {lean}`X` to $`F` and every base change
+$`X_L \longrightarrow X_F` of $`\operatorname{Spec} L \longrightarrow \operatorname{Spec} F`,
+closure of image is a bijection from the irreducible components of $`X_L` onto those of $`X_F`. -/
 theorem exists_finiteDimensional_forall_bijOn_closure_image_irreducibleComponents
     {K L : Type u} [Field K] [Field L] [Algebra K L] [Algebra.IsAlgebraic K L]
     {X : Scheme.{u}} (f : X ⟶ Spec (.of K)) [QuasiCompact f] [LocallyOfFiniteType f] :
@@ -133,12 +139,14 @@ theorem exists_finiteDimensional_forall_bijOn_closure_image_irreducibleComponent
   exact (g.bijOn_closure_image_irreducibleComponents_iff_of_isPullback 𝒱 hp).mpr
     fun i ↦ hbij F hF i
 
-/-- **The irreducible components become geometrically irreducible over a finite separable
-extension.** Let `f : X ⟶ Spec K` be quasi-compact and locally of finite type. There is a finite
-separable extension `L / K` such that for every further field extension `F / L`, every base
-change `X_F` of `X` to `F`, every field extension `M / F` and every base change
-`h : X_M ⟶ X_F` of `Spec M ⟶ Spec F`, the map `Z ↦ h ⁻¹' Z` is a bijection from the
-irreducible components of `X_F` onto those of `X_M`. -/
+/-- *The irreducible components become geometrically irreducible over a finite separable extension.*
+Let $`f : X \longrightarrow \operatorname{Spec} K` be quasi-compact and locally of finite type.
+There is a finite separable extension $`L / K` such that for every further field extension $`F / L`,
+every base change $`X_F` of {lean}`X` to $`F`, every field extension $`M / F` and every base change
+$`h : X_M \longrightarrow X_F` of $`\operatorname{Spec} M \longrightarrow \operatorname{Spec} F`,
+the map $`Z \mapsto h^{-1}(Z)` is a bijection from the irreducible components of $`X_F` onto those
+of $`X_M`.
+-/
 theorem exists_forall_bijOn_preimage_irreducibleComponents {K : Type u} [Field K]
     {X : Scheme.{u}} (f : X ⟶ Spec (.of K)) [QuasiCompact f] [LocallyOfFiniteType f] :
     ∃ (L : Type u) (_ : Field L) (_ : Algebra K L) (_ : Module.Finite K L)

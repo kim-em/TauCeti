@@ -9,14 +9,17 @@ public import Mathlib.AlgebraicGeometry.IdealSheaf.Subscheme
 public import Mathlib.AlgebraicGeometry.Noetherian
 import Mathlib.AlgebraicGeometry.Morphisms.ClosedImmersion
 
+set_option doc.verso true
+
 /-!
 # Closed subschemes of locally Noetherian schemes
 
-The closed subscheme `V(I)` cut out by ideal sheaf data `I` on a locally Noetherian scheme is
+The closed subscheme $`V(I)` cut out by ideal sheaf data $`I` on a locally Noetherian scheme is
 locally Noetherian, since its inclusion is a closed immersion, hence of finite type
-(`LocallyOfFiniteType.isLocallyNoetherian`). Recording this as an instance lets statements about
-cycles and orders of vanishing on `V(I)`, such as principal cycles of rational functions on the
-reduced closure of a point, be written without a local `have`.
+({name (full := AlgebraicGeometry.LocallyOfFiniteType.isLocallyNoetherian)}`LocallyOfFiniteType.isLocallyNoetherian`).
+Recording this as an instance lets statements about cycles and orders of vanishing on $`V(I)`, such
+as principal cycles of rational functions on the reduced closure of a point, be written without a
+local {tactic}`have`.
 -/
 
 public section

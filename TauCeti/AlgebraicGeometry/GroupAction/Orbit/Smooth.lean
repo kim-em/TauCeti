@@ -15,28 +15,34 @@ import TauCeti.AlgebraicGeometry.GroupAction.Orbit.BaseChange
 import TauCeti.AlgebraicGeometry.Morphisms.Flat.Descent
 import TauCeti.AlgebraicGeometry.Morphisms.Smooth.Locus.Basic
 
+set_option doc.verso true
+
 /-!
 # Smooth orbit schemes
 
 For a geometrically reduced finite-type group scheme acting on a finite-type scheme over any
-field `k` (in particular, for any smooth group over `k` or any reduced group over a perfect
+field $`k` (in particular, for any smooth group over $`k` or any reduced group over a perfect
 field), every locally closed orbit has a smooth scheme model. The model is the locally closed
 scheme image of the actual orbit morphism. The ambient scheme need not be reduced, irreducible or
 separated, and the group need not be connected.
 
-Over an algebraically closed field, reducedness descends from the group to the orbit image, and
-the dense smooth locus of the orbit scheme spreads to the whole model by translations
-(`AlgebraicGeometry.Scheme.Hom.smooth_of_transitive_on_closedPoints`, adapting the proof
-underlying Mathlib's `AlgebraicGeometry.smooth_of_grpObj`, by Andrew Yang); for closed orbits the
-entire scheme-theoretic image is smooth, and every orbit closure contains such a smooth closed
-orbit. Over a general field `k`, extending scalars to `AlgebraicClosure k` identifies the orbit
-scheme with the base change of `orbitScheme` (`isPullback_orbitToBase_baseChange`), and
-smoothness descends along `Spec (AlgebraicClosure k) ⟶ Spec k`. The orbit morphism itself is not
-asserted smooth: in positive characteristic its stabilizer can be nonreduced.
+Over an algebraically closed field, reducedness descends from the group to the orbit image, and the
+dense smooth locus of the orbit scheme spreads to the whole model by translations
+({name}`AlgebraicGeometry.Scheme.Hom.smooth_of_transitive_on_closedPoints`, adapting the proof
+underlying Mathlib's
+{name (scope := "Mathlib.AlgebraicGeometry.Group.Smooth")}`AlgebraicGeometry.smooth_of_grpObj`, by
+Andrew Yang); for closed orbits the entire scheme-theoretic image is smooth, and every orbit closure
+contains such a smooth closed orbit. Over a general field $`k`, extending scalars to
+{name}`AlgebraicClosure` of $`k` identifies the orbit scheme with the base change of
+{forward}`TauCeti.SchemeAction.orbitScheme`
+({name (full := TauCeti.SchemeAction.isPullback_orbitToBase_baseChange)}`isPullback_orbitToBase_baseChange`),
+and smoothness descends along
+$`\operatorname{Spec}(\operatorname{AlgebraicClosure}(k)) \to \operatorname{Spec}(k)`. The orbit
+morphism itself is not asserted smooth: in positive characteristic its stabilizer can be nonreduced.
 
 ## References
 
-* J. S. Milne, *Algebraic Groups* (2017), §§7.c–7.f.
+* J. S. Milne, _Algebraic Groups_ (2017), §§7.c–7.f.
 -/
 
 public section
@@ -91,8 +97,8 @@ theorem smooth_orbitClosureToBase_of_isClosed [IsReduced G.left]
 end AlgClosed
 
 /-- Over any field, every orbit scheme of a geometrically reduced finite-type group is smooth. In
-particular, this applies whenever the group is smooth over `k`, or reduced over a perfect field.
-The stabilizer and orbit morphism need not be smooth. -/
+particular, this applies whenever the group is smooth over {lean}`k`, or reduced over a perfect
+field. The stabilizer and orbit morphism need not be smooth. -/
 instance smooth_orbitToBase {k : Type u} [Field k] (G : Over (Spec (.of k)))
     {X : Over (Spec (.of k))} [GrpObj G] [ModObj G X]
     [LocallyOfFiniteType G.hom] [CompactSpace G.left]

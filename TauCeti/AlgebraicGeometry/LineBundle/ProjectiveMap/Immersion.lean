@@ -11,6 +11,8 @@ import Mathlib.AlgebraicGeometry.Morphisms.ClosedImmersion
 import Mathlib.AlgebraicGeometry.ZariskisMainTheorem
 import TauCeti.CategoryTheory.Thin
 
+set_option doc.verso true
+
 /-!
 # Projective immersions from section ratios
 
@@ -19,7 +21,7 @@ source are recovered by the corresponding coordinate ratios.
 
 ## References
 
-* R. Hartshorne, *Algebraic Geometry*, Chapter II, Proposition 7.2.
+* R. Hartshorne, _Algebraic Geometry_, Chapter II, Proposition 7.2.
 -/
 
 public section

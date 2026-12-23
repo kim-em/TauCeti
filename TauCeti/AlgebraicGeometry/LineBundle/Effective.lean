@@ -9,12 +9,14 @@ public import TauCeti.AlgebraicGeometry.CartierDivisor.Effectivity
 public import TauCeti.AlgebraicGeometry.Noetherian
 public import TauCeti.AlgebraicGeometry.WeilDivisor.Scheme.RiemannRoch.Basic
 
+set_option doc.verso true
+
 /-!
 # Effective representatives of line bundles
 
 On a proper regular integral curve with constant global functions and finite first cohomology
 of its structure sheaf, every line bundle of degree at least the genus is the sheaf of an
-effective Weil divisor, over `k` itself. Neither an algebraically closed ground field nor a
+effective Weil divisor, over $`k` itself. Neither an algebraically closed ground field nor a
 rational point is needed. The representative has the same degree as the line bundle, with
 residue-field degrees included in divisor degree.
 
@@ -22,14 +24,17 @@ This is the effective-representative input to surjectivity of the Abel maps. Div
 file are Weil divisors, or Cartier divisors given by local rational equations; no relative
 closed subscheme or representability assertion is made.
 
-The construction uses `SchemeWeilDivisor.exists_nonempty_iso_sheaf` to pass to divisor sheaves
-and `SchemeWeilDivisor.nonempty_completeLinearSystem_of_genus_le_relativeDegree` for effectivity.
-The Weil–Cartier correspondence then gives an effective Cartier divisor representative.
+The construction uses
+{name (full := TauCeti.AlgebraicGeometry.SchemeWeilDivisor.exists_nonempty_iso_sheaf)}`SchemeWeilDivisor.exists_nonempty_iso_sheaf`
+to pass to divisor sheaves and
+{name (full := TauCeti.AlgebraicGeometry.SchemeWeilDivisor.nonempty_completeLinearSystem_of_genus_le_relativeDegree)}`SchemeWeilDivisor.nonempty_completeLinearSystem_of_genus_le_relativeDegree`
+for effectivity. The Weil–Cartier correspondence then gives an effective Cartier divisor
+representative.
 
 ## References
 
-* R. Hartshorne, *Algebraic Geometry*, II.6.11 and IV.1.3 (Riemann–Roch).
-* J. S. Milne, *Jacobian Varieties*, Section 5 (surjectivity of the Abel maps).
+* R. Hartshorne, _Algebraic Geometry_, II.6.11 and IV.1.3 (Riemann–Roch).
+* J. S. Milne, _Jacobian Varieties_, Section 5 (surjectivity of the Abel maps).
 -/
 
 public section

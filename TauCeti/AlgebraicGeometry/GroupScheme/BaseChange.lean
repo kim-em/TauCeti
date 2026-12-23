@@ -16,47 +16,53 @@ import TauCeti.CategoryTheory.Comma.Over.Pullback
 import TauCeti.CategoryTheory.Monoidal.Cartesian.Over
 
 import TauCeti.AlgebraicGeometry.Cover.Open
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Points of the base change of a group scheme
 
-The base change of a group scheme `G` over `X` along `s : Y ⟶ X` is the pullback functor on the
-over category, lifted to group objects. This file identifies the points of the base change with
-points of `G` over the same test scheme viewed over the old base, through the pullback
+The base change of a group scheme $`G` over $`X` along $`s : Y \longrightarrow X` is the pullback
+functor on the over category, lifted to group objects. This file identifies the points of the base
+change with points of $`G` over the same test scheme viewed over the old base, through the pullback
 adjunction, and shows that this identification is multiplicative. On underlying morphisms, the
-identity, product and inverse of points of the base change project to those of `G`. Base change
-of group schemes preserves finite limits and affineness over the base. Homomorphisms of group
-schemes over `S` that agree after base change to the members of an open cover of `S` are equal.
+identity, product and inverse of points of the base change project to those of $`G`. Base change of
+group schemes preserves finite limits and affineness over the base. Homomorphisms of group schemes
+over $`S` that agree after base change to the members of an open cover of $`S` are equal.
 
 ## Main declarations
 
-* `TauCeti.GroupScheme.baseChangePointMulEquiv`: the multiplicative point-group identification
-  furnished by the pullback adjunction.
-* `TauCeti.GroupScheme.baseChangePointMulEquiv_apply_left`: the identification is
+* {forward}`TauCeti.GroupScheme.baseChangePointMulEquiv`: the multiplicative point-group
+  identification furnished by the pullback adjunction.
+* {forward}`TauCeti.GroupScheme.baseChangePointMulEquiv_apply_left`: the identification is
   postcomposition with the first pullback projection.
-* `TauCeti.GroupScheme.baseChangePointMulEquivOfIso`: combining `baseChangePointMulEquiv` with an
-  over-category isomorphism `Z ≅ (Over.map s).obj T` to identify `T`-points of the base change
-  with `Z`-points of `G`, together with `baseChangePointMulEquivOfIso_apply_left`.
-* `TauCeti.GroupScheme.baseChangeSectionMulEquiv`: the identification on sections over
+* {forward}`TauCeti.GroupScheme.baseChangePointMulEquivOfIso`: combining
+  {forward (full := TauCeti.GroupScheme.baseChangePointMulEquiv)}`baseChangePointMulEquiv` with an
+  over-category isomorphism $`Z \cong \operatorname{Over.map}(s)(T)` to identify $`T`-points
+  of the base change with $`Z`-points of $`G`, together with
+  {forward (full := TauCeti.GroupScheme.baseChangePointMulEquivOfIso_apply_left)}`baseChangePointMulEquivOfIso_apply_left`.
+* {forward}`TauCeti.GroupScheme.baseChangeSectionMulEquiv`: the identification on sections over
   the new base, expressed as points over the base-change morphism.
-* `TauCeti.GroupScheme.pullback_mapGrp_mul_left_fst` (and its `one`/`inv` analogues): the group
-  law of a base change projects to the group law of the original group scheme.
-* `TauCeti.GroupScheme.pullbackMapGrp_preservesFiniteLimits`: base change of group schemes
+* {forward}`TauCeti.GroupScheme.pullback_mapGrp_mul_left_fst` (and its unit/inverse analogues): the
+  group law of a base change projects to the group law of the original group scheme.
+* {forward}`TauCeti.GroupScheme.pullbackMapGrp_preservesFiniteLimits`: base change of group schemes
   preserves finite limits.
-* `TauCeti.GroupScheme.isAffineHom_pullback_mapGrp_obj_X_hom`: base change of group schemes
+* {forward}`TauCeti.GroupScheme.isAffineHom_pullback_mapGrp_obj_X_hom`: base change of group schemes
   preserves affineness over the base.
-* `AlgebraicGeometry.Scheme.OpenCover.grp_hom_ext`: homomorphisms of group schemes are determined
-  by their base changes to the members of an open cover of the base.
+* {forward}`AlgebraicGeometry.Scheme.OpenCover.grp_hom_ext`: homomorphisms of group schemes are
+  determined by their base changes to the members of an open cover of the base.
 
 The naturality lemma in the test scheme is adapted from Axel Delaval, Jie Xu, and Shitan Xu's
-Jacobian library, release `baef7723da528551b7d2f93bd9a9a53303b04dbc`,
-`Jacobian/AlgebraicGeometry/BaseChange/GroupPoints.lean`, declaration
-`AlgebraicGeometry.baseChangeHomMulEquiv_naturality_left`.
+Jacobian library, release baef7723da528551b7d2f93bd9a9a53303b04dbc,
+file Jacobian/AlgebraicGeometry/BaseChange/GroupPoints.lean, declaration
+AlgebraicGeometry.baseChangeHomMulEquiv\_naturality\_left.
 
 ## References
 
-* Mathlib's `Over.mapPullbackAdj` and the cartesian-monoidal structure on `Over.pullback` provide
-  the point identification and its compatibility with multiplication.
+* Mathlib's {name (full := CategoryTheory.Over.mapPullbackAdj)}`Over.mapPullbackAdj` and the
+  cartesian-monoidal structure on {name (full := CategoryTheory.Over.pullback)}`Over.pullback`
+  provide the point identification and its compatibility with multiplication.
 -/
 
 public section
@@ -100,7 +106,7 @@ theorem baseChangePointMulEquiv_symm_apply
     (baseChangePointMulEquiv s G T).symm p =
       (Over.mapPullbackAdj s).homEquiv T G.X p := (rfl)
 
-/-- The underlying morphism of the point of `G` attached to a point of the base change is
+/-- The underlying morphism of the point of {lean}`G` attached to a point of the base change is
 postcomposition with the first pullback projection. -/
 theorem baseChangePointMulEquiv_apply_left
     (s : Y ⟶ X) (G : Grp (Over X)) (T : Over Y)
@@ -108,14 +114,15 @@ theorem baseChangePointMulEquiv_apply_left
     (baseChangePointMulEquiv s G T p).left = p.left ≫ Limits.pullback.fst G.X.hom s :=
   Over.mapPullbackAdj_homEquiv_symm_left s G.X T p
 
-/-- Combining `baseChangePointMulEquiv` with an isomorphism `e : Z ≅ (Over.map s).obj T` in
-`Over X` identifies `T`-points of the base change of `G` with `Z`-points of `G`. -/
+/-- Combining {name}`baseChangePointMulEquiv` with an isomorphism {lean}`e : Z ≅ (Over.map s).obj T`
+in {lean}`Over X` identifies {lean}`T`-points of the base change of {lean}`G` with {lean}`Z`-points
+of {lean}`G`. -/
 noncomputable def baseChangePointMulEquivOfIso (s : Y ⟶ X) (G : Grp (Over X))
     {T : Over Y} {Z : Over X} (e : Z ≅ (Over.map s).obj T) :
     (T ⟶ ((Over.pullback s).mapGrp.obj G).X) ≃* (Z ⟶ G.X) :=
   (baseChangePointMulEquiv s G T).trans (((yonedaGrpObj G.X).mapIso e.op).groupIsoToMulEquiv)
 
-/-- The isomorphism-adjusted point equivalence precomposes with `e.hom` and postcomposes with
+/-- The isomorphism-adjusted point equivalence precomposes with {lean}`e.hom` and postcomposes with
 the first pullback projection. -/
 @[simp]
 theorem baseChangePointMulEquivOfIso_apply_left (s : Y ⟶ X) (G : Grp (Over X))
@@ -204,7 +211,8 @@ noncomputable instance pullbackMapGrp_preservesFiniteLimits (s : Y ⟶ X) :
   have : Limits.ReflectsFiniteLimits (Grp.forget (Over Y)) := ⟨fun _ _ _ ↦ inferInstance⟩
   Limits.preservesFiniteLimits_of_reflects_of_preserves _ (Grp.forget (Over Y))
 
-/-- The base change of a group scheme affine over `X` is affine over the new base `Y`. -/
+/-- The base change of a group scheme affine over {lean}`X` is affine over the new base {lean}`Y`.
+-/
 instance isAffineHom_pullback_mapGrp_obj_X_hom (s : Y ⟶ X) (G : Grp (Over X))
     [IsAffineHom G.X.hom] : IsAffineHom ((Over.pullback s).mapGrp.obj G).X.hom :=
   inferInstanceAs (IsAffineHom ((Over.pullback s).obj G.X).hom)
@@ -213,8 +221,8 @@ end TauCeti.GroupScheme
 
 namespace AlgebraicGeometry.Scheme.OpenCover
 
-/-- Homomorphisms of group schemes over `S` that agree after base change to the members of an open
-cover `𝒰` of `S` are equal. -/
+/-- Homomorphisms of group schemes over {lean}`S` that agree after base change to the members of an
+open cover {lean}`𝒰` of {lean}`S` are equal. -/
 theorem grp_hom_ext {S : Scheme.{u}} (𝒰 : S.OpenCover.{v}) {G H : Grp (Over S)} {a b : G ⟶ H}
     (h : ∀ i, (Over.pullback (𝒰.f i)).mapGrp.map a = (Over.pullback (𝒰.f i)).mapGrp.map b) :
     a = b := by

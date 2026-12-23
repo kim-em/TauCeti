@@ -11,6 +11,8 @@ import TauCeti.AlgebraicGeometry.GroupScheme.Etale
 import TauCeti.AlgebraicGeometry.GroupScheme.Multiplication.Etale
 import TauCeti.AlgebraicGeometry.AffineScheme.Basic
 
+set_option doc.verso true
+
 /-!
 # The torsion of a smooth commutative group scheme at an invertible index
 
@@ -18,7 +20,7 @@ The torsion kernel is étale over the base whenever the index is invertible.
 
 ## References
 
-* J. S. Milne, *Abelian Varieties* (2022), §8, Theorem 8.2, for the abelian variety statement.
+* J. S. Milne, _Abelian Varieties_ (2022), §8, Theorem 8.2, for the abelian variety statement.
 -/
 
 public section

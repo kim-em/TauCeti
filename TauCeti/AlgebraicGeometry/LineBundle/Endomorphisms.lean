@@ -7,53 +7,63 @@ module
 
 public import TauCeti.AlgebraicGeometry.LineBundle.Basic
 public import TauCeti.AlgebraicGeometry.Modules.GlobalSections
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Endomorphisms and automorphisms of an invertible sheaf
 
-Let `M` be an invertible sheaf on a scheme `X`. Every endomorphism of `M` is multiplication by a
-unique global function: the ring homomorphism `Γ(X, 𝒪_X) →+* End M` sending a global function to
-the scalar multiplication it induces on sections
-(`AlgebraicGeometry.Scheme.Modules.globalSectionsAction`) is bijective. Consequently the
-automorphism group of `M` is the unit group `Γ(X, 𝒪_X)ˣ` of the global functions.
+Let $`M` be an invertible sheaf on a scheme $`X`. Every endomorphism of $`M` is multiplication by a
+unique global function: the ring homomorphism
+$`\Gamma(X, \mathcal{O}_X) \to_{+*} \operatorname{End}(M)` sending a global function to the
+scalar multiplication it induces on sections
+({name}`AlgebraicGeometry.Scheme.Modules.globalSectionsAction`) is bijective. Consequently the
+automorphism group of $`M` is the unit group $`\Gamma(X, \mathcal{O}_X)^x` of the global functions.
 
-The proof is local. Over an open `V` carrying a rank-one trivialization `t` of `M`, an
-endomorphism `φ` acts on the basis section `e_t` by a regular function `r_t`, its *trivialization
-scalar*, and then acts as multiplication by the restriction of `r_t` on the sections of `M` over
-every open subset of `V`. The scalars attached to two trivializations agree on the intersection of
-their domains, so they glue to a global function `r` with `φ = r • 𝟙`. Uniqueness is the fact
-that a global function is determined by its restrictions to a cover and is read off from its
-action on a basis section.
+The proof is local. Over an open $`V` carrying a rank-one trivialization $`t` of $`M`, an
+endomorphism $`\varphi` acts on the basis section $`e_t` by a regular function $`r_t`, its
+*trivialization scalar*, and then acts as multiplication by the restriction of $`r_t` on the
+sections of $`M` over every open subset of $`V`. The scalars attached to two trivializations agree
+on the intersection of their domains, so they glue to a global function $`r` with
+$`\varphi = r \cdot 𝟙`. Uniqueness is the fact that a global function is determined by its
+restrictions to a cover and is read off from its action on a basis section.
 
 The bijection is the statement that a line bundle has no automorphisms other than the global units.
-It is the input for rigidifying line bundles along a section `x₀ : S → X` of `f : X → S`: a
-trivialization along `x₀` fixes the pullback to `S` of every automorphism, so no nontrivial
-automorphism survives once the restriction `Γ(X, 𝒪_X)ˣ → Γ(S, 𝒪_S)ˣ` along `x₀` is injective, for
-instance when `f_* 𝒪_X = 𝒪_S`. Without that injectivity the units in the kernel of the restriction
-still act on the rigidified bundle.
+It is the input for rigidifying line bundles along a section $`x_0 : S \to X` of $`f : X \to S`: a
+trivialization along $`x_0` fixes the pullback to $`S` of every automorphism, so no nontrivial
+automorphism survives once the restriction
+$`\Gamma(X, \mathcal{O}_X)^x \to \Gamma(S, \mathcal{O}_S)^x` along $`x_0` is injective, for instance
+when $`f_* \mathcal{O}_X = \mathcal{O}_S`. Without that injectivity the units in the kernel of the
+restriction still act on the rigidified bundle.
 
 ## Main declarations
 
-* `Scheme.Modules.Hom.trivializationScalar`: the regular function by which an endomorphism acts on
-  the basis section of a rank-one trivialization, with
-  `Scheme.Modules.Hom.app_eq_trivializationScalar_smul` describing the action on all sections over
-  open subsets of the trivializing open, and
-  `Scheme.Modules.Hom.map_trivializationScalar_eq` comparing two trivializations on their common
-  domain;
-* `Scheme.Modules.globalSectionsAction_bijective`: for an invertible sheaf, the action of global
-  functions on the sheaf is a bijection onto its endomorphisms, and
-  `Scheme.Modules.globalSectionsSmul_injective` records that distinct global functions give
-  distinct multiplication maps;
-* `Scheme.Modules.existsUnique_eq_inv_comp_globalSectionsSmul_comp_hom`: through trivializations,
-  every morphism between trivial sheaves is multiplication by a unique global function;
-* `Scheme.Modules.globalSectionsActionRingEquiv`: the ring isomorphism `Γ(X, 𝒪_X) ≃+* End M`;
-* `Scheme.Modules.unitsGlobalSectionsMulEquivAut`: the group isomorphism `Γ(X, 𝒪_X)ˣ ≃* Aut M`.
+* {forward (full := AlgebraicGeometry.Scheme.Modules.Hom.trivializationScalar)}`Scheme.Modules.Hom.trivializationScalar`:
+  the regular function by which an endomorphism acts on the basis section of a rank-one
+  trivialization, with
+  {forward (full := AlgebraicGeometry.Scheme.Modules.Hom.app_eq_trivializationScalar_smul)}`Scheme.Modules.Hom.app_eq_trivializationScalar_smul`
+  describing the action on all sections over open subsets of the trivializing open, and
+  {forward (full := AlgebraicGeometry.Scheme.Modules.Hom.map_trivializationScalar_eq)}`Scheme.Modules.Hom.map_trivializationScalar_eq`
+  comparing two trivializations on their common domain;
+* {forward (full := AlgebraicGeometry.Scheme.Modules.globalSectionsAction_bijective)}`Scheme.Modules.globalSectionsAction_bijective`:
+  for an invertible sheaf, the action of global functions on the sheaf is a bijection onto its
+  endomorphisms, and
+  {forward (full := AlgebraicGeometry.Scheme.Modules.globalSectionsSmul_injective)}`Scheme.Modules.globalSectionsSmul_injective`
+  records that distinct global functions give distinct multiplication maps;
+* {forward (full := AlgebraicGeometry.Scheme.Modules.existsUnique_eq_inv_comp_globalSectionsSmul_comp_hom)}`Scheme.Modules.existsUnique_eq_inv_comp_globalSectionsSmul_comp_hom`:
+  through trivializations, every morphism between trivial sheaves is multiplication by a unique
+  global function;
+* {forward (full := AlgebraicGeometry.Scheme.Modules.globalSectionsActionRingEquiv)}`Scheme.Modules.globalSectionsActionRingEquiv`:
+  the ring isomorphism $`\Gamma(X, \mathcal{O}_X) \simeq_{+*} \operatorname{End}(M)`;
+* {forward (full := AlgebraicGeometry.Scheme.Modules.unitsGlobalSectionsMulEquivAut)}`Scheme.Modules.unitsGlobalSectionsMulEquivAut`:
+  the group isomorphism $`\Gamma(X, \mathcal{O}_X)^\times \simeq_{*} \operatorname{Aut}(M)`.
 
 ## References
 
-* R. Hartshorne, *Algebraic Geometry*, Chapter II, Section 5 and Exercise II.5.1(d)
-  (`𝓗om(ℒ, ℒ) ≅ 𝒪_X` for an invertible sheaf).
-* S. Bosch, W. Lütkebohmert, M. Raynaud, *Néron Models*, Section 8.1.
+* R. Hartshorne, _Algebraic Geometry_, Chapter II, Section 5 and Exercise II.5.1(d)
+  ($`\mathcal{H}om(\mathcal{L}, \mathcal{L}) \cong \mathcal{O}_X` for an invertible sheaf).
+* S. Bosch, W. Lütkebohmert, M. Raynaud, _Néron Models_, Section 8.1.
 -/
 
 public section
@@ -72,13 +82,13 @@ section TrivializationScalar
 
 variable {V : X.Opens} (t : SheafOfModules.free (R := X.ringCatSheaf.over V) PUnit ≅ M.over V)
 
-/-- The regular function on `V` by which an endomorphism `φ` of `M` acts on the basis section of
-a rank-one trivialization `t` of `M` over `V`: the coordinate of `φ` applied to that basis
-section. -/
+/-- The regular function on {lean}`V` by which an endomorphism {lean}`φ` of {lean}`M` acts on the
+basis section of a rank-one trivialization {lean}`t` of {lean}`M` over {lean}`V`: the coordinate of
+{lean}`φ` applied to that basis section. -/
 def Hom.trivializationScalar (φ : M ⟶ M) : Γ(X, V) :=
   trivializationCoordinate M t (𝟙 V) (φ.app V (trivializationGenerator M t))
 
-/-- An endomorphism of `M` multiplies the basis section of a rank-one trivialization by its
+/-- An endomorphism of {lean}`M` multiplies the basis section of a rank-one trivialization by its
 trivialization scalar. -/
 @[simp]
 theorem Hom.app_trivializationGenerator (φ : M ⟶ M) :
@@ -88,8 +98,9 @@ theorem Hom.app_trivializationGenerator (φ : M ⟶ M) :
     (φ.app V (trivializationGenerator M t))
   rwa [op_id, M.presheaf.map_id, ConcreteCategory.id_apply] at h
 
-/-- On every open subset `W` of the domain `V` of a rank-one trivialization, an endomorphism of
-`M` acts on sections as multiplication by the restriction of its trivialization scalar. -/
+/-- On every open subset {lean}`W` of the domain {lean}`V` of a rank-one trivialization, an
+endomorphism of {lean}`M` acts on sections as multiplication by the restriction of its
+trivialization scalar. -/
 theorem Hom.app_eq_trivializationScalar_smul (φ : M ⟶ M) {W : X.Opens} (i : W ⟶ V)
     (s : Γ(M, W)) :
     φ.app W s = X.presheaf.map i.op (φ.trivializationScalar t) • s := by
@@ -211,8 +222,8 @@ theorem existsUnique_globalSectionsSmul_eq (φ : M ⟶ M) :
     (globalSectionsAction_bijective M).existsUnique (End.of φ)
 
 open MonoidalCategory in
-/-- Through trivializations `e : 𝒪_X ≅ P` and `e' : 𝒪_X ≅ Q`, every morphism `P ⟶ Q` is
-multiplication by a unique global function. -/
+/-- Through trivializations $`e : \mathcal{O}_X \cong P` and $`e' : \mathcal{O}_X \cong Q`, every
+morphism $`P \longrightarrow Q` is multiplication by a unique global function. -/
 theorem existsUnique_eq_inv_comp_globalSectionsSmul_comp_hom {P Q : X.Modules}
     (e : 𝟙_ X.Modules ≅ P) (e' : 𝟙_ X.Modules ≅ Q) (φ : P ⟶ Q) :
     ∃! r : Γ(X, ⊤), φ = e.inv ≫ (𝟙_ X.Modules).globalSectionsSmul r ≫ e'.hom := by
@@ -220,8 +231,9 @@ theorem existsUnique_eq_inv_comp_globalSectionsSmul_comp_hom {P Q : X.Modules}
     (existsUnique_globalSectionsSmul_eq _ (e.hom ≫ φ ≫ e'.inv))
   rw [Iso.eq_inv_comp, ← Iso.comp_inv_eq, Category.assoc, eq_comm]
 
-/-- **Endomorphisms of a line bundle are global functions.** For an invertible sheaf `M` on a
-scheme `X`, the action of global functions is a ring isomorphism `Γ(X, 𝒪_X) ≃+* End M`. -/
+/-- *Endomorphisms of a line bundle are global functions.* For an invertible sheaf {lean}`M` on a
+scheme {lean}`X`, the action of global functions is a ring isomorphism
+$`\Gamma(X, \mathcal{O}_X) \simeq_{+*} \operatorname{End}(M)`. -/
 def globalSectionsActionRingEquiv : Γ(X, ⊤) ≃+* End M :=
   RingEquiv.ofBijective _ (globalSectionsAction_bijective M)
 
@@ -243,8 +255,8 @@ lemma globalSectionsActionRingEquiv_symm_globalSectionsSmul (r : Γ(X, ⊤)) :
   rw [← globalSectionsActionRingEquiv_apply, RingEquiv.symm_apply_apply]
 
 variable {M} in
-/-- If the global functions on `X` form a field, every nonzero endomorphism of an invertible sheaf
-on `X` is an isomorphism. -/
+/-- If the global functions on {lean}`X` form a field, every nonzero endomorphism of an invertible
+sheaf on {lean}`X` is an isomorphism. -/
 theorem Hom.isIso_of_ne_zero_of_isField_of_isInvertible (φ : M ⟶ M) (hX : IsField Γ(X, ⊤))
     (hφ : φ ≠ 0) : IsIso φ := by
   let _ := hX.toField
@@ -255,8 +267,9 @@ theorem Hom.isIso_of_ne_zero_of_isField_of_isInvertible (φ : M ⟶ M) (hX : IsF
   rw [RingEquiv.apply_symm_apply] at hu
   exact (isUnit_iff_isIso _).mp hu
 
-/-- **Automorphisms of a line bundle are global units.** For an invertible sheaf `M` on a scheme
-`X`, the action of global functions is a group isomorphism `Γ(X, 𝒪_X)ˣ ≃* Aut M`. -/
+/-- *Automorphisms of a line bundle are global units.* For an invertible sheaf {lean}`M` on a scheme
+{lean}`X`, the action of global functions is a group isomorphism
+$`\Gamma(X, \mathcal{O}_X)^\times \simeq_{*} \operatorname{Aut}(M)`. -/
 def unitsGlobalSectionsMulEquivAut : Γ(X, ⊤)ˣ ≃* Aut M :=
   (Units.mapEquiv (globalSectionsActionRingEquiv M).toMulEquiv).trans (Aut.unitsEndEquivAut M)
 

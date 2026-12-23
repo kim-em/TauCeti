@@ -14,6 +14,9 @@ import TauCeti.AlgebraicGeometry.Curves.Morphism
 import TauCeti.AlgebraicGeometry.Curves.Normalization
 import TauCeti.AlgebraicGeometry.IntersectionNumber.CurveImage
 import TauCeti.AlgebraicGeometry.IntersectionNumber.ProjectionFormula
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Pullback of nef and numerically trivial line-bundle classes
@@ -28,23 +31,27 @@ so the pullback also detects nefness. Applying these results on the fibres gives
 corresponding relative statements. Testing a line bundle and its inverse for relative
 nefness also shows that surjective pullback detects relative numerical triviality.
 
-Consequently, for proper morphisms `f : X ⟶ S` and `f' : X' ⟶ S` and a morphism `g : X' ⟶ X` with
-`g ≫ f = f'`, pullback of line bundles induces a homomorphism `g^* : Num(X/S) ⟶ Num(X'/S)` of
-relative numerical groups and its real scalar extension `g^* : N¹(X/S) ⟶ N¹(X'/S)`. The
-homomorphism is contravariantly functorial, and it is injective when `g` is surjective.
+Consequently, for proper morphisms $`f : X \longrightarrow S` and $`f' : X' \longrightarrow S` and a
+morphism $`g : X' \longrightarrow X` with $`g \gg f = f'`, pullback of line bundles induces a
+homomorphism $`g^* : \operatorname{Num}(X/S) \longrightarrow \operatorname{Num}(X'/S)` of relative
+numerical groups and its real scalar extension $`g^* : N^1(X/S) \longrightarrow N^1(X'/S)`. The
+homomorphism is contravariantly functorial, and it is injective when $`g` is surjective.
 
 ## Main results
 
-* `LineBundleClass.isRelNef_pullback_iff_of_surjective`: surjective pullback
-  detects relative nefness.
-* `LineBundleClass.RelNumericallyTrivial.pullback`: relative numerical triviality pulls back
-  along a morphism of proper schemes over the base.
-* `LineBundleClass.relNumericallyTrivial_pullback_iff_of_surjective`: surjective
-  pullback detects relative numerical triviality.
-* `LineBundleClass.relNumericalPullback`: the pullback `g^* : Num(X/S) ⟶ Num(X'/S)`, with its
-  identity and composition laws and `LineBundleClass.relNumericalPullback_injective` for
-  surjective `g`.
-* `LineBundleClass.relRealNumericalPullback`: the real-linear pullback `N¹(X/S) ⟶ N¹(X'/S)`.
+* {forward (full := TauCeti.AlgebraicGeometry.LineBundleClass.isRelNef_pullback_iff_of_surjective)}`LineBundleClass.isRelNef_pullback_iff_of_surjective`:
+  surjective pullback detects relative nefness.
+* {forward (full := TauCeti.AlgebraicGeometry.LineBundleClass.RelNumericallyTrivial.pullback)}`LineBundleClass.RelNumericallyTrivial.pullback`:
+  relative numerical triviality pulls back along a morphism of proper schemes over the base.
+* {forward (full := TauCeti.AlgebraicGeometry.LineBundleClass.relNumericallyTrivial_pullback_iff_of_surjective)}`LineBundleClass.relNumericallyTrivial_pullback_iff_of_surjective`:
+  surjective pullback detects relative numerical triviality.
+* {forward (full := TauCeti.AlgebraicGeometry.LineBundleClass.relNumericalPullback)}`LineBundleClass.relNumericalPullback`:
+  the pullback $`g^* : \operatorname{Num}(X/S) \longrightarrow \operatorname{Num}(X'/S)`, with its
+  identity and composition laws and
+  {forward (full := TauCeti.AlgebraicGeometry.LineBundleClass.relNumericalPullback_injective)}`LineBundleClass.relNumericalPullback_injective`
+  for surjective $`g`.
+* {forward (full := TauCeti.AlgebraicGeometry.LineBundleClass.relRealNumericalPullback)}`LineBundleClass.relRealNumericalPullback`:
+  the real-linear pullback $`N^1(X/S) \longrightarrow N^1(X'/S)`.
 
 ## References
 
@@ -93,9 +100,9 @@ theorem isNef_iff_intersectionNumber_nonneg [IsSeparated y] [LocallyOfFiniteType
   have : C.IsCurveOver k := Scheme.isCurveOver_iff.mpr ⟨inferInstance, inferInstance, hC⟩
   exact h C i hi
 
-/-- **Numerical triviality tested on morphisms from curves.** On a proper scheme over `k`, a class
-is numerically trivial exactly when its degree vanishes along every morphism over `k` from a
-proper integral curve over `k`, constant morphisms included. -/
+/-- *Numerical triviality tested on morphisms from curves.* On a proper scheme over {lean}`k`, a
+class is numerically trivial exactly when its degree vanishes along every morphism over {lean}`k`
+from a proper integral curve over {lean}`k`, constant morphisms included. -/
 theorem numericallyTrivial_iff_intersectionNumber_eq_zero [IsProper y] :
     NumericallyTrivial k y a ↔
       ∀ (C : Scheme.{u}) [C.Over (Spec (.of k))] [C.IsCurveOver k] (i : C ⟶ Y),
@@ -160,7 +167,7 @@ section Relative
 variable {X Y S : Scheme.{u}}
 
 /-- Relative nefness of a pullback class, tested fibrewise along the induced morphisms of fibres
-`g.fiberCompMap f s` over the fibres of `f`. -/
+{lean}`g.fiberCompMap f` (at each point $`s`) over the fibres of {lean}`f`. -/
 private theorem isRelNef_comp_pullback_iff (g : X ⟶ Y) (f : Y ⟶ S) (a : LineBundleClass Y) :
     IsRelNef (g ≫ f) (pullback g a) ↔ ∀ s : S, IsNef (S.residueField s)
       (g.fiberCompMap f s ≫ f.fiberToSpecResidueField s)
@@ -169,8 +176,8 @@ private theorem isRelNef_comp_pullback_iff (g : X ⟶ Y) (f : Y ⟶ S) (a : Line
   rw [pullback_comp, ← Scheme.Hom.fiberCompMap_fiberι, ← pullback_comp,
     Scheme.Hom.fiberCompMap_fiberToSpecResidueField]
 
-/-- A relatively nef class for a separated morphism `f` locally of finite type pulls back to a
-relatively nef class along a morphism `g` with `g ≫ f` proper. -/
+/-- A relatively nef class for a separated morphism {lean}`f` locally of finite type pulls back to a
+relatively nef class along a morphism {lean}`g` with $`g \gg f` proper. -/
 theorem IsRelNef.pullback {f : Y ⟶ S} [IsSeparated f] [LocallyOfFiniteType f] (g : X ⟶ Y)
     [IsProper (g ≫ f)] {a : LineBundleClass Y} (ha : IsRelNef f a) :
     IsRelNef (g ≫ f) (pullback g a) := by
@@ -184,8 +191,8 @@ theorem IsRelNef.pullback {f : Y ⟶ S} [IsSeparated f] [LocallyOfFiniteType f] 
     rw [Scheme.Hom.fiberCompMap_fiberToSpecResidueField]; infer_instance
   exact hs.pullback (g.fiberCompMap f s)
 
-/-- Pullback along a surjection `g` with `g ≫ f` proper detects relative nefness for a separated
-morphism `f` locally of finite type. -/
+/-- Pullback along a surjection {lean}`g` with $`g \gg f` proper detects relative nefness for a
+separated morphism {lean}`f` locally of finite type. -/
 theorem isRelNef_pullback_iff_of_surjective {f : Y ⟶ S} [IsSeparated f] [LocallyOfFiniteType f]
     (g : X ⟶ Y) [IsProper (g ≫ f)] [Surjective g] {a : LineBundleClass Y} :
     IsRelNef (g ≫ f) (pullback g a) ↔ IsRelNef f a := by
@@ -197,8 +204,8 @@ theorem isRelNef_pullback_iff_of_surjective {f : Y ⟶ S} [IsSeparated f] [Local
     MorphismProperty.of_isPullback (g.isPullback_fiberCompMap f s).flip inferInstance
   exact (isNef_pullback_iff_of_surjective _).mp ((isRelNef_comp_pullback_iff g f a).mp h s)
 
-/-- Relative numerical triviality for a proper morphism `f` pulls back along a morphism `g` with
-`g ≫ f` proper. -/
+/-- Relative numerical triviality for a proper morphism {lean}`f` pulls back along a morphism
+{lean}`g` with $`g \gg f` proper. -/
 theorem RelNumericallyTrivial.pullback {f : Y ⟶ S} [IsProper f] (g : X ⟶ Y) [IsProper (g ≫ f)]
     {a : LineBundleClass Y} (ha : RelNumericallyTrivial f a) :
     RelNumericallyTrivial (g ≫ f) (pullback g a) := by
@@ -230,8 +237,9 @@ variable {X X' X'' S : Scheme.{u}} {f : X ⟶ S} {f' : X' ⟶ S} {f'' : X'' ⟶ 
   [IsProper f] [IsProper f']
 
 variable (f f') in
-/-- The **pullback** `g^* : Num(X/S) ⟶ Num(X'/S)` of relative numerical classes along a morphism
-`g : X' ⟶ X` over `S`, induced by pullback of line-bundle classes. -/
+/-- The *pullback* $`g^* : \operatorname{Num}(X/S) \longrightarrow \operatorname{Num}(X'/S)` of
+relative numerical classes along a morphism $`g : X' \longrightarrow X` over {lean}`S`, induced by
+pullback of line-bundle classes. -/
 def relNumericalPullback (g : X' ⟶ X) (hg : g ≫ f = f') :
     LineBundleClass X ⧸ relNumericallyTrivialClasses f →*
       LineBundleClass X' ⧸ relNumericallyTrivialClasses f' :=
@@ -240,7 +248,7 @@ def relNumericalPullback (g : X' ⟶ X) (hg : g ≫ f = f') :
     rw [Subgroup.mem_comap, pullbackHom_apply, mem_relNumericallyTrivialClasses]
     exact (mem_relNumericallyTrivialClasses.mp ha).pullback g
 
-/-- The pullback of the numerical class of `a` is the numerical class of `g^* a`. -/
+/-- The pullback of the numerical class of {lean}`a` is the numerical class of $`g^* a`. -/
 @[simp]
 theorem relNumericalPullback_mk (g : X' ⟶ X) (hg : g ≫ f = f') (a : LineBundleClass X) :
     relNumericalPullback f f' g hg a =
@@ -248,14 +256,14 @@ theorem relNumericalPullback_mk (g : X' ⟶ X) (hg : g ≫ f = f') (a : LineBund
   rw [relNumericalPullback, QuotientGroup.map_mk, pullbackHom_apply]
 
 variable (f) in
-/-- Pullback along the identity is the identity of `Num(X/S)`. -/
+/-- Pullback along the identity is the identity of $`\operatorname{Num}(X/S)`. -/
 @[simp]
 theorem relNumericalPullback_id :
     relNumericalPullback f f (𝟙 X) (Category.id_comp f) = MonoidHom.id _ := by
   ext a
   simp [pullback_id]
 
-/-- Pullback of numerical classes is contravariantly functorial: `(h ≫ g)^* = h^* ∘ g^*`. -/
+/-- Pullback of numerical classes is contravariantly functorial: $`(h \gg g)^* = h^* \circ g^*`. -/
 theorem relNumericalPullback_comp [IsProper f''] (g : X' ⟶ X) (h : X'' ⟶ X')
     (hg : g ≫ f = f') (hh : h ≫ f' = f'') :
     relNumericalPullback f f'' (h ≫ g) (by rw [Category.assoc, hg, hh]) =
@@ -263,7 +271,7 @@ theorem relNumericalPullback_comp [IsProper f''] (g : X' ⟶ X) (h : X'' ⟶ X')
   ext a
   simp
 
-/-- Pullback of numerical classes along a surjective morphism over `S` is injective, since a
+/-- Pullback of numerical classes along a surjective morphism over {lean}`S` is injective, since a
 surjective pullback detects relative numerical triviality. -/
 theorem relNumericalPullback_injective (g : X' ⟶ X) [Surjective g] (hg : g ≫ f = f') :
     Function.Injective (relNumericalPullback f f' g hg) := by
@@ -274,13 +282,14 @@ theorem relNumericalPullback_injective (g : X' ⟶ X) [Surjective g] (hg : g ≫
     ((relNumericallyTrivial_pullback_iff_of_surjective g).mp ha)
 
 variable (f f') in
-/-- The real-linear **pullback** `g^* : N¹(X/S) ⟶ N¹(X'/S)` along a morphism `g : X' ⟶ X` over
-`S`, the real scalar extension of `LineBundleClass.relNumericalPullback`. -/
+/-- The real-linear *pullback* $`g^* : N^1(X/S) \longrightarrow N^1(X'/S)` along a morphism
+$`g : X' \longrightarrow X` over {lean}`S`, the real scalar extension of
+{name}`LineBundleClass.relNumericalPullback`. -/
 def relRealNumericalPullback (g : X' ⟶ X) (hg : g ≫ f = f') :
     RelRealNumericalClasses f →ₗ[ℝ] RelRealNumericalClasses f' :=
   LinearMap.baseChange ℝ (MonoidHom.toAdditive (relNumericalPullback f f' g hg)).toIntLinearMap
 
-/-- The real pullback sends `r ⊗ [a]` to `r ⊗ [g^* a]`. -/
+/-- The real pullback sends $`r \otimes [a]` to $`r \otimes [g^* a]`. -/
 @[simp]
 theorem relRealNumericalPullback_tmul (g : X' ⟶ X) (hg : g ≫ f = f') (r : ℝ)
     (a : LineBundleClass X) :

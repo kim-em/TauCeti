@@ -9,34 +9,40 @@ public import Mathlib.AlgebraicGeometry.Morphisms.Proper
 public import TauCeti.Algebra.Polynomial.Laurent.Power
 public import TauCeti.AlgebraicGeometry.AbelianScheme.Basic
 public import TauCeti.AlgebraicGeometry.GroupScheme.MultiplicativeGroup
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The multiplicative group scheme is not proper
 
-Over an affine scheme `S` whose ring of global sections is nonzero, the multiplicative group
-scheme `𝔾_{m,S}` is not universally closed over `S`, hence not proper. If it were, its ring of
-global sections would be integral over `Γ(S, 𝒪_S)` (Mathlib's
-`AlgebraicGeometry.isIntegral_appTop_of_universallyClosed`), in particular the universal unit
-`u ∈ Γ(𝔾_{m,S}, 𝒪)ˣ`, the unit of the identity point. Every unit `a` of the global sections of a
-scheme `T` over `S` is the image of `u` along the point `T ⟶ 𝔾_{m,S}` that `a` defines
-(`TauCeti.GroupScheme.Gm.pointsMulEquiv_naturality`), so every such unit would be integral over
-`Γ(S, 𝒪_S)` (`TauCeti.GroupScheme.Gm.isIntegralElem_of_universallyClosed`). The unit `T` of the
-Laurent polynomial ring `Γ(S, 𝒪_S)[T, T⁻¹]` is not (`LaurentPolynomial.not_isIntegral_T`).
+Over an affine scheme $`S` whose ring of global sections is nonzero, the multiplicative group scheme
+$`\mathbb{G}_{m,S}` is not universally closed over $`S`, hence not proper. If it were, its ring of
+global sections would be integral over $`\Gamma(S, \mathcal{O}_S)` (Mathlib's
+{name}`AlgebraicGeometry.isIntegral_appTop_of_universallyClosed`), in particular the universal unit
+$`u \in \Gamma(\mathbb{G}_{m,S}, \mathcal{O})^x`, the unit of the identity point. Every unit $`a` of
+the global sections of a scheme $`T` over $`S` is the image of $`u` along the point
+$`T \longrightarrow \mathbb{G}_{m,S}` that $`a` defines
+({name}`TauCeti.GroupScheme.Gm.pointsMulEquiv_naturality`), so every such unit would be integral
+over $`\Gamma(S, \mathcal{O}_S)`
+({forward}`TauCeti.GroupScheme.Gm.isIntegralElem_of_universallyClosed`). The unit $`T` of the
+Laurent polynomial ring $`\Gamma(S, \mathcal{O}_S)[T, T^{-1}]` is not
+({name}`LaurentPolynomial.not_isIntegral_T`).
 
-In particular `𝔾_m` over a field is not an abelian scheme
-(`TauCeti.AlgebraicGeometry.AbelianScheme.isEmpty_toOver_iso_Gm`), although it is a smooth
+In particular $`\mathbb{G}_m` over a field is not an abelian scheme
+({forward}`TauCeti.AlgebraicGeometry.AbelianScheme.isEmpty_toOver_iso_Gm`), although it is a smooth
 commutative group scheme with geometrically connected fibres: properness is the axiom it fails.
 
 ## Main results
 
-* `TauCeti.GroupScheme.Gm.not_universallyClosed`, `TauCeti.GroupScheme.Gm.not_isProper`:
-  `𝔾_{m,S} ⟶ S` is neither universally closed nor proper for affine `S` with nonzero global
-  sections.
-* `TauCeti.GroupScheme.Gm.not_isProper_Spec`: `𝔾_m` over `Spec R`, `R` a nonzero ring (for
-  instance a field), is not proper.
-* `TauCeti.AlgebraicGeometry.AbelianScheme.isEmpty_toOver_iso_Gm`: over an affine scheme with
-  nonzero global sections, the underlying object of an abelian scheme is never isomorphic to
-  `𝔾_m`.
+* {forward}`TauCeti.GroupScheme.Gm.not_universallyClosed`,
+  {forward}`TauCeti.GroupScheme.Gm.not_isProper`: $`\mathbb{G}_{m,S} \longrightarrow S` is neither
+  universally closed nor proper for affine $`S` with nonzero global sections.
+* {forward}`TauCeti.GroupScheme.Gm.not_isProper_Spec`: $`\mathbb{G}_m` over
+  $`\operatorname{Spec} R`, $`R` a nonzero ring (for instance a field), is not proper.
+* {forward}`TauCeti.AlgebraicGeometry.AbelianScheme.isEmpty_toOver_iso_Gm`: over an affine scheme
+  with nonzero global sections, the underlying object of an abelian scheme is never isomorphic to
+  $`\mathbb{G}_m`.
 -/
 
 public section
@@ -50,9 +56,10 @@ namespace TauCeti.GroupScheme.Gm
 
 variable {S : Scheme.{u}}
 
-/-- If `𝔾_{m,S}` is universally closed over an affine scheme `S`, then every unit of the global
-sections of a scheme `U` over `S` is integral over `Γ(S, 𝒪_S)`: it is the image of the universal
-unit, which is integral since the global sections of `𝔾_{m,S}` are. -/
+/-- If $`\mathbb{G}_{m,S}` is universally closed over an affine scheme {lean}`S`, then every unit of
+the global sections of a scheme {lean}`U` over {lean}`S` is integral over
+$`\Gamma(S, \mathcal{O}_S)`: it is the image of the universal unit, which is integral since the
+global sections of $`\mathbb{G}_{m,S}` are. -/
 theorem isIntegralElem_of_universallyClosed [IsAffine S] [UniversallyClosed (Gm S).X.hom]
     (U : Over S) (a : Γ(U.left, ⊤)ˣ) : U.hom.appTop.hom.IsIntegralElem (a : Γ(U.left, ⊤)) := by
   set x := (pointsMulEquiv U).symm a
@@ -64,9 +71,10 @@ theorem isIntegralElem_of_universallyClosed [IsAffine S] [UniversallyClosed (Gm 
   convert hu.map x.left.appTop.hom using 1
   rw [← CommRingCat.hom_comp, ← Scheme.Hom.comp_appTop, Over.w]
 
-/-- **`𝔾_m` is not universally closed.** Over an affine scheme `S` whose ring of global sections
-is nonzero, the structure morphism `𝔾_{m,S} ⟶ S` is not universally closed: otherwise the unit
-`T` of `Γ(S, 𝒪_S)[T, T⁻¹]` would be integral over `Γ(S, 𝒪_S)`. -/
+/-- *$`\mathbb{G}_m` is not universally closed.* Over an affine scheme {lean}`S` whose ring of
+global sections is nonzero, the structure morphism $`\mathbb{G}_{m,S} \longrightarrow S` is not
+universally closed: otherwise the unit {name}`T` of $`\Gamma(S, \mathcal{O}_S)[T, T^{-1}]` would be
+integral over $`\Gamma(S, \mathcal{O}_S)`. -/
 theorem not_universallyClosed [IsAffine S] [Nontrivial Γ(S, ⊤)] :
     ¬ UniversallyClosed (Gm S).X.hom := by
   intro h
@@ -87,12 +95,12 @@ theorem not_universallyClosed [IsAffine S] [Nontrivial Γ(S, ⊤)] :
   convert RingHom.IsIntegralElem.of_comp ha using 1
   simp [a]
 
-/-- **`𝔾_m` is not proper.** Over an affine scheme `S` whose ring of global sections is nonzero,
-the structure morphism `𝔾_{m,S} ⟶ S` is not proper. -/
+/-- *$`\mathbb{G}_m` is not proper.* Over an affine scheme {lean}`S` whose ring of global sections
+is nonzero, the structure morphism $`\mathbb{G}_{m,S} \longrightarrow S` is not proper. -/
 theorem not_isProper [IsAffine S] [Nontrivial Γ(S, ⊤)] : ¬ IsProper (Gm S).X.hom :=
   fun _ ↦ not_universallyClosed (S := S) inferInstance
 
-/-- **`𝔾_m` over a nonzero ring is not proper**, for instance over a field. -/
+/-- *$`\mathbb{G}_m` over a nonzero ring is not proper*, for instance over a field. -/
 theorem not_isProper_Spec (R : Type u) [CommRing R] [Nontrivial R] :
     ¬ IsProper (Gm (Spec (CommRingCat.of R))).X.hom :=
   have : Nontrivial Γ(Spec (CommRingCat.of R), ⊤) :=
@@ -103,9 +111,10 @@ end TauCeti.GroupScheme.Gm
 
 namespace TauCeti.AlgebraicGeometry.AbelianScheme
 
-/-- **`𝔾_m` is not an abelian scheme.** Over an affine scheme `S` with nonzero global sections,
-for instance `Spec` of a field, the underlying object over `S` of an abelian scheme is not
-isomorphic to the multiplicative group scheme, because `𝔾_m` is not proper. -/
+/-- *$`\mathbb{G}_m` is not an abelian scheme.* Over an affine scheme {lean}`S` with nonzero global
+sections, for instance {name}`Spec` of a field, the underlying object over {lean}`S` of an abelian
+scheme is not isomorphic to the multiplicative group scheme, because $`\mathbb{G}_m` is not proper.
+-/
 theorem isEmpty_toOver_iso_Gm {S : Scheme.{u}} [IsAffine S] [Nontrivial Γ(S, ⊤)]
     (A : AbelianScheme S) : IsEmpty (A.toOver ≅ (GroupScheme.Gm S).X) :=
   ⟨fun e ↦ GroupScheme.Gm.not_isProper (by rw [← Over.w e.inv]; infer_instance)⟩

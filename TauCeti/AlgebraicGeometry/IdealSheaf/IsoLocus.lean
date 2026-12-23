@@ -13,47 +13,57 @@ import TauCeti.AlgebraicGeometry.IdealSheaf.SubschemeMap
 import TauCeti.AlgebraicGeometry.Morphisms.ClosedImmersion.IsoLocus
 
 public import TauCeti.AlgebraicGeometry.IdealSheaf.ResidueField
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Closed subschemes over the iso locus of a morphism
 
-Let `f : X ⟶ Y` be a morphism of schemes. Over its iso locus `f.isoLocus` the morphism `f` is an
-isomorphism, and its complement is the centre `f.centre`. A closed subscheme of `X`, cut out by an
-ideal sheaf `I`, whose image `f(I)` is closed and lies in the iso locus is carried isomorphically
-onto the closed subscheme of `Y` cut out by the pushforward ideal `I.map f`, which is supported on
-`f(I)`, and `I` is recovered as its inverse image: `(I.map f).comap f = I`.
+Let $`f : X \longrightarrow Y` be a morphism of schemes. Over its iso locus
+{name (scope := "TauCeti.AlgebraicGeometry.Morphisms.IsoLocus")}`AlgebraicGeometry.Scheme.Hom.isoLocus`
+of $`f` the morphism $`f` is an isomorphism, and its complement is the centre
+{name (scope := "TauCeti.AlgebraicGeometry.Morphisms.IsoLocus")}`AlgebraicGeometry.Scheme.Hom.centre`
+of $`f`. A closed subscheme of $`X`, cut out by an ideal sheaf $`I`, whose image $`f(I)` is closed
+and lies in the iso locus is carried isomorphically onto the closed subscheme of $`Y` cut out by the
+pushforward ideal {name}`AlgebraicGeometry.Scheme.IdealSheafData.map` of $`I` along $`f`, which is
+supported on $`f(I)`, and $`I` is recovered as its inverse image:
+$`\operatorname{comap}(\operatorname{map}(I, f), f) = I`.
 
-For a universally closed `f`, for instance a proper contraction, these hypotheses hold as soon as
-the support of `I` is disjoint from the preimage `f⁻¹(f.centre)` of the centre. Such images avoid
-the centre, the images of disjoint closed subschemes stay disjoint, and contracting the image of
-`I` afterwards contracts exactly `I` together with what `f` contracted.
+For a universally closed $`f`, for instance a proper contraction, these hypotheses hold as soon as
+the support of $`I` is disjoint from the preimage $`f^{-1}(\operatorname{centre}(f))` of the centre.
+Such images avoid the centre, the images of disjoint closed subschemes stay disjoint, and
+contracting the image of $`I` afterwards contracts exactly $`I` together with what $`f` contracted.
 
 ## Main results
 
-* `isClosedImmersion_subschemeι_comp_of_image_subset_isoLocus`, in the namespace
-  `AlgebraicGeometry.Scheme.IdealSheafData`: a closed subscheme with closed image in the iso locus
-  maps to `Y` by a closed immersion.
-* `AlgebraicGeometry.Scheme.IdealSheafData.comap_map_of_image_subset_isoLocus`: such a closed
-  subscheme is the inverse image of its image.
-* `AlgebraicGeometry.Scheme.IdealSheafData.coe_support_map_of_image_subset_isoLocus`: its image
-  is supported on the image of its support.
-* `AlgebraicGeometry.Scheme.IdealSheafData.comap_map_of_disjoint_centre`: the same descent for a
-  universally closed morphism and a closed subscheme disjoint from the preimage of its centre.
-* `AlgebraicGeometry.Scheme.IdealSheafData.disjoint_support_map_centre` and
-  `AlgebraicGeometry.Scheme.IdealSheafData.disjoint_support_map`: such images avoid the centre
-  and stay pairwise disjoint.
-* `AlgebraicGeometry.Scheme.IdealSheafData.preimage_centre_comp_of_disjoint_centre`: contracting
-  the image of such a closed subscheme afterwards contracts exactly that subscheme together with
-  what was contracted before.
+* {forward (full := AlgebraicGeometry.Scheme.IdealSheafData.isClosedImmersion_subschemeι_comp_of_image_subset_isoLocus)}`isClosedImmersion_subschemeι_comp_of_image_subset_isoLocus`,
+  in the namespace {name}`AlgebraicGeometry.Scheme.IdealSheafData`: a closed subscheme with closed
+  image in the iso locus maps to $`Y` by a closed immersion.
+* {forward}`AlgebraicGeometry.Scheme.IdealSheafData.comap_map_of_image_subset_isoLocus`: such a
+  closed subscheme is the inverse image of its image.
+* {forward}`AlgebraicGeometry.Scheme.IdealSheafData.coe_support_map_of_image_subset_isoLocus`: its
+  image is supported on the image of its support.
+* {forward}`AlgebraicGeometry.Scheme.IdealSheafData.comap_map_of_disjoint_centre`: the same descent
+  for a universally closed morphism and a closed subscheme disjoint from the preimage of its centre.
+* {forward}`AlgebraicGeometry.Scheme.IdealSheafData.disjoint_support_map_centre` and
+  {forward}`AlgebraicGeometry.Scheme.IdealSheafData.disjoint_support_map`: such images avoid the
+  centre and stay pairwise disjoint.
+* {forward}`AlgebraicGeometry.Scheme.IdealSheafData.preimage_centre_comp_of_disjoint_centre`:
+  contracting the image of such a closed subscheme afterwards contracts exactly that subscheme
+  together with what was contracted before.
 
 ## References
 
 * [The Stacks Project, Lemma 54.16.9](https://stacks.math.columbia.edu/tag/0C2N) and
   [Lemma 55.10.2](https://stacks.math.columbia.edu/tag/0C6B), where these statements are used to
   contract disjoint exceptional curves one after another.
-* Adapted from `QPainleve/AlgebraicGeometry/IntersectionNumber/ExceptionalCurve/Disjoint.lean` of
+* Adapted from
+  [QPainleve/AlgebraicGeometry/IntersectionNumber/ExceptionalCurve/Disjoint.lean][Disjoint] of
   [QPainleve](https://github.com/q-painleve-lean/QPainleve/blob/fbf24d0498f093cb364f38006b99a5182db89c71/QPainleve/AlgebraicGeometry/IntersectionNumber/ExceptionalCurve/Disjoint.lean)
   (Apache-2.0).
+
+[Disjoint]: https://github.com/q-painleve-lean/QPainleve/blob/fbf24d0498f093cb364f38006b99a5182db89c71/QPainleve/AlgebraicGeometry/IntersectionNumber/ExceptionalCurve/Disjoint.lean
 -/
 
 public section
@@ -66,16 +76,18 @@ namespace AlgebraicGeometry.Scheme.IdealSheafData
 
 variable {X Y : Scheme.{u}}
 
-/-- The closed subscheme cut out by `I` maps onto its image in `Y` by the closed immersion
-`I.subschemeι ≫ f` when its image under `f` is closed and lies in the iso locus of `f`. -/
+/-- The closed subscheme cut out by {lean}`I` maps onto its image in {lean}`Y` by the closed
+immersion {lean}`I.subschemeι ≫ f` when its image under {lean}`f` is closed and lies in the iso
+locus of {lean}`f`. -/
 theorem isClosedImmersion_subschemeι_comp_of_image_subset_isoLocus (I : X.IdealSheafData)
     (f : X ⟶ Y) (hclosed : IsClosed (f '' I.support)) (h : f '' I.support ⊆ f.isoLocus) :
     IsClosedImmersion (I.subschemeι ≫ f) :=
   I.subschemeι.isClosedImmersion_comp_of_range_subset_isoLocus f
     (by rwa [range_subschemeι_comp]) (by rwa [range_subschemeι_comp])
 
-/-- A closed subscheme of `X`, cut out by `I`, whose image under `f` is closed and lies in the iso
-locus of `f` is the inverse image of its image: `(I.map f).comap f = I`. -/
+/-- A closed subscheme of {lean}`X`, cut out by {lean}`I`, whose image under {lean}`f` is closed and
+lies in the iso locus of {lean}`f` is the inverse image of its image: {lean}`(I.map f).comap f = I`.
+-/
 theorem comap_map_of_image_subset_isoLocus (I : X.IdealSheafData) (f : X ⟶ Y)
     (hclosed : IsClosed (f '' I.support)) (h : f '' I.support ⊆ f.isoLocus) :
     (I.map f).comap f = I := by
@@ -86,7 +98,7 @@ theorem comap_map_of_image_subset_isoLocus (I : X.IdealSheafData) (f : X ⟶ Y)
   simpa only [Scheme.Hom.imageι, ker_subschemeι] using
     (ker_eq_comap_of_isPullback (I.subschemeι ≫ f).imageι hpb).symm
 
-/-- The image of a closed subscheme whose image is closed and lies in the iso locus of `f` is
+/-- The image of a closed subscheme whose image is closed and lies in the iso locus of {lean}`f` is
 supported on that image. -/
 theorem coe_support_map_of_image_subset_isoLocus (I : X.IdealSheafData) (f : X ⟶ Y)
     (hclosed : IsClosed (f '' I.support)) (h : f '' I.support ⊆ f.isoLocus) :
@@ -94,15 +106,15 @@ theorem coe_support_map_of_image_subset_isoLocus (I : X.IdealSheafData) (f : X �
   have := I.isClosedImmersion_subschemeι_comp_of_image_subset_isoLocus f hclosed h
   rw [map, Scheme.Hom.support_ker, range_subschemeι_comp, hclosed.closure_eq]
 
-/-- For a universally closed `f`, a closed subscheme disjoint from the preimage of the centre is
-the inverse image of its image. -/
+/-- For a universally closed {lean}`f`, a closed subscheme disjoint from the preimage of the centre
+is the inverse image of its image. -/
 theorem comap_map_of_disjoint_centre (I : X.IdealSheafData) (f : X ⟶ Y) [UniversallyClosed f]
     (hd : Disjoint (I.support : Set X) (f ⁻¹' f.centre)) : (I.map f).comap f = I :=
   I.comap_map_of_image_subset_isoLocus f (f.isClosedMap _ I.support.isClosed)
     (f.image_subset_isoLocus_iff.mpr hd)
 
-/-- For a universally closed `f`, the image of a closed subscheme disjoint from the preimage of the
-centre is disjoint from the centre. -/
+/-- For a universally closed {lean}`f`, the image of a closed subscheme disjoint from the preimage
+of the centre is disjoint from the centre. -/
 theorem disjoint_support_map_centre (I : X.IdealSheafData) (f : X ⟶ Y) [UniversallyClosed f]
     (hd : Disjoint (I.support : Set X) (f ⁻¹' f.centre)) :
     Disjoint ((I.map f).support : Set Y) f.centre := by
@@ -112,8 +124,8 @@ theorem disjoint_support_map_centre (I : X.IdealSheafData) (f : X ⟶ Y) [Univer
     ← Set.subset_compl_iff_disjoint_right, f.compl_centre]
   exact h
 
-/-- For a universally closed `f`, the images of two disjoint closed subschemes, each disjoint from
-the preimage of the centre, are disjoint. -/
+/-- For a universally closed {lean}`f`, the images of two disjoint closed subschemes, each disjoint
+from the preimage of the centre, are disjoint. -/
 theorem disjoint_support_map (I J : X.IdealSheafData) (f : X ⟶ Y) [UniversallyClosed f]
     (hI : Disjoint (I.support : Set X) (f ⁻¹' f.centre))
     (hJ : Disjoint (J.support : Set X) (f ⁻¹' f.centre))
@@ -127,11 +139,12 @@ theorem disjoint_support_map (I J : X.IdealSheafData) (f : X ⟶ Y) [Universally
   exact h.image f.injOn_preimage_isoLocus (Set.image_subset_iff.mp hI')
     (Set.image_subset_iff.mp hJ')
 
-/-- **Successive contractions.** Let `f : X ⟶ Y` be universally closed and surjective onto a reduced
-scheme, and let `I` cut out a closed subscheme disjoint from the preimage of the centre of `f`. If
-`g : Y ⟶ Z` is separated and universally closed and contracts exactly the image of `I`, in the
-sense that the preimage of its centre is the support of `I.map f`, then the composite `f ≫ g`
-contracts exactly `I` together with what `f` contracts. -/
+/-- *Successive contractions.* Let $`f : X \longrightarrow Y` be universally closed and surjective
+onto a reduced scheme, and let {lean}`I` cut out a closed subscheme disjoint from the preimage of
+the centre of {lean}`f`. If $`g : Y \longrightarrow Z` is separated and universally closed and
+contracts exactly the image of {lean}`I`, in the sense that the preimage of its centre is the
+support of {lean}`I.map f`, then the composite $`f \gg g` contracts exactly {lean}`I` together with
+what {lean}`f` contracts. -/
 theorem preimage_centre_comp_of_disjoint_centre (I : X.IdealSheafData) (f : X ⟶ Y)
     [UniversallyClosed f] [Surjective f] [IsReduced Y]
     (hd : Disjoint (I.support : Set X) (f ⁻¹' f.centre)) {Z : Scheme.{u}} (g : Y ⟶ Z)

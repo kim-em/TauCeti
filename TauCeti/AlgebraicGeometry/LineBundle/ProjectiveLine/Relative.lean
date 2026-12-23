@@ -11,6 +11,8 @@ public import TauCeti.AlgebraicGeometry.Pullback.Carrier
 public import TauCeti.AlgebraicGeometry.ProjectiveSpectrum.ProjectiveLine.TwistingSheaf.Basic
 import TauCeti.AlgebraicGeometry.VectorBundle.Affine.Basic
 
+set_option doc.verso true
+
 /-!
 # Local classification of line bundles on the projective line over a ring
 

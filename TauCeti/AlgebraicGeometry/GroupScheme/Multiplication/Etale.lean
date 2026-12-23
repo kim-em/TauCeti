@@ -12,6 +12,8 @@ import TauCeti.AlgebraicGeometry.Morphisms.FormallySmooth.Lift.Sheaf
 import TauCeti.AlgebraicGeometry.AffineScheme.Basic
 import TauCeti.CategoryTheory.Comma.Over
 
+set_option doc.verso true
+
 /-!
 # Étale multiplication on smooth commutative group schemes
 
@@ -23,7 +25,8 @@ local lift is the unique integer root of the discrepancy in the reduction kernel
 
 * [Stacks Project, Lemma 39.9.9](https://stacks.math.columbia.edu/tag/0BFH), the special case of
   nonzero abelian varieties over a field.
-* [Stacks Project, Tag 02HM](https://stacks.math.columbia.edu/tag/02HM), the infinitesimal criterion.
+* [Stacks Project, Tag 02HM](https://stacks.math.columbia.edu/tag/02HM), the infinitesimal
+  criterion.
 -/
 
 public section

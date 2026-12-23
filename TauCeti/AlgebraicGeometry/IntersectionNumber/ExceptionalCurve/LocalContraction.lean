@@ -23,44 +23,52 @@ import TauCeti.AlgebraicGeometry.IntersectionNumber.ExceptionalCurve.Localizatio
 import TauCeti.AlgebraicGeometry.Morphisms.SchemeTheoreticallyDominant
 import TauCeti.AlgebraicGeometry.Scheme.LocalSpectrum
 import TauCeti.RingTheory.AdicCompletion.IdealFiltration
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The local ring at a contracted exceptional curve
 
-Let `R` be a Noetherian local ring with maximal ideal `𝔪`, and let `f : X ⟶ Spec R` be a proper
-morphism identifying global functions, which is an isomorphism off the closed point and whose
-scheme-theoretic closed fibre `E = f⁻¹(𝔪)` is an exceptional curve of the first kind. Write
-`Jₙ ⊆ R` for the ideal of functions whose pullback vanishes on the thickening `nE`.
+Let $`R` be a Noetherian local ring with maximal ideal $`\mathfrak{m}`, and let
+$`f : X \longrightarrow \operatorname{Spec} R` be a proper morphism identifying global functions,
+which is an isomorphism off the closed point and whose scheme-theoretic closed fibre
+$`E = f^{-1}(\mathfrak{m})` is an exceptional curve of the first kind. Write $`J_n \subseteq R` for
+the ideal of functions whose pullback vanishes on the thickening $`nE`.
 
-The ideal of `E` is ample, because the lift of `f` to the blowup of `Spec R` at `𝔪` is finite
-(`IsExceptionalCurveOfFirstKind.isAmple_of_support_compl_le_isoLocus`). Hence conormal sections
-lift to `X`, and products of global functions give `𝔪ⁿ + Jₙ₊₁ = Jₙ`. Compatible functions on all
-thickenings detect elements of the `𝔪`-adic completion of `R`, so `Jₙ = 𝔪ⁿ` for every `n`
-(`IsExceptionalCurveOfFirstKind.comap_sections_pow_eq_maximalIdeal_pow`). Pullback therefore
-identifies `R ⧸ 𝔪ⁿ` with the ring of functions on `nE`
-(`IsExceptionalCurveOfFirstKind.quotientMaximalIdealPowRingEquiv`). Comparing lengths with the
-thickenings of the projective line shows that `R` is a regular local ring of dimension two
-(`IsExceptionalCurveOfFirstKind.isRegularLocalRing_and_ringKrullDim_eq_two_of_isoLocus`).
+The ideal of $`E` is ample, because the lift of $`f` to the blowup of $`\operatorname{Spec} R` at
+$`\mathfrak{m}` is finite
+({name (full := AlgebraicGeometry.Scheme.IdealSheafData.IsExceptionalCurveOfFirstKind.isAmple_of_support_compl_le_isoLocus)}`IsExceptionalCurveOfFirstKind.isAmple_of_support_compl_le_isoLocus`).
+Hence conormal sections lift to $`X`, and products of global functions give
+$`\mathfrak{m}^n + J_{n+1} = J_n`. Compatible functions on all thickenings detect elements of the
+$`\mathfrak{m}`-adic completion of $`R`, so $`J_n = \mathfrak{m}^n` for every $`n`
+({forward (full := AlgebraicGeometry.Scheme.IdealSheafData.IsExceptionalCurveOfFirstKind.comap_sections_pow_eq_maximalIdeal_pow)}`IsExceptionalCurveOfFirstKind.comap_sections_pow_eq_maximalIdeal_pow`).
+Pullback therefore identifies $`R / \mathfrak{m}^n` with the ring of functions on $`nE`
+({forward (full := AlgebraicGeometry.Scheme.IdealSheafData.IsExceptionalCurveOfFirstKind.quotientMaximalIdealPowRingEquiv)}`IsExceptionalCurveOfFirstKind.quotientMaximalIdealPowRingEquiv`).
+Comparing lengths with the thickenings of the projective line shows that $`R` is a regular local
+ring of dimension two
+({forward (full := AlgebraicGeometry.Scheme.IdealSheafData.IsExceptionalCurveOfFirstKind.isRegularLocalRing_and_ringKrullDim_eq_two_of_isoLocus)}`IsExceptionalCurveOfFirstKind.isRegularLocalRing_and_ringKrullDim_eq_two_of_isoLocus`).
 
-Globally, let `f : X ⟶ Y` be a contraction (`TauCeti.AlgebraicGeometry.IsContraction`) to a
-locally Noetherian scheme, an isomorphism off a closed point `p`, whose scheme-theoretic fibre over
-`p` is an exceptional curve of the first kind. Flat base change to `Spec 𝒪_{Y,p}` reduces to the
-local statement, so `𝒪_{Y,p}` is a regular local ring of dimension two
-(`IsExceptionalCurveOfFirstKind.isRegularLocalRing_stalk_and_ringKrullDim_eq_two`). This is the
-regularity half of Castelnuovo's contraction theorem: the point to which an exceptional curve of
-the first kind contracts is a regular point.
+Globally, let $`f : X \longrightarrow Y` be a contraction
+({name}`TauCeti.AlgebraicGeometry.IsContraction`) to a locally Noetherian scheme, an isomorphism off
+a closed point $`p`, whose scheme-theoretic fibre over $`p` is an exceptional curve of the first
+kind. Flat base change to $`\operatorname{Spec} \mathcal{O}_{Y,p}` reduces to the local statement,
+so $`\mathcal{O}_{Y,p}` is a regular local ring of dimension two
+({forward (full := AlgebraicGeometry.Scheme.IdealSheafData.IsExceptionalCurveOfFirstKind.isRegularLocalRing_stalk_and_ringKrullDim_eq_two)}`IsExceptionalCurveOfFirstKind.isRegularLocalRing_stalk_and_ringKrullDim_eq_two`).
+This is the regularity half of Castelnuovo's contraction theorem: the point to which an exceptional
+curve of the first kind contracts is a regular point.
 
 ## References
 
 * [The Stacks Project, Lemma 54.16.3](https://stacks.math.columbia.edu/tag/0C2K) and
   [Lemma 54.16.4](https://stacks.math.columbia.edu/tag/0C2L).
-* Adapted from
-  [QPainleve's local filtration of an exceptional contraction](https://github.com/q-painleve-lean/QPainleve/blob/fbf24d0498f093cb364f38006b99a5182db89c71/QPainleve/AlgebraicGeometry/IntersectionNumber/ExceptionalCurve/LocalFiltration.lean)
-  (Apache-2.0), with the exceptional thickenings in place of fibre products and lengths in place
-  of dimensions over a ground field.
-* The regularity step is adapted from
-  [QPainleve's completed stalk of an exceptional contraction](https://github.com/q-painleve-lean/QPainleve/blob/fbf24d0498f093cb364f38006b99a5182db89c71/QPainleve/AlgebraicGeometry/IntersectionNumber/ExceptionalCurve/CompletedStalk.lean)
-  (Apache-2.0), with lengths over `R` in place of dimensions over a ground field.
+* Adapted from [QPainleve's local filtration of an exceptional
+  contraction](https://github.com/q-painleve-lean/QPainleve/blob/fbf24d0498f093cb364f38006b99a5182db89c71/QPainleve/AlgebraicGeometry/IntersectionNumber/ExceptionalCurve/LocalFiltration.lean)
+  (Apache-2.0), with the exceptional thickenings in place of fibre products and lengths in place of
+  dimensions over a ground field.
+* The regularity step is adapted from [QPainleve's completed stalk of an exceptional
+  contraction](https://github.com/q-painleve-lean/QPainleve/blob/fbf24d0498f093cb364f38006b99a5182db89c71/QPainleve/AlgebraicGeometry/IntersectionNumber/ExceptionalCurve/CompletedStalk.lean)
+  (Apache-2.0), with lengths over $`R` in place of dimensions over a ground field.
 -/
 
 public section
@@ -88,8 +96,8 @@ local notation "φ" =>
 include hE
 
 omit [IsNoetherianRing R] [IsProper f] [IsIso f.appTop] in
-/-- Functions in the maximal ideal of the base pull back to functions vanishing on `E`, and the
-constant function `1` does not vanish on the nonempty curve `E`. -/
+/-- Functions in the maximal ideal of the base pull back to functions vanishing on {lean}`E`, and
+the constant function $`1` does not vanish on the nonempty curve {lean}`E`. -/
 private lemma comap_sections_eq_maximalIdeal (hI : (𝔫).comap f = E) :
     (E.sections ⊤).comap φ = 𝔪 := by
   symm
@@ -109,7 +117,7 @@ private lemma comap_sections_eq_maximalIdeal (hI : (𝔫).comap f = E) :
 
 omit [IsIso f.appTop] in
 /-- The ideal of the exceptional curve has no first cohomology after squaring, so every section of
-the conormal bundle of `E` lifts to a function vanishing on `E`. -/
+the conormal bundle of {lean}`E` lifts to a function vanishing on {lean}`E`. -/
 private lemma surjective_pullbackSections (hI : (𝔫).comap f = E)
     (hU : (𝔫).support.compl ≤ f.isoLocus) :
     Function.Surjective (E.subschemeι.pullbackSections E.sheaf ⊤) := by
@@ -118,8 +126,8 @@ private lemma surjective_pullbackSections (hI : (𝔫).comap f = E)
   rw [← pow_two]
   exact hE.subsingleton_cohomology_succ_ideal_pow_of_isAmple f hA 2 0
 
-/-- The ideals `Jₙ` of base functions vanishing on the thickenings `nE` satisfy
-`𝔪ⁿ + Jₙ₊₁ = Jₙ`. -/
+/-- The ideals $`J_n` of base functions vanishing on the thickenings $`nE` satisfy
+$`\mathfrak{m}^n + J_{n+1} = J_n`. -/
 private lemma maximalIdeal_pow_sup_comap_sections_pow_succ (hI : (𝔫).comap f = E)
     (hU : (𝔫).support.compl ≤ f.isoLocus) (n : ℕ) :
     𝔪 ^ n ⊔ ((E ^ (n + 1)).sections ⊤).comap φ = ((E ^ n).sections ⊤).comap φ := by
@@ -131,9 +139,9 @@ private lemma maximalIdeal_pow_sup_comap_sections_pow_succ (hI : (𝔫).comap f 
     ← hE.comap_sections_eq_maximalIdeal f hI, ← he]
   simp only [← Ideal.map_symm, Ideal.map_sup, Ideal.map_pow]
 
-/-- An element of the `𝔪`-adic completion of `R` whose residue modulo `𝔪ⁿ` comes from a function
-vanishing on `nE` for every `n` is zero: compatible functions on the thickenings of `E` detect
-elements of the completion. -/
+/-- An element of the $`\mathfrak{m}`-adic completion of {lean}`R` whose residue modulo
+$`\mathfrak{m}^n` comes from a function vanishing on $`nE` for every $`n` is zero: compatible
+functions on the thickenings of {lean}`E` detect elements of the completion. -/
 private lemma eq_zero_of_forall_evalₐ_mem (hI : (𝔫).comap f = E) (a : AdicCompletion 𝔪 R)
     (ha : ∀ n, AdicCompletion.evalₐ 𝔪 n a ∈
       (((E ^ n).sections ⊤).comap φ).map (Ideal.Quotient.mk (𝔪 ^ n))) :
@@ -170,11 +178,11 @@ private lemma eq_zero_of_forall_evalₐ_mem (hI : (𝔫).comap f = E) (a : AdicC
   -- Both sides of `hw` are the restriction of `φ r`, with `appTop` the map at the top open.
   exact hw.symm.trans ((mem_sections_iff _).mp hr)
 
-/-- **Functions vanishing on the thickenings of a contracted exceptional curve.** Let `R` be a
-Noetherian local ring and `f : X ⟶ Spec R` a proper morphism identifying global functions, which
-is an isomorphism off the closed point and whose closed fibre is an exceptional curve of the first
-kind `E`. A function on `Spec R` pulls back to a function vanishing on the thickening `nE` exactly
-when it lies in `𝔪ⁿ`. -/
+/-- *Functions vanishing on the thickenings of a contracted exceptional curve.* Let {lean}`R` be a
+Noetherian local ring and $`f : X \longrightarrow \operatorname{Spec} R` a proper morphism
+identifying global functions, which is an isomorphism off the closed point and whose closed fibre is
+an exceptional curve of the first kind {lean}`E`. A function on $`\operatorname{Spec} R` pulls back
+to a function vanishing on the thickening $`nE` exactly when it lies in $`\mathfrak{m}^n`. -/
 theorem comap_sections_pow_eq_maximalIdeal_pow (hI : (𝔫).comap f = E)
     (hU : (𝔫).support.compl ≤ f.isoLocus) (n : ℕ) :
     ((E ^ n).sections ⊤).comap ((Scheme.ΓSpecIso (.of R)).inv ≫ f.appTop).hom = 𝔪 ^ n :=
@@ -203,16 +211,18 @@ private lemma ker_appTop_subschemeι_comp (hI : (𝔫).comap f = E)
   -- `Scheme.Hom.appTop` is `Scheme.Hom.app` at the top open.
   exact Iff.rfl
 
-/-- **The thickenings of a contracted exceptional curve.** In the situation of
-`comap_sections_pow_eq_maximalIdeal_pow`, pullback identifies `R ⧸ 𝔪ⁿ` with the ring of functions
-on the thickening `nE`. -/
+/-- *The thickenings of a contracted exceptional curve.* In the situation of
+{name}`comap_sections_pow_eq_maximalIdeal_pow`, pullback identifies $`R / \mathfrak{m}^n` with the
+ring of functions on the thickening $`nE`. -/
 noncomputable def quotientMaximalIdealPowRingEquiv (hI : (𝔫).comap f = E)
     (hU : (𝔫).support.compl ≤ f.isoLocus) (n : ℕ) :
     R ⧸ 𝔪 ^ n ≃+* Γ((E ^ n).subscheme, ⊤) :=
   (Ideal.quotEquivOfEq (hE.ker_appTop_subschemeι_comp f hI hU n).symm).trans
     (RingHom.quotientKerEquivOfSurjective (hE.surjective_appTop_subschemeι_comp f hI hU n))
 
-/-- The identification of `R ⧸ 𝔪ⁿ` with the functions on `nE` is pullback of functions. -/
+/-- The identification of $`R / \mathfrak{m}^n` with the functions on $`nE` is pullback of
+functions.
+-/
 @[simp]
 theorem quotientMaximalIdealPowRingEquiv_mk (hI : (𝔫).comap f = E)
     (hU : (𝔫).support.compl ≤ f.isoLocus) (n : ℕ) (r : R) :
@@ -221,10 +231,10 @@ theorem quotientMaximalIdealPowRingEquiv_mk (hI : (𝔫).comap f = E)
   rw [quotientMaximalIdealPowRingEquiv, RingEquiv.trans_apply, Ideal.quotEquivOfEq_mk,
     RingHom.quotientKerEquivOfSurjective_apply_mk, CommRingCat.comp_apply, CommRingCat.comp_apply]
 
-/-- **Castelnuovo's contraction is regular.** Let `R` be a Noetherian local ring and
-`f : X ⟶ Spec R` a proper morphism identifying global functions, which is an isomorphism off the
-closed point and whose scheme-theoretic closed fibre is an exceptional curve of the first kind.
-Then `R` is a regular local ring of dimension two. -/
+/-- *Castelnuovo's contraction is regular.* Let {lean}`R` be a Noetherian local ring and
+$`f : X \longrightarrow \operatorname{Spec} R` a proper morphism identifying global functions, which
+is an isomorphism off the closed point and whose scheme-theoretic closed fibre is an exceptional
+curve of the first kind. Then {lean}`R` is a regular local ring of dimension two. -/
 theorem isRegularLocalRing_and_ringKrullDim_eq_two_of_isoLocus (hI : (𝔫).comap f = E)
     (hU : (𝔫).support.compl ≤ f.isoLocus) :
     IsRegularLocalRing R ∧ ringKrullDim R = 2 := by
@@ -253,10 +263,10 @@ section Global
 
 variable {X Y : Scheme.{u}} {E : X.IdealSheafData} [IsLocallyNoetherian Y]
 
-/-- **The point to which an exceptional curve contracts is regular.** Let `f : X ⟶ Y` be a
-contraction to a locally Noetherian scheme which is an isomorphism off a closed point `p` and whose
-scheme-theoretic fibre over `p` is an exceptional curve of the first kind. Then the local ring of
-`Y` at `p` is regular of dimension two. -/
+/-- *The point to which an exceptional curve contracts is regular.* Let $`f : X \longrightarrow Y`
+be a contraction to a locally Noetherian scheme which is an isomorphism off a closed point {lean}`p`
+and whose scheme-theoretic fibre over {lean}`p` is an exceptional curve of the first kind. Then the
+local ring of {lean}`Y` at {lean}`p` is regular of dimension two. -/
 theorem isRegularLocalRing_stalk_and_ringKrullDim_eq_two (hE : E.IsExceptionalCurveOfFirstKind)
     (f : X ⟶ Y) [IsContraction f] {p : Y} (hp : IsClosed ({p} : Set Y))
     (hF : (Y.fromSpecResidueField p).ker.comap f = E)

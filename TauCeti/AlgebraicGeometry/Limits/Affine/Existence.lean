@@ -8,28 +8,34 @@ module
 public import Mathlib.AlgebraicGeometry.AffineTransitionLimit
 public import Mathlib.AlgebraicGeometry.RelativeGluing
 public import TauCeti.CategoryTheory.Limits.Shapes.Pullback.Cofiltered
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Existence of cofiltered limits of schemes with affine transition maps
 
-A cofiltered diagram `D : I ⥤ Scheme` with affine transition maps has a limit (Stacks,
-Lemma 32.2.1 (01YW)). A diagram of affine schemes has a limit, the spectrum of the colimit of the
-rings of global sections, because Mathlib's `AffineScheme` has limits and the inclusion
-`AffineScheme.forgetToScheme` preserves them. In general, fix a member `Dᵢ` and a locally
-directed open cover of `Dᵢ` by affine schemes `Uᵤ`, such as the cover by all affine opens. The
-base changes `Dⱼ ×_{Dᵢ} Uᵤ` of the members over `i` are affine, so they have an affine limit `Lᵤ`;
-base change along `Uᵤ ⟶ Uᵥ` identifies `Lᵤ` with `Lᵥ ×_{Uᵥ} Uᵤ`, so the `Lᵤ` glue to a scheme `L`
-over `Dᵢ` (`AlgebraicGeometry.Scheme.Cover.RelativeGluingData`). Its projections to the `Dⱼ` are
-glued from those of the `Lᵤ`, and a cone with point `T` lifts to `L` over the preimages in `T` of
-the `Uᵤ`, where it lifts to the `Lᵤ`. The members over `i` are initial in the diagram, so `L` is
-the limit of `D`.
+A cofiltered diagram $`D \colon I \to \mathrm{Scheme}` with affine transition maps has a limit
+(Stacks, Lemma 32.2.1 (01YW)). A diagram of affine schemes has a limit, the spectrum of the colimit
+of the rings of global sections, because Mathlib's
+{name (full := AlgebraicGeometry.AffineScheme)}`AffineScheme` has limits and the inclusion
+{name (full := AlgebraicGeometry.AffineScheme.forgetToScheme)}`AffineScheme.forgetToScheme`
+preserves them. In general, fix a member $`D_i` and a locally directed open cover of $`D_i` by
+affine schemes $`U_u`, such as the cover by all affine opens. The base changes
+$`D_j \times_{D_i} U_u` of the members over $`i` are affine, so they have an affine limit $`L_u`;
+base change along $`U_u \longrightarrow U_v` identifies $`L_u` with $`L_v \times_{U_v} U_u`, so the
+$`L_u` glue to a scheme $`L` over $`D_i`
+({name}`AlgebraicGeometry.Scheme.Cover.RelativeGluingData`). Its projections to the $`D_j` are glued
+from those of the $`L_u`, and a cone with point $`T` lifts to $`L` over the preimages in $`T` of the
+$`U_u`, where it lifts to the $`L_u`. The members over $`i` are initial in the diagram, so $`L` is
+the limit of $`D`.
 
 ## Main declarations
 
-* `TauCeti.AlgebraicGeometry.Scheme.hasLimit_of_isAffine`: a diagram of affine schemes has a
-  limit.
-* `TauCeti.AlgebraicGeometry.Scheme.hasLimit_of_isAffineHom`: a cofiltered diagram of schemes
-  with affine transition maps has a limit.
+* {forward}`TauCeti.AlgebraicGeometry.Scheme.hasLimit_of_isAffine`: a diagram of affine schemes has
+  a limit.
+* {forward}`TauCeti.AlgebraicGeometry.Scheme.hasLimit_of_isAffineHom`: a cofiltered diagram of
+  schemes with affine transition maps has a limit.
 -/
 
 public section
@@ -40,7 +46,7 @@ open CategoryTheory Limits AlgebraicGeometry
 
 namespace TauCeti.AlgebraicGeometry.Scheme
 
-/-- A small diagram of affine schemes has a limit in `Scheme`. -/
+/-- A small diagram of affine schemes has a limit in {name}`Scheme`. -/
 theorem hasLimit_of_isAffine {I : Type u} [Category.{u} I] (D : I ⥤ Scheme.{u})
     [∀ i, IsAffine (D.obj i)] : HasLimit D :=
   have h (i : I) : Scheme.Spec.essImage (D.obj i) := essImage_Spec.mpr inferInstance
@@ -59,8 +65,8 @@ namespace AffineTransitionLimit
 `Over.mk` and the cover data, which `simp` does not do inside implicit arguments; the proofs
 therefore rewrite with the explicitly stated lemmas `functor_map_π`, `toCover_eq` and `π_snd`. -/
 
-/-- (Implementation) The base changes `Dⱼ ×_{Dᵢ} 𝒰ᵤ` of the members of `D` over `i` to the
-members `𝒰ᵤ` of an open cover of `Dᵢ`, functorially in `U`. -/
+/-- (Implementation) The base changes $`D_j \times_{D_i} \mathcal{U}_u` of the members of {lean}`D`
+over {lean}`i` to the members $`\mathcal{U}_u` of an open cover of $`D_i`, functorially in $`U`. -/
 private noncomputable abbrev diagram : 𝒰.I₀ ⥤ Over i ⥤ Scheme.{u} where
   obj U := D.pullbackOver (𝒰.f U)
   map {U V} h :=
@@ -77,7 +83,8 @@ private instance (U : 𝒰.I₀) (j : Over i) : IsAffine (((diagram D 𝒰).obj 
 
 private instance (U : 𝒰.I₀) : HasLimit ((diagram D 𝒰).obj U) := hasLimit_of_isAffine _
 
-/-- (Implementation) The limits `lim_j Dⱼ ×_{Dᵢ} 𝒰ᵤ`, which are affine, functorially in `U`. -/
+/-- (Implementation) The limits $`\lim_j D_j \times_{D_i} \mathcal{U}_u`, which are affine,
+functorially in $`U`. -/
 private noncomputable abbrev functor : 𝒰.I₀ ⥤ Scheme.{u} where
   obj U := limit ((diagram D 𝒰).obj U)
   map h := limMap ((diagram D 𝒰).map h)
@@ -94,7 +101,8 @@ private lemma functor_map_π {U V : 𝒰.I₀} (h : U ⟶ V) (j : Over i) :
         pullback.map _ _ _ _ (𝟙 _) (𝒰.trans h) (𝟙 _) (by simp) (by simp) :=
   limMap_π _ _
 
-/-- (Implementation) The map `lim_j Dⱼ ×_{Dᵢ} 𝒰ᵤ ⟶ 𝒰ᵤ`. -/
+/-- (Implementation) The map $`\lim_j D_j \times_{D_i} \mathcal{U}_u \longrightarrow \mathcal{U}_u`.
+-/
 private noncomputable def toCover (U : 𝒰.I₀) : (functor D 𝒰).obj U ⟶ 𝒰.X U :=
   limit.π ((diagram D 𝒰).obj U) (Over.mk (𝟙 i)) ≫ pullback.snd _ _
 
@@ -114,7 +122,8 @@ private lemma functor_map_toCover {U V : 𝒰.I₀} (h : U ⟶ V) :
   rw [toCover_eq D 𝒰 V (Over.mk (𝟙 i)), functor_map_π_assoc, pullback.lift_snd, ← Category.assoc,
     π_snd]
 
-/-- (Implementation) The maps `lim_j Dⱼ ×_{Dᵢ} 𝒰ᵤ ⟶ 𝒰ᵤ`, natural in `U`. -/
+/-- (Implementation) The maps
+$`\lim_j D_j \times_{D_i} \mathcal{U}_u \longrightarrow \mathcal{U}_u`, natural in $`U`. -/
 private noncomputable def natTrans : functor D 𝒰 ⟶ 𝒰.functorOfLocallyDirected where
   app := toCover D 𝒰
   naturality _ _ h := functor_map_toCover D 𝒰 h
@@ -156,7 +165,8 @@ private lemma isPullback_functor_map {U V : 𝒰.I₀} (h : U ⟶ V) :
     · simp only [Category.assoc]
       rw [π_snd, hm₂, hl_snd]
 
-/-- (Implementation) The relative gluing datum of the affine limits `lim_j Dⱼ ×_{Dᵢ} 𝒰ᵤ`. -/
+/-- (Implementation) The relative gluing datum of the affine limits
+$`\lim_j D_j \times_{D_i} \mathcal{U}_u`. -/
 private noncomputable abbrev gluingData : 𝒰.RelativeGluingData where
   functor := functor D 𝒰
   natTrans := natTrans D 𝒰
@@ -174,7 +184,7 @@ private instance : (functor D 𝒰 ⋙ Scheme.forget).IsLocallyDirected :=
   Scheme.Cover.RelativeGluingData.instIsLocallyDirectedI₀CompFunctorForgetOfIsThin
     (gluingData D 𝒰)
 
-/-- (Implementation) The projection from the glued scheme to a member `Dⱼ` over `i`. -/
+/-- (Implementation) The projection from the glued scheme to a member $`D_j` over {lean}`i`. -/
 private noncomputable def π (j : Over i) : (gluingData D 𝒰).glued ⟶ D.obj j.left :=
   colimit.desc (functor D 𝒰)
     { pt := D.obj j.left
@@ -197,7 +207,8 @@ private lemma π_comp_map {j k : Over i} (f : j ⟶ k) : π D 𝒰 j ≫ D.map f
   refine colimit.hom_ext fun U ↦ ?_
   rw [ι_π_assoc, ι_π, ← limit.w _ f, Category.assoc, Functor.pullbackOver_map_fst]
 
-/-- (Implementation) The cone over the members of `D` over `i` with point the glued scheme. -/
+/-- (Implementation) The cone over the members of {lean}`D` over {lean}`i` with point the glued
+scheme. -/
 private noncomputable def cone : Cone (Over.forget i ⋙ D) where
   pt := (gluingData D 𝒰).glued
   π :=
@@ -229,8 +240,8 @@ private lemma hom_ext {W : Scheme.{u}} {a b : W ⟶ (gluingData D 𝒰).glued}
       rw [π_snd, hP.lift_fst, hP.lift_fst]
   exact (hP.lift_snd _ _ wa).symm.trans ((congrArg (· ≫ _) hc).trans (hP.lift_snd _ _ wb))
 
-/-- (Implementation) Over a member of the cover, a cone over the members of `D` over `i` lifts
-to the affine limit. -/
+/-- (Implementation) Over a member of the cover, a cone over the members of {lean}`D` over {lean}`i`
+lifts to the affine limit. -/
 private noncomputable def liftAux (s : Cone (Over.forget i ⋙ D)) (U : 𝒰.I₀) :
     pullback (s.π.app (Over.mk (𝟙 i))) (𝒰.f U) ⟶ (functor D 𝒰).obj U :=
   limit.lift ((diagram D 𝒰).obj U)
@@ -260,8 +271,8 @@ private lemma liftAux_comp_eq (s : Cone (Over.forget i ⋙ D)) {U V : 𝒰.I₀}
   hom_ext D 𝒰 fun j ↦ by
     simp only [Category.assoc, liftAux_π, reassoc_of% hxy]
 
-/-- (Implementation) The lift of a cone over the members of `D` over `i` to the glued scheme,
-glued from the lifts over the preimages of the members of the cover. -/
+/-- (Implementation) The lift of a cone over the members of {lean}`D` over {lean}`i` to the glued
+scheme, glued from the lifts over the preimages of the members of the cover. -/
 private noncomputable def lift (s : Cone (Over.forget i ⋙ D)) :
     s.pt ⟶ (gluingData D 𝒰).glued :=
   AlgebraicGeometry.Scheme.Cover.glueMorphisms (𝒰.pullback₁ (s.π.app (Over.mk (𝟙 i))))
@@ -274,7 +285,7 @@ private lemma lift_π (s : Cone (Over.forget i ⋙ D)) (j : Over i) :
     fun U ↦ (AlgebraicGeometry.Scheme.Cover.ι_glueMorphisms_assoc _ _ _ U _).trans
       ((Category.assoc _ _ _).trans (liftAux_π D 𝒰 s U j))
 
-/-- (Implementation) The glued scheme is the limit of the members of `D` over `i`. -/
+/-- (Implementation) The glued scheme is the limit of the members of {lean}`D` over {lean}`i`. -/
 private noncomputable def isLimit : IsLimit (cone D 𝒰) where
   lift := lift D 𝒰
   fac := lift_π D 𝒰
@@ -283,7 +294,7 @@ private noncomputable def isLimit : IsLimit (cone D 𝒰) where
 end AffineTransitionLimit
 
 /-- A cofiltered diagram of schemes with affine transition maps has a limit. It is glued from the
-affine limits `lim_j Dⱼ ×_{Dᵢ} U` over the affine opens `U` of any member `Dᵢ`. Stacks,
+affine limits $`\lim_j D_j \times_{D_i} U` over the affine opens $`U` of any member $`D_i`. Stacks,
 Lemma 32.2.1 (01YW). -/
 instance hasLimit_of_isAffineHom [IsCofiltered I] : HasLimit D :=
   let i : I := IsCofiltered.nonempty.some

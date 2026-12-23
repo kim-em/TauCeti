@@ -8,6 +8,8 @@ module
 public import TauCeti.AlgebraicGeometry.LineBundle.Effective
 public import TauCeti.AlgebraicGeometry.WeilDivisor.Scheme.PicZero
 
+set_option doc.verso true
+
 /-!
 # Line bundles on curves of genus zero
 
@@ -15,12 +17,12 @@ On a proper regular integral curve of genus zero with constant global functions,
 classifies line bundles up to isomorphism. No rational point is needed for injectivity:
 Riemann–Roch makes a degree-zero line bundle effective, and positivity of residue degrees
 forces its effective divisor to be zero. A degree-one line bundle identifies the Picard
-group with `ℤ`; a rational point supplies such a bundle. Without one the image of degree
-may be a proper subgroup of `ℤ`.
+group with $`\mathbb{Z}`; a rational point supplies such a bundle. Without one the image of degree
+may be a proper subgroup of $`\mathbb{Z}`.
 
 ## References
 
-* R. Hartshorne, *Algebraic Geometry*, Chapter IV, Section 1 (Riemann–Roch).
+* R. Hartshorne, _Algebraic Geometry_, Chapter IV, Section 1 (Riemann–Roch).
 -/
 
 public section
@@ -92,9 +94,9 @@ theorem picZero_eq_bot_of_genus_eq_zero : picZero k X = ⊥ :=
   (picZero_eq_ker k X).trans ((AddMonoidHom.ker_eq_bot_iff _).mpr
     (eulerDegreeHom_injective_of_genus_eq_zero hφ hg))
 
-/-- Degree identifies the Picard group of a proper regular integral genus-zero curve with
-constant global functions with `ℤ`, provided it has a line-bundle class `a` of degree one.
-A rational point supplies such a class via its divisor. -/
+/-- Degree identifies the Picard group of a proper regular integral genus-zero curve with constant
+global functions with $`\mathbb{Z}`, provided it has a line-bundle class {lean}`a` of degree one. A
+rational point supplies such a class via its divisor. -/
 noncomputable def picardDegreeEquivOfGenusZero
     (a : LineBundleClass X) (ha : eulerDegree k a = 1) :
     Additive (LineBundleClass X) ≃+ ℤ :=
@@ -110,8 +112,8 @@ lemma picardDegreeEquivOfGenusZero_apply (a : LineBundleClass X)
     picardDegreeEquivOfGenusZero hφ hg a ha b = eulerDegree k b.toMul :=
   eulerDegreeHom_apply k b
 
-/-- The inverse genus-zero Picard-group identification sends `n` to the `n`th tensor power
-of the chosen degree-one line-bundle class. -/
+/-- The inverse genus-zero Picard-group identification sends {lean}`n` to the {lean}`n`th tensor
+power of the chosen degree-one line-bundle class. -/
 @[simp]
 lemma picardDegreeEquivOfGenusZero_symm_apply (a : LineBundleClass X)
     (ha : eulerDegree k a = 1) (n : ℤ) :

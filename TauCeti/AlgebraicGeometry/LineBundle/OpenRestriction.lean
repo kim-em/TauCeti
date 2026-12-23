@@ -13,35 +13,43 @@ public import TauCeti.AlgebraicGeometry.Morphisms.Dominant
 public import TauCeti.AlgebraicGeometry.Morphisms.OpenImmersion
 public import TauCeti.AlgebraicGeometry.Noetherian
 import TauCeti.AlgebraicGeometry.WeilDivisor.FiniteSum
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Restriction of line-bundle classes to dense open subschemes
 
-Let `X` be a Noetherian integral scheme whose local rings are unique factorization domains (for
-instance a regular scheme, such as a regular model of a curve over a discrete valuation ring),
-and let `j : U ⟶ X` be an open immersion from a nonempty scheme `U`. Under the Weil–Cartier
-Picard group isomorphism
-`Cl(X) ≃+ Additive (LineBundleClass X)` of `TauCeti.AlgebraicGeometry.CartierDivisor.Factorial`,
-pullback of line-bundle classes along `j` corresponds to restriction of Weil divisors along the
-injection of codimension-one points `CodimensionOnePoint U → CodimensionOnePoint X`.
+Let $`X` be a Noetherian integral scheme whose local rings are unique factorization domains (for
+instance a regular scheme, such as a regular model of a curve over a discrete valuation ring), and
+let $`j : U \longrightarrow X` be an open immersion from a nonempty scheme $`U`. Under the
+Weil–Cartier Picard group isomorphism
+$`\operatorname{Cl}(X) \simeq_{+} \operatorname{Additive}(\operatorname{LineBundleClass}(X))` of
+{module}`TauCeti.AlgebraicGeometry.CartierDivisor.Factorial`, pullback of line-bundle classes along
+$`j` corresponds to restriction of Weil divisors along the injection of codimension-one points
+{forward_lean (ns := TauCeti.AlgebraicGeometry.LineBundleClass)}`CodimensionOnePoint U → CodimensionOnePoint X`.
 
 The open-immersion Picard excision results built on this equivalence (surjectivity of
-`LineBundleClass.pullback j` and the description of its kernel) are in
-`TauCeti.AlgebraicGeometry.CartierDivisor.Excision`.
+{forward_lean (ns := TauCeti.AlgebraicGeometry.LineBundleClass)}`LineBundleClass.pullback j` and the
+description of its kernel) are in
+{module -checked}`TauCeti.AlgebraicGeometry.CartierDivisor.Excision`.
 
 ## Main declarations
 
-In the namespace `TauCeti.AlgebraicGeometry.LineBundleClass`:
+In the namespace {name}`TauCeti.AlgebraicGeometry.LineBundleClass`:
 
-* `pullback_mk_toInvertibleSheaf_vanishingIdeal_closure_singleton_of_isOpenImmersion` and
-  `pullback_mk_toInvertibleSheaf_vanishingIdeal_closure_singleton_eq_one_of_notMem_range`: pulling
-  back the invertible ideal sheaf of `closure {x}` along an open immersion;
-* `toAdditive_pullbackHom_classGroupAddEquivLineBundleClassOfUniqueFactorizationMonoid_divisorClass`
-  proves compatibility of `Cl ≃+ Pic` with pullback along a nonempty open immersion.
+* {forward (full := TauCeti.AlgebraicGeometry.LineBundleClass.pullback_mk_toInvertibleSheaf_vanishingIdeal_closure_singleton_of_isOpenImmersion)}`pullback_mk_toInvertibleSheaf_vanishingIdeal_closure_singleton_of_isOpenImmersion`
+  and
+  {forward (full := TauCeti.AlgebraicGeometry.LineBundleClass.pullback_mk_toInvertibleSheaf_vanishingIdeal_closure_singleton_eq_one_of_notMem_range)}`pullback_mk_toInvertibleSheaf_vanishingIdeal_closure_singleton_eq_one_of_notMem_range`:
+  pulling back the invertible ideal sheaf of $`\operatorname{closure}(\{x\})` along an open
+  immersion;
+* {forward (full := TauCeti.AlgebraicGeometry.LineBundleClass.toAdditive_pullbackHom_classGroupAddEquivLineBundleClassOfUniqueFactorizationMonoid_divisorClass)}`toAdditive_pullbackHom_classGroupAddEquivLineBundleClassOfUniqueFactorizationMonoid_divisorClass`
+  proves compatibility of $`\operatorname{Cl} \simeq_{+} \operatorname{Pic}` with pullback along a
+  nonempty open immersion.
 
 ## References
 
-* R. Hartshorne, *Algebraic Geometry*, Proposition II.6.5.
+* R. Hartshorne, _Algebraic Geometry_, Proposition II.6.5.
 -/
 
 public section
@@ -62,9 +70,10 @@ section VanishingIdealPullback
 
 variable {U X : Scheme.{u}}
 
-/-- Along an open immersion `j : U ⟶ X`, if `closure {j u}` and `closure {u}` are effective Cartier
-divisors on `X` and `U`, then the line-bundle class of the vanishing ideal sheaf of `closure {j u}`
-pulls back to that of `closure {u}`. -/
+/-- Along an open immersion $`j : U \longrightarrow X`, if {lean}`closure {j u}` and
+{lean}`closure {u}` are effective Cartier divisors on {lean}`X` and {lean}`U`, then the line-bundle
+class of the vanishing ideal sheaf of {lean}`closure {j u}` pulls back to that of
+{lean}`closure {u}`. -/
 theorem pullback_mk_toInvertibleSheaf_vanishingIdeal_closure_singleton_of_isOpenImmersion
     (j : U ⟶ X) [IsOpenImmersion j] {u : U}
     (hju : (vanishingIdeal ⟨closure {j u}, isClosed_closure⟩).IsEffectiveCartier)
@@ -75,9 +84,9 @@ theorem pullback_mk_toInvertibleSheaf_vanishingIdeal_closure_singleton_of_isOpen
     hcomap ▸ hu
   rw [hju.pullback_mk_toInvertibleSheaf hU, mk_toInvertibleSheaf_congr hU hu hcomap]
 
-/-- Along an open immersion `j : U ⟶ X`, if `closure {x}` is an effective Cartier divisor on `X` for
-a point `x ∉ Set.range j`, then the line-bundle class of its vanishing ideal sheaf pulls back to `1`
-on `U`. -/
+/-- Along an open immersion $`j : U \longrightarrow X`, if {lean}`closure {x}` is an effective
+Cartier divisor on {lean}`X` for a point {lean}`x ∉ Set.range j`, then the line-bundle class of its
+vanishing ideal sheaf pulls back to $`1` on {lean}`U`. -/
 theorem pullback_mk_toInvertibleSheaf_vanishingIdeal_closure_singleton_eq_one_of_notMem_range
     (j : U ⟶ X) [IsOpenImmersion j] {x : X} (hx : x ∉ Set.range j)
     (h : (vanishingIdeal ⟨closure {x}, isClosed_closure⟩).IsEffectiveCartier) :
@@ -95,10 +104,10 @@ section Factorial
 variable {U X : Scheme.{u}} [IsIntegral X] [IsNoetherian X]
   [∀ x : X, UniqueFactorizationMonoid (X.presheaf.stalk x)]
 
-/-- **Compatibility of `Cl ≃+ Pic` with open restriction.** On a Noetherian locally factorial
-integral scheme `X`, pulling back the line-bundle class attached to a Weil divisor `D` along a
-nonempty open immersion `j : U ⟶ X` agrees with restricting `D` to `U` and taking its line-bundle
-class. -/
+/-- *Compatibility of $`\operatorname{Cl} \simeq_{+} \operatorname{Pic}` with open restriction.* On
+a Noetherian locally factorial integral scheme {lean}`X`, pulling back the line-bundle class
+attached to a Weil divisor {lean}`D` along a nonempty open immersion $`j : U \longrightarrow X`
+agrees with restricting {lean}`D` to {lean}`U` and taking its line-bundle class. -/
 theorem
     toAdditive_pullbackHom_classGroupAddEquivLineBundleClassOfUniqueFactorizationMonoid_divisorClass
     (j : U ⟶ X) [IsOpenImmersion j] [Nonempty U] (D : SchemeWeilDivisor X) :

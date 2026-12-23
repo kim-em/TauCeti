@@ -8,32 +8,40 @@ module
 public import TauCeti.AlgebraicGeometry.EffectiveCartierDivisor.ZeroLocus
 public import TauCeti.AlgebraicGeometry.LineBundle.BaseIdeal.Basic
 public import TauCeti.AlgebraicGeometry.LineBundle.TensorProduct
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Dividing sections of a line bundle by an effective Cartier divisor
 
-Let `D` be an effective Cartier divisor on a scheme `X`, with ideal sheaf `I`, and let `L` be a
-line bundle. Tensoring the inclusion `I ⟶ 𝒪_X` with `L` embeds the twist `L(-D) = I ⊗ L` in `L`
-(`InvertibleSheaf.idealTwistInclusion`). A morphism `ev : F ⟶ L` from a quasicoherent module
-factors through this inclusion exactly when the image ideal of its pairing with the dual line
-bundle is contained in `I`, and then the factorization is unique. For a global section `s` this
-says that `s` is the image of a section of `L(-D)` exactly when the zero scheme of `s` contains
-`D`; the quotient section is `InvertibleSheaf.divideSection`.
+Let $`D` be an effective Cartier divisor on a scheme $`X`, with ideal sheaf $`I`, and let $`L` be a
+line bundle. Tensoring the inclusion $`I \longrightarrow \mathcal{O}_X` with $`L` embeds the twist
+$`L(-D) = I \otimes L` in $`L`
+({forward (full := TauCeti.AlgebraicGeometry.InvertibleSheaf.idealTwistInclusion)}`InvertibleSheaf.idealTwistInclusion`).
+A morphism $`ev : F \longrightarrow L` from a quasicoherent module factors through this inclusion
+exactly when the image ideal of its pairing with the dual line bundle is contained in $`I`, and then
+the factorization is unique. For a global section $`s` this says that $`s` is the image of a section
+of $`L(-D)` exactly when the zero scheme of $`s` contains $`D`; the quotient section is
+{forward (full := TauCeti.AlgebraicGeometry.InvertibleSheaf.divideSection)}`InvertibleSheaf.divideSection`.
 
-If the image ideal of `ev` is exactly `I`, its factorization through `L(-D)` is an epimorphism.
-Applied to the base ideal of a family of sections, this says that dividing the family by its
-base scheme, when that is an effective Cartier divisor, leaves a family without base points
-(`InvertibleSheaf.iSup_nonvanishingLocus_divideSection`). In particular, on an integral scheme a
-nonzero section divided by its own zero divisor vanishes nowhere
-(`InvertibleSheaf.nonvanishingLocus_divideSection_self`).
+If the image ideal of $`\operatorname{ev}` is exactly $`I`, its factorization through $`L(-D)` is an
+epimorphism. Applied to the base ideal of a family of sections, this says that dividing the family
+by its base scheme, when that is an effective Cartier divisor, leaves a family without base points
+({forward (full := TauCeti.AlgebraicGeometry.InvertibleSheaf.iSup_nonvanishingLocus_divideSection)}`InvertibleSheaf.iSup_nonvanishingLocus_divideSection`).
+In particular, on an integral scheme a nonzero section divided by its own zero divisor vanishes
+nowhere
+({forward (full := TauCeti.AlgebraicGeometry.InvertibleSheaf.nonvanishingLocus_divideSection_self)}`InvertibleSheaf.nonvanishingLocus_divideSection_self`).
 
 ## References
 
 * The Stacks Project, Tag 01X0, for the correspondence between effective Cartier divisors and
   invertible sheaves with a regular section.
-* Adapted from `QPainleve/AlgebraicGeometry/CartierDivisor/SectionDivision.lean` in
+* Adapted from [QPainleve/AlgebraicGeometry/CartierDivisor/SectionDivision.lean][SectionDivision] in
   [QPainleve](https://github.com/q-painleve-lean/QPainleve/blob/fbf24d0498f093cb364f38006b99a5182db89c71/QPainleve/AlgebraicGeometry/CartierDivisor/SectionDivision.lean)
   (Apache-2.0).
+
+[SectionDivision]: https://github.com/q-painleve-lean/QPainleve/blob/fbf24d0498f093cb364f38006b99a5182db89c71/QPainleve/AlgebraicGeometry/CartierDivisor/SectionDivision.lean
 -/
 
 public noncomputable section
@@ -47,26 +55,28 @@ namespace TauCeti.AlgebraicGeometry.InvertibleSheaf
 
 variable {X : Scheme.{u}} (L : InvertibleSheaf X) {I : X.IdealSheafData}
 
-/-- The underlying sheaf of the twist `L(-D)` of a line bundle `L` by an effective Cartier divisor
-`D` with ideal sheaf `I` is `I ⊗ L`. -/
+/-- The underlying sheaf of the twist $`L(-D)` of a line bundle {lean}`L` by an effective Cartier
+divisor $`D` with ideal sheaf {lean}`I` is $`I \otimes L`. -/
 def idealTwistIso (hI : I.IsEffectiveCartier) :
     (hI.toInvertibleSheaf.tensorProduct L).obj ≅ I.sheaf ⊗ L.obj :=
   tensorProductObjIso _ _ ≪≫ whiskerRightIso (eqToIso hI.toInvertibleSheaf_obj) _
 
-/-- The inclusion `L(-D) ⟶ L` of the twist of `L` by an effective Cartier divisor `D`, induced by
-the inclusion of the ideal sheaf `I` of `D` into the structure sheaf. -/
+/-- The inclusion $`L(-D) \longrightarrow L` of the twist of {lean}`L` by an effective Cartier
+divisor $`D`, induced by the inclusion of the ideal sheaf {lean}`I` of $`D` into the structure
+sheaf. -/
 def idealTwistInclusion (hI : I.IsEffectiveCartier) :
     (hI.toInvertibleSheaf.tensorProduct L).obj ⟶ L.obj :=
   (L.idealTwistIso hI).hom ≫ I.sheafιUnit ▷ L.obj ≫ (λ_ L.obj).hom
 
-/-- The inclusion `L(-D) ⟶ L` is `I ⊗ L ⟶ 𝒪_X ⊗ L ≅ L`. -/
+/-- The inclusion $`L(-D) \longrightarrow L` is
+$`I \otimes L \longrightarrow \mathcal{O}_X \otimes L \cong L`. -/
 @[reassoc]
 theorem idealTwistInclusion_def (hI : I.IsEffectiveCartier) :
     L.idealTwistInclusion hI = (L.idealTwistIso hI).hom ≫ I.sheafιUnit ▷ L.obj ≫ (λ_ L.obj).hom :=
   (rfl)
 
-/-- The inclusion `L(-D) ⟶ L` is a monomorphism: tensoring with the line bundle `L` preserves the
-monomorphism `I ⟶ 𝒪_X`. -/
+/-- The inclusion $`L(-D) \longrightarrow L` is a monomorphism: tensoring with the line bundle
+{lean}`L` preserves the monomorphism $`I \longrightarrow \mathcal{O}_X`. -/
 instance mono_idealTwistInclusion (hI : I.IsEffectiveCartier) :
     Mono (L.idealTwistInclusion hI) := by
   have h := (tensorRightDualEquivalence L).inverse.map_mono I.sheafιUnit
@@ -75,7 +85,7 @@ instance mono_idealTwistInclusion (hI : I.IsEffectiveCartier) :
   rw [idealTwistInclusion_def]
   infer_instance
 
-/-- The inclusion `L(-D) ⟶ L` is injective on global sections. -/
+/-- The inclusion $`L(-D) \longrightarrow L` is injective on global sections. -/
 theorem idealTwistInclusion_app_injective (hI : I.IsEffectiveCartier) :
     Function.Injective ((L.idealTwistInclusion hI).app ⊤) := by
   let H := hI.toInvertibleSheaf.tensorProduct L
@@ -87,8 +97,8 @@ theorem idealTwistInclusion_app_injective (hI : I.IsEffectiveCartier) :
   apply (cancel_mono (L.idealTwistInclusion hI)).mp
   exact L.obj.unitHomEquivTop.injective ((key t).trans (h.trans (key t').symm))
 
-/-- Pairing the inclusion `L(-D) ⟶ L` with the dual line bundle factors through the inclusion
-`I ⟶ 𝒪_X`. -/
+/-- Pairing the inclusion $`L(-D) \longrightarrow L` with the dual line bundle factors through the
+inclusion $`I \longrightarrow \mathcal{O}_X`. -/
 private theorem dualEvaluation_idealTwistInclusion (hI : I.IsEffectiveCartier) :
     L.dualEvaluation (L.idealTwistInclusion hI) =
       ((L.idealTwistIso hI).hom ▷ _ ≫ (α_ _ _ _).hom ≫ I.sheaf ◁ (ihom.ev L.obj).app _ ≫
@@ -100,9 +110,9 @@ private theorem dualEvaluation_idealTwistInclusion (hI : I.IsEffectiveCartier) :
     associator_naturality_left_assoc, ← whisker_exchange_assoc, Functor.id_obj, unitors_equal,
     rightUnitor_naturality]
 
-/-- **Division by an effective Cartier divisor.** A morphism `ev : F ⟶ L` from a quasicoherent
-module factors through the inclusion `L(-D) ⟶ L` exactly when the image ideal of its pairing
-with the dual line bundle is contained in the ideal sheaf `I` of `D`. -/
+/-- *Division by an effective Cartier divisor.* A morphism $`ev : F \longrightarrow L` from a
+quasicoherent module factors through the inclusion $`L(-D) \longrightarrow L` exactly when the image
+ideal of its pairing with the dual line bundle is contained in the ideal sheaf {lean}`I` of $`D`. -/
 theorem exists_comp_idealTwistInclusion_eq_iff (hI : I.IsEffectiveCartier) {F : X.Modules}
     [F.IsQuasicoherent] (ev : F ⟶ L.obj) :
     (∃ g, g ≫ L.idealTwistInclusion hI = ev) ↔ (L.dualEvaluation ev).imageIdealSheaf ≤ I := by
@@ -119,8 +129,9 @@ theorem exists_comp_idealTwistInclusion_eq_iff (hI : I.IsEffectiveCartier) {F : 
       Scheme.IdealSheafData.sheafHomOfLE_sheafι, ← Scheme.IdealSheafData.sheafιUnit_def,
       toImageIdealSheafTensor_comp]
 
-/-- If the image ideal of the pairing of `ev : F ⟶ L` with the dual line bundle is exactly the
-ideal sheaf `I` of `D`, the factorization of `ev` through `L(-D)` is an epimorphism. -/
+/-- If the image ideal of the pairing of $`ev : F \longrightarrow L` with the dual line bundle is
+exactly the ideal sheaf {lean}`I` of $`D`, the factorization of {lean}`ev` through $`L(-D)` is an
+epimorphism. -/
 theorem epi_of_comp_idealTwistInclusion_eq (hI : I.IsEffectiveCartier) {F : X.Modules}
     [F.IsQuasicoherent] {ev : F ⟶ L.obj} (g : F ⟶ (hI.toInvertibleSheaf.tensorProduct L).obj)
     (hg : g ≫ L.idealTwistInclusion hI = ev) (h : (L.dualEvaluation ev).imageIdealSheaf = I) :
@@ -134,9 +145,9 @@ theorem epi_of_comp_idealTwistInclusion_eq (hI : I.IsEffectiveCartier) {F : X.Mo
   rw [hq]
   infer_instance
 
-/-- A global section `s` of `L` is the image of a section of `L(-D)` exactly when the zero scheme
-of `s` contains `D`, that is, when the zero ideal sheaf of `s` is contained in the ideal sheaf `I`
-of `D`. -/
+/-- A global section {lean}`s` of {lean}`L` is the image of a section of $`L(-D)` exactly when the
+zero scheme of {lean}`s` contains $`D`, that is, when the zero ideal sheaf of {lean}`s` is contained
+in the ideal sheaf {lean}`I` of $`D`. -/
 theorem exists_idealTwistInclusion_app_eq_iff (hI : I.IsEffectiveCartier) (s : Γ(L.obj, ⊤)) :
     (∃ t, (L.idealTwistInclusion hI).app ⊤ t = s) ↔ L.zeroIdealSheaf s ≤ I := by
   let H := hI.toInvertibleSheaf.tensorProduct L
@@ -154,26 +165,27 @@ theorem exists_idealTwistInclusion_app_eq_iff (hI : I.IsEffectiveCartier) (s : �
     exact (unitHomEquivTop_comp H.obj g _).symm.trans
       ((congrArg L.obj.unitHomEquivTop hg).trans (L.obj.unitHomEquivTop.apply_symm_apply s))
 
-/-- The quotient `s / D ∈ Γ(L(-D))` of a global section `s` of `L` whose zero scheme contains the
-effective Cartier divisor `D`: the unique section of `L(-D)` mapping to `s`. -/
+/-- The quotient $`s / D \in \Gamma(L(-D))` of a global section {lean}`s` of {lean}`L` whose zero
+scheme contains the effective Cartier divisor $`D`: the unique section of $`L(-D)` mapping to
+{lean}`s`. -/
 def divideSection (hI : I.IsEffectiveCartier) (s : Γ(L.obj, ⊤)) (hs : L.zeroIdealSheaf s ≤ I) :
     Γ((hI.toInvertibleSheaf.tensorProduct L).obj, ⊤) :=
   ((L.exists_idealTwistInclusion_app_eq_iff hI s).mpr hs).choose
 
-/-- The quotient `s / D` maps to `s` under the inclusion `L(-D) ⟶ L`. -/
+/-- The quotient $`s / D` maps to {lean}`s` under the inclusion $`L(-D) \longrightarrow L`. -/
 @[simp]
 theorem idealTwistInclusion_app_divideSection (hI : I.IsEffectiveCartier) (s : Γ(L.obj, ⊤))
     (hs : L.zeroIdealSheaf s ≤ I) :
     (L.idealTwistInclusion hI).app ⊤ (L.divideSection hI s hs) = s :=
   ((L.exists_idealTwistInclusion_app_eq_iff hI s).mpr hs).choose_spec
 
-/-- The quotient `s / D` is the only section of `L(-D)` mapping to `s`. -/
+/-- The quotient $`s / D` is the only section of $`L(-D)` mapping to {lean}`s`. -/
 theorem eq_divideSection_iff (hI : I.IsEffectiveCartier) (s : Γ(L.obj, ⊤))
     (hs : L.zeroIdealSheaf s ≤ I) (t : Γ((hI.toInvertibleSheaf.tensorProduct L).obj, ⊤)) :
     t = L.divideSection hI s hs ↔ (L.idealTwistInclusion hI).app ⊤ t = s := by
   rw [← (L.idealTwistInclusion_app_injective hI).eq_iff, idealTwistInclusion_app_divideSection]
 
-/-- Dividing the image of a section of `L(-D)` by `D` recovers that section. -/
+/-- Dividing the image of a section of $`L(-D)` by $`D` recovers that section. -/
 @[simp]
 theorem divideSection_idealTwistInclusion_app (hI : I.IsEffectiveCartier)
     (t : Γ((hI.toInvertibleSheaf.tensorProduct L).obj, ⊤))
@@ -181,9 +193,9 @@ theorem divideSection_idealTwistInclusion_app (hI : I.IsEffectiveCartier)
     L.divideSection hI ((L.idealTwistInclusion hI).app ⊤ t) ht = t :=
   ((L.eq_divideSection_iff hI _ ht t).mpr rfl).symm
 
-/-- If the base ideal of a family of sections of `L` is the ideal sheaf `I` of an effective
-Cartier divisor `D`, the evaluation of the sections divided by `D` is an epimorphism onto
-`L(-D)`. -/
+/-- If the base ideal of a family of sections of {lean}`L` is the ideal sheaf {lean}`I` of an
+effective Cartier divisor $`D`, the evaluation of the sections divided by $`D` is an epimorphism
+onto $`L(-D)`. -/
 theorem epi_sectionEvaluation_divideSection {ι : Type u} (s : ι → Γ(L.obj, ⊤))
     (hI : I.IsEffectiveCartier) (h : L.baseIdeal s = I) :
     Epi ((hI.toInvertibleSheaf.tensorProduct L).obj.sectionEvaluation
@@ -193,9 +205,9 @@ theorem epi_sectionEvaluation_divideSection {ι : Type u} (s : ι → Γ(L.obj, 
   refine (sectionEvaluation_comp _ _ _).trans ?_
   simp only [idealTwistInclusion_app_divideSection]
 
-/-- **Removing a Cartier fixed part.** If the base ideal of a family of sections of `L` is the
-ideal sheaf `I` of an effective Cartier divisor `D`, the sections divided by `D` have no common
-zero: their nonvanishing loci cover `X`. -/
+/-- *Removing a Cartier fixed part.* If the base ideal of a family of sections of {lean}`L` is the
+ideal sheaf {lean}`I` of an effective Cartier divisor $`D`, the sections divided by $`D` have no
+common zero: their nonvanishing loci cover {lean}`X`. -/
 theorem iSup_nonvanishingLocus_divideSection {ι : Type u} (s : ι → Γ(L.obj, ⊤))
     (hI : I.IsEffectiveCartier) (h : L.baseIdeal s = I) :
     ⨆ i, (hI.toInvertibleSheaf.tensorProduct L).obj.nonvanishingLocus
@@ -203,8 +215,8 @@ theorem iSup_nonvanishingLocus_divideSection {ι : Type u} (s : ι → Γ(L.obj,
   rw [← baseIdeal_eq_top_iff, baseIdeal_eq_top_iff_epi_sectionEvaluation]
   exact L.epi_sectionEvaluation_divideSection s hI h
 
-/-- On an integral scheme, a nonzero section `s` of `L`, divided by its own zero divisor `Z(s)`,
-is a nowhere vanishing section of `L(-Z(s))`. -/
+/-- On an integral scheme, a nonzero section {lean}`s` of {lean}`L`, divided by its own zero divisor
+$`Z(s)`, is a nowhere vanishing section of $`L(-Z(s))`. -/
 theorem nonvanishingLocus_divideSection_self [IsIntegral X] {s : Γ(L.obj, ⊤)} (hs : s ≠ 0) :
     Scheme.Modules.nonvanishingLocus
       ((L.isEffectiveCartier_zeroIdealSheaf hs).toInvertibleSheaf.tensorProduct L).obj

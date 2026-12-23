@@ -10,36 +10,44 @@ public import TauCeti.Algebra.AlgebraicGroup.HopfIdeal.Central.Basic
 public import TauCeti.Algebra.AlgebraicGroup.HopfIdeal.Points.Kernel
 public import TauCeti.Algebra.AlgebraicGroup.HopfIdeal.Points.Naturality
 public import TauCeti.AlgebraicGeometry.GroupScheme.CentralIsogeny.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Coordinate criterion for central kernels
 
-A morphism `f : H ⟶ K` of commutative Hopf algebras induces contravariantly a morphism
-`Spec K ⟶ Spec H` of affine group schemes. This file identifies the two existing notions of a
-central kernel for that morphism:
+A morphism $`f : H \longrightarrow K` of commutative Hopf algebras induces contravariantly a
+morphism $`\operatorname{Spec} K \longrightarrow \operatorname{Spec} H` of affine group schemes.
+This file identifies the two existing notions of a central kernel for that morphism:
 
-* `GroupScheme.HasCentralKernel` tests the kernel on points valued in every scheme over the base;
-* `HopfIdeal.IsCentral` says that the represented kernel Hopf ideal is central.
+* {name (full := TauCeti.GroupScheme.HasCentralKernel)}`GroupScheme.HasCentralKernel` tests the
+  kernel on points valued in every scheme over the base;
+* {name (full := TauCeti.HopfIdeal.IsCentral)}`HopfIdeal.IsCentral` says that the represented kernel
+  Hopf ideal is central.
 
-The bridge must account for nonaffine test schemes in `HasCentralKernel`. It uses the relative
-`Γ-Spec` multiplicative equivalence from `CommHopfAlgCat.SchemePoints`, so the group law on all
-scheme-valued points is convolution on global sections. Naturality in `H` then identifies the
-kernel of the scheme-valued point map with the points cut out by `kernelHopfIdeal f`.
+The bridge must account for nonaffine test schemes in
+{forward_lean (ns := TauCeti.GroupScheme)}`HasCentralKernel`. It uses the relative
+$`\Gamma-\operatorname{Spec}` multiplicative equivalence from the scheme-points module for
+{name}`CommHopfAlgCat`, so the group law on all scheme-valued points is convolution on global
+sections. Naturality in $`H` then identifies the kernel of the scheme-valued point map with the
+points cut out by $`\operatorname{kernelHopfIdeal}(f)`.
 
 ## Main declarations
 
-* `TauCeti.GroupScheme.hasCentralKernel_hopfSpec_map_iff`: the induced affine group-scheme morphism
-  has central kernel exactly when its kernel Hopf ideal is central.
-* `TauCeti.GroupScheme.isCentralIsogeny_hopfSpec_map_iff`: the resulting coordinate criterion
-  for a central isogeny.
+* {forward}`TauCeti.GroupScheme.hasCentralKernel_hopfSpec_map_iff`: the induced affine group-scheme
+  morphism has central kernel exactly when its kernel Hopf ideal is central.
+* {forward}`TauCeti.GroupScheme.isCentralIsogeny_hopfSpec_map_iff`: the resulting coordinate
+  criterion for a central isogeny.
 
 ## References
 
-* J. S. Milne, *Algebraic Groups* (2017), §§1.k, 2, and 18.a.
-* W. C. Waterhouse, *Introduction to Affine Group Schemes*, Chapters 2 and 10.
+* J. S. Milne, _Algebraic Groups_ (2017), §§1.k, 2, and 18.a.
+* W. C. Waterhouse, _Introduction to Affine Group Schemes_, Chapters 2 and 10.
 
-The relative global-sections comparison uses Mathlib's `algΓAlgSpecAdjunction` and
-`AlgebraicGeometry.Spec.mapMulEquiv`.
+The relative global-sections comparison uses Mathlib's
+{name (full := AlgebraicGeometry.algΓAlgSpecAdjunction)}`algΓAlgSpecAdjunction` and
+{name}`AlgebraicGeometry.Spec.mapMulEquiv`.
 -/
 
 public section
@@ -139,8 +147,9 @@ theorem isCentral_kernelHopfIdeal_of_hasCentralKernel_hopfSpec_map
   have hs := (Subgroup.mem_center_iff.mp hcenter) (eK h)
   exact Commute.of_map eK.injective (commute_iff_eq _ _ |>.mpr hs.symm)
 
-/-- **Coordinate criterion for a central kernel.** The affine group-scheme morphism induced by
-`f : H ⟶ K` has central kernel exactly when its represented kernel Hopf ideal is central. -/
+/-- *Coordinate criterion for a central kernel.* The affine group-scheme morphism induced by
+$`f : H \longrightarrow K` has central kernel exactly when its represented kernel Hopf ideal is
+central. -/
 theorem hasCentralKernel_hopfSpec_map_iff {H K : CommHopfAlgCat.{u} R} (f : H ⟶ K) :
     HasCentralKernel ((hopfSpec (CommRingCat.of R)).map f.op) ↔
       (CommHopfAlgCat.kernelHopfIdeal f).IsCentral :=
@@ -151,7 +160,7 @@ section Ring
 
 variable {k : Type u} [CommRing k] {H K : CommHopfAlgCat.{u} k}
 
-/-- **Coordinate criterion for a central isogeny.** A Hopf-spectrum morphism is a central
+/-- *Coordinate criterion for a central isogeny.* A Hopf-spectrum morphism is a central
 isogeny exactly when it is an isogeny and its represented kernel Hopf ideal is central. -/
 theorem isCentralIsogeny_hopfSpec_map_iff (f : H ⟶ K) :
     IsCentralIsogeny ((hopfSpec (CommRingCat.of k)).map f.op) ↔

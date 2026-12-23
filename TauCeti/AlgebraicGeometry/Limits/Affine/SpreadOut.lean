@@ -9,6 +9,8 @@ public import Mathlib.AlgebraicGeometry.AffineTransitionLimit
 public import Mathlib.AlgebraicGeometry.Pullbacks
 public import Mathlib.CategoryTheory.MorphismProperty.Ind
 
+set_option doc.verso true
+
 /-!
 # Spreading out affine morphism properties
 

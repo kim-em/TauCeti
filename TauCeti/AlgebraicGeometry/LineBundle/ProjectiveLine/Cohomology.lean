@@ -10,17 +10,19 @@ import TauCeti.AlgebraicGeometry.CartierDivisor.Effective.Degree
 import TauCeti.AlgebraicGeometry.Geometrically.Irreducible
 import TauCeti.AlgebraicGeometry.LineBundle.Functoriality
 
+set_option doc.verso true
+
 /-!
 # Cohomology of line bundles on the projective line
 
-On a scheme isomorphic to the projective line, a line bundle of degree at least `-1` has
+On a scheme isomorphic to the projective line, a line bundle of degree at least $`-1` has
 vanishing first cohomology, and a line bundle of negative degree has no nonzero global sections.
-On the projective line, a line bundle of degree `d` has `dim H⁰ = max (d + 1) 0`.
+On the projective line, a line bundle of degree $`d` has $`\dim H^0 = \max (d + 1) 0`.
 
 ## References
 
-* Adapted from
-  [QPainleve's projective-line cohomology](https://github.com/q-painleve-lean/QPainleve/blob/fbf24d0498f093cb364f38006b99a5182db89c71/QPainleve/AlgebraicGeometry/ProjectiveSpectrum/ProjectiveLine/Cohomology.lean)
+* Adapted from [QPainleve's projective-line
+  cohomology](https://github.com/q-painleve-lean/QPainleve/blob/fbf24d0498f093cb364f38006b99a5182db89c71/QPainleve/AlgebraicGeometry/ProjectiveSpectrum/ProjectiveLine/Cohomology.lean)
   (Apache-2.0).
 -/
 
@@ -35,7 +37,7 @@ universe u
 
 variable {Y : Scheme.{u}} {κ : Type u} [Field κ]
 
-/-- On the projective line, a line bundle of degree at least `-1` has vanishing first
+/-- On the projective line, a line bundle of degree at least $`-1` has vanishing first
 cohomology. -/
 theorem subsingleton_cohomology_one (N : InvertibleSheaf (projectiveLine κ))
     (hN : -1 ≤ N.eulerDegree κ) : Subsingleton (Cohomology N.obj 1) := by
@@ -44,8 +46,8 @@ theorem subsingleton_cohomology_one (N : InvertibleSheaf (projectiveLine κ))
     ((Pi.basisFun κ (Fin 2)).subsingleton_cohomology_twistingSheaf_of_neg_card_lt
       (by simp; omega) Nat.one_pos)
 
-/-- On a scheme identified with the projective line over `κ`, a line bundle of degree at
-least `-1` has vanishing first cohomology. -/
+/-- On a scheme identified with the projective line over {lean}`κ`, a line bundle of degree at
+least $`-1` has vanishing first cohomology. -/
 theorem subsingleton_cohomology_one_of_iso (e : projectiveLine κ ≅ Y) (N : InvertibleSheaf Y)
     (hN : -1 ≤ ((InvertibleSheaf.pullback e.hom).obj N).eulerDegree κ) :
     Subsingleton (Cohomology N.obj 1) := by
@@ -55,7 +57,7 @@ theorem subsingleton_cohomology_one_of_iso (e : projectiveLine κ ≅ Y) (N : In
   have := isOver_hom_of_iso e
   exact (e.hom.cohomologyPullbackBaseLinearEquivOfIsIso κ N.obj 1).toEquiv.subsingleton_congr.mp h
 
-/-- On a scheme identified with the projective line over `κ`, a line bundle of negative degree
+/-- On a scheme identified with the projective line over {lean}`κ`, a line bundle of negative degree
 has no nonzero global sections. -/
 theorem subsingleton_sections_of_iso (e : projectiveLine κ ≅ Y) (N : InvertibleSheaf Y)
     (hN : ((InvertibleSheaf.pullback e.hom).obj N).eulerDegree κ < 0) :
@@ -74,15 +76,15 @@ theorem subsingleton_sections_of_iso (e : projectiveLine κ ≅ Y) (N : Invertib
 
 variable (κ)
 
-/-- A line bundle `L` of degree `d` on the projective line has
-`dim_κ H⁰(ℙ¹_κ, L) = max (d + 1) 0`. -/
+/-- A line bundle {lean}`L` of degree $`d` on the projective line has
+$`\dim_{\kappa} H^0(\mathbb{P}^1_{\kappa}, L) = \max (d + 1) 0`. -/
 theorem finrank_cohomology_zero (L : InvertibleSheaf (projectiveLine κ)) :
     Module.finrank κ (Cohomology L.obj 0) = (L.eulerDegree κ + 1).toNat := by
   obtain ⟨e⟩ := (nonempty_iso_twistingSheaf_iff κ L _).mpr rfl
   rw [finrank_cohomology_congr κ e, finrank_cohomology_zero_twistingSheaf]
 
-/-- The twist `A ⊗ B^∨` of line bundles on the projective line has vanishing first cohomology
-when `deg B ≤ deg A + 1`, since it has degree at least `-1`. -/
+/-- The twist $`A \otimes B^\vee` of line bundles on the projective line has vanishing first
+cohomology when $`\deg B \le \deg A + 1`, since it has degree at least $`-1`. -/
 theorem subsingleton_cohomology_one_tensor_dual {A B : InvertibleSheaf (projectiveLine κ)}
     (h : B.eulerDegree κ ≤ A.eulerDegree κ + 1) :
     Subsingleton (Cohomology (A.obj ⊗ B.dual.obj) 1) := by

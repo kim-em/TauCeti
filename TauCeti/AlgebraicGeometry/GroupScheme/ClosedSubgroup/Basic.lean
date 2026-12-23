@@ -10,6 +10,9 @@ public import Mathlib.CategoryTheory.Subobject.Basic
 public import Mathlib.CategoryTheory.Monoidal.Cartesian.CommGrp_
 public import TauCeti.CategoryTheory.Monoidal.Grp.Over
 import TauCeti.CategoryTheory.Subobject.FactorThru
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Closed subgroup schemes
@@ -24,15 +27,15 @@ specialized constructions that import this generic API.
 
 ## Main declarations
 
-* `TauCeti.closedSubgroupMorphismProperty`: the closed-immersion property for morphisms of group
-  schemes.
-* `TauCeti.ClosedSubgroupScheme`: closed subgroup subobjects of a group scheme.
-* `TauCeti.ClosedSubgroupScheme.mk`: the closed subgroup represented by a closed immersion.
-* `TauCeti.ClosedSubgroupScheme.mkIso`: the canonical isomorphism of that closed subgroup with the
-  source of the immersion.
-* `TauCeti.ClosedSubgroupScheme.mapIso`: transport of closed subgroups along an isomorphism of
-  ambient group schemes, compatible with composition of isomorphisms
-  (`TauCeti.ClosedSubgroupScheme.mapIso_trans`).
+* {forward}`TauCeti.closedSubgroupMorphismProperty`: the closed-immersion property for morphisms of
+  group schemes.
+* {forward}`TauCeti.ClosedSubgroupScheme`: closed subgroup subobjects of a group scheme.
+* {forward}`TauCeti.ClosedSubgroupScheme.mk`: the closed subgroup represented by a closed immersion.
+* {forward}`TauCeti.ClosedSubgroupScheme.mkIso`: the canonical isomorphism of that closed subgroup
+  with the source of the immersion.
+* {forward}`TauCeti.ClosedSubgroupScheme.mapIso`: transport of closed subgroups along an isomorphism
+  of ambient group schemes, compatible with composition of isomorphisms
+  ({forward}`TauCeti.ClosedSubgroupScheme.mapIso_trans`).
 -/
 
 public section
@@ -59,16 +62,17 @@ instance closedSubgroupMorphismProperty_respectsIso (X : Scheme.{u}) :
   exact MorphismProperty.RespectsIso.inverseImage (@IsClosedImmersion)
     (Grp.forget _ ⋙ Over.forget _)
 
-/-- A morphism has `closedSubgroupMorphismProperty` exactly when its underlying scheme morphism is
-a closed immersion. -/
+/-- A morphism has {name}`closedSubgroupMorphismProperty` exactly when its underlying scheme
+morphism is a closed immersion. -/
 @[simp]
 lemma closedSubgroupMorphismProperty_iff (X : Scheme.{u})
     {G K : Grp (Over X)} (f : G ⟶ K) :
     closedSubgroupMorphismProperty X f ↔ IsClosedImmersion f.hom.hom.left := by
   rfl
 
-/-- A closed subgroup scheme of `G` is a categorical subobject represented by a closed immersion
-on underlying schemes. The use of `Subobject` identifies presentations isomorphic over `G`. -/
+/-- A closed subgroup scheme of {lean}`G` is a categorical subobject represented by a closed
+immersion on underlying schemes. The use of {name}`Subobject` identifies presentations isomorphic
+over {lean}`G`. -/
 abbrev ClosedSubgroupScheme {X : Scheme.{u}} (G : Grp (Over X)) : Type _ :=
   {P : Subobject G // closedSubgroupMorphismProperty X P.arrow}
 
@@ -157,8 +161,8 @@ lemma mapIso_trans {H K : Grp (Over X)} (e : G ≅ H) (e' : H ≅ K) (P : Closed
     mapIso (e ≪≫ e') P = mapIso e' (mapIso e P) :=
   Subtype.ext (Subobject.map_comp e.hom e'.hom P.val)
 
-/-- A map `g` factors uniquely through a closed subgroup transported along an isomorphism `e`
-exactly when `g ≫ e.inv` factors uniquely through the original closed subgroup. -/
+/-- A map {lean}`g` factors uniquely through a closed subgroup transported along an isomorphism
+{lean}`e` exactly when {lean}`g ≫ e.inv` factors uniquely through the original closed subgroup. -/
 lemma existsUnique_comp_arrow_mapIso_iff {H Y : Grp (Over X)} (e : G ≅ H)
     (P : ClosedSubgroupScheme G) (g : Y ⟶ H) :
     (∃! f : Y ⟶ ((mapIso e P).val : Grp (Over X)), f ≫ (mapIso e P).val.arrow = g) ↔

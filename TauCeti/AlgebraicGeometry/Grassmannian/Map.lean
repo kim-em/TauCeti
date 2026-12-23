@@ -11,11 +11,13 @@ public import TauCeti.RingTheory.Grassmannian.Map
 import TauCeti.AlgebraicGeometry.IdealSheaf.BaseChange
 import TauCeti.AlgebraicGeometry.IdealSheaf.Locality
 
+set_option doc.verso true
+
 /-!
 # Closed Grassmannian embeddings induced by injections
 
-An injection of modules with finite projective cokernel of constant rank `d` induces a closed
-immersion of quotient Grassmannians, increasing the quotient rank by `d`. Its image imposes
+An injection of modules with finite projective cokernel of constant rank $`d` induces a closed
+immersion of quotient Grassmannians, increasing the quotient rank by $`d`. Its image imposes
 upper containment of the kernel in the image of the injection. The defining ideal is the
 incidence ideal with the fixed quotient point given by the cokernel.
 
@@ -27,14 +29,15 @@ splits; the complementary summand need not be invariant.
 ## References
 
 * The Stacks Project, Tag 089R, for the quotient Grassmannian functor.
-* X. Zhu, *An introduction to affine Grassmannians and the geometric Satake equivalence*,
+* X. Zhu, _An introduction to affine Grassmannians and the geometric Satake equivalence_,
   §1.1, for closed transitions between finite lattice charts.
-* [Tau Ceti, inverse-image Grassmannian embeddings]
+* \[Tau Ceti, inverse-image Grassmannian embeddings\]
   (https://github.com/TauCetiProject/TauCeti/pull/47414), for the affine-point isomorphism
   argument, adapted here to image kernels and changing quotient rank.
 
-The construction uses `Module.Grassmannian.incidenceLocus`, `schemeIdealLocus` and the quotient
-product decomposition of `Submodule.nonempty_quotient_map_equiv_prod`.
+The construction uses {name}`Module.Grassmannian.incidenceLocus`,
+{name}`Module.Grassmannian.schemeIdealLocus` and the quotient product decomposition of
+{name}`Submodule.nonempty_quotient_map_equiv_prod`.
 -/
 
 public section
@@ -51,8 +54,8 @@ private noncomputable def upperIncidenceIdealFamily (r : ℕ) (P : G(d, N; R))
     {A : Type u} [CommRing A] [Algebra R A] (T : G(r + d, A ⊗[R] N; A)) : Ideal A :=
   T.incidenceLocus (P.baseChange A)
 
-/-- The closed upper incidence locus: quotient kernels of rank `r + d` contained in the kernel
-of a fixed rank-`d` quotient `P`. -/
+/-- The closed upper incidence locus: quotient kernels of rank $`r + d` contained in the kernel
+of a fixed rank-{lean}`d` quotient {lean}`P`. -/
 noncomputable def schemeUpperIncidence (r : ℕ) (P : G(d, N; R)) :
     (scheme R N (r + d)).IdealSheafData :=
   schemeIdealLocus (upperIncidenceIdealFamily r P)
@@ -75,7 +78,7 @@ theorem schemeUpperIncidence_le_ker_toSchemeHom_iff (r : ℕ) (P : G(d, N; R))
     (fun f T ↦ incidenceLocus_baseChange_map f T P) T).trans
     (incidenceLocus_eq_bot_iff _ _)
 
-/-- The upper incidence closed subscheme represents the kernels contained in `P`. -/
+/-- The upper incidence closed subscheme represents the kernels contained in {lean}`P`. -/
 noncomputable def schemeUpperIncidenceHomEquiv (r : ℕ) (P : G(d, N; R))
     (A : Type u) [CommRing A] [Algebra R A] :
     {T : G(r + d, A ⊗[R] N; A) // T.toSubmodule ≤ (P.baseChange A).toSubmodule} ≃
@@ -359,7 +362,7 @@ theorem isPullback_grassmannianMap_baseChange (R' : Type u) [CommRing R'] [Algeb
     (isPullback_baseChangeHom R R' N (r + d)).flip
 
 /-- Successive injection morphisms agree with the composite injection after identifying
-`(r + d) + d'` with `r + (d + d')`. -/
+$`(r + d) + d'` with $`r + (d + d')`. -/
 @[reassoc]
 theorem grassmannianMap_comp {L : Type u} [AddCommGroup L] [Module R L] {d' : ℕ}
     (i : M →ₗ[R] N) (hi : Function.Injective i)

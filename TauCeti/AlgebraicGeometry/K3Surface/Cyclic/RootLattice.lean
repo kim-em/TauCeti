@@ -13,53 +13,59 @@ import Mathlib.Tactic.IntervalCases
 import Mathlib.Tactic.NormNum.Prime
 import Mathlib.Tactic.Simproc.Divisors
 import Mathlib.Tactic.Simproc.Factors
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The exceptional root lattice of a symplectic cyclic quotient of a K3 surface
 
-Let the cyclic group `C_n` act faithfully and symplectically on a K3 surface `X`, with `n`
-invertible in the algebraically closed ground field, and let `a m` be the number of orbits whose
-stabilizer has order `m`. The quotient `X / C_n` has an `A_{m-1}` singularity at the image of each
-such orbit, and the `m - 1` exceptional `(-2)`-curves over it span a negative definite root lattice
-of type `A_{m-1}` in the Picard lattice of the minimal resolution. The exceptional root lattice of
-the resolution is therefore
+Let the cyclic group $`C_n` act faithfully and symplectically on a K3 surface $`X`, with $`n`
+invertible in the algebraically closed ground field, and let $`a(m)` be the number of orbits whose
+stabilizer has order $`m`. The quotient $`X / C_n` has an $`A_{m-1}` singularity at the image of
+each such orbit, and the $`m - 1` exceptional $`(-2)`-curves over it span a negative definite root
+lattice of type $`A_{m-1}` in the Picard lattice of the minimal resolution. The exceptional root
+lattice of the resolution is therefore
 
-```text
+```
 R = ⨁_{m ∣ n} A_{m-1}(-1) ^ (a m),
 ```
 
-of rank `∑_{m ∣ n} a m * (m - 1)` and signed determinant `(-1) ^ rank * ∏_{m ∣ n} m ^ (a m)`.
+of rank $`\sum_{m \mid n} a(m) \cdot (m - 1)` and signed determinant
+$`(-1)^{\operatorname{rank}} \cdot \prod_{m \mid n} m^{a(m)}`.
 
-The orbit relations of `TauCeti.IsK3CyclicOrbitData` leave the orders
-`n ∈ {1, 2, 3, 4, 5, 6, 7, 8, 11, 14, 15}` when this lattice has rank at most `21`, and force
-the lattices `2 A₁₀`, `A₁₃ ⊕ A₆ ⊕ A₁` and `A₁₄ ⊕ A₄ ⊕ A₂` of rank `20` for `n = 11, 14, 15`.
-This file shows that these three lattices have the square determinants `121`, `196` and `225`
-(in each case `n ^ 2`). In positive characteristic, an exceptional root lattice of rank `20`
-has nonsquare determinant (Dolgachev–Keum), so this excludes the three orders, and the orbit
-relations then determine the number of points fixed by the generator: the pair
-`(n, fixed points)` is one of `(2, 8)`, `(3, 6)`, `(4, 4)`, `(5, 4)`, `(6, 2)`, `(7, 3)`,
-`(8, 2)`. In characteristic zero the rank is at most `19` and the nonsquare hypothesis is
-vacuous.
+The orbit relations of {name}`TauCeti.IsK3CyclicOrbitData` leave the orders
+$`n \in \{1, 2, 3, 4, 5, 6, 7, 8, 11, 14, 15\}` when this lattice has rank at most $`21`, and force
+the lattices $`2 A_{10}`, $`A_{13} \oplus A_6 \oplus A_1` and $`A_{14} \oplus A_4 \oplus A_2` of
+rank $`20` for $`n = 11, 14, 15`. This file shows that these three lattices have the square
+determinants $`121`, $`196` and $`225` (in each case $`n^2`). In positive characteristic, an
+exceptional root lattice of rank $`20` has nonsquare determinant (Dolgachev–Keum), so this excludes
+the three orders, and the orbit relations then determine the number of points fixed by the
+generator: the pair $`(n, \text{fixed points})` is one of $`(2, 8)`, $`(3, 6)`, $`(4, 4)`,
+$`(5, 4)`, $`(6, 2)`, $`(7, 3)`, $`(8, 2)`. In characteristic zero the rank is at most $`19` and the
+nonsquare hypothesis is vacuous.
 
 ## Main definitions
 
-* `TauCeti.cyclicRootLattice n a`: the integral lattice `⨁_{m ∣ n} A_{m-1}(-1) ^ (a m)`.
+* {forward_lean}`TauCeti.cyclicRootLattice n a`: the integral lattice
+  $`\bigoplus_{m \mid n} A_{m-1}(-1)^{a(m)}`.
 
 ## Main results
 
-* `TauCeti.finrank_cyclicRootLattice`, `TauCeti.discriminant_cyclicRootLattice`,
-  `TauCeti.determinant_cyclicRootLattice`: its rank `TauCeti.cyclicRootRank n a`, discriminant
-  `∏_{m ∣ n} m ^ (a m)` and signed determinant.
-* `TauCeti.IsK3CyclicOrbitData.determinant_cyclicRootLattice_eq_sq`: for the orders `11`, `14`
-  and `15` the determinant is `n ^ 2`.
-* `TauCeti.IsK3CyclicOrbitData.le_eight_of_not_isSquare`: if a rank-`20` exceptional lattice has
-  nonsquare determinant, then `n ≤ 8`.
-* `TauCeti.IsK3CyclicOrbitData.mem_fixedPointTable`: the order of the action and the number of
-  points fixed by its generator form one of the seven pairs above.
+* {forward}`TauCeti.finrank_cyclicRootLattice`, {forward}`TauCeti.discriminant_cyclicRootLattice`,
+  {forward}`TauCeti.determinant_cyclicRootLattice`: its rank
+  {forward_lean}`TauCeti.cyclicRootRank n a`, discriminant $`\prod_{m \mid n} m^{a m}` and signed
+  determinant.
+* {forward}`TauCeti.IsK3CyclicOrbitData.determinant_cyclicRootLattice_eq_sq`: for the orders $`11`,
+  $`14` and $`15` the determinant is $`n^2`.
+* {forward}`TauCeti.IsK3CyclicOrbitData.le_eight_of_not_isSquare`: if a rank-$`20` exceptional
+  lattice has nonsquare determinant, then $`n \le 8`.
+* {forward}`TauCeti.IsK3CyclicOrbitData.mem_fixedPointTable`: the order of the action and the number
+  of points fixed by its generator form one of the seven pairs above.
 
 ## References
 
-* V. V. Nikulin, *Finite automorphism groups of Kähler K3 surfaces*, Trans. Moscow Math. Soc.
+* V. V. Nikulin, _Finite automorphism groups of Kähler K3 surfaces_, Trans. Moscow Math. Soc.
   38 (1980), §5.
 * I. Dolgachev and J. Keum, *Finite groups of symplectic automorphisms of K3 surfaces in positive
   characteristic*, Ann. of Math. 169 (2009), Lemmas 3.1–3.2 and Theorem 3.3.
@@ -71,12 +77,12 @@ namespace TauCeti
 
 open IntegralLattice
 
-/-- **The exceptional root lattice** `⨁_{m ∣ n} A_{m-1}(-1) ^ (a m)` of the minimal resolution of
-the quotient of a K3 surface by a symplectic action of the cyclic group of order `n` with `a m`
-orbits whose stabilizer has order `m`. It has one summand for each pair `⟨m, i⟩` with `m ∣ n` and
-`i < a m`: the type `A_{m-1}` root lattice with its form negated, the lattice spanned by the
-exceptional `(-2)`-curves over the image of an orbit with stabilizer of order `m`. Summands with
-`m = 1` have rank `0`. -/
+/-- *The exceptional root lattice* $`\bigoplus_{m \mid n} A_{m-1}(-1)^{a(m)}` of the minimal
+resolution of the quotient of a K3 surface by a symplectic action of the cyclic group of order
+{lean}`n` with $`a(m)` orbits whose stabilizer has order $`m`. It has one summand for each pair
+$`\langle m, i\rangle` with $`m \mid n` and $`i < a(m)`: the type $`A_{m-1}` root lattice with its
+form negated, the lattice spanned by the exceptional $`(-2)`-curves over the image of an orbit with
+stabilizer of order $`m`. Summands with $`m = 1` have rank $`0`. -/
 noncomputable def cyclicRootLattice (n : ℕ) (a : ℕ → ℕ) :
     IntegralLattice (∀ p : Σ m : n.divisors, Fin (a m), Fin ((p.1 : ℕ) - 1) → ℚ) :=
   -pi fun p ↦ typeARootLattice ((p.1 : ℕ) - 1)
@@ -95,7 +101,7 @@ theorem isNegDef_cyclicRootLattice (n : ℕ) (a : ℕ → ℕ) : (cyclicRootLatt
   rw [cyclicRootLattice_def, isNegDef_neg_iff, isPosDef_pi_iff]
   exact fun _ ↦ isPosDef_typeARootLattice _
 
-/-- The rank of the exceptional root lattice is `∑_{m ∣ n} a m * (m - 1)`. -/
+/-- The rank of the exceptional root lattice is $`\sum_{m \mid n} a(m) \cdot (m - 1)`. -/
 @[simp]
 theorem finrank_cyclicRootLattice (n : ℕ) (a : ℕ → ℕ) :
     Module.finrank ℤ (cyclicRootLattice n a) = cyclicRootRank n a := by
@@ -103,8 +109,8 @@ theorem finrank_cyclicRootLattice (n : ℕ) (a : ℕ → ℕ) :
     ← Finset.sum_coe_sort n.divisors, Fintype.sum_sigma]
   simp [finrank_carrier]
 
-/-- The discriminant of the exceptional root lattice is `∏_{m ∣ n} m ^ (a m)`: the type `A_{m-1}`
-root lattice has discriminant `m`. -/
+/-- The discriminant of the exceptional root lattice is $`\prod_{m \mid n} m^{a m}`: the type
+$`A_{m-1}` root lattice has discriminant $`m`. -/
 @[simp]
 theorem discriminant_cyclicRootLattice (n : ℕ) (a : ℕ → ℕ) :
     (cyclicRootLattice n a).discriminant = ∏ m ∈ n.divisors, m ^ a m := by
@@ -114,7 +120,8 @@ theorem discriminant_cyclicRootLattice (n : ℕ) (a : ℕ → ℕ) :
   simp [Nat.sub_add_cancel (Nat.pos_of_mem_divisors m.property)]
 
 /-- The signed determinant of the exceptional root lattice is
-`(-1) ^ rank * ∏_{m ∣ n} m ^ (a m)`, the lattice being negative definite. -/
+$`(-1)^{\operatorname{rank}} \cdot \prod_{m \mid n} m^{a(m)}`, the lattice being negative definite.
+-/
 theorem determinant_cyclicRootLattice (n : ℕ) (a : ℕ → ℕ) :
     (cyclicRootLattice n a).determinant =
       (-1) ^ cyclicRootRank n a * ∏ m ∈ n.divisors, (m : ℤ) ^ a m := by
@@ -127,9 +134,10 @@ theorem determinant_cyclicRootLattice (n : ℕ) (a : ℕ → ℕ) :
   congr 2
   omega
 
-/-- **The exceptional root lattices of orders `11`, `14` and `15` have square determinant.** For
-these orders the orbit relations force the lattices `2 A₁₀`, `A₁₃ ⊕ A₆ ⊕ A₁` and
-`A₁₄ ⊕ A₄ ⊕ A₂` of rank `20`, with determinants `121`, `196` and `225`, in each case `n ^ 2`. -/
+/-- *The exceptional root lattices of orders $`11`, $`14` and $`15` have square determinant.* For
+these orders the orbit relations force the lattices $`2 A_{10}`, $`A_{13} \oplus A_6 \oplus A_1` and
+$`A_{14} \oplus A_4 \oplus A_2` of rank $`20`, with determinants $`121`, $`196` and $`225`, in each
+case $`n^2`. -/
 theorem IsK3CyclicOrbitData.determinant_cyclicRootLattice_eq_sq {n : ℕ} {a : ℕ → ℕ}
     (h : IsK3CyclicOrbitData n a) (hn : n = 11 ∨ n = 14 ∨ n = 15) :
     (cyclicRootLattice n a).determinant = n ^ 2 := by
@@ -141,9 +149,9 @@ theorem IsK3CyclicOrbitData.determinant_cyclicRootLattice_eq_sq {n : ℕ} {a : �
   · obtain ⟨h3, h5, h15⟩ := h.orbitCounts_fifteen
     simp [Nat.divisors_ofNat, h3, h5, h15]
 
-/-- **Exclusion of the orders `11`, `14` and `15`.** If the orbit relations hold for the cyclic
-group of order `n`, the exceptional root lattice has rank at most `21`, and its determinant is not
-a square when its rank is `20` (as holds in positive characteristic), then `n ≤ 8`. -/
+/-- *Exclusion of the orders $`11`, $`14` and $`15`.* If the orbit relations hold for the cyclic
+group of order {lean}`n`, the exceptional root lattice has rank at most $`21`, and its determinant
+is not a square when its rank is $`20` (as holds in positive characteristic), then $`n \le 8`. -/
 theorem IsK3CyclicOrbitData.le_eight_of_not_isSquare {n : ℕ} {a : ℕ → ℕ}
     (h : IsK3CyclicOrbitData n a) (hrank : cyclicRootRank n a ≤ 21)
     (hsq : cyclicRootRank n a = 20 → ¬IsSquare (cyclicRootLattice n a).determinant) : n ≤ 8 := by
@@ -157,10 +165,11 @@ theorem IsK3CyclicOrbitData.le_eight_of_not_isSquare {n : ℕ} {a : ℕ → ℕ}
   rw [h.determinant_cyclicRootLattice_eq_sq h']
   exact ⟨n, sq (n : ℤ)⟩
 
-/-- **The element-order and fixed-point table.** If the orbit relations hold for the cyclic group
-of order `n > 1`, the exceptional root lattice has rank at most `21`, and its determinant is not a
-square when its rank is `20`, then the order `n` and the number of points fixed by a generator form
-one of the pairs `(2, 8)`, `(3, 6)`, `(4, 4)`, `(5, 4)`, `(6, 2)`, `(7, 3)`, `(8, 2)`. -/
+/-- *The element-order and fixed-point table.* If the orbit relations hold for the cyclic group of
+order $`n > 1`, the exceptional root lattice has rank at most $`21`, and its determinant is not a
+square when its rank is $`20`, then the order {lean}`n` and the number of points fixed by a
+generator form one of the pairs $`(2, 8)`, $`(3, 6)`, $`(4, 4)`, $`(5, 4)`, $`(6, 2)`, $`(7, 3)`,
+$`(8, 2)`. -/
 theorem IsK3CyclicOrbitData.mem_fixedPointTable {n : ℕ} {a : ℕ → ℕ}
     (h : IsK3CyclicOrbitData n a) (hn : 1 < n) (hrank : cyclicRootRank n a ≤ 21)
     (hsq : cyclicRootRank n a = 20 → ¬IsSquare (cyclicRootLattice n a).determinant) :

@@ -14,23 +14,30 @@ import TauCeti.Algebra.Category.ModuleCat.Sheaf.Hom
 import TauCeti.Algebra.Category.ModuleCat.Sheaf.Over
 import TauCeti.CategoryTheory.Thin
 import TauCeti.RingTheory.MvPolynomial.Finrank
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Recovery of a line bundle from its morphism to projective space
 
-The morphism defined by a generating family of sections pulls the twisting sheaf `𝒪(1)`
+The morphism defined by a generating family of sections pulls the twisting sheaf $`\mathcal{O}(1)`
 back to the original line bundle. The comparison carries every homogeneous coordinate
 section to the section defining that coordinate.
 
-The semilinear map `evalProjectiveLinearForm` sends each variable `Xᵢ` to the section `sᵢ` and
-acts on coefficients by `c`. With `map_sum`, `LinearMap.map_smulₛₗ` and
-`evalProjectiveLinearForm_X`, this computes a linear combination of the variables as the
-corresponding combination of the sections. For a generating family, evaluation agrees with
-pullback followed by the recovery isomorphism (`evalProjectiveLinearForm_apply`).
+The semilinear map
+{forward (full := TauCeti.AlgebraicGeometry.InvertibleSheaf.evalProjectiveLinearForm)}`evalProjectiveLinearForm`
+sends each variable $`X_i` to the section $`s_i` and acts on coefficients by $`c`. With
+{name}`map_sum`, {name}`LinearMap.map_smulₛₗ` and
+{forward (full := TauCeti.AlgebraicGeometry.InvertibleSheaf.evalProjectiveLinearForm_X)}`evalProjectiveLinearForm_X`,
+this computes a linear combination of the variables as the corresponding combination of the
+sections. For a generating family, evaluation agrees with pullback followed by the recovery
+isomorphism
+({forward (full := TauCeti.AlgebraicGeometry.InvertibleSheaf.evalProjectiveLinearForm_apply)}`evalProjectiveLinearForm_apply`).
 
 ## References
 
-* R. Hartshorne, *Algebraic Geometry*, Chapter II, Theorem 7.1.
+* R. Hartshorne, _Algebraic Geometry_, Chapter II, Theorem 7.1.
 -/
 
 public section
@@ -227,7 +234,7 @@ private theorem isIso_pullbackTwistMap : IsIso (L.pullbackTwistMap s c hcover) :
   simpa only [← Functor.map_comp_apply, ← op_comp,
     Subsingleton.elim (j ≫ V.leTop) (j ≫ homOfLE (le_top : V ≤ ⊤))] using h
 
-/-- Pulling `𝒪(1)` back along the morphism defined by a generating family of sections
+/-- Pulling $`\mathcal{O}(1)` back along the morphism defined by a generating family of sections
 recovers the original line bundle. -/
 def projectiveMapPullbackTwistingSheafIso :
     (Scheme.Modules.pullback (L.projectiveMap s c hcover)).obj
@@ -287,7 +294,7 @@ local notation "g" => L.projectiveMap s c hcover
 local notation "e" => L.projectiveMapPullbackTwistingSheafIso s c hcover
 
 /-- Evaluate a homogeneous linear form on a family of sections by sending each variable to
-its section and mapping coefficients along `c`. -/
+its section and mapping coefficients along {lean}`c`. -/
 def evalProjectiveLinearForm : 𝒜 1 →ₛₗ[c] Γ(L.obj, ⊤) :=
   Finsupp.linearCombination Γ(X, ⊤) s ∘ₛₗ Finsupp.mapRange.linearMap c.toSemilinearMap ∘ₛₗ
     (homogeneousSubmoduleOneBasis (R := R) (σ := I)).repr.toLinearMap
@@ -302,7 +309,7 @@ theorem evalProjectiveLinearForm_X (i : I) :
     Module.Basis.repr_self, Finsupp.mapRange.linearMap_apply, Finsupp.mapRange_single,
     RingHom.coe_toSemilinearMap, map_one, Finsupp.linearCombination_single, one_smul]
 
-/-- For a generating family, evaluation pulls back the section of `𝒪(1)` along the
+/-- For a generating family, evaluation pulls back the section of $`\mathcal{O}(1)` along the
 projective map and identifies it with a section of the line bundle by the recovery isomorphism. -/
 theorem evalProjectiveLinearForm_apply (p : 𝒜 1) :
     L.evalProjectiveLinearForm s c p =

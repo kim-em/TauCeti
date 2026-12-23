@@ -10,77 +10,86 @@ public import TauCeti.AlgebraicGeometry.IntersectionNumber.Basic
 public import TauCeti.AlgebraicGeometry.LineBundle.BaseChange
 public import TauCeti.AlgebraicGeometry.LineBundle.ProjectiveLine.Basic
 public import TauCeti.AlgebraicGeometry.IdealSheaf.SubschemeMap
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Exceptional curves of the first kind
 
-An **exceptional curve of the first kind** on a scheme `X` is a closed subscheme `E ⊆ X` such that
+An *exceptional curve of the first kind* on a scheme $`X` is a closed subscheme $`E \subseteq X`
+such that
 
-* `E` is an effective Cartier divisor on `X`,
-* `E` is isomorphic to the projective line `ℙ¹_κ` over some field `κ`, and
-* the normal bundle `𝒪_X(E)|_E` is `𝒪_{ℙ¹_κ}(-1)`; equivalently, the conormal bundle
-  `𝒪_X(-E)|_E`, the restriction of the ideal sheaf of `E`, is `𝒪_{ℙ¹_κ}(1)`.
+* $`E` is an effective Cartier divisor on $`X`,
+* $`E` is isomorphic to the projective line $`\mathbb{P}^1_{\kappa}` over some field $`\kappa`, and
+* the normal bundle $`\mathcal{O}_X(E)|_E` is $`\mathcal{O}_{\mathbb{P}^1_{\kappa}}(-1)`;
+  equivalently, the conormal bundle $`\mathcal{O}_X(-E)|_E`, the restriction of the ideal sheaf of
+  $`E`, is $`\mathcal{O}_{\mathbb{P}^1_{\kappa}}(1)`.
 
-These are the curves that Castelnuovo's criterion contracts to a regular point, and a regular
-model of a curve over a discrete valuation ring is relatively minimal when its special fibre
-contains none of them. The field `κ` is not part of the data: it is recovered as the field
-`Γ(E, 𝒪_E)` of global functions on `E`
-(`AlgebraicGeometry.Scheme.IdealSheafData.IsExceptionalCurveOfFirstKind.isField_globalSections`).
-The normal bundle condition is stated with the conormal bundle, the pullback of the invertible
-sheaf `I` itself, because that is how Tau Ceti represents an effective Cartier divisor
-(`AlgebraicGeometry.Scheme.IdealSheafData.IsEffectiveCartier.toInvertibleSheaf`). In terms of
-intersection numbers it says `(E · E) = -1` over `κ`
-(`AlgebraicGeometry.Scheme.IdealSheafData.isExceptionalCurveOfFirstKind_iff_intersectionNumber`).
+These are the curves that Castelnuovo's criterion contracts to a regular point, and a regular model
+of a curve over a discrete valuation ring is relatively minimal when its special fibre contains none
+of them. The field $`\kappa` is not part of the data: it is recovered as the field
+$`\Gamma(E, \mathcal{O}_E)` of global functions on $`E`
+({forward}`AlgebraicGeometry.Scheme.IdealSheafData.IsExceptionalCurveOfFirstKind.isField_globalSections`).
+The normal bundle condition is stated with the conormal bundle, the pullback of the invertible sheaf
+$`I` itself, because that is how Tau Ceti represents an effective Cartier divisor
+({name}`AlgebraicGeometry.Scheme.IdealSheafData.IsEffectiveCartier.toInvertibleSheaf`). In terms of
+intersection numbers it says $`(E \cdot E) = -1` over $`\kappa`
+({forward}`AlgebraicGeometry.Scheme.IdealSheafData.isExceptionalCurveOfFirstKind_iff_intersectionNumber`).
 
 The cohomological and numerical invariants of an exceptional curve do not depend on the chosen
 field:
 
-* `E` is an integral curve, and its structure sheaf has no higher cohomology, `Hⁿ(E, 𝒪_E) = 0` for
-  `n ≥ 1`; in particular `E` has genus zero over its constant field and over every field `k` over
-  which `E` lies;
-* whenever `E` is regarded as a scheme over a field `k`, for instance the residue field of a
-  discrete valuation ring through the special fibre of a model, its self-intersection over `k` is
-  minus its weight, `(E · E) = -dim_k H⁰(E, 𝒪_E)`, and the conormal bundle has degree
-  `dim_k H⁰(E, 𝒪_E)`.
+* $`E` is an integral curve, and its structure sheaf has no higher cohomology,
+  $`H^n(E, \mathcal{O}_E) = 0` for $`n \ge 1`; in particular $`E` has genus zero over its constant
+  field and over every field $`k` over which $`E` lies;
+* whenever $`E` is regarded as a scheme over a field $`k`, for instance the residue field of a
+  discrete valuation ring through the special fibre of a model, its self-intersection over $`k` is
+  minus its weight, $`(E \cdot E) = -\dim_k H^0(E, \mathcal{O}_E)`, and the conormal bundle has
+  degree $`\dim_k H^0(E, \mathcal{O}_E)`.
 
-For a component `Cⱼ` of the special fibre of a regular model, these say that `j` is a
-`(-1)`-index of the numerical type (`TauCeti.NumericalType.IsMinusOneIndex`); see
-`TauCeti.AlgebraicGeometry.IntersectionNumber.ExceptionalCurve.SpecialFiber`.
+For a component $`C_j` of the special fibre of a regular model, these say that $`j` is a
+$`(-1)`-index of the numerical type
+({name (scope := "TauCeti.AlgebraicGeometry.Curves.StableReduction.NumericalType.Minimal")}`TauCeti.NumericalType.IsMinusOneIndex`);
+see {module -checked}`TauCeti.AlgebraicGeometry.IntersectionNumber.ExceptionalCurve.SpecialFiber`.
 
 ## Main definitions
 
-* `AlgebraicGeometry.Scheme.IdealSheafData.IsExceptionalCurveOfFirstKind`: the closed subscheme
-  cut out by `I` is an exceptional curve of the first kind.
+* {forward}`AlgebraicGeometry.Scheme.IdealSheafData.IsExceptionalCurveOfFirstKind`: the closed
+  subscheme cut out by $`I` is an exceptional curve of the first kind.
 
 ## Main results
 
-* `AlgebraicGeometry.Scheme.IdealSheafData.isExceptionalCurveOfFirstKind_iff_intersectionNumber`:
-  the normal bundle condition is the self-intersection `(E · E) = -1` over `κ`.
-* `AlgebraicGeometry.Scheme.IdealSheafData.IsExceptionalCurveOfFirstKind.isField_globalSections`:
-  the global functions on `E` form a field.
-* `IsExceptionalCurveOfFirstKind.isIntegral_subscheme` and
-  `IsExceptionalCurveOfFirstKind.topologicalKrullDim_subscheme`: `E` is an integral curve, so in
-  particular `I ≠ ⊤` (`not_isExceptionalCurveOfFirstKind_top`).
-* `AlgebraicGeometry.Scheme.IdealSheafData.isExceptionalCurveOfFirstKind_comap_iff_of_isIso`:
+* {forward}`AlgebraicGeometry.Scheme.IdealSheafData.isExceptionalCurveOfFirstKind_iff_intersectionNumber`:
+  the normal bundle condition is the self-intersection $`(E \cdot E) = -1` over $`\kappa`.
+* {forward}`AlgebraicGeometry.Scheme.IdealSheafData.IsExceptionalCurveOfFirstKind.isField_globalSections`:
+  the global functions on $`E` form a field.
+* {forward (full := AlgebraicGeometry.Scheme.IdealSheafData.IsExceptionalCurveOfFirstKind.isIntegral_subscheme)}`IsExceptionalCurveOfFirstKind.isIntegral_subscheme`
+  and
+  {forward (full := AlgebraicGeometry.Scheme.IdealSheafData.IsExceptionalCurveOfFirstKind.topologicalKrullDim_subscheme)}`IsExceptionalCurveOfFirstKind.topologicalKrullDim_subscheme`:
+  $`E` is an integral curve, so in particular $`I \ne \top`
+  ({forward (full := AlgebraicGeometry.Scheme.IdealSheafData.not_isExceptionalCurveOfFirstKind_top)}`not_isExceptionalCurveOfFirstKind_top`).
+* {forward}`AlgebraicGeometry.Scheme.IdealSheafData.isExceptionalCurveOfFirstKind_comap_iff_of_isIso`:
   being an exceptional curve of the first kind is invariant under isomorphisms of schemes.
-* `IsExceptionalCurveOfFirstKind.subsingleton_cohomology_succ_trivial`: `Hⁿ(E, 𝒪_E) = 0` for
-  `n ≥ 1`, with the genus-zero consequences
-  `IsExceptionalCurveOfFirstKind.finrank_globalSections_cohomology_one_trivial_eq_zero` and
-  `IsExceptionalCurveOfFirstKind.finrank_cohomology_one_trivial_eq_zero`.
-* `AlgebraicGeometry.Scheme.IdealSheafData.IsExceptionalCurveOfFirstKind.intersectionNumber_self`:
-  `(E · E) = -dim_k H⁰(E, 𝒪_E)` over every field `k` over which `E` lies, and
-  `IsExceptionalCurveOfFirstKind.intersectionNumber_mk_toInvertibleSheaf`: the conormal bundle
-  has degree `dim_k H⁰(E, 𝒪_E)`.
+* {forward (full := AlgebraicGeometry.Scheme.IdealSheafData.IsExceptionalCurveOfFirstKind.subsingleton_cohomology_succ_trivial)}`IsExceptionalCurveOfFirstKind.subsingleton_cohomology_succ_trivial`:
+  $`H^n(E, \mathcal{O}_E) = 0` for $`n \ge 1`, with the genus-zero consequences
+  {forward (full := AlgebraicGeometry.Scheme.IdealSheafData.IsExceptionalCurveOfFirstKind.finrank_globalSections_cohomology_one_trivial_eq_zero)}`IsExceptionalCurveOfFirstKind.finrank_globalSections_cohomology_one_trivial_eq_zero`
+  and
+  {forward (full := AlgebraicGeometry.Scheme.IdealSheafData.IsExceptionalCurveOfFirstKind.finrank_cohomology_one_trivial_eq_zero)}`IsExceptionalCurveOfFirstKind.finrank_cohomology_one_trivial_eq_zero`.
+* {forward}`AlgebraicGeometry.Scheme.IdealSheafData.IsExceptionalCurveOfFirstKind.intersectionNumber_self`:
+  $`(E \cdot E) = -\dim_k H^0(E, \mathcal{O}_E)` over every field $`k` over which $`E` lies, and
+  {forward (full := AlgebraicGeometry.Scheme.IdealSheafData.IsExceptionalCurveOfFirstKind.intersectionNumber_mk_toInvertibleSheaf)}`IsExceptionalCurveOfFirstKind.intersectionNumber_mk_toInvertibleSheaf`:
+  the conormal bundle has degree $`\dim_k H^0(E, \mathcal{O}_E)`.
 
 ## References
 
-* The Stacks Project, Chapter *Resolution of Surfaces*, the definition of exceptional curves of
+* The Stacks Project, Chapter _Resolution of Surfaces_, the definition of exceptional curves of
   the first kind and Castelnuovo's contractibility criterion.
-* Q. Liu, *Algebraic Geometry and Arithmetic Curves*, Section 9.3, on exceptional divisors and
+* Q. Liu, _Algebraic Geometry and Arithmetic Curves_, Section 9.3, on exceptional divisors and
   Castelnuovo's criterion on regular fibred surfaces.
 * The comparison along a Cartier pullback identifying the curves follows
-  `QPainleve/AlgebraicGeometry/IntersectionNumber/ExceptionalCurve/Comparison.lean` in
-  [QPainleve](https://github.com/q-painleve-lean/QPainleve) (Apache-2.0).
+  [QPainleve/AlgebraicGeometry/IntersectionNumber/ExceptionalCurve/Comparison.lean](https://github.com/q-painleve-lean/QPainleve/blob/HEAD/QPainleve/AlgebraicGeometry/IntersectionNumber/ExceptionalCurve/Comparison.lean)
+  in [QPainleve](https://github.com/q-painleve-lean/QPainleve) (Apache-2.0).
 -/
 
 public section
@@ -97,22 +106,24 @@ namespace AlgebraicGeometry.Scheme.IdealSheafData
 
 variable {X : Scheme.{u}}
 
-/-- The closed subscheme `E` cut out by the ideal sheaf `I` is an **exceptional curve of the first
-kind**: `E` is an effective Cartier divisor, there is an isomorphism `e : ℙ¹_κ ≅ E` for some field
-`κ`, and the conormal bundle `𝒪_X(-E)|_E` pulls back along `e` to the twisting sheaf `𝒪(1)`.
-Dually, the normal bundle `𝒪_X(E)|_E` is `𝒪(-1)`. -/
+/-- The closed subscheme $`E` cut out by the ideal sheaf {lean}`I` is an *exceptional curve of the
+first kind*: $`E` is an effective Cartier divisor, there is an isomorphism
+$`e : \mathbb{P}^1_{\kappa} \cong E` for some field $`\kappa`, and the conormal bundle
+$`\mathcal{O}_X(-E)|_E` pulls back along $`e` to the twisting sheaf $`\mathcal{O}(1)`. Dually, the
+normal bundle $`\mathcal{O}_X(E)|_E` is $`\mathcal{O}(-1)`. -/
 structure IsExceptionalCurveOfFirstKind (I : X.IdealSheafData) : Prop where
   /-- An exceptional curve of the first kind is an effective Cartier divisor. -/
   isEffectiveCartier : I.IsEffectiveCartier
   /-- An exceptional curve of the first kind is a projective line whose conormal bundle is
-  `𝒪(1)`. -/
+  $`\mathcal{O}(1)`. -/
   exists_iso : ∃ (κ : Type u) (_ : Field κ) (e : projectiveLine κ ≅ I.subscheme),
     Nonempty (((InvertibleSheaf.pullback (e.hom ≫ I.subschemeι)).obj
       isEffectiveCartier.toInvertibleSheaf).obj ≅
         Proj.twistingSheaf (SymmetricAlgebra.homogeneousSubmodule κ (Fin 2 → κ)) 1)
 
-/-- The conormal bundle of `E` is `𝒪(1)` along an isomorphism `e : ℙ¹_κ ≅ E` exactly when the
-self-intersection of `E`, computed on `ℙ¹_κ` over `κ`, is `-1`. -/
+/-- The conormal bundle of $`E` is $`\mathcal{O}(1)` along an isomorphism
+$`e : \mathbb{P}^1_{\kappa} \cong E` exactly when the self-intersection of $`E`, computed on
+$`\mathbb{P}^1_{\kappa}` over {lean}`κ`, is $`-1`. -/
 private lemma nonempty_iso_twistingSheaf_iff_intersectionNumber {I : X.IdealSheafData}
     (hI : I.IsEffectiveCartier) {κ : Type u} [Field κ] (e : projectiveLine κ ≅ I.subscheme) :
     Nonempty (((InvertibleSheaf.pullback (e.hom ≫ I.subschemeι)).obj
@@ -124,10 +135,11 @@ private lemma nonempty_iso_twistingSheaf_iff_intersectionNumber {I : X.IdealShea
     LineBundleClass.pullback_inv, LineBundleClass.pullback_mk, projectiveLine.eulerDegree_inv,
     LineBundleClass.eulerDegree_mk, neg_inj]
 
-/-- **Exceptional curves of the first kind by their self-intersection.** The closed subscheme `E`
-cut out by `I` is an exceptional curve of the first kind exactly when it is an effective Cartier
-divisor isomorphic, by some `e : ℙ¹_κ ≅ E`, to a projective line over a field `κ` on which the
-normal bundle `𝒪_X(E)|_E` has degree `-1`, that is, `(E · E) = -1` over `κ`. -/
+/-- *Exceptional curves of the first kind by their self-intersection.* The closed subscheme $`E` cut
+out by {lean}`I` is an exceptional curve of the first kind exactly when it is an effective Cartier
+divisor isomorphic, by some $`e : \mathbb{P}^1_{\kappa} \cong E`, to a projective line over a field
+$`\kappa` on which the normal bundle $`\mathcal{O}_X(E)|_E` has degree $`-1`, that is,
+$`(E \cdot E) = -1` over $`\kappa`. -/
 theorem isExceptionalCurveOfFirstKind_iff_intersectionNumber {I : X.IdealSheafData} :
     I.IsExceptionalCurveOfFirstKind ↔
       ∃ hI : I.IsEffectiveCartier, ∃ (κ : Type u) (_ : Field κ)
@@ -166,8 +178,8 @@ theorem isIntegral_subscheme : IsIntegral I.subscheme := by
   obtain ⟨κ, _, e, -⟩ := hE.exists_iso
   exact .of_isIso e.hom
 
-/-- **The constant field of an exceptional curve.** The global functions on an exceptional curve
-of the first kind `E ≅ ℙ¹_κ` form a field, isomorphic to `κ`. -/
+/-- *The constant field of an exceptional curve.* The global functions on an exceptional curve
+of the first kind $`E \cong \mathbb{P}^1_{\kappa}` form a field, isomorphic to $`\kappa`. -/
 theorem isField_globalSections : IsField Γ(I.subscheme, ⊤) := by
   obtain ⟨κ, _, e, -⟩ := hE.exists_iso
   have := hE.isIntegral_subscheme
@@ -179,9 +191,9 @@ theorem topologicalKrullDim_subscheme : topologicalKrullDim I.subscheme = 1 := b
   rw [← IsHomeomorph.topologicalKrullDim_eq _ e.hom.homeomorph.isHomeomorph]
   exact (projectiveLine.isCurveOver κ).topologicalKrullDim_eq_one
 
-/-- **An exceptional curve has no higher cohomology of the structure sheaf**: `Hⁿ(E, 𝒪_E) = 0`
-for `n ≥ 1`, as on the projective line. In particular `E` has genus zero, and its higher
-cohomology is finite-dimensional over every field over which `E` lies. -/
+/-- *An exceptional curve has no higher cohomology of the structure sheaf*:
+$`H^n(E, \mathcal{O}_E) = 0` for $`n \ge 1`, as on the projective line. In particular $`E` has genus
+zero, and its higher cohomology is finite-dimensional over every field over which $`E` lies. -/
 theorem subsingleton_cohomology_succ_trivial (n : ℕ) :
     Subsingleton (Cohomology (InvertibleSheaf.trivial I.subscheme).obj (n + 1)) := by
   obtain ⟨κ, _, e, -⟩ := hE.exists_iso
@@ -190,9 +202,9 @@ theorem subsingleton_cohomology_succ_trivial (n : ℕ) :
   have := projectiveLine.isOver_hom_of_iso e
   exact (e.inv.cohomologyTrivialBaseLinearEquivOfIsIso κ (n + 1)).toEquiv.subsingleton
 
-/-- **An exceptional curve has genus zero over its constant field**:
-`dim_{Γ(E, 𝒪_E)} H¹(E, 𝒪_E) = 0`. This is the genus `gᵢ` of a component of the numerical type of
-a regular model. -/
+/-- *An exceptional curve has genus zero over its constant field*:
+$`\dim_{\Gamma(E, \mathcal{O}_E)} H^1(E, \mathcal{O}_E) = 0`. This is the genus $`g_i` of a
+component of the numerical type of a regular model. -/
 theorem finrank_globalSections_cohomology_one_trivial_eq_zero :
     finrank Γ(I.subscheme, ⊤) (Cohomology (InvertibleSheaf.trivial I.subscheme).obj 1) = 0 :=
   have := hE.subsingleton_cohomology_succ_trivial 0
@@ -201,16 +213,17 @@ theorem finrank_globalSections_cohomology_one_trivial_eq_zero :
 
 variable (k : Type u) [Field k] [I.subscheme.Over (Spec (.of k))]
 
-/-- **An exceptional curve has genus zero**: `dim_k H¹(E, 𝒪_E) = 0` over every field `k` over which
-`E` lies. -/
+/-- *An exceptional curve has genus zero*: $`\dim_k H^1(E, \mathcal{O}_E) = 0` over every field
+{lean}`k` over which $`E` lies. -/
 theorem finrank_cohomology_one_trivial_eq_zero :
     finrank k (Cohomology (InvertibleSheaf.trivial I.subscheme).obj 1) = 0 :=
   have := hE.subsingleton_cohomology_succ_trivial 0
   Module.finrank_zero_of_subsingleton
 
 omit hE in
-/-- Intersection numbers with a closed subscheme `E` over a field `k` are those computed over
-`κ` on `ℙ¹_κ` through an isomorphism `e : ℙ¹_κ ≅ E`, scaled by `dim_k H⁰(E, 𝒪_E)`. -/
+/-- Intersection numbers with a closed subscheme $`E` over a field {lean}`k` are those computed over
+{lean}`κ` on $`\mathbb{P}^1_{\kappa}` through an isomorphism $`e : \mathbb{P}^1_{\kappa} \cong E`,
+scaled by $`\dim_k H^0(E, \mathcal{O}_E)`. -/
 private lemma intersectionNumber_eq_mul {κ : Type u} [Field κ]
     (e : projectiveLine κ ≅ I.subscheme) (a : LineBundleClass X) :
     LineBundleClass.intersectionNumber k I.subschemeι a =
@@ -228,9 +241,9 @@ private lemma intersectionNumber_eq_mul {κ : Type u} [Field κ]
   rw [LineBundleClass.intersectionNumber_def, LineBundleClass.intersectionNumber_def, h, mul_comm,
     LineBundleClass.pullback_comp]
 
-/-- **The self-intersection of an exceptional curve is minus its weight.** Over every field `k`
-over which an exceptional curve of the first kind `E` lies,
-`(E · E) = deg_k 𝒪_X(E)|_E = -dim_k H⁰(E, 𝒪_E)`. -/
+/-- *The self-intersection of an exceptional curve is minus its weight.* Over every field {lean}`k`
+over which an exceptional curve of the first kind $`E` lies,
+$`(E \cdot E) = \deg_k \mathcal{O}_X(E)|_E = -\dim_k H^0(E, \mathcal{O}_E)`. -/
 theorem intersectionNumber_self :
     LineBundleClass.intersectionNumber k I.subschemeι
         (LineBundleClass.mk hE.isEffectiveCartier.toInvertibleSheaf)⁻¹ =
@@ -238,9 +251,9 @@ theorem intersectionNumber_self :
   obtain ⟨_, κ, _, e, he⟩ := isExceptionalCurveOfFirstKind_iff_intersectionNumber.mp hE
   rw [intersectionNumber_eq_mul k e, he, neg_one_mul]
 
-/-- **The conormal bundle of an exceptional curve has degree its weight.** Over every field `k`
-over which an exceptional curve of the first kind `E` lies,
-`(-E · E) = deg_k 𝒪_X(-E)|_E = dim_k H⁰(E, 𝒪_E)`. -/
+/-- *The conormal bundle of an exceptional curve has degree its weight.* Over every field {lean}`k`
+over which an exceptional curve of the first kind $`E` lies,
+$`(-E \cdot E) = \deg_k \mathcal{O}_X(-E)|_E = \dim_k H^0(E, \mathcal{O}_E)`. -/
 theorem intersectionNumber_mk_toInvertibleSheaf :
     LineBundleClass.intersectionNumber k I.subschemeι
         (LineBundleClass.mk hE.isEffectiveCartier.toInvertibleSheaf) =
@@ -250,9 +263,10 @@ theorem intersectionNumber_mk_toInvertibleSheaf :
     (projectiveLine.nonempty_iso_twistingSheaf_iff κ _ 1).mp he, one_mul]
 
 omit k in
-/-- **The conormal bundle of an exceptional curve has degree one on every projective-line
-parametrization.** For every isomorphism `e : ℙ¹_κ ≅ E` with the projective line over a field `κ`,
-the conormal bundle `𝒪_X(-E)|_E` has degree `1` over `κ` on `ℙ¹_κ`. -/
+/-- *The conormal bundle of an exceptional curve has degree one on every projective-line
+parametrization.* For every isomorphism $`e : \mathbb{P}^1_{\kappa} \cong E` with the projective
+line over a field {lean}`κ`, the conormal bundle $`\mathcal{O}_X(-E)|_E` has degree $`1` over
+{lean}`κ` on $`\mathbb{P}^1_{\kappa}`. -/
 theorem intersectionNumber_comp_mk_toInvertibleSheaf {κ : Type u} [Field κ]
     (e : projectiveLine κ ≅ I.subscheme) :
     LineBundleClass.intersectionNumber κ (e.hom ≫ I.subschemeι)
@@ -285,9 +299,9 @@ theorem comap_of_isIso_subschemeMap {Y : Scheme.{u}} (g : Y ⟶ X)
     LineBundleClass.intersectionNumber_def, LineBundleClass.pullback_comp, Iso.trans_hom,
     Iso.symm_hom, Category.assoc, Category.assoc, hψ, ← LineBundleClass.intersectionNumber_def, he]
 
-/-- **Exceptional curves are invariant under isomorphisms.** The inverse image of an exceptional
-curve of the first kind along an isomorphism of schemes `g : Y ⟶ X` is an exceptional curve of
-the first kind. -/
+/-- *Exceptional curves are invariant under isomorphisms.* The inverse image of an exceptional curve
+of the first kind along an isomorphism of schemes $`g : Y \longrightarrow X` is an exceptional curve
+of the first kind. -/
 theorem comap_of_isIso {Y : Scheme.{u}} (g : Y ⟶ X) [IsIso g] :
     (I.comap g).IsExceptionalCurveOfFirstKind := by
   have := (I.isPullback_comap_subschemeι g).flip.isIso_fst_of_isIso (inferInstance : IsIso g)
@@ -304,7 +318,7 @@ theorem isExceptionalCurveOfFirstKind_comap_iff_of_isIso {Y : Scheme.{u}} {I : X
   simpa only [← comap_comp, IsIso.inv_hom_id, comap_id] using hE.comap_of_isIso (inv g)
 
 /-- The empty closed subscheme is not an exceptional curve of the first kind: the unit ideal
-sheaf `⊤` cuts out the empty subscheme. -/
+sheaf {lean}`(⊤ : X.IdealSheafData)` cuts out the empty subscheme. -/
 @[simp]
 theorem not_isExceptionalCurveOfFirstKind_top :
     ¬ (⊤ : X.IdealSheafData).IsExceptionalCurveOfFirstKind := fun hE ↦

@@ -12,6 +12,8 @@ public import TauCeti.RingTheory.MvPolynomial.Quotient.Span
 public import TauCeti.RingTheory.MvPolynomial.Quotient.FiniteLocallyFree
 public import TauCeti.AlgebraicGeometry.AffineSpace.BaseChange
 
+set_option doc.verso true
+
 /-!
 # Affine basis charts of the Hilbert functor
 
@@ -62,7 +64,8 @@ noncomputable def polynomialIdealEquiv {T : Over S} [IsAffine T.left] :
         (AffineSpace.toΓBaseChangeEquiv n T.hom) _
         (AffineSpace.toΓBaseChangeEquiv_comp_C n T.hom) _)
 
-/-- The ideal of `Γ(T)[n]` of a point of the Hilbert functor of `𝔸(n; S)` over an affine `T`. -/
+/-- The ideal of $`\Gamma(T)[n]` of a point of the Hilbert functor of {lean}`𝔸(n; S)` over an affine
+{lean}`T`. -/
 noncomputable def polynomialIdeal {T : Over S} [IsAffine T.left]
     (x : (hilbertFunctor (𝔸(n; S) ↘ S) d).obj (op T)) : Ideal (MvPolynomial n Γ(T.left, ⊤)) :=
   (polynomialIdealEquiv x).val
@@ -101,14 +104,14 @@ lemma polynomialIdeal_injective {T : Over S} [IsAffine T.left] :
   apply polynomialIdealEquiv.injective
   exact Subtype.ext h
 
-/-- The quotient by the ideal of a point is finite and flat of rank `d`. -/
+/-- The quotient by the ideal of a point is finite and flat of rank {lean}`d`. -/
 lemma isFiniteLocallyFreeOfRank_polynomialIdeal {T : Over S} [IsAffine T.left]
     (x : (hilbertFunctor (𝔸(n; S) ↘ S) d).obj (op T)) :
     RingHom.IsFiniteLocallyFreeOfRank d
       (algebraMap Γ(T.left, ⊤) (MvPolynomial n Γ(T.left, ⊤) ⧸ polynomialIdeal x)) :=
   (polynomialIdealEquiv x).property
 
-/-- The point of the Hilbert functor with a given ideal of `Γ(T)[n]`. -/
+/-- The point of the Hilbert functor with a given ideal of $`\Gamma(T)[n]`. -/
 noncomputable def ofPolynomialIdeal {T : Over S} [IsAffine T.left]
     (K : Ideal (MvPolynomial n Γ(T.left, ⊤)))
     (hK : RingHom.IsFiniteLocallyFreeOfRank d
@@ -116,7 +119,7 @@ noncomputable def ofPolynomialIdeal {T : Over S} [IsAffine T.left]
     (hilbertFunctor (𝔸(n; S) ↘ S) d).obj (op T) :=
   polynomialIdealEquiv.symm ⟨K, hK⟩
 
-/-- The ideal of `ofPolynomialIdeal K` is `K`. -/
+/-- The ideal of {lean}`ofPolynomialIdeal K` is {lean}`K`. -/
 @[simp]
 lemma polynomialIdeal_ofPolynomialIdeal {T : Over S} [IsAffine T.left]
     (K : Ideal (MvPolynomial n Γ(T.left, ⊤)))
@@ -132,7 +135,7 @@ lemma ofPolynomialIdeal_polynomialIdeal {T : Over S} [IsAffine T.left]
     ofPolynomialIdeal (polynomialIdeal x) (isFiniteLocallyFreeOfRank_polynomialIdeal x) = x :=
   polynomialIdealEquiv.symm_apply_apply x
 
-/-- Naturality of `polynomialIdeal`: pulling back a point extends its ideal. -/
+/-- Naturality of {name}`polynomialIdeal`: pulling back a point extends its ideal. -/
 @[simp↓]
 lemma polynomialIdeal_map {T W : Over S} [IsAffine T.left] [IsAffine W.left] (a : W ⟶ T)
     (x : (hilbertFunctor (𝔸(n; S) ↘ S) d).obj (op T)) :
@@ -167,7 +170,7 @@ section Universal
 variable {n : Type u} {S : Scheme.{u}} [IsAffine S] {d : ℕ}
 
 
-/-- The universal point of the Hilbert functor over `basisChart w`. -/
+/-- The universal point of the Hilbert functor over {lean}`basisChart w`. -/
 noncomputable def basisChartPoint (w : Fin d → MvPolynomial n Γ(S, ⊤)) :
     (hilbertFunctor (𝔸(n; S) ↘ S) d).obj (op (basisChart w)) := by
   let := (basisChart w).hom.appTop.hom.toAlgebra
@@ -184,7 +187,7 @@ lemma polynomialIdeal_basisChartPoint (w : Fin d → MvPolynomial n Γ(S, ⊤)) 
       (quotientBasisIdeal w).map (MvPolynomial.map (basisChartRingHom (𝟙 (basisChart w)))) := by
   rw [basisChartPoint, polynomialIdeal_ofPolynomialIdeal, basisChartEquiv_apply]
 
-/-- The ideal of the pullback of the universal point along `b`. -/
+/-- The ideal of the pullback of the universal point along {lean}`b`. -/
 lemma polynomialIdeal_map_basisChartPoint {w : Fin d → MvPolynomial n Γ(S, ⊤)} {W : Over S}
     [IsAffine W.left] (b : W ⟶ basisChart w) :
     polynomialIdeal ((hilbertFunctor (𝔸(n; S) ↘ S) d).map b.op (basisChartPoint w)) =
@@ -192,8 +195,9 @@ lemma polynomialIdeal_map_basisChartPoint {w : Fin d → MvPolynomial n Γ(S, �
   rw [polynomialIdeal_map, polynomialIdeal_basisChartPoint, ← basisChartEquiv_apply,
     ← basisChartEquiv_comp, Category.comp_id, basisChartEquiv_apply]
 
-/-- The annihilator of the cokernel of the images of the `w l` in the quotient of `Γ(T)[n]`
-of a point `x`: the locus of `T` where these images span, hence form a basis. -/
+/-- The annihilator of the cokernel of the images of the values $`w(l)` of {lean}`w` in the quotient
+of $`\Gamma(T)[n]` of a point {lean}`x`: the locus of {lean}`T` where these images span, hence form
+a basis. -/
 noncomputable def basisAnnihilator {T : Over S} [IsAffine T.left]
     (x : (hilbertFunctor (𝔸(n; S) ↘ S) d).obj (op T)) (w : Fin d → MvPolynomial n Γ(S, ⊤)) :
     Ideal Γ(T.left, ⊤) :=
@@ -212,8 +216,8 @@ lemma basisAnnihilator_def {T : Over S} [IsAffine T.left]
           Ideal.Quotient.mk (polynomialIdeal x) (MvPolynomial.map T.hom.appTop.hom (w l)))) :=
   (rfl)
 
-/-- The pullback of `x` along `a` comes from the universal point if and only if the extension
-of `basisAnnihilator x w` along `a` is the unit ideal. -/
+/-- The pullback of {lean}`x` along {lean}`a` comes from the universal point if and only if the
+extension of {lean}`basisAnnihilator x w` along {lean}`a` is the unit ideal. -/
 lemma exists_eq_basisChartPoint_iff {T W : Over S} [IsAffine T.left] [IsAffine W.left]
     (x : (hilbertFunctor (𝔸(n; S) ↘ S) d).obj (op T)) (w : Fin d → MvPolynomial n Γ(S, ⊤))
     (a : W ⟶ T) :

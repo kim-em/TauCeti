@@ -8,48 +8,56 @@ module
 public import TauCeti.AlgebraicGeometry.GroupScheme.Infinitesimal.Coordinates
 public import TauCeti.CategoryTheory.Monoidal.Cartesian.CommGrp
 import Mathlib.Algebra.TrivSqZeroExt.Ideal
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Lie charts of a commutative group scheme with an action of a ring
 
-Let `G` be a commutative group scheme over `S` with an action `ρ : O →+* End (CommGrp.mk G)` of a
-ring `O`, as for abelian schemes (see `TauCeti.AlgebraicGeometry.AbelianScheme.endBaseChange`), and
-`s : Spec B ⟶ S` a point. A *Lie chart* of `G` over `s` with matrices `m a` (for `a : O`) is an
-open `U` of `G` with étale coordinates `z` on it, such that for every ring homomorphism `φ : B ⟶ C`
-the unit point of `G` over `Spec.map φ ≫ s` factors through `U`, and on points infinitesimal for a
-surjective `ψ : C ⟶ C'` whose kernel has square zero the coordinates relative to the unit `dz`
-are additive, `dz (y * x) = dz y + dz x`, and the action is linear,
-`dz (ρ a y) = φ (m a) *ᵥ dz y`. These are the coordinates in which the Lie algebra of `G` and the
-action of `O` on it are read on points with values in square-zero extensions.
+Let $`G` be a commutative group scheme over $`S` with an action of a ring $`O`, that is a ring
+homomorphism $`\rho : O \longrightarrow \operatorname{End}(G)` into the endomorphisms of $`G` as a
+commutative group object, as for abelian schemes (see
+{name (scope := "TauCeti.AlgebraicGeometry.AbelianScheme.BaseChange")}`TauCeti.AlgebraicGeometry.AbelianScheme.endBaseChange`),
+and $`s : \operatorname{Spec} B \longrightarrow S` a point. A _Lie chart_ of $`G` over $`s` with
+matrices $`m(a)` (for $`a : O`) is an open $`U` of $`G` with étale coordinates $`z` on it, such that
+for every ring homomorphism $`\varphi : B \longrightarrow C` the unit point of $`G` over
+$`s \circ \operatorname{Spec}(\varphi)` factors through $`U`, and on points infinitesimal for a
+surjective $`\psi : C \longrightarrow C'` whose kernel has square zero the coordinates relative to
+the unit $`\operatorname{dz}` are additive,
+$`\operatorname{dz}(y \cdot x) = \operatorname{dz}(y) + \operatorname{dz}(x)`, and the action is
+linear, $`\operatorname{dz}(\rho(a)(y)) = \varphi(m(a)) \cdot \operatorname{dz}(y)`. These are the
+coordinates in which the Lie algebra of $`G` and the action of $`O` on it are read on points with
+values in square-zero extensions.
 
-Every chart of étale coordinates around the unit point over `s` is a Lie chart with unique
-matrices: by `TauCeti.GroupScheme.exists_unitCoordinates_mul_comp_eq` the coordinates of
-`ρ a (y * x)` are linear forms over `B` in those of `y` and `x`, and the matrices are read off on a
-universal infinitesimal point over `B ⊕ B ^ n`.
+Every chart of étale coordinates around the unit point over $`s` is a Lie chart with unique
+matrices: by {name}`TauCeti.GroupScheme.exists_unitCoordinates_mul_comp_eq` the coordinates of
+$`\rho(a, y \cdot x)` are linear forms over $`B` in those of $`y` and $`x`, and the matrices are
+read off on a universal infinitesimal point over $`B \oplus B^n`.
 
 ## Main definitions
 
-* `TauCeti.GroupScheme.IsLieChart`: étale coordinates `z` on an open `U` of a commutative group
-  scheme with an action `ρ` of `O`, forming a Lie chart over `s : Spec B ⟶ S` with the matrices
-  `m a`.
+* {forward}`TauCeti.GroupScheme.IsLieChart`: étale coordinates $`z` on an open $`U` of a commutative
+  group scheme with an action $`\rho` of $`O`, forming a Lie chart over
+  $`s : \operatorname{Spec} B \longrightarrow S` with the matrices $`m(a)`.
 
 ## Main results
 
-* `TauCeti.GroupScheme.IsLieChart.specMap_comp`: a Lie chart over `s` is a Lie chart over
-  `Spec.map φ ≫ s` with the matrices `φ (m a)`.
-* `TauCeti.GroupScheme.IsLieChart.unique`: the matrices of a Lie chart are unique.
-* `TauCeti.GroupScheme.existsUnique_isLieChart_of_isEtaleCoordinates`: étale coordinates on an open
-  through which the unit point over `s` factors form a Lie chart, with unique matrices.
-* `TauCeti.GroupScheme.exists_isLieChart`: a commutative group scheme with an action of `O`, smooth
-  of relative dimension `g`, has a Lie chart with `g` coordinates over every point with values in
-  a local ring.
+* {forward}`TauCeti.GroupScheme.IsLieChart.specMap_comp`: a Lie chart over $`s` is a Lie chart over
+  $`s \circ \operatorname{Spec}(\varphi)` with the matrices $`\varphi(m(a))`.
+* {forward}`TauCeti.GroupScheme.IsLieChart.unique`: the matrices of a Lie chart are unique.
+* {forward}`TauCeti.GroupScheme.existsUnique_isLieChart_of_isEtaleCoordinates`: étale coordinates on
+  an open through which the unit point over $`s` factors form a Lie chart, with unique matrices.
+* {forward}`TauCeti.GroupScheme.exists_isLieChart`: a commutative group scheme with an action of
+  $`O`, smooth of relative dimension $`g`, has a Lie chart with $`g` coordinates over every point
+  with values in a local ring.
 
 ## References
 
-* Compare `New.IsLieChart` and `New.exists_isLieChart` in
+* Compare the source's definition of Lie charts and the source's existence theorem for Lie charts in
   https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/src/Lib/Shimura/AbelianScheme/TangentCoordinates.lean
   (Apache 2.0, Copyright 2026 Anthropic, PBC).
-* M. Demazure, P. Gabriel, *Groupes algébriques*, Tome I, Chapitre II, §4 (the Lie algebra of a
+* M. Demazure, P. Gabriel, _Groupes algébriques_, Tome I, Chapitre II, §4 (the Lie algebra of a
   group scheme, read on points with values in dual numbers); SGA 3, Exposé II.
 -/
 
@@ -72,31 +80,34 @@ section LieChart
 variable (G) [GrpObj G] [IsCommMonObj G] {O : Type*} [Semiring O]
   (ρ : O →+* End (CommGrp.mk G)) {n : Type u} [Fintype n] {B : CommRingCat.{u}}
 
-/-- **Lie charts.** Let `G` be a commutative group scheme over `S` with an action
-`ρ : O →+* End (CommGrp.mk G)` of a semiring `O`, and `s : Spec B ⟶ S`. Regular functions `z` on
-an open `U` of `G` form a *Lie chart* over `s` with the matrices `m a` (for `a : O`) if the `z i`
-are étale coordinates on `U`, and for every ring homomorphism `φ : B ⟶ C` the unit point over
-`Spec.map φ ≫ s` factors through `U`, and on points infinitesimal for a surjective
-`ψ : C ⟶ C'` whose kernel has square zero, the coordinates relative to the unit `dz` satisfy
-`dz (y * x) = dz y + dz x` and `dz (ρ a y) = φ (m a) *ᵥ dz y`. Only the endomorphisms `ρ a` of
-`G` enter; commutativity of `G` is needed only to form the endomorphism ring
-`End (CommGrp.mk G)`. -/
+/-- *Lie charts.* Let {lean}`G` be a commutative group scheme over {lean}`S` with an action
+{lean}`ρ : O →+* End (CommGrp.mk G)` of a semiring {lean}`O`, and {lean}`s : Spec B ⟶ S`. Regular
+functions {lean}`z` on an open {lean}`U` of {lean}`G` form a _Lie chart_ over {lean}`s` with the
+matrices $`m(a)` (for $`a : O`) if the $`z_i` are étale coordinates on {lean}`U`, and for every ring
+homomorphism $`\varphi : B \longrightarrow C` the unit point over {forward_lean}`Spec.map φ ≫ s`
+factors through {lean}`U`, and on points infinitesimal for a surjective
+$`\psi : C \longrightarrow C'` whose kernel has square zero, the coordinates relative to the unit
+$`\operatorname{dz}` satisfy
+$`\operatorname{dz}(y \cdot x) = \operatorname{dz}(y) + \operatorname{dz}(x)` and
+$`\operatorname{dz}(\rho(a)(y)) = \varphi(m(a)) \cdot \operatorname{dz}(y)`. Only the endomorphisms
+$`\rho a` of {lean}`G` enter; commutativity of {lean}`G` is needed only to form the endomorphism
+ring {lean}`End (CommGrp.mk G)`. -/
 structure IsLieChart (s : Spec B ⟶ S) (U : G.left.Opens) (z : n → Γ(G.left, U))
     (m : O → Matrix n n B) : Prop where
-  /-- The `z i` are étale coordinates on `U`. -/
+  /-- The $`z_i` are étale coordinates on {lean}`U`. -/
   isEtaleCoordinates : G.hom.IsEtaleCoordinates U z
-  /-- The unit point over `Spec.map φ ≫ s` factors through `U`. -/
+  /-- The unit point over {lean}`Spec.map φ ≫ s` factors through {lean}`U`. -/
   preimage_one_eq_top ⦃C : CommRingCat.{u}⦄ (φ : B ⟶ C) :
     (1 : Over.mk (Spec.map φ ≫ s) ⟶ G).left ⁻¹ᵁ U = ⊤
-  /-- The coordinates relative to the unit are additive on points infinitesimal for `ψ`, for `ψ`
-  surjective with square-zero kernel. -/
+  /-- The coordinates relative to the unit are additive on points infinitesimal for {lean}`ψ`, for
+  {lean}`ψ` surjective with square-zero kernel. -/
   unitCoordinates_mul ⦃C C' : CommRingCat.{u}⦄ (φ : B ⟶ C) (ψ : C ⟶ C') :
     Function.Surjective ψ → RingHom.ker ψ.hom ^ 2 = ⊥ →
       ∀ y ∈ infinitesimalPoints G (Spec.map ψ) (Spec.map φ ≫ s),
         ∀ x ∈ infinitesimalPoints G (Spec.map ψ) (Spec.map φ ≫ s),
           unitCoordinates z (y * x) = unitCoordinates z y + unitCoordinates z x
-  /-- The action of `a : O` on the coordinates of points infinitesimal for `ψ` is the matrix
-  `φ (m a)`, for `ψ` surjective with square-zero kernel. -/
+  /-- The action of $`a : O` on the coordinates of points infinitesimal for {lean}`ψ` is the matrix
+  $`\varphi(m(a))`, for {lean}`ψ` surjective with square-zero kernel. -/
   unitCoordinates_comp_asHom ⦃C C' : CommRingCat.{u}⦄ (φ : B ⟶ C) (ψ : C ⟶ C') :
     Function.Surjective ψ → RingHom.ker ψ.hom ^ 2 = ⊥ →
       ∀ y ∈ infinitesimalPoints G (Spec.map ψ) (Spec.map φ ≫ s), ∀ a : O,
@@ -104,8 +115,9 @@ structure IsLieChart (s : Spec B ⟶ S) (U : G.left.Opens) (z : n → Γ(G.left,
 
 variable {G ρ}
 
-/-- **Base change of Lie charts.** A Lie chart over `s : Spec B ⟶ S` with the matrices `m a` is a
-Lie chart over `Spec.map φ ≫ s` with the matrices `φ (m a)`, for every `φ : B ⟶ C`. -/
+/-- *Base change of Lie charts.* A Lie chart over {lean}`s : Spec B ⟶ S` with the matrices $`m(a)`
+is a Lie chart over {lean}`Spec.map φ ≫ s` with the matrices $`\varphi(m(a))`, for every
+$`\varphi : B \longrightarrow C`. -/
 theorem IsLieChart.specMap_comp {s : Spec B ⟶ S} {U : G.left.Opens} {z : n → Γ(G.left, U)}
     {m : O → Matrix n n B} (h : IsLieChart G ρ s U z m) (φ : B ⟶ C) :
     IsLieChart G ρ (Spec.map φ ≫ s) U z fun a ↦ (m a).map φ where
@@ -122,8 +134,8 @@ theorem IsLieChart.specMap_comp {s : Spec B ⟶ S} {U : G.left.Opens} {z : n →
     rw [this y hy a, Matrix.map_map]
     simp
 
-/-- **Uniqueness of the matrices of a Lie chart.** Two Lie charts with the same coordinates have
-the same matrices: they are read off on a universal infinitesimal point over `B ⊕ B ^ n`, whose
+/-- *Uniqueness of the matrices of a Lie chart.* Two Lie charts with the same coordinates have
+the same matrices: they are read off on a universal infinitesimal point over $`B \oplus B^n`, whose
 coordinates are the basis vectors. -/
 theorem IsLieChart.unique {s : Spec B ⟶ S} {U : G.left.Opens} {z : n → Γ(G.left, U)}
     {m m' : O → Matrix n n B} (h : IsLieChart G ρ s U z m) (h' : IsLieChart G ρ s U z m') :
@@ -153,11 +165,11 @@ section Existence
 
 variable {n : Type u} [Fintype n] {B : CommRingCat.{u}}
 
-/-- **Étale coordinates around the unit are a Lie chart.** Let `G` be a commutative group scheme
-over `S` with an action `ρ : O →+* End (CommGrp.mk G)` of a semiring `O`, and let `z` be étale
-coordinates on an open `U` of `G` through which the unit point over `s : Spec B ⟶ S` factors.
-There are unique matrices `m a` over `B` such that `z` is a Lie chart over `s` with the matrices
-`m a`. -/
+/-- *Étale coordinates around the unit are a Lie chart.* Let {lean}`G` be a commutative group scheme
+over {lean}`S` with an action {lean}`ρ : O →+* End (CommGrp.mk G)` of a semiring {lean}`O`, and let
+{lean}`z` be étale coordinates on an open {lean}`U` of {lean}`G` through which the unit point over
+{lean}`s : Spec B ⟶ S` factors. There are unique matrices $`m(a)` over {lean}`B` such that {lean}`z`
+is a Lie chart over {lean}`s` with the matrices $`m(a)`. -/
 theorem existsUnique_isLieChart_of_isEtaleCoordinates (G : Over S) [GrpObj G] [IsCommMonObj G]
     {O : Type*} [Semiring O] (ρ : O →+* End (CommGrp.mk G)) {s : Spec B ⟶ S}
     {U : G.left.Opens} {z : n → Γ(G.left, U)} (hz : G.hom.IsEtaleCoordinates U z)
@@ -186,12 +198,13 @@ theorem existsUnique_isLieChart_of_isEtaleCoordinates (G : Over S) [GrpObj G] [I
       simp [Matrix.mulVec, dotProduct, Fintype.sum_sum_type]
   exact ⟨_, hchart, fun m' h' ↦ h'.unique hchart⟩
 
-/-- **Existence of Lie charts.** Let `G` be a commutative group scheme over `S`, smooth of
-relative dimension `g`, with an action `ρ : O →+* End (CommGrp.mk G)` of a semiring `O`, and
-`s : Spec B ⟶ S` a point with values in a local ring `B`. There are an affine open `U` of `G`,
-regular functions `z₁, …, z_g` on `U` and matrices `m a` over `B` forming a Lie chart over `s`; by
-`TauCeti.GroupScheme.IsLieChart.specMap_comp` they form a Lie chart over every
-`Spec.map φ ≫ s` with the matrices `φ (m a)`. -/
+/-- *Existence of Lie charts.* Let {lean}`G` be a commutative group scheme over {lean}`S`, smooth of
+relative dimension {lean}`g`, with an action {lean}`ρ : O →+* End (CommGrp.mk G)` of a semiring
+{lean}`O`, and {lean}`s : Spec B ⟶ S` a point with values in a local ring {lean}`B`. There are an
+affine open $`U` of {lean}`G`, regular functions $`z_1, \ldots, z_g` on $`U` and matrices $`m(a)`
+over {lean}`B` forming a Lie chart over {lean}`s`; by
+{name}`TauCeti.GroupScheme.IsLieChart.specMap_comp` they form a Lie chart over every
+{forward_lean}`Spec.map φ ≫ s` with the matrices $`\varphi(m(a))`. -/
 theorem exists_isLieChart (G : Over S) [GrpObj G] [IsCommMonObj G] {O : Type*} [Semiring O]
     (ρ : O →+* End (CommGrp.mk G)) (g : ℕ) [SmoothOfRelativeDimension g G.hom]
     [IsLocalRing B] (s : Spec B ⟶ S) :

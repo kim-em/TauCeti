@@ -14,47 +14,51 @@ public import Mathlib.CategoryTheory.Limits.Preserves.Shapes.Kernels
 public import TauCeti.AlgebraicGeometry.GroupScheme.BaseChange
 public import TauCeti.CategoryTheory.Limits.Shapes.Pullback.Kernel
 import TauCeti.AlgebraicGeometry.GroupScheme.Separated
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Kernels of group schemes
 
-This file constructs the scheme-theoretic kernel of an arbitrary homomorphism of group schemes
-over an arbitrary base. It is the categorical kernel in `Grp (Over S)`, equivalently the fibre of
-the homomorphism over the identity section. No affineness, finiteness, or flatness hypothesis is
-imposed. Its points with values in any `Z` over the base are the points of the source killed by the
-homomorphism, as a group, and it is commutative when the source is.
+This file constructs the scheme-theoretic kernel of an arbitrary homomorphism of group schemes over
+an arbitrary base. It is the categorical kernel in $`\operatorname{Grp}(\operatorname{Over}(S))`,
+equivalently the fibre of the homomorphism over the identity section. No affineness, finiteness, or
+flatness hypothesis is imposed. Its points with values in any $`Z` over the base are the points of
+the source killed by the homomorphism, as a group, and it is commutative when the source is.
 
 Formation of this kernel commutes with arbitrary base change. Categorically, this follows because
 pullback of schemes over a base preserves limits, limits of group objects are created by the
 forgetful functor, and that functor reflects limits. The comparison isomorphism is Mathlib's
-canonical `PreservesKernel.iso`; its compatibility with inclusions and maps between kernels is
-recorded explicitly for downstream use.
+canonical {name (full := CategoryTheory.Limits.PreservesKernel.iso)}`PreservesKernel.iso`; its
+compatibility with inclusions and maps between kernels is recorded explicitly for downstream use.
 
 ## Main declarations
 
-* `TauCeti.GroupScheme.isPullback_kernel`: a group-scheme kernel is the fibre over the identity.
-* `TauCeti.GroupScheme.kernelPointsMulEquiv`: the points of a kernel with values in `Z` are the
-  kernel of the induced homomorphism on points with values in `Z`.
-* `TauCeti.GroupScheme.kernel_ι_comp_eq_zero_iff`: a homomorphism vanishes on the kernel of `f`
-  exactly when it kills every point that `f` kills.
-* `TauCeti.GroupScheme.isPullback_kernel_left`: on underlying schemes, the kernel with its
+* {forward}`TauCeti.GroupScheme.isPullback_kernel`: a group-scheme kernel is the fibre over the
+  identity.
+* {forward}`TauCeti.GroupScheme.kernelPointsMulEquiv`: the points of a kernel with values in $`Z`
+  are the kernel of the induced homomorphism on points with values in $`Z`.
+* {forward}`TauCeti.GroupScheme.kernel_ι_comp_eq_zero_iff`: a homomorphism vanishes on the kernel of
+  $`f` exactly when it kills every point that $`f` kills.
+* {forward}`TauCeti.GroupScheme.isPullback_kernel_left`: on underlying schemes, the kernel with its
   structure morphism is the fibre over the identity section.
-* `TauCeti.GroupScheme.isFinite_kernel_hom`, `TauCeti.GroupScheme.flat_kernel_hom` and
-  `TauCeti.GroupScheme.locallyOfFinitePresentation_kernel_hom`: the kernel of a finite, flat, or
-  locally finitely presented homomorphism is finite, flat, or locally of finite presentation over
-  the base.
-* `TauCeti.GroupScheme.isClosedImmersion_kernel_ι_hom_hom_left`: the kernel of a homomorphism into
-  a separated group scheme is a closed subscheme of the source.
-* `TauCeti.GroupScheme.isCommMonObj_kernel`: the kernel of a homomorphism out of a commutative
-  group scheme is commutative.
-* `TauCeti.GroupScheme.kernelBaseChangeIso`: the canonical isomorphism from the base change of a
-  kernel to the kernel of the base-changed homomorphism.
-* `TauCeti.GroupScheme.kernelMap_comp_kernelBaseChangeIso_inv`: naturality of the comparison
-  isomorphism with respect to commutative squares.
+* {forward}`TauCeti.GroupScheme.isFinite_kernel_hom`, {forward}`TauCeti.GroupScheme.flat_kernel_hom`
+  and {forward}`TauCeti.GroupScheme.locallyOfFinitePresentation_kernel_hom`: the kernel of a finite,
+  flat, or locally finitely presented homomorphism is finite, flat, or locally of finite
+  presentation over the base.
+* {forward}`TauCeti.GroupScheme.isClosedImmersion_kernel_ι_hom_hom_left`: the kernel of a
+  homomorphism into a separated group scheme is a closed subscheme of the source.
+* {forward}`TauCeti.GroupScheme.isCommMonObj_kernel`: the kernel of a homomorphism out of a
+  commutative group scheme is commutative.
+* {forward}`TauCeti.GroupScheme.kernelBaseChangeIso`: the canonical isomorphism from the base change
+  of a kernel to the kernel of the base-changed homomorphism.
+* {forward}`TauCeti.GroupScheme.kernelMap_comp_kernelBaseChangeIso_inv`: naturality of the
+  comparison isomorphism with respect to commutative squares.
 
 The categorical kernel and comparison constructions are provided by
-`Mathlib.CategoryTheory.Limits.Shapes.Kernels` and
-`Mathlib.CategoryTheory.Limits.Preserves.Shapes.Kernels`.
+{module}`Mathlib.CategoryTheory.Limits.Shapes.Kernels` and
+{module}`Mathlib.CategoryTheory.Limits.Preserves.Shapes.Kernels`.
 -/
 
 public section
@@ -143,14 +147,14 @@ the homomorphism is the unit point. -/
 theorem kernel_ι_comp_hom : (kernel.ι f).hom.hom ≫ f.hom.hom = 1 :=
   congrArg (fun g ↦ g.hom.hom) (kernel.condition f)
 
-/-- The categorical kernel of a homomorphism of group schemes, as a square of `Over S`: it is the
-fibre of the homomorphism over the unit section. -/
+/-- The categorical kernel of a homomorphism of group schemes, as a square of {lean}`Over S`: it is
+the fibre of the homomorphism over the unit section. -/
 theorem isPullback_kernel_hom :
     IsPullback (kernel.ι f).hom.hom (CartesianMonoidalCategory.toUnit _) f.hom.hom η[H.X] :=
   (isPullback_kernel f).map (Grp.forget _)
 
 /-- The inclusion of the kernel of a homomorphism of group schemes is a monomorphism of
-`Over S`. -/
+{lean}`Over S`. -/
 instance mono_kernel_ι_hom : Mono (kernel.ι f).hom.hom :=
   inferInstanceAs (Mono ((Grp.forget _).map (kernel.ι f)))
 
@@ -183,24 +187,24 @@ instance isClosedImmersion_kernel_ι_hom_hom_left [IsSeparated H.X.hom] :
 
 variable {f} {Z : Over S}
 
-/-- The point of the kernel of `f` given by a point `x` of `G` with values in `Z` which is killed
-by `f`. -/
+/-- The point of the kernel of {lean}`f` given by a point {lean}`x` of {lean}`G` with values in
+{lean}`Z` which is killed by {lean}`f`. -/
 noncomputable def kernelLift (x : Z ⟶ G.X) (hx : x ≫ f.hom.hom = 1) : Z ⟶ (kernel f).X :=
   (isPullback_kernel_hom f).lift x (CartesianMonoidalCategory.toUnit Z) (by rw [hx, Hom.one_def])
 
-/-- The point `kernelLift x hx` of the kernel maps to `x` in `G`. -/
+/-- The point {lean}`kernelLift x hx` of the kernel maps to {lean}`x` in {lean}`G`. -/
 @[reassoc (attr := simp)]
 theorem kernelLift_ι (x : Z ⟶ G.X) (hx : x ≫ f.hom.hom = 1) :
     kernelLift x hx ≫ (kernel.ι f).hom.hom = x :=
   IsPullback.lift_fst _ _ _ _
 
-/-- Two points of the kernel of `f` agree if their images in `G` do. -/
+/-- Two points of the kernel of {lean}`f` agree if their images in {lean}`G` do. -/
 theorem kernel_hom_ext {y y' : Z ⟶ (kernel f).X}
     (h : y ≫ (kernel.ι f).hom.hom = y' ≫ (kernel.ι f).hom.hom) : y = y' :=
   (cancel_mono _).1 h
 
-/-- A point `x` of `G` with values in `Z` factors through the kernel of `f` if and only if `f`
-kills it. -/
+/-- A point {lean}`x` of {lean}`G` with values in {lean}`Z` factors through the kernel of {lean}`f`
+if and only if {lean}`f` kills it. -/
 theorem exists_comp_kernel_ι_hom_iff (x : Z ⟶ G.X) :
     (∃ y, y ≫ (kernel.ι f).hom.hom = x) ↔ x ≫ f.hom.hom = 1 := by
   refine ⟨?_, fun hx ↦ ⟨kernelLift x hx, kernelLift_ι x hx⟩⟩
@@ -208,8 +212,8 @@ theorem exists_comp_kernel_ι_hom_iff (x : Z ⟶ G.X) :
   rw [Category.assoc, kernel_ι_comp_hom, comp_one]
 
 variable (f) in
-/-- A homomorphism `g` out of `G` vanishes on the kernel of `f` if and only if it kills every
-point of `G`, with values in any scheme over the base, that `f` kills. -/
+/-- A homomorphism {lean}`g` out of {lean}`G` vanishes on the kernel of {lean}`f` if and only if it
+kills every point of {lean}`G`, with values in any scheme over the base, that {lean}`f` kills. -/
 theorem kernel_ι_comp_eq_zero_iff {H' : Grp (Over S)} (g : G ⟶ H') :
     kernel.ι f ≫ g = 0 ↔
       ∀ (Z : Over S) (x : Z ⟶ G.X), x ≫ f.hom.hom = 1 → x ≫ g.hom.hom = 1 := by
@@ -222,9 +226,9 @@ theorem kernel_ι_comp_eq_zero_iff {H' : Grp (Over S)} (g : G ⟶ H') :
 
 variable (f Z)
 
-/-- **The points of a kernel.** The points of the kernel of a homomorphism `f : G ⟶ H` of group
-schemes with values in `Z` form the kernel of the induced homomorphism from the points of `G` to
-the points of `H` with values in `Z`. -/
+/-- *The points of a kernel.* The points of the kernel of a homomorphism $`f : G \longrightarrow H`
+of group schemes with values in {lean}`Z` form the kernel of the induced homomorphism from the
+points of {lean}`G` to the points of {lean}`H` with values in {lean}`Z`. -/
 noncomputable def kernelPointsMulEquiv :
     (Z ⟶ (kernel f).X) ≃* (IsMonHom.monoidHom f.hom.hom Z).ker where
   toFun y := ⟨y ≫ (kernel.ι f).hom.hom, by simp⟩
@@ -233,20 +237,20 @@ noncomputable def kernelPointsMulEquiv :
   right_inv x := Subtype.ext (kernelLift_ι _ _)
   map_mul' y y' := Subtype.ext (MonObj.mul_comp _ _ _)
 
-/-- A point of the kernel corresponds to its image in `G`. -/
+/-- A point of the kernel corresponds to its image in {lean}`G`. -/
 @[simp]
 theorem coe_kernelPointsMulEquiv_apply (y : Z ⟶ (kernel f).X) :
     (kernelPointsMulEquiv f Z y : Z ⟶ G.X) = y ≫ (kernel.ι f).hom.hom :=
   (rfl)
 
-/-- The point of the kernel corresponding to a point `x` of `G` killed by `f` maps to `x` in
-`G`. -/
+/-- The point of the kernel corresponding to a point {lean}`x` of {lean}`G` killed by {lean}`f` maps
+to {lean}`x` in {lean}`G`. -/
 @[simp]
 theorem kernelPointsMulEquiv_symm_apply_ι (x : (IsMonHom.monoidHom f.hom.hom Z).ker) :
     (kernelPointsMulEquiv f Z).symm x ≫ (kernel.ι f).hom.hom = x :=
   kernelLift_ι x.val (MonoidHom.mem_ker.1 x.property :)
 
-/-- **The kernel of a homomorphism out of a commutative group scheme is commutative**: its group
+/-- *The kernel of a homomorphism out of a commutative group scheme is commutative*: its group
 law is the restriction of that of the source. -/
 instance isCommMonObj_kernel [IsCommMonObj G.X] : IsCommMonObj (kernel f).X :=
   (isCommMonObj_iff_isMulCommutative _).2 fun _ ↦ ⟨⟨fun y y' ↦ kernel_hom_ext (by

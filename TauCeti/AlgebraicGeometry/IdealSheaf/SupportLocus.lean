@@ -10,6 +10,8 @@ public import Mathlib.AlgebraicGeometry.Morphisms.Proper
 
 import Mathlib.AlgebraicGeometry.PullbackCarrier
 
+set_option doc.verso true
+
 /-!
 # Support containment loci
 
@@ -20,7 +22,7 @@ inverse image of that open.
 
 ## References
 
-* The Stacks Project, *Hilbert scheme of points*, Tag 0B9A.
+* The Stacks Project, _Hilbert scheme of points_, Tag 0B9A.
 -/
 
 public section
@@ -33,7 +35,7 @@ universe u
 
 variable {S X : Scheme.{u}} (D : X.IdealSheafData) (f : X ⟶ S)
 
-/-- The open locus of points whose fibres in `D` lie in `U`. -/
+/-- The open locus of points whose fibres in {lean}`D` lie in {lean}`U`. -/
 noncomputable def supportContainmentLocus [UniversallyClosed (D.subschemeι ≫ f)]
     (U : X.Opens) : S.Opens :=
   ⟨((D.subschemeι ≫ f) '' (D.subschemeι ⁻¹' (U : Set X)ᶜ))ᶜ,
@@ -57,7 +59,7 @@ lemma mem_supportContainmentLocus_iff [UniversallyClosed (D.subschemeι ≫ f)]
   · rintro h ⟨y, hy, rfl⟩
     exact hy (h _ ((hrange _).mp ⟨y, rfl⟩) rfl)
 
-/-- A base change of `D` is supported in the preimage of `U` exactly when the parameter
+/-- A base change of {lean}`D` is supported in the preimage of {lean}`U` exactly when the parameter
 morphism lands in the support containment locus. -/
 lemma range_subset_supportContainmentLocus_iff [UniversallyClosed (D.subschemeι ≫ f)]
     (U : X.Opens) {T X' : Scheme.{u}} {g : T ⟶ S} {p : X' ⟶ X} {q : X' ⟶ T}

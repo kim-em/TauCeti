@@ -10,6 +10,8 @@ public import TauCeti.AlgebraicGeometry.IdealSheaf.Affine
 public import TauCeti.AlgebraicGeometry.IdealSheaf.Locality
 public import Mathlib.AlgebraicGeometry.Morphisms.Flat
 
+set_option doc.verso true
+
 /-!
 # Flat base change of conductor ideal sheaves
 
@@ -19,11 +21,11 @@ with flat base change. In particular, conductor calculations for finite normaliz
 morphisms can be transported to étale charts.
 
 On affine charts this is the flat base-change formula for the annihilator of the finite
-module `B / A`. No injectivity of `A → B`, reducedness, or Noetherian hypothesis is needed.
+module $`B / A`. No injectivity of $`A \to B`, reducedness, or Noetherian hypothesis is needed.
 
 ## References
 
-* J.-P. Serre, *Algebraic Groups and Class Fields*, Chapter IV, §1 (conductors).
+* J.-P. Serre, _Algebraic Groups and Class Fields_, Chapter IV, §1 (conductors).
 * The Stacks Project, Lemma 10.40.4, Tag 07T8 (annihilators and flat base change).
 -/
 

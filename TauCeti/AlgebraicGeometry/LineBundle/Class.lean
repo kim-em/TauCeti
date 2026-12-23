@@ -7,6 +7,9 @@ module
 
 public import TauCeti.AlgebraicGeometry.LineBundle.Dual
 public import TauCeti.CategoryTheory.Skeletal
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Isomorphism classes of line bundles
@@ -18,19 +21,27 @@ and evaluation against the dual give the commutative group laws.
 
 ## Main declarations
 
-* `LineBundleClass X` is the type of line bundles on `X` up to isomorphism;
-* `LineBundleClass.mk` sends a line bundle to its isomorphism class, and every class arises this
-  way (`LineBundleClass.mk_surjective`);
-* `LineBundleClass.lift` descends an isomorphism-invariant function to line-bundle classes;
-* `LineBundleClass.mk_eq_mk_iff` characterizes equality by an isomorphism of the underlying
-  sheaves;
-* multiplication is induced by `InvertibleSheaf.tensorProduct`, and `1` is the class of the
-  trivial line bundle, so that `LineBundleClass.mk_eq_one_iff` characterizes the classes of
-  line bundles isomorphic to the structure sheaf;
-* inversion is induced by `InvertibleSheaf.dual`;
-* tensor product makes `LineBundleClass X` a commutative group.
+* {forward_lean (ns := TauCeti.AlgebraicGeometry.LineBundleClass)}`LineBundleClass X` is the type of
+  line bundles on $`X` up to isomorphism;
+* {forward (full := TauCeti.AlgebraicGeometry.LineBundleClass.mk)}`LineBundleClass.mk` sends a line
+  bundle to its isomorphism class, and every class arises this way
+  ({forward (full := TauCeti.AlgebraicGeometry.LineBundleClass.mk_surjective)}`LineBundleClass.mk_surjective`);
+* {forward (full := TauCeti.AlgebraicGeometry.LineBundleClass.lift)}`LineBundleClass.lift` descends
+  an isomorphism-invariant function to line-bundle classes;
+* {forward (full := TauCeti.AlgebraicGeometry.LineBundleClass.mk_eq_mk_iff)}`LineBundleClass.mk_eq_mk_iff`
+  characterizes equality by an isomorphism of the underlying sheaves;
+* multiplication is induced by
+  {name (full := TauCeti.AlgebraicGeometry.InvertibleSheaf.tensorProduct)}`InvertibleSheaf.tensorProduct`,
+  and $`1` is the class of the trivial line bundle, so that
+  {forward (full := TauCeti.AlgebraicGeometry.LineBundleClass.mk_eq_one_iff)}`LineBundleClass.mk_eq_one_iff`
+  characterizes the classes of line bundles isomorphic to the structure sheaf;
+* inversion is induced by
+  {name (full := TauCeti.AlgebraicGeometry.InvertibleSheaf.dual)}`InvertibleSheaf.dual`;
+* tensor product makes
+  {forward_lean (ns := TauCeti.AlgebraicGeometry.LineBundleClass)}`LineBundleClass X` a commutative
+  group.
 
-The construction uses Mathlib's `CategoryTheory.Skeleton`, its standard implementation of the
+The construction uses Mathlib's {name}`CategoryTheory.Skeleton`, its standard implementation of the
 isomorphism classes of objects of a category.
 -/
 
@@ -64,7 +75,8 @@ noncomputable def lift {α : Sort v} (f : InvertibleSheaf X → α)
     (hf : ∀ L M, Nonempty (L.obj ≅ M.obj) → f L = f M) : LineBundleClass X → α :=
   (SheafOfModules.isInvertible X).skeletonLift f hf
 
-/-- Applying `lift` to the class represented by `L` recovers the original function at `L`. -/
+/-- Applying {name}`lift` to the class represented by {lean}`L` recovers the original function at
+{lean}`L`. -/
 @[simp]
 theorem lift_mk {α : Sort v} {f : InvertibleSheaf X → α}
     {hf : ∀ L M, Nonempty (L.obj ≅ M.obj) → f L = f M} (L : InvertibleSheaf X) :

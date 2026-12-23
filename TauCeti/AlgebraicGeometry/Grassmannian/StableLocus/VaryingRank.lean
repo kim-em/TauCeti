@@ -12,6 +12,9 @@ public import TauCeti.RingTheory.Spectrum.Prime.LocallyConstant.BaseChange
 public import TauCeti.AlgebraicGeometry.Limits.Coproduct.Basic
 public import TauCeti.RingTheory.Spectrum.Prime.Rank.Surjective
 import TauCeti.AlgebraicGeometry.Limits.Sigma
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Classifying stable quotients of varying rank
@@ -31,17 +34,17 @@ kernels uniquely recover the original morphism and commute with arbitrary coeffi
 For a morphism obtained from a global quotient, its label is the stalk rank of that quotient.
 
 The local kernels glue to a global stable kernel with finite projective quotient,
-`Module.Grassmannian.stableCoproductKernel`, whose stalk rank is the summand label. The two
-constructions are inverse to each other, so for a finite flat module of stalk ranks at most `d`
-the coproduct represents the stable kernels with finite projective quotient of varying rank
-(`Module.Grassmannian.stableQuotientEquiv`). Both directions commute with arbitrary base change
-(`Module.Grassmannian.stableQuotientToScheme_ker_baseChangeMkQ` and
-`Module.Grassmannian.stableCoproductKernel_specMap_comp`). For `d = 0` every affine point
+{forward}`Module.Grassmannian.stableCoproductKernel`, whose stalk rank is the summand label. The two
+constructions are inverse to each other, so for a finite flat module of stalk ranks at most $`d` the
+coproduct represents the stable kernels with finite projective quotient of varying rank
+({forward}`Module.Grassmannian.stableQuotientEquiv`). Both directions commute with arbitrary base
+change ({forward}`Module.Grassmannian.stableQuotientToScheme_ker_baseChangeMkQ` and
+{forward}`Module.Grassmannian.stableCoproductKernel_specMap_comp`). For $`d = 0` every affine point
 classifies the whole module, so there is at most one affine point over each test algebra.
 
 ## References
 
-* X. Zhu, *An introduction to affine Grassmannians and the geometric Satake equivalence*, §1.1,
+* X. Zhu, _An introduction to affine Grassmannians and the geometric Satake equivalence_, §1.1,
   for stable quotient Grassmannians in finite lattice charts.
 * The Stacks Project, Tags 00EE and 089R, for clopen decompositions and quotient Grassmannians.
 -/
@@ -63,7 +66,7 @@ section ClassifyingMap
 
 variable (d : ℕ) (t : Module.End R M)
 
-/-- The finite coproduct of the stable quotient Grassmannians of ranks from zero to `d`. -/
+/-- The finite coproduct of the stable quotient Grassmannians of ranks from zero to {lean}`d`. -/
 noncomputable abbrev schemeStableLocusCoproduct : Scheme.{u} :=
   ∐ fun r : Fin (d + 1) ↦ (schemeStableLocus (r : ℕ) t).subscheme
 
@@ -95,8 +98,8 @@ noncomputable def stableQuotientToScheme
     (schemeStableLocusHomEquiv (r : ℕ) t (Module.rankRing A ((A ⊗[R] M) ⧸ N) r)
       ⟨quotientRankPoint N r, quotientRankPoint_mem_invtSubmodule N hN r⟩).val
 
-/-- On the rank-`r` factor the classifying morphism is the native fixed-rank classifying map
-followed by the inclusion of the rank-`r` summand. -/
+/-- On the rank-{lean}`r` factor the classifying morphism is the native fixed-rank classifying map
+followed by the inclusion of the rank-{lean}`r` summand. -/
 -- Rewrite before simp normalizes the quotient algebra map to `Ideal.Quotient.mk`.
 @[reassoc (attr := simp↓)]
 theorem specMap_comp_stableQuotientToScheme
@@ -111,8 +114,8 @@ theorem specMap_comp_stableQuotientToScheme
   simp only [stableQuotientToScheme, Category.assoc, IsIso.hom_inv_id_assoc,
     Sigma.ι_map]
 
-/-- The rank-`r` factor is the scheme-theoretic pullback of the rank-`r` summand along the
-varying-rank classifying morphism. -/
+/-- The rank-{lean}`r` factor is the scheme-theoretic pullback of the rank-{lean}`r` summand along
+the varying-rank classifying morphism. -/
 theorem isPullback_specMap_stableQuotientToScheme
     (hN : N ∈ Module.End.invtSubmodule (t.baseChange A)) (r : Fin (d + 1)) :
     IsPullback
@@ -129,7 +132,7 @@ theorem isPullback_specMap_stableQuotientToScheme
     (Iso.refl _) (Iso.refl _) (asIso (Module.rankSpecCover A ((A ⊗[R] M) ⧸ N) d)) (Iso.refl _)
     (by simp) (by simp) (by simp) (by simp [stableQuotientToScheme])
 
-/-- The inverse image of the rank-`r` summand is exactly the quotient-rank-`r` fibre. -/
+/-- The inverse image of the rank-{lean}`r` summand is exactly the quotient-rank-{lean}`r` fibre. -/
 @[simp]
 theorem stableQuotientToScheme_preimage_range_ι
     (hN : N ∈ Module.End.invtSubmodule (t.baseChange A)) (r : Fin (d + 1)) :
@@ -202,7 +205,7 @@ noncomputable def stableCoproductRank : LocallyConstant (PrimeSpectrum A) (Fin (
 omit [Algebra R A] in
 /-- The rank label of an affine point at a prime is the summand index of its image.
 Not a simp lemma: it would rewrite the left-hand side of
-`stableCoproductRank_stableQuotientToScheme`. -/
+{forward}`stableCoproductRank_stableQuotientToScheme`. -/
 theorem stableCoproductRank_apply (p : PrimeSpectrum A) :
     stableCoproductRank d t f p =
       TauCeti.AlgebraicGeometry.sigmaIndex
@@ -220,7 +223,7 @@ theorem stableCoproductRank_fiber (r : Fin (d + 1)) :
     TauCeti.AlgebraicGeometry.sigmaIndex_fiber]
   exact Set.mem_preimage.symm
 
-/-- The coefficient ring of the rank-`r` clopen piece of an affine coproduct-valued point. -/
+/-- The coefficient ring of the rank-{lean}`r` clopen piece of an affine coproduct-valued point. -/
 noncomputable abbrev stableCoproductRing (r : Fin (d + 1)) :=
   (stableCoproductRank d t f).fiberRing r
 
@@ -230,7 +233,7 @@ instance isIso_specCover_stableCoproductRank :
   LocallyConstant.isIso_specCover _ _ (fun a _ ↦ ⟨a, rfl⟩)
 
 omit [Algebra R A] in
-/-- On its rank-`r` coefficient piece, an affine point lands in the rank-`r` summand. -/
+/-- On its rank-{lean}`r` coefficient piece, an affine point lands in the rank-{lean}`r` summand. -/
 private theorem range_specMap_comp_stableCoproduct_subset (r : Fin (d + 1)) :
     Set.range (Spec.map (CommRingCat.ofHom
       (algebraMap A (stableCoproductRing d t f r))) ≫ f) ⊆
@@ -240,7 +243,7 @@ private theorem range_specMap_comp_stableCoproduct_subset (r : Fin (d + 1)) :
     LocallyConstant.range_specMap_fiberRing, stableCoproductRank_fiber]
   exact Set.image_preimage_subset _ _
 
-/-- The restriction of an affine coproduct-valued point to its rank-`r` coefficient piece. -/
+/-- The restriction of an affine coproduct-valued point to its rank-{lean}`r` coefficient piece. -/
 noncomputable def stableCoproductPiece (r : Fin (d + 1)) :
     Spec (.of (stableCoproductRing d t f r)) ⟶ (schemeStableLocus (r : ℕ) t).subscheme :=
   IsOpenImmersion.lift _ _ (range_specMap_comp_stableCoproduct_subset d t f r)
@@ -266,7 +269,8 @@ theorem stableCoproductPiece_toSpec (r : Fin (d + 1)) :
   rw [← ι_schemeStableLocusCoproductToSpec, stableCoproductPiece_comp_ι_assoc, hf,
     ← Spec.map_comp, ← CommRingCat.ofHom_comp, ← IsScalarTower.algebraMap_eq]
 
-/-- The native fixed-rank stable kernel classified by an affine point on its rank-`r` piece. -/
+/-- The native fixed-rank stable kernel classified by an affine point on its rank-{lean}`r` piece.
+-/
 noncomputable def stableCoproductLocalPoint (r : Fin (d + 1)) :
     {N : G((r : ℕ), stableCoproductRing d t f r ⊗[R] M; stableCoproductRing d t f r) //
       N.toSubmodule ∈ Module.End.invtSubmodule (t.baseChange (stableCoproductRing d t f r))} :=
@@ -420,8 +424,9 @@ section Kernel
 
 variable (d : ℕ) (t : Module.End R M)
 
-/-- The native fixed-rank stable point over `C` whose kernel is the base change of a kernel `K`
-over `B` along an `A`-algebra map `χ : B → C` is classified by the composite with `Spec χ`. -/
+/-- The native fixed-rank stable point over {lean}`C` whose kernel is the base change of a kernel
+{lean}`K` over {lean}`B` along an {lean}`A`-algebra map $`\chi : B \to C` is classified by the
+composite with $`\operatorname{Spec} \chi`. -/
 private theorem specMap_comp_schemeStableLocusHomEquiv_of_ker {B C : Type u} [CommRing B]
     [Algebra R B] [Algebra A B] [IsScalarTower R A B] [CommRing C] [Algebra R C] [Algebra A C]
     [IsScalarTower R A C] {k : ℕ} (K : Submodule A (A ⊗[R] M)) (χ : B →ₐ[A] C)
@@ -442,9 +447,9 @@ variable (N : Submodule A (A ⊗[R] M)) [Module.Finite A ((A ⊗[R] M) ⧸ N)]
   (hd : ∀ p : PrimeSpectrum A, Module.rankAtStalk ((A ⊗[R] M) ⧸ N) p ≤ d)
   (hN : N ∈ Module.End.invtSubmodule (t.baseChange A))
 
-/-- Over a test algebra `C` on which the quotient has constant rank `r`, the classifying
+/-- Over a test algebra {lean}`C` on which the quotient has constant rank {lean}`r`, the classifying
 morphism of a varying-rank stable kernel is the native fixed-rank classifying morphism of its
-base change followed by the inclusion of the rank-`r` summand. -/
+base change followed by the inclusion of the rank-{lean}`r` summand. -/
 theorem specMap_comp_stableQuotientToScheme_of_ker {C : Type u} [CommRing C] [Algebra R C]
     [Algebra A C] [IsScalarTower R A C] (r : Fin (d + 1))
     (P : {P : G((r : ℕ), C ⊗[R] M; C) //
@@ -465,8 +470,8 @@ theorem specMap_comp_stableQuotientToScheme_of_ker {C : Type u} [CommRing C] [Al
   exact specMap_comp_schemeStableLocusHomEquiv_of_ker t N χ _ (quotientRankPoint_toSubmodule N r)
     P hP
 
-/-- On a quotient of constant rank `r`, the varying-rank classifying morphism is the native
-fixed-rank classifying morphism followed by the inclusion of the rank-`r` summand. -/
+/-- On a quotient of constant rank {lean}`r`, the varying-rank classifying morphism is the native
+fixed-rank classifying morphism followed by the inclusion of the rank-{lean}`r` summand. -/
 theorem stableQuotientToScheme_toSubmodule (r : Fin (d + 1))
     (P : {P : G((r : ℕ), A ⊗[R] M; A) //
       P.toSubmodule ∈ Module.End.invtSubmodule (t.baseChange A)})
@@ -515,7 +520,7 @@ private theorem existsUnique_stableCoproductKernel :
 
 /-- The stable kernel classified by an affine point of the finite stable Grassmannian coproduct.
 It is the unique stable kernel with finite projective quotient whose base change to each
-clopen rank piece is the native local kernel (`eq_stableCoproductKernel_iff`). -/
+clopen rank piece is the native local kernel ({forward}`eq_stableCoproductKernel_iff`). -/
 noncomputable def stableCoproductKernel : Submodule A (A ⊗[R] M) :=
   (existsUnique_stableCoproductKernel d t f hf).exists.choose
 
@@ -573,13 +578,13 @@ theorem rankAtStalk_stableCoproductKernel (p : PrimeSpectrum A) :
         (q.comap (algebraMap A _)) := by rw [hq]
     _ = _ := key _ q
 
-/-- The stalk ranks of the classified quotient are bounded by `d`. -/
+/-- The stalk ranks of the classified quotient are bounded by {lean}`d`. -/
 theorem rankAtStalk_stableCoproductKernel_le (p : PrimeSpectrum A) :
     Module.rankAtStalk ((A ⊗[R] M) ⧸ stableCoproductKernel d t f hf) p ≤ d := by
   rw [rankAtStalk_stableCoproductKernel]
   exact Fin.is_le _
 
-/-- Over a test algebra `C` on which the point has label `r`, the point is the native
+/-- Over a test algebra {lean}`C` on which the point has label {lean}`r`, the point is the native
 fixed-rank classifying morphism of the base change of the classified kernel. -/
 theorem specMap_comp_eq_of_ker_baseChangeMkQ_stableCoproductKernel {C : Type u} [CommRing C]
     [Algebra R C] [Algebra A C] [IsScalarTower R A C] (r : Fin (d + 1))
@@ -722,11 +727,12 @@ variable (d : ℕ) (t : Module.End R M) [Module.Finite R M] [Module.Flat R M]
   (hM : ∀ p : PrimeSpectrum R, Module.rankAtStalk M p ≤ d)
 
 variable (A) in
-/-- **The finite stable Grassmannian coproduct represents stable quotients of varying rank.**
-For a finite flat module `M` of stalk ranks at most `d`, the stable kernels in `A ⊗[R] M` with
-finite projective quotient, of arbitrary and possibly nonconstant rank, correspond to the
-morphisms from `Spec A` to the coproduct of the stable quotient Grassmannians of ranks `0` to `d`
-over `Spec R`. Nothing is assumed about `A`, which may be nonreduced. -/
+/-- *The finite stable Grassmannian coproduct represents stable quotients of varying rank.* For a
+finite flat module {lean}`M` of stalk ranks at most {lean}`d`, the stable kernels in
+$`A \otimes_{R} M` with finite projective quotient, of arbitrary and possibly nonconstant rank,
+correspond to the morphisms from $`\operatorname{Spec} A` to the coproduct of the stable quotient
+Grassmannians of ranks $`0` to {lean}`d` over $`\operatorname{Spec} R`. Nothing is assumed about
+{lean}`A`, which may be nonreduced. -/
 noncomputable def stableQuotientEquiv :
     {N : Submodule A (A ⊗[R] M) // Module.Finite A ((A ⊗[R] M) ⧸ N) ∧
       Module.Projective A ((A ⊗[R] M) ⧸ N) ∧ N ∈ Module.End.invtSubmodule (t.baseChange A)} ≃
@@ -771,7 +777,7 @@ section RankZero
 
 variable (t : Module.End R M)
 
-/-- For `d = 0` every affine point of the coproduct classifies the whole module: the quotient
+/-- For $`d = 0` every affine point of the coproduct classifies the whole module: the quotient
 vanishes. -/
 theorem stableCoproductKernel_eq_top (f : Spec (.of A) ⟶ schemeStableLocusCoproduct 0 t)
     (hf : f ≫ schemeStableLocusCoproductToSpec 0 t =
@@ -782,7 +788,8 @@ theorem stableCoproductKernel_eq_top (f : Spec (.of A) ⟶ schemeStableLocusCopr
   funext p
   rw [rankAtStalk_stableCoproductKernel, Fin.val_eq_zero, Pi.zero_apply]
 
-/-- For `d = 0` there is at most one affine point of the coproduct over `Spec R`. -/
+/-- For $`d = 0` there is at most one affine point of the coproduct over $`\operatorname{Spec} R`.
+-/
 instance subsingleton_stableCoproduct_zero :
     Subsingleton {f : Spec (.of A) ⟶ schemeStableLocusCoproduct 0 t //
       f ≫ schemeStableLocusCoproductToSpec 0 t =

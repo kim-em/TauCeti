@@ -13,46 +13,52 @@ public import TauCeti.AlgebraicGeometry.LineBundle.Monoidal
 import TauCeti.AlgebraicGeometry.Cohomology.SectionsQuotient.Basic
 import TauCeti.AlgebraicGeometry.IdealSheaf.TensorSequence
 import TauCeti.Topology.Sheaves.Presheaf
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Global generation from vanishing first cohomology
 
-Let `B` and `M` be line bundles on a scheme `X`, and let `s` be a global section of `M`. Suppose
-that `B` is globally generated, that `H¹(X, B) = 0`, and that some affine open `U` contains every
-point at which `s` vanishes. Then `B ⊗ M` is globally generated.
+Let $`B` and $`M` be line bundles on a scheme $`X`, and let $`s` be a global section of $`M`.
+Suppose that $`B` is globally generated, that $`H^1(X, B) = 0`, and that some affine open $`U`
+contains every point at which $`s` vanishes. Then $`B \otimes M` is globally generated.
 
-Away from the zero locus of `s`, the sections `b ⊗ s` with `b` a global section of `B` generate.
-At a zero `x` of `s`, a section `t` of `B ⊗ M` over the affine open `U` generates at `x`. On the
-overlap of `U` with the nonvanishing locus `X_s` it is `c ⊗ s` for a section `c` of `B`, and by
-the Mayer–Vietoris sequence for the cover of `X` by `U` and `X_s`, the vanishing of `H¹(X, B)`
-writes `c` as a difference of sections over `U` and over `X_s`. Correcting `t` by the first one,
-tensored with `s`, glues it to a global section; the correction vanishes at `x`, as `s` does.
+Away from the zero locus of $`s`, the sections $`b \otimes s` with $`b` a global section of $`B`
+generate. At a zero $`x` of $`s`, a section $`t` of $`B \otimes M` over the affine open $`U`
+generates at $`x`. On the overlap of $`U` with the nonvanishing locus $`X_s` it is $`c \otimes s`
+for a section $`c` of $`B`, and by the Mayer–Vietoris sequence for the cover of $`X` by $`U` and
+$`X_s`, the vanishing of $`H^1(X, B)` writes $`c` as a difference of sections over $`U` and over
+$`X_s`. Correcting $`t` by the first one, tensored with $`s`, glues it to a global section; the
+correction vanishes at $`x`, as $`s` does.
 
-This is the section-lifting step in the proof that line bundles of positive degree on an
-integral projective curve are ample: there `s` vanishes at finitely many points, which a
-projective scheme always contains in an affine open. It plays the role of the lifting lemma of
-QPainleve (https://github.com/q-painleve-lean/QPainleve, file
-`QPainleve/AlgebraicGeometry/IdealSheaf/Tensor/GlobalGeneration.lean`, Apache 2.0), which lifts
-sections from the zero scheme of `s` instead.
+This is the section-lifting step in the proof that line bundles of positive degree on an integral
+projective curve are ample: there $`s` vanishes at finitely many points, which a projective scheme
+always contains in an affine open. It plays the role of the lifting lemma of QPainleve
+(https://github.com/q-painleve-lean/QPainleve, file
+[QPainleve/AlgebraicGeometry/IdealSheaf/Tensor/GlobalGeneration.lean][GlobalGeneration], Apache
+2.0), which lifts sections from the zero scheme of $`s` instead.
 
-For an affine closed subscheme `V(I)`, the vanishing of `H¹(X, M ⊗ I)` lets a section
-of a line bundle `M` that generates at a point of `V(I)` lift to a global section on `X`.
+For an affine closed subscheme $`V(I)`, the vanishing of $`H^1(X, M \otimes I)` lets a section
+of a line bundle $`M` that generates at a point of $`V(I)` lift to a global section on $`X`.
 
 ## Main results
 
-* `InvertibleSheaf.isGloballyGenerated_tensorObj_of_subsingleton_cohomology_one`, in the
-  namespace `TauCeti.AlgebraicGeometry`: the global generation statement above.
-* `InvertibleSheaf.exists_mem_nonvanishingLocus_of_subsingleton_cohomology_one`:
+* {forward (full := TauCeti.AlgebraicGeometry.InvertibleSheaf.isGloballyGenerated_tensorObj_of_subsingleton_cohomology_one)}`InvertibleSheaf.isGloballyGenerated_tensorObj_of_subsingleton_cohomology_one`,
+  in the namespace TauCeti.AlgebraicGeometry: the global generation statement above.
+* {forward (full := TauCeti.AlgebraicGeometry.InvertibleSheaf.exists_mem_nonvanishingLocus_of_subsingleton_cohomology_one)}`InvertibleSheaf.exists_mem_nonvanishingLocus_of_subsingleton_cohomology_one`:
   lifting a section that generates at a point of an affine closed subscheme.
 
 ## References
 
-* R. Hartshorne, *Algebraic Geometry*, GTM 52, Springer, 1977, Chapter III, §4.
+* R. Hartshorne, _Algebraic Geometry_, GTM 52, Springer, 1977, Chapter III, §4.
 * [The Stacks Project, Lemma 33.44.14](https://stacks.math.columbia.edu/tag/0B5X), whose proof
   uses the same twisting argument.
-* The affine closed subscheme argument is adapted from
-  [QPainleve's ampleness criterion](https://github.com/q-painleve-lean/QPainleve/blob/fbf24d0498f093cb364f38006b99a5182db89c71/QPainleve/AlgebraicGeometry/Cohomology/AmpleCriterion.lean)
+* The affine closed subscheme argument is adapted from [QPainleve's ampleness
+  criterion](https://github.com/q-painleve-lean/QPainleve/blob/fbf24d0498f093cb364f38006b99a5182db89c71/QPainleve/AlgebraicGeometry/Cohomology/AmpleCriterion.lean)
   (Apache-2.0), following [The Stacks Project, Tag 0B5P](https://stacks.math.columbia.edu/tag/0B5P).
+
+[GlobalGeneration]: https://github.com/q-painleve-lean/QPainleve/blob/fbf24d0498f093cb364f38006b99a5182db89c71/QPainleve/AlgebraicGeometry/IdealSheaf/Tensor/GlobalGeneration.lean
 -/
 
 public section
@@ -67,10 +73,10 @@ open _root_.AlgebraicGeometry.Scheme.Modules _root_.TauCeti.AlgebraicGeometry.Sc
 
 variable {X : Scheme.{u}}
 
-/-- **Sections nonvanishing along an affine closed subscheme.** Let `M` be a line bundle and `I` an
-ideal sheaf cutting out an affine closed subscheme. If `H¹(X, M ⊗ I) = 0`, then every point of
-`V(I)` lies in the nonvanishing locus of a global section of `M`: a section of the restriction
-of `M` to the affine `V(I)` not vanishing there lifts to `X`. -/
+/-- *Sections nonvanishing along an affine closed subscheme.* Let {lean}`M` be a line bundle and
+{lean}`I` an ideal sheaf cutting out an affine closed subscheme. If $`H^1(X, M \otimes I) = 0`, then
+every point of $`V(I)` lies in the nonvanishing locus of a global section of {lean}`M`: a section of
+the restriction of {lean}`M` to the affine $`V(I)` not vanishing there lifts to {lean}`X`. -/
 theorem exists_mem_nonvanishingLocus_of_subsingleton_cohomology_one (M : InvertibleSheaf X)
     (I : X.IdealSheafData) [IsAffine I.subscheme]
     (hvan : Subsingleton (Cohomology (M.obj ⊗ I.sheaf) 1)) {x : X} (hx : x ∈ I.support) :
@@ -91,8 +97,9 @@ theorem exists_mem_nonvanishingLocus_of_subsingleton_cohomology_one (M : Inverti
   rw [Scheme.Hom.nonvanishingLocus_pullbackSectionsLE] at hy
   exact hy.2
 
-/-- At a zero `x` of `s` in the affine open `U`, a section of `B ⊗ M` over `U` generating at `x`
-is corrected by a section vanishing at `x` so that it extends to a global section. -/
+/-- At a zero {lean}`x` of {lean}`s` in the affine open {lean}`U`, a section of $`B \otimes M` over
+{lean}`U` generating at {lean}`x` is corrected by a section vanishing at {lean}`x` so that it
+extends to a global section. -/
 private theorem exists_mem_nonvanishingLocus_tensorObj_of_notMem {B M : X.Modules}
     [TauCeti.AlgebraicGeometry.SheafOfModules.isInvertible X B]
     [TauCeti.AlgebraicGeometry.SheafOfModules.isInvertible X M]
@@ -138,10 +145,10 @@ private theorem exists_mem_nonvanishingLocus_tensorObj_of_notMem {B M : X.Module
   rw [nonvanishingLocus_map] at hx
   exact hx.2
 
-/-- **Twisting by a section with an affine neighbourhood of its zeros.** Let `B` and `M` be line
-bundles on `X` with `B` globally generated and `H¹(X, B) = 0`, and let `s` be a global section
-of `M`. If an affine open `U` contains every point at which `s` vanishes, that is,
-`U ∪ X_s = X`, then `B ⊗ M` is globally generated. -/
+/-- *Twisting by a section with an affine neighbourhood of its zeros.* Let {lean}`B` and {lean}`M`
+be line bundles on {lean}`X` with {lean}`B` globally generated and $`H^1(X, B) = 0`, and let
+{lean}`s` be a global section of {lean}`M`. If an affine open {lean}`U` contains every point at
+which {lean}`s` vanishes, that is, $`U \cup X_s = X`, then $`B \otimes M` is globally generated. -/
 theorem isGloballyGenerated_tensorObj_of_subsingleton_cohomology_one {B M : InvertibleSheaf X}
     (hB : B.IsGloballyGenerated) [Subsingleton (Cohomology B.obj 1)] (s : Γ(M.obj, ⊤))
     {U : X.Opens} (hU : IsAffineOpen U) (hUs : U ⊔ M.obj.nonvanishingLocus s = ⊤) :

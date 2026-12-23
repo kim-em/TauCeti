@@ -44,7 +44,7 @@ variable {R : Type u} [CommRing R] {M : Type u} [AddCommGroup M] [Module R M] {�
   (hF : ∀ i, F i ≫ toSpec R M (l i) = p) (ω : LinearMap.BilinForm R M) (k : ℕ) (s : ι → ℕ)
 
 /-- The closed incidence subscheme for isotropic subspaces of codimension {lean}`k`
-whose intersection with $`F_i` has codimension at most {lean}`s i` in the ambient space. -/
+whose intersection with $`F_i` has codimension at most $`s_i` in the ambient space. -/
 noncomputable def schemeIsotropicIntersectionLocus :
     (pullback (toSpec R M k) p).IdealSheafData :=
   (schemeIsotropicLocus k ω).comap (pullback.fst _ _) ⊔

@@ -11,10 +11,12 @@ public import TauCeti.AlgebraicGeometry.IdealSheaf.SupportLocus
 public import TauCeti.AlgebraicGeometry.Restrict
 import TauCeti.AlgebraicGeometry.IdealSheaf.Extension
 
+set_option doc.verso true
+
 /-!
 # Open charts of the Hilbert functor
 
-For a separated morphism `f : X ⟶ S`, an open subscheme of `X` over an open of `S`
+For a separated morphism $`f : X \longrightarrow S`, an open subscheme of $`X` over an open of $`S`
 gives an injective chart of the Hilbert functor. Its image consists of the families
 supported in the chosen open of the source.
 
@@ -119,7 +121,7 @@ private lemma openChartApp_val [IsSeparated f] (d : ℕ) (W : (Over V.toScheme)�
     (openChartApp f h d W J).val = J.val.map (resLEPullbackMap f h W.unop) :=
   (rfl)
 
-/-- For a separated morphism, this chart sends a finite locally free degree-`d` family on an
+/-- For a separated morphism, this chart sends a finite locally free degree-{lean}`d` family on an
 open of the source to its scheme-theoretic image in the ambient source after base change to the
 test scheme. -/
 def openChartι [IsSeparated f] (d : ℕ) :

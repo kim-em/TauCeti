@@ -10,6 +10,8 @@ public import TauCeti.AlgebraicGeometry.LineBundle.NonvanishingLocus
 import TauCeti.Algebra.Module.LocalizedModule.Map
 import TauCeti.RingTheory.PicardGroup.Localization
 
+set_option doc.verso true
+
 /-!
 # Nonvanishing sections on affine opens
 

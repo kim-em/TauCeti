@@ -8,24 +8,28 @@ module
 public import TauCeti.AlgebraicGeometry.LineBundle.GlobalGeneration.Basic
 public import TauCeti.AlgebraicGeometry.LineBundle.Pullback
 import TauCeti.AlgebraicGeometry.Modules.Pullback.Sections
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Global generation under pullback
 
-The pullback `f^* L` of a globally generated line bundle `L` along any morphism of schemes `f`
-is globally generated. The result applies to the bundled `InvertibleSheaf.pullback` functor,
-so globally generated line bundles can be transported to any scheme over their base.
+The pullback $`f^* L` of a globally generated line bundle $`L` along any morphism of schemes $`f` is
+globally generated. The result applies to the bundled
+{name (full := TauCeti.AlgebraicGeometry.InvertibleSheaf.pullback)}`InvertibleSheaf.pullback`
+functor, so globally generated line bundles can be transported to any scheme over their base.
 
 ## Main results
 
-* `TauCeti.AlgebraicGeometry.InvertibleSheaf.IsGloballyGenerated.pullback`: pullbacks of globally
-  generated line bundles are globally generated.
-* `TauCeti.AlgebraicGeometry.InvertibleSheaf.iSup_nonvanishingLocus_pullbackSectionsLE_eq_top`:
+* {forward}`TauCeti.AlgebraicGeometry.InvertibleSheaf.IsGloballyGenerated.pullback`: pullbacks of
+  globally generated line bundles are globally generated.
+* {forward}`TauCeti.AlgebraicGeometry.InvertibleSheaf.iSup_nonvanishingLocus_pullbackSectionsLE_eq_top`:
   pullbacks of a generating family of sections generate the pulled-back line bundle.
 
 ## References
 
-* R. Hartshorne, *Algebraic Geometry*, Chapter II, Section 7.
+* R. Hartshorne, _Algebraic Geometry_, Chapter II, Section 7.
 -/
 
 public section
@@ -65,9 +69,9 @@ theorem iSup_nonvanishingLocus_pullbackSectionsLE_eq_top {ι : Type*} (L : Inver
   simpa only [f.nonvanishingLocus_pullbackSectionsLE, top_inf_eq] using
     f.iSup_preimage_eq_top hcover
 
-/-- **Global generation over an open.** The restriction of a line bundle `L` to an open subscheme
-`U` is globally generated exactly when every point of `U` lies in the nonvanishing locus of a
-section of `L` over `U`. -/
+/-- *Global generation over an open.* The restriction of a line bundle {lean}`L` to an open
+subscheme {lean}`U` is globally generated exactly when every point of {lean}`U` lies in the
+nonvanishing locus of a section of {lean}`L` over {lean}`U`. -/
 theorem isGloballyGenerated_pullback_ι_iff (L : InvertibleSheaf X) (U : X.Opens) :
     ((InvertibleSheaf.pullback U.ι).obj L).IsGloballyGenerated ↔
       ∀ x ∈ U, ∃ s : Γ(L.obj, U), x ∈ L.obj.nonvanishingLocus s := by

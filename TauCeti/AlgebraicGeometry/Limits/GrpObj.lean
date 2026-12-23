@@ -9,56 +9,62 @@ public import TauCeti.AlgebraicGeometry.Limits.Descent
 public import TauCeti.AlgebraicGeometry.Morphisms.QuasiCompact.Over
 public import TauCeti.CategoryTheory.Filtered.Basic
 public import TauCeti.CategoryTheory.Monoidal.Grp.OfMap
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Spreading out group schemes along cofiltered limits
 
-Let `S = lim Dⱼ` be the limit of a cofiltered diagram of quasi-compact quasi-separated schemes with
-affine transition maps. A scheme `X` of finite presentation over `S` is the base change of a scheme
-of finite presentation over some member `Dᵢ`
-(`CategoryTheory.Limits.IsLimit.exists_isPullback_of_finitePresentation`, Stacks 01ZM). This file
-shows that a group law spreads out along with the scheme: a group scheme of finite presentation over
-`S` is the base change of a group scheme of finite presentation over some member of the diagram, by
-an isomorphism of group schemes.
+Let $`S = \lim D_j` be the limit of a cofiltered diagram of quasi-compact quasi-separated schemes
+with affine transition maps. A scheme $`X` of finite presentation over $`S` is the base change of a
+scheme of finite presentation over some member $`D_i`
+({name}`CategoryTheory.Limits.IsLimit.exists_isPullback_of_finitePresentation`, Stacks 01ZM). This
+file shows that a group law spreads out along with the scheme: a group scheme of finite presentation
+over $`S` is the base change of a group scheme of finite presentation over some member of the
+diagram, by an isomorphism of group schemes.
 
 Group schemes over a base are group objects in the cartesian monoidal category of schemes over it,
-and base change is the monoidal functor `Over.pullback`. The unit, the multiplication and the
-inverse of a group law over `S` descend to morphisms over some member `Dⱼ`
-(`CategoryTheory.Limits.IsLimit.exists_overPullback_map_comp_eq`), and each group axiom, an
-equality of morphisms over `Dⱼ` which holds over `S`, holds over some later member `Dₖ`
-(`CategoryTheory.Limits.IsLimit.exists_overPullback_map_eq_map`). Over `Dₖ` the base changes of the
-descended morphisms are then a group law (`CategoryTheory.Functor.grpObjObjOfMap`) whose base
-change to `S` is the given one.
+and base change is the monoidal functor
+{name (full := CategoryTheory.Over.pullback)}`Over.pullback`. The unit, the multiplication and the
+inverse of a group law over $`S` descend to morphisms over some member $`D_j`
+({name}`CategoryTheory.Limits.IsLimit.exists_overPullback_map_comp_eq`), and each group axiom, an
+equality of morphisms over $`D_j` which holds over $`S`, holds over some later member $`D_k`
+({name}`CategoryTheory.Limits.IsLimit.exists_overPullback_map_eq_map`). Over $`D_k` the base changes
+of the descended morphisms are then a group law ({name}`CategoryTheory.Functor.grpObjObjOfMap`)
+whose base change to $`S` is the given one.
 
-Homomorphisms spread out in the same way. A morphism `f` of monoid objects is a homomorphism when
+Homomorphisms spread out in the same way. A morphism $`f` of monoid objects is a homomorphism when
 it is compatible with the units and with the multiplications, two equalities of morphisms, and its
 image under a monoidal functor is a homomorphism exactly when the images of these equalities hold
-(`CategoryTheory.Functor.isMonHom_map_iff_map_eq`). If the base change of `f` to `S` is a
+({name}`CategoryTheory.Functor.isMonHom_map_iff_map_eq`). If the base change of $`f` to $`S` is a
 homomorphism, these equalities therefore hold over some member. Together with the spreading out of
-group laws, this spreads out a group law on the base change to `S` of a finitely presented scheme
-`H` over a member along with the homomorphism property of a morphism `H ⟶ G` over that member.
-When `H ⟶ G` is a monomorphism, for instance the inclusion of a closed subscheme, this spreads out
-a subgroup of the base change of `G` to `S` which is the base change of a subscheme over a member.
+group laws, this spreads out a group law on the base change to $`S` of a finitely presented scheme
+$`H` over a member along with the homomorphism property of a morphism $`H \longrightarrow G` over
+that member. When $`H \longrightarrow G` is a monomorphism, for instance the inclusion of a closed
+subscheme, this spreads out a subgroup of the base change of $`G` to $`S` which is the base change
+of a subscheme over a member.
 
 ## Main results
 
-* `CategoryTheory.Limits.IsLimit.exists_grpObj_overPullback`: a group law on the base change to
-  `S` of a finitely presented scheme `X` over `Dᵢ` is, after replacing `Dᵢ` by some `Dⱼ`, the base
-  change of a group law on the base change of `X` to `Dⱼ`.
-* `CategoryTheory.Limits.IsLimit.exists_grpObj_pullback_iso`: **spreading out group schemes**. A
-  group scheme of finite presentation over `S` is isomorphic, as a group scheme, to the base change
-  of a group scheme of finite presentation over some `Dⱼ`.
-* `CategoryTheory.Limits.IsLimit.exists_isMonHom_overPullback_map`: a morphism of monoid objects
-  over `Dᵢ` whose base change to `S` is a homomorphism has a homomorphism as base change to some
-  `Dⱼ`.
-* `CategoryTheory.Limits.IsLimit.exists_grpObj_isMonHom_overPullback`: a group law on the base
-  change to `S` of a finitely presented scheme `H` over `Dᵢ`, for which the base change of a
-  morphism `H ⟶ G` to a monoid object over `Dᵢ` is a homomorphism, is the base change of a group
-  law over some `Dⱼ` for which the base change of `H ⟶ G` is a homomorphism.
+* {forward}`CategoryTheory.Limits.IsLimit.exists_grpObj_overPullback`: a group law on the base
+  change to $`S` of a finitely presented scheme $`X` over $`D_i` is, after replacing $`D_i` by some
+  $`D_j`, the base change of a group law on the base change of $`X` to $`D_j`.
+* {forward}`CategoryTheory.Limits.IsLimit.exists_grpObj_pullback_iso`: *spreading out group
+  schemes*. A group scheme of finite presentation over $`S` is isomorphic, as a group scheme, to the
+  base change of a group scheme of finite presentation over some $`D_j`.
+* {forward}`CategoryTheory.Limits.IsLimit.exists_isMonHom_overPullback_map`: a morphism of monoid
+  objects over $`D_i` whose base change to $`S` is a homomorphism has a homomorphism as base change
+  to some $`D_j`.
+* {forward}`CategoryTheory.Limits.IsLimit.exists_grpObj_isMonHom_overPullback`: a group law on the
+  base change to $`S` of a finitely presented scheme $`H` over $`D_i`, for which the base change of
+  a morphism $`H \longrightarrow G` to a monoid object over $`D_i` is a homomorphism, is the base
+  change of a group law over some $`D_j` for which the base change of $`H \longrightarrow G` is a
+  homomorphism.
 
 ## References
 
-* A. Grothendieck, *Éléments de géométrie algébrique IV*, Troisième partie, §8.8.
+* A. Grothendieck, _Éléments de géométrie algébrique IV_, Troisième partie, §8.8.
 * The Stacks Project, [Tag 01ZM](https://stacks.math.columbia.edu/tag/01ZM) and
   [Tag 01ZC](https://stacks.math.columbia.edu/tag/01ZC).
 -/
@@ -81,9 +87,9 @@ variable [IsCofiltered I] [∀ {i j} (f : i ⟶ j), IsAffineHom (D.map f)] (hc :
   [∀ i, CompactSpace (D.obj i)] [∀ i, QuasiSeparatedSpace (D.obj i)]
 
 include hc in
-/-- The unit, the multiplication and the inverse of a group law on the base change of `X` to the
-cone point lift to candidate structure morphisms on the base change of `X` to some member of the
-diagram. -/
+/-- The unit, the multiplication and the inverse of a group law on the base change of {lean}`X` to
+the cone point lift to candidate structure morphisms on the base change of {lean}`X` to some member
+of the diagram. -/
 private theorem exists_lifts {i : I} (X : Over (D.obj i)) [LocallyOfFinitePresentation X.hom]
     [QuasiCompact X.hom] [QuasiSeparated X.hom] [GrpObj ((Over.pullback (c.π.app i)).obj X)] :
     ∃ (j : I) (g : j ⟶ i) (one : 𝟙_ _ ⟶ (Over.pullback (D.map g)).obj X)
@@ -185,12 +191,13 @@ private theorem exists_map_axioms {j : I} (Y : Over (D.obj j)) [QuasiCompact Y.h
 
 omit [IsCofiltered I] [∀ {i j} (f : i ⟶ j), IsAffineHom (D.map f)] [∀ i, CompactSpace (D.obj i)]
   [∀ i, QuasiSeparatedSpace (D.obj i)] in
-/-- Let `Y = X ×_{Dᵢ} Dⱼ` carry candidate unit and multiplication morphisms `one` and `mul`. Let
-`T` be a monoid structure on the base change of `Y` to the cone point with the base changes of
-`one` and `mul` as unit and multiplication, for which the identification with the base change of
-`X` is a homomorphism to a given monoid structure, and let `S` be a monoid structure on the base
-change of `Y` along `h : k ⟶ j` with the same property. Transported to `X ×_{Dᵢ} Dₖ`, the base
-change of `S` to the cone point is identified with the base change of `X` by a homomorphism. -/
+/-- Let $`Y = X \times_{D_i} D_j` carry candidate unit and multiplication morphisms {name}`one` and
+{name}`mul`. Let {lean}`T` be a monoid structure on the base change of $`Y` to the cone point with
+the base changes of {name}`one` and {name}`mul` as unit and multiplication, for which the
+identification with the base change of {lean}`X` is a homomorphism to a given monoid structure, and
+let {lean}`S` be a monoid structure on the base change of $`Y` along $`h : k \longrightarrow j` with
+the same property. Transported to $`X \times_{D_i} D_k`, the base change of {lean}`S` to the cone
+point is identified with the base change of {lean}`X` by a homomorphism. -/
 private theorem isMonHom_pullbackCompIsoOfEq_hom_app_ofIso {i j k : I} (X : Over (D.obj i))
     [MonObj ((Over.pullback (c.π.app i)).obj X)] (g : j ⟶ i) (h : k ⟶ j)
     (one : 𝟙_ _ ⟶ (Over.pullback (D.map g)).obj X)
@@ -240,11 +247,13 @@ private theorem isMonHom_pullbackCompIsoOfEq_hom_app_ofIso {i j k : I} (X : Over
 
 omit [IsCofiltered I] [∀ {i j} (f : i ⟶ j), IsAffineHom (D.map f)] [∀ i, CompactSpace (D.obj i)]
   [∀ i, QuasiSeparatedSpace (D.obj i)] in
-/-- Let `Y = X ×_{Dᵢ} Dⱼ` carry candidate group structure morphisms, and let its base change to the
-cone point carry a group law whose unit and multiplication are their base changes, such that the
-identification with the base change of `X` is a homomorphism to a given group law. If the group
-axioms hold for the candidates after base change along `h : k ⟶ j`, then their base changes are a
-group law on `X ×_{Dᵢ} Dₖ` whose base change to the cone point is the given one. -/
+/-- Let $`Y = X \times_{D_i} D_j` carry candidate group structure morphisms, and let its base change
+to the cone point carry a group law whose unit and multiplication are their base changes, such that
+the identification with the base change of {lean}`X` is a homomorphism to a given group law. If the
+group axioms hold for the candidates after base change along $`h : k \longrightarrow j`, then their
+base changes are a group law on $`X \times_{D_i} D_k` whose base change to the cone point is the
+given one.
+-/
 private theorem exists_grpObj_of_map_axioms {i j k : I} (X : Over (D.obj i))
     [GrpObj ((Over.pullback (c.π.app i)).obj X)] (g : j ⟶ i) (h : k ⟶ j)
     (one : 𝟙_ _ ⟶ (Over.pullback (D.map g)).obj X)
@@ -280,11 +289,12 @@ private theorem exists_grpObj_of_map_axioms {i j k : I} (X : Over (D.obj i))
       (by simp [S]) (T := T.toMonObj) h_one h_mul hT⟩
 
 include hc in
-/-- **Spreading out a group law.** Let `S = lim Dⱼ` be a cofiltered limit of quasi-compact
-quasi-separated schemes with affine transition maps, and let `X` be a scheme of finite presentation,
-quasi-compact and quasi-separated over a member `Dᵢ`. A group law on the base change `X ×_{Dᵢ} S`
-over `S` is the base change of a group law on `X ×_{Dᵢ} Dⱼ` over some `Dⱼ`: the identification
-`(X ×_{Dᵢ} Dⱼ) ×_{Dⱼ} S ≅ X ×_{Dᵢ} S` is an isomorphism of group schemes. -/
+/-- *Spreading out a group law.* Let $`S = \lim D_j` be a cofiltered limit of quasi-compact
+quasi-separated schemes with affine transition maps, and let {lean}`X` be a scheme of finite
+presentation, quasi-compact and quasi-separated over a member $`D_i`. A group law on the base change
+$`X \times_{D_i} S` over $`S` is the base change of a group law on $`X \times_{D_i} D_j` over some
+$`D_j`: the identification $`(X \times_{D_i} D_j) \times_{D_j} S \cong X \times_{D_i} S` is an
+isomorphism of group schemes. -/
 theorem exists_grpObj_overPullback {i : I} (X : Over (D.obj i))
     [LocallyOfFinitePresentation X.hom] [QuasiCompact X.hom] [QuasiSeparated X.hom]
     [GrpObj ((Over.pullback (c.π.app i)).obj X)] :
@@ -329,11 +339,11 @@ theorem exists_grpObj_overPullback {i : I} (X : Over (D.obj i))
     e₁ e₂ e₃ e₄ e₅⟩
 
 include hc in
-/-- **Spreading out group schemes.** Let `S = lim Dⱼ` be a cofiltered limit of quasi-compact
-quasi-separated schemes with affine transition maps. A group scheme `G` over `S` which is of finite
-presentation, quasi-compact and quasi-separated over `S` is isomorphic, as a group scheme over `S`,
-to the base change of a group scheme of finite presentation, quasi-compact and quasi-separated over
-some member `Dⱼ`. -/
+/-- *Spreading out group schemes.* Let $`S = \lim D_j` be a cofiltered limit of quasi-compact
+quasi-separated schemes with affine transition maps. A group scheme {lean}`G` over $`S` which is of
+finite presentation, quasi-compact and quasi-separated over $`S` is isomorphic, as a group scheme
+over $`S`, to the base change of a group scheme of finite presentation, quasi-compact and
+quasi-separated over some member $`D_j`. -/
 theorem exists_grpObj_pullback_iso (G : Over c.pt) [GrpObj G]
     [LocallyOfFinitePresentation G.hom] [QuasiCompact G.hom] [QuasiSeparated G.hom] :
     ∃ (j : I) (Y : Over (D.obj j)) (_ : GrpObj Y) (e : (Over.pullback (c.π.app j)).obj Y ≅ G),
@@ -367,10 +377,11 @@ theorem exists_grpObj_pullback_iso (G : Over c.pt) [GrpObj G]
 
 include hc in
 omit [∀ i, QuasiSeparatedSpace (D.obj i)] in
-/-- **Spreading out homomorphisms.** Let `S = lim Dⱼ` be a cofiltered limit of quasi-compact
-quasi-separated schemes with affine transition maps, and let `f : X ⟶ Y` be a morphism of monoid
-objects over a member `Dᵢ`, with `X` quasi-compact and `Y` locally of finite type over `Dᵢ`. If the
-base change of `f` to `S` is a homomorphism, then so is its base change to some `Dⱼ`. -/
+/-- *Spreading out homomorphisms.* Let $`S = \lim D_j` be a cofiltered limit of quasi-compact
+quasi-separated schemes with affine transition maps, and let $`f : X \longrightarrow Y` be a
+morphism of monoid objects over a member $`D_i`, with {lean}`X` quasi-compact and {lean}`Y` locally
+of finite type over $`D_i`. If the base change of {lean}`f` to $`S` is a homomorphism, then so is
+its base change to some $`D_j`. -/
 theorem exists_isMonHom_overPullback_map {i : I} {X Y : Over (D.obj i)} [MonObj X] [MonObj Y]
     [QuasiCompact X.hom] [LocallyOfFiniteType Y.hom] (f : X ⟶ Y)
     [IsMonHom ((Over.pullback (c.π.app i)).map f)] :
@@ -388,11 +399,11 @@ theorem exists_isMonHom_overPullback_map {i : I} {X Y : Over (D.obj i)} [MonObj 
 
 omit [IsCofiltered I] [∀ {i j} (f : i ⟶ j), IsAffineHom (D.map f)] [∀ i, CompactSpace (D.obj i)]
   [∀ i, QuasiSeparatedSpace (D.obj i)] in
-/-- Let `X ×_{Dᵢ} Dⱼ` carry a group law whose base change to the cone point is a given group law,
-and let `f : X ⟶ G` be a morphism to a monoid object over `Dᵢ` whose base change to `Dⱼ` becomes
-a homomorphism after further base change along `h : k ⟶ j`. Then `X ×_{Dᵢ} Dₖ` carries a group law
-whose base change to the cone point is the given one, and for which the base change of `f` is a
-homomorphism. -/
+/-- Let $`X \times_{D_i} D_j` carry a group law whose base change to the cone point is a given group
+law, and let $`f : X \longrightarrow G` be a morphism to a monoid object over $`D_i` whose base
+change to $`D_j` becomes a homomorphism after further base change along $`h : k \longrightarrow j`.
+Then $`X \times_{D_i} D_k` carries a group law whose base change to the cone point is the given one,
+and for which the base change of {lean}`f` is a homomorphism. -/
 private theorem exists_grpObj_isMonHom_of_isMonHom_overPullback_map {i j k : I}
     {X G : Over (D.obj i)} [MonObj G] (f : X ⟶ G) (g : j ⟶ i) (h : k ⟶ j)
     [GrpObj ((Over.pullback (c.π.app i)).obj X)] [T : GrpObj ((Over.pullback (D.map g)).obj X)]
@@ -428,14 +439,14 @@ private theorem exists_grpObj_isMonHom_of_isMonHom_overPullback_map {i j k : I}
       (T := (Functor.grpObjObj (F := Over.pullback (c.π.app j))).toMonObj) (by simp) (by simp) hT
 
 include hc in
-/-- **Spreading out homomorphisms from a group scheme over the limit.** Let `S = lim Dⱼ` be a
-cofiltered limit of quasi-compact quasi-separated schemes with affine transition maps, let `H` be a
-scheme of finite presentation, quasi-compact and quasi-separated over a member `Dᵢ`, and let
-`f : H ⟶ G` be a morphism to a monoid object `G` locally of finite type over `Dᵢ`. If the base
-change `H ×_{Dᵢ} S` carries a group law for which the base change of `f` is a homomorphism, then
-over some `Dⱼ` the base change `H ×_{Dᵢ} Dⱼ` carries a group law whose base change to `S` is the
-given one, and for which the base change of `f` is a homomorphism. For a monomorphism `f` this
-spreads out a subgroup of `G ×_{Dᵢ} S`. -/
+/-- *Spreading out homomorphisms from a group scheme over the limit.* Let $`S = \lim D_j` be a
+cofiltered limit of quasi-compact quasi-separated schemes with affine transition maps, let {lean}`H`
+be a scheme of finite presentation, quasi-compact and quasi-separated over a member $`D_i`, and let
+$`f : H \longrightarrow G` be a morphism to a monoid object {lean}`G` locally of finite type over
+$`D_i`. If the base change $`H \times_{D_i} S` carries a group law for which the base change of
+{lean}`f` is a homomorphism, then over some $`D_j` the base change $`H \times_{D_i} D_j` carries a
+group law whose base change to $`S` is the given one, and for which the base change of {lean}`f` is
+a homomorphism. For a monomorphism {lean}`f` this spreads out a subgroup of $`G \times_{D_i} S`. -/
 theorem exists_grpObj_isMonHom_overPullback {i : I} {H G : Over (D.obj i)}
     [LocallyOfFinitePresentation H.hom] [QuasiCompact H.hom] [QuasiSeparated H.hom]
     [LocallyOfFiniteType G.hom] [MonObj G] (f : H ⟶ G)

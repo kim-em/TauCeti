@@ -9,6 +9,9 @@ public import Mathlib.AlgebraicGeometry.Morphisms.UnderlyingMap
 public import TauCeti.CategoryTheory.Monoidal.Cartesian.Over
 import TauCeti.CategoryTheory.Monoidal.Cartesian.Mon
 import TauCeti.AlgebraicGeometry.Scheme.Opens
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Infinitesimal points of a group scheme
@@ -19,7 +22,7 @@ and by homomorphisms of group schemes.
 
 ## Main definitions
 
-* `TauCeti.GroupScheme.infinitesimalPoints`: the subgroup of points whose restriction along
+* {forward}`TauCeti.GroupScheme.infinitesimalPoints`: the subgroup of points whose restriction along
   a given morphism is the unit.
 -/
 
@@ -33,8 +36,8 @@ universe u
 
 variable {T T' S : Scheme.{u}}
 
-/-- If the unit point over `Y` factors through an open `U` of `G`, so does the unit point over
-every `X` with a morphism `q : X ⟶ Y` over `S`. -/
+/-- If the unit point over {lean}`Y` factors through an open {lean}`U` of {lean}`G`, so does the
+unit point over every {lean}`X` with a morphism $`q : X \longrightarrow Y` over {lean}`S`. -/
 theorem preimage_one_left_eq_top_of_hom {G : Over S} [MonObj G] {X Y : Over S} (q : X ⟶ Y)
     {U : G.left.Opens} (h : (1 : Y ⟶ G).left ⁻¹ᵁ U = ⊤) : (1 : X ⟶ G).left ⁻¹ᵁ U = ⊤ := by
   rw [← q.left_comp_one_left, Scheme.Hom.comp_preimage, h, Scheme.Hom.preimage_top]
@@ -49,7 +52,8 @@ local notation "j" => (Over.homMk i : P₀ ⟶ P)
 
 variable [GrpObj G]
 
-/-- The subgroup of points of `G` over `h` whose restriction along `i` is the unit. -/
+/-- The subgroup of points of {lean}`G` over {lean}`h` whose restriction along {lean}`i` is the
+unit. -/
 noncomputable def infinitesimalPoints : Subgroup (P ⟶ G) :=
   ((yonedaMonObj G).map (Quiver.Hom.op j)).hom.ker
 
@@ -60,7 +64,8 @@ theorem infinitesimalPoints_eq_ker :
 
 variable {G i h}
 
-/-- A point is infinitesimal for `i` exactly when its restriction along `i` is the unit. -/
+/-- A point is infinitesimal for {lean}`i` exactly when its restriction along {lean}`i` is the unit.
+-/
 @[simp]
 theorem mem_infinitesimalPoints_iff {y : P ⟶ G} :
     y ∈ infinitesimalPoints G i h ↔ j ≫ y = 1 := by
@@ -77,7 +82,7 @@ theorem div_mem_infinitesimalPoints_iff {x y : P ⟶ G} :
   rw [mem_infinitesimalPoints_iff, GrpObj.comp_div, div_eq_one]
 
 /-- An infinitesimal point is characterized by equality with the underlying unit morphism
-after restriction along `i`. -/
+after restriction along {lean}`i`. -/
 theorem mem_infinitesimalPoints_iff_left {y : P ⟶ G} :
     y ∈ infinitesimalPoints G i h ↔
       i ≫ y.left = i ≫ (1 : P ⟶ G).left := by
@@ -93,8 +98,9 @@ theorem infinitesimalPoints_le_comap {H : Over S} [GrpObj H] (f : G ⟶ H) [IsMo
 
 end Subgroup
 
-/-- Restriction along `q` carries infinitesimal points for `i` to infinitesimal points for `i'`
-when `q` and `k` give a commutative square from `i'` to `i`. -/
+/-- Restriction along {lean}`q` carries infinitesimal points for {lean}`i` to infinitesimal points
+for {lean}`i'` when {lean}`q` and {lean}`k` give a commutative square from {lean}`i'` to {lean}`i`.
+-/
 theorem comp_mem_infinitesimalPoints {G : Over S} [GrpObj G] {X X' Y Y' : Scheme.{u}}
     {t : X ⟶ S} {t' : Y ⟶ S} {i : X' ⟶ X} {i' : Y' ⟶ Y} {k : Y' ⟶ X'}
     {y : Over.mk t ⟶ G} (hy : y ∈ infinitesimalPoints G i t) (q : Over.mk t' ⟶ Over.mk t)
@@ -102,8 +108,8 @@ theorem comp_mem_infinitesimalPoints {G : Over S} [GrpObj G] {X X' Y Y' : Scheme
   rw [mem_infinitesimalPoints_iff_left] at hy ⊢
   rw [Over.comp_left, ← q.left_comp_one_left, reassoc_of% hsq, reassoc_of% hsq, hy]
 
-/-- If `i` is surjective on points and the unit point factors through `U`, then every point
-that is infinitesimal for `i` also factors through `U`. -/
+/-- If {lean}`i` is surjective on points and the unit point factors through {lean}`U`, then every
+point that is infinitesimal for {lean}`i` also factors through {lean}`U`. -/
 theorem preimage_left_eq_top_of_mem_infinitesimalPoints {G : Over S} [GrpObj G]
     {X X' : Scheme.{u}} {t : X ⟶ S} {i : X' ⟶ X} [Surjective i] {U : G.left.Opens}
     (hU : (1 : Over.mk t ⟶ G).left ⁻¹ᵁ U = ⊤) {y : Over.mk t ⟶ G}

@@ -12,6 +12,8 @@ import Mathlib.RingTheory.Localization.InvSubmonoid
 import TauCeti.AlgebraicGeometry.Morphisms.Dominant
 import TauCeti.AlgebraicGeometry.Morphisms.FiniteType.Basic
 
+set_option doc.verso true
+
 /-!
 # A principal-open parameter space for translated affine covers
 
@@ -22,7 +24,7 @@ principal open of affine space.
 
 ## References
 
-* J. S. Milne, *Abelian Varieties*, Chapter I, §6, Theorem 6.4, for affine translates in
+* J. S. Milne, _Abelian Varieties_, Chapter I, §6, Theorem 6.4, for affine translates in
   the projectivity argument.
 * The Stacks Project, Tags 00OW (Noether normalization) and 051R (generic freeness).
 -/

@@ -8,21 +8,24 @@ module
 public import Mathlib.AlgebraicGeometry.Morphisms.Basic
 import TauCeti.CategoryTheory.Filtered.Basic
 import TauCeti.CategoryTheory.MorphismProperty.Local
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Spreading out from affine source charts
 
-Let `p : X ⟶ Dᵢ` be a family with quasi-compact source over a stage of a cofiltered diagram.
-Suppose a property is Zariski local on the source and stable under base change along the
-transition maps. If it holds over the limit and spreads out to some stage on each affine
-open of `X`, then it holds at a single stage for all of `X`.
+Let $`p : X \longrightarrow D_i` be a family with quasi-compact source over a stage of a cofiltered
+diagram. Suppose a property is Zariski local on the source and stable under base change along the
+transition maps. If it holds over the limit and spreads out to some stage on each affine open of
+$`X`, then it holds at a single stage for all of $`X`.
 
-`CategoryTheory.MorphismProperty.exists_pullback_snd_of_forall_isAffine` allows any map
-to `Dᵢ` in place of the limit projection.
+{forward}`CategoryTheory.MorphismProperty.exists_pullback_snd_of_forall_isAffine` allows any map
+to $`D_i` in place of the limit projection.
 
 The reduction to a finite affine cover adapts the argument of
-`CategoryTheory.Limits.IsLimit.exists_isProper_pullback_snd` in
-`TauCeti.AlgebraicGeometry.Limits.Proper` to a cover of the source.
+{name (scope := "TauCeti.AlgebraicGeometry.Limits.Proper")}`CategoryTheory.Limits.IsLimit.exists_isProper_pullback_snd`
+in {module -checked}`TauCeti.AlgebraicGeometry.Limits.Proper` to a cover of the source.
 -/
 
 public section
@@ -33,10 +36,11 @@ namespace CategoryTheory.MorphismProperty
 
 universe u
 
-/-- Suppose `P` is Zariski local on the source and stable under base change along the
-transition maps of a cofiltered diagram `D`. For every affine open `U` of `X`, assume that
-if `U ⟶ Dᵢ` has `P` after base change along `s`, then it has `P` after base change to some
-stage over `i`. If `X` is quasi-compact, the same implication holds for `p : X ⟶ Dᵢ`. -/
+/-- Suppose {lean}`P` is Zariski local on the source and stable under base change along the
+transition maps of a cofiltered diagram {lean}`D`. For every affine open $`U` of {lean}`X`, assume
+that if $`U \longrightarrow D_i` has {lean}`P` after base change along {lean}`s`, then it has
+{lean}`P` after base change to some stage over {lean}`i`. If {lean}`X` is quasi-compact, the same
+implication holds for $`p : X \longrightarrow D_i`. -/
 theorem exists_pullback_snd_of_forall_isAffine (P : MorphismProperty Scheme.{u})
     [IsZariskiLocalAtSource P]
     {I : Type*} [Category* I] [IsCofilteredOrEmpty I] {D : I ⥤ Scheme.{u}} {i : I}

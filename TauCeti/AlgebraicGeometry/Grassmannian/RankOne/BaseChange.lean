@@ -11,35 +11,45 @@ import TauCeti.AlgebraicGeometry.Cover.Open
 import TauCeti.AlgebraicGeometry.ProjectiveSpectrum.Basic
 import TauCeti.RingTheory.Grassmannian.Chart.Locus
 import TauCeti.RingTheory.GradedAlgebra.HomogeneousLocalization.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# The rank-one identification `G(1, M) ≅ Proj (Sym M)` commutes with base change
+# The rank-one identification $`G(1, M) \cong \operatorname{Proj}(\operatorname{Sym} M)` commutes
+with base change
 
-Let `R → R'` be a map of commutative rings and `f : M →ₗ[R] M'` a linear map exhibiting `M'` as
-the base change of `M` to `R'` (`hf : IsBaseChange R' f`). The Grassmannian side of base change is
-the morphism `hf.grassmannianSchemeHom 1 : G(1, M') ⟶ G(1, M)`; on the projective side, a graded
-ring map `φ : Sym_R M → Sym_{R'} M'` extending `f` on generators induces
-`Proj.map φ : Proj (Sym M') ⟶ Proj (Sym M)`. This file proves that the identifications
-`Module.Grassmannian.toProj` of the rank-one Grassmannians with the projective spectra of the
-symmetric algebras intertwine the two (`IsBaseChange.grassmannianSchemeHom_comp_toProj`).
+Let $`R \to R'` be a map of commutative rings and $`f : M \to M'` an $`R`-linear map exhibiting
+$`M'` as the base change of $`M` to $`R'` ($`hf` witnessing {name}`IsBaseChange` for $`R'` and
+$`f`). The Grassmannian side of base change is the morphism
+$`\operatorname{grassmannianSchemeHom}(hf, 1) : G(1, M') \longrightarrow G(1, M)`; on the projective
+side, a graded ring map $`\varphi : \operatorname{Sym}_R M \to \operatorname{Sym}_{R'} M'` extending
+$`f` on generators induces the morphism ({name}`AlgebraicGeometry.Proj.map`)
+$`\operatorname{Proj.map}(\varphi) : \operatorname{Proj}(\operatorname{Sym} M') \longrightarrow
+\operatorname{Proj}(\operatorname{Sym} M)`. This file proves that the identifications
+{name}`Module.Grassmannian.toProj` of the rank-one Grassmannians with the projective spectra of the
+symmetric algebras intertwine the two
+({forward}`IsBaseChange.grassmannianSchemeHom_comp_toProj`).
 
-The proof is on points over `R'`-algebras `A`. For a point `N` of `G(1, M')` over `A`, its image
-`N'` in `G(1, A ⊗[R] M; A)` lies, over each basic open `D(a)` of a cover of `Spec A`, in the chart
-at `1 ⊗ m` for some `m ∈ M`. The isomorphism `A ⊗[R'] M' ≃ A ⊗[R] M` carries `1 ⊗ f m` to `1 ⊗ m`
-and transports charts and their linear forms
-(`Module.Grassmannian.grassmannianCongr_mem_chart`,
-`Module.Grassmannian.chartEquiv_grassmannianCongr_apply`), so over `D(a)` the point `N` lies in the
-chart at `1 ⊗ f m`. On these charts both composites are points of `Proj (Sym M)` on the standard
-open `D₊(m)` (`Module.Grassmannian.SpecMap_chartToProj`,
-`AlgebraicGeometry.Proj.SpecMap_awayLift_awayι_comp_map`), whose homogeneous coordinates are the
-linear forms of the two charts, and these agree.
+The proof is on points over $`R'`-algebras $`A`. For a point $`N` of $`G(1, M')` over $`A`, its
+image $`N'` in $`G(1, A \otimes_R M; A)` lies, over each basic open $`D(a)` of a cover of
+$`\operatorname{Spec} A`, in the chart at $`1 \otimes m` for some $`m \in M`. The isomorphism
+$`A \otimes_{R'} M' \simeq A \otimes_{R} M` carries $`1 \otimes f m` to $`1 \otimes m` and
+transports charts and their linear forms ({name}`Module.Grassmannian.grassmannianCongr_mem_chart`,
+{name}`Module.Grassmannian.chartEquiv_grassmannianCongr_apply`), so over $`D(a)` the point $`N` lies
+in the chart at $`1 \otimes f m`. On these charts both composites are points of
+$`\operatorname{Proj}(\operatorname{Sym} M)` on the standard open $`D_+(m)`
+({name}`Module.Grassmannian.SpecMap_chartToProj`,
+{name}`AlgebraicGeometry.Proj.SpecMap_awayLift_awayι_comp_map`), whose homogeneous coordinates are
+the linear forms of the two charts, and these agree.
 
 ## Main results
 
-* `IsBaseChange.grassmannianSchemeHom_comp_toProj`: **the rank-one identification commutes with
-  base change.**
-* `IsBaseChange.isPullback_ProjMap`: hence `Proj (Sym M')` is the base change of `Proj (Sym M)`
-  to `Spec R'`, for any presentation of `M'` as a base change of `M`.
+* {forward}`IsBaseChange.grassmannianSchemeHom_comp_toProj`: *the rank-one identification commutes
+  with base change.*
+* {forward}`IsBaseChange.isPullback_ProjMap`: hence $`\operatorname{Proj}(\operatorname{Sym} M')` is
+  the base change of $`\operatorname{Proj}(\operatorname{Sym} M)` to $`\operatorname{Spec} R'`, for
+  any presentation of $`M'` as a base change of $`M`.
 
 ## References
 
@@ -67,8 +77,9 @@ variable {R R' : Type u} [CommRing R] [CommRing R'] [Algebra R R'] {M M' : Type 
     (HomogeneousIdeal.irrelevant (homogeneousSubmodule R M)).map φ)
 
 include hφι in
-/-- On the charts at `1 ⊗ m` and `1 ⊗ f m`, the homogeneous coordinates `Sym M → B` of a point of
-`G(1, M')` and of its image in `G(1, M)` agree, the former composed with `φ`. -/
+/-- On the charts at $`1 \otimes m` and $`1 \otimes f m`, the homogeneous coordinates
+$`\operatorname{Sym} M \to B` of a point of $`G(1, M')` and of its image in $`G(1, M)` agree, the
+former composed with {lean}`φ`. -/
 private theorem comp_evalUniversal_eq (B : Type u) [CommRing B] [Algebra R' B] [Algebra R B]
     [IsScalarTower R R' B] (m : M) (N : G(1, B ⊗[R'] M'; B))
     (hN' : hf.grassmannianEquiv B N ∈ chart B (fun _ : Fin 1 ↦ (1 : B) ⊗ₜ[R] m))
@@ -114,8 +125,8 @@ private theorem comp_evalUniversal_eq (B : Type u) [CommRing B] [Algebra R' B] [
   | add p q hp hq => simp only [map_add, hp, hq]
 
 include hφι in
-/-- The naturality of `toProj` on a point `N` of `G(1, M')` over an `R'`-algebra `B` whose image
-in `G(1, B ⊗[R] M; B)` lies in the chart at `1 ⊗ m`. -/
+/-- The naturality of {name}`toProj` on a point {lean}`N` of $`G(1, M')` over an {lean}`R'`-algebra
+{lean}`B` whose image in {lean}`G(1, B ⊗[R] M; B)` lies in the chart at $`1 \otimes m`. -/
 private theorem toSchemeHom_grassmannianEquiv_comp_toProj (B : Type u) [CommRing B]
     [Algebra R' B] [Algebra R B] [IsScalarTower R R' B] (m : M) (N : G(1, B ⊗[R'] M'; B))
     (hN' : hf.grassmannianEquiv B N ∈ chart B (fun _ : Fin 1 ↦ (1 : B) ⊗ₜ[R] m)) :
@@ -146,11 +157,12 @@ private theorem toSchemeHom_grassmannianEquiv_comp_toProj (B : Type u) [CommRing
   simp only [g, g', hring]
 
 include hφι in
-/-- **The rank-one identification commutes with base change.** For a base change `f : M → M'`
-along `R → R'` and a graded ring map `φ : Sym_R M → Sym_{R'} M'` restricting to `f` on generators,
-the identifications `toProj` of the rank-one Grassmannians
-`G(1, M)` and `G(1, M')` with `Proj (Sym M)` and `Proj (Sym M')` intertwine the base change morphism
-`G(1, M') ⟶ G(1, M)` and `Proj.map φ`. -/
+/-- *The rank-one identification commutes with base change.* For a base change $`f : M \to M'` along
+$`R \to R'` and a graded ring map $`\varphi : \operatorname{Sym}_R M \to \operatorname{Sym}_{R'} M'`
+restricting to {lean}`f` on generators, the identifications {name}`toProj` of the rank-one
+Grassmannians $`G(1, M)` and $`G(1, M')` with $`\operatorname{Proj}(\operatorname{Sym} M)` and
+$`\operatorname{Proj}(\operatorname{Sym} M')` intertwine the base change morphism
+$`G(1, M') \longrightarrow G(1, M)` and {lean}`Proj.map φ`. -/
 @[reassoc]
 theorem grassmannianSchemeHom_comp_toProj :
     hf.grassmannianSchemeHom 1 ≫ toProj R = toProj R' ≫ Proj.map φ hφ := by
@@ -174,11 +186,12 @@ theorem grassmannianSchemeHom_comp_toProj :
   exact h
 
 include hf hφι in
-/-- **`Proj (Sym M)` commutes with base change along any presentation of a base change.** For a
-base change `f : M → M'` along `R → R'` and a graded ring map `φ : Sym_R M → Sym_{R'} M'` extending
-`f`, the square formed by `Proj.map φ` and the structure morphisms to
-`Spec R'` and `Spec R` is cartesian. It is the base change square of the rank-one Grassmannians
-(`IsBaseChange.isPullback_grassmannianSchemeHom`), transported along `toProjIso`. -/
+/-- *$`\operatorname{Proj}(\operatorname{Sym} M)` commutes with base change along any presentation
+of a base change.* For a base change $`f : M \to M'` along $`R \to R'` and a graded ring map
+$`\varphi : \operatorname{Sym}_R M \to \operatorname{Sym}_{R'} M'` extending {lean}`f`, the square
+formed by {lean}`Proj.map φ` and the structure morphisms to $`\operatorname{Spec} R'` and
+$`\operatorname{Spec} R` is cartesian. It is the base change square of the rank-one Grassmannians
+({name}`IsBaseChange.isPullback_grassmannianSchemeHom`), transported along {name}`toProjIso`. -/
 theorem isPullback_ProjMap :
     IsPullback (Proj.map φ hφ) (projToSpec R' M') (projToSpec R M)
       (Spec.map (CommRingCat.ofHom (algebraMap R R'))) :=

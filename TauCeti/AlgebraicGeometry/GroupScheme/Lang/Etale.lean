@@ -17,21 +17,22 @@ import TauCeti.AlgebraicGeometry.RationalPoint.Finite.Basic
 -- Apply the general étale kernel theorem using the construction of the Lang kernel.
 import all TauCeti.AlgebraicGeometry.GroupScheme.Lang.Basic
 
+set_option doc.verso true
+
 /-!
 # Étaleness of the Lang map
 
-For a commutative group scheme over a finite field, the Lang map is formally étale.
-On a square-zero thickening the Frobenius of a point is determined by its reduction,
-so prescribing the Lang image determines a unique lift. The same holds for `F ≫ ψ − id`, for every
-endomorphism `ψ` of the group, where `F` is Frobenius; this includes `F ^ n − id`, the Lang map of
-the `q ^ n`-power Frobenius. In particular, for a group
-scheme locally of finite presentation over the field, the Lang map and its fibre over
-the identity are étale. The kernel is the disjoint union of copies of the base
-indexed by the rational points of the group, so it is finite when the group is of finite type.
+For a commutative group scheme over a finite field, the Lang map is formally étale. On a square-zero
+thickening the Frobenius of a point is determined by its reduction, so prescribing the Lang image
+determines a unique lift. The same holds for $`F \gg \psi - id`, for every endomorphism $`\psi` of
+the group, where $`F` is Frobenius; this includes $`F^n - id`, the Lang map of the $`q^n`-power
+Frobenius. In particular, for a group scheme locally of finite presentation over the field, the Lang
+map and its fibre over the identity are étale. The kernel is the disjoint union of copies of the
+base indexed by the rational points of the group, so it is finite when the group is of finite type.
 
 ## References
 
-* S. Lang, *Algebraic groups over finite fields*, Amer. J. Math. 78 (1956), 555–563.
+* S. Lang, _Algebraic groups over finite fields_, Amer. J. Math. 78 (1956), 555–563.
 * G. Laumon, *Transformation de Fourier, constantes d'équations fonctionnelles et conjecture de
   Weil*, Publ. Math. IHÉS 65 (1987), §1.1.3.
 -/
@@ -49,10 +50,10 @@ universe u
 variable (k : Type u) [Field k] {p : ℕ} [Fact p.Prime] [CharP k p] (a : ℕ)
   (ha : Nat.card k = p ^ a) (G : CommGrp (Over (Spec (CommRingCat.of k))))
 
-/-- For every endomorphism `ψ` of a commutative group scheme `G` over a finite field, the
-endomorphism `F ≫ ψ − id` of `G` is formally étale, without any finiteness assumption on `G`; here
-`F` is the `q`-power Frobenius. The Lang map is the case `ψ = id`, and `F ^ n − id` the case
-`ψ = F ^ (n - 1)`. -/
+/-- For every endomorphism {lean}`ψ` of a commutative group scheme {lean}`G` over a finite field,
+the endomorphism $`F \gg \psi - id` of {lean}`G` is formally étale, without any finiteness
+assumption on {lean}`G`; here $`F` is the $`q`-power Frobenius. The Lang map is the case
+$`\psi = id`, and $`F^n - id` the case $`\psi = F^{n - 1}`. -/
 theorem formallyEtale_qPowerFrobeniusCommGrpHom_comp_sub_id (ψ : G ⟶ G) :
     AlgebraicGeometry.FormallyEtale
       (qPowerFrobeniusCommGrpHom k a ha G ≫ ψ - 𝟙 G).hom.hom.hom.left := by
@@ -106,9 +107,9 @@ theorem formallyEtale_qPowerFrobeniusCommGrpHom_comp_sub_id (ψ : G ⟶ G) :
       rw [← hzy, hLift z hz, div_div_cancel]
     exact congrArg (fun z ↦ z.left) he
 
-/-- For every endomorphism `ψ` of a commutative group scheme `G` locally of finite presentation
-over a finite field, the endomorphism `F ≫ ψ − id` of `G` is étale, where `F` is the `q`-power
-Frobenius. -/
+/-- For every endomorphism {lean}`ψ` of a commutative group scheme {lean}`G` locally of finite
+presentation over a finite field, the endomorphism $`F \gg \psi - id` of {lean}`G` is étale, where
+$`F` is the $`q`-power Frobenius. -/
 theorem etale_qPowerFrobeniusCommGrpHom_comp_sub_id [LocallyOfFinitePresentation G.X.hom]
     (ψ : G ⟶ G) : Etale (qPowerFrobeniusCommGrpHom k a ha G ≫ ψ - 𝟙 G).hom.hom.hom.left := by
   let L := (qPowerFrobeniusCommGrpHom k a ha G ≫ ψ - 𝟙 G).hom.hom.hom

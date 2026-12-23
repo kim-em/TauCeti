@@ -8,18 +8,23 @@ module
 public import TauCeti.AlgebraicGeometry.GroupScheme.Lang.Basic
 public import TauCeti.AlgebraicGeometry.Frobenius.FieldPoints
 import TauCeti.AlgebraicGeometry.Morphisms.Epi
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Frobenius on the fibres of the Lang map
 
-Let `G` be a commutative group scheme over a finite field `k` with `q` elements.
-For a finite extension `E/k` of degree `n`, the product of the Frobenius conjugates of
-`x ∈ G(E)` descends to a point `N(x) ∈ G(k)`. This is the homomorphism `rationalPointsNorm`.
+Let $`G` be a commutative group scheme over a finite field $`k` with $`q` elements. For a finite
+extension $`E/k` of degree $`n`, the product of the Frobenius conjugates of $`x \in G(E)` descends
+to a point $`N(x) \in G(k)`. This is the homomorphism
+{forward (full := TauCeti.GroupScheme.rationalPointsNorm)}`rationalPointsNorm`.
 
-On a Lang lift `t` with `F(t) / t = x`, the arithmetic Frobenius satisfies
-`Fⁿ(t) = t · N(x)` by the telescoping identity `langMap_comp_frobeniusNorm`. Geometric
-Frobenius therefore acts on the fibre by `t ↦ t / N(x)`. Pullback of functions on the fibre
-uses the inverse action, which accounts for the sign in the character-sheaf trace formula.
+On a Lang lift $`t` with $`F(t) / t = x`, the arithmetic Frobenius satisfies
+$`F^n(t) = t \cdot N(x)` by the telescoping identity
+{name (full := TauCeti.GroupScheme.langMap_comp_frobeniusNorm)}`langMap_comp_frobeniusNorm`.
+Geometric Frobenius therefore acts on the fibre by $`t \mapsto t / N(x)`. Pullback of functions on
+the fibre uses the inverse action, which accounts for the sign in the character-sheaf trace formula.
 
 ## References
 
@@ -40,8 +45,9 @@ variable (k : Type u) [Field k] {p : ℕ} [Fact p.Prime] [CharP k p] (a : ℕ)
   (ha : Nat.card k = p ^ a)
 variable {G : CommGrp (Over (Spec (.of k)))}
 
-/-- Arithmetic Frobenius on a lift `t` of `x` through the Lang map. Its `n`-th power
-translates `t` by the product of the first `n` Frobenius conjugates of `x`. -/
+/-- Arithmetic Frobenius on a lift {lean}`t` of {lean}`x` through the Lang map. Its {lean}`n`-th
+power translates {lean}`t` by the product of the first {lean}`n` Frobenius conjugates of {lean}`x`.
+-/
 theorem qPowerFrobeniusOver_pow_comp_of_comp_langMap_eq
     {T : Over (Spec (.of k))} {t x : T ⟶ G.X}
     (ht : t ≫ (langMap k a ha G).hom.hom.hom = x) (n : ℕ) :
@@ -74,8 +80,8 @@ private theorem exists_toUnit_comp_eq_comp_frobeniusNorm
   rw [hF, Category.id_comp]
 
 variable (G) in
-/-- The norm homomorphism `G(E) → G(k)` for a finite extension of finite fields.
-After extension of scalars to `E`, it is the product of the Frobenius conjugates. -/
+/-- The norm homomorphism $`G(E) \to G(k)` for a finite extension of finite fields.
+After extension of scalars to {lean}`E`, it is the product of the Frobenius conjugates. -/
 noncomputable def rationalPointsNorm :
     (Over.mk (Spec.algebraMap k E) ⟶ G.X) →* (𝟙_ (Over (Spec (.of k))) ⟶ G.X) :=
   MonoidHom.mk' (fun x ↦ (exists_toUnit_comp_eq_comp_frobeniusNorm k a ha E x).choose) <| by
@@ -86,14 +92,14 @@ noncomputable def rationalPointsNorm :
     simp_rw [(exists_toUnit_comp_eq_comp_frobeniusNorm k a ha E _).choose_spec]
     exact mul_comp _ _ _
 
-/-- Extending the rational norm to `E` recovers the scheme-theoretic Frobenius norm. -/
+/-- Extending the rational norm to {lean}`E` recovers the scheme-theoretic Frobenius norm. -/
 @[simp] theorem toUnit_comp_rationalPointsNorm (x : Over.mk (Spec.algebraMap k E) ⟶ G.X) :
     toUnit _ ≫ rationalPointsNorm k a ha G E x =
       x ≫ (frobeniusNorm k a ha G (Module.finrank k E)).hom.hom.hom :=
   (exists_toUnit_comp_eq_comp_frobeniusNorm k a ha E x).choose_spec
 
-/-- Over a point `x ∈ G(E)`, arithmetic Frobenius of degree `[E : k]` translates every
-Lang lift by the base-field point `N(x)`, pulled back to the test scheme. -/
+/-- Over a point $`x \in G(E)`, arithmetic Frobenius of degree $`[E : k]` translates every
+Lang lift by the base-field point $`N(x)`, pulled back to the test scheme. -/
 theorem qPowerFrobeniusOver_pow_comp_eq_mul_rationalPointsNorm {T : Over (Spec (.of k))}
     (i : T ⟶ Over.mk (Spec.algebraMap k E)) (x : Over.mk (Spec.algebraMap k E) ⟶ G.X)
     (t : T ⟶ G.X) (ht : t ≫ (langMap k a ha G).hom.hom.hom = i ≫ x) :
@@ -102,8 +108,8 @@ theorem qPowerFrobeniusOver_pow_comp_eq_mul_rationalPointsNorm {T : Over (Spec (
   rw [qPowerFrobeniusOver_pow_comp_of_comp_langMap_eq k a ha ht, Category.assoc,
     ← toUnit_comp_rationalPointsNorm, ← Category.assoc, comp_toUnit]
 
-/-- On a Lang fibre over `x ∈ G(E)`, geometric Frobenius sends `t` to `t / N(x)`. Here
-`i` specifies the embedding of `E` in the field of values `Ω` of the lift. -/
+/-- On a Lang fibre over $`x \in G(E)`, geometric Frobenius sends {lean}`t` to $`t / N(x)`. Here
+{lean}`i` specifies the embedding of {lean}`E` in the field of values {lean}`Ω` of the lift. -/
 theorem geometricFrobenius_comp_eq_div_rationalPointsNorm
     [Fintype k] (Ω : Type u) [Field Ω] [Algebra k Ω] [Algebra.IsAlgebraic k Ω]
     (i : Over.mk (Spec.algebraMap k Ω) ⟶ Over.mk (Spec.algebraMap k E))

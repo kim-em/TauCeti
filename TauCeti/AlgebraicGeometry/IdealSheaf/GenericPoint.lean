@@ -10,23 +10,25 @@ public import TauCeti.AlgebraicGeometry.IdealSheaf.VanishingIdeal
 import Mathlib.AlgebraicGeometry.FunctionField
 import TauCeti.AlgebraicGeometry.IdealSheaf.Reduced
 
+set_option doc.verso true
+
 /-!
 # Generic points of closed subschemes
 
-The image in `X` of the generic point of an irreducible closed subscheme `V(I)` is a generic point
-of its support. When `V(I)` is integral, the ideal sheaf `I` is the vanishing ideal of the closure
-of this point, and its stalk at the point is the maximal ideal of the local ring of `X` there:
-the local ring of `V(I)` at its generic point is the function field of `V(I)`. An ideal
-is contained in `I` exactly when it vanishes at this generic point.
+The image in $`X` of the generic point of an irreducible closed subscheme $`V(I)` is a generic point
+of its support. When $`V(I)` is integral, the ideal sheaf $`I` is the vanishing ideal of the closure
+of this point, and its stalk at the point is the maximal ideal of the local ring of $`X` there:
+the local ring of $`V(I)` at its generic point is the function field of $`V(I)`. An ideal
+is contained in $`I` exactly when it vanishes at this generic point.
 
-These identify an integral closed subscheme with the point of `X` it determines, as used to
+These identify an integral closed subscheme with the point of $`X` it determines, as used to
 compare the class of an integral effective Cartier divisor with the class of a prime divisor.
 
 ## References
 
 * The generic-point lemmas are adapted from
   [QPainleve](https://github.com/q-painleve-lean/QPainleve) (Apache-2.0),
-  `QPainleve/AlgebraicGeometry/IdealSheaf/Integral.lean`.
+  [QPainleve/AlgebraicGeometry/IdealSheaf/Integral.lean](https://github.com/q-painleve-lean/QPainleve/blob/HEAD/QPainleve/AlgebraicGeometry/IdealSheaf/Integral.lean).
 -/
 
 public section
@@ -55,7 +57,7 @@ theorem vanishingIdeal_closure_subschemeι_genericPoint [IsIntegral I.subscheme]
   exact I.isReduced_subscheme_iff_radical_eq.mp inferInstance
 
 /-- The stalk of the ideal sheaf of an integral closed subscheme at the image of its generic point
-is the maximal ideal of the local ring of `X` there. -/
+is the maximal ideal of the local ring of {lean}`X` there. -/
 @[simp]
 theorem stalkIdeal_subschemeι_genericPoint [IsIntegral I.subscheme] :
     I.stalkIdeal (I.subschemeι (genericPoint I.subscheme)) =

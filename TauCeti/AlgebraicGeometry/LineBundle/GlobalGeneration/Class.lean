@@ -10,42 +10,56 @@ public import TauCeti.AlgebraicGeometry.LineBundle.GlobalGeneration.Basic
 import TauCeti.AlgebraicGeometry.LineBundle.GlobalGeneration.Pullback
 import TauCeti.AlgebraicGeometry.LineBundle.GlobalGeneration.TensorProduct
 import TauCeti.AlgebraicGeometry.LineBundle.Power
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Globally generated line-bundle classes
 
 Global generation of an invertible sheaf depends only on its isomorphism class
-(`TauCeti.AlgebraicGeometry.InvertibleSheaf.isGloballyGenerated_iff_of_iso`), so it descends to
-a predicate `LineBundleClass.IsGloballyGenerated` on the Picard group `LineBundleClass X`. For a
-line bundle `L` it reads `(LineBundleClass.mk L).IsGloballyGenerated`, which is equivalent to
-`L.IsGloballyGenerated` (`LineBundleClass.isGloballyGenerated_mk_iff`).
+({name}`TauCeti.AlgebraicGeometry.InvertibleSheaf.isGloballyGenerated_iff_of_iso`), so it descends
+to a predicate
+{forward (full := TauCeti.AlgebraicGeometry.LineBundleClass.IsGloballyGenerated)}`LineBundleClass.IsGloballyGenerated`
+on the Picard group
+{forward_lean (ns := TauCeti.AlgebraicGeometry.LineBundleClass.IsGloballyGenerated)}`LineBundleClass X`.
+For a line bundle $`L` it reads
+{forward_lean (ns := TauCeti.AlgebraicGeometry.LineBundleClass.IsGloballyGenerated)}`(LineBundleClass.mk L).IsGloballyGenerated`,
+which is equivalent to
+{name (full := TauCeti.AlgebraicGeometry.InvertibleSheaf.IsGloballyGenerated)}`InvertibleSheaf.IsGloballyGenerated`
+of $`L`
+({forward (full := TauCeti.AlgebraicGeometry.LineBundleClass.isGloballyGenerated_mk_iff)}`LineBundleClass.isGloballyGenerated_mk_iff`).
 
 On classes the closure properties of global generation become statements about the group
 structure: the trivial class is globally generated, globally generated classes are closed under
 products and natural powers, so that they form a submonoid of the Picard group, and they are
 preserved by pullback along every morphism of schemes. On an affine scheme every class is
-globally generated. Global generation of the restriction to an open subscheme `U` is generation
-by sections over `U`, and passes to smaller opens. These are the laws through which semiampleness,
+globally generated. Global generation of the restriction to an open subscheme $`U` is generation
+by sections over $`U`, and passes to smaller opens. These are the laws through which semiampleness,
 the existence of a globally generated positive power, and its relative form are developed on
 line-bundle classes.
 
 ## Main declarations
 
-* `LineBundleClass.IsGloballyGenerated a`: the class `a` is represented by a globally generated
-  line bundle; then every representative is globally generated
-  (`LineBundleClass.IsGloballyGenerated.of_mk_eq`).
-* `LineBundleClass.isGloballyGenerated_one`, `LineBundleClass.IsGloballyGenerated.mul`,
-  `LineBundleClass.IsGloballyGenerated.pow`: closure under the group structure, bundled as the
-  submonoid `LineBundleClass.globallyGeneratedClasses X`.
-* `LineBundleClass.IsGloballyGenerated.pullback`: preservation under pullback.
-* `LineBundleClass.isGloballyGenerated_pullback_ι_iff`: the restriction of a class to an open `U`
-  is globally generated exactly when every point of `U` lies in the nonvanishing locus of a section
-  over `U`; such restrictions depend only on the open
-  (`LineBundleClass.isGloballyGenerated_pullback_iff_of_isOpenImmersion`).
+* {forward_lean (ns := TauCeti.AlgebraicGeometry.LineBundleClass.IsGloballyGenerated)}`LineBundleClass.IsGloballyGenerated a`:
+  the class $`a` is represented by a globally generated line bundle; then every representative is
+  globally generated
+  ({forward (full := TauCeti.AlgebraicGeometry.LineBundleClass.IsGloballyGenerated.of_mk_eq)}`LineBundleClass.IsGloballyGenerated.of_mk_eq`).
+* {forward (full := TauCeti.AlgebraicGeometry.LineBundleClass.isGloballyGenerated_one)}`LineBundleClass.isGloballyGenerated_one`,
+  {forward (full := TauCeti.AlgebraicGeometry.LineBundleClass.IsGloballyGenerated.mul)}`LineBundleClass.IsGloballyGenerated.mul`,
+  {forward (full := TauCeti.AlgebraicGeometry.LineBundleClass.IsGloballyGenerated.pow)}`LineBundleClass.IsGloballyGenerated.pow`:
+  closure under the group structure, bundled as the submonoid
+  {forward_lean (ns := TauCeti.AlgebraicGeometry.LineBundleClass.IsGloballyGenerated)}`LineBundleClass.globallyGeneratedClasses X`.
+* {forward (full := TauCeti.AlgebraicGeometry.LineBundleClass.IsGloballyGenerated.pullback)}`LineBundleClass.IsGloballyGenerated.pullback`:
+  preservation under pullback.
+* {forward (full := TauCeti.AlgebraicGeometry.LineBundleClass.isGloballyGenerated_pullback_ι_iff)}`LineBundleClass.isGloballyGenerated_pullback_ι_iff`:
+  the restriction of a class to an open $`U` is globally generated exactly when every point of $`U`
+  lies in the nonvanishing locus of a section over $`U`; such restrictions depend only on the open
+  ({forward (full := TauCeti.AlgebraicGeometry.LineBundleClass.isGloballyGenerated_pullback_iff_of_isOpenImmersion)}`LineBundleClass.isGloballyGenerated_pullback_iff_of_isOpenImmersion`).
 
 ## References
 
-* R. Hartshorne, *Algebraic Geometry*, Chapter II, Section 7.
+* R. Hartshorne, _Algebraic Geometry_, Chapter II, Section 7.
 -/
 
 public section
@@ -58,9 +72,10 @@ universe u
 
 variable {X Y : Scheme.{u}}
 
-/-- A line-bundle class `a` on `X` is **globally generated** if it is the class of a globally
-generated line bundle. Global generation is invariant under isomorphism, so then every line bundle
-of class `a` is globally generated (`LineBundleClass.IsGloballyGenerated.of_mk_eq`). -/
+/-- A line-bundle class {lean}`a` on {lean}`X` is *globally generated* if it is the class of a
+globally generated line bundle. Global generation is invariant under isomorphism, so then every line
+bundle of class {lean}`a` is globally generated
+({forward}`LineBundleClass.IsGloballyGenerated.of_mk_eq`). -/
 def IsGloballyGenerated (a : LineBundleClass X) : Prop :=
   ∃ L : InvertibleSheaf X, mk L = a ∧ L.IsGloballyGenerated
 
@@ -127,9 +142,10 @@ theorem isGloballyGenerated_of_isAffine [IsAffine X] (a : LineBundleClass X) :
 
 /-! ### Global generation over opens -/
 
-/-- Global generation of the restriction of a class to an open, in terms of sections: for any
-line bundle `L` of class `a`, the restriction of `a` to `U` is globally generated exactly when every
-point of `U` lies in the nonvanishing locus of a section of `L` over `U`. -/
+/-- Global generation of the restriction of a class to an open, in terms of sections: for any line
+bundle {lean}`L` of class {lean}`a`, the restriction of {lean}`a` to {lean}`U` is globally generated
+exactly when every point of {lean}`U` lies in the nonvanishing locus of a section of {lean}`L` over
+{lean}`U`. -/
 theorem isGloballyGenerated_pullback_ι_iff {a : LineBundleClass X} {L : InvertibleSheaf X}
     (hL : mk L = a) (U : X.Opens) :
     (pullback U.ι a).IsGloballyGenerated ↔
@@ -143,9 +159,9 @@ theorem IsGloballyGenerated.pullback_ι_of_le {a : LineBundleClass X} {U W : X.O
     (LineBundleClass.pullback W.ι a).IsGloballyGenerated := by
   simpa only [pullback_comp, Scheme.homOfLE_ι] using h.pullback (X.homOfLE hWU)
 
-/-- **Global generation on an open subscheme depends only on the open.** For an open immersion
-`j : Y ⟶ X`, the pullback of `a` to `Y` is globally generated exactly when the restriction of `a`
-to the open subscheme `j(Y)` of `X` is. -/
+/-- *Global generation on an open subscheme depends only on the open.* For an open immersion
+$`j : Y \longrightarrow X`, the pullback of {lean}`a` to {lean}`Y` is globally generated exactly
+when the restriction of {lean}`a` to the open subscheme $`j(Y)` of {lean}`X` is. -/
 theorem isGloballyGenerated_pullback_iff_of_isOpenImmersion (j : Y ⟶ X) [IsOpenImmersion j]
     (a : LineBundleClass X) :
     (pullback j a).IsGloballyGenerated ↔ (pullback j.opensRange.ι a).IsGloballyGenerated := by
@@ -153,9 +169,9 @@ theorem isGloballyGenerated_pullback_iff_of_isOpenImmersion (j : Y ⟶ X) [IsOpe
   rw [← isGloballyGenerated_pullback_iff_of_isIso (IsOpenImmersion.isoOfRangeEq j _ e).hom
     (a := pullback j.opensRange.ι a), pullback_comp, IsOpenImmersion.isoOfRangeEq_hom_fac]
 
-/-- Restricting a class to an open `U` and then to an open `V` of `U` gives a globally generated
-class exactly when its restriction to the image of `V` in the ambient scheme is globally
-generated. -/
+/-- Restricting a class to an open {lean}`U` and then to an open {lean}`V` of {lean}`U` gives a
+globally generated class exactly when its restriction to the image of {lean}`V` in the ambient
+scheme is globally generated. -/
 theorem isGloballyGenerated_pullback_ι_pullback_ι_iff {a : LineBundleClass X}
     (U : X.Opens) (V : U.toScheme.Opens) :
     (pullback V.ι (pullback U.ι a)).IsGloballyGenerated ↔
@@ -164,7 +180,7 @@ theorem isGloballyGenerated_pullback_ι_pullback_ι_iff {a : LineBundleClass X}
     Scheme.Hom.opensRange_comp, Scheme.Opens.opensRange_ι]
 
 variable (X) in
-/-- The **globally generated classes** of `X`, a submonoid of the Picard group. -/
+/-- The *globally generated classes* of {lean}`X`, a submonoid of the Picard group. -/
 def globallyGeneratedClasses : Submonoid (LineBundleClass X) where
   carrier := {a | a.IsGloballyGenerated}
   one_mem' := isGloballyGenerated_one

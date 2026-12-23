@@ -9,22 +9,24 @@ public import TauCeti.AlgebraicGeometry.LineBundle.Hom.Lifting
 public import TauCeti.AlgebraicGeometry.LineBundle.ProjectiveLine.Cohomology
 import TauCeti.AlgebraicGeometry.LineBundle.ProjectiveLine.Hom
 
+set_option doc.verso true
+
 /-!
 # Extensions of line bundles on the projective line
 
-An extension `0 ⟶ A ⟶ V ⟶ B ⟶ 0` of line bundles on the projective line splits when
-`deg B ≤ deg A + 1`, since then `H¹(ℙ¹, A ⊗ B^∨) = 0`. If `V` receives no nonzero morphism
-from the twisting sheaf of degree `deg A + 1`, then `deg B ≤ deg A` and the extension splits.
-This is the step of Grothendieck's splitting theorem in which `A` is a line subbundle of
-maximal degree.
+An extension $`0 \longrightarrow A \longrightarrow V \longrightarrow B \longrightarrow 0` of line
+bundles on the projective line splits when $`\deg B \le \deg A + 1`, since then
+$`H^1(\mathbb{P}^1, A \otimes B^\vee) = 0`. If $`V` receives no nonzero morphism from the twisting
+sheaf of degree $`\deg A + 1`, then $`\deg B \le \deg A` and the extension splits. This is the step
+of Grothendieck's splitting theorem in which $`A` is a line subbundle of maximal degree.
 
 ## References
 
-* J. McKernan, *Splitting type*, lecture notes for Math 206A (UC San Diego, 2017),
+* J. McKernan, _Splitting type_, lecture notes for Math 206A (UC San Diego, 2017),
   Theorem 4.1.
-* R. Hartshorne, *Algebraic Geometry*, Chapter V, Exercise 2.6.
-* Adapted from
-  [QPainleve's splitting of line bundle extensions on the projective line](https://github.com/q-painleve-lean/QPainleve/blob/fbf24d0498f093cb364f38006b99a5182db89c71/QPainleve/AlgebraicGeometry/ProjectiveSpectrum/ProjectiveLine/Splitting.lean)
+* R. Hartshorne, _Algebraic Geometry_, Chapter V, Exercise 2.6.
+* Adapted from [QPainleve's splitting of line bundle extensions on the projective
+  line](https://github.com/q-painleve-lean/QPainleve/blob/fbf24d0498f093cb364f38006b99a5182db89c71/QPainleve/AlgebraicGeometry/ProjectiveSpectrum/ProjectiveLine/Splitting.lean)
   (Apache-2.0).
 -/
 
@@ -46,8 +48,9 @@ local notation "ℒ" => fun n : ℤ ↦
 variable {A B : InvertibleSheaf (projectiveLine k)} {V : (projectiveLine k).Modules}
   {i : A.obj ⟶ V} {p : V ⟶ B.obj} {w : i ≫ p = 0}
 
-/-- An extension `0 ⟶ A ⟶ V ⟶ B ⟶ 0` of line bundles on the projective line splits when
-`deg B ≤ deg A + 1`, since then `H¹(ℙ¹_k, A ⊗ B^∨) = 0`. -/
+/-- An extension $`0 \longrightarrow A \longrightarrow V \longrightarrow B \longrightarrow 0` of
+line bundles on the projective line splits when $`\deg B \le \deg A + 1`, since then
+$`H^1(\mathbb{P}^1_k, A \otimes B^\vee) = 0`. -/
 theorem nonempty_splitting_of_eulerDegree_le_add_one (hS : (ShortComplex.mk i p w).ShortExact)
     (h : B.eulerDegree k ≤ A.eulerDegree k + 1) :
     Nonempty (ShortComplex.mk i p w).Splitting := by
@@ -55,10 +58,10 @@ theorem nonempty_splitting_of_eulerDegree_le_add_one (hS : (ShortComplex.mk i p 
     (subsingleton_cohomology_one_tensor_dual k h) (𝟙 B.obj)
   exact ⟨ShortComplex.Splitting.ofExactOfSection _ hS.exact s hs hS.mono_f⟩
 
-/-- **The maximal subbundle step of the splitting theorem on `ℙ¹_k`.** Let
-`0 ⟶ A ⟶ V ⟶ B ⟶ 0` be an extension of line bundles on the projective line such that `V`
-receives no nonzero morphism from the twisting sheaf of degree `deg A + 1`. Then
-`deg B ≤ deg A` and the extension splits. -/
+/-- *The maximal subbundle step of the splitting theorem on $`\mathbb{P}^1_k`.* Let
+$`0 \longrightarrow A \longrightarrow V \longrightarrow B \longrightarrow 0` be an extension of line
+bundles on the projective line such that {lean}`V` receives no nonzero morphism from the twisting
+sheaf of degree $`\deg A + 1`. Then $`\deg B \le \deg A` and the extension splits. -/
 theorem eulerDegree_le_and_nonempty_splitting_of_maximal (hS : (ShortComplex.mk i p w).ShortExact)
     (hmax : ∀ f : 𝒪(A.eulerDegree k + 1) ⟶ V, f = 0) :
     B.eulerDegree k ≤ A.eulerDegree k ∧ Nonempty (ShortComplex.mk i p w).Splitting := by

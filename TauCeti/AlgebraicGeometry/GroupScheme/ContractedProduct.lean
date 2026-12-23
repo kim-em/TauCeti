@@ -9,53 +9,66 @@ public import TauCeti.AlgebraicGeometry.GroupScheme.Torsor
 public import TauCeti.AlgebraicGeometry.Morphisms.Affine.BaseChange
 public import TauCeti.CategoryTheory.Monoidal.Cartesian.Over
 public import TauCeti.CategoryTheory.Yoneda
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Contracted products of torsors under a group scheme
 
-Let `G` be a group scheme over a scheme `S`, `P` a torsor under its sheaf of points `h_G` on the
-big fppf site of `S`, and `X` a scheme over `S` with an action of `G`. The contracted product
-`P ×^G X` of `P` with the sheaf of points of `X`
-(`CategoryTheory.Sheaf.Torsor.contractedProduct`) is a sheaf which becomes isomorphic to the
-sheaf of points of `X` over every scheme over which `P` has a section. When `X` is affine over
-`S`, it is therefore represented by a scheme affine over `S`, by fppf descent of schemes affine
+Let $`G` be a group scheme over a scheme $`S`, $`P` a torsor under its sheaf of points $`h_G` on the
+big fppf site of $`S`, and $`X` a scheme over $`S` with an action of $`G`. The contracted product
+$`P \times^G X` of $`P` with the sheaf of points of $`X`
+({name}`CategoryTheory.Sheaf.Torsor.contractedProduct`) is a sheaf which becomes isomorphic to the
+sheaf of points of $`X` over every scheme over which $`P` has a section. When $`X` is affine over
+$`S`, it is therefore represented by a scheme affine over $`S`, by fppf descent of schemes affine
 over the base and Zariski gluing
-(`CategoryTheory.Sheaf.Torsor.exists_isAffineHom_nonempty_representableBy_of_iso`). This scheme
-`P.contractedProductScheme X` is the twist of `X` by `P`: its base change to every scheme `T`
-over which `P` has a section is isomorphic to the base change of `X`, so it is fppf-locally
-isomorphic to `X`; for a global section of `P`, and in particular for the trivial torsor, it is
-isomorphic to `X` itself. No hypothesis on `G` is needed. For a `G`-torsor `P` and a morphism
-`p : S' ⟶ S`, the base change of `P ×^G X` is the contracted product of the base changes of `P`
-and `X`, a torsor under the base change of `G` and a scheme with its action.
+({name}`CategoryTheory.Sheaf.Torsor.exists_isAffineHom_nonempty_representableBy_of_iso`). This
+scheme {forward}`CategoryTheory.Sheaf.Torsor.contractedProductScheme` of $`P` and $`X` is the twist
+of $`X` by $`P`: its base change to every scheme $`T` over which $`P` has a section is isomorphic to
+the base change of $`X`, so it is fppf-locally isomorphic to $`X`; for a global section of $`P`, and
+in particular for the trivial torsor, it is isomorphic to $`X` itself. No hypothesis on $`G` is
+needed. For a $`G`-torsor $`P` and a morphism $`p : S' \longrightarrow S`, the base change of
+$`P \times^G X` is the contracted product of the base changes of $`P` and $`X`, a torsor under the
+base change of $`G` and a scheme with its action.
 
-The same representability, applied to the torsor `Torsor.map φ P` obtained by extending the
-structure group along a homomorphism `φ : G ⟶ H` of group schemes, gives for `H` affine over `S`
-the `H`-torsor `TauCeti.GroupScheme.pushforwardTorsor φ P` whose torsor of points is
-`Torsor.map φ P`, the contracted product `P ×^G H`
-(`CategoryTheory.Sheaf.Torsor.contractedProductMulRightIso`). Its class in the torsor classes
-of `H` is the image of the class of `P`.
+The same representability, applied to the torsor
+{name (full := CategoryTheory.Sheaf.Torsor.map)}`Torsor.map` of $`P` along $`\varphi` obtained by
+extending the structure group along a homomorphism $`\varphi : G \longrightarrow H` of group
+schemes, gives for $`H` affine over $`S` the $`H`-torsor
+{forward}`TauCeti.GroupScheme.pushforwardTorsor` of $`\varphi` and $`P` whose torsor of points is
+{name (full := CategoryTheory.Sheaf.Torsor.map)}`Torsor.map` of $`P` along $`\varphi`,
+the contracted product $`P \times^G H`
+({name}`CategoryTheory.Sheaf.Torsor.contractedProductMulRightIso`). Its class in the torsor classes
+of $`H` is the image of the class of $`P`.
 
 ## Main declarations
 
-* `CategoryTheory.Sheaf.Torsor.exists_isAffineHom_nonempty_contractedProduct_representableBy`:
-  for `X` affine over `S`, the contracted product `P ×^G X` is represented by a scheme affine
-  over `S`.
-* `CategoryTheory.Sheaf.Torsor.contractedProductScheme P X`: the scheme `P ×^G X` over `S`,
-  affine over `S`, with its representation `contractedProductSchemeRepresentableBy`.
-* `CategoryTheory.Sheaf.Torsor.pullbackContractedProductSchemeIsoOfSection`: over a scheme `T`
-  over which `P` has a section, `(P ×^G X) ×_S T ≅ X ×_S T`.
-* `CategoryTheory.Sheaf.Torsor.contractedProductSchemeIsoOfSection` and
-  `CategoryTheory.Sheaf.Torsor.contractedProductSchemeTrivialIso`: a global section of `P` gives
-  `P ×^G X ≅ X`, and `G ×^G X ≅ X`.
-* `TauCeti.GroupScheme.pullbackContractedProductSchemeIso`: for a `G`-torsor `P` and
-  `p : S' ⟶ S`, `(P ×^G X) ×_S S' ≅ (P ×_S S') ×^(G ×_S S') (X ×_S S')`.
-* `TauCeti.GroupScheme.pushforwardTorsor φ P`: the `H`-torsor representing `Torsor.map φ P`,
-  with `toTorsorPushforwardTorsorIso` and `mk_toTorsor_pushforwardTorsor`.
+* {forward}`CategoryTheory.Sheaf.Torsor.exists_isAffineHom_nonempty_contractedProduct_representableBy`:
+  for $`X` affine over $`S`, the contracted product $`P \times^G X` is represented by a scheme
+  affine over $`S`.
+* {forward}`CategoryTheory.Sheaf.Torsor.contractedProductScheme` of $`P` and $`X`: the scheme
+  $`P \times^G X` over $`S`, affine over $`S`, with its representation
+  {forward (full := CategoryTheory.Sheaf.Torsor.contractedProductSchemeRepresentableBy)}`contractedProductSchemeRepresentableBy`.
+* {forward}`CategoryTheory.Sheaf.Torsor.pullbackContractedProductSchemeIsoOfSection`: over a scheme
+  $`T` over which $`P` has a section, $`(P \times^G X) \times_S T \cong X \times_S T`.
+* {forward}`CategoryTheory.Sheaf.Torsor.contractedProductSchemeIsoOfSection` and
+  {forward}`CategoryTheory.Sheaf.Torsor.contractedProductSchemeTrivialIso`: a global section of $`P`
+  gives $`P \times^G X \cong X`, and $`G \times^G X \cong X`.
+* {forward}`TauCeti.GroupScheme.pullbackContractedProductSchemeIso`: for a $`G`-torsor $`P` and
+  $`p : S' \longrightarrow S`,
+  $`(P \times^G X) \times_S S' \cong (P \times_S S') \times^{G \times_S S'} (X \times_S S')`.
+* {forward}`TauCeti.GroupScheme.pushforwardTorsor` of $`\varphi` and $`P`: the $`H`-torsor
+  representing {name (full := CategoryTheory.Sheaf.Torsor.map)}`Torsor.map` of $`P` along
+  $`\varphi`, with
+  {forward (full := TauCeti.GroupScheme.toTorsorPushforwardTorsorIso)}`toTorsorPushforwardTorsorIso`
+  and
+  {forward (full := TauCeti.GroupScheme.mk_toTorsor_pushforwardTorsor)}`mk_toTorsor_pushforwardTorsor`.
 
 ## References
 
-* J. Giraud, *Cohomologie non abélienne*, Chapitre III, §1.3, for the contracted product.
-* B. Poonen, *Rational points on varieties*, §5.12.5.2 and §6.5.6, for contracted products and
+* J. Giraud, _Cohomologie non abélienne_, Chapitre III, §1.3, for the contracted product.
+* B. Poonen, _Rational points on varieties_, §5.12.5.2 and §6.5.6, for contracted products and
   twisting by torsors, and Theorem 6.5.10 (i) for the representability of torsors under an affine
   group scheme.
 -/
@@ -75,11 +88,11 @@ variable {S : Scheme.{u}} {G : Grp (Over S)}
   [HasWeakSheafify (Scheme.fppfTopology.over S) (Type (max u w))]
   [(Scheme.fppfTopology.over S).WEqualsLocallyBijective (Type (max u w))]
 
-/-- **Contracted products with affine schemes are representable.** For a torsor `P` under the
-sheaf of points of a group scheme `G` over `S` and a scheme `X` affine over `S` with an action of
-`G`, the contracted product `P ×^G X` of `P` with the sheaf of points of `X` is represented by a
-scheme affine over `S`: it is isomorphic to the sheaf of points of `X` over every scheme over
-which `P` has a section. -/
+/-- *Contracted products with affine schemes are representable.* For a torsor {lean}`P` under the
+sheaf of points of a group scheme {lean}`G` over {lean}`S` and a scheme {lean}`X` affine over
+{lean}`S` with an action of {lean}`G`, the contracted product $`P \times^G X` of {lean}`P` with the
+sheaf of points of {lean}`X` is represented by a scheme affine over {lean}`S`: it is isomorphic to
+the sheaf of points of {lean}`X` over every scheme over which {lean}`P` has a section. -/
 theorem exists_isAffineHom_nonempty_contractedProduct_representableBy [IsAffineHom X.hom] :
     ∃ Y : Over S, IsAffineHom Y.hom ∧ Nonempty ((P.contractedProduct
       ((Scheme.fppfTopology.over S).uliftYonedaMulActionSheaf.{w} G X)).obj.RepresentableBy Y) :=
@@ -88,32 +101,33 @@ theorem exists_isAffineHom_nonempty_contractedProduct_representableBy [IsAffineH
       ⟨(P.contractedProductCompIsoOfSection _ _ (fun T' ↦ σ.val (op T'))
         fun _ _ f ↦ σ.property f.op).symm⟩
 
-/-- For `X` affine over `S`, the contracted product `P ×^G X` is representable. -/
+/-- For {lean}`X` affine over {lean}`S`, the contracted product $`P \times^G X` is representable. -/
 instance isRepresentable_contractedProduct [IsAffineHom X.hom] :
     (P.contractedProduct
       ((Scheme.fppfTopology.over S).uliftYonedaMulActionSheaf.{w} G X)).obj.IsRepresentable :=
   have ⟨_, _, ⟨e⟩⟩ := P.exists_isAffineHom_nonempty_contractedProduct_representableBy X
   e.isRepresentable
 
-/-- The contracted product `P ×^G X` of a torsor `P` under the sheaf of points of `G` with a scheme
-`X` affine over `S` with an action of `G`, as a scheme over `S`: the scheme representing the
-contracted product of `P` with the sheaf of points of `X`. It is the twist of `X` by `P`, affine
-over `S`, and fppf-locally isomorphic to `X` (`pullbackContractedProductSchemeIsoOfSection`).
+/-- The contracted product $`P \times^G X` of a torsor {lean}`P` under the sheaf of points of
+{lean}`G` with a scheme {lean}`X` affine over {lean}`S` with an action of {lean}`G`, as a scheme
+over {lean}`S`: the scheme representing the contracted product of {lean}`P` with the sheaf of points
+of {lean}`X`. It is the twist of {lean}`X` by {lean}`P`, affine over {lean}`S`, and fppf-locally
+isomorphic to {lean}`X` ({forward}`pullbackContractedProductSchemeIsoOfSection`).
 
-Use `contractedProductSchemeRepresentableBy` for its points. -/
+Use {forward}`contractedProductSchemeRepresentableBy` for its points. -/
 def contractedProductScheme [IsAffineHom X.hom] : Over S :=
   (P.contractedProduct ((Scheme.fppfTopology.over S).uliftYonedaMulActionSheaf.{w} G X)).obj.reprX
 
-/-- The points of the scheme `P ×^G X` are the sections of the contracted product of `P` with the
-sheaf of points of `X`. -/
+/-- The points of the scheme $`P \times^G X` are the sections of the contracted product of {lean}`P`
+with the sheaf of points of {lean}`X`. -/
 def contractedProductSchemeRepresentableBy [IsAffineHom X.hom] :
     Functor.RepresentableBy
       (P.contractedProduct ((Scheme.fppfTopology.over S).uliftYonedaMulActionSheaf.{w} G X)).obj
       (P.contractedProductScheme X) :=
   Functor.representableBy _
 
-/-- The contracted product `P ×^G X` of a torsor with a scheme affine over `S` is affine over
-`S`. -/
+/-- The contracted product $`P \times^G X` of a torsor with a scheme affine over {lean}`S` is affine
+over {lean}`S`. -/
 instance isAffineHom_contractedProductScheme [IsAffineHom X.hom] :
     IsAffineHom (P.contractedProductScheme X).hom := by
   obtain ⟨Y, _, ⟨e⟩⟩ := P.exists_isAffineHom_nonempty_contractedProduct_representableBy X
@@ -122,11 +136,11 @@ instance isAffineHom_contractedProductScheme [IsAffineHom X.hom] :
 
 variable [IsAffineHom X.hom]
 
-/-- **The contracted product is fppf-locally isomorphic to `X`.** Over a scheme `T` over `S` over
-which the torsor `P` has a section `ξ`, the base change of `P ×^G X` is isomorphic to the base
-change of `X`: both represent the restriction of the contracted product to schemes over `T`,
-identified with that of the sheaf of points of `X` by `x ↦ [ξ, x]`. Such schemes `T` cover `S`
-for the fppf topology. -/
+/-- *The contracted product is fppf-locally isomorphic to {lean}`X`.* Over a scheme {lean}`T` over
+{lean}`S` over which the torsor {lean}`P` has a section {lean}`ξ`, the base change of
+$`P \times^G X` is isomorphic to the base change of {lean}`X`: both represent the restriction of the
+contracted product to schemes over {lean}`T`, identified with that of the sheaf of points of
+{lean}`X` by $`x \mapsto [\xi, x]`. Such schemes {lean}`T` cover {lean}`S` for the fppf topology. -/
 def pullbackContractedProductSchemeIsoOfSection {T : Over S} (ξ : P.sheaf.obj.obj (op T)) :
     (Over.pullback T.hom).obj (P.contractedProductScheme X) ≅ (Over.pullback T.hom).obj X :=
   ((Over.mapPullbackAdj T.hom).representableByComp
@@ -137,9 +151,9 @@ def pullbackContractedProductSchemeIsoOfSection {T : Over S} (ξ : P.sheaf.obj.o
             (fun T' ↦ (Over.mapSection _ ξ).val (op T'))
             fun _ _ f ↦ (Over.mapSection _ ξ).property f.op))
 
-/-- The isomorphism `pullbackContractedProductSchemeIsoOfSection ξ` sends a point `y` of the base
-change of `X` to the point of `P ×^G X` corresponding to the class `[ξ, x]`, for `x` the point of
-`X` adjoint to `y`. -/
+/-- The isomorphism {forward_lean}`pullbackContractedProductSchemeIsoOfSection ξ` sends a point
+{lean}`y` of the base change of {lean}`X` to the point of $`P \times^G X` corresponding to the class
+$`[\xi, x]`, for $`x` the point of {lean}`X` adjoint to {lean}`y`. -/
 @[simp]
 lemma
     contractedProductSchemeRepresentableBy_homEquiv_pullbackContractedProductSchemeIsoOfSection_inv
@@ -157,17 +171,18 @@ lemma
     ((Adjunction.representableByComp_homEquiv_apply ..).trans
       (uliftYonedaMulActionSheafRepresentableBy_homEquiv G X _)))
 
-/-- A global section `s` of the torsor `P` identifies the contracted product `P ×^G X` with `X`:
-both represent the contracted product of `P` with the sheaf of points of `X`, identified with the
-sheaf of points of `X` by `x ↦ [s, x]` (`contractedProductIsoOfSection`). -/
+/-- A global section {lean}`s` of the torsor {lean}`P` identifies the contracted product
+$`P \times^G X` with {lean}`X`: both represent the contracted product of {lean}`P` with the sheaf of
+points of {lean}`X`, identified with the sheaf of points of {lean}`X` by $`x \mapsto [s, x]`
+({name}`contractedProductIsoOfSection`). -/
 def contractedProductSchemeIsoOfSection (s : P.sheaf.obj.sections) :
     P.contractedProductScheme X ≅ X :=
   (P.contractedProductSchemeRepresentableBy X).uniqueUpToIso
     ((uliftYonedaMulActionSheafRepresentableBy G X).ofIso
       ((sheafToPresheaf _ _).mapIso (P.contractedProductIsoOfSection _ s)))
 
-/-- The isomorphism `contractedProductSchemeIsoOfSection s` sends a point `x : T ⟶ X` to the point
-of `P ×^G X` corresponding to the class `[s, x]`. -/
+/-- The isomorphism {forward_lean}`contractedProductSchemeIsoOfSection s` sends a point
+$`x : T \longrightarrow X` to the point of $`P \times^G X` corresponding to the class $`[s, x]`. -/
 @[simp]
 lemma contractedProductSchemeRepresentableBy_homEquiv_comp_contractedProductSchemeIsoOfSection_inv
     (s : P.sheaf.obj.sections) {T : Over S} (x : T ⟶ X) :
@@ -181,9 +196,9 @@ lemma contractedProductSchemeRepresentableBy_homEquiv_comp_contractedProductSche
     (congrArg _ (uliftYonedaMulActionSheafRepresentableBy_homEquiv G X x))
 
 variable (G) in
-/-- **The contracted product with the trivial torsor.** The contracted product `G ×^G X` of the
-trivial torsor, the sheaf of points of `G` acting on itself, with `X` is isomorphic to `X`, through
-`[g, x] ↦ g⁻¹ • x` (`contractedProductTrivialIso`). -/
+/-- *The contracted product with the trivial torsor.* The contracted product $`G \times^G X` of the
+trivial torsor, the sheaf of points of {lean}`G` acting on itself, with {lean}`X` is isomorphic to
+{lean}`X`, through $`[g, x] \mapsto g^{-1} \cdot x` ({name}`contractedProductTrivialIso`). -/
 def contractedProductSchemeTrivialIso :
     (trivial ((Scheme.fppfTopology.over S).uliftYonedaGrp.{w}.obj G)).contractedProductScheme X ≅
       X :=
@@ -191,8 +206,8 @@ def contractedProductSchemeTrivialIso :
     ⟨fun U ↦ (1 : ((Scheme.fppfTopology.over S).uliftYonedaGrp.{w}.obj G).obj.obj U),
       fun f ↦ map_one (((Scheme.fppfTopology.over S).uliftYonedaGrp.{w}.obj G).obj.map f).hom⟩
 
-/-- The isomorphism `contractedProductSchemeTrivialIso` sends a point `x : T ⟶ X` to the point of
-`G ×^G X` corresponding to the class `[1, x]`. -/
+/-- The isomorphism {name}`contractedProductSchemeTrivialIso` sends a point
+$`x : T \longrightarrow X` to the point of $`G \times^G X` corresponding to the class $`[1, x]`. -/
 @[simp]
 lemma
     contractedProductSchemeRepresentableBy_homEquiv_comp_contractedProductSchemeTrivialIso_inv
@@ -218,27 +233,30 @@ variable {S : Scheme.{u}} {G H : Grp (Over S)} [IsAffineHom H.X.hom] (φ : G ⟶
   [HasWeakSheafify (Scheme.fppfTopology.over S) (Type (max u w))]
   [(Scheme.fppfTopology.over S).WEqualsLocallyBijective (Type (max u w))]
 
-/-- **Pushforward of torsors along a homomorphism of group schemes.** For a homomorphism
-`φ : G ⟶ H` of group schemes over `S` with `H` affine over `S` and a torsor `P` under the sheaf of
-points of `G`, the `H`-torsor whose torsor of points is the torsor `Torsor.map φ P` obtained by
-extending the structure group along `φ`, which is the contracted product `P ×^G H` for the action
-`g • h = h * φ(g)⁻¹` (`Sheaf.Torsor.contractedProductMulRightIso`). It is affine over `S`, as
-every `H`-torsor is (`isAffineHom_of_isTorsor`).
+/-- *Pushforward of torsors along a homomorphism of group schemes.* For a homomorphism
+$`\varphi : G \longrightarrow H` of group schemes over {lean}`S` with {lean}`H` affine over
+{lean}`S` and a torsor {lean}`P` under the sheaf of points of {lean}`G`, the {lean}`H`-torsor whose
+torsor of points is the torsor
+{lean}`P.map ((Scheme.fppfTopology.over S).uliftYonedaGrp.{w}.map φ)` obtained by extending the
+structure group along {lean}`φ`, which is the contracted product $`P \times^G H` for the action
+$`g \cdot h = h \cdot \varphi(g)^{-1}` ({name}`Sheaf.Torsor.contractedProductMulRightIso`). It is
+affine over {lean}`S`, as every {lean}`H`-torsor is ({name}`isAffineHom_of_isTorsor`).
 
-Use `toTorsorPushforwardTorsorIso` to identify its torsor of points. -/
+Use {forward}`toTorsorPushforwardTorsorIso` to identify its torsor of points. -/
 def pushforwardTorsor : ((Scheme.fppfTopology.over S).torsorProperty H).FullSubcategory :=
   ((Scheme.fppfTopology.over S).toTorsorFunctor.{w} H).objPreimage
     (P.map ((Scheme.fppfTopology.over S).uliftYonedaGrp.{w}.map φ))
 
-/-- The torsor of points of `pushforwardTorsor φ P` is the torsor `Torsor.map φ P` obtained by
-extending the structure group of `P` along `φ`. -/
+/-- The torsor of points of {lean}`pushforwardTorsor φ P` is the torsor
+{lean}`P.map ((Scheme.fppfTopology.over S).uliftYonedaGrp.{w}.map φ)` obtained by extending the
+structure group of {lean}`P` along {lean}`φ`. -/
 def toTorsorPushforwardTorsorIso :
     ((Scheme.fppfTopology.over S).toTorsorFunctor.{w} H).obj (pushforwardTorsor φ P) ≅
       P.map ((Scheme.fppfTopology.over S).uliftYonedaGrp.{w}.map φ) :=
   Functor.objObjPreimageIso _ _
 
-/-- The class of `pushforwardTorsor φ P` among the torsor classes of `H` is the image of the class
-of `P` under the map induced by `φ`. -/
+/-- The class of {lean}`pushforwardTorsor φ P` among the torsor classes of {lean}`H` is the image of
+the class of {lean}`P` under the map induced by {lean}`φ`. -/
 lemma mk_toTorsor_pushforwardTorsor :
     Sheaf.NonabelianH1.mk (pushforwardTorsor φ P).property.toTorsor =
       Sheaf.NonabelianH1.map ((Scheme.fppfTopology.over S).uliftYonedaGrp.{w}.map φ)
@@ -258,8 +276,8 @@ variable {S S' : Scheme.{u}} (p : S' ⟶ S)
 variable {G : Grp (Over S)} {P : Over S} [ModObj G.X P]
   (h : (Scheme.fppfTopology.over S).IsTorsor G P) (X : Over S) [ModObj G.X X]
 
-/-- The torsor of points of the base change of the `G`-torsor `P`, a torsor under the sheaf of
-points of the base change of `G`. -/
+/-- The torsor of points of the base change of the {lean}`G`-torsor {lean}`P`, a torsor under the
+sheaf of points of the base change of {lean}`G`. -/
 private abbrev baseChangeTorsor :
     Sheaf.Torsor ((Scheme.fppfTopology.over S').uliftYonedaGrp.{w}.obj
       ((Over.pullback p).mapGrp.obj G)) :=
@@ -267,8 +285,8 @@ private abbrev baseChangeTorsor :
     (Over.pullback p).modObjObj G.X P
   (isTorsor_pullback_obj p h).toTorsor.{w}
 
-/-- The sheaf of points of the base change of `X`, with the action of the sheaf of points of the
-base change of `G`. -/
+/-- The sheaf of points of the base change of {lean}`X`, with the action of the sheaf of points of
+the base change of {lean}`G`. -/
 private abbrev baseChangeMulActionSheaf :
     Sheaf.MulActionSheaf ((Scheme.fppfTopology.over S').uliftYonedaGrp.{w}.obj
       ((Over.pullback p).mapGrp.obj G)) :=
@@ -278,8 +296,8 @@ private abbrev baseChangeMulActionSheaf :
 
 variable {X}
 
-/-- The transpose of a point of the base change of `G` over `T`, a point of `G` over the scheme
-`T` over `S`. -/
+/-- The transpose of a point of the base change of {lean}`G` over {lean}`T`, a point of {lean}`G`
+over the scheme {lean}`T` over {lean}`S`. -/
 private def groupPoint (G : Grp (Over S)) (T : (Over S')ᵒᵖ)
     (g : ((Scheme.fppfTopology.over S').uliftYonedaGrp.{w}.obj
       ((Over.pullback p).mapGrp.obj G)).obj.obj T) :
@@ -287,8 +305,8 @@ private def groupPoint (G : Grp (Over S)) (T : (Over S')ᵒᵖ)
   (uliftYonedaGrpObjEquiv G _).symm (((Over.mapPullbackAdj p).homEquiv _ _).symm
     (uliftYonedaGrpObjEquiv _ T g))
 
-/-- The transpose of a point of the base change of `X` over `T`, a point of `X` over the scheme
-`T` over `S`. -/
+/-- The transpose of a point of the base change of {lean}`X` over {lean}`T`, a point of {lean}`X`
+over the scheme {lean}`T` over {lean}`S`. -/
 private def mulActionPoint {T : (Over S')ᵒᵖ}
     (b : (baseChangeMulActionSheaf.{w} p (G := G) X).sheaf.obj.obj T) :
     ((Scheme.fppfTopology.over S).uliftYonedaMulActionSheaf.{w} G X).sheaf.obj.obj
@@ -325,9 +343,9 @@ private lemma mulActionPoint_smul {T : (Over S')ᵒᵖ}
   exact (congrArg _ (uliftYonedaMulActionSheafSectionEquiv_smul _ _ g b)).trans
     (Over.mapPullbackAdj_homEquiv_symm_smul p _ _)
 
-/-- The transpose of a point of the base change of `P`, transported from `mulActionPoint` through
-`IsTorsor.toTorsorMulActionSheafSectionEquiv`. This avoids unfolding either functor of points
-across module boundaries. -/
+/-- The transpose of a point of the base change of {lean}`P`, transported from
+{name}`mulActionPoint` through {name}`IsTorsor.toTorsorMulActionSheafSectionEquiv`. This avoids
+unfolding either functor of points across module boundaries. -/
 private def torsorPoint {T : (Over S')ᵒᵖ} (a : (baseChangeTorsor.{w} p h).sheaf.obj.obj T) :
     (h.toTorsor.{w}).sheaf.obj.obj ((Over.map p).op.obj T) :=
   letI : ModObj ((Over.pullback p).mapGrp.obj G).X ((Over.pullback p).obj P) :=
@@ -360,8 +378,8 @@ private lemma torsorPoint_smul {T : (Over S')ᵒᵖ}
     Equiv.apply_symm_apply, ← mulActionPoint_smul]
   exact congrArg (mulActionPoint p) (IsTorsor.toTorsorMulActionSheafSectionEquiv_smul _ g a)
 
-/-- The transpose of the section of the base change of `X` given by `b` is given by the adjoint
-transpose of `b`. -/
+/-- The transpose of the section of the base change of {lean}`X` given by {lean}`b` is given by the
+adjoint transpose of {lean}`b`. -/
 private lemma mulActionPoint_symm {T : Over S'} (b : T ⟶ (Over.pullback p).obj X) :
     letI : ModObj ((Over.pullback p).mapGrp.obj G).X ((Over.pullback p).obj X) :=
       (Over.pullback p).modObjObj G.X X
@@ -370,8 +388,8 @@ private lemma mulActionPoint_symm {T : Over S'} (b : T ⟶ (Over.pullback p).obj
         (((Over.mapPullbackAdj p).homEquiv _ _).symm b) := by
   simp only [mulActionPoint, Equiv.apply_symm_apply, Functor.op_obj, unop_op]
 
-/-- The transpose of the section of the base change of `P` given by `a` is given by the adjoint
-transpose of `a`. -/
+/-- The transpose of the section of the base change of {lean}`P` given by {lean}`a` is given by the
+adjoint transpose of {lean}`a`. -/
 private lemma torsorPoint_symm {T : Over S'} (a : T ⟶ (Over.pullback p).obj P) :
     letI : ModObj ((Over.pullback p).mapGrp.obj G).X ((Over.pullback p).obj P) :=
       (Over.pullback p).modObjObj G.X P
@@ -390,10 +408,10 @@ variable (X) [HasWeakSheafify (Scheme.fppfTopology.over S) (Type (max u w))]
   [HasWeakSheafify (Scheme.fppfTopology.over S') (Type (max u w))]
   [(Scheme.fppfTopology.over S').WEqualsLocallyBijective (Type (max u w))]
 
-/-- The comparison from the contracted product of the base changes of `P` and `X` to the
-restriction of the contracted product of `P` and `X` to schemes over `S'`: the class of points
-`(p', x')` over `T` goes to the class of their transposes, points of `P` and `X` over the scheme
-`T` over `S`. -/
+/-- The comparison from the contracted product of the base changes of {lean}`P` and {lean}`X` to the
+restriction of the contracted product of {lean}`P` and {lean}`X` to schemes over {lean}`S'`: the
+class of points $`(p', x')` over $`T` goes to the class of their transposes, points of {lean}`P` and
+{lean}`X` over the scheme $`T` over {lean}`S`. -/
 private def baseChangeDesc :
     (baseChangeTorsor.{w} p h).contractedProduct (baseChangeMulActionSheaf.{w} p (G := G) X) ⟶
       (Scheme.fppfTopology.overMapPullback (Type (max u w)) p).obj
@@ -413,7 +431,8 @@ private def baseChangeDesc :
 
 omit [(Scheme.fppfTopology.over S).WEqualsLocallyBijective (Type (max u w))]
   [(Scheme.fppfTopology.over S').WEqualsLocallyBijective (Type (max u w))] in
-/-- The comparison `baseChangeDesc` sends the class `[a, b]` to the class of the transposes. -/
+/-- The comparison {name}`baseChangeDesc` sends the class $`[a, b]` to the class of the transposes.
+-/
 private lemma baseChangeDesc_hom_app_contractedProductMk {T : (Over S')ᵒᵖ}
     (a : (baseChangeTorsor.{w} p h).sheaf.obj.obj T)
     (b : (baseChangeMulActionSheaf.{w} p (G := G) X).sheaf.obj.obj T) :
@@ -421,9 +440,9 @@ private lemma baseChangeDesc_hom_app_contractedProductMk {T : (Over S')ᵒᵖ}
       Sheaf.Torsor.contractedProductMk (torsorPoint p h a) (mulActionPoint p b) :=
   Sheaf.Torsor.contractedProductDesc_hom_app_contractedProductMk _ _ a b
 
-/-- Over a scheme over which the base change of `P` has a section `a`, the comparison
-`baseChangeDesc` is the bijection `x' ↦ [a, x'] ↦ [a₀, x₀]`, for `a₀` and `x₀` the transposes of
-`a` and `x'`; so it is an isomorphism. -/
+/-- Over a scheme over which the base change of {lean}`P` has a section $`a`, the comparison
+{name}`baseChangeDesc` is the bijection $`x' \mapsto [a, x'] \mapsto [a_0, x_0]`, for $`a_0` and
+$`x_0` the transposes of $`a` and $`x'`; so it is an isomorphism. -/
 private instance isIso_baseChangeDesc : IsIso (baseChangeDesc p h X) :=
   Sheaf.Torsor.isIso_of_bijective_app (baseChangeTorsor.{w} p h) _ fun T ⟨a⟩ ↦ by
     let : ModObj ((Over.pullback p).mapGrp.obj G).X ((Over.pullback p).obj X) :=
@@ -443,12 +462,14 @@ private instance isIso_baseChangeDesc : IsIso (baseChangeDesc p h X) :=
     rw [hc]
     exact (Equiv.bijective _).comp e.bijective
 
-/-- **Base change of the contracted product.** For a `G`-torsor `P` over `S`, a scheme `X` affine
-over `S` with an action of `G` and a morphism `p : S' ⟶ S`, the base change of `P ×^G X` to `S'`
-is the contracted product of the base changes of `P` and `X`, a torsor under the base change of
-`G` (`isTorsor_pullback_obj`) and a scheme with its action. Both represent sheaves on schemes over
-`S'`, compared by sending the class of points `(p', x')` to the class of their transposes; this
-comparison is bijective over every scheme over which the base change of `P` has a section. -/
+/-- *Base change of the contracted product.* For a {lean}`G`-torsor {lean}`P` over {lean}`S`, a
+scheme {lean}`X` affine over {lean}`S` with an action of {lean}`G` and a morphism
+$`p : S' \longrightarrow S`, the base change of $`P \times^G X` to {lean}`S'` is the contracted
+product of the base changes of {lean}`P` and {lean}`X`, a torsor under the base change of {lean}`G`
+({name}`isTorsor_pullback_obj`) and a scheme with its action. Both represent sheaves on schemes over
+{lean}`S'`, compared by sending the class of points $`(p', x')` to the class of their transposes;
+this comparison is bijective over every scheme over which the base change of {lean}`P` has a
+section. -/
 def pullbackContractedProductSchemeIso [IsAffineHom X.hom] :
     letI : ModObj ((Over.pullback p).mapGrp.obj G).X ((Over.pullback p).obj P) :=
       (Over.pullback p).modObjObj G.X P
@@ -465,8 +486,8 @@ def pullbackContractedProductSchemeIso [IsAffineHom X.hom] :
         ((Over.pullback p).obj X)).ofIso
           ((sheafToPresheaf _ _).mapIso (asIso (baseChangeDesc p h X))))
 
-/-- The inverse base-change comparison sends the class `[a, b]` of points of the base changes
-to the class of their adjoint transposes, viewed as points over `S`. -/
+/-- The inverse base-change comparison sends the class $`[a, b]` of points of the base changes
+to the class of their adjoint transposes, viewed as points over {lean}`S`. -/
 @[simp]
 lemma contractedProductSchemeRepresentableBy_homEquiv_pullbackContractedProductSchemeIso_inv
     [IsAffineHom X.hom] {T : Over S'}

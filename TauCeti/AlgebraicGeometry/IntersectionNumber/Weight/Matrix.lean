@@ -7,27 +7,32 @@ module
 
 public import TauCeti.AlgebraicGeometry.IntersectionNumber.Matrix
 public import TauCeti.AlgebraicGeometry.IntersectionNumber.Weight.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Weights of the components of the special fibre divide the intersection matrix
 
-Let `X` be a regular model over a local ring `R` with residue field `k`, and let `Cᵢ` be the
-components of its special fibre, with constant fields `κᵢ = H⁰(Cᵢ, 𝒪_{Cᵢ})` and weights
-`wᵢ = [κᵢ : k]` (`AlgebraicGeometry.Scheme.Hom.specialFiberWeight`). This file proves that `wᵢ`
-divides every entry `aᵢⱼ = (Cⱼ · Cᵢ)` in the `i`-th row of the intersection matrix of the special
-fibre, the divisibility axiom `TauCeti.NumericalType.weight_dvd` of an abstract numerical type.
+Let $`X` be a regular model over a local ring $`R` with residue field $`k`, and let $`C_i` be the
+components of its special fibre, with constant fields $`\kappa_i = H^0(C_i, \mathcal{O}_{C_i})` and
+weights $`w_i = [\kappa_i : k]` ({name}`AlgebraicGeometry.Scheme.Hom.specialFiberWeight`). This file
+proves that $`w_i` divides every entry $`a_{ij} = (C_j \cdot C_i)` in the $`i`-th row of the
+intersection matrix of the special fibre, the divisibility axiom
+{name (scope := "TauCeti.AlgebraicGeometry.Curves.StableReduction.NumericalType.Basic")}`TauCeti.NumericalType.weight_dvd`
+of an abstract numerical type.
 
 ## Main declarations
 
-* `AlgebraicGeometry.Scheme.Hom.specialFiberWeight_dvd_specialFiberIntersectionMatrix`: the
-  weight of the `i`-th component divides the `i`-th row of the intersection matrix.
+* {forward}`AlgebraicGeometry.Scheme.Hom.specialFiberWeight_dvd_specialFiberIntersectionMatrix`: the
+  weight of the $`i`-th component divides the $`i`-th row of the intersection matrix.
 
 ## References
 
 * [The Stacks Project, Section 55.3](https://stacks.math.columbia.edu/tag/0C6Y) and
   [Section 55.9](https://stacks.math.columbia.edu/tag/0C5Y), for the numerical type of a regular
   model.
-* Q. Liu, *Algebraic Geometry and Arithmetic Curves*, Section 9.1.
+* Q. Liu, _Algebraic Geometry and Arithmetic Curves_, Section 9.1.
 -/
 
 public section
@@ -45,10 +50,11 @@ variable {R : Type u} [CommRing R] [IsLocalRing R] [Ring.DimensionLEOne R] {X : 
   [IsIntegral X] [IsNoetherian X] [TauCeti.AlgebraicGeometry.IsRegular X]
   (toBase : X ⟶ Spec (.of R)) [IsProper toBase]
 
-/-- **The weight of a component divides its intersection numbers.** For a regular Noetherian
-integral scheme `X`, proper over a local ring `R` of dimension at most one, whose generic point
-lies away from the closed point, the weight `wᵢ` of the `i`-th component `Cᵢ` of the special fibre
-divides every entry `aᵢⱼ = (Cⱼ · Cᵢ)` of the `i`-th row of the intersection matrix. -/
+/-- *The weight of a component divides its intersection numbers.* For a regular Noetherian integral
+scheme {lean}`X`, proper over a local ring {lean}`R` of dimension at most one, whose generic point
+lies away from the closed point, the weight $`w_i` of the {lean}`i`-th component $`C_i` of the
+special fibre divides every entry $`a_{ij} = (C_j \cdot C_i)` of the {lean}`i`-th row of the
+intersection matrix. -/
 theorem specialFiberWeight_dvd_specialFiberIntersectionMatrix
     (hη : toBase (genericPoint X) ≠ closedPoint R) (i j) :
     (toBase.specialFiberWeight ((Set.Finite.mem_toFinset _).mp i.property) : ℤ) ∣

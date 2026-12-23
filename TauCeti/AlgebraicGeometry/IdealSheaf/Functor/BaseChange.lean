@@ -8,6 +8,8 @@ module
 public import TauCeti.AlgebraicGeometry.IdealSheaf.Functor
 import TauCeti.CategoryTheory.Comma.Over
 
+set_option doc.verso true
+
 /-!
 # Base change of the ideal sheaf functor
 

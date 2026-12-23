@@ -9,6 +9,8 @@ public import Mathlib.AlgebraicGeometry.AffineTransitionLimit
 public import Mathlib.Algebra.Category.Ring.Colimits
 import TauCeti.Order.Interval.Set.Directed
 
+set_option doc.verso true
+
 /-!
 # Limits of affine schemes and colimits of global sections
 

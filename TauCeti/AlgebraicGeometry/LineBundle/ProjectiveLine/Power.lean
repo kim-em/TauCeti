@@ -11,19 +11,24 @@ public import TauCeti.AlgebraicGeometry.ProjectiveSpectrum.ProjectiveLine.Twisti
 import TauCeti.AlgebraicGeometry.Curves.Degree.Pullback.Basic
 import TauCeti.AlgebraicGeometry.LineBundle.LocalRing
 import TauCeti.AlgebraicGeometry.ProjectiveSpectrum.TwistingSheaf.NonvanishingLocus
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Pullback of line bundles along powers of the projective line
 
-The coordinate power of exponent `n` pulls `𝒪(m)` back to `𝒪(n * m)` over any commutative
-ring. For positive exponents the degree-one comparison identifies the chart generators.
-The zero power factors through the section `[1 : 1]` in the chart overlap.
-Over a nontrivial ring the twist index `n * m` is unique.
+The coordinate power of exponent $`n` pulls $`\mathcal{O}(m)` back to $`\mathcal{O}(n \cdot m)` over
+any commutative ring. For positive exponents the degree-one comparison identifies the chart
+generators. The zero power factors through the section $`[1 : 1]` in the chart overlap. Over a
+nontrivial ring the twist index $`n \cdot m` is unique.
 
-Over a field, the coordinate power multiplies the degree of every line bundle by `n`,
-using `LineBundleClass.eulerDegree_pullback_of_finrank_eq` for positive exponents.
+Over a field, the coordinate power multiplies the degree of every line bundle by $`n`, using
+{name (full := TauCeti.AlgebraicGeometry.LineBundleClass.eulerDegree_pullback_of_finrank_eq)}`LineBundleClass.eulerDegree_pullback_of_finrank_eq`
+for positive exponents.
 
-The chartwise comparison is `pullbackCoordinatePowerTwistingSheafOneIso`.
+The chartwise comparison is
+{forward_lean (ns := TauCeti.AlgebraicGeometry.projectiveLine)}`pullbackCoordinatePowerTwistingSheafOneIso`.
 -/
 
 public section
@@ -69,8 +74,8 @@ private lemma powerTwistClass_zero :
       coordinatePower_zero_preimage_basicOpen_coord R]
   exact LineBundleClass.mk_eq_one_of_top_le_nonvanishingLocus s hs
 
-/-- Pullback by the coordinate power of exponent `n` sends the class of `𝒪(m)` to
-the class of `𝒪(n * m)`. -/
+/-- Pullback by the coordinate power of exponent {lean}`n` sends the class of $`\mathcal{O}(m)` to
+the class of $`\mathcal{O}(n \cdot m)`. -/
 theorem lineBundleClass_pullback_coordinatePower_twistingSheaf (n : ℕ) (m : ℤ) :
     LineBundleClass.pullback (F n) (LineBundleClass.mk (L m)) =
       LineBundleClass.mk (L ((n : ℤ) * m)) := by
@@ -88,8 +93,8 @@ theorem lineBundleClass_pullback_coordinatePower_twistingSheaf (n : ℕ) (m : �
       rw [lineBundleClass_twistingSheaf_eq_zpow R (n : ℤ), ← zpow_mul,
         ← lineBundleClass_twistingSheaf_eq_zpow R]
 
-/-- Pullback of `𝒪(m)` along the coordinate power of exponent `n` is isomorphic to
-`𝒪(n * m)`. -/
+/-- Pullback of $`\mathcal{O}(m)` along the coordinate power of exponent {lean}`n` is isomorphic to
+$`\mathcal{O}(n \cdot m)`. -/
 theorem nonempty_iso_pullback_coordinatePower_twistingSheaf (n : ℕ) (m : ℤ) :
     Nonempty ((pullback (F n)).obj (O m) ≅ O ((n : ℤ) * m)) := by
   have h := lineBundleClass_pullback_coordinatePower_twistingSheaf R n m
@@ -97,8 +102,8 @@ theorem nonempty_iso_pullback_coordinatePower_twistingSheaf (n : ℕ) (m : ℤ) 
     InvertibleSheaf.pullback_obj_obj] at h
   exact h
 
-/-- Over a nontrivial coefficient ring, the exponent-`n` pullback of `𝒪(m)` is isomorphic
-to `𝒪(d)` exactly when `n * m = d`. -/
+/-- Over a nontrivial coefficient ring, the exponent-{lean}`n` pullback of $`\mathcal{O}(m)` is
+isomorphic to $`\mathcal{O}(d)` exactly when $`n \cdot m = d`. -/
 @[simp]
 theorem nonempty_iso_pullback_coordinatePower_twistingSheaf_iff [Nontrivial R] (n : ℕ) (m d : ℤ) :
     Nonempty ((pullback (F n)).obj (O m) ≅ O d) ↔ (n : ℤ) * m = d := by
@@ -111,7 +116,7 @@ theorem nonempty_iso_pullback_coordinatePower_twistingSheaf_iff [Nontrivial R] (
 
 variable (k : Type u) [Field k]
 
-/-- Pullback along the coordinate power of exponent `n` multiplies degree by `n`. -/
+/-- Pullback along the coordinate power of exponent {lean}`n` multiplies degree by {lean}`n`. -/
 @[simp]
 theorem eulerDegree_pullback_coordinatePower (n : ℕ) (a : LineBundleClass (projectiveLine k)) :
     LineBundleClass.eulerDegree k (LineBundleClass.pullback (coordinatePower k n) a) =

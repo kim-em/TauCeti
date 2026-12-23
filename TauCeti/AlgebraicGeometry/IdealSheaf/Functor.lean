@@ -8,21 +8,28 @@ module
 public import Mathlib.AlgebraicGeometry.IdealSheaf.Functorial
 public import Mathlib.AlgebraicGeometry.Pullbacks
 public import Mathlib.CategoryTheory.Comma.Over.Pullback
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The functor of ideal sheaves on base changes
 
-Let `f : X ⟶ S` be a morphism of schemes. For a scheme `T` over `S`, write `X_T = T ×_S X` for
-the base change of `X`. A morphism `T' ⟶ T` over `S` induces `X_{T'} ⟶ X_T`, and pulling back
-ideal sheaves along it makes `T ↦ {ideal sheaves on X_T}` a functor `(Over S)ᵒᵖ ⥤ Type`.
+Let $`f : X \longrightarrow S` be a morphism of schemes. For a scheme $`T` over $`S`, write
+$`X_T = T \times_S X` for the base change of $`X`. A morphism $`T' \longrightarrow T` over $`S`
+induces $`X_{T'} \longrightarrow X_T`, and pulling back ideal sheaves along it makes
+$`T \mapsto \{\text{ideal sheaves on } X_T\}` a functor
+$`(\operatorname{Over} S)^{\mathrm{op}} \to \mathrm{Type}`.
 
-The base change `X_T = T ×_S X` and the induced morphisms `((Over.pullback f).map φ).left` are
-those used by `TauCeti.AlgebraicGeometry.rigidifiedPicardFunctor`.
+The base change $`X_T = T \times_S X` and the induced morphisms the left components of the images of
+$`\varphi` under {name}`CategoryTheory.Over.pullback` $`f` are those used by
+{name (scope := "TauCeti.AlgebraicGeometry.PicardFunctor.Rigidified.Basic")}`TauCeti.AlgebraicGeometry.rigidifiedPicardFunctor`.
 
 ## Main declarations
 
-* `TauCeti.AlgebraicGeometry.baseChangeIdealSheafFunctor`: the functor `T ↦ IdealSheafData X_T`
-  of closed subschemes of the base changes of `X`, acting by pullback of ideal sheaves.
+* {forward}`TauCeti.AlgebraicGeometry.baseChangeIdealSheafFunctor`: the functor
+  $`T \mapsto \operatorname{IdealSheafData}(X_T)` of closed subschemes of the base changes of $`X`,
+  acting by pullback of ideal sheaves.
 -/
 
 public section
@@ -41,9 +48,10 @@ noncomputable section
 
 variable {S X : Scheme.{u}} (f : X ⟶ S)
 
-/-- The functor of closed subschemes of the base changes of `f : X ⟶ S`: it sends a scheme `T`
-over `S` to the ideal sheaves on `X_T = T ×_S X`, and a morphism `T' ⟶ T` over `S` to pullback
-of ideal sheaves along the induced morphism `X_{T'} ⟶ X_T`. -/
+/-- The functor of closed subschemes of the base changes of $`f : X \longrightarrow S`: it sends a
+scheme $`T` over {lean}`S` to the ideal sheaves on $`X_T = T \times_S X`, and a morphism
+$`T' \longrightarrow T` over {lean}`S` to pullback of ideal sheaves along the induced morphism
+$`X_{T'} \longrightarrow X_T`. -/
 -- Expose the object type so that values of the functor and its subfunctors can be used
 -- directly as ideal sheaves. Implicit reducibility also lets simplification identify these types.
 @[expose, implicit_reducible]
@@ -51,14 +59,14 @@ def baseChangeIdealSheafFunctor : (Over S)ᵒᵖ ⥤ Type u where
   obj T := (pullback T.unop.hom f).IdealSheafData
   map φ := TypeCat.ofHom fun I ↦ I.comap ((Over.pullback f).map φ.unop).left
 
-/-- The value of `baseChangeIdealSheafFunctor f` at `T` is the type of ideal sheaves on
-`T ×_S X`. -/
+/-- The value of {lean}`baseChangeIdealSheafFunctor f` at {lean}`T` is the type of ideal sheaves on
+$`T \times_S X`. -/
 lemma baseChangeIdealSheafFunctor_obj (T : (Over S)ᵒᵖ) :
     (baseChangeIdealSheafFunctor f).obj T = (pullback T.unop.hom f).IdealSheafData :=
   rfl
 
 /-- The ideal sheaves on a base change retain their complete lattice structure when viewed as
-values of `baseChangeIdealSheafFunctor`. The delegate lets typeclass search use the inclusion
+values of {name}`baseChangeIdealSheafFunctor`. The delegate lets typeclass search use the inclusion
 order and lattice operations through the functor's object presentation. -/
 instance (T : (Over S)ᵒᵖ) : CompleteLattice ((baseChangeIdealSheafFunctor f).obj T) :=
   inferInstanceAs (CompleteLattice (pullback T.unop.hom f).IdealSheafData)
@@ -68,8 +76,8 @@ structure, with multiplication given by products of ideals. -/
 instance (T : (Over S)ᵒᵖ) : CommSemiring ((baseChangeIdealSheafFunctor f).obj T) :=
   inferInstanceAs (CommSemiring (pullback T.unop.hom f).IdealSheafData)
 
-/-- `baseChangeIdealSheafFunctor f` acts by pullback of ideal sheaves along the induced morphism
-of base changes. -/
+/-- {lean}`baseChangeIdealSheafFunctor f` acts by pullback of ideal sheaves along the induced
+morphism of base changes. -/
 @[simp]
 lemma baseChangeIdealSheafFunctor_map_apply {T T' : (Over S)ᵒᵖ} (φ : T ⟶ T')
     (I : (baseChangeIdealSheafFunctor f).obj T) :

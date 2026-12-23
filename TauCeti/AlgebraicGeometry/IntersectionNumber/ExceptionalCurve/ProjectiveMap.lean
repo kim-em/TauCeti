@@ -12,6 +12,8 @@ import TauCeti.AlgebraicGeometry.Morphisms.LocallyQuasiFinite
 import TauCeti.AlgebraicGeometry.ProjectiveSpectrum.Proper
 import TauCeti.AlgebraicGeometry.Scheme.ConstantOnClosed
 
+set_option doc.verso true
+
 /-!
 # Projective maps collapsing exceptional curves
 
@@ -23,9 +25,9 @@ scheme-theoretic fibre over a closed point. This is the map to which one applies
 factorization in Castelnuovo contraction.
 
 The construction adapts [QPainleve](https://github.com/q-painleve-lean/QPainleve) (Apache-2.0),
-`QPainleve/AlgebraicGeometry/IntersectionNumber/ExceptionalCurve/Contraction.lean`, to a scheme
-proper over an arbitrary affine base, as in the
-[Stacks Project, Lemma 54.16.8](https://stacks.math.columbia.edu/tag/0C2M).
+[QPainleve/AlgebraicGeometry/IntersectionNumber/ExceptionalCurve/Contraction.lean](https://github.com/q-painleve-lean/QPainleve/blob/HEAD/QPainleve/AlgebraicGeometry/IntersectionNumber/ExceptionalCurve/Contraction.lean),
+to a scheme proper over an arbitrary affine base, as in the [Stacks Project, Lemma
+54.16.8](https://stacks.math.columbia.edu/tag/0C2M).
 -/
 
 public section
@@ -133,10 +135,11 @@ theorem exists_projective_morphism_with_exceptional_fiber_of_sections
     (hjpre.symm ▸ haffine j)
     (g.mem_preimage.mp (hjpre.symm ▸ hj))
 
-/-- Let `M = L(nE)` for `n > 0`, where sections of `L` cover the scheme by affine nonvanishing
-loci. If a section of `M` generates along `E` and sections of its ideal twist generate there, a
-finite linear system in `M` makes `E` the fibre over a closed point of a proper map to projective
-space. This map is over the base and is quasi-finite away from `E`. -/
+/-- Let $`M = L(nE)` for $`n > 0`, where sections of {lean}`L` cover the scheme by affine
+nonvanishing loci. If a section of {lean}`M` generates along {lean}`E` and sections of its ideal
+twist generate there, a finite linear system in {lean}`M` makes {lean}`E` the fibre over a closed
+point of a proper map to projective space. This map is over the base and is quasi-finite away from
+{lean}`E`. -/
 theorem exists_projective_morphism_with_exceptional_fiber_of_twist [IsIntegral X]
     (hE : E.IsExceptionalCurveOfFirstKind) (f : X ⟶ Spec (.of R)) [IsProper f]
     (L M : InvertibleSheaf X) {n : ℕ} (hn : 0 < n)

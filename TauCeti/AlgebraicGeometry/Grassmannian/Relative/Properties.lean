@@ -11,45 +11,50 @@ public import TauCeti.AlgebraicGeometry.Grassmannian.Relative.Basic
 public import TauCeti.AlgebraicGeometry.Modules.FinitePresentation.Basic
 public import TauCeti.AlgebraicGeometry.VectorBundle.Affine.Basic
 public import TauCeti.AlgebraicGeometry.VectorBundle.Stalk
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Global properties of the relative Grassmannian
 
-Let `E` be a quasi-coherent `𝒪_X`-module on a scheme `X` and `k` a natural number. Over each
-affine open `U` of `X`, the relative Grassmannian
-`AlgebraicGeometry.Scheme.Modules.grassmannian E k` is the Grassmannian `G(k, Γ(E, U))` over
-`Spec Γ(X, U)` (`AlgebraicGeometry.Scheme.Modules.isPullback_grassmannianι_fromSpec`). So a
-property of morphisms that is local on the target holds for its structure morphism to `X` exactly
-when it holds for the structure morphisms `G(k, Γ(E, U)) ⟶ Spec Γ(X, U)`
-(`AlgebraicGeometry.Scheme.Modules.grassmannianToBase_iff`). From the properties of the
+Let $`E` be a quasi-coherent $`\mathcal{O}_X`-module on a scheme $`X` and $`k` a natural number.
+Over each affine open $`U` of $`X`, the relative Grassmannian
+{name}`AlgebraicGeometry.Scheme.Modules.grassmannian` of $`E` and $`k` is the Grassmannian
+$`G(k, \Gamma(E, U))` over $`\operatorname{Spec} \Gamma(X, U)`
+({name}`AlgebraicGeometry.Scheme.Modules.isPullback_grassmannianι_fromSpec`). So a property of
+morphisms that is local on the target holds for its structure morphism to $`X` exactly when it holds
+for the structure morphisms $`G(k, \Gamma(E, U)) \longrightarrow \operatorname{Spec} \Gamma(X, U)`
+({forward}`AlgebraicGeometry.Scheme.Modules.grassmannianToBase_iff`). From the properties of the
 Grassmannian of a module this gives:
 
-* the relative Grassmannian is separated over `X`;
-* it is proper over `X` when `E` is of finite type, and locally of finite presentation when `E` is
-  of finite presentation;
-* `G(0, E) ⟶ X` is an isomorphism, and so is `G(n, E) ⟶ X` when the sections of `E` over the
-  affine opens are projective of constant rank `n`;
-* the relative Grassmannian is empty when the sections of `E` over the affine opens are flat of
-  rank less than `k`.
+* the relative Grassmannian is separated over $`X`;
+* it is proper over $`X` when $`E` is of finite type, and locally of finite presentation when $`E`
+  is of finite presentation;
+* $`G(0, E) \longrightarrow X` is an isomorphism, and so is $`G(n, E) \longrightarrow X` when the
+  sections of $`E` over the affine opens are projective of constant rank $`n`;
+* the relative Grassmannian is empty when the sections of $`E` over the affine opens are flat of
+  rank less than $`k`.
 
-For `E = 𝒪_X^n` these are the computations `G(0, 𝒪_X^n) = X`, `G(n, 𝒪_X^n) = X` and
-`G(k, 𝒪_X^n) = ∅` for `k > n`.
+For $`E = \mathcal{O}_X^n` these are the computations $`G(0, \mathcal{O}_X^n) = X`,
+$`G(n, \mathcal{O}_X^n) = X` and $`G(k, \mathcal{O}_X^n) = \emptyset` for $`k > n`.
 
 ## Main results
 
-* `AlgebraicGeometry.Scheme.Modules.grassmannianToBase_iff`: a property local on the target holds
-  for `G(k, E) ⟶ X` exactly when it holds over every affine open.
-* `AlgebraicGeometry.Scheme.Modules.isSeparated_grassmannianToBase`,
-  `AlgebraicGeometry.Scheme.Modules.isProper_grassmannianToBase`,
-  `AlgebraicGeometry.Scheme.Modules.locallyOfFinitePresentation_grassmannianToBase`: separatedness,
-  properness and local finite presentation.
-* `AlgebraicGeometry.Scheme.Modules.isIso_grassmannianToBase_zero`,
-  `AlgebraicGeometry.Scheme.Modules.isIso_grassmannianToBase_of_rankAtStalk_eq`,
-  `AlgebraicGeometry.Scheme.Modules.isEmpty_grassmannian_of_rankAtStalk_lt`: the extreme ranks.
+* {forward}`AlgebraicGeometry.Scheme.Modules.grassmannianToBase_iff`: a property local on the target
+  holds for $`G(k, E) \longrightarrow X` exactly when it holds over every affine open.
+* {forward}`AlgebraicGeometry.Scheme.Modules.isSeparated_grassmannianToBase`,
+  {forward}`AlgebraicGeometry.Scheme.Modules.isProper_grassmannianToBase`,
+  {forward}`AlgebraicGeometry.Scheme.Modules.locallyOfFinitePresentation_grassmannianToBase`:
+  separatedness, properness and local finite presentation.
+* {forward}`AlgebraicGeometry.Scheme.Modules.isIso_grassmannianToBase_zero`,
+  {forward}`AlgebraicGeometry.Scheme.Modules.isIso_grassmannianToBase_of_rankAtStalk_eq`,
+  {forward}`AlgebraicGeometry.Scheme.Modules.isEmpty_grassmannian_of_rankAtStalk_lt`: the extreme
+  ranks.
 
 ## References
 
-* A. Grothendieck, J. Dieudonné, *Éléments de géométrie algébrique I* (Springer, 1971), 9.7.
+* A. Grothendieck, J. Dieudonné, _Éléments de géométrie algébrique I_ (Springer, 1971), 9.7.
 -/
 
 public section
@@ -62,9 +67,10 @@ namespace AlgebraicGeometry.Scheme.Modules
 
 variable {X : Scheme.{u}} (E : X.Modules) [E.IsQuasicoherent] (k : ℕ)
 
-/-- **Locality on the base.** A property of morphisms local on the target holds for the structure
-morphism `G(k, E) ⟶ X` of the relative Grassmannian exactly when it holds for the structure
-morphisms `G(k, Γ(E, U)) ⟶ Spec Γ(X, U)` over the affine opens `U` of `X`. -/
+/-- *Locality on the base.* A property of morphisms local on the target holds for the structure
+morphism $`G(k, E) \longrightarrow X` of the relative Grassmannian exactly when it holds for the
+structure morphisms $`G(k, \Gamma(E, U)) \longrightarrow \operatorname{Spec} \Gamma(X, U)` over the
+affine opens $`U` of {lean}`X`. -/
 theorem grassmannianToBase_iff (P : MorphismProperty Scheme.{u}) [IsZariskiLocalAtTarget P] :
     P (grassmannianToBase E k) ↔
       ∀ U : X.affineOpens, P (Module.Grassmannian.toSpec Γ(X, U.val) Γ(E, U.val) k) := by
@@ -100,7 +106,7 @@ instance locallyOfFinitePresentation_grassmannianToBase [E.IsFinitePresentation]
     have := E.finitePresentation_sections_of_isAffineOpen U.val U.property
     inferInstance
 
-/-- The relative Grassmannian of rank-zero quotients is the base: `G(0, E) ⟶ X` is an
+/-- The relative Grassmannian of rank-zero quotients is the base: $`G(0, E) \longrightarrow X` is an
 isomorphism. -/
 instance isIso_grassmannianToBase_zero : IsIso (grassmannianToBase E 0) :=
   (grassmannianToBase_iff E 0 (MorphismProperty.isomorphisms _)).mpr fun _ ↦
@@ -109,7 +115,7 @@ instance isIso_grassmannianToBase_zero : IsIso (grassmannianToBase E 0) :=
 variable {E k}
 
 /-- If the sections of a sheaf of finite type over the affine opens are projective of constant
-rank `k`, the relative Grassmannian `G(k, E) ⟶ X` is an isomorphism. -/
+rank {lean}`k`, the relative Grassmannian $`G(k, E) \longrightarrow X` is an isomorphism. -/
 theorem isIso_grassmannianToBase_of_rankAtStalk_eq [E.IsFiniteType]
     (hE : ∀ U : X.affineOpens, Module.Projective Γ(X, U.val) Γ(E, U.val))
     (h : ∀ (U : X.affineOpens) p, Module.rankAtStalk (R := Γ(X, U.val)) Γ(E, U.val) p = k) :
@@ -122,7 +128,7 @@ theorem isIso_grassmannianToBase_of_rankAtStalk_eq [E.IsFiniteType]
         (Module.Grassmannian.isIso_toSpec_of_rankAtStalk_eq (h U))
 
 /-- If the sections of a sheaf of finite type over the affine opens are flat of rank less than
-`k`, the relative Grassmannian `G(k, E)` is empty. -/
+{lean}`k`, the relative Grassmannian $`G(k, E)` is empty. -/
 theorem isEmpty_grassmannian_of_rankAtStalk_lt [E.IsFiniteType]
     (hE : ∀ U : X.affineOpens, Module.Flat Γ(X, U.val) Γ(E, U.val))
     (h : ∀ (U : X.affineOpens) p, Module.rankAtStalk (R := Γ(X, U.val)) Γ(E, U.val) p < k) :

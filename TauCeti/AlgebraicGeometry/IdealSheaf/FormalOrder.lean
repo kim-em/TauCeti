@@ -7,16 +7,20 @@ module
 
 public import TauCeti.AlgebraicGeometry.IdealSheaf.Stalk
 public import TauCeti.RingTheory.AdicCompletion.IdealOrder
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Stalk order in formal coordinates
 
 In a chosen power-series chart of the completed local ring,
-`stalkOrder_eq_iInf_order_of_completion_equiv` computes the stalk order from the orders of all
-elements of the extended stalk ideal.
-On an affine neighbourhood, `stalkOrder_eq_iInf_order_of_span_of_completion_equiv` computes
-the same infimum from the expansions of any family of generators. For a nonempty finite family
-it is the minimum, not a sum; an empty family has order infinity.
+{forward (full := AlgebraicGeometry.Scheme.IdealSheafData.stalkOrder_eq_iInf_order_of_completion_equiv)}`stalkOrder_eq_iInf_order_of_completion_equiv`
+computes the stalk order from the orders of all elements of the extended stalk ideal. On an affine
+neighbourhood,
+{forward (full := AlgebraicGeometry.Scheme.IdealSheafData.stalkOrder_eq_iInf_order_of_span_of_completion_equiv)}`stalkOrder_eq_iInf_order_of_span_of_completion_equiv`
+computes the same infimum from the expansions of any family of generators. For a nonempty finite
+family it is the minimum, not a sum; an empty family has order infinity.
 
 The chart is an explicit ring equivalence. The field of coefficients may be the residue field
 of a non-rational point, and there is no characteristic-zero hypothesis in this comparison.
@@ -36,8 +40,8 @@ universe u
 
 variable {X : Scheme.{u}}
 
-/-- In a finite-variable formal chart `e` over a field, `I.stalkOrder x` is the infimum of
-`MvPowerSeries.order` over the full extended stalk ideal. -/
+/-- In a finite-variable formal chart {lean}`e` over a field, {lean}`I.stalkOrder x` is the infimum
+of {name}`MvPowerSeries.order` over the full extended stalk ideal. -/
 theorem stalkOrder_eq_iInf_order_of_completion_equiv
     {σ k : Type*} [Finite σ] [Field k] (I : X.IdealSheafData) (x : X)
     (e : AdicCompletion (maximalIdeal (X.presheaf.stalk x)) (X.presheaf.stalk x) ≃+*

@@ -6,6 +6,9 @@ Authors: The Tau Ceti contributors
 module
 
 public import TauCeti.AlgebraicGeometry.GroupScheme.Isogeny.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Base change of group-scheme isogenies
@@ -16,12 +19,12 @@ base change is the pullback functor on the over category, lifted to group object
 
 ## Main declarations
 
-* `TauCeti.GroupScheme.IsIsogeny.baseChange`: isogenies remain isogenies after arbitrary base
-  change.
+* {forward}`TauCeti.GroupScheme.IsIsogeny.baseChange`: isogenies remain isogenies after arbitrary
+  base change.
 
 ## References
 
-* J. S. Milne, *Algebraic Groups* (2017), §18.a.
+* J. S. Milne, _Algebraic Groups_ (2017), §18.a.
 -/
 
 -- The base-change argument follows `TauCeti.AlgebraicGeometry.AbelianVariety.IsIsogeny.baseChange`.

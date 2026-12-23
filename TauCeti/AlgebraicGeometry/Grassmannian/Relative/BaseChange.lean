@@ -8,30 +8,34 @@ module
 public import TauCeti.AlgebraicGeometry.Grassmannian.Congr
 public import TauCeti.AlgebraicGeometry.Grassmannian.Relative.Basic
 public import TauCeti.AlgebraicGeometry.Modules.Tilde.PullbackSections
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Grassmannians of modules pulled back from an affine base
 
-For a module `M` over `R` and a morphism `f : X ⟶ Spec R`, the relative Grassmannian of
-`f^* M~` is the base change to `X` of the Grassmannian of `M`. The comparison is obtained by
-gluing the base-change morphisms of the modules of sections over the affine opens of `X`.
-The construction uses `AlgebraicGeometry.Scheme.OpenCover.glueMorphismsOfLocallyDirected`, and the
-cartesian-square assertion follows from `IsBaseChange.isPullback_grassmannianSchemeHom` by
-`AlgebraicGeometry.Scheme.isPullback_of_openCover`.
+For a module $`M` over $`R` and a morphism $`f : X \longrightarrow \operatorname{Spec} R`, the
+relative Grassmannian of $`f^* \widetilde{M}` is the base change to $`X` of the Grassmannian of
+$`M`. The comparison is obtained by gluing the base-change morphisms of the modules of sections over
+the affine opens of $`X`. The construction uses
+{name}`AlgebraicGeometry.Scheme.OpenCover.glueMorphismsOfLocallyDirected`, and the cartesian-square
+assertion follows from {name}`IsBaseChange.isPullback_grassmannianSchemeHom` by
+{name}`AlgebraicGeometry.Scheme.isPullback_of_openCover`.
 
 These comparisons allow universal quotient families over an affine base to be transported to
 an arbitrary scheme over that base.
 
 ## Main results
 
-* `AlgebraicGeometry.Scheme.Hom.pullbackTildeGrassmannianHom`: the comparison morphism.
-* `AlgebraicGeometry.Scheme.Hom.grassmannianι_pullbackTildeGrassmannianHom`: its restriction to
-  each affine open is the base-change morphism for sections of `f^* M~`;
-  `AlgebraicGeometry.Scheme.Hom.grassmannianι_pullbackTildeGrassmannianHom_eq_comp_baseChangeHom`
-  writes it as the transport along `Γ(f^* M~, U) ≃ Γ(X, U) ⊗[R] M` followed by
-  `Module.Grassmannian.baseChangeHom`.
-* `AlgebraicGeometry.Scheme.Hom.isPullback_pullbackTildeGrassmannianHom`: the comparison and the
-  structure morphisms form a cartesian square, with no finiteness hypotheses on `M`.
+* {forward}`AlgebraicGeometry.Scheme.Hom.pullbackTildeGrassmannianHom`: the comparison morphism.
+* {forward}`AlgebraicGeometry.Scheme.Hom.grassmannianι_pullbackTildeGrassmannianHom`: its
+  restriction to each affine open is the base-change morphism for sections of $`f^* \widetilde{M}`;
+  {forward}`AlgebraicGeometry.Scheme.Hom.grassmannianι_pullbackTildeGrassmannianHom_eq_comp_baseChangeHom`
+  writes it as the transport along $`\Gamma(f^* \widetilde{M}, U) \simeq \Gamma(X, U) \otimes_{R} M`
+  followed by {name}`Module.Grassmannian.baseChangeHom`.
+* {forward}`AlgebraicGeometry.Scheme.Hom.isPullback_pullbackTildeGrassmannianHom`: the comparison
+  and the structure morphisms form a cartesian square, with no finiteness hypotheses on $`M`.
 
 ## References
 
@@ -49,7 +53,7 @@ namespace AlgebraicGeometry.Scheme.Hom
 variable {R : CommRingCat.{u}} {X : Scheme.{u}} (f : X ⟶ Spec R) (M : ModuleCat.{u} R)
   (k : ℕ)
 
-/-- The Grassmannian comparison over an affine open of `X`. -/
+/-- The Grassmannian comparison over an affine open of {lean}`X`. -/
 private noncomputable def pullbackTildeGrassmannianChartHom (U : X.affineOpens) :
     Modules.grassmannianChart ((Modules.pullback f).obj (tilde M)) k U ⟶ scheme R M k :=
   let := f.sectionsAlgebra U.val
@@ -86,7 +90,8 @@ private theorem grassmannianChartMap_pullbackTildeGrassmannianChartHom {U V : X.
   simpa only [LinearMap.comp_apply, LinearMap.restrictScalars_apply,
     Modules.sectionsRestrictionLinearMap_apply] using f.map_pullbackTildeSections M h m
 
-/-- The morphism `G(k, f^* M~) ⟶ G(k, M)` obtained by gluing base change of sections. -/
+/-- The morphism $`G(k, f^* \widetilde{M}) \longrightarrow G(k, M)` obtained by gluing base change
+of sections. -/
 noncomputable def pullbackTildeGrassmannianHom :
     Modules.grassmannian ((Modules.pullback f).obj (tilde M)) k ⟶ scheme R M k :=
   (Modules.grassmannianOpenCover _ k).glueMorphismsOfLocallyDirected
@@ -106,8 +111,9 @@ theorem grassmannianι_pullbackTildeGrassmannianHom (U : X.affineOpens) :
     (f.pullbackTildeGrassmannianChartHom M k)
     (fun h ↦ f.grassmannianChartMap_pullbackTildeGrassmannianChartHom M k (leOfHom h)) U
 
-/-- Over an affine open `U`, cancelling the base change `M → Γ(f^* M~, U)` is reading sections
-through `Γ(f^* M~, U) ≃ Γ(X, U) ⊗[R] M` and then cancelling the base change `m ↦ 1 ⊗ m`. -/
+/-- Over an affine open {lean}`U`, cancelling the base change $`M \to \Gamma(f^* \widetilde{M}, U)`
+is reading sections through $`\Gamma(f^* \widetilde{M}, U) \simeq \Gamma(X, U) \otimes_{R} M` and
+then cancelling the base change $`m \mapsto 1 \otimes m`. -/
 private theorem grassmannianEquiv_pullbackTildeSections (U : X.affineOpens) {A : Type u}
     [CommRing A] [Algebra Γ(X, U.val) A] [Algebra R A]
     (N : G(k, A ⊗[Γ(X, U.val)] Γ((Modules.pullback f).obj (tilde M), U.val); A)) :
@@ -140,9 +146,10 @@ private theorem grassmannianEquiv_pullbackTildeSections (U : X.affineOpens) {A :
       IsBaseChange.cancelBaseChange_tensorProduct_isBaseChange,
       AlgebraTensorModule.cancelBaseChange_tmul, one_smul, IsBaseChange.cancelBaseChange_tmul]
 
-/-- Over an affine open `U`, the global comparison is the transport along
-`Γ(f^* M~, U) ≃ Γ(X, U) ⊗[R] M` followed by the projection `G(k, Γ(X, U) ⊗[R] M) ⟶ G(k, M)` from
-the Grassmannian of the base change. -/
+/-- Over an affine open {lean}`U`, the global comparison is the transport along
+$`\Gamma(f^* \widetilde{M}, U) \simeq \Gamma(X, U) \otimes_{R} M` followed by the projection
+$`G(k, \Gamma(X, U) \otimes_{R} M) \longrightarrow G(k, M)` from the Grassmannian of the base
+change. -/
 theorem grassmannianι_pullbackTildeGrassmannianHom_eq_comp_baseChangeHom (U : X.affineOpens) :
     letI := f.sectionsAlgebra U.val
     Modules.grassmannianι ((Modules.pullback f).obj (tilde M)) k U ≫
@@ -161,7 +168,7 @@ theorem grassmannianι_pullbackTildeGrassmannianHom_eq_comp_baseChangeHom (U : X
     toSchemeHom_comp_schemeIsoOfLinearEquiv_hom_assoc, toSchemeHom_comp_baseChangeHom,
     grassmannianEquiv_pullbackTildeSections]
 
-/-- The Grassmannian comparison lies over `f`. -/
+/-- The Grassmannian comparison lies over {lean}`f`. -/
 @[reassoc (attr := simp)]
 theorem pullbackTildeGrassmannianHom_toSpec :
     f.pullbackTildeGrassmannianHom M k ≫ toSpec R M k =
@@ -175,8 +182,8 @@ theorem pullbackTildeGrassmannianHom_toSpec :
     Modules.grassmannianι_toBase_assoc, f.fromSpec_toSpec U.property]
   exact (f.isBaseChange_pullbackTildeSections M U.property).grassmannianSchemeHom_toSpec k
 
-/-- The relative Grassmannian of `f^* M~` is the base change of `G(k, M)` along `f`, for
-an arbitrary module `M` and an arbitrary scheme over `Spec R`. -/
+/-- The relative Grassmannian of $`f^* \widetilde{M}` is the base change of $`G(k, M)` along
+{lean}`f`, for an arbitrary module {lean}`M` and an arbitrary scheme over {lean}`Spec R`. -/
 theorem isPullback_pullbackTildeGrassmannianHom :
     IsPullback (Modules.grassmannianToBase ((Modules.pullback f).obj (tilde M)) k)
       (f.pullbackTildeGrassmannianHom M k) f (toSpec R M k) := by

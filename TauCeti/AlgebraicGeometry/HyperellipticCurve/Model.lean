@@ -16,64 +16,86 @@ import Mathlib.RingTheory.Polynomial.RationalRoot
 import Mathlib.RingTheory.Polynomial.UniqueFactorization
 import TauCeti.RingTheory.IntegralClosure.IsIntegral.Basic
 import TauCeti.RingTheory.Polynomial.Resultant.RootCoordinates
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Weierstrass models of hyperelliptic curves and their discriminant
 
-In every characteristic, a curve of genus `g` with a separable degree-two map to the projective
-line has a *Weierstrass model* `y² + h(x) y = f(x)` with `deg f ≤ 2g + 2` and `deg h ≤ g + 1`.
-This file defines the carrier `Model R g` of such equations over a commutative ring `R`, parallel
-to Mathlib's `WeierstrassCurve`, together with its base change, its *Weierstrass form*
-`4f + h²` (the right-hand side after completing the square), and its discriminant
-`Δ = 2^{-4(g+1)} · disc_{2g+2}(4f + h²)`, where `disc_n` is the discriminant of a binary form of
-degree `n` (`Polynomial.formDiscr`).
+In every characteristic, a curve of genus $`g` with a separable degree-two map to the projective
+line has a _Weierstrass model_ $`y^2 + h(x) y = f(x)` with $`\deg f \le 2g + 2` and
+$`\deg h \le g + 1`. This file defines the carrier
+{forward (full := TauCeti.HyperellipticCurve.Model)}`Model` of such equations of genus $`g` over a
+commutative ring $`R`, parallel to Mathlib's WeierstrassCurve, together with its base change,
+its _Weierstrass form_ $`4f + h^2` (the right-hand side after completing the square), and its
+discriminant $`\Delta = 2^{-4(g+1)} \cdot \operatorname{disc}_{2g+2}(4f + h^2)`, where
+$`\operatorname{disc}_n` is the discriminant of a binary form of degree $`n`
+({name}`Polynomial.formDiscr`).
 
-The division by `2^{4(g+1)}` is the point. The discriminant is defined as one integer polynomial
-`universalΔ g` in the coefficients `f₀, …, f_{2g+2}, h₀, …, h_{g+1}`, evaluated at the
-coefficients of a model, so that it is defined over every ring and commutes with every ring
-homomorphism. In characteristic `2` the Weierstrass form is `h²`, its discriminant vanishes, and
-`Δ` is still meaningful: for `y² + y = x³` it is `-27`, a unit modulo `2`. That
-`disc_{2g+2}(4f + h²)` is divisible by `2^{4(g+1)}` in `ℤ[f₀, …, h_{g+1}]` is the theorem
-`two_pow_mul_universalΔ`. This normalisation is Lockhart's in every genus and Liu's in genus `2`.
-For `h = 0` it is `Δ = 2^{4g} · disc_{2g+2}(f)` (`Model.Δ_of_h_eq_zero`).
+The division by $`2^{4(g+1)}` is the point. The discriminant is defined as one integer polynomial
+{forward_lean (ns := TauCeti.HyperellipticCurve.Model)}`universalΔ g` in the coefficients
+$`f_0, \ldots, f_{2g+2}, h_0, \ldots, h_{g+1}`, evaluated at the coefficients of a model, so that it
+is defined over every ring and commutes with every ring homomorphism. In characteristic $`2` the
+Weierstrass form is $`h^2`, its discriminant vanishes, and
+{forward (full := TauCeti.HyperellipticCurve.Model.Δ)}`Δ` is still meaningful: for $`y^2 + y = x^3`
+it is $`-27`, a unit modulo $`2`. That $`\operatorname{disc}_{2g+2}(4f + h^2)` is divisible by
+$`2^{4(g+1)}` in $`\mathbb{Z}[f_0, \ldots, h_{g+1}]` is the theorem
+{forward (full := TauCeti.HyperellipticCurve.two_pow_mul_universalΔ)}`two_pow_mul_universalΔ`. This
+normalisation is Lockhart's in every genus and Liu's in genus $`2`. For $`h = 0` it is
+$`\Delta = 2^{4g} \cdot \operatorname{disc}_{2g+2}(f)`
+({forward (full := TauCeti.HyperellipticCurve.Model.Δ_of_h_eq_zero)}`Model.Δ_of_h_eq_zero`).
 
 ## Main definitions
 
-* `TauCeti.HyperellipticCurve.Model R g`: a pair `(f, h)` of polynomials over `R` with
-  `natDegree f ≤ 2g + 2` and `natDegree h ≤ g + 1`.
-* `Model.map`, `Model.baseChange`: applying a ring homomorphism to the coefficients.
-* `Model.weierstrassForm`: the polynomial `4f + h²` of degree at most `2g + 2`.
-* `Model.universal g`: the model over `ℤ[f₀, …, f_{2g+2}, h₀, …, h_{g+1}]` whose coefficients
-  are the variables; every model is its image under a unique ring homomorphism
-  (`Model.map_universal_eq_iff`).
-* `universalΔ g`: the integer polynomial with `2^{4(g+1)} · universalΔ g = disc_{2g+2}(4f + h²)`.
-* `Model.Δ`: the discriminant of a model, `universalΔ g` evaluated at its coefficients.
+* {forward}`TauCeti.HyperellipticCurve.Model` (over $`R`, of genus $`g`): a pair $`(f, h)` of
+  polynomials over $`R` with $`\operatorname{natDegree}(f) \le 2g + 2` and
+  $`\operatorname{natDegree}(h) \le g + 1`.
+* {forward (full := TauCeti.HyperellipticCurve.Model.map)}`Model.map`,
+  {forward (full := TauCeti.HyperellipticCurve.Model.baseChange)}`Model.baseChange`: applying a ring
+  homomorphism to the coefficients.
+* {forward (full := TauCeti.HyperellipticCurve.Model.weierstrassForm)}`Model.weierstrassForm`: the
+  polynomial $`4f + h^2` of degree at most $`2g + 2`.
+* {forward_lean (ns := TauCeti.HyperellipticCurve.Model)}`Model.universal g`: the model over
+  $`\mathbb{Z}[f_0, \ldots, f_{2g+2}, h_0, \ldots, h_{g+1}]` whose coefficients are the variables;
+  every model is its image under a unique ring homomorphism
+  ({forward (full := TauCeti.HyperellipticCurve.Model.map_universal_eq_iff)}`Model.map_universal_eq_iff`).
+* {forward_lean (ns := TauCeti.HyperellipticCurve.Model)}`universalΔ g`: the integer polynomial with
+  $`2^{4(g+1)} \cdot \operatorname{universal}\Delta(g) = \operatorname{disc}_{2g+2}(4f + h^2)`.
+* {forward (full := TauCeti.HyperellipticCurve.Model.Δ)}`Model.Δ`: the discriminant of a model,
+  {forward_lean (ns := TauCeti.HyperellipticCurve.Model)}`universalΔ g` evaluated at its
+  coefficients.
 
 ## Main results
 
-* `two_pow_mul_universalΔ`: the integrality of the discriminant.
-* `Model.two_pow_mul_Δ`: `2^{4(g+1)} · Δ = disc_{2g+2}(4f + h²)` over every commutative ring.
-* `Model.map_Δ`: compatibility with ring homomorphisms.
-* `Model.Δ_of_h_eq_zero`: `Δ(f, 0) = 2^{4g} · disc_{2g+2}(f)`.
+* {forward (full := TauCeti.HyperellipticCurve.two_pow_mul_universalΔ)}`two_pow_mul_universalΔ`: the
+  integrality of the discriminant.
+* {forward (full := TauCeti.HyperellipticCurve.Model.two_pow_mul_Δ)}`Model.two_pow_mul_Δ`:
+  $`2^{4(g+1)} \cdot \Delta = \operatorname{disc}_{2g+2}(4f + h^2)` over every commutative ring.
+* {forward (full := TauCeti.HyperellipticCurve.Model.map_Δ)}`Model.map_Δ`: compatibility with ring
+  homomorphisms.
+* {forward (full := TauCeti.HyperellipticCurve.Model.Δ_of_h_eq_zero)}`Model.Δ_of_h_eq_zero`:
+  $`\Delta(f, 0) = 2^{4g} \cdot \operatorname{disc}_{2g+2}(f)`.
 
 ## Implementation notes
 
-It suffices to prove the integrality over the universal coefficient ring `A = ℤ[f₀, …, h_{g+1}]`,
-an integrally closed domain in which `2` is prime. Write `G = 4f + h²` and `n = 2g + 2`. Over an
-algebraic closure of the fraction field of `A`, the discriminant of `G` is, up to sign and powers
-of the leading coefficient `c` of `G`, the product of `G'(r)` over the roots `r` of `G`. At a root,
-`h(r)² = -4 f(r)`, so `θ = h(r) / 2` satisfies `θ² = -f(r)`; hence `cᵍ⁺¹ θ` is integral over
-`A`, and `G'(r) = 4 f'(r) + 2 h(r) h'(r) = 4 (f'(r) + θ h'(r))` is `4` times an element made
-integral by a power of `c`. The product over the `n` roots therefore exhibits
-`c^N · disc(G)` as `4ⁿ = 2^{4(g+1)}` times an element of `A`, since `A` is integrally closed.
-The leading coefficient `c = 4 f_n + h_{g+1}²` is not divisible by the prime `2`, so `2^{4(g+1)}`
-divides `disc(G)` itself.
+It suffices to prove the integrality over the universal coefficient ring
+$`A = \mathbb{Z}[f_0, \ldots, h_{g+1}]`, an integrally closed domain in which $`2` is prime. Write
+$`G = 4f + h^2` and $`n = 2g + 2`. Over an algebraic closure of the fraction field of $`A`, the
+discriminant of $`G` is, up to sign and powers of the leading coefficient $`c` of $`G`, the product
+of $`G'(r)` over the roots $`r` of $`G`. At a root, $`h(r)^2 = -4 f(r)`, so $`\theta = h(r) / 2`
+satisfies $`\theta^2 = -f(r)`; hence $`c^{g+1} \theta` is integral over $`A`, and
+$`G'(r) = 4 f'(r) + 2 h(r) h'(r) = 4 (f'(r) + \theta h'(r))` is $`4` times an element made integral
+by a power of $`c`. The product over the $`n` roots therefore exhibits
+$`c^N \cdot \operatorname{disc}(G)` as $`4^n = 2^{4(g+1)}` times an element of $`A`, since $`A` is
+integrally closed. The leading coefficient $`c = 4 f_n + h_{g+1}^2` is not divisible by the prime
+$`2`, so $`2^{4(g+1)}` divides $`\operatorname{disc}(G)` itself.
 
 ## References
 
-* P. Lockhart, *On the discriminant of a hyperelliptic curve*, Trans. Amer. Math. Soc. 342
+* P. Lockhart, _On the discriminant of a hyperelliptic curve_, Trans. Amer. Math. Soc. 342
   (1994).
-* Q. Liu, *Conducteur et discriminant minimal de courbes de genre 2*, Compositio Math. 94 (1994),
+* Q. Liu, _Conducteur et discriminant minimal de courbes de genre 2_, Compositio Math. 94 (1994),
   51–79, §1.2.
 -/
 
@@ -83,15 +105,19 @@ open Polynomial
 
 namespace TauCeti.HyperellipticCurve
 
-/-- A **Weierstrass model** `y² + h(x) y = f(x)` of a curve of genus `g` over a commutative ring
-`R`: a pair of polynomials with `natDegree f ≤ 2g + 2` and `natDegree h ≤ g + 1`. No condition on
-the actual degrees or on the discriminant `Model.Δ` is imposed. Mathlib's `WeierstrassCurve`
-corresponds to the genus-one models with `f` monic of degree `3` and `natDegree h ≤ 1`. -/
+/-- A *Weierstrass model* $`y^2 + h(x) y = f(x)` of a curve of genus {lean}`g` over a commutative
+ring {lean}`R`: a pair of polynomials with $`\operatorname{natDegree}(f) \le 2g + 2` and
+$`\operatorname{natDegree}(h) \le g + 1`. No condition on the actual degrees or on the discriminant
+{forward}`Model.Δ` is imposed. Mathlib's WeierstrassCurve corresponds to the genus-one models with
+{forward (full := TauCeti.HyperellipticCurve.Model.f)}`f` monic of degree $`3` and
+$`\operatorname{natDegree}(h) \le 1`. -/
 @[ext]
 structure Model (R : Type*) [CommRing R] (g : ℕ) where
-  /-- The right-hand side `f` of the equation `y² + h(x) y = f(x)`. -/
+  /-- The right-hand side {forward (full := TauCeti.HyperellipticCurve.Model.f)}`f` of the equation
+  $`y^2 + h(x) y = f(x)`. -/
   f : R[X]
-  /-- The cross term `h` of the equation `y² + h(x) y = f(x)`. -/
+  /-- The cross term {forward (full := TauCeti.HyperellipticCurve.Model.h)}`h` of the equation
+  $`y^2 + h(x) y = f(x)`. -/
   h : R[X]
   natDegree_f_le : f.natDegree ≤ 2 * g + 2
   natDegree_h_le : h.natDegree ≤ g + 1
@@ -102,7 +128,8 @@ variable {R S A : Type*} [CommRing R] [CommRing S] [CommRing A] {g : ℕ}
 
 /-! ### Base change -/
 
-/-- The model obtained by applying a ring homomorphism to the coefficients of `f` and `h`. -/
+/-- The model obtained by applying a ring homomorphism to the coefficients of {name}`f` and
+{name}`h`. -/
 noncomputable def map (W : Model R g) (φ : R →+* S) : Model S g where
   f := W.f.map φ
   h := W.h.map φ
@@ -125,16 +152,16 @@ theorem map_map (W : Model R g) (φ : R →+* S) (ψ : S →+* A) :
     (W.map φ).map ψ = W.map (ψ.comp φ) := by
   ext <;> simp [Polynomial.map_map]
 
-/-- The base change of a model to an `R`-algebra `A`. -/
+/-- The base change of a model to an {lean}`R`-algebra {lean}`A`. -/
 noncomputable abbrev baseChange (W : Model R g) (A : Type*) [CommRing A] [Algebra R A] :
     Model A g :=
   W.map (algebraMap R A)
 
 /-! ### The Weierstrass form -/
 
-/-- The **Weierstrass form** `4f + h²` of a model, of degree at most `2g + 2`. The substitution
-`w = 2y + h` turns `y² + hy = f` into `w² = 4f + h²`; away from characteristic `2` the roots of
-the Weierstrass form are the `x`-coordinates of the finite Weierstrass points. -/
+/-- The *Weierstrass form* $`4f + h^2` of a model, of degree at most $`2g + 2`. The substitution
+$`w = 2y + h` turns $`y^2 + hy = f` into $`w^2 = 4f + h^2`; away from characteristic $`2` the roots
+of the Weierstrass form are the $`x`-coordinates of the finite Weierstrass points. -/
 noncomputable def weierstrassForm (W : Model R g) : R[X] :=
   4 * W.f + W.h ^ 2
 
@@ -148,8 +175,8 @@ theorem natDegree_weierstrassForm_le (W : Model R g) :
   · exact natDegree_mul_le.trans (by simpa using W.natDegree_f_le)
   · exact natDegree_pow_le.trans (by linarith [W.natDegree_h_le])
 
-/-- The coefficient of `x ^ (2g + 2)` in the Weierstrass form `4f + h²` is
-`4 f_{2g+2} + h_{g+1}²`; it is the leading coefficient when nonzero. -/
+/-- The coefficient of $`x^{2g + 2}` in the Weierstrass form $`4f + h^2` is
+$`4 f_{2g+2} + h_{g+1}^2`; it is the leading coefficient when nonzero. -/
 theorem coeff_weierstrassForm_two_mul_add_two (W : Model R g) :
     W.weierstrassForm.coeff (2 * g + 2) = 4 * W.f.coeff (2 * g + 2) + W.h.coeff (g + 1) ^ 2 := by
   have hh := coeff_pow_of_natDegree_le (m := 2) W.natDegree_h_le
@@ -163,8 +190,8 @@ theorem map_weierstrassForm (W : Model R g) (φ : R →+* S) :
 
 /-! ### The universal model -/
 
-/-- The coefficients `f₀, …, f_{2g+2}, h₀, …, h_{g+1}` of a model, indexed by
-`Fin (2g + 3) ⊕ Fin (g + 2)` as the variables of the universal model. -/
+/-- The coefficients $`f_0, \ldots, f_{2g+2}, h_0, \ldots, h_{g+1}` of a model, indexed by
+{lean}`Fin (2 * g + 3) ⊕ Fin (g + 2)` as the variables of the universal model. -/
 def coeffs (W : Model R g) : Fin (2 * g + 3) ⊕ Fin (g + 2) → R :=
   Sum.elim (fun i ↦ W.f.coeff i) (fun j ↦ W.h.coeff j)
 
@@ -180,10 +207,11 @@ theorem coeffs_inr (W : Model R g) (j : Fin (g + 2)) : W.coeffs (.inr j) = W.h.c
 theorem map_coeffs (W : Model R g) (φ : R →+* S) : (W.map φ).coeffs = φ ∘ W.coeffs := by
   ext (i | j) <;> simp
 
-/-- The **universal model** of genus `g`, over `ℤ[f₀, …, f_{2g+2}, h₀, …, h_{g+1}]`, whose
-coefficients are the variables. Every model over a commutative ring is its image under the
-evaluation at its coefficients (`Model.map_universal`), and under no other ring homomorphism
-(`Model.map_universal_eq_iff`). -/
+/-- The *universal model* of genus {lean}`g`, over
+$`\mathbb{Z}[f_0, \ldots, f_{2g+2}, h_0, \ldots, h_{g+1}]`, whose coefficients are the variables.
+Every model over a commutative ring is its image under the evaluation at its coefficients
+({forward}`Model.map_universal`), and under no other ring homomorphism
+({forward}`Model.map_universal_eq_iff`). -/
 noncomputable def universal (g : ℕ) : Model (MvPolynomial (Fin (2 * g + 3) ⊕ Fin (g + 2)) ℤ) g where
   f := (universalPoly (2 * g + 2)).map (MvPolynomial.rename Sum.inl).toRingHom
   h := (universalPoly (g + 1)).map (MvPolynomial.rename Sum.inr).toRingHom
@@ -216,8 +244,8 @@ theorem map_universal (W : Model R g) :
     convert map_universalPoly_of_natDegree_le W.natDegree_h_le using 2
     exact MvPolynomial.ringHom_ext (by simp) (by simp)
 
-/-- **The universal property of the universal model.** A ring homomorphism specialises the
-universal model to `W` if and only if it is the evaluation at the coefficients of `W`. -/
+/-- *The universal property of the universal model.* A ring homomorphism specialises the universal
+model to {lean}`W` if and only if it is the evaluation at the coefficients of {lean}`W`. -/
 theorem map_universal_eq_iff {W : Model R g}
     {φ : MvPolynomial (Fin (2 * g + 3) ⊕ Fin (g + 2)) ℤ →+* R} :
     (universal g).map φ = W ↔ φ = MvPolynomial.aeval (R := ℤ) W.coeffs := by
@@ -230,9 +258,11 @@ theorem map_universal_eq_iff {W : Model R g}
 
 section Integrality
 
-/-- At a root `r` of `G = 4f + h²` in a field where `2 ≠ 0`, the value `G'(r) / 4` becomes integral
-after multiplication by `lc(G) ^ (2k + 1)`, when `natDegree f ≤ 2k + 2` and `natDegree h ≤ k + 1`.
-Indeed `G'(r) / 4 = f'(r) + θ h'(r)` with `θ = h(r) / 2`, and `θ² = -f(r)` because `G(r) = 0`. -/
+/-- At a root {lean}`r` of $`G = 4f + h^2` in a field where $`2 \ne 0`, the value $`G'(r) / 4`
+becomes integral after multiplication by $`lc(G)^{2k + 1}`, when
+$`\operatorname{natDegree}(f) \le 2k + 2` and {lean}`natDegree h ≤ k + 1`. Indeed
+$`G'(r) / 4 = f'(r) + \theta h'(r)` with $`\theta = h(r) / 2`, and $`\theta^2 = -f(r)` because
+$`G(r) = 0`. -/
 private theorem isIntegral_leadingCoeff_pow_mul_aeval_derivative_div_four {D L : Type*}
     [CommRing D] [Field L] [Algebra D L] (h2 : (2 : L) ≠ 0) {k : ℕ} {f h : D[X]}
     (hf : f.natDegree ≤ 2 * k + 2) (hh : h.natDegree ≤ k + 1) {r : L}
@@ -262,11 +292,12 @@ private theorem isIntegral_leadingCoeff_pow_mul_aeval_derivative_div_four {D L :
   field_simp
   ring
 
-/-- Over an algebraically closed field `L` containing `D`, with `G = 4f + h²` as in
-`two_pow_dvd_leadingCoeff_pow_mul_discr`, a power of `lc(G)` times `discr G` is `2 ^ (4(k + 1))`
-times an element of `L` integral over `D`. Up to sign and powers of `lc(G)`, `discr G` is the
-product of `G'` over the `2k + 2` roots of `G`, and each factor is `4` times an element made
-integral by `lc(G) ^ (2k + 1)`. -/
+/-- Over an algebraically closed field {lean}`L` containing {lean}`D`, with $`G = 4f + h^2` as in
+{forward}`TauCeti.HyperellipticCurve.Model.two_pow_dvd_leadingCoeff_pow_mul_discr`, a power of
+$`\operatorname{lc}(G)` times $`\operatorname{discr}(G)` is $`2^{4(k + 1)}` times an element of
+{lean}`L` integral over {lean}`D`. Up to sign and powers of $`\operatorname{lc}(G)`,
+$`\operatorname{discr}(G)` is the product of $`G'` over the $`2k + 2` roots of $`G`, and each factor
+is $`4` times an element made integral by $`lc(G)^{2k + 1}`. -/
 private theorem exists_isIntegral_algebraMap_leadingCoeff_pow_mul_discr {D L : Type*}
     [CommRing D] [Field L] [IsAlgClosed L] [Algebra D L]
     (hinj : Function.Injective (algebraMap D L)) (h2 : (2 : D) ≠ 0) {k : ℕ} {f h : D[X]}
@@ -319,10 +350,10 @@ private theorem exists_isIntegral_algebraMap_leadingCoeff_pow_mul_discr {D L : T
     (s * c ^ (2 * k + 1)) * hPQ -
     (c * c ^ ((2 * k + 2) * (2 * k + 1)) * algebraMap D L G.discr) * hs
 
-/-- **The integrality of the discriminant, up to the leading coefficient.** Over an integrally
-closed domain in which `2 ≠ 0`, let `G = 4f + h²` with `natDegree f ≤ 2k + 2`,
-`natDegree h ≤ k + 1` and `natDegree G = 2k + 2`. Then `2 ^ (4(k + 1))` divides a power of the
-leading coefficient of `G` times `discr G`. -/
+/-- *The integrality of the discriminant, up to the leading coefficient.* Over an integrally closed
+domain in which $`2 \ne 0`, let $`G = 4f + h^2` with $`\operatorname{natDegree}(f) \le 2k + 2`,
+{lean}`natDegree h ≤ k + 1` and $`\operatorname{natDegree}(G) = 2k + 2`. Then $`2^{4(k + 1)}`
+divides a power of the leading coefficient of $`G` times $`\operatorname{discr}(G)`. -/
 private theorem two_pow_dvd_leadingCoeff_pow_mul_discr {D : Type*} [CommRing D] [IsDomain D]
     [IsIntegrallyClosed D] (h2 : (2 : D) ≠ 0) {k : ℕ} {f h : D[X]}
     (hf : f.natDegree ≤ 2 * k + 2) (hh : h.natDegree ≤ k + 1)
@@ -340,7 +371,7 @@ private theorem two_pow_dvd_leadingCoeff_pow_mul_discr {D : Type*} [CommRing D] 
   rwa [hkey, ← map_ofNat (algebraMap D L) 2, ← map_pow,
     mul_div_cancel_left₀ _ ((map_ne_zero_iff _ hinj).mpr (pow_ne_zero _ h2))]
 
-/-- The leading coefficient of the universal Weierstrass form is not divisible by `2`: modulo `2`
+/-- The leading coefficient of the universal Weierstrass form is not divisible by $`2`: modulo $`2`
 it is the square of a variable. -/
 private theorem not_two_dvd_coeff_weierstrassForm_universal (g : ℕ) :
     ¬ 2 ∣ (universal g).weierstrassForm.coeff (2 * g + 2) := by
@@ -375,18 +406,19 @@ end Model
 
 /-! ### The discriminant -/
 
-/-- The **universal discriminant** of a genus-`g` model: the integer polynomial in
-`f₀, …, f_{2g+2}, h₀, …, h_{g+1}` obtained by dividing every coefficient of
-`disc_{2g+2}(4f + h²)` by `2 ^ (4(g + 1))`. The division is exact (`two_pow_mul_universalΔ`),
-and `universalΔ g` is the unique polynomial with this property (`eq_universalΔ_iff`). -/
+/-- The *universal discriminant* of a genus-{lean}`g` model: the integer polynomial in
+$`f_0, \ldots, f_{2g+2}, h_0, \ldots, h_{g+1}` obtained by dividing every coefficient of
+$`\operatorname{disc}_{2g+2}(4f + h^2)` by $`2^{4(g + 1)}`. The division is exact
+({forward}`two_pow_mul_universalΔ`), and {lean}`universalΔ g` is the unique polynomial with this
+property ({forward}`eq_universalΔ_iff`). -/
 noncomputable def universalΔ (g : ℕ) : MvPolynomial (Fin (2 * g + 3) ⊕ Fin (g + 2)) ℤ :=
   ∑ μ ∈ ((Model.universal g).weierstrassForm.formDiscr (2 * g + 2)).support,
     MvPolynomial.monomial μ
       (((Model.universal g).weierstrassForm.formDiscr (2 * g + 2)).coeff μ / 2 ^ (4 * (g + 1)))
 
-/-- **The integrality of the discriminant of a hyperelliptic Weierstrass model.** The binary-form
-discriminant `disc_{2g+2}(4f + h²)` of the universal model is `2 ^ (4(g + 1))` times the integer
-polynomial `universalΔ g`. -/
+/-- *The integrality of the discriminant of a hyperelliptic Weierstrass model.* The binary-form
+discriminant $`\operatorname{disc}_{2g+2}(4f + h^2)` of the universal model is $`2^{4(g + 1)}` times
+the integer polynomial {lean}`universalΔ g`. -/
 theorem two_pow_mul_universalΔ (g : ℕ) :
     2 ^ (4 * (g + 1)) * universalΔ g =
       (Model.universal g).weierstrassForm.formDiscr (2 * g + 2) := by
@@ -400,8 +432,8 @@ theorem two_pow_mul_universalΔ (g : ℕ) :
   rw [← map_ofNat MvPolynomial.C 2, ← map_pow, MvPolynomial.C_mul_monomial,
     Int.mul_ediv_cancel' (hdvd μ)]
 
-/-- `universalΔ g` is the only polynomial whose product with `2 ^ (4(g + 1))` is the binary-form
-discriminant of the universal Weierstrass form. -/
+/-- {lean}`universalΔ g` is the only polynomial whose product with $`2^{4(g + 1)}` is the
+binary-form discriminant of the universal Weierstrass form. -/
 theorem eq_universalΔ_iff {P : MvPolynomial (Fin (2 * g + 3) ⊕ Fin (g + 2)) ℤ} :
     P = universalΔ g ↔
       2 ^ (4 * (g + 1)) * P = (Model.universal g).weierstrassForm.formDiscr (2 * g + 2) := by
@@ -412,10 +444,11 @@ namespace Model
 
 variable {R S : Type*} [CommRing R] [CommRing S] {g : ℕ}
 
-/-- The **discriminant** of a model `y² + h(x) y = f(x)`: the universal discriminant
-`universalΔ g` evaluated at the coefficients of `f` and `h`. It satisfies
-`2 ^ (4(g + 1)) · Δ = disc_{2g+2}(4f + h²)` (`Model.two_pow_mul_Δ`), which determines it when
-`2` is not a zero divisor, and it is defined in every characteristic. -/
+/-- The *discriminant* of a model $`y^2 + h(x) y = f(x)`: the universal discriminant
+{lean}`universalΔ g` evaluated at the coefficients of {name}`f` and {name}`h`. It satisfies
+$`2^{4(g + 1)} \cdot \Delta = \operatorname{disc}_{2g+2}(4f + h^2)`
+({forward}`Model.two_pow_mul_Δ`), which determines it when $`2` is not a zero divisor, and it is
+defined in every characteristic. -/
 noncomputable def Δ (W : Model R g) : R :=
   MvPolynomial.aeval W.coeffs (universalΔ g)
 
@@ -435,7 +468,7 @@ theorem map_Δ (W : Model R g) (φ : R →+* S) : (W.map φ).Δ = φ W.Δ := by
   rw [Δ_def, Δ_def, map_coeffs]
   exact (MvPolynomial.comp_aeval_apply _ φ.toIntAlgHom _).symm
 
-/-- The discriminant of a model is `2 ^ (-4(g + 1))` times the binary-form discriminant of its
+/-- The discriminant of a model is $`2^{-4(g + 1)}` times the binary-form discriminant of its
 Weierstrass form, in the division-free form valid over every commutative ring. -/
 theorem two_pow_mul_Δ (W : Model R g) :
     2 ^ (4 * (g + 1)) * W.Δ = W.weierstrassForm.formDiscr (2 * g + 2) := by
@@ -445,8 +478,8 @@ theorem two_pow_mul_Δ (W : Model R g) :
   conv_rhs => rw [← W.map_universal]
   rw [map_weierstrassForm, formDiscr_map, RingHom.coe_coe]
 
-/-- **The discriminant of `y² = f(x)`** is `2 ^ (4g)` times the binary-form discriminant of `f` of
-degree `2g + 2`. -/
+/-- *The discriminant of $`y^2 = f(x)`* is $`2^{4g}` times the binary-form discriminant of {name}`f`
+of degree $`2g + 2`. -/
 theorem Δ_of_h_eq_zero {W : Model R g} (hW : W.h = 0) :
     W.Δ = 2 ^ (4 * g) * W.f.formDiscr (2 * g + 2) := by
   -- The model `y² = Σ aᵢ xⁱ` over the domain `ℤ[a₀, …, a_{2g+2}]`, where `2` may be cancelled.
@@ -483,7 +516,7 @@ example : (⟨X ^ 3 - X, 0, by compute_degree!, by simp⟩ : Model ℤ 1).Δ = 6
     discr_of_degree_eq_three h3']
   norm_num [coeff_X, coeff_X_pow]
 
-/-- The genus-one model `y² + y = x³` has discriminant `-27`. -/
+/-- The genus-one model $`y^2 + y = x^3` has discriminant $`-27`. -/
 private theorem Δ_X_pow_three_one :
     (⟨X ^ 3, 1, by compute_degree!, by simp⟩ : Model ℤ 1).Δ = -27 := by
   have h := two_pow_mul_Δ (⟨X ^ 3, 1, by compute_degree!, by simp⟩ : Model ℤ 1)
@@ -502,8 +535,8 @@ example : ((⟨X ^ 3, 1, by compute_degree!, by simp⟩ : Model ℤ 1).map
   rw [map_Δ, Δ_X_pow_three_one]
   decide
 
-/-- The genus-two model `y² + y = x⁵` has discriminant `3125 = 5⁵`. Its Weierstrass form
-`4x⁵ + 1` has degree `5`, so as a binary sextic it has a simple root at infinity. -/
+/-- The genus-two model $`y^2 + y = x^5` has discriminant $`3125 = 5^5`. Its Weierstrass form
+$`4x^5 + 1` has degree $`5`, so as a binary sextic it has a simple root at infinity. -/
 private theorem Δ_X_pow_five_one :
     (⟨X ^ 5, 1, by compute_degree!, by simp⟩ : Model ℤ 2).Δ = 3125 := by
   have h := two_pow_mul_Δ (⟨X ^ 5, 1, by compute_degree!, by simp⟩ : Model ℤ 2)

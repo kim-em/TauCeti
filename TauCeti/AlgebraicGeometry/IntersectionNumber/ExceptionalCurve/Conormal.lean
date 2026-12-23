@@ -12,41 +12,50 @@ import TauCeti.AlgebraicGeometry.EffectiveCartierDivisor.TensorProduct
 import TauCeti.AlgebraicGeometry.Modules.Pullback.Sections
 import TauCeti.AlgebraicGeometry.Modules.Tensor.Sections
 import TauCeti.AlgebraicGeometry.ProjectiveSpectrum.TwistingSheaf.GlobalSections
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Products of conormal sections of an exceptional curve
 
-Let `E ⊆ X` be an exceptional curve of the first kind, cut out by the ideal sheaf `I`, and write
-`ι : E ⟶ X` for its inclusion. The restrictions `ι^* Iⁿ` of the powers of `I` are the powers
-`𝒞ⁿ` of the conormal bundle `𝒞 = ι^* I` of `E`, and since `𝒞` is the twisting sheaf `𝒪(1)` on
-`E ≅ ℙ¹_κ`, the conormal power `𝒞ⁿ` is `𝒪(n)`. Global sections of `𝒪(n)` are the forms of
-degree `n` in two variables, and every form of degree `m + n` is a sum of products of forms of
-degrees `m` and `n`. Hence the multiplication
+Let $`E \subseteq X` be an exceptional curve of the first kind, cut out by the ideal sheaf $`I`, and
+write $`\iota : E \longrightarrow X` for its inclusion. The restrictions $`\iota^* I^n` of the
+powers of $`I` are the powers $`\mathcal{C}^n` of the conormal bundle $`\mathcal{C} = \iota^* I` of
+$`E`, and since $`\mathcal{C}` is the twisting sheaf $`\mathcal{O}(1)` on
+$`E \cong \mathbb{P}^1_{\kappa}`, the conormal power $`\mathcal{C}^n` is $`\mathcal{O}(n)`. Global
+sections of $`\mathcal{O}(n)` are the forms of degree $`n` in two variables, and every form of
+degree $`m + n` is a sum of products of forms of degrees $`m` and $`n`. Hence the multiplication
 
-  `Γ(E, ι^* Iᵐ) ⊗ Γ(E, ι^* Iⁿ) → Γ(E, ι^* Iᵐ⁺ⁿ)`,
+  $`\Gamma(E, \iota^* I^m) \otimes \Gamma(E, \iota^* I^n) \to \Gamma(E, \iota^* I^{m+n})`,
 
-restricting the multiplication `Iᵐ ⊗ Iⁿ ⟶ Iᵐ⁺ⁿ` of local functions to `E`, is surjective: the
-graded ring `⨁ₙ Γ(E, 𝒞ⁿ)` is generated in degree one.
+restricting the multiplication $`I^m \otimes I^n \longrightarrow I^{m+n}` of local functions to
+$`E`, is surjective: the graded ring $`\bigoplus_n \Gamma(E, \mathcal{C}^n)` is generated in degree
+one.
 
 This is the multiplicative input to the computation of the ring of functions on the formal
-neighbourhood of `E` in Castelnuovo's contraction theorem: there the functions are filtered by
-their order of vanishing along `E`, the graded pieces of this filtration are computed by the
-`Γ(E, 𝒞ⁿ)`, and their generation in degree one is what makes the completed local ring at the
-contracted point a power series ring in two variables.
+neighbourhood of $`E` in Castelnuovo's contraction theorem: there the functions are filtered by
+their order of vanishing along $`E`, the graded pieces of this filtration are computed by the
+$`\Gamma(E, \mathcal{C}^n)`, and their generation in degree one is what makes the completed local
+ring at the contracted point a power series ring in two variables.
 
 ## Main results
 
-* `IsExceptionalCurveOfFirstKind.surjective_sectionsFunctor_μ_pullback_pow`: the tensor map
-  `Γ(E, ι^* Iᵐ) ⊗ Γ(E, ι^* Iⁿ) → Γ(E, ι^* Iᵐ ⊗ ι^* Iⁿ)` of sections is surjective.
-* `IsExceptionalCurveOfFirstKind.surjective_sectionsFunctor_μ_comp_map_pullback_reesMul`: the
-  multiplication `Γ(E, ι^* Iᵐ) ⊗ Γ(E, ι^* Iⁿ) → Γ(E, ι^* Iᵐ⁺ⁿ)` is surjective.
+* {forward (full := AlgebraicGeometry.Scheme.IdealSheafData.IsExceptionalCurveOfFirstKind.surjective_sectionsFunctor_μ_pullback_pow)}`IsExceptionalCurveOfFirstKind.surjective_sectionsFunctor_μ_pullback_pow`:
+  the tensor map
+  $`\Gamma(E, \iota^* I^m) \otimes \Gamma(E, \iota^* I^n) \to \Gamma(E, \iota^* I^m \otimes \iota^* I^n)`
+  of sections is surjective.
+* {forward (full := AlgebraicGeometry.Scheme.IdealSheafData.IsExceptionalCurveOfFirstKind.surjective_sectionsFunctor_μ_comp_map_pullback_reesMul)}`IsExceptionalCurveOfFirstKind.surjective_sectionsFunctor_μ_comp_map_pullback_reesMul`:
+  the multiplication
+  $`\Gamma(E, \iota^* I^m) \otimes \Gamma(E, \iota^* I^n) \to \Gamma(E, \iota^* I^{m+n})` is
+  surjective.
 
 ## References
 
-* [The Stacks Project, Lemma 54.16.3 (0C2K)](https://stacks.math.columbia.edu/tag/0C2K), whose
-  proof uses that `⨁ₙ Γ(E, 𝒞ⁿ)` is the polynomial ring `κ[T₀, T₁]`.
+* [The Stacks Project, Lemma 54.16.3 (0C2K)](https://stacks.math.columbia.edu/tag/0C2K), whose proof
+  uses that $`\bigoplus_n \Gamma(E, \mathcal{C}^n)` is the polynomial ring $`\kappa[T_0, T_1]`.
 * Adapted from [QPainleve](https://github.com/q-painleve-lean/QPainleve) (Apache-2.0),
-  `QPainleve/AlgebraicGeometry/IntersectionNumber/ExceptionalCurve/Conormal.lean`.
+  [QPainleve/AlgebraicGeometry/IntersectionNumber/ExceptionalCurve/Conormal.lean](https://github.com/q-painleve-lean/QPainleve/blob/main/QPainleve/AlgebraicGeometry/IntersectionNumber/ExceptionalCurve/Conormal.lean).
 -/
 
 public section
@@ -65,10 +74,11 @@ namespace IsExceptionalCurveOfFirstKind
 variable (hE : I.IsExceptionalCurveOfFirstKind)
 include hE
 
-/-- **Conormal sections of an exceptional curve generate under products.** For an exceptional
-curve of the first kind `E`, cut out by `I`, with inclusion `ι : E ⟶ X`, every global section of
-`ι^* Iᵐ ⊗ ι^* Iⁿ` is a sum of tensor products of global sections of the conormal powers
-`ι^* Iᵐ` and `ι^* Iⁿ`, which are `𝒪(m)` and `𝒪(n)` on `E ≅ ℙ¹_κ`. -/
+/-- *Conormal sections of an exceptional curve generate under products.* For an exceptional curve of
+the first kind $`E`, cut out by {lean}`I`, with inclusion $`\iota : E \longrightarrow X`, every
+global section of $`\iota^* I^m \otimes \iota^* I^n` is a sum of tensor products of global sections
+of the conormal powers $`\iota^* I^m` and $`\iota^* I^n`, which are $`\mathcal{O}(m)` and
+$`\mathcal{O}(n)` on $`E \cong \mathbb{P}^1_{\kappa}`. -/
 theorem surjective_sectionsFunctor_μ_pullback_pow (m n : ℕ) :
     Function.Surjective (μ (sectionsFunctor ⊤) ((pullback I.subschemeι).obj (I ^ m).sheaf)
       ((pullback I.subschemeι).obj (I ^ n).sheaf)) := by
@@ -80,11 +90,13 @@ theorem surjective_sectionsFunctor_μ_pullback_pow (m n : ℕ) :
   exact (surjective_sectionsFunctor_μ_iff_of_iso hm hn).mpr
     (SymmetricAlgebra.surjective_sectionsFunctor_μ_twistingSheaf m n (Pi.basisFun κ (Fin 2)))
 
-/-- **Multiplication of conormal sections of an exceptional curve is surjective.** For an
-exceptional curve of the first kind `E`, cut out by `I`, with inclusion `ι : E ⟶ X`, the
-multiplication `Γ(E, ι^* Iᵐ) ⊗ Γ(E, ι^* Iⁿ) → Γ(E, ι^* Iᵐ⁺ⁿ)`, the restriction to `E` of the
-multiplication `Iᵐ ⊗ Iⁿ ⟶ Iᵐ⁺ⁿ` of local functions, is surjective. Equivalently, the graded ring
-`⨁ₙ Γ(E, ι^* Iⁿ)` of the conormal powers is generated by its degree-one part. -/
+/-- *Multiplication of conormal sections of an exceptional curve is surjective.* For an exceptional
+curve of the first kind $`E`, cut out by {lean}`I`, with inclusion $`\iota : E \longrightarrow X`,
+the multiplication
+$`\Gamma(E, \iota^* I^m) \otimes \Gamma(E, \iota^* I^n) \to \Gamma(E, \iota^* I^{m+n})`, the
+restriction to $`E` of the multiplication $`I^m \otimes I^n \longrightarrow I^{m+n}` of local
+functions, is surjective. Equivalently, the graded ring $`\bigoplus_n \Gamma(E, \iota^* I^n)` of the
+conormal powers is generated by its degree-one part. -/
 theorem surjective_sectionsFunctor_μ_comp_map_pullback_reesMul (m n : ℕ) :
     Function.Surjective
       (μ (sectionsFunctor ⊤) ((pullback I.subschemeι).obj (I ^ m).sheaf)

@@ -7,6 +7,8 @@ module
 
 public import TauCeti.AlgebraicGeometry.GroupAction.Orbit.Scheme
 
+set_option doc.verso true
+
 /-!
 # Functoriality of locally closed orbit schemes
 
@@ -18,12 +20,13 @@ gives a canonical isomorphism over the ambient scheme, with right translation on
 orbit parametrization. The construction retains the scheme structures
 supplied by the orbit morphisms, including nilpotents; no reducedness or smoothness is needed.
 
-The construction uses `SchemeAction.orbitScheme` and
-`Scheme.Hom.existsUnique_lift_of_surjective_of_isSchemeTheoreticallyDominant`.
+The construction uses {name (full := TauCeti.SchemeAction.orbitScheme)}`SchemeAction.orbitScheme`
+and
+{name (full := AlgebraicGeometry.Scheme.Hom.existsUnique_lift_of_surjective_of_isSchemeTheoreticallyDominant)}`Scheme.Hom.existsUnique_lift_of_surjective_of_isSchemeTheoreticallyDominant`.
 
 ## References
 
-* J. S. Milne, *Algebraic Groups* (2017), §§7.c–7.f.
+* J. S. Milne, _Algebraic Groups_ (2017), §§7.c–7.f.
 -/
 
 public noncomputable section

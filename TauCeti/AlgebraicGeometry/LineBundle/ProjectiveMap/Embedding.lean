@@ -8,6 +8,9 @@ module
 public import TauCeti.AlgebraicGeometry.LineBundle.ProjectiveMap.Immersion
 public import TauCeti.AlgebraicGeometry.LineBundle.ProjectiveMap.AffineGenerators
 public import TauCeti.AlgebraicGeometry.LineBundle.Power
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Projective immersions from affine nonvanishing covers
@@ -18,14 +21,15 @@ For a proper scheme, an arbitrary affine nonvanishing cover proves projectivity.
 
 ## Main results
 
-* `exists_isImmersion_of_isAffineOpen`: a finite affine nonvanishing cover produces an immersion
-  into polynomial projective space using sections of one positive tensor power.
-* `isProjectiveOver_of_isAffineOpen`: a proper scheme with an arbitrary affine nonvanishing cover
-  is projective over its base ring.
+* {forward (full := TauCeti.AlgebraicGeometry.InvertibleSheaf.exists_isImmersion_of_isAffineOpen)}`exists_isImmersion_of_isAffineOpen`:
+  a finite affine nonvanishing cover produces an immersion into polynomial projective space using
+  sections of one positive tensor power.
+* {forward (full := TauCeti.AlgebraicGeometry.InvertibleSheaf.isProjectiveOver_of_isAffineOpen)}`isProjectiveOver_of_isAffineOpen`:
+  a proper scheme with an arbitrary affine nonvanishing cover is projective over its base ring.
 
 ## References
 
-* R. Hartshorne, *Algebraic Geometry*, Chapter II, Proposition 7.2 and the proof of
+* R. Hartshorne, _Algebraic Geometry_, Chapter II, Proposition 7.2 and the proof of
   Proposition 7.6.
 -/
 
@@ -116,9 +120,10 @@ theorem exists_isImmersion_of_tensorPow_extensions
         exact ha i) hsurj
   exact ⟨hu, inferInstance⟩
 
-/-- A finite affine nonvanishing cover gives a positive degree and global sections augmenting
-the powered original sections whose projective map is an immersion. Its twisting-sheaf pullback
-recovers that tensor power by `projectiveMapPullbackTwistingSheafIso`. -/
+/-- A finite affine nonvanishing cover gives a positive degree and global sections augmenting the
+powered original sections whose projective map is an immersion. Its twisting-sheaf pullback recovers
+that tensor power by
+{forward}`TauCeti.AlgebraicGeometry.InvertibleSheaf.projectiveMapPullbackTwistingSheafIso`. -/
 theorem exists_isImmersion_of_isAffineOpen
     [LocallyOfFiniteType (X.toSpecΓ ≫ Spec.map (CommRingCat.ofHom c))]
     (ha : ∀ i, IsAffineOpen (L.obj.nonvanishingLocus (s i)))

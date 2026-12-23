@@ -9,22 +9,25 @@ public import TauCeti.AlgebraicGeometry.IntersectionNumber.ExceptionalCurve.Cono
 public import TauCeti.AlgebraicGeometry.IdealSheaf.QuotientSequence
 import TauCeti.AlgebraicGeometry.Modules.Tensor.Sections
 import TauCeti.AlgebraicGeometry.IdealSheaf.Power
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Products in the vanishing filtration of an exceptional curve
 
-Let `I` be the ideal sheaf of an exceptional curve of the first kind, and let `Jₙ = Γ(X, Iⁿ)`
-be the ideal of global functions vanishing to order at least `n` along the curve. If sections
-lift from the conormal powers in degrees `m` and `n`, then `Jₘ Jₙ + Jₘ₊ₙ₊₁ = Jₘ₊ₙ`.
-In particular, when sections of the conormal bundle lift, `J₁ⁿ` generates the
-image of `Jₙ` on each finite thickening. This is the multiplication step in identifying
-the filtration of a contracted exceptional curve with the powers of the maximal ideal.
+Let $`I` be the ideal sheaf of an exceptional curve of the first kind, and let
+$`J_n = \Gamma(X, I^n)` be the ideal of global functions vanishing to order at least $`n` along the
+curve. If sections lift from the conormal powers in degrees $`m` and $`n`, then
+$`J_m J_n + J_{m+n+1} = J_{m+n}`. In particular, when sections of the conormal bundle lift, $`J_1^n`
+generates the image of $`J_n` on each finite thickening. This is the multiplication step in
+identifying the filtration of a contracted exceptional curve with the powers of the maximal ideal.
 
 The multiplication argument is adapted from
 [QPainleve](https://github.com/q-painleve-lean/QPainleve/blob/fbf24d0498f093cb364f38006b99a5182db89c71/QPainleve/AlgebraicGeometry/IntersectionNumber/ExceptionalCurve/GradedSections.lean)
-(Apache-2.0). See [Stacks Project, Lemma 54.16.3](https://stacks.math.columbia.edu/tag/0C2K)
-and, for the identification with powers of the maximal ideal,
-[Stacks Project, Lemma 54.16.4](https://stacks.math.columbia.edu/tag/0C2L).
+(Apache-2.0). See [Stacks Project, Lemma 54.16.3](https://stacks.math.columbia.edu/tag/0C2K) and,
+for the identification with powers of the maximal ideal, [Stacks Project, Lemma
+54.16.4](https://stacks.math.columbia.edu/tag/0C2L).
 -/
 
 public section
@@ -86,9 +89,10 @@ private lemma exists_section_of_conormalMul {m n : ℕ}
 variable (hE : I.IsExceptionalCurveOfFirstKind)
 include hE
 
-/-- Products of global functions vanishing to orders `m` and `n` on an exceptional curve
-of the first kind generate `Γ(X, I^(m+n))` modulo `Γ(X, I^(m+n+1))`, provided that conormal
-sections in degrees `m` and `n` lift to global sections of the respective ideal powers. -/
+/-- Products of global functions vanishing to orders {lean}`m` and {lean}`n` on an exceptional curve
+of the first kind generate $`\Gamma(X, I^{m+n})` modulo $`\Gamma(X, I^{m+n+1})`, provided that
+conormal sections in degrees {lean}`m` and {lean}`n` lift to global sections of the respective ideal
+powers. -/
 theorem sections_mul_sup_sections_pow_succ (m n : ℕ)
     (hm : Function.Surjective (I.subschemeι.pullbackSections (I ^ m).sheaf ⊤))
     (hn : Function.Surjective (I.subschemeι.pullbackSections (I ^ n).sheaf ⊤)) :
@@ -123,8 +127,8 @@ theorem surjective_pullbackSections_pow_succ
     obtain ⟨t, _, he⟩ := exists_section_of_conormalMul ih h₁ w
     exact ⟨t, he.trans hw⟩
 
-/-- The one-step case `k = j + 1` of `sections_pow_sup_sections_pow`, from which the general
-case follows by induction on `k`. -/
+/-- The one-step case $`k = j + 1` of {forward}`sections_pow_sup_sections_pow`, from which the
+general case follows by induction on $`k`. -/
 private lemma sections_pow_sup_sections_pow_succ
     (hlift : Function.Surjective (I.subschemeι.pullbackSections I.sheaf ⊤)) (j : ℕ) :
     (I.sections ⊤) ^ j ⊔ (I ^ (j + 1)).sections ⊤ = (I ^ j).sections ⊤ := by
@@ -145,8 +149,8 @@ private lemma sections_pow_sup_sections_pow_succ
       rw [← hmul, ← ih, Ideal.sup_mul, sup_assoc, sup_eq_right.mpr hle, ← pow_succ]
 
 /-- The powers of the ideal of global functions vanishing on an exceptional curve generate the
-vanishing filtration modulo every later layer, if conormal sections lift to the ambient ideal.
-The equality for `k ≥ n` compares the two ideals after restriction to the `k`-th thickening. -/
+vanishing filtration modulo every later layer, if conormal sections lift to the ambient ideal. The
+equality for $`k \ge n` compares the two ideals after restriction to the {lean}`k`-th thickening. -/
 theorem sections_pow_sup_sections_pow {n k : ℕ} (hnk : n ≤ k)
     (hlift : Function.Surjective (I.subschemeι.pullbackSections I.sheaf ⊤)) :
     (I.sections ⊤) ^ n ⊔ (I ^ k).sections ⊤ = (I ^ n).sections ⊤ := by

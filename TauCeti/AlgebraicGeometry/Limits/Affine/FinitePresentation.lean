@@ -8,6 +8,8 @@ module
 public import TauCeti.Algebra.Category.Ring.FinitePresentation
 public import TauCeti.AlgebraicGeometry.Limits.Affine.SpreadOut
 
+set_option doc.verso true
+
 /-!
 # Descent of affine finitely presented schemes
 

@@ -10,16 +10,19 @@ public import Mathlib.Topology.KrullDimension
 public import TauCeti.AlgebraicGeometry.GroupAction.Orbit.Basic
 public import TauCeti.CategoryTheory.Monoidal.Cartesian.FixedPoint
 import TauCeti.Topology.KrullDimension.Irreducible
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Orbits of fixed points of scheme actions
 
-Let a monoid scheme `G` over `S` act on a scheme `X` over `S`, and let `x` be a section of `X`
-fixed by `G` in the sense of `TauCeti.IsFixedPoint`: its orbit morphism is constant. Since the
-structure morphism of `G` has the unit section, it is surjective, so the geometric orbit of `x`
-is exactly the image of the section `x`. When the section is a closed immersion this orbit is
-closed and its boundary is empty. Sections are closed immersions when `X` is separated over `S`,
-and also, without separatedness, when `S` has a single point, such as the spectrum of a field.
+Let a monoid scheme $`G` over $`S` act on a scheme $`X` over $`S`, and let $`x` be a section of $`X`
+fixed by $`G` in the sense of {name}`TauCeti.IsFixedPoint`: its orbit morphism is constant. Since
+the structure morphism of $`G` has the unit section, it is surjective, so the geometric orbit of
+$`x` is exactly the image of the section $`x`. When the section is a closed immersion this orbit is
+closed and its boundary is empty. Sections are closed immersions when $`X` is separated over $`S`,
+and also, without separatedness, when $`S` has a single point, such as the spectrum of a field.
 
 Over a base with one point the orbit of a fixed section is that single point, and it has
 dimension zero. Under the trivial action every section is fixed, so every orbit is the image of
@@ -27,17 +30,17 @@ its section: over a field, trivial actions have point orbits, and these are clos
 
 ## Main declarations
 
-* `TauCeti.SchemeAction.orbit_eq_range_of_isFixedPoint`: the orbit of a fixed section is its
-  image.
-* `TauCeti.SchemeAction.isClosed_orbit_of_isFixedPoint` and
-  `TauCeti.SchemeAction.orbitBoundary_eq_empty_of_isFixedPoint`: for a closed-immersion section
-  this orbit is closed, with empty boundary.
-* `TauCeti.SchemeAction.orbit_eq_singleton_of_isFixedPoint` and
-  `TauCeti.SchemeAction.topologicalKrullDim_orbit_of_isFixedPoint`: over a base with one point the
-  orbit of a fixed section is one point, of dimension zero.
-* `TauCeti.SchemeAction.orbit_trivialAction`,
-  `TauCeti.SchemeAction.isClosed_orbit_trivialAction` and
-  `TauCeti.SchemeAction.orbit_trivialAction_eq_singleton`: orbits of the trivial action.
+* {forward}`TauCeti.SchemeAction.orbit_eq_range_of_isFixedPoint`: the orbit of a fixed section is
+  its image.
+* {forward}`TauCeti.SchemeAction.isClosed_orbit_of_isFixedPoint` and
+  {forward}`TauCeti.SchemeAction.orbitBoundary_eq_empty_of_isFixedPoint`: for a closed-immersion
+  section this orbit is closed, with empty boundary.
+* {forward}`TauCeti.SchemeAction.orbit_eq_singleton_of_isFixedPoint` and
+  {forward}`TauCeti.SchemeAction.topologicalKrullDim_orbit_of_isFixedPoint`: over a base with one
+  point the orbit of a fixed section is one point, of dimension zero.
+* {forward}`TauCeti.SchemeAction.orbit_trivialAction`,
+  {forward}`TauCeti.SchemeAction.isClosed_orbit_trivialAction` and
+  {forward}`TauCeti.SchemeAction.orbit_trivialAction_eq_singleton`: orbits of the trivial action.
 -/
 
 public section
@@ -67,9 +70,12 @@ theorem orbit_eq_range_of_isFixedPoint (hx : IsFixedPoint G x) :
 
 variable [IsClosedImmersion x.left]
 
-/-- The orbit of a fixed section is closed when the section is a closed immersion, for instance
-when `X` is separated over `S` (`AlgebraicGeometry.Scheme.Hom.isClosedImmersion_of_comp_eq_id`) or
-when `S` has only one point (`TauCeti.isClosedImmersion_section`). -/
+/-- The orbit of a fixed section is closed when the section is a closed immersion, for instance when
+{lean}`X` is separated over {lean}`S`
+({name (scope := "TauCeti.AlgebraicGeometry.Morphisms.Separated")}`AlgebraicGeometry.Scheme.Hom.isClosedImmersion_of_comp_eq_id`)
+or when {lean}`S` has only one point
+({name (scope := "TauCeti.AlgebraicGeometry.Morphisms.ClosedImmersion.Basic")}`TauCeti.isClosedImmersion_section`).
+-/
 theorem isClosed_orbit_of_isFixedPoint (hx : IsFixedPoint G x) : IsClosed (orbit G x) := by
   rw [orbit_eq_range_of_isFixedPoint G hx]
   exact x.left.isClosedEmbedding.isClosed_range

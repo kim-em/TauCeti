@@ -8,32 +8,37 @@ module
 public import TauCeti.AlgebraicGeometry.AffineScheme.Basic
 public import TauCeti.AlgebraicGeometry.Restrict
 import TauCeti.AlgebraicGeometry.Scheme.Opens
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Invariant opens of a scheme with a group action and the action on their sections
 
-Let a group `G` act on a scheme `X` by automorphisms, `σ : G →* Aut X`. An open `U` of `X` is
-invariant when `(σ g)⁻¹ U = U` for every `g`. Then `G` acts on the sections `Γ(X, U)` by ring
-automorphisms through pullback along inverses, `g • a = (σ g⁻¹)^* a`, extending
-`AlgebraicGeometry.Scheme.globalSectionsMulSemiringAction` from `U = ⊤` to every invariant open
-(`AlgebraicGeometry.Scheme.sectionsMulSemiringAction_top`). Restriction between invariant
-opens is equivariant, and the basic open of an invariant section is invariant.
+Let a group $`G` act on a scheme $`X` by automorphisms, $`\sigma`, a group homomorphism from $`G` to
+$`\operatorname{Aut}(X)`. An open $`U` of $`X` is invariant when $`(\sigma g)^{-1} U = U` for every
+$`g`. Then $`G` acts on the sections $`\Gamma(X, U)` by ring automorphisms through pullback along
+inverses, $`g \cdot a = (\sigma(g^{-1}))^* a`, extending
+{name}`AlgebraicGeometry.Scheme.globalSectionsMulSemiringAction` from $`U = \top` to every invariant
+open ({forward}`AlgebraicGeometry.Scheme.sectionsMulSemiringAction_top`). Restriction between
+invariant opens is equivariant, and the basic open of an invariant section is invariant.
 
-For an invariant affine open `U`, the action on `Γ(X, U)` is the one whose affine invariant quotient
-`Spec Γ(X, U)ᴳ` is a chart of the quotient of `X` by `G`, constructed in
-`TauCeti.AlgebraicGeometry.Quotient.FiniteGroup.Glued.Basic`.
+For an invariant affine open $`U`, the action on $`\Gamma(X, U)` is the one whose affine invariant
+quotient $`\operatorname{Spec} \Gamma(X, U)^G` is a chart of the quotient of $`X` by $`G`,
+constructed in {module -checked}`TauCeti.AlgebraicGeometry.Quotient.FiniteGroup.Glued.Basic`.
 
 ## Main definitions
 
-* `AlgebraicGeometry.Scheme.Opens.IsInvariant`: an open is invariant under `σ`.
-* `AlgebraicGeometry.Scheme.sectionsMulSemiringAction`: the action of `G` on the sections over an
-  invariant open, not an instance since it depends on `σ`.
+* {forward}`AlgebraicGeometry.Scheme.Opens.IsInvariant`: an open is invariant under $`\sigma`.
+* {forward}`AlgebraicGeometry.Scheme.sectionsMulSemiringAction`: the action of $`G` on the sections
+  over an invariant open, not an instance since it depends on $`\sigma`.
 
 ## Main results
 
-* `AlgebraicGeometry.Scheme.presheaf_map_smul`: restriction between invariant opens is equivariant.
-* `AlgebraicGeometry.Scheme.Opens.IsInvariant.basicOpen`: basic opens of invariant sections are
-  invariant.
+* {forward}`AlgebraicGeometry.Scheme.presheaf_map_smul`: restriction between invariant opens is
+  equivariant.
+* {forward}`AlgebraicGeometry.Scheme.Opens.IsInvariant.basicOpen`: basic opens of invariant sections
+  are invariant.
 -/
 
 public section
@@ -47,19 +52,19 @@ universe u v
 variable {X : Scheme.{u}} {G : Type v} [Group G] {σ : G →* Aut X}
 
 variable (σ) in
-/-- An open subset `U` of `X` is invariant under `σ` when it is its own preimage under every
-automorphism `σ g`. -/
+/-- An open subset {lean}`U` of {lean}`X` is invariant under {lean}`σ` when it is its own preimage
+under every automorphism $`\sigma g`. -/
 def Scheme.Opens.IsInvariant (U : X.Opens) : Prop :=
   ∀ g, (σ g).asIso.hom ⁻¹ᵁ U = U
 
-/-- An open is invariant exactly when it is its own preimage under every `σ g`. -/
+/-- An open is invariant exactly when it is its own preimage under every $`\sigma g`. -/
 lemma Scheme.Opens.isInvariant_iff {U : X.Opens} :
     U.IsInvariant σ ↔ ∀ g, (σ g).asIso.hom ⁻¹ᵁ U = U :=
   Iff.rfl
 
 namespace Scheme.Opens.IsInvariant
 
-/-- An invariant open is its own preimage under every `σ g`. -/
+/-- An invariant open is its own preimage under every {lean}`σ g`. -/
 lemma preimage_eq {U : X.Opens} (hU : U.IsInvariant σ) (g : G) : (σ g).asIso.hom ⁻¹ᵁ U = U :=
   hU g
 
@@ -73,7 +78,7 @@ lemma inf {U V : X.Opens} (hU : U.IsInvariant σ) (hV : V.IsInvariant σ) :
     (U ⊓ V).IsInvariant σ := fun g ↦ by
   rw [Scheme.Hom.preimage_inf, hU.preimage_eq g, hV.preimage_eq g]
 
-/-- A point lies in an invariant open exactly when its image under `σ g` does. -/
+/-- A point lies in an invariant open exactly when its image under {lean}`σ g` does. -/
 lemma apply_mem_iff {U : X.Opens} (hU : U.IsInvariant σ) (g : G) {x : X} :
     (σ g).asIso.hom x ∈ U ↔ x ∈ U := by
   conv_rhs => rw [← hU.preimage_eq g]
@@ -82,10 +87,11 @@ lemma apply_mem_iff {U : X.Opens} (hU : U.IsInvariant σ) (g : G) {x : X} :
 end Scheme.Opens.IsInvariant
 
 variable (σ) in
-/-- **A group acting on a scheme acts on the sections over an invariant open**, by pullback along
-inverses: `g • a = (σ g⁻¹)^* a`. For `U = ⊤` this is `Scheme.globalSectionsMulSemiringAction`
-(`Scheme.sectionsMulSemiringAction_top`). It is not an instance, since `σ` and the invariance
-proof do not occur in the type `Γ(X, U)`. -/
+/-- *A group acting on a scheme acts on the sections over an invariant open*, by pullback along
+inverses: $`g \cdot a = (\sigma(g^{-1}))^* a`. For $`U = \top` this is
+{name}`Scheme.globalSectionsMulSemiringAction` ({forward}`Scheme.sectionsMulSemiringAction_top`). It
+is not an instance, since {lean}`σ` and the invariance proof do not occur in the type
+$`\Gamma(X, U)`. -/
 @[instance_reducible]
 noncomputable def Scheme.sectionsMulSemiringAction {U : X.Opens} (hU : U.IsInvariant σ) :
     MulSemiringAction G Γ(X, U) where
@@ -109,16 +115,16 @@ noncomputable def Scheme.sectionsMulSemiringAction {U : X.Opens} (hU : U.IsInvar
   smul_one g := map_one _
   smul_mul g := map_mul _
 
-/-- Under `Scheme.sectionsMulSemiringAction σ hU`, `g` acts on a section by pullback along
-`σ g⁻¹`. -/
+/-- Under {lean}`Scheme.sectionsMulSemiringAction σ hU`, {lean}`g` acts on a section by pullback
+along {lean}`σ g⁻¹`. -/
 lemma Scheme.sectionsMulSemiringAction_smul_def {U : X.Opens} (hU : U.IsInvariant σ) (g : G)
     (a : Γ(X, U)) :
     letI := Scheme.sectionsMulSemiringAction σ hU
     g • a = ((σ g⁻¹).asIso.hom.appLE U U (hU.preimage_eq g⁻¹).ge).hom a :=
   (rfl)
 
-/-- On global sections, the action on the sections over the invariant open `⊤` is the action
-`Scheme.globalSectionsMulSemiringAction` on global functions. -/
+/-- On global sections, the action on the sections over the invariant open {lean}`(⊤ : X.Opens)` is
+the action {name}`Scheme.globalSectionsMulSemiringAction` on global functions. -/
 lemma Scheme.sectionsMulSemiringAction_top :
     Scheme.sectionsMulSemiringAction σ (Scheme.Opens.IsInvariant.top σ) =
       Scheme.globalSectionsMulSemiringAction σ := by
@@ -137,7 +143,7 @@ lemma Scheme.sectionsMulSemiringAction_top :
   congr
   exact DistribMulAction.ext (funext₂ h)
 
-/-- The automorphism `σ g` acts on the sections over an invariant open as `g⁻¹`. -/
+/-- The automorphism {lean}`σ g` acts on the sections over an invariant open as $`g^{-1}`. -/
 lemma Scheme.appLE_apply_eq_inv_smul {U : X.Opens} (hU : U.IsInvariant σ) (g : G)
     (a : Γ(X, U)) :
     letI := Scheme.sectionsMulSemiringAction σ hU

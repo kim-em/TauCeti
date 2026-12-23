@@ -10,34 +10,40 @@ public import TauCeti.Algebra.Category.Ring.AdjoinFinset
 public import TauCeti.AlgebraicGeometry.Morphisms.FinitePresentation.Basic
 public import TauCeti.AlgebraicGeometry.Noetherian
 public import TauCeti.AlgebraicGeometry.RelativeSpec.Approximation
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Noetherian approximation of schemes affine over a base
 
-Every commutative ring `A` is the filtered colimit of its finitely generated subrings `ℤ[s]`,
-`s` a finite subset of `A` (`TauCeti.CommRingCat.isColimitAdjoinFinsetCocone`), and each `ℤ[s]`
-is of finite presentation over `ℤ`. Since `Spec` is a right adjoint, `Spec A` is therefore the
-cofiltered limit of the affine schemes `Spec ℤ[s]`, which are of finite presentation over `ℤ`,
-with affine transition maps. This is the affine case of absolute Noetherian approximation
-(Stacks, Proposition 32.5.4 (01ZA)).
+Every commutative ring $`A` is the filtered colimit of its finitely generated subrings
+$`\mathbb{Z}[s]`, $`s` a finite subset of $`A`
+({name}`TauCeti.CommRingCat.isColimitAdjoinFinsetCocone`), and each $`\mathbb{Z}[s]` is of finite
+presentation over $`\mathbb{Z}`. Since $`\operatorname{Spec}` is a right adjoint,
+$`\operatorname{Spec} A` is therefore the cofiltered limit of the affine schemes
+$`\operatorname{Spec} \mathbb{Z}[s]`, which are of finite presentation over $`\mathbb{Z}`, with
+affine transition maps. This is the affine case of absolute Noetherian approximation (Stacks,
+Proposition 32.5.4 (01ZA)).
 
-Beyond the affine case, a scheme affine over a quasi-compact scheme `S` of finite type over `ℤ`
-is a cofiltered limit of schemes affine and of finite type over `S`
-(`AlgebraicGeometry.Scheme.Hom.exists_isLimit_finiteType_of_isAffineHom`). Since `S` is
-Noetherian, these stages are Noetherian and of finite presentation over `ℤ`.
+Beyond the affine case, a scheme affine over a quasi-compact scheme $`S` of finite type over
+$`\mathbb{Z}` is a cofiltered limit of schemes affine and of finite type over $`S`
+({name}`AlgebraicGeometry.Scheme.Hom.exists_isLimit_finiteType_of_isAffineHom`). Since $`S` is
+Noetherian, these stages are Noetherian and of finite presentation over $`\mathbb{Z}`.
 
-A scheme affine over a Noetherian base `S` admits a cofiltered approximation in `Over S`
-by Noetherian schemes affine and of finite type over `S`.
+A scheme affine over a Noetherian base $`S` admits a cofiltered approximation in
+{forward_lean}`CategoryTheory.Over (S : AlgebraicGeometry.Scheme)` by Noetherian schemes affine and
+of finite type over $`S`.
 
 ## Main declarations
 
-* `AlgebraicGeometry.Scheme.exists_isLimit_noetherian_of_isAffine`: the affine stages in this
-  approximation are Noetherian and retain their finite presentation over `ℤ`.
-* `AlgebraicGeometry.Scheme.Hom.exists_isLimit_noetherian_of_isAffineHom`: a scheme affine over
-  a scheme of finite type over `ℤ` has a Noetherian approximation, without requiring either
-  scheme to be affine.
-* `CategoryTheory.Over.exists_isLimit_noetherian_of_isAffineHom`: the slice approximation of
-  a scheme affine over a Noetherian base.
+* {forward}`AlgebraicGeometry.Scheme.exists_isLimit_noetherian_of_isAffine`: the affine stages in
+  this approximation are Noetherian and retain their finite presentation over $`\mathbb{Z}`.
+* {forward}`AlgebraicGeometry.Scheme.Hom.exists_isLimit_noetherian_of_isAffineHom`: a scheme affine
+  over a scheme of finite type over $`\mathbb{Z}` has a Noetherian approximation, without requiring
+  either scheme to be affine.
+* {forward}`CategoryTheory.Over.exists_isLimit_noetherian_of_isAffineHom`: the slice approximation
+  of a scheme affine over a Noetherian base.
 -/
 
 public section
@@ -48,9 +54,9 @@ open CategoryTheory Limits AlgebraicGeometry
 
 namespace AlgebraicGeometry
 
-/-- A scheme affine over a scheme of finite type over `ℤ` is a cofiltered limit, with affine
-transition maps, of Noetherian schemes of finite presentation over `ℤ`.
-Compare Stacks, Proposition 32.5.4 (01ZA). -/
+/-- A scheme affine over a scheme of finite type over $`\mathbb{Z}` is a cofiltered limit, with
+affine transition maps, of Noetherian schemes of finite presentation over $`\mathbb{Z}`. Compare
+Stacks, Proposition 32.5.4 (01ZA). -/
 theorem Scheme.Hom.exists_isLimit_noetherian_of_isAffineHom
     {X S : Scheme.{u}} [CompactSpace S] (f : X ⟶ S) [IsAffineHom f]
     [LocallyOfFiniteType (terminal.from S)] :
@@ -74,8 +80,8 @@ theorem Scheme.Hom.exists_isLimit_noetherian_of_isAffineHom
   exact ⟨TauCeti.AlgebraicGeometry.isNoetherian_of_finiteType (Y := S) (p.app i),
     inferInstance⟩
 
-/-- Every affine scheme `X` is a cofiltered limit, with affine transition maps, of affine
-Noetherian schemes of finite presentation over `ℤ`.
+/-- Every affine scheme {lean}`X` is a cofiltered limit, with affine transition maps, of affine
+Noetherian schemes of finite presentation over $`\mathbb{Z}`.
 Stacks, Proposition 32.5.4 (01ZA), affine case. -/
 theorem Scheme.exists_isLimit_noetherian_of_isAffine (X : Scheme.{u}) [IsAffine X] :
     ∃ (I : Type u) (_ : SmallCategory I) (_ : IsCofiltered I) (D : I ⥤ Scheme.{u})

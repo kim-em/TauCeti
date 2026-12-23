@@ -10,25 +10,28 @@ public import TauCeti.AlgebraicGeometry.WeilDivisor.Scheme.SerreDuality
 public import TauCeti.AlgebraicGeometry.WeilDivisor.Scheme.RiemannRoch.Finiteness
 public import TauCeti.FieldTheory.FunctionField.Consequences.HighDegree
 
+set_option doc.verso true
+
 /-!
 # Cohomology of line bundles of high degree
 
-On a proper integral curve with discrete valuation stalks and constant field `k`, a line bundle
-`L` of degree greater than `2g - 2` has `H¹(X, L) = 0` and `dim H⁰(X, L) = deg L + 1 - g`.
+On a proper integral curve with discrete valuation stalks and constant field $`k`, a line bundle
+$`L` of degree greater than $`2g - 2` has $`H^1(X, L) = 0` and $`\dim H^0(X, L) = \deg L + 1 - g`.
 These are the fibrewise vanishing and dimension calculations for the large-degree Abel maps.
 No rational point is required.
 
-The degree is the Euler-characteristic degree, identified with divisor degree by the
-line-bundle dictionary. The proof transports the function-field high-degree theorem through
-`SchemeWeilDivisor.finrank_cohomology_zero_sheaf_eq_dim` and
-`SchemeWeilDivisor.cohomologyOneDualEquivWeilDifferentialFiltration`. In particular, the
-vanishing conclusion is actual subsingleton cohomology, rather than a potentially junk value
-of `finrank`.
+The degree is the Euler-characteristic degree, identified with divisor degree by the line-bundle
+dictionary. The proof transports the function-field high-degree theorem through
+{name (full := TauCeti.AlgebraicGeometry.SchemeWeilDivisor.finrank_cohomology_zero_sheaf_eq_dim)}`SchemeWeilDivisor.finrank_cohomology_zero_sheaf_eq_dim`
+and
+{name (full := TauCeti.AlgebraicGeometry.SchemeWeilDivisor.cohomologyOneDualEquivWeilDifferentialFiltration)}`SchemeWeilDivisor.cohomologyOneDualEquivWeilDifferentialFiltration`.
+In particular, the vanishing conclusion is actual subsingleton cohomology, rather than a potentially
+junk value of {name (full := Module.finrank)}`finrank`.
 
 ## References
 
-* R. Hartshorne, *Algebraic Geometry*, Chapter IV, Example 1.3.4.
-* H. Stichtenoth, *Algebraic Function Fields and Codes*, 2nd ed., Theorem 1.5.17.
+* R. Hartshorne, _Algebraic Geometry_, Chapter IV, Example 1.3.4.
+* H. Stichtenoth, _Algebraic Function Fields and Codes_, 2nd ed., Theorem 1.5.17.
 -/
 
 public section
@@ -85,8 +88,9 @@ private theorem exists_divisor_of_high_degree (L : InvertibleSheaf X)
     omega
   exact ⟨inferInstance, inferInstance, hex, D, ⟨e⟩, hdeg, hdegree, hgenus⟩
 
-/-- A line bundle of degree greater than `2g - 2` on a proper integral curve with constant field
-`k` has no first cohomology. The genus is `dim H¹(X, 𝒪_X)`; a rational point is not needed. -/
+/-- A line bundle of degree greater than $`2g - 2` on a proper integral curve with constant field
+{lean}`k` has no first cohomology. The genus is $`\dim H^1(X, \mathcal{O}_X)`; a rational point is
+not needed. -/
 theorem subsingleton_cohomology_one_of_two_mul_genus_sub_two_lt_eulerDegree
     (L : InvertibleSheaf X)
     (hL : 2 * (finrank k (Scheme.Modules.Cohomology (trivial X).obj 1) : ℤ) - 2 <
@@ -112,8 +116,8 @@ theorem subsingleton_cohomology_one_of_two_mul_genus_sub_two_lt_eulerDegree
   have := (Scheme.Modules.finiteDimensional_cohomology_congr k e 1).mpr inferInstance
   exact Module.finrank_zero_iff.mp hLzero
 
-/-- On a proper integral curve with constant field `k`, a line bundle of degree greater than
-`2g - 2` has `dim H⁰(X, L) = deg L + 1 - g`, without requiring a rational point. The equality
+/-- On a proper integral curve with constant field {lean}`k`, a line bundle of degree greater than
+$`2g - 2` has $`\dim H^0(X, L) = \deg L + 1 - g`, without requiring a rational point. The equality
 uses integers, so subtraction is not truncated. -/
 theorem finrank_cohomology_zero_eq_eulerDegree_add_one_sub_genus
     (L : InvertibleSheaf X)

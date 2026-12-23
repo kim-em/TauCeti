@@ -8,23 +8,27 @@ module
 public import TauCeti.AlgebraicGeometry.LineBundle.Basic
 public import TauCeti.Algebra.Category.ModuleCat.Sheaf.Invertible.LocalTriviality
 public import TauCeti.AlgebraicGeometry.Modules.RationalFunctions
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Sections of line bundles on integral schemes
 
-A section of a line bundle on an integral scheme is determined by its restriction to any
-nonempty open subset, and even by its germ at any point of its domain. In particular, the
-map to the generic stalk is injective. A rational section is regular on an open subset exactly
-when it comes from the stalk at every point of that subset
-(`mem_range_genericPoint_germ_iff`). These are the uniqueness and gluing inputs for realizing a
-line bundle as a subsheaf of rational sections in the divisor--line-bundle correspondence.
+A section of a line bundle on an integral scheme is determined by its restriction to any nonempty
+open subset, and even by its germ at any point of its domain. In particular, the map to the generic
+stalk is injective. A rational section is regular on an open subset exactly when it comes from the
+stalk at every point of that subset
+({forward (full := TauCeti.AlgebraicGeometry.InvertibleSheaf.mem_range_genericPoint_germ_iff)}`mem_range_genericPoint_germ_iff`).
+These are the uniqueness and gluing inputs for realizing a line bundle as a subsheaf of rational
+sections in the divisor--line-bundle correspondence.
 
 The statements require only integrality; no Noetherian, dimension, or properness
 hypotheses are needed.
 
-See Hartshorne, *Algebraic Geometry*, II.6, for the rational-section construction of the
+See Hartshorne, _Algebraic Geometry_, II.6, for the rational-section construction of the
 divisor associated with a line bundle. The local regularity argument extends the gluing argument
-of `TauCeti.AlgebraicGeometry.Scheme.exists_germToFunctionField_eq_of_forall_mem_range`
+of {name}`TauCeti.AlgebraicGeometry.Scheme.exists_germToFunctionField_eq_of_forall_mem_range`
 from regular functions to line-bundle sections.
 -/
 

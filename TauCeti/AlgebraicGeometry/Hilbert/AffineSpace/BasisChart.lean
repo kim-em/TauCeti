@@ -12,6 +12,8 @@ public import Mathlib.CategoryTheory.Limits.Over
 public import TauCeti.AlgebraicGeometry.AffineScheme.RelativeHom
 import TauCeti.AlgebraicGeometry.BaseChangeSection
 
+set_option doc.verso true
+
 /-!
 # Affine charts for polynomial quotients with a prescribed basis
 

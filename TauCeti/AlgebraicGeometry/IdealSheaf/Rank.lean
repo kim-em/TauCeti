@@ -12,35 +12,41 @@ public import TauCeti.AlgebraicGeometry.Morphisms.ClosedImmersion.Rank
 public import TauCeti.AlgebraicGeometry.Morphisms.Flat.Rank
 public import TauCeti.AlgebraicGeometry.IdealSheaf.Stalk
 public import TauCeti.AlgebraicGeometry.ResidueDegree
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Ranks of finite flat closed subschemes
 
-An inclusion of closed subschemes finite and flat over the same base is equality when their
-rank functions agree. In ideal-sheaf notation the direction of containment is reversed:
-`I ≤ J` gives the closed immersion `J.subscheme ⟶ I.subscheme`.
+An inclusion of closed subschemes finite and flat over the same base is equality when their rank
+functions agree. In ideal-sheaf notation the direction of containment is reversed: $`I \le J` gives
+the closed immersion
+{lean}`fun {X : AlgebraicGeometry.Scheme} (I J : X.IdealSheafData) => J.subscheme ⟶ I.subscheme`.
 
-The intersection of two closed subschemes `V(I)` and `V(J)` of `X` can be cut out inside either
-of them: as the inverse image `V(I) ∩ V(J) = V(I.comap ι_J)` of `V(I)` in `V(J)`, or as the inverse
-image `V(J.comap ι_I)` of `V(J)` in `V(I)`. Both are the fibre product `V(I) ×_X V(J)`, so when
-`V(I)` and `V(J)` map to a base compatibly on their intersection, the two descriptions have the
-same rank over the base (`Scheme.IdealSheafData.finrank_comap_subschemeι_comm`). For two curves on
-a surface, this is the symmetry of the length of their scheme-theoretic intersection.
+The intersection of two closed subschemes $`V(I)` and $`V(J)` of $`X` can be cut out inside either
+of them: as the inverse image $`V(I) \cap V(J) = V(\operatorname{comap}(I, \iota_J))` of $`V(I)` in
+$`V(J)`, or as the inverse image $`V(\operatorname{comap}(J, \iota_I))` of $`V(J)` in $`V(I)`. Both
+are the fibre product $`V(I) \times_X V(J)`, so when $`V(I)` and $`V(J)` map to a base compatibly on
+their intersection, the two descriptions have the same rank over the base
+({forward (full := AlgebraicGeometry.Scheme.IdealSheafData.finrank_comap_subschemeι_comm)}`Scheme.IdealSheafData.finrank_comap_subschemeι_comm`).
+For two curves on a surface, this is the symmetry of the length of their scheme-theoretic
+intersection.
 
-For a closed immersion `i : Z ⟶ Y` with `Z` finite over a field, its rank is the sum over `Y`
-of the lengths of `𝒪_{Y,y} ⧸ ker(i)_y` weighted by residue degrees. Points outside `Z` contribute
-zero. This formula requires no properness or dimension hypothesis on `Y`.
+For a closed immersion $`i : Z \longrightarrow Y` with $`Z` finite over a field, its rank is the sum
+over $`Y` of the lengths of $`\mathcal{O}_{Y,y} / \ker(i)_y` weighted by residue degrees. Points
+outside $`Z` contribute zero. This formula requires no properness or dimension hypothesis on $`Y`.
 
 ## Main results
 
-* `AlgebraicGeometry.Scheme.Hom.finrank_eq_finsum_of_isClosedImmersion`: the local-length
+* {forward}`AlgebraicGeometry.Scheme.Hom.finrank_eq_finsum_of_isClosedImmersion`: the local-length
   formula for a closed immersion finite over a field, with compatible residue degrees;
-* `AlgebraicGeometry.Scheme.Hom.finrank_comp_eq_finsum_of_isClosedImmersion`: the specialization
-  when the structure morphism factors through the ambient scheme;
-* `AlgebraicGeometry.Scheme.IdealSheafData.eq_of_le_of_finrank_eq`: comparable ideal sheaves
-  cutting out finite flat schemes of the same rank are equal;
-* `AlgebraicGeometry.Scheme.IdealSheafData.finrank_comap_subschemeι_comm`: the rank of
-  `V(I) ∩ V(J)` does not depend on which of the two subschemes it is cut out in.
+* {forward}`AlgebraicGeometry.Scheme.Hom.finrank_comp_eq_finsum_of_isClosedImmersion`: the
+  specialization when the structure morphism factors through the ambient scheme;
+* {forward}`AlgebraicGeometry.Scheme.IdealSheafData.eq_of_le_of_finrank_eq`: comparable ideal
+  sheaves cutting out finite flat schemes of the same rank are equal;
+* {forward}`AlgebraicGeometry.Scheme.IdealSheafData.finrank_comap_subschemeι_comm`: the rank of
+  $`V(I) \cap V(J)` does not depend on which of the two subschemes it is cut out in.
 -/
 
 public section
@@ -71,10 +77,11 @@ theorem eq_of_le_of_finrank_eq {I J : X.IdealSheafData} (h : I ≤ J) (f : X ⟶
   rw [← ker_subschemeι I, ← ker_subschemeι J, ← inclusion_subschemeι h,
     Hom.ker_comp_of_isIso]
 
-/-- **The intersection of two closed subschemes is symmetric.** Let `V(I)` and `V(J)` be closed
-subschemes of `X` mapping to a base `S` by `f` and `g`, compatibly on their fibre product. Then the
-inverse image of `V(I)` in `V(J)` and the inverse image of `V(J)` in `V(I)`, both the intersection
-`V(I) ∩ V(J)`, have the same rank over `S` when one of them is finite and flat over `S`. -/
+/-- *The intersection of two closed subschemes is symmetric.* Let $`V(I)` and $`V(J)` be closed
+subschemes of {lean}`X` mapping to a base {lean}`S` by {lean}`f` and {lean}`g`, compatibly on their
+fibre product. Then the inverse image of $`V(I)` in $`V(J)` and the inverse image of $`V(J)` in
+$`V(I)`, both the intersection $`V(I) \cap V(J)`, have the same rank over {lean}`S` when one of them
+is finite and flat over {lean}`S`. -/
 theorem finrank_comap_subschemeι_comm {I J : X.IdealSheafData} (f : I.subscheme ⟶ S)
     (g : J.subscheme ⟶ S)
     (w : pullback.fst J.subschemeι I.subschemeι ≫ g = pullback.snd J.subschemeι I.subschemeι ≫ f)
@@ -113,8 +120,8 @@ theorem finrank_eq_finsum_of_isClosedImmersion {K : Type u} [Field K] {Z Y S : S
   intro y hy
   simp [i.stalkIdeal_ker_eq_top_of_notMem_range hy]
 
-/-- A closed subscheme finite over `K` has rank equal to the residue-degree-weighted sum of
-its local quotient lengths on the ambient `K`-scheme. -/
+/-- A closed subscheme finite over {lean}`K` has rank equal to the residue-degree-weighted sum of
+its local quotient lengths on the ambient {lean}`K`-scheme. -/
 theorem finrank_comp_eq_finsum_of_isClosedImmersion {K : Type u} [Field K] {Z Y : Scheme.{u}}
     (i : Z ⟶ Y) [IsClosedImmersion i] (f : Y ⟶ Spec (.of K)) [IsFinite (i ≫ f)]
     (s : Spec (.of K)) :
@@ -130,9 +137,10 @@ namespace AlgebraicGeometry.Scheme.IdealSheafData
 
 universe u
 
-/-- **Finitely many local lengths are nonzero.** For a closed subscheme of `X` finite over a field,
-the length of `𝒪_{X,x} ⧸ I_x` vanishes outside the finitely many points of the subscheme, so the
-local-length sums of `Scheme.Hom.finrank_comp_eq_finsum_of_isClosedImmersion` are finite sums. -/
+/-- *Finitely many local lengths are nonzero.* For a closed subscheme of {lean}`X` finite over a
+field, the length of $`\mathcal{O}_{X,x} / I_x` vanishes outside the finitely many points of the
+subscheme, so the local-length sums of
+{name}`Scheme.Hom.finrank_comp_eq_finsum_of_isClosedImmersion` are finite sums. -/
 theorem finite_support_length_stalkIdeal {K : Type u} [Field K] {X : Scheme.{u}}
     (I : X.IdealSheafData) (f : X ⟶ Spec (.of K)) [IsFinite (I.subschemeι ≫ f)] :
     (Function.support fun x : X ↦
