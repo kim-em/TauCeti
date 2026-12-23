@@ -9,62 +9,80 @@ public import TauCeti.AlgebraicGeometry.EllipticCurve.Scheme.Geom.BaseChange.Bas
 public import TauCeti.AlgebraicGeometry.EllipticCurve.Scheme.Geom.GroupLaw
 public import TauCeti.AlgebraicGeometry.EllipticCurve.Scheme.Geom.JInvariant
 public import TauCeti.AlgebraicGeometry.EllipticCurve.Scheme.Smooth
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The elliptic curve of a Weierstrass equation
 
-Let `W` be an elliptic Weierstrass curve over a commutative ring `R`. Its projective model
-`W.projModel`, with structure morphism `W.projModelOver` and zero section `[0 : 1 : 0]`, is smooth
-of relative dimension one and proper over `Spec R`, and it is its own pointed Weierstrass chart
-over the whole base. It is therefore an elliptic curve over `Spec R` in the sense of
-`EllipticCurveGeom`: `W.toEllipticCurveGeom`. By definition, every elliptic curve over a scheme is,
-Zariski-locally on the base, isomorphic to one of these. Over a local ring, the only open
+Let $`W` be an elliptic Weierstrass curve over a commutative ring $`R`. Its projective model
+{name}`WeierstrassCurve.projModel` of $`W`, with structure morphism
+{name}`WeierstrassCurve.projModelOver` of $`W` and zero section $`[0 : 1 : 0]`, is smooth of
+relative dimension one and proper over $`\operatorname{Spec} R`, and it is its own pointed
+Weierstrass chart over the whole base. It is therefore an elliptic curve over
+$`\operatorname{Spec} R` in the sense of
+{forward_lean (ns := TauCeti.AlgebraicGeometry.EllipticCurveGeom)}`EllipticCurveGeom`:
+{forward}`WeierstrassCurve.toEllipticCurveGeom` of $`W`. By definition, every elliptic curve over a
+scheme is, Zariski-locally on the base, isomorphic to one of these. Over a local ring, the only open
 neighbourhood of the closed point is the whole spectrum, so every elliptic curve over a local ring
-is globally isomorphic to one of these (`exists_iso_toEllipticCurveGeom`).
+is globally isomorphic to one of these
+({forward (full := TauCeti.AlgebraicGeometry.EllipticCurveGeom.exists_iso_toEllipticCurveGeom)}`exists_iso_toEllipticCurveGeom`).
 
-The total space of `toEllipticCurveGeom W` is identified with `W.projModel` by
-`toEllipticCurveGeomIso`, compatibly with the structure morphisms and the zero sections. Base change
-along `Spec φ : Spec R' ⟶ Spec R` for a ring homomorphism `φ : R →+* R'` corresponds to extending
-the coefficients of `W` along `φ`: the total space of `(toEllipticCurveGeom W).baseChange (Spec φ)`
-is identified with `(W.map φ).projModel` by `toEllipticCurveGeomBaseChangeIso`, again compatibly
-with the structure morphisms and the zero sections, and with the projections to `W.projModel`.
+The total space of $`\operatorname{toEllipticCurveGeom}(W)` is identified with
+{name}`WeierstrassCurve.projModel` of $`W` by
+{forward (full := WeierstrassCurve.toEllipticCurveGeomIso)}`toEllipticCurveGeomIso`, compatibly with
+the structure morphisms and the zero sections. Base change along
+$`\operatorname{Spec} \varphi : \operatorname{Spec} R' \longrightarrow \operatorname{Spec} R` for a
+ring homomorphism $`\varphi` from $`R` to $`R'` corresponds to extending the coefficients of $`W`
+along $`\varphi`: the total space of
+$`\operatorname{baseChange}(\operatorname{toEllipticCurveGeom}(W), \operatorname{Spec}(\varphi))` is
+identified with $`\operatorname{projModel}(\operatorname{map}(W, \varphi))` by
+{forward (full := WeierstrassCurve.toEllipticCurveGeomBaseChangeIso)}`toEllipticCurveGeomBaseChangeIso`,
+again compatibly with the structure morphisms and the zero sections, and with the projections to
+{name}`WeierstrassCurve.projModel` of $`W`.
 
-The group law of the elliptic curve `toEllipticCurveGeom W`, glued from the Bosma–Lenstra addition
-morphisms of its local Weierstrass equations, is the group law of the projective model of `W`
-itself: `toEllipticCurveGeomIso` is an isomorphism of group schemes over `Spec R`
-(`isMonHom_toEllipticCurveGeomOverIso_hom`).
+The group law of the elliptic curve {forward}`WeierstrassCurve.toEllipticCurveGeom` of $`W`, glued
+from the Bosma–Lenstra addition morphisms of its local Weierstrass equations, is the group law of
+the projective model of $`W` itself:
+{forward (full := WeierstrassCurve.toEllipticCurveGeomIso)}`toEllipticCurveGeomIso` is an
+isomorphism of group schemes over $`\operatorname{Spec} R`
+({forward (full := WeierstrassCurve.isMonHom_toEllipticCurveGeomOverIso_hom)}`isMonHom_toEllipticCurveGeomOverIso_hom`).
 
 ## Main definitions
 
-* `WeierstrassCurve.toEllipticCurveGeom W`: the projective model of an elliptic Weierstrass curve
-  `W` over `R`, as an elliptic curve over `Spec R`.
-* `WeierstrassCurve.toEllipticCurveGeomIso W`: the identification of the total space of
-  `toEllipticCurveGeom W` with `W.projModel`.
-* `WeierstrassCurve.toEllipticCurveGeomOverIso W`: the same identification, as an isomorphism of
-  objects of `Over (Spec R)`.
-* `WeierstrassCurve.toEllipticCurveGeomBaseChangeIso W φ`: the identification of the total space of
-  the base change of `toEllipticCurveGeom W` along `Spec φ` with `(W.map φ).projModel`.
+* {forward}`WeierstrassCurve.toEllipticCurveGeom` $`W`: the projective model of an elliptic
+  Weierstrass curve $`W` over $`R`, as an elliptic curve over $`\operatorname{Spec} R`.
+* {forward}`WeierstrassCurve.toEllipticCurveGeomIso` $`W`: the identification of the total space of
+  $`\operatorname{toEllipticCurveGeom}(W)` with {name}`WeierstrassCurve.projModel` of $`W`.
+* {forward}`WeierstrassCurve.toEllipticCurveGeomOverIso` $`W`: the same identification, as an
+  isomorphism of objects of {forward_lean}`CategoryTheory.Over (AlgebraicGeometry.Spec R)`.
+* $`\operatorname{toEllipticCurveGeomBaseChangeIso}(W, \varphi)`: the identification of the total
+  space of the base change of $`\operatorname{toEllipticCurveGeom}(W)` along
+  $`\operatorname{Spec} \varphi` with $`\operatorname{projModel}(\operatorname{map}(W, \varphi))`.
 
 ## Main results
 
-* `WeierstrassCurve.addition_toEllipticCurveGeomIso_hom` and
-  `WeierstrassCurve.neg_toEllipticCurveGeomIso_hom`: the addition and negation morphisms of
-  `toEllipticCurveGeom W` are those of the projective model of `W`.
-* `WeierstrassCurve.isMonHom_toEllipticCurveGeomOverIso_hom`: `toEllipticCurveGeomOverIso W` is an
-  isomorphism of group schemes over `Spec R`.
-* `WeierstrassCurve.j_toEllipticCurveGeom`: the `j`-invariant of `toEllipticCurveGeom W` is the
-  `j`-invariant `W.j` of the equation.
-* `WeierstrassCurve.isPullback_toEllipticCurveGeomIso_hom_projModelBaseChange`: the elliptic curve
-  of `W.map φ` is a base change of that of `W` along `Spec φ`, through the base change morphism of
-  projective models.
-* `TauCeti.AlgebraicGeometry.EllipticCurveGeom.exists_iso_toEllipticCurveGeom`: every elliptic curve
-  over a local ring `R` is isomorphic, over `Spec R` and compatibly with the zero sections, to
-  `toEllipticCurveGeom W` for an elliptic Weierstrass curve `W` over `R`.
+* {forward}`WeierstrassCurve.addition_toEllipticCurveGeomIso_hom` and
+  {forward}`WeierstrassCurve.neg_toEllipticCurveGeomIso_hom`: the addition and negation morphisms of
+  $`\operatorname{toEllipticCurveGeom}(W)` are those of the projective model of $`W`.
+* {forward}`WeierstrassCurve.isMonHom_toEllipticCurveGeomOverIso_hom`:
+  {forward}`WeierstrassCurve.toEllipticCurveGeomOverIso` $`W` is an isomorphism of group schemes
+  over $`\operatorname{Spec} R`.
+* {forward}`WeierstrassCurve.j_toEllipticCurveGeom`: the $`j`-invariant of
+  $`\operatorname{toEllipticCurveGeom}(W)` is the $`j`-invariant $`j(W)` of the equation.
+* {forward}`WeierstrassCurve.isPullback_toEllipticCurveGeomIso_hom_projModelBaseChange`: the
+  elliptic curve of $`\operatorname{map}(W, \varphi)` is a base change of that of $`W` along
+  $`\operatorname{Spec} \varphi`, through the base change morphism of projective models.
+* {forward}`TauCeti.AlgebraicGeometry.EllipticCurveGeom.exists_iso_toEllipticCurveGeom`: every
+  elliptic curve over a local ring $`R` is isomorphic, over $`\operatorname{Spec} R` and compatibly
+  with the zero sections, to {forward}`WeierstrassCurve.toEllipticCurveGeom` of $`W` for an elliptic
+  Weierstrass curve $`W` over $`R`.
 
 ## References
 
-* N. M. Katz and B. Mazur, *Arithmetic Moduli of Elliptic Curves*, 2.2.
-* P. Deligne and M. Rapoport, *Les schémas de modules de courbes elliptiques*, II.1.
+* N. M. Katz and B. Mazur, _Arithmetic Moduli of Elliptic Curves_, 2.2.
+* P. Deligne and M. Rapoport, _Les schémas de modules de courbes elliptiques_, II.1.
 -/
 
 public section
@@ -79,11 +97,12 @@ variable {R : Type u} [CommRing R] (W : WeierstrassCurve R) [W.IsElliptic]
 
 /-! ### The projective model as an elliptic curve -/
 
-/-- The **elliptic curve over `Spec R` of an elliptic Weierstrass curve** `W` over `R`: the
-projective model `W.projModel`, with structure morphism `W.projModelOver` and zero section the
-point `[0 : 1 : 0]` (`W.projModelZero`). Its pointed Weierstrass atlas consists of a single chart
-over the whole base, whose isomorphism with the projective model is the identity. The total space
-is identified with `W.projModel` by `toEllipticCurveGeomIso`. -/
+/-- The *elliptic curve over $`\operatorname{Spec} R` of an elliptic Weierstrass curve* {lean}`W`
+over {lean}`R`: the projective model {lean}`W.projModel`, with structure morphism
+{lean}`W.projModelOver` and zero section the point $`[0 : 1 : 0]` ({lean}`W.projModelZero`). Its
+pointed Weierstrass atlas consists of a single chart over the whole base, whose isomorphism with the
+projective model is the identity. The total space is identified with {lean}`W.projModel` by
+{forward}`toEllipticCurveGeomIso`. -/
 noncomputable def toEllipticCurveGeom : EllipticCurveGeom (Spec (.of R)) where
   carrier := W.projModel
   structureMap := W.projModelOver
@@ -110,22 +129,22 @@ noncomputable def toEllipticCurveGeom : EllipticCurveGeom (Spec (.of R)) where
       modelIso_zero := by simp }
     covers s := ⟨PUnit.unit, s, rfl⟩ }⟩
 
-/-- The isomorphism identifying the total space of `toEllipticCurveGeom W` with the projective model
-`W.projModel`. Under it, the structure morphism of `toEllipticCurveGeom W` is `W.projModelOver`
-(`toEllipticCurveGeomIso_hom_projModelOver`) and its zero section is `W.projModelZero`
-(`zero_toEllipticCurveGeomIso_hom`). -/
+/-- The isomorphism identifying the total space of {lean}`toEllipticCurveGeom W` with the projective
+model {lean}`W.projModel`. Under it, the structure morphism of {lean}`toEllipticCurveGeom W` is
+{lean}`W.projModelOver` ({forward}`toEllipticCurveGeomIso_hom_projModelOver`) and its zero section
+is {lean}`W.projModelZero` ({forward}`zero_toEllipticCurveGeomIso_hom`). -/
 noncomputable def toEllipticCurveGeomIso : (toEllipticCurveGeom W).carrier ≅ W.projModel :=
   Iso.refl _
 
-/-- Under `toEllipticCurveGeomIso`, the structure morphism of `toEllipticCurveGeom W` is
-`W.projModelOver`. -/
+/-- Under {name}`toEllipticCurveGeomIso`, the structure morphism of {lean}`toEllipticCurveGeom W` is
+{lean}`W.projModelOver`. -/
 @[reassoc (attr := simp)]
 theorem toEllipticCurveGeomIso_hom_projModelOver :
     (toEllipticCurveGeomIso W).hom ≫ W.projModelOver = (toEllipticCurveGeom W).structureMap := by
   simp [toEllipticCurveGeomIso, toEllipticCurveGeom]
 
-/-- Under `toEllipticCurveGeomIso`, the zero section of `toEllipticCurveGeom W` is the zero section
-`[0 : 1 : 0]` of the projective model. -/
+/-- Under {name}`toEllipticCurveGeomIso`, the zero section of {lean}`toEllipticCurveGeom W` is the
+zero section $`[0 : 1 : 0]` of the projective model. -/
 @[reassoc (attr := simp)]
 theorem zero_toEllipticCurveGeomIso_hom :
     (toEllipticCurveGeom W).zero ≫ (toEllipticCurveGeomIso W).hom = W.projModelZero := by
@@ -133,23 +152,24 @@ theorem zero_toEllipticCurveGeomIso_hom :
 
 /-! ### The group law -/
 
-/-- The identification `toEllipticCurveGeomIso` of the total space of `toEllipticCurveGeom W` with
-the projective model `W.projModel`, as an isomorphism of objects of `Over (Spec R)`. It is an
-isomorphism of group schemes over `Spec R`, for the group law `EllipticCurveGeom.grpObj` of
-`toEllipticCurveGeom W` and the group law `grpObjProjModel` of the projective model
-(`isMonHom_toEllipticCurveGeomOverIso_hom`). -/
+/-- The identification {name}`toEllipticCurveGeomIso` of the total space of
+{lean}`toEllipticCurveGeom W` with the projective model {lean}`W.projModel`, as an isomorphism of
+objects of {forward_lean}`Over (Spec R)`. It is an isomorphism of group schemes over
+$`\operatorname{Spec} R`, for the group law {name}`EllipticCurveGeom.grpObj` of
+{lean}`toEllipticCurveGeom W` and the group law {name}`grpObjProjModel` of the projective model
+({forward}`isMonHom_toEllipticCurveGeomOverIso_hom`). -/
 noncomputable def toEllipticCurveGeomOverIso :
     Over.mk (toEllipticCurveGeom W).structureMap ≅ Over.mk W.projModelOver :=
   Over.isoMk (toEllipticCurveGeomIso W)
 
-/-- On total spaces, `toEllipticCurveGeomOverIso` is `toEllipticCurveGeomIso`. -/
+/-- On total spaces, {name}`toEllipticCurveGeomOverIso` is {name}`toEllipticCurveGeomIso`. -/
 @[simp]
 theorem toEllipticCurveGeomOverIso_hom_left :
     (toEllipticCurveGeomOverIso W).hom.left = (toEllipticCurveGeomIso W).hom :=
   (rfl)
 
-/-- On total spaces, the inverse of `toEllipticCurveGeomOverIso` is that of
-`toEllipticCurveGeomIso`. -/
+/-- On total spaces, the inverse of {name}`toEllipticCurveGeomOverIso` is that of
+{name}`toEllipticCurveGeomIso`. -/
 @[simp]
 theorem toEllipticCurveGeomOverIso_inv_left :
     (toEllipticCurveGeomOverIso W).inv.left = (toEllipticCurveGeomIso W).inv :=
@@ -178,8 +198,8 @@ private noncomputable def chart :
   pulledZero_toTotal := by simp
   modelIso_zero := by simp
 
-/-- Under `toEllipticCurveGeomIso`, the addition morphism of `toEllipticCurveGeom W` is the
-Bosma–Lenstra addition morphism of `W`. -/
+/-- Under {name}`toEllipticCurveGeomIso`, the addition morphism of {lean}`toEllipticCurveGeom W` is
+the Bosma–Lenstra addition morphism of {lean}`W`. -/
 @[reassoc (attr := simp)]
 theorem addition_toEllipticCurveGeomIso_hom :
     (toEllipticCurveGeom W).addition ≫ (toEllipticCurveGeomIso W).hom =
@@ -194,8 +214,8 @@ theorem addition_toEllipticCurveGeomIso_hom :
   rw [h]
   exact h2
 
-/-- Under `toEllipticCurveGeomIso`, the negation morphism of `toEllipticCurveGeom W` is the
-negation morphism of the projective model of `W`. -/
+/-- Under {name}`toEllipticCurveGeomIso`, the negation morphism of {lean}`toEllipticCurveGeom W` is
+the negation morphism of the projective model of {lean}`W`. -/
 @[reassoc (attr := simp)]
 theorem neg_toEllipticCurveGeomIso_hom :
     (toEllipticCurveGeom W).neg ≫ (toEllipticCurveGeomIso W).hom =
@@ -209,10 +229,10 @@ theorem neg_toEllipticCurveGeomIso_hom :
   rw [h]
   exact h2
 
-/-- **The projective model of `W` is the group scheme `toEllipticCurveGeom W`**: the identification
-`toEllipticCurveGeomOverIso` is a homomorphism from the group law `EllipticCurveGeom.grpObj` of the
-elliptic curve `toEllipticCurveGeom W` to the group law `grpObjProjModel` of the projective
-model. -/
+/-- *The projective model of {lean}`W` is the group scheme {lean}`toEllipticCurveGeom W`*: the
+identification {name}`toEllipticCurveGeomOverIso` is a homomorphism from the group law
+{name}`EllipticCurveGeom.grpObj` of the elliptic curve {lean}`toEllipticCurveGeom W` to the group
+law {name}`grpObjProjModel` of the projective model. -/
 instance isMonHom_toEllipticCurveGeomOverIso_hom : IsMonHom (toEllipticCurveGeomOverIso W).hom where
   one_hom := by
     ext1
@@ -221,11 +241,11 @@ instance isMonHom_toEllipticCurveGeomOverIso_hom : IsMonHom (toEllipticCurveGeom
     ext1
     simp [Over.tensorHom_left]
 
-/-! ### The `j`-invariant -/
+/-! ### The {name}`j`-invariant -/
 
-/-- **The `j`-invariant of a Weierstrass model.** The `j`-invariant of the elliptic curve
-`toEllipticCurveGeom W` over `Spec R` is the `j`-invariant `W.j` of the equation, as a global
-function on `Spec R`. -/
+/-- *The {name}`j`-invariant of a Weierstrass model.* The {name}`j`-invariant of the elliptic curve
+{lean}`toEllipticCurveGeom W` over $`\operatorname{Spec} R` is the {name}`j`-invariant {lean}`W.j`
+of the equation, as a global function on $`\operatorname{Spec} R`. -/
 @[simp]
 theorem j_toEllipticCurveGeom :
     (toEllipticCurveGeom W).j = (Scheme.ΓSpecIso (.of R)).inv W.j := by
@@ -248,30 +268,33 @@ private theorem isPullback_projModelBaseChange_comp_toEllipticCurveGeomIso_inv :
   (W.isPullback_projModelBaseChange φ).of_iso (.refl _) (toEllipticCurveGeomIso W).symm (.refl _)
     (.refl _) (by simp) (by simp) (by simp [Iso.eq_inv_comp]) (by simp)
 
-/-- The isomorphism identifying the total space of the base change of `toEllipticCurveGeom W` along
-`Spec φ : Spec R' ⟶ Spec R` with the projective model of `W.map φ`. Under it, the structure
-morphism of the base change is `(W.map φ).projModelOver`
-(`toEllipticCurveGeomBaseChangeIso_hom_projModelOver`), its zero section is
-`(W.map φ).projModelZero` (`zero_toEllipticCurveGeomBaseChangeIso_hom`), and its projection to
-`toEllipticCurveGeom W` is the base change morphism `W.projModelBaseChange φ`
-(`toEllipticCurveGeomBaseChangeIso_hom_projModelBaseChange`). -/
+/-- The isomorphism identifying the total space of the base change of {lean}`toEllipticCurveGeom W`
+along $`\operatorname{Spec} \varphi : \operatorname{Spec} R' \longrightarrow \operatorname{Spec} R`
+with the projective model of {lean}`W.map φ`. Under it, the structure morphism of the base change is
+{lean}`(W.map φ).projModelOver` ({forward}`toEllipticCurveGeomBaseChangeIso_hom_projModelOver`), its
+zero section is {lean}`(W.map φ).projModelZero`
+({forward}`zero_toEllipticCurveGeomBaseChangeIso_hom`), and its projection to
+{lean}`toEllipticCurveGeom W` is the base change morphism {lean}`W.projModelBaseChange φ`
+({forward}`toEllipticCurveGeomBaseChangeIso_hom_projModelBaseChange`). -/
 noncomputable def toEllipticCurveGeomBaseChangeIso :
     ((toEllipticCurveGeom W).baseChange (Spec.map (CommRingCat.ofHom φ))).carrier ≅
       (W.map φ).projModel :=
   ((toEllipticCurveGeom W).isPullback_baseChange _).isoIsPullback _ _
     (isPullback_projModelBaseChange_comp_toEllipticCurveGeomIso_inv W φ)
 
-/-- Under `toEllipticCurveGeomBaseChangeIso`, the structure morphism of the base change of
-`toEllipticCurveGeom W` along `Spec φ` is `(W.map φ).projModelOver`. -/
+/-- Under {name}`toEllipticCurveGeomBaseChangeIso`, the structure morphism of the base change of
+{lean}`toEllipticCurveGeom W` along $`\operatorname{Spec} \varphi` is
+{lean}`(W.map φ).projModelOver`. -/
 @[reassoc (attr := simp)]
 theorem toEllipticCurveGeomBaseChangeIso_hom_projModelOver :
     (toEllipticCurveGeomBaseChangeIso W φ).hom ≫ (W.map φ).projModelOver =
       ((toEllipticCurveGeom W).baseChange (Spec.map (CommRingCat.ofHom φ))).structureMap :=
   IsPullback.isoIsPullback_hom_snd ..
 
-/-- Under `toEllipticCurveGeomBaseChangeIso` and `toEllipticCurveGeomIso`, the projection from the
-base change of `toEllipticCurveGeom W` along `Spec φ` to `toEllipticCurveGeom W` is the base change
-morphism `W.projModelBaseChange φ : (W.map φ).projModel ⟶ W.projModel`. -/
+/-- Under {name}`toEllipticCurveGeomBaseChangeIso` and {name}`toEllipticCurveGeomIso`, the
+projection from the base change of {lean}`toEllipticCurveGeom W` along
+$`\operatorname{Spec} \varphi` to {lean}`toEllipticCurveGeom W` is the base change morphism
+{lean}`W.projModelBaseChange φ : (W.map φ).projModel ⟶ W.projModel`. -/
 @[reassoc (attr := simp)]
 theorem toEllipticCurveGeomBaseChangeIso_hom_projModelBaseChange :
     (toEllipticCurveGeomBaseChangeIso W φ).hom ≫ W.projModelBaseChange φ =
@@ -281,19 +304,20 @@ theorem toEllipticCurveGeomBaseChangeIso_hom_projModelBaseChange :
   simp only [Category.assoc, Iso.hom_inv_id, Category.comp_id]
   exact IsPullback.isoIsPullback_hom_fst ..
 
-/-- Under `toEllipticCurveGeomBaseChangeIso`, the zero section of the base change of
-`toEllipticCurveGeom W` along `Spec φ` is the zero section `[0 : 1 : 0]` of the projective model of
-`W.map φ`. -/
+/-- Under {name}`toEllipticCurveGeomBaseChangeIso`, the zero section of the base change of
+{lean}`toEllipticCurveGeom W` along $`\operatorname{Spec} \varphi` is the zero section
+$`[0 : 1 : 0]` of the projective model of {lean}`W.map φ`. -/
 @[reassoc (attr := simp)]
 theorem zero_toEllipticCurveGeomBaseChangeIso_hom :
     ((toEllipticCurveGeom W).baseChange (Spec.map (CommRingCat.ofHom φ))).zero ≫
       (toEllipticCurveGeomBaseChangeIso W φ).hom = (W.map φ).projModelZero := by
   apply (W.isPullback_projModelBaseChange φ).hom_ext <;> simp
 
-/-- **The elliptic curve of `W.map φ` is a base change of that of `W`.** The base change morphism
-`W.projModelBaseChange φ`, read on the total spaces of `toEllipticCurveGeom (W.map φ)` and
-`toEllipticCurveGeom W`, forms a pullback square with the two structure morphisms and
-`Spec φ : Spec R' ⟶ Spec R`. -/
+/-- *The elliptic curve of {lean}`W.map φ` is a base change of that of {lean}`W`.* The base change
+morphism {lean}`W.projModelBaseChange φ`, read on the total spaces of
+{lean}`toEllipticCurveGeom (W.map φ)` and {lean}`toEllipticCurveGeom W`, forms a pullback square
+with the two structure morphisms and
+$`\operatorname{Spec} \varphi : \operatorname{Spec} R' \longrightarrow \operatorname{Spec} R`. -/
 theorem isPullback_toEllipticCurveGeomIso_hom_projModelBaseChange :
     IsPullback ((toEllipticCurveGeomIso (W.map φ)).hom ≫ W.projModelBaseChange φ ≫
         (toEllipticCurveGeomIso W).inv) (toEllipticCurveGeom (W.map φ)).structureMap
@@ -302,8 +326,8 @@ theorem isPullback_toEllipticCurveGeomIso_hom_projModelBaseChange :
     (toEllipticCurveGeomIso _).symm (.refl _) (.refl _) (.refl _) (by simp)
     (by simp [Iso.eq_inv_comp]) (by simp) (by simp)
 
-/-- The base change morphism from `toEllipticCurveGeom (W.map φ)` to `toEllipticCurveGeom W`
-carries the zero section of the former to that of the latter. -/
+/-- The base change morphism from {lean}`toEllipticCurveGeom (W.map φ)` to
+{lean}`toEllipticCurveGeom W` carries the zero section of the former to that of the latter. -/
 @[reassoc]
 theorem zero_toEllipticCurveGeomIso_hom_projModelBaseChange :
     (toEllipticCurveGeom (W.map φ)).zero ≫ (toEllipticCurveGeomIso (W.map φ)).hom ≫
@@ -321,10 +345,11 @@ namespace TauCeti.AlgebraicGeometry.EllipticCurveGeom
 
 variable {R : Type u} [CommRing R] [IsLocalRing R] (E : EllipticCurveGeom (Spec (.of R)))
 
-/-- **An elliptic curve over a local ring is the projective model of a Weierstrass equation.** For
-an elliptic curve `E` over `Spec R`, with `R` a local ring, there are an elliptic Weierstrass curve
-`W` over `R` and an isomorphism of the total space of `toEllipticCurveGeom W` with that of `E` over
-`Spec R`, carrying the zero section `[0 : 1 : 0]` to the zero section of `E`. -/
+/-- *An elliptic curve over a local ring is the projective model of a Weierstrass equation.* For an
+elliptic curve {lean}`E` over $`\operatorname{Spec} R`, with {lean}`R` a local ring, there are an
+elliptic Weierstrass curve $`W` over {lean}`R` and an isomorphism of the total space of
+$`\operatorname{toEllipticCurveGeom}(W)` with that of {lean}`E` over $`\operatorname{Spec} R`,
+carrying the zero section $`[0 : 1 : 0]` to the zero section of {lean}`E`. -/
 theorem exists_iso_toEllipticCurveGeom :
     ∃ (W : WeierstrassCurve R) (_ : W.IsElliptic)
       (e : W.toEllipticCurveGeom.carrier ≅ E.carrier),

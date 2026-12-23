@@ -10,40 +10,47 @@ public import Mathlib.FieldTheory.Galois.Basic
 import TauCeti.Algebra.Algebra.Equiv
 import Mathlib.Analysis.Normed.Unbundled.SpectralNorm
 import Mathlib.FieldTheory.Galois.Infinite
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Galois equivariance of the Tate uniformisation
 
-Let `K` be a complete non-archimedean normed field and `q ∈ Kˣ` with `‖q‖ < 1`, so that the Tate
-curve `E_q` is an elliptic curve over `K`. For a complete normed extension `L` of `K`, the Tate
-uniformisation over `L`
+Let $`K` be a complete non-archimedean normed field and $`q \in K^x` with $`\|q\| < 1`, so that the
+Tate curve $`E_q` is an elliptic curve over $`K`. For a complete normed extension $`L` of $`K`, the
+Tate uniformisation over $`L`
 
-```text
+```
 tateUniformizationBaseChange L q hq : Lˣ / q^ℤ → E_q(L)
 ```
 
-commutes with every continuous `K`-algebra map, which acts on parameters through
-`tateParameterMap`. Every `K`-automorphism of an algebraic extension preserves the spectral norm,
-which is the norm of `L`, so it is continuous and the uniformisation is **Galois-equivariant**
-(`map_algEquiv_tateUniformizationBaseChange`).
+commutes with every continuous $`K`-algebra map, which acts on parameters through
+{name (full := TauCeti.tateParameterMap)}`tateParameterMap`. Every $`K`-automorphism of an algebraic
+extension preserves the spectral norm, which is the norm of $`L`, so it is continuous and the
+uniformisation is *Galois-equivariant*
+({forward (full := TauCeti.map_algEquiv_tateUniformizationBaseChange)}`map_algEquiv_tateUniformizationBaseChange`).
 
-On the parameter side, for a finite Galois extension `L/K` and `q` of infinite order, a class in
-`Lˣ / q^ℤ` is fixed by `Gal(L/K)` exactly when it comes from `Kˣ / q^ℤ`
-(`mem_range_tateParameterBaseChange_iff`). Indeed if `σ u = u qⁿ`, then `σᵏ u = u q^{kn}`, and
-`σ` has finite order. This is the parameter half of Galois descent for the uniformisation: by
-equivariance, a point `tateUniformizationBaseChange L q hq x` fixed by `Gal(L/K)` has a fixed
-parameter `x`, and hence one defined over `K`, as soon as the uniformisation is injective.
+On the parameter side, for a finite Galois extension $`L/K` and $`q` of infinite order, a class in
+$`L^x / q^{\mathbb{Z}}` is fixed by $`\operatorname{Gal}(L/K)` exactly when it comes from
+$`K^x / q^{\mathbb{Z}}`
+({forward (full := TauCeti.mem_range_tateParameterBaseChange_iff)}`mem_range_tateParameterBaseChange_iff`).
+Indeed if $`\sigma u = u q^n`, then $`\sigma^k u = u q^{kn}`, and $`\sigma` has finite order. This
+is the parameter half of Galois descent for the uniformisation: by equivariance, a point
+{name (full := TauCeti.tateUniformizationBaseChange)}`tateUniformizationBaseChange` applied to $`L`,
+$`q`, $`hq` and $`x` fixed by $`\operatorname{Gal}(L/K)` has a fixed parameter $`x`, and hence one
+defined over $`K`, as soon as the uniformisation is injective.
 
 ## Main results
 
-* `TauCeti.map_algEquiv_tateUniformizationBaseChange`: Galois equivariance.
-* `TauCeti.mem_range_tateParameterBaseChange_iff`: the Galois-fixed parameters are those
-  defined over `K`.
+* {forward}`TauCeti.map_algEquiv_tateUniformizationBaseChange`: Galois equivariance.
+* {forward}`TauCeti.mem_range_tateParameterBaseChange_iff`: the Galois-fixed parameters are those
+  defined over $`K`.
 
 ## References
 
-* J. H. Silverman, *Advanced Topics in the Arithmetic of Elliptic Curves*, V.3.
-* J. Tate, *A review of non-Archimedean elliptic functions* (1995).
+* J. H. Silverman, _Advanced Topics in the Arithmetic of Elliptic Curves_, V.3.
+* J. Tate, _A review of non-Archimedean elliptic functions_ (1995).
 -/
 
 public section
@@ -58,9 +65,10 @@ section Fixed
 
 variable {K L : Type*} [Field K] [Field L] [Algebra K L]
 
-/-- **The Galois-fixed Tate parameters are those defined over the ground field.** For a finite
-Galois extension `L/K` and `q ∈ Kˣ` of infinite order, a class in `Lˣ / q^ℤ` is fixed by every
-`K`-automorphism of `L` exactly when it is the image of a class in `Kˣ / q^ℤ`. -/
+/-- *The Galois-fixed Tate parameters are those defined over the ground field.* For a finite Galois
+extension $`L/K` and $`q \in K^x` of infinite order, a class in $`L^x / q^{\mathbb{Z}}` is fixed by
+every {lean}`K`-automorphism of {lean}`L` exactly when it is the image of a class in
+$`K^x / q^{\mathbb{Z}}`. -/
 theorem mem_range_tateParameterBaseChange_iff [FiniteDimensional K L] [IsGalois K L] {q : Kˣ}
     (hq : ¬ IsOfFinOrder q)
     (x : Lˣ ⧸ Subgroup.zpowers (Units.map (algebraMap K L : K →* L) q)) :
@@ -104,9 +112,9 @@ end Fixed
 variable {K L : Type*} [NormedField K] [CompleteSpace K] [IsUltrametricDist K] [NormedField L]
   [NormedAlgebra K L] [CompleteSpace L] [IsUltrametricDist L] [DecidableEq L]
 
-/-- **The Tate uniformisation is Galois-equivariant.** For an algebraic extension `L/K`, every
-`K`-automorphism `σ` of `L` is an isometry, and applying `σ` to the image of a parameter `x`
-gives the image of `σ x`. -/
+/-- *The Tate uniformisation is Galois-equivariant.* For an algebraic extension $`L/K`, every
+{lean}`K`-automorphism {lean}`σ` of {lean}`L` is an isometry, and applying {lean}`σ` to the image of
+a parameter {lean}`x` gives the image of $`\sigma x`. -/
 theorem map_algEquiv_tateUniformizationBaseChange [Algebra.IsAlgebraic K L] (q : Kˣ)
     (hq : ‖(q : K)‖ < 1) (σ : L ≃ₐ[K] L)
     (x : Lˣ ⧸ Subgroup.zpowers (Units.map (algebraMap K L : K →* L) q)) :

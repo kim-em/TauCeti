@@ -7,33 +7,38 @@ module
 
 public import TauCeti.AlgebraicGeometry.EllipticCurve.Affine.FunctionField.Translation.FixedField
 public import TauCeti.AlgebraicGeometry.EllipticCurve.Affine.FunctionField.Translation.Place
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Vélu's quotient coordinates
 
-For a finite subgroup `Φ` of rational points of an elliptic curve, Vélu's functions are
+For a finite subgroup $`\Phi` of rational points of an elliptic curve, Vélu's functions are
 
-`X_Φ = x + ∑_{Q ∈ Φ, Q ≠ O} (x ∘ τ_Q - x(Q))`,
-`Y_Φ = y + ∑_{Q ∈ Φ, Q ≠ O} (y ∘ τ_Q - y(Q))`.
+$`X_{\Phi} = x + \sum_{Q \in \Phi, Q \ne O} (x \circ \tau_Q - x(Q))`,
+$`Y_{\Phi} = y + \sum_{Q \in \Phi, Q \ne O} (y \circ \tau_Q - y(Q))`.
 
-They are functions in the original function field, invariant under every translation in `Φ`.
-Their poles are exactly the places in the `Φ`-orbit of infinity, with orders two and three,
+They are functions in the original function field, invariant under every translation in $`\Phi`.
+Their poles are exactly the places in the $`\Phi`-orbit of infinity, with orders two and three,
 respectively. At infinity only the identity translation contributes a pole. In particular these
-functions are nonconstant, even when the characteristic divides the order of `Φ`.
-The lemmas `infinityPlace_veluX_sub_genericX_lt_one` and
-`infinityPlace_veluY_sub_genericY_lt_one` sharpen this comparison: the differences vanish at
-infinity, by the point–place dictionary and the valuation formula for translations.
-The equation relating the coordinates is established in `Isogeny/Velu/Equation.lean`.
+functions are nonconstant, even when the characteristic divides the order of $`\Phi`. The lemmas
+{forward (full := WeierstrassCurve.Affine.infinityPlace_veluX_sub_genericX_lt_one)}`infinityPlace_veluX_sub_genericX_lt_one`
+and
+{forward (full := WeierstrassCurve.Affine.infinityPlace_veluY_sub_genericY_lt_one)}`infinityPlace_veluY_sub_genericY_lt_one`
+sharpen this comparison: the differences vanish at infinity, by the point–place dictionary and the
+valuation formula for translations. The equation relating the coordinates is established in
+{module -checked}`TauCeti.AlgebraicGeometry.EllipticCurve.Isogeny.Velu.Equation`.
 
 The sums below include the identity. The coordinate accessors are zero there, and translation
-by the identity fixes `x` and `y`, so this is precisely the displayed normalization, not an
-average divided by `#Φ`.
+by the identity fixes $`x` and $`y`, so this is precisely the displayed normalization, not an
+average divided by $`\#\Phi`.
 
 ## References
 
-* J. Vélu, *Isogénies entre courbes elliptiques*, C. R. Acad. Sci. Paris Sér. A 273 (1971),
+* J. Vélu, _Isogénies entre courbes elliptiques_, C. R. Acad. Sci. Paris Sér. A 273 (1971),
   238–241.
-* S. Galbraith, *Mathematics of Public Key Cryptography*, §25.1.
+* S. Galbraith, _Mathematics of Public Key Cryptography_, §25.1.
 -/
 
 public section
@@ -48,48 +53,48 @@ variable {F : Type*} [Field F] [DecidableEq F] (W : Affine F) [W.IsElliptic]
 
 attribute [local instance] Fintype.ofFinite
 
-/-- Vélu's normalized `x`-coordinate for the quotient by `Φ`. -/
+/-- Vélu's normalized $`x`-coordinate for the quotient by {lean}`Φ`. -/
 noncomputable def _root_.WeierstrassCurve.Affine.veluX : W.FunctionField :=
   ∑ Q : Φ, (translation W Q (genericX W) -
     algebraMap F W.FunctionField (Point.xCoord (Q : (W⁄F).toAffine.Point)))
 
-/-- Vélu's normalized `y`-coordinate for the quotient by `Φ`. -/
+/-- Vélu's normalized $`y`-coordinate for the quotient by {lean}`Φ`. -/
 noncomputable def _root_.WeierstrassCurve.Affine.veluY : W.FunctionField :=
   ∑ Q : Φ, (translation W Q (genericY W) -
     algebraMap F W.FunctionField (Point.yCoord (Q : (W⁄F).toAffine.Point)))
 
-/-- The normalized `x`-coordinate as a sum of translated functions minus a constant. -/
+/-- The normalized $`x`-coordinate as a sum of translated functions minus a constant. -/
 theorem _root_.WeierstrassCurve.Affine.veluX_def :
     veluX W Φ = (∑ Q : Φ, translation W Q (genericX W)) -
       algebraMap F W.FunctionField (∑ Q : Φ, Point.xCoord (Q : (W⁄F).toAffine.Point)) := by
   simp only [veluX, Finset.sum_sub_distrib, map_sum]
 
-/-- The normalized `y`-coordinate as a sum of translated functions minus a constant. -/
+/-- The normalized $`y`-coordinate as a sum of translated functions minus a constant. -/
 theorem _root_.WeierstrassCurve.Affine.veluY_def :
     veluY W Φ = (∑ Q : Φ, translation W Q (genericY W)) -
       algebraMap F W.FunctionField (∑ Q : Φ, Point.yCoord (Q : (W⁄F).toAffine.Point)) := by
   simp only [veluY, Finset.sum_sub_distrib, map_sum]
 
-/-- Every translation by a point of `Φ` fixes Vélu's `x`-coordinate. -/
+/-- Every translation by a point of {lean}`Φ` fixes Vélu's $`x`-coordinate. -/
 @[simp]
 theorem _root_.WeierstrassCurve.Affine.translation_veluX (P : Φ) :
     translation W P (veluX W Φ) = veluX W Φ := by
   rw [veluX_def, map_sub, translation_sum, AlgEquiv.commutes]
 
-/-- Every translation by a point of `Φ` fixes Vélu's `y`-coordinate. -/
+/-- Every translation by a point of {lean}`Φ` fixes Vélu's $`y`-coordinate. -/
 @[simp]
 theorem _root_.WeierstrassCurve.Affine.translation_veluY (P : Φ) :
     translation W P (veluY W Φ) = veluY W Φ := by
   rw [veluY_def, map_sub, translation_sum, AlgEquiv.commutes]
 
-/-- Vélu's `x`-coordinate belongs to the translation fixed field. -/
+/-- Vélu's $`x`-coordinate belongs to the translation fixed field. -/
 @[simp 1100]
 theorem _root_.WeierstrassCurve.Affine.veluX_mem_translationFixedField :
     veluX W Φ ∈ translationFixedField W Φ := by
   rw [mem_translationFixedField_iff]
   exact fun P hP ↦ translation_veluX W Φ ⟨P, hP⟩
 
-/-- Vélu's `y`-coordinate belongs to the translation fixed field. -/
+/-- Vélu's $`y`-coordinate belongs to the translation fixed field. -/
 @[simp 1100]
 theorem _root_.WeierstrassCurve.Affine.veluY_mem_translationFixedField :
     veluY W Φ ∈ translationFixedField W Φ := by
@@ -141,7 +146,7 @@ private theorem infinityPlace_sum_translation_sub_lt_one (f : W.FunctionField)
   exact (Finset.mem_erase.mp hQ).1 (Subtype.ext
     (by simpa only [hzero, map_zero, AddSubgroup.coe_zero] using hP.symm))
 
-/-- The difference between Vélu's normalized `x`-coordinate and `x` vanishes at infinity
+/-- The difference between Vélu's normalized $`x`-coordinate and $`x` vanishes at infinity
 (Vélu, 1971). -/
 theorem _root_.WeierstrassCurve.Affine.infinityPlace_veluX_sub_genericX_lt_one :
     W.infinityPlace (veluX W Φ - genericX W) < 1 := by
@@ -153,7 +158,7 @@ theorem _root_.WeierstrassCurve.Affine.infinityPlace_veluX_sub_genericX_lt_one :
   · rw [Point.xCoord_some, coe_pointEquivDegreeOnePlace_some]
     exact valuation_pointPlace_genericX_sub_lt_one W he.1
 
-/-- The difference between Vélu's normalized `y`-coordinate and `y` vanishes at infinity
+/-- The difference between Vélu's normalized $`y`-coordinate and $`y` vanishes at infinity
 (Vélu, 1971). -/
 theorem _root_.WeierstrassCurve.Affine.infinityPlace_veluY_sub_genericY_lt_one :
     W.infinityPlace (veluY W Φ - genericY W) < 1 := by
@@ -165,7 +170,7 @@ theorem _root_.WeierstrassCurve.Affine.infinityPlace_veluY_sub_genericY_lt_one :
   · rw [Point.yCoord_some, coe_pointEquivDegreeOnePlace_some]
     exact valuation_pointPlace_genericY_sub_lt_one W he.1
 
-/-- Vélu's `x`-coordinate has the same double pole at infinity as `x`. -/
+/-- Vélu's $`x`-coordinate has the same double pole at infinity as $`x`. -/
 @[simp]
 theorem _root_.WeierstrassCurve.Affine.infinityPlace_veluX :
     W.infinityPlace (veluX W Φ) = WithZero.exp (2 : ℤ) := by
@@ -173,7 +178,7 @@ theorem _root_.WeierstrassCurve.Affine.infinityPlace_veluX :
   · exact infinityPlace.X W
   · simpa only [← genericX_def, genericX_eq_algebraMap] using W.one_lt_infinityPlace_X
 
-/-- Vélu's `y`-coordinate has the same triple pole at infinity as `y`. -/
+/-- Vélu's $`y`-coordinate has the same triple pole at infinity as $`y`. -/
 @[simp]
 theorem _root_.WeierstrassCurve.Affine.infinityPlace_veluY :
     W.infinityPlace (veluY W Φ) = WithZero.exp (3 : ℤ) := by
@@ -182,7 +187,7 @@ theorem _root_.WeierstrassCurve.Affine.infinityPlace_veluY :
   · rw [infinityPlace.mk_Y W, ← WithZero.exp_zero, WithZero.exp_lt_exp]
     norm_num
 
-/-- Vélu's `x`-coordinate is nonzero, including when the characteristic divides `#Φ`. -/
+/-- Vélu's $`x`-coordinate is nonzero, including when the characteristic divides $`\#\Phi`. -/
 @[simp]
 theorem _root_.WeierstrassCurve.Affine.veluX_ne_zero : veluX W Φ ≠ 0 := by
   intro h
@@ -190,7 +195,7 @@ theorem _root_.WeierstrassCurve.Affine.veluX_ne_zero : veluX W Φ ≠ 0 := by
   rw [h, map_zero] at hv
   exact WithZero.exp_ne_zero hv.symm
 
-/-- Vélu's `y`-coordinate is nonzero, including when the characteristic divides `#Φ`. -/
+/-- Vélu's $`y`-coordinate is nonzero, including when the characteristic divides $`\#\Phi`. -/
 @[simp]
 theorem _root_.WeierstrassCurve.Affine.veluY_ne_zero : veluY W Φ ≠ 0 := by
   intro h
@@ -198,31 +203,31 @@ theorem _root_.WeierstrassCurve.Affine.veluY_ne_zero : veluY W Φ ≠ 0 := by
   rw [h, map_zero] at hv
   exact WithZero.exp_ne_zero hv.symm
 
-/-- The order of Vélu's `x`-coordinate at infinity is `-2`. -/
+/-- The order of Vélu's $`x`-coordinate at infinity is $`-2`. -/
 @[simp]
 theorem _root_.WeierstrassCurve.Affine.ord_infinity_veluX :
     (Place.infinity W).ord (veluX W Φ) = -2 := by
   rw [(Place.infinity W).ord_eq_iff_valuation_eq_exp_neg (veluX_ne_zero W Φ)]
   simp
 
-/-- The order of Vélu's `y`-coordinate at infinity is `-3`. -/
+/-- The order of Vélu's $`y`-coordinate at infinity is $`-3`. -/
 @[simp]
 theorem _root_.WeierstrassCurve.Affine.ord_infinity_veluY :
     (Place.infinity W).ord (veluY W Φ) = -3 := by
   rw [(Place.infinity W).ord_eq_iff_valuation_eq_exp_neg (veluY_ne_zero W Φ)]
   simp
 
-/-- Vélu's `x`-coordinate is transcendental over the ground field. -/
+/-- Vélu's $`x`-coordinate is transcendental over the ground field. -/
 theorem _root_.WeierstrassCurve.Affine.transcendental_veluX :
     Transcendental F (veluX W Φ) :=
   (Place.infinity W).transcendental_of_ord_ne_zero (by simp)
 
-/-- Vélu's `y`-coordinate is transcendental over the ground field. -/
+/-- Vélu's $`y`-coordinate is transcendental over the ground field. -/
 theorem _root_.WeierstrassCurve.Affine.transcendental_veluY :
     Transcendental F (veluY W Φ) :=
   (Place.infinity W).transcendental_of_ord_ne_zero (by simp)
 
-/-- Every place in the subgroup orbit is a double pole of Vélu's `x`-coordinate. -/
+/-- Every place in the subgroup orbit is a double pole of Vélu's $`x`-coordinate. -/
 theorem _root_.WeierstrassCurve.Affine.ord_translation_infinity_veluX (Q : Φ) :
     (translation W Q • Place.infinity W).ord (veluX W Φ) = -2 := by
   rw [Place.ord_smul, ← AlgEquiv.aut_inv, ← translation_neg]
@@ -230,7 +235,7 @@ theorem _root_.WeierstrassCurve.Affine.ord_translation_infinity_veluX (Q : Φ) :
     congrArg (Place.infinity W).ord (translation_veluX W Φ (-Q)) |>.trans
       (ord_infinity_veluX W Φ)
 
-/-- Every place in the subgroup orbit is a triple pole of Vélu's `y`-coordinate. -/
+/-- Every place in the subgroup orbit is a triple pole of Vélu's $`y`-coordinate. -/
 theorem _root_.WeierstrassCurve.Affine.ord_translation_infinity_veluY (Q : Φ) :
     (translation W Q • Place.infinity W).ord (veluY W Φ) = -3 := by
   rw [Place.ord_smul, ← AlgEquiv.aut_inv, ← translation_neg]
@@ -252,7 +257,7 @@ private theorem valuation_normalized_sum_le_one (r : W.CoordinateRing) (c : F)
   simpa only [Place.valuation_smul, AlgEquiv.aut_inv, AlgEquiv.symm_symm] using
     Place.valuation_algebraMap_le_one_of_ne_infinity hQ r
 
-/-- Vélu's `x`-coordinate is regular away from the subgroup orbit. -/
+/-- Vélu's $`x`-coordinate is regular away from the subgroup orbit. -/
 theorem _root_.WeierstrassCurve.Affine.valuation_veluX_le_one
     (P : Place F W.FunctionField)
     (hP : ∀ Q : Φ, P ≠ translation W Q • Place.infinity W) :
@@ -260,7 +265,7 @@ theorem _root_.WeierstrassCurve.Affine.valuation_veluX_le_one
   rw [veluX_def, genericX_def]
   exact valuation_normalized_sum_le_one W Φ _ _ P hP
 
-/-- Vélu's `y`-coordinate is regular away from the subgroup orbit. -/
+/-- Vélu's $`y`-coordinate is regular away from the subgroup orbit. -/
 theorem _root_.WeierstrassCurve.Affine.valuation_veluY_le_one
     (P : Place F W.FunctionField)
     (hP : ∀ Q : Φ, P ≠ translation W Q • Place.infinity W) :
@@ -268,7 +273,7 @@ theorem _root_.WeierstrassCurve.Affine.valuation_veluY_le_one
   rw [veluY_def, genericY_def]
   exact valuation_normalized_sum_le_one W Φ _ _ P hP
 
-/-- The poles of Vélu's `x`-coordinate are exactly the places in the subgroup orbit. -/
+/-- The poles of Vélu's $`x`-coordinate are exactly the places in the subgroup orbit. -/
 @[simp]
 theorem _root_.WeierstrassCurve.Affine.one_lt_valuation_veluX_iff
     (P : Place F W.FunctionField) :
@@ -282,7 +287,7 @@ theorem _root_.WeierstrassCurve.Affine.one_lt_valuation_veluX_iff
     ord_translation_infinity_veluX, ← WithZero.exp_zero, WithZero.exp_lt_exp]
   norm_num
 
-/-- The poles of Vélu's `y`-coordinate are exactly the places in the subgroup orbit. -/
+/-- The poles of Vélu's $`y`-coordinate are exactly the places in the subgroup orbit. -/
 @[simp]
 theorem _root_.WeierstrassCurve.Affine.one_lt_valuation_veluY_iff
     (P : Place F W.FunctionField) :

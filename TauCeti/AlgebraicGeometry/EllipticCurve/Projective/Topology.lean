@@ -9,6 +9,8 @@ public import TauCeti.AlgebraicGeometry.EllipticCurve.Projective.Projectivizatio
 public import TauCeti.Topology.Algebra.Projectivization.ZeroLocus
 import TauCeti.AlgebraicGeometry.EllipticCurve.Projective.CoordinateRing
 
+set_option doc.verso true
+
 /-!
 # The analytic topology on projective Weierstrass points
 
@@ -26,7 +28,7 @@ of a singular cubic need not be compact.
 
 ## References
 
-* J. H. Silverman, *The Arithmetic of Elliptic Curves*, VI.1.
+* J. H. Silverman, _The Arithmetic of Elliptic Curves_, VI.1.
 -/
 
 public section

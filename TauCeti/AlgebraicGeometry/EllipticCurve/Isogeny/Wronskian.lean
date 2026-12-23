@@ -8,52 +8,60 @@ module
 public import TauCeti.AlgebraicGeometry.EllipticCurve.Isogeny.Differential
 public import TauCeti.AlgebraicGeometry.EllipticCurve.Isogeny.XRatFunc
 public import Mathlib.RingTheory.Polynomial.Wronskian
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# The Wronskian of the `x`-coordinate of an isogeny
+# The Wronskian of the $`x`-coordinate of an isogeny
 
-Let `φ : W₁ → W₂` be an isogeny of elliptic curves, with `x ∘ φ = r(x)` for the rational function
-`r = N / D = φ.xRatFunc` in lowest terms, and suppose that `φ` pulls the invariant differential
-`ω₂ = dx / u₂` back to `c ω₁`, where `u = 2y + a₁x + a₃`. Pulling `ω₂` back coordinate by
-coordinate gives `φ^*ω₂ = d(r(x)) / φ^*u₂ = r'(x) dx / φ^*u₂`, and comparing with `c dx / u₁`
-yields
+Let $`\varphi : W_1 \to W_2` be an isogeny of elliptic curves, with $`x \circ \varphi = r(x)` for
+the rational function $`r = N / D`, the {name}`TauCeti.Isogeny.xRatFunc` of $`\varphi` in lowest
+terms, and suppose that $`\varphi` pulls the invariant differential $`\omega_2 = dx / u_2` back to
+$`c \omega_1`, where $`u = 2y + a_1x + a_3`. Pulling $`\omega_2` back coordinate by coordinate gives
+$`\varphi^*\omega_2 = d(r(x)) / \varphi^*u_2 = r'(x)\, dx / \varphi^*u_2`, and comparing with
+$`c dx / u_1` yields
 
-  `w(x) u₁ = c D(x)² φ^*u₂`,  where  `w = D N' - D' N`
+  $`w(x) u_1 = c D(x)^2 \varphi^*u_2`,  where  $`w = D N' - D' N`
 
-is the **Wronskian** `Polynomial.wronskian D N` of the denominator and numerator, so that
-`r' = w / D²`. In the language of Silverman III.4, when `φ` is separable (`c ≠ 0`),
-`φ^*u₂ = s(x) u₁` for the odd part `s = w / (c D²)` of `φ`, and the identity says `r' = c s`. For
-inseparable `φ` both `c` and `w` vanish, and the identity carries no information about `s`.
+is the *Wronskian* {name}`Polynomial.wronskian` $`(D, N)` of the denominator and numerator, so that
+$`r' = w / D^2`. In the language of Silverman III.4, when $`\varphi` is separable ($`c \ne 0`),
+$`\varphi^*u_2 = s(x) u_1` for the odd part $`s = w / (c D^2)` of $`\varphi`, and the identity says
+$`r' = c s`. For inseparable $`\varphi` both $`c` and $`w` vanish, and the identity carries no
+information about $`s`.
 
-Squaring it and using `u² = Ψ₂Sq(x) = 4x³ + b₂x² + 2b₄x + b₆` on both curves turns it into an
-identity of polynomials, with no reference to `y`:
+Squaring it and using $`u^2 = \Psi_2\mathrm{Sq}(x) = 4x^3 + b_2x^2 + 2b_4x + b_6` on both curves
+turns it into an identity of polynomials, with no reference to $`y`:
 
-  `w² Ψ₂Sq₁ = c² D · D³ Ψ₂Sq₂(N / D)`,
+  $`w^2 \Psi_2\mathrm{Sq}_1 = c^2 D \cdot D^3 \Psi_2\mathrm{Sq}_2(N / D)`,
 
-where `D³ Ψ₂Sq₂(N / D) = 4N³ + b₂'N²D + 2b₄'ND² + b₆'D³`. Evaluated at a point where `D` does not
-vanish, and when `c ≠ 0`, this is `Ψ₂Sq₂(r(x)) = s(x)² Ψ₂Sq₁(x)` with `s = w / (c D²)`. These are
-the two identities by which the real period integral transforms under `x ↦ r(x)`
-(`WeierstrassCurve.ofReal_abs_mul_realPeriodLIntegral_eq_setLIntegral_encard`).
+where $`D^3 \Psi_2\mathrm{Sq}_2(N / D) = 4N^3 + b_2'N^2D + 2b_4'ND^2 + b_6'D^3`. Evaluated at a
+point where $`D` does not vanish, and when $`c \ne 0`, this is
+$`\Psi_2\mathrm{Sq}_2(r(x)) = s(x)^2 \Psi_2\mathrm{Sq}_1(x)` with $`s = w / (c D^2)`. These are the
+two identities by which the real period integral transforms under $`x \mapsto r(x)`
+({name (scope := "TauCeti.AlgebraicGeometry.EllipticCurve.RealPeriod.Basic")}`WeierstrassCurve.ofReal_abs_mul_realPeriodLIntegral_eq_setLIntegral_encard`).
 
-For `φ = [n]` the first identity is
-`TauCeti.Isogeny.wronskian_Φ_ΨSq_mul_invariantDifferentialDenom`, there stated with the division
-polynomials `Φₙ` and `ΨSqₙ` in place of `N` and `D`.
+For $`\varphi = [n]` the first identity is
+{name (scope := "TauCeti.AlgebraicGeometry.EllipticCurve.Isogeny.MulByInt.Wronskian")}`TauCeti.Isogeny.wronskian_Φ_ΨSq_mul_invariantDifferentialDenom`,
+there stated with the division polynomials $`\Phi_n` and $`\Psi\mathrm{Sq}_n` in place of $`N` and
+$`D`.
 
 ## Main results
 
-* `TauCeti.Isogeny.aeval_wronskian_xRatFunc_mul_invariantDifferentialDenom`:
-  `w(x) u₁ = c D(x)² φ^*u₂` in the function field of `W₁`.
-* `TauCeti.Isogeny.wronskian_xRatFunc_ne_zero`: for a separable isogeny (`c ≠ 0`) the Wronskian is
-  nonzero.
-* `TauCeti.Isogeny.wronskian_xRatFunc_sq_mul_Ψ₂Sq`: the polynomial identity
-  `w² Ψ₂Sq₁ = c² D (4N³ + b₂'N²D + 2b₄'ND² + b₆'D³)`.
-* `TauCeti.Isogeny.eval_wronskian_xRatFunc_sq_mul_eval_Ψ₂Sq`: its value at a point `x₀`,
-  `w(x₀)² Ψ₂Sq₁(x₀) = c² D(x₀)⁴ Ψ₂Sq₂(r(x₀))`.
+* {forward}`TauCeti.Isogeny.aeval_wronskian_xRatFunc_mul_invariantDifferentialDenom`:
+  $`w(x) u_1 = c D(x)^2 \varphi^*u_2` in the function field of $`W_1`.
+* {forward}`TauCeti.Isogeny.wronskian_xRatFunc_ne_zero`: for a separable isogeny ($`c \ne 0`) the
+  Wronskian is nonzero.
+* {forward}`TauCeti.Isogeny.wronskian_xRatFunc_sq_mul_Ψ₂Sq`: the polynomial identity
+  $`w^2 \Psi_2\mathrm{Sq}_1 = c^2 D (4N^3 + b_2'N^2D + 2b_4'ND^2 + b_6'D^3)`.
+* {forward}`TauCeti.Isogeny.eval_wronskian_xRatFunc_sq_mul_eval_Ψ₂Sq`: its value at a point $`x_0`,
+  $`w(x_0)^2 \Psi_2\mathrm{Sq}_1(x_0) = c^2 D(x_0)^4 \Psi_2\mathrm{Sq}_2(r(x_0))`.
 
 ## References
 
-* [J. Silverman, *The Arithmetic of Elliptic Curves*][silverman2009], III.4 (the shape
-  `φ(x, y) = (r(x), y s(x) + t(x))` of an isogeny) and III.5 (`φ^*ω₂ = c ω₁`).
+* {cite "silverman2009"}[J. Silverman, _The Arithmetic of Elliptic Curves_], III.4 (the shape
+  $`\varphi(x, y) = (r(x), y s(x) + t(x))` of an isogeny) and III.5
+  ($`\varphi^*\omega_2 = c \omega_1`).
 -/
 
 public section
@@ -73,12 +81,12 @@ variable {φ : Isogeny W₁ W₂} {c : F}
   (hc : φ.pullbackDifferential (invariantDifferential W₂) = c • invariantDifferential W₁)
 include hc
 
-/-- **The Wronskian identity of an isogeny**: if `φ^*ω₂ = c ω₁`, then
+/-- *The Wronskian identity of an isogeny*: if $`\varphi^*\omega_2 = c \omega_1`, then
 
-  `w(x) u₁ = c D(x)² φ^*u₂`,
+  $`w(x) u_1 = c D(x)^2 \varphi^*u_2`,
 
-where `w` is the Wronskian of `φ.xRatFunc = N / D` and `u = 2y + a₁x + a₃` is the denominator of
-the invariant differential. -/
+where $`w` is the Wronskian of {lean}`φ.xRatFunc` $`= N / D` and $`u = 2y + a_1x + a_3` is the
+denominator of the invariant differential. -/
 -- Proof: `φ^*ω₂ = d(N(x) / D(x)) / φ^*u₂` by the quotient rule is `w(x) / (D(x)² φ^*u₂) dx`, and
 -- `c ω₁ = c / u₁ dx`; the common factor `dx` cancels.
 theorem aeval_wronskian_xRatFunc_mul_invariantDifferentialDenom :
@@ -101,8 +109,9 @@ theorem aeval_wronskian_xRatFunc_mul_invariantDifferentialDenom :
   field_simp at hscal
   linear_combination hscal
 
-/-- **The Wronskian of a separable isogeny is nonzero**: if `φ^*ω₂ = c ω₁` with `c ≠ 0`, then
-`D N' - D' N ≠ 0`, so the `x`-coordinate `r = N / D` of `φ` has nonzero derivative. -/
+/-- *The Wronskian of a separable isogeny is nonzero*: if $`\varphi^*\omega_2 = c \omega_1` with
+$`c \ne 0`, then $`D N' - D' N \ne 0`, so the $`x`-coordinate $`r = N / D` of {lean}`φ` has nonzero
+derivative. -/
 theorem wronskian_xRatFunc_ne_zero (hc0 : c ≠ 0) :
     wronskian φ.xRatFunc.denom φ.xRatFunc.num ≠ 0 := by
   intro h
@@ -112,13 +121,13 @@ theorem wronskian_xRatFunc_ne_zero (hc0 : c ≠ 0) :
     ((map_ne_zero φ.fieldPullback).2 (invariantDifferentialDenom_ne_zero W₂)) h'
   exact (map_ne_zero_iff _ (algebraMap F W₁.FunctionField).injective).2 hc0
 
-/-- **The Wronskian identity with `y` eliminated**: if `φ^*ω₂ = c ω₁`, then
+/-- *The Wronskian identity with $`y` eliminated*: if $`\varphi^*\omega_2 = c \omega_1`, then
 
-  `w² Ψ₂Sq₁ = c² D (4N³ + b₂'N²D + 2b₄'ND² + b₆'D³)`,
+  $`w^2 \Psi_2\mathrm{Sq}_1 = c^2 D (4N^3 + b_2'N^2D + 2b_4'ND^2 + b_6'D^3)`,
 
-an identity of polynomials, for `N / D = φ.xRatFunc` in lowest terms, `w` its Wronskian,
-`Ψ₂Sq₁ = 4X³ + b₂X² + 2b₄X + b₆` that of `W₁`, and `b₂', b₄', b₆'` the invariants of `W₂`. The
-last factor is `D³ Ψ₂Sq₂(N / D)`. -/
+an identity of polynomials, for $`N / D =` {lean}`φ.xRatFunc` in lowest terms, $`w` its Wronskian,
+$`\Psi_2\mathrm{Sq}_1 = 4X^3 + b_2X^2 + 2b_4X + b_6` that of {lean}`W₁`, and $`b_2', b_4', b_6'` the
+invariants of {lean}`W₂`. The last factor is $`D^3 \Psi_2\mathrm{Sq}_2(N / D)`. -/
 -- Proof: square `aeval_wronskian_xRatFunc_mul_invariantDifferentialDenom`, use `u² = Ψ₂Sq(x)` on
 -- both curves, and conclude since `x` is transcendental over `F`.
 theorem wronskian_xRatFunc_sq_mul_Ψ₂Sq :
@@ -136,13 +145,14 @@ theorem wronskian_xRatFunc_sq_mul_Ψ₂Sq :
   field_simp at h
   linear_combination h
 
-/-- **`Ψ₂Sq₂(r(x₀)) = s(x₀)² Ψ₂Sq₁(x₀)`, cleared of denominators**: if `φ^*ω₂ = c ω₁`, then at
-every `x₀`, for the denominator `D` of `r = φ.xRatFunc`,
+/-- *$`\Psi_2\mathrm{Sq}_2(r(x_0)) = s(x_0)^2 \Psi_2\mathrm{Sq}_1(x_0)`, cleared of denominators*:
+if $`\varphi^*\omega_2 = c \omega_1`, then at every {lean}`x₀`, for the denominator $`D` of $`r =`
+{lean}`φ.xRatFunc`,
 
-  `w(x₀)² Ψ₂Sq₁(x₀) = c² D(x₀)⁴ Ψ₂Sq₂(N(x₀) / D(x₀))`.
+  $`w(x_0)^2 \Psi_2\mathrm{Sq}_1(x_0) = c^2 D(x_0)^4 \Psi_2\mathrm{Sq}_2(N(x_0) / D(x_0))`.
 
-When `c ≠ 0` (`φ` separable) and `D(x₀) ≠ 0`, with `s = w / (c D²)` this is
-`Ψ₂Sq₂(r(x₀)) = s(x₀)² Ψ₂Sq₁(x₀)`. -/
+When $`c \ne 0` ({lean}`φ` separable) and $`D(x_0) \ne 0`, with $`s = w / (c D^2)` this is
+$`\Psi_2\mathrm{Sq}_2(r(x_0)) = s(x_0)^2 \Psi_2\mathrm{Sq}_1(x_0)`. -/
 theorem eval_wronskian_xRatFunc_sq_mul_eval_Ψ₂Sq (x₀ : F) :
     (wronskian φ.xRatFunc.denom φ.xRatFunc.num).eval x₀ ^ 2 * W₁.Ψ₂Sq.eval x₀ =
       c ^ 2 * φ.xRatFunc.denom.eval x₀ ^ 4 *

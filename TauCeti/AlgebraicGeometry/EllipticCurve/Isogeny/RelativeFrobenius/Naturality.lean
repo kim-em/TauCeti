@@ -7,15 +7,18 @@ module
 
 public import TauCeti.AlgebraicGeometry.EllipticCurve.Isogeny.RelativeFrobenius.Basic
 public import TauCeti.AlgebraicGeometry.EllipticCurve.Isogeny.BaseChange.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Naturality of relative Frobenius
 
-For an isogeny `φ : W₁ → W₂`, relative Frobenius satisfies the commuting square
-`F_{W₂/F} ∘ φ = φ⁽ᵖ⁾ ∘ F_{W₁/F}`, where `φ⁽ᵖ⁾` is the transport of `φ` along the
-Frobenius of the ground field. The same identity holds for every iterate. In particular, the
-twist on the right cannot be omitted over an imperfect field: relative Frobenius has target
-the Frobenius twist rather than the original curve.
+For an isogeny $`\varphi : W_1 \to W_2`, relative Frobenius satisfies the commuting square
+$`F_{W_2/F} \circ \varphi = \varphi^{(p)} \circ F_{W_1/F}`, where $`\varphi^{(p)}` is the transport
+of $`\varphi` along the Frobenius of the ground field. The same identity holds for every iterate. In
+particular, the twist on the right cannot be omitted over an imperfect field: relative Frobenius has
+target the Frobenius twist rather than the original curve.
 
 Relative Frobenius also commutes with arbitrary field base change. The two possible target
 curves are identified by the fact that field homomorphisms commute with Frobenius.
@@ -23,21 +26,21 @@ curves are identified by the fact that field homomorphisms commute with Frobeniu
 These identities allow compositions involving inseparable isogenies to be compared with
 their Frobenius-twisted counterparts, as needed when assembling a dual from a separable
 factor and a Frobenius factor. They hold for all affine Weierstrass curves, with no
-ellipticity or perfectness assumption, and include exponential characteristic `1`.
+ellipticity or perfectness assumption, and include exponential characteristic $`1`.
 
 ## Main results
 
-* `TauCeti.Isogeny.iterateRelativeFrobeniusIsogeny_map` and
-  `TauCeti.Isogeny.relativeFrobeniusIsogeny_map`: compatibility with field base change.
-* `TauCeti.Isogeny.degree_relativeFrobeniusIsogeny_map` and
-  `TauCeti.Isogeny.separableDegree_relativeFrobeniusIsogeny_map`: after any base change, relative
-  Frobenius still has degree `p` and separable degree `1`.
-* `TauCeti.Isogeny.iterateRelativeFrobeniusIsogeny_comp`: the iterated naturality square.
-* `TauCeti.Isogeny.relativeFrobeniusIsogeny_comp`: the one-step naturality square.
+* {forward}`TauCeti.Isogeny.iterateRelativeFrobeniusIsogeny_map` and
+  {forward}`TauCeti.Isogeny.relativeFrobeniusIsogeny_map`: compatibility with field base change.
+* {forward}`TauCeti.Isogeny.degree_relativeFrobeniusIsogeny_map` and
+  {forward}`TauCeti.Isogeny.separableDegree_relativeFrobeniusIsogeny_map`: after any base change,
+  relative Frobenius still has degree $`p` and separable degree $`1`.
+* {forward}`TauCeti.Isogeny.iterateRelativeFrobeniusIsogeny_comp`: the iterated naturality square.
+* {forward}`TauCeti.Isogeny.relativeFrobeniusIsogeny_comp`: the one-step naturality square.
 
 ## References
 
-* [J. Silverman, *The Arithmetic of Elliptic Curves*][silverman2009], II.2.11–12 and III.6.1.
+* {cite "silverman2009"}[J. Silverman, _The Arithmetic of Elliptic Curves_], II.2.11–12 and III.6.1.
 -/
 
 public section
@@ -92,9 +95,9 @@ theorem relativeFrobeniusIsogeny_map {K : Type*} [Field K]
   cases eK
   exact h
 
-/-- **Relative Frobenius has degree `p` after any base change**: its base change is relative
+/-- *Relative Frobenius has degree {lean}`p` after any base change*: its base change is relative
 Frobenius of the base-changed curve, up to the identification of target curves in
-`relativeFrobeniusIsogeny_map`, and transport along that identification keeps the degree. -/
+{name}`relativeFrobeniusIsogeny_map`, and transport along that identification keeps the degree. -/
 -- Compute this degree directly before expanding the degree of a base change.
 @[simp 1100]
 theorem degree_relativeFrobeniusIsogeny_map {K : Type*} [Field K]
@@ -110,8 +113,8 @@ theorem degree_relativeFrobeniusIsogeny_map {K : Type*} [Field K]
   exact (key _ _ (relativeFrobeniusIsogeny_map p W f)).trans
     (degree_relativeFrobeniusIsogeny p (W.map f))
 
-/-- **Relative Frobenius stays purely inseparable after any base change**: the separable degree
-of its base change is `1`, by the same identification as `degree_relativeFrobeniusIsogeny_map`. -/
+/-- *Relative Frobenius stays purely inseparable after any base change*: the separable degree of its
+base change is $`1`, by the same identification as {name}`degree_relativeFrobeniusIsogeny_map`. -/
 -- Evaluate Frobenius degree before simplifying its field-range presentation.
 @[simp↓]
 theorem separableDegree_relativeFrobeniusIsogeny_map {K : Type*} [Field K]

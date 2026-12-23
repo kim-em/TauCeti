@@ -11,6 +11,9 @@ public import Mathlib.Analysis.Normed.Module.Basic
 import TauCeti.Algebra.Algebra.Hom
 import Mathlib.Analysis.Normed.Ring.Lemmas
 import Mathlib.Topology.Algebra.InfiniteSum.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Base change of Tate curves and their parameters
@@ -18,39 +21,42 @@ import Mathlib.Topology.Algebra.InfiniteSum.Basic
 The analytic Tate equation commutes with isometric homomorphisms of complete non-archimedean
 normed rings, and its two coordinate series commute with continuous homomorphisms of normed
 fields. Consequently the multiplicative parameter map descends from units to the quotients by
-`q^ℤ`, and the descended coordinate pair is compatible with that map.
+$`q^{\mathbb{Z}}`, and the descended coordinate pair is compatible with that map.
 
 These comparisons are the extension-compatibility input for the point-level Tate uniformisation.
 They apply in particular to finite extensions equipped with their norm-preserving field embedding.
 
-For `q ∈ Kˣ` and `K`-algebras `L` and `M`, a `K`-algebra map `ι : L → M` acts on parameters
-through `tateParameterMap q ι : Lˣ / q^ℤ → Mˣ / q^ℤ`. Unlike `tateParameterBaseChange f q`, whose
-target is the quotient by `f q`, it lands in the quotient by the image of `q ∈ K` in `M`. So for
-`M = L` it is an endomorphism of `Lˣ / q^ℤ`, and the automorphisms of `L/K` act on a single group.
+For $`q \in K^x` and $`K`-algebras $`L` and $`M`, a $`K`-algebra map $`\iota : L \to M` acts on
+parameters through {forward}`TauCeti.tateParameterMap` of $`q` and $`\iota`, a map
+$`L^x / q^{\mathbb{Z}} \to M^x / q^{\mathbb{Z}}`. Unlike
+{name}`TauCeti.tateParameterBaseChange` of $`f` and $`q`, whose target is the quotient by $`f(q)`,
+it lands in the quotient by the image of $`q \in K` in $`M`. So for $`M = L` it is an endomorphism
+of $`L^x / q^{\mathbb{Z}}`, and the automorphisms of $`L/K` act on a single group.
 
 ## Main definitions
 
-* `TauCeti.tateParameterBaseChange`: the map `Kˣ / q^ℤ → Lˣ / f(q)^ℤ` induced by a ring
-  homomorphism.
-* `TauCeti.tateParameterMap`: the map `Lˣ / q^ℤ → Mˣ / q^ℤ` induced by a `K`-algebra map.
+* {forward}`TauCeti.tateParameterBaseChange`: the map
+  $`K^x / q^{\mathbb{Z}} \to L^x / f(q)^{\mathbb{Z}}` induced by a ring homomorphism.
+* {forward}`TauCeti.tateParameterMap`: the map $`L^x / q^{\mathbb{Z}} \to M^x / q^{\mathbb{Z}}`
+  induced by a $`K`-algebra map.
 
 ## Main results
 
-* `TauCeti.map_tateCurveAt`: specialization of the formal Tate equation commutes with the
+* {forward}`TauCeti.map_tateCurveAt`: specialization of the formal Tate equation commutes with the
   embedding.
-* `TauCeti.map_tateUniformizationX` and `TauCeti.map_tateUniformizationY`: the analytic Tate
-  coordinates commute with the embedding.
-* `TauCeti.tateQuotientCoordinates_tateParameterBaseChange`: the descended coordinate pair is
-  compatible with base change.
-* `TauCeti.tateQuotientCoordinates_tateParameterMap`: the descended coordinate pair commutes with
-  continuous `K`-algebra maps.
-* `TauCeti.baseChange_tateCurveAt`: the base change of `E_q` to a complete ultrametric normed
-  `K`-algebra `L` is the Tate curve of the image of `q`.
+* {forward}`TauCeti.map_tateUniformizationX` and {forward}`TauCeti.map_tateUniformizationY`: the
+  analytic Tate coordinates commute with the embedding.
+* {forward}`TauCeti.tateQuotientCoordinates_tateParameterBaseChange`: the descended coordinate pair
+  is compatible with base change.
+* {forward}`TauCeti.tateQuotientCoordinates_tateParameterMap`: the descended coordinate pair
+  commutes with continuous $`K`-algebra maps.
+* {forward}`TauCeti.baseChange_tateCurveAt`: the base change of $`E_q` to a complete ultrametric
+  normed $`K`-algebra $`L` is the Tate curve of the image of $`q`.
 
 ## References
 
-* J. H. Silverman, *Advanced Topics in the Arithmetic of Elliptic Curves*, V.3.
-* J. Tate, *A review of non-Archimedean elliptic functions* (1995).
+* J. H. Silverman, _Advanced Topics in the Arithmetic of Elliptic Curves_, V.3.
+* J. Tate, _A review of non-Archimedean elliptic functions_ (1995).
 -/
 
 public section
@@ -139,7 +145,8 @@ section Parameters
 
 variable [CommRing K] [CommRing L] (f : K →+* L)
 
-/-- Base change of multiplicative Tate parameters, from `Kˣ / q^ℤ` to `Lˣ / f(q)^ℤ`. -/
+/-- Base change of multiplicative Tate parameters, from $`K^x / q^{\mathbb{Z}}` to
+$`L^x / f(q)^{\mathbb{Z}}`. -/
 noncomputable def tateParameterBaseChange (q : Kˣ) :
     Kˣ ⧸ Subgroup.zpowers q →* Lˣ ⧸ Subgroup.zpowers (Units.map (f : K →* L) q) :=
   QuotientGroup.map (Subgroup.zpowers q) (Subgroup.zpowers (Units.map (f : K →* L) q))
@@ -175,9 +182,10 @@ section ParameterMaps
 variable [CommRing K] [CommRing L] {M N : Type*} [CommRing M] [CommRing N]
   [Algebra K L] [Algebra K M] [Algebra K N]
 
-/-- The map `Lˣ / q^ℤ → Mˣ / q^ℤ` induced by a `K`-algebra map `ι : L → M`, for `q ∈ Kˣ`. It is
-`tateParameterBaseChange ι` for the image of `q` in `L`, with its target identified along
-`AlgHom.units_map_units_map_algebraMap`. -/
+/-- The map $`L^x / q^{\mathbb{Z}} \to M^x / q^{\mathbb{Z}}` induced by a {lean}`K`-algebra map
+$`\iota : L \to M`, for $`q \in K^x`. It is {name}`tateParameterBaseChange` applied to {lean}`ι` for
+the image of {lean}`q` in {lean}`L`, with its target identified along
+{name}`AlgHom.units_map_units_map_algebraMap`. -/
 noncomputable def tateParameterMap (q : Kˣ) (ι : L →ₐ[K] M) :
     Lˣ ⧸ Subgroup.zpowers (Units.map (algebraMap K L : K →* L) q) →*
       Mˣ ⧸ Subgroup.zpowers (Units.map (algebraMap K M : K →* M) q) :=
@@ -209,7 +217,7 @@ theorem tateParameterMap_comp (q : Kˣ) (ι : L →ₐ[K] M) (κ : M →ₐ[K] N
   ext u
   simpa using congrArg _ (Units.ext (by simp))
 
-/-- The parameter map is compatible with base change from `K`. -/
+/-- The parameter map is compatible with base change from {lean}`K`. -/
 @[simp]
 theorem tateParameterMap_tateParameterBaseChange (q : Kˣ) (ι : L →ₐ[K] M)
     (x : Kˣ ⧸ Subgroup.zpowers q) :
@@ -218,7 +226,7 @@ theorem tateParameterMap_tateParameterBaseChange (q : Kˣ) (ι : L →ₐ[K] M)
   induction x using QuotientGroup.induction_on with
   | H u => simpa using congrArg _ (Units.ext (by simp))
 
-/-- An injective `K`-algebra map induces an injective map on parameters. -/
+/-- An injective {lean}`K`-algebra map induces an injective map on parameters. -/
 theorem tateParameterMap_injective (q : Kˣ) {ι : L →ₐ[K] M} (hι : Function.Injective ι) :
     Function.Injective (tateParameterMap q ι) :=
   (QuotientGroup.quotientMulEquivOfEq
@@ -250,7 +258,7 @@ open WeierstrassCurve
 
 variable [NormedField K] [NormedField L] [NormedAlgebra K L]
 
-/-- The Tate coordinates on parameters commute with a continuous `K`-algebra map. -/
+/-- The Tate coordinates on parameters commute with a continuous {lean}`K`-algebra map. -/
 theorem tateQuotientCoordinates_tateParameterMap [CompleteSpace L] {M : Type*} [NormedField M]
     [NormedAlgebra K M] (q : Kˣ) (hq : ‖(q : K)‖ < 1) (ι : L →ₐ[K] M) (hι : Continuous ι)
     (x : Lˣ ⧸ Subgroup.zpowers (Units.map (algebraMap K L : K →* L) q)) :
@@ -264,7 +272,7 @@ theorem tateQuotientCoordinates_tateParameterMap [CompleteSpace L] {M : Type*} [
     exact h
 
 variable (L) in
-/-- **The base change of the Tate curve is the Tate curve of the image of `q`.** -/
+/-- *The base change of the Tate curve is the Tate curve of the image of {lean}`q`.* -/
 theorem baseChange_tateCurveAt [CompleteSpace K] [IsUltrametricDist K] [CompleteSpace L]
     [IsUltrametricDist L] (q : Kˣ) (hq : ‖(q : K)‖ < 1) :
     (tateCurveAt q hq)⁄L =

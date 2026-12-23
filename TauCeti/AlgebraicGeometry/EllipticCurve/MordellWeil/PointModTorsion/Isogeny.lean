@@ -8,42 +8,46 @@ module
 public import TauCeti.AlgebraicGeometry.EllipticCurve.CanonicalHeight.Isogeny
 public import TauCeti.AlgebraicGeometry.EllipticCurve.MordellWeil.PointModTorsion.Basic
 import TauCeti.LinearAlgebra.FreeModule.Int
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The points modulo torsion along an isogeny
 
-Let `f : W₁ → W₂` be a nonzero morphism of elliptic curves over a field, and write
-`E₁ = W₁.Point ⧸ torsion` and `E₂ = W₂.Point ⧸ torsion` for the points modulo torsion. A morphism
-acts additively on points, so it induces a map `E₁ → E₂`, again written `f`. Since `f̂ ∘ f` and
-`f ∘ f̂` are multiplication by `deg f ≠ 0` and `E₁`, `E₂` are torsion-free, this map is injective.
-When `E₂` is finitely generated, so is `E₁`, the two have the same rank `r`, and the images of
-`f` and of its dual have finite index, with `[E₂ : f E₁] · [E₁ : f̂ E₂] = (deg f) ^ r`. The index
-`[E₂ : f E₁]` is the index of `f(W₁(F)) + W₂(F)_tors` in `W₂(F)`, which is how the
-cokernel of `f` on the points themselves is compared with it. Over a
-field with heights, the descended Néron–Tate pairing scales by the degree,
-`⟨f x, f y⟩ = deg f · ⟨x, y⟩`, by `TauCeti.Isogeny.Hom.neronTatePairing_pointMap`.
+Let $`f : W_1 \to W_2` be a nonzero morphism of elliptic curves over a field, and write
+$`E_1 = W_1(F) / \mathrm{torsion}` and $`E_2 = W_2(F) / \mathrm{torsion}` for the points modulo
+torsion. A morphism acts additively on points, so it induces a map $`E_1 \to E_2`, again written
+$`f`. Since $`\hat{f} \circ f` and $`f \circ \hat{f}` are multiplication by $`\deg f \ne 0` and
+$`E_1`, $`E_2` are torsion-free, this map is injective. When $`E_2` is finitely generated, so is
+$`E_1`, the two have the same rank $`r`, and the images of $`f` and of its dual have finite index,
+with $`[E_2 : f E_1] \cdot [E_1 : \hat{f} E_2] = (\deg f)^r`. The index $`[E_2 : f E_1]` is the
+index of $`f(W_1(F)) + W_2(F)_{\mathrm{tors}}` in $`W_2(F)`, which is how the cokernel of $`f` on
+the points themselves is compared with it. Over a field with heights, the descended Néron–Tate
+pairing scales by the degree, $`\langle f x, f y\rangle = \deg f \cdot \langle x, y\rangle`, by
+{name}`TauCeti.Isogeny.Hom.neronTatePairing_pointMap`.
 
 ## Main definitions
 
-* `TauCeti.Isogeny.Hom.pointModTorsionMap`: the map induced by a morphism on the points modulo
-  torsion.
+* {forward}`TauCeti.Isogeny.Hom.pointModTorsionMap`: the map induced by a morphism on the points
+  modulo torsion.
 
 ## Main results
 
-* `TauCeti.Isogeny.Hom.neronTatePairingModTorsion_pointModTorsionMap`: the descended Néron–Tate
-  pairing scales by the degree.
-* `TauCeti.Isogeny.Hom.pointModTorsionMap_injective`: a nonzero morphism is injective on the points
-  modulo torsion.
-* `TauCeti.Isogeny.Hom.index_range_pointModTorsionMap`: `[E₂ : f E₁]` is the index of
-  `f(W₁(F)) + W₂(F)_tors` in `W₂(F)`.
-* `TauCeti.Isogeny.Hom.finrank_pointModTorsion_eq`: the two curves have the same rank.
-* `TauCeti.Isogeny.Hom.index_mul_index_dual_eq_degree_pow`: `[E₂ : f E₁] · [E₁ : f̂ E₂]` is
-  `(deg f) ^ r`; in particular `[E₂ : f E₁]` is finite,
-  `TauCeti.Isogeny.Hom.index_range_pointModTorsionMap_ne_zero`.
+* {forward}`TauCeti.Isogeny.Hom.neronTatePairingModTorsion_pointModTorsionMap`: the descended
+  Néron–Tate pairing scales by the degree.
+* {forward}`TauCeti.Isogeny.Hom.pointModTorsionMap_injective`: a nonzero morphism is injective on
+  the points modulo torsion.
+* {forward}`TauCeti.Isogeny.Hom.index_range_pointModTorsionMap`: $`[E_2 : f E_1]` is the index of
+  $`f(W_1(F)) + W_2(F)_{\mathrm{tors}}` in $`W_2(F)`.
+* {forward}`TauCeti.Isogeny.Hom.finrank_pointModTorsion_eq`: the two curves have the same rank.
+* {forward}`TauCeti.Isogeny.Hom.index_mul_index_dual_eq_degree_pow`:
+  $`[E_2 : f E_1] \cdot [E_1 : \hat{f} E_2]` is $`(\deg f)^r`; in particular $`[E_2 : f E_1]` is
+  finite, {forward}`TauCeti.Isogeny.Hom.index_range_pointModTorsionMap_ne_zero`.
 
 ## References
 
-* [J. Silverman, *The Arithmetic of Elliptic Curves*][silverman2009], III.6.
+* {cite "silverman2009"}[J. Silverman, _The Arithmetic of Elliptic Curves_], III.6.
 -/
 
 public section
@@ -57,7 +61,7 @@ variable {F : Type*} [Field F] [DecidableEq F] {W₁ W₂ W₃ : WeierstrassCurv
 
 /-! ### The map on the points modulo torsion -/
 
-/-- **The map induced by a morphism on the points modulo torsion.** A morphism acts additively on
+/-- *The map induced by a morphism on the points modulo torsion.* A morphism acts additively on
 points, so it carries torsion points to torsion points. -/
 noncomputable def pointModTorsionMap (f : Hom W₁ W₂) :
     PointModTorsion W₁ →ₗ[ℤ] PointModTorsion W₂ :=
@@ -65,7 +69,7 @@ noncomputable def pointModTorsionMap (f : Hom W₁ W₂) :
     f.pointMapHom.toIntLinearMap fun P ⟨a, ha⟩ ↦
       ⟨a, by simpa [Submonoid.smul_def] using congrArg f.pointMap ha⟩
 
-/-- The induced map sends the class of `P` to the class of `f P`. -/
+/-- The induced map sends the class of {lean}`P` to the class of {lean}`f.pointMap P`. -/
 @[simp]
 theorem pointModTorsionMap_mk (f : Hom W₁ W₂) (P : W₁.Point) :
     f.pointModTorsionMap (Submodule.Quotient.mk P) = Submodule.Quotient.mk (f.pointMap P) := by
@@ -76,13 +80,13 @@ theorem pointModTorsionMap_mk (f : Hom W₁ W₂) (P : W₁.Point) :
 theorem pointModTorsionMap_id : (id W₁).pointModTorsionMap = LinearMap.id :=
   Submodule.linearMap_qext _ <| LinearMap.ext fun P ↦ by simp
 
-/-- **The induced maps compose.** -/
+/-- *The induced maps compose.* -/
 @[simp]
 theorem pointModTorsionMap_comp [W₃.IsElliptic] (g : Hom W₂ W₃) (f : Hom W₁ W₂) :
     (g.comp f).pointModTorsionMap = g.pointModTorsionMap ∘ₗ f.pointModTorsionMap :=
   Submodule.linearMap_qext _ <| LinearMap.ext fun P ↦ by simp [comp_pointMap]
 
-/-- **`f̂ ∘ f` induces multiplication by `deg f`** on the points modulo torsion. -/
+/-- *$`\hat{f} \circ f` induces multiplication by $`\deg f`* on the points modulo torsion. -/
 @[simp]
 theorem dual_pointModTorsionMap_comp_pointModTorsionMap (f : Hom W₁ W₂) :
     f.dual.pointModTorsionMap ∘ₗ f.pointModTorsionMap = f.degree • LinearMap.id :=
@@ -91,15 +95,15 @@ theorem dual_pointModTorsionMap_comp_pointModTorsionMap (f : Hom W₁ W₂) :
       dual_comp_self, nsmul_pointMap, id_pointMap, LinearMap.smul_apply, LinearMap.id_apply,
       Submodule.Quotient.mk_smul]
 
-/-- **`f ∘ f̂` induces multiplication by `deg f`** on the points modulo torsion. -/
+/-- *$`f \circ \hat{f}` induces multiplication by $`\deg f`* on the points modulo torsion. -/
 @[simp]
 theorem pointModTorsionMap_comp_dual_pointModTorsionMap (f : Hom W₁ W₂) :
     f.pointModTorsionMap ∘ₗ f.dual.pointModTorsionMap = f.degree • LinearMap.id := by
   simpa only [dual_dual, degree_dual] using f.dual.dual_pointModTorsionMap_comp_pointModTorsionMap
 
 variable [AdmissibleAbsValues F] in
-/-- **The descended Néron–Tate pairing scales by the degree**:
-`⟨f x, f y⟩ = deg f · ⟨x, y⟩` on the points modulo torsion. -/
+/-- *The descended Néron–Tate pairing scales by the degree*:
+$`\langle f x, f y\rangle = \deg f \cdot \langle x, y\rangle` on the points modulo torsion. -/
 @[simp]
 theorem neronTatePairingModTorsion_pointModTorsionMap (f : Hom W₁ W₂)
     (x y : PointModTorsion W₁) :
@@ -110,9 +114,9 @@ theorem neronTatePairingModTorsion_pointModTorsionMap (f : Hom W₁ W₂)
     induction y using Submodule.Quotient.induction_on with
     | _ Q => simp
 
-/-- **The index of the image modulo torsion, computed on points**: the index of the image of the
-points of `W₁` modulo torsion in the points of `W₂` modulo torsion is the index of
-`f(W₁(F)) + W₂(F)_tors` in `W₂(F)`. -/
+/-- *The index of the image modulo torsion, computed on points*: the index of the image of the
+points of {lean}`W₁` modulo torsion in the points of {lean}`W₂` modulo torsion is the index of
+$`f(W_1(F)) + W_2(F)_{\mathrm{tors}}` in $`W_2(F)`. -/
 theorem index_range_pointModTorsionMap (f : Hom W₁ W₂) :
     (LinearMap.range f.pointModTorsionMap).toAddSubgroup.index =
       (f.pointMapHom.range ⊔ AddCommGroup.torsion W₂.Point).index := by
@@ -129,8 +133,8 @@ theorem index_range_pointModTorsionMap (f : Hom W₁ W₂) :
   ext P
   simp
 
-/-- **A nonzero morphism is injective on the points modulo torsion**: `f̂ ∘ f` is multiplication by
-`deg f ≠ 0`, and the points modulo torsion are torsion-free. -/
+/-- *A nonzero morphism is injective on the points modulo torsion*: $`\hat{f} \circ f` is
+multiplication by $`\deg f \ne 0`, and the points modulo torsion are torsion-free. -/
 theorem pointModTorsionMap_injective {f : Hom W₁ W₂} (hf : f ≠ 0) :
     Function.Injective f.pointModTorsionMap := by
   refine (injective_iff_map_eq_zero _).2 fun x hx ↦ ?_
@@ -139,8 +143,8 @@ theorem pointModTorsionMap_injective {f : Hom W₁ W₂} (hf : f ≠ 0) :
     ← natCast_zsmul] at h
   exact (smul_eq_zero.1 h.symm).resolve_left (by simpa [degree_eq_zero_iff] using hf)
 
-/-- **Isogenous curves have the same rank**: a nonzero morphism `f` and its dual are injective on
-the points modulo torsion. -/
+/-- *Isogenous curves have the same rank*: a nonzero morphism {lean}`f` and its dual are injective
+on the points modulo torsion. -/
 theorem finrank_pointModTorsion_eq [Module.Finite ℤ (PointModTorsion W₂)] {f : Hom W₁ W₂}
     (hf : f ≠ 0) : finrank ℤ (PointModTorsion W₁) = finrank ℤ (PointModTorsion W₂) := by
   have : Module.Finite ℤ (PointModTorsion W₁) := .of_injective _ (pointModTorsionMap_injective hf)
@@ -148,8 +152,8 @@ theorem finrank_pointModTorsion_eq [Module.Finite ℤ (PointModTorsion W₂)] {f
     (LinearMap.finrank_le_finrank_of_injective
       (pointModTorsionMap_injective (dual_eq_zero_iff.not.2 hf)))
 
-/-- **The indices of `f` and of its dual multiply to `(deg f) ^ r`**, for `r` the rank:
-`[E₂ : f E₁] · [E₁ : f̂ E₂] = (deg f) ^ r`. -/
+/-- *The indices of {lean}`f` and of its dual multiply to $`(\deg f)^r`*, for $`r` the rank:
+$`[E_2 : f E_1] \cdot [E_1 : \hat{f} E_2] = (\deg f)^r`. -/
 theorem index_mul_index_dual_eq_degree_pow [Module.Finite ℤ (PointModTorsion W₂)] {f : Hom W₁ W₂}
     (hf : f ≠ 0) :
     (LinearMap.range f.pointModTorsionMap).toAddSubgroup.index *
@@ -172,8 +176,8 @@ theorem index_mul_index_dual_eq_degree_pow [Module.Finite ℤ (PointModTorsion W
     LinearMap.toMatrix_id, Matrix.det_smul, Matrix.det_one, mul_one, Fintype.card_fin,
     Int.natAbs_pow, Int.natAbs_natCast]
 
-/-- **The image of a nonzero morphism modulo torsion has finite index**, its index and that of the
-dual multiplying to `(deg f) ^ r ≠ 0`. -/
+/-- *The image of a nonzero morphism modulo torsion has finite index*, its index and that of the
+dual multiplying to $`(\deg f)^r \ne 0`. -/
 theorem index_range_pointModTorsionMap_ne_zero [Module.Finite ℤ (PointModTorsion W₂)]
     {f : Hom W₁ W₂} (hf : f ≠ 0) :
     (LinearMap.range f.pointModTorsionMap).toAddSubgroup.index ≠ 0 :=

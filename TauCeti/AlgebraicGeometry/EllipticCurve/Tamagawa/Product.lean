@@ -11,12 +11,14 @@ public import TauCeti.RingTheory.DedekindDomain.AdicValuation.ValuativeRel
 import TauCeti.AlgebraicGeometry.EllipticCurve.MinimalModel.AlmostEverywhere
 import TauCeti.NumberTheory.LocalField.Henselian
 
+set_option doc.verso true
+
 /-!
 # The finite product of local Tamagawa numbers
 
 For an elliptic curve over the fraction field of a Dedekind domain with finite residue fields,
 the local Tamagawa numbers are computed on the actual completed fields. All but finitely many
-are one, by `TauCeti.eventually_isElliptic_integralModel_adicCompletion`: an elliptic equation
+are one, by {name}`TauCeti.eventually_isElliptic_integralModel_adicCompletion`: an elliptic equation
 itself has an elliptic integral model at almost every prime.
 Their finite product is positive, is independent of the Weierstrass presentation, and can be
 computed over any finite set outside which there is good reduction.
@@ -25,12 +27,12 @@ The completed indices are defined for arbitrary Weierstrass equations. The produ
 over the finite multiplicative support proved for elliptic curves.
 
 This supplies the finite-place product in the arithmetic Birch–Swinnerton-Dyer quotient,
-in particular for elliptic curves over `ℚ` with the Dedekind domain `ℤ`.
+in particular for elliptic curves over $`\mathbb{Q}` with the Dedekind domain $`\mathbb{Z}`.
 
 ## References
 
-* [J. Silverman, *The Arithmetic of Elliptic Curves*][silverman2009], VII.5–6.
-* J. H. Silverman, *Advanced Topics in the Arithmetic of Elliptic Curves*, IV.9.
+* {cite "silverman2009"}[J. Silverman, _The Arithmetic of Elliptic Curves_], VII.5–6.
+* J. H. Silverman, _Advanced Topics in the Arithmetic of Elliptic Curves_, IV.9.
 -/
 
 public section

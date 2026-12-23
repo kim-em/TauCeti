@@ -10,59 +10,66 @@ import TauCeti.AlgebraicGeometry.EllipticCurve.MinimalModel.Basic
 import TauCeti.Algebra.Polynomial.Cubic.TripleRoot
 import TauCeti.RingTheory.DiscreteValuationRing.Basic
 import TauCeti.RingTheory.LocalRing.QuadraticDoubleRoot
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Tate's algorithm: the triple-root branch
 
-Let `R` be a discrete valuation ring with uniformiser `ϖ` and perfect residue field `k`. Step 6 of
-Tate's algorithm (`WeierstrassCurve.exists_variableChange_dvd_a₁_a₂_a₃_a₄_a₆`) brings an equation
-with additive reduction to the normal form `ϖ ∣ a₁, a₂`, `ϖ² ∣ a₃, a₄`, `ϖ³ ∣ a₆`, and reads off it
-the residue cubic
+Let $`R` be a discrete valuation ring with uniformiser $`\varpi` and perfect residue field $`k`.
+Step 6 of Tate's algorithm ({name}`WeierstrassCurve.exists_variableChange_dvd_a₁_a₂_a₃_a₄_a₆`)
+brings an equation with additive reduction to the normal form $`\varpi \mid a_1, a_2`,
+$`\varpi^2 \mid a_3, a_4`, $`\varpi^3 \mid a_6`, and reads off it the residue cubic
 
-  `P(T) = T³ + (a₂/ϖ) T² + (a₄/ϖ²) T + a₆/ϖ³` over `k`.
+  $`P(T) = T^3 + (a_2/\varpi) T^2 + (a_4/\varpi^2) T + a_6/\varpi^3` over $`k`.
 
-This file treats the branch of the algorithm in which `P` has a triple root (Steps 8 to 10):
+This file treats the branch of the algorithm in which $`P` has a triple root (Steps 8 to 10):
 
-* Step 8: translate `x ↦ x + r` so that the triple root is `T = 0`. Then `ϖ² ∣ a₂`, `ϖ³ ∣ a₄`
-  and `ϖ⁴ ∣ a₆`. If the quadratic `Y² + (a₃/ϖ²) Y − a₆/ϖ⁴` has distinct roots, that is if
-  `ϖ⁵ ∤ b₆`, the reduction symbol is `IV*`.
-* Step 9: otherwise translate `y ↦ y + t` so that its double root is `Y = 0`. Then `ϖ³ ∣ a₃` and
-  `ϖ⁵ ∣ a₆`. If `ϖ⁴ ∤ a₄`, the reduction symbol is `III*`.
-* Step 10: otherwise, if `ϖ⁶ ∤ a₆`, the reduction symbol is `II*`.
+* Step 8: translate $`x \mapsto x + r` so that the triple root is $`T = 0`. Then
+  $`\varpi^2 \mid a_2`, $`\varpi^3 \mid a_4` and $`\varpi^4 \mid a_6`. If the quadratic
+  $`Y^2 + (a_3/\varpi^2) Y - a_6/\varpi^4` has distinct roots, that is if $`\varpi^5 \nmid b_6`, the
+  reduction symbol is $`\mathrm{IV}^*`.
+* Step 9: otherwise translate $`y \mapsto y + t` so that its double root is $`Y = 0`. Then
+  $`\varpi^3 \mid a_3` and $`\varpi^5 \mid a_6`. If $`\varpi^4 \nmid a_4`, the reduction symbol is
+  $`\mathrm{III}^*`.
+* Step 10: otherwise, if $`\varpi^6 \nmid a_6`, the reduction symbol is $`\mathrm{II}^*`.
 
-If all three tests fail, then `ϖⁱ ∣ aᵢ` for every `i` and the equation was not minimal (Step 11,
-`WeierstrassCurve.not_isMinimal_baseChange_of_pow_dvd`). So on a minimal equation this branch
-always stops at Step 8, 9 or 10.
+If all three tests fail, then $`\varpi^i \mid a_i` for every $`i` and the equation was not minimal
+(Step 11, {name}`WeierstrassCurve.not_isMinimal_baseChange_of_pow_dvd`). So on a minimal equation
+this branch always stops at Step 8, 9 or 10.
 
-The triple-root condition is stated on the coefficients of `W`, without dividing by `ϖ`: by
-`TauCeti.Polynomial.exists_cubic_eq_X_sub_C_pow_three_iff`, a monic cubic `T³ + b T² + c T + d`
-over the perfect field `k` is a cube exactly when `b² = 3c`, `c² = 3bd` and `bc = 9d`. For `P` these
-conditions read `ϖ³ ∣ a₂² − 3 a₄`, `ϖ⁵ ∣ a₄² − 3 a₂ a₆` and `ϖ⁴ ∣ a₂ a₄ − 9 a₆`. Perfectness of `k`
-enters twice: to find the triple root, a cube root in characteristic `3`, and to complete the
-square in Step 9, a square root in characteristic `2`.
+The triple-root condition is stated on the coefficients of $`W`, without dividing by $`\varpi`: by
+{name}`TauCeti.Polynomial.exists_cubic_eq_X_sub_C_pow_three_iff`, a monic cubic
+$`T^3 + b T^2 + c T + d` over the perfect field $`k` is a cube exactly when $`b^2 = 3c`,
+$`c^2 = 3bd` and $`bc = 9d`. For $`P` these conditions read $`\varpi^3 \mid a_2^2 - 3 a_4`,
+$`\varpi^5 \mid a_4^2 - 3 a_2 a_6` and $`\varpi^4 \mid a_2 a_4 - 9 a_6`. Perfectness of $`k` enters
+twice: to find the triple root, a cube root in characteristic $`3`, and to complete the square in
+Step 9, a square root in characteristic $`2`.
 
 ## Main results
 
-* `Irreducible.exists_dvd_of_residue_cubic_eq_pow_three`: over a perfect residue field, a cubic
-  whose residue is a cube has a lifted triple root `ρ`.
-* `WeierstrassCurve.exists_variableChange_pow_dvd_a₂_a₄_a₆`: **Step 8 of Tate's algorithm**. If
-  the residue cubic has a triple root, a translation `x ↦ x + r` over `R` produces `ϖ ∣ a₁`,
-  `ϖ² ∣ a₂, a₃`, `ϖ³ ∣ a₄` and `ϖ⁴ ∣ a₆`.
-* `WeierstrassCurve.exists_variableChange_pow_dvd_a₃_a₆`: **Step 9 of Tate's algorithm**. If
-  moreover `ϖ⁵ ∣ b₆`, a translation `y ↦ y + t` over `R` produces in addition `ϖ³ ∣ a₃` and
-  `ϖ⁵ ∣ a₆`.
-* `WeierstrassCurve.exists_variableChange_not_pow_dvd_b₆_or_a₄_or_a₆`: **the triple-root branch
-  terminates.** On a minimal equation with nonzero discriminant whose residue cubic has a triple
-  root, a change of variables over `R` reaches the normal form of Step 8 and one of
-  `ϖ⁵ ∤ b₆` (Step 8, `IV*`), `ϖ⁴ ∤ a₄` (Step 9, `III*`) or `ϖ⁶ ∤ a₆` (Step 10, `II*`) holds,
-  the last two in the normal form of Step 9.
+* {forward}`Irreducible.exists_dvd_of_residue_cubic_eq_pow_three`: over a perfect residue field, a
+  cubic whose residue is a cube has a lifted triple root $`\rho`.
+* {forward}`WeierstrassCurve.exists_variableChange_pow_dvd_a₂_a₄_a₆`: *Step 8 of Tate's algorithm*.
+  If the residue cubic has a triple root, a translation $`x \mapsto x + r` over $`R` produces
+  $`\varpi \mid a_1`, $`\varpi^2 \mid a_2, a_3`, $`\varpi^3 \mid a_4` and $`\varpi^4 \mid a_6`.
+* {forward}`WeierstrassCurve.exists_variableChange_pow_dvd_a₃_a₆`: *Step 9 of Tate's algorithm*. If
+  moreover $`\varpi^5 \mid b_6`, a translation $`y \mapsto y + t` over $`R` produces in addition
+  $`\varpi^3 \mid a_3` and $`\varpi^5 \mid a_6`.
+* {forward}`WeierstrassCurve.exists_variableChange_not_pow_dvd_b₆_or_a₄_or_a₆`: *the triple-root
+  branch terminates.* On a minimal equation with nonzero discriminant whose residue cubic has a
+  triple root, a change of variables over $`R` reaches the normal form of Step 8 and one of
+  $`\varpi^5 \nmid b_6` (Step 8, $`\mathrm{IV}^*`), $`\varpi^4 \nmid a_4` (Step 9,
+  $`\mathrm{III}^*`) or $`\varpi^6 \nmid a_6` (Step 10, $`\mathrm{II}^*`) holds, the last two in the
+  normal form of Step 9.
 
 ## References
 
-* J. H. Silverman, *Advanced Topics in the Arithmetic of Elliptic Curves*, GTM 151, IV.9,
+* J. H. Silverman, _Advanced Topics in the Arithmetic of Elliptic Curves_, GTM 151, IV.9,
   Steps 8 to 10 of Tate's algorithm.
-* J. Tate, *Algorithm for determining the type of a singular fibre in an elliptic pencil*, in
-  *Modular Functions of One Variable IV*, LNM 476 (1975), 33–52.
+* J. Tate, _Algorithm for determining the type of a singular fibre in an elliptic pencil_, in
+  _Modular Functions of One Variable IV_, LNM 476 (1975), 33–52.
 -/
 
 public section
@@ -73,11 +80,13 @@ open IsLocalRing
 
 variable {R : Type*} [CommRing R] [IsDomain R] [IsDiscreteValuationRing R] {ϖ : R}
 
-/-- The residue cubic step of Tate's algorithm. Let `a₂ = ϖ A₂`, `a₄ = ϖ² A₄` and `a₆ = ϖ³ A₆`
-satisfy the triple-root conditions `ϖ³ ∣ a₂² − 3 a₄`, `ϖ⁵ ∣ a₄² − 3 a₂ a₆` and
-`ϖ⁴ ∣ a₂ a₄ − 9 a₆`. Over a perfect residue field the cubic `T³ + A₂ T² + A₄ T + A₆` is then a cube
-modulo `ϖ`, so some `ρ ∈ R` lifts its triple root: `ϖ` divides the coefficients `A₂ + 3 ρ`,
-`A₄ + 2 ρ A₂ + 3 ρ²` and `A₆ + ρ A₄ + ρ² A₂ + ρ³` of the shifted cubic `P(T + ρ)`. -/
+/-- The residue cubic step of Tate's algorithm. Let $`a_2 = \varpi A_2`, $`a_4 = \varpi^2 A_4` and
+$`a_6 = \varpi^3 A_6` satisfy the triple-root conditions $`\varpi^3 \mid a_2^2 - 3 a_4`,
+$`\varpi^5 \mid a_4^2 - 3 a_2 a_6` and $`\varpi^4 \mid a_2 a_4 - 9 a_6`. Over a perfect residue
+field the cubic $`T^3 + A_2 T^2 + A_4 T + A_6` is then a cube modulo {lean}`ϖ`, so some
+$`\rho \in R` lifts its triple root: {lean}`ϖ` divides the coefficients $`A_2 + 3 \rho`,
+$`A_4 + 2 \rho A_2 + 3 \rho^2` and $`A_6 + \rho A_4 + \rho^2 A_2 + \rho^3` of the shifted cubic
+$`P(T + \rho)`. -/
 theorem _root_.Irreducible.exists_dvd_of_residue_cubic_eq_pow_three [PerfectField (ResidueField R)]
     (hϖ : Irreducible ϖ) {a₂ a₄ a₆ A₂ A₄ A₆ : R} (hA₂ : a₂ = ϖ * A₂) (hA₄ : a₄ = ϖ ^ 2 * A₄)
     (hA₆ : a₆ = ϖ ^ 3 * A₆) (hb : ϖ ^ 3 ∣ a₂ ^ 2 - 3 * a₄) (hc : ϖ ^ 5 ∣ a₄ ^ 2 - 3 * a₂ * a₆)
@@ -122,14 +131,16 @@ theorem _root_.Irreducible.exists_dvd_of_residue_cubic_eq_pow_three [PerfectFiel
     simp only [map_add, map_mul, map_pow, hρ₂, hρ₄, hρ₆]; ring)
   exact ⟨ρ, e₂, e₄, e₆⟩
 
-/-- **Tate's algorithm, Step 8.** Over a discrete valuation ring with uniformiser `ϖ` and perfect
-residue field, let `W` be an equation in the normal form of Step 6, `ϖ ∣ a₁`, `ϖ² ∣ a₃, a₄`,
-`ϖ³ ∣ a₆`, whose residue cubic `T³ + (a₂/ϖ) T² + (a₄/ϖ²) T + a₆/ϖ³` has a triple root:
-`ϖ³ ∣ a₂² − 3 a₄`, `ϖ⁵ ∣ a₄² − 3 a₂ a₆` and `ϖ⁴ ∣ a₂ a₄ − 9 a₆`
-(`TauCeti.Polynomial.exists_cubic_eq_X_sub_C_pow_three_iff`). Then a translation `x ↦ x + r`
-with `r ∈ R` moves the triple root to `0`: the new equation has `ϖ ∣ a₁`, `ϖ² ∣ a₂`, `ϖ² ∣ a₃`,
-`ϖ³ ∣ a₄` and `ϖ⁴ ∣ a₆`. (The condition `ϖ ∣ a₂` of the Step 6 normal form follows from the
-others.) -/
+/-- *Tate's algorithm, Step 8.* Over a discrete valuation ring with uniformiser {lean}`ϖ` and
+perfect residue field, let {lean}`W` be an equation in the normal form of Step 6,
+$`\varpi \mid a_1`, $`\varpi^2 \mid a_3, a_4`, $`\varpi^3 \mid a_6`, whose residue cubic
+$`T^3 + (a_2/\varpi) T^2 + (a_4/\varpi^2) T + a_6/\varpi^3` has a triple root:
+$`\varpi^3 \mid a_2^2 - 3 a_4`, $`\varpi^5 \mid a_4^2 - 3 a_2 a_6` and
+$`\varpi^4 \mid a_2 a_4 - 9 a_6` ({name}`TauCeti.Polynomial.exists_cubic_eq_X_sub_C_pow_three_iff`).
+Then a translation $`x \mapsto x + r` with $`r \in R` moves the triple root to $`0`: the new
+equation has $`\varpi \mid a_1`, $`\varpi^2 \mid a_2`, $`\varpi^2 \mid a_3`, $`\varpi^3 \mid a_4`
+and $`\varpi^4 \mid a_6`. (The condition $`\varpi \mid a_2` of the Step 6 normal form follows from
+the others.) -/
 theorem exists_variableChange_pow_dvd_a₂_a₄_a₆ [PerfectField (ResidueField R)]
     (hϖ : Irreducible ϖ) (W : WeierstrassCurve R) (h₁ : ϖ ∣ W.a₁) (h₃ : ϖ ^ 2 ∣ W.a₃)
     (h₄ : ϖ ^ 2 ∣ W.a₄) (h₆ : ϖ ^ 3 ∣ W.a₆) (hb : ϖ ^ 3 ∣ W.a₂ ^ 2 - 3 * W.a₄)
@@ -168,12 +179,14 @@ theorem exists_variableChange_pow_dvd_a₂_a₄_a₆ [PerfectField (ResidueField
     rw [this, pow_succ]
     exact mul_dvd_mul_left _ e₆
 
-/-- **Tate's algorithm, Step 9.** Over a discrete valuation ring with uniformiser `ϖ` and perfect
-residue field, let `W` be an equation in the normal form of Step 8, `ϖ ∣ a₁`, `ϖ² ∣ a₂`,
-`ϖ³ ∣ a₄`, `ϖ⁴ ∣ a₆`, on which Step 8 does not stop: the quadratic `Y² + (a₃/ϖ²) Y − a₆/ϖ⁴` has
-a double root, that is `ϖ⁵ ∣ b₆`. Then a translation `y ↦ y + t` with `t ∈ R` moves the double
-root to `0`: the new equation has `ϖ ∣ a₁`, `ϖ² ∣ a₂`, `ϖ³ ∣ a₃`, `ϖ³ ∣ a₄` and `ϖ⁵ ∣ a₆`. (The
-condition `ϖ² ∣ a₃` of the Step 8 normal form follows from `b₆ = a₃² + 4 a₆`.) -/
+/-- *Tate's algorithm, Step 9.* Over a discrete valuation ring with uniformiser {lean}`ϖ` and
+perfect residue field, let {lean}`W` be an equation in the normal form of Step 8,
+$`\varpi \mid a_1`, $`\varpi^2 \mid a_2`, $`\varpi^3 \mid a_4`, $`\varpi^4 \mid a_6`, on which Step
+8 does not stop: the quadratic $`Y^2 + (a_3/\varpi^2) Y - a_6/\varpi^4` has a double root, that is
+$`\varpi^5 \mid b_6`. Then a translation $`y \mapsto y + t` with $`t \in R` moves the double root to
+$`0`: the new equation has $`\varpi \mid a_1`, $`\varpi^2 \mid a_2`, $`\varpi^3 \mid a_3`,
+$`\varpi^3 \mid a_4` and $`\varpi^5 \mid a_6`. (The condition $`\varpi^2 \mid a_3` of the Step 8
+normal form follows from $`b_6 = a_3^2 + 4 a_6`.) -/
 theorem exists_variableChange_pow_dvd_a₃_a₆ [PerfectField (ResidueField R)]
     (hϖ : Irreducible ϖ) (W : WeierstrassCurve R) (h₁ : ϖ ∣ W.a₁) (h₂ : ϖ ^ 2 ∣ W.a₂)
     (h₄ : ϖ ^ 3 ∣ W.a₄) (h₆ : ϖ ^ 4 ∣ W.a₆) (hb₆ : ϖ ^ 5 ∣ W.b₆) :
@@ -227,15 +240,17 @@ theorem exists_variableChange_pow_dvd_a₃_a₆ [PerfectField (ResidueField R)]
 
 variable {K : Type*} [Field K] [Algebra R K] [IsFractionRing R K]
 
-/-- **The triple-root branch of Tate's algorithm terminates.** Over a discrete valuation ring with
-uniformiser `ϖ`, perfect residue field and fraction field `K`, let `W` be an equation with nonzero
-discriminant, minimal over `K`, in the normal form of Step 6 (`ϖ ∣ a₁`, `ϖ² ∣ a₃, a₄`, `ϖ³ ∣ a₆`)
-and whose residue cubic has a triple root (`ϖ³ ∣ a₂² − 3 a₄`, `ϖ⁵ ∣ a₄² − 3 a₂ a₆`,
-`ϖ⁴ ∣ a₂ a₄ − 9 a₆`). Then a change of variables `x ↦ x + r`, `y ↦ y + t` over `R` produces an
-equation in the normal form of Step 8 (`ϖ ∣ a₁`, `ϖ² ∣ a₂, a₃`, `ϖ³ ∣ a₄`, `ϖ⁴ ∣ a₆`) on which
-the algorithm stops at Step 8 (`ϖ⁵ ∤ b₆`, symbol `IV*`), or reaches the normal form of Step 9
-(`ϖ³ ∣ a₃`, `ϖ⁵ ∣ a₆`) and stops at Step 9 (`ϖ⁴ ∤ a₄`, symbol `III*`) or at Step 10
-(`ϖ⁶ ∤ a₆`, symbol `II*`). -/
+/-- *The triple-root branch of Tate's algorithm terminates.* Over a discrete valuation ring with
+uniformiser {lean}`ϖ`, perfect residue field and fraction field {lean}`K`, let {lean}`W` be an
+equation with nonzero discriminant, minimal over {lean}`K`, in the normal form of Step 6
+($`\varpi \mid a_1`, $`\varpi^2 \mid a_3, a_4`, $`\varpi^3 \mid a_6`) and whose residue cubic has a
+triple root ($`\varpi^3 \mid a_2^2 - 3 a_4`, $`\varpi^5 \mid a_4^2 - 3 a_2 a_6`,
+$`\varpi^4 \mid a_2 a_4 - 9 a_6`). Then a change of variables $`x \mapsto x + r`, $`y \mapsto y + t`
+over {lean}`R` produces an equation in the normal form of Step 8 ($`\varpi \mid a_1`,
+$`\varpi^2 \mid a_2, a_3`, $`\varpi^3 \mid a_4`, $`\varpi^4 \mid a_6`) on which the algorithm stops
+at Step 8 ($`\varpi^5 \nmid b_6`, symbol $`\mathrm{IV}^*`), or reaches the normal form of Step 9
+($`\varpi^3 \mid a_3`, $`\varpi^5 \mid a_6`) and stops at Step 9 ($`\varpi^4 \nmid a_4`, symbol
+$`\mathrm{III}^*`) or at Step 10 ($`\varpi^6 \nmid a_6`, symbol $`\mathrm{II}^*`). -/
 theorem exists_variableChange_not_pow_dvd_b₆_or_a₄_or_a₆ [PerfectField (ResidueField R)]
     (hϖ : Irreducible ϖ) (W : WeierstrassCurve R) (hΔ : W.Δ ≠ 0)
     [IsMinimal R (W.baseChange K)] (h₁ : ϖ ∣ W.a₁) (h₃ : ϖ ^ 2 ∣ W.a₃) (h₄ : ϖ ^ 2 ∣ W.a₄)

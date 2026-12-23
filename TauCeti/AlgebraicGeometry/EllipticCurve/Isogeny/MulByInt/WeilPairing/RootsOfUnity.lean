@@ -12,47 +12,55 @@ import TauCeti.AlgebraicGeometry.EllipticCurve.Isogeny.MulByInt.WeilPairing.Bili
 import TauCeti.LinearAlgebra.BilinearForm.Basic
 import TauCeti.RingTheory.RootsOfUnity.Basic
 import Mathlib.RingTheory.RootsOfUnity.AlgebraicallyClosed
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The Weil pairing takes primitive values
 
-Let `W` be an elliptic curve over a separably closed field `F` and `N` a positive integer
-invertible in `F`. The Weil pairing `e_N` on `E[N]` takes a primitive `N`-th root of unity as a
-value (Silverman III.8.1.1). In a basis `(P, Q)` of `E[N]` over `ZMod N`, bilinearity and the
-alternating property give `e_N(P, a • P + c • Q) = c • e_N(P, Q)`, so if `r • e_N(P, Q) = 0` then
-`r • P` pairs trivially with all of `E[N]`, and nondegeneracy forces `r = 0`. Hence `e_N(P, Q)` is
-a primitive `N`-th root of unity, and `e_N(P, ·)` maps `E[N]` onto `μ_N`.
+Let $`W` be an elliptic curve over a separably closed field $`F` and $`N` a positive integer
+invertible in $`F`. The Weil pairing $`e_N` on $`E[N]` takes a primitive $`N`-th root of unity as a
+value (Silverman III.8.1.1). In a basis $`(P, Q)` of $`E[N]` over {forward_lean}`ZMod N`,
+bilinearity and the alternating property give $`e_N(P, a \cdot P + c \cdot Q) = c \cdot e_N(P, Q)`,
+so if $`r \cdot e_N(P, Q) = 0` then $`r \cdot P` pairs trivially with all of $`E[N]`, and
+nondegeneracy forces $`r = 0`. Hence $`e_N(P, Q)` is a primitive $`N`-th root of unity, and
+$`e_N(P, \cdot)` maps $`E[N]` onto $`\mu_N`.
 
-More generally, the injective homomorphism `S ↦ e_N(S, ·)` preserves order. The image of each
-character is cyclic since it lies in `μ_N`, so its size equals the order of the character.
-Since `μ_N` has `N` elements, the image is all of `μ_N` exactly when `S` has order `N`.
-This is the criterion `AddMonoidHom.apply_surjective_iff_addOrderOf_eq` applied to the Weil pairing.
+More generally, the injective homomorphism $`S \mapsto e_N(S, \cdot)` preserves order. The image of
+each character is cyclic since it lies in $`\mu_N`, so its size equals the order of the character.
+Since $`\mu_N` has $`N` elements, the image is all of $`\mu_N` exactly when $`S` has order $`N`.
+This is the criterion {name}`AddMonoidHom.apply_surjective_iff_addOrderOf_eq` applied to the Weil
+pairing.
 
-Surjectivity and Galois equivariance, `e_N(σ S, σ T) = σ (e_N(S, T))`, show that over any field
-`F`, with `K` a separably closed extension, an `F`-automorphism of `K` acting trivially on `E[N]`
-fixes every `N`-th root of unity in `K`. When `K` is Galois over `F`, for instance a separable
-closure, and the Galois action on `E[N]` is trivial, `F` itself contains a primitive `N`-th root of
-unity: if `E[N] ⊆ E(F)` then `μ_N ⊆ F`. Over a field containing `E[N]`, both `E[N]` and `μ_N` are
-then trivial Galois modules, so `E[N] ≅ μ_N × μ_N`; this is how Kummer theory enters the weak
-Mordell–Weil theorem and the finiteness of the `N`-Selmer group (Silverman VIII.1.2 and X.4.2).
+Surjectivity and Galois equivariance, $`e_N(\sigma S, \sigma T) = \sigma (e_N(S, T))`, show that
+over any field $`F`, with $`K` a separably closed extension, an $`F`-automorphism of $`K` acting
+trivially on $`E[N]` fixes every $`N`-th root of unity in $`K`. When $`K` is Galois over $`F`, for
+instance a separable closure, and the Galois action on $`E[N]` is trivial, $`F` itself contains a
+primitive $`N`-th root of unity: if $`E[N] \subseteq E(F)` then $`\mu_N \subseteq F`. Over a field
+containing $`E[N]`, both $`E[N]` and $`\mu_N` are then trivial Galois modules, so
+$`E[N] \cong \mu_N \times \mu_N`; this is how Kummer theory enters the weak Mordell–Weil theorem and
+the finiteness of the $`N`-Selmer group (Silverman VIII.1.2 and X.4.2).
 
 ## Main results
 
-* `TauCeti.Isogeny.exists_isPrimitiveRoot_weilPairing`: some value `e_N(S, T)` is a primitive
-  `N`-th root of unity.
-* `TauCeti.Isogeny.exists_surjective_weilPairing`: for some `S`, the map `e_N(S, ·)` is onto `μ_N`.
-* `WeierstrassCurve.weilPairing_apply_surjective_iff`: the character `e_N(S, ·)` is onto `μ_N`
-  exactly when `S` has order `N`.
-* `WeierstrassCurve.algEquiv_apply_eq_self_of_torsionGaloisAction_eq_one`: an automorphism acting
-  trivially on `E[N]` fixes the `N`-th roots of unity.
-* `WeierstrassCurve.exists_isPrimitiveRoot_of_forall_torsionGaloisAction_eq_one`: if the Galois
-  action on `E[N]` is trivial, the base field contains a primitive `N`-th root of unity.
-* `WeierstrassCurve.exists_isPrimitiveRoot_of_natCard_torsionBy`: if `E(F)` has `N²` points of order
-  dividing `N`, that is `E[N] ⊆ E(F)`, then `F` contains a primitive `N`-th root of unity.
+* {forward}`TauCeti.Isogeny.exists_isPrimitiveRoot_weilPairing`: some value $`e_N(S, T)` is a
+  primitive $`N`-th root of unity.
+* {forward}`TauCeti.Isogeny.exists_surjective_weilPairing`: for some $`S`, the map $`e_N(S, \cdot)`
+  is onto $`\mu_N`.
+* {forward}`WeierstrassCurve.weilPairing_apply_surjective_iff`: the character $`e_N(S, \cdot)` is
+  onto $`\mu_N` exactly when $`S` has order $`N`.
+* {forward}`WeierstrassCurve.algEquiv_apply_eq_self_of_torsionGaloisAction_eq_one`: an automorphism
+  acting trivially on $`E[N]` fixes the $`N`-th roots of unity.
+* {forward}`WeierstrassCurve.exists_isPrimitiveRoot_of_forall_torsionGaloisAction_eq_one`: if the
+  Galois action on $`E[N]` is trivial, the base field contains a primitive $`N`-th root of unity.
+* {forward}`WeierstrassCurve.exists_isPrimitiveRoot_of_natCard_torsionBy`: if $`E(F)` has $`N^2`
+  points of order dividing $`N`, that is $`E[N] \subseteq E(F)`, then $`F` contains a primitive
+  $`N`-th root of unity.
 
 ## References
 
-* [J. Silverman, *The Arithmetic of Elliptic Curves*][silverman2009], III.8.1.1, VIII.1.2 and
+* {cite "silverman2009"}[J. Silverman, _The Arithmetic of Elliptic Curves_], III.8.1.1, VIII.1.2 and
   X.4.2.
 -/
 
@@ -65,8 +73,8 @@ namespace TauCeti.Isogeny
 variable {F : Type*} [Field F] [DecidableEq F] [IsSepClosed F] (W : WeierstrassCurve F)
   [W.IsElliptic] (N : ℕ) [NeZero N] (hN : (N : F) ≠ 0)
 
-/-- **The Weil pairing takes a primitive `N`-th root of unity as a value** (Silverman III.8.1.1),
-over a separably closed field in which `N` is invertible. -/
+/-- *The Weil pairing takes a primitive {lean}`N`-th root of unity as a value* (Silverman
+III.8.1.1), over a separably closed field in which {lean}`N` is invertible. -/
 theorem exists_isPrimitiveRoot_weilPairing :
     ∃ S T : Submodule.torsionBy ℤ W.toAffine.Point (N : ℤ),
       IsPrimitiveRoot (((weilPairing W N hN S T).toMul : Fˣ) : F) N := by
@@ -80,8 +88,8 @@ theorem exists_isPrimitiveRoot_weilPairing :
   rw [weilPairingBilin_apply, Nat.cast_smul_eq_nsmul]
   exact Additive.toMul.injective (by simpa [toMul_nsmul] using hl)
 
-/-- **The Weil pairing is onto `μ_N` in its second variable** for a suitable first argument, over
-a separably closed field in which `N` is invertible. -/
+/-- *The Weil pairing is onto $`\mu_N` in its second variable* for a suitable first argument, over
+a separably closed field in which {lean}`N` is invertible. -/
 theorem exists_surjective_weilPairing :
     ∃ S : Submodule.torsionBy ℤ W.toAffine.Point (N : ℤ),
       Function.Surjective (weilPairing W N hN S) := by
@@ -94,8 +102,9 @@ theorem exists_surjective_weilPairing :
   rw [map_nsmul, toMul_nsmul, SubmonoidClass.coe_pow,
     ← h.coe_zmodEquivRootsOfUnity_apply_natCast i.val, ZMod.natCast_zmod_val]
 
-/-- Over a separably closed field in which `N` is invertible, the Weil character
-`T ↦ e_N(S, T)` maps `E[N]` onto `μ_N` if and only if `S` has exact order `N`. -/
+/-- Over a separably closed field in which {lean}`N` is invertible, the Weil character
+$`T \mapsto e_N(S, T)` maps $`E[N]` onto $`\mu_N` if and only if {lean}`S` has exact order
+{lean}`N`. -/
 theorem _root_.WeierstrassCurve.weilPairing_apply_surjective_iff
     (S : Submodule.torsionBy ℤ W.toAffine.Point (N : ℤ)) :
     Function.Surjective (weilPairing W N hN S) ↔ addOrderOf S = N := by
@@ -115,9 +124,10 @@ section Galois
 variable {K : Type*} [Field K] [DecidableEq K] [Algebra F K] [IsSepClosed K] (hN : (N : K) ≠ 0)
 
 include hN in
-/-- **An automorphism acting trivially on `E[N]` fixes the `N`-th roots of unity**: for an
-`F`-automorphism `σ` of a separably closed field `K` in which `N` is invertible, if `σ` fixes
-every `N`-torsion point of `W` over `K`, then `σ ζ = ζ` for every `ζ ∈ K` with `ζ ^ N = 1`. -/
+/-- *An automorphism acting trivially on $`E[N]` fixes the {lean}`N`-th roots of unity*: for an
+{lean}`F`-automorphism {lean}`σ` of a separably closed field {lean}`K` in which {lean}`N` is
+invertible, if {lean}`σ` fixes every {lean}`N`-torsion point of {lean}`W` over {lean}`K`, then
+{lean}`σ ζ = ζ` for every $`\zeta \in K` with $`\zeta^N = 1`. -/
 theorem algEquiv_apply_eq_self_of_torsionGaloisAction_eq_one {σ : K ≃ₐ[F] K}
     (hσ : W.torsionGaloisAction N σ = 1) {ζ : K} (hζ : ζ ^ N = 1) : σ ζ = ζ := by
   obtain ⟨S, hS⟩ := exists_surjective_weilPairing (W⁄K) N hN
@@ -127,10 +137,11 @@ theorem algEquiv_apply_eq_self_of_torsionGaloisAction_eq_one {σ : K ≃ₐ[F] K
   simpa using congrArg (fun x ↦ (((Additive.toMul x : rootsOfUnity N K) : Kˣ) : K)) h.symm
 
 include hN in
-/-- **If the Galois action on `E[N]` is trivial, the base field contains a primitive `N`-th root
-of unity** (Silverman III.8.1.1): for a separably closed Galois extension `K` of `F`, such as a
-separable closure, in which `N` is invertible, if every `F`-automorphism of `K` fixes the
-`N`-torsion of `W` over `K`, then `F` contains a primitive `N`-th root of unity. -/
+/-- *If the Galois action on $`E[N]` is trivial, the base field contains a primitive {lean}`N`-th
+root of unity* (Silverman III.8.1.1): for a separably closed Galois extension {lean}`K` of
+{lean}`F`, such as a separable closure, in which {lean}`N` is invertible, if every
+{lean}`F`-automorphism of {lean}`K` fixes the {lean}`N`-torsion of {lean}`W` over {lean}`K`, then
+{lean}`F` contains a primitive {lean}`N`-th root of unity. -/
 theorem exists_isPrimitiveRoot_of_forall_torsionGaloisAction_eq_one [IsGalois F K]
     (h : ∀ σ : K ≃ₐ[F] K, W.torsionGaloisAction N σ = 1) : ∃ ζ : F, IsPrimitiveRoot ζ N := by
   obtain ⟨S, T, hST⟩ := exists_isPrimitiveRoot_weilPairing (W⁄K) N hN
@@ -140,9 +151,9 @@ theorem exists_isPrimitiveRoot_of_forall_torsionGaloisAction_eq_one [IsGalois F 
 
 end Galois
 
-/-- **If `E[N] ⊆ E(F)` then `μ_N ⊆ F`** (Silverman III.8.1.1): if an elliptic curve over `F` has
-`N²` rational `N`-torsion points, with `N` invertible in `F`, then `F` contains a primitive `N`-th
-root of unity. -/
+/-- *If $`E[N] \subseteq E(F)` then $`\mu_N \subseteq F`* (Silverman III.8.1.1): if an elliptic
+curve over {lean}`F` has $`N^2` rational {lean}`N`-torsion points, with {lean}`N` invertible in
+{lean}`F`, then {lean}`F` contains a primitive {lean}`N`-th root of unity. -/
 theorem exists_isPrimitiveRoot_of_natCard_torsionBy [DecidableEq F] (hN : (N : F) ≠ 0)
     (h : Nat.card (AddSubgroup.torsionBy W.toAffine.Point (N : ℤ)) = N ^ 2) :
     ∃ ζ : F, IsPrimitiveRoot ζ N := by

@@ -12,40 +12,47 @@ public import TauCeti.FieldTheory.FunctionField.Place.Extension.Degree
 public import TauCeti.FieldTheory.FunctionField.Place.Extension.Fundamental
 public import TauCeti.FieldTheory.FunctionField.Place.Extension.Splitting.Basic
 import TauCeti.AlgebraicGeometry.EllipticCurve.Isogeny.IsElliptic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # A separable isogeny is unramified
 
-A separable isogeny `φ : W₁ → W₂` of elliptic curves makes `F(W₁)` a finite separable extension of
-the pulled-back function field `F(W₂)`, and both fields have genus one.  The Hurwitz genus formula
+A separable isogeny $`\varphi : W_1 \to W_2` of elliptic curves makes $`F(W_1)` a finite separable
+extension of the pulled-back function field $`F(W_2)`, and both fields have genus one. The Hurwitz
+genus formula
 
-`2g₁ - 2 = n · (2g₂ - 2) + deg Diff(F(W₁)/F(W₂))`
+$`2g_1 - 2 = n \cdot (2g_2 - 2) + \deg \operatorname{Diff}(F(W_1)/F(W_2))`
 
-therefore reads `0 = 0 + deg Diff`.  The different divisor is effective, so a vanishing degree
-forces it to vanish, and a vanishing different exponent forces the ramification index to be `1`:
-**every** place of `F(W₁)` is unramified over `F(W₂)`, with no exceptional locus.
+therefore reads $`0 = 0 + \deg \operatorname{Diff}`. The different divisor is effective, so a
+vanishing degree forces it to vanish, and a vanishing different exponent forces the ramification
+index to be $`1`: *every* place of $`F(W_1)` is unramified over $`F(W_2)`, with no exceptional
+locus.
 
-Ramification is what separates the fundamental identity `∑_{P' ∣ P} e(P' ∣ P) · f(P' ∣ P) = deg φ`
-from a count of the fibre of `P`.  With `e ≡ 1` the identity becomes `∑_{P' ∣ P} f(P' ∣ P) = deg φ`
-at every place. Over a separably closed field of constants, the vanishing different also makes
-each relative residue extension separable, hence trivial, so `P` has exactly `deg φ` places above
-it.
+Ramification is what separates the fundamental identity
+$`\sum_{P' \mid P} e(P' \mid P) \cdot f(P' \mid P) = \deg \varphi` from a count of the fibre of
+$`P`. With $`e \equiv 1` the identity becomes $`\sum_{P' \mid P} f(P' \mid P) = \deg \varphi` at
+every place. Over a separably closed field of constants, the vanishing different also makes each
+relative residue extension separable, hence trivial, so $`P` has exactly $`\deg \varphi` places
+above it.
 
 ## Main results
 
-* `TauCeti.Isogeny.different_eq_zero`: the different divisor of a separable isogeny vanishes.
-* `TauCeti.Isogeny.ramificationIdx_eq_one`: **a separable isogeny is unramified** — `e(P' ∣ P) = 1`
-  at every place `P'` of `F(W₁)`.
-* `TauCeti.Isogeny.sum_relativeDegree_eq_degree`: the fundamental identity with the ramification
-  indices removed, `∑_{P' ∣ P} f(P' ∣ P) = deg φ`.
-* `TauCeti.Isogeny.isSplitCompletely` and `TauCeti.Isogeny.ncard_setOf_restrict_eq_degree`: over
-  a separably closed field of constants every place splits completely, so it has exactly
-  `deg φ` places above it.
+* {forward}`TauCeti.Isogeny.different_eq_zero`: the different divisor of a separable isogeny
+  vanishes.
+* {forward}`TauCeti.Isogeny.ramificationIdx_eq_one`: *a separable isogeny is unramified* —
+  $`e(P' \mid P) = 1` at every place $`P'` of $`F(W_1)`.
+* {forward}`TauCeti.Isogeny.sum_relativeDegree_eq_degree`: the fundamental identity with the
+  ramification indices removed, $`\sum_{P' \mid P} f(P' \mid P) = \deg \varphi`.
+* {forward}`TauCeti.Isogeny.isSplitCompletely` and
+  {forward}`TauCeti.Isogeny.ncard_setOf_restrict_eq_degree`: over a separably closed field of
+  constants every place splits completely, so it has exactly $`\deg \varphi` places above it.
 
 ## References
 
-* [J. Silverman, *The Arithmetic of Elliptic Curves*][silverman2009], II.5.9 and III.4.10.
-* [H. Stichtenoth, *Algebraic Function Fields and Codes*][stichtenoth2009], Theorem 3.1.11,
+* {cite "silverman2009"}[J. Silverman, _The Arithmetic of Elliptic Curves_], II.5.9 and III.4.10.
+* {cite "stichtenoth2009"}[H. Stichtenoth, _Algebraic Function Fields and Codes_], Theorem 3.1.11,
   Remark 3.4.4 and Theorem 3.4.13.
 -/
 
@@ -62,7 +69,7 @@ variable {F : Type*} [Field F] {W₁ W₂ : WeierstrassCurve.Affine F} [W₂.IsE
   (h : ∀ z, algebraMap W₂.FunctionField W₁.FunctionField z = φ.fieldPullback z)
   [Algebra.IsSeparable φ.fieldPullback.fieldRange W₁.FunctionField]
 
-/-- **The different divisor of a separable isogeny vanishes.** -/
+/-- *The different divisor of a separable isogeny vanishes.* -/
 theorem different_eq_zero :
     haveI := isScalarTower_of_algebraMap_eq_fieldPullback φ h
     haveI := φ.finiteDimensional_functionField h
@@ -84,8 +91,8 @@ theorem different_eq_zero :
     (by rw [map_zero, hzero])).symm
 
 include φ h in
-/-- **A separable isogeny is unramified**: every place of `F(W₁)` has ramification index `1` over
-the place of `F(W₂)` below it (Silverman III.4.10(c)). -/
+/-- *A separable isogeny is unramified*: every place of $`F(W_1)` has ramification index $`1` over
+the place of $`F(W_2)` below it (Silverman III.4.10(c)). -/
 theorem ramificationIdx_eq_one (P' : Place F W₁.FunctionField) :
     Place.ramificationIdx W₂.FunctionField P' = 1 := by
   have := isScalarTower_of_algebraMap_eq_fieldPullback φ h
@@ -97,11 +104,12 @@ theorem ramificationIdx_eq_one (P' : Place F W₁.FunctionField) :
   have hpos := Place.ramificationIdx_pos W₂.FunctionField P'
   omega
 
-/-- **The fundamental identity for a separable isogeny**: the relative degrees of the places above
-a place `P` of `F(W₂)` sum to `deg φ`, the ramification indices of `∑ e · f = deg φ` having all
-been removed by `ramificationIdx_eq_one`.
+/-- *The fundamental identity for a separable isogeny*: the relative degrees of the places above a
+place {lean}`P` of $`F(W_2)` sum to $`\deg \varphi`, the ramification indices of
+$`\sum e \cdot f = \deg \varphi` having all been removed by {name}`ramificationIdx_eq_one`.
 
-The fibre of `P` is its finite set of places, `TauCeti.Place.finite_setOf_restrict_eq`. -/
+The fibre of {lean}`P` is its finite set of places, {name}`TauCeti.Place.finite_setOf_restrict_eq`.
+-/
 theorem sum_relativeDegree_eq_degree (P : Place F W₂.FunctionField) :
     haveI := isScalarTower_of_algebraMap_eq_fieldPullback φ h
     haveI := φ.finiteDimensional_functionField h
@@ -117,8 +125,8 @@ theorem sum_relativeDegree_eq_degree (P : Place F W₂.FunctionField) :
   exact Finset.sum_congr rfl fun P' _ ↦ by rw [ramificationIdx_eq_one φ h P', one_mul]
 
 include φ h in
-/-- **Over a separably closed field of constants every place splits completely in a separable
-isogeny** (Silverman III.4.10(a) in its place-theoretic form). -/
+/-- *Over a separably closed field of constants every place splits completely in a separable
+isogeny* (Silverman III.4.10(a) in its place-theoretic form). -/
 theorem isSplitCompletely [IsSepClosed F] (P : Place F W₂.FunctionField) :
     haveI := isScalarTower_of_algebraMap_eq_fieldPullback φ h
     haveI := φ.finiteDimensional_functionField h
@@ -138,9 +146,9 @@ theorem isSplitCompletely [IsSepClosed F] (P : Place F W₂.FunctionField) :
     P'.relativeDegree_eq_one_of_isSepClosed_of_differentExponent_eq_zero F
       W₂.FunctionField hd⟩
 
-/-- **A separable isogeny over a separably closed field of constants has exactly `deg φ`
-places above every place**, the count form of `Isogeny.isSplitCompletely` read against the degree
-of the isogeny rather than against the degree of the field extension. -/
+/-- *A separable isogeny over a separably closed field of constants has exactly $`\deg \varphi`
+places above every place*, the count form of {name}`Isogeny.isSplitCompletely` read against the
+degree of the isogeny rather than against the degree of the field extension. -/
 theorem ncard_setOf_restrict_eq_degree [IsSepClosed F] (P : Place F W₂.FunctionField) :
     haveI := isScalarTower_of_algebraMap_eq_fieldPullback φ h
     haveI := φ.finiteDimensional_functionField h

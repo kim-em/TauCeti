@@ -8,83 +8,95 @@ module
 public import TauCeti.AlgebraicGeometry.EllipticCurve.TateAlgorithm.Reduction.Type
 import TauCeti.RingTheory.LocalRing.MaximalIdeal.Generator
 import TauCeti.RingTheory.Polynomial.Ideal
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Tate's algorithm: the local index
 
-When Tate's algorithm stops on an integral Weierstrass equation `W` over a discrete valuation ring
-`R` with uniformiser `ϖ` and residue field `k`, it reads off the stopping equation, besides the
-reduction symbol, the **local index** `c`, or Tamagawa number. For complete `R` it is the index
-`[E(K) : E₀(K)]` of the points with nonsingular reduction, and geometrically it counts the
+When Tate's algorithm stops on an integral Weierstrass equation $`W` over a discrete valuation ring
+$`R` with uniformiser $`\varpi` and residue field $`k`, it reads off the stopping equation, besides
+the reduction symbol, the *local index* $`c`, or Tamagawa number. For complete $`R` it is the index
+$`[E(K) : E_0(K)]` of the points with nonsingular reduction, and geometrically it counts the
 components of multiplicity one of the special fibre of the minimal regular model that are defined
-over `k` (Silverman, *Advanced Topics*, IV.9, Table 4.1). At the symbols `I₀`, `II`,
-`III`, `III*` and `II*` it is determined by the symbol. At the others it depends on whether a
-polynomial over `k` read off the stopping equation has roots in `k`:
+over $`k` (Silverman, _Advanced Topics_, IV.9, Table 4.1). At the symbols $`I_0`,
+{name (full := TauCeti.ReductionSymbol.II)}`II`, {name (full := TauCeti.ReductionSymbol.III)}`III`,
+$`\mathrm{III}^*` and $`\mathrm{II}^*` it is determined by the symbol. At the others it depends on
+whether a polynomial over $`k` read off the stopping equation has roots in $`k`:
 
-* `Iₙ`, `n ≥ 1`: `c = n` if the tangent quadratic `T² + a₁ T − a₂` splits over `k`, and otherwise
-  `c = gcd(2, n)`;
-* `IV`: `c = 3` if `Y² + (a₃/ϖ) Y − a₆/ϖ²` splits over `k`, and otherwise `c = 1`;
-* `I₀*`: `c = 1 + N`, where `N` is the number of roots in `k` of the residue cubic
-  `P(T) = T³ + (a₂/ϖ) T² + (a₄/ϖ²) T + a₆/ϖ³`;
-* `Iₙ*`, `n ≥ 1`: `c = 4` if the quadratic at which the subprocedure of Step 7 stops splits over
-  `k`, and otherwise `c = 2`. At stage `n = 2k + 1` this is `Y² + (a₃/ϖ^(k+2)) Y − a₆/ϖ^(2k+4)`,
-  and at stage `n = 2k + 2` it is `(a₂/ϖ) X² + (a₄/ϖ^(k+3)) X + a₆/ϖ^(2k+5)`;
-* `IV*`: `c = 3` if `Y² + (a₃/ϖ²) Y − a₆/ϖ⁴` splits over `k`, and otherwise `c = 1`.
+* $`I_n`, $`n \ge 1`: $`c = n` if the tangent quadratic $`T^2 + a_1 T - a_2` splits over $`k`, and
+  otherwise $`c = \gcd(2, n)`;
+* {name (full := TauCeti.ReductionSymbol.IV)}`IV`: $`c = 3` if
+  $`Y^2 + (a_3/\varpi) Y - a_6/\varpi^2` splits over $`k`, and otherwise $`c = 1`;
+* $`I_0^*`: $`c = 1 + N`, where $`N` is the number of roots in $`k` of the residue cubic
+  $`P(T) = T^3 + (a_2/\varpi) T^2 + (a_4/\varpi^2) T + a_6/\varpi^3`;
+* $`I_n^*`, $`n \ge 1`: $`c = 4` if the quadratic at which the subprocedure of Step 7 stops splits
+  over $`k`, and otherwise $`c = 2`. At stage $`n = 2k + 1` this is
+  $`Y^2 + (a_3/\varpi^{k+2}) Y - a_6/\varpi^{2k+4}`, and at stage $`n = 2k + 2` it is
+  $`(a_2/\varpi) X^2 + (a_4/\varpi^{k+3}) X + a_6/\varpi^{2k+5}`;
+* $`\mathrm{IV}^*`: $`c = 3` if $`Y^2 + (a_3/\varpi^2) Y - a_6/\varpi^4` splits over $`k`, and
+  otherwise $`c = 1`.
 
-As for the stopping conditions (`WeierstrassCurve.IsTateTerminal`), these tests are stated on the
-coefficients of `W` without dividing by `ϖ`, and over any commutative ring. A monic quadratic splits
-as soon as it has one root, and substituting `y = ϖ^m s` turns a root `s` of
-`Y² + (a₃/ϖ^m) Y − a₆/ϖ^(2m)` modulo `ϖ` into a solution `y` of `y² + a₃ y − a₆ ≡ 0` modulo
-`ϖ^(2m+1)` divisible by `ϖ^m`. That is the predicate `WeierstrassCurve.HasTateYRoot`, and
-`WeierstrassCurve.hasTateYRoot_iff` recovers the residue quadratic once the divisibilities of the
-stopping equation are written out; likewise for `WeierstrassCurve.HasTateXRoot` and for the roots
-of the residue cubic, which are counted in `R ⧸ (ϖ)`.
+As for the stopping conditions ({name}`WeierstrassCurve.IsTateTerminal`), these tests are stated on
+the coefficients of $`W` without dividing by $`\varpi`, and over any commutative ring. A monic
+quadratic splits as soon as it has one root, and substituting $`y = \varpi^m s` turns a root $`s` of
+$`Y^2 + (a_3/\varpi^m) Y - a_6/\varpi^{2m}` modulo $`\varpi` into a solution $`y` of
+$`y^2 + a_3 y - a_6 \equiv 0` modulo $`\varpi^{2m+1}` divisible by $`\varpi^m`. That is the
+predicate {forward}`WeierstrassCurve.HasTateYRoot`, and {forward}`WeierstrassCurve.hasTateYRoot_iff`
+recovers the residue quadratic once the divisibilities of the stopping equation are written out;
+likewise for {forward}`WeierstrassCurve.HasTateXRoot` and for the roots of the residue cubic, which
+are counted in $`R / (\varpi)`.
 
-The local index is defined here as a function `W.tateLocalIndex ϖ s` of the equation, the
-uniformiser and the symbol: it is the value Tate's algorithm reports when it stops on `W` with
-symbol `s`. Over a Henselian valuation ring with finite residue field it equals the index
-`[E(K) : E₀(K)]`, and hence does not depend on the equation on which the algorithm stops; both
-facts are proved with the point groups, in `Affine/Point/Index/TateAlgorithm.lean`.
+The local index is defined here as a function $`\operatorname{tateLocalIndex}(W, \varpi, s)` of the
+equation, the uniformiser and the symbol: it is the value Tate's algorithm reports when it stops on
+$`W` with symbol $`s`. Over a Henselian valuation ring with finite residue field it equals the index
+$`[E(K) : E_0(K)]`, and hence does not depend on the equation on which the algorithm stops; both
+facts are proved with the point groups, in
+{module -checked}`TauCeti.AlgebraicGeometry.EllipticCurve.Affine.Point.Index.TateAlgorithm`.
 
 ## Main definitions
 
-* `WeierstrassCurve.HasTateTangentRoot`: `T² + a₁ T − a₂` has a root modulo `ϖ`.
-* `WeierstrassCurve.HasTateYRoot` and `WeierstrassCurve.HasTateXRoot`: the residue quadratics of
-  Steps 5, 7 and 8 have a root.
-* `WeierstrassCurve.tateCubicRoots`: the roots in `R ⧸ (ϖ)` of the residue cubic of Step 6.
-* `WeierstrassCurve.tateLocalIndex`: the local index Tate's algorithm reports.
+* {forward}`WeierstrassCurve.HasTateTangentRoot`: $`T^2 + a_1 T - a_2` has a root modulo $`\varpi`.
+* {forward}`WeierstrassCurve.HasTateYRoot` and {forward}`WeierstrassCurve.HasTateXRoot`: the residue
+  quadratics of Steps 5, 7 and 8 have a root.
+* {forward}`WeierstrassCurve.tateCubicRoots`: the roots in $`R / (\varpi)` of the residue cubic of
+  Step 6.
+* {forward}`WeierstrassCurve.tateLocalIndex`: the local index Tate's algorithm reports.
 
 ## Main results
 
-* `WeierstrassCurve.hasTateTangentRoot_iff_splits`: over a discrete valuation ring, the tangent
-  test is the splitting of `T² + a₁ T − a₂` over the residue field.
-* `WeierstrassCurve.IsTateTerminal.tateLocalIndex_of_hasSplitMultiplicativeReduction` and
-  `WeierstrassCurve.IsTateTerminal.tateLocalIndex_of_not_hasSplitMultiplicativeReduction`: at `Iₙ`
-  on a minimal equation, `c = n` at split and `c = gcd(2, n)` at nonsplit multiplicative reduction.
-* `WeierstrassCurve.hasTateYRoot_iff`, `WeierstrassCurve.hasTateXRoot_iff`,
-  `WeierstrassCurve.mk_mem_tateCubicRoots_iff` and `WeierstrassCurve.mem_tateCubicRoots_iff`: the
-  tests are root conditions for the residue polynomials.
-* `WeierstrassCurve.hasTateYRoot_iff_exists_residue_root` and
-  `WeierstrassCurve.hasTateXRoot_iff_exists_residue_root`: over a local domain whose maximal ideal
-  is generated by `ϖ`, the quadratic tests in `y` and in `x` are the existence of a root in the
-  residue field.
-* `WeierstrassCurve.hasTateTangentRoot_iff_exists_residue_root`: over a local ring whose maximal
-  ideal is generated by `ϖ`, the tangent test is the existence of a root of `T² + a₁ T − a₂` in the
-  residue field.
-* `WeierstrassCurve.natCard_tateCubicRoots_eq`: over a local domain whose maximal ideal is
-  generated by `ϖ`, the roots of the residue cubic in `R ⧸ (ϖ)` are as many as its roots in the
-  residue field.
-* `WeierstrassCurve.natCard_tateCubicRoots_le`: the residue cubic has at most three roots.
-* `WeierstrassCurve.tateLocalIndex_pos`,
-  `WeierstrassCurve.IsTateTerminal.tateLocalIndex_le_componentCount` and
-  `WeierstrassCurve.IsTateTerminal.tateLocalIndex_le_four`: `1 ≤ c ≤ m` for the component count
-  `m` of the symbol, and `c ≤ 4` at every additive symbol.
+* {forward}`WeierstrassCurve.hasTateTangentRoot_iff_splits`: over a discrete valuation ring, the
+  tangent test is the splitting of $`T^2 + a_1 T - a_2` over the residue field.
+* {forward}`WeierstrassCurve.IsTateTerminal.tateLocalIndex_of_hasSplitMultiplicativeReduction` and
+  {forward}`WeierstrassCurve.IsTateTerminal.tateLocalIndex_of_not_hasSplitMultiplicativeReduction`:
+  at $`I_n` on a minimal equation, $`c = n` at split and $`c = \gcd(2, n)` at nonsplit
+  multiplicative reduction.
+* {forward}`WeierstrassCurve.hasTateYRoot_iff`, {forward}`WeierstrassCurve.hasTateXRoot_iff`,
+  {forward}`WeierstrassCurve.mk_mem_tateCubicRoots_iff` and
+  {forward}`WeierstrassCurve.mem_tateCubicRoots_iff`: the tests are root conditions for the residue
+  polynomials.
+* {forward}`WeierstrassCurve.hasTateYRoot_iff_exists_residue_root` and
+  {forward}`WeierstrassCurve.hasTateXRoot_iff_exists_residue_root`: over a local domain whose
+  maximal ideal is generated by $`\varpi`, the quadratic tests in $`y` and in $`x` are the existence
+  of a root in the residue field.
+* {forward}`WeierstrassCurve.hasTateTangentRoot_iff_exists_residue_root`: over a local ring whose
+  maximal ideal is generated by $`\varpi`, the tangent test is the existence of a root of
+  $`T^2 + a_1 T - a_2` in the residue field.
+* {forward}`WeierstrassCurve.natCard_tateCubicRoots_eq`: over a local domain whose maximal ideal is
+  generated by $`\varpi`, the roots of the residue cubic in $`R / (\varpi)` are as many as its roots
+  in the residue field.
+* {forward}`WeierstrassCurve.natCard_tateCubicRoots_le`: the residue cubic has at most three roots.
+* {forward}`WeierstrassCurve.tateLocalIndex_pos`,
+  {forward}`WeierstrassCurve.IsTateTerminal.tateLocalIndex_le_componentCount` and
+  {forward}`WeierstrassCurve.IsTateTerminal.tateLocalIndex_le_four`: $`1 \le c \le m` for the
+  component count $`m` of the symbol, and $`c \le 4` at every additive symbol.
 
 ## References
 
-* J. H. Silverman, *Advanced Topics in the Arithmetic of Elliptic Curves*, GTM 151, IV.9.
-* J. Tate, *Algorithm for determining the type of a singular fibre in an elliptic pencil*, in
-  *Modular Functions of One Variable IV*, LNM 476 (1975), 33–52.
+* J. H. Silverman, _Advanced Topics in the Arithmetic of Elliptic Curves_, GTM 151, IV.9.
+* J. Tate, _Algorithm for determining the type of a singular fibre in an elliptic pencil_, in
+  _Modular Functions of One Variable IV_, LNM 476 (1975), 33–52.
 -/
 
 public section
@@ -98,46 +110,52 @@ section CommRing
 
 variable {R : Type*} [CommRing R] (W : WeierstrassCurve R) (ϖ : R)
 
-/-- **The split test of Step 2 of Tate's algorithm**: the tangent quadratic `T² + a₁ T − a₂` has a
-root modulo `ϖ`. On an equation whose reduction is singular at the origin, its roots are the
+/-- *The split test of Step 2 of Tate's algorithm*: the tangent quadratic $`T^2 + a_1 T - a_2` has a
+root modulo {lean}`ϖ`. On an equation whose reduction is singular at the origin, its roots are the
 slopes of the tangent lines there. -/
 def HasTateTangentRoot : Prop :=
   ∃ t : R, ϖ ∣ t ^ 2 + W.a₁ * t - W.a₂
 
-/-- **The quadratic test in `y` at level `m` of Tate's algorithm**: the quadratic
-`Y² + (a₃/ϖ^m) Y − a₆/ϖ^(2m)` has a root modulo `ϖ`, stated without dividing by `ϖ` as the
-existence of `y` divisible by `ϖ^m` with `ϖ^(2m+1) ∣ y² + a₃ y − a₆`. Tate's algorithm applies it
-at Step 5 (`m = 1`), at Step 8 (`m = 2`), and at the odd stages `n = 2k + 1` of Step 7
-(`m = k + 2`). -/
+/-- *The quadratic test in $`y` at level {lean}`m` of Tate's algorithm*: the quadratic
+$`Y^2 + (a_3/\varpi^m) Y - a_6/\varpi^{2m}` has a root modulo {lean}`ϖ`, stated without dividing by
+{lean}`ϖ` as the existence of $`y` divisible by $`\varpi^m` with
+$`\varpi^{2m+1} \mid y^2 + a_3 y - a_6`. Tate's algorithm applies it at Step 5 ($`m = 1`), at Step 8
+($`m = 2`), and at the odd stages $`n = 2k + 1` of Step 7 ($`m = k + 2`). -/
 def HasTateYRoot (m : ℕ) : Prop :=
   ∃ y : R, ϖ ^ m ∣ y ∧ ϖ ^ (2 * m + 1) ∣ y ^ 2 + W.a₃ * y - W.a₆
 
-/-- **The quadratic test in `x` at level `m` of Tate's algorithm**: the quadratic
-`(a₂/ϖ) X² + (a₄/ϖ^(m+1)) X + a₆/ϖ^(2m+1)` has a root modulo `ϖ`, stated without dividing by `ϖ`
-as the existence of `x` divisible by `ϖ^m` with `ϖ^(2m+2) ∣ a₂ x² + a₄ x + a₆`. Tate's algorithm
-applies it at the even stages `n = 2k + 2` of Step 7 (`m = k + 2`). -/
+/-- *The quadratic test in $`x` at level {lean}`m` of Tate's algorithm*: the quadratic
+$`(a_2/\varpi) X^2 + (a_4/\varpi^{m+1}) X + a_6/\varpi^{2m+1}` has a root modulo {lean}`ϖ`, stated
+without dividing by {lean}`ϖ` as the existence of $`x` divisible by $`\varpi^m` with
+$`\varpi^{2m+2} \mid a_2 x^2 + a_4 x + a_6`. Tate's algorithm applies it at the even stages
+$`n = 2k + 2` of Step 7 ($`m = k + 2`). -/
 def HasTateXRoot (m : ℕ) : Prop :=
   ∃ x : R, ϖ ^ m ∣ x ∧ ϖ ^ (2 * m + 2) ∣ W.a₂ * x ^ 2 + W.a₄ * x + W.a₆
 
-/-- **The roots of the residue cubic of Step 6 of Tate's algorithm**: the classes `t` modulo `ϖ`
-of the `t₀` with `ϖ⁴ ∣ (ϖ t₀)³ + a₂ (ϖ t₀)² + a₄ (ϖ t₀) + a₆`. On the normal form of Step 6 these
-are the roots of `P(T) = T³ + (a₂/ϖ) T² + (a₄/ϖ²) T + a₆/ϖ³` (`mem_tateCubicRoots_iff`). -/
+/-- *The roots of the residue cubic of Step 6 of Tate's algorithm*: the classes $`t` modulo
+{lean}`ϖ` of the $`t_0` with
+$`\varpi^4 \mid (\varpi t_0)^3 + a_2 (\varpi t_0)^2 + a_4 (\varpi t_0) + a_6`. On the normal form of
+Step 6 these are the roots of $`P(T) = T^3 + (a_2/\varpi) T^2 + (a_4/\varpi^2) T + a_6/\varpi^3`
+({forward}`mem_tateCubicRoots_iff`). -/
 def tateCubicRoots : Set (R ⧸ Ideal.span {ϖ}) :=
   {t | ∃ t₀ : R, Ideal.Quotient.mk _ t₀ = t ∧
     ϖ ^ 4 ∣ (ϖ * t₀) ^ 3 + W.a₂ * (ϖ * t₀) ^ 2 + W.a₄ * (ϖ * t₀) + W.a₆}
 
 open scoped Classical in
-/-- **The local index reported by Tate's algorithm** when it stops on `W`, with uniformiser `ϖ`, at
-the symbol `s` (Silverman, *Advanced Topics*, IV.9): `1` at `I₀`, `II` and `II*`; `2` at `III`
-and `III*`; at `Iₙ` with `n ≥ 1`, `n` if the tangent quadratic splits and `gcd(2, n)` otherwise; at
-`IV` and `IV*`, `3` or `1` according as the quadratic of Step 5 or Step 8 has a root; at `I₀*`, one
-more than the number of roots of the residue cubic; at `Iₙ*` with `n ≥ 1`, `4` or `2` according as
-the quadratic at which Step 7 stops has a root.
+/-- *The local index reported by Tate's algorithm* when it stops on {lean}`W`, with uniformiser
+{lean}`ϖ`, at the symbol $`s` (Silverman, _Advanced Topics_, IV.9): $`1` at $`I_0`,
+{name (full := TauCeti.ReductionSymbol.II)}`II` and $`\mathrm{II}^*`; $`2` at
+{name (full := TauCeti.ReductionSymbol.III)}`III` and $`\mathrm{III}^*`; at $`I_n` with $`n \ge 1`,
+$`n` if the tangent quadratic splits and $`\gcd(2, n)` otherwise; at
+{name (full := TauCeti.ReductionSymbol.IV)}`IV` and $`\mathrm{IV}^*`, $`3` or $`1` according as the
+quadratic of Step 5 or Step 8 has a root; at $`I_0^*`, one more than the number of roots of the
+residue cubic; at $`I_n^*` with $`n \ge 1`, $`4` or $`2` according as the quadratic at which Step 7
+stops has a root.
 
-The value is meaningful when `W.IsTateTerminal ϖ s`. Over a Henselian valuation ring with finite
-residue field it is the point-group index `[E(K) : E₀(K)]`
-(`WeierstrassCurve.Affine.index_nonsingularReduction_eq_tateLocalIndex`), so it does not depend on
-the equation on which the algorithm stops. -/
+The value is meaningful when {lean}`W.IsTateTerminal ϖ` holds at $`s`. Over a Henselian valuation
+ring with finite residue field it is the point-group index $`[E(K) : E_0(K)]`
+({name (scope := "TauCeti.AlgebraicGeometry.EllipticCurve.Affine.Point.Index.TateAlgorithm")}`WeierstrassCurve.Affine.index_nonsingularReduction_eq_tateLocalIndex`),
+so it does not depend on the equation on which the algorithm stops. -/
 noncomputable def tateLocalIndex : ReductionSymbol → ℕ
   | .I 0 => 1
   | .I (n + 1) => if W.HasTateTangentRoot ϖ then n + 1 else Nat.gcd 2 (n + 1)
@@ -186,7 +204,7 @@ theorem tateLocalIndex_I_add_one_of_not_hasTateTangentRoot (h : ¬ W.HasTateTang
     (n : ℕ) : W.tateLocalIndex ϖ (.I (n + 1)) = Nat.gcd 2 (n + 1) := by
   simp [tateLocalIndex, h]
 
-/-- At `I₁` the local index is `1`, whether or not the tangent quadratic splits. -/
+/-- At $`I_1` the local index is $`1`, whether or not the tangent quadratic splits. -/
 @[simp]
 theorem tateLocalIndex_I_one : W.tateLocalIndex ϖ (.I 1) = 1 := by
   simp [tateLocalIndex]
@@ -214,15 +232,16 @@ theorem tateLocalIndex_IStar_zero :
     W.tateLocalIndex ϖ (.IStar 0) = 1 + Nat.card (W.tateCubicRoots ϖ) :=
   (rfl)
 
-/-- At the odd stage `n = 2k + 1` of Step 7, the test is the quadratic in `y` at level `k + 2`. -/
+/-- At the odd stage $`n = 2k + 1` of Step 7, the test is the quadratic in $`y` at level $`k + 2`.
+-/
 theorem tateLocalIndex_IStar_odd (k : ℕ) [Decidable (W.HasTateYRoot ϖ (k + 2))] :
     W.tateLocalIndex ϖ (.IStar (2 * k + 1)) = if W.HasTateYRoot ϖ (k + 2) then 4 else 2 := by
   have hne (j : ℕ) : 2 * k ≠ 2 * j + 1 := by omega
   have heq (j : ℕ) : 2 * k = 2 * j ↔ j = k := by omega
   simp only [tateLocalIndex, hne, false_and, exists_false, or_false, heq, exists_eq_left]
 
-/-- At the even stage `n = 2k + 2` of Step 7, the test is the quadratic in `x` at level
-`k + 2`. -/
+/-- At the even stage $`n = 2k + 2` of Step 7, the test is the quadratic in $`x` at level
+$`k + 2`. -/
 theorem tateLocalIndex_IStar_even (k : ℕ) [Decidable (W.HasTateXRoot ϖ (k + 2))] :
     W.tateLocalIndex ϖ (.IStar (2 * k + 2)) = if W.HasTateXRoot ϖ (k + 2) then 4 else 2 := by
   have hne (j : ℕ) : 2 * k + 1 ≠ 2 * j := by omega
@@ -247,7 +266,7 @@ theorem tateLocalIndex_IIIStar : W.tateLocalIndex ϖ .IIIStar = 2 :=
 theorem tateLocalIndex_IIStar : W.tateLocalIndex ϖ .IIStar = 1 :=
   (rfl)
 
-/-- **The local index is positive.** -/
+/-- *The local index is positive.* -/
 theorem tateLocalIndex_pos (s : ReductionSymbol) : 0 < W.tateLocalIndex ϖ s := by
   rcases s with (_ | n) | _ | _ | _ | (_ | n) | _ | _ | _ <;>
     simp only [tateLocalIndex] <;> (try split_ifs) <;> simp
@@ -260,9 +279,9 @@ section Domain
 
 variable {R : Type*} [CommRing R] [IsDomain R] {W : WeierstrassCurve R} {ϖ : R}
 
-/-- **The quadratic test in `y` is a root condition for the residue quadratic.** If
-`a₃ = ϖ^m b₃` and `a₆ = ϖ^(2m) b₆`, then `W.HasTateYRoot ϖ m` says that `Y² + b₃ Y − b₆` has a
-root modulo `ϖ`. -/
+/-- *The quadratic test in $`y` is a root condition for the residue quadratic.* If
+$`a_3 = \varpi^m b_3` and $`a_6 = \varpi^{2m} b_6`, then {lean}`W.HasTateYRoot ϖ m` says that
+$`Y^2 + b_3 Y - b_6` has a root modulo {lean}`ϖ`. -/
 theorem hasTateYRoot_iff (hϖ : ϖ ≠ 0) {m : ℕ} {b₃ b₆ : R} (h₃ : W.a₃ = ϖ ^ m * b₃)
     (h₆ : W.a₆ = ϖ ^ (2 * m) * b₆) :
     W.HasTateYRoot ϖ m ↔ ∃ s : R, ϖ ∣ s ^ 2 + b₃ * s - b₆ := by
@@ -278,17 +297,19 @@ theorem hasTateYRoot_iff (hϖ : ϖ ≠ 0) {m : ℕ} {b₃ b₆ : R} (h₃ : W.a�
     exact ⟨ϖ ^ m * s, dvd_mul_right _ _, key s ▸ (hcancel _).2 hs⟩
 
 omit [IsDomain R] in
-/-- If the maximal ideal of the local ring `R` is generated by `ϖ` and `f : R → R` reduces to
-`g` on the residue field, then some value of `f` is divisible by `ϖ` exactly when `g` has a zero. -/
+/-- If the maximal ideal of the local ring {lean}`R` is generated by {lean}`ϖ` and $`f : R \to R`
+reduces to {lean}`g` on the residue field, then some value of {lean}`f` is divisible by {lean}`ϖ`
+exactly when {lean}`g` has a zero. -/
 private theorem exists_dvd_iff_exists_residue_eq_zero [IsLocalRing R]
     (hϖ : maximalIdeal R = Ideal.span {ϖ}) {f : R → R} {g : ResidueField R → ResidueField R}
     (hfg : ∀ s, residue R (f s) = g (residue R s)) : (∃ s, ϖ ∣ f s) ↔ ∃ t, g t = 0 := by
   simp_rw [← Ideal.mem_span_singleton, ← hϖ, ← residue_eq_zero_iff, hfg]
   exact (residue_surjective.exists (p := fun t ↦ g t = 0)).symm
 
-/-- **The quadratic test in `y` is a root condition over the residue field.** If the maximal ideal
-of the local domain `R` is generated by `ϖ ≠ 0`, `a₃ = ϖ^m b₃` and `a₆ = ϖ^(2m) b₆`, then
-`W.HasTateYRoot ϖ m` says that `Y² + b₃ Y − b₆` has a root in the residue field of `R`. -/
+/-- *The quadratic test in $`y` is a root condition over the residue field.* If the maximal ideal of
+the local domain {lean}`R` is generated by $`\varpi \ne 0`, $`a_3 = \varpi^m b_3` and
+$`a_6 = \varpi^{2m} b_6`, then {lean}`W.HasTateYRoot ϖ m` says that $`Y^2 + b_3 Y - b_6` has a root
+in the residue field of {lean}`R`. -/
 theorem hasTateYRoot_iff_exists_residue_root [IsLocalRing R]
     (hϖ : maximalIdeal R = Ideal.span {ϖ}) (hϖ0 : ϖ ≠ 0) {m : ℕ} {b₃ b₆ : R}
     (h₃ : W.a₃ = ϖ ^ m * b₃) (h₆ : W.a₆ = ϖ ^ (2 * m) * b₆) :
@@ -296,9 +317,9 @@ theorem hasTateYRoot_iff_exists_residue_root [IsLocalRing R]
       ∃ t : ResidueField R, t ^ 2 + residue R b₃ * t - residue R b₆ = 0 :=
   (hasTateYRoot_iff hϖ0 h₃ h₆).trans (exists_dvd_iff_exists_residue_eq_zero hϖ fun s ↦ by simp)
 
-/-- **The quadratic test in `x` is a root condition for the residue quadratic.** If `a₂ = ϖ b₂`,
-`a₄ = ϖ^(m+1) b₄` and `a₆ = ϖ^(2m+1) b₆`, then `W.HasTateXRoot ϖ m` says that
-`b₂ X² + b₄ X + b₆` has a root modulo `ϖ`. -/
+/-- *The quadratic test in $`x` is a root condition for the residue quadratic.* If
+$`a_2 = \varpi b_2`, $`a_4 = \varpi^{m+1} b_4` and $`a_6 = \varpi^{2m+1} b_6`, then
+{lean}`W.HasTateXRoot ϖ m` says that $`b_2 X^2 + b_4 X + b_6` has a root modulo {lean}`ϖ`. -/
 theorem hasTateXRoot_iff (hϖ : ϖ ≠ 0) {m : ℕ} {b₂ b₄ b₆ : R} (h₂ : W.a₂ = ϖ * b₂)
     (h₄ : W.a₄ = ϖ ^ (m + 1) * b₄) (h₆ : W.a₆ = ϖ ^ (2 * m + 1) * b₆) :
     W.HasTateXRoot ϖ m ↔ ∃ s : R, ϖ ∣ b₂ * s ^ 2 + b₄ * s + b₆ := by
@@ -313,10 +334,10 @@ theorem hasTateXRoot_iff (hϖ : ϖ ≠ 0) {m : ℕ} {b₂ b₄ b₆ : R} (h₂ :
   · rintro ⟨s, hs⟩
     exact ⟨ϖ ^ m * s, dvd_mul_right _ _, key s ▸ (hcancel _).2 hs⟩
 
-/-- **The quadratic test in `x` is a root condition over the residue field.** If the maximal ideal
-of the local domain `R` is generated by `ϖ ≠ 0`, `a₂ = ϖ b₂`, `a₄ = ϖ^(m+1) b₄` and
-`a₆ = ϖ^(2m+1) b₆`, then `W.HasTateXRoot ϖ m` says that `b₂ X² + b₄ X + b₆` has a root in the
-residue field of `R`. -/
+/-- *The quadratic test in $`x` is a root condition over the residue field.* If the maximal ideal of
+the local domain {lean}`R` is generated by $`\varpi \ne 0`, $`a_2 = \varpi b_2`,
+$`a_4 = \varpi^{m+1} b_4` and $`a_6 = \varpi^{2m+1} b_6`, then {lean}`W.HasTateXRoot ϖ m` says that
+$`b_2 X^2 + b_4 X + b_6` has a root in the residue field of {lean}`R`. -/
 theorem hasTateXRoot_iff_exists_residue_root [IsLocalRing R]
     (hϖ : maximalIdeal R = Ideal.span {ϖ}) (hϖ0 : ϖ ≠ 0) {m : ℕ} {b₂ b₄ b₆ : R}
     (h₂ : W.a₂ = ϖ * b₂) (h₄ : W.a₄ = ϖ ^ (m + 1) * b₄) (h₆ : W.a₆ = ϖ ^ (2 * m + 1) * b₆) :
@@ -325,18 +346,18 @@ theorem hasTateXRoot_iff_exists_residue_root [IsLocalRing R]
   (hasTateXRoot_iff hϖ0 h₂ h₄ h₆).trans (exists_dvd_iff_exists_residue_eq_zero hϖ fun s ↦ by simp)
 
 omit [IsDomain R] in
-/-- **The tangent test is a root condition over the residue field.** If the maximal ideal of the
-local ring `R` is generated by `ϖ`, then `W.HasTateTangentRoot ϖ` says that the tangent quadratic
-`T² + a₁ T − a₂` has a root in the residue field of `R`. -/
+/-- *The tangent test is a root condition over the residue field.* If the maximal ideal of the local
+ring {lean}`R` is generated by {lean}`ϖ`, then {lean}`W.HasTateTangentRoot ϖ` says that the tangent
+quadratic $`T^2 + a_1 T - a_2` has a root in the residue field of {lean}`R`. -/
 theorem hasTateTangentRoot_iff_exists_residue_root [IsLocalRing R]
     (hϖ : maximalIdeal R = Ideal.span {ϖ}) :
     W.HasTateTangentRoot ϖ ↔
       ∃ t : ResidueField R, t ^ 2 + residue R W.a₁ * t - residue R W.a₂ = 0 :=
   exists_dvd_iff_exists_residue_eq_zero hϖ fun s ↦ by simp
 
-/-- **The residue cubic test on a representative.** If `a₂ = ϖ b₂`, `a₄ = ϖ² b₄` and
-`a₆ = ϖ³ b₆`, as on the normal form of Step 6, then the class of `t₀` is a root of the residue
-cubic exactly when `ϖ ∣ t₀³ + b₂ t₀² + b₄ t₀ + b₆`. -/
+/-- *The residue cubic test on a representative.* If $`a_2 = \varpi b_2`, $`a_4 = \varpi^2 b_4` and
+$`a_6 = \varpi^3 b_6`, as on the normal form of Step 6, then the class of {lean}`t₀` is a root of
+the residue cubic exactly when $`\varpi \mid t_0^3 + b_2 t_0^2 + b_4 t_0 + b_6`. -/
 theorem mk_mem_tateCubicRoots_iff (hϖ : ϖ ≠ 0) {b₂ b₄ b₆ : R} (h₂ : W.a₂ = ϖ * b₂)
     (h₄ : W.a₄ = ϖ ^ 2 * b₄) (h₆ : W.a₆ = ϖ ^ 3 * b₆) (t₀ : R) :
     Ideal.Quotient.mk _ t₀ ∈ W.tateCubicRoots ϖ ↔ ϖ ∣ t₀ ^ 3 + b₂ * t₀ ^ 2 + b₄ * t₀ + b₆ := by
@@ -355,9 +376,9 @@ theorem mk_mem_tateCubicRoots_iff (hϖ : ϖ ≠ 0) {b₂ b₄ b₆ : R} (h₂ : 
   rw [hd]
   exact dvd_sub ((key s).1 h) (dvd_mul_of_dvd_left (dvd_mul_right _ _) _)
 
-/-- **The roots of the residue cubic.** If `a₂ = ϖ b₂`, `a₄ = ϖ² b₄` and `a₆ = ϖ³ b₆`, as on the
-normal form of Step 6, then `W.tateCubicRoots ϖ` is the set of roots in `R ⧸ (ϖ)` of the cubic
-`T³ + b₂ T² + b₄ T + b₆`. -/
+/-- *The roots of the residue cubic.* If $`a_2 = \varpi b_2`, $`a_4 = \varpi^2 b_4` and
+$`a_6 = \varpi^3 b_6`, as on the normal form of Step 6, then {lean}`W.tateCubicRoots ϖ` is the set
+of roots in $`R / (\varpi)` of the cubic $`T^3 + b_2 T^2 + b_4 T + b_6`. -/
 theorem mem_tateCubicRoots_iff (hϖ : ϖ ≠ 0) {b₂ b₄ b₆ : R} (h₂ : W.a₂ = ϖ * b₂)
     (h₄ : W.a₄ = ϖ ^ 2 * b₄) (h₆ : W.a₆ = ϖ ^ 3 * b₆) (t : R ⧸ Ideal.span {ϖ}) :
     t ∈ W.tateCubicRoots ϖ ↔ (X ^ 3 + C (Ideal.Quotient.mk _ b₂) * X ^ 2 +
@@ -367,10 +388,10 @@ theorem mem_tateCubicRoots_iff (hϖ : ϖ ≠ 0) {b₂ b₄ b₆ : R} (h₂ : W.a
     ← Ideal.Quotient.eq_zero_iff_mem, IsRoot.def]
   simp
 
-/-- **The roots of the residue cubic, counted in the residue field.** If the maximal ideal of the
-local domain `R` is generated by `ϖ ≠ 0`, `a₂ = ϖ b₂`, `a₄ = ϖ² b₄` and `a₆ = ϖ³ b₆`, then
-`W.tateCubicRoots ϖ` has as many elements as the set of roots of `T³ + b₂ T² + b₄ T + b₆` in the
-residue field of `R`. -/
+/-- *The roots of the residue cubic, counted in the residue field.* If the maximal ideal of the
+local domain {lean}`R` is generated by $`\varpi \ne 0`, $`a_2 = \varpi b_2`, $`a_4 = \varpi^2 b_4`
+and $`a_6 = \varpi^3 b_6`, then {lean}`W.tateCubicRoots ϖ` has as many elements as the set of roots
+of $`T^3 + b_2 T^2 + b_4 T + b_6` in the residue field of {lean}`R`. -/
 theorem natCard_tateCubicRoots_eq [IsLocalRing R] (hϖ : maximalIdeal R = Ideal.span {ϖ})
     (hϖ0 : ϖ ≠ 0) {b₂ b₄ b₆ : R} (h₂ : W.a₂ = ϖ * b₂) (h₄ : W.a₄ = ϖ ^ 2 * b₄)
     (h₆ : W.a₆ = ϖ ^ 3 * b₆) :
@@ -382,8 +403,8 @@ theorem natCard_tateCubicRoots_eq [IsLocalRing R] (hϖ : maximalIdeal R = Ideal.
   -- the equivalence `R ⧸ (ϖ) ≃ R ⧸ 𝔪` sends the class of `t` to its residue (`residue_def`)
   simp [Ideal.quotEquivOfEq_mk, ← residue_def]
 
-/-- **The residue cubic has at most three roots** when `ϖ` is prime. On the normal form of Step 6
-these are the roots of the monic cubic of `mem_tateCubicRoots_iff`. -/
+/-- *The residue cubic has at most three roots* when {lean}`ϖ` is prime. On the normal form of Step
+6 these are the roots of the monic cubic of {name}`mem_tateCubicRoots_iff`. -/
 theorem natCard_tateCubicRoots_le (hϖ : Prime ϖ) : Nat.card (W.tateCubicRoots ϖ) ≤ 3 := by
   classical
   have : (Ideal.span {ϖ}).IsPrime := (Ideal.span_singleton_prime hϖ.ne_zero).2 hϖ
@@ -399,8 +420,8 @@ theorem natCard_tateCubicRoots_le (hϖ : Prime ϖ) : Nat.card (W.tateCubicRoots 
       rw [Set.ncard_coe_finset]
       exact (Multiset.toFinset_card_le _).trans (hdeg.trans' (card_roots' p))
 
-/-- **The local index is at most the number of components.** At each symbol `s` at which Tate's
-algorithm stops, the local index is at most the component count `m` of `s`. -/
+/-- *The local index is at most the number of components.* At each symbol {lean}`s` at which Tate's
+algorithm stops, the local index is at most the component count $`m` of {lean}`s`. -/
 theorem IsTateTerminal.tateLocalIndex_le_componentCount (hϖ : Prime ϖ) {s : ReductionSymbol}
     (h : W.IsTateTerminal ϖ s) : W.tateLocalIndex ϖ s ≤ s.componentCount := by
   rcases s with (_ | n) | _ | _ | _ | (_ | n) | _ | _ | _
@@ -423,8 +444,8 @@ theorem IsTateTerminal.tateLocalIndex_le_componentCount (hϖ : Prime ϖ) {s : Re
   · simp
   · simp
 
-/-- **The local index is at most `4` at additive reduction.** At each symbol other than the `Iₙ`
-at which Tate's algorithm stops, the local index is at most `4`. -/
+/-- *The local index is at most $`4` at additive reduction.* At each symbol other than the $`I_n`
+at which Tate's algorithm stops, the local index is at most $`4`. -/
 theorem IsTateTerminal.tateLocalIndex_le_four (hϖ : Prime ϖ) {s : ReductionSymbol}
     (h : W.IsTateTerminal ϖ s) (hs : ∀ n, s ≠ .I n) : W.tateLocalIndex ϖ s ≤ 4 := by
   rcases s with (_ | n) | _ | _ | _ | (_ | n) | _ | _ | _
@@ -453,9 +474,9 @@ section DiscreteValuationRing
 variable {R : Type*} [CommRing R] [IsDomain R] [IsDiscreteValuationRing R]
   {K : Type*} [Field K] [Algebra R K] [IsFractionRing R K] {W : WeierstrassCurve R} {ϖ : R}
 
-/-- **The tangent test is the splitting of the tangent quadratic over the residue field**: over a
-discrete valuation ring with uniformiser `ϖ`, `T² + a₁ T − a₂` has a root modulo `ϖ` exactly when
-its reduction splits over the residue field. -/
+/-- *The tangent test is the splitting of the tangent quadratic over the residue field*: over a
+discrete valuation ring with uniformiser {lean}`ϖ`, $`T^2 + a_1 T - a_2` has a root modulo {lean}`ϖ`
+exactly when its reduction splits over the residue field. -/
 theorem hasTateTangentRoot_iff_splits (hϖ : Irreducible ϖ) :
     W.HasTateTangentRoot ϖ ↔
       (X ^ 2 + C (residue R W.a₁) * X - C (residue R W.a₂)).Splits := by
@@ -467,8 +488,8 @@ theorem hasTateTangentRoot_iff_splits (hϖ : Irreducible ϖ) :
     hasTateTangentRoot_iff_exists_residue_root hϖ.maximalIdeal_eq]
   simp [sub_eq_add_neg]
 
-/-- **At split multiplicative reduction, the local index of `Iₙ` is `n`.** On an equation
-at which Tate's algorithm stops at `Iₙ` with `n ≥ 1`. -/
+/-- *At split multiplicative reduction, the local index of $`I_n` is {lean}`n`.* On an equation
+at which Tate's algorithm stops at $`I_n` with $`n \ge 1`. -/
 theorem IsTateTerminal.tateLocalIndex_of_hasSplitMultiplicativeReduction (hϖ : Irreducible ϖ)
     {n : ℕ} (h : W.IsTateTerminal ϖ (.I (n + 1)))
     (hs : (W.baseChange K).HasSplitMultiplicativeReduction R) :
@@ -476,8 +497,8 @@ theorem IsTateTerminal.tateLocalIndex_of_hasSplitMultiplicativeReduction (hϖ : 
   tateLocalIndex_I_add_one_of_hasTateTangentRoot ((hasTateTangentRoot_iff_splits hϖ).2
     ((h.hasSplitMultiplicativeReduction_iff hϖ).1 hs)) n
 
-/-- **At nonsplit multiplicative reduction, the local index of `Iₙ` is `gcd(2, n)`.** On an
-equation at which Tate's algorithm stops at `Iₙ` with `n ≥ 1`. -/
+/-- *At nonsplit multiplicative reduction, the local index of $`I_n` is $`\gcd(2, n)`.* On an
+equation at which Tate's algorithm stops at $`I_n` with $`n \ge 1`. -/
 theorem IsTateTerminal.tateLocalIndex_of_not_hasSplitMultiplicativeReduction
     (hϖ : Irreducible ϖ) {n : ℕ} (h : W.IsTateTerminal ϖ (.I (n + 1)))
     (hs : ¬ (W.baseChange K).HasSplitMultiplicativeReduction R) :

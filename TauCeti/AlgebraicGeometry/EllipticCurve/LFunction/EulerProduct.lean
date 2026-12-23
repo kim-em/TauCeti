@@ -21,56 +21,70 @@ import TauCeti.NumberTheory.ArithmeticDirichletSeries.EulerProduct.Convolution.B
 import TauCeti.NumberTheory.ArithmeticDirichletSeries.EulerProduct.Logarithm.Data
 import TauCeti.NumberTheory.ArithmeticFunction.LFunction
 import TauCeti.RingTheory.DedekindDomain.AdicValuation.Completion
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# The Euler product of the `L`-series of a Weierstrass curve
+# The Euler product of the $`L`-series of a Weierstrass curve
 
-Let `W` be a Weierstrass curve over a number field `K`. Mathlib's `WeierstrassCurve.LFunction` is
-the formal Dirichlet series `∑ aₙ n⁻ˢ` obtained by multiplying out, over the height-one primes `𝔭`
-of `𝓞 K`, the local factors `1 / f_𝔭(N𝔭⁻ˢ)`, where `f_𝔭` is the local polynomial
-`1 - a_𝔭 T + N𝔭 T²`, `1 - T`, `1 + T` or `1` according to the reduction type of `W` at `𝔭`. Its
-`L`-series `WeierstrassCurve.LSeries` converges absolutely on `Re s > 3/2`. This file proves that
-on this half-plane the `L`-series *is* the analytic Euler product
-`L(W, s) = ∏_𝔭 f_𝔭(N𝔭⁻ˢ)⁻¹`, unconditionally over the primes, and deduces that it does not vanish
-there, and that it is a positive real number at real `s > 3/2`.
+Let $`W` be a Weierstrass curve over a number field $`K`. Mathlib's
+{name}`WeierstrassCurve.LFunction` is the formal Dirichlet series $`\sum a_n n^{-s}` obtained by
+multiplying out, over the height-one primes $`\mathfrak{p}` of $`\mathcal{O} K`, the local factors
+$`1 / f_{\mathfrak{p}}(N\mathfrak{p}^{-s})`, where $`f_{\mathfrak{p}}` is the local polynomial
+$`1 - a_{\mathfrak{p}} T + N\mathfrak{p} T^2`, $`1 - T`, $`1 + T` or $`1` according to the reduction
+type of $`W` at $`\mathfrak{p}`. Its $`L`-series {name}`WeierstrassCurve.LSeries` converges
+absolutely on $`\operatorname{Re} s > 3/2`. This file proves that on this half-plane the $`L`-series
+_is_ the analytic Euler product
+$`L(W, s) = \prod_{\mathfrak{p}} f_{\mathfrak{p}}(N\mathfrak{p}^{-s})^{-1}`, unconditionally over
+the primes, and deduces that it does not vanish there, and that it is a positive real number at real
+$`s > 3/2`.
 
-The coefficients are first regrouped by ideals: `WeierstrassCurve.eulerProductData` is the
-multiplicative ideal arithmetic function whose local power series at `𝔭` is `1 / f_𝔭(T)`, and its
-norm-regrouped coefficients are those of `WeierstrassCurve.LFunction`. The Hasse bound on the
-inverse roots of `f_𝔭` bounds its value at a nonzero ideal `I` by `d(I) √N(I)`, where `d(I)` is
-the number of ideal divisors of `I`, so its ideal-indexed Dirichlet series converges absolutely on
-`Re s > 3/2`, and the analytic Euler product of `TauCeti.EulerProductData` applies.
+The coefficients are first regrouped by ideals: {forward}`WeierstrassCurve.eulerProductData` is the
+multiplicative ideal arithmetic function whose local power series at $`\mathfrak{p}` is
+$`1 / f_{\mathfrak{p}}(T)`, and its norm-regrouped coefficients are those of
+{name}`WeierstrassCurve.LFunction`. The Hasse bound on the inverse roots of $`f_{\mathfrak{p}}`
+bounds its value at a nonzero ideal $`I` by $`d(I) \sqrt{N}(I)`, where $`d(I)` is the number of
+ideal divisors of $`I`, so its ideal-indexed Dirichlet series converges absolutely on
+$`\operatorname{Re} s > 3/2`, and the analytic Euler product of {name}`TauCeti.EulerProductData`
+applies.
 
-The local factor at `𝔭` is `1 / ((1 - α N𝔭⁻ˢ)(1 - β N𝔭⁻ˢ))` with `|α|, |β| ≤ √N𝔭`, which is finite
-and nonzero as soon as `Re s > 1/2`. An absolutely convergent product of nonzero factors that tend
-to `1` is nonzero, which gives the nonvanishing. At real `s` each local polynomial value is real,
-and positive because it does not vanish on the segment from `T = 0`, where it is `1`, to
-`T = N𝔭⁻ˢ`; a limit of products of positive numbers that is nonzero is positive.
+The local factor at $`\mathfrak{p}` is
+$`1 / ((1 - \alpha N\mathfrak{p}^{-s})(1 - \beta N\mathfrak{p}^{-s}))` with
+$`|\alpha|, |\beta| \le \sqrt{N}\mathfrak{p}`, which is finite and nonzero as soon as
+$`\operatorname{Re} s > 1/2`. An absolutely convergent product of nonzero factors that tend to $`1`
+is nonzero, which gives the nonvanishing. At real $`s` each local polynomial value is real, and
+positive because it does not vanish on the segment from $`T = 0`, where it is $`1`, to
+$`T = N\mathfrak{p}^{-s}`; a limit of products of positive numbers that is nonzero is positive.
 
-No ellipticity is assumed: all three statements hold for the formal `L`-function of every
+No ellipticity is assumed: all three statements hold for the formal $`L`-function of every
 Weierstrass equation over a number field.
 
 ## Main definitions
 
-* `WeierstrassCurve.eulerProductData`: the ideal coefficients of the `L`-function of `W`.
+* {forward}`WeierstrassCurve.eulerProductData`: the ideal coefficients of the $`L`-function of $`W`.
 
 ## Main results
 
-* `WeierstrassCurve.normCoeff_eulerProductData`: their norm-regrouped coefficients are those of
-  `WeierstrassCurve.LFunction`.
-* `WeierstrassCurve.norm_eulerProductData_apply_le`: `|a(I)| ≤ d(I) √N(I)` for every nonzero ideal.
-* `WeierstrassCurve.eulerFactor_eulerProductData`: the local Euler factor is `f_𝔭(N𝔭⁻ˢ)⁻¹`.
-* `WeierstrassCurve.aeval_localPolynomial_ne_zero` and `WeierstrassCurve.aeval_localPolynomial_pos`:
-  `f_𝔭(N𝔭⁻ˢ)` is nonzero on `Re s > 1/2`, and positive at real `s > 1/2`.
-* `WeierstrassCurve.hasProd_LSeries` and `WeierstrassCurve.LSeries_eq_tprod`: the Euler product
-  on `Re s > 3/2`.
-* `WeierstrassCurve.LSeries_ne_zero`: the `L`-series does not vanish on `Re s > 3/2`.
-* `WeierstrassCurve.LSeries_pos`: it is a positive real number at real `s > 3/2`.
+* {forward}`WeierstrassCurve.normCoeff_eulerProductData`: their norm-regrouped coefficients are
+  those of {name}`WeierstrassCurve.LFunction`.
+* {forward}`WeierstrassCurve.norm_eulerProductData_apply_le`: $`|a(I)| \le d(I) \sqrt{N}(I)` for
+  every nonzero ideal.
+* {forward}`WeierstrassCurve.eulerFactor_eulerProductData`: the local Euler factor is
+  $`f_{\mathfrak{p}}(N\mathfrak{p}^{-s})^{-1}`.
+* {forward}`WeierstrassCurve.aeval_localPolynomial_ne_zero` and
+  {forward}`WeierstrassCurve.aeval_localPolynomial_pos`: $`f_{\mathfrak{p}}(N\mathfrak{p}^{-s})` is
+  nonzero on $`\operatorname{Re} s > 1/2`, and positive at real $`s > 1/2`.
+* {forward}`WeierstrassCurve.hasProd_LSeries` and {forward}`WeierstrassCurve.LSeries_eq_tprod`: the
+  Euler product on $`\operatorname{Re} s > 3/2`.
+* {forward}`WeierstrassCurve.LSeries_ne_zero`: the $`L`-series does not vanish on
+  $`\operatorname{Re} s > 3/2`.
+* {forward}`WeierstrassCurve.LSeries_pos`: it is a positive real number at real $`s > 3/2`.
 
 ## References
 
-* [J. Silverman, *The Arithmetic of Elliptic Curves*][silverman2009], Appendix C, §16.
-* J. Neukirch, *Algebraic Number Theory*, Chapter VII.
+* {cite "silverman2009"}[J. Silverman, _The Arithmetic of Elliptic Curves_], Appendix C, §16.
+* J. Neukirch, _Algebraic Number Theory_, Chapter VII.
 -/
 
 public section
@@ -85,11 +99,11 @@ variable {K : Type*} [Field K] [NumberField K] (W : WeierstrassCurve K)
 
 /-! ### The ideal coefficients -/
 
-/-- The **ideal coefficients of the `L`-function** of `W`: the Euler-product data over `K` whose
-local power series at a height-one prime `𝔭` is the local power series `1 / f_𝔭(T)` of `W` over the
-completion at `𝔭`, with integer coefficients regarded as complex numbers. Its norm-regrouped
-coefficients are those of `WeierstrassCurve.LFunction`
-(`WeierstrassCurve.normCoeff_eulerProductData`). -/
+/-- The *ideal coefficients of the $`L`-function* of {lean}`W`: the Euler-product data over
+{lean}`K` whose local power series at a height-one prime $`\mathfrak{p}` is the local power series
+$`1 / f_{\mathfrak{p}}(T)` of {lean}`W` over the completion at $`\mathfrak{p}`, with integer
+coefficients regarded as complex numbers. Its norm-regrouped coefficients are those of
+{name}`WeierstrassCurve.LFunction` ({forward}`WeierstrassCurve.normCoeff_eulerProductData`). -/
 noncomputable def eulerProductData : EulerProductData K :=
   .ofLocalPowerSeries
     (fun P ↦ PowerSeries.map (Int.castRingHom ℂ)
@@ -98,16 +112,16 @@ noncomputable def eulerProductData : EulerProductData K :=
       rw [← PowerSeries.coeff_zero_eq_constantCoeff_apply, PowerSeries.coeff_map,
         PowerSeries.coeff_zero_eq_constantCoeff_apply, constantCoeff_localPowerSeries, map_one]
 
-/-- The local power series of `W.eulerProductData` at `𝔭` is the local power series of `W` over the
-completion at `𝔭`. -/
+/-- The local power series of {lean}`W.eulerProductData` at $`\mathfrak{p}` is the local power
+series of {lean}`W` over the completion at $`\mathfrak{p}`. -/
 @[simp]
 theorem localPowerSeries_eulerProductData (P : HeightOneSpectrum (𝓞 K)) :
     W.eulerProductData.localPowerSeries P = PowerSeries.map (Int.castRingHom ℂ)
       ((W.baseChange (P.adicCompletion K)).localPowerSeries (P.adicCompletionIntegers K)) :=
   EulerProductData.localPowerSeries_ofLocalPowerSeries _ P
 
-/-- The value of `W.eulerProductData` at the prime power `𝔭 ^ n` is the `n`-th coefficient of the
-local power series of `W` at `𝔭`. -/
+/-- The value of {lean}`W.eulerProductData` at the prime power $`\mathfrak{p}^n` is the {lean}`n`-th
+coefficient of the local power series of {lean}`W` at $`\mathfrak{p}`. -/
 @[simp]
 theorem eulerProductData_primeIdealPow (P : HeightOneSpectrum (𝓞 K)) (n : ℕ) :
     W.eulerProductData (P.primeIdealPow n) =
@@ -116,8 +130,9 @@ theorem eulerProductData_primeIdealPow (P : HeightOneSpectrum (𝓞 K)) (n : ℕ
   rw [← EulerProductData.coeff_localPowerSeries, localPowerSeries_eulerProductData,
     PowerSeries.coeff_map, eq_intCast]
 
-/-- **The ideal coefficients regroup to the `L`-function**: summing `W.eulerProductData` over the
-ideals of norm `n` gives the `n`-th coefficient of `WeierstrassCurve.LFunction`. -/
+/-- *The ideal coefficients regroup to the $`L`-function*: summing {lean}`W.eulerProductData` over
+the ideals of norm {lean}`n` gives the {lean}`n`-th coefficient of
+{name}`WeierstrassCurve.LFunction`. -/
 theorem normCoeff_eulerProductData (n : ℕ) :
     normCoeff K W.eulerProductData.toIdealArithmeticFunction n = W.LFunction n := by
   have hcard (P : HeightOneSpectrum (𝓞 K)) :
@@ -142,7 +157,7 @@ theorem normCoeff_eulerProductData (n : ℕ) :
   · rw [ArithmeticFunction.ofPowerSeries_apply_eq_zero_of_not_exists_pow_eq hq _ hm,
       ArithmeticFunction.ofPowerSeries_apply_eq_zero_of_not_exists_pow_eq hq _ hm, map_zero]
 
-/-- The `L`-series of the norm-regrouped ideal coefficients is the `L`-series of `W`. -/
+/-- The $`L`-series of the norm-regrouped ideal coefficients is the $`L`-series of {lean}`W`. -/
 theorem LSeries_normCoeff_eulerProductData :
     LSeries (normCoeff K W.eulerProductData.toIdealArithmeticFunction) = W.LSeries := by
   funext s
@@ -153,8 +168,10 @@ theorem LSeries_normCoeff_eulerProductData :
 
 /-! ### Absolute convergence over ideals -/
 
-/-- **The coefficient bound over ideals**: `|a(I)| ≤ d(I) √N(I)`, where `d(I)` is the number of
-ideal divisors of `I`. This is the ideal form of `WeierstrassCurve.abs_LFunction_apply_le`. -/
+/-- *The coefficient bound over ideals*: $`|a(I)| \le d(I) \sqrt{N}(I)`, where $`d(I)` is the number
+of ideal divisors of {lean}`I`. This is the ideal form of
+{name (scope := "TauCeti.AlgebraicGeometry.EllipticCurve.LFunction.Summable")}`WeierstrassCurve.abs_LFunction_apply_le`.
+-/
 theorem norm_eulerProductData_apply_le (I : (Ideal (𝓞 K))⁰) :
     ‖W.eulerProductData I‖ ≤
       (Ideal.divisorsAntidiagonal I).card * √(Ideal.absNorm (I : Ideal (𝓞 K)) : ℝ) := by
@@ -193,8 +210,8 @@ theorem norm_eulerProductData_apply_le (I : (Ideal (𝓞 K))⁰) :
     ← P.natCard_residueField_adicCompletionIntegers_eq_absNorm (K := K)]
   exact (W.baseChange (P.adicCompletion K)).abs_coeff_localPowerSeries_le _ n
 
-/-- **The ideal-indexed Dirichlet series of `W` converges absolutely on `Re s > 3/2`.** It is
-dominated by the series of `ζ_K(s - 1/2)²`. -/
+/-- *The ideal-indexed Dirichlet series of {lean}`W` converges absolutely on
+$`\operatorname{Re} s > 3/2`.* It is dominated by the series of $`\zeta_K(s - 1/2)^2`. -/
 theorem summable_idealTerm_eulerProductData {s : ℂ} (hs : 3 / 2 < s.re) :
     Summable (idealTerm K W.eulerProductData.toIdealArithmeticFunction s) := by
   have h₁ : Summable (idealTerm K (1 : IdealArithmeticFunction K) (s - 1 / 2)) :=
@@ -213,9 +230,9 @@ theorem summable_idealTerm_eulerProductData {s : ℂ} (hs : 3 / 2 < s.re) :
 
 /-! ### The local Euler factors -/
 
-/-- For `Re s > 1/2` the parameter `N𝔭⁻ˢ` has modulus less than `1 / √N𝔭`, so it lies inside the
-disc on which the inverse local polynomial, with inverse roots of modulus at most `√N𝔭`,
-converges. -/
+/-- For $`\operatorname{Re} s > 1/2` the parameter $`N\mathfrak{p}^{-s}` has modulus less than
+$`1 / \sqrt{N}\mathfrak{p}`, so it lies inside the disc on which the inverse local polynomial, with
+inverse roots of modulus at most $`\sqrt{N}\mathfrak{p}`, converges. -/
 private theorem norm_mul_absNorm_cpow_neg_lt_one (P : HeightOneSpectrum (𝓞 K)) {s : ℂ}
     (hs : 1 / 2 < s.re) {γ : ℂ} (hγ : ‖γ‖ ≤ √(Ideal.absNorm P.asIdeal : ℝ)) :
     ‖γ * (Ideal.absNorm P.asIdeal : ℂ) ^ (-s)‖ < 1 := by
@@ -228,8 +245,9 @@ private theorem norm_mul_absNorm_cpow_neg_lt_one (P : HeightOneSpectrum (𝓞 K)
   rw [norm_mul]
   exact (mul_le_mul_of_nonneg_right hγ (norm_nonneg _)).trans_lt hlt
 
-/-- The real-variable form of `norm_mul_absNorm_cpow_neg_lt_one`: for real `σ > 1/2` and
-`t ∈ [0, N𝔭 ^ (-σ)]`, `‖γ t‖ < 1` whenever `‖γ‖ ≤ √N𝔭`. -/
+/-- The real-variable form of {name}`norm_mul_absNorm_cpow_neg_lt_one`: for real $`\sigma > 1/2` and
+$`t \in [0, N\mathfrak{p}^{-\sigma}]`, $`\|\gamma t\| < 1` whenever
+$`\|\gamma\| \le \sqrt{N}\mathfrak{p}`. -/
 private theorem norm_mul_ofReal_lt_one (P : HeightOneSpectrum (𝓞 K)) {σ : ℝ} (hσ : 1 / 2 < σ)
     {γ : ℂ} (hγ : ‖γ‖ ≤ √(Ideal.absNorm P.asIdeal : ℝ)) {t : ℝ}
     (ht : t ∈ Set.Icc 0 ((Ideal.absNorm P.asIdeal : ℝ) ^ (-σ))) : ‖γ * t‖ < 1 := by
@@ -239,8 +257,9 @@ private theorem norm_mul_ofReal_lt_one (P : HeightOneSpectrum (𝓞 K)) {σ : �
   rw [norm_mul, norm_mul, Complex.norm_real, Complex.norm_real]
   exact mul_le_mul_of_nonneg_left (abs_le_abs_of_nonneg ht.1 ht.2) (norm_nonneg γ)
 
-/-- The factorization `f_𝔭 = (1 - α T)(1 - β T)` of the local polynomial of `W` at `𝔭` over `ℂ`,
-with `|α|, |β| ≤ √N𝔭`. -/
+/-- The factorization $`f_{\mathfrak{p}} = (1 - \alpha T)(1 - \beta T)` of the local polynomial of
+{lean}`W` at $`\mathfrak{p}` over $`\mathbb{C}`, with $`|\alpha|, |\beta| \le \sqrt{N}\mathfrak{p}`.
+-/
 private theorem exists_map_localPolynomial_eq_mul_of_absNorm (P : HeightOneSpectrum (𝓞 K)) :
     ∃ α β : ℂ, ‖α‖ ≤ √(Ideal.absNorm P.asIdeal : ℝ) ∧ ‖β‖ ≤ √(Ideal.absNorm P.asIdeal : ℝ) ∧
       ((W.baseChange (P.adicCompletion K)).localPolynomial (P.adicCompletionIntegers K)).map
@@ -249,8 +268,8 @@ private theorem exists_map_localPolynomial_eq_mul_of_absNorm (P : HeightOneSpect
     (W.baseChange (P.adicCompletion K)).exists_map_localPolynomial_eq_mul
       (P.adicCompletionIntegers K)
 
-/-- If the local polynomial is `(1 - α T)(1 - β T)` over `ℂ`, its value at `z` is
-`(1 - α z)(1 - β z)`. -/
+/-- If the local polynomial is $`(1 - \alpha T)(1 - \beta T)` over $`\mathbb{C}`, its value at
+{lean}`z` is $`(1 - \alpha z)(1 - \beta z)`. -/
 private theorem aeval_localPolynomial_eq_mul (P : HeightOneSpectrum (𝓞 K)) {α β : ℂ}
     (hf : ((W.baseChange (P.adicCompletion K)).localPolynomial (P.adicCompletionIntegers K)).map
       (Int.castRingHom ℂ) = (1 - C α * X) * (1 - C β * X)) (z : ℂ) :
@@ -259,8 +278,9 @@ private theorem aeval_localPolynomial_eq_mul (P : HeightOneSpectrum (𝓞 K)) {�
   rw [← eval_map_algebraMap, algebraMap_int_eq, hf]
   simp
 
-/-- **The local Euler factor of `W` at `𝔭`** is `f_𝔭(N𝔭⁻ˢ)⁻¹` on `Re s > 1/2`, where `f_𝔭` is the
-local polynomial of `W` over the completion at `𝔭`. -/
+/-- *The local Euler factor of {lean}`W` at $`\mathfrak{p}`* is
+$`f_{\mathfrak{p}}(N\mathfrak{p}^{-s})^{-1}` on $`\operatorname{Re} s > 1/2`, where
+$`f_{\mathfrak{p}}` is the local polynomial of {lean}`W` over the completion at $`\mathfrak{p}`. -/
 theorem eulerFactor_eulerProductData (P : HeightOneSpectrum (𝓞 K)) {s : ℂ} (hs : 1 / 2 < s.re) :
     W.eulerProductData.eulerFactor P s = (aeval ((Ideal.absNorm P.asIdeal : ℂ) ^ (-s))
       ((W.baseChange (P.adicCompletion K)).localPolynomial (P.adicCompletionIntegers K)))⁻¹ := by
@@ -291,8 +311,8 @@ theorem eulerFactor_eulerProductData (P : HeightOneSpectrum (𝓞 K)) {s : ℂ} 
         rw [tsum_geometric_of_norm_lt_one hαx, tsum_geometric_of_norm_lt_one hβx,
           W.aeval_localPolynomial_eq_mul P hf, mul_inv]
 
-/-- **The local polynomial does not vanish at `N𝔭⁻ˢ`** for `Re s > 1/2`: its inverse roots have
-modulus at most `√N𝔭`. -/
+/-- *The local polynomial does not vanish at $`N\mathfrak{p}^{-s}`* for
+$`\operatorname{Re} s > 1/2`: its inverse roots have modulus at most $`\sqrt{N}\mathfrak{p}`. -/
 theorem aeval_localPolynomial_ne_zero (P : HeightOneSpectrum (𝓞 K)) {s : ℂ} (hs : 1 / 2 < s.re) :
     aeval ((Ideal.absNorm P.asIdeal : ℂ) ^ (-s))
       ((W.baseChange (P.adicCompletion K)).localPolynomial (P.adicCompletionIntegers K)) ≠ 0 := by
@@ -303,8 +323,8 @@ theorem aeval_localPolynomial_ne_zero (P : HeightOneSpectrum (𝓞 K)) {s : ℂ}
   rw [W.aeval_localPolynomial_eq_mul P hf]
   exact mul_ne_zero (h α hα) (h β hβ)
 
-/-- **The local polynomial is positive at `N𝔭⁻ˢ` for real `s > 1/2`.** It is `1` at `T = 0` and
-does not vanish on the segment from `0` to `N𝔭⁻ˢ`. -/
+/-- *The local polynomial is positive at $`N\mathfrak{p}^{-s}` for real $`s > 1/2`.* It is $`1` at
+$`T = 0` and does not vanish on the segment from $`0` to $`N\mathfrak{p}^{-s}`. -/
 theorem aeval_localPolynomial_pos (P : HeightOneSpectrum (𝓞 K)) {σ : ℝ} (hσ : 1 / 2 < σ) :
     0 < aeval ((Ideal.absNorm P.asIdeal : ℝ) ^ (-σ))
       ((W.baseChange (P.adicCompletion K)).localPolynomial (P.adicCompletionIntegers K)) := by
@@ -334,9 +354,9 @@ theorem aeval_localPolynomial_pos (P : HeightOneSpectrum (𝓞 K)) {σ : ℝ} (h
 
 /-! ### The Euler product and its consequences -/
 
-/-- **The Euler product of the `L`-series of a Weierstrass curve.** On `Re s > 3/2` the product of
-the local factors `f_𝔭(N𝔭⁻ˢ)⁻¹` over all height-one primes `𝔭` converges unconditionally to
-`L(W, s)`. -/
+/-- *The Euler product of the $`L`-series of a Weierstrass curve.* On $`\operatorname{Re} s > 3/2`
+the product of the local factors $`f_{\mathfrak{p}}(N\mathfrak{p}^{-s})^{-1}` over all height-one
+primes $`\mathfrak{p}` converges unconditionally to $`L(W, s)`. -/
 theorem hasProd_LSeries {s : ℂ} (hs : 3 / 2 < s.re) :
     HasProd (fun P : HeightOneSpectrum (𝓞 K) ↦ (aeval ((Ideal.absNorm P.asIdeal : ℂ) ^ (-s))
       ((W.baseChange (P.adicCompletion K)).localPolynomial (P.adicCompletionIntegers K)))⁻¹)
@@ -347,14 +367,14 @@ theorem hasProd_LSeries {s : ℂ} (hs : 3 / 2 < s.re) :
   funext P
   exact (W.eulerFactor_eulerProductData P (s := s) (by linarith)).symm
 
-/-- **The `L`-series of a Weierstrass curve is its Euler product** on `Re s > 3/2`:
-`L(W, s) = ∏_𝔭 f_𝔭(N𝔭⁻ˢ)⁻¹`. -/
+/-- *The $`L`-series of a Weierstrass curve is its Euler product* on $`\operatorname{Re} s > 3/2`:
+$`L(W, s) = \prod_{\mathfrak{p}} f_{\mathfrak{p}}(N\mathfrak{p}^{-s})^{-1}`. -/
 theorem LSeries_eq_tprod {s : ℂ} (hs : 3 / 2 < s.re) :
     W.LSeries s = ∏' P : HeightOneSpectrum (𝓞 K), (aeval ((Ideal.absNorm P.asIdeal : ℂ) ^ (-s))
       ((W.baseChange (P.adicCompletion K)).localPolynomial (P.adicCompletionIntegers K)))⁻¹ :=
   (W.hasProd_LSeries hs).tprod_eq.symm
 
-/-- **The `L`-series of a Weierstrass curve does not vanish on `Re s > 3/2`.** -/
+/-- *The $`L`-series of a Weierstrass curve does not vanish on $`\operatorname{Re} s > 3/2`.* -/
 theorem LSeries_ne_zero {s : ℂ} (hs : 3 / 2 < s.re) : W.LSeries s ≠ 0 := by
   rw [← LSeries_normCoeff_eulerProductData]
   refine W.eulerProductData.LSeries_ne_zero_of_forall_eulerFactor_ne_zero
@@ -362,7 +382,7 @@ theorem LSeries_ne_zero {s : ℂ} (hs : 3 / 2 < s.re) : W.LSeries s ≠ 0 := by
   rw [W.eulerFactor_eulerProductData P (s := s) (by linarith)]
   exact inv_ne_zero (W.aeval_localPolynomial_ne_zero P (s := s) (by linarith))
 
-/-- **The `L`-series of a Weierstrass curve is positive at real `s > 3/2`**: it is a positive real
+/-- *The $`L`-series of a Weierstrass curve is positive at real $`s > 3/2`*: it is a positive real
 number. -/
 theorem LSeries_pos {σ : ℝ} (hσ : 3 / 2 < σ) : 0 < W.LSeries σ := by
   have hs : 3 / 2 < (σ : ℂ).re := by simpa using hσ

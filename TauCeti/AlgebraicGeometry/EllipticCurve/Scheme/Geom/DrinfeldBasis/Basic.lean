@@ -7,76 +7,96 @@ module
 
 public import TauCeti.AlgebraicGeometry.EllipticCurve.Scheme.Geom.PointsDivisor
 public import TauCeti.AlgebraicGeometry.EllipticCurve.Scheme.Geom.Torsion
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# Drinfeld bases of the `N`-torsion of an elliptic curve
+# Drinfeld bases of the $`N`-torsion of an elliptic curve
 
-Let `E` be an elliptic curve over a scheme `S` and `N` a positive integer. Following Drinfeld and
-Katz–Mazur, a **Drinfeld basis** of `E[N]`, or `[Γ(N)]`-structure on `E`, is a homomorphism
-`φ : (ℤ/Nℤ)² →* E(S)` to the group of `S`-points of `E` such that the effective Cartier divisor
+Let $`E` be an elliptic curve over a scheme $`S` and $`N` a positive integer. Following Drinfeld and
+Katz–Mazur, a *Drinfeld basis* of $`E[N]`, or $`[\Gamma(N)]`-structure on $`E`, is a homomorphism
+$`\varphi : (\mathbb{Z}/N\mathbb{Z})^2 \to E(S)` to the group of $`S`-points of $`E` such that the
+effective Cartier divisor
 
-  `D = ∑_{a ∈ (ℤ/Nℤ)²} [φ a]`
+  $`D = \sum_{a \in (\mathbb{Z}/N\mathbb{Z})^2} [\varphi a]`
 
-on `E` is the closed subscheme `E[N]` (`EllipticCurveGeom.IsDrinfeldBasis`). In the language of
-Katz and Mazur, `φ` is a `(ℤ/Nℤ)²`-generator of the subgroup scheme `E[N]` of the curve `E`; they
-show that this says that the `N²` points `φ a`, counted with multiplicity, form a full set of
-sections (`EllipticCurveGeom.torsionSection`) of the finite locally free `S`-scheme `E[N]`. Both
-that equivalence (`EllipticCurveGeom.isDrinfeldBasis_iff_isFullSetOfSections`) and the equality of
-schematic loci (`EllipticCurveGeom.drinfeldBasisLocus_eq_fullSetLocus`) are proved in
-`EllipticCurve.Scheme.Geom.FullSetOfSections`.
+on $`E` is the closed subscheme $`E[N]`
+({forward (full := TauCeti.AlgebraicGeometry.EllipticCurveGeom.IsDrinfeldBasis)}`EllipticCurveGeom.IsDrinfeldBasis`).
+In the language of Katz and Mazur, $`\varphi` is a $`(\mathbb{Z}/N\mathbb{Z})^2`-generator of the
+subgroup scheme $`E[N]` of the curve $`E`; they show that this says that the $`N^2` points
+$`\varphi a`, counted with multiplicity, form a full set of sections
+({forward (full := TauCeti.AlgebraicGeometry.EllipticCurveGeom.torsionSection)}`EllipticCurveGeom.torsionSection`)
+of the finite locally free $`S`-scheme $`E[N]`. Both that equivalence
+({name (scope := "TauCeti.AlgebraicGeometry.EllipticCurve.Scheme.Geom.FullSetOfSections")}`TauCeti.AlgebraicGeometry.EllipticCurveGeom.isDrinfeldBasis_iff_isFullSetOfSections`)
+and the equality of schematic loci
+({name (scope := "TauCeti.AlgebraicGeometry.EllipticCurve.Scheme.Geom.FullSetOfSections")}`TauCeti.AlgebraicGeometry.EllipticCurveGeom.drinfeldBasisLocus_eq_fullSetLocus`)
+are proved in the module on full sets of sections (EllipticCurve.Scheme.Geom.FullSetOfSections).
 
-The definition makes sense over every base, including bases on which `N` is not invertible, where
-the points `φ a` need not be distinct: for a supersingular elliptic curve over a field of
-characteristic `p`, the subgroup scheme `E[p]` is the divisor `p²[0]`, so the homomorphism all of
-whose points are the zero section is a Drinfeld basis of `E[p]`. It is the integral counterpart
-of the naive `[Γ(N)]`-structures (`EllipticCurveGeom.IsFiberwiseInjective`), which ask instead
-that the `φ a` be distinct in every fibre and are the right notion only where `N` is invertible.
-Every naive full level structure is a Drinfeld basis over an arbitrary base, and the converse holds
-where `N` is invertible; both directions are proved in `DrinfeldBasis.Naive`.
+The definition makes sense over every base, including bases on which $`N` is not invertible, where
+the points $`\varphi a` need not be distinct: for a supersingular elliptic curve over a field of
+characteristic $`p`, the subgroup scheme $`E[p]` is the divisor $`p^2[0]`, so the homomorphism all
+of whose points are the zero section is a Drinfeld basis of $`E[p]`. It is the integral counterpart
+of the naive $`[\Gamma(N)]`-structures
+({name (scope := "TauCeti.AlgebraicGeometry.EllipticCurve.Scheme.Geom.NaiveLevel")}`TauCeti.AlgebraicGeometry.EllipticCurveGeom.IsFiberwiseInjective`),
+which ask instead that the $`\varphi a` be distinct in every fibre and are the right notion only
+where $`N` is invertible. Every naive full level structure is a Drinfeld basis over an arbitrary
+base, and the converse holds where $`N` is invertible; both directions are proved in the module
+DrinfeldBasis.Naive.
 
-The divisor `∑_a [φ a]` is the divisor of a finite family of `S`-points of `E`
-(`EllipticCurveGeom.pointsDivisor`), the product of the ideal sheaves of the sections `φ a`; it is
-a relative effective Cartier divisor on `E` over `S`. The `N`-torsion `E[N]` is the inverse
-image `[N]⁻¹[0]` of the zero-section divisor (`EllipticCurveGeom.ker_torsionι_left`), so a Drinfeld
-basis is a homomorphism with `∑_a [φ a] = [N]⁻¹[0]` (`EllipticCurveGeom.isDrinfeldBasis_iff`).
+The divisor $`\sum_a [\varphi a]` is the divisor of a finite family of $`S`-points of $`E`
+({name (full := TauCeti.AlgebraicGeometry.EllipticCurveGeom.pointsDivisor)}`EllipticCurveGeom.pointsDivisor`),
+the product of the ideal sheaves of the sections $`\varphi a`; it is a relative effective Cartier
+divisor on $`E` over $`S`. The $`N`-torsion $`E[N]` is the inverse image $`[N]^{-1}[0]` of the
+zero-section divisor
+({name (full := TauCeti.AlgebraicGeometry.EllipticCurveGeom.ker_torsionι_left)}`EllipticCurveGeom.ker_torsionι_left`),
+so a Drinfeld basis is a homomorphism with $`\sum_a [\varphi a] = [N]^{-1}[0]`
+({forward (full := TauCeti.AlgebraicGeometry.EllipticCurveGeom.isDrinfeldBasis_iff)}`EllipticCurveGeom.isDrinfeldBasis_iff`).
 
-Both `∑_a [φ a]` and `E[N]` are compatible with base change
-(`EllipticCurveGeom.pointsDivisor_pointsPullback`,
-`EllipticCurveGeom.ker_torsionι_left_of_isPullback`), so Drinfeld bases are stable under arbitrary
-base change (`EllipticCurveGeom.IsDrinfeldBasis.pointsPullback`). The divisor does not depend on
-how its points are indexed, so precomposing a Drinfeld basis with an automorphism of `(ℤ/Nℤ)²`, in
-particular with an element of `GL₂(ℤ/Nℤ)`, gives a Drinfeld basis
-(`EllipticCurveGeom.isDrinfeldBasis_comp_mulEquiv_iff`). For `N = 1` every homomorphism is a
-Drinfeld basis (`EllipticCurveGeom.isDrinfeldBasis_one`).
+Both $`\sum_a [\varphi a]` and $`E[N]` are compatible with base change
+({name (full := TauCeti.AlgebraicGeometry.EllipticCurveGeom.pointsDivisor_pointsPullback)}`EllipticCurveGeom.pointsDivisor_pointsPullback`,
+{name (full := TauCeti.AlgebraicGeometry.EllipticCurveGeom.ker_torsionι_left_of_isPullback)}`EllipticCurveGeom.ker_torsionι_left_of_isPullback`),
+so Drinfeld bases are stable under arbitrary base change
+({forward (full := TauCeti.AlgebraicGeometry.EllipticCurveGeom.IsDrinfeldBasis.pointsPullback)}`EllipticCurveGeom.IsDrinfeldBasis.pointsPullback`).
+The divisor does not depend on how its points are indexed, so precomposing a Drinfeld basis with an
+automorphism of $`(\mathbb{Z}/N\mathbb{Z})^2`, in particular with an element of
+$`\operatorname{GL}_2(\mathbb{Z}/N\mathbb{Z})`, gives a Drinfeld basis
+({forward (full := TauCeti.AlgebraicGeometry.EllipticCurveGeom.isDrinfeldBasis_comp_mulEquiv_iff)}`EllipticCurveGeom.isDrinfeldBasis_comp_mulEquiv_iff`).
+For $`N = 1` every homomorphism is a Drinfeld basis
+({forward (full := TauCeti.AlgebraicGeometry.EllipticCurveGeom.isDrinfeldBasis_one)}`EllipticCurveGeom.isDrinfeldBasis_one`).
 
-Following `EllipticCurveGeom.mulBy`, the group law on points of `E` is written multiplicatively.
+Following
+{name (full := TauCeti.AlgebraicGeometry.EllipticCurveGeom.mulBy)}`EllipticCurveGeom.mulBy`, the
+group law on points of $`E` is written multiplicatively.
 
 ## Main definitions
 
-* `TauCeti.AlgebraicGeometry.EllipticCurveGeom.torsionSection E N φ`: the sections of `E[N]` over
-  `S` induced by a homomorphism `φ : (ℤ/Nℤ)² →* E(S)`.
-* `TauCeti.AlgebraicGeometry.EllipticCurveGeom.IsDrinfeldBasis E N φ`: the homomorphism
-  `φ : (ℤ/Nℤ)² →* E(S)` is a Drinfeld basis of `E[N]`.
+* {forward_lean}`TauCeti.AlgebraicGeometry.EllipticCurveGeom.torsionSection E N φ`: the sections of
+  $`E[N]` over $`S` induced by a homomorphism $`\varphi` from $`(\mathbb{Z}/N\mathbb{Z})^2` to
+  $`E(S)`.
+* {forward_lean}`TauCeti.AlgebraicGeometry.EllipticCurveGeom.IsDrinfeldBasis E N φ`: the
+  homomorphism $`\varphi` from $`(\mathbb{Z}/N\mathbb{Z})^2` to $`E(S)` is a Drinfeld basis of
+  $`E[N]`.
 
 ## Main results
 
-* `TauCeti.AlgebraicGeometry.EllipticCurveGeom.isDrinfeldBasis_iff`: a Drinfeld basis is a
-  homomorphism with `∑_a [φ a] = [N]⁻¹[0]`.
-* `TauCeti.AlgebraicGeometry.EllipticCurveGeom.IsDrinfeldBasis.pointsPullback`: Drinfeld bases
-  are stable under base change.
-* `TauCeti.AlgebraicGeometry.EllipticCurveGeom.isDrinfeldBasis_comp_mulEquiv_iff`: Drinfeld bases
-  are stable under automorphisms of `(ℤ/Nℤ)²`.
-* `TauCeti.AlgebraicGeometry.EllipticCurveGeom.isDrinfeldBasis_one`: every homomorphism is a
-  Drinfeld basis of `E[1]`.
-* `TauCeti.AlgebraicGeometry.EllipticCurveGeom.IsDrinfeldBasis.range_eq_ker`: over any field,
-  the image of a Drinfeld basis is exactly the group of rational `N`-torsion points.
+* {forward}`TauCeti.AlgebraicGeometry.EllipticCurveGeom.isDrinfeldBasis_iff`: a Drinfeld basis is a
+  homomorphism with $`\sum_a [\varphi a] = [N]^{-1}[0]`.
+* {forward}`TauCeti.AlgebraicGeometry.EllipticCurveGeom.IsDrinfeldBasis.pointsPullback`: Drinfeld
+  bases are stable under base change.
+* {forward}`TauCeti.AlgebraicGeometry.EllipticCurveGeom.isDrinfeldBasis_comp_mulEquiv_iff`: Drinfeld
+  bases are stable under automorphisms of $`(\mathbb{Z}/N\mathbb{Z})^2`.
+* {forward}`TauCeti.AlgebraicGeometry.EllipticCurveGeom.isDrinfeldBasis_one`: every homomorphism is
+  a Drinfeld basis of $`E[1]`.
+* {forward}`TauCeti.AlgebraicGeometry.EllipticCurveGeom.IsDrinfeldBasis.range_eq_ker`: over any
+  field, the image of a Drinfeld basis is exactly the group of rational $`N`-torsion points.
 
 ## References
 
-* N. M. Katz and B. Mazur, *Arithmetic Moduli of Elliptic Curves*, Annals of Mathematics Studies
+* N. M. Katz and B. Mazur, _Arithmetic Moduli of Elliptic Curves_, Annals of Mathematics Studies
   108, Princeton University Press, 1985, Chapter 1 (generators of a subgroup scheme of a smooth
-  curve, and full sets of sections) and §3.1 (`[Γ(N)]`-structures).
-* V. G. Drinfeld, *Elliptic modules*, Mat. Sb. 94 (136) (1974), 594–627.
+  curve, and full sets of sections) and §3.1 ($`[\Gamma(N)]`-structures).
+* V. G. Drinfeld, _Elliptic modules_, Mat. Sb. 94 (136) (1974), 594–627.
 -/
 
 public section
@@ -91,20 +111,22 @@ namespace EllipticCurveGeom
 
 variable {S : Scheme.{u}} (E : EllipticCurveGeom S) (N : ℕ)
 
-/-- The section of `E[N] ⟶ S` assigned to `a ∈ (ℤ/Nℤ)²` by `φ : (ℤ/Nℤ)² →* E(S)`. -/
+/-- The section of $`E[N] \longrightarrow S` assigned to $`a \in (\mathbb{Z}/N\mathbb{Z})^2` by
+$`\varphi` from $`(\mathbb{Z}/N\mathbb{Z})^2` to $`E(S)`. -/
 noncomputable def torsionSection
     (φ : Multiplicative (ZMod N × ZMod N) →* (𝟙_ (Over S) ⟶ Over.mk E.structureMap))
     (a : Multiplicative (ZMod N × ZMod N)) : S ⟶ (E.torsion N).X.left :=
   (E.torsionLift (φ a) (range_le_ker_mulBy φ ⟨a, rfl⟩)).left
 
-/-- Composing `torsionSection E N φ a` with `E[N] ⟶ E` recovers `(φ a).left`. -/
+/-- Composing {lean}`torsionSection E N φ a` with $`E[N] \longrightarrow E` recovers
+{lean}`(φ a).left`. -/
 @[reassoc (attr := simp)] theorem torsionSection_torsionι_left
     (φ : Multiplicative (ZMod N × ZMod N) →* (𝟙_ (Over S) ⟶ Over.mk E.structureMap))
     (a : Multiplicative (ZMod N × ZMod N)) :
     E.torsionSection N φ a ≫ (E.torsionι N).left = (φ a).left :=
   congrArg Over.Hom.left (E.torsionLift_torsionι (φ a) _)
 
-/-- Each `torsionSection E N φ a` is a section of `E[N] ⟶ S`. -/
+/-- Each {lean}`torsionSection E N φ a` is a section of $`E[N] \longrightarrow S`. -/
 @[reassoc (attr := simp)] theorem torsionSection_hom
     (φ : Multiplicative (ZMod N × ZMod N) →* (𝟙_ (Over S) ⟶ Over.mk E.structureMap))
     (a : Multiplicative (ZMod N × ZMod N)) :
@@ -114,19 +136,21 @@ noncomputable def torsionSection
 
 variable [NeZero N]
 
-/-- **Drinfeld bases of `E[N]`** (Drinfeld; Katz–Mazur §3.1). A homomorphism
-`φ : (ℤ/Nℤ)² →* E(S)` to the group of `S`-points of an elliptic curve `E` over `S` is a Drinfeld
-basis of the `N`-torsion `E[N]`, or `[Γ(N)]`-structure on `E`, when the divisor
-`∑_{a ∈ (ℤ/Nℤ)²} [φ a]` on `E` is the closed subscheme `E[N]`: their ideal sheaves agree.
-Equivalently (`isDrinfeldBasis_iff`), `∑_a [φ a]` is the inverse image `[N]⁻¹[0]` of the zero
-section. The points `φ a` are counted with multiplicity and need not be distinct. -/
+/-- *Drinfeld bases of $`E[N]`* (Drinfeld; Katz–Mazur §3.1). A homomorphism
+$`\varphi : (\mathbb{Z}/N\mathbb{Z})^2 \to E(S)` to the group of {lean}`S`-points of an elliptic
+curve {lean}`E` over {lean}`S` is a Drinfeld basis of the {lean}`N`-torsion
+$`E[N]`, or $`[\Gamma(N)]`-structure on {lean}`E`, when the divisor
+$`\sum_{a \in (\mathbb{Z}/N\mathbb{Z})^2} [\varphi a]` on {lean}`E` is the closed subscheme $`E[N]`:
+their ideal sheaves agree. Equivalently ({forward}`isDrinfeldBasis_iff`), $`\sum_a [\varphi a]` is
+the inverse image $`[N]^{-1}[0]` of the zero section. The points $`\varphi a` are counted with
+multiplicity and need not be distinct. -/
 def IsDrinfeldBasis
     (φ : Multiplicative (ZMod N × ZMod N) →* (𝟙_ (Over S) ⟶ Over.mk E.structureMap)) : Prop :=
   E.pointsDivisor φ = (E.torsionι N).left.ker
 
 variable {E N}
 
-/-- The divisor `∑_a [φ a]` of a Drinfeld basis is the closed subscheme `E[N]`. -/
+/-- The divisor $`\sum_a [\varphi a]` of a Drinfeld basis is the closed subscheme $`E[N]`. -/
 theorem IsDrinfeldBasis.pointsDivisor_eq
     {φ : Multiplicative (ZMod N × ZMod N) →* (𝟙_ (Over S) ⟶ Over.mk E.structureMap)}
     (h : E.IsDrinfeldBasis N φ) : E.pointsDivisor φ = (E.torsionι N).left.ker :=
@@ -137,9 +161,9 @@ section Field
 variable {K : Type u} [Field K] {E : EllipticCurveGeom (Spec (.of K))}
   {φ : Multiplicative (ZMod N × ZMod N) →* (𝟙_ (Over (Spec (.of K))) ⟶ Over.mk E.structureMap)}
 
-/-- **Over a field, the image of a Drinfeld basis of `E[N]` is `E[N](K)`.** The points `φ a` are
-exactly the `K`-points of `E` killed by `N`. No hypothesis on the characteristic of `K` is
-needed. -/
+/-- *Over a field, the image of a Drinfeld basis of $`E[N]` is $`E[N](K)`.* The points $`\varphi a`
+are exactly the {lean}`K`-points of {lean}`E` killed by {lean}`N`. No hypothesis on the
+characteristic of {lean}`K` is needed. -/
 theorem IsDrinfeldBasis.range_eq_ker (h : E.IsDrinfeldBasis N φ) :
     φ.range = (IsMonHom.monoidHom (E.mulBy N) _).ker := by
   refine le_antisymm (range_le_ker_mulBy φ) fun x hx ↦ ?_
@@ -152,15 +176,16 @@ theorem IsDrinfeldBasis.range_eq_ker (h : E.IsDrinfeldBasis N φ) :
 
 end Field
 
-/-- **A Drinfeld basis is a homomorphism with `∑_a [φ a] = [N]⁻¹[0]`.** -/
+/-- *A Drinfeld basis is a homomorphism with $`\sum_a [\varphi a] = [N]^{-1}[0]`.* -/
 theorem isDrinfeldBasis_iff
     {φ : Multiplicative (ZMod N × ZMod N) →* (𝟙_ (Over S) ⟶ Over.mk E.structureMap)} :
     E.IsDrinfeldBasis N φ ↔ E.pointsDivisor φ = E.zero.ker.comap (E.mulBy N).left := by
   rw [IsDrinfeldBasis, ker_torsionι_left]
 
-/-- **Drinfeld bases are stable under automorphisms of `(ℤ/Nℤ)²`.** Precomposing with an
-automorphism `σ`, for instance the right action of an element of `GL₂(ℤ/Nℤ)`, reindexes the
-divisor `∑_a [φ a]` without changing it. -/
+/-- *Drinfeld bases are stable under automorphisms of $`(\mathbb{Z}/N\mathbb{Z})^2`.* Precomposing
+with an automorphism {lean}`σ`, for instance the right action of an element of
+$`\operatorname{GL}_2(\mathbb{Z}/N\mathbb{Z})`, reindexes the divisor $`\sum_a [\varphi a]` without
+changing it. -/
 @[simp]
 theorem isDrinfeldBasis_comp_mulEquiv_iff
     {φ : Multiplicative (ZMod N × ZMod N) →* (𝟙_ (Over S) ⟶ Over.mk E.structureMap)}
@@ -169,7 +194,7 @@ theorem isDrinfeldBasis_comp_mulEquiv_iff
   rw [IsDrinfeldBasis, IsDrinfeldBasis, MonoidHom.coe_comp, MonoidHom.coe_ofClass]
   exact Iff.of_eq (congrArg (· = _) (pointsDivisor_comp_equiv φ σ.toEquiv))
 
-/-- **Every homomorphism is a Drinfeld basis of `E[1]`**: both `[0]` and `E[1]` are the zero
+/-- *Every homomorphism is a Drinfeld basis of $`E[1]`*: both $`[0]` and $`E[1]` are the zero
 section. -/
 theorem isDrinfeldBasis_one
     (φ : Multiplicative (ZMod 1 × ZMod 1) →* (𝟙_ (Over S) ⟶ Over.mk E.structureMap)) :
@@ -183,9 +208,9 @@ variable {S' : Scheme.{u}} {E' : EllipticCurveGeom S'} {g : E'.carrier ⟶ E.car
   {f : S' ⟶ S} (hg : IsPullback g E'.structureMap E.structureMap f)
   (h0 : E'.zero ≫ g = f ≫ E.zero)
 
-/-- **Drinfeld bases are stable under base change** (Katz–Mazur §3.1): if `φ : (ℤ/Nℤ)² →* E(S)` is
-a Drinfeld basis of `E[N]`, then so is its composite with base change of points,
-`(ℤ/Nℤ)² →* E'(S')`. -/
+/-- *Drinfeld bases are stable under base change* (Katz–Mazur §3.1): if $`\varphi` from
+$`(\mathbb{Z}/N\mathbb{Z})^2` to $`E(S)` is a Drinfeld basis of $`E[N]`, then so is its composite
+with base change of points, a homomorphism from $`(\mathbb{Z}/N\mathbb{Z})^2` to $`E'(S')`. -/
 theorem IsDrinfeldBasis.pointsPullback
     {φ : Multiplicative (ZMod N × ZMod N) →* (𝟙_ (Over S) ⟶ Over.mk E.structureMap)}
     (h : E.IsDrinfeldBasis N φ) : E'.IsDrinfeldBasis N ((pointsPullback hg h0).comp φ) := by

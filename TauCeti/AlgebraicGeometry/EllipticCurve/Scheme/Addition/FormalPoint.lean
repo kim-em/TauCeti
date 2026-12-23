@@ -12,52 +12,64 @@ import TauCeti.AlgebraicGeometry.EllipticCurve.FormalGroup.Add.Assoc
 import TauCeti.AlgebraicGeometry.EllipticCurve.FormalGroup.Add.PairSubst
 import TauCeti.AlgebraicGeometry.EllipticCurve.Projective.Point
 import TauCeti.AlgebraicGeometry.EllipticCurve.Universal
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The addition morphism at the formal point
 
-Let `W` be a Weierstrass curve over a commutative ring `R`, let `E = projModel W` be its projective
-model, and let `z₁` and `z₂` be the two variables of `R⟦z₁, z₂⟧ = MvPowerSeries (Unit ⊕ Unit) R`.
-In the parameter `z = -X / Y` at the zero section, the formal point of `E`
-(`WeierstrassCurve.projModelFormalPoint`) reparametrised by `X ↦ zᵢ` has homogeneous coordinates
-`[zᵢ : -1 : w(zᵢ)]`, where `w` is the `w`-expansion `formalW W`. This file proves that the
-Bosma–Lenstra addition morphism `E ×_{Spec R} E ⟶ E` sends this pair of points to the formal point
-reparametrised by `X ↦ F(z₁, z₂)`, where `F = formalAdd W` is the addition series of the chord
-construction (`WeierstrassCurve.lift_projModelFormalPoint_additionMorphism`). In other words, the
-group law of `E`, written in the formal parameter along the zero section, is the formal group law
-`F` (packaged as Mathlib's `FormalGroup` in `WeierstrassCurve.formalGroup`). It is the input for
-reading statements about closed subschemes of `E` supported on the zero section, such as the
-divisors `n[0]` being subgroup schemes, as statements about `F`.
+Let $`W` be a Weierstrass curve over a commutative ring $`R`, let $`E = \operatorname{projModel}(W)`
+be its projective model, and let $`z_1` and $`z_2` be the two variables of
+$`R[\![z_1, z_2]\!] = \operatorname{MvPowerSeries}(\operatorname{Unit} \oplus \operatorname{Unit}, R)`.
+In the parameter $`z = -X / Y` at the zero section, the formal point of $`E`
+({name}`WeierstrassCurve.projModelFormalPoint`) reparametrised by $`X \mapsto z_i` has homogeneous
+coordinates $`[z_i : -1 : w(z_i)]`, where $`w` is the $`w`-expansion $`\operatorname{formalW}(W)`.
+This file proves that the Bosma–Lenstra addition morphism
+$`E \times_{\operatorname{Spec} R} E \to E` sends this pair of points to the formal point
+reparametrised by $`X \mapsto F(z_1, z_2)`, where $`F = \operatorname{formalAdd}(W)` is the addition
+series of the chord construction
+({forward}`WeierstrassCurve.lift_projModelFormalPoint_additionMorphism`). In other words, the group
+law of $`E`, written in the formal parameter along the zero section, is the formal group law $`F`
+(packaged as Mathlib's
+{name (scope := "Mathlib.RingTheory.FormalGroup.Basic")}`FormalGroup` in
+{name (scope := "TauCeti.AlgebraicGeometry.EllipticCurve.FormalGroup.Basic")}`WeierstrassCurve.formalGroup`).
+It is the input for reading statements about closed subschemes of $`E` supported on the zero
+section, such as the divisors $`n[0]` being subgroup schemes, as statements about $`F`.
 
-The computation is algebraic. The `Y`-coordinate of the addition law `dblAddXYZ`, attached to the
-line `Y = 0`, is a unit at the two points (`WeierstrassCurve.isUnit_dblAddY_formalW`): both points
-restrict to `[0 : -1 : 0]` at `z₁ = z₂ = 0`, where the law takes the value `[0 : 1 : 0]`. So the
+The computation is algebraic. The $`Y`-coordinate of the addition law
+{name (full := WeierstrassCurve.Projective.dblAddXYZ)}`dblAddXYZ`, attached to the line $`Y = 0`, is
+a unit at the two points ({forward}`WeierstrassCurve.isUnit_dblAddY_formalW`): both points restrict
+to $`[0 : -1 : 0]` at $`z_1 = z_2 = 0`, where the law takes the value $`[0 : 1 : 0]`. So the
 addition morphism is computed by that law, and its value is a unit multiple of
-`(F(z₁, z₂), -1, w(F(z₁, z₂)))` (`WeierstrassCurve.dblAddXYZ_formalW_eq_smul`). That identity is
-first proved over a domain with nonzero discriminant, in particular for the universal curve over
-`ℤ[A₁, ⋯, A₆]`. There, over a fraction field of the power series ring, `dblAddXYZ` represents the
-sum of the two points in the group law of the curve
-(`WeierstrassCurve.Projective.dblAddXYZ_equiv_add`), and that sum is the point with parameter `F`
-(`WeierstrassCurve.thetaPoint_add_of_subst_separates`). Base change along
-`WeierstrassCurve.specialize` then gives it for every `W`. No hypothesis is placed on `R`; in
-particular `R` need not be reduced.
+$`(F(z_1, z_2), -1, w(F(z_1, z_2)))` ({forward}`WeierstrassCurve.dblAddXYZ_formalW_eq_smul`). That
+identity is first proved over a domain with nonzero discriminant, in particular for the universal
+curve over $`\mathbb{Z}[A_1, \cdots, A_6]`. There, over a fraction field of the power series ring,
+{name (full := WeierstrassCurve.Projective.dblAddXYZ)}`dblAddXYZ` represents the sum of the two
+points in the group law of the curve ({name}`WeierstrassCurve.Projective.dblAddXYZ_equiv_add`), and
+that sum is the point with parameter $`F`
+({name}`WeierstrassCurve.thetaPoint_add_of_subst_separates`). Base change along
+{name}`WeierstrassCurve.specialize` then gives it for every $`W`. No hypothesis is placed on $`R`;
+in particular $`R` need not be reduced.
 
 ## Main results
 
-* `WeierstrassCurve.isUnit_dblAddY_formalW`: the `Y`-coordinate of `dblAddXYZ` at the points
-  `[z₁ : -1 : w(z₁)]` and `[z₂ : -1 : w(z₂)]` is a unit of `R⟦z₁, z₂⟧`.
-* `WeierstrassCurve.dblAddXYZ_formalW_eq_smul`: the value of `dblAddXYZ` at these points is a unit
-  multiple of `(F(z₁, z₂), -1, w(F(z₁, z₂)))`.
-* `WeierstrassCurve.lift_projModelFormalPoint_additionMorphism`: the addition morphism sends the
-  pair of formal points reparametrised by `X ↦ z₁` and `X ↦ z₂` to the formal point
-  reparametrised by `X ↦ F(z₁, z₂)`.
+* {forward}`WeierstrassCurve.isUnit_dblAddY_formalW`: the $`Y`-coordinate of
+  {name (full := WeierstrassCurve.Projective.dblAddXYZ)}`dblAddXYZ` at the points
+  $`[z_1 : -1 : w(z_1)]` and $`[z_2 : -1 : w(z_2)]` is a unit of $`R[\![z_1, z_2]\!]`.
+* {forward}`WeierstrassCurve.dblAddXYZ_formalW_eq_smul`: the value of
+  {name (full := WeierstrassCurve.Projective.dblAddXYZ)}`dblAddXYZ` at these points is a unit
+  multiple of $`(F(z_1, z_2), -1, w(F(z_1, z_2)))`.
+* {forward}`WeierstrassCurve.lift_projModelFormalPoint_additionMorphism`: the addition morphism
+  sends the pair of formal points reparametrised by $`X \mapsto z_1` and $`X \mapsto z_2` to the
+  formal point reparametrised by $`X \mapsto F(z_1, z_2)`.
 
 ## References
 
-* W. Bosma and H. W. Lenstra, Jr., *Complete systems of two addition laws for elliptic curves*,
+* W. Bosma and H. W. Lenstra, Jr., _Complete systems of two addition laws for elliptic curves_,
   J. Number Theory 53 (1995), 229–240.
-* [J. H. Silverman, *The Arithmetic of Elliptic Curves*][silverman2009], IV.1.
-* N. M. Katz and B. Mazur, *Arithmetic Moduli of Elliptic Curves*, Annals of Mathematics Studies
+* {cite "silverman2009"}[J. H. Silverman, _The Arithmetic of Elliptic Curves_], IV.1.
+* N. M. Katz and B. Mazur, _Arithmetic Moduli of Elliptic Curves_, Annals of Mathematics Studies
   108, Princeton University Press, 1985, §5.3, where the formal group law of an elliptic curve in a
   parameter along the zero section is used to study subgroup schemes supported on the zero section.
 -/
@@ -72,9 +84,11 @@ section Algebra
 
 variable {R : Type*} [CommRing R] (W : WeierstrassCurve R)
 
-/-- The `Y`-coordinate of the Bosma–Lenstra addition law `dblAddXYZ` at the points
-`[z₁ : -1 : w(z₁)]` and `[z₂ : -1 : w(z₂)]` with parameters the two variables of `R⟦z₁, z₂⟧` is a
-unit: at `z₁ = z₂ = 0` it is the value `1` of the law at the point at infinity, taken twice. -/
+/-- The $`Y`-coordinate of the Bosma–Lenstra addition law
+{name (full := WeierstrassCurve.Projective.dblAddXYZ)}`dblAddXYZ` at the points
+$`[z_1 : -1 : w(z_1)]` and $`[z_2 : -1 : w(z_2)]` with parameters the two variables of
+$`R[\![z_1, z_2]\!]` is a unit: at $`z_1 = z_2 = 0` it is the value $`1` of the law at the point at
+infinity, taken twice. -/
 theorem isUnit_dblAddY_formalW :
     IsUnit ((W.toProjective.map (algebraMap R (MvPowerSeries (Unit ⊕ Unit) R))).dblAddY
       ![X (Sum.inl ()), -1, PowerSeries.subst (X (Sum.inl ())) W.formalW]
@@ -193,12 +207,13 @@ private theorem dblAddXYZ_formalW_eq_smul_of_Δ_ne_zero {O : Type*} [CommRing O]
   simp only [Pi.smul_apply, smul_eq_mul, map_mul, map_neg]
   linear_combination hk + ρ (![F, -1, PowerSeries.subst F W.formalW] k) * h₁
 
-/-- **The Bosma–Lenstra addition law at the formal points.** Let `z₁` and `z₂` be the two variables
-of `R⟦z₁, z₂⟧`. At the points `[z₁ : -1 : w(z₁)]` and `[z₂ : -1 : w(z₂)]`, where `w` is the
-`w`-expansion of `W`, the addition law `dblAddXYZ` attached to the line `Y = 0` is `-Y` times
-`(F, -1, w(F))`, where `Y` is its `Y`-coordinate, a unit (`isUnit_dblAddY_formalW`), and
-`F = formalAdd W` is the addition series of the chord construction. No hypothesis is placed on `W`
-or on `R`. -/
+/-- *The Bosma–Lenstra addition law at the formal points.* Let $`z_1` and $`z_2` be the two
+variables of $`R[\![z_1, z_2]\!]`. At the points $`[z_1 : -1 : w(z_1)]` and $`[z_2 : -1 : w(z_2)]`,
+where $`w` is the $`w`-expansion of {lean}`W`, the addition law
+{name (full := WeierstrassCurve.Projective.dblAddXYZ)}`dblAddXYZ` attached to the line $`Y = 0` is
+$`-Y` times $`(F, -1, w(F))`, where $`Y` is its $`Y`-coordinate, a unit
+({name}`isUnit_dblAddY_formalW`), and $`F = \operatorname{formalAdd}(W)` is the addition series of
+the chord construction. No hypothesis is placed on {lean}`W` or on {lean}`R`. -/
 theorem dblAddXYZ_formalW_eq_smul :
     (W.toProjective.map (algebraMap R (MvPowerSeries (Unit ⊕ Unit) R))).dblAddXYZ
         ![X (Sum.inl ()), -1, PowerSeries.subst (X (Sum.inl ())) W.formalW]
@@ -242,12 +257,14 @@ universe u
 
 variable {R : Type u} [CommRing R] (W : WeierstrassCurve R)
 
-/-- **The addition morphism at the formal point.** Let `z₁` and `z₂` be the two variables of
-`R⟦z₁, z₂⟧`. The Bosma–Lenstra addition morphism `E ×_{Spec R} E ⟶ E` of the projective model
-`E = projModel W` sends the pair of formal points reparametrised by `X ↦ z₁` and by `X ↦ z₂` to
-the formal point reparametrised by `X ↦ F(z₁, z₂)`, where `F = formalAdd W` is the addition series
-of the chord construction. That is, the group law of `E`, written in the parameter `z = -X / Y`
-at the zero section, is the formal group law `F`. -/
+/-- *The addition morphism at the formal point.* Let $`z_1` and $`z_2` be the two variables of
+$`R[\![z_1, z_2]\!]`. The Bosma–Lenstra addition morphism
+$`E \times_{\operatorname{Spec} R} E \to E` of the projective model
+$`E = \operatorname{projModel}(W)` sends the pair of formal points reparametrised by
+$`X \mapsto z_1` and by $`X \mapsto z_2` to the formal point reparametrised by
+$`X \mapsto F(z_1, z_2)`, where $`F = \operatorname{formalAdd}(W)` is the addition series of the
+chord construction. That is, the group law of $`E`, written in the parameter $`z = -X / Y` at the
+zero section, is the formal group law $`F`. -/
 theorem lift_projModelFormalPoint_additionMorphism [W.IsElliptic] :
     pullback.lift
         (Spec.map (CommRingCat.ofHom (PowerSeries.substAlgHom

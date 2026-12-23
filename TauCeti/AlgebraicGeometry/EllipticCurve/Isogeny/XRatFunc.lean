@@ -11,50 +11,59 @@ public import TauCeti.AlgebraicGeometry.EllipticCurve.Isogeny.Hom.Ring
 public import Mathlib.FieldTheory.RatFunc.IntermediateField
 -- Proof-only: `x ∘ φ` has a pole at the point at infinity.
 import TauCeti.AlgebraicGeometry.EllipticCurve.Isogeny.InfinityPlace.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# The `x`-coordinate of an isogeny is a rational function of `x`
+# The $`x`-coordinate of an isogeny is a rational function of $`x`
 
-An isogeny `φ : W₁ → W₂` commutes with negation, and negation fixes the affine coordinate `x` of
-`W₂`. So the pulled-back coordinate `x ∘ φ` is a function on `W₁` fixed by negation. The functions
-fixed by negation are exactly the rational functions of `x`, because `F(W₁)` is a quadratic
-extension of `F(x)` on which negation acts nontrivially. Hence `x ∘ φ = r(x)` for a unique rational
-function `r`, written `φ.xRatFunc`.
+An isogeny $`\varphi : W_1 \to W_2` commutes with negation, and negation fixes the affine coordinate
+$`x` of $`W_2`. So the pulled-back coordinate $`x \circ \varphi` is a function on $`W_1` fixed by
+negation. The functions fixed by negation are exactly the rational functions of $`x`, because
+$`F(W_1)` is a quadratic extension of $`F(x)` on which negation acts nontrivially. Hence
+$`x \circ \varphi = r(x)` for a unique rational function $`r`, written
+{forward}`TauCeti.Isogeny.xRatFunc` of φ.
 
 Its degree, the larger of the degrees of its numerator and denominator in lowest terms, is the
-degree of `φ`. Indeed `F(W₁)` and the pulled-back copy of `F(W₂)` both have degree two over the
-copies of `F(x)` and `F(r)` they contain, and `[F(x) : F(r)]` is the degree of `r`
-(`RatFunc.finrank_eq_max_natDegree`).
+degree of $`\varphi`. Indeed $`F(W_1)` and the pulled-back copy of $`F(W_2)` both have degree two
+over the copies of $`F(x)` and $`F(r)` they contain, and $`[F(x) : F(r)]` is the degree of $`r`
+({name}`RatFunc.finrank_eq_max_natDegree`).
 
-At a point the rational function computes the action of `φ`: `φ` sends an affine point `(x₀, y₀)`
-to the point at infinity exactly when the denominator of `r` vanishes at `x₀`, and otherwise to a
-point with `x`-coordinate `r(x₀)`. This is what makes `φ` a morphism of degree `deg φ` on the
-`x`-line, the input to the comparison of heights along `φ`.
+At a point the rational function computes the action of $`\varphi`: $`\varphi` sends an affine point
+$`(x_0, y_0)` to the point at infinity exactly when the denominator of $`r` vanishes at $`x_0`, and
+otherwise to a point with $`x`-coordinate $`r(x_0)`. This is what makes $`\varphi` a morphism of
+degree $`\deg \varphi` on the $`x`-line, the input to the comparison of heights along $`\varphi`.
 
 ## Main definitions
 
-* `TauCeti.Isogeny.xRatFunc`: the rational function `r` with `x ∘ φ = r(x)`.
+* {forward}`TauCeti.Isogeny.xRatFunc`: the rational function $`r` with $`x \circ \varphi = r(x)`.
 
 ## Main results
 
-* `TauCeti.Isogeny.fieldPullback_negIsogeny_eq_self_iff`: a function is fixed by negation exactly
-  when it is a rational function of `x`.
-* `TauCeti.Isogeny.negIsogeny_comp`: an isogeny commutes with negation.
-* `TauCeti.Isogeny.algebraMap_xRatFunc`: `x ∘ φ = r(x)`, with `eq_xRatFunc_iff` for uniqueness,
-  and `fieldPullback_genericX_eq_aeval_div` its form `x ∘ φ = N(x) / D(x)` for `r = N / D`.
-* `TauCeti.Isogeny.degree_eq_max_natDegree_xRatFunc`: `deg φ` is the degree of `r`.
-* `TauCeti.Isogeny.natDegree_denom_lt_natDegree_num_xRatFunc`: the numerator of `r` has larger
-  degree than its denominator, as `x ∘ φ` has a pole at infinity.
-* `TauCeti.Isogeny.degree_eq_natDegree_num_xRatFunc`: hence `deg φ` is the degree of the numerator
-  of `r`.
-* `TauCeti.Isogeny.pointMap_ofIsogeny_some_eq_zero_iff`: `φ` sends `(x₀, y₀)` to the point at
-  infinity exactly when the denominator of `r` vanishes at `x₀`.
-* `TauCeti.Isogeny.xCoord_pointMap_ofIsogeny_some`: otherwise the image has `x`-coordinate `r(x₀)`.
+* {forward}`TauCeti.Isogeny.fieldPullback_negIsogeny_eq_self_iff`: a function is fixed by negation
+  exactly when it is a rational function of $`x`.
+* {forward}`TauCeti.Isogeny.negIsogeny_comp`: an isogeny commutes with negation.
+* {forward}`TauCeti.Isogeny.algebraMap_xRatFunc`: $`x \circ \varphi = r(x)`, with
+  {forward (full := TauCeti.Isogeny.eq_xRatFunc_iff)}`eq_xRatFunc_iff` for uniqueness, and
+  {forward (full := TauCeti.Isogeny.fieldPullback_genericX_eq_aeval_div)}`fieldPullback_genericX_eq_aeval_div`
+  its form $`x \circ \varphi = N(x) / D(x)` for $`r = N / D`.
+* {forward}`TauCeti.Isogeny.degree_eq_max_natDegree_xRatFunc`: $`\deg \varphi` is the degree of
+  $`r`.
+* {forward}`TauCeti.Isogeny.natDegree_denom_lt_natDegree_num_xRatFunc`: the numerator of $`r` has
+  larger degree than its denominator, as $`x \circ \varphi` has a pole at infinity.
+* {forward}`TauCeti.Isogeny.degree_eq_natDegree_num_xRatFunc`: hence $`\deg \varphi` is the degree
+  of the numerator of $`r`.
+* {forward}`TauCeti.Isogeny.pointMap_ofIsogeny_some_eq_zero_iff`: $`\varphi` sends $`(x_0, y_0)` to
+  the point at infinity exactly when the denominator of $`r` vanishes at $`x_0`.
+* {forward}`TauCeti.Isogeny.xCoord_pointMap_ofIsogeny_some`: otherwise the image has $`x`-coordinate
+  $`r(x_0)`.
 
 ## References
 
-* [J. Silverman, *The Arithmetic of Elliptic Curves*][silverman2009], III.4 (isogenies) and the
-  proof of III.6.2(d), which computes `deg [m]` as the degree of `x ∘ [m]` in the same way.
+* {cite "silverman2009"}[J. Silverman, _The Arithmetic of Elliptic Curves_], III.4 (isogenies) and
+  the proof of III.6.2(d), which computes $`\deg [m]` as the degree of $`x \circ [m]` in the same
+  way.
 -/
 
 public section
@@ -71,9 +80,9 @@ section Neg
 
 variable (W : WeierstrassCurve.Affine F) [W.IsElliptic]
 
-/-- **The functions fixed by negation are the rational functions of `x`.** Negation fixes `x`,
-hence all of `F(x)`, and does not fix `y`, so its fixed field lies strictly between `F(x)` and
-`F(W)`, which has degree two over `F(x)`. -/
+/-- *The functions fixed by negation are the rational functions of $`x`.* Negation fixes $`x`,
+hence all of $`F(x)`, and does not fix $`y`, so its fixed field lies strictly between $`F(x)` and
+$`F(W)`, which has degree two over $`F(x)`. -/
 theorem fieldPullback_negIsogeny_eq_self_iff {z : W.FunctionField} :
     (negIsogeny W).fieldPullback z = z ↔ z ∈ ratFuncRange W := by
   -- the fixed field of negation
@@ -112,8 +121,8 @@ end Neg
 
 variable {W₁ W₂ : WeierstrassCurve.Affine F} [W₁.IsElliptic] [W₂.IsElliptic]
 
-/-- **An isogeny commutes with negation**: `[-1] ∘ φ = φ ∘ [-1]`. Both sides are `-φ` among the
-morphisms, composition being additive in each variable. -/
+/-- *An isogeny commutes with negation*: $`[-1] \circ \varphi = \varphi \circ [-1]`. Both sides are
+$`-\varphi` among the morphisms, composition being additive in each variable. -/
 theorem negIsogeny_comp (φ : Isogeny W₁ W₂) :
     (negIsogeny W₂).comp φ = φ.comp (negIsogeny W₁) := by
   classical
@@ -121,32 +130,33 @@ theorem negIsogeny_comp (φ : Isogeny W₁ W₂) :
   rw [← Hom.ofIsogeny_comp_ofIsogeny, ← Hom.ofIsogeny_comp_ofIsogeny, ← Hom.neg_def,
     Hom.ofIsogeny_negIsogeny, Hom.comp_neg, Hom.one_def, Hom.comp_id]
 
-/-- **The pulled-back `x`-coordinate is a rational function of `x`**: it is fixed by negation. -/
+/-- *The pulled-back $`x`-coordinate is a rational function of $`x`*: it is fixed by negation. -/
 theorem fieldPullback_genericX_mem_ratFuncRange (φ : Isogeny W₁ W₂) :
     φ.fieldPullback (genericX W₂) ∈ ratFuncRange W₁ := by
   rw [← fieldPullback_negIsogeny_eq_self_iff, ← AlgHom.comp_apply, ← comp_fieldPullback,
     ← negIsogeny_comp, comp_fieldPullback, AlgHom.comp_apply, fieldPullback_negIsogeny_genericX]
 
-/-- **The `x`-coordinate of an isogeny, as a rational function of `x`**: the rational function `r`
-with `x ∘ φ = r(x)` (`algebraMap_xRatFunc`), unique by `eq_xRatFunc_iff`. -/
+/-- *The $`x`-coordinate of an isogeny, as a rational function of $`x`*: the rational function $`r`
+with $`x \circ \varphi = r(x)` ({forward}`algebraMap_xRatFunc`), unique by
+{forward}`eq_xRatFunc_iff`. -/
 noncomputable def xRatFunc (φ : Isogeny W₁ W₂) : RatFunc F :=
   ((mem_ratFuncRange W₁).mp φ.fieldPullback_genericX_mem_ratFuncRange).choose
 
-/-- **`x ∘ φ = r(x)`** for the rational function `r = φ.xRatFunc`. -/
+/-- *$`x \circ \varphi = r(x)`* for the rational function $`r` = {lean}`φ.xRatFunc`. -/
 @[simp]
 theorem algebraMap_xRatFunc (φ : Isogeny W₁ W₂) :
     algebraMap (RatFunc F) W₁.FunctionField φ.xRatFunc = φ.fieldPullback (genericX W₂) := by
   rw [← IsScalarTower.toAlgHom_apply F]
   exact ((mem_ratFuncRange W₁).mp φ.fieldPullback_genericX_mem_ratFuncRange).choose_spec
 
-/-- **`φ.xRatFunc` is the only rational function `r` with `x ∘ φ = r(x)`.** -/
+/-- *{lean}`φ.xRatFunc` is the only rational function {lean}`r` with $`x \circ \varphi = r(x)`.* -/
 theorem eq_xRatFunc_iff {φ : Isogeny W₁ W₂} {r : RatFunc F} :
     r = φ.xRatFunc ↔ algebraMap (RatFunc F) W₁.FunctionField r = φ.fieldPullback (genericX W₂) :=
   ⟨fun h ↦ h ▸ φ.algebraMap_xRatFunc, fun h ↦
     FaithfulSMul.algebraMap_injective (RatFunc F) W₁.FunctionField
       (h.trans φ.algebraMap_xRatFunc.symm)⟩
 
-/-- **`x ∘ φ = N(x) / D(x)`**, for `N / D = φ.xRatFunc` in lowest terms. -/
+/-- *$`x \circ \varphi = N(x) / D(x)`*, for $`N / D` = {lean}`φ.xRatFunc` in lowest terms. -/
 theorem fieldPullback_genericX_eq_aeval_div (φ : Isogeny W₁ W₂) :
     φ.fieldPullback (genericX W₂) =
       aeval (genericX W₁) φ.xRatFunc.num / aeval (genericX W₁) φ.xRatFunc.denom := by
@@ -155,17 +165,19 @@ theorem fieldPullback_genericX_eq_aeval_div (φ : Isogeny W₁ W₂) :
   rw [map_div₀, ← IsScalarTower.algebraMap_apply, ← IsScalarTower.algebraMap_apply,
     algebraMap_eq_aeval_genericX, algebraMap_eq_aeval_genericX]
 
-/-- **The degree of an isogeny is the degree of its `x`-coordinate**, the larger of the degrees of
-the numerator and denominator of `φ.xRatFunc` in lowest terms (Silverman, proof of III.6.2(d)). -/
+/-- *The degree of an isogeny is the degree of its $`x`-coordinate*, the larger of the degrees of
+the numerator and denominator of {lean}`φ.xRatFunc` in lowest terms (Silverman, proof of
+III.6.2(d)). -/
 theorem degree_eq_max_natDegree_xRatFunc (φ : Isogeny W₁ W₂) :
     φ.degree = max φ.xRatFunc.num.natDegree φ.xRatFunc.denom.natDegree := by
   rw [degree_def, finrank_fieldRange_of_apply_X_eq W₁ φ.fieldPullback (g := φ.xRatFunc)
     (by rw [← genericX_eq_algebraMap, algebraMap_xRatFunc]), RatFunc.finrank_eq_max_natDegree]
 
 open scoped Classical in
-/-- **The numerator of the `x`-coordinate of an isogeny has larger degree than its denominator**:
-`x ∘ φ` has a pole at the point at infinity of `W₁`, since `φ` maps it to the point at infinity of
-`W₂`, and a rational function `r` of `x` has a pole there exactly when its degree is positive. -/
+/-- *The numerator of the $`x`-coordinate of an isogeny has larger degree than its denominator*:
+$`x \circ \varphi` has a pole at the point at infinity of {lean}`W₁`, since {lean}`φ` maps it to the
+point at infinity of {lean}`W₂`, and a rational function $`r` of $`x` has a pole there exactly when
+its degree is positive. -/
 theorem natDegree_denom_lt_natDegree_num_xRatFunc (φ : Isogeny W₁ W₂) :
     φ.xRatFunc.denom.natDegree < φ.xRatFunc.num.natDegree := by
   have h := φ.one_lt_infinityPlace_pullback_X
@@ -179,8 +191,8 @@ theorem natDegree_denom_lt_natDegree_num_xRatFunc (φ : Isogeny W₁ W₂) :
     RatFunc.intDegree] at h
   omega
 
-/-- **The degree of an isogeny is the degree of the numerator of its `x`-coordinate**, since the
-numerator of `φ.xRatFunc` has larger degree than its denominator. -/
+/-- *The degree of an isogeny is the degree of the numerator of its $`x`-coordinate*, since the
+numerator of {lean}`φ.xRatFunc` has larger degree than its denominator. -/
 theorem degree_eq_natDegree_num_xRatFunc (φ : Isogeny W₁ W₂) :
     φ.degree = φ.xRatFunc.num.natDegree := by
   rw [degree_eq_max_natDegree_xRatFunc,
@@ -190,7 +202,8 @@ theorem degree_eq_natDegree_num_xRatFunc (φ : Isogeny W₁ W₂) :
 
 section PointMap
 
-/-- `x ∘ φ` as a quotient of the classes of the numerator and denominator of `φ.xRatFunc`. -/
+/-- $`x \circ \varphi` as a quotient of the classes of the numerator and denominator of
+{lean}`φ.xRatFunc`. -/
 private theorem fieldPullback_genericX_eq_div (φ : Isogeny W₁ W₂) :
     φ.fieldPullback (genericX W₂) =
       algebraMap W₁.CoordinateRing W₁.FunctionField (CoordinateRing.mk W₁ (C φ.xRatFunc.num)) /
@@ -208,14 +221,15 @@ private theorem mk_C_denom_ne_zero (φ : Isogeny W₁ W₂) :
 
 variable {φ : Isogeny W₁ W₂} {x y : F} (h : W₁.Equation x y)
 
-/-- Where the denominator does not vanish, `x ∘ φ` has no pole. -/
+/-- Where the denominator does not vanish, $`x \circ \varphi` has no pole. -/
 private theorem valuation_fieldPullback_genericX_le_one (hd : φ.xRatFunc.denom.eval x ≠ 0) :
     (CoordinateRing.pointPlace h).valuation W₁.FunctionField
       (φ.fieldPullback (genericX W₂)) ≤ 1 := by
   rw [fieldPullback_genericX_eq_div]
   exact CoordinateRing.valuation_pointPlace_div_le_one _ h (by rwa [evalEval_C])
 
-/-- Where the denominator does not vanish, `x ∘ φ` is congruent to the value `r(x₀)`. -/
+/-- Where the denominator does not vanish, $`x \circ \varphi` is congruent to the value $`r(x_0)`.
+-/
 private theorem valuation_fieldPullback_genericX_sub_lt_one (hd : φ.xRatFunc.denom.eval x ≠ 0) :
     (CoordinateRing.pointPlace h).valuation W₁.FunctionField (φ.fieldPullback (genericX W₂) -
       algebraMap F W₁.FunctionField (φ.xRatFunc.num.eval x / φ.xRatFunc.denom.eval x)) < 1 := by
@@ -237,7 +251,7 @@ private theorem valuation_fieldPullback_genericX_sub_lt_one (hd : φ.xRatFunc.de
   refine CoordinateRing.valuation_pointPlace_div_lt_one _ h (by rwa [evalEval_C]) ?_
   rw [evalEval_C, eval_sub, eval_mul, eval_C, div_mul_cancel₀ _ hd, sub_self]
 
-/-- Where the denominator vanishes, `x ∘ φ` has a pole. -/
+/-- Where the denominator vanishes, $`x \circ \varphi` has a pole. -/
 private theorem one_lt_valuation_fieldPullback_genericX (hd : φ.xRatFunc.denom.eval x = 0) :
     1 < (CoordinateRing.pointPlace h).valuation W₁.FunctionField
       (φ.fieldPullback (genericX W₂)) := by
@@ -253,8 +267,8 @@ private theorem one_lt_valuation_fieldPullback_genericX (hd : φ.xRatFunc.denom.
 
 variable [DecidableEq F]
 
-/-- **`φ` sends `(x₀, y₀)` to the point at infinity exactly when the denominator of its
-`x`-coordinate vanishes at `x₀`.** -/
+/-- *{lean}`φ` sends $`(x_0, y_0)` to the point at infinity exactly when the denominator of its
+{lean}`x`-coordinate vanishes at $`x_0`.* -/
 @[simp]
 theorem pointMap_ofIsogeny_some_eq_zero_iff (h : W₁.Nonsingular x y) :
     (Hom.ofIsogeny φ).pointMap (.some x y h) = 0 ↔ φ.xRatFunc.denom.eval x = 0 := by
@@ -266,8 +280,8 @@ theorem pointMap_ofIsogeny_some_eq_zero_iff (h : W₁.Nonsingular x y) :
   refine ⟨fun hv ↦ by_contra fun hd ↦ ?_, one_lt_valuation_fieldPullback_genericX h.left⟩
   exact (valuation_fieldPullback_genericX_le_one h.left hd).not_gt hv
 
-/-- **Away from the poles, the image of `(x₀, y₀)` under `φ` has `x`-coordinate `r(x₀)`**, for
-`r = φ.xRatFunc`. -/
+/-- *Away from the poles, the image of $`(x_0, y_0)` under {lean}`φ` has {lean}`x`-coordinate
+$`r(x_0)`*, for $`r` = {lean}`φ.xRatFunc`. -/
 @[simp]
 theorem xCoord_pointMap_ofIsogeny_some (h : W₁.Nonsingular x y)
     (hd : φ.xRatFunc.denom.eval x ≠ 0) :

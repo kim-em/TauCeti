@@ -18,69 +18,79 @@ public import TauCeti.FieldTheory.FunctionField.Place.Residue
 import TauCeti.AlgebraicGeometry.EllipticCurve.Affine.XYIdealMaximal
 import TauCeti.AlgebraicGeometry.EllipticCurve.Scheme.ZeroSection
 import TauCeti.AlgebraicGeometry.RationalPoint.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Points of the projective model and places of the function field
 
-Let `W` be an elliptic Weierstrass curve over a field `K` and let `E = projModel W` be its
-projective model, a smooth proper curve over `K`. That the function field of `E` is an algebraic
-function field of one variable over `K` is imported from `Scheme/FunctionField.lean`. This file
-identifies the codimension-one points of `E` with the places of the function field `K(W)` of the
-affine equation: a point goes to the place whose valuation ring is its local ring, transported
-along `WeierstrassCurve.projModelFunctionFieldEquiv`. The point–place correspondence gives
-`WeierstrassCurve.projModelDegreeOnePoint` on Weierstrass points.
+Let $`W` be an elliptic Weierstrass curve over a field $`K` and let
+$`E = \operatorname{projModel}(W)` be its projective model, a smooth proper curve over $`K`. That
+the function field of $`E` is an algebraic function field of one variable over $`K` is imported from
+{module}`TauCeti.AlgebraicGeometry.EllipticCurve.Scheme.FunctionField`. This file identifies the
+codimension-one points of $`E` with the places of the function field $`K(W)` of the affine equation:
+a point goes to the place whose valuation ring is its local ring, transported along
+{name}`WeierstrassCurve.projModelFunctionFieldEquiv`. The point–place correspondence gives
+{forward}`WeierstrassCurve.projModelDegreeOnePoint` on Weierstrass points.
 
-Under this identification the zero section `O = [0 : 1 : 0]` is the place at infinity. The
-coordinate `x` is regular at every point of the chart `D₊(Z)`, so no point of `D₊(Z)` gives the
-place at infinity, where `x` has a pole; the complement of `D₊(Z)` is the single point `O`.
+Under this identification the zero section $`O = [0 : 1 : 0]` is the place at infinity. The
+coordinate $`x` is regular at every point of the chart $`D_+(Z)`, so no point of $`D_+(Z)` gives the
+place at infinity, where $`x` has a pole; the complement of $`D_+(Z)` is the single point $`O`.
 
 The correspondence carries the local data of a point to that of its place, which is what lets
-statements about the scheme be computed with the function-field API of `K(W)`. The local ring
-`𝒪_{E,y}` is the valuation ring of the place, the order of vanishing at `y` is the order at the
-place, and the residue field `κ(y)` is the residue field of the place, compatibly with reduction
-of germs, so that the residue unit of a function of order zero is the reduction of the
-corresponding local unit. All of these are read through the `K`-algebra isomorphism
-`projModelFunctionFieldEquiv` of function fields, not through an abstract field isomorphism. At a
-rational point the place is the degree-one place `pointEquivDegreeOnePlace` of the affine theory.
+statements about the scheme be computed with the function-field API of $`K(W)`. The local ring
+$`\mathcal{O}_{E,y}` is the valuation ring of the place, the order of vanishing at $`y` is the order
+at the place, and the residue field $`\kappa(y)` is the residue field of the place, compatibly with
+reduction of germs, so that the residue unit of a function of order zero is the reduction of the
+corresponding local unit. All of these are read through the $`K`-algebra isomorphism
+{name}`WeierstrassCurve.projModelFunctionFieldEquiv` of function fields, not through an abstract
+field isomorphism. At a rational point the place is the degree-one place
+{name}`WeierstrassCurve.Affine.pointEquivDegreeOnePlace` of the affine theory.
 
-On the chart `D₊(Z)`, the image of the tautological point `Spec K[W] ⟶ projModel W`, the
-correspondence is the one between height-one primes of the coordinate ring `K[W]` and the places
-finite on `K[W]`: a lift of the generic point to the valuation ring of the place of a prime `𝔭`
-factors through `Spec K[W]`, and sends the closed point to `𝔭`. Consequently the sections of the
-structure morphism, which `projModelPointsEquiv` identifies with the points of `W`, pass through
-the points `projModelDegreeOnePoint` defined by places: the section of `P` meets
-`projModelDegreeOnePoint P`.
+On the chart $`D_+(Z)`, the image of the tautological point
+$`\operatorname{Spec} K[W] \to \operatorname{projModel}(W)`, the correspondence is the one between
+height-one primes of the coordinate ring $`K[W]` and the places finite on $`K[W]`: a lift of the
+generic point to the valuation ring of the place of a prime $`\mathfrak{p}` factors through
+$`\operatorname{Spec} K[W]`, and sends the closed point to $`\mathfrak{p}`. Consequently the
+sections of the structure morphism, which {name}`WeierstrassCurve.projModelPointsEquiv` identifies
+with the points of $`W`, pass through the points
+{forward (full := WeierstrassCurve.projModelDegreeOnePoint)}`projModelDegreeOnePoint` defined by
+places: the section of $`P` meets
+{forward (full := WeierstrassCurve.projModelDegreeOnePoint)}`projModelDegreeOnePoint` of $`P`.
 
 ## Main declarations
 
-* `WeierstrassCurve.projModelCodimensionOnePointEquivPlace`: the codimension-one points of
-  `projModel W` are the places of `K(W)`;
-* `WeierstrassCurve.mem_integers_projModelCodimensionOnePointEquivPlace_iff`: the valuation ring
-  of the place of a point is its local ring;
-* `WeierstrassCurve.degree_projModelCodimensionOnePointEquivPlace`: the degree of the place of a
-  point is its residue degree.
-* `WeierstrassCurve.ord_projModelCodimensionOnePointEquivPlace`: the order at the place of a point
-  is the order of vanishing at the point.
-* `WeierstrassCurve.projModelStalkAlgEquivIntegers` and
-  `WeierstrassCurve.projModelResidueFieldAlgEquiv`: the local ring and the residue field of a point
-  are the valuation ring and the residue field of its place, as `K`-algebras;
-* `WeierstrassCurve.coe_residueUnit_projModelCodimensionOnePointEquivPlace`: residue units at the
-  place of a point are reductions of local units.
-* `WeierstrassCurve.projModelZeroPoint`: the zero section `O`, as a codimension-one point.
-* `WeierstrassCurve.projModelCodimensionOnePointEquivPlace_projModelZeroPoint`: the place of `O` is
-  the place at infinity.
-* `WeierstrassCurve.projModelCodimensionOnePointEquivPlace_projModelDegreeOnePoint`: the place of
-  the point of a rational point `P` is `pointEquivDegreeOnePlace P`.
-* `WeierstrassCurve.coe_projModelCodimensionOnePointEquivPlace_symm_ofPrime`: the point of the
-  place of a height-one prime `𝔭` of `K[W]` is the image of `𝔭` under the tautological point.
-* `WeierstrassCurve.coe_projModelPointsEquiv_symm_apply`: the section of a point `P` of `W` passes
-  through `projModelDegreeOnePoint P`.
-* `WeierstrassCurve.projModelPoint_id_apply`: the same in projective coordinates, through
-  `WeierstrassCurve.Projective.Point.toAffine`.
+* {forward}`WeierstrassCurve.projModelCodimensionOnePointEquivPlace`: the codimension-one points of
+  $`\operatorname{projModel}(W)` are the places of $`K(W)`;
+* {forward}`WeierstrassCurve.mem_integers_projModelCodimensionOnePointEquivPlace_iff`: the valuation
+  ring of the place of a point is its local ring;
+* {forward}`WeierstrassCurve.degree_projModelCodimensionOnePointEquivPlace`: the degree of the place
+  of a point is its residue degree.
+* {forward}`WeierstrassCurve.ord_projModelCodimensionOnePointEquivPlace`: the order at the place of
+  a point is the order of vanishing at the point.
+* {forward}`WeierstrassCurve.projModelStalkAlgEquivIntegers` and
+  {forward}`WeierstrassCurve.projModelResidueFieldAlgEquiv`: the local ring and the residue field of
+  a point are the valuation ring and the residue field of its place, as $`K`-algebras;
+* {forward}`WeierstrassCurve.coe_residueUnit_projModelCodimensionOnePointEquivPlace`: residue units
+  at the place of a point are reductions of local units.
+* {forward}`WeierstrassCurve.projModelZeroPoint`: the zero section $`O`, as a codimension-one point.
+* {forward}`WeierstrassCurve.projModelCodimensionOnePointEquivPlace_projModelZeroPoint`: the place
+  of $`O` is the place at infinity.
+* {forward}`WeierstrassCurve.projModelCodimensionOnePointEquivPlace_projModelDegreeOnePoint`: the
+  place of the point of a rational point $`P` is $`\operatorname{pointEquivDegreeOnePlace}(P)`.
+* {forward}`WeierstrassCurve.coe_projModelCodimensionOnePointEquivPlace_symm_ofPrime`: the point of
+  the place of a height-one prime $`\mathfrak{p}` of $`K[W]` is the image of $`\mathfrak{p}` under
+  the tautological point.
+* {forward}`WeierstrassCurve.coe_projModelPointsEquiv_symm_apply`: the section of a point $`P` of
+  $`W` passes through
+  {forward (full := WeierstrassCurve.projModelDegreeOnePoint)}`projModelDegreeOnePoint` of $`P`.
+* {forward}`WeierstrassCurve.projModelPoint_id_apply`: the same in projective coordinates, through
+  {name}`WeierstrassCurve.Projective.Point.toAffine`.
 
 ## References
 
-* R. Hartshorne, *Algebraic Geometry*, Chapter I, Section 6, and Chapter II, Section 6.
+* R. Hartshorne, _Algebraic Geometry_, Chapter I, Section 6, and Chapter II, Section 6.
 * [Stacks Project, Theorem 53.2.6](https://stacks.math.columbia.edu/tag/0BY1).
 -/
 
@@ -102,9 +112,9 @@ variable {K : Type u} [Field K] (W : WeierstrassCurve K)
 -- works with the first one throughout.
 attribute [local instance high] Scheme.functionFieldBaseAlgebra
 
-/-- The function-field comparison `projModelFunctionFieldEquiv` respects the constants, for the
-algebra structure on `K(E)` defined by the structure morphism. It is stated in the form of the
-compatibility hypothesis of `Place.equivOfRingEquiv` for the identity of `K`. -/
+/-- The function-field comparison {name}`projModelFunctionFieldEquiv` respects the constants, for
+the algebra structure on $`K(E)` defined by the structure morphism. It is stated in the form of the
+compatibility hypothesis of {name}`Place.equivOfRingEquiv` for the identity of {lean}`K`. -/
 theorem projModelFunctionFieldEquiv_algebraMap (c : K) :
     W.projModelFunctionFieldEquiv (algebraMap K W.projModel.functionField c) =
       algebraMap K W.toAffine.FunctionField (RingEquiv.refl K c) := by
@@ -113,17 +123,18 @@ theorem projModelFunctionFieldEquiv_algebraMap (c : K) :
 
 variable [W.IsElliptic]
 
-/-- **The codimension-one points of the projective model are the places of `K(W)`.** A
-codimension-one point of `E = projModel W` goes to the place of `K(E)` whose valuation ring is its
-local ring, transported to `K(W)` along `projModelFunctionFieldEquiv`. -/
+/-- *The codimension-one points of the projective model are the places of $`K(W)`.* A
+codimension-one point of $`E = \operatorname{projModel}(W)` goes to the place of $`K(E)` whose
+valuation ring is its local ring, transported to $`K(W)` along {name}`projModelFunctionFieldEquiv`.
+-/
 noncomputable def projModelCodimensionOnePointEquivPlace :
     CodimensionOnePoint W.projModel ≃ Place K W.toAffine.FunctionField :=
   (CodimensionOnePoint.equivPlace (valuativeCriterionExistence_projModel W) Fact.out).trans
     (Place.equivOfRingEquiv (RingEquiv.refl K) W.projModelFunctionFieldEquiv
       (projModelFunctionFieldEquiv_algebraMap W))
 
-/-- The place attached to a codimension-one point `y` of `projModel W` is the transport along
-`projModelFunctionFieldEquiv` of the place of `K(E)` at `y`. -/
+/-- The place attached to a codimension-one point {lean}`y` of {lean}`projModel W` is the transport
+along {name}`projModelFunctionFieldEquiv` of the place of $`K(E)` at {lean}`y`. -/
 theorem projModelCodimensionOnePointEquivPlace_apply (y : CodimensionOnePoint W.projModel) :
     projModelCodimensionOnePointEquivPlace W y =
       Place.equivOfRingEquiv (RingEquiv.refl K) W.projModelFunctionFieldEquiv
@@ -132,9 +143,9 @@ theorem projModelCodimensionOnePointEquivPlace_apply (y : CodimensionOnePoint W.
   rw [projModelCodimensionOnePointEquivPlace, Equiv.trans_apply,
     CodimensionOnePoint.equivPlace_apply]
 
-/-- **The valuation ring of the place of a point is its local ring**: a function of `K(W)` is
-integral at the place attached to a codimension-one point `y` of `projModel W` exactly when it
-comes from the local ring of `projModel W` at `y`. -/
+/-- *The valuation ring of the place of a point is its local ring*: a function of $`K(W)` is
+integral at the place attached to a codimension-one point {lean}`y` of {lean}`projModel W` exactly
+when it comes from the local ring of {lean}`projModel W` at {lean}`y`. -/
 theorem mem_integers_projModelCodimensionOnePointEquivPlace_iff
     (y : CodimensionOnePoint W.projModel) (z : W.toAffine.FunctionField) :
     z ∈ (projModelCodimensionOnePointEquivPlace W y).integers ↔
@@ -147,8 +158,8 @@ theorem mem_integers_projModelCodimensionOnePointEquivPlace_iff
     Scheme.mem_toPlace_integers_iff_exists_stalk]
   exact exists_congr fun a ↦ W.projModelFunctionFieldEquiv.eq_symm_apply
 
-/-- The degree of the place attached to a codimension-one point of `projModel W` is the residue
-degree of the point over the base field. -/
+/-- The degree of the place attached to a codimension-one point of {lean}`projModel W` is the
+residue degree of the point over the base field. -/
 @[simp]
 theorem degree_projModelCodimensionOnePointEquivPlace (y : CodimensionOnePoint W.projModel) :
     (projModelCodimensionOnePointEquivPlace W y).degree =
@@ -156,9 +167,10 @@ theorem degree_projModelCodimensionOnePointEquivPlace (y : CodimensionOnePoint W
   rw [projModelCodimensionOnePointEquivPlace_apply, Place.degree_equivOfRingEquiv,
     Scheme.toPlace_degree_eq_residueDegree]
 
-/-- **Orders at a point are orders at its place.** The order of `z ∈ K(W)` at the place attached
-to a codimension-one point `y` of `projModel W` is the order of vanishing at `y` of the rational
-function on `projModel W` that corresponds to `z` under `projModelFunctionFieldEquiv`. -/
+/-- *Orders at a point are orders at its place.* The order of $`z \in K(W)` at the place attached to
+a codimension-one point {lean}`y` of {lean}`projModel W` is the order of vanishing at {lean}`y` of
+the rational function on {lean}`projModel W` that corresponds to {lean}`z` under
+{name}`projModelFunctionFieldEquiv`. -/
 theorem ord_projModelCodimensionOnePointEquivPlace (y : CodimensionOnePoint W.projModel)
     (z : W.toAffine.FunctionField) :
     (projModelCodimensionOnePointEquivPlace W y).ord z =
@@ -166,8 +178,9 @@ theorem ord_projModelCodimensionOnePointEquivPlace (y : CodimensionOnePoint W.pr
   rw [projModelCodimensionOnePointEquivPlace_apply, Place.ord_equivOfRingEquiv,
     CodimensionOnePoint.toPlace_ord]
 
-/-- The order at the place of a codimension-one point `y` of the image in `K(W)` of a rational
-function `f` on `projModel W` is the order of vanishing of `f` at `y`. -/
+/-- The order at the place of a codimension-one point {lean}`y` of the image in $`K(W)` of a
+rational function {lean}`f` on {lean}`projModel W` is the order of vanishing of {lean}`f` at
+{lean}`y`. -/
 @[simp]
 theorem ord_projModelCodimensionOnePointEquivPlace_apply (y : CodimensionOnePoint W.projModel)
     (f : W.projModel.functionField) :
@@ -175,9 +188,9 @@ theorem ord_projModelCodimensionOnePointEquivPlace_apply (y : CodimensionOnePoin
       W.projModel.ord f (y : W.projModel) := by
   rw [ord_projModelCodimensionOnePointEquivPlace, RingEquiv.symm_apply_apply]
 
-/-- **The local ring of a point is the valuation ring of its place**, as `K`-algebras: a germ at a
-codimension-one point `y` of `projModel W` goes to its rational function, read in `K(W)` through
-`projModelFunctionFieldEquiv`. -/
+/-- *The local ring of a point is the valuation ring of its place*, as {lean}`K`-algebras: a germ at
+a codimension-one point {lean}`y` of {lean}`projModel W` goes to its rational function, read in
+$`K(W)` through {name}`projModelFunctionFieldEquiv`. -/
 noncomputable def projModelStalkAlgEquivIntegers (y : CodimensionOnePoint W.projModel) :
     W.projModel.presheaf.stalk (y : W.projModel) ≃ₐ[K]
       (projModelCodimensionOnePointEquivPlace W y).integers :=
@@ -194,8 +207,8 @@ noncomputable def projModelStalkAlgEquivIntegers (y : CodimensionOnePoint W.proj
         Place.coe_algebraMap_constants, projModelFunctionFieldEquiv_algebraMap,
         RingEquiv.refl_apply]
 
-/-- The isomorphism `projModelStalkAlgEquivIntegers` sends a germ to the image of its rational
-function under `projModelFunctionFieldEquiv`. -/
+/-- The isomorphism {name}`projModelStalkAlgEquivIntegers` sends a germ to the image of its rational
+function under {name}`projModelFunctionFieldEquiv`. -/
 @[simp]
 theorem coe_projModelStalkAlgEquivIntegers (y : CodimensionOnePoint W.projModel)
     (a : W.projModel.presheaf.stalk (y : W.projModel)) :
@@ -206,9 +219,9 @@ theorem coe_projModelStalkAlgEquivIntegers (y : CodimensionOnePoint W.projModel)
   refine (RingEquiv.coe_subringCongr_apply _ _).trans ?_
   rw [Place.coe_integersEquivOfRingEquiv, Scheme.coe_stalkToPlaceIntegersAlgEquiv]
 
-/-- **The residue field of a point is the residue field of its place**: the `K`-algebra
-isomorphism `κ(y) ≃ K(W)_P` induced by `projModelStalkAlgEquivIntegers`, for the place `P` of
-`K(W)` attached to a codimension-one point `y` of `projModel W`. -/
+/-- *The residue field of a point is the residue field of its place*: the {lean}`K`-algebra
+isomorphism $`\kappa(y) \simeq K(W)_P` induced by {name}`projModelStalkAlgEquivIntegers`, for the
+place $`P` of $`K(W)` attached to a codimension-one point {lean}`y` of {lean}`projModel W`. -/
 noncomputable def projModelResidueFieldAlgEquiv (y : CodimensionOnePoint W.projModel) :
     W.projModel.residueField (y : W.projModel) ≃ₐ[K]
       (projModelCodimensionOnePointEquivPlace W y).ResidueField :=
@@ -217,9 +230,9 @@ noncomputable def projModelResidueFieldAlgEquiv (y : CodimensionOnePoint W.projM
       ((W.projModel.stalkToPlaceIntegersAlgEquiv (k := K) (y : W.projModel)).symm.trans
         (projModelStalkAlgEquivIntegers W y)))
 
-/-- **Reduction at a point is reduction at its place**: the residue-field isomorphism
-`projModelResidueFieldAlgEquiv` sends the residue at `y` of a germ to the residue at the place of
-`y` of its rational function. -/
+/-- *Reduction at a point is reduction at its place*: the residue-field isomorphism
+{name}`projModelResidueFieldAlgEquiv` sends the residue at {lean}`y` of a germ to the residue at the
+place of {lean}`y` of its rational function. -/
 @[simp]
 theorem projModelResidueFieldAlgEquiv_residue (y : CodimensionOnePoint W.projModel)
     (a : W.projModel.presheaf.stalk (y : W.projModel)) :
@@ -229,10 +242,10 @@ theorem projModelResidueFieldAlgEquiv_residue (y : CodimensionOnePoint W.projMod
     Scheme.toPlaceResidueFieldAlgEquiv_residue, IsLocalRing.ResidueField.mapAlgEquiv_residue,
     AlgEquiv.trans_apply, AlgEquiv.symm_apply_apply]
 
-/-- **Residue units at a place are reductions of local units.** If a function `f ∈ K(W)ˣ` of
-order zero at the place of a codimension-one point `y` of `projModel W` is the rational function
-of a germ `a` at `y`, then its residue unit at that place is the image of the residue of `a` in
-`κ(y)` under `projModelResidueFieldAlgEquiv`. -/
+/-- *Residue units at a place are reductions of local units.* If a function $`f \in K(W)^x` of order
+zero at the place of a codimension-one point {lean}`y` of {lean}`projModel W` is the rational
+function of a germ {lean}`a` at {lean}`y`, then its residue unit at that place is the image of the
+residue of {lean}`a` in $`\kappa(y)` under {name}`projModelResidueFieldAlgEquiv`. -/
 theorem coe_residueUnit_projModelCodimensionOnePointEquivPlace
     (y : CodimensionOnePoint W.projModel) {f : W.toAffine.FunctionFieldˣ}
     (hf : (projModelCodimensionOnePointEquivPlace W y).ord (f : W.toAffine.FunctionField) = 0)
@@ -245,27 +258,27 @@ theorem coe_residueUnit_projModelCodimensionOnePointEquivPlace
   congr 1
   exact Subtype.ext (by rw [coe_projModelStalkAlgEquivIntegers, ha])
 
-/-- The zero section `O` of the projective model of an elliptic curve, as a codimension-one point:
+/-- The zero section $`O` of the projective model of an elliptic curve, as a codimension-one point:
 a rational point of a curve has codimension one. -/
 noncomputable def projModelZeroPoint : CodimensionOnePoint W.projModel :=
   ⟨W.projModelZero (IsLocalRing.closedPoint K), Scheme.IsCurveOver.coheight_section_eq_one K
     (by rw [over_projModel, projModelZero_projModelOver])⟩
 
-/-- The point `O` is the image of the zero section. -/
+/-- The point $`O` is the image of the zero section. -/
 @[simp]
 theorem coe_projModelZeroPoint :
     (W.projModelZeroPoint : W.projModel) = W.projModelZero (IsLocalRing.closedPoint K) :=
   (rfl)
 
-/-- The origin `projModelZeroPoint` has residue degree one over the base field. -/
+/-- The origin {name}`projModelZeroPoint` has residue degree one over the base field. -/
 theorem residueDegree_projModelZeroPoint :
     (W.projModel ↘ Spec (.of K)).residueDegree W.projModelZeroPoint = 1 := by
   rw [over_projModel, coe_projModelZeroPoint]
   exact residueDegree_eq_one_of_section
     W.projModelZero_projModelOver (IsLocalRing.closedPoint K)
 
-/-- A codimension-one point on the chart `D₊(Z)` does not give the place at infinity: the
-coordinate `x` is regular there, while it has a pole at infinity. -/
+/-- A codimension-one point on the chart $`D_+(Z)` does not give the place at infinity: the
+coordinate $`x` is regular there, while it has a pole at infinity. -/
 private theorem projModelCodimensionOnePointEquivPlace_ne_infinity
     (y : CodimensionOnePoint W.projModel)
     (hy : (y : W.projModel) ∈ Proj.basicOpen W.toProjective.grading (W.toProjective.coord 2)) :
@@ -287,8 +300,8 @@ private theorem projModelCodimensionOnePointEquivPlace_ne_infinity
     ← IsScalarTower.algebraMap_apply] at hx
   exact absurd hx (not_le.mpr W.toAffine.one_lt_infinityPlace_X)
 
-/-- **The point `O` of the projective model is the place at infinity**: the codimension-one point
-`O = [0 : 1 : 0]` corresponds to the place at infinity of `K(W)`. -/
+/-- *The point $`O` of the projective model is the place at infinity*: the codimension-one point
+$`O = [0 : 1 : 0]` corresponds to the place at infinity of $`K(W)`. -/
 @[simp]
 theorem projModelCodimensionOnePointEquivPlace_projModelZeroPoint :
     projModelCodimensionOnePointEquivPlace W W.projModelZeroPoint = Place.infinity W.toAffine := by
@@ -302,7 +315,7 @@ theorem projModelCodimensionOnePointEquivPlace_projModelZeroPoint :
     rw [coe_projModelZeroPoint, ← hp, Subsingleton.elim p (IsLocalRing.closedPoint K)]
   rw [this, Equiv.apply_symm_apply]
 
-/-- The valuation of the place of the point `O` is the valuation at infinity, read through the
+/-- The valuation of the place of the point $`O` is the valuation at infinity, read through the
 identification of function fields. -/
 theorem valuation_toPlace_projModelZeroPoint :
     (W.projModel.toPlace (k := K) (W.projModelZeroPoint : W.projModel)).valuation =
@@ -330,7 +343,7 @@ noncomputable def projModelDegreeOnePoint (W : WeierstrassCurve K) [W.IsElliptic
         rw [← W.degree_projModelCodimensionOnePointEquivPlace, Equiv.apply_symm_apply,
           Place.degree_ofPrime, Affine.CoordinateRing.pointPlace.finrank_residueField_eq_one]⟩
 
-/-- The point at infinity corresponds to `projModelZeroPoint`. -/
+/-- The point at infinity corresponds to {name}`projModelZeroPoint`. -/
 @[simp]
 theorem coe_projModelDegreeOnePoint_zero :
     (W.projModelDegreeOnePoint .zero).val = W.projModelZeroPoint := by
@@ -344,9 +357,9 @@ theorem coe_projModelDegreeOnePoint_some {x y : K} (h : W.toAffine.Nonsingular x
         (Place.ofPrime K W.toAffine.FunctionField (Affine.CoordinateRing.pointPlace h.left)) := by
   rw [projModelDegreeOnePoint]
 
-/-- **At rational points the two dictionaries agree**: the place of the point
-`projModelDegreeOnePoint P` of `projModel W` is the degree-one place `pointEquivDegreeOnePlace P`
-of the affine function-field theory. -/
+/-- *At rational points the two dictionaries agree*: the place of the point
+$`\operatorname{projModelDegreeOnePoint}(P)` of {lean}`projModel W` is the degree-one place
+$`\operatorname{pointEquivDegreeOnePlace}(P)` of the affine function-field theory. -/
 @[simp]
 theorem projModelCodimensionOnePointEquivPlace_projModelDegreeOnePoint (P : W.toAffine.Point) :
     projModelCodimensionOnePointEquivPlace W (W.projModelDegreeOnePoint P).val =
@@ -359,9 +372,10 @@ theorem projModelCodimensionOnePointEquivPlace_projModelDegreeOnePoint (P : W.to
     rw [coe_projModelDegreeOnePoint_some, Equiv.apply_symm_apply,
       Affine.coe_pointEquivDegreeOnePlace_some]
 
-/-- **On the chart `D₊(Z)`, the point of a prime is the point of its place.** For a height-one
-prime `𝔭` of the affine coordinate ring `K[W]`, the codimension-one point of `projModel W` whose
-place is `Place.ofPrime 𝔭` is the image of `𝔭` under the tautological point `Spec K[W] ⟶ E`. -/
+/-- *On the chart $`D_+(Z)`, the point of a prime is the point of its place.* For a height-one prime
+{lean}`𝔭` of the affine coordinate ring $`K[W]`, the codimension-one point of {lean}`projModel W`
+whose place is {forward_lean}`Place.ofPrime 𝔭` is the image of {lean}`𝔭` under the tautological
+point $`\operatorname{Spec} K[W] \longrightarrow E`. -/
 theorem coe_projModelCodimensionOnePointEquivPlace_symm_ofPrime
     (𝔭 : IsDedekindDomain.HeightOneSpectrum W.toAffine.CoordinateRing) :
     (W.projModelCodimensionOnePointEquivPlace.symm
@@ -417,10 +431,11 @@ theorem coe_projModelCodimensionOnePointEquivPlace_symm_ofPrime
   exact (Scheme.Hom.comp_apply _ _ _).trans
     (congrArg _ (PrimeSpectrum.ext (Ideal.ext fun r ↦ hmem r)))
 
-/-- **The section of a point passes through the point of its place.** The section of the
-structure morphism of `projModel W` corresponding to `P : W.toAffine.Point` under
-`projModelPointsEquiv` sends the point of `Spec K` to `projModelDegreeOnePoint P`, the
-codimension-one point of the place of `P`. -/
+/-- *The section of a point passes through the point of its place.* The section of the structure
+morphism of {lean}`projModel W` corresponding to {lean}`P : W.toAffine.Point` under
+{name}`projModelPointsEquiv` sends the point of $`\operatorname{Spec} K` to
+{forward (full := WeierstrassCurve.projModelDegreeOnePoint)}`projModelDegreeOnePoint` of $`P`, the
+codimension-one point of the place of {lean}`P`. -/
 @[simp]
 theorem coe_projModelPointsEquiv_symm_apply (P : W.toAffine.Point) (s : Spec (.of K)) :
     (W.projModelPointsEquiv.symm P).val s = (W.projModelDegreeOnePoint P).val := by
@@ -451,10 +466,10 @@ theorem coe_projModelPointsEquiv_symm_apply (P : W.toAffine.Point) (s : Spec (.o
       ← SpecMap_evalAlgHom_tautologicalPoint W h.1, Scheme.Hom.comp_apply]
     exact congrArg _ (PrimeSpectrum.ext hker)
 
-/-- **In projective coordinates**, the section `[P₀ : P₁ : P₂]` of the structure morphism of
-`projModel W` sends the point of `Spec K` to `projModelDegreeOnePoint` of the point
-`Projective.Point.toAffine W P` of `W`: the place at infinity if `P₂ = 0`, and the place of
-`(P₀ / P₂, P₁ / P₂)` otherwise. -/
+/-- *In projective coordinates*, the section $`[P_0 : P_1 : P_2]` of the structure morphism of
+{lean}`projModel W` sends the point of $`\operatorname{Spec} K` to {name}`projModelDegreeOnePoint`
+of the point {lean}`Projective.Point.toAffine W P` of {lean}`W`: the place at infinity if
+$`P_2 = 0`, and the place of $`(P_0 / P_2, P_1 / P_2)` otherwise. -/
 @[simp]
 theorem projModelPoint_id_apply {P : Fin 3 → K}
     (hP : (W.toProjective.map (RingHom.id K)).Equation P) {i : Fin 3} (hi : IsUnit (P i))

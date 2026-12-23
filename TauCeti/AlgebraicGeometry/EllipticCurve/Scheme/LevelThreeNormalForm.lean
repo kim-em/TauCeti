@@ -12,54 +12,63 @@ public import TauCeti.AlgebraicGeometry.EllipticCurve.Scheme.VariableChange.Basi
 import TauCeti.AlgebraicGeometry.EllipticCurve.DivisionPolynomial.Coprimality
 import TauCeti.AlgebraicGeometry.EllipticCurve.Scheme.MulBy.ThreeTorsion
 import TauCeti.AlgebraicGeometry.EllipticCurve.Scheme.ZeroSection
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# Level-three normal form of a projective Weierstrass model with two points of order `3`
+# Level-three normal form of a projective Weierstrass model with two points of order $`3`
 
-Let `W` be an elliptic Weierstrass curve over a commutative ring `R`, and let `P` and `Q` be
-sections of its projective model `projModel W ⟶ Spec R` which meet the zero section over no point
-of `Spec R`, are killed by multiplication by `3`, and such that `Q` is neither `P` nor `-P` over
-any point of `Spec R`. Over a field, these conditions say that `(P, Q)` is a basis of the
-`3`-torsion. Then there are unique `μ ζ : R` with `ζ² + ζ + 1 = 0` and a unique isomorphism
+Let $`W` be an elliptic Weierstrass curve over a commutative ring $`R`, and let $`P` and $`Q` be
+sections of its projective model
+$`\operatorname{projModel}(W) \longrightarrow \operatorname{Spec} R` which meet the zero section
+over no point of $`\operatorname{Spec} R`, are killed by multiplication by $`3`, and such that $`Q`
+is neither $`P` nor $`-P` over any point of $`\operatorname{Spec} R`. Over a field, these conditions
+say that $`(P, Q)` is a basis of the $`3`-torsion. Then there are unique $`\mu \zeta : R` with
+$`\zeta^2 + \zeta + 1 = 0` and a unique isomorphism
 
-`projModel (levelThreeNormalForm μ) ≅ projModel W`
+$`\operatorname{projModel}(\operatorname{levelThreeNormalForm}(\mu)) \cong \operatorname{projModel}(W)`
 
-over `Spec R` carrying the zero section to the zero section, the point `(0, 0)` of the level-three
-normal form `Y² + 3μXY + (μ³ - 1)Y = X³` to `P`, and its point
-`(-(μ² + μ + 1), (μ² + μ + 1)(μ - ζ))` to `Q` (`WeierstrassCurve.existsUnique_levelThreeNormalForm`
-and `WeierstrassCurve.levelThreeNormalForm_iso_ext`). Conversely, the images of these two points
-under such an isomorphism satisfy the conditions
-(`WeierstrassCurve.exists_iso_levelThreeNormalForm_iff`). No hypothesis on `R` is needed: `R` may
-be nonreduced, and `3` is not assumed to be a unit, since the conditions force it to be one.
+over $`\operatorname{Spec} R` carrying the zero section to the zero section, the point $`(0, 0)` of
+the level-three normal form $`Y^2 + 3\mu XY + (\mu^3 - 1)Y = X^3` to $`P`, and its point
+$`(-(\mu^2 + \mu + 1), (\mu^2 + \mu + 1)(\mu - \zeta))` to $`Q`
+({forward}`WeierstrassCurve.existsUnique_levelThreeNormalForm` and
+{forward}`WeierstrassCurve.levelThreeNormalForm_iso_ext`). Conversely, the images of these two
+points under such an isomorphism satisfy the conditions
+({forward}`WeierstrassCurve.exists_iso_levelThreeNormalForm_iff`). No hypothesis on $`R` is needed:
+$`R` may be nonreduced, and $`3` is not assumed to be a unit, since the conditions force it to be
+one.
 
 This is the scheme-theoretic form of the equation-level level-three normal form
-`WeierstrassCurve.existsUnique_variableChange_levelThreeNormalForm`, whose hypothesis is the
-equation-level condition `WeierstrassCurve.IsThreeTorsionBasis`. For two solutions `(x₁, y₁)` and
-`(x₂, y₂)` of the affine Weierstrass equation, that condition holds exactly when the points
-`P = [x₁ : y₁ : 1]` and `Q = [x₂ : y₂ : 1]` satisfy the conditions above
-(`WeierstrassCurve.isThreeTorsionBasis_iff`): `3P = 0` exactly when `Ψ₃(x₁) = 0`
-(`WeierstrassCurve.projModelAffinePoint_projModelMulBy_three_eq_projModelZero_iff`), and `Q` is
-`P` or `-P` over a point `s` exactly when `x₂ ≡ x₁` modulo `s`
-(`WeierstrassCurve.projModelAffinePoint_apply_eq_or_eq_projModelNeg_iff`).
+{name}`WeierstrassCurve.existsUnique_variableChange_levelThreeNormalForm`, whose hypothesis is the
+equation-level condition {name}`WeierstrassCurve.IsThreeTorsionBasis`. For two solutions
+$`(x_1, y_1)` and $`(x_2, y_2)` of the affine Weierstrass equation, that condition holds exactly
+when the points $`P = [x_1 : y_1 : 1]` and $`Q = [x_2 : y_2 : 1]` satisfy the conditions above
+({forward}`WeierstrassCurve.isThreeTorsionBasis_iff`): $`3P = 0` exactly when $`\Psi_3(x_1) = 0`
+({name}`WeierstrassCurve.projModelAffinePoint_projModelMulBy_three_eq_projModelZero_iff`), and $`Q`
+is $`P` or $`-P` over a point $`s` exactly when $`x_2 \equiv x_1` modulo $`s`
+({name}`WeierstrassCurve.projModelAffinePoint_apply_eq_or_eq_projModelNeg_iff`).
 
 ## Main results
 
-* `WeierstrassCurve.isThreeTorsionBasis_iff`: two points `[x : y : 1]` satisfy the conditions above
-  exactly when their coordinates form a basis of the `3`-torsion in the equation-level sense.
-* `WeierstrassCurve.existsUnique_levelThreeNormalForm`: two sections satisfying the conditions are
-  the images of the basis points `(0, 0)` and `(-(μ² + μ + 1), (μ² + μ + 1)(μ - ζ))` under a pointed
-  isomorphism from the projective model of a level-three normal form, for unique `μ` and `ζ`.
-* `WeierstrassCurve.levelThreeNormalForm_iso_ext`: such an isomorphism is unique.
-* `WeierstrassCurve.exists_iso_levelThreeNormalForm_iff`: such an isomorphism exists exactly when
-  the two sections satisfy the conditions.
+* {forward}`WeierstrassCurve.isThreeTorsionBasis_iff`: two points $`[x : y : 1]` satisfy the
+  conditions above exactly when their coordinates form a basis of the $`3`-torsion in the
+  equation-level sense.
+* {forward}`WeierstrassCurve.existsUnique_levelThreeNormalForm`: two sections satisfying the
+  conditions are the images of the basis points $`(0, 0)` and
+  $`(-(\mu^2 + \mu + 1), (\mu^2 + \mu + 1)(\mu - \zeta))` under a pointed isomorphism from the
+  projective model of a level-three normal form, for unique $`\mu` and $`\zeta`.
+* {forward}`WeierstrassCurve.levelThreeNormalForm_iso_ext`: such an isomorphism is unique.
+* {forward}`WeierstrassCurve.exists_iso_levelThreeNormalForm_iff`: such an isomorphism exists
+  exactly when the two sections satisfy the conditions.
 
 ## References
 
-* N. M. Katz and B. Mazur, *Arithmetic Moduli of Elliptic Curves*, Annals of Mathematics Studies
+* N. M. Katz and B. Mazur, _Arithmetic Moduli of Elliptic Curves_, Annals of Mathematics Studies
   108, Princeton University Press, 1985, 2.2.10 and 2.2.11 (naive level-three structures as
   rigidifiers).
-* [J. H. Silverman, *The Arithmetic of Elliptic Curves*][silverman2009], Appendix A,
-  Proposition 1.3, for the normal form `Y² + a₁XY + a₃Y = X³` at a point of order `3`.
+* {cite "silverman2009"}[J. H. Silverman, _The Arithmetic of Elliptic Curves_], Appendix A,
+  Proposition 1.3, for the normal form $`Y^2 + a_1 XY + a_3 Y = X^3` at a point of order $`3`.
 -/
 
 public section
@@ -87,11 +96,12 @@ private theorem eqToHom_projModelVariableChangeIso_hom_spec {W' : WeierstrassCur
   subst hC
   exact ⟨by simp, by simp, fun h ↦ by simp⟩
 
-/-- **Bases of the `3`-torsion of a projective Weierstrass model.** For solutions `(x₁, y₁)` and
-`(x₂, y₂)` of the affine equation of an elliptic Weierstrass curve `W`, the coordinates form a basis
-of the `3`-torsion in the equation-level sense exactly when the points `P = [x₁ : y₁ : 1]` and
-`Q = [x₂ : y₂ : 1]` of `projModel W` are killed by multiplication by `3` and `Q` is neither `P`
-nor `-P` over any point of `Spec R`. -/
+/-- *Bases of the $`3`-torsion of a projective Weierstrass model.* For solutions $`(x_1, y_1)` and
+$`(x_2, y_2)` of the affine equation of an elliptic Weierstrass curve {lean}`W`, the coordinates
+form a basis of the $`3`-torsion in the equation-level sense exactly when the points
+$`P = [x_1 : y_1 : 1]` and $`Q = [x_2 : y_2 : 1]` of {lean}`projModel W` are killed by
+multiplication by $`3` and $`Q` is neither $`P` nor $`-P` over any point of
+$`\operatorname{Spec} R`. -/
 theorem isThreeTorsionBasis_iff [W.IsElliptic] {x₁ y₁ x₂ y₂ : R} (h₁ : W.toAffine.Equation x₁ y₁)
     (h₂ : W.toAffine.Equation x₂ y₂) :
     W.IsThreeTorsionBasis x₁ y₁ x₂ y₂ ↔
@@ -153,14 +163,16 @@ private theorem exists_projModelAffinePoint_of_iso {μ ζ : R} (hζ : ζ ^ 2 + �
 
 variable [W.IsElliptic]
 
-/-- **Level-three normal form of a projective Weierstrass model.** Let `W` be an elliptic
-Weierstrass curve over a commutative ring `R`, and let `P` and `Q` be sections of its projective
-model over `Spec R` which meet the zero section over no point of `Spec R`, are killed by
-multiplication by `3`, and such that `Q` is neither `P` nor `-P` over any point of `Spec R`. Then
-there are unique `μ ζ : R` with `ζ² + ζ + 1 = 0` for which some isomorphism
-`projModel (levelThreeNormalForm μ) ≅ projModel W` over `Spec R` carries the zero section to the
-zero section, the point `(0, 0)` to `P` and the point `(-(μ² + μ + 1), (μ² + μ + 1)(μ - ζ))` to
-`Q`; such an isomorphism is itself unique (`levelThreeNormalForm_iso_ext`). -/
+/-- *Level-three normal form of a projective Weierstrass model.* Let {lean}`W` be an elliptic
+Weierstrass curve over a commutative ring {lean}`R`, and let {lean}`P` and {lean}`Q` be sections of
+its projective model over $`\operatorname{Spec} R` which meet the zero section over no point of
+$`\operatorname{Spec} R`, are killed by multiplication by $`3`, and such that {lean}`Q` is neither
+{lean}`P` nor $`-P` over any point of $`\operatorname{Spec} R`. Then there are unique
+$`\mu \zeta : R` with $`\zeta^2 + \zeta + 1 = 0` for which some isomorphism
+$`\operatorname{projModel}(\operatorname{levelThreeNormalForm}(\mu)) \cong \operatorname{projModel}(W)`
+over $`\operatorname{Spec} R` carries the zero section to the zero section, the point $`(0, 0)` to
+{lean}`P` and the point $`(-(\mu^2 + \mu + 1), (\mu^2 + \mu + 1)(\mu - \zeta))` to {lean}`Q`; such
+an isomorphism is itself unique ({forward}`levelThreeNormalForm_iso_ext`). -/
 theorem existsUnique_levelThreeNormalForm {P Q : Spec (.of R) ⟶ W.projModel}
     (hP : P ≫ W.projModelOver = 𝟙 _) (hQ : Q ≫ W.projModelOver = 𝟙 _)
     (hP₀ : ∀ s, P s ≠ W.projModelZero s) (hQ₀ : ∀ s, Q s ≠ W.projModelZero s)
@@ -197,13 +209,15 @@ theorem existsUnique_levelThreeNormalForm {P Q : Spec (.of R) ⟶ W.projModel}
     exact Prod.ext (eq_levelThreeParameter hb hr ht hC hx₂)
       (eq_levelThreeRootOfUnity hb hr ht hC hx₂ hy₂)
 
-/-- **The hypotheses of the level-three normal form are necessary.** Two sections `P` and `Q` of
-the projective model of an elliptic Weierstrass curve `W` over `Spec R` are the images of the
-points `(0, 0)` and `(-(μ² + μ + 1), (μ² + μ + 1)(μ - ζ))`, for some `μ` and some root `ζ` of
-`ζ² + ζ + 1`, under some isomorphism `projModel (levelThreeNormalForm μ) ≅ projModel W` over
-`Spec R` carrying the zero section to the zero section exactly when they meet the zero section over
-no point of `Spec R`, are killed by multiplication by `3`, and `Q` is neither `P` nor `-P` over any
-point of `Spec R`. -/
+/-- *The hypotheses of the level-three normal form are necessary.* Two sections {lean}`P` and
+{lean}`Q` of the projective model of an elliptic Weierstrass curve {lean}`W` over
+$`\operatorname{Spec} R` are the images of the points $`(0, 0)` and
+$`(-(\mu^2 + \mu + 1), (\mu^2 + \mu + 1)(\mu - \zeta))`, for some $`\mu` and some root $`\zeta` of
+$`\zeta^2 + \zeta + 1`, under some isomorphism
+$`\operatorname{projModel}(\operatorname{levelThreeNormalForm}(\mu)) \cong \operatorname{projModel}(W)`
+over $`\operatorname{Spec} R` carrying the zero section to the zero section exactly when they meet
+the zero section over no point of $`\operatorname{Spec} R`, are killed by multiplication by $`3`,
+and {lean}`Q` is neither {lean}`P` nor $`-P` over any point of $`\operatorname{Spec} R`. -/
 theorem exists_iso_levelThreeNormalForm_iff {P Q : Spec (.of R) ⟶ W.projModel}
     (hP : P ≫ W.projModelOver = 𝟙 _) (hQ : Q ≫ W.projModelOver = 𝟙 _) :
     (∃ (μ ζ : R) (hζ : ζ ^ 2 + ζ + 1 = 0) (e : (levelThreeNormalForm μ).projModel ≅ W.projModel),
@@ -232,10 +246,11 @@ theorem exists_iso_levelThreeNormalForm_iff {P Q : Spec (.of R) ⟶ W.projModel}
     exact (ne_projModelZero_iff_mem_basicOpen (by simp) s).mpr
       (projModelAffinePoint_mem_basicOpen _ s)
 
-/-- **Uniqueness of the isomorphism with a level-three normal form.** Two isomorphisms
-`projModel (levelThreeNormalForm μ) ≅ projModel W` over `Spec R` which carry the zero section to the
-zero section, and the points `(0, 0)` and `(-(μ² + μ + 1), (μ² + μ + 1)(μ - ζ))` to the same two
-sections of `projModel W`, are equal. -/
+/-- *Uniqueness of the isomorphism with a level-three normal form.* Two isomorphisms
+{lean}`projModel (levelThreeNormalForm μ) ≅ projModel W` over $`\operatorname{Spec} R` which carry
+the zero section to the zero section, and the points $`(0, 0)` and
+$`(-(\mu^2 + \mu + 1), (\mu^2 + \mu + 1)(\mu - \zeta))` to the same two sections of
+{lean}`projModel W`, are equal. -/
 theorem levelThreeNormalForm_iso_ext {μ ζ : R} (hζ : ζ ^ 2 + ζ + 1 = 0)
     {e e' : (levelThreeNormalForm μ).projModel ≅ W.projModel}
     (he : e.hom ≫ W.projModelOver = (levelThreeNormalForm μ).projModelOver)

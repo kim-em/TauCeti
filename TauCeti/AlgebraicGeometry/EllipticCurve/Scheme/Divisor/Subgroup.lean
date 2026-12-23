@@ -12,22 +12,24 @@ import TauCeti.AlgebraicGeometry.EllipticCurve.Scheme.Addition.FormalPoint
 import TauCeti.AlgebraicGeometry.GroupScheme.ClosedSubgroup.Criterion
 import TauCeti.RingTheory.FormalGroup.CharP
 
+set_option doc.verso true
+
 /-!
 # Multiples of the zero section which are subgroup schemes
 
-For an elliptic Weierstrass equation over an arbitrary ring, if the divisor `pⁿ[0]` is a
-subgroup scheme, with `p` prime and `n > 0`, then `p = 0` in the coefficient ring.
+For an elliptic Weierstrass equation over an arbitrary ring, if the divisor $`p^n[0]` is a
+subgroup scheme, with $`p` prime and $`n > 0`, then $`p = 0` in the coefficient ring.
 This is the characteristic assertion in the elliptic case of Katz–Mazur's scheme rigidity
 engine. It applies over nonreduced rings and is not a statement about the abstract order of
 the zero point.
 
-More generally, closure of `q[0]` under addition forces the formal addition series to satisfy
-`F(X,Y)^q ∈ (X^q,Y^q)`. The two universal truncated formal points lie on `q[0]`, so their sum
+More generally, closure of $`q[0]` under addition forces the formal addition series to satisfy
+$`F(X,Y)^q \in (X^q,Y^q)`. The two universal truncated formal points lie on $`q[0]`, so their sum
 also lies on it. The formal-group characteristic theorem then applies.
 
 ## References
 
-* N. M. Katz and B. Mazur, *Arithmetic Moduli of Elliptic Curves*, Lemmas 5.3.3–5.3.4.
+* N. M. Katz and B. Mazur, _Arithmetic Moduli of Elliptic Curves_, Lemmas 5.3.3–5.3.4.
 -/
 
 public section
@@ -41,8 +43,8 @@ namespace WeierstrassCurve
 
 variable {R : Type u} [CommRing R] (W : WeierstrassCurve R) [W.IsElliptic]
 
-/-- A submonoid structure on the divisor `q[0]` implies closure of its formal equation
-`X^q = 0` under the formal addition law. In particular, this applies to subgroup schemes. -/
+/-- A submonoid structure on the divisor $`q[0]` implies closure of its formal equation
+$`X^q = 0` under the formal addition law. In particular, this applies to subgroup schemes. -/
 theorem formalAdd_pow_mem_span_of_zeroSectionDivisor_submonoid (q : ℕ)
     (h : ∃ _ : MonObj (Over.mk ((W.zeroSectionDivisor ^ q).subschemeι ≫ W.projModelOver)),
       IsMonHom (Over.homMk (W.zeroSectionDivisor ^ q).subschemeι :
@@ -97,8 +99,9 @@ theorem formalAdd_pow_mem_span_of_zeroSectionDivisor_submonoid (q : ℕ)
   rw [he] at hxy
   exact (hpoint _ _).mp hxy
 
-/-- If `pⁿ[0]` is a submonoid scheme of an elliptic Weierstrass model, with `p` prime and
-`n > 0`, then `p` vanishes in the base ring. No reducedness or Noetherian hypothesis is needed. -/
+/-- If $`p^n[0]` is a submonoid scheme of an elliptic Weierstrass model, with {lean}`p` prime and
+$`n > 0`, then {lean}`p` vanishes in the base ring. No reducedness or Noetherian hypothesis is
+needed. -/
 theorem natCast_eq_zero_of_zeroSectionDivisor_submonoid {p n : ℕ} (hp : p.Prime) (hn : n ≠ 0)
     (h : ∃ _ : MonObj (Over.mk ((W.zeroSectionDivisor ^ p ^ n).subschemeι ≫ W.projModelOver)),
       IsMonHom (Over.homMk (W.zeroSectionDivisor ^ p ^ n).subschemeι :

@@ -13,56 +13,69 @@ import TauCeti.FieldTheory.SquareClassGroup.Real
 import TauCeti.RingTheory.AdjoinRoot.Factors
 import TauCeti.RingTheory.Polynomial.RealEtale
 import TauCeti.RingTheory.Polynomial.Resultant.AdjoinRoot
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# The local condition of explicit `2`-descent at a real place
+# The local condition of explicit $`2`-descent at a real place
 
-Let `W : y² = f(x) = x³ + a₂x² + a₄x + a₆` be an elliptic curve in characteristic `≠ 2` normal
-form, with étale algebra `W.A = K[X]⧸(f)`, square classes `W.M` and descent map
-`μ : W(K) → W.M`, as in `TauCeti/AlgebraicGeometry/EllipticCurve/MordellWeil/XSubT.lean`.
+Let $`W : y^2 = f(x) = x^3 + a_2x^2 + a_4x + a_6` be an elliptic curve in characteristic $`\ne 2`
+normal form, with étale algebra $`A = K[X]/(f)`, square classes
+{name (full := WeierstrassCurve.Affine.M)}`M` and descent map $`\mu : W(K) \to M`, as in
+{module}`TauCeti.AlgebraicGeometry.EllipticCurve.MordellWeil.XSubT`.
 
-At a root `e ∈ K` of `f`, evaluation `T ↦ e` induces a homomorphism
-`W.evalM he : W.M → Kˣ/(Kˣ)²`. On the image of `μ` it is computed by
-`evalM_μX_of_ne`, `μX x ↦ x - e` for `x ≠ e`, and `evalM_μX_self`, `μX e ↦ f'(e)`.
+At a root $`e \in K` of $`f`, evaluation $`T \mapsto e` induces a homomorphism
+{forward (full := WeierstrassCurve.Affine.evalM)}`evalM` $`: M \to K^\times/(K^\times)^2`.
+On the image of $`\mu` it is computed by
+{forward (full := WeierstrassCurve.Affine.evalM_μX_of_ne)}`evalM_μX_of_ne`,
+{name (full := WeierstrassCurve.Affine.μX)}`μX` $`(x) \mapsto x - e` for $`x \ne e`, and
+{forward (full := WeierstrassCurve.Affine.evalM_μX_self)}`evalM_μX_self`,
+{name (full := WeierstrassCurve.Affine.μX)}`μX` $`(e) \mapsto f'(e)`.
 
-Over `ℝ` these values determine everything. A square class is trivial exactly when its value at
-every real root of `f` is (`eq_one_iff_forall_evalM_eq_one_real`): by the Chinese remainder theorem
-(`AdjoinRoot.modPow_mk_eq_one_iff_forall_factors`) `ℝ[X]⧸(f)` is `ℝ³` when `f` has three real
-roots, and `ℝ × ℂ` when it has one, and every complex number is a square. The image of `μ` is
-then cut out by the norm condition and the sign at the **smallest** real root `e` of `f`
-(`mem_range_μ_iff_real`). Indeed `f < 0` to the left of `e`, so
-every real point has `x ≥ e`, and `μ` takes the value `x - e > 0` there, or `f'(e) > 0` at
-`x = e`. Conversely, if `f` has three real roots `e < e₂ < e₃`, a class with square norm and
-positive at `e` has the same sign at `e₂` and `e₃`. If both signs are positive the class is
-trivial. If both are negative it is `μ(e, 0)`, the class of the point on the bounded component of
-`W(ℝ)`.
+Over $`\mathbb{R}` these values determine everything. A square class is trivial exactly when its
+value at every real root of $`f` is
+({forward (full := WeierstrassCurve.Affine.eq_one_iff_forall_evalM_eq_one_real)}`eq_one_iff_forall_evalM_eq_one_real`):
+by the Chinese remainder theorem ({name}`AdjoinRoot.modPow_mk_eq_one_iff_forall_factors`)
+$`\mathbb{R}[X]/(f)` is $`\mathbb{R}^3` when $`f` has three real roots, and
+$`\mathbb{R} \times \mathbb{C}` when it has one, and every complex number is a square. The image of
+$`\mu` is then cut out by the norm condition and the sign at the *smallest* real root $`e` of $`f`
+({forward (full := WeierstrassCurve.Affine.mem_range_μ_iff_real)}`mem_range_μ_iff_real`). Indeed
+$`f < 0` to the left of $`e`, so every real point has $`x \ge e`, and $`\mu` takes the value
+$`x - e > 0` there, or $`f'(e) > 0` at $`x = e`. Conversely, if $`f` has three real roots
+$`e < e_2 < e_3`, a class with square norm and positive at $`e` has the same sign at $`e_2` and
+$`e_3`. If both signs are positive the class is trivial. If both are negative it is $`\mu(e, 0)`,
+the class of the point on the bounded component of $`W(\mathbb{R})`.
 
-This is the archimedean local condition of explicit `2`-descent
-(`mem_localCondition_real_iff`): a global class satisfies it at a real embedding exactly when its
-image there has square norm and is positive at the smallest real root of the cubic.
+This is the archimedean local condition of explicit $`2`-descent
+({forward (full := WeierstrassCurve.Affine.mem_localCondition_real_iff)}`mem_localCondition_real_iff`):
+a global class satisfies it at a real embedding exactly when its image there has square norm and is
+positive at the smallest real root of the cubic.
 
 ## Main definitions
 
-* `WeierstrassCurve.Affine.evalA`: evaluation `W.A → R` at a root of `f`, over any commutative
-  ring `R`.
-* `WeierstrassCurve.Affine.evalM`: the value of a square class of `W.A` at a root of `f`.
+* {forward}`WeierstrassCurve.Affine.evalA`: evaluation $`A \to R` at a root of $`f`, over any
+  commutative ring $`R`.
+* {forward}`WeierstrassCurve.Affine.evalM`: the value of a square class of
+  {name (full := WeierstrassCurve.Affine.A)}`A` at a root of $`f`.
 
 ## Main results
 
-* `WeierstrassCurve.Affine.evalM_μX_of_ne`, `WeierstrassCurve.Affine.evalM_μX_self`: the values of
-  the descent map at a root of `f`, over any field.
-* `WeierstrassCurve.Affine.eq_one_iff_forall_evalM_eq_one_real`: over `ℝ`, a square class is trivial
-  exactly when it is trivial at every real root of `f`.
-* `WeierstrassCurve.Affine.evalM_μ₀_eq_one_real`: over `ℝ`, every value of `μ` is positive at the
-  smallest real root of `f`.
-* `WeierstrassCurve.Affine.mem_range_μ_iff_real`: over `ℝ`, the image of `μ` is the set of classes
-  with square norm that are positive at the smallest real root of `f`.
-* `WeierstrassCurve.Affine.mem_localCondition_real_iff`: the local condition of `2`-descent at a
-  real embedding.
+* {forward}`WeierstrassCurve.Affine.evalM_μX_of_ne`,
+  {forward}`WeierstrassCurve.Affine.evalM_μX_self`: the values of the descent map at a root of $`f`,
+  over any field.
+* {forward}`WeierstrassCurve.Affine.eq_one_iff_forall_evalM_eq_one_real`: over $`\mathbb{R}`, a
+  square class is trivial exactly when it is trivial at every real root of $`f`.
+* {forward}`WeierstrassCurve.Affine.evalM_μ₀_eq_one_real`: over $`\mathbb{R}`, every value of $`\mu`
+  is positive at the smallest real root of $`f`.
+* {forward}`WeierstrassCurve.Affine.mem_range_μ_iff_real`: over $`\mathbb{R}`, the image of $`\mu`
+  is the set of classes with square norm that are positive at the smallest real root of $`f`.
+* {forward}`WeierstrassCurve.Affine.mem_localCondition_real_iff`: the local condition of
+  $`2`-descent at a real embedding.
 
 ## References
 
-* [J. Silverman, *The Arithmetic of Elliptic Curves*][silverman2009], X.1.
+* {cite "silverman2009"}[J. Silverman, _The Arithmetic of Elliptic Curves_], X.1.
 -/
 
 public section
@@ -77,32 +90,32 @@ section CommRing
 
 variable {R : Type*} [CommRing R] (W : Affine R)
 
-/-- **Evaluation at a root of `f`**: the ring homomorphism `W.A → R` sending `T` to a root `e` of
-`f`. It is `AdjoinRoot.lift` at `e`, with the root hypothesis in the `Polynomial.eval` spelling
-that the descent constructions use. -/
+/-- *Evaluation at a root of {name}`f`*: the ring homomorphism {lean}`W.A → R` sending $`T` to a
+root {lean}`e` of {name}`f`. It is {name}`AdjoinRoot.lift` at {lean}`e`, with the root hypothesis in
+the {name}`Polynomial.eval` spelling that the descent constructions use. -/
 noncomputable def evalA {e : R} (he : W.f.eval e = 0) : W.A →+* R :=
   AdjoinRoot.lift (RingHom.id R) e he
 
-/-- The value at `e` of the class of `p` is `p.eval e`. This is the characteristic lemma for
-`evalA`, and the `simp` normal form. -/
+/-- The value at {lean}`e` of the class of {lean}`p` is {lean}`p.eval e`. This is the characteristic
+lemma for {name}`evalA`, and the {tactic}`simp` normal form. -/
 @[simp]
 lemma evalA_mk {e : R} (he : W.f.eval e = 0) (p : R[X]) :
     W.evalA he (AdjoinRoot.mk W.f p) = p.eval e :=
   AdjoinRoot.lift_mk he p
 
-/-- Evaluation at a root of `f` fixes the constants. -/
+/-- Evaluation at a root of {name}`f` fixes the constants. -/
 @[simp]
 lemma evalA_of {e : R} (he : W.f.eval e = 0) (x : R) : W.evalA he (AdjoinRoot.of W.f x) = x :=
   AdjoinRoot.lift_of he
 
-/-- Evaluation at a root `e` of `f` sends the generator `T` to `e`. -/
+/-- Evaluation at a root {lean}`e` of {name}`f` sends the generator $`T` to {lean}`e`. -/
 @[simp]
 lemma evalA_root {e : R} (he : W.f.eval e = 0) : W.evalA he (AdjoinRoot.root W.f) = e :=
   AdjoinRoot.lift_root he
 
-/-- **The value of a square class at a root of `f`.** For a root `e ∈ R` of `f`, evaluation
-`W.A → R`, `T ↦ e`, carries squares to squares, so it induces a homomorphism from the square
-classes of `W.A` to those of `R`. -/
+/-- *The value of a square class at a root of {name}`f`.* For a root $`e \in R` of {name}`f`,
+evaluation {lean}`W.A → R`, $`T \mapsto e`, carries squares to squares, so it induces a homomorphism
+from the square classes of {lean}`W.A` to those of {lean}`R`. -/
 noncomputable def evalM {e : R} (he : W.f.eval e = 0) :
     W.M →* Rˣ ⧸ (powMonoidHom 2 : Rˣ →* Rˣ).range :=
   QuotientGroup.map _ _ (Units.map (W.evalA he : W.A →* R)) <| by
@@ -111,8 +124,9 @@ noncomputable def evalM {e : R} (he : W.f.eval e = 0) :
     simp only [powMonoidHom_apply]
     exact (map_pow _ _ _).symm
 
-/-- The value at a root `e` of `f` of the class of a unit `u` of `W.A` is the class of the value
-of `u` at `e`. This is the characteristic lemma for `evalM`, and the `simp` normal form. -/
+/-- The value at a root {lean}`e` of {name}`f` of the class of a unit {lean}`u` of {lean}`W.A` is
+the class of the value of {lean}`u` at {lean}`e`. This is the characteristic lemma for
+{name}`evalM`, and the {tactic}`simp` normal form. -/
 @[simp]
 lemma evalM_mk {e : R} (he : W.f.eval e = 0) (u : W.Aˣ) :
     W.evalM he u = (Units.map (W.evalA he : W.A →* R) u :
@@ -127,9 +141,10 @@ variable {K : Type*} [Field K] (W : Affine K)
 
 variable [W.IsElliptic] [W.IsCharNeTwoNF]
 
-/-- **The descent map at a root `e` of `f`, away from `e`**: for `x ≠ e`, the class `μX x` takes
-the value `x - e` at `e`. When `x` is itself a root of `f`, the correction `fCofactor x` of the
-representative vanishes at `e`, because `f = fCofactor x · (X - x)` vanishes there. -/
+/-- *The descent map at a root {lean}`e` of {name}`f`, away from {lean}`e`*: for $`x \ne e`, the
+class {lean}`W.μX x` takes the value $`x - e` at {lean}`e`. When {lean}`x` is itself a root of
+{name}`f`, the correction $`\operatorname{fCofactor}(x)` of the representative vanishes at
+{lean}`e`, because $`f = \operatorname{fCofactor}(x) \cdot (X - x)` vanishes there. -/
 lemma evalM_μX_of_ne {e x : K} (he : W.f.eval e = 0) (hxe : x ≠ e) :
     W.evalM he (W.μX x) =
       (Units.mk0 (x - e) (sub_ne_zero.mpr hxe) : Kˣ ⧸ (powMonoidHom 2 : Kˣ →* Kˣ).range) := by
@@ -143,8 +158,9 @@ lemma evalM_μX_of_ne {e x : K} (he : W.f.eval e = 0) (hxe : x ≠ e) :
     ext
     simp
 
-/-- **The descent map at a root `e` of `f`, at `e` itself**: the class `μX e` takes the value
-`f'(e) = 3e² + 2a₂e + a₄` at `e`, the value there of the correction `fCofactor e`. -/
+/-- *The descent map at a root {lean}`e` of {name}`f`, at {lean}`e` itself*: the class
+{lean}`W.μX e` takes the value $`f'(e) = 3e^2 + 2a_2e + a_4` at {lean}`e`, the value there of the
+correction $`\operatorname{fCofactor}(e)`. -/
 lemma evalM_μX_self {e : K} (he : W.f.eval e = 0) :
     W.evalM he (W.μX e) =
       (Units.mk0 (3 * e ^ 2 + 2 * W.a₂ * e + W.a₄) (W.deriv_f_ne_zero he) :
@@ -161,16 +177,16 @@ section Real
 
 variable (W : Affine ℝ)
 
-/-- Over `ℝ`, the value at a root `e` of `f` of the class of a unit `u` of `W.A` is trivial exactly
-when `u` is positive at `e`. -/
+/-- Over $`\mathbb{R}`, the value at a root {lean}`e` of {name}`f` of the class of a unit {lean}`u`
+of {lean}`W.A` is trivial exactly when {lean}`u` is positive at {lean}`e`. -/
 lemma evalM_mk_eq_one_iff_real {e : ℝ} (he : W.f.eval e = 0) (u : W.Aˣ) :
     W.evalM he u = 1 ↔ 0 < W.evalA he (u : W.A) := by
   rw [evalM_mk, TauCeti.powMonoidHom_two_range_mk_eq_one_iff_pos_real]
   simp only [Units.coe_map, MonoidHom.coe_ofClass]
 
-/-- An element of positive norm that is positive at a root `e` of `f` and negative at another
-root is negative at every root other than `e`: the norm is the product of the values at the three
-roots. -/
+/-- An element of positive norm that is positive at a root {lean}`e` of {name}`f` and negative at
+another root is negative at every root other than {lean}`e`: the norm is the product of the values
+at the three roots. -/
 private lemma eval_neg_of_ne {e t₀ : ℝ} (he : W.f.eval e = 0) {p : ℝ[X]}
     (hp : 0 < Algebra.norm ℝ (AdjoinRoot.mk W.f p)) (hpe : 0 < p.eval e)
     (ht₀ : W.f.eval t₀ = 0) (hpt₀ : p.eval t₀ < 0) {t : ℝ} (ht : W.f.eval t = 0) (hte : t ≠ e) :
@@ -196,8 +212,9 @@ private lemma eval_neg_of_ne {e t₀ : ℝ} (he : W.f.eval e = 0) {p : ℝ[X]}
 
 variable [W.IsElliptic] [W.IsCharNeTwoNF]
 
-/-- If `e` is the smallest real root of `f`, the cofactor `fCofactor e = f / (X - e)` is positive
-on `(-∞, e]`. Either it has no real root, or both of its roots are roots of `f` larger than `e`. -/
+/-- If {lean}`e` is the smallest real root of {name}`f`, the cofactor
+$`\operatorname{fCofactor}(e) = f / (X - e)` is positive on $`(-\infty, e]`. Either it has no real
+root, or both of its roots are roots of {name}`f` larger than {lean}`e`. -/
 private lemma eval_fCofactor_pos {e : ℝ} (he : W.f.eval e = 0)
     (hmin : ∀ x, W.f.eval x = 0 → e ≤ x) {t : ℝ} (ht : t ≤ e) : 0 < (W.fCofactor e).eval t := by
   have hge : (W.fCofactor e).eval e ≠ 0 := by
@@ -224,9 +241,9 @@ private lemma eval_fCofactor_pos {e : ℝ} (he : W.f.eval e = 0)
   rw [hfac, eval_mul, eval_sub, eval_sub, eval_X, eval_C, eval_C] at hle
   nlinarith
 
-/-- **Every value of the descent map is positive at the smallest real root of `f`.** Every real
-point has `x ≥ e`, since `f < 0` on `(-∞, e)`; the value is `x - e > 0` for `x ≠ e`, and
-`f'(e) > 0` at `x = e`. -/
+/-- *Every value of the descent map is positive at the smallest real root of {name}`f`.* Every real
+point has $`x \ge e`, since $`f < 0` on $`(-\infty, e)`; the value is $`x - e > 0` for $`x \ne e`,
+and $`f'(e) > 0` at $`x = e`. -/
 theorem evalM_μ₀_eq_one_real {e : ℝ} (he : W.f.eval e = 0) (hmin : ∀ x, W.f.eval x = 0 → e ≤ x)
     (P : W.Point) : W.evalM he (W.μ₀ P) = 1 := by
   match P with
@@ -245,10 +262,10 @@ theorem evalM_μ₀_eq_one_real {e : ℝ} (he : W.f.eval e = 0) (hmin : ∀ x, W
       nlinarith [W.eval_fCofactor_pos he hmin hxe', sq_nonneg y,
         sub_neg.mpr (lt_of_le_of_ne hxe' hxe)]
 
-/-- **Square classes over `ℝ` are detected at the real roots of `f`.** A class in `W.M` is trivial
-exactly when its value at every real root of `f` is trivial. By the Chinese remainder theorem
-`W.A` is `ℝ³` when `f` has three real roots and `ℝ × ℂ` when it has one, and every complex number
-is a square. -/
+/-- *Square classes over $`\mathbb{R}` are detected at the real roots of {name}`f`.* A class in
+{lean}`W.M` is trivial exactly when its value at every real root of {name}`f` is trivial. By the
+Chinese remainder theorem {lean}`W.A` is $`\mathbb{R}^3` when {name}`f` has three real roots and
+$`\mathbb{R} \times \mathbb{C}` when it has one, and every complex number is a square. -/
 theorem eq_one_iff_forall_evalM_eq_one_real (m : W.M) :
     m = 1 ↔ ∀ (t : ℝ) (ht : W.f.eval t = 0), W.evalM ht m = 1 := by
   refine ⟨fun hm _ _ ↦ hm ▸ map_one _, fun h ↦ ?_⟩
@@ -284,13 +301,14 @@ theorem eq_one_iff_forall_evalM_eq_one_real (m : W.M) :
 
 variable [DecidableEq ℝ]
 
-/-- **The image of the descent map over `ℝ`.** Let `e` be the smallest real root of `f`. A square
-class lies in the image of `μ : W(ℝ) → W.M` exactly when it has square norm and its value at `e`
-is trivial, that is, positive.
+/-- *The image of the descent map over $`\mathbb{R}`.* Let {lean}`e` be the smallest real root of
+{name}`f`. A square class lies in the image of {lean}`(μ : Multiplicative W.Point →* W.M)`
+exactly when it has square norm and its value at {lean}`e` is trivial, that is, positive.
 
-When `f` has a single real root the image is trivial. When `f` has three real roots
-`e < e₂ < e₃` it consists of the classes with signs `(+, +, +)` and `(+, -, -)` at `(e, e₂, e₃)`;
-the second is the value of `μ` at `(e, 0)`, on the bounded component of `W(ℝ)`. -/
+When {name}`f` has a single real root the image is trivial. When {name}`f` has three real roots
+$`e < e_2 < e_3` it consists of the classes with signs $`(+, +, +)` and $`(+, -, -)` at
+$`(e, e_2, e_3)`; the second is the value of {name}`μ` at $`(e, 0)`, on the bounded component of
+$`W(\mathbb{R})`. -/
 theorem mem_range_μ_iff_real {e : ℝ} (he : W.f.eval e = 0) (hmin : ∀ x, W.f.eval x = 0 → e ≤ x)
     (m : W.M) : m ∈ (μ (W := W)).range ↔ W.normM m = 1 ∧ W.evalM he m = 1 := by
   refine ⟨?_, fun ⟨hN, hm⟩ ↦ ?_⟩
@@ -333,10 +351,10 @@ theorem mem_range_μ_iff_real {e : ℝ} (he : W.f.eval e = 0) (hmin : ∀ x, W.f
 
 end Real
 
-/-- **The local condition of explicit `2`-descent at a real place.** Let `W` be a curve over a
-field `K` with an embedding `K → ℝ`, and `e` the smallest real root of the cubic of the base
-change `W⁄ℝ`. A square class over `K` satisfies the local condition at `ℝ` exactly when its
-restriction has square norm and is positive at `e`. -/
+/-- *The local condition of explicit $`2`-descent at a real place.* Let {lean}`W` be a curve over a
+field {lean}`K` with an embedding $`K \to \mathbb{R}`, and {lean}`e` the smallest real root of the
+cubic of the base change {lean}`W⁄ℝ`. A square class over {lean}`K` satisfies the local condition at
+$`\mathbb{R}` exactly when its restriction has square norm and is positive at {lean}`e`. -/
 theorem mem_localCondition_real_iff {K : Type*} [Field K] [Algebra K ℝ] (W : Affine K)
     [W.IsElliptic] [W.IsCharNeTwoNF] {e : ℝ} (he : (W⁄ℝ).toAffine.f.eval e = 0)
     (hmin : ∀ x, (W⁄ℝ).toAffine.f.eval x = 0 → e ≤ x) (m : W.M) :

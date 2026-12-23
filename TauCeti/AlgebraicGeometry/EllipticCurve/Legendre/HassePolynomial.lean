@@ -10,23 +10,25 @@ import Mathlib.Data.Nat.Choose.Vandermonde
 import Mathlib.Data.Nat.Choose.Dvd
 public import Mathlib.FieldTheory.IsAlgClosed.Basic
 
+set_option doc.verso true
+
 /-!
 # The Legendre Hasse polynomial
 
-The polynomial `Hₘ(T) = ∑ᵢ (m.choose i)² Tⁱ` computes, up to the sign `(-1)^m`, the
-coefficient of `X^(2*m)` in `(X * (X - 1) * (X - T))^m`. For an odd prime `p` and
-`m = (p - 1) / 2`, this is the coefficient used in the Hasse criterion for the Legendre
-curve `y² = x(x - 1)(x - T)`.
+The polynomial $`H_m(T) = \sum_i \binom{m}{i}^2 T^i` computes, up to the sign $`(-1)^m`, the
+coefficient of $`X^{2\cdot m}` in $`(X \cdot (X - 1) \cdot (X - T))^m`. For an odd prime $`p` and
+$`m = (p - 1) / 2`, this is the coefficient used in the Hasse criterion for the Legendre
+curve $`y^2 = x(x - 1)(x - T)`.
 
-We prove the coefficient formula over any commutative ring. For an odd prime `p` and
-`m = (p - 1) / 2`, the polynomial has degree `m`, takes nonzero values at `0` and `1`
-in characteristic `p`, and has a root over an algebraically closed field of characteristic `p`.
+We prove the coefficient formula over any commutative ring. For an odd prime $`p` and
+$`m = (p - 1) / 2`, the polynomial has degree $`m`, takes nonzero values at $`0` and $`1`
+in characteristic $`p`, and has a root over an algebraically closed field of characteristic $`p`.
 Thus its roots are admissible Legendre parameters.
 These results concern the polynomial; they do not identify its roots with supersingular curves.
 
 ## References
 
-* J. Silverman, *The Arithmetic of Elliptic Curves*, V.4.1, for the Legendre Hasse polynomial.
+* J. Silverman, _The Arithmetic of Elliptic Curves_, V.4.1, for the Legendre Hasse polynomial.
 -/
 
 public section
@@ -36,7 +38,7 @@ open Polynomial Finset
 namespace TauCeti
 
 /-- The binomial-square polynomial used for the Legendre Hasse invariant. In odd
-characteristic `p`, take `m = (p - 1) / 2`. -/
+characteristic $`p`, take $`m = (p - 1) / 2`. -/
 noncomputable def legendreHassePolynomial (R : Type*) [CommSemiring R] (m : ℕ) : R[X] :=
   ∑ i ∈ range (m + 1), monomial i ((m.choose i : R) ^ 2)
 
@@ -50,7 +52,7 @@ theorem legendreHassePolynomial_zero : legendreHassePolynomial R 0 = 1 := by
   simp [legendreHassePolynomial]
 
 /-- Every coefficient is the square of the corresponding binomial coefficient,
-including the vanishing coefficients above degree `m`. -/
+including the vanishing coefficients above degree {lean}`m`. -/
 @[simp]
 theorem coeff_legendreHassePolynomial (m i : ℕ) :
     (legendreHassePolynomial R m).coeff i = (m.choose i : R) ^ 2 := by
@@ -81,7 +83,7 @@ theorem eval_zero_legendreHassePolynomial (m : ℕ) :
   rw [← coeff_zero_eq_eval_zero, coeff_legendreHassePolynomial]
   simp
 
-/-- The value at one is the central binomial coefficient `(2 * m).choose m`. -/
+/-- The value at one is the central binomial coefficient {lean}`(2 * m).choose m`. -/
 @[simp]
 theorem eval_one_legendreHassePolynomial (m : ℕ) :
     (legendreHassePolynomial R m).eval 1 = ((2 * m).choose m : R) := by
@@ -90,7 +92,7 @@ theorem eval_one_legendreHassePolynomial (m : ℕ) :
   simpa only [Nat.cast_sum, Nat.cast_pow] using
     congrArg (fun n : ℕ ↦ (n : R)) (Nat.sum_range_choose_sq m)
 
-/-- No coefficient above degree `m` is nonzero. -/
+/-- No coefficient above degree {lean}`m` is nonzero. -/
 theorem natDegree_legendreHassePolynomial_le (m : ℕ) :
     (legendreHassePolynomial R m).natDegree ≤ m := by
   apply natDegree_le_iff_coeff_eq_zero.mpr
@@ -99,7 +101,7 @@ theorem natDegree_legendreHassePolynomial_le (m : ℕ) :
 
 variable [Nontrivial R]
 
-/-- The Hasse polynomial has degree exactly `m`, in every characteristic. -/
+/-- The Hasse polynomial has degree exactly {lean}`m`, in every characteristic. -/
 @[simp]
 theorem natDegree_legendreHassePolynomial (m : ℕ) :
     (legendreHassePolynomial R m).natDegree = m := by
@@ -118,9 +120,9 @@ section CommRing
 
 variable {R : Type*} [CommRing R]
 
-/-- The coefficient of `X^(2*m)` in `(X * (X - 1) * (X - C t))^m` is `(-1)^m` times
-the Hasse polynomial evaluated at `t`. For an odd prime `p` and `m = (p - 1) / 2`,
-this is the coefficient of `X^(p - 1)` used in the Hasse criterion. -/
+/-- The coefficient of $`X^{2\cdot m}` in {lean}`(X * (X - 1) * (X - C t))^m` is $`(-1)^m` times
+the Hasse polynomial evaluated at {lean}`t`. For an odd prime $`p` and $`m = (p - 1) / 2`,
+this is the coefficient of $`X^{p - 1}` used in the Hasse criterion. -/
 theorem coeff_legendre_cubic_pow (m : ℕ) (t : R) :
     ((X * (X - 1) * (X - C t) : R[X]) ^ m).coeff (2 * m) =
       (-1 : R) ^ m * (legendreHassePolynomial R m).eval t := by
@@ -170,7 +172,7 @@ theorem ne_zero_and_ne_one_of_eval_legendreHassePolynomial_eq_zero
 variable {K : Type*} [Field K] [CharP K p]
 
 /-- Over an algebraically closed field of odd prime characteristic, the Legendre Hasse
-polynomial has a root away from the singular parameters `0` and `1`. -/
+polynomial has a root away from the singular parameters $`0` and $`1`. -/
 theorem exists_root_legendreHassePolynomial_ne_zero_ne_one [IsAlgClosed K] (hp : p ≠ 2) :
     ∃ t : K, (legendreHassePolynomial K ((p - 1) / 2)).eval t = 0 ∧ t ≠ 0 ∧ t ≠ 1 := by
   have hm : 0 < (p - 1) / 2 := by

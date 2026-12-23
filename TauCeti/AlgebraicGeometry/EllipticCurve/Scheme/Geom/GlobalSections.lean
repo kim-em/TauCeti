@@ -9,37 +9,42 @@ public import TauCeti.AlgebraicGeometry.EllipticCurve.Scheme.Geom.Basic
 public import TauCeti.AlgebraicGeometry.EllipticCurve.Scheme.GlobalSections
 import Mathlib.AlgebraicGeometry.PullbackCarrier
 import TauCeti.AlgebraicGeometry.Morphisms.Flat.StructureSheaf
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The structure sheaf of an elliptic curve pushes forward to the structure sheaf of the base
 
-Let `E` be an elliptic curve over a scheme `S`, with structure morphism `π : E ⟶ S`. This file
-shows that the unit `𝒪_S ⟶ π_* 𝒪_E` is an isomorphism: for every open `U` of `S`, the functions on
-`π⁻¹(U)` are exactly the functions on `U`
-(`TauCeti.AlgebraicGeometry.EllipticCurveGeom.isIso_structureMap_app`). Since the base change of
-an elliptic curve along any morphism `T ⟶ S` is again an elliptic curve, the same holds for
-`π_T : E_T ⟶ T`, for every `T`.
+Let $`E` be an elliptic curve over a scheme $`S`, with structure morphism
+$`\pi : E \longrightarrow S`. This file shows that the unit
+$`\mathcal{O}_S \longrightarrow \pi_* \mathcal{O}_E` is an isomorphism: for every open $`U` of $`S`,
+the functions on $`\pi^{-1}(U)` are exactly the functions on $`U`
+({forward}`TauCeti.AlgebraicGeometry.EllipticCurveGeom.isIso_structureMap_app`). Since the base
+change of an elliptic curve along any morphism $`T \longrightarrow S` is again an elliptic curve,
+the same holds for $`\pi_T : E_T \longrightarrow T`, for every $`T`.
 
-Over the base of a pointed Weierstrass chart, `π` is the projective Weierstrass model of an
+Over the base of a pointed Weierstrass chart, $`\pi` is the projective Weierstrass model of an
 elliptic curve over a ring, whose global functions are the constants
-(`WeierstrassCurve.isIso_appTop_projModelOver`); this gives the statement over the image of the
-base of a chart (`TauCeti.AlgebraicGeometry.PointedWeierstrassChart.isIso_app_opensRange`). The
-images of the restrictions of the charts of an atlas to the affine opens of their bases form a
-basis of the topology of `S`, and a morphism of sheaves which is an isomorphism on a basis is an
-isomorphism.
+({name}`WeierstrassCurve.isIso_appTop_projModelOver`); this gives the statement over the image of
+the base of a chart
+({forward}`TauCeti.AlgebraicGeometry.PointedWeierstrassChart.isIso_app_opensRange`). The images of
+the restrictions of the charts of an atlas to the affine opens of their bases form a basis of the
+topology of $`S`, and a morphism of sheaves which is an isomorphism on a basis is an isomorphism.
 
 ## Main results
 
-* `TauCeti.AlgebraicGeometry.PointedWeierstrassChart.isIso_app_opensRange`: over the image of the
-  base of a pointed Weierstrass chart of `π`, the functions on the preimage under `π` are the
-  functions on the base.
-* `TauCeti.AlgebraicGeometry.EllipticCurveGeom.isIso_structureMap_app`: for an elliptic curve
-  `π : E ⟶ S` and every open `U` of `S`, `π` induces an isomorphism `Γ(S, U) ≅ Γ(E, π⁻¹(U))`.
+* {forward}`TauCeti.AlgebraicGeometry.PointedWeierstrassChart.isIso_app_opensRange`: over the image
+  of the base of a pointed Weierstrass chart of $`\pi`, the functions on the preimage under $`\pi`
+  are the functions on the base.
+* {forward}`TauCeti.AlgebraicGeometry.EllipticCurveGeom.isIso_structureMap_app`: for an elliptic
+  curve $`\pi : E \longrightarrow S` and every open $`U` of $`S`, $`\pi` induces an isomorphism
+  $`\Gamma(S, U) \cong \Gamma(E, \pi^{-1}(U))`.
 
 ## References
 
-* N. M. Katz and B. Mazur, *Arithmetic Moduli of Elliptic Curves*, 2.1.
-* P. Deligne and M. Rapoport, *Les schémas de modules de courbes elliptiques*, II.1.
+* N. M. Katz and B. Mazur, _Arithmetic Moduli of Elliptic Curves_, 2.1.
+* P. Deligne and M. Rapoport, _Les schémas de modules de courbes elliptiques_, II.1.
 -/
 
 public section
@@ -54,8 +59,8 @@ namespace PointedWeierstrassChart
 
 variable {S X : Scheme.{u}} {π : X ⟶ S} {zero : S ⟶ X}
 
-/-- Over the base of a pointed Weierstrass chart `c`, the restriction of `π` has only constant
-global functions: it is the projective model of the equation of `c`. -/
+/-- Over the base of a pointed Weierstrass chart {lean}`c`, the restriction of {lean}`π` has only
+constant global functions: it is the projective model of the equation of {lean}`c`. -/
 instance isIso_appTop_toBase (c : PointedWeierstrassChart π zero) : IsIso c.toBase.appTop := by
   have h := congrArg Scheme.Hom.appTop c.modelIso_over
   rw [Scheme.Hom.comp_appTop, Scheme.Hom.comp_appTop] at h
@@ -64,8 +69,9 @@ instance isIso_appTop_toBase (c : PointedWeierstrassChart π zero) : IsIso c.toB
   have : IsIso (c.baseIso.hom.appTop ≫ c.toBase.appTop) := h ▸ inferInstance
   exact IsIso.of_isIso_comp_left c.baseIso.hom.appTop c.toBase.appTop
 
-/-- Over the image `U` of the base of a pointed Weierstrass chart of `π`, the functions on `π⁻¹(U)`
-are the functions on `U`: `π` induces an isomorphism `Γ(S, U) ≅ Γ(X, π⁻¹(U))`. -/
+/-- Over the image $`U` of the base of a pointed Weierstrass chart of {lean}`π`, the functions on
+$`\pi^{-1}(U)` are the functions on $`U`: {lean}`π` induces an isomorphism
+$`\Gamma(S, U) \cong \Gamma(X, \pi^{-1}(U))`. -/
 theorem isIso_app_opensRange (c : PointedWeierstrassChart π zero) :
     IsIso (π.app c.baseMap.opensRange) := by
   have : IsOpenImmersion c.toTotal :=
@@ -98,10 +104,11 @@ namespace EllipticCurveGeom
 
 variable {S : Scheme.{u}} (E : EllipticCurveGeom S)
 
-/-- **The unit `𝒪_S ⟶ π_* 𝒪_E` of an elliptic curve is an isomorphism.** For an elliptic curve
-`π : E ⟶ S` and every open `U` of `S`, `π` induces an isomorphism `Γ(S, U) ≅ Γ(E, π⁻¹(U))`: the
-functions on `π⁻¹(U)` are the functions on `U`. Applied to the base change `E.baseChange f`, this
-gives the same statement after any base change `f : T ⟶ S`. -/
+/-- *The unit $`\mathcal{O}_S \longrightarrow \pi_* \mathcal{O}_E` of an elliptic curve is an
+isomorphism.* For an elliptic curve $`\pi : E \longrightarrow S` and every open {lean}`U` of
+{lean}`S`, $`\pi` induces an isomorphism $`\Gamma(S, U) \cong \Gamma(E, \pi^{-1}(U))`: the functions
+on $`\pi^{-1}(U)` are the functions on {lean}`U`. Applied to the base change $`E_T` of {lean}`E`
+along $`f`, this gives the same statement after any base change $`f : T \longrightarrow S`. -/
 instance isIso_structureMap_app (U : S.Opens) : IsIso (E.structureMap.app U) := by
   obtain ⟨A⟩ := E.localModel
   -- the images of the restrictions of the charts to affine opens of their bases

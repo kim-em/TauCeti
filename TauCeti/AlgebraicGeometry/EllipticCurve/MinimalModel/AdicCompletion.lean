@@ -11,48 +11,55 @@ public import TauCeti.AlgebraicGeometry.EllipticCurve.MinimalModel.Valuation
 import TauCeti.AlgebraicGeometry.EllipticCurve.TateAlgorithm.Additive
 import TauCeti.RingTheory.DedekindDomain.AdicCompletionExtension
 import TauCeti.RingTheory.DedekindDomain.AdicValuation.Localization
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Minimal equations under adic completion
 
-Let `O` be a Dedekind domain with fraction field `K`, and let `v` be a height-one prime of `O`.
-A Weierstrass equation `W` over `K` has two natural local notions of integrality and minimality at
-`v`: over the localization `Oᵥ = Localization.AtPrime v.asIdeal` inside `K`, and after base change
-to the completion `K_v` over its ring of integers `O_v = v.adicCompletionIntegers K` (or over
-`𝒪[K_v]`).
+Let $`O` be a Dedekind domain with fraction field $`K`, and let $`v` be a height-one prime of $`O`.
+A Weierstrass equation $`W` over $`K` has two natural local notions of integrality and minimality at
+$`v`: over the localization $`O_{(v)}` of $`O` at $`v` ({name}`Localization.AtPrime` of
+{name}`IsDedekindDomain.HeightOneSpectrum.asIdeal`) inside $`K`, and after base change to the
+completion $`K_v` over its ring of integers $`O_v`, the ring
+{name}`IsDedekindDomain.HeightOneSpectrum.adicCompletionIntegers` of $`v` over $`K` (or over
+$`\mathcal{O}[K_v]`).
 
 This file proves that both notions agree, without any residue-characteristic, perfectness, or
 ellipticity hypothesis:
 
-* Integrality agrees coefficient by coefficient because `Valued.v` on `K_v` restricts to
-  `v.valuation K` on `K`.
+* Integrality agrees coefficient by coefficient because {name}`Valued.v` on $`K_v` restricts to
+  {name}`IsDedekindDomain.HeightOneSpectrum.valuation` (of $`v`) on $`K`.
 * Minimality agrees by Step 11 of Tate's algorithm
-  (`WeierstrassCurve.isMinimal_baseChange_iff_forall_not_pow_dvd_a₁_a₂_a₃_a₄_a₆`): the canonical
-  map `Oᵥ → O_v` carries a uniformizer to a uniformizer, reflects divisibility by its powers, and
-  has dense image modulo `𝔪_v ^ 6`, so an obstruction to minimality over `O_v` can be approximated
-  by one over `Oᵥ`. An equation with vanishing discriminant is minimal exactly when it is
-  integral, on either side.
+  ({name}`WeierstrassCurve.isMinimal_baseChange_iff_forall_not_pow_dvd_a₁_a₂_a₃_a₄_a₆`): the
+  canonical map $`O_v \to O_v` carries a uniformizer to a uniformizer, reflects divisibility by its
+  powers, and has dense image modulo $`\mathfrak{m}_v^6`, so an obstruction to minimality over
+  $`O_v` can be approximated by one over $`O_v`. An equation with vanishing discriminant is minimal
+  exactly when it is integral, on either side.
 
-Consequently, globally minimal equations over `O` remain minimal at every adic completion, and the
+Consequently, globally minimal equations over $`O` remain minimal at every adic completion, and the
 local minimal discriminant valuation is unchanged by completion.
 
 ## Main results
 
-* `WeierstrassCurve.isIntegral_adicCompletionIntegers_baseChange_iff`: `W.baseChange K_v` is
-  integral over `O_v` if and only if `W` is integral over `Oᵥ`.
-* `WeierstrassCurve.isMinimal_adicCompletionIntegers_baseChange_iff`: `W.baseChange K_v` is
-  minimal over `O_v` if and only if `W` is minimal over `Oᵥ`.
-* `WeierstrassCurve.isMinimal_adicCompletion_baseChange_iff`: minimality at `𝒪[K_v]` agrees with
-  minimality at `Oᵥ`.
-* `WeierstrassCurve.IsGlobalMinimal.isMinimal_adicCompletionIntegers` and
-  `WeierstrassCurve.IsGlobalMinimal.isMinimal_adicCompletion`: a globally minimal equation over `O`
-  remains minimal over `O_v` and `𝒪[K_v]`.
-* `WeierstrassCurve.localMinimalDiscriminantValuation_baseChange_adicCompletion`: completion
-  preserves the local minimal discriminant valuation.
+* {forward}`WeierstrassCurve.isIntegral_adicCompletionIntegers_baseChange_iff`: the base change
+  {name}`WeierstrassCurve.baseChange` of $`W` to $`K_v` is integral over $`O_v` if and only if $`W`
+  is integral over $`O_v`.
+* {forward}`WeierstrassCurve.isMinimal_adicCompletionIntegers_baseChange_iff`: the base change
+  {name}`WeierstrassCurve.baseChange` of $`W` to $`K_v` is minimal over $`O_v` if and only if $`W`
+  is minimal over $`O_v`.
+* {forward}`WeierstrassCurve.isMinimal_adicCompletion_baseChange_iff`: minimality at
+  $`\mathcal{O}[K_v]` agrees with minimality at $`O_v`.
+* {forward}`WeierstrassCurve.IsGlobalMinimal.isMinimal_adicCompletionIntegers` and
+  {forward}`WeierstrassCurve.IsGlobalMinimal.isMinimal_adicCompletion`: a globally minimal equation
+  over $`O` remains minimal over $`O_v` and $`\mathcal{O}[K_v]`.
+* {forward}`WeierstrassCurve.localMinimalDiscriminantValuation_baseChange_adicCompletion`:
+  completion preserves the local minimal discriminant valuation.
 
 ## References
 
-* [J. Silverman, *The Arithmetic of Elliptic Curves*][silverman2009], VII.1, VII.2, VIII.8.
+* {cite "silverman2009"}[J. Silverman, _The Arithmetic of Elliptic Curves_], VII.1, VII.2, VIII.8.
 -/
 
 public section
@@ -65,8 +72,8 @@ variable {O : Type*} [CommRing O] [IsDedekindDomain O]
   {K : Type*} [Field K] [Algebra O K] [IsFractionRing O K]
   (v : HeightOneSpectrum O)
 
-/-- A Weierstrass equation over `K` becomes integral over `O_v` after base change to `K_v` if and
-only if it is integral over the localization `Oᵥ`. -/
+/-- A Weierstrass equation over {lean}`K` becomes integral over $`O_v` after base change to $`K_v`
+if and only if it is integral over the localization $`O_v`. -/
 @[simp]
 theorem isIntegral_adicCompletionIntegers_baseChange_iff (W : WeierstrassCurve K) :
     IsIntegral (v.adicCompletionIntegers K) (W.baseChange (v.adicCompletion K)) ↔
@@ -89,7 +96,7 @@ theorem isIntegral_adicCompletionIntegers_baseChange_iff (W : WeierstrassCurve K
       (R := Localization.AtPrime v.asIdeal) (S := v.adicCompletionIntegers K)
       v.algebraMap_comp_localizationToCompletionIntegers W
 
-/-- An equation over `K` integral at `Oᵥ` becomes integral over `O_v` upon completion. -/
+/-- An equation over {lean}`K` integral at $`O_v` becomes integral over $`O_v` upon completion. -/
 instance isIntegral_adicCompletionIntegers_baseChange (W : WeierstrassCurve K)
     [IsIntegral (Localization.AtPrime v.asIdeal) W] :
     IsIntegral (v.adicCompletionIntegers K) (W.baseChange (v.adicCompletion K)) :=
@@ -179,9 +186,9 @@ private theorem isMinimal_iff_isIntegral_of_Δ_eq_zero {S L : Type*} [CommRing S
     mul_zero, map_zero]
   exact zero_le
 
-/-- **Minimality is preserved and reflected by adic completion**: a Weierstrass equation `W` over
-`K` becomes minimal over `O_v` upon base change to `K_v` if and only if `W` is minimal over the
-localization `Oᵥ`. -/
+/-- *Minimality is preserved and reflected by adic completion*: a Weierstrass equation {lean}`W`
+over {lean}`K` becomes minimal over $`O_v` upon base change to $`K_v` if and only if {lean}`W` is
+minimal over the localization $`O_v`. -/
 @[simp]
 theorem isMinimal_adicCompletionIntegers_baseChange_iff (W : WeierstrassCurve K) :
     IsMinimal (v.adicCompletionIntegers K) (W.baseChange (v.adicCompletion K)) ↔
@@ -225,34 +232,36 @@ theorem isMinimal_adicCompletionIntegers_baseChange_iff (W : WeierstrassCurve K)
   · refine ⟨fun h ↦ False.elim (hint ?_), fun h ↦ False.elim (hint inferInstance)⟩
     exact (isIntegral_adicCompletionIntegers_baseChange_iff v W).mp inferInstance
 
-/-- An equation over `K` minimal at `Oᵥ` becomes minimal over `O_v` upon completion. -/
+/-- An equation over {lean}`K` minimal at $`O_v` becomes minimal over $`O_v` upon completion. -/
 instance isMinimal_adicCompletionIntegers_baseChange (W : WeierstrassCurve K)
     [IsMinimal (Localization.AtPrime v.asIdeal) W] :
     IsMinimal (v.adicCompletionIntegers K) (W.baseChange (v.adicCompletion K)) :=
   (isMinimal_adicCompletionIntegers_baseChange_iff v W).mpr inferInstance
 
-/-- Minimality of `W.baseChange K_v` at the valuative ring of integers `𝒪[K_v]` agrees with
-minimality of `W` at `Oᵥ`. -/
+/-- Minimality of {lean}`W.baseChange (v.adicCompletion K)` at the valuative ring of integers
+$`\mathcal{O}[K_v]` agrees with minimality of {lean}`W` at $`O_v`. -/
 theorem isMinimal_adicCompletion_baseChange_iff (W : WeierstrassCurve K) :
     (W.baseChange (v.adicCompletion K)).IsMinimal 𝒪[v.adicCompletion K] ↔
       IsMinimal (Localization.AtPrime v.asIdeal) W :=
   (isMinimal_adicCompletion_iff (W.baseChange (v.adicCompletion K))).trans
     (isMinimal_adicCompletionIntegers_baseChange_iff v W)
 
-/-- An equation minimal at `Oᵥ` becomes minimal at `𝒪[K_v]`. -/
+/-- An equation minimal at $`O_v` becomes minimal at $`\mathcal{O}[K_v]`. -/
 instance isMinimal_adicCompletion_baseChange (W : WeierstrassCurve K)
     [IsMinimal (Localization.AtPrime v.asIdeal) W] :
     (W.baseChange (v.adicCompletion K)).IsMinimal 𝒪[v.adicCompletion K] :=
   (isMinimal_adicCompletion_baseChange_iff v W).mpr inferInstance
 
-/-- A globally minimal equation over `O` is minimal over `O_v` at every height-one prime `v`. -/
+/-- A globally minimal equation over {lean}`O` is minimal over $`O_v` at every height-one prime
+{lean}`v`. -/
 theorem IsGlobalMinimal.isMinimal_adicCompletionIntegers {W : WeierstrassCurve K} [W.IsElliptic]
     (h : IsGlobalMinimal O W) (v : HeightOneSpectrum O) :
     IsMinimal (v.adicCompletionIntegers K) (W.baseChange (v.adicCompletion K)) := by
   have := h.isMinimal v
   infer_instance
 
-/-- A globally minimal equation over `O` is minimal over `𝒪[K_v]` at every height-one prime `v`. -/
+/-- A globally minimal equation over {lean}`O` is minimal over $`\mathcal{O}[K_v]` at every
+height-one prime {lean}`v`. -/
 theorem IsGlobalMinimal.isMinimal_adicCompletion {W : WeierstrassCurve K} [W.IsElliptic]
     (h : IsGlobalMinimal O W) (v : HeightOneSpectrum O) :
     (W.baseChange (v.adicCompletion K)).IsMinimal 𝒪[v.adicCompletion K] := by

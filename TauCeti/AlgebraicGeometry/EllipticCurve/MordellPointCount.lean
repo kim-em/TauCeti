@@ -10,29 +10,33 @@ public import TauCeti.AlgebraicGeometry.EllipticCurve.Isogeny.Frobenius.Supersin
 
 import TauCeti.Algebra.GroupWithZero.Units.Finite
 import TauCeti.Algebra.Ring.Card
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# Point counts for `y² = x³ + D`
+# Point counts for $`y^2 = x^3 + D`
 
-Over a finite field of cardinality `q ≡ 2 (mod 3)`, cubing is a bijection.
-Each `y` coordinate determines one affine point. The projective model has one additional point
-at infinity. When `D` and `2` are nonzero, the model is elliptic and its zero trace gives
-supersingularity. Over `𝔽_p` with `p ≡ 2 (mod 3)` and `p > 3`, this gives a supersingular
-elliptic curve with `j = 0`.
+Over a finite field of cardinality $`q \equiv 2 (\operatorname{mod}(3))`, cubing is a bijection.
+Each $`y` coordinate determines one affine point. The projective model has one additional point at
+infinity. When $`D` and $`2` are nonzero, the model is elliptic and its zero trace gives
+supersingularity. Over $`\mathbb{F}_p` with $`p \equiv 2 (\operatorname{mod}(3))` and $`p > 3`, this
+gives a supersingular elliptic curve with $`j = 0`.
 
 ## Main results
 
-* `WeierstrassCurve.card_equation_shortCurve_zero_eq_card_of_card_mod_three_eq_two`: the affine
-  count is `q`.
-* `WeierstrassCurve.pointCount_shortCurve_zero_eq_card_add_one_of_card_mod_three_eq_two`: the
-  projective count is `q + 1`.
-* `WeierstrassCurve.frobeniusTrace_shortCurve_zero_eq_zero_of_card_mod_three_eq_two`: the trace
-  is zero.
-* `WeierstrassCurve.isSupersingular_shortCurve_zero_of_card_mod_three_eq_two`: supersingularity.
+* {forward}`WeierstrassCurve.card_equation_shortCurve_zero_eq_card_of_card_mod_three_eq_two`: the
+  affine count is $`q`.
+* {forward}`WeierstrassCurve.pointCount_shortCurve_zero_eq_card_add_one_of_card_mod_three_eq_two`:
+  the projective count is $`q + 1`.
+* {forward}`WeierstrassCurve.frobeniusTrace_shortCurve_zero_eq_zero_of_card_mod_three_eq_two`: the
+  trace is zero.
+* {forward}`WeierstrassCurve.isSupersingular_shortCurve_zero_of_card_mod_three_eq_two`:
+  supersingularity.
 
 ## References
 
-* J. Silverman, *The Arithmetic of Elliptic Curves*, V.4.1(a), for the trace criterion.
+* J. Silverman, _The Arithmetic of Elliptic Curves_, V.4.1(a), for the trace criterion.
 -/
 
 public section
@@ -41,7 +45,8 @@ namespace WeierstrassCurve
 
 variable {F : Type*} [Field F]
 
-/-- Over a field of cardinality two modulo three, `y² = x³ + D` has `Nat.card F` affine points. -/
+/-- Over a field of cardinality two modulo three, $`y^2 = x^3 + D` has {lean}`Nat.card F` affine
+points. -/
 theorem card_equation_shortCurve_zero_eq_card_of_card_mod_three_eq_two (D : F)
     (hq : Nat.card F % 3 = 2) :
     Nat.card {pt : F × F // (shortCurve 0 D).toAffine.Equation pt.fst pt.snd} =
@@ -66,22 +71,24 @@ theorem card_equation_shortCurve_zero_eq_card_of_card_mod_three_eq_two (D : F)
     refine ⟨⟨(x, y), (heq x y).mpr ?_⟩, rfl⟩
     rw [hx', sub_add_cancel]
 
-/-- Over a field of cardinality `q ≡ 2 (mod 3)`, `y² = x³ + D` has `q + 1` projective points. -/
+/-- Over a field of cardinality $`q \equiv 2 (\operatorname{mod}(3))`, $`y^2 = x^3 + D` has $`q + 1`
+projective points. -/
 theorem pointCount_shortCurve_zero_eq_card_add_one_of_card_mod_three_eq_two (D : F)
     (hq : Nat.card F % 3 = 2) :
     (shortCurve 0 D).pointCount = Nat.card F + 1 := by
   rw [pointCount_def, card_equation_shortCurve_zero_eq_card_of_card_mod_three_eq_two D hq]
 
-/-- Over a field of size `q ≡ 2 (mod 3)`, `y² = x³ + D` has Frobenius trace zero. -/
+/-- Over a field of size $`q \equiv 2 (\operatorname{mod}(3))`, $`y^2 = x^3 + D` has Frobenius trace
+zero. -/
 theorem frobeniusTrace_shortCurve_zero_eq_zero_of_card_mod_three_eq_two [Finite F] (D : F)
     (hq : Nat.card F % 3 = 2) :
     (shortCurve 0 D).frobeniusTrace = 0 := by
   rw [frobeniusTrace_def, pointCount_shortCurve_zero_eq_card_add_one_of_card_mod_three_eq_two D hq,
     Nat.cast_add_one, sub_self]
 
-/-- If the field cardinality is two modulo three and `D` and `2` are nonzero, then `y² = x³ + D`
-is supersingular. It has no nonzero point killed by the characteristic over an algebraic
-closure. -/
+/-- If the field cardinality is two modulo three and {lean}`D` and $`2` are nonzero, then
+$`y^2 = x^3 + D` is supersingular. It has no nonzero point killed by the characteristic over an
+algebraic closure. -/
 theorem isSupersingular_shortCurve_zero_of_card_mod_three_eq_two (D : F) (hD : D ≠ 0)
     (h₂ : (2 : F) ≠ 0) (hq : Nat.card F % 3 = 2) (p : ℕ) [ExpChar F p] :
     (shortCurve 0 D).IsSupersingular p := by

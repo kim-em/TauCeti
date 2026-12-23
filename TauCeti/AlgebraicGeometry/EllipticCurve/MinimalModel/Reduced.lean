@@ -11,88 +11,93 @@ public import TauCeti.AlgebraicGeometry.EllipticCurve.MinimalModel.DiscriminantI
 import TauCeti.AlgebraicGeometry.EllipticCurve.MinimalModel.GlobalExistence
 import TauCeti.AlgebraicGeometry.EllipticCurve.VariableChange.Basic
 import Mathlib.Data.Int.Associated
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# The reduced minimal equation of an elliptic curve over `ℚ`
+# The reduced minimal equation of an elliptic curve over $`\mathbb{Q}`
 
-Every elliptic curve `E` over `ℚ` has a Weierstrass equation that is minimal at every prime
-(`WeierstrassCurve.exists_isGlobalMinimal_smul`, `ℤ` being a principal ideal domain). Such an
-equation is not unique: the changes of variables between globally minimal equations are exactly
-those defined over `ℤ` (`WeierstrassCurve.IsGlobalMinimal.exists_baseChange_eq_of_smul_eq`), with
-`u = ±1` and `r, s, t ∈ ℤ`. Using that freedom to reduce `a₁` modulo `2`, then `a₂` modulo `3`,
-then `a₃` modulo `2` gives the **reduced minimal equation**, with
+Every elliptic curve $`E` over $`\mathbb{Q}` has a Weierstrass equation that is minimal at every
+prime ({name}`WeierstrassCurve.exists_isGlobalMinimal_smul`, $`\mathbb{Z}` being a principal ideal
+domain). Such an equation is not unique: the changes of variables between globally minimal equations
+are exactly those defined over $`\mathbb{Z}`
+({name}`WeierstrassCurve.IsGlobalMinimal.exists_baseChange_eq_of_smul_eq`), with $`u = \pm1` and
+$`r, s, t \in \mathbb{Z}`. Using that freedom to reduce $`a_1` modulo $`2`, then $`a_2` modulo $`3`,
+then $`a_3` modulo $`2` gives the *reduced minimal equation*, with
 
-`a₁ ∈ {0, 1}`, `a₂ ∈ {-1, 0, 1}`, `a₃ ∈ {0, 1}`.
+$`a_1 \in \{0, 1\}`, $`a_2 \in \{-1, 0, 1\}`, $`a_3 \in \{0, 1\}`.
 
-It is unique: a change of variables over `ℤ` between two reduced equations is the identity or the
-negation automorphism `[-1]`, both of which fix the equation. This is the equation by which tables
-of elliptic curves over `ℚ` (Cremona's tables, the LMFDB) present a curve, so it lets a label name
-an equation rather than an isomorphism class.
+It is unique: a change of variables over $`\mathbb{Z}` between two reduced equations is the identity
+or the negation automorphism $`[-1]`, both of which fix the equation. This is the equation by which
+tables of elliptic curves over $`\mathbb{Q}` (Cremona's tables, the LMFDB) present a curve, so it
+lets a label name an equation rather than an isomorphism class.
 
 The reduced minimal equation is a long Weierstrass equation. It is a different object from the
-minimal-pair short equation `WeierstrassCurve.minimalPairModel`, which need not be minimal at `2`
-and `3`.
+minimal-pair short equation
+{name (scope := "TauCeti.AlgebraicGeometry.EllipticCurve.MinimalPairModel")}`WeierstrassCurve.minimalPairModel`,
+which need not be minimal at $`2` and $`3`.
 
 ## Main definitions
 
-* `WeierstrassCurve.IsReducedMinimal W`: `W` is globally minimal over `ℤ` with `a₁, a₃ ∈ {0, 1}`
-  and `a₂ ∈ {-1, 0, 1}`.
-* `WeierstrassCurve.reducedMinimalModel E`: the reduced minimal equation of `E`.
+* {forward}`WeierstrassCurve.IsReducedMinimal` $`W`: $`W` is globally minimal over $`\mathbb{Z}`
+  with $`a_1, a_3 \in \{0, 1\}` and $`a_2 \in \{-1, 0, 1\}`.
+* {forward}`WeierstrassCurve.reducedMinimalModel` $`E`: the reduced minimal equation of $`E`.
 
 ## Main results
 
-* `WeierstrassCurve.exists_isReducedMinimal_smul`: every elliptic curve over `ℚ` has a reduced
-  minimal equation.
-* `WeierstrassCurve.IsReducedMinimal.eq_of_smul_eq`: two reduced minimal equations related by a
-  change of variables are equal.
-* `WeierstrassCurve.existsUnique_reducedMinimal`: the reduced minimal equation in the
-  variable-change orbit of `E` exists and is unique. The change of variables reaching it is not
-  unique: it may be composed with `[-1]`.
-* `WeierstrassCurve.eq_reducedMinimalModel` and
-  `WeierstrassCurve.VariableChange.reducedMinimalModel_smul`: the reduced minimal model is
-  characterised by being reduced minimal and isomorphic to `E`, so it is invariant under a change
+* {forward}`WeierstrassCurve.exists_isReducedMinimal_smul`: every elliptic curve over $`\mathbb{Q}`
+  has a reduced minimal equation.
+* {forward}`WeierstrassCurve.IsReducedMinimal.eq_of_smul_eq`: two reduced minimal equations related
+  by a change of variables are equal.
+* {forward}`WeierstrassCurve.existsUnique_reducedMinimal`: the reduced minimal equation in the
+  variable-change orbit of $`E` exists and is unique. The change of variables reaching it is not
+  unique: it may be composed with $`[-1]`.
+* {forward}`WeierstrassCurve.eq_reducedMinimalModel` and
+  {forward}`WeierstrassCurve.VariableChange.reducedMinimalModel_smul`: the reduced minimal model is
+  characterised by being reduced minimal and isomorphic to $`E`, so it is invariant under a change
   of variables.
-* `WeierstrassCurve.IsReducedMinimal.reducedMinimalModel_eq` and
-  `WeierstrassCurve.reducedMinimalModel_reducedMinimalModel`: reduced equations are fixed by the
-  construction, so it is idempotent.
-* `WeierstrassCurve.absNorm_minimalDiscriminantIdeal`: the minimal discriminant ideal of `E` over
-  `ℤ` is generated by the discriminant of the reduced minimal model, so its norm `|Δ_min|` is the
-  absolute value of that discriminant.
-* `WeierstrassCurve.minimalDiscriminantIdeal_eq_span_Δ_reducedMinimalModel`: the same statement at
-  the level of ideals.
-* `WeierstrassCurve.abs_Δ_reducedMinimalModel_le` and
-  `WeierstrassCurve.abs_Δ_reducedMinimalModel_eq_iff`: an equation with integer coefficients has
-  discriminant at least `|Δ_min|` in absolute value, with equality exactly when it is globally
-  minimal.
-* `WeierstrassCurve.one_le_abs_u_of_isGlobalMinimal_smul` and
-  `WeierstrassCurve.abs_u_eq_one_iff_isGlobalMinimal`: the same statements for the scaling factor
-  `u` of a change of variables carrying an integral equation to a globally minimal one:
-  `1 ≤ |u|`, with equality exactly when the equation is globally minimal.
-* `WeierstrassCurve.exists_intCast_eq_u_of_isGlobalMinimal_smul`: that scaling factor `u` is an
-  integer.
-* `WeierstrassCurve.abs_u_eq_of_isGlobalMinimal_smul`: two changes of variables from `E` to
-  globally minimal equations have scaling factors of the same absolute value.
+* {forward}`WeierstrassCurve.IsReducedMinimal.reducedMinimalModel_eq` and
+  {forward}`WeierstrassCurve.reducedMinimalModel_reducedMinimalModel`: reduced equations are fixed
+  by the construction, so it is idempotent.
+* {forward}`WeierstrassCurve.absNorm_minimalDiscriminantIdeal`: the minimal discriminant ideal of
+  $`E` over $`\mathbb{Z}` is generated by the discriminant of the reduced minimal model, so its norm
+  $`|\Delta_{\min}|` is the absolute value of that discriminant.
+* {forward}`WeierstrassCurve.minimalDiscriminantIdeal_eq_span_Δ_reducedMinimalModel`: the same
+  statement at the level of ideals.
+* {forward}`WeierstrassCurve.abs_Δ_reducedMinimalModel_le` and
+  {forward}`WeierstrassCurve.abs_Δ_reducedMinimalModel_eq_iff`: an equation with integer
+  coefficients has discriminant at least $`|\Delta_{\min}|` in absolute value, with equality exactly
+  when it is globally minimal.
+* {forward}`WeierstrassCurve.one_le_abs_u_of_isGlobalMinimal_smul` and
+  {forward}`WeierstrassCurve.abs_u_eq_one_iff_isGlobalMinimal`: the same statements for the scaling
+  factor $`u` of a change of variables carrying an integral equation to a globally minimal one:
+  $`1 \le |u|`, with equality exactly when the equation is globally minimal.
+* {forward}`WeierstrassCurve.exists_intCast_eq_u_of_isGlobalMinimal_smul`: that scaling factor $`u`
+  is an integer.
+* {forward}`WeierstrassCurve.abs_u_eq_of_isGlobalMinimal_smul`: two changes of variables from $`E`
+  to globally minimal equations have scaling factors of the same absolute value.
 
 ## References
 
-* [J. Silverman, *The Arithmetic of Elliptic Curves*][silverman2009], VII.1 and VIII.8.
-* J. E. Cremona, *Algorithms for Modular Elliptic Curves*, 2nd ed., Cambridge University Press,
-  1997: the normalisation `a₁, a₃ ∈ {0, 1}`, `a₂ ∈ {-1, 0, 1}` of a minimal equation.
+* {cite "silverman2009"}[J. Silverman, _The Arithmetic of Elliptic Curves_], VII.1 and VIII.8.
+* J. E. Cremona, _Algorithms for Modular Elliptic Curves_, 2nd ed., Cambridge University Press,
+  1997: the normalisation $`a_1, a_3 \in \{0, 1\}`, $`a_2 \in \{-1, 0, 1\}` of a minimal equation.
 -/
 
 public section
 
 namespace WeierstrassCurve
 
-/-- **A reduced minimal Weierstrass equation over `ℚ`**: globally minimal over `ℤ`, with the
-residual freedom of the changes of variables over `ℤ` pinned by `a₁, a₃ ∈ {0, 1}` and
-`a₂ ∈ {-1, 0, 1}`. Every elliptic curve over `ℚ` has exactly one such equation in its
-variable-change orbit (`existsUnique_reducedMinimal`). -/
+/-- *A reduced minimal Weierstrass equation over $`\mathbb{Q}`*: globally minimal over
+$`\mathbb{Z}`, with the residual freedom of the changes of variables over $`\mathbb{Z}` pinned by
+$`a_1, a_3 \in \{0, 1\}` and $`a_2 \in \{-1, 0, 1\}`. Every elliptic curve over $`\mathbb{Q}` has
+exactly one such equation in its variable-change orbit ({forward}`existsUnique_reducedMinimal`). -/
 def IsReducedMinimal (W : WeierstrassCurve ℚ) [W.IsElliptic] : Prop :=
   IsGlobalMinimal ℤ W ∧ (W.a₁ = 0 ∨ W.a₁ = 1) ∧ (W.a₂ = -1 ∨ W.a₂ = 0 ∨ W.a₂ = 1) ∧
     (W.a₃ = 0 ∨ W.a₃ = 1)
 
-/-- Reduced minimality, unfolded. This is the interface to `WeierstrassCurve.IsReducedMinimal`
+/-- Reduced minimality, unfolded. This is the interface to {name}`WeierstrassCurve.IsReducedMinimal`
 outside its defining module. -/
 @[simp]
 theorem isReducedMinimal_iff {W : WeierstrassCurve ℚ} [W.IsElliptic] :
@@ -100,15 +105,15 @@ theorem isReducedMinimal_iff {W : WeierstrassCurve ℚ} [W.IsElliptic] :
       (W.a₂ = -1 ∨ W.a₂ = 0 ∨ W.a₂ = 1) ∧ (W.a₃ = 0 ∨ W.a₃ = 1) :=
   Iff.rfl
 
-/-- A reduced minimal equation is globally minimal over `ℤ`. -/
+/-- A reduced minimal equation is globally minimal over $`\mathbb{Z}`. -/
 theorem IsReducedMinimal.isGlobalMinimal {W : WeierstrassCurve ℚ} [W.IsElliptic]
     (h : IsReducedMinimal W) : IsGlobalMinimal ℤ W :=
   h.1
 
-/-! ### The normalisation over `ℤ` -/
+/-! ### The normalisation over $`\mathbb{Z}` -/
 
-/-- Every equation over `ℤ` is carried to one with `a₁, a₃ ∈ {0, 1}` and
-`a₂ ∈ {-1, 0, 1}` by a change of variables over `ℤ`. -/
+/-- Every equation over $`\mathbb{Z}` is carried to one with $`a_1, a_3 \in \{0, 1\}` and
+$`a_2 \in \{-1, 0, 1\}` by a change of variables over $`\mathbb{Z}`. -/
 theorem exists_variableChange_reduced (W : WeierstrassCurve ℤ) :
     ∃ C : VariableChange ℤ, ((C • W).a₁ = 0 ∨ (C • W).a₁ = 1) ∧
       ((C • W).a₂ = -1 ∨ (C • W).a₂ = 0 ∨ (C • W).a₂ = 1) ∧
@@ -129,8 +134,8 @@ theorem exists_variableChange_reduced (W : WeierstrassCurve ℤ) :
 
 namespace VariableChange
 
-/-- A change of variables over `ℤ` between two equations in reduced form fixes the equation:
-it is the identity when `u = 1`, and the negation automorphism when `u = -1`. -/
+/-- A change of variables over $`\mathbb{Z}` between two equations in reduced form fixes the
+equation: it is the identity when $`u = 1`, and the negation automorphism when $`u = -1`. -/
 theorem smul_eq_self_of_reduced {W : WeierstrassCurve ℤ} (C : VariableChange ℤ)
     (h₁ : W.a₁ = 0 ∨ W.a₁ = 1) (h₂ : W.a₂ = -1 ∨ W.a₂ = 0 ∨ W.a₂ = 1) (h₃ : W.a₃ = 0 ∨ W.a₃ = 1)
     (h₁' : (C • W).a₁ = 0 ∨ (C • W).a₁ = 1)
@@ -167,7 +172,7 @@ end VariableChange
 
 /-! ### Existence and uniqueness -/
 
-/-- **Every elliptic curve over `ℚ` has a reduced minimal equation** in its variable-change
+/-- *Every elliptic curve over $`\mathbb{Q}` has a reduced minimal equation* in its variable-change
 orbit. -/
 theorem exists_isReducedMinimal_smul (E : WeierstrassCurve ℚ) [E.IsElliptic] :
     ∃ C : VariableChange ℚ, IsReducedMinimal (C • E) := by
@@ -184,7 +189,7 @@ theorem exists_isReducedMinimal_smul (E : WeierstrassCurve ℚ) [E.IsElliptic] :
     simp only [baseChange, map_a₁, map_a₂, map_a₃, algebraMap_int_eq, eq_intCast]
     exact ⟨by exact_mod_cast h₁, by exact_mod_cast h₂, by exact_mod_cast h₃⟩
 
-/-- **Two reduced minimal equations related by a change of variables are equal.** This gives
+/-- *Two reduced minimal equations related by a change of variables are equal.* This gives
 uniqueness of the reduced equation in each variable-change orbit. -/
 theorem IsReducedMinimal.eq_of_smul_eq {W₁ W₂ : WeierstrassCurve ℚ} [W₁.IsElliptic]
     [W₂.IsElliptic] (h₁ : IsReducedMinimal W₁) (h₂ : IsReducedMinimal W₂) (C : VariableChange ℚ)
@@ -207,9 +212,9 @@ theorem IsReducedMinimal.eq_of_smul_eq {W₁ W₂ : WeierstrassCurve ℚ} [W₁.
     (by exact_mod_cast a₃) (by exact_mod_cast b₁) (by exact_mod_cast b₂) (by exact_mod_cast b₃)
   rw [← e₁, ← e₂, ← key, this]
 
-/-- **Existence and uniqueness of the reduced minimal equation**: the variable-change orbit of an
-elliptic curve over `ℚ` contains exactly one reduced minimal equation. The equation is unique; the
-change of variables reaching it is not, since it may be composed with `[-1]`. -/
+/-- *Existence and uniqueness of the reduced minimal equation*: the variable-change orbit of an
+elliptic curve over $`\mathbb{Q}` contains exactly one reduced minimal equation. The equation is
+unique; the change of variables reaching it is not, since it may be composed with $`[-1]`. -/
 theorem existsUnique_reducedMinimal (E : WeierstrassCurve ℚ) [E.IsElliptic] :
     ∃! W : { W : WeierstrassCurve ℚ // W.IsElliptic },
       @IsReducedMinimal W.val W.property ∧ ∃ C : VariableChange ℚ, C • E = W.val := by
@@ -220,16 +225,17 @@ theorem existsUnique_reducedMinimal (E : WeierstrassCurve ℚ) [E.IsElliptic] :
 
 /-! ### The reduced minimal model of a curve -/
 
-/-- **The reduced minimal model** of an elliptic curve over `ℚ`: the unique reduced minimal
+/-- *The reduced minimal model* of an elliptic curve over $`\mathbb{Q}`: the unique reduced minimal
 equation in its variable-change orbit. It is characterised by
-`isReducedMinimal_reducedMinimalModel`, `exists_smul_eq_reducedMinimalModel` and
-`eq_reducedMinimalModel`, fixes reduced equations, and depends only on the
-`ℚ`-isomorphism class of `E` (`VariableChange.reducedMinimalModel_smul`). -/
+{forward}`isReducedMinimal_reducedMinimalModel`, {forward}`exists_smul_eq_reducedMinimalModel` and
+{forward}`eq_reducedMinimalModel`, fixes reduced equations, and depends only on the
+$`\mathbb{Q}`-isomorphism class of {lean}`E` ({forward}`VariableChange.reducedMinimalModel_smul`).
+-/
 noncomputable def reducedMinimalModel (E : WeierstrassCurve ℚ) [E.IsElliptic] :
     WeierstrassCurve ℚ :=
   (exists_isReducedMinimal_smul E).choose • E
 
-/-- The reduced minimal model is obtained from `E` by a change of variables. -/
+/-- The reduced minimal model is obtained from {lean}`E` by a change of variables. -/
 theorem exists_smul_eq_reducedMinimalModel (E : WeierstrassCurve ℚ) [E.IsElliptic] :
     ∃ C : VariableChange ℚ, C • E = reducedMinimalModel E :=
   ⟨_, (rfl)⟩
@@ -246,7 +252,8 @@ theorem isReducedMinimal_reducedMinimalModel (E : WeierstrassCurve ℚ) [E.IsEll
     IsReducedMinimal (reducedMinimalModel E) :=
   (exists_isReducedMinimal_smul E).choose_spec
 
-/-- **A reduced minimal equation isomorphic to `E` is the reduced minimal model of `E`.** -/
+/-- *A reduced minimal equation isomorphic to {lean}`E` is the reduced minimal model of {lean}`E`.*
+-/
 theorem eq_reducedMinimalModel {E W : WeierstrassCurve ℚ} [E.IsElliptic] [W.IsElliptic]
     (hW : IsReducedMinimal W) (C : VariableChange ℚ) (hC : C • E = W) :
     W = reducedMinimalModel E := by
@@ -265,8 +272,8 @@ theorem reducedMinimalModel_reducedMinimalModel (E : WeierstrassCurve ℚ) [E.Is
     reducedMinimalModel (reducedMinimalModel E) = reducedMinimalModel E :=
   (isReducedMinimal_reducedMinimalModel E).reducedMinimalModel_eq
 
-/-- **The minimal discriminant ideal over `ℤ` is generated by the discriminant of the reduced
-minimal model.** -/
+/-- *The minimal discriminant ideal over $`\mathbb{Z}` is generated by the discriminant of the
+reduced minimal model.* -/
 theorem minimalDiscriminantIdeal_eq_span_Δ_reducedMinimalModel (E : WeierstrassCurve ℚ)
     [E.IsElliptic] {m : ℤ} (hm : algebraMap ℤ ℚ m = (reducedMinimalModel E).Δ) :
     minimalDiscriminantIdeal ℤ E = Ideal.span {m} := by
@@ -278,9 +285,10 @@ theorem minimalDiscriminantIdeal_eq_span_Δ_reducedMinimalModel (E : Weierstrass
   rw [← h, minimalDiscriminantIdeal_eq_span_of_isGlobalMinimal
     (isReducedMinimal_reducedMinimalModel E).isGlobalMinimal hm]
 
-/-- **The minimal discriminant over `ℤ` is the discriminant of the reduced minimal model**, up to
-sign: the norm of the minimal discriminant ideal of `E` over `ℤ`, which is the absolute value
-`|Δ_min|` of a generator, is `|Δ|` of `reducedMinimalModel E`. -/
+/-- *The minimal discriminant over $`\mathbb{Z}` is the discriminant of the reduced minimal model*,
+up to sign: the norm of the minimal discriminant ideal of {lean}`E` over $`\mathbb{Z}`, which is the
+absolute value $`|\Delta_{\min}|` of a generator, is $`|\Delta|` of {lean}`reducedMinimalModel E`.
+-/
 theorem absNorm_minimalDiscriminantIdeal (E : WeierstrassCurve ℚ) [E.IsElliptic] :
     (Ideal.absNorm (minimalDiscriminantIdeal ℤ E) : ℚ) = |(reducedMinimalModel E).Δ| := by
   have := (isReducedMinimal_reducedMinimalModel E).isGlobalMinimal.isIntegral
@@ -289,8 +297,8 @@ theorem absNorm_minimalDiscriminantIdeal (E : WeierstrassCurve ℚ) [E.IsEllipti
     ← hm]
   simp
 
-/-- Integer discriminants `m` of the reduced minimal model and `d` of an integral equation `E`,
-with `m` generating the minimal discriminant ideal of `E` over `ℤ`. -/
+/-- Integer discriminants $`m` of the reduced minimal model and $`d` of an integral equation
+{lean}`E`, with $`m` generating the minimal discriminant ideal of {lean}`E` over $`\mathbb{Z}`. -/
 private theorem exists_int_Δ_reducedMinimalModel (E : WeierstrassCurve ℚ) [E.IsElliptic]
     [IsIntegral ℤ E] : ∃ m d : ℤ, algebraMap ℤ ℚ m = (reducedMinimalModel E).Δ ∧
       algebraMap ℤ ℚ d = E.Δ ∧ minimalDiscriminantIdeal ℤ E = Ideal.span {m} := by
@@ -299,9 +307,9 @@ private theorem exists_int_Δ_reducedMinimalModel (E : WeierstrassCurve ℚ) [E.
   obtain ⟨d, hd⟩ := Δ_integral_of_isIntegral ℤ E
   exact ⟨m, d, hm, hd, minimalDiscriminantIdeal_eq_span_Δ_reducedMinimalModel E hm⟩
 
-/-- **The minimal discriminant is the smallest among integral equations**: an equation of `E` with
-integer coefficients has discriminant at least `|Δ_min|` in absolute value, `Δ_min` being the
-discriminant of the reduced minimal model. -/
+/-- *The minimal discriminant is the smallest among integral equations*: an equation of {lean}`E`
+with integer coefficients has discriminant at least $`|\Delta_{\min}|` in absolute value,
+$`\Delta_{\min}` being the discriminant of the reduced minimal model. -/
 theorem abs_Δ_reducedMinimalModel_le (E : WeierstrassCurve ℚ) [E.IsElliptic] [IsIntegral ℤ E] :
     |(reducedMinimalModel E).Δ| ≤ |E.Δ| := by
   obtain ⟨m, d, hm, hd, hI⟩ := exists_int_Δ_reducedMinimalModel E
@@ -314,9 +322,9 @@ theorem abs_Δ_reducedMinimalModel_le (E : WeierstrassCurve ℚ) [E.IsElliptic] 
   simp only [algebraMap_int_eq, eq_intCast, ← Int.cast_abs, ← Nat.cast_natAbs, Nat.cast_le]
   exact Int.natAbs_le_of_dvd_ne_zero hdvd hd0
 
-/-- **Among integral equations, the globally minimal ones are those of minimal discriminant**: an
-equation of `E` with integer coefficients is globally minimal exactly when its discriminant is
-`±Δ_min`, `Δ_min` being the discriminant of the reduced minimal model. -/
+/-- *Among integral equations, the globally minimal ones are those of minimal discriminant*: an
+equation of {lean}`E` with integer coefficients is globally minimal exactly when its discriminant is
+$`\pm\Delta_{\min}`, $`\Delta_{\min}` being the discriminant of the reduced minimal model. -/
 theorem abs_Δ_reducedMinimalModel_eq_iff (E : WeierstrassCurve ℚ) [E.IsElliptic]
     [IsIntegral ℤ E] : |(reducedMinimalModel E).Δ| = |E.Δ| ↔ IsGlobalMinimal ℤ E := by
   obtain ⟨m, d, hm, hd, hI⟩ := exists_int_Δ_reducedMinimalModel E
@@ -326,7 +334,7 @@ theorem abs_Δ_reducedMinimalModel_eq_iff (E : WeierstrassCurve ℚ) [E.IsEllipt
 
 namespace VariableChange
 
-/-- **The reduced minimal model is an isomorphism invariant**: it is unchanged by a change of
+/-- *The reduced minimal model is an isomorphism invariant*: it is unchanged by a change of
 variables. -/
 @[simp]
 theorem reducedMinimalModel_smul (C : VariableChange ℚ) (E : WeierstrassCurve ℚ) [E.IsElliptic] :
@@ -337,14 +345,15 @@ theorem reducedMinimalModel_smul (C : VariableChange ℚ) (E : WeierstrassCurve 
 
 end VariableChange
 
-/-- The discriminant of the reduced minimal model of `E` is a positive multiple of that of `E`. -/
+/-- The discriminant of the reduced minimal model of {lean}`E` is a positive multiple of that of
+{lean}`E`. -/
 theorem exists_pos_Δ_reducedMinimalModel_eq_mul (E : WeierstrassCurve ℚ) [E.IsElliptic] :
     ∃ c : ℚ, 0 < c ∧ (reducedMinimalModel E).Δ = c * E.Δ := by
   obtain ⟨D, hD⟩ := exists_smul_eq_reducedMinimalModel E
   exact ⟨_, Even.pow_pos ⟨6, rfl⟩ (Units.ne_zero _), by rw [← hD, variableChange_Δ]⟩
 
-/-- The discriminant of a globally minimal equation `D • E` agrees up to sign with that of the
-reduced minimal model of `E`. -/
+/-- The discriminant of a globally minimal equation $`D \cdot E` agrees up to sign with that of the
+reduced minimal model of {lean}`E`. -/
 private theorem abs_Δ_reducedMinimalModel_eq_of_isGlobalMinimal_smul (E : WeierstrassCurve ℚ)
     [E.IsElliptic] {D : VariableChange ℚ} (hD : IsGlobalMinimal ℤ (D • E)) :
     |(reducedMinimalModel E).Δ| = |(D • E).Δ| := by
@@ -352,9 +361,9 @@ private theorem abs_Δ_reducedMinimalModel_eq_of_isGlobalMinimal_smul (E : Weier
   rw [← VariableChange.reducedMinimalModel_smul D, abs_Δ_reducedMinimalModel_eq_iff]
   exact hD
 
-/-- **An integral equation is scaled up from a global minimal one**: if `E` has integer
-coefficients and `D • E` is globally minimal, then `1 ≤ |u|` for the scaling factor `u` of `D`,
-since `Δ(D • E) = u⁻¹² Δ(E)` and `|Δ_min| ≤ |Δ(E)|`. -/
+/-- *An integral equation is scaled up from a global minimal one*: if {lean}`E` has integer
+coefficients and $`D \cdot E` is globally minimal, then $`1 \le |u|` for the scaling factor $`u` of
+{lean}`D`, since $`\Delta(D \cdot E) = u^{-12} \Delta(E)` and $`|\Delta_{\min}| \le |\Delta(E)|`. -/
 theorem one_le_abs_u_of_isGlobalMinimal_smul (E : WeierstrassCurve ℚ) [E.IsElliptic]
     [IsIntegral ℤ E] {D : VariableChange ℚ} (hD : IsGlobalMinimal ℤ (D • E)) :
     1 ≤ |(D.u : ℚ)| := by
@@ -364,9 +373,10 @@ theorem one_le_abs_u_of_isGlobalMinimal_smul (E : WeierstrassCurve ℚ) [E.IsEll
   simpa [abs_pow, pow_le_one_iff_of_nonneg, one_le_pow_iff_of_nonneg, inv_le_one₀, D.u.ne_zero]
     using hΔ
 
-/-- **An integral equation is scaled up from a global minimal one by an integer**: if `E` has
-integer coefficients and `D • E` is globally minimal, then the scaling factor `u` of `D` is an
-integer, since `u¹² = ±Δ(E) / Δ_min` and the minimal discriminant divides `Δ(E)`. -/
+/-- *An integral equation is scaled up from a global minimal one by an integer*: if {lean}`E` has
+integer coefficients and $`D \cdot E` is globally minimal, then the scaling factor $`u` of {lean}`D`
+is an integer, since $`u^{12} = \pm\Delta(E) / \Delta_{\min}` and the minimal discriminant divides
+$`\Delta(E)`. -/
 theorem exists_intCast_eq_u_of_isGlobalMinimal_smul (E : WeierstrassCurve ℚ) [E.IsElliptic]
     [IsIntegral ℤ E] {D : VariableChange ℚ} (hD : IsGlobalMinimal ℤ (D • E)) :
     ∃ n : ℤ, (n : ℚ) = D.u := by
@@ -392,9 +402,9 @@ theorem exists_intCast_eq_u_of_isGlobalMinimal_smul (E : WeierstrassCurve ℚ) [
   obtain ⟨n, hn⟩ := IsIntegrallyClosed.exists_algebraMap_eq_of_isIntegral_pow (by norm_num) hint
   exact ⟨n, by simpa using hn⟩
 
-/-- **An integral equation is globally minimal exactly when it differs from a global minimal one
-by `u = ±1`**: if `E` has integer coefficients and `D • E` is globally minimal, then `E` is
-globally minimal exactly when `|u| = 1` for the scaling factor `u` of `D`. -/
+/-- *An integral equation is globally minimal exactly when it differs from a global minimal one by
+$`u = \pm1`*: if {lean}`E` has integer coefficients and $`D \cdot E` is globally minimal, then
+{lean}`E` is globally minimal exactly when $`|u| = 1` for the scaling factor $`u` of {lean}`D`. -/
 theorem abs_u_eq_one_iff_isGlobalMinimal (E : WeierstrassCurve ℚ) [E.IsElliptic]
     [IsIntegral ℤ E] {D : VariableChange ℚ} (hD : IsGlobalMinimal ℤ (D • E)) :
     |(D.u : ℚ)| = 1 ↔ IsGlobalMinimal ℤ E := by
@@ -403,9 +413,9 @@ theorem abs_u_eq_one_iff_isGlobalMinimal (E : WeierstrassCurve ℚ) [E.IsEllipti
     mul_eq_right₀ (abs_ne_zero.mpr E.isUnit_Δ.ne_zero)]
   simp [abs_pow, pow_eq_one_iff_of_nonneg]
 
-/-- **Changes of variables to globally minimal equations have the same scaling factor up to sign**:
-if `C • E` and `D • E` are both globally minimal, then `|u(D)| = |u(C)|`, since `D * C⁻¹` carries
-one globally minimal equation to another. -/
+/-- *Changes of variables to globally minimal equations have the same scaling factor up to sign*: if
+$`C \cdot E` and $`D \cdot E` are both globally minimal, then $`|u(D)| = |u(C)|`, since
+$`D \cdot C^{-1}` carries one globally minimal equation to another. -/
 theorem abs_u_eq_of_isGlobalMinimal_smul (E : WeierstrassCurve ℚ) [E.IsElliptic]
     {C D : VariableChange ℚ} (hC : IsGlobalMinimal ℤ (C • E)) (hD : IsGlobalMinimal ℤ (D • E)) :
     |(D.u : ℚ)| = |(C.u : ℚ)| := by

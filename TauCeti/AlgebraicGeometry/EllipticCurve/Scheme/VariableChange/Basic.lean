@@ -15,95 +15,111 @@ import TauCeti.AlgebraicGeometry.EllipticCurve.Scheme.TautologicalPoint
 import TauCeti.AlgebraicGeometry.EllipticCurve.Scheme.ZeroSection
 import TauCeti.AlgebraicGeometry.Scheme.Opens
 import TauCeti.AlgebraicGeometry.Morphisms.SchemeTheoreticallyDominant
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Pointed isomorphisms of projective Weierstrass models are changes of variables
 
-Let `W` be a Weierstrass curve over a commutative ring `R`. A change of variables
-`C = (u, r, s, t)` induces the isomorphism
-`projModelVariableChangeIso W C : projModel (C • W) ≅ projModel W`,
-`[X : Y : Z] ↦ [u²X + rZ : u²sX + u³Y + tZ : Z]`, of projective Weierstrass models, over `Spec R`
-and carrying the zero section to the zero section. This file shows that these are all such
-isomorphisms, and that each comes from only one change of variables: every isomorphism
-`projModel W ≅ projModel W'` over `Spec R` that carries the zero section to the zero section is
-induced by a unique change of variables `C` with `C • W' = W`. In particular, among the changes of
-variables fixing `W`, only the identity induces the identity of `projModel W`. No hypothesis on
-`W`, on `W'` or on `R` is needed; in particular the base may be nonreduced.
+Let $`W` be a Weierstrass curve over a commutative ring $`R`. A change of variables
+$`C = (u, r, s, t)` induces the isomorphism
+$`\operatorname{projModelVariableChangeIso}(W, C) : \operatorname{projModel}(C \cdot W) \cong \operatorname{projModel}(W)`,
+$`[X : Y : Z] \mapsto [u^2X + rZ : u^2sX + u^3Y + tZ : Z]`, of projective Weierstrass models, over
+$`\operatorname{Spec} R` and carrying the zero section to the zero section. This file shows that
+these are all such isomorphisms, and that each comes from only one change of variables: every
+isomorphism $`\operatorname{projModel}(W) \cong \operatorname{projModel}(W')` over
+$`\operatorname{Spec} R` that carries the zero section to the zero section is induced by a unique
+change of variables $`C` with $`C \cdot W' = W`. In particular, among the changes of variables
+fixing $`W`, only the identity induces the identity of $`\operatorname{projModel}(W)`. No hypothesis
+on $`W`, on $`W'` or on $`R` is needed; in particular the base may be nonreduced.
 
-**Uniqueness.** Two changes of variables are compared on the tautological point `[x : y : 1]` of
-`C • W`, whose coordinates lie in the affine coordinate ring `R[x, y] ⧸ ((C • W)(x, y))`. The
-isomorphisms induced by `C` and `C'` send it to the points `[u²x + r : u²sx + u³y + t : 1]` and
-`[u'²x + r' : u'²s'x + u'³y + t' : 1]`, and `x`, `y` and `1` are linearly independent over `R`.
+*Uniqueness.* Two changes of variables are compared on the tautological point $`[x : y : 1]` of
+$`C \cdot W`, whose coordinates lie in the affine coordinate ring $`R[x, y] / ((C \cdot W)(x, y))`.
+The isomorphisms induced by $`C` and $`C'` send it to the points
+$`[u^2x + r : u^2sx + u^3y + t : 1]` and $`[u'^2x + r' : u'^2s'x + u'^3y + t' : 1]`, and $`x`, $`y`
+and $`1` are linearly independent over $`R`.
 
-**Existence.** Let `e : projModel W ≅ projModel W'` be an isomorphism over `Spec R` carrying the
-zero section to the zero section. Since the zero section is the complement of the chart `D₊(Z)`,
-`e` sends the tautological point `[x : y : 1]` of `W` to a point `[X' : Y' : 1]` with `X'` and
-`Y'` in the affine coordinate ring `R[W]`. The pole orders of `X'` and `Y'` at infinity are read
-on the formal neighbourhood of the zero section. Its formal point `[-z : 1 : -w(z)]`, with values
-in `R⟦z⟧` and `w(z) = z³ + ⋯` the `w`-expansion of `W`, specializes to the zero section, so its
-image under `e` lies on the open chart `D₊(Y)` of `W'`. By uniqueness of the solution of the
-`w`-equation, the image is the formal point of `W'` at a parameter `b(z)` with `b(0) = 0`. The
-same holds for the inverse of `e`, and composing the two substitutions gives `z`, so `b = z c(z)`
-with `c` a unit. Over the Laurent series `R⸨z⸩`, the tautological point is the formal point,
-through the Laurent expansion `R[W] → R⸨z⸩` at infinity (`WeierstrassCurve.laurentExpansion`).
-Comparing the two descriptions of its image shows that `X'` has a pole of order exactly `2`, with
-unit leading coefficient, and `Y'` a pole of order at most `3`. So `X' = αx + β` and
-`Y' = γy + δx + ε` with `α` a unit
-(`WeierstrassCurve.exists_eq_of_coeff_laurentExpansion_eq_zero_of_lt_neg_two`), and then
-`(X', Y')` is `(u²x + r, u³y + u²sx + t)` for a change of variables `C` with `C • W' = W`
-(`WeierstrassCurve.Affine.CoordinateRing.exists_variableChange_of_equation`). The isomorphisms `e`
-and the one induced by `C` agree on the tautological point, hence on the scheme-theoretically
-dense chart `D₊(Z)`, hence everywhere, as the target is separated over `Spec R`.
+*Existence.* Let $`e : \operatorname{projModel}(W) \cong \operatorname{projModel}(W')` be an
+isomorphism over $`\operatorname{Spec} R` carrying the zero section to the zero section. Since the
+zero section is the complement of the chart $`D_+(Z)`, $`e` sends the tautological point
+$`[x : y : 1]` of $`W` to a point $`[X' : Y' : 1]` with $`X'` and $`Y'` in the affine coordinate
+ring $`R[W]`. The pole orders of $`X'` and $`Y'` at infinity are read on the formal neighbourhood of
+the zero section. Its formal point $`[-z : 1 : -w(z)]`, with values in $`R[[z]]` and
+$`w(z) = z^3 + \cdots` the $`w`-expansion of $`W`, specializes to the zero section, so its image
+under $`e` lies on the open chart $`D_+(Y)` of $`W'`. By uniqueness of the solution of the
+$`w`-equation, the image is the formal point of $`W'` at a parameter $`b(z)` with $`b(0) = 0`. The
+same holds for the inverse of $`e`, and composing the two substitutions gives $`z`, so
+$`b = z\,c(z)` with $`c` a unit. Over the Laurent series $`R(\!(z)\!)`, the tautological point is
+the formal point, through the Laurent expansion $`R[W] \to R(\!(z)\!)` at infinity
+({name}`WeierstrassCurve.laurentExpansion`). Comparing the two descriptions of its image shows that
+$`X'` has a pole of order exactly $`2`, with unit leading coefficient, and $`Y'` a pole of order at
+most $`3`. So $`X' = \alpha x + \beta` and $`Y' = \gamma y + \delta x + \varepsilon` with $`\alpha`
+a unit ({name}`WeierstrassCurve.exists_eq_of_coeff_laurentExpansion_eq_zero_of_lt_neg_two`), and
+then $`(X', Y')` is $`(u^2x + r, u^3y + u^2sx + t)` for a change of variables $`C` with
+$`C \cdot W' = W`
+({name}`WeierstrassCurve.Affine.CoordinateRing.exists_variableChange_of_equation`). The isomorphisms
+$`e` and the one induced by $`C` agree on the tautological point, hence on the scheme-theoretically
+dense chart $`D_+(Z)`, hence everywhere, as the target is separated over $`\operatorname{Spec} R`.
 
-The behaviour at the zero section cannot be dropped: an isomorphism of affine coordinate rings
-need not come from a change of variables. Over `R = k[ε] ⧸ (ε²)` with `k` a field of
-characteristic different from `2`, the derivation
-`∂ = (2y + a₁x + a₃) ∂/∂x + (3x² + 2a₂x + a₄ - a₁y) ∂/∂y` of `R[W]` gives the automorphism
-`g ↦ g + εx ∂g`, which sends `x` to `x + εx(2y + a₁x + a₃)`. Its `xy` coefficient `2ε` is
-nonzero, so this is not of the shape `u²x + r`.
+The behaviour at the zero section cannot be dropped: an isomorphism of affine coordinate rings need
+not come from a change of variables. Over $`R = k[\varepsilon] / (\varepsilon^2)` with $`k` a field
+of characteristic different from $`2`, the derivation
+$`\partial = (2y + a_1x + a_3) \partial/\partial x + (3x^2 + 2a_2x + a_4 - a_1y) \partial/\partial y`
+of $`R[W]` gives the automorphism $`g \mapsto g + \varepsilon x \partial g`, which sends $`x` to
+$`x + \varepsilon x(2y + a_1x + a_3)`. Its $`xy` coefficient $`2\varepsilon` is nonzero, so this is
+not of the shape $`u^2x + r`.
 
 ## Main results
 
-* `WeierstrassCurve.existsUnique_eq_eqToHom_comp_projModelVariableChangeIso_hom`: an
+* {forward}`WeierstrassCurve.existsUnique_eq_eqToHom_comp_projModelVariableChangeIso_hom`: an
   isomorphism of projective Weierstrass models over the base that carries the zero section to the
   zero section is induced by a unique change of variables.
-* `WeierstrassCurve.projModelVariableChangeIso_hom_inj`: for `C • W = C' • W`, the isomorphisms
-  induced by `C` and `C'` agree exactly when `C = C'`.
-* `WeierstrassCurve.eqToHom_comp_projModelVariableChangeIso_hom_inj`: for `C • W = W'` and
-  `C' • W = W'`, the morphisms `projModel W' ⟶ projModel W` induced by `C` and `C'` agree exactly
-  when `C = C'`.
-* `WeierstrassCurve.eqToHom_comp_projModelVariableChangeIso_hom_eq_id_iff`: for `C • W = W`, the
-  endomorphism of `projModel W` induced by `C` is the identity exactly when `C = 1`.
+* {forward}`WeierstrassCurve.projModelVariableChangeIso_hom_inj`: for $`C \cdot W = C' \cdot W`, the
+  isomorphisms induced by $`C` and $`C'` agree exactly when $`C = C'`.
+* {forward}`WeierstrassCurve.eqToHom_comp_projModelVariableChangeIso_hom_inj`: for $`C \cdot W = W'`
+  and $`C' \cdot W = W'`, the morphisms
+  $`\operatorname{projModel}(W') \longrightarrow \operatorname{projModel}(W)` induced by $`C` and
+  $`C'` agree exactly when $`C = C'`.
+* {forward}`WeierstrassCurve.eqToHom_comp_projModelVariableChangeIso_hom_eq_id_iff`: for
+  $`C \cdot W = W`, the endomorphism of $`\operatorname{projModel}(W)` induced by $`C` is the
+  identity exactly when $`C = 1`.
 
 ## References
 
-* [J. H. Silverman, *The Arithmetic of Elliptic Curves*][silverman2009], III.1 (the change of
+* {cite "silverman2009"}[J. H. Silverman, _The Arithmetic of Elliptic Curves_], III.1 (the change of
   variables), III.3.1(b) (the classification over a field) and IV.1 (the expansions at the zero
-  section in the parameter `z = -x / y`).
-* N. M. Katz and B. Mazur, *Arithmetic Moduli of Elliptic Curves*, 2.2.
+  section in the parameter $`z = -x / y`).
+* N. M. Katz and B. Mazur, _Arithmetic Moduli of Elliptic Curves_, 2.2.
 
 ## Provenance
 
-The statement of `projModelVariableChangeIso_hom_inj` is that of AINTLIB
-(`github.com/CBirkbeck/AINTLIB`, Apache-2.0) at commit
-`c3415f32a313e19ace43e05479aeaa0d56ca287a`, file
-`projects/ModularCurves/ModularCurves/EllipticCurve/ComparisonInjective.lean`, declaration
-`projModelVCIso_injective'`, stated here as an equivalence. The proof is not the source's. The
-source transports each isomorphism to an isomorphism of affine coordinate rings
-(`pointedIsoCoordEquiv`, computed for a change of variables by `bridge_coordX` and
-`bridge_coordY`), and treats the zero ring separately. Here both isomorphisms are evaluated on one
-point of the projective model, by `projModelPoint_projModelVariableChangeIso_hom`, with no case
-distinction. What is kept from the source is the last step: the coefficients are read off the
-linear independence of `x`, `y` and `1` over `R` (the source's `coordXY_ext`), and `u` and `s` are
-recovered by cancelling the unit `u²`, here in
-`WeierstrassCurve.VariableChange.toMatrix_injective`. The other two statements are not stated in
-the source, which derives them where it uses them (`transVC_unique` and `transVC_self` in
-`InvariantDifferential.lean`).
+The statement of
+{forward (full := WeierstrassCurve.projModelVariableChangeIso_hom_inj)}`projModelVariableChangeIso_hom_inj`
+is that of AINTLIB ([github.com/CBirkbeck/AINTLIB][AINTLIB], Apache-2.0) at commit
+[c3415f32a313e19ace43e05479aeaa0d56ca287a][AINTLIB-c3415f3], file
+[projects/ModularCurves/ModularCurves/EllipticCurve/ComparisonInjective.lean][ComparisonInjective],
+declaration projModelVCIso_injective', stated here as an equivalence. The proof is not the source's.
+The source transports each isomorphism to an isomorphism of affine coordinate rings
+(pointedIsoCoordEquiv, computed for a change of variables by bridge_coordX and bridge_coordY), and
+treats the zero ring separately. Here both isomorphisms are evaluated on one point of the projective
+model, by
+{name (full := WeierstrassCurve.projModelPoint_projModelVariableChangeIso_hom)}`projModelPoint_projModelVariableChangeIso_hom`,
+with no case distinction. What is kept from the source is the last step: the coefficients are read
+off the linear independence of $`x`, $`y` and $`1` over $`R` (the source's coordXY_ext), and $`u`
+and $`s` are recovered by cancelling the unit $`u^2`, here in
+{name}`WeierstrassCurve.VariableChange.toMatrix_injective`. The other two statements are not stated
+in the source, which derives them where it uses them (transVC_unique and transVC_self in the source
+file InvariantDifferential.lean).
 
 The existence statement and its proof through the formal point and the Laurent expansion at
 infinity are not taken from the source, which derives the classification from an isomorphism of
 affine coordinate rings preserving their filtration by pole order (see the provenance note of
-`TauCeti/AlgebraicGeometry/EllipticCurve/Affine/CoordinateRing/VariableChange.lean`).
+{module}`TauCeti.AlgebraicGeometry.EllipticCurve.Affine.CoordinateRing.VariableChange`).
+
+[AINTLIB]: https://github.com/CBirkbeck/AINTLIB
+[AINTLIB-c3415f3]: https://github.com/CBirkbeck/AINTLIB/tree/c3415f32a313e19ace43e05479aeaa0d56ca287a
+[ComparisonInjective]: https://github.com/CBirkbeck/AINTLIB/blob/c3415f32a313e19ace43e05479aeaa0d56ca287a/projects/ModularCurves/ModularCurves/EllipticCurve/ComparisonInjective.lean
 -/
 
 public section
@@ -139,10 +155,10 @@ private theorem toMatrix_map_mulVec_eq {C C' : VariableChange R} (h : C • W = 
   exact key.2.symm
 
 /-- A change of variables is determined by the isomorphism of projective Weierstrass models it
-induces. For changes of variables `C` and `C'` with `C • W = C' • W`, the isomorphisms
-`projModel (C • W) ≅ projModel W` and `projModel (C' • W) ≅ projModel W` induced by `C` and `C'`
-agree, through the identification of `projModel (C • W)` with `projModel (C' • W)`, exactly when
-`C = C'`. -/
+induces. For changes of variables {lean}`C` and {lean}`C'` with $`C \cdot W = C' \cdot W`, the
+isomorphisms {lean}`projModel (C • W) ≅ projModel W` and {lean}`projModel (C' • W) ≅ projModel W`
+induced by {lean}`C` and {lean}`C'` agree, through the identification of {lean}`projModel (C • W)`
+with {lean}`projModel (C' • W)`, exactly when $`C = C'`. -/
 @[simp]
 theorem projModelVariableChangeIso_hom_inj {C C' : VariableChange R} (h : C • W = C' • W) :
     (W.projModelVariableChangeIso C).hom =
@@ -163,11 +179,12 @@ theorem projModelVariableChangeIso_hom_inj {C C' : VariableChange R} (h : C • 
   simpa only [Algebra.smul_def, Matrix.mulVec, dotProduct, VariableChange.toMatrix_map,
     Matrix.map_apply] using congrFun hM i
 
-/-- A change of variables carrying `W` to `W'` is determined by the isomorphism
-`projModel W' ≅ projModel W` it induces. For changes of variables `C` and `C'` with `C • W = W'`
-and `C' • W = W'`, the isomorphisms induced by `C` and `C'`, read as morphisms
-`projModel W' ⟶ projModel W` through the identifications of `projModel W'` with
-`projModel (C • W)` and with `projModel (C' • W)`, agree exactly when `C = C'`. -/
+/-- A change of variables carrying {lean}`W` to {lean}`W'` is determined by the isomorphism
+{lean}`projModel W' ≅ projModel W` it induces. For changes of variables {lean}`C` and {lean}`C'`
+with $`C \cdot W = W'` and $`C' \cdot W = W'`, the isomorphisms induced by {lean}`C` and {lean}`C'`,
+read as morphisms {lean}`projModel W' ⟶ projModel W` through the identifications of
+{lean}`projModel W'` with {lean}`projModel (C • W)` and with {lean}`projModel (C' • W)`, agree
+exactly when $`C = C'`. -/
 @[simp]
 theorem eqToHom_comp_projModelVariableChangeIso_hom_inj {W' : WeierstrassCurve R}
     {C C' : VariableChange R} (hC : C • W = W') (hC' : C' • W = W') :
@@ -176,11 +193,11 @@ theorem eqToHom_comp_projModelVariableChangeIso_hom_inj {W' : WeierstrassCurve R
   subst hC
   rw [eqToHom_refl, Category.id_comp, projModelVariableChangeIso_hom_inj hC'.symm]
 
-/-- Among the changes of variables fixing `W`, only the identity induces the identity of the
-projective Weierstrass model. For a change of variables `C` with `C • W = W`, the isomorphism
-induced by `C`, read as an endomorphism of `projModel W` through the identification of
-`projModel W` with `projModel (C • W)`, is the identity exactly when `C = 1`. The implication from
-`C = 1` follows from `projModelVariableChangeIso_one`. -/
+/-- Among the changes of variables fixing {lean}`W`, only the identity induces the identity of the
+projective Weierstrass model. For a change of variables {lean}`C` with $`C \cdot W = W`, the
+isomorphism induced by {lean}`C`, read as an endomorphism of {lean}`projModel W` through the
+identification of {lean}`projModel W` with {lean}`projModel (C • W)`, is the identity exactly when
+$`C = 1`. The implication from $`C = 1` follows from {name}`projModelVariableChangeIso_one`. -/
 @[simp]
 theorem eqToHom_comp_projModelVariableChangeIso_hom_eq_id_iff {C : VariableChange R}
     (h : C • W = W) :
@@ -433,12 +450,13 @@ private theorem exists_laurentExpansion_eq_of_iso (e : W.projModel ≅ W'.projMo
         ring
 
 open HahnSeries in
-/-- **Every pointed isomorphism of projective Weierstrass models is a change of variables.** Let
-`W` and `W'` be Weierstrass curves over a commutative ring `R`, and let
-`e : projModel W ≅ projModel W'` be an isomorphism over `Spec R` that carries the zero section to
-the zero section. Then there is a unique change of variables `C` with `C • W' = W` such that `e` is
-the isomorphism `projModel W ≅ projModel (C • W') ≅ projModel W'` induced by `C`. No hypothesis on
-`W`, on `W'` or on `R` is needed. -/
+/-- *Every pointed isomorphism of projective Weierstrass models is a change of variables.* Let
+{lean}`W` and {lean}`W'` be Weierstrass curves over a commutative ring {lean}`R`, and let
+{lean}`e : projModel W ≅ projModel W'` be an isomorphism over $`\operatorname{Spec} R` that carries
+the zero section to the zero section. Then there is a unique change of variables $`C` with
+$`C \cdot W' = W` such that {lean}`e` is the isomorphism
+$`\operatorname{projModel}(W) \cong \operatorname{projModel}(C \cdot W') \cong \operatorname{projModel}(W')`
+induced by $`C`. No hypothesis on {lean}`W`, on {lean}`W'` or on {lean}`R` is needed. -/
 theorem existsUnique_eq_eqToHom_comp_projModelVariableChangeIso_hom
     (e : W.projModel ≅ W'.projModel) (he : e.hom ≫ W'.projModelOver = W.projModelOver)
     (h0 : W.projModelZero ≫ e.hom = W'.projModelZero) :
@@ -503,8 +521,8 @@ universe v
 
 variable {S : Scheme.{v}}
 
-/-- Changes of variables over `Γ(S, ⊤)` are determined by their images under restriction to the
-affine opens of `S`. -/
+/-- Changes of variables over $`\Gamma(S, \top)` are determined by their images under restriction to
+the affine opens of {lean}`S`. -/
 theorem VariableChange.eq_of_forall_affineOpens_map_eq (C₁ C₂ : VariableChange Γ(S, ⊤))
     (h : ∀ U : S.affineOpens, C₁.map (S.presheaf.map (homOfLE (le_top : U.val ≤ ⊤)).op).hom =
       C₂.map (S.presheaf.map (homOfLE (le_top : U.val ≤ ⊤)).op).hom) : C₁ = C₂ := by
@@ -515,9 +533,9 @@ theorem VariableChange.eq_of_forall_affineOpens_map_eq (C₁ C₂ : VariableChan
   · exact S.eq_of_forall_affineOpens_map_eq fun U ↦ congrArg VariableChange.s (h U)
   · exact S.eq_of_forall_affineOpens_map_eq fun U ↦ congrArg VariableChange.t (h U)
 
-/-- **Changes of variables glue along the affine opens.** Changes of variables `C U` over
-`Γ(S, U)`, one for each affine open `U`, compatible with restriction from an affine open to a
-smaller one, are the images of a change of variables over `Γ(S, ⊤)`. -/
+/-- *Changes of variables glue along the affine opens.* Changes of variables $`C(U)` over
+$`\Gamma(S, U)`, one for each affine open $`U`, compatible with restriction from an affine open to a
+smaller one, are the images of a change of variables over $`\Gamma(S, \top)`. -/
 theorem VariableChange.exists_forall_affineOpens_map_eq
     (C : ∀ U : S.affineOpens, VariableChange Γ(S, U.val))
     (compat : ∀ (U V : S.affineOpens) (hVU : V.val ≤ U.val),

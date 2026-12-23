@@ -9,69 +9,74 @@ public import TauCeti.AlgebraicGeometry.EllipticCurve.FormalGroup.Multiplicative
 public import TauCeti.AlgebraicGeometry.EllipticCurve.TateCurve.FormalPoint
 import TauCeti.RingTheory.PowerSeries.Derivative
 import TauCeti.RingTheory.FormalGroup.Logarithm.Naturality
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The formal group of the Tate curve
 
-The Tate curve `E_q : y² + xy = x³ + a₄(q) x + a₆(q)` over `ℤ⟦q⟧` is uniformised by the
-coordinates `X(u)` and `Y(u)`, and its identity corresponds to the parameter `u = 1`. This file
-shows that the formal group law of `E_q` is the multiplicative formal group law `X + Y + XY`
+The Tate curve $`E_q : y^2 + xy = x^3 + a_4(q) x + a_6(q)` over `ℤ⟦q⟧` is uniformised by the
+coordinates $`X(u)` and $`Y(u)`, and its identity corresponds to the parameter $`u = 1`. This file
+shows that the formal group law of $`E_q` is the multiplicative formal group law `X + Y + XY`
 transported along an explicit formal coordinate, over the whole of `ℤ⟦q⟧`: the formal
 multiplicative group is the formal group of the identity component of the Tate curve, including at
-the nodal fibre `q = 0`.
+the nodal fibre $`q = 0`.
 
-Near the identity put `u = 1 + T`. The coordinates `X(1 + T)` and `Y(1 + T)` have poles of order
-two and three at `T = 0`; with these cleared they are the power series `tateIdentityX = T² X(1 + T)`
-and `tateIdentityY = -T³ Y(1 + T)` in `T` over `ℤ⟦q⟧`. They are obtained by evaluating the formal
-Tate coordinates with polynomial coefficients (`TauCeti.tateClearedX`, `TauCeti.tateClearedY`) at
-`u = 1 + T` and `v = q / (1 + T)`, as power series in `q` over `ℤ⟦T⟧`, and then exchanging the two
-variables. So they satisfy the equation of the Tate curve
-(`TauCeti.tateIdentityY_sq_sub_X_mul_tateIdentityX_mul_tateIdentityY`), and the parameter
-`z = -x / y` of this point is the formal coordinate
-`tateFormalCoordinate = T · tateIdentityX / tateIdentityY`, with linear coefficient `1`.
+Near the identity put $`u = 1 + T`. The coordinates $`X(1 + T)` and $`Y(1 + T)` have poles of order
+two and three at $`T = 0`; with these cleared they are the power series
+`tateIdentityX = T² X(1 + T)` and `tateIdentityY = -T³ Y(1 + T)` in $`T` over `ℤ⟦q⟧`. They are
+obtained by evaluating the formal Tate coordinates with polynomial coefficients
+({name}`TauCeti.tateClearedX`, {name}`TauCeti.tateClearedY`) at $`u = 1 + T` and $`v = q / (1 + T)`,
+as power series in $`q` over `ℤ⟦T⟧`, and then exchanging the two variables. So they satisfy the
+equation of the Tate curve
+({forward}`TauCeti.tateIdentityY_sq_sub_X_mul_tateIdentityX_mul_tateIdentityY`), and the parameter
+$`z = -x / y` of this point is the formal coordinate
+`tateFormalCoordinate = T · tateIdentityX / tateIdentityY`, with linear coefficient $`1`.
 
-On each coefficient of `q`, the Tate coordinates satisfy `u X'(u) = 2Y(u) + X(u)`
-(`TauCeti.one_add_X_mul_X_mul_derivative_tateIdentityX_sub`): the invariant differential
-`dx / (2y + x)` is `du / u`. In the parameter `z`, where the invariant differential is
-`dz / G(z)` with `G = WeierstrassCurve.formalInvariantDifferentialDenom`, this reads
-`(1 + T) z' = G(z)` (`TauCeti.one_add_X_mul_derivative_tateFormalCoordinate`). Over the
-`ℚ`-algebra `ℚ⟦q⟧` a formal group law is determined by its logarithm, and the logarithm of the
-formal group of `E_q` pulled back along `z` is `log(1 + T)`, the logarithm of the multiplicative
-formal group law. This identifies the two formal group laws over `ℚ⟦q⟧`, hence over `ℤ⟦q⟧`, and
-then over every ring by base change. In particular, every specialisation of the Tate curve to a
-field of characteristic `p` has formal group of height one.
+On each coefficient of $`q`, the Tate coordinates satisfy `u X'(u) = 2Y(u) + X(u)`
+({forward}`TauCeti.one_add_X_mul_X_mul_derivative_tateIdentityX_sub`): the invariant differential
+`dx / (2y + x)` is `du / u`. In the parameter $`z`, where the invariant differential is `dz / G(z)`
+with `G = WeierstrassCurve.formalInvariantDifferentialDenom`, this reads `(1 + T) z' = G(z)`
+({forward}`TauCeti.one_add_X_mul_derivative_tateFormalCoordinate`). Over the $`\mathbb{Q}`-algebra
+`ℚ⟦q⟧` a formal group law is determined by its logarithm, and the logarithm of the formal group of
+$`E_q` pulled back along $`z` is $`\log(1 + T)`, the logarithm of the multiplicative formal group
+law. This identifies the two formal group laws over `ℚ⟦q⟧`, hence over `ℤ⟦q⟧`, and then over every
+ring by base change. In particular, every specialisation of the Tate curve to a field of
+characteristic $`p` has formal group of height one.
 
-At `q = 0` the Tate curve is the nodal cubic `y² + xy = x³`, and
-`TauCeti.formalGroup_map_constantCoeff_tateCurve` identifies its formal group with the
-multiplicative one along the different coordinate `T ↦ -T`.
+At $`q = 0` the Tate curve is the nodal cubic $`y^2 + xy = x^3`, and
+{forward}`TauCeti.formalGroup_map_constantCoeff_tateCurve` identifies its formal group with the
+multiplicative one along the different coordinate $`T \mapsto -T`.
 
 ## Main definitions
 
-* `TauCeti.tateIdentityX`, `TauCeti.tateIdentityY`: the Tate coordinates at `u = 1 + T`, with
-  their poles at `T = 0` cleared, as power series in `T` over `ℤ⟦q⟧`.
-* `TauCeti.tateFormalCoordinate`: the parameter `z = -x / y` of the Tate point near the identity,
-  a formal coordinate over `ℤ⟦q⟧`.
+* {forward}`TauCeti.tateIdentityX`, {forward}`TauCeti.tateIdentityY`: the Tate coordinates at
+  $`u = 1 + T`, with their poles at $`T = 0` cleared, as power series in $`T` over `ℤ⟦q⟧`.
+* {forward}`TauCeti.tateFormalCoordinate`: the parameter $`z = -x / y` of the Tate point near the
+  identity, a formal coordinate over `ℤ⟦q⟧`.
 
 ## Main results
 
-* `TauCeti.formalGroup_map_constantCoeff_tateCurve`: the formal group law of the Tate
-  curve at `q = 0` is the transport of the multiplicative formal group law along `T ↦ -T`.
-* `TauCeti.tateIdentityY_sq_sub_X_mul_tateIdentityX_mul_tateIdentityY`: the Tate point near the
-  identity lies on the Tate curve.
-* `TauCeti.one_add_X_mul_X_mul_derivative_tateIdentityX_sub`: `u X'(u) = 2Y(u) + X(u)` near the
-  identity.
-* `TauCeti.one_add_X_mul_derivative_tateFormalCoordinate`: the invariant differential of the Tate
-  curve pulls back to `du / u`.
-* `TauCeti.formalGroup_tateCurve`: the formal group law of the Tate curve over `ℤ⟦q⟧` is the
-  transport of the multiplicative formal group law along `tateFormalCoordinate`.
-* `TauCeti.formalGroup_map_tateCurve`: the same for every specialisation of the Tate curve.
-* `TauCeti.height_formalGroup_map_tateCurve`: over a field of characteristic `p`, every
-  specialisation of the Tate curve has formal group of height `1`.
+* {forward}`TauCeti.formalGroup_map_constantCoeff_tateCurve`: the formal group law of the Tate
+  curve at $`q = 0` is the transport of the multiplicative formal group law along $`T \mapsto -T`.
+* {forward}`TauCeti.tateIdentityY_sq_sub_X_mul_tateIdentityX_mul_tateIdentityY`: the Tate point near
+  the identity lies on the Tate curve.
+* {forward}`TauCeti.one_add_X_mul_X_mul_derivative_tateIdentityX_sub`: `u X'(u) = 2Y(u) + X(u)` near
+  the identity.
+* {forward}`TauCeti.one_add_X_mul_derivative_tateFormalCoordinate`: the invariant differential of
+  the Tate curve pulls back to `du / u`.
+* {forward}`TauCeti.formalGroup_tateCurve`: the formal group law of the Tate curve over `ℤ⟦q⟧` is
+  the transport of the multiplicative formal group law along
+  {forward (full := TauCeti.tateFormalCoordinate)}`tateFormalCoordinate`.
+* {forward}`TauCeti.formalGroup_map_tateCurve`: the same for every specialisation of the Tate curve.
+* {forward}`TauCeti.height_formalGroup_map_tateCurve`: over a field of characteristic $`p`, every
+  specialisation of the Tate curve has formal group of height $`1`.
 
 ## References
 
-* J. H. Silverman, *Advanced Topics in the Arithmetic of Elliptic Curves*, GTM 151, §V.3.
-* J. Tate, *A review of non-Archimedean elliptic functions*, in *Elliptic curves, modular forms,
+* J. H. Silverman, _Advanced Topics in the Arithmetic of Elliptic Curves_, GTM 151, §V.3.
+* J. Tate, _A review of non-Archimedean elliptic functions_, in *Elliptic curves, modular forms,
   & Fermat's last theorem* (Hong Kong, 1993), International Press (1995), 162–184.
 -/
 
@@ -82,9 +87,9 @@ open PowerSeries
 namespace TauCeti
 
 open WeierstrassCurve FormalGroup in
-/-- **The formal group of the Tate curve at `q = 0` is multiplicative**: the Tate curve over
-`ℤ⟦q⟧` reduces at `q = 0` to the nodal cubic `y² + xy = x³`, whose formal group law
-`X + Y - XY` is the transport of `X + Y + XY` along `T ↦ -T`. -/
+/-- *The formal group of the Tate curve at $`q = 0` is multiplicative*: the Tate curve over
+`ℤ⟦q⟧` reduces at $`q = 0` to the nodal cubic $`y^2 + xy = x^3`, whose formal group law
+`X + Y - XY` is the transport of `X + Y + XY` along $`T \mapsto -T`. -/
 theorem formalGroup_map_constantCoeff_tateCurve :
     formalGroup (tateCurve.map PowerSeries.constantCoeff) =
       FormalCoordinate.homothety (-1 : ℤˣ) • (𝔾ₘ : FormalGroup ℤ) := by
@@ -93,7 +98,7 @@ theorem formalGroup_map_constantCoeff_tateCurve :
 
 /-! ### The Tate point near the identity -/
 
-/-- The inverse `(1 + T)⁻¹ = 1 - T + T² - ⋯` in `ℤ⟦T⟧`. -/
+/-- The inverse $`(1 + T)^{-1} = 1 - T + T^2 - \cdots` in `ℤ⟦T⟧`. -/
 private noncomputable abbrev invOneAddX : ℤ⟦X⟧ := mk fun n ↦ (-1) ^ n
 
 private theorem invOneAddX_mul_one_add_X : invOneAddX * (1 + X) = 1 :=
@@ -105,7 +110,7 @@ private theorem derivative_invOneAddX : d⁄dX invOneAddX = -invOneAddX ^ 2 := b
   rwa [Units.inv_mk, Units.val_mk, Units.val_mk, map_add, Derivation.map_one_eq_zero,
     derivative_X, zero_add, mul_one] at h
 
-/-- Evaluation of `ℤ[u]⟦v⟧` at `u = 1 + T` and `v = q / (1 + T)`, with values in `ℤ⟦T⟧⟦q⟧`. -/
+/-- Evaluation of `ℤ[u]⟦v⟧` at $`u = 1 + T` and $`v = q / (1 + T)`, with values in `ℤ⟦T⟧⟦q⟧`. -/
 private noncomputable def unitEval : (Polynomial ℤ)⟦X⟧ →+* ℤ⟦X⟧⟦X⟧ :=
   (rescale invOneAddX).comp (map (Polynomial.aeval (1 + X : ℤ⟦X⟧)).toRingHom)
 
@@ -129,7 +134,7 @@ private theorem unitEval_tateClearedParamHom (f : ℤ⟦X⟧) :
 private theorem invOneAddX_pow_mul_one_add_X_pow (n : ℕ) : invOneAddX ^ n * (1 + X) ^ n = 1 := by
   rw [← mul_pow, invOneAddX_mul_one_add_X, one_pow]
 
-/-- The coefficient of `qᴺ` in `T² X(1 + T)`. -/
+/-- The coefficient of `qᴺ` in $`T^2 X(1 + T)`. -/
 private theorem coeff_unitEval_tateClearedX (N : ℕ) :
     coeff N (unitEval tateClearedX) = (if N = 0 then 1 + X else 0) +
       X ^ 2 * ∑ d ∈ N.divisors, (d : ℤ⟦X⟧) * ((1 + X) ^ d + invOneAddX ^ d - 2) := by
@@ -149,7 +154,7 @@ private theorem coeff_unitEval_tateClearedX (N : ℕ) :
   generalize invOneAddX = c at h₁ h₂ ⊢
   linear_combination (X ^ 2 * (d : ℤ⟦X⟧) * (u ^ d - 2)) * h₁ + (X ^ 2 * (d : ℤ⟦X⟧) * c ^ d) * h₂
 
-/-- The coefficient of `qᴺ` in `-T³ Y(1 + T)`. -/
+/-- The coefficient of `qᴺ` in $`-T^3 Y(1 + T)`. -/
 private theorem coeff_unitEval_tateClearedY (N : ℕ) :
     coeff N (unitEval tateClearedY) = (if N = 0 then (1 + X) ^ 2 else 0) -
       X ^ 3 * ∑ d ∈ N.divisors, ((d.choose 2 : ℤ⟦X⟧) * (1 + X) ^ d -
@@ -172,7 +177,7 @@ private theorem coeff_unitEval_tateClearedY (N : ℕ) :
   linear_combination (-X ^ 3 * ((d.choose 2 : ℤ⟦X⟧) * u ^ d + d)) * h₁ +
     (X ^ 3 * ((d + 1).choose 2 : ℤ⟦X⟧) * c ^ d) * h₂
 
-/-- With `u = 1 + T` and `c = u⁻¹`, the divisor sums `S = ∑ d (uᵈ + cᵈ - 2)` and
+/-- With $`u = 1 + T` and $`c = u^{-1}`, the divisor sums `S = ∑ d (uᵈ + cᵈ - 2)` and
 `R = ∑ (d (d - 1) / 2 · uᵈ - d (d + 1) / 2 · cᵈ + d)` satisfy `u S' = S + 2 R`. -/
 private theorem one_add_X_mul_derivative_sum (N : ℕ) :
     (1 + X) * d⁄dX (∑ d ∈ N.divisors, (d : ℤ⟦X⟧) * ((1 + X) ^ d + invOneAddX ^ d - 2)) =
@@ -216,31 +221,32 @@ private theorem one_add_X_mul_derivative_coeff_unitEval (N : ℕ) :
     derivative_X, smul_eq_mul]
   linear_combination X ^ 3 * one_add_X_mul_derivative_sum N
 
-/-- `T² X(1 + T)`: the first Tate coordinate `X(u)` at the parameter `u = 1 + T` near the
-identity, with its double pole at `T = 0` cleared, as a power series in `T` over `ℤ⟦q⟧`. Its
-coefficient of `qᴺ`, a power series in `T`, is `1 + T` for `N = 0` and
-`T² ∑_{d ∣ N} d ((1 + T)ᵈ + (1 + T)⁻ᵈ - 2)` for `N ≥ 1`, where
-`(1 + T)⁻¹ = 1 - T + T² - ⋯`. -/
+/-- $`T^2 X(1 + T)`: the first Tate coordinate $`X(u)` at the parameter $`u = 1 + T` near the
+identity, with its double pole at $`T = 0` cleared, as a power series in $`T` over `ℤ⟦q⟧`. Its
+coefficient of `qᴺ`, a power series in $`T`, is $`1 + T` for $`N = 0` and
+$`T^2 \sum_{d \mid N} d ((1 + T)^d + (1 + T)^{-d} - 2)` for $`N \ge 1`, where
+$`(1 + T)^{-1} = 1 - T + T^2 - \cdots`. -/
 noncomputable def tateIdentityX : ℤ⟦X⟧⟦X⟧ :=
   swap (mk fun N ↦ (if N = 0 then 1 + X else 0) + X ^ 2 * ∑ d ∈ N.divisors,
     (d : ℤ⟦X⟧) * ((1 + X) ^ d + (mk fun n ↦ (-1) ^ n) ^ d - 2))
 
-/-- The defining formula for `tateIdentityX`. -/
+/-- The defining formula for {name}`tateIdentityX`. -/
 theorem tateIdentityX_def : tateIdentityX =
     swap (mk fun N ↦ (if N = 0 then 1 + X else 0) + X ^ 2 * ∑ d ∈ N.divisors,
       (d : ℤ⟦X⟧) * ((1 + X) ^ d + (mk fun n ↦ (-1) ^ n) ^ d - 2)) :=
   (rfl)
 
-/-- `-T³ Y(1 + T)`: the second Tate coordinate `Y(u)` at the parameter `u = 1 + T` near the
-identity, with its triple pole at `T = 0` cleared, as a power series in `T` over `ℤ⟦q⟧`. Its
-coefficient of `qᴺ` is `(1 + T)²` for `N = 0` and
-`-T³ ∑_{d ∣ N} (d (d - 1) / 2 · (1 + T)ᵈ - d (d + 1) / 2 · (1 + T)⁻ᵈ + d)` for `N ≥ 1`. -/
+/-- $`-T^3 Y(1 + T)`: the second Tate coordinate $`Y(u)` at the parameter $`u = 1 + T` near the
+identity, with its triple pole at $`T = 0` cleared, as a power series in $`T` over `ℤ⟦q⟧`. Its
+coefficient of `qᴺ` is $`(1 + T)^2` for $`N = 0` and
+$`-T^3 \sum_{d \mid N} (d (d - 1) / 2 \cdot (1 + T)^d - d (d + 1) / 2 \cdot (1 + T)^{-d} + d)` for
+$`N \ge 1`. -/
 noncomputable def tateIdentityY : ℤ⟦X⟧⟦X⟧ :=
   swap (mk fun N ↦ (if N = 0 then (1 + X) ^ 2 else 0) -
     X ^ 3 * ∑ d ∈ N.divisors, ((d.choose 2 : ℤ⟦X⟧) * (1 + X) ^ d -
       ((d + 1).choose 2 : ℤ⟦X⟧) * (mk fun n ↦ (-1) ^ n) ^ d + (d : ℤ⟦X⟧)))
 
-/-- The defining formula for `tateIdentityY`. -/
+/-- The defining formula for {name}`tateIdentityY`. -/
 theorem tateIdentityY_def : tateIdentityY =
     swap (mk fun N ↦ (if N = 0 then (1 + X) ^ 2 else 0) -
       X ^ 3 * ∑ d ∈ N.divisors, ((d.choose 2 : ℤ⟦X⟧) * (1 + X) ^ d -
@@ -255,22 +261,22 @@ private theorem swap_tateIdentityY : swap tateIdentityY = unitEval tateClearedY 
   refine PowerSeries.ext fun N ↦ ?_
   rw [tateIdentityY_def, swap_swap, coeff_mk, coeff_unitEval_tateClearedY]
 
-/-- `T² X(1 + T)` has constant coefficient `1`. -/
+/-- $`T^2 X(1 + T)` has constant coefficient $`1`. -/
 @[simp]
 theorem constantCoeff_tateIdentityX : constantCoeff tateIdentityX = 1 := by
   refine PowerSeries.ext fun a ↦ ?_
   rw [tateIdentityX_def, coeff_constantCoeff_swap, coeff_mk, coeff_one]
   split_ifs <;> simp
 
-/-- `-T³ Y(1 + T)` has constant coefficient `1`. -/
+/-- $`-T^3 Y(1 + T)` has constant coefficient $`1`. -/
 @[simp]
 theorem constantCoeff_tateIdentityY : constantCoeff tateIdentityY = 1 := by
   refine PowerSeries.ext fun a ↦ ?_
   rw [tateIdentityY_def, coeff_constantCoeff_swap, coeff_mk, coeff_one]
   split_ifs <;> simp
 
-/-- **The Tate point near the identity lies on the Tate curve.** With `x = X(1 + T)` and
-`y = Y(1 + T)`, the equation `y² + x y = x³ + a₄(q) x + a₆(q)`, multiplied by `T⁶`, holds in
+/-- *The Tate point near the identity lies on the Tate curve.* With $`x = X(1 + T)` and
+$`y = Y(1 + T)`, the equation $`y^2 + x y = x^3 + a_4(q) x + a_6(q)`, multiplied by $`T^6`, holds in
 `ℤ⟦q⟧⟦T⟧` for `T² x = tateIdentityX` and `-T³ y = tateIdentityY`. -/
 theorem tateIdentityY_sq_sub_X_mul_tateIdentityX_mul_tateIdentityY :
     tateIdentityY ^ 2 - X * tateIdentityX * tateIdentityY =
@@ -281,11 +287,11 @@ theorem tateIdentityY_sq_sub_X_mul_tateIdentityX_mul_tateIdentityY :
     Polynomial.aeval_X, map_X] at h
   linear_combination h
 
-/-- **`u dX/du = 2Y + X` near the identity.** With `u = 1 + T`, `x = X(1 + T)` and
-`y = Y(1 + T)`, the derivative in `T` satisfies `u dx/dT = 2y + x`; for `T² x = tateIdentityX` and
-`-T³ y = tateIdentityY` this reads `(1 + T)(T F' - 2F) = T F - 2G`, with `F = tateIdentityX` and
-`G = tateIdentityY`. It says that the invariant differential `dx / (2y + x)` of the Tate curve is
-`du / u`. -/
+/-- *`u dX/du = 2Y + X` near the identity.* With $`u = 1 + T`, $`x = X(1 + T)` and $`y = Y(1 + T)`,
+the derivative in $`T` satisfies `u dx/dT = 2y + x`; for `T² x = tateIdentityX` and
+`-T³ y = tateIdentityY` this reads `(1 + T)(T F' - 2F) = T F - 2G`, with
+{forward_lean}`F = tateIdentityX` and {forward_lean}`G = tateIdentityY`. It says that the invariant
+differential `dx / (2y + x)` of the Tate curve is `du / u`. -/
 theorem one_add_X_mul_X_mul_derivative_tateIdentityX_sub :
     (1 + X) * (X * d⁄dX tateIdentityX - 2 * tateIdentityX) =
       X * tateIdentityX - 2 * tateIdentityY := by
@@ -301,14 +307,14 @@ theorem one_add_X_mul_X_mul_derivative_tateIdentityX_sub :
 
 /-! ### The formal parameter at the identity and the formal group -/
 
-/-- `-T³ Y(1 + T)` as a unit of `ℤ⟦q⟧⟦T⟧`. -/
+/-- $`-T^3 Y(1 + T)` as a unit of `ℤ⟦q⟧⟦T⟧`. -/
 private noncomputable def tateIdentityYUnit : ℤ⟦X⟧⟦X⟧ˣ :=
   (isUnit_iff_constantCoeff (φ := tateIdentityY)).mpr (by simp) |>.unit
 
 private theorem val_tateIdentityYUnit : (tateIdentityYUnit : ℤ⟦X⟧⟦X⟧) = tateIdentityY :=
   IsUnit.unit_spec _
 
-/-- The inverse of `-T³ Y(1 + T)` in `ℤ⟦q⟧⟦T⟧`. -/
+/-- The inverse of $`-T^3 Y(1 + T)` in `ℤ⟦q⟧⟦T⟧`. -/
 private noncomputable def tateIdentityYInv : ℤ⟦X⟧⟦X⟧ :=
   ((tateIdentityYUnit⁻¹ : ℤ⟦X⟧⟦X⟧ˣ) : ℤ⟦X⟧⟦X⟧)
 
@@ -318,11 +324,11 @@ private theorem tateIdentityY_mul_inv : tateIdentityY * tateIdentityYInv = 1 := 
 private theorem constantCoeff_tateIdentityYInv : constantCoeff tateIdentityYInv = 1 := by
   simpa using congrArg constantCoeff tateIdentityY_mul_inv
 
-/-- **The formal parameter of the Tate curve at the identity**: the series `z = -x / y` at the
-point `(x, y) = (X(1 + T), Y(1 + T))` of the Tate curve, that is
-`T · tateIdentityX / tateIdentityY`. It is a formal coordinate over `ℤ⟦q⟧` with linear coefficient
-`1` (`TauCeti.coeff_one_tateFormalCoordinate`), and it carries the multiplicative formal group law
-to the formal group law of the Tate curve (`TauCeti.formalGroup_tateCurve`). -/
+/-- *The formal parameter of the Tate curve at the identity*: the series $`z = -x / y` at the point
+$`(x, y) = (X(1 + T), Y(1 + T))` of the Tate curve, that is `T · tateIdentityX / tateIdentityY`. It
+is a formal coordinate over `ℤ⟦q⟧` with linear coefficient $`1`
+({forward}`TauCeti.coeff_one_tateFormalCoordinate`), and it carries the multiplicative formal group
+law to the formal group law of the Tate curve ({forward}`TauCeti.formalGroup_tateCurve`). -/
 noncomputable def tateFormalCoordinate : FormalCoordinate ℤ⟦X⟧ where
   toPowerSeries := X * tateIdentityX * tateIdentityYInv
   constantCoeff_toPowerSeries := by simp
@@ -335,22 +341,24 @@ private theorem tateFormalCoordinate_toPowerSeries :
     tateFormalCoordinate.toPowerSeries = X * tateIdentityX * tateIdentityYInv :=
   (rfl)
 
-/-- The defining property of `tateFormalCoordinate`: `z · tateIdentityY = T · tateIdentityX`. -/
+/-- The defining property of {name}`tateFormalCoordinate`: `z · tateIdentityY = T · tateIdentityX`.
+-/
 theorem tateFormalCoordinate_toPowerSeries_mul_tateIdentityY :
     tateFormalCoordinate.toPowerSeries * tateIdentityY = X * tateIdentityX := by
   rw [tateFormalCoordinate_toPowerSeries, mul_assoc, mul_comm _ tateIdentityY,
     tateIdentityY_mul_inv, mul_one]
 
-/-- The formal parameter at the identity has linear coefficient `1`. -/
+/-- The formal parameter at the identity has linear coefficient $`1`. -/
 @[simp]
 theorem coeff_one_tateFormalCoordinate : coeff 1 tateFormalCoordinate.toPowerSeries = 1 := by
   rw [tateFormalCoordinate_toPowerSeries, mul_assoc, coeff_succ_X_mul,
     coeff_zero_eq_constantCoeff_apply, map_mul, constantCoeff_tateIdentityX,
     constantCoeff_tateIdentityYInv, one_mul]
 
-/-- The `w`-expansion of the Tate curve at `z` is `T³ / tateIdentityY`: the series
-`w = -1 / y = T³ / tateIdentityY` solves the `w`-equation at the parameter `z`, which is the
-equation of the Tate point near the identity read in the coordinates `z = -x / y`, `w = -1 / y`. -/
+/-- The $`w`-expansion of the Tate curve at $`z` is `T³ / tateIdentityY`: the series
+`w = -1 / y = T³ / tateIdentityY` solves the $`w`-equation at the parameter $`z`, which is the
+equation of the Tate point near the identity read in the coordinates $`z = -x / y`, $`w = -1 / y`.
+-/
 private theorem subst_tateFormalCoordinate_formalW :
     (subst tateFormalCoordinate.toPowerSeries (WeierstrassCurve.formalW tateCurve) : ℤ⟦X⟧⟦X⟧) =
       X ^ 3 * tateIdentityYInv := by
@@ -365,12 +373,12 @@ private theorem subst_tateFormalCoordinate_formalW :
   linear_combination (X ^ 3 * y' ^ 3) * hE -
     (X ^ 3 * y' * (1 + tateIdentityY * y') - X ^ 4 * tateIdentityX * y' ^ 2) * hY
 
-/-- **The invariant differential of the Tate curve is `du / u`.** In the parameter `z` at the
-identity, the invariant differential of a Weierstrass curve is `ω = dz / G(z)` with
+/-- *The invariant differential of the Tate curve is `du / u`.* In the parameter $`z` at the
+identity, the invariant differential of a Weierstrass curve is $`\omega = dz / G(z)` with
 `G = WeierstrassCurve.formalInvariantDifferentialDenom`
-(`WeierstrassCurve.invariantDifferential_formalGroup_mul_formalInvariantDifferentialDenom`). For the
-Tate curve along `z = tateFormalCoordinate`, this is `(1 + T) z'(T) = G(z(T))`: `ω` pulls back to
-`dT / (1 + T) = du / u` with `u = 1 + T`. -/
+({name}`WeierstrassCurve.invariantDifferential_formalGroup_mul_formalInvariantDifferentialDenom`).
+For the Tate curve along {forward_lean}`z = tateFormalCoordinate`, this is
+`(1 + T) z'(T) = G(z(T))`: $`\omega` pulls back to `dT / (1 + T) = du / u` with $`u = 1 + T`. -/
 theorem one_add_X_mul_derivative_tateFormalCoordinate :
     (1 + X) * d⁄dX tateFormalCoordinate.toPowerSeries =
       subst tateFormalCoordinate.toPowerSeries tateCurve.formalInvariantDifferentialDenom := by
@@ -425,8 +433,8 @@ theorem one_add_X_mul_derivative_tateFormalCoordinate :
       X * x * y + 2 * a * X ^ 4 * x * (y * y' + 1) + 3 * b * X ^ 6 * (y * y' + 1))) * hY
 
 /-- Over `ℚ⟦q⟧`, the formal group of the Tate curve is the change of coordinate of the
-multiplicative formal group law along the image of `tateFormalCoordinate`: both have logarithm
-`log(1 + T)` in the coordinate `T`. -/
+multiplicative formal group law along the image of {name}`tateFormalCoordinate`: both have logarithm
+$`\log(1 + T)` in the coordinate $`T`. -/
 private theorem formalGroup_map_tateCurve_rat :
     (tateCurve.map (map (Int.castRingHom ℚ))).formalGroup =
       FormalCoordinate.map (map (Int.castRingHom ℚ)) tateFormalCoordinate • FormalGroup.𝔾ₘ := by
@@ -469,29 +477,29 @@ private theorem formalGroup_map_tateCurve_rat :
     Units.val_one, one_smul, ← hlog, subst_comp_subst_apply hψ ψ⁻¹.hasSubst,
     ← FormalCoordinate.toPowerSeries_mul, FormalCoordinate.toPowerSeries_mul_inv, X_subst]
 
-/-- **The formal group of the Tate curve is multiplicative.** Over `ℤ⟦q⟧`, the formal group law
-of the Tate curve `y² + xy = x³ + a₄(q) x + a₆(q)` is the transport of the multiplicative formal
-group law `X + Y + XY` along the formal coordinate `tateFormalCoordinate`, the parameter
-`z = -x / y` of the Tate point `(X(1 + T), Y(1 + T))`. So `FormalGroup.smulIso` makes
-`tateFormalCoordinate` a strict isomorphism from `𝔾̂ₘ` to the formal group of the Tate curve, over
-the whole formal neighbourhood `ℤ⟦q⟧` of the cusp and not only at `q = 0`. -/
+/-- *The formal group of the Tate curve is multiplicative.* Over `ℤ⟦q⟧`, the formal group law of the
+Tate curve $`y^2 + xy = x^3 + a_4(q) x + a_6(q)` is the transport of the multiplicative formal group
+law `X + Y + XY` along the formal coordinate {name}`tateFormalCoordinate`, the parameter
+$`z = -x / y` of the Tate point $`(X(1 + T), Y(1 + T))`. So {name}`FormalGroup.smulIso` makes
+{name}`tateFormalCoordinate` a strict isomorphism from $`\hat{\mathbb{G}}_m` to the formal group of
+the Tate curve, over the whole formal neighbourhood `ℤ⟦q⟧` of the cusp and not only at $`q = 0`. -/
 theorem formalGroup_tateCurve : tateCurve.formalGroup = tateFormalCoordinate • FormalGroup.𝔾ₘ := by
   refine FormalGroup.map_injective (f := map (Int.castRingHom ℚ))
     (map_injective _ Int.cast_injective) ?_
   simp only [← WeierstrassCurve.map_formalGroup, FormalGroup.map_smul, FormalGroup.map_𝔾ₘ]
   exact formalGroup_map_tateCurve_rat
 
-/-- **Every specialisation of the Tate curve has multiplicative formal group**: for every ring
-homomorphism `f : ℤ⟦q⟧ → R`, the formal group law of the Tate curve over `R` is the transport of
-the multiplicative formal group law along the image of `tateFormalCoordinate`. -/
+/-- *Every specialisation of the Tate curve has multiplicative formal group*: for every ring
+homomorphism `f : ℤ⟦q⟧ → R`, the formal group law of the Tate curve over {lean}`R` is the transport
+of the multiplicative formal group law along the image of {name}`tateFormalCoordinate`. -/
 theorem formalGroup_map_tateCurve {R : Type*} [CommRing R] (f : ℤ⟦X⟧ →+* R) :
     (tateCurve.map f).formalGroup =
       FormalCoordinate.map f tateFormalCoordinate • FormalGroup.𝔾ₘ := by
   rw [WeierstrassCurve.map_formalGroup, formalGroup_tateCurve, FormalGroup.map_smul,
     FormalGroup.map_𝔾ₘ]
 
-/-- Over a field of characteristic `p`, every specialisation of the Tate curve has formal group
-of height `1`, in every characteristic including `2` and `3`. -/
+/-- Over a field of characteristic {lean}`p`, every specialisation of the Tate curve has formal
+group of height $`1`, in every characteristic including $`2` and $`3`. -/
 theorem height_formalGroup_map_tateCurve {K : Type*} [Field K] {p : ℕ} [Fact p.Prime] [CharP K p]
     (f : ℤ⟦X⟧ →+* K) : (tateCurve.map f).formalGroup.height p = 1 := by
   rw [formalGroup_map_tateCurve, FormalGroup.height_smul, FormalGroup.height_𝔾ₘ]

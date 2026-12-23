@@ -9,56 +9,78 @@ public import Mathlib.AlgebraicGeometry.AffineSpace
 public import TauCeti.AlgebraicGeometry.EllipticCurve.Scheme.Geom.BaseChange.Basic
 public import TauCeti.AlgebraicGeometry.EllipticCurve.Scheme.Geom.Glue
 import TauCeti.AlgebraicGeometry.EllipticCurve.Scheme.JInvariant
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# The `j`-invariant of an elliptic curve over a scheme
+# The {forward (full := TauCeti.AlgebraicGeometry.EllipticCurveGeom.j)}`j`-invariant of an elliptic
+curve over a scheme
 
-Let `E` be an elliptic curve over a scheme `S`. Zariski-locally on `S`, `E` is the projective
-model of an elliptic Weierstrass curve, through a pointed Weierstrass chart, and the `j`-invariant
-`WeierstrassCurve.j` of that equation is a function on the base of the chart. Two charts give the
-same function where both are defined, because a pointed isomorphism of projective Weierstrass models
-is a change of variables and the `j`-invariant is invariant under changes of variables
-(`WeierstrassCurve.j_eq_of_isPullback`). These local functions therefore glue to a global function
-`EllipticCurveGeom.j E : Γ(S, ⊤)`, the **`j`-invariant** of `E`. Equivalently it is a morphism
-`EllipticCurveGeom.jMap E : S ⟶ Spec ℤ[j]` to the `j`-line, where `ℤ[j]` is the polynomial ring
-`MvPolynomial PUnit (ULift ℤ)` in one variable, the integral model of the affine line in
-`Mathlib.AlgebraicGeometry.AffineSpace`.
+Let $`E` be an elliptic curve over a scheme $`S`. Zariski-locally on $`S`, $`E` is the projective
+model of an elliptic Weierstrass curve, through a pointed Weierstrass chart, and the
+{forward (full := TauCeti.AlgebraicGeometry.EllipticCurveGeom.j)}`j`-invariant
+{name}`WeierstrassCurve.j` of that equation is a function on the base of the chart. Two charts give
+the same function where both are defined, because a pointed isomorphism of projective Weierstrass
+models is a change of variables and the
+{forward (full := TauCeti.AlgebraicGeometry.EllipticCurveGeom.j)}`j`-invariant is invariant under
+changes of variables ({name}`WeierstrassCurve.j_eq_of_isPullback`). These local functions therefore
+glue to a global function
+{forward_lean (ns := TauCeti.AlgebraicGeometry)}`EllipticCurveGeom.j E` in $`\Gamma(S, \top)`, the
+*{forward (full := TauCeti.AlgebraicGeometry.EllipticCurveGeom.j)}`j`-invariant* of $`E`.
+Equivalently it is a morphism
+{forward_lean (ns := TauCeti.AlgebraicGeometry)}`EllipticCurveGeom.jMap E` of type
+$`S \longrightarrow \operatorname{Spec} \mathbb{Z}[j]` to the
+{forward (full := TauCeti.AlgebraicGeometry.EllipticCurveGeom.j)}`j`-line, where $`\mathbb{Z}[j]` is
+the polynomial ring {lean}`MvPolynomial PUnit (ULift ℤ)` in one variable, the integral model of the
+affine line in {module}`Mathlib.AlgebraicGeometry.AffineSpace`.
 
-The `j`-invariant is compatible with every cartesian morphism of elliptic curves: if `g : E' ⟶ E`
-exhibits `E'` over `S'` as the base change of `E` along `f : S' ⟶ S`, compatibly with the zero
-sections, then `f` pulls back the `j`-invariant of `E` to that of `E'`
-(`EllipticCurveGeom.appTop_j_of_isPullback`). Thus `E ↦ jMap E` is a morphism from the moduli
-problem of elliptic curves to the affine line, constant on isomorphism classes
-(`EllipticCurveGeom.j_eq_of_iso`) and compatible with base change
-(`EllipticCurveGeom.jMap_baseChange`). On the projective model of an elliptic Weierstrass curve
-`W` over `R` it is `W.j` (`WeierstrassCurve.j_toEllipticCurveGeom`, in
-`TauCeti.AlgebraicGeometry.EllipticCurve.Scheme.OfWeierstrass`).
+The {forward (full := TauCeti.AlgebraicGeometry.EllipticCurveGeom.j)}`j`-invariant is compatible
+with every cartesian morphism of elliptic curves: if $`g : E' \longrightarrow E` exhibits $`E'` over
+$`S'` as the base change of $`E` along $`f : S' \longrightarrow S`, compatibly with the zero
+sections, then $`f` pulls back the
+{forward (full := TauCeti.AlgebraicGeometry.EllipticCurveGeom.j)}`j`-invariant of $`E` to that of
+$`E'`
+({forward (full := TauCeti.AlgebraicGeometry.EllipticCurveGeom.appTop_j_of_isPullback)}`EllipticCurveGeom.appTop_j_of_isPullback`).
+Thus $`E \mapsto \operatorname{jMap}(E)` is a morphism from the moduli problem of elliptic curves to
+the affine line, constant on isomorphism classes
+({forward (full := TauCeti.AlgebraicGeometry.EllipticCurveGeom.j_eq_of_iso)}`EllipticCurveGeom.j_eq_of_iso`)
+and compatible with base change
+({forward (full := TauCeti.AlgebraicGeometry.EllipticCurveGeom.jMap_baseChange)}`EllipticCurveGeom.jMap_baseChange`).
+On the projective model of an elliptic Weierstrass curve $`W` over $`R` it is
+{name}`WeierstrassCurve.j` of $`W`
+({name (scope := "TauCeti.AlgebraicGeometry.EllipticCurve.Scheme.OfWeierstrass")}`WeierstrassCurve.j_toEllipticCurveGeom`,
+in {module -checked}`TauCeti.AlgebraicGeometry.EllipticCurve.Scheme.OfWeierstrass`).
 
 ## Main definitions
 
-* `TauCeti.AlgebraicGeometry.EllipticCurveGeom.jMap E`: the `j`-invariant of `E` as a morphism
-  `S ⟶ Spec ℤ[j]`.
-* `TauCeti.AlgebraicGeometry.EllipticCurveGeom.j E`: the `j`-invariant of `E` as a global function
-  on `S`.
+* {forward_lean}`TauCeti.AlgebraicGeometry.EllipticCurveGeom.jMap E`: the
+  {forward (full := TauCeti.AlgebraicGeometry.EllipticCurveGeom.j)}`j`-invariant of $`E` as a
+  morphism $`S \longrightarrow \operatorname{Spec} \mathbb{Z}[j]`.
+* {forward_lean}`TauCeti.AlgebraicGeometry.EllipticCurveGeom.j E`: the
+  {forward (full := TauCeti.AlgebraicGeometry.EllipticCurveGeom.j)}`j`-invariant of $`E` as a global
+  function on $`S`.
 
 ## Main results
 
-* `TauCeti.AlgebraicGeometry.EllipticCurveGeom.baseMap_appTop_j`: on the base of any pointed
-  Weierstrass chart, the `j`-invariant is that of the equation of the chart.
-* `TauCeti.AlgebraicGeometry.EllipticCurveGeom.eq_j_of_atlas`: this characterises it, already on
-  the charts of any one atlas.
-* `TauCeti.AlgebraicGeometry.EllipticCurveGeom.appTop_j_of_isPullback` and
-  `TauCeti.AlgebraicGeometry.EllipticCurveGeom.comp_jMap_of_isPullback`: compatibility with
+* {forward}`TauCeti.AlgebraicGeometry.EllipticCurveGeom.baseMap_appTop_j`: on the base of any
+  pointed Weierstrass chart, the
+  {forward (full := TauCeti.AlgebraicGeometry.EllipticCurveGeom.j)}`j`-invariant is that of the
+  equation of the chart.
+* {forward}`TauCeti.AlgebraicGeometry.EllipticCurveGeom.eq_j_of_atlas`: this characterises it,
+  already on the charts of any one atlas.
+* {forward}`TauCeti.AlgebraicGeometry.EllipticCurveGeom.appTop_j_of_isPullback` and
+  {forward}`TauCeti.AlgebraicGeometry.EllipticCurveGeom.comp_jMap_of_isPullback`: compatibility with
   cartesian morphisms of elliptic curves, in particular with base change
-  (`TauCeti.AlgebraicGeometry.EllipticCurveGeom.j_baseChange` and
-  `TauCeti.AlgebraicGeometry.EllipticCurveGeom.jMap_baseChange`) and with isomorphisms
-  (`TauCeti.AlgebraicGeometry.EllipticCurveGeom.j_eq_of_iso`).
+  ({forward}`TauCeti.AlgebraicGeometry.EllipticCurveGeom.j_baseChange` and
+  {forward}`TauCeti.AlgebraicGeometry.EllipticCurveGeom.jMap_baseChange`) and with isomorphisms
+  ({forward}`TauCeti.AlgebraicGeometry.EllipticCurveGeom.j_eq_of_iso`).
 
 ## References
 
-* N. M. Katz and B. Mazur, *Arithmetic Moduli of Elliptic Curves*, 2.2 and 8.2.
-* P. Deligne and M. Rapoport, *Les schémas de modules de courbes elliptiques*, II.1.
-* [J. H. Silverman, *The Arithmetic of Elliptic Curves*][silverman2009], III.1.
+* N. M. Katz and B. Mazur, _Arithmetic Moduli of Elliptic Curves_, 2.2 and 8.2.
+* P. Deligne and M. Rapoport, _Les schémas de modules de courbes elliptiques_, II.1.
+* {cite "silverman2009"}[J. H. Silverman, _The Arithmetic of Elliptic Curves_], III.1.
 -/
 
 public section
@@ -134,23 +156,25 @@ private theorem map_pieceJMap {k c : PointedWeierstrassChart E.structureMap E.ze
   rw [pieceJMap, pieceJMap, pullback.lift_snd_assoc, Category.assoc,
     comp_jChartMap (IsPullback.id_horiz E.structureMap) (by simp) (by simpa using hh)]
 
-/-- The **`j`-invariant of an elliptic curve** `E` over `S`, as a morphism `S ⟶ Spec ℤ[j]` to the
-`j`-line, where `ℤ[j] = MvPolynomial PUnit (ULift ℤ)`. On the base of every pointed Weierstrass
-chart it is given by the `j`-invariant of the equation of the chart (`baseMap_appTop_j`); these
-local morphisms glue because a pointed isomorphism of projective Weierstrass models preserves the
-`j`-invariant. The corresponding global function on `S` is `EllipticCurveGeom.j E` (`jMap_eq`). -/
+/-- The *{forward}`j`-invariant of an elliptic curve* {lean}`E` over {lean}`S`, as a morphism
+$`S \longrightarrow \operatorname{Spec} \mathbb{Z}[j]` to the {forward}`j`-line, where
+$`\mathbb{Z}[j]` denotes {lean}`MvPolynomial PUnit (ULift ℤ)`. On the base of every pointed
+Weierstrass chart it is given by the {forward}`j`-invariant of the equation of the chart
+({forward}`baseMap_appTop_j`); these local morphisms glue because a pointed isomorphism of
+projective Weierstrass models preserves the {forward}`j`-invariant. The corresponding global
+function on {lean}`S` is {lean}`EllipticCurveGeom.j E` ({forward}`jMap_eq`). -/
 noncomputable def jMap : S ⟶ Spec (.of (MvPolynomial PUnit.{u + 1} (ULift.{u} ℤ))) :=
   glueMorphisms (pieceJMap E) (map_pieceJMap E)
 
-/-- The **`j`-invariant of an elliptic curve** `E` over `S`, as a global function on `S`: the
-coordinate of the morphism `jMap E` to the `j`-line. On the base of every pointed Weierstrass
-chart it is the `j`-invariant of the equation of the chart (`baseMap_appTop_j`), and it is
-compatible with base change (`j_baseChange`). -/
+/-- The *{name}`j`-invariant of an elliptic curve* {lean}`E` over {lean}`S`, as a global function on
+{lean}`S`: the coordinate of the morphism {lean}`jMap E` to the {name}`j`-line. On the base of every
+pointed Weierstrass chart it is the {name}`j`-invariant of the equation of the chart
+({forward}`baseMap_appTop_j`), and it is compatible with base change ({forward}`j_baseChange`). -/
 noncomputable def j : Γ(S, ⊤) :=
   AffineSpace.toSpecMvPolyIntEquiv PUnit E.jMap PUnit.unit
 
-/-- The morphism `jMap E` to the `j`-line is the morphism with coordinate the `j`-invariant
-`EllipticCurveGeom.j E`. -/
+/-- The morphism {lean}`jMap E` to the {name}`j`-line is the morphism with coordinate the
+{name}`j`-invariant {lean}`EllipticCurveGeom.j E`. -/
 theorem jMap_eq : E.jMap = (AffineSpace.toSpecMvPolyIntEquiv PUnit).symm fun _ ↦ E.j :=
   (Equiv.eq_symm_apply _).mpr (funext fun _ ↦ rfl)
 
@@ -163,17 +187,18 @@ private theorem baseMap_comp_jMap (c : PointedWeierstrassChart E.structureMap E.
         (by simp) ≫ pullback.fst _ _ ≫ E.jMap := by rw [pullback.lift_fst_assoc]
     _ = c.jChartMap := by rw [h, pieceJMap, pullback.lift_snd_assoc, Category.id_comp]
 
-/-- **The `j`-invariant on a chart.** On the base of a pointed Weierstrass chart `c` of `E`, the
-`j`-invariant of `E` is the `j`-invariant of the Weierstrass equation of `c`, read through the
-isomorphism of the base of `c` with `Spec c.ring`. -/
+/-- *The {name}`j`-invariant on a chart.* On the base of a pointed Weierstrass chart {lean}`c` of
+{lean}`E`, the {name}`j`-invariant of {lean}`E` is the {name}`j`-invariant of the Weierstrass
+equation of {lean}`c`, read through the isomorphism of the base of {lean}`c` with
+{lean}`Spec c.ring`. -/
 theorem baseMap_appTop_j (c : PointedWeierstrassChart E.structureMap E.zero) :
     c.baseMap.appTop E.j = c.baseIso.hom.appTop ((Scheme.ΓSpecIso c.ring).inv c.equation.j) := by
   rw [j, ← AffineSpace.toSpecMvPolyIntEquiv_comp, baseMap_comp_jMap, jChartMap,
     Equiv.apply_symm_apply, jSection]
 
-/-- **The `j`-invariant is determined by any atlas.** A global function on `S` which, on the base
-of every chart of a pointed Weierstrass atlas of `E`, is the `j`-invariant of the equation of the
-chart, is the `j`-invariant of `E`. -/
+/-- *The {name}`j`-invariant is determined by any atlas.* A global function on {lean}`S` which, on
+the base of every chart of a pointed Weierstrass atlas of {lean}`E`, is the {name}`j`-invariant of
+the equation of the chart, is the {name}`j`-invariant of {lean}`E`. -/
 theorem eq_j_of_atlas (A : PointedWeierstrassAtlas E.structureMap E.zero) {x : Γ(S, ⊤)}
     (hx : ∀ i, (A.chart i).baseMap.appTop x =
       (A.chart i).baseIso.hom.appTop ((Scheme.ΓSpecIso (A.chart i).ring).inv
@@ -194,10 +219,11 @@ theorem eq_j_of_atlas (A : PointedWeierstrassAtlas E.structureMap E.zero) {x : �
 variable {E} {S' : Scheme.{u}} {E' : EllipticCurveGeom S'} {f : S' ⟶ S}
   {g : E'.carrier ⟶ E.carrier}
 
-/-- **The `j`-invariant commutes with base change.** Let `g : E' ⟶ E` be a morphism of elliptic
-curves lying over `f : S' ⟶ S`, such that the square formed by `g`, `f` and the structure
-morphisms is a pullback square, and carrying the zero section of `E'` to that of `E`. Then `f`
-pulls back the `j`-invariant of `E` to that of `E'`. -/
+/-- *The {name}`j`-invariant commutes with base change.* Let $`g : E' \longrightarrow E` be a
+morphism of elliptic curves lying over $`f : S' \longrightarrow S`, such that the square formed by
+{lean}`g`, {lean}`f` and the structure morphisms is a pullback square, and carrying the zero section
+of {lean}`E'` to that of {lean}`E`. Then {lean}`f` pulls back the {name}`j`-invariant of {lean}`E`
+to that of {lean}`E'`. -/
 theorem appTop_j_of_isPullback (hg : IsPullback g E'.structureMap E.structureMap f)
     (h0 : E'.zero ≫ g = f ≫ E.zero) : f.appTop E.j = E'.j := by
   -- charts `k s` of `E'` around each point `s`, with bases mapping over `f` into charts of `E`
@@ -207,9 +233,10 @@ theorem appTop_j_of_isPullback (hg : IsPullback g E'.structureMap E.structureMap
     CommRingCat.comp_apply, baseMap_appTop_j]
   exact appTop_jSection hg h0 (hh s)
 
-/-- **The morphism to the `j`-line commutes with base change.** A morphism `g : E' ⟶ E` of elliptic
-curves over `f : S' ⟶ S` forming a pullback square with the structure morphisms and carrying the
-zero section to the zero section satisfies `f ≫ jMap E = jMap E'`. -/
+/-- *The morphism to the {name}`j`-line commutes with base change.* A morphism
+$`g : E' \longrightarrow E` of elliptic curves over $`f : S' \longrightarrow S` forming a pullback
+square with the structure morphisms and carrying the zero section to the zero section satisfies
+{lean}`f ≫ jMap E = jMap E'`. -/
 @[reassoc]
 theorem comp_jMap_of_isPullback (hg : IsPullback g E'.structureMap E.structureMap f)
     (h0 : E'.zero ≫ g = f ≫ E.zero) : f ≫ E.jMap = E'.jMap := by
@@ -217,9 +244,9 @@ theorem comp_jMap_of_isPullback (hg : IsPullback g E'.structureMap E.structureMa
   refine (AffineSpace.toSpecMvPolyIntEquiv PUnit).injective (funext fun _ ↦ ?_)
   rw [AffineSpace.toSpecMvPolyIntEquiv_comp, Equiv.apply_symm_apply, Equiv.apply_symm_apply]
 
-/-- **The `j`-invariant is an isomorphism invariant.** Elliptic curves over `S` whose total spaces
-are isomorphic over `S`, by an isomorphism carrying the zero section to the zero section, have the
-same `j`-invariant. -/
+/-- *The {name}`j`-invariant is an isomorphism invariant.* Elliptic curves over {lean}`S` whose
+total spaces are isomorphic over {lean}`S`, by an isomorphism carrying the zero section to the zero
+section, have the same {name}`j`-invariant. -/
 theorem j_eq_of_iso {E' : EllipticCurveGeom S} (e : E'.carrier ≅ E.carrier)
     (he : e.hom ≫ E.structureMap = E'.structureMap) (h0 : E'.zero ≫ e.hom = E.zero) :
     E'.j = E.j := by
@@ -229,12 +256,14 @@ theorem j_eq_of_iso {E' : EllipticCurveGeom S} (e : E'.carrier ≅ E.carrier)
 
 variable (E) (f : S' ⟶ S)
 
-/-- The `j`-invariant of the base change `E.baseChange f` is the pullback of that of `E`. -/
+/-- The {name}`j`-invariant of the base change {lean}`E.baseChange f` is the pullback of that of
+{lean}`E`. -/
 @[simp]
 theorem j_baseChange : (E.baseChange f).j = f.appTop E.j :=
   (appTop_j_of_isPullback (E.isPullback_baseChange f) (by simp)).symm
 
-/-- The morphism to the `j`-line of the base change `E.baseChange f` is `f ≫ jMap E`. -/
+/-- The morphism to the {name}`j`-line of the base change {lean}`E.baseChange f` is
+{lean}`f ≫ jMap E`. -/
 @[simp]
 theorem jMap_baseChange : (E.baseChange f).jMap = f ≫ E.jMap :=
   (comp_jMap_of_isPullback (E.isPullback_baseChange f) (by simp)).symm

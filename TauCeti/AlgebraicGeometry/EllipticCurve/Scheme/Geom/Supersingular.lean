@@ -9,52 +9,61 @@ public import TauCeti.AlgebraicGeometry.EllipticCurve.Scheme.FieldPoints.Basic
 public import TauCeti.AlgebraicGeometry.EllipticCurve.Supersingular
 import TauCeti.AlgebraicGeometry.EllipticCurve.Scheme.Geom.MulBy.Finite
 import TauCeti.AlgebraicGeometry.RationalPoint.Geometric
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Supersingular elliptic curves over a field
 
-An elliptic curve `E` over a field `K` is **supersingular at `p`** when the finite group scheme
-`E[p]` is connected (`EllipticCurveGeom.IsSupersingular`). For `p` the characteristic of `K` this
-is the connected case of the connected–étale dichotomy of `E[p]`: the curve is supersingular when
-`E[p]` is infinitesimal, and ordinary otherwise. The definition is intrinsic to the group scheme
-and uses no Weierstrass equation.
+An elliptic curve $`E` over a field $`K` is *supersingular at $`p`* when the finite group scheme
+$`E[p]` is connected
+({forward (full := TauCeti.AlgebraicGeometry.EllipticCurveGeom.IsSupersingular)}`EllipticCurveGeom.IsSupersingular`).
+For $`p` the characteristic of $`K` this is the connected case of the connected–étale dichotomy of
+$`E[p]`: the curve is supersingular when $`E[p]` is infinitesimal, and ordinary otherwise. The
+definition is intrinsic to the group scheme and uses no Weierstrass equation.
 
-`E[p]` is finite over `K` for `p ≠ 0`, with the rational point `0`. Such a scheme is connected
-exactly when it has a single point, and then that point is `0`, whose residue field is `K`; so
-`E[p]` is connected exactly when it has no point with values in an algebraically closed field
-other than `0` (`EllipticCurveGeom.isSupersingular_iff_of_isPullback`). These points are read on
-any elliptic curve `E'` over an algebraically closed field `Ω` which is a base change of `E`.
+$`E[p]` is finite over $`K` for $`p \ne 0`, with the rational point $`0`. Such a scheme is connected
+exactly when it has a single point, and then that point is $`0`, whose residue field is $`K`; so
+$`E[p]` is connected exactly when it has no point with values in an algebraically closed field other
+than $`0`
+({forward (full := TauCeti.AlgebraicGeometry.EllipticCurveGeom.isSupersingular_iff_of_isPullback)}`EllipticCurveGeom.isSupersingular_iff_of_isPullback`).
+These points are read on any elliptic curve $`E'` over an algebraically closed field $`\Omega` which
+is a base change of $`E`.
 
-For the curve of an elliptic Weierstrass equation `W`, the base change of its projective model to
-the algebraic closure of `K` is the projective model of `W` there, and the points of `E[p]` with
-values in it are the `p`-torsion points of `W` over the algebraic closure. Hence `E[p]` is connected
-exactly when `W` is supersingular at `p` in the sense of `WeierstrassCurve.IsSupersingular`
-(`WeierstrassCurve.isSupersingular_toEllipticCurveGeom_iff`). The comparison holds over imperfect
-fields too: both sides read the points over an algebraic closure, as they must. Over `𝔽₂(t)` the
-curve `y² + xy = x³ + t` is ordinary, and its point `(0, √t)` of order two is defined only over
-the purely inseparable extension `𝔽₂(√t)`; there `E[2]` has two points, so it is not connected.
+For the curve of an elliptic Weierstrass equation $`W`, the base change of its projective model to
+the algebraic closure of $`K` is the projective model of $`W` there, and the points of $`E[p]` with
+values in it are the $`p`-torsion points of $`W` over the algebraic closure. Hence $`E[p]` is
+connected exactly when $`W` is supersingular at $`p` in the sense of
+{name}`WeierstrassCurve.IsSupersingular`
+({forward}`WeierstrassCurve.isSupersingular_toEllipticCurveGeom_iff`). The comparison holds over
+imperfect fields too: both sides read the points over an algebraic closure, as they must. Over
+$`\mathbb{F}_2(t)` the curve $`y^2 + xy = x^3 + t` is ordinary, and its point $`(0, \sqrt{t})` of
+order two is defined only over the purely inseparable extension $`\mathbb{F}_2(\sqrt{t})`; there
+$`E[2]` has two points, so it is not connected.
 
-For `p = 0` the definition is the connectedness of `E[0] = E`, which holds, while no curve is
-supersingular at `0` in the sense of `WeierstrassCurve.IsSupersingular`; the comparison needs
-`p ≠ 0`.
+For $`p = 0` the definition is the connectedness of $`E[0] = E`, which holds, while no curve is
+supersingular at $`0` in the sense of {name}`WeierstrassCurve.IsSupersingular`; the comparison needs
+$`p \ne 0`.
 
 ## Main definitions
 
-* `TauCeti.AlgebraicGeometry.EllipticCurveGeom.IsSupersingular`: `E[p]` is connected.
+* {forward}`TauCeti.AlgebraicGeometry.EllipticCurveGeom.IsSupersingular`: $`E[p]` is connected.
 
 ## Main results
 
-* `TauCeti.AlgebraicGeometry.EllipticCurveGeom.isSupersingular_iff_of_isPullback`: for `p ≠ 0`,
-  `E` is supersingular at `p` if and only if `E'[p]` has no point with values in `Ω` other than
-  zero, for a base change `E'` of `E` to an algebraically closed field `Ω`.
-* `TauCeti.AlgebraicGeometry.EllipticCurveGeom.isSupersingular_iff_of_isAlgClosed`: the case
-  where `K` itself is algebraically closed.
-* `WeierstrassCurve.isSupersingular_toEllipticCurveGeom_iff`: for `p ≠ 0`, the elliptic curve of
-  an elliptic Weierstrass equation `W` is supersingular at `p` if and only if `W` is.
+* {forward}`TauCeti.AlgebraicGeometry.EllipticCurveGeom.isSupersingular_iff_of_isPullback`: for
+  $`p \ne 0`, $`E` is supersingular at $`p` if and only if $`E'[p]` has no point with values in
+  $`\Omega` other than zero, for a base change $`E'` of $`E` to an algebraically closed field
+  $`\Omega`.
+* {forward}`TauCeti.AlgebraicGeometry.EllipticCurveGeom.isSupersingular_iff_of_isAlgClosed`: the
+  case where $`K` itself is algebraically closed.
+* {forward}`WeierstrassCurve.isSupersingular_toEllipticCurveGeom_iff`: for $`p \ne 0`, the elliptic
+  curve of an elliptic Weierstrass equation $`W` is supersingular at $`p` if and only if $`W` is.
 
 ## References
 
-* [J. Silverman, *The Arithmetic of Elliptic Curves*][silverman2009], V.3.1.
+* {cite "silverman2009"}[J. Silverman, _The Arithmetic of Elliptic Curves_], V.3.1.
 -/
 
 public section
@@ -67,16 +76,18 @@ namespace TauCeti.AlgebraicGeometry.EllipticCurveGeom
 
 variable {K : Type u} [Field K]
 
-/-- **A supersingular elliptic curve over a field.** An elliptic curve `E` over a field `K` is
-supersingular at `p` when the finite group scheme `E[p]` is connected. For `p` the characteristic
-of `K` this says that `E[p]` is infinitesimal. For `p ≠ 0` it says that `E[p]` has no nonzero point
-over an algebraically closed field (`isSupersingular_iff_of_isPullback`); for the curve of a
-Weierstrass equation it is supersingularity in the sense of `WeierstrassCurve.IsSupersingular`
-(`WeierstrassCurve.isSupersingular_toEllipticCurveGeom_iff`). -/
+/-- *A supersingular elliptic curve over a field.* An elliptic curve {lean}`E` over a field
+{lean}`K` is supersingular at {lean}`p` when the finite group scheme $`E[p]` is connected. For
+{lean}`p` the characteristic of {lean}`K` this says that $`E[p]` is infinitesimal. For $`p \ne 0` it
+says that $`E[p]` has no nonzero point over an algebraically closed field
+({forward}`isSupersingular_iff_of_isPullback`); for the curve of a Weierstrass equation it is
+supersingularity in the sense of {name}`WeierstrassCurve.IsSupersingular`
+({forward}`WeierstrassCurve.isSupersingular_toEllipticCurveGeom_iff`). -/
 def IsSupersingular (p : ℕ) (E : EllipticCurveGeom (Spec (.of K))) : Prop :=
   ConnectedSpace (E.torsion p).X.left
 
-/-- An elliptic curve `E` over a field is supersingular at `p` exactly when `E[p]` is connected. -/
+/-- An elliptic curve {lean}`E` over a field is supersingular at {lean}`p` exactly when $`E[p]` is
+connected. -/
 theorem isSupersingular_iff {p : ℕ} {E : EllipticCurveGeom (Spec (.of K))} :
     E.IsSupersingular p ↔ ConnectedSpace (E.torsion p).X.left :=
   Iff.rfl
@@ -84,10 +95,12 @@ theorem isSupersingular_iff {p : ℕ} {E : EllipticCurveGeom (Spec (.of K))} :
 variable {Ω : Type u} [Field Ω] [IsAlgClosed Ω] [Algebra K Ω] {E : EllipticCurveGeom (Spec (.of K))}
   {E' : EllipticCurveGeom (Spec (.of Ω))} {g : E'.carrier ⟶ E.carrier}
 
-/-- **Supersingularity is read on geometric points.** Let `E'` be the base change of an elliptic
-curve `E` over `K` to an algebraically closed field `Ω` over `K`, through a morphism `g : E' ⟶ E`
-forming a pullback square over `Spec Ω ⟶ Spec K` and carrying zero to zero. For `p ≠ 0`, `E` is
-supersingular at `p` if and only if the only point of `E'[p]` with values in `Ω` is zero. -/
+/-- *Supersingularity is read on geometric points.* Let {lean}`E'` be the base change of an elliptic
+curve {lean}`E` over {lean}`K` to an algebraically closed field {lean}`Ω` over {lean}`K`, through a
+morphism $`g : E' \longrightarrow E` forming a pullback square over
+$`\operatorname{Spec} \Omega \longrightarrow \operatorname{Spec} K` and carrying zero to zero. For
+$`p \ne 0`, {lean}`E` is supersingular at {lean}`p` if and only if the only point of $`E'[p]` with
+values in {lean}`Ω` is zero. -/
 theorem isSupersingular_iff_of_isPullback
     (hg : IsPullback g E'.structureMap E.structureMap
       (Spec.map (CommRingCat.ofHom (algebraMap K Ω))))
@@ -114,9 +127,9 @@ theorem isSupersingular_iff_of_isPullback
     rw [← h1, ← ht.lift_fst a (𝟙 _) (by simpa using ha), ← hy]
     simp [t]
 
-/-- **Supersingularity over an algebraically closed field.** For `p ≠ 0`, an elliptic curve `E`
-over an algebraically closed field `K` is supersingular at `p` if and only if the only point of
-`E[p]` with values in `K` is zero. -/
+/-- *Supersingularity over an algebraically closed field.* For $`p \ne 0`, an elliptic curve
+{lean}`E` over an algebraically closed field {lean}`K` is supersingular at {lean}`p` if and only if
+the only point of $`E[p]` with values in {lean}`K` is zero. -/
 theorem isSupersingular_iff_of_isAlgClosed [IsAlgClosed K] {p : ℕ} (hp : p ≠ 0) :
     E.IsSupersingular p ↔ ∀ y : 𝟙_ (Over (Spec (.of K))) ⟶ (E.torsion p).X, y = 1 := by
   have hq : Spec.map (CommRingCat.ofHom (algebraMap K K)) = 𝟙 _ := by
@@ -132,10 +145,11 @@ open TauCeti.AlgebraicGeometry
 
 variable {K : Type u} [Field K] (W : WeierstrassCurve K) [W.IsElliptic]
 
-/-- **The comparison of the two notions of supersingularity.** For an elliptic Weierstrass curve
-`W` over a field `K` and `p ≠ 0`, the elliptic curve of the projective model of `W` is
-supersingular at `p`, that is `E[p]` is connected, if and only if `W` is supersingular at `p`, that
-is `W` has no nonzero `p`-torsion point over the algebraic closure of `K`. -/
+/-- *The comparison of the two notions of supersingularity.* For an elliptic Weierstrass curve
+{lean}`W` over a field {lean}`K` and $`p \ne 0`, the elliptic curve of the projective model of
+{lean}`W` is supersingular at {lean}`p`, that is $`E[p]` is connected, if and only if {lean}`W` is
+supersingular at {lean}`p`, that is {lean}`W` has no nonzero {lean}`p`-torsion point over the
+algebraic closure of {lean}`K`. -/
 theorem isSupersingular_toEllipticCurveGeom_iff {p : ℕ} (hp : p ≠ 0) :
     (toEllipticCurveGeom W).IsSupersingular p ↔ W.IsSupersingular p := by
   classical

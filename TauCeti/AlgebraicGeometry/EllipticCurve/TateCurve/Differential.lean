@@ -7,46 +7,52 @@ module
 
 public import TauCeti.AlgebraicGeometry.EllipticCurve.TateCurve.FormalPoint
 public import TauCeti.RingTheory.PowerSeries.EulerDiffDerivation
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The canonical differential of the Tate curve
 
-On the formal neighbourhood `R⟦u⟧⟦v⟧` of the node of the Tate curve, with `q = u v`, the formal
-Tate point `(X, Y)` (`TauCeti.tateFormalX`, `TauCeti.tateFormalY`) is the expansion of the Tate
-uniformisation `u ↦ (X(u), Y(u))`. The parameter `u` is multiplicative, so the natural
-differential on the source is `du / u`, and the derivation dual to it at fixed `q` is
-`u ∂/∂u - v ∂/∂v` (`PowerSeries.eulerDiffDerivation`): it sends `uᵃ vᵇ` to `(a - b) uᵃ vᵇ`, so it
-kills every series in `q = u v`, in particular the coefficients `a₄(q)` and `a₆(q)` of the curve.
+On the formal neighbourhood $`R[[u]][[v]]` of the node of the Tate curve, with $`q = u v`, the
+formal Tate point $`(X, Y)` ({name}`TauCeti.tateFormalX`, {name}`TauCeti.tateFormalY`) is the
+expansion of the Tate uniformisation $`u \mapsto (X(u), Y(u))`. The parameter $`u` is
+multiplicative, so the natural differential on the source is $`du / u`, and the derivation dual to
+it at fixed $`q` is $`u \partial/\partial u - v \partial/\partial v`
+({name}`PowerSeries.eulerDiffDerivation`): it sends $`u^a v^b` to $`(a - b) u^a v^b`, so it kills
+every series in $`q = u v`, in particular the coefficients $`a_4(q)` and $`a_6(q)` of the curve.
 
 The main results say that the Weierstrass invariant differential
-`ω = dx / (2y + a₁x + a₃) = -dy / (a₁y - 3x² - 2a₂x - a₄)` pulls back to `du / u`:
+$`\omega = dx / (2y + a_1x + a_3) = -dy / (a_1y - 3x^2 - 2a_2x - a_4)` pulls back to $`du / u`:
 
-`(u ∂/∂u - v ∂/∂v) X = 2Y + X`  and  `(u ∂/∂u - v ∂/∂v) Y = 3X² + a₄(q) - Y`.
+$`(u \partial/\partial u - v \partial/\partial v) X = 2Y + X` and
+$`(u \partial/\partial u - v \partial/\partial v) Y = 3X^2 + a_4(q) - Y`.
 
-In terms of the partial derivatives `W_X` and `W_Y` of the Weierstrass polynomial, these are
-`W_Y(X, Y) = D X` and `W_X(X, Y) = -D Y`. This is the canonical differential of the Tate curve,
-the trivialisation of the Hodge line `ω` with respect to which the Tate curve's `q`-expansions are
-taken. Over a complete non-archimedean field it is the identity `u X'(u) = 2Y(u) + X(u)` for the
-analytic Tate coordinates; this file proves only the formal identity, for every commutative
-coefficient ring, including residue characteristics `2` and `3`.
+In terms of the partial derivatives $`W_X` and $`W_Y` of the Weierstrass polynomial, these are
+$`W_Y(X, Y) = D X` and $`W_X(X, Y) = -D Y`. This is the canonical differential of the Tate curve,
+the trivialisation of the Hodge line $`\omega` with respect to which the Tate curve's
+$`q`-expansions are taken. Over a complete non-archimedean field it is the identity
+$`u X'(u) = 2Y(u) + X(u)` for the analytic Tate coordinates; this file proves only the formal
+identity, for every commutative coefficient ring, including residue characteristics $`2` and $`3`.
 
-The derivation anticommutes with the exchange `u ↔ v` (`PowerSeries.swap_eulerDiffDerivation`),
-which maps the formal Tate point to its negative: inversion `u ↦ u⁻¹` changes the sign of
-`du / u`, as the automorphism `[-1]` changes the sign of `ω`.
+The derivation anticommutes with the exchange $`u \leftrightarrow v`
+({name}`PowerSeries.swap_eulerDiffDerivation`), which maps the formal Tate point to its negative:
+inversion $`u \mapsto u^{-1}` changes the sign of $`du / u`, as the automorphism $`[-1]` changes the
+sign of $`\omega`.
 
 ## Main results
 
-* `TauCeti.eulerDiffDerivation_tateParamHom`: it kills the substitution `q = u v`.
-* `TauCeti.eulerDiffDerivation_tateFormalX`: `D X = 2Y + X`.
-* `TauCeti.eulerDiffDerivation_tateFormalY`: `D Y = 3X² + a₄(q) - Y`.
-* `TauCeti.evalEval_polynomialY_tateFormalX_tateFormalY` and
-  `TauCeti.evalEval_polynomialX_tateFormalX_tateFormalY`: `W_Y(X, Y) = D X` and
-  `W_X(X, Y) = -D Y`, so `ω = dx / W_Y = -dy / W_X` pulls back to `du / u`.
+* {forward}`TauCeti.eulerDiffDerivation_tateParamHom`: it kills the substitution $`q = u v`.
+* {forward}`TauCeti.eulerDiffDerivation_tateFormalX`: $`D X = 2Y + X`.
+* {forward}`TauCeti.eulerDiffDerivation_tateFormalY`: $`D Y = 3X^2 + a_4(q) - Y`.
+* {forward}`TauCeti.evalEval_polynomialY_tateFormalX_tateFormalY` and
+  {forward}`TauCeti.evalEval_polynomialX_tateFormalX_tateFormalY`: $`W_Y(X, Y) = D X` and
+  $`W_X(X, Y) = -D Y`, so $`\omega = dx / W_Y = -dy / W_X` pulls back to $`du / u`.
 
 ## References
 
-* J. H. Silverman, *Advanced Topics in the Arithmetic of Elliptic Curves*, GTM 151, §V.1.
-* N. M. Katz, *p-adic properties of modular schemes and modular forms*, in *Modular functions of
+* J. H. Silverman, _Advanced Topics in the Arithmetic of Elliptic Curves_, GTM 151, §V.1.
+* N. M. Katz, _p-adic properties of modular schemes and modular forms_, in *Modular functions of
   one variable III*, Lecture Notes in Math. 350, Springer (1973), Appendix 1.
 -/
 
@@ -58,7 +64,9 @@ namespace TauCeti
 
 variable {R : Type*} [CommRing R]
 
-/-- The derivation `u ∂/∂u - v ∂/∂v` kills every series in `q = u v`. -/
+/-- The derivation $`u \partial/\partial u - v \partial/\partial v` kills every series in
+$`q = u v`.
+-/
 @[simp]
 theorem eulerDiffDerivation_tateParamHom (g : ℤ⟦X⟧) :
     eulerDiffDerivation R (tateParamHom R g) = 0 := by
@@ -68,9 +76,10 @@ theorem eulerDiffDerivation_tateParamHom (g : ℤ⟦X⟧) :
   · simp [h]
   · simp
 
-/-- **The canonical differential, first coordinate**: `(u ∂/∂u - v ∂/∂v) X = 2Y + X` for the formal
-Tate point `(X, Y)`. Since `a₁ = 1` and `a₃ = 0`, this says that `dx / (2y + a₁x + a₃)` pulls back
-to `du / u`. -/
+/-- *The canonical differential, first coordinate*:
+$`(u \partial/\partial u - v \partial/\partial v) X = 2Y + X` for the formal Tate point $`(X, Y)`.
+Since $`a_1 = 1` and $`a_3 = 0`, this says that $`dx / (2y + a_1x + a_3)` pulls back to $`du / u`.
+-/
 @[simp]
 theorem eulerDiffDerivation_tateFormalX :
     eulerDiffDerivation R (tateFormalX R) = 2 * tateFormalY R + tateFormalX R := by
@@ -106,8 +115,8 @@ theorem eulerDiffDerivation_tateFormalX :
       linear_combination -hc
     · ring
 
-/-- The value `2Y + X` of `W_Y` at the formal Tate point is nonzero: its coefficient of `u` is
-`1`. -/
+/-- The value $`2Y + X` of $`W_Y` at the formal Tate point is nonzero: its coefficient of $`u` is
+$`1`. -/
 private theorem two_mul_tateFormalY_add_tateFormalX_ne_zero [Nontrivial R] :
     2 * tateFormalY R + tateFormalX R ≠ 0 := by
   intro h
@@ -116,18 +125,19 @@ private theorem two_mul_tateFormalY_add_tateFormalX_ne_zero [Nontrivial R] :
     map_zero] at h1
   norm_num [Nat.dist] at h1
 
-/-- **The invariant differential pulls back to `du / u`, in terms of `W_Y`**: at the formal Tate
-point `(X, Y)` of the Tate curve with `q = u v`, the partial derivative `W_Y = 2y + a₁x + a₃` of
-the Weierstrass polynomial is `(u ∂/∂u - v ∂/∂v) X`. -/
+/-- *The invariant differential pulls back to $`du / u`, in terms of $`W_Y`*: at the formal Tate
+point $`(X, Y)` of the Tate curve with $`q = u v`, the partial derivative $`W_Y = 2y + a_1x + a_3`
+of the Weierstrass polynomial is $`(u \partial/\partial u - v \partial/\partial v) X`. -/
 theorem evalEval_polynomialY_tateFormalX_tateFormalY :
     (tateCurve.map (tateParamHom R)).toAffine.polynomialY.evalEval (tateFormalX R)
       (tateFormalY R) = eulerDiffDerivation R (tateFormalX R) := by
   rw [WeierstrassCurve.Affine.evalEval_polynomialY, eulerDiffDerivation_tateFormalX]
   simp
 
-/-- **The canonical differential, second coordinate**: `(u ∂/∂u - v ∂/∂v) Y = 3X² + a₄(q) - Y`
-for the formal Tate point `(X, Y)`, where `a₄(q)` is substituted at `q = u v`. With
-`a₁ = 1` and `a₂ = 0`, this says that `-dy / (a₁y - 3x² - 2a₂x - a₄)` pulls back to `du / u`. -/
+/-- *The canonical differential, second coordinate*:
+$`(u \partial/\partial u - v \partial/\partial v) Y = 3X^2 + a_4(q) - Y` for the formal Tate point
+$`(X, Y)`, where $`a_4(q)` is substituted at $`q = u v`. With $`a_1 = 1` and $`a_2 = 0`, this says
+that $`-dy / (a_1y - 3x^2 - 2a_2x - a_4)` pulls back to $`du / u`. -/
 @[simp]
 theorem eulerDiffDerivation_tateFormalY :
     eulerDiffDerivation R (tateFormalY R) =
@@ -157,9 +167,10 @@ theorem eulerDiffDerivation_tateFormalY :
     map_map_tateFormalX, map_map_tateFormalY, map_ofNat,
     map_map_tateParamHom] at h
 
-/-- **The invariant differential pulls back to `du / u`, in terms of `W_X`**: at the formal Tate
-point `(X, Y)` of the Tate curve with `q = u v`, the partial derivative
-`W_X = a₁y - 3x² - 2a₂x - a₄` of the Weierstrass polynomial is `-(u ∂/∂u - v ∂/∂v) Y`. -/
+/-- *The invariant differential pulls back to $`du / u`, in terms of $`W_X`*: at the formal Tate
+point $`(X, Y)` of the Tate curve with $`q = u v`, the partial derivative
+$`W_X = a_1y - 3x^2 - 2a_2x - a_4` of the Weierstrass polynomial is
+$`-(u \partial/\partial u - v \partial/\partial v) Y`. -/
 theorem evalEval_polynomialX_tateFormalX_tateFormalY :
     (tateCurve.map (tateParamHom R)).toAffine.polynomialX.evalEval (tateFormalX R)
       (tateFormalY R) = -eulerDiffDerivation R (tateFormalY R) := by

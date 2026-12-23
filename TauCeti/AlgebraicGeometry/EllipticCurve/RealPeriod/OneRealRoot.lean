@@ -8,20 +8,21 @@ module
 public import TauCeti.AlgebraicGeometry.EllipticCurve.RealPeriod.Basic
 public import Mathlib.MeasureTheory.Integral.Bochner.Basic
 
+set_option doc.verso true
+
 /-!
 # The real period in the one-real-root case
 
-For a real Weierstrass curve with
-`Ψ₂Sq(x) = 4 (x - e) ((x - a)² + b²)` and `b ≠ 0`, the discriminant is negative
-and the positive locus of `Ψ₂Sq` is exactly `(e, ∞)`. Consequently its real period
-is twice the integral of the inverse square root of this cubic over
-that half-line. This reduces evaluation of the period to a single cubic integral,
-without a separate ellipticity hypothesis or a choice of roots.
+For a real Weierstrass curve with $`\Psi_2\mathrm{Sq}(x) = 4 (x - e) ((x - a)^2 + b^2)` and
+$`b \ne 0`, the discriminant is negative and the positive locus of {name}`WeierstrassCurve.Ψ₂Sq` is
+exactly $`(e, \infty)`. Consequently its real period is twice the integral of the inverse square
+root of this cubic over that half-line. This reduces evaluation of the period to a single cubic
+integral, without a separate ellipticity hypothesis or a choice of roots.
 
 ## References
 
-* J. E. Cremona, *Algorithms for Modular Elliptic Curves*, second edition, §3.7.
-* J. Silverman, *The Arithmetic of Elliptic Curves*, Appendix C, §16.
+* J. E. Cremona, _Algorithms for Modular Elliptic Curves_, second edition, §3.7.
+* J. Silverman, _The Arithmetic of Elliptic Curves_, Appendix C, §16.
 -/
 
 public section
@@ -65,7 +66,7 @@ theorem isElliptic_of_one_real_root (hb : b ≠ 0)
     W.IsElliptic :=
   ⟨isUnit_iff_ne_zero.mpr (W.Δ_neg_of_one_real_root hb hW).ne⟩
 
-/-- The positive locus of the cubic in the one-real-root case is the half-line `(e, ∞)`. -/
+/-- The positive locus of the cubic in the one-real-root case is the half-line $`(e, \infty)`. -/
 theorem eval_Ψ₂Sq_pos_iff_of_one_real_root (hb : b ≠ 0)
     (hW : ∀ x, W.Ψ₂Sq.eval x = 4 * (x - e) * ((x - a) ^ 2 + b ^ 2)) (x : ℝ) :
     0 < W.Ψ₂Sq.eval x ↔ e < x := by
@@ -93,7 +94,7 @@ theorem ofReal_realPeriod_eq_of_one_real_root (hb : b ≠ 0)
   let := W.isElliptic_of_one_real_root hb hW
   rw [W.ofReal_realPeriod, W.realPeriodLIntegral_eq_of_one_real_root hb hW]
 
-/-- The real period is twice the real cubic integral on `(e, ∞)`. -/
+/-- The real period is twice the real cubic integral on $`(e, \infty)`. -/
 theorem realPeriod_eq_integral_of_one_real_root (hb : b ≠ 0)
     (hW : ∀ x, W.Ψ₂Sq.eval x = 4 * (x - e) * ((x - a) ^ 2 + b ^ 2)) :
     W.realPeriod =

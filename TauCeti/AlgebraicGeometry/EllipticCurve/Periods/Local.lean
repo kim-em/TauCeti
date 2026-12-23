@@ -11,73 +11,87 @@ public import TauCeti.Analysis.SpecialFunctions.Elliptic.Period.Covolume
 public import TauCeti.Analysis.SpecialFunctions.Elliptic.Period.Integral
 import TauCeti.Analysis.SpecialFunctions.Elliptic.Period.Conjugation
 import TauCeti.NumberTheory.NumberField.InfinitePlace.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Local periods of an elliptic curve at the infinite places
 
-Let `W` be an elliptic Weierstrass equation over a field `K` and `v` an infinite place of `K`,
-with `Λ_v` the period lattice of the complex equation `W.map v.embedding`. The **local period**
-`WeierstrassCurve.localPeriod W v` is
+Let $`W` be an elliptic Weierstrass equation over a field $`K` and $`v` an infinite place of $`K`,
+with $`\Lambda_v` the period lattice of the complex equation {name}`WeierstrassCurve.map` of $`W`
+along $`v`'s {name}`NumberField.InfinitePlace.embedding`. The *local period*
+{forward}`WeierstrassCurve.localPeriod` of $`W` at $`v` is
 
-* at a real place, the number of real components of the real equation `W_v` times the least
-  positive real period of `Λ_v`; this is the real period `2 ∫ dx / √Ψ₂Sq(x)` of `W_v`
-  (`WeierstrassCurve.localPeriod_eq_realPeriod`, through
-  `WeierstrassCurve.realPeriod_eq_realComponentCount_mul_leastPositiveRealPeriod`);
-* at a complex place, twice the covolume of `Λ_v`; classically this is `|∫ ω ∧ conj ω|` over
-  `ℂ / Λ_v`, an identification not made here. It does not depend on which of the two conjugate
-  embeddings represents `v`
-  (`WeierstrassCurve.localPeriod_mk_of_isComplex`, through
-  `WeierstrassCurve.covolume_periodLattice_map_eq_of_mk_eq`).
+* at a real place, the number of real components of the real equation $`W_v` times the least
+  positive real period of $`\Lambda_v`; this is the real period
+  $`2 \int dx / \sqrt{\operatorname{\Psi_2Sq}(x)}` of $`W_v`
+  ({forward}`WeierstrassCurve.localPeriod_eq_realPeriod`, through
+  {name}`WeierstrassCurve.realPeriod_eq_realComponentCount_mul_leastPositiveRealPeriod`);
+* at a complex place, twice the covolume of $`\Lambda_v`; classically this is
+  $`\left|\int \omega \wedge \operatorname{conj}(\omega)\right|` over $`\mathbb{C} / \Lambda_v`, an
+  identification not made here. It does not depend on which of the two conjugate embeddings
+  represents $`v` ({forward}`WeierstrassCurve.localPeriod_mk_of_isComplex`, through
+  {forward}`WeierstrassCurve.covolume_periodLattice_map_eq_of_mk_eq`).
 
-Over `ℚ` the local period at the unique infinite place is the real period of the equation over
-`ℝ` (`WeierstrassCurve.localPeriod_rat`); for a global minimal equation this real period is the
-real period `WeierstrassCurve.minimalRealPeriod` of the curve
-(`WeierstrassCurve.IsGlobalMinimal.minimalRealPeriod_eq`).
+Over $`\mathbb{Q}` the local period at the unique infinite place is the real period of the equation
+over $`\mathbb{R}` ({forward}`WeierstrassCurve.localPeriod_rat`); for a global minimal equation this
+real period is the real period
+{name (scope := "TauCeti.AlgebraicGeometry.EllipticCurve.MinimalModel.RealPeriod")}`WeierstrassCurve.minimalRealPeriod`
+of the curve
+({name (scope := "TauCeti.AlgebraicGeometry.EllipticCurve.MinimalModel.RealPeriod")}`WeierstrassCurve.IsGlobalMinimal.minimalRealPeriod_eq`).
 
-A change of variables with scaling factor `u` multiplies the local period at `v` by `|σ_v u|` at a
-real place (`WeierstrassCurve.realPeriod_variableChange`) and by `|σ_v u|²` at a complex place
-(`WeierstrassCurve.covolume_periodLattice_map_variableChange`), that is by `v(u) ^ mult v`. The
-individual local periods therefore depend on the equation, but over a number field their product
-scales by the absolute norm `|N_{K/ℚ} u|` (`WeierstrassCurve.prod_localPeriod_smul`, from Mathlib's
-product formula `NumberField.InfinitePlace.prod_eq_abs_norm`). This is what makes the global
-period, which corrects the product by the minimal discriminant, independent of the equation.
+A change of variables with scaling factor $`u` multiplies the local period at $`v` by
+$`|\sigma_v u|` at a real place ({name}`WeierstrassCurve.realPeriod_variableChange`) and by
+$`|\sigma_v u|^2` at a complex place
+({name}`WeierstrassCurve.covolume_periodLattice_map_variableChange`), that is by
+$`v(u)^{\operatorname{mult}(v)}`. The individual local periods therefore depend on the equation, but
+over a number field their product scales by the absolute norm $`|N_{K/\mathbb{Q}} u|`
+({forward}`WeierstrassCurve.prod_localPeriod_smul`, from Mathlib's product formula
+{name}`NumberField.InfinitePlace.prod_eq_abs_norm`). This is what makes the global period, which
+corrects the product by the minimal discriminant, independent of the equation.
 
-Under a field embedding `f : K →+* L`, a place `w` of `L` restricts to the place `w.comap f` of
-`K`. When `w` and its restriction are both real, or both complex, the local period of `W.map f` at
-`w` is that of `W` at `w.comap f`; when `w` is a complex place over a real one, it is twice the
-covolume of the real place's lattice, not the local period there.
+Under a field embedding $`f`, a ring homomorphism ({name}`RingHom`) from $`K` to $`L`, a place $`w`
+of $`L` restricts to the place $`\operatorname{comap}(w, f)` of $`K`. When $`w` and its restriction
+are both real, or both complex, the local period of $`\operatorname{map}(W, f)` at $`w` is that of
+$`W` at {name}`NumberField.InfinitePlace.comap` of $`w` along $`f`; when $`w` is a complex place
+over a real one, it is twice the covolume of the real place's lattice, not the local period there.
 
 ## Main definitions
 
-* `WeierstrassCurve.localPeriod`: the local period of `W` at an infinite place.
+* {forward}`WeierstrassCurve.localPeriod`: the local period of $`W` at an infinite place.
 
 ## Main results
 
-* `WeierstrassCurve.localPeriod_eq_realPeriod`, `WeierstrassCurve.localPeriod_of_isComplex`: the
-  local period at a real and at a complex place.
-* `WeierstrassCurve.localPeriod_eq_two_mul_im_of_lattice_eq_of_im_div_pos`: at a complex place it
-  is `2 Im (conj ω₁ * ω₂)` for a positively oriented basis of the period lattice.
-* `WeierstrassCurve.localPeriod_eq_two_mul_abs_im`: for any basis it is `2 |Im (conj ω₁ * ω₂)|`.
-* `WeierstrassCurve.covolume_periodLattice_map_eq_of_mk_eq`: the covolume of the period lattice
-  depends only on the infinite place, not on the embedding representing it.
-* `WeierstrassCurve.localPeriod_pos`: local periods are positive.
-* `WeierstrassCurve.localPeriod_smul`: a change of variables multiplies the local period at `v` by
-  `v(u) ^ mult v`.
-* `WeierstrassCurve.prod_localPeriod_smul`: over a number field the product of the local periods
-  scales by `|N_{K/ℚ} u|`.
-* `WeierstrassCurve.localPeriod_map_of_isReal`,
-  `WeierstrassCurve.localPeriod_map_of_isComplex_comap`,
-  `WeierstrassCurve.localPeriod_map_of_isComplex_of_isReal_comap`: local periods under base change.
+* {forward}`WeierstrassCurve.localPeriod_eq_realPeriod`,
+  {forward}`WeierstrassCurve.localPeriod_of_isComplex`: the local period at a real and at a complex
+  place.
+* {forward}`WeierstrassCurve.localPeriod_eq_two_mul_im_of_lattice_eq_of_im_div_pos`: at a complex
+  place it is $`2 \operatorname{Im}(\operatorname{conj}(\omega_1) \cdot \omega_2)` for a positively
+  oriented basis of the period lattice.
+* {forward}`WeierstrassCurve.localPeriod_eq_two_mul_abs_im`: for any basis it is
+  $`2 |\operatorname{Im}(\operatorname{conj}(\omega_1) \cdot \omega_2)|`.
+* {forward}`WeierstrassCurve.covolume_periodLattice_map_eq_of_mk_eq`: the covolume of the period
+  lattice depends only on the infinite place, not on the embedding representing it.
+* {forward}`WeierstrassCurve.localPeriod_pos`: local periods are positive.
+* {forward}`WeierstrassCurve.localPeriod_smul`: a change of variables multiplies the local period at
+  $`v` by $`v(u)^{\operatorname{mult}(v)}`.
+* {forward}`WeierstrassCurve.prod_localPeriod_smul`: over a number field the product of the local
+  periods scales by $`|N_{K/\mathbb{Q}} u|`.
+* {forward}`WeierstrassCurve.localPeriod_map_of_isReal`,
+  {forward}`WeierstrassCurve.localPeriod_map_of_isComplex_comap`,
+  {forward}`WeierstrassCurve.localPeriod_map_of_isComplex_of_isReal_comap`: local periods under base
+  change.
 
 ## References
 
-* J. E. Cremona, *Algorithms for Modular Elliptic Curves*, 2nd ed., Cambridge University Press,
-  1997: the real period of a curve over `ℚ` as the number of real components times the least
-  positive real period.
-* The LMFDB Collaboration, *The L-functions and modular forms database*, https://www.lmfdb.org:
-  the real and complex periods of an elliptic curve over a number field, with the factor `2` at
+* J. E. Cremona, _Algorithms for Modular Elliptic Curves_, 2nd ed., Cambridge University Press,
+  1997: the real period of a curve over $`\mathbb{Q}` as the number of real components times the
+  least positive real period.
+* The LMFDB Collaboration, _The L-functions and modular forms database_, https://www.lmfdb.org:
+  the real and complex periods of an elliptic curve over a number field, with the factor $`2` at
   complex places.
-* J. H. Silverman, *Advanced Topics in the Arithmetic of Elliptic Curves*, Graduate Texts in
+* J. H. Silverman, _Advanced Topics in the Arithmetic of Elliptic Curves_, Graduate Texts in
   Mathematics 151, Springer, 1994, §V.2.
 -/
 
@@ -90,7 +104,7 @@ namespace WeierstrassCurve
 
 variable {K : Type*} [Field K] (W : WeierstrassCurve K) [W.IsElliptic]
 
-/-- **The covolume of the period lattice depends only on the infinite place**: two complex
+/-- *The covolume of the period lattice depends only on the infinite place*: two complex
 embeddings inducing the same infinite place give period lattices with the same covolume. -/
 theorem covolume_periodLattice_map_eq_of_mk_eq {φ ψ : K →+* ℂ}
     (h : InfinitePlace.mk φ = InfinitePlace.mk ψ) :
@@ -104,9 +118,9 @@ theorem covolume_periodLattice_map_eq_of_mk_eq {φ ψ : K →+* ℂ}
   simp only [hconj]
 
 open scoped Classical in
-/-- The **local period** of an elliptic equation `W` at an infinite place `v`: the number of real
-components times the least positive real period of the period lattice when `v` is real, and twice
-the covolume of the period lattice when `v` is complex. -/
+/-- The *local period* of an elliptic equation {lean}`W` at an infinite place {lean}`v`: the number
+of real components times the least positive real period of the period lattice when {lean}`v` is
+real, and twice the covolume of the period lattice when {lean}`v` is complex. -/
 noncomputable def localPeriod (v : InfinitePlace K) : ℝ :=
   if hv : v.IsReal then
     (W.map (v.embedding_of_isReal hv)).realComponentCount *
@@ -136,8 +150,8 @@ theorem localPeriod_of_isComplex {v : InfinitePlace K} (hv : v.IsComplex) :
     W.localPeriod v = 2 * ZLattice.covolume (W.map v.embedding).periodLattice := by
   rw [localPeriod_def, dite_eq_right (InfinitePlace.not_isReal_iff_isComplex.mpr hv)]
 
-/-- At a real place the local period is the real period `2 ∫ dx / √Ψ₂Sq(x)` of the real
-equation. -/
+/-- At a real place the local period is the real period
+$`2 \int dx / \sqrt{\operatorname{\Psi_2Sq}(x)}` of the real equation. -/
 @[simp]
 theorem localPeriod_eq_realPeriod {v : InfinitePlace K} (hv : v.IsReal) :
     W.localPeriod v = (W.map (v.embedding_of_isReal hv)).realPeriod := by
@@ -151,16 +165,19 @@ theorem localPeriod_mk_of_isComplex {σ : K →+* ℂ} (hσ : (InfinitePlace.mk 
   rw [W.localPeriod_of_isComplex hσ,
     W.covolume_periodLattice_map_eq_of_mk_eq (InfinitePlace.mk_embedding _)]
 
-/-- At a complex place the local period is `2 Im (conj ω₁ * ω₂)` for a positively oriented basis
-`ω₁, ω₂` (that is, `0 < Im (ω₂ / ω₁)`) of the period lattice at the chosen embedding. -/
+/-- At a complex place the local period is
+$`2 \operatorname{Im}(\operatorname{conj}(\omega_1) \cdot \omega_2)` for a positively oriented basis
+$`\omega_1, \omega_2` (that is, $`0 < \operatorname{Im} (\omega_2 / \omega_1)`) of the period
+lattice at the chosen embedding. -/
 theorem localPeriod_eq_two_mul_im_of_lattice_eq_of_im_div_pos {v : InfinitePlace K}
     (hv : v.IsComplex) {L : PeriodPair} (hL : (W.map v.embedding).periodLattice = L.lattice)
     (h : 0 < (L.ω₂ / L.ω₁).im) :
     W.localPeriod v = 2 * (conj L.ω₁ * L.ω₂).im := by
   rw [W.localPeriod_of_isComplex hv, hL, L.covolume_lattice_of_im_div_pos h]
 
-/-- At a complex place the local period is `2 |Im (conj ω₁ * ω₂)|` for any basis `ω₁, ω₂` of the
-period lattice at the chosen embedding, whatever its orientation. -/
+/-- At a complex place the local period is
+$`2 |\operatorname{Im}(\operatorname{conj}(\omega_1) \cdot \omega_2)|` for any basis
+$`\omega_1, \omega_2` of the period lattice at the chosen embedding, whatever its orientation. -/
 theorem localPeriod_eq_two_mul_abs_im {v : InfinitePlace K} (hv : v.IsComplex) {L : PeriodPair}
     (hL : (W.map v.embedding).periodLattice = L.lattice) :
     W.localPeriod v = 2 * |(conj L.ω₁ * L.ω₂).im| := by
@@ -174,8 +191,8 @@ theorem localPeriod_pos (v : InfinitePlace K) : 0 < W.localPeriod v := by
   · rw [W.localPeriod_of_isComplex hv]
     exact mul_pos two_pos (ZLattice.covolume_pos (W.map v.embedding).periodLattice)
 
-/-- Over `ℚ` the local period at the infinite place is the real period of the equation over
-`ℝ`. -/
+/-- Over $`\mathbb{Q}` the local period at the infinite place is the real period of the equation
+over $`\mathbb{R}`. -/
 @[simp]
 theorem localPeriod_rat (W : WeierstrassCurve ℚ) [W.IsElliptic] (v : InfinitePlace ℚ) :
     W.localPeriod v = (W.baseChange ℝ).realPeriod := by
@@ -185,24 +202,25 @@ theorem localPeriod_rat (W : WeierstrassCurve ℚ) [W.IsElliptic] (v : InfiniteP
 
 /-! ### Changes of variables -/
 
-/-- At a real place a change of variables with scaling factor `u` multiplies the local period by
-`|σ_v u|`, for the real embedding `σ_v`. -/
+/-- At a real place a change of variables with scaling factor $`u` multiplies the local period by
+$`|\sigma_v u|`, for the real embedding $`\sigma_v`. -/
 theorem localPeriod_smul_of_isReal (C : VariableChange K) {v : InfinitePlace K}
     (hv : v.IsReal) :
     (C • W).localPeriod v = |v.embedding_of_isReal hv C.u| * W.localPeriod v := by
   rw [localPeriod_eq_realPeriod _ hv, W.localPeriod_eq_realPeriod hv, ← map_variableChange,
     realPeriod_variableChange, VariableChange.map_u, Units.coe_map, MonoidHom.coe_ofClass]
 
-/-- At a complex place a change of variables with scaling factor `u` multiplies the local period
-by `‖σ_v u‖²`, for the embedding `σ_v` of the place. -/
+/-- At a complex place a change of variables with scaling factor $`u` multiplies the local period
+by $`\|\sigma_v u\|^2`, for the embedding $`\sigma_v` of the place. -/
 theorem localPeriod_smul_of_isComplex (C : VariableChange K) {v : InfinitePlace K}
     (hv : v.IsComplex) :
     (C • W).localPeriod v = ‖v.embedding C.u‖ ^ 2 * W.localPeriod v := by
   rw [localPeriod_of_isComplex _ hv, W.localPeriod_of_isComplex hv,
     covolume_periodLattice_map_variableChange, mul_left_comm]
 
-/-- A change of variables with scaling factor `u` multiplies the local period at `v` by
-`v(u) ^ mult v`: by `|σ_v u|` at a real place and by `|σ_v u|²` at a complex one. -/
+/-- A change of variables with scaling factor $`u` multiplies the local period at {lean}`v` by
+$`v(u)^{\operatorname{mult}(v)}`: by $`|\sigma_v u|` at a real place and by $`|\sigma_v u|^2` at a
+complex one. -/
 theorem localPeriod_smul (C : VariableChange K) (v : InfinitePlace K) :
     (C • W).localPeriod v = v (C.u : K) ^ v.mult * W.localPeriod v := by
   rcases v.isReal_or_isComplex with hv | hv
@@ -210,11 +228,11 @@ theorem localPeriod_smul (C : VariableChange K) (v : InfinitePlace K) :
       ← v.norm_embedding_of_isReal hv, Real.norm_eq_abs]
   · rw [W.localPeriod_smul_of_isComplex C hv, hv.mult_eq_two, v.norm_embedding_eq]
 
-/-- **The product of the local periods under a change of variables**: over a number field, a
-change of variables with scaling factor `u` multiplies the product of the local periods over all
-infinite places by the absolute norm `|N_{K/ℚ} u|`. The individual local periods are not
-invariant even when `u` is a unit of `𝓞 K` (so that `|N_{K/ℚ} u| = 1`); only the product transforms
-by the norm. -/
+/-- *The product of the local periods under a change of variables*: over a number field, a change of
+variables with scaling factor $`u` multiplies the product of the local periods over all infinite
+places by the absolute norm $`|N_{K/\mathbb{Q}} u|`. The individual local periods are not invariant
+even when $`u` is a unit of {lean}`𝓞 K` (so that $`|N_{K/\mathbb{Q}} u| = 1`); only the product
+transforms by the norm. -/
 theorem prod_localPeriod_smul [NumberField K] (C : VariableChange K) :
     ∏ v : InfinitePlace K, (C • W).localPeriod v =
       |(Algebra.norm ℚ (C.u : K) : ℝ)| * ∏ v : InfinitePlace K, W.localPeriod v := by
@@ -225,16 +243,17 @@ theorem prod_localPeriod_smul [NumberField K] (C : VariableChange K) :
 
 variable {L : Type*} [Field L] (f : K →+* L)
 
-/-- **Base change at a real place**: if `w` is a real place of `L`, the local period of `W.map f`
-at `w` is the local period of `W` at the restricted place `w.comap f`. -/
+/-- *Base change at a real place*: if {lean}`w` is a real place of {lean}`L`, the local period of
+{lean}`W.map f` at {lean}`w` is the local period of {lean}`W` at the restricted place
+{lean}`w.comap f`. -/
 theorem localPeriod_map_of_isReal {w : InfinitePlace L} (hw : w.IsReal) :
     (W.map f).localPeriod w = W.localPeriod (w.comap f) := by
   rw [localPeriod_eq_realPeriod _ hw, W.localPeriod_eq_realPeriod (hw.comap f), map_map,
     InfinitePlace.embedding_of_isReal_comap]
 
-/-- **Base change at a complex place over a complex place**: if the restriction `w.comap f` of a
-place `w` of `L` is complex, the local period of `W.map f` at `w` is the local period of `W` at
-`w.comap f`. -/
+/-- *Base change at a complex place over a complex place*: if the restriction {lean}`w.comap f` of a
+place {lean}`w` of {lean}`L` is complex, the local period of {lean}`W.map f` at {lean}`w` is the
+local period of {lean}`W` at {lean}`w.comap f`. -/
 theorem localPeriod_map_of_isComplex_comap {w : InfinitePlace L} (hw : (w.comap f).IsComplex) :
     (W.map f).localPeriod w = W.localPeriod (w.comap f) := by
   have hmk : w.comap f = InfinitePlace.mk (w.embedding.comp f) := by
@@ -243,9 +262,10 @@ theorem localPeriod_map_of_isComplex_comap {w : InfinitePlace L} (hw : (w.comap 
     W.localPeriod_mk_of_isComplex (hmk ▸ hw)]
   simp only [map_map]
 
-/-- **Base change at a complex place over a real place**: if `w` is a complex place of `L` whose
-restriction `w.comap f` is real, the local period of `W.map f` at `w` is twice the covolume of the
-period lattice at the real place, not the local period of `W` there. -/
+/-- *Base change at a complex place over a real place*: if {lean}`w` is a complex place of {lean}`L`
+whose restriction {lean}`w.comap f` is real, the local period of {lean}`W.map f` at {lean}`w` is
+twice the covolume of the period lattice at the real place, not the local period of {lean}`W` there.
+-/
 theorem localPeriod_map_of_isComplex_of_isReal_comap {w : InfinitePlace L} (hw : w.IsComplex)
     (hwf : (w.comap f).IsReal) :
     (W.map f).localPeriod w =

@@ -14,68 +14,82 @@ public import TauCeti.CategoryTheory.Limits.Shapes.Pullback.Map
 import TauCeti.AlgebraicGeometry.EllipticCurve.Scheme.Geom.BaseChange.GroupLaw
 import TauCeti.AlgebraicGeometry.GroupScheme.ClosedSubgroup.BaseChange
 import TauCeti.AlgebraicGeometry.IdealSheaf.BaseChange
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The exact-order locus
 
-Let `E` be an elliptic curve over a scheme `S` and `D ⊆ E` a closed subscheme which is finite
-locally free over `S`. Whether the base change of `D` to a scheme `S'` over `S` is a subgroup
-scheme of the base change of `E` is a closed condition on `S'`: there is an ideal sheaf
-`E.subgroupLocus D` on `S` such that `D_{S'}` is a subgroup scheme of `E_{S'}` exactly when
-`S' ⟶ S` factors through its closed subscheme (`EllipticCurveGeom.subgroupLocus_le_ker_iff`).
+Let $`E` be an elliptic curve over a scheme $`S` and $`D \subseteq E` a closed subscheme which is
+finite locally free over $`S`. Whether the base change of $`D` to a scheme $`S'` over $`S` is a
+subgroup scheme of the base change of $`E` is a closed condition on $`S'`: there is an ideal sheaf
+{forward (full := TauCeti.AlgebraicGeometry.EllipticCurveGeom.subgroupLocus)}`subgroupLocus` of $`E`
+and $`D`, written $`E.\operatorname{subgroupLocus}(D)` on $`S` such that $`D_{S'}` is a subgroup
+scheme of $`E_{S'}` exactly when $`S' \longrightarrow S` factors through its closed subscheme
+({forward (full := TauCeti.AlgebraicGeometry.EllipticCurveGeom.subgroupLocus_le_ker_iff)}`EllipticCurveGeom.subgroupLocus_le_ker_iff`).
 
-By the closed-subgroup criterion, `D_{S'}` is a subgroup scheme exactly when the zero section,
-the sum of two points of `D_{S'}` and the negative of a point of `D_{S'}` all lie in `D_{S'}`.
-The first is the condition that `S' ⟶ S` factors through the inverse image of `D` under the zero
-section. The other two say that a family parametrised by the finite locally free scheme
-`D ×_S D`, respectively `D`, lies in `D`; such a condition is cut out by a Weil restriction of a
-closed subscheme
-(`AlgebraicGeometry.Scheme.IdealSheafData.weilRestriction_comap_le_ker_iff`).
+By the closed-subgroup criterion, $`D_{S'}` is a subgroup scheme exactly when the zero section, the
+sum of two points of $`D_{S'}` and the negative of a point of $`D_{S'}` all lie in $`D_{S'}`. The
+first is the condition that $`S' \longrightarrow S` factors through the inverse image of $`D` under
+the zero section. The other two say that a family parametrised by the finite locally free scheme
+$`D \times_S D`, respectively $`D`, lies in $`D`; such a condition is cut out by a Weil restriction
+of a closed subscheme
+({name}`AlgebraicGeometry.Scheme.IdealSheafData.weilRestriction_comap_le_ker_iff`).
 
-Applied to the divisor `[P] + [2P] + ⋯ + [NP]` of an `S`-point `P`, this shows that having exact
-order `N` in the sense of Drinfeld is a closed condition on the base: the base change of `P` along
-`S' ⟶ S` has exact order `N` exactly when `S' ⟶ S` factors through a closed subscheme of `S`
-(`EllipticCurveGeom.isOfExactOrder_pointsPullback_iff`). Applied to the universal point, the
-diagonal section of `E ×_S E` over `E`, it gives the **exact-order locus** `E.exactOrderLocus N`, a
-closed subscheme of `E`: for every base change `E'` of `E`, an `S'`-point `P'` of `E'` has exact
-order `N` exactly when the corresponding morphism `S' ⟶ E` factors through the exact-order locus
-(`EllipticCurveGeom.isOfExactOrder_iff_exactOrderLocus_le_ker_comp`). No hypothesis is placed on
-`S`, which may be nonreduced, and `N` need not be invertible on it.
+Applied to the divisor $`[P] + [2P] + \cdots + [NP]` of an $`S`-point $`P`, this shows that having
+exact order $`N` in the sense of Drinfeld is a closed condition on the base: the base change of $`P`
+along $`S' \longrightarrow S` has exact order $`N` exactly when $`S' \longrightarrow S` factors
+through a closed subscheme of $`S`
+({forward (full := TauCeti.AlgebraicGeometry.EllipticCurveGeom.isOfExactOrder_pointsPullback_iff)}`EllipticCurveGeom.isOfExactOrder_pointsPullback_iff`).
+Applied to the universal point, the diagonal section of $`E \times_S E` over $`E`, it gives the
+*exact-order locus*
+{forward (full := TauCeti.AlgebraicGeometry.EllipticCurveGeom.exactOrderLocus)}`exactOrderLocus` of
+$`E` and $`N`, written $`E.\operatorname{exactOrderLocus}(N)`, a closed subscheme of $`E`: for every
+base change $`E'` of $`E`, an $`S'`-point $`P'` of $`E'` has exact order $`N` exactly when the
+corresponding morphism $`S' \longrightarrow E` factors through the exact-order locus
+({forward (full := TauCeti.AlgebraicGeometry.EllipticCurveGeom.isOfExactOrder_iff_exactOrderLocus_le_ker_comp)}`EllipticCurveGeom.isOfExactOrder_iff_exactOrderLocus_le_ker_comp`).
+No hypothesis is placed on $`S`, which may be nonreduced, and $`N` need not be invertible on it.
 
 A scheme-theoretically dominant morphism, for instance a flat surjective one, factors through a
-closed subscheme only if that subscheme is everything. A point therefore has exact order `N`
+closed subscheme only if that subscheme is everything. A point therefore has exact order $`N`
 exactly when its base change along such a morphism does
-(`EllipticCurveGeom.isOfExactOrder_pointsPullback_iff_of_isSchemeTheoreticallyDominant`), so
-having exact order `N` descends in particular along fpqc and fppf covers. For flat surjective
+({forward (full := TauCeti.AlgebraicGeometry.EllipticCurveGeom.isOfExactOrder_pointsPullback_iff_of_isSchemeTheoreticallyDominant)}`EllipticCurveGeom.isOfExactOrder_pointsPullback_iff_of_isSchemeTheoreticallyDominant`),
+so having exact order $`N` descends in particular along fpqc and fppf covers. For flat surjective
 morphisms the dominance hypothesis is the instance
-`AlgebraicGeometry.IsSchemeTheoreticallyDominant.of_flat_of_surjective`, supplied by importing
-`TauCeti.AlgebraicGeometry.Morphisms.Flat.SchemeTheoreticallyDominant`.
+{name (scope := "TauCeti.AlgebraicGeometry.Morphisms.Flat.SchemeTheoreticallyDominant")}`AlgebraicGeometry.IsSchemeTheoreticallyDominant.of_flat_of_surjective`,
+supplied by importing
+{module -checked}`TauCeti.AlgebraicGeometry.Morphisms.Flat.SchemeTheoreticallyDominant`.
 
 ## Main definitions
 
-* `TauCeti.AlgebraicGeometry.EllipticCurveGeom.subgroupLocus E D`: the ideal sheaf on `S` of the
-  locus over which the finite locally free closed subscheme `V(D)` of `E` is a subgroup scheme.
-* `TauCeti.AlgebraicGeometry.EllipticCurveGeom.exactOrderLocus E N`: the ideal sheaf on `E` of the
-  exact-order locus, the closed subscheme of `E` representing points of exact order `N`.
+* {forward_lean}`TauCeti.AlgebraicGeometry.EllipticCurveGeom.subgroupLocus E D`: the ideal sheaf on
+  $`S` of the locus over which the finite locally free closed subscheme $`V(D)` of $`E` is a
+  subgroup scheme.
+* {forward_lean}`TauCeti.AlgebraicGeometry.EllipticCurveGeom.exactOrderLocus E N`: the ideal sheaf
+  on $`E` of the exact-order locus, the closed subscheme of $`E` representing points of exact order
+  $`N`.
 
 ## Main results
 
-* `TauCeti.AlgebraicGeometry.EllipticCurveGeom.subgroupLocus_le_ker_iff`: the universal property
-  of the subgroup locus.
-* `TauCeti.AlgebraicGeometry.EllipticCurveGeom.isOfExactOrder_pointsPullback_iff`: having exact
-  order `N` is a closed condition on the base.
-* `TauCeti.AlgebraicGeometry.EllipticCurveGeom.isOfExactOrder_iff_exactOrderLocus_le_ker_comp`:
-  the universal property of the exact-order locus; `isOfExactOrder_iff_exactOrderLocus_le_ker` is
-  its special case for `S`-points of `E`.
-* `EllipticCurveGeom.isOfExactOrder_pointsPullback_iff_of_isSchemeTheoreticallyDominant`: having
-  exact order `N` descends along scheme-theoretically dominant, e.g. flat surjective, morphisms.
+* {forward}`TauCeti.AlgebraicGeometry.EllipticCurveGeom.subgroupLocus_le_ker_iff`: the universal
+  property of the subgroup locus.
+* {forward}`TauCeti.AlgebraicGeometry.EllipticCurveGeom.isOfExactOrder_pointsPullback_iff`: having
+  exact order $`N` is a closed condition on the base.
+* {forward}`TauCeti.AlgebraicGeometry.EllipticCurveGeom.isOfExactOrder_iff_exactOrderLocus_le_ker_comp`:
+  the universal property of the exact-order locus;
+  {forward (full := TauCeti.AlgebraicGeometry.EllipticCurveGeom.isOfExactOrder_iff_exactOrderLocus_le_ker)}`isOfExactOrder_iff_exactOrderLocus_le_ker`
+  is its special case for $`S`-points of $`E`.
+* {forward (full := TauCeti.AlgebraicGeometry.EllipticCurveGeom.isOfExactOrder_pointsPullback_iff_of_isSchemeTheoreticallyDominant)}`EllipticCurveGeom.isOfExactOrder_pointsPullback_iff_of_isSchemeTheoreticallyDominant`:
+  having exact order $`N` descends along scheme-theoretically dominant, e.g. flat surjective,
+  morphisms.
 
 ## References
 
-* N. M. Katz and B. Mazur, *Arithmetic Moduli of Elliptic Curves*, Annals of Mathematics Studies
+* N. M. Katz and B. Mazur, _Arithmetic Moduli of Elliptic Curves_, Annals of Mathematics Studies
   108, 1.3.7 (the subgroup condition on a finite locally free closed subscheme is closed), §1.4
-  (points of exact order `N`), 1.6.2 (the closed locus cut out by the subgroup condition) and §3.2
-  (`[Γ₁(N)]`-structures).
+  (points of exact order $`N`), 1.6.2 (the closed locus cut out by the subgroup condition) and §3.2
+  ($`[\Gamma_1(N)]`-structures).
 -/
 
 public section
@@ -97,12 +111,13 @@ variable (D : E.carrier.IdealSheafData) [IsFinite (D.subschemeι ≫ E.structure
   [Flat (D.subschemeι ≫ E.structureMap)]
   [LocallyOfFinitePresentation (D.subschemeι ≫ E.structureMap)]
 
-/-- The ideal sheaf on `S` of the **subgroup locus** of a closed subscheme `V(D)` of `E` which is
-finite locally free over `S` (Katz–Mazur, 1.3.7): a morphism `S' ⟶ S` factors through its closed
-subscheme exactly when the base change of `V(D)` to `S'` is a subgroup scheme of the base change of
-`E` (`EllipticCurveGeom.subgroupLocus_le_ker_iff`). It is the supremum of the ideal sheaves of three
-loci: where the zero section lies in `V(D)`, where the sum of two points of `V(D)` lies in `V(D)`,
-and where the negative of a point of `V(D)` lies in `V(D)`. -/
+/-- The ideal sheaf on {lean}`S` of the *subgroup locus* of a closed subscheme $`V(D)` of {lean}`E`
+which is finite locally free over {lean}`S` (Katz–Mazur, 1.3.7): a morphism $`S' \longrightarrow S`
+factors through its closed subscheme exactly when the base change of $`V(D)` to $`S'` is a subgroup
+scheme of the base change of {lean}`E` ({forward}`EllipticCurveGeom.subgroupLocus_le_ker_iff`). It
+is the supremum of the ideal sheaves of three loci: where the zero section lies in $`V(D)`, where
+the sum of two points of $`V(D)` lies in $`V(D)`, and where the negative of a point of $`V(D)` lies
+in $`V(D)`. -/
 noncomputable def subgroupLocus : S.IdealSheafData :=
   D.comap E.zero ⊔
     (D.comap (pullback.map (D.subschemeι ≫ E.structureMap) (D.subschemeι ≫ E.structureMap)
@@ -115,11 +130,12 @@ noncomputable def subgroupLocus : S.IdealSheafData :=
 variable {E} {S' : Scheme.{u}} {E' : EllipticCurveGeom S'} {g : E'.carrier ⟶ E.carrier}
   {f : S' ⟶ S}
 
-/-- **The universal property of the subgroup locus** (Katz–Mazur, 1.3.7). Let `g : E' ⟶ E` be a
-morphism of elliptic curves lying over `f : S' ⟶ S`, forming a pullback square with the structure
-morphisms and carrying the zero section of `E'` to that of `E`, and let `V(D) ⊆ E` be finite
-locally free over `S`. Then the inverse image of `V(D)` in `E'` is a subgroup scheme of `E'`
-exactly when `f` factors through the closed subscheme of `E.subgroupLocus D`. -/
+/-- *The universal property of the subgroup locus* (Katz–Mazur, 1.3.7). Let
+$`g : E' \longrightarrow E` be a morphism of elliptic curves lying over $`f : S' \longrightarrow S`,
+forming a pullback square with the structure morphisms and carrying the zero section of {lean}`E'`
+to that of {lean}`E`, and let $`V(D) \subseteq E` be finite locally free over {lean}`S`. Then the
+inverse image of $`V(D)` in {lean}`E'` is a subgroup scheme of {lean}`E'` exactly when {lean}`f`
+factors through the closed subscheme of {lean}`E.subgroupLocus D`. -/
 theorem subgroupLocus_le_ker_iff (hg : IsPullback g E'.structureMap E.structureMap f)
     (h0 : E'.zero ≫ g = f ≫ E.zero) :
     E.subgroupLocus D ≤ f.ker ↔
@@ -148,10 +164,10 @@ end SubgroupLocus
 variable {E} {S' : Scheme.{u}} {E' : EllipticCurveGeom S'} {g : E'.carrier ⟶ E.carrier}
   {f : S' ⟶ S}
 
-/-- **Having exact order `N` is a closed condition on the base** (Katz–Mazur, 1.6.2). For a pullback
-square of elliptic curves over `f : S' ⟶ S` and an `S`-point `P` of `E`, the base change of `P`
-has exact order `N` exactly when `f` factors through the closed subscheme of the subgroup locus of
-the divisor `[P] + ⋯ + [NP]`. -/
+/-- *Having exact order {lean}`N` is a closed condition on the base* (Katz–Mazur, 1.6.2). For a
+pullback square of elliptic curves over $`f : S' \longrightarrow S` and an {lean}`S`-point {lean}`P`
+of {lean}`E`, the base change of {lean}`P` has exact order {lean}`N` exactly when {lean}`f` factors
+through the closed subscheme of the subgroup locus of the divisor $`[P] + \cdots + [NP]`. -/
 theorem isOfExactOrder_pointsPullback_iff (hg : IsPullback g E'.structureMap E.structureMap f)
     (h0 : E'.zero ≫ g = f ≫ E.zero) (P : 𝟙_ (Over S) ⟶ Over.mk E.structureMap) (N : ℕ) :
     E'.IsOfExactOrder (pointsPullback hg h0 P) N ↔
@@ -159,18 +175,18 @@ theorem isOfExactOrder_pointsPullback_iff (hg : IsPullback g E'.structureMap E.s
   rw [subgroupLocus_le_ker_iff _ hg h0]
   exact isOfExactOrder_iff_of_multiplesDivisor_eq (multiplesDivisor_pointsPullback hg h0 P N)
 
-/-- A point has exact order `N` exactly when the subgroup locus of the divisor `[P] + ⋯ + [NP]` is
-all of `S`. -/
+/-- A point has exact order {lean}`N` exactly when the subgroup locus of the divisor
+$`[P] + \cdots + [NP]` is all of {lean}`S`. -/
 theorem isOfExactOrder_iff_subgroupLocus_eq_bot (P : 𝟙_ (Over S) ⟶ Over.mk E.structureMap)
     (N : ℕ) : E.IsOfExactOrder P N ↔ E.subgroupLocus (E.multiplesDivisor P N) = ⊥ := by
   rw [← le_bot_iff, ← Scheme.Hom.ker_eq_bot_of_isIso (𝟙 S),
     ← isOfExactOrder_pointsPullback_iff (.id_horiz E.structureMap) (by simp), pointsPullback_id]
 
-/-- **Points of exact order `N` descend along scheme-theoretically dominant morphisms**
+/-- *Points of exact order {lean}`N` descend along scheme-theoretically dominant morphisms*
 (Katz–Mazur, §1.4). For a pullback square of elliptic curves over a scheme-theoretically dominant
-`f : S' ⟶ S`, for instance a flat surjective one, an `S`-point `P` of `E` has exact order `N` in
-the sense of Drinfeld (`EllipticCurveGeom.IsOfExactOrder`) exactly when its base change to `E'`
-does. -/
+$`f : S' \longrightarrow S`, for instance a flat surjective one, an {lean}`S`-point {lean}`P` of
+{lean}`E` has exact order {lean}`N` in the sense of Drinfeld
+({name}`EllipticCurveGeom.IsOfExactOrder`) exactly when its base change to {lean}`E'` does. -/
 @[simp]
 theorem isOfExactOrder_pointsPullback_iff_of_isSchemeTheoreticallyDominant
     [IsSchemeTheoreticallyDominant f]
@@ -180,20 +196,21 @@ theorem isOfExactOrder_pointsPullback_iff_of_isSchemeTheoreticallyDominant
   rw [isOfExactOrder_pointsPullback_iff, f.ker_eq_bot, le_bot_iff,
     isOfExactOrder_iff_subgroupLocus_eq_bot]
 
-/-! ### The exact-order locus in `E` -/
+/-! ### The exact-order locus in $`E` -/
 
 variable (E) in
-/-- The ideal sheaf of the **exact-order locus** in `E`: the closed subscheme of `E` over which the
-universal point has exact order `N`. A point of a base change of `E` has exact order `N` exactly
-when the corresponding morphism to `E` factors through it
-(`EllipticCurveGeom.isOfExactOrder_iff_exactOrderLocus_le_ker_comp`). -/
+/-- The ideal sheaf of the *exact-order locus* in {lean}`E`: the closed subscheme of {lean}`E` over
+which the universal point has exact order {lean}`N`. A point of a base change of {lean}`E` has exact
+order {lean}`N` exactly when the corresponding morphism to {lean}`E` factors through it
+({forward}`EllipticCurveGeom.isOfExactOrder_iff_exactOrderLocus_le_ker_comp`). -/
 noncomputable def exactOrderLocus (N : ℕ) : E.carrier.IdealSheafData :=
   (E.baseChange E.structureMap).subgroupLocus
     ((E.baseChange E.structureMap).multiplesDivisor E.universalPoint N)
 
-/-- **The universal property of the exact-order locus** (Katz–Mazur, 1.6.2). For a pullback square
-of elliptic curves `g : E' ⟶ E` over `f : S' ⟶ S`, an `S'`-point `P'` of `E'` has exact order `N`
-exactly when the morphism `S' ⟶ E` given by `P'` factors through the exact-order locus. -/
+/-- *The universal property of the exact-order locus* (Katz–Mazur, 1.6.2). For a pullback square of
+elliptic curves $`g : E' \longrightarrow E` over $`f : S' \longrightarrow S`, an {lean}`S'`-point
+{lean}`P'` of {lean}`E'` has exact order {lean}`N` exactly when the morphism $`S' \longrightarrow E`
+given by {lean}`P'` factors through the exact-order locus. -/
 theorem isOfExactOrder_iff_exactOrderLocus_le_ker_comp
     (hg : IsPullback g E'.structureMap E.structureMap f) (h0 : E'.zero ≫ g = f ≫ E.zero)
     (P' : 𝟙_ (Over S') ⟶ Over.mk E'.structureMap) (N : ℕ) :
@@ -201,8 +218,8 @@ theorem isOfExactOrder_iff_exactOrderLocus_le_ker_comp
   conv_lhs => rw [← pointsPullback_universalPoint hg h0 P']
   exact isOfExactOrder_pointsPullback_iff _ _ _ N
 
-/-- An `S`-point of `E` has exact order `N` exactly when it factors through the exact-order
-locus. -/
+/-- An {lean}`S`-point of {lean}`E` has exact order {lean}`N` exactly when it factors through the
+exact-order locus. -/
 theorem isOfExactOrder_iff_exactOrderLocus_le_ker (P : 𝟙_ (Over S) ⟶ Over.mk E.structureMap)
     (N : ℕ) : E.IsOfExactOrder P N ↔ E.exactOrderLocus N ≤ P.left.ker := by
   simpa using

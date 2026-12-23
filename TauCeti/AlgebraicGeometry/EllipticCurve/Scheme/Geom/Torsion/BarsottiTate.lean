@@ -7,22 +7,26 @@ module
 
 public import TauCeti.AlgebraicGeometry.EllipticCurve.Scheme.Geom.Torsion.Tower
 public import TauCeti.AlgebraicGeometry.GroupScheme.BarsottiTate.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The Barsotti–Tate group of an elliptic curve
 
-For an elliptic curve `E` over a scheme `S` and a nonzero natural number `p`, the torsion
-subgroups `E[p ^ v]` form a Barsotti–Tate group `E[p^∞]` of height `2` over `S`, with no
-restriction on the residue characteristics of `S`.
+For an elliptic curve $`E` over a scheme $`S` and a nonzero natural number $`p`, the torsion
+subgroups $`E[p^v]` form a Barsotti–Tate group $`E[p^{\infty}]` of height $`2` over $`S`, with no
+restriction on the residue characteristics of $`S`.
 
 ## Main definitions
 
-* `TauCeti.AlgebraicGeometry.EllipticCurveGeom.barsottiTate`: the Barsotti–Tate group `E[p^∞]`.
+* {forward}`TauCeti.AlgebraicGeometry.EllipticCurveGeom.barsottiTate`: the Barsotti–Tate group
+  $`E[p^{\infty}]`.
 
 ## References
 
-* N. M. Katz and B. Mazur, *Arithmetic Moduli of Elliptic Curves*, 2.3.1 and Chapter 5.
-* J. Tate, *`p`-divisible groups*, Proceedings of a Conference on Local Fields (Driebergen,
+* N. M. Katz and B. Mazur, _Arithmetic Moduli of Elliptic Curves_, 2.3.1 and Chapter 5.
+* J. Tate, _$`p`-divisible groups_, Proceedings of a Conference on Local Fields (Driebergen,
   1966), Springer, 1967, §2.1.
 -/
 
@@ -35,20 +39,22 @@ namespace TauCeti.AlgebraicGeometry.EllipticCurveGeom
 
 variable {S : Scheme.{u}} (E : EllipticCurveGeom S) (p : ℕ) [NeZero p]
 
-/-- **The Barsotti–Tate group `E[p^∞]` of an elliptic curve** `E` over `S`, of height `2`: its
-levels are the torsion subgroups `E[p ^ v]`, finite locally free of rank `p ^ (2 * v)`. -/
+/-- *The Barsotti–Tate group $`E[p^{\infty}]` of an elliptic curve* {lean}`E` over {lean}`S`, of
+height $`2`: its levels are the torsion subgroups $`E[p^v]`, finite locally free of rank
+$`p^{2 \cdot v}`. -/
 @[expose]
 noncomputable def barsottiTate : BarsottiTate S p 2 :=
   BarsottiTate.ofTorsion E.toCommGrp p 2 (E.finrank_torsionTower_obj_hom p)
 
-/-- The levels of `E[p^∞]` have the torsion subgroups `E[p ^ v]` as underlying group objects. -/
+/-- The levels of $`E[p^{\infty}]` have the torsion subgroups $`E[p^v]` as underlying group objects.
+-/
 @[simp]
 theorem grpMk_barsottiTate_level (v : ℕ) :
     Grp.mk ((E.barsottiTate p).level v).toOver = GroupScheme.torsion E.toCommGrp ((p : ℤ) ^ v) :=
   BarsottiTate.grpMk_ofTorsion_level _ v
 
-/-- The transitions of `E[p^∞]` are compatible with the inclusions of the torsion subgroups
-into `E`. -/
+/-- The transitions of $`E[p^{\infty}]` are compatible with the inclusions of the torsion subgroups
+into {lean}`E`. -/
 @[reassoc, simp]
 theorem barsottiTate_transition_hom_hom_hom_torsionι (v : ℕ) :
     ((E.barsottiTate p).transition v).hom.hom.hom ≫

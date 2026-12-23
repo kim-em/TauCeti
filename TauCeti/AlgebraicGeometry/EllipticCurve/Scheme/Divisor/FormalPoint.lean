@@ -8,21 +8,23 @@ module
 public import TauCeti.AlgebraicGeometry.EllipticCurve.Scheme.Divisor.Basic
 public import TauCeti.AlgebraicGeometry.EllipticCurve.Scheme.FormalPoint
 
+set_option doc.verso true
+
 /-!
 # The zero-section divisor in the formal parameter
 
-The formal point `[X : -1 : w(X)]` of a projective Weierstrass model pulls the ideal of the zero
-section back to `(X)`. Consequently the divisor `n[0]` pulls back to `(Xⁿ)`, including over
+The formal point $`[X : -1 : w(X)]` of a projective Weierstrass model pulls the ideal of the zero
+section back to $`(X)`. Consequently the divisor $`n[0]` pulls back to $`(X^n)`, including over
 nonreduced coefficient rings. These are identities of ideal sheaves, rather than statements about
 their supports: they retain the multiplicities needed in formal subgroup calculations.
 
-On the chart `D₊(Y)` the zero-section ideal is `(X/Y, Z/Y)`. At the formal point its generators
-are `-X` and `-w(X)`; since `w(0) = 0`, the resulting ideal is `(X)`.
+On the chart $`D_+(Y)` the zero-section ideal is $`(X/Y, Z/Y)`. At the formal point its generators
+are $`-X` and $`-w(X)`; since $`w(0) = 0`, the resulting ideal is $`(X)`.
 
 ## References
 
-* [J. H. Silverman, *The Arithmetic of Elliptic Curves*][silverman2009], IV.1.
-* N. M. Katz and B. Mazur, *Arithmetic Moduli of Elliptic Curves*, §5.3.
+* {cite "silverman2009"}[J. H. Silverman, _The Arithmetic of Elliptic Curves_], IV.1.
+* N. M. Katz and B. Mazur, _Arithmetic Moduli of Elliptic Curves_, §5.3.
 -/
 
 public section
@@ -59,7 +61,7 @@ private theorem SpecMap_formalChartHom_chartι :
   refine ⟨by ext; simp, -1, funext fun i ↦ ?_⟩
   fin_cases i <;> simp [formalChartHom_mk_X]
 
-/-- The ideal of the zero section at the formal point is `(X)`. This holds for every Weierstrass
+/-- The ideal of the zero section at the formal point is $`(X)`. This holds for every Weierstrass
 equation, without an ellipticity hypothesis. -/
 @[simp]
 theorem zeroSectionDivisor_comap_projModelFormalPoint :
@@ -82,7 +84,7 @@ theorem zeroSectionDivisor_comap_projModelFormalPoint :
   exact Ideal.span_le.mpr (Set.singleton_subset_iff.mpr
     (Ideal.mem_span_singleton.mpr (PowerSeries.X_dvd_iff.mpr W.constantCoeff_formalW)))
 
-/-- The ideal of `n[0]` at the formal point is `(Xⁿ)`, with its scheme-theoretic multiplicity. -/
+/-- The ideal of $`n[0]` at the formal point is $`(X^n)`, with its scheme-theoretic multiplicity. -/
 -- Use the coordinate formula before the general pullback-of-powers rule.
 @[simp 1100]
 theorem zeroSectionDivisor_pow_comap_projModelFormalPoint (n : ℕ) :
@@ -91,8 +93,8 @@ theorem zeroSectionDivisor_pow_comap_projModelFormalPoint (n : ℕ) :
   rw [comap_pow, zeroSectionDivisor_comap_projModelFormalPoint, ← ofIdealTop_pow,
     ← Ideal.map_pow, Ideal.span_singleton_pow]
 
-/-- After reparametrising the formal point by `X ↦ s`, the ideal of `n[0]` is `(sⁿ)`.
-The series `s` need only admit substitution; it need not be an invertible parameter. -/
+/-- After reparametrising the formal point by $`X \mapsto s`, the ideal of $`n[0]` is $`(s^n)`.
+The series {lean}`s` need only admit substitution; it need not be an invertible parameter. -/
 -- Compute the pullback before simplification changes the substitution morphism.
 @[simp↓]
 theorem zeroSectionDivisor_pow_comap_subst_projModelFormalPoint {τ : Type}
@@ -108,8 +110,8 @@ theorem zeroSectionDivisor_pow_comap_subst_projModelFormalPoint {τ : Type}
   congr 1
   simp [Ideal.map_span, substAlgHom_X]
 
-/-- A formal point, reparametrised by `X ↦ s` and then evaluated along a ring map `φ`,
-lies on `n[0]` exactly when `φ(sⁿ) = 0`. The coefficient ring may be nonreduced. -/
+/-- A formal point, reparametrised by $`X \mapsto s` and then evaluated along a ring map {lean}`φ`,
+lies on $`n[0]` exactly when $`\varphi(s^n) = 0`. The coefficient ring may be nonreduced. -/
 theorem zeroSectionDivisor_pow_le_ker_subst_projModelFormalPoint_iff
     {τ : Type} {B : Type u} [CommRing B] {s : MvPowerSeries τ R} (hs : HasSubst s)
     (φ : MvPowerSeries τ R →+* B) (n : ℕ) :
@@ -122,8 +124,9 @@ theorem zeroSectionDivisor_pow_le_ker_subst_projModelFormalPoint_iff
     Ideal.ofIdealTop_le_ker_Spec_map_iff]
   simp
 
-/-- An invertible formal parameter change `X ↦ X * v`, with `v` a unit, preserves the ideal
-of every multiple of the zero section. No reducedness assumption on `R` is needed. -/
+/-- An invertible formal parameter change $`X \mapsto X \cdot v`, with {lean}`v` a unit, preserves
+the ideal of every multiple of the zero section. No reducedness assumption on {lean}`R` is needed.
+-/
 theorem zeroSectionDivisor_pow_comap_subst_unit_projModelFormalPoint (v : R⟦X⟧ˣ) (n : ℕ) :
     (W.zeroSectionDivisor ^ n).comap
         (Spec.map (CommRingCat.ofHom (AlgHom.toRingHom (substAlgHom

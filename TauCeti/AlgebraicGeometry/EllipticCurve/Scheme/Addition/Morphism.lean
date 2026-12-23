@@ -7,53 +7,71 @@ module
 
 public import TauCeti.AlgebraicGeometry.EllipticCurve.Scheme.Addition.Chart
 import TauCeti.LinearAlgebra.CrossProduct
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# The Bosma–Lenstra addition morphism on `E ×_S E`
+# The Bosma–Lenstra addition morphism on $`E \times_S E`
 
-Let `W` be an elliptic Weierstrass curve over a commutative ring `R`, let `E = projModel W` be its
-projective model and let `S = Spec R`. The Bosma–Lenstra chart cover
-`WeierstrassCurve.additionCover` of `E ×_S E` has pieces
-`Spec (Localization.Away (chartPairLaw W i j k))`, on which the addition law selected by `k` has a
-unit coordinate and defines a morphism `WeierstrassCurve.additionOnPiece W i j k` to `E`. This file
-shows that these morphisms agree, as morphisms of schemes, on the overlaps of the pieces, and glues
-them to the addition morphism `E ×_S E ⟶ E` over `S`.
+Let $`W` be an elliptic Weierstrass curve over a commutative ring $`R`, let
+$`E = \operatorname{projModel}(W)` be its projective model and let $`S = \operatorname{Spec} R`. The
+Bosma–Lenstra chart cover {name}`WeierstrassCurve.additionCover` of $`E \times_S E` has pieces
+$`\operatorname{Spec}(\operatorname{Localization.Away}(\operatorname{chartPairLaw}(W, i, j, k)))`,
+on which the addition law selected by $`k` has a unit coordinate and defines a morphism
+{name}`WeierstrassCurve.additionOnPiece` of $`W`, $`i`, $`j`, $`k` to $`E`. This file shows that
+these morphisms agree, as morphisms of schemes, on the overlaps of the pieces, and glues them to
+the addition morphism $`E \times_S E \longrightarrow E` over $`S`.
 
 ## Main definitions
 
-* `WeierstrassCurve.additionMorphism W`: the addition morphism `E ×_S E ⟶ E`.
+* {forward}`WeierstrassCurve.additionMorphism` of $`W`: the addition morphism
+  $`E \times_S E \longrightarrow E`.
 
 ## Main results
 
-* `WeierstrassCurve.fst_additionOnPiece_eq_snd_additionOnPiece`: the addition morphisms on two
-  pieces of the chart cover agree on their overlap.
-* `WeierstrassCurve.SpecMap_chartPairι_additionMorphism`: on each piece of the chart cover, the
-  addition morphism is `additionOnPiece`.
-* `WeierstrassCurve.additionMorphism_projModelOver`: the addition morphism lies over `S`.
+* {forward}`WeierstrassCurve.fst_additionOnPiece_eq_snd_additionOnPiece`: the addition morphisms on
+  two pieces of the chart cover agree on their overlap.
+* {forward}`WeierstrassCurve.SpecMap_chartPairι_additionMorphism`: on each piece of the chart cover,
+  the addition morphism is {name (full := WeierstrassCurve.additionOnPiece)}`additionOnPiece`.
+* {forward}`WeierstrassCurve.additionMorphism_projModelOver`: the addition morphism lies over $`S`.
 
 ## References
 
-* W. Bosma and H. W. Lenstra, Jr., *Complete systems of two addition laws for elliptic curves*,
+* W. Bosma and H. W. Lenstra, Jr., _Complete systems of two addition laws for elliptic curves_,
   J. Number Theory 53 (1995), 229–240.
 
 ## Provenance
 
-Adapted from AINTLIB (`github.com/CBirkbeck/AINTLIB`, Apache-2.0) at commit
-`c3415f32a313e19ace43e05479aeaa0d56ca287a`, directory
-`projects/ModularCurves/ModularCurves/EllipticCurve/`:
-* from `AdditionChartOverlap.lean`: `pieceMorOfTriple_agree` and `pieceMorOfTriple_cross_agree`,
-  within `fst_additionOnPiece_eq_snd_additionOnPiece`;
-* from `AdditionChartGlue.lean`: `chartHomOfTriple_lawOne_eq_lawTwo`, within
-  `fst_additionOnPiece_eq_snd_additionOnPiece`;
-* from `AdditionChartGlobal.lean`: `addOn_agree` and `blCoverMor_agree`, within
-  `fst_additionOnPiece_eq_snd_additionOnPiece`; `mulModelHom`, as `additionMorphism`;
-  `blOpenZ_ι_mulModelHom` and `blOpenY_ι_mulModelHom`, as `SpecMap_chartPairι_additionMorphism`;
-  and `mulModelHom_projModelπ`, as `additionMorphism_projModelOver`.
+Adapted from AINTLIB ([github.com/CBirkbeck/AINTLIB][AINTLIB], Apache-2.0) at commit
+[c3415f32a313e19ace43e05479aeaa0d56ca287a][AINTLIB-c3415f3], directory
+[projects/ModularCurves/ModularCurves/EllipticCurve/](https://github.com/CBirkbeck/AINTLIB/tree/c3415f32a313e19ace43e05479aeaa0d56ca287a/projects/ModularCurves/ModularCurves/EllipticCurve):
+* from [AdditionChartOverlap.lean][AdditionChartOverlap]: the source's agreement lemma for piece
+  morphisms and its cross-chart variant, within
+  {forward (full := WeierstrassCurve.fst_additionOnPiece_eq_snd_additionOnPiece)}`fst_additionOnPiece_eq_snd_additionOnPiece`;
+* from [AdditionChartGlue.lean][AdditionChartGlue]: the source's lemma that the two laws give the
+  same chart homomorphism, within
+  {forward (full := WeierstrassCurve.fst_additionOnPiece_eq_snd_additionOnPiece)}`fst_additionOnPiece_eq_snd_additionOnPiece`;
+* from [AdditionChartGlobal.lean][AdditionChartGlobal]: the source's agreement lemma for the
+  addition on charts and the source's agreement lemma for the cover morphisms, within
+  {forward (full := WeierstrassCurve.fst_additionOnPiece_eq_snd_additionOnPiece)}`fst_additionOnPiece_eq_snd_additionOnPiece`;
+  the source's global addition morphism, as
+  {forward (full := WeierstrassCurve.additionMorphism)}`additionMorphism`; the source's lemma
+  restricting it to the $`Z`-chart open and its analogue for the $`Y`-chart open, as
+  {forward (full := WeierstrassCurve.SpecMap_chartPairι_additionMorphism)}`SpecMap_chartPairι_additionMorphism`;
+  and the source's lemma that it lies over the base, as
+  {forward (full := WeierstrassCurve.additionMorphism_projModelOver)}`additionMorphism_projModelOver`.
 
-The source works over a Jacobson domain, on the four products of the `Y`- and `Z`-charts, whose
+The source works over a Jacobson domain, on the four products of the $`Y`- and $`Z`-charts, whose
 rings are then domains, and glues each law on the open where it is regular before gluing the two
 laws. Here the base ring is arbitrary, all nine products of two charts are used, and the pieces of
-both laws are glued in one step over the whole of `E ×_S E`.
+both laws are glued in one step over the whole of $`E \times_S E`.
+
+[AINTLIB]: https://github.com/CBirkbeck/AINTLIB
+[AINTLIB-c3415f3]: https://github.com/CBirkbeck/AINTLIB/tree/c3415f32a313e19ace43e05479aeaa0d56ca287a
+[AdditionChartOverlap]: https://github.com/CBirkbeck/AINTLIB/blob/c3415f32a313e19ace43e05479aeaa0d56ca287a/projects/ModularCurves/ModularCurves/EllipticCurve/AdditionChartOverlap.lean
+[AdditionChartGlue]: https://github.com/CBirkbeck/AINTLIB/blob/c3415f32a313e19ace43e05479aeaa0d56ca287a/projects/ModularCurves/ModularCurves/EllipticCurve/AdditionChartGlue.lean
+[AdditionChartGlobal]: https://github.com/CBirkbeck/AINTLIB/blob/c3415f32a313e19ace43e05479aeaa0d56ca287a/projects/ModularCurves/ModularCurves/EllipticCurve/AdditionChartGlobal.lean
 -/
 
 public section
@@ -173,10 +191,11 @@ private theorem SpecMap_additionOnPiece_eq {A : CommRingCat.{u}} {i j i' j' : Fi
       exact congrArg ((u * v : A) ^ 2 • ·) (cross_comp_chartPairLaw W _ k k')
     _ = 0 := smul_zero _
 
-/-- The Bosma–Lenstra addition morphisms on the pieces of the chart cover `additionCover W` of
-`E ×_S E` agree on overlaps: for any two pieces `a` and `b`, the composites of `additionOnPiece`
-on `a` and on `b` with the two projections from the fibre product of the pieces over `E ×_S E`
-are equal. This is the compatibility condition of `Scheme.Cover.glueMorphisms`. -/
+/-- The Bosma–Lenstra addition morphisms on the pieces of the chart cover {lean}`additionCover W` of
+$`E \times_S E` agree on overlaps: for any two pieces {lean}`a` and {lean}`b`, the composites of
+{name}`additionOnPiece` on {lean}`a` and on {lean}`b` with the two projections from the fibre
+product of the pieces over $`E \times_S E` are equal. This is the compatibility condition of
+{name}`Scheme.Cover.glueMorphisms`. -/
 theorem fst_additionOnPiece_eq_snd_additionOnPiece [W.IsElliptic] (a b : W.additionCover.I₀) :
     pullback.fst (W.additionCover.f a) (W.additionCover.f b) ≫ W.additionOnPiece a.1.1 a.1.2 a.2 =
       pullback.snd (W.additionCover.f a) (W.additionCover.f b) ≫
@@ -193,26 +212,28 @@ theorem fst_additionOnPiece_eq_snd_additionOnPiece [W.IsElliptic] (a b : W.addit
     exact (Category.assoc _ _ _).trans
       ((congrArg (𝒱.f x ≫ ·) pullback.condition).trans (Category.assoc _ _ _).symm)
 
-/-- The **Bosma–Lenstra addition morphism** `E ×_S E ⟶ E` of an elliptic Weierstrass curve `W`
-over `R`, for `E = projModel W` and `S = Spec R`: the morphism whose restriction to each piece of
-the chart cover `additionCover W` is the addition morphism `additionOnPiece` on that piece
-(`SpecMap_chartPairι_additionMorphism`). It lies over `S` (`additionMorphism_projModelOver`). -/
+/-- The *Bosma–Lenstra addition morphism* $`E \times_S E \longrightarrow E` of an elliptic
+Weierstrass curve {lean}`W` over {lean}`R`, for $`E = \operatorname{projModel}(W)` and
+$`S = \operatorname{Spec} R`: the morphism whose restriction to each piece of the chart cover
+{lean}`additionCover W` is the addition morphism {name}`additionOnPiece` on that piece
+({forward}`SpecMap_chartPairι_additionMorphism`). It lies over $`S`
+({forward}`additionMorphism_projModelOver`). -/
 noncomputable def additionMorphism [W.IsElliptic] : pullback W.projModelOver W.projModelOver ⟶
     W.projModel :=
   W.additionCover.openCover.glueMorphisms (fun a ↦ W.additionOnPiece a.1.1 a.1.2 a.2)
     W.fst_additionOnPiece_eq_snd_additionOnPiece
 
-/-- On the piece `Spec (Localization.Away (chartPairLaw W i j k))` of the chart cover
-`additionCover W`, the addition morphism `E ×_S E ⟶ E` is the addition morphism
-`additionOnPiece W i j k` of that piece. -/
+/-- On the piece {lean}`Spec (CommRingCat.of (Localization.Away (chartPairLaw W i j k)))` of the
+chart cover {lean}`additionCover W`, the addition morphism $`E \times_S E \longrightarrow E` is the
+addition morphism {lean}`additionOnPiece W i j k` of that piece. -/
 @[reassoc (attr := simp)]
 theorem SpecMap_chartPairι_additionMorphism [W.IsElliptic] (i j : Fin 3) (k : Fin 3 ⊕ Fin 3) :
     Spec.map (CommRingCat.ofHom (algebraMap _ (Localization.Away (W.chartPairLaw i j k)))) ≫
       W.chartPairι i j ≫ W.additionMorphism = W.additionOnPiece i j k :=
   (Category.assoc _ _ _).symm.trans (W.additionCover.openCover.ι_glueMorphisms _ _ ((i, j), k))
 
-/-- The addition morphism `E ×_S E ⟶ E` lies over `S = Spec R`: its composite with the structure
-morphism of `E` is the structure morphism of `E ×_S E`. -/
+/-- The addition morphism $`E \times_S E \longrightarrow E` lies over $`S = \operatorname{Spec} R`:
+its composite with the structure morphism of $`E` is the structure morphism of $`E \times_S E`. -/
 @[reassoc (attr := simp)]
 theorem additionMorphism_projModelOver [W.IsElliptic] : W.additionMorphism ≫ W.projModelOver =
     pullback.fst W.projModelOver W.projModelOver ≫ W.projModelOver :=

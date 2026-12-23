@@ -15,28 +15,33 @@ import Mathlib.Analysis.SpecialFunctions.Pow.Real
 import TauCeti.AlgebraicGeometry.EllipticCurve.QuadraticTwist.Descent.Basic
 import TauCeti.FieldTheory.IntermediateField.Quadratic
 import TauCeti.FieldTheory.SquareClassGroup.Height.Rat
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# Few quadratic twists descend to `ℚ`
+# Few quadratic twists descend to $`\mathbb{Q}`
 
-Let `K` be a quadratic number field and `A` an elliptic curve over `K`. Index the quadratic twists
-of `A` by the square classes `c ∈ Kˣ / Kˣ²`, the twist by `c` being `A.quadraticTwistOf 0 (-t)` for
-a representative `t` of `c`, and order them by the square-class height
-`H(c) = ∏_{v : ord_v c odd} N v`. Only `O(√X)` of the twists of height at most `X` descend to `ℚ`.
-Neither complex multiplication nor any condition on `K` beyond its degree is needed, and `A` need
-not itself descend.
+Let $`K` be a quadratic number field and $`A` an elliptic curve over $`K`. Index the quadratic
+twists of $`A` by the square classes $`c \in K^x / K^{x2}`, the twist by $`c` being
+{name}`WeierstrassCurve.quadraticTwistOf` of $`A` with arguments $`0` and $`-t` for a representative
+$`t` of $`c`, and order them by the square-class height
+$`H(c) = \prod_{v \,:\, \operatorname{ord}_v(c) \text{ odd}} N(v)`. Only $`O(\sqrt{X})` of the
+twists of height at most $`X` descend to $`\mathbb{Q}`. Neither complex multiplication nor any
+condition on $`K` beyond its degree is needed, and $`A` need not itself descend.
 
-The descending twists lie in at most two cosets of the image of `ℚˣ / ℚˣ²` in `Kˣ / Kˣ²`
-(`WeierstrassCurve.exists_eq_mul_sq_of_descendsTo_quadraticTwistOf_of_sq_mem_range`), and each
-such coset has `O(√X)` classes of height at most `X`
-(`TauCeti.SquareClassGroup.exists_ncard_setOf_height_le_rpow`): a rational prime unramified in
-`K` with odd valuation contributes its square to the height. Since there are `≍ X` square classes
-of height at most `X`, the descending twists have density zero in the height ordering.
+The descending twists lie in at most two cosets of the image of $`\mathbb{Q}^x / \mathbb{Q}^{x2}` in
+$`K^x / K^{x2}`
+({name}`WeierstrassCurve.exists_eq_mul_sq_of_descendsTo_quadraticTwistOf_of_sq_mem_range`), and each
+such coset has $`O(\sqrt{X})` classes of height at most $`X`
+({name}`TauCeti.SquareClassGroup.exists_ncard_setOf_height_le_rpow`): a rational prime unramified in
+$`K` with odd valuation contributes its square to the height. Since there are $`\asymp X` square
+classes of height at most $`X`, the descending twists have density zero in the height ordering.
 
 ## Main results
 
-* `WeierstrassCurve.exists_ncard_descendsTo_quadraticTwistOf_le_mul_sqrt`: at most `C √X`
-  quadratic twists of `A` of height at most `X` descend to `ℚ`.
+* {forward}`WeierstrassCurve.exists_ncard_descendsTo_quadraticTwistOf_le_mul_sqrt`: at most
+  $`C \sqrt{X}` quadratic twists of $`A` of height at most $`X` descend to $`\mathbb{Q}`.
 
 ## References
 
@@ -52,8 +57,8 @@ open TauCeti TauCeti.SquareClassGroup NumberField Module
 
 variable {K : Type*} [Field K] [NumberField K]
 
-/-- If the twist of `A` by `√(t₀ r q u²)` is the twist by the representative of a square class
-`c`, with `q ∈ ℚˣ` and `u ∈ Kˣ`, then `c = [t₀ r] + [q]_K`. -/
+/-- If the twist of $`A` by $`\sqrt{t_0 r q u^2}` is the twist by the representative of a square
+class {lean}`c`, with $`q \in \mathbb{Q}^x` and $`u \in K^x`, then $`c = [t_0 r] + [q]_K`. -/
 private theorem eq_squareClass_add_squareClassMap {c : SquareClassGroup K} (r : Kˣ) {q : ℚ}
     (hq : q ≠ 0) {u : K} (hu : u ≠ 0)
     (h : ((Additive.toMul c.out : Kˣ) : K) = r * algebraMap ℚ K q * u ^ 2) :
@@ -64,9 +69,10 @@ private theorem eq_squareClass_add_squareClassMap {c : SquareClassGroup K} (r : 
   rw [← squareClass_toMul_out c, hc, squareClass_sq_mul, squareClass_mul,
     RingHom.squareClassMap_apply]
 
-/-- **Only `O(√X)` quadratic twists descend to `ℚ`.** Let `A` be an elliptic curve over a
-quadratic number field `K`. For some `C > 0` and every `X ≥ 1`, at most `C √X` square classes `c`
-of `K` of height at most `X` give a quadratic twist of `A` that descends to `ℚ`. -/
+/-- *Only $`O(\sqrt{X})` quadratic twists descend to $`\mathbb{Q}`.* Let {lean}`A` be an elliptic
+curve over a quadratic number field {lean}`K`. For some $`C > 0` and every $`X \ge 1`, at most
+$`C \sqrt{X}` square classes $`c` of {lean}`K` of height at most $`X` give a quadratic twist of
+{lean}`A` that descends to $`\mathbb{Q}`. -/
 theorem exists_ncard_descendsTo_quadraticTwistOf_le_mul_sqrt (hK : finrank ℚ K = 2)
     (A : WeierstrassCurve K) [A.IsElliptic] :
     ∃ C : ℝ, 0 < C ∧ ∀ X : ℝ, 1 ≤ X →

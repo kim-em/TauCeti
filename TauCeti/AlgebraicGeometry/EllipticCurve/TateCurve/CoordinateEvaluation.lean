@@ -14,18 +14,20 @@ import TauCeti.Algebra.Group.Pow
 import TauCeti.Algebra.Group.Units.Basic
 import TauCeti.Analysis.Normed.Ring.Basic
 
+set_option doc.verso true
+
 /-!
 # Comparing formal and analytic Tate coordinates
 
-On the strict annulus `‖q‖ < ‖u‖ < 1`, the bilateral Tate coordinate series agree with evaluation
-of the integral bivariate formal coordinates at `u` and `v = q / u`. Consequently the analytic
-coordinates satisfy the specialized Tate equation. The comparison regroups the convergent
-geometric expansions along the monomials `u^(d(n+1)) v^(dn)` and their transposes.
+On the strict annulus $`\|q\| < \|u\| < 1`, the bilateral Tate coordinate series agree with
+evaluation of the integral bivariate formal coordinates at $`u` and $`v = q / u`. Consequently the
+analytic coordinates satisfy the specialized Tate equation. The comparison regroups the convergent
+geometric expansions along the monomials $`u^{d(n+1)} v^{dn}` and their transposes.
 
 ## References
 
-* J. H. Silverman, *Advanced Topics in the Arithmetic of Elliptic Curves*, §V.3.
-* J. Tate, *A review of non-Archimedean elliptic functions* (1995).
+* J. H. Silverman, _Advanced Topics in the Arithmetic of Elliptic Curves_, §V.3.
+* J. Tate, _A review of non-Archimedean elliptic functions_ (1995).
 -/
 
 public section
@@ -179,7 +181,7 @@ private theorem eval_tateFormalY_expansion (u v : K) (hu : ‖u‖ < 1) (hv : �
   simpa only [divisorSumAt_def, Int.cast_natCast] using he
 
 /-- Evaluation of the formal first Tate coordinate agrees with the bilateral coordinate when
-both `u` and `v` have norm less than one and the Tate parameter is `u v`. -/
+both {lean}`u` and {lean}`v` have norm less than one and the Tate parameter is {lean}`u * v`. -/
 @[simp]
 theorem evalIntBivariateSeries_tateFormalX (u v : Kˣ)
     (hu : ‖(u : K)‖ < 1) (hv : ‖(v : K)‖ < 1) :
@@ -209,7 +211,7 @@ theorem evalIntBivariateSeries_tateFormalX (u v : Kˣ)
   ring
 
 /-- Evaluation of the formal second Tate coordinate agrees with the bilateral coordinate when
-both `u` and `v` have norm less than one and the Tate parameter is `u v`. -/
+both {lean}`u` and {lean}`v` have norm less than one and the Tate parameter is {lean}`u * v`. -/
 @[simp]
 theorem evalIntBivariateSeries_tateFormalY (u v : Kˣ)
     (hu : ‖(u : K)‖ < 1) (hv : ‖(v : K)‖ < 1) :
@@ -238,8 +240,9 @@ theorem evalIntBivariateSeries_tateFormalY (u v : Kˣ)
   rw [hp.tsum_add hm]
   ring
 
-/-- On the strict annulus `‖q‖ < ‖u‖ < 1`, the bilateral Tate coordinates satisfy the equation of
-`tateCurveAt q`. No assumption on the characteristic or discreteness of the norm is needed. -/
+/-- On the strict annulus $`\|q\| < \|u\| < 1`, the bilateral Tate coordinates satisfy the equation
+of {lean}`tateCurveAt q`. No assumption on the characteristic or discreteness of the norm is needed.
+-/
 theorem equation_tateUniformizationX_tateUniformizationY (q u : Kˣ)
     (hqu : ‖(q : K)‖ < ‖(u : K)‖) (hu : ‖(u : K)‖ < 1) :
     (tateCurveAt q (hqu.trans hu)).toAffine.Equation

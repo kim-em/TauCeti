@@ -7,14 +7,20 @@ module
 
 public import TauCeti.AlgebraicGeometry.EllipticCurve.CanonicalHeight.Normalization
 public import TauCeti.AlgebraicGeometry.EllipticCurve.MordellWeil.Regulator.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Half-height normalization of the elliptic-curve regulator
 
-The bilinear pairing `WeierstrassCurve.Affine.neronTatePairingOModTorsion` descends
-`neronTatePairingO` from `CanonicalHeight.Normalization`. Its Gram matrix on a basis is half
-of `neronTateGramMatrix` from `MordellWeil.Regulator.Basic`; the determinant comparison is
-`WeierstrassCurve.Affine.abs_det_neronTatePairingOModTorsion_gram_eq_pow_mul_regulator`.
+The bilinear pairing {forward}`WeierstrassCurve.Affine.neronTatePairingOModTorsion` descends
+{name (full := WeierstrassCurve.Affine.neronTatePairingO)}`neronTatePairingO` from
+{module}`TauCeti.AlgebraicGeometry.EllipticCurve.CanonicalHeight.Normalization`. Its Gram matrix on
+a basis is half of {name (full := WeierstrassCurve.Affine.neronTateGramMatrix)}`neronTateGramMatrix`
+from {module}`TauCeti.AlgebraicGeometry.EllipticCurve.MordellWeil.Regulator.Basic`; the determinant
+comparison is
+{forward}`WeierstrassCurve.Affine.abs_det_neronTatePairingOModTorsion_gram_eq_pow_mul_regulator`.
 -/
 
 public section
@@ -25,19 +31,21 @@ namespace WeierstrassCurve.Affine
 
 variable {F : Type*} [Field F] [AdmissibleAbsValues F] [DecidableEq F]
 
-/-- The bilinear pairing `neronTatePairingO` on points modulo torsion. -/
+/-- The bilinear pairing {name}`neronTatePairingO` on points modulo torsion. -/
 noncomputable def neronTatePairingOModTorsion (W : Affine F) [W.toAffine.IsElliptic] :
     LinearMap.BilinMap ℤ (PointModTorsion W) ℝ :=
   (2⁻¹ : ℝ) • neronTatePairingModTorsion W
 
-/-- Each value of `neronTatePairingOModTorsion` is half of the descended Néron–Tate pairing. -/
+/-- Each value of {name}`neronTatePairingOModTorsion` is half of the descended Néron–Tate pairing.
+-/
 theorem neronTatePairingOModTorsion_eq_div_two (W : Affine F) [W.toAffine.IsElliptic]
     (x y : PointModTorsion W) :
     neronTatePairingOModTorsion W x y = neronTatePairingModTorsion W x y / 2 := by
   rw [neronTatePairingOModTorsion]
   simp only [LinearMap.smul_apply, smul_eq_mul, div_eq_inv_mul]
 
-/-- The pairing `neronTatePairingOModTorsion` agrees with `neronTatePairingO` on representatives. -/
+/-- The pairing {name}`neronTatePairingOModTorsion` agrees with {name}`neronTatePairingO` on
+representatives. -/
 @[simp]
 theorem neronTatePairingOModTorsion_mk (W : Affine F) [W.toAffine.IsElliptic] (P Q : W.Point) :
     neronTatePairingOModTorsion W (Submodule.Quotient.mk P) (Submodule.Quotient.mk Q) =
@@ -45,7 +53,8 @@ theorem neronTatePairingOModTorsion_mk (W : Affine F) [W.toAffine.IsElliptic] (P
   simp only [neronTatePairingOModTorsion_eq_div_two, neronTatePairingO_eq_div_two,
     neronTatePairingModTorsion_mk]
 
-/-- The matrix of `neronTatePairingOModTorsion` in a basis is half of `neronTateGramMatrix`. -/
+/-- The matrix of {name}`neronTatePairingOModTorsion` in a basis is half of
+{name}`neronTateGramMatrix`. -/
 theorem neronTatePairingOModTorsion_gram_eq (W : Affine F) [W.toAffine.IsElliptic] {ι : Type*}
     (b : Module.Basis ι ℤ (PointModTorsion W)) :
     Matrix.of (fun i j ↦ neronTatePairingOModTorsion W (b i) (b j)) =
@@ -54,8 +63,9 @@ theorem neronTatePairingOModTorsion_gram_eq (W : Affine F) [W.toAffine.IsEllipti
   simp only [Matrix.of_apply, neronTatePairingOModTorsion_eq_div_two, Matrix.smul_apply,
     neronTateGramMatrix_apply, smul_eq_mul, div_eq_inv_mul]
 
-/-- On any finite basis of `PointModTorsion W`, the absolute determinant of the Gram matrix of
-`neronTatePairingOModTorsion` is `regulator W` times one half to the Mordell–Weil rank. -/
+/-- On any finite basis of {lean}`PointModTorsion W`, the absolute determinant of the Gram matrix of
+{name}`neronTatePairingOModTorsion` is $`\operatorname{regulator}(W)` times one half to the
+Mordell–Weil rank. -/
 theorem abs_det_neronTatePairingOModTorsion_gram_eq_pow_mul_regulator
     (W : Affine F) [W.toAffine.IsElliptic] {ι : Type*} [Fintype ι] [DecidableEq ι]
     (b : Module.Basis ι ℤ (PointModTorsion W)) :

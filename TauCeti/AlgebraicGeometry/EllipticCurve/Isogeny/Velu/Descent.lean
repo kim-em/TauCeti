@@ -8,44 +8,48 @@ module
 public import TauCeti.AlgebraicGeometry.EllipticCurve.Affine.FunctionField.Galois.Basic
 public import TauCeti.AlgebraicGeometry.EllipticCurve.GaloisDescent
 public import TauCeti.AlgebraicGeometry.EllipticCurve.Isogeny.Velu.Equation
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Galois descent of Vélu's quotient curve
 
-Let `W` be an elliptic curve over `F`, let `K/F` be a field extension, and let `Φ` be a finite
-subgroup of `W(K)`. Vélu's construction produces the quotient curve `veluCurve W_K Φ` over `K`,
-the unique Weierstrass curve whose equation is satisfied by Vélu's coordinates
-`X = x + ∑_{Q ∈ Φ, Q ≠ O} (x ∘ τ_Q - x(Q))` and `Y = y + ∑_{Q ∈ Φ, Q ≠ O} (y ∘ τ_Q - y(Q))`.
+Let $`W` be an elliptic curve over $`F`, let $`K/F` be a field extension, and let $`\Phi` be a
+finite subgroup of $`W(K)`. Vélu's construction produces the quotient curve
+$`\operatorname{veluCurve}(W_K, \Phi)` over $`K`, the unique Weierstrass curve whose equation is
+satisfied by Vélu's coordinates $`X = x + \sum_{Q \in \Phi, Q \ne O} (x \circ \tau_Q - x(Q))` and
+$`Y = y + \sum_{Q \in \Phi, Q \ne O} (y \circ \tau_Q - y(Q))`.
 
-The coefficients of the quotient curve are symmetric in the points of `Φ`. This file makes that
-precise through the Galois action. An `F`-automorphism `σ` of `K` acts on the function field of
-`W_K` fixing `x` and `y`, and it conjugates translation by `Q` into translation by `σ Q`. If `σ`
-maps `Φ` into itself, it therefore only permutes the terms of the sums defining `X` and `Y`, so
-it fixes Vélu's coordinates. Applying `σ` to the equation they satisfy, uniqueness of the
-quotient curve shows that `σ` fixes its coefficients. When `K/F` is Galois, possibly infinite,
-for instance a separable closure of `F`, a subgroup `Φ` stable under the whole Galois group thus
-has a quotient curve defined over `F`.
+The coefficients of the quotient curve are symmetric in the points of $`\Phi`. This file makes that
+precise through the Galois action. An $`F`-automorphism $`\sigma` of $`K` acts on the function field
+of $`W_K` fixing $`x` and $`y`, and it conjugates translation by $`Q` into translation by
+$`\sigma Q`. If $`\sigma` maps $`\Phi` into itself, it therefore only permutes the terms of the sums
+defining $`X` and $`Y`, so it fixes Vélu's coordinates. Applying $`\sigma` to the equation they
+satisfy, uniqueness of the quotient curve shows that $`\sigma` fixes its coefficients. When $`K/F`
+is Galois, possibly infinite, for instance a separable closure of $`F`, a subgroup $`\Phi` stable
+under the whole Galois group thus has a quotient curve defined over $`F`.
 
-The subgroup `Φ` is typed as in `WeierstrassCurve.Affine.veluCurve`, inside the points of
-`(W⁄K)⁄K`. The Galois action is stated on the points of `W⁄K` and transported along
-`WeierstrassCurve.Affine.Point.equivBaseChangeSelf`.
+The subgroup $`\Phi` is typed as in {name}`WeierstrassCurve.Affine.veluCurve`, inside the points of
+$`(W/K)/K`. The Galois action is stated on the points of $`W/K` and transported along
+{name}`WeierstrassCurve.Affine.Point.equivBaseChangeSelf`.
 
 ## Main results
 
-* `WeierstrassCurve.functionFieldGaloisAction_veluX` and
-  `WeierstrassCurve.functionFieldGaloisAction_veluY`: an automorphism of `K/F` mapping `Φ` into
-  itself fixes Vélu's coordinates.
-* `WeierstrassCurve.map_veluCurve`: such an automorphism fixes the coefficients of the quotient
-  curve.
-* `WeierstrassCurve.exists_baseChange_eq_veluCurve`: for a Galois extension `K/F` and a
-  Galois-stable finite subgroup `Φ` of `W(K)`, the quotient curve `veluCurve W_K Φ` is the base
-  change of a Weierstrass curve over `F`.
+* {forward}`WeierstrassCurve.functionFieldGaloisAction_veluX` and
+  {forward}`WeierstrassCurve.functionFieldGaloisAction_veluY`: an automorphism of $`K/F` mapping
+  $`\Phi` into itself fixes Vélu's coordinates.
+* {forward}`WeierstrassCurve.map_veluCurve`: such an automorphism fixes the coefficients of the
+  quotient curve.
+* {forward}`WeierstrassCurve.exists_baseChange_eq_veluCurve`: for a Galois extension $`K/F` and a
+  Galois-stable finite subgroup $`\Phi` of $`W(K)`, the quotient curve
+  $`\operatorname{veluCurve}(W_K, \Phi)` is the base change of a Weierstrass curve over $`F`.
 
 ## References
 
-* J. Vélu, *Isogénies entre courbes elliptiques*, C. R. Acad. Sci. Paris Sér. A 273 (1971),
+* J. Vélu, _Isogénies entre courbes elliptiques_, C. R. Acad. Sci. Paris Sér. A 273 (1971),
   238–241.
-* [J. Silverman, *The Arithmetic of Elliptic Curves*][silverman2009], III.4.12 and III.4.13.
+* {cite "silverman2009"}[J. Silverman, _The Arithmetic of Elliptic Curves_], III.4.12 and III.4.13.
 -/
 
 public section
@@ -60,8 +64,8 @@ variable {F K : Type*} [Field F] [Field K] [Algebra F K] [DecidableEq K]
 
 attribute [local instance] Fintype.ofFinite
 
-/-- The Galois conjugate of a point of `(W⁄K)⁄K`, computed on `W⁄K` through
-`equivBaseChangeSelf`. -/
+/-- The Galois conjugate of a point of {lean}`(W⁄K)⁄K`, computed on {lean}`W⁄K` through
+{name (full := WeierstrassCurve.Affine.Point.equivBaseChangeSelf)}`equivBaseChangeSelf`. -/
 private noncomputable def conjPoint (σ : K ≃ₐ[F] K) (Q : ((W⁄K)⁄K).toAffine.Point) :
     ((W⁄K)⁄K).toAffine.Point :=
   Affine.Point.equivBaseChangeSelf _
@@ -76,7 +80,8 @@ private theorem yCoord_conjPoint (σ : K ≃ₐ[F] K) (Q : ((W⁄K)⁄K).toAffin
   simp [conjPoint]
 
 variable {W Φ} in
-/-- If `σ` maps `Φ` into itself, Galois conjugation permutes the terms of a sum over `Φ`. -/
+/-- If {lean}`σ` maps {lean}`Φ` into itself, Galois conjugation permutes the terms of a sum over
+{lean}`Φ`. -/
 private theorem sum_conjPoint {M : Type*} [AddCommMonoid M] {σ : K ≃ₐ[F] K}
     (hΦ : ∀ P : (W⁄K).toAffine.Point, Affine.Point.equivBaseChangeSelf _ P ∈ Φ →
       Affine.Point.equivBaseChangeSelf _ (Multiplicative.toAdd (W.pointGaloisAction σ) P) ∈ Φ)
@@ -91,15 +96,15 @@ private theorem sum_conjPoint {M : Type*} [AddCommMonoid M] {σ : K ≃ₐ[F] K}
 
 variable [W.IsElliptic]
 
-/-- The Galois action intertwines translation by any point of `(W⁄K)⁄K` with translation by its
-conjugate. -/
+/-- The Galois action intertwines translation by any point of {lean}`(W⁄K)⁄K` with translation by
+its conjugate. -/
 private theorem functionFieldGaloisAction_translation_conjPoint (σ : K ≃ₐ[F] K)
     (Q : ((W⁄K)⁄K).toAffine.Point) (z : (W⁄K).toAffine.FunctionField) :
     functionFieldGaloisAction W σ (Affine.translation (W⁄K).toAffine Q z) =
       Affine.translation (W⁄K).toAffine (conjPoint W σ Q) (functionFieldGaloisAction W σ z) := by
   rw [conjPoint, ← functionFieldGaloisAction_translation, AddEquiv.apply_symm_apply]
 
-/-- **An automorphism of `K/F` mapping `Φ` into itself fixes Vélu's `x`-coordinate.** -/
+/-- *An automorphism of $`K/F` mapping {lean}`Φ` into itself fixes Vélu's $`x`-coordinate.* -/
 theorem functionFieldGaloisAction_veluX {σ : K ≃ₐ[F] K}
     (hΦ : ∀ P : (W⁄K).toAffine.Point, Affine.Point.equivBaseChangeSelf _ P ∈ Φ →
       Affine.Point.equivBaseChangeSelf _ (Multiplicative.toAdd (W.pointGaloisAction σ) P) ∈ Φ) :
@@ -111,7 +116,7 @@ theorem functionFieldGaloisAction_veluX {σ : K ≃ₐ[F] K}
   rw [sum_conjPoint hΦ fun Q ↦ Affine.translation (W⁄K).toAffine Q (W⁄K).toAffine.genericX,
     sum_conjPoint hΦ Affine.Point.xCoord]
 
-/-- **An automorphism of `K/F` mapping `Φ` into itself fixes Vélu's `y`-coordinate.** -/
+/-- *An automorphism of $`K/F` mapping {lean}`Φ` into itself fixes Vélu's $`y`-coordinate.* -/
 theorem functionFieldGaloisAction_veluY {σ : K ≃ₐ[F] K}
     (hΦ : ∀ P : (W⁄K).toAffine.Point, Affine.Point.equivBaseChangeSelf _ P ∈ Φ →
       Affine.Point.equivBaseChangeSelf _ (Multiplicative.toAdd (W.pointGaloisAction σ) P) ∈ Φ) :
@@ -123,8 +128,8 @@ theorem functionFieldGaloisAction_veluY {σ : K ≃ₐ[F] K}
   rw [sum_conjPoint hΦ fun Q ↦ Affine.translation (W⁄K).toAffine Q (W⁄K).toAffine.genericY,
     sum_conjPoint hΦ Affine.Point.yCoord]
 
-/-- **An automorphism of `K/F` mapping `Φ` into itself fixes the coefficients of the quotient
-curve** `veluCurve W_K Φ`. -/
+/-- *An automorphism of $`K/F` mapping {lean}`Φ` into itself fixes the coefficients of the quotient
+curve* $`\operatorname{veluCurve}(W_K, \Phi)`. -/
 theorem map_veluCurve {σ : K ≃ₐ[F] K}
     (hΦ : ∀ P : (W⁄K).toAffine.Point, Affine.Point.equivBaseChangeSelf _ P ∈ Φ →
       Affine.Point.equivBaseChangeSelf _ (Multiplicative.toAdd (W.pointGaloisAction σ) P) ∈ Φ) :
@@ -151,9 +156,9 @@ theorem map_veluCurve {σ : K ≃ₐ[F] K}
     exact congrArg V.map hσ
   rwa [hmap]
 
-/-- **Galois descent of Vélu's quotient curve.** For a Galois extension `K/F`, possibly infinite,
-and a finite subgroup `Φ` of `W(K)` stable under every automorphism of `K/F`, the quotient curve
-`veluCurve W_K Φ` is the base change of a Weierstrass curve over `F`. -/
+/-- *Galois descent of Vélu's quotient curve.* For a Galois extension $`K/F`, possibly infinite, and
+a finite subgroup {lean}`Φ` of $`W(K)` stable under every automorphism of $`K/F`, the quotient curve
+$`\operatorname{veluCurve}(W_K, \Phi)` is the base change of a Weierstrass curve over {lean}`F`. -/
 theorem exists_baseChange_eq_veluCurve [IsGalois F K]
     (hΦ : ∀ σ : K ≃ₐ[F] K, ∀ P : (W⁄K).toAffine.Point, Affine.Point.equivBaseChangeSelf _ P ∈ Φ →
       Affine.Point.equivBaseChangeSelf _ (Multiplicative.toAdd (W.pointGaloisAction σ) P) ∈ Φ) :

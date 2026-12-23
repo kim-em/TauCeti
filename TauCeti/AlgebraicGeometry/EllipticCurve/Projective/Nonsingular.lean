@@ -8,34 +8,37 @@ module
 public import Mathlib.AlgebraicGeometry.EllipticCurve.Projective.Basic
 public import Mathlib.RingTheory.LocalRing.ResidueField.Defs
 import Mathlib.RingTheory.LocalRing.ResidueField.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Nonsingularity of projective points on an elliptic curve
 
-Over an integral domain, every nonzero point representative `[X : Y : Z]` satisfying the
-projective Weierstrass equation of an elliptic curve is nonsingular. This is the projective
-counterpart of Mathlib's `WeierstrassCurve.Affine.equation_iff_nonsingular`. The hypothesis that the
-representative is nonzero is necessary: `(0, 0, 0)` satisfies the homogeneous equation but all
+Over an integral domain, every nonzero point representative $`[X : Y : Z]` satisfying the projective
+Weierstrass equation of an elliptic curve is nonsingular. This is the projective counterpart of
+Mathlib's {name}`WeierstrassCurve.Affine.equation_iff_nonsingular`. The hypothesis that the
+representative is nonzero is necessary: $`(0, 0, 0)` satisfies the homogeneous equation but all
 three partial derivatives vanish there. Conversely, over any commutative ring, a nonsingular point
 representative is nonzero.
 
-Over a local ring `R`, nonsingularity is detected by the residue field: if a solution reduces to a
-nonsingular point of the reduced curve, then one of its three partial derivatives is a unit of `R`,
+Over a local ring $`R`, nonsingularity is detected by the residue field: if a solution reduces to a
+nonsingular point of the reduced curve, then one of its three partial derivatives is a unit of $`R`,
 and its image under every ring homomorphism to a nontrivial ring is again nonsingular.
 
 ## Main results
 
-* `WeierstrassCurve.Projective.equation_iff_nonsingular_of_Δ_ne_zero_of_ne_zero`: over an
+* {forward}`WeierstrassCurve.Projective.equation_iff_nonsingular_of_Δ_ne_zero_of_ne_zero`: over an
   integral domain, if the discriminant is nonzero, a nonzero point representative satisfies the
   equation if and only if it is nonsingular.
-* `WeierstrassCurve.Projective.equation_iff_nonsingular_of_ne_zero`: on an elliptic curve over an
-  integral domain, a nonzero point representative satisfies the equation if and only if it is
-  nonsingular.
-* `WeierstrassCurve.Projective.ne_zero_of_nonsingular`: over any commutative ring, a nonsingular
-  point representative is nonzero.
-* `WeierstrassCurve.Projective.nonsingular_map_of_nonsingular_map_residue`: over a local ring, a
-  solution with nonsingular reduction has nonsingular image under every ring homomorphism to a
-  nontrivial ring.
+* {forward}`WeierstrassCurve.Projective.equation_iff_nonsingular_of_ne_zero`: on an elliptic curve
+  over an integral domain, a nonzero point representative satisfies the equation if and only if it
+  is nonsingular.
+* {forward}`WeierstrassCurve.Projective.ne_zero_of_nonsingular`: over any commutative ring, a
+  nonsingular point representative is nonzero.
+* {forward}`WeierstrassCurve.Projective.nonsingular_map_of_nonsingular_map_residue`: over a local
+  ring, a solution with nonsingular reduction has nonsingular image under every ring homomorphism to
+  a nontrivial ring.
 -/
 
 public section
@@ -84,10 +87,11 @@ open IsLocalRing
 
 variable [IsLocalRing R] {W' : Projective R}
 
-/-- **Nonsingularity spreads out from the residue field.** Over a local ring `R`, a solution `P` of
-the projective Weierstrass equation whose reduction is a nonsingular point of the reduced curve has
-nonsingular image under every ring homomorphism `f : R →+* S` to a nontrivial ring: a partial
-derivative not vanishing at the reduction of `P` is a unit of `R`. -/
+/-- *Nonsingularity spreads out from the residue field.* Over a local ring {lean}`R`, a solution
+{lean}`P` of the projective Weierstrass equation whose reduction is a nonsingular point of the
+reduced curve has nonsingular image under every ring homomorphism {lean}`f : R →+* S` to a
+nontrivial ring: a partial derivative not vanishing at the reduction of {lean}`P` is a unit of
+{lean}`R`. -/
 theorem nonsingular_map_of_nonsingular_map_residue {P : Fin 3 → R} (hP : W'.Equation P)
     (h : (W'.map (residue R)).Nonsingular (residue R ∘ P)) {S : Type*} [CommRing S]
     [Nontrivial S] (f : R →+* S) : (W'.map f).Nonsingular (f ∘ P) := by

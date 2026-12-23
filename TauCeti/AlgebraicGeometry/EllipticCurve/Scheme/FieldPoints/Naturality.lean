@@ -9,6 +9,9 @@ public import TauCeti.AlgebraicGeometry.EllipticCurve.Scheme.FieldPoints.Basic
 public import TauCeti.AlgebraicGeometry.EllipticCurve.Affine.Point.MapAlong
 public import TauCeti.AlgebraicGeometry.EllipticCurve.Scheme.Geom.BaseChange.Points
 public import TauCeti.AlgebraicGeometry.EllipticCurve.Affine.Point.VariableChange
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Naturality of the field-points dictionary
@@ -23,11 +26,11 @@ identifies geometric base change with transport of affine coordinates. This lets
 on torsion points be compared over different fields without unfolding either dictionary.
 
 The dictionary also commutes with changes of variables over a fixed field
-(`projModelPointsEquiv_symm_projModelVariableChangeIso_hom`).
+({forward (full := WeierstrassCurve.projModelPointsEquiv_symm_projModelVariableChangeIso_hom)}`projModelPointsEquiv_symm_projModelVariableChangeIso_hom`).
 
 ## References
 
-* [J. H. Silverman, *The Arithmetic of Elliptic Curves*][silverman2009], III.1.
+* {cite "silverman2009"}[J. H. Silverman, _The Arithmetic of Elliptic Curves_], III.1.
 -/
 
 public section
@@ -65,7 +68,7 @@ theorem projModelPointsEquiv_symm_projModelVariableChangeIso_hom (C : VariableCh
 
 /-- The section associated to a field-valued point is natural under a field embedding:
 transporting coordinates and then projecting to the original model agrees with extending
-the original section along `Spec f`. -/
+the original section along $`\operatorname{Spec} f`. -/
 @[reassoc (attr := simp)]
 theorem projModelPointsEquiv_symm_mapAlong_projModelBaseChange (P : W.toAffine.Point) :
     ((W.map f).projModelPointsEquiv.symm (P.mapAlong f f.injective)).val ≫
@@ -88,7 +91,7 @@ theorem projModelPointsEquiv_symm_mapAlong_projModelBaseChange (P : W.toAffine.P
 
 /-- Compatible sections of two projective Weierstrass models correspond to points whose
 coordinates are carried along the field embedding. This is naturality of
-`projModelPointsEquiv`, expressed without choosing a model for the pullback section. -/
+{name}`projModelPointsEquiv`, expressed without choosing a model for the pullback section. -/
 theorem projModelPointsEquiv_eq_mapAlong_of_comp_eq
     (P : {p : Spec (.of K) ⟶ W.projModel // p ≫ W.projModelOver = 𝟙 _})
     (Q : {q : Spec (.of L) ⟶ (W.map f).projModel //
@@ -119,7 +122,7 @@ theorem toAdd_toEllipticCurveGeomPointsMulEquiv_eq_mapAlong_of_comp_eq
   simpa using congrArg (fun g ↦ g ≫ (toEllipticCurveGeomIso W).hom) hQ
 
 /-- Base change of the group of points corresponds to transport of affine coordinates
-under `toEllipticCurveGeomPointsMulEquiv`. -/
+under {name}`toEllipticCurveGeomPointsMulEquiv`. -/
 @[simp]
 theorem toEllipticCurveGeomPointsMulEquiv_pointsPullback
     (P : 𝟙_ (Over (Spec (.of K))) ⟶ Over.mk (toEllipticCurveGeom W).structureMap) :

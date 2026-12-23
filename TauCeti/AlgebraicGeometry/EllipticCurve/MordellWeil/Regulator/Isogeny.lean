@@ -11,55 +11,61 @@ import TauCeti.AlgebraicGeometry.EllipticCurve.Isogeny.Hom.Cokernel
 import TauCeti.GroupTheory.QuotientGroup.Index
 import TauCeti.LinearAlgebra.BilinearMap.GramCongruence
 import TauCeti.LinearAlgebra.FreeModule.Int
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The regulator along an isogeny
 
-Let `f : W₁ → W₂` be a nonzero morphism of elliptic curves over a field with a theory of heights,
-and write `E₁ = W₁.Point ⧸ torsion` and `E₂ = W₂.Point ⧸ torsion` for the points modulo torsion,
-assumed finitely generated. The map `E₁ → E₂` induced by `f`, again written `f`, is injective,
-its image has finite index, and `E₁`, `E₂` have the same rank `r`; these facts are proved in
-`TauCeti.AlgebraicGeometry.EllipticCurve.MordellWeil.PointModTorsion.Isogeny`. This file proves
-how the regulator changes along `f`:
+Let $`f : W_1 \to W_2` be a nonzero morphism of elliptic curves over a field with a theory of
+heights, and write $`E_1 = \operatorname{Point}(W_1) / \mathrm{torsion}` and
+$`E_2 = \operatorname{Point}(W_2) / \mathrm{torsion}` for the points modulo torsion, assumed
+finitely generated. The map $`E_1 \to E_2` induced by $`f`, again written $`f`, is injective, its
+image has finite index, and $`E_1`, $`E_2` have the same rank $`r`; these facts are proved in
+{module}`TauCeti.AlgebraicGeometry.EllipticCurve.MordellWeil.PointModTorsion.Isogeny`. This file
+proves how the regulator changes along $`f`:
 
-  `Reg(W₁) · (deg f) ^ r = [E₂ : f E₁] ^ 2 · Reg(W₂)`.
+  $`\operatorname{Reg}(W_1) \cdot (\deg f)^r = [E_2 : f E_1]^2 \cdot \operatorname{Reg}(W_2)`.
 
-Indeed, by `TauCeti.Isogeny.Hom.neronTatePairing_pointMap` the Néron–Tate pairing satisfies
-`⟨f P, f Q⟩ = deg f · ⟨P, Q⟩`. So on a basis `(Pᵢ)` of `E₁` the Gram matrix of `(f Pᵢ)` is
-`deg f` times the Gram matrix of `(Pᵢ)`. Expanding `(f Pᵢ)` in a basis of `E₂` instead writes it as
-`Mᵀ G M` for the matrix `M` of `f`, whose determinant is `± [E₂ : f E₁]`. Since
-`[E₂ : f E₁] · [E₁ : f̂ E₂] = (deg f) ^ r`, this is equivalent to the symmetric form
+Indeed, by {name}`TauCeti.Isogeny.Hom.neronTatePairing_pointMap` the Néron–Tate pairing satisfies
+$`\langle f P, f Q\rangle = \deg f \cdot \langle P, Q\rangle`. So on a basis $`(P_i)` of $`E_1` the
+Gram matrix of $`(f P_i)` is $`\deg f` times the Gram matrix of $`(P_i)`. Expanding $`(f P_i)` in a
+basis of $`E_2` instead writes it as $`M^T G M` for the matrix $`M` of $`f`, whose determinant is
+$`\pm [E_2 : f E_1]`. Since $`[E_2 : f E_1] \cdot [E_1 : \hat{f} E_2] = (\deg f)^r`, this is
+equivalent to the symmetric form
 
-  `Reg(W₁) · [E₁ : f̂ E₂] = [E₂ : f E₁] · Reg(W₂)`,
+  $`\operatorname{Reg}(W_1) \cdot [E_1 : \hat{f} E_2] = [E_2 : f E_1] \cdot \operatorname{Reg}(W_2)`,
 
 the regulator part of Cassels' theorem that the Birch and Swinnerton-Dyer quotient is invariant
 under isogeny. The indices here are those of the free quotients. Neither statement needs the
 Néron–Tate pairing to be positive definite.
 
-The Birch and Swinnerton-Dyer quotient involves the regulator through `Reg(W) / #W(F)_tors ^ 2`,
-and Cassels' proof compares the global points through the cokernel/kernel ratios of `f` and `f̂`
-on the points themselves, not on the free quotients. Combining the symmetric form with the torsion
-correction `TauCeti.Isogeny.Hom.index_range_mul_card_torsion`, for `f` and for `f̂`, gives
+The Birch and Swinnerton-Dyer quotient involves the regulator through
+$`\operatorname{Reg}(W) / \#W(F)_{\mathrm{tors}}^2`, and Cassels' proof compares the global points
+through the cokernel/kernel ratios of $`f` and $`\hat{f}` on the points themselves, not on the free
+quotients. Combining the symmetric form with the torsion correction
+{name}`TauCeti.Isogeny.Hom.index_range_mul_card_torsion`, for $`f` and for $`\hat{f}`, gives
 
-  `Reg(W₁) / #W₁(F)_tors ^ 2 · (#coker f̂ / #ker f̂) =
-    (#coker f / #ker f) · Reg(W₂) / #W₂(F)_tors ^ 2`,
+  $`\operatorname{Reg}(W_1) / \#W_1(F)_{\mathrm{tors}}^2 \cdot (\#\operatorname{coker} \hat{f} / \#\ker \hat{f}) = (\#\operatorname{coker} f / \#\ker f) \cdot \operatorname{Reg}(W_2) / \#W_2(F)_{\mathrm{tors}}^2`,
 
-with `#coker f = [W₂(F) : f W₁(F)]` and `#ker f` the order of the kernel of `f` on points.
-No finiteness of the torsion is assumed: the torsion subgroups of `W₁` and `W₂` are finite or
-infinite together, and in the infinite case both sides read `0`.
+with $`\#\operatorname{coker} f = [W_2(F) : f W_1(F)]` and $`\#\ker f` the order of the kernel of
+$`f` on points. No finiteness of the torsion is assumed: the torsion subgroups of $`W_1` and $`W_2`
+are finite or infinite together, and in the infinite case both sides read $`0`.
 
 ## Main results
 
-* `TauCeti.Isogeny.Hom.regulator_mul_degree_pow_eq_index_sq_mul_regulator`:
-  `Reg(W₁) · (deg f) ^ r = [E₂ : f E₁] ^ 2 · Reg(W₂)`.
-* `TauCeti.Isogeny.Hom.regulator_mul_index_dual_eq_index_mul_regulator`:
-  `Reg(W₁) · [E₁ : f̂ E₂] = [E₂ : f E₁] · Reg(W₂)`.
-* `TauCeti.Isogeny.Hom.regulator_div_card_torsion_sq_mul_index_dual_div_card_ker_eq`: the
-  transformation of `Reg(W) / #W(F)_tors ^ 2` by the cokernel/kernel ratios of `f` and `f̂`.
+* {forward}`TauCeti.Isogeny.Hom.regulator_mul_degree_pow_eq_index_sq_mul_regulator`:
+  $`\operatorname{Reg}(W_1) \cdot (\deg f)^r = [E_2 : f E_1]^2 \cdot \operatorname{Reg}(W_2)`.
+* {forward}`TauCeti.Isogeny.Hom.regulator_mul_index_dual_eq_index_mul_regulator`:
+  $`\operatorname{Reg}(W_1) \cdot [E_1 : \hat{f} E_2] = [E_2 : f E_1] \cdot \operatorname{Reg}(W_2)`.
+* {forward}`TauCeti.Isogeny.Hom.regulator_div_card_torsion_sq_mul_index_dual_div_card_ker_eq`: the
+  transformation of $`\operatorname{Reg}(W) / \#W(F)_{\mathrm{tors}}^2` by the cokernel/kernel
+  ratios of $`f` and $`\hat{f}`.
 
 ## References
 
-* [J. Silverman, *The Arithmetic of Elliptic Curves*][silverman2009], VIII.9 and III.6.
+* {cite "silverman2009"}[J. Silverman, _The Arithmetic of Elliptic Curves_], VIII.9 and III.6.
 * J. W. S. Cassels, *Arithmetic on curves of genus 1. VIII. On conjectures of Birch and
   Swinnerton-Dyer*, J. Reine Angew. Math. 217 (1965), 180–199.
 -/
@@ -74,9 +80,10 @@ variable {F : Type*} [Field F] [DecidableEq F] [AdmissibleAbsValues F]
   {W₁ W₂ : WeierstrassCurve.Affine F} [W₁.IsElliptic] [W₂.IsElliptic]
   [Module.Finite ℤ (PointModTorsion W₁)] [Module.Finite ℤ (PointModTorsion W₂)]
 
-/-- **The regulator along an isogeny**: for a nonzero morphism `f : W₁ → W₂` and `r` the rank,
-`Reg(W₁) · (deg f) ^ r = [E₂ : f E₁] ^ 2 · Reg(W₂)`, where `[E₂ : f E₁]` is the index of the
-image of the points of `W₁` modulo torsion in the points of `W₂` modulo torsion. -/
+/-- *The regulator along an isogeny*: for a nonzero morphism $`f : W_1 \to W_2` and $`r` the rank,
+$`\operatorname{Reg}(W_1) \cdot (\deg f)^r = [E_2 : f E_1]^2 \cdot \operatorname{Reg}(W_2)`, where
+$`[E_2 : f E_1]` is the index of the image of the points of {lean}`W₁` modulo torsion in the points
+of {lean}`W₂` modulo torsion. -/
 theorem regulator_mul_degree_pow_eq_index_sq_mul_regulator {f : Hom W₁ W₂} (hf : f ≠ 0) :
     regulator W₁ * (f.degree : ℝ) ^ finrank ℤ (PointModTorsion W₁) =
       ((LinearMap.range f.pointModTorsionMap).toAddSubgroup.index : ℝ) ^ 2 * regulator W₂ := by
@@ -106,9 +113,10 @@ theorem regulator_mul_degree_pow_eq_index_sq_mul_regulator {f : Hom W₁ W₂} (
         rw [hdet, abs_mul, abs_mul, sq]
         ring
 
-/-- **The regulator along an isogeny, in Cassels' form**: for a nonzero morphism `f : W₁ → W₂`,
-`Reg(W₁) · [E₁ : f̂ E₂] = [E₂ : f E₁] · Reg(W₂)`, where the indices are those of the images of the
-points modulo torsion under `f` and its dual. -/
+/-- *The regulator along an isogeny, in Cassels' form*: for a nonzero morphism $`f : W_1 \to W_2`,
+$`\operatorname{Reg}(W_1) \cdot [E_1 : \hat{f} E_2] = [E_2 : f E_1] \cdot \operatorname{Reg}(W_2)`,
+where the indices are those of the images of the points modulo torsion under {lean}`f` and its dual.
+-/
 theorem regulator_mul_index_dual_eq_index_mul_regulator {f : Hom W₁ W₂} (hf : f ≠ 0) :
     regulator W₁ * (LinearMap.range f.dual.pointModTorsionMap).toAddSubgroup.index =
       (LinearMap.range f.pointModTorsionMap).toAddSubgroup.index * regulator W₂ := by
@@ -121,18 +129,18 @@ theorem regulator_mul_index_dual_eq_index_mul_regulator {f : Hom W₁ W₂} (hf 
   refine mul_left_cancel₀ hne ?_
   linear_combination h
 
-/-- **The regulator over the squared torsion order along an isogeny**: for a nonzero morphism
-`f : W₁ → W₂`,
+/-- *The regulator over the squared torsion order along an isogeny*: for a nonzero morphism
+$`f : W_1 \to W_2`,
 
-  `Reg(W₁) / #W₁(F)_tors ^ 2 · (#coker f̂ / #ker f̂) =
-    (#coker f / #ker f) · Reg(W₂) / #W₂(F)_tors ^ 2`,
+  $`\operatorname{Reg}(W_1) / \#W_1(F)_{\mathrm{tors}}^2 \cdot (\#\operatorname{coker} \hat{f} / \#\ker \hat{f}) = (\#\operatorname{coker} f / \#\ker f) \cdot \operatorname{Reg}(W_2) / \#W_2(F)_{\mathrm{tors}}^2`,
 
-where `#coker f` is the index of `f(W₁(F))` in `W₂(F)` and `#ker f` is the order of the
-kernel of `f` on points, and similarly for the dual `f̂`. This is the transformation of the
-regulator and torsion factor `Reg / #tors ^ 2` of the Birch and Swinnerton-Dyer quotient under
-isogeny. Orders and indices are read as `0` when infinite. The kernels are finite and the images
-modulo torsion have finite index, so the torsion subgroups of `W₁` and `W₂` are finite or infinite
-together, and when they are infinite both sides read `0`. -/
+where $`\#\operatorname{coker} f` is the index of $`f(W_1(F))` in $`W_2(F)` and $`\#\ker f` is the
+order of the kernel of {lean}`f` on points, and similarly for the dual $`\hat{f}`. This is the
+transformation of the regulator and torsion factor $`\operatorname{Reg} / \#\mathrm{tors}^2` of the
+Birch and Swinnerton-Dyer quotient under isogeny. Orders and indices are read as $`0` when infinite.
+The kernels are finite and the images modulo torsion have finite index, so the torsion subgroups of
+{lean}`W₁` and {lean}`W₂` are finite or infinite together, and when they are infinite both sides
+read $`0`. -/
 theorem regulator_div_card_torsion_sq_mul_index_dual_div_card_ker_eq {f : Hom W₁ W₂}
     (hf : f ≠ 0) :
     regulator W₁ / Nat.card (AddCommGroup.torsion W₁.Point) ^ 2 *

@@ -11,62 +11,74 @@ public import TauCeti.AlgebraicGeometry.EllipticCurve.Isogeny.IntermediateRing.P
 public import TauCeti.AlgebraicGeometry.EllipticCurve.Affine.FunctionField.InfinityPlace.Basic
 -- Proof-only: the pole of `x₂` at the place at infinity of the target.
 import TauCeti.AlgebraicGeometry.EllipticCurve.Affine.FunctionField.InfinityPlace.Unique
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # A class-group map on points associated to an isogeny
 
-An isogeny `φ : W₁ → W₂` is a map of function fields, backwards, and carries no map of points with
-it. The ideal class groups nevertheless define a map on points: `Isogeny.pushClass` extends an
-ideal of `W₁.CoordinateRing` into the intermediate ring and norms it down to
-`W₂.CoordinateRing`, and `Point.toClassEquiv` identifies the points of a Weierstrass curve with
-the classes of its coordinate ring. Conjugating the first by the second gives
+An isogeny $`\varphi : W_1 \to W_2` is a map of function fields, backwards, and carries no map of
+points with it. The ideal class groups nevertheless define a map on points:
+{name (full := TauCeti.Isogeny.pushClass)}`Isogeny.pushClass` extends an ideal of
+the coordinate ring {name}`WeierstrassCurve.Affine.CoordinateRing` of $`W_1` into the
+intermediate ring and norms it down to the coordinate ring
+{name}`WeierstrassCurve.Affine.CoordinateRing` of $`W_2`, and
+{name (full := WeierstrassCurve.Affine.Point.toClassEquiv)}`Point.toClassEquiv` identifies the
+points of a Weierstrass curve with the classes of its coordinate ring. Conjugating the first by the
+second gives
 
-`Isogeny.toPointHom : W₁.Point →+ W₂.Point`,
+the additive group homomorphism {forward}`TauCeti.Isogeny.toPointHom` from the points of $`W_1` to
+the points of $`W_2`,
 
-a homomorphism **by construction**, since the class-group map and the point–class dictionary are
+a homomorphism *by construction*, since the class-group map and the point–class dictionary are
 additive.
 
-The normality hypothesis `IsIntegrallyClosed W₂.CoordinateRing` is the one `pushClass` already
-asks of the target; for an elliptic curve it is supplied by
-`WeierstrassCurve.Affine.isIntegrallyClosed_coordinateRing`. Nothing here needs `W₁` or `W₂` to be
-elliptic.
+The normality hypothesis integral closedness ({name}`IsIntegrallyClosed`) of the coordinate ring
+{name}`WeierstrassCurve.Affine.CoordinateRing` of $`W_2` is the one
+{name (full := TauCeti.Isogeny.pushClass)}`pushClass` already asks of the target; for an elliptic
+curve it is supplied by {name}`WeierstrassCurve.Affine.isIntegrallyClosed_coordinateRing`. Nothing
+here needs $`W_1` or $`W_2` to be elliptic.
 
 The geometric reading is that the image of a point is the point lying under it, in the sense that
-its place restricts along `φ` to the place of the image. Its first half is proved here: a point of
-`W₁` whose place lies over the point at infinity of `W₂` — a point of the fibre `φ⁻¹(O₂)` — is sent
-to `0`, because its ideal extends to the unit ideal of the intermediate ring
-(`TauCeti.Isogeny.map_XYIdeal_eq_top_of_one_lt_valuation`). The affine half needs the relative norm
-of the prime of the intermediate ring at such a point; it is computed in `PointHom/Affine.lean`
-(`TauCeti.Isogeny.toPointHom_some_eq_some_of_isEquiv_comap_pointPlace`), for a separable isogeny
-over a separably closed field. Functoriality in `φ` beyond the identity is not proved here.
+its place restricts along $`\varphi` to the place of the image. Its first half is proved here: a
+point of $`W_1` whose place lies over the point at infinity of $`W_2` — a point of the fibre
+$`\varphi^{-1}(O_2)` — is sent to $`0`, because its ideal extends to the unit ideal of the
+intermediate ring ({name}`TauCeti.Isogeny.map_XYIdeal_eq_top_of_one_lt_valuation`). The affine half
+needs the relative norm of the prime of the intermediate ring at such a point; it is computed in
+{module -checked}`TauCeti.AlgebraicGeometry.EllipticCurve.Isogeny.PointHom.Affine`
+({name (scope := "TauCeti.AlgebraicGeometry.EllipticCurve.Isogeny.PointHom.Affine")}`TauCeti.Isogeny.toPointHom_some_eq_some_of_isEquiv_comap_pointPlace`),
+for a separable isogeny over a separably closed field. Functoriality in $`\varphi` beyond the
+identity is not proved here.
 
 ## Main definitions
 
-* `TauCeti.Isogeny.toPointHom`: the class-group-defined additive map on points.
+* {forward}`TauCeti.Isogeny.toPointHom`: the class-group-defined additive map on points.
 
 ## Main results
 
-* `TauCeti.Isogeny.toClass_toPointHom`: the defining computation — the class of the image point is
-  the pushed-forward class.
-* `TauCeti.Isogeny.toPointHom_eq_iff`: a point is the image of `P` exactly when its class is the
-  pushed-forward class of `P`, the point–class dictionary being injective.
-* `TauCeti.Isogeny.toPointHom_id`: the map on points induced by the identity isogeny is the
+* {forward}`TauCeti.Isogeny.toClass_toPointHom`: the defining computation — the class of the image
+  point is the pushed-forward class.
+* {forward}`TauCeti.Isogeny.toPointHom_eq_iff`: a point is the image of $`P` exactly when its class
+  is the pushed-forward class of $`P`, the point–class dictionary being injective.
+* {forward}`TauCeti.Isogeny.toPointHom_id`: the map on points induced by the identity isogeny is the
   identity.
-* `TauCeti.Isogeny.toPointHom_some_eq_zero_of_isEquiv_comap_infinityPlace`: a point lying over the
-  point at infinity of the target is sent to `0`.
+* {forward}`TauCeti.Isogeny.toPointHom_some_eq_zero_of_isEquiv_comap_infinityPlace`: a point lying
+  over the point at infinity of the target is sent to $`0`.
 
 ## Provenance
 
 The construction — conjugate the class-group map induced by extension and relative norm by the
-point--class dictionary — is adapted from D. Angdinata's isogeny development, `Isogeny.lean`, by
-David Kurniadi Angdinata, declaration `toPointHom`, restated in the coordinate-ring form this
-repository gives `pushClass`. The identity law is not in that source;
-it is original here.
+point--class dictionary — is adapted from D. Angdinata's isogeny development, the file Isogeny.lean,
+by David Kurniadi Angdinata, declaration {forward (full := TauCeti.Isogeny.toPointHom)}`toPointHom`,
+restated in the coordinate-ring form this repository gives
+{name (full := TauCeti.Isogeny.pushClass)}`pushClass`. The identity law is not in that source; it is
+original here.
 
 ## References
 
-* [J. Silverman, *The Arithmetic of Elliptic Curves*][silverman2009], II.3 (the pushforward of
-  divisors along a map of curves, dual to the pullback and computed by the norm) and III.3.4-3.5
+* {cite "silverman2009"}[J. Silverman, _The Arithmetic of Elliptic Curves_], II.3 (the pushforward
+  of divisors along a map of curves, dual to the pullback and computed by the norm) and III.3.4-3.5
   (the identification of the points of an elliptic curve with a divisor class group).
 -/
 
@@ -82,15 +94,15 @@ namespace Isogeny
 variable {F : Type*} [Field F] [DecidableEq F] {W₁ W₂ : WeierstrassCurve.Affine F}
   (φ : Isogeny W₁ W₂) [IsIntegrallyClosed W₂.CoordinateRing]
 
-/-- **The class-group-defined map on points associated to an isogeny**: the map
-`Isogeny.pushClass`, read
-through the identification `WeierstrassCurve.Affine.Point.toClassEquiv` of the points of a
+/-- *The class-group-defined map on points associated to an isogeny*: the map
+{name}`Isogeny.pushClass`, read
+through the identification {name}`WeierstrassCurve.Affine.Point.toClassEquiv` of the points of a
 Weierstrass curve with the ideal classes of its coordinate ring. -/
 noncomputable def toPointHom : W₁.Point →+ W₂.Point :=
   ((Point.toClassEquiv (W := W₂)).symm.toAddMonoidHom.comp φ.pushClass).comp
     (Point.toClassEquiv (W := W₁)).toAddMonoidHom
 
-/-- The class-group-defined map sends `P` to the point corresponding to its pushed-forward
+/-- The class-group-defined map sends {lean}`P` to the point corresponding to its pushed-forward
 class. -/
 -- Deliberately not `@[simp]`: it would put `toPointHom` into a `Point.toClassEquiv.symm` normal
 -- form that no further lemma consumes, and block the characteristic rule `toClass_toPointHom`
@@ -102,8 +114,8 @@ theorem toPointHom_apply (P : W₁.Point) :
   rw [← Point.toClassEquiv_apply]
   rfl
 
-/-- **The class of the image point is the pushed-forward class.** This characterises `toPointHom`,
-since `WeierstrassCurve.Affine.Point.toClass` is injective. -/
+/-- *The class of the image point is the pushed-forward class.* This characterises
+{name}`toPointHom`, since {name}`WeierstrassCurve.Affine.Point.toClass` is injective. -/
 -- Deliberately not `@[simp]`: Mathlib's `@[simps]` on `Point.toClass` already publishes
 -- `Point.toClass_apply`, a simp lemma rewriting `Point.toClass Q` to a match on `Q` for *every*
 -- `Q`. So this statement's left-hand side is not in simp normal form, and tagging it `@[simp]`
@@ -113,13 +125,14 @@ theorem toClass_toPointHom (P : W₁.Point) :
     (φ.toPointHom P).toClass = φ.pushClass P.toClass := by
   rw [toPointHom_apply, ← Point.toClassEquiv_apply, AddEquiv.apply_symm_apply]
 
-/-- **A point is the image of `P` exactly when its class is the pushed-forward class of `P`.** -/
+/-- *A point is the image of {lean}`P` exactly when its class is the pushed-forward class of
+{lean}`P`.* -/
 theorem toPointHom_eq_iff {P : W₁.Point} {Q : W₂.Point} :
     φ.toPointHom P = Q ↔ φ.pushClass P.toClass = Q.toClass := by
   rw [← toClass_toPointHom]
   exact Point.toClass_injective.eq_iff.symm
 
-/-- **The map on points induced by the identity isogeny is the identity.** -/
+/-- *The map on points induced by the identity isogeny is the identity.* -/
 @[simp]
 theorem toPointHom_id (W : WeierstrassCurve.Affine F) [IsIntegrallyClosed W.CoordinateRing] :
     (Isogeny.id W).toPointHom = AddMonoidHom.id W.Point := by
@@ -130,9 +143,9 @@ theorem toPointHom_id (W : WeierstrassCurve.Affine F) [IsIntegrallyClosed W.Coor
 local instance [IsIntegrallyClosed W₁.CoordinateRing] : IsDedekindDomain W₁.CoordinateRing :=
   W₁.isDedekindDomain_coordinateRing_of_isIntegrallyClosed
 
-/-- **A point over the point at infinity is sent to `0`.** If the place of the affine point
-`(x, y)` of `W₁` restricts along `φ` to the place at infinity of `W₂` — the point lies in the fibre
-`φ⁻¹(O₂)` — then `φ.toPointHom` sends it to the point at infinity. -/
+/-- *A point over the point at infinity is sent to $`0`.* If the place of the affine point $`(x, y)`
+of {lean}`W₁` restricts along {lean}`φ` to the place at infinity of {lean}`W₂` — the point lies in
+the fibre $`\varphi^{-1}(O_2)` — then {lean}`φ.toPointHom` sends it to the point at infinity. -/
 @[simp]
 theorem toPointHom_some_eq_zero_of_isEquiv_comap_infinityPlace
     [IsIntegrallyClosed W₁.CoordinateRing] {x y : F} (h : W₁.Nonsingular x y)

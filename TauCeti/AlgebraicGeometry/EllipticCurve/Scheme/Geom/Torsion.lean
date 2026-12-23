@@ -11,80 +11,93 @@ import TauCeti.AlgebraicGeometry.EllipticCurve.Scheme.Geom.BaseChange.GroupLaw
 import TauCeti.AlgebraicGeometry.IdealSheaf.BaseChange
 import TauCeti.CategoryTheory.Monoidal.Cartesian.Over.MonHom
 import TauCeti.Data.ZMod.MonoidHomEquiv
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# The `n`-torsion of an elliptic curve over a scheme
+# The $`n`-torsion of an elliptic curve over a scheme
 
-Let `E` be an elliptic curve over a scheme `S`, with its group law (`EllipticCurveGeom.grpObj`),
-and let `n` be an integer. The `n`-torsion `E[n]` of `E` is the scheme-theoretic kernel of
-multiplication by `n`, `[n] : E ⟶ E` (`EllipticCurveGeom.mulBy`): the kernel of the homomorphism
-`Grp.ofHom (E.mulBy n)` of group schemes over `S`, constructed in `TauCeti.GroupScheme`. It is a
-group scheme over `S`, with a homomorphism `E[n] ⟶ E` of group schemes over `S`
-(`EllipticCurveGeom.torsionι`). The construction specializes `TauCeti.GroupScheme.torsion` to
-`E.toCommGrp`.
+Let $`E` be an elliptic curve over a scheme $`S`, with its group law
+({name (full := TauCeti.AlgebraicGeometry.EllipticCurveGeom.grpObj)}`EllipticCurveGeom.grpObj`), and
+let $`n` be an integer. The $`n`-torsion $`E[n]` of $`E` is the scheme-theoretic kernel of
+multiplication by $`n`, $`[n] : E \longrightarrow E`
+({name (full := TauCeti.AlgebraicGeometry.EllipticCurveGeom.mulBy)}`EllipticCurveGeom.mulBy`): the
+kernel of the homomorphism of group schemes over $`S` that {name}`CategoryTheory.Grp.ofHom` builds
+from $`[n]`, constructed in the TauCeti.GroupScheme namespace. It is a group scheme over $`S`, with
+a homomorphism $`E[n] \longrightarrow E` of group schemes over $`S`
+({forward (full := TauCeti.AlgebraicGeometry.EllipticCurveGeom.torsionι)}`EllipticCurveGeom.torsionι`).
+The construction specializes {name}`TauCeti.GroupScheme.torsion` to
+{name (scope := "TauCeti.AlgebraicGeometry.EllipticCurve.Scheme.Geom.Hom.Basic")}`TauCeti.AlgebraicGeometry.EllipticCurveGeom.toCommGrp`
+of $`E`.
 
-On underlying schemes, `E[n]` is the fibre of `[n]` over the zero section, so its inclusion into `E`
-is a closed immersion. Its points with values in any `Z` over `S` are the points of `E` with values
-in `Z` killed by `[n]`, as a group. Its formation commutes with arbitrary base change: a pointed
-morphism of elliptic curves `E' ⟶ E` forming a pullback square over a morphism of bases
-`S' ⟶ S` induces a morphism `E'[n] ⟶ E[n]` forming a pullback square over `S' ⟶ S`.
+On underlying schemes, $`E[n]` is the fibre of $`[n]` over the zero section, so its inclusion into
+$`E` is a closed immersion. Its points with values in any $`Z` over $`S` are the points of $`E` with
+values in $`Z` killed by $`[n]`, as a group. Its formation commutes with arbitrary base change: a
+pointed morphism of elliptic curves $`E' \longrightarrow E` forming a pullback square over a
+morphism of bases $`S' \longrightarrow S` induces a morphism $`E'[n] \longrightarrow E[n]` forming a
+pullback square over $`S' \longrightarrow S`.
 
-Multiplication transitions `E[mn] ⟶ E[n]` and inclusions `E[m] ⟶ E[mn]` specialize the
-commutative group-scheme API. Their identity and composition laws include transports between
-equal indices, supplying the coherence of torsion towers.
+Multiplication transitions $`E[mn] \longrightarrow E[n]` and inclusions
+$`E[m] \longrightarrow E[mn]` specialize the commutative group-scheme API. Their identity and
+composition laws include transports between equal indices, supplying the coherence of torsion
+towers.
 
-Nothing here asserts that `E[n]` is finite or flat over `S`: for `n ≠ 0` it is finite locally
-free of rank `n²`, which rests on the finiteness and flatness of `[n]`.
+Nothing here asserts that $`E[n]` is finite or flat over $`S`: for $`n \ne 0` it is finite locally
+free of rank $`n^2`, which rests on the finiteness and flatness of $`[n]`.
 
 ## Main definitions
 
-* `TauCeti.AlgebraicGeometry.EllipticCurveGeom.torsion E n`: the `n`-torsion `E[n]`, a group
-  object of `Over S`.
-* `TauCeti.AlgebraicGeometry.EllipticCurveGeom.torsionι E n`: its inclusion `E[n] ⟶ E`, a
-  homomorphism of group schemes over `S`.
-* `TauCeti.AlgebraicGeometry.EllipticCurveGeom.torsionLift`: the point of `E[n]` given by a point
-  of `E` killed by `[n]`.
-* `TauCeti.AlgebraicGeometry.EllipticCurveGeom.torsionPointsMulEquiv`: the points of `E[n]` with
-  values in `Z` are the kernel of `[n]` on the points of `E` with values in `Z`.
-* `TauCeti.AlgebraicGeometry.EllipticCurveGeom.torsionPointsEquiv`: the points `x` of `E` with
-  values in `Z` with `x ^ n = 1` are the points of `E[n]` with values in `Z`.
-* `TauCeti.AlgebraicGeometry.EllipticCurveGeom.torsionMap`: the morphism `E'[n] ⟶ E[n]` induced
-  by a base change square of elliptic curves.
-* `TauCeti.AlgebraicGeometry.EllipticCurveGeom.torsionPairHom E N`: the universal pair of points
-  of `E[N]`, the homomorphism `(ℤ/Nℤ)² →* E(E[N] ×_S E[N])` sending `(a, b)` to `aP + bQ`.
+* {forward_lean}`TauCeti.AlgebraicGeometry.EllipticCurveGeom.torsion E n`: the $`n`-torsion $`E[n]`,
+  a group object of {name}`CategoryTheory.Over` $`S`.
+* {forward_lean}`TauCeti.AlgebraicGeometry.EllipticCurveGeom.torsionι E n`: its inclusion
+  $`E[n] \longrightarrow E`, a homomorphism of group schemes over $`S`.
+* {forward}`TauCeti.AlgebraicGeometry.EllipticCurveGeom.torsionLift`: the point of $`E[n]` given by
+  a point of $`E` killed by $`[n]`.
+* {forward}`TauCeti.AlgebraicGeometry.EllipticCurveGeom.torsionPointsMulEquiv`: the points of
+  $`E[n]` with values in $`Z` are the kernel of $`[n]` on the points of $`E` with values in $`Z`.
+* {forward}`TauCeti.AlgebraicGeometry.EllipticCurveGeom.torsionPointsEquiv`: the points $`x` of $`E`
+  with values in $`Z` with $`x^n = 1` are the points of $`E[n]` with values in $`Z`.
+* {forward}`TauCeti.AlgebraicGeometry.EllipticCurveGeom.torsionMap`: the morphism
+  $`E'[n] \longrightarrow E[n]` induced by a base change square of elliptic curves.
+* {forward}`TauCeti.AlgebraicGeometry.EllipticCurveGeom.torsionPairHom` applied to $`E` and $`N`:
+  the universal pair of points of $`E[N]`, the homomorphism from $`(\mathbb{Z}/N\mathbb{Z})^2` to
+  $`E(E[N] \times_S E[N])` sending $`(a, b)` to $`aP + bQ`.
 
 ## Main results
 
-* `TauCeti.AlgebraicGeometry.EllipticCurveGeom.torsion_eq_kernel`: `E[n]` is the kernel of the
-  integer `n` of the endomorphism ring of `E`.
-* `TauCeti.AlgebraicGeometry.EllipticCurveGeom.isPullback_torsion`: `E[n]` is the fibre of `[n]`
-  over the zero section.
-* `TauCeti.AlgebraicGeometry.EllipticCurveGeom.isCommMonObj_torsion`: `E[n]` is a commutative group
-  scheme over `S`.
-* `TauCeti.AlgebraicGeometry.EllipticCurveGeom.isClosedImmersion_torsionι_left`: `E[n] ⟶ E` is a
-  closed immersion; consequently `E[n]` is proper over `S`
-  (`TauCeti.AlgebraicGeometry.EllipticCurveGeom.isProper_torsion_hom`).
-* `TauCeti.AlgebraicGeometry.EllipticCurveGeom.ker_torsionι_left`: as a closed subscheme of `E`,
-  `E[n]` is the inverse image `[n]⁻¹[0]` of the zero section.
-* `TauCeti.AlgebraicGeometry.EllipticCurveGeom.locallyOfFinitePresentation_torsion_hom`: `E[n]` is
-  locally of finite presentation over `S`.
-* `TauCeti.AlgebraicGeometry.EllipticCurveGeom.subschemeι_ker_torsionι_left_structureMap`: the
-  closed subscheme of the ideal sheaf of `E[n]` is `E[n]` over `S`, so it is locally of finite
-  presentation over `S` as well
-  (`TauCeti.AlgebraicGeometry.EllipticCurveGeom.locallyOfFinitePresentation_ker_torsionι_left`).
-* `TauCeti.AlgebraicGeometry.EllipticCurveGeom.isPullback_torsionMap`: the `n`-torsion commutes
-  with base change.
-* `TauCeti.AlgebraicGeometry.EllipticCurveGeom.mul_left_torsionMap`: the morphism `E'[n] ⟶ E[n]`
-  induced by a base change square carries the group law of `E'[n]` to that of `E[n]`.
-* `TauCeti.AlgebraicGeometry.EllipticCurveGeom.isPullback_torsionMap_torsionι` and
-  `TauCeti.AlgebraicGeometry.EllipticCurveGeom.ker_torsionι_left_of_isPullback`: `E'[n]` is the
-  inverse image of `E[n]` under `E' ⟶ E`, as a closed subscheme.
-* `TauCeti.AlgebraicGeometry.EllipticCurveGeom.existsUnique_comp_torsionPairHom`: for `N ≠ 0`,
-  `E[N] ×_S E[N]` represents homomorphisms `(ℤ/Nℤ)² →* E(Z)`.
+* {forward}`TauCeti.AlgebraicGeometry.EllipticCurveGeom.torsion_eq_kernel`: $`E[n]` is the kernel of
+  the integer $`n` of the endomorphism ring of $`E`.
+* {forward}`TauCeti.AlgebraicGeometry.EllipticCurveGeom.isPullback_torsion`: $`E[n]` is the fibre of
+  $`[n]` over the zero section.
+* {forward}`TauCeti.AlgebraicGeometry.EllipticCurveGeom.isCommMonObj_torsion`: $`E[n]` is a
+  commutative group scheme over $`S`.
+* {forward}`TauCeti.AlgebraicGeometry.EllipticCurveGeom.isClosedImmersion_torsionι_left`:
+  $`E[n] \longrightarrow E` is a closed immersion; consequently $`E[n]` is proper over $`S`
+  ({forward}`TauCeti.AlgebraicGeometry.EllipticCurveGeom.isProper_torsion_hom`).
+* {forward}`TauCeti.AlgebraicGeometry.EllipticCurveGeom.ker_torsionι_left`: as a closed subscheme of
+  $`E`, $`E[n]` is the inverse image $`[n]^{-1}[0]` of the zero section.
+* {forward}`TauCeti.AlgebraicGeometry.EllipticCurveGeom.locallyOfFinitePresentation_torsion_hom`:
+  $`E[n]` is locally of finite presentation over $`S`.
+* {forward}`TauCeti.AlgebraicGeometry.EllipticCurveGeom.subschemeι_ker_torsionι_left_structureMap`:
+  the closed subscheme of the ideal sheaf of $`E[n]` is $`E[n]` over $`S`, so it is locally of
+  finite presentation over $`S` as well
+  ({forward}`TauCeti.AlgebraicGeometry.EllipticCurveGeom.locallyOfFinitePresentation_ker_torsionι_left`).
+* {forward}`TauCeti.AlgebraicGeometry.EllipticCurveGeom.isPullback_torsionMap`: the $`n`-torsion
+  commutes with base change.
+* {forward}`TauCeti.AlgebraicGeometry.EllipticCurveGeom.mul_left_torsionMap`: the morphism
+  $`E'[n] \longrightarrow E[n]` induced by a base change square carries the group law of $`E'[n]` to
+  that of $`E[n]`.
+* {forward}`TauCeti.AlgebraicGeometry.EllipticCurveGeom.isPullback_torsionMap_torsionι` and
+  {forward}`TauCeti.AlgebraicGeometry.EllipticCurveGeom.ker_torsionι_left_of_isPullback`: $`E'[n]`
+  is the inverse image of $`E[n]` under $`E' \longrightarrow E`, as a closed subscheme.
+* {forward}`TauCeti.AlgebraicGeometry.EllipticCurveGeom.existsUnique_comp_torsionPairHom`: for
+  $`N \ne 0`, $`E[N] \times_S E[N]` represents homomorphisms from $`(\mathbb{Z}/N\mathbb{Z})^2` to
+  $`E(Z)`.
 
 ## References
 
-* N. M. Katz and B. Mazur, *Arithmetic Moduli of Elliptic Curves*, 2.3.1.
+* N. M. Katz and B. Mazur, _Arithmetic Moduli of Elliptic Curves_, 2.3.1.
 -/
 
 public section
@@ -103,48 +116,52 @@ section Torsion
 
 variable (n : ℤ)
 
-/-! ### The `n`-torsion as a kernel -/
+/-! ### The $`n`-torsion as a kernel -/
 
-/-- **The `n`-torsion `E[n]` of an elliptic curve** `E` over a scheme `S`: the scheme-theoretic
-kernel of multiplication by `n`, as a group object of `Over S`. -/
+/-- *The {lean}`n`-torsion $`E[n]` of an elliptic curve* {lean}`E` over a scheme {lean}`S`: the
+scheme-theoretic kernel of multiplication by {lean}`n`, as a group object of {lean}`Over S`. -/
 noncomputable def torsion : Grp (Over S) :=
   GroupScheme.torsion E.toCommGrp n
 
-/-- **The `n`-torsion is the kernel of the endomorphism `n`.** The `n`-torsion of `E` is the kernel
-of the image in `Grp (Over S)` of the integer `n` of the endomorphism ring `End E.toCommGrp`. -/
+/-- *The {lean}`n`-torsion is the kernel of the endomorphism {lean}`n`.* The {lean}`n`-torsion of
+{lean}`E` is the kernel of the image in {lean}`Grp (Over S)` of the integer {lean}`n` of the
+endomorphism ring {lean}`End E.toCommGrp`. -/
 theorem torsion_eq_kernel :
     E.torsion n = kernel ((CommGrp.forget₂Grp (Over S)).map (n : End E.toCommGrp).asHom) := by
   rw [torsion, GroupScheme.torsion_eq_kernel]
 
-/-- The inclusion `E[n] ⟶ E` of the `n`-torsion of `E`, a morphism of `Over S`. -/
+/-- The inclusion $`E[n] \longrightarrow E` of the {lean}`n`-torsion of {lean}`E`, a morphism of
+{lean}`Over S`. -/
 noncomputable def torsionι : (E.torsion n).X ⟶ Over.mk E.structureMap :=
   GroupScheme.torsionι E.toCommGrp n
 
-/-- The inclusion of the `n`-torsion is a homomorphism of group schemes over `S`. -/
+/-- The inclusion of the {lean}`n`-torsion is a homomorphism of group schemes over {lean}`S`. -/
 instance isMonHom_torsionι : IsMonHom (E.torsionι n) :=
   GroupScheme.isMonHom_torsionι E.toCommGrp n
 
-/-- The inclusion of the `n`-torsion is a monomorphism. -/
+/-- The inclusion of the {lean}`n`-torsion is a monomorphism. -/
 instance mono_torsionι : Mono (E.torsionι n) :=
   GroupScheme.mono_torsionι E.toCommGrp n
 
-/-- **The `n`-torsion is commutative.** Its group law is the restriction of that of `E`. -/
+/-- *The {lean}`n`-torsion is commutative.* Its group law is the restriction of that of {lean}`E`.
+-/
 instance isCommMonObj_torsion : IsCommMonObj (E.torsion n).X :=
   GroupScheme.isCommMonObj_torsion E.toCommGrp n
 
-/-- Multiplication by `n` kills the `n`-torsion. -/
+/-- Multiplication by {lean}`n` kills the {lean}`n`-torsion. -/
 @[reassoc]
 theorem torsionι_mulBy : E.torsionι n ≫ E.mulBy n = 1 := by
   rw [comp_mulBy]
   exact GroupScheme.torsionι_zpow E.toCommGrp n
 
-/-- The inclusion of the `n`-torsion, as a point of `E` with values in `E[n]`, is killed by `n`. -/
+/-- The inclusion of the {lean}`n`-torsion, as a point of {lean}`E` with values in $`E[n]`, is
+killed by {lean}`n`. -/
 @[simp]
 theorem torsionι_zpow : E.torsionι n ^ n = 1 := by
   rw [← comp_mulBy, torsionι_mulBy]
 
-/-- Every point of `E` with values in `Z` that factors through the `n`-torsion is killed by
-`n`. -/
+/-- Every point of {lean}`E` with values in {lean}`Z` that factors through the {lean}`n`-torsion is
+killed by {lean}`n`. -/
 @[simp]
 theorem comp_torsionι_zpow {Z : Over S} (y : Z ⟶ (E.torsion n).X) :
     (y ≫ E.torsionι n) ^ n = 1 := by
@@ -154,30 +171,31 @@ section Points
 
 variable {E n} {Z : Over S}
 
-/-- The point of the `n`-torsion `E[n]` given by a point `x` of `E` with values in `Z` which is
-killed by multiplication by `n`. -/
+/-- The point of the {lean}`n`-torsion $`E[n]` given by a point {lean}`x` of {lean}`E` with values
+in {lean}`Z` which is killed by multiplication by {lean}`n`. -/
 noncomputable def torsionLift (x : Z ⟶ Over.mk E.structureMap) (hx : x ≫ E.mulBy n = 1) :
     Z ⟶ (E.torsion n).X :=
   GroupScheme.torsionLift x (by simpa only [comp_mulBy] using hx)
 
-/-- The point `torsionLift x hx` of `E[n]` maps to `x` in `E`. -/
+/-- The point {lean}`torsionLift x hx` of $`E[n]` maps to {lean}`x` in {lean}`E`. -/
 @[reassoc (attr := simp)]
 theorem torsionLift_torsionι (x : Z ⟶ Over.mk E.structureMap) (hx : x ≫ E.mulBy n = 1) :
     torsionLift x hx ≫ E.torsionι n = x :=
   GroupScheme.torsionLift_ι _ _
 
-/-- Two points of the `n`-torsion `E[n]` agree if their images in `E` do. -/
+/-- Two points of the {lean}`n`-torsion $`E[n]` agree if their images in {lean}`E` do. -/
 theorem torsion_hom_ext {y y' : Z ⟶ (E.torsion n).X}
     (h : y ≫ E.torsionι n = y' ≫ E.torsionι n) : y = y' :=
   GroupScheme.torsion_hom_ext E.toCommGrp h
 
-/-- A point of `E` with values in `Z` lies in the `n`-torsion `E[n]` exactly when it is killed by
-multiplication by `n`. -/
+/-- A point of {lean}`E` with values in {lean}`Z` lies in the {lean}`n`-torsion $`E[n]` exactly when
+it is killed by multiplication by {lean}`n`. -/
 theorem exists_comp_torsionι_iff (x : Z ⟶ Over.mk E.structureMap) :
     (∃ y : Z ⟶ (E.torsion n).X, y ≫ E.torsionι n = x) ↔ x ≫ E.mulBy n = 1 :=
   ⟨by rintro ⟨y, rfl⟩; simp, fun hx ↦ ⟨torsionLift x hx, by simp⟩⟩
 
-/-- A homomorphism `φ : (ℤ/Nℤ)² →* E(Z)` takes values in the `N`-torsion of `E(Z)`. -/
+/-- A homomorphism $`\varphi` from $`(\mathbb{Z}/N\mathbb{Z})^2` to $`E(Z)` takes values in the
+{lean}`N`-torsion of $`E(Z)`. -/
 theorem range_le_ker_mulBy {N : ℕ}
     (φ : Multiplicative (ZMod N × ZMod N) →* (Z ⟶ Over.mk E.structureMap)) :
     φ.range ≤ (IsMonHom.monoidHom (E.mulBy N) Z).ker := by
@@ -189,43 +207,47 @@ theorem range_le_ker_mulBy {N : ℕ}
 
 variable (E n Z)
 
-/-- **The points of `E[n]`.** The points of the `n`-torsion `E[n]` with values in `Z` form the
-kernel of multiplication by `n` on the group of points of `E` with values in `Z`. This specializes
-`TauCeti.GroupScheme.torsionPointsMulEquiv`, identifying multiplication by `n` with `n`-th powers.
+/-- *The points of $`E[n]`.* The points of the {lean}`n`-torsion $`E[n]` with values in {lean}`Z`
+form the kernel of multiplication by {lean}`n` on the group of points of {lean}`E` with values in
+{lean}`Z`. This specializes {name}`TauCeti.GroupScheme.torsionPointsMulEquiv`, identifying
+multiplication by {lean}`n` with {lean}`n`-th powers.
 -/
 noncomputable def torsionPointsMulEquiv :
     (Z ⟶ (E.torsion n).X) ≃* (IsMonHom.monoidHom (E.mulBy n) Z).ker :=
   (GroupScheme.torsionPointsMulEquiv E.toCommGrp n Z).trans <| MulEquiv.subgroupCongr <|
     congrArg MonoidHom.ker <| MonoidHom.ext fun x ↦ (E.comp_mulBy x n).symm
 
-/-- A point of `E[n]` corresponds to its image in `E`. -/
+/-- A point of $`E[n]` corresponds to its image in {lean}`E`. -/
 @[simp]
 theorem coe_torsionPointsMulEquiv_apply (y : Z ⟶ (E.torsion n).X) :
     (E.torsionPointsMulEquiv n Z y : Z ⟶ Over.mk E.structureMap) = y ≫ E.torsionι n :=
   GroupScheme.coe_torsionPointsMulEquiv_apply E.toCommGrp n Z y
 
-/-- The point of `E[n]` corresponding to a point `x` of `E` killed by `[n]` maps to `x` in `E`. -/
+/-- The point of $`E[n]` corresponding to a point {lean}`x` of {lean}`E` killed by $`[n]` maps to
+{lean}`x` in {lean}`E`. -/
 @[simp]
 theorem torsionPointsMulEquiv_symm_apply_torsionι
     (x : (IsMonHom.monoidHom (E.mulBy n) Z).ker) :
     (E.torsionPointsMulEquiv n Z).symm x ≫ E.torsionι n = x := by
   rw [← coe_torsionPointsMulEquiv_apply, MulEquiv.apply_symm_apply]
 
-/-- The points `x` of `E` with values in `Z` with `x ^ n = 1` are the points of `E[n]` with values
-in `Z`. This is `torsionPointsMulEquiv`, with the kernel of `[n]` written as a subtype. -/
+/-- The points $`x` of {lean}`E` with values in {lean}`Z` with $`x^n = 1` are the points of $`E[n]`
+with values in {lean}`Z`. This is {name}`torsionPointsMulEquiv`, with the kernel of $`[n]` written
+as a subtype. -/
 noncomputable def torsionPointsEquiv :
     {x : Z ⟶ Over.mk E.structureMap // x ^ n = 1} ≃ (Z ⟶ (E.torsion n).X) :=
   (Equiv.subtypeEquivRight fun x ↦ by
     rw [MonoidHom.mem_ker, IsMonHom.monoidHom_apply, comp_mulBy]).trans
     (E.torsionPointsMulEquiv n Z).symm.toEquiv
 
-/-- The point of `E[n]` corresponding to a point `x` of `E` with `x ^ n = 1` maps to `x` in `E`. -/
+/-- The point of $`E[n]` corresponding to a point {lean}`x` of {lean}`E` with $`x^n = 1` maps to
+{lean}`x` in {lean}`E`. -/
 @[simp]
 theorem torsionPointsEquiv_apply_torsionι (x : {x : Z ⟶ Over.mk E.structureMap // x ^ n = 1}) :
     E.torsionPointsEquiv n Z x ≫ E.torsionι n = x :=
   E.torsionPointsMulEquiv_symm_apply_torsionι n Z _
 
-/-- A point of `E[n]` corresponds to its image in `E`. -/
+/-- A point of $`E[n]` corresponds to its image in {lean}`E`. -/
 @[simp]
 theorem coe_torsionPointsEquiv_symm_apply (y : Z ⟶ (E.torsion n).X) :
     ((E.torsionPointsEquiv n Z).symm y : Z ⟶ Over.mk E.structureMap) = y ≫ E.torsionι n :=
@@ -235,50 +257,52 @@ end Points
 
 /-! ### Underlying schemes -/
 
-/-- **`E[n]` is the fibre of `[n]` over the zero section.** On underlying schemes, the square
-formed by the inclusion `E[n] ⟶ E`, the structure morphism of `E[n]`, multiplication by `n` and the
-zero section of `E` is a pullback square. -/
+/-- *$`E[n]` is the fibre of $`[n]` over the zero section.* On underlying schemes, the square formed
+by the inclusion $`E[n] \longrightarrow E`, the structure morphism of $`E[n]`, multiplication by
+{lean}`n` and the zero section of {lean}`E` is a pullback square. -/
 theorem isPullback_torsion :
     IsPullback (E.torsionι n).left (E.torsion n).X.hom (E.mulBy n).left E.zero :=
   by simpa [torsion, torsionι, ← mulBy_eq_zpow] using
     (GroupScheme.isPullback_torsionι E.toCommGrp n).map (Over.forget S)
 
-/-- The inclusion `E[n] ⟶ E` lies over `S`. -/
+/-- The inclusion $`E[n] \longrightarrow E` lies over {lean}`S`. -/
 @[reassoc (attr := simp)]
 theorem torsionι_left_structureMap :
     (E.torsionι n).left ≫ E.structureMap = (E.torsion n).X.hom :=
   Over.w (E.torsionι n)
 
-/-- **The `n`-torsion is a closed subscheme.** The inclusion `E[n] ⟶ E` is a closed immersion,
-being the base change of the zero section of the separated morphism `E ⟶ S`. -/
+/-- *The {lean}`n`-torsion is a closed subscheme.* The inclusion $`E[n] \longrightarrow E` is a
+closed immersion, being the base change of the zero section of the separated morphism
+$`E \longrightarrow S`. -/
 instance isClosedImmersion_torsionι_left : IsClosedImmersion (E.torsionι n).left :=
   MorphismProperty.of_isPullback (E.isPullback_torsion n).flip E.isClosedImmersion_zero
 
-/-- **`E[n]` is the inverse image of the zero section under `[n]`**: the ideal sheaf of the closed
-subscheme `E[n]` of `E` is the inverse image along `[n]` of the ideal sheaf of the zero section. -/
+/-- *$`E[n]` is the inverse image of the zero section under $`[n]`*: the ideal sheaf of the closed
+subscheme $`E[n]` of {lean}`E` is the inverse image along $`[n]` of the ideal sheaf of the zero
+section. -/
 theorem ker_torsionι_left :
     (E.torsionι n).left.ker = E.zero.ker.comap (E.mulBy n).left := by
   exact Scheme.IdealSheafData.ker_eq_comap_of_isPullback _ (E.isPullback_torsion n)
 
-/-- The `n`-torsion of an elliptic curve is proper over the base. -/
+/-- The {lean}`n`-torsion of an elliptic curve is proper over the base. -/
 instance isProper_torsion_hom : IsProper (E.torsion n).X.hom := by
   rw [← torsionι_left_structureMap]
   infer_instance
 
-/-- **The `n`-torsion is locally of finite presentation** over `S`: `E[n]` is the base change of
-`[n]` along the zero section. -/
+/-- *The {lean}`n`-torsion is locally of finite presentation* over {lean}`S`: $`E[n]` is the base
+change of $`[n]` along the zero section. -/
 instance locallyOfFinitePresentation_torsion_hom :
     LocallyOfFinitePresentation (E.torsion n).X.hom :=
   MorphismProperty.of_isPullback (E.isPullback_torsion n) inferInstance
 
-/-- The closed subscheme of the ideal sheaf of `E[n]` is `E[n]` over `S`. -/
+/-- The closed subscheme of the ideal sheaf of $`E[n]` is $`E[n]` over {lean}`S`. -/
 theorem subschemeι_ker_torsionι_left_structureMap :
     (E.torsionι n).left.ker.subschemeι ≫ E.structureMap =
       inv (E.torsionι n).left.toImage ≫ (E.torsion n).X.hom := by
   rw [IsIso.eq_inv_comp, ← Category.assoc, Scheme.Hom.toImage_imageι, torsionι_left_structureMap]
 
-/-- The closed subscheme of the ideal sheaf of `E[n]` is locally of finite presentation over
-`S`. -/
+/-- The closed subscheme of the ideal sheaf of $`E[n]` is locally of finite presentation over
+{lean}`S`. -/
 instance locallyOfFinitePresentation_ker_torsionι_left :
     LocallyOfFinitePresentation ((E.torsionι n).left.ker.subschemeι ≫ E.structureMap) := by
   rw [subschemeι_ker_torsionι_left_structureMap]
@@ -294,25 +318,27 @@ variable {S' : Scheme.{u}} {E} {E' : EllipticCurveGeom S'} {g : E'.carrier ⟶ E
 
 include hg h0
 
-/-- The morphism `E'[n] ⟶ E[n]` induced by a morphism `g : E' ⟶ E` of elliptic curves lying over
-`f : S' ⟶ S`, forming a pullback square with the structure morphisms and carrying the zero section
-of `E'` to that of `E`. It is the restriction of `g` (`torsionMap_torsionι`). -/
+/-- The morphism $`E'[n] \longrightarrow E[n]` induced by a morphism $`g : E' \longrightarrow E` of
+elliptic curves lying over $`f : S' \longrightarrow S`, forming a pullback square with the structure
+morphisms and carrying the zero section of {lean}`E'` to that of {lean}`E`. It is the restriction of
+{lean}`g` ({forward}`torsionMap_torsionι`). -/
 noncomputable def torsionMap : (E'.torsion n).X.left ⟶ (E.torsion n).X.left :=
   (E.isPullback_torsion n).lift ((E'.torsionι n).left ≫ g) ((E'.torsion n).X.hom ≫ f) (by
     simp [← mulBy_left_comp_of_isPullback hg h0, (E'.isPullback_torsion n).w_assoc, h0])
 
-/-- The morphism `E'[n] ⟶ E[n]` is the restriction of `g`. -/
+/-- The morphism $`E'[n] \longrightarrow E[n]` is the restriction of {lean}`g`. -/
 @[reassoc (attr := simp)]
 theorem torsionMap_torsionι : torsionMap n hg h0 ≫ (E.torsionι n).left = (E'.torsionι n).left ≫ g :=
   IsPullback.lift_fst _ _ _ _
 
-/-- The morphism `E'[n] ⟶ E[n]` lies over `f`. -/
+/-- The morphism $`E'[n] \longrightarrow E[n]` lies over {lean}`f`. -/
 @[reassoc (attr := simp)]
 theorem torsionMap_hom : torsionMap n hg h0 ≫ (E.torsion n).X.hom = (E'.torsion n).X.hom ≫ f :=
   IsPullback.lift_snd _ _ _ _
 
 open MonoidalCategory in
-/-- The morphism `E'[n] ⟶ E[n]` carries the zero section of `E'[n]` to that of `E[n]`. -/
+/-- The morphism $`E'[n] \longrightarrow E[n]` carries the zero section of $`E'[n]` to that of
+$`E[n]`. -/
 @[reassoc (attr := simp)]
 theorem one_left_torsionMap :
     (1 : 𝟙_ (Over S') ⟶ (E'.torsion n).X).left ≫ torsionMap n hg h0 =
@@ -323,8 +349,8 @@ theorem one_left_torsionMap :
   simp only [Over.comp_left, hom_one_left] at h h'
   simp [reassoc_of% h, h', h0]
 
-/-- **The `n`-torsion of a base change square is multiplicative.** The morphism `E'[n] ⟶ E[n]`
-carries the group law of `E'[n]` to that of `E[n]`. -/
+/-- *The {lean}`n`-torsion of a base change square is multiplicative.* The morphism
+$`E'[n] \longrightarrow E[n]` carries the group law of $`E'[n]` to that of $`E[n]`. -/
 @[reassoc]
 theorem mul_left_torsionMap :
     μ[(E'.torsion n).X].left ≫ torsionMap n hg h0 =
@@ -336,11 +362,11 @@ theorem mul_left_torsionMap :
   simp [Over.mul_hom_left, Over.mul_hom_left_assoc, addition_comp_of_isPullback hg h0,
     pullback.map_comp_assoc]
 
-/-- **The `n`-torsion commutes with base change.** For a morphism `g : E' ⟶ E` of elliptic curves
-lying over `f : S' ⟶ S`, forming a pullback square with the structure morphisms and carrying the
-zero section of `E'` to that of `E`, the square formed by the induced morphism `E'[n] ⟶ E[n]`, the
-structure morphisms of `E'[n]` and `E[n]` and `f` is a pullback square: `E'[n]` is the base change
-of `E[n]` along `f`. -/
+/-- *The {lean}`n`-torsion commutes with base change.* For a morphism $`g : E' \longrightarrow E` of
+elliptic curves lying over $`f : S' \longrightarrow S`, forming a pullback square with the structure
+morphisms and carrying the zero section of {lean}`E'` to that of {lean}`E`, the square formed by the
+induced morphism $`E'[n] \longrightarrow E[n]`, the structure morphisms of $`E'[n]` and $`E[n]` and
+{lean}`f` is a pullback square: $`E'[n]` is the base change of $`E[n]` along {lean}`f`. -/
 theorem isPullback_torsionMap :
     IsPullback (torsionMap n hg h0) (E'.torsion n).X.hom (E.torsion n).X.hom f := by
   refine IsPullback.of_isLimit' ⟨by simp⟩ (PullbackCone.IsLimit.mk _
@@ -363,51 +389,53 @@ theorem isPullback_torsionMap :
     · simp [← h₁]
     · simp [← h₂]
 
-/-- **`E'[n]` is the inverse image of `E[n]`.** For a morphism `g : E' ⟶ E` of elliptic curves
-forming a pullback square over `f : S' ⟶ S` and carrying the zero section of `E'` to that of `E`,
-the square formed by the induced morphism `E'[n] ⟶ E[n]`, the two inclusions and `g` is a pullback
-square. -/
+/-- *$`E'[n]` is the inverse image of $`E[n]`.* For a morphism $`g : E' \longrightarrow E` of
+elliptic curves forming a pullback square over $`f : S' \longrightarrow S` and carrying the zero
+section of {lean}`E'` to that of {lean}`E`, the square formed by the induced morphism
+$`E'[n] \longrightarrow E[n]`, the two inclusions and {lean}`g` is a pullback square. -/
 theorem isPullback_torsionMap_torsionι :
     IsPullback (torsionMap n hg h0) (E'.torsionι n).left (E.torsionι n).left g :=
   .of_bot (by simpa using isPullback_torsionMap n hg h0) (torsionMap_torsionι n hg h0) hg
 
-/-- **The ideal sheaf of `E[n]` commutes with base change**: for a morphism `g : E' ⟶ E` of
-elliptic curves forming a pullback square over `f : S' ⟶ S` and carrying the zero section of `E'`
-to that of `E`, the ideal sheaf of `E'[n]` is the inverse image along `g` of that of `E[n]`. -/
+/-- *The ideal sheaf of $`E[n]` commutes with base change*: for a morphism
+$`g : E' \longrightarrow E` of elliptic curves forming a pullback square over
+$`f : S' \longrightarrow S` and carrying the zero section of {lean}`E'` to that of {lean}`E`, the
+ideal sheaf of $`E'[n]` is the inverse image along {lean}`g` of that of $`E[n]`. -/
 theorem ker_torsionι_left_of_isPullback :
     (E'.torsionι n).left.ker = (E.torsionι n).left.ker.comap g :=
   Scheme.IdealSheafData.ker_eq_comap_of_isPullback _ (isPullback_torsionMap_torsionι n hg h0).flip
 
 end BaseChange
 
-/-! ### The universal point of `E[N]` -/
+/-! ### The universal point of $`E[N]` -/
 
 section UniversalPoint
 
 variable (N : ℕ) [NeZero N]
 
-/-- **The universal point of `E[N]`.** The homomorphism `ℤ/Nℤ →* E(E[N])` sending `a` to `aP`,
-where `P` is the inclusion of `E[N]` into `E`, viewed as a point of `E` with values in `E[N]`.
-Every homomorphism `ℤ/Nℤ →* E(Z)`, for `Z` over `S`, factors uniquely through it
-(`existsUnique_comp_torsionPointHom`). -/
+/-- *The universal point of $`E[N]`.* The homomorphism from $`\mathbb{Z}/N\mathbb{Z}` to $`E(E[N])`
+sending $`a` to $`aP`, where $`P` is the inclusion of $`E[N]` into {lean}`E`, viewed as a point of
+{lean}`E` with values in $`E[N]`. Every homomorphism from $`\mathbb{Z}/N\mathbb{Z}` to $`E(Z)`, for
+$`Z` over {lean}`S`, factors uniquely through it ({forward}`existsUnique_comp_torsionPointHom`). -/
 noncomputable def torsionPointHom : Multiplicative (ZMod N) →*
     ((E.torsion N).X ⟶ Over.mk E.structureMap) :=
   (zmodMonoidHomEquiv N _).symm ⟨E.torsionι N, by rw [← zpow_natCast, torsionι_zpow]⟩
 
-/-- The universal point of `E[N]` sends `a` to `aP`. -/
+/-- The universal point of $`E[N]` sends {lean}`a` to $`aP`. -/
 @[simp]
 theorem torsionPointHom_ofAdd (a : ZMod N) :
     E.torsionPointHom N (.ofAdd a) = E.torsionι N ^ a.val :=
   zmodMonoidHomEquiv_symm_apply _ _
 
-/-- The universal point of `E[N]` sends `1` to the inclusion `P` of `E[N]` into `E`. -/
+/-- The universal point of $`E[N]` sends $`1` to the inclusion $`P` of $`E[N]` into {lean}`E`. -/
 theorem torsionPointHom_ofAdd_one : E.torsionPointHom N (.ofAdd 1) = E.torsionι N :=
   (coe_zmodMonoidHomEquiv_apply _).symm.trans <| by
     rw [torsionPointHom, Equiv.apply_symm_apply]
 
-/-- **`E[N]` represents homomorphisms from `ℤ/Nℤ`.** Every homomorphism `φ : ℤ/Nℤ →* E(Z)`, for
-`Z` over `S`, is `a ↦ x ≫ torsionPointHom E N a` for a unique point `x` of `E[N]` with values in
-`Z`, namely the point of `E[N]` given by `φ 1`. -/
+/-- *$`E[N]` represents homomorphisms from $`\mathbb{Z}/N\mathbb{Z}`.* Every homomorphism $`\varphi`
+from $`\mathbb{Z}/N\mathbb{Z}` to $`E(Z)`, for {lean}`Z` over {lean}`S`, is the map sending $`a` to
+$`x` followed by {name}`torsionPointHom` applied to $`E`, $`N`, $`a` for a unique point $`x` of
+$`E[N]` with values in {lean}`Z`, namely the point of $`E[N]` given by {lean}`φ 1`. -/
 theorem existsUnique_comp_torsionPointHom {Z : Over S}
     (φ : Multiplicative (ZMod N) →* (Z ⟶ Over.mk E.structureMap)) :
     ∃! x : Z ⟶ (E.torsion N).X, ∀ a, x ≫ E.torsionPointHom N a = φ a := by
@@ -424,7 +452,7 @@ theorem existsUnique_comp_torsionPointHom {Z : Over S}
 
 end UniversalPoint
 
-/-! ### Pairs of points of `E[N]` -/
+/-! ### Pairs of points of $`E[N]` -/
 
 section Pairs
 
@@ -432,40 +460,41 @@ open MonoidalCategory CartesianMonoidalCategory
 
 variable (N : ℕ) [NeZero N]
 
-/-- **The universal pair of points of `E[N]`.** The homomorphism `(ℤ/Nℤ)² →* E(E[N] ×_S E[N])`
-sending `(a, b)` to `aP + bQ`, where `P` and `Q` are the two projections
-`E[N] ×_S E[N] ⟶ E[N]` followed by the inclusion of `E[N]` into `E`. Every homomorphism
-`(ℤ/Nℤ)² →* E(Z)`, for `Z` over `S`, factors uniquely through it
-(`existsUnique_comp_torsionPairHom`). -/
+/-- *The universal pair of points of $`E[N]`.* The homomorphism from $`(\mathbb{Z}/N\mathbb{Z})^2`
+to $`E(E[N] \times_S E[N])` sending $`(a, b)` to $`aP + bQ`, where $`P` and $`Q` are the two
+projections $`E[N] \times_S E[N] \longrightarrow E[N]` followed by the inclusion of $`E[N]` into
+{lean}`E`. Every homomorphism from $`(\mathbb{Z}/N\mathbb{Z})^2` to $`E(Z)`, for $`Z` over
+{lean}`S`, factors uniquely through it ({forward}`existsUnique_comp_torsionPairHom`). -/
 noncomputable def torsionPairHom : Multiplicative (ZMod N × ZMod N) →*
     ((E.torsion N).X ⊗ (E.torsion N).X ⟶ Over.mk E.structureMap) :=
   (zmodProdMonoidHomEquiv N _).symm
     (⟨fst _ _ ≫ E.torsionι N, by rw [← zpow_natCast, comp_torsionι_zpow]⟩,
       ⟨snd _ _ ≫ E.torsionι N, by rw [← zpow_natCast, comp_torsionι_zpow]⟩)
 
-/-- The universal pair of points of `E[N]` sends `(a, b)` to `aP + bQ`. -/
+/-- The universal pair of points of $`E[N]` sends $`(a, b)` to $`aP + bQ`. -/
 @[simp]
 theorem torsionPairHom_ofAdd (a b : ZMod N) :
     E.torsionPairHom N (.ofAdd (a, b)) =
       (fst _ _ ≫ E.torsionι N) ^ a.val * (snd _ _ ≫ E.torsionι N) ^ b.val :=
   zmodProdMonoidHomEquiv_symm_apply _ _ _
 
-/-- The universal pair of points of `E[N]` sends `(1, 0)` to the first projection `P`. -/
+/-- The universal pair of points of $`E[N]` sends $`(1, 0)` to the first projection $`P`. -/
 theorem torsionPairHom_ofAdd_one_zero :
     E.torsionPairHom N (.ofAdd (1, 0)) = fst _ _ ≫ E.torsionι N :=
   (coe_zmodProdMonoidHomEquiv_apply_fst _).symm.trans <| by
     rw [torsionPairHom, Equiv.apply_symm_apply]
 
-/-- The universal pair of points of `E[N]` sends `(0, 1)` to the second projection `Q`. -/
+/-- The universal pair of points of $`E[N]` sends $`(0, 1)` to the second projection $`Q`. -/
 theorem torsionPairHom_ofAdd_zero_one :
     E.torsionPairHom N (.ofAdd (0, 1)) = snd _ _ ≫ E.torsionι N :=
   (coe_zmodProdMonoidHomEquiv_apply_snd _).symm.trans <| by
     rw [torsionPairHom, Equiv.apply_symm_apply]
 
-/-- **`E[N] ×_S E[N]` represents homomorphisms from `(ℤ/Nℤ)²`.** Every homomorphism
-`φ : (ℤ/Nℤ)² →* E(Z)`, for `Z` over `S`, is `a ↦ x ≫ torsionPairHom E N a` for a unique point `x`
-of `E[N] ×_S E[N]` with values in `Z`, namely the pair of points of `E[N]` given by `φ (1, 0)` and
-`φ (0, 1)`. -/
+/-- *$`E[N] \times_S E[N]` represents homomorphisms from $`(\mathbb{Z}/N\mathbb{Z})^2`.* Every
+homomorphism $`\varphi` from $`(\mathbb{Z}/N\mathbb{Z})^2` to $`E(Z)`, for {lean}`Z` over {lean}`S`,
+is the map sending $`a` to $`x` followed by {name}`torsionPairHom` applied to $`E`, $`N`, $`a` for a
+unique point $`x` of $`E[N] \times_S E[N]` with values in {lean}`Z`, namely the pair of points of
+$`E[N]` given by {lean}`φ (1, 0)` and {lean}`φ (0, 1)`. -/
 theorem existsUnique_comp_torsionPairHom {Z : Over S}
     (φ : Multiplicative (ZMod N × ZMod N) →* (Z ⟶ Over.mk E.structureMap)) :
     ∃! x : Z ⟶ (E.torsion N).X ⊗ (E.torsion N).X, ∀ a, x ≫ E.torsionPairHom N a = φ a := by
@@ -493,11 +522,12 @@ section Transitions
 
 variable (m n : ℤ)
 
-/-- Multiplication by `m` restricted to `E[mn]`, with values in `E[n]`. -/
+/-- Multiplication by {lean}`m` restricted to $`E[mn]`, with values in $`E[n]`. -/
 noncomputable def torsionMulBy : (E.torsion (m * n)).X ⟶ (E.torsion n).X :=
   GroupScheme.torsionMulBy E.toCommGrp m n
 
-/-- The transition `E[mn] ⟶ E[n]` sends a torsion point to its multiple by `m`. -/
+/-- The transition $`E[mn] \longrightarrow E[n]` sends a torsion point to its multiple by {lean}`m`.
+-/
 @[reassoc (attr := simp)]
 theorem torsionMulBy_torsionι :
     E.torsionMulBy m n ≫ E.torsionι n = E.torsionι (m * n) ≫ E.mulBy m :=
@@ -505,7 +535,7 @@ theorem torsionMulBy_torsionι :
     rw [comp_mulBy]
     exact GroupScheme.torsionMulBy_torsionι E.toCommGrp m n
 
-/-- On schemes, the torsion transition is the restriction of multiplication by `m`. -/
+/-- On schemes, the torsion transition is the restriction of multiplication by {lean}`m`. -/
 @[reassoc (attr := simp)]
 theorem torsionMulBy_left_torsionι :
     (E.torsionMulBy m n).left ≫ (E.torsionι n).left =
@@ -516,7 +546,8 @@ theorem torsionMulBy_left_torsionι :
 instance isMonHom_torsionMulBy : IsMonHom (E.torsionMulBy m n) :=
   GroupScheme.isMonHom_torsionMulBy E.toCommGrp m n
 
-/-- Multiplication by one on torsion is the identity, after identifying `1 * n` with `n`. -/
+/-- Multiplication by one on torsion is the identity, after identifying $`1 \cdot n` with {lean}`n`.
+-/
 @[simp]
 theorem torsionMulBy_one :
     E.torsionMulBy 1 n = eqToHom (congrArg (fun k ↦ (E.torsion k).X) (one_mul n)) :=
@@ -530,17 +561,17 @@ theorem torsionMulBy_comp (l : ℤ) :
         E.torsionMulBy (l * m) n :=
   GroupScheme.torsionMulBy_comp E.toCommGrp m n l
 
-/-- The inclusion of `E[m]` in `E[mn]`. -/
+/-- The inclusion of $`E[m]` in $`E[mn]`. -/
 noncomputable def torsionInclusion : (E.torsion m).X ⟶ (E.torsion (m * n)).X :=
   GroupScheme.torsionInclusion E.toCommGrp m n
 
-/-- The inclusion between torsion levels preserves the underlying point of `E`. -/
+/-- The inclusion between torsion levels preserves the underlying point of {lean}`E`. -/
 @[reassoc (attr := simp)]
 theorem torsionInclusion_torsionι :
     E.torsionInclusion m n ≫ E.torsionι (m * n) = E.torsionι m :=
   GroupScheme.torsionInclusion_torsionι E.toCommGrp m n
 
-/-- On schemes, inclusions between torsion levels preserve the point of `E`. -/
+/-- On schemes, inclusions between torsion levels preserve the point of {lean}`E`. -/
 @[reassoc (attr := simp)]
 theorem torsionInclusion_left_torsionι :
     (E.torsionInclusion m n).left ≫ (E.torsionι (m * n)).left = (E.torsionι m).left :=
@@ -563,7 +594,8 @@ instance isClosedImmersion_torsionInclusion_left :
     infer_instance
   exact .of_comp _ (E.torsionι (m * n)).left
 
-/-- Inclusion into the same torsion level is the identity, after identifying `m * 1` with `m`. -/
+/-- Inclusion into the same torsion level is the identity, after identifying $`m \cdot 1` with
+{lean}`m`. -/
 @[simp]
 theorem torsionInclusion_one :
     E.torsionInclusion m 1 = eqToHom (congrArg (fun k ↦ (E.torsion k).X) (mul_one m).symm) :=
@@ -577,25 +609,26 @@ theorem torsionInclusion_comp (l : ℤ) :
         eqToHom (congrArg (fun k ↦ (E.torsion k).X) (mul_assoc m n l).symm) :=
   GroupScheme.torsionInclusion_comp E.toCommGrp m n l
 
-/-- The transition kills the included `m`-torsion. -/
+/-- The transition kills the included {lean}`m`-torsion. -/
 @[reassoc (attr := simp)]
 theorem torsionInclusion_torsionMulBy :
     E.torsionInclusion m n ≫ E.torsionMulBy m n = 1 :=
   GroupScheme.torsionInclusion_torsionMulBy E.toCommGrp m n
 
-/-- The torsion transition is the base change of multiplication by `m` on `E`. -/
+/-- The torsion transition is the base change of multiplication by {lean}`m` on {lean}`E`. -/
 theorem isPullback_torsionMulBy :
     IsPullback (E.torsionι (m * n)).left (E.torsionMulBy m n).left
       (E.mulBy m).left (E.torsionι n).left := by
   simpa [torsion, torsionι, torsionMulBy, ← mulBy_eq_zpow] using
     (GroupScheme.isPullback_torsionMulBy E.toCommGrp m n).map (Over.forget S)
 
-/-- The torsion transition is locally of finite presentation, even when `m = 0`. -/
+/-- The torsion transition is locally of finite presentation, even when $`m = 0`. -/
 instance locallyOfFinitePresentation_torsionMulBy_left :
     LocallyOfFinitePresentation (E.torsionMulBy m n).left :=
   MorphismProperty.of_isPullback (E.isPullback_torsionMulBy m n) inferInstance
 
-/-- The kernel of `E[mn] ⟶ E[n]` is precisely the included `E[m]`, scheme-theoretically. -/
+/-- The kernel of $`E[mn] \longrightarrow E[n]` is precisely the included $`E[m]`,
+scheme-theoretically. -/
 theorem isPullback_torsionInclusion :
     IsPullback (E.torsionInclusion m n).left (E.torsion m).X.hom
       (E.torsionMulBy m n).left (1 : Over.mk (𝟙 S) ⟶ (E.torsion n).X).left := by

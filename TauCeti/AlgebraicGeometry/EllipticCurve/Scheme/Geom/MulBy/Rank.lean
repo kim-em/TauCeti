@@ -10,46 +10,51 @@ public import TauCeti.AlgebraicGeometry.EllipticCurve.Scheme.Geom.MulBy.Finite
 import TauCeti.AlgebraicGeometry.EllipticCurve.Scheme.MulBy
 import TauCeti.AlgebraicGeometry.Morphisms.Flat.Rank
 import TauCeti.AlgebraicGeometry.Morphisms.Flat.Fiber
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# Multiplication by `n` is finite locally free of rank `n²`
+# Multiplication by $`n` is finite locally free of rank $`n^2`
 
-Let `E` be an elliptic curve over a scheme `S` and let `n` be a nonzero integer. This file proves
-that multiplication by `n`, `[n] : E ⟶ E`, is finite locally free of rank `n²`: it is finite
-(`EllipticCurveGeom.isFinite_mulBy_left`), flat and locally of finite presentation, and its fibre
-over every point of `E` is the spectrum of an algebra of dimension `n²` over the residue field of
-that point. Consequently the `n`-torsion `E[n]`, the fibre of `[n]` over the zero section, is
-finite locally free of rank `n²` over `S`, and `[n]` is surjective.
+Let $`E` be an elliptic curve over a scheme $`S` and let $`n` be a nonzero integer. This file proves
+that multiplication by $`n`, $`[n] : E \longrightarrow E`, is finite locally free of rank $`n^2`: it
+is finite
+({name (full := TauCeti.AlgebraicGeometry.EllipticCurveGeom.isFinite_mulBy_left)}`EllipticCurveGeom.isFinite_mulBy_left`),
+flat and locally of finite presentation, and its fibre over every point of $`E` is the spectrum of
+an algebra of dimension $`n^2` over the residue field of that point. Consequently the $`n`-torsion
+$`E[n]`, the fibre of $`[n]` over the zero section, is finite locally free of rank $`n^2` over $`S`,
+and $`[n]` is surjective.
 
-Over a field `E` is the projective model of a Weierstrass equation
-(`TauCeti.AlgebraicGeometry.EllipticCurveGeom.exists_iso_toEllipticCurveGeom`), and on that model
-`[n]` is flat of rank the degree `n²` of the function-field extension it induces
-(`WeierstrassCurve.finrank_projModelMulBy`). Over an arbitrary base, `[n]` is a morphism over `S`
-between schemes smooth over `S`, so it is locally of finite presentation. Its base change to the
-fibre of `E` over a point `s` of `S` is multiplication by `n` on the elliptic curve over the
-residue field of `s` obtained by base change, which is flat; by the fibrewise criterion for
-flatness (`AlgebraicGeometry.Scheme.Hom.flat_of_flat_pullback_fiberι`) `[n]` is flat. The rank of
-a finite flat morphism is invariant under base change, so it is `n²` everywhere.
+Over a field $`E` is the projective model of a Weierstrass equation
+({name}`TauCeti.AlgebraicGeometry.EllipticCurveGeom.exists_iso_toEllipticCurveGeom`), and on that
+model $`[n]` is flat of rank the degree $`n^2` of the function-field extension it induces
+({name}`WeierstrassCurve.finrank_projModelMulBy`). Over an arbitrary base, $`[n]` is a morphism over
+$`S` between schemes smooth over $`S`, so it is locally of finite presentation. Its base change to
+the fibre of $`E` over a point $`s` of $`S` is multiplication by $`n` on the elliptic curve over the
+residue field of $`s` obtained by base change, which is flat; by the fibrewise criterion for
+flatness ({name}`AlgebraicGeometry.Scheme.Hom.flat_of_flat_pullback_fiberι`) $`[n]` is flat. The
+rank of a finite flat morphism is invariant under base change, so it is $`n^2` everywhere.
 
 ## Main results
 
-* `TauCeti.AlgebraicGeometry.EllipticCurveGeom.flat_mulBy_left`: multiplication by a nonzero
-  integer is flat.
-* `TauCeti.AlgebraicGeometry.EllipticCurveGeom.finrank_mulBy_left`: multiplication by a nonzero
-  integer `n` has rank `n²` at every point.
-* `TauCeti.AlgebraicGeometry.EllipticCurveGeom.flat_torsion_hom` and
-  `TauCeti.AlgebraicGeometry.EllipticCurveGeom.finrank_torsion_hom`: for `n ≠ 0`, the `n`-torsion
-  is finite locally free of rank `n²` over `S`; so is the closed subscheme of its ideal sheaf
-  (`TauCeti.AlgebraicGeometry.EllipticCurveGeom.isFinite_ker_torsionι_left` and
-  `TauCeti.AlgebraicGeometry.EllipticCurveGeom.flat_ker_torsionι_left`).
-* `TauCeti.AlgebraicGeometry.EllipticCurveGeom.surjective_mulBy_left`: multiplication by a nonzero
-  integer is surjective.
+* {forward}`TauCeti.AlgebraicGeometry.EllipticCurveGeom.flat_mulBy_left`: multiplication by a
+  nonzero integer is flat.
+* {forward}`TauCeti.AlgebraicGeometry.EllipticCurveGeom.finrank_mulBy_left`: multiplication by a
+  nonzero integer $`n` has rank $`n^2` at every point.
+* {forward}`TauCeti.AlgebraicGeometry.EllipticCurveGeom.flat_torsion_hom` and
+  {forward}`TauCeti.AlgebraicGeometry.EllipticCurveGeom.finrank_torsion_hom`: for $`n \ne 0`, the
+  $`n`-torsion is finite locally free of rank $`n^2` over $`S`; so is the closed subscheme of its
+  ideal sheaf ({forward}`TauCeti.AlgebraicGeometry.EllipticCurveGeom.isFinite_ker_torsionι_left` and
+  {forward}`TauCeti.AlgebraicGeometry.EllipticCurveGeom.flat_ker_torsionι_left`).
+* {forward}`TauCeti.AlgebraicGeometry.EllipticCurveGeom.surjective_mulBy_left`: multiplication by a
+  nonzero integer is surjective.
 
 ## References
 
-* N. M. Katz and B. Mazur, *Arithmetic Moduli of Elliptic Curves*, 2.3.1.
-* A. Grothendieck, *Éléments de géométrie algébrique IV*, troisième partie, Théorème 11.3.10,
-  the *critère de platitude par fibres*.
+* N. M. Katz and B. Mazur, _Arithmetic Moduli of Elliptic Curves_, 2.3.1.
+* A. Grothendieck, _Éléments de géométrie algébrique IV_, troisième partie, Théorème 11.3.10,
+  the _critère de platitude par fibres_.
 -/
 
 public section
@@ -96,7 +101,7 @@ end Field
 
 variable {S : Scheme.{u}} (E : EllipticCurveGeom S)
 
-/-- **Multiplication by a nonzero integer is flat** (Katz–Mazur 2.3.1), over any base `S`. -/
+/-- *Multiplication by a nonzero integer is flat* (Katz–Mazur 2.3.1), over any base {lean}`S`. -/
 theorem flat_mulBy_left {n : ℤ} (hn : n ≠ 0) : Flat (E.mulBy n).left := by
   have := E.isFinite_mulBy_left hn
   have : Smooth E.structureMap := SmoothOfRelativeDimension.smooth 1 _
@@ -123,9 +128,10 @@ theorem flat_mulBy_left {n : ℤ} (hn : n ≠ 0) : Flat (E.mulBy n).left := by
   -- the fibre `E.structureMap.fiber s` is by definition `E ×_S κ(s)`
   exact hflat
 
-/-- **Multiplication by `n` has rank `n²`** (Katz–Mazur 2.3.1), over any base `S`. For `n ≠ 0`,
-the finite flat morphism `[n] : E ⟶ E` has rank `n²` at every point `x`: the fibre of `[n]` over
-`x` is the spectrum of an algebra of dimension `n²` over the residue field of `x`. -/
+/-- *Multiplication by {lean}`n` has rank $`n^2`* (Katz–Mazur 2.3.1), over any base {lean}`S`. For
+$`n \ne 0`, the finite flat morphism $`[n] : E \longrightarrow E` has rank $`n^2` at every point
+{lean}`x`: the fibre of $`[n]` over {lean}`x` is the spectrum of an algebra of dimension $`n^2` over
+the residue field of {lean}`x`. -/
 @[simp]
 theorem finrank_mulBy_left {n : ℤ} (hn : n ≠ 0) (x : E.carrier) :
     (E.mulBy n).left.finrank x = n.natAbs ^ 2 := by
@@ -146,34 +152,35 @@ theorem finrank_mulBy_left {n : ℤ} (hn : n ≠ 0) (x : E.carrier) :
     (isPullback_mulBy_left_of_isPullback hg (by simp [g, E']) n),
     E'.finrank_mulBy_left_of_field hn]
 
-/-- **The `n`-torsion is flat** over `S` for `n ≠ 0`: `E[n]` is the base change of the flat
-morphism `[n]` along the zero section. -/
+/-- *The {lean}`n`-torsion is flat* over {lean}`S` for $`n \ne 0`: $`E[n]` is the base change of the
+flat morphism $`[n]` along the zero section. -/
 theorem flat_torsion_hom {n : ℤ} (hn : n ≠ 0) : Flat (E.torsion n).X.hom :=
   MorphismProperty.of_isPullback (E.isPullback_torsion n) (E.flat_mulBy_left hn)
 
-/-- For `n ≠ 0`, the `n`-torsion `E[n]` is flat over `S`. -/
+/-- For $`n \ne 0`, the {lean}`n`-torsion $`E[n]` is flat over {lean}`S`. -/
 instance flat_torsion_hom_of_neZero {n : ℤ} [NeZero n] :
     Flat (E.torsion n).X.hom :=
   E.flat_torsion_hom (NeZero.ne n)
 
-/-- The closed subscheme of the ideal sheaf of `E[n]` is finite over `S` for `n ≠ 0`. -/
+/-- The closed subscheme of the ideal sheaf of $`E[n]` is finite over {lean}`S` for $`n \ne 0`. -/
 instance isFinite_ker_torsionι_left {n : ℤ} [NeZero n] :
     IsFinite ((E.torsionι n).left.ker.subschemeι ≫ E.structureMap) := by
   have := E.isFinite_torsion_hom (NeZero.ne n)
   rw [subschemeι_ker_torsionι_left_structureMap]
   infer_instance
 
-/-- The closed subscheme of the ideal sheaf of `E[n]` is flat over `S` for `n ≠ 0`. -/
+/-- The closed subscheme of the ideal sheaf of $`E[n]` is flat over {lean}`S` for $`n \ne 0`. -/
 instance flat_ker_torsionι_left {n : ℤ} [NeZero n] :
     Flat ((E.torsionι n).left.ker.subschemeι ≫ E.structureMap) := by
   have := E.flat_torsion_hom (NeZero.ne n)
   rw [subschemeι_ker_torsionι_left_structureMap]
   infer_instance
 
-/-- **The `n`-torsion has rank `n²`** (Katz–Mazur 2.3.1). For an elliptic curve `E` over a scheme
-`S` and `n ≠ 0`, the `n`-torsion `E[n]` is finite, flat and locally of finite presentation over
-`S` (`isFinite_torsion_hom`, `flat_torsion_hom`, `locallyOfFinitePresentation_torsion_hom`), and
-its rank at every point `s` of `S` is `n²`: it is the fibre of `[n]` over the zero section. -/
+/-- *The {lean}`n`-torsion has rank $`n^2`* (Katz–Mazur 2.3.1). For an elliptic curve {lean}`E` over
+a scheme {lean}`S` and $`n \ne 0`, the {lean}`n`-torsion $`E[n]` is finite, flat and locally of
+finite presentation over {lean}`S` ({name}`isFinite_torsion_hom`, {name}`flat_torsion_hom`,
+{name}`locallyOfFinitePresentation_torsion_hom`), and its rank at every point {lean}`s` of {lean}`S`
+is $`n^2`: it is the fibre of $`[n]` over the zero section. -/
 @[simp]
 theorem finrank_torsion_hom {n : ℤ} (hn : n ≠ 0) (s : S) :
     (E.torsion n).X.hom.finrank s = n.natAbs ^ 2 := by
@@ -181,8 +188,8 @@ theorem finrank_torsion_hom {n : ℤ} (hn : n ≠ 0) (s : S) :
   have := E.flat_mulBy_left hn
   rw [Scheme.Hom.finrank_of_isPullback _ _ _ _ (E.isPullback_torsion n), E.finrank_mulBy_left hn]
 
-/-- **Multiplication by a nonzero integer is surjective** (Katz–Mazur 2.3.1), over any base `S`:
-it is finite and flat of rank `n² ≥ 1` at every point. -/
+/-- *Multiplication by a nonzero integer is surjective* (Katz–Mazur 2.3.1), over any base {lean}`S`:
+it is finite and flat of rank $`n^2 \ge 1` at every point. -/
 theorem surjective_mulBy_left {n : ℤ} (hn : n ≠ 0) : Surjective (E.mulBy n).left := by
   have := E.isFinite_mulBy_left hn
   have := E.flat_mulBy_left hn

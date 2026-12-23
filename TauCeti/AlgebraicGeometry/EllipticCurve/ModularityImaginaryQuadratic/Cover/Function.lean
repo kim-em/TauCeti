@@ -13,11 +13,13 @@ import TauCeti.FieldTheory.FunctionField.Divisor.Automorphism
 import TauCeti.FieldTheory.FunctionField.Divisor.Normalization
 import TauCeti.RingTheory.Valuation.Basic
 
+set_option doc.verso true
+
 /-!
 # The normalized function for an elliptic cyclic cover
 
-For a point `R` on an elliptic curve over a field and an integer `n`, put `S = n • R`.
-The divisor `(S) - (-S) - n(R) + n(-R)` is principal by the elliptic-curve group law.
+For a point $`R` on an elliptic curve over a field and an integer $`n`, put $`S = n R`.
+The divisor $`(S) - (-S) - n(R) + n(-R)` is principal by the elliptic-curve group law.
 Its coefficient at the origin is zero, so there is a unique function with this divisor and
 value one at the origin. This is the function used as the right-hand side of the Kummer equation
 for the cyclic cover. Pullback by negation takes the function to its reciprocal. The normalization
@@ -25,9 +27,10 @@ is preserved by extension of the coefficient field.
 
 ## References
 
-* OpenAI, [*Modularity of elliptic curves over imaginary quadratic fields*](
-  https://github.com/openai/math/blob/adc7f1241b42e322a6451854ab7e4b4c146bf78a/preprints/Modularity-of-elliptic-curves-over-imaginary-quadratic-fields-October-4-2026/paper.pdf),
+* OpenAI, [_Modularity of elliptic curves over imaginary quadratic fields_][paper],
   proof of Lemma 3.1.
+
+[paper]: https://github.com/openai/math/blob/adc7f1241b42e322a6451854ab7e4b4c146bf78a/preprints/Modularity-of-elliptic-curves-over-imaginary-quadratic-fields-October-4-2026/paper.pdf
 -/
 
 public section
@@ -79,7 +82,7 @@ private theorem existsUnique_coverFunction (n : ℤ) (R : W.Point) :
       WeilDivisor.coverDivisor_eq_sub, map_sub, map_zsmul, WeilDivisor.pushforward_ofPoint,
       WeilDivisor.pointDifference] using hf⟩
 
-/-- The function with divisor `(S) - (-S) - n(R) + n(-R)` for `S = n • R`, normalized to have
+/-- The function with divisor $`(S) - (-S) - n(R) + n(-R)` for $`S = n \cdot R`, normalized to have
 value one at the origin. The divisor formula includes cancellation when marked points coincide. -/
 noncomputable def coverFunction (n : ℤ) (R : W.Point) : W.FunctionFieldˣ :=
   (W.existsUnique_coverFunction n R).exists.choose
@@ -116,16 +119,16 @@ theorem ord_coverFunction (n : ℤ) (R P : W.Point) :
   rw [← Divisor.coeff_principal W.isFunctionField, W.principal_coverFunction,
     W.coeff_pushforward_pointEquivDegreeOnePlace]
 
-/-- If the marked point `n • R` is distinct from its negative and from both `R` and `-R`, then
-the cover function has a simple zero there. -/
+/-- If the marked point $`n \cdot R` is distinct from its negative and from both {lean}`R` and
+$`-R`, then the cover function has a simple zero there. -/
 theorem ord_coverFunction_zsmul_eq_one (n : ℤ) (R : W.Point)
     (hS : n • R ≠ -(n • R)) (hR : n • R ≠ R) (hnegR : n • R ≠ -R) :
     (W.pointEquivDegreeOnePlace (n • R)).val.ord (W.coverFunction n R : W.FunctionField) = 1 := by
   rw [W.ord_coverFunction, WeilDivisor.coverDivisor_eq_sub]
   simp [WeilDivisor.pointDifference, WeilDivisor.coeff_sub, WeilDivisor.coeff_zsmul, hS, hR, hnegR]
 
-/-- If the marked point `n • R` is distinct from its negative and from both `R` and `-R`, then
-the cover function has a simple pole at `-(n • R)`. -/
+/-- If the marked point $`n \cdot R` is distinct from its negative and from both {lean}`R` and
+$`-R`, then the cover function has a simple pole at $`-(n \cdot R)`. -/
 theorem ord_coverFunction_neg_zsmul_eq_neg_one (n : ℤ) (R : W.Point)
     (hS : n • R ≠ -(n • R)) (hR : n • R ≠ R) (hnegR : n • R ≠ -R) :
     (W.pointEquivDegreeOnePlace (-(n • R))).val.ord (W.coverFunction n R : W.FunctionField) =
@@ -135,8 +138,9 @@ theorem ord_coverFunction_neg_zsmul_eq_neg_one (n : ℤ) (R : W.Point)
   simp [WeilDivisor.pointDifference, WeilDivisor.coeff_sub, WeilDivisor.coeff_zsmul, hS.symm, hR,
     hnegR']
 
-/-- Away from the places of `n • R` and `-(n • R)`, the order of the cover function is a multiple
-of `n`: the remaining zeros and poles are those of order `n` at `-R` and `R`. -/
+/-- Away from the places of $`n \cdot R` and $`-(n \cdot R)`, the order of the cover function is a
+multiple of {lean}`n`: the remaining zeros and poles are those of order {lean}`n` at $`-R` and
+{lean}`R`. -/
 theorem dvd_ord_coverFunction (n : ℤ) (R : W.Point) {P : Place F W.FunctionField}
     (hP : P ≠ (W.pointEquivDegreeOnePlace (n • R)).val)
     (hnegP : P ≠ (W.pointEquivDegreeOnePlace (-(n • R))).val) :
@@ -181,7 +185,7 @@ theorem fieldPullback_negIsogeny_coverFunction (n : ℤ) (R : W.Point) :
   simpa only [Units.coe_map, MonoidHom.coe_ofClass, σ, f, W.negFunctionFieldEquiv_apply,
     Units.val_inv_eq_inv_val] using congrArg (fun u : W.FunctionFieldˣ ↦ (u : W.FunctionField)) h
 
-/-- **Negation inverts the cover function**: the automorphism of `F(W)` induced by negation of the
+/-- *Negation inverts the cover function*: the automorphism of $`F(W)` induced by negation of the
 curve sends the normalized cover function to its reciprocal. -/
 @[simp]
 theorem negFunctionFieldEquiv_coverFunction (n : ℤ) (R : W.Point) :

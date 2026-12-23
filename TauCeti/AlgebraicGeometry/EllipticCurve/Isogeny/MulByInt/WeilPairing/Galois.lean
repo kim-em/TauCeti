@@ -8,39 +8,43 @@ module
 public import TauCeti.AlgebraicGeometry.EllipticCurve.Affine.FunctionField.Galois.Divisor
 public import TauCeti.AlgebraicGeometry.EllipticCurve.Isogeny.MulByInt.WeilPairing.Basic
 
+set_option doc.verso true
+
 /-!
 # Galois equivariance of the Weil pairing
 
-Let `W` be an elliptic curve over a field `F`, let `K` be a separably closed extension of `F`, and
-let `N` be a positive integer invertible in `K`. Every `F`-automorphism `σ` of `K` acts on the
-points of `W` over `K` (`WeierstrassCurve.pointGaloisAction`), on its function field
-(`WeierstrassCurve.functionFieldGaloisAction`) and on its divisors
-(`WeierstrassCurve.divisorGaloisAction`). This file proves that the Weil pairing of `W` over `K`
-commutes with these actions:
+Let $`W` be an elliptic curve over a field $`F`, let $`K` be a separably closed extension of
+$`F`, and let $`N` be a positive integer invertible in $`K`. Every $`F`-automorphism
+$`\sigma` of $`K` acts on the points of $`W` over $`K`
+({name}`WeierstrassCurve.pointGaloisAction`), on its function field
+({name}`WeierstrassCurve.functionFieldGaloisAction`) and on its divisors
+({name}`WeierstrassCurve.divisorGaloisAction`). This file proves that the Weil pairing of $`W` over
+$`K` commutes with these actions:
 
-    e_N(σ S, σ T) = σ (e_N(S, T)).
+$$`e_N(\sigma S, \sigma T) = \sigma(e_N(S, T)).`
 
-The proof is Silverman's. The divisor `[N]^* (T) - [N]^* (O)` is the formal sum of the fibre of
-`[N]` over `T` minus that over `O`, and `σ` carries the fibre of `[N]` over `T` bijectively onto
-the fibre over `σ T`, because it acts on points by a group automorphism. So `σ` carries the
-divisor attached to `T` to the divisor attached to `σ T`
-(`WeierstrassCurve.divisorGaloisAction_weilPairingDivisor`). If `g` has divisor
-`[N]^* (T) - [N]^* (O)`, then `σ g` therefore has divisor `[N]^* (σ T) - [N]^* (O)`, and since
-`σ` intertwines translation by `S` with translation by `σ S`,
+The proof is Silverman's. The divisor $`[N]^*(T) - [N]^*(O)` is the formal sum of the fibre of
+$`[N]` over $`T` minus that over $`O`, and $`\sigma` carries the fibre of $`[N]` over $`T`
+bijectively onto the fibre over $`\sigma T`, because it acts on points by a group automorphism. So
+$`\sigma` carries the divisor attached to $`T` to the divisor attached to $`\sigma T`
+({forward}`WeierstrassCurve.divisorGaloisAction_weilPairingDivisor`). If $`g` has divisor
+$`[N]^*(T) - [N]^*(O)`, then $`\sigma g` therefore has divisor $`[N]^*(\sigma T) - [N]^*(O)`, and
+since $`\sigma` intertwines translation by $`S` with translation by $`\sigma S`,
 
-    e_N(σ S, σ T) = τ_{σ S} (σ g) / σ g = σ (τ_S g / g) = σ (e_N(S, T)).
+$$`e_N(\sigma S, \sigma T) = \tau_{\sigma S}(\sigma g) / \sigma g = \sigma(\tau_S g / g) = \sigma(e_N(S, T)).`
 
 ## Main results
 
-* `WeierstrassCurve.divisorGaloisAction_divisorPullback_mulByIntIsogeny_ofPoint`: the pullback
-  `[n]^* (T)` is Galois-equivariant in `T`.
-* `WeierstrassCurve.divisorGaloisAction_weilPairingDivisor`: the divisor
-  `[n]^* (T) - [n]^* (O)` is Galois-equivariant in `T`.
-* `WeierstrassCurve.weilPairing_torsionGaloisAction`: the Weil pairing is Galois-equivariant.
+* {forward}`WeierstrassCurve.divisorGaloisAction_divisorPullback_mulByIntIsogeny_ofPoint`: the
+  pullback $`[n]^*(T)` is Galois-equivariant in $`T`.
+* {forward}`WeierstrassCurve.divisorGaloisAction_weilPairingDivisor`: the divisor
+  $`[n]^*(T) - [n]^*(O)` is Galois-equivariant in $`T`.
+* {forward}`WeierstrassCurve.weilPairing_torsionGaloisAction`: the Weil pairing is
+  Galois-equivariant.
 
 ## References
 
-* [J. Silverman, *The Arithmetic of Elliptic Curves*][silverman2009], III.8.1(e).
+* {cite "silverman2009"}[J. Silverman, _The Arithmetic of Elliptic Curves_], III.8.1(e).
 -/
 
 public section
@@ -55,8 +59,9 @@ open WeierstrassCurve.Affine
 variable {F K : Type*} [Field F] [Field K] [DecidableEq K] [Algebra F K] [IsSepClosed K]
   (W : WeierstrassCurve F) [W.IsElliptic]
 
-/-- **Pullback along `[n]` is Galois-equivariant on points**: an `F`-automorphism `σ` of a
-separably closed field `K` in which `n` is invertible carries `[n]^* (T)` to `[n]^* (σ T)`. -/
+/-- *Pullback along $`[n]` is Galois-equivariant on points*: an {lean}`F`-automorphism {lean}`σ` of
+a separably closed field {lean}`K` in which {lean}`n` is invertible carries $`[n]^*(T)` to
+$`[n]^*(\sigma(T))`. -/
 theorem divisorGaloisAction_divisorPullback_mulByIntIsogeny_ofPoint (σ : K ≃ₐ[F] K) {n : ℤ}
     (hchar : (n : K) ≠ 0) (T : (W⁄K).toAffine.Point) :
     letI := (mulByIntIsogeny (W⁄K) (psiFunctionField_ne_zero (W⁄K) hchar)).fieldPullback.toAlgebra
@@ -77,8 +82,9 @@ theorem divisorGaloisAction_divisorPullback_mulByIntIsogeny_ofPoint (σ : K ≃�
   · rw [divisorGaloisAction_ofPoint, placeGaloisAction_pointEquivDegreeOnePlace]
     simp only [e, AddEquiv.toEquiv_eq_coe, EquivLike.coe_coe]
 
-/-- **The divisor `[n]^* (T) - [n]^* (O)` is Galois-equivariant**: an `F`-automorphism `σ` of a
-separably closed field `K` in which `n` is invertible carries it to `[n]^* (σ T) - [n]^* (O)`. -/
+/-- *The divisor $`[n]^*(T) - [n]^*(O)` is Galois-equivariant*: an {lean}`F`-automorphism {lean}`σ`
+of a separably closed field {lean}`K` in which {lean}`n` is invertible carries it to
+$`[n]^*(\sigma(T)) - [n]^*(O)`. -/
 @[simp]
 theorem divisorGaloisAction_weilPairingDivisor (σ : K ≃ₐ[F] K) {n : ℤ} (hchar : (n : K) ≠ 0)
     (T : (W⁄K).toAffine.Point) :
@@ -95,8 +101,9 @@ theorem divisorGaloisAction_weilPairingDivisor (σ : K ≃ₐ[F] K) {n : ℤ} (h
 
 variable (N : ℕ) [NeZero N] (hN : (N : K) ≠ 0)
 
-/-- **The Weil pairing is Galois-equivariant** (Silverman III.8.1(e)): for an `F`-automorphism `σ`
-of a separably closed field `K` in which `N` is invertible, `e_N(σ S, σ T) = σ (e_N(S, T))`. -/
+/-- *The Weil pairing is Galois-equivariant* (Silverman III.8.1(e)): for an {lean}`F`-automorphism
+{lean}`σ` of a separably closed field {lean}`K` in which {lean}`N` is invertible,
+$`e_N(\sigma S, \sigma T) = \sigma (e_N(S, T))`. -/
 @[simp]
 -- `torsionGaloisAction` acts on `AddSubgroup.torsionBy`, which Mathlib defines as
 -- `(Submodule.torsionBy ℤ _ _).toAddSubgroup`, so its carrier is that of the Weil pairing's domain

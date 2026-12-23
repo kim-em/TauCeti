@@ -8,36 +8,44 @@ module
 public import TauCeti.AlgebraicGeometry.EllipticCurve.Affine.Singular
 public import TauCeti.Algebra.Polynomial.QuadraticDiscriminant
 import TauCeti.AlgebraicGeometry.EllipticCurve.VariableChange.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The node polynomial of a Weierstrass curve
 
 For a nodal Weierstrass curve, the node polynomial is the quadratic
-`c₄ T² + a₁ c₄ T - (54 b₆ - 3 b₂ b₄ + a₂ c₄)`. Its splitting over the residue field
+$`c_4 T^2 + a_1 c_4 T - (54 b_6 - 3 b_2 b_4 + a_2 c_4)`. Its splitting over the residue field
 distinguishes split from nonsplit multiplicative reduction.
 
-This file defines `WeierstrassCurve.nodePolynomial` over a commutative ring and proves:
+This file defines {forward}`WeierstrassCurve.nodePolynomial` over a commutative ring and proves:
 
-* its discriminant is `-c₄ c₆`;
-* for a model singular at the origin, it is `c₄` times the tangent quadratic `T² + a₁ T - a₂`,
-  and at a singular point `(x₀, y₀)` it is `c₄` times `T² + a₁ T - (3 x₀ + a₂)`;
+* its discriminant is $`-c_4 c_6`;
+* for a model singular at the origin, it is $`c_4` times the tangent quadratic $`T^2 + a_1 T - a_2`,
+  and at a singular point $`(x_0, y_0)` it is $`c_4` times $`T^2 + a_1 T - (3 x_0 + a_2)`;
 * it commutes with base change;
-* a change of variables `(u, r, s, t)` acts by the substitution `T ↦ u T + s` and the
-  scalar `u⁻⁶`, preserving splitting over a field;
-* after mapping to a field where `c₄` remains nonzero, splitting is equivalent to the
+* a change of variables $`(u, r, s, t)` acts by the substitution $`T \mapsto u T + s` and the
+  scalar $`u^{-6}`, preserving splitting over a field;
+* after mapping to a field where $`c_4` remains nonzero, splitting is equivalent to the
   discriminant being a square in characteristic different from two, and to an Artin–Schreier
   condition in characteristic two.
 
 These criteria apply to any ring homomorphism to a field. Their relation to
-`WeierstrassCurve.HasSplitMultiplicativeReduction` is developed in `MinimalModel/Basic.lean` and
-`LocalPolynomial.lean`. The constant-coefficient formula also describes the effect of quadratic
-twisting in `QuadraticTwist/Basic.lean`.
+{name (scope := "Mathlib.AlgebraicGeometry.EllipticCurve.Reduction")}`WeierstrassCurve.HasSplitMultiplicativeReduction`
+is developed in {module -checked}`TauCeti.AlgebraicGeometry.EllipticCurve.MinimalModel.Basic` and
+{module -checked}`TauCeti.AlgebraicGeometry.EllipticCurve.LocalPolynomial`. The constant-coefficient
+formula also describes the effect of quadratic twisting in
+{module -checked}`TauCeti.AlgebraicGeometry.EllipticCurve.QuadraticTwist.Basic`.
 
-Adapted from the FLT project (`ImperialCollegeLondon/FLT`, commit `bc2fe8ff7396`, FLT PR #1088,
-Apache 2.0): the node-polynomial block of
-`FLT/Mathlib/AlgebraicGeometry/EllipticCurve/Reduction.lean` (authors Kevin Buzzard, William Coram,
-Claude), and `splitPolynomial_discrim` from
-`FLT/Mathlib/AlgebraicGeometry/EllipticCurve/Weierstrass.lean` (authors Kevin Buzzard, Claude).
+Adapted from the FLT project
+([ImperialCollegeLondon/FLT](https://github.com/ImperialCollegeLondon/FLT), commit [bc2fe8ff7396](https://github.com/ImperialCollegeLondon/FLT/commit/bc2fe8ff7396),
+FLT PR #1088, Apache 2.0): the node-polynomial block of
+[FLT/Mathlib/AlgebraicGeometry/EllipticCurve/Reduction.lean](https://github.com/ImperialCollegeLondon/FLT/blob/bc2fe8ff7396/FLT/Mathlib/AlgebraicGeometry/EllipticCurve/Reduction.lean)
+(authors Kevin Buzzard, William Coram, Claude), and the source's lemma on the discriminant of the
+splitting polynomial from
+[FLT/Mathlib/AlgebraicGeometry/EllipticCurve/Weierstrass.lean](https://github.com/ImperialCollegeLondon/FLT/blob/bc2fe8ff7396/FLT/Mathlib/AlgebraicGeometry/EllipticCurve/Weierstrass.lean)
+(authors Kevin Buzzard, Claude).
 -/
 
 public section
@@ -46,39 +54,47 @@ namespace WeierstrassCurve
 
 variable {A : Type*} [CommRing A] {B : Type*} [CommRing B] {k : Type*} [Field k]
 
-/-- The **node polynomial** `c₄ T² + a₁ c₄ T - (54 b₆ - 3 b₂ b₄ + a₂ c₄)`, whose roots are the
-slopes of the two tangent directions at the node of a multiplicative reduction. This is the
-polynomial Mathlib writes out inline in `WeierstrassCurve.HasSplitMultiplicativeReduction`, which
-asks for the splitting over the residue field of this polynomial formed from the *integral model*
-`W.integralModel R`, as its one extra condition on top of `HasMultiplicativeReduction`. -/
+/-- The *node polynomial* $`c_4 T^2 + a_1 c_4 T - (54 b_6 - 3 b_2 b_4 + a_2 c_4)`, whose roots are
+the slopes of the two tangent directions at the node of a multiplicative reduction. This is the
+polynomial Mathlib writes out inline in
+{name (scope := "Mathlib.AlgebraicGeometry.EllipticCurve.Reduction")}`WeierstrassCurve.HasSplitMultiplicativeReduction`,
+which asks for the splitting over the residue field of this polynomial formed from the _integral
+model_
+{name (scope := "Mathlib.AlgebraicGeometry.EllipticCurve.Reduction")}`WeierstrassCurve.integralModel`
+of $`W` over $`R`, as its one extra condition on top of
+{name (scope := "Mathlib.AlgebraicGeometry.EllipticCurve.Reduction")}`WeierstrassCurve.HasMultiplicativeReduction`.
+-/
 noncomputable def nodePolynomial (W : WeierstrassCurve A) : Polynomial A :=
   .C W.c₄ * .X ^ 2 + .C (W.a₁ * W.c₄) * .X - .C (54 * W.b₆ - 3 * W.b₂ * W.b₄ + W.a₂ * W.c₄)
 
 /-- The defining formula for the node polynomial. The definition's body is not exposed across the
 module boundary, so this is how downstream modules see it;
-`nodePolynomial_map_eq_quadratic` is the corresponding statement for its image under a ring
+{forward}`nodePolynomial_map_eq_quadratic` is the corresponding statement for its image under a ring
 homomorphism. -/
 lemma nodePolynomial_def (W : WeierstrassCurve A) :
     W.nodePolynomial = .C W.c₄ * .X ^ 2 + .C (W.a₁ * W.c₄) * .X
       - .C (54 * W.b₆ - 3 * W.b₂ * W.b₄ + W.a₂ * W.c₄) := by
   simp only [nodePolynomial]
 
-/-- The constant coefficient of the node polynomial. Note the sign: `nodePolynomial` *subtracts*
-`54 b₆ - 3 b₂ b₄ + a₂ c₄`, so `coeff 0` is minus that combination, not it.
+/-- The constant coefficient of the node polynomial. Note the sign: {name}`nodePolynomial`
+_subtracts_ $`54 b_6 - 3 b_2 b_4 + a_2 c_4`, so {lean}`W.nodePolynomial.coeff 0` is minus that
+combination, not it.
 
-Deliberately not `@[simp]`: the normal form wanted downstream rewrites a twisted curve's
-coefficient back to the base curve's (`nodePolynomial_coeff_zero_quadraticTwistOf`), and that
-lemma's left-hand side is exactly this one's, so tagging both would make the twist lemma
+Deliberately not {attr}`@[simp]`: the normal form wanted downstream rewrites a twisted curve's
+coefficient back to the base curve's
+({name (scope := "TauCeti.AlgebraicGeometry.EllipticCurve.QuadraticTwist.Basic")}`WeierstrassCurve.nodePolynomial_coeff_zero_quadraticTwistOf`),
+and that lemma's left-hand side is exactly this one's, so tagging both would make the twist lemma
 non-normal-form. -/
 lemma nodePolynomial_coeff_zero (W : WeierstrassCurve A) :
     W.nodePolynomial.coeff 0 = -(54 * W.b₆ - 3 * W.b₂ * W.b₄ + W.a₂ * W.c₄) := by
   simp [nodePolynomial_def]
 
-/-- **The node polynomial as `c₄` times a monic quadratic.** If `c₄ n` is the constant coefficient
-of the node polynomial, the node polynomial is `c₄ · (T² + a₁ T + n)`. When `c₄` is a unit such an
-`n` exists and is unique. This is a purely algebraic factorization; when the reduction of a
-minimal model is multiplicative, the roots of the reduced quadratic `T² + a₁ T + n` are the slopes
-of the two tangent directions at the node of the reduced curve. -/
+/-- *The node polynomial as {name}`c₄` times a monic quadratic.* If $`c_4 n` is the constant
+coefficient of the node polynomial, the node polynomial is $`c_4 \cdot (T^2 + a_1 T + n)`. When
+{name}`c₄` is a unit such an {lean}`n` exists and is unique. This is a purely algebraic
+factorization; when the reduction of a minimal model is multiplicative, the roots of the reduced
+quadratic $`T^2 + a_1 T + n` are the slopes of the two tangent directions at the node of the reduced
+curve. -/
 theorem nodePolynomial_eq_C_mul (W : WeierstrassCurve A) {n : A}
     (hn : W.c₄ * n = W.nodePolynomial.coeff 0) :
     W.nodePolynomial = .C W.c₄ * (.X ^ 2 + .C W.a₁ * .X + .C n) := by
@@ -88,8 +104,9 @@ theorem nodePolynomial_eq_C_mul (W : WeierstrassCurve A) {n : A}
   simp only [map_mul, map_sub, map_add, map_neg, map_ofNat] at hC ⊢
   linear_combination -hC
 
-/-- For a model singular at the origin, the node polynomial is `c₄` times the tangent quadratic
-`T² + a₁ T - a₂`, written in the coefficient form used by the quadratic polynomial API. -/
+/-- For a model singular at the origin, the node polynomial is {name}`c₄` times the tangent
+quadratic $`T^2 + a_1 T - a_2`, written in the coefficient form used by the quadratic polynomial
+API. -/
 theorem nodePolynomial_eq_of_isSingular_zero (W : WeierstrassCurve A)
     (h : W.toAffine.IsSingular 0 0) :
     W.nodePolynomial = .C W.c₄ * (.C 1 * .X ^ 2 + .C W.a₁ * .X + .C (-W.a₂)) := by
@@ -98,11 +115,11 @@ theorem nodePolynomial_eq_of_isSingular_zero (W : WeierstrassCurve A)
     simp [nodePolynomial_coeff_zero, b₄, b₆, h₆, h₄, h₃, mul_comm]
   simpa using W.nodePolynomial_eq_C_mul hn
 
-/-- The discriminant of the node polynomial is `-c₄ c₆`. Hence — away from residue characteristic
-two, and provided `c₄` survives the reduction — the tangent directions at the node are rational
-over the residue field exactly when the image of `-c₄ c₆` is a square there
-(`splits_nodePolynomial_map_iff_isSquare`); twisting by `(t, n)` multiplies `-c₄ c₆` by
-`(t² - 4n)⁵ = (t² - 4n)⁴ · (t² - 4n)`, i.e. by the twisting parameter up to a square. -/
+/-- The discriminant of the node polynomial is $`-c_4 c_6`. Hence — away from residue characteristic
+two, and provided {name}`c₄` survives the reduction — the tangent directions at the node are
+rational over the residue field exactly when the image of $`-c_4 c_6` is a square there
+({forward}`splits_nodePolynomial_map_iff_isSquare`); twisting by $`(t, n)` multiplies $`-c_4 c_6` by
+$`(t^2 - 4n)^5 = (t^2 - 4n)^4 \cdot (t^2 - 4n)`, i.e. by the twisting parameter up to a square. -/
 theorem discrim_nodePolynomial (W : WeierstrassCurve A) :
     discrim W.c₄ (W.a₁ * W.c₄) (-(54 * W.b₆ - 3 * W.b₂ * W.b₄ + W.a₂ * W.c₄))
       = -(W.c₄ * W.c₆) := by
@@ -120,8 +137,8 @@ lemma map_nodePolynomial (φ : A →+* B) (W : WeierstrassCurve A) :
     Polynomial.map_ofNat, map_add, map_sub, map_mul, map_ofNat]
 
 /-- The reduced node polynomial, presented as a quadratic with an additive constant term — the
-shape `C a * X ^ 2 + C b * X + C c` that the criteria of
-`TauCeti/Algebra/Polynomial/QuadraticDiscriminant.lean` consume. -/
+shape $`C(a) \cdot X^2 + C(b) \cdot X + C(c)` that the criteria of
+{module}`TauCeti.Algebra.Polynomial.QuadraticDiscriminant` consume. -/
 lemma nodePolynomial_map_eq_quadratic {B : Type*} [Ring B] (φ : A →+* B) (W : WeierstrassCurve A) :
     W.nodePolynomial.map φ = .C (φ W.c₄) * .X ^ 2 + .C (φ (W.a₁ * W.c₄)) * .X
       + .C (-φ (54 * W.b₆ - 3 * W.b₂ * W.b₄ + W.a₂ * W.c₄)) := by
@@ -129,18 +146,18 @@ lemma nodePolynomial_map_eq_quadratic {B : Type*} [Ring B] (φ : A →+* B) (W :
     Polynomial.map_pow, Polynomial.map_C, Polynomial.map_X]
   rw [map_neg, sub_eq_add_neg]
 
-/-- The image of `discrim_nodePolynomial` under a ring homomorphism, in the shape produced by the
-quadratic criteria applied to `nodePolynomial_map_eq_quadratic`. -/
+/-- The image of {name}`discrim_nodePolynomial` under a ring homomorphism, in the shape produced by
+the quadratic criteria applied to {name}`nodePolynomial_map_eq_quadratic`. -/
 lemma discrim_map_nodePolynomial {B : Type*} [Ring B] (φ : A →+* B) (W : WeierstrassCurve A) :
     discrim (φ W.c₄) (φ (W.a₁ * W.c₄)) (-φ (54 * W.b₆ - 3 * W.b₂ * W.b₄ + W.a₂ * W.c₄))
       = φ (-(W.c₄ * W.c₆)) := by
   simpa only [discrim, map_sub, map_mul, map_neg, map_pow, map_ofNat] using
     congrArg φ W.discrim_nodePolynomial
 
-/-- Under a change of variables `C = (u, r, s, t)`, the node polynomial transforms by the affine
-substitution `T ↦ u T + s` and the unit scalar `u⁻⁶` — reflecting that the tangent slopes `λ`
-transform as `λ ↦ (λ - s)/u`. Over a field this makes splitting invariant; see
-`splits_variableChange_nodePolynomial_map_iff`. -/
+/-- Under a change of variables $`C = (u, r, s, t)`, the node polynomial transforms by the affine
+substitution $`T \mapsto u T + s` and the unit scalar $`u^{-6}` — reflecting that the tangent slopes
+$`\lambda` transform as $`\lambda \mapsto (\lambda - s)/u`. Over a field this makes splitting
+invariant; see {forward}`splits_variableChange_nodePolynomial_map_iff`. -/
 lemma variableChange_nodePolynomial (W : WeierstrassCurve A) (C : VariableChange A) :
     (C • W).nodePolynomial = .C ((↑C.u⁻¹ : A) ^ 6)
       * W.nodePolynomial.comp (.C (↑C.u : A) * .X + .C C.s) := by
@@ -164,9 +181,9 @@ lemma variableChange_nodePolynomial (W : WeierstrassCurve A) (C : VariableChange
         * Polynomial.X * Polynomial.C (↑C.u⁻¹ : A) ^ 5) * hu
     + (-3 * Polynomial.C (↑C.u⁻¹ : A) ^ 6 * Polynomial.C C.r) * hc₄
 
-/-- **The node polynomial at an arbitrary singular point.** If `(x₀, y₀)` is a singular point,
-the node polynomial is `c₄` times the tangent quadratic `T² + a₁ T - (3 x₀ + a₂)`, whose roots are
-the slopes of the tangent lines there. -/
+/-- *The node polynomial at an arbitrary singular point.* If $`(x_0, y_0)` is a singular point, the
+node polynomial is {name}`c₄` times the tangent quadratic $`T^2 + a_1 T - (3 x_0 + a_2)`, whose
+roots are the slopes of the tangent lines there. -/
 theorem nodePolynomial_eq_of_isSingular (W : WeierstrassCurve A) {x₀ y₀ : A}
     (h : W.toAffine.IsSingular x₀ y₀) :
     W.nodePolynomial = .C W.c₄ * (.C 1 * .X ^ 2 + .C W.a₁ * .X + .C (-(3 * x₀ + W.a₂))) := by
@@ -181,10 +198,10 @@ theorem nodePolynomial_eq_of_isSingular (W : WeierstrassCurve A) {x₀ y₀ : A}
     mul_zero, add_zero, zero_mul, sub_zero, ne_eq, OfNat.ofNat_ne_zero, not_false_eq_true,
     zero_pow, add_comm _ (3 * x₀)]
 
-/-- **Invariance of the node polynomial's splitting under change of variables.** Since a change of
+/-- *Invariance of the node polynomial's splitting under change of variables.* Since a change of
 variables transforms the node polynomial by an affine substitution and a unit scalar
-(`variableChange_nodePolynomial`), whether it splits over a field `k` is unchanged. This is what
-makes split multiplicative reduction an isomorphism invariant rather than a property of the
+({name}`variableChange_nodePolynomial`), whether it splits over a field {lean}`k` is unchanged. This
+is what makes split multiplicative reduction an isomorphism invariant rather than a property of the
 equation. -/
 lemma splits_variableChange_nodePolynomial_map_iff (φ : A →+* k) (W : WeierstrassCurve A)
     (C : VariableChange A) :
@@ -198,23 +215,23 @@ lemma splits_variableChange_nodePolynomial_map_iff (φ : A →+* k) (W : Weierst
   exact (Polynomial.splits_iff_comp_splits_of_natDegree_eq_one
     (Polynomial.natDegree_linear hu)).symm
 
-/-- **Split criterion away from residue characteristic two.** Over a field `k` with `2 ≠ 0`, the
-node polynomial splits exactly when `φ (-(c₄ * c₆))`, the image of its discriminant
-(`discrim_nodePolynomial`), is a square in `k`. For a nodal reduction (`φ c₄ ≠ 0`) this says that
-the two tangent directions at the node are `k`-rational; when `φ c₄ = 0` the polynomial is constant
-and both sides hold. Applied to a quadratic twist via
-`-c₄' c₆' = (t² - 4n)⁵ · (-c₄ c₆)`, this criterion identifies the square class of twists that
-turns nonsplit reduction into split reduction. -/
+/-- *Split criterion away from residue characteristic two.* Over a field {lean}`k` with $`2 \ne 0`,
+the node polynomial splits exactly when $`\varphi(-(c_4 \cdot c_6))`, the image of its discriminant
+({name}`discrim_nodePolynomial`), is a square in {lean}`k`. For a nodal reduction
+($`\varphi c_4 \ne 0`) this says that the two tangent directions at the node are {lean}`k`-rational;
+when $`\varphi c_4 = 0` the polynomial is constant and both sides hold. Applied to a quadratic twist
+via $`-c_4' c_6' = (t^2 - 4n)^5 \cdot (-c_4 c_6)`, this criterion identifies the square class of
+twists that turns nonsplit reduction into split reduction. -/
 lemma splits_nodePolynomial_map_iff_isSquare [NeZero (2 : k)] (φ : A →+* k)
     (W : WeierstrassCurve A) :
     (W.nodePolynomial.map φ).Splits ↔ IsSquare (φ (-(W.c₄ * W.c₆))) := by
   rw [nodePolynomial_map_eq_quadratic, Polynomial.splits_quadratic_iff_isSquare,
     discrim_map_nodePolynomial]
 
-/-- **Split criterion in residue characteristic two.** Over a field `k` of characteristic `2`,
-where the square-class criterion `splits_nodePolynomial_map_iff_isSquare` says nothing, the node
-polynomial splits exactly when its Artin-Schreier invariant lies in the image of `z ↦ z² + z`.
-When `φ c₄ = 0` the polynomial is constant and both sides hold. -/
+/-- *Split criterion in residue characteristic two.* Over a field {lean}`k` of characteristic $`2`,
+where the square-class criterion {name}`splits_nodePolynomial_map_iff_isSquare` says nothing, the
+node polynomial splits exactly when its Artin-Schreier invariant lies in the image of
+$`z \mapsto z^2 + z`. When $`\varphi c_4 = 0` the polynomial is constant and both sides hold. -/
 lemma splits_nodePolynomial_map_iff_exists_artinSchreier_of_two_eq_zero (h2 : (2 : k) = 0)
     (φ : A →+* k) (W : WeierstrassCurve A) :
     (W.nodePolynomial.map φ).Splits ↔ ∃ z, φ (W.a₁ * W.c₄) ^ 2 * (z ^ 2 + z)

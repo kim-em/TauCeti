@@ -11,16 +11,18 @@ import TauCeti.AlgebraicGeometry.EffectiveCartierDivisor.Degree.Sum
 import TauCeti.AlgebraicGeometry.GroupScheme.KilledByRank
 import TauCeti.AlgebraicGeometry.GroupScheme.ClosedSubgroup.Criterion
 
+set_option doc.verso true
+
 /-!
 # The subgroup divisor of a point of exact order
 
-For a point `P` of an elliptic curve `E/S`, the divisor `[P] + ⋯ + [NP]` is finite locally
-free of rank `N`. If `P` has exact order `N` in the sense of Drinfeld, this divisor is a
+For a point $`P` of an elliptic curve $`E/S`, the divisor $`[P] + \cdots + [NP]` is finite locally
+free of rank $`N`. If $`P` has exact order $`N` in the sense of Drinfeld, this divisor is a
 commutative subgroup scheme. Deligne's rank theorem therefore kills the entire subgroup by
-`N`, including its infinitesimal points, and gives its scheme-theoretic containment in `E[N]`.
+$`N`, including its infinitesimal points, and gives its scheme-theoretic containment in $`E[N]`.
 
 The rank computation does not require exact order. The killing statement holds over arbitrary,
-possibly nonreduced bases and is an equality of scheme morphisms. Containment in `E[N]` is stated
+possibly nonreduced bases and is an equality of scheme morphisms. Containment in $`E[N]` is stated
 as an inclusion of ideal sheaves, so the existing closed-subscheme factorization API applies
 directly.
 
@@ -30,9 +32,9 @@ comparison with full sets of sections.
 
 ## References
 
-* N. M. Katz and B. Mazur, *Arithmetic Moduli of Elliptic Curves*, §§1.4 and 1.12.
-* `FiniteFlatCommGroupScheme.pow_eq_one_of_finrank`: Deligne's theorem for finite locally free
-  commutative group schemes.
+* N. M. Katz and B. Mazur, _Arithmetic Moduli of Elliptic Curves_, §§1.4 and 1.12.
+* {name (full := TauCeti.AlgebraicGeometry.FiniteFlatCommGroupScheme.pow_eq_one_of_finrank)}`FiniteFlatCommGroupScheme.pow_eq_one_of_finrank`:
+  Deligne's theorem for finite locally free commutative group schemes.
 -/
 
 public section
@@ -46,24 +48,25 @@ namespace TauCeti.AlgebraicGeometry.EllipticCurveGeom
 variable {S : Scheme.{u}} {E : EllipticCurveGeom S}
   (P : 𝟙_ (Over S) ⟶ Over.mk E.structureMap) (N : ℕ)
 
-/-- The divisor of the first `N` positive multiples of a point is finite over the base. -/
+/-- The divisor of the first {lean}`N` positive multiples of a point is finite over the base. -/
 instance isFinite_multiplesDivisor :
     IsFinite ((E.multiplesDivisor P N).subschemeι ≫ E.structureMap) := by
   rw [multiplesDivisor_eq_pointsDivisor]; infer_instance
 
-/-- The divisor of the first `N` positive multiples of a point is flat over the base. -/
+/-- The divisor of the first {lean}`N` positive multiples of a point is flat over the base. -/
 instance flat_multiplesDivisor :
     Flat ((E.multiplesDivisor P N).subschemeι ≫ E.structureMap) := by
   rw [multiplesDivisor_eq_pointsDivisor]; infer_instance
 
-/-- The divisor of the first `N` positive multiples of a point is locally of finite
+/-- The divisor of the first {lean}`N` positive multiples of a point is locally of finite
 presentation over the base. Together with finiteness and flatness, this makes it finite
 locally free. -/
 instance locallyOfFinitePresentation_multiplesDivisor :
     LocallyOfFinitePresentation ((E.multiplesDivisor P N).subschemeι ≫ E.structureMap) := by
   rw [multiplesDivisor_eq_pointsDivisor]; infer_instance
 
-/-- The divisor `[P] + ⋯ + [NP]` has constant rank `N`, whether or not `P` has exact order. -/
+/-- The divisor $`[P] + \cdots + [NP]` has constant rank {lean}`N`, whether or not {lean}`P` has
+exact order. -/
 @[simp]
 theorem finrank_multiplesDivisor :
     ((E.multiplesDivisor P N).subschemeι ≫ E.structureMap).finrank = fun _ ↦ N := by
@@ -88,8 +91,8 @@ theorem finrank_multiplesDivisor :
 
 variable {P N}
 
-/-- Multiplication by `N` kills the entire subgroup divisor of a point of exact order `N`,
-scheme-theoretically, including all its infinitesimal points. -/
+/-- Multiplication by {lean}`N` kills the entire subgroup divisor of a point of exact order
+{lean}`N`, scheme-theoretically, including all its infinitesimal points. -/
 theorem IsOfExactOrder.subschemeι_comp_mulBy (h : E.IsOfExactOrder P N) :
     (E.multiplesDivisor P N).subschemeι ≫ (E.mulBy N).left =
       (E.multiplesDivisor P N).subschemeι ≫ E.structureMap ≫ E.zero := by
@@ -114,7 +117,7 @@ theorem IsOfExactOrder.subschemeι_comp_mulBy (h : E.IsOfExactOrder P N) :
   simpa only [Over.comp_left, hom_one_left, i, Over.homMk_left, Over.mk_hom, Category.assoc]
     using congrArg Over.Hom.left hiN
 
-/-- The subgroup divisor of a point of exact order `N` is contained in `E[N]` as a closed
+/-- The subgroup divisor of a point of exact order {lean}`N` is contained in $`E[N]` as a closed
 subscheme. The order on ideal sheaves reverses containment of their closed subschemes. -/
 theorem IsOfExactOrder.ker_torsionι_le (h : E.IsOfExactOrder P N) :
     (E.torsionι N).left.ker ≤ E.multiplesDivisor P N := by

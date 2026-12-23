@@ -8,24 +8,31 @@ module
 public import TauCeti.AlgebraicGeometry.EllipticCurve.MordellWeil.XSubT
 public import TauCeti.AlgebraicGeometry.EllipticCurve.NormalForms
 public import TauCeti.AlgebraicGeometry.EllipticCurve.Affine.BaseChange
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# Base change of the étale algebra, and the local condition of `2`-descent
+# Base change of the étale algebra, and the local condition of $`2`-descent
 
-Let `W : y² = f(x) = x³ + a₂x² + a₄x + a₆` be an elliptic curve in characteristic `≠ 2` normal
-form over a field `K`, with étale algebra `A = K[X]⧸⟨f⟩` and descent map
-`μ : W(K) → M = Aˣ/(Aˣ)²`, as set up in
-`TauCeti/AlgebraicGeometry/EllipticCurve/MordellWeil/XSubT.lean`.
+Let $`W : y^2 = f(x) = x^3 + a_2x^2 + a_4x + a_6` be an elliptic curve in characteristic $`\ne 2`
+normal form over a field $`K`, with étale algebra $`A = K[X]/\langle f\rangle` and descent map
+$`\mu : W(K) \to M = A^x/(A^x)^2`, as set up in
+{module}`TauCeti.AlgebraicGeometry.EllipticCurve.MordellWeil.XSubT`.
 
-Everything in that construction base-changes along a field extension `L/K` — in the arithmetic
-application `L` is a completion of `K`. This file builds that base change and uses it to define
-the **local condition** at `L`: the subgroup
+Everything in that construction base-changes along a field extension $`L/K` — in the arithmetic
+application $`L` is a completion of $`K`. This file builds that base change and uses it to define
+the *local condition* at $`L`: the subgroup
 
-`W.localCondition L : Subgroup W.M`
+$`\operatorname{localCondition}(W, L)`, a {name}`Subgroup` of the square classes
+{name}`WeierstrassCurve.Affine.M` of $`W`
 
-of square classes whose image in `(W⁄L).M` lies in the image of the local descent map `μ_L`. The
-`2`-Selmer group of `W` is cut out of `W.M` by these conditions at all completions of `K`, so
-`localCondition` is the object every later descent statement is phrased in.
+of square classes whose image in the square classes {name}`WeierstrassCurve.Affine.M` of $`W`
+base-changed to $`L` lies in the image of the local descent map $`\mu_L`. The $`2`-Selmer group of
+$`W` is cut out of {name}`WeierstrassCurve.Affine.M` of $`W` by these conditions at all completions
+of $`K`, so
+{forward (full := WeierstrassCurve.Affine.localCondition)}`localCondition` is the object every later
+descent statement is phrased in.
 
 The underlying cubic quotient algebra, its square-class group, and their base-change maps are
 defined over arbitrary commutative rings. The discriminant identity holds at this generality
@@ -34,59 +41,76 @@ commutative algebra, provided the curve is elliptic and in characteristic-≠-2 
 
 ## Main definitions
 
-* `WeierstrassCurve.Affine.mapA`: the base-change homomorphism `R[X]⧸⟨f⟩ →+* S[X]⧸⟨f⟩` of
-  cubic quotient algebras, which are étale in the elliptic characteristic-≠-2 setting.
-* `WeierstrassCurve.Affine.localRes`: the induced map `W.M →* (W⁄S).M` on square classes over
-  commutative rings.
-* `WeierstrassCurve.Affine.localCondition`: the local `2`-descent condition at `L`.
+* {forward}`WeierstrassCurve.Affine.mapA`: the base-change ring homomorphism
+  $`R[X]/\langle f \rangle \to S[X]/\langle f \rangle` of cubic quotient algebras, which are
+  étale in the elliptic characteristic-≠-2 setting.
+* {forward}`WeierstrassCurve.Affine.localRes`: the induced map monoid homomorphism from
+  {name}`WeierstrassCurve.Affine.M` of $`W` to that of $`W` base-changed to $`S` on square classes
+  over commutative rings.
+* {forward}`WeierstrassCurve.Affine.localCondition`: the local $`2`-descent condition at $`L`.
 
 ## Main statements
 
-* `WeierstrassCurve.Affine.baseChange_discr_f`: the discriminant of the cubic `f` commutes with
-  base change.
-* `WeierstrassCurve.Affine.nonsingular_baseChange_of_aeval_eq_zero`: a root `x` of `f` in a
-  nontrivial algebra `S` gives the point `(x, 0)` of `W⁄S`.
-* `WeierstrassCurve.Affine.localRes_μX` and `WeierstrassCurve.Affine.localRes_comp_μ`: the
-  descent map is natural under base change — restricting square classes after the global `μ` is
-  applying the local `μ` after the base change of points.
-* `WeierstrassCurve.Affine.range_μ_le_localCondition`: the image of the global descent map
-  satisfies the local condition at every extension field. This is what makes `localCondition` a
-  *condition*: it is a constraint the classes coming from `W(K)` are known to satisfy, so the
-  intersection of the local conditions bounds `W(K)/2W(K)` from above.
-* `WeierstrassCurve.Affine.card_range_μ_of_surjective_algebraMap`: base change along an
-  *isomorphism* preserves the size of the descent image, via
-  `WeierstrassCurve.Affine.range_μ_of_surjective_algebraMap`, which identifies the two images.
-  This is the transport step: a count of `#(im μ)` established over a concrete field carries to
-  any field isomorphic to it. Its inputs are
-  `WeierstrassCurve.Affine.bijective_mapA_of_bijective_algebraMap` and
-  `WeierstrassCurve.Affine.localRes_bijective_of_bijective_algebraMap`.
+* {forward}`WeierstrassCurve.Affine.baseChange_discr_f`: the discriminant of the cubic $`f` commutes
+  with base change.
+* {forward}`WeierstrassCurve.Affine.nonsingular_baseChange_of_aeval_eq_zero`: a root $`x` of $`f` in
+  a nontrivial algebra $`S` gives the point $`(x, 0)` of $`W` base-changed to $`S`.
+* {forward}`WeierstrassCurve.Affine.localRes_μX` and
+  {forward}`WeierstrassCurve.Affine.localRes_comp_μ`: the descent map is natural under base change —
+  restricting square classes after the global $`\mu` is applying the local $`\mu` after the base
+  change of points.
+* {forward}`WeierstrassCurve.Affine.range_μ_le_localCondition`: the image of the global descent map
+  satisfies the local condition at every extension field. This is what makes
+  {forward (full := WeierstrassCurve.Affine.localCondition)}`localCondition` a _condition_: it is a
+  constraint the classes coming from $`W(K)` are known to satisfy, so the intersection of the local
+  conditions bounds $`W(K)/2W(K)` from above.
+* {forward}`WeierstrassCurve.Affine.card_range_μ_of_surjective_algebraMap`: base change along an
+  _isomorphism_ preserves the size of the descent image, via
+  {forward}`WeierstrassCurve.Affine.range_μ_of_surjective_algebraMap`, which identifies the two
+  images. This is the transport step: a count of $`\#(\operatorname{im} \mu)` established over a
+  concrete field carries to any field isomorphic to it. Its inputs are
+  {forward}`WeierstrassCurve.Affine.bijective_mapA_of_bijective_algebraMap` and
+  {forward}`WeierstrassCurve.Affine.localRes_bijective_of_bijective_algebraMap`.
 
 ## Implementation notes
 
-Square classes are spelled `W.M`, the quotient of `W.Aˣ` by the range of `powMonoidHom 2`,
-following `XSubT.lean`; the source uses a local abbreviation `Units.modPow` for the same group,
-which is not a Mathlib declaration and which TauCeti deliberately does not carry, so that the
-repository has a single spelling of square classes. Accordingly `localRes` is built from
-`QuotientGroup.map` rather than from the source's `Units.modPow.map`.
+Square classes are spelled {name}`WeierstrassCurve.Affine.M` of $`W`, the quotient of the unit
+group of {name}`WeierstrassCurve.Affine.A` of $`W` by the range of
+$`\operatorname{powMonoidHom}(2)`, following
+{module}`TauCeti.AlgebraicGeometry.EllipticCurve.MordellWeil.XSubT`; the source uses a local
+abbreviation (there called modPow) for the same group, which is not a Mathlib declaration and which
+TauCeti deliberately does not carry, so that the repository has a single spelling of square classes.
+Accordingly {forward (full := WeierstrassCurve.Affine.localRes)}`localRes` is built from
+{name}`QuotientGroup.map` rather than from the source's map on such quotients.
 
-The base change of points is `WeierstrassCurve.Affine.pointMap`, from
-`TauCeti/AlgebraicGeometry/EllipticCurve/Affine/BaseChange.lean`.
+The base change of points is {name}`WeierstrassCurve.Affine.pointMap`, from
+{module}`TauCeti.AlgebraicGeometry.EllipticCurve.Affine.BaseChange`.
 
 ## Provenance
 
-Adapted, with the author's proofs, from Michael Stoll's `EllipticCurves` project
-(`github.com/MichaelStollBayreuth/EllipticCurves`, Apache-2.0, revision `66889eada51a`),
-`EllipticCurves/SelmerGroup.lean` lines 85-323 — that file's `BaseChange` section: lines 85-295
-give the base change up to the local condition and its compatibility with `μ`, and lines 296-323
-give the isomorphism-invariance block — `range_μ_of_bijective_algebraMap` and
-`card_range_μ_of_bijective_algebraMap` upstream, renamed here for the weaker hypothesis — plus the
-étale-algebra bijectivity at line 168.
+Adapted, with the author's proofs, from Michael Stoll's EllipticCurves project
+([github.com/MichaelStollBayreuth/EllipticCurves][EllipticCurves], Apache-2.0, revision
+[66889eada51a][EllipticCurves-66889ea]), [EllipticCurves/SelmerGroup.lean][SelmerGroup] lines 85-323
+— that file's BaseChange section: lines 85-295 give the base change up to the local condition and
+its compatibility with $`\mu`, and lines 296-323 give the isomorphism-invariance block — the
+upstream counterpart of {forward}`WeierstrassCurve.Affine.range_μ_of_surjective_algebraMap` and
+[card\_range\_μ\_of\_bijective\_algebraMap][SelmerGroup-316] upstream, renamed here for the
+weaker hypothesis — plus the étale-algebra bijectivity at line 168.
 
-The square-class isomorphism statement `localRes_bijective_of_bijective_algebraMap` follows from
-`QuotientGroup.congrRangePowMonoidHom` applied to the induced equivalence of unit groups.
-`baseChange_discr_f` is the source's lemma of that name at its later revision `3bfe124`.
-`nonsingular_baseChange_of_aeval_eq_zero` is not from the source: it is
-`WeierstrassCurve.Affine.nonsingular_of_eval_f_eq_zero` after base change.
+The square-class isomorphism statement
+{forward (full := WeierstrassCurve.Affine.localRes_bijective_of_bijective_algebraMap)}`localRes_bijective_of_bijective_algebraMap`
+follows from {name}`QuotientGroup.congrRangePowMonoidHom` applied to the induced equivalence of unit
+groups. {forward (full := WeierstrassCurve.Affine.baseChange_discr_f)}`baseChange_discr_f` is the
+source's lemma of that name at its later revision [3bfe124][EllipticCurves-3bfe124].
+{forward (full := WeierstrassCurve.Affine.nonsingular_baseChange_of_aeval_eq_zero)}`nonsingular_baseChange_of_aeval_eq_zero`
+is not from the source: it is {name}`WeierstrassCurve.Affine.nonsingular_of_eval_f_eq_zero` after
+base change.
+
+[EllipticCurves]: https://github.com/MichaelStollBayreuth/EllipticCurves
+[EllipticCurves-66889ea]: https://github.com/MichaelStollBayreuth/EllipticCurves/tree/66889eada51a74c2f5dfb7fb5909b0b5a0a2d96e
+[SelmerGroup]: https://github.com/MichaelStollBayreuth/EllipticCurves/blob/66889eada51a74c2f5dfb7fb5909b0b5a0a2d96e/EllipticCurves/SelmerGroup.lean
+[SelmerGroup-316]: https://github.com/MichaelStollBayreuth/EllipticCurves/blob/66889eada51a74c2f5dfb7fb5909b0b5a0a2d96e/EllipticCurves/SelmerGroup.lean#L316
+[EllipticCurves-3bfe124]: https://github.com/MichaelStollBayreuth/EllipticCurves/tree/3bfe12446d7b2f5ac5c4ca138c932620fe24331c
 -/
 
 public section
@@ -133,22 +157,23 @@ lemma baseChange_fCofactor (x : R) :
 lemma baseChange_f : (W⁄S).toAffine.f = W.f.map (algebraMap R S) :=
   W.map_f (algebraMap R S)
 
-/-- The discriminant of the cubic `f` commutes with base change. -/
+/-- The discriminant of the cubic {name}`f` commutes with base change. -/
 lemma baseChange_discr_f : (W⁄S).toAffine.f.discr = algebraMap R S W.f.discr := by
   nontriviality S
   let := (algebraMap R S).domain_nontrivial
   simp [discr_f, toAffine, map_ofNat]
 
 variable {S} in
-/-- A root `x` of the cubic `f` in a nontrivial `R`-algebra `S` gives the nonsingular point
-`(x, 0)` of the base-changed curve `W⁄S`. -/
+/-- A root {lean}`x` of the cubic {name}`f` in a nontrivial {lean}`R`-algebra {lean}`S` gives the
+nonsingular point $`(x, 0)` of the base-changed curve {lean}`W⁄S`. -/
 lemma nonsingular_baseChange_of_aeval_eq_zero [Nontrivial S] [W.IsElliptic] [W.IsCharNeTwoNF]
     {x : S} (hx : aeval x W.f = 0) : (W⁄S).toAffine.Nonsingular x 0 :=
   (W⁄S).toAffine.nonsingular_of_eval_f_eq_zero <| by
     rw [W.baseChange_f, eval_map_algebraMap, hx]
 
-/-- The base-change homomorphism `R[X]⧸⟨f⟩ →+* S[X]⧸⟨f⟩` of cubic quotient algebras, as an
-instance of `AdjoinRoot.map`. In the elliptic characteristic-≠-2 setting these algebras are étale.
+/-- The base-change ring homomorphism $`R[X]/\langle f \rangle \to S[X]/\langle f \rangle` of cubic
+quotient algebras, as an instance of {name}`AdjoinRoot.map`. In the elliptic characteristic-≠-2
+setting these algebras are étale.
 -/
 noncomputable def mapA : W.A →+* (W⁄S).toAffine.A :=
   AdjoinRoot.map (algebraMap R S) W.f (W⁄S).toAffine.f (W.baseChange_f S).dvd
@@ -177,7 +202,7 @@ lemma localRes_mk (u : W.Aˣ) :
     W.localRes S (QuotientGroup.mk u) = QuotientGroup.mk (Units.map (W.mapA S).toMonoidHom u) :=
   QuotientGroup.map_mk _ _ _ _ u
 
-/-- The base-change map on square classes, on the class of a unit given as `IsUnit a`. -/
+/-- The base-change map on square classes, on the class of a unit given as {lean}`IsUnit a`. -/
 -- Deliberately NOT `@[simp]`: the left-hand side is not in simp-normal form, because
 -- `localRes_mk` rewrites `W.localRes S ↑ha.unit` first, so the attribute could never fire —
 -- use it for explicit rewriting at the `localRes_μX` call sites below.
@@ -211,9 +236,9 @@ variable (L : Type*) [Field L] [Algebra K L]
 variable [W.IsElliptic] [W.IsCharNeTwoNF]
 
 open scoped Classical in
-/-- The local `2`-descent condition at the extension field `L` of `K` (in the applications,
-`L` is a completion of `K`): the subgroup of square classes in the étale algebra of `W`
-whose image over `L` comes from an `L`-point of the curve. -/
+/-- The local $`2`-descent condition at the extension field {lean}`L` of {lean}`K` (in the
+applications, {lean}`L` is a completion of {lean}`K`): the subgroup of square classes in the étale
+algebra of {lean}`W` whose image over {lean}`L` comes from an {lean}`L`-point of the curve. -/
 noncomputable def localCondition : Subgroup W.M :=
   ((μ (W := (W⁄L).toAffine)).range).comap (W.localRes L)
 
@@ -224,9 +249,9 @@ lemma mem_localCondition_iff {m : W.M} :
   Subgroup.mem_comap
 
 open scoped Classical in
-/-- The local restriction map is compatible with the `x - T` maps: the square class of
-`x - T` restricts to that of `σ(x) - T`, and likewise for the modified class at a
-`2`-torsion `x`-coordinate. -/
+/-- The local restriction map is compatible with the $`x - T` maps: the square class of
+$`x - T` restricts to that of $`\sigma(x) - T`, and likewise for the modified class at a
+$`2`-torsion {lean}`x`-coordinate. -/
 theorem localRes_μX (x : K) :
     W.localRes L (W.μX x) = μX (W := (W⁄L).toAffine) (algebraMap K L x) := by
   rcases eq_or_ne (W.f.eval x) 0 with hx | hx
@@ -249,7 +274,7 @@ theorem localRes_μX (x : K) :
 
 open scoped Classical in
 /-- Naturality of the descent map under base change: restricting square classes after the
-global `μ` is applying the local `μ` after the base change of points. -/
+global {name}`μ` is applying the local {name}`μ` after the base change of points. -/
 theorem localRes_comp_μ : (W.localRes L).comp (μ (W := W)) =
       (μ (W := (W⁄L).toAffine)).comp (AddMonoidHom.toMultiplicative (W.pointMap L)) := by
   refine MonoidHom.ext fun P' ↦ ?_
@@ -264,8 +289,8 @@ theorem localRes_comp_μ : (W.localRes L).comp (μ (W := W)) =
       rw [μ₀_some, W.pointMap_some L hP, μ₀_some (W := (W⁄L).toAffine), W.localRes_μX L x]
 
 open scoped Classical in
-/-- The image of the global descent map `μ` satisfies the local condition at every extension
-field: this is formal from the naturality `localRes_comp_μ`. -/
+/-- The image of the global descent map {name}`μ` satisfies the local condition at every extension
+field: this is formal from the naturality {name}`localRes_comp_μ`. -/
 theorem range_μ_le_localCondition : (μ (W := W)).range ≤ W.localCondition L := by
   rw [localCondition, ← Subgroup.map_le_iff_le_comap, MonoidHom.map_range, localRes_comp_μ]
   rintro _ ⟨P, rfl⟩
@@ -274,16 +299,16 @@ theorem range_μ_le_localCondition : (μ (W := W)).range ≤ W.localCondition L 
 /-!
 ### Base change along an isomorphism
 
-If `L/K` is an isomorphism rather than a proper extension, nothing is lost: the étale algebras
-are isomorphic, so the descent map has the same image over `L` as over `K`. This is what lets a
-count established over a concrete field — `ℝ`, say — be transported to a completion that is
+If $`L/K` is an isomorphism rather than a proper extension, nothing is lost: the étale algebras are
+isomorphic, so the descent map has the same image over $`L` as over $`K`. This is what lets a count
+established over a concrete field — $`\mathbb{R}`, say — be transported to a completion that is
 merely isomorphic to it.
 -/
 
 open scoped Classical in
-/-- Along an isomorphism, the descent image over `L` is the image of the descent image over `K`
-under the local restriction of square classes. Formal from the naturality `localRes_comp_μ`,
-once base change of points is seen to be surjective. -/
+/-- Along an isomorphism, the descent image over {lean}`L` is the image of the descent image over
+{lean}`K` under the local restriction of square classes. Formal from the naturality
+{name}`localRes_comp_μ`, once base change of points is seen to be surjective. -/
 lemma range_μ_of_surjective_algebraMap (h : Function.Surjective (algebraMap K L)) :
     (μ (W := (W⁄L).toAffine)).range = Subgroup.map (W.localRes L) (μ (W := W)).range := by
   have hpm : Function.Surjective (W.pointMap L) := by
@@ -299,9 +324,9 @@ lemma range_μ_of_surjective_algebraMap (h : Function.Surjective (algebraMap K L
     MonoidHom.range_eq_top.mpr hsurj, ← MonoidHom.range_eq_map]
 
 open scoped Classical in
-/-- **Base change along an isomorphism preserves the size of the descent image.** This is the
-transport step: a count of `#(im μ)` established over one field carries to any field isomorphic
-to it. -/
+/-- *Base change along an isomorphism preserves the size of the descent image.* This is the
+transport step: a count of $`\#(\operatorname{im} \mu)` established over one field carries to any
+field isomorphic to it. -/
 theorem card_range_μ_of_surjective_algebraMap (h : Function.Surjective (algebraMap K L)) :
     Nat.card (μ (W := (W⁄L).toAffine)).range = Nat.card (μ (W := W)).range := by
   rw [W.range_μ_of_surjective_algebraMap L h]

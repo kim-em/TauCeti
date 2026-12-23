@@ -7,70 +7,97 @@ module
 
 public import TauCeti.AlgebraicGeometry.EllipticCurve.Scheme.Geom.Basic
 public import TauCeti.CategoryTheory.Limits.Shapes.Pullback.Section
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Base change of elliptic curves over a scheme
 
-Let `E` be an elliptic curve over a scheme `S`, in the sense of `EllipticCurveGeom`, and
-`f : T ⟶ S` a morphism of schemes. The base change `E.baseChange f` is the elliptic curve over `T`
-whose total space is the pullback of the structure morphism of `E` along `f`, with the second
-projection as structure morphism and the section induced by `f ≫ E.zero` as zero section.
+Let $`E` be an elliptic curve over a scheme $`S`, in the sense of
+{forward_lean (ns := TauCeti.AlgebraicGeometry.EllipticCurveGeom)}`EllipticCurveGeom`, and
+$`f : T \longrightarrow S` a morphism of schemes. The base change
+{forward (full := TauCeti.AlgebraicGeometry.EllipticCurveGeom.baseChange)}`EllipticCurveGeom.baseChange`
+of $`E` along $`f` is the elliptic curve over $`T` whose total space is the pullback of the
+structure morphism of $`E` along $`f`, with the second projection as structure morphism and the
+section induced by $`f` composed with
+{name (full := TauCeti.AlgebraicGeometry.EllipticCurveGeom.zero)}`zero` of $`E` as zero section.
 Smoothness of relative dimension one, properness and the local-model condition
-`IsLocallyWeierstrass` for a morphism with a section are stable under base change.
+{forward_lean (ns := TauCeti.AlgebraicGeometry.EllipticCurveGeom)}`IsLocallyWeierstrass` for a
+morphism with a section are stable under base change.
 
 ## Main definitions
 
-* `TauCeti.AlgebraicGeometry.EllipticCurveGeom.baseChange E f`: the base change of an elliptic
-  curve `E` over `S` along `f : T ⟶ S`.
-* `TauCeti.AlgebraicGeometry.EllipticCurveGeom.baseChangeIso E f`: the identification of the total
-  space of `E.baseChange f` with the pullback of `E.structureMap` along `f`, compatible with the
-  structure morphisms (`baseChangeIso_hom_snd`) and the zero sections (`zero_baseChangeIso_hom`).
-* `TauCeti.AlgebraicGeometry.EllipticCurveGeom.baseChangeMap E k hk`: the canonical morphism
-  between base changes induced by a morphism `k` of bases over `S`.
-* `TauCeti.AlgebraicGeometry.EllipticCurveGeom.baseChangeLift hg₁ hg₂ hh`: for a base change square
-  `hg₁` of `E` along `u : T₁ ⟶ S`, a morphism from an elliptic curve `E₂` to `E` over `v : T₂ ⟶ S`
-  and `h : T₂ ⟶ T₁` with `h ≫ u = v`, the induced morphism `E₂ ⟶ E₁` over `h`; it is a base change
-  square when `g₂` also exhibits a base change (`isPullback_baseChangeLift`), and preserves zero
-  sections when both `g₁` and `g₂` preserve them (`zero_baseChangeLift`).
-* `TauCeti.AlgebraicGeometry.PointedWeierstrassChart.carrierMap hg hh` and
-  `TauCeti.AlgebraicGeometry.PointedWeierstrassChart.modelMap hg hh`: for a base change square
-  `hg` of a morphism with a section, and charts `k` and `c` of its two sides whose bases are related
-  by a morphism over the base change, the induced morphism between the restrictions to the chart
-  bases, and the same morphism between the projective models of their equations.
+* {forward_lean}`TauCeti.AlgebraicGeometry.EllipticCurveGeom.baseChange E f`: the base change of an
+  elliptic curve $`E` over $`S` along $`f : T \longrightarrow S`.
+* {forward_lean}`TauCeti.AlgebraicGeometry.EllipticCurveGeom.baseChangeIso E f`: the identification
+  of the total space of
+  {forward_lean (ns := TauCeti.AlgebraicGeometry.EllipticCurveGeom)}`baseChange E f` with the
+  pullback of {forward_lean (ns := TauCeti.AlgebraicGeometry.EllipticCurveGeom)}`structureMap E`
+  along $`f`, compatible with the structure morphisms
+  ({forward (full := TauCeti.AlgebraicGeometry.EllipticCurveGeom.baseChangeIso_hom_snd)}`baseChangeIso_hom_snd`)
+  and the zero sections
+  ({forward (full := TauCeti.AlgebraicGeometry.EllipticCurveGeom.zero_baseChangeIso_hom)}`zero_baseChangeIso_hom`).
+* {forward}`TauCeti.AlgebraicGeometry.EllipticCurveGeom.baseChangeMap` applied to $`E`, $`k` and
+  $`hk`: the canonical morphism between base changes induced by a morphism $`k` of bases over $`S`.
+* {forward}`TauCeti.AlgebraicGeometry.EllipticCurveGeom.baseChangeLift` applied to $`hg₁`, $`hg₂`
+  and $`hh`: for a base change square $`hg_1` of $`E` along $`u : T_1 \longrightarrow S`, a morphism
+  from an elliptic curve $`E_2` to $`E` over $`v : T_2 \longrightarrow S` and
+  $`h : T_2 \longrightarrow T_1` with $`h \gg u = v`, the induced morphism
+  $`E_2 \longrightarrow E_1` over $`h`; it is a base change square when $`g_2` also exhibits a base
+  change
+  ({forward (full := TauCeti.AlgebraicGeometry.EllipticCurveGeom.isPullback_baseChangeLift)}`isPullback_baseChangeLift`),
+  and preserves zero sections when both $`g_1` and $`g_2` preserve them
+  ({forward (full := TauCeti.AlgebraicGeometry.EllipticCurveGeom.zero_baseChangeLift)}`zero_baseChangeLift`).
+* {forward}`TauCeti.AlgebraicGeometry.PointedWeierstrassChart.carrierMap` and
+  {forward}`TauCeti.AlgebraicGeometry.PointedWeierstrassChart.modelMap`, each applied to $`hg` and
+  $`hh`: for a base change square $`hg`
+  of a morphism with a section, and charts $`k` and $`c` of its two sides whose bases are related by
+  a morphism over the base change, the induced morphism between the restrictions to the chart bases,
+  and the same morphism between the projective models of their equations.
 
 ## Main results
 
-* `TauCeti.AlgebraicGeometry.IsLocallyWeierstrass.baseChange`: the local-model condition for a
-  morphism with a section is stable under base change.
-* `TauCeti.AlgebraicGeometry.EllipticCurveGeom.isPullback_baseChange`: the base change of `E` along
-  `f` is a pullback of the structure morphism of `E` along `f`.
-* `TauCeti.AlgebraicGeometry.EllipticCurveGeom.baseChangeMap_id` and
-  `TauCeti.AlgebraicGeometry.EllipticCurveGeom.baseChangeMap_comp`: the canonical morphisms between
-  base changes preserve identities and composition.
-* `TauCeti.AlgebraicGeometry.EllipticCurveGeom.isPullback_baseChangeMap`: the canonical morphism
-  between base changes forms a pullback square with the structure morphisms.
-* `TauCeti.AlgebraicGeometry.PointedWeierstrassChart.isPullback_modelMap` and
-  `TauCeti.AlgebraicGeometry.PointedWeierstrassChart.projModelZero_modelMap`: the morphism
-  `modelMap hg hh` is a base change square of projective models carrying the zero section to the
-  zero section. Statements about the projective models of Weierstrass equations which are
-  compatible with such squares therefore pass to elliptic curves along base change squares.
-* `TauCeti.AlgebraicGeometry.PointedWeierstrassChart.modelPoint_modelMap_of_comp_eq`: if an
-  endomorphism of `X` over `S` fixes a section, the induced endomorphism of the projective model of
-  a chart fixes its model point.
-* `TauCeti.AlgebraicGeometry.EllipticCurveGeom.exists_chart_comp_baseMap`: for elliptic curves over
-  `S` and `S'` and a morphism `f : S' ⟶ S`, the charts of the curve over `S'` whose bases map over
-  `f` into bases of charts of the curve over `S` cover `S'`.
+* {forward}`TauCeti.AlgebraicGeometry.IsLocallyWeierstrass.baseChange`: the local-model condition
+  for a morphism with a section is stable under base change.
+* {forward}`TauCeti.AlgebraicGeometry.EllipticCurveGeom.isPullback_baseChange`: the base change of
+  $`E` along $`f` is a pullback of the structure morphism of $`E` along $`f`.
+* {forward}`TauCeti.AlgebraicGeometry.EllipticCurveGeom.baseChangeMap_id` and
+  {forward}`TauCeti.AlgebraicGeometry.EllipticCurveGeom.baseChangeMap_comp`: the canonical morphisms
+  between base changes preserve identities and composition.
+* {forward}`TauCeti.AlgebraicGeometry.EllipticCurveGeom.isPullback_baseChangeMap`: the canonical
+  morphism between base changes forms a pullback square with the structure morphisms.
+* {forward}`TauCeti.AlgebraicGeometry.PointedWeierstrassChart.isPullback_modelMap` and
+  {forward}`TauCeti.AlgebraicGeometry.PointedWeierstrassChart.projModelZero_modelMap`: the morphism
+  {forward (full := TauCeti.AlgebraicGeometry.PointedWeierstrassChart.modelMap)}`modelMap` applied
+  to $`hg` and $`hh` is a base change square of projective models carrying the zero section to the
+  zero section. Statements about the projective models of Weierstrass equations which are compatible
+  with such squares therefore pass to elliptic curves along base change squares.
+* {forward}`TauCeti.AlgebraicGeometry.PointedWeierstrassChart.modelPoint_modelMap_of_comp_eq`: if an
+  endomorphism of $`X` over $`S` fixes a section, the induced endomorphism of the projective model
+  of a chart fixes its model point.
+* {forward}`TauCeti.AlgebraicGeometry.EllipticCurveGeom.exists_chart_comp_baseMap`: for elliptic
+  curves over $`S` and $`S'` and a morphism $`f : S' \longrightarrow S`, the charts of the curve
+  over $`S'` whose bases map over $`f` into bases of charts of the curve over $`S` cover $`S'`.
 
 ## Provenance
 
-Adapted from AINTLIB (`github.com/CBirkbeck/AINTLIB`, Apache-2.0) at commit
-`c3415f32a313e19ace43e05479aeaa0d56ca287a`. `IsLocallyWeierstrass.baseChange` is
-`ModularCurves.LocallyWeierstrass.baseChange` in
-`projects/ModularCurves/ModularCurves/EllipticCurve/Basic.lean`; the fields of
-`EllipticCurveGeom.baseChange` are those of `ModularCurves.EllipticCurve.baseChange` in
-`projects/ModularCurves/ModularCurves/EllipticCurve/GroupLaw.lean`, without the group structure.
-AINTLIB's Weierstrass model over `V` extends coefficients along an `Algebra` instance built from
-`g.appLE U V _`; here it is `W.map (g.appLE U V _).hom`.
+Adapted from AINTLIB ([github.com/CBirkbeck/AINTLIB][AINTLIB], Apache-2.0) at commit
+[c3415f32a313e19ace43e05479aeaa0d56ca287a][AINTLIB-c3415f3].
+{forward (full := TauCeti.AlgebraicGeometry.IsLocallyWeierstrass.baseChange)}`IsLocallyWeierstrass.baseChange`
+is AINTLIB's lemma ModularCurves.LocallyWeierstrass.baseChange in
+[projects/ModularCurves/ModularCurves/EllipticCurve/Basic.lean][Basic]; the fields of
+{forward (full := TauCeti.AlgebraicGeometry.EllipticCurveGeom.baseChange)}`EllipticCurveGeom.baseChange`
+are those of AINTLIB's definition ModularCurves.EllipticCurve.baseChange in
+[projects/ModularCurves/ModularCurves/EllipticCurve/GroupLaw.lean][GroupLaw], without the group
+structure. AINTLIB's Weierstrass model over $`V` extends coefficients along an {name}`Algebra`
+instance built from {forward_lean (ns := AlgebraicGeometry)}`Scheme.Hom.appLE g U V _`; here it is
+{forward_lean (ns := AlgebraicGeometry)}`WeierstrassCurve.map (R := (S : Scheme).presheaf.obj (.op U)) W (Scheme.Hom.appLE (g : T ⟶ S) U V _).hom`.
+
+[AINTLIB]: https://github.com/CBirkbeck/AINTLIB
+[AINTLIB-c3415f3]: https://github.com/CBirkbeck/AINTLIB/tree/c3415f32a313e19ace43e05479aeaa0d56ca287a
+[Basic]: https://github.com/CBirkbeck/AINTLIB/blob/c3415f32a313e19ace43e05479aeaa0d56ca287a/projects/ModularCurves/ModularCurves/EllipticCurve/Basic.lean
+[GroupLaw]: https://github.com/CBirkbeck/AINTLIB/blob/c3415f32a313e19ace43e05479aeaa0d56ca287a/projects/ModularCurves/ModularCurves/EllipticCurve/GroupLaw.lean
 -/
 
 public section
@@ -118,9 +145,10 @@ private theorem exists_iso_projModel_map_appLE (hzero : zero ≫ π = 𝟙 S) (g
     simp [W.projModelZero_projModelBaseChange_assoc, ← hz,
       IsAffineOpen.SpecMap_appLE_fromSpec_assoc g hU hV, CommRingCat.of_carrier]
 
-/-- **The local-model condition is stable under base change**: if a morphism `π : X ⟶ S` with
-the section `zero` satisfies `IsLocallyWeierstrass`, then so does its base change
-`pullback.snd π g` along any `g : T ⟶ S`, with the section induced by `g ≫ zero`. -/
+/-- *The local-model condition is stable under base change*: if a morphism
+$`\pi : X \longrightarrow S` with the section {lean}`zero` satisfies {name}`IsLocallyWeierstrass`,
+then so does its base change {lean}`pullback.snd π g` along any $`g : T \longrightarrow S`, with the
+section induced by {lean}`g ≫ zero`. -/
 theorem IsLocallyWeierstrass.baseChange {hzero : zero ≫ π = 𝟙 S}
     (h : IsLocallyWeierstrass π zero hzero) (g : T ⟶ S) :
     IsLocallyWeierstrass (pullback.snd π g) (pullbackSection π g (g ≫ zero) (by simp [hzero]))
@@ -139,38 +167,41 @@ namespace EllipticCurveGeom
 
 variable {S T : Scheme.{u}} (E : EllipticCurveGeom S) (f : T ⟶ S)
 
-/-- The **base change** of an elliptic curve `E` over `S` along a morphism `f : T ⟶ S`: the
-total space is the pullback of `E.structureMap` along `f`, the structure morphism is the second
-projection, and the zero section is the section induced by `f ≫ E.zero` (see `baseChangeIso`). -/
+/-- The *base change* of an elliptic curve {lean}`E` over {lean}`S` along a morphism
+$`f : T \longrightarrow S`: the total space is the pullback of {lean}`E.structureMap` along
+{lean}`f`, the structure morphism is the second projection, and the zero section is the section
+induced by {lean}`f ≫ E.zero` (see {forward}`baseChangeIso`). -/
 noncomputable def baseChange : EllipticCurveGeom T where
   carrier := pullback E.structureMap f
   structureMap := pullback.snd E.structureMap f
   zero := pullbackSection E.structureMap f (f ≫ E.zero) (by simp)
   localModel := (nonempty_pointedWeierstrassAtlas_iff _).mpr (E.isLocallyWeierstrass.baseChange f)
 
-/-- The isomorphism identifying the total space of `E.baseChange f` with the pullback of
-`E.structureMap` along `f`. Under it, the structure morphism of `E.baseChange f` is the second
-projection (`baseChangeIso_hom_snd`) and its zero section is the section induced by `f ≫ E.zero`
-(`zero_baseChangeIso_hom`). -/
+/-- The isomorphism identifying the total space of {lean}`E.baseChange f` with the pullback of
+{lean}`E.structureMap` along {lean}`f`. Under it, the structure morphism of {lean}`E.baseChange f`
+is the second projection ({forward}`baseChangeIso_hom_snd`) and its zero section is the section
+induced by {lean}`f ≫ E.zero` ({forward}`zero_baseChangeIso_hom`). -/
 noncomputable def baseChangeIso : (E.baseChange f).carrier ≅ pullback E.structureMap f :=
   Iso.refl _
 
-/-- Under `baseChangeIso`, the structure morphism of `E.baseChange f` is the second projection. -/
+/-- Under {name}`baseChangeIso`, the structure morphism of {lean}`E.baseChange f` is the second
+projection. -/
 @[reassoc (attr := simp)]
 theorem baseChangeIso_hom_snd : (E.baseChangeIso f).hom ≫ pullback.snd E.structureMap f =
     (E.baseChange f).structureMap := by
   simp [baseChangeIso, baseChange]
 
-/-- Under `baseChangeIso`, the zero section of `E.baseChange f` is the section of the pullback
-induced by `f ≫ E.zero`. -/
+/-- Under {name}`baseChangeIso`, the zero section of {lean}`E.baseChange f` is the section of the
+pullback induced by {lean}`f ≫ E.zero`. -/
 @[reassoc (attr := simp)]
 theorem zero_baseChangeIso_hom : (E.baseChange f).zero ≫ (E.baseChangeIso f).hom =
     pullbackSection E.structureMap f (f ≫ E.zero) (by simp) := by
   simp [baseChangeIso, baseChange]
 
-/-- The base change `E.baseChange f` is a pullback of the structure morphism of `E` along `f`: the
-square formed by the projection `(E.baseChangeIso f).hom ≫ pullback.fst _ _` to `E`, the two
-structure morphisms and `f` is a pullback square. -/
+/-- The base change {lean}`E.baseChange f` is a pullback of the structure morphism of {lean}`E`
+along {lean}`f`: the square formed by the projection
+{lean}`(E.baseChangeIso f).hom ≫ pullback.fst _ _` to {lean}`E`, the two structure morphisms and
+{lean}`f` is a pullback square. -/
 theorem isPullback_baseChange :
     IsPullback ((E.baseChangeIso f).hom ≫ pullback.fst E.structureMap f)
       (E.baseChange f).structureMap E.structureMap f :=
@@ -179,15 +210,16 @@ theorem isPullback_baseChange :
 
 variable {T' T'' : Scheme.{u}} {f : T ⟶ S} {f' : T' ⟶ S} {f'' : T'' ⟶ S}
 
-/-- The canonical morphism between base changes of `E` induced by a morphism `k : T' ⟶ T`
-over `S`. On the pullback models it is the identity on `E.carrier` and `k` on the bases. -/
+/-- The canonical morphism between base changes of {lean}`E` induced by a morphism
+$`k : T' \longrightarrow T` over {lean}`S`. On the pullback models it is the identity on
+{lean}`E.carrier` and {lean}`k` on the bases. -/
 noncomputable def baseChangeMap (k : T' ⟶ T) (hk : k ≫ f = f') :
     (E.baseChange f').carrier ⟶ (E.baseChange f).carrier :=
   (E.baseChangeIso f').hom ≫ pullback.mapSnd E.structureMap f f' k hk ≫
     (E.baseChangeIso f).inv
 
-/-- On the pullback models, `baseChangeMap` is `pullback.mapSnd`: it is the identity on the
-elliptic curve and the given morphism on the bases. -/
+/-- On the pullback models, {name}`baseChangeMap` is {name}`pullback.mapSnd`: it is the identity on
+the elliptic curve and the given morphism on the bases. -/
 @[reassoc (attr := simp)]
 theorem baseChangeMap_baseChangeIso_hom (k : T' ⟶ T) (hk : k ≫ f = f') :
     E.baseChangeMap k hk ≫ (E.baseChangeIso f).hom =
@@ -227,8 +259,8 @@ theorem baseChangeMap_comp (k : T' ⟶ T) (hk : k ≫ f = f') (l : T'' ⟶ T')
       E.baseChangeMap (l ≫ k) (by rw [Category.assoc, hk, hl]) := by
   simp [baseChangeMap]
 
-/-- The canonical morphism between base changes of `E` along `k : T' ⟶ T` forms a pullback square
-with the two structure morphisms and `k`. -/
+/-- The canonical morphism between base changes of {lean}`E` along $`k : T' \longrightarrow T` forms
+a pullback square with the two structure morphisms and {lean}`k`. -/
 theorem isPullback_baseChangeMap (k : T' ⟶ T) (hk : k ≫ f = f') :
     IsPullback (E.baseChangeMap k hk) (E.baseChange f').structureMap
       (E.baseChange f).structureMap k := by
@@ -243,38 +275,41 @@ variable {E} {T₁ T₂ : Scheme.{u}} {E₁ : EllipticCurveGeom T₁} {E₂ : El
   {g₁ : E₁.carrier ⟶ E.carrier} {u : T₁ ⟶ S} (hg₁ : IsPullback g₁ E₁.structureMap E.structureMap u)
   {g₂ : E₂.carrier ⟶ E.carrier} {v : T₂ ⟶ S} {h : T₂ ⟶ T₁}
 
-/-- Let `g₁ : E₁ ⟶ E` exhibit the elliptic curve `E₁` over `T₁` as a base change of `E` along
-`u : T₁ ⟶ S`, and let `g₂ : E₂ ⟶ E` be a morphism from an elliptic curve `E₂` over `T₂` lying
-over `v : T₂ ⟶ S`. Given `h : T₂ ⟶ T₁` with `h ≫ u = v`, this is the induced morphism `E₂ ⟶ E₁`
-lying over `h`, compatibly with `g₁` and `g₂`. When `g₂` is also a base change square, so is this
-morphism (`isPullback_baseChangeLift`), and it preserves zero sections when `g₁` and `g₂` do
-(`zero_baseChangeLift`). -/
+/-- Let $`g_1 : E_1 \longrightarrow E` exhibit the elliptic curve {lean}`E₁` over {lean}`T₁` as a
+base change of {lean}`E` along $`u : T_1 \longrightarrow S`, and let $`g_2 : E_2 \longrightarrow E`
+be a morphism from an elliptic curve {lean}`E₂` over {lean}`T₂` lying over
+$`v : T_2 \longrightarrow S`. Given $`h : T_2 \longrightarrow T_1` with $`h \gg u = v`, this is the
+induced morphism $`E_2 \longrightarrow E_1` lying over {lean}`h`, compatibly with {lean}`g₁` and
+{lean}`g₂`. When {lean}`g₂` is also a base change square, so is this morphism
+({forward}`isPullback_baseChangeLift`), and it preserves zero sections when {lean}`g₁` and
+{lean}`g₂` do ({forward}`zero_baseChangeLift`). -/
 noncomputable def baseChangeLift (hg₂ : CommSq g₂ E₂.structureMap E.structureMap v)
     (hh : h ≫ u = v) : E₂.carrier ⟶ E₁.carrier :=
   hg₁.lift g₂ (E₂.structureMap ≫ h) (by rw [Category.assoc, hh, hg₂.w])
 
-/-- The morphism `baseChangeLift hg₁ hg₂ hh` is compatible with the morphisms `g₁` and `g₂` to
-`E`. -/
+/-- The morphism {lean}`baseChangeLift hg₁ hg₂ hh` is compatible with the morphisms {lean}`g₁` and
+{lean}`g₂` to {lean}`E`. -/
 @[reassoc (attr := simp)]
 theorem baseChangeLift_fst (hg₂ : CommSq g₂ E₂.structureMap E.structureMap v) (hh : h ≫ u = v) :
     baseChangeLift hg₁ hg₂ hh ≫ g₁ = g₂ :=
   IsPullback.lift_fst _ _ _ _
 
-/-- The morphism `baseChangeLift hg₁ hg₂ hh` lies over the morphism `h` of bases. -/
+/-- The morphism {lean}`baseChangeLift hg₁ hg₂ hh` lies over the morphism {lean}`h` of bases. -/
 @[reassoc (attr := simp)]
 theorem baseChangeLift_structureMap (hg₂ : CommSq g₂ E₂.structureMap E.structureMap v)
     (hh : h ≫ u = v) : baseChangeLift hg₁ hg₂ hh ≫ E₁.structureMap = E₂.structureMap ≫ h :=
   IsPullback.lift_snd _ _ _ _
 
-/-- If `g₂` exhibits `E₂` as a base change of `E`, then `baseChangeLift` exhibits `E₂` as the base
-change of `E₁` along `h`. -/
+/-- If {lean}`g₂` exhibits {lean}`E₂` as a base change of {lean}`E`, then {name}`baseChangeLift`
+exhibits {lean}`E₂` as the base change of {lean}`E₁` along {lean}`h`. -/
 theorem isPullback_baseChangeLift (hg₂ : IsPullback g₂ E₂.structureMap E.structureMap v)
     (hh : h ≫ u = v) :
     IsPullback (baseChangeLift hg₁ hg₂.toCommSq hh) E₂.structureMap E₁.structureMap h :=
   .of_right (by rw [baseChangeLift_fst, hh]; exact hg₂) (baseChangeLift_structureMap _ _ _) hg₁
 
-/-- If `g₁` and `g₂` carry the zero sections of `E₁` and `E₂` to that of `E`, then
-`baseChangeLift hg₁ hg₂ hh` carries the zero section of `E₂` to that of `E₁`. -/
+/-- If {lean}`g₁` and {lean}`g₂` carry the zero sections of {lean}`E₁` and {lean}`E₂` to that of
+{lean}`E`, then {lean}`baseChangeLift hg₁ hg₂ hh` carries the zero section of {lean}`E₂` to that of
+{lean}`E₁`. -/
 @[reassoc]
 theorem zero_baseChangeLift (hg₂ : CommSq g₂ E₂.structureMap E.structureMap v) (hh : h ≫ u = v)
     (h0₁ : E₁.zero ≫ g₁ = u ≫ E.zero) (h0₂ : E₂.zero ≫ g₂ = v ≫ E.zero) :
@@ -294,62 +329,67 @@ variable {S X S' X' : Scheme.{u}} {π : X ⟶ S} {zero : S ⟶ X} {π' : X' ⟶ 
   {k : PointedWeierstrassChart π' zero'} {c : PointedWeierstrassChart π zero} {h : k.base ⟶ c.base}
   (hh : h ≫ c.baseMap = k.baseMap ≫ f)
 
-/-- Let `g : X' ⟶ X` be the base change of `π : X ⟶ S` along `f : S' ⟶ S`, and let `k` and `c` be
-pointed Weierstrass charts of `π'` and `π` whose bases are related by `h : k.base ⟶ c.base` over
-`f`. This is the morphism from the restriction of `X'` to the base of `k` to the restriction of `X`
-to the base of `c` induced by `g`, lying over `h`. It generalizes `pullbackCarrierMap`, the case
-`f = 𝟙 S` and `g = 𝟙 X`. -/
+/-- Let $`g : X' \longrightarrow X` be the base change of $`\pi : X \longrightarrow S` along
+$`f : S' \longrightarrow S`, and let {lean}`k` and {lean}`c` be pointed Weierstrass charts of
+{lean}`π'` and {lean}`π` whose bases are related by {lean}`h : k.base ⟶ c.base` over {lean}`f`. This
+is the morphism from the restriction of {lean}`X'` to the base of {lean}`k` to the restriction of
+{lean}`X` to the base of {lean}`c` induced by {lean}`g`, lying over {lean}`h`. It generalizes
+{name}`pullbackCarrierMap`, the case $`f = \mathbb{1}_S` and $`g = \mathbb{1}_X`. -/
 noncomputable def carrierMap : k.pullbackCarrier ⟶ c.pullbackCarrier :=
   c.isPullback.lift (k.toTotal ≫ g) (k.toBase ≫ h) (by
     rw [Category.assoc, hg.w, reassoc_of% k.isPullback.w, Category.assoc, hh])
 
-/-- The morphism `carrierMap hg hh` lies over `g`. -/
+/-- The morphism {lean}`carrierMap hg hh` lies over {lean}`g`. -/
 @[reassoc (attr := simp)]
 theorem carrierMap_toTotal : carrierMap hg hh ≫ c.toTotal = k.toTotal ≫ g :=
   IsPullback.lift_fst _ _ _ _
 
-/-- The morphism `carrierMap hg hh` lies over the morphism `h` of bases. -/
+/-- The morphism {lean}`carrierMap hg hh` lies over the morphism {lean}`h` of bases. -/
 @[reassoc (attr := simp)]
 theorem carrierMap_toBase : carrierMap hg hh ≫ c.toBase = k.toBase ≫ h :=
   IsPullback.lift_snd _ _ _ _
 
-/-- The restriction of `X'` to the base of `k` is the base change along `h` of the restriction of
-`X` to the base of `c`, through `carrierMap hg hh`. -/
+/-- The restriction of {lean}`X'` to the base of {lean}`k` is the base change along {lean}`h` of the
+restriction of {lean}`X` to the base of {lean}`c`, through {lean}`carrierMap hg hh`. -/
 theorem isPullback_carrierMap : IsPullback (carrierMap hg hh) k.toBase c.toBase h :=
   .of_right (by rw [carrierMap_toTotal, hh]; exact k.isPullback.paste_horiz hg)
     (carrierMap_toBase hg hh) c.isPullback
 
-/-- If `g` carries the section `zero'` to `zero`, then `carrierMap hg hh` carries the section of
-`k` induced by `zero'` to the section of `c` induced by `zero`. -/
+/-- If {lean}`g` carries the section {lean}`zero'` to {lean}`zero`, then {lean}`carrierMap hg hh`
+carries the section of {lean}`k` induced by {lean}`zero'` to the section of {lean}`c` induced by
+{lean}`zero`. -/
 @[reassoc]
 theorem pulledZero_carrierMap (h0 : zero' ≫ g = f ≫ zero) :
     k.pulledZero ≫ carrierMap hg hh = h ≫ c.pulledZero :=
   c.isPullback.hom_ext (by simp [h0, reassoc_of% hh]) (by simp)
 
-/-- The morphism `carrierMap hg hh` between the restrictions of `X'` and `X` to the bases of `k`
-and `c`, read through the isomorphisms of these restrictions with the projective models of the
-equations of `k` and `c` (`modelIso_hom_modelMap`). It is a base change square of projective models
-(`isPullback_modelMap`) and, when `g` preserves the sections, carries the zero section to the zero
-section (`projModelZero_modelMap`). -/
+/-- The morphism {lean}`carrierMap hg hh` between the restrictions of {lean}`X'` and {lean}`X` to
+the bases of {lean}`k` and {lean}`c`, read through the isomorphisms of these restrictions with the
+projective models of the equations of {lean}`k` and {lean}`c` ({forward}`modelIso_hom_modelMap`). It
+is a base change square of projective models ({forward}`isPullback_modelMap`) and, when {lean}`g`
+preserves the sections, carries the zero section to the zero section
+({forward}`projModelZero_modelMap`). -/
 noncomputable def modelMap : k.equation.projModel ⟶ c.equation.projModel :=
   k.modelIso.inv ≫ carrierMap hg hh ≫ c.modelIso.hom
 
-/-- Through the isomorphisms with the projective models, `modelMap hg hh` is
-`carrierMap hg hh`. -/
+/-- Through the isomorphisms with the projective models, {lean}`modelMap hg hh` is
+{lean}`carrierMap hg hh`. -/
 @[reassoc]
 theorem modelIso_hom_modelMap :
     k.modelIso.hom ≫ modelMap hg hh = carrierMap hg hh ≫ c.modelIso.hom := by
   simp [modelMap]
 
-/-- The projective model of the equation of `k` is the base change of that of `c` along
-`Spec k.ring ≅ k.base ⟶ c.base ≅ Spec c.ring`, through `modelMap hg hh`. -/
+/-- The projective model of the equation of {lean}`k` is the base change of that of {lean}`c` along
+{lean}`Spec k.ring ≅ k.base`, then {lean}`k.base ⟶ c.base` and {lean}`c.base ≅ Spec c.ring`, through
+{lean}`modelMap hg hh`. -/
 theorem isPullback_modelMap : IsPullback (modelMap hg hh) k.equation.projModelOver
     c.equation.projModelOver (k.baseIso.inv ≫ h ≫ c.baseIso.hom) :=
   (isPullback_carrierMap hg hh).of_iso k.modelIso c.modelIso k.baseIso c.baseIso
     (by simp [modelMap]) k.modelIso_over.symm c.modelIso_over.symm (by simp)
 
-/-- If `g` carries the section `zero'` to `zero`, then `modelMap hg hh` carries the zero section of
-the projective model of the equation of `k` to that of `c`. -/
+/-- If {lean}`g` carries the section {lean}`zero'` to {lean}`zero`, then {lean}`modelMap hg hh`
+carries the zero section of the projective model of the equation of {lean}`k` to that of {lean}`c`.
+-/
 theorem projModelZero_modelMap (h0 : zero' ≫ g = f ≫ zero) :
     k.equation.projModelZero ≫ modelMap hg hh =
       (k.baseIso.inv ≫ h ≫ c.baseIso.hom) ≫ c.equation.projModelZero := by
@@ -357,8 +397,9 @@ theorem projModelZero_modelMap (h0 : zero' ≫ g = f ≫ zero) :
   simp [modelMap, pulledZero_carrierMap_assoc hg hh h0]
 
 variable (c) in
-/-- If an endomorphism `σ` of `X` over `S`, cartesian over the identity, fixes a section `P`, then
-the induced endomorphism of the projective model of the chart fixes the model point of `P`. -/
+/-- If an endomorphism {lean}`σ` of {lean}`X` over {lean}`S`, cartesian over the identity, fixes a
+section {lean}`P`, then the induced endomorphism of the projective model of the chart fixes the
+model point of {lean}`P`. -/
 theorem modelPoint_modelMap_of_comp_eq {P : S ⟶ X} (hP : P ≫ π = 𝟙 S) {σ : X ⟶ X}
     (hσ : IsPullback σ π π (𝟙 S)) (hσP : P ≫ σ = P) :
     c.modelPoint hP ≫ modelMap hσ (by simp : 𝟙 c.base ≫ c.baseMap = c.baseMap ≫ 𝟙 S) =
@@ -378,11 +419,11 @@ open PointedWeierstrassChart
 
 variable {S S' : Scheme.{u}}
 
-/-- **Charts compatible with a morphism of bases.** For elliptic curves `E` over `S` and `E'` over
-`S'` and a morphism `f : S' ⟶ S`, every point of `S'` lies in the base of a pointed Weierstrass
-chart `k` of `E'` whose base maps over `f` into the base of a pointed Weierstrass chart `c` of `E`.
-The chart `k` can be taken to be the restriction of any chart of `E'` around the point to an affine
-open. -/
+/-- *Charts compatible with a morphism of bases.* For elliptic curves {lean}`E` over {lean}`S` and
+{lean}`E'` over {lean}`S'` and a morphism $`f : S' \longrightarrow S`, every point of {lean}`S'`
+lies in the base of a pointed Weierstrass chart $`k` of {lean}`E'` whose base maps over {lean}`f`
+into the base of a pointed Weierstrass chart $`c` of {lean}`E`. The chart $`k` can be taken to be
+the restriction of any chart of {lean}`E'` around the point to an affine open. -/
 theorem exists_chart_comp_baseMap (E : EllipticCurveGeom S) (E' : EllipticCurveGeom S')
     (f : S' ⟶ S) (s : S') :
     ∃ (k : PointedWeierstrassChart E'.structureMap E'.zero)

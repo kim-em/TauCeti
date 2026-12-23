@@ -9,59 +9,67 @@ public import TauCeti.AlgebraicGeometry.EllipticCurve.NormalForms
 public import TauCeti.AlgebraicGeometry.EllipticCurve.QuadraticTwist.Basic
 public import TauCeti.AlgebraicGeometry.EllipticCurve.ShortWeierstrass
 public import TauCeti.FieldTheory.SquareClassGroup.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Quadratic twists of a short Weierstrass curve by square classes
 
-For `E : y² = x³ + Ax + B` and a unit `u`, the quadratic twist of `E` by `u` is the curve
-`uy² = x³ + Ax + B`, whose short model is `y² = x³ + u²Ax + u³B`, that is
-`shortCurve (u ^ 2 * A) (u ^ 3 * B)`. Replacing `u` by `us²` changes this model by the scaling
-`(x, y) ↦ (s²x, s³y)`, so its isomorphism class depends only on the square class of `u`. This
-file packages that observation as a map from the square-class group `Kˣ ⧸ (Kˣ)²` to the
-isomorphism classes of Weierstrass curves over `K`, compares the short model with the twists
-`WeierstrassCurve.quadraticTwistOf` and `WeierstrassCurve.quadraticTwist`, and computes the
-fibres of the map: in characteristic other than `2` and `3`, when `B ≠ 0` (so `j ≠ 1728`) it is
-injective; in characteristic other than `2`, when `B = 0` and `A ≠ 0`, the classes `t` and
-`t + [-1]` have the same image and no others do.
+For $`E : y^2 = x^3 + Ax + B` and a unit $`u`, the quadratic twist of $`E` by $`u` is the curve
+$`uy^2 = x^3 + Ax + B`, whose short model is $`y^2 = x^3 + u^2Ax + u^3B`, that is
+$`\operatorname{shortCurve}(u^2 \cdot A, u^3 \cdot B)`. Replacing $`u` by $`us^2` changes this model
+by the scaling $`(x, y) \mapsto (s^2x, s^3y)`, so its isomorphism class depends only on the square
+class of $`u`. This file packages that observation as a map from the square-class group
+$`K^x / (K^x)^2` to the isomorphism classes of Weierstrass curves over $`K`, compares the short
+model with the twists {name}`WeierstrassCurve.quadraticTwistOf` and
+{name}`WeierstrassCurve.quadraticTwist`, and computes the fibres of the map: in characteristic other
+than $`2` and $`3`, when $`B \ne 0` (so $`j \ne 1728`) it is injective; in characteristic other than
+$`2`, when $`B = 0` and $`A \ne 0`, the classes $`t` and $`t + [-1]` have the same image and no
+others do.
 
 This is the twist map of the quadratic twist family of an elliptic curve, in which twists are
 indexed by square classes and ordered by the square-class height.
 
 ## Main definitions
 
-* `WeierstrassCurve.twistClass A B`: the map `Kˣ ⧸ (Kˣ)² → {Weierstrass curves over K} / ≅`
-  sending the class of `u` to the class of `y² = x³ + u²Ax + u³B`.
+* {forward}`WeierstrassCurve.twistClass` applied to $`A` and $`B`: the map
+  $`K^x / (K^x)^2 \to \{\text{Weierstrass curves over } K\} / \cong` sending the class of $`u` to
+  the class of $`y^2 = x^3 + u^2Ax + u^3B`.
 
 ## Main results
 
-* `WeierstrassCurve.smul_shortCurve_mul_sq`: the model at `us²` is carried to the model at `u` by
-  the scaling with factor `s`.
-* `WeierstrassCurve.Δ_shortCurve_pow_mul`, `WeierstrassCurve.isElliptic_shortCurve_pow_mul` and
-  `WeierstrassCurve.j_shortCurve_pow_mul`: the model at a unit `u` has discriminant `u⁶Δ(E)`, is
-  elliptic when `E` is, and has the same `j`-invariant;
-  `WeierstrassCurve.isUnit_of_isElliptic_shortCurve_pow_mul`: conversely, `u` is a unit when the
-  model at `u` is elliptic.
-* `WeierstrassCurve.quadraticTwistOf_zero_shortCurve`: the twist of `shortCurve A B` by the
-  parameters `(0, n)` is the model at `-4n`.
-* `WeierstrassCurve.exists_smul_quadraticTwistOf_zero_neg_eq_shortCurve` and
-  `WeierstrassCurve.exists_smul_quadraticTwist_eq_shortCurve`: the twist by `(0, -u)` when `2` is
-  a unit, and the twist by a separable quadratic extension `K(√u)`, are isomorphic to the model
-  at `u`.
-* `WeierstrassCurve.twistClass_squareClass` and `WeierstrassCurve.twistClass_zero`: the value of
-  the twist map at the class of `u`, and at the trivial class;
-  `WeierstrassCurve.twistClass_squareClass_eq_iff` reads equality of values as a change of
-  variables between the short models, and
-  `WeierstrassCurve.exists_scale_of_twistClass_squareClass_eq` as a scaling of their coefficients.
-* `WeierstrassCurve.twistClass_injective`: in characteristic other than `2` and `3`, the twist map
-  is injective when `B ≠ 0`.
-* `WeierstrassCurve.twistClass_eq_twistClass_iff_of_a₆_eq_zero`: in characteristic other than `2`,
-  for `y² = x³ + Ax` with `A ≠ 0` two classes have isomorphic twists exactly when they are equal
-  or differ by the class of `-1`; `WeierstrassCurve.twistClass_add_squareClass_neg_one` is the
-  identity behind the second case.
+* {forward}`WeierstrassCurve.smul_shortCurve_mul_sq`: the model at $`us^2` is carried to the model
+  at $`u` by the scaling with factor $`s`.
+* {forward}`WeierstrassCurve.Δ_shortCurve_pow_mul`,
+  {forward}`WeierstrassCurve.isElliptic_shortCurve_pow_mul` and
+  {forward}`WeierstrassCurve.j_shortCurve_pow_mul`: the model at a unit $`u` has discriminant
+  $`u^6\Delta(E)`, is elliptic when $`E` is, and has the same $`j`-invariant;
+  {forward}`WeierstrassCurve.isUnit_of_isElliptic_shortCurve_pow_mul`: conversely, $`u` is a unit
+  when the model at $`u` is elliptic.
+* {forward}`WeierstrassCurve.quadraticTwistOf_zero_shortCurve`: the twist of
+  $`\operatorname{shortCurve}(A, B)` by the parameters $`(0, n)` is the model at $`-4n`.
+* {forward}`WeierstrassCurve.exists_smul_quadraticTwistOf_zero_neg_eq_shortCurve` and
+  {forward}`WeierstrassCurve.exists_smul_quadraticTwist_eq_shortCurve`: the twist by $`(0, -u)` when
+  $`2` is a unit, and the twist by a separable quadratic extension $`K(\sqrt{u})`, are isomorphic to
+  the model at $`u`.
+* {forward}`WeierstrassCurve.twistClass_squareClass` and
+  {forward}`WeierstrassCurve.twistClass_zero`: the value of the twist map at the class of $`u`, and
+  at the trivial class; {forward}`WeierstrassCurve.twistClass_squareClass_eq_iff` reads equality of
+  values as a change of variables between the short models, and
+  {forward}`WeierstrassCurve.exists_scale_of_twistClass_squareClass_eq` as a scaling of their
+  coefficients.
+* {forward}`WeierstrassCurve.twistClass_injective`: in characteristic other than $`2` and $`3`, the
+  twist map is injective when $`B \ne 0`.
+* {forward}`WeierstrassCurve.twistClass_eq_twistClass_iff_of_a₆_eq_zero`: in characteristic other
+  than $`2`, for $`y^2 = x^3 + Ax` with $`A \ne 0` two classes have isomorphic twists exactly when
+  they are equal or differ by the class of $`-1`;
+  {forward}`WeierstrassCurve.twistClass_add_squareClass_neg_one` is the identity behind the second
+  case.
 
 ## References
 
-* [J. H. Silverman, *The Arithmetic of Elliptic Curves*][silverman2009], X.5.4
+* {cite "silverman2009"}[J. H. Silverman, _The Arithmetic of Elliptic Curves_], X.5.4
 * M. Bhargava, Z. Klagsbrun, R. J. Lemke Oliver and A. Shnidman, *Three-isogeny Selmer groups
   and ranks of abelian varieties in quadratic twist families over a number field*, §2
 -/
@@ -74,9 +82,10 @@ section CommRing
 
 variable {R : Type*} [CommRing R] (A B : R)
 
-/-- The scaling `(x, y) ↦ (s²x, s³y)` carries the short model `y² = x³ + (us²)²Ax + (us²)³B` of the
-twist by `us²` to the short model `y² = x³ + u²Ax + u³B` of the twist by `u`. So the isomorphism
-class of the model depends only on the square class of `u`. -/
+/-- The scaling $`(x, y) \mapsto (s^2x, s^3y)` carries the short model
+$`y^2 = x^3 + (us^2)^2Ax + (us^2)^3B` of the twist by $`us^2` to the short model
+$`y^2 = x^3 + u^2Ax + u^3B` of the twist by {lean}`u`. So the isomorphism class of the model depends
+only on the square class of {lean}`u`. -/
 theorem smul_shortCurve_mul_sq (u : R) (s : Rˣ) :
     (⟨s, 0, 0, 0⟩ : VariableChange R) •
         shortCurve ((u * (s : R) ^ 2) ^ 2 * A) ((u * (s : R) ^ 2) ^ 3 * B) =
@@ -88,8 +97,8 @@ theorem smul_shortCurve_mul_sq (u : R) (s : Rˣ) :
   · linear_combination u ^ 2 * A * h4
   · linear_combination u ^ 3 * B * h6
 
-/-- The discriminant of the short model `y² = x³ + u²Ax + u³B` of the twist by `u` is `u⁶` times
-the discriminant of `y² = x³ + Ax + B`. -/
+/-- The discriminant of the short model $`y^2 = x^3 + u^2Ax + u^3B` of the twist by {lean}`u` is
+$`u^6` times the discriminant of $`y^2 = x^3 + Ax + B`. -/
 theorem Δ_shortCurve_pow_mul (u : R) :
     (shortCurve (u ^ 2 * A) (u ^ 3 * B)).Δ = u ^ 6 * (shortCurve A B).Δ := by
   simp only [Δ_of_isShortNF, shortCurve_a₄, shortCurve_a₆]
@@ -101,24 +110,25 @@ theorem isElliptic_shortCurve_pow_mul [(shortCurve A B).IsElliptic] {u : R} (hu 
   rw [isElliptic_iff, Δ_shortCurve_pow_mul]
   exact (hu.pow 6).mul (shortCurve A B).isUnit_Δ
 
-/-- Conversely, if the short model `y² = x³ + u²Ax + u³B` is elliptic then `u` is a unit, since
-its discriminant `u⁶Δ(E)` is a unit. -/
+/-- Conversely, if the short model $`y^2 = x^3 + u^2Ax + u^3B` is elliptic then {lean}`u` is a unit,
+since its discriminant $`u^6\Delta(E)` is a unit. -/
 theorem isUnit_of_isElliptic_shortCurve_pow_mul {u : R}
     [(shortCurve (u ^ 2 * A) (u ^ 3 * B)).IsElliptic] : IsUnit u := by
   have := (shortCurve (u ^ 2 * A) (u ^ 3 * B)).isUnit_Δ
   rw [Δ_shortCurve_pow_mul] at this
   exact (isUnit_pow_iff (by norm_num)).mp (isUnit_of_mul_isUnit_left this)
 
-/-- **The twist of `shortCurve A B` by parameters `(0, n)`** — the trace and norm of a square root
-of `-n` — is the short model at `-4n`: the twist parameter's discriminant `D = 0² - 4n` scales
-`a₄` by `D²` and `a₆` by `D³`. -/
+/-- *The twist of {lean}`shortCurve A B` by parameters $`(0, n)`* — the trace and norm of a square
+root of $`-n` — is the short model at $`-4n`: the twist parameter's discriminant $`D = 0^2 - 4n`
+scales {name}`a₄` by $`D^2` and {name}`a₆` by $`D^3`. -/
 theorem quadraticTwistOf_zero_shortCurve (n : R) :
     (shortCurve A B).quadraticTwistOf 0 n =
       shortCurve ((-4 * n) ^ 2 * A) ((-4 * n) ^ 3 * B) := by
   ext <;> simp
 
-/-- When `2` is a unit, the twist of `shortCurve A B` by the parameters `(0, -u)` of a square root
-of `u` is isomorphic to the short model `y² = x³ + u²Ax + u³B`: it is the model at `4u = u·2²`. -/
+/-- When $`2` is a unit, the twist of {lean}`shortCurve A B` by the parameters $`(0, -u)` of a
+square root of {lean}`u` is isomorphic to the short model $`y^2 = x^3 + u^2Ax + u^3B`: it is the
+model at $`4u = u\cdot2^2`. -/
 theorem exists_smul_quadraticTwistOf_zero_neg_eq_shortCurve (h2 : IsUnit (2 : R)) (u : R) :
     ∃ C : VariableChange R,
       C • (shortCurve A B).quadraticTwistOf 0 (-u) = shortCurve (u ^ 2 * A) (u ^ 3 * B) := by
@@ -133,8 +143,8 @@ section Field
 
 variable {K : Type*} [Field K] (A B : K)
 
-/-- The `j`-invariant of the short model of the twist of an elliptic curve by `u ≠ 0` is the
-`j`-invariant of the curve. -/
+/-- The {name}`j`-invariant of the short model of the twist of an elliptic curve by $`u \ne 0` is
+the {name}`j`-invariant of the curve. -/
 theorem j_shortCurve_pow_mul [(shortCurve A B).IsElliptic] {u : K} (hu : u ≠ 0)
     [(shortCurve (u ^ 2 * A) (u ^ 3 * B)).IsElliptic] :
     (shortCurve (u ^ 2 * A) (u ^ 3 * B)).j = (shortCurve A B).j := by
@@ -144,10 +154,11 @@ theorem j_shortCurve_pow_mul [(shortCurve A B).IsElliptic] {u : K} (hu : u ≠ 0
     show 4 * (u ^ 2 * A) ^ 3 + 27 * (u ^ 3 * B) ^ 2 = u ^ 6 * (4 * A ^ 3 + 27 * B ^ 2) by ring,
     mul_div_mul_left _ _ (pow_ne_zero 6 hu)]
 
-/-- **The twist by a quadratic extension `K(√u)`.** If `θ ∉ K` is a square root of `u` in a
-separable quadratic extension `L/K`, the quadratic twist of `y² = x³ + Ax + B` by `L` is isomorphic
-over `K` to the short model `y² = x³ + u²Ax + u³B`. No assumption on the characteristic is needed:
-in characteristic `2` a square root generates an inseparable extension, so no such `θ` exists. -/
+/-- *The twist by a quadratic extension $`K(\sqrt{u})`.* If $`\theta \notin K` is a square root of
+{lean}`u` in a separable quadratic extension $`L/K`, the quadratic twist of $`y^2 = x^3 + Ax + B` by
+{lean}`L` is isomorphic over {lean}`K` to the short model $`y^2 = x^3 + u^2Ax + u^3B`. No assumption
+on the characteristic is needed: in characteristic $`2` a square root generates an inseparable
+extension, so no such {lean}`θ` exists. -/
 theorem exists_smul_quadraticTwist_eq_shortCurve {L : Type*} [Field L] [Algebra K L]
     [Algebra.IsQuadraticExtension K L] [Algebra.IsSeparable K L] {u : K} {θ : L}
     (hθ : θ ∉ Set.range (algebraMap K L)) (hθu : θ ^ 2 = algebraMap K L u) :
@@ -168,10 +179,11 @@ theorem exists_smul_quadraticTwist_eq_shortCurve {L : Type*} [Field L] [Algebra 
 
 open TauCeti
 
-/-- **The quadratic twist map** of `E : y² = x³ + Ax + B`, from the square-class group
-`Kˣ ⧸ (Kˣ)²` to the isomorphism classes of Weierstrass curves over `K`: the class of `u` goes to
-the class of `y² = x³ + u²Ax + u³B`, the short model of the twist `uy² = x³ + Ax + B`. It is well
-defined by `smul_shortCurve_mul_sq` (`twistClass_squareClass`). -/
+/-- *The quadratic twist map* of $`E : y^2 = x^3 + Ax + B`, from the square-class group
+$`K^x / (K^x)^2` to the isomorphism classes of Weierstrass curves over {lean}`K`: the class of $`u`
+goes to the class of $`y^2 = x^3 + u^2Ax + u^3B`, the short model of the twist
+$`uy^2 = x^3 + Ax + B`. It is well defined by {name}`smul_shortCurve_mul_sq`
+({forward}`twistClass_squareClass`). -/
 noncomputable def twistClass :
     SquareClassGroup K → MulAction.orbitRel.Quotient (VariableChange K) (WeierstrassCurve K) :=
   Quotient.lift
@@ -191,7 +203,9 @@ noncomputable def twistClass :
       rw [hy]
       exact smul_shortCurve_mul_sq A B _ r
 
-/-- The twist map at the class of `u` is the class of the short model `y² = x³ + u²Ax + u³B`. -/
+/-- The twist map at the class of {lean}`u` is the class of the short model
+$`y^2 = x^3 + u^2Ax + u^3B`.
+-/
 @[simp]
 theorem twistClass_squareClass (u : Kˣ) :
     twistClass A B (squareClass u) =
@@ -201,7 +215,7 @@ theorem twistClass_squareClass (u : Kˣ) :
   rw [squareClass_def]
   rfl
 
-/-- The twist map sends the trivial class to the class of `y² = x³ + Ax + B` itself. -/
+/-- The twist map sends the trivial class to the class of $`y^2 = x^3 + Ax + B` itself. -/
 @[simp]
 theorem twistClass_zero : twistClass A B 0 = Quotient.mk'' (shortCurve A B) := by
   rw [← squareClass_one, twistClass_squareClass]
@@ -216,9 +230,9 @@ theorem twistClass_squareClass_eq_iff (u v : Kˣ) :
   rw [twistClass_squareClass, twistClass_squareClass, Quotient.eq'', MulAction.orbitRel_apply,
     MulAction.mem_orbit_iff]
 
-/-- **Isomorphic twists differ by a scaling.** If the twists by `u` and `v` are isomorphic, then
-in characteristic other than `2` some unit `c` satisfies `c⁴v²A = u²A`, and when also `3 ≠ 0`,
-`c⁶v³B = u³B`. -/
+/-- *Isomorphic twists differ by a scaling.* If the twists by {lean}`u` and {lean}`v` are
+isomorphic, then in characteristic other than $`2` some unit $`c` satisfies $`c^4v^2A = u^2A`, and
+when also $`3 \ne 0`, $`c^6v^3B = u^3B`. -/
 theorem exists_scale_of_twistClass_squareClass_eq (h2 : (2 : K) ≠ 0) {u v : Kˣ}
     (h : twistClass A B (squareClass u) = twistClass A B (squareClass v)) :
     ∃ c : Kˣ, (c : K) ^ 4 * v ^ 2 * A = u ^ 2 * A ∧
@@ -235,8 +249,8 @@ theorem exists_scale_of_twistClass_squareClass_eq (h2 : (2 : K) ≠ 0) {u v : K�
       shortCurve_a₆] at h6
     linear_combination h6
 
-/-- **The twist map is injective when `B ≠ 0`**, in characteristic other than `2` and `3`: if
-`j ≠ 1728`, twists by distinct square classes are not isomorphic over `K`. -/
+/-- *The twist map is injective when $`B \ne 0`*, in characteristic other than $`2` and $`3`: if
+$`j \ne 1728`, twists by distinct square classes are not isomorphic over {lean}`K`. -/
 theorem twistClass_injective (h2 : (2 : K) ≠ 0) (h3 : (3 : K) ≠ 0) (hB : B ≠ 0) :
     Function.Injective (twistClass A B) := by
   intro s t hst
@@ -258,8 +272,8 @@ theorem twistClass_injective (h2 : (2 : K) ≠ 0) (h3 : (3 : K) ≠ 0) (hB : B �
   rw [div_mul_div_comm, eq_div_iff (by positivity)]
   linear_combination (-((u : K) * v)) * key
 
-/-- For `y² = x³ + Ax`, the twists by `u` and `-u` are the same curve, so the twist map takes the
-same value at `t` and `t + [-1]`. -/
+/-- For $`y^2 = x^3 + Ax`, the twists by $`u` and $`-u` are the same curve, so the twist map takes
+the same value at {lean}`t` and $`t + [-1]`. -/
 @[simp]
 theorem twistClass_add_squareClass_neg_one (t : SquareClassGroup K) :
     twistClass A 0 (t + squareClass (-1)) = twistClass A 0 t := by
@@ -267,9 +281,9 @@ theorem twistClass_add_squareClass_neg_one (t : SquareClassGroup K) :
     twistClass_squareClass]
   simp
 
-/-- **The fibres of the twist map of `y² = x³ + Ax`**, in characteristic other than `2` and for
-`A ≠ 0` (so `j = 1728`): two square classes have isomorphic twists exactly when they are equal or
-differ by the class of `-1`. When `-1` is not a square these are two distinct classes, so every
+/-- *The fibres of the twist map of $`y^2 = x^3 + Ax`*, in characteristic other than $`2` and for
+$`A \ne 0` (so $`j = 1728`): two square classes have isomorphic twists exactly when they are equal
+or differ by the class of $`-1`. When $`-1` is not a square these are two distinct classes, so every
 fibre of the twist map has two elements. -/
 theorem twistClass_eq_twistClass_iff_of_a₆_eq_zero (h2 : (2 : K) ≠ 0) (hA : A ≠ 0)
     (hB : B = 0) {s t : SquareClassGroup K} :

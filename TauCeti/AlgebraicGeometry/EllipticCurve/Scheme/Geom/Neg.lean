@@ -7,57 +7,69 @@ module
 
 public import TauCeti.AlgebraicGeometry.EllipticCurve.Scheme.Geom.Glue
 public import TauCeti.AlgebraicGeometry.EllipticCurve.Scheme.Neg
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The negation morphism of an elliptic curve over a scheme
 
-Let `E` be an elliptic curve over a scheme `S`, with structure morphism `π : E ⟶ S` and zero
-section `0`. Zariski-locally on `S`, `E` is the projective model of an elliptic Weierstrass curve,
-through a pointed Weierstrass chart; the projective model carries the negation morphism
-`WeierstrassCurve.projModelNeg`, `[X : Y : Z] ↦ [X : -Y - a₁X - a₃Z : Z]`. This file glues these
-local negation morphisms to the negation morphism `E ⟶ E` over `S`.
+Let $`E` be an elliptic curve over a scheme $`S`, with structure morphism
+$`\pi : E \longrightarrow S` and zero section $`0`. Zariski-locally on $`S`, $`E` is the projective
+model of an elliptic Weierstrass curve, through a pointed Weierstrass chart; the projective model
+carries the negation morphism {name}`WeierstrassCurve.projModelNeg`,
+$`[X : Y : Z] \mapsto [X : -Y - a_1X - a_3Z : Z]`. This file glues these local negation morphisms to
+the negation morphism $`E \longrightarrow E` over $`S`.
 
-A pointed Weierstrass chart `c`, over an open `U = base ⟶ S`, presents the restriction `E_U` of
-`E` as the projective model of its equation. Transporting the negation morphism of the equation
-along this presentation gives the **negation of the chart** `E_U ⟶ E_U`
-(`PointedWeierstrassChart.neg`). If the base of a chart `k` maps to the base of a chart `c` over
-`S`, the comparison of the two projective models carries the zero section to the zero section and
-is a base change square, so it commutes with negation
-(`WeierstrassCurve.projModelNeg_comp_of_isPullback`). The negations of the charts therefore glue
-along the cover of `E` by the restrictions `E_U` (`EllipticCurveGeom.glueMorphisms`) to
-`EllipticCurveGeom.neg`. Its restriction to every chart is the negation of the chart
-(`EllipticCurveGeom.toTotal_neg`), and this characterises it among all morphisms `E ⟶ E`, already
-on the charts of any one atlas (`EllipticCurveGeom.eq_neg_of_atlas`). In particular the negation
-morphism does not depend on the choice of local Weierstrass equations. Like its local models, it
-is an involution over `S` that fixes the zero section.
+A pointed Weierstrass chart $`c`, over an open
+{forward_lean (ns := TauCeti.AlgebraicGeometry.PointedWeierstrassChart)}`U = base ⟶ S`, presents the
+restriction $`E_U` of $`E` as the projective model of its equation. Transporting the negation
+morphism of the equation along this presentation gives the *negation of the chart*
+$`E_U \longrightarrow E_U`
+({forward (full := TauCeti.AlgebraicGeometry.PointedWeierstrassChart.neg)}`PointedWeierstrassChart.neg`).
+If the base of a chart $`k` maps to the base of a chart $`c` over $`S`, the comparison of the two
+projective models carries the zero section to the zero section and is a base change square, so it
+commutes with negation ({name}`WeierstrassCurve.projModelNeg_comp_of_isPullback`). The negations of
+the charts therefore glue along the cover of $`E` by the restrictions $`E_U`
+({name (full := TauCeti.AlgebraicGeometry.EllipticCurveGeom.glueMorphisms)}`EllipticCurveGeom.glueMorphisms`)
+to {forward (full := TauCeti.AlgebraicGeometry.EllipticCurveGeom.neg)}`EllipticCurveGeom.neg`. Its
+restriction to every chart is the negation of the chart
+({forward (full := TauCeti.AlgebraicGeometry.EllipticCurveGeom.toTotal_neg)}`EllipticCurveGeom.toTotal_neg`),
+and this characterises it among all morphisms $`E \longrightarrow E`, already on the charts of any
+one atlas
+({forward (full := TauCeti.AlgebraicGeometry.EllipticCurveGeom.eq_neg_of_atlas)}`EllipticCurveGeom.eq_neg_of_atlas`).
+In particular the negation morphism does not depend on the choice of local Weierstrass equations.
+Like its local models, it is an involution over $`S` that fixes the zero section.
 
 ## Main definitions
 
-* `TauCeti.AlgebraicGeometry.PointedWeierstrassChart.neg c`: the negation of a pointed Weierstrass
-  chart, the negation morphism of its equation transported to the restriction of the curve to the
-  base of the chart.
-* `TauCeti.AlgebraicGeometry.EllipticCurveGeom.neg E`: the negation morphism `E ⟶ E` of an
-  elliptic curve over a scheme.
+* {forward_lean}`TauCeti.AlgebraicGeometry.PointedWeierstrassChart.neg c`: the negation of a pointed
+  Weierstrass chart, the negation morphism of its equation transported to the restriction of the
+  curve to the base of the chart.
+* {forward_lean}`TauCeti.AlgebraicGeometry.EllipticCurveGeom.neg E`: the negation morphism
+  $`E \longrightarrow E` of an elliptic curve over a scheme.
 
 ## Main results
 
-* `TauCeti.AlgebraicGeometry.PointedWeierstrassChart.neg_pullbackCarrierMap`: the negation of a
-  chart restricts, over a chart whose base maps into its base, to the negation of that chart.
-* `TauCeti.AlgebraicGeometry.EllipticCurveGeom.toTotal_neg`: on the restriction of `E` to the base
-  of any pointed Weierstrass chart, the negation morphism is the negation of the chart.
-* `TauCeti.AlgebraicGeometry.EllipticCurveGeom.modelPoint_neg`: on a chart, the model point of
-  `-P` is the negative of the model point of `P`.
-* `TauCeti.AlgebraicGeometry.EllipticCurveGeom.eq_neg_of_atlas`: a morphism `E ⟶ E` that restricts
-  to the negation of every chart of a pointed Weierstrass atlas is the negation morphism.
-* `TauCeti.AlgebraicGeometry.EllipticCurveGeom.neg_structureMap`,
-  `TauCeti.AlgebraicGeometry.EllipticCurveGeom.zero_neg` and
-  `TauCeti.AlgebraicGeometry.EllipticCurveGeom.neg_neg`: the negation morphism lies over `S`, fixes
-  the zero section and is an involution; in particular it is an isomorphism, its own inverse.
+* {forward}`TauCeti.AlgebraicGeometry.PointedWeierstrassChart.neg_pullbackCarrierMap`: the negation
+  of a chart restricts, over a chart whose base maps into its base, to the negation of that chart.
+* {forward}`TauCeti.AlgebraicGeometry.EllipticCurveGeom.toTotal_neg`: on the restriction of $`E` to
+  the base of any pointed Weierstrass chart, the negation morphism is the negation of the chart.
+* {forward}`TauCeti.AlgebraicGeometry.EllipticCurveGeom.modelPoint_neg`: on a chart, the model point
+  of $`-P` is the negative of the model point of $`P`.
+* {forward}`TauCeti.AlgebraicGeometry.EllipticCurveGeom.eq_neg_of_atlas`: a morphism
+  $`E \longrightarrow E` that restricts to the negation of every chart of a pointed Weierstrass
+  atlas is the negation morphism.
+* {forward}`TauCeti.AlgebraicGeometry.EllipticCurveGeom.neg_structureMap`,
+  {forward}`TauCeti.AlgebraicGeometry.EllipticCurveGeom.zero_neg` and
+  {forward}`TauCeti.AlgebraicGeometry.EllipticCurveGeom.neg_neg`: the negation morphism lies over
+  $`S`, fixes the zero section and is an involution; in particular it is an isomorphism, its own
+  inverse.
 
 ## References
 
-* N. M. Katz and B. Mazur, *Arithmetic Moduli of Elliptic Curves*, 2.1–2.2.
-* P. Deligne and M. Rapoport, *Les schémas de modules de courbes elliptiques*, II.1.
+* N. M. Katz and B. Mazur, _Arithmetic Moduli of Elliptic Curves_, 2.1–2.2.
+* P. Deligne and M. Rapoport, _Les schémas de modules de courbes elliptiques_, II.1.
 -/
 
 public section
@@ -78,10 +90,10 @@ section Neg
 
 variable (c : PointedWeierstrassChart π zero)
 
-/-- The **negation of a pointed Weierstrass chart** `c` of `π : X ⟶ S`: the morphism
-`X_U ⟶ X_U`, for `X_U` the restriction of `X` to the base `U` of the chart, obtained by
-transporting the negation morphism of the projective model of the equation of `c` along the
-isomorphism of `X_U` with that model (`neg_modelIso_hom`). -/
+/-- The *negation of a pointed Weierstrass chart* {lean}`c` of $`\pi : X \longrightarrow S`: the
+morphism $`X_U \longrightarrow X_U`, for $`X_U` the restriction of {lean}`X` to the base $`U` of the
+chart, obtained by transporting the negation morphism of the projective model of the equation of
+{lean}`c` along the isomorphism of $`X_U` with that model ({forward}`neg_modelIso_hom`). -/
 noncomputable def neg : c.pullbackCarrier ⟶ c.pullbackCarrier :=
   c.modelIso.hom ≫ c.equation.projModelNeg ≫ c.modelIso.inv
 
@@ -118,11 +130,11 @@ section Lift
 variable {k c : PointedWeierstrassChart π zero} {h : k.base ⟶ c.base}
   (hh : h ≫ c.baseMap = k.baseMap)
 
-/-- **Restriction of the negation of a chart.** If the base of a chart `k` maps to the base of a
-chart `c` over `S`, the negation of `c` restricts to the negation of `k`. Both are the negation
-morphisms of the projective models of their equations; the comparison of the two models is a base
-change square carrying the zero section to the zero section, and negation commutes with it
-(`WeierstrassCurve.projModelNeg_comp_of_isPullback`). -/
+/-- *Restriction of the negation of a chart.* If the base of a chart {lean}`k` maps to the base of a
+chart {lean}`c` over {lean}`S`, the negation of {lean}`c` restricts to the negation of {lean}`k`.
+Both are the negation morphisms of the projective models of their equations; the comparison of the
+two models is a base change square carrying the zero section to the zero section, and negation
+commutes with it ({name}`WeierstrassCurve.projModelNeg_comp_of_isPullback`). -/
 @[reassoc]
 theorem neg_pullbackCarrierMap : k.neg ≫ pullbackCarrierMap hh = pullbackCarrierMap hh ≫ c.neg := by
   -- the comparison `projModelMap hh` of the projective models of the two equations
@@ -160,32 +172,33 @@ private theorem map_pieceNeg {k c : PointedWeierstrassChart E.structureMap E.zer
   simp only [pieceNeg, reassoc_of% this, ← neg_pullbackCarrierMap_assoc,
     pullbackCarrierMap_toTotal]
 
-/-- The **negation morphism** `E ⟶ E` of an elliptic curve `E` over a scheme `S`: the morphism
-whose restriction to the base `U` of every pointed Weierstrass chart is the negation morphism
-`[X : Y : Z] ↦ [X : -Y - a₁X - a₃Z : Z]` of the projective model of the equation of the chart
-(`toTotal_neg`). It is glued from these local negation morphisms, which agree where they overlap. -/
+/-- The *negation morphism* $`E \longrightarrow E` of an elliptic curve {lean}`E` over a scheme
+{lean}`S`: the morphism whose restriction to the base $`U` of every pointed Weierstrass chart is the
+negation morphism $`[X : Y : Z] \mapsto [X : -Y - a_1X - a_3Z : Z]` of the projective model of the
+equation of the chart ({forward}`toTotal_neg`). It is glued from these local negation morphisms,
+which agree where they overlap. -/
 noncomputable def neg : E.carrier ⟶ E.carrier :=
   glueMorphisms (pieceNeg E) (map_pieceNeg E)
 
-/-- **The negation morphism on a chart.** On the restriction of `E` to the base of a pointed
-Weierstrass chart `c`, the negation morphism of `E` is the negation of the chart, the negation
-morphism of the projective model of the equation of `c`. -/
+/-- *The negation morphism on a chart.* On the restriction of {lean}`E` to the base of a pointed
+Weierstrass chart {lean}`c`, the negation morphism of {lean}`E` is the negation of the chart, the
+negation morphism of the projective model of the equation of {lean}`c`. -/
 @[reassoc (attr := simp)]
 theorem toTotal_neg (c : PointedWeierstrassChart E.structureMap E.zero) :
     c.toTotal ≫ E.neg = c.neg ≫ c.toTotal := by
   rw [← cancel_epi c.isPullback.isoPullback.inv, ← Category.assoc,
     c.isPullback.isoPullback_inv_fst, neg, fst_glueMorphisms, pieceNeg]
 
-/-- **Uniqueness of the negation morphism.** A morphism `ν : E ⟶ E` whose restriction to the base
-of every chart of a pointed Weierstrass atlas is the negation of the chart is the negation
-morphism of `E`. -/
+/-- *Uniqueness of the negation morphism.* A morphism $`\nu : E \longrightarrow E` whose restriction
+to the base of every chart of a pointed Weierstrass atlas is the negation of the chart is the
+negation morphism of {lean}`E`. -/
 theorem eq_neg_of_atlas (A : PointedWeierstrassAtlas E.structureMap E.zero)
     {ν : E.carrier ⟶ E.carrier}
     (hν : ∀ i, (A.chart i).toTotal ≫ ν = (A.chart i).neg ≫ (A.chart i).toTotal) :
     ν = E.neg :=
   A.hom_ext_of_toTotal _ _ fun i ↦ by rw [hν, toTotal_neg]
 
-/-- The negation morphism of an elliptic curve over `S` lies over `S`. -/
+/-- The negation morphism of an elliptic curve over {lean}`S` lies over {lean}`S`. -/
 @[reassoc (attr := simp)]
 theorem neg_structureMap : E.neg ≫ E.structureMap = E.structureMap := by
   obtain ⟨A⟩ := E.localModel
@@ -193,8 +206,8 @@ theorem neg_structureMap : E.neg ≫ E.structureMap = E.structureMap := by
   simp [(A.chart i).isPullback.w]
 
 variable {E} in
-/-- The model point of the negative `P ≫ E.neg` of a section `P` is the negative of its model
-point. -/
+/-- The model point of the negative {lean}`P ≫ E.neg` of a section {lean}`P` is the negative of its
+model point. -/
 @[simp]
 theorem modelPoint_neg (c : PointedWeierstrassChart E.structureMap E.zero) {P : S ⟶ E.carrier}
     (hP : P ≫ E.structureMap = 𝟙 S) :

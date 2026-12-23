@@ -6,63 +6,71 @@ Authors: The Tau Ceti contributors
 module
 
 public import Mathlib.AlgebraicGeometry.EllipticCurve.Affine.Point
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The monic model of a Montgomery curve
 
-A **Montgomery curve** is the plane cubic `B y² = x³ + A x² + x`. Its leading coefficient in `y`
-is `B` rather than `1`, so it is not itself a Weierstrass equation; the substitution
-`x' = B x`, `y' = B² y` turns it into the monic equation
+A *Montgomery curve* is the plane cubic $`B y^2 = x^3 + A x^2 + x`. Its leading coefficient in $`y`
+is $`B` rather than $`1`, so it is not itself a Weierstrass equation; the substitution
+$`x' = B x`, $`y' = B^2 y` turns it into the monic equation
 
-  `y'² = x'³ + A B x'² + B² x'`,
+  $`y'^2 = x'^3 + A B x'^2 + B^2 x'`,
 
-the Weierstrass curve `TauCeti.Montgomery.model A B` with coefficients `(0, A B, 0, B², 0)`.
-Its discriminant is `16 B⁶ (A² - 4)`, so over a field it is elliptic exactly when `2`, `B` and
-`A² - 4` are nonzero. Points of a Montgomery curve are taken to be the native points
-`(model A B).toAffine.Point` of the monic model, with Mathlib's group law; no second group law
-is introduced.
+the Weierstrass curve {forward}`TauCeti.Montgomery.model` of $`A` and $`B` with coefficients
+$`(0, A B, 0, B^2, 0)`. Its discriminant is $`16 B^6 (A^2 - 4)`, so over a field it is elliptic
+exactly when $`2`, $`B` and $`A^2 - 4` are nonzero. Points of a Montgomery curve are taken to be the
+native points {forward_lean (ns := TauCeti.Montgomery)}`(model A B).toAffine.Point` of the monic
+model, with Mathlib's group law; no second group law is introduced.
 
-When `B ≠ 0` the affine point `(0, 0)` of the monic model is nonsingular and has order two; this
-is the distinguished point of order two `TauCeti.Montgomery.twoTorsionPoint`, through which every
-Montgomery curve has a rational point of order two. Over a domain with `B ≠ 0`, `(x, y)` solves
-the Montgomery equation exactly when its image `(B x, B² y)` under the substitution above solves
-the equation of the monic model, and likewise for nonsingular points; no square root of `B` is
-needed. Over a field this substitution is therefore a bijection between the two solution sets.
+When $`B \ne 0` the affine point $`(0, 0)` of the monic model is nonsingular and has order two; this
+is the distinguished point of order two {forward}`TauCeti.Montgomery.twoTorsionPoint`, through which
+every Montgomery curve has a rational point of order two. Over a domain with $`B \ne 0`, $`(x, y)`
+solves the Montgomery equation exactly when its image $`(B x, B^2 y)` under the substitution above
+solves the equation of the monic model, and likewise for nonsingular points; no square root of $`B`
+is needed. Over a field this substitution is therefore a bijection between the two solution sets.
 
-This is the setting of Montgomery's `x`-only arithmetic, used in Lenstra's elliptic-curve
-factorization method: the projective `x`-coordinate of a native point determines it up to sign,
+This is the setting of Montgomery's $`x`-only arithmetic, used in Lenstra's elliptic-curve
+factorization method: the projective $`x`-coordinate of a native point determines it up to sign,
 and doubling and differential addition can be computed on it alone.
 
 ## Main definitions
 
-* `TauCeti.Montgomery.model A B`: the Weierstrass curve `y² = x³ + A B x² + B² x`.
-* `TauCeti.Montgomery.twoTorsionPoint`: the native point `(0, 0)` of `model A B` over a domain,
-  for `B ≠ 0`.
+* {forward}`TauCeti.Montgomery.model` of $`A` and $`B`: the Weierstrass curve
+  $`y^2 = x^3 + A B x^2 + B^2 x`.
+* {forward}`TauCeti.Montgomery.twoTorsionPoint`: the native point $`(0, 0)` of
+  {forward_lean (ns := TauCeti.Montgomery)}`model A B` over a domain, for $`B \ne 0`.
 
 ## Main results
 
-* `TauCeti.Montgomery.model_Δ`: the discriminant of `model A B` is `16 B⁶ (A² - 4)`.
-* `TauCeti.Montgomery.isElliptic_model_iff`: `model A B` is elliptic exactly when `2`, `B` and
-  `A² - 4` are units; `TauCeti.Montgomery.isElliptic_model_iff_ne_zero` is the field version.
-* `TauCeti.Montgomery.map_model`: base change of `model A B` along a ring homomorphism `f` is
-  `model (f A) (f B)`.
-* `TauCeti.Montgomery.model_eq_model_iff`: two models agree exactly when their `A B` and `B²`
-  coefficients do; over a domain with `B ≠ 0`,
-  `TauCeti.Montgomery.model_eq_model_iff_of_ne_zero` says this happens exactly for
-  `(A', B') = (A, B)` and `(A', B') = (-A, -B)`.
-* `TauCeti.Montgomery.some_eq_twoTorsionPoint_iff`: it is the only affine point with
-  `x`-coordinate `0`.
-* `TauCeti.Montgomery.addOrderOf_twoTorsionPoint`: over a field, `(0, 0)` has order two.
-* `TauCeti.Montgomery.add_self_eq_twoTorsionPoint_iff`: over a field, an affine point `(x, y)`
-  satisfies `P + P = (0, 0)` exactly when `x² = B²`.
-* `TauCeti.Montgomery.equation_model_iff` and `TauCeti.Montgomery.nonsingular_model_iff`: for
-  `B ≠ 0` over a domain, `(x, y)` satisfies `B y² = x³ + A x² + x` (and is a nonsingular point of
-  that cubic) exactly when `(B x, B² y)` satisfies the equation of `model A B` (and is a
-  nonsingular point of it).
+* {forward}`TauCeti.Montgomery.model_Δ`: the discriminant of
+  {forward_lean (ns := TauCeti.Montgomery)}`model A B` is $`16 B^6 (A^2 - 4)`.
+* {forward}`TauCeti.Montgomery.isElliptic_model_iff`: {forward}`TauCeti.Montgomery.model` of $`A`
+  and $`B` is elliptic exactly when $`2`, $`B` and $`A^2 - 4` are units;
+  {forward}`TauCeti.Montgomery.isElliptic_model_iff_ne_zero` is the field version.
+* {forward}`TauCeti.Montgomery.map_model`: base change of
+  {forward_lean (ns := TauCeti.Montgomery)}`model A B` along a ring homomorphism $`f` is
+  $`\operatorname{model}(f(A), f(B))`.
+* {forward}`TauCeti.Montgomery.model_eq_model_iff`: two models agree exactly when their $`A B` and
+  $`B^2` coefficients do; over a domain with $`B \ne 0`,
+  {forward}`TauCeti.Montgomery.model_eq_model_iff_of_ne_zero` says this happens exactly for
+  $`(A', B') = (A, B)` and $`(A', B') = (-A, -B)`.
+* {forward}`TauCeti.Montgomery.some_eq_twoTorsionPoint_iff`: it is the only affine point with
+  $`x`-coordinate $`0`.
+* {forward}`TauCeti.Montgomery.addOrderOf_twoTorsionPoint`: over a field, $`(0, 0)` has order two.
+* {forward}`TauCeti.Montgomery.add_self_eq_twoTorsionPoint_iff`: over a field, an affine point
+  $`(x, y)` satisfies $`P + P = (0, 0)` exactly when $`x^2 = B^2`.
+* {forward}`TauCeti.Montgomery.equation_model_iff` and
+  {forward}`TauCeti.Montgomery.nonsingular_model_iff`: for $`B \ne 0` over a domain, $`(x, y)`
+  satisfies $`B y^2 = x^3 + A x^2 + x` (and is a nonsingular point of that cubic) exactly when
+  $`(B x, B^2 y)` satisfies the equation of
+  {forward_lean (ns := TauCeti.Montgomery)}`model A B` (and is a nonsingular point of it).
 
 ## References
 
-* P. L. Montgomery, *Speeding the Pollard and elliptic curve methods of factorization*,
+* P. L. Montgomery, _Speeding the Pollard and elliptic curve methods of factorization_,
   Math. Comp. 48 (1987), 243–264, §10.3.1, equation (10.3.1.1).
 -/
 
@@ -76,9 +84,9 @@ section CommRing
 
 variable {R : Type*} [CommRing R]
 
-/-- The **monic model** of the Montgomery curve `B y² = x³ + A x² + x`: the Weierstrass curve
-`y² = x³ + A B x² + B² x`, reached by `x' = B x`, `y' = B² y`. Its coefficients are
-`(a₁, a₂, a₃, a₄, a₆) = (0, A B, 0, B², 0)`. -/
+/-- The *monic model* of the Montgomery curve $`B y^2 = x^3 + A x^2 + x`: the Weierstrass curve
+$`y^2 = x^3 + A B x^2 + B^2 x`, reached by $`x' = B x`, $`y' = B^2 y`. Its coefficients are
+$`(a_1, a_2, a_3, a_4, a_6) = (0, A B, 0, B^2, 0)`. -/
 def model (A B : R) : WeierstrassCurve R where
   a₁ := 0
   a₂ := A * B
@@ -111,19 +119,19 @@ theorem model_b₈ : (model A B).b₈ = -B ^ 4 := by
   simp [b₈]
   ring
 
-/-- The `c₄` of the monic model is `16 B² (A² - 3)`. -/
+/-- The {name}`c₄` of the monic model is $`16 B^2 (A^2 - 3)`. -/
 @[simp]
 theorem model_c₄ : (model A B).c₄ = 16 * B ^ 2 * (A ^ 2 - 3) := by
   simp [c₄]
   ring
 
-/-- The `c₆` of the monic model is `-32 A B³ (2 A² - 9)`. -/
+/-- The {name}`c₆` of the monic model is $`-32 A B^3 (2 A^2 - 9)`. -/
 @[simp]
 theorem model_c₆ : (model A B).c₆ = -32 * A * B ^ 3 * (2 * A ^ 2 - 9) := by
   simp [c₆]
   ring
 
-/-- **The discriminant of the monic Montgomery model** is `16 B⁶ (A² - 4)`. -/
+/-- *The discriminant of the monic Montgomery model* is $`16 B^6 (A^2 - 4)`. -/
 @[simp]
 theorem model_Δ : (model A B).Δ = 16 * B ^ 6 * (A ^ 2 - 4) := by
   simp [Δ]
@@ -135,7 +143,8 @@ theorem map_model {S : Type*} [CommRing S] (f : R →+* S) :
     (model A B).map f = model (f A) (f B) := by
   ext <;> simp
 
-/-- **The monic Montgomery model is elliptic exactly when `2`, `B` and `A² - 4` are units.** -/
+/-- *The monic Montgomery model is elliptic exactly when $`2`, {lean}`B` and $`A^2 - 4` are units.*
+-/
 theorem isElliptic_model_iff :
     (model A B).IsElliptic ↔ IsUnit (2 : R) ∧ IsUnit B ∧ IsUnit (A ^ 2 - 4) := by
   rw [isElliptic_iff, model_Δ, show (16 : R) = 2 ^ 4 by norm_num]
@@ -143,7 +152,8 @@ theorem isElliptic_model_iff :
     isUnit_pow_iff (by norm_num : (6 : ℕ) ≠ 0), and_assoc]
 
 variable {A B} in
-/-- Two monic models are equal exactly when their `a₂ = A B` and `a₄ = B²` coefficients agree. -/
+/-- Two monic models are equal exactly when their $`a_2 = A B` and $`a_4 = B^2` coefficients agree.
+-/
 theorem model_eq_model_iff {A' B' : R} :
     model A B = model A' B' ↔ A * B = A' * B' ∧ B ^ 2 = B' ^ 2 := by
   refine ⟨fun h ↦ ⟨?_, ?_⟩, fun ⟨h₂, h₄⟩ ↦ ?_⟩
@@ -151,8 +161,8 @@ theorem model_eq_model_iff {A' B' : R} :
   · simpa using congr_arg WeierstrassCurve.a₄ h
   · ext <;> simp [h₂, h₄]
 
-/-- The affine point `(0, 0)` of the monic model is nonsingular exactly when `B² ≠ 0`: the
-partial derivative of the equation in `x` there is `-B²`. -/
+/-- The affine point $`(0, 0)` of the monic model is nonsingular exactly when $`B^2 \ne 0`: the
+partial derivative of the equation in $`x` there is $`-B^2`. -/
 theorem nonsingular_model_zero_zero : (model A B).toAffine.Nonsingular 0 0 ↔ B ^ 2 ≠ 0 := by
   simp [Affine.nonsingular_zero]
 
@@ -162,8 +172,8 @@ section Domain
 
 variable {R : Type*} [CommRing R] [NoZeroDivisors R] {A B : R}
 
-/-- Over a domain, two monic models with `B ≠ 0` are equal exactly when `(A', B')` is `(A, B)`
-or `(-A, -B)`. -/
+/-- Over a domain, two monic models with $`B \ne 0` are equal exactly when $`(A', B')` is $`(A, B)`
+or $`(-A, -B)`. -/
 theorem model_eq_model_iff_of_ne_zero (hB : B ≠ 0) {A' B' : R} :
     model A B = model A' B' ↔ A' = A ∧ B' = B ∨ A' = -A ∧ B' = -B := by
   rw [model_eq_model_iff]
@@ -175,8 +185,8 @@ theorem model_eq_model_iff_of_ne_zero (hB : B ≠ 0) {A' B' : R} :
       linear_combination h₂
   · rintro (⟨rfl, rfl⟩ | ⟨rfl, rfl⟩) <;> constructor <;> ring
 
-/-- **The Montgomery equation and the monic model.** For `B ≠ 0` over a domain, `(x, y)`
-satisfies `B y² = x³ + A x² + x` exactly when `(B x, B² y)` lies on `model A B`. -/
+/-- *The Montgomery equation and the monic model.* For $`B \ne 0` over a domain, $`(x, y)`
+satisfies $`B y^2 = x^3 + A x^2 + x` exactly when $`(B x, B^2 y)` lies on {lean}`model A B`. -/
 theorem equation_model_iff (hB : B ≠ 0) (x y : R) :
     (model A B).toAffine.Equation (B * x) (B ^ 2 * y) ↔ B * y ^ 2 = x ^ 3 + A * x ^ 2 + x := by
   rw [Affine.equation_iff]
@@ -188,10 +198,10 @@ theorem equation_model_iff (hB : B ≠ 0) (x y : R) :
   · intro h
     linear_combination B ^ 3 * h
 
-/-- **Nonsingularity on the Montgomery curve and on the monic model.** For `B ≠ 0` over a domain,
-`(x, y)` is a nonsingular point of `B y² = x³ + A x² + x`, that is, it lies on the curve and one
-of the partial derivatives `3 x² + 2 A x + 1` and `2 B y` is nonzero, exactly when `(B x, B² y)` is
-a nonsingular point of `model A B`. -/
+/-- *Nonsingularity on the Montgomery curve and on the monic model.* For $`B \ne 0` over a domain,
+$`(x, y)` is a nonsingular point of $`B y^2 = x^3 + A x^2 + x`, that is, it lies on the curve and
+one of the partial derivatives $`3 x^2 + 2 A x + 1` and $`2 B y` is nonzero, exactly when
+$`(B x, B^2 y)` is a nonsingular point of {lean}`model A B`. -/
 theorem nonsingular_model_iff (hB : B ≠ 0) (x y : R) :
     (model A B).toAffine.Nonsingular (B * x) (B ^ 2 * y) ↔
       B * y ^ 2 = x ^ 3 + A * x ^ 2 + x ∧ (3 * x ^ 2 + 2 * A * x + 1 ≠ 0 ∨ 2 * B * y ≠ 0) := by
@@ -205,19 +215,19 @@ theorem nonsingular_model_iff (hB : B ≠ 0) (x y : R) :
   simp [hB]
 
 variable (A) in
-/-- The **distinguished point of order two** `T₀` of the monic Montgomery model, the affine point
-`(0, 0)`, defined when `B ≠ 0`. -/
+/-- The *distinguished point of order two* $`T_0` of the monic Montgomery model, the affine point
+$`(0, 0)`, defined when $`B \ne 0`. -/
 def twoTorsionPoint (hB : B ≠ 0) : (model A B).toAffine.Point :=
   .some 0 0 ((nonsingular_model_zero_zero A B).mpr (pow_ne_zero 2 hB))
 
 variable (A) in
-/-- The distinguished point of order two is the affine point `(0, 0)` of the monic model. -/
+/-- The distinguished point of order two is the affine point $`(0, 0)` of the monic model. -/
 theorem twoTorsionPoint_def (hB : B ≠ 0) :
     twoTorsionPoint A hB = .some 0 0 ((nonsingular_model_zero_zero A B).mpr (pow_ne_zero 2 hB)) :=
   (rfl)
 
 /-- An affine point of the monic model is the distinguished point of order two exactly when its
-`x`-coordinate is `0`: the equation forces `y² = 0` there. -/
+{lean}`x`-coordinate is $`0`: the equation forces $`y^2 = 0` there. -/
 theorem some_eq_twoTorsionPoint_iff (hB : B ≠ 0) {x y : R}
     (h : (model A B).toAffine.Nonsingular x y) :
     Affine.Point.some x y h = twoTorsionPoint A hB ↔ x = 0 := by
@@ -244,8 +254,8 @@ section Field
 
 variable {K : Type*} [Field K] {A B : K}
 
-/-- **The monic Montgomery model over a field** is elliptic exactly when `2`, `B` and `A² - 4`
-are nonzero. -/
+/-- *The monic Montgomery model over a field* is elliptic exactly when $`2`, {lean}`B` and
+$`A^2 - 4` are nonzero. -/
 theorem isElliptic_model_iff_ne_zero :
     (model A B).IsElliptic ↔ (2 : K) ≠ 0 ∧ B ≠ 0 ∧ A ^ 2 ≠ 4 := by
   simp [isElliptic_model_iff, sub_eq_zero]
@@ -253,21 +263,21 @@ theorem isElliptic_model_iff_ne_zero :
 variable [DecidableEq K]
 
 variable (A) in
-/-- The distinguished point of order two is killed by `2`. -/
+/-- The distinguished point of order two is killed by $`2`. -/
 @[simp]
 theorem twoTorsionPoint_add_self (hB : B ≠ 0) :
     twoTorsionPoint A hB + twoTorsionPoint A hB = 0 :=
   Affine.Point.add_self_of_Y_eq (by simp [Affine.negY])
 
 variable (A) in
-/-- **The distinguished point `(0, 0)` has order two** in the native group of the monic model. -/
+/-- *The distinguished point $`(0, 0)` has order two* in the native group of the monic model. -/
 @[simp]
 theorem addOrderOf_twoTorsionPoint (hB : B ≠ 0) : addOrderOf (twoTorsionPoint A hB) = 2 :=
   addOrderOf_eq_prime (by rw [two_nsmul, twoTorsionPoint_add_self]) (twoTorsionPoint_ne_zero A hB)
 
-/-- **The halves of the distinguished point of order two.** An affine point `(x, y)` of the monic
-model satisfies `P + P = (0, 0)` exactly when `x² = B²`, that is, when its Montgomery coordinate
-`x / B` is `±1`. -/
+/-- *The halves of the distinguished point of order two.* An affine point $`(x, y)` of the monic
+model satisfies $`P + P = (0, 0)` exactly when $`x^2 = B^2`, that is, when its Montgomery coordinate
+$`x / B` is $`\pm1`. -/
 theorem add_self_eq_twoTorsionPoint_iff (hB : B ≠ 0) {x y : K}
     (h : (model A B).toAffine.Nonsingular x y) :
     Affine.Point.some x y h + .some x y h = twoTorsionPoint A hB ↔ x ^ 2 = B ^ 2 := by

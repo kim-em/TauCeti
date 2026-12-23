@@ -9,23 +9,28 @@ public import TauCeti.AlgebraicGeometry.EllipticCurve.LocalPolynomial
 import Mathlib.Analysis.Complex.Norm
 import TauCeti.NumberTheory.ArithmeticFunction.LFunction
 import TauCeti.RingTheory.PowerSeries.Geometric.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Local coefficient bounds for Weierstrass L-functions
 
-Over a discrete valuation ring with finite residue field of order `q`, the inverse local
-polynomial has coefficients bounded by `(m + 1) q^{m/2}`. The local polynomial factors over `ℂ` as
-`(1 - α T)(1 - β T)` with `|α|, |β| ≤ √q` (`WeierstrassCurve.exists_map_localPolynomial_eq_mul`), so
-its inverse is the product of the two geometric series in `α T` and `β T`
-(`WeierstrassCurve.map_localPowerSeries_eq_mk_pow_mul_mk_pow`), whose coefficients are bounded
-termwise.
-The resulting bound on the local Euler factor uses the coefficients of `(1 - q⁻ˢ)⁻²`,
-the local factor of the squared Dedekind zeta function at a prime ideal of norm `q`.
+Over a discrete valuation ring with finite residue field of order $`q`, the inverse local polynomial
+has coefficients bounded by $`(m + 1) q^{m/2}`. The local polynomial factors over $`\mathbb{C}` as
+$`(1 - \alpha T)(1 - \beta T)` with $`|\alpha|, |\beta| \le \sqrt{q}`
+({name}`WeierstrassCurve.exists_map_localPolynomial_eq_mul`), so its inverse is the product of the
+two geometric series in $`\alpha T` and $`\beta T`
+({forward}`WeierstrassCurve.map_localPowerSeries_eq_mk_pow_mul_mk_pow`), whose coefficients are
+bounded termwise. The resulting bound on the local Euler factor uses the coefficients of
+$`(1 - q^{-s})^{-2}`, the local factor of the squared Dedekind zeta function at a prime ideal of
+norm $`q`.
 
 ## References
 
-* [J. Silverman, *The Arithmetic of Elliptic Curves*][silverman2009], V.1.1 and Appendix C, §16.
-* J. E. Cremona, *Algorithms for Modular Elliptic Curves*, 2nd ed., §2.6.
+* {cite "silverman2009"}[J. Silverman, _The Arithmetic of Elliptic Curves_], V.1.1 and Appendix C,
+  §16.
+* J. E. Cremona, _Algorithms for Modular Elliptic Curves_, 2nd ed., §2.6.
 -/
 
 public section
@@ -39,9 +44,10 @@ variable (R : Type*) [CommRing R] [IsDomain R] [IsDiscreteValuationRing R] {K : 
   [Finite (IsLocalRing.ResidueField R)]
 
 omit [Finite (IsLocalRing.ResidueField R)] in
-/-- **The local power series is a product of two geometric series.** If the local polynomial of a
-Weierstrass curve factors over `ℂ` as `(1 - α T)(1 - β T)`, then its inverse, the local power
-series `1 / f(T)`, is `(∑ αⁿ Tⁿ)(∑ βⁿ Tⁿ)`. -/
+/-- *The local power series is a product of two geometric series.* If the local polynomial of a
+Weierstrass curve factors over $`\mathbb{C}` as $`(1 - \alpha T)(1 - \beta T)`, then its inverse,
+the local power series $`1 / f(T)`, is
+$`\left(\sum_n \alpha^n T^n\right)\left(\sum_n \beta^n T^n\right)`. -/
 theorem map_localPowerSeries_eq_mk_pow_mul_mk_pow {α β : ℂ}
     (hf : (W.localPolynomial R).map (Int.castRingHom ℂ) = (1 - C α * X) * (1 - C β * X)) :
     PowerSeries.map (Int.castRingHom ℂ) (W.localPowerSeries R) =
@@ -57,9 +63,9 @@ theorem map_localPowerSeries_eq_mk_pow_mul_mk_pow {α β : ℂ}
     rw [Polynomial.constantCoeff_coe, Units.val_one]
     exact_mod_cast h0
 
-/-- **The local coefficient bound.** Over a discrete valuation ring whose residue field is finite of
-order `q`, the `m`-th coefficient of the local power series `1 / f(T)` of a Weierstrass curve has
-absolute value at most `(m + 1) q^{m/2}`. -/
+/-- *The local coefficient bound.* Over a discrete valuation ring whose residue field is finite of
+order $`q`, the {lean}`m`-th coefficient of the local power series $`1 / f(T)` of a Weierstrass
+curve has absolute value at most $`(m + 1) q^{m/2}`. -/
 theorem abs_coeff_localPowerSeries_le (m : ℕ) :
     |((PowerSeries.coeff m (W.localPowerSeries R) : ℤ) : ℝ)| ≤
       (m + 1) * √(Nat.card (IsLocalRing.ResidueField R)) ^ m := by
@@ -79,9 +85,9 @@ theorem abs_coeff_localPowerSeries_le (m : ℕ) :
         push_cast
         ring
 
-/-- The local Euler factor is dominated by `√n` times the factor `(1 - q⁻ˢ)⁻²`, with
-`q` the residue-field order. At a prime ideal of norm `q`, this is the local factor of
-the squared Dedekind zeta function `ζ_K(s)²`. -/
+/-- The local Euler factor is dominated by $`\sqrt{n}` times the factor $`(1 - q^{-s})^{-2}`, with
+$`q` the residue-field order. At a prime ideal of norm $`q`, this is the local factor of
+the squared Dedekind zeta function $`\zeta_K(s)^2`. -/
 theorem norm_localEulerFactor_le (n : ℕ) :
     ‖W.localEulerFactor R n‖ ≤
       √n * ArithmeticFunction.ofPowerSeries (Nat.card (IsLocalRing.ResidueField R))

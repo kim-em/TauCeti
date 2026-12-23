@@ -7,65 +7,77 @@ module
 
 public import TauCeti.AlgebraicGeometry.EllipticCurve.ModularForm
 import TauCeti.RingTheory.Localization.Away.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Modular forms on the smooth locus
 
-An element `f` of `ℤ[a₁, a₂, a₃, a₄, a₆][Δ⁻¹]` (`WeierstrassCurve.Universal.EllipticRing`) is a
-*weakly holomorphic modular form of weight `k`*
-(`WeierstrassCurve.IsWeaklyHolomorphicModularForm`), for an integer `k`, when
-`f(C • W) = u⁻ᵏ f(W)` for every elliptic Weierstrass curve `W` and every change of variables
-`C = (u, r, s, t)` over every commutative ring. Here `f(W)` is the value of `f` under the
-classifying homomorphism `W.specializeElliptic` of `W`. These are the weight-`k` invariants of the
-Weierstrass Hopf algebroid with the discriminant inverted, the Hopf-algebroid form of the sections
-of the `k`-th power of the Hodge line over the stack of smooth elliptic curves; in Katz's
-terminology they are the modular forms of level one that need not be holomorphic at the cusp. As
-over `ℂ`, where the weakly holomorphic modular forms are those holomorphic on the upper half-plane
-with a possible pole at the cusp, only the discriminant is inverted. Unlike the integral modular
-forms (`WeierstrassCurve.IsIntegralModularForm`), which live on the stack of stable curves, they
-may have negative weight: `Δ⁻¹` has weight `-12`.
+An element $`f` of $`\mathbb{Z}[a_1, a_2, a_3, a_4, a_6][\Delta^{-1}]`
+({name}`WeierstrassCurve.Universal.EllipticRing`) is a _weakly holomorphic modular form of weight
+$`k`_ ({forward}`WeierstrassCurve.IsWeaklyHolomorphicModularForm`), for an integer $`k`, when
+$`f(C \cdot W) = u^{-k} f(W)` for every elliptic Weierstrass curve $`W` and every change of
+variables $`C = (u, r, s, t)` over every commutative ring. Here $`f(W)` is the value of $`f` under
+the classifying homomorphism
+{name (full := WeierstrassCurve.specializeElliptic)}`specializeElliptic` of $`W`. These are the
+weight-$`k` invariants of the Weierstrass Hopf algebroid with the discriminant inverted, the
+Hopf-algebroid form of the sections of the $`k`-th power of the Hodge line over the stack of smooth
+elliptic curves; in Katz's terminology they are the modular forms of level one that need not be
+holomorphic at the cusp.
+As over $`\mathbb{C}`, where the weakly holomorphic modular forms are those holomorphic on the upper
+half-plane with a possible pole at the cusp, only the discriminant is inverted. Unlike the integral
+modular forms ({name}`WeierstrassCurve.IsIntegralModularForm`), which live on the stack of stable
+curves, they may have negative weight: $`\Delta^{-1}` has weight $`-12`.
 
-Every weakly holomorphic modular form is an integral modular form divided by a power of `Δ`
-(`WeierstrassCurve.isWeaklyHolomorphicModularForm_iff`): `f` has weight `k` exactly when
-`f = p Δ⁻ⁿ` for an integral modular form `p` of weight `m` with `k = m - 12n`. A polynomial `p` is
-a weakly holomorphic modular form of a natural weight `k` exactly when it is an integral modular
-form of weight `k` (`WeierstrassCurve.isWeaklyHolomorphicModularForm_algebraMap_iff`), because the
+Every weakly holomorphic modular form is an integral modular form divided by a power of $`\Delta`
+({forward}`WeierstrassCurve.isWeaklyHolomorphicModularForm_iff`): $`f` has weight $`k` exactly when
+$`f = p \Delta^{-n}` for an integral modular form $`p` of weight $`m` with $`k = m - 12n`. A
+polynomial $`p` is a weakly holomorphic modular form of a natural weight $`k` exactly when it is an
+integral modular form of weight $`k`
+({forward}`WeierstrassCurve.isWeaklyHolomorphicModularForm_algebraMap_iff`), because the
 transformation law of an integral modular form may be tested on elliptic curves alone
-(`WeierstrassCurve.isIntegralModularForm_iff_forall_isElliptic`). With Deligne's theorem
-(`WeierstrassCurve.isIntegralModularForm_iff`) this computes the ring of weakly holomorphic modular
-forms as the localization `ℤ[c₄, c₆, Δ][Δ⁻¹]` of the ring of integral modular forms, weight by
-weight; in particular every weakly holomorphic modular form lies in the subring
-`ℤ[c₄, c₆, Δ, Δ⁻¹]` (`WeierstrassCurve.IsWeaklyHolomorphicModularForm.mem_adjoin`).
+({name}`WeierstrassCurve.isIntegralModularForm_iff_forall_isElliptic`). With Deligne's theorem
+({name}`WeierstrassCurve.isIntegralModularForm_iff`) this computes the ring of weakly holomorphic
+modular forms as the localization $`\mathbb{Z}[c_4, c_6, \Delta][\Delta^{-1}]` of the ring of
+integral modular forms, weight by weight; in particular every weakly holomorphic modular form lies
+in the subring $`\mathbb{Z}[c_4, c_6, \Delta, \Delta^{-1}]`
+({forward}`WeierstrassCurve.IsWeaklyHolomorphicModularForm.mem_adjoin`).
 
 ## Main definitions
 
-* `WeierstrassCurve.IsWeaklyHolomorphicModularForm`: the predicate of being a weakly holomorphic
-  modular form of weight `k`.
-* `TauCeti.WeierstrassCurve.weaklyHolomorphicModularFormSubmodule`: the `ℤ`-submodule of weakly
-  holomorphic modular forms of weight `k`, forming a graded monoid across weights.
+* {forward}`WeierstrassCurve.IsWeaklyHolomorphicModularForm`: the predicate of being a weakly
+  holomorphic modular form of weight $`k`.
+* {forward}`TauCeti.WeierstrassCurve.weaklyHolomorphicModularFormSubmodule`: the
+  $`\mathbb{Z}`-submodule of weakly holomorphic modular forms of weight $`k`, forming a graded
+  monoid across weights.
 
 ## Main results
 
-* `WeierstrassCurve.IsWeaklyHolomorphicModularForm.add`, `.smul`, `.mul`, `.pow`: weakly
-  holomorphic modular forms of a fixed weight form a `ℤ`-module, and weights add under
-  multiplication.
-* `WeierstrassCurve.isWeaklyHolomorphicModularForm_algebraMap_iff`: on polynomials, weakly
-  holomorphic modular forms of weight `k ≥ 0` are the integral modular forms of weight `k`.
-* `WeierstrassCurve.isWeaklyHolomorphicModularForm_invSelf`: `Δ⁻¹` has weight `-12`.
-* `WeierstrassCurve.isWeaklyHolomorphicModularForm_iff`: the weakly holomorphic modular forms of
-  weight `k` are the quotients `p Δ⁻ⁿ` of integral modular forms `p` of weight `k + 12n`.
-* `WeierstrassCurve.IsWeaklyHolomorphicModularForm.mem_adjoin`: every weakly holomorphic modular
-  form lies in `ℤ[c₄, c₆, Δ, Δ⁻¹]`.
-* `WeierstrassCurve.IsWeaklyHolomorphicModularForm.inj_right`: a nonzero weakly holomorphic
+* {forward}`WeierstrassCurve.IsWeaklyHolomorphicModularForm.add`,
+  {forward}`WeierstrassCurve.IsWeaklyHolomorphicModularForm.smul`,
+  {forward}`WeierstrassCurve.IsWeaklyHolomorphicModularForm.mul`,
+  {forward}`WeierstrassCurve.IsWeaklyHolomorphicModularForm.pow`: weakly holomorphic modular forms
+  of a fixed weight form a $`\mathbb{Z}`-module, and weights add under multiplication.
+* {forward}`WeierstrassCurve.isWeaklyHolomorphicModularForm_algebraMap_iff`: on polynomials, weakly
+  holomorphic modular forms of weight $`k \ge 0` are the integral modular forms of weight $`k`.
+* {forward}`WeierstrassCurve.isWeaklyHolomorphicModularForm_invSelf`: $`\Delta^{-1}` has weight
+  $`-12`.
+* {forward}`WeierstrassCurve.isWeaklyHolomorphicModularForm_iff`: the weakly holomorphic modular
+  forms of weight $`k` are the quotients $`p \Delta^{-n}` of integral modular forms $`p` of weight
+  $`k + 12n`.
+* {forward}`WeierstrassCurve.IsWeaklyHolomorphicModularForm.mem_adjoin`: every weakly holomorphic
+  modular form lies in $`\mathbb{Z}[c_4, c_6, \Delta, \Delta^{-1}]`.
+* {forward}`WeierstrassCurve.IsWeaklyHolomorphicModularForm.inj_right`: a nonzero weakly holomorphic
   modular form has a unique weight.
 
 ## References
 
-* P. Deligne, *Courbes elliptiques : formulaire d'après J. Tate*, in *Modular functions of one
+* P. Deligne, _Courbes elliptiques : formulaire d'après J. Tate_, in *Modular functions of one
   variable IV*, Lecture Notes in Math. 476, Springer, 1975.
-* N. M. Katz, *p-adic properties of modular schemes and modular forms*, in *Modular functions of
+* N. M. Katz, _p-adic properties of modular schemes and modular forms_, in *Modular functions of
   one variable III*, Lecture Notes in Math. 350, Springer, 1973, §1.
-* T. Bauer, *Computation of the homotopy of the spectrum tmf*, in *Groups, homotopy and
+* T. Bauer, _Computation of the homotopy of the spectrum tmf_, in *Groups, homotopy and
   configuration spaces*, Geom. Topol. Monogr. 13 (2008), §3.
 -/
 
@@ -75,12 +87,13 @@ namespace WeierstrassCurve
 
 open MvPolynomial Universal IsLocalization.Away
 
-/-- An element `f` of `ℤ[a₁, a₂, a₃, a₄, a₆][Δ⁻¹]` is a *weakly holomorphic modular form of
-weight `k`* if `f(C • W) = u⁻ᵏ f(W)` for every elliptic Weierstrass curve `W` and every change of
-variables `C = (u, r, s, t)` over every commutative ring `R` (in `Type`). Here `f(W)` is the value
-`W.specializeElliptic f` of `f` under the classifying homomorphism of `W`. They are the
-Hopf-algebroid form of the sections of the `k`-th power of the Hodge line over the stack of smooth
-elliptic curves: the weight `k` is an arbitrary integer, and no condition at the cusp is imposed. -/
+/-- An element {lean}`f` of $`\mathbb{Z}[a_1, a_2, a_3, a_4, a_6][\Delta^{-1}]` is a *weakly
+holomorphic modular form of weight {lean}`k`* if $`f(C \cdot W) = u^{-k} f(W)` for every elliptic
+Weierstrass curve $`W` and every change of variables $`C = (u, r, s, t)` over every commutative ring
+$`R` (in {lean}`Type`). Here $`f(W)` is the value $`\operatorname{specializeElliptic}_W(f)` of
+{lean}`f` under the classifying homomorphism of $`W`. They are the Hopf-algebroid form of the
+sections of the {lean}`k`-th power of the Hodge line over the stack of smooth elliptic curves: the
+weight {lean}`k` is an arbitrary integer, and no condition at the cusp is imposed. -/
 def IsWeaklyHolomorphicModularForm (k : ℤ) (f : EllipticRing) : Prop :=
   ∀ (R : Type) [CommRing R] (W : WeierstrassCurve R) [W.IsElliptic] (C : VariableChange R),
     (C • W).specializeElliptic f = ↑(C.u⁻¹ ^ k) * W.specializeElliptic f
@@ -94,8 +107,8 @@ theorem isWeaklyHolomorphicModularForm_def : IsWeaklyHolomorphicModularForm k f 
 
 namespace IsWeaklyHolomorphicModularForm
 
-/-- The transformation law of a weakly holomorphic modular form of weight `k` under a change of
-variables. -/
+/-- The transformation law of a weakly holomorphic modular form of weight {lean}`k` under a change
+of variables. -/
 theorem specializeElliptic_smul (hf : IsWeaklyHolomorphicModularForm k f) {R : Type} [CommRing R]
     (W : WeierstrassCurve R) [W.IsElliptic] (C : VariableChange R) :
     (C • W).specializeElliptic f = ↑(C.u⁻¹ ^ k) * W.specializeElliptic f :=
@@ -117,14 +130,16 @@ theorem smul (hf : IsWeaklyHolomorphicModularForm k f) (n : ℤ) :
   rw [zsmul_eq_mul, map_mul, map_mul, map_intCast, map_intCast, hf.specializeElliptic_smul]
   ring
 
-/-- The product of weakly holomorphic modular forms of weights `k` and `l` has weight `k + l`. -/
+/-- The product of weakly holomorphic modular forms of weights {lean}`k` and {lean}`l` has weight
+$`k + l`. -/
 theorem mul (hf : IsWeaklyHolomorphicModularForm k f) (hg : IsWeaklyHolomorphicModularForm l g) :
     IsWeaklyHolomorphicModularForm (k + l) (f * g) := fun R _ W _ C ↦ by
   rw [map_mul, map_mul, hf.specializeElliptic_smul, hg.specializeElliptic_smul, zpow_add,
     Units.val_mul]
   ring
 
-/-- The `n`-th power of a weakly holomorphic modular form of weight `k` has weight `k * n`. -/
+/-- The {lean}`n`-th power of a weakly holomorphic modular form of weight {lean}`k` has weight
+$`k \cdot n`. -/
 theorem pow (hf : IsWeaklyHolomorphicModularForm k f) (n : ℕ) :
     IsWeaklyHolomorphicModularForm (k * n) (f ^ n) := fun R _ W _ C ↦ by
   rw [map_pow, map_pow, hf.specializeElliptic_smul, mul_pow, zpow_mul, zpow_natCast,
@@ -137,7 +152,7 @@ variable (k) in
 theorem isWeaklyHolomorphicModularForm_zero : IsWeaklyHolomorphicModularForm k 0 :=
   fun R _ W _ C ↦ by rw [map_zero, map_zero, mul_zero]
 
-/-- Every integer is a weakly holomorphic modular form of weight `0`. -/
+/-- Every integer is a weakly holomorphic modular form of weight $`0`. -/
 @[simp]
 theorem isWeaklyHolomorphicModularForm_intCast (n : ℤ) :
     IsWeaklyHolomorphicModularForm 0 (n : EllipticRing) :=
@@ -147,25 +162,26 @@ theorem isWeaklyHolomorphicModularForm_intCast (n : ℤ) :
 theorem isWeaklyHolomorphicModularForm_one : IsWeaklyHolomorphicModularForm 0 1 :=
   fun R _ W _ C ↦ by rw [map_one, map_one, zpow_zero, Units.val_one, mul_one]
 
-/-- **Integral modular forms on the smooth locus.** A polynomial in the Weierstrass coefficients
-is a weakly holomorphic modular form of a natural weight `k` exactly when it is an integral modular
-form of weight `k`: the transformation law of an integral modular form may be tested on elliptic
-curves alone. -/
+/-- *Integral modular forms on the smooth locus.* A polynomial in the Weierstrass coefficients is a
+weakly holomorphic modular form of a natural weight {lean}`k` exactly when it is an integral modular
+form of weight {lean}`k`: the transformation law of an integral modular form may be tested on
+elliptic curves alone. -/
 @[simp]
 theorem isWeaklyHolomorphicModularForm_algebraMap_iff {k : ℕ} {p : MvPolynomial Coeff ℤ} :
     IsWeaklyHolomorphicModularForm k (algebraMap _ _ p) ↔ IsIntegralModularForm k p := by
   simp only [isIntegralModularForm_iff_forall_isElliptic, IsWeaklyHolomorphicModularForm,
     specializeElliptic_algebraMap, zpow_natCast, Units.val_pow_eq_pow_val]
 
-/-- The inverse `Δ⁻¹` of the discriminant is a weakly holomorphic modular form of weight `-12`; it
-is not the image of an integral modular form, since those have nonnegative weight. -/
+/-- The inverse $`\Delta^{-1}` of the discriminant is a weakly holomorphic modular form of weight
+$`-12`; it is not the image of an integral modular form, since those have nonnegative weight. -/
 theorem isWeaklyHolomorphicModularForm_invSelf :
     IsWeaklyHolomorphicModularForm (-12) (invSelf curve.Δ) := fun R _ W _ C ↦ by
   simp [coe_inv_variableChange_Δ']
 
-/-- **Weakly holomorphic modular forms are quotients of integral modular forms by powers of `Δ`.**
-An element `f` of `ℤ[a₁, a₂, a₃, a₄, a₆][Δ⁻¹]` is a weakly holomorphic modular form of weight `k`
-exactly when `f = p Δ⁻ⁿ` for an integral modular form `p` of some weight `m` with `k = m - 12n`. -/
+/-- *Weakly holomorphic modular forms are quotients of integral modular forms by powers of
+{name}`Δ`.* An element {lean}`f` of $`\mathbb{Z}[a_1, a_2, a_3, a_4, a_6][\Delta^{-1}]` is a weakly
+holomorphic modular form of weight {lean}`k` exactly when $`f = p \Delta^{-n}` for an integral
+modular form $`p` of some weight $`m` with $`k = m - 12n`. -/
 theorem isWeaklyHolomorphicModularForm_iff : IsWeaklyHolomorphicModularForm k f ↔
     ∃ (m n : ℕ) (p : MvPolynomial Coeff ℤ), k = m - 12 * n ∧ IsIntegralModularForm m p ∧
       f = algebraMap _ _ p * invSelf curve.Δ ^ n := by
@@ -189,8 +205,9 @@ theorem isWeaklyHolomorphicModularForm_iff : IsWeaklyHolomorphicModularForm k f 
       (isWeaklyHolomorphicModularForm_invSelf.pow n) using 1
     ring
 
-/-- **The ring `ℤ[c₄, c₆, Δ, Δ⁻¹]`.** Every weakly holomorphic modular form lies in the subring of
-`ℤ[a₁, a₂, a₃, a₄, a₆][Δ⁻¹]` generated by `c₄`, `c₆`, `Δ` and `Δ⁻¹`. -/
+/-- *The ring $`\mathbb{Z}[c_4, c_6, \Delta, \Delta^{-1}]`.* Every weakly holomorphic modular form
+lies in the subring of $`\mathbb{Z}[a_1, a_2, a_3, a_4, a_6][\Delta^{-1}]` generated by {name}`c₄`,
+{name}`c₆`, {name}`Δ` and $`\Delta^{-1}`. -/
 theorem IsWeaklyHolomorphicModularForm.mem_adjoin (hf : IsWeaklyHolomorphicModularForm k f) :
     f ∈ Algebra.adjoin ℤ {algebraMap _ EllipticRing curve.c₄, algebraMap _ EllipticRing curve.c₆,
       algebraMap _ EllipticRing curve.Δ, invSelf curve.Δ} := by
@@ -224,8 +241,9 @@ namespace TauCeti.WeierstrassCurve
 
 open _root_.WeierstrassCurve
 
-/-- The `ℤ`-submodule of `ℤ[a₁, a₂, a₃, a₄, a₆][Δ⁻¹]` consisting of weakly holomorphic modular
-forms of weight `k` for the Weierstrass coordinate-change action. -/
+/-- The $`\mathbb{Z}`-submodule of $`\mathbb{Z}[a_1, a_2, a_3, a_4, a_6][\Delta^{-1}]` consisting of
+weakly holomorphic modular forms of weight {lean}`k` for the Weierstrass coordinate-change action.
+-/
 noncomputable def weaklyHolomorphicModularFormSubmodule (k : ℤ) :
     Submodule ℤ Universal.EllipticRing where
   carrier := {f | IsWeaklyHolomorphicModularForm k f}

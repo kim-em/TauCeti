@@ -7,6 +7,9 @@ module
 
 public import TauCeti.AlgebraicGeometry.EllipticCurve.Isogeny.RelativeFrobenius.Verschiebung.Basic
 public import TauCeti.AlgebraicGeometry.EllipticCurve.Isogeny.RelativeFrobenius.Naturality
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Naturality of Verschiebung
@@ -23,12 +26,12 @@ relative Frobenius. No perfectness or algebraicity assumption on the field exten
 
 ## Main results
 
-* `TauCeti.Isogeny.verschiebungIsogeny_map`: compatibility with field extension.
-* `TauCeti.Isogeny.comp_verschiebungIsogeny`: the naturality square for an isogeny.
+* {forward}`TauCeti.Isogeny.verschiebungIsogeny_map`: compatibility with field extension.
+* {forward}`TauCeti.Isogeny.comp_verschiebungIsogeny`: the naturality square for an isogeny.
 
 ## References
 
-* [J. Silverman, *The Arithmetic of Elliptic Curves*][silverman2009], III.6.
+* {cite "silverman2009"}[J. Silverman, _The Arithmetic of Elliptic Curves_], III.6.
 -/
 
 public section
@@ -57,11 +60,12 @@ theorem verschiebungIsogeny_map {K : Type*} [Field K]
   refine (transport _ _).trans ?_
   rw [relativeFrobeniusIsogeny_map, dual_relativeFrobeniusIsogeny]
 
-/-- The Verschiebung square commutes with every isogeny: `φ ∘ V₁ = V₂ ∘ φ⁽ᵖ⁾`.
-The isogeny on the right is Frobenius-twisted, including over imperfect fields.
+/-- The Verschiebung square commutes with every isogeny:
+$`\varphi \circ V_1 = V_2 \circ \varphi^{(p)}`. The isogeny on the right is Frobenius-twisted,
+including over imperfect fields.
 
-This is not a simp lemma: when `φ` is relative Frobenius, the left side also rewrites by
-`relativeFrobeniusIsogeny_comp`, producing a different naturality square. -/
+This is not a simp lemma: when {lean}`φ` is relative Frobenius, the left side also rewrites by
+{name}`relativeFrobeniusIsogeny_comp`, producing a different naturality square. -/
 theorem comp_verschiebungIsogeny {W₁ W₂ : WeierstrassCurve.Affine F}
     [W₁.IsElliptic] [W₂.IsElliptic] (φ : Isogeny W₁ W₂) :
     φ.comp (verschiebungIsogeny p W₁) =

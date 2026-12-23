@@ -8,6 +8,8 @@ module
 public import TauCeti.AlgebraicGeometry.EllipticCurve.Scheme.MulBy
 public import TauCeti.AlgebraicGeometry.EllipticCurve.Isogeny.MulByInt.Separability
 
+set_option doc.verso true
+
 /-!
 # Differential of multiplication on a projective Weierstrass curve
 
@@ -20,8 +22,8 @@ scheme map acts on the transported invariant differential by multiplication by i
 /-!
 ## References
 
-* N. Katz and B. Mazur, *Arithmetic Moduli of Elliptic Curves*, 2.3.1.
-* J. H. Silverman, *The Arithmetic of Elliptic Curves*, III.5.4.
+* N. Katz and B. Mazur, _Arithmetic Moduli of Elliptic Curves_, 2.3.1.
+* J. H. Silverman, _The Arithmetic of Elliptic Curves_, III.5.4.
 -/
 
 public section
@@ -32,7 +34,7 @@ variable {K : Type*} [Field K] (W : WeierstrassCurve K) [W.IsElliptic]
 
 noncomputable section
 
-/-- Pullback along the projective scheme morphism `[n]`, expressed on the affine equation's
+/-- Pullback along the projective scheme morphism $`[n]`, expressed on the affine equation's
 function field and transported back to the projective function field. -/
 noncomputable def projModelMulByFunctionFieldAlgHom (n : ℤ) [NeZero n] :
     W.projModel.functionField →ₐ[K] W.projModel.functionField :=
@@ -40,8 +42,8 @@ noncomputable def projModelMulByFunctionFieldAlgHom (n : ℤ) [NeZero n] :
     ((TauCeti.Isogeny.mulByIntIsogenyOfNeZero W.toAffine (NeZero.ne n)).fieldPullback.comp
       W.projModelFunctionFieldAlgEquiv.toAlgHom)
 
-/-- The algebra homomorphism `projModelMulByFunctionFieldAlgHom` is the pullback on function fields
-induced by the scheme morphism `[n]`. -/
+/-- The algebra homomorphism {name}`projModelMulByFunctionFieldAlgHom` is the pullback on function
+fields induced by the scheme morphism $`[n]`. -/
 @[simp]
 theorem projModelMulByFunctionFieldAlgHom_toRingHom (n : ℤ) [NeZero n] :
     ↑(W.projModelMulByFunctionFieldAlgHom n) = W.mulByFunctionFieldPullback n := by
@@ -50,9 +52,9 @@ theorem projModelMulByFunctionFieldAlgHom_toRingHom (n : ℤ) [NeZero n] :
   simp [projModelMulByFunctionFieldAlgHom, ← AlgEquiv.coe_toRingEquiv,
     W.projModelFunctionFieldEquiv_mulByFunctionFieldPullback]
 
-/-- **The scheme-theoretic multiplication map acts on the invariant differential by `n`.**
+/-- *The scheme-theoretic multiplication map acts on the invariant differential by {lean}`n`.*
 Transport the invariant differential of the affine equation to the function field of the
-projective model. Pullback along the scheme map `[n]` is then multiplication by `n`. -/
+projective model. Pullback along the scheme map $`[n]` is then multiplication by {lean}`n`. -/
 @[simp]
 theorem mapSemilinear_projModelMulBy_invariantDifferential (n : ℤ) [NeZero n] :
     KaehlerDifferential.mapSemilinear

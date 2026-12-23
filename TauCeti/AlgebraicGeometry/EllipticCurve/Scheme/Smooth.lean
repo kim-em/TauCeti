@@ -19,63 +19,78 @@ public import TauCeti.RingTheory.Smooth.Jacobian
 import TauCeti.AlgebraicGeometry.EllipticCurve.Affine.CoordinateRing.FormallySmooth
 import TauCeti.AlgebraicGeometry.EllipticCurve.Projective.Chart.Affine
 import TauCeti.AlgebraicGeometry.EllipticCurve.Scheme.Chart
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Smoothness of the projective Weierstrass model
 
-If the discriminant of a Weierstrass curve `W` over a commutative ring `R` is a unit, the
-projective Weierstrass model `W.projModel` is smooth of relative dimension one over `Spec R`.
+If the discriminant of a Weierstrass curve $`W` over a commutative ring $`R` is a unit, the
+projective Weierstrass model {name}`WeierstrassCurve.projModel` of $`W` is smooth of relative
+dimension one over $`\operatorname{Spec} R`.
 
-The proof is chart by chart. On the standard affine chart `Xᵢ ≠ 0`, presented as
-`R[X₀, X₁, X₂] ⧸ (W, Xᵢ - 1)`, the Jacobian minor of the two relations with respect to the
-variables `Xⱼ` and `Xᵢ` (for `j ≠ i`) is the partial derivative `∂W/∂Xⱼ`; inverting it gives a
-standard smooth algebra of relative dimension `3 - 2 = 1`. The two partial derivatives `∂W/∂Xⱼ`,
-`j ≠ i`, generate the unit ideal of the chart ring: at a point with residue field `k`, the image
-of the point is a nonzero solution of the projective equation over `k`, hence nonsingular since
-the discriminant is a unit in `k`, and Euler's relation `3W = Σ Xⱼ ∂W/∂Xⱼ` with `Xᵢ = 1` shows that
-some `∂W/∂Xⱼ` with `j ≠ i` is nonzero there.
+The proof is chart by chart. On the standard affine chart $`X_i \ne 0`, presented as
+$`R[X_0, X_1, X_2] / (W, X_i - 1)`, the Jacobian minor of the two relations with respect to the
+variables $`X_j` and $`X_i` (for $`j \ne i`) is the partial derivative $`\partial W/\partial X_j`;
+inverting it gives a standard smooth algebra of relative dimension $`3 - 2 = 1`. The two partial
+derivatives $`\partial W/\partial X_j`, $`j \ne i`, generate the unit ideal of the chart ring: at a
+point with residue field $`k`, the image of the point is a nonzero solution of the projective
+equation over $`k`, hence nonsingular since the discriminant is a unit in $`k`, and Euler's relation
+$`3W = \Sigma X_j \partial W/\partial X_j` with $`X_i = 1` shows that some
+$`\partial W/\partial X_j` with $`j \ne i` is nonzero there.
 
-Conversely, if `W.projModel` is smooth over `Spec R` then the discriminant is a unit. Smoothness
-makes the ring of the chart `Z ≠ 0`, the spectrum of the affine coordinate ring of `W`, formally
-smooth over `R`. If the discriminant lay in a maximal ideal `m`, the model would acquire a singular
-point over an algebraic closure of `R ⧸ m`, which obstructs formal smoothness
-(`WeierstrassCurve.Affine.not_formallySmooth_coordinateRing_of_isSingular`).
+Conversely, if {name}`WeierstrassCurve.projModel` of $`W` is smooth over $`\operatorname{Spec} R`
+then the discriminant is a unit. Smoothness makes the ring of the chart $`Z \ne 0`, the spectrum of
+the affine coordinate ring of $`W`, formally smooth over $`R`. If the discriminant lay in a maximal
+ideal $`m`, the model would acquire a singular point over an algebraic closure of $`R / m`, which
+obstructs formal smoothness
+({name}`WeierstrassCurve.Affine.not_formallySmooth_coordinateRing_of_isSingular`).
 
 ## Main results
 
-* `WeierstrassCurve.Projective.isStandardSmoothOfRelativeDimension_localizationAway_pderiv`: the
-  chart `Xᵢ ≠ 0` is standard smooth of relative dimension one where `∂W/∂Xⱼ` is invertible,
-  `j ≠ i`; no ellipticity is needed.
-* `WeierstrassCurve.Projective.span_range_mk_pderiv_eq_top`: for an elliptic curve, these partial
-  derivatives generate the unit ideal of the chart.
-* `WeierstrassCurve.smoothOfRelativeDimension_one_projModelOver`: the projective model of an
-  elliptic Weierstrass curve is smooth of relative dimension one over the base.
-* `WeierstrassCurve.smooth_projModelOver`: the projective model of an elliptic Weierstrass curve
-  is smooth over the base.
-* `WeierstrassCurve.smooth_projModelOver_iff`: a Weierstrass curve has smooth projective model
-  over the base exactly when its discriminant is a unit.
-* `WeierstrassCurve.topologicalKrullDim_projModel`: over a field, the projective model of an
-  elliptic curve has dimension one.
-* `WeierstrassCurve.isDiscreteValuationRing_stalk_projModel`: over a field, the local rings of the
-  projective model of an elliptic curve at its codimension-one points are discrete valuation rings.
-* `WeierstrassCurve.isCurveOver_projModel` and `WeierstrassCurve.projModelCurve`: over a field,
-  the projective model of an elliptic curve is a curve, and a regular proper curve.
+* {forward}`WeierstrassCurve.Projective.isStandardSmoothOfRelativeDimension_localizationAway_pderiv`:
+  the chart $`X_i \ne 0` is standard smooth of relative dimension one where
+  $`\partial W/\partial X_j` is invertible, $`j \ne i`; no ellipticity is needed.
+* {forward}`WeierstrassCurve.Projective.span_range_mk_pderiv_eq_top`: for an elliptic curve, these
+  partial derivatives generate the unit ideal of the chart.
+* {forward}`WeierstrassCurve.smoothOfRelativeDimension_one_projModelOver`: the projective model of
+  an elliptic Weierstrass curve is smooth of relative dimension one over the base.
+* {forward}`WeierstrassCurve.smooth_projModelOver`: the projective model of an elliptic Weierstrass
+  curve is smooth over the base.
+* {forward}`WeierstrassCurve.smooth_projModelOver_iff`: a Weierstrass curve has smooth projective
+  model over the base exactly when its discriminant is a unit.
+* {forward}`WeierstrassCurve.topologicalKrullDim_projModel`: over a field, the projective model of
+  an elliptic curve has dimension one.
+* {forward}`WeierstrassCurve.isDiscreteValuationRing_stalk_projModel`: over a field, the local rings
+  of the projective model of an elliptic curve at its codimension-one points are discrete valuation
+  rings.
+* {forward}`WeierstrassCurve.isCurveOver_projModel` and {forward}`WeierstrassCurve.projModelCurve`:
+  over a field, the projective model of an elliptic curve is a curve, and a regular proper curve.
 
 ## References
 
-* N. M. Katz and B. Mazur, *Arithmetic Moduli of Elliptic Curves*, 2.2.
-* P. Deligne and M. Rapoport, *Les schémas de modules de courbes elliptiques*, II.1.
+* N. M. Katz and B. Mazur, _Arithmetic Moduli of Elliptic Curves_, 2.2.
+* P. Deligne and M. Rapoport, _Les schémas de modules de courbes elliptiques_, II.1.
 * Stacks Project, Tag 00T7.
 
 ## Provenance
 
-`smooth_projModelOver` is adapted from AINTLIB (`github.com/CBirkbeck/AINTLIB`, Apache-2.0) at
-commit `c3415f32a313e19ace43e05479aeaa0d56ca287a`, directory
-`projects/ModularCurves/ModularCurves/EllipticCurve/`: the unnamed instance
-`Smooth universalCurveπ` in `PointsDictionary.lean` and its universe-polymorphic counterpart
-`Smooth (projModelπ universalWeierstrassLocU)` in `GroupLawAxioms.lean`, which treat only the
-universal Weierstrass curve over `ℤ[a₁, a₂, a₃, a₄, a₆][Δ⁻¹]`. Here the instance is stated for
-every elliptic Weierstrass curve over every commutative ring.
+{forward (full := WeierstrassCurve.smooth_projModelOver)}`smooth_projModelOver` is adapted from
+AINTLIB ([github.com/CBirkbeck/AINTLIB][AINTLIB], Apache-2.0) at commit
+[c3415f32a313e19ace43e05479aeaa0d56ca287a][AINTLIB-c3415f3], directory
+[projects/ModularCurves/ModularCurves/EllipticCurve/](https://github.com/CBirkbeck/AINTLIB/tree/c3415f32a313e19ace43e05479aeaa0d56ca287a/projects/ModularCurves/ModularCurves/EllipticCurve):
+the unnamed instance asserting smoothness of the source's universal curve morphism (universalCurveπ
+there) in [PointsDictionary.lean][PointsDictionary] and its universe-polymorphic counterpart
+asserting smoothness of the source's structure morphism projModelπ of the universal Weierstrass
+curve universalWeierstrassLocU in [GroupLawAxioms.lean][GroupLawAxioms], which treat only the
+universal Weierstrass curve over $`\mathbb{Z}[a_1, a_2, a_3, a_4, a_6][\Delta^{-1}]`. Here the
+instance is stated for every elliptic Weierstrass curve over every commutative ring.
+
+[AINTLIB]: https://github.com/CBirkbeck/AINTLIB
+[AINTLIB-c3415f3]: https://github.com/CBirkbeck/AINTLIB/tree/c3415f32a313e19ace43e05479aeaa0d56ca287a
+[PointsDictionary]: https://github.com/CBirkbeck/AINTLIB/blob/c3415f32a313e19ace43e05479aeaa0d56ca287a/projects/ModularCurves/ModularCurves/EllipticCurve/PointsDictionary.lean
+[GroupLawAxioms]: https://github.com/CBirkbeck/AINTLIB/blob/c3415f32a313e19ace43e05479aeaa0d56ca287a/projects/ModularCurves/ModularCurves/EllipticCurve/GroupLawAxioms.lean
 -/
 
 public section
@@ -88,13 +103,15 @@ namespace WeierstrassCurve.Projective
 
 variable {R : Type u} [CommRing R] (W' : Projective R) {i j : Fin 3}
 
-/-- The presentation of the chart `Xᵢ ≠ 0` by the relations `W` and `Xᵢ - 1`, with the square
-Jacobian minor taken with respect to `Xⱼ` and `Xᵢ`. -/
+/-- The presentation of the chart $`X_i \ne 0` by the relations $`W` and $`X_i - 1`, with the square
+Jacobian minor taken with respect to $`X_j` and $`X_i`. -/
 private noncomputable def chartPresentation (hji : j ≠ i) :
     Algebra.PreSubmersivePresentation R (W'.ChartRing i) (Fin 3) (Fin 2) :=
   .naive ![j, i] (Matrix.injective_pair_iff_ne.mpr hji)
 
-/-- The Jacobian minor `det [[∂W/∂Xⱼ, ∂(Xᵢ - 1)/∂Xⱼ], [∂W/∂Xᵢ, ∂(Xᵢ - 1)/∂Xᵢ]]` is `∂W/∂Xⱼ`. -/
+/-- The Jacobian minor
+$`\det [[\partial W/\partial X_j, \partial(X_i - 1)/\partial X_j], [\partial W/\partial X_i, \partial(X_i - 1)/\partial X_i]]`
+is $`\partial W/\partial X_j`. -/
 private theorem chartPresentation_jacobian (hji : j ≠ i) :
     (W'.chartPresentation hji).jacobian = Ideal.Quotient.mk _ (pderiv j W'.polynomial) := by
   rw [Algebra.PreSubmersivePresentation.jacobian_eq_jacobiMatrix_det, Matrix.det_fin_two,
@@ -106,8 +123,9 @@ private theorem chartPresentation_jacobian (hji : j ≠ i) :
   -- the naive presentation maps polynomials to the chart ring by the quotient map
   rfl
 
-/-- The standard affine chart `Xᵢ ≠ 0` of the projective Weierstrass cubic becomes standard smooth
-of relative dimension one after inverting the partial derivative `∂W/∂Xⱼ`, for `j ≠ i`. -/
+/-- The standard affine chart $`X_i \ne 0` of the projective Weierstrass cubic becomes standard
+smooth of relative dimension one after inverting the partial derivative $`\partial W/\partial X_j`,
+for $`j \ne i`. -/
 theorem isStandardSmoothOfRelativeDimension_localizationAway_pderiv (hji : j ≠ i) :
     Algebra.IsStandardSmoothOfRelativeDimension 1 R
       (Localization.Away (Ideal.Quotient.mk (Ideal.span (Set.range (W'.chartRelation i)))
@@ -122,8 +140,8 @@ theorem isStandardSmoothOfRelativeDimension_localizationAway_pderiv (hji : j ≠
 
 variable (i)
 
-/-- On the standard affine chart `Xᵢ ≠ 0` of an elliptic Weierstrass cubic, the partial derivatives
-`∂W/∂Xⱼ` with `j ≠ i` generate the unit ideal. -/
+/-- On the standard affine chart $`X_i \ne 0` of an elliptic Weierstrass cubic, the partial
+derivatives $`\partial W/\partial X_j` with $`j \ne i` generate the unit ideal. -/
 theorem span_range_mk_pderiv_eq_top [W'.IsElliptic] :
     Ideal.span (Set.range fun j : {j : Fin 3 // j ≠ i} ↦
       Ideal.Quotient.mk (Ideal.span (Set.range (W'.chartRelation i)))
@@ -176,8 +194,8 @@ theorem span_range_mk_pderiv_eq_top [W'.IsElliptic] :
     exacts [hi, hpd k hk]
   rcases hns with h | h | h <;> exact h (hall _)
 
-/-- The standard affine chart `Xᵢ ≠ 0` of an elliptic Weierstrass cubic is, locally on the chart,
-standard smooth of relative dimension one over the base. -/
+/-- The standard affine chart $`X_i \ne 0` of an elliptic Weierstrass cubic is, locally on the
+chart, standard smooth of relative dimension one over the base. -/
 theorem locally_isStandardSmoothOfRelativeDimension_algebraMap [W'.IsElliptic] :
     RingHom.Locally (RingHom.IsStandardSmoothOfRelativeDimension 1)
       (algebraMap R (W'.ChartRing i)) := by
@@ -194,9 +212,10 @@ namespace WeierstrassCurve
 
 variable {R : Type u} [CommRing R] (W : WeierstrassCurve R)
 
-/-- The chart `Spec A_(Xᵢ) ⟶ projModel W` followed by the structure morphism is smooth of relative
-dimension one: it is `Spec` of the structure map of the chart ring, up to the isomorphism
-`awayEquivChartRing`. -/
+/-- The chart $`\operatorname{Spec} A_{X_i} \longrightarrow \operatorname{projModel}(W)` followed by
+the structure morphism is smooth of relative dimension one: it is {name}`Spec` of the structure map
+of the chart ring, up to the isomorphism
+{name (full := WeierstrassCurve.Projective.awayEquivChartRing)}`awayEquivChartRing`. -/
 private theorem smoothOfRelativeDimension_awayι_projModelOver [W.IsElliptic] (i : Fin 3) :
     SmoothOfRelativeDimension 1
       (Proj.awayι _ _ (W.toProjective.coord_mem_grading i) one_pos ≫ W.projModelOver) := by
@@ -225,14 +244,14 @@ instance smooth_projModelOver [W.IsElliptic] : Smooth W.projModelOver :=
   SmoothOfRelativeDimension.smooth 1 W.projModelOver
 
 /-- The projective model of an elliptic curve is smooth of relative dimension one over the base,
-as a scheme over `Spec R`. -/
+as a scheme over $`\operatorname{Spec} R`. -/
 instance smoothOfRelativeDimension_over_projModel [W.IsElliptic] :
     SmoothOfRelativeDimension 1 (W.projModel ↘ Spec (.of R)) := by
   rw [over_projModel]
   infer_instance
 
 /-- Projective smoothness implies formal smoothness of each standard affine chart ring over
-`R`. -/
+{name (scope := "Mathlib.FieldTheory.Finite.Polynomial")}`MvPolynomial.R`. -/
 private theorem formallySmooth_chartRing_of_smooth_projModelOver [Smooth W.projModelOver]
     (i : Fin 3) : Algebra.FormallySmooth R (W.toProjective.ChartRing i) := by
   have : Smooth (W.chartι i ≫ W.projModelOver) := inferInstance
@@ -240,8 +259,8 @@ private theorem formallySmooth_chartRing_of_smooth_projModelOver [Smooth W.projM
     RingHom.smooth_algebraMap] at this
   infer_instance
 
-/-- **The projective Weierstrass model is smooth over the base exactly when the discriminant is a
-unit.** -/
+/-- *The projective Weierstrass model is smooth over the base exactly when the discriminant is a
+unit.* -/
 theorem smooth_projModelOver_iff : Smooth W.projModelOver ↔ W.IsElliptic := by
   refine ⟨fun _ ↦ ?_, fun _ ↦ inferInstance⟩
   have := W.formallySmooth_chartRing_of_smooth_projModelOver 2

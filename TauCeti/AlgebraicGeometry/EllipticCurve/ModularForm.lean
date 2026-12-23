@@ -10,93 +10,109 @@ public import TauCeti.AlgebraicGeometry.EllipticCurve.Universal
 public import TauCeti.AlgebraicGeometry.EllipticCurve.VariableChange.Representable
 public import TauCeti.RingTheory.MvPolynomial.ToricIdeal.Basic
 public import TauCeti.RingTheory.MvPolynomial.WeightedHomogeneous
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Integral modular forms of the Weierstrass coordinate-change action
 
-A polynomial `f ∈ ℤ[a₁, a₂, a₃, a₄, a₆]` in the coefficients of the universal Weierstrass curve
-is an *integral modular form of weight `k`* (`WeierstrassCurve.IsIntegralModularForm`) when
-`f(C • W) = u⁻ᵏ f(W)` for every Weierstrass curve `W` and every admissible change of variables
-`C = (u, r, s, t)` over every commutative ring. These are the weight-`k` invariants of the
-Weierstrass Hopf algebroid, the integral modular forms of level one of Deligne's formulaire. The
-invariants `c₄`, `c₆` and `Δ` of the universal curve are such forms, of weights `4`, `6` and `12`.
+A polynomial $`f \in \mathbb{Z}[a_1, a_2, a_3, a_4, a_6]` in the coefficients of the universal
+Weierstrass curve is an _integral modular form of weight $`k`_
+({forward}`WeierstrassCurve.IsIntegralModularForm`) when $`f(C \cdot W) = u^{-k} f(W)` for every
+Weierstrass curve $`W` and every admissible change of variables $`C = (u, r, s, t)` over every
+commutative ring. These are the weight-$`k` invariants of the Weierstrass Hopf algebroid, the
+integral modular forms of level one of Deligne's formulaire. The invariants $`c_4`, $`c_6` and
+$`\Delta` of the universal curve are such forms, of weights $`4`, $`6` and $`12`.
 
-The weight of a coefficient `aᵢ` is `i` (`WeierstrassCurve.coefficientWeight`): the scaling
-`C = (u, 0, 0, 0)` sends `aᵢ` to `u⁻ⁱ aᵢ`. Since the definition quantifies over all coefficient
-rings, it can be tested on the scaling by a unit `u` with `u⁻¹ = 2` over `ℚ[a₁, ⋯, a₆]`, which
-multiplies every monomial of weight `n` by `2ⁿ`: an integral modular form of weight `k` is
-weighted homogeneous of weight `k`. Over `ℤ` alone the only units are `±1`, which separate
-weights only modulo `2`, so this quantification is essential.
+The weight of a coefficient $`a_i` is $`i` ({name}`WeierstrassCurve.coefficientWeight`): the scaling
+$`C = (u, 0, 0, 0)` sends $`a_i` to $`u^{-i} a_i`. Since the definition quantifies over all
+coefficient rings, it can be tested on the scaling by a unit $`u` with $`u^{-1} = 2` over
+$`\mathbb{Q}[a_1, \cdots, a_6]`, which multiplies every monomial of weight $`n` by $`2^n`: an
+integral modular form of weight $`k` is weighted homogeneous of weight $`k`. Over $`\mathbb{Z}`
+alone the only units are $`\pm1`, which separate weights only modulo $`2`, so this quantification is
+essential.
 
-On the subring `ℤ[c₄, c₆, Δ]` every change of variables acts through its `u` alone, so there the
-weight-`k` modular forms are exactly the weighted homogeneous elements of weight `k`
-(`WeierstrassCurve.isIntegralModularForm_iff_of_mem_adjoin`).
+On the subring $`\mathbb{Z}[c_4, c_6, \Delta]` every change of variables acts through its $`u`
+alone, so there the weight-$`k` modular forms are exactly the weighted homogeneous elements of
+weight $`k` ({forward}`WeierstrassCurve.isIntegralModularForm_iff_of_mem_adjoin`).
 
-After inverting `6`, every Weierstrass equation is carried by a change of variables
-`(1/6, r, s, t)` to the short equation `y² = x³ - 27c₄x - 54c₆`. Hence an integral modular form
-`f` of weight `k` satisfies `6ᵏ f = f(0, 0, 0, -27c₄, -54c₆)`, a polynomial in `c₄` and `c₆`.
-Conversely, since the universal curve and change of variables are defined together over the
-torsion-free ring `ℤ[u, u⁻¹, r, s, t][a₁, ⋯, a₆]`, the transformation law of `n • f` for a
-nonzero integer `n` implies that of `f`. Together these describe the integral modular forms of
-weight `k` as the weighted homogeneous `f` of weight `k` with `6ⁿ f ∈ ℤ[c₄, c₆]` for some `n`
-(`WeierstrassCurve.isIntegralModularForm_iff_exists_six_pow_mul_mem_adjoin`).
+After inverting $`6`, every Weierstrass equation is carried by a change of variables
+$`(1/6, r, s, t)` to the short equation $`y^2 = x^3 - 27c_4x - 54c_6`. Hence an integral modular
+form $`f` of weight $`k` satisfies $`6^k f = f(0, 0, 0, -27c_4, -54c_6)`, a polynomial in $`c_4` and
+$`c_6`. Conversely, since the universal curve and change of variables are defined together over the
+torsion-free ring $`\mathbb{Z}[u, u^{-1}, r, s, t][a_1, \cdots, a_6]`, the transformation law of
+$`n \cdot f` for a nonzero integer $`n` implies that of $`f`. Together these describe the integral
+modular forms of weight $`k` as the weighted homogeneous $`f` of weight $`k` with
+$`6^n f \in \mathbb{Z}[c_4, c_6]` for some $`n`
+({forward}`WeierstrassCurve.isIntegralModularForm_iff_exists_six_pow_mul_mem_adjoin`).
 
-By Deligne's theorem every integral modular form lies in `ℤ[c₄, c₆, Δ]`
-(`WeierstrassCurve.IsIntegralModularForm.mem_adjoin`). Together with the description of the
-modular forms in `ℤ[c₄, c₆, Δ]` above, this determines the ring of
-integral modular forms of level one: an integral modular form of weight `k` is exactly a weighted
-homogeneous element of weight `k` of `ℤ[c₄, c₆, Δ]` (`WeierstrassCurve.isIntegralModularForm_iff`),
-and this subring is presented by the single relation `c₄³ - c₆² = 1728Δ`
-(`WeierstrassCurve.adjoinC₄C₆ΔEquiv`).
+By Deligne's theorem every integral modular form lies in $`\mathbb{Z}[c_4, c_6, \Delta]`
+({forward}`WeierstrassCurve.IsIntegralModularForm.mem_adjoin`). Together with the description of the
+modular forms in $`\mathbb{Z}[c_4, c_6, \Delta]` above, this determines the ring of integral modular
+forms of level one: an integral modular form of weight $`k` is exactly a weighted homogeneous
+element of weight $`k` of $`\mathbb{Z}[c_4, c_6, \Delta]`
+({forward}`WeierstrassCurve.isIntegralModularForm_iff`), and this subring is presented by the single
+relation $`c_4^3 - c_6^2 = 1728\Delta`
+({name (scope := "TauCeti.AlgebraicGeometry.EllipticCurve.Invariants.Presentation")}`WeierstrassCurve.adjoinC₄C₆ΔEquiv`).
 
-Deligne's theorem follows from the description after inverting `6`, because `ℤ[c₄, c₆, Δ]` is
-saturated with respect to `6`: every element of it is `α(c₄, Δ) + c₆ β(c₄, Δ)`, and reducing
-modulo `6` on the curve with `a₁ = x` and `a₆ = -y` over `(ℤ/6)[x, y]`, whose invariants are the
-monomials `x⁴`, `-x⁶` and `x⁶y`, shows that if this element is divisible by `6` then so are `α`
-and `β`.
+Deligne's theorem follows from the description after inverting $`6`, because
+$`\mathbb{Z}[c_4, c_6, \Delta]` is saturated with respect to $`6`: every element of it is
+$`\alpha(c_4, \Delta) + c_6 \beta(c_4, \Delta)`, and reducing modulo $`6` on the curve with
+$`a_1 = x` and $`a_6 = -y` over $`(\mathbb{Z}/6)[x, y]`, whose invariants are the monomials $`x^4`,
+$`-x^6` and $`x^6y`, shows that if this element is divisible by $`6` then so are $`\alpha` and
+$`\beta`.
 
 ## Main definitions
 
-* `WeierstrassCurve.IsIntegralModularForm`: the predicate of being an integral modular form of
-  weight `k`.
-* `TauCeti.WeierstrassCurve.integralModularFormSubmodule`: the `ℤ`-submodule of integral modular
-  forms of weight `k`, forming a graded monoid across weights.
+* {forward}`WeierstrassCurve.IsIntegralModularForm`: the predicate of being an integral modular form
+  of weight $`k`.
+* {forward}`TauCeti.WeierstrassCurve.integralModularFormSubmodule`: the $`\mathbb{Z}`-submodule of
+  integral modular forms of weight $`k`, forming a graded monoid across weights.
 
 ## Main results
 
-* `WeierstrassCurve.IsIntegralModularForm.add`, `.smul`, `.mul`, `.pow`: integral modular forms
-  of a fixed weight form a `ℤ`-module, and weights add under multiplication.
-* `WeierstrassCurve.isIntegralModularForm_c₄`, `isIntegralModularForm_c₆`,
-  `isIntegralModularForm_Δ`: the invariants `c₄`, `c₆` and `Δ` of the universal curve are
-  integral modular forms of weights `4`, `6` and `12`.
-* `WeierstrassCurve.isWeightedHomogeneous_iff_forall_specialize_mk_smul`: weighted homogeneity
-  of weight `k` is the transformation law `u⁻ᵏ` under the scalings `(u, 0, 0, 0)` alone.
-* `WeierstrassCurve.IsIntegralModularForm.isWeightedHomogeneous`: an integral modular form of
-  weight `k` is weighted homogeneous of weight `k`; in particular a nonzero integral modular form
-  has a unique weight (`WeierstrassCurve.IsIntegralModularForm.inj_right`).
-* `WeierstrassCurve.isIntegralModularForm_iff_of_mem_adjoin`: an element of `ℤ[c₄, c₆, Δ]` is an
-  integral modular form of weight `k` exactly when it is weighted homogeneous of weight `k`.
-* `WeierstrassCurve.isIntegralModularForm_iff_universal`: the transformation law need only be
-  checked for the universal curve and change of variables over `ℤ[u, u⁻¹, r, s, t][a₁, ⋯, a₆]`.
-* `WeierstrassCurve.isIntegralModularForm_iff_forall_isElliptic`: the transformation law need
-  only be checked on elliptic curves, still over every commutative ring.
-* `WeierstrassCurve.isIntegralModularForm_smul_iff`: for a nonzero integer `n`, `n • f` is an
-  integral modular form of weight `k` exactly when `f` is.
-* `WeierstrassCurve.IsIntegralModularForm.six_pow_mul_eq_specialize_jacobianCurve`: an integral
-  modular form `f` of weight `k` satisfies `6ᵏ f = f(0, 0, 0, -27c₄, -54c₆)`.
-* `WeierstrassCurve.isIntegralModularForm_iff_exists_six_pow_mul_mem_adjoin`: the integral
-  modular forms of weight `k` are the weighted homogeneous `f` of weight `k` with
-  `6ⁿ f ∈ ℤ[c₄, c₆]` for some `n`.
-* `WeierstrassCurve.IsIntegralModularForm.mem_adjoin`: **Deligne's theorem**, every integral
-  modular form lies in `ℤ[c₄, c₆, Δ]`.
-* `WeierstrassCurve.isIntegralModularForm_iff`: the integral modular forms of weight `k` are the
-  weighted homogeneous elements of weight `k` of `ℤ[c₄, c₆, Δ]`.
+* {forward}`WeierstrassCurve.IsIntegralModularForm.add`,
+  {forward}`WeierstrassCurve.IsIntegralModularForm.smul`,
+  {forward}`WeierstrassCurve.IsIntegralModularForm.mul`,
+  {forward}`WeierstrassCurve.IsIntegralModularForm.pow`: integral modular forms of a fixed weight
+  form a $`\mathbb{Z}`-module, and weights add under multiplication.
+* {forward}`WeierstrassCurve.isIntegralModularForm_c₄`,
+  {forward (full := WeierstrassCurve.isIntegralModularForm_c₆)}`isIntegralModularForm_c₆`,
+  {forward (full := WeierstrassCurve.isIntegralModularForm_Δ)}`isIntegralModularForm_Δ`: the
+  invariants $`c_4`, $`c_6` and $`\Delta` of the universal curve are integral modular forms of
+  weights $`4`, $`6` and $`12`.
+* {forward}`WeierstrassCurve.isWeightedHomogeneous_iff_forall_specialize_mk_smul`: weighted
+  homogeneity of weight $`k` is the transformation law $`u^{-k}` under the scalings $`(u, 0, 0, 0)`
+  alone.
+* {forward}`WeierstrassCurve.IsIntegralModularForm.isWeightedHomogeneous`: an integral modular form
+  of weight $`k` is weighted homogeneous of weight $`k`; in particular a nonzero integral modular
+  form has a unique weight ({forward}`WeierstrassCurve.IsIntegralModularForm.inj_right`).
+* {forward}`WeierstrassCurve.isIntegralModularForm_iff_of_mem_adjoin`: an element of
+  $`\mathbb{Z}[c_4, c_6, \Delta]` is an integral modular form of weight $`k` exactly when it is
+  weighted homogeneous of weight $`k`.
+* {forward}`WeierstrassCurve.isIntegralModularForm_iff_universal`: the transformation law need only
+  be checked for the universal curve and change of variables over
+  $`\mathbb{Z}[u, u^{-1}, r, s, t][a_1, \cdots, a_6]`.
+* {forward}`WeierstrassCurve.isIntegralModularForm_iff_forall_isElliptic`: the transformation law
+  need only be checked on elliptic curves, still over every commutative ring.
+* {forward}`WeierstrassCurve.isIntegralModularForm_smul_iff`: for a nonzero integer $`n`,
+  $`n \cdot f` is an integral modular form of weight $`k` exactly when $`f` is.
+* {forward}`WeierstrassCurve.IsIntegralModularForm.six_pow_mul_eq_specialize_jacobianCurve`: an
+  integral modular form $`f` of weight $`k` satisfies $`6^k f = f(0, 0, 0, -27c_4, -54c_6)`.
+* {forward}`WeierstrassCurve.isIntegralModularForm_iff_exists_six_pow_mul_mem_adjoin`: the integral
+  modular forms of weight $`k` are the weighted homogeneous $`f` of weight $`k` with
+  $`6^n f \in \mathbb{Z}[c_4, c_6]` for some $`n`.
+* {forward}`WeierstrassCurve.IsIntegralModularForm.mem_adjoin`: *Deligne's theorem*, every integral
+  modular form lies in $`\mathbb{Z}[c_4, c_6, \Delta]`.
+* {forward}`WeierstrassCurve.isIntegralModularForm_iff`: the integral modular forms of weight $`k`
+  are the weighted homogeneous elements of weight $`k` of $`\mathbb{Z}[c_4, c_6, \Delta]`.
 
 ## References
 
-* P. Deligne, *Courbes elliptiques : formulaire d'après J. Tate*, in *Modular functions of one
+* P. Deligne, _Courbes elliptiques : formulaire d'après J. Tate_, in *Modular functions of one
   variable IV*, Lecture Notes in Math. 476, Springer, 1975.
-* T. Bauer, *Computation of the homotopy of the spectrum tmf*, in *Groups, homotopy and
+* T. Bauer, _Computation of the homotopy of the spectrum tmf_, in *Groups, homotopy and
   configuration spaces*, Geom. Topol. Monogr. 13 (2008), §3.
 -/
 
@@ -106,10 +122,11 @@ namespace WeierstrassCurve
 
 open MvPolynomial Universal
 
-/-- A polynomial `f` in the coefficients of the universal Weierstrass curve is an *integral
-modular form of weight `k`* if `f(C • W) = u⁻ᵏ f(W)` for every Weierstrass curve `W` and every
-change of variables `C = (u, r, s, t)` over every commutative ring `R` (in `Type`). Here `f(W)`
-is the specialization `W.specialize f`. -/
+/-- A polynomial {lean}`f` in the coefficients of the universal Weierstrass curve is an *integral
+modular form of weight {lean}`k`* if $`f(C \cdot W) = u^{-k} f(W)` for every Weierstrass curve $`W`
+and every change of variables $`C = (u, r, s, t)` over every commutative ring $`R` (in
+{lean}`Type`). Here $`f(W)` is the specialization {name}`WeierstrassCurve.specialize` of $`W`
+applied to {lean}`f`. -/
 def IsIntegralModularForm (k : ℕ) (f : MvPolynomial Coeff ℤ) : Prop :=
   ∀ (R : Type) [CommRing R] (W : WeierstrassCurve R) (C : VariableChange R),
     (C • W).specialize f = ↑C.u⁻¹ ^ k * W.specialize f
@@ -123,7 +140,7 @@ lemma isIntegralModularForm_def : IsIntegralModularForm k f ↔
 
 namespace IsIntegralModularForm
 
-/-- The transformation law of an integral modular form of weight `k` under a change of
+/-- The transformation law of an integral modular form of weight {lean}`k` under a change of
 variables. -/
 lemma specialize_smul (hf : IsIntegralModularForm k f) {R : Type} [CommRing R]
     (W : WeierstrassCurve R) (C : VariableChange R) :
@@ -146,13 +163,14 @@ lemma smul (hf : IsIntegralModularForm k f) (n : ℤ) : IsIntegralModularForm k 
     rw [zsmul_eq_mul, map_mul, map_mul, map_intCast, map_intCast, hf.specialize_smul]
     ring
 
-/-- The product of integral modular forms of weights `k` and `l` has weight `k + l`. -/
+/-- The product of integral modular forms of weights {lean}`k` and {lean}`l` has weight $`k + l`. -/
 lemma mul (hf : IsIntegralModularForm k f) (hg : IsIntegralModularForm l g) :
     IsIntegralModularForm (k + l) (f * g) := fun R _ W C ↦ by
   rw [map_mul, map_mul, hf.specialize_smul, hg.specialize_smul]
   ring
 
-/-- The `n`-th power of an integral modular form of weight `k` has weight `k * n`. -/
+/-- The {lean}`n`-th power of an integral modular form of weight {lean}`k` has weight $`k \cdot n`.
+-/
 lemma pow (hf : IsIntegralModularForm k f) (n : ℕ) : IsIntegralModularForm (k * n) (f ^ n) :=
   fun R _ W C ↦ by
     rw [map_pow, map_pow, hf.specialize_smul]
@@ -162,11 +180,11 @@ end IsIntegralModularForm
 
 open TauCeti.WeierstrassChange.Universal (CoordinateRing) in
 open TauCeti.WeierstrassChange.ChangeRing (universalChange) in
-/-- **The universal transformation law.** It suffices to check the transformation law of an
-integral modular form once, for the universal Weierstrass curve and the universal change of
-variables over `Γ = ℤ[u, u⁻¹, r, s, t][a₁, ⋯, a₆]`, the polynomial ring in the Weierstrass
-coefficients over the coordinate ring `TauCeti.WeierstrassChange.Universal.CoordinateRing` of
-the changes of variables: every pair `(W, C)` is a specialization of that one. -/
+/-- *The universal transformation law.* It suffices to check the transformation law of an integral
+modular form once, for the universal Weierstrass curve and the universal change of variables over
+$`\Gamma = \mathbb{Z}[u, u^{-1}, r, s, t][a_1, \cdots, a_6]`, the polynomial ring in the Weierstrass
+coefficients over the coordinate ring {name}`TauCeti.WeierstrassChange.Universal.CoordinateRing` of
+the changes of variables: every pair $`(W, C)` is a specialization of that one. -/
 theorem isIntegralModularForm_iff_universal : IsIntegralModularForm k f ↔
     ((universalChange ℤ).map (algebraMap CoordinateRing (MvPolynomial Coeff CoordinateRing)) •
         Universal.curve.map (MvPolynomial.map (Int.castRingHom CoordinateRing))).specialize f =
@@ -234,14 +252,14 @@ variable (k) in
 lemma isIntegralModularForm_zero : IsIntegralModularForm k 0 := fun R _ W C ↦ by
   rw [map_zero, map_zero, mul_zero]
 
-/-- Every integer is an integral modular form of weight `0`. This is the simp normal form of
-`isIntegralModularForm_C`. -/
+/-- Every integer is an integral modular form of weight $`0`. This is the simp normal form of
+{forward}`isIntegralModularForm_C`. -/
 @[simp]
 lemma isIntegralModularForm_intCast (n : ℤ) :
     IsIntegralModularForm 0 (n : MvPolynomial Coeff ℤ) := fun R _ W _ ↦ by
   rw [map_intCast, map_intCast, pow_zero, one_mul]
 
-/-- Every integer constant is an integral modular form of weight `0`. -/
+/-- Every integer constant is an integral modular form of weight $`0`. -/
 lemma isIntegralModularForm_C (n : ℤ) : IsIntegralModularForm 0 (C n) := by
   simp
 
@@ -249,23 +267,24 @@ lemma isIntegralModularForm_C (n : ℤ) : IsIntegralModularForm 0 (C n) := by
 lemma isIntegralModularForm_one : IsIntegralModularForm 0 1 := by
   simpa using isIntegralModularForm_intCast 1
 
-/-- The invariant `c₄` of the universal curve is an integral modular form of weight `4`. -/
+/-- The invariant {name}`c₄` of the universal curve is an integral modular form of weight $`4`. -/
 theorem isIntegralModularForm_c₄ : IsIntegralModularForm 4 Universal.curve.c₄ :=
   fun R _ W C ↦ by rw [specialize_c₄, specialize_c₄, variableChange_c₄]
 
-/-- The invariant `c₆` of the universal curve is an integral modular form of weight `6`. -/
+/-- The invariant {name}`c₆` of the universal curve is an integral modular form of weight $`6`. -/
 theorem isIntegralModularForm_c₆ : IsIntegralModularForm 6 Universal.curve.c₆ :=
   fun R _ W C ↦ by rw [specialize_c₆, specialize_c₆, variableChange_c₆]
 
-/-- The discriminant `Δ` of the universal curve is an integral modular form of weight `12`. -/
+/-- The discriminant {name}`Δ` of the universal curve is an integral modular form of weight $`12`.
+-/
 theorem isIntegralModularForm_Δ : IsIntegralModularForm 12 Universal.curve.Δ :=
   fun R _ W C ↦ by rw [specialize_Δ, specialize_Δ, variableChange_Δ]
 
-/-- **Weights from scalings.** A polynomial `f` in the Weierstrass coefficients is weighted
-homogeneous of weight `k` for the weights `coefficientWeight` exactly when every scaling
-`(u, 0, 0, 0)`, over every commutative ring, multiplies its value by `u⁻ᵏ`. Unlike the
+/-- *Weights from scalings.* A polynomial {lean}`f` in the Weierstrass coefficients is weighted
+homogeneous of weight {lean}`k` for the weights {name}`coefficientWeight` exactly when every scaling
+$`(u, 0, 0, 0)`, over every commutative ring, multiplies its value by $`u^{-k}`. Unlike the
 transformation law of an integral modular form, only the changes of variables with
-`r = s = t = 0` are tested. -/
+$`r = s = t = 0` are tested. -/
 theorem isWeightedHomogeneous_iff_forall_specialize_mk_smul :
     f.IsWeightedHomogeneous coefficientWeight k ↔
       ∀ (R : Type) [CommRing R] (W : WeierstrassCurve R) (u : Rˣ),
@@ -299,8 +318,8 @@ theorem isWeightedHomogeneous_iff_forall_specialize_mk_smul :
   refine hφ ?_
   rwa [coeff_map, eq_intCast, Int.cast_ne_zero]
 
-/-- **The weight of an integral modular form.** An integral modular form of weight `k` is
-weighted homogeneous of weight `k` for the weights `coefficientWeight`. -/
+/-- *The weight of an integral modular form.* An integral modular form of weight {lean}`k` is
+weighted homogeneous of weight {lean}`k` for the weights {name}`coefficientWeight`. -/
 theorem IsIntegralModularForm.isWeightedHomogeneous (hf : IsIntegralModularForm k f) :
     f.IsWeightedHomogeneous coefficientWeight k :=
   isWeightedHomogeneous_iff_forall_specialize_mk_smul.2 fun _ _ W _ ↦ hf.specialize_smul W _
@@ -310,9 +329,9 @@ theorem IsIntegralModularForm.inj_right (hf : f ≠ 0) (hk : IsIntegralModularFo
     (hl : IsIntegralModularForm l f) : k = l :=
   hk.isWeightedHomogeneous.inj_right hf hl.isWeightedHomogeneous
 
-/-- On the subring `ℤ[c₄, c₆, Δ]`, being an integral modular form of weight `k` is weighted
-homogeneity of weight `k`: there a change of variables `(u, r, s, t)` acts as the scaling
-`(u, 0, 0, 0)`. -/
+/-- On the subring $`\mathbb{Z}[c_4, c_6, \Delta]`, being an integral modular form of weight
+{lean}`k` is weighted homogeneity of weight {lean}`k`: there a change of variables $`(u, r, s, t)`
+acts as the scaling $`(u, 0, 0, 0)`. -/
 theorem isIntegralModularForm_iff_of_mem_adjoin
     (hf : f ∈ Algebra.adjoin ℤ {Universal.curve.c₄, Universal.curve.c₆, Universal.curve.Δ}) :
     IsIntegralModularForm k f ↔ f.IsWeightedHomogeneous coefficientWeight k := by
@@ -325,11 +344,11 @@ theorem isIntegralModularForm_iff_of_mem_adjoin
       simp [variableChange_c₄, variableChange_c₆, variableChange_Δ]
   rw [h, isWeightedHomogeneous_iff_forall_specialize_mk_smul.1 hk]
 
-/-- **Integral modular forms after inverting `6`.** If `f` is an integral modular form of weight
-`k`, then `6ᵏ f` is the value of `f` at the short Weierstrass equation
-`jacobianCurve c₄ c₆ : y² = x³ - 27c₄x - 54c₆` of the universal curve. Over `ℤ[1/6]` every
-Weierstrass equation is carried to this one by the change of variables `(1/6, r, s, t)` for
-suitable `r`, `s`, `t`. -/
+/-- *Integral modular forms after inverting $`6`.* If {lean}`f` is an integral modular form of
+weight {lean}`k`, then $`6^k f` is the value of {lean}`f` at the short Weierstrass equation
+$`\operatorname{jacobianCurve}(c_4, c_6) : y^2 = x^3 - 27c_4x - 54c_6` of the universal curve. Over
+$`\mathbb{Z}[1/6]` every Weierstrass equation is carried to this one by the change of variables
+$`(1/6, r, s, t)` for suitable $`r`, $`s`, $`t`. -/
 theorem IsIntegralModularForm.six_pow_mul_eq_specialize_jacobianCurve
     (hf : IsIntegralModularForm k f) :
     6 ^ k * f = (jacobianCurve Universal.curve.c₄ Universal.curve.c₆).specialize f := by
@@ -359,8 +378,8 @@ theorem IsIntegralModularForm.six_pow_mul_eq_specialize_jacobianCurve
   rw [map_mul, map_pow, map_ofNat]
   exact h.symm
 
-/-- After inverting `6`, an integral modular form is a polynomial in `c₄` and `c₆`: if `f` has
-weight `k` then `6ᵏ f` lies in the subring `ℤ[c₄, c₆]`. -/
+/-- After inverting $`6`, an integral modular form is a polynomial in {name}`c₄` and {name}`c₆`: if
+{lean}`f` has weight {lean}`k` then $`6^k f` lies in the subring $`\mathbb{Z}[c_4, c_6]`. -/
 theorem IsIntegralModularForm.six_pow_mul_mem_adjoin (hf : IsIntegralModularForm k f) :
     6 ^ k * f ∈ Algebra.adjoin ℤ {Universal.curve.c₄, Universal.curve.c₆} := by
   rw [hf.six_pow_mul_eq_specialize_jacobianCurve]
@@ -376,11 +395,11 @@ theorem IsIntegralModularForm.six_pow_mul_mem_adjoin (hf : IsIntegralModularForm
     Algebra.subset_adjoin (by simp)
   cases i <;> simp [S, mul_mem, h₄, h₆]
 
-/-- **Integral modular forms after inverting `6`.** A polynomial in the Weierstrass coefficients is
-an integral modular form of weight `k` exactly when it is weighted homogeneous of weight `k` and
-becomes a polynomial in `c₄` and `c₆` after multiplication by a power of `6`. This describes the
-modular forms without reference to changes of variables; Deligne's theorem refines the second
-condition to membership in `ℤ[c₄, c₆, Δ]`. -/
+/-- *Integral modular forms after inverting $`6`.* A polynomial in the Weierstrass coefficients is
+an integral modular form of weight {lean}`k` exactly when it is weighted homogeneous of weight
+{lean}`k` and becomes a polynomial in {name}`c₄` and {name}`c₆` after multiplication by a power of
+$`6`. This describes the modular forms without reference to changes of variables; Deligne's theorem
+refines the second condition to membership in $`\mathbb{Z}[c_4, c_6, \Delta]`. -/
 theorem isIntegralModularForm_iff_exists_six_pow_mul_mem_adjoin :
     IsIntegralModularForm k f ↔ f.IsWeightedHomogeneous coefficientWeight k ∧
       ∃ n : ℕ, 6 ^ n * f ∈ Algebra.adjoin ℤ {Universal.curve.c₄, Universal.curve.c₆} := by
@@ -395,8 +414,8 @@ theorem isIntegralModularForm_iff_exists_six_pow_mul_mem_adjoin :
 
 /-! ### Deligne's theorem -/
 
-/-- Every element of `ℤ[c₄, c₆, Δ]` has the form `α(c₄, Δ) + c₆ β(c₄, Δ)`, because
-`c₆² = c₄³ - 1728Δ`. -/
+/-- Every element of $`\mathbb{Z}[c_4, c_6, \Delta]` has the form
+$`\alpha(c_4, \Delta) + c_6 \beta(c_4, \Delta)`, because $`c_6^2 = c_4^3 - 1728\Delta`. -/
 private lemma exists_eq_aeval_add_c₆_mul_aeval
     (hf : f ∈ Algebra.adjoin ℤ {Universal.curve.c₄, Universal.curve.c₆, Universal.curve.Δ}) :
     ∃ α β : MvPolynomial (Fin 2) ℤ, f = aeval ![curve.c₄, curve.Δ] α +
@@ -421,7 +440,7 @@ private lemma exists_eq_aeval_add_c₆_mul_aeval
     linear_combination (aeval ![curve.c₄, curve.Δ] β * aeval ![curve.c₄, curve.Δ] β') *
       curve.c_relation
 
-/-- A polynomial in `c₄` and `Δ` lies in `ℤ[c₄, c₆, Δ]`. -/
+/-- A polynomial in {name}`c₄` and {name}`Δ` lies in $`\mathbb{Z}[c_4, c_6, \Delta]`. -/
 private lemma aeval_mem_adjoin (γ : MvPolynomial (Fin 2) ℤ) :
     aeval ![curve.c₄, curve.Δ] γ ∈
       Algebra.adjoin ℤ {Universal.curve.c₄, Universal.curve.c₆, Universal.curve.Δ} := by
@@ -429,7 +448,8 @@ private lemma aeval_mem_adjoin (γ : MvPolynomial (Fin 2) ℤ) :
   rintro _ ⟨i, rfl⟩
   fin_cases i <;> simp
 
-/-- The exponents of the monomials `x⁴` and `x⁶y` in the variables `x = X 0` and `y = X 1`. -/
+/-- The exponents of the monomials $`x^4` and $`x^6y` in the variables $`x` =
+{lean}`(X 0 : MvPolynomial (Fin 2) ℤ)` and $`y` = {lean}`(X 1 : MvPolynomial (Fin 2) ℤ)`. -/
 private noncomputable abbrev expo : Fin 2 → Fin 2 →₀ ℕ := ![.single 0 4, .single 0 6 + .single 1 1]
 
 private lemma linearCombination_expo_apply (d : Fin 2 →₀ ℕ) :
@@ -437,9 +457,10 @@ private lemma linearCombination_expo_apply (d : Fin 2 →₀ ℕ) :
   ext i
   fin_cases i <;> simp [Finsupp.linearCombination_apply, Finsupp.sum_fintype, mul_comm]
 
-/-- Substitute `x⁴` and `x⁶y` for the two variables. The polynomials `α(x⁴, x⁶y)` and
-`x⁶ β(x⁴, x⁶y)` agree only if `α = β = 0`: the substitution is injective on monomials, and in a
-monomial `xᵃyᵇ` of the first `a ≡ 2b` modulo `4`, while in one of the second `a ≡ 2b + 2`. -/
+/-- Substitute $`x^4` and $`x^6y` for the two variables. The polynomials $`\alpha(x^4, x^6y)` and
+$`x^6 \beta(x^4, x^6y)` agree only if $`\alpha = \beta = 0`: the substitution is injective on
+monomials, and in a monomial $`x^ay^b` of the first $`a \equiv 2b` modulo $`4`, while in one of the
+second $`a \equiv 2b + 2`. -/
 private lemma eq_zero_of_aeval_eq_X_pow_mul_aeval {R : Type*} [CommSemiring R]
     {α β : MvPolynomial (Fin 2) R}
     (h : aeval (![X 0 ^ 4, X 0 ^ 6 * X 1] : Fin 2 → MvPolynomial (Fin 2) R) α =
@@ -486,9 +507,9 @@ private lemma eq_zero_of_aeval_eq_X_pow_mul_aeval {R : Type*} [CommSemiring R]
       ← TauCeti.coeff_aeval_single_linearCombination hAinj, ← h',
       TauCeti.coeff_aeval_single_of_notMem_range _ fun ⟨d', hd'⟩ ↦ hshift d d' hd'.symm]
 
-/-- The Weierstrass curve with `a₁ = x`, `a₆ = -y` and all other coefficients zero, over the
-polynomial ring `(ℤ/6)[x, y]`. Its invariants are `c₄ = x⁴`, `c₆ = -x⁶` and `Δ = x⁶y`, since the
-remaining terms have coefficients divisible by `6`. -/
+/-- The Weierstrass curve with $`a_1 = x`, $`a_6 = -y` and all other coefficients zero, over the
+polynomial ring $`(\mathbb{Z}/6)[x, y]`. Its invariants are $`c_4 = x^4`, $`c_6 = -x^6` and
+$`\Delta = x^6y`, since the remaining terms have coefficients divisible by $`6`. -/
 private noncomputable abbrev mod6Curve : WeierstrassCurve (MvPolynomial (Fin 2) (ZMod 6)) :=
   ⟨X 0, 0, 0, 0, -X 1⟩
 
@@ -507,8 +528,8 @@ private lemma mod6Curve_Δ : mod6Curve.Δ = X 0 ^ 6 * X 1 := by
   simp only [Δ, b₂, b₄, b₆, b₈]
   linear_combination (-72 * X 1 ^ 2) * six_eq_zero
 
-/-- The subring `ℤ[c₄, c₆, Δ]` is saturated with respect to `6`: if `6 f` lies in it, so does
-`f`. -/
+/-- The subring $`\mathbb{Z}[c_4, c_6, \Delta]` is saturated with respect to $`6`: if {lean}`6 * f`
+lies in it, so does {lean}`f`. -/
 private lemma mem_adjoin_of_six_mul_mem
     (hf : 6 * f ∈ Algebra.adjoin ℤ {Universal.curve.c₄, Universal.curve.c₆, Universal.curve.Δ}) :
     f ∈ Algebra.adjoin ℤ {Universal.curve.c₄, Universal.curve.c₆, Universal.curve.Δ} := by
@@ -543,7 +564,8 @@ private lemma mem_adjoin_of_six_mul_mem
   exact add_mem (aeval_mem_adjoin α') (mul_mem (Algebra.subset_adjoin (by simp))
     (aeval_mem_adjoin β'))
 
-/-- **Deligne's theorem.** Every integral modular form lies in the subring `ℤ[c₄, c₆, Δ]`. -/
+/-- *Deligne's theorem.* Every integral modular form lies in the subring
+$`\mathbb{Z}[c_4, c_6, \Delta]`. -/
 theorem IsIntegralModularForm.mem_adjoin (hf : IsIntegralModularForm k f) :
     f ∈ Algebra.adjoin ℤ {Universal.curve.c₄, Universal.curve.c₆, Universal.curve.Δ} := by
   have h : 6 ^ k * f ∈
@@ -555,9 +577,9 @@ theorem IsIntegralModularForm.mem_adjoin (hf : IsIntegralModularForm k f) :
   | zero => simpa using h
   | succ k ih => exact ih (mem_adjoin_of_six_mul_mem (by rwa [pow_succ', mul_assoc] at h))
 
-/-- **The ring of integral modular forms.** A polynomial in the coefficients of the universal
-Weierstrass curve is an integral modular form of weight `k` exactly when it lies in
-`ℤ[c₄, c₆, Δ]` and is weighted homogeneous of weight `k`. -/
+/-- *The ring of integral modular forms.* A polynomial in the coefficients of the universal
+Weierstrass curve is an integral modular form of weight {lean}`k` exactly when it lies in
+$`\mathbb{Z}[c_4, c_6, \Delta]` and is weighted homogeneous of weight {lean}`k`. -/
 theorem isIntegralModularForm_iff : IsIntegralModularForm k f ↔
     f ∈ Algebra.adjoin ℤ {Universal.curve.c₄, Universal.curve.c₆, Universal.curve.Δ} ∧
       f.IsWeightedHomogeneous coefficientWeight k :=
@@ -570,8 +592,8 @@ namespace TauCeti.WeierstrassCurve
 
 open _root_.WeierstrassCurve
 
-/-- The `ℤ`-submodule of `ℤ[a₁, a₂, a₃, a₄, a₆]` consisting of integral modular forms of weight `k`
-for the Weierstrass coordinate-change action. -/
+/-- The $`\mathbb{Z}`-submodule of $`\mathbb{Z}[a_1, a_2, a_3, a_4, a_6]` consisting of integral
+modular forms of weight {lean}`k` for the Weierstrass coordinate-change action. -/
 def integralModularFormSubmodule (k : ℕ) : Submodule ℤ (MvPolynomial Coeff ℤ) where
   carrier := {f | IsIntegralModularForm k f}
   add_mem' hf hg := hf.add hg

@@ -9,20 +9,22 @@ public import Mathlib.GroupTheory.OrderOfElement
 public import TauCeti.AlgebraicGeometry.EllipticCurve.Affine.Point.MapAlong
 public import TauCeti.AlgebraicGeometry.EllipticCurve.Legendre.TwoTorsion
 
+set_option doc.verso true
+
 /-!
 # An order-four point on the Legendre twist by two
 
-Let `l = 2 * t²` and `1 - l = 2 * v²`, with `t` and `v` nonzero, and choose `i` with `i² = -1`.
-On the scaled Legendre curve `y² = x (x - 2) (x - 2 l)`, the point with coordinates
-`(2 l + 4 i t v, 8 i t v (t + i v))` doubles to the third root point `(2 l, 0)`.
-Its choice is preserved by field embeddings. The offset `x - 2 l = 4 i t v` is the representative
-used by the third root reading in split two-descent.
+Let $`l = 2 \cdot t^2` and $`1 - l = 2 \cdot v^2`, with $`t` and $`v` nonzero, and choose $`i` with
+$`i^2 = -1`. On the scaled Legendre curve $`y^2 = x (x - 2) (x - 2 l)`, the point with coordinates
+$`(2 l + 4 i t v, 8 i t v (t + i v))` doubles to the third root point $`(2 l, 0)`. Its choice is
+preserved by field embeddings. The offset $`x - 2 l = 4 i t v` is the representative used by the
+third root reading in split two-descent.
 
 ## Reference
 
 M. A. Bennett and S. Siksek, *A conjecture of Erdős, supersingular primes and short character
 sums*, Ann. of Math. 191 (2020), 355–392, proof of Lemma 6.6, p. 371. The ordinate here is
-the corrected one: with `r = 2 t` and `s = 2 i v` it is `r s (r + s)`.
+the corrected one: with $`r = 2 t` and $`s = 2 i v` it is $`r s (r + s)`.
 -/
 
 public section
@@ -42,7 +44,7 @@ private theorem twistTwo_parameter_ne_one (hv : v ≠ 0)
   have hz : 2 * v ^ 2 = 0 := by linear_combination htv - h
   exact mul_ne_zero (twistTwo_two_ne_zero htv) (pow_ne_zero 2 hv) hz
 
-/-- The conic relation for nonzero `t, v` gives an elliptic Legendre twist by two. -/
+/-- The conic relation for nonzero $`t, v` gives an elliptic Legendre twist by two. -/
 theorem isElliptic_scaledLegendre_twistTwo (ht : t ≠ 0) (hv : v ≠ 0)
     (htv : 2 * t ^ 2 + 2 * v ^ 2 = 1) : (scaledLegendre 2 (2 * t ^ 2)).IsElliptic := by
   have h₂ := twistTwo_two_ne_zero htv
@@ -68,8 +70,9 @@ private theorem twistTwoHalf_sub_two (hi : i ^ 2 = -1)
     4 * t ^ 2 + 4 * i * t * v - 2 = (2 * i * v) * (2 * t + 2 * i * v) := by
   linear_combination 2 * htv - 4 * v ^ 2 * hi
 
-/-- The pair `(4 * t² + 4 * i * t * v, 8 * i * t * v * (t + i * v))` is nonsingular on the
-Legendre twist by two with parameter `2 * t²`. -/
+/-- The pair
+$`(4 \cdot t^2 + 4 \cdot i \cdot t \cdot v, 8 \cdot i \cdot t \cdot v \cdot (t + i \cdot v))` is
+nonsingular on the Legendre twist by two with parameter $`2 \cdot t^2`. -/
 theorem nonsingular_scaledLegendreTwistTwoHalf (ht : t ≠ 0) (hv : v ≠ 0) (hi : i ^ 2 = -1)
     (htv : 2 * t ^ 2 + 2 * v ^ 2 = 1) :
     (scaledLegendre 2 (2 * t ^ 2)).toAffine.Nonsingular
@@ -82,7 +85,7 @@ theorem nonsingular_scaledLegendreTwistTwoHalf (ht : t ≠ 0) (hv : v ≠ 0) (hi
       mul_ne_zero (twistTwo_two_ne_zero htv) (twistTwoHalf_y_ne_zero ht hv hi htv)
 
 /-- The chosen half of the third root point on the Legendre twist by two with parameter
-`2 * t²`, for `i² = -1` and nonzero `t, v` satisfying `2 * t² + 2 * v² = 1`. -/
+$`2 \cdot t^2`, for $`i^2 = -1` and nonzero $`t, v` satisfying $`2 \cdot t^2 + 2 \cdot v^2 = 1`. -/
 def scaledLegendreTwistTwoHalf (ht : t ≠ 0) (hv : v ≠ 0) (hi : i ^ 2 = -1)
     (htv : 2 * t ^ 2 + 2 * v ^ 2 = 1) : (scaledLegendre 2 (2 * t ^ 2)).toAffine.Point :=
   .some _ _ (nonsingular_scaledLegendreTwistTwoHalf ht hv hi htv)
@@ -109,7 +112,7 @@ theorem scaledLegendreTwistTwoHalf_eq_some (ht : t ≠ 0) (hv : v ≠ 0) (hi : i
   rw [scaledLegendreTwistTwoHalf_eq_some, Point.xCoord_some]
   ring
 
-/-- The chosen half doubles to the point `(2 l, 0)` at the third root, where `l = 2 * t²`. -/
+/-- The chosen half doubles to the point $`(2 l, 0)` at the third root, where $`l = 2 \cdot t^2`. -/
 @[simp] theorem two_nsmul_scaledLegendreTwistTwoHalf [DecidableEq K] (ht : t ≠ 0) (hv : v ≠ 0)
     (hi : i ^ 2 = -1) (htv : 2 * t ^ 2 + 2 * v ^ 2 = 1) :
     2 • scaledLegendreTwistTwoHalf ht hv hi htv =
@@ -162,7 +165,7 @@ theorem scaledLegendreTwistTwoHalf_eq_some (ht : t ≠ 0) (hv : v ≠ 0) (hi : i
   · simp only [pow_succ', mul_nsmul, two_nsmul_scaledLegendreTwistTwoHalf,
       two_nsmul_scaledLegendreRootPoint, smul_zero]
 
-/-- Transport along a field embedding preserves the chosen half, with `t, v, i` mapped into
+/-- Transport along a field embedding preserves the chosen half, with $`t, v, i` mapped into
 the target field. -/
 theorem mapAlong_scaledLegendreTwistTwoHalf {L : Type*} [Field L] (f : K →+* L)
     (ht : t ≠ 0) (hv : v ≠ 0) (hi : i ^ 2 = -1) (htv : 2 * t ^ 2 + 2 * v ^ 2 = 1) :

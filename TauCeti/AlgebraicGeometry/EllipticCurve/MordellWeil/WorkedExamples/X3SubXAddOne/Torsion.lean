@@ -9,35 +9,39 @@ public import TauCeti.AlgebraicGeometry.EllipticCurve.Affine.Point.InfiniteOrder
 public import TauCeti.AlgebraicGeometry.EllipticCurve.MordellWeil.WorkedExamples.X3SubXAddOne.Basic
 import TauCeti.AlgebraicGeometry.EllipticCurve.IntegralReduction
 import TauCeti.AlgebraicGeometry.EllipticCurve.MordellWeil.WorkedExamples.X3SubXAddOne.PointCount
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# The rational torsion of `y² = x³ - x + 1` is trivial
+# The rational torsion of $`y^2 = x^3 - x + 1` is trivial
 
-Reduction modulo `3` and `5` gives point groups of orders `7` and `8`. A prime factor of the
-order of a rational torsion point must therefore divide both `3 * 7` and `5 * 8`, which are
-coprime. This proves that the rational point group is torsion-free, using only injectivity of
+Reduction modulo $`3` and $`5` gives point groups of orders $`7` and $`8`. A prime factor of the
+order of a rational torsion point must therefore divide both $`3 \cdot 7` and $`5 \cdot 8`, which
+are coprime. This proves that the rational point group is torsion-free, using only injectivity of
 reduction on torsion prime to the residue characteristic.
 
-This is the torsion calculation needed to identify this Mordell–Weil group with `ℤ` once its
-rank is known to be one. The finite counts, which include the point at infinity, come from
-`TauCeti.WorkedExamples.card_point_curveX3SubXAddOne_zmod_three` and
-`TauCeti.WorkedExamples.card_point_curveX3SubXAddOne_zmod_five`. The comparison of the
-valuation residue fields with `ZMod p` is explicit.
+This is the torsion calculation needed to identify this Mordell–Weil group with $`\mathbb{Z}` once
+its rank is known to be one. The finite counts, which include the point at infinity, come from
+{name}`TauCeti.WorkedExamples.card_point_curveX3SubXAddOne_zmod_three` and
+{name}`TauCeti.WorkedExamples.card_point_curveX3SubXAddOne_zmod_five`. The comparison of the
+valuation residue fields with {forward_lean}`ZMod p` is explicit.
 
 ## Main results
 
-* `TauCeti.WorkedExamples.torsion_curveX3SubXAddOne_eq_bot`: rational torsion is trivial.
+* {forward}`TauCeti.WorkedExamples.torsion_curveX3SubXAddOne_eq_bot`: rational torsion is trivial.
 
 ## References
 
-* [J. Silverman, *The Arithmetic of Elliptic Curves*][silverman2009], VII.3.1 and VIII.7.
+* {cite "silverman2009"}[J. Silverman, _The Arithmetic of Elliptic Curves_], VII.3.1 and VIII.7.
 
 ## Provenance
 
-The reduction certificate uses `Affine.Point.not_isOfFinAddOrder_of_coprime`, whose provenance
-is Michael Stoll's `EllipticCurves` project (Apache-2.0, commit `3bfe124`). Its
-`InfiniteOrderExample.lean` studies a point on the same equation at the same two primes; here
-we count the entire reduced groups to exclude every nonzero rational torsion point.
+The reduction certificate uses
+{name (full := WeierstrassCurve.Affine.Point.not_isOfFinAddOrder_of_coprime)}`Affine.Point.not_isOfFinAddOrder_of_coprime`,
+whose provenance is Michael Stoll's EllipticCurves project (Apache-2.0, commit 3bfe124). Its
+InfiniteOrderExample.lean studies a point on the same equation at the same two primes; here we count
+the entire reduced groups to exclude every nonzero rational torsion point.
 -/
 
 public section
@@ -46,8 +50,8 @@ open WeierstrassCurve Affine IsDedekindDomain IsLocalRing
 
 namespace TauCeti.WorkedExamples
 
-/-- **The rational torsion of `y² = x³ - x + 1` is trivial.** The reduced groups at `3` and `5`
-have orders `7` and `8`, and `3 * 7` and `5 * 8` are coprime. -/
+/-- *The rational torsion of $`y^2 = x^3 - x + 1` is trivial.* The reduced groups at $`3` and $`5`
+have orders $`7` and $`8`, and $`3 \cdot 7` and $`5 \cdot 8` are coprime. -/
 @[simp]
 theorem torsion_curveX3SubXAddOne_eq_bot :
     AddCommGroup.torsion (curveX3SubXAddOne.baseChange ℚ).toAffine.Point = ⊥ := by
@@ -73,7 +77,7 @@ theorem torsion_curveX3SubXAddOne_eq_bot :
     (by simpa only [card_point_curveX3SubXAddOne_zmod_five] using
       curveX3SubXAddOne.card_nsmul_reductionHom_baseChange_eq_zero w 5 hw P) hP
 
-/-- The rational point group of `y² = x³ - x + 1` is torsion-free. -/
+/-- The rational point group of $`y^2 = x^3 - x + 1` is torsion-free. -/
 instance : HasUniqueDiv (curveX3SubXAddOne.baseChange ℚ).toAffine.Point where
   nsmul_right_injective _ hn a b h :=
     (AddCommGroup.isAddTorsionFree_iff_torsion_eq_bot.mpr

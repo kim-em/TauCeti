@@ -10,24 +10,28 @@ public import TauCeti.AlgebraicGeometry.EllipticCurve.Affine.FunctionField.Point
 public import TauCeti.FieldTheory.FunctionField.Place.Extension.Basic
 import TauCeti.AlgebraicGeometry.EllipticCurve.Isogeny.InfinityPlace.Basic
 import TauCeti.FieldTheory.FunctionField.Place.Extension.Degree
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Compatibility of the class-group point map with places
 
-For a separable isogeny over a separably closed field, the place of the image of a point
-under `Isogeny.toPointHom` is the restriction of its place along the function-field pullback.
-The proof combines the affine-point evaluation theorem with the point at infinity.
+For a separable isogeny over a separably closed field, the place of the image of a point under
+{name (full := TauCeti.Isogeny.toPointHom)}`Isogeny.toPointHom` is the restriction of its place
+along the function-field pullback. The proof combines the affine-point evaluation theorem with the
+point at infinity.
 
 ## Main results
 
-* `TauCeti.Isogeny.coe_pointEquivDegreeOnePlace_toPointHom`: the point map commutes
+* {forward}`TauCeti.Isogeny.coe_pointEquivDegreeOnePlace_toPointHom`: the point map commutes
   with restriction of places.
-* `TauCeti.Isogeny.valuation_fieldPullback_lt_one_of_toPointHom_eq_some`: the pullback of a
-  function vanishing at `φ(Q)` vanishes at `Q`.
+* {forward}`TauCeti.Isogeny.valuation_fieldPullback_lt_one_of_toPointHom_eq_some`: the pullback of a
+  function vanishing at $`\varphi(Q)` vanishes at $`Q`.
 
 ## References
 
-* [J. Silverman, *The Arithmetic of Elliptic Curves*][silverman2009], III.4.10.
+* {cite "silverman2009"}[J. Silverman, _The Arithmetic of Elliptic Curves_], III.4.10.
 -/
 
 public section
@@ -103,8 +107,9 @@ theorem coe_pointEquivDegreeOnePlace_toPointHom (P : W₁.Point) :
 
 end Restrict
 
-/-- **The pullback of a function vanishing at `φ(Q)` vanishes at `Q`**: if `φ` sends `Q` to the
-affine point `(x', y')` and `z` vanishes there, then `φ^* z` vanishes at `Q`. -/
+/-- *The pullback of a function vanishing at $`\varphi(Q)` vanishes at {lean}`Q`*: if {lean}`φ`
+sends {lean}`Q` to the affine point $`(x', y')` and {lean}`z` vanishes there, then
+{lean}`φ.fieldPullback z` vanishes at {lean}`Q`. -/
 theorem valuation_fieldPullback_lt_one_of_toPointHom_eq_some {Q : W₁.Point} {x' y' : F}
     {h' : W₂.Nonsingular x' y'} (hQ : φ.toPointHom Q = .some x' y' h') {z : W₂.FunctionField}
     (hz : (Place.ofPrime F W₂.FunctionField (CoordinateRing.pointPlace h'.1)).valuation z < 1) :

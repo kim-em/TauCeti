@@ -15,49 +15,52 @@ import TauCeti.AlgebraicGeometry.EllipticCurve.TateAlgorithm.Invariance
 import TauCeti.AlgebraicGeometry.EllipticCurve.VariableChange.Basic
 -- Proof-only: the additive valuation of `𝒪[K]` scales by the ramification index in `𝒪[L]`.
 import TauCeti.NumberTheory.LocalField.RamificationIndex
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Minimal equations over an unramified extension
 
-Let `L/K` be an unramified extension of nonarchimedean local fields, and let `W` be an elliptic
-curve over `K` given by a minimal equation. This file proves that the base change of `W` to `L`
+Let $`L/K` be an unramified extension of nonarchimedean local fields, and let $`W` be an elliptic
+curve over $`K` given by a minimal equation. This file proves that the base change of $`W` to $`L`
 is again minimal, and that its reduction type, its reduction and the valuation of its minimal
-discriminant do not change (Silverman, *The Arithmetic of Elliptic Curves*, VII.5.4(a)).
-The base change is minimal because Tate's algorithm stops at the same symbol over `𝒪[L]` as over
-`𝒪[K]`. Once both equations are minimal:
+discriminant do not change (Silverman, _The Arithmetic of Elliptic Curves_, VII.5.4(a)). The base
+change is minimal because Tate's algorithm stops at the same symbol over $`\mathcal{O}[L]` as over
+$`\mathcal{O}[K]`. Once both equations are minimal:
 
-* the reduction over `L` is the base change of the reduction over `K`, by
-  `WeierstrassCurve.reduction_baseChange`, which applies through the instance
-  `WeierstrassCurve.isMinimal_baseChange_of_isUnramified`;
+* the reduction over $`L` is the base change of the reduction over $`K`, by
+  {name}`WeierstrassCurve.reduction_baseChange`, which applies through the instance
+  {forward}`WeierstrassCurve.isMinimal_baseChange_of_isUnramified`;
 * good and multiplicative reduction, which do not change under any base change of an integral
-  equation (`WeierstrassCurve.hasGoodReduction_baseChange_iff`,
-  `WeierstrassCurve.hasMultiplicativeReduction_baseChange_iff`), leave additive reduction as the
-  only remaining type on both sides;
-* the discriminant of the integral model has the same additive valuation in `𝒪[L]` as in `𝒪[K]`,
-  the ramification index being `1`.
+  equation ({name}`WeierstrassCurve.hasGoodReduction_baseChange_iff`,
+  {name}`WeierstrassCurve.hasMultiplicativeReduction_baseChange_iff`), leave additive reduction as
+  the only remaining type on both sides;
+* the discriminant of the integral model has the same additive valuation in $`\mathcal{O}[L]` as in
+  $`\mathcal{O}[K]`, the ramification index being $`1`.
 
 Over a ramified extension the base change of a minimal equation need not be minimal, and additive
 reduction can become good or multiplicative.
 
-Since the valuation of the minimal discriminant bounds the index of the subgroup `E₀` of points
-with nonsingular reduction, this gives a bound on `[E(L) : E₀(L)]` independent of the unramified
-extension `L`; that bound is proved in
-`TauCeti.AlgebraicGeometry.EllipticCurve.Affine.Point.Index.Unramified`.
+Since the valuation of the minimal discriminant bounds the index of the subgroup $`E_0` of points
+with nonsingular reduction, this gives a bound on $`[E(L) : E_0(L)]` independent of the unramified
+extension $`L`; that bound is proved in
+{module -checked}`TauCeti.AlgebraicGeometry.EllipticCurve.Affine.Point.Index.Unramified`.
 
 ## Main results
 
-* `WeierstrassCurve.isMinimal_baseChange_of_isUnramified`: a minimal equation stays minimal over
-  an unramified extension.
-* `WeierstrassCurve.hasAdditiveReduction_baseChange_iff_of_isUnramified`: additive reduction does
-  not change.
-* `WeierstrassCurve.localMinimalDiscriminantValuation_baseChange_of_isUnramified`: the valuation
-  of the minimal discriminant does not change.
+* {forward}`WeierstrassCurve.isMinimal_baseChange_of_isUnramified`: a minimal equation stays minimal
+  over an unramified extension.
+* {forward}`WeierstrassCurve.hasAdditiveReduction_baseChange_iff_of_isUnramified`: additive
+  reduction does not change.
+* {forward}`WeierstrassCurve.localMinimalDiscriminantValuation_baseChange_of_isUnramified`: the
+  valuation of the minimal discriminant does not change.
 
 ## References
 
-* [J. Silverman, *The Arithmetic of Elliptic Curves*][silverman2009], VII.5.4.
-* J. Tate, *Algorithm for determining the type of a singular fibre in an elliptic pencil*, in
-  *Modular Functions of One Variable IV*, LNM 476 (1975), 33–52.
+* {cite "silverman2009"}[J. Silverman, _The Arithmetic of Elliptic Curves_], VII.5.4.
+* J. Tate, _Algorithm for determining the type of a singular fibre in an elliptic pencil_, in
+  _Modular Functions of One Variable IV_, LNM 476 (1975), 33–52.
 -/
 
 public section
@@ -72,9 +75,10 @@ variable {K L : Type*} [Field K] [ValuativeRel K] [TopologicalSpace K]
 
 variable [IsUnramified K L] (W : WeierstrassCurve K) [W.IsElliptic]
 
-/-- **A minimal equation stays minimal over an unramified extension** (Silverman AEC VII.5.4(a)).
-If `L/K` is an unramified extension of nonarchimedean local fields and `W` is an elliptic curve
-given by an equation minimal over `𝒪[K]`, then its base change to `L` is minimal over `𝒪[L]`. -/
+/-- *A minimal equation stays minimal over an unramified extension* (Silverman AEC VII.5.4(a)). If
+$`L/K` is an unramified extension of nonarchimedean local fields and {lean}`W` is an elliptic curve
+given by an equation minimal over $`\mathcal{O}[K]`, then its base change to {lean}`L` is minimal
+over $`\mathcal{O}[L]`. -/
 instance isMinimal_baseChange_of_isUnramified [IsMinimal 𝒪[K] W] : IsMinimal 𝒪[L] (W⁄L) := by
   obtain ⟨ϖ, hϖ⟩ := IsDiscreteValuationRing.exists_irreducible 𝒪[K]
   set Wo := integralModel 𝒪[K] W
@@ -108,12 +112,13 @@ instance isMinimal_baseChange_of_isUnramified [IsMinimal 𝒪[K] W] : IsMinimal 
 
 variable [IsMinimal 𝒪[K] W]
 
-/-- **Additive reduction does not change under an unramified base change** (Silverman AEC
-VII.5.4(a)): a minimal equation over `𝒪[K]` has additive reduction exactly when its base change to
-an unramified extension `L` has additive reduction over `𝒪[L]`. Good and multiplicative reduction
-do not change under any base change (`WeierstrassCurve.hasGoodReduction_baseChange_iff`,
-`WeierstrassCurve.hasMultiplicativeReduction_baseChange_iff`); over a ramified extension the base
-change of an equation with additive reduction need not be minimal. -/
+/-- *Additive reduction does not change under an unramified base change* (Silverman AEC VII.5.4(a)):
+a minimal equation over $`\mathcal{O}[K]` has additive reduction exactly when its base change to an
+unramified extension {lean}`L` has additive reduction over $`\mathcal{O}[L]`. Good and
+multiplicative reduction do not change under any base change
+({name}`WeierstrassCurve.hasGoodReduction_baseChange_iff`,
+{name}`WeierstrassCurve.hasMultiplicativeReduction_baseChange_iff`); over a ramified extension the
+base change of an equation with additive reduction need not be minimal. -/
 @[simp]
 theorem hasAdditiveReduction_baseChange_iff_of_isUnramified :
     (W⁄L).HasAdditiveReduction 𝒪[L] ↔ W.HasAdditiveReduction 𝒪[K] := by
@@ -133,8 +138,8 @@ theorem hasAdditiveReduction_baseChange_iff_of_isUnramified :
     · exact h'
 
 omit [IsMinimal 𝒪[K] W] in
-/-- **The valuation of the minimal discriminant does not change under an unramified base change**:
-`v_L(Δ_min(E/L)) = v_K(Δ_min(E/K))`. -/
+/-- *The valuation of the minimal discriminant does not change under an unramified base change*:
+$`v_L(\Delta_{\min}(E/L)) = v_K(\Delta_{\min}(E/K))`. -/
 @[simp]
 theorem localMinimalDiscriminantValuation_baseChange_of_isUnramified :
     (W⁄L).localMinimalDiscriminantValuation 𝒪[L] = W.localMinimalDiscriminantValuation 𝒪[K] := by

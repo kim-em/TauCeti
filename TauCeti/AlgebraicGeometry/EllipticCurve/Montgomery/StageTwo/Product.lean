@@ -7,27 +7,30 @@ module
 
 public import TauCeti.AlgebraicGeometry.EllipticCurve.Montgomery.StageTwo.Basic
 public import TauCeti.Data.ZMod.ProductGCD
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Batched stage-2 detection
 
-A stage-2 batch multiplies cross differences of giant-step and baby-step coordinate pairs
-in `ZMod n` before taking a gcd. If one pair in the batch represents the coordinates of
-`[i * w]([M]P)` and `[j]([M]P)` modulo a prime `p ∣ n`, with `q = i * w ± j` and
-`addOrderOf P ∣ M * q`, then `p` divides the batch gcd. The other pairs need not represent
-curve points. Zero reductions and repeated entries are allowed.
+A stage-2 batch multiplies cross differences of giant-step and baby-step coordinate pairs in
+{forward_lean}`ZMod n` before taking a gcd. If one pair in the batch represents the coordinates of
+$`[i \cdot w]([M]P)` and $`[j]([M]P)` modulo a prime $`p \mid n`, with $`q = i \cdot w \pm j` and
+$`\operatorname{addOrderOf}(P) \mid M \cdot q`, then $`p` divides the batch gcd. The other pairs
+need not represent curve points. Zero reductions and repeated entries are allowed.
 
 A proper factor needs more: the second theorem assumes that every cross difference in
 the batch is nonzero modulo another prime divisor. Without this, different entries can
-detect different primes and the product gcd can equal `n`, even when leaf gcds are proper.
+detect different primes and the product gcd can equal $`n`, even when leaf gcds are proper.
 The empty batch has product one and cannot contain a detecting entry.
 
 The proofs combine the single-cross-difference detection theorem with
-`List.prime_dvd_gcd_val_prod_iff` and `List.one_lt_gcd_val_prod_and_lt`.
+{name}`List.prime_dvd_gcd_val_prod_iff` and {name}`List.one_lt_gcd_val_prod_and_lt`.
 
 ## References
 
-* P. Zimmermann, *20 years of ECM*, ANTS VII (2006), author's submitted version, §1:
+* P. Zimmermann, _20 years of ECM_, ANTS VII (2006), author's submitted version, §1:
   the stage-2 product of cross differences and its gcd test.
 -/
 
@@ -37,8 +40,8 @@ namespace TauCeti.Montgomery
 
 variable {n p : ℕ} [Fact p.Prime] {A B : ZMod p}
 
-/-- **Batched stage-2 detection.** A batch containing a giant-step/baby-step pair for an
-annihilating scalar detects `p` in the gcd of the product of its cross differences.
+/-- *Batched stage-2 detection.* A batch containing a giant-step/baby-step pair for an
+annihilating scalar detects {lean}`p` in the gcd of the product of its cross differences.
 No nonzero-representative hypothesis is needed, and nothing is required of other entries. -/
 theorem prime_dvd_gcd_prod_cross_of_addOrderOf_dvd_mul (hpn : p ∣ n)
     (P : (model A B).toAffine.Point) (L : List (Pair (ZMod n) × Pair (ZMod n)))
@@ -53,9 +56,9 @@ theorem prime_dvd_gcd_prod_cross_of_addOrderOf_dvd_mul (hpn : p ∣ n)
   refine ⟨R.cross S, List.mem_map.mpr ⟨(R, S), hmem, rfl⟩, ?_⟩
   exact prime_dvd_gcd_cross_of_addOrderOf_dvd_mul hpn P R S horder h hR hS
 
-/-- **A proper factor from a stage-2 batch.** If an annihilating scalar detects `p` at one
-entry, and every cross difference avoids another prime divisor `r` of the positive modulus,
-then the batch gcd is strictly between one and `n`. It need not itself be prime. -/
+/-- *A proper factor from a stage-2 batch.* If an annihilating scalar detects {lean}`p` at one
+entry, and every cross difference avoids another prime divisor {lean}`r` of the positive modulus,
+then the batch gcd is strictly between one and {lean}`n`. It need not itself be prime. -/
 theorem one_lt_gcd_prod_cross_and_lt_of_addOrderOf_dvd_mul [NeZero n]
     (hpn : p ∣ n) (P : (model A B).toAffine.Point)
     (L : List (Pair (ZMod n) × Pair (ZMod n))) {R S : Pair (ZMod n)} (hmem : (R, S) ∈ L)

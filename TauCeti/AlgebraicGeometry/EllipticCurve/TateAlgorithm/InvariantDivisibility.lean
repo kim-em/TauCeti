@@ -8,18 +8,20 @@ module
 public import Mathlib.AlgebraicGeometry.EllipticCurve.Weierstrass
 import Mathlib.Tactic.Ring
 
+set_option doc.verso true
+
 /-!
 # Divisibility of Weierstrass invariants in Tate normal forms
 
 The coefficient bounds in the late branches of Tate's algorithm imply these bounds on the
 Weierstrass invariants. They are polynomial identities over any commutative ring. The bounds on
-`b₄`, `b₆`, and `b₈` carry an exponent shift `n`, so that one statement covers both the Step 8
-normal form and the stronger Step 10 normal form. The Step 8–10 discriminant bounds in
-`TateAlgorithm.LateDiscriminant` use them.
+$`b_4`, $`b_6`, and $`b_8` carry an exponent shift $`n`, so that one statement covers both the Step
+8 normal form and the stronger Step 10 normal form. The Step 8–10 discriminant bounds in
+the module TateAlgorithm.LateDiscriminant use them.
 
 ## Reference
 
-J. H. Silverman, *Advanced Topics in the Arithmetic of Elliptic Curves*, IV.9,
+J. H. Silverman, _Advanced Topics in the Arithmetic of Elliptic Curves_, IV.9,
 Steps 8–10 of Tate's algorithm.
 -/
 
@@ -29,7 +31,7 @@ namespace WeierstrassCurve
 
 variable {R : Type*} [CommRing R] (W : WeierstrassCurve R) (ϖ : R)
 
-/-- If `ϖ ∣ a₁` and `ϖ² ∣ a₂`, then `ϖ² ∣ b₂`. -/
+/-- If $`\varpi \mid a_1` and $`\varpi^2 \mid a_2`, then $`\varpi^2 \mid b_2`. -/
 theorem pow_two_dvd_b₂ (h₁ : ϖ ∣ W.a₁) (h₂ : ϖ ^ 2 ∣ W.a₂) :
     ϖ ^ 2 ∣ W.b₂ := by
   obtain ⟨u, hu⟩ := h₁
@@ -38,7 +40,8 @@ theorem pow_two_dvd_b₂ (h₁ : ϖ ∣ W.a₁) (h₂ : ϖ ^ 2 ∣ W.a₂) :
   rw [b₂, hu, hv]
   ring
 
-/-- If `ϖ ∣ a₁`, `ϖⁿ ∣ a₃`, and `ϖⁿ⁺¹ ∣ a₄`, then `ϖⁿ⁺¹ ∣ b₄`. -/
+/-- If $`\varpi \mid a_1`, $`\varpi^n \mid a_3`, and $`\varpi^{n+1} \mid a_4`, then
+$`\varpi^{n+1} \mid b_4`. -/
 theorem pow_add_one_dvd_b₄ {n : ℕ} (h₁ : ϖ ∣ W.a₁) (h₃ : ϖ ^ n ∣ W.a₃)
     (h₄ : ϖ ^ (n + 1) ∣ W.a₄) : ϖ ^ (n + 1) ∣ W.b₄ := by
   obtain ⟨u, hu⟩ := h₁
@@ -48,7 +51,7 @@ theorem pow_add_one_dvd_b₄ {n : ℕ} (h₁ : ϖ ∣ W.a₁) (h₃ : ϖ ^ n ∣
   rw [b₄, hu, hv, hw]
   ring
 
-/-- If `ϖⁿ⁺² ∣ a₃` and `ϖⁿ⁺⁴ ∣ a₆`, then `ϖⁿ⁺⁴ ∣ b₆`. -/
+/-- If $`\varpi^{n+2} \mid a_3` and $`\varpi^{n+4} \mid a_6`, then $`\varpi^{n+4} \mid b_6`. -/
 theorem pow_add_four_dvd_b₆ {n : ℕ} (h₃ : ϖ ^ (n + 2) ∣ W.a₃) (h₆ : ϖ ^ (n + 4) ∣ W.a₆) :
     ϖ ^ (n + 4) ∣ W.b₆ := by
   obtain ⟨u, hu⟩ := h₃
@@ -57,8 +60,9 @@ theorem pow_add_four_dvd_b₆ {n : ℕ} (h₃ : ϖ ^ (n + 2) ∣ W.a₃) (h₆ :
   rw [b₆, hu, hv]
   ring
 
-/-- If `ϖ ∣ a₁`, `ϖ² ∣ a₂`, `ϖⁿ⁺² ∣ a₃`, `ϖⁿ⁺³ ∣ a₄`, and `ϖⁿ⁺⁴ ∣ a₆`, then `ϖⁿ⁺⁶ ∣ b₈`.
-The case `n = 0` is the Step 8 normal form, and `n = 1` is the Step 10 normal form. -/
+/-- If $`\varpi \mid a_1`, $`\varpi^2 \mid a_2`, $`\varpi^{n+2} \mid a_3`, $`\varpi^{n+3} \mid a_4`,
+and $`\varpi^{n+4} \mid a_6`, then $`\varpi^{n+6} \mid b_8`. The case $`n = 0` is the Step 8 normal
+form, and $`n = 1` is the Step 10 normal form. -/
 theorem pow_add_six_dvd_b₈ {n : ℕ} (h₁ : ϖ ∣ W.a₁) (h₂ : ϖ ^ 2 ∣ W.a₂)
     (h₃ : ϖ ^ (n + 2) ∣ W.a₃) (h₄ : ϖ ^ (n + 3) ∣ W.a₄) (h₆ : ϖ ^ (n + 4) ∣ W.a₆) :
     ϖ ^ (n + 6) ∣ W.b₈ := by

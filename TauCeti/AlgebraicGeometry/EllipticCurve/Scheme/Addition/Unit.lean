@@ -9,39 +9,47 @@ public import TauCeti.AlgebraicGeometry.EllipticCurve.Projective.AdditionLaw.Uni
 public import TauCeti.AlgebraicGeometry.EllipticCurve.Scheme.Addition.Points
 public import TauCeti.AlgebraicGeometry.EllipticCurve.Scheme.ZeroSection
 import TauCeti.AlgebraicGeometry.EllipticCurve.Scheme.Addition.Comm
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The unit law for the projective Weierstrass addition morphism
 
-Let `W` be an elliptic Weierstrass curve over a commutative ring `R`, let `E = projModel W`, and
-let `S = Spec R`. This file proves that the zero section is a right and a left identity for the
-Bosma–Lenstra addition morphism `E ×_S E ⟶ E`.
+Let $`W` be an elliptic Weierstrass curve over a commutative ring $`R`, let
+$`E = \operatorname{projModel}(W)`, and let $`S = \operatorname{Spec} R`. This file proves that the
+zero section is a right and a left identity for the Bosma–Lenstra addition morphism
+$`E \times_S E \longrightarrow E`.
 
-The proof is scheme-theoretic over an arbitrary base. The standard charts `D₊(Y)` and `D₊(Z)`
-cover `E`: the complement of `D₊(Z)` is exactly the zero section, which lies in `D₊(Y)`. On
-`D₊(Z)`, the addition law attached to `Z = 0` evaluates at `(P, [0 : 1 : 0])` to `-P₂ • P`;
-on `D₊(Y)`, the law attached to `Y = 0` evaluates to `P₁ • P`. The chosen chart coordinate is
-one in each case, so both laws define the original projective point. The left unit law follows
-from the right one, because the addition morphism is commutative
-(`WeierstrassCurve.additionMorphism_comm`).
+The proof is scheme-theoretic over an arbitrary base. The standard charts $`D_+(Y)` and $`D_+(Z)`
+cover $`E`: the complement of $`D_+(Z)` is exactly the zero section, which lies in $`D_+(Y)`. On
+$`D_+(Z)`, the addition law attached to $`Z = 0` evaluates at $`(P, [0 : 1 : 0])` to
+$`-P_2 \cdot P`; on $`D_+(Y)`, the law attached to $`Y = 0` evaluates to $`P_1 \cdot P`. The chosen
+chart coordinate is one in each case, so both laws define the original projective point. The left
+unit law follows from the right one, because the addition morphism is commutative
+({name}`WeierstrassCurve.additionMorphism_comm`).
 
 ## Main results
 
-* `WeierstrassCurve.additionMorphism_right_unit`: adding the zero section on the right is the
-  identity morphism of `projModel W`.
-* `WeierstrassCurve.additionMorphism_left_unit`: adding the zero section on the left is the
-  identity morphism of `projModel W`.
+* {forward}`WeierstrassCurve.additionMorphism_right_unit`: adding the zero section on the right is
+  the identity morphism of $`\operatorname{projModel}(W)`.
+* {forward}`WeierstrassCurve.additionMorphism_left_unit`: adding the zero section on the left is the
+  identity morphism of $`\operatorname{projModel}(W)`.
 
 ## References
 
-* W. Bosma and H. W. Lenstra, Jr., *Complete systems of two addition laws for elliptic curves*,
+* W. Bosma and H. W. Lenstra, Jr., _Complete systems of two addition laws for elliptic curves_,
   J. Number Theory 53 (1995), 229–240.
-* AINTLIB (`github.com/CBirkbeck/AINTLIB`, Apache-2.0), `mulOver_oneOver` in
-  `projects/ModularCurves/ModularCurves/EllipticCurve/GroupLawAxioms.lean` at commit
-  `c3415f32a313e19ace43e05479aeaa0d56ca287a`: a formalization of the same right unit law, proved
-  by descent from a universal atlas and field-valued points rather than on two affine charts. The
-  left unit law is deduced from the right one and commutativity as in `oneOver_mulOver`, in the
-  same file.
+* AINTLIB ([github.com/CBirkbeck/AINTLIB][AINTLIB], Apache-2.0), the source's right unit lemma in
+  [projects/ModularCurves/ModularCurves/EllipticCurve/GroupLawAxioms.lean][GroupLawAxioms] at commit
+  [c3415f32a313e19ace43e05479aeaa0d56ca287a][AINTLIB-c3415f3]: a formalization of the same right
+  unit law, proved by descent from a universal atlas and field-valued points rather than on two
+  affine charts. The left unit law is deduced from the right one and commutativity as in
+  the source's left unit lemma, in the same file.
+
+[AINTLIB]: https://github.com/CBirkbeck/AINTLIB
+[GroupLawAxioms]: https://github.com/CBirkbeck/AINTLIB/blob/c3415f32a313e19ace43e05479aeaa0d56ca287a/projects/ModularCurves/ModularCurves/EllipticCurve/GroupLawAxioms.lean
+[AINTLIB-c3415f3]: https://github.com/CBirkbeck/AINTLIB/tree/c3415f32a313e19ace43e05479aeaa0d56ca287a
 -/
 
 public section
@@ -54,7 +62,7 @@ namespace WeierstrassCurve
 
 variable {R : Type u} [CommRing R] (W : WeierstrassCurve R)
 
-/-- The two affine charts `D₊(Y)` and `D₊(Z)` cover the projective Weierstrass model. -/
+/-- The two affine charts $`D_+(Y)` and $`D_+(Z)` cover the projective Weierstrass model. -/
 private noncomputable abbrev unitCover : W.projModel.AffineOpenCover where
   I₀ := Fin 2
   X i := .of (W.toProjective.ChartRing i.succ)

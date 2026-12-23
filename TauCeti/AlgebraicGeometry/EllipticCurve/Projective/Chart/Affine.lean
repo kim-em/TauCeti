@@ -8,26 +8,36 @@ module
 public import TauCeti.AlgebraicGeometry.EllipticCurve.Projective.Chart.Basic
 public import Mathlib.AlgebraicGeometry.EllipticCurve.Affine.Point
 import TauCeti.AlgebraicGeometry.EllipticCurve.Affine.Eval
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The affine Weierstrass equation as the third projective chart
 
 Setting the last homogeneous coordinate to one identifies the chart ring of a projective
 Weierstrass curve with the coordinate ring of its affine equation. The comparison is over any
-commutative base ring and sends the universal chart point to the affine coordinates `[x : y : 1]`.
+commutative base ring and sends the universal chart point to the affine coordinates $`[x : y : 1]`.
 
 ## Main definitions
 
-* `WeierstrassCurve.Projective.chartRingTwoEquivCoordinateRing`: the algebra equivalence between
-  the third projective chart ring and the affine coordinate ring.
+* {forward}`WeierstrassCurve.Projective.chartRingTwoEquivCoordinateRing`: the algebra equivalence
+  between the third projective chart ring and the affine coordinate ring.
 
 ## Provenance
 
 Extracted from the chart identification in
-`TauCeti/AlgebraicGeometry/EllipticCurve/Scheme/FunctionField.lean`, adapted from AINTLIB
-(`github.com/CBirkbeck/AINTLIB`, Apache-2.0) at commit `c3415f32a313e19ace43e05479aeaa0d56ca287a`,
-file `projects/ModularCurves/ModularCurves/EllipticCurve/ModelVariableChange.lean`, declaration
-`coordRingToZSection`. The comparison here uses `ChartRing` and requires only a commutative ring.
+{module -checked}`TauCeti.AlgebraicGeometry.EllipticCurve.Scheme.FunctionField`, adapted from
+AINTLIB ([github.com/CBirkbeck/AINTLIB][AINTLIB], Apache-2.0) at commit
+[c3415f32a313e19ace43e05479aeaa0d56ca287a][AINTLIB-c3415f3], file
+[projects/ModularCurves/ModularCurves/EllipticCurve/ModelVariableChange.lean][ModelVariableChange],
+declaration [coordRingToZSection][coordRingToZSection-976]. The comparison here uses
+{name}`WeierstrassCurve.Projective.ChartRing` and requires only a commutative ring.
+
+[AINTLIB]: https://github.com/CBirkbeck/AINTLIB
+[AINTLIB-c3415f3]: https://github.com/CBirkbeck/AINTLIB/tree/c3415f32a313e19ace43e05479aeaa0d56ca287a
+[ModelVariableChange]: https://github.com/CBirkbeck/AINTLIB/blob/c3415f32a313e19ace43e05479aeaa0d56ca287a/projects/ModularCurves/ModularCurves/EllipticCurve/ModelVariableChange.lean
+[coordRingToZSection-976]: https://github.com/CBirkbeck/AINTLIB/blob/c3415f32a313e19ace43e05479aeaa0d56ca287a/projects/ModularCurves/ModularCurves/EllipticCurve/ModelVariableChange.lean#L976
 -/
 
 public section
@@ -84,7 +94,7 @@ theorem chartRingTwoEquivCoordinateRing_mk (p : MvPolynomial (Fin 3) R) :
         Affine.CoordinateRing.mk W'.toAffine Polynomial.X, 1] p :=
   W'.chartRingToCoordinateRing_mk p
 
-/-- The chart comparison sends the universal chart point to the affine coordinates `[x : y : 1]`.
+/-- The chart comparison sends the universal chart point to the affine coordinates $`[x : y : 1]`.
 -/
 theorem chartRingTwoEquivCoordinateRing_chartPoint :
     W'.chartRingTwoEquivCoordinateRing ∘ W'.chartPoint 2 =
@@ -93,14 +103,14 @@ theorem chartRingTwoEquivCoordinateRing_chartPoint :
   funext j
   simp [Function.comp_apply, chartRingTwoEquivCoordinateRing_mk]
 
-/-- The inverse chart comparison sends the affine coordinate `x` to the first chart coordinate. -/
+/-- The inverse chart comparison sends the affine coordinate $`x` to the first chart coordinate. -/
 @[simp]
 theorem chartRingTwoEquivCoordinateRing_symm_of_X :
     W'.chartRingTwoEquivCoordinateRing.symm
         (AdjoinRoot.of W'.toAffine.polynomial Polynomial.X) = W'.chartPoint 2 0 :=
   Affine.CoordinateRing.evalAlgHom_of_X _
 
-/-- The inverse chart comparison sends the affine coordinate `y` to the second chart coordinate.
+/-- The inverse chart comparison sends the affine coordinate $`y` to the second chart coordinate.
 -/
 @[simp]
 theorem chartRingTwoEquivCoordinateRing_symm_root :

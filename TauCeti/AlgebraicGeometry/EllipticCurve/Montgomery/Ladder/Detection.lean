@@ -11,54 +11,68 @@ public import TauCeti.NumberTheory.LcmUpto
 import TauCeti.AlgebraicGeometry.EllipticCurve.Affine.FinitePoint
 import TauCeti.AlgebraicGeometry.EllipticCurve.Montgomery.StageTwo.Product
 import TauCeti.Data.Int.Round
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Stage-1 and stage-2 factor detection from Montgomery ladder derivations
 
-Let `p ∣ n` be prime. Reducing a binary Montgomery-ladder derivation `LadderRel N D S m R T`
-over `ZMod n` along `ZMod.castHom` produces a derivation over `ZMod p` (`LadderRel.map`).
-When the reduced doubling constants satisfy `4 * N = (A + 2) * D` and `S` represents a native
-point `P` of `model A B` over `ZMod p`, the reduced outputs have vanishing cross difference
-with `[m]P` and `[m + 1]P` (`LadderRel.cross_coordinates_castHom_eq_zero`), with no
-characteristic, ellipticity, or nonvanishing restriction.
+Let $`p \mid n` be prime. Reducing a binary Montgomery-ladder derivation
+$`\operatorname{LadderRel}(N, D, S, m, R, T)` over {forward_lean}`ZMod n` along {name}`ZMod.castHom`
+produces a derivation over {forward_lean}`ZMod p`
+({name (full := TauCeti.Montgomery.LadderRel.map)}`LadderRel.map`). When the reduced doubling
+constants satisfy $`4 \cdot N = (A + 2) \cdot D` and $`S` represents a native point $`P` of
+$`\operatorname{model}(A, B)` over {forward_lean}`ZMod p`, the reduced outputs have vanishing cross
+difference with $`[m]P` and $`[m + 1]P`
+({forward (full := TauCeti.Montgomery.LadderRel.cross_coordinates_castHom_eq_zero)}`LadderRel.cross_coordinates_castHom_eq_zero`),
+with no characteristic, ellipticity, or nonvanishing restriction.
 
 This connects polynomial Montgomery-ladder derivations over a composite modulus directly to
 both stages of the elliptic-curve factorization method:
 
-* **Stage 1 (`LadderRel.prime_dvd_gcd_of_addOrderOf_dvd`,
-  `LadderRel.prime_dvd_gcd_lcmUpto_of_isPrimePow_le`).** Whenever `addOrderOf P ∣ m` — in
-  particular when `m = B₁.lcmUpto` and every prime-power divisor of `addOrderOf P` is at most
-  `B₁` — `p` divides `Nat.gcd R.z.val n`.
-* **Exact stage-1 divisibility criterion
-  (`LadderRel.prime_dvd_gcd_iff_addOrderOf_dvd_or_eq_twoTorsionPoint`,
-  `LadderRel.prime_dvd_gcd_lcmUpto_iff_isPrimePow_le`).** Under `B ≠ 0`, nonzero reduced `D`,
-  and a nonzero reduced seed `S` representing `P`, `p ∣ Nat.gcd R.z.val n` holds if and only if
-  `addOrderOf P ∣ m` or `P` is the distinguished two-torsion point `(0, 0)` (where odd-step
-  differential addition degenerates to `(0, 0)` even when `[m]P ≠ 0`). No `p ≠ 2` hypothesis is
-  needed: for `p = 2`, `B ≠ 0` and `4 * N = (A + 2) * D` with `D ≠ 0` force `B = 1` and `A = 0`,
-  where `(1, 0)` is singular and every native point is either infinity or `(0, 0)`.
-  When `2 ∣ m` — in particular for `B₁.lcmUpto` with `2 ≤ B₁` — `addOrderOf (0, 0) = 2`
-  absorbs the two-torsion disjunct, so stage-1 detection holds if and only if `addOrderOf P`
-  is `B₁`-powersmooth.
-* **Proper-factor certification (`LadderRel.one_lt_gcd_and_gcd_lt_of_addOrderOf_dvd_of_not_dvd`).**
-  For positive `n`, annihilation modulo one prime divisor `p ∣ n` together with survival away
-  from `(0, 0)` modulo another prime divisor `q ∣ n` (with `B' ≠ 0`, the reduced doubling
-  relation, and nonzero reductions of `D` and `S` modulo `q`) certifies `1 < Nat.gcd R.z.val n`
-  and `Nat.gcd R.z.val n < n`.
-* **Stage 2 (`LadderRel.prime_dvd_gcd_cross_of_addOrderOf_dvd_mul`,
-  `LadderRel.exists_two_mul_le_and_prime_dvd_gcd_cross`,
-  `LadderRel.one_lt_gcd_prod_cross_and_lt_of_addOrderOf_dvd_mul`).** Composing a stage-1
-  derivation for `M` with giant-step and baby-step derivations for `i * w` and `j` detects `p`
-  in the cross-difference gcd (and in any stage-2 batch product gcd) whenever
-  `addOrderOf P ∣ M * q` and `q = i * w ± j`.
+* *Stage 1
+  ({forward (full := TauCeti.Montgomery.LadderRel.prime_dvd_gcd_of_addOrderOf_dvd)}`LadderRel.prime_dvd_gcd_of_addOrderOf_dvd`,
+  {forward}`TauCeti.Montgomery.LadderRel.prime_dvd_gcd_lcmUpto_of_isPrimePow_le`).*
+  Whenever $`\operatorname{addOrderOf}(P) \mid m` — in particular when
+  {forward_lean (ns := TauCeti.Montgomery)}`m = (B₁ : ℕ).lcmUpto` and every prime-power divisor of
+  $`\operatorname{addOrderOf}(P)` is at most $`B_1` — $`p` divides
+  {forward_lean (ns := TauCeti.Montgomery)}`Nat.gcd (R : Pair (ZMod n)).z.val n`.
+* *Exact stage-1 divisibility criterion
+  ({forward (full := TauCeti.Montgomery.LadderRel.prime_dvd_gcd_iff_addOrderOf_dvd_or_eq_twoTorsionPoint)}`LadderRel.prime_dvd_gcd_iff_addOrderOf_dvd_or_eq_twoTorsionPoint`,
+  {forward}`TauCeti.Montgomery.LadderRel.prime_dvd_gcd_lcmUpto_iff_isPrimePow_le`).*
+  Under $`B \ne 0`, nonzero reduced $`D`, and a nonzero reduced seed $`S` representing $`P`,
+  {forward_lean (ns := TauCeti.Montgomery)}`p ∣ Nat.gcd (R : Pair (ZMod n)).z.val n` holds if and
+  only if $`\operatorname{addOrderOf}(P) \mid m` or $`P` is the distinguished two-torsion point
+  $`(0, 0)` (where odd-step differential addition degenerates to $`(0, 0)` even when $`[m]P \ne 0`).
+  No $`p \ne 2` hypothesis is needed: for $`p = 2`, $`B \ne 0` and $`4 \cdot N = (A + 2) \cdot D`
+  with $`D \ne 0` force $`B = 1` and $`A = 0`, where $`(1, 0)` is singular and every native point is
+  either infinity or $`(0, 0)`. When $`2 \mid m` — in particular for
+  {forward_lean (ns := TauCeti.Montgomery)}`(B₁ : ℕ).lcmUpto` with $`2 \le B_1` —
+  {lean}`addOrderOf (0, 0) = 2` absorbs the two-torsion disjunct, so stage-1 detection holds if and
+  only if $`\operatorname{addOrderOf}(P)` is $`B_1`-powersmooth.
+* *Proper-factor certification
+  ({forward}`TauCeti.Montgomery.LadderRel.one_lt_gcd_and_gcd_lt_of_addOrderOf_dvd_of_not_dvd`).*
+  For positive $`n`, annihilation modulo one prime divisor $`p \mid n` together with survival away
+  from $`(0, 0)` modulo another prime divisor $`q \mid n` (with $`B' \ne 0`, the reduced doubling
+  relation, and nonzero reductions of $`D` and $`S` modulo $`q`) certifies
+  {forward_lean (ns := TauCeti.Montgomery)}`1 < Nat.gcd (R : Pair (ZMod n)).z.val n` and
+  {forward_lean (ns := TauCeti.Montgomery)}`Nat.gcd (R : Pair (ZMod n)).z.val n < n`.
+* *Stage 2
+  ({forward (full := TauCeti.Montgomery.LadderRel.prime_dvd_gcd_cross_of_addOrderOf_dvd_mul)}`LadderRel.prime_dvd_gcd_cross_of_addOrderOf_dvd_mul`,
+  {forward (full := TauCeti.Montgomery.LadderRel.exists_two_mul_le_and_prime_dvd_gcd_cross)}`LadderRel.exists_two_mul_le_and_prime_dvd_gcd_cross`,
+  {forward}`TauCeti.Montgomery.LadderRel.one_lt_gcd_prod_cross_and_lt_of_addOrderOf_dvd_mul`).*
+  Composing a stage-1 derivation for $`M` with giant-step and baby-step derivations for $`i \cdot w`
+  and $`j` detects $`p` in the cross-difference gcd (and in any stage-2 batch product gcd) whenever
+  $`\operatorname{addOrderOf}(P) \mid M \cdot q` and $`q = i \cdot w \pm j`.
 
 ## References
 
-* H. W. Lenstra Jr., *Factoring integers with elliptic curves*, Ann. of Math. 126 (1987),
+* H. W. Lenstra Jr., _Factoring integers with elliptic curves_, Ann. of Math. 126 (1987),
   649–673, §2.
-* P. L. Montgomery, *Speeding the Pollard and elliptic curve methods of factorization*,
+* P. L. Montgomery, _Speeding the Pollard and elliptic curve methods of factorization_,
   Math. Comp. 48 (1987), 243–264, §10.3.1, p. 261.
-* P. Zimmermann, *20 years of ECM*, ANTS VII (2006), author's submitted version, §1.
+* P. Zimmermann, _20 years of ECM_, ANTS VII (2006), author's submitted version, §1.
 -/
 
 public section
@@ -69,9 +83,9 @@ section StageOne
 
 variable {n p m : ℕ} [Fact p.Prime] {A B : ZMod p} {N D : ZMod n} {S R T : Pair (ZMod n)}
 
-/-- Reducing a binary ladder derivation over `ZMod n` modulo a prime `p ∣ n` from a seed whose
-reduction modulo `p` represents `P` produces raw representatives of `[m]P` and `[m + 1]P`,
-assuming only the reduced doubling-constant relation. -/
+/-- Reducing a binary ladder derivation over {lean}`ZMod n` modulo a prime $`p \mid n` from a seed
+whose reduction modulo {lean}`p` represents {lean}`P` produces raw representatives of $`[m]P` and
+$`[m + 1]P`, assuming only the reduced doubling-constant relation. -/
 theorem cross_coordinates_castHom_eq_zero (h : LadderRel N D S m R T) (hpn : p ∣ n)
     (hND : 4 * ZMod.castHom hpn (ZMod p) N = (A + 2) * ZMod.castHom hpn (ZMod p) D)
     {P : (model A B).toAffine.Point}
@@ -81,9 +95,10 @@ theorem cross_coordinates_castHom_eq_zero (h : LadderRel N D S m R T) (hpn : p �
         (Montgomery.coordinates A B ((m + 1) • P)) = 0 :=
   (h.map (ZMod.castHom hpn (ZMod p))).cross_coordinates_eq_zero hND hSP
 
-/-- **Stage-1 ladder detection from point order.** If `addOrderOf P ∣ m` modulo a prime `p ∣ n`,
-any binary ladder derivation for `m` over `ZMod n` satisfying the reduced doubling-constant
-relation from a seed representing `P` has denominator gcd divisible by `p`. -/
+/-- *Stage-1 ladder detection from point order.* If {lean}`addOrderOf P ∣ m` modulo a prime
+$`p \mid n`, any binary ladder derivation for {lean}`m` over {lean}`ZMod n` satisfying the reduced
+doubling-constant relation from a seed representing {lean}`P` has denominator gcd divisible by
+{lean}`p`. -/
 theorem prime_dvd_gcd_of_addOrderOf_dvd (h : LadderRel N D S m R T) (hpn : p ∣ n)
     (hND : 4 * ZMod.castHom hpn (ZMod p) N = (A + 2) * ZMod.castHom hpn (ZMod p) D)
     {P : (model A B).toAffine.Point} (hm : addOrderOf P ∣ m)
@@ -92,10 +107,10 @@ theorem prime_dvd_gcd_of_addOrderOf_dvd (h : LadderRel N D S m R T) (hpn : p ∣
   Montgomery.prime_dvd_gcd_of_addOrderOf_dvd hpn P R hm
     (h.cross_coordinates_castHom_eq_zero hpn hND hSP).1
 
-/-- **Stage-1 ladder detection from group cardinality.** If the cardinality of the native point
-group modulo `p` divides `m`, any binary ladder derivation for `m` over `ZMod n` satisfying the
-reduced doubling-constant relation from a seed representing `P` has denominator gcd divisible
-by `p`. -/
+/-- *Stage-1 ladder detection from group cardinality.* If the cardinality of the native point group
+modulo {lean}`p` divides {lean}`m`, any binary ladder derivation for {lean}`m` over {lean}`ZMod n`
+satisfying the reduced doubling-constant relation from a seed representing {lean}`P` has denominator
+gcd divisible by {lean}`p`. -/
 theorem prime_dvd_gcd_of_card_dvd (h : LadderRel N D S m R T) (hpn : p ∣ n)
     (hND : 4 * ZMod.castHom hpn (ZMod p) N = (A + 2) * ZMod.castHom hpn (ZMod p) D)
     {P : (model A B).toAffine.Point} (hm : Nat.card (model A B).toAffine.Point ∣ m)
@@ -104,9 +119,9 @@ theorem prime_dvd_gcd_of_card_dvd (h : LadderRel N D S m R T) (hpn : p ∣ n)
   Montgomery.prime_dvd_gcd_of_card_dvd hpn P R hm
     (h.cross_coordinates_castHom_eq_zero hpn hND hSP).1
 
-/-- On an elliptic monic model modulo a prime `p ∣ n`, divisibility of `m` by the projective point
-count implies stage-1 ladder detection of `p` for any derivation satisfying the reduced
-doubling-constant relation from a seed representing `P`. -/
+/-- On an elliptic monic model modulo a prime $`p \mid n`, divisibility of {lean}`m` by the
+projective point count implies stage-1 ladder detection of {lean}`p` for any derivation satisfying
+the reduced doubling-constant relation from a seed representing {lean}`P`. -/
 theorem prime_dvd_gcd_of_pointCount_dvd [(model A B).IsElliptic]
     (h : LadderRel N D S m R T) (hpn : p ∣ n)
     (hND : 4 * ZMod.castHom hpn (ZMod p) N = (A + 2) * ZMod.castHom hpn (ZMod p) D)
@@ -116,10 +131,10 @@ theorem prime_dvd_gcd_of_pointCount_dvd [(model A B).IsElliptic]
   Montgomery.prime_dvd_gcd_of_pointCount_dvd hpn P R hm
     (h.cross_coordinates_castHom_eq_zero hpn hND hSP).1
 
-/-- **Stage-1 ladder detection for `B₁`-powersmooth point orders.** If every prime-power divisor
-of `addOrderOf P` is at most `B₁`, any binary ladder derivation over `ZMod n` for `B₁.lcmUpto`
-satisfying the reduced doubling-constant relation from a seed representing `P` modulo a prime
-`p ∣ n` detects `p` in its denominator gcd. -/
+/-- *Stage-1 ladder detection for {lean}`B₁`-powersmooth point orders.* If every prime-power divisor
+of {lean}`addOrderOf P` is at most {lean}`B₁`, any binary ladder derivation over {lean}`ZMod n` for
+{lean}`B₁.lcmUpto` satisfying the reduced doubling-constant relation from a seed representing
+{lean}`P` modulo a prime $`p \mid n` detects {lean}`p` in its denominator gcd. -/
 theorem prime_dvd_gcd_lcmUpto_of_isPrimePow_le {B₁ : ℕ}
     (h : LadderRel N D S B₁.lcmUpto R T) (hpn : p ∣ n)
     (hND : 4 * ZMod.castHom hpn (ZMod p) N = (A + 2) * ZMod.castHom hpn (ZMod p) D)
@@ -129,9 +144,10 @@ theorem prime_dvd_gcd_lcmUpto_of_isPrimePow_le {B₁ : ℕ}
     p ∣ Nat.gcd R.z.val n :=
   h.prime_dvd_gcd_of_addOrderOf_dvd hpn hND (Nat.dvd_lcmUpto_iff.mpr hP) hSP
 
-/-- If `addOrderOf P ≤ B₁`, any binary ladder derivation over `ZMod n` for `B₁.lcmUpto` satisfying
-the reduced doubling-constant relation from a seed representing `P` modulo a prime `p ∣ n` detects
-`p` in its denominator gcd. Finiteness of `ZMod p` supplies positivity of `addOrderOf P`. -/
+/-- If {lean}`addOrderOf P ≤ B₁`, any binary ladder derivation over {lean}`ZMod n` for
+{lean}`B₁.lcmUpto` satisfying the reduced doubling-constant relation from a seed representing
+{lean}`P` modulo a prime $`p \mid n` detects {lean}`p` in its denominator gcd. Finiteness of
+{lean}`ZMod p` supplies positivity of {lean}`addOrderOf P`. -/
 theorem prime_dvd_gcd_lcmUpto_of_addOrderOf_le {B₁ : ℕ}
     (h : LadderRel N D S B₁.lcmUpto R T) (hpn : p ∣ n)
     (hND : 4 * ZMod.castHom hpn (ZMod p) N = (A + 2) * ZMod.castHom hpn (ZMod p) D)
@@ -166,11 +182,12 @@ private theorem eq_zero_or_eq_twoTorsionPoint_of_two_eq_zero
       · exact hx' (by linear_combination -2 * h₂)
       · exact hy' (by linear_combination y * h₂)
 
-/-- **Exact stage-1 ladder criterion.** For `B ≠ 0`, nonzero reduced `D` satisfying the reduced
-doubling-constant relation `4 * N = (A + 2) * D`, and a nonzero reduced seed `S` representing `P`
-modulo a prime `p ∣ n`, the denominator gcd of a binary ladder output at index `m` is divisible by
-`p` if and only if `addOrderOf P ∣ m` or `P` is the distinguished point of order two `(0, 0)`.
-No `p ≠ 2` or `m ≠ 0` hypothesis is needed. -/
+/-- *Exact stage-1 ladder criterion.* For $`B \ne 0`, nonzero reduced {lean}`D` satisfying the
+reduced doubling-constant relation $`4 \cdot N = (A + 2) \cdot D`, and a nonzero reduced seed
+{lean}`S` representing {lean}`P` modulo a prime $`p \mid n`, the denominator gcd of a binary ladder
+output at index {lean}`m` is divisible by {lean}`p` if and only if {lean}`addOrderOf P ∣ m` or
+{lean}`P` is the distinguished point of order two $`(0, 0)`. No $`p \ne 2` or $`m \ne 0` hypothesis
+is needed. -/
 theorem prime_dvd_gcd_iff_addOrderOf_dvd_or_eq_twoTorsionPoint
     (h : LadderRel N D S m R T) (hpn : p ∣ n) (hB : B ≠ 0)
     (hD : ZMod.castHom hpn (ZMod p) D ≠ 0)
@@ -193,10 +210,11 @@ theorem prime_dvd_gcd_iff_addOrderOf_dvd_or_eq_twoTorsionPoint
   · rw [(h.map (ZMod.castHom hpn (ZMod p))).z_eq_zero_iff h₂ hB hD hND hS hSP,
       ← addOrderOf_dvd_iff_nsmul_eq_zero]
 
-/-- For an even multiplier `2 ∣ m`, under `B ≠ 0`, nonzero reduced `D` satisfying the reduced
-doubling-constant relation `4 * N = (A + 2) * D`, and a nonzero reduced seed `S` representing `P`
-modulo a prime `p ∣ n`, the distinguished two-torsion point has order dividing `m`, so the stage-1
-binary ladder detects `p` if and only if `addOrderOf P ∣ m`. -/
+/-- For an even multiplier $`2 \mid m`, under $`B \ne 0`, nonzero reduced {lean}`D` satisfying the
+reduced doubling-constant relation $`4 \cdot N = (A + 2) \cdot D`, and a nonzero reduced seed
+{lean}`S` representing {lean}`P` modulo a prime $`p \mid n`, the distinguished two-torsion point has
+order dividing {lean}`m`, so the stage-1 binary ladder detects {lean}`p` if and only if
+{lean}`addOrderOf P ∣ m`. -/
 theorem prime_dvd_gcd_iff_addOrderOf_dvd
     (h : LadderRel N D S m R T) (hpn : p ∣ n) (hm : 2 ∣ m) (hB : B ≠ 0)
     (hD : ZMod.castHom hpn (ZMod p) D ≠ 0)
@@ -211,11 +229,11 @@ theorem prime_dvd_gcd_iff_addOrderOf_dvd
   · exact hdvd
   · rwa [addOrderOf_twoTorsionPoint]
 
-/-- **Powersmoothness characterization of stage-1 ladder detection.** For `2 ≤ B₁`, `B ≠ 0`,
-nonzero reduced `D` satisfying the reduced doubling-constant relation `4 * N = (A + 2) * D`, and a
-nonzero reduced seed `S` representing `P` modulo a prime `p ∣ n`, a binary ladder derivation over
-`ZMod n` for `B₁.lcmUpto` detects `p` if and only if every prime-power divisor of `addOrderOf P`
-is at most `B₁`. -/
+/-- *Powersmoothness characterization of stage-1 ladder detection.* For $`2 \le B_1`, $`B \ne 0`,
+nonzero reduced {lean}`D` satisfying the reduced doubling-constant relation
+$`4 \cdot N = (A + 2) \cdot D`, and a nonzero reduced seed {lean}`S` representing {lean}`P` modulo a
+prime $`p \mid n`, a binary ladder derivation over {lean}`ZMod n` for {lean}`B₁.lcmUpto` detects
+{lean}`p` if and only if every prime-power divisor of {lean}`addOrderOf P` is at most {lean}`B₁`. -/
 theorem prime_dvd_gcd_lcmUpto_iff_isPrimePow_le {B₁ : ℕ}
     (h : LadderRel N D S B₁.lcmUpto R T) (hpn : p ∣ n) (hB₁ : 2 ≤ B₁) (hB : B ≠ 0)
     (hD : ZMod.castHom hpn (ZMod p) D ≠ 0)
@@ -227,9 +245,9 @@ theorem prime_dvd_gcd_lcmUpto_iff_isPrimePow_le {B₁ : ℕ}
   rw [h.prime_dvd_gcd_iff_addOrderOf_dvd hpn (Nat.dvd_lcmUpto (by decide) hB₁)
     hB hD hND hS hSP, Nat.dvd_lcmUpto_iff]
 
-/-- Stage-1 ladder annihilation modulo a prime `p ∣ n` (under the reduced doubling-constant
-relation from a seed representing `P`), together with a denominator nonzero modulo another divisor
-`q ∣ n`, certifies a proper factor of a positive modulus `n`. -/
+/-- Stage-1 ladder annihilation modulo a prime $`p \mid n` (under the reduced doubling-constant
+relation from a seed representing {lean}`P`), together with a denominator nonzero modulo another
+divisor $`q \mid n`, certifies a proper factor of a positive modulus {lean}`n`. -/
 theorem one_lt_gcd_and_gcd_lt_of_addOrderOf_dvd [NeZero n]
     (h : LadderRel N D S m R T) (hpn : p ∣ n)
     (hND : 4 * ZMod.castHom hpn (ZMod p) N = (A + 2) * ZMod.castHom hpn (ZMod p) D)
@@ -240,12 +258,13 @@ theorem one_lt_gcd_and_gcd_lt_of_addOrderOf_dvd [NeZero n]
   Montgomery.one_lt_gcd_and_gcd_lt_of_addOrderOf_dvd hpn P R hm
     (h.cross_coordinates_castHom_eq_zero hpn hND hSP).1 hqn hq
 
-/-- **Two-prime proper-factor criterion for the binary ladder.** For a positive modulus `n`, if a
-binary ladder derivation over `ZMod n` annihilates `P` modulo a prime `p ∣ n` (under the reduced
-doubling-constant relation and `S` representing `P`), while modulo another prime `q ∣ n` we have
-`B' ≠ 0`, nonzero reduced `D` satisfying the reduced doubling-constant relation, and a nonzero
-reduced seed `S` representing a point `Q ≠ (0, 0)` whose order does not divide `m`, then
-`Nat.gcd R.z.val n` is a proper factor of `n`. -/
+/-- *Two-prime proper-factor criterion for the binary ladder.* For a positive modulus {lean}`n`, if
+a binary ladder derivation over {lean}`ZMod n` annihilates {lean}`P` modulo a prime $`p \mid n`
+(under the reduced doubling-constant relation and {lean}`S` representing {lean}`P`), while modulo
+another prime $`q \mid n` we have $`B' \ne 0`, nonzero reduced {lean}`D` satisfying the reduced
+doubling-constant relation, and a nonzero reduced seed {lean}`S` representing a point
+$`Q \ne (0, 0)` whose order does not divide {lean}`m`, then {lean}`Nat.gcd R.z.val n` is a proper
+factor of {lean}`n`. -/
 theorem one_lt_gcd_and_gcd_lt_of_addOrderOf_dvd_of_not_dvd [NeZero n]
     (h : LadderRel N D S m R T) (hpn : p ∣ n)
     (hND : 4 * ZMod.castHom hpn (ZMod p) N = (A + 2) * ZMod.castHom hpn (ZMod p) D)
@@ -270,9 +289,10 @@ section StageTwo
 
 variable {n p : ℕ} [Fact p.Prime] {A B : ZMod p} {N D : ZMod n} {S : Pair (ZMod n)}
 
-/-- **Stage-2 ladder detection from an annihilating scalar.** If `[q]Q = 0` modulo a prime `p ∣ n`
-and `q = k ± j`, two binary ladder derivations satisfying the reduced doubling-constant relation
-from a seed representing `Q` at indices `k` and `j` have cross-difference gcd divisible by `p`. -/
+/-- *Stage-2 ladder detection from an annihilating scalar.* If {lean}`q • Q = 0` modulo a prime
+$`p \mid n` and $`q = k \pm j`, two binary ladder derivations satisfying the reduced
+doubling-constant relation from a seed representing {lean}`Q` at indices {lean}`k` and {lean}`j`
+have cross-difference gcd divisible by {lean}`p`. -/
 theorem prime_dvd_gcd_cross_of_zsmul_eq_zero
     {k j : ℕ} {R₁ T₁ R₂ T₂ : Pair (ZMod n)}
     (h₁ : LadderRel N D S k R₁ T₁) (h₂ : LadderRel N D S j R₂ T₂) (hpn : p ∣ n)
@@ -285,10 +305,10 @@ theorem prime_dvd_gcd_cross_of_zsmul_eq_zero
   · simpa only [natCast_zsmul] using (h₁.cross_coordinates_castHom_eq_zero hpn hND hSQ).1
   · simpa only [natCast_zsmul] using (h₂.cross_coordinates_castHom_eq_zero hpn hND hSQ).1
 
-/-- **Two-stage ladder detection.** Composing a stage-1 ladder derivation for `M` (under the
-reduced doubling-constant relation from a seed representing `P` modulo a prime `p ∣ n`) with
-giant-step and baby-step ladder derivations for `i * w` and `j` detects `p` in the
-cross-difference gcd whenever `addOrderOf P ∣ M * q` and `q = i * w ± j`. -/
+/-- *Two-stage ladder detection.* Composing a stage-1 ladder derivation for {lean}`M` (under the
+reduced doubling-constant relation from a seed representing {lean}`P` modulo a prime $`p \mid n`)
+with giant-step and baby-step ladder derivations for $`i \cdot w` and {lean}`j` detects {lean}`p` in
+the cross-difference gcd whenever {lean}`addOrderOf P ∣ M * q` and $`q = i \cdot w \pm j`. -/
 theorem prime_dvd_gcd_cross_of_addOrderOf_dvd_mul
     {M q i w j : ℕ} {U₁ V₁ R₁ T₁ R₂ T₂ : Pair (ZMod n)}
     (hM : LadderRel N D S M U₁ V₁)
@@ -306,11 +326,12 @@ theorem prime_dvd_gcd_cross_of_addOrderOf_dvd_mul
   · simpa only [natCast_zsmul] using
       (hB.cross_coordinates_castHom_eq_zero hpn hND hU).1
 
-/-- **Existence of detecting giant-step and baby-step ladder indices.** For a nonzero step `w`,
-if `addOrderOf P ∣ M * q` modulo a prime `p ∣ n`, there exist natural indices `i` and `j` with
-`2 * j ≤ w` and `q = i * w ± j` such that, under the reduced doubling-constant relation from a
-seed representing `P`, every giant-step derivation for `i * w` and baby-step derivation for `j`
-from the stage-1 output `U₁` detect `p` in their cross-difference gcd. -/
+/-- *Existence of detecting giant-step and baby-step ladder indices.* For a nonzero step {lean}`w`,
+if {lean}`addOrderOf P ∣ M * q` modulo a prime $`p \mid n`, there exist natural indices $`i` and
+$`j` with $`2 \cdot j \le w` and $`q = i \cdot w \pm j` such that, under the reduced
+doubling-constant relation from a seed representing {lean}`P`, every giant-step derivation for
+$`i \cdot w` and baby-step derivation for $`j` from the stage-1 output {lean}`U₁` detect {lean}`p`
+in their cross-difference gcd. -/
 theorem exists_two_mul_le_and_prime_dvd_gcd_cross
     {M q w : ℕ} {U₁ V₁ : Pair (ZMod n)}
     (hM : LadderRel N D S M U₁ V₁) (hpn : p ∣ n)
@@ -329,10 +350,11 @@ theorem exists_two_mul_le_and_prime_dvd_gcd_cross
   exact ⟨i, j, hj, hdecomp, fun R₁ T₁ R₂ T₂ hG hB ↦
     hM.prime_dvd_gcd_cross_of_addOrderOf_dvd_mul hG hB hpn hND horder hdecomp hSP⟩
 
-/-- **Batched two-stage ladder detection.** If a stage-2 batch `L` contains a giant-step/baby-step
-output pair `(R₁, R₂)` from stage-1 output `U₁` for an annihilating `M * q` with `q = i * w ± j`
-(under the reduced doubling-constant relation from a seed representing `P` modulo a prime `p ∣ n`),
-`p` divides the gcd of the product of cross differences across `L`. -/
+/-- *Batched two-stage ladder detection.* If a stage-2 batch {lean}`L` contains a
+giant-step/baby-step output pair $`(R_1, R_2)` from stage-1 output {lean}`U₁` for an annihilating
+$`M \cdot q` with $`q = i \cdot w \pm j` (under the reduced doubling-constant relation from a seed
+representing {lean}`P` modulo a prime $`p \mid n`), {lean}`p` divides the gcd of the product of
+cross differences across {lean}`L`. -/
 theorem prime_dvd_gcd_prod_cross_of_addOrderOf_dvd_mul
     {M q i w j : ℕ} {U₁ V₁ R₁ T₁ R₂ T₂ : Pair (ZMod n)}
     (hM : LadderRel N D S M U₁ V₁)
@@ -351,11 +373,11 @@ theorem prime_dvd_gcd_prod_cross_of_addOrderOf_dvd_mul
   · simpa only [natCast_zsmul] using
       (hB.cross_coordinates_castHom_eq_zero hpn hND hU).1
 
-/-- **Proper-factor certification from a batched two-stage ladder.** For a positive modulus `n`,
-if a giant-step/baby-step ladder entry in `L` detects `p ∣ n` (under the reduced doubling-constant
-relation, `S` representing `P`, `addOrderOf P ∣ M * q`, and `q = i * w ± j`), and every cross
-difference in `L` is nonzero modulo another prime divisor `r ∣ n`, then the batch product gcd is
-strictly between `1` and `n`. -/
+/-- *Proper-factor certification from a batched two-stage ladder.* For a positive modulus {lean}`n`,
+if a giant-step/baby-step ladder entry in {lean}`L` detects $`p \mid n` (under the reduced
+doubling-constant relation, {lean}`S` representing {lean}`P`, {lean}`addOrderOf P ∣ M * q`, and
+$`q = i \cdot w \pm j`), and every cross difference in {lean}`L` is nonzero modulo another prime
+divisor $`r \mid n`, then the batch product gcd is strictly between $`1` and {lean}`n`. -/
 theorem one_lt_gcd_prod_cross_and_lt_of_addOrderOf_dvd_mul [NeZero n]
     {M q i w j : ℕ} {U₁ V₁ R₁ T₁ R₂ T₂ : Pair (ZMod n)}
     (hM : LadderRel N D S M U₁ V₁)

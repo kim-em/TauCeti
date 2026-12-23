@@ -14,43 +14,47 @@ import TauCeti.AlgebraicGeometry.EllipticCurve.TateAlgorithm.Discriminant
 import TauCeti.AlgebraicGeometry.EllipticCurve.VariableChange.Basic
 import TauCeti.RingTheory.DiscreteValuationRing.Basic
 import TauCeti.RingTheory.Multiplicity
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Tate's algorithm: the output does not depend on the choices, and certifies minimality
 
-Tate's algorithm reads the reduction symbol of a Weierstrass equation over a discrete valuation
-ring `R` with uniformiser `ϖ` by alternating changes of variables over `R` with divisibility tests
-(`WeierstrassCurve.IsTateTerminal`, `WeierstrassCurve.exists_isTateTerminal`). The changes of
-variables are not unique: at each step any one moving the singular point, or the multiple root of
-the residue polynomial, to the origin will do. This file proves that the symbol does not depend on
-these choices, nor on the uniformiser. If `W` and `C • W` are equations over `R`, related by a
-change of variables `C` over `R`, on which the algorithm stops with symbols `s` and `s'`, then
-`s = s'`. Since two minimal equations of one elliptic curve over the fraction field are related by
-a change of variables over `R`, the symbol at which the algorithm stops on a minimal equation is an
-invariant of the curve. No minimality is needed for the first statement.
+Tate's algorithm reads the reduction symbol of a Weierstrass equation over a discrete valuation ring
+$`R` with uniformiser $`\varpi` by alternating changes of variables over $`R` with divisibility
+tests ({name}`WeierstrassCurve.IsTateTerminal`, {name}`WeierstrassCurve.exists_isTateTerminal`). The
+changes of variables are not unique: at each step any one moving the singular point, or the multiple
+root of the residue polynomial, to the origin will do. This file proves that the symbol does not
+depend on these choices, nor on the uniformiser. If $`W` and $`C \cdot W` are equations over $`R`,
+related by a change of variables $`C` over $`R`, on which the algorithm stops with symbols $`s` and
+$`s'`, then $`s = s'`. Since two minimal equations of one elliptic curve over the fraction field are
+related by a change of variables over $`R`, the symbol at which the algorithm stops on a minimal
+equation is an invariant of the curve. No minimality is needed for the first statement.
 
-The same invariance shows that the algorithm stops only on minimal equations. A change of
-variables over `R` carries a non-minimal equation to one with `ϖⁱ ∣ aᵢ` for `i = 1, 2, 3, 4, 6`
-(`WeierstrassCurve.exists_variableChange_pow_dvd_a₁_a₂_a₃_a₄_a₆_of_not_isMinimal`). That equation
-passes every test of the algorithm, Step 10's `ϖ⁶ ∣ a₆` included, so the algorithm cannot have
-stopped on the original equation. Together with termination this says that Tate's algorithm
-decides minimality.
+The same invariance shows that the algorithm stops only on minimal equations. A change of variables
+over $`R` carries a non-minimal equation to one with $`\varpi^i \mid a_i` for $`i = 1, 2, 3, 4, 6`
+({name}`WeierstrassCurve.exists_variableChange_pow_dvd_a₁_a₂_a₃_a₄_a₆_of_not_isMinimal`). That
+equation passes every test of the algorithm, Step 10's $`\varpi^6 \mid a_6` included, so the
+algorithm cannot have stopped on the original equation. Together with termination this says that
+Tate's algorithm decides minimality.
 
 ## Main results
 
-* `WeierstrassCurve.dvd_r_and_dvd_t_of_dvd_a₃_a₄_a₆`: a change of variables between two
+* {forward}`WeierstrassCurve.dvd_r_and_dvd_t_of_dvd_a₃_a₄_a₆`: a change of variables between two
   equations whose reductions modulo a prime are singular at the origin fixes the origin modulo
   that prime.
-* `WeierstrassCurve.IsTateTerminal.eq_of_smul`: if the algorithm stops on `W` with a symbol `s`,
-  and on `C • W`, for `C` over `R`, with a symbol `s'`, then `s' = s`.
-* `WeierstrassCurve.isTateTerminal_iff_of_associated`: the stopping conditions do not depend on
-  the uniformiser.
-* `WeierstrassCurve.IsTateTerminal.eq_of_baseChange_smul`: the same statement for two
+* {forward}`WeierstrassCurve.IsTateTerminal.eq_of_smul`: if the algorithm stops on $`W` with a
+  symbol $`s`, and on $`C \cdot W`, for $`C` over $`R`, with a symbol $`s'`, then $`s' = s`.
+* {forward}`WeierstrassCurve.isTateTerminal_iff_of_associated`: the stopping conditions do not
+  depend on the uniformiser.
+* {forward}`WeierstrassCurve.IsTateTerminal.eq_of_baseChange_smul`: the same statement for two
   equations of one elliptic curve over the fraction field, with any uniformisers.
-* `WeierstrassCurve.IsTateTerminal.isMinimal_baseChange`: an equation on which the algorithm stops
-  is minimal over the fraction field.
-* `WeierstrassCurve.isMinimal_baseChange_iff_exists_isTateTerminal`: with perfect residue field, an
-  equation with nonzero discriminant is minimal exactly when the algorithm, run on it, stops.
+* {forward}`WeierstrassCurve.IsTateTerminal.isMinimal_baseChange`: an equation on which the
+  algorithm stops is minimal over the fraction field.
+* {forward}`WeierstrassCurve.isMinimal_baseChange_iff_exists_isTateTerminal`: with perfect residue
+  field, an equation with nonzero discriminant is minimal exactly when the algorithm, run on it,
+  stops.
 
 ## Implementation notes
 
@@ -58,38 +62,39 @@ The algorithm applies its tests in a fixed order, and each test is invariant und
 variables between two equations which have passed the earlier tests and are in the normal form the
 test is read on:
 
-* `ϖ ∣ Δ` is invariant because `Δ` changes by a unit;
-* if both equations reduce to curves singular at the origin, `C` fixes the origin modulo `ϖ`
-  (`WeierstrassCurve.dvd_r_and_dvd_t_of_dvd_a₃_a₄_a₆`), since the reduction of `W` has only one
-  singular point (`WeierstrassCurve.Affine.eq_of_isSingular_of_isSingular`). Then `b₂`, `a₆`
-  modulo `ϖ²`, `b₈` modulo `ϖ³` and `b₆` modulo `ϖ³` change by units, which gives invariance of
-  the tests of Steps 2 to 5;
-* if both equations are in the normal form of Step 6, then `ϖ ∣ s` and `ϖ² ∣ t`, and the residue
-  cubic of `C • W` is `v⁶ P (v⁻² T + ρ)`, where `P` is that of `W`, `v` is the reduction of `u⁻¹`
-  and `ρ` that of `r / ϖ`. So the discriminant of the residue cubic `T³ + b T² + c T + d`, and
-  `b² - 3c`, change by units. The first is the test of `I₀*`; the second vanishes on the residue
-  cubic `T³` of Steps 8 to 10 and not on the residue cubics `T³ + b T²`, `b ≠ 0`, of the `Iₙ*`
-  branch;
-* if both equations are in the normal form of Step 8, so that both residue cubics are `T³`, then
-  `ρ = 0`. This makes `b₆` modulo `ϖ⁵` invariant, which is the test of `IV*`, and on the normal
-  form of Step 9 also `ϖ³ ∣ t`, which makes `a₄` modulo `ϖ⁴` invariant, the test of `III*`, and
-  `a₆` modulo `ϖ⁶` invariant, the test of `II*`.
+* $`\varpi \mid \Delta` is invariant because $`\Delta` changes by a unit;
+* if both equations reduce to curves singular at the origin, $`C` fixes the origin modulo $`\varpi`
+  ({forward}`WeierstrassCurve.dvd_r_and_dvd_t_of_dvd_a₃_a₄_a₆`), since the reduction of $`W` has
+  only one singular point ({name}`WeierstrassCurve.Affine.eq_of_isSingular_of_isSingular`). Then
+  $`b_2`, $`a_6` modulo $`\varpi^2`, $`b_8` modulo $`\varpi^3` and $`b_6` modulo $`\varpi^3` change
+  by units, which gives invariance of the tests of Steps 2 to 5;
+* if both equations are in the normal form of Step 6, then $`\varpi \mid s` and $`\varpi^2 \mid t`,
+  and the residue cubic of $`C \cdot W` is $`v^6 P(v^{-2} T + \rho)`, where $`P` is that of $`W`,
+  $`v` is the reduction of $`u^{-1}` and $`\rho` that of $`r / \varpi`. So the discriminant of the
+  residue cubic $`T^3 + b T^2 + c T + d`, and $`b^2 - 3c`, change by units. The first is the test of
+  $`I_0^*`; the second vanishes on the residue cubic $`T^3` of Steps 8 to 10 and not on the residue
+  cubics $`T^3 + b T^2`, $`b \ne 0`, of the $`I_n^*` branch;
+* if both equations are in the normal form of Step 8, so that both residue cubics are $`T^3`, then
+  $`\rho = 0`. This makes $`b_6` modulo $`\varpi^5` invariant, which is the test of $`IV^*`, and on
+  the normal form of Step 9 also $`\varpi^3 \mid t`, which makes $`a_4` modulo $`\varpi^4`
+  invariant, the test of $`III^*`, and $`a_6` modulo $`\varpi^6` invariant, the test of $`II^*`.
 
-If the algorithm stopped on `W` at an earlier test than on `C • W`, then `W` would fail a test
-that `C • W` passes, which invariance rules out. So it stops on both at the same test, and the
-symbol is determined by the test, except for the index of `Iₙ`, which is the valuation of `Δ`, and
-the index of `Iₙ*`, which is the stage at which the subprocedure of Step 7 stops. The same
-argument applies to that subprocedure: each stage implies the previous one and passes its test,
-and between two equations at the same stage a change of variables is close enough to the identity
-(`ϖ^(k+2) ∣ r`, `ϖ ∣ s` and `ϖ^(k+2) ∣ t` at the odd stage `k`, and `ϖ^(k+3) ∣ t` at the even
-stage `k`) that the test of the stage, `ϖ^(2k+5) ∣ b₆` or `ϖ^(2k+7) ∣ a₄² - 4 a₂ a₆`, is
-invariant. The bounds are proved stage by stage from the equations for `a₄` and `a₆`.
+If the algorithm stopped on $`W` at an earlier test than on $`C \cdot W`, then $`W` would fail a
+test that $`C \cdot W` passes, which invariance rules out. So it stops on both at the same test, and
+the symbol is determined by the test, except for the index of $`I_n`, which is the valuation of
+$`\Delta`, and the index of $`I_n^*`, which is the stage at which the subprocedure of Step 7 stops.
+The same argument applies to that subprocedure: each stage implies the previous one and passes its
+test, and between two equations at the same stage a change of variables is close enough to the
+identity ($`\varpi^{k+2} \mid r`, $`\varpi \mid s` and $`\varpi^{k+2} \mid t` at the odd stage $`k`,
+and $`\varpi^{k+3} \mid t` at the even stage $`k`) that the test of the stage,
+$`\varpi^{2k+5} \mid b_6` or $`\varpi^{2k+7} \mid a_4^2 - 4 a_2 a_6`, is invariant. The bounds are
+proved stage by stage from the equations for $`a_4` and $`a_6`.
 
 ## References
 
-* J. H. Silverman, *Advanced Topics in the Arithmetic of Elliptic Curves*, GTM 151, IV.9.
-* J. Tate, *Algorithm for determining the type of a singular fibre in an elliptic pencil*, in
-  *Modular Functions of One Variable IV*, LNM 476 (1975), 33–52.
+* J. H. Silverman, _Advanced Topics in the Arithmetic of Elliptic Curves_, GTM 151, IV.9.
+* J. Tate, _Algorithm for determining the type of a singular fibre in an elliptic pencil_, in
+  _Modular Functions of One Variable IV_, LNM 476 (1975), 33–52.
 -/
 
 public section
@@ -102,9 +107,10 @@ section CommRing
 
 variable {R : Type*} [CommRing R] {ϖ : R}
 
-/-- **A change of variables fixes the singular point of the reduction.** If the reductions modulo a
-prime `ϖ` of `W` and of `C • W` are both singular at the origin, that is `ϖ` divides `a₃`, `a₄` and
-`a₆` of both equations, then `C` maps the origin to the origin modulo `ϖ`: `ϖ ∣ r` and `ϖ ∣ t`. -/
+/-- *A change of variables fixes the singular point of the reduction.* If the reductions modulo a
+prime {lean}`ϖ` of {lean}`W` and of $`C \cdot W` are both singular at the origin, that is {lean}`ϖ`
+divides {name}`a₃`, {name}`a₄` and {name}`a₆` of both equations, then {lean}`C` maps the origin to
+the origin modulo {lean}`ϖ`: $`\varpi \mid r` and $`\varpi \mid t`. -/
 theorem dvd_r_and_dvd_t_of_dvd_a₃_a₄_a₆ (hϖ : Prime ϖ) {W : WeierstrassCurve R}
     {C : VariableChange R} (h₃ : ϖ ∣ W.a₃) (h₄ : ϖ ∣ W.a₄) (h₆ : ϖ ∣ W.a₆)
     (h₃' : ϖ ∣ (C • W).a₃) (h₄' : ϖ ∣ (C • W).a₄) (h₆' : ϖ ∣ (C • W).a₆) :
@@ -131,7 +137,7 @@ theorem dvd_r_and_dvd_t_of_dvd_a₃_a₄_a₆ (hϖ : Prime ϖ) {W : WeierstrassC
   exact ⟨(key _).1 hr, (key _).1 ht⟩
 
 /-- The tests of Tate's algorithm, in the order in which it applies them: the algorithm goes on
-past the test `k` exactly when `tateTest ϖ W k` holds. -/
+past the test $`k` exactly when $`\operatorname{tateTest}(\varpi, W, k)` holds. -/
 private def tateTest (ϖ : R) (W : WeierstrassCurve R) : ℕ → Prop
   | 0 => ϖ ∣ W.Δ
   | 1 => ϖ ∣ W.b₂
@@ -158,8 +164,8 @@ private def chainIndex : ReductionSymbol → ℕ
   | .IIIStar => 8
   | .IIStar => 9
 
-/-- An equation on which Tate's algorithm reaches the test `i`: it passes the earlier tests and is
-in the normal form on which the test `i` is read. -/
+/-- An equation on which Tate's algorithm reaches the test {lean}`i`: it passes the earlier tests
+and is in the normal form on which the test {lean}`i` is read. -/
 private def TateContext (ϖ : R) (i : ℕ) (W : WeierstrassCurve R) : Prop :=
   (∀ k < i, tateTest ϖ W k) ∧ (1 ≤ i → ϖ ∣ W.a₃ ∧ ϖ ∣ W.a₄ ∧ ϖ ∣ W.a₆) ∧
     (5 ≤ i → ϖ ∣ W.a₁ ∧ ϖ ∣ W.a₂ ∧ ϖ ^ 2 ∣ W.a₃ ∧ ϖ ^ 2 ∣ W.a₄ ∧ ϖ ^ 3 ∣ W.a₆) ∧
@@ -190,14 +196,14 @@ private theorem tateTest_of_stepSix {W : WeierstrassCurve R} (h₁ : ϖ ∣ W.a�
       ϖ * x₄ ^ 2, by rw [b₈, hx₁, hx₂, hx₃, hx₄, hx₆]; ring⟩
   · exact ⟨ϖ * x₃ ^ 2 + 4 * x₆, by rw [b₆, hx₃, hx₆]; ring⟩
 
-/-- The normal form of Step 9 passes the test of `IV*`. -/
+/-- The normal form of Step 9 passes the test of $`IV^*`. -/
 private theorem tateTest_seven_of_stepNine {W : WeierstrassCurve R} (h₃ : ϖ ^ 3 ∣ W.a₃)
     (h₆ : ϖ ^ 5 ∣ W.a₆) : tateTest ϖ W 7 := by
   obtain ⟨z₃, hz₃⟩ := h₃
   obtain ⟨z₆, hz₆⟩ := h₆
   exact ⟨ϖ * z₃ ^ 2 + 4 * z₆, by rw [b₆, hz₃, hz₆]; ring⟩
 
-/-- **The stopping conditions of Tate's algorithm do not depend on the uniformiser.** -/
+/-- *The stopping conditions of Tate's algorithm do not depend on the uniformiser.* -/
 theorem isTateTerminal_iff_of_associated {W : WeierstrassCurve R} {ϖ' : R} (hϖ : Associated ϖ ϖ')
     {s : ReductionSymbol} : W.IsTateTerminal ϖ s ↔ W.IsTateTerminal ϖ' s := by
   have h (n : ℕ) (x : R) : ϖ ^ n ∣ x ↔ ϖ' ^ n ∣ x := hϖ.pow_pow.dvd_iff_dvd_left
@@ -210,17 +216,18 @@ theorem isTateTerminal_iff_of_associated {W : WeierstrassCurve R} {ϖ' : R} (hϖ
 
 variable {W : WeierstrassCurve R}
 
-/-! ### The index of `Iₙ*`
+/-! ### The index of $`I_n^*`
 
-The subprocedure of Step 7 runs through the stages of `IsTateOddStage` and `IsTateEvenStage` and
-stops at the first one whose test fails. Counting the stages from `0`, as the index of `Iₙ*` minus
-one does, stage `2k` is the odd stage `k`, with test `ϖ^(2k+5) ∣ b₆`, and stage `2k + 1` is the even
-stage `k`, with test `ϖ^(2k+7) ∣ a₄² - 4 a₂ a₆`. Each stage implies the previous one and passes its
-test. Between two equations at the same stage, a change of variables satisfies
-`ϖ^(k+2) ∣ r`, `ϖ ∣ s` and `ϖ^(k+2) ∣ t` at the odd stage `k`, and moreover `ϖ^(k+3) ∣ t` at the
-even stage `k`; these bounds make the test of the stage invariant. -/
+The subprocedure of Step 7 runs through the stages of {name}`IsTateOddStage` and
+{name}`IsTateEvenStage` and stops at the first one whose test fails. Counting the stages from $`0`,
+as the index of $`I_n^*` minus one does, stage $`2k` is the odd stage $`k`, with test
+$`\varpi^{2k+5} \mid b_6`, and stage $`2k + 1` is the even stage $`k`, with test
+$`\varpi^{2k+7} \mid a_4^2 - 4 a_2 a_6`. Each stage implies the previous one and passes its test.
+Between two equations at the same stage, a change of variables satisfies $`\varpi^{k+2} \mid r`,
+$`\varpi \mid s` and $`\varpi^{k+2} \mid t` at the odd stage $`k`, and moreover
+$`\varpi^{k+3} \mid t` at the even stage $`k`; these bounds make the test of the stage invariant. -/
 
-/-- The property `P k` when `n = 2k`, and `Q k` when `n = 2k + 1`. -/
+/-- The property $`P(k)` when $`n = 2k`, and $`Q(k)` when $`n = 2k + 1`. -/
 private def ByParity (P Q : ℕ → Prop) (n : ℕ) : Prop :=
   ∀ k, (n = 2 * k → P k) ∧ (n = 2 * k + 1 → Q k)
 
@@ -235,11 +242,12 @@ private theorem byParity_two_mul_add_one {P Q : ℕ → Prop} {k : ℕ} :
   obtain rfl : k = j := by omega
   exact h
 
-/-- The equation is at stage `n` of the `Iₙ*` subprocedure, counting from `0`. -/
+/-- The equation is at stage {lean}`n` of the $`I_n^*` subprocedure, counting from $`0`. -/
 private def StarStage (ϖ : R) (n : ℕ) (W : WeierstrassCurve R) : Prop :=
   ByParity (IsTateOddStage ϖ · W) (IsTateEvenStage ϖ · W) n
 
-/-- The equation passes the test of stage `n` of the `Iₙ*` subprocedure, counting from `0`. -/
+/-- The equation passes the test of stage {lean}`n` of the $`I_n^*` subprocedure, counting from
+$`0`. -/
 private def StarTest (ϖ : R) (n : ℕ) (W : WeierstrassCurve R) : Prop :=
   ByParity (fun k ↦ ϖ ^ (2 * k + 5) ∣ W.b₆) (fun k ↦ ϖ ^ (2 * k + 7) ∣ discrim W.a₂ W.a₄ W.a₆) n
 
@@ -257,7 +265,8 @@ private theorem starTest_two_mul_add_one {k : ℕ} :
     StarTest ϖ (2 * k + 1) W ↔ ϖ ^ (2 * k + 7) ∣ discrim W.a₂ W.a₄ W.a₆ :=
   byParity_two_mul_add_one
 
-/-- The even stage `k` implies the odd stage `k` and passes its test `ϖ^(2k+5) ∣ b₆`. -/
+/-- The even stage {lean}`k` implies the odd stage {lean}`k` and passes its test
+$`\varpi^{2k+5} \mid b_6`. -/
 private theorem IsTateEvenStage.isTateOddStage_and_pow_dvd_b₆ {k : ℕ}
     (h : IsTateEvenStage ϖ k W) : IsTateOddStage ϖ k W ∧ ϖ ^ (2 * k + 5) ∣ W.b₆ := by
   obtain ⟨h₁, h₂, h₂', ⟨x₃, hx₃⟩, h₄, ⟨x₆, hx₆⟩⟩ := isTateEvenStage_iff.1 h
@@ -265,8 +274,8 @@ private theorem IsTateEvenStage.isTateOddStage_and_pow_dvd_b₆ {k : ℕ}
     ⟨h₁, h₂, h₂', ⟨ϖ * x₃, by rw [hx₃]; ring⟩, h₄, ⟨ϖ * x₆, by rw [hx₆]; ring⟩⟩,
     ⟨ϖ * x₃ ^ 2 + 4 * x₆, by rw [b₆, hx₃, hx₆]; ring⟩⟩
 
-/-- The odd stage `k + 1` implies the even stage `k` and passes its test
-`ϖ^(2k+7) ∣ a₄² - 4 a₂ a₆`. -/
+/-- The odd stage $`k + 1` implies the even stage {lean}`k` and passes its test
+$`\varpi^{2k+7} \mid a_4^2 - 4 a_2 a_6`. -/
 private theorem IsTateOddStage.isTateEvenStage_and_pow_dvd_discrim {k : ℕ}
     (h : IsTateOddStage ϖ (k + 1) W) :
     IsTateEvenStage ϖ k W ∧ ϖ ^ (2 * k + 7) ∣ discrim W.a₂ W.a₄ W.a₆ := by
@@ -275,7 +284,7 @@ private theorem IsTateOddStage.isTateEvenStage_and_pow_dvd_discrim {k : ℕ}
     ⟨h₁, ⟨x₂, hx₂⟩, h₂', h₃, ⟨ϖ * x₄, by rw [hx₄]; ring⟩, ⟨ϖ * x₆, by rw [hx₆]; ring⟩⟩,
     ⟨ϖ * x₄ ^ 2 - 4 * x₂ * x₆, by rw [discrim, hx₂, hx₄, hx₆]; ring⟩⟩
 
-/-- Stage `n + 1` implies stage `n` and passes its test. -/
+/-- Stage $`n + 1` implies stage {lean}`n` and passes its test. -/
 private theorem StarStage.succ {n : ℕ} (h : StarStage ϖ (n + 1) W) :
     StarStage ϖ n W ∧ StarTest ϖ n W := by
   obtain ⟨k, rfl | rfl⟩ := n.even_or_odd'
@@ -284,15 +293,15 @@ private theorem StarStage.succ {n : ℕ} (h : StarStage ϖ (n + 1) W) :
   · obtain ⟨h, ht⟩ := (starStage_two_mul (k := k + 1)).1 h |>.isTateEvenStage_and_pow_dvd_discrim
     exact ⟨starStage_two_mul_add_one.2 h, starTest_two_mul_add_one.2 ht⟩
 
-/-- Stage `m` implies every earlier stage. -/
+/-- Stage {lean}`m` implies every earlier stage. -/
 private theorem StarStage.mono {m n : ℕ} (h : StarStage ϖ m W) (hnm : n ≤ m) :
     StarStage ϖ n W := by
   induction m, hnm using Nat.le_induction with
   | base => exact h
   | succ m _ ih => exact ih h.succ.1
 
-/-- At the odd stage `k`, a change of variables with `ϖ^(k+2) ∣ r` preserves the test
-`ϖ^(2k+5) ∣ b₆`. -/
+/-- At the odd stage {lean}`k`, a change of variables with $`\varpi^{k+2} \mid r` preserves the test
+$`\varpi^{2k+5} \mid b_6`. -/
 private theorem pow_dvd_b₆_smul_iff {k : ℕ} {C : VariableChange R} (h : IsTateOddStage ϖ k W)
     (hr : ϖ ^ (k + 2) ∣ C.r) : ϖ ^ (2 * k + 5) ∣ (C • W).b₆ ↔ ϖ ^ (2 * k + 5) ∣ W.b₆ := by
   obtain ⟨⟨x₁, hx₁⟩, ⟨x₂, hx₂⟩, -, ⟨x₃, hx₃⟩, ⟨x₄, hx₄⟩, -⟩ := isTateOddStage_iff.1 h
@@ -302,8 +311,8 @@ private theorem pow_dvd_b₆_smul_iff {k : ℕ} {C : VariableChange R} (h : IsTa
   rw [variableChange_b₆, b₄, b₂, hr₁, hx₁, hx₂, hx₃, hx₄]
   ring
 
-/-- At the even stage `k`, a change of variables with `ϖ^(k+2) ∣ r`, `ϖ ∣ s` and `ϖ^(k+3) ∣ t`
-preserves the test `ϖ^(2k+7) ∣ a₄² - 4 a₂ a₆`. -/
+/-- At the even stage {lean}`k`, a change of variables with $`\varpi^{k+2} \mid r`, $`\varpi \mid s`
+and $`\varpi^{k+3} \mid t` preserves the test $`\varpi^{2k+7} \mid a_4^2 - 4 a_2 a_6`. -/
 private theorem pow_dvd_discrim_smul_iff {k : ℕ} {C : VariableChange R}
     (h : IsTateEvenStage ϖ k W) (hr : ϖ ^ (k + 2) ∣ C.r) (hs : ϖ ∣ C.s)
     (ht : ϖ ^ (k + 3) ∣ C.t) :
@@ -325,8 +334,8 @@ private theorem pow_dvd_discrim_smul_iff {k : ℕ} {C : VariableChange R}
     hx₆, hρ, hσ, hτ, he₂, he₄, he₆]
   ring
 
-/-- If Tate's algorithm stops on `W` with `Iₙ*`, `n ≥ 1`, the subprocedure of Step 7 reaches its
-stage `n - 1` on `W` and fails the test of that stage. -/
+/-- If Tate's algorithm stops on {lean}`W` with $`I_n^*`, $`n \ge 1`, the subprocedure of Step 7
+reaches its stage $`n - 1` on {lean}`W` and fails the test of that stage. -/
 private theorem IsTateTerminal.starStage {n : ℕ} (h : W.IsTateTerminal ϖ (.IStar (n + 1))) :
     StarStage ϖ n W ∧ ¬ StarTest ϖ n W := by
   rcases isTateTerminal_IStar_add_one.1 h with ⟨k, rfl, hk, ht⟩ | ⟨k, rfl, hk, ht⟩
@@ -341,8 +350,8 @@ variable {R : Type*} [CommRing R] [IsDomain R] [IsDiscreteValuationRing R] {ϖ :
   {W : WeierstrassCurve R}
 
 /-- The test separating the double-root branch (Step 7) from the triple-root branch (Step 8) is the
-residue-cubic test `b² = 3c`: if `a₂ = ϖ A₂` and `a₄ = ϖ² A₄`, then `ϖ³ ∣ a₂² - 3 a₄` exactly when
-`A₂² - 3 A₄` vanishes in the residue field. -/
+residue-cubic test $`b^2 = 3c`: if $`a_2 = \varpi A_2` and $`a_4 = \varpi^2 A_4`, then
+$`\varpi^3 \mid a_2^2 - 3 a_4` exactly when $`A_2^2 - 3 A_4` vanishes in the residue field. -/
 private theorem pow_three_dvd_sq_sub_iff (hϖ : Irreducible ϖ) {A₂ A₄ : R} (hA₂ : W.a₂ = ϖ * A₂)
     (hA₄ : W.a₄ = ϖ ^ 2 * A₄) :
     ϖ ^ 3 ∣ W.a₂ ^ 2 - 3 * W.a₄ ↔ residue R A₂ ^ 2 - 3 * residue R A₄ = 0 := by
@@ -350,8 +359,8 @@ private theorem pow_three_dvd_sq_sub_iff (hϖ : Irreducible ϖ) {A₂ A₄ : R} 
     pow_succ, mul_dvd_mul_iff_left (pow_ne_zero 2 hϖ.ne_zero), ← hϖ.residue_eq_zero_iff_dvd]
   simp [map_ofNat]
 
-/-- Between two equations in the normal form of Step 6, a change of variables has `ϖ ∣ r`,
-`ϖ ∣ s` and `ϖ² ∣ t`. -/
+/-- Between two equations in the normal form of Step 6, a change of variables has $`\varpi \mid r`,
+$`\varpi \mid s` and $`\varpi^2 \mid t`. -/
 private theorem dvd_r_s_t_of_stepSix (hϖ : Irreducible ϖ) {C : VariableChange R}
     (h₁ : ϖ ∣ W.a₁) (h₂ : ϖ ∣ W.a₂) (h₃ : ϖ ^ 2 ∣ W.a₃) (h₄ : ϖ ^ 2 ∣ W.a₄) (h₆ : ϖ ^ 3 ∣ W.a₆)
     (h₂' : ϖ ∣ (C • W).a₂) (h₃' : ϖ ^ 2 ∣ (C • W).a₃) (h₄' : ϖ ^ 2 ∣ (C • W).a₄)
@@ -377,10 +386,11 @@ private theorem dvd_r_s_t_of_stepSix (hϖ : Irreducible ϖ) {C : VariableChange 
   · rw [ht₁]
     linear_combination -he₆
 
-/-- **The residue cubic of Step 6 under a change of variables.** If `W` and `C • W` are in the
-normal form of Step 6, with residue cubics `T³ + A₂ T² + A₄ T + A₆` and `T³ + B₂ T² + B₄ T + B₆`,
-and `C` has `r = ϖ r₁`, `ϖ ∣ s` and `ϖ² ∣ t`, then the second is `v⁶ P (v⁻² T + ρ)`, where `P` is
-the first, `v` is the residue of `u⁻¹` and `ρ` the residue of `r₁`. -/
+/-- *The residue cubic of Step 6 under a change of variables.* If {lean}`W` and $`C \cdot W` are in
+the normal form of Step 6, with residue cubics $`T^3 + A_2 T^2 + A_4 T + A_6` and
+$`T^3 + B_2 T^2 + B_4 T + B_6`, and {lean}`C` has $`r = \varpi r_1`, $`\varpi \mid s` and
+$`\varpi^2 \mid t`, then the second is $`v^6 P(v^{-2} T + \rho)`, where $`P` is the first, $`v` is
+the residue of $`u^{-1}` and $`\rho` the residue of {lean}`r₁`. -/
 private theorem residue_stepSix_smul (hϖ : Irreducible ϖ) {C : VariableChange R}
     {x₁ x₃ A₂ A₄ A₆ B₂ B₄ B₆ r₁ : R} (hx₁ : W.a₁ = ϖ * x₁) (hx₃ : W.a₃ = ϖ ^ 2 * x₃)
     (hA₂ : W.a₂ = ϖ * A₂) (hA₄ : W.a₄ = ϖ ^ 2 * A₄) (hA₆ : W.a₆ = ϖ ^ 3 * A₆)
@@ -414,8 +424,8 @@ private theorem residue_stepSix_smul (hϖ : Irreducible ϖ) {C : VariableChange 
   · rw [e₆]
     simp [hres]
 
-/-- The normal form of Step 8, in which the residue cubic is `T³`, passes the tests of `I₀*` and
-of the `Iₙ*` branch. -/
+/-- The normal form of Step 8, in which the residue cubic is $`T^3`, passes the tests of $`I_0^*`
+and of the $`I_n^*` branch. -/
 private theorem tateTest_five_six_of_stepEight (hϖ : Irreducible ϖ) (h₂ : ϖ ^ 2 ∣ W.a₂)
     (h₄ : ϖ ^ 3 ∣ W.a₄) (h₆ : ϖ ^ 4 ∣ W.a₆) : tateTest ϖ W 5 ∧ tateTest ϖ W 6 := by
   obtain ⟨y₂, hy₂⟩ := h₂
@@ -429,8 +439,8 @@ private theorem tateTest_five_six_of_stepEight (hϖ : Irreducible ϖ) (h₂ : ϖ
   · simp [Cubic.discr, hres]
   · simp [hres]
 
-/-- An equation on which Tate's algorithm stops at a symbol `Iₙ*` with `n ≥ 1` reaches the test of
-the `Iₙ*` branch and fails it. -/
+/-- An equation on which Tate's algorithm stops at a symbol $`I_n^*` with $`n \ge 1` reaches the
+test of the $`I_n^*` branch and fails it. -/
 private theorem tateContext_six_of_doubleRoot (hϖ : Irreducible ϖ) (h₁ : ϖ ∣ W.a₁)
     (h₂ : ϖ ∣ W.a₂) (h₂' : ¬ ϖ ^ 2 ∣ W.a₂) (h₃ : ϖ ^ 2 ∣ W.a₃) (h₄ : ϖ ^ 3 ∣ W.a₄)
     (h₆ : ϖ ^ 4 ∣ W.a₆) : TateContext ϖ 6 W ∧ ¬ tateTest ϖ W 6 := by
@@ -459,8 +469,9 @@ private theorem tateContext_six_of_doubleRoot (hϖ : Irreducible ϖ) (h₁ : ϖ 
       exact h₂' ⟨B, by rw [hA₂]; ring⟩
     simpa [hres] using this
 
-/-- An equation with `ϖ ∣ a₁`, `ϖ² ∣ a₂`, `ϖ³ ∣ a₃`, `ϖ⁴ ∣ a₄` and `ϖ⁵ ∣ a₆`, the normal form of
-Step 10, reaches the test of `II*`. -/
+/-- An equation with $`\varpi \mid a_1`, $`\varpi^2 \mid a_2`, $`\varpi^3 \mid a_3`,
+$`\varpi^4 \mid a_4` and $`\varpi^5 \mid a_6`, the normal form of Step 10, reaches the test of
+$`II^*`. -/
 private theorem tateContext_nine_of_pow_dvd (hϖ : Irreducible ϖ) (h₁ : ϖ ∣ W.a₁)
     (h₂ : ϖ ^ 2 ∣ W.a₂) (h₃ : ϖ ^ 3 ∣ W.a₃) (h₄ : ϖ ^ 4 ∣ W.a₄) (h₆ : ϖ ^ 5 ∣ W.a₆) :
     TateContext ϖ 9 W := by
@@ -478,7 +489,7 @@ private theorem tateContext_nine_of_pow_dvd (hϖ : Irreducible ϖ) (h₁ : ϖ �
   · interval_cases k
     exacts [ht'.1, ht'.2, tateTest_seven_of_stepNine h₃ h₆, h₄]
 
-/-- The context and failed test at which Tate's algorithm stops with `Iₙ₊₁*`. -/
+/-- The context and failed test at which Tate's algorithm stops with $`I_{n+1}^*`. -/
 private theorem tateContext_IStar_add_one {n : ℕ} (hϖ : Irreducible ϖ)
     (h : W.IsTateTerminal ϖ (.IStar (n + 1))) :
     TateContext ϖ (chainIndex (.IStar (n + 1))) W ∧
@@ -493,7 +504,7 @@ private theorem tateContext_IStar_add_one {n : ℕ} (hϖ : Irreducible ϖ)
       ((pow_dvd_pow ϖ (by omega)).trans h₄)
       ((pow_dvd_pow ϖ (by omega)).trans h₆)
 
-/-- The context and failed test at which Tate's algorithm stops with `IV*`. -/
+/-- The context and failed test at which Tate's algorithm stops with $`IV^*`. -/
 private theorem tateContext_IVStar (hϖ : Irreducible ϖ) (h : W.IsTateTerminal ϖ .IVStar) :
     TateContext ϖ (chainIndex .IVStar) W ∧ ¬ tateTest ϖ W (chainIndex .IVStar) := by
   obtain ⟨h₁, h₂, h₃, h₄, h₆, hb₆⟩ := isTateTerminal_IVStar.1 h
@@ -513,7 +524,7 @@ private theorem tateContext_IVStar (hϖ : Irreducible ϖ) (h : W.IsTateTerminal 
   · interval_cases k
     exacts [ht'.1, ht'.2]
 
-/-- The context and failed test at which Tate's algorithm stops with `III*`. -/
+/-- The context and failed test at which Tate's algorithm stops with $`III^*`. -/
 private theorem tateContext_IIIStar (hϖ : Irreducible ϖ) (h : W.IsTateTerminal ϖ .IIIStar) :
     TateContext ϖ (chainIndex .IIIStar) W ∧ ¬ tateTest ϖ W (chainIndex .IIIStar) := by
   obtain ⟨h₁, h₂, h₃, h₄, h₆, h₄'⟩ := isTateTerminal_IIIStar.1 h
@@ -533,8 +544,8 @@ private theorem tateContext_IIIStar (hϖ : Irreducible ϖ) (h : W.IsTateTerminal
   · interval_cases k
     exacts [ht'.1, ht'.2, tateTest_seven_of_stepNine h₃ h₆]
 
-/-- **The test at which Tate's algorithm stops.** On an equation on which the algorithm stops with
-symbol `s`, it reaches the test `chainIndex s` and fails it. -/
+/-- *The test at which Tate's algorithm stops.* On an equation on which the algorithm stops with
+symbol {lean}`s`, it reaches the test {lean}`chainIndex s` and fails it. -/
 private theorem IsTateTerminal.tateContext (hϖ : Irreducible ϖ) {s : ReductionSymbol}
     (h : W.IsTateTerminal ϖ s) :
     TateContext ϖ (chainIndex s) W ∧ ¬ tateTest ϖ W (chainIndex s) := by
@@ -585,7 +596,7 @@ private theorem IsTateTerminal.tateContext (hϖ : Irreducible ϖ) {s : Reduction
     exact ⟨tateContext_nine_of_pow_dvd hϖ h₁ h₂ h₃ h₄ h₆, h₆'⟩
 
 /-- From the test of Step 2 on, both equations reduce to curves singular at the origin, so
-`ϖ ∣ r` and `ϖ ∣ t`. -/
+$`\varpi \mid r` and $`\varpi \mid t`. -/
 private theorem TateContext.dvd_r_and_dvd_t (hϖ : Irreducible ϖ) {C : VariableChange R} {i : ℕ}
     (h : TateContext ϖ i W) (h' : TateContext ϖ i (C • W)) (hi : 1 ≤ i) :
     ϖ ∣ C.r ∧ ϖ ∣ C.t := by
@@ -593,8 +604,8 @@ private theorem TateContext.dvd_r_and_dvd_t (hϖ : Irreducible ϖ) {C : Variable
   obtain ⟨h₃', h₄', h₆'⟩ := h'.2.1 hi
   exact dvd_r_and_dvd_t_of_dvd_a₃_a₄_a₆ hϖ.prime h₃ h₄ h₆ h₃' h₄' h₆'
 
-/-- From the test of `I₀*` on, both equations are in the normal form of Step 6, with `ϖ² ∣ t`,
-`ϖ ∣ s` and `ϖ ∣ r`, and the coefficients written out. -/
+/-- From the test of $`I_0^*` on, both equations are in the normal form of Step 6, with
+$`\varpi^2 \mid t`, $`\varpi \mid s` and $`\varpi \mid r`, and the coefficients written out. -/
 private theorem TateContext.exists_stepSix_form (hϖ : Irreducible ϖ) {C : VariableChange R}
     {i : ℕ} (h : TateContext ϖ i W) (h' : TateContext ϖ i (C • W)) (hi : 5 ≤ i) :
     ∃ r₁ x₁ x₃ A₂ A₄ A₆ B₂ B₄ B₆ : R, C.r = ϖ * r₁ ∧ ϖ ∣ C.s ∧
@@ -614,7 +625,8 @@ private theorem TateContext.exists_stepSix_form (hϖ : Irreducible ϖ) {C : Vari
   obtain ⟨B₆, hB₆⟩ := h₆'
   exact ⟨r₁, x₁, x₃, A₂, A₄, A₆, B₂, B₄, B₆, hr₁, hs, ht, hx₁, hx₃, hA₂, hA₄, hA₆, hB₂, hB₄, hB₆⟩
 
-/-- From the test of `IV*` on, both residue cubics are `T³`, so `ρ = 0` and `ϖ² ∣ r`. -/
+/-- From the test of $`IV^*` on, both residue cubics are $`T^3`, so $`\rho = 0` and
+$`\varpi^2 \mid r`. -/
 private theorem TateContext.sq_dvd_r (hϖ : Irreducible ϖ) {C : VariableChange R} {i : ℕ}
     (h : TateContext ϖ i W) (h' : TateContext ϖ i (C • W)) (hi : 7 ≤ i) : ϖ ^ 2 ∣ C.r := by
   obtain ⟨r₁, x₁, x₃, A₂, A₄, A₆, B₂, B₄, B₆, hr, hs, ht', hx₁, hx₃, hA₂, hA₄, hA₆, hB₂, hB₄,
@@ -637,7 +649,8 @@ private theorem TateContext.sq_dvd_r (hϖ : Irreducible ϖ) {C : VariableChange 
     simpa [(C.u⁻¹.isUnit.map (residue R)).ne_zero] using e₆.symm
   exact ⟨r₂, by rw [hr]; ring⟩
 
-/-- From the test of `III*` on, both equations are in the normal form of Step 9, so `ϖ³ ∣ t`. -/
+/-- From the test of $`III^*` on, both equations are in the normal form of Step 9, so
+$`\varpi^3 \mid t`. -/
 private theorem TateContext.pow_three_dvd_t (hϖ : Irreducible ϖ) {C : VariableChange R} {i : ℕ}
     (h : TateContext ϖ i W) (h' : TateContext ϖ i (C • W)) (hi : 8 ≤ i) : ϖ ^ 3 ∣ C.t := by
   have hv (n : ℕ) : IsUnit ((↑C.u⁻¹ : R) ^ n) := C.u⁻¹.isUnit.pow n
@@ -655,7 +668,7 @@ private theorem TateContext.pow_three_dvd_t (hϖ : Irreducible ϖ) {C : Variable
   rw [ht₁]
   linear_combination -he₆
 
-/-- Invariance of the tests `0` to `4` of Tate's algorithm under changes of variables. -/
+/-- Invariance of the tests $`0` to $`4` of Tate's algorithm under changes of variables. -/
 private theorem tateTest_smul_of_lt_five (hϖ : Irreducible ϖ) {C : VariableChange R} {i : ℕ}
     (h : TateContext ϖ i W) (h' : TateContext ϖ i (C • W)) (ht : tateTest ϖ W i)
     (hi : i < 5) : tateTest ϖ (C • W) i := by
@@ -703,7 +716,7 @@ private theorem tateTest_smul_of_lt_five (hϖ : Irreducible ϖ) {C : VariableCha
     ring
   | i + 5, _, _, _, hi => omega
 
-/-- Invariance of the tests `5` and `6` of Tate's algorithm under changes of variables. -/
+/-- Invariance of the tests $`5` and $`6` of Tate's algorithm under changes of variables. -/
 private theorem tateTest_smul_of_five_six (hϖ : Irreducible ϖ) {C : VariableChange R} {i : ℕ}
     (h : TateContext ϖ i W) (h' : TateContext ϖ i (C • W)) (ht : tateTest ϖ W i)
     (h5 : 5 ≤ i) (h7 : i < 7) : tateTest ϖ (C • W) i := by
@@ -728,7 +741,7 @@ private theorem tateTest_smul_of_five_six (hϖ : Irreducible ϖ) {C : VariableCh
     linear_combination residue R ↑C.u⁻¹ ^ 4 * hd
   | i + 7, _, _, _, _, h7 => omega
 
-/-- Invariance of the tests `7` to `9` of Tate's algorithm under changes of variables. -/
+/-- Invariance of the tests $`7` to $`9` of Tate's algorithm under changes of variables. -/
 private theorem tateTest_smul_of_seven_to_nine (hϖ : Irreducible ϖ) {C : VariableChange R} {i : ℕ}
     (h : TateContext ϖ i W) (h' : TateContext ϖ i (C • W)) (ht : tateTest ϖ W i)
     (h7 : 7 ≤ i) (h10 : i < 10) : tateTest ϖ (C • W) i := by
@@ -771,7 +784,7 @@ private theorem tateTest_smul_of_seven_to_nine (hϖ : Irreducible ϖ) {C : Varia
     ring
   | i + 10, _, _, _, _, h10 => omega
 
-/-- **Each test of Tate's algorithm is invariant under changes of variables over `R`** between
+/-- *Each test of Tate's algorithm is invariant under changes of variables over {lean}`R`* between
 equations on which the algorithm reaches it. -/
 private theorem tateTest_smul (hϖ : Irreducible ϖ) (C : VariableChange R) {i : ℕ}
     (h : TateContext ϖ i W) (h' : TateContext ϖ i (C • W)) (ht : tateTest ϖ W i) :
@@ -785,8 +798,8 @@ private theorem tateTest_smul (hϖ : Irreducible ϖ) (C : VariableChange R) {i :
   obtain ⟨n, rfl⟩ := Nat.exists_eq_add_of_le' h10
   exact ht.elim
 
-/-- Tate's algorithm stops on `W` and on `C • W` at the same test: if it stopped on one at an
-earlier test, that equation would fail a test which the other passes. -/
+/-- Tate's algorithm stops on {lean}`W` and on $`C \cdot W` at the same test: if it stopped on one
+at an earlier test, that equation would fail a test which the other passes. -/
 private theorem IsTateTerminal.chainIndex_eq (hϖ : Irreducible ϖ) {C : VariableChange R}
     {s s' : ReductionSymbol} (h : W.IsTateTerminal ϖ s) (h' : (C • W).IsTateTerminal ϖ s') :
     chainIndex s = chainIndex s' := by
@@ -800,8 +813,9 @@ private theorem IsTateTerminal.chainIndex_eq (hϖ : Irreducible ϖ) {C : Variabl
   · exact heq
   · exact absurd (tateTest_smul hϖ C (hc.mono hlt.le) hc' (hc.1 _ hlt)) hn'
 
-/-- Between two equations at the odd stage `0`, a change of variables has `ϖ² ∣ r`, `ϖ ∣ s` and
-`ϖ² ∣ t`. Both residue cubics are `T² (T + c)`, so the shift `r / ϖ` of `T` reduces to `0`. -/
+/-- Between two equations at the odd stage $`0`, a change of variables has $`\varpi^2 \mid r`,
+$`\varpi \mid s` and $`\varpi^2 \mid t`. Both residue cubics are $`T^2 (T + c)`, so the shift
+$`r / \varpi` of $`T` reduces to $`0`. -/
 private theorem dvd_r_s_t_of_isTateOddStage_zero (hϖ : Irreducible ϖ) {C : VariableChange R}
     (h : IsTateOddStage ϖ 0 W) (h' : IsTateOddStage ϖ 0 (C • W)) :
     ϖ ^ 2 ∣ C.r ∧ ϖ ∣ C.s ∧ ϖ ^ 2 ∣ C.t := by
@@ -837,8 +851,9 @@ private theorem dvd_r_s_t_of_isTateOddStage_zero (hϖ : Irreducible ϖ) {C : Var
     exact hr (by convert dvd_sub a (dvd_mul_of_dvd_right b 2) using 1; ring)
   exact ⟨⟨r₂, by rw [hr₁]; ring⟩, ⟨s₁, hs₁⟩, ⟨t₁, ht₁⟩⟩
 
-/-- Between two equations at the even stage `k`, a change of variables with `ϖ^(k+2) ∣ r` and
-`ϖ^(k+2) ∣ t` has `ϖ^(k+3) ∣ t`: the equations for `a₆` give `ϖ^(2k+5) ∣ t²`. -/
+/-- Between two equations at the even stage {lean}`k`, a change of variables with
+$`\varpi^{k+2} \mid r` and $`\varpi^{k+2} \mid t` has $`\varpi^{k+3} \mid t`: the equations for
+{name}`a₆` give $`\varpi^{2k+5} \mid t^2`. -/
 private theorem pow_dvd_t_of_isTateEvenStage (hϖ : Irreducible ϖ) {k : ℕ}
     {C : VariableChange R} (h : IsTateEvenStage ϖ k W) (h' : IsTateEvenStage ϖ k (C • W))
     (hr : ϖ ^ (k + 2) ∣ C.r) (ht : ϖ ^ (k + 2) ∣ C.t) : ϖ ^ (k + 3) ∣ C.t := by
@@ -854,8 +869,9 @@ private theorem pow_dvd_t_of_isTateEvenStage (hϖ : Irreducible ϖ) {k : ℕ}
   rw [ht₁]
   linear_combination -he₆
 
-/-- Between two equations at the odd stage `k + 1`, a change of variables with `ϖ^(k+2) ∣ r` and
-`ϖ^(k+3) ∣ t` has `ϖ^(k+3) ∣ r`: the equations for `a₆` give `ϖ^(2k+6) ∣ r² a₂`, and `ϖ ∥ a₂`. -/
+/-- Between two equations at the odd stage $`k + 1`, a change of variables with
+$`\varpi^{k+2} \mid r` and $`\varpi^{k+3} \mid t` has $`\varpi^{k+3} \mid r`: the equations for
+{name}`a₆` give $`\varpi^{2k+6} \mid r^2 a_2`, and $`\varpi \parallel a_2`. -/
 private theorem pow_dvd_r_of_isTateOddStage_succ (hϖ : Irreducible ϖ) {k : ℕ}
     {C : VariableChange R} (h : IsTateOddStage ϖ (k + 1) W)
     (h' : IsTateOddStage ϖ (k + 1) (C • W)) (hr : ϖ ^ (k + 2) ∣ C.r)
@@ -875,9 +891,9 @@ private theorem pow_dvd_r_of_isTateOddStage_succ (hϖ : Irreducible ϖ) {k : ℕ
   rw [hr₁]
   linear_combination he₆
 
-/-- **The bounds on a change of variables between two equations at the same stage.** At the odd
-stage `k` it has `ϖ^(k+2) ∣ r`, `ϖ ∣ s` and `ϖ^(k+2) ∣ t`; at the even stage `k` moreover
-`ϖ^(k+3) ∣ t`. -/
+/-- *The bounds on a change of variables between two equations at the same stage.* At the odd stage
+{lean}`k` it has $`\varpi^{k+2} \mid r`, $`\varpi \mid s` and $`\varpi^{k+2} \mid t`; at the even
+stage {lean}`k` moreover $`\varpi^{k+3} \mid t`. -/
 private theorem dvd_r_s_t_of_isTateStage (hϖ : Irreducible ϖ) {C : VariableChange R} (k : ℕ) :
     (IsTateOddStage ϖ k W → IsTateOddStage ϖ k (C • W) →
       ϖ ^ (k + 2) ∣ C.r ∧ ϖ ∣ C.s ∧ ϖ ^ (k + 2) ∣ C.t) ∧
@@ -904,8 +920,8 @@ private theorem dvd_r_s_t_of_isTateStage (hϖ : Irreducible ϖ) {C : VariableCha
       exact ⟨pow_dvd_r_of_isTateOddStage_succ hϖ h h' hr ht, hs, ht⟩
     exact ⟨hodd, heven (k + 1) hodd⟩
 
-/-- Between two equations at stage `n` of the `Iₙ*` subprocedure, a change of variables preserves
-the test of that stage. -/
+/-- Between two equations at stage {lean}`n` of the $`I_n^*` subprocedure, a change of variables
+preserves the test of that stage. -/
 private theorem starTest_smul_iff (hϖ : Irreducible ϖ) {C : VariableChange R} {n : ℕ}
     (h : StarStage ϖ n W) (h' : StarStage ϖ n (C • W)) :
     StarTest ϖ n (C • W) ↔ StarTest ϖ n W := by
@@ -918,9 +934,9 @@ private theorem starTest_smul_iff (hϖ : Irreducible ϖ) {C : VariableChange R} 
     obtain ⟨hr, hs, ht⟩ := (dvd_r_s_t_of_isTateStage hϖ k).2 h h'
     exact pow_dvd_discrim_smul_iff h hr hs ht
 
-/-- If Tate's algorithm stops on `W` with `Iₙ*` and on `C • W` with `Iₘ*`, `n, m ≥ 1`, then
-`m ≤ n`: otherwise `C • W` would reach stage `n` of the subprocedure of Step 7 and pass its test,
-which `W` fails. -/
+/-- If Tate's algorithm stops on {lean}`W` with $`I_n^*` and on $`C \cdot W` with $`I_m^*`,
+$`n, m \ge 1`, then $`m \le n`: otherwise $`C \cdot W` would reach stage {lean}`n` of the
+subprocedure of Step 7 and pass its test, which {lean}`W` fails. -/
 private theorem IsTateTerminal.le_of_IStar_of_smul (hϖ : Irreducible ϖ) {C : VariableChange R}
     {n m : ℕ} (h : W.IsTateTerminal ϖ (.IStar (n + 1)))
     (h' : (C • W).IsTateTerminal ϖ (.IStar (m + 1))) : m ≤ n := by
@@ -929,9 +945,9 @@ private theorem IsTateTerminal.le_of_IStar_of_smul (hϖ : Irreducible ϖ) {C : V
   obtain ⟨hs', ht'⟩ := (h'.starStage.1.mono (Nat.succ_le_of_lt hnm)).succ
   exact ht ((starTest_smul_iff hϖ hs hs').1 ht')
 
-/-- **The output of Tate's algorithm does not depend on the changes of variables.** If the
-algorithm stops on `W` with a symbol `s`, and on `C • W`, for a change of variables `C` over `R`,
-with a symbol `s'`, then `s' = s`. -/
+/-- *The output of Tate's algorithm does not depend on the changes of variables.* If the algorithm
+stops on {lean}`W` with a symbol {lean}`s`, and on $`C \cdot W`, for a change of variables {lean}`C`
+over {lean}`R`, with a symbol {lean}`s'`, then $`s' = s`. -/
 theorem IsTateTerminal.eq_of_smul (hϖ : Irreducible ϖ) {C : VariableChange R}
     {s s' : ReductionSymbol} (h : W.IsTateTerminal ϖ s) (h' : (C • W).IsTateTerminal ϖ s') :
     s' = s := by
@@ -951,8 +967,9 @@ theorem IsTateTerminal.eq_of_smul (hϖ : Irreducible ϖ) {C : VariableChange R}
     have h₀ : (C⁻¹ • C • W).IsTateTerminal ϖ (.IStar (n + 1)) := by rwa [inv_smul_smul]
     rw [le_antisymm (h.le_of_IStar_of_smul hϖ h') (h'.le_of_IStar_of_smul hϖ h₀)]
 
-/-- An equation with `ϖ ∣ a₁`, `ϖ² ∣ a₂`, `ϖ³ ∣ a₃`, `ϖ⁴ ∣ a₄` and `ϖ⁶ ∣ a₆`, on which Tate's
-algorithm would go on to Step 11, passes every test. -/
+/-- An equation with $`\varpi \mid a_1`, $`\varpi^2 \mid a_2`, $`\varpi^3 \mid a_3`,
+$`\varpi^4 \mid a_4` and $`\varpi^6 \mid a_6`, on which Tate's algorithm would go on to Step 11,
+passes every test. -/
 private theorem tateContext_ten_of_pow_dvd (hϖ : Irreducible ϖ) (h₁ : ϖ ∣ W.a₁)
     (h₂ : ϖ ^ 2 ∣ W.a₂) (h₃ : ϖ ^ 3 ∣ W.a₃) (h₄ : ϖ ^ 4 ∣ W.a₄) (h₆ : ϖ ^ 6 ∣ W.a₆) :
     TateContext ϖ 10 W := by
@@ -964,8 +981,8 @@ private theorem tateContext_ten_of_pow_dvd (hϖ : Irreducible ϖ) (h₁ : ϖ ∣
   · obtain rfl : k = 9 := by omega
     exact h₆
 
-/-- If Tate's algorithm stops on `W`, no change of variables over `R` carries `W` to an equation
-on which it would go on to Step 11. -/
+/-- If Tate's algorithm stops on {lean}`W`, no change of variables over {lean}`R` carries {lean}`W`
+to an equation on which it would go on to Step 11. -/
 private theorem IsTateTerminal.not_pow_dvd_smul (hϖ : Irreducible ϖ) {s : ReductionSymbol}
     (h : W.IsTateTerminal ϖ s) (C : VariableChange R) :
     ¬ (ϖ ∣ (C • W).a₁ ∧ ϖ ^ 2 ∣ (C • W).a₂ ∧ ϖ ^ 3 ∣ (C • W).a₃ ∧ ϖ ^ 4 ∣ (C • W).a₄ ∧
@@ -984,18 +1001,19 @@ section Minimality
 
 variable {K : Type*} [Field K] [Algebra R K] [IsFractionRing R K]
 
-/-- **Tate's algorithm only stops on minimal equations.** If the algorithm stops on an equation
-`W` over `R`, with any symbol, then the base change of `W` to the fraction field is minimal over
-`R`. -/
+/-- *Tate's algorithm only stops on minimal equations.* If the algorithm stops on an equation
+{lean}`W` over {lean}`R`, with any symbol, then the base change of {lean}`W` to the fraction field
+is minimal over {lean}`R`. -/
 theorem IsTateTerminal.isMinimal_baseChange (hϖ : Irreducible ϖ) {s : ReductionSymbol}
     (h : W.IsTateTerminal ϖ s) : IsMinimal R (W.baseChange K) := by
   by_contra hmin
   obtain ⟨r, s', t, hC⟩ := exists_variableChange_pow_dvd_a₁_a₂_a₃_a₄_a₆_of_not_isMinimal hϖ W hmin
   exact h.not_pow_dvd_smul hϖ _ hC
 
-/-- **Tate's algorithm decides minimality.** Over a discrete valuation ring with perfect residue
-field, an equation over `R` with nonzero discriminant is minimal over the fraction field exactly
-when some change of variables over `R` carries it to an equation on which the algorithm stops. -/
+/-- *Tate's algorithm decides minimality.* Over a discrete valuation ring with perfect residue
+field, an equation over {lean}`R` with nonzero discriminant is minimal over the fraction field
+exactly when some change of variables over {lean}`R` carries it to an equation on which the
+algorithm stops. -/
 theorem isMinimal_baseChange_iff_exists_isTateTerminal [PerfectField (ResidueField R)]
     (hϖ : Irreducible ϖ) (hΔ : W.Δ ≠ 0) :
     IsMinimal R (W.baseChange K) ↔
@@ -1013,8 +1031,8 @@ variable {K : Type*} [Field K] [Algebra R K] [IsFractionRing R K] {ϖ' : R}
   {W₁ W₂ : WeierstrassCurve R} [IsMinimal R (W₁.baseChange K)] [IsMinimal R (W₂.baseChange K)]
   [(W₁.baseChange K).IsElliptic]
 
-/-- Two equations over `R` that are minimal and related by a change of variables over `K` are
-related by a change of variables over `R`. -/
+/-- Two equations over {lean}`R` that are minimal and related by a change of variables over
+{lean}`K` are related by a change of variables over {lean}`R`. -/
 private theorem exists_smul_eq_of_isMinimal_smul (D : VariableChange K)
     (hD : D • W₁.baseChange K = W₂.baseChange K) : ∃ C : VariableChange R, C • W₁ = W₂ := by
   obtain ⟨C, -, hC⟩ :=
@@ -1023,8 +1041,8 @@ private theorem exists_smul_eq_of_isMinimal_smul (D : VariableChange K)
   exact ⟨C, hC⟩
 
 omit [IsMinimal R (W₁.baseChange K)] [IsMinimal R (W₂.baseChange K)] in
-/-- **The output of Tate's algorithm is an invariant of the curve.** If the algorithm stops on two
-equations of one elliptic curve over `K`, with any uniformisers, then it stops with the same
+/-- *The output of Tate's algorithm is an invariant of the curve.* If the algorithm stops on two
+equations of one elliptic curve over {lean}`K`, with any uniformisers, then it stops with the same
 symbol (the equations are minimal, as Tate's algorithm only stops on minimal equations). -/
 theorem IsTateTerminal.eq_of_baseChange_smul (hϖ : Irreducible ϖ) (hϖ' : Irreducible ϖ')
     (D : VariableChange K) (hD : D • W₁.baseChange K = W₂.baseChange K) {s₁ s₂ : ReductionSymbol}

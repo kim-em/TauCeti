@@ -18,95 +18,110 @@ import TauCeti.CategoryTheory.Comma.Over.StrictInitial
 import TauCeti.CategoryTheory.Monoidal.Grp.Subobject
 import TauCeti.Data.ZMod.FinEquiv
 import TauCeti.Data.ZMod.MonoidHomEquiv
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# Points of exact order `N` on an elliptic curve
+# Points of exact order $`N` on an elliptic curve
 
-Let `E` be an elliptic curve over a scheme `S` and `P` an `S`-point of `E`. Following Katz and
-Mazur, `P` has **exact order `N`** when the relative effective Cartier divisor
+Let $`E` be an elliptic curve over a scheme $`S` and $`P` an $`S`-point of $`E`. Following Katz and
+Mazur, $`P` has *exact order $`N`* when the relative effective Cartier divisor
 
-  `D = [P] + [2P] + ⋯ + [NP]`
+  $`D = [P] + [2P] + \cdots + [NP]`
 
-on `E` is a subgroup scheme of `E`. This is Drinfeld's notion of a point of exact order `N`, and it
-is the definition of a `[Γ₁(N)]`-structure over an arbitrary base. It is not a condition on the
-order of `P` in a group of points: over a base of characteristic `p`, the divisor `p[0]` is the
-kernel of the relative Frobenius of `E`, so the zero section has exact order `p`.
+on $`E` is a subgroup scheme of $`E`. This is Drinfeld's notion of a point of exact order $`N`, and
+it is the definition of a $`[\Gamma_1(N)]`-structure over an arbitrary base. It is not a condition
+on the order of $`P` in a group of points: over a base of characteristic $`p`, the divisor $`p[0]`
+is the kernel of the relative Frobenius of $`E`, so the zero section has exact order $`p`.
 
-Each `[aP]` is the divisor of the section `aP` of the smooth separated curve `E ⟶ S`, cut out by
-its ideal sheaf, and the sum of divisors is the product of ideal sheaves
-(`EllipticCurveGeom.multiplesDivisor`), the divisor of the family of points `P, 2P, …, NP`
-(`EllipticCurveGeom.multiplesDivisor_eq_pointsDivisor`). The subgroup condition asks that the
-closed subscheme `D` carry a group-scheme structure for which its inclusion into `E` is a
-homomorphism (`EllipticCurveGeom.IsOfExactOrder`); by the closed-subgroup criterion this says that
-the ideal sheaf of `D` vanishes on the identity, on the sum of two points of `D` and on the
-negative of a point of `D`, scheme-theoretically.
+Each $`[aP]` is the divisor of the section $`aP` of the smooth separated curve
+$`E \longrightarrow S`, cut out by its ideal sheaf, and the sum of divisors is the product of ideal
+sheaves
+({forward (full := TauCeti.AlgebraicGeometry.EllipticCurveGeom.multiplesDivisor)}`EllipticCurveGeom.multiplesDivisor`),
+the divisor of the family of points $`P, 2P, \ldots, NP`
+({forward (full := TauCeti.AlgebraicGeometry.EllipticCurveGeom.multiplesDivisor_eq_pointsDivisor)}`EllipticCurveGeom.multiplesDivisor_eq_pointsDivisor`).
+The subgroup condition asks that the closed subscheme $`D` carry a group-scheme structure for which
+its inclusion into $`E` is a homomorphism
+({forward (full := TauCeti.AlgebraicGeometry.EllipticCurveGeom.IsOfExactOrder)}`EllipticCurveGeom.IsOfExactOrder`);
+by the closed-subgroup criterion this says that the ideal sheaf of $`D` vanishes on the identity, on
+the sum of two points of $`D` and on the negative of a point of $`D`, scheme-theoretically.
 
-The main theorem is that a point of exact order `N` is killed by `N`
-(`EllipticCurveGeom.IsOfExactOrder.pow_eq_one`), so it is an `S`-point of the `N`-torsion `E[N]`
-(`EllipticCurveGeom.IsOfExactOrder.comp_mulBy_eq_one`). This holds over every base, including
-nonreduced ones, with no finiteness or rank hypothesis on `D`.
+The main theorem is that a point of exact order $`N` is killed by $`N`
+({forward (full := TauCeti.AlgebraicGeometry.EllipticCurveGeom.IsOfExactOrder.pow_eq_one)}`EllipticCurveGeom.IsOfExactOrder.pow_eq_one`),
+so it is an $`S`-point of the $`N`-torsion $`E[N]`
+({forward (full := TauCeti.AlgebraicGeometry.EllipticCurveGeom.IsOfExactOrder.comp_mulBy_eq_one)}`EllipticCurveGeom.IsOfExactOrder.comp_mulBy_eq_one`).
+This holds over every base, including nonreduced ones, with no finiteness or rank hypothesis on
+$`D`.
 
-Multiplying an `N`-torsion point by a unit modulo `N` permutes its multiples with their
-multiplicities. In particular it preserves exact order, even when `N` is not invertible on `S`.
+Multiplying an $`N`-torsion point by a unit modulo $`N` permutes its multiples with their
+multiplicities. In particular it preserves exact order, even when $`N` is not invertible on $`S`.
 
-Points of exact order `N` are stable under base change
-(`EllipticCurveGeom.IsOfExactOrder.pointsPullback`): along a pullback square of elliptic curves,
-the divisor `[P'] + ⋯ + [NP']` of the base change `P'` of `P` is the inverse image of
-`[P] + ⋯ + [NP]`, and the inverse image of a closed subgroup scheme is again a closed subgroup
-scheme (`EllipticCurveGeom.exists_grpObj_isMonHom_comap`). This is the base-change functoriality
-of `[Γ₁(N)]`-structures.
+Points of exact order $`N` are stable under base change
+({forward (full := TauCeti.AlgebraicGeometry.EllipticCurveGeom.IsOfExactOrder.pointsPullback)}`EllipticCurveGeom.IsOfExactOrder.pointsPullback`):
+along a pullback square of elliptic curves, the divisor $`[P'] + \cdots + [NP']` of the base change
+$`P'` of $`P` is the inverse image of $`[P] + \cdots + [NP]`, and the inverse image of a closed
+subgroup scheme is again a closed subgroup scheme
+({name (full := TauCeti.AlgebraicGeometry.EllipticCurveGeom.exists_grpObj_isMonHom_comap)}`EllipticCurveGeom.exists_grpObj_isMonHom_comap`).
+This is the base-change functoriality of $`[\Gamma_1(N)]`-structures.
 
-Following `EllipticCurveGeom.mulBy`, the group law on points of `E` is written multiplicatively:
-`P ^ a` is the point `aP`, and `1` is the zero section.
+Following
+{name (full := TauCeti.AlgebraicGeometry.EllipticCurveGeom.mulBy)}`EllipticCurveGeom.mulBy`, the
+group law on points of $`E` is written multiplicatively: $`P^a` is the point $`aP`, and $`1` is the
+zero section.
 
 ## Main definitions
 
-* `TauCeti.AlgebraicGeometry.EllipticCurveGeom.multiplesDivisor E P N`: the divisor
-  `[P] + [2P] + ⋯ + [NP]`, as an ideal sheaf on `E`.
-* `TauCeti.AlgebraicGeometry.EllipticCurveGeom.multiplesDivisorSection E P N`: the canonical
-  sections of `[P] + [2P] + ⋯ + [NP]` over `S` lifting `P, 2P, …, NP`.
-* `TauCeti.AlgebraicGeometry.EllipticCurveGeom.IsOfExactOrder E P N`: the point `P` has exact
-  order `N` in the sense of Katz and Mazur.
+* {forward_lean}`TauCeti.AlgebraicGeometry.EllipticCurveGeom.multiplesDivisor E P N`: the divisor
+  $`[P] + [2P] + \cdots + [NP]`, as an ideal sheaf on $`E`.
+* {forward_lean}`TauCeti.AlgebraicGeometry.EllipticCurveGeom.multiplesDivisorSection E P N`: the
+  canonical sections of $`[P] + [2P] + \cdots + [NP]` over $`S` lifting $`P, 2P, \ldots, NP`.
+* {forward_lean}`TauCeti.AlgebraicGeometry.EllipticCurveGeom.IsOfExactOrder E P N`: the point $`P`
+  has exact order $`N` in the sense of Katz and Mazur.
 
 ## Main results
 
-* `TauCeti.AlgebraicGeometry.EllipticCurveGeom.isOfExactOrder_iff_of_multiplesDivisor_eq`:
+* {forward}`TauCeti.AlgebraicGeometry.EllipticCurveGeom.isOfExactOrder_iff_of_multiplesDivisor_eq`:
   exact order can be checked on any ideal sheaf equal to the multiples divisor.
-* `TauCeti.AlgebraicGeometry.EllipticCurveGeom.IsOfExactOrder.of_multiplesDivisor_eq`: points with
-  the same multiples divisor have the same Drinfeld exact order at that level.
-* `TauCeti.AlgebraicGeometry.EllipticCurveGeom.isOfExactOrder_iff`: the closed-subgroup criterion
-  for `IsOfExactOrder`, in terms of the ideal sheaf of `[P] + ⋯ + [NP]`.
-* `TauCeti.AlgebraicGeometry.EllipticCurveGeom.multiplesDivisor_eq_pointsDivisor`:
-  `[P] + ⋯ + [NP]` is the divisor of the family of points `P, 2P, …, NP`.
-* `TauCeti.AlgebraicGeometry.EllipticCurveGeom.isRelativeEffectiveCartier_multiplesDivisor`:
-  `[P] + ⋯ + [NP]` is a relative effective Cartier divisor on `E` over `S`.
-* `TauCeti.AlgebraicGeometry.EllipticCurveGeom.coe_support_multiplesDivisor`: the support of
-  `[P] + ⋯ + [NP]` is the union of the images of `P, …, NP`.
-* `TauCeti.AlgebraicGeometry.EllipticCurveGeom.ker_comap_leftTranslation_hom`: translation by
-  `Q` pulls the divisor `[x]` of a point back to `[x - Q]`.
-* `TauCeti.AlgebraicGeometry.EllipticCurveGeom.IsOfExactOrder.pow_eq_one`: a point of exact order
-  `N` is killed by `N`; `IsOfExactOrder.comp_mulBy_eq_one` is the same statement for
-  multiplication by `N`, which places the point in `E[N]`.
-* `TauCeti.AlgebraicGeometry.EllipticCurveGeom.multiplesDivisor_eq_pointsDivisor_of_isUnit`: for
-  `N ≠ 0`, the image of a generator of `ℤ/Nℤ` gives the divisor of the full family of images.
-* `TauCeti.AlgebraicGeometry.EllipticCurveGeom.multiplesDivisor_zpow`: a unit modulo `N` preserves
-  the multiples divisor of an `N`-torsion point.
-* `TauCeti.AlgebraicGeometry.EllipticCurveGeom.IsOfExactOrder.zpow`: a unit modulo `N` preserves
-  exact order `N`.
-* `TauCeti.AlgebraicGeometry.EllipticCurveGeom.isOfExactOrder_one_iff`: the only point of exact
-  order one is the zero section.
-* `TauCeti.AlgebraicGeometry.EllipticCurveGeom.multiplesDivisor_pointsPullback`: the divisor
-  `[P] + ⋯ + [NP]` commutes with base change.
-* `TauCeti.AlgebraicGeometry.EllipticCurveGeom.IsOfExactOrder.pointsPullback`: points of exact
-  order `N` are stable under base change.
-* `TauCeti.AlgebraicGeometry.EllipticCurveGeom.isOfExactOrder_pointsPullback_baseChange_iff`: the
-  base change of `P` along `f` has exact order `N` exactly when the base change along `f` of the
-  divisor `[P] + ⋯ + [NP]` is a subgroup scheme of the base change of `E`.
+* {forward}`TauCeti.AlgebraicGeometry.EllipticCurveGeom.IsOfExactOrder.of_multiplesDivisor_eq`:
+  points with the same multiples divisor have the same Drinfeld exact order at that level.
+* {forward}`TauCeti.AlgebraicGeometry.EllipticCurveGeom.isOfExactOrder_iff`: the closed-subgroup
+  criterion for
+  {forward (full := TauCeti.AlgebraicGeometry.EllipticCurveGeom.IsOfExactOrder)}`IsOfExactOrder`, in
+  terms of the ideal sheaf of $`[P] + \cdots + [NP]`.
+* {forward}`TauCeti.AlgebraicGeometry.EllipticCurveGeom.multiplesDivisor_eq_pointsDivisor`:
+  $`[P] + \cdots + [NP]` is the divisor of the family of points $`P, 2P, \ldots, NP`.
+* {forward}`TauCeti.AlgebraicGeometry.EllipticCurveGeom.isRelativeEffectiveCartier_multiplesDivisor`:
+  $`[P] + \cdots + [NP]` is a relative effective Cartier divisor on $`E` over $`S`.
+* {forward}`TauCeti.AlgebraicGeometry.EllipticCurveGeom.coe_support_multiplesDivisor`: the support
+  of $`[P] + \cdots + [NP]` is the union of the images of $`P, \ldots, NP`.
+* {forward}`TauCeti.AlgebraicGeometry.EllipticCurveGeom.ker_comap_leftTranslation_hom`: translation
+  by $`Q` pulls the divisor $`[x]` of a point back to $`[x - Q]`.
+* {forward}`TauCeti.AlgebraicGeometry.EllipticCurveGeom.IsOfExactOrder.pow_eq_one`: a point of exact
+  order $`N` is killed by $`N`;
+  {forward (full := TauCeti.AlgebraicGeometry.EllipticCurveGeom.IsOfExactOrder.comp_mulBy_eq_one)}`IsOfExactOrder.comp_mulBy_eq_one`
+  is the same statement for multiplication by $`N`, which places the point in $`E[N]`.
+* {forward}`TauCeti.AlgebraicGeometry.EllipticCurveGeom.multiplesDivisor_eq_pointsDivisor_of_isUnit`:
+  for $`N \ne 0`, the image of a generator of $`\mathbb{Z}/N\mathbb{Z}` gives the divisor of the
+  full family of images.
+* {forward}`TauCeti.AlgebraicGeometry.EllipticCurveGeom.multiplesDivisor_zpow`: a unit modulo $`N`
+  preserves the multiples divisor of an $`N`-torsion point.
+* {forward}`TauCeti.AlgebraicGeometry.EllipticCurveGeom.IsOfExactOrder.zpow`: a unit modulo $`N`
+  preserves exact order $`N`.
+* {forward}`TauCeti.AlgebraicGeometry.EllipticCurveGeom.isOfExactOrder_one_iff`: the only point of
+  exact order one is the zero section.
+* {forward}`TauCeti.AlgebraicGeometry.EllipticCurveGeom.multiplesDivisor_pointsPullback`: the
+  divisor $`[P] + \cdots + [NP]` commutes with base change.
+* {forward}`TauCeti.AlgebraicGeometry.EllipticCurveGeom.IsOfExactOrder.pointsPullback`: points of
+  exact order $`N` are stable under base change.
+* {forward}`TauCeti.AlgebraicGeometry.EllipticCurveGeom.isOfExactOrder_pointsPullback_baseChange_iff`:
+  the base change of $`P` along $`f` has exact order $`N` exactly when the base change along $`f` of
+  the divisor $`[P] + \cdots + [NP]` is a subgroup scheme of the base change of $`E`.
 
 ## References
 
-* N. M. Katz and B. Mazur, *Arithmetic Moduli of Elliptic Curves*, §1.4 (points of exact order
-  `N`) and §3.2 (`[Γ₁(N)]`-structures).
+* N. M. Katz and B. Mazur, _Arithmetic Moduli of Elliptic Curves_, §1.4 (points of exact order
+  $`N`) and §3.2 ($`[\Gamma_1(N)]`-structures).
 -/
 
 public section
@@ -121,21 +136,23 @@ namespace EllipticCurveGeom
 
 variable {S : Scheme.{u}} (E : EllipticCurveGeom S)
 
-/-- The divisor `[P] + [2P] + ⋯ + [NP]` of the first `N` positive multiples of an `S`-point `P` of
-an elliptic curve `E` over `S`, as an ideal sheaf on `E`: the product of the ideal sheaves of the
-sections `P ^ a` for `1 ≤ a ≤ N`. For `N = 0` it is the empty divisor `⊤`. -/
+/-- The divisor $`[P] + [2P] + \cdots + [NP]` of the first {lean}`N` positive multiples of an
+{lean}`S`-point {lean}`P` of an elliptic curve {lean}`E` over {lean}`S`, as an ideal sheaf on
+{lean}`E`: the product of the ideal sheaves of the sections $`P^a` for $`1 \le a \le N`. For
+$`N = 0` it is the empty divisor {lean}`(⊤ : E.carrier.IdealSheafData)`. -/
 noncomputable def multiplesDivisor (P : 𝟙_ (Over S) ⟶ Over.mk E.structureMap) (N : ℕ) :
     E.carrier.IdealSheafData :=
   ∏ a ∈ Finset.range N, (P ^ (a + 1)).left.ker
 
-/-- **Points of exact order `N`** (Katz–Mazur). An `S`-point `P` of an elliptic curve `E` over `S`
-has exact order `N` when the closed subscheme of the divisor `[P] + [2P] + ⋯ + [NP]` is a subgroup
-scheme of `E`: it carries a group-object structure in `Over S` for which its inclusion into `E` is
-a homomorphism. By the closed-subgroup criterion
-(`TauCeti.GroupScheme.exists_grpObj_isMonHom_iff_ker_le`), such a structure is unique when it
-exists. The divisor is indexed by `1 ≤ a ≤ N`, not by residues modulo `N`, since `NP = 0` is a
-consequence (`IsOfExactOrder.pow_eq_one`) rather than an assumption. No rank condition is imposed:
-being a sum of `N` divisors of degree one, the divisor already has degree `N`. -/
+/-- *Points of exact order {lean}`N`* (Katz–Mazur). An {lean}`S`-point {lean}`P` of an elliptic
+curve {lean}`E` over {lean}`S` has exact order {lean}`N` when the closed subscheme of the divisor
+$`[P] + [2P] + \cdots + [NP]` is a subgroup scheme of {lean}`E`: it carries a group-object structure
+in {lean}`Over S` for which its inclusion into {lean}`E` is a homomorphism. By the closed-subgroup
+criterion ({name}`TauCeti.GroupScheme.exists_grpObj_isMonHom_iff_ker_le`), such a structure is
+unique when it exists. The divisor is indexed by $`1 \le a \le N`, not by residues modulo {lean}`N`,
+since $`NP = 0` is a consequence ({forward}`IsOfExactOrder.pow_eq_one`) rather than an assumption.
+No rank condition is imposed: being a sum of {lean}`N` divisors of degree one, the divisor already
+has degree {lean}`N`. -/
 def IsOfExactOrder (P : 𝟙_ (Over S) ⟶ Over.mk E.structureMap) (N : ℕ) : Prop :=
   ∃ _ : GrpObj (Over.mk ((E.multiplesDivisor P N).subschemeι ≫ E.structureMap)),
     IsMonHom (Over.homMk (E.multiplesDivisor P N).subschemeι :
@@ -143,8 +160,8 @@ def IsOfExactOrder (P : 𝟙_ (Over S) ⟶ Over.mk E.structureMap) (N : ℕ) : P
 
 variable {E}
 
-/-- A point `P` has exact order `N` exactly when the closed subscheme of `[P] + ⋯ + [NP]` is a
-subgroup scheme of `E`. -/
+/-- A point {lean}`P` has exact order {lean}`N` exactly when the closed subscheme of
+$`[P] + \cdots + [NP]` is a subgroup scheme of {lean}`E`. -/
 theorem isOfExactOrder_def {P : 𝟙_ (Over S) ⟶ Over.mk E.structureMap} {N : ℕ} :
     E.IsOfExactOrder P N ↔
       ∃ _ : GrpObj (Over.mk ((E.multiplesDivisor P N).subschemeι ≫ E.structureMap)),
@@ -153,8 +170,9 @@ theorem isOfExactOrder_def {P : 𝟙_ (Over S) ⟶ Over.mk E.structureMap} {N : 
             Over.mk E.structureMap) :=
   Iff.rfl
 
-/-- If the multiples divisor of `P` at level `N` equals `D`, then `P` has exact order `N` exactly
-when the closed subscheme cut out by `D` is a subgroup scheme of `E`. -/
+/-- If the multiples divisor of {lean}`P` at level {lean}`N` equals {lean}`D`, then {lean}`P` has
+exact order {lean}`N` exactly when the closed subscheme cut out by {lean}`D` is a subgroup scheme of
+{lean}`E`. -/
 theorem isOfExactOrder_iff_of_multiplesDivisor_eq {P : 𝟙_ (Over S) ⟶ Over.mk E.structureMap}
     {N : ℕ} {D : E.carrier.IdealSheafData} (hD : E.multiplesDivisor P N = D) :
     E.IsOfExactOrder P N ↔
@@ -164,15 +182,15 @@ theorem isOfExactOrder_iff_of_multiplesDivisor_eq {P : 𝟙_ (Over S) ⟶ Over.m
   subst hD
   exact isOfExactOrder_def
 
-/-- If `P` has Drinfeld exact order `N` and `Q` has the same multiples divisor at level `N`,
-then `Q` also has exact order `N`. -/
+/-- If {lean}`P` has Drinfeld exact order {lean}`N` and {lean}`Q` has the same multiples divisor at
+level {lean}`N`, then {lean}`Q` also has exact order {lean}`N`. -/
 theorem IsOfExactOrder.of_multiplesDivisor_eq {P Q : 𝟙_ (Over S) ⟶ Over.mk E.structureMap}
     {N : ℕ} (h : E.IsOfExactOrder P N)
     (hD : E.multiplesDivisor Q N = E.multiplesDivisor P N) : E.IsOfExactOrder Q N :=
   (isOfExactOrder_iff_of_multiplesDivisor_eq hD).mpr (isOfExactOrder_def.mp h)
 
-/-- Over an empty base every object of `Over S` is a group object and every morphism to a group
-object is a monoid homomorphism, so every point has exact order `N`. -/
+/-- Over an empty base every object of {lean}`Over S` is a group object and every morphism to a
+group object is a monoid homomorphism, so every point has exact order {lean}`N`. -/
 theorem isOfExactOrder_of_isEmpty [IsEmpty S]
     {P : 𝟙_ (Over S) ⟶ Over.mk E.structureMap} {N : ℕ} : E.IsOfExactOrder P N := by
   have ht (X : Over S) : IsTerminal X := Over.isTerminalOfIsInitial isInitialOfIsEmpty X
@@ -185,9 +203,9 @@ theorem isOfExactOrder_of_isEmpty [IsEmpty S]
     { inv := (ht _).from _, left_inv := (ht _).hom_ext _ _, right_inv := (ht _).hom_ext _ _ }
   exact ⟨inferInstance, { one_hom := (ht _).hom_ext _ _, mul_hom := (ht _).hom_ext _ _ }⟩
 
-/-- **The closed-subgroup criterion for points of exact order `N`.** A point `P` has exact order
-`N` exactly when the ideal sheaf of `D = [P] + ⋯ + [NP]` vanishes on the identity, on the product
-of two points of `D` and on the inverse of a point of `D`. -/
+/-- *The closed-subgroup criterion for points of exact order {lean}`N`.* A point {lean}`P` has exact
+order {lean}`N` exactly when the ideal sheaf of $`D = [P] + \cdots + [NP]` vanishes on the identity,
+on the product of two points of $`D` and on the inverse of a point of $`D`. -/
 theorem isOfExactOrder_iff {P : 𝟙_ (Over S) ⟶ Over.mk E.structureMap} {N : ℕ} :
     E.IsOfExactOrder P N ↔
       E.multiplesDivisor P N ≤ E.zero.ker ∧
@@ -212,41 +230,42 @@ theorem multiplesDivisor_zero (P : 𝟙_ (Over S) ⟶ Over.mk E.structureMap) :
     E.multiplesDivisor P 0 = ⊤ := by
   simp [multiplesDivisor]
 
-/-- `[P] + ⋯ + [(N + 1)P]` is `[P] + ⋯ + [NP]` plus `[(N + 1)P]`. -/
+/-- $`[P] + \cdots + [(N + 1)P]` is $`[P] + \cdots + [NP]` plus $`[(N + 1)P]`. -/
 theorem multiplesDivisor_succ (P : 𝟙_ (Over S) ⟶ Over.mk E.structureMap) (N : ℕ) :
     E.multiplesDivisor P (N + 1) =
       E.multiplesDivisor P N * Scheme.Hom.ker (Y := E.carrier) (P ^ (N + 1)).left :=
   Finset.prod_range_succ _ _
 
-/-- `[P] + [2P] + ⋯ + [NP]` is the divisor of the family of points `P, 2P, …, NP`, indexed by
-`Fin N`. -/
+/-- $`[P] + [2P] + \cdots + [NP]` is the divisor of the family of points $`P, 2P, \ldots, NP`,
+indexed by {lean}`Fin N`. -/
 theorem multiplesDivisor_eq_pointsDivisor (P : 𝟙_ (Over S) ⟶ Over.mk E.structureMap) (N : ℕ) :
     E.multiplesDivisor P N = E.pointsDivisor fun a : Fin N ↦ P ^ (a.val + 1) := by
   rw [multiplesDivisor, pointsDivisor_def,
     Fin.prod_univ_eq_prod_range (fun a ↦ (P ^ (a + 1)).left.ker)]
 
-/-- The divisor `[P] + [2P] + ⋯ + [NP]` is a relative effective Cartier divisor on `E` over `S`. -/
+/-- The divisor $`[P] + [2P] + \cdots + [NP]` is a relative effective Cartier divisor on {lean}`E`
+over {lean}`S`. -/
 theorem isRelativeEffectiveCartier_multiplesDivisor (P : 𝟙_ (Over S) ⟶ Over.mk E.structureMap)
     (N : ℕ) : (E.multiplesDivisor P N).IsRelativeEffectiveCartier E.structureMap := by
   rw [multiplesDivisor_eq_pointsDivisor]
   exact isRelativeEffectiveCartier_pointsDivisor _
 
-/-- Each of the points `P, 2P, …, NP` lies on the divisor `[P] + [2P] + ⋯ + [NP]`. -/
+/-- Each of the points $`P, 2P, \ldots, NP` lies on the divisor $`[P] + [2P] + \cdots + [NP]`. -/
 theorem multiplesDivisor_le_ker {P : 𝟙_ (Over S) ⟶ Over.mk E.structureMap} {N a : ℕ}
     (ha : a < N) : E.multiplesDivisor P N ≤ (P ^ (a + 1)).left.ker := by
   rw [multiplesDivisor_eq_pointsDivisor]
   exact pointsDivisor_le_ker (fun i : Fin N ↦ P ^ (i.val + 1)) ⟨a, ha⟩
 
-/-- The canonical lift of `P ^ (a + 1)` (`a : Fin N`) to a section of the closed subscheme cut out
-by `E.multiplesDivisor P N = [P] + [2P] + ⋯ + [NP]`. -/
+/-- The canonical lift of $`P^{a + 1}` ({lean}`a : Fin N`) to a section of the closed subscheme cut
+out by {lean}`E.multiplesDivisor P N` $`= [P] + [2P] + \cdots + [NP]`. -/
 noncomputable def multiplesDivisorSection (E : EllipticCurveGeom S)
     (P : 𝟙_ (Over S) ⟶ Over.mk E.structureMap) (N : ℕ) (a : Fin N) :
     S ⟶ (E.multiplesDivisor P N).subscheme :=
   IsClosedImmersion.lift (E.multiplesDivisor P N).subschemeι (P ^ (a.val + 1)).left
     ((Scheme.IdealSheafData.ker_subschemeι _).symm ▸ E.multiplesDivisor_le_ker a.isLt)
 
-/-- Composing `multiplesDivisorSection E P N a` with the closed immersion of
-`[P] + [2P] + ⋯ + [NP]` into `E` recovers `(P ^ (a.val + 1)).left`. -/
+/-- Composing {lean}`multiplesDivisorSection E P N a` with the closed immersion of
+$`[P] + [2P] + \cdots + [NP]` into {lean}`E` recovers {lean}`(P ^ (a.val + 1)).left`. -/
 @[reassoc (attr := simp)]
 theorem multiplesDivisorSection_subschemeι (P : 𝟙_ (Over S) ⟶ Over.mk E.structureMap) (N : ℕ)
     (a : Fin N) :
@@ -254,7 +273,8 @@ theorem multiplesDivisorSection_subschemeι (P : 𝟙_ (Over S) ⟶ Over.mk E.st
       (P ^ (a.val + 1)).left :=
   IsClosedImmersion.lift_fac _ _ _
 
-/-- Each `multiplesDivisorSection E P N a` is a section of `[P] + [2P] + ⋯ + [NP]` over `S`. -/
+/-- Each {lean}`multiplesDivisorSection E P N a` is a section of $`[P] + [2P] + \cdots + [NP]` over
+{lean}`S`. -/
 @[reassoc]
 theorem multiplesDivisorSection_comp (P : 𝟙_ (Over S) ⟶ Over.mk E.structureMap) (N : ℕ)
     (a : Fin N) :
@@ -262,8 +282,8 @@ theorem multiplesDivisorSection_comp (P : 𝟙_ (Over S) ⟶ Over.mk E.structure
       ((E.multiplesDivisor P N).subschemeι ≫ E.structureMap) = 𝟙 S := by
   rw [← Category.assoc, multiplesDivisorSection_subschemeι, left_comp_structureMap]
 
-/-- The support of the divisor `[P] + [2P] + ⋯ + [NP]` is the union of the images of the sections
-`P, 2P, …, NP`. -/
+/-- The support of the divisor $`[P] + [2P] + \cdots + [NP]` is the union of the images of the
+sections $`P, 2P, \ldots, NP`. -/
 theorem coe_support_multiplesDivisor (P : 𝟙_ (Over S) ⟶ Over.mk E.structureMap) (N : ℕ) :
     ((E.multiplesDivisor P N).support : Set E.carrier) =
       ⋃ a < N, Set.range (P ^ (a + 1)).left := by
@@ -272,8 +292,8 @@ theorem coe_support_multiplesDivisor (P : 𝟙_ (Over S) ⟶ Over.mk E.structure
 
 /-! ### Translating divisors of points -/
 
-/-- **Translating the divisor of a point.** Left translation `y ↦ Q * y` on `E` pulls the divisor
-`[x]` of an `S`-point `x` back to the divisor `[Q⁻¹ * x]`. -/
+/-- *Translating the divisor of a point.* Left translation $`y \mapsto Q \cdot y` on {lean}`E` pulls
+the divisor $`[x]` of an {lean}`S`-point {lean}`x` back to the divisor $`[Q^{-1} \cdot x]`. -/
 theorem ker_comap_leftTranslation_hom (Q x : 𝟙_ (Over S) ⟶ Over.mk E.structureMap) :
     x.left.ker.comap (leftTranslation Q).hom.left = (Q⁻¹ * x).left.ker := by
   have := x.left.isClosedImmersion_of_comp_eq_id (f := E.structureMap) (Over.w _)
@@ -282,8 +302,8 @@ theorem ker_comap_leftTranslation_hom (Q x : 𝟙_ (Over S) ⟶ Over.mk E.struct
   rw [Category.id_comp, ← Over.comp_left, comp_leftTranslation_hom,
     toUnit_unique (toUnit _) (𝟙 _), Category.id_comp, mul_inv_cancel_left]
 
-/-- If `P` has exact order `N`, translation by `-P` carries the divisor `[P] + ⋯ + [NP]` onto
-itself. -/
+/-- If {lean}`P` has exact order {lean}`N`, translation by $`-P` carries the divisor
+$`[P] + \cdots + [NP]` onto itself. -/
 private theorem IsOfExactOrder.comap_leftTranslation_inv
     {P : 𝟙_ (Over S) ⟶ Over.mk E.structureMap} {N : ℕ} (h : E.IsOfExactOrder P N) (hN : N ≠ 0) :
     (E.multiplesDivisor P N).comap (leftTranslation P).inv.left = E.multiplesDivisor P N := by
@@ -311,10 +331,10 @@ private theorem IsOfExactOrder.comap_leftTranslation_inv
         rw [Over.comp_left, Scheme.IdealSheafData.comap_comp]
     _ ≤ i.left.ker.comap (leftTranslation P).inv.left := Scheme.IdealSheafData.comap_mono _ h₁
 
-/-! ### Points of exact order `N` are killed by `N` -/
+/-! ### Points of exact order $`N` are killed by $`N` -/
 
-/-- **A point of exact order `N` is killed by `N`** (Katz–Mazur, §1.4): if the divisor
-`[P] + [2P] + ⋯ + [NP]` is a subgroup scheme of `E`, then `NP = 0`. -/
+/-- *A point of exact order {lean}`N` is killed by {lean}`N`* (Katz–Mazur, §1.4): if the divisor
+$`[P] + [2P] + \cdots + [NP]` is a subgroup scheme of {lean}`E`, then $`NP = 0`. -/
 theorem IsOfExactOrder.pow_eq_one {P : 𝟙_ (Over S) ⟶ Over.mk E.structureMap} {N : ℕ}
     (h : E.IsOfExactOrder P N) : P ^ N = 1 := by
   obtain _ | n := N
@@ -337,16 +357,19 @@ theorem IsOfExactOrder.pow_eq_one {P : 𝟙_ (Over S) ⟶ Over.mk E.structureMap
   have hpow : P ^ (n + 1 + 1) = P ^ (0 + 1) := Over.OverMorphism.ext hker
   rwa [pow_succ, zero_add, pow_one, mul_eq_right] at hpow
 
-/-- **A point of exact order `N` is killed by multiplication by `N`**: `[N] P = 0`. Equivalently
-(`EllipticCurveGeom.exists_comp_torsionι_iff`), `P` is an `S`-point of the `N`-torsion `E[N]`. -/
+/-- *A point of exact order {lean}`N` is killed by multiplication by {lean}`N`*: $`[N] P = 0`.
+Equivalently
+({name (scope := "TauCeti.AlgebraicGeometry.EllipticCurve.Scheme.Geom.Torsion")}`TauCeti.AlgebraicGeometry.EllipticCurveGeom.exists_comp_torsionι_iff`),
+{lean}`P` is an {lean}`S`-point of the {lean}`N`-torsion $`E[N]`. -/
 theorem IsOfExactOrder.comp_mulBy_eq_one {P : 𝟙_ (Over S) ⟶ Over.mk E.structureMap} {N : ℕ}
     (h : E.IsOfExactOrder P N) : P ≫ E.mulBy N = 1 := by
   rw [EllipticCurveGeom.comp_mulBy, zpow_natCast, h.pow_eq_one]
 
-/-! ### Multiplication by units modulo `N` -/
+/-! ### Multiplication by units modulo $`N` -/
 
-/-- For `N ≠ 0` and a homomorphism `φ : ℤ/Nℤ → E(S)`, the multiples divisor of the image of
-any generator is the divisor of the whole family `φ`, counted with multiplicities. -/
+/-- For $`N \ne 0` and a homomorphism $`\varphi : \mathbb{Z}/N\mathbb{Z} \to E(S)`, the multiples
+divisor of the image of any generator is the divisor of the whole family {lean}`φ`, counted with
+multiplicities. -/
 theorem multiplesDivisor_eq_pointsDivisor_of_isUnit {N : ℕ} [NeZero N]
     (φ : Multiplicative (ZMod N) →* (𝟙_ (Over S) ⟶ Over.mk E.structureMap))
     {a : ZMod N} (ha : IsUnit a) :
@@ -357,8 +380,8 @@ theorem multiplesDivisor_eq_pointsDivisor_of_isUnit {N : ℕ} [NeZero N]
     ← ZMod.prod_val_eq_prod_range (n := N)]
   simp [e, ← map_pow, ← ofAdd_nsmul, nsmul_eq_mul]
 
-/-- Multiplication by any integer prime to `N` preserves the divisor `[P] + ⋯ + [NP]` of a
-point killed by `N`. -/
+/-- Multiplication by any integer prime to {lean}`N` preserves the divisor $`[P] + \cdots + [NP]` of
+a point killed by {lean}`N`. -/
 theorem multiplesDivisor_zpow {P : 𝟙_ (Over S) ⟶ Over.mk E.structureMap} {N : ℕ}
     (hP : P ^ N = 1) {m : ℤ} (hm : IsUnit (m : ZMod N)) :
     E.multiplesDivisor (P ^ m) N = E.multiplesDivisor P N := by
@@ -370,7 +393,7 @@ theorem multiplesDivisor_zpow {P : 𝟙_ (Over S) ⟶ Over.mk E.structureMap} {N
     (multiplesDivisor_eq_pointsDivisor_of_isUnit φ hm).trans
       (multiplesDivisor_eq_pointsDivisor_of_isUnit φ isUnit_one).symm
 
-/-- Multiplication by any integer prime to `N` preserves Drinfeld exact order `N`. -/
+/-- Multiplication by any integer prime to {lean}`N` preserves Drinfeld exact order {lean}`N`. -/
 theorem IsOfExactOrder.zpow {P : 𝟙_ (Over S) ⟶ Over.mk E.structureMap} {N : ℕ}
     (h : E.IsOfExactOrder P N) {m : ℤ} (hm : IsUnit (m : ZMod N)) :
     E.IsOfExactOrder (P ^ m) N :=
@@ -378,8 +401,8 @@ theorem IsOfExactOrder.zpow {P : 𝟙_ (Over S) ⟶ Over.mk E.structureMap} {N :
 
 /-! ### Exact order one -/
 
-/-- **The points of exact order one**: an `S`-point of `E` has exact order one exactly when it is
-the zero section. The divisor `[0]` is the trivial subgroup scheme of `E`. -/
+/-- *The points of exact order one*: an {lean}`S`-point of {lean}`E` has exact order one exactly
+when it is the zero section. The divisor $`[0]` is the trivial subgroup scheme of {lean}`E`. -/
 @[simp high]
 theorem isOfExactOrder_one_iff {P : 𝟙_ (Over S) ⟶ Over.mk E.structureMap} :
     E.IsOfExactOrder P 1 ↔ P = 1 := by
@@ -422,16 +445,17 @@ variable {S' : Scheme.{u}} {E' : EllipticCurveGeom S'} {g : E'.carrier ⟶ E.car
   {f : S' ⟶ S} (hg : IsPullback g E'.structureMap E.structureMap f)
   (h0 : E'.zero ≫ g = f ≫ E.zero)
 
-/-- **The divisor `[P] + ⋯ + [NP]` commutes with base change**: for the base change `P'` of an
-`S`-point `P` of `E`, the divisor `[P'] + ⋯ + [NP']` on `E'` is the inverse image along `g` of the
-divisor `[P] + ⋯ + [NP]` on `E`. -/
+/-- *The divisor $`[P] + \cdots + [NP]` commutes with base change*: for the base change $`P'` of an
+{lean}`S`-point {lean}`P` of {lean}`E`, the divisor $`[P'] + \cdots + [NP']` on {lean}`E'` is the
+inverse image along {lean}`g` of the divisor $`[P] + \cdots + [NP]` on {lean}`E`. -/
 theorem multiplesDivisor_pointsPullback (P : 𝟙_ (Over S) ⟶ Over.mk E.structureMap) (N : ℕ) :
     E'.multiplesDivisor (pointsPullback hg h0 P) N = (E.multiplesDivisor P N).comap g := by
   simp only [multiplesDivisor_eq_pointsDivisor, ← pointsDivisor_pointsPullback hg h0,
     Function.comp_def, map_pow]
 
-/-- **Points of exact order `N` are stable under base change** (Katz–Mazur, §1.4): if an `S`-point
-`P` of `E` has exact order `N`, then so does its base change, the `S'`-point `P'` of `E'`. -/
+/-- *Points of exact order {lean}`N` are stable under base change* (Katz–Mazur, §1.4): if an
+{lean}`S`-point {lean}`P` of {lean}`E` has exact order {lean}`N`, then so does its base change, the
+{lean}`S'`-point $`P'` of {lean}`E'`. -/
 theorem IsOfExactOrder.pointsPullback {P : 𝟙_ (Over S) ⟶ Over.mk E.structureMap} {N : ℕ}
     (h : E.IsOfExactOrder P N) : E'.IsOfExactOrder (pointsPullback hg h0 P) N := by
   apply (isOfExactOrder_iff_of_multiplesDivisor_eq (multiplesDivisor_pointsPullback hg h0 P N)).mpr
@@ -444,10 +468,11 @@ section BaseChangeOver
 variable (E) {T : Scheme.{u}}
 
 open scoped Obj in
-/-- **Exact order after base change.** The base change along `f : T ⟶ S` of an `S`-point `P` of
-`E` has exact order `N` exactly when the base change along `f` of the divisor
-`[P] + [2P] + ⋯ + [NP]` carries a group law for which the base change of its inclusion into `E` is
-a homomorphism, that is, when it is a subgroup scheme of the base change of `E`. -/
+/-- *Exact order after base change.* The base change along $`f : T \longrightarrow S` of an
+{lean}`S`-point {lean}`P` of {lean}`E` has exact order {lean}`N` exactly when the base change along
+{lean}`f` of the divisor $`[P] + [2P] + \cdots + [NP]` carries a group law for which the base change
+of its inclusion into {lean}`E` is a homomorphism, that is, when it is a subgroup scheme of the base
+change of {lean}`E`. -/
 theorem isOfExactOrder_pointsPullback_baseChange_iff (f : T ⟶ S)
     (P : 𝟙_ (Over S) ⟶ Over.mk E.structureMap) (N : ℕ) :
     (E.baseChange f).IsOfExactOrder (pointsPullback (E.isPullback_baseChange f) (by simp) P) N ↔

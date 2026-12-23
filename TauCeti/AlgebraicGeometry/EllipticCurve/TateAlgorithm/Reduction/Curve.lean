@@ -8,60 +8,71 @@ module
 public import TauCeti.AlgebraicGeometry.EllipticCurve.TateAlgorithm.Invariance
 public import TauCeti.AlgebraicGeometry.EllipticCurve.TateAlgorithm.Reduction.Type
 import TauCeti.AlgebraicGeometry.EllipticCurve.IntegralModel
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The reduction symbol and the algorithmic Ogg exponent of an elliptic curve
 
-Let `R` be a discrete valuation ring with fraction field `K` and perfect residue field, and let `W`
-be an elliptic curve over `K`. Tate's algorithm, run on a minimal equation of `W` over `R`, stops
-with a symbol (`WeierstrassCurve.exists_isTateTerminal`), and this symbol does not depend on the
-minimal equation, on the changes of variables made along the way, or on the uniformiser
-(`WeierstrassCurve.IsTateTerminal.eq_of_baseChange_smul`). This file names it as an invariant of
-the curve, `W.reductionSymbol R`, and with it the **algorithmic Ogg exponent**
+Let $`R` be a discrete valuation ring with fraction field $`K` and perfect residue field, and let
+$`W` be an elliptic curve over $`K`. Tate's algorithm, run on a minimal equation of $`W` over $`R`,
+stops with a symbol ({name}`WeierstrassCurve.exists_isTateTerminal`), and this symbol does not
+depend on the minimal equation, on the changes of variables made along the way, or on the
+uniformiser ({name}`WeierstrassCurve.IsTateTerminal.eq_of_baseChange_smul`). This file names it as
+an invariant of the curve, {forward}`WeierstrassCurve.reductionSymbol` of $`W` over $`R`, and with
+it the *algorithmic Ogg exponent*
 
-`f = v(Δ_min) − m + 1`,
+$`f = v(\Delta_{\min}) - m + 1`,
 
-where `m` is the component count of the symbol (`TauCeti.ReductionSymbol.componentCount`) and
-`v(Δ_min)` the valuation of the minimal discriminant
-(`WeierstrassCurve.localMinimalDiscriminantValuation`). It is the exponent read off Tate's
-algorithm (Silverman, *Advanced Topics*, IV.9); by Ogg's formula (*Advanced Topics*, IV.11) it is
+where $`m` is the component count of the symbol ({name}`TauCeti.ReductionSymbol.componentCount`) and
+$`v(\Delta_{\min})` the valuation of the minimal discriminant
+({name}`WeierstrassCurve.localMinimalDiscriminantValuation`). It is the exponent read off Tate's
+algorithm (Silverman, _Advanced Topics_, IV.9); by Ogg's formula (_Advanced Topics_, IV.11) it is
 the exponent of the conductor, an identification not made here.
 
-Both are invariant under a change of variables over `K`, and both detect the reduction type: the
-symbol is `I₀` at good reduction, `Iₙ` with `n = v(Δ_min) ≥ 1` at multiplicative reduction, and
-none of the `Iₙ` at additive reduction; correspondingly the exponent is `0`, `1`, or at least `2`.
-The exponent never exceeds `v(Δ_min)`, so it vanishes at every prime of good reduction.
+Both are invariant under a change of variables over $`K`, and both detect the reduction type: the
+symbol is $`I_0` at good reduction, $`I_n` with $`n = v(\Delta_{\min}) \ge 1` at multiplicative
+reduction, and none of the $`I_n` at additive reduction; correspondingly the exponent is $`0`, $`1`,
+or at least $`2`. The exponent never exceeds $`v(\Delta_{\min})`, so it vanishes at every prime of
+good reduction.
 
 ## Main definitions
 
-* `WeierstrassCurve.reductionSymbol`: the symbol at which Tate's algorithm stops on a minimal
-  equation of `W`.
-* `WeierstrassCurve.algorithmicOggExponent`: the algorithmic Ogg exponent `v(Δ_min) − m + 1`.
+* {forward}`WeierstrassCurve.reductionSymbol`: the symbol at which Tate's algorithm stops on a
+  minimal equation of $`W`.
+* {forward}`WeierstrassCurve.algorithmicOggExponent`: the algorithmic Ogg exponent
+  $`v(\Delta_{\min}) - m + 1`.
 
 ## Main results
 
-* `WeierstrassCurve.reductionSymbol_eq_of_isTateTerminal` and
-  `WeierstrassCurve.reductionSymbol_eq_iff`: the symbol is the output of Tate's algorithm on any
-  minimal equation of `W`, with any uniformiser.
-* `WeierstrassCurve.reductionSymbol_smul`: the symbol is invariant under a change of variables.
-* `WeierstrassCurve.reductionSymbol_eq_I_iff`, `WeierstrassCurve.reductionSymbol_eq_I_zero_iff`,
-  `WeierstrassCurve.exists_reductionSymbol_eq_I_add_one_iff` and
-  `WeierstrassCurve.forall_reductionSymbol_ne_I_iff`: the symbol detects the reduction type.
-* `WeierstrassCurve.reductionSymbol_eq_I_zero_of_hasGoodReduction` and
-  `WeierstrassCurve.reductionSymbol_eq_I_of_hasMultiplicativeReduction`: direct simp evaluations
-  of the symbol under good or multiplicative reduction hypotheses on the curve.
-* `WeierstrassCurve.natCast_algorithmicOggExponent`: the exponent is `v(Δ_min) − m + 1`.
-* `WeierstrassCurve.algorithmicOggExponent_eq_zero_iff`,
-  `WeierstrassCurve.algorithmicOggExponent_eq_one_iff` and
-  `WeierstrassCurve.two_le_algorithmicOggExponent_iff`: the exponent is `0` at good, `1` at
-  multiplicative and at least `2` at additive reduction.
-* `WeierstrassCurve.algorithmicOggExponent_le_localMinimalDiscriminantValuation`: `f ≤ v(Δ_min)`.
+* {forward}`WeierstrassCurve.reductionSymbol_eq_of_isTateTerminal` and
+  {forward}`WeierstrassCurve.reductionSymbol_eq_iff`: the symbol is the output of Tate's algorithm
+  on any minimal equation of $`W`, with any uniformiser.
+* {forward}`WeierstrassCurve.reductionSymbol_smul`: the symbol is invariant under a change of
+  variables.
+* {forward}`WeierstrassCurve.reductionSymbol_eq_I_iff`,
+  {forward}`WeierstrassCurve.reductionSymbol_eq_I_zero_iff`,
+  {forward}`WeierstrassCurve.exists_reductionSymbol_eq_I_add_one_iff` and
+  {forward}`WeierstrassCurve.forall_reductionSymbol_ne_I_iff`: the symbol detects the reduction
+  type.
+* {forward}`WeierstrassCurve.reductionSymbol_eq_I_zero_of_hasGoodReduction` and
+  {forward}`WeierstrassCurve.reductionSymbol_eq_I_of_hasMultiplicativeReduction`: direct simp
+  evaluations of the symbol under good or multiplicative reduction hypotheses on the curve.
+* {forward}`WeierstrassCurve.natCast_algorithmicOggExponent`: the exponent is
+  $`v(\Delta_{\min}) - m + 1`.
+* {forward}`WeierstrassCurve.algorithmicOggExponent_eq_zero_iff`,
+  {forward}`WeierstrassCurve.algorithmicOggExponent_eq_one_iff` and
+  {forward}`WeierstrassCurve.two_le_algorithmicOggExponent_iff`: the exponent is $`0` at good, $`1`
+  at multiplicative and at least $`2` at additive reduction.
+* {forward}`WeierstrassCurve.algorithmicOggExponent_le_localMinimalDiscriminantValuation`:
+  $`f \le v(\Delta_{\min})`.
 
 ## References
 
-* J. H. Silverman, *Advanced Topics in the Arithmetic of Elliptic Curves*, GTM 151, IV.9 and IV.11.
-* J. Tate, *Algorithm for determining the type of a singular fibre in an elliptic pencil*, in
-  *Modular Functions of One Variable IV*, LNM 476 (1975), 33–52.
+* J. H. Silverman, _Advanced Topics in the Arithmetic of Elliptic Curves_, GTM 151, IV.9 and IV.11.
+* J. Tate, _Algorithm for determining the type of a singular fibre in an elliptic pencil_, in
+  _Modular Functions of One Variable IV_, LNM 476 (1975), 33–52.
 -/
 
 public section
@@ -74,7 +85,7 @@ variable (R : Type*) [CommRing R] [IsDomain R] [IsDiscreteValuationRing R]
   {K : Type*} [Field K] [Algebra R K] [IsFractionRing R K]
 
 /-- The integral model of the chosen minimal equation, transformed by a change of variables over
-`R`, is a model of the transformed minimal equation. -/
+{lean}`R`, is a model of the transformed minimal equation. -/
 private theorem baseChange_smul_integralModel_minimal (W : WeierstrassCurve K)
     (C : VariableChange R) :
     (C • (W.minimal R).integralModel R).baseChange K = C.baseChange K • W.minimal R := by
@@ -83,7 +94,7 @@ private theorem baseChange_smul_integralModel_minimal (W : WeierstrassCurve K)
 variable [PerfectField (ResidueField R)]
 
 /-- Tate's algorithm stops on the integral model of the chosen minimal equation, after a change of
-variables over `R`. -/
+variables over {lean}`R`. -/
 private theorem exists_isTateTerminal_minimal (W : WeierstrassCurve K) [W.IsElliptic] :
     ∃ (s : ReductionSymbol) (C : VariableChange R) (ϖ : R), Irreducible ϖ ∧
       (C • (W.minimal R).integralModel R).IsTateTerminal ϖ s := by
@@ -93,14 +104,15 @@ private theorem exists_isTateTerminal_minimal (W : WeierstrassCurve K) [W.IsElli
   obtain ⟨C, s, h⟩ := exists_isTateTerminal (K := K) hϖ _ (integralModel_minimal_Δ_ne_zero R W)
   exact ⟨s, C, ϖ, hϖ, h⟩
 
-/-- **The reduction symbol of an elliptic curve**: the symbol at which Tate's algorithm stops on a
-minimal equation of `W` over `R`. It does not depend on the minimal equation, on the changes of
-variables made by the algorithm, or on the uniformiser (`reductionSymbol_eq_of_isTateTerminal`). -/
+/-- *The reduction symbol of an elliptic curve*: the symbol at which Tate's algorithm stops on a
+minimal equation of {lean}`W` over {lean}`R`. It does not depend on the minimal equation, on the
+changes of variables made by the algorithm, or on the uniformiser
+({forward}`reductionSymbol_eq_of_isTateTerminal`). -/
 noncomputable def reductionSymbol (W : WeierstrassCurve K) [W.IsElliptic] : ReductionSymbol :=
   (W.exists_isTateTerminal_minimal R).choose
 
-/-- **Tate's algorithm computes the reduction symbol**: it stops with output `W.reductionSymbol R`
-on some minimal equation of `W` over `R`. -/
+/-- *Tate's algorithm computes the reduction symbol*: it stops with output
+{lean}`W.reductionSymbol R` on some minimal equation of {lean}`W` over {lean}`R`. -/
 theorem exists_isTateTerminal_reductionSymbol (W : WeierstrassCurve K) [W.IsElliptic] :
     ∃ (W' : WeierstrassCurve R) (D : VariableChange K) (ϖ : R), IsMinimal R (W'.baseChange K) ∧
       D • W = W'.baseChange K ∧ Irreducible ϖ ∧ W'.IsTateTerminal ϖ (W.reductionSymbol R) := by
@@ -113,10 +125,11 @@ theorem exists_isTateTerminal_reductionSymbol (W : WeierstrassCurve K) [W.IsElli
 
 variable {R}
 
-/-- **The reduction symbol is the output of Tate's algorithm on any minimal equation.** If `W'` is
-an equation over `R` related to `W` by a change of variables over `K`, and Tate's algorithm, run
-with any uniformiser, stops on `W'` with output `s`, then `s` is the reduction symbol of `W`. (The
-algorithm only stops on equations that are minimal over `K`.) -/
+/-- *The reduction symbol is the output of Tate's algorithm on any minimal equation.* If {lean}`W'`
+is an equation over {lean}`R` related to {lean}`W` by a change of variables over {lean}`K`, and
+Tate's algorithm, run with any uniformiser, stops on {lean}`W'` with output {lean}`s`, then
+{lean}`s` is the reduction symbol of {lean}`W`. (The algorithm only stops on equations that are
+minimal over {lean}`K`.) -/
 theorem reductionSymbol_eq_of_isTateTerminal {W : WeierstrassCurve K} [W.IsElliptic]
     {W' : WeierstrassCurve R} (D : VariableChange K)
     (hD : D • W = W'.baseChange K) {ϖ : R} (hϖ : Irreducible ϖ) {s : ReductionSymbol}
@@ -126,8 +139,8 @@ theorem reductionSymbol_eq_of_isTateTerminal {W : WeierstrassCurve K} [W.IsEllip
   exact (IsTateTerminal.eq_of_baseChange_smul hϖ₁ hϖ (D * D₁⁻¹)
     (by rw [mul_smul, ← hD₁, inv_smul_smul, hD]) h₁ h).symm
 
-/-- **Characterisation of the reduction symbol**: `W.reductionSymbol R = s` exactly when Tate's
-algorithm stops with output `s` on some minimal equation of `W`. -/
+/-- *Characterisation of the reduction symbol*: {lean}`W.reductionSymbol R = s` exactly when Tate's
+algorithm stops with output {lean}`s` on some minimal equation of {lean}`W`. -/
 theorem reductionSymbol_eq_iff {W : WeierstrassCurve K} [W.IsElliptic] {s : ReductionSymbol} :
     W.reductionSymbol R = s ↔
       ∃ (W' : WeierstrassCurve R) (D : VariableChange K) (ϖ : R), IsMinimal R (W'.baseChange K) ∧
@@ -136,7 +149,7 @@ theorem reductionSymbol_eq_iff {W : WeierstrassCurve K} [W.IsElliptic] {s : Redu
   rintro ⟨W', D, ϖ, -, hD, hϖ, h⟩
   exact reductionSymbol_eq_of_isTateTerminal D hD hϖ h
 
-/-- **The reduction symbol is an invariant of the curve**: it does not change under a change of
+/-- *The reduction symbol is an invariant of the curve*: it does not change under a change of
 variables. -/
 @[simp]
 theorem reductionSymbol_smul (D : VariableChange K) (W : WeierstrassCurve K) [W.IsElliptic] :
@@ -144,8 +157,8 @@ theorem reductionSymbol_smul (D : VariableChange K) (W : WeierstrassCurve K) [W.
   obtain ⟨W', D', ϖ, -, hD', hϖ, h⟩ := W.exists_isTateTerminal_reductionSymbol R
   exact reductionSymbol_eq_of_isTateTerminal (D' * D⁻¹) (by rw [mul_smul, inv_smul_smul, hD']) hϖ h
 
-/-- **The reduction symbol detects additive reduction**: it is none of the `Iₙ` exactly when the
-minimal equation of `W` has additive reduction. -/
+/-- *The reduction symbol detects additive reduction*: it is none of the $`I_n` exactly when the
+minimal equation of {lean}`W` has additive reduction. -/
 @[simp]
 theorem forall_reductionSymbol_ne_I_iff (W : WeierstrassCurve K) [W.IsElliptic] :
     (∀ n, W.reductionSymbol R ≠ .I n) ↔ (W.minimal R).HasAdditiveReduction R := by
@@ -155,8 +168,8 @@ theorem forall_reductionSymbol_ne_I_iff (W : WeierstrassCurve K) [W.IsElliptic] 
     hasAdditiveReduction_iff_of_isMinimal_smul R (W₁ := W.minimal R) (W₂ := W'.baseChange K)
       (D * C₀⁻¹) (by rw [mul_smul, ← hC₀, inv_smul_smul, hD])]
 
-/-- **The reduction symbol is `Iₙ` exactly at good or multiplicative reduction, with `n` the
-valuation of the minimal discriminant.** -/
+/-- *The reduction symbol is $`I_n` exactly at good or multiplicative reduction, with {lean}`n` the
+valuation of the minimal discriminant.* -/
 theorem reductionSymbol_eq_I_iff (W : WeierstrassCurve K) [W.IsElliptic] (n : ℕ) :
     W.reductionSymbol R = .I n ↔
       ¬ (W.minimal R).HasAdditiveReduction R ∧ W.localMinimalDiscriminantValuation R = n := by
@@ -173,14 +186,14 @@ theorem reductionSymbol_eq_I_iff (W : WeierstrassCurve K) [W.IsElliptic] (n : �
     rw [hmn, Nat.cast_inj] at hm'
     rw [hm']
 
-/-- **The reduction symbol is `I₀` exactly at good reduction.** -/
+/-- *The reduction symbol is $`I_0` exactly at good reduction.* -/
 @[simp]
 theorem reductionSymbol_eq_I_zero_iff (W : WeierstrassCurve K) [W.IsElliptic] :
     W.reductionSymbol R = .I 0 ↔ (W.minimal R).HasGoodReduction R := by
   rw [reductionSymbol_eq_I_iff, localMinimalDiscriminantValuation_eq_zero_iff]
   exact ⟨And.right, fun h ↦ ⟨fun ha ↦ ha.not_hasGoodReduction R h, h⟩⟩
 
-/-- Tate's canonical output is `I₀` for an equation with good reduction. -/
+/-- Tate's canonical output is $`I_0` for an equation with good reduction. -/
 @[simp]
 theorem reductionSymbol_eq_I_zero_of_hasGoodReduction (W : WeierstrassCurve K) [W.IsElliptic]
     [W.HasGoodReduction R] : W.reductionSymbol R = TauCeti.ReductionSymbol.I 0 := by
@@ -199,7 +212,7 @@ theorem reductionSymbol_eq_I_of_hasMultiplicativeReduction (W : WeierstrassCurve
   exact (inferInstance : W.HasMultiplicativeReduction R).not_hasAdditiveReduction R
 
 
-/-- **The reduction symbol is `Iₙ` with `n ≥ 1` exactly at multiplicative reduction.** -/
+/-- *The reduction symbol is $`I_n` with $`n \ge 1` exactly at multiplicative reduction.* -/
 @[simp]
 theorem exists_reductionSymbol_eq_I_add_one_iff (W : WeierstrassCurve K) [W.IsElliptic] :
     (∃ n, W.reductionSymbol R = .I (n + 1)) ↔ (W.minimal R).HasMultiplicativeReduction R := by
@@ -219,10 +232,10 @@ theorem exists_reductionSymbol_eq_I_add_one_iff (W : WeierstrassCurve K) [W.IsEl
 
 variable (R)
 
-/-- **The algorithmic Ogg exponent of an elliptic curve**, `v(Δ_min) − m + 1`, where `m` is the
-component count of the reduction symbol and `v(Δ_min)` the valuation of the minimal discriminant
-(`natCast_algorithmicOggExponent`). It is `0` at good reduction, `1` at multiplicative reduction
-and at least `2` at additive reduction. -/
+/-- *The algorithmic Ogg exponent of an elliptic curve*, $`v(\Delta_{\min}) - m + 1`, where $`m` is
+the component count of the reduction symbol and $`v(\Delta_{\min})` the valuation of the minimal
+discriminant ({forward}`natCast_algorithmicOggExponent`). It is $`0` at good reduction, $`1` at
+multiplicative reduction and at least $`2` at additive reduction. -/
 noncomputable def algorithmicOggExponent (W : WeierstrassCurve K) [W.IsElliptic] : ℕ :=
   ((W.reductionSymbol R).algorithmicOggExponent (W.localMinimalDiscriminantValuation R)).toNat
 
@@ -248,8 +261,9 @@ private theorem algorithmicOggExponent_reductionSymbol_cases (W : WeierstrassCur
     exact h.two_le_algorithmicOggExponent hϖ ((forall_reductionSymbol_ne_I_iff W).2 ha)
       (W.localMinimalDiscriminantValuation_eq_addVal_of_isMinimal_baseChange R D hD).symm
 
-/-- **The algorithmic Ogg exponent is `v(Δ_min) − m + 1`**, with `m` the component count of the
-reduction symbol: the integer `v(Δ_min) − m + 1` is nonnegative, so no truncation occurs. -/
+/-- *The algorithmic Ogg exponent is $`v(\Delta_{\min}) - m + 1`*, with $`m` the component count of
+the reduction symbol: the integer $`v(\Delta_{\min}) - m + 1` is nonnegative, so no truncation
+occurs. -/
 theorem natCast_algorithmicOggExponent (W : WeierstrassCurve K) [W.IsElliptic] :
     (W.algorithmicOggExponent R : ℤ) =
       (W.reductionSymbol R).algorithmicOggExponent (W.localMinimalDiscriminantValuation R) := by
@@ -262,14 +276,14 @@ theorem natCast_algorithmicOggExponent (W : WeierstrassCurve K) [W.IsElliptic] :
     exact zero_le_one
   · exact zero_le_two.trans (ha h)
 
-/-- **The algorithmic Ogg exponent is an invariant of the curve**: it does not change under a
+/-- *The algorithmic Ogg exponent is an invariant of the curve*: it does not change under a
 change of variables. -/
 @[simp]
 theorem algorithmicOggExponent_smul (D : VariableChange K) (W : WeierstrassCurve K)
     [W.IsElliptic] : (D • W).algorithmicOggExponent R = W.algorithmicOggExponent R := by
   simp only [algorithmicOggExponent, reductionSymbol_smul, localMinimalDiscriminantValuation_smul]
 
-/-- **The algorithmic Ogg exponent vanishes exactly at good reduction.** -/
+/-- *The algorithmic Ogg exponent vanishes exactly at good reduction.* -/
 @[simp]
 theorem algorithmicOggExponent_eq_zero_iff (W : WeierstrassCurve K) [W.IsElliptic] :
     W.algorithmicOggExponent R = 0 ↔ (W.minimal R).HasGoodReduction R := by
@@ -282,13 +296,13 @@ theorem algorithmicOggExponent_eq_zero_iff (W : WeierstrassCurve K) [W.IsEllipti
   · exact absurd (hm h') (by rw [h]; exact zero_ne_one)
   · exact absurd (ha h') (by rw [h]; decide)
 
-/-- **The algorithmic Ogg exponent is positive exactly at bad reduction.** -/
+/-- *The algorithmic Ogg exponent is positive exactly at bad reduction.* -/
 @[simp]
 theorem algorithmicOggExponent_pos_iff (W : WeierstrassCurve K) [W.IsElliptic] :
     0 < W.algorithmicOggExponent R ↔ ¬ (W.minimal R).HasGoodReduction R := by
   rw [Nat.pos_iff_ne_zero, ne_eq, algorithmicOggExponent_eq_zero_iff]
 
-/-- **The algorithmic Ogg exponent is `1` exactly at multiplicative reduction.** -/
+/-- *The algorithmic Ogg exponent is $`1` exactly at multiplicative reduction.* -/
 @[simp]
 theorem algorithmicOggExponent_eq_one_iff (W : WeierstrassCurve K) [W.IsElliptic] :
     W.algorithmicOggExponent R = 1 ↔ (W.minimal R).HasMultiplicativeReduction R := by
@@ -301,7 +315,7 @@ theorem algorithmicOggExponent_eq_one_iff (W : WeierstrassCurve K) [W.IsElliptic
   · exact h'
   · exact absurd (ha h') (by rw [h]; decide)
 
-/-- **The algorithmic Ogg exponent is at least `2` exactly at additive reduction.** -/
+/-- *The algorithmic Ogg exponent is at least $`2` exactly at additive reduction.* -/
 @[simp]
 theorem two_le_algorithmicOggExponent_iff (W : WeierstrassCurve K) [W.IsElliptic] :
     2 ≤ W.algorithmicOggExponent R ↔ (W.minimal R).HasAdditiveReduction R := by
@@ -314,7 +328,7 @@ theorem two_le_algorithmicOggExponent_iff (W : WeierstrassCurve K) [W.IsElliptic
   · exact absurd h (by rw [hm h']; decide)
   · exact h'
 
-/-- **The algorithmic Ogg exponent is at most the valuation of the minimal discriminant**, since
+/-- *The algorithmic Ogg exponent is at most the valuation of the minimal discriminant*, since
 every reduction symbol has at least one component. -/
 theorem algorithmicOggExponent_le_localMinimalDiscriminantValuation (W : WeierstrassCurve K)
     [W.IsElliptic] : W.algorithmicOggExponent R ≤ W.localMinimalDiscriminantValuation R := by

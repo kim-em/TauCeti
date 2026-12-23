@@ -8,51 +8,66 @@ module
 public import Mathlib.AlgebraicGeometry.EllipticCurve.Projective.Point
 public import TauCeti.AlgebraicGeometry.EllipticCurve.Affine.Point.VariableChange
 public import TauCeti.AlgebraicGeometry.EllipticCurve.Projective.VariableChange
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The group law on point representatives of a projective Weierstrass curve
 
-For a Weierstrass curve `W'` over a commutative ring, Mathlib's addition
-`WeierstrassCurve.Projective.add` of two point representatives `P` and `Q` is the doubling formula
-`dblXYZ P` if `P` and `Q` are equivalent, and the addition formula `addXYZ P Q` otherwise. Mathlib
-shows that over a field it induces a commutative group law on the nonsingular point classes. This
-file states laws of that group for point representatives, where they hold up to equivalence.
+For a Weierstrass curve $`W'` over a commutative ring, Mathlib's addition
+{name}`WeierstrassCurve.Projective.add` of two point representatives $`P` and $`Q` is the doubling
+formula $`\operatorname{dblXYZ}(P)` if $`P` and $`Q` are equivalent, and the addition formula
+$`\operatorname{addXYZ}(P, Q)` otherwise. Mathlib shows that over a field it induces a commutative
+group law on the nonsingular point classes. This file states laws of that group for point
+representatives, where they hold up to equivalence.
 
-Commutativity holds over any commutative ring and for all point representatives: `add P Q` and
-`add Q P` are equivalent, because each coordinate of `addXYZ` changes sign when `P` and `Q` are
+Commutativity holds over any commutative ring and for all point representatives:
+$`\operatorname{add}(P, Q)` and $`\operatorname{add}(Q, P)` are equivalent, because each coordinate
+of {name (full := WeierstrassCurve.Projective.addXYZ)}`addXYZ` changes sign when $`P` and $`Q` are
 swapped. Associativity and the inverse law are those of Mathlib's group, for nonsingular point
 representatives over a field. Over a field, the group law also commutes with a change of variables
-`C`: the homogeneous coordinate map `P ↦ C.toMatrix *ᵥ P` from `C • W` to `W` carries `add P Q`,
-for nonsingular point representatives `P` and `Q` of `C • W`, to a representative of
-`add (C.toMatrix *ᵥ P) (C.toMatrix *ᵥ Q)`. This is read off the affine point groups, where the
-change of variables is the group isomorphism `WeierstrassCurve.Affine.Point.addEquivVariableChange`.
-Transported through the projective-affine comparison, that isomorphism is a group isomorphism of
-projective points given by the matrix `C.toMatrix` on homogeneous coordinates.
+$`C`: the homogeneous coordinate map $`P \mapsto \operatorname{toMatrix}(C) \cdot P` (multiplication
+by the matrix {name}`WeierstrassCurve.VariableChange.toMatrix` of $`C`) from $`C \cdot W` to $`W`
+carries $`\operatorname{add}(P, Q)`, for nonsingular point representatives $`P` and $`Q` of
+$`C \cdot W`, to a representative of
+$`\operatorname{add}(\operatorname{toMatrix}(C) \cdot P, \operatorname{toMatrix}(C) \cdot Q)`. This
+is read off the affine point groups, where the change of variables is the group isomorphism
+{name}`WeierstrassCurve.Affine.Point.addEquivVariableChange`. Transported through the
+projective-affine comparison, that isomorphism is a group isomorphism of projective points given by
+the matrix {name}`WeierstrassCurve.VariableChange.toMatrix` of $`C` on homogeneous coordinates.
 
 ## Main results
 
-* `WeierstrassCurve.Projective.addXYZ_swap`: swapping the two point representatives changes the
-  sign of the addition formula, `addXYZ P Q = -addXYZ Q P`.
-* `WeierstrassCurve.Projective.add_comm_equiv`: the sums `add P Q` and `add Q P` of two point
-  representatives are equivalent.
-* `WeierstrassCurve.Projective.add_assoc_equiv`: over a field, the sums `add (add P Q) T` and
-  `add P (add Q T)` of three nonsingular point representatives are equivalent.
-* `WeierstrassCurve.Projective.add_neg_equiv`: over a field, the sum `add P (neg P)` of a
-  nonsingular point representative and its negation is equivalent to `![0, 1, 0]`.
-* `WeierstrassCurve.Projective.Point.toAffine_eq_toAffine_iff`: over a field, two nonsingular point
-  representatives have the same affine point exactly when they are equivalent.
-* `WeierstrassCurve.Projective.Point.toAffineAddEquiv_toProjective`: over a field, the
-  projective-affine comparison inverts `WeierstrassCurve.Affine.Point.toProjective`.
-* `WeierstrassCurve.Projective.Point.toAffine_toMatrix_mulVec`: over a field, the affine point of
-  `C.toMatrix *ᵥ P` is the image of the affine point of `P` under the change of variables `C`.
-* `WeierstrassCurve.Projective.toMatrix_mulVec_add_equiv`: over a field, for nonsingular point
-  representatives `P` and `Q` of `C • W`, the image of `add P Q` under `C.toMatrix` is equivalent
-  to the sum `add (C.toMatrix *ᵥ P) (C.toMatrix *ᵥ Q)` on `W`.
-* `WeierstrassCurve.Projective.Point.addEquivVariableChange`: over a field, the change of
-  variables `C` as a group isomorphism from the projective points of `C • W` to those of `W`,
-  given on homogeneous coordinates by `C.toMatrix` (`Point.addEquivVariableChange_mk`).
-* `WeierstrassCurve.Projective.Point.toAffineAddEquiv_addEquivVariableChange`: it corresponds to
-  the change of variables on affine points.
+* {forward}`WeierstrassCurve.Projective.addXYZ_swap`: swapping the two point representatives changes
+  the sign of the addition formula, $`\operatorname{addXYZ}(P, Q) = -\operatorname{addXYZ}(Q, P)`.
+* {forward}`WeierstrassCurve.Projective.add_comm_equiv`: the sums $`\operatorname{add}(P, Q)` and
+  $`\operatorname{add}(Q, P)` of two point representatives are equivalent.
+* {forward}`WeierstrassCurve.Projective.add_assoc_equiv`: over a field, the sums
+  $`\operatorname{add}(\operatorname{add}(P, Q), T)` and
+  $`\operatorname{add}(P, \operatorname{add}(Q, T))` of three nonsingular point representatives are
+  equivalent.
+* {forward}`WeierstrassCurve.Projective.add_neg_equiv`: over a field, the sum
+  $`\operatorname{add}(P, \operatorname{neg}(P))` of a nonsingular point representative and its
+  negation is equivalent to {lean}`![0, 1, 0]`.
+* {forward}`WeierstrassCurve.Projective.Point.toAffine_eq_toAffine_iff`: over a field, two
+  nonsingular point representatives have the same affine point exactly when they are equivalent.
+* {forward}`WeierstrassCurve.Projective.Point.toAffineAddEquiv_toProjective`: over a field, the
+  projective-affine comparison inverts {name}`WeierstrassCurve.Affine.Point.toProjective`.
+* {forward}`WeierstrassCurve.Projective.Point.toAffine_toMatrix_mulVec`: over a field, the affine
+  point of $`\operatorname{toMatrix}(C) \cdot P` is the image of the affine point of $`P` under the
+  change of variables $`C`.
+* {forward}`WeierstrassCurve.Projective.toMatrix_mulVec_add_equiv`: over a field, for nonsingular
+  point representatives $`P` and $`Q` of $`C \cdot W`, the image of $`\operatorname{add}(P, Q)`
+  under {name}`WeierstrassCurve.VariableChange.toMatrix` of $`C` is equivalent to the sum
+  $`\operatorname{add}(\operatorname{toMatrix}(C) \cdot P, \operatorname{toMatrix}(C) \cdot Q)` on
+  $`W`.
+* {forward}`WeierstrassCurve.Projective.Point.addEquivVariableChange`: over a field, the change of
+  variables $`C` as a group isomorphism from the projective points of $`C \cdot W` to those of $`W`,
+  given on homogeneous coordinates by {name}`WeierstrassCurve.VariableChange.toMatrix` of $`C`
+  ({forward (full := WeierstrassCurve.Projective.Point.addEquivVariableChange_mk)}`Point.addEquivVariableChange_mk`).
+* {forward}`WeierstrassCurve.Projective.Point.toAffineAddEquiv_addEquivVariableChange`: it
+  corresponds to the change of variables on affine points.
 -/
 
 public section
@@ -61,37 +76,38 @@ namespace WeierstrassCurve.Projective
 
 variable {R : Type*} [CommRing R] {W' : Projective R}
 
-/-- Swapping the two point representatives changes the sign of the `X`-coordinate `addX` of the
-addition formula. -/
+/-- Swapping the two point representatives changes the sign of the $`X`-coordinate {name}`addX` of
+the addition formula. -/
 theorem addX_swap (P Q : Fin 3 → R) : W'.addX P Q = -W'.addX Q P := by
   rw [addX, addX]
   ring1
 
-/-- Swapping the two point representatives changes the sign of the `Z`-coordinate `addZ` of the
-addition formula. -/
+/-- Swapping the two point representatives changes the sign of the $`Z`-coordinate {name}`addZ` of
+the addition formula. -/
 theorem addZ_swap (P Q : Fin 3 → R) : W'.addZ P Q = -W'.addZ Q P := by
   rw [addZ, addZ]
   ring1
 
-/-- Swapping the two point representatives changes the sign of the negated `Y`-coordinate
-`negAddY` of the addition formula. -/
+/-- Swapping the two point representatives changes the sign of the negated $`Y`-coordinate
+{name}`negAddY` of the addition formula. -/
 theorem negAddY_swap (P Q : Fin 3 → R) : W'.negAddY P Q = -W'.negAddY Q P := by
   rw [negAddY, negAddY]
   ring1
 
-/-- Swapping the two point representatives changes the sign of the `Y`-coordinate `addY` of the
-addition formula. -/
+/-- Swapping the two point representatives changes the sign of the $`Y`-coordinate {name}`addY` of
+the addition formula. -/
 theorem addY_swap (P Q : Fin 3 → R) : W'.addY P Q = -W'.addY Q P := by
   rw [addY, addY, negY_eq, negY_eq, addX_swap P Q, negAddY_swap P Q, addZ_swap P Q]
   ring1
 
-/-- Swapping the two point representatives changes the sign of the addition formula `addXYZ`. -/
+/-- Swapping the two point representatives changes the sign of the addition formula {name}`addXYZ`.
+-/
 theorem addXYZ_swap (P Q : Fin 3 → R) : W'.addXYZ P Q = -W'.addXYZ Q P := by
   rw [addXYZ, addXYZ, addX_swap P Q, addY_swap P Q, addZ_swap P Q, Matrix.neg_cons,
     Matrix.neg_cons, Matrix.neg_cons, Matrix.neg_empty]
 
-/-- The sums `W'.add P Q` and `W'.add Q P` of two point representatives on a Weierstrass curve
-over a commutative ring are equivalent. -/
+/-- The sums {lean}`W'.add P Q` and {lean}`W'.add Q P` of two point representatives on a Weierstrass
+curve over a commutative ring are equivalent. -/
 theorem add_comm_equiv (P Q : Fin 3 → R) : W'.add P Q ≈ W'.add Q P := by
   by_cases h : P ≈ Q
   · -- both sums are equivalent to `add Q Q`
@@ -105,8 +121,8 @@ section Field
 
 variable {F : Type*} [Field F] {W : Projective F} {P Q T : Fin 3 → F}
 
-/-- Over a field, the sums `W.add (W.add P Q) T` and `W.add P (W.add Q T)` of three nonsingular
-point representatives are equivalent. -/
+/-- Over a field, the sums {lean}`W.add (W.add P Q) T` and {lean}`W.add P (W.add Q T)` of three
+nonsingular point representatives are equivalent. -/
 theorem add_assoc_equiv (hP : W.Nonsingular P) (hQ : W.Nonsingular Q) (hT : W.Nonsingular T) :
     W.add (W.add P Q) T ≈ W.add P (W.add Q T) :=
   Quotient.exact <| by
@@ -114,8 +130,8 @@ theorem add_assoc_equiv (hP : W.Nonsingular P) (hQ : W.Nonsingular Q) (hT : W.No
       (add_assoc (⟨(nonsingularLift_iff P).mpr hP⟩ : W.Point) ⟨(nonsingularLift_iff Q).mpr hQ⟩
         ⟨(nonsingularLift_iff T).mpr hT⟩)
 
-/-- Over a field, the sum `W.add P (W.neg P)` of a nonsingular point representative and its
-negation is equivalent to the representative `![0, 1, 0]` of the point at infinity. -/
+/-- Over a field, the sum {lean}`W.add P (W.neg P)` of a nonsingular point representative and its
+negation is equivalent to the representative {lean}`![0, 1, 0]` of the point at infinity. -/
 theorem add_neg_equiv (hP : W.Nonsingular P) : W.add P (W.neg P) ≈ ![0, 1, 0] :=
   Quotient.exact <| by
     simpa only [Point.add_point, addMap_eq, Point.neg_point, negMap_eq, Point.zero_point] using
@@ -132,8 +148,8 @@ theorem Point.toAffine_eq_toAffine_iff (hP : W.Nonsingular P) (hQ : W.Nonsingula
   rwa [Point.toAffineAddEquiv_apply, Point.toAffineAddEquiv_apply, Point.toAffineLift_eq,
     Point.toAffineLift_eq]
 
-/-- A representative of the sum `add P Q` of two nonsingular representatives represents the sum
-of their points. -/
+/-- A representative of the sum $`\operatorname{add}(P, Q)` of two nonsingular representatives
+represents the sum of their points. -/
 theorem Point.exists_mk_eq_mk_add_mk {P Q R : Fin 3 → F} (hP : W.Nonsingular P)
     (hQ : W.Nonsingular Q) (hR : R ≈ W.add P Q) :
     ∃ h : W.Nonsingular R, Point.mk ((nonsingularLift_iff R).mpr h) =
@@ -142,8 +158,8 @@ theorem Point.exists_mk_eq_mk_add_mk {P Q R : Fin 3 → F} (hP : W.Nonsingular P
   rw [Point.ext_iff, Point.add_point, addMap_eq]
   exact Quotient.sound hR
 
-/-- Over a field, the projective-affine comparison `Point.toAffineAddEquiv` sends the projective
-point `P.toProjective` of an affine point `P` back to `P`. -/
+/-- Over a field, the projective-affine comparison {name}`Point.toAffineAddEquiv` sends the
+projective point {lean}`P.toProjective` of an affine point {lean}`P` back to {lean}`P`. -/
 -- Cancel before the general toAffineAddEquiv_apply simp rule unfolds the equivalence.
 @[simp 1100]
 theorem Point.toAffineAddEquiv_toProjective [DecidableEq F] (P : W.toAffine.Point) :
@@ -158,9 +174,10 @@ variable {F : Type*} [Field F] {W : WeierstrassCurve F} (C : VariableChange F) {
 
 open Matrix
 
-/-- Over a field, the affine point of the image `C.toMatrix *ᵥ P` on `W` of a point representative
-`P` of `C • W` is the image of the affine point of `P` under the change of variables
-`(x, y) ↦ (u²x + r, u³y + u²sx + t)`. Both sides are `0` when `P` is singular. -/
+/-- Over a field, the affine point of the image {lean}`C.toMatrix *ᵥ P` on {lean}`W` of a point
+representative {lean}`P` of $`C \cdot W` is the image of the affine point of {lean}`P` under the
+change of variables $`(x, y) \mapsto (u^2x + r, u^3y + u^2sx + t)`. Both sides are $`0` when
+{lean}`P` is singular. -/
 @[simp]
 theorem Point.toAffine_toMatrix_mulVec (P : Fin 3 → F) :
     Point.toAffine W.toProjective (C.toMatrix *ᵥ P) =
@@ -179,10 +196,11 @@ theorem Point.toAffine_toMatrix_mulVec (P : Fin 3 → F) :
       Point.toAffine_of_singular (mt (nonsingular_variableChange W C P).mpr hP),
       Affine.Point.equivVariableChange_zero]
 
-/-- **The group law commutes with a change of variables.** Over a field, let `P` and `Q` be
-nonsingular point representatives of `C • W`. The image under `C.toMatrix` of their sum
-`add P Q` on `C • W` is equivalent to the sum `add (C.toMatrix *ᵥ P) (C.toMatrix *ᵥ Q)` of their
-images on `W`. -/
+/-- *The group law commutes with a change of variables.* Over a field, let {lean}`P` and {lean}`Q`
+be nonsingular point representatives of $`C \cdot W`. The image under {lean}`C.toMatrix` of their
+sum $`\operatorname{add}(P, Q)` on $`C \cdot W` is equivalent to the sum
+$`\operatorname{add}(\operatorname{toMatrix}(C) \cdot P, \operatorname{toMatrix}(C) \cdot Q)` of
+their images on {lean}`W`. -/
 theorem toMatrix_mulVec_add_equiv (hP : (C • W).toProjective.Nonsingular P)
     (hQ : (C • W).toProjective.Nonsingular Q) :
     C.toMatrix *ᵥ (C • W).toProjective.add P Q ≈
@@ -199,17 +217,17 @@ theorem toMatrix_mulVec_add_equiv (hP : (C • W).toProjective.Nonsingular P)
 
 variable (W) in
 open Classical in
-/-- Over a field, the change of variables `C` as a group isomorphism from the projective points
-of `C • W` to those of `W`. On homogeneous coordinates it is
-`[X : Y : Z] ↦ [u²X + rZ : u²sX + u³Y + tZ : Z]`, the matrix `C.toMatrix`
-(`Point.addEquivVariableChange_mk`). -/
+/-- Over a field, the change of variables {lean}`C` as a group isomorphism from the projective
+points of $`C \cdot W` to those of {lean}`W`. On homogeneous coordinates it is
+$`[X : Y : Z] \mapsto [u^2X + rZ : u^2sX + u^3Y + tZ : Z]`, the matrix {lean}`C.toMatrix`
+({forward}`Point.addEquivVariableChange_mk`). -/
 noncomputable def Point.addEquivVariableChange :
     (C • W).toProjective.Point ≃+ W.toProjective.Point :=
   (Point.toAffineAddEquiv _).trans
     ((Affine.Point.addEquivVariableChange W C).trans (Point.toAffineAddEquiv _).symm)
 
-/-- The change of variables `C` sends the point with homogeneous coordinates `P` to the point
-with homogeneous coordinates `C.toMatrix *ᵥ P`. -/
+/-- The change of variables {lean}`C` sends the point with homogeneous coordinates {lean}`P` to the
+point with homogeneous coordinates {lean}`C.toMatrix *ᵥ P`. -/
 @[simp]
 theorem Point.addEquivVariableChange_mk (hP : (C • W).toProjective.NonsingularLift ⟦P⟧) :
     Point.addEquivVariableChange W C (Point.mk hP) = Point.mk ((nonsingularLift_iff _).mpr
@@ -221,8 +239,8 @@ theorem Point.addEquivVariableChange_mk (hP : (C • W).toProjective.Nonsingular
     Point.toAffineLift_eq, Point.toAffineLift_eq, Point.toAffine_toMatrix_mulVec,
     Affine.Point.coe_addEquivVariableChange]
 
-/-- The inverse of the change of variables `C` sends the point with homogeneous coordinates `P`
-to the point with homogeneous coordinates `C⁻¹.toMatrix *ᵥ P`. -/
+/-- The inverse of the change of variables {lean}`C` sends the point with homogeneous coordinates
+{lean}`P` to the point with homogeneous coordinates {lean}`C⁻¹.toMatrix *ᵥ P`. -/
 @[simp]
 theorem Point.addEquivVariableChange_symm_mk (hP : W.toProjective.NonsingularLift ⟦P⟧) :
     (Point.addEquivVariableChange W C).symm (Point.mk hP) = Point.mk ((nonsingularLift_iff _).mpr
@@ -232,8 +250,8 @@ theorem Point.addEquivVariableChange_symm_mk (hP : W.toProjective.NonsingularLif
   rw [AddEquiv.symm_apply_eq, Point.addEquivVariableChange_mk, Point.ext_iff]
   simp only [mulVec_mulVec, VariableChange.toMatrix_mul_toMatrix_inv, one_mulVec]
 
-/-- The change of variables `C` on projective points corresponds to the change of variables on
-affine points under the projective-affine comparison `Point.toAffineAddEquiv`. -/
+/-- The change of variables {lean}`C` on projective points corresponds to the change of variables on
+affine points under the projective-affine comparison {name}`Point.toAffineAddEquiv`. -/
 theorem Point.toAffineAddEquiv_addEquivVariableChange [DecidableEq F]
     (P : (C • W).toProjective.Point) :
     Point.toAffineAddEquiv _ (Point.addEquivVariableChange W C P) =

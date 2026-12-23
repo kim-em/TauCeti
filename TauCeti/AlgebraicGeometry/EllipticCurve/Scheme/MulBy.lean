@@ -23,81 +23,95 @@ import TauCeti.AlgebraicGeometry.Morphisms.Flat.Dominant
 import TauCeti.AlgebraicGeometry.Morphisms.Syntomic.Smooth
 import TauCeti.AlgebraicGeometry.ResidueField
 import TauCeti.CategoryTheory.Monoidal.Cartesian.Over
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Multiplication by an integer on the projective Weierstrass model
 
-Let `W` be an elliptic Weierstrass curve over a commutative ring `R` and `E = projModel W` its
-projective model, a commutative group scheme over `Spec R` (`WeierstrassCurve.grpObjProjModel`).
-This file studies the morphism `[n] : E ⟶ E` of schemes underlying multiplication by an integer
-`n`, which is multiplication by `n` on the elliptic curve `toEllipticCurveGeom W` read on `E`
-(`WeierstrassCurve.projModelMulBy_eq`).
+Let $`W` be an elliptic Weierstrass curve over a commutative ring $`R` and
+$`E = \operatorname{projModel}(W)` its projective model, a commutative group scheme over
+$`\operatorname{Spec} R` ({name}`WeierstrassCurve.grpObjProjModel`). This file studies the morphism
+$`[n] : E \longrightarrow E` of schemes underlying multiplication by an integer $`n`, which is
+multiplication by $`n` on the elliptic curve $`\operatorname{toEllipticCurveGeom}(W)` read on $`E`
+({forward}`WeierstrassCurve.projModelMulBy_eq`).
 
-A point of `W` with coordinates in a field `L` over `R` is a point of `E` with values in `L`, and
-`[n]` sends the point of `P` to the point of `n • P`. Over a field, applied to the generic point of
-`W`, whose coordinates are the affine coordinates in the function field, this computes the action
-of `[n]` on the generic point of the scheme `E`: the equation-level pullback of rational functions
-along `[n]` (`TauCeti.Isogeny.mulByIntIsogenyOfNeZero`, given by the division polynomials)
-describes where `[n]` sends the generic point. Hence for `n ≠ 0` the morphism `[n]`
-is dominant, and its pullback of rational functions `[n]^* : K(E) ⟶ K(E)`
-(`AlgebraicGeometry.Scheme.Hom.functionFieldMap`) is the equation-level pullback, read through the
-identification `projModelFunctionFieldEquiv` of `K(E)` with `W.toAffine.FunctionField`. This
-identifies the extension of function fields induced by the scheme `[n]` with the one whose degree
-`n²` is computed from the equations (`TauCeti.Isogeny.degree_mulByIntIsogenyOfNeZero`), so
-`[K(E) : [n]^* K(E)] = n²`. Over a field `[n]` is also flat, being a dominant morphism to a curve
-smooth over the field. For a finite flat dominant morphism of integral schemes the rank at every
-point is the degree of the function-field extension
-(`AlgebraicGeometry.Scheme.Hom.finrank_eq_finrank_fieldRange_functionFieldMap`), so together with
-the finiteness of `[n]` these compute the rank of `[n]` over a field as `n²`: the fibre of `[n]`
-over every point is the spectrum of an algebra of dimension `n²` over its residue field.
+A point of $`W` with coordinates in a field $`L` over $`R` is a point of $`E` with values in $`L`,
+and $`[n]` sends the point of $`P` to the point of $`n \cdot P`. Over a field, applied to the
+generic point of $`W`, whose coordinates are the affine coordinates in the function field, this
+computes the action of $`[n]` on the generic point of the scheme $`E`: the equation-level pullback
+of rational functions along $`[n]` ({name}`TauCeti.Isogeny.mulByIntIsogenyOfNeZero`, given by the
+division polynomials) describes where $`[n]` sends the generic point. Hence for $`n \ne 0` the
+morphism $`[n]` is dominant, and its pullback of rational functions
+$`[n]^* : K(E) \longrightarrow K(E)` ({name}`AlgebraicGeometry.Scheme.Hom.functionFieldMap`) is the
+equation-level pullback, read through the identification
+{name (full := WeierstrassCurve.projModelFunctionFieldEquiv)}`projModelFunctionFieldEquiv` of
+$`K(E)` with the function field {name}`WeierstrassCurve.Affine.FunctionField` of the affine model
+{name}`WeierstrassCurve.toAffine` of $`W`. This identifies the extension of function fields induced
+by the scheme $`[n]` with the one whose degree $`n^2` is computed from the equations
+({name}`TauCeti.Isogeny.degree_mulByIntIsogenyOfNeZero`), so $`[K(E) : [n]^* K(E)] = n^2`. Over a
+field $`[n]` is also flat, being a dominant morphism to a curve smooth over the field. For a finite
+flat dominant morphism of integral schemes the rank at every point is the degree of the
+function-field extension
+({name}`AlgebraicGeometry.Scheme.Hom.finrank_eq_finrank_fieldRange_functionFieldMap`), so together
+with the finiteness of $`[n]` these compute the rank of $`[n]` over a field as $`n^2`: the fibre of
+$`[n]` over every point is the spectrum of an algebra of dimension $`n^2` over its residue field.
 
 ## Main definitions
 
-* `WeierstrassCurve.projModelMulBy W n`: the morphism `[n] : projModel W ⟶ projModel W`.
-* `WeierstrassCurve.mulByFunctionFieldPullback W n`: over a field, for `n ≠ 0`, the pullback
-  `[n]^* : K(E) →+* K(E)` of rational functions along `[n]`.
+* {forward}`WeierstrassCurve.projModelMulBy` applied to $`W` and $`n`: the morphism
+  $`[n] : \operatorname{projModel}(W) \longrightarrow \operatorname{projModel}(W)`.
+* {forward}`WeierstrassCurve.mulByFunctionFieldPullback` applied to $`W` and $`n`: over a field, for
+  $`n \ne 0`, the pullback $`[n]^* : K(E) \to K(E)` (a ring homomorphism) of rational functions
+  along $`[n]`.
 
 ## Main results
 
-* `WeierstrassCurve.projModelMulBy_eq`, `WeierstrassCurve.projModelMulBy_one`, and
-  `WeierstrassCurve.projModelMulBy_mul`: `[n]` is multiplication by `n` on `toEllipticCurveGeom W`,
-  satisfies `[1] = 𝟙 _` and `[m * n] = [n] ≫ [m]`.
-* `WeierstrassCurve.projModelMulBy_comp_of_isPullback`,
-  `WeierstrassCurve.comp_projModelMulBy_of_isPullback`, and
-  `WeierstrassCurve.projModelMulBy_projModelBaseChange`: `[n]` commutes with pointed base changes
-  from and to the projective model, and with base change of projective Weierstrass models.
-* `WeierstrassCurve.isFinite_projModelMulBy`: for `n ≠ 0`, `[n]` is finite.
-* `WeierstrassCurve.comp_projModelMulBy_eq_homMk_zpow_left`: for a section `P` of the projective
-  model, `nP` is the `n`-th power of `P` bundled as a morphism of `Over (Spec R)`.
-* `WeierstrassCurve.comp_projModelMulBy_add`, `WeierstrassCurve.comp_projModelMulBy_two` and
-  `WeierstrassCurve.comp_projModelMulBy_add_one_eq_projModelZero_iff`: for a morphism `P` to the
-  projective model, `(m + n)P` is `mP + nP` through the addition morphism and `2P` is `P + P`;
-  for a section `P`, `(n + 1)P = 0` exactly when `nP = -P`.
-* `WeierstrassCurve.projModelPointsEquiv_symm_projModelBaseChange_projModelMulBy`: `[n]` sends the
-  point with values in a field `L` of a point `P` of `W` over `L` to that of `n • P`;
-  `WeierstrassCurve.projModelPoint_projModelMulBy_of_zsmul_some` and
-  `WeierstrassCurve.projModelPoint_projModelMulBy_of_zsmul_eq_zero` state this on the point with
-  homogeneous coordinates `[x : y : 1]`, according as `n • (x, y)` is affine or zero.
-* `WeierstrassCurve.projModelAffinePoint_projModelMulBy_two_eq_projModelZero_iff`: over a
-  commutative ring, the point `[x : y : 1]` is killed by `2` if and only if `ψ₂(x, y) = 0`.
-* `WeierstrassCurve.projModelAffinePoint_projModelMulBy_ne_projModelZero_iff` and
-  `WeierstrassCurve.isUnit_evalEval_ψ_iff`: over a commutative ring, the `n`-th multiple of the
-  point `[x : y : 1]` misses the zero section over a point `s` of the base exactly when `ψₙ(x, y)`
-  does not lie in `s`, and over every point exactly when `ψₙ(x, y)` is a unit.
-* `WeierstrassCurve.isDominant_projModelMulBy`: over a field, for `n ≠ 0`, `[n]` is dominant.
-* `WeierstrassCurve.projModelFunctionFieldEquiv_mulByFunctionFieldPullback`: over a field, for
-  `n ≠ 0`, the pullback of rational functions along `[n]` is the equation-level pullback
-  `(TauCeti.Isogeny.mulByIntIsogenyOfNeZero W hn).fieldPullback`.
-* `WeierstrassCurve.flat_projModelMulBy`: over a field, for `n ≠ 0`, `[n]` is flat.
-* `WeierstrassCurve.finrank_fieldRange_mulByFunctionFieldPullback`: over a field, for `n ≠ 0`,
-  `[K(E) : [n]^* K(E)] = n²`.
-* `WeierstrassCurve.finrank_projModelMulBy`: over a field, for `n ≠ 0`, `[n]` has rank `n²` at
-  every point.
+* {forward}`WeierstrassCurve.projModelMulBy_eq`, {forward}`WeierstrassCurve.projModelMulBy_one`, and
+  {forward}`WeierstrassCurve.projModelMulBy_mul`: $`[n]` is multiplication by $`n` on
+  $`\operatorname{toEllipticCurveGeom}(W)`, satisfies $`[1] = \mathbb{1}` and
+  $`[m \cdot n] = [n] \gg [m]`.
+* {forward}`WeierstrassCurve.projModelMulBy_comp_of_isPullback`,
+  {forward}`WeierstrassCurve.comp_projModelMulBy_of_isPullback`, and
+  {forward}`WeierstrassCurve.projModelMulBy_projModelBaseChange`: $`[n]` commutes with pointed base
+  changes from and to the projective model, and with base change of projective Weierstrass models.
+* {forward}`WeierstrassCurve.isFinite_projModelMulBy`: for $`n \ne 0`, $`[n]` is finite.
+* {forward}`WeierstrassCurve.comp_projModelMulBy_eq_homMk_zpow_left`: for a section $`P` of the
+  projective model, $`nP` is the $`n`-th power of $`P` bundled as a morphism of
+  {name}`CategoryTheory.Over` $`(\operatorname{Spec} R)`.
+* {forward}`WeierstrassCurve.comp_projModelMulBy_add`,
+  {forward}`WeierstrassCurve.comp_projModelMulBy_two` and
+  {forward}`WeierstrassCurve.comp_projModelMulBy_add_one_eq_projModelZero_iff`: for a morphism $`P`
+  to the projective model, $`(m + n)P` is $`mP + nP` through the addition morphism and $`2P` is
+  $`P + P`; for a section $`P`, $`(n + 1)P = 0` exactly when $`nP = -P`.
+* {forward}`WeierstrassCurve.projModelPointsEquiv_symm_projModelBaseChange_projModelMulBy`: $`[n]`
+  sends the point with values in a field $`L` of a point $`P` of $`W` over $`L` to that of
+  $`n \cdot P`; {forward}`WeierstrassCurve.projModelPoint_projModelMulBy_of_zsmul_some` and
+  {forward}`WeierstrassCurve.projModelPoint_projModelMulBy_of_zsmul_eq_zero` state this on the point
+  with homogeneous coordinates $`[x : y : 1]`, according as $`n \cdot (x, y)` is affine or zero.
+* {forward}`WeierstrassCurve.projModelAffinePoint_projModelMulBy_two_eq_projModelZero_iff`: over a
+  commutative ring, the point $`[x : y : 1]` is killed by $`2` if and only if $`\psi_2(x, y) = 0`.
+* {forward}`WeierstrassCurve.projModelAffinePoint_projModelMulBy_ne_projModelZero_iff` and
+  {forward}`WeierstrassCurve.isUnit_evalEval_ψ_iff`: over a commutative ring, the $`n`-th multiple
+  of the point $`[x : y : 1]` misses the zero section over a point $`s` of the base exactly when
+  $`\psi_n(x, y)` does not lie in $`s`, and over every point exactly when $`\psi_n(x, y)` is a unit.
+* {forward}`WeierstrassCurve.isDominant_projModelMulBy`: over a field, for $`n \ne 0`, $`[n]` is
+  dominant.
+* {forward}`WeierstrassCurve.projModelFunctionFieldEquiv_mulByFunctionFieldPullback`: over a field,
+  for $`n \ne 0`, the pullback of rational functions along $`[n]` is the equation-level pullback the
+  {name}`TauCeti.Isogeny.fieldPullback` of {name}`TauCeti.Isogeny.mulByIntIsogenyOfNeZero` applied
+  to $`W` and a proof $`hn` of $`n \ne 0`.
+* {forward}`WeierstrassCurve.flat_projModelMulBy`: over a field, for $`n \ne 0`, $`[n]` is flat.
+* {forward}`WeierstrassCurve.finrank_fieldRange_mulByFunctionFieldPullback`: over a field, for
+  $`n \ne 0`, $`[K(E) : [n]^* K(E)] = n^2`.
+* {forward}`WeierstrassCurve.finrank_projModelMulBy`: over a field, for $`n \ne 0`, $`[n]` has rank
+  $`n^2` at every point.
 
 ## References
 
-* N. M. Katz and B. Mazur, *Arithmetic Moduli of Elliptic Curves*, 2.3.1.
-* [J. H. Silverman, *The Arithmetic of Elliptic Curves*][silverman2009], III.4.2 and III.6.4.
+* N. M. Katz and B. Mazur, _Arithmetic Moduli of Elliptic Curves_, 2.3.1.
+* {cite "silverman2009"}[J. H. Silverman, _The Arithmetic of Elliptic Curves_], III.4.2 and III.6.4.
 -/
 
 public section
@@ -112,29 +126,31 @@ section CommRing
 
 variable {R : Type u} [CommRing R] (W : WeierstrassCurve R) [W.IsElliptic]
 
-/-- **Multiplication by an integer on the projective Weierstrass model**: the morphism of schemes
-`[n] : projModel W ⟶ projModel W` underlying the `n`-th power of the identity of the commutative
-group scheme `projModel W` over `Spec R` (`grpObjProjModel`). It sends every point `x` of the
-projective model to `x ^ n` (`comp_projModelMulBy`), and it is multiplication by `n` on the
-elliptic curve `toEllipticCurveGeom W` (`projModelMulBy_eq`). -/
+/-- *Multiplication by an integer on the projective Weierstrass model*: the morphism of schemes
+{lean}`[n] : projModel W ⟶ projModel W` underlying the {lean}`n`-th power of the identity of the
+commutative group scheme {lean}`projModel W` over $`\operatorname{Spec} R`
+({name}`grpObjProjModel`). It sends every point $`x` of the projective model to $`x^n`
+({forward}`comp_projModelMulBy`), and it is multiplication by {lean}`n` on the elliptic curve
+{lean}`toEllipticCurveGeom W` ({forward}`projModelMulBy_eq`). -/
 noncomputable def projModelMulBy (n : ℤ) : W.projModel ⟶ W.projModel :=
   (𝟙 (Over.mk W.projModelOver) ^ n).left
 
-/-- Multiplication by `n` sends a point `x` of the projective model, with values in any `Z` over
-`Spec R`, to `x ^ n`. -/
+/-- Multiplication by {lean}`n` sends a point {lean}`x` of the projective model, with values in any
+{lean}`Z` over $`\operatorname{Spec} R`, to $`x^n`. -/
 @[reassoc (attr := simp)]
 theorem comp_projModelMulBy {Z : Over (Spec (.of R))} (x : Z ⟶ Over.mk W.projModelOver)
     (n : ℤ) : x.left ≫ W.projModelMulBy n = (x ^ n).left :=
   x.left_comp_zpow_left n
 
-/-- Multiplication by `n` lies over `Spec R`. -/
+/-- Multiplication by {lean}`n` lies over $`\operatorname{Spec} R`. -/
 @[reassoc (attr := simp)]
 theorem projModelMulBy_projModelOver (n : ℤ) :
     W.projModelMulBy n ≫ W.projModelOver = W.projModelOver :=
   Over.w (𝟙 (Over.mk W.projModelOver) ^ n)
 
-/-- **Multiplication by `n` on the projective model is multiplication by `n` on the elliptic
-curve `toEllipticCurveGeom W`**, read on the projective model through `toEllipticCurveGeomIso`. -/
+/-- *Multiplication by {lean}`n` on the projective model is multiplication by {lean}`n` on the
+elliptic curve {lean}`toEllipticCurveGeom W`*, read on the projective model through
+{name}`toEllipticCurveGeomIso`. -/
 theorem projModelMulBy_eq (n : ℤ) :
     W.projModelMulBy n = (toEllipticCurveGeomIso W).inv ≫
       ((toEllipticCurveGeom W).mulBy n).left ≫ (toEllipticCurveGeomIso W).hom := by
@@ -147,23 +163,25 @@ theorem projModelMulBy_eq (n : ℤ) :
   rw [← toEllipticCurveGeomOverIso_hom_left, ← Over.comp_left, h, Over.comp_left,
     toEllipticCurveGeomOverIso_hom_left, Iso.inv_hom_id_assoc, projModelMulBy]
 
-/-- Multiplication by `1` on the projective model is the identity. -/
+/-- Multiplication by $`1` on the projective model is the identity. -/
 @[simp]
 theorem projModelMulBy_one : W.projModelMulBy 1 = 𝟙 W.projModel := by
   simp [projModelMulBy]
 
-/-- Multiplication by a product `m * n` on the projective model is multiplication by `n` followed
-by multiplication by `m`. -/
+/-- Multiplication by a product $`m \cdot n` on the projective model is multiplication by {lean}`n`
+followed by multiplication by {lean}`m`. -/
 @[reassoc]
 theorem projModelMulBy_mul (m n : ℤ) :
     W.projModelMulBy (m * n) = W.projModelMulBy n ≫ W.projModelMulBy m := by
   simp only [projModelMulBy_eq, EllipticCurveGeom.mulBy_mul, Over.comp_left, Category.assoc,
     Iso.hom_inv_id_assoc]
 
-/-- **Multiplication by `n` commutes with a pointed base change from the projective model.** Let
-`a : projModel W ⟶ E` be a morphism to an elliptic curve `E` over a scheme `S`, forming a pullback
-square over a morphism `b : Spec R ⟶ S` and carrying the zero section to the zero section. Then `a`
-carries multiplication by `n` on the projective model to multiplication by `n` on `E`. -/
+/-- *Multiplication by {lean}`n` commutes with a pointed base change from the projective model.* Let
+$`a : \operatorname{projModel}(W) \longrightarrow E` be a morphism to an elliptic curve {lean}`E`
+over a scheme {lean}`S`, forming a pullback square over a morphism
+$`b : \operatorname{Spec} R \longrightarrow S` and carrying the zero section to the zero section.
+Then {lean}`a` carries multiplication by {lean}`n` on the projective model to multiplication by
+{lean}`n` on {lean}`E`. -/
 @[reassoc]
 theorem projModelMulBy_comp_of_isPullback {S : Scheme.{u}} {E : EllipticCurveGeom S}
     {a : W.projModel ⟶ E.carrier} {b : Spec (.of R) ⟶ S}
@@ -178,10 +196,12 @@ theorem projModelMulBy_comp_of_isPullback {S : Scheme.{u}} {E : EllipticCurveGeo
   simp only [Category.assoc] at this
   rw [projModelMulBy_eq, Category.assoc, Category.assoc, this, Iso.inv_hom_id_assoc]
 
-/-- **Multiplication by `n` commutes with a pointed base change to the projective model.** Let
-`g : E ⟶ projModel W` be a morphism from an elliptic curve `E` over a scheme `S`, forming a pullback
-square over a morphism `f : S ⟶ Spec R` and carrying the zero section to the zero section. Then `g`
-carries multiplication by `n` on `E` to multiplication by `n` on the projective model. -/
+/-- *Multiplication by {lean}`n` commutes with a pointed base change to the projective model.* Let
+$`g : E \longrightarrow \operatorname{projModel}(W)` be a morphism from an elliptic curve {lean}`E`
+over a scheme {lean}`S`, forming a pullback square over a morphism
+$`f : S \longrightarrow \operatorname{Spec} R` and carrying the zero section to the zero section.
+Then {lean}`g` carries multiplication by {lean}`n` on {lean}`E` to multiplication by {lean}`n` on
+the projective model. -/
 @[reassoc]
 theorem comp_projModelMulBy_of_isPullback {S : Scheme.{u}} {E : EllipticCurveGeom S}
     {g : E.carrier ⟶ W.projModel} {f : S ⟶ Spec (.of R)}
@@ -197,7 +217,7 @@ theorem comp_projModelMulBy_of_isPullback {S : Scheme.{u}} {E : EllipticCurveGeo
   rw [projModelMulBy_eq]
   simpa using (this =≫ (toEllipticCurveGeomIso W).hom).symm
 
-/-- Multiplication by `n` commutes with the base change morphism of projective Weierstrass
+/-- Multiplication by {lean}`n` commutes with the base change morphism of projective Weierstrass
 models. -/
 @[reassoc (attr := simp)]
 theorem projModelMulBy_projModelBaseChange {R' : Type u} [CommRing R'] (f : R →+* R') (n : ℤ) :
@@ -214,8 +234,8 @@ theorem projModelMulBy_projModelBaseChange {R' : Type u} [CommRing R'] (f : R �
   rw [(W.map f).projModelMulBy_eq, Category.assoc, Category.assoc, ← h, Iso.inv_hom_id_assoc]
 
 /-- Multiplication by a nonzero integer on the projective Weierstrass model is finite, being
-multiplication by `n` on the elliptic curve `toEllipticCurveGeom W`
-(`TauCeti.AlgebraicGeometry.EllipticCurveGeom.isFinite_mulBy_left`). -/
+multiplication by {lean}`n` on the elliptic curve {lean}`toEllipticCurveGeom W`
+({name}`TauCeti.AlgebraicGeometry.EllipticCurveGeom.isFinite_mulBy_left`). -/
 instance isFinite_projModelMulBy (n : ℤ) [NeZero n] : IsFinite (W.projModelMulBy n) := by
   have := (toEllipticCurveGeom W).isFinite_mulBy_left (NeZero.ne n)
   rw [projModelMulBy_eq]
@@ -223,9 +243,9 @@ instance isFinite_projModelMulBy (n : ℤ) [NeZero n] : IsFinite (W.projModelMul
 
 variable {X : Scheme.{u}} {P : X ⟶ W.projModel}
 
-/-- **Multiplication by a sum.** For a morphism `P` to the projective model (for instance a
-section), the `(m + n)`-th multiple of `P` is the sum of its `m`-th and `n`-th multiples, computed
-by the addition morphism. -/
+/-- *Multiplication by a sum.* For a morphism {lean}`P` to the projective model (for instance a
+section), the $`(m + n)`-th multiple of {lean}`P` is the sum of its {lean}`m`-th and {lean}`n`-th
+multiples, computed by the addition morphism. -/
 theorem comp_projModelMulBy_add (m n : ℤ) :
     P ≫ W.projModelMulBy (m + n) =
       pullback.lift (P ≫ W.projModelMulBy m) (P ≫ W.projModelMulBy n) (by simp) ≫
@@ -240,8 +260,8 @@ theorem comp_projModelMulBy_add (m n : ℤ) :
   congr 1
   ext <;> simp
 
-/-- **Doubling.** For a morphism `P` to the projective model (for instance a section), `2P` is the
-addition morphism at the pair `(P, P)`. -/
+/-- *Doubling.* For a morphism {lean}`P` to the projective model (for instance a section), $`2P` is
+the addition morphism at the pair $`(P, P)`. -/
 theorem comp_projModelMulBy_two :
     P ≫ W.projModelMulBy 2 = pullback.lift P P rfl ≫ W.additionMorphism := by
   rw [show (2 : ℤ) = 1 + 1 by norm_num, comp_projModelMulBy_add]
@@ -254,9 +274,9 @@ section Sections
 variable {R : Type u} [CommRing R] {W : WeierstrassCurve R} [W.IsElliptic]
   {P : Spec (.of R) ⟶ W.projModel}
 
-/-- **Multiplication by `n` on a section.** A section `P` of the projective model, bundled as a
-morphism of `Over (Spec R)` from the terminal object, has `n`-th multiple the `n`-th power of that
-morphism. -/
+/-- *Multiplication by {lean}`n` on a section.* A section {lean}`P` of the projective model, bundled
+as a morphism of {forward_lean}`Over (Spec R)` from the terminal object, has {lean}`n`-th multiple
+the {lean}`n`-th power of that morphism. -/
 theorem comp_projModelMulBy_eq_homMk_zpow_left (hP : P ≫ W.projModelOver = 𝟙 _) (n : ℤ) :
     P ≫ W.projModelMulBy n = ((Over.homMk P (by simpa using hP) :
       𝟙_ (Over (Spec (.of R))) ⟶ Over.mk W.projModelOver) ^ n).left := by
@@ -264,7 +284,7 @@ theorem comp_projModelMulBy_eq_homMk_zpow_left (hP : P ≫ W.projModelOver = �
   -- the underlying morphism of `Over.homMk P _` is `P` by definition
   rfl
 
-/-- For a section `P` of the projective model, `(n + 1)P = 0` exactly when `nP = -P`. -/
+/-- For a section {lean}`P` of the projective model, $`(n + 1)P = 0` exactly when $`nP = -P`. -/
 theorem comp_projModelMulBy_add_one_eq_projModelZero_iff (hP : P ≫ W.projModelOver = 𝟙 _)
     (n : ℤ) :
     P ≫ W.projModelMulBy (n + 1) = W.projModelZero ↔
@@ -310,11 +330,12 @@ private theorem baseChangePointsHom_left (x : 𝟙_ (Over (Spec (.of L))) ⟶
     (W.baseChangePointsHom g x).left = x.left ≫ W.projModelBaseChange g :=
   rfl
 
-/-- **Multiplication by `n` on points with values in a field.** Let `g : R →+* L` be a ring
-homomorphism to a field. A point `P` of `W` over `L` gives the point
-`(projModelPointsEquiv (W.map g)).symm P` of the projective model of `W.map g` over `Spec L`, hence,
-through the base change morphism `projModelBaseChange`, a point of `projModel W` with values in
-`L`. Multiplication by `n` sends the point of `P` to the point of `n • P`. -/
+/-- *Multiplication by {lean}`n` on points with values in a field.* Let {lean}`g : R →+* L` be a
+ring homomorphism to a field. A point {lean}`P` of {lean}`W` over {lean}`L` gives the point
+{lean}`(projModelPointsEquiv (W.map g)).symm P` of the projective model of {lean}`W.map g` over
+$`\operatorname{Spec} L`, hence, through the base change morphism {name}`projModelBaseChange`, a
+point of {lean}`projModel W` with values in {lean}`L`. Multiplication by {lean}`n` sends the point
+of {lean}`P` to the point of $`n \cdot P`. -/
 theorem projModelPointsEquiv_symm_projModelBaseChange_projModelMulBy [DecidableEq L]
     (P : (W.map g).toAffine.Point) (n : ℤ) :
     ((W.map g).projModelPointsEquiv.symm P).val ≫ W.projModelBaseChange g ≫ W.projModelMulBy n =
@@ -326,9 +347,9 @@ theorem projModelPointsEquiv_symm_projModelBaseChange_projModelMulBy [DecidableE
     projModelPointsMulEquiv_symm_apply_left, toAdd_ofAdd, toAdd_ofAdd] at h
   simpa using h.symm
 
-/-- The point with values in a field `L` of an affine point `(x, y)` of `W` over `L`, through the
-base change morphism `projModelBaseChange`, is the point with homogeneous coordinates
-`[x : y : 1]` along `g`. -/
+/-- The point with values in a field {lean}`L` of an affine point $`(x, y)` of {lean}`W` over
+{lean}`L`, through the base change morphism {name}`projModelBaseChange`, is the point with
+homogeneous coordinates $`[x : y : 1]` along {lean}`g`. -/
 theorem projModelPointsEquiv_symm_some_projModelBaseChange {x y : L}
     (h : (W.map g).toAffine.Nonsingular x y) :
     ((W.map g).projModelPointsEquiv.symm (.some x y h)).val ≫ W.projModelBaseChange g =
@@ -350,9 +371,9 @@ theorem projModelPointsEquiv_symm_some_projModelBaseChange {x y : L}
   exact (projModelPoint_projModelBaseChange _ _ hi).trans
     (projModelPoint_eq_projModelPoint_iff.mpr ⟨RingHom.id_comp g, 1, by simp⟩)
 
-/-- If multiplication by `n` sends the affine point `(x, y)` of `W` over a field `L` to `(x', y')`,
-then `[n]` sends the point with homogeneous coordinates `[x : y : 1]` along `g` to the one with
-homogeneous coordinates `[x' : y' : 1]`. -/
+/-- If multiplication by {lean}`n` sends the affine point $`(x, y)` of {lean}`W` over a field
+{lean}`L` to $`(x', y')`, then $`[n]` sends the point with homogeneous coordinates $`[x : y : 1]`
+along {lean}`g` to the one with homogeneous coordinates $`[x' : y' : 1]`. -/
 theorem projModelPoint_projModelMulBy_of_zsmul_some [DecidableEq L] {x y x' y' : L}
     {h : (W.map g).toAffine.Nonsingular x y} {h' : (W.map g).toAffine.Nonsingular x' y'} {n : ℤ}
     (hn : n • Affine.Point.some x y h = .some x' y' h') :
@@ -366,9 +387,9 @@ theorem projModelPoint_projModelMulBy_of_zsmul_some [DecidableEq L] {x y x' y' :
     ← projModelPointsEquiv_symm_some_projModelBaseChange W g h', Category.assoc,
     projModelPointsEquiv_symm_projModelBaseChange_projModelMulBy, hn]
 
-/-- If multiplication by `n` kills the affine point `(x, y)` of `W` over a field `L`, then `[n]`
-sends the point with homogeneous coordinates `[x : y : 1]` along `g` to the zero section, along
-`g`. -/
+/-- If multiplication by {lean}`n` kills the affine point $`(x, y)` of {lean}`W` over a field
+{lean}`L`, then $`[n]` sends the point with homogeneous coordinates $`[x : y : 1]` along {lean}`g`
+to the zero section, along {lean}`g`. -/
 theorem projModelPoint_projModelMulBy_of_zsmul_eq_zero [DecidableEq L] {x y : L}
     {h : (W.map g).toAffine.Nonsingular x y} {n : ℤ} (hn : n • Affine.Point.some x y h = 0) :
     W.projModelPoint g (P := ![x, y, 1]) ((Projective.equation_some _ _).mpr h.1) (i := 2)
@@ -389,10 +410,10 @@ section Multiples
 variable {R : Type u} [CommRing R] {W : WeierstrassCurve R} [W.IsElliptic] {x y : R}
   (h : W.toAffine.Equation x y)
 
-/-- **Doubling an affine point on the projective model.** Let `(x, y)` and `(x', y')` be solutions
-of the affine Weierstrass equation over a commutative ring `R`, with `ψ₂(x, y)` a unit. Then
-`2[x : y : 1] = [x' : y' : 1]` in the projective model over `Spec R` if and only if
-`dblXYZ [x : y : 1] = ψ₂(x, y)³ • [x' : y' : 1]`. -/
+/-- *Doubling an affine point on the projective model.* Let $`(x, y)` and $`(x', y')` be solutions
+of the affine Weierstrass equation over a commutative ring {lean}`R`, with $`\psi_2(x, y)` a unit.
+Then $`2[x : y : 1] = [x' : y' : 1]` in the projective model over $`\operatorname{Spec} R` if and
+only if $`\operatorname{dblXYZ}[x : y : 1] = \psi_2(x, y)^3 \cdot [x' : y' : 1]`. -/
 theorem projModelAffinePoint_projModelMulBy_two_eq_iff {x' y' : R}
     (hψ₂ : IsUnit (W.ψ₂.evalEval x y)) (h' : W.toAffine.Equation x' y') :
     W.projModelAffinePoint h ≫ W.projModelMulBy 2 = W.projModelAffinePoint h' ↔
@@ -417,10 +438,11 @@ theorem projModelAffinePoint_projModelMulBy_two_eq_iff {x' y' : R}
     simpa [hdz, Units.smul_def] using (congrFun hu 2).symm
   exact hu.trans (by ext i; simp [Units.smul_def, hu2])
 
-/-- **Points killed by `2`.** Let `W` be an elliptic Weierstrass curve over a commutative ring `R`
-and `(x, y)` a solution of its affine equation over `R`. The point `[x : y : 1]` of the projective
-model with values in `R` is killed by multiplication by `2`, as a morphism `Spec R ⟶ projModel W`,
-if and only if `ψ₂(x, y) = 2y + a₁x + a₃ = 0`. -/
+/-- *Points killed by $`2`.* Let {lean}`W` be an elliptic Weierstrass curve over a commutative ring
+{lean}`R` and $`(x, y)` a solution of its affine equation over {lean}`R`. The point $`[x : y : 1]`
+of the projective model with values in {lean}`R` is killed by multiplication by $`2`, as a morphism
+$`\operatorname{Spec} R \longrightarrow \operatorname{projModel}(W)`, if and only if
+$`\psi_2(x, y) = 2y + a_1x + a_3 = 0`. -/
 theorem projModelAffinePoint_projModelMulBy_two_eq_projModelZero_iff :
     W.projModelAffinePoint h ≫ W.projModelMulBy 2 = W.projModelZero ↔
       W.ψ₂.evalEval x y = 0 := by
@@ -431,9 +453,10 @@ theorem projModelAffinePoint_projModelMulBy_two_eq_projModelZero_iff :
   simp only [true_and, Affine.negY, ψ₂, Affine.evalEval_polynomialY]
   exact ⟨fun hy ↦ by linear_combination hy, fun hψ ↦ by linear_combination hψ⟩
 
-/-- **The `n`-th multiple of `[x : y : 1]` over a point of the base.** Over a point `s` of
-`Spec R`, the `n`-th multiple of the point `[x : y : 1]` misses the zero section exactly when the
-value `ψₙ(x, y)` of the `n`-th division polynomial does not lie in `s`. -/
+/-- *The {lean}`n`-th multiple of $`[x : y : 1]` over a point of the base.* Over a point {lean}`s`
+of $`\operatorname{Spec} R`, the {lean}`n`-th multiple of the point $`[x : y : 1]` misses the zero
+section exactly when the value $`\psi_n(x, y)` of the {lean}`n`-th division polynomial does not lie
+in {lean}`s`. -/
 theorem projModelAffinePoint_projModelMulBy_ne_projModelZero_iff (n : ℤ) (s : Spec (.of R)) :
     (W.projModelAffinePoint h ≫ W.projModelMulBy n) s ≠ W.projModelZero s ↔
       (W.ψ n).evalEval x y ∉ s.asIdeal := by
@@ -472,10 +495,11 @@ theorem projModelAffinePoint_projModelMulBy_ne_projModelZero_iff (n : ℤ) (s : 
     exact zsmul_fromAffine_eq_zero_iff_zsmul_eq_zero.mp
       (zsmul_eq_zero_of_evalEval_ψ_eq_zero (W.map g) hns n hψ0)
 
-/-- **The `n`-th multiple of `[x : y : 1]` misses the zero section exactly when `ψₙ(x, y)` is a
-unit.** The `n`-th multiple of the point `[x : y : 1]` of the projective model over `Spec R`
-meets the zero section over no point of `Spec R` exactly when the value `ψₙ(x, y)` of the `n`-th
-division polynomial is a unit of `R`. -/
+/-- *The {lean}`n`-th multiple of $`[x : y : 1]` misses the zero section exactly when
+$`\psi_n(x, y)` is a unit.* The {lean}`n`-th multiple of the point $`[x : y : 1]` of the projective
+model over $`\operatorname{Spec} R` meets the zero section over no point of $`\operatorname{Spec} R`
+exactly when the value $`\psi_n(x, y)` of the {lean}`n`-th division polynomial is a unit of
+{lean}`R`. -/
 theorem isUnit_evalEval_ψ_iff (n : ℤ) :
     IsUnit ((W.ψ n).evalEval x y) ↔
       ∀ s, (W.projModelAffinePoint h ≫ W.projModelMulBy n) s ≠ W.projModelZero s := by
@@ -535,26 +559,28 @@ instance isDominant_projModelMulBy (n : ℤ) [NeZero n] : IsDominant (W.projMode
   (W.projModelMulBy n).isDominant_of_SpecMap_fromSpecStalk _
     (W.SpecMap_comp_fromSpecStalk_genericPoint (NeZero.ne n))
 
-/-- **The pullback of rational functions along multiplication by `n`.** Over a field, for
-`n ≠ 0`, the pullback `[n]^* : K(E) →+* K(E)` of rational functions along the dominant morphism
-`[n]` of the projective Weierstrass model `E` (`AlgebraicGeometry.Scheme.Hom.functionFieldMap`).
-Through `projModelFunctionFieldEquiv` it is the equation-level pullback
-(`projModelFunctionFieldEquiv_mulByFunctionFieldPullback`). -/
+/-- *The pullback of rational functions along multiplication by {lean}`n`.* Over a field, for
+$`n \ne 0`, the pullback $`[n]^* : K(E) \to K(E)` (a ring homomorphism) of rational functions along
+the dominant morphism $`[n]` of the projective Weierstrass model $`E`
+({name}`AlgebraicGeometry.Scheme.Hom.functionFieldMap`). Through {name}`projModelFunctionFieldEquiv`
+it is the equation-level pullback
+({forward}`projModelFunctionFieldEquiv_mulByFunctionFieldPullback`). -/
 noncomputable def mulByFunctionFieldPullback (n : ℤ) [NeZero n] :
     W.projModel.functionField →+* W.projModel.functionField :=
   (W.projModelMulBy n).functionFieldMap.hom
 
-/-- The defining formula of `mulByFunctionFieldPullback`. -/
+/-- The defining formula of {name}`mulByFunctionFieldPullback`. -/
 theorem mulByFunctionFieldPullback_def (n : ℤ) [NeZero n] :
     W.mulByFunctionFieldPullback n = (W.projModelMulBy n).functionFieldMap.hom :=
   (rfl)
 
-/-- **The pullback of rational functions along `[n]` is the equation-level one.** Over a field,
-for `n ≠ 0`, the pullback `[n]^* : K(E) →+* K(E)` of rational functions along multiplication by `n`
-on the projective Weierstrass model `E`, read through the identification
-`projModelFunctionFieldEquiv` of `K(E)` with the function field of the affine equation, is the
-pullback of rational functions along the equation-level multiplication by `n`,
-`(TauCeti.Isogeny.mulByIntIsogenyOfNeZero W hn).fieldPullback`. -/
+/-- *The pullback of rational functions along $`[n]` is the equation-level one.* Over a field, for
+$`n \ne 0`, the pullback $`[n]^* : K(E) \to K(E)` (a ring homomorphism) of rational functions along
+multiplication by {lean}`n` on the projective Weierstrass model $`E`, read through the
+identification {name}`projModelFunctionFieldEquiv` of $`K(E)` with the function field of the affine
+equation, is the pullback of rational functions along the equation-level multiplication by
+{lean}`n`, the {name}`TauCeti.Isogeny.fieldPullback` of
+{name}`TauCeti.Isogeny.mulByIntIsogenyOfNeZero` applied to $`W` and a proof $`hn` of $`n \ne 0`. -/
 @[simp]
 theorem projModelFunctionFieldEquiv_mulByFunctionFieldPullback (n : ℤ) [NeZero n]
     (f : W.projModel.functionField) :
@@ -570,11 +596,11 @@ flat, as is every dominant morphism to a curve smooth over a field. -/
 instance flat_projModelMulBy (n : ℤ) [NeZero n] : Flat (W.projModelMulBy n) :=
   (W.projModelMulBy n).flat_of_isDominant_of_smooth W.projModelOver
 
-/-- **The degree of the function-field extension of `[n]` is `n²`.** Over a field, for `n ≠ 0`,
-the function field `K(E)` of the projective Weierstrass model `E` has degree `n²` over its
-image `[n]^* K(E)` under the pullback of rational functions along multiplication by `n`. Through
-`projModelFunctionFieldEquiv`, this is the degree of the equation-level multiplication by `n`
-(`TauCeti.Isogeny.degree_mulByIntIsogenyOfNeZero`). -/
+/-- *The degree of the function-field extension of $`[n]` is $`n^2`.* Over a field, for $`n \ne 0`,
+the function field $`K(E)` of the projective Weierstrass model $`E` has degree $`n^2` over its image
+$`[n]^* K(E)` under the pullback of rational functions along multiplication by {lean}`n`. Through
+{name}`projModelFunctionFieldEquiv`, this is the degree of the equation-level multiplication by
+{lean}`n` ({name}`TauCeti.Isogeny.degree_mulByIntIsogenyOfNeZero`). -/
 @[simp]
 theorem finrank_fieldRange_mulByFunctionFieldPullback (n : ℤ) [NeZero n] :
     Module.finrank (W.mulByFunctionFieldPullback n).fieldRange W.projModel.functionField =
@@ -592,11 +618,12 @@ theorem finrank_fieldRange_mulByFunctionFieldPullback (n : ℤ) [NeZero n] :
   ext x
   simp [φ, ← projModelFunctionFieldEquiv_mulByFunctionFieldPullback, Subfield.algebraMap_ofSubfield]
 
-/-- **Multiplication by `n` has rank `n²`** (Katz–Mazur 2.3.1). Over a field, for `n ≠ 0`, the
-finite flat morphism `[n]` of the projective Weierstrass model has rank `n²` at every point `y`:
-the fibre of `[n]` over `y` is the spectrum of an algebra of dimension `n²` over the residue field
-of `y`. The rank of a finite flat dominant morphism of integral schemes is the degree of its
-function-field extension, here `n²` (`finrank_fieldRange_mulByFunctionFieldPullback`). -/
+/-- *Multiplication by {lean}`n` has rank $`n^2`* (Katz–Mazur 2.3.1). Over a field, for $`n \ne 0`,
+the finite flat morphism $`[n]` of the projective Weierstrass model has rank $`n^2` at every point
+{lean}`y`: the fibre of $`[n]` over {lean}`y` is the spectrum of an algebra of dimension $`n^2` over
+the residue field of {lean}`y`. The rank of a finite flat dominant morphism of integral schemes is
+the degree of its function-field extension, here $`n^2`
+({name}`finrank_fieldRange_mulByFunctionFieldPullback`). -/
 @[simp]
 theorem finrank_projModelMulBy (n : ℤ) [NeZero n] (y : W.projModel) :
     (W.projModelMulBy n).finrank y = n.natAbs ^ 2 := by

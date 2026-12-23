@@ -7,89 +7,120 @@ module
 
 public import TauCeti.AlgebraicGeometry.EllipticCurve.Scheme.Points
 import TauCeti.AlgebraicGeometry.EllipticCurve.Scheme.FunctionField
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# The zero section of the projective Weierstrass model and the affine chart `D₊(Z)`
+# The zero section of the projective Weierstrass model and the affine chart $`D_+(Z)`
 
-Let `W` be a Weierstrass curve over a commutative ring `R`. The image of the zero section
-`[0 : 1 : 0]` of the projective Weierstrass model `projModel W` is the complement of the standard
-affine chart `D₊(Z)`.
+Let $`W` be a Weierstrass curve over a commutative ring $`R`. The image of the zero section
+$`[0 : 1 : 0]` of the projective Weierstrass model $`\operatorname{projModel}(W)` is the complement
+of the standard affine chart $`D_+(Z)`.
 
-It follows that, under a morphism `f : projModel W ⟶ projModel W'` between the projective models
-of two Weierstrass curves over `R` that carries the zero section to the zero section, the preimage
-of the chart `D₊(Z)` of `W'` is contained in the chart `D₊(Z)` of `W`, and is equal to it when `f`
-is injective on points, for instance an isomorphism. If `f` is injective on points and moreover a
-morphism over `Spec R`, it sends a point with homogeneous coordinates `[X : Y : Z]`, `Z` a unit,
-with values in any commutative ring, to a point with homogeneous coordinates `[X' : Y' : 1]`.
+It follows that, under a morphism
+$`f : \operatorname{projModel}(W) \longrightarrow \operatorname{projModel}(W')` between the
+projective models of two Weierstrass curves over $`R` that carries the zero section to the zero
+section, the preimage of the chart $`D_+(Z)` of $`W'` is contained in the chart $`D_+(Z)` of $`W`,
+and is equal to it when $`f` is injective on points, for instance an isomorphism. If $`f` is
+injective on points and moreover a morphism over $`\operatorname{Spec} R`, it sends a point with
+homogeneous coordinates $`[X : Y : Z]`, $`Z` a unit, with values in any commutative ring, to a point
+with homogeneous coordinates $`[X' : Y' : 1]`.
 
-The zero section has homogeneous coordinates `(0, 1, 0)`, so it misses `D₊(Z)`. Conversely, the
-residue-field point at a point `p` off `D₊(Z)` has homogeneous coordinates `P` with `P₂ = 0`; the
-projective Weierstrass equation then reads `P₀³ = 0`, so `P` is a unit multiple of `(0, 1, 0)` and
-the residue-field point factors through the zero section.
+The zero section has homogeneous coordinates $`(0, 1, 0)`, so it misses $`D_+(Z)`. Conversely, the
+residue-field point at a point $`p` off $`D_+(Z)` has homogeneous coordinates $`P` with $`P_2 = 0`;
+the projective Weierstrass equation then reads $`P_0^3 = 0`, so $`P` is a unit multiple of
+$`(0, 1, 0)` and the residue-field point factors through the zero section.
 
 ## Main results
 
-* `WeierstrassCurve.projModelZero_mem_basicOpen_iff`: the zero section lies on the chart
-  `D₊(Xⱼ)` exactly when `j = 1`.
-* `WeierstrassCurve.mem_range_projModelZero_iff` and `WeierstrassCurve.range_projModelZero`: the
-  image of the zero section is the complement of the chart `D₊(Z)`, so over a nonzero ring the
-  zero section is not surjective (`WeierstrassCurve.exists_notMem_range_projModelZero`).
-* `WeierstrassCurve.isClosedImmersion_projModelZero`: the zero section is a closed immersion.
-* `WeierstrassCurve.basicOpen_coord_one_sup_coord_two_eq_top`: the charts `D₊(Y)` and
-  `D₊(Z)` cover the projective model.
-* `WeierstrassCurve.ne_projModelZero_iff_mem_basicOpen`: a section of the projective model misses
-  the zero section over a point of the base exactly when it lies on the chart `D₊(Z)` there.
-* `WeierstrassCurve.exists_eq_projModelAffinePoint`: a section missing the zero section over every
-  point of the base is the point `[x : y : 1]` of a solution `(x, y)` of the affine equation.
-* `WeierstrassCurve.preimage_basicOpen_coord_two_le`: under a morphism of projective Weierstrass
-  models that carries the zero section to the zero section, the preimage of the chart `D₊(Z)` is
-  contained in the chart `D₊(Z)`.
-* `WeierstrassCurve.preimage_basicOpen_coord_two`: if the morphism is injective on points, the
-  preimage of the chart `D₊(Z)` is the chart `D₊(Z)`.
-* `WeierstrassCurve.exists_projModelPoint_comp_eq_projModelPoint`: if it is moreover a morphism
-  over the base, it sends a point with homogeneous coordinates `P`, `P₂` a unit, to a point with
-  homogeneous coordinates `Q`, `Q₂ = 1`.
+* {forward}`WeierstrassCurve.projModelZero_mem_basicOpen_iff`: the zero section lies on the chart
+  $`D_+(X_j)` exactly when $`j = 1`.
+* {forward}`WeierstrassCurve.mem_range_projModelZero_iff` and
+  {forward}`WeierstrassCurve.range_projModelZero`: the image of the zero section is the complement
+  of the chart $`D_+(Z)`, so over a nonzero ring the zero section is not surjective
+  ({forward}`WeierstrassCurve.exists_notMem_range_projModelZero`).
+* {forward}`WeierstrassCurve.isClosedImmersion_projModelZero`: the zero section is a closed
+  immersion.
+* {forward}`WeierstrassCurve.basicOpen_coord_one_sup_coord_two_eq_top`: the charts $`D_+(Y)` and
+  $`D_+(Z)` cover the projective model.
+* {forward}`WeierstrassCurve.ne_projModelZero_iff_mem_basicOpen`: a section of the projective model
+  misses the zero section over a point of the base exactly when it lies on the chart $`D_+(Z)`
+  there.
+* {forward}`WeierstrassCurve.exists_eq_projModelAffinePoint`: a section missing the zero section
+  over every point of the base is the point $`[x : y : 1]` of a solution $`(x, y)` of the affine
+  equation.
+* {forward}`WeierstrassCurve.preimage_basicOpen_coord_two_le`: under a morphism of projective
+  Weierstrass models that carries the zero section to the zero section, the preimage of the chart
+  $`D_+(Z)` is contained in the chart $`D_+(Z)`.
+* {forward}`WeierstrassCurve.preimage_basicOpen_coord_two`: if the morphism is injective on points,
+  the preimage of the chart $`D_+(Z)` is the chart $`D_+(Z)`.
+* {forward}`WeierstrassCurve.exists_projModelPoint_comp_eq_projModelPoint`: if it is moreover a
+  morphism over the base, it sends a point with homogeneous coordinates $`P`, $`P_2` a unit, to a
+  point with homogeneous coordinates $`Q`, $`Q_2 = 1`.
 
 ## References
 
-* [J. H. Silverman, *The Arithmetic of Elliptic Curves*][silverman2009], III.1.
+* {cite "silverman2009"}[J. H. Silverman, _The Arithmetic of Elliptic Curves_], III.1.
 
 ## Provenance
 
-Adapted from AINTLIB (`github.com/CBirkbeck/AINTLIB`, Apache-2.0) at commit
-`c3415f32a313e19ace43e05479aeaa0d56ca287a`, directory
-`projects/ModularCurves/ModularCurves/EllipticCurve/`. `mem_range_projModelZero_iff` combines
-`mem_range_zero_of_not_mem_zChart` and `not_mem_zChart_of_mem_range_zero` (file
-`ModelVariableChange.lean`), which rest on `specPoint_eq_zero_of_not_inZ` and
-`projModelZero_not_preimage_zChart` (file `WeierstrassModel.lean`); `range_projModelZero`
-corresponds to `sectionAway_projModelZero_eq_zChart` (file `PoleSheafAwayModel.lean`), which states
-that the open complement of the zero section is the chart `D₊(Z)`. The source shows that a point
-with values in a field which does not factor through the chart `D₊(Z)` is the zero section by a
-case analysis on the chart through which it factors, solving the dehomogenised equation there
-(`eq_infPoint_of_not_inZ`), and that the zero section misses `D₊(Z)` by computing the preimage of
-`D₊(Z)` under it. Here both directions are read off the homogeneous coordinates of a point
-(`projModelPoint_mem_basicOpen_iff`), with Mathlib's
-`WeierstrassCurve.Projective.X_eq_zero_of_Z_eq_zero` for the equation;
-`projModelZero_mem_basicOpen_iff` states the first for all three charts.
+Adapted from AINTLIB ([github.com/CBirkbeck/AINTLIB][AINTLIB], Apache-2.0) at commit
+[c3415f32a313e19ace43e05479aeaa0d56ca287a][AINTLIB-c3415f3], directory
+[projects/ModularCurves/ModularCurves/EllipticCurve/](https://github.com/CBirkbeck/AINTLIB/tree/c3415f32a313e19ace43e05479aeaa0d56ca287a/projects/ModularCurves/ModularCurves/EllipticCurve/).
+{forward (full := WeierstrassCurve.mem_range_projModelZero_iff)}`mem_range_projModelZero_iff`
+combines the source's lemma that a point outside $`D_+(Z)` lies in the range of the zero section and
+the source's lemma that a point in the range of the zero section lies outside $`D_+(Z)` (file
+[ModelVariableChange.lean][ModelVariableChange]), which rest on the source's lemma that a field
+point not in $`D_+(Z)` is the zero point and the source's lemma that the zero section misses the
+preimage of $`D_+(Z)` (file [WeierstrassModel.lean][WeierstrassModel]);
+{forward (full := WeierstrassCurve.range_projModelZero)}`range_projModelZero` corresponds to the
+source's lemma on the complement of the zero section (file
+[PoleSheafAwayModel.lean][PoleSheafAwayModel]), which states that the open complement of the zero
+section is the chart $`D_+(Z)`. The source shows that a point with values in a field which does not
+factor through the chart $`D_+(Z)` is the zero section by a case analysis on the chart through which
+it factors, solving the dehomogenised equation there (the source's auxiliary lemma for points
+outside $`D_+(Z)`), and that the zero section misses $`D_+(Z)` by computing the preimage of
+$`D_+(Z)` under it. Here both directions are read off the homogeneous coordinates of a point
+({name (full := WeierstrassCurve.projModelPoint_mem_basicOpen_iff)}`projModelPoint_mem_basicOpen_iff`),
+with Mathlib's {name}`WeierstrassCurve.Projective.X_eq_zero_of_Z_eq_zero` for the equation;
+{forward (full := WeierstrassCurve.projModelZero_mem_basicOpen_iff)}`projModelZero_mem_basicOpen_iff`
+states the first for all three charts.
 
-`preimage_basicOpen_coord_two` corresponds to `pointedIso_preimage_zChart` (file
-`ModelVariableChange.lean`) and, for the complement of a section of a separated morphism, to
-`preimage_sectionAway_eq_of_pointedIso` (file `PoleSheafAwayModel.lean`), both stated there for an
-isomorphism; here the inclusion `preimage_basicOpen_coord_two_le` is stated for every morphism
-carrying the zero section to the zero section, and the equality for the ones that are injective
-on points.
+{forward (full := WeierstrassCurve.preimage_basicOpen_coord_two)}`preimage_basicOpen_coord_two`
+corresponds to the source's lemma on the preimage of $`D_+(Z)` under a pointed isomorphism (file
+[ModelVariableChange.lean][ModelVariableChange]) and, for the complement of a section of a separated
+morphism, to the source's lemma on the preimage of the complement of a section under a pointed
+isomorphism (file [PoleSheafAwayModel.lean][PoleSheafAwayModel]), both stated there for an
+isomorphism; here the inclusion
+{forward (full := WeierstrassCurve.preimage_basicOpen_coord_two_le)}`preimage_basicOpen_coord_two_le`
+is stated for every morphism carrying the zero section to the zero section, and the equality for the
+ones that are injective on points.
 
-`exists_projModelPoint_comp_eq_projModelPoint` corresponds to `ZChart.mem_specPointPointedIso`
-(file `projects/ModularCurves/ModularCurves/ModularCurve/YOneAtlasClassify.lean`): under an
-isomorphism over the base that carries the zero section to the zero section, the image of a point
-with values in a commutative algebra over the base ring that factors through the chart `D₊(Z)`
-factors through the chart `D₊(Z)`. The source deduces this from the square
-`ZChart.PointedIso.spec_map_awayι` (same file), which presents the isomorphism on the chart as
-`Spec` of its action on the sections of the structure sheaf over `D₊(Z)` (`pointedIsoΓ`, file
-`ModelVariableChange.lean`). Here the values of the image point lie on the chart by
-`preimage_basicOpen_coord_two`, for a morphism that is injective on points and a point along any
-ring homomorphism `g : R →+* S`, and the statement is in homogeneous coordinates
-(`exists_eq_projModelPoint_of_forall_mem_basicOpen`).
+{forward (full := WeierstrassCurve.exists_projModelPoint_comp_eq_projModelPoint)}`exists_projModelPoint_comp_eq_projModelPoint`
+corresponds to the source's membership lemma for pointed isomorphisms on the chart $`D_+(Z)` (file
+[projects/ModularCurves/ModularCurves/ModularCurve/YOneAtlasClassify.lean][YOneAtlasClassify]):
+under an isomorphism over the base that carries the zero section to the zero section, the image of a
+point with values in a commutative algebra over the base ring that factors through the chart
+$`D_+(Z)` factors through the chart $`D_+(Z)`. The source deduces this from the square
+[ZChart.PointedIso.spec_map_awayι][YOneAtlasClassify-1419] (same file), which presents the
+isomorphism on the chart as
+$`\operatorname{Spec}` of its action on the sections of the structure sheaf over $`D_+(Z)` (the
+source's action of a pointed isomorphism on sections, file
+[ModelVariableChange.lean][ModelVariableChange]). Here the values of the image point lie on the
+chart by
+{forward (full := WeierstrassCurve.preimage_basicOpen_coord_two)}`preimage_basicOpen_coord_two`, for
+a morphism that is injective on points and a point along any ring homomorphism $`g` from $`R` to
+$`S`, and the statement is in homogeneous coordinates
+({name (full := WeierstrassCurve.exists_eq_projModelPoint_of_forall_mem_basicOpen)}`exists_eq_projModelPoint_of_forall_mem_basicOpen`).
+
+[AINTLIB]: https://github.com/CBirkbeck/AINTLIB
+[AINTLIB-c3415f3]: https://github.com/CBirkbeck/AINTLIB/tree/c3415f32a313e19ace43e05479aeaa0d56ca287a
+[ModelVariableChange]: https://github.com/CBirkbeck/AINTLIB/blob/c3415f32a313e19ace43e05479aeaa0d56ca287a/projects/ModularCurves/ModularCurves/EllipticCurve/ModelVariableChange.lean
+[WeierstrassModel]: https://github.com/CBirkbeck/AINTLIB/blob/c3415f32a313e19ace43e05479aeaa0d56ca287a/projects/ModularCurves/ModularCurves/EllipticCurve/WeierstrassModel.lean
+[PoleSheafAwayModel]: https://github.com/CBirkbeck/AINTLIB/blob/c3415f32a313e19ace43e05479aeaa0d56ca287a/projects/ModularCurves/ModularCurves/EllipticCurve/PoleSheafAwayModel.lean
+[YOneAtlasClassify]: https://github.com/CBirkbeck/AINTLIB/blob/c3415f32a313e19ace43e05479aeaa0d56ca287a/projects/ModularCurves/ModularCurves/ModularCurve/YOneAtlasClassify.lean
+[YOneAtlasClassify-1419]: https://github.com/CBirkbeck/AINTLIB/blob/c3415f32a313e19ace43e05479aeaa0d56ca287a/projects/ModularCurves/ModularCurves/ModularCurve/YOneAtlasClassify.lean#L1419
 -/
 
 public section
@@ -121,8 +152,8 @@ private theorem exists_eq_SpecMap_comp_projModelZero {K : Type u} [Field K]
   rw [W.SpecMap_projModelZero g, projModelPoint_eq_projModelPoint_iff]
   exact ⟨rfl, Units.mk0 _ hPy, funext fun k ↦ by fin_cases k <;> simp [hPx, hPz]⟩
 
-/-- The zero section `[0 : 1 : 0]` of the projective Weierstrass model lies on the standard chart
-`D₊(Xⱼ)` exactly when `j = 1`: it lies on `D₊(Y)` and misses `D₊(X)` and `D₊(Z)`. -/
+/-- The zero section $`[0 : 1 : 0]` of the projective Weierstrass model lies on the standard chart
+$`D_+(X_j)` exactly when $`j = 1`: it lies on $`D_+(Y)` and misses $`D_+(X)` and $`D_+(Z)`. -/
 theorem projModelZero_mem_basicOpen_iff (q : Spec (.of R)) (j : Fin 3) :
     W.projModelZero q ∈ Proj.basicOpen W.toProjective.grading (W.toProjective.coord j) ↔
       j = 1 := by
@@ -130,8 +161,8 @@ theorem projModelZero_mem_basicOpen_iff (q : Spec (.of R)) (j : Fin 3) :
   rw [W.projModelZero_eq_projModelPoint, projModelPoint_mem_basicOpen_iff]
   fin_cases j <;> simp [q.isPrime.one_notMem]
 
-/-- A point of the projective Weierstrass model lies on the zero section `[0 : 1 : 0]` exactly
-when it does not lie on the standard affine chart `D₊(Z)`. -/
+/-- A point of the projective Weierstrass model lies on the zero section $`[0 : 1 : 0]` exactly
+when it does not lie on the standard affine chart $`D_+(Z)`. -/
 theorem mem_range_projModelZero_iff (p : W.projModel) :
     p ∈ Set.range W.projModelZero ↔
       p ∉ Proj.basicOpen W.toProjective.grading (W.toProjective.coord 2) := by
@@ -146,24 +177,24 @@ theorem mem_range_projModelZero_iff (p : W.projModel) :
     refine ⟨Spec.map (CommRingCat.ofHom g) default, ?_⟩
     rw [← Scheme.Hom.comp_apply, ← hg, Scheme.fromSpecResidueField_apply]
 
-/-- The image of the zero section `[0 : 1 : 0]` of the projective Weierstrass model is the
-complement of the standard affine chart `D₊(Z)`. -/
+/-- The image of the zero section $`[0 : 1 : 0]` of the projective Weierstrass model is the
+complement of the standard affine chart $`D_+(Z)`. -/
 @[simp]
 theorem range_projModelZero :
     Set.range W.projModelZero =
       (Proj.basicOpen W.toProjective.grading (W.toProjective.coord 2) : Set W.projModel)ᶜ :=
   Set.ext W.mem_range_projModelZero_iff
 
-/-- Over a nonzero ring the zero section `[0 : 1 : 0]` of the projective Weierstrass model is not
-surjective: it misses the standard affine chart `D₊(Z)`, which is nonempty
-(`WeierstrassCurve.nonempty_basicOpen_coord_two`). -/
+/-- Over a nonzero ring the zero section $`[0 : 1 : 0]` of the projective Weierstrass model is not
+surjective: it misses the standard affine chart $`D_+(Z)`, which is nonempty
+({name}`WeierstrassCurve.nonempty_basicOpen_coord_two`). -/
 theorem exists_notMem_range_projModelZero [Nontrivial R] :
     ∃ x, x ∉ Set.range W.projModelZero := by
   obtain ⟨⟨x, hx⟩⟩ := W.nonempty_basicOpen_coord_two
   exact ⟨x, fun h ↦ (W.mem_range_projModelZero_iff x).mp h hx⟩
 
-/-- The two standard affine opens `D₊(Y)` and `D₊(Z)` cover the projective Weierstrass model:
-the complement of `D₊(Z)` is the zero section, which lies in `D₊(Y)`. -/
+/-- The two standard affine opens $`D_+(Y)` and $`D_+(Z)` cover the projective Weierstrass model:
+the complement of $`D_+(Z)` is the zero section, which lies in $`D_+(Y)`. -/
 theorem basicOpen_coord_one_sup_coord_two_eq_top :
     Proj.basicOpen W.toProjective.grading (W.toProjective.coord 1) ⊔
       Proj.basicOpen W.toProjective.grading (W.toProjective.coord 2) = ⊤ := by
@@ -174,8 +205,8 @@ theorem basicOpen_coord_one_sup_coord_two_eq_top :
   · obtain ⟨q, rfl⟩ := (W.mem_range_projModelZero_iff p).mpr hp
     exact Or.inl ((W.projModelZero_mem_basicOpen_iff q 1).mpr rfl)
 
-/-- Every point of the projective Weierstrass model lies in one of the charts `D₊(Y)` or
-`D₊(Z)`, indexed by `Fin 2` via successor. -/
+/-- Every point of the projective Weierstrass model lies in one of the charts $`D_+(Y)` or
+$`D_+(Z)`, indexed by {lean}`Fin 2` via successor. -/
 theorem exists_mem_range_chartι_succ (p : W.projModel) :
     ∃ i : Fin 2, p ∈ Set.range (W.chartι i.succ) := by
   have hp : p ∈ Proj.basicOpen W.toProjective.grading (W.toProjective.coord 1) ⊔
@@ -197,8 +228,8 @@ instance isClosedImmersion_projModelZero : IsClosedImmersion W.projModelZero := 
   exact IsClosedImmersion.of_comp W.projModelZero W.projModelOver
 
 variable {W} in
-/-- A section `P` of the projective model meets the zero section over a point `s` of `Spec R`
-exactly when it does not lie on the chart `D₊(Z)` over `s`. -/
+/-- A section {lean}`P` of the projective model meets the zero section over a point {lean}`s` of
+$`\operatorname{Spec} R` exactly when it does not lie on the chart $`D_+(Z)` over {lean}`s`. -/
 theorem ne_projModelZero_iff_mem_basicOpen {P : Spec (.of R) ⟶ W.projModel}
     (hP : P ≫ W.projModelOver = 𝟙 _) (s : Spec (.of R)) :
     P s ≠ W.projModelZero s ↔
@@ -216,9 +247,10 @@ theorem ne_projModelZero_iff_mem_basicOpen {P : Spec (.of R) ⟶ W.projModel}
     exact absurd hs (by decide)
 
 variable {W} in
-/-- **A section missing the zero section is a point `[x : y : 1]`.** A section of the projective
-model over `Spec R` which meets the zero section over no point of `Spec R` is the point
-`[x : y : 1]` of a solution `(x, y)` of the affine Weierstrass equation over `R`. -/
+/-- *A section missing the zero section is a point $`[x : y : 1]`.* A section of the projective
+model over $`\operatorname{Spec} R` which meets the zero section over no point of
+$`\operatorname{Spec} R` is the point $`[x : y : 1]` of a solution $`(x, y)` of the affine
+Weierstrass equation over {lean}`R`. -/
 theorem exists_eq_projModelAffinePoint {P : Spec (.of R) ⟶ W.projModel}
     (hP : P ≫ W.projModelOver = 𝟙 _) (hP0 : ∀ s, P s ≠ W.projModelZero s) :
     ∃ (x y : R) (h : W.toAffine.Equation x y), P = W.projModelAffinePoint h := by
@@ -232,9 +264,9 @@ theorem exists_eq_projModelAffinePoint {P : Spec (.of R) ⟶ W.projModel}
 
 variable {W} {W' : WeierstrassCurve R}
 
-/-- Under a morphism `f : projModel W ⟶ projModel W'` of projective Weierstrass models that
-carries the zero section to the zero section, the preimage of the standard affine chart `D₊(Z)` of
-`W'` is contained in the standard affine chart `D₊(Z)` of `W`. -/
+/-- Under a morphism {lean}`f : projModel W ⟶ projModel W'` of projective Weierstrass models that
+carries the zero section to the zero section, the preimage of the standard affine chart $`D_+(Z)` of
+{lean}`W'` is contained in the standard affine chart $`D_+(Z)` of {lean}`W`. -/
 theorem preimage_basicOpen_coord_two_le {f : W.projModel ⟶ W'.projModel}
     (hf : W.projModelZero ≫ f = W'.projModelZero) :
     f ⁻¹ᵁ Proj.basicOpen W'.toProjective.grading (W'.toProjective.coord 2) ≤
@@ -246,10 +278,10 @@ theorem preimage_basicOpen_coord_two_le {f : W.projModel ⟶ W'.projModel}
   rintro ⟨q, rfl⟩
   exact ⟨q, by rw [← hf, Scheme.Hom.comp_apply]⟩
 
-/-- Under a morphism `f : projModel W ⟶ projModel W'` of projective Weierstrass models that
+/-- Under a morphism {lean}`f : projModel W ⟶ projModel W'` of projective Weierstrass models that
 carries the zero section to the zero section and is injective on points, for instance an
-isomorphism, the preimage of the standard affine chart `D₊(Z)` of `W'` is the standard affine
-chart `D₊(Z)` of `W`. -/
+isomorphism, the preimage of the standard affine chart $`D_+(Z)` of {lean}`W'` is the standard
+affine chart $`D_+(Z)` of {lean}`W`. -/
 theorem preimage_basicOpen_coord_two {f : W.projModel ⟶ W'.projModel}
     (hf : W.projModelZero ≫ f = W'.projModelZero) (hinj : Function.Injective f) :
     f ⁻¹ᵁ Proj.basicOpen W'.toProjective.grading (W'.toProjective.coord 2) =
@@ -261,13 +293,14 @@ theorem preimage_basicOpen_coord_two {f : W.projModel ⟶ W'.projModel}
   rintro ⟨q, hq⟩
   exact ⟨q, hinj <| by rwa [← hf, Scheme.Hom.comp_apply] at hq⟩
 
-/-- Let `f : projModel W ⟶ projModel W'` be a morphism of projective Weierstrass models over
-`Spec R` that carries the zero section to the zero section and is injective on points, for
-instance an isomorphism. For a ring homomorphism `g : R →+* S` and a solution `P` of the projective
-Weierstrass equation of `W.map g` whose third coordinate is a unit, `f` sends the point with
-homogeneous coordinates `P` to the point with homogeneous coordinates `Q`, along `g`, for some
-solution `Q` of the projective Weierstrass equation of `W'.map g` whose third coordinate is `1`.
-Such a `Q` is unique (`projModelPoint_eq_projModelPoint_iff_of_apply_eq`). -/
+/-- Let {lean}`f : projModel W ⟶ projModel W'` be a morphism of projective Weierstrass models over
+$`\operatorname{Spec} R` that carries the zero section to the zero section and is injective on
+points, for instance an isomorphism. For a ring homomorphism {lean}`g : R →+* S` and a solution
+{lean}`P` of the projective Weierstrass equation of {lean}`W.map g` whose third coordinate is a
+unit, {lean}`f` sends the point with homogeneous coordinates {lean}`P` to the point with homogeneous
+coordinates $`Q`, along {lean}`g`, for some solution $`Q` of the projective Weierstrass equation of
+{lean}`W'.map g` whose third coordinate is $`1`. Such a $`Q` is unique
+({name}`projModelPoint_eq_projModelPoint_iff_of_apply_eq`). -/
 theorem exists_projModelPoint_comp_eq_projModelPoint {f : W.projModel ⟶ W'.projModel}
     (hf : W.projModelZero ≫ f = W'.projModelZero) (hinj : Function.Injective f)
     (hfo : f ≫ W'.projModelOver = W.projModelOver) {S : Type u} [CommRing S] {g : R →+* S}

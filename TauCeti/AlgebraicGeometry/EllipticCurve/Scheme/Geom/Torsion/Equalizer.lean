@@ -10,43 +10,47 @@ public import Mathlib.AlgebraicGeometry.Morphisms.Separated
 import TauCeti.AlgebraicGeometry.EqualizerCarrier
 import TauCeti.AlgebraicGeometry.EllipticCurve.Scheme.Geom.MulBy.Etale
 import TauCeti.AlgebraicGeometry.GroupScheme.Torsion.Equalizer
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Torsion points of an elliptic curve agree on an open and closed subscheme
 
-Let `E` be an elliptic curve over a scheme `S` and `n` an integer invertible in every residue
-field of `S`. Two points `x y : Z ⟶ E` with values in some `Z` over `S`, both killed by
-multiplication by `n`, agree on an open and closed subscheme of `Z`. The equalizer of `x` and `y`
-is closed in `Z` because `E` is separated over `S` (Mathlib's
-`isClosedImmersion_equalizer_ι_left`). It is open because multiplication by `n` on `E` is étale
-(`EllipticCurveGeom.etale_mulBy_left_of_forall_intCast_ne_zero`), by the statements for group
-schemes with unramified multiplication by `n`
-(`TauCeti.GroupScheme.isOpenImmersion_equalizer_ι_left_of_zpow_eq_one` and
-`TauCeti.GroupScheme.isClopen_range_equalizer_ι_left_of_zpow_eq_one`).
+Let $`E` be an elliptic curve over a scheme $`S` and $`n` an integer invertible in every residue
+field of $`S`. Two points $`x y : Z \longrightarrow E` with values in some $`Z` over $`S`, both
+killed by multiplication by $`n`, agree on an open and closed subscheme of $`Z`. The equalizer of
+$`x` and $`y` is closed in $`Z` because $`E` is separated over $`S` (Mathlib's
+{name (full := AlgebraicGeometry.isClosedImmersion_equalizer_ι_left)}`isClosedImmersion_equalizer_ι_left`).
+It is open because multiplication by $`n` on $`E` is étale
+({name (full := TauCeti.AlgebraicGeometry.EllipticCurveGeom.etale_mulBy_left_of_forall_intCast_ne_zero)}`EllipticCurveGeom.etale_mulBy_left_of_forall_intCast_ne_zero`),
+by the statements for group schemes with unramified multiplication by $`n`
+({name}`TauCeti.GroupScheme.isOpenImmersion_equalizer_ι_left_of_zpow_eq_one` and
+{name}`TauCeti.GroupScheme.isClopen_range_equalizer_ι_left_of_zpow_eq_one`).
 
-Applied to `[d]x` and the zero point, this makes each condition `[d]x = 0` open and closed
-inside the closed locus where `[n]x = 0`. So the locus where a point is killed by `n`, and at no
-point of `Z` by a proper divisor `d` of `n`, is open and closed in the locus where it is killed by
-`n`. This is how the points of exact order `n` in every fibre are cut out of a family of elliptic
-curves with a point, such as the universal Tate normal form, once `n` is inverted. Without the
-invertibility of `n` the equalizer need not be open: over a field of characteristic `p`, the
-zero section of `E[p]` is the equalizer of the inclusion `E[p] ⟶ E` and the zero point, and it
-is not an open immersion, as the local ring of `E[p]` at the origin is not a field.
+Applied to $`[d]x` and the zero point, this makes each condition $`[d]x = 0` open and closed inside
+the closed locus where $`[n]x = 0`. So the locus where a point is killed by $`n`, and at no point of
+$`Z` by a proper divisor $`d` of $`n`, is open and closed in the locus where it is killed by $`n`.
+This is how the points of exact order $`n` in every fibre are cut out of a family of elliptic curves
+with a point, such as the universal Tate normal form, once $`n` is inverted. Without the
+invertibility of $`n` the equalizer need not be open: over a field of characteristic $`p`, the zero
+section of $`E[p]` is the equalizer of the inclusion $`E[p] \longrightarrow E` and the zero point,
+and it is not an open immersion, as the local ring of $`E[p]` at the origin is not a field.
 
 ## Main results
 
-* `TauCeti.AlgebraicGeometry.EllipticCurveGeom.range_equalizer_ι_left_one`: the equalizer of a
-  point and the zero point is the set where the point meets the zero section.
-* `TauCeti.AlgebraicGeometry.EllipticCurveGeom.isOpenImmersion_equalizer_ι_left_of_mulBy_eq_one`:
-  two points killed by `n` agree on an open subscheme.
-* `TauCeti.AlgebraicGeometry.EllipticCurveGeom.isClopen_range_equalizer_ι_left_of_mulBy_eq_one`:
+* {forward}`TauCeti.AlgebraicGeometry.EllipticCurveGeom.range_equalizer_ι_left_one`: the equalizer
+  of a point and the zero point is the set where the point meets the zero section.
+* {forward}`TauCeti.AlgebraicGeometry.EllipticCurveGeom.isOpenImmersion_equalizer_ι_left_of_mulBy_eq_one`:
+  two points killed by $`n` agree on an open subscheme.
+* {forward}`TauCeti.AlgebraicGeometry.EllipticCurveGeom.isClopen_range_equalizer_ι_left_of_mulBy_eq_one`:
   the set where they agree is open and closed.
-* `TauCeti.AlgebraicGeometry.EllipticCurveGeom.isOpenImmersion_equalizer_ι_comp_mulBy_left`: for
-  any point `x`, the locus where `[d]x = 0` is open in the locus where `[n]x = 0`.
+* {forward}`TauCeti.AlgebraicGeometry.EllipticCurveGeom.isOpenImmersion_equalizer_ι_comp_mulBy_left`:
+  for any point $`x`, the locus where $`[d]x = 0` is open in the locus where $`[n]x = 0`.
 
 ## References
 
-* N. M. Katz and B. Mazur, *Arithmetic Moduli of Elliptic Curves*, 2.3.1.
+* N. M. Katz and B. Mazur, _Arithmetic Moduli of Elliptic Curves_, 2.3.1.
 -/
 
 public section
@@ -59,17 +63,18 @@ namespace TauCeti.AlgebraicGeometry.EllipticCurveGeom
 
 variable {S : Scheme.{u}} (E : EllipticCurveGeom S) {n : ℤ} {Z : Over S}
 
-/-- **Where a point meets the zero section.** For a point `x` of `E` with values in `Z`, the image
-of the equalizer of `x` and the zero point is the set of points of `Z` at which `x` meets the zero
-section. -/
+/-- *Where a point meets the zero section.* For a point {lean}`x` of {lean}`E` with values in
+{lean}`Z`, the image of the equalizer of {lean}`x` and the zero point is the set of points of
+{lean}`Z` at which {lean}`x` meets the zero section. -/
 theorem range_equalizer_ι_left_one (x : Z ⟶ Over.mk E.structureMap) :
     Set.range (equalizer.ι x 1).left = {z | x.left z = E.zero (Z.hom z)} := by
   simpa using range_equalizer_ι_left_of_left_eq_hom_comp x 1 η[Over.mk E.structureMap] (by simp)
 
-/-- **Torsion points agree on an open subscheme.** If the integer `n` is invertible in every
-residue field of `S`, two points of `E` with values in `Z` which are killed by multiplication by
-`n` agree on an open subscheme of `Z`: their equalizer is an open immersion into `Z`. It is also
-a closed immersion, as for any two points of the separated scheme `E` over `S`. -/
+/-- *Torsion points agree on an open subscheme.* If the integer {lean}`n` is invertible in every
+residue field of {lean}`S`, two points of {lean}`E` with values in {lean}`Z` which are killed by
+multiplication by {lean}`n` agree on an open subscheme of {lean}`Z`: their equalizer is an open
+immersion into {lean}`Z`. It is also a closed immersion, as for any two points of the separated
+scheme {lean}`E` over {lean}`S`. -/
 theorem isOpenImmersion_equalizer_ι_left_of_mulBy_eq_one
     (hn : ∀ s : S, (n : S.residueField s) ≠ 0) {x y : Z ⟶ Over.mk E.structureMap}
     (hx : x ≫ E.mulBy n = 1) (hy : y ≫ E.mulBy n = 1) :
@@ -79,9 +84,9 @@ theorem isOpenImmersion_equalizer_ι_left_of_mulBy_eq_one
   rw [comp_mulBy] at hx hy
   exact GroupScheme.isOpenImmersion_equalizer_ι_left_of_zpow_eq_one hx hy
 
-/-- **Torsion points agree on an open and closed set.** If the integer `n` is invertible in every
-residue field of `S`, the set of points of `Z` over which two points of `E` with values in `Z`,
-both killed by multiplication by `n`, agree is open and closed. -/
+/-- *Torsion points agree on an open and closed set.* If the integer {lean}`n` is invertible in
+every residue field of {lean}`S`, the set of points of {lean}`Z` over which two points of {lean}`E`
+with values in {lean}`Z`, both killed by multiplication by {lean}`n`, agree is open and closed. -/
 theorem isClopen_range_equalizer_ι_left_of_mulBy_eq_one
     (hn : ∀ s : S, (n : S.residueField s) ≠ 0) {x y : Z ⟶ Over.mk E.structureMap}
     (hx : x ≫ E.mulBy n = 1) (hy : y ≫ E.mulBy n = 1) :
@@ -93,10 +98,10 @@ theorem isClopen_range_equalizer_ι_left_of_mulBy_eq_one
   rw [comp_mulBy] at hx hy
   exact GroupScheme.isClopen_range_equalizer_ι_left_of_zpow_eq_one hx hy
 
-/-- **The killed-by-`d` locus is open in the killed-by-`n` locus.** Let `x` be any point of `E`
-with values in `Z`, and let the integer `n` be invertible in every residue field of `S`. Inside
-the closed subscheme of `Z` on which `[n]x = 0`, the closed subscheme on which moreover
-`[d]x = 0` is open, for every integer `d`. -/
+/-- *The killed-by-{lean}`d` locus is open in the killed-by-{lean}`n` locus.* Let {lean}`x` be any
+point of {lean}`E` with values in {lean}`Z`, and let the integer {lean}`n` be invertible in every
+residue field of {lean}`S`. Inside the closed subscheme of {lean}`Z` on which $`[n]x = 0`, the
+closed subscheme on which moreover $`[d]x = 0` is open, for every integer {lean}`d`. -/
 theorem isOpenImmersion_equalizer_ι_comp_mulBy_left
     (hn : ∀ s : S, (n : S.residueField s) ≠ 0) (x : Z ⟶ Over.mk E.structureMap) (d : ℤ) :
     IsOpenImmersion (equalizer.ι (equalizer.ι (x ≫ E.mulBy n) 1 ≫ x ≫ E.mulBy d) 1).left := by

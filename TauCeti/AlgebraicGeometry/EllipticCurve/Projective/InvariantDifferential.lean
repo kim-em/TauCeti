@@ -8,55 +8,58 @@ module
 public import TauCeti.AlgebraicGeometry.EllipticCurve.Projective.LieGroup
 public import TauCeti.Analysis.Complex.RiemannSurface.Differential.Pullback
 import TauCeti.Geometry.Manifold.MFDeriv.NormedSpace
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The invariant differential of a complex elliptic curve
 
-On the points `E(ℂ)` of a complex elliptic curve, the local parameter `t = -X / Y`
-(`WeierstrassCurve.Projective.Point.localParameter`) is holomorphic wherever `Y ≠ 0`, in particular
-near the origin `O = [0 : 1 : 0]`
-(`WeierstrassCurve.Projective.Point.contMDiffAt_localParameter_zero`, in
-`TauCeti.AlgebraicGeometry.EllipticCurve.Projective.ComplexManifold`). Translating a tangent vector
-at `P` to the origin and applying the differential of `t` there gives the normalized invariant
-differential `ω` of `E(ℂ)`: at `P` it is the differential of `Q ↦ t (Q - P)`. It is invariant
-under translations.
+On the points $`E(\mathbb{C})` of a complex elliptic curve, the local parameter $`t = -X / Y`
+({name}`WeierstrassCurve.Projective.Point.localParameter`) is holomorphic wherever $`Y \ne 0`, in
+particular near the origin $`O = [0 : 1 : 0]`
+({name}`WeierstrassCurve.Projective.Point.contMDiffAt_localParameter_zero`, in
+{module}`TauCeti.AlgebraicGeometry.EllipticCurve.Projective.ComplexManifold`). Translating a tangent
+vector at $`P` to the origin and applying the differential of $`t` there gives the normalized
+invariant differential $`\omega` of $`E(\mathbb{C})`: at $`P` it is the differential of
+$`Q \mapsto t (Q - P)`. It is invariant under translations.
 
-A translation-invariant form is determined by its value at the origin. So the form is
-characterized by translation invariance and its normalization at the origin
-(`WeierstrassCurve.Projective.eq_invariantDifferential_of_pullback_add_right`), and every
+A translation-invariant form is determined by its value at the origin. So the form is characterized
+by translation invariance and its normalization at the origin
+({forward}`WeierstrassCurve.Projective.eq_invariantDifferential_of_pullback_add_right`), and every
 translation-invariant form is a unique scalar multiple of it
-(`WeierstrassCurve.Projective.existsUnique_eq_smul_invariantDifferential`). It is holomorphic
-(`WeierstrassCurve.Projective.holomorphicAt_invariantDifferential`) and vanishes nowhere
-(`WeierstrassCurve.Projective.invariantDifferential_ne_zero`).
-Holomorphy follows by differentiating
-the holomorphic function `t(e.symm v - e.symm u)` in `v` and restricting to `v = u` in each
-chart `e`.
-Its pullback along the exponential map is `dz`
-(`WeierstrassCurve.Projective.pullback_invariantDifferential_exp`, in
-`TauCeti.AlgebraicGeometry.EllipticCurve.Projective.Exponential`). On affine coordinate
-neighbourhoods where `2y + a₁x + a₃ ≠ 0` it is `dx / (2y + a₁x + a₃)`
-(`WeierstrassCurve.Projective.invariantDifferential_eq_inv_smul_mvfderiv`, in
-`TauCeti.Analysis.SpecialFunctions.Elliptic.Exponential`).
+({forward}`WeierstrassCurve.Projective.existsUnique_eq_smul_invariantDifferential`). It is
+holomorphic ({forward}`WeierstrassCurve.Projective.holomorphicAt_invariantDifferential`) and
+vanishes nowhere ({forward}`WeierstrassCurve.Projective.invariantDifferential_ne_zero`). Holomorphy
+follows by differentiating the holomorphic function $`t(e^{-1}(v) - e^{-1}(u))` in $`v` and
+restricting to $`v = u` in each chart $`e`. Its pullback along the exponential map is $`dz`
+({name (scope := "TauCeti.AlgebraicGeometry.EllipticCurve.Projective.Exponential")}`WeierstrassCurve.Projective.pullback_invariantDifferential_exp`,
+in {module -checked}`TauCeti.AlgebraicGeometry.EllipticCurve.Projective.Exponential`). On affine
+coordinate neighbourhoods where $`2y + a_1x + a_3 \ne 0` it is $`dx / (2y + a_1x + a_3)`
+({name (scope := "TauCeti.Analysis.SpecialFunctions.Elliptic.Exponential")}`WeierstrassCurve.Projective.invariantDifferential_eq_inv_smul_mvfderiv`,
+in {module -checked}`TauCeti.Analysis.SpecialFunctions.Elliptic.Exponential`).
 
 ## Main definitions
 
-* `WeierstrassCurve.Projective.invariantDifferential`: the normalized invariant differential of
-  `E(ℂ)`.
+* {forward}`WeierstrassCurve.Projective.invariantDifferential`: the normalized invariant
+  differential of $`E(\mathbb{C})`.
 
 ## Main results
 
-* `WeierstrassCurve.Projective.invariantDifferential_zero`: at the origin the invariant
+* {forward}`WeierstrassCurve.Projective.invariantDifferential_zero`: at the origin the invariant
   differential is the differential of the local parameter.
-* `WeierstrassCurve.Projective.pullback_invariantDifferential_add_right`: translations preserve it.
-* `WeierstrassCurve.Projective.eq_invariantDifferential_of_pullback_add_right` and
-  `WeierstrassCurve.Projective.existsUnique_eq_smul_invariantDifferential`: it is the normalized
-  translation-invariant form, and every translation-invariant form is a multiple of it.
-* `WeierstrassCurve.Projective.holomorphicAt_invariantDifferential` and
-  `WeierstrassCurve.Projective.invariantDifferential_ne_zero`: it is holomorphic and nowhere zero.
+* {forward}`WeierstrassCurve.Projective.pullback_invariantDifferential_add_right`: translations
+  preserve it.
+* {forward}`WeierstrassCurve.Projective.eq_invariantDifferential_of_pullback_add_right` and
+  {forward}`WeierstrassCurve.Projective.existsUnique_eq_smul_invariantDifferential`: it is the
+  normalized translation-invariant form, and every translation-invariant form is a multiple of it.
+* {forward}`WeierstrassCurve.Projective.holomorphicAt_invariantDifferential` and
+  {forward}`WeierstrassCurve.Projective.invariantDifferential_ne_zero`: it is holomorphic and
+  nowhere zero.
 
 ## References
 
-* J. H. Silverman, *The Arithmetic of Elliptic Curves*, 2nd ed., Graduate Texts in Mathematics
+* J. H. Silverman, _The Arithmetic of Elliptic Curves_, 2nd ed., Graduate Texts in Mathematics
   106, Springer, 2009, §III.5 and §IV.1.
 -/
 
@@ -69,15 +72,16 @@ namespace WeierstrassCurve.Projective
 
 variable (W : Projective ℂ) [W.IsElliptic]
 
-/-- The normalized invariant differential on `E(ℂ)`: translate a tangent vector to the origin
-and apply the differential of the local parameter `-X / Y` there. Its pullback along the
-exponential map is `dz` (`WeierstrassCurve.Projective.pullback_invariantDifferential_exp`, in
-`TauCeti.AlgebraicGeometry.EllipticCurve.Projective.Exponential`). -/
+/-- The normalized invariant differential on $`E(\mathbb{C})`: translate a tangent vector to the
+origin and apply the differential of the local parameter $`-X / Y` there. Its pullback along the
+exponential map is $`dz`
+({name (scope := "TauCeti.AlgebraicGeometry.EllipticCurve.Projective.Exponential")}`WeierstrassCurve.Projective.pullback_invariantDifferential_exp`,
+in {module -checked}`TauCeti.AlgebraicGeometry.EllipticCurve.Projective.Exponential`). -/
 noncomputable def invariantDifferential : TauCeti.RiemannSurface.OneForm W.Point := fun P ↦
   mvfderiv 𝓘(ℂ) (fun Q : W.Point ↦ (Q - P).localParameter) P
 
-/-- At `P`, the invariant differential is the differential of `Q ↦ t (Q - P)`, for the local
-parameter `t`. -/
+/-- At {lean}`P`, the invariant differential is the differential of $`Q \mapsto t (Q - P)`, for the
+local parameter $`t`. -/
 theorem invariantDifferential_apply (P : W.Point) :
     W.invariantDifferential P = mvfderiv 𝓘(ℂ) (fun Q : W.Point ↦ (Q - P).localParameter) P :=
   (rfl)
@@ -111,8 +115,8 @@ theorem pullback_invariantDifferential_add_right (P : W.Point) :
   rw [TauCeti.RiemannSurface.OneForm.pullback_apply, invariantDifferential_apply,
     invariantDifferential_apply, ← mvfderiv_comp_apply Q hsub hplus, heq]
 
-/-- A translation-invariant form is determined by its value at the origin: at `P` it is that
-value composed with the differential of the translation by `-P`. -/
+/-- A translation-invariant form is determined by its value at the origin: at $`P` it is that
+value composed with the differential of the translation by $`-P`. -/
 private theorem oneForm_eq_of_pullback_add_right {α β : TauCeti.RiemannSurface.OneForm W.Point}
     (hα : ∀ P : W.Point, α.pullback (fun Q ↦ Q + P) = α)
     (hβ : ∀ P : W.Point, β.pullback (fun Q ↦ Q + P) = β) (h0 : α 0 = β 0) : α = β := by
@@ -125,7 +129,7 @@ private theorem oneForm_eq_of_pullback_add_right {α β : TauCeti.RiemannSurface
   rw [TauCeti.RiemannSurface.OneForm.pullback_apply, add_neg_cancel] at hβP
   exact hαP.symm.trans hβP
 
-/-- **Characterization of the invariant differential**: it is the translation-invariant form
+/-- *Characterization of the invariant differential*: it is the translation-invariant form
 whose value at the origin is the differential of the local parameter. -/
 theorem eq_invariantDifferential_of_pullback_add_right
     {α : TauCeti.RiemannSurface.OneForm W.Point}
@@ -193,9 +197,9 @@ theorem invariantDifferential_ne_zero (P : W.Point) : W.invariantDifferential P 
     NormedSpace.fromTangentSpace_apply, hv] at hz
   exact zero_ne_one hz
 
-/-- **The translation-invariant forms are the multiples of the invariant differential**: a form
-invariant under all translations is `c • ω` for a unique `c : ℂ`. The zero form is the case
-`c = 0`. -/
+/-- *The translation-invariant forms are the multiples of the invariant differential*: a form
+invariant under all translations is $`c \cdot \omega` for a unique $`c : \mathbb{C}`. The zero form
+is the case $`c = 0`. -/
 theorem existsUnique_eq_smul_invariantDifferential {α : TauCeti.RiemannSurface.OneForm W.Point}
     (hα : ∀ P : W.Point, α.pullback (fun Q ↦ Q + P) = α) :
     ∃! c : ℂ, α = c • W.invariantDifferential := by

@@ -18,60 +18,64 @@ import TauCeti.AlgebraicGeometry.EllipticCurve.Isogeny.MulByInt.Galois
 -- Proof-only: `τ_P^*` moves the place of `Q` to that of `Q - P`, and `div (τ_P^* g) = τ_P • div g`.
 import TauCeti.AlgebraicGeometry.EllipticCurve.Affine.FunctionField.Translation.Place
 import TauCeti.FieldTheory.FunctionField.Divisor.Automorphism
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The Weil pairing
 
-Let `W` be an elliptic curve over a separably closed field `F` and `N` a positive integer
-invertible in `F`. For `T ∈ E[N]` the divisor `[N]^* (T) - [N]^* (O)` is principal
-(`TauCeti.Isogeny.exists_principal_eq_weilPairingDivisor`); let `g_T` be a function
-with that divisor. Its `N`-th power has divisor `[N]^* (N (T) - N (O))`, the pullback of a principal
-divisor, so `g_T ^ N` is itself a pullback along `[N]`. The translations by the `N`-torsion fix
-every pullback, so they move `g_T` by `N`-th roots of unity, and these are constants: the Kummer
-character of `g_T` (`TauCeti.Isogeny.kummerCharacter`). The **Weil pairing** is
+Let $`W` be an elliptic curve over a separably closed field $`F` and $`N` a positive integer
+invertible in $`F`. For $`T \in E[N]` the divisor $`[N]^* (T) - [N]^* (O)` is principal
+({name}`TauCeti.Isogeny.exists_principal_eq_weilPairingDivisor`); let $`g_T` be a function with that
+divisor. Its $`N`-th power has divisor $`[N]^* (N (T) - N (O))`, the pullback of a principal
+divisor, so $`g_T^N` is itself a pullback along $`[N]`. The translations by the $`N`-torsion fix
+every pullback, so they move $`g_T` by $`N`-th roots of unity, and these are constants: the Kummer
+character of $`g_T` ({name}`TauCeti.Isogeny.kummerCharacter`). The *Weil pairing* is
 
     e_N(S, T) = τ_S g_T / g_T,
 
-independent of the choice of `g_T`, since two choices differ by a constant. It is additive in `S`
-because the Kummer character is a homomorphism, and additive in `T` because
-`g_{T₁} g_{T₂} [N]^* h`, with `h` a function of divisor `(T₁ + T₂) - (T₁) - (T₂) + (O)`, is a choice
-of `g_{T₁ + T₂}` and the Kummer character of the pullback `[N]^* h` is trivial. It is
-nondegenerate in `T`: if `e_N(·, T)` is trivial then `g_T` is fixed by the `N`-torsion
-translations, hence a pullback `[N]^* h`, and `div h = (T) - (O)` forces `T = O`.
+independent of the choice of $`g_T`, since two choices differ by a constant. It is additive in $`S`
+because the Kummer character is a homomorphism, and additive in $`T` because
+$`g_{T_1} g_{T_2} [N]^* h`, with $`h` a function of divisor $`(T_1 + T_2) - (T_1) - (T_2) + (O)`, is
+a choice of $`g_{T_1 + T_2}` and the Kummer character of the pullback $`[N]^* h` is trivial. It is
+nondegenerate in $`T`: if $`e_N(\cdot, T)` is trivial then $`g_T` is fixed by the $`N`-torsion
+translations, hence a pullback $`[N]^* h`, and $`\operatorname{div}(h) = (T) - (O)` forces $`T = O`.
 
-It is alternating: `e_N(T, T) = 1`. Together with bilinearity, this gives skew-symmetry and,
-using nondegeneracy in `T`, nondegeneracy in `S`. Thus distinct points `S ∈ E[N]` give
-distinct characters `T ↦ e_N(S, T)`.
-In `TauCeti.AlgebraicGeometry.EllipticCurve.Isogeny.MulByInt.WeilPairing.RootsOfUnity`,
-`WeierstrassCurve.weilPairing_apply_surjective_iff` shows that the character `e_N(S, ·)` is onto
-`μ_N` exactly when `S` has order `N`.
+It is alternating: $`e_N(T, T) = 1`. Together with bilinearity, this gives skew-symmetry and, using
+nondegeneracy in $`T`, nondegeneracy in $`S`. Thus distinct points $`S \in E[N]` give distinct
+characters $`T \mapsto e_N(S, T)`. In
+{module -checked}`TauCeti.AlgebraicGeometry.EllipticCurve.Isogeny.MulByInt.WeilPairing.RootsOfUnity`,
+{name (scope := "TauCeti.AlgebraicGeometry.EllipticCurve.Isogeny.MulByInt.WeilPairing.RootsOfUnity")}`WeierstrassCurve.weilPairing_apply_surjective_iff`
+shows that the character $`e_N(S, \cdot)` is onto $`\mu_N` exactly when $`S` has order $`N`.
 
 This is the construction of Silverman III.8.1, with the proofs of its parts (a)–(c). It is a
 divisor construction, and its inputs are the divisor calculus of the function field and the fibre
-of `[N]`; it does not use Weil reciprocity, which the alternative construction through evaluation
+of $`[N]`; it does not use Weil reciprocity, which the alternative construction through evaluation
 of functions on divisors requires.
 
 ## Main definitions
 
-* `TauCeti.Isogeny.weilPairing`: the pairing `E[N] →+ E[N] →+ μ_N`, additive in both variables.
+* {forward}`TauCeti.Isogeny.weilPairing`: the pairing $`E[N] \to_{+} E[N] \to_{+} \mu_N`,
+  additive in both variables.
 
 ## Main results
 
-* `TauCeti.Isogeny.algebraMap_weilPairing`: `e_N(S, T) = τ_S g / g` for every `g` with divisor
-  `[N]^* (T) - [N]^* (O)`.
-* `TauCeti.Isogeny.weilPairing_eq_zero_iff`: `e_N(S, T) = 1` exactly when translation by `S` fixes
-  a function with divisor `[N]^* (T) - [N]^* (O)`.
-* `TauCeti.Isogeny.eq_zero_of_forall_weilPairing_eq_zero`: the pairing is nondegenerate in its
-  second variable.
-* `TauCeti.Isogeny.weilPairing_self` and `TauCeti.Isogeny.neg_weilPairing`: the pairing is
-  alternating, hence skew-symmetric.
-* `TauCeti.Isogeny.weilPairing_nondegenerate`: the pairing is nondegenerate in
+* {forward}`TauCeti.Isogeny.algebraMap_weilPairing`: $`e_N(S, T) = \tau_S g / g` for every $`g` with
+  divisor $`[N]^* (T) - [N]^* (O)`.
+* {forward}`TauCeti.Isogeny.weilPairing_eq_zero_iff`: $`e_N(S, T) = 1` exactly when translation by
+  $`S` fixes a function with divisor $`[N]^* (T) - [N]^* (O)`.
+* {forward}`TauCeti.Isogeny.eq_zero_of_forall_weilPairing_eq_zero`: the pairing is nondegenerate in
+  its second variable.
+* {forward}`TauCeti.Isogeny.weilPairing_self` and {forward}`TauCeti.Isogeny.neg_weilPairing`: the
+  pairing is alternating, hence skew-symmetric.
+* {forward}`TauCeti.Isogeny.weilPairing_nondegenerate`: the pairing is nondegenerate in
   its first variable.
-* `WeierstrassCurve.weilPairing_injective`: the character `e_N(S, ·)` determines `S`.
+* {forward}`WeierstrassCurve.weilPairing_injective`: the character $`e_N(S, \cdot)` determines $`S`.
 
 ## References
 
-* [J. Silverman, *The Arithmetic of Elliptic Curves*][silverman2009], III.8.1.
+* {cite "silverman2009"}[J. Silverman, _The Arithmetic of Elliptic Curves_], III.8.1.
 -/
 
 public section
@@ -86,9 +90,9 @@ variable {F : Type*} [Field F] [DecidableEq F] (W : WeierstrassCurve F) [W.IsEll
 
 attribute [local instance] isIntegrallyClosedIn_functionField
 
-/-- **A function with divisor `[n]^* (T) - [n]^* (O)` has its `n`-th power pulled back along
-`[n]`**, at an `n`-torsion point `T`: that power has divisor `[n]^* (n (T) - n (O))`, the pullback
-of a principal divisor. -/
+/-- *A function with divisor $`[n]^* (T) - [n]^* (O)` has its {lean}`n`-th power pulled back along
+$`[n]`*, at an {lean}`n`-torsion point {lean}`T`: that power has divisor $`[n]^* (n (T) - n (O))`,
+the pullback of a principal divisor. -/
 theorem zpow_mem_fieldRange_mulByIntIsogeny {n : ℤ} (hn : psiFunctionField W n ≠ 0)
     {T : W.toAffine.Point} (hT : n • T = 0) {g : W.toAffine.FunctionFieldˣ}
     (hg : Divisor.principal W.toAffine.isFunctionField g = weilPairingDivisor W hn T) :
@@ -225,15 +229,15 @@ private theorem weilPairingAux_add (T₁ T₂ : Submodule.torsionBy ℤ W.toAffi
     kummerCharacter_eq_one_of_mem_fieldRange hmem, mul_one, MonoidHom.mul_comp]
   exact AddMonoidHom.ext fun _ ↦ ofMul_mul _ _
 
-/-- **The Weil pairing** `e_N(S, T) = τ_S g_T / g_T` (Silverman III.8.1), over a separably closed
-field in which `N` is invertible, additive in both variables. -/
+/-- *The Weil pairing* $`e_N(S, T) = \tau_S g_T / g_T` (Silverman III.8.1), over a separably closed
+field in which {lean}`N` is invertible, additive in both variables. -/
 noncomputable def weilPairing :
     Submodule.torsionBy ℤ W.toAffine.Point (N : ℤ) →+
       Submodule.torsionBy ℤ W.toAffine.Point (N : ℤ) →+ Additive (rootsOfUnity N F) :=
   (AddMonoidHom.mk' (weilPairingAux W N hN) (weilPairingAux_add W N hN)).flip
 
-/-- **The value of the Weil pairing**: `e_N(S, T) = τ_S g / g` for every function `g` with divisor
-`[N]^* (T) - [N]^* (O)`. -/
+/-- *The value of the Weil pairing*: $`e_N(S, T) = \tau_S g / g` for every function {lean}`g` with
+divisor $`[N]^* (T) - [N]^* (O)`. -/
 theorem algebraMap_weilPairing {S T : Submodule.torsionBy ℤ W.toAffine.Point (N : ℤ)}
     {g : W.toAffine.FunctionFieldˣ} {hψ : psiFunctionField W N ≠ 0}
     (hg : Divisor.principal W.toAffine.isFunctionField g = weilPairingDivisor W hψ T) :
@@ -244,8 +248,8 @@ theorem algebraMap_weilPairing {S T : Submodule.torsionBy ℤ W.toAffine.Point (
     (pow_mem_fieldRange_of_principal_eq_weilPairingDivisor W N hN hg)
     (Multiplicative.ofAdd (torsionToKer W N hN S))
 
-/-- **The vanishing criterion for the Weil pairing**: `e_N(S, T) = 1` exactly when translation by
-`S` fixes a function `g` with divisor `[N]^* (T) - [N]^* (O)`. -/
+/-- *The vanishing criterion for the Weil pairing*: $`e_N(S, T) = 1` exactly when translation by
+{lean}`S` fixes a function {lean}`g` with divisor $`[N]^* (T) - [N]^* (O)`. -/
 theorem weilPairing_eq_zero_iff {S T : Submodule.torsionBy ℤ W.toAffine.Point (N : ℤ)}
     {g : W.toAffine.FunctionFieldˣ} {hψ : psiFunctionField W N ≠ 0}
     (hg : Divisor.principal W.toAffine.isFunctionField g = weilPairingDivisor W hψ T) :
@@ -255,8 +259,8 @@ theorem weilPairing_eq_zero_iff {S T : Submodule.torsionBy ℤ W.toAffine.Point 
     (algebraMap F W.toAffine.FunctionField).injective.eq_iff' (map_one _), Units.val_eq_one,
     OneMemClass.coe_eq_one, toMul_eq_one]
 
-/-- **The Weil pairing is nondegenerate in its second variable**: if `e_N(S, T) = 1` for every
-`S`, then `T = O`. -/
+/-- *The Weil pairing is nondegenerate in its second variable*: if $`e_N(S, T) = 1` for every
+$`S`, then $`T = O`. -/
 theorem eq_zero_of_forall_weilPairing_eq_zero
     {T : Submodule.torsionBy ℤ W.toAffine.Point (N : ℤ)} (hT : ∀ S, weilPairing W N hN S T = 0) :
     T = 0 := by
@@ -367,7 +371,7 @@ private theorem translation_apply_eq_self_of_principal_eq_weilPairingDivisor {T 
   simpa only [h, hNR₀, zero_smul, map_zero, translation_zero, AlgEquiv.one_apply] using
     htel.symm
 
-/-- **The Weil pairing is alternating**: `e_N(T, T) = 1` (Silverman III.8.1(b)). -/
+/-- *The Weil pairing is alternating*: $`e_N(T, T) = 1` (Silverman III.8.1(b)). -/
 @[simp]
 theorem weilPairing_self (T : Submodule.torsionBy ℤ W.toAffine.Point (N : ℤ)) :
     weilPairing W N hN T T = 0 := by
@@ -376,23 +380,23 @@ theorem weilPairing_self (T : Submodule.torsionBy ℤ W.toAffine.Point (N : ℤ)
     (translation_apply_eq_self_of_principal_eq_weilPairingDivisor W N hN
       ((Submodule.mem_torsionBy_iff _ _).mp T.property) hg)
 
-/-- **The Weil pairing is skew-symmetric**: `e_N(S, T)⁻¹ = e_N(T, S)`. -/
+/-- *The Weil pairing is skew-symmetric*: $`e_N(S, T)^{-1} = e_N(T, S)`. -/
 theorem neg_weilPairing (S T : Submodule.torsionBy ℤ W.toAffine.Point (N : ℤ)) :
     -weilPairing W N hN S T = weilPairing W N hN T S := by
   have h := weilPairing_self W N hN (S + T)
   simp only [map_add, AddMonoidHom.add_apply, weilPairing_self, zero_add, add_zero] at h
   exact (eq_neg_of_add_eq_zero_left h).symm
 
-/-- **The Weil pairing is nondegenerate in its first variable**: if `e_N(S, T) = 1` for every
-`T`, then `S = O`. -/
+/-- *The Weil pairing is nondegenerate in its first variable*: if $`e_N(S, T) = 1` for every
+$`T`, then $`S = O`. -/
 theorem weilPairing_nondegenerate
     {S : Submodule.torsionBy ℤ W.toAffine.Point (N : ℤ)} (hS : ∀ T, weilPairing W N hN S T = 0) :
     S = 0 :=
   eq_zero_of_forall_weilPairing_eq_zero W N hN fun T ↦ by
     rw [← neg_weilPairing, hS, neg_zero]
 
-/-- Over a separably closed field in which `N` is invertible, the Weil character
-`T ↦ e_N(S, T)` determines the point `S ∈ E[N]`. -/
+/-- Over a separably closed field in which {lean}`N` is invertible, the Weil character
+$`T \mapsto e_N(S, T)` determines the point $`S \in E[N]`. -/
 theorem _root_.WeierstrassCurve.weilPairing_injective : Function.Injective (weilPairing W N hN) :=
   (injective_iff_map_eq_zero _).mpr fun _ h ↦
     weilPairing_nondegenerate W N hN fun T ↦ by rw [h, AddMonoidHom.zero_apply]

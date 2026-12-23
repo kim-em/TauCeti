@@ -9,6 +9,9 @@ public import TauCeti.AlgebraicGeometry.EllipticCurve.LFunction.Nonvanishing
 public import TauCeti.AlgebraicGeometry.EllipticCurve.TateModule.Isogeny
 import TauCeti.AlgebraicGeometry.EllipticCurve.Isogeny.VariableChange
 import TauCeti.RingTheory.DedekindDomain.AdicValuation.ValuativeRel
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Isogeny invariance of the L-function
@@ -16,27 +19,28 @@ import TauCeti.RingTheory.DedekindDomain.AdicValuation.ValuativeRel
 Isogenous elliptic curves over a number field have the same local Euler factors at every finite
 place, and therefore the same formal Dirichlet series. The local comparison includes additive
 and both kinds of multiplicative reduction. Here it is applied to the completions in Mathlib's
-`WeierstrassCurve.LFunction`, using the identification of their two rings of integers.
+{name}`WeierstrassCurve.LFunction`, using the identification of their two rings of integers.
 
 Everything read off the formal Dirichlet series is therefore an isogeny invariant, and in
 particular an invariant of the isomorphism class: a change of Weierstrass variables is an isogeny
-of degree one. This applies to the nonvanishing of the L-function at `s = 1`
-(`WeierstrassCurve.LNonvanishingAtOne`).
+of degree one. This applies to the nonvanishing of the L-function at $`s = 1`
+({name}`WeierstrassCurve.LNonvanishingAtOne`).
 
 ## Main results
 
-* `TauCeti.Isogeny.localEulerFactor_eq_of_localField`: equality over any local field.
-* `TauCeti.Isogeny.localEulerFactor_eq_adicCompletion`: equality of the factors over a completion.
-* `TauCeti.Isogeny.LFunction_eq`: isogenous elliptic curves have the same L-function.
-* `TauCeti.Isogeny.lNonvanishingAtOne_iff`: the L-functions of isogenous elliptic curves vanish or
-  not at `s = 1` together.
-* `WeierstrassCurve.variableChange_LFunction` and
-  `WeierstrassCurve.variableChange_lNonvanishingAtOne_iff`: the L-function of an elliptic
-  curve, and its nonvanishing at `s = 1`, do not depend on the Weierstrass model.
+* {forward}`TauCeti.Isogeny.localEulerFactor_eq_of_localField`: equality over any local field.
+* {forward}`TauCeti.Isogeny.localEulerFactor_eq_adicCompletion`: equality of the factors over a
+  completion.
+* {forward}`TauCeti.Isogeny.LFunction_eq`: isogenous elliptic curves have the same L-function.
+* {forward}`TauCeti.Isogeny.lNonvanishingAtOne_iff`: the L-functions of isogenous elliptic curves
+  vanish or not at $`s = 1` together.
+* {forward}`WeierstrassCurve.variableChange_LFunction` and
+  {forward}`WeierstrassCurve.variableChange_lNonvanishingAtOne_iff`: the L-function of an elliptic
+  curve, and its nonvanishing at $`s = 1`, do not depend on the Weierstrass model.
 
 ## References
 
-* [J. Silverman, *The Arithmetic of Elliptic Curves*][silverman2009], Appendix C, §16.
+* {cite "silverman2009"}[J. Silverman, _The Arithmetic of Elliptic Curves_], Appendix C, §16.
 -/
 
 public section
@@ -95,7 +99,7 @@ theorem LFunction_eq {K : Type*} [Field K] [NumberField K]
   funext p
   exact (φ.map (algebraMap K (p.adicCompletion K))).localEulerFactor_eq_adicCompletion
 
-/-- The L-functions of isogenous elliptic curves over a number field vanish or not at `s = 1`
+/-- The L-functions of isogenous elliptic curves over a number field vanish or not at $`s = 1`
 together. -/
 theorem lNonvanishingAtOne_iff {K : Type*} [Field K] [NumberField K]
     {W₁ W₂ : WeierstrassCurve K} [W₁.IsElliptic] [W₂.IsElliptic]
@@ -108,14 +112,14 @@ namespace WeierstrassCurve
 
 variable {K : Type*} [Field K] [NumberField K]
 
-/-- **The L-function of an elliptic curve over a number field does not depend on the Weierstrass
-model**: a change of variables does not change the formal Dirichlet series. -/
+/-- *The L-function of an elliptic curve over a number field does not depend on the Weierstrass
+model*: a change of variables does not change the formal Dirichlet series. -/
 @[simp]
 theorem variableChange_LFunction (C : VariableChange K) (W : WeierstrassCurve K) [W.IsElliptic] :
     (C • W).LFunction = W.LFunction :=
   (TauCeti.Isogeny.variableChangeIsogeny C rfl).LFunction_eq.symm
 
-/-- Whether the L-function of an elliptic curve over a number field vanishes at `s = 1` does not
+/-- Whether the L-function of an elliptic curve over a number field vanishes at $`s = 1` does not
 depend on the Weierstrass model. -/
 @[simp]
 theorem variableChange_lNonvanishingAtOne_iff (C : VariableChange K) (W : WeierstrassCurve K)

@@ -8,26 +8,33 @@ module
 public import TauCeti.AlgebraicGeometry.EllipticCurve.TateCurve.FormalPoint
 public import TauCeti.Topology.Algebra.InfiniteSum.IntegralCoefficients
 import Mathlib.Topology.Algebra.InfiniteSum.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Evaluation of the formal Tate point on an annulus
 
-The formal Tate coordinates are power series in two variables `u` and `v`, with the Tate parameter
-specialized to `q = u v`. When both variables have norm less than one, their iterated evaluation
-converges, and `TauCeti.evalIntBivariateSeries` evaluates them as a ring homomorphism. This file
-transfers the formal Tate equation to the resulting values.
+The formal Tate coordinates are power series in two variables $`u` and $`v`, with the Tate parameter
+specialized to $`q = u v`. When both variables have norm less than one, their iterated evaluation
+converges, and {name}`TauCeti.evalIntBivariateSeries` evaluates them as a ring homomorphism. This
+file transfers the formal Tate equation to the resulting values.
 
-For a point of the strict annulus `|q| < |u| < 1`, one takes `v = q / u`; then both `u` and `v`
-belong to the open unit ball. The module `TateCurve.CoordinateEvaluation` identifies these
-evaluated formal coordinates with the bilateral series `tateUniformizationX` and
-`tateUniformizationY`, and deduces their specialized Tate equation on the strict annulus.
+For a point of the strict annulus $`|q| < |u| < 1`, one takes $`v = q / u`; then both $`u` and $`v`
+belong to the open unit ball. The module
+{name (scope := "TauCeti.AlgebraicGeometry.EllipticCurve.TateCurve.CoordinateEvaluation")}`TauCeti.AlgebraicGeometry.EllipticCurve.TateCurve.CoordinateEvaluation`
+identifies these evaluated formal coordinates with the bilateral series
+{name (scope := "TauCeti.AlgebraicGeometry.EllipticCurve.TateCurve.CoordinateEvaluation")}`TauCeti.tateUniformizationX`
+and
+{name (scope := "TauCeti.AlgebraicGeometry.EllipticCurve.TateCurve.CoordinateEvaluation")}`TauCeti.tateUniformizationY`,
+and deduces their specialized Tate equation on the strict annulus.
 
 ## Main results
 
-* `TauCeti.evalIntBivariateSeries_comp_tateParamHom`: the substitution `q = u v` commutes with
-  convergent evaluation.
-* `TauCeti.equation_eval_tateFormalX_tateFormalY`: the evaluated formal coordinates satisfy the
-  specialized Tate equation.
+* {forward}`TauCeti.evalIntBivariateSeries_comp_tateParamHom`: the substitution $`q = u v` commutes
+  with convergent evaluation.
+* {forward}`TauCeti.equation_eval_tateFormalX_tateFormalY`: the evaluated formal coordinates satisfy
+  the specialized Tate equation.
 -/
 
 public section
@@ -39,8 +46,8 @@ namespace TauCeti
 variable {K : Type*} [NormedCommRing K] [CompleteSpace K]
   [IsUltrametricDist K]
 
-/-- Evaluating after the formal substitution `q = u v` agrees with directly evaluating at the
-product `u v`. -/
+/-- Evaluating after the formal substitution $`q = u v` agrees with directly evaluating at the
+product {lean}`u * v`. -/
 theorem evalIntBivariateSeries_tateParamHom (u : K) (hu : ‖u‖ < 1) (v : K) (hv : ‖v‖ < 1)
     (f : ℤ⟦X⟧) :
     evalIntBivariateSeries u hu v hv (tateParamHom ℤ f) =
@@ -66,7 +73,7 @@ theorem evalIntBivariateSeries_comp_tateParamHom (u : K) (hu : ‖u‖ < 1)
   ext f
   exact evalIntBivariateSeries_tateParamHom u hu v hv f
 
-/-- **The convergently evaluated formal Tate point satisfies the specialized Tate equation.** -/
+/-- *The convergently evaluated formal Tate point satisfies the specialized Tate equation.* -/
 theorem equation_eval_tateFormalX_tateFormalY (u : K) (hu : ‖u‖ < 1)
     (v : K) (hv : ‖v‖ < 1) :
     (tateCurve.map (evalIntSeries (u * v) (norm_mul_lt_one u v hu hv.le))).toAffine.Equation

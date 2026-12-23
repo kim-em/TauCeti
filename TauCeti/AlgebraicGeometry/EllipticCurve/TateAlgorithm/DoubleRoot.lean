@@ -14,71 +14,86 @@ import Mathlib.RingTheory.LocalRing.ResidueField.Basic
 import TauCeti.Algebra.Polynomial.QuadraticDiscriminant
 import TauCeti.AlgebraicGeometry.EllipticCurve.VariableChange.Basic
 import TauCeti.RingTheory.LocalRing.QuadraticDoubleRoot
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Tate's algorithm: the double-root branch
 
-Let `R` be a discrete valuation ring with uniformiser `ϖ` and perfect residue field `k`. Step 6 of
-Tate's algorithm (`WeierstrassCurve.exists_variableChange_dvd_a₁_a₂_a₃_a₄_a₆`) brings an equation
-with additive reduction to the normal form `ϖ ∣ a₁, a₂`, `ϖ² ∣ a₃, a₄`, `ϖ³ ∣ a₆`, and reads off it
-the residue cubic
+Let $`R` be a discrete valuation ring with uniformiser $`\varpi` and perfect residue field $`k`.
+Step 6 of Tate's algorithm
+({name (scope := "TauCeti.AlgebraicGeometry.EllipticCurve.TateAlgorithm.Additive")}`WeierstrassCurve.exists_variableChange_dvd_a₁_a₂_a₃_a₄_a₆`)
+brings an equation with additive reduction to the normal form $`\varpi \mid a_1, a_2`,
+$`\varpi^2 \mid a_3, a_4`, $`\varpi^3 \mid a_6`, and reads off it the residue cubic
 
-  `P(T) = T³ + (a₂/ϖ) T² + (a₄/ϖ²) T + a₆/ϖ³` over `k`.
+  $`P(T) = T^3 + (a_2/\varpi) T^2 + (a_4/\varpi^2) T + a_6/\varpi^3` over $`k`.
 
-This file treats the branch of the algorithm in which `P` has a double root that is not a triple
-root (Step 7). In Tate's algorithm this branch has reduction symbol `Iₙ*` for some `n ≥ 1`; this
-file formalizes the reduction steps and the termination of the subprocedure, not the
+This file treats the branch of the algorithm in which $`P` has a double root that is not a triple
+root (Step 7). In Tate's algorithm this branch has reduction symbol $`I_n^*` for some $`n \ge 1`;
+this file formalizes the reduction steps and the termination of the subprocedure, not the
 identification of the reduction symbol.
 
-Translating `x ↦ x + r` moves the double root to `T = 0`
-(`WeierstrassCurve.exists_variableChange_not_sq_dvd_a₂_and_pow_dvd_a₄_a₆`). Then `ϖ` divides `a₂`
-exactly once, written `ϖ ∥ a₂` below, because the simple root `-a₂/ϖ` of `P` is nonzero, and the
-equation is in the normal form of stage `n = 1` of the following subprocedure. At stage `n` the
-equation satisfies `ϖ ∣ a₁`, `ϖ ∥ a₂` and
+Translating $`x \mapsto x + r` moves the double root to $`T = 0`
+({forward}`WeierstrassCurve.exists_variableChange_not_sq_dvd_a₂_and_pow_dvd_a₄_a₆`). Then $`\varpi`
+divides $`a_2` exactly once, written $`\varpi \parallel a_2` below, because the simple root
+$`-a_2/\varpi` of $`P` is nonzero, and the equation is in the normal form of stage $`n = 1` of the
+following subprocedure. At stage $`n` the equation satisfies $`\varpi \mid a_1`,
+$`\varpi \parallel a_2` and
 
-* for `n = 2k + 1` odd: `ϖ^(k+2) ∣ a₃`, `ϖ^(k+3) ∣ a₄`, `ϖ^(2k+4) ∣ a₆`. If the quadratic
-  `Y² + (a₃/ϖ^(k+2)) Y − a₆/ϖ^(2k+4)` has distinct roots, that is if `ϖ^(2k+5) ∤ b₆`, the
-  subprocedure stops (Tate's algorithm then assigns `Iₙ*`). Otherwise a translation `y ↦ y + t`
-  moves its double root to `0` (`WeierstrassCurve.exists_pow_dvd_and_variableChange_pow_dvd_a₃_a₆`)
-  and gives stage `n + 1`;
-* for `n = 2k + 2` even: `ϖ^(k+3) ∣ a₃`, `ϖ^(k+3) ∣ a₄`, `ϖ^(2k+5) ∣ a₆`. If the quadratic
-  `(a₂/ϖ) X² + (a₄/ϖ^(k+3)) X + a₆/ϖ^(2k+5)` has distinct roots, that is if
-  `ϖ^(2k+7) ∤ discrim a₂ a₄ a₆ = a₄² − 4 a₂ a₆`, the subprocedure stops (Tate's algorithm then
-  assigns `Iₙ*`). Otherwise a translation `x ↦ x + r` moves its double root to `0`
-  (`WeierstrassCurve.exists_pow_dvd_and_variableChange_pow_dvd_a₄_a₆`) and gives stage `n + 1`.
+* for $`n = 2k + 1` odd: $`\varpi^{k+2} \mid a_3`, $`\varpi^{k+3} \mid a_4`,
+  $`\varpi^{2k+4} \mid a_6`. If the quadratic $`Y^2 + (a_3/\varpi^{k+2}) Y - a_6/\varpi^{2k+4}` has
+  distinct roots, that is if $`\varpi^{2k+5} \nmid b_6`, the subprocedure stops (Tate's algorithm
+  then assigns $`I_n^*`). Otherwise a translation $`y \mapsto y + t` moves its double root to $`0`
+  ({forward}`WeierstrassCurve.exists_pow_dvd_and_variableChange_pow_dvd_a₃_a₆`) and gives stage
+  $`n + 1`;
+* for $`n = 2k + 2` even: $`\varpi^{k+3} \mid a_3`, $`\varpi^{k+3} \mid a_4`,
+  $`\varpi^{2k+5} \mid a_6`. If the quadratic
+  $`(a_2/\varpi) X^2 + (a_4/\varpi^{k+3}) X + a_6/\varpi^{2k+5}` has distinct roots, that is if
+  $`\varpi^{2k+7} \nmid \operatorname{discrim}(a_2, a_4, a_6) = a_4^2 - 4 a_2 a_6`, the subprocedure
+  stops (Tate's algorithm then assigns $`I_n^*`). Otherwise a translation $`x \mapsto x + r` moves
+  its double root to $`0`
+  ({forward}`WeierstrassCurve.exists_pow_dvd_and_variableChange_pow_dvd_a₄_a₆`) and gives stage
+  $`n + 1`.
 
-Each stage forces `ϖ^(n+6) ∣ Δ`, and translations do not change `Δ`, so the subprocedure stops
-at some stage `n` with `n + 6 ≤ v(Δ)` whenever `Δ ≠ 0`
-(`WeierstrassCurve.exists_variableChange_not_pow_dvd_b₆_or_discrim`). No minimality hypothesis is
-needed for this. Perfectness of `k` is used to find the double roots of the quadratics, which in
-characteristic `2` are square roots.
+Each stage forces $`\varpi^{n+6} \mid \Delta`, and translations do not change $`\Delta`, so the
+subprocedure stops at some stage $`n` with $`n + 6 \le v(\Delta)` whenever $`\Delta \ne 0`
+({forward}`WeierstrassCurve.exists_variableChange_not_pow_dvd_b₆_or_discrim`). No minimality
+hypothesis is needed for this. Perfectness of $`k` is used to find the double roots of the
+quadratics, which in characteristic $`2` are square roots.
 
 ## Main results
 
-* `WeierstrassCurve.IsTateOddStage` and `WeierstrassCurve.IsTateEvenStage`: the normal forms at
-  the stages of the subprocedure, with the discriminant bounds `IsTateOddStage.pow_dvd_Δ` and
-  `IsTateEvenStage.pow_dvd_Δ`.
-* `WeierstrassCurve.exists_variableChange_not_sq_dvd_a₂_and_pow_dvd_a₄_a₆`: **Step 7 of Tate's
-  algorithm, the translation.** If the residue cubic of an equation in the normal form of Step 6
-  has a double root that is not a triple root, a translation `x ↦ x + r` over `R` produces
-  `ϖ ∣ a₁`, `ϖ ∥ a₂`, `ϖ² ∣ a₃`, `ϖ³ ∣ a₄` and `ϖ⁴ ∣ a₆`.
-* `WeierstrassCurve.exists_pow_dvd_and_variableChange_pow_dvd_a₃_a₆`: completing the square in
-  `y`. If `ϖ^m ∣ a₃`, `ϖ^(2m) ∣ a₆` and `ϖ^(2m+1) ∣ b₆`, a translation `y ↦ y + t` with `ϖ^m ∣ t`
-  produces `ϖ^(m+1) ∣ a₃` and `ϖ^(2m+1) ∣ a₆`.
-* `WeierstrassCurve.exists_pow_dvd_and_variableChange_pow_dvd_a₄_a₆`: completing the square in
-  `x`. If `m ≥ 2`, `ϖ ∥ a₂`, `ϖ^(m+1) ∣ a₄`, `ϖ^(2m+1) ∣ a₆` and `ϖ^(2m+3) ∣ discrim a₂ a₄ a₆`, a
-  translation `x ↦ x + r` with `ϖ^m ∣ r` produces `ϖ^(m+2) ∣ a₄` and `ϖ^(2m+2) ∣ a₆`.
-* `WeierstrassCurve.exists_variableChange_not_pow_dvd_b₆_or_discrim`: **the `Iₙ*` subprocedure
-  of Tate's algorithm terminates.** From the normal form of Step 7 and `Δ ≠ 0`, a translation
-  over `R` reaches stage `n = 2k + 1` with `ϖ^(2k+5) ∤ b₆`, or stage `n = 2k + 2` with
-  `ϖ^(2k+7) ∤ discrim a₂ a₄ a₆`, and in either case `ϖ^(n+6) ∣ Δ`.
+* {forward}`WeierstrassCurve.IsTateOddStage` and {forward}`WeierstrassCurve.IsTateEvenStage`: the
+  normal forms at the stages of the subprocedure, with the discriminant bounds
+  {forward (full := WeierstrassCurve.IsTateOddStage.pow_dvd_Δ)}`IsTateOddStage.pow_dvd_Δ` and
+  {forward (full := WeierstrassCurve.IsTateEvenStage.pow_dvd_Δ)}`IsTateEvenStage.pow_dvd_Δ`.
+* {forward}`WeierstrassCurve.exists_variableChange_not_sq_dvd_a₂_and_pow_dvd_a₄_a₆`: *Step 7 of
+  Tate's algorithm, the translation.* If the residue cubic of an equation in the normal form of Step
+  6 has a double root that is not a triple root, a translation $`x \mapsto x + r` over $`R` produces
+  $`\varpi \mid a_1`, $`\varpi \parallel a_2`, $`\varpi^2 \mid a_3`, $`\varpi^3 \mid a_4` and
+  $`\varpi^4 \mid a_6`.
+* {forward}`WeierstrassCurve.exists_pow_dvd_and_variableChange_pow_dvd_a₃_a₆`: completing the square
+  in $`y`. If $`\varpi^m \mid a_3`, $`\varpi^{2m} \mid a_6` and $`\varpi^{2m+1} \mid b_6`, a
+  translation $`y \mapsto y + t` with $`\varpi^m \mid t` produces $`\varpi^{m+1} \mid a_3` and
+  $`\varpi^{2m+1} \mid a_6`.
+* {forward}`WeierstrassCurve.exists_pow_dvd_and_variableChange_pow_dvd_a₄_a₆`: completing the square
+  in $`x`. If $`m \ge 2`, $`\varpi \parallel a_2`, $`\varpi^{m+1} \mid a_4`,
+  $`\varpi^{2m+1} \mid a_6` and $`\varpi^{2m+3} \mid \operatorname{discrim}(a_2, a_4, a_6)`, a
+  translation $`x \mapsto x + r` with $`\varpi^m \mid r` produces $`\varpi^{m+2} \mid a_4` and
+  $`\varpi^{2m+2} \mid a_6`.
+* {forward}`WeierstrassCurve.exists_variableChange_not_pow_dvd_b₆_or_discrim`: *the $`I_n^*`
+  subprocedure of Tate's algorithm terminates.* From the normal form of Step 7 and $`\Delta \ne 0`,
+  a translation over $`R` reaches stage $`n = 2k + 1` with $`\varpi^{2k+5} \nmid b_6`, or stage
+  $`n = 2k + 2` with $`\varpi^{2k+7} \nmid \operatorname{discrim}(a_2, a_4, a_6)`, and in either
+  case $`\varpi^{n+6} \mid \Delta`.
 
 ## References
 
-* J. H. Silverman, *Advanced Topics in the Arithmetic of Elliptic Curves*, GTM 151, IV.9, Step 7
+* J. H. Silverman, _Advanced Topics in the Arithmetic of Elliptic Curves_, GTM 151, IV.9, Step 7
   of Tate's algorithm.
-* J. Tate, *Algorithm for determining the type of a singular fibre in an elliptic pencil*, in
-  *Modular Functions of One Variable IV*, LNM 476 (1975), 33–52.
+* J. Tate, _Algorithm for determining the type of a singular fibre in an elliptic pencil_, in
+  _Modular Functions of One Variable IV_, LNM 476 (1975), 33–52.
 -/
 
 public section
@@ -89,33 +104,35 @@ open IsLocalRing
 
 variable {R : Type*} [CommRing R] {ϖ : R}
 
-/-- The equation is at an odd stage `n = 2k + 1` of the `Iₙ*` subprocedure of Tate's algorithm:
-`ϖ ∣ a₁`, `ϖ ∥ a₂`, `ϖ^(k+2) ∣ a₃`, `ϖ^(k+3) ∣ a₄` and `ϖ^(2k+4) ∣ a₆`. -/
+/-- The equation is at an odd stage $`n = 2k + 1` of the $`I_n^*` subprocedure of Tate's algorithm:
+$`\varpi \mid a_1`, $`\varpi \parallel a_2`, $`\varpi^{k+2} \mid a_3`, $`\varpi^{k+3} \mid a_4` and
+$`\varpi^{2k+4} \mid a_6`. -/
 def IsTateOddStage (ϖ : R) (k : ℕ) (W : WeierstrassCurve R) : Prop :=
   ϖ ∣ W.a₁ ∧ ϖ ∣ W.a₂ ∧ ¬ ϖ ^ 2 ∣ W.a₂ ∧ ϖ ^ (k + 2) ∣ W.a₃ ∧ ϖ ^ (k + 3) ∣ W.a₄ ∧
     ϖ ^ (2 * k + 4) ∣ W.a₆
 
-/-- The equation is at an even stage `n = 2k + 2` of the `Iₙ*` subprocedure of Tate's
-algorithm: `ϖ ∣ a₁`, `ϖ ∥ a₂`, `ϖ^(k+3) ∣ a₃`, `ϖ^(k+3) ∣ a₄` and `ϖ^(2k+5) ∣ a₆`. -/
+/-- The equation is at an even stage $`n = 2k + 2` of the $`I_n^*` subprocedure of Tate's algorithm:
+$`\varpi \mid a_1`, $`\varpi \parallel a_2`, $`\varpi^{k+3} \mid a_3`, $`\varpi^{k+3} \mid a_4` and
+$`\varpi^{2k+5} \mid a_6`. -/
 def IsTateEvenStage (ϖ : R) (k : ℕ) (W : WeierstrassCurve R) : Prop :=
   ϖ ∣ W.a₁ ∧ ϖ ∣ W.a₂ ∧ ¬ ϖ ^ 2 ∣ W.a₂ ∧ ϖ ^ (k + 3) ∣ W.a₃ ∧ ϖ ^ (k + 3) ∣ W.a₄ ∧
     ϖ ^ (2 * k + 5) ∣ W.a₆
 
-/-- Unfolding `IsTateOddStage`. -/
+/-- Unfolding {name}`IsTateOddStage`. -/
 @[simp]
 theorem isTateOddStage_iff {k : ℕ} {W : WeierstrassCurve R} :
     IsTateOddStage ϖ k W ↔ ϖ ∣ W.a₁ ∧ ϖ ∣ W.a₂ ∧ ¬ ϖ ^ 2 ∣ W.a₂ ∧ ϖ ^ (k + 2) ∣ W.a₃ ∧
       ϖ ^ (k + 3) ∣ W.a₄ ∧ ϖ ^ (2 * k + 4) ∣ W.a₆ :=
   Iff.rfl
 
-/-- Unfolding `IsTateEvenStage`. -/
+/-- Unfolding {name}`IsTateEvenStage`. -/
 @[simp]
 theorem isTateEvenStage_iff {k : ℕ} {W : WeierstrassCurve R} :
     IsTateEvenStage ϖ k W ↔ ϖ ∣ W.a₁ ∧ ϖ ∣ W.a₂ ∧ ¬ ϖ ^ 2 ∣ W.a₂ ∧ ϖ ^ (k + 3) ∣ W.a₃ ∧
       ϖ ^ (k + 3) ∣ W.a₄ ∧ ϖ ^ (2 * k + 5) ∣ W.a₆ :=
   Iff.rfl
 
-/-- At stage `n = 2k + 1`, `ϖ^(n+6) ∣ Δ`. -/
+/-- At stage $`n = 2k + 1`, $`\varpi^{n+6} \mid \Delta`. -/
 theorem IsTateOddStage.pow_dvd_Δ {k : ℕ} {W : WeierstrassCurve R}
     (hW : IsTateOddStage ϖ k W) : ϖ ^ (2 * k + 7) ∣ W.Δ := by
   obtain ⟨⟨x₁, h₁⟩, ⟨x₂, h₂⟩, -, ⟨x₃, h₃⟩, ⟨x₄, h₄⟩, ⟨x₆, h₆⟩⟩ := hW
@@ -132,7 +149,7 @@ theorem IsTateOddStage.pow_dvd_Δ {k : ℕ} {W : WeierstrassCurve R}
   rw [Δ, hb₂, hb₄, hb₆, hb₈]
   ring
 
-/-- At stage `n = 2k + 2`, `ϖ^(n+6) ∣ Δ`. -/
+/-- At stage $`n = 2k + 2`, $`\varpi^{n+6} \mid \Delta`. -/
 theorem IsTateEvenStage.pow_dvd_Δ {k : ℕ} {W : WeierstrassCurve R}
     (hW : IsTateEvenStage ϖ k W) : ϖ ^ (2 * k + 8) ∣ W.Δ := by
   obtain ⟨⟨x₁, h₁⟩, ⟨x₂, h₂⟩, -, ⟨x₃, h₃⟩, ⟨x₄, h₄⟩, ⟨x₆, h₆⟩⟩ := hW
@@ -152,13 +169,15 @@ theorem IsTateEvenStage.pow_dvd_Δ {k : ℕ} {W : WeierstrassCurve R}
 
 variable [IsDomain R] [IsDiscreteValuationRing R]
 
-/-- **Tate's algorithm, Step 7: moving the double root to `0`.** Over a discrete valuation ring
-with uniformiser `ϖ`, let `W` be an equation in the normal form of Step 6, with `ϖ ∣ a₁`,
-`ϖ² ∣ a₃`, `a₂ = ϖ A₂`, `a₄ = ϖ² A₄` and `a₆ = ϖ³ A₆`, and let `ρ` be a double root of the residue
-cubic `P(T) = T³ + A₂ T² + A₄ T + A₆` which is not a triple root: `P(ρ) = 0`, `P'(ρ) = 0` and
-`3 ρ + A₂ ≠ 0`, the last saying that the third root `-A₂ - 2 ρ` of `P` differs from `ρ`. Then a
-translation `x ↦ x + r` with `r ∈ R` produces an equation with `ϖ ∣ a₁`, `ϖ ∣ a₂` but `ϖ² ∤ a₂`,
-`ϖ² ∣ a₃`, `ϖ³ ∣ a₄` and `ϖ⁴ ∣ a₆`. -/
+/-- *Tate's algorithm, Step 7: moving the double root to $`0`.* Over a discrete valuation ring with
+uniformiser {lean}`ϖ`, let {lean}`W` be an equation in the normal form of Step 6, with
+$`\varpi \mid a_1`, $`\varpi^2 \mid a_3`, $`a_2 = \varpi A_2`, $`a_4 = \varpi^2 A_4` and
+$`a_6 = \varpi^3 A_6`, and let {lean}`ρ` be a double root of the residue cubic
+$`P(T) = T^3 + A_2 T^2 + A_4 T + A_6` which is not a triple root: $`P(\rho) = 0`, $`P'(\rho) = 0`
+and $`3 \rho + A_2 \ne 0`, the last saying that the third root $`-A_2 - 2 \rho` of $`P` differs from
+{lean}`ρ`. Then a translation $`x \mapsto x + r` with $`r \in R` produces an equation with
+$`\varpi \mid a_1`, $`\varpi \mid a_2` but $`\varpi^2 \nmid a_2`, $`\varpi^2 \mid a_3`,
+$`\varpi^3 \mid a_4` and $`\varpi^4 \mid a_6`. -/
 theorem exists_variableChange_not_sq_dvd_a₂_and_pow_dvd_a₄_a₆ (hϖ : Irreducible ϖ)
     (W : WeierstrassCurve R) (h₁ : ϖ ∣ W.a₁) (h₃ : ϖ ^ 2 ∣ W.a₃) {A₂ A₄ A₆ : R}
     (hA₂ : W.a₂ = ϖ * A₂) (hA₄ : W.a₄ = ϖ ^ 2 * A₄) (hA₆ : W.a₆ = ϖ ^ 3 * A₆)
@@ -206,12 +225,13 @@ theorem exists_variableChange_not_sq_dvd_a₂_and_pow_dvd_a₄_a₆ (hϖ : Irred
     rw [this, pow_succ]
     exact mul_dvd_mul_left _ e₆
 
-/-- **Completing the square in `y`.** Over a discrete valuation ring with uniformiser `ϖ` and
-perfect residue field, let `W` be an equation with `ϖ^m ∣ a₃` and `ϖ^(2m) ∣ a₆` whose quadratic
-`Y² + (a₃/ϖ^m) Y − a₆/ϖ^(2m)` has a double root modulo `ϖ`, that is `ϖ^(2m+1) ∣ b₆`. Then a
-translation `y ↦ y + t` with `ϖ^m ∣ t` moves the double root to `0`: the new equation has
-`ϖ^(m+1) ∣ a₃` and `ϖ^(2m+1) ∣ a₆`. The translation fixes `a₁` and `a₂` and changes `a₄` to
-`a₄ − t a₁`. -/
+/-- *Completing the square in $`y`.* Over a discrete valuation ring with uniformiser {lean}`ϖ` and
+perfect residue field, let {lean}`W` be an equation with $`\varpi^m \mid a_3` and
+$`\varpi^{2m} \mid a_6` whose quadratic $`Y^2 + (a_3/\varpi^m) Y - a_6/\varpi^{2m}` has a double
+root modulo {lean}`ϖ`, that is $`\varpi^{2m+1} \mid b_6`. Then a translation $`y \mapsto y + t` with
+$`\varpi^m \mid t` moves the double root to $`0`: the new equation has $`\varpi^{m+1} \mid a_3` and
+$`\varpi^{2m+1} \mid a_6`. The translation fixes {name}`a₁` and {name}`a₂` and changes {name}`a₄` to
+$`a_4 - t a_1`. -/
 theorem exists_pow_dvd_and_variableChange_pow_dvd_a₃_a₆ [PerfectField (ResidueField R)]
     (hϖ : Irreducible ϖ) (W : WeierstrassCurve R) {m : ℕ} (h₃ : ϖ ^ m ∣ W.a₃)
     (h₆ : ϖ ^ (2 * m) ∣ W.a₆) (hb₆ : ϖ ^ (2 * m + 1) ∣ W.b₆) :
@@ -243,13 +263,14 @@ theorem exists_pow_dvd_and_variableChange_pow_dvd_a₃_a₆ [PerfectField (Resid
     rw [this, pow_succ]
     exact mul_dvd_mul_left _ hτ₂
 
-/-- **Completing the square in `x`.** Over a discrete valuation ring with uniformiser `ϖ` and
-perfect residue field, let `m ≥ 2` and let `W` be an equation with `ϖ ∣ a₂` but `ϖ² ∤ a₂`,
-`ϖ^(m+1) ∣ a₄` and `ϖ^(2m+1) ∣ a₆`, whose quadratic `(a₂/ϖ) X² + (a₄/ϖ^(m+1)) X + a₆/ϖ^(2m+1)`
-has a double root modulo `ϖ`, that is `ϖ^(2m+3) ∣ discrim a₂ a₄ a₆ = a₄² − 4 a₂ a₆`. Then a
-translation `x ↦ x + r` with `ϖ^m ∣ r` moves the double root to `0`: the new equation has
-`ϖ^(m+2) ∣ a₄` and `ϖ^(2m+2) ∣ a₆`. The translation fixes `a₁`, changes `a₂` to `a₂ + 3 r` and
-`a₃` to `a₃ + r a₁`. -/
+/-- *Completing the square in $`x`.* Over a discrete valuation ring with uniformiser {lean}`ϖ` and
+perfect residue field, let $`m \ge 2` and let {lean}`W` be an equation with $`\varpi \mid a_2` but
+$`\varpi^2 \nmid a_2`, $`\varpi^{m+1} \mid a_4` and $`\varpi^{2m+1} \mid a_6`, whose quadratic
+$`(a_2/\varpi) X^2 + (a_4/\varpi^{m+1}) X + a_6/\varpi^{2m+1}` has a double root modulo {lean}`ϖ`,
+that is $`\varpi^{2m+3} \mid \operatorname{discrim}(a_2, a_4, a_6) = a_4^2 - 4 a_2 a_6`. Then a
+translation $`x \mapsto x + r` with $`\varpi^m \mid r` moves the double root to $`0`: the new
+equation has $`\varpi^{m+2} \mid a_4` and $`\varpi^{2m+2} \mid a_6`. The translation fixes
+{name}`a₁`, changes {name}`a₂` to $`a_2 + 3 r` and {name}`a₃` to $`a_3 + r a_1`. -/
 theorem exists_pow_dvd_and_variableChange_pow_dvd_a₄_a₆ [PerfectField (ResidueField R)]
     (hϖ : Irreducible ϖ) (W : WeierstrassCurve R) {m : ℕ} (hm : 2 ≤ m) (h₂ : ϖ ∣ W.a₂)
     (h₂' : ¬ ϖ ^ 2 ∣ W.a₂) (h₄ : ϖ ^ (m + 1) ∣ W.a₄) (h₆ : ϖ ^ (2 * m + 1) ∣ W.a₆)
@@ -293,8 +314,8 @@ theorem exists_pow_dvd_and_variableChange_pow_dvd_a₄_a₆ [PerfectField (Resid
     simp only [inv_one, Units.val_one, one_pow, one_mul, zero_mul, sub_zero, mul_zero]
     linear_combination ϖ ^ (2 * n + 5) * hv
 
-/-- If the quadratic of an odd stage `2k + 1` has a double root, a translation `y ↦ y + t` reaches
-the even stage `2k + 2`. -/
+/-- If the quadratic of an odd stage $`2k + 1` has a double root, a translation $`y \mapsto y + t`
+reaches the even stage $`2k + 2`. -/
 private theorem IsTateOddStage.exists_isTateEvenStage [PerfectField (ResidueField R)]
     (hϖ : Irreducible ϖ) {k : ℕ} {W : WeierstrassCurve R} (hW : IsTateOddStage ϖ k W)
     (hb₆ : ϖ ^ (2 * k + 5) ∣ W.b₆) :
@@ -309,8 +330,8 @@ private theorem IsTateOddStage.exists_isTateEvenStage [PerfectField (ResidueFiel
   rw [this]
   exact dvd_sub h₄ (pow_succ ϖ (k + 2) ▸ mul_dvd_mul ht h₁)
 
-/-- If the quadratic of an even stage `2k + 2` has a double root, a translation `x ↦ x + r`
-reaches the odd stage `2k + 3`. -/
+/-- If the quadratic of an even stage $`2k + 2` has a double root, a translation $`x \mapsto x + r`
+reaches the odd stage $`2k + 3`. -/
 private theorem IsTateEvenStage.exists_isTateOddStage [PerfectField (ResidueField R)]
     (hϖ : Irreducible ϖ) {k : ℕ} {W : WeierstrassCurve R} (hW : IsTateEvenStage ϖ k W)
     (hd : ϖ ^ (2 * k + 7) ∣ discrim W.a₂ W.a₄ W.a₆) :
@@ -330,15 +351,18 @@ private theorem IsTateEvenStage.exists_isTateOddStage [PerfectField (ResidueFiel
   · rw [hV₃]
     exact dvd_add h₃ (pow_succ ϖ (k + 2) ▸ mul_dvd_mul hr h₁)
 
-/-- **The `Iₙ*` subprocedure of Tate's algorithm terminates.** Over a discrete valuation ring with
-uniformiser `ϖ` and perfect residue field, let `W` be an equation with nonzero discriminant in the
-normal form of Step 7: `ϖ ∣ a₁`, `ϖ ∣ a₂` but `ϖ² ∤ a₂`, `ϖ² ∣ a₃`, `ϖ³ ∣ a₄` and `ϖ⁴ ∣ a₆`. Then
-a translation `x ↦ x + r`, `y ↦ y + t` over `R` produces an equation with `ϖ ∣ a₁`, `ϖ ∣ a₂` and
-`ϖ² ∤ a₂` on which the subprocedure stops, at an odd stage `n = 2k + 1`:
-`ϖ^(k+2) ∣ a₃`, `ϖ^(k+3) ∣ a₄`, `ϖ^(2k+4) ∣ a₆` and `ϖ^(2k+5) ∤ b₆`; or at an even stage
-`n = 2k + 2`: `ϖ^(k+3) ∣ a₃`, `ϖ^(k+3) ∣ a₄`, `ϖ^(2k+5) ∣ a₆` and
-`ϖ^(2k+7) ∤ discrim a₂ a₄ a₆`. In both cases `ϖ^(n+6) ∣ Δ`. (In Tate's algorithm the stopping
-stage `n` gives the reduction symbol `Iₙ*`; that identification is not part of this statement.) -/
+/-- *The $`I_n^*` subprocedure of Tate's algorithm terminates.* Over a discrete valuation ring with
+uniformiser {lean}`ϖ` and perfect residue field, let {lean}`W` be an equation with nonzero
+discriminant in the normal form of Step 7: $`\varpi \mid a_1`, $`\varpi \mid a_2` but
+$`\varpi^2 \nmid a_2`, $`\varpi^2 \mid a_3`, $`\varpi^3 \mid a_4` and $`\varpi^4 \mid a_6`. Then a
+translation $`x \mapsto x + r`, $`y \mapsto y + t` over {lean}`R` produces an equation with
+$`\varpi \mid a_1`, $`\varpi \mid a_2` and $`\varpi^2 \nmid a_2` on which the subprocedure stops, at
+an odd stage $`n = 2k + 1`: $`\varpi^{k+2} \mid a_3`, $`\varpi^{k+3} \mid a_4`,
+$`\varpi^{2k+4} \mid a_6` and $`\varpi^{2k+5} \nmid b_6`; or at an even stage $`n = 2k + 2`:
+$`\varpi^{k+3} \mid a_3`, $`\varpi^{k+3} \mid a_4`, $`\varpi^{2k+5} \mid a_6` and
+$`\varpi^{2k+7} \nmid \operatorname{discrim}(a_2, a_4, a_6)`. In both cases
+$`\varpi^{n+6} \mid \Delta`. (In Tate's algorithm the stopping stage $`n` gives the reduction symbol
+$`I_n^*`; that identification is not part of this statement.) -/
 theorem exists_variableChange_not_pow_dvd_b₆_or_discrim [PerfectField (ResidueField R)]
     (hϖ : Irreducible ϖ) (W : WeierstrassCurve R) (hΔ : W.Δ ≠ 0) (h₁ : ϖ ∣ W.a₁)
     (h₂ : ϖ ∣ W.a₂) (h₂' : ¬ ϖ ^ 2 ∣ W.a₂) (h₃ : ϖ ^ 2 ∣ W.a₃) (h₄ : ϖ ^ 3 ∣ W.a₄)

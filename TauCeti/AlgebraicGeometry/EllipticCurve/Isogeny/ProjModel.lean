@@ -11,56 +11,65 @@ public import TauCeti.AlgebraicGeometry.EllipticCurve.Scheme.Place
 import TauCeti.AlgebraicGeometry.Curves.Restrict
 import TauCeti.AlgebraicGeometry.EllipticCurve.Isogeny.InfinityPlace.Basic
 import TauCeti.AlgebraicGeometry.RationalPoint.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Isogenies are the pointed morphisms of projective models
 
-Let `W₁` and `W₂` be elliptic Weierstrass curves over a field `K`, with projective models
-`E₁ = projModel W₁` and `E₂ = projModel W₂`, regular proper curves over `K`
-(`WeierstrassCurve.projModelCurve`) whose function fields
-are identified with the function fields `K(W₁)` and `K(W₂)` of the affine equations
-(`WeierstrassCurve.projModelFunctionFieldEquiv`). An isogeny `φ : W₁ → W₂` in the sense of
-`TauCeti.Isogeny` is a coordinate pullback `K[W₂] → K(W₁)` sending the point at infinity to the
-point at infinity; it extends to a `K`-embedding `φ^* : K(W₂) → K(W₁)`
-(`TauCeti.Isogeny.fieldPullback`).
+Let $`W_1` and $`W_2` be elliptic Weierstrass curves over a field $`K`, with projective models
+$`E_1 = \operatorname{projModel}(W_1)` and $`E_2 = \operatorname{projModel}(W_2)`, regular proper
+curves over $`K` ({name}`WeierstrassCurve.projModelCurve`) whose function fields are identified with
+the function fields $`K(W_1)` and $`K(W_2)` of the affine equations
+({name}`WeierstrassCurve.projModelFunctionFieldEquiv`). An isogeny $`\varphi : W_1 \to W_2` in the
+sense of {name}`TauCeti.Isogeny` is a coordinate pullback $`K[W_2] \to K(W_1)` sending the point at
+infinity to the point at infinity; it extends to a $`K`-embedding $`\varphi^* : K(W_2) \to K(W_1)`
+({name}`TauCeti.Isogeny.fieldPullback`).
 
-This file proves that **isogenies `W₁ → W₂` correspond exactly to the dominant `K`-morphisms
-`E₁ ⟶ E₂` carrying the zero section `O₁` to the zero section `O₂`**. A `K`-embedding of function
-fields induces a unique dominant `K`-morphism of regular proper curves
-(`TauCeti.AlgebraicGeometry.RegularProperCurveCat.homOfAlgHom`), and the condition at infinity
+This file proves that *isogenies $`W_1 \to W_2` correspond exactly to the dominant $`K`-morphisms
+$`E_1 \longrightarrow E_2` carrying the zero section $`O_1` to the zero section $`O_2`*. A
+$`K`-embedding of function fields induces a unique dominant $`K`-morphism of regular proper curves
+({name}`TauCeti.AlgebraicGeometry.RegularProperCurveCat.homOfAlgHom`), and the condition at infinity
 matches on both sides:
 
-* the point `O` of `E = projModel W` is the point of the place at infinity of `K(W)`
-  (`WeierstrassCurve.projModelCodimensionOnePointEquivPlace_projModelZeroPoint`);
-* a morphism of curves sends `O₁` to `O₂` exactly when the place of `O₁` lies over the place of
-  `O₂` (`TauCeti.AlgebraicGeometry.RegularProperCurveCat.hom_apply_eq_iff_isEquiv_comap`), that
-  is, when the place at infinity of `K(W₁)` restricts to the place at infinity of `K(W₂)`;
-* the latter is exactly the condition `MapsInfinity` of an isogeny
-  (`TauCeti.CoordinatePullback.mapsInfinity_iff_isEquiv_comap_infinityPlace`);
-* since `O₁` and `O₂` are `K`-rational points, `f (O₁) = O₂` on points is the equality
-  `O₁ ≫ f = O₂` of sections (`TauCeti.AlgebraicGeometry.comp_eq_comp_iff_of_section`).
+* the point $`O` of $`E = \operatorname{projModel}(W)` is the point of the place at infinity of
+  $`K(W)` ({name}`WeierstrassCurve.projModelCodimensionOnePointEquivPlace_projModelZeroPoint`);
+* a morphism of curves sends $`O_1` to $`O_2` exactly when the place of $`O_1` lies over the place
+  of $`O_2`
+  ({name}`TauCeti.AlgebraicGeometry.RegularProperCurveCat.hom_apply_eq_iff_isEquiv_comap`), that is,
+  when the place at infinity of $`K(W_1)` restricts to the place at infinity of $`K(W_2)`;
+* the latter is exactly the condition
+  {name (full := TauCeti.CoordinatePullback.MapsInfinity)}`MapsInfinity` of an isogeny
+  ({name}`TauCeti.CoordinatePullback.mapsInfinity_iff_isEquiv_comap_infinityPlace`);
+* since $`O_1` and $`O_2` are $`K`-rational points, $`f (O_1) = O_2` on points is the equality
+  $`O_1 \gg f = O_2` of sections ({name}`TauCeti.AlgebraicGeometry.comp_eq_comp_iff_of_section`).
 
 The correspondence respects identities and composition.
 
 ## Main definitions
 
-* `TauCeti.Isogeny.toProjModelHom φ`: the dominant `K`-morphism `E₁ ⟶ E₂` induced by an isogeny.
-* `TauCeti.Isogeny.equivProjModelHom`: isogenies `W₁ → W₂` are the dominant `K`-morphisms
-  `E₁ ⟶ E₂` with `O₁ ≫ f = O₂`.
+* {forward}`TauCeti.Isogeny.toProjModelHom` φ: the dominant $`K`-morphism $`E_1 \longrightarrow E_2`
+  induced by an isogeny.
+* {forward}`TauCeti.Isogeny.equivProjModelHom`: isogenies $`W_1 \to W_2` are the dominant
+  $`K`-morphisms $`E_1 \longrightarrow E_2` with $`O_1 \gg f = O_2`.
 
 ## Main results
 
-* `TauCeti.Isogeny.projModelFunctionFieldEquiv_functionFieldMap_toProjModelHom`: the pullback of
-  rational functions along `toProjModelHom φ` is the function-field pullback `φ^*`.
-* `TauCeti.Isogeny.projModelZero_comp_toProjModelHom`: `toProjModelHom φ` carries `O₁` to `O₂`.
-* `TauCeti.Isogeny.toProjModelHom_id` and `TauCeti.Isogeny.toProjModelHom_comp`: functoriality.
-* `TauCeti.Isogeny.fieldPullback_equivProjModelHom_symm_apply`: the isogeny attached to a pointed
-  morphism `f` has function-field pullback `f^*`.
+* {forward}`TauCeti.Isogeny.projModelFunctionFieldEquiv_functionFieldMap_toProjModelHom`: the
+  pullback of rational functions along {forward}`TauCeti.Isogeny.toProjModelHom` φ is the
+  function-field pullback $`\varphi^*`.
+* {forward}`TauCeti.Isogeny.projModelZero_comp_toProjModelHom`:
+  {forward}`TauCeti.Isogeny.toProjModelHom` φ carries $`O_1` to $`O_2`.
+* {forward}`TauCeti.Isogeny.toProjModelHom_id` and {forward}`TauCeti.Isogeny.toProjModelHom_comp`:
+  functoriality.
+* {forward}`TauCeti.Isogeny.fieldPullback_equivProjModelHom_symm_apply`: the isogeny attached to a
+  pointed morphism $`f` has function-field pullback $`f^*`.
 
 ## References
 
-* [J. H. Silverman, *The Arithmetic of Elliptic Curves*][silverman2009], II.2 and III.4.
-* R. Hartshorne, *Algebraic Geometry*, GTM 52, Springer, 1977, Corollary I.6.12.
+* {cite "silverman2009"}[J. H. Silverman, _The Arithmetic of Elliptic Curves_], II.2 and III.4.
+* R. Hartshorne, _Algebraic Geometry_, GTM 52, Springer, 1977, Corollary I.6.12.
 -/
 
 public section
@@ -84,8 +93,8 @@ variable {K : Type u} [Field K] {W₁ W₂ W₃ : WeierstrassCurve K}
   [W₁.IsElliptic] [W₂.IsElliptic] [W₃.IsElliptic]
 
 omit [W₁.IsElliptic] [W₂.IsElliptic] in
-/-- Transport of `K`-embeddings of function fields from the projective models to the affine
-equations, along `projModelFunctionFieldBaseAlgEquiv`. -/
+/-- Transport of {lean}`K`-embeddings of function fields from the projective models to the affine
+equations, along {name}`projModelFunctionFieldBaseAlgEquiv`. -/
 private noncomputable abbrev pullbackEquiv :
     (W₂.projModel.functionField →ₐ[K] W₁.projModel.functionField) ≃
       (W₂.toAffine.FunctionField →ₐ[K] W₁.toAffine.FunctionField) :=
@@ -119,8 +128,8 @@ private theorem affinePullback_comp (f : W₁.projModelCurve ⟶ W₂.projModelC
   (congrArg pullbackEquiv (Scheme.Hom.functionFieldAlgHom_comp K f.hom g.hom)).trans
     (AlgEquiv.arrowCongr_comp _ W₂.projModelFunctionFieldBaseAlgEquiv _ _ _)
 
-/-- A `K`-embedding of the function fields of the affine equations, read on the function fields of
-the projective models. -/
+/-- A {lean}`K`-embedding of the function fields of the affine equations, read on the function
+fields of the projective models. -/
 private noncomputable def projPullback
     (σ : W₂.toAffine.FunctionField →ₐ[K] W₁.toAffine.FunctionField) :
     W₂.projModel.functionField →ₐ[K] W₁.projModel.functionField :=
@@ -133,8 +142,9 @@ private theorem affinePullback_homOfAlgHom
   rw [affinePullback, RegularProperCurveCat.functionFieldAlgHom_homOfAlgHom, projPullback,
     Equiv.apply_symm_apply]
 
-/-- **A morphism of projective models carries `O₁` to `O₂` exactly when the place at infinity of
-`K(W₁)` restricts to the place at infinity of `K(W₂)`** along the pullback of rational functions. -/
+/-- *A morphism of projective models carries $`O_1` to $`O_2` exactly when the place at infinity of
+$`K(W_1)` restricts to the place at infinity of $`K(W_2)`* along the pullback of rational functions.
+-/
 private theorem projModelZero_comp_eq_iff (f : W₁.projModelCurve ⟶ W₂.projModelCurve) :
     W₁.projModelZero ≫ f.hom = W₂.projModelZero ↔
       ((Affine.infinityPlace W₁.toAffine).comap (affinePullback f).toRingHom).IsEquiv
@@ -167,9 +177,10 @@ private theorem projModelZero_comp_eq_iff (f : W₁.projModelCurve ⟶ W₂.proj
 
 namespace Isogeny
 
-/-- **The morphism of projective models induced by an isogeny**: the unique dominant `K`-morphism
-`projModel W₁ ⟶ projModel W₂` whose pullback of rational functions is the function-field pullback
-`φ^* : K(W₂) → K(W₁)` (`projModelFunctionFieldEquiv_functionFieldMap_toProjModelHom`). -/
+/-- *The morphism of projective models induced by an isogeny*: the unique dominant
+{lean}`K`-morphism {lean}`projModel W₁ ⟶ projModel W₂` whose pullback of rational functions is the
+function-field pullback $`\varphi^* : K(W_2) \to K(W_1)`
+({forward}`projModelFunctionFieldEquiv_functionFieldMap_toProjModelHom`). -/
 noncomputable def toProjModelHom (φ : Isogeny W₁.toAffine W₂.toAffine) :
     W₁.projModelCurve ⟶ W₂.projModelCurve :=
   RegularProperCurveCat.homOfAlgHom (projPullback φ.fieldPullback)
@@ -178,8 +189,8 @@ private theorem affinePullback_toProjModelHom (φ : Isogeny W₁.toAffine W₂.t
     affinePullback φ.toProjModelHom = φ.fieldPullback :=
   affinePullback_homOfAlgHom _
 
-/-- **The pullback of rational functions along `toProjModelHom φ` is `φ^*`**, read through the
-identifications of the function fields of the projective models with those of the affine
+/-- *The pullback of rational functions along {lean}`toProjModelHom φ` is $`\varphi^*`*, read
+through the identifications of the function fields of the projective models with those of the affine
 equations. -/
 @[simp]
 theorem projModelFunctionFieldEquiv_functionFieldMap_toProjModelHom
@@ -190,7 +201,7 @@ theorem projModelFunctionFieldEquiv_functionFieldMap_toProjModelHom
   rw [← Scheme.Hom.functionFieldAlgHom_apply K, ← affinePullback_apply,
     affinePullback_toProjModelHom]
 
-/-- **The morphism induced by an isogeny carries `O₁` to `O₂`.** -/
+/-- *The morphism induced by an isogeny carries $`O_1` to $`O_2`.* -/
 @[simp]
 theorem projModelZero_comp_toProjModelHom (φ : Isogeny W₁.toAffine W₂.toAffine) :
     W₁.projModelZero ≫ φ.toProjModelHom.hom = W₂.projModelZero := by
@@ -215,10 +226,11 @@ theorem toProjModelHom_comp (ψ : Isogeny W₂.toAffine W₃.toAffine)
   rw [affinePullback_toProjModelHom, comp_fieldPullback, affinePullback_comp,
     affinePullback_toProjModelHom, affinePullback_toProjModelHom]
 
-/-- **Isogenies are the pointed morphisms of projective models**: isogenies `W₁ → W₂` correspond
-to the dominant `K`-morphisms `f : projModel W₁ ⟶ projModel W₂` carrying the zero section to the
-zero section, `O₁ ≫ f = O₂`. An isogeny goes to the morphism with pullback of rational functions
-`φ^*` (`toProjModelHom`). -/
+/-- *Isogenies are the pointed morphisms of projective models*: isogenies $`W_1 \to W_2` correspond
+to the dominant {lean}`K`-morphisms
+$`f : \operatorname{projModel}(W_1) \longrightarrow \operatorname{projModel}(W_2)` carrying the zero
+section to the zero section, $`O_1 \gg f = O_2`. An isogeny goes to the morphism with pullback of
+rational functions $`\varphi^*` ({name}`toProjModelHom`). -/
 noncomputable def equivProjModelHom :
     Isogeny W₁.toAffine W₂.toAffine ≃
       {f : W₁.projModelCurve ⟶ W₂.projModelCurve // W₁.projModelZero ≫ f.hom = W₂.projModelZero}
@@ -240,9 +252,9 @@ theorem coe_equivProjModelHom_apply (φ : Isogeny W₁.toAffine W₂.toAffine) :
     (equivProjModelHom φ : W₁.projModelCurve ⟶ W₂.projModelCurve) = φ.toProjModelHom :=
   (rfl)
 
-/-- The function-field pullback of the isogeny attached to a pointed morphism `f` of projective
-models is the pullback of rational functions along `f`, read through the identifications of the
-function fields. -/
+/-- The function-field pullback of the isogeny attached to a pointed morphism {lean}`f` of
+projective models is the pullback of rational functions along {lean}`f`, read through the
+identifications of the function fields. -/
 @[simp]
 theorem fieldPullback_equivProjModelHom_symm_apply (f : W₁.projModelCurve ⟶ W₂.projModelCurve)
     (hf : W₁.projModelZero ≫ f.hom = W₂.projModelZero) (z : W₂.toAffine.FunctionField) :

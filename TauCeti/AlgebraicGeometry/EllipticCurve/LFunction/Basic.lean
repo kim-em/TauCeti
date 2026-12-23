@@ -8,30 +8,35 @@ module
 public import Mathlib.AlgebraicGeometry.EllipticCurve.LFunction
 import Mathlib.FieldTheory.Finite.Basic
 public import TauCeti.NumberTheory.LSeries.Continuation
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# Multiplicativity of the `L`-function of a Weierstrass curve
+# Multiplicativity of the $`L`-function of a Weierstrass curve
 
-Mathlib's `WeierstrassCurve.LFunction` is the formal Euler product, over the primes of a number
-field, of the local Euler factors `WeierstrassCurve.localEulerFactor`, each the Dirichlet series
-`1 / f(q⁻ˢ)` of a local polynomial `f` with constant term `1`. This file shows that every local
-factor, and hence the Euler product, is a multiplicative arithmetic function. In particular the
-first coefficient of the `L`-function is `1`, so its `L`-series is not the zero series, and every
-analytic continuation of it (`LSeries.IsContinuationOn`) vanishes to finite order at each point of
-its domain. This makes the order of vanishing and the leading Taylor coefficient of the `L`-function
-at `s = 1`, the analytic side of the Birch–Swinnerton-Dyer conjecture, honest finite data.
+Mathlib's {name}`WeierstrassCurve.LFunction` is the formal Euler product, over the primes of a
+number field, of the local Euler factors {name}`WeierstrassCurve.localEulerFactor`, each the
+Dirichlet series $`1 / f(q^{-s})` of a local polynomial $`f` with constant term $`1`. This file
+shows that every local factor, and hence the Euler product, is a multiplicative arithmetic function.
+In particular the first coefficient of the $`L`-function is $`1`, so its $`L`-series is not the zero
+series, and every analytic continuation of it ({name}`LSeries.IsContinuationOn`) vanishes to finite
+order at each point of its domain. This makes the order of vanishing and the leading Taylor
+coefficient of the $`L`-function at $`s = 1`, the analytic side of the Birch–Swinnerton-Dyer
+conjecture, honest finite data.
 
 ## Main results
 
-* `WeierstrassCurve.isMultiplicative_localEulerFactor`: each local Euler factor is multiplicative.
-* `WeierstrassCurve.isMultiplicative_LFunction`: the `L`-function is multiplicative.
-* `WeierstrassCurve.LFunction_apply_one`: its first coefficient is `1`.
-* `WeierstrassCurve.analyticOrderAt_ne_top_of_isContinuationOn`: a continuation of the `L`-series
-  has finite order of vanishing at each point of its domain.
+* {forward}`WeierstrassCurve.isMultiplicative_localEulerFactor`: each local Euler factor is
+  multiplicative.
+* {forward}`WeierstrassCurve.isMultiplicative_LFunction`: the $`L`-function is multiplicative.
+* {forward}`WeierstrassCurve.LFunction_apply_one`: its first coefficient is $`1`.
+* {forward}`WeierstrassCurve.analyticOrderAt_ne_top_of_isContinuationOn`: a continuation of the
+  $`L`-series has finite order of vanishing at each point of its domain.
 
 ## References
 
-* [J. Silverman, *The Arithmetic of Elliptic Curves*][silverman2009], Appendix C, §16.
+* {cite "silverman2009"}[J. Silverman, _The Arithmetic of Elliptic Curves_], Appendix C, §16.
 -/
 
 public section
@@ -45,13 +50,13 @@ section LocalField
 variable (R : Type*) [CommRing R] [IsDomain R] [IsDiscreteValuationRing R] {K : Type*}
   [Field K] [Algebra R K] [IsFractionRing R K] (W : WeierstrassCurve K)
 
-/-- The local power series `1 / f(T)` of a Weierstrass curve has constant term `1`. -/
+/-- The local power series $`1 / f(T)` of a Weierstrass curve has constant term $`1`. -/
 @[simp]
 theorem constantCoeff_localPowerSeries : (W.localPowerSeries R).constantCoeff = 1 := by
   simp [localPowerSeries, PowerSeries.constantCoeff_invOfUnit]
 
-/-- **The local Euler factor of a Weierstrass curve is multiplicative.** When the residue field is
-finite its order is a prime power; otherwise the factor is the junk value `1`. -/
+/-- *The local Euler factor of a Weierstrass curve is multiplicative.* When the residue field is
+finite its order is a prime power; otherwise the factor is the junk value $`1`. -/
 theorem isMultiplicative_localEulerFactor : (W.localEulerFactor R).IsMultiplicative := by
   by_cases hq : IsPrimePow (Nat.card (IsLocalRing.ResidueField R))
   · exact isMultiplicative_ofPowerSeries_of_isPrimePow _ hq _ (W.constantCoeff_localPowerSeries R)
@@ -71,19 +76,19 @@ section NumberField
 
 variable {K : Type*} [Field K] [NumberField K] (W : WeierstrassCurve K)
 
-/-- **The `L`-function of a Weierstrass curve is multiplicative**, as an Euler product of
+/-- *The $`L`-function of a Weierstrass curve is multiplicative*, as an Euler product of
 multiplicative local factors. -/
 theorem isMultiplicative_LFunction : W.LFunction.IsMultiplicative :=
   isMultiplicative_eulerProduct _ fun _ ↦ isMultiplicative_localEulerFactor _ _
 
-/-- **The first coefficient of the `L`-function is `1`.** -/
+/-- *The first coefficient of the $`L`-function is $`1`.* -/
 @[simp]
 theorem LFunction_apply_one : W.LFunction 1 = 1 :=
   W.isMultiplicative_LFunction.map_one
 
-/-- **A continuation of the `L`-series vanishes to finite order**: if `F` continues the
-`L`-series of `W` to a connected open set `U`, then `F` has finite order of vanishing at every
-point of `U`. -/
+/-- *A continuation of the $`L`-series vanishes to finite order*: if {lean}`F` continues the
+$`L`-series of {lean}`W` to a connected open set {lean}`U`, then {lean}`F` has finite order of
+vanishing at every point of {lean}`U`. -/
 theorem analyticOrderAt_ne_top_of_isContinuationOn {F : ℂ → ℂ} {U : Set ℂ}
     (h : LSeries.IsContinuationOn ((↑) ∘ W.LFunction) F U) {s : ℂ} (hs : s ∈ U) :
     analyticOrderAt F s ≠ ⊤ :=

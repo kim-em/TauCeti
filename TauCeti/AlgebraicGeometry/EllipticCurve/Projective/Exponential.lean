@@ -18,78 +18,89 @@ import TauCeti.Geometry.Manifold.LocalDiffeomorph.MFDeriv
 import TauCeti.Geometry.Manifold.MFDeriv.Basic
 import TauCeti.Geometry.Manifold.MFDeriv.IsInvertible
 import TauCeti.Topology.Connected.TypeTags
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The exponential map of a complex elliptic curve
 
-The points `E(ℂ)` of an elliptic curve over `ℂ` form a compact commutative complex Lie group
-(`WeierstrassCurve.Projective.Point.instLieAddGroup`), built from the projective Weierstrass
-equation. This file constructs its **exponential map** `exp_E : ℂ →+ E(ℂ)` from the flows of
-invariant vector fields, normalized by the local parameter `-X / Y` at the origin, and develops its
-local theory intrinsically, without the Weierstrass uniformization.
+The points $`E(\mathbb{C})` of an elliptic curve over $`\mathbb{C}` form a compact commutative
+complex Lie group ({name}`WeierstrassCurve.Projective.Point.instLieAddGroup`), built from the
+projective Weierstrass equation. This file constructs its *exponential map*, an additive
+homomorphism $`\exp_E : \mathbb{C} \to E(\mathbb{C})`, from the flows of invariant vector fields,
+normalized by the local parameter $`-X / Y` at the origin, and develops its local theory
+intrinsically, without the Weierstrass uniformization.
 
-Regard `E(ℂ)` as a real Lie group by restricting scalars
-(`WeierstrassCurve.Projective.Point.instLieGroupMultiplicativeReal`). A tangent vector `v` at the
-origin generates a translation-invariant vector field; its flow for time one carries the origin to
-a point `exp v`. This tangent-space exponential is canonical, and holomorphic
-(`TauCeti.contMDiff_mulInvariantExp_complex`), but expressing its domain as `ℂ` requires a
-coordinate on the tangent space at the origin. The differential of the local parameter
-`t = -X / Y` at the origin (`WeierstrassCurve.Projective.Point.localParameter`) supplies one,
+Regard $`E(\mathbb{C})` as a real Lie group by restricting scalars
+({name}`WeierstrassCurve.Projective.Point.instLieGroupMultiplicativeReal`). A tangent vector $`v` at
+the origin generates a translation-invariant vector field; its flow for time one carries the origin
+to a point $`\exp v`. This tangent-space exponential is canonical, and holomorphic
+({name}`TauCeti.contMDiff_mulInvariantExp_complex`), but expressing its domain as $`\mathbb{C}`
+requires a coordinate on the tangent space at the origin. The differential of the local parameter
+$`t = -X / Y` at the origin ({name}`WeierstrassCurve.Projective.Point.localParameter`) supplies one,
 intrinsic to the Weierstrass equation: the tangent-space exponential has derivative the identity at
-`0` (`TauCeti.hasFDerivAt_extChartAt_mulInvariantExp_zero_complex`) and `t` is a local coordinate
-at the origin (`WeierstrassCurve.Projective.isLocalDiffeomorphAt_localParameter_zero`), so `exp_E`
-is the tangent-space exponential in the coordinate along which `t` has derivative `1` at `0`
-(`WeierstrassCurve.Projective.hasDerivAt_localParameter_exp`). As the invariant differential is
-`(1 + O(t)) dt`, this is the classical normalization under which `exp_E` pulls the invariant
-differential back to `dz` (`WeierstrassCurve.Projective.pullback_invariantDifferential_exp`).
+$`0` ({name}`TauCeti.hasFDerivAt_extChartAt_mulInvariantExp_zero_complex`) and $`t` is a local
+coordinate at the origin
+({name}`WeierstrassCurve.Projective.isLocalDiffeomorphAt_localParameter_zero`), so $`\exp_E` is the
+tangent-space exponential in the coordinate along which $`t` has derivative $`1` at $`0`
+({forward}`WeierstrassCurve.Projective.hasDerivAt_localParameter_exp`). As the invariant
+differential is $`(1 + O(t))\,dt`, this is the classical normalization under which $`\exp_E` pulls
+the invariant differential back to $`dz`
+({forward}`WeierstrassCurve.Projective.pullback_invariantDifferential_exp`).
 
-An additive homomorphism `g : ℂ → E(ℂ)` with `(t ∘ g)'(0) = 1` is automatically continuous:
-the normalization confines the cluster points of `g` at `0` to a finite set (the finite affine
-fibre `x = 0` together with the origin), and compactness and divisibility then show that the
-origin is the only one.
-It is then determined by this normalization
-(`WeierstrassCurve.Projective.eq_exp_of_hasDerivAt`): its restrictions to the real lines through `0`
-are continuous one-parameter subgroups, hence exponentials of tangent vectors
-(`exists_eq_mulInvariantOneParameterSubgroup`), and the derivative of `t ∘ g` at `0` recovers those
-vectors. A change of variables `C` with scaling factor `u` multiplies the local parameter by `u` to
-first order at the origin, as the coordinate `Z / Y` of the chart at infinity vanishes to second
-order there (`WeierstrassCurve.Projective.Point.hasMFDerivAt_affineChart_apply_one_zero`). So the
-inverse point map `(Point.addEquivVariableChange E C).symm` from `E(ℂ)` to `(C • E)(ℂ)` sends
-`exp_E (u⁻¹ z)` to `exp_{C • E} z` (`WeierstrassCurve.Projective.exp_variableChange`).
+An additive homomorphism $`g : \mathbb{C} \to E(\mathbb{C})` with $`(t \circ g)'(0) = 1` is
+automatically continuous: the normalization confines the cluster points of $`g` at $`0` to a finite
+set (the finite affine fibre $`x = 0` together with the origin), and compactness and divisibility
+then show that the origin is the only one. It is then determined by this normalization
+({forward}`WeierstrassCurve.Projective.eq_exp_of_hasDerivAt`): its restrictions to the real lines
+through $`0` are continuous one-parameter subgroups, hence exponentials of tangent vectors
+({name}`exists_eq_mulInvariantOneParameterSubgroup`), and the derivative of $`t \circ g` at $`0`
+recovers those vectors. A change of variables $`C` with scaling factor $`u` multiplies the local
+parameter by $`u` to first order at the origin, as the coordinate $`Z / Y` of the chart at infinity
+vanishes to second order there
+({name}`WeierstrassCurve.Projective.Point.hasMFDerivAt_affineChart_apply_one_zero`). So the inverse
+point map , the inverse ({name}`AddEquiv.symm`) of
+{name (full := WeierstrassCurve.Projective.Point.addEquivVariableChange)}`Point.addEquivVariableChange`
+at $`E` and $`C`, from $`E(\mathbb{C})` to $`(C \cdot E)(\mathbb{C})` sends $`\exp_E(u^{-1}(z))` to
+$`\exp_{C \cdot E} z` ({forward}`WeierstrassCurve.Projective.exp_variableChange`).
 
 The comparison with the Weierstrass uniformization, the period lattice as kernel and the global
-structure of `exp_E` are in `TauCeti.Analysis.SpecialFunctions.Elliptic.Exponential`.
+structure of $`\exp_E` are in
+{module -checked}`TauCeti.Analysis.SpecialFunctions.Elliptic.Exponential`.
 
 ## Main definitions
 
-* `WeierstrassCurve.Projective.exp`: the exponential map `exp_E : ℂ →+ E(ℂ)`.
+* {forward}`WeierstrassCurve.Projective.exp`: the exponential map $`\exp_E`, an additive
+  homomorphism from $`\mathbb{C}` to $`E(\mathbb{C})`,.
 
 ## Main results
 
-* `WeierstrassCurve.Projective.exists_exp_eq_mulInvariantExp_rescale`: `exp_E` is a rescaling of
-  the tangent-space exponential of the underlying real Lie group.
-* `WeierstrassCurve.Projective.hasDerivAt_localParameter_exp`: along `exp_E`, the local parameter
-  `-X / Y` has derivative `1` at `0`.
-* `WeierstrassCurve.Projective.eq_exp_of_hasDerivAt`: `exp_E` is the only additive homomorphism
-  with this normalization; continuity follows from it.
-* `WeierstrassCurve.Projective.contMDiff_exp`: `exp_E` is holomorphic.
-* `WeierstrassCurve.Projective.isInvertible_mfderiv_exp` and
-  `WeierstrassCurve.Projective.isLocalDiffeomorphAt_exp`: the derivative of `exp_E` is invertible at
-  every point, so `exp_E` is a local biholomorphism.
-* `WeierstrassCurve.Projective.isOpenMap_exp` and `WeierstrassCurve.Projective.exp_surjective`:
-  `exp_E` is an open map, onto `E(ℂ)` once `E(ℂ)` is known to be connected.
-* `WeierstrassCurve.Projective.pullback_invariantDifferential_exp`: the global holomorphic,
-  nowhere-zero invariant differential pulls back to `dz`.
-* `WeierstrassCurve.Projective.mvfderiv_eq_invariantDifferential_of_exp_comp_eventuallyEq_id`:
-  a continuous local inverse of `exp_E` integrates the invariant differential.
-* `WeierstrassCurve.Projective.exp_variableChange`: the rescaling of `exp_E` under a change of
-  variables.
+* {forward}`WeierstrassCurve.Projective.exists_exp_eq_mulInvariantExp_rescale`: $`\exp_E` is a
+  rescaling of the tangent-space exponential of the underlying real Lie group.
+* {forward}`WeierstrassCurve.Projective.hasDerivAt_localParameter_exp`: along $`\exp_E`, the local
+  parameter $`-X / Y` has derivative $`1` at $`0`.
+* {forward}`WeierstrassCurve.Projective.eq_exp_of_hasDerivAt`: $`\exp_E` is the only additive
+  homomorphism with this normalization; continuity follows from it.
+* {forward}`WeierstrassCurve.Projective.contMDiff_exp`: $`\exp_E` is holomorphic.
+* {forward}`WeierstrassCurve.Projective.isInvertible_mfderiv_exp` and
+  {forward}`WeierstrassCurve.Projective.isLocalDiffeomorphAt_exp`: the derivative of $`\exp_E` is
+  invertible at every point, so $`\exp_E` is a local biholomorphism.
+* {forward}`WeierstrassCurve.Projective.isOpenMap_exp` and
+  {forward}`WeierstrassCurve.Projective.exp_surjective`: $`\exp_E` is an open map, onto
+  $`E(\mathbb{C})` once $`E(\mathbb{C})` is known to be connected.
+* {forward}`WeierstrassCurve.Projective.pullback_invariantDifferential_exp`: the global holomorphic,
+  nowhere-zero invariant differential pulls back to $`dz`.
+* {forward}`WeierstrassCurve.Projective.mvfderiv_eq_invariantDifferential_of_exp_comp_eventuallyEq_id`:
+  a continuous local inverse of $`\exp_E` integrates the invariant differential.
+* {forward}`WeierstrassCurve.Projective.exp_variableChange`: the rescaling of $`\exp_E` under a
+  change of variables.
 
 ## References
 
-* J. H. Silverman, *The Arithmetic of Elliptic Curves*, 2nd ed., Graduate Texts in Mathematics
+* J. H. Silverman, _The Arithmetic of Elliptic Curves_, 2nd ed., Graduate Texts in Mathematics
   106, Springer, 2009, §IV.1 and §VI.5.
-* J. M. Lee, *Introduction to Smooth Manifolds*, 2nd ed., Graduate Texts in Mathematics 218,
+* J. M. Lee, _Introduction to Smooth Manifolds_, 2nd ed., Graduate Texts in Mathematics 218,
   Springer, 2013, Chapter 20.
 -/
 
@@ -104,9 +115,10 @@ namespace WeierstrassCurve.Projective
 
 variable (W : Projective ℂ) [W.IsElliptic]
 
-/-- The tangent-space exponential of `E(ℂ)`, for the identification of the tangent space at the
-origin with `ℂ` given by the chart at the origin: the exponential homomorphism of the real Lie
-group `E(ℂ)` on its tangent space (`TauCeti.mulInvariantExpAddMonoidHom`). -/
+/-- The tangent-space exponential of $`E(\mathbb{C})`, for the identification of the tangent space
+at the origin with $`\mathbb{C}` given by the chart at the origin: the exponential homomorphism of
+the real Lie group $`E(\mathbb{C})` on its tangent space
+({name}`TauCeti.mulInvariantExpAddMonoidHom`). -/
 private noncomputable def tangentExp : ℂ →+ W.Point :=
   (AddEquiv.additiveMultiplicative W.Point).toAddMonoidHom.comp
     (TauCeti.mulInvariantExpAddMonoidHom 𝓘(ℝ, ℂ) (Multiplicative W.Point))
@@ -117,8 +129,8 @@ private theorem coe_tangentExp : ⇑W.tangentExp =
   funext v
   simp [tangentExp]
 
-/-- The value of `tangentExp` at `v` is the time-one value of the flow of the invariant vector
-field generated by `v`. -/
+/-- The value of {name}`tangentExp` at {lean}`v` is the time-one value of the flow of the invariant
+vector field generated by {lean}`v`. -/
 private theorem tangentExp_apply (v : ℂ) : W.tangentExp v =
     (mulInvariantExp (I := 𝓘(ℝ, ℂ)) (G := Multiplicative W.Point)
       (v : GroupLieAlgebra 𝓘(ℝ, ℂ) (Multiplicative W.Point))).toAdd := by
@@ -134,7 +146,7 @@ private theorem contMDiff_tangentExp (n : ℕ∞ω) : ContMDiff 𝓘(ℂ) 𝓘(�
   exact Multiplicative.contMDiff_toAdd.comp
     (TauCeti.contMDiff_mulInvariantExp_complex (E := ℂ) (G := Multiplicative W.Point) n)
 
-/-- The derivative at `0` of the local parameter along `tangentExp`. -/
+/-- The derivative at $`0` of the local parameter along {name}`tangentExp`. -/
 private noncomputable def tangentScale : ℂ :=
   deriv (fun v ↦ (W.tangentExp v).localParameter) 0
 
@@ -145,7 +157,7 @@ private theorem hasDerivAt_localParameter_tangentExp :
     ((W.contMDiff_tangentExp 1).contMDiffAt (x := 0)) (map_zero _)
   exact mdifferentiableAt_iff_differentiableAt.mp (h.mdifferentiableAt one_ne_zero)
 
-/-- In the chart at the origin, `tangentExp` has derivative the identity at `0`. -/
+/-- In the chart at the origin, {name}`tangentExp` has derivative the identity at $`0`. -/
 private theorem hasMFDerivAt_tangentExp_zero :
     HasMFDerivAt 𝓘(ℂ) 𝓘(ℂ) W.tangentExp 0 (ContinuousLinearMap.id ℂ ℂ) := by
   refine ⟨(W.contMDiff_tangentExp 0).continuous.continuousAt, ?_⟩
@@ -163,8 +175,9 @@ private theorem hasMFDerivAt_tangentExp_zero :
   · rfl
 
 variable {W} in
-/-- The derivative of the local parameter along `tangentExp` does not vanish: `tangentExp` has
-derivative the identity at `0`, and the local parameter is a local coordinate at the origin. -/
+/-- The derivative of the local parameter along {name}`tangentExp` does not vanish:
+{name}`tangentExp` has derivative the identity at $`0`, and the local parameter is a local
+coordinate at the origin. -/
 private theorem tangentScale_ne_zero : W.tangentScale ≠ 0 := by
   have hd := W.hasMFDerivAt_tangentExp_zero
   have ht : MDifferentiableAt 𝓘(ℂ) 𝓘(ℂ) Point.localParameter (W.tangentExp 0) := by
@@ -192,9 +205,9 @@ private theorem tangentScale_ne_zero : W.tangentScale ≠ 0 := by
   exact one_ne_zero (α := ℂ) (hinj (h1.trans (h0.trans
     (map_zero (mfderiv 𝓘(ℂ) 𝓘(ℂ) Point.localParameter (W.tangentExp 0))).symm)))
 
-/-- A continuous homomorphism `g : ℂ → E(ℂ)` along which the local parameter has derivative `1`
-at `0` is `z ↦ tangentExp (z / c)`, where `c ≠ 0` is the derivative of the local parameter along
-`tangentExp`. -/
+/-- A continuous homomorphism $`g : \mathbb{C} \to E(\mathbb{C})` along which the local parameter
+has derivative $`1` at $`0` is $`z \mapsto \operatorname{tangentExp}(z / c)`, where $`c \ne 0` is
+the derivative of the local parameter along {name}`tangentExp`. -/
 private theorem eq_tangentExp_rescale {g : ℂ →+ W.Point} (hg : Continuous g)
     (h : HasDerivAt (fun z ↦ (g z).localParameter) 1 0) (w : ℂ) :
     g w = W.tangentExp (W.tangentScale⁻¹ * w) := by
@@ -232,16 +245,16 @@ private theorem eq_tangentExp_rescale {g : ℂ →+ W.Point} (hg : Continuous g)
   obtain ⟨v, hline, hv⟩ := key w
   simpa [← hv, inv_mul_cancel_left₀ W.tangentScale_ne_zero] using hline 1
 
-/-- **The exponential map `exp_E : ℂ → E(ℂ)` of a complex elliptic curve.** It is the time-one
-flow from the origin of the invariant vector fields of `E(ℂ)`
-(`WeierstrassCurve.Projective.exists_exp_eq_mulInvariantExp_rescale`), with tangent vectors at the
-origin measured by the local parameter `-X / Y`
-(`WeierstrassCurve.Projective.hasDerivAt_localParameter_exp`). -/
+/-- *The exponential map $`\exp_E : \mathbb{C} \to E(\mathbb{C})` of a complex elliptic curve.* It
+is the time-one flow from the origin of the invariant vector fields of $`E(\mathbb{C})`
+({forward}`WeierstrassCurve.Projective.exists_exp_eq_mulInvariantExp_rescale`), with tangent vectors
+at the origin measured by the local parameter $`-X / Y`
+({forward}`WeierstrassCurve.Projective.hasDerivAt_localParameter_exp`). -/
 noncomputable def exp : ℂ →+ W.Point :=
   W.tangentExp.comp (AddMonoidHom.mulLeft W.tangentScale⁻¹)
 
 /-- The nonzero derivative rules out the junk values of the local parameter near zero.
-Every cluster point therefore lies over the finite affine fibre `x = 0`, or is the origin. -/
+Every cluster point therefore lies over the finite affine fibre $`x = 0`, or is the origin. -/
 private theorem mem_finite_fiber_of_mapClusterPt {g : ℂ →+ W.Point}
     (h : HasDerivAt (fun z ↦ (g z).localParameter) 1 0) {P : W.Point}
     (hP : MapClusterPt P (𝓝[≠] 0) g) :
@@ -277,7 +290,7 @@ private theorem mem_finite_fiber_of_mapClusterPt {g : ℂ →+ W.Point}
       Point.toAffine_of_Z_ne_zero hns hZ, Affine.Point.xRep_some, hX]
 
 /-- The finite fibre gives a uniform integer annihilating every cluster point: the multiples of a
-cluster point at `0` are again cluster points there, so they lie in the finite fibre, and the
+cluster point at $`0` are again cluster points there, so they lie in the finite fibre, and the
 factorial of its size annihilates every cluster point whose multiples remain in that fibre. -/
 private theorem exists_nsmul_mapClusterPt_eq_zero {g : ℂ →+ W.Point}
     (h : HasDerivAt (fun z ↦ (g z).localParameter) 1 0) :
@@ -307,7 +320,7 @@ private theorem exists_nsmul_mapClusterPt_eq_zero {g : ℂ →+ W.Point}
   exact Set.ncard_le_ncard hsub hS
 
 /-- Normalization of an additive homomorphism already forces continuity. Compactness produces
-cluster points of `g(z/N)`; the uniform annihilator forces their `N`-fold multiples to be zero. -/
+cluster points of $`g(z/N)`; the uniform annihilator forces their $`N`-fold multiples to be zero. -/
 private theorem continuous_of_hasDerivAt_localParameter {g : ℂ →+ W.Point}
     (h : HasDerivAt (fun z ↦ (g z).localParameter) 1 0) : Continuous g := by
   obtain ⟨N, hN, hkill⟩ := W.exists_nsmul_mapClusterPt_eq_zero h
@@ -335,43 +348,47 @@ private theorem continuous_of_hasDerivAt_localParameter {g : ℂ →+ W.Point}
   apply continuousAt_iff_punctured_nhds.2
   simpa only [map_zero] using hlim
 
-/-- **`exp_E` is the only normalized additive homomorphism**: a homomorphism
-`g : ℂ → E(ℂ)` along which the local parameter `-X / Y` has derivative `1` at `0` is `exp_E`.
-Continuity follows from the derivative hypothesis and compactness of `E(ℂ)`. -/
+/-- *$`\exp_E` is the only normalized additive homomorphism*: a homomorphism
+$`g : \mathbb{C} \to E(\mathbb{C})` along which the local parameter $`-X / Y` has derivative $`1` at
+$`0` is $`\exp_E`. Continuity follows from the derivative hypothesis and compactness of
+$`E(\mathbb{C})`. -/
 theorem eq_exp_of_hasDerivAt {g : ℂ →+ W.Point}
     (h : HasDerivAt (fun z ↦ (g z).localParameter) 1 0) : g = W.exp :=
   AddMonoidHom.ext (W.eq_tangentExp_rescale (W.continuous_of_hasDerivAt_localParameter h) h)
 
-/-- **`exp_E` is holomorphic**: it is `C^n` over `ℂ` for every `n`, including `n = ω`. -/
+/-- *$`\exp_E` is holomorphic*: it is $`C^n` over $`\mathbb{C}` for every {lean}`n`, including
+$`n = \omega`. -/
 theorem contMDiff_exp (n : ℕ∞ω) : ContMDiff 𝓘(ℂ) 𝓘(ℂ) n W.exp :=
   (W.contMDiff_tangentExp n).comp (contDiff_const.mul contDiff_id).contMDiff
 
-/-- `exp_E` is holomorphic. -/
+/-- $`\exp_E` is holomorphic. -/
 theorem mdifferentiable_exp : MDifferentiable 𝓘(ℂ) 𝓘(ℂ) W.exp :=
   (W.contMDiff_exp 1).mdifferentiable one_ne_zero
 
-/-- `exp_E` is continuous. -/
+/-- $`\exp_E` is continuous. -/
 @[fun_prop]
 theorem continuous_exp : Continuous W.exp :=
   (W.contMDiff_exp 0).continuous
 
-/-- **`exp_E` is a time-one flow of invariant vector fields**: for some `c ∈ ℂˣ` it is
-`z ↦ exp (c z)`, where `exp` is the tangent-space exponential of `E(ℂ)` regarded as a real Lie
-group, with tangent space at the origin identified with `ℂ` by the chart there. -/
+/-- *$`\exp_E` is a time-one flow of invariant vector fields*: for some $`c \in \mathbb{C}^x` it is
+$`z \mapsto \exp(c z)`, where {name}`exp` is the tangent-space exponential of $`E(\mathbb{C})`
+regarded as a real Lie group, with tangent space at the origin identified with $`\mathbb{C}` by the
+chart there.
+-/
 theorem exists_exp_eq_mulInvariantExp_rescale :
     ∃ c : ℂˣ, ∀ z, W.exp z = (mulInvariantExp (I := 𝓘(ℝ, ℂ)) (G := Multiplicative W.Point)
       ((c * z : ℂ) : GroupLieAlgebra 𝓘(ℝ, ℂ) (Multiplicative W.Point))).toAdd :=
   ⟨Units.mk0 _ (inv_ne_zero W.tangentScale_ne_zero), fun _ ↦ W.tangentExp_apply _⟩
 
-/-- **The normalization of `exp_E`**: along `exp_E`, the local parameter `-X / Y` at the origin
-has derivative `1` at `0`. -/
+/-- *The normalization of $`\exp_E`*: along $`\exp_E`, the local parameter $`-X / Y` at the origin
+has derivative $`1` at $`0`. -/
 theorem hasDerivAt_localParameter_exp :
     HasDerivAt (fun z ↦ (W.exp z).localParameter) 1 0 := by
   have h := W.hasDerivAt_localParameter_tangentExp.comp_of_eq (0 : ℂ)
     ((hasDerivAt_id (0 : ℂ)).const_mul W.tangentScale⁻¹) (by simp)
   rwa [mul_one, mul_inv_cancel₀ W.tangentScale_ne_zero] at h
 
-/-- The invariant differential inverts the derivative of `exp_E` at every point. -/
+/-- The invariant differential inverts the derivative of $`\exp_E` at every point. -/
 @[simp]
 theorem invariantDifferential_apply_mfderiv_exp (z : ℂ) (v : TangentSpace 𝓘(ℂ) z) :
     W.invariantDifferential (W.exp z) (mfderiv 𝓘(ℂ) 𝓘(ℂ) W.exp z v) =
@@ -394,7 +411,7 @@ theorem invariantDifferential_apply_mfderiv_exp (z : ℂ) (v : TangentSpace 𝓘
     smul_eq_mul (α := ℂ) v, mul_one (M := ℂ) v,
     NormedSpace.fromTangentSpace_apply]
 
-/-- **The derivative of `exp_E` is invertible** at every point: the invariant differential
+/-- *The derivative of $`\exp_E` is invertible* at every point: the invariant differential
 inverts it, so it is injective. -/
 theorem isInvertible_mfderiv_exp (z : ℂ) :
     (mfderiv 𝓘(ℂ) 𝓘(ℂ) W.exp z).IsInvertible :=
@@ -404,7 +421,7 @@ theorem isInvertible_mfderiv_exp (z : ℂ) :
         h]
 
 /-- The exponential is locally biholomorphic, by its invertible derivative: it is a local
-diffeomorphism of class `C^n` for every `n`, including `n = ω`. -/
+diffeomorphism of class $`C^n` for every {lean}`n`, including $`n = \omega`. -/
 theorem isLocalDiffeomorphAt_exp {n : ℕ∞ω} (z : ℂ) :
     IsLocalDiffeomorphAt 𝓘(ℂ) 𝓘(ℂ) n W.exp z := by
   obtain ⟨e, he⟩ := W.isInvertible_mfderiv_exp z
@@ -412,9 +429,10 @@ theorem isLocalDiffeomorphAt_exp {n : ℕ∞ω} (z : ℂ) :
     isOpen_univ (Set.mem_univ z) (by exact BoundarylessManifold.isInteriorPoint)
     (by exact le_top) he).of_le le_top
 
-/-- **Local logarithms integrate the invariant differential**: if `g` is continuous at `Q` and
-inverts `exp_E` near `Q`, its differential at `Q` is the invariant differential at `Q`. No
-differentiability of `g` is assumed: it follows from the local invertibility of `exp_E`. -/
+/-- *Local logarithms integrate the invariant differential*: if {lean}`g` is continuous at {lean}`Q`
+and inverts $`\exp_E` near {lean}`Q`, its differential at {lean}`Q` is the invariant differential at
+{lean}`Q`. No differentiability of {lean}`g` is assumed: it follows from the local invertibility of
+$`\exp_E`. -/
 theorem mvfderiv_eq_invariantDifferential_of_exp_comp_eventuallyEq_id {g : W.Point → ℂ}
     {Q : W.Point} (hg : ContinuousAt g Q) (hid : W.exp ∘ g =ᶠ[𝓝 Q] id) :
     mvfderiv 𝓘(ℂ) g Q = W.invariantDifferential Q := by
@@ -434,28 +452,30 @@ theorem mvfderiv_eq_invariantDifferential_of_exp_comp_eventuallyEq_id {g : W.Poi
   rw [mvfderiv_apply_eq_fromTangentSpace_mfderiv_apply, NormedSpace.fromTangentSpace_apply]
   exact hω.symm.trans (congrArg (W.invariantDifferential Q) hv)
 
-/-- `exp_E` is `tangentExp` after the rescaling `z ↦ c⁻¹ z` by the nonzero `tangentScale`. -/
+/-- $`\exp_E` is {name}`tangentExp` after the rescaling $`z \mapsto c^{-1} z` by the nonzero
+{name}`tangentScale`. -/
 private theorem coe_exp : ⇑W.exp = W.tangentExp ∘ Homeomorph.mulLeft₀ W.tangentScale⁻¹
     (inv_ne_zero W.tangentScale_ne_zero) := by
   rw [Homeomorph.coe_mulLeft₀, exp, AddMonoidHom.coe_comp, AddMonoidHom.coe_mulLeft]
 
-/-- `exp_E` is an open map. -/
+/-- $`\exp_E` is an open map. -/
 theorem isOpenMap_exp : IsOpenMap W.exp := by
   rw [coe_exp, coe_tangentExp]
   exact (isOpenMap_toAdd.comp (isOpenMap_toMul.comp
     (TauCeti.isOpenMap_mulInvariantExpAddMonoidHom (I := 𝓘(ℝ, ℂ))
       (G := Multiplicative W.Point)))).comp (Homeomorph.isOpenMap _)
 
-/-- **`exp_E` is surjective** when `E(ℂ)` is preconnected (as it always is, by
-`WeierstrassCurve.Projective.Point.instConnectedSpace`): the exponential of a preconnected
-commutative Lie group is surjective (`TauCeti.lieExp_surjective_of_preconnectedSpace`). -/
+/-- *$`\exp_E` is surjective* when $`E(\mathbb{C})` is preconnected (as it always is, by
+{name (scope := "TauCeti.Analysis.SpecialFunctions.Elliptic.Topology")}`WeierstrassCurve.Projective.Point.instConnectedSpace`):
+the exponential of a preconnected commutative Lie group is surjective
+({name}`TauCeti.lieExp_surjective_of_preconnectedSpace`). -/
 theorem exp_surjective [PreconnectedSpace W.Point] : Function.Surjective W.exp := by
   rw [coe_exp, coe_tangentExp]
   exact (Multiplicative.toAdd.surjective.comp (Additive.toMul.surjective.comp
     (TauCeti.mulInvariantExpAddMonoidHom_surjective (I := 𝓘(ℝ, ℂ))
       (G := Multiplicative W.Point)))).comp (Homeomorph.surjective _)
 
-/-- **The global pullback identity `exp_E*ω = dz`.** -/
+/-- *The global pullback identity $`\exp_E\cdot\omega = dz`.* -/
 @[simp]
 theorem pullback_invariantDifferential_exp :
     W.invariantDifferential.pullback W.exp = mvfderiv 𝓘(ℂ) id := by
@@ -471,9 +491,9 @@ theorem pullback_invariantDifferential_exp :
 
 section VariableChange
 
-/-- In the chart at infinity, for `C⁻¹ = (u', r', s', t')`, the function
-`-(u'²a + r'b) / (u'²s'a + u'³ + t'b)` has derivative `1 / u' = C.u` at `0` along a curve through
-the origin with `a' = -1` and `b' = 0`. -/
+/-- In the chart at infinity, for $`C^{-1} = (u', r', s', t')`, the function
+$`-(u'^2a + r'b) / (u'^2s'a + u'^3 + t'b)` has derivative $`1 / u'`, which is {lean}`C.u`, at $`0`
+along a curve through the origin with $`a' = -1` and $`b' = 0`. -/
 private theorem hasDerivAt_localParameter_chartAtInfinity (C : VariableChange ℂ) {a b : ℂ → ℂ}
     (ha : HasDerivAt a (-1) 0) (hb : HasDerivAt b 0 0) (ha0 : a 0 = 0) (hb0 : b 0 = 0) :
     HasDerivAt (fun y ↦ -(((C⁻¹.u : ℂ) ^ 2 * a y + C⁻¹.r * b y) /
@@ -489,11 +509,11 @@ private theorem hasDerivAt_localParameter_chartAtInfinity (C : VariableChange �
   field_simp
   ring
 
-/-- On the affine chart `Y = 1`, with coordinates `a = X / Y` and `b = Z / Y`, the inverse change
-of variables `C` gives a point the local parameter `-(u'²a + r'b) / (u'²s'a + u'³ + t'b)`, for
-`C⁻¹ = (u', r', s', t')`: this is
-`WeierstrassCurve.Projective.Point.localParameter_addEquivVariableChange_symm_mk` at the
-coordinates `[a : 1 : b]`. -/
+/-- On the affine chart $`Y = 1`, with coordinates $`a = X / Y` and $`b = Z / Y`, the inverse change
+of variables {lean}`C` gives a point the local parameter $`-(u'^2a + r'b) / (u'^2s'a + u'^3 + t'b)`,
+for $`C^{-1} = (u', r', s', t')`: this is
+{name}`WeierstrassCurve.Projective.Point.localParameter_addEquivVariableChange_symm_mk` at the
+coordinates $`[a : 1 : b]`. -/
 private theorem localParameter_addEquivVariableChange_symm_of_mem_affineOpen
     {E : WeierstrassCurve ℂ} (C : VariableChange ℂ) {P : E.toProjective.Point}
     (hP : P.toProjectivization ∈ affineOpen 1) :
@@ -510,9 +530,10 @@ private theorem localParameter_addEquivVariableChange_symm_of_mem_affineOpen
     affineChart_mk, ← mul_div_mul_left _ _ (inv_ne_zero hP)]
   congr 2 <;> simp [Fin.succAbove_ne_zero_zero, div_eq_inv_mul] <;> field_simp
 
-/-- **Rescaling naturality of the exponential map**: after a change of variables `C` with
-scaling factor `u`, the exponential map of `C • E` sends `z` to the image of `exp_E (u⁻¹ z)`
-under the inverse point map `(Point.addEquivVariableChange E C).symm` from `E(ℂ)` to `(C • E)(ℂ)`.
+/-- *Rescaling naturality of the exponential map*: after a change of variables {lean}`C` with
+scaling factor $`u`, the exponential map of $`C \cdot E` sends {lean}`z` to the image of
+$`\exp_E(u^{-1}(z))` under the inverse point map {lean}`(Point.addEquivVariableChange E C).symm`
+from $`E(\mathbb{C})` to $`(C \cdot E)(\mathbb{C})`.
 -/
 theorem exp_variableChange (E : WeierstrassCurve ℂ) [E.IsElliptic] (C : VariableChange ℂ)
     (z : ℂ) :
@@ -554,9 +575,9 @@ theorem exp_variableChange (E : WeierstrassCurve ℂ) [E.IsElliptic] (C : Variab
   rw [mul_one, mul_inv_cancel₀ C.u.ne_zero] at hcomp
   exact (DFunLike.congr_fun (eq_exp_of_hasDerivAt _ (g := g) hcomp) z).symm
 
-/-- After a change of variables `C` with scaling factor `u`, the point map
-`Point.addEquivVariableChange E C` from `(C • E)(ℂ)` to `E(ℂ)` sends `exp_{C • E} z` to
-`exp_E (u⁻¹ z)`. -/
+/-- After a change of variables {lean}`C` with scaling factor $`u`, the point map
+{lean}`Point.addEquivVariableChange E C` from $`(C \cdot E)(\mathbb{C})` to $`E(\mathbb{C})` sends
+$`\exp_{C \cdot E} z` to $`\exp_E(u^{-1}(z))`. -/
 theorem addEquivVariableChange_exp (E : WeierstrassCurve ℂ) [E.IsElliptic]
     (C : VariableChange ℂ) (z : ℂ) :
     Point.addEquivVariableChange E C ((C • E).toProjective.exp z) =

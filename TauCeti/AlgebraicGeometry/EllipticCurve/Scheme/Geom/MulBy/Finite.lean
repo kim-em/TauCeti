@@ -11,37 +11,41 @@ import Mathlib.AlgebraicGeometry.ZariskisMainTheorem
 import TauCeti.AlgebraicGeometry.RationalPoint.Over
 import TauCeti.AlgebraicGeometry.ResidueField
 import TauCeti.Topology.JacobsonSpace
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Multiplication by a nonzero integer is finite
 
-Let `E` be an elliptic curve over a scheme `S` and let `n` be a nonzero integer. This file proves
-that multiplication by `n`, `[n] : E ⟶ E`, is a finite morphism of schemes. It is proper, since `E`
-is proper and separated over `S`, so by Zariski's main theorem it suffices that `[n]` is locally
-quasi-finite, that is, that each of its fibres is finite.
+Let $`E` be an elliptic curve over a scheme $`S` and let $`n` be a nonzero integer. This file proves
+that multiplication by $`n`, $`[n] : E \longrightarrow E`, is a finite morphism of schemes. It is
+proper, since $`E` is proper and separated over $`S`, so by Zariski's main theorem it suffices that
+$`[n]` is locally quasi-finite, that is, that each of its fibres is finite.
 
-The fibre of `[n]` over a point `y` of `E` is contained in the image of a fibre of multiplication
-by `n` on the base change of `E` to an algebraic closure `Ω` of the residue field of `y`, namely
-the fibre over the `Ω`-point given by `y`, since that multiplication by `n` is the base change of
-`[n]`. Over the algebraically closed field `Ω`, the closed points of a scheme locally of finite
-type are its `Ω`-points. The `Ω`-points in a fibre of `[n]` over an `Ω`-point form a coset of the
-group of `Ω`-points of `E` killed by `n`, which is finite, and a closed subset of a Jacobson space
-with finitely many closed points is finite.
+The fibre of $`[n]` over a point $`y` of $`E` is contained in the image of a fibre of multiplication
+by $`n` on the base change of $`E` to an algebraic closure $`\Omega` of the residue field of $`y`,
+namely the fibre over the $`\Omega`-point given by $`y`, since that multiplication by $`n` is the
+base change of $`[n]`. Over the algebraically closed field $`\Omega`, the closed points of a scheme
+locally of finite type are its $`\Omega`-points. The $`\Omega`-points in a fibre of $`[n]` over an
+$`\Omega`-point form a coset of the group of $`\Omega`-points of $`E` killed by $`n`, which is
+finite, and a closed subset of a Jacobson space with finitely many closed points is finite.
 
-Consequently the `n`-torsion `E[n]`, the fibre of `[n]` over the zero section, is finite over `S`.
+Consequently the $`n`-torsion $`E[n]`, the fibre of $`[n]` over the zero section, is finite over
+$`S`.
 
 ## Main results
 
-* `TauCeti.AlgebraicGeometry.EllipticCurveGeom.locallyQuasiFinite_mulBy_left`: multiplication by a
-  nonzero integer is locally quasi-finite.
-* `TauCeti.AlgebraicGeometry.EllipticCurveGeom.isFinite_mulBy_left`: multiplication by a nonzero
-  integer is finite.
-* `TauCeti.AlgebraicGeometry.EllipticCurveGeom.isFinite_torsion_hom`: for `n ≠ 0`, the `n`-torsion
-  `E[n]` is finite over `S`.
+* {forward}`TauCeti.AlgebraicGeometry.EllipticCurveGeom.locallyQuasiFinite_mulBy_left`:
+  multiplication by a nonzero integer is locally quasi-finite.
+* {forward}`TauCeti.AlgebraicGeometry.EllipticCurveGeom.isFinite_mulBy_left`: multiplication by a
+  nonzero integer is finite.
+* {forward}`TauCeti.AlgebraicGeometry.EllipticCurveGeom.isFinite_torsion_hom`: for $`n \ne 0`, the
+  $`n`-torsion $`E[n]` is finite over $`S`.
 
 ## References
 
-* N. M. Katz and B. Mazur, *Arithmetic Moduli of Elliptic Curves*, 2.3.1.
+* N. M. Katz and B. Mazur, _Arithmetic Moduli of Elliptic Curves_, 2.3.1.
 -/
 
 public section
@@ -101,8 +105,8 @@ private theorem finite_preimage_range_mulBy_left {K : Type u} [Field K] [IsAlgCl
 
 variable {S : Scheme.{u}} (E : EllipticCurveGeom S)
 
-/-- **Multiplication by a nonzero integer is locally quasi-finite**: every fibre of
-`[n] : E ⟶ E` is finite. -/
+/-- *Multiplication by a nonzero integer is locally quasi-finite*: every fibre of
+$`[n] : E \longrightarrow E` is finite. -/
 theorem locallyQuasiFinite_mulBy_left {n : ℤ} (hn : n ≠ 0) :
     LocallyQuasiFinite (E.mulBy n).left := by
   refine locallyQuasiFinite_iff_finite_preimage_singleton.mpr fun y ↦ ?_
@@ -127,19 +131,19 @@ theorem locallyQuasiFinite_mulBy_left {n : ℤ} (hn : n ≠ 0) :
   obtain ⟨p, hpx, hp⟩ := Scheme.exists_preimage_of_isPullback hsq x (σ a) (by rw [hσg]; exact hx)
   exact ⟨p, ⟨a, hp.symm⟩, hpx⟩
 
-/-- **Multiplication by a nonzero integer is finite** (Katz–Mazur 2.3.1): it is proper and locally
+/-- *Multiplication by a nonzero integer is finite* (Katz–Mazur 2.3.1): it is proper and locally
 quasi-finite. -/
 theorem isFinite_mulBy_left {n : ℤ} (hn : n ≠ 0) : IsFinite (E.mulBy n).left :=
   have := E.locallyQuasiFinite_mulBy_left hn
   .of_isProper_of_locallyQuasiFinite _
 
-/-- **The `n`-torsion is finite** over the base for `n ≠ 0`: `E[n]` is the base change of the
-finite morphism `[n]` along the zero section. -/
+/-- *The {lean}`n`-torsion is finite* over the base for $`n \ne 0`: $`E[n]` is the base change of
+the finite morphism $`[n]` along the zero section. -/
 theorem isFinite_torsion_hom {n : ℤ} (hn : n ≠ 0) : IsFinite (E.torsion n).X.hom :=
   have := E.isFinite_mulBy_left hn
   MorphismProperty.of_isPullback (E.isPullback_torsion n) this
 
-/-- For `n ≠ 0`, the `n`-torsion `E[n]` is finite over `S`. -/
+/-- For $`n \ne 0`, the {lean}`n`-torsion $`E[n]` is finite over {lean}`S`. -/
 instance isFinite_torsion_hom_of_neZero {n : ℤ} [NeZero n] :
     IsFinite (E.torsion n).X.hom :=
   E.isFinite_torsion_hom (NeZero.ne n)

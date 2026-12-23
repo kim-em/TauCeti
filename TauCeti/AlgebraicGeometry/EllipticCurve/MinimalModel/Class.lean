@@ -8,43 +8,51 @@ module
 public import TauCeti.AlgebraicGeometry.EllipticCurve.MinimalModel.DefectIdeal
 public import TauCeti.RingTheory.ClassGroup.Basic
 import TauCeti.AlgebraicGeometry.EllipticCurve.IntegralModel
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The Weierstrass class of an elliptic curve
 
-Let `O` be a Dedekind domain with fraction field `K`. An integral elliptic Weierstrass equation
-`W` has a defect ideal `𝔍_W`, whose exponent at a height-one prime is the local obstruction to
-minimality. Under an admissible change of variables `C`, two integral equations satisfy
+Let $`O` be a Dedekind domain with fraction field $`K`. An integral elliptic Weierstrass equation
+$`W` has a defect ideal $`\mathfrak{J}_W`, whose exponent at a height-one prime is the local
+obstruction to minimality. Under an admissible change of variables $`C`, two integral equations
+satisfy
 
-`𝔍_(C • W) · (C.u) = 𝔍_W`.
+$`\mathfrak{J}_{C \bullet W} \cdot (u) = \mathfrak{J}_W`, where $`u` is the unit of the change of
+variables $`C`.
 
-Consequently their defect ideals determine the same element of `ClassGroup O`. This file packages
-that element as `weierstrassDefectClass`, defines its inverse `weierstrassClass` in Silverman's
+Consequently their defect ideals determine the same element of $`\operatorname{ClassGroup}(O)`. This
+file packages that element as
+{forward (full := WeierstrassCurve.weierstrassDefectClass)}`weierstrassDefectClass`, defines its
+inverse {forward (full := WeierstrassCurve.weierstrassClass)}`weierstrassClass` in Silverman's
 orientation, and constructs the choice-independent curve-level invariant
-`globalMinimalityClass`.
+{forward (full := WeierstrassCurve.globalMinimalityClass)}`globalMinimalityClass`.
 
 ## Main definitions
 
-* `WeierstrassCurve.weierstrassDefectClass`: the positive defect class `[𝔍_W]` of an integral
-  equation.
-* `WeierstrassCurve.weierstrassClass`: the inverse class `[𝔍_W]⁻¹`, in Silverman's orientation.
-* `WeierstrassCurve.globalMinimalityClass`: the choice-independent defect class of a curve over
-  `K`.
+* {forward}`WeierstrassCurve.weierstrassDefectClass`: the positive defect class $`[\mathfrak{J}_W]`
+  of an integral equation.
+* {forward}`WeierstrassCurve.weierstrassClass`: the inverse class $`[\mathfrak{J}_W]^{-1}`, in
+  Silverman's orientation.
+* {forward}`WeierstrassCurve.globalMinimalityClass`: the choice-independent defect class of a curve
+  over $`K`.
 
 ## Main results
 
-* `WeierstrassCurve.globalMinimalityClass_eq_weierstrassDefectClass`: comparison with an integral
-  model.
-* `WeierstrassCurve.globalMinimalityClass_eq_mk0_weierstrassDefectIdeal`: for an integral
-  equation over `K`, the class of its defect ideal.
-* `WeierstrassCurve.globalMinimalityClass_variableChange`: invariance under an admissible change
-  of variables.
-* `WeierstrassCurve.IsGlobalMinimal.weierstrassDefectClass_eq_one`: a globally minimal equation
-  has trivial defect class.
+* {forward}`WeierstrassCurve.globalMinimalityClass_eq_weierstrassDefectClass`: comparison with an
+  integral model.
+* {forward}`WeierstrassCurve.globalMinimalityClass_eq_mk0_weierstrassDefectIdeal`: for an integral
+  equation over $`K`, the class of its defect ideal.
+* {forward}`WeierstrassCurve.globalMinimalityClass_variableChange`: invariance under an admissible
+  change of variables.
+* {forward}`WeierstrassCurve.IsGlobalMinimal.weierstrassDefectClass_eq_one`: a globally minimal
+  equation has trivial defect class.
 
 ## References
 
-* [J. Silverman, *The Arithmetic of Elliptic Curves*][silverman2009], VIII.8.
+* {cite "silverman2009"}[J. Silverman, _The Arithmetic of Elliptic Curves_], VIII.8.
 -/
 
 public section
@@ -87,10 +95,11 @@ private theorem defectClassOfIsIntegral_smul_eq_smul (E : WeierstrassCurve K) [E
   exact (defectClassOfIsIntegral_smul O (C • E) (D * C⁻¹)).symm.trans
     (defectClassOfIsIntegral_congr O hcurve)
 
-/-- **The positive Weierstrass defect class** `[𝔍_W]` of an integral equation `W` over `O`.
+/-- *The positive Weierstrass defect class* $`[\mathfrak{J}_W]` of an integral equation {lean}`W`
+over {lean}`O`.
 
 This convention records the excess of the equation's discriminant over the minimal discriminant.
-It is inverse to `weierstrassClass`, the orientation used in Silverman VIII.8. -/
+It is inverse to {forward}`weierstrassClass`, the orientation used in Silverman VIII.8. -/
 noncomputable def weierstrassDefectClass (W : WeierstrassCurve O)
     [(W.baseChange K).IsElliptic] : ClassGroup O := by
   let _ : IsIntegral O (W.baseChange K) := ⟨⟨W, rfl⟩⟩
@@ -107,8 +116,8 @@ theorem weierstrassDefectClass_def (W : WeierstrassCurve O)
           (weierstrassDefectIdeal_ne_bot O (W.baseChange K))⟩ := by
   rw [weierstrassDefectClass, defectClassOfIsIntegral]
 
-/-- **The Weierstrass class in Silverman's orientation**, namely the inverse `[𝔍_W]⁻¹` of the
-positive defect class. -/
+/-- *The Weierstrass class in Silverman's orientation*, namely the inverse $`[\mathfrak{J}_W]^{-1}`
+of the positive defect class. -/
 noncomputable def weierstrassClass (W : WeierstrassCurve O)
     [(W.baseChange K).IsElliptic] : ClassGroup O :=
   (weierstrassDefectClass (K := K) O W)⁻¹
@@ -120,8 +129,8 @@ theorem weierstrassClass_eq_inv_weierstrassDefectClass (W : WeierstrassCurve O)
     weierstrassClass (K := K) O W = (weierstrassDefectClass (K := K) O W)⁻¹ := by
   rw [weierstrassClass]
 
-/-- **The curve-level global-minimality obstruction.** It is the defect class of any integral
-equation obtained from `E`; the change-of-variables formula makes the choice immaterial. -/
+/-- *The curve-level global-minimality obstruction.* It is the defect class of any integral
+equation obtained from {lean}`E`; the change-of-variables formula makes the choice immaterial. -/
 noncomputable def globalMinimalityClass (E : WeierstrassCurve K) [E.IsElliptic] :
     ClassGroup O :=
   let C := Classical.choose (exists_smul_isIntegral O E)
@@ -152,9 +161,9 @@ theorem globalMinimalityClass_eq_weierstrassDefectClass (W : WeierstrassCurve O)
     globalMinimalityClass_eq_defectClassOfIsIntegral_smul O (W.baseChange K)
       (1 : VariableChange K)
 
-/-- **The curve-level obstruction of an integral equation is the class of its defect ideal.** This
-is `globalMinimalityClass_eq_weierstrassDefectClass` for an equation over `K` that is integral,
-rather than one given as the base change of an equation over `O`. -/
+/-- *The curve-level obstruction of an integral equation is the class of its defect ideal.* This is
+{name}`globalMinimalityClass_eq_weierstrassDefectClass` for an equation over {lean}`K` that is
+integral, rather than one given as the base change of an equation over {lean}`O`. -/
 theorem globalMinimalityClass_eq_mk0_weierstrassDefectIdeal (W : WeierstrassCurve K)
     [W.IsElliptic] [IsIntegral O W] :
     globalMinimalityClass O W = ClassGroup.mk0 ⟨weierstrassDefectIdeal O W,
@@ -192,7 +201,7 @@ theorem globalMinimalityClass_eq_weierstrassDefectClass_of_variableChange
   exact (globalMinimalityClass_variableChange O (W.baseChange K) C).trans
     (globalMinimalityClass_eq_weierstrassDefectClass O W)
 
-/-- Integral models related over `K` have the same positive defect class. -/
+/-- Integral models related over {lean}`K` have the same positive defect class. -/
 theorem weierstrassDefectClass_eq_of_variableChange
     (W₁ W₂ : WeierstrassCurve O)
     [(W₁.baseChange K).IsElliptic] [(W₂.baseChange K).IsElliptic]
@@ -203,7 +212,7 @@ theorem weierstrassDefectClass_eq_of_variableChange
       (W₂.baseChange K) C hC).symm.trans
         (globalMinimalityClass_eq_weierstrassDefectClass O W₂)
 
-/-- Integral models related over `K` have the same Weierstrass class. -/
+/-- Integral models related over {lean}`K` have the same Weierstrass class. -/
 theorem weierstrassClass_eq_of_variableChange
     (W₁ W₂ : WeierstrassCurve O)
     [(W₁.baseChange K).IsElliptic] [(W₂.baseChange K).IsElliptic]

@@ -9,48 +9,51 @@ public import TauCeti.AlgebraicGeometry.EllipticCurve.MinimalModel.LocalDiscrimi
 public import TauCeti.AlgebraicGeometry.EllipticCurve.Valuation
 public import TauCeti.RingTheory.DedekindDomain.Localization.AtPrime
 import TauCeti.AlgebraicGeometry.EllipticCurve.IntegralModel
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The valuation of the local minimal discriminant
 
-Let `R` be a discrete valuation ring with fraction field `K`, and let `W` be an elliptic
-Weierstrass curve over `K`. The local minimal discriminant ideal is a nonzero power of the maximal
-ideal of `R`. This file defines its exponent as
-`WeierstrassCurve.localMinimalDiscriminantValuation` and identifies it with the additive valuation
-of the discriminant of any minimal equation in the variable-change orbit of `W`.
+Let $`R` be a discrete valuation ring with fraction field $`K`, and let $`W` be an elliptic
+Weierstrass curve over $`K`. The local minimal discriminant ideal is a nonzero power of the maximal
+ideal of $`R`. This file defines its exponent as
+{forward}`WeierstrassCurve.localMinimalDiscriminantValuation` and identifies it with the additive
+valuation of the discriminant of any minimal equation in the variable-change orbit of $`W`.
 
-The exponent is the local quantity usually written `v(Delta_min)`. It is the input used when local
-minimal discriminants are assembled into the minimal discriminant ideal over a Dedekind domain,
-and it is the baseline from which the obstruction exponent of an arbitrary integral equation is
-measured.
+The exponent is the local quantity usually written $`v(\Delta_{\min})`. It is the input used when
+local minimal discriminants are assembled into the minimal discriminant ideal over a Dedekind
+domain, and it is the baseline from which the obstruction exponent of an arbitrary integral equation
+is measured.
 
 ## Main definitions
 
-* `WeierstrassCurve.localMinimalDiscriminantValuation`: the nonnegative valuation of a local
-  minimal discriminant.
+* {forward}`WeierstrassCurve.localMinimalDiscriminantValuation`: the nonnegative valuation of a
+  local minimal discriminant.
 
 ## Main results
 
-* `WeierstrassCurve.integralModel_minimal_Δ_ne_zero`: the integral discriminant of the chosen
-  minimal equation is nonzero.
-* `WeierstrassCurve.localMinimalDiscriminantValuation_eq_addVal_of_isMinimal_smul`: any minimal
-  equation in the orbit computes the valuation.
-* `WeierstrassCurve.localMinimalDiscriminantValuation_eq_addVal_of_isMinimal_baseChange`: the
-  same for a minimal equation given over `R`.
-* `WeierstrassCurve.valuation_Δ_eq_exp_neg_of_isMinimal_smul`: the multiplicative valuation of the
-  discriminant of such an equation is `exp (-v (Δ_min))`.
-* `WeierstrassCurve.localMinimalDiscriminant_eq_maximalIdeal_pow`: the local minimal discriminant
-  ideal is the corresponding power of the maximal ideal.
-* `WeierstrassCurve.localMinimalDiscriminantValuation_smul`: the valuation is invariant under a
-  change of variables.
-* `WeierstrassCurve.localMinimalDiscriminantValuation_eq_zero_iff`: the valuation vanishes exactly
-  at good reduction.
-* `WeierstrassCurve.ord_Δ_eq_localMinimalDiscriminantValuation`: a minimal equation computes the
-  local minimal discriminant valuation in additive height-one valuation notation.
-* `WeierstrassCurve.ord_Δ_eq_localMinimalDiscriminantValuation_iff_isMinimal`: an integral
+* {forward}`WeierstrassCurve.integralModel_minimal_Δ_ne_zero`: the integral discriminant of the
+  chosen minimal equation is nonzero.
+* {forward}`WeierstrassCurve.localMinimalDiscriminantValuation_eq_addVal_of_isMinimal_smul`: any
+  minimal equation in the orbit computes the valuation.
+* {forward}`WeierstrassCurve.localMinimalDiscriminantValuation_eq_addVal_of_isMinimal_baseChange`:
+  the same for a minimal equation given over $`R`.
+* {forward}`WeierstrassCurve.valuation_Δ_eq_exp_neg_of_isMinimal_smul`: the multiplicative valuation
+  of the discriminant of such an equation is $`\exp(-v(\Delta_{\min}))`.
+* {forward}`WeierstrassCurve.localMinimalDiscriminant_eq_maximalIdeal_pow`: the local minimal
+  discriminant ideal is the corresponding power of the maximal ideal.
+* {forward}`WeierstrassCurve.localMinimalDiscriminantValuation_smul`: the valuation is invariant
+  under a change of variables.
+* {forward}`WeierstrassCurve.localMinimalDiscriminantValuation_eq_zero_iff`: the valuation vanishes
+  exactly at good reduction.
+* {forward}`WeierstrassCurve.ord_Δ_eq_localMinimalDiscriminantValuation`: a minimal equation
+  computes the local minimal discriminant valuation in additive height-one valuation notation.
+* {forward}`WeierstrassCurve.ord_Δ_eq_localMinimalDiscriminantValuation_iff_isMinimal`: an integral
   equation has the minimal discriminant order exactly when it is minimal.
 
-The mathematics is Silverman, *The Arithmetic of Elliptic Curves*, VII.1.
+The mathematics is Silverman, _The Arithmetic of Elliptic Curves_, VII.1.
 -/
 
 public section
@@ -62,17 +65,17 @@ open IsDiscreteValuationRing IsDedekindDomain.HeightOneSpectrum
 variable (R : Type*) [CommRing R] [IsDomain R] [IsDiscreteValuationRing R]
   {K : Type*} [Field K] [Algebra R K] [IsFractionRing R K]
 
-/-- **The integral discriminant of the chosen minimal equation is nonzero.** This is the
-element-level form of `localMinimalDiscriminant_ne_bot`, useful for removing the `∞` value from
-the additive valuation. -/
+/-- *The integral discriminant of the chosen minimal equation is nonzero.* This is the element-level
+form of {name}`localMinimalDiscriminant_ne_bot`, useful for removing the $`\infty` value from the
+additive valuation. -/
 theorem integralModel_minimal_Δ_ne_zero (W : WeierstrassCurve K) [W.IsElliptic] :
     ((W.minimal R).integralModel R).Δ ≠ 0 := by
   obtain ⟨C, hC⟩ := W.exists_smul_eq_minimal R
   simpa [W.localMinimalDiscriminant_eq_span_Δ R C hC] using W.localMinimalDiscriminant_ne_bot R
 
-/-- **The valuation of the local minimal discriminant.** This is the exponent of the maximal
-ideal of `R` in `W.localMinimalDiscriminant R`, equivalently the additive valuation of the
-discriminant of a minimal integral equation in the variable-change orbit of `W`.
+/-- *The valuation of the local minimal discriminant.* This is the exponent of the maximal ideal of
+{lean}`R` in {lean}`W.localMinimalDiscriminant R`, equivalently the additive valuation of the
+discriminant of a minimal integral equation in the variable-change orbit of {lean}`W`.
 
 The ellipticity hypothesis ensures that this discriminant is nonzero, so the extended-natural
 additive valuation is finite and has an honest natural-number value. -/
@@ -81,16 +84,16 @@ noncomputable def localMinimalDiscriminantValuation (W : WeierstrassCurve K) [W.
   (addVal R ((W.minimal R).integralModel R).Δ).untop
     (addVal_eq_top_iff.not.mpr <| integralModel_minimal_Δ_ne_zero R W)
 
-/-- **The chosen minimal equation computes the local minimal discriminant valuation.** The cast
-to `ℕ∞` records explicitly that the additive valuation is finite. -/
+/-- *The chosen minimal equation computes the local minimal discriminant valuation.* The cast
+to {lean}`ℕ∞` records explicitly that the additive valuation is finite. -/
 theorem localMinimalDiscriminantValuation_eq_addVal (W : WeierstrassCurve K) [W.IsElliptic] :
     (W.localMinimalDiscriminantValuation R : ENat) =
       addVal R ((W.minimal R).integralModel R).Δ := by
   rw [localMinimalDiscriminantValuation]
   exact WithTop.coe_untop _ _
 
-/-- **Any minimal equation in the variable-change orbit computes the local minimal discriminant
-valuation.** Thus the number does not depend on Mathlib's chosen minimal equation. -/
+/-- *Any minimal equation in the variable-change orbit computes the local minimal discriminant
+valuation.* Thus the number does not depend on Mathlib's chosen minimal equation. -/
 theorem localMinimalDiscriminantValuation_eq_addVal_of_isMinimal_smul
     (W : WeierstrassCurve K) [W.IsElliptic]
     {W' : WeierstrassCurve K} [IsMinimal R W']
@@ -104,9 +107,10 @@ theorem localMinimalDiscriminantValuation_eq_addVal_of_isMinimal_smul
   exact (addVal_eq_iff_associated _ _).mpr
     (associated_integralModel_Δ_of_isMinimal_smul R _ hminimal)
 
-/-- **A minimal equation over `R` in the variable-change orbit computes the local minimal
-discriminant valuation.** This is `localMinimalDiscriminantValuation_eq_addVal_of_isMinimal_smul`
-for an equation given over `R` rather than as an integral equation over `K`. -/
+/-- *A minimal equation over {lean}`R` in the variable-change orbit computes the local minimal
+discriminant valuation.* This is
+{name}`localMinimalDiscriminantValuation_eq_addVal_of_isMinimal_smul` for an equation given over
+{lean}`R` rather than as an integral equation over {lean}`K`. -/
 theorem localMinimalDiscriminantValuation_eq_addVal_of_isMinimal_baseChange
     (W : WeierstrassCurve K) [W.IsElliptic] {W' : WeierstrassCurve R}
     [IsMinimal R (W'.baseChange K)] (D : VariableChange K) (hD : D • W = W'.baseChange K) :
@@ -114,9 +118,9 @@ theorem localMinimalDiscriminantValuation_eq_addVal_of_isMinimal_baseChange
   rw [W.localMinimalDiscriminantValuation_eq_addVal_of_isMinimal_smul R D hD,
     integralModel_baseChange_self]
 
-/-- **A minimal model has discriminant of valuation `exp (-v (Δ_min))`.** This reads the
+/-- *A minimal model has discriminant of valuation $`\exp(-v(\Delta_{\min}))`.* This reads the
 local minimal discriminant valuation off the multiplicative valuation that Mathlib's minimality
-API is phrased in, and is the form in which the exponent is compared with the `v`-adic
+API is phrased in, and is the form in which the exponent is compared with the $`v`-adic
 factorisation of a discriminant over a Dedekind domain. -/
 theorem valuation_Δ_eq_exp_neg_of_isMinimal_smul (W : WeierstrassCurve K) [W.IsElliptic]
     {W' : WeierstrassCurve K} [IsMinimal R W'] (D : VariableChange K) (hD : D • W = W') :
@@ -127,9 +131,9 @@ theorem valuation_Δ_eq_exp_neg_of_isMinimal_smul (W : WeierstrassCurve K) [W.Is
   rw [← integralModel_Δ_eq R W', valuation_of_algebraMap, intValuation_maximalIdeal, ← h,
     ENat.recTopCoe_natCast, WithZero.exp_neg, WithZero.exp_eq_coe_ofAdd]
 
-/-- **The local minimal discriminant is the indicated power of the maximal ideal.** This
-characterizes `localMinimalDiscriminantValuation` intrinsically at the ideal level and is the form
-used to assemble local factors over a Dedekind domain. -/
+/-- *The local minimal discriminant is the indicated power of the maximal ideal.* This characterizes
+{name}`localMinimalDiscriminantValuation` intrinsically at the ideal level and is the form used to
+assemble local factors over a Dedekind domain. -/
 theorem localMinimalDiscriminant_eq_maximalIdeal_pow (W : WeierstrassCurve K) [W.IsElliptic] :
     W.localMinimalDiscriminant R =
       IsLocalRing.maximalIdeal R ^ W.localMinimalDiscriminantValuation R := by
@@ -142,7 +146,7 @@ theorem localMinimalDiscriminant_eq_maximalIdeal_pow (W : WeierstrassCurve K) [W
   rw [← (idealOrderIsoENat R).symm_apply_apply (W.localMinimalDiscriminant R), h]
   exact idealOrderIsoENat_symm_apply_coe R _
 
-/-- **The local minimal discriminant valuation is invariant under a change of variables.** -/
+/-- *The local minimal discriminant valuation is invariant under a change of variables.* -/
 @[simp]
 theorem localMinimalDiscriminantValuation_smul (D : VariableChange K)
     (W : WeierstrassCurve K) [W.IsElliptic] :
@@ -153,7 +157,7 @@ theorem localMinimalDiscriminantValuation_smul (D : VariableChange K)
     coheight_pow_maximalIdeal, coheight_pow_maximalIdeal] at h
   exact ENat.natCast_inj.mp h
 
-/-- **The local minimal discriminant valuation vanishes exactly at good reduction.** -/
+/-- *The local minimal discriminant valuation vanishes exactly at good reduction.* -/
 @[simp]
 theorem localMinimalDiscriminantValuation_eq_zero_iff (W : WeierstrassCurve K) [W.IsElliptic] :
     W.localMinimalDiscriminantValuation R = 0 ↔
@@ -168,7 +172,7 @@ theorem localMinimalDiscriminantValuation_eq_zero_iff (W : WeierstrassCurve K) [
     have := congrArg Order.coheight h
     simpa [coheight_pow_maximalIdeal] using this
 
-/-- **The local minimal discriminant valuation is positive exactly at bad reduction.** -/
+/-- *The local minimal discriminant valuation is positive exactly at bad reduction.* -/
 @[simp]
 theorem localMinimalDiscriminantValuation_pos_iff (W : WeierstrassCurve K) [W.IsElliptic] :
     0 < W.localMinimalDiscriminantValuation R ↔
@@ -191,8 +195,8 @@ open IsDedekindDomain IsDedekindDomain.HeightOneSpectrum
 variable (O : Type*) [CommRing O] [IsDedekindDomain O]
   {K : Type*} [Field K] [Algebra O K] [IsFractionRing O K]
 
-/-- **A minimal equation computes the local minimal discriminant valuation in additive
-notation.** -/
+/-- *A minimal equation computes the local minimal discriminant valuation in additive
+notation.* -/
 theorem ord_Δ_eq_localMinimalDiscriminantValuation (v : HeightOneSpectrum O)
     (W : WeierstrassCurve K) [W.IsElliptic] {W' : WeierstrassCurve K}
     [IsMinimal (Localization.AtPrime v.asIdeal) W'] (D : VariableChange K) (hD : D • W = W') :
@@ -205,8 +209,8 @@ theorem ord_Δ_eq_localMinimalDiscriminantValuation (v : HeightOneSpectrum O)
   rw [← v.valuation_maximalIdeal_localizationAtPrime W'.Δ]
   exact W.valuation_Δ_eq_exp_neg_of_isMinimal_smul _ D hD
 
-/-- **The local minimal discriminant valuation bounds the order of the discriminant of every
-integral equation.** -/
+/-- *The local minimal discriminant valuation bounds the order of the discriminant of every
+integral equation.* -/
 theorem localMinimalDiscriminantValuation_le_ord_Δ (v : HeightOneSpectrum O)
     (W : WeierstrassCurve K) [W.IsElliptic]
     [IsIntegral (Localization.AtPrime v.asIdeal) W] :
@@ -225,8 +229,8 @@ theorem localMinimalDiscriminantValuation_le_ord_Δ (v : HeightOneSpectrum O)
     WithZero.exp_le_exp] at hle
   omega
 
-/-- **An integral equation attains the local minimal discriminant valuation exactly when it is
-minimal.** -/
+/-- *An integral equation attains the local minimal discriminant valuation exactly when it is
+minimal.* -/
 theorem ord_Δ_eq_localMinimalDiscriminantValuation_iff_isMinimal (v : HeightOneSpectrum O)
     (W : WeierstrassCurve K) [W.IsElliptic]
     [IsIntegral (Localization.AtPrime v.asIdeal) W] :

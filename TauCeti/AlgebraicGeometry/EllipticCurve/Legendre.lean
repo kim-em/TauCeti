@@ -17,97 +17,116 @@ import TauCeti.AlgebraicGeometry.EllipticCurve.Legendre.Equation
 import Mathlib.FieldTheory.Galois.Basic
 import Mathlib.FieldTheory.SeparableDegree
 import Mathlib.FieldTheory.SplittingField.Construction
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The Legendre form of an elliptic curve
 
-The **Legendre form** of an elliptic curve is `y² = x (x - 1) (x - λ)`: the cubic on the right has
-its three roots at `0`, `1` and `λ`. In Tau Ceti it is the curve `TauCeti.freyCurve 1 B` with
-`B = -λ`, whose invariants `TauCeti.freyCurve_c₄`, `TauCeti.freyCurve_Δ` and `TauCeti.freyCurve_j`
-specialise to
+The *Legendre form* of an elliptic curve is $`y^2 = x(x - 1)(x - \lambda)`: the cubic on the right
+has its three roots at $`0`, $`1` and $`\lambda`. In Tau Ceti it is the curve
+$`\operatorname{freyCurve}(1, B)` with $`B = -\lambda`, whose invariants
+{name}`TauCeti.freyCurve_c₄`, {name}`TauCeti.freyCurve_Δ` and {name}`TauCeti.freyCurve_j` specialise
+to
 
-  `c₄ = 16 (B² + B + 1)`, `Δ = 16 B² (B + 1)²`, `j = 256 (B² + B + 1)³ / (B² (B + 1)²)`.
+  $`c_4 = 16 (B^2 + B + 1)`, $`\Delta = 16 B^2 (B + 1)^2`,
+  $`j = 256 (B^2 + B + 1)^3 / (B^2 (B + 1)^2)`.
 
-Away from characteristic `2` every elliptic curve takes this form after a finite separable
-extension of the base field (Silverman, *AEC*, III.1.7). Over a field `F` with `2 ≠ 0`, suppose
-that the `2`-division polynomial `4x³ + b₂x² + 2b₄x + b₆` of `W` factors as
-`4 (x - e₁) (x - e₂) (x - e₃)` with `e₁ ≠ e₂`, and that `e₂ - e₁ = u²`. Completing the square in
-`y`, moving `e₁` to the origin and scaling by `u` is a change of variables taking `W` to the
-Legendre form with `λ = (e₃ - e₁) / (e₂ - e₁)`. A splitting field of the `2`-division polynomial,
-followed by a splitting field of `X² - (e₂ - e₁)`, supplies the roots and the square root, and it
-is separable because the `2`-division polynomial has nonzero discriminant `16 Δ`.
+Away from characteristic $`2` every elliptic curve takes this form after a finite separable
+extension of the base field (Silverman, _AEC_, III.1.7). Over a field $`F` with $`2 \ne 0`, suppose
+that the $`2`-division polynomial $`4x^3 + b_2x^2 + 2b_4x + b_6` of $`W` factors as
+$`4 (x - e_1) (x - e_2) (x - e_3)` with $`e_1 \ne e_2`, and that $`e_2 - e_1 = u^2`. Completing the
+square in $`y`, moving $`e_1` to the origin and scaling by $`u` is a change of variables taking $`W`
+to the Legendre form with $`\lambda = (e_3 - e_1) / (e_2 - e_1)`. A splitting field of the
+$`2`-division polynomial, followed by a splitting field of $`X^2 - (e_2 - e_1)`, supplies the roots
+and the square root, and it is separable because the $`2`-division polynomial has nonzero
+discriminant $`16 \Delta`.
 
-Since `j` is an explicit rational function of `λ`, the Legendre form ties the reduction of an
-elliptic curve to its `j`-invariant: this is how the criterion
-`WeierstrassCurve.hasPotentialGoodReduction_of_isInteger_j` for potential good reduction is
-proved away from residue characteristic `2`. In residue characteristic `2` the Deuring normal form
-of `TauCeti/AlgebraicGeometry/EllipticCurve/DeuringNormalForm.lean` takes its place.
+Since $`j` is an explicit rational function of $`\lambda`, the Legendre form ties the reduction of
+an elliptic curve to its $`j`-invariant: this is how the criterion
+{name (scope := "TauCeti.AlgebraicGeometry.EllipticCurve.MinimalModel.PotentialGoodReduction")}`WeierstrassCurve.hasPotentialGoodReduction_of_isInteger_j`
+for potential good reduction is proved away from residue characteristic $`2`. In residue
+characteristic $`2` the Deuring normal form of
+{module -checked}`TauCeti.AlgebraicGeometry.EllipticCurve.DeuringNormalForm` takes its place.
 
-Over an arbitrary commutative ring `R` the Legendre form is reached from two points of order two
-rather than from roots of the `2`-division polynomial. Let `(x₁, y₁)` and `(x₂, y₂)` be points of
-`W` at which `ψ₂ = 2y + a₁x + a₃` vanishes, and `u` a unit with `x₂ - x₁ = u²`. If `W` is elliptic,
-this already forces `2` to be a unit (`WeierstrassCurve.isUnit_two_of_evalEval_ψ₂_eq_zero`).
-Exactly one change of variables with scaling `u` then carries `W` to a Legendre form, `(x₁, y₁)`
-to `(0, 0)` and `(x₂, y₂)` to `(1, 0)` (`WeierstrassCurve.existsUnique_variableChange_legendre`). It
-is `WeierstrassCurve.toLegendre`, with `r = x₁`, `s = -a₁/2` and `t = y₁`. A change of variables
-with scaling `u` multiplies the invariant differential by `u`, so fixing `u` amounts to fixing the
-differential `ω = u·ω_W`. The ring `ℤ[1/2][λ, 1/λ(λ - 1)]` with the curve `y² = x (x - 1) (x - λ)`
-(`WeierstrassCurve.UniversalLegendre.curve`) classifies such data at the level of equations: an
-elliptic Weierstrass curve with two such points and such a unit `u` determines exactly one ring
-homomorphism out of it and one change of variables with scaling `u` to the base change of the
-universal curve carrying `(x₁, y₁)` to `(0, 0)` and `(x₂, y₂)` to `(1, 0)`
-(`WeierstrassCurve.UniversalLegendre.existsUnique_legendre`). The parameter `λ`
-depends on `u` only through `u²`. This is not yet the representability of the Legendre structures
-of Katz and Mazur, an ordered basis of `E[2]` together with a nowhere-vanishing differential: it
-models them only once the two points are identified with a basis of the `2`-torsion and `ω` with
-the corresponding differential, which needs the `2`-torsion subgroup and invariant differential of
-an elliptic curve over a general base.
+Over an arbitrary commutative ring $`R` the Legendre form is reached from two points of order two
+rather than from roots of the $`2`-division polynomial. Let $`(x_1, y_1)` and $`(x_2, y_2)` be
+points of $`W` at which $`\psi_2 = 2y + a_1x + a_3` vanishes, and $`u` a unit with
+$`x_2 - x_1 = u^2`. If $`W` is elliptic, this already forces $`2` to be a unit
+({name}`WeierstrassCurve.isUnit_two_of_evalEval_ψ₂_eq_zero`). Exactly one change of variables with
+scaling $`u` then carries $`W` to a Legendre form, $`(x_1, y_1)` to $`(0, 0)` and $`(x_2, y_2)` to
+$`(1, 0)` ({forward}`WeierstrassCurve.existsUnique_variableChange_legendre`). It is
+{forward}`WeierstrassCurve.toLegendre`, with $`r = x_1`, $`s = -a_1/2` and $`t = y_1`. A change of
+variables with scaling $`u` multiplies the invariant differential by $`u`, so fixing $`u` amounts to
+fixing the differential $`\omega = u\cdot\omega_W`. The ring
+$`\mathbb{Z}[1/2][\lambda, 1/\lambda(\lambda - 1)]` with the curve $`y^2 = x(x - 1)(x - \lambda)`
+({forward}`WeierstrassCurve.UniversalLegendre.curve`) classifies such data at the level of
+equations: an elliptic Weierstrass curve with two such points and such a unit $`u` determines
+exactly one ring homomorphism out of it and one change of variables with scaling $`u` to the base
+change of the universal curve carrying $`(x_1, y_1)` to $`(0, 0)` and $`(x_2, y_2)` to $`(1, 0)`
+({forward}`WeierstrassCurve.UniversalLegendre.existsUnique_legendre`). The parameter $`\lambda`
+depends on $`u` only through $`u^2`. This is not yet the representability of the Legendre structures
+of Katz and Mazur, an ordered basis of $`E[2]` together with a nowhere-vanishing differential: it
+models them only once the two points are identified with a basis of the $`2`-torsion and $`\omega`
+with the corresponding differential, which needs the $`2`-torsion subgroup and invariant
+differential of an elliptic curve over a general base.
 
 ## Main definitions
 
-* `WeierstrassCurve.toLegendre`: the change of variables to Legendre form with scaling `u`,
-  centred at a point of order two; it commutes with base change
-  (`WeierstrassCurve.toLegendre_map`).
-* `WeierstrassCurve.UniversalLegendre.Ring`, `WeierstrassCurve.UniversalLegendre.curve`: the ring
-  `ℤ[1/2][λ, 1/λ(λ - 1)]` and the universal Legendre curve over it.
-* `WeierstrassCurve.UniversalLegendre.lift`: the classifying homomorphism
-  `ℤ[1/2][λ, 1/λ(λ - 1)] →+* R` of an element `l` with `2l(l - 1)` a unit, along which the
-  universal curve becomes `y² = x (x - 1) (x - l)`
-  (`WeierstrassCurve.UniversalLegendre.map_lift`), naturally in `R`
-  (`WeierstrassCurve.UniversalLegendre.comp_lift`).
+* {forward}`WeierstrassCurve.toLegendre`: the change of variables to Legendre form with scaling
+  $`u`, centred at a point of order two; it commutes with base change
+  ({forward}`WeierstrassCurve.toLegendre_map`).
+* {forward}`WeierstrassCurve.UniversalLegendre.Ring`,
+  {forward}`WeierstrassCurve.UniversalLegendre.curve`: the ring
+  $`\mathbb{Z}[1/2][\lambda, 1/\lambda(\lambda - 1)]` and the universal Legendre curve over it.
+* {forward}`WeierstrassCurve.UniversalLegendre.lift`: the classifying homomorphism from
+  $`\mathbb{Z}[1/2][\lambda, 1/\lambda(\lambda - 1)]` to $`R` of an element $`l` with $`2l(l - 1)` a
+  unit, along which the universal curve becomes $`y^2 = x (x - 1) (x - l)`
+  ({forward}`WeierstrassCurve.UniversalLegendre.map_lift`), naturally in $`R`
+  ({forward}`WeierstrassCurve.UniversalLegendre.comp_lift`).
 
 ## Main results
 
-* `WeierstrassCurve.exists_variableChange_smul_eq_freyCurve_one`: a curve whose `2`-division
-  polynomial splits, with `e₂ - e₁` a square, is a change of variables away from Legendre form.
-* `WeierstrassCurve.exists_variableChange_smul_baseChange_eq_freyCurve_one`: away from
-  characteristic `2`, an elliptic curve takes Legendre form over a finite separable extension.
-* `WeierstrassCurve.exists_variableChange_smul_eq_freyCurve_one_of_isSepClosed`: over a
-  separably closed field of characteristic not `2`, every elliptic curve is a change of variables
+* {forward}`WeierstrassCurve.exists_variableChange_smul_eq_freyCurve_one`: a curve whose
+  $`2`-division polynomial splits, with $`e_2 - e_1` a square, is a change of variables away from
+  Legendre form.
+* {forward}`WeierstrassCurve.exists_variableChange_smul_baseChange_eq_freyCurve_one`: away from
+  characteristic $`2`, an elliptic curve takes Legendre form over a finite separable extension.
+* {forward}`WeierstrassCurve.exists_variableChange_smul_eq_freyCurve_one_of_isSepClosed`: over a
+  separably closed field of characteristic not $`2`, every elliptic curve is a change of variables
   away from Legendre form.
-* `WeierstrassCurve.toLegendre_smul`: over a ring, `toLegendre` carries `W` to Legendre form, with
-  an explicit parameter.
-* `WeierstrassCurve.eq_toLegendre`: it is the only change of variables with scaling `u` doing so
-  that sends `(x₁, y₁)` to `(0, 0)`.
-* `WeierstrassCurve.existsUnique_variableChange_legendre` and
-  `WeierstrassCurve.exists_variableChange_legendre_iff`: existence and uniqueness together, and,
-  for elliptic `W`, the converse.
-* `WeierstrassCurve.UniversalLegendre.existsUnique_legendre`: the equation-level universal
+* {forward}`WeierstrassCurve.toLegendre_smul`: over a ring,
+  {forward (full := WeierstrassCurve.toLegendre)}`toLegendre` carries $`W` to Legendre form, with an
+  explicit parameter.
+* {forward}`WeierstrassCurve.eq_toLegendre`: it is the only change of variables with scaling $`u`
+  doing so that sends $`(x_1, y_1)` to $`(0, 0)`.
+* {forward}`WeierstrassCurve.existsUnique_variableChange_legendre` and
+  {forward}`WeierstrassCurve.exists_variableChange_legendre_iff`: existence and uniqueness together,
+  and, for elliptic $`W`, the converse.
+* {forward}`WeierstrassCurve.UniversalLegendre.existsUnique_legendre`: the equation-level universal
   property of the universal Legendre curve.
 
 ## References
 
-* [J. Silverman, *The Arithmetic of Elliptic Curves*][silverman2009], III.1.7 and VII.5.5.
-* N. M. Katz and B. Mazur, *Arithmetic Moduli of Elliptic Curves*, Annals of Mathematics Studies
+* {cite "silverman2009"}[J. Silverman, _The Arithmetic of Elliptic Curves_], III.1.7 and VII.5.5.
+* N. M. Katz and B. Mazur, _Arithmetic Moduli of Elliptic Curves_, Annals of Mathematics Studies
   108, Princeton University Press, 1985, 2.2.9 and 4.6.2, for the Legendre structures.
 
 ## Provenance
 
-The `WeierstrassCurve.UniversalLegendre` namespace is adapted from Tau Ceti's own
-`WeierstrassCurve.UniversalTate` in `TauCeti.AlgebraicGeometry.EllipticCurve.TateNormalForm`: the
-ring as a localisation of a polynomial ring over `ℤ`, and `Ring.ringHom_ext`, `lift`,
-`lift_comp_algebraMap`, `lift_algebraMap`, `map_lift`, `comp_lift` and `eq_lift`, follow the
-declarations of the same names there.
+The {forward}`WeierstrassCurve.UniversalLegendre` namespace is adapted from Tau Ceti's own
+{name (scope := "TauCeti.AlgebraicGeometry.EllipticCurve.TateNormalForm")}`WeierstrassCurve.UniversalTate`
+in {module -checked}`TauCeti.AlgebraicGeometry.EllipticCurve.TateNormalForm`: the ring as a
+localisation of a polynomial ring over $`\mathbb{Z}`, and
+{forward (full := WeierstrassCurve.UniversalLegendre.Ring.ringHom_ext)}`Ring.ringHom_ext`,
+{forward (full := WeierstrassCurve.UniversalLegendre.lift)}`lift`,
+{forward (full := WeierstrassCurve.UniversalLegendre.lift_comp_algebraMap)}`lift_comp_algebraMap`,
+{forward (full := WeierstrassCurve.UniversalLegendre.lift_algebraMap)}`lift_algebraMap`,
+{forward (full := WeierstrassCurve.UniversalLegendre.map_lift)}`map_lift`,
+{forward (full := WeierstrassCurve.UniversalLegendre.comp_lift)}`comp_lift` and
+{forward (full := WeierstrassCurve.UniversalLegendre.eq_lift)}`eq_lift`, follow the declarations of
+the same names there.
 -/
 
 public section
@@ -124,11 +143,12 @@ section CommRing
 
 variable {R : Type*} [CommRing R] (W : WeierstrassCurve R) {x₁ y₁ x₂ y₂ : R}
 
-/-- The **change of variables to Legendre form** with scaling `u` and centre `(x₁, y₁)`, defined
-when `2` is a unit: `u`, `r = x₁`, `s = -a₁/2` and `t = y₁`. When `(x₁, y₁)` and `(x₂, y₂)` are
-points of order two on `W` with `x₂ - x₁ = u²`, it carries `W` to Legendre form, `(x₁, y₁)` to
-`(0, 0)` and `(x₂, y₂)` to `(1, 0)` (`toLegendre_smul`), and it is the only change of variables with
-scaling `u` doing so (`eq_toLegendre`). -/
+/-- The *change of variables to Legendre form* with scaling {lean}`u` and centre $`(x_1, y_1)`,
+defined when $`2` is a unit: {lean}`u`, $`r = x_1`, $`s = -a_1/2` and $`t = y_1`. When $`(x_1, y_1)`
+and $`(x_2, y_2)` are points of order two on {lean}`W` with $`x_2 - x_1 = u^2`, it carries {lean}`W`
+to Legendre form, $`(x_1, y_1)` to $`(0, 0)` and $`(x_2, y_2)` to $`(1, 0)`
+({forward}`toLegendre_smul`), and it is the only change of variables with scaling {lean}`u` doing so
+({forward}`eq_toLegendre`). -/
 noncomputable def toLegendre (h2 : IsUnit (2 : R)) (u : Rˣ) (x₁ y₁ : R) : VariableChange R where
   u := u
   r := x₁
@@ -145,9 +165,10 @@ variable (h2 : IsUnit (2 : R)) (u : Rˣ)
 
 @[simp] theorem toLegendre_t : (W.toLegendre h2 u x₁ y₁).t = y₁ := (rfl)
 
-/-- **Legendre form commutes with base change.** The image of `toLegendre` under a ring
-homomorphism `φ` is the change of variables to Legendre form of `W.map φ` with scaling `φ u` and
-centre `(φ x₁, φ y₁)`, where `2` is again a unit since it is the image of `2` under `φ`. -/
+/-- *Legendre form commutes with base change.* The image of {name}`toLegendre` under a ring
+homomorphism {lean}`φ` is the change of variables to Legendre form of {lean}`W.map φ` with scaling
+{lean}`φ u` and centre {lean}`(φ x₁, φ y₁)`, where $`2` is again a unit since it is the image of
+$`2` under {lean}`φ`. -/
 theorem toLegendre_map {A : Type*} [CommRing A] (φ : R →+* A) :
     (W.toLegendre h2 u x₁ y₁).map φ =
       (W.map φ).toLegendre (map_ofNat φ 2 ▸ h2.map φ) (Units.map φ u) (φ x₁) (φ y₁) := by
@@ -162,11 +183,11 @@ theorem toLegendre_map {A : Type*} [CommRing A] (φ : R →+* A) :
 
 variable {W}
 
-/-- **Existence of Legendre form.** Let `(x₁, y₁)` and `(x₂, y₂)` be points of `W` at which `ψ₂`
-vanishes, with `x₂ - x₁ = u²`. Then `toLegendre` carries `W` to the Legendre form
-`y² = x (x - 1) (x - λ)`, that is `freyCurve 1 (-λ)`, with `λ = -(b₂/4 + 2x₁ + x₂)/u²`. Thus
-`u² λ = x₃ - x₁` where `x₃ = -b₂/4 - x₁ - x₂` is the `x`-coordinate of the third point of order
-two. -/
+/-- *Existence of Legendre form.* Let $`(x_1, y_1)` and $`(x_2, y_2)` be points of {lean}`W` at
+which {name}`ψ₂` vanishes, with $`x_2 - x_1 = u^2`. Then {name}`toLegendre` carries {lean}`W` to the
+Legendre form $`y^2 = x(x - 1)(x - \lambda)`, that is $`\operatorname{freyCurve}(1, -\lambda)`, with
+$`\lambda = -(b_2/4 + 2x_1 + x_2)/u^2`. Thus $`u^2 \lambda = x_3 - x_1` where
+$`x_3 = -b_2/4 - x_1 - x_2` is the $`x`-coordinate of the third point of order two. -/
 theorem toLegendre_smul (h₁ : W.toAffine.Equation x₁ y₁) (h₂ : W.toAffine.Equation x₂ y₂)
     (hψ₁ : W.ψ₂.evalEval x₁ y₁ = 0) (hψ₂ : W.ψ₂.evalEval x₂ y₂ = 0) (hu : x₂ - x₁ = u ^ 2) :
     W.toLegendre h2 u x₁ y₁ • W =
@@ -205,9 +226,10 @@ theorem toLegendre_smul (h₁ : W.toAffine.Equation x₁ y₁) (h₂ : W.toAffin
   · rw [variableChange_a₆, freyCurve_a₆, toLegendre_u, toLegendre_r, toLegendre_t]
     linear_combination -(↑u⁻¹ : R) ^ 6 * h₁
 
-/-- If `ψ₂` vanishes at the coordinate pairs `(x₁, y₁)` and `(x₂, y₂)` and `x₂ - x₁ = u²`, the
-change of variables `toLegendre` with centre `(x₁, y₁)` carries `(x₂, y₂)` to `(1, 0)`:
-`u² · 1 + r = x₂` and `u³ · 0 + u² s · 1 + t = y₂`. Neither pair need lie on `W`. -/
+/-- If {name}`ψ₂` vanishes at the coordinate pairs $`(x_1, y_1)` and $`(x_2, y_2)` and
+$`x_2 - x_1 = u^2`, the change of variables {name}`toLegendre` with centre $`(x_1, y_1)` carries
+$`(x_2, y_2)` to $`(1, 0)`: $`u^2 \cdot 1 + r = x_2` and $`u^3 \cdot 0 + u^2 s \cdot 1 + t = y_2`.
+Neither pair need lie on {lean}`W`. -/
 theorem toLegendre_one_zero (hψ₁ : W.ψ₂.evalEval x₁ y₁ = 0) (hψ₂ : W.ψ₂.evalEval x₂ y₂ = 0)
     (hu : x₂ - x₁ = u ^ 2) :
     ((W.toLegendre h2 u x₁ y₁).u : R) ^ 2 + (W.toLegendre h2 u x₁ y₁).r = x₂ ∧
@@ -220,9 +242,9 @@ theorem toLegendre_one_zero (hψ₁ : W.ψ₂.evalEval x₁ y₁ = 0) (hψ₂ : 
   linear_combination -(↑h2.unit⁻¹ : R) * hψ₂ + ↑h2.unit⁻¹ * hψ₁ + W.a₁ * ↑h2.unit⁻¹ * hu +
     (y₂ - y₁) * hi
 
-/-- **Uniqueness of Legendre form.** A change of variables with scaling `u` carrying `W` to a
-curve `freyCurve 1 B` and `(x₁, y₁)` to `(0, 0)` (that is, with `r = x₁` and `t = y₁`) is
-`toLegendre`. -/
+/-- *Uniqueness of Legendre form.* A change of variables with scaling {lean}`u` carrying {lean}`W`
+to a curve {lean}`freyCurve 1 B` and $`(x_1, y_1)` to $`(0, 0)` (that is, with $`r = x_1` and
+$`t = y_1`) is {name}`toLegendre`. -/
 theorem eq_toLegendre {C : VariableChange R} (hu : C.u = u) (hr : C.r = x₁) (ht : C.t = y₁)
     {B : R} (hC : C • W = freyCurve 1 B) : C = W.toLegendre h2 u x₁ y₁ := by
   have h₁ : (C • W).a₁ = 0 := by simp [hC]
@@ -236,13 +258,15 @@ theorem eq_toLegendre {C : VariableChange R} (hu : C.u = u) (hr : C.r = x₁) (h
   · rw [toLegendre_t, ht]
 
 include h2 in
-/-- **Legendre form.** Let `(x₁, y₁)` and `(x₂, y₂)` be points of `W` at which the `2`-division
-polynomial `ψ₂` vanishes, with `x₂ - x₁ = u²` for a unit `u`, over a ring in which `2` is a unit.
-Then exactly one change of variables with scaling `u` carries `W` to a Legendre form
-`y² = x (x - 1) (x - λ)` (a curve `freyCurve 1 B`, with `B = -λ`), `(x₁, y₁)` to `(0, 0)` and
-`(x₂, y₂)` to `(1, 0)`. A change of variables with scaling `u` multiplies the invariant
-differential by `u`, so this is the Legendre normalisation of the triple `((x₁, y₁), (x₂, y₂), ω)`,
-for the differential `ω` that is `u` times the invariant differential of `W`. -/
+/-- *Legendre form.* Let $`(x_1, y_1)` and $`(x_2, y_2)` be points of {lean}`W` at which the
+$`2`-division polynomial {name}`ψ₂` vanishes, with $`x_2 - x_1 = u^2` for a unit {lean}`u`, over a
+ring in which $`2` is a unit. Then exactly one change of variables with scaling {lean}`u` carries
+{lean}`W` to a Legendre form $`y^2 = x(x - 1)(x - \lambda)` (a curve
+$`\operatorname{freyCurve}(1, B)`, with $`B = -\lambda`), $`(x_1, y_1)` to $`(0, 0)` and
+$`(x_2, y_2)` to $`(1, 0)`. A change of variables with scaling {lean}`u` multiplies the invariant
+differential by {lean}`u`, so this is the Legendre normalisation of the triple
+$`((x_1, y_1), (x_2, y_2), \omega)`, for the differential $`\omega` that is {lean}`u` times the
+invariant differential of {lean}`W`. -/
 theorem existsUnique_variableChange_legendre (h₁ : W.toAffine.Equation x₁ y₁)
     (h₂ : W.toAffine.Equation x₂ y₂) (hψ₁ : W.ψ₂.evalEval x₁ y₁ = 0)
     (hψ₂ : W.ψ₂.evalEval x₂ y₂ = 0) (hu : x₂ - x₁ = u ^ 2) :
@@ -253,10 +277,10 @@ theorem existsUnique_variableChange_legendre (h₁ : W.toAffine.Equation x₁ y�
       toLegendre_smul h2 u h₁ h₂ hψ₁ hψ₂ hu⟩,
     fun _ ⟨hu, hr, ht, _, _, _, hC⟩ ↦ eq_toLegendre h2 u hu hr ht hC⟩
 
-/-- For an elliptic `W`, a change of variables with scaling `u` carrying `W` to a Legendre form,
-`(x₁, y₁)` to `(0, 0)` and `(x₂, y₂)` to `(1, 0)` exists exactly when these are points of `W` at
-which `ψ₂` vanishes and `x₂ - x₁ = u²`. The ring is then automatically one in which `2` is a unit
-(`isUnit_two_of_evalEval_ψ₂_eq_zero`). -/
+/-- For an elliptic {lean}`W`, a change of variables with scaling {lean}`u` carrying {lean}`W` to a
+Legendre form, $`(x_1, y_1)` to $`(0, 0)` and $`(x_2, y_2)` to $`(1, 0)` exists exactly when these
+are points of {lean}`W` at which {name}`ψ₂` vanishes and $`x_2 - x_1 = u^2`. The ring is then
+automatically one in which $`2` is a unit ({name}`isUnit_two_of_evalEval_ψ₂_eq_zero`). -/
 theorem exists_variableChange_legendre_iff [W.IsElliptic] :
     (∃ C : VariableChange R, C.u = u ∧ C.r = x₁ ∧ C.t = y₁ ∧ (C.u : R) ^ 2 + C.r = x₂ ∧
       (C.u : R) ^ 2 * C.s + C.t = y₂ ∧ ∃ B : R, C • W = freyCurve 1 B) ↔
@@ -290,11 +314,12 @@ section Field
 
 variable {F : Type*} [Field F] {W : WeierstrassCurve F}
 
-/-- **Legendre form.** If `2 ≠ 0`, the `2`-division polynomial of `W` factors as
-`4 (X - e₁) (X - e₂) (X - e₃)` with `e₁ ≠ e₂`, and `e₂ - e₁ = u²`, then a change of variables takes
-`W` to the Legendre form `y² = x (x - 1) (x - λ)` with `λ = (e₃ - e₁) / (e₂ - e₁)`, that is to
-`freyCurve 1 (-λ)`. It completes the square in `y`, moves `e₁` to the origin and scales `x` by
-`u²`: it is `toLegendre` centred at the point `(e₁, -(a₁e₁ + a₃)/2)` of order two. -/
+/-- *Legendre form.* If $`2 \ne 0`, the $`2`-division polynomial of {lean}`W` factors as
+$`4 (X - e_1) (X - e_2) (X - e_3)` with $`e_1 \ne e_2`, and $`e_2 - e_1 = u^2`, then a change of
+variables takes {lean}`W` to the Legendre form $`y^2 = x(x - 1)(x - \lambda)` with
+$`\lambda = (e_3 - e_1) / (e_2 - e_1)`, that is to $`\operatorname{freyCurve}(1, -\lambda)`. It
+completes the square in $`y`, moves {lean}`e₁` to the origin and scales $`x` by $`u^2`: it is
+{name}`toLegendre` centred at the point $`(e_1, -(a_1e_1 + a_3)/2)` of order two. -/
 theorem exists_variableChange_smul_eq_freyCurve_one (h2 : (2 : F) ≠ 0) {e₁ e₂ e₃ u : F}
     (h : W.twoTorsionPolynomial.toPoly = C 4 * (X - C e₁) * (X - C e₂) * (X - C e₃))
     (he : e₂ ≠ e₁) (hu : u ^ 2 = e₂ - e₁) :
@@ -326,10 +351,10 @@ theorem exists_variableChange_smul_eq_freyCurve_one (h2 : (2 : F) ≠ 0) {e₁ e
   field_simp
   ring
 
-/-- **Legendre form over a finite separable extension.** Away from characteristic `2`, an
-elliptic curve over `K` becomes isomorphic to a curve `y² = x (x - 1) (x + B)` over a finite
-separable extension `L` of `K`: one obtained by adjoining the roots `e₁, e₂, e₃` of its
-`2`-division polynomial and a square root of `e₂ - e₁`. -/
+/-- *Legendre form over a finite separable extension.* Away from characteristic $`2`, an
+elliptic curve over {lean}`K` becomes isomorphic to a curve $`y^2 = x (x - 1) (x + B)` over a finite
+separable extension $`L` of {lean}`K`: one obtained by adjoining the roots $`e_1, e_2, e_3` of its
+$`2`-division polynomial and a square root of $`e_2 - e_1`. -/
 theorem exists_variableChange_smul_baseChange_eq_freyCurve_one {K : Type u} [Field K]
     (W : WeierstrassCurve K) [W.IsElliptic] (h2 : (2 : K) ≠ 0) :
     ∃ (L : Type u) (_ : Field L) (_ : Algebra K L) (_ : FiniteDimensional K L)
@@ -379,10 +404,10 @@ theorem exists_variableChange_smul_baseChange_eq_freyCurve_one {K : Type u} [Fie
   obtain ⟨C, hC⟩ := exists_variableChange_smul_eq_freyCurve_one h2L hfac he (by rw [hu, map_sub])
   exact ⟨L, _, _, ‹_›, ‹_›, C, _, hC⟩
 
-/-- **Legendre form over a separably closed field** (Silverman III.1.7(a)). Over a separably
-closed field in which `2 ≠ 0`, every elliptic curve is a change of variables away from a curve
-`y² = x (x - 1) (x + B)`. The `2`-division polynomial is separable, since its discriminant is
-`16 Δ ≠ 0`, so its roots lie in the field, and so does a square root of their difference. -/
+/-- *Legendre form over a separably closed field* (Silverman III.1.7(a)). Over a separably
+closed field in which $`2 \ne 0`, every elliptic curve is a change of variables away from a curve
+$`y^2 = x (x - 1) (x + B)`. The $`2`-division polynomial is separable, since its discriminant is
+$`16 \Delta \ne 0`, so its roots lie in the field, and so does a square root of their difference. -/
 theorem exists_variableChange_smul_eq_freyCurve_one_of_isSepClosed [IsSepClosed F]
     (W : WeierstrassCurve F) [W.IsElliptic] (h2 : (2 : F) ≠ 0) :
     ∃ (C : VariableChange F) (B : F), C • W = freyCurve 1 B := by
@@ -404,29 +429,31 @@ theorem exists_variableChange_smul_eq_freyCurve_one_of_isSepClosed [IsSepClosed 
 
 end Field
 
-/-! ### The universal Legendre curve over `ℤ[1/2][λ, 1/λ(λ - 1)]` -/
+/-! ### The universal Legendre curve over $`\mathbb{Z}[1/2][\lambda, 1/\lambda(\lambda - 1)]` -/
 
 namespace UniversalLegendre
 
-/-- The ring `ℤ[1/2][λ, 1/λ(λ - 1)]`: the polynomial ring `ℤ[λ]` localised away from
-`2λ(λ - 1)`. -/
+/-- The ring $`\mathbb{Z}[1/2][\lambda, 1/\lambda(\lambda - 1)]`: the polynomial ring
+$`\mathbb{Z}[\lambda]` localised away from $`2\lambda(\lambda - 1)`. -/
 abbrev Ring : Type := Localization.Away (2 * X * (X - 1) : ℤ[X])
 
-/-- The parameter `λ` of `ℤ[1/2][λ, 1/λ(λ - 1)]`. -/
+/-- The parameter $`\lambda` of $`\mathbb{Z}[1/2][\lambda, 1/\lambda(\lambda - 1)]`. -/
 noncomputable abbrev param : Ring := algebraMap ℤ[X] Ring X
 
-/-- The **universal Legendre curve** `y² = x (x - 1) (x - λ)`, over `ℤ[1/2][λ, 1/λ(λ - 1)]`, with
-its points `(0, 0)` and `(1, 0)` of order two. Let `W` be an elliptic Weierstrass curve with
-points `(x₁, y₁)` and `(x₂, y₂)` of order two, and `u` a unit with `x₂ - x₁ = u²`. Then there is
-exactly one pair of a ring homomorphism and a change of variables with scaling `u` carrying `W` to
-the base change of this curve along it, `(x₁, y₁)` to `(0, 0)` and `(x₂, y₂)` to `(1, 0)`
-(`existsUnique_legendre`). -/
+/-- The *universal Legendre curve* $`y^2 = x(x - 1)(x - \lambda)`, over
+$`\mathbb{Z}[1/2][\lambda, 1/\lambda(\lambda - 1)]`, with its points $`(0, 0)` and $`(1, 0)` of
+order two. Let $`W` be an elliptic Weierstrass curve with points $`(x_1, y_1)` and $`(x_2, y_2)` of
+order two, and $`u` a unit with $`x_2 - x_1 = u^2`. Then there is exactly one pair of a ring
+homomorphism and a change of variables with scaling $`u` carrying $`W` to the base change of this
+curve along it, $`(x_1, y_1)` to $`(0, 0)` and $`(x_2, y_2)` to $`(1, 0)`
+({forward}`existsUnique_legendre`). -/
 -- A `def` rather than an `abbrev`, so that `map_lift` rather than `TauCeti.map_freyCurve` is the
 -- simp normal form of its base changes.
 noncomputable def curve : WeierstrassCurve Ring := freyCurve 1 (-param)
 
-/-- The universal Legendre curve is the Legendre form `y² = x (x - 1) (x - λ)` with parameter `λ`.
-Not `@[simp]`, so that `map_lift` stays the simp normal form of its base changes. -/
+/-- The universal Legendre curve is the Legendre form $`y^2 = x(x - 1)(x - \lambda)` with parameter
+$`\lambda`. Not {attr}`@[simp]`, so that {forward}`map_lift` stays the simp normal form of its base
+changes. -/
 theorem curve_def : curve = freyCurve 1 (-param) := (rfl)
 
 variable {R : Type*} [CommRing R]
@@ -437,8 +464,8 @@ instance : curve.IsElliptic := by
   have h := IsLocalization.Away.algebraMap_isUnit (S := Ring) (2 * X * (X - 1) : ℤ[X])
   rwa [map_mul, map_mul, map_sub, map_ofNat, map_one] at h
 
-/-- Two ring homomorphisms out of `ℤ[1/2][λ, 1/λ(λ - 1)]` are equal as soon as they agree on the
-parameter `λ`. -/
+/-- Two ring homomorphisms out of $`\mathbb{Z}[1/2][\lambda, 1/\lambda(\lambda - 1)]` are equal as
+soon as they agree on the parameter $`\lambda`. -/
 -- `high`, as for Mathlib's `Localization.algHom_ext`, so that `ext` tries this lemma before
 -- `RingHom.ext`.
 @[ext high]
@@ -447,20 +474,20 @@ theorem Ring.ringHom_ext {S : Type*} [Semiring S] {f g : Ring →+* S} (h : f pa
   IsLocalization.ringHom_ext (.powers (2 * X * (X - 1) : ℤ[X])) <|
     Polynomial.ringHom_ext' (RingHom.ext_int _ _) (by simpa using h)
 
-/-- The **classifying homomorphism** `ℤ[1/2][λ, 1/λ(λ - 1)] →+* R` of an element `l` of `R` with
-`2l(l - 1)` a unit, sending `λ` to `l`. -/
+/-- The *classifying homomorphism* from $`\mathbb{Z}[1/2][\lambda, 1/\lambda(\lambda - 1)]` to $`R`
+of an element {lean}`l` of {lean}`R` with $`2l(l - 1)` a unit, sending $`\lambda` to {lean}`l`. -/
 noncomputable def lift {l : R} (h : IsUnit (2 * l * (l - 1))) : Ring →+* R :=
   IsLocalization.Away.lift (2 * X * (X - 1) : ℤ[X])
     (g := Polynomial.eval₂RingHom (Int.castRingHom R) l) (by simpa using h)
 
-/-- Restricted to the polynomial ring `ℤ[λ]`, the classifying homomorphism substitutes `l` for
-`λ`. Use this shape when composing ring maps and `lift_algebraMap` when rewriting underneath an
-application. -/
+/-- Restricted to the polynomial ring $`\mathbb{Z}[\lambda]`, the classifying homomorphism
+substitutes {lean}`l` for $`\lambda`. Use this shape when composing ring maps and
+{forward}`lift_algebraMap` when rewriting underneath an application. -/
 theorem lift_comp_algebraMap {l : R} (h : IsUnit (2 * l * (l - 1))) :
     (lift h).comp (algebraMap ℤ[X] Ring) = Polynomial.eval₂RingHom (Int.castRingHom R) l :=
   IsLocalization.Away.lift_comp ..
 
-/-- The pointwise form of `lift_comp_algebraMap`. -/
+/-- The pointwise form of {name}`lift_comp_algebraMap`. -/
 theorem lift_algebraMap {l : R} (h : IsUnit (2 * l * (l - 1))) (p : ℤ[X]) :
     lift h (algebraMap ℤ[X] Ring p) = Polynomial.eval₂RingHom (Int.castRingHom R) l p :=
   IsLocalization.Away.lift_eq ..
@@ -470,22 +497,23 @@ theorem lift_param {l : R} (h : IsUnit (2 * l * (l - 1))) : lift h param = l := 
   simp [lift]
 
 /-- The classifying homomorphism is natural in the base ring: followed by a ring homomorphism
-`φ : R →+* S`, the classifying homomorphism of `l` is that of `φ l`. -/
+{lean}`φ : R →+* S`, the classifying homomorphism of {lean}`l` is that of {lean}`φ l`. -/
 theorem comp_lift {S : Type*} [CommRing S] (φ : R →+* S) {l : R} (h : IsUnit (2 * l * (l - 1))) :
     φ.comp (lift h) = lift (l := φ l)
       (by rw [← map_ofNat φ 2, ← map_one φ, ← map_sub, ← map_mul, ← map_mul]; exact h.map φ) := by
   ext
   simp
 
-/-- The classifying homomorphism is unique: a ring homomorphism out of `ℤ[1/2][λ, 1/λ(λ - 1)]`
-sending `λ` to `l` is `lift`. -/
+/-- The classifying homomorphism is unique: a ring homomorphism out of
+$`\mathbb{Z}[1/2][\lambda, 1/\lambda(\lambda - 1)]` sending $`\lambda` to {lean}`l` is {name}`lift`.
+-/
 theorem eq_lift {l : R} (h : IsUnit (2 * l * (l - 1))) {f : Ring →+* R} (hf : f param = l) :
     f = lift h := by
   ext
   rw [hf, lift_param]
 
-/-- Every Legendre form `y² = x (x - 1) (x - l)` with `2l(l - 1)` a unit is the base change of the
-universal Legendre curve along its classifying homomorphism. -/
+/-- Every Legendre form $`y^2 = x (x - 1) (x - l)` with $`2l(l - 1)` a unit is the base change of
+the universal Legendre curve along its classifying homomorphism. -/
 @[simp]
 theorem map_lift {l : R} (h : IsUnit (2 * l * (l - 1))) :
     curve.map (lift h) = freyCurve 1 (-l) := by
@@ -493,14 +521,15 @@ theorem map_lift {l : R} (h : IsUnit (2 * l * (l - 1))) :
 
 variable {W : WeierstrassCurve R} {x₁ y₁ x₂ y₂ : R} (u : Rˣ)
 
-/-- **The universal Legendre curve classifies Legendre normalisations.** Let `W` be an elliptic
-Weierstrass curve, `(x₁, y₁)` and `(x₂, y₂)` points of `W` at which `ψ₂` vanishes, and `u` a unit
-with `x₂ - x₁ = u²`. Then there is exactly one pair of a ring homomorphism
-`f : ℤ[1/2][λ, 1/λ(λ - 1)] →+* R` and a change of variables `C` with scaling `u` such that `C`
-carries `W` to the base change of the universal Legendre curve along `f`, `(x₁, y₁)` to `(0, 0)`
-and `(x₂, y₂)` to `(1, 0)`. This is an equation-level statement: it models the Legendre structures
-of Katz and Mazur only after identifying the two points with a basis of `E[2]` and `u` with the
-differential `u` times the invariant differential of `W`. -/
+/-- *The universal Legendre curve classifies Legendre normalisations.* Let {lean}`W` be an elliptic
+Weierstrass curve, $`(x_1, y_1)` and $`(x_2, y_2)` points of {lean}`W` at which {name}`ψ₂` vanishes,
+and {lean}`u` a unit with $`x_2 - x_1 = u^2`. Then there is exactly one pair of a ring homomorphism
+$`f` from $`\mathbb{Z}[1/2][\lambda, 1/\lambda(\lambda - 1)]` to $`R` and a change of variables
+{name}`C` with scaling {lean}`u` such that {name}`C` carries {lean}`W` to the base change of the
+universal Legendre curve along $`f`, $`(x_1, y_1)` to $`(0, 0)` and $`(x_2, y_2)` to $`(1, 0)`. This
+is an equation-level statement: it models the Legendre structures of Katz and Mazur only after
+identifying the two points with a basis of $`E[2]` and {lean}`u` with the differential {lean}`u`
+times the invariant differential of {lean}`W`. -/
 theorem existsUnique_legendre [W.IsElliptic] (h₁ : W.toAffine.Equation x₁ y₁)
     (h₂ : W.toAffine.Equation x₂ y₂) (hψ₁ : W.ψ₂.evalEval x₁ y₁ = 0)
     (hψ₂ : W.ψ₂.evalEval x₂ y₂ = 0) (hu : x₂ - x₁ = u ^ 2) :

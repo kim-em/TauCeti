@@ -10,42 +10,50 @@ public import TauCeti.AlgebraicGeometry.EllipticCurve.Projective.ComplexManifold
 public import TauCeti.AlgebraicGeometry.EllipticCurve.Projective.TopologicalAddGroup
 public import TauCeti.Geometry.Lie.RestrictScalars
 public import TauCeti.Geometry.Manifold.Algebra.TypeTags
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Complex elliptic curves are complex Lie groups
 
-Let `W` be an elliptic curve over `ℂ`. Its native projective points `W.Point` form a compact
-Riemann surface (`WeierstrassCurve.Projective.Point.instIsManifold`) and a topological
-group (`WeierstrassCurve.Projective.Point.instIsTopologicalAddGroup`). This file proves that the
-group law is holomorphic, so that `W.Point` is a compact complex Lie group, directly
-from the projective Weierstrass equation and without any lattice or analytic uniformization.
+Let $`W` be an elliptic curve over $`\mathbb{C}`. Its native projective points
+{name}`WeierstrassCurve.Projective.Point` of $`W` form a compact Riemann surface
+({name}`WeierstrassCurve.Projective.Point.instIsManifold`) and a topological group
+({name}`WeierstrassCurve.Projective.Point.instIsTopologicalAddGroup`). This file proves that the
+group law is holomorphic, so that {name}`WeierstrassCurve.Projective.Point` of $`W` is a compact
+complex Lie group, directly from the projective Weierstrass equation and without any lattice or
+analytic uniformization.
 
-Near every point, the homogeneous coordinates normalized in a standard affine chart of `ℂℙ²` are
-holomorphic nonsingular representatives of the points
-(`Projectivization.contMDiffOn_insertNth_affineChart` and
-`WeierstrassCurve.Projective.Point.exists_contMDiffAt_mk_eq`). Negation is linear on homogeneous
-coordinates, and near every pair of points the sum is given on homogeneous coordinates by one of
-the two polynomial addition laws `addXYZ` and `dblAddXYZ` of Bosma and Lenstra, whichever is
+Near every point, the homogeneous coordinates normalized in a standard affine chart of
+$`\mathbb{CP}^2` are holomorphic nonsingular representatives of the points
+({name}`Projectivization.contMDiffOn_insertNth_affineChart` and
+{name}`WeierstrassCurve.Projective.Point.exists_contMDiffAt_mk_eq`). Negation is linear on
+homogeneous coordinates, and near every pair of points the sum is given on homogeneous coordinates
+by one of the two polynomial addition laws
+{name (full := WeierstrassCurve.Projective.addXYZ)}`addXYZ` and
+{name (full := WeierstrassCurve.Projective.dblAddXYZ)}`dblAddXYZ` of Bosma and Lenstra, whichever is
 nonzero there. Composing these polynomials with the local holomorphic representatives gives local
 holomorphic homogeneous coordinates for the negative and for the sum.
 
-A change of variables acts on homogeneous coordinates by the invertible matrix `C.toMatrix`, so
-the group isomorphism between the points of `C • W` and of `W` is a biholomorphism.
+A change of variables acts on homogeneous coordinates by the invertible matrix
+{name}`WeierstrassCurve.VariableChange.toMatrix` of $`C`, so the group isomorphism between the
+points of $`C \cdot W` and of $`W` is a biholomorphism.
 
 ## Main results
 
-* `WeierstrassCurve.Projective.Point.instLieAddGroup`: the points of a complex elliptic curve
-  form a complex Lie group, analytic and so `C^r` for every `r`.
-* `WeierstrassCurve.Projective.Point.instLieGroupMultiplicativeReal`: written multiplicatively and
-  with scalars restricted to `ℝ`, they form a real Lie group.
-* `WeierstrassCurve.Projective.Point.diffeomorphVariableChange`: the change of variables `C` is a
-  biholomorphism between the points of `C • W` and of `W`.
+* {forward}`WeierstrassCurve.Projective.Point.instLieAddGroup`: the points of a complex elliptic
+  curve form a complex Lie group, analytic and so $`C^r` for every $`r`.
+* {forward}`WeierstrassCurve.Projective.Point.instLieGroupMultiplicativeReal`: written
+  multiplicatively and with scalars restricted to $`\mathbb{R}`, they form a real Lie group.
+* {forward}`WeierstrassCurve.Projective.Point.diffeomorphVariableChange`: the change of variables
+  $`C` is a biholomorphism between the points of $`C \cdot W` and of $`W`.
 
 ## References
 
-* W. Bosma and H. W. Lenstra, Jr., *Complete systems of two addition laws for elliptic curves*,
+* W. Bosma and H. W. Lenstra, Jr., _Complete systems of two addition laws for elliptic curves_,
   J. Number Theory 53 (1995), 229–240.
-* J. H. Silverman, *The Arithmetic of Elliptic Curves*, 2nd ed., Graduate Texts in Mathematics
+* J. H. Silverman, _The Arithmetic of Elliptic Curves_, 2nd ed., Graduate Texts in Mathematics
   106, Springer, 2009, §III.2 and §VI.1.
 -/
 
@@ -60,15 +68,15 @@ section ContDiff
 
 variable {𝕜 : Type*} [NontriviallyNormedField 𝕜] {W' : Projective 𝕜} {r : ℕ∞ω}
 
-/-- The negation formula on homogeneous coordinates is `C^r`, for every `r`. -/
+/-- The negation formula on homogeneous coordinates is $`C^r`, for every {lean}`r`. -/
 @[fun_prop]
 protected theorem contDiff_neg : ContDiff 𝕜 r W'.neg := by
   refine contDiff_pi.mpr fun i ↦ ?_
   fin_cases i <;>
     simp only [Fin.zero_eta, Fin.mk_one, Fin.reduceFinMk, neg_X, neg_Y, neg_Z, negY] <;> fun_prop
 
-/-- The addition law `addXYZ` attached to the line `Z = 0` is `C^r` in both arguments, for
-every `r`. -/
+/-- The addition law {name}`addXYZ` attached to the line $`Z = 0` is $`C^r` in both arguments, for
+every {lean}`r`. -/
 @[fun_prop]
 theorem contDiff_addXYZ :
     ContDiff 𝕜 r fun PQ : (Fin 3 → 𝕜) × (Fin 3 → 𝕜) ↦ W'.addXYZ PQ.1 PQ.2 := by
@@ -77,8 +85,8 @@ theorem contDiff_addXYZ :
     simp only [Fin.zero_eta, Fin.mk_one, Fin.reduceFinMk, addXYZ_X, addXYZ_Y, addXYZ_Z, addX, addY,
       negAddY, addZ, negY, Matrix.cons_val] <;> fun_prop
 
-/-- The Bosma–Lenstra addition law `dblAddXYZ` attached to the line `Y = 0` is `C^r` in both
-arguments, for every `r`. -/
+/-- The Bosma–Lenstra addition law {name}`dblAddXYZ` attached to the line $`Y = 0` is $`C^r` in both
+arguments, for every {lean}`r`. -/
 @[fun_prop]
 theorem contDiff_dblAddXYZ :
     ContDiff 𝕜 r fun PQ : (Fin 3 → 𝕜) × (Fin 3 → 𝕜) ↦ W'.dblAddXYZ PQ.1 PQ.2 := by
@@ -96,7 +104,7 @@ variable {W : Projective ℂ} [W.IsElliptic]
 variable {r : ℕ∞ω}
 
 /-- Negation of the points of a complex elliptic curve is holomorphic: on local holomorphic
-representatives it is the linear map `W.neg`. -/
+representatives it is the linear map {lean}`W.neg`. -/
 private theorem contMDiff_neg' : ContMDiff 𝓘(ℂ) 𝓘(ℂ) r fun P : W.Point ↦ -P := fun P₀ ↦ by
   obtain ⟨s, hs, h⟩ := exists_contMDiffAt_mk_eq P₀
   refine contMDiffAt_of_eventually_eq_mk
@@ -106,7 +114,7 @@ private theorem contMDiff_neg' : ContMDiff 𝓘(ℂ) 𝓘(ℂ) r fun P : W.Point
 
 /-- Addition of the points of a complex elliptic curve is holomorphic: near each pair of points it
 is given on local holomorphic representatives by one of the two polynomial addition laws
-`addXYZ` and `dblAddXYZ`. -/
+{name}`addXYZ` and {name}`dblAddXYZ`. -/
 private theorem contMDiff_add' :
     ContMDiff (𝓘(ℂ).prod 𝓘(ℂ)) 𝓘(ℂ) r fun PQ : W.Point × W.Point ↦ PQ.1 + PQ.2 := fun PQ₀ ↦ by
   obtain ⟨s, hs, h⟩ := exists_contMDiffAt_mk_eq PQ₀.1
@@ -135,14 +143,14 @@ private theorem contMDiff_add' :
     obtain ⟨hR, hR'⟩ := exists_mk_eq_mk_add_mk hP hQ (dblAddXYZ_equiv_add hP hQ hPQ)
     exact ⟨hR, hR'.trans (by rw [hPs, hQt])⟩
 
-/-- **The points of a complex elliptic curve form a complex Lie group.** The group law of the
-compact Riemann surface `W.Point` is analytic, and so `C^r` for every `r`. -/
+/-- *The points of a complex elliptic curve form a complex Lie group.* The group law of the
+compact Riemann surface {lean}`W.Point` is analytic, and so $`C^r` for every {lean}`r`. -/
 instance instLieAddGroup (r : ℕ∞ω) : LieAddGroup 𝓘(ℂ) r W.Point where
   contMDiff_add := contMDiff_add'
   contMDiff_neg := contMDiff_neg'
 
-/-- **The points of a complex elliptic curve form a real Lie group**: the complex Lie group
-`W.Point`, written multiplicatively, with scalars restricted to `ℝ`. -/
+/-- *The points of a complex elliptic curve form a real Lie group*: the complex Lie group
+{lean}`W.Point`, written multiplicatively, with scalars restricted to $`\mathbb{R}`. -/
 instance instLieGroupMultiplicativeReal (r : ℕ∞ω) : LieGroup 𝓘(ℝ, ℂ) r (Multiplicative W.Point) :=
   LieGroup.restrictScalars_self (𝕜 := ℂ) ℝ
 
@@ -150,8 +158,8 @@ section VariableChange
 
 variable (W : WeierstrassCurve ℂ) [W.IsElliptic] (C : VariableChange ℂ)
 
-/-- The change of variables `C`, as a map from the points of `C • W` to those of `W`, is
-holomorphic: on homogeneous coordinates it is the linear map `C.toMatrix`. -/
+/-- The change of variables {lean}`C`, as a map from the points of $`C \cdot W` to those of
+{lean}`W`, is holomorphic: on homogeneous coordinates it is the linear map {lean}`C.toMatrix`. -/
 private theorem contMDiff_addEquivVariableChange :
     ContMDiff 𝓘(ℂ) 𝓘(ℂ) r (addEquivVariableChange W C) := fun P₀ ↦ by
   obtain ⟨s, hs, h⟩ := exists_contMDiffAt_mk_eq P₀
@@ -162,8 +170,9 @@ private theorem contMDiff_addEquivVariableChange :
   exact ⟨(nonsingular_variableChange W C _).mp hP,
     (addEquivVariableChange_mk C _).symm.trans (congrArg _ hPs)⟩
 
-/-- The inverse of the change of variables `C`, as a map from the points of `W` to those of
-`C • W`, is holomorphic: on homogeneous coordinates it is the linear map `C⁻¹.toMatrix`. -/
+/-- The inverse of the change of variables {lean}`C`, as a map from the points of {lean}`W` to those
+of $`C \cdot W`, is holomorphic: on homogeneous coordinates it is the linear map
+{lean}`C⁻¹.toMatrix`. -/
 private theorem contMDiff_addEquivVariableChange_symm :
     ContMDiff 𝓘(ℂ) 𝓘(ℂ) r (addEquivVariableChange W C).symm := fun P₀ ↦ by
   obtain ⟨s, hs, h⟩ := exists_contMDiffAt_mk_eq P₀
@@ -176,9 +185,10 @@ private theorem contMDiff_addEquivVariableChange_symm :
   rwa [Function.comp_apply, LinearMap.coe_toContinuousLinearMap', mulVecLin_apply, mulVec_mulVec,
     VariableChange.toMatrix_mul_toMatrix_inv, one_mulVec]
 
-/-- **A change of variables is a biholomorphism**: the group isomorphism
-`Point.addEquivVariableChange` from the points of `C • W` to those of `W`, given on homogeneous
-coordinates by the invertible matrix `C.toMatrix`, as a `C^r` diffeomorphism for every `r`. -/
+/-- *A change of variables is a biholomorphism*: the group isomorphism
+{name}`Point.addEquivVariableChange` from the points of $`C \cdot W` to those of {lean}`W`, given on
+homogeneous coordinates by the invertible matrix {lean}`C.toMatrix`, as a $`C^r` diffeomorphism for
+every {lean}`r`. -/
 noncomputable def diffeomorphVariableChange (r : ℕ∞ω) :
     (C • W).toProjective.Point ≃ₘ^r⟮𝓘(ℂ), 𝓘(ℂ)⟯ W.toProjective.Point where
   toEquiv := (addEquivVariableChange W C).toEquiv
@@ -186,14 +196,14 @@ noncomputable def diffeomorphVariableChange (r : ℕ∞ω) :
   contMDiff_invFun := contMDiff_addEquivVariableChange_symm W C
 
 /-- The biholomorphism of a change of variables is the group isomorphism
-`Point.addEquivVariableChange`. -/
+{name}`Point.addEquivVariableChange`. -/
 @[simp]
 theorem coe_diffeomorphVariableChange (r : ℕ∞ω) :
     ⇑(diffeomorphVariableChange W C r) = addEquivVariableChange W C :=
   (rfl)
 
 /-- The inverse of the biholomorphism of a change of variables is the inverse of the group
-isomorphism `Point.addEquivVariableChange`. -/
+isomorphism {name}`Point.addEquivVariableChange`. -/
 @[simp]
 theorem coe_diffeomorphVariableChange_symm (r : ℕ∞ω) :
     ⇑(diffeomorphVariableChange W C r).symm = (addEquivVariableChange W C).symm :=

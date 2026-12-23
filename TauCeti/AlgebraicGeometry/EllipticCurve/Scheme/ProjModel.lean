@@ -9,79 +9,100 @@ public import Mathlib.AlgebraicGeometry.Noetherian
 public import Mathlib.AlgebraicGeometry.ProjectiveSpectrum.Proper
 public import TauCeti.AlgebraicGeometry.EllipticCurve.Projective.VariableChange
 public import TauCeti.AlgebraicGeometry.ProjectiveSpectrum.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The projective Weierstrass model
 
-For a Weierstrass curve `W` over a commutative ring `R`, the projective Weierstrass model is the
-scheme over `R` cut out by the cubic
+For a Weierstrass curve $`W` over a commutative ring $`R`, the projective Weierstrass model is the
+scheme over $`R` cut out by the cubic
 
-`Y²Z + a₁XYZ + a₃YZ² = X³ + a₂X²Z + a₄XZ² + a₆Z³`
+$`Y^2Z + a_1XYZ + a_3YZ^2 = X^3 + a_2X^2Z + a_4XZ^2 + a_6Z^3`
 
-in homogeneous coordinates `[X : Y : Z]`. It is constructed here as the `Proj` of the graded
-homogeneous coordinate ring `WeierstrassCurve.Projective.CoordinateRing W`. No ellipticity
-hypothesis is needed for the construction, for properness, or for the zero section `[0 : 1 : 0]`;
-ellipticity enters only for smoothness.
+in homogeneous coordinates $`[X : Y : Z]`. It is constructed here as the $`\operatorname{Proj}` of
+the graded homogeneous coordinate ring {name}`WeierstrassCurve.Projective.CoordinateRing` of $`W`.
+No ellipticity hypothesis is needed for the construction, for properness, or for the zero section
+$`[0 : 1 : 0]`; ellipticity enters only for smoothness.
 
-The zero section is defined on the standard affine chart `D₊(Y)`, where it is the point
-`X/Y = Z/Y = 0`.
+The zero section is defined on the standard affine chart $`D_+(Y)`, where it is the point
+$`X/Y = Z/Y = 0`.
 
-An admissible change of variables `C` induces an isomorphism `projModel (C • W) ≅ projModel W`
-over `Spec R` carrying the zero section to the zero section: `Proj` of the graded isomorphism of
-homogeneous coordinate rings `WeierstrassCurve.Projective.variableChangeEquiv W C`.
+An admissible change of variables $`C` induces an isomorphism
+$`\operatorname{projModel}(C \cdot W) \cong \operatorname{projModel}(W)` over
+$`\operatorname{Spec} R` carrying the zero section to the zero section: $`\operatorname{Proj}` of
+the graded isomorphism of homogeneous coordinate rings
+{name}`WeierstrassCurve.Projective.variableChangeEquiv` of $`W` and $`C`.
 
 ## Main definitions
 
-* `WeierstrassCurve.projModel W`: the projective Weierstrass model, a scheme.
-* `WeierstrassCurve.projModelOver W`: its structure morphism to `Spec R`, which makes
-  `projModel W` a scheme over `Spec R`.
-* `WeierstrassCurve.projModelZero W`: the zero section `[0 : 1 : 0]`, a morphism
-  `Spec R ⟶ projModel W`, defined on the standard affine chart `D₊(Y)`.
-* `WeierstrassCurve.projModelVariableChangeIso W C`: the isomorphism
-  `projModel (C • W) ≅ projModel W` induced by a change of variables `C`.
+* {forward}`WeierstrassCurve.projModel` $`W`: the projective Weierstrass model, a scheme.
+* {forward}`WeierstrassCurve.projModelOver` $`W`: its structure morphism to
+  $`\operatorname{Spec} R`, which makes $`\operatorname{projModel}(W)` a scheme over
+  $`\operatorname{Spec} R`.
+* {forward}`WeierstrassCurve.projModelZero` $`W`: the zero section $`[0 : 1 : 0]`, a morphism
+  $`\operatorname{Spec} R \longrightarrow \operatorname{projModel}(W)`, defined on the standard
+  affine chart $`D_+(Y)`.
+* {forward}`WeierstrassCurve.projModelVariableChangeIso` $`W` $`C`: the isomorphism
+  $`\operatorname{projModel}(C \cdot W) \cong \operatorname{projModel}(W)` induced by a change of
+  variables $`C`.
 
 ## Main results
 
-* `WeierstrassCurve.isProper_projModelOver`: the projective Weierstrass model is proper over the
-  base.
-* `WeierstrassCurve.isSeparated_projModel` and
-  `WeierstrassCurve.valuativeCriterionExistence_projModel`: as a proper scheme over `Spec R`, the
-  projective Weierstrass model is separated and satisfies the existence part of the valuative
-  criterion.
-* `WeierstrassCurve.compactSpace_projModel`: the projective Weierstrass model is quasi-compact.
-* `WeierstrassCurve.isNoetherian_projModel`: over a Noetherian ring, the projective Weierstrass
-  model is a Noetherian scheme.
-* `WeierstrassCurve.projModelZero_projModelOver`: the zero section is a section of the structure
-  morphism.
-* `WeierstrassCurve.awayι_projModelOver`: on a standard affine chart, the structure morphism is
-  `Spec` of the structure map of the chart.
-* `WeierstrassCurve.projModelZero_map`: `Proj.map F` of a graded ring homomorphism `F` of
-  homogeneous coordinate rings carries the zero section to the zero section, over `Spec φ`, when
-  evaluating `F a` at `[0 : 1 : 0]` gives `cⁿ` times `φ` of the value of `a` for `a` of degree `n`.
-* `WeierstrassCurve.projModelVariableChangeIso_one` and
-  `WeierstrassCurve.projModelVariableChangeIso_mul`: the isomorphisms induced by changes of
+* {forward}`WeierstrassCurve.isProper_projModelOver`: the projective Weierstrass model is proper
+  over the base.
+* {forward}`WeierstrassCurve.isSeparated_projModel` and
+  {forward}`WeierstrassCurve.valuativeCriterionExistence_projModel`: as a proper scheme over
+  $`\operatorname{Spec} R`, the projective Weierstrass model is separated and satisfies the
+  existence part of the valuative criterion.
+* {forward}`WeierstrassCurve.compactSpace_projModel`: the projective Weierstrass model is
+  quasi-compact.
+* {forward}`WeierstrassCurve.isNoetherian_projModel`: over a Noetherian ring, the projective
+  Weierstrass model is a Noetherian scheme.
+* {forward}`WeierstrassCurve.projModelZero_projModelOver`: the zero section is a section of the
+  structure morphism.
+* {forward}`WeierstrassCurve.awayι_projModelOver`: on a standard affine chart, the structure
+  morphism is $`\operatorname{Spec}` of the structure map of the chart.
+* {forward}`WeierstrassCurve.projModelZero_map`: the map
+  {name (full := AlgebraicGeometry.Proj.map)}`Proj.map` induced by a graded ring homomorphism $`F`
+  of homogeneous coordinate rings carries the zero section to the zero section, over
+  $`\operatorname{Spec} \varphi`, when evaluating $`F(a)` at $`[0 : 1 : 0]` gives $`c^n` times
+  $`\varphi` of the value of $`a` for $`a` of degree $`n`.
+* {forward}`WeierstrassCurve.projModelVariableChangeIso_one` and
+  {forward}`WeierstrassCurve.projModelVariableChangeIso_mul`: the isomorphisms induced by changes of
   variables are compatible with the identity and with products.
-* `WeierstrassCurve.exists_eq_comp_projModelVariableChangeIso_mul_hom`: relations by changes of
-  variables between morphisms into projective models compose.
-* `WeierstrassCurve.projModelVariableChangeIso_hom_projModelOver` and
-  `WeierstrassCurve.projModelZero_projModelVariableChangeIso_hom`: the isomorphism induced by a
-  change of variables lies over `Spec R` and preserves the zero section.
+* {forward}`WeierstrassCurve.exists_eq_comp_projModelVariableChangeIso_mul_hom`: relations by
+  changes of variables between morphisms into projective models compose.
+* {forward}`WeierstrassCurve.projModelVariableChangeIso_hom_projModelOver` and
+  {forward}`WeierstrassCurve.projModelZero_projModelVariableChangeIso_hom`: the isomorphism induced
+  by a change of variables lies over $`\operatorname{Spec} R` and preserves the zero section.
 
 ## References
 
-* N. M. Katz and B. Mazur, *Arithmetic Moduli of Elliptic Curves*, 2.2.
-* P. Deligne and M. Rapoport, *Les schémas de modules de courbes elliptiques*, II.1.
+* N. M. Katz and B. Mazur, _Arithmetic Moduli of Elliptic Curves_, 2.2.
+* P. Deligne and M. Rapoport, _Les schémas de modules de courbes elliptiques_, II.1.
 
 ## Provenance
 
-`isNoetherian_projModel` is adapted from AINTLIB (`github.com/CBirkbeck/AINTLIB`, Apache-2.0) at
-commit `c3415f32a313e19ace43e05479aeaa0d56ca287a`, directory
-`projects/ModularCurves/ModularCurves/EllipticCurve/`: the unnamed instance
-`IsLocallyNoetherian universalCurve` in `PointsDictionary.lean` and its universe-polymorphic
-counterpart `IsLocallyNoetherian (projModel universalWeierstrassLocU)` in `GroupLawAxioms.lean`.
-The source proves that the universal Weierstrass curve over `ℤ[a₁, a₂, a₃, a₄, a₆][Δ⁻¹]` is
-locally Noetherian. Here every Weierstrass curve over every Noetherian ring is treated, and the
-model is shown to be a Noetherian scheme: it is also quasi-compact, by `compactSpace_projModel`.
+{forward (full := WeierstrassCurve.isNoetherian_projModel)}`isNoetherian_projModel` is adapted from
+AINTLIB ([github.com/CBirkbeck/AINTLIB][AINTLIB], Apache-2.0) at commit
+[c3415f32a313e19ace43e05479aeaa0d56ca287a][AINTLIB-c3415f3], directory
+[projects/ModularCurves/ModularCurves/EllipticCurve/](https://github.com/CBirkbeck/AINTLIB/tree/c3415f32a313e19ace43e05479aeaa0d56ca287a/projects/ModularCurves/ModularCurves/EllipticCurve):
+the unnamed instance stating {name}`AlgebraicGeometry.IsLocallyNoetherian` for the source's
+universal curve in [PointsDictionary.lean][PointsDictionary] and its universe-polymorphic
+counterpart stating {name}`AlgebraicGeometry.IsLocallyNoetherian` for the
+{forward}`WeierstrassCurve.projModel` of the source's localized universal Weierstrass curve in
+[GroupLawAxioms.lean][GroupLawAxioms]. The source proves that the universal Weierstrass curve over
+$`\mathbb{Z}[a_1, a_2, a_3, a_4, a_6][\Delta^{-1}]` is locally Noetherian. Here every Weierstrass
+curve over every Noetherian ring is treated, and the model is shown to be a Noetherian scheme: it is
+also quasi-compact, by
+{forward (full := WeierstrassCurve.compactSpace_projModel)}`compactSpace_projModel`.
+
+[AINTLIB]: https://github.com/CBirkbeck/AINTLIB
+[AINTLIB-c3415f3]: https://github.com/CBirkbeck/AINTLIB/tree/c3415f32a313e19ace43e05479aeaa0d56ca287a
+[PointsDictionary]: https://github.com/CBirkbeck/AINTLIB/blob/c3415f32a313e19ace43e05479aeaa0d56ca287a/projects/ModularCurves/ModularCurves/EllipticCurve/PointsDictionary.lean
+[GroupLawAxioms]: https://github.com/CBirkbeck/AINTLIB/blob/c3415f32a313e19ace43e05479aeaa0d56ca287a/projects/ModularCurves/ModularCurves/EllipticCurve/GroupLawAxioms.lean
 -/
 
 public section
@@ -94,14 +115,15 @@ namespace WeierstrassCurve
 
 variable {R : Type u} [CommRing R] (W : WeierstrassCurve R)
 
-/-- The **projective Weierstrass model** of `W`: the projective cubic
-`Y²Z + a₁XYZ + a₃YZ² = X³ + a₂X²Z + a₄XZ² + a₆Z³` over `R`, as the `Proj` of the homogeneous
-coordinate ring `R[X, Y, Z] ⧸ (W(X, Y, Z))` graded by total degree. -/
+/-- The *projective Weierstrass model* of {lean}`W`: the projective cubic
+$`Y^2Z + a_1XYZ + a_3YZ^2 = X^3 + a_2X^2Z + a_4XZ^2 + a_6Z^3` over {lean}`R`, as the {name}`Proj` of
+the homogeneous coordinate ring $`R[X, Y, Z] / (W(X, Y, Z))` graded by total degree. -/
 noncomputable abbrev projModel : Scheme.{u} :=
   Proj W.toProjective.grading
 
-/-- The structure morphism `projModel W ⟶ Spec R` of the projective Weierstrass model: the
-structure morphism of `Proj` to the spectrum of the degree-zero part, which is `R`. -/
+/-- The structure morphism {lean}`projModel W ⟶ Spec (CommRingCat.of R)` of the projective
+Weierstrass model: the structure morphism of {name}`Proj` to the spectrum of the degree-zero part,
+which is {lean}`R`. -/
 noncomputable def projModelOver : W.projModel ⟶ Spec (.of R) :=
   Proj.toSpecZero W.toProjective.grading ≫
     Spec.map W.toProjective.gradingZeroEquiv.toRingEquiv.toCommRingCatIso.hom
@@ -111,22 +133,24 @@ instance isProper_projModelOver : IsProper W.projModelOver := by
   unfold projModelOver
   infer_instance
 
-/-- The projective Weierstrass model is a scheme over `Spec R` through its structure morphism
-`projModelOver`. -/
+/-- The projective Weierstrass model is a scheme over $`\operatorname{Spec} R` through its structure
+morphism {name}`projModelOver`. -/
 noncomputable instance : W.projModel.Over (Spec (.of R)) where
   hom := W.projModelOver
 
-/-- The structure morphism of the projective Weierstrass model as a scheme over `Spec R` is
-`projModelOver`. -/
+/-- The structure morphism of the projective Weierstrass model as a scheme over
+$`\operatorname{Spec} R` is {name}`projModelOver`. -/
 @[simp]
 theorem over_projModel : W.projModel ↘ Spec (.of R) = W.projModelOver :=
   (rfl)
 
-/-- The projective Weierstrass model is proper over `Spec R`, as a scheme over `Spec R`. -/
+/-- The projective Weierstrass model is proper over $`\operatorname{Spec} R`, as a scheme over
+$`\operatorname{Spec} R`. -/
 instance isProper_over_projModel : IsProper (W.projModel ↘ Spec (.of R)) :=
   inferInstanceAs (IsProper W.projModelOver)
 
-/-- The projective Weierstrass model is a separated scheme, being proper over `Spec R`. -/
+/-- The projective Weierstrass model is a separated scheme, being proper over
+$`\operatorname{Spec} R`. -/
 instance isSeparated_projModel : W.projModel.IsSeparated :=
   ⟨by rw [← Limits.terminal.comp_from (W.projModel ↘ Spec (.of R))]; infer_instance⟩
 
@@ -154,8 +178,9 @@ instance isNoetherian_projModel [IsNoetherianRing R] : IsNoetherian W.projModel 
   toIsLocallyNoetherian := LocallyOfFiniteType.isLocallyNoetherian W.projModelOver
   toCompactSpace := inferInstance
 
-/-- On a standard affine chart `D₊(f)`, the structure morphism of the projective model is `Spec` of
-the structure map `R → A_(f)`, through the degree-zero part of the homogeneous coordinate ring. -/
+/-- On a standard affine chart $`D_+(f)`, the structure morphism of the projective model is
+{name}`Spec` of the structure map $`R \to A_f`, through the degree-zero part of the homogeneous
+coordinate ring. -/
 @[reassoc]
 theorem awayι_projModelOver {f : W.toProjective.CoordinateRing} {m : ℕ}
     (f_deg : f ∈ W.toProjective.grading m) (hm : 0 < m) :
@@ -167,15 +192,16 @@ theorem awayι_projModelOver {f : W.toProjective.CoordinateRing} {m : ℕ}
   ext r
   simp
 
-/-- The point `[0 : 1 : 0]` on the standard affine chart `D₊(Y)` of the projective model:
-evaluation of the degree-zero part of the localization away from `Y` at `X/Y = Z/Y = 0`. -/
+/-- The point $`[0 : 1 : 0]` on the standard affine chart $`D_+(Y)` of the projective model:
+evaluation of the degree-zero part of the localization away from $`Y` at $`X/Y = Z/Y = 0`. -/
 private noncomputable def awayYEvalZero :
     HomogeneousLocalization.Away W.toProjective.grading (W.toProjective.coord 1) →+* R :=
   HomogeneousLocalization.Away.lift _ W.toProjective.evalZero.toRingHom
     (f := W.toProjective.coord 1) (by simp)
 
-/-- The **zero section** `[0 : 1 : 0]` of the projective Weierstrass model, a morphism
-`Spec R ⟶ projModel W` through the standard affine chart `D₊(Y)`. -/
+/-- The *zero section* $`[0 : 1 : 0]` of the projective Weierstrass model, a morphism
+$`\operatorname{Spec} R \longrightarrow \operatorname{projModel}(W)` through the standard affine
+chart $`D_+(Y)`. -/
 noncomputable def projModelZero : Spec (.of R) ⟶ W.projModel :=
   Spec.map (CommRingCat.ofHom W.awayYEvalZero) ≫
     Proj.awayι W.toProjective.grading (W.toProjective.coord 1)
@@ -190,11 +216,12 @@ theorem projModelZero_projModelOver : W.projModelZero ≫ W.projModelOver = 𝟙
   ext r
   simp [awayYEvalZero, ← HomogeneousLocalization.algebraMap_eq]
 
-/-- Let `F` be a graded ring homomorphism from the homogeneous coordinate ring of `W` over `R` to
-that of `W'` over `R'`, and `φ : R →+* R'`. If, for a unit `c` of `R'` and every homogeneous `a`
-of degree `n`, the value of `F a` at `[0 : 1 : 0]` is `cⁿ` times `φ` of the value of `a` there,
-then `Proj.map F` carries the zero section of `projModel W'` to the zero section of `projModel W`,
-over `Spec φ : Spec R' ⟶ Spec R`. -/
+/-- Let {lean}`F` be a graded ring homomorphism from the homogeneous coordinate ring of {lean}`W`
+over {lean}`R` to that of {lean}`W'` over {lean}`R'`, and {lean}`φ : R →+* R'`. If, for a unit
+{lean}`c` of {lean}`R'` and every homogeneous $`a` of degree $`n`, the value of $`F(a)` at
+$`[0 : 1 : 0]` is $`c^n` times {lean}`φ` of the value of $`a` there, then {lean}`Proj.map F` carries
+the zero section of {lean}`projModel W'` to the zero section of {lean}`projModel W`, over
+$`\operatorname{Spec} \varphi : \operatorname{Spec} R' \longrightarrow \operatorname{Spec} R`. -/
 @[reassoc]
 theorem projModelZero_map {R' : Type u} [CommRing R'] {W' : WeierstrassCurve R'}
     (F : W.toProjective.grading →+*ᵍ W'.toProjective.grading)
@@ -220,13 +247,13 @@ section VariableChange
 
 variable (C : VariableChange R)
 
-/-- `Projective.variableChangeEquiv W C` as a graded ring homomorphism. -/
+/-- {lean}`Projective.variableChangeEquiv W C` as a graded ring homomorphism. -/
 private noncomputable def variableChangeGradedHom :
     W.toProjective.grading →+*ᵍ (C • W).toProjective.grading where
   __ := (Projective.variableChangeEquiv W C).toRingEquiv.toRingHom
   map_mem := Projective.variableChangeEquiv_mem_grading W C
 
-/-- The inverse of `Projective.variableChangeEquiv W C` as a graded ring homomorphism. -/
+/-- The inverse of {lean}`Projective.variableChangeEquiv W C` as a graded ring homomorphism. -/
 private noncomputable def variableChangeGradedHomSymm :
     (C • W).toProjective.grading →+*ᵍ W.toProjective.grading where
   __ := (Projective.variableChangeEquiv W C).symm.toRingEquiv.toRingHom
@@ -247,18 +274,19 @@ private theorem leftInverse_variableChangeGradedHomSymm :
     Function.LeftInverse (variableChangeGradedHomSymm W C) (variableChangeGradedHom W C) :=
   (Projective.variableChangeEquiv W C).symm_apply_apply
 
-/-- The isomorphism `projModel (C • W) ≅ projModel W` of projective Weierstrass models induced by
-the change of variables `C`. On homogeneous coordinates it is
-`[X : Y : Z] ↦ [u²X + rZ : u²sX + u³Y + tZ : Z]`, so on the affine part it is
-`(x, y) ↦ (u²x + r, u³y + u²sx + t)`. -/
+/-- The isomorphism {lean}`projModel (C • W) ≅ projModel W` of projective Weierstrass models induced
+by the change of variables {name}`C`. On homogeneous coordinates it is
+$`[X : Y : Z] \mapsto [u^2X + rZ : u^2sX + u^3Y + tZ : Z]`, so on the affine part it is
+$`(x, y) \mapsto (u^2x + r, u^3y + u^2sx + t)`. -/
 noncomputable def projModelVariableChangeIso : (C • W).projModel ≅ W.projModel :=
   Proj.mapIso (variableChangeGradedHom W C) (variableChangeGradedHomSymm W C)
     (rightInverse_variableChangeGradedHomSymm W C) (leftInverse_variableChangeGradedHomSymm W C)
 
-/-- Let `g₁` and `g₂` be graded ring homomorphisms from the homogeneous coordinate ring of `W` to
-those of equal Weierstrass curves `W₁ = W₂` over `S`. If both send the class of each polynomial `p`
-to the class of the same polynomial `q p`, then `Proj.map g₁` is `Proj.map g₂` preceded by the
-`eqToHom` identifying the projective models of `W₁` and `W₂`. -/
+/-- Let {lean}`g₁` and {lean}`g₂` be graded ring homomorphisms from the homogeneous coordinate ring
+of {lean}`W` to those of equal Weierstrass curves $`W_1 = W_2` over {lean}`S`. If both send the
+class of each polynomial $`p` to the class of the same polynomial $`q(p)`, then {lean}`Proj.map g₁`
+is {lean}`Proj.map g₂` preceded by the {name}`eqToHom` identifying the projective models of
+{lean}`W₁` and {lean}`W₂`. -/
 theorem ProjMap_eq_eqToHom_comp_ProjMap {S : Type u} [CommRing S] {W₁ W₂ : WeierstrassCurve S}
     (h : W₁ = W₂) (g₁ : W.toProjective.grading →+*ᵍ W₁.toProjective.grading)
     (g₂ : W.toProjective.grading →+*ᵍ W₂.toProjective.grading)
@@ -273,7 +301,7 @@ theorem ProjMap_eq_eqToHom_comp_ProjMap {S : Type u} [CommRing S] {W₁ W₂ : W
   rw [eqToHom_refl, Category.id_comp]
 
 /-- The identity change of variables induces the identity of the projective Weierstrass model, up
-to `1 • W = W`. -/
+to $`1 \cdot W = W`. -/
 @[simp]
 theorem projModelVariableChangeIso_one :
     W.projModelVariableChangeIso 1 = eqToIso (congrArg projModel (one_smul _ W)) := by
@@ -283,8 +311,8 @@ theorem projModelVariableChangeIso_one :
       (fun p ↦ by simp [variableChangeGradedHom_apply]) (fun _ ↦ rfl) _ (by simp),
     Proj.map_id, Category.comp_id]
 
-/-- The isomorphism induced by a product `C * C'` is the isomorphism induced by `C` followed by
-the one induced by `C'`, up to `(C * C') • W = C • C' • W`. -/
+/-- The isomorphism induced by a product $`C \cdot C'` is the isomorphism induced by {name}`C`
+followed by the one induced by {lean}`C'`, up to $`(C \cdot C') \cdot W = C \cdot C' \cdot W`. -/
 @[simp]
 theorem projModelVariableChangeIso_mul (C' : VariableChange R) :
     W.projModelVariableChangeIso (C * C') = eqToIso (congrArg projModel (mul_smul C C' W)) ≪≫
@@ -297,9 +325,10 @@ theorem projModelVariableChangeIso_mul (C' : VariableChange R) :
     (fun p ↦ by simp [variableChangeGradedHom_apply, linearSubst_mul_apply])
     (fun p ↦ by simp [variableChangeGradedHom_apply, linearSubst_mul_apply]) _ _
 
-/-- Relations by changes of variables between morphisms into projective models compose: if `j₂` is
-`j₁` followed by the isomorphism induced by `C₁`, and `j₃` is `j₂` followed by the one induced by
-`C₂`, then `j₃` is `j₁` followed by the isomorphism induced by `C₁ * C₂`. -/
+/-- Relations by changes of variables between morphisms into projective models compose: if
+{lean}`j₂` is {lean}`j₁` followed by the isomorphism induced by {lean}`C₁`, and {lean}`j₃` is
+{lean}`j₂` followed by the one induced by {lean}`C₂`, then {lean}`j₃` is {lean}`j₁` followed by the
+isomorphism induced by $`C_1 \cdot C_2`. -/
 theorem exists_eq_comp_projModelVariableChangeIso_mul_hom {V₁ V₂ V₃ : WeierstrassCurve R}
     {Z : Scheme.{u}} {j₁ : Z ⟶ V₁.projModel} {j₂ : Z ⟶ V₂.projModel} {j₃ : Z ⟶ V₃.projModel}
     {C₁ C₂ : VariableChange R} (h₁ : C₁ • V₂ = V₁) (h₂ : C₂ • V₃ = V₂)
@@ -325,7 +354,7 @@ theorem projModelVariableChangeIso_hom_projModelOver :
   simp [variableChangeGradedHom]
 
 /-- The isomorphism induced by a change of variables carries the zero section to the zero
-section: `[0 : 1 : 0] ↦ [0 : u³ : 0] = [0 : 1 : 0]`. -/
+section: $`[0 : 1 : 0] \mapsto [0 : u^3 : 0] = [0 : 1 : 0]`. -/
 @[reassoc (attr := simp)]
 theorem projModelZero_projModelVariableChangeIso_hom :
     (C • W).projModelZero ≫ (W.projModelVariableChangeIso C).hom = W.projModelZero := by

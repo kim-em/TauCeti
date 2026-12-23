@@ -9,6 +9,8 @@ public import TauCeti.AlgebraicGeometry.EllipticCurve.ModularityImaginaryQuadrat
 public import TauCeti.FieldTheory.Kummer.Quotient
 import TauCeti.FieldTheory.IntermediateField.Adjoin.EqTop
 
+set_option doc.verso true
+
 /-!
 # The quotient maps between elliptic cyclic covers
 
@@ -37,9 +39,10 @@ the curve itself, and the quotient is the covering map `C_m → W`.
 
 ## References
 
-* OpenAI, [*Modularity of elliptic curves over imaginary quadratic fields*](
-  https://github.com/openai/math/blob/adc7f1241b42e322a6451854ab7e4b4c146bf78a/preprints/Modularity-of-elliptic-curves-over-imaginary-quadratic-fields-October-4-2026/paper.pdf),
+* OpenAI, [_Modularity of elliptic curves over imaginary quadratic fields_][OpenAI-paper],
   Lemma 3.1.
+
+[OpenAI-paper]: https://github.com/openai/math/blob/adc7f1241b42e322a6451854ab7e4b4c146bf78a/preprints/Modularity-of-elliptic-curves-over-imaginary-quadratic-fields-October-4-2026/paper.pdf
 -/
 
 public section
@@ -59,28 +62,29 @@ variable {F : Type*} [Field F] {W : Affine F} [W.IsElliptic] [DecidableEq F] {n 
   (hy : y ^ m = algebraMap W.FunctionField L (W.coverFunction n R))
   (hS : n • R ≠ -(n • R)) (hR : n • R ≠ R) (hnegR : n • R ≠ -R) (hdm : d ∣ m)
 
-/-- **The quotient map between cyclic covers.** For `d ∣ m`, the map `(P, Y) ↦ (P, Y ^ (m / d))`
-from the cover `Y ^ m = f` to the cover `Y ^ d = f`, as the `F(W)`-algebra map between their
-function fields sending the generator `z` to `y ^ (m / d)`. -/
+/-- *The quotient map between cyclic covers.* For $`d \mid m`, the map
+$`(P, Y) \mapsto (P, Y^{m / d})` from the cover $`Y^m = f` to the cover $`Y^d = f`, as the
+$`F(W)`-algebra map between their function fields sending the generator {lean}`z` to $`y^{m / d}`.
+-/
 noncomputable def coverQuotient : L' →ₐ[W.FunctionField] L :=
   haveI : NeZero d := ⟨ne_zero_of_pow_eq_coverFunction hz hS hR hnegR⟩
   kummerQuotient hz hgen' (finrank_eq_of_pow_eq_coverFunction hgen' hz hS hR hnegR) hy hdm
 
-/-- The quotient map sends the generator `z` to `y ^ (m / d)`. -/
+/-- The quotient map sends the generator {lean}`z` to $`y^{m / d}`. -/
 @[simp]
 theorem coverQuotient_apply_gen : coverQuotient hgen' hz hy hS hR hnegR hdm z = y ^ (m / d) := by
   simp [coverQuotient]
 
-/-- An `F(W)`-algebra map between the function fields of the covers is the quotient map exactly
-when it sends `z` to `y ^ (m / d)`. -/
+/-- An $`F(W)`-algebra map between the function fields of the covers is the quotient map exactly
+when it sends {lean}`z` to $`y^{m / d}`. -/
 theorem eq_coverQuotient_iff (φ : L' →ₐ[W.FunctionField] L) :
     φ = coverQuotient hgen' hz hy hS hR hnegR hdm ↔ φ z = y ^ (m / d) := by
   have : NeZero d := ⟨ne_zero_of_pow_eq_coverFunction hz hS hR hnegR⟩
   exact eq_kummerQuotient_iff hz hgen' _ hy hdm φ
 
-/-- **The quotient maps compose.** For `e ∣ d ∣ m`, the quotient from `Y ^ d = f` to `Y ^ e = f`
-followed by the quotient from `Y ^ m = f` to `Y ^ d = f` is the quotient from `Y ^ m = f` to
-`Y ^ e = f`. -/
+/-- *The quotient maps compose.* For $`e \mid d \mid m`, the quotient from $`Y^d = f` to $`Y^e = f`
+followed by the quotient from $`Y^m = f` to $`Y^d = f` is the quotient from $`Y^m = f` to
+$`Y^e = f`. -/
 theorem coverQuotient_comp_coverQuotient {E : Type*} [Field E] [Algebra W.FunctionField E] {e : ℕ}
     {x : E} (hgenx : W.FunctionField⟮x⟯ = ⊤)
     (hx : x ^ e = algebraMap W.FunctionField E (W.coverFunction n R)) (hed : e ∣ d) :
@@ -90,16 +94,17 @@ theorem coverQuotient_comp_coverQuotient {E : Type*} [Field E] [Algebra W.Functi
     coverQuotient_apply_gen, ← pow_mul, Nat.div_mul_div hdm hed]
 
 include hgen in
-/-- The function field of `Y ^ d = f` has index `m / d` in that of `Y ^ m = f`: the quotient map
-has degree `m / d`. -/
+/-- The function field of $`Y^d = f` has index $`m / d` in that of $`Y^m = f`: the quotient map
+has degree $`m / d`. -/
 theorem finrank_fieldRange_coverQuotient :
     Module.finrank (coverQuotient hgen' hz hy hS hR hnegR hdm).fieldRange L = m / d := by
   have : NeZero d := ⟨ne_zero_of_pow_eq_coverFunction hz hS hR hnegR⟩
   exact finrank_fieldRange_kummerQuotient hz hgen' _ hy hdm
     (finrank_eq_of_pow_eq_coverFunction hgen hy hS hR hnegR)
 
-/-- **The quotient map intertwines the rotations.** If `η = ζ ^ (m / d)`, the rotation `u_ζ` of
-`Y ^ m = f` restricts along the quotient map to the rotation `u_η` of `Y ^ d = f`. -/
+/-- *The quotient map intertwines the rotations.* If $`\eta = \zeta^{m / d}`, the rotation
+$`u_{\zeta}` of $`Y^m = f` restricts along the quotient map to the rotation $`u_{\eta}` of
+$`Y^d = f`. -/
 theorem coverRotation_comp_coverQuotient (ζ : rootsOfUnity m F) (η : rootsOfUnity d F)
     (hη : ((η : Fˣ) : F) = ((ζ : Fˣ) : F) ^ (m / d)) :
     (coverRotation hgen hy hS hR hnegR ζ : L →ₐ[W.FunctionField] L).comp
@@ -110,8 +115,8 @@ theorem coverRotation_comp_coverQuotient (ζ : rootsOfUnity m F) (η : rootsOfUn
   rintro _ rfl
   simp [smul_pow, hη]
 
-/-- **The quotient map intertwines the reflections.** The reflection `w(P, Y) = (-P, Y⁻¹)` of
-`Y ^ m = f` restricts along the quotient map to the reflection of `Y ^ d = f`. -/
+/-- *The quotient map intertwines the reflections.* The reflection $`w(P, Y) = (-P, Y^{-1})` of
+$`Y^m = f` restricts along the quotient map to the reflection of $`Y^d = f`. -/
 theorem coverReflection_comp_coverQuotient [Algebra F L'] [IsScalarTower F W.FunctionField L']
     [Algebra F L] [IsScalarTower F W.FunctionField L] :
     (coverReflection hgen hy hS hR hnegR : L →ₐ[F] L).comp
@@ -124,9 +129,9 @@ theorem coverReflection_comp_coverQuotient [Algebra F L'] [IsScalarTower F W.Fun
   · rintro _ rfl
     simp [inv_pow]
 
-/-- **The cover `Y ^ d = f` is the quotient of `Y ^ m = f` by the rotations of order `m / d`.** If
-`ζ` is a primitive `(m / d)`-th root of unity of `F`, the function field of `Y ^ d = f`, embedded by
-the quotient map, is the fixed field of the rotation `u_ζ`. -/
+/-- *The cover $`Y^d = f` is the quotient of $`Y^m = f` by the rotations of order $`m / d`.* If
+{lean}`ζ` is a primitive $`(m / d)`-th root of unity of {lean}`F`, the function field of $`Y^d = f`,
+embedded by the quotient map, is the fixed field of the rotation $`u_{\zeta}`. -/
 theorem fieldRange_coverQuotient_eq_fixedField {ζ : rootsOfUnity m F}
     (hζ : IsPrimitiveRoot ((ζ : Fˣ) : F) (m / d)) :
     (coverQuotient hgen' hz hy hS hR hnegR hdm).fieldRange =

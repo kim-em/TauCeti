@@ -10,45 +10,48 @@ public import TauCeti.AlgebraicGeometry.EllipticCurve.Legendre.Descent
 public import TauCeti.AlgebraicGeometry.EllipticCurve.Legendre.TwoTorsion
 public import TauCeti.AlgebraicGeometry.EllipticCurve.PointCount
 public import TauCeti.Data.ZMod.MonoidHomEquiv
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# A subgroup `ℤ/2 × ℤ/4` of a Legendre curve over a finite field
+# A subgroup $`\mathbb{Z}/2 \times \mathbb{Z}/4` of a Legendre curve over a finite field
 
-Let `F` be a finite field with `2 ≠ 0` and let `η ∈ F` with `η ≠ 0` and `η² ≠ 1`. The Legendre
-curve `y² = x (x - 1) (x - η²)` is elliptic, and its three points of order two are `(0, 0)`,
-`(1, 0)` and `(η², 0)`. By the halving criterion for split cubics
-(`TauCeti.scaledLegendre_halving_iff_squares`), the point `(e, 0)` at a root `e` is twice a point
-of `F` exactly when the differences of `e` from the three roots are squares. One of the three
-root points always passes this test:
+Let $`F` be a finite field with $`2 \ne 0` and let $`\eta \in F` with $`\eta \ne 0` and
+$`\eta^2 \ne 1`. The Legendre curve $`y^2 = x (x - 1) (x - \eta^2)` is elliptic, and its three
+points of order two are $`(0, 0)`, $`(1, 0)` and $`(\eta^2, 0)`. By the halving criterion for split
+cubics ({name}`TauCeti.scaledLegendre_halving_iff_squares`), the point $`(e, 0)` at a root $`e` is
+twice a point of $`F` exactly when the differences of $`e` from the three roots are squares. One of
+the three root points always passes this test:
 
-* if `-1` is a square, the differences at `0` are `0`, `-1` and `-η²`;
-* if `1 - η²` is a square, the differences at `1` are `1`, `0` and `1 - η²`;
-* otherwise `-1` and `1 - η²` are both nonsquares, so their product `η² - 1` is a square in the
-  finite field, and the differences at `η²` are `η²`, `η² - 1` and `0`.
+* if $`-1` is a square, the differences at $`0` are $`0`, $`-1` and $`-\eta^2`;
+* if $`1 - \eta^2` is a square, the differences at $`1` are $`1`, $`0` and $`1 - \eta^2`;
+* otherwise $`-1` and $`1 - \eta^2` are both nonsquares, so their product $`\eta^2 - 1` is a square
+  in the finite field, and the differences at $`\eta^2` are $`\eta^2`, $`\eta^2 - 1` and $`0`.
 
-A half `Q` of that root point has order `4`, and either of the other two root points is a point
-`T` of order `2` different from `2 • Q`, so `T` and `Q` generate a copy of `ℤ/2 × ℤ/4`
-(`TauCeti.exists_injective_zmod_two_prod_zmod_four`). In particular `8` divides the number of
-points of the curve over `F`.
+A half $`Q` of that root point has order $`4`, and either of the other two root points is a point
+$`T` of order $`2` different from $`2 \cdot Q`, so $`T` and $`Q` generate a copy of
+$`\mathbb{Z}/2 \times \mathbb{Z}/4` ({name}`TauCeti.exists_injective_zmod_two_prod_zmod_four`). In
+particular $`8` divides the number of points of the curve over $`F`.
 
-The parameter is taken to be a square, `η²`, so that the third root point passes the test in the
-last case. For a nonsquare parameter the conclusion can fail: the curve `y² = x (x - 1) (x - 3)`
-over `𝔽₅` has only `4` points.
+The parameter is taken to be a square, $`\eta^2`, so that the third root point passes the test in
+the last case. For a nonsquare parameter the conclusion can fail: the curve
+$`y^2 = x (x - 1) (x - 3)` over $`\mathbb{F}_5` has only $`4` points.
 
 ## Main results
 
-* `TauCeti.exists_two_nsmul_eq_scaledLegendreRootPoint`: one of the three points of order two of
-  `y² = x (x - 1) (x - η²)` is twice a point.
-* `TauCeti.legendre_two_by_four_subgroup`: the points of `y² = x (x - 1) (x - η²)` over `F`
-  contain a subgroup isomorphic to `ℤ/2 × ℤ/4`.
-* `TauCeti.eight_dvd_pointCount_legendre_sq`: `8` divides the number of points of
-  `y² = x (x - 1) (x - η²)` over `F`.
+* {forward}`TauCeti.exists_two_nsmul_eq_scaledLegendreRootPoint`: one of the three points of order
+  two of $`y^2 = x (x - 1) (x - \eta^2)` is twice a point.
+* {forward}`TauCeti.legendre_two_by_four_subgroup`: the points of $`y^2 = x (x - 1) (x - \eta^2)`
+  over $`F` contain a subgroup isomorphic to $`\mathbb{Z}/2 \times \mathbb{Z}/4`.
+* {forward}`TauCeti.eight_dvd_pointCount_legendre_sq`: $`8` divides the number of points of
+  $`y^2 = x (x - 1) (x - \eta^2)` over $`F`.
 
 ## References
 
 * M. A. Bennett and S. Siksek, *A conjecture of Erdős, supersingular primes and short character
   sums*, Ann. of Math. 191 (2020), 355–392, §6, Lemma 6.3. The paper treats prime fields in
-  which `-1` is a nonsquare; the branch in which `-1` is a square is added here.
+  which $`-1` is a nonsquare; the branch in which $`-1` is a square is added here.
 -/
 
 public section
@@ -59,9 +62,9 @@ open WeierstrassCurve WeierstrassCurve.Affine
 
 variable {F : Type*} [Field F] [Finite F] [DecidableEq F] {η : F}
 
-/-- **A point of order two is a double.** Over a finite field with `2 ≠ 0`, for `η ≠ 0` and
-`η² ≠ 1`, one of the three points `(0, 0)`, `(1, 0)` and `(η², 0)` of order two on
-`y² = x (x - 1) (x - η²)` is twice a point. -/
+/-- *A point of order two is a double.* Over a finite field with $`2 \ne 0`, for $`\eta \ne 0` and
+$`\eta^2 \ne 1`, one of the three points $`(0, 0)`, $`(1, 0)` and $`(\eta^2, 0)` of order two on
+$`y^2 = x (x - 1) (x - \eta^2)` is twice a point. -/
 theorem exists_two_nsmul_eq_scaledLegendreRootPoint (h2 : (2 : F) ≠ 0) (hη : η ≠ 0)
     (hη₁ : η ^ 2 ≠ 1) :
     ∃ (j : Fin 3) (Q : (scaledLegendre 1 (η ^ 2)).toAffine.Point),
@@ -93,9 +96,10 @@ theorem exists_two_nsmul_eq_scaledLegendreRootPoint (h2 : (2 : F) ≠ 0) (hη : 
       quadraticChar_neg_one_iff_not_isSquare.mpr hm, quadraticChar_neg_one_iff_not_isSquare.mpr h₁]
     norm_num
 
-/-- **A subgroup `ℤ/2 × ℤ/4` of a Legendre curve over a finite field.** Over a finite field with
-`2 ≠ 0`, for `η ≠ 0` and `η² ≠ 1`, the points of the Legendre curve `y² = x (x - 1) (x - η²)`
-contain a subgroup isomorphic to `ℤ/2 × ℤ/4`. -/
+/-- *A subgroup $`\mathbb{Z}/2 \times \mathbb{Z}/4` of a Legendre curve over a finite field.* Over a
+finite field with $`2 \ne 0`, for $`\eta \ne 0` and $`\eta^2 \ne 1`, the points of the Legendre
+curve $`y^2 = x (x - 1) (x - \eta^2)` contain a subgroup isomorphic to
+$`\mathbb{Z}/2 \times \mathbb{Z}/4`. -/
 theorem legendre_two_by_four_subgroup (h2 : (2 : F) ≠ 0) (hη : η ≠ 0) (hη₁ : η ^ 2 ≠ 1) :
     ∃ f : ZMod 2 × ZMod 4 →+ (legendre (η ^ 2)).toAffine.Point, Function.Injective f := by
   rw [← scaledLegendre_one]
@@ -111,9 +115,9 @@ theorem legendre_two_by_four_subgroup (h2 : (2 : F) ≠ 0) (hη : η ≠ 0) (hη
   exact ⟨f, hf⟩
 
 omit [DecidableEq F] in
-/-- **Eight divides the point count.** Over a finite field with `2 ≠ 0`, for `η ≠ 0` and
-`η² ≠ 1`, the number of points of `y² = x (x - 1) (x - η²)`, the point at infinity included, is
-divisible by `8`. -/
+/-- *Eight divides the point count.* Over a finite field with $`2 \ne 0`, for $`\eta \ne 0` and
+$`\eta^2 \ne 1`, the number of points of $`y^2 = x (x - 1) (x - \eta^2)`, the point at infinity
+included, is divisible by $`8`. -/
 theorem eight_dvd_pointCount_legendre_sq (h2 : (2 : F) ≠ 0) (hη : η ≠ 0) (hη₁ : η ^ 2 ≠ 1) :
     8 ∣ (legendre (η ^ 2)).pointCount := by
   classical

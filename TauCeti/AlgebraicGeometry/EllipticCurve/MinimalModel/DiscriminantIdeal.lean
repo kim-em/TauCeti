@@ -14,74 +14,83 @@ import TauCeti.AlgebraicGeometry.EllipticCurve.IntegralModel
 import TauCeti.AlgebraicGeometry.EllipticCurve.ShortWeierstrass
 import TauCeti.AlgebraicGeometry.EllipticCurve.Weierstrass
 import TauCeti.RingTheory.DedekindDomain.Factorization
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The minimal discriminant ideal of an elliptic curve over a Dedekind domain
 
-Let `O` be a Dedekind domain with fraction field `K` and let `W` be an elliptic Weierstrass
-equation over `K`. At each height-one prime `v` of `O` the localisation
-`Oᵥ = Localization.AtPrime v.asIdeal` is a discrete valuation ring, and
-`WeierstrassCurve.localMinimalDiscriminantValuation` reads off the exponent `v (Δ_min,ᵥ)` of a
-Weierstrass equation minimal over `Oᵥ`. This file assembles those exponents into a single ideal of
-`O`,
+Let $`O` be a Dedekind domain with fraction field $`K` and let $`W` be an elliptic Weierstrass
+equation over $`K`. At each height-one prime $`v` of $`O` the localisation $`O_v`, that is
+{name}`Localization.AtPrime` at {name}`IsDedekindDomain.HeightOneSpectrum.asIdeal`, is a discrete
+valuation ring, and
+{name}`WeierstrassCurve.localMinimalDiscriminantValuation` reads off the exponent
+$`v(\Delta_{\min,v})` of a Weierstrass equation minimal over $`O_v`. This file assembles those
+exponents into a single ideal of $`O`,
 
-`𝔇_{E/K} = ∏ᵥ 𝔭ᵥ ^ v (Δ_min,ᵥ)`,
+$`\mathfrak{D}_{E/K} = \prod_v \mathfrak{p}_v^{v(\Delta_{\min,v})}`,
 
-the **minimal discriminant ideal** (Silverman, *The Arithmetic of Elliptic Curves*, VIII.8).
+the *minimal discriminant ideal* (Silverman, _The Arithmetic of Elliptic Curves_, VIII.8).
 
 Each exponent is invariant under a change of variables, so the ideal depends only on the
-`K`-isomorphism class of the curve and not on the equation presenting it. Against an equation that
-is already integral over `O` it is comparable with the actual discriminant: the local exponents
-never exceed those of `Δ W`, with equality at `v` exactly when `W` is minimal there, so
-`𝔇_{E/K} = (Δ W)` characterises global minimality among integral equations. Accordingly, this
-characterisation is stated only for equations integral over `O`.
+$`K`-isomorphism class of the curve and not on the equation presenting it. Against an equation that
+is already integral over $`O` it is comparable with the actual discriminant: the local exponents
+never exceed those of $`\Delta W`, with equality at $`v` exactly when $`W` is minimal there, so
+$`\mathfrak{D}_{E/K} = (\Delta W)` characterises global minimality among integral equations.
+Accordingly, this characterisation is stated only for equations integral over $`O`.
 
-The obstruction exponents `(v (Δ W) − v (Δ_min,ᵥ)) / 12` of an integral equation, the integral
-defect ideal they assemble into, and its class in `ClassGroup O` are not defined here.
+The obstruction exponents $`(v(\Delta W) - v(\Delta_{\min,v})) / 12` of an integral equation, the
+integral defect ideal they assemble into, and its class in {name}`ClassGroup` of $`O` are not
+defined here.
 
 ## Main definitions
 
-* `WeierstrassCurve.minimalDiscriminantIdeal`: the ideal `∏ᵥ 𝔭ᵥ ^ v (Δ_min,ᵥ)` of `O`.
+* {forward}`WeierstrassCurve.minimalDiscriminantIdeal`: the ideal
+  $`\prod_v \mathfrak{p}_v^{v(\Delta_{\min,v})}` of $`O`.
 
 ## Main results
 
-* `WeierstrassCurve.count_span_Δ_eq_ord_Δ`: the exponent of a prime in the discriminant
+* {forward}`WeierstrassCurve.count_span_Δ_eq_ord_Δ`: the exponent of a prime in the discriminant
   ideal is the additive valuation of the discriminant.
-* `WeierstrassCurve.count_span_Δ_eq_localMinimalDiscriminantValuation`: at a prime where the
-  equation is minimal, the exponent of `𝔭ᵥ` in `(Δ W)` is `v (Δ_min,ᵥ)`.
-* `WeierstrassCurve.localMinimalDiscriminantValuation_le_count_span_Δ`: for an integral equation
-  the local minimal exponent never exceeds that of `Δ W`.
-* `WeierstrassCurve.minimalDiscriminantIdeal_smul`: the ideal is invariant under a change of
-  variables, hence an invariant of the curve rather than of the equation.
-* `WeierstrassCurve.hasFiniteMulSupport_pow_localMinimalDiscriminantValuation` and
-  `WeierstrassCurve.minimalDiscriminantIdeal_ne_bot`: the defining product is finite and nonzero.
-* `WeierstrassCurve.absNorm_minimalDiscriminantIdeal_pos`: when `O` has finite quotients, such
-  as the ring of integers of a number field, its absolute norm is positive.
-* `WeierstrassCurve.count_minimalDiscriminantIdeal_eq_localMinimalDiscriminantValuation`: the
-  exponent of `𝔭ᵥ` in `𝔇_{E/K}` is `v (Δ_min,ᵥ)`, which recovers each local exponent from the
-  ideal.
-* `WeierstrassCurve.minimalDiscriminantIdeal_eq_top_iff`: the ideal is the unit ideal exactly
-  when the curve has good reduction at every height-one prime.
-* `WeierstrassCurve.dvd_minimalDiscriminantIdeal_iff`: the primes dividing `𝔇_{E/K}` are exactly
-  the primes of bad reduction.
-* `WeierstrassCurve.minimalDiscriminantIdeal_dvd_span`: for an integral equation, the minimal
-  discriminant ideal divides the ideal generated by its discriminant.
-* `WeierstrassCurve.minimalDiscriminantIdeal_dvd_span_of_smul_eq_baseChange`: the same for an
-  equation over `O` related to `W` by a change of variables.
-* `WeierstrassCurve.minimalDiscriminantIdeal_eq_span_of_isGlobalMinimal` and
-  `WeierstrassCurve.isGlobalMinimal_iff_minimalDiscriminantIdeal_eq_span`: a globally minimal
-  equation computes the ideal as `(Δ W)`, and among integral equations that identity holds only
-  for the globally minimal ones.
-* `WeierstrassCurve.absNorm_minimalDiscriminantIdeal_of_isGlobalMinimal`: over a number field, a
-  globally minimal equation has minimal discriminant ideal of absolute norm `|N_{K/ℚ}(Δ_W)|`.
-* `WeierstrassCurve.IsGlobalMinimal.hasAdditiveReduction_minimal_iff`: a globally minimal equation
-  has additive reduction at `v` exactly when `v` contains its discriminant and `c₄`.
-* `WeierstrassCurve.IsGlobalMinimal.dvd_six_of_pow_dvd`: a globally minimal equation admits no
-  integral rescaling of its short form beyond the factor `6`.
+* {forward}`WeierstrassCurve.count_span_Δ_eq_localMinimalDiscriminantValuation`: at a prime where
+  the equation is minimal, the exponent of $`\mathfrak{p}_v` in $`(\Delta W)` is
+  $`v(\Delta_{\min,v})`.
+* {forward}`WeierstrassCurve.localMinimalDiscriminantValuation_le_count_span_Δ`: for an integral
+  equation the local minimal exponent never exceeds that of $`\Delta W`.
+* {forward}`WeierstrassCurve.minimalDiscriminantIdeal_smul`: the ideal is invariant under a change
+  of variables, hence an invariant of the curve rather than of the equation.
+* {forward}`WeierstrassCurve.hasFiniteMulSupport_pow_localMinimalDiscriminantValuation` and
+  {forward}`WeierstrassCurve.minimalDiscriminantIdeal_ne_bot`: the defining product is finite and
+  nonzero.
+* {forward}`WeierstrassCurve.absNorm_minimalDiscriminantIdeal_pos`: when $`O` has finite quotients,
+  such as the ring of integers of a number field, its absolute norm is positive.
+* {forward}`WeierstrassCurve.count_minimalDiscriminantIdeal_eq_localMinimalDiscriminantValuation`:
+  the exponent of $`\mathfrak{p}_v` in $`\mathfrak{D}_{E/K}` is $`v(\Delta_{\min,v})`, which
+  recovers each local exponent from the ideal.
+* {forward}`WeierstrassCurve.minimalDiscriminantIdeal_eq_top_iff`: the ideal is the unit ideal
+  exactly when the curve has good reduction at every height-one prime.
+* {forward}`WeierstrassCurve.dvd_minimalDiscriminantIdeal_iff`: the primes dividing
+  $`\mathfrak{D}_{E/K}` are exactly the primes of bad reduction.
+* {forward}`WeierstrassCurve.minimalDiscriminantIdeal_dvd_span`: for an integral equation, the
+  minimal discriminant ideal divides the ideal generated by its discriminant.
+* {forward}`WeierstrassCurve.minimalDiscriminantIdeal_dvd_span_of_smul_eq_baseChange`: the same for
+  an equation over $`O` related to $`W` by a change of variables.
+* {forward}`WeierstrassCurve.minimalDiscriminantIdeal_eq_span_of_isGlobalMinimal` and
+  {forward}`WeierstrassCurve.isGlobalMinimal_iff_minimalDiscriminantIdeal_eq_span`: a globally
+  minimal equation computes the ideal as $`(\Delta W)`, and among integral equations that identity
+  holds only for the globally minimal ones.
+* {forward}`WeierstrassCurve.absNorm_minimalDiscriminantIdeal_of_isGlobalMinimal`: over a number
+  field, a globally minimal equation has minimal discriminant ideal of absolute norm
+  $`|N_{K/\mathbb{Q}}(\Delta_W)|`.
+* {forward}`WeierstrassCurve.IsGlobalMinimal.hasAdditiveReduction_minimal_iff`: a globally minimal
+  equation has additive reduction at $`v` exactly when $`v` contains its discriminant and $`c_4`.
+* {forward}`WeierstrassCurve.IsGlobalMinimal.dvd_six_of_pow_dvd`: a globally minimal equation admits
+  no integral rescaling of its short form beyond the factor $`6`.
 
 ## References
 
-* [J. Silverman, *The Arithmetic of Elliptic Curves*][silverman2009], VIII.8.
+* {cite "silverman2009"}[J. Silverman, _The Arithmetic of Elliptic Curves_], VIII.8.
 -/
 
 public section
@@ -93,9 +102,9 @@ open IsDedekindDomain IsDedekindDomain.HeightOneSpectrum
 variable (O : Type*) [CommRing O] [IsDedekindDomain O]
   {K : Type*} [Field K] [Algebra O K] [IsFractionRing O K]
 
-/-- **The discriminant of an equation minimal at `v` has `v`-adic valuation `exp (-v (Δ_min,ᵥ))`.**
-This is `valuation_Δ_eq_exp_neg_of_isMinimal_smul` read through the `v`-adic valuation of `O`
-rather than through the discrete valuation of `Oᵥ`. -/
+/-- *The discriminant of an equation minimal at {lean}`v` has {lean}`v`-adic valuation
+$`\exp(-v(\Delta_{\min,v}))`.* This is {name}`valuation_Δ_eq_exp_neg_of_isMinimal_smul` read through
+the {lean}`v`-adic valuation of {lean}`O` rather than through the discrete valuation of $`O_v`. -/
 theorem valuation_Δ_eq_exp_neg_localMinimalDiscriminantValuation (W : WeierstrassCurve K)
     (v : HeightOneSpectrum O) [W.IsElliptic] {W' : WeierstrassCurve K}
     [IsMinimal (Localization.AtPrime v.asIdeal) W'] (D : VariableChange K) (hD : D • W = W') :
@@ -113,18 +122,18 @@ private theorem ne_zero_of_algebraMap_eq_Δ {W : WeierstrassCurve K} [W.IsEllipt
     (hd : algebraMap O K d = W.Δ) : d ≠ 0 :=
   fun h => W.isUnit_Δ.ne_zero (by rw [← hd, h, map_zero])
 
-/-- The `v`-adic valuation of a discriminant, in terms of the exponent of `𝔭ᵥ` in the ideal it
-generates. -/
+/-- The {lean}`v`-adic valuation of a discriminant, in terms of the exponent of $`\mathfrak{p}_v` in
+the ideal it generates. -/
 private theorem valuation_Δ_eq_exp_neg_count (v : HeightOneSpectrum O) {W : WeierstrassCurve K}
     [W.IsElliptic] {d : O} (hd : algebraMap O K d = W.Δ) :
     v.valuation K W.Δ = WithZero.exp
       (-((Associates.mk v.asIdeal).count (Associates.mk (Ideal.span {d})).factors : ℤ)) := by
   rw [← hd, valuation_of_algebraMap, v.intValuation_if_neg (ne_zero_of_algebraMap_eq_Δ hd)]
 
-/-- **The exponent of `𝔭ᵥ` in the discriminant ideal is the additive valuation of the
-discriminant.** This is the bridge between unique factorisation of the principal ideal `(d)` and
-the order function used by the local obstruction exponent. For a singular equation (`Δ = 0`) both
-sides are `0`. -/
+/-- *The exponent of $`\mathfrak{p}_v` in the discriminant ideal is the additive valuation of the
+discriminant.* This is the bridge between unique factorisation of the principal ideal $`(d)` and the
+order function used by the local obstruction exponent. For a singular equation ($`\Delta = 0`) both
+sides are $`0`. -/
 theorem count_span_Δ_eq_ord_Δ (W : WeierstrassCurve K) (v : HeightOneSpectrum O)
     {d : O} (hd : algebraMap O K d = W.Δ) :
     ((Associates.mk v.asIdeal).count (Associates.mk (Ideal.span {d})).factors : ℤ) =
@@ -145,9 +154,10 @@ theorem count_span_Δ_eq_ord_Δ (W : WeierstrassCurve K) (v : HeightOneSpectrum 
     ((v.valuation K).ne_zero_iff.mpr W.isUnit_Δ.ne_zero)).2
     (valuation_Δ_eq_exp_neg_count v hd)
 
-/-- **At a prime where the equation is minimal, the exponent of `𝔭ᵥ` in the discriminant is
-`v (Δ_min,ᵥ)`.** Here `d` is a global integral representative of `Δ W`, supplied separately by
-the hypothesis `hd`; minimality at `v` supplies only integrality over the localisation. -/
+/-- *At a prime where the equation is minimal, the exponent of $`\mathfrak{p}_v` in the discriminant
+is $`v(\Delta_{\min,v})`.* Here {lean}`d` is a global integral representative of {lean}`Δ W`,
+supplied separately by the hypothesis {lean}`hd`; minimality at {lean}`v` supplies only integrality
+over the localisation. -/
 theorem count_span_Δ_eq_localMinimalDiscriminantValuation (W : WeierstrassCurve K)
     (v : HeightOneSpectrum O) [W.IsElliptic] {d : O} (hd : algebraMap O K d = W.Δ)
     (hv : IsMinimal (Localization.AtPrime v.asIdeal) W) :
@@ -159,8 +169,8 @@ theorem count_span_Δ_eq_localMinimalDiscriminantValuation (W : WeierstrassCurve
   rw [valuation_Δ_eq_exp_neg_count v hd, WithZero.exp_inj, neg_inj, Nat.cast_inj] at hexp
   exact hexp
 
-/-- **An integral equation has discriminant exponent at least the local minimal one at every
-prime.** Minimality maximises the multiplicative valuation of the discriminant, which is to
+/-- *An integral equation has discriminant exponent at least the local minimal one at every
+prime.* Minimality maximises the multiplicative valuation of the discriminant, which is to
 minimise its exponent. -/
 theorem localMinimalDiscriminantValuation_le_count_span_Δ (W : WeierstrassCurve K)
     (v : HeightOneSpectrum O) [W.IsElliptic] [IsIntegral O W] {d : O}
@@ -180,16 +190,17 @@ theorem localMinimalDiscriminantValuation_le_count_span_Δ (W : WeierstrassCurve
 
 variable (O)
 
-/-- **The minimal discriminant ideal** `𝔇_{E/K} = ∏ᵥ 𝔭ᵥ ^ v (Δ_min,ᵥ)`: the product over the
-height-one primes of `O` of the local minimal discriminants of `W`. The product is finite
-(`hasFiniteMulSupport_pow_localMinimalDiscriminantValuation`): after choosing an integral model,
-only finitely many primes divide its nonzero discriminant ideal, and every local minimal exponent
-is bounded by that ideal's multiplicity. -/
+/-- *The minimal discriminant ideal*
+$`\mathfrak{D}_{E/K} = \prod_v \mathfrak{p}_v^{v(\Delta_{\min,v})}`: the product over the height-one
+primes of {lean}`O` of the local minimal discriminants of {lean}`W`. The product is finite
+({forward}`hasFiniteMulSupport_pow_localMinimalDiscriminantValuation`): after choosing an integral
+model, only finitely many primes divide its nonzero discriminant ideal, and every local minimal
+exponent is bounded by that ideal's multiplicity. -/
 noncomputable def minimalDiscriminantIdeal (W : WeierstrassCurve K) [W.IsElliptic] : Ideal O :=
   ∏ᶠ v : HeightOneSpectrum O,
     v.asIdeal ^ W.localMinimalDiscriminantValuation (Localization.AtPrime v.asIdeal)
 
-/-- **The minimal discriminant ideal is invariant under a change of variables**, so it is an
+/-- *The minimal discriminant ideal is invariant under a change of variables*, so it is an
 invariant of the curve and not of the equation presenting it. -/
 @[simp]
 theorem minimalDiscriminantIdeal_smul (D : VariableChange K) (W : WeierstrassCurve K)
@@ -197,8 +208,8 @@ theorem minimalDiscriminantIdeal_smul (D : VariableChange K) (W : WeierstrassCur
     minimalDiscriminantIdeal O (D • W) = minimalDiscriminantIdeal O W := by
   simp only [minimalDiscriminantIdeal, localMinimalDiscriminantValuation_smul]
 
-/-- **The product defining the minimal discriminant ideal is finite.** Thus the defining
-`finprod` agrees with a finite product of the nontrivial local factors. -/
+/-- *The product defining the minimal discriminant ideal is finite.* Thus the defining
+{name}`finprod` agrees with a finite product of the nontrivial local factors. -/
 theorem hasFiniteMulSupport_pow_localMinimalDiscriminantValuation (W : WeierstrassCurve K)
     [W.IsElliptic] :
     Function.HasFiniteMulSupport fun v : HeightOneSpectrum O =>
@@ -211,24 +222,24 @@ theorem hasFiniteMulSupport_pow_localMinimalDiscriminantValuation (W : Weierstra
   rw [← localMinimalDiscriminantValuation_smul _ C W]
   exact localMinimalDiscriminantValuation_le_count_span_Δ (C • W) v hd
 
-/-- **The minimal discriminant ideal is nonzero.** -/
+/-- *The minimal discriminant ideal is nonzero.* -/
 theorem minimalDiscriminantIdeal_ne_bot (W : WeierstrassCurve K) [W.IsElliptic] :
     minimalDiscriminantIdeal O W ≠ 0 := by
   rw [minimalDiscriminantIdeal,
     finprod_eq_prod _ (hasFiniteMulSupport_pow_localMinimalDiscriminantValuation O W)]
   exact Finset.prod_ne_zero_iff.2 fun v _ => pow_ne_zero _ v.ne_bot
 
-/-- **The minimal discriminant ideal has positive absolute norm**, when `O` has finite quotients,
-such as the ring of integers of a number field. -/
+/-- *The minimal discriminant ideal has positive absolute norm*, when {lean}`O` has finite
+quotients, such as the ring of integers of a number field. -/
 theorem absNorm_minimalDiscriminantIdeal_pos [Ring.HasFiniteQuotients O]
     (W : WeierstrassCurve K) [W.IsElliptic] :
     0 < Ideal.absNorm (minimalDiscriminantIdeal O W) :=
   Ideal.absNorm_pos_iff_mem_nonZeroDivisors.mpr
     (mem_nonZeroDivisors_of_ne_zero (minimalDiscriminantIdeal_ne_bot O W))
 
-/-- **The exponent of `𝔭ᵥ` in the minimal discriminant ideal is `v (Δ_min,ᵥ)`.** This reads the
-local minimal exponents back off the ideal, so results about `𝔇_{E/K}` can be proved without
-unfolding the defining product. -/
+/-- *The exponent of $`\mathfrak{p}_v` in the minimal discriminant ideal is $`v(\Delta_{\min,v})`.*
+This reads the local minimal exponents back off the ideal, so results about $`\mathfrak{D}_{E/K}`
+can be proved without unfolding the defining product. -/
 @[simp]
 theorem count_minimalDiscriminantIdeal_eq_localMinimalDiscriminantValuation
     (W : WeierstrassCurve K) (v : HeightOneSpectrum O) [W.IsElliptic] :
@@ -237,15 +248,15 @@ theorem count_minimalDiscriminantIdeal_eq_localMinimalDiscriminantValuation
   Ideal.count_finprod_asIdeal_pow (hasFiniteMulSupport_pow_localMinimalDiscriminantValuation O W) v
 
 /-- The defining prime-power factorisation of the minimal discriminant ideal. Outside this module
-the body of `minimalDiscriminantIdeal` is not exposed, so this is the interface for unfolding
+the body of {name}`minimalDiscriminantIdeal` is not exposed, so this is the interface for unfolding
 it. -/
 theorem minimalDiscriminantIdeal_def (W : WeierstrassCurve K) [W.IsElliptic] :
     minimalDiscriminantIdeal O W = ∏ᶠ v : HeightOneSpectrum O,
       v.asIdeal ^ W.localMinimalDiscriminantValuation (Localization.AtPrime v.asIdeal) := by
   rw [minimalDiscriminantIdeal]
 
-/-- **The minimal discriminant ideal is the unit ideal exactly when the curve has good reduction at
-every height-one prime.** -/
+/-- *The minimal discriminant ideal is the unit ideal exactly when the curve has good reduction at
+every height-one prime.* -/
 theorem minimalDiscriminantIdeal_eq_top_iff (W : WeierstrassCurve K) [W.IsElliptic] :
     minimalDiscriminantIdeal O W = ⊤ ↔ ∀ v : HeightOneSpectrum O,
       (W.minimal (Localization.AtPrime v.asIdeal)).HasGoodReduction
@@ -264,8 +275,8 @@ theorem minimalDiscriminantIdeal_eq_top_iff (W : WeierstrassCurve K) [W.IsEllipt
 
 variable {O}
 
-/-- **A prime divides the minimal discriminant ideal exactly when the curve has bad reduction
-there.** -/
+/-- *A prime divides the minimal discriminant ideal exactly when the curve has bad reduction
+there.* -/
 theorem dvd_minimalDiscriminantIdeal_iff (W : WeierstrassCurve K) [W.IsElliptic]
     (v : HeightOneSpectrum O) :
     v.asIdeal ∣ minimalDiscriminantIdeal O W ↔
@@ -276,8 +287,8 @@ theorem dvd_minimalDiscriminantIdeal_iff (W : WeierstrassCurve K) [W.IsElliptic]
   rw [Ideal.dvd_iff_le, ← h]
   exact W.localMinimalDiscriminantValuation_pos_iff (R := Localization.AtPrime v.asIdeal)
 
-/-- **The minimal discriminant ideal divides the discriminant ideal of every integral
-equation.** This is the global form of the primewise inequality between their exponents. -/
+/-- *The minimal discriminant ideal divides the discriminant ideal of every integral
+equation.* This is the global form of the primewise inequality between their exponents. -/
 theorem minimalDiscriminantIdeal_dvd_span {W : WeierstrassCurve K} [W.IsElliptic]
     [IsIntegral O W] {d : O} (hd : algebraMap O K d = W.Δ) :
     minimalDiscriminantIdeal O W ∣ Ideal.span {d} := by
@@ -290,8 +301,8 @@ theorem minimalDiscriminantIdeal_dvd_span {W : WeierstrassCurve K} [W.IsElliptic
       Ideal.pow_le_pow_right (Ideal.count_associates_factors_eq_multiplicity v.asIdeal _ ▸
         localMinimalDiscriminantValuation_le_count_span_Δ W v hd)
 
-/-- **The minimal discriminant ideal divides the discriminant of every equation over `O` related
-to `W` by a change of variables.** -/
+/-- *The minimal discriminant ideal divides the discriminant of every equation over {lean}`O`
+related to {lean}`W` by a change of variables.* -/
 theorem minimalDiscriminantIdeal_dvd_span_of_smul_eq_baseChange {W : WeierstrassCurve K}
     [W.IsElliptic] {C : VariableChange K} {W' : WeierstrassCurve O}
     (hC : C • W = W'.baseChange K) :
@@ -300,7 +311,7 @@ theorem minimalDiscriminantIdeal_dvd_span_of_smul_eq_baseChange {W : Weierstrass
   rw [← minimalDiscriminantIdeal_smul O C]
   exact minimalDiscriminantIdeal_dvd_span (by rw [hC, baseChange, map_Δ])
 
-/-- **A globally minimal equation computes the minimal discriminant ideal as `(Δ W)`.** -/
+/-- *A globally minimal equation computes the minimal discriminant ideal as {lean}`(Δ W)`.* -/
 theorem minimalDiscriminantIdeal_eq_span_of_isGlobalMinimal {W : WeierstrassCurve K}
     [W.IsElliptic] (h : IsGlobalMinimal O W) {d : O} (hd : algebraMap O K d = W.Δ) :
     minimalDiscriminantIdeal O W = Ideal.span {d} := by
@@ -311,9 +322,9 @@ theorem minimalDiscriminantIdeal_eq_span_of_isGlobalMinimal {W : WeierstrassCurv
     congrArg _ ((Ideal.count_associates_factors_eq_multiplicity v.asIdeal _).symm.trans
       (count_span_Δ_eq_localMinimalDiscriminantValuation W v hd (h.isMinimal v))).symm
 
-/-- **Among integral equations, `𝔇_{E/K} = (Δ W)` holds exactly for the globally minimal ones.**
-Integrality is not optional: a non-integral change of variables can fix `Δ` while destroying
-minimality. -/
+/-- *Among integral equations, $`\mathfrak{D}_{E/K} = (\Delta W)` holds exactly for the globally
+minimal ones.* Integrality is not optional: a non-integral change of variables can fix {name}`Δ`
+while destroying minimality. -/
 theorem isGlobalMinimal_iff_minimalDiscriminantIdeal_eq_span {W : WeierstrassCurve K}
     [W.IsElliptic] [IsIntegral O W] {d : O} (hd : algebraMap O K d = W.Δ) :
     IsGlobalMinimal O W ↔ minimalDiscriminantIdeal O W = Ideal.span {d} := by
@@ -330,8 +341,8 @@ theorem isGlobalMinimal_iff_minimalDiscriminantIdeal_eq_span {W : WeierstrassCur
     valuation_Δ_eq_exp_neg_count v hd, WithZero.exp_inj, neg_inj, Nat.cast_inj, ← h]
   exact count_minimalDiscriminantIdeal_eq_localMinimalDiscriminantValuation O W v
 
-/-- **A globally minimal equation has additive reduction at `v` exactly when `v` contains the
-discriminant and `c₄`** of its integral model. -/
+/-- *A globally minimal equation has additive reduction at {lean}`v` exactly when {lean}`v` contains
+the discriminant and {name}`c₄`* of its integral model. -/
 theorem IsGlobalMinimal.hasAdditiveReduction_minimal_iff {W : WeierstrassCurve K} [W.IsElliptic]
     (h : IsGlobalMinimal O W) {W₀ : WeierstrassCurve O} (hW₀ : W₀.baseChange K = W)
     (v : HeightOneSpectrum O) :
@@ -345,11 +356,11 @@ theorem IsGlobalMinimal.hasAdditiveReduction_minimal_iff {W : WeierstrassCurve K
   simp only [this, true_and, valuation_maximalIdeal_localizationAtPrime, ← hΔ, ← hc₄,
     valuation_lt_one_iff_mem]
 
-/-- **A globally minimal equation admits no further integral rescaling**: if `u ^ 4 ∣ 27 c₄` and
-`u ^ 6 ∣ 54 c₆` for an integral model, then `u ∣ 6`. Otherwise the short equation
-`y² = x³ - (27 c₄ / u⁴) x - 54 c₆ / u⁶`, a model of the same curve, would be integral with
-discriminant `6¹² Δ / u¹²`, which the minimal discriminant `(Δ)` must divide. When `O` has
-characteristic `2` or `3` the conclusion holds trivially, as `6 = 0` there. -/
+/-- *A globally minimal equation admits no further integral rescaling*: if $`u^4 \mid 27 c_4` and
+$`u^6 \mid 54 c_6` for an integral model, then $`u \mid 6`. Otherwise the short equation
+$`y^2 = x^3 - (27 c_4 / u^4) x - 54 c_6 / u^6`, a model of the same curve, would be integral with
+discriminant $`6^{12} \Delta / u^{12}`, which the minimal discriminant $`(\Delta)` must divide. When
+{lean}`O` has characteristic $`2` or $`3` the conclusion holds trivially, as $`6 = 0` there. -/
 theorem IsGlobalMinimal.dvd_six_of_pow_dvd {W : WeierstrassCurve K} [W.IsElliptic]
     (h : IsGlobalMinimal O W) {W₀ : WeierstrassCurve O} (hW₀ : W₀.baseChange K = W) {u : O}
     (h₄ : u ^ 4 ∣ 27 * W₀.c₄) (h₆ : u ^ 6 ∣ 54 * W₀.c₆) : u ∣ 6 := by
@@ -414,9 +425,9 @@ open NumberField
 
 variable {K : Type*} [Field K] [NumberField K]
 
-/-- **For a globally minimal equation over a number field the minimal discriminant ideal has
-absolute norm `|N_{K/ℚ}(Δ_W)|`**: the ideal is then generated by the discriminant
-(`WeierstrassCurve.minimalDiscriminantIdeal_eq_span_of_isGlobalMinimal`). -/
+/-- *For a globally minimal equation over a number field the minimal discriminant ideal has
+absolute norm $`|N_{K/\mathbb{Q}}(\Delta_W)|`*: the ideal is then generated by the discriminant
+({name}`WeierstrassCurve.minimalDiscriminantIdeal_eq_span_of_isGlobalMinimal`). -/
 theorem absNorm_minimalDiscriminantIdeal_of_isGlobalMinimal {W : WeierstrassCurve K}
     [W.IsElliptic] (h : IsGlobalMinimal (𝓞 K) W) :
     (Ideal.absNorm (minimalDiscriminantIdeal (𝓞 K) W) : ℚ) = |Algebra.norm ℚ W.Δ| := by

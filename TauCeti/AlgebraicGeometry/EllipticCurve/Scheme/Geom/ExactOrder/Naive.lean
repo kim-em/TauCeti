@@ -13,43 +13,50 @@ import TauCeti.AlgebraicGeometry.EllipticCurve.Scheme.Geom.Torsion.Etale.Locus
 import TauCeti.AlgebraicGeometry.Morphisms.Etale.Basic
 import TauCeti.AlgebraicGeometry.RationalPoint.Basic
 import TauCeti.AlgebraicGeometry.ResidueField
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# Points of exact order `N` where `N` is invertible
+# Points of exact order $`N` where $`N` is invertible
 
-Let `E` be an elliptic curve over a scheme `S` and `P` an `S`-point of `E` of exact order `N` in
-the sense of Drinfeld (`EllipticCurveGeom.IsOfExactOrder`): the divisor
-`D = [P] + [2P] + ⋯ + [NP]` is a subgroup scheme of `E`. This file shows that if `N` is invertible
-in every residue field of `S`, then `P` also has exact order `N` in the naive sense: none of
-`P, 2P, …, (N - 1)P` meets the zero section, so `P` has order exactly `N` in every geometric
-fibre. This is one half of the comparison between Drinfeld and naive `[Γ₁(N)]`-structures where
-`N` is invertible. It fails in characteristic `p` dividing `N`, where the zero section can have
-exact order `p` in the sense of Drinfeld.
+Let $`E` be an elliptic curve over a scheme $`S` and $`P` an $`S`-point of $`E` of exact order $`N`
+in the sense of Drinfeld
+({name (full := TauCeti.AlgebraicGeometry.EllipticCurveGeom.IsOfExactOrder)}`EllipticCurveGeom.IsOfExactOrder`):
+the divisor $`D = [P] + [2P] + \cdots + [NP]` is a subgroup scheme of $`E`. This file shows that if
+$`N` is invertible in every residue field of $`S`, then $`P` also has exact order $`N` in the naive
+sense: none of $`P, 2P, \ldots, (N - 1)P` meets the zero section, so $`P` has order exactly $`N` in
+every geometric fibre. This is one half of the comparison between Drinfeld and naive
+$`[\Gamma_1(N)]`-structures where $`N` is invertible. It fails in characteristic $`p` dividing $`N`,
+where the zero section can have exact order $`p` in the sense of Drinfeld.
 
-The subgroup scheme `D` lies in `E[N]` (`EllipticCurveGeom.IsOfExactOrder.ker_torsionι_le`), which
-is étale over `S` where `N` is invertible. Being flat and finitely presented, the closed subscheme
-`D` is then itself étale over `S` (`EllipticCurveGeom.IsOfExactOrder.etale_multiplesDivisor`).
-Over a separably closed field, `D` therefore has exactly `N` points, its rank. But every point of
-`D` is one of `P, 2P, …, NP`, since the support of `D` is the union of their images; so these `N`
-points are pairwise distinct, and `P` has order `N`. The general case reduces to this one by base
-change to the algebraic closures of the residue fields of `S`.
+The subgroup scheme $`D` lies in $`E[N]`
+({name (full := TauCeti.AlgebraicGeometry.EllipticCurveGeom.IsOfExactOrder.ker_torsionι_le)}`EllipticCurveGeom.IsOfExactOrder.ker_torsionι_le`),
+which is étale over $`S` where $`N` is invertible. Being flat and finitely presented, the closed
+subscheme $`D` is then itself étale over $`S`
+({forward (full := TauCeti.AlgebraicGeometry.EllipticCurveGeom.IsOfExactOrder.etale_multiplesDivisor)}`EllipticCurveGeom.IsOfExactOrder.etale_multiplesDivisor`).
+Over a separably closed field, $`D` therefore has exactly $`N` points, its rank. But every point of
+$`D` is one of $`P, 2P, \ldots, NP`, since the support of $`D` is the union of their images; so
+these $`N` points are pairwise distinct, and $`P` has order $`N`. The general case reduces to this
+one by base change to the algebraic closures of the residue fields of $`S`.
 
 ## Main results
 
-* `TauCeti.AlgebraicGeometry.EllipticCurveGeom.IsOfExactOrder.etale_multiplesDivisor`: where `N`
-  is invertible, the divisor of a point of exact order `N` is finite étale over the base.
-* `TauCeti.AlgebraicGeometry.EllipticCurveGeom.IsOfExactOrder.pow_left_apply_ne_zero`: on a fibre
-  where `N` is invertible, none of `P, 2P, …, (N - 1)P` meets the zero section.
-* `TauCeti.AlgebraicGeometry.EllipticCurveGeom.IsOfExactOrder.orderOf_eq`: over a field in which
-  `N` is invertible, a point of exact order `N` has order `N`.
-* `TauCeti.AlgebraicGeometry.EllipticCurveGeom.IsOfExactOrder.isFiberwiseInjective`: where `N` is
-  invertible, the homomorphism `ℤ/Nℤ →* E(S)` of a point of exact order `N` is injective on every
-  fibre, that is, a naive `[Γ₁(N)]`-structure.
+* {forward}`TauCeti.AlgebraicGeometry.EllipticCurveGeom.IsOfExactOrder.etale_multiplesDivisor`:
+  where $`N` is invertible, the divisor of a point of exact order $`N` is finite étale over the
+  base.
+* {forward}`TauCeti.AlgebraicGeometry.EllipticCurveGeom.IsOfExactOrder.pow_left_apply_ne_zero`: on a
+  fibre where $`N` is invertible, none of $`P, 2P, \ldots, (N - 1)P` meets the zero section.
+* {forward}`TauCeti.AlgebraicGeometry.EllipticCurveGeom.IsOfExactOrder.orderOf_eq`: over a field in
+  which $`N` is invertible, a point of exact order $`N` has order $`N`.
+* {forward}`TauCeti.AlgebraicGeometry.EllipticCurveGeom.IsOfExactOrder.isFiberwiseInjective`: where
+  $`N` is invertible, the homomorphism $`\mathbb{Z}/N\mathbb{Z} \to_{*} E(S)` of a point of exact
+  order $`N` is injective on every fibre, that is, a naive $`[\Gamma_1(N)]`-structure.
 
 ## References
 
-* N. M. Katz and B. Mazur, *Arithmetic Moduli of Elliptic Curves*, §1.4 (points of exact order
-  `N`) and §3.7 (comparison with naive level structures where `N` is invertible).
+* N. M. Katz and B. Mazur, _Arithmetic Moduli of Elliptic Curves_, §1.4 (points of exact order
+  $`N`) and §3.7 (comparison with naive level structures where $`N` is invertible).
 -/
 
 public section
@@ -65,9 +72,10 @@ section Base
 variable {S : Scheme.{u}} {E : EllipticCurveGeom S} {P : 𝟙_ (Over S) ⟶ Over.mk E.structureMap}
   {N : ℕ}
 
-/-- **The subgroup divisor of a point of exact order `N` is étale where `N` is invertible.** If `P`
-has exact order `N` and `N` is invertible in every residue field of `S`, then the divisor
-`[P] + ⋯ + [NP]` is étale over `S`. It is also finite over `S`, so it is finite étale. -/
+/-- *The subgroup divisor of a point of exact order {lean}`N` is étale where {lean}`N` is
+invertible.* If {lean}`P` has exact order {lean}`N` and {lean}`N` is invertible in every residue
+field of {lean}`S`, then the divisor $`[P] + \cdots + [NP]` is étale over {lean}`S`. It is also
+finite over {lean}`S`, so it is finite étale. -/
 theorem IsOfExactOrder.etale_multiplesDivisor (h : E.IsOfExactOrder P N)
     (hN : ∀ s : S, (N : S.residueField s) ≠ 0) :
     Etale ((E.multiplesDivisor P N).subschemeι ≫ E.structureMap) := by
@@ -81,7 +89,9 @@ section Field
 variable {K : Type u} [Field K] {E : EllipticCurveGeom (Spec (.of K))}
   {P : 𝟙_ (Over (Spec (.of K))) ⟶ Over.mk E.structureMap} {N : ℕ}
 
-/-- Over a field, every point of `E` on the divisor `[P] + ⋯ + [NP]` is one of `P, 2P, …, NP`. -/
+/-- Over a field, every point of {lean}`E` on the divisor $`[P] + \cdots + [NP]` is one of
+$`P, 2P, \ldots, NP`.
+-/
 private theorem exists_eq_pow_of_mem_support (x : 𝟙_ (Over (Spec (.of K))) ⟶ Over.mk E.structureMap)
     (p : Spec (.of K)) (hx : x.left p ∈ ((E.multiplesDivisor P N).support : Set E.carrier)) :
     ∃ a < N, x = P ^ (a + 1) := by
@@ -93,9 +103,9 @@ private theorem exists_eq_pow_of_mem_support (x : 𝟙_ (Over (Spec (.of K))) �
   simpa using (comp_eq_comp_iff_of_section (f := E.structureMap) (s₁ := x.left)
     (s₂ := (P ^ (a + 1)).left) (by simp) (by simp) (𝟙 _) p).mpr (by simpa using hq.symm)
 
-/-- Over a separably closed field in which `N` is invertible, a point of exact order `N` has order
-`N`: its divisor `[P] + ⋯ + [NP]` is étale of rank `N`, so it has `N` points, all among
-`P, …, NP`. -/
+/-- Over a separably closed field in which {lean}`N` is invertible, a point of exact order {lean}`N`
+has order {lean}`N`: its divisor $`[P] + \cdots + [NP]` is étale of rank {lean}`N`, so it has
+{lean}`N` points, all among $`P, \ldots, NP`. -/
 private theorem IsOfExactOrder.pow_ne_one_of_isSepClosed [IsSepClosed K] (h : E.IsOfExactOrder P N)
     (hN : ∀ s : Spec (.of K), (N : (Spec (.of K)).residueField s) ≠ 0) {k : ℕ} (hk : 0 < k)
     (hkN : k < N) : P ^ k ≠ 1 := by
@@ -142,9 +152,10 @@ section Base
 variable {S : Scheme.{u}} {E : EllipticCurveGeom S} {P : 𝟙_ (Over S) ⟶ Over.mk E.structureMap}
   {N : ℕ}
 
-/-- **A point of exact order `N` has exact order `N` on every fibre where `N` is invertible.** If
-`P` has exact order `N` in the sense of Drinfeld and `N` is invertible in the residue field at
-`s`, then none of `P, 2P, …, (N - 1)P` meets the zero section at `s`. -/
+/-- *A point of exact order {lean}`N` has exact order {lean}`N` on every fibre where {lean}`N` is
+invertible.* If {lean}`P` has exact order {lean}`N` in the sense of Drinfeld and {lean}`N` is
+invertible in the residue field at {lean}`s`, then none of $`P, 2P, \ldots, (N - 1)P` meets the zero
+section at {lean}`s`. -/
 theorem IsOfExactOrder.pow_left_apply_ne_zero (h : E.IsOfExactOrder P N) {s : S}
     (hN : (N : S.residueField s) ≠ 0) {k : ℕ} (hk : 0 < k) (hkN : k < N) :
     (P ^ k).left s ≠ E.zero s := by
@@ -153,9 +164,10 @@ theorem IsOfExactOrder.pow_left_apply_ne_zero (h : E.IsOfExactOrder P N) {s : S}
     (h.pointsPullback (E.isPullback_baseChange t) (by simp)).pow_ne_one_of_isSepClosed
       (fun p ↦ (Spec.natCast_residueField_ne_zero_iff p).mpr hNK) hk hkN
 
-/-- **A point of exact order `N` gives a naive `[Γ₁(N)]`-structure where `N` is invertible.** If
-`N` is invertible in every residue field of `S` and `φ : ℤ/Nℤ →* E(S)` sends `1` to a point of
-exact order `N`, then `φ` is injective on every fibre of `E` over `S`. -/
+/-- *A point of exact order {lean}`N` gives a naive $`[\Gamma_1(N)]`-structure where {lean}`N` is
+invertible.* If {lean}`N` is invertible in every residue field of {lean}`S` and a monoid
+homomorphism $`\varphi` from $`\mathbb{Z}/N\mathbb{Z}` to $`E(S)` sends $`1` to a point of exact
+order {lean}`N`, then {lean}`φ` is injective on every fibre of {lean}`E` over {lean}`S`. -/
 theorem IsOfExactOrder.isFiberwiseInjective [NeZero N]
     {φ : Multiplicative (ZMod N) →* (𝟙_ (Over S) ⟶ Over.mk E.structureMap)}
     (h : E.IsOfExactOrder (φ (.ofAdd 1)) N) (hN : ∀ s : S, (N : S.residueField s) ≠ 0) :
@@ -169,7 +181,8 @@ section Field
 variable {K : Type u} [Field K] {E : EllipticCurveGeom (Spec (.of K))}
   {P : 𝟙_ (Over (Spec (.of K))) ⟶ Over.mk E.structureMap} {N : ℕ}
 
-/-- **Over a field in which `N` is invertible, a point of exact order `N` has order `N`.** -/
+/-- *Over a field in which {lean}`N` is invertible, a point of exact order {lean}`N` has order
+{lean}`N`.* -/
 theorem IsOfExactOrder.orderOf_eq (h : E.IsOfExactOrder P N) (hN : (N : K) ≠ 0) :
     orderOf P = N := by
   obtain ⟨p⟩ : Nonempty (Spec (.of K)) := inferInstance

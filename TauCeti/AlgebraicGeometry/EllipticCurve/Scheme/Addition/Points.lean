@@ -8,81 +8,105 @@ module
 public import TauCeti.AlgebraicGeometry.EllipticCurve.Projective.AdditionLaw.Equation
 public import TauCeti.AlgebraicGeometry.EllipticCurve.Projective.Nonsingular
 public import TauCeti.AlgebraicGeometry.EllipticCurve.Scheme.Addition.Morphism
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The Bosma–Lenstra addition morphism on points
 
-Let `W` be an elliptic Weierstrass curve over a commutative ring `R`, let `E = projModel W` be its
-projective model and let `E ×_{Spec R} E ⟶ E` be the Bosma–Lenstra addition morphism
-`WeierstrassCurve.additionMorphism`. This file computes the addition morphism on points.
+Let $`W` be an elliptic Weierstrass curve over a commutative ring $`R`, let
+$`E = \operatorname{projModel}(W)` be its projective model and let
+$`E \times_{\operatorname{Spec} R} E \longrightarrow E` be the Bosma–Lenstra addition morphism
+{name}`WeierstrassCurve.additionMorphism`. This file computes the addition morphism on points.
 
-Let `g : R →+* A` be a ring homomorphism and let `P` and `Q` be solutions of the projective
-Weierstrass equation of `W.map g` with unit coordinates `Pᵢ` and `Qⱼ`, the homogeneous coordinates
-of the `A`-points `projModelPoint W g P` and `projModelPoint W g Q` of `E`. If some coordinate of
-the addition law `addXYZ P Q` (resp. `dblAddXYZ P Q`) is a unit, then the addition morphism sends
-the pair of these points to the point with homogeneous coordinates `addXYZ P Q`
-(resp. `dblAddXYZ P Q`).
+Let $`g \colon R \to A` be a ring homomorphism and let $`P` and $`Q` be solutions of the projective
+Weierstrass equation of $`\operatorname{map}(W, g)` with unit coordinates $`P_i` and $`Q_j`, the
+homogeneous coordinates of the $`A`-points $`\operatorname{projModelPoint}(W, g, P)` and
+$`\operatorname{projModelPoint}(W, g, Q)` of $`E`. If some coordinate of the addition law
+$`\operatorname{addXYZ}(P, Q)` (resp. $`\operatorname{dblAddXYZ}(P, Q)`) is a unit, then the
+addition morphism sends the pair of these points to the point with homogeneous coordinates
+$`\operatorname{addXYZ}(P, Q)` (resp. $`\operatorname{dblAddXYZ}(P, Q)`).
 
-Every point of `E ×_{Spec R} E` with values in a local ring `S` is such a pair, for some ring
-homomorphism `g : R →+* S` and some solutions `P` and `Q` with a unit coordinate each. No
-ellipticity is needed for this.
+Every point of $`E \times_{\operatorname{Spec} R} E` with values in a local ring $`S` is such a
+pair, for some ring homomorphism $`g \colon R \to S` and some solutions $`P` and $`Q` with a unit
+coordinate each. No ellipticity is needed for this.
 
-When `g : R →+* K` goes to a field, `P` and `Q` are nonsingular, since `W` is elliptic. One of the
-two laws then does not vanish at `P` and `Q`, and its value represents their sum `add P Q` in
-Mathlib's projective group law on `W.map g`: the addition morphism sends the pair of `K`-points to
-the point with homogeneous coordinates `add P Q`. For a curve over a field `K`, through the
-identification `WeierstrassCurve.projModelPointsEquiv` of the sections of `E ⟶ Spec K` with the
-points `W.toAffine.Point` of `W`, the addition morphism is the addition of these points.
+When $`g \colon R \to K` goes to a field, $`P` and $`Q` are nonsingular, since $`W` is elliptic. One
+of the two laws then does not vanish at $`P` and $`Q`, and its value represents their sum
+$`\operatorname{add}(P, Q)` in Mathlib's projective group law on {name}`WeierstrassCurve.map` of
+$`W` along $`g`: the addition morphism sends the pair of $`K`-points to the point with homogeneous
+coordinates $`\operatorname{add}(P, Q)`. For a curve over a field $`K`, through the identification
+{name}`WeierstrassCurve.projModelPointsEquiv` of the sections of
+$`E \longrightarrow \operatorname{Spec} K` with the points {name}`WeierstrassCurve.Affine.Point`
+({name}`WeierstrassCurve.toAffine` $`W`) of $`W`, the addition morphism is the addition of these
+points.
 
 ## Main results
 
-* `WeierstrassCurve.lift_projModelPoint_additionMorphism_of_isUnit_addXYZ` and
-  `WeierstrassCurve.lift_projModelPoint_additionMorphism_of_isUnit_dblAddXYZ`: the addition
-  morphism sends the pair of points with homogeneous coordinates `P` and `Q` to the point with
-  homogeneous coordinates `addXYZ P Q` (resp. `dblAddXYZ P Q`), when one of its coordinates is a
-  unit.
-* `WeierstrassCurve.exists_eq_lift_projModelPoint`: a point of `E ×_{Spec R} E` with values in a
-  local ring is the pair of two points of `E` given by homogeneous coordinates, over the same ring
-  homomorphism.
-* `WeierstrassCurve.lift_projModelPoint_additionMorphism_eq_add`: for `g : R →+* K` to a field, the
-  addition morphism sends the pair of `K`-points with homogeneous coordinates `P` and `Q` to the
-  point with homogeneous coordinates their sum `add P Q`.
-* `WeierstrassCurve.projModelPointsEquiv_lift_additionMorphism`: over a field `K`, the addition
-  morphism agrees with the addition of the points `W.toAffine.Point` on the sections of
-  `projModel W ⟶ Spec K`.
+* {forward}`WeierstrassCurve.lift_projModelPoint_additionMorphism_of_isUnit_addXYZ` and
+  {forward}`WeierstrassCurve.lift_projModelPoint_additionMorphism_of_isUnit_dblAddXYZ`: the addition
+  morphism sends the pair of points with homogeneous coordinates $`P` and $`Q` to the point with
+  homogeneous coordinates $`\operatorname{addXYZ}(P, Q)` (resp. $`\operatorname{dblAddXYZ}(P, Q)`),
+  when one of its coordinates is a unit.
+* {forward}`WeierstrassCurve.exists_eq_lift_projModelPoint`: a point of
+  $`E \times_{\operatorname{Spec} R} E` with values in a local ring is the pair of two points of
+  $`E` given by homogeneous coordinates, over the same ring homomorphism.
+* {forward}`WeierstrassCurve.lift_projModelPoint_additionMorphism_eq_add`: for $`g \colon R \to K`
+  to a field, the addition morphism sends the pair of $`K`-points with homogeneous coordinates $`P`
+  and $`Q` to the point with homogeneous coordinates their sum $`\operatorname{add}(P, Q)`.
+* {forward}`WeierstrassCurve.projModelPointsEquiv_lift_additionMorphism`: over a field $`K`, the
+  addition morphism agrees with the addition of the points {name}`WeierstrassCurve.Affine.Point` on
+  the sections of $`\operatorname{projModel}(W) \longrightarrow \operatorname{Spec} K`.
 
 ## References
 
-* W. Bosma and H. W. Lenstra, Jr., *Complete systems of two addition laws for elliptic curves*,
+* W. Bosma and H. W. Lenstra, Jr., _Complete systems of two addition laws for elliptic curves_,
   J. Number Theory 53 (1995), 229–240.
 
 ## Provenance
 
-Adapted from AINTLIB (`github.com/CBirkbeck/AINTLIB`, Apache-2.0) at commit
-`c3415f32a313e19ace43e05479aeaa0d56ca287a`, file
-`projects/ModularCurves/ModularCurves/EllipticCurve/AdditionSpecPoints.lean`:
-`SpecPoint.factors_blOpen`, within `lift_projModelPoint_additionMorphism_of_isUnit_addXYZ` and
-`lift_projModelPoint_additionMorphism_of_isUnit_dblAddXYZ`; `SpecPoint.arm_Z`, `SpecPoint.arm_Y`
-and `mulModelHom_specPoints_atlas`, within `lift_projModelPoint_additionMorphism_eq_add`; and
-`mulModelHom_specPoints`, as `lift_projModelPoint_additionMorphism_eq_add` and
-`projModelPointsEquiv_lift_additionMorphism`.
+Adapted from AINTLIB ([github.com/CBirkbeck/AINTLIB][AINTLIB], Apache-2.0) at commit
+[c3415f32a313e19ace43e05479aeaa0d56ca287a][AINTLIB-c3415f3], file
+[projects/ModularCurves/ModularCurves/EllipticCurve/AdditionSpecPoints.lean][AdditionSpecPoints]:
+the source's lemma factoring a field point through the open set where one of the two laws is
+regular, within
+{forward (full := WeierstrassCurve.lift_projModelPoint_additionMorphism_of_isUnit_addXYZ)}`lift_projModelPoint_additionMorphism_of_isUnit_addXYZ`
+and
+{forward (full := WeierstrassCurve.lift_projModelPoint_additionMorphism_of_isUnit_dblAddXYZ)}`lift_projModelPoint_additionMorphism_of_isUnit_dblAddXYZ`;
+the source's lemma on the $`Z`-family of products of charts, the source's lemma on the $`Y`-family
+of products of charts and the source's chart-wise agreement of the addition morphism with the group
+law on field points, within
+{forward (full := WeierstrassCurve.lift_projModelPoint_additionMorphism_eq_add)}`lift_projModelPoint_additionMorphism_eq_add`;
+and the source's agreement of the addition morphism with the group law on field points, as
+{forward (full := WeierstrassCurve.lift_projModelPoint_additionMorphism_eq_add)}`lift_projModelPoint_additionMorphism_eq_add`
+and
+{forward (full := WeierstrassCurve.projModelPointsEquiv_lift_additionMorphism)}`projModelPointsEquiv_lift_additionMorphism`.
 
 The source works with the universal elliptic curve over a Jacobson domain, factors a field point of
-`E ×_{Spec R} E` through the open set where one of the two laws is regular, splits the products of
-charts into its `Z`- and `Y`-families, and transports the result to every curve by base change. It
-states the agreement for the `K`-points of `E` over every field `K` that is an `R`-algebra. Here a
-pair of points with unit coordinates, over any ring homomorphism, is factored directly through a
-piece of the chart cover `WeierstrassCurve.additionCover`. The agreement with the group law is
-stated on homogeneous coordinates for every `g : R →+* K` to a field, and on `W.toAffine.Point`
-for a curve over the field `K` itself.
+$`E \times_{\operatorname{Spec} R} E` through the open set where one of the two laws is regular,
+splits the products of charts into its $`Z`- and $`Y`-families, and transports the result to every
+curve by base change. It states the agreement for the $`K`-points of $`E` over every field $`K` that
+is an $`R`-algebra. Here a pair of points with unit coordinates, over any ring homomorphism, is
+factored directly through a piece of the chart cover {name}`WeierstrassCurve.additionCover`. The
+agreement with the group law is stated on homogeneous coordinates for every $`g \colon R \to K` to a
+field, and on {name}`WeierstrassCurve.Affine.Point` for a curve over the field $`K` itself.
 
-`exists_eq_lift_projModelPoint` is not stated in the source. The source's proof of commutativity
-by evaluation on field-valued points, `mulModelHom_comm_atlas` in the file `GroupLawAxioms.lean`
-of the same directory, writes a point `p` of `E ×_{Spec R} E` with values in a field `K` as the
-pair of its two projections, read as elements of `SpecPoints` (file `WeierstrassModel.lean`), the
-`K`-points over the `R`-algebra structure that `p` induces on `K`. Here the point has values in any
-local ring, and the two projections are given by homogeneous coordinates, by
-`WeierstrassCurve.exists_eq_projModelPoint`.
+{forward (full := WeierstrassCurve.exists_eq_lift_projModelPoint)}`exists_eq_lift_projModelPoint` is
+not stated in the source. The source's proof of commutativity by evaluation on field-valued points,
+the source's commutativity lemma in the file [GroupLawAxioms.lean][GroupLawAxioms] of the same
+directory, writes a point $`p` of $`E \times_{\operatorname{Spec} R} E` with values in a field $`K`
+as the pair of its two projections, read as elements of [SpecPoints][WeierstrassModel-71] (file
+[WeierstrassModel.lean][WeierstrassModel]), the $`K`-points over the $`R`-algebra structure that
+$`p` induces on $`K`. Here the point has values in any local ring, and the two projections are given
+by homogeneous coordinates, by {name}`WeierstrassCurve.exists_eq_projModelPoint`.
+
+[AINTLIB]: https://github.com/CBirkbeck/AINTLIB
+[AINTLIB-c3415f3]: https://github.com/CBirkbeck/AINTLIB/tree/c3415f32a313e19ace43e05479aeaa0d56ca287a
+[AdditionSpecPoints]: https://github.com/CBirkbeck/AINTLIB/blob/c3415f32a313e19ace43e05479aeaa0d56ca287a/projects/ModularCurves/ModularCurves/EllipticCurve/AdditionSpecPoints.lean
+[GroupLawAxioms]: https://github.com/CBirkbeck/AINTLIB/blob/c3415f32a313e19ace43e05479aeaa0d56ca287a/projects/ModularCurves/ModularCurves/EllipticCurve/GroupLawAxioms.lean
+[WeierstrassModel]: https://github.com/CBirkbeck/AINTLIB/blob/c3415f32a313e19ace43e05479aeaa0d56ca287a/projects/ModularCurves/ModularCurves/EllipticCurve/WeierstrassModel.lean
+[WeierstrassModel-71]: https://github.com/CBirkbeck/AINTLIB/blob/c3415f32a313e19ace43e05479aeaa0d56ca287a/projects/ModularCurves/ModularCurves/EllipticCurve/WeierstrassModel.lean#L71
 -/
 
 public section
@@ -176,12 +200,14 @@ private theorem lift_projModelPoint_additionMorphism [W.IsElliptic] {i j : Fin 3
 
 variable {hP hQ}
 
-/-- **The addition morphism on points, through the law `addXYZ`.** Let `P` and `Q` be solutions
-of the projective Weierstrass equation of `W.map g`, for a ring homomorphism `g : R →+* A`, with
-unit coordinates `Pᵢ` and `Qⱼ`. If the coordinate of index `m` of the addition law `addXYZ P Q`
-attached to the line `Z = 0` is a unit, then the addition morphism `E ×_{Spec R} E ⟶ E` sends the
-pair of `A`-points with homogeneous coordinates `P` and `Q` to the `A`-point with homogeneous
-coordinates `addXYZ P Q`. -/
+/-- *The addition morphism on points, through the law
+{name (full := WeierstrassCurve.Projective.addXYZ)}`addXYZ`.* Let {lean}`P` and {lean}`Q` be
+solutions of the projective Weierstrass equation of {lean}`W.map g`, for a ring homomorphism
+{lean}`g : R →+* A`, with unit coordinates $`P_i` and $`Q_j`. If the coordinate of index {lean}`m`
+of the addition law $`\operatorname{addXYZ}(P, Q)` attached to the line $`Z = 0` is a unit, then the
+addition morphism $`E \times_{\operatorname{Spec} R} E \longrightarrow E` sends the pair of
+{lean}`A`-points with homogeneous coordinates {lean}`P` and {lean}`Q` to the {lean}`A`-point with
+homogeneous coordinates $`\operatorname{addXYZ}(P, Q)`. -/
 theorem lift_projModelPoint_additionMorphism_of_isUnit_addXYZ [W.IsElliptic] {i j m : Fin 3}
     (hi : IsUnit (P i)) (hj : IsUnit (Q j)) (hm : IsUnit ((W.toProjective.map g).addXYZ P Q m)) :
     pullback.lift (W.projModelPoint g hP hi) (W.projModelPoint g hQ hj)
@@ -192,12 +218,14 @@ theorem lift_projModelPoint_additionMorphism_of_isUnit_addXYZ [W.IsElliptic] {i 
   -- `addXYZ P Q`
   W.lift_projModelPoint_additionMorphism hP hQ hi hj (.inl m) (hP.addXYZ hQ) hm
 
-/-- **The addition morphism on points, through the law `dblAddXYZ`.** Let `P` and `Q` be solutions
-of the projective Weierstrass equation of `W.map g`, for a ring homomorphism `g : R →+* A`, with
-unit coordinates `Pᵢ` and `Qⱼ`. If the coordinate of index `m` of the addition law `dblAddXYZ P Q`
-attached to the line `Y = 0` is a unit, then the addition morphism `E ×_{Spec R} E ⟶ E` sends the
-pair of `A`-points with homogeneous coordinates `P` and `Q` to the `A`-point with homogeneous
-coordinates `dblAddXYZ P Q`. -/
+/-- *The addition morphism on points, through the law
+{name (full := WeierstrassCurve.Projective.dblAddXYZ)}`dblAddXYZ`.* Let {lean}`P` and {lean}`Q` be
+solutions of the projective Weierstrass equation of {lean}`W.map g`, for a ring homomorphism
+{lean}`g : R →+* A`, with unit coordinates $`P_i` and $`Q_j`. If the coordinate of index {lean}`m`
+of the addition law $`\operatorname{dblAddXYZ}(P, Q)` attached to the line $`Y = 0` is a unit, then
+the addition morphism $`E \times_{\operatorname{Spec} R} E \longrightarrow E` sends the pair of
+{lean}`A`-points with homogeneous coordinates {lean}`P` and {lean}`Q` to the {lean}`A`-point with
+homogeneous coordinates $`\operatorname{dblAddXYZ}(P, Q)`. -/
 theorem lift_projModelPoint_additionMorphism_of_isUnit_dblAddXYZ [W.IsElliptic] {i j m : Fin 3}
     (hi : IsUnit (P i)) (hj : IsUnit (Q j)) (hm : IsUnit ((W.toProjective.map g).dblAddXYZ P Q m)) :
     pullback.lift (W.projModelPoint g hP hi) (W.projModelPoint g hQ hj)
@@ -214,13 +242,16 @@ section LocalRing
 
 variable {R : Type u} [CommRing R] (W : WeierstrassCurve R)
 
-/-- **Points of `E ×_{Spec R} E` with values in a local ring.** Let `S` be a local ring and `p` a
-point `Spec S ⟶ E ×_{Spec R} E` of the fibre product of the projective model `E = projModel W`
-with itself. Then there are a ring homomorphism `g : R →+* S` and solutions `P` and `Q` of the
-projective Weierstrass equation of `W.map g`, with unit coordinates `Pᵢ` and `Qⱼ`, such that `p` is
-the pair of the `S`-points of `E` with homogeneous coordinates `P` and `Q`. Such a `g` is unique,
-and `P` and `Q` are unique up to units (`projModelPoint_eq_projModelPoint_iff`). For a single point
-of `E` over a given `g`, see `exists_eq_projModelPoint`. No ellipticity is assumed. -/
+/-- *Points of $`E \times_{\operatorname{Spec} R} E` with values in a local ring.* Let {lean}`S` be
+a local ring and {lean}`p` a point
+$`\operatorname{Spec} S \longrightarrow E \times_{\operatorname{Spec} R} E` of the fibre product of
+the projective model $`E = \operatorname{projModel}(W)` with itself. Then there are a ring
+homomorphism $`g \colon R \to S` and solutions $`P` and $`Q` of the projective Weierstrass equation
+of $`\operatorname{map}(W, g)`, with unit coordinates $`P_i` and $`Q_j`, such that {lean}`p` is the
+pair of the {lean}`S`-points of $`E` with homogeneous coordinates $`P` and $`Q`. Such a $`g` is
+unique, and $`P` and $`Q` are unique up to units ({name}`projModelPoint_eq_projModelPoint_iff`). For
+a single point of $`E` over a given $`g`, see {name}`exists_eq_projModelPoint`. No ellipticity is
+assumed. -/
 theorem exists_eq_lift_projModelPoint {S : Type u} [CommRing S] [IsLocalRing S]
     (p : Spec (.of S) ⟶ pullback W.projModelOver W.projModelOver) :
     ∃ (g : R →+* S) (P Q : Fin 3 → S) (hP : (W.toProjective.map g).Equation P)
@@ -245,12 +276,14 @@ section Fibre
 variable {R : Type u} [CommRing R] (W : WeierstrassCurve R)
 
 open Projective in
-/-- **The addition morphism on field-valued points.** Let `g : R →+* K` be a ring homomorphism to a
-field, and let `P` and `Q` be solutions of the projective Weierstrass equation of `W.map g` with
-unit coordinates `Pᵢ` and `Qⱼ`; as `W` is elliptic, they are nonsingular. Then the addition morphism
-`E ×_{Spec R} E ⟶ E` sends the pair of `K`-points of `E` with homogeneous coordinates `P` and `Q` to
-the `K`-point with homogeneous coordinates their sum `add P Q` in Mathlib's projective group law on
-`W.map g`, read on any chart `D₊(Xₘ)` on which it has a unit coordinate. -/
+/-- *The addition morphism on field-valued points.* Let {lean}`g : R →+* K` be a ring homomorphism
+to a field, and let {lean}`P` and {lean}`Q` be solutions of the projective Weierstrass equation of
+{lean}`W.map g` with unit coordinates $`P_i` and $`Q_j`; as {lean}`W` is elliptic, they are
+nonsingular. Then the addition morphism $`E \times_{\operatorname{Spec} R} E \longrightarrow E`
+sends the pair of {lean}`K`-points of $`E` with homogeneous coordinates {lean}`P` and {lean}`Q` to
+the {lean}`K`-point with homogeneous coordinates their sum $`\operatorname{add}(P, Q)` in Mathlib's
+projective group law on {lean}`W.map g`, read on any chart $`D_+(X_m)` on which it has a unit
+coordinate. -/
 theorem lift_projModelPoint_additionMorphism_eq_add [W.IsElliptic] {K : Type u} [Field K]
     {g : R →+* K} {P Q : Fin 3 → K} {hP : (W.toProjective.map g).Equation P}
     {hQ : (W.toProjective.map g).Equation Q} {i j m : Fin 3} (hi : IsUnit (P i))
@@ -300,13 +333,15 @@ private theorem exists_nonsingular_eq_projModelPoint
   exact ⟨P, hP', i, hi, hx, (congrArg W.projModelPointsEquiv (Subtype.ext hx)).trans
     (W.projModelPointsEquiv_projModelPoint hP'.1 hi)⟩
 
-/-- **The addition morphism on field points.** Let `W` be an elliptic Weierstrass curve over a
-field `K` and let `E = projModel W`. Through the identification `projModelPointsEquiv` of the
-sections of the structure morphism `E ⟶ Spec K` with the points `W.toAffine.Point` of `W`, the
-Bosma–Lenstra addition morphism `E ×_{Spec K} E ⟶ E` is the addition of `W.toAffine.Point`: it
-sends the pair of sections `(x, y)` to the section corresponding to the sum of the points
-corresponding to `x` and `y`. For points over an arbitrary homomorphism `g : R →+* K` to a field,
-given by homogeneous coordinates, see `lift_projModelPoint_additionMorphism_eq_add`. -/
+/-- *The addition morphism on field points.* Let {lean}`W` be an elliptic Weierstrass curve over a
+field {lean}`K` and let $`E = \operatorname{projModel}(W)`. Through the identification
+{name}`projModelPointsEquiv` of the sections of the structure morphism
+$`E \longrightarrow \operatorname{Spec} K` with the points {lean}`W.toAffine.Point` of {lean}`W`,
+the Bosma–Lenstra addition morphism $`E \times_{\operatorname{Spec} K} E \longrightarrow E` is the
+addition of {lean}`W.toAffine.Point`: it sends the pair of sections $`(x, y)` to the section
+corresponding to the sum of the points corresponding to {lean}`x` and {lean}`y`. For points over an
+arbitrary homomorphism $`g \colon R \to K` to a field, given by homogeneous coordinates, see
+{name}`lift_projModelPoint_additionMorphism_eq_add`. -/
 @[simp]
 theorem projModelPointsEquiv_lift_additionMorphism [DecidableEq K]
     (x y : {g : Spec (.of K) ⟶ W.projModel // g ≫ W.projModelOver = 𝟙 _}) :

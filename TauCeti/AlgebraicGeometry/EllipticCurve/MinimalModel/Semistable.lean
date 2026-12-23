@@ -12,25 +12,28 @@ public import TauCeti.RingTheory.DedekindDomain.Localization.AtPrime
 import TauCeti.RingTheory.LocalRing.Basic
 -- Proof-only: the integral model of an equation read over the fraction field.
 import TauCeti.AlgebraicGeometry.EllipticCurve.IntegralModel
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Semistable elliptic curves over a Dedekind domain
 
-Let `O` be a Dedekind domain with fraction field `K`. An elliptic curve over `K` is
-**semistable over `O`** when its reduction at every height-one prime is either good or
+Let $`O` be a Dedekind domain with fraction field $`K`. An elliptic curve over $`K` is
+*semistable over $`O`* when its reduction at every height-one prime is either good or
 multiplicative, equivalently never additive. Reduction is a property of a minimal equation, so
 the definition applies Mathlib's reduction predicates to a chosen local minimal equation.
 
 This file proves both local characterizations of semistability. At a discrete valuation ring, a
-minimal equation is not additive exactly when either its discriminant or its `c₄` has valuation
+minimal equation is not additive exactly when either its discriminant or its $`c_4` has valuation
 one. Globally, this criterion is imposed at every height-one prime. It also proves that the
 predicate is independent of the equation presenting the curve: changing variables changes the
-chosen local minimal equation, but the two minimal equations have the same discriminant and `c₄`
+chosen local minimal equation, but the two minimal equations have the same discriminant and $`c_4`
 valuations.
 
 Finally, semistability is preserved by base change along any extension, generalizing Silverman
 VII.5.4(b), which is stated for finite extensions. Locally, no additive reduction is the same as
-having *some* integral model with a unit discriminant or a unit `c₄`, not necessarily the chosen
+having _some_ integral model with a unit discriminant or a unit $`c_4`, not necessarily the chosen
 minimal one, and such a model stays integral with that unit along any map of discrete valuation
 rings compatible with the fraction fields. Globally, a height-one prime of the
 larger Dedekind domain lies over a height-one prime of the smaller one, whose local ring maps to its
@@ -38,35 +41,36 @@ own, or over zero, where the curve has good reduction.
 
 ## Main definitions
 
-* `WeierstrassCurve.IsSemistable`: an elliptic equation whose local minimal equation has no
+* {forward}`WeierstrassCurve.IsSemistable`: an elliptic equation whose local minimal equation has no
   additive reduction at any height-one prime.
 
 ## Main results
 
-* `WeierstrassCurve.isSemistable_iff_forall_hasGoodReduction_or_hasMultiplicativeReduction`:
+* {forward}`WeierstrassCurve.isSemistable_iff_forall_hasGoodReduction_or_hasMultiplicativeReduction`:
   semistability is good or multiplicative reduction everywhere.
-* `WeierstrassCurve.not_hasAdditiveReduction_iff_valuation_Δ_eq_one_or_valuation_c₄_eq_one`:
+* {forward}`WeierstrassCurve.not_hasAdditiveReduction_iff_valuation_Δ_eq_one_or_valuation_c₄_eq_one`:
   the local valuation criterion on a minimal equation.
-* `WeierstrassCurve.isSemistable_iff_forall_valuation_Δ_eq_one_or_valuation_c₄_eq_one`:
+* {forward}`WeierstrassCurve.isSemistable_iff_forall_valuation_Δ_eq_one_or_valuation_c₄_eq_one`:
   the corresponding global criterion.
-* `WeierstrassCurve.isSemistable_smul`: semistability is invariant under a change of variables.
-* `WeierstrassCurve.hasGoodReduction_minimal_baseChange_of_Δ_notMem`: an equation over `O` has
-  good reduction at every height-one prime not containing its discriminant.
-* `WeierstrassCurve.not_hasAdditiveReduction_minimal_baseChange_of_Δ_notMem_or_c₄_notMem`: an
-  equation over `O` has no additive reduction at a height-one prime not containing both its
-  discriminant and its `c₄`.
-* `WeierstrassCurve.isSemistable_baseChange_of_isCoprime`: an equation over `O` whose
-  discriminant and `c₄` are coprime is semistable.
-* `WeierstrassCurve.not_hasAdditiveReduction_minimal_iff_exists_isUnit`: no additive reduction
-  means some integral model has a unit discriminant or a unit `c₄`.
-* `WeierstrassCurve.not_hasAdditiveReduction_minimal_baseChange`: no additive reduction is
+* {forward}`WeierstrassCurve.isSemistable_smul`: semistability is invariant under a change of
+  variables.
+* {forward}`WeierstrassCurve.hasGoodReduction_minimal_baseChange_of_Δ_notMem`: an equation over $`O`
+  has good reduction at every height-one prime not containing its discriminant.
+* {forward}`WeierstrassCurve.not_hasAdditiveReduction_minimal_baseChange_of_Δ_notMem_or_c₄_notMem`:
+  an equation over $`O` has no additive reduction at a height-one prime not containing both its
+  discriminant and its $`c_4`.
+* {forward}`WeierstrassCurve.isSemistable_baseChange_of_isCoprime`: an equation over $`O` whose
+  discriminant and $`c_4` are coprime is semistable.
+* {forward}`WeierstrassCurve.not_hasAdditiveReduction_minimal_iff_exists_isUnit`: no additive
+  reduction means some integral model has a unit discriminant or a unit $`c_4`.
+* {forward}`WeierstrassCurve.not_hasAdditiveReduction_minimal_baseChange`: no additive reduction is
   preserved along a map of discrete valuation rings.
-* `WeierstrassCurve.IsSemistable.baseChange`: semistability is preserved by base change along an
-  extension of Dedekind domains.
+* {forward}`WeierstrassCurve.IsSemistable.baseChange`: semistability is preserved by base change
+  along an extension of Dedekind domains.
 
 ## References
 
-* [J. Silverman, *The Arithmetic of Elliptic Curves*][silverman2009], VII.5 and VIII.8.
+* {cite "silverman2009"}[J. Silverman, _The Arithmetic of Elliptic Curves_], VII.5 and VIII.8.
 -/
 
 public section
@@ -80,12 +84,12 @@ variable (R : Type*) [CommRing R] [IsDomain R] [IsDiscreteValuationRing R]
 
 /-! ### The local criterion -/
 
-/-- A minimal equation is not additively reduced exactly when its discriminant or its `c₄` is a
-unit at the place. A unit discriminant gives good reduction; a unit `c₄` gives multiplicative
-reduction when the discriminant is not a unit.
+/-- A minimal equation is not additively reduced exactly when its discriminant or its {name}`c₄` is
+a unit at the place. A unit discriminant gives good reduction; a unit {name}`c₄` gives
+multiplicative reduction when the discriminant is not a unit.
 
-This is valuation arithmetic on the equation itself, so no ellipticity is needed; `IsSemistable`
-adds that hypothesis where the trichotomy is read as a reduction type. -/
+This is valuation arithmetic on the equation itself, so no ellipticity is needed;
+{forward}`IsSemistable` adds that hypothesis where the trichotomy is read as a reduction type. -/
 theorem not_hasAdditiveReduction_iff_valuation_Δ_eq_one_or_valuation_c₄_eq_one
     (W : WeierstrassCurve K) [IsMinimal R W] :
     ¬ W.HasAdditiveReduction R ↔
@@ -102,9 +106,9 @@ theorem not_hasAdditiveReduction_iff_valuation_Δ_eq_one_or_valuation_c₄_eq_on
     · exact hadd.badReduction.ne hΔ
     · exact hadd.additiveReduction.ne hc₄
 
-/-- **An elliptic curve has no additive reduction exactly when some integral model has a unit
-discriminant or a unit `c₄`.** The model need not be minimal: such a model is automatically
-minimal, and it then shares its discriminant and `c₄` valuations with the chosen minimal
+/-- *An elliptic curve has no additive reduction exactly when some integral model has a unit
+discriminant or a unit {name}`c₄`.* The model need not be minimal: such a model is automatically
+minimal, and it then shares its discriminant and {name}`c₄` valuations with the chosen minimal
 equation. -/
 theorem not_hasAdditiveReduction_minimal_iff_exists_isUnit (W : WeierstrassCurve K)
     [W.IsElliptic] :
@@ -140,12 +144,13 @@ section BaseChange
 variable (S : Type*) [CommRing S] [IsDomain S] [IsDiscreteValuationRing S]
   {L : Type*} [Field L] [Algebra S L] [IsFractionRing S L] [Algebra K L] [Algebra R S]
 
-/-- **Absence of additive reduction is preserved by base change.** Let `S` be a discrete
-valuation ring with fraction field `L`, receiving `R` compatibly with `K → L`. If an elliptic curve
-over `K` has good or multiplicative reduction over `R`, then over `L` it has good or multiplicative
-reduction over `S`. No ramification hypothesis is needed and `R → S` need not be local: a unit
-discriminant or a unit `c₄` of an integral model over `R` stays a unit over `S`. This generalizes
-Silverman, *AEC*, VII.5.4(b), which is stated for a finite extension `L / K`. -/
+/-- *Absence of additive reduction is preserved by base change.* Let {lean}`S` be a discrete
+valuation ring with fraction field {lean}`L`, receiving {lean}`R` compatibly with $`K \to L`. If an
+elliptic curve over {lean}`K` has good or multiplicative reduction over {lean}`R`, then over
+{lean}`L` it has good or multiplicative reduction over {lean}`S`. No ramification hypothesis is
+needed and $`R \to S` need not be local: a unit discriminant or a unit {name}`c₄` of an integral
+model over {lean}`R` stays a unit over {lean}`S`. This generalizes Silverman, _AEC_, VII.5.4(b),
+which is stated for a finite extension $`L / K`. -/
 theorem not_hasAdditiveReduction_minimal_baseChange {W : WeierstrassCurve K} [W.IsElliptic]
     (hRS : (algebraMap S L).comp (algebraMap R S) = (algebraMap K L).comp (algebraMap R K))
     (h : ¬ (W.minimal R).HasAdditiveReduction R) :
@@ -164,12 +169,12 @@ end BaseChange
 variable (O : Type*) [CommRing O] [IsDedekindDomain O]
   {F : Type*} [Field F] [Algebra O F] [IsFractionRing O F]
 
-/-- **Semistability over a Dedekind domain**: at every height-one prime, a local minimal equation
+/-- *Semistability over a Dedekind domain*: at every height-one prime, a local minimal equation
 has no additive reduction. Equivalently, the reduction is good or multiplicative everywhere.
 
-The predicate is stated on an elliptic equation but depends only on its `F`-isomorphism class, as
-proved by `isSemistable_smul`. The ellipticity instance excludes singular cubics, which have no
-reduction type in the good/multiplicative/additive trichotomy of elliptic curves. -/
+The predicate is stated on an elliptic equation but depends only on its {lean}`F`-isomorphism class,
+as proved by {forward}`isSemistable_smul`. The ellipticity instance excludes singular cubics, which
+have no reduction type in the good/multiplicative/additive trichotomy of elliptic curves. -/
 def IsSemistable (W : WeierstrassCurve F) [_hE : W.IsElliptic] : Prop :=
   ∀ v : HeightOneSpectrum O,
     ¬ (W.minimal (Localization.AtPrime v.asIdeal)).HasAdditiveReduction
@@ -199,8 +204,8 @@ theorem IsSemistable.of_forall_not_hasAdditiveReduction {W : WeierstrassCurve F}
     IsSemistable O W :=
   h
 
-/-- **A curve is semistable exactly when it has good or multiplicative reduction at every
-height-one prime.** -/
+/-- *A curve is semistable exactly when it has good or multiplicative reduction at every
+height-one prime.* -/
 theorem isSemistable_iff_forall_hasGoodReduction_or_hasMultiplicativeReduction
     (W : WeierstrassCurve F) [W.IsElliptic] :
     IsSemistable O W ↔ ∀ v : HeightOneSpectrum O,
@@ -221,9 +226,9 @@ theorem isSemistable_iff_forall_hasGoodReduction_or_hasMultiplicativeReduction
     · exact hgood.not_hasAdditiveReduction
     · exact hmult.not_hasAdditiveReduction
 
-/-- **The valuation criterion for semistability**: at every height-one prime, a local minimal
-equation has a unit discriminant or a unit `c₄`; the latter gives multiplicative reduction when
-the discriminant is not a unit. -/
+/-- *The valuation criterion for semistability*: at every height-one prime, a local minimal equation
+has a unit discriminant or a unit {name}`c₄`; the latter gives multiplicative reduction when the
+discriminant is not a unit. -/
 theorem isSemistable_iff_forall_valuation_Δ_eq_one_or_valuation_c₄_eq_one
     (W : WeierstrassCurve F) [W.IsElliptic] :
     IsSemistable O W ↔ ∀ v : HeightOneSpectrum O,
@@ -235,7 +240,7 @@ theorem isSemistable_iff_forall_valuation_Δ_eq_one_or_valuation_c₄_eq_one
     not_hasAdditiveReduction_iff_valuation_Δ_eq_one_or_valuation_c₄_eq_one
       (Localization.AtPrime v.asIdeal) (W.minimal (Localization.AtPrime v.asIdeal))
 
-/-- **Semistability is invariant under a change of variables.** -/
+/-- *Semistability is invariant under a change of variables.* -/
 @[simp]
 theorem isSemistable_smul (D : VariableChange F) (W : WeierstrassCurve F) [W.IsElliptic] :
     IsSemistable O (D • W) ↔ IsSemistable O W := by
@@ -244,8 +249,8 @@ theorem isSemistable_smul (D : VariableChange F) (W : WeierstrassCurve F) [W.IsE
   refine forall_congr' fun v ↦ ?_
   rw [valuation_Δ_minimal_smul, valuation_c₄_minimal_smul]
 
-/-- **An equation over `O` has good reduction at every height-one prime not containing its
-discriminant**: read over the localisation at such a prime, its discriminant is a unit. -/
+/-- *An equation over {lean}`O` has good reduction at every height-one prime not containing its
+discriminant*: read over the localisation at such a prime, its discriminant is a unit. -/
 theorem hasGoodReduction_minimal_baseChange_of_Δ_notMem (W : WeierstrassCurve O)
     {v : HeightOneSpectrum O} (hv : W.Δ ∉ v.asIdeal) :
     ((W.baseChange F).minimal (Localization.AtPrime v.asIdeal)).HasGoodReduction
@@ -259,9 +264,9 @@ theorem hasGoodReduction_minimal_baseChange_of_Δ_notMem (W : WeierstrassCurve O
     W.map_baseChange (IsScalarTower.toAlgHom O (Localization.AtPrime v.asIdeal) F)
   exact hW₀ ▸ h.hasGoodReduction_minimal
 
-/-- **An equation over `O` has no additive reduction at a height-one prime not containing both its
-discriminant and its `c₄`**: read over the localisation at such a prime, one of the two is a unit,
-so the reduction there is good or multiplicative. -/
+/-- *An equation over {lean}`O` has no additive reduction at a height-one prime not containing both
+its discriminant and its {name}`c₄`*: read over the localisation at such a prime, one of the two is
+a unit, so the reduction there is good or multiplicative. -/
 theorem not_hasAdditiveReduction_minimal_baseChange_of_Δ_notMem_or_c₄_notMem
     (W : WeierstrassCurve O) [(W.baseChange F).IsElliptic] {v : HeightOneSpectrum O}
     (hv : W.Δ ∉ v.asIdeal ∨ W.c₄ ∉ v.asIdeal) :
@@ -273,8 +278,8 @@ theorem not_hasAdditiveReduction_minimal_baseChange_of_Δ_notMem_or_c₄_notMem
         Ideal.mem_primeCompl_iff] using hv, by
       rw [one_smul, baseChange, baseChange, map_map, ← IsScalarTower.algebraMap_eq]⟩
 
-/-- **An equation over `O` whose discriminant and `c₄` are coprime is semistable.** At each
-height-one prime one of the two is a unit of the local ring, so the reduction there is good or
+/-- *An equation over {lean}`O` whose discriminant and {name}`c₄` are coprime is semistable.* At
+each height-one prime one of the two is a unit of the local ring, so the reduction there is good or
 multiplicative. -/
 theorem isSemistable_baseChange_of_isCoprime (W : WeierstrassCurve O)
     [(W.baseChange F).IsElliptic] (h : IsCoprime W.Δ W.c₄) : IsSemistable O (W.baseChange F) :=
@@ -288,12 +293,12 @@ variable (O' : Type*) [CommRing O'] [IsDedekindDomain O'] {L : Type*} [Field L] 
   [IsFractionRing O' L] [Algebra O O'] [Algebra F L] [Algebra O L] [IsScalarTower O O' L]
   [IsScalarTower O F L]
 
-/-- **Semistability is preserved by base change** along an extension of Dedekind domains
-`O → O'` compatible with the extension of fraction fields `F → L`. At a height-one prime `w` of
-`O'` lying over a height-one prime `v` of `O`, the local ring at `v` maps to the local ring at `w`,
-and `not_hasAdditiveReduction_minimal_baseChange` applies. When `w` lies over the zero ideal, every
-nonzero element of `O` is a unit at `w` and the curve has good reduction there. No hypothesis on
-ramification or on the degree of `L / F` is needed. -/
+/-- *Semistability is preserved by base change* along an extension of Dedekind domains $`O \to O'`
+compatible with the extension of fraction fields $`F \to L`. At a height-one prime $`w` of
+{lean}`O'` lying over a height-one prime {lean}`v` of {lean}`O`, the local ring at {lean}`v` maps to
+the local ring at $`w`, and {name}`not_hasAdditiveReduction_minimal_baseChange` applies. When $`w`
+lies over the zero ideal, every nonzero element of {lean}`O` is a unit at $`w` and the curve has
+good reduction there. No hypothesis on ramification or on the degree of $`L / F` is needed. -/
 theorem IsSemistable.baseChange {W : WeierstrassCurve F} [W.IsElliptic] (h : IsSemistable O W) :
     IsSemistable O' (W.baseChange L) := by
   intro w

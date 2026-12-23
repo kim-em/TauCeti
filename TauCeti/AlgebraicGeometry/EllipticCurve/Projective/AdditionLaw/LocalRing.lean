@@ -15,33 +15,39 @@ import TauCeti.AlgebraicGeometry.EllipticCurve.Projective.AdditionLaw.Equation
 import TauCeti.AlgebraicGeometry.EllipticCurve.Projective.Nonsingular
 -- Proof-only: a vector with a unit coordinate is unimodular.
 import TauCeti.LinearAlgebra.Unimodular
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The Bosma–Lenstra addition laws over a local ring
 
-Let `W'` be a Weierstrass curve over a local ring `R` with residue field `k`, and let `P` and `Q`
-be solutions of its projective Weierstrass equation whose reductions are nonsingular points of the
-reduced curve `W'_k`. The two Bosma–Lenstra addition laws `addXYZ` and `dblAddXYZ` do not vanish
-simultaneously at the reductions of `P` and `Q`, so one of the six coordinates of `addXYZ P Q` and
-`dblAddXYZ P Q` is a unit of `R`. The law owning that coordinate is a unimodular solution `S`, and
-it represents the sum at every field-valued specialization at once: for every ring homomorphism
-`f : R →+* K` to a field, `f ∘ S` represents the sum of `f ∘ P` and `f ∘ Q` on `W'.map f`.
+Let $`W'` be a Weierstrass curve over a local ring $`R` with residue field $`k`, and let $`P` and
+$`Q` be solutions of its projective Weierstrass equation whose reductions are nonsingular points of
+the reduced curve $`W'_k`. The two Bosma–Lenstra addition laws
+{name (full := WeierstrassCurve.Projective.addXYZ)}`addXYZ` and
+{name (full := WeierstrassCurve.Projective.dblAddXYZ)}`dblAddXYZ` do not vanish simultaneously at
+the reductions of $`P` and $`Q`, so one of the six coordinates of $`\operatorname{addXYZ}(P, Q)` and
+$`\operatorname{dblAddXYZ}(P, Q)` is a unit of $`R`. The law owning that coordinate is a unimodular
+solution $`S`, and it represents the sum at every field-valued specialization at once: for every
+ring homomorphism $`f` from $`R` into $`K` to a field, $`f \circ S` represents the sum of
+$`f \circ P` and $`f \circ Q` on the base change {name}`WeierstrassCurve.map` of $`W'` along $`f`.
 
-This is what makes the group law compatible with reduction modulo a valuation: a single `S`
+This is what makes the group law compatible with reduction modulo a valuation: a single $`S`
 represents both the sum over the fraction field of a valuation ring and the sum of the reductions
 over its residue field. No hypothesis on the discriminant is needed, so this applies to the points
-with nonsingular reduction on a curve with bad reduction. On an elliptic curve over `R` every
+with nonsingular reduction on a curve with bad reduction. On an elliptic curve over $`R` every
 unimodular solution has nonsingular reduction.
 
 ## Main results
 
-* `WeierstrassCurve.Projective.exists_isUnimodular_map_equiv_add`: over a local ring, the sum of two
-  solutions with nonsingular reduction has a unimodular representative that computes the sum under
-  every ring homomorphism to a field.
+* {forward}`WeierstrassCurve.Projective.exists_isUnimodular_map_equiv_add`: over a local ring, the
+  sum of two solutions with nonsingular reduction has a unimodular representative that computes the
+  sum under every ring homomorphism to a field.
 
 ## References
 
-* W. Bosma and H. W. Lenstra, Jr., *Complete systems of two addition laws for elliptic curves*,
+* W. Bosma and H. W. Lenstra, Jr., _Complete systems of two addition laws for elliptic curves_,
   J. Number Theory 53 (1995), 229–240.
 -/
 
@@ -55,12 +61,13 @@ namespace WeierstrassCurve.Projective
 
 variable {R : Type u} [CommRing R] [IsLocalRing R] {W' : Projective R}
 
-/-- **The sum of two points over a local ring.** Let `P` and `Q` be solutions of the projective
-Weierstrass equation of `W'` over a local ring `R` whose reductions are nonsingular points of the
-reduced curve. Then there is a unimodular solution `S` such that, for every ring homomorphism
-`f : R →+* K` to a field, `f ∘ S` represents the sum of `f ∘ P` and `f ∘ Q` on `W'.map f`. One may
-take for `S` whichever of the two Bosma–Lenstra addition laws `addXYZ P Q` and `dblAddXYZ P Q` has a
-unit coordinate. -/
+/-- *The sum of two points over a local ring.* Let {lean}`P` and {lean}`Q` be solutions of the
+projective Weierstrass equation of {lean}`W'` over a local ring {lean}`R` whose reductions are
+nonsingular points of the reduced curve. Then there is a unimodular solution $`S` such that, for
+every ring homomorphism $`f` from $`R` into $`K` to a field, $`f \circ S` represents the sum of
+$`f \circ P` and $`f \circ Q` on the base change {name}`WeierstrassCurve.map` of $`W'` along $`f`.
+One may take for $`S` whichever of the two Bosma–Lenstra addition laws
+$`\operatorname{addXYZ}(P, Q)` and $`\operatorname{dblAddXYZ}(P, Q)` has a unit coordinate. -/
 theorem exists_isUnimodular_map_equiv_add {P Q : Fin 3 → R} (hP : W'.Equation P)
     (hQ : W'.Equation Q) (hP₀ : (W'.map (residue R)).Nonsingular (residue R ∘ P))
     (hQ₀ : (W'.map (residue R)).Nonsingular (residue R ∘ Q)) :

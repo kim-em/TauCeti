@@ -7,28 +7,33 @@ module
 
 public import TauCeti.AlgebraicGeometry.EllipticCurve.Isogeny.Frobenius.Basic
 public import TauCeti.AlgebraicGeometry.EllipticCurve.Isogeny.Hom.Add
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# The isogeny `1 − π`
+# The isogeny $`1 - \pi`
 
-For an elliptic curve `W` over a finite field `F`, the difference of the identity and the Frobenius
-isogeny `π` in the endomorphism carrier `Hom W W` is nonzero — the two have different degrees, by
-`TauCeti.Isogeny.frobeniusIsogeny_ne_id` — and so is an isogeny `W → W`. Its kernel is the group
-of `F`-rational points, and its degree is the number of them; this file provides the isogeny itself.
+For an elliptic curve $`W` over a finite field $`F`, the difference of the identity and the
+Frobenius isogeny $`\pi` in the endomorphism carrier $`\operatorname{Hom}(W, W)` is nonzero — the
+two have different degrees, by {name}`TauCeti.Isogeny.frobeniusIsogeny_ne_id` — and so is an isogeny
+$`W \to W`. Its kernel is the group of $`F`-rational points, and its degree is the number of them;
+this file provides the isogeny itself.
 
 ## Main definitions
 
-* `TauCeti.Isogeny.oneSubFrobeniusIsogeny`: the isogeny `1 − π`.
+* {forward}`TauCeti.Isogeny.oneSubFrobeniusIsogeny`: the isogeny $`1 - \pi`.
 
 ## Main results
 
-* `TauCeti.Isogeny.id_ne_ofIsogeny_frobeniusIsogeny`: `π` is not the identity in `Hom W W`.
-* `TauCeti.Isogeny.ofIsogeny_oneSubFrobeniusIsogeny`: in `Hom W W`, the isogeny `1 − π` is
-  `1 − π`.
+* {forward}`TauCeti.Isogeny.id_ne_ofIsogeny_frobeniusIsogeny`: $`\pi` is not the identity in
+  $`\operatorname{Hom}(W, W)`.
+* {forward}`TauCeti.Isogeny.ofIsogeny_oneSubFrobeniusIsogeny`: in $`\operatorname{Hom}(W, W)`, the
+  isogeny $`1 - \pi` is $`1 - \pi`.
 
 ## References
 
-* [J. Silverman, *The Arithmetic of Elliptic Curves*][silverman2009], V.2.
+* {cite "silverman2009"}[J. Silverman, _The Arithmetic of Elliptic Curves_], V.2.
 -/
 
 public section
@@ -37,8 +42,8 @@ namespace TauCeti.Isogeny
 
 variable {F : Type*} [Field F] [Finite F] (W : WeierstrassCurve.Affine F)
 
-/-- **`π` is not the identity of the endomorphism carrier**, stated in the form `simp` normalises
-`1 - π = 0` to. -/
+/-- *$`\pi` is not the identity of the endomorphism carrier*, stated in the form {tactic}`simp`
+normalises $`1 - \pi = 0` to. -/
 @[simp]
 theorem id_ne_ofIsogeny_frobeniusIsogeny : Hom.id W ≠ Hom.ofIsogeny (frobeniusIsogeny W) :=
   fun h ↦ frobeniusIsogeny_ne_id W
@@ -46,15 +51,15 @@ theorem id_ne_ofIsogeny_frobeniusIsogeny : Hom.id W ≠ Hom.ofIsogeny (frobenius
 
 variable [W.IsElliptic]
 
-/-- **The isogeny `1 − π`**: the difference of the identity and the Frobenius isogeny. -/
+/-- *The isogeny $`1 - \pi`*: the difference of the identity and the Frobenius isogeny. -/
 noncomputable def oneSubFrobeniusIsogeny : Isogeny W W :=
   have hne : (1 : Hom W W) ≠ Hom.ofIsogeny (frobeniusIsogeny W) := by
     rw [Hom.one_def]
     exact id_ne_ofIsogeny_frobeniusIsogeny W
   Hom.toIsogeny (sub_ne_zero.2 hne)
 
-/-- **`1 − π` in the endomorphism carrier**: the isogeny `oneSubFrobeniusIsogeny` is the
-difference of `1` and the Frobenius isogeny in `Hom W W`. -/
+/-- *$`1 - \pi` in the endomorphism carrier*: the isogeny {name}`oneSubFrobeniusIsogeny` is the
+difference of $`1` and the Frobenius isogeny in {lean}`Hom W W`. -/
 @[simp]
 theorem ofIsogeny_oneSubFrobeniusIsogeny :
     Hom.ofIsogeny (oneSubFrobeniusIsogeny W) = 1 - Hom.ofIsogeny (frobeniusIsogeny W) :=

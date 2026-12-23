@@ -7,25 +7,30 @@ module
 
 public import TauCeti.AlgebraicGeometry.EllipticCurve.Isogeny.Factorisation
 public import TauCeti.AlgebraicGeometry.EllipticCurve.Isogeny.Hom.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The units of the endomorphism monoid
 
-An endomorphism of `W` is invertible exactly when it has degree one. Degree one means the
+An endomorphism of $`W` is invertible exactly when it has degree one. Degree one means the
 function-field pullback is onto, and the factorisation theorem turns a surjective pullback into
 an isogeny inverting it on both sides; conversely degree is multiplicative and the identity has
 degree one, so a unit's degree divides one.
 
-`Units` is defined for a monoid, so `(Hom W W)ˣ` is determined by the multiplicative structure
-alone: the group described here is the same one the endomorphism ring will have.
+{name}`Units` is defined for a monoid, so $`(\operatorname{Hom} W W)^x` is determined by the
+multiplicative structure alone: the group described here is the same one the endomorphism ring will
+have.
 
 ## Main results
 
-* `TauCeti.Isogeny.Hom.isUnit_iff_degree_eq_one`: a unit is exactly a degree-one endomorphism.
+* {forward}`TauCeti.Isogeny.Hom.isUnit_iff_degree_eq_one`: a unit is exactly a degree-one
+  endomorphism.
 
 ## References
 
-* [J. Silverman, *The Arithmetic of Elliptic Curves*][silverman2009], II.2.4.1.
+* {cite "silverman2009"}[J. Silverman, _The Arithmetic of Elliptic Curves_], II.2.4.1.
 -/
 
 public section
@@ -34,8 +39,8 @@ namespace TauCeti.Isogeny.Hom
 
 variable {F : Type*} [Field F] {W₁ : WeierstrassCurve.Affine F}
 
-/-- **The units of the endomorphism monoid are exactly the degree-one endomorphisms**, an
-isogeny of degree one being an isomorphism. `Units` depends only on the multiplicative
+/-- *The units of the endomorphism monoid are exactly the degree-one endomorphisms*, an
+isogeny of degree one being an isomorphism. {name}`Units` depends only on the multiplicative
 structure, so this describes the whole unit group of the endomorphism monoid. -/
 @[simp]
 theorem isUnit_iff_degree_eq_one {f : Hom W₁ W₁} : IsUnit f ↔ f.degree = 1 := by
@@ -52,7 +57,7 @@ theorem isUnit_iff_degree_eq_one {f : Hom W₁ W₁} : IsUnit f ↔ f.degree = 1
       by rw [mul_def, ofIsogeny_comp_ofIsogeny, h2, one_def, id_def],
       by rw [mul_def, ofIsogeny_comp_ofIsogeny, h1, one_def, id_def]⟩, rfl⟩
 
-/-- **An automorphism has degree one.** -/
+/-- *An automorphism has degree one.* -/
 @[simp]
 theorem degree_coe_units (u : (Hom W₁ W₁)ˣ) : (u : Hom W₁ W₁).degree = 1 :=
   isUnit_iff_degree_eq_one.mp u.isUnit

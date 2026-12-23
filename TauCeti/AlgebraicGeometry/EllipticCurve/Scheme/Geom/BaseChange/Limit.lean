@@ -7,25 +7,31 @@ module
 
 public import TauCeti.AlgebraicGeometry.EllipticCurve.Scheme.Geom.BaseChange.Points
 public import Mathlib.AlgebraicGeometry.AffineTransitionLimit
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Spreading out points of an elliptic curve
 
-Let `S = lim Dⱼ` be the limit of a cofiltered diagram of quasi-compact quasi-separated schemes with
-affine transition maps, and let `E` be an elliptic curve over a member `Dᵢ`. Every `S`-point of the
-base change `E_S` is the base change of a `Dⱼ`-point of the base change `E_{Dⱼ}`, for some `j ⟶ i`.
-This is the descent of morphisms to a scheme locally of finite presentation (Stacks 01ZC), applied
-to the composite `S ⟶ E_S ⟶ E`. The base change of points is taken along the pullback square
-formed by the canonical map `E.baseChangeMap` (`EllipticCurveGeom.isPullback_baseChangeMap`).
+Let $`S = \lim D_j` be the limit of a cofiltered diagram of quasi-compact quasi-separated schemes
+with affine transition maps, and let $`E` be an elliptic curve over a member $`D_i`. Every
+$`S`-point of the base change $`E_S` is the base change of a $`D_j`-point of the base change
+$`E_{D_j}`, for some $`j \longrightarrow i`. This is the descent of morphisms to a scheme locally of
+finite presentation (Stacks 01ZC), applied to the composite
+$`S \longrightarrow E_S \longrightarrow E`. The base change of points is taken along the pullback
+square formed by the canonical map {name}`TauCeti.AlgebraicGeometry.EllipticCurveGeom.baseChangeMap`
+of $`E`
+({name (full := TauCeti.AlgebraicGeometry.EllipticCurveGeom.isPullback_baseChangeMap)}`EllipticCurveGeom.isPullback_baseChangeMap`).
 
 ## Main results
 
-* `TauCeti.AlgebraicGeometry.EllipticCurveGeom.exists_pointsPullback_baseChangeMap_eq`: points
-  spread out along cofiltered limits.
+* {forward}`TauCeti.AlgebraicGeometry.EllipticCurveGeom.exists_pointsPullback_baseChangeMap_eq`:
+  points spread out along cofiltered limits.
 
 ## References
 
-* A. Grothendieck, *Éléments de géométrie algébrique IV*, Troisième partie, §8.
+* A. Grothendieck, _Éléments de géométrie algébrique IV_, Troisième partie, §8.
 * The Stacks Project, [Tag 01ZC](https://stacks.math.columbia.edu/tag/01ZC).
 -/
 
@@ -43,10 +49,10 @@ variable {I : Type u} [Category.{u} I] [IsCofiltered I] {D : I ⥤ Scheme.{u}}
   (E : EllipticCurveGeom (D.obj i))
 
 include hc in
-/-- **Spreading out points.** Let `S = lim Dⱼ` be a cofiltered limit of quasi-compact
-quasi-separated schemes with affine transition maps, and let `E` be an elliptic curve over a member
-`Dᵢ`. Every `S`-point of the base change `E_S` of `E` is, for some `j ⟶ i`, the base change of a
-`Dⱼ`-point of the base change `E_{Dⱼ}`. -/
+/-- *Spreading out points.* Let $`S = \lim D_j` be a cofiltered limit of quasi-compact
+quasi-separated schemes with affine transition maps, and let {lean}`E` be an elliptic curve over a
+member $`D_i`. Every $`S`-point of the base change $`E_S` of {lean}`E` is, for some
+$`j \longrightarrow i`, the base change of a $`D_j`-point of the base change $`E_{D_j}`. -/
 theorem exists_pointsPullback_baseChangeMap_eq
     (P : 𝟙_ (Over c.pt) ⟶ Over.mk (E.baseChange (c.π.app i)).structureMap) :
     ∃ (j : I) (g : j ⟶ i) (Q : 𝟙_ (Over (D.obj j)) ⟶ Over.mk (E.baseChange (D.map g)).structureMap),

@@ -6,28 +6,34 @@ Authors: The Tau Ceti contributors
 module
 
 public import TauCeti.AlgebraicGeometry.EllipticCurve.Montgomery.DiffAdd
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The odd step of the Montgomery ladder
 
-Adjacent multiples `[k + 1]P` and `[k]P` have difference `P` and sum `[2k + 1]P`.
-Consequently differential addition of representatives of their coordinate pairs, using a
-representative of `P` as the difference, computes the odd multiple `[2k + 1]P`.
-`diffAdd_cross_two_mul_add_one_nsmul_eq_zero_of_cross_eq_zero` proves the cross-difference relation
-for arbitrary representatives, with no characteristic restriction. Over a field with `2 ≠ 0`,
-`diffAdd_nsmul_ne_zero_iff_of_cross_eq_zero` gives the exact exceptional set for nonzero
-representatives: the output is nonzero if and only if `P` is neither infinity nor the
-distinguished point of order two. In particular the exceptional set does not depend on `k`.
-The exceptional-set result assumes `B ≠ 0`; no ellipticity assumption is needed.
+Adjacent multiples $`[k + 1]P` and $`[k]P` have difference $`P` and sum $`[2k + 1]P`. Consequently
+differential addition of representatives of their coordinate pairs, using a representative of $`P`
+as the difference, computes the odd multiple $`[2k + 1]P`.
+{forward (full := TauCeti.Montgomery.diffAdd_cross_two_mul_add_one_nsmul_eq_zero_of_cross_eq_zero)}`diffAdd_cross_two_mul_add_one_nsmul_eq_zero_of_cross_eq_zero`
+proves the cross-difference relation for arbitrary representatives, with no characteristic
+restriction. Over a field with $`2 \ne 0`,
+{forward (full := TauCeti.Montgomery.diffAdd_nsmul_ne_zero_iff_of_cross_eq_zero)}`diffAdd_nsmul_ne_zero_iff_of_cross_eq_zero`
+gives the exact exceptional set for nonzero representatives: the output is nonzero if and only if
+$`P` is neither infinity nor the distinguished point of order two. In particular the exceptional set
+does not depend on $`k`. The exceptional-set result assumes $`B \ne 0`; no ellipticity assumption is
+needed.
 
-For the distinguished point of order two, `coordinates_nsmul_twoTorsionPoint` records the
-alternation between infinity and `(0, 0)` on the curve. The differential-addition step is
-always the zero raw pair, even though the odd multiple is the nonzero point `(0, 0)`.
-The zero raw pair must therefore not be interpreted as a projective coordinate.
+For the distinguished point of order two,
+{name (full := TauCeti.Montgomery.coordinates_nsmul_twoTorsionPoint)}`coordinates_nsmul_twoTorsionPoint`
+records the alternation between infinity and $`(0, 0)` on the curve. The differential-addition step
+is always the zero raw pair, even though the odd multiple is the nonzero point $`(0, 0)`. The zero
+raw pair must therefore not be interpreted as a projective coordinate.
 
 ## References
 
-* P. L. Montgomery, *Speeding the Pollard and elliptic curve methods of factorization*,
+* P. L. Montgomery, _Speeding the Pollard and elliptic curve methods of factorization_,
   Math. Comp. 48 (1987), 243–264, §10.3.1, p. 261: the binary ladder relations.
 -/
 
@@ -38,7 +44,7 @@ namespace TauCeti.Montgomery
 variable {K : Type*} [Field K] [DecidableEq K] {A B : K}
 
 /-- The odd Montgomery-ladder step on arbitrary representatives has vanishing
-cross difference with `[2k + 1]P`, including in characteristic two and at exceptional points. -/
+cross difference with $`[2k + 1]P`, including in characteristic two and at exceptional points. -/
 theorem diffAdd_cross_two_mul_add_one_nsmul_eq_zero_of_cross_eq_zero
     (P : (model A B).toAffine.Point) (k : ℕ) {SNext SCurrent SBase : Pair K}
     (hNextCross : SNext.cross (coordinates A B ((k + 1) • P)) = 0)
@@ -55,8 +61,8 @@ theorem diffAdd_cross_two_mul_add_one_nsmul_eq_zero_of_cross_eq_zero
   simpa only [hsum] using
     diffAdd_cross_eq_zero_of_cross_eq_zero hNextCross hCurrentCross hDiff
 
-/-- Over a field with `2 ≠ 0` and for `B ≠ 0`, the odd Montgomery-ladder step on arbitrary
-nonzero representatives is nonzero precisely when the fixed difference `P` is neither infinity
+/-- Over a field with $`2 \ne 0` and for $`B \ne 0`, the odd Montgomery-ladder step on arbitrary
+nonzero representatives is nonzero precisely when the fixed difference {lean}`P` is neither infinity
 nor the distinguished point of order two. -/
 theorem diffAdd_nsmul_ne_zero_iff_of_cross_eq_zero (h₂ : (2 : K) ≠ 0) (hB : B ≠ 0)
     (P : (model A B).toAffine.Point) (k : ℕ) {SNext SCurrent SBase : Pair K}

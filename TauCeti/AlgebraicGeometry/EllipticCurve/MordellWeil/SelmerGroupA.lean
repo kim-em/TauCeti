@@ -10,72 +10,95 @@ public import TauCeti.RingTheory.DedekindDomain.SelmerGroup
 public import TauCeti.RingTheory.DedekindDomain.SInteger.SelmerGroup.Card
 public import TauCeti.RingTheory.DedekindDomain.SInteger.SelmerGroup.Etale
 import TauCeti.RingTheory.Valuation.Root.Monic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# Step 6 of the weak Mordell–Weil theorem: the image of the descent map lies in `A(S,2)`
+# Step 6 of the weak Mordell–Weil theorem: the image of the descent map lies in $`A(S,2)`
 
-Let `W : y² = f(x) = x³ + a₂x² + a₄x + a₆` be an elliptic curve in characteristic `≠ 2` normal
-form over a field `K`, let `R` be a Dedekind domain with fraction field `K`, and let `S` be a set
-of primes of `R`. The étale algebra `W.A = K[X] ⧸ (f)` splits as a product of fields
-`K[X] ⧸ (p)`, one for each monic irreducible factor `p` of `f`, and correspondingly the square
-classes `W.M` split as a product. Define `A(S,2)` to be the subgroup of `W.M` of classes whose
-component at each factor lies in the `2`-Selmer group of that factor, relative to the primes
-lying above `S`: the square classes unramified outside `S`.
+Let $`W : y^2 = f(x) = x^3 + a_2x^2 + a_4x + a_6` be an elliptic curve in characteristic $`\ne 2`
+normal form over a field $`K`, let $`R` be a Dedekind domain with fraction field $`K`, and let $`S`
+be a set of primes of $`R`. The étale algebra {name}`WeierstrassCurve.Affine.A` of $`W`, that is
+$`K[X] / (f)` splits as a product of fields $`K[X] / (p)`, one for each monic irreducible factor
+$`p` of $`f`, and correspondingly the square classes {name}`WeierstrassCurve.Affine.M` of $`W` split
+as a product. Define $`A(S,2)` to be the subgroup of {name}`WeierstrassCurve.Affine.M` of $`W` of
+classes whose component at each factor lies in the $`2`-Selmer group of that factor, relative to the
+primes lying above $`S`: the square classes unramified outside $`S`.
 
-**Step 6** is `range_μ_le_selmerGroupA`: the image of the descent map `μ` is contained in
-`A(S,2)` for every set `S` of primes outside which `a₂`, `a₄` and `a₆` are integral and the
-discriminant `disc f` of the cubic is a unit. The bad primes of `W` over `R` form such a set.
-Together with Step 4 (`ker_μ_eq`, the kernel is `2E(K)`) and the finiteness of `A(S,2)` for finite
-`S`, this is what makes `E(K)/2E(K)` finite. Since `Δ = 16 · disc f`, the set `S` need not contain
-the primes above `2` at which `f` has separable reduction; smaller sets `S` give sharper bounds on
-the `2`-Selmer group.
+*Step 6* is
+{forward (full := WeierstrassCurve.Affine.range_μ_le_selmerGroupA)}`range_μ_le_selmerGroupA`: the
+image of the descent map $`\mu` is contained in $`A(S,2)` for every set $`S` of primes outside which
+$`a_2`, $`a_4` and $`a_6` are integral and the discriminant $`\operatorname{disc}(f)` of the cubic
+is a unit. The bad primes of $`W` over $`R` form such a set. Together with Step 4
+({name (full := WeierstrassCurve.Affine.ker_μ_eq)}`ker_μ_eq`, the kernel is $`2E(K)`) and the
+finiteness of $`A(S,2)` for finite $`S`, this is what makes $`E(K)/2E(K)` finite. Since
+$`\Delta = 16 \cdot \operatorname{disc}(f)`, the set $`S` need not contain the primes above $`2` at
+which $`f` has separable reduction; smaller sets $`S` give sharper bounds on the $`2`-Selmer group.
 
 All the arithmetic has already been done in
-`TauCeti.AlgebraicGeometry.EllipticCurve.MordellWeil.BadPrimes`, which proves that at a prime `w`
-of the ring of integers of a factor over which `a₂`, `a₄` and `a₆` are integral and `f' θ` is a
-`w`-unit (for instance, `disc f` is a unit at the prime underneath) the `w`-adic valuation of
-`x - θ` is even (`even_valuationOfNeZero_sub_root`), and that on the `2`-torsion branch of `μ` the
-component is a unit outright (`valuation_projFactor_torsion_eq_one`). What is left, and what this
-file does, is to name the Selmer groups, record that evenness *is* Selmer membership
-(`mem_selmerGroupFactor_unit_iff`, over `valuationOfNeZeroMod_mk_eq_one_iff`), and assemble the
-componentwise statement into one about `W.M` along the decomposition `modPowEquivPiFactors`.
+{module}`TauCeti.AlgebraicGeometry.EllipticCurve.MordellWeil.BadPrimes`, which proves that at a
+prime $`w` of the ring of integers of a factor over which $`a_2`, $`a_4` and $`a_6` are integral and
+$`f' \theta` is a $`w`-unit (for instance, $`\operatorname{disc}(f)` is a unit at the prime
+underneath) the $`w`-adic valuation of $`x - \theta` is even
+({name (full := WeierstrassCurve.Affine.even_valuationOfNeZero_sub_root)}`even_valuationOfNeZero_sub_root`),
+and that on the $`2`-torsion branch of $`\mu` the component is a unit outright
+({name (full := WeierstrassCurve.Affine.valuation_projFactor_torsion_eq_one)}`valuation_projFactor_torsion_eq_one`).
+What is left, and what this file does, is to name the Selmer groups, record that evenness _is_
+Selmer membership
+({forward (full := WeierstrassCurve.Affine.mem_selmerGroupFactor_unit_iff)}`mem_selmerGroupFactor_unit_iff`,
+over
+{name (full := IsDedekindDomain.HeightOneSpectrum.valuationOfNeZeroMod_mk_eq_one_iff)}`valuationOfNeZeroMod_mk_eq_one_iff`),
+and assemble the componentwise statement into one about {name}`WeierstrassCurve.Affine.M` of $`W`
+along the decomposition {name}`AdjoinRoot.modPowEquivPiFactors`.
 
 ## Main definitions
 
-* `WeierstrassCurve.Affine.selmerGroupFactor`: the `2`-Selmer group of one field factor,
-  relative to the primes above `S`.
-* `WeierstrassCurve.Affine.selmerGroupA`: `A(S,2)`, as a subgroup of `W.M`. This is
-  `IsDedekindDomain.selmerGroupOfEquiv` at the decomposition of `W.A` into its field factors; the
-  product over the factors is that file's `selmerGroupPi` and is not re-formed here.
+* {forward}`WeierstrassCurve.Affine.selmerGroupFactor`: the $`2`-Selmer group of one field factor,
+  relative to the primes above $`S`.
+* {forward}`WeierstrassCurve.Affine.selmerGroupA`: $`A(S,2)`, as a subgroup of
+  {name}`WeierstrassCurve.Affine.M` of $`W`. This is {name}`IsDedekindDomain.selmerGroupOfEquiv` at
+  the decomposition of {name}`WeierstrassCurve.Affine.A` of $`W` into its field factors;
+  the product over the factors is that file's {name}`IsDedekindDomain.selmerGroupPi` and is not
+  re-formed here.
 
 ## Main results
 
-* `WeierstrassCurve.Affine.selmerGroupA_mono`: `A(S,2)` is monotone in `S`.
-* `WeierstrassCurve.Affine.finite_selmerGroupA`: `A(S,2)` is finite when `S` is.
-* `WeierstrassCurve.Affine.neg_one_mem_selmerGroupA`: the class of `-1` lies in `A(S,2)`.
-* `WeierstrassCurve.Affine.card_selmerGroupA`: `#A(S,2)` is the product of the orders of the
-  Selmer groups of the factors.
-* `WeierstrassCurve.Affine.card_selmerGroupFactor_empty`: for `S = ∅`, the Selmer group of a factor
-  has order `2 ^ (r + 1) * #Cl[2]`, with `r` the unit rank and `Cl` the class group of its ring of
-  integers.
-* `WeierstrassCurve.Affine.mem_selmerGroupFactor_unit_iff`: a class of units lies in the Selmer
-  group of a factor exactly when its valuation is even at every prime not above `S`.
-* `WeierstrassCurve.Affine.μX_component_mem_selmerGroupFactor`: each component of `μX x` lies in
-  the Selmer group of its factor.
-* `WeierstrassCurve.Affine.range_μ_le_selmerGroupA`: **Step 6**.
+* {forward}`WeierstrassCurve.Affine.selmerGroupA_mono`: $`A(S,2)` is monotone in $`S`.
+* {forward}`WeierstrassCurve.Affine.finite_selmerGroupA`: $`A(S,2)` is finite when $`S` is.
+* {forward}`WeierstrassCurve.Affine.neg_one_mem_selmerGroupA`: the class of $`-1` lies in $`A(S,2)`.
+* {forward}`WeierstrassCurve.Affine.card_selmerGroupA`: $`\#A(S,2)` is the product of the orders of
+  the Selmer groups of the factors.
+* {forward}`WeierstrassCurve.Affine.card_selmerGroupFactor_empty`: for $`S = \emptyset`, the Selmer
+  group of a factor has order $`2^{r+1} \cdot \#\operatorname{Cl}[2]`, with $`r` the unit rank and
+  $`\operatorname{Cl}` the class group of its ring of integers.
+* {forward}`WeierstrassCurve.Affine.mem_selmerGroupFactor_unit_iff`: a class of units lies in the
+  Selmer group of a factor exactly when its valuation is even at every prime not above $`S`.
+* {forward}`WeierstrassCurve.Affine.μX_component_mem_selmerGroupFactor`: each component of
+  {name}`WeierstrassCurve.Affine.μX` at $`x` lies in the Selmer group of its factor.
+* {forward}`WeierstrassCurve.Affine.range_μ_le_selmerGroupA`: *Step 6*.
 
 ## Provenance
 
-Adapted, with the author's proofs, from Michael Stoll's `EllipticCurves` project
-(`github.com/MichaelStollBayreuth/EllipticCurves`, Apache-2.0, at `66889eada51a`),
-`EllipticCurves/WeakMordellWeil.lean`, section `Selmer`. The source states the square
-classes as `Units.modPow`, a local abbreviation of its own; this repository carries a single
-spelling of square classes, `Mˣ ⧸ (powMonoidHom n).range`, so the statements are re-spelled to it
-(see `TauCeti.AlgebraicGeometry.EllipticCurve.MordellWeil.XSubT` for that decision). The source is
-written against Lean `v4.32.0`; this is a forward port. The hypotheses of Step 6 on `S` (integral
-`a₂`, `a₄`, `a₆` and a unit `disc f` outside `S`) follow the later revision `3bfe124` of the same
-project. `neg_one_mem_selmerGroupA` is that revision's lemma of the same name, and
-`card_selmerGroupA` sharpens its `card_selmerGroupA_le_prod` (`SelmerGroup.lean`) to an equality.
+Adapted, with the author's proofs, from Michael Stoll's EllipticCurves project
+([github.com/MichaelStollBayreuth/EllipticCurves][EllipticCurves], Apache-2.0, at
+[66889eada51a][EllipticCurves-66889ea]), the file EllipticCurves/WeakMordellWeil.lean, section
+Selmer. The source states the square classes as Units.modPow, a local abbreviation of its own; this
+repository carries a single spelling of square classes, the quotient of $`M^\times` by the range of
+{name}`powMonoidHom` $`n`, so the statements are re-spelled to it (see
+{module}`TauCeti.AlgebraicGeometry.EllipticCurve.MordellWeil.XSubT` for that decision). The source
+is written against Lean v4.32.0; this is a forward port. The hypotheses of Step 6 on $`S` (integral
+$`a_2`, $`a_4`, $`a_6` and a unit $`\operatorname{disc}(f)` outside $`S`) follow the later revision
+[3bfe124][EllipticCurves-3bfe124] of the same project.
+{forward (full := WeierstrassCurve.Affine.neg_one_mem_selmerGroupA)}`neg_one_mem_selmerGroupA` is
+that revision's lemma of the same name, and
+{forward (full := WeierstrassCurve.Affine.card_selmerGroupA)}`card_selmerGroupA` sharpens its
+{name (scope := "TauCeti.AlgebraicGeometry.EllipticCurve.MordellWeil.SelmerGroup")}`WeierstrassCurve.Affine.card_selmerGroupA_le_prod`
+({module -checked}`TauCeti.AlgebraicGeometry.EllipticCurve.MordellWeil.SelmerGroup`) to an equality.
+
+[EllipticCurves]: https://github.com/MichaelStollBayreuth/EllipticCurves
+[EllipticCurves-66889ea]: https://github.com/MichaelStollBayreuth/EllipticCurves/tree/66889eada51a74c2f5dfb7fb5909b0b5a0a2d96e
+[EllipticCurves-3bfe124]: https://github.com/MichaelStollBayreuth/EllipticCurves/tree/3bfe12446d7b2f5ac5c4ca138c932620fe24331c
 -/
 
 public section
@@ -99,7 +122,8 @@ section Selmer
 
 variable [W.IsElliptic] [W.IsCharNeTwoNF]
 
-/-- The image of the generic `x - T` representative in the field factor `K[X] ⧸ (p)` is `x - θ`. -/
+/-- The image of the generic $`x - T` representative in the field factor $`K[X] / (p)` is
+$`x - \theta`. -/
 -- A named lemma rather than an inlined rewrite chain at its use sites: `AdjoinRoot.projFactor` is
 -- not `@[expose]`, so the chain `projFactor_mk, map_sub, mk_X, mk_C, algebraMap_eq` cannot be run
 -- underneath the `IsUnit.unit` that the use sites present (`motive is not type correct`).
@@ -109,7 +133,7 @@ lemma projFactor_mk_C_sub_X (x : K) (p : W.f.Factors) :
   rw [AdjoinRoot.projFactor_mk, map_sub, AdjoinRoot.mk_X, AdjoinRoot.mk_C,
     AdjoinRoot.algebraMap_eq]
 
-/-- The image of the `2`-torsion `x - T` representative in the field factor `K[X] ⧸ (p)`. -/
+/-- The image of the $`2`-torsion $`x - T` representative in the field factor $`K[X] / (p)`. -/
 lemma projFactor_mk_C_sub_X_add_fCofactor (x : K) (p : W.f.Factors) :
     AdjoinRoot.projFactor W.f_ne_zero W.squarefree_f p
         (AdjoinRoot.mk W.f (C x - X + W.fCofactor x)) =
@@ -120,30 +144,30 @@ lemma projFactor_mk_C_sub_X_add_fCofactor (x : K) (p : W.f.Factors) :
 variable (R : Type*) [CommRing R] [IsDedekindDomain R] [Algebra R K] [IsFractionRing R K]
   (S : Set (HeightOneSpectrum R))
 
-/-- The `2`-Selmer group of the field factor `K[X] ⧸ (p)` of `W.A`, relative to the primes of its
-ring of integers lying above the primes in `S`. -/
+/-- The $`2`-Selmer group of the field factor $`K[X] / (p)` of {lean}`W.A`, relative to the primes
+of its ring of integers lying above the primes in {lean}`S`. -/
 noncomputable def selmerGroupFactor (p : W.f.Factors) :
     Subgroup ((𝕃 p)ˣ ⧸ (powMonoidHom 2 : (𝕃 p)ˣ →* (𝕃 p)ˣ).range) :=
   selmerGroupAbove R (W.ringOfIntegersFactor R p) (𝕃 p) S 2
 
-/-- `A(S,2)`, as a subgroup of `W.M`: the classes whose image in each field factor lies in the
-`2`-Selmer group of that factor, relative to the primes above `S`. Step 6 asserts that
-`im μ ≤ A(S,2)` when `S` is the set of bad primes of `W`.
+/-- $`A(S,2)`, as a subgroup of {lean}`W.M`: the classes whose image in each field factor lies in
+the $`2`-Selmer group of that factor, relative to the primes above {lean}`S`. Step 6 asserts that
+$`im \mu \le A(S,2)` when {lean}`S` is the set of bad primes of {lean}`W`.
 
-This is `IsDedekindDomain.selmerGroupOfEquiv` — the Selmer group of an étale algebra transported
-along a decomposition into fields — specialised to the decomposition of `W.A` into the factors
-`K[X] ⧸ (p)`. Stating it that way rather than re-forming the product and its comap by hand is
-what makes `Finite (W.selmerGroupA R S)` available directly from
-`IsDedekindDomain.finite_selmerGroupOfEquiv`. -/
+This is {name}`IsDedekindDomain.selmerGroupOfEquiv` — the Selmer group of an étale algebra
+transported along a decomposition into fields — specialised to the decomposition of {lean}`W.A` into
+the factors $`K[X] / (p)`. Stating it that way rather than re-forming the product and its comap by
+hand is what makes {lean}`Finite (W.selmerGroupA R S)` available directly from
+{name}`IsDedekindDomain.finite_selmerGroupOfEquiv`. -/
 noncomputable def selmerGroupA : Subgroup W.M :=
   IsDedekindDomain.selmerGroupOfEquiv (fun p : W.f.Factors ↦ 𝕃 p)
     (fun p ↦ W.ringOfIntegersFactor R p)
     (fun p ↦ HeightOneSpectrum.primesAbove R (W.ringOfIntegersFactor R p) S) 2
     (AdjoinRoot.modPowEquivPiFactors W.f_ne_zero W.squarefree_f 2)
 
-/-- Membership in `A(S,2)`, componentwise: a square class lies in it exactly when each of its
-components along the decomposition of `W.A` into field factors lies in the Selmer group of that
-factor. -/
+/-- Membership in $`A(S,2)`, componentwise: a square class lies in it exactly when each of its
+components along the decomposition of {lean}`W.A` into field factors lies in the Selmer group of
+that factor. -/
 @[simp]
 lemma mem_selmerGroupA_iff (m : W.M) :
     m ∈ W.selmerGroupA R S ↔ ∀ p : W.f.Factors,
@@ -151,17 +175,18 @@ lemma mem_selmerGroupA_iff (m : W.M) :
         W.selmerGroupFactor R S p := by
   simp [selmerGroupA, selmerGroupFactor, IsDedekindDomain.selmerGroupAbove_def]
 
-/-- `A(S,2)` grows with `S`: allowing ramification at more primes imposes fewer conditions. -/
+/-- $`A(S,2)` grows with {lean}`S`: allowing ramification at more primes imposes fewer conditions.
+-/
 theorem selmerGroupA_mono {S T : Set (HeightOneSpectrum R)} (hST : S ⊆ T) :
     W.selmerGroupA R S ≤ W.selmerGroupA R T := fun m hm ↦ by
   simp only [mem_selmerGroupA_iff, selmerGroupFactor, selmerGroupAbove_def] at hm ⊢
   exact fun p ↦ selmerGroup.monotone (HeightOneSpectrum.primesAbove_mono _ _ hST) (hm p)
 
-/-- **`A(S,2)` is finite** for finite `S`, given that each factor's ring of integers has finite
+/-- *$`A(S,2)` is finite* for finite {lean}`S`, given that each factor's ring of integers has finite
 class group and finitely generated unit group.
 
 At the bad primes this is the finiteness that bounds the image of the descent map, and hence
-`E(K)/2E(K)`. -/
+$`E(K)/2E(K)`. -/
 theorem finite_selmerGroupA
     [(p : W.f.Factors) → Finite (ClassGroup (W.ringOfIntegersFactor R p))]
     [(p : W.f.Factors) → Monoid.FG (W.ringOfIntegersFactor R p)ˣ] {S : Set (HeightOneSpectrum R)}
@@ -174,8 +199,8 @@ theorem finite_selmerGroupA
     (fun p ↦ HeightOneSpectrum.primesAbove_finite R (W.ringOfIntegersFactor R p) hS)
     (AdjoinRoot.modPowEquivPiFactors W.f_ne_zero W.squarefree_f 2)
 
-/-- Membership of the class of a unit in the `2`-Selmer group of a field factor: its valuation is
-even at every prime of the ring of integers not lying above a prime in `S`. -/
+/-- Membership of the class of a unit in the $`2`-Selmer group of a field factor: its valuation is
+even at every prime of the ring of integers not lying above a prime in {lean}`S`. -/
 @[simp]
 lemma mem_selmerGroupFactor_unit_iff (p : W.f.Factors) (u : (𝕃 p)ˣ) :
     (QuotientGroup.mk u : (𝕃 p)ˣ ⧸ (powMonoidHom 2 : (𝕃 p)ˣ →* (𝕃 p)ˣ).range) ∈
@@ -190,8 +215,8 @@ lemma mem_selmerGroupFactor_unit_iff (p : W.f.Factors) (u : (𝕃 p)ˣ) :
     rw [HeightOneSpectrum.valuationOfNeZeroMod_mk_eq_one_iff,
       HeightOneSpectrum.toAdd_valuationOfNeZero_eq_log, Nat.cast_ofNat]
 
-/-- The class of `-1` lies in `A(S,2)` for every `S`: its image in each field factor is a square
-root of unity, so has valuation zero at every prime. -/
+/-- The class of $`-1` lies in $`A(S,2)` for every {lean}`S`: its image in each field factor is a
+square root of unity, so has valuation zero at every prime. -/
 lemma neg_one_mem_selmerGroupA : (QuotientGroup.mk (-1 : W.Aˣ) : W.M) ∈ W.selmerGroupA R S := by
   refine (W.mem_selmerGroupA_iff R S _).mpr fun p ↦ ?_
   rw [AdjoinRoot.modPowEquivPiFactors_mk, mem_selmerGroupFactor_unit_iff]
@@ -202,15 +227,16 @@ lemma neg_one_mem_selmerGroupA : (QuotientGroup.mk (-1 : W.Aˣ) : W.M) ∈ W.sel
   rw [(pow_eq_one_iff_left two_ne_zero).mp hu, toAdd_one]
   exact dvd_zero 2
 
-/-- The order of `A(S,2)` is the product of the orders of the Selmer groups of the field factors
-of `W.A`. -/
+/-- The order of $`A(S,2)` is the product of the orders of the Selmer groups of the field factors
+of {lean}`W.A`. -/
 theorem card_selmerGroupA [Fintype W.f.Factors] :
     Nat.card (W.selmerGroupA R S) = ∏ p : W.f.Factors, Nat.card (W.selmerGroupFactor R S p) := by
   simp only [selmerGroupA, card_selmerGroupOfEquiv, selmerGroupFactor, selmerGroupAbove_def]
 
-/-- **The unramified square classes of a field factor.** The `2`-Selmer group of the field factor
-`K[X] ⧸ (p)` relative to `S = ∅` has order `2 ^ (r + 1) · #Cl[2]`, where `r` is the rank of the
-unit group of the factor's ring of integers and `Cl` is its class group. -/
+/-- *The unramified square classes of a field factor.* The $`2`-Selmer group of the field factor
+$`K[X] / (p)` relative to $`S = \emptyset` has order $`2^{r+1} \cdot \#\operatorname{Cl}[2]`, where
+$`r` is the rank of the unit group of the factor's ring of integers and $`\operatorname{Cl}` is its
+class group. -/
 theorem card_selmerGroupFactor_empty (p : W.f.Factors)
     [Monoid.FG (W.ringOfIntegersFactor R p)ˣ] :
     Nat.card (W.selmerGroupFactor R ∅ p) =
@@ -226,10 +252,11 @@ theorem card_selmerGroupFactor_empty (p : W.f.Factors)
   rw [selmerGroupFactor, selmerGroupAbove_def, HeightOneSpectrum.primesAbove_empty]
   exact selmerGroup.card_empty_two_eq (𝕃 p) h2
 
-/-! The arithmetic input to Step 6 holds at every prime outside `S` once `a₂`, `a₄` and `a₆` are
-integral and `disc f` is a unit there. Since `disc f` can be a unit at a prime above `2`, where,
-with integral coefficients, `Δ = 16 · disc f` never is, `S` need not contain the primes above
-`2`. -/
+/-! The arithmetic input to Step 6 holds at every prime outside $`S` once {name}`a₂`, {name}`a₄` and
+{name}`a₆` are integral and $`\operatorname{disc}(f)` is a unit there. Since
+$`\operatorname{disc}(f)` can be a unit at a prime above $`2`, where, with integral coefficients,
+$`\Delta = 16 \cdot \operatorname{disc}(f)` never is, $`S` need not contain the primes above $`2`.
+-/
 
 variable {S}
   (ha₂ : ∀ v ∉ S, v.valuation K W.a₂ ≤ 1) (ha₄ : ∀ v ∉ S, v.valuation K W.a₄ ≤ 1)
@@ -238,8 +265,8 @@ variable {S}
 include ha₂ ha₄ ha₆
 
 include hd in
-/-- Generic case of the arithmetic input: `f x ≠ 0`, so the `p`-component of `μX x` is the class
-of `x - θ`. -/
+/-- Generic case of the arithmetic input: $`f x \ne 0`, so the {lean}`p`-component of
+{name}`WeierstrassCurve.Affine.μX` at $`x` is the class of $`x - \theta`. -/
 lemma mem_selmerGroupFactor_of_eval_f_ne_zero {x y : K} (h : W.Equation x y)
     (hx : W.f.eval x ≠ 0) (p : W.f.Factors) :
     (QuotientGroup.mk ((isUnit_mk_sub_X_of_eval_f_ne_zero hx).map
@@ -253,12 +280,14 @@ lemma mem_selmerGroupFactor_of_eval_f_ne_zero {x y : K} (h : W.Equation x y)
     (ha₂ _ hw) (ha₄ _ hw) (ha₆ _ hw)
     (W.valuation_deriv_root_eq_one R p (ha₂ _ hw) (ha₄ _ hw) (hd _ hw))
 
-/-- `2`-torsion case of the arithmetic input: `f x = 0`, and `f' x = 3x² + 2a₂x + a₄` is a unit at
-every prime outside `S`, as it is when `disc f` is.
+/-- $`2`-torsion case of the arithmetic input: {lean}`W.f.eval x = 0`, and
+$`f' x = 3x^2 + 2a_2x + a_4` is a unit at every prime outside {lean}`S`, as it is when
+$`\operatorname{disc}(f)` is.
 
-Projecting the corrected representative to the factor gives `x - θ + fCofactor x`, which by
-`valuation_projFactor_torsion_eq_one` is a unit at every prime `w` not lying above `S`. Its
-valuation is therefore `0`, in particular even. -/
+Projecting the corrected representative to the factor gives
+$`x - \theta + \operatorname{fCofactor}(x)`, which by {name}`valuation_projFactor_torsion_eq_one` is
+a unit at every prime $`w` not lying above {lean}`S`. Its valuation is therefore $`0`, in particular
+even. -/
 lemma mem_selmerGroupFactor_of_eval_f_eq_zero {x : K} (hx : W.f.eval x = 0)
     (hdx : ∀ v ∉ S, v.valuation K (3 * x ^ 2 + 2 * W.a₂ * x + W.a₄) = 1) (p : W.f.Factors) :
     (QuotientGroup.mk ((isUnit_mk_sub_X_add_fCofactor_of_eval_f_eq_zero hx).map
@@ -276,8 +305,9 @@ lemma mem_selmerGroupFactor_of_eval_f_eq_zero {x : K} (hx : W.f.eval x = 0)
   simpa using w.dvd_toAdd_valuationOfNeZero (n := 2) (u := u) (z := 1) (by simp [hval])
 
 include hd in
-/-- The heart of Step 6: for a point `(x, y)` of `W` and a field factor `K[X] ⧸ (p)` of `W.A`,
-the square class of the image of the `x - T` map lies in the `2`-Selmer group of that factor. -/
+/-- The heart of Step 6: for a point $`(x, y)` of {lean}`W` and a field factor $`K[X] / (p)` of
+{lean}`W.A`, the square class of the image of the $`x - T` map lies in the $`2`-Selmer group of that
+factor. -/
 lemma μX_component_mem_selmerGroupFactor {x y : K} (h : W.Equation x y) (p : W.f.Factors) :
     AdjoinRoot.modPowEquivPiFactors W.f_ne_zero W.squarefree_f 2 (W.μX x) p ∈
       W.selmerGroupFactor R S p := by
@@ -295,11 +325,12 @@ lemma μX_component_mem_selmerGroupFactor {x y : K} (h : W.Equation x y) (p : W.
 variable [DecidableEq K]
 
 include hd in
-/-- **Step 6 of the weak Mordell–Weil theorem**: the image of the descent map `μ` is contained in
-`A(S,2)` for every set `S` of primes of `R` outside which `a₂`, `a₄` and `a₆` are integral and
-`disc f` is a unit. The bad primes of `W` form such a set
-(`valuation_discr_f_eq_one_of_notMem_badPrimes`), but since `disc f`, unlike `Δ = 16 · disc f`, can
-be a unit at a prime above `2`, `S` need not contain the primes above `2`. -/
+/-- *Step 6 of the weak Mordell–Weil theorem*: the image of the descent map {name}`μ` is contained
+in $`A(S,2)` for every set {lean}`S` of primes of {lean}`R` outside which {name}`a₂`, {name}`a₄` and
+{name}`a₆` are integral and $`\operatorname{disc}(f)` is a unit. The bad primes of {lean}`W` form
+such a set ({name}`valuation_discr_f_eq_one_of_notMem_badPrimes`), but since
+$`\operatorname{disc}(f)`, unlike $`\Delta = 16 \cdot \operatorname{disc}(f)`, can be a unit at a
+prime above $`2`, {lean}`S` need not contain the primes above $`2`. -/
 theorem range_μ_le_selmerGroupA : (μ (W := W)).range ≤ W.selmerGroupA R S := by
   rintro _ ⟨P, rfl⟩
   obtain ⟨P, rfl⟩ := Multiplicative.ofAdd.surjective P

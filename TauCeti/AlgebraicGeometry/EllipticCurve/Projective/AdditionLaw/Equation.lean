@@ -9,37 +9,47 @@ public import TauCeti.AlgebraicGeometry.EllipticCurve.Projective.AdditionLaw.Bas
 import TauCeti.AlgebraicGeometry.EllipticCurve.Projective.Nonsingular
 import TauCeti.AlgebraicGeometry.EllipticCurve.Projective.Prime
 import TauCeti.AlgebraicGeometry.EllipticCurve.Universal
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The Bosma–Lenstra addition laws land on the curve over any ring
 
-Let `W'` be a Weierstrass curve in projective coordinates over a commutative ring `R`, and let `P`
-and `Q` be solutions of its homogeneous equation. This file shows that the two Bosma–Lenstra
-addition laws attached to the lines `Z = 0` and `Y = 0`, namely Mathlib's
-`WeierstrassCurve.Projective.addXYZ` and Tau Ceti's `WeierstrassCurve.Projective.dblAddXYZ`, take
-`P` and `Q` to solutions of the equation again. The curve `W'` is arbitrary, possibly singular, and
-`P` and `Q` are arbitrary solutions, not necessarily nonsingular and not necessarily with
-coordinates generating the unit ideal.
+Let $`W'` be a Weierstrass curve in projective coordinates over a commutative ring $`R`, and let
+$`P` and $`Q` be solutions of its homogeneous equation. This file shows that the two Bosma–Lenstra
+addition laws attached to the lines $`Z = 0` and $`Y = 0`, namely Mathlib's
+{name}`WeierstrassCurve.Projective.addXYZ` and Tau Ceti's
+{name}`WeierstrassCurve.Projective.dblAddXYZ`, take $`P` and $`Q` to solutions of the equation
+again. The curve $`W'` is arbitrary, possibly singular, and $`P` and $`Q` are arbitrary solutions,
+not necessarily nonsingular and not necessarily with coordinates generating the unit ideal.
 
 ## Main results
 
-* `WeierstrassCurve.Projective.Equation.addXYZ`: if `P` and `Q` satisfy the equation of `W'`, so
-  does `W'.addXYZ P Q`.
-* `WeierstrassCurve.Projective.Equation.dblAddXYZ`: if `P` and `Q` satisfy the equation of `W'`,
-  so does `W'.dblAddXYZ P Q`.
+* {forward}`WeierstrassCurve.Projective.Equation.addXYZ`: if $`P` and $`Q` satisfy the equation of
+  $`W'`, so does {name}`WeierstrassCurve.Projective.addXYZ` applied to $`W'`, $`P` and $`Q`.
+* {forward}`WeierstrassCurve.Projective.Equation.dblAddXYZ`: if $`P` and $`Q` satisfy the equation
+  of $`W'`, so does {name}`WeierstrassCurve.Projective.dblAddXYZ` applied to $`W'`, $`P` and $`Q`.
 
 ## References
 
-* W. Bosma and H. W. Lenstra, Jr., *Complete systems of two addition laws for elliptic curves*,
+* W. Bosma and H. W. Lenstra, Jr., _Complete systems of two addition laws for elliptic curves_,
   J. Number Theory 53 (1995), 229–240.
 
 ## Provenance
 
-New in Tau Ceti; no code was ported. AINTLIB (`github.com/CBirkbeck/AINTLIB`, Apache-2.0, commit
-`c3415f32a313e19ace43e05479aeaa0d56ca287a`, file
-`projects/ModularCurves/ModularCurves/EllipticCurve/AdditionLawOnCurve.lean`) has the two
-statements as `equation_addXYZ_of_isJacobsonRing` and `equation_dblAddXYZ_of_isJacobsonRing`, for
-curves with unit discriminant over reduced Jacobson rings.
+New in Tau Ceti; no code was ported. AINTLIB ([github.com/CBirkbeck/AINTLIB][AINTLIB], Apache-2.0,
+commit [c3415f32a313e19ace43e05479aeaa0d56ca287a][AINTLIB-c3415f3], file
+[projects/ModularCurves/ModularCurves/EllipticCurve/AdditionLawOnCurve.lean][AdditionLawOnCurve])
+has the two statements as the source's Jacobson-ring lemma for
+{name}`WeierstrassCurve.Projective.addXYZ` and
+[equation\_dblAddXYZ\_of\_isJacobsonRing][AdditionLawOnCurve-174], for curves with unit discriminant
+over reduced Jacobson rings.
+
+[AINTLIB]: https://github.com/CBirkbeck/AINTLIB
+[AINTLIB-c3415f3]: https://github.com/CBirkbeck/AINTLIB/tree/c3415f32a313e19ace43e05479aeaa0d56ca287a
+[AdditionLawOnCurve]: https://github.com/CBirkbeck/AINTLIB/blob/c3415f32a313e19ace43e05479aeaa0d56ca287a/projects/ModularCurves/ModularCurves/EllipticCurve/AdditionLawOnCurve.lean
+[AdditionLawOnCurve-174]: https://github.com/CBirkbeck/AINTLIB/blob/c3415f32a313e19ace43e05479aeaa0d56ca287a/projects/ModularCurves/ModularCurves/EllipticCurve/AdditionLawOnCurve.lean#L174
 -/
 
 public section
@@ -123,9 +133,10 @@ private theorem exists_specialization {W' : Projective R} {P Q : Fin 3 → R} (h
 
 variable {W' : Projective R} {P Q : Fin 3 → R}
 
-/-- Mathlib's addition law `addXYZ`, attached to the line `Z = 0`, takes two solutions of the
+/-- Mathlib's addition law {name}`addXYZ`, attached to the line $`Z = 0`, takes two solutions of the
 projective Weierstrass equation to a solution of the equation. This holds for every Weierstrass
-curve over every commutative ring, singular or not, and for all solutions `P` and `Q`. -/
+curve over every commutative ring, singular or not, and for all solutions {lean}`P` and {lean}`Q`.
+-/
 theorem Equation.addXYZ (hP : W'.Equation P) (hQ : W'.Equation Q) :
     W'.Equation (W'.addXYZ P Q) := by
   obtain ⟨f, rfl, rfl, rfl⟩ := exists_specialization hP hQ
@@ -133,9 +144,10 @@ theorem Equation.addXYZ (hP : W'.Equation P) (hQ : W'.Equation Q) :
   rw [map_addXYZ, map_equation _ (IsFractionRing.injective _ _)] at h
   simpa using h.map f
 
-/-- The addition law `dblAddXYZ`, attached to the line `Y = 0`, takes two solutions of the
+/-- The addition law {name}`dblAddXYZ`, attached to the line $`Y = 0`, takes two solutions of the
 projective Weierstrass equation to a solution of the equation. This holds for every Weierstrass
-curve over every commutative ring, singular or not, and for all solutions `P` and `Q`. -/
+curve over every commutative ring, singular or not, and for all solutions {lean}`P` and {lean}`Q`.
+-/
 theorem Equation.dblAddXYZ (hP : W'.Equation P) (hQ : W'.Equation Q) :
     W'.Equation (W'.dblAddXYZ P Q) := by
   obtain ⟨f, rfl, rfl, rfl⟩ := exists_specialization hP hQ

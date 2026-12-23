@@ -8,29 +8,37 @@ module
 public import TauCeti.AlgebraicGeometry.EllipticCurve.Scheme.Geom.CyclicSubgroup.Basic
 import TauCeti.AlgebraicGeometry.Descent.Fppf
 import TauCeti.AlgebraicGeometry.EllipticCurve.Scheme.Geom.BaseChange.ClosedSubgroup.Descent
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Descent of cyclic subgroups of an elliptic curve
 
-Cyclic subgroups of an elliptic curve (`EllipticCurveGeom.IsCyclicSubgroup`) are stable under
-arbitrary base change (`EllipticCurveGeom.IsCyclicSubgroup.comap`). Conversely, being a cyclic
-subgroup of order `N` descends along surjective fppf base changes
-(`EllipticCurveGeom.isCyclicSubgroup_comap_iff`). Finiteness, flatness and finite presentation
-descend by fppf descent of finite locally free morphisms
-(`AlgebraicGeometry.descendsAlong_isFinite_inf_flat_inf_locallyOfFinitePresentation`). Being a
+Cyclic subgroups of an elliptic curve
+({name (full := TauCeti.AlgebraicGeometry.EllipticCurveGeom.IsCyclicSubgroup)}`EllipticCurveGeom.IsCyclicSubgroup`)
+are stable under arbitrary base change
+({name (full := TauCeti.AlgebraicGeometry.EllipticCurveGeom.IsCyclicSubgroup.comap)}`EllipticCurveGeom.IsCyclicSubgroup.comap`).
+Conversely, being a cyclic subgroup of order $`N` descends along surjective fppf base changes
+({forward (full := TauCeti.AlgebraicGeometry.EllipticCurveGeom.isCyclicSubgroup_comap_iff)}`EllipticCurveGeom.isCyclicSubgroup_comap_iff`).
+Finiteness, flatness and finite presentation descend by fppf descent of finite locally free
+morphisms
+({name}`AlgebraicGeometry.descendsAlong_isFinite_inf_flat_inf_locallyOfFinitePresentation`). Being a
 subgroup scheme is reflected by flat surjective base change, with no finiteness hypothesis on the
-subscheme (`EllipticCurveGeom.exists_grpObj_isMonHom_comap_iff_of_flat_of_surjective`). A
-generating fppf covering of the new base composes with the base change to a generating fppf
+subscheme
+({name (full := TauCeti.AlgebraicGeometry.EllipticCurveGeom.exists_grpObj_isMonHom_comap_iff_of_flat_of_surjective)}`EllipticCurveGeom.exists_grpObj_isMonHom_comap_iff_of_flat_of_surjective`).
+A generating fppf covering of the new base composes with the base change to a generating fppf
 covering of the old one.
 
 ## Main results
 
-* `TauCeti.AlgebraicGeometry.EllipticCurveGeom.isCyclicSubgroup_comap_iff`: cyclic subgroups
-  descend along surjective fppf base changes.
+* {forward}`TauCeti.AlgebraicGeometry.EllipticCurveGeom.isCyclicSubgroup_comap_iff`: cyclic
+  subgroups descend along surjective fppf base changes.
 
 ## References
 
-* N. M. Katz and B. Mazur, *Arithmetic Moduli of Elliptic Curves*, §3.4 (`[Γ₀(N)]`-structures).
+* N. M. Katz and B. Mazur, _Arithmetic Moduli of Elliptic Curves_, §3.4
+  ($`[\Gamma_0(N)]`-structures).
 -/
 
 public section
@@ -48,12 +56,12 @@ variable {S S' : Scheme.{u}} {E : EllipticCurveGeom S} {E' : EllipticCurveGeom S
   (h0 : E'.zero ≫ g = f ≫ E.zero)
 
 include hg h0 in
-/-- **Cyclic subgroups descend along surjective fppf morphisms** (Katz–Mazur, §3.4). Let
-`g : E' ⟶ E` be a morphism of elliptic curves lying over a surjective, flat morphism
-`f : S' ⟶ S` locally of finite presentation, forming a pullback square with the structure
-morphisms and carrying the zero section of `E'` to that of `E`. Then the ideal sheaf `I` cuts out a
-cyclic subgroup of `E` of order `N` exactly when its inverse image along `g` cuts out a cyclic
-subgroup of `E'` of order `N`. -/
+/-- *Cyclic subgroups descend along surjective fppf morphisms* (Katz–Mazur, §3.4). Let
+$`g : E' \longrightarrow E` be a morphism of elliptic curves lying over a surjective, flat morphism
+$`f : S' \longrightarrow S` locally of finite presentation, forming a pullback square with the
+structure morphisms and carrying the zero section of {lean}`E'` to that of {lean}`E`. Then the ideal
+sheaf {lean}`I` cuts out a cyclic subgroup of {lean}`E` of order {lean}`N` exactly when its inverse
+image along {lean}`g` cuts out a cyclic subgroup of {lean}`E'` of order {lean}`N`. -/
 theorem isCyclicSubgroup_comap_iff [Surjective f] [Flat f]
     [LocallyOfFinitePresentation f] {I : E.carrier.IdealSheafData} {N : ℕ} :
     E'.IsCyclicSubgroup (I.comap g) N ↔ E.IsCyclicSubgroup I N := by

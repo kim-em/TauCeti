@@ -12,59 +12,64 @@ import Mathlib.RingTheory.Adjoin.Polynomial.Transcendental
 import Mathlib.RingTheory.Valuation.IsTrivialOn
 import TauCeti.FieldTheory.FunctionField.AffineModel.IntegralClosure
 import TauCeti.RingTheory.Valuation.PowSubPow
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The Weierstrass equation of Vélu's coordinates
 
-For a finite subgroup `Φ` of rational points of an elliptic curve `W` over `F`, Vélu's functions
-`X = veluX W Φ` and `Y = veluY W Φ` generate the field fixed by the translations in `Φ`. This file
-shows that they satisfy the affine equation of a Weierstrass curve over `F`,
+For a finite subgroup $`\Phi` of rational points of an elliptic curve $`W` over $`F`, Vélu's
+functions $`X = \operatorname{veluX}(W, \Phi)` and $`Y = \operatorname{veluY}(W, \Phi)` generate the
+field fixed by the translations in $`\Phi`. This file shows that they satisfy the affine equation of
+a Weierstrass curve over $`F`,
 
-`Y² + A₁XY + A₃Y = X³ + A₂X² + A₄X + A₆`,
+$`Y^2 + A_1 X Y + A_3 Y = X^3 + A_2 X^2 + A_4 X + A_6`,
 
-and that exactly one Weierstrass curve over `F` has this property. This curve `veluCurve W Φ` is
-the quotient curve `W / Φ`: its function field, embedded in `F(W)` by sending its generic point to
-`(X, Y)`, is the translation fixed field. This works in every characteristic, including when the
-characteristic divides `#Φ`.
+and that exactly one Weierstrass curve over $`F` has this property. This curve
+$`\operatorname{veluCurve}(W, \Phi)` is the quotient curve $`W / \Phi`: its function field, embedded
+in $`F(W)` by sending its generic point to $`(X, Y)`, is the translation fixed field. This works in
+every characteristic, including when the characteristic divides $`\#\Phi`.
 
-The coefficients `A₁` and `A₂` agree with those of `W`. This follows by comparing the terms
-of pole orders five and four, using that `X - x` and `Y - y` vanish at infinity.
-The isogeny `W → veluCurve W Φ` and nonsingularity of `veluCurve W Φ` are in
-`Isogeny/Velu/Isogeny.lean`.
+The coefficients $`A_1` and $`A_2` agree with those of $`W`. This follows by comparing the terms of
+pole orders five and four, using that $`X - x` and $`Y - y` vanish at infinity. The isogeny
+$`W \to \operatorname{veluCurve}(W, \Phi)` and nonsingularity of
+$`\operatorname{veluCurve}(W, \Phi)` are in
+{module -checked}`TauCeti.AlgebraicGeometry.EllipticCurve.Isogeny.Velu.Isogeny`.
 
 ## Main definitions
 
-* `WeierstrassCurve.Affine.veluCurve`: the Weierstrass curve over `F` whose equation Vélu's
-  coordinates satisfy.
+* {forward}`WeierstrassCurve.Affine.veluCurve`: the Weierstrass curve over $`F` whose equation
+  Vélu's coordinates satisfy.
 
 ## Main results
 
-* `WeierstrassCurve.Affine.equation_veluX_veluY`: Vélu's coordinates satisfy the equation of
-  `veluCurve W Φ`.
-* `WeierstrassCurve.Affine.veluCurve_a₁` and `WeierstrassCurve.Affine.veluCurve_a₂`: the first
-  two coefficients are unchanged.
-* `WeierstrassCurve.Affine.eq_veluCurve_of_equation` and
-  `WeierstrassCurve.Affine.equation_veluX_veluY_iff`: no other Weierstrass curve over `F` has
-  this property.
-* `WeierstrassCurve.Affine.fieldRange_functionFieldLift_veluCurve`: the function field of
-  `veluCurve W Φ` is the translation fixed field.
+* {forward}`WeierstrassCurve.Affine.equation_veluX_veluY`: Vélu's coordinates satisfy the equation
+  of $`\operatorname{veluCurve}(W, \Phi)`.
+* {forward}`WeierstrassCurve.Affine.veluCurve_a₁` and
+  {forward}`WeierstrassCurve.Affine.veluCurve_a₂`: the first two coefficients are unchanged.
+* {forward}`WeierstrassCurve.Affine.eq_veluCurve_of_equation` and
+  {forward}`WeierstrassCurve.Affine.equation_veluX_veluY_iff`: no other Weierstrass curve over $`F`
+  has this property.
+* {forward}`WeierstrassCurve.Affine.fieldRange_functionFieldLift_veluCurve`: the function field of
+  $`\operatorname{veluCurve}(W, \Phi)` is the translation fixed field.
 
 ## Implementation notes
 
-No expansion of the translated coordinates at infinity is needed. The functions `X` and `Y` have
-poles only in the orbit of infinity under `Φ`, so `Y` is integral over `F[X]`, and since the fixed
-field has degree two over `F(X)` its minimal polynomial is `T² + p(X) T + q(X)` with
-`p, q ∈ F[X]`. At infinity `X` and `Y` have poles of orders two and three, so `p(X) Y` has a pole
-of odd order and `q(X)` one of even order; comparing with the pole of order six of `Y²` gives
-`deg q = 3` and `deg p ≤ 1`. Since `X - x` and `Y - y` are regular at infinity, `Y² - X³` has a
-pole of order less than six, which forces the leading coefficient of `q` to be `-1`. Uniqueness
-holds because `1, X, Y, X², XY` have distinct pole orders at infinity.
+No expansion of the translated coordinates at infinity is needed. The functions $`X` and $`Y` have
+poles only in the orbit of infinity under $`\Phi`, so $`Y` is integral over $`F[X]`, and since the
+fixed field has degree two over $`F(X)` its minimal polynomial is $`T^2 + p(X) T + q(X)` with
+$`p, q \in F[X]`. At infinity $`X` and $`Y` have poles of orders two and three, so $`p(X) Y` has a
+pole of odd order and $`q(X)` one of even order; comparing with the pole of order six of $`Y^2`
+gives $`\deg q = 3` and $`\deg p \le 1`. Since $`X - x` and $`Y - y` are regular at infinity,
+$`Y^2 - X^3` has a pole of order less than six, which forces the leading coefficient of $`q` to be
+$`-1`. Uniqueness holds because $`1, X, Y, X^2, XY` have distinct pole orders at infinity.
 
 ## References
 
-* J. Vélu, *Isogénies entre courbes elliptiques*, C. R. Acad. Sci. Paris Sér. A 273 (1971),
+* J. Vélu, _Isogénies entre courbes elliptiques_, C. R. Acad. Sci. Paris Sér. A 273 (1971),
   238–241.
-* S. Galbraith, *Mathematics of Public Key Cryptography*, §25.1.
+* S. Galbraith, _Mathematics of Public Key Cryptography_, §25.1.
 -/
 
 public section
@@ -80,8 +85,8 @@ variable {F : Type*} [Field F] [DecidableEq F] (W : Affine F) [W.IsElliptic]
 
 attribute [local instance] Fintype.ofFinite
 
-/-- Vélu's `y`-coordinate is integral over the polynomial ring in Vélu's `x`-coordinate: its
-poles lie among those of `x`. -/
+/-- Vélu's $`y`-coordinate is integral over the polynomial ring in Vélu's $`x`-coordinate: its
+poles lie among those of $`x`. -/
 private theorem isIntegral_veluY :
     IsIntegral (Algebra.adjoin F {veluX W Φ}) (veluY W Φ) := by
   rw [← mem_integralClosure_iff, mem_integralClosure_adjoin_iff W.isFunctionField]
@@ -91,8 +96,8 @@ private theorem isIntegral_veluY :
   have := (one_lt_valuation_veluX_iff W Φ P).mpr ⟨Q, hQ⟩
   exact (hP.trans_lt this).false
 
-/-- **The quadratic relation**: Vélu's `y`-coordinate satisfies `Y² + p(X) Y + q(X) = 0` for
-polynomials `p` and `q` over `F`. -/
+/-- *The quadratic relation*: Vélu's $`y`-coordinate satisfies $`Y^2 + p(X) Y + q(X) = 0` for
+polynomials $`p` and $`q` over {lean}`F`. -/
 private theorem exists_sq_add_mul_add_eq_zero :
     ∃ p q : F[X], veluY W Φ ^ 2 + Polynomial.aeval (veluX W Φ) p * veluY W Φ +
       Polynomial.aeval (veluX W Φ) q = 0 := by
@@ -135,7 +140,7 @@ private theorem exists_sq_add_mul_add_eq_zero :
   rw [hp, hq]
   simpa [Algebra.smul_def, add_comm, add_left_comm, add_assoc] using h
 
-/-- The value at infinity of a nonzero polynomial in Vélu's `x`-coordinate: a pole of order
+/-- The value at infinity of a nonzero polynomial in Vélu's $`x`-coordinate: a pole of order
 twice its degree. -/
 private theorem infinityPlace_aeval_veluX {p : F[X]} (hp : p ≠ 0) :
     W.infinityPlace (Polynomial.aeval (veluX W Φ) p) = WithZero.exp (2 * p.natDegree : ℤ) := by
@@ -145,7 +150,7 @@ private theorem infinityPlace_aeval_veluX {p : F[X]} (hp : p ≠ 0) :
   rw [infinityPlace_veluX, ← WithZero.exp_zero, WithZero.exp_lt_exp]
   norm_num
 
-/-- For `q ≠ 0` the summands of `p(X) Y + q(X)` have different values at infinity, their pole
+/-- For $`q \ne 0` the summands of $`p(X) Y + q(X)` have different values at infinity, their pole
 orders having different parities. -/
 private theorem infinityPlace_aeval_mul_add {p q : F[X]} (hq : q ≠ 0) :
     W.infinityPlace (Polynomial.aeval (veluX W Φ) p * veluY W Φ +
@@ -161,7 +166,7 @@ private theorem infinityPlace_aeval_mul_add {p q : F[X]} (hq : q ≠ 0) :
       Ne, WithZero.exp_inj]
     omega
 
-/-- Replacing the original coordinates by Vélu's coordinates changes `y² - x³` by a
+/-- Replacing the original coordinates by Vélu's coordinates changes $`y^2 - x^3` by a
 function with pole order strictly below four at infinity. -/
 private theorem infinityPlace_veluY_sq_sub_veluX_pow_three_sub_lt :
     W.infinityPlace ((veluY W Φ ^ 2 - veluX W Φ ^ 3) -
@@ -182,7 +187,7 @@ private theorem infinityPlace_veluY_sq_sub_veluX_pow_three_sub_lt :
     rw [hpow]
     exact mul_lt_of_lt_one_left WithZero.exp_pos (infinityPlace_veluX_sub_genericX_lt_one W Φ)
 
-/-- `Y² - X³` has a pole of order at most five at infinity, since replacing the original
+/-- $`Y^2 - X^3` has a pole of order at most five at infinity, since replacing the original
 coordinates does not affect terms of pole order four or greater. -/
 private theorem infinityPlace_veluY_sq_sub_veluX_pow_three_le :
     W.infinityPlace (veluY W Φ ^ 2 - veluX W Φ ^ 3) ≤ WithZero.exp 5 := by
@@ -215,8 +220,8 @@ variable {W Φ} {p q : F[X]}
     Polynomial.aeval (veluX W Φ) q = 0)
 include h
 
-/-- In the quadratic relation `Y² + p(X) Y + q(X) = 0`, the polynomial `q` is nonzero: otherwise
-`Y = -p(X)` would have a pole of even order at infinity. -/
+/-- In the quadratic relation $`Y^2 + p(X) Y + q(X) = 0`, the polynomial {lean}`q` is nonzero:
+otherwise $`Y = -p(X)` would have a pole of even order at infinity. -/
 private theorem ne_zero_of_sq_add_mul_add_eq_zero : q ≠ 0 := by
   set X := veluX W Φ
   set Y := veluY W Φ
@@ -233,8 +238,8 @@ private theorem ne_zero_of_sq_add_mul_add_eq_zero : q ≠ 0 := by
     rw [infinityPlace_veluY, infinityPlace_aeval_veluX W Φ hp, WithZero.exp_inj] at hv
     omega
 
-/-- In the quadratic relation `Y² + p(X) Y + q(X) = 0`, comparing poles at infinity with the pole
-of order six of `Y²` gives `deg q = 3` and a pole of order at most five for `p(X) Y`. -/
+/-- In the quadratic relation $`Y^2 + p(X) Y + q(X) = 0`, comparing poles at infinity with the pole
+of order six of $`Y^2` gives $`\deg q = 3` and a pole of order at most five for $`p(X) Y`. -/
 private theorem natDegree_eq_three_and_infinityPlace_le_of_sq_add_mul_add_eq_zero :
     q.natDegree = 3 ∧
       W.infinityPlace (Polynomial.aeval (veluX W Φ) p * veluY W Φ) ≤ WithZero.exp 5 := by
@@ -267,8 +272,8 @@ private theorem natDegree_eq_three_and_infinityPlace_le_of_sq_add_mul_add_eq_zer
         ← WithZero.exp_add, WithZero.exp_le_exp] at hle ⊢
       omega
 
-/-- In the quadratic relation `Y² + p(X) Y + q(X) = 0`, the polynomial `p` has degree at most
-one. -/
+/-- In the quadratic relation $`Y^2 + p(X) Y + q(X) = 0`, the polynomial {lean}`p` has degree at
+most one. -/
 private theorem natDegree_le_one_of_sq_add_mul_add_eq_zero : p.natDegree ≤ 1 := by
   have hle := (natDegree_eq_three_and_infinityPlace_le_of_sq_add_mul_add_eq_zero h).2
   rcases eq_or_ne p 0 with rfl | hp
@@ -277,8 +282,8 @@ private theorem natDegree_le_one_of_sq_add_mul_add_eq_zero : p.natDegree ≤ 1 :
       WithZero.exp_le_exp] at hle
     omega
 
-/-- In the quadratic relation `Y² + p(X) Y + q(X) = 0`, the leading coefficient of `q` is `-1`:
-otherwise `Y² - X³` would have a pole of order six at infinity. -/
+/-- In the quadratic relation $`Y^2 + p(X) Y + q(X) = 0`, the leading coefficient of {lean}`q` is
+$`-1`: otherwise $`Y^2 - X^3` would have a pole of order six at infinity. -/
 private theorem coeff_three_eq_neg_one_of_sq_add_mul_add_eq_zero : q.coeff 3 = -1 := by
   set X := veluX W Φ
   set Y := veluY W Φ
@@ -304,9 +309,9 @@ private theorem coeff_three_eq_neg_one_of_sq_add_mul_add_eq_zero : q.coeff 3 = -
 
 end Relation
 
-/-- **Vélu's coordinates satisfy a Weierstrass equation** over `F`: the quadratic relation
-`Y² + p(X) Y + q(X) = 0`, with `deg p ≤ 1` and `q` of degree three with leading coefficient `-1`,
-is such an equation. -/
+/-- *Vélu's coordinates satisfy a Weierstrass equation* over {lean}`F`: the quadratic relation
+$`Y^2 + p(X) Y + q(X) = 0`, with $`\deg p \le 1` and $`q` of degree three with leading coefficient
+$`-1`, is such an equation. -/
 private theorem exists_equation_veluX_veluY :
     ∃ W' : WeierstrassCurve F,
       (W'.baseChange W.FunctionField).toAffine.Equation (veluX W Φ) (veluY W Φ) := by
@@ -325,14 +330,15 @@ private theorem exists_equation_veluX_veluY :
   rw [hp, hq] at h
   linear_combination h
 
-/-- **The quotient curve `W / Φ`**: the Weierstrass curve over `F` whose affine equation is
-satisfied by Vélu's coordinates `veluX W Φ` and `veluY W Φ`. No other Weierstrass curve over `F`
-has this property (`WeierstrassCurve.Affine.eq_veluCurve_of_equation`). -/
+/-- *The quotient curve $`W / \Phi`*: the Weierstrass curve over {lean}`F` whose affine equation is
+satisfied by Vélu's coordinates {lean}`veluX W Φ` and {lean}`veluY W Φ`. No other Weierstrass curve
+over {lean}`F` has this property ({forward}`WeierstrassCurve.Affine.eq_veluCurve_of_equation`). -/
 noncomputable def _root_.WeierstrassCurve.Affine.veluCurve : WeierstrassCurve F :=
   (exists_equation_veluX_veluY W Φ).choose
 
-/-- **Vélu's coordinates satisfy the Weierstrass equation of the quotient curve**:
-`Y² + A₁XY + A₃Y = X³ + A₂X² + A₄X + A₆`, with the coefficients `Aᵢ` of `veluCurve W Φ`. -/
+/-- *Vélu's coordinates satisfy the Weierstrass equation of the quotient curve*:
+$`Y^2 + A_1 X Y + A_3 Y = X^3 + A_2 X^2 + A_4 X + A_6`, with the coefficients $`A_i` of
+{lean}`veluCurve W Φ`. -/
 theorem _root_.WeierstrassCurve.Affine.equation_veluX_veluY :
     ((veluCurve W Φ).baseChange W.FunctionField).toAffine.Equation (veluX W Φ) (veluY W Φ) :=
   (exists_equation_veluX_veluY W Φ).choose_spec
@@ -384,7 +390,7 @@ private theorem infinityPlace_veluCurve_coeff_difference_lt :
   · exact (hc _ _).trans_lt (by simp [v, x])
   · exact (Valuation.IsTrivialOn.valuation_algebraMap_le_one _ _).trans_lt (by simp)
 
-/-- Vélu's quotient equation preserves the coefficient `a₁` (Vélu, 1971). -/
+/-- Vélu's quotient equation preserves the coefficient {name}`a₁` (Vélu, 1971). -/
 @[simp]
 theorem _root_.WeierstrassCurve.Affine.veluCurve_a₁ : (veluCurve W Φ).a₁ = W.a₁ := by
   by_contra hne
@@ -405,7 +411,7 @@ theorem _root_.WeierstrassCurve.Affine.veluCurve_a₁ : (veluCurve W Φ).a₁ = 
     WithZero.exp_lt_exp.mpr (by decide))), h₁, WithZero.exp_lt_exp] at h
   omega
 
-/-- Vélu's quotient equation preserves the coefficient `a₂` (Vélu, 1971). -/
+/-- Vélu's quotient equation preserves the coefficient {name}`a₂` (Vélu, 1971). -/
 @[simp]
 theorem _root_.WeierstrassCurve.Affine.veluCurve_a₂ : (veluCurve W Φ).a₂ = W.a₂ := by
   by_contra hne
@@ -416,8 +422,8 @@ theorem _root_.WeierstrassCurve.Affine.veluCurve_a₂ : (veluCurve W Φ).a₂ = 
   norm_num only [one_mul, map_pow, infinityPlace_veluX, ← WithZero.exp_nsmul,
     WithZero.exp_lt_exp, nsmul_eq_mul] at h
 
-/-- **The quotient curve is unique**: a Weierstrass curve over `F` whose affine equation is
-satisfied by Vélu's coordinates is `veluCurve W Φ`. -/
+/-- *The quotient curve is unique*: a Weierstrass curve over {lean}`F` whose affine equation is
+satisfied by Vélu's coordinates is {lean}`veluCurve W Φ`. -/
 theorem _root_.WeierstrassCurve.Affine.eq_veluCurve_of_equation {W' : WeierstrassCurve F}
     (h : (W'.baseChange W.FunctionField).toAffine.Equation (veluX W Φ) (veluY W Φ)) :
     W' = veluCurve W Φ := by
@@ -451,17 +457,17 @@ theorem _root_.WeierstrassCurve.Affine.eq_veluCurve_of_equation {W' : Weierstras
   simp only [Matrix.cons_val, sub_eq_zero] at h0 h1 h2 h3 h4
   exact WeierstrassCurve.ext h4 h3.symm h2 h1.symm h0.symm
 
-/-- Vélu's coordinates satisfy the affine equation of a Weierstrass curve over `F` exactly when it
-is the quotient curve `veluCurve W Φ`. -/
+/-- Vélu's coordinates satisfy the affine equation of a Weierstrass curve over {lean}`F` exactly
+when it is the quotient curve {lean}`veluCurve W Φ`. -/
 @[simp]
 theorem _root_.WeierstrassCurve.Affine.equation_veluX_veluY_iff {W' : WeierstrassCurve F} :
     (W'.baseChange W.FunctionField).toAffine.Equation (veluX W Φ) (veluY W Φ) ↔
       W' = veluCurve W Φ :=
   ⟨eq_veluCurve_of_equation W Φ, fun h ↦ h ▸ equation_veluX_veluY W Φ⟩
 
-/-- **The function field of the quotient curve is the translation fixed field**: the embedding
-of `F(W / Φ)` into `F(W)` sending the generic point to Vélu's coordinates has image the field
-fixed by the translations in `Φ`. -/
+/-- *The function field of the quotient curve is the translation fixed field*: the embedding
+of $`F(W / \Phi)` into $`F(W)` sending the generic point to Vélu's coordinates has image the field
+fixed by the translations in {lean}`Φ`. -/
 theorem _root_.WeierstrassCurve.Affine.fieldRange_functionFieldLift_veluCurve :
     (functionFieldLift (equation_veluX_veluY W Φ) (transcendental_veluX W Φ)).fieldRange =
       translationFixedField W Φ := by

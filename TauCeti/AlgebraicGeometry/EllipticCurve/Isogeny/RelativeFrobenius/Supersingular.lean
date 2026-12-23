@@ -18,65 +18,72 @@ import TauCeti.AlgebraicGeometry.EllipticCurve.Isogeny.MulByInt.BaseChange
 import TauCeti.AlgebraicGeometry.EllipticCurve.Isogeny.RelativeFrobenius.Naturality
 -- Proof-only: embeddings agreeing on `[p]^* F(W)` differ by `p`-torsion at the generic point.
 import TauCeti.AlgebraicGeometry.EllipticCurve.Isogeny.MulByInt.KernelCard
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Supersingularity and the Verschiebung
 
-Let `W` be an elliptic curve over a field `K` of exponential characteristic `p`. This file proves
-that `W` is supersingular — it has no nonzero geometric point of order `p` — exactly when
-multiplication by `p` is purely inseparable (has separable degree `1`), and exactly when the
-Verschiebung `V : W⁽ᵖ⁾ → W` is purely inseparable (Silverman V.3.1). The definition of
-supersingularity reads the `p`-torsion over an algebraic closure; the criterion reads only the
-function fields over `K`, so it makes no choice of closure and holds verbatim over imperfect and
+Let $`W` be an elliptic curve over a field $`K` of exponential characteristic $`p`. This file proves
+that $`W` is supersingular — it has no nonzero geometric point of order $`p` — exactly when
+multiplication by $`p` is purely inseparable (has separable degree $`1`), and exactly when the
+Verschiebung $`V : W^{(p)} \to W` is purely inseparable (Silverman V.3.1). The definition of
+supersingularity reads the $`p`-torsion over an algebraic closure; the criterion reads only the
+function fields over $`K`, so it makes no choice of closure and holds verbatim over imperfect and
 transcendental base fields.
 
-Both implications go through the separable degree of `[p]`.
+Both implications go through the separable degree of $`[p]`.
 
-* If the geometric `p`-torsion is trivial, `[p]` is purely inseparable. Two `K`-embeddings of
-  `K(W)` into an algebraic closure `Ω` of `K(W)` that agree on `[p]^* K(W)` move the generic point
-  by a `p`-torsion point of `W(Ω)` (`TauCeti.Isogeny.zsmul_map_sub_map_genericPoint_eq_zero`).
-  That point is zero, and an embedding is determined by the image of the generic point, so there
-  is only one embedding: the separable degree of `[p]` is `1`.
-* If `V` is purely inseparable, the geometric `p`-torsion is trivial. Base change along
-  `K → Kᵃˡᵍ` carries `V ∘ F_{W/K} = [p]` to a factorisation of `[p]` of `W` over `Kᵃˡᵍ`. The base
-  change of relative Frobenius is purely inseparable of degree `p`, so that of `V` has degree `p`
-  as well; it is not separable, since separability is invariant under base change, so it is
-  purely inseparable. Hence `[p]` over `Kᵃˡᵍ` has separable degree `1`, so it has no kernel, and
-  its kernel is the geometric `p`-torsion.
+* If the geometric $`p`-torsion is trivial, $`[p]` is purely inseparable. Two $`K`-embeddings of
+  $`K(W)` into an algebraic closure $`\Omega` of $`K(W)` that agree on $`[p]^* K(W)` move the
+  generic point by a $`p`-torsion point of $`W(\Omega)`
+  ({name}`TauCeti.Isogeny.zsmul_map_sub_map_genericPoint_eq_zero`). That point is zero, and an
+  embedding is determined by the image of the generic point, so there is only one embedding: the
+  separable degree of $`[p]` is $`1`.
+* If $`V` is purely inseparable, the geometric $`p`-torsion is trivial. Base change along
+  $`K \to K^{alg}` carries $`V \circ F_{W/K} = [p]` to a factorisation of $`[p]` of $`W` over
+  $`K^{alg}`. The base change of relative Frobenius is purely inseparable of degree $`p`, so that of
+  $`V` has degree $`p` as well; it is not separable, since separability is invariant under base
+  change, so it is purely inseparable. Hence $`[p]` over $`K^{alg}` has separable degree $`1`, so it
+  has no kernel, and its kernel is the geometric $`p`-torsion.
 
-Since `[p] = V ∘ F_{W/K}` with `F_{W/K}` purely inseparable, `[p]` and `V` have the same
+Since $`[p] = V \circ F_{W/K}` with $`F_{W/K}` purely inseparable, $`[p]` and $`V` have the same
 separable degree, which connects the two.
 
-The same comparison bounds the `p`-torsion of `W` over `K` itself: the kernel of `[p]` has at most
-as many points as its separable degree, which is at most `deg V = p`. So `E[p]` is either zero or
-cyclic of order `p`, and it is the latter over an algebraically closed field exactly when `W` is
-ordinary. More generally, when `p` divides `n ≠ 0`, the `n`-torsion of `W` over `K` has fewer than
-`n²` points, although `[n]` has degree `n²`. Over a separably closed field a finite étale
-`n`-torsion scheme of rank `n²` would have `n²` points, so this bound shows that the `n`-torsion
-is not étale where the characteristic divides `n`.
+The same comparison bounds the $`p`-torsion of $`W` over $`K` itself: the kernel of $`[p]` has at
+most as many points as its separable degree, which is at most $`\deg V = p`. So $`E[p]` is either
+zero or cyclic of order $`p`, and it is the latter over an algebraically closed field exactly when
+$`W` is ordinary. More generally, when $`p` divides $`n \ne 0`, the $`n`-torsion of $`W` over $`K`
+has fewer than $`n^2` points, although $`[n]` has degree $`n^2`. Over a separably closed field a
+finite étale $`n`-torsion scheme of rank $`n^2` would have $`n^2` points, so this bound shows that
+the $`n`-torsion is not étale where the characteristic divides $`n`.
 
 ## Main results
 
-* `WeierstrassCurve.isSupersingular_iff_separableDegree_mulByIntIsogenyOfNeZero_eq_one` and
-  `WeierstrassCurve.isSupersingular_iff_separableDegree_mulByIntIsogenyOfNeZero_pow_eq_one`: `W`
-  is supersingular exactly when `[p]`, or any `[p ^ k]` with `k ≠ 0`, has separable degree `1`.
-* `WeierstrassCurve.isSupersingular_iff_isPurelyInseparable_verschiebungIsogeny`: `W` is
+* {forward}`WeierstrassCurve.isSupersingular_iff_separableDegree_mulByIntIsogenyOfNeZero_eq_one` and
+  {forward}`WeierstrassCurve.isSupersingular_iff_separableDegree_mulByIntIsogenyOfNeZero_pow_eq_one`:
+  $`W` is supersingular exactly when $`[p]`, or any $`[p^k]` with $`k \ne 0`, has separable degree
+  $`1`.
+* {forward}`WeierstrassCurve.isSupersingular_iff_isPurelyInseparable_verschiebungIsogeny`: $`W` is
   supersingular exactly when its Verschiebung is purely inseparable.
-* `WeierstrassCurve.isOrdinary_iff_isSeparable_verschiebungIsogeny`: in characteristic `p > 0`,
-  `W` is ordinary exactly when its Verschiebung is separable.
-* `WeierstrassCurve.isOrdinary_iff_separableDegree_mulByIntIsogenyOfNeZero_eq` and
-  `WeierstrassCurve.isOrdinary_iff_separableDegree_mulByIntIsogenyOfNeZero_pow_eq`: in
-  characteristic `p > 0`, `W` is ordinary exactly when `[p ^ k]` has separable degree `p ^ k`, for
-  `k = 1` or any `k ≠ 0`.
-* `WeierstrassCurve.natCard_torsionBy_le` and `WeierstrassCurve.torsionBy_eq_zmultiples`: `W` has
-  at most `p` points of order dividing `p`, so a nonzero one generates them all.
-* `WeierstrassCurve.natCard_torsionBy_lt`: in characteristic `p > 0`, when `p ∣ n ≠ 0`, `W` has
-  fewer than `n²` points of order dividing `n`, which detects the failure of the `n`-torsion to be
-  étale.
+* {forward}`WeierstrassCurve.isOrdinary_iff_isSeparable_verschiebungIsogeny`: in characteristic
+  $`p > 0`, $`W` is ordinary exactly when its Verschiebung is separable.
+* {forward}`WeierstrassCurve.isOrdinary_iff_separableDegree_mulByIntIsogenyOfNeZero_eq` and
+  {forward}`WeierstrassCurve.isOrdinary_iff_separableDegree_mulByIntIsogenyOfNeZero_pow_eq`: in
+  characteristic $`p > 0`, $`W` is ordinary exactly when $`[p^k]` has separable degree $`p^k`, for
+  $`k = 1` or any $`k \ne 0`.
+* {forward}`WeierstrassCurve.natCard_torsionBy_le` and
+  {forward}`WeierstrassCurve.torsionBy_eq_zmultiples`: $`W` has at most $`p` points of order
+  dividing $`p`, so a nonzero one generates them all.
+* {forward}`WeierstrassCurve.natCard_torsionBy_lt`: in characteristic $`p > 0`, when
+  $`p \mid n \ne 0`, $`W` has fewer than $`n^2` points of order dividing $`n`, which detects the
+  failure of the $`n`-torsion to be étale.
 
 ## References
 
-* [J. Silverman, *The Arithmetic of Elliptic Curves*][silverman2009], III.6.1, III.6.4 and V.3.1.
+* {cite "silverman2009"}[J. Silverman, _The Arithmetic of Elliptic Curves_], III.6.1, III.6.4 and
+  V.3.1.
 -/
 
 public section
@@ -87,8 +94,8 @@ namespace WeierstrassCurve
 
 variable {K : Type*} [Field K] (p : ℕ) [ExpChar K p] (W : WeierstrassCurve K) [W.IsElliptic]
 
-/-- In characteristic `p > 0` the Verschiebung, of prime degree `p`, is not both separable and of
-separable degree `1`. -/
+/-- In characteristic $`p > 0` the Verschiebung, of prime degree {lean}`p`, is not both separable
+and of separable degree $`1`. -/
 private theorem not_isSeparable_verschiebungIsogeny_of_separableDegree_eq_one (hp : p.Prime)
     (hV : (verschiebungIsogeny p W.toAffine).separableDegree = 1) :
     ¬Algebra.IsSeparable (verschiebungIsogeny p W.toAffine).fieldPullback.fieldRange
@@ -98,7 +105,7 @@ private theorem not_isSeparable_verschiebungIsogeny_of_separableDegree_eq_one (h
   exact hp.one_lt.ne h
 
 open scoped Classical in
-/-- On a supersingular curve `[p]` has separable degree `1`. -/
+/-- On a supersingular curve $`[p]` has separable degree $`1`. -/
 private theorem separableDegree_mulByIntIsogenyOfNeZero_eq_one_of_isSupersingular
     (hW : W.IsSupersingular p) :
     (mulByIntIsogenyOfNeZero W.toAffine (n := p)
@@ -123,7 +130,7 @@ private theorem separableDegree_mulByIntIsogenyOfNeZero_eq_one_of_isSupersingula
   exact Nat.card_eq_one_iff_unique.2 ⟨this, inferInstance⟩
 
 open scoped Classical in
-/-- A curve whose Verschiebung has separable degree `1` is supersingular. -/
+/-- A curve whose Verschiebung has separable degree $`1` is supersingular. -/
 private theorem isSupersingular_of_separableDegree_verschiebungIsogeny_eq_one
     (hV : (verschiebungIsogeny p W.toAffine).separableDegree = 1) : W.IsSupersingular p := by
   set ι := algebraMap K (AlgebraicClosure K)
@@ -162,8 +169,8 @@ private theorem isSupersingular_of_separableDegree_verschiebungIsogeny_eq_one
   rw [ker_mulByIntIsogeny_eq_torsionBy, Affine.baseChange_self] at hker
   exact (W.isSupersingular_iff_of_isAlgClosed (AlgebraicClosure K)).2 hker
 
-/-- **Supersingularity is pure inseparability of `[p]`**: `W` is supersingular exactly when
-multiplication by `p` has separable degree `1` (Silverman V.3.1). -/
+/-- *Supersingularity is pure inseparability of $`[p]`*: {lean}`W` is supersingular exactly when
+multiplication by {lean}`p` has separable degree $`1` (Silverman V.3.1). -/
 theorem isSupersingular_iff_separableDegree_mulByIntIsogenyOfNeZero_eq_one :
     W.IsSupersingular p ↔ (mulByIntIsogenyOfNeZero W.toAffine (n := p)
       (mod_cast expChar_ne_zero K p)).separableDegree = 1 := by
@@ -171,8 +178,8 @@ theorem isSupersingular_iff_separableDegree_mulByIntIsogenyOfNeZero_eq_one :
   exact isSupersingular_of_separableDegree_verschiebungIsogeny_eq_one p W
     ((separableDegree_verschiebungIsogeny p W.toAffine).trans h)
 
-/-- **Supersingularity is pure inseparability of `[p ^ k]`**: for `k ≠ 0`, `W` is supersingular
-exactly when multiplication by `p ^ k` has separable degree `1` (Silverman V.3.1). -/
+/-- *Supersingularity is pure inseparability of $`[p^k]`*: for $`k \ne 0`, {lean}`W` is
+supersingular exactly when multiplication by $`p^k` has separable degree $`1` (Silverman V.3.1). -/
 theorem isSupersingular_iff_separableDegree_mulByIntIsogenyOfNeZero_pow_eq_one {k : ℕ}
     (hk : k ≠ 0) :
     W.IsSupersingular p ↔ (mulByIntIsogenyOfNeZero W.toAffine
@@ -181,8 +188,9 @@ theorem isSupersingular_iff_separableDegree_mulByIntIsogenyOfNeZero_pow_eq_one {
     or_iff_left hk,
     isSupersingular_iff_separableDegree_mulByIntIsogenyOfNeZero_eq_one]
 
-/-- **Supersingularity is pure inseparability of the Verschiebung**: `W` is supersingular exactly
-when `V : W⁽ᵖ⁾ → W`, the dual of relative Frobenius, is purely inseparable (Silverman V.3.1). -/
+/-- *Supersingularity is pure inseparability of the Verschiebung*: {lean}`W` is supersingular
+exactly when $`V : W^{(p)} \to W`, the dual of relative Frobenius, is purely inseparable (Silverman
+V.3.1). -/
 theorem isSupersingular_iff_isPurelyInseparable_verschiebungIsogeny :
     W.IsSupersingular p ↔ IsPurelyInseparable
       (verschiebungIsogeny p W.toAffine).fieldPullback.fieldRange
@@ -190,10 +198,11 @@ theorem isSupersingular_iff_isPurelyInseparable_verschiebungIsogeny :
   rw [← separableDegree_eq_one_iff_isPurelyInseparable, separableDegree_verschiebungIsogeny,
     isSupersingular_iff_separableDegree_mulByIntIsogenyOfNeZero_eq_one]
 
-/-- **Ordinarity is separability of the Verschiebung**: in characteristic `p > 0`, `W` is ordinary
-exactly when `V : W⁽ᵖ⁾ → W` is separable. The Verschiebung has prime degree `p`, so it is
-separable or purely inseparable and not both. In characteristic zero (`p = 1`) every curve is
-supersingular in this sense and `V` is an isomorphism, so the statement needs `p` prime. -/
+/-- *Ordinarity is separability of the Verschiebung*: in characteristic $`p > 0`, {lean}`W` is
+ordinary exactly when $`V : W^{(p)} \to W` is separable. The Verschiebung has prime degree
+{lean}`p`, so it is separable or purely inseparable and not both. In characteristic zero ($`p = 1`)
+every curve is supersingular in this sense and $`V` is an isomorphism, so the statement needs
+{lean}`p` prime. -/
 theorem isOrdinary_iff_isSeparable_verschiebungIsogeny (hp : p.Prime) :
     W.IsOrdinary p ↔ Algebra.IsSeparable
       (verschiebungIsogeny p W.toAffine).fieldPullback.fieldRange
@@ -203,17 +212,17 @@ theorem isOrdinary_iff_isSeparable_verschiebungIsogeny (hp : p.Prime) :
     fun hsep hpi ↦ not_isSeparable_verschiebungIsogeny_of_separableDegree_eq_one p W hp
       ((separableDegree_eq_one_iff_isPurelyInseparable _).2 hpi) hsep⟩
 
-/-- **Ordinarity in terms of the separable degree of `[p]`**: in characteristic `p > 0`, `W` is
-ordinary exactly when multiplication by `p` has separable degree `p`, the degree of the
-Verschiebung (Silverman V.3.1). -/
+/-- *Ordinarity in terms of the separable degree of $`[p]`*: in characteristic $`p > 0`, {lean}`W`
+is ordinary exactly when multiplication by {lean}`p` has separable degree {lean}`p`, the degree of
+the Verschiebung (Silverman V.3.1). -/
 theorem isOrdinary_iff_separableDegree_mulByIntIsogenyOfNeZero_eq (hp : p.Prime) :
     W.IsOrdinary p ↔ (mulByIntIsogenyOfNeZero W.toAffine (n := p)
       (mod_cast expChar_ne_zero K p)).separableDegree = p := by
   rw [isOrdinary_iff_isSeparable_verschiebungIsogeny p W hp, ← separableDegree_verschiebungIsogeny,
     ← separableDegree_eq_degree_iff_isSeparable, degree_verschiebungIsogeny]
 
-/-- **Ordinarity in terms of the separable degree of `[p ^ k]`**: in characteristic `p > 0` and for
-`k ≠ 0`, `W` is ordinary exactly when multiplication by `p ^ k` has separable degree `p ^ k`
+/-- *Ordinarity in terms of the separable degree of $`[p^k]`*: in characteristic $`p > 0` and for
+$`k \ne 0`, {lean}`W` is ordinary exactly when multiplication by $`p^k` has separable degree $`p^k`
 (Silverman V.3.1). -/
 theorem isOrdinary_iff_separableDegree_mulByIntIsogenyOfNeZero_pow_eq (hp : p.Prime) {k : ℕ}
     (hk : k ≠ 0) :
@@ -224,10 +233,10 @@ theorem isOrdinary_iff_separableDegree_mulByIntIsogenyOfNeZero_pow_eq (hp : p.Pr
     isOrdinary_iff_separableDegree_mulByIntIsogenyOfNeZero_eq p W hp]
 
 open scoped Classical in
-/-- **An elliptic curve has at most `p` points of order dividing `p`** in characteristic `p`
-(Silverman III.6.4(c)): the `p`-torsion is the kernel of `[p]`, which has at most as many points as
-the separable degree of `[p]`, the separable degree of the Verschiebung, of degree `p`. So `E[p]` is
-zero or cyclic of order `p`. -/
+/-- *An elliptic curve has at most {lean}`p` points of order dividing {lean}`p`* in characteristic
+{lean}`p` (Silverman III.6.4(c)): the {lean}`p`-torsion is the kernel of $`[p]`, which has at most
+as many points as the separable degree of $`[p]`, the separable degree of the Verschiebung, of
+degree {lean}`p`. So $`E[p]` is zero or cyclic of order {lean}`p`. -/
 theorem natCard_torsionBy_le : Nat.card (AddSubgroup.torsionBy W.toAffine.Point p) ≤ p := by
   have h := (mulByIntIsogenyOfNeZero W.toAffine
     (mod_cast expChar_ne_zero K p : (p : ℤ) ≠ 0)).card_ker_le_separableDegree
@@ -240,8 +249,9 @@ theorem natCard_torsionBy_le : Nat.card (AddSubgroup.torsionBy W.toAffine.Point 
   exact Dvd.intro _ hV
 
 open scoped Classical in
-/-- **A nonzero point of order dividing `p` generates the `p`-torsion** in characteristic `p`: the
-`p`-torsion has at most `p` points, and the point has order exactly `p`. -/
+/-- *A nonzero point of order dividing {lean}`p` generates the {lean}`p`-torsion* in characteristic
+{lean}`p`: the {lean}`p`-torsion has at most {lean}`p` points, and the point has order exactly
+{lean}`p`. -/
 theorem torsionBy_eq_zmultiples {Q : W.toAffine.Point} (hQ : p • Q = 0) (hQ₀ : Q ≠ 0) :
     AddSubgroup.torsionBy W.toAffine.Point p = AddSubgroup.zmultiples Q := by
   have hp : p.Prime := (expChar_is_prime_or_one K p).resolve_right fun h ↦ by
@@ -254,10 +264,11 @@ theorem torsionBy_eq_zmultiples {Q : W.toAffine.Point} (hQ : p • Q = 0) (hQ₀
   exact natCard_torsionBy_le p W
 
 open scoped Classical in
-/-- **A curve has fewer than `n²` points of order dividing `n`** when the characteristic `p > 0`
-divides `n ≠ 0`, although `[n]` has degree `n²`. This is the input that detects the failure of the
-`n`-torsion of `W` to be étale where the characteristic divides `n`: over a separably closed field,
-a finite étale `n`-torsion of rank `n²` would have exactly `n²` points. -/
+/-- *A curve has fewer than $`n^2` points of order dividing {lean}`n`* when the characteristic
+$`p > 0` divides $`n \ne 0`, although $`[n]` has degree $`n^2`. This is the input that detects the
+failure of the {lean}`n`-torsion of {lean}`W` to be étale where the characteristic divides
+{lean}`n`: over a separably closed field, a finite étale {lean}`n`-torsion of rank $`n^2` would have
+exactly $`n^2` points. -/
 theorem natCard_torsionBy_lt (hp : p.Prime) {n : ℤ} (hn : n ≠ 0) (hpn : (p : ℤ) ∣ n) :
     Nat.card (AddSubgroup.torsionBy W.toAffine.Point n) < n.natAbs ^ 2 := by
   -- write `n = p k`; the `n`-torsion then has at most `p k² < n²` points

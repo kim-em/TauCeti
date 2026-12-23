@@ -8,32 +8,35 @@ module
 public import TauCeti.AlgebraicGeometry.EllipticCurve.Isogeny.GenericPoint
 public import TauCeti.AlgebraicGeometry.EllipticCurve.Affine.Point.Frobenius.Fixed
 public import TauCeti.AlgebraicGeometry.EllipticCurve.Isogeny.OneSubFrobenius.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# The tautological point of `1 − π`
+# The tautological point of $`1 - \pi`
 
 The tautological point is additive on morphisms, and the identity's is the generic point, so the
-tautological point of `1 − π_q` is the generic point minus that of Frobenius.
+tautological point of $`1 - \pi_q` is the generic point minus that of Frobenius.
 
-Transported into an extension `Ω` of `F` along a homomorphism `σ` of the function field, that
-reads `Q − Q^q` for `Q = σ(g)` the image there of the generic point. This is the form the
-embedding count of `1 − π_q` is built from, and the rest of the file draws the two consequences it
-needs. The left-hand side depends on `σ` only through the pulled-back field, so two homomorphisms
-agreeing there give points `Q_σ`, `Q_τ` whose difference is fixed by the `q`-power map; and a
-point of `W` over `Ω` fixed by that map descends to a point over `F`. Together these say that the
-embeddings over the pulled-back field are indexed injectively by rational points, which is what
-bounds the degree of `1 − π_q` by the point count.
+Transported into an extension $`\Omega` of $`F` along a homomorphism $`\sigma` of the function
+field, that reads $`Q - Q^q` for $`Q = \sigma(g)` the image there of the generic point. This is the
+form the embedding count of $`1 - \pi_q` is built from, and the rest of the file draws the two
+consequences it needs. The left-hand side depends on $`\sigma` only through the pulled-back field,
+so two homomorphisms agreeing there give points $`Q_{\sigma}`, $`Q_{\tau}` whose difference is fixed
+by the $`q`-power map; and a point of $`W` over $`\Omega` fixed by that map descends to a point over
+$`F`. Together these say that the embeddings over the pulled-back field are indexed injectively by
+rational points, which is what bounds the degree of $`1 - \pi_q` by the point count.
 
 ## Main results
 
-* `TauCeti.Isogeny.tautologicalPoint_oneSubFrobeniusIsogeny`: the tautological point of
-  `1 − π_q` is `g − π_q(g)`.
-* `TauCeti.Isogeny.map_tautologicalPoint_oneSubFrobeniusIsogeny`: transported along `σ`, it is
-  `Q − Q^q`.
-* `TauCeti.Isogeny.map_frobeniusAlgHom_sub_map_genericPoint_eq_self`: two homomorphisms agreeing
-  on the pulled-back field move the generic point by a `q`-power-fixed difference.
-* `TauCeti.Isogeny.exists_baseChange_eq_sub_map_genericPoint`: that difference is the image of a
-  rational point.
+* {forward}`TauCeti.Isogeny.tautologicalPoint_oneSubFrobeniusIsogeny`: the tautological point of
+  $`1 - \pi_q` is $`g - \pi_q(g)`.
+* {forward}`TauCeti.Isogeny.map_tautologicalPoint_oneSubFrobeniusIsogeny`: transported along
+  $`\sigma`, it is $`Q - Q^q`.
+* {forward}`TauCeti.Isogeny.map_frobeniusAlgHom_sub_map_genericPoint_eq_self`: two homomorphisms
+  agreeing on the pulled-back field move the generic point by a $`q`-power-fixed difference.
+* {forward}`TauCeti.Isogeny.exists_baseChange_eq_sub_map_genericPoint`: that difference is the image
+  of a rational point.
 -/
 
 public section
@@ -47,17 +50,17 @@ variable {F : Type*} [Field F] [Finite F] (W : WeierstrassCurve.Affine F) [W.IsE
 -- Not `@[simp]`: `tautologicalPoint_eq_map_genericPoint` already rewrites this left-hand side to
 -- `Point.map (oneSubFrobeniusIsogeny W).fieldPullback (genericPoint W)`, so the annotation puts
 -- the lemma out of simp-normal form.
-/-- **The tautological point of `1 − π_q` is the generic point minus that of Frobenius.** -/
+/-- *The tautological point of $`1 - \pi_q` is the generic point minus that of Frobenius.* -/
 theorem tautologicalPoint_oneSubFrobeniusIsogeny :
     (oneSubFrobeniusIsogeny W).pullback.tautologicalPoint =
       genericPoint W - (frobeniusIsogeny W).pullback.tautologicalPoint := by
   rw [← Hom.tautologicalPoint_ofIsogeny, ofIsogeny_oneSubFrobeniusIsogeny]
   simp [Hom.one_def, Hom.id_def]
 
-/-- **The tautological point of `1 − π_q`, transported into any extension, is `Q − Q^q`** for `Q`
+/-- *The tautological point of $`1 - \pi_q`, transported into any extension, is $`Q - Q^q`* for $`Q`
 the image there of the generic point. This is the form the embedding count needs: the left side
 depends on the homomorphism only through the pulled-back field, while the right side is visibly a
-difference of a point and its `q`-power image. -/
+difference of a point and its $`q`-power image. -/
 theorem map_tautologicalPoint_oneSubFrobeniusIsogeny {Ω : Type*} [Field Ω] [DecidableEq Ω]
     [Algebra F Ω] (σ : W.FunctionField →ₐ[F] Ω) :
     letI := Fintype.ofFinite F
@@ -68,9 +71,9 @@ theorem map_tautologicalPoint_oneSubFrobeniusIsogeny {Ω : Type*} [Field Ω] [De
   rw [tautologicalPoint_oneSubFrobeniusIsogeny, map_sub, tautologicalPoint_eq_map_genericPoint,
     fieldPullback_frobeniusIsogeny, Point.map_map_frobeniusAlgHom]
 
-/-- **Two homomorphisms that agree on the pulled-back field move the generic point to points whose
-difference is `q`-power fixed.** Their images of the tautological point of `1 − π_q` agree, and that
-image is `Q − Q^q`, so the two `Q`'s differ by a Frobenius-fixed point. -/
+/-- *Two homomorphisms that agree on the pulled-back field move the generic point to points whose
+difference is $`q`-power fixed.* Their images of the tautological point of $`1 - \pi_q` agree, and
+that image is $`Q - Q^q`, so the two $`Q`'s differ by a Frobenius-fixed point. -/
 theorem map_frobeniusAlgHom_sub_map_genericPoint_eq_self {Ω : Type*} [Field Ω] [DecidableEq Ω]
     [Algebra F Ω] (σ τ : W.FunctionField →ₐ[F] Ω)
     (h : ∀ z ∈ (oneSubFrobeniusIsogeny W).fieldPullback.fieldRange, σ z = τ z) :
@@ -93,8 +96,8 @@ theorem map_frobeniusAlgHom_sub_map_genericPoint_eq_self {Ω : Type*} [Field Ω]
   rw [← key]
   abel
 
-/-- **That difference descends to a rational point.** A point over an extension fixed by the
-`q`-power map comes from the base field, so two homomorphisms agreeing on the pulled-back field
+/-- *That difference descends to a rational point.* A point over an extension fixed by the
+$`q`-power map comes from the base field, so two homomorphisms agreeing on the pulled-back field
 move the generic point by a rational point. -/
 theorem exists_baseChange_eq_sub_map_genericPoint {Ω : Type*} [Field Ω] [DecidableEq Ω]
     [Algebra F Ω] [DecidableEq F] (σ τ : W.FunctionField →ₐ[F] Ω)

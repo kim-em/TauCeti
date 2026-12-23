@@ -7,22 +7,25 @@ module
 
 public import TauCeti.AlgebraicGeometry.EllipticCurve.Scheme.Geom.MulBy.Rank
 
+set_option doc.verso true
+
 /-!
 # Transition maps between elliptic torsion schemes
 
-Multiplication by `m` restricts to a homomorphism `E[mn] ⟶ E[n]`. This map is the base change
-of `[m] : E ⟶ E` along `E[n] ⟶ E`, so for `m ≠ 0` it is finite locally free and surjective,
-of rank `m²`. Its scheme-theoretic kernel is `E[m]`, included in `E[mn]` by the usual inclusion.
-These statements hold over arbitrary bases, including in characteristics dividing `m` or `n`.
+Multiplication by $`m` restricts to a homomorphism $`E[mn] \longrightarrow E[n]`. This map is the
+base change of $`[m] : E \longrightarrow E` along $`E[n] \longrightarrow E`, so for $`m \ne 0` it is
+finite locally free and surjective, of rank $`m^2`. Its scheme-theoretic kernel is $`E[m]`, included
+in $`E[mn]` by the usual inclusion. These statements hold over arbitrary bases, including in
+characteristics dividing $`m` or $`n`.
 
-The case `m = p`, `n = p^r` supplies the faithfully flat transitions in the elliptic
-`p`-divisible group. Both the inclusions and the transition maps commute with arbitrary base
+The case $`m = p`, $`n = p^r` supplies the faithfully flat transitions in the elliptic
+$`p`-divisible group. Both the inclusions and the transition maps commute with arbitrary base
 change of the elliptic curve. The maps and their identity and composition laws specialize the
-commutative group-scheme API in `TauCeti.GroupScheme`.
+commutative group-scheme API in the group-scheme library of the project.
 
 ## References
 
-* N. M. Katz and B. Mazur, *Arithmetic Moduli of Elliptic Curves*, 2.3.1 and Chapter 5.
+* N. M. Katz and B. Mazur, _Arithmetic Moduli of Elliptic Curves_, 2.3.1 and Chapter 5.
 -/
 
 public section
@@ -35,21 +38,22 @@ namespace TauCeti.AlgebraicGeometry.EllipticCurveGeom
 
 variable {S : Scheme.{u}} (E : EllipticCurveGeom S) (m n : ℤ)
 
-/-- For `m ≠ 0`, the torsion transition is finite. -/
+/-- For $`m \ne 0`, the torsion transition is finite. -/
 theorem isFinite_torsionMulBy_left (hm : m ≠ 0) :
     IsFinite (E.torsionMulBy m n).left :=
   MorphismProperty.of_isPullback (E.isPullback_torsionMulBy m n) (E.isFinite_mulBy_left hm)
 
-/-- For `m ≠ 0`, the torsion transition is flat. -/
+/-- For $`m \ne 0`, the torsion transition is flat. -/
 theorem flat_torsionMulBy_left (hm : m ≠ 0) : Flat (E.torsionMulBy m n).left :=
   MorphismProperty.of_isPullback (E.isPullback_torsionMulBy m n) (E.flat_mulBy_left hm)
 
-/-- For `m ≠ 0`, the torsion transition is surjective, without a characteristic restriction. -/
+/-- For $`m \ne 0`, the torsion transition is surjective, without a characteristic restriction. -/
 theorem surjective_torsionMulBy_left (hm : m ≠ 0) :
     Surjective (E.torsionMulBy m n).left :=
   MorphismProperty.of_isPullback (E.isPullback_torsionMulBy m n) (E.surjective_mulBy_left hm)
 
-/-- Every fibre of the transition `E[mn] ⟶ E[n]` has length `m²`, for `m ≠ 0`. -/
+/-- Every fibre of the transition $`E[mn] \longrightarrow E[n]` has length $`m^2`, for $`m \ne 0`.
+-/
 @[simp]
 theorem finrank_torsionMulBy_left (hm : m ≠ 0) (x : (E.torsion n).X.left) :
     (E.torsionMulBy m n).left.finrank x = m.natAbs ^ 2 := by

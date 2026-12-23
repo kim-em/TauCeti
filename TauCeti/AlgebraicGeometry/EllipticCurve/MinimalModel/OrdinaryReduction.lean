@@ -14,67 +14,73 @@ import TauCeti.AlgebraicGeometry.EllipticCurve.IntegralModel
 import TauCeti.AlgebraicGeometry.EllipticCurve.CurveX3SubX
 -- Proof-only: the trace criterion for supersingularity over a finite field.
 import TauCeti.AlgebraicGeometry.EllipticCurve.Isogeny.Frobenius.Supersingular
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Good ordinary and good supersingular reduction
 
-Let `R` be a discrete valuation ring with fraction field `K` and residue field `k` of
-characteristic `p > 0`. A minimal Weierstrass equation over `K` with good reduction reduces to an
-elliptic curve over `k`, which is either ordinary or supersingular in the sense of
-`WeierstrassCurve.IsOrdinary`. The equation then has **good ordinary**, respectively **good
-supersingular**, reduction. These are the hypotheses under which the `p`-adic theory of elliptic
+Let $`R` be a discrete valuation ring with fraction field $`K` and residue field $`k` of
+characteristic $`p > 0`. A minimal Weierstrass equation over $`K` with good reduction reduces to an
+elliptic curve over $`k`, which is either ordinary or supersingular in the sense of
+{name}`WeierstrassCurve.IsOrdinary`. The equation then has *good ordinary*, respectively *good
+supersingular*, reduction. These are the hypotheses under which the $`p`-adic theory of elliptic
 curves is usually stated.
 
-Like Mathlib's `HasGoodReduction`, which they extend, the two predicates are properties of a
-minimal equation, and they are applied to the chosen minimal equation `W.minimal R` to speak about
-a curve. They depend only on the curve: two minimal models of an elliptic curve have reductions
-related by a change of variables over `k`
-(`WeierstrassCurve.exists_smul_reduction_eq_of_isMinimal_smul`), and ordinarity is invariant under
-changes of variables.
+Like Mathlib's {forward_lean (ns := WeierstrassCurve.HasGoodReduction)}`HasGoodReduction`, which
+they extend, the two predicates are properties of a minimal equation, and they are applied to the
+chosen minimal equation {name}`WeierstrassCurve.minimal` of $`W` over $`R` to speak about a curve.
+They depend only on the curve: two minimal models of an elliptic curve have reductions related by a
+change of variables over $`k` ({name}`WeierstrassCurve.exists_smul_reduction_eq_of_isMinimal_smul`),
+and ordinarity is invariant under changes of variables.
 
-Good reduction persists along every map `R → S` of discrete valuation rings compatible with an
-extension `L / K` of fraction fields, with no ramification hypothesis. When the map is local, the
-reduction over `S` is the base change of the reduction over `R` along the extension of residue
+Good reduction persists along every map $`R \to S` of discrete valuation rings compatible with an
+extension $`L / K` of fraction fields, with no ramification hypothesis. When the map is local, the
+reduction over $`S` is the base change of the reduction over $`R` along the extension of residue
 fields, and ordinarity is invariant under field extension, so good ordinary and good supersingular
-reduction are preserved by such base change and, for an equation with good reduction over `R`,
+reduction are preserved by such base change and, for an equation with good reduction over $`R`,
 reflected by it.
 
-Over a finite residue field, the reduction is supersingular exactly when `p` divides the trace of
-Frobenius of the reduction, `a_q = q + 1 - #E(k)` for `E` the reduction and `q` the order of `k`.
+Over a finite residue field, the reduction is supersingular exactly when $`p` divides the trace of
+Frobenius of the reduction, $`a_q = q + 1 - \#E(k)` for $`E` the reduction and $`q` the order of
+$`k`.
 
-In residue characteristic `2` and `3` the reduction is supersingular exactly when its
-`j`-invariant vanishes. This reads off the integral model: with good reduction, it is ordinary at
-`2` exactly when `a₁` is a unit, and ordinary at `3` exactly when `b₂` is a unit. The examples at
-the end use these criteria for `y² + xy = x³ + 1`, which has good ordinary reduction at residue
-characteristic `2`, and for `y² = x³ - x`, which has good supersingular reduction at residue
-characteristic `3`.
+In residue characteristic $`2` and $`3` the reduction is supersingular exactly when its
+$`j`-invariant vanishes. This reads off the integral model: with good reduction, it is ordinary at
+$`2` exactly when $`a_1` is a unit, and ordinary at $`3` exactly when $`b_2` is a unit. The examples
+at the end use these criteria for $`y^2 + xy = x^3 + 1`, which has good ordinary reduction at
+residue characteristic $`2`, and for $`y^2 = x^3 - x`, which has good supersingular reduction at
+residue characteristic $`3`.
 
 ## Main definitions
 
-* `WeierstrassCurve.HasGoodOrdinaryReduction`: good reduction with ordinary reduction.
-* `WeierstrassCurve.HasGoodSupersingularReduction`: good reduction with supersingular reduction.
+* {forward}`WeierstrassCurve.HasGoodOrdinaryReduction`: good reduction with ordinary reduction.
+* {forward}`WeierstrassCurve.HasGoodSupersingularReduction`: good reduction with supersingular
+  reduction.
 
 ## Main results
 
-* `WeierstrassCurve.hasGoodReduction_iff_hasGoodOrdinaryReduction_or_hasGoodSupersingularReduction`
-  and `WeierstrassCurve.HasGoodOrdinaryReduction.not_hasGoodSupersingularReduction`: good
+* {forward}`WeierstrassCurve.hasGoodReduction_iff_hasGoodOrdinaryReduction_or_hasGoodSupersingularReduction`
+  and {forward}`WeierstrassCurve.HasGoodOrdinaryReduction.not_hasGoodSupersingularReduction`: good
   reduction is exactly one of the two.
-* `WeierstrassCurve.hasGoodOrdinaryReduction_minimal_smul_iff` and
-  `WeierstrassCurve.hasGoodSupersingularReduction_minimal_smul_iff`: both are properties of the
-  curve.
-* `WeierstrassCurve.hasGoodOrdinaryReduction_baseChange_iff` and
-  `WeierstrassCurve.hasGoodSupersingularReduction_baseChange_iff`: given good reduction, both are
-  preserved and reflected by base change along a local map of discrete valuation rings.
-* `WeierstrassCurve.hasGoodSupersingularReduction_iff_dvd_frobeniusTrace` and
-  `WeierstrassCurve.hasGoodOrdinaryReduction_iff_not_dvd_frobeniusTrace`: over a finite residue
-  field, the trace criterion for the reduction.
-* `WeierstrassCurve.hasGoodOrdinaryReduction_iff_isUnit_a₁_of_char_two` and
-  `WeierstrassCurve.hasGoodOrdinaryReduction_iff_isUnit_b₂_of_char_three`: the criteria in
-  residue characteristic `2` and `3`.
+* {forward}`WeierstrassCurve.hasGoodOrdinaryReduction_minimal_smul_iff` and
+  {forward}`WeierstrassCurve.hasGoodSupersingularReduction_minimal_smul_iff`: both are properties of
+  the curve.
+* {forward}`WeierstrassCurve.hasGoodOrdinaryReduction_baseChange_iff` and
+  {forward}`WeierstrassCurve.hasGoodSupersingularReduction_baseChange_iff`: given good reduction,
+  both are preserved and reflected by base change along a local map of discrete valuation rings.
+* {forward}`WeierstrassCurve.hasGoodSupersingularReduction_iff_dvd_frobeniusTrace` and
+  {forward}`WeierstrassCurve.hasGoodOrdinaryReduction_iff_not_dvd_frobeniusTrace`: over a finite
+  residue field, the trace criterion for the reduction.
+* {forward}`WeierstrassCurve.hasGoodOrdinaryReduction_iff_isUnit_a₁_of_char_two` and
+  {forward}`WeierstrassCurve.hasGoodOrdinaryReduction_iff_isUnit_b₂_of_char_three`: the criteria in
+  residue characteristic $`2` and $`3`.
 
 ## References
 
-* [J. Silverman, *The Arithmetic of Elliptic Curves*][silverman2009], V.3, VII.1.3 and VII.5.4.
+* {cite "silverman2009"}[J. Silverman, _The Arithmetic of Elliptic Curves_], V.3, VII.1.3 and
+  VII.5.4.
 -/
 
 public section
@@ -86,16 +92,17 @@ open IsDiscreteValuationRing IsLocalRing
 variable (R : Type*) [CommRing R] [IsDomain R] [IsDiscreteValuationRing R]
   {K : Type*} [Field K] [Algebra R K] [IsFractionRing R K]
 
-/-- **Good ordinary reduction** at `p`: a minimal equation with good reduction whose reduction is
-ordinary at `p`, that is, has a nonzero `p`-torsion point over the algebraic closure of the residue
-field. It is meant for `p` the characteristic of the residue field. -/
+/-- *Good ordinary reduction* at {lean}`p`: a minimal equation with good reduction whose reduction
+is ordinary at {lean}`p`, that is, has a nonzero {lean}`p`-torsion point over the algebraic closure
+of the residue field. It is meant for {lean}`p` the characteristic of the residue field. -/
 class HasGoodOrdinaryReduction (p : ℕ) (W : WeierstrassCurve K) : Prop
     extends W.HasGoodReduction R where
   isOrdinary_reduction : (W.reduction R).IsOrdinary p
 
-/-- **Good supersingular reduction** at `p`: a minimal equation with good reduction whose
-reduction is supersingular at `p`, that is, has no nonzero `p`-torsion point over the algebraic
-closure of the residue field. It is meant for `p` the characteristic of the residue field. -/
+/-- *Good supersingular reduction* at {lean}`p`: a minimal equation with good reduction whose
+reduction is supersingular at {lean}`p`, that is, has no nonzero {lean}`p`-torsion point over the
+algebraic closure of the residue field. It is meant for {lean}`p` the characteristic of the residue
+field. -/
 class HasGoodSupersingularReduction (p : ℕ) (W : WeierstrassCurve K) : Prop
     extends W.HasGoodReduction R where
   isSupersingular_reduction : (W.reduction R).IsSupersingular p
@@ -116,7 +123,7 @@ theorem hasGoodSupersingularReduction_iff_isSupersingular_reduction [W.HasGoodRe
 
 /-! ### The dichotomy -/
 
-/-- **Good reduction is ordinary or supersingular.** -/
+/-- *Good reduction is ordinary or supersingular.* -/
 theorem HasGoodReduction.hasGoodOrdinaryReduction_or_hasGoodSupersingularReduction
     (h : W.HasGoodReduction R) (p : ℕ) :
     W.HasGoodOrdinaryReduction R p ∨ W.HasGoodSupersingularReduction R p := by
@@ -124,18 +131,18 @@ theorem HasGoodReduction.hasGoodOrdinaryReduction_or_hasGoodSupersingularReducti
     hasGoodSupersingularReduction_iff_isSupersingular_reduction, ← not_isSupersingular]
   exact em' _
 
-/-- **Good reduction is exactly good ordinary or good supersingular reduction.** -/
+/-- *Good reduction is exactly good ordinary or good supersingular reduction.* -/
 theorem hasGoodReduction_iff_hasGoodOrdinaryReduction_or_hasGoodSupersingularReduction :
     W.HasGoodReduction R ↔ W.HasGoodOrdinaryReduction R p ∨ W.HasGoodSupersingularReduction R p :=
   ⟨fun h ↦ h.hasGoodOrdinaryReduction_or_hasGoodSupersingularReduction p,
     fun h ↦ h.elim (·.toHasGoodReduction) (·.toHasGoodReduction)⟩
 
-/-- **Good ordinary reduction is not good supersingular reduction.** -/
+/-- *Good ordinary reduction is not good supersingular reduction.* -/
 theorem HasGoodOrdinaryReduction.not_hasGoodSupersingularReduction
     (h : W.HasGoodOrdinaryReduction R p) : ¬W.HasGoodSupersingularReduction R p :=
   fun h' ↦ not_isSupersingular.mpr h.isOrdinary_reduction h'.isSupersingular_reduction
 
-/-- **Good supersingular reduction is not good ordinary reduction.** -/
+/-- *Good supersingular reduction is not good ordinary reduction.* -/
 theorem HasGoodSupersingularReduction.not_hasGoodOrdinaryReduction
     (h : W.HasGoodSupersingularReduction R p) : ¬W.HasGoodOrdinaryReduction R p :=
   fun h' ↦ h'.not_hasGoodSupersingularReduction h
@@ -158,7 +165,7 @@ theorem HasGoodReduction.hasGoodSupersingularReduction_iff_not_hasGoodOrdinaryRe
 
 /-! ### Independence of the minimal model -/
 
-/-- **Good ordinary reduction transfers between minimal models**: if two minimal equations are
+/-- *Good ordinary reduction transfers between minimal models*: if two minimal equations are
 related by a change of variables and one has good ordinary reduction, so does the other. -/
 theorem HasGoodOrdinaryReduction.of_isMinimal_smul {W₁ W₂ : WeierstrassCurve K} [IsMinimal R W₂]
     (D : VariableChange K) (hD : D • W₁ = W₂) (h : W₁.HasGoodOrdinaryReduction R p) :
@@ -171,7 +178,7 @@ theorem HasGoodOrdinaryReduction.of_isMinimal_smul {W₁ W₂ : WeierstrassCurve
   rw [hasGoodOrdinaryReduction_iff_isOrdinary_reduction, ← hC, isOrdinary_variableChange_iff]
   exact h.isOrdinary_reduction
 
-/-- **Good supersingular reduction transfers between minimal models**: if two minimal equations
+/-- *Good supersingular reduction transfers between minimal models*: if two minimal equations
 are related by a change of variables and one has good supersingular reduction, so does the
 other. -/
 theorem HasGoodSupersingularReduction.of_isMinimal_smul {W₁ W₂ : WeierstrassCurve K}
@@ -186,7 +193,7 @@ theorem HasGoodSupersingularReduction.of_isMinimal_smul {W₁ W₂ : Weierstrass
     isSupersingular_variableChange_iff]
   exact h.isSupersingular_reduction
 
-/-- **Good ordinary reduction is a property of the curve**: the chosen minimal equations of two
+/-- *Good ordinary reduction is a property of the curve*: the chosen minimal equations of two
 equations related by a change of variables have good ordinary reduction together. -/
 @[simp]
 theorem hasGoodOrdinaryReduction_minimal_smul_iff (D : VariableChange K) (W : WeierstrassCurve K) :
@@ -195,7 +202,7 @@ theorem hasGoodOrdinaryReduction_minimal_smul_iff (D : VariableChange K) (W : We
   obtain ⟨C, hC⟩ := exists_smul_minimal_eq_minimal R D W
   exact ⟨.of_isMinimal_smul C⁻¹ (by rw [← hC, inv_smul_smul]), .of_isMinimal_smul C hC⟩
 
-/-- **Good supersingular reduction is a property of the curve**: the chosen minimal equations of
+/-- *Good supersingular reduction is a property of the curve*: the chosen minimal equations of
 two equations related by a change of variables have good supersingular reduction together. -/
 @[simp]
 theorem hasGoodSupersingularReduction_minimal_smul_iff (D : VariableChange K)
@@ -226,10 +233,10 @@ variable (S : Type*) [CommRing S] [IsDomain S] [IsDiscreteValuationRing S]
   {L : Type*} [Field L] [Algebra S L] [IsFractionRing S L] [Algebra K L] [Algebra R S]
   [IsLocalHom (algebraMap R S)]
 
-/-- **Good ordinary reduction is preserved and reflected by base change** along a local map
-`R → S` of discrete valuation rings compatible with `K → L`, for an equation with good reduction
-over `R`. No ramification hypothesis is needed: the reduction over `S` is the base change of the
-reduction over `R`, and ordinarity is invariant under field extension. -/
+/-- *Good ordinary reduction is preserved and reflected by base change* along a local map $`R \to S`
+of discrete valuation rings compatible with $`K \to L`, for an equation with good reduction over
+{lean}`R`. No ramification hypothesis is needed: the reduction over {lean}`S` is the base change of
+the reduction over {lean}`R`, and ordinarity is invariant under field extension. -/
 theorem hasGoodOrdinaryReduction_baseChange_iff
     (hRS : (algebraMap S L).comp (algebraMap R S) = (algebraMap K L).comp (algebraMap R K))
     (h : W.HasGoodReduction R) :
@@ -241,9 +248,9 @@ theorem hasGoodOrdinaryReduction_baseChange_iff
     hasGoodOrdinaryReduction_iff_isOrdinary_reduction, reduction_baseChange R S hRS,
     isOrdinary_baseChange_iff]
 
-/-- **Good supersingular reduction is preserved and reflected by base change** along a local map
-`R → S` of discrete valuation rings compatible with `K → L`, for an equation with good reduction
-over `R`. -/
+/-- *Good supersingular reduction is preserved and reflected by base change* along a local map
+$`R \to S` of discrete valuation rings compatible with $`K \to L`, for an equation with good
+reduction over {lean}`R`. -/
 theorem hasGoodSupersingularReduction_baseChange_iff
     (hRS : (algebraMap S L).comp (algebraMap R S) = (algebraMap K L).comp (algebraMap R K))
     (h : W.HasGoodReduction R) :
@@ -256,7 +263,7 @@ theorem hasGoodSupersingularReduction_baseChange_iff
     hasGoodSupersingularReduction_iff_isSupersingular_reduction, reduction_baseChange R S hRS,
     isSupersingular_baseChange_iff]
 
-/-- **Good ordinary reduction is preserved by base change** along a local map of discrete
+/-- *Good ordinary reduction is preserved by base change* along a local map of discrete
 valuation rings. -/
 theorem HasGoodOrdinaryReduction.baseChange
     (hRS : (algebraMap S L).comp (algebraMap R S) = (algebraMap K L).comp (algebraMap R K))
@@ -264,7 +271,7 @@ theorem HasGoodOrdinaryReduction.baseChange
     (W.baseChange L).HasGoodOrdinaryReduction S p :=
   (hasGoodOrdinaryReduction_baseChange_iff S hRS h.toHasGoodReduction).mpr h
 
-/-- **Good supersingular reduction is preserved by base change** along a local map of discrete
+/-- *Good supersingular reduction is preserved by base change* along a local map of discrete
 valuation rings. -/
 theorem HasGoodSupersingularReduction.baseChange
     (hRS : (algebraMap S L).comp (algebraMap R S) = (algebraMap K L).comp (algebraMap R K))
@@ -276,18 +283,18 @@ end BaseChange
 
 /-! ### Finite residue field -/
 
-/-- **Good ordinary reduction by the trace of Frobenius**: over a finite residue field of
-characteristic `p`, an equation with good reduction has good ordinary reduction exactly when `p`
-does not divide the trace of Frobenius of its reduction. -/
+/-- *Good ordinary reduction by the trace of Frobenius*: over a finite residue field of
+characteristic {lean}`p`, an equation with good reduction has good ordinary reduction exactly when
+{lean}`p` does not divide the trace of Frobenius of its reduction. -/
 theorem hasGoodOrdinaryReduction_iff_not_dvd_frobeniusTrace [Finite (ResidueField R)]
     [ExpChar (ResidueField R) p] [W.HasGoodReduction R] :
     W.HasGoodOrdinaryReduction R p ↔ ¬(p : ℤ) ∣ (W.reduction R).frobeniusTrace := by
   have := (hasGoodReduction_iff_isElliptic_reduction (R := R)).mp ‹_›
   rw [hasGoodOrdinaryReduction_iff_isOrdinary_reduction, isOrdinary_iff_not_dvd_frobeniusTrace]
 
-/-- **Good supersingular reduction by the trace of Frobenius**: over a finite residue field of
-characteristic `p`, an equation with good reduction has good supersingular reduction exactly when
-`p` divides the trace of Frobenius of its reduction. -/
+/-- *Good supersingular reduction by the trace of Frobenius*: over a finite residue field of
+characteristic {lean}`p`, an equation with good reduction has good supersingular reduction exactly
+when {lean}`p` divides the trace of Frobenius of its reduction. -/
 theorem hasGoodSupersingularReduction_iff_dvd_frobeniusTrace [Finite (ResidueField R)]
     [ExpChar (ResidueField R) p] [W.HasGoodReduction R] :
     W.HasGoodSupersingularReduction R p ↔ (p : ℤ) ∣ (W.reduction R).frobeniusTrace := by
@@ -297,24 +304,26 @@ theorem hasGoodSupersingularReduction_iff_dvd_frobeniusTrace [Finite (ResidueFie
 
 /-! ### Residue characteristic two and three -/
 
-/-- **In residue characteristic `2`, good reduction is ordinary exactly when `a₁` is a unit**: the
-reduction is supersingular exactly when its `j`-invariant, equivalently its `a₁`, vanishes. -/
+/-- *In residue characteristic $`2`, good reduction is ordinary exactly when {name}`a₁` is a unit*:
+the reduction is supersingular exactly when its {name}`j`-invariant, equivalently its {name}`a₁`,
+vanishes. -/
 theorem hasGoodOrdinaryReduction_iff_isUnit_a₁_of_char_two [CharP (ResidueField R) 2]
     [W.HasGoodReduction R] : W.HasGoodOrdinaryReduction R 2 ↔ IsUnit (W.integralModel R).a₁ := by
   have := (hasGoodReduction_iff_isElliptic_reduction (R := R)).mp ‹_›
   rw [hasGoodOrdinaryReduction_iff_isOrdinary_reduction, isOrdinary_iff_j_ne_zero_of_char_two,
     ne_eq, j_eq_zero_iff_of_char_two, reduction, map_a₁, ← ne_eq, residue_ne_zero_iff_isUnit]
 
-/-- **In residue characteristic `2`, good reduction is supersingular exactly when `a₁` is not a
-unit.** -/
+/-- *In residue characteristic $`2`, good reduction is supersingular exactly when {name}`a₁` is not
+a unit.* -/
 theorem hasGoodSupersingularReduction_iff_not_isUnit_a₁_of_char_two [CharP (ResidueField R) 2]
     [W.HasGoodReduction R] :
     W.HasGoodSupersingularReduction R 2 ↔ ¬IsUnit (W.integralModel R).a₁ := by
   rw [← hasGoodOrdinaryReduction_iff_isUnit_a₁_of_char_two,
     HasGoodReduction.hasGoodOrdinaryReduction_iff_not_hasGoodSupersingularReduction ‹_›, not_not]
 
-/-- **In residue characteristic `3`, good reduction is ordinary exactly when `b₂` is a unit**: the
-reduction is supersingular exactly when its `j`-invariant, equivalently its `b₂`, vanishes. -/
+/-- *In residue characteristic $`3`, good reduction is ordinary exactly when {name}`b₂` is a unit*:
+the reduction is supersingular exactly when its {name}`j`-invariant, equivalently its {name}`b₂`,
+vanishes. -/
 theorem hasGoodOrdinaryReduction_iff_isUnit_b₂_of_char_three [CharP (ResidueField R) 3]
     [W.HasGoodReduction R] :
     W.HasGoodOrdinaryReduction R 3 ↔ IsUnit (W.integralModel R).b₂ := by
@@ -322,8 +331,8 @@ theorem hasGoodOrdinaryReduction_iff_isUnit_b₂_of_char_three [CharP (ResidueFi
   rw [hasGoodOrdinaryReduction_iff_isOrdinary_reduction, isOrdinary_iff_j_ne_zero_of_char_three,
     ne_eq, j_eq_zero_iff_of_char_three, reduction, map_b₂, ← ne_eq, residue_ne_zero_iff_isUnit]
 
-/-- **In residue characteristic `3`, good reduction is supersingular exactly when `b₂` is not a
-unit.** -/
+/-- *In residue characteristic $`3`, good reduction is supersingular exactly when {name}`b₂` is not
+a unit.* -/
 theorem hasGoodSupersingularReduction_iff_not_isUnit_b₂_of_char_three
     [CharP (ResidueField R) 3] [W.HasGoodReduction R] :
     W.HasGoodSupersingularReduction R 3 ↔ ¬IsUnit (W.integralModel R).b₂ := by

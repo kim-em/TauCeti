@@ -11,56 +11,76 @@ public import TauCeti.AlgebraicGeometry.EllipticCurve.Affine.Point.VariableChang
 public import TauCeti.AlgebraicGeometry.EllipticCurve.MordellWeil.NaiveHeight
 public import TauCeti.AlgebraicGeometry.EllipticCurve.MordellWeil.WeakMordellWeil
 public import TauCeti.NumberTheory.NumberField.IntegralClosure
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Finite generation of the group of rational points
 
-The descent is complete: the weak Mordell–Weil theorem gives that `E(K)/2E(K)` is finite, the
-naïve height satisfies the approximate parallelogram law and the Northcott property, and Mathlib's
-descent engine `AddCommGroup.fg_of_descent'` turns those two into finite generation of `E(K)`.
+The descent is complete: the weak Mordell–Weil theorem gives that $`E(K)/2E(K)` is finite, the naïve
+height satisfies the approximate parallelogram law and the Northcott property, and Mathlib's descent
+engine {name}`AddCommGroup.fg_of_descent'` turns those two into finite generation of $`E(K)`.
 Finiteness of the torsion subgroup comes out of the same two inputs and is Mathlib's
-`WeierstrassCurve.Affine.finite_torsion`.
+{name}`WeierstrassCurve.Affine.finite_torsion`.
 
 The statements are named for their conclusions: no declaration is called
-`mordellWeil`, and the classical name appears in docstrings only.
+{lit}`mordellWeil`, and the classical name appears in docstrings only.
 
 ## Main results
 
-* `WeierstrassCurve.Affine.fg_point` : `E(K)` is finitely generated, for a curve in the normal
-  form `y² = f(x)` over the fraction field of a Dedekind domain, under per-factor class-group and
-  unit-group finiteness.
-* `WeierstrassCurve.Affine.fg_point_of_variableChange` : the same for an arbitrary Weierstrass
-  curve, transferred along an admissible change of variables.
-* `WeierstrassCurve.Affine.fg_point_of_numberField` : **the Mordell–Weil theorem** — `E(K)` is
-  finitely generated for an elliptic curve over a number field.
+* {forward}`WeierstrassCurve.Affine.fg_point` : $`E(K)` is finitely generated, for a curve in the
+  normal form $`y^2 = f(x)` over the fraction field of a Dedekind domain, under per-factor
+  class-group and unit-group finiteness.
+* {forward}`WeierstrassCurve.Affine.fg_point_of_variableChange` : the same for an arbitrary
+  Weierstrass curve, transferred along an admissible change of variables.
+* {forward}`WeierstrassCurve.Affine.fg_point_of_numberField` : *the Mordell–Weil theorem* — $`E(K)`
+  is finitely generated for an elliptic curve over a number field.
 
 ## Instances
 
-Over a number field `F` the per-factor hypotheses of `fg_point` hold for every curve, and are
-registered as instances: `finite_classGroup_ringOfIntegersFactor` (the class number theorem) and
-`fg_units_ringOfIntegersFactor` (Dirichlet's unit theorem). The Mordell–Weil theorem itself is
-registered as the instance `moduleFinite_point_of_numberField`, so that `E(K)` is a finite
-`ℤ`-module and its rank is `Module.finrank ℤ E(K)`.
+Over a number field $`F` the per-factor hypotheses of
+{forward (full := WeierstrassCurve.Affine.fg_point)}`fg_point` hold for every curve, and are
+registered as instances:
+{forward (full := WeierstrassCurve.Affine.finite_classGroup_ringOfIntegersFactor)}`finite_classGroup_ringOfIntegersFactor`
+(the class number theorem) and
+{forward (full := WeierstrassCurve.Affine.fg_units_ringOfIntegersFactor)}`fg_units_ringOfIntegersFactor`
+(Dirichlet's unit theorem). The Mordell–Weil theorem itself is registered as the instance
+{forward (full := WeierstrassCurve.Affine.moduleFinite_point_of_numberField)}`moduleFinite_point_of_numberField`,
+so that $`E(K)` is a finite $`\mathbb{Z}`-module and its rank is
+$`\operatorname{finrank}_{\mathbb{Z}} E(K)`.
 
-## Two divergences from the source, both forced by what is already on `main`
+## Two divergences from the source, both forced by what is already on the main branch
 
-*Unit groups are `Monoid.FG`, not `Group.FG`.* The source states `fg_point` with
-`Group.FG (ringOfIntegersFactor R p)ˣ`, but `main`'s weak Mordell–Weil theorem
-(`finiteIndex_range_nsmulAddMonoidHom_two`) takes `Monoid.FG`. Matching `main` avoids an
-impedance mismatch at the one place the hypothesis is used; `Group.fg_iff_monoid_fg` converts,
-and the instance `fg_units_ringOfIntegersFactor` does exactly that when discharging it from
-Dirichlet's theorem.
+_Unit groups are {name}`Monoid.FG`, not {name}`Group.FG`._ The source states
+{forward (full := WeierstrassCurve.Affine.fg_point)}`fg_point` with the hypothesis
+{name}`Group.FG` on the unit group of each ring
+{name (full := WeierstrassCurve.Affine.ringOfIntegersFactor)}`ringOfIntegersFactor`, but the main
+branch's weak Mordell–Weil theorem
+({name (full := WeierstrassCurve.Affine.finiteIndex_range_nsmulAddMonoidHom_two)}`finiteIndex_range_nsmulAddMonoidHom_two`)
+takes {name}`Monoid.FG`. Matching the main branch avoids an impedance mismatch at the one place the
+hypothesis is used; {name}`Group.fg_iff_monoid_fg` converts, and the instance
+{forward (full := WeierstrassCurve.Affine.fg_units_ringOfIntegersFactor)}`fg_units_ringOfIntegersFactor`
+does exactly that when discharging it from Dirichlet's theorem.
 
-*The finiteness inputs are `TauCeti`'s.* `NumberField.finite_classGroup_integralClosure` and
-`NumberField.fg_units_integralClosure` are in
-`TauCeti.NumberTheory.NumberField.IntegralClosure`, since they are general number theory and
+_The finiteness inputs are TauCeti's._ {name}`NumberField.finite_classGroup_integralClosure` and
+{name}`NumberField.fg_units_integralClosure` are in
+{module}`TauCeti.NumberTheory.NumberField.IntegralClosure`, since they are general number theory and
 mention no curve.
 
 ## References
 
-* [M. Stoll, *EllipticCurves*](https://github.com/MichaelStollBayreuth/EllipticCurves), commit
-  `66889eada51a74c2f5dfb7fb5909b0b5a0a2d96e`, `EllipticCurves/MordellWeil.lean` (`:350`, `:371`,
-  `:390`, `:416`), Apache-2.0. The proofs are that file's.
+* [M. Stoll, _EllipticCurves_](https://github.com/MichaelStollBayreuth/EllipticCurves), commit
+  [66889eada51a74c2f5dfb7fb5909b0b5a0a2d96e][EllipticCurves-66889ea],
+  [EllipticCurves/MordellWeil.lean][MordellWeil] ([:350][MordellWeil-350], [:371][MordellWeil-371],
+  [:390][MordellWeil-390], [:416][MordellWeil-416]), Apache-2.0. The proofs are that file's.
+
+[EllipticCurves-66889ea]: https://github.com/MichaelStollBayreuth/EllipticCurves/tree/66889eada51a74c2f5dfb7fb5909b0b5a0a2d96e
+[MordellWeil]: https://github.com/MichaelStollBayreuth/EllipticCurves/blob/66889eada51a74c2f5dfb7fb5909b0b5a0a2d96e/EllipticCurves/MordellWeil.lean
+[MordellWeil-350]: https://github.com/MichaelStollBayreuth/EllipticCurves/blob/66889eada51a74c2f5dfb7fb5909b0b5a0a2d96e/EllipticCurves/MordellWeil.lean#L350
+[MordellWeil-371]: https://github.com/MichaelStollBayreuth/EllipticCurves/blob/66889eada51a74c2f5dfb7fb5909b0b5a0a2d96e/EllipticCurves/MordellWeil.lean#L371
+[MordellWeil-390]: https://github.com/MichaelStollBayreuth/EllipticCurves/blob/66889eada51a74c2f5dfb7fb5909b0b5a0a2d96e/EllipticCurves/MordellWeil.lean#L390
+[MordellWeil-416]: https://github.com/MichaelStollBayreuth/EllipticCurves/blob/66889eada51a74c2f5dfb7fb5909b0b5a0a2d96e/EllipticCurves/MordellWeil.lean#L416
 -/
 
 public section
@@ -76,18 +96,19 @@ section Northcott
 variable [AdmissibleAbsValues F] [Northcott (logHeight₁ (K := F))]
 variable [DecidableEq F] [W.toAffine.IsElliptic]
 
-/-- **The Mordell–Weil theorem**, general version: `E(K)` is finitely generated, for an elliptic
-curve `E` given by an equation `y² = f(x)` with a monic cubic `f` (`a₁ = a₃ = 0`) over a field `K`
-such that `K` has admissible absolute values with the Northcott property, `K` is the fraction
-field of a Dedekind domain `R`, and for each irreducible factor `p` of `f` the integral closure of
-`R` in `K[X] ⧸ (p)` has finite class group and finitely generated unit group.
+/-- *The Mordell–Weil theorem*, general version: $`E(K)` is finitely generated, for an elliptic
+curve $`E` given by an equation $`y^2 = f(x)` with a monic cubic {name}`f` ($`a_1 = a_3 = 0`) over a
+field $`K` such that $`K` has admissible absolute values with the Northcott property, $`K` is the
+fraction field of a Dedekind domain {lean}`R`, and for each irreducible factor $`p` of {name}`f` the
+integral closure of {lean}`R` in $`K[X] / (p)` has finite class group and finitely generated unit
+group.
 
-For `K` a number field all of these hold; see `fg_point_of_numberField`.
+For $`K` a number field all of these hold; see {forward}`fg_point_of_numberField`.
 
-The per-factor hypotheses cannot be replaced by the corresponding hypotheses on `R` itself: by a
-theorem of Claborn, refined by Leedham-Green and by Clark, *every* abelian group is the class
+The per-factor hypotheses cannot be replaced by the corresponding hypotheses on {lean}`R` itself: by
+a theorem of Claborn, refined by Leedham-Green and by Clark, _every_ abelian group is the class
 group of the integral closure of a PID in a separable quadratic extension, so
-`Finite (ClassGroup R)` gives no control over the class groups of the factors. -/
+{lean}`Finite (ClassGroup R)` gives no control over the class groups of the factors. -/
 theorem fg_point (R : Type*) [CommRing R] [IsDedekindDomain R] [Algebra R F]
     [IsFractionRing R F] [W.IsCharNeTwoNF]
     [(p : W.f.Factors) → Finite (ClassGroup (W.ringOfIntegersFactor R p))]
@@ -97,12 +118,12 @@ theorem fg_point (R : Type*) [CommRing R] [IsDedekindDomain R] [Algebra R F]
   exact AddCommGroup.fg_of_descent' (W.finiteIndex_range_nsmulAddMonoidHom_two R)
     Point.naiveHeight_nonneg hC
 
-/-- **The Mordell–Weil theorem** for an arbitrary Weierstrass curve: `E(K)` is finitely generated,
-given an admissible change of variables `C` bringing `E` into the normal form `y² = f(x)`,
-together with the finiteness hypotheses of `fg_point` for the model `C • E`. The result transfers
-along the isomorphism of point groups `Point.addEquivVariableChange`.
+/-- *The Mordell–Weil theorem* for an arbitrary Weierstrass curve: $`E(K)` is finitely generated,
+given an admissible change of variables {lean}`C` bringing $`E` into the normal form $`y^2 = f(x)`,
+together with the finiteness hypotheses of {name}`fg_point` for the model $`C \cdot E`. The result
+transfers along the isomorphism of point groups {name}`Point.addEquivVariableChange`.
 
-Such a `C` exists whenever `2` is invertible in `K`, by completing the square. -/
+Such a {lean}`C` exists whenever $`2` is invertible in $`K`, by completing the square. -/
 theorem fg_point_of_variableChange (R : Type*) [CommRing R] [IsDedekindDomain R] [Algebra R F]
     [IsFractionRing R F] (C : VariableChange F) [(C • W).IsCharNeTwoNF]
     [(p : (C • W).toAffine.f.Factors) →
@@ -120,14 +141,14 @@ section NumberField
 
 variable {F : Type*} [Field F] [NumberField F]
 
-/-- The **class number theorem** for the field factors of the étale algebra of a curve over a
-number field: the ring of integers of each factor `F[X] ⧸ (p)` has finite class group. -/
+/-- The *class number theorem* for the field factors of the étale algebra of a curve over a
+number field: the ring of integers of each factor $`F[X] / (p)` has finite class group. -/
 instance finite_classGroup_ringOfIntegersFactor (W : Affine F) (p : W.f.Factors) :
     Finite (ClassGroup (W.ringOfIntegersFactor (𝓞 F) p)) :=
   NumberField.finite_classGroup_integralClosure F (AdjoinRoot (p : Polynomial F))
 
-/-- **Dirichlet's unit theorem** for the field factors of the étale algebra of a curve over a
-number field: the ring of integers of each factor `F[X] ⧸ (p)` has finitely generated unit
+/-- *Dirichlet's unit theorem* for the field factors of the étale algebra of a curve over a
+number field: the ring of integers of each factor $`F[X] / (p)` has finitely generated unit
 group. -/
 instance fg_units_ringOfIntegersFactor (W : Affine F) (p : W.f.Factors) :
     Monoid.FG (W.ringOfIntegersFactor (𝓞 F) p)ˣ :=
@@ -136,19 +157,19 @@ instance fg_units_ringOfIntegersFactor (W : Affine F) (p : W.f.Factors) :
 
 variable [DecidableEq F] {W : Affine F} [W.toAffine.IsElliptic]
 
-/-- **The Mordell–Weil theorem**: the group `E(K)` of `K`-rational points of an elliptic curve `E`
-over a number field `K` is finitely generated.
+/-- *The Mordell–Weil theorem*: the group $`E(K)` of $`K`-rational points of an elliptic curve $`E`
+over a number field $`K` is finitely generated.
 
 The square on the left-hand side is completed by an admissible change of variables, possible since
-`K` has characteristic zero, and the finiteness hypotheses of `fg_point` for the resulting model
-are the class number theorem and Dirichlet's unit theorem. -/
+$`K` has characteristic zero, and the finiteness hypotheses of {name}`fg_point` for the resulting
+model are the class number theorem and Dirichlet's unit theorem. -/
 theorem fg_point_of_numberField : AddGroup.FG W.Point := by
   have := invertibleOfNonzero (two_ne_zero (α := F))
   obtain ⟨C, hC⟩ := exists_variableChange_isCharNeTwoNF (W := W)
   exact fg_point_of_variableChange (𝓞 F) C
 
-/-- **The Mordell–Weil theorem** as an instance: the group `E(K)` of `K`-rational points of an
-elliptic curve `E` over a number field `K` is a finitely generated `ℤ`-module. -/
+/-- *The Mordell–Weil theorem* as an instance: the group $`E(K)` of $`K`-rational points of an
+elliptic curve $`E` over a number field $`K` is a finitely generated $`\mathbb{Z}`-module. -/
 instance moduleFinite_point_of_numberField : Module.Finite ℤ W.Point :=
   Module.Finite.iff_addGroup_fg.mpr fg_point_of_numberField
 

@@ -8,47 +8,55 @@ module
 public import TauCeti.AlgebraicGeometry.EllipticCurve.Scheme.Geom.BaseChange.Limit
 public import TauCeti.AlgebraicGeometry.EllipticCurve.Scheme.Geom.ExactOrder.Locus
 public import TauCeti.AlgebraicGeometry.Limits.GrpObj
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# Spreading out points of exact order `N`
+# Spreading out points of exact order $`N`
 
-Let `S = lim Dⱼ` be the limit of a cofiltered diagram of quasi-compact quasi-separated schemes with
-affine transition maps, and let `E` be an elliptic curve over a member `Dᵢ`. This file spreads out
-points of `E` and Drinfeld's points of exact order `N`, the `[Γ₁(N)]`-structures of Katz and Mazur,
-from `S` to some member `Dⱼ`.
+Let $`S = \lim D_j` be the limit of a cofiltered diagram of quasi-compact quasi-separated schemes
+with affine transition maps, and let $`E` be an elliptic curve over a member $`D_i`. This file
+spreads out points of $`E` and Drinfeld's points of exact order $`N`, the
+$`[\Gamma_1(N)]`-structures of Katz and Mazur, from $`S` to some member $`D_j`.
 
-* Every `S`-point of the base change `E_S` is the base change of a `Dⱼ`-point of the base change
-  `E_{Dⱼ}`, for some `j ⟶ i` (`EllipticCurveGeom.exists_pointsPullback_baseChangeMap_eq`, in
-  `TauCeti.AlgebraicGeometry.EllipticCurve.Scheme.Geom.BaseChange.Limit`).
-* If the base change of a `Dᵢ`-point `P` to `S` has exact order `N`, then so does its base change
-  to some `Dⱼ` (`EllipticCurveGeom.exists_isOfExactOrder_pointsPullback_baseChange`). Having exact
-  order `N` says that the divisor `[P] + [2P] + ⋯ + [NP]` is a subgroup scheme, a scheme-theoretic
-  condition rather than a condition on points, and the divisor is finite locally free, so this is
-  the spreading out of subgroup structures on finitely presented schemes
-  (`CategoryTheory.Limits.IsLimit.exists_grpObj_isMonHom_overPullback`), through the
-  characterisation `EllipticCurveGeom.isOfExactOrder_pointsPullback_baseChange_iff` of exact order
-  after base change.
-* Combining the two, every `S`-point of exact order `N` of `E_S` is the base change of a `Dⱼ`-point
-  of exact order `N` of `E_{Dⱼ}`, for some `j ⟶ i`
-  (`EllipticCurveGeom.exists_isOfExactOrder_pointsPullback_baseChangeMap_eq`).
+* Every $`S`-point of the base change $`E_S` is the base change of a $`D_j`-point of the base change
+  $`E_{D_j}`, for some $`j \longrightarrow i`
+  ({name (full := TauCeti.AlgebraicGeometry.EllipticCurveGeom.exists_pointsPullback_baseChangeMap_eq)}`EllipticCurveGeom.exists_pointsPullback_baseChangeMap_eq`,
+  in {module}`TauCeti.AlgebraicGeometry.EllipticCurve.Scheme.Geom.BaseChange.Limit`).
+* If the base change of a $`D_i`-point $`P` to $`S` has exact order $`N`, then so does its base
+  change to some $`D_j`
+  ({forward (full := TauCeti.AlgebraicGeometry.EllipticCurveGeom.exists_isOfExactOrder_pointsPullback_baseChange)}`EllipticCurveGeom.exists_isOfExactOrder_pointsPullback_baseChange`).
+  Having exact order $`N` says that the divisor $`[P] + [2P] + \cdots + [NP]` is a subgroup scheme,
+  a scheme-theoretic condition rather than a condition on points, and the divisor is finite locally
+  free, so this is the spreading out of subgroup structures on finitely presented schemes
+  ({name}`CategoryTheory.Limits.IsLimit.exists_grpObj_isMonHom_overPullback`), through the
+  characterisation
+  {name (full := TauCeti.AlgebraicGeometry.EllipticCurveGeom.isOfExactOrder_pointsPullback_baseChange_iff)}`EllipticCurveGeom.isOfExactOrder_pointsPullback_baseChange_iff`
+  of exact order after base change.
+* Combining the two, every $`S`-point of exact order $`N` of $`E_S` is the base change of a
+  $`D_j`-point of exact order $`N` of $`E_{D_j}`, for some $`j \longrightarrow i`
+  ({forward (full := TauCeti.AlgebraicGeometry.EllipticCurveGeom.exists_isOfExactOrder_pointsPullback_baseChangeMap_eq)}`EllipticCurveGeom.exists_isOfExactOrder_pointsPullback_baseChangeMap_eq`).
 
-The base change of `E` along `j ⟶ i` is related to its base change to `S` by the canonical map
-`E.baseChangeMap`, which forms a pullback square with the structure morphisms
-(`EllipticCurveGeom.isPullback_baseChangeMap`); base change of points is taken along this square.
+The base change of $`E` along $`j \longrightarrow i` is related to its base change to $`S` by the
+canonical map {name}`TauCeti.AlgebraicGeometry.EllipticCurveGeom.baseChangeMap` of $`E`, which forms
+a pullback square with the structure morphisms
+({name (full := TauCeti.AlgebraicGeometry.EllipticCurveGeom.isPullback_baseChangeMap)}`EllipticCurveGeom.isPullback_baseChangeMap`);
+base change of points is taken along this square.
 
 ## Main results
 
-* `TauCeti.AlgebraicGeometry.EllipticCurveGeom.exists_isOfExactOrder_pointsPullback_baseChange`:
-  having exact order `N` spreads out along cofiltered limits.
-* `EllipticCurveGeom.exists_isOfExactOrder_pointsPullback_baseChangeMap_eq`: points of exact
-  order `N` spread out along cofiltered limits.
+* {forward}`TauCeti.AlgebraicGeometry.EllipticCurveGeom.exists_isOfExactOrder_pointsPullback_baseChange`:
+  having exact order $`N` spreads out along cofiltered limits.
+* {forward (full := TauCeti.AlgebraicGeometry.EllipticCurveGeom.exists_isOfExactOrder_pointsPullback_baseChangeMap_eq)}`EllipticCurveGeom.exists_isOfExactOrder_pointsPullback_baseChangeMap_eq`:
+  points of exact order $`N` spread out along cofiltered limits.
 
 ## References
 
-* A. Grothendieck, *Éléments de géométrie algébrique IV*, Troisième partie, §8.
+* A. Grothendieck, _Éléments de géométrie algébrique IV_, Troisième partie, §8.
 * The Stacks Project, [Tag 01ZC](https://stacks.math.columbia.edu/tag/01ZC).
-* N. M. Katz and B. Mazur, *Arithmetic Moduli of Elliptic Curves*, §1.4 (points of exact
-  order `N`) and §3.2 (`[Γ₁(N)]`-structures).
+* N. M. Katz and B. Mazur, _Arithmetic Moduli of Elliptic Curves_, §1.4 (points of exact
+  order $`N`) and §3.2 ($`[\Gamma_1(N)]`-structures).
 -/
 
 public section
@@ -67,10 +75,11 @@ variable {I : Type u} [Category.{u} I] [IsCofiltered I] {D : I ⥤ Scheme.{u}}
   (E : EllipticCurveGeom (D.obj i))
 
 include hc in
-/-- **Spreading out exact order.** Let `S = lim Dⱼ` be a cofiltered limit of quasi-compact
-quasi-separated schemes with affine transition maps, let `E` be an elliptic curve over a member
-`Dᵢ`, and let `P` be a `Dᵢ`-point of `E`. If the base change of `P` to `S` has exact order `N`, then
-so does its base change to `Dⱼ`, for some `j ⟶ i`. -/
+/-- *Spreading out exact order.* Let $`S = \lim D_j` be a cofiltered limit of quasi-compact
+quasi-separated schemes with affine transition maps, let {lean}`E` be an elliptic curve over a
+member $`D_i`, and let {lean}`P` be a $`D_i`-point of {lean}`E`. If the base change of {lean}`P` to
+$`S` has exact order {lean}`N`, then so does its base change to $`D_j`, for some
+$`j \longrightarrow i`. -/
 theorem exists_isOfExactOrder_pointsPullback_baseChange
     (P : 𝟙_ (Over (D.obj i)) ⟶ Over.mk E.structureMap) {N : ℕ}
     (h : (E.baseChange (c.π.app i)).IsOfExactOrder
@@ -92,11 +101,11 @@ theorem exists_isOfExactOrder_pointsPullback_baseChange
   exact ⟨j, g, (E.isOfExactOrder_pointsPullback_baseChange_iff _ P N).mpr ⟨_, hg⟩⟩
 
 include hc in
-/-- **Spreading out points of exact order `N`**, that is, `[Γ₁(N)]`-structures. Let `S = lim Dⱼ` be
-a cofiltered limit of quasi-compact quasi-separated schemes with affine transition maps, and let `E`
-be an elliptic curve over a member `Dᵢ`. Every `S`-point of exact order `N` of the base change
-`E_S` of `E` is, for some `j ⟶ i`, the base change of a `Dⱼ`-point of exact order `N` of the base
-change `E_{Dⱼ}`. -/
+/-- *Spreading out points of exact order {lean}`N`*, that is, $`[\Gamma_1(N)]`-structures. Let
+$`S = \lim D_j` be a cofiltered limit of quasi-compact quasi-separated schemes with affine
+transition maps, and let {lean}`E` be an elliptic curve over a member $`D_i`. Every $`S`-point of
+exact order {lean}`N` of the base change $`E_S` of {lean}`E` is, for some $`j \longrightarrow i`,
+the base change of a $`D_j`-point of exact order {lean}`N` of the base change $`E_{D_j}`. -/
 theorem exists_isOfExactOrder_pointsPullback_baseChangeMap_eq
     {P : 𝟙_ (Over c.pt) ⟶ Over.mk (E.baseChange (c.π.app i)).structureMap} {N : ℕ}
     (h : (E.baseChange (c.π.app i)).IsOfExactOrder P N) :

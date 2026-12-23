@@ -10,64 +10,77 @@ import TauCeti.Algebra.Order.GroupWithZero.WithZeroInt
 import TauCeti.RingTheory.DedekindDomain.AdicValuation.FieldNorm
 import TauCeti.RingTheory.Polynomial.Resultant.AdjoinRoot
 import TauCeti.RingTheory.Valuation.Root.Monic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# Step 6 of weak Mordell–Weil at primes where `disc f` is squarefree
+# Step 6 of weak Mordell–Weil at primes where $`\operatorname{disc}(f)` is squarefree
 
-Let `W : y² = f(x) = x³ + a₂x² + a₄x + a₆` be an elliptic curve in characteristic `≠ 2` normal form
-over the fraction field `K` of a Dedekind domain `R`, and let `v` be a prime of `R` at which `a₂`,
-`a₄` and `a₆` are integral. Step 6 of the weak Mordell–Weil theorem
-(`WeierstrassCurve.Affine.range_μ_le_selmerGroupA`) shows that the `x - T` map is unramified above
-`v` when the discriminant `disc f` of the cubic is a `v`-unit. This file shows that the same holds
-when `disc f` vanishes to order at most `1` at `v`, that is when `exp (-1) ≤ v (disc f)`.
+Let $`W : y^2 = f(x) = x^3 + a_2x^2 + a_4x + a_6` be an elliptic curve in characteristic $`\ne 2`
+normal form over the fraction field $`K` of a Dedekind domain $`R`, and let $`v` be a prime of $`R`
+at which $`a_2`, $`a_4` and $`a_6` are integral. Step 6 of the weak Mordell–Weil theorem
+({name}`WeierstrassCurve.Affine.range_μ_le_selmerGroupA`) shows that the $`x - T` map is unramified
+above $`v` when the discriminant $`\operatorname{disc}(f)` of the cubic is a $`v`-unit. This file
+shows that the same holds when $`\operatorname{disc}(f)` vanishes to order at most $`1` at $`v`,
+that is when $`\exp(-1) \le v(\operatorname{disc}(f))`.
 
-The argument is a parity count over all primes `w` above `v` of all field factors `K[X] ⧸ (p)` of
-the étale algebra, with `θ` the image of `T` in each factor. Since `N(f'(T)) = -disc f`
-(`WeierstrassCurve.Affine.norm_mk_derivative_f`), the valuation of a norm
-(`IsDedekindDomain.HeightOneSpectrum.valuation_norm`) gives
-`∏_{(p, w)} w(f' θ) ^ f(w ∣ v) = v (disc f) ≥ exp (-1)`, with every factor integral. So `f' θ` is a
-`w`-unit at every pair `(p, w)` except at most one, and an exceptional pair has inertia degree `1`.
-At the pairs where `f' θ` is a unit, the valuation of `x - θ` is even by the arithmetic core of
-Step 6 (`WeierstrassCurve.Affine.even_valuationOfNeZero_sub_root`). For a point `(x, y)` with
-`f x ≠ 0` the same formula applied to `N(x - T) = f(x) = y²` gives
-`∏_{(p, w)} w(x - θ) ^ f(w ∣ v) = v(y)²`, and since the exceptional pair enters with exponent `1`
-its valuation is even as well. At a rational root `x` of `f`, the factorization
-`disc f = disc(f / (X - x)) · f'(x)²` (`WeierstrassCurve.Affine.discr_f_eq_mul_sq_of_eval_eq_zero`)
-shows that `f'(x)` is a `v`-unit, since `exp (-1)` is not a square.
+The argument is a parity count over all primes $`w` above $`v` of all field factors $`K[X] / (p)` of
+the étale algebra, with $`\theta` the image of $`T` in each factor. Since
+$`N(f'(T)) = -\operatorname{disc}(f)` ({name}`WeierstrassCurve.Affine.norm_mk_derivative_f`), the
+valuation of a norm ({name}`IsDedekindDomain.HeightOneSpectrum.valuation_norm`) gives
+$`\prod_{(p, w)} w(f'(\theta))^{f(w \mid v)} = v(\operatorname{disc}(f)) \ge \exp(-1)`, with every
+factor integral. So $`f' \theta` is a $`w`-unit at every pair $`(p, w)` except at most one, and an
+exceptional pair has inertia degree $`1`. At the pairs where $`f' \theta` is a unit, the valuation
+of $`x - \theta` is even by the arithmetic core of Step 6
+({name}`WeierstrassCurve.Affine.even_valuationOfNeZero_sub_root`). For a point $`(x, y)` with
+$`f x \ne 0` the same formula applied to $`N(x - T) = f(x) = y^2` gives
+$`\prod_{(p, w)} w(x - \theta)^f(w \mid v) = v(y)^2`, and since the exceptional pair enters with
+exponent $`1` its valuation is even as well. At a rational root $`x` of $`f`, the factorization
+$`\operatorname{disc}(f) = \operatorname{disc}(f / (X - x)) \cdot f'(x)^2`
+({name}`WeierstrassCurve.Affine.discr_f_eq_mul_sq_of_eval_eq_zero`) shows that $`f'(x)` is a
+$`v`-unit, since $`\exp (-1)` is not a square.
 
-Over a number field this means that the `2`-Selmer group is unramified outside the primes at which
-a coefficient has a pole or `disc f` vanishes to order at least `2`. For instance for
-`y² = x³ - x + 1` over `ℚ`, with `disc f = -23` squarefree, no finite prime imposes ramification.
+Over a number field this means that the $`2`-Selmer group is unramified outside the primes at which
+a coefficient has a pole or $`\operatorname{disc}(f)` vanishes to order at least $`2`. For instance
+for $`y^2 = x^3 - x + 1` over $`\mathbb{Q}`, with $`\operatorname{disc}(f) = -23` squarefree, no
+finite prime imposes ramification.
 
-The norm formula uses the relative norm of ideals, so `K` is assumed to be a perfect field, as it
-is in the arithmetic applications, where `K` is a number field or one of its completions.
+The norm formula uses the relative norm of ideals, so $`K` is assumed to be a perfect field, as it
+is in the arithmetic applications, where $`K` is a number field or one of its completions.
 
 ## Main results
 
-* `WeierstrassCurve.Affine.valuation_deriv_eval_eq_one_of_exp_neg_one_le`: at a root `x` of `f`,
-  with integral coefficients and `exp (-1) ≤ ν (disc f)`, the derivative `f' x` is a `ν`-unit.
-* `WeierstrassCurve.Affine.even_valuationOfNeZero_sub_root_of_exp_neg_one_le`: with integral
-  coefficients and `exp (-1) ≤ v (disc f)`, the valuation of `x - θ` is even at every prime above
-  `v` of every field factor.
-* `WeierstrassCurve.Affine.range_μ_le_selmerGroupA_of_exp_neg_one_le`: Step 6 for every set `S`
-  outside which the coefficients are integral and `exp (-1) ≤ v (disc f)`.
+* {forward}`WeierstrassCurve.Affine.valuation_deriv_eval_eq_one_of_exp_neg_one_le`: at a root $`x`
+  of $`f`, with integral coefficients and $`\exp(-1) \le \nu(\operatorname{disc}(f))`, the
+  derivative $`f'(x)` is a $`\nu`-unit.
+* {forward}`WeierstrassCurve.Affine.even_valuationOfNeZero_sub_root_of_exp_neg_one_le`: with
+  integral coefficients and $`\exp(-1) \le v(\operatorname{disc}(f))`, the valuation of
+  $`x - \theta` is even at every prime above $`v` of every field factor.
+* {forward}`WeierstrassCurve.Affine.range_μ_le_selmerGroupA_of_exp_neg_one_le`: Step 6 for every set
+  $`S` outside which the coefficients are integral and $`\exp(-1) \le v(\operatorname{disc}(f))`.
 
 ## Provenance
 
-The argument follows Michael Stoll's `EllipticCurves` project
-(`github.com/MichaelStollBayreuth/EllipticCurves`, Apache-2.0), revision `3bfe124`:
-`EllipticCurves/SelmerGroup.lean`, section `OddPlace` (the critical-factor parity argument, there
-over the completion of a number field at a place, with the unique prime of each local field factor)
-and section `WithZeroArith` (the value-group lemmas, adapted in
-`TauCeti.Algebra.Order.GroupWithZero.WithZeroInt`), and
-`EllipticCurves/WeakMordellWeil.lean`, section `DerivativeUnit`
-(`valuation_deriv_eval_eq_one_of_exp_neg_one_le`, there `valuation_deriv_eval_eq_one`). Here the
-statements are proved over a Dedekind domain, with the norm formula summed over all primes above
-`v`.
+The argument follows Michael Stoll's EllipticCurves project
+([github.com/MichaelStollBayreuth/EllipticCurves][EllipticCurves], Apache-2.0), revision
+[3bfe124][EllipticCurves-3bfe124]: [EllipticCurves/SelmerGroup.lean][SelmerGroup], section OddPlace
+(the critical-factor parity argument, there over the completion of a number field at a place, with
+the unique prime of each local field factor) and section WithZeroArith (the value-group lemmas,
+adapted in {module}`TauCeti.Algebra.Order.GroupWithZero.WithZeroInt`), and
+[EllipticCurves/WeakMordellWeil.lean][WeakMordellWeil], section DerivativeUnit
+({forward (full := WeierstrassCurve.Affine.valuation_deriv_eval_eq_one_of_exp_neg_one_le)}`valuation_deriv_eval_eq_one_of_exp_neg_one_le`,
+there the source's derivative-unit lemma). Here the statements are proved over a Dedekind domain,
+with the norm formula summed over all primes above $`v`.
 
 ## References
 
-* [J. Silverman, *The Arithmetic of Elliptic Curves*][silverman2009], VIII.1 and X.1.
+* {cite "silverman2009"}[J. Silverman, _The Arithmetic of Elliptic Curves_], VIII.1 and X.1.
+
+[EllipticCurves]: https://github.com/MichaelStollBayreuth/EllipticCurves
+[EllipticCurves-3bfe124]: https://github.com/MichaelStollBayreuth/EllipticCurves/tree/3bfe12446d7b2f5ac5c4ca138c932620fe24331c
+[SelmerGroup]: https://github.com/MichaelStollBayreuth/EllipticCurves/blob/3bfe12446d7b2f5ac5c4ca138c932620fe24331c/EllipticCurves/SelmerGroup.lean
+[WeakMordellWeil]: https://github.com/MichaelStollBayreuth/EllipticCurves/blob/3bfe12446d7b2f5ac5c4ca138c932620fe24331c/EllipticCurves/WeakMordellWeil.lean
 -/
 
 public section
@@ -85,9 +98,11 @@ local notation:max "𝕃" p:max => AdjoinRoot (p : K[X])
 local notation:max "ι" p:max => algebraMap K (AdjoinRoot (p : K[X]))
 local notation:max "θ" p:max => AdjoinRoot.root (p : K[X])
 
-/-- At a root `x` of `f`, if `a₂`, `a₄` and `a₆` are `ν`-integral and `exp (-1) ≤ ν (disc f)`, then
-`f' x = 3x² + 2a₂x + a₄` is a `ν`-unit: `disc f` is the integral discriminant of the cofactor
-`f / (X - x)` times `(f' x)²`, and `exp (-1)` is not a square. -/
+/-- At a root {lean}`x` of {name}`f`, if {name}`a₂`, {name}`a₄` and {name}`a₆` are
+{lean}`ν`-integral and $`\exp(-1) \le \nu(\operatorname{disc}(f))`, then
+$`f' x = 3x^2 + 2a_2x + a_4` is a {lean}`ν`-unit: $`\operatorname{disc}(f)` is the integral
+discriminant of the cofactor $`f / (X - x)` times $`(f' x)^2`, and {lean}`exp (-1)` is not a square.
+-/
 theorem valuation_deriv_eval_eq_one_of_exp_neg_one_le {ν : Valuation K ℤᵐ⁰} {x : K}
     (hx : W.f.eval x = 0) (ha₂ : ν W.a₂ ≤ 1) (ha₄ : ν W.a₄ ≤ 1) (ha₆ : ν W.a₆ ≤ 1)
     (hd : exp (-1) ≤ ν W.f.discr) :
@@ -106,7 +121,8 @@ theorem valuation_deriv_eval_eq_one_of_exp_neg_one_le {ν : Valuation K ℤᵐ�
 
 variable [W.IsElliptic] [W.IsCharNeTwoNF]
 
-/-- The `x - T` representative of a point with `f x ≠ 0`, projected to a field factor, is a unit. -/
+/-- The $`x - T` representative of a point with $`f x \ne 0`, projected to a field factor, is a
+unit. -/
 private lemma isUnit_algebraMap_sub_root {x : K} (hx : W.f.eval x ≠ 0) (p : W.f.Factors) :
     IsUnit (ι p x - θ p) := by
   have h := (isUnit_mk_sub_X_of_eval_f_ne_zero hx).map
@@ -133,14 +149,15 @@ private noncomputable instance instFintypeLiesOver (v : HeightOneSpectrum R) (q 
     Fintype {w : HeightOneSpectrum (W.ringOfIntegersFactor R q) // w.asIdeal.LiesOver v.asIdeal} :=
   Fintype.ofFinite _
 
-/-- The pairs of a field factor `K[X] ⧸ (q)` and a prime of its ring of integers above `v`. -/
+/-- The pairs of a field factor $`K[X] / (q)` and a prime of its ring of integers above {lean}`v`.
+-/
 private abbrev PrimesAboveFactors (v : HeightOneSpectrum R) : Type _ :=
   Σ q : W.f.Factors,
     {w : HeightOneSpectrum (W.ringOfIntegersFactor R q) // w.asIdeal.LiesOver v.asIdeal}
 
-/-- The `v`-adic valuation of a norm from the étale algebra is the product, over the pairs of a
-field factor and a prime `w` above `v`, of the `w`-adic valuations of the components, weighted by
-the inertia degrees. -/
+/-- The {lean}`v`-adic valuation of a norm from the étale algebra is the product, over the pairs of
+a field factor and a prime $`w` above {lean}`v`, of the $`w`-adic valuations of the components,
+weighted by the inertia degrees. -/
 private lemma valuation_norm_eq_prod (v : HeightOneSpectrum R) (a : W.A) :
     v.valuation K (Algebra.norm K a) = ∏ i : W.PrimesAboveFactors R v,
       i.2.val.valuation (𝕃 i.1) (AdjoinRoot.projFactor W.f_ne_zero W.squarefree_f i.1 a) ^
@@ -150,8 +167,8 @@ private lemma valuation_norm_eq_prod (v : HeightOneSpectrum R) (a : W.A) :
   exact Finset.prod_congr rfl fun q _ ↦
     HeightOneSpectrum.valuation_norm (K := K) (L := 𝕃 q) (B := W.ringOfIntegersFactor R q) v _
 
-/-- Since `N(f'(T)) = -disc f`, the weighted product over the pairs `(q, w)` above `v` of the
-`w`-adic valuations of `f' θ` is `v (disc f)`. -/
+/-- Since $`N(f'(T)) = -\operatorname{disc}(f)`, the weighted product over the pairs $`(q, w)` above
+{lean}`v` of the $`w`-adic valuations of $`f' \theta` is $`v(\operatorname{disc}(f))`. -/
 private lemma prod_valuation_deriv_root (v : HeightOneSpectrum R) :
     ∏ i : W.PrimesAboveFactors R v, i.2.val.valuation (𝕃 i.1)
       (3 * θ i.1 ^ 2 + 2 * ι i.1 W.a₂ * θ i.1 + ι i.1 W.a₄) ^ i.2.val.asIdeal.inertiaDeg R =
@@ -161,8 +178,8 @@ private lemma prod_valuation_deriv_root (v : HeightOneSpectrum R) :
   rw [AdjoinRoot.projFactor_mk, derivative_f]
   simp [AdjoinRoot.mk_C, map_ofNat, ← AdjoinRoot.algebraMap_eq]
 
-/-- Since `N(x - T) = f x`, the weighted product over the pairs `(q, w)` above `v` of the `w`-adic
-valuations of `x - θ` is `v (f x)`. -/
+/-- Since $`N(x - T) = f(x)`, the weighted product over the pairs $`(q, w)` above {lean}`v` of the
+$`w`-adic valuations of $`x - \theta` is $`v(f(x))`. -/
 private lemma prod_valuation_algebraMap_sub_root (v : HeightOneSpectrum R) (x : K) :
     ∏ i : W.PrimesAboveFactors R v,
       i.2.val.valuation (𝕃 i.1) (ι i.1 x - θ i.1) ^ i.2.val.asIdeal.inertiaDeg R =
@@ -171,15 +188,16 @@ private lemma prod_valuation_algebraMap_sub_root (v : HeightOneSpectrum R) (x : 
     ← map_sub, W.valuation_norm_eq_prod R v]
   exact Finset.prod_congr rfl fun i _ ↦ by rw [W.projFactor_mk_C_sub_X]
 
-/-- **The arithmetic core of Step 6 where `disc f` has valuation at most `1`.** For `(x, y)` on `W`
-with `f x ≠ 0`, and `w` a prime of the ring of integers of the field factor `K[X] ⧸ (p)` such that
-`a₂`, `a₄` and `a₆` are integral and `exp (-1) ≤ v (disc f)` at the prime `v` under `w`, the
-`w`-adic valuation of `x - θ` is even.
+/-- *The arithmetic core of Step 6 where $`\operatorname{disc}(f)` has valuation at most $`1`.* For
+$`(x, y)` on {lean}`W` with $`f x \ne 0`, and {lean}`w` a prime of the ring of integers of the field
+factor $`K[X] / (p)` such that {name}`a₂`, {name}`a₄` and {name}`a₆` are integral and
+$`\exp(-1) \le v(\operatorname{disc}(f))` at the prime $`v` under {lean}`w`, the {lean}`w`-adic
+valuation of $`x - \theta` is even.
 
-When `f' θ` is a `w`-unit this is `even_valuationOfNeZero_sub_root`. Otherwise the norm of `f'(T)`
-shows that `w` has inertia degree `1` over `v` and that `f' θ` is a unit at all the other primes
-above `v` of all the field factors, and the norm `N(x - T) = y²` transfers the parity from those
-primes to `w`. -/
+When $`f' \theta` is a {lean}`w`-unit this is {name}`even_valuationOfNeZero_sub_root`. Otherwise the
+norm of $`f'(T)` shows that {lean}`w` has inertia degree $`1` over $`v` and that $`f' \theta` is a
+unit at all the other primes above $`v` of all the field factors, and the norm $`N(x - T) = y^2`
+transfers the parity from those primes to {lean}`w`. -/
 theorem even_valuationOfNeZero_sub_root_of_exp_neg_one_le (p : W.f.Factors) {x y : K}
     (h : W.Equation x y) (hx : W.f.eval x ≠ 0) (u : (𝕃 p)ˣ) (hu : (u : 𝕃 p) = ι p x - θ p)
     (w : HeightOneSpectrum (W.ringOfIntegersFactor R p))
@@ -233,7 +251,8 @@ variable {R} {S : Set (HeightOneSpectrum R)}
 
 include ha₂ ha₄ ha₆ hd
 
-/-- The `p`-component of `μX x` lies in the `2`-Selmer group of the factor `K[X] ⧸ (p)`. -/
+/-- The {lean}`p`-component of {lean}`W.μX x` lies in the $`2`-Selmer group of the factor
+$`K[X] / (p)`. -/
 private lemma μX_component_mem_selmerGroupFactor_of_exp_neg_one_le {x y : K} (h : W.Equation x y)
     (p : W.f.Factors) :
     AdjoinRoot.modPowEquivPiFactors W.f_ne_zero W.squarefree_f 2 (W.μX x) p ∈
@@ -253,10 +272,12 @@ private lemma μX_component_mem_selmerGroupFactor_of_exp_neg_one_le {x y : K} (h
 
 variable [DecidableEq K]
 
-/-- **Step 6 where `disc f` is squarefree**: the image of the descent map `μ` is contained in
-`A(S,2)` for every set `S` of primes of `R` outside which `a₂`, `a₄` and `a₆` are integral and
-`disc f` has valuation at most `1`, that is `exp (-1) ≤ v (disc f)`. This weakens the hypothesis of
-`range_μ_le_selmerGroupA`, which asks `disc f` to be a unit outside `S`. -/
+/-- *Step 6 where $`\operatorname{disc}(f)` is squarefree*: the image of the descent map {name}`μ`
+is contained in $`A(S,2)` for every set {lean}`S` of primes of {lean}`R` outside which {name}`a₂`,
+{name}`a₄` and {name}`a₆` are integral and $`\operatorname{disc}(f)` has valuation at most $`1`,
+that is $`\exp(-1) \le v(\operatorname{disc}(f))`. This weakens the hypothesis of
+{name}`range_μ_le_selmerGroupA`, which asks $`\operatorname{disc}(f)` to be a unit outside
+{lean}`S`. -/
 theorem range_μ_le_selmerGroupA_of_exp_neg_one_le : (μ (W := W)).range ≤ W.selmerGroupA R S := by
   rintro _ ⟨P, rfl⟩
   obtain ⟨P, rfl⟩ := Multiplicative.ofAdd.surjective P

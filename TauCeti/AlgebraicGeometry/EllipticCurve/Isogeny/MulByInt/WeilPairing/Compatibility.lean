@@ -14,31 +14,35 @@ import TauCeti.AlgebraicGeometry.EllipticCurve.Isogeny.Hom.PointMap
 import TauCeti.AlgebraicGeometry.EllipticCurve.Isogeny.MulByInt.Separability
 -- Proof-only: `τ_P^* ∘ φ^* = φ^* ∘ τ_{φ(P)}^*` for a separable isogeny `φ`.
 import TauCeti.AlgebraicGeometry.EllipticCurve.Isogeny.PointHom.Kernel
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Compatibility of the Weil pairings across levels
 
-Let `W` be an elliptic curve over a separably closed field `F`, and let `N = m k` be a positive
-integer invertible in `F`. The Weil pairings at the levels `N` and `m` are compatible
+Let $`W` be an elliptic curve over a separably closed field $`F`, and let $`N = m k` be a positive
+integer invertible in $`F`. The Weil pairings at the levels $`N` and $`m` are compatible
 (Silverman III.8.1(g)):
 
-    e_N(S, T) = e_m(k S, T)    for `S ∈ E[N]` and `T ∈ E[m]`,
+    e_N(S, T) = e_m(k S, T)    for $`S \in E[N]` and $`T \in E[m]`,
 
-as roots of unity in `F`; consequently `e_N(S, T) ^ k = e_m(k S, k T)` for `S, T ∈ E[N]`. At
-`N = ℓ ^ (n + 1)` and `m = ℓ ^ n` the second form says that the pairings `e_{ℓ ^ n}` are compatible
-with multiplication by `ℓ` on the torsion tower and the `ℓ`-th power map on the roots of unity,
-which is what assembling them into the `ℓ`-adic Weil pairing on the Tate module requires.
+as roots of unity in $`F`; consequently $`e_N(S, T)^k = e_m(k S, k T)` for $`S, T \in E[N]`. At
+$`N = \mathcal{l}^{n + 1}` and $`m = \mathcal{l}^n` the second form says that the pairings
+$`e_{\mathcal{l}^n}` are compatible with multiplication by $`\mathcal{l}` on the torsion tower and
+the $`\mathcal{l}`-th power map on the roots of unity, which is what assembling them into the
+$`\mathcal{l}`-adic Weil pairing on the Tate module requires.
 
 ## Main results
 
-* `TauCeti.Isogeny.coe_weilPairing_eq_coe_weilPairing_nsmul`: `e_N(S, T) = e_m(k S, T)` for
-  `S ∈ E[N]` and `T ∈ E[m]`.
-* `TauCeti.Isogeny.coe_weilPairing_pow_eq_coe_weilPairing_nsmul`: `e_N(S, T) ^ k = e_m(k S, k T)`
-  for `S, T ∈ E[N]`.
+* {forward}`TauCeti.Isogeny.coe_weilPairing_eq_coe_weilPairing_nsmul`: $`e_N(S, T) = e_m(k S, T)`
+  for $`S \in E[N]` and $`T \in E[m]`.
+* {forward}`TauCeti.Isogeny.coe_weilPairing_pow_eq_coe_weilPairing_nsmul`:
+  $`e_N(S, T)^k = e_m(k S, k T)` for $`S, T \in E[N]`.
 
 ## References
 
-* [J. Silverman, *The Arithmetic of Elliptic Curves*][silverman2009], III.8.1(g).
+* {cite "silverman2009"}[J. Silverman, _The Arithmetic of Elliptic Curves_], III.8.1(g).
 -/
 
 public section
@@ -80,9 +84,10 @@ to `[k]^* (τ_{k S}^* g)`, as `[k]` is a separable isogeny sending `S` to `k S`,
 
     e_N(S, T) = τ_S ([k]^* g) / [k]^* g = [k]^* (τ_{k S}^* g / g) = e_m(k S, T). -/
 
-/-- **The Weil pairings are compatible across levels** (Silverman III.8.1(g)): for `N = m k`
-invertible in `F`, `e_N(S, T) = e_m(k S, T)` for `S ∈ E[N]` and `T ∈ E[m]`, as roots of unity in
-`F`. The `m`-torsion point `k S` and the `N`-torsion point `T` are given as `S'` and `T'`. -/
+/-- *The Weil pairings are compatible across levels* (Silverman III.8.1(g)): for $`N = m k`
+invertible in {lean}`F`, $`e_N(S, T) = e_m(k S, T)` for $`S \in E[N]` and $`T \in E[m]`, as roots of
+unity in {lean}`F`. The {lean}`m`-torsion point $`k S` and the {lean}`N`-torsion point {lean}`T` are
+given as {lean}`S'` and {lean}`T'`. -/
 theorem coe_weilPairing_eq_coe_weilPairing_nsmul {k : ℕ} (hk : m * k = N)
     {S T' : Submodule.torsionBy ℤ W.toAffine.Point (N : ℤ)}
     {S' T : Submodule.torsionBy ℤ W.toAffine.Point (m : ℤ)}
@@ -125,9 +130,9 @@ theorem coe_weilPairing_eq_coe_weilPairing_nsmul {k : ℕ} (hk : m * k = N)
   rw [algebraMap_weilPairing W N hN hg', ← (mulByIntIsogeny W hψk).fieldPullback.commutes,
     algebraMap_weilPairing W m hm hg, map_div₀, ← hmove, Units.coe_map, MonoidHom.coe_ofClass]
 
-/-- **The Weil pairings are compatible with the torsion tower**: for `N = m k` invertible in `F`,
-`e_N(S, T) ^ k = e_m(k S, k T)` for `S, T ∈ E[N]`, as roots of unity in `F`. The `m`-torsion
-points `k S` and `k T` are given as `S'` and `T'`. -/
+/-- *The Weil pairings are compatible with the torsion tower*: for $`N = m k` invertible in
+{lean}`F`, $`e_N(S, T)^k = e_m(k S, k T)` for $`S, T \in E[N]`, as roots of unity in {lean}`F`. The
+{lean}`m`-torsion points $`k S` and $`k T` are given as {lean}`S'` and {lean}`T'`. -/
 theorem coe_weilPairing_pow_eq_coe_weilPairing_nsmul {k : ℕ} (hk : m * k = N)
     {S T : Submodule.torsionBy ℤ W.toAffine.Point (N : ℤ)}
     {S' T' : Submodule.torsionBy ℤ W.toAffine.Point (m : ℤ)}

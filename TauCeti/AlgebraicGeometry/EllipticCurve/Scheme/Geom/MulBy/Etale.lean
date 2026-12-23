@@ -8,6 +8,9 @@ module
 public import TauCeti.AlgebraicGeometry.EllipticCurve.Scheme.Geom.MulBy
 public import TauCeti.AlgebraicGeometry.GroupScheme.Multiplication.Etale
 import TauCeti.AlgebraicGeometry.Scheme.CoefficientInvertibility
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Étale multiplication on an elliptic curve over an arbitrary base
@@ -20,12 +23,12 @@ division points through infinitesimal thickenings.
 
 ## Main results
 
-* `TauCeti.AlgebraicGeometry.EllipticCurveGeom.etale_mulBy_left_of_forall_intCast_ne_zero`:
+* {forward}`TauCeti.AlgebraicGeometry.EllipticCurveGeom.etale_mulBy_left_of_forall_intCast_ne_zero`:
   multiplication by an integer invertible in every residue field is étale.
 
 ## References
 
-* N. M. Katz and B. Mazur, *Arithmetic Moduli of Elliptic Curves*, 2.3.1.
+* N. M. Katz and B. Mazur, _Arithmetic Moduli of Elliptic Curves_, 2.3.1.
 -/
 
 public section

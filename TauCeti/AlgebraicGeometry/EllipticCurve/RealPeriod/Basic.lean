@@ -33,85 +33,99 @@ import TauCeti.AlgebraicGeometry.EllipticCurve.Affine.Point.Real
 -- Proof-only: the area formula with multiplicity, and the Jacobian of a map `ℝ → ℝ`.
 import TauCeti.Analysis.InnerProductSpace.NormDet.Basic
 import TauCeti.MeasureTheory.Function.AreaFormula.Multiplicity
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# The real period of a Weierstrass curve over `ℝ`
+# The real period of a Weierstrass curve over $`\mathbb{R}`
 
-Let `W` be a Weierstrass curve over `ℝ` and `ω = dx / (2y + a₁x + a₃)` its invariant differential.
-On the curve `(2y + a₁x + a₃)² = Ψ₂Sq(x)`, where
+Let $`W` be a Weierstrass curve over $`\mathbb{R}` and $`\omega = dx / (2y + a_1x + a_3)` its
+invariant differential. On the curve $`(2y + a_1x + a_3)^2 = \Psi_2\mathrm{Sq}(x)`, where
 
-  `Ψ₂Sq(x) = 4x³ + b₂x² + 2b₄x + b₆`
+  $`\Psi_2\mathrm{Sq}(x) = 4x^3 + b_2x^2 + 2b_4x + b_6`
 
-is Mathlib's `WeierstrassCurve.Ψ₂Sq`. A real point with abscissa `x` exists exactly when
-`Ψ₂Sq(x) ≥ 0`, and over each `x` with `Ψ₂Sq(x) > 0` there are two real points, on which
-`|ω| = dx / √Ψ₂Sq(x)`. The **real period** of `W` is therefore defined by the explicit integral
+is Mathlib's {name}`WeierstrassCurve.Ψ₂Sq`. A real point with abscissa $`x` exists exactly when
+$`\Psi_2\mathrm{Sq}(x) \ge 0`, and over each $`x` with $`\Psi_2\mathrm{Sq}(x) > 0` there are two
+real points, on which $`|\omega| = dx / \sqrt{\Psi_2\mathrm{Sq}(x)}`. The *real period* of $`W` is
+therefore defined by the explicit integral
 
-  `Ω(W) = 2 ∫_{Ψ₂Sq(x) > 0} dx / √Ψ₂Sq(x)`,
+  $`\Omega(W) = 2 \int_{\Psi_2\mathrm{Sq}(x) > 0} dx / \sqrt{\Psi_2\mathrm{Sq}(x)}`,
 
-the factor `2` counting the two branches of `y`. It treats curves with one real component
-(`Δ < 0`) and with two (`Δ > 0`) uniformly. The integral is a Lebesgue integral of a nonnegative
-function, `WeierstrassCurve.realPeriodLIntegral`, with values in `ℝ≥0∞`, and
-`WeierstrassCurve.realPeriod` is twice its value as a real number. So that a divergent integral
-cannot silently read as `0`, the finiteness is a theorem: for an elliptic curve the integral is
-finite and positive.
+the factor $`2` counting the two branches of $`y`. It treats curves with one real component
+($`\Delta < 0`) and with two ($`\Delta > 0`) uniformly. The integral is a Lebesgue integral of a
+nonnegative function, {forward}`WeierstrassCurve.realPeriodLIntegral`, with values in
+$`\mathbb{R}\ge0\infty`, and {forward}`WeierstrassCurve.realPeriod` is twice its value as a real
+number. So that a divergent integral cannot silently read as $`0`, the finiteness is a theorem: for
+an elliptic curve the integral is finite and positive.
 
-The singularities of the integrand are the real roots of `Ψ₂Sq`. On an elliptic curve the
-discriminant of the cubic `Ψ₂Sq` is `16 Δ ≠ 0`, so its three complex roots `e₁, e₂, e₃` are
-distinct, and `|Ψ₂Sq(x)| = 4 |x - e₁| |x - e₂| |x - e₃|`. Near a root only one factor is small,
-so the integrand is at most a constant times `|x - Re eᵢ|^(-1/2)`, which is integrable; far from
-the roots it is at most a constant times `(1 + |x|)^(-3/2)`, which is integrable at infinity.
+The singularities of the integrand are the real roots of {name}`WeierstrassCurve.Ψ₂Sq`. On an
+elliptic curve the discriminant of the cubic {name}`WeierstrassCurve.Ψ₂Sq` is $`16 \Delta \ne 0`, so
+its three complex roots $`e_1, e_2, e_3` are distinct, and
+$`|\Psi_2\mathrm{Sq}(x)| = 4 |x - e_1| |x - e_2| |x - e_3|`. Near a root only one factor is small,
+so the integrand is at most a constant times $`|x - \operatorname{Re} e_i|^{-1/2}`, which is
+integrable; far from the roots it is at most a constant times $`(1 + |x|)^{-3/2}`, which is
+integrable at infinity.
 
-Under a change of variables `C = (u, r, s, t)` the invariant differential becomes `u ω`, and
-correspondingly `Ω(C • W) = |u| Ω(W)`. In particular the period is unchanged by a change of
-variables with `u = ±1`, which is the residual freedom between minimal Weierstrass equations
-over `ℤ`. Taking the absolute value `|ω|` is what makes the period independent of the sign of
-`u`: the automorphism `[-1]` of the curve pulls `ω` back to `-ω`.
+Under a change of variables $`C = (u, r, s, t)` the invariant differential becomes $`u \omega`, and
+correspondingly $`\Omega(C \cdot W) = |u| \Omega(W)`. In particular the period is unchanged by a
+change of variables with $`u = \pm1`, which is the residual freedom between minimal Weierstrass
+equations over $`\mathbb{Z}`. Taking the absolute value $`|\omega|` is what makes the period
+independent of the sign of $`u`: the automorphism $`[-1]` of the curve pulls $`\omega` back to
+$`-\omega`.
 
-More generally, a map of curves `W → W'` given in coordinates by `x' = r(x)` and
-`2y' + a₁'x' + a₃' = s(x) (2y + a₁x + a₃)`, and pulling `ω'` back to `c ω`, satisfies
-`Ψ₂Sq'(r(x)) = s(x)² Ψ₂Sq(x)` and `r'(x) = c s(x)`. This is the shape of an isogeny, whose
-`x`-coordinate is a rational function of `x`. Then `|c| dx / √Ψ₂Sq(x) = |r'(x)| dx / √Ψ₂Sq'(r(x))`,
-and the area formula turns the real period integral of `W`, scaled by `|c|`, into the integral of
-`dx' / √Ψ₂Sq'(x')` weighted by the number of `x` with `Ψ₂Sq(x) > 0` over each `x'`. When that
-number is a constant `n`, this reads `|c| Ω(W) = n Ω(W')`.
+More generally, a map of curves $`W \to W'` given in coordinates by $`x' = r(x)` and
+$`2y' + a_1'x' + a_3' = s(x) (2y + a_1x + a_3)`, and pulling $`\omega'` back to $`c \omega`,
+satisfies $`\Psi_2\mathrm{Sq}'(r(x)) = s(x)^2 \Psi_2\mathrm{Sq}(x)` and $`r'(x) = c s(x)`. This is
+the shape of an isogeny, whose $`x`-coordinate is a rational function of $`x`. Then
+$`|c| dx / \sqrt{\Psi_2\mathrm{Sq}(x)} = |r'(x)| dx / \sqrt{\Psi_2\mathrm{Sq}'(r(x))}`, and the area
+formula turns the real period integral of $`W`, scaled by $`|c|`, into the integral of
+$`dx' / \sqrt{\Psi_2\mathrm{Sq}'(x')}` weighted by the number of $`x` with
+$`\Psi_2\mathrm{Sq}(x) > 0` over each $`x'`. When that number is a constant $`n`, this reads
+$`|c| \Omega(W) = n \Omega(W')`.
 
-When `Ψ₂Sq = 4 (x - e₁)(x - e₂)(x - e₃)` has three real roots `e₁ < e₂ < e₃`, the curve has two
-real components, over `[e₁, e₂]` and over `[e₃, ∞)`, and each carries half of the period. The
-substitution `x ↦ e₁ + (e₁ - e₂)(e₁ - e₃) / (x - e₁)`, which on points is translation by the point
-of order two over `e₁`, carries `(e₃, ∞)` onto `(e₁, e₂)` and preserves `dx / √Ψ₂Sq(x)`.
+When $`\Psi_2\mathrm{Sq} = 4 (x - e_1)(x - e_2)(x - e_3)` has three real roots $`e_1 < e_2 < e_3`,
+the curve has two real components, over $`[e_1, e_2]` and over $`[e_3, \infty)`, and each carries
+half of the period. The substitution $`x \mapsto e_1 + (e_1 - e_2)(e_1 - e_3) / (x - e_1)`, which on
+points is translation by the point of order two over $`e_1`, carries $`(e_3, \infty)` onto
+$`(e_1, e_2)` and preserves $`dx / \sqrt{\Psi_2\mathrm{Sq}(x)}`.
 
 ## Main definitions
 
-* `WeierstrassCurve.realPeriodLIntegral`: the integral `∫_{Ψ₂Sq(x) > 0} dx / √Ψ₂Sq(x)` in `ℝ≥0∞`.
-* `WeierstrassCurve.realPeriod`: the real period `Ω(W)`, twice the real value of that integral.
+* {forward}`WeierstrassCurve.realPeriodLIntegral`: the integral
+  $`\int_{\Psi_2\mathrm{Sq}(x) > 0} dx / \sqrt{\Psi_2\mathrm{Sq}(x)}` in $`\mathbb{R}\ge0\infty`.
+* {forward}`WeierstrassCurve.realPeriod`: the real period $`\Omega(W)`, twice the real value of that
+  integral.
 
 ## Main results
 
-* `WeierstrassCurve.realPeriodLIntegral_eq_lintegral`: the integrand vanishes off the set
-  `Ψ₂Sq(x) > 0`, so the integral may be taken over all of `ℝ`.
-* `WeierstrassCurve.realPeriodLIntegral_pos`: the integral is positive, for every curve.
-* `WeierstrassCurve.realPeriodLIntegral_lt_top`: the integral is finite on an elliptic curve.
-* `WeierstrassCurve.ofReal_realPeriod`: on an elliptic curve, `Ω(W)` is exactly twice the
-  integral.
-* `WeierstrassCurve.realPeriod_pos`: the real period of an elliptic curve is positive.
-* `WeierstrassCurve.realPeriodLIntegral_variableChange` and
-  `WeierstrassCurve.realPeriod_variableChange`: `Ω(C • W) = |u| Ω(W)`.
-* `WeierstrassCurve.realPeriod_baseChange_variableChange`: the same scaling for the base change to
-  `ℝ` of a curve over a ring such as `ℚ`.
-* `WeierstrassCurve.ofReal_abs_mul_realPeriodLIntegral_eq_setLIntegral_encard`: the real period
-  integral under a substitution `x' = r(x)`, with the fibres of `r` counted.
-* `WeierstrassCurve.ofReal_abs_mul_realPeriodLIntegral_eq_of_ae_encard_eq` and
-  `WeierstrassCurve.abs_mul_realPeriod_eq_of_ae_encard_eq`: `|c| Ω(W) = n Ω(W')` when almost every
-  fibre has `n` elements.
-* `WeierstrassCurve.setLIntegral_Ioo_eq_setLIntegral_Ioi` and
-  `WeierstrassCurve.realPeriodLIntegral_eq_two_mul_setLIntegral_Ioi`: with three real roots
-  `e₁ < e₂ < e₃`, the integrals over `(e₁, e₂)` and over `(e₃, ∞)` agree, so each is half of the
-  real period integral.
+* {forward}`WeierstrassCurve.realPeriodLIntegral_eq_lintegral`: the integrand vanishes off the set
+  $`\Psi_2\mathrm{Sq}(x) > 0`, so the integral may be taken over all of $`\mathbb{R}`.
+* {forward}`WeierstrassCurve.realPeriodLIntegral_pos`: the integral is positive, for every curve.
+* {forward}`WeierstrassCurve.realPeriodLIntegral_lt_top`: the integral is finite on an elliptic
+  curve.
+* {forward}`WeierstrassCurve.ofReal_realPeriod`: on an elliptic curve, $`\Omega(W)` is exactly twice
+  the integral.
+* {forward}`WeierstrassCurve.realPeriod_pos`: the real period of an elliptic curve is positive.
+* {forward}`WeierstrassCurve.realPeriodLIntegral_variableChange` and
+  {forward}`WeierstrassCurve.realPeriod_variableChange`: $`\Omega(C \cdot W) = |u| \Omega(W)`.
+* {forward}`WeierstrassCurve.realPeriod_baseChange_variableChange`: the same scaling for the base
+  change to $`\mathbb{R}` of a curve over a ring such as $`\mathbb{Q}`.
+* {forward}`WeierstrassCurve.ofReal_abs_mul_realPeriodLIntegral_eq_setLIntegral_encard`: the real
+  period integral under a substitution $`x' = r(x)`, with the fibres of $`r` counted.
+* {forward}`WeierstrassCurve.ofReal_abs_mul_realPeriodLIntegral_eq_of_ae_encard_eq` and
+  {forward}`WeierstrassCurve.abs_mul_realPeriod_eq_of_ae_encard_eq`: $`|c| \Omega(W) = n \Omega(W')`
+  when almost every fibre has $`n` elements.
+* {forward}`WeierstrassCurve.setLIntegral_Ioo_eq_setLIntegral_Ioi` and
+  {forward}`WeierstrassCurve.realPeriodLIntegral_eq_two_mul_setLIntegral_Ioi`: with three real roots
+  $`e_1 < e_2 < e_3`, the integrals over $`(e_1, e_2)` and over $`(e_3, \infty)` agree, so each is
+  half of the real period integral.
 
 ## References
 
-* [J. Silverman, *The Arithmetic of Elliptic Curves*][silverman2009], III.1 and Appendix C, §16.
-* L. C. Evans, R. F. Gariepy, *Measure Theory and Fine Properties of Functions*, revised edition,
+* {cite "silverman2009"}[J. Silverman, _The Arithmetic of Elliptic Curves_], III.1 and Appendix C,
+  §16.
+* L. C. Evans, R. F. Gariepy, _Measure Theory and Fine Properties of Functions_, revised edition,
   §3.3 (the area formula).
 -/
 
@@ -124,31 +138,34 @@ namespace WeierstrassCurve
 
 variable (W : WeierstrassCurve ℝ)
 
-/-- The integral `∫_{Ψ₂Sq(x) > 0} dx / √Ψ₂Sq(x)` of a Weierstrass curve over `ℝ`, where
-`Ψ₂Sq(x) = 4x³ + b₂x² + 2b₄x + b₆` is the square of `2y + a₁x + a₃` on the curve, as a value in
-`ℝ≥0∞`. It is finite for an elliptic curve (`WeierstrassCurve.realPeriodLIntegral_lt_top`), and
-whenever it is finite it is half the real period `WeierstrassCurve.realPeriod`
-(`WeierstrassCurve.ofReal_realPeriod`). -/
+/-- The integral $`\int_{\Psi_2\mathrm{Sq}(x) > 0} dx / \sqrt{\Psi_2\mathrm{Sq}(x)}` of a
+Weierstrass curve over $`\mathbb{R}`, where $`\Psi_2\mathrm{Sq}(x) = 4x^3 + b_2x^2 + 2b_4x + b_6` is
+the square of $`2y + a_1x + a_3` on the curve, as a value in $`\mathbb{R}\ge0\infty`. It is finite
+for an elliptic curve ({forward}`WeierstrassCurve.realPeriodLIntegral_lt_top`), and whenever it is
+finite it is half the real period {forward}`WeierstrassCurve.realPeriod`
+({forward}`WeierstrassCurve.ofReal_realPeriod`).
+-/
 noncomputable def realPeriodLIntegral : ℝ≥0∞ :=
   ∫⁻ x in {x | 0 < W.Ψ₂Sq.eval x}, ENNReal.ofReal (√(W.Ψ₂Sq.eval x))⁻¹
 
-/-- The **real period** `Ω(W)` of a Weierstrass curve over `ℝ`, defined as twice the real value of
-`WeierstrassCurve.realPeriodLIntegral`. When that integral is finite, for instance for an elliptic
-curve (`WeierstrassCurve.ofReal_realPeriod`), this is `Ω(W) = 2 ∫_{Ψ₂Sq(x) > 0} dx / √Ψ₂Sq(x)`;
-when it diverges, `Ω(W) = 0`. The motivation is that this integral computes `∫ |ω|` over the real
-points, `ω = dx / (2y + a₁x + a₃)` being the invariant differential and the factor `2` counting the
-two real points over each `x`. -/
+/-- The *real period* $`\Omega(W)` of a Weierstrass curve over $`\mathbb{R}`, defined as twice the
+real value of {name}`WeierstrassCurve.realPeriodLIntegral`. When that integral is finite, for
+instance for an elliptic curve ({forward}`WeierstrassCurve.ofReal_realPeriod`), this is
+$`\Omega(W) = 2 \int_{\Psi_2\mathrm{Sq}(x) > 0} dx / \sqrt{\Psi_2\mathrm{Sq}(x)}`; when it diverges,
+$`\Omega(W) = 0`. The motivation is that this integral computes $`\int |\omega|` over the real
+points, $`\omega = dx / (2y + a_1x + a_3)` being the invariant differential and the factor $`2`
+counting the two real points over each $`x`. -/
 noncomputable def realPeriod : ℝ :=
   2 * W.realPeriodLIntegral.toReal
 
-/-- The defining integral of `WeierstrassCurve.realPeriodLIntegral`, over the set where
-`Ψ₂Sq > 0`. -/
+/-- The defining integral of {name}`WeierstrassCurve.realPeriodLIntegral`, over the set where
+$`\Psi_2\mathrm{Sq} > 0`. -/
 theorem realPeriodLIntegral_def :
     W.realPeriodLIntegral =
       ∫⁻ x in {x | 0 < W.Ψ₂Sq.eval x}, ENNReal.ofReal (√(W.Ψ₂Sq.eval x))⁻¹ :=
   (rfl)
 
-/-- The real period is twice the real value of `WeierstrassCurve.realPeriodLIntegral`. -/
+/-- The real period is twice the real value of {name}`WeierstrassCurve.realPeriodLIntegral`. -/
 theorem realPeriod_def : W.realPeriod = 2 * W.realPeriodLIntegral.toReal :=
   (rfl)
 
@@ -163,14 +180,14 @@ private theorem support_integrand :
   ext x
   simp [ENNReal.ofReal_eq_zero, Real.sqrt_pos]
 
-/-- The integrand of the real period vanishes off the set `Ψ₂Sq(x) > 0`, so the integral may be
-taken over all of `ℝ`. -/
+/-- The integrand of the real period vanishes off the set $`\Psi_2\mathrm{Sq}(x) > 0`, so the
+integral may be taken over all of $`\mathbb{R}`. -/
 theorem realPeriodLIntegral_eq_lintegral :
     W.realPeriodLIntegral = ∫⁻ x, ENNReal.ofReal (√(W.Ψ₂Sq.eval x))⁻¹ :=
   setLIntegral_eq_of_support_subset (W.support_integrand ▸ subset_rfl)
 
-/-- The integral of the real period is positive, for every Weierstrass curve over `ℝ`: the cubic
-`Ψ₂Sq` has leading coefficient `4`, so it is positive on a half-line. -/
+/-- The integral of the real period is positive, for every Weierstrass curve over $`\mathbb{R}`: the
+cubic {name}`Ψ₂Sq` has leading coefficient $`4`, so it is positive on a half-line. -/
 theorem realPeriodLIntegral_pos : 0 < W.realPeriodLIntegral := by
   rw [realPeriodLIntegral_eq_lintegral, lintegral_pos_iff_support W.measurable_integrand,
     support_integrand]
@@ -187,8 +204,9 @@ theorem realPeriodLIntegral_pos : 0 < W.realPeriodLIntegral := by
 
 /-! ### Finiteness -/
 
-/-- On an elliptic curve, `|Ψ₂Sq(x)| = 4 |x - e₁| |x - e₂| |x - e₃|` for the three distinct complex
-roots `eᵢ` of `Ψ₂Sq`, which are distinct since the discriminant of `Ψ₂Sq` is `16 Δ ≠ 0`. -/
+/-- On an elliptic curve, $`|\Psi_2\mathrm{Sq}(x)| = 4 |x - e_1| |x - e_2| |x - e_3|` for the three
+distinct complex roots $`e_i` of {name}`Ψ₂Sq`, which are distinct since the discriminant of
+{name}`Ψ₂Sq` is $`16 \Delta \ne 0`. -/
 private theorem exists_norm_eval_Ψ₂Sq_eq [W.IsElliptic] :
     ∃ e₁ e₂ e₃ : ℂ, e₁ ≠ e₂ ∧ e₁ ≠ e₃ ∧ e₂ ≠ e₃ ∧ ∀ x : ℝ,
       ‖W.Ψ₂Sq.eval x‖ = 4 * (‖(x : ℂ) - e₁‖ * ‖(x : ℂ) - e₂‖ * ‖(x : ℂ) - e₃‖) := by
@@ -210,8 +228,8 @@ private theorem exists_norm_eval_Ψ₂Sq_eq [W.IsElliptic] :
   rw [Ψ₂Sq_eq, ← Complex.norm_real, hx]
   simp [twoTorsionPolynomial, mul_assoc]
 
-/-- Near the roots of `Ψ₂Sq`, the integrand of the real period is at most a constant times
-`∑ᵢ |x - eᵢ|^(-1/2)`, so its integral over a bounded interval is finite. -/
+/-- Near the roots of {name}`Ψ₂Sq`, the integrand of the real period is at most a constant times
+$`\sum_i |x - e_i|^{-1/2}`, so its integral over a bounded interval is finite. -/
 private theorem setLIntegral_closedBall_lt_top {e₁ e₂ e₃ : ℂ} (h₁₂ : e₁ ≠ e₂) (h₁₃ : e₁ ≠ e₃)
     (h₂₃ : e₂ ≠ e₃)
     (hfac : ∀ x : ℝ, ‖W.Ψ₂Sq.eval x‖ = 4 * (‖(x : ℂ) - e₁‖ * ‖(x : ℂ) - e₂‖ * ‖(x : ℂ) - e₃‖))
@@ -243,8 +261,8 @@ private theorem setLIntegral_closedBall_lt_top {e₁ e₂ e₃ : ℂ} (h₁₂ :
     _ < ∞ := ENNReal.mul_lt_top hK.lt_top <| ENNReal.add_lt_top.mpr
         ⟨ENNReal.add_lt_top.mpr ⟨hfin e₁, hfin e₂⟩, hfin e₃⟩
 
-/-- Far from the roots of `Ψ₂Sq`, where each `|x - eᵢ|` is at least `(1 + |x|) / 2`, the integrand
-of the real period is at most `√2 (1 + |x|)^(-3/2)`, so its integral is finite. -/
+/-- Far from the roots of {name}`Ψ₂Sq`, where each $`|x - e_i|` is at least $`(1 + |x|) / 2`, the
+integrand of the real period is at most $`\sqrt{2} (1 + |x|)^{-3/2}`, so its integral is finite. -/
 private theorem setLIntegral_compl_closedBall_lt_top {e₁ e₂ e₃ : ℂ}
     (hfac : ∀ x : ℝ, ‖W.Ψ₂Sq.eval x‖ = 4 * (‖(x : ℂ) - e₁‖ * ‖(x : ℂ) - e₂‖ * ‖(x : ℂ) - e₃‖)) :
     ∫⁻ x in (Metric.closedBall 0 (2 * (‖e₁‖ + ‖e₂‖ + ‖e₃‖) + 1))ᶜ,
@@ -274,7 +292,7 @@ private theorem setLIntegral_compl_closedBall_lt_top {e₁ e₂ e₃ : ℂ}
         exact ENNReal.mul_lt_top ENNReal.ofReal_lt_top
           (finite_integral_one_add_norm (by norm_num))
 
-/-- **The real period integral of an elliptic curve is finite.** -/
+/-- *The real period integral of an elliptic curve is finite.* -/
 theorem realPeriodLIntegral_lt_top [W.IsElliptic] : W.realPeriodLIntegral < ∞ := by
   obtain ⟨e₁, e₂, e₃, h₁₂, h₁₃, h₂₃, hfac⟩ := W.exists_norm_eval_Ψ₂Sq_eq
   rw [realPeriodLIntegral_eq_lintegral, ← lintegral_add_compl _
@@ -283,21 +301,21 @@ theorem realPeriodLIntegral_lt_top [W.IsElliptic] : W.realPeriodLIntegral < ∞ 
     W.setLIntegral_compl_closedBall_lt_top hfac⟩
 
 /-- On an elliptic curve, the real period is exactly twice the integral
-`∫_{Ψ₂Sq(x) > 0} dx / √Ψ₂Sq(x)`. -/
+$`\int_{\Psi_2\mathrm{Sq}(x) > 0} dx / \sqrt{\Psi_2\mathrm{Sq}(x)}`. -/
 theorem ofReal_realPeriod [W.IsElliptic] :
     ENNReal.ofReal W.realPeriod = 2 * W.realPeriodLIntegral := by
   rw [realPeriod, ENNReal.ofReal_mul zero_le_two,
     ENNReal.ofReal_toReal W.realPeriodLIntegral_lt_top.ne, ENNReal.ofReal_ofNat]
 
-/-- **The real period of an elliptic curve is positive.** -/
+/-- *The real period of an elliptic curve is positive.* -/
 theorem realPeriod_pos [W.IsElliptic] : 0 < W.realPeriod :=
   mul_pos two_pos <|
     ENNReal.toReal_pos W.realPeriodLIntegral_pos.ne' W.realPeriodLIntegral_lt_top.ne
 
 /-! ### Changes of variables -/
 
-/-- Under a change of variables `C = (u, r, s, t)` the integral of the real period scales by `|u|`,
-as the invariant differential becomes `u ω`. -/
+/-- Under a change of variables $`C = (u, r, s, t)` the integral of the real period scales by
+$`|u|`, as the invariant differential becomes $`u \omega`. -/
 @[simp]
 theorem realPeriodLIntegral_variableChange (C : VariableChange ℝ) :
     (C • W).realPeriodLIntegral = ENNReal.ofReal |(C.u : ℝ)| * W.realPeriodLIntegral := by
@@ -330,8 +348,8 @@ theorem realPeriodLIntegral_variableChange (C : VariableChange ℝ) :
   rw [abs_inv, abs_pow]
   field_simp
 
-/-- **The real period scales by `|u|` under a change of variables** `C = (u, r, s, t)`:
-`Ω(C • W) = |u| Ω(W)`. In particular it is unchanged when `u = ±1`. -/
+/-- *The real period scales by $`|u|` under a change of variables* $`C = (u, r, s, t)`:
+$`\Omega(C \cdot W) = |u| \Omega(W)`. In particular it is unchanged when $`u = \pm1`. -/
 @[simp]
 theorem realPeriod_variableChange (C : VariableChange ℝ) :
     (C • W).realPeriod = |(C.u : ℝ)| * W.realPeriod := by
@@ -339,8 +357,9 @@ theorem realPeriod_variableChange (C : VariableChange ℝ) :
     ENNReal.toReal_ofReal (abs_nonneg _)]
   ring
 
-/-- For a Weierstrass curve `V` over a ring `R` with an algebra map to `ℝ` (such as `ℚ`), the real
-period of the base change of `C • V` is `|u|` times that of `V`, `u` being read in `ℝ`. -/
+/-- For a Weierstrass curve {lean}`V` over a ring {lean}`R` with an algebra map to $`\mathbb{R}`
+(such as $`\mathbb{Q}`), the real period of the base change of $`C \cdot V` is $`|u|` times that of
+{lean}`V`, $`u` being read in $`\mathbb{R}`. -/
 @[simp]
 theorem realPeriod_baseChange_variableChange {R : Type*} [CommRing R] [Algebra R ℝ]
     (C : VariableChange R) (V : WeierstrassCurve R) :
@@ -349,9 +368,9 @@ theorem realPeriod_baseChange_variableChange {R : Type*} [CommRing R] [Algebra R
 
 /-! ### Substitutions -/
 
-/-- The pointwise identity behind the substitution formula: if `r` has derivative `c * sx` at `x`
-with `sx ≠ 0`, `0 < a` and `a' = sx² a`, then `|c| / √a = |r'(x)| / √a'`, in the extended
-nonnegative reals. -/
+/-- The pointwise identity behind the substitution formula: if {lean}`r` has derivative
+{lean}`c * sx` at {lean}`x` with $`sx \ne 0`, $`0 < a` and $`a' = sx^2 a`, then
+$`|c| / \sqrt{a} = |r'(x)| / \sqrt{a}'`, in the extended nonnegative reals. -/
 private theorem ofReal_abs_mul_inv_sqrt_eq_normDet_fderiv_mul {r : ℝ → ℝ} {c sx x a a' : ℝ}
     (hd : HasDerivAt r (c * sx) x) (ha : 0 < a) (hsx : sx ≠ 0) (hΨ : a' = sx ^ 2 * a) :
     ENNReal.ofReal |c| * ENNReal.ofReal (√a)⁻¹ =
@@ -364,9 +383,10 @@ private theorem ofReal_abs_mul_inv_sqrt_eq_normDet_fderiv_mul {r : ℝ → ℝ} 
   congr 1
   field_simp
 
-/-- If `r` has zero derivative on the set where `Ψ₂Sq > 0`, away from a countable set `Z`, then the
-fibre-weighted integral of the substitution formula vanishes: by Sard's lemma the image of `r` is
-null, so almost no fibre over a point outside the image meets `{Ψ₂Sq > 0}`. -/
+/-- If {lean}`r` has zero derivative on the set where $`\Psi_2\mathrm{Sq} > 0`, away from a
+countable set {lean}`Z`, then the fibre-weighted integral of the substitution formula vanishes: by
+Sard's lemma the image of {lean}`r` is null, so almost no fibre over a point outside the image meets
+$`\{\Psi_2\mathrm{Sq} > 0\}`. -/
 private theorem setLIntegral_encard_fibre_eq_zero_of_hasDerivAt_zero {W' : WeierstrassCurve ℝ}
     {r : ℝ → ℝ} {Z : Set ℝ} (hZ : Z.Countable)
     (hr : ∀ x, 0 < W.Ψ₂Sq.eval x → x ∉ Z → HasDerivAt r 0 x) :
@@ -393,13 +413,15 @@ private theorem setLIntegral_encard_fibre_eq_zero_of_hasDerivAt_zero {W' : Weier
         simp [this]
     _ = 0 := by simp
 
-/-- **The real period integral under a substitution `x' = r(x)`, counting fibres.** Suppose that on
-the set where `Ψ₂Sq(x) > 0`, away from a countable set `Z`, the function `r` has derivative
-`r'(x) = c s(x)` with `s(x) ≠ 0`, and `Ψ₂Sq'(r(x)) = s(x)² Ψ₂Sq(x)`, where `Ψ₂Sq'` is
-that of a second curve `W'`. Then `|c|` times the real period integral of `W` is the integral over
-`Ψ₂Sq'(x') > 0` of `dx' / √Ψ₂Sq'(x')`, weighted by the number of `x` with `Ψ₂Sq(x) > 0` and
-`r(x) = x'`. The hypotheses are those of a map `(x, y) ↦ (r(x), …)` sending `2y + a₁x + a₃` to
-`s(x) (2y + a₁x + a₃)` and pulling the invariant differential back to `c ω`. -/
+/-- *The real period integral under a substitution $`x' = r(x)`, counting fibres.* Suppose that on
+the set where $`\Psi_2\mathrm{Sq}(x) > 0`, away from a countable set {lean}`Z`, the function
+{lean}`r` has derivative $`r'(x) = c s(x)` with $`s(x) \ne 0`, and
+$`\Psi_2\mathrm{Sq}'(r(x)) = s(x)^2 \Psi_2\mathrm{Sq}(x)`, where $`\Psi_2\mathrm{Sq}'` is that of a
+second curve {lean}`W'`. Then $`|c|` times the real period integral of {lean}`W` is the integral
+over $`\Psi_2\mathrm{Sq}'(x') > 0` of $`dx' / \sqrt{\Psi_2\mathrm{Sq}'(x')}`, weighted by the number
+of $`x` with $`\Psi_2\mathrm{Sq}(x) > 0` and $`r(x) = x'`. The hypotheses are those of a map
+$`(x, y) \mapsto (r(x), \ldots)` sending $`2y + a_1x + a_3` to $`s(x) (2y + a_1x + a_3)` and pulling
+the invariant differential back to $`c \omega`. -/
 theorem ofReal_abs_mul_realPeriodLIntegral_eq_setLIntegral_encard {W' : WeierstrassCurve ℝ}
     {r s : ℝ → ℝ} {c : ℝ} {Z : Set ℝ} (hZ : Z.Countable)
     (hr : ∀ x, 0 < W.Ψ₂Sq.eval x → x ∉ Z → HasDerivAt r (c * s x) x)
@@ -467,10 +489,11 @@ theorem ofReal_abs_mul_realPeriodLIntegral_eq_setLIntegral_encard {W' : Weierstr
         lintegral_congr_ae (hfib.mono fun y hy ↦ by dsimp only; rw [hy])
     _ = _ := (setLIntegral_eq_of_support_subset hsupp).symm
 
-/-- **The real period integral under a substitution with constant fibre count.** Under the
-hypotheses of `WeierstrassCurve.ofReal_abs_mul_realPeriodLIntegral_eq_setLIntegral_encard`, if
-almost every `x'` with `Ψ₂Sq'(x') > 0` is `r(x)` for exactly `n` values `x` with `Ψ₂Sq(x) > 0`,
-then `|c|` times the real period integral of `W` is `n` times that of `W'`. -/
+/-- *The real period integral under a substitution with constant fibre count.* Under the hypotheses
+of {name}`WeierstrassCurve.ofReal_abs_mul_realPeriodLIntegral_eq_setLIntegral_encard`, if almost
+every $`x'` with $`\Psi_2\mathrm{Sq}'(x') > 0` is $`r(x)` for exactly {lean}`n` values $`x` with
+$`\Psi_2\mathrm{Sq}(x) > 0`, then $`|c|` times the real period integral of {lean}`W` is {lean}`n`
+times that of {lean}`W'`. -/
 theorem ofReal_abs_mul_realPeriodLIntegral_eq_of_ae_encard_eq {W' : WeierstrassCurve ℝ}
     {r s : ℝ → ℝ} {c : ℝ} {Z : Set ℝ} (hZ : Z.Countable)
     (hr : ∀ x, 0 < W.Ψ₂Sq.eval x → x ∉ Z → HasDerivAt r (c * s x) x)
@@ -485,8 +508,9 @@ theorem ofReal_abs_mul_realPeriodLIntegral_eq_of_ae_encard_eq {W' : WeierstrassC
   filter_upwards [hn] with y hy hy'
   rw [hy hy', ENat.toENNReal_coe]
 
-/-- **The real period under a substitution with constant fibre count**: `|c| Ω(W) = n Ω(W')`, under
-the hypotheses of `WeierstrassCurve.ofReal_abs_mul_realPeriodLIntegral_eq_of_ae_encard_eq`. -/
+/-- *The real period under a substitution with constant fibre count*:
+$`|c| \Omega(W) = n \Omega(W')`, under the hypotheses of
+{name}`WeierstrassCurve.ofReal_abs_mul_realPeriodLIntegral_eq_of_ae_encard_eq`. -/
 theorem abs_mul_realPeriod_eq_of_ae_encard_eq {W' : WeierstrassCurve ℝ}
     {r s : ℝ → ℝ} {c : ℝ} {Z : Set ℝ} (hZ : Z.Countable)
     (hr : ∀ x, 0 < W.Ψ₂Sq.eval x → x ∉ Z → HasDerivAt r (c * s x) x)
@@ -502,10 +526,11 @@ theorem abs_mul_realPeriod_eq_of_ae_encard_eq {W' : WeierstrassCurve ℝ}
 
 /-! ### Curves with three real roots -/
 
-/-- **The two real components carry the same period.** If `Ψ₂Sq = 4 (X - e₁)(X - e₂)(X - e₃)`
-with `e₁ < e₂ < e₃`, then `∫_{e₁}^{e₂} dx / √Ψ₂Sq(x) = ∫_{e₃}^∞ dx / √Ψ₂Sq(x)`: the substitution
-`x ↦ e₁ + (e₁ - e₂)(e₁ - e₃) / (x - e₁)` carries `(e₃, ∞)` onto `(e₁, e₂)` and preserves
-`dx / √Ψ₂Sq(x)`. -/
+/-- *The two real components carry the same period.* If
+$`\Psi_2\mathrm{Sq} = 4 (X - e_1)(X - e_2)(X - e_3)` with $`e_1 < e_2 < e_3`, then
+$`\int_{e_1}^{e_2} dx / \sqrt{\Psi_2\mathrm{Sq}(x)} = \int_{e_3}^\infty dx / \sqrt{\Psi_2\mathrm{Sq}(x)}`:
+the substitution $`x \mapsto e_1 + (e_1 - e_2)(e_1 - e_3) / (x - e_1)` carries $`(e_3, \infty)` onto
+$`(e_1, e_2)` and preserves $`dx / \sqrt{\Psi_2\mathrm{Sq}(x)}`. -/
 theorem setLIntegral_Ioo_eq_setLIntegral_Ioi {e₁ e₂ e₃ : ℝ} (h₁₂ : e₁ < e₂) (h₂₃ : e₂ < e₃)
     (h : W.Ψ₂Sq = C 4 * (X - C e₁) * (X - C e₂) * (X - C e₃)) :
     ∫⁻ x in Ioo e₁ e₂, ENNReal.ofReal (√(W.Ψ₂Sq.eval x))⁻¹ =
@@ -550,9 +575,10 @@ theorem setLIntegral_Ioo_eq_setLIntegral_Ioi {e₁ e₂ e₃ : ℝ} (h₁₂ : e
     show -k / (x - e₁) ^ 2 = -a by ring, abs_neg, abs_of_pos ha, mul_inv, ← mul_assoc,
     mul_inv_cancel₀ ha.ne', one_mul]
 
-/-- **With three real roots `e₁ < e₂ < e₃`, the component over `(e₃, ∞)` carries half of the real
-period integral**: `Ψ₂Sq` is positive exactly on `(e₁, e₂) ∪ (e₃, ∞)`, and the integrals over the
-two intervals agree by `WeierstrassCurve.setLIntegral_Ioo_eq_setLIntegral_Ioi`. -/
+/-- *With three real roots $`e_1 < e_2 < e_3`, the component over $`(e_3, \infty)` carries half of
+the real period integral*: {name}`Ψ₂Sq` is positive exactly on $`(e_1, e_2) \cup (e_3, \infty)`, and
+the integrals over the two intervals agree by
+{name}`WeierstrassCurve.setLIntegral_Ioo_eq_setLIntegral_Ioi`. -/
 theorem realPeriodLIntegral_eq_two_mul_setLIntegral_Ioi {e₁ e₂ e₃ : ℝ} (h₁₂ : e₁ < e₂)
     (h₂₃ : e₂ < e₃) (h : W.Ψ₂Sq = C 4 * (X - C e₁) * (X - C e₂) * (X - C e₃)) :
     W.realPeriodLIntegral = 2 * ∫⁻ x in Ioi e₃, ENNReal.ofReal (√(W.Ψ₂Sq.eval x))⁻¹ := by

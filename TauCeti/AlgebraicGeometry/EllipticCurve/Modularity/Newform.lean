@@ -9,49 +9,52 @@ public import Mathlib.AlgebraicGeometry.EllipticCurve.LFunction
 public import TauCeti.NumberTheory.ModularForms.Newforms.Newform
 import TauCeti.NumberTheory.ModularForms.Newforms.Coefficient
 import TauCeti.NumberTheory.ModularForms.Newforms.StrongMultiplicityOne.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# Newforms attached to an elliptic curve over `ℚ`
+# Newforms attached to an elliptic curve over $`\mathbb{Q}`
 
-A weight-two newform `F` of level `M` is *attached* to a Weierstrass curve `E` over `ℚ`
-(`WeierstrassCurve.IsNewformOf`) when `F` has trivial nebentypus and its Fourier coefficient
-`a_ℓ(F)` equals the coefficient `a_ℓ(E)` of the `L`-function of `E` (Mathlib's
-`WeierstrassCurve.LFunction`) at all but finitely many primes `ℓ`. This is the coefficient
-relation (4.6.4) of Serre's paper on modular Galois representations. The predicate neither
-fixes the level `M`, nor says anything at the finitely many exceptional primes, nor asserts that
-an attached newform exists.
+A weight-two newform $`F` of level $`M` is _attached_ to a Weierstrass curve $`E` over $`\mathbb{Q}`
+({forward}`WeierstrassCurve.IsNewformOf`) when $`F` has trivial nebentypus and its Fourier
+coefficient $`a_{\mathcal{l}}(F)` equals the coefficient $`a_{\mathcal{l}}(E)` of the $`L`-function
+of $`E` (Mathlib's {name}`WeierstrassCurve.LFunction`) at all but finitely many primes
+$`\mathcal{l}`. This is the coefficient relation (4.6.4) of Serre's paper on modular Galois
+representations. The predicate neither fixes the level $`M`, nor says anything at the finitely many
+exceptional primes, nor asserts that an attached newform exists.
 
-Strong multiplicity one across levels (Miyake, Theorem 4.6.19, for two trivial nebentypes)
-makes an attached newform unique: two newforms attached to the same curve have the same level
-and the same underlying function, hence the same Fourier coefficient at every index, and at a
-fixed level they are equal. The predicate only sees `a_ℓ(E)` at almost all primes, so curves
-whose coefficients agree at almost all primes (for instance isogenous curves) have the same
-attached newforms; conversely, curves sharing an attached newform have the same coefficients at
-almost all primes.
+Strong multiplicity one across levels (Miyake, Theorem 4.6.19, for two trivial nebentypes) makes an
+attached newform unique: two newforms attached to the same curve have the same level and the same
+underlying function, hence the same Fourier coefficient at every index, and at a fixed level they
+are equal. The predicate only sees $`a_{\mathcal{l}}(E)` at almost all primes, so curves whose
+coefficients agree at almost all primes (for instance isogenous curves) have the same attached
+newforms; conversely, curves sharing an attached newform have the same coefficients at almost all
+primes.
 
 ## Main definitions
 
-* `WeierstrassCurve.IsNewformOf`: the newform `F` is attached to the curve `E`.
+* {forward}`WeierstrassCurve.IsNewformOf`: the newform $`F` is attached to the curve $`E`.
 
 ## Main results
 
-* `WeierstrassCurve.isNewformOf_iff_exists_finset`: attachment with an explicit finite set of
-  exceptional primes.
-* `WeierstrassCurve.isNewformOf_iff_eventually_eigenvalue_eq`: attachment through the Hecke
+* {forward}`WeierstrassCurve.isNewformOf_iff_exists_finset`: attachment with an explicit finite set
+  of exceptional primes.
+* {forward}`WeierstrassCurve.isNewformOf_iff_eventually_eigenvalue_eq`: attachment through the Hecke
   eigenvalues at the primes not dividing the level.
-* `WeierstrassCurve.IsNewformOf.level_eq_and_coe_eq`: two attached newforms have the same level
-  and are the same function on the upper half-plane.
-* `WeierstrassCurve.IsNewformOf.qExpansion_coeff_eq`: two attached newforms have the same Fourier
-  coefficient at every index.
-* `WeierstrassCurve.IsNewformOf.eq`: two attached newforms of the same level are equal.
-* `WeierstrassCurve.isNewformOf_congr`: curves whose coefficients agree at almost all primes have
-  the same attached newforms.
+* {forward}`WeierstrassCurve.IsNewformOf.level_eq_and_coe_eq`: two attached newforms have the same
+  level and are the same function on the upper half-plane.
+* {forward}`WeierstrassCurve.IsNewformOf.qExpansion_coeff_eq`: two attached newforms have the same
+  Fourier coefficient at every index.
+* {forward}`WeierstrassCurve.IsNewformOf.eq`: two attached newforms of the same level are equal.
+* {forward}`WeierstrassCurve.isNewformOf_congr`: curves whose coefficients agree at almost all
+  primes have the same attached newforms.
 
 ## References
 
-* J.-P. Serre, *Sur les représentations modulaires de degré 2 de Gal(Qbar/Q)*, Duke Math. J. 54
+* J.-P. Serre, _Sur les représentations modulaires de degré 2 de Gal(Qbar/Q)_, Duke Math. J. 54
   (1987), 179–230, §4.6, (4.6.4), p. 208.
-* [T. Miyake, *Modular forms*][miyake1989], Theorem 4.6.19.
+* {cite "miyake1989"}[T. Miyake, _Modular forms_], Theorem 4.6.19.
 -/
 
 public section
@@ -62,10 +65,11 @@ namespace WeierstrassCurve
 
 variable (E : WeierstrassCurve ℚ) {M M' : ℕ} [NeZero M] [NeZero M']
 
-/-- **A newform attached to an elliptic curve over `ℚ`.** The weight-two newform `F` of level `M`
-is attached to `E` when its nebentypus is trivial and its Fourier coefficient `a_ℓ(F)` equals the
-coefficient `a_ℓ(E)` of the `L`-function of `E` at all but finitely many primes `ℓ`. The level
-`M` is arbitrary, and nothing is required at the finitely many exceptional primes. -/
+/-- *A newform attached to an elliptic curve over $`\mathbb{Q}`.* The weight-two newform {lean}`F`
+of level {lean}`M` is attached to {lean}`E` when its nebentypus is trivial and its Fourier
+coefficient $`a_{\mathcal{l}}(F)` equals the coefficient $`a_{\mathcal{l}}(E)` of the $`L`-function
+of {lean}`E` at all but finitely many primes $`\mathcal{l}`. The level {lean}`M` is arbitrary, and
+nothing is required at the finitely many exceptional primes. -/
 def IsNewformOf (F : Newform M 2) : Prop :=
   F.χ = 1 ∧ ∀ᶠ ℓ : ℕ in cofinite, ℓ.Prime →
     (qExpansion 1 F.toCuspForm).coeff ℓ = (E.LFunction ℓ : ℂ)
@@ -78,8 +82,9 @@ theorem isNewformOf_iff {F : Newform M 2} :
       (qExpansion 1 F.toCuspForm).coeff ℓ = (E.LFunction ℓ : ℂ) :=
   Iff.rfl
 
-/-- **Attachment with an explicit exceptional set**: `F` is attached to `E` exactly when its
-nebentypus is trivial and `a_ℓ(F) = a_ℓ(E)` at every prime `ℓ` outside some finite set. -/
+/-- *Attachment with an explicit exceptional set*: {lean}`F` is attached to {lean}`E` exactly when
+its nebentypus is trivial and $`a_{\mathcal{l}}(F) = a_{\mathcal{l}}(E)` at every prime
+$`\mathcal{l}` outside some finite set. -/
 theorem isNewformOf_iff_exists_finset {F : Newform M 2} :
     E.IsNewformOf F ↔ F.χ = 1 ∧ ∃ S : Finset ℕ, ∀ ℓ : ℕ, ℓ.Prime → ℓ ∉ S →
       (qExpansion 1 F.toCuspForm).coeff ℓ = (E.LFunction ℓ : ℂ) := by
@@ -88,9 +93,9 @@ theorem isNewformOf_iff_exists_finset {F : Newform M 2} :
     ⟨fun h ↦ ⟨(eventually_cofinite.mp h).toFinset, fun ℓ hℓ hℓS ↦ by simpa [hℓ] using hℓS⟩,
       fun ⟨S, hS⟩ ↦ S.eventually_cofinite_notMem.mono fun ℓ hℓS hℓ ↦ hS ℓ hℓ hℓS⟩
 
-/-- **Attachment through the Hecke eigenvalues**: `F` is attached to `E` exactly when its
-nebentypus is trivial and its eigenvalue `λ_ℓ(F)` equals `a_ℓ(E)` at all but finitely many
-primes `ℓ` not dividing the level. -/
+/-- *Attachment through the Hecke eigenvalues*: {lean}`F` is attached to {lean}`E` exactly when its
+nebentypus is trivial and its eigenvalue $`\lambda_{\ell}(F)` equals $`a_{\mathcal{l}}(E)` at all
+but finitely many primes $`\mathcal{l}` not dividing the level. -/
 theorem isNewformOf_iff_eventually_eigenvalue_eq {F : Newform M 2} :
     E.IsNewformOf F ↔ F.χ = 1 ∧ ∀ᶠ ℓ : ℕ in cofinite, ∀ (hℓ : ℓ.Prime) (hℓM : ℓ.Coprime M),
       F.eigenvalue ⟨ℓ, hℓ.pos⟩ hℓM = (E.LFunction ℓ : ℂ) := by
@@ -108,25 +113,25 @@ namespace IsNewformOf
 variable {F : Newform M 2} {F' : Newform M' 2}
 
 /-- An attached newform has trivial nebentypus. In particular, a newform with nontrivial
-nebentypus is attached to no elliptic curve over `ℚ`. -/
+nebentypus is attached to no elliptic curve over $`\mathbb{Q}`. -/
 theorem χ_eq_one (h : E.IsNewformOf F) : F.χ = 1 :=
   (isNewformOf_iff.mp h).1
 
 /-- The Fourier coefficients of an attached newform at almost all primes are those of the
-`L`-function of the curve. -/
+$`L`-function of the curve. -/
 theorem eventually_qExpansion_coeff_eq (h : E.IsNewformOf F) :
     ∀ᶠ ℓ : ℕ in cofinite, ℓ.Prime →
       (qExpansion 1 F.toCuspForm).coeff ℓ = (E.LFunction ℓ : ℂ) :=
   (isNewformOf_iff.mp h).2
 
 /-- The Hecke eigenvalues of an attached newform at almost all primes not dividing the level are
-the coefficients of the `L`-function of the curve. -/
+the coefficients of the $`L`-function of the curve. -/
 theorem eventually_eigenvalue_eq (h : E.IsNewformOf F) :
     ∀ᶠ ℓ : ℕ in cofinite, ∀ (hℓ : ℓ.Prime) (hℓM : ℓ.Coprime M),
       F.eigenvalue ⟨ℓ, hℓ.pos⟩ hℓM = (E.LFunction ℓ : ℂ) :=
   (isNewformOf_iff_eventually_eigenvalue_eq.mp h).2
 
-/-- **Uniqueness of the attached newform across levels.** Two newforms attached to the same curve
+/-- *Uniqueness of the attached newform across levels.* Two newforms attached to the same curve
 have the same level and are the same function on the upper half-plane. This is strong
 multiplicity one across levels (Miyake, Theorem 4.6.19) for two trivial nebentypes: the
 eigenvalues of both newforms at almost all good primes are the coefficients of the curve. -/
@@ -152,13 +157,13 @@ theorem qExpansion_coeff_eq (h : E.IsNewformOf F) (h' : E.IsNewformOf F') (n : �
     (qExpansion 1 F.toCuspForm).coeff n = (qExpansion 1 F'.toCuspForm).coeff n := by
   rw [(h.level_eq_and_coe_eq h').2]
 
-/-- **Uniqueness of the attached newform at a fixed level**: two newforms of the same level
-attached to the same curve are equal. Across levels, `IsNewformOf.level_eq` first identifies the
+/-- *Uniqueness of the attached newform at a fixed level*: two newforms of the same level attached
+to the same curve are equal. Across levels, {name}`IsNewformOf.level_eq` first identifies the
 levels. -/
 theorem eq {F F' : Newform M 2} (h : E.IsNewformOf F) (h' : E.IsNewformOf F') : F = F' :=
   Newform.ext <| CuspForm.ext <| congrFun (h.level_eq_and_coe_eq h').2
 
-/-- Two curves sharing an attached newform have the same `L`-function coefficient at almost all
+/-- Two curves sharing an attached newform have the same $`L`-function coefficient at almost all
 primes. -/
 theorem eventually_LFunction_eq {E' : WeierstrassCurve ℚ} (h : E.IsNewformOf F)
     (h' : E'.IsNewformOf F) :
@@ -169,9 +174,9 @@ theorem eventually_LFunction_eq {E' : WeierstrassCurve ℚ} (h : E.IsNewformOf F
 
 end IsNewformOf
 
-/-- **Attachment depends only on the coefficients at almost all primes.** If two curves over `ℚ`
-have the same `L`-function coefficient at all but finitely many primes, as isogenous curves do,
-then a newform is attached to one exactly when it is attached to the other. -/
+/-- *Attachment depends only on the coefficients at almost all primes.* If two curves over
+$`\mathbb{Q}` have the same $`L`-function coefficient at all but finitely many primes, as isogenous
+curves do, then a newform is attached to one exactly when it is attached to the other. -/
 theorem isNewformOf_congr {E' : WeierstrassCurve ℚ}
     (hE : ∀ᶠ ℓ : ℕ in cofinite, ℓ.Prime → E.LFunction ℓ = E'.LFunction ℓ) {F : Newform M 2} :
     E.IsNewformOf F ↔ E'.IsNewformOf F := by

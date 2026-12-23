@@ -7,36 +7,46 @@ module
 
 public import TauCeti.AlgebraicGeometry.EllipticCurve.OrderTwoForm.FormalExponential
 public import TauCeti.RingTheory.PowerSeries.Subst.Subring
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# The parametrization of `y² + bxy = x³ + x` over a ring of coefficients
+# The parametrization of $`y^2 + bxy = x^3 + x` over a ring of coefficients
 
-Let `f : S →+* R` be a ring map, `b ∈ S`, and `(x, y)` the normalized parametrization of
-`y² + f(b)xy = x³ + x` over `R` (`TauCeti.IsNormalizedCubicParametrization`). Write
-`𝔶_b = (orderTwoForm b).formalTranslate _` for the formal coordinate over `S` given by the
-translate of `y` by `(0, 0)`, and `Ê^y_b = 𝔶_b • Ê_b` for the formal group law over `S` of the
-curve `y² + bxy = x³ + x` in the parameter `y`. Then everything that the parametrization
-describes over `R` comes from `S`:
+Let $`f \colon S \to R` be a ring map, $`b \in S`, and $`(x, y)` the normalized parametrization of
+$`y^2 + f(b)xy = x^3 + x` over $`R` ({name}`TauCeti.IsNormalizedCubicParametrization`). Write
+$`\mathfrak{y}_b`, the {name}`WeierstrassCurve.formalTranslate` of
+{name}`WeierstrassCurve.orderTwoForm` $`b`, for the formal coordinate over $`S` given by the
+translate of $`y` by $`(0, 0)`, and $`\hat{E}^y_b = \mathfrak{y}_b \bullet \hat{E}_b` for the formal
+group law over $`S` of the curve $`y^2 + bxy = x^3 + x` in the parameter $`y`. Then everything that
+the parametrization describes over $`R` comes from $`S`:
 
-* the formal group law `Ê^y` of `y² + f(b)xy = x³ + x` is the base change of `Ê^y_b`, and `y` is
-  its exponential;
-* the exponential `η` of the formal group law `Ê` in the standard parameter is `𝔶_b⁻¹(y)`, and
-  `x = 𝔵_b(y)` for `𝔵_b = (λ_b / ξ) ∘ 𝔶_b⁻¹` (the translate of `x` composed with `𝔶_b⁻¹`), both
-  series with coefficients in `S`;
-* `(G(y))' = (D_b G)(y)` for every `G` over `S`, where `D_b` is the invariant derivation of `Ê^y_b`.
+* the formal group law $`\hat{E}^y` of $`y^2 + f(b)xy = x^3 + x` is the base change of
+  $`\hat{E}^y_b`, and $`y` is its exponential;
+* the exponential $`\eta` of the formal group law {forward_lean}`Ê` in the standard parameter is
+  $`\mathfrak{y}_b^{-1}(y)`, and $`x = \mathfrak{x}_b(y)` for
+  $`\mathfrak{x}_b = (\lambda_b / \xi) \circ \mathfrak{y}_b^{-1}` (the translate of $`x` composed
+  with $`\mathfrak{y}_b^{-1}`), both series with coefficients in $`S`;
+* $`(G(y))' = (D_b G)(y)` for every $`G` over $`S`, where $`D_b` is the invariant derivation of
+  $`\hat{E}^y_b`.
 
-For a subring `𝒪` of `R` containing the coefficient `b`, so that `f` is the inclusion, the ring
-`𝒪⟦η⟧` of series in `η` with coefficients in `𝒪` is `𝒪⟦y⟧`.
+For a subring $`\mathcal{O}` of $`R` containing the coefficient $`b`, so that $`f` is the inclusion,
+the ring $`\mathcal{O}[[\eta]]` of series in $`\eta` with coefficients in $`\mathcal{O}` is
+$`\mathcal{O}[[y]]`.
 
 ## Main results
 
-* `WeierstrassCurve.map_formalTranslate_smul_formalGroup_orderTwoForm`: `Ê^y_b` base changes to
-  `Ê^y_{f(b)}`.
-* `TauCeti.IsNormalizedCubicParametrization.eq_exp_map`: `y = exp(Ê^y_b ⊗ R)`.
-* `TauCeti.IsNormalizedCubicParametrization.exp_formalGroup_eq_subst`: `η = 𝔶_b⁻¹(y)`.
-* `TauCeti.IsNormalizedCubicParametrization.eq_subst_map`: `x = 𝔵_b(y)`.
-* `TauCeti.IsNormalizedCubicParametrization.derivative_subst_map`: `(G(y))' = (D_b G)(y)`.
-* `TauCeti.IsNormalizedCubicParametrization.substSubring_exp_formalGroup`: `𝒪⟦η⟧ = 𝒪⟦y⟧`.
+* {forward}`WeierstrassCurve.map_formalTranslate_smul_formalGroup_orderTwoForm`: $`\hat{E}^y_b` base
+  changes to $`\hat{E}^y_{f(b)}`.
+* {forward}`TauCeti.IsNormalizedCubicParametrization.eq_exp_map`:
+  $`y = \exp(\hat{E}^y_b \otimes R)`.
+* {forward}`TauCeti.IsNormalizedCubicParametrization.exp_formalGroup_eq_subst`:
+  $`\eta = \mathfrak{y}_b^{-1}(y)`.
+* {forward}`TauCeti.IsNormalizedCubicParametrization.eq_subst_map`: $`x = \mathfrak{x}_b(y)`.
+* {forward}`TauCeti.IsNormalizedCubicParametrization.derivative_subst_map`: $`(G(y))' = (D_b G)(y)`.
+* {forward}`TauCeti.IsNormalizedCubicParametrization.substSubring_exp_formalGroup`:
+  $`\mathcal{O}[[\eta]] = \mathcal{O}[[y]]`.
 -/
 
 public section
@@ -47,8 +57,9 @@ namespace WeierstrassCurve
 
 variable {R S : Type*} [CommRing R] [CommRing S]
 
-/-- **Base change of the formal group law of `y² + bxy = x³ + x` in the parameter `y`**: along
-`f : S →+* R`, the law `𝔶_b • Ê_b` over `S` becomes the law `𝔶_{f(b)} • Ê_{f(b)}` over `R`. -/
+/-- *Base change of the formal group law of $`y^2 + bxy = x^3 + x` in the parameter $`y`*: along
+{lean}`f : S →+* R`, the law $`\mathfrak{y}_b \bullet \hat{E}_b` over {lean}`S` becomes the law
+$`\mathfrak{y}_{f(b)} \bullet \hat{E}_{f(b)}` over {lean}`R`. -/
 theorem map_formalTranslate_smul_formalGroup_orderTwoForm (f : S →+* R) (b : S) :
     ((orderTwoForm b).formalTranslate (isUnit_orderTwoForm_a₄ b) •
         (orderTwoForm b).formalGroup).map f =
@@ -70,9 +81,11 @@ variable {R S : Type*} [CommRing R] [CommRing S] {f : S →+* R} {b : S} {x y : 
 local notation "𝔶" b:max => WeierstrassCurve.formalTranslate (WeierstrassCurve.orderTwoForm b)
   (WeierstrassCurve.isUnit_orderTwoForm_a₄ b)
 
-/-- **`d/dz` comes from the invariant derivation over `S`**: if `(x, y)` is the normalized
-parametrization of `y² + f(b)xy = x³ + x`, then `(G(y))' = (D_b G)(y)` for every series `G` with
-coefficients in `S`, where `D_b` is the invariant derivation of `Ê^y_b` over `S`. -/
+/-- *$`d/dz` comes from the invariant derivation over {lean}`S`*: if $`(x, y)` is the normalized
+parametrization of $`y^2 + f(b)xy = x^3 + x`, then $`(G(y))' = (D_b G)(y)` for every series $`G`
+with coefficients in {lean}`S`, where $`D_b` is the invariant derivation of $`\hat{E}^y_b` over
+{lean}`S`.
+-/
 theorem derivative_subst_map (h : IsNormalizedCubicParametrization (f b) x y) (g : S⟦X⟧) :
     derivative ((g.map f).subst y) =
       ((((𝔶 b) • (orderTwoForm b).formalGroup).invariantDerivation g).map f).subst y := by
@@ -81,17 +94,19 @@ theorem derivative_subst_map (h : IsNormalizedCubicParametrization (f b) x y) (g
 
 variable [Algebra ℚ R]
 
-/-- **`y` is the exponential of the base change of `Ê^y_b`**: over a `ℚ`-algebra `R`, the
-normalized parametrization `y` of `y² + f(b)xy = x³ + x` is the exponential of the formal group law
-`(𝔶_b • Ê_b) ⊗ R`. -/
+/-- *{lean}`y` is the exponential of the base change of $`\hat{E}^y_b`*: over a
+$`\mathbb{Q}`-algebra {lean}`R`, the normalized parametrization {lean}`y` of
+$`y^2 + f(b)xy = x^3 + x` is the exponential of the formal group law
+$`(\mathfrak{y}_b \bullet \hat{E}_b) \otimes R`. -/
 theorem eq_exp_map (h : IsNormalizedCubicParametrization (f b) x y) :
     y = (((𝔶 b) • (orderTwoForm b).formalGroup).map f).exp := by
   rw [map_formalTranslate_smul_formalGroup_orderTwoForm]
   exact h.eq_exp
 
-/-- **`η = 𝔶_b⁻¹(y)`**: over a `ℚ`-algebra `R`, the exponential `η` of the formal group law of
-`y² + f(b)xy = x³ + x` in the standard parameter is the series `𝔶_b⁻¹` over `S`, mapped to `R`,
-evaluated at the normalized parametrization `y`. -/
+/-- *$`\eta = \mathfrak{y}_b^{-1}(y)`*: over a $`\mathbb{Q}`-algebra {lean}`R`, the exponential
+$`\eta` of the formal group law of $`y^2 + f(b)xy = x^3 + x` in the standard parameter is the series
+$`\mathfrak{y}_b^{-1}` over {lean}`S`, mapped to {lean}`R`, evaluated at the normalized
+parametrization {lean}`y`. -/
 theorem exp_formalGroup_eq_subst (h : IsNormalizedCubicParametrization (f b) x y) :
     (orderTwoForm (f b)).formalGroup.exp = (((𝔶 b)⁻¹).toPowerSeries.map f).subst y := by
   have hξ := HasSubst.of_constantCoeff_zero' (orderTwoForm (f b)).formalGroup.constantCoeff_exp
@@ -102,9 +117,11 @@ theorem exp_formalGroup_eq_subst (h : IsNormalizedCubicParametrization (f b) x y
     exact (Prod.mk.inj h.eq_subst_exp_formalGroup).2
   rw [hy, ← FormalCoordinate.toPowerSeries_map, map_inv, FormalCoordinate.subst_inv_subst _ hξ]
 
-/-- **`x = 𝔵_b(y)`**: over a `ℚ`-algebra `R`, the normalized parametrization `x` of
-`y² + f(b)xy = x³ + x` is the series `𝔵_b = (λ_b / ξ) ∘ 𝔶_b⁻¹` over `S` (the translate of `x` by
-`(0, 0)` composed with `𝔶_b⁻¹`), mapped to `R`, evaluated at `y`. -/
+/-- *$`x = \mathfrak{x}_b(y)`*: over a $`\mathbb{Q}`-algebra {lean}`R`, the normalized
+parametrization {lean}`x` of $`y^2 + f(b)xy = x^3 + x` is the series
+$`\mathfrak{x}_b = (\lambda_b / \xi) \circ \mathfrak{y}_b^{-1}` over {lean}`S` (the translate of
+{lean}`x` by $`(0, 0)` composed with $`\mathfrak{y}_b^{-1}`), mapped to {lean}`R`, evaluated at
+{lean}`y`. -/
 theorem eq_subst_map (h : IsNormalizedCubicParametrization (f b) x y) :
     x = (PowerSeries.map f
       ((orderTwoForm b).formalTranslateX.subst ((𝔶 b)⁻¹).toPowerSeries)).subst y := by
@@ -114,9 +131,10 @@ theorem eq_subst_map (h : IsNormalizedCubicParametrization (f b) x y) :
     ← subst_comp_subst_apply (hinv.map f) hy, ← map_orderTwoForm b f, map_formalTranslateX]
   exact congrArg (subst y) (map_subst hinv _).symm
 
-/-- **`𝒪⟦η⟧ = 𝒪⟦y⟧`**: over a `ℚ`-algebra `R`, if the coefficient `b` lies in a subring `𝒪`,
-the series in `η = (orderTwoForm b).formalGroup.exp` with coefficients in `𝒪` are the series in
-`y` with coefficients in `𝒪`. -/
+/-- *$`\mathcal{O}[[\eta]] = \mathcal{O}[[y]]`*: over a $`\mathbb{Q}`-algebra {lean}`R`, if the
+coefficient {lean}`b` lies in a subring {lean}`𝒪`, the series in $`\eta` =
+{lean}`(orderTwoForm (b : R)).formalGroup.exp` with coefficients in {lean}`𝒪` are the series in
+{lean}`y` with coefficients in {lean}`𝒪`. -/
 theorem substSubring_exp_formalGroup {𝒪 : Subring R} {b : 𝒪}
     (h : IsNormalizedCubicParametrization (b : R) x y) :
     substSubring 𝒪 (orderTwoForm (b : R)).formalGroup.exp

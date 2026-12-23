@@ -16,40 +16,43 @@ import TauCeti.AlgebraicGeometry.EllipticCurve.Supersingular.HasseCoefficient
 import TauCeti.AlgebraicGeometry.EllipticCurve.FormalGroup.Height.Supersingular
 import Mathlib.FieldTheory.Finite.Basic
 import Mathlib.FieldTheory.IntermediateField.Adjoin.Algebra
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Supersingular Legendre curves
 
-Over a finite field `F` of odd characteristic `p`, the Legendre curve `y² = x (x - 1) (x - λ)` is
-supersingular exactly when the coefficient of `X ^ (p - 1)` in
-`(X (X - 1) (X - λ)) ^ ((p - 1) / 2)` vanishes. This is the normal-form criterion of Silverman
-V.4.1(a) for the cubic `X (X - 1) (X - λ)`; the coefficient is the polynomial in `λ` whose roots
-are the supersingular Legendre parameters (Silverman V.4.1(b)). Finite-field descent gives
-the same criterion for parameters integral over the prime field.
+Over a finite field $`F` of odd characteristic $`p`, the Legendre curve
+$`y^2 = x(x - 1)(x - \lambda)` is supersingular exactly when the coefficient of $`X^{p - 1}` in
+$`(X(X - 1)(X - \lambda))^{(p - 1)/2}` vanishes. This is the normal-form criterion of Silverman
+V.4.1(a) for the cubic $`X(X - 1)(X - \lambda)`; the coefficient is the polynomial in $`\lambda`
+whose roots are the supersingular Legendre parameters (Silverman V.4.1(b)). Finite-field descent
+gives the same criterion for parameters integral over the prime field.
 
-Over an arbitrary field of characteristic `p` the criterion holds for every parameter.
-Supersingularity is the vanishing of the coefficient of `T ^ (p - 1)` in the invariant
-differential of the formal group, and for the Legendre curve this coefficient is the value at `λ`
-of a polynomial over `𝔽_p`: the coefficient for the generic Legendre curve over `𝔽_p[T]`. That
-polynomial is nonzero, because it does not vanish at an ordinary parameter over an algebraic
-closure of `𝔽_p`, so a parameter transcendental over `𝔽_p` gives an ordinary curve; it is not a
-root of the Hasse polynomial either. In odd characteristic the Hasse polynomial supplies a
-supersingular Legendre curve over any algebraically closed field.
+Over an arbitrary field of characteristic $`p` the criterion holds for every parameter.
+Supersingularity is the vanishing of the coefficient of $`T^{p - 1}` in the invariant differential
+of the formal group, and for the Legendre curve this coefficient is the value at $`\lambda` of a
+polynomial over $`\mathbb{F}_p`: the coefficient for the generic Legendre curve over
+$`\mathbb{F}_p[T]`. That polynomial is nonzero, because it does not vanish at an ordinary parameter
+over an algebraic closure of $`\mathbb{F}_p`, so a parameter transcendental over $`\mathbb{F}_p`
+gives an ordinary curve; it is not a root of the Hasse polynomial either. In odd characteristic the
+Hasse polynomial supplies a supersingular Legendre curve over any algebraically closed field.
 
 ## Main results
 
-* `TauCeti.isSupersingular_legendre_iff`: the Legendre curve `y² = x (x - 1) (x - λ)` is
-  supersingular exactly when the coefficient of `X ^ (p - 1)` in
-  `(X (X - 1) (X - λ)) ^ ((p - 1) / 2)` vanishes.
+* {forward}`TauCeti.isSupersingular_legendre_iff`: the Legendre curve $`y^2 = x(x - 1)(x - \lambda)`
+  is supersingular exactly when the coefficient of $`X^{p - 1}` in
+  $`(X(X - 1)(X - \lambda))^{(p - 1)/2}` vanishes.
 
-* `TauCeti.isSupersingular_legendre_iff_eval_legendreHassePolynomial_eq_zero`: the
-  Hasse-polynomial criterion over any field of odd characteristic `p`.
-* `TauCeti.exists_isSupersingular_legendre`: in odd characteristic an algebraically closed
+* {forward}`TauCeti.isSupersingular_legendre_iff_eval_legendreHassePolynomial_eq_zero`: the
+  Hasse-polynomial criterion over any field of odd characteristic $`p`.
+* {forward}`TauCeti.exists_isSupersingular_legendre`: in odd characteristic an algebraically closed
   field has an elliptic supersingular Legendre curve.
 
 ## References
 
-* [J. Silverman, *The Arithmetic of Elliptic Curves*][silverman2009], V.4.1.
+* {cite "silverman2009"}[J. Silverman, _The Arithmetic of Elliptic Curves_], V.4.1.
 -/
 
 public section
@@ -62,10 +65,10 @@ section FiniteField
 
 variable {F : Type*} [Field F] [Finite F] {p : ℕ} [CharP F p]
 
-/-- **Supersingular Legendre curves** (the coefficient form of Silverman V.4.1(b), over a finite
-field): over a finite field of odd characteristic `p`, the elliptic curve `y² = x (x - 1) (x - λ)`
-is supersingular exactly when the coefficient of `X ^ (p - 1)` in
-`(X (X - 1) (X - λ)) ^ ((p - 1) / 2)` vanishes. -/
+/-- *Supersingular Legendre curves* (the coefficient form of Silverman V.4.1(b), over a finite
+field): over a finite field of odd characteristic {lean}`p`, the elliptic curve
+$`y^2 = x(x - 1)(x - \lambda)` is supersingular exactly when the coefficient of $`X^{p - 1}` in
+$`(X(X - 1)(X - \lambda))^{(p - 1)/2}` vanishes. -/
 theorem isSupersingular_legendre_iff (l : F) [(legendre l).IsElliptic] (hp : p ≠ 2) :
     (legendre l).IsSupersingular p ↔
       ((X * (X - 1) * (X - C l)) ^ ((p - 1) / 2)).coeff (p - 1) = 0 := by
@@ -118,9 +121,9 @@ private theorem isSupersingular_legendre_iff_of_isIntegral
   rw [← hmap, WeierstrassCurve.isSupersingular_baseChange_iff, hcriterion, heval,
     map_eq_zero_iff _ (algebraMap F K).injective]
 
-/-- The Hasse invariant of a Legendre curve in characteristic `p` is the value at its parameter
-of the Hasse invariant of the generic Legendre curve over `𝔽_p[T]`, the coefficient of `T ^ (p - 1)`
-in the invariant differential of its formal group. -/
+/-- The Hasse invariant of a Legendre curve in characteristic {lean}`p` is the value at its
+parameter of the Hasse invariant of the generic Legendre curve over $`\mathbb{F}_p[T]`, the
+coefficient of $`T^{p - 1}` in the invariant differential of its formal group. -/
 private theorem isSupersingular_legendre_iff_aeval_eq_zero [CharP K p] [Algebra (ZMod p) K]
     (l : K) [(legendre l).IsElliptic] :
     (legendre l).IsSupersingular p ↔
@@ -132,9 +135,9 @@ private theorem isSupersingular_legendre_iff_aeval_eq_zero [CharP K p] [Algebra 
     map_formalGroup, FormalGroup.coeff_invariantDifferential_map, AlgHom.toRingHom_eq_coe,
     RingHom.coe_coe]
 
-/-- In odd characteristic `p`, the Hasse invariant of the generic Legendre curve over `𝔽_p[T]` is
-a nonzero polynomial: it does not vanish at an ordinary Legendre parameter over an algebraic
-closure of `𝔽_p`. -/
+/-- In odd characteristic {lean}`p`, the Hasse invariant of the generic Legendre curve over
+$`\mathbb{F}_p[T]` is a nonzero polynomial: it does not vanish at an ordinary Legendre parameter
+over an algebraic closure of $`\mathbb{F}_p`. -/
 private theorem coeff_invariantDifferential_formalGroup_legendre_X_ne_zero (hp : p ≠ 2) :
     PowerSeries.coeff (p - 1)
       (formalGroup (legendre (X : (ZMod p)[X]))).invariantDifferential ≠ 0 := by
@@ -155,10 +158,10 @@ private theorem coeff_invariantDifferential_formalGroup_legendre_X_ne_zero (hp :
     hp).mp ?_)
   rw [isSupersingular_legendre_iff_aeval_eq_zero, hc, map_zero]
 
-/-- **Supersingular Legendre curves** (Silverman V.4.1(b)). Over any field of odd prime
-characteristic `p`, the elliptic curve `y² = x (x - 1) (x - λ)` is supersingular exactly when `λ`
-is a root of the Legendre Hasse polynomial `∑ᵢ ((p - 1) / 2).choose i ^ 2 Tⁱ`. A parameter
-transcendental over `𝔽_p` gives an ordinary curve. -/
+/-- *Supersingular Legendre curves* (Silverman V.4.1(b)). Over any field of odd prime characteristic
+{lean}`p`, the elliptic curve $`y^2 = x(x - 1)(x - \lambda)` is supersingular exactly when
+$`\lambda` is a root of the Legendre Hasse polynomial $`\sum_i \binom{(p - 1)/2}{i}^2 T^i`. A
+parameter transcendental over $`\mathbb{F}_p` gives an ordinary curve. -/
 theorem isSupersingular_legendre_iff_eval_legendreHassePolynomial_eq_zero [CharP K p] (l : K)
     [(legendre l).IsElliptic] (hp : p ≠ 2) :
     (legendre l).IsSupersingular p ↔

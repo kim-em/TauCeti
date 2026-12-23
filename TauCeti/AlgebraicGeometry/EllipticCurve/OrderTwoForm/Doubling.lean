@@ -13,48 +13,54 @@ import Mathlib.Algebra.Ring.Regular
 import Mathlib.Logic.Function.Iterate
 import Mathlib.Tactic.LinearCombination
 import Mathlib.Tactic.Ring
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# Quartic doubling forms for the Weierstrass curve `y² + cxy = x³ + x`
+# Quartic doubling forms for the Weierstrass curve $`y^2 + cxy = x^3 + x`
 
-For an element `c` of a ring `R`, `WeierstrassCurve.orderTwoFormDoubling c` is the pair of
-homogeneous quartic forms
+For an element $`c` of a ring $`R`, {forward}`WeierstrassCurve.orderTwoFormDoubling` applied to $`c`
+is the pair of homogeneous quartic forms
 
-  `F_c(w₀, w₁) = ((w₀² - w₁²)², w₀ w₁ (4 w₀² + c² w₀ w₁ + 4 w₁²))`
+  $`F_c(w_0, w_1) = ((w_0^2 - w_1^2)^2, w_0 w_1 (4 w_0^2 + c^2 w_0 w_1 + 4 w_1^2))`
 
-on `R × R`. These are the homogenised duplication forms `(Φ₂, ΨSq₂)` for the Weierstrass curve
-`y² + cxy = x³ + x` (`WeierstrassCurve.orderTwoForm c`), whose discriminant is `c⁴ - 64`.
+on $`R \times R`. These are the homogenised duplication forms $`(\Phi_2, \Psi\mathrm{Sq}_2)` for the
+Weierstrass curve $`y^2 + cxy = x^3 + x` ({name}`WeierstrassCurve.orderTwoForm` with parameter
+$`c`), whose discriminant is $`c^4 - 64`.
 
-Over a commutative ring without zero divisors in which `c⁴ - 64 ≠ 0`, the two forms have no
-nontrivial common zero (`WeierstrassCurve.eq_zero_of_orderTwoFormDoubling_eq_zero`).
+Over a commutative ring without zero divisors in which $`c^4 - 64 \ne 0`, the two forms have no
+nontrivial common zero ({forward}`WeierstrassCurve.eq_zero_of_orderTwoFormDoubling_eq_zero`).
 
 ## Main definitions
 
-* `WeierstrassCurve.orderTwoFormDoubling`: the pair of quartic forms
-  `(w₀, w₁) ↦ ((w₀² - w₁²)², w₀ w₁ (4 w₀² + c² w₀ w₁ + 4 w₁²))`.
+* {forward}`WeierstrassCurve.orderTwoFormDoubling`: the pair of quartic forms
+  $`(w_0, w_1) \mapsto ((w_0^2 - w_1^2)^2, w_0 w_1 (4 w_0^2 + c^2 w_0 w_1 + 4 w_1^2))`.
 
 ## Main results
 
-* `WeierstrassCurve.orderTwoFormDoubling_eq_eval_Φ_ΨSq`: on `(x, 1)` the forms are the values at
-  `x` of the duplication polynomials `Φ 2` and `ΨSq 2` of `WeierstrassCurve.orderTwoForm c`.
-* `WeierstrassCurve.map_orderTwoFormDoubling`,
-  `WeierstrassCurve.map_iterate_orderTwoFormDoubling`: compatibility with ring homomorphisms.
-* `WeierstrassCurve.orderTwoFormDoubling_smul`,
-  `WeierstrassCurve.iterate_orderTwoFormDoubling_smul`: homogeneity of degree `4` and `4 ^ j`.
-* `WeierstrassCurve.eq_zero_of_orderTwoFormDoubling_eq_zero`: over a commutative ring without zero
-  divisors with `c⁴ - 64 ≠ 0`, the two forms have no nontrivial common zero.
+* {forward}`WeierstrassCurve.orderTwoFormDoubling_eq_eval_Φ_ΨSq`: on $`(x, 1)` the forms are the
+  values at $`x` of the duplication polynomials $`\Phi 2` and {name}`WeierstrassCurve.ΨSq` $`2` of
+  {name}`WeierstrassCurve.orderTwoForm` with parameter $`c`.
+* {forward}`WeierstrassCurve.map_orderTwoFormDoubling`,
+  {forward}`WeierstrassCurve.map_iterate_orderTwoFormDoubling`: compatibility with ring
+  homomorphisms.
+* {forward}`WeierstrassCurve.orderTwoFormDoubling_smul`,
+  {forward}`WeierstrassCurve.iterate_orderTwoFormDoubling_smul`: homogeneity of degree $`4` and
+  $`4^j`.
+* {forward}`WeierstrassCurve.eq_zero_of_orderTwoFormDoubling_eq_zero`: over a commutative ring
+  without zero divisors with $`c^4 - 64 \ne 0`, the two forms have no nontrivial common zero.
 
 ## Provenance
 
-Adapted and generalized from `New.doublingForms`, `New.doublingForms_smul`,
-`New.iterate_doublingForms_smul`, `New.map_doublingForms`, `New.map_iterate_doublingForms`, and
-`New.eq_zero_of_doublingForms_eq_zero` in `grh-lean`
-(commit `72fead102f663d5c7a407964a13dc0cf9d977207`,
-file `grh/src/Lib/CM/Integrality/Doubling.lean`).
+Adapted and generalized from the source's definition of the doubling forms, its homogeneity lemma,
+the homogeneity lemma for iterates, the lemma on compatibility with ring homomorphisms, its version
+for iterates, and the lemma that the forms have no nontrivial common zero in the grh-lean project
+(commit 72fead102f663d5c7a407964a13dc0cf9d977207, file grh/src/Lib/CM/Integrality/Doubling.lean).
 
 ## References
 
-* J. Silverman, *The Arithmetic of Dynamical Systems*, GTM 241, Springer, 2007, Chapters 2 and 6.
+* J. Silverman, _The Arithmetic of Dynamical Systems_, GTM 241, Springer, 2007, Chapters 2 and 6.
 -/
 
 public section
@@ -65,8 +71,9 @@ section Ring
 
 variable {R S : Type*} [Ring R] [Ring S]
 
-/-- The pair of quartic doubling forms `((w₀² - w₁²)², w₀ w₁ (4 w₀² + c² w₀ w₁ + 4 w₁²))` for the
-Weierstrass curve `y² + cxy = x³ + x`. -/
+/-- The pair of quartic doubling forms
+$`((w_0^2 - w_1^2)^2, w_0 w_1 (4 w_0^2 + c^2 w_0 w_1 + 4 w_1^2))` for the Weierstrass curve
+$`y^2 + cxy = x^3 + x`. -/
 def orderTwoFormDoubling (c : R) (w : R × R) : R × R :=
   ((w.1 ^ 2 - w.2 ^ 2) ^ 2, w.1 * w.2 * (4 * w.1 ^ 2 + c ^ 2 * w.1 * w.2 + 4 * w.2 ^ 2))
 
@@ -81,19 +88,19 @@ theorem orderTwoFormDoubling_snd (c : R) (w : R × R) :
       w.1 * w.2 * (4 * w.1 ^ 2 + c ^ 2 * w.1 * w.2 + 4 * w.2 ^ 2) :=
   (rfl)
 
-/-- The quartic doubling forms vanish at `0`. -/
+/-- The quartic doubling forms vanish at $`0`. -/
 @[simp]
 theorem orderTwoFormDoubling_zero (c : R) : orderTwoFormDoubling c 0 = 0 := by
   ext <;> simp
 
-/-- The quartic doubling forms `orderTwoFormDoubling` commute with ring homomorphisms. -/
+/-- The quartic doubling forms {name}`orderTwoFormDoubling` commute with ring homomorphisms. -/
 @[simp]
 theorem map_orderTwoFormDoubling (f : R →+* S) (c : R) (w : R × R) :
     Prod.map f f (orderTwoFormDoubling c w) = orderTwoFormDoubling (f c) (Prod.map f f w) := by
   ext <;> simp only [Prod.map_fst, Prod.map_snd, orderTwoFormDoubling_fst, orderTwoFormDoubling_snd,
     map_pow, map_sub, map_mul, map_add, map_ofNat]
 
-/-- The iterates of `orderTwoFormDoubling` commute with ring homomorphisms. -/
+/-- The iterates of {name}`orderTwoFormDoubling` commute with ring homomorphisms. -/
 theorem map_iterate_orderTwoFormDoubling (f : R →+* S) (c : R) (w : R × R) (j : ℕ) :
     Prod.map f f ((orderTwoFormDoubling c)^[j] w) =
       (orderTwoFormDoubling (f c))^[j] (Prod.map f f w) :=
@@ -105,15 +112,15 @@ section CommRing
 
 variable {R : Type*} [CommRing R]
 
-/-- The quartic doubling forms `orderTwoFormDoubling c` are homogeneous of degree `4`. -/
+/-- The quartic doubling forms {lean}`orderTwoFormDoubling c` are homogeneous of degree $`4`. -/
 theorem orderTwoFormDoubling_smul (c a : R) (w : R × R) :
     orderTwoFormDoubling c (a • w) = a ^ 4 • orderTwoFormDoubling c w := by
   ext <;> simp only [orderTwoFormDoubling_fst, orderTwoFormDoubling_snd, Prod.smul_fst,
     Prod.smul_snd, smul_eq_mul] <;> ring
 
-/-- On `(x, 1)`, the quartic doubling forms are the values at `x` of the duplication polynomials
-`Φ 2` and `ΨSq 2` of the Weierstrass curve `orderTwoForm c`, so `orderTwoFormDoubling c` is their
-homogenisation. -/
+/-- On $`(x, 1)`, the quartic doubling forms are the values at {lean}`x` of the duplication
+polynomials $`\Phi 2` and {name}`WeierstrassCurve.ΨSq` $`2` of the Weierstrass curve
+{lean}`orderTwoForm c`, so {lean}`orderTwoFormDoubling c` is their homogenisation. -/
 theorem orderTwoFormDoubling_eq_eval_Φ_ΨSq (c x : R) :
     orderTwoFormDoubling c (x, 1) =
       (((orderTwoForm c).Φ 2).eval x, ((orderTwoForm c).ΨSq 2).eval x) := by
@@ -129,7 +136,7 @@ theorem orderTwoFormDoubling_eq_eval_Φ_ΨSq (c x : R) :
       Polynomial.eval_C]
     ring
 
-/-- The `j`-th iterate of `orderTwoFormDoubling c` is homogeneous of degree `4 ^ j`. -/
+/-- The {name}`j`-th iterate of {lean}`orderTwoFormDoubling c` is homogeneous of degree $`4^j`. -/
 theorem iterate_orderTwoFormDoubling_smul (c a : R) (w : R × R) (j : ℕ) :
     (orderTwoFormDoubling c)^[j] (a • w) = a ^ (4 ^ j) • (orderTwoFormDoubling c)^[j] w := by
   induction j with
@@ -138,8 +145,8 @@ theorem iterate_orderTwoFormDoubling_smul (c a : R) (w : R × R) (j : ℕ) :
     rw [Function.iterate_succ_apply', Function.iterate_succ_apply', ih, orderTwoFormDoubling_smul,
       ← pow_mul, pow_succ]
 
-/-- Over a commutative ring without zero divisors with `c⁴ - 64 ≠ 0`, the two quartic doubling
-forms have no common zero other than `0`. -/
+/-- Over a commutative ring without zero divisors with $`c^4 - 64 \ne 0`, the two quartic doubling
+forms have no common zero other than $`0`. -/
 theorem eq_zero_of_orderTwoFormDoubling_eq_zero [NoZeroDivisors R] {c : R} (hc : c ^ 4 - 64 ≠ 0)
     {w : R × R} (h : orderTwoFormDoubling c w = 0) : w = 0 := by
   obtain ⟨w₀, w₁⟩ := w

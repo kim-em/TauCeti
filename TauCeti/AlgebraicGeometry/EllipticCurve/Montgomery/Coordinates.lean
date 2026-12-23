@@ -9,83 +9,88 @@ public import TauCeti.AlgebraicGeometry.EllipticCurve.Montgomery.Basic
 public import TauCeti.AlgebraicGeometry.EllipticCurve.Montgomery.Pair
 public import TauCeti.GroupTheory.GroupAction.Orbit.IntUnits
 import TauCeti.Data.Int.Round
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# The coordinate pair and the projective `x`-coordinate of a Montgomery point
+# The coordinate pair and the projective $`x`-coordinate of a Montgomery point
 
-A native point of the monic Montgomery model `TauCeti.Montgomery.model A B`, the Weierstrass
-curve `y'² = x'³ + A B x'² + B² x'`, comes from the point `(x, y) = (x' / B, y' / B²)` of the
-Montgomery curve `B y² = x³ + A x² + x`. Montgomery's `x`-only arithmetic tracks the Montgomery
-coordinate `x = x' / B` as a raw pair, so the **coordinate pair** of a native point is `(1, 0)`
-at infinity and `(x', B)` at an affine point `(x', y')`. It is Mathlib's
-`WeierstrassCurve.Affine.Point.xRep`, which represents the Weierstrass coordinate `x'`, with its
-second entry scaled by `B`.
+A native point of the monic Montgomery model {name}`TauCeti.Montgomery.model` of $`A` and $`B`, the
+Weierstrass curve $`y'^2 = x'^3 + A B x'^2 + B^2 x'`, comes from the point
+$`(x, y) = (x' / B, y' / B^2)` of the Montgomery curve $`B y^2 = x^3 + A x^2 + x`. Montgomery's
+$`x`-only arithmetic tracks the Montgomery coordinate $`x = x' / B` as a raw pair, so the
+*coordinate pair* of a native point is $`(1, 0)` at infinity and $`(x', B)` at an affine point
+$`(x', y')`. It is Mathlib's {name}`WeierstrassCurve.Affine.Point.xRep`, which represents the
+Weierstrass coordinate $`x'`, with its second entry scaled by $`B`.
 
-For `B ≠ 0` the coordinate pair is never `(0, 0)`; its second field vanishes exactly at infinity
-and its first field exactly at the distinguished point of order two `(0, 0)`. It is invariant
-under negation. Over a field, the coordinate pair defines the **projective `x`-coordinate**, a
-point of `ℙ K (Fin 2 → K)`, and two native points have the same projective `x`-coordinate, or
-equivalently coordinate pairs with vanishing cross difference, exactly when they are equal or
-negatives of each other. This is what makes `x`-only arithmetic well defined on the native
-point group up to sign.
+For $`B \ne 0` the coordinate pair is never $`(0, 0)`; its second field vanishes exactly at infinity
+and its first field exactly at the distinguished point of order two $`(0, 0)`. It is invariant under
+negation. Over a field, the coordinate pair defines the *projective $`x`-coordinate*, a point of
+$`\mathbb{P}_K(\operatorname{Fin}(2) \to K)`, and two native points have the same projective
+$`x`-coordinate, or equivalently coordinate pairs with vanishing cross difference, exactly when they
+are equal or negatives of each other. This is what makes $`x`-only arithmetic well defined on the
+native point group up to sign.
 
-Applied to scalar multiples of one point `Q`, this gives the cross-difference criterion behind
-the second stage of the elliptic-curve factorization method: the coordinate pairs of `[m] Q` and
-`[n] Q` have vanishing cross difference exactly when `[m - n] Q = 0` or `[m + n] Q = 0`. So if
-`[q] Q = 0`, writing `q = i w ± j` with `0 ≤ j` and `2 j ≤ w` for a fixed step `w > 0` (see
-`Int.exists_two_mul_abs_sub_mul_le`) makes the cross difference of the coordinate pairs of
-`[i w] Q` and `[j] Q` vanish.
+Applied to scalar multiples of one point $`Q`, this gives the cross-difference criterion behind the
+second stage of the elliptic-curve factorization method: the coordinate pairs of $`[m] Q` and
+$`[n] Q` have vanishing cross difference exactly when $`[m - n] Q = 0` or $`[m + n] Q = 0`. So if
+$`[q] Q = 0`, writing $`q = i w \pm j` with $`0 \le j` and $`2 j \le w` for a fixed step $`w > 0`
+(see {name}`Int.exists_two_mul_abs_sub_mul_le`) makes the cross difference of the coordinate pairs
+of $`[i w] Q` and $`[j] Q` vanish.
 
-Since negation is the only identification it makes, the projective `x`-coordinate identifies
-the quotient of the native point group by negation, the orbit quotient of the sign action of
-`ℤˣ`, with its image. That image need not be the whole projective line: when `model A B` is
-elliptic (`2 ≠ 0`, `B ≠ 0` and `A² ≠ 4`, so every solution is nonsingular), `(r : 1)` comes from
-a `K`-rational point exactly when `(r³ + A r² + r) / B` is a square in `K`.
+Since negation is the only identification it makes, the projective $`x`-coordinate identifies the
+quotient of the native point group by negation, the orbit quotient of the sign action of
+$`\mathbb{Z}^x`, with its image. That image need not be the whole projective line: when
+$`\operatorname{model}(A, B)` is elliptic ($`2 \ne 0`, $`B \ne 0` and $`A^2 \ne 4`, so every
+solution is nonsingular), $`(r : 1)` comes from a $`K`-rational point exactly when
+$`(r^3 + A r^2 + r) / B` is a square in $`K`.
 
 ## Main definitions
 
-* `TauCeti.Montgomery.coordinates A B P`: the coordinate pair of a native point `P` of
-  `model A B`.
-* `TauCeti.Montgomery.projectiveX A hB P`: the projective `x`-coordinate of `P` over a field,
-  for `hB : B ≠ 0`.
-* `TauCeti.Montgomery.orbitRelQuotientEquivRangeProjectiveX`: the identification of the
+* {forward}`TauCeti.Montgomery.coordinates` applied to $`A`, $`B` and $`P`: the coordinate pair of a
+  native point $`P` of $`\operatorname{model}(A, B)`.
+* {forward}`TauCeti.Montgomery.projectiveX` applied to $`A`, $`hB` and $`P`: the projective
+  $`x`-coordinate of $`P` over a field, for $`\mathit{hB} : B \ne 0`.
+* {forward}`TauCeti.Montgomery.orbitRelQuotientEquivRangeProjectiveX`: the identification of the
   quotient of the native point group by negation with the image of the projective
-  `x`-coordinate.
+  $`x`-coordinate.
 
 ## Main results
 
-* `TauCeti.Montgomery.coordinates_ne_zero` and
-  `TauCeti.Montgomery.coordinates_ne_zero_of_nontrivial`: the coordinate pair is nonzero, for
-  `B ≠ 0`, respectively over a nontrivial domain for any `B`.
-* `TauCeti.Montgomery.coordinates_z_eq_zero_iff` and
-  `TauCeti.Montgomery.coordinates_x_eq_zero_iff`: its fields vanish exactly at infinity and at
-  the distinguished point of order two, respectively;
-  `TauCeti.Montgomery.z_eq_zero_iff_of_cross_coordinates_eq_zero` and
-  `TauCeti.Montgomery.x_eq_zero_iff_of_cross_coordinates_eq_zero` extend this to arbitrary nonzero
-  representatives over a domain.
-* `TauCeti.Montgomery.coordinates_neg`: the coordinate pair of `-P` is that of `P`.
-* `TauCeti.Montgomery.cross_coordinates_eq_zero_iff` and
-  `TauCeti.Montgomery.cross_eq_zero_iff_of_cross_coordinates_eq_zero`: over a domain, the
-  coordinate pairs of `P` and `Q` (or arbitrary nonzero representatives of them) have vanishing
-  cross difference exactly when `P = Q` or `P = -Q`.
-* `TauCeti.Montgomery.projectiveX_eq_projectiveX_iff`: the fibres of the projective
-  `x`-coordinate are the sets `{P, -P}`;
-  `TauCeti.Montgomery.projectiveX_eq_projectiveX_iff_orbitRel` says the same with the orbits of
-  `ℤˣ`.
-* `TauCeti.Montgomery.toProj_mem_range_projectiveX_iff`: for an elliptic model, `(r : 1)` lies in
-  the image of the projective `x`-coordinate exactly when `(r³ + A r² + r) / B` is a square.
-* `TauCeti.Montgomery.cross_coordinates_zsmul_eq_zero_iff` and
-  `TauCeti.Montgomery.cross_eq_zero_iff_zsmul_eq_zero_of_cross_coordinates_eq_zero`: the coordinate
-  pairs of `[m] Q` and `[n] Q` (or arbitrary nonzero representatives of them) have vanishing cross
-  difference exactly when `[m - n] Q = 0` or `[m + n] Q = 0`.
-* `TauCeti.Montgomery.exists_two_mul_abs_sub_mul_le_and_cross_coordinates_eq_zero`: the stage-2
-  criterion, for `[q] Q = 0` and a step `w > 0`.
+* {forward}`TauCeti.Montgomery.coordinates_ne_zero` and
+  {forward}`TauCeti.Montgomery.coordinates_ne_zero_of_nontrivial`: the coordinate pair is nonzero,
+  for $`B \ne 0`, respectively over a nontrivial domain for any $`B`.
+* {forward}`TauCeti.Montgomery.coordinates_z_eq_zero_iff` and
+  {forward}`TauCeti.Montgomery.coordinates_x_eq_zero_iff`: its fields vanish exactly at infinity and
+  at the distinguished point of order two, respectively;
+  {forward}`TauCeti.Montgomery.z_eq_zero_iff_of_cross_coordinates_eq_zero` and
+  {forward}`TauCeti.Montgomery.x_eq_zero_iff_of_cross_coordinates_eq_zero` extend this to arbitrary
+  nonzero representatives over a domain.
+* {forward}`TauCeti.Montgomery.coordinates_neg`: the coordinate pair of $`-P` is that of $`P`.
+* {forward}`TauCeti.Montgomery.cross_coordinates_eq_zero_iff` and
+  {forward}`TauCeti.Montgomery.cross_eq_zero_iff_of_cross_coordinates_eq_zero`: over a domain, the
+  coordinate pairs of $`P` and $`Q` (or arbitrary nonzero representatives of them) have vanishing
+  cross difference exactly when $`P = Q` or $`P = -Q`.
+* {forward}`TauCeti.Montgomery.projectiveX_eq_projectiveX_iff`: the fibres of the projective
+  $`x`-coordinate are the sets $`\{P, -P\}`;
+  {forward}`TauCeti.Montgomery.projectiveX_eq_projectiveX_iff_orbitRel` says the same with the
+  orbits of $`\mathbb{Z}^x`.
+* {forward}`TauCeti.Montgomery.toProj_mem_range_projectiveX_iff`: for an elliptic model, $`(r : 1)`
+  lies in the image of the projective $`x`-coordinate exactly when $`(r^3 + A r^2 + r) / B` is a
+  square.
+* {forward}`TauCeti.Montgomery.cross_coordinates_zsmul_eq_zero_iff` and
+  {forward}`TauCeti.Montgomery.cross_eq_zero_iff_zsmul_eq_zero_of_cross_coordinates_eq_zero`: the
+  coordinate pairs of $`[m] Q` and $`[n] Q` (or arbitrary nonzero representatives of them) have
+  vanishing cross difference exactly when $`[m - n] Q = 0` or $`[m + n] Q = 0`.
+* {forward}`TauCeti.Montgomery.exists_two_mul_abs_sub_mul_le_and_cross_coordinates_eq_zero`: the
+  stage-2 criterion, for $`[q] Q = 0` and a step $`w > 0`.
 
 ## References
 
-* P. L. Montgomery, *Speeding the Pollard and elliptic curve methods of factorization*,
+* P. L. Montgomery, _Speeding the Pollard and elliptic curve methods of factorization_,
   Math. Comp. 48 (1987), 243–264, §10.3.1.
-* P. Zimmermann, *20 years of ECM*, ANTS VII, Lecture Notes in Computer Science 4076 (2006),
+* P. Zimmermann, _20 years of ECM_, ANTS VII, Lecture Notes in Computer Science 4076 (2006),
   §1 (stage 2 of the method).
 -/
 
@@ -100,20 +105,22 @@ section CommRing
 
 variable {R : Type*} [CommRing R]
 
-/-- The **coordinate pair** of a native point of the monic Montgomery model `model A B`: `(1, 0)`
-at infinity and `(x', B)` at the affine point `(x', y')`, which stands for the Montgomery
-coordinate `x = x' / B`. It is Mathlib's `xRep` with its second entry scaled by `B`. -/
+/-- The *coordinate pair* of a native point of the monic Montgomery model {lean}`model A B`:
+$`(1, 0)` at infinity and $`(x', B)` at the affine point $`(x', y')`, which stands for the
+Montgomery coordinate $`x = x' / B`. It is Mathlib's
+{name (full := WeierstrassCurve.Affine.Point.xRep)}`xRep` with its second entry scaled by {lean}`B`.
+-/
 noncomputable def coordinates (A B : R) (P : (model A B).toAffine.Point) : Pair R :=
   ⟨P.xRep 0, B * P.xRep 1⟩
 
 variable (A B : R)
 
-/-- The coordinate pair of the point at infinity is `(1, 0)`. -/
+/-- The coordinate pair of the point at infinity is $`(1, 0)`. -/
 @[simp]
 theorem coordinates_zero : coordinates A B 0 = ⟨1, 0⟩ := by
   simp [coordinates]
 
-/-- The coordinate pair of the affine point `(x', y')` is `(x', B)`. -/
+/-- The coordinate pair of the affine point $`(x', y')` is $`(x', B)`. -/
 @[simp]
 theorem coordinates_some {x y : R} (h : (model A B).toAffine.Nonsingular x y) :
     coordinates A B (.some x y h) = ⟨x, B⟩ := by
@@ -127,7 +134,7 @@ theorem coordinates_neg (P : (model A B).toAffine.Point) :
 
 variable {A B}
 
-/-- For `B ≠ 0`, the coordinate pair of a native point is nonzero. -/
+/-- For $`B \ne 0`, the coordinate pair of a native point is nonzero. -/
 @[simp]
 theorem coordinates_ne_zero (hB : B ≠ 0) (P : (model A B).toAffine.Point) :
     coordinates A B P ≠ 0 := by
@@ -136,7 +143,7 @@ theorem coordinates_ne_zero (hB : B ≠ 0) (P : (model A B).toAffine.Point) :
   · simp [← Affine.Point.zero_def, Pair.eq_zero_iff]
   · simp [Pair.eq_zero_iff, hB]
 
-/-- For `B ≠ 0`, the second field of the coordinate pair vanishes exactly at infinity. -/
+/-- For $`B \ne 0`, the second field of the coordinate pair vanishes exactly at infinity. -/
 @[simp]
 theorem coordinates_z_eq_zero_iff (hB : B ≠ 0) {P : (model A B).toAffine.Point} :
     (coordinates A B P).z = 0 ↔ P = 0 := by
@@ -150,9 +157,9 @@ section Domain
 
 variable {R : Type*} [CommRing R] [NoZeroDivisors R] {A B : R}
 
-/-- Over a nontrivial domain, the coordinate pair of a native point is nonzero, also for `B = 0`,
-where the model `y² = x³` is singular at `(0, 0)`; see `coordinates_ne_zero` for the version over
-an arbitrary commutative ring with `B ≠ 0`. -/
+/-- Over a nontrivial domain, the coordinate pair of a native point is nonzero, also for $`B = 0`,
+where the model $`y^2 = x^3` is singular at $`(0, 0)`; see {name}`coordinates_ne_zero` for the
+version over an arbitrary commutative ring with $`B \ne 0`. -/
 @[simp]
 theorem coordinates_ne_zero_of_nontrivial [Nontrivial R] (P : (model A B).toAffine.Point) :
     coordinates A B P ≠ 0 := by
@@ -165,14 +172,14 @@ theorem coordinates_ne_zero_of_nontrivial [Nontrivial R] (P : (model A B).toAffi
     obtain rfl : y = 0 := by simpa using he
     simp at hy
 
-/-- The coordinate pair of the distinguished point of order two is `(0, B)`. -/
+/-- The coordinate pair of the distinguished point of order two is $`(0, B)`. -/
 @[simp]
 theorem coordinates_twoTorsionPoint (hB : B ≠ 0) :
     coordinates A B (twoTorsionPoint A hB) = ⟨0, B⟩ := by
   simp [twoTorsionPoint_def]
 
-/-- For `B ≠ 0`, the first field of the coordinate pair vanishes exactly at the distinguished
-point of order two `(0, 0)`. -/
+/-- For $`B \ne 0`, the first field of the coordinate pair vanishes exactly at the distinguished
+point of order two $`(0, 0)`. -/
 @[simp]
 theorem coordinates_x_eq_zero_iff (hB : B ≠ 0) {P : (model A B).toAffine.Point} :
     (coordinates A B P).x = 0 ↔ P = twoTorsionPoint A hB := by
@@ -182,8 +189,8 @@ theorem coordinates_x_eq_zero_iff (hB : B ≠ 0) {P : (model A B).toAffine.Point
     exact (twoTorsionPoint_ne_zero A hB).symm
   · rw [coordinates_some, some_eq_twoTorsionPoint_iff hB]
 
-/-- **The coordinate pairs of two native points have vanishing cross difference exactly when the
-points are equal or negatives of each other**, for `B ≠ 0` over a domain. This includes the case
+/-- *The coordinate pairs of two native points have vanishing cross difference exactly when the
+points are equal or negatives of each other*, for $`B \ne 0` over a domain. This includes the case
 where one of them is the point at infinity. -/
 theorem cross_coordinates_eq_zero_iff (hB : B ≠ 0) {P Q : (model A B).toAffine.Point} :
     (coordinates A B P).cross (coordinates A B Q) = 0 ↔ P = Q ∨ P = -Q := by
@@ -201,23 +208,23 @@ theorem cross_coordinates_eq_zero_iff (hB : B ≠ 0) {P Q : (model A B).toAffine
       ← mul_eq_zero, Affine.negY]
     linear_combination e₁ - e₂
 
-/-- For `B ≠ 0` over a domain, a nonzero representative of the coordinate pair of `P` has vanishing
-second field exactly when `P` is the point at infinity. -/
+/-- For $`B \ne 0` over a domain, a nonzero representative of the coordinate pair of {lean}`P` has
+vanishing second field exactly when {lean}`P` is the point at infinity. -/
 theorem z_eq_zero_iff_of_cross_coordinates_eq_zero (hB : B ≠ 0)
     {P : (model A B).toAffine.Point} {S : Pair R} (hS : S ≠ 0)
     (hSP : S.cross (coordinates A B P) = 0) : S.z = 0 ↔ P = 0 := by
   rw [Pair.z_eq_zero_iff_of_cross_eq_zero hS (coordinates_ne_zero hB P) hSP,
     coordinates_z_eq_zero_iff hB]
 
-/-- For `B ≠ 0` over a domain, a nonzero representative of the coordinate pair of `P` has vanishing
-first field exactly when `P` is the distinguished point of order two `(0, 0)`. -/
+/-- For $`B \ne 0` over a domain, a nonzero representative of the coordinate pair of {lean}`P` has
+vanishing first field exactly when {lean}`P` is the distinguished point of order two $`(0, 0)`. -/
 theorem x_eq_zero_iff_of_cross_coordinates_eq_zero (hB : B ≠ 0)
     {P : (model A B).toAffine.Point} {S : Pair R} (hS : S ≠ 0)
     (hSP : S.cross (coordinates A B P) = 0) : S.x = 0 ↔ P = twoTorsionPoint A hB := by
   rw [Pair.x_eq_zero_iff_of_cross_eq_zero hS (coordinates_ne_zero hB P) hSP,
     coordinates_x_eq_zero_iff hB]
 
-/-- **Representative-independent equality up to sign.** For `B ≠ 0` over a domain, nonzero
+/-- *Representative-independent equality up to sign.* For $`B \ne 0` over a domain, nonzero
 representatives of the coordinate pairs of two native points have vanishing cross difference
 exactly when the points are equal or negatives of each other. -/
 theorem cross_eq_zero_iff_of_cross_coordinates_eq_zero (hB : B ≠ 0)
@@ -244,9 +251,9 @@ theorem coordinates_nsmul_twoTorsionPoint [DecidableEq K] (hB : B ≠ 0) (k : �
   · have hk' : k % 2 = 1 := by omega
     simp [hk']
 
-/-- The **projective `x`-coordinate** of a native point of `model A B` over a field, for
-`B ≠ 0`: the point of the projective line `ℙ K (Fin 2 → K)` defined by its coordinate pair. It is
-`(1 : 0)` at infinity and `(x' : B)` at the affine point `(x', y')`. -/
+/-- The *projective $`x`-coordinate* of a native point of {lean}`model A B` over a field, for
+$`B \ne 0`: the point of the projective line {lean}`ℙ K (Fin 2 → K)` defined by its coordinate pair.
+It is $`(1 : 0)` at infinity and $`(x' : B)` at the affine point $`(x', y')`. -/
 noncomputable def projectiveX (A : K) (hB : B ≠ 0) (P : (model A B).toAffine.Point) :
     ℙ K (Fin 2 → K) :=
   (coordinates A B P).toProj (coordinates_ne_zero hB P)
@@ -254,22 +261,23 @@ noncomputable def projectiveX (A : K) (hB : B ≠ 0) (P : (model A B).toAffine.P
 theorem projectiveX_def (hB : B ≠ 0) (P : (model A B).toAffine.Point) :
     projectiveX A hB P = (coordinates A B P).toProj (coordinates_ne_zero hB P) := (rfl)
 
-/-- **The fibres of the projective `x`-coordinate.** Two native points have the same projective
-`x`-coordinate exactly when they are equal or negatives of each other. -/
+/-- *The fibres of the projective $`x`-coordinate.* Two native points have the same projective
+$`x`-coordinate exactly when they are equal or negatives of each other. -/
 theorem projectiveX_eq_projectiveX_iff (hB : B ≠ 0) {P Q : (model A B).toAffine.Point} :
     projectiveX A hB P = projectiveX A hB Q ↔ P = Q ∨ P = -Q := by
   rw [projectiveX_def, projectiveX_def, Pair.toProj_eq_toProj_iff,
     cross_coordinates_eq_zero_iff hB]
 
-/-- The projective `x`-coordinate is invariant under negation. -/
+/-- The projective $`x`-coordinate is invariant under negation. -/
 @[simp]
 theorem projectiveX_neg (hB : B ≠ 0) (P : (model A B).toAffine.Point) :
     projectiveX A hB (-P) = projectiveX A hB P :=
   (projectiveX_eq_projectiveX_iff hB).mpr (.inr rfl)
 
-/-- **The rational points of the projective line that lift to the curve.** For an elliptic
-model, the point `(r : 1)` is the projective `x`-coordinate of a native point exactly when
-`(r³ + A r² + r) / B` is a square in `K`; the point `(1 : 0)` is always that of infinity. -/
+/-- *The rational points of the projective line that lift to the curve.* For an elliptic model, the
+point $`(r : 1)` is the projective $`x`-coordinate of a native point exactly when
+$`(r^3 + A r^2 + r) / B` is a square in {lean}`K`; the point $`(1 : 0)` is always that of infinity.
+-/
 theorem toProj_mem_range_projectiveX_iff [(model A B).IsElliptic] (hB : B ≠ 0) (r : K) :
     Pair.toProj ⟨r, 1⟩ (Pair.ne_zero_iff.mpr (.inr one_ne_zero)) ∈ Set.range (projectiveX A hB) ↔
       IsSquare ((r ^ 3 + A * r ^ 2 + r) / B) := by
@@ -292,9 +300,9 @@ theorem toProj_mem_range_projectiveX_iff [(model A B).IsElliptic] (hB : B ≠ 0)
 
 variable [DecidableEq K]
 
-/-- **The cross-difference criterion for scalar multiples.** For `B ≠ 0`, the coordinate pairs of
-`[m] Q` and `[n] Q` have vanishing cross difference exactly when `[m - n] Q = 0` or
-`[m + n] Q = 0`. -/
+/-- *The cross-difference criterion for scalar multiples.* For $`B \ne 0`, the coordinate pairs of
+$`[m] Q` and $`[n] Q` have vanishing cross difference exactly when $`[m - n] Q = 0` or
+$`[m + n] Q = 0`. -/
 theorem cross_coordinates_zsmul_eq_zero_iff (hB : B ≠ 0) {Q : (model A B).toAffine.Point}
     {m n : ℤ} :
     (coordinates A B (m • Q)).cross (coordinates A B (n • Q)) = 0 ↔
@@ -302,9 +310,9 @@ theorem cross_coordinates_zsmul_eq_zero_iff (hB : B ≠ 0) {Q : (model A B).toAf
   rw [cross_coordinates_eq_zero_iff hB, sub_zsmul, add_zsmul, add_neg_eq_zero,
     add_eq_zero_iff_eq_neg]
 
-/-- **The cross-difference criterion for arbitrary nonzero representatives of scalar multiples.**
-For `B ≠ 0`, nonzero representatives of the coordinate pairs of `[m] Q` and `[n] Q` have vanishing
-cross difference exactly when `[m - n] Q = 0` or `[m + n] Q = 0`. -/
+/-- *The cross-difference criterion for arbitrary nonzero representatives of scalar multiples.* For
+$`B \ne 0`, nonzero representatives of the coordinate pairs of $`[m] Q` and $`[n] Q` have vanishing
+cross difference exactly when $`[m - n] Q = 0` or $`[m + n] Q = 0`. -/
 theorem cross_eq_zero_iff_zsmul_eq_zero_of_cross_coordinates_eq_zero (hB : B ≠ 0)
     {Q : (model A B).toAffine.Point} {m n : ℤ} {S₁ S₂ : Pair K}
     (hS₁ : S₁ ≠ 0) (hS₂ : S₂ ≠ 0)
@@ -314,8 +322,8 @@ theorem cross_eq_zero_iff_zsmul_eq_zero_of_cross_coordinates_eq_zero (hB : B ≠
   rw [Pair.cross_eq_zero_congr hS₁ (coordinates_ne_zero hB (m • Q)) hS₂
     (coordinates_ne_zero hB (n • Q)) h₁ h₂, cross_coordinates_zsmul_eq_zero_iff hB]
 
-/-- If `[q] Q = 0` and `q = m + n` or `q = m - n`, then the coordinate pairs of `[m] Q` and
-`[n] Q` have vanishing cross difference. -/
+/-- If $`[q] Q = 0` and $`q = m + n` or $`q = m - n`, then the coordinate pairs of $`[m] Q` and
+$`[n] Q` have vanishing cross difference. -/
 theorem cross_coordinates_zsmul_eq_zero_of_zsmul_eq_zero
     {Q : (model A B).toAffine.Point} {q : ℤ} (hq : q • Q = 0) {m n : ℤ}
     (h : q = m + n ∨ q = m - n) :
@@ -326,9 +334,9 @@ theorem cross_coordinates_zsmul_eq_zero_of_zsmul_eq_zero
   · rw [sub_zsmul, add_neg_eq_zero] at hq
     rw [hq, Pair.cross_self]
 
-/-- **The stage-2 cross-difference criterion.** Let `w > 0` and `[q] Q = 0`. Then there is an
-integer `i` such that `j = |q - i w|` satisfies `2 j ≤ w`, so that `q = i w + j` or
-`q = i w - j`, and the coordinate pairs of `[i w] Q` and `[j] Q` have vanishing cross
+/-- *The stage-2 cross-difference criterion.* Let $`w > 0` and $`[q] Q = 0`. Then there is an
+integer $`i` such that $`j = |q - i w|` satisfies $`2 j \le w`, so that $`q = i w + j` or
+$`q = i w - j`, and the coordinate pairs of $`[i w] Q` and $`[j] Q` have vanishing cross
 difference. -/
 theorem exists_two_mul_abs_sub_mul_le_and_cross_coordinates_eq_zero
     {Q : (model A B).toAffine.Point} {q : ℤ} (hq : q • Q = 0) {w : ℤ} (hw : 0 < w) :
@@ -340,23 +348,23 @@ theorem exists_two_mul_abs_sub_mul_le_and_cross_coordinates_eq_zero
   rcases abs_choice (q - i * w) with h | h <;> rw [h]
   exacts [.inl (by ring), .inr (by ring)]
 
-/-- **The fibres of the projective `x`-coordinate are the orbits of `ℤˣ`**, the sign action of
-`±1` on the native point group. -/
+/-- *The fibres of the projective $`x`-coordinate are the orbits of $`\mathbb{Z}^x`*, the sign
+action of $`\pm1` on the native point group. -/
 theorem projectiveX_eq_projectiveX_iff_orbitRel (hB : B ≠ 0)
     {P Q : (model A B).toAffine.Point} :
     projectiveX A hB P = projectiveX A hB Q ↔ MulAction.orbitRel ℤˣ _ P Q := by
   rw [projectiveX_eq_projectiveX_iff hB, MulAction.orbitRel_intUnits_iff]
 
-/-- **The quotient of the native point group by negation is the image of the projective
-`x`-coordinate**: `projectiveX` induces a bijection from the orbit quotient of the sign action of
-`ℤˣ` onto its range. -/
+/-- *The quotient of the native point group by negation is the image of the projective
+$`x`-coordinate*: {name}`projectiveX` induces a bijection from the orbit quotient of the sign action
+of $`\mathbb{Z}^x` onto its range. -/
 noncomputable def orbitRelQuotientEquivRangeProjectiveX (hB : B ≠ 0) :
     MulAction.orbitRel.Quotient ℤˣ (model A B).toAffine.Point ≃ Set.range (projectiveX A hB) :=
   (Quotient.congrRight fun _ _ ↦ (projectiveX_eq_projectiveX_iff_orbitRel hB).symm).trans
     (Setoid.quotientKerEquivRange _)
 
 /-- The identification of the quotient by negation with the image of the projective
-`x`-coordinate sends the class of `P` to the projective `x`-coordinate of `P`. -/
+$`x`-coordinate sends the class of {lean}`P` to the projective $`x`-coordinate of {lean}`P`. -/
 @[simp]
 theorem coe_orbitRelQuotientEquivRangeProjectiveX_mk (hB : B ≠ 0)
     (P : (model A B).toAffine.Point) :

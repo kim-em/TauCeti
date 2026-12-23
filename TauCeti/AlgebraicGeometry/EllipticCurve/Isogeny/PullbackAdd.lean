@@ -10,49 +10,55 @@ public import TauCeti.AlgebraicGeometry.EllipticCurve.Isogeny.TautologicalPoint
 import TauCeti.AlgebraicGeometry.EllipticCurve.Affine.FunctionField.PointPlace
 import TauCeti.AlgebraicGeometry.EllipticCurve.Affine.Point.PolePoints
 import TauCeti.AlgebraicGeometry.EllipticCurve.Isogeny.InfinityPlace.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Adding coordinate pullbacks
 
-A coordinate pullback `W₂.CoordinateRing →ₐ[F] W₁.FunctionField` is the same thing as a point of
-`W₂` over `F(W₁)` — its tautological point — so two of them can be added by adding those points
-in the group law of `W₂⁄F(W₁)` and evaluating the coordinate ring at the result. This is the
-Weierstrass addition law read on function fields, taken from Mathlib's group structure on points
-rather than from the rational formulas directly.
+A coordinate pullback an $`F`-algebra map from the coordinate ring of $`W_2` to the function field
+of $`W_1` is the same thing as a point of $`W_2` over $`F(W_1)` — its tautological point — so two of
+them can be added by adding those points in the group law of $`W_2/F(W_1)` and evaluating the
+coordinate ring at the result. This is the Weierstrass addition law read on function fields, taken
+from Mathlib's group structure on points rather than from the rational formulas directly.
 
-The sum of two points may be the point at infinity, which is not the tautological point of
-anything, so `add` takes that exclusion as a hypothesis; on the hom carrier, where a zero element
-is available, that case is the zero map (`Isogeny/Hom/Add.lean`). The sum of two *pointed*
-pullbacks whose tautological points do not cancel is pointed again (`mapsInfinity_add`), so the
-sum of two isogenies is an isogeny.
+The sum of two points may be the point at infinity, which is not the tautological point of anything,
+so {forward (full := TauCeti.CoordinatePullback.add)}`add` takes that exclusion as a hypothesis; on
+the hom carrier, where a zero element is available, that case is the zero map
+({module -checked}`TauCeti.AlgebraicGeometry.EllipticCurve.Isogeny.Hom.Add`). The sum of two
+_pointed_ pullbacks whose tautological points do not cancel is pointed again
+({forward (full := TauCeti.CoordinatePullback.mapsInfinity_add)}`mapsInfinity_add`), so the sum of
+two isogenies is an isogeny.
 
 ## Main definitions
 
-* `TauCeti.CoordinatePullback.add`: the sum of two coordinate pullbacks whose tautological points
-  do not cancel.
+* {forward}`TauCeti.CoordinatePullback.add`: the sum of two coordinate pullbacks whose tautological
+  points do not cancel.
 
 ## Main results
 
-* `TauCeti.CoordinatePullback.add_of_X` and `TauCeti.CoordinatePullback.add_root`: the sum's
-  values on the two coordinate functions of `W₂`.
-* `TauCeti.CoordinatePullback.tautologicalPoint_add`: the defining property — the tautological
-  point of the sum is the sum of the tautological points.
-* `TauCeti.CoordinatePullback.eq_add_of_tautologicalPoint_eq`: that property characterises the
-  sum.
-* `TauCeti.CoordinatePullback.mapsInfinity_add`: the sum of two pointed pullbacks whose tautological
-  points do not cancel is pointed.
-* `TauCeti.CoordinatePullback.add_comm` and `TauCeti.CoordinatePullback.add_assoc`: addition is
-  commutative and associative where it is defined.
+* {forward}`TauCeti.CoordinatePullback.add_of_X` and {forward}`TauCeti.CoordinatePullback.add_root`:
+  the sum's values on the two coordinate functions of $`W_2`.
+* {forward}`TauCeti.CoordinatePullback.tautologicalPoint_add`: the defining property — the
+  tautological point of the sum is the sum of the tautological points.
+* {forward}`TauCeti.CoordinatePullback.eq_add_of_tautologicalPoint_eq`: that property characterises
+  the sum.
+* {forward}`TauCeti.CoordinatePullback.mapsInfinity_add`: the sum of two pointed pullbacks whose
+  tautological points do not cancel is pointed.
+* {forward}`TauCeti.CoordinatePullback.add_comm` and
+  {forward}`TauCeti.CoordinatePullback.add_assoc`: addition is commutative and associative where it
+  is defined.
 
 ## Provenance
 
-The same construction is formalised in the AINTLIB `HasseWeil` project (Chris Birkbeck),
-Apache-2.0, `HasseWeil/AdditionPullback.lean` at commit
-`513e83879e2f8cbc626eb9e04d660e92be16ccba`, declarations `addSlope`, `addPullback_x`,
-`addPullback_y`, `addCoordAlgHomPair` and `addIsog`, which build the sum from the explicit
-rational formulas. Nothing here is adapted from it: that construction assumes the induced map on
-points as data, and its case analysis on the formulas is what Mathlib's `AddCommGroup` on points
-already discharges, so the declarations below are written against the point group instead.
+The same construction is formalised in the AINTLIB HasseWeil project (Chris Birkbeck), Apache-2.0,
+the file HasseWeil/AdditionPullback.lean at commit 513e83879e2f8cbc626eb9e04d660e92be16ccba,
+declarations addSlope, addPullback\_x, addPullback\_y, addCoordAlgHomPair and addIsog, which build
+the sum from the explicit rational formulas. Nothing here is adapted from it: that construction
+assumes the induced map on points as data, and its case analysis on the formulas is what Mathlib's
+{name}`AddCommGroup` on points already discharges, so the declarations below are written against the
+point group instead.
 -/
 
 public section
@@ -71,13 +77,14 @@ namespace CoordinatePullback
 
 variable [W₂.IsElliptic]
 
-/-- **The sum of two coordinate pullbacks**, when their tautological points do not cancel:
-evaluation of the coordinate ring of `W₂` at the sum of those points. -/
+/-- *The sum of two coordinate pullbacks*, when their tautological points do not cancel:
+evaluation of the coordinate ring of {lean}`W₂` at the sum of those points. -/
 noncomputable def add (p q : CoordinatePullback W₁ W₂)
     (h : p.tautologicalPoint + q.tautologicalPoint ≠ 0) : CoordinatePullback W₁ W₂ :=
   CoordinateRing.evalAlgHom (Point.nonsingular_coords h).left
 
-/-- The sum sends the coordinate function `x` of `W₂` to the `x`-coordinate of the sum point. -/
+/-- The sum sends the coordinate function $`x` of {lean}`W₂` to the $`x`-coordinate of the sum
+point. -/
 @[simp]
 theorem add_of_X (p q : CoordinatePullback W₁ W₂)
     (h : p.tautologicalPoint + q.tautologicalPoint ≠ 0) :
@@ -85,7 +92,8 @@ theorem add_of_X (p q : CoordinatePullback W₁ W₂)
       Point.xCoord (p.tautologicalPoint + q.tautologicalPoint) := by
   rw [add, CoordinateRing.evalAlgHom_of_X]
 
-/-- The sum sends the coordinate function `y` of `W₂` to the `y`-coordinate of the sum point. -/
+/-- The sum sends the coordinate function $`y` of {lean}`W₂` to the $`y`-coordinate of the sum
+point. -/
 @[simp]
 theorem add_root (p q : CoordinatePullback W₁ W₂)
     (h : p.tautologicalPoint + q.tautologicalPoint ≠ 0) :
@@ -93,7 +101,7 @@ theorem add_root (p q : CoordinatePullback W₁ W₂)
       Point.yCoord (p.tautologicalPoint + q.tautologicalPoint) := by
   rw [add, CoordinateRing.evalAlgHom_root]
 
-/-- **The defining property of the sum**: its tautological point is the sum of the tautological
+/-- *The defining property of the sum*: its tautological point is the sum of the tautological
 points. -/
 @[simp]
 theorem tautologicalPoint_add (p q : CoordinatePullback W₁ W₂)
@@ -103,21 +111,21 @@ theorem tautologicalPoint_add (p q : CoordinatePullback W₁ W₂)
     (by rw [xCoord_tautologicalPoint, add, CoordinateRing.evalAlgHom_of_X])
     (by rw [yCoord_tautologicalPoint, add, CoordinateRing.evalAlgHom_root])
 
-/-- **The defining property characterises the sum**: a pullback whose tautological point is the
+/-- *The defining property characterises the sum*: a pullback whose tautological point is the
 sum of two others is their sum. -/
 theorem eq_add_of_tautologicalPoint_eq {p q r : CoordinatePullback W₁ W₂}
     (hr : r.tautologicalPoint = p.tautologicalPoint + q.tautologicalPoint) :
     r = add p q (hr ▸ tautologicalPoint_ne_zero r) :=
   tautologicalPoint_injective (by rw [tautologicalPoint_add]; exact hr)
 
-/-- **Addition of coordinate pullbacks is commutative** where it is defined. -/
+/-- *Addition of coordinate pullbacks is commutative* where it is defined. -/
 theorem add_comm (p q : CoordinatePullback W₁ W₂)
     (h : p.tautologicalPoint + q.tautologicalPoint ≠ 0) :
     add p q h =
       add q p (_root_.add_comm p.tautologicalPoint q.tautologicalPoint ▸ h) :=
   eq_add_of_tautologicalPoint_eq (by rw [tautologicalPoint_add]; exact _root_.add_comm _ _)
 
-/-- **Addition of coordinate pullbacks is associative** where both regroupings are defined. -/
+/-- *Addition of coordinate pullbacks is associative* where both regroupings are defined. -/
 theorem add_assoc (p q r : CoordinatePullback W₁ W₂)
     (hpq : p.tautologicalPoint + q.tautologicalPoint ≠ 0)
     (hqr : q.tautologicalPoint + r.tautologicalPoint ≠ 0)
@@ -130,8 +138,8 @@ theorem add_assoc (p q r : CoordinatePullback W₁ W₂)
     rw [tautologicalPoint_add, tautologicalPoint_add, tautologicalPoint_add,
       tautologicalPoint_add, _root_.add_assoc])
 
-/-- **The sum of two pointed coordinate pullbacks whose tautological points do not cancel is
-pointed.** -/
+/-- *The sum of two pointed coordinate pullbacks whose tautological points do not cancel is
+pointed.* -/
 theorem mapsInfinity_add (p q : CoordinatePullback W₁ W₂) (hp : p.MapsInfinity)
     (hq : q.MapsInfinity) (h : p.tautologicalPoint + q.tautologicalPoint ≠ 0) :
     (p.add q h).MapsInfinity := by

@@ -3078,3 +3078,7 @@
 2026-12-23 01:40:25 pause: avail 30 GB, swap free 17 GB, load 455
 2026-12-23 01:40:52 pause: avail 31 GB, swap free 16 GB, load 454
 2026-12-23 01:59:13 pause: avail 29 GB, swap free 23 GB, load 476
+2026-12-23 02:06:58 chunk 3 done in 4195s: 500 files, chunk cost $41.77, escalated 113, errors 0; total 10278 files, $610.14
+2026-12-23 02:06:59 chunk 4: 500 files from TauCeti/AlgebraicGeometry/EllipticCurve/Isogeny/MulByInt/WeilPairing/Basic.lean to TauCeti/AlgebraicGeometry/FormalScheme/Spf/CompletedNeighbourhood/Noetherian.lean
+2026-12-23 02:09:09 pause: avail 37 GB, swap free 19 GB, load 405
+2026-12-23 02:09:14 pause: avail 36 GB, swap free 19 GB, load 408

@@ -7,38 +7,48 @@ module
 
 import TauCeti.AlgebraicGeometry.EllipticCurve.Affine.Singular
 public import TauCeti.AlgebraicGeometry.EllipticCurve.Montgomery.Coordinates
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Montgomery doubling
 
-The polynomial map `double N D` doubles a raw projective Montgomery coordinate pair using
-scaled constants satisfying `4 * N = (A + 2) * D`. It is homogeneous of degree four and
-commutes with ring homomorphisms, so it can be used both over fields and over composite
-residue rings.
+The polynomial map {forward}`TauCeti.Montgomery.double` applied to $`N` and $`D` doubles a raw
+projective Montgomery coordinate pair using scaled constants satisfying
+$`4 \cdot N = (A + 2) \cdot D`. It is homogeneous of degree four and commutes with ring
+homomorphisms, so it can be used both over fields and over composite residue rings.
 
-`double_coordinates` proves correctness on Mathlib's native point group, including infinity
-and points of order two. Its output is nonzero even when the model is singular, since native
-points are nonsingular. `double_coordinates_of_cross_eq_zero` gives the same result for any nonzero
-representative of a point's coordinate pair, while `double_cross_eq_zero_of_cross_eq_zero`
-records the cross-difference relation assuming only `4 * N = (A + 2) * D`, with no
-characteristic, `B ≠ 0`, `D ≠ 0`, or `S ≠ 0` hypotheses.
+{forward (full := TauCeti.Montgomery.double_coordinates)}`double_coordinates` proves correctness on
+Mathlib's native point group, including infinity and points of order two. Its output is nonzero even
+when the model is singular, since native points are nonsingular.
+{forward (full := TauCeti.Montgomery.double_coordinates_of_cross_eq_zero)}`double_coordinates_of_cross_eq_zero`
+gives the same result for any nonzero representative of a point's coordinate pair, while
+{forward (full := TauCeti.Montgomery.double_cross_eq_zero_of_cross_eq_zero)}`double_cross_eq_zero_of_cross_eq_zero`
+records the cross-difference relation assuming only $`4 \cdot N = (A + 2) \cdot D`, with no
+characteristic, $`B \ne 0`, $`D \ne 0`, or $`S \ne 0` hypotheses.
 
-The hypothesis `D ≠ 0` of the correctness theorems cannot be dropped. For `D = 0` the scaled
-relation forces `4 * N = 0`, and `double_eq_zero_of_four_mul_eq_zero` shows that doubling then
-sends every pair to `(0, 0)`. So `double_ne_zero_iff_of_cross_eq_zero` and
-`double_coordinates_ne_zero_iff` give the exact condition: on a nonzero representative of a native
-point, the output is nonzero if and only if `D ≠ 0`.
+The hypothesis $`D \ne 0` of the correctness theorems cannot be dropped. For $`D = 0` the scaled
+relation forces $`4 \cdot N = 0`, and
+{forward (full := TauCeti.Montgomery.double_eq_zero_of_four_mul_eq_zero)}`double_eq_zero_of_four_mul_eq_zero`
+shows that doubling then sends every pair to $`(0, 0)`. So
+{forward (full := TauCeti.Montgomery.double_ne_zero_iff_of_cross_eq_zero)}`double_ne_zero_iff_of_cross_eq_zero`
+and
+{forward (full := TauCeti.Montgomery.double_coordinates_ne_zero_iff)}`double_coordinates_ne_zero_iff`
+give the exact condition: on a nonzero representative of a native point, the output is nonzero if
+and only if $`D \ne 0`.
 
 The proof uses Mathlib's duplication numerator and denominator, in particular
-`WeierstrassCurve.Affine.den_duplication_ne_zero_or_num_duplication_ne_zero` and
-`WeierstrassCurve.Affine.addX_self_of_Y_ne`.
+{name}`WeierstrassCurve.Affine.den_duplication_ne_zero_or_num_duplication_ne_zero` and
+{name}`WeierstrassCurve.Affine.addX_self_of_Y_ne`.
 
 ## References
 
-* P. L. Montgomery, *Speeding the Pollard and elliptic curve methods of factorization*,
+* P. L. Montgomery, _Speeding the Pollard and elliptic curve methods of factorization_,
   Math. Comp. 48 (1987), 243–264, §10.3.1, p. 261, duplication display.
-* D. J. Bernstein and T. Lange, *Explicit-Formulas Database*, Montgomery XZ coordinates,
-  entry `dbl-1987-m-3`. Both output coordinates are multiplied by `D` here.
+* D. J. Bernstein and T. Lange, _Explicit-Formulas Database_, Montgomery XZ coordinates,
+  entry [dbl-1987-m-3](https://hyperelliptic.org/EFD/g1p/auto-montgom-xz.html#doubling-dbl-1987-m-3).
+  Both output coordinates are multiplied by $`D` here.
 -/
 
 public section
@@ -51,8 +61,8 @@ section CommRing
 
 variable {R S : Type*} [CommRing R] [CommRing S]
 
-/-- Montgomery doubling with scaled `A24 = (A + 2)/4`: put `U = (X + Z)²`,
-`V = (X - Z)²`, and `C = U - V`, and return `(D U V, C (D V + N C))`.
+/-- Montgomery doubling with scaled $`A_{24} = (A + 2)/4`: put $`U = (X + Z)^2`,
+$`V = (X - Z)^2`, and $`C = U - V`, and return $`(D U V, C (D V + N C))`.
 The output is a raw pair and can be zero on arbitrary inputs. -/
 def double (N D : R) (P : Pair R) : Pair R :=
   let U := (P.x + P.z) ^ 2
@@ -60,13 +70,13 @@ def double (N D : R) (P : Pair R) : Pair R :=
   let C := U - V
   ⟨D * U * V, C * (D * V + N * C)⟩
 
-/-- The first field of doubling is independent of `N`. -/
+/-- The first field of doubling is independent of {lean}`N`. -/
 theorem double_x (N D : R) (P : Pair R) :
     (double N D P).x = D * (P.x ^ 2 - P.z ^ 2) ^ 2 := by
   simp only [double]
   ring
 
-/-- The second field in the scaled `A24` formula. -/
+/-- The second field in the scaled $`A_{24}` formula. -/
 theorem double_z (N D : R) (P : Pair R) :
     (double N D P).z = ((P.x + P.z) ^ 2 - (P.x - P.z) ^ 2) *
       (D * (P.x - P.z) ^ 2 + N * ((P.x + P.z) ^ 2 - (P.x - P.z) ^ 2)) := by
@@ -96,12 +106,12 @@ theorem map_double (f : R →+* S) (N D : R) (P : Pair R) :
 theorem double_zero (N D : R) : double N D 0 = 0 := by
   ext <;> simp [double]
 
-/-- Infinity doubles to infinity when `D` is nonzero. -/
+/-- Infinity doubles to infinity when {lean}`D` is nonzero. -/
 @[simp]
 theorem double_one_zero (N D : R) : double N D ⟨1, 0⟩ = ⟨D, 0⟩ := by
   ext <;> simp [double]
 
-/-- The coordinate of the distinguished point of order two doubles to infinity when `D ≠ 0`. -/
+/-- The coordinate of the distinguished point of order two doubles to infinity when $`D \ne 0`. -/
 @[simp]
 theorem double_zero_one (N D : R) : double N D ⟨0, 1⟩ = ⟨D, 0⟩ := by
   ext <;> simp [double]
@@ -116,9 +126,10 @@ theorem double_of_x_eq_zero (N D : R) {P : Pair R} (hP : P.x = 0) :
     double N D P = ⟨D * P.z ^ 4, 0⟩ := by
   ext <;> simp only [double, hP] <;> ring
 
-/-- **Doubling with `D = 0` is identically zero.** If `4 * N = 0`, which the scaled relation
-`4 * N = (A + 2) * D` forces when `D = 0`, then `double N 0` sends every pair `(X, Z)` to
-`(0, 0)`: the first field is `0`, and the second is `N (4 X Z)² = 4 X² Z² (4 N)`. -/
+/-- *Doubling with $`D = 0` is identically zero.* If $`4 \cdot N = 0`, which the scaled relation
+$`4 \cdot N = (A + 2) \cdot D` forces when $`D = 0`, then {lean}`double N 0` sends every pair
+$`(X, Z)` to $`(0, 0)`: the first field is $`0`, and the second is $`N (4 X Z)^2 = 4 X^2 Z^2 (4 N)`.
+-/
 theorem double_eq_zero_of_four_mul_eq_zero {N : R} (hN : 4 * N = 0) (P : Pair R) :
     double N 0 P = 0 := by
   ext
@@ -127,7 +138,7 @@ theorem double_eq_zero_of_four_mul_eq_zero {N : R} (hN : 4 * N = 0) (P : Pair R)
     linear_combination 4 * P.x ^ 2 * P.z ^ 2 * hN
 
 /-- On an affine coordinate pair the scaled formula is precisely Mathlib's duplication
-numerator and denominator, with the second field additionally scaled by `B`. -/
+numerator and denominator, with the second field additionally scaled by {lean}`B`. -/
 private theorem double_some_eq {A B N D : R} (h : 4 * N = (A + 2) * D) (x : R) :
     double N D ⟨x, B⟩ =
       ⟨D * (x ^ 4 - (model A B).b₄ * x ^ 2 - 2 * (model A B).b₆ * x -
@@ -147,11 +158,11 @@ section Field
 
 variable {K : Type*} [Field K] [DecidableEq K] {A B N D : K}
 
-/-- **Correctness of Montgomery doubling on native points.** For nonzero `D` and `4N = (A + 2)D`,
-the output is nonzero and has vanishing cross difference with the coordinate pair of `P + P`. No
-ellipticity assumption is needed, nor `B ≠ 0`: for `B = 0` the model is the cusp `y² = x³`. In
-characteristic two, the scaled relation and `D ≠ 0` force `A = 0`, so only that degenerate model
-is covered. -/
+/-- *Correctness of Montgomery doubling on native points.* For nonzero {lean}`D` and
+{lean}`4 * N = (A + 2) * D`, the output is nonzero and has vanishing cross difference with the
+coordinate pair of $`P + P`. No ellipticity assumption is needed, nor $`B \ne 0`: for $`B = 0` the
+model is the cusp $`y^2 = x^3`. In characteristic two, the scaled relation and $`D \ne 0` force
+$`A = 0`, so only that degenerate model is covered. -/
 theorem double_coordinates (hD : D ≠ 0)
     (h : 4 * N = (A + 2) * D) (P : (model A B).toAffine.Point) :
     double N D (coordinates A B P) ≠ 0 ∧
@@ -181,7 +192,7 @@ theorem double_coordinates (hD : D ≠ 0)
             (x ^ 4 - (model A B).b₄ * x ^ 2 - 2 * (model A B).b₆ * x - (model A B).b₈) hd)
 
 /-- Doubling any nonzero representative of a native point gives a nonzero representative
-of its double. This is the representative-independent form used by `x`-only scalar arithmetic. -/
+of its double. This is the representative-independent form used by $`x`-only scalar arithmetic. -/
 theorem double_coordinates_of_cross_eq_zero (hD : D ≠ 0)
     (h : 4 * N = (A + 2) * D) {P : (model A B).toAffine.Point} {S : Pair K}
     (hS : S ≠ 0) (hSP : S.cross (coordinates A B P) = 0) :
@@ -201,9 +212,9 @@ theorem double_coordinates_of_cross_eq_zero (hD : D ≠ 0)
   · simp [hx]
 
 omit [DecidableEq K] in
-/-- **Doubling a representative of a native point is nonzero exactly when `D ≠ 0`.** Assuming
-`4N = (A + 2)D`, the double of a nonzero representative of the coordinate pair of a native point
-is nonzero if and only if `D ≠ 0`. -/
+/-- *Doubling a representative of a native point is nonzero exactly when $`D \ne 0`.* Assuming
+{lean}`4 * N = (A + 2) * D`, the double of a nonzero representative of the coordinate pair of a
+native point is nonzero if and only if $`D \ne 0`. -/
 theorem double_ne_zero_iff_of_cross_eq_zero (h : 4 * N = (A + 2) * D)
     {P : (model A B).toAffine.Point} {S : Pair K} (hS : S ≠ 0)
     (hSP : S.cross (coordinates A B P) = 0) :
@@ -214,17 +225,17 @@ theorem double_ne_zero_iff_of_cross_eq_zero (h : 4 * N = (A + 2) * D)
   exact hne (double_eq_zero_of_four_mul_eq_zero (by simpa using h) S)
 
 omit [DecidableEq K] in
-/-- **Doubling the coordinate pair of a native point is nonzero exactly when `D ≠ 0`.** Assuming
-`4N = (A + 2)D`, the double of the coordinate pair of a native point is nonzero if and only if
-`D ≠ 0`. -/
+/-- *Doubling the coordinate pair of a native point is nonzero exactly when $`D \ne 0`.* Assuming
+{lean}`4 * N = (A + 2) * D`, the double of the coordinate pair of a native point is nonzero if and
+only if $`D \ne 0`. -/
 theorem double_coordinates_ne_zero_iff (h : 4 * N = (A + 2) * D)
     (P : (model A B).toAffine.Point) :
     double N D (coordinates A B P) ≠ 0 ↔ D ≠ 0 :=
   double_ne_zero_iff_of_cross_eq_zero h (coordinates_ne_zero_of_nontrivial P) (Pair.cross_self _)
 
-/-- Assuming `4 * N = (A + 2) * D`, doubling any representative of a native point has vanishing
-cross difference with the coordinate pair of its double, including when `B = 0`, `D = 0`,
-`S = 0`, or in characteristic two. -/
+/-- Assuming $`4 \cdot N = (A + 2) \cdot D`, doubling any representative of a native point has
+vanishing cross difference with the coordinate pair of its double, including when $`B = 0`,
+$`D = 0`, $`S = 0`, or in characteristic two. -/
 theorem double_cross_eq_zero_of_cross_eq_zero
     (h : 4 * N = (A + 2) * D) {P : (model A B).toAffine.Point} {S : Pair K}
     (hSP : S.cross (coordinates A B P) = 0) :

@@ -7,6 +7,9 @@ module
 
 public import Mathlib.Data.Int.Basic
 import Mathlib.Tactic.Ring
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Reduction symbols in Tate's algorithm
@@ -14,38 +17,41 @@ import Mathlib.Tactic.Ring
 This file defines the output symbols of Tate's algorithm and the component count attached to
 each symbol. The count is the input to the algorithmic Ogg exponent.
 
-The family `I n` includes `I 0` (good reduction) and `I n` for positive `n`; `IStar n`
-includes `I₀*` at `n = 0` and `Iₙ*` for positive `n`.
+The family {forward_lean (ns := TauCeti.ReductionSymbol)}`I n` includes
+{forward_lean (ns := TauCeti.ReductionSymbol)}`I 0` (good reduction) and
+{forward_lean (ns := TauCeti.ReductionSymbol)}`I n` for positive $`n`;
+{forward_lean (ns := TauCeti.ReductionSymbol)}`IStar n` includes $`I_0^*` at $`n = 0` and $`I_n^*`
+for positive $`n`.
 
 ## References
 
-* J. H. Silverman, *Advanced Topics in the Arithmetic of Elliptic Curves*, GTM 151, IV.9.
-* J. Tate, *Algorithm for determining the type of a singular fibre in an elliptic pencil*, in
-  *Modular Functions of One Variable IV*, LNM 476 (1975), 33–52.
+* J. H. Silverman, _Advanced Topics in the Arithmetic of Elliptic Curves_, GTM 151, IV.9.
+* J. Tate, _Algorithm for determining the type of a singular fibre in an elliptic pencil_, in
+  _Modular Functions of One Variable IV_, LNM 476 (1975), 33–52.
 -/
 
 public section
 
 namespace TauCeti
 
-/-- The reduction symbols output by Tate's algorithm. The parameterized families encode `Iₙ`
-and `Iₙ*`; their zero cases are `I₀` and `I₀*`. -/
+/-- The reduction symbols output by Tate's algorithm. The parameterized families encode $`I_n`
+and $`I_n^*`; their zero cases are $`I_0` and $`I_0^*`. -/
 inductive ReductionSymbol where
-  /-- The `Iₙ` family, with `I₀` denoting good reduction. -/
+  /-- The $`I_n` family, with $`I_0` denoting good reduction. -/
   | I (n : ℕ)
-  /-- The additive reduction symbol `II`. -/
+  /-- The additive reduction symbol {name (full := TauCeti.ReductionSymbol.II)}`II`. -/
   | II
-  /-- The additive reduction symbol `III`. -/
+  /-- The additive reduction symbol {name (full := TauCeti.ReductionSymbol.III)}`III`. -/
   | III
-  /-- The additive reduction symbol `IV`. -/
+  /-- The additive reduction symbol {name (full := TauCeti.ReductionSymbol.IV)}`IV`. -/
   | IV
-  /-- The additive family `Iₙ*`, with `I₀*` at `n = 0`. -/
+  /-- The additive family $`I_n^*`, with $`I_0^*` at $`n = 0`. -/
   | IStar (n : ℕ)
-  /-- The additive reduction symbol `IV*`. -/
+  /-- The additive reduction symbol $`\mathrm{IV}^*`. -/
   | IVStar
-  /-- The additive reduction symbol `III*`. -/
+  /-- The additive reduction symbol $`\mathrm{III}^*`. -/
   | IIIStar
-  /-- The additive reduction symbol `II*`. -/
+  /-- The additive reduction symbol $`\mathrm{II}^*`. -/
   | IIStar
   deriving DecidableEq, Repr
 
@@ -90,10 +96,10 @@ theorem componentCount_IIStar : IIStar.componentCount = 9 := (rfl)
 theorem componentCount_pos (symbol : ReductionSymbol) : 0 < symbol.componentCount := by
   cases symbol <;> simp
 
-/-- The algorithmic Ogg exponent attached to a symbol and a minimal discriminant
-valuation `vΔ`: `vΔ - m + 1`, where `m` is the component count. It is integer-valued so that the
-formula remains exact for arbitrary inputs; when the symbol and equation come from Tate's
-algorithm, its branch conditions ensure this exponent is nonnegative. -/
+/-- The algorithmic Ogg exponent attached to a symbol and a minimal discriminant valuation
+{lean}`vΔ`: $`v\Delta - m + 1`, where $`m` is the component count. It is integer-valued so that the
+formula remains exact for arbitrary inputs; when the symbol and equation come from Tate's algorithm,
+its branch conditions ensure this exponent is nonnegative. -/
 def algorithmicOggExponent (symbol : ReductionSymbol) (vΔ : ℕ) : ℤ :=
   (vΔ : ℤ) - (symbol.componentCount : ℤ) + 1
 
@@ -102,58 +108,58 @@ theorem algorithmicOggExponent_def (symbol : ReductionSymbol) (vΔ : ℕ) :
     symbol.algorithmicOggExponent vΔ =
       (vΔ : ℤ) - (symbol.componentCount : ℤ) + 1 := (rfl)
 
-/-- The good reduction symbol `I₀` has Ogg exponent `vΔ`; in particular it is zero at
+/-- The good reduction symbol $`I_0` has Ogg exponent {lean}`vΔ`; in particular it is zero at
 valuation zero. -/
 @[simp]
 theorem algorithmicOggExponent_I_zero (vΔ : ℕ) :
     (I 0).algorithmicOggExponent vΔ = vΔ := by
   simp [algorithmicOggExponent]
 
-/-- A multiplicative symbol `Iₙ`, `n ≠ 0`, has Ogg exponent `vΔ - n + 1`; in particular it is
-one when the minimal discriminant valuation is `n`. -/
+/-- A multiplicative symbol $`I_n`, $`n \ne 0`, has Ogg exponent {lean}`vΔ - n + 1`; in particular
+it is one when the minimal discriminant valuation is {lean}`n`. -/
 @[simp]
 theorem algorithmicOggExponent_I {n : ℕ} (hn : n ≠ 0) (vΔ : ℕ) :
     (I n).algorithmicOggExponent vΔ = (vΔ : ℤ) - n + 1 := by
   simp [algorithmicOggExponent, Nat.one_le_iff_ne_zero.2 hn]
 
-/-- The additive symbol `II` has Ogg exponent `vΔ`. -/
+/-- The additive symbol {name}`II` has Ogg exponent {lean}`vΔ`. -/
 @[simp]
 theorem algorithmicOggExponent_II (vΔ : ℕ) :
     II.algorithmicOggExponent vΔ = vΔ := by
   simp [algorithmicOggExponent]
 
-/-- The additive symbol `III` has Ogg exponent `vΔ - 1`. -/
+/-- The additive symbol {name}`III` has Ogg exponent {lean}`vΔ - 1`. -/
 @[simp]
 theorem algorithmicOggExponent_III (vΔ : ℕ) :
     III.algorithmicOggExponent vΔ = (vΔ : ℤ) - 1 := by
   simp [algorithmicOggExponent, sub_add]
 
-/-- The additive symbol `IV` has Ogg exponent `vΔ - 2`. -/
+/-- The additive symbol {name}`IV` has Ogg exponent {lean}`vΔ - 2`. -/
 @[simp]
 theorem algorithmicOggExponent_IV (vΔ : ℕ) :
     IV.algorithmicOggExponent vΔ = (vΔ : ℤ) - 2 := by
   simp [algorithmicOggExponent, sub_add]
 
-/-- The additive symbol `Iₙ*` has Ogg exponent `vΔ - n - 4`. -/
+/-- The additive symbol $`I_n^*` has Ogg exponent {lean}`vΔ - n - 4`. -/
 @[simp]
 theorem algorithmicOggExponent_IStar (n vΔ : ℕ) :
     (IStar n).algorithmicOggExponent vΔ = (vΔ : ℤ) - n - 4 := by
   simp [algorithmicOggExponent]
   ring
 
-/-- The additive symbol `IV*` has Ogg exponent `vΔ - 6`. -/
+/-- The additive symbol $`\mathrm{IV}^*` has Ogg exponent {lean}`vΔ - 6`. -/
 @[simp]
 theorem algorithmicOggExponent_IVStar (vΔ : ℕ) :
     IVStar.algorithmicOggExponent vΔ = (vΔ : ℤ) - 6 := by
   simp [algorithmicOggExponent, sub_add]
 
-/-- The additive symbol `III*` has Ogg exponent `vΔ - 7`. -/
+/-- The additive symbol $`\mathrm{III}^*` has Ogg exponent {lean}`vΔ - 7`. -/
 @[simp]
 theorem algorithmicOggExponent_IIIStar (vΔ : ℕ) :
     IIIStar.algorithmicOggExponent vΔ = (vΔ : ℤ) - 7 := by
   simp [algorithmicOggExponent, sub_add]
 
-/-- The additive symbol `II*` has Ogg exponent `vΔ - 8`. -/
+/-- The additive symbol $`\mathrm{II}^*` has Ogg exponent {lean}`vΔ - 8`. -/
 @[simp]
 theorem algorithmicOggExponent_IIStar (vΔ : ℕ) :
     IIStar.algorithmicOggExponent vΔ = (vΔ : ℤ) - 8 := by

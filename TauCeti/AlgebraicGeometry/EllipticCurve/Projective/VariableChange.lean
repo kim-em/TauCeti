@@ -9,63 +9,80 @@ public import Mathlib.AlgebraicGeometry.EllipticCurve.VariableChange
 public import TauCeti.AlgebraicGeometry.EllipticCurve.Projective.CoordinateRing
 public import TauCeti.RingTheory.MvPolynomial.LinearSubst
 import TauCeti.AlgebraicGeometry.EllipticCurve.Affine.Formula.VariableChange
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Variable changes on the homogeneous coordinate ring of a Weierstrass curve
 
-An admissible change of variables `C = (u, r, s, t)` carries a point `(x, y)` of `C • W` to the
-point `(u²x + r, u³y + u²sx + t)` of `W`. In homogeneous coordinates this is the linear map
-`[X : Y : Z] ↦ [u²X + rZ : u²sX + u³Y + tZ : Z]` with matrix `C.toMatrix`. Substituting it into the
-homogeneous Weierstrass polynomial of `W` gives `u⁶` times that of `C • W`, so it induces an
-`R`-algebra isomorphism of homogeneous coordinate rings
-`variableChangeEquiv W C : R[X, Y, Z] ⧸ (W) ≃ₐ[R] R[X, Y, Z] ⧸ (C • W)` which preserves the grading
-by total degree. Its `Proj` is the isomorphism between the projective Weierstrass models of `C • W`
-and `W`.
+An admissible change of variables $`C = (u, r, s, t)` carries a point $`(x, y)` of $`C \cdot W` to
+the point $`(u^2x + r, u^3y + u^2sx + t)` of $`W`. In homogeneous coordinates this is the linear map
+$`[X : Y : Z] \mapsto [u^2X + rZ : u^2sX + u^3Y + tZ : Z]` with matrix
+{forward}`WeierstrassCurve.VariableChange.toMatrix` of $`C`. Substituting it into the homogeneous
+Weierstrass polynomial of $`W` gives $`u^6` times that of $`C \cdot W`, so it induces an
+$`R`-algebra isomorphism of homogeneous coordinate rings
+{forward_lean (ns := WeierstrassCurve.Projective)}`variableChangeEquiv W C` from
+$`R[X, Y, Z] / (W)` to $`R[X, Y, Z] / (C \cdot W)`, which preserves the grading by total degree.
+Its $`\operatorname{Proj}` is the isomorphism between the projective Weierstrass models of
+$`C \cdot W` and $`W`.
 
 ## Main definitions
 
-* `WeierstrassCurve.VariableChange.toMatrix`: the matrix of a change of variables acting on
-  homogeneous coordinates `[X : Y : Z]`.
-* `WeierstrassCurve.Projective.variableChangeEquiv`: the induced isomorphism of homogeneous
+* {forward}`WeierstrassCurve.VariableChange.toMatrix`: the matrix of a change of variables acting on
+  homogeneous coordinates $`[X : Y : Z]`.
+* {forward}`WeierstrassCurve.Projective.variableChangeEquiv`: the induced isomorphism of homogeneous
   coordinate rings.
 
 ## Main results
 
-* `WeierstrassCurve.VariableChange.toMatrix_mul`: `toMatrix` is an anti-homomorphism, matching the
-  action `(C * C') • W = C • C' • W`.
-* `WeierstrassCurve.VariableChange.toMatrix_map`: `toMatrix` commutes with mapping along a ring
-  homomorphism.
-* `WeierstrassCurve.VariableChange.toMatrix_injective` and
-  `WeierstrassCurve.VariableChange.toMatrix_inj`: a change of variables is determined by its
-  matrix.
-* `WeierstrassCurve.Projective.equation_variableChange`: `P` solves the projective Weierstrass
-  equation of `C • W` exactly when `C.toMatrix *ᵥ P` solves that of `W`.
-* `WeierstrassCurve.Projective.nonsingular_variableChange`: over a field, `P` is a nonsingular
-  point representative of `C • W` exactly when `C.toMatrix *ᵥ P` is one of `W`.
-* `WeierstrassCurve.Projective.linearSubst_polynomial`: the substitution multiplies the
-  homogeneous Weierstrass polynomial by `u⁶`.
-* `WeierstrassCurve.Projective.variableChangeEquiv_one` and
-  `WeierstrassCurve.Projective.variableChangeEquiv_mul`: the isomorphisms are compatible with the
-  identity and with products of changes of variables.
-* `WeierstrassCurve.Projective.variableChangeEquiv_mem_grading`: the isomorphism preserves the
-  grading.
-* `WeierstrassCurve.Projective.evalZero_variableChangeEquiv`: the point `[0 : 1 : 0]` of `C • W` is
-  carried to the point `[0 : u³ : 0] = [0 : 1 : 0]` of `W`.
+* {forward}`WeierstrassCurve.VariableChange.toMatrix_mul`:
+  {forward (full := WeierstrassCurve.VariableChange.toMatrix)}`toMatrix` is an anti-homomorphism,
+  matching the action $`(C \cdot C') \cdot W = C \cdot C' \cdot W`.
+* {forward}`WeierstrassCurve.VariableChange.toMatrix_map`:
+  {forward (full := WeierstrassCurve.VariableChange.toMatrix)}`toMatrix` commutes with mapping along
+  a ring homomorphism.
+* {forward}`WeierstrassCurve.VariableChange.toMatrix_injective` and
+  {forward}`WeierstrassCurve.VariableChange.toMatrix_inj`: a change of variables is determined by
+  its matrix.
+* {forward}`WeierstrassCurve.Projective.equation_variableChange`: $`P` solves the projective
+  Weierstrass equation of $`C \cdot W` exactly when the product of the matrix
+  {forward}`WeierstrassCurve.VariableChange.toMatrix` of $`C` with $`P` solves that of $`W`.
+* {forward}`WeierstrassCurve.Projective.nonsingular_variableChange`: over a field, $`P` is a
+  nonsingular point representative of $`C \cdot W` exactly when the product of the matrix
+  {forward}`WeierstrassCurve.VariableChange.toMatrix` of $`C` with $`P` is one of $`W`.
+* {forward}`WeierstrassCurve.Projective.linearSubst_polynomial`: the substitution multiplies the
+  homogeneous Weierstrass polynomial by $`u^6`.
+* {forward}`WeierstrassCurve.Projective.variableChangeEquiv_one` and
+  {forward}`WeierstrassCurve.Projective.variableChangeEquiv_mul`: the isomorphisms are compatible
+  with the identity and with products of changes of variables.
+* {forward}`WeierstrassCurve.Projective.variableChangeEquiv_mem_grading`: the isomorphism preserves
+  the grading.
+* {forward}`WeierstrassCurve.Projective.evalZero_variableChangeEquiv`: the point $`[0 : 1 : 0]` of
+  $`C \cdot W` is carried to the point $`[0 : u^3 : 0] = [0 : 1 : 0]` of $`W`.
 
 ## References
 
-* [J. H. Silverman, *The Arithmetic of Elliptic Curves*, III.1][silverman2009]
-* N. M. Katz and B. Mazur, *Arithmetic Moduli of Elliptic Curves*, 2.2.
+* {cite "silverman2009"}[J. H. Silverman, _The Arithmetic of Elliptic Curves_, III.1]
+* N. M. Katz and B. Mazur, _Arithmetic Moduli of Elliptic Curves_, 2.2.
 
 ## Provenance
 
-`toMatrix_injective` is adapted from AINTLIB (`github.com/CBirkbeck/AINTLIB`, Apache-2.0) at commit
-`c3415f32a313e19ace43e05479aeaa0d56ca287a`, file
-`projects/ModularCurves/ModularCurves/EllipticCurve/ComparisonInjective.lean`: it is the last step
-of the proof of `projModelVCIso_injective'`, which recovers `u` from `u²` and `u³`, and `s` from
-`u²` and `u²s`, by cancelling the unit `u²`, and concludes by `VariableChange.ext`. The source has
-no matrix of a change of variables and applies this step to coefficients it has read off the
-affine coordinate ring; here it is stated for the entries of `toMatrix`.
+{forward (full := WeierstrassCurve.VariableChange.toMatrix_injective)}`toMatrix_injective` is
+adapted from AINTLIB ([github.com/CBirkbeck/AINTLIB][AINTLIB], Apache-2.0) at commit
+[c3415f32a313e19ace43e05479aeaa0d56ca287a][AINTLIB-c3415f3], file
+[projects/ModularCurves/ModularCurves/EllipticCurve/ComparisonInjective.lean][ComparisonInjective]:
+it is the last step of the proof of [projModelVCIso\_injective'][ComparisonInjective-109], which
+recovers $`u` from $`u^2` and $`u^3`, and $`s` from $`u^2` and $`u^2s`, by cancelling the unit
+$`u^2`, and concludes by {name (full := WeierstrassCurve.VariableChange.ext)}`VariableChange.ext`.
+The source has no matrix of a change of variables and applies this step to coefficients it has read
+off the affine coordinate ring; here it is stated for the entries of
+{forward (full := WeierstrassCurve.VariableChange.toMatrix)}`toMatrix`.
+
+[AINTLIB]: https://github.com/CBirkbeck/AINTLIB
+[AINTLIB-c3415f3]: https://github.com/CBirkbeck/AINTLIB/tree/c3415f32a313e19ace43e05479aeaa0d56ca287a
+[ComparisonInjective]: https://github.com/CBirkbeck/AINTLIB/blob/c3415f32a313e19ace43e05479aeaa0d56ca287a/projects/ModularCurves/ModularCurves/EllipticCurve/ComparisonInjective.lean
+[ComparisonInjective-109]: https://github.com/CBirkbeck/AINTLIB/blob/c3415f32a313e19ace43e05479aeaa0d56ca287a/projects/ModularCurves/ModularCurves/EllipticCurve/ComparisonInjective.lean#L109
 -/
 
 public section
@@ -78,13 +95,13 @@ variable {R : Type*} [CommRing R]
 
 namespace VariableChange
 
-/-- The matrix of the change of variables `C = (u, r, s, t)` acting on homogeneous coordinates:
-`[X : Y : Z] ↦ [u²X + rZ : u²sX + u³Y + tZ : Z]`, the homogenisation of
-`(x, y) ↦ (u²x + r, u³y + u²sx + t)`. -/
+/-- The matrix of the change of variables $`C = (u, r, s, t)` acting on homogeneous coordinates:
+$`[X : Y : Z] \mapsto [u^2X + rZ : u^2sX + u^3Y + tZ : Z]`, the homogenisation of
+$`(x, y) \mapsto (u^2x + r, u^3y + u^2sx + t)`. -/
 def toMatrix (C : VariableChange R) : Matrix (Fin 3) (Fin 3) R :=
   !![(C.u : R) ^ 2, 0, C.r; (C.u : R) ^ 2 * C.s, (C.u : R) ^ 3, C.t; 0, 0, 1]
 
-/-- The entries of the matrix `C.toMatrix` of a change of variables. -/
+/-- The entries of the matrix {lean}`C.toMatrix` of a change of variables. -/
 theorem toMatrix_def (C : VariableChange R) :
     C.toMatrix = !![(C.u : R) ^ 2, 0, C.r; (C.u : R) ^ 2 * C.s, (C.u : R) ^ 3, C.t; 0, 0, 1] :=
   (rfl)
@@ -94,8 +111,8 @@ theorem toMatrix_one : toMatrix (1 : VariableChange R) = 1 := by
   ext i j
   fin_cases i <;> fin_cases j <;> simp [toMatrix, one_def]
 
-/-- `toMatrix` reverses products: a point of `(C * C') • W = C • C' • W` is first carried to
-`C' • W` by `C`, and then to `W` by `C'`. -/
+/-- {name}`toMatrix` reverses products: a point of $`(C \cdot C') \cdot W = C \cdot C' \cdot W` is
+first carried to $`C' \cdot W` by {name}`C`, and then to $`W` by {lean}`C'`. -/
 @[simp]
 theorem toMatrix_mul (C C' : VariableChange R) : toMatrix (C * C') = toMatrix C' * toMatrix C := by
   ext i j
@@ -108,15 +125,16 @@ theorem toMatrix_mul_toMatrix_inv (C : VariableChange R) : toMatrix C * toMatrix
 theorem toMatrix_inv_mul_toMatrix (C : VariableChange R) : toMatrix C⁻¹ * toMatrix C = 1 := by
   rw [← toMatrix_mul, mul_inv_cancel, toMatrix_one]
 
-/-- The matrix of a change of variables mapped along a ring homomorphism `f` is the matrix of the
-original change of variables with `f` applied to its entries. -/
+/-- The matrix of a change of variables mapped along a ring homomorphism {lean}`f` is the matrix of
+the original change of variables with {lean}`f` applied to its entries. -/
 @[simp]
 theorem toMatrix_map {S : Type*} [CommRing S] (C : VariableChange R) (f : R →+* S) :
     (C.map f).toMatrix = C.toMatrix.map f := by
   ext i j
   fin_cases i <;> fin_cases j <;> simp [toMatrix]
 
-/-- A change of variables `C = (u, r, s, t)` is determined by its matrix `C.toMatrix`. -/
+/-- A change of variables $`C = (u, r, s, t)` is determined by its matrix
+{forward}`WeierstrassCurve.VariableChange.toMatrix` of $`C`. -/
 theorem toMatrix_injective :
     Function.Injective (toMatrix : VariableChange R → Matrix (Fin 3) (Fin 3) R) := by
   intro C C' h
@@ -147,16 +165,16 @@ variable {F : Type*} [Field F] (C : VariableChange F) {P : Fin 3 → F}
 
 open Matrix
 
-/-- On the affine chart `Z ≠ 0`, the change of variables acts on the first affine coordinate
-`x = X / Z` as `x ↦ u²x + r`. -/
+/-- On the affine chart $`Z \ne 0`, the change of variables acts on the first affine coordinate
+$`x = X / Z` as $`x \mapsto u^2x + r`. -/
 theorem toMatrix_mulVec_zero_div (hP : P 2 ≠ 0) :
     (C.toMatrix *ᵥ P) 0 / P 2 = (C.u : F) ^ 2 * (P 0 / P 2) + C.r := by
   field_simp
   simp [toMatrix_def, Matrix.mulVec, dotProduct, Fin.sum_univ_three]
   ring
 
-/-- On the affine chart `Z ≠ 0`, the change of variables acts on the second affine coordinate
-`y = Y / Z` as `y ↦ u³y + u²sx + t`, where `x = X / Z`. -/
+/-- On the affine chart $`Z \ne 0`, the change of variables acts on the second affine coordinate
+$`y = Y / Z` as $`y \mapsto u^3y + u^2sx + t`, where $`x = X / Z`. -/
 theorem toMatrix_mulVec_one_div (hP : P 2 ≠ 0) :
     (C.toMatrix *ᵥ P) 1 / P 2 =
       (C.u : F) ^ 3 * (P 1 / P 2) + (C.u : F) ^ 2 * C.s * (P 0 / P 2) + C.t := by
@@ -172,8 +190,8 @@ namespace Projective
 
 variable (W : WeierstrassCurve R) (C : VariableChange R)
 
-/-- The change of variables multiplies the homogeneous Weierstrass polynomial by `u⁶`:
-`W(u²X + rZ, u²sX + u³Y + tZ, Z) = u⁶ (C • W)(X, Y, Z)`. -/
+/-- The change of variables multiplies the homogeneous Weierstrass polynomial by $`u^6`:
+$`W(u^2X + rZ, u^2sX + u^3Y + tZ, Z) = u^6 (C \cdot W)(X, Y, Z)`. -/
 theorem linearSubst_polynomial :
     linearSubst C.toMatrix W.toProjective.polynomial =
       MvPolynomial.C ((C.u : R) ^ 6) * (C • W).toProjective.polynomial := by
@@ -202,7 +220,7 @@ theorem linearSubst_polynomial :
     - MvPolynomial.C (C.u : R) ^ 3 * X 1 * X 2 ^ 2 * h₃
     + MvPolynomial.C (C.u : R) ^ 2 * X 0 * X 2 ^ 2 * h₄ + X 2 ^ 3 * h₆
 
-/-- The matrix `C.toMatrix` as an invertible matrix, with inverse `C⁻¹.toMatrix`. -/
+/-- The matrix {lean}`C.toMatrix` as an invertible matrix, with inverse {lean}`C⁻¹.toMatrix`. -/
 private def toMatrixGL : GL (Fin 3) R :=
   ⟨C.toMatrix, C⁻¹.toMatrix, C.toMatrix_mul_toMatrix_inv, C.toMatrix_inv_mul_toMatrix⟩
 
@@ -212,9 +230,9 @@ private theorem val_toMatrixGL : (toMatrixGL C).val = C.toMatrix :=
 private theorem val_inv_toMatrixGL : (toMatrixGL C)⁻¹.val = C⁻¹.toMatrix :=
   (rfl)
 
-/-- The isomorphism of homogeneous coordinate rings `R[X, Y, Z] ⧸ (W) ≃ₐ[R] R[X, Y, Z] ⧸ (C • W)`
-induced by the change of variables `C`: the class of `p(X, Y, Z)` goes to the class of
-`p(u²X + rZ, u²sX + u³Y + tZ, Z)`. -/
+/-- The isomorphism of homogeneous coordinate rings from $`R[X, Y, Z] / (W)` to
+$`R[X, Y, Z] / (C \cdot W)`, as $`R`-algebras, induced by the change of variables {name}`C`: the
+class of $`p(X, Y, Z)` goes to the class of $`p(u^2X + rZ, u^2sX + u^3Y + tZ, Z)`. -/
 noncomputable def variableChangeEquiv :
     W.toProjective.CoordinateRing ≃ₐ[R] (C • W).toProjective.CoordinateRing :=
   Ideal.quotientEquivAlg _ _ (linearSubstAlgEquiv (toMatrixGL C)) <| by
@@ -236,8 +254,8 @@ theorem variableChangeEquiv_symm_mk (p : MvPolynomial (Fin 3) R) :
   simp only [variableChangeEquiv, Ideal.quotientEquivAlg_symm, linearSubstAlgEquiv_symm,
     Ideal.quotientEquivAlg_mk, linearSubstAlgEquiv_apply, val_inv_toMatrixGL]
 
-/-- The identity change of variables induces the canonical isomorphism
-`R[X, Y, Z] ⧸ (W) ≃ₐ[R] R[X, Y, Z] ⧸ (1 • W)` coming from `1 • W = W`. -/
+/-- The identity change of variables induces the canonical isomorphism from $`R[X, Y, Z] / (W)` to
+$`R[X, Y, Z] / (1 \cdot W)`, as $`R`-algebras, coming from $`1 \cdot W = W`. -/
 @[simp]
 theorem variableChangeEquiv_one :
     variableChangeEquiv W 1 = Ideal.quotientEquivAlgOfEq R (by rw [one_smul]) := by
@@ -245,8 +263,9 @@ theorem variableChangeEquiv_one :
   obtain ⟨p, rfl⟩ := Ideal.Quotient.mk_surjective x
   simp
 
-/-- The isomorphism induced by a product `C * C'` is the isomorphism induced by `C'` followed by
-the one induced by `C`, up to the canonical isomorphism coming from `C • C' • W = (C * C') • W`. -/
+/-- The isomorphism induced by a product $`C \cdot C'` is the isomorphism induced by {lean}`C'`
+followed by the one induced by {name}`C`, up to the canonical isomorphism coming from
+$`C \cdot C' \cdot W = (C \cdot C') \cdot W`. -/
 @[simp]
 theorem variableChangeEquiv_mul (C' : VariableChange R) :
     variableChangeEquiv W (C * C') =
@@ -274,16 +293,17 @@ theorem variableChangeEquiv_symm_mem_grading {n : ℕ} {x : (C • W).toProjecti
   exact mk_mem_grading _ (hp.linearSubst _)
 
 open Matrix in
-/-- A point representative `P` solves the projective Weierstrass equation of `C • W` exactly when
-its image `C.toMatrix *ᵥ P = [u²P₀ + rP₂ : u²sP₀ + u³P₁ + tP₂ : P₂]` solves that of `W`. -/
+/-- A point representative {lean}`P` solves the projective Weierstrass equation of $`C \cdot W`
+exactly when its image the product of the matrix of $`C` with $`P`, that is
+$`[u^2P_0 + rP_2 : u^2sP_0 + u^3P_1 + tP_2 : P_2]`, solves that of {lean}`W`. -/
 theorem equation_variableChange (P : Fin 3 → R) :
     (C • W).toProjective.Equation P ↔ W.toProjective.Equation (C.toMatrix *ᵥ P) := by
   rw [Projective.Equation, Projective.Equation, ← eval_linearSubst, linearSubst_polynomial,
     eval_mul, eval_C, (C.u.isUnit.pow 6).mul_right_eq_zero]
 
 open Matrix in
-/-- Evaluating at `[0 : 1 : 0]` after the change of variables is evaluating at
-`[0 : u³ : 0]`: on the degree-`n` part it multiplies the value at `[0 : 1 : 0]` by `(u³)ⁿ`. -/
+/-- Evaluating at $`[0 : 1 : 0]` after the change of variables is evaluating at $`[0 : u^3 : 0]`: on
+the degree-{lean}`n` part it multiplies the value at $`[0 : 1 : 0]` by $`(u^3)^n`. -/
 theorem evalZero_variableChangeEquiv {n : ℕ} {x : W.toProjective.CoordinateRing}
     (hx : x ∈ W.toProjective.grading n) :
     (C • W).toProjective.evalZero (variableChangeEquiv W C x) =
@@ -324,8 +344,9 @@ private theorem nonsingular_toMatrix_mulVec {W : WeierstrassCurve F} {C : Variab
       VariableChange.toMatrix_mulVec_one_div C hPz]
     exact (Affine.variableChange_nonsingular W C _ _).mpr hP
 
-/-- Over a field, a point representative `P` is nonsingular on `C • W` exactly when its image
-`C.toMatrix *ᵥ P = [u²P₀ + rP₂ : u²sP₀ + u³P₁ + tP₂ : P₂]` is nonsingular on `W`. -/
+/-- Over a field, a point representative {lean}`P` is nonsingular on $`C \cdot W` exactly when its
+image {lean}`C.toMatrix *ᵥ P`, which is $`[u^2P_0 + rP_2 : u^2sP_0 + u^3P_1 + tP_2 : P_2]`, is
+nonsingular on {lean}`W`. -/
 theorem nonsingular_variableChange (W : WeierstrassCurve F) (C : VariableChange F)
     (P : Fin 3 → F) :
     (C • W).toProjective.Nonsingular P ↔ W.toProjective.Nonsingular (C.toMatrix *ᵥ P) := by

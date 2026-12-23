@@ -9,6 +9,8 @@ public import Mathlib.AlgebraicGeometry.EllipticCurve.Projective.Point
 public import Mathlib.LinearAlgebra.Projectivization.Basic
 public import TauCeti.AlgebraicGeometry.EllipticCurve.Projective.Nonsingular
 
+set_option doc.verso true
+
 /-!
 # Nonsingular Weierstrass points in projective space
 
@@ -20,7 +22,7 @@ analytic topology of projective space.
 
 ## References
 
-* J. H. Silverman, *The Arithmetic of Elliptic Curves*, III.1.
+* J. H. Silverman, _The Arithmetic of Elliptic Curves_, III.1.
 -/
 
 public section
@@ -52,7 +54,7 @@ theorem toProjectivization_injective :
   exact Quotient.out_equiv_out.mp
     ((Projectivization.mk_eq_mk_iff F _ _ _ _).mp h)
 
-/-- A line represented by `P` comes from a native nonsingular point exactly when `P` is
+/-- A line represented by {lean}`P` comes from a native nonsingular point exactly when {lean}`P` is
 nonsingular. -/
 @[simp]
 theorem exists_toProjectivization_eq_mk_iff (P : Fin 3 → F) (hP : P ≠ 0) :
@@ -73,14 +75,14 @@ theorem mem_range_toProjectivization_iff (P : ℙ F (Fin 3 → F)) :
   simpa only [Set.mem_range, Projectivization.mk_rep] using
     exists_toProjectivization_eq_mk_iff (W := W) P.rep P.rep_ne_zero
 
-/-- The identity point is the line through `[0, 1, 0]`. -/
+/-- The identity point is the line through $`[0, 1, 0]`. -/
 @[simp]
 theorem toProjectivization_zero :
     (0 : W.Point).toProjectivization =
       Projectivization.mk F ![0, 1, 0] (ne_zero_of_nonsingular (nonsingular_zero (W' := W))) :=
   toProjectivization_mk _
 
-/-- An affine point has projective coordinates `[x, y, 1]`. -/
+/-- An affine point has projective coordinates $`[x, y, 1]`. -/
 @[simp]
 theorem toProjectivization_fromAffine_some {x y : F} (h : W.toAffine.Nonsingular x y) :
     (Point.fromAffine (.some x y h)).toProjectivization =

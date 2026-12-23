@@ -8,26 +8,30 @@ module
 public import TauCeti.AlgebraicGeometry.EllipticCurve.Isogeny.DivisorPullback
 public import TauCeti.AlgebraicGeometry.EllipticCurve.Isogeny.PointHom.Fiber
 import TauCeti.AlgebraicGeometry.EllipticCurve.Isogeny.Unramified
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The pullback of a point divisor along a separable isogeny
 
-Over a separably closed field a separable isogeny `φ : W₁ → W₂` is unramified and splits every
-place completely, so every place over the place of a point `T` of `W₂` is the place of a point of
-`W₁`, necessarily one over `T`. The pullback of the point divisor `(T)` is therefore the fibre
-`∑_{φ P = T} (P)`, with every multiplicity `1`, and the fibre over `T` is the translate of the
-kernel by any point over `T`. This is the divisor computation behind the adjointness of the dual
-isogeny for the Weil pairing.
+Over a separably closed field a separable isogeny $`\varphi : W_1 \to W_2` is unramified and splits
+every place completely, so every place over the place of a point $`T` of $`W_2` is the place of a
+point of $`W_1`, necessarily one over $`T`. The pullback of the point divisor $`(T)` is therefore
+the fibre $`\sum_{\varphi P = T} (P)`, with every multiplicity $`1`, and the fibre over $`T` is the
+translate of the kernel by any point over $`T`. This is the divisor computation behind the
+adjointness of the dual isogeny for the Weil pairing.
 
 ## Main results
 
-* `TauCeti.Isogeny.divisorPullback_ofPoint_eq_sum`: `φ^* (T) = ∑_{φ P = T} (P)`.
-* `TauCeti.Isogeny.divisorPullback_ofPoint_sub_eq_sum`:
-  `φ^* ((T) - (O)) = ∑_{φ K = O} ((P₀ + K) - (K))` for any `P₀` over `T`.
+* {forward}`TauCeti.Isogeny.divisorPullback_ofPoint_eq_sum`:
+  $`\varphi^* (T) = \sum_{\varphi P = T} (P)`.
+* {forward}`TauCeti.Isogeny.divisorPullback_ofPoint_sub_eq_sum`:
+  $`\varphi^* ((T) - (O)) = \sum_{\varphi K = O} ((P_0 + K) - (K))` for any $`P_0` over $`T`.
 
 ## References
 
-* [J. Silverman, *The Arithmetic of Elliptic Curves*][silverman2009], II.3 and III.4.10.
+* {cite "silverman2009"}[J. Silverman, _The Arithmetic of Elliptic Curves_], II.3 and III.4.10.
 -/
 
 public section
@@ -40,9 +44,9 @@ variable {F : Type*} [Field F] [DecidableEq F] [IsSepClosed F]
   {W₁ W₂ : WeierstrassCurve.Affine F} [W₁.IsElliptic] [W₂.IsElliptic]
   (φ : Isogeny W₁ W₂) [Algebra.IsSeparable φ.fieldPullback.fieldRange W₁.FunctionField]
 
-/-- **The pullback of a point along a separable isogeny is its fibre**: over a separably closed
-field, `φ^* (T) = ∑_{φ P = T} (P)`. The isogeny is unramified, and every place over the place of
-`T` is the place of a point, since `φ` splits it completely. -/
+/-- *The pullback of a point along a separable isogeny is its fibre*: over a separably closed field,
+$`\varphi^* (T) = \sum_{\varphi P = T} (P)`. The isogeny is unramified, and every place over the
+place of {lean}`T` is the place of a point, since {lean}`φ` splits it completely. -/
 theorem divisorPullback_ofPoint_eq_sum (T : W₂.Point) :
     letI := φ.fieldPullback.toRingHom.toAlgebra
     φ.divisorPullback (fun _ ↦ rfl) (WeilDivisor.ofPoint (pointEquivDegreeOnePlace W₂ T).val) =
@@ -86,8 +90,8 @@ theorem divisorPullback_ofPoint_eq_sum (T : W₂.Point) :
     obtain ⟨P, hP, rfl⟩ := (hover v).mp hv
     exact Finset.mem_map_of_mem _ ((Set.Finite.mem_toFinset hfin).mpr hP)
 
-/-- **`φ^* ((T) - (O))` is the translate of the kernel minus the kernel**: for any `P₀` over `T`, it
-is `∑_{φ K = O} ((P₀ + K) - (K))`, over a separably closed field. -/
+/-- *$`\varphi^* ((T) - (O))` is the translate of the kernel minus the kernel*: for any {lean}`P₀`
+over {lean}`T`, it is $`\sum_{\varphi K = O} ((P_0 + K) - (K))`, over a separably closed field. -/
 theorem divisorPullback_ofPoint_sub_eq_sum {T : W₂.Point} {P₀ : W₁.Point}
     (hP₀ : φ.toPointHom P₀ = T) :
     letI := φ.fieldPullback.toRingHom.toAlgebra

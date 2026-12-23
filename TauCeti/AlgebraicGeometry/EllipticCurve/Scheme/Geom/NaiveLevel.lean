@@ -16,104 +16,131 @@ public import TauCeti.AlgebraicGeometry.EllipticCurve.Scheme.Geom.PointsDivisor
 public import TauCeti.LinearAlgebra.Matrix.GeneralLinearGroup.ZModProdAut
 import TauCeti.AlgebraicGeometry.IdealSheaf.Product
 import TauCeti.AlgebraicGeometry.Morphisms.ClosedImmersion.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Naive level structures on an elliptic curve
 
-Let `E` be an elliptic curve over a scheme `S` and `A` a group. A homomorphism `φ : A →* E(S)` to
-the group of `S`-points of `E` is **injective on every fibre**
-(`EllipticCurveGeom.IsFiberwiseInjective`) when for every `a ≠ 1` in `A` the section `φ a` misses
-the zero section at every point of `S`. Equivalently, for every point `s` of `S`, the composite of
-`φ` with restriction to the fibre of `E` over the residue field `κ(s)` is injective
-(`EllipticCurveGeom.isFiberwiseInjective_iff_forall_residueField`), and then so is its composite
-with restriction to the fibre over any field-valued point of `S`, in particular over every geometric
-point (`EllipticCurveGeom.IsFiberwiseInjective.injective_pointsPullback`).
+Let $`E` be an elliptic curve over a scheme $`S` and $`A` a group. A homomorphism
+$`\varphi : A \to E(S)` to the group of $`S`-points of $`E` is *injective on every fibre*
+({forward (full := TauCeti.AlgebraicGeometry.EllipticCurveGeom.IsFiberwiseInjective)}`EllipticCurveGeom.IsFiberwiseInjective`)
+when for every $`a \ne 1` in $`A` the section $`\varphi a` misses the zero section at every point of
+$`S`. Equivalently, for every point $`s` of $`S`, the composite of $`\varphi` with restriction to
+the fibre of $`E` over the residue field $`\kappa(s)` is injective
+({forward (full := TauCeti.AlgebraicGeometry.EllipticCurveGeom.isFiberwiseInjective_iff_forall_residueField)}`EllipticCurveGeom.isFiberwiseInjective_iff_forall_residueField`),
+and then so is its composite with restriction to the fibre over any field-valued point of $`S`, in
+particular over every geometric point
+({forward (full := TauCeti.AlgebraicGeometry.EllipticCurveGeom.IsFiberwiseInjective.injective_pointsPullback)}`EllipticCurveGeom.IsFiberwiseInjective.injective_pointsPullback`).
 
-For `A = ℤ/Nℤ` with `N ≠ 0` such a homomorphism is an `S`-point `P` of `E[N]` that has exact order
-`N` in every geometric fibre: none of `P, 2P, …, (N - 1)P` meets the zero section
-(`EllipticCurveGeom.isFiberwiseInjective_zmod_iff`). For `A = (ℤ/Nℤ)²` it is a pair `(P, Q)` of
-`S`-points of `E[N]` none of whose combinations `aP + bQ` with `(a, b) ≠ 0` meets the zero section
-(`EllipticCurveGeom.isFiberwiseInjective_zmod_prod_iff`), that is, a basis of the `N`-torsion in
-every geometric fibre in which `N` is invertible. For `N ≠ 0`, such a pair exists only where `N` is
-invertible: if `φ : (ℤ/Nℤ)² →* E(S)` is injective on every fibre, then `N` is nonzero in every
-residue field of `S`
-(`EllipticCurveGeom.IsFiberwiseInjective.natCast_residueField_ne_zero`), because over a field in
-which `N` vanishes `E[N]` has fewer than `N²` points
-(`EllipticCurveGeom.natCast_ne_zero_of_injective`). Over a separably closed field in which `N` is
-invertible, the injective homomorphisms `(ℤ/Nℤ)² →* E(K)` are exactly those with image `E[N](K)`
-(`EllipticCurveGeom.isFiberwiseInjective_iff_range_eq_ker`), every elliptic curve there has
-one (`EllipticCurveGeom.exists_isFiberwiseInjective`), and any two differ by a unique matrix in
-`GL₂(ℤ/Nℤ)` acting on `(ℤ/Nℤ)²` (`EllipticCurveGeom.IsFiberwiseInjective.existsUnique_eq_comp`).
-Over a base on which `N` is invertible these are the naive `[Γ₁(N)]`- and `[Γ(N)]`-structures,
-which are compared with Drinfeld level structures in Katz–Mazur §3.7.
+For $`A = \mathbb{Z}/N\mathbb{Z}` with $`N \ne 0` such a homomorphism is an $`S`-point $`P` of
+$`E[N]` that has exact order $`N` in every geometric fibre: none of $`P, 2P, \ldots, (N - 1)P` meets
+the zero section
+({forward (full := TauCeti.AlgebraicGeometry.EllipticCurveGeom.isFiberwiseInjective_zmod_iff)}`EllipticCurveGeom.isFiberwiseInjective_zmod_iff`).
+For $`A = (\mathbb{Z}/N\mathbb{Z})^2` it is a pair $`(P, Q)` of $`S`-points of $`E[N]` none of whose
+combinations $`aP + bQ` with $`(a, b) \ne 0` meets the zero section
+({forward (full := TauCeti.AlgebraicGeometry.EllipticCurveGeom.isFiberwiseInjective_zmod_prod_iff)}`EllipticCurveGeom.isFiberwiseInjective_zmod_prod_iff`),
+that is, a basis of the $`N`-torsion in every geometric fibre in which $`N` is invertible. For
+$`N \ne 0`, such a pair exists only where $`N` is invertible: if $`\varphi` from
+$`(\mathbb{Z}/N\mathbb{Z})^2` to $`E(S)` is injective on every fibre, then $`N` is nonzero in every
+residue field of $`S`
+({forward (full := TauCeti.AlgebraicGeometry.EllipticCurveGeom.IsFiberwiseInjective.natCast_residueField_ne_zero)}`EllipticCurveGeom.IsFiberwiseInjective.natCast_residueField_ne_zero`),
+because over a field in which $`N` vanishes $`E[N]` has fewer than $`N^2` points
+({forward (full := TauCeti.AlgebraicGeometry.EllipticCurveGeom.natCast_ne_zero_of_injective)}`EllipticCurveGeom.natCast_ne_zero_of_injective`).
+Over a separably closed field in which $`N` is invertible, the injective homomorphisms
+$`(\mathbb{Z}/N\mathbb{Z})^2 \to E(K)` are exactly those with image $`E[N](K)`
+({forward (full := TauCeti.AlgebraicGeometry.EllipticCurveGeom.isFiberwiseInjective_iff_range_eq_ker)}`EllipticCurveGeom.isFiberwiseInjective_iff_range_eq_ker`),
+every elliptic curve there has one
+({forward (full := TauCeti.AlgebraicGeometry.EllipticCurveGeom.exists_isFiberwiseInjective)}`EllipticCurveGeom.exists_isFiberwiseInjective`),
+and any two differ by a unique matrix in $`\operatorname{GL}_2(\mathbb{Z}/N\mathbb{Z})` acting on
+$`(\mathbb{Z}/N\mathbb{Z})^2`
+({forward (full := TauCeti.AlgebraicGeometry.EllipticCurveGeom.IsFiberwiseInjective.existsUnique_eq_comp)}`EllipticCurveGeom.IsFiberwiseInjective.existsUnique_eq_comp`).
+Over a base on which $`N` is invertible these are the naive $`[\Gamma_1(N)]`- and
+$`[\Gamma(N)]`-structures, which are compared with Drinfeld level structures in Katz–Mazur §3.7.
 
 The condition is pointwise, so it is stable under arbitrary base change
-(`EllipticCurveGeom.IsFiberwiseInjective.pointsPullback`), and it descends along surjective base
-changes (`EllipticCurveGeom.isFiberwiseInjective_pointsPullback_iff`). The key input is that a base
-changed point meets the zero section exactly over the points where the original point does
-(`EllipticCurveGeom.pointsPullback_left_apply_eq_zero_iff`), and over a field a point is zero
-exactly when it meets the zero section (`EllipticCurveGeom.eq_one_iff_left_apply_eq_zero`).
+({forward (full := TauCeti.AlgebraicGeometry.EllipticCurveGeom.IsFiberwiseInjective.pointsPullback)}`EllipticCurveGeom.IsFiberwiseInjective.pointsPullback`),
+and it descends along surjective base changes
+({forward (full := TauCeti.AlgebraicGeometry.EllipticCurveGeom.isFiberwiseInjective_pointsPullback_iff)}`EllipticCurveGeom.isFiberwiseInjective_pointsPullback_iff`).
+The key input is that a base changed point meets the zero section exactly over the points where the
+original point does
+({name (full := TauCeti.AlgebraicGeometry.EllipticCurveGeom.pointsPullback_left_apply_eq_zero_iff)}`EllipticCurveGeom.pointsPullback_left_apply_eq_zero_iff`),
+and over a field a point is zero exactly when it meets the zero section
+({name (full := TauCeti.AlgebraicGeometry.EllipticCurveGeom.eq_one_iff_left_apply_eq_zero)}`EllipticCurveGeom.eq_one_iff_left_apply_eq_zero`).
 
-For a finite group `A` and a homomorphism `u : A →* E(H)` to the points of `E` with values in a
-scheme `H` over `S`, the points of `H` at which `u` is injective on the fibre form an open subset,
-the **naive locus** of `u` (`EllipticCurveGeom.naiveLocus`), since the zero section has closed
-image. When `u` is universal among homomorphisms from `A`, as the universal pair of points of
-`E[N]` is for `A = (ℤ/Nℤ)²`, the naive locus represents the naive `A`-structures. If `N` is
-invertible on `S` and every point `u a` is killed by `N`, the naive locus is also closed
-(`EllipticCurveGeom.isClopen_naiveLocus`), because two points killed by `N` agree on an open and
-closed set; so it is finite over `S` when `H` is (`EllipticCurveGeom.isFinite_naiveLocusOver_hom`).
+For a finite group $`A` and a homomorphism $`u : A \to E(H)` to the points of $`E` with values in a
+scheme $`H` over $`S`, the points of $`H` at which $`u` is injective on the fibre form an open
+subset, the *naive locus* of $`u`
+({forward (full := TauCeti.AlgebraicGeometry.EllipticCurveGeom.naiveLocus)}`EllipticCurveGeom.naiveLocus`),
+since the zero section has closed image. When $`u` is universal among homomorphisms from $`A`, as
+the universal pair of points of $`E[N]` is for $`A = (\mathbb{Z}/N\mathbb{Z})^2`, the naive locus
+represents the naive $`A`-structures. If $`N` is invertible on $`S` and every point $`u(a)` is
+killed by $`N`, the naive locus is also closed
+({forward (full := TauCeti.AlgebraicGeometry.EllipticCurveGeom.isClopen_naiveLocus)}`EllipticCurveGeom.isClopen_naiveLocus`),
+because two points killed by $`N` agree on an open and closed set; so it is finite over $`S` when
+$`H` is
+({forward (full := TauCeti.AlgebraicGeometry.EllipticCurveGeom.isFinite_naiveLocusOver_hom)}`EllipticCurveGeom.isFinite_naiveLocusOver_hom`).
 
-The group law on points of `E` is written multiplicatively, following `EllipticCurveGeom.mulBy`.
+The group law on points of $`E` is written multiplicatively, following
+{name (full := TauCeti.AlgebraicGeometry.EllipticCurveGeom.mulBy)}`EllipticCurveGeom.mulBy`.
 
 ## Main definitions
 
-* `TauCeti.AlgebraicGeometry.EllipticCurveGeom.IsFiberwiseInjective E φ`: the homomorphism
-  `φ : A →* E(S)` is injective on every fibre of `E` over `S`.
-* `TauCeti.AlgebraicGeometry.EllipticCurveGeom.naiveLocus u`: the points of `H` at which
-  `u : A →* E(H)` is injective on the fibre; `naiveLocusOpens u` and `naiveLocusOver u` are the
-  corresponding open subscheme of `H` and scheme over `S`, for finite `A`.
+* {forward}`TauCeti.AlgebraicGeometry.EllipticCurveGeom.IsFiberwiseInjective` for $`E` and
+  $`\varphi`: the homomorphism $`\varphi` from $`A` to $`E(S)` is injective on every fibre of
+  $`E` over $`S`.
+* {forward}`TauCeti.AlgebraicGeometry.EllipticCurveGeom.naiveLocus` of $`u`: the points of $`H` at
+  which $`u` from $`A` to $`E(H)` is injective on the fibre;
+  {forward (full := TauCeti.AlgebraicGeometry.EllipticCurveGeom.naiveLocusOpens)}`naiveLocusOpens`
+  of $`u` and
+  {forward (full := TauCeti.AlgebraicGeometry.EllipticCurveGeom.naiveLocusOver)}`naiveLocusOver` of
+  $`u` are the corresponding open subscheme of $`H` and scheme over $`S`, for finite $`A`.
 
 ## Main results
 
-* `TauCeti.AlgebraicGeometry.EllipticCurveGeom.isFiberwiseInjective_iff_injective`: over a field,
-  injectivity on fibres is injectivity.
-* `TauCeti.AlgebraicGeometry.EllipticCurveGeom.IsFiberwiseInjective.pointsPullback`: injectivity
-  on fibres is stable under base change.
-* `TauCeti.AlgebraicGeometry.EllipticCurveGeom.IsFiberwiseInjective.eq_of_comp_left_eq`: points
-  in the image of a homomorphism injective on every fibre are distinguished by every field-valued
-  point of the base.
-* `TauCeti.AlgebraicGeometry.EllipticCurveGeom.IsFiberwiseInjective.left_apply_injective` and
-  `TauCeti.AlgebraicGeometry.EllipticCurveGeom.IsFiberwiseInjective.disjoint_range`: distinct
-  indices give distinct points in each fibre and disjoint section images.
-* `TauCeti.AlgebraicGeometry.EllipticCurveGeom.isFiberwiseInjective_iff_forall_residueField`:
+* {forward}`TauCeti.AlgebraicGeometry.EllipticCurveGeom.isFiberwiseInjective_iff_injective`: over a
+  field, injectivity on fibres is injectivity.
+* {forward}`TauCeti.AlgebraicGeometry.EllipticCurveGeom.IsFiberwiseInjective.pointsPullback`:
+  injectivity on fibres is stable under base change.
+* {forward}`TauCeti.AlgebraicGeometry.EllipticCurveGeom.IsFiberwiseInjective.eq_of_comp_left_eq`:
+  points in the image of a homomorphism injective on every fibre are distinguished by every
+  field-valued point of the base.
+* {forward}`TauCeti.AlgebraicGeometry.EllipticCurveGeom.IsFiberwiseInjective.left_apply_injective`
+  and {forward}`TauCeti.AlgebraicGeometry.EllipticCurveGeom.IsFiberwiseInjective.disjoint_range`:
+  distinct indices give distinct points in each fibre and disjoint section images.
+* {forward}`TauCeti.AlgebraicGeometry.EllipticCurveGeom.isFiberwiseInjective_iff_forall_residueField`:
   injectivity on fibres is injectivity on the fibre over every residue field.
-* `TauCeti.AlgebraicGeometry.EllipticCurveGeom.isOpen_naiveLocus`: for finite `A`, the naive locus
-  is open, and `range_left_subset_naiveLocus_iff` characterises the points landing in it.
-* `TauCeti.AlgebraicGeometry.EllipticCurveGeom.isClopen_naiveLocus` and
-  `TauCeti.AlgebraicGeometry.EllipticCurveGeom.isFinite_naiveLocusOver_hom`: where `N` is
-  invertible and `u` takes values killed by `N`, the naive locus is open and closed, and finite
-  over `S` when `H` is.
-* `TauCeti.AlgebraicGeometry.EllipticCurveGeom.isFiberwiseInjective_zmod_iff`: the naive
-  `[Γ₁(N)]` condition, as `kP` missing the zero section for `0 < k < N`.
-* `TauCeti.AlgebraicGeometry.EllipticCurveGeom.isFiberwiseInjective_zmod_prod_iff`: the naive
-  `[Γ(N)]` condition, as `aP + bQ` missing the zero section for `(a, b) ≠ 0`.
-* `TauCeti.AlgebraicGeometry.EllipticCurveGeom.isFiberwiseInjective_zmod_three_prod_iff`: the naive
-  `[Γ(3)]` condition, as `P` and `Q` missing the zero section and `Q` differing from `±P` at every
-  point.
-* `TauCeti.AlgebraicGeometry.EllipticCurveGeom.natCast_ne_zero_of_injective` and
-  `TauCeti.AlgebraicGeometry.EllipticCurveGeom.IsFiberwiseInjective.natCast_residueField_ne_zero`:
-  for `N ≠ 0`, a naive `[Γ(N)]`-structure over a field forces `N` to be nonzero in that field, so
-  one over a scheme `S` forces `N` to be nonzero in every residue field of `S`.
-* `TauCeti.AlgebraicGeometry.EllipticCurveGeom.isFiberwiseInjective_iff_range_eq_ker`: over a
-  separably closed field in which `N` is invertible, the naive `[Γ(N)]`-structures are the bases of
-  `E[N](K)`.
-* `TauCeti.AlgebraicGeometry.EllipticCurveGeom.IsFiberwiseInjective.existsUnique_eq_comp`:
-  there, `GL₂(ℤ/Nℤ)` acts simply transitively on the naive `[Γ(N)]`-structures.
+* {forward}`TauCeti.AlgebraicGeometry.EllipticCurveGeom.isOpen_naiveLocus`: for finite $`A`, the
+  naive locus is open, and
+  {forward (full := TauCeti.AlgebraicGeometry.EllipticCurveGeom.range_left_subset_naiveLocus_iff)}`range_left_subset_naiveLocus_iff`
+  characterises the points landing in it.
+* {forward}`TauCeti.AlgebraicGeometry.EllipticCurveGeom.isClopen_naiveLocus` and
+  {forward}`TauCeti.AlgebraicGeometry.EllipticCurveGeom.isFinite_naiveLocusOver_hom`: where $`N` is
+  invertible and $`u` takes values killed by $`N`, the naive locus is open and closed, and finite
+  over $`S` when $`H` is.
+* {forward}`TauCeti.AlgebraicGeometry.EllipticCurveGeom.isFiberwiseInjective_zmod_iff`: the naive
+  $`[\Gamma_1(N)]` condition, as $`kP` missing the zero section for $`0 < k < N`.
+* {forward}`TauCeti.AlgebraicGeometry.EllipticCurveGeom.isFiberwiseInjective_zmod_prod_iff`: the
+  naive $`[\Gamma(N)]` condition, as $`aP + bQ` missing the zero section for $`(a, b) \ne 0`.
+* {forward}`TauCeti.AlgebraicGeometry.EllipticCurveGeom.isFiberwiseInjective_zmod_three_prod_iff`:
+  the naive $`[\Gamma(3)]` condition, as $`P` and $`Q` missing the zero section and $`Q` differing
+  from $`\pm P` at every point.
+* {forward}`TauCeti.AlgebraicGeometry.EllipticCurveGeom.natCast_ne_zero_of_injective` and
+  {forward}`TauCeti.AlgebraicGeometry.EllipticCurveGeom.IsFiberwiseInjective.natCast_residueField_ne_zero`:
+  for $`N \ne 0`, a naive $`[\Gamma(N)]`-structure over a field forces $`N` to be nonzero in that
+  field, so one over a scheme $`S` forces $`N` to be nonzero in every residue field of $`S`.
+* {forward}`TauCeti.AlgebraicGeometry.EllipticCurveGeom.isFiberwiseInjective_iff_range_eq_ker`: over
+  a separably closed field in which $`N` is invertible, the naive $`[\Gamma(N)]`-structures are the
+  bases of $`E[N](K)`.
+* {forward}`TauCeti.AlgebraicGeometry.EllipticCurveGeom.IsFiberwiseInjective.existsUnique_eq_comp`:
+  there, $`\operatorname{GL}_2(\mathbb{Z}/N\mathbb{Z})` acts simply transitively on the naive
+  $`[\Gamma(N)]`-structures.
 
 ## References
 
-* N. M. Katz and B. Mazur, *Arithmetic Moduli of Elliptic Curves*, §3.7 (naive level structures
-  where `N` is invertible) and 2.3.1.
+* N. M. Katz and B. Mazur, _Arithmetic Moduli of Elliptic Curves_, §3.7 (naive level structures
+  where $`N` is invertible) and 2.3.1.
 -/
 
 public section
@@ -128,33 +155,35 @@ namespace TauCeti.AlgebraicGeometry.EllipticCurveGeom
 
 variable {S : Scheme.{u}} (E : EllipticCurveGeom S) {A : Type*} [Group A]
 
-/-- A homomorphism `φ : A →* E(S)` from a group `A` to the group of `S`-points of an elliptic curve
-`E` over `S` is **injective on every fibre** when, for every `a ≠ 1`, the section `φ a` of `E`
-misses the zero section at every point of `S`: equivalently, `φ` followed by restriction to the
-fibre of `E` over every field-valued point of `S` is injective
-(`isFiberwiseInjective_iff_forall_residueField`, `IsFiberwiseInjective.injective_pointsPullback`).
+/-- A homomorphism $`\varphi : A \to E(S)` from a group {lean}`A` to the group of
+{lean}`S`-points of an elliptic curve {lean}`E` over {lean}`S` is *injective on every fibre* when,
+for every $`a \ne 1`, the section $`\varphi a` of {lean}`E` misses the zero section at every point
+of {lean}`S`: equivalently, {lean}`φ` followed by restriction to the fibre of {lean}`E` over every
+field-valued point of {lean}`S` is injective
+({forward}`isFiberwiseInjective_iff_forall_residueField`,
+{forward}`IsFiberwiseInjective.injective_pointsPullback`).
 
-For `A = ℤ/Nℤ` and `A = (ℤ/Nℤ)²`, over a base on which `N` is invertible, these are the naive
-`[Γ₁(N)]`- and `[Γ(N)]`-structures on `E`. -/
+For $`A = \mathbb{Z}/N\mathbb{Z}` and $`A = (\mathbb{Z}/N\mathbb{Z})^2`, over a base on which $`N`
+is invertible, these are the naive $`[\Gamma_1(N)]`- and $`[\Gamma(N)]`-structures on {lean}`E`. -/
 def IsFiberwiseInjective (φ : A →* (𝟙_ (Over S) ⟶ Over.mk E.structureMap)) : Prop :=
   ∀ (a : A) (s : S), (φ a).left s = E.zero s → a = 1
 
 variable {E} {φ : A →* (𝟙_ (Over S) ⟶ Over.mk E.structureMap)}
 
-/-- A homomorphism is injective on every fibre exactly when the image of every `a ≠ 1` misses the
+/-- A homomorphism is injective on every fibre exactly when the image of every $`a \ne 1` misses the
 zero section everywhere. -/
 theorem isFiberwiseInjective_iff :
     E.IsFiberwiseInjective φ ↔ ∀ a, a ≠ 1 → ∀ s : S, (φ a).left s ≠ E.zero s :=
   ⟨fun h a ha s hs ↦ ha (h a s hs), fun h a s hs ↦ by_contra fun ha ↦ h a ha s hs⟩
 
-/-- **Injectivity on fibres is stable under base change.** -/
+/-- *Injectivity on fibres is stable under base change.* -/
 theorem IsFiberwiseInjective.pointsPullback {S' : Scheme.{u}} {E' : EllipticCurveGeom S'}
     {g : E'.carrier ⟶ E.carrier} {f : S' ⟶ S}
     (hg : IsPullback g E'.structureMap E.structureMap f) (h0 : E'.zero ≫ g = f ≫ E.zero)
     (h : E.IsFiberwiseInjective φ) : E'.IsFiberwiseInjective ((pointsPullback hg h0).comp φ) :=
   fun a s' ha ↦ h a (f s') ((pointsPullback_left_apply_eq_zero_iff hg h0 _ s').mp ha)
 
-/-- **Injectivity on fibres descends along surjective base changes.** -/
+/-- *Injectivity on fibres descends along surjective base changes.* -/
 theorem isFiberwiseInjective_pointsPullback_iff {S' : Scheme.{u}} {E' : EllipticCurveGeom S'}
     {g : E'.carrier ⟶ E.carrier} {f : S' ⟶ S}
     (hg : IsPullback g E'.structureMap E.structureMap f) (h0 : E'.zero ≫ g = f ≫ E.zero)
@@ -183,10 +212,11 @@ section NaiveLocus
 
 variable {H : Over S} (u : A →* (H ⟶ Over.mk E.structureMap))
 
-/-- **The naive locus of a family of homomorphisms.** For an elliptic curve `E` over a scheme `S`, a
-scheme `H` over `S` and a homomorphism `u : A →* E(H)` to the group of points of `E` with values in
-`H`, the set of points `h` of `H` at which `u` is injective on the fibre: for every `a ≠ 1`, the
-point `u a` misses the zero section of `E` at `h`. -/
+/-- *The naive locus of a family of homomorphisms.* For an elliptic curve {lean}`E` over a scheme
+{lean}`S`, a scheme {lean}`H` over {lean}`S` and a homomorphism $`u : A \to E(H)` to the group of
+points of {lean}`E` with values in {lean}`H`, the set of points $`h` of {lean}`H` at which {lean}`u`
+is injective on the fibre: for every $`a \ne 1`, the point $`u(a)` misses the zero section of
+{lean}`E` at $`h`. -/
 def naiveLocus : Set H.left :=
   {h | ∀ a, a ≠ 1 → (u a).left h ≠ E.zero (H.hom h)}
 
@@ -196,8 +226,8 @@ theorem mem_naiveLocus_iff {h : H.left} :
     h ∈ naiveLocus u ↔ ∀ a, a ≠ 1 → (u a).left h ≠ E.zero (H.hom h) :=
   Iff.rfl
 
-/-- For a finite group `A`, the naive locus is open: it is the complement of the finitely many
-closed sets where some `u a` with `a ≠ 1` meets the closed image of the zero section. -/
+/-- For a finite group {lean}`A`, the naive locus is open: it is the complement of the finitely many
+closed sets where some $`u(a)` with $`a \ne 1` meets the closed image of the zero section. -/
 theorem isOpen_naiveLocus [Finite A] : IsOpen (naiveLocus u) := by
   have h : naiveLocus u = ⋂ a ∈ {a : A | a ≠ 1}, ((u a).left ⁻¹' Set.range E.zero)ᶜ := by
     ext h
@@ -207,9 +237,9 @@ theorem isOpen_naiveLocus [Finite A] : IsOpen (naiveLocus u) := by
   exact (Set.toFinite _).isOpen_biInter fun a _ ↦
     (E.zero.isClosedEmbedding.isClosed_range.preimage (u a).left.continuous).isOpen_compl
 
-/-- A point `x` of `H` with values in a scheme `T` over `S` lands in the naive locus of `u` exactly
-when, for every `a ≠ 1`, the point `x ≫ u a` of `E` misses the zero section at every point
-of `T`. -/
+/-- A point {lean}`x` of {lean}`H` with values in a scheme {lean}`T` over {lean}`S` lands in the
+naive locus of {lean}`u` exactly when, for every $`a \ne 1`, the point $`x \gg u a` of {lean}`E`
+misses the zero section at every point of {lean}`T`. -/
 theorem range_left_subset_naiveLocus_iff {T : Over S} (x : T ⟶ H) :
     Set.range x.left ⊆ naiveLocus u ↔
       ∀ a, a ≠ 1 → ∀ t, (x ≫ u a).left t ≠ E.zero (T.hom t) := by
@@ -218,7 +248,8 @@ theorem range_left_subset_naiveLocus_iff {T : Over S} (x : T ⟶ H) :
   simp only [Set.range_subset_iff, mem_naiveLocus_iff, Over.comp_left, Scheme.Hom.comp_apply, hx]
   exact ⟨fun h a ha t ↦ h t a ha, fun h t a ha ↦ h a ha t⟩
 
-/-- The naive locus of `u`, for a finite group `A`, as an open subscheme of `H`. -/
+/-- The naive locus of {lean}`u`, for a finite group {lean}`A`, as an open subscheme of {lean}`H`.
+-/
 def naiveLocusOpens [Finite A] : H.left.Opens :=
   ⟨naiveLocus u, isOpen_naiveLocus u⟩
 
@@ -226,11 +257,11 @@ def naiveLocusOpens [Finite A] : H.left.Opens :=
 theorem coe_naiveLocusOpens [Finite A] : (naiveLocusOpens u : Set H.left) = naiveLocus u :=
   (rfl)
 
-/-- The naive locus of `u`, for a finite group `A`, as a scheme over `S`. -/
+/-- The naive locus of {lean}`u`, for a finite group {lean}`A`, as a scheme over {lean}`S`. -/
 noncomputable abbrev naiveLocusOver [Finite A] : Over S :=
   Over.mk ((naiveLocusOpens u).ι ≫ H.hom)
 
-/-- The inclusion of the naive locus of `u` into `H`, an open immersion. -/
+/-- The inclusion of the naive locus of {lean}`u` into {lean}`H`, an open immersion. -/
 noncomputable def naiveLocusι [Finite A] : naiveLocusOver u ⟶ H :=
   Over.homMk (naiveLocusOpens u).ι rfl
 
@@ -244,18 +275,19 @@ instance [Finite A] : IsOpenImmersion (naiveLocusι u).left :=
 instance [Finite A] : Mono (naiveLocusι u) :=
   (Over.forget S).mono_of_mono_map (inferInstanceAs (Mono (naiveLocusOpens u).ι))
 
-/-- The naive locus of `u` has, over `S`, every property of morphisms of schemes which is stable
-under composition, holds for open immersions and holds for `H`. -/
+/-- The naive locus of {lean}`u` has, over {lean}`S`, every property of morphisms of schemes which
+is stable under composition, holds for open immersions and holds for {lean}`H`. -/
 theorem naiveLocusOver_hom_mem [Finite A] {W : MorphismProperty Scheme.{u}}
     [W.IsStableUnderComposition] (hW : @IsOpenImmersion ≤ W) (h : W H.hom) :
     W (naiveLocusOver u).hom :=
   W.comp_mem _ _ (hW _ inferInstance) h
 
-/-- **The naive locus is closed where `N` is invertible.** If the natural number `N` is invertible
-in every residue field of `S` and every point `u a` is killed by `N`, then the naive locus of `u` is
-open and closed in `H`, for a finite group `A`. Each point `u a` with `a ≠ 1` meets the zero section
-on the set where it agrees with the zero point, and two points killed by `N` agree on an open and
-closed set (`EllipticCurveGeom.isClopen_range_equalizer_ι_left_of_mulBy_eq_one`). -/
+/-- *The naive locus is closed where {lean}`N` is invertible.* If the natural number {lean}`N` is
+invertible in every residue field of {lean}`S` and every point $`u(a)` is killed by {lean}`N`, then
+the naive locus of {lean}`u` is open and closed in {lean}`H`, for a finite group {lean}`A`. Each
+point $`u(a)` with $`a \ne 1` meets the zero section on the set where it agrees with the zero point,
+and two points killed by {lean}`N` agree on an open and closed set
+({name}`EllipticCurveGeom.isClopen_range_equalizer_ι_left_of_mulBy_eq_one`). -/
 theorem isClopen_naiveLocus [Finite A] {N : ℕ} (hN : ∀ s : S, (N : S.residueField s) ≠ 0)
     (hu : ∀ a, u a ^ N = 1) : IsClopen (naiveLocus u) := by
   have h : naiveLocus u = ⋂ (a : A) (_ : a ≠ 1), (Set.range (equalizer.ι (u a) 1).left)ᶜ := by
@@ -267,8 +299,8 @@ theorem isClopen_naiveLocus [Finite A] {N : ℕ} (hN : ∀ s : S, (N : S.residue
   · exact_mod_cast hN s
   · rw [comp_mulBy, zpow_natCast, hu a]
 
-/-- Where `N` is invertible and every point `u a` is killed by `N`, the inclusion of the naive locus
-of `u` into `H` is a closed immersion as well as an open immersion. -/
+/-- Where {lean}`N` is invertible and every point $`u(a)` is killed by {lean}`N`, the inclusion of
+the naive locus of {lean}`u` into {lean}`H` is a closed immersion as well as an open immersion. -/
 theorem isClosedImmersion_naiveLocusι_left [Finite A] {N : ℕ}
     (hN : ∀ s : S, (N : S.residueField s) ≠ 0) (hu : ∀ a, u a ^ N = 1) :
     IsClosedImmersion (naiveLocusι u).left := by
@@ -276,10 +308,10 @@ theorem isClosedImmersion_naiveLocusι_left [Finite A] {N : ℕ}
   exact (Scheme.Opens.isClosedImmersion_ι_iff _).mpr
     (by rw [coe_naiveLocusOpens]; exact (isClopen_naiveLocus u hN hu).isClosed)
 
-/-- **The naive locus is finite where `N` is invertible.** If `H` is finite over `S`, the natural
-number `N` is invertible in every residue field of `S` and every point `u a` is killed by `N`, then
-the naive locus of `u` is finite over `S`, for a finite group `A`: it is a closed subscheme of
-`H`. -/
+/-- *The naive locus is finite where {lean}`N` is invertible.* If {lean}`H` is finite over
+{lean}`S`, the natural number {lean}`N` is invertible in every residue field of {lean}`S` and every
+point $`u(a)` is killed by {lean}`N`, then the naive locus of {lean}`u` is finite over {lean}`S`,
+for a finite group {lean}`A`: it is a closed subscheme of {lean}`H`. -/
 theorem isFinite_naiveLocusOver_hom [Finite A] {N : ℕ} (hN : ∀ s : S, (N : S.residueField s) ≠ 0)
     (hu : ∀ a, u a ^ N = 1) [IsFinite H.hom] : IsFinite (naiveLocusOver u).hom := by
   have := isClosedImmersion_naiveLocusι_left u hN hu
@@ -295,7 +327,7 @@ section Field
 
 variable {K : Type u} [Field K] (E : EllipticCurveGeom (Spec (.of K)))
 
-/-- **Over a field, injectivity on fibres is injectivity.** -/
+/-- *Over a field, injectivity on fibres is injectivity.* -/
 theorem isFiberwiseInjective_iff_injective
     (φ : A →* (𝟙_ (Over (Spec (.of K))) ⟶ Over.mk E.structureMap)) :
     E.IsFiberwiseInjective φ ↔ Function.Injective φ := by
@@ -306,9 +338,10 @@ theorem isFiberwiseInjective_iff_injective
 
 end Field
 
-/-- **Injectivity on the fibre over a field-valued point.** If `φ : A →* E(S)` is injective on
-every fibre, then for every point `t` of `S` with values in a field `K`, in particular every
-geometric point, `φ` followed by restriction to the fibre of `E` over `t` is injective. -/
+/-- *Injectivity on the fibre over a field-valued point.* If $`\varphi` from $`A` to $`E(S)` is
+injective on every fibre, then for every point {lean}`t` of {lean}`S` with values in a field
+{lean}`K`, in particular every geometric point, {lean}`φ` followed by restriction to the fibre of
+{lean}`E` over {lean}`t` is injective. -/
 theorem IsFiberwiseInjective.injective_pointsPullback (h : E.IsFiberwiseInjective φ)
     {K : Type u} [Field K] {E' : EllipticCurveGeom (Spec (.of K))} {g : E'.carrier ⟶ E.carrier}
     {t : Spec (.of K) ⟶ S} (hg : IsPullback g E'.structureMap E.structureMap t)
@@ -316,9 +349,10 @@ theorem IsFiberwiseInjective.injective_pointsPullback (h : E.IsFiberwiseInjectiv
     Function.Injective ((EllipticCurveGeom.pointsPullback hg h0).comp φ) :=
   (E'.isFiberwiseInjective_iff_injective _).mp (h.pointsPullback hg h0)
 
-/-- **Points of a fibrewise injective homomorphism are distinguished on field points.** If
-`φ : A →* E(S)` is injective on every fibre and `φ c₁`, `φ c₂` agree after composition with a
-point `t : Spec K ⟶ S` with values in a field, then `c₁ = c₂`. -/
+/-- *Points of a fibrewise injective homomorphism are distinguished on field points.* If $`\varphi`
+from $`A` to $`E(S)` is injective on every fibre and {lean}`φ c₁`, {lean}`φ c₂` agree after
+composition with a point $`t : \operatorname{Spec} K \longrightarrow S` with values in a field, then
+$`c_1 = c_2`. -/
 theorem IsFiberwiseInjective.eq_of_comp_left_eq (hφ : E.IsFiberwiseInjective φ) {K : Type u}
     [Field K] (t : Spec (.of K) ⟶ S) {c₁ c₂ : A}
     (h : t ≫ (φ c₁).left = t ≫ (φ c₂).left) : c₁ = c₂ :=
@@ -359,7 +393,7 @@ theorem IsFiberwiseInjective.pointsDivisor_eq_iInf_ker [Fintype A]
     TopologicalSpace.Closeds.coe_bot, coe_support_ker_left] using
     (hφ.disjoint_range hab).eq_bot
 
-/-- The divisor of a fibrewise injective finite family killed by `N` is contained in `E[N]`,
+/-- The divisor of a fibrewise injective finite family killed by {lean}`N` is contained in $`E[N]`,
 expressed as the reverse inclusion of ideal sheaves. -/
 theorem IsFiberwiseInjective.ker_torsionι_left_le_pointsDivisor [Fintype A]
     (hφ : E.IsFiberwiseInjective φ) {N : ℕ} (hkill : ∀ a, φ a ^ N = 1) :
@@ -370,9 +404,10 @@ theorem IsFiberwiseInjective.ker_torsionι_left_le_pointsDivisor [Fintype A]
   simpa [← Over.comp_left, E.torsionLift_torsionι (φ a) hx] using
     Scheme.Hom.le_ker_comp (E.torsionLift (φ a) hx).left (E.torsionι N).left
 
-/-- **Points agree on the fibre over a point exactly when they agree there.** Two `S`-points `P`
-and `Q` of `E` have the same base change to the fibre `E_{κ(s)}` of `E` over the residue field
-`κ(s)` of a point `s` of `S` exactly when `P` and `Q` take the same value at `s`. -/
+/-- *Points agree on the fibre over a point exactly when they agree there.* Two {lean}`S`-points
+{lean}`P` and {lean}`Q` of {lean}`E` have the same base change to the fibre $`E_{\kappa(s)}` of
+{lean}`E` over the residue field $`\kappa(s)` of a point {lean}`s` of {lean}`S` exactly when
+{lean}`P` and {lean}`Q` take the same value at {lean}`s`. -/
 theorem pointsPullback_fromSpecResidueField_eq_iff (P Q : 𝟙_ (Over S) ⟶ Over.mk E.structureMap)
     (s : S) :
     pointsPullback (E.isPullback_baseChange (S.fromSpecResidueField s)) (by simp) P =
@@ -383,9 +418,10 @@ theorem pointsPullback_fromSpecResidueField_eq_iff (P Q : 𝟙_ (Over S) ⟶ Ove
   conv_rhs => rw [← Scheme.fromSpecResidueField_apply s p]
   exact comp_eq_comp_iff_of_section (left_comp_structureMap _) (left_comp_structureMap _) _ p
 
-/-- **Injectivity on fibres is checked on residue fields.** A homomorphism `φ : A →* E(S)` is
-injective on every fibre exactly when, for every point `s` of `S`, `φ` followed by restriction to
-the fibre `E_{κ(s)}` of `E` over the residue field `κ(s)` is injective. -/
+/-- *Injectivity on fibres is checked on residue fields.* A homomorphism $`\varphi` from $`A` to
+$`E(S)` is injective on every fibre exactly when, for every point $`s` of {lean}`S`, {lean}`φ`
+followed by restriction to the fibre $`E_{\kappa(s)}` of {lean}`E` over the residue field
+$`\kappa(s)` is injective. -/
 theorem isFiberwiseInjective_iff_forall_residueField :
     E.IsFiberwiseInjective φ ↔ ∀ s : S, Function.Injective
       ((pointsPullback (E.isPullback_baseChange (S.fromSpecResidueField s)) (by simp)).comp φ) := by
@@ -395,11 +431,12 @@ theorem isFiberwiseInjective_iff_forall_residueField :
   exact (injective_iff_map_eq_one _).mp (h s) a ((eq_one_iff_left_apply_eq_zero _ _ p).mpr
     ((pointsPullback_left_apply_eq_zero_iff _ _ _ p).mpr hs))
 
-/-! ### Naive `[Γ₁(N)]`-structures -/
+/-! ### Naive $`[\Gamma_1(N)]`-structures -/
 
-/-- **The naive `[Γ₁(N)]` condition.** A homomorphism `φ : ℤ/Nℤ →* E(S)`, given by the `S`-point
-`P = φ 1` of `E[N]`, is injective on every fibre exactly when none of `P, 2P, …, (N - 1)P` meets
-the zero section: `P` has exact order `N` in every fibre. -/
+/-- *The naive $`[\Gamma_1(N)]` condition.* A homomorphism $`\varphi` from $`\mathbb{Z}/N\mathbb{Z}`
+to $`E(S)`, given by the {lean}`S`-point $`P = \varphi 1` of $`E[N]`, is injective on every fibre
+exactly when none of $`P, 2P, \ldots, (N - 1)P` meets the zero section: $`P` has exact order
+{lean}`N` in every fibre. -/
 theorem isFiberwiseInjective_zmod_iff {N : ℕ} [NeZero N]
     {φ : Multiplicative (ZMod N) →* (𝟙_ (Over S) ⟶ Over.mk E.structureMap)} :
     E.IsFiberwiseInjective φ ↔
@@ -416,11 +453,13 @@ theorem isFiberwiseInjective_zmod_iff {N : ℕ} [NeZero N]
     have := h a.toAdd.val (Nat.pos_of_ne_zero hval) (ZMod.val_lt _)
     rwa [hφ, ZMod.natCast_zmod_val, ofAdd_toAdd] at this
 
-/-! ### Naive `[Γ(N)]`-structures -/
+/-! ### Naive $`[\Gamma(N)]`-structures -/
 
-/-- **The naive `[Γ(N)]` condition.** A homomorphism `φ : (ℤ/Nℤ)² →* E(S)`, given by the pair of
-`S`-points `P = φ (1, 0)` and `Q = φ (0, 1)` of `E[N]`, is injective on every fibre exactly when no
-combination `aP + bQ` with `(a, b) ≠ 0` in `(ℤ/Nℤ)²` meets the zero section. -/
+/-- *The naive $`[\Gamma(N)]` condition.* A homomorphism $`\varphi` from
+$`(\mathbb{Z}/N\mathbb{Z})^2` to $`E(S)`, given by the pair of {lean}`S`-points
+$`P = \varphi (1, 0)` and $`Q = \varphi (0, 1)` of $`E[N]`, is injective on every fibre exactly when
+no combination $`aP + bQ` with $`(a, b) \ne 0` in $`(\mathbb{Z}/N\mathbb{Z})^2` meets the zero
+section. -/
 theorem isFiberwiseInjective_zmod_prod_iff {N : ℕ} [NeZero N]
     {φ : Multiplicative (ZMod N × ZMod N) →* (𝟙_ (Over S) ⟶ Over.mk E.structureMap)} :
     E.IsFiberwiseInjective φ ↔ ∀ a b : ZMod N, (a, b) ≠ 0 → ∀ s,
@@ -433,10 +472,12 @@ theorem isFiberwiseInjective_zmod_prod_iff {N : ℕ} [NeZero N]
   simp only [hφ, isFiberwiseInjective_iff, ne_eq, ← ofAdd_eq_one]
   exact ⟨fun h a b ↦ h _, fun h z ↦ h z.toAdd.1 z.toAdd.2⟩
 
-/-- **The naive `[Γ(3)]` condition.** A homomorphism `φ : (ℤ/3ℤ)² →* E(S)`, given by the pair of
-`S`-points `P = φ (1, 0)` and `Q = φ (0, 1)` of `E[3]`, is injective on every fibre exactly when
-`P` and `Q` miss the zero section and `Q` is neither `P` nor `-P` over every point of `S`: every
-nonzero element of `(ℤ/3ℤ)²` is, up to sign, one of `(1, 0)`, `(0, 1)`, `(1, 1)` and `(-1, 1)`. -/
+/-- *The naive $`[\Gamma(3)]` condition.* A homomorphism $`\varphi` from
+$`(\mathbb{Z}/3\mathbb{Z})^2` to $`E(S)`, given by the pair of {lean}`S`-points
+$`P = \varphi (1, 0)` and $`Q = \varphi (0, 1)` of $`E[3]`, is injective on every fibre exactly when
+$`P` and $`Q` miss the zero section and $`Q` is neither $`P` nor $`-P` over every point of
+{lean}`S`: every nonzero element of $`(\mathbb{Z}/3\mathbb{Z})^2` is, up to sign, one of $`(1, 0)`,
+$`(0, 1)`, $`(1, 1)` and $`(-1, 1)`. -/
 theorem isFiberwiseInjective_zmod_three_prod_iff
     {φ : Multiplicative (ZMod 3 × ZMod 3) →* (𝟙_ (Over S) ⟶ Over.mk E.structureMap)} :
     E.IsFiberwiseInjective φ ↔
@@ -461,17 +502,17 @@ theorem isFiberwiseInjective_zmod_three_prod_iff
   simp only [map_one, map_inv, hom_inv_left]
   exact and_congr_right fun _ ↦ and_congr_right fun _ ↦ and_comm
 
-/-! ### For `N ≠ 0`, naive `[Γ(N)]`-structures exist only where `N` is invertible -/
+/-! ### For $`N \ne 0`, naive $`[\Gamma(N)]`-structures exist only where $`N` is invertible -/
 
 section NatCast
 
 variable {N : ℕ} [NeZero N]
 
-/-- **A naive `[Γ(N)]`-structure over a field forces `N` to be nonzero in that field.** For
-`N ≠ 0`, if an elliptic curve `E` over a field `K` has an injective homomorphism
-`φ : (ℤ/Nℤ)² →* E(K)`, then `N` is nonzero in `K`:
-`φ` takes values in the `N`-torsion `E[N](K)` (`range_le_ker_mulBy`), which has fewer than `N²`
-points when `N` vanishes in `K` (`natCard_torsion_lt`). -/
+/-- *A naive $`[\Gamma(N)]`-structure over a field forces {lean}`N` to be nonzero in that field.*
+For $`N \ne 0`, if an elliptic curve {lean}`E` over a field {lean}`K` has an injective homomorphism
+$`\varphi` from $`(\mathbb{Z}/N\mathbb{Z})^2` to $`E(K)`, then {lean}`N` is nonzero in {lean}`K`:
+{lean}`φ` takes values in the {lean}`N`-torsion $`E[N](K)` ({name}`range_le_ker_mulBy`), which has
+fewer than $`N^2` points when {lean}`N` vanishes in {lean}`K` ({name}`natCard_torsion_lt`). -/
 theorem natCast_ne_zero_of_injective {K : Type u} [Field K] (E : EllipticCurveGeom (Spec (.of K)))
     {φ : Multiplicative (ZMod N × ZMod N) →* (𝟙_ (Over (Spec (.of K))) ⟶ Over.mk E.structureMap)}
     (hφ : Function.Injective φ) : (N : K) ≠ 0 := by
@@ -489,11 +530,12 @@ theorem natCast_ne_zero_of_injective {K : Type u} [Field K] (E : EllipticCurveGe
     simp [sq]
   exact hlt.not_ge (hA ▸ hle)
 
-/-- **For `N ≠ 0`, naive `[Γ(N)]`-structures exist only where `N` is invertible.** If a
-homomorphism `φ : (ℤ/Nℤ)² →* E(S)` is injective on every fibre of an elliptic curve `E` over a
-scheme `S`, then `N` is nonzero in the residue field of every point `s` of `S`: on the fibre of `E`
-over `κ(s)` the homomorphism stays injective (`isFiberwiseInjective_iff_forall_residueField`), so
-`natCast_ne_zero_of_injective` applies. -/
+/-- *For $`N \ne 0`, naive $`[\Gamma(N)]`-structures exist only where {lean}`N` is invertible.* If a
+homomorphism $`\varphi` from $`(\mathbb{Z}/N\mathbb{Z})^2` to $`E(S)` is injective on every fibre of
+an elliptic curve {lean}`E` over a scheme {lean}`S`, then {lean}`N` is nonzero in the residue field
+of every point {lean}`s` of {lean}`S`: on the fibre of {lean}`E` over $`\kappa(s)` the homomorphism
+stays injective ({name}`isFiberwiseInjective_iff_forall_residueField`), so
+{name}`natCast_ne_zero_of_injective` applies. -/
 theorem IsFiberwiseInjective.natCast_residueField_ne_zero
     {φ : Multiplicative (ZMod N × ZMod N) →* (𝟙_ (Over S) ⟶ Over.mk E.structureMap)}
     (hφ : E.IsFiberwiseInjective φ) (s : S) : (N : S.residueField s) ≠ 0 :=
@@ -501,16 +543,17 @@ theorem IsFiberwiseInjective.natCast_residueField_ne_zero
 
 end NatCast
 
-/-! ### Naive `[Γ(N)]`-structures over a separably closed field -/
+/-! ### Naive $`[\Gamma(N)]`-structures over a separably closed field -/
 
 section SepClosed
 
 variable {K : Type u} [Field K] [IsSepClosed K] (E : EllipticCurveGeom (Spec (.of K))) {N : ℕ}
 
-/-- **Naive `[Γ(N)]`-structures over a separably closed field are bases of `E[N]`.** Over a
-separably closed field `K` in which `N` is invertible, a homomorphism `φ : (ℤ/Nℤ)² →* E(K)` is
-injective on fibres exactly when its image is the `N`-torsion `E[N](K)`, that is, when it
-identifies `(ℤ/Nℤ)²` with `E[N](K)`. -/
+/-- *Naive $`[\Gamma(N)]`-structures over a separably closed field are bases of $`E[N]`.* Over a
+separably closed field {lean}`K` in which {lean}`N` is invertible, a homomorphism $`\varphi` from
+$`(\mathbb{Z}/N\mathbb{Z})^2` to $`E(K)` is injective on fibres exactly when its image is the
+{lean}`N`-torsion $`E[N](K)`, that is, when it identifies $`(\mathbb{Z}/N\mathbb{Z})^2` with
+$`E[N](K)`. -/
 theorem isFiberwiseInjective_iff_range_eq_ker (hN : (N : K) ≠ 0)
     (φ : Multiplicative (ZMod N × ZMod N) →* (𝟙_ (Over (Spec (.of K))) ⟶ Over.mk E.structureMap)) :
     E.IsFiberwiseInjective φ ↔ φ.range = (IsMonHom.monoidHom (E.mulBy N) _).ker := by
@@ -533,8 +576,10 @@ theorem isFiberwiseInjective_iff_range_eq_ker (hN : (N : K) ≠ 0)
   · rw [h, hker] at hcard
     exact (Nat.mul_eq_right (pow_ne_zero 2 (NeZero.ne N))).mp hcard
 
-/-- **Every elliptic curve over a separably closed field has a naive `[Γ(N)]`-structure** when
-`N` is invertible in the field: there is a homomorphism `(ℤ/Nℤ)² →* E(K)` injective on fibres. -/
+/-- *Every elliptic curve over a separably closed field has a naive $`[\Gamma(N)]`-structure* when
+{lean}`N` is invertible in the field: there is a homomorphism homomorphisms from
+$`(\mathbb{Z}/N\mathbb{Z})^2` to $`E(K)` injective on fibres.
+-/
 theorem exists_isFiberwiseInjective (hN : (N : K) ≠ 0) :
     ∃ φ : Multiplicative (ZMod N × ZMod N) →*
       (𝟙_ (Over (Spec (.of K))) ⟶ Over.mk E.structureMap), E.IsFiberwiseInjective φ := by
@@ -552,13 +597,16 @@ theorem exists_isFiberwiseInjective (hN : (N : K) ≠ 0) :
     .of_horiz_isIso ⟨by simp [Iso.inv_comp_eq, he]⟩
   exact ⟨_, hφW.pointsPullback hg (by simp [← h0])⟩
 
-/-- **`GL₂(ℤ/Nℤ)` acts simply transitively on the naive `[Γ(N)]`-structures over a separably
-closed field.** If `N` is invertible in `K`, then any two homomorphisms
-`φ ψ : (ℤ/Nℤ)² →* E(K)` injective on fibres differ by a unique invertible matrix `g` acting on
-`(ℤ/Nℤ)²` by multiplication of column vectors: `ψ = φ ∘ g`. Both are isomorphisms onto `E[N](K)`,
-and `g` is the matrix of `φ⁻¹ ∘ ψ`. This is the source action by precomposition; the adjugate
-right action of `GL₂(ℤ/Nℤ)` on the moduli problem of naive `[Γ(N)]`-structures precomposes with the
-adjugate transpose `adj(g)ᵀ` instead, a bijection of `GL₂(ℤ/Nℤ)`. -/
+/-- *$`\operatorname{GL}_2(\mathbb{Z}/N\mathbb{Z})` acts simply transitively on the naive
+$`[\Gamma(N)]`-structures over a separably closed field.* If {lean}`N` is invertible in {lean}`K`,
+then any two homomorphisms $`\varphi` and $`\psi` from $`(\mathbb{Z}/N\mathbb{Z})^2` to $`E(K)`
+injective on fibres differ by a unique invertible matrix $`g` acting on
+$`(\mathbb{Z}/N\mathbb{Z})^2` by multiplication of column vectors: $`\psi = \varphi \circ g`. Both
+are isomorphisms onto $`E[N](K)`, and $`g` is the matrix of $`\varphi^{-1} \circ \psi`. This is the
+source action by precomposition; the adjugate right action of
+$`\operatorname{GL}_2(\mathbb{Z}/N\mathbb{Z})` on the moduli problem of naive
+$`[\Gamma(N)]`-structures precomposes with the adjugate transpose $`\operatorname{adj}(g)^{T}`
+instead, a bijection of $`\operatorname{GL}_2(\mathbb{Z}/N\mathbb{Z})`. -/
 theorem IsFiberwiseInjective.existsUnique_eq_comp (hN : (N : K) ≠ 0)
     {φ ψ : Multiplicative (ZMod N × ZMod N) →* (𝟙_ (Over (Spec (.of K))) ⟶ Over.mk E.structureMap)}
     (hφ : E.IsFiberwiseInjective φ) (hψ : E.IsFiberwiseInjective ψ) :

@@ -10,6 +10,8 @@ public import TauCeti.AlgebraicGeometry.EllipticCurve.TateModule.Galois
 public import TauCeti.NumberTheory.LocalField.Unramified.Inertia.Basic
 public import TauCeti.RepresentationTheory.Invariants
 
+set_option doc.verso true
+
 /-!
 # Tate modules of quadratic twists
 
@@ -26,8 +28,8 @@ transported to nonsplit multiplicative reduction.
 
 ## References
 
-* J. H. Silverman, *The Arithmetic of Elliptic Curves*, X.2 and X.5.
-* J. H. Silverman, *Advanced Topics in the Arithmetic of Elliptic Curves*, V.6.
+* J. H. Silverman, _The Arithmetic of Elliptic Curves_, X.2 and X.5.
+* J. H. Silverman, _Advanced Topics in the Arithmetic of Elliptic Curves_, V.6.
 -/
 
 public section
@@ -47,7 +49,7 @@ variable {K L M : Type*} [Field K] [Field L] [Field M]
 variable (L M)
 
 /-- The Tate-module isomorphism induced by the point isomorphism of a quadratic twist.
-No ellipticity, closure, or invertibility hypothesis on `ℓ` is needed. -/
+No ellipticity, closure, or invertibility hypothesis on {lean}`ℓ` is needed. -/
 def quadraticTwistTateModuleEquiv :
     TateModule ℓ ((W.quadraticTwist L)⁄M).toAffine.Point ≃ₗ[ℤ_[ℓ]]
       TateModule ℓ (W⁄M).toAffine.Point :=
@@ -139,7 +141,7 @@ variable {K : Type*} [Field K] [ValuativeRel K] [TopologicalSpace K]
   (ℓ : ℕ) [Fact ℓ.Prime]
 
 /-- An unramified quadratic twist preserves the inertia representation on the Tate module.
-This applies also at residue characteristic two, and does not require `ℓ` to be invertible. -/
+This applies also at residue characteristic two, and does not require {lean}`ℓ` to be invertible. -/
 def quadraticTwistTateModuleInertiaEquiv :
     Representation.Equiv
       ((W.quadraticTwist L).tateModuleGaloisRepresentation ℓ |>.comp

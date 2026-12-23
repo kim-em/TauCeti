@@ -10,15 +10,17 @@ import Mathlib.Data.Nat.Prime.Infinite
 import TauCeti.AlgebraicGeometry.EllipticCurve.IntegralModel
 import TauCeti.NumberTheory.PrimeCounting
 
+set_option doc.verso true
+
 /-!
 # Good reduction at all but finitely many rational primes
 
-In the prime indexing of `WeierstrassCurve.goodReductionPrimes`, the bad primes of an elliptic
-curve over `ℚ` form a finite set. Any integral equation in the isomorphism class bounds the
-exceptional set by the prime divisors of its nonzero discriminant. So all but a bounded number
-of the `π(x)` primes up to `x` are good.
+In the prime indexing of {name}`WeierstrassCurve.goodReductionPrimes`, the bad primes of an elliptic
+curve over $`\mathbb{Q}` form a finite set. Any integral equation in the isomorphism class bounds
+the exceptional set by the prime divisors of its nonzero discriminant. So all but a bounded number
+of the $`\pi(x)` primes up to $`x` are good.
 
-See J. H. Silverman, *The Arithmetic of Elliptic Curves*, VII.1.
+See J. H. Silverman, _The Arithmetic of Elliptic Curves_, VII.1.
 -/
 
 public section
@@ -62,7 +64,7 @@ theorem eventually_goodReductionPrimes_nonempty :
   exact (eventually_ge_atTop p).mono fun _ hx ↦
     ⟨⟨p, hp⟩, (E.mem_goodReductionPrimes).2 ⟨hx, hgood⟩⟩
 
-/-- All but a bounded number of the `π(x)` primes up to `x` are good. -/
+/-- All but a bounded number of the $`\pi(x)` primes up to $`x` are good. -/
 theorem exists_primeCounting_le_card_goodReductionPrimes_add :
     ∃ B : ℕ, ∀ x, Nat.primeCounting x ≤ #(E.goodReductionPrimes x) + B := by
   classical

@@ -13,48 +13,56 @@ import TauCeti.AlgebraicGeometry.EllipticCurve.Scheme.Addition.Points
 import TauCeti.AlgebraicGeometry.EllipticCurve.Scheme.Integral
 import TauCeti.AlgebraicGeometry.EllipticCurve.Scheme.Smooth
 import TauCeti.AlgebraicGeometry.EllipticCurve.Universal
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The Bosma–Lenstra addition morphism commutes with changes of variables
 
-Let `W` be an elliptic Weierstrass curve over a commutative ring `R`, let `C` be a change of
-variables over `R`, and let `S = Spec R`. The change of variables induces the isomorphism
-`WeierstrassCurve.projModelVariableChangeIso W C : projModel (C • W) ≅ projModel W` over `S`, which
-preserves the zero section. This file shows that it also carries the Bosma–Lenstra addition
-morphism `WeierstrassCurve.additionMorphism` of `C • W` to that of `W`. This is what compares the
-addition morphisms of two local Weierstrass models of an elliptic curve, once the pointed
-isomorphism between them is known to be induced by a change of variables.
+Let $`W` be an elliptic Weierstrass curve over a commutative ring $`R`, let $`C` be a change of
+variables over $`R`, and let $`S = \operatorname{Spec} R`. The change of variables induces the
+isomorphism {name}`WeierstrassCurve.projModelVariableChangeIso` of $`W` and $`C`, from
+$`\operatorname{projModel}(C \cdot W)` to $`\operatorname{projModel}(W)` over $`S`, which preserves
+the zero section. This file shows that it also carries the Bosma–Lenstra
+addition morphism {name}`WeierstrassCurve.additionMorphism` of $`C \cdot W` to that of $`W`. This is
+what compares the addition morphisms of two local Weierstrass models of an elliptic curve, once the
+pointed isomorphism between them is known to be induced by a change of variables.
 
-Over a Noetherian integral domain, the fibre product `projModel (C • W) ×_S projModel (C • W)` is
-reduced and `projModel W` is separated, so the two morphisms are compared on points with values in
-fields. Such a point is a pair of points with homogeneous coordinates `P` and `Q`. The isomorphism
-sends the point with homogeneous coordinates `P` to the point with homogeneous coordinates
-`C.toMatrix *ᵥ P`, and the addition morphism sends a pair of points to the point with homogeneous
-coordinates the sum `add P Q` of Mathlib's addition of point representatives. The two resulting
-points agree because `C.toMatrix *ᵥ add P Q` and `add (C.toMatrix *ᵥ P) (C.toMatrix *ᵥ Q)` are
-equivalent (`WeierstrassCurve.Projective.toMatrix_mulVec_add_equiv`).
+Over a Noetherian integral domain, the fibre product
+$`\operatorname{projModel}(C \cdot W) \times_S \operatorname{projModel}(C \cdot W)` is reduced and
+$`\operatorname{projModel}(W)` is separated, so the two morphisms are compared on points with values
+in fields. Such a point is a pair of points with homogeneous coordinates $`P` and $`Q`. The
+isomorphism sends the point with homogeneous coordinates $`P` to the point with homogeneous
+coordinates $`\operatorname{toMatrix}(C) \cdot P`, and the addition morphism sends a pair of points
+to the point with homogeneous coordinates the sum $`\operatorname{add}(P, Q)` of Mathlib's addition
+of point representatives. The two resulting points agree because
+$`\operatorname{toMatrix}(C) \cdot \operatorname{add}(P, Q)` and
+$`\operatorname{add}(\operatorname{toMatrix}(C) \cdot P, \operatorname{toMatrix}(C) \cdot Q)` are
+equivalent ({name}`WeierstrassCurve.Projective.toMatrix_mulVec_add_equiv`).
 
-An elliptic Weierstrass curve `W` over an arbitrary commutative ring is the base change of one,
-`W₀`, over a Noetherian integral domain `R₀` (`WeierstrassCurve.exists_map_eq_of_isElliptic`).
-Adjoining to `R₀` the coefficients `u`, `r`, `s` and `t` of a universal change of variables, with
-`u` inverted, gives a Noetherian integral domain `R₁`, and the pair `(W, C)` is the base change of
-a pair over `R₁` (`WeierstrassCurve.exists_map_eq_and_map_eq_of_isElliptic`). The compatibility
-passes to base changes, because the addition morphism and the isomorphism induced by a change of
-variables both commute with base change
-(`WeierstrassCurve.additionMorphism_projModelBaseChange` and
-`WeierstrassCurve.projModelVariableChangeIso_hom_projModelBaseChange`).
+An elliptic Weierstrass curve $`W` over an arbitrary commutative ring is the base change of one,
+$`W_0`, over a Noetherian integral domain $`R_0`
+({name}`WeierstrassCurve.exists_map_eq_of_isElliptic`). Adjoining to $`R_0` the coefficients $`u`,
+$`r`, $`s` and $`t` of a universal change of variables, with $`u` inverted, gives a Noetherian
+integral domain $`R_1`, and the pair $`(W, C)` is the base change of a pair over $`R_1`
+({name}`WeierstrassCurve.exists_map_eq_and_map_eq_of_isElliptic`). The compatibility passes to base
+changes, because the addition morphism and the isomorphism induced by a change of variables both
+commute with base change ({name}`WeierstrassCurve.additionMorphism_projModelBaseChange` and
+{name}`WeierstrassCurve.projModelVariableChangeIso_hom_projModelBaseChange`).
 
 ## Main results
 
-* `WeierstrassCurve.additionMorphism_projModelVariableChangeIso_hom`: the addition morphism of
-  `C • W` followed by the isomorphism `projModel (C • W) ≅ projModel W` is the isomorphism on both
-  factors followed by the addition morphism of `W`.
+* {forward}`WeierstrassCurve.additionMorphism_projModelVariableChangeIso_hom`: the addition morphism
+  of $`C \cdot W` followed by the isomorphism
+  $`\operatorname{projModel}(C \cdot W) \cong \operatorname{projModel}(W)` is the isomorphism on
+  both factors followed by the addition morphism of $`W`.
 
 ## References
 
-* W. Bosma and H. W. Lenstra, Jr., *Complete systems of two addition laws for elliptic curves*,
+* W. Bosma and H. W. Lenstra, Jr., _Complete systems of two addition laws for elliptic curves_,
   J. Number Theory 53 (1995), 229–240.
-* N. M. Katz and B. Mazur, *Arithmetic Moduli of Elliptic Curves*, 2.1–2.2.
+* N. M. Katz and B. Mazur, _Arithmetic Moduli of Elliptic Curves_, 2.1–2.2.
 -/
 
 public section
@@ -183,12 +191,13 @@ private theorem additionMorphism_eqToHom_comp [V.IsElliptic] [V'.IsElliptic] [W.
 
 end Transport
 
-/-- **The addition morphism commutes with changes of variables.** Let `W` be an elliptic
-Weierstrass curve over `R` and `C` a change of variables, and write `S = Spec R`. The
-Bosma–Lenstra addition morphism of `C • W`, followed by the isomorphism
-`projModel (C • W) ≅ projModel W` induced by `C`, is the isomorphism on both factors
-`projModel (C • W) ×_S projModel (C • W) ⟶ projModel W ×_S projModel W`, followed by the addition
-morphism of `W`. -/
+/-- *The addition morphism commutes with changes of variables.* Let {lean}`W` be an elliptic
+Weierstrass curve over {lean}`R` and {lean}`C` a change of variables, and write
+$`S = \operatorname{Spec} R`. The Bosma–Lenstra addition morphism of $`C \cdot W`, followed by the
+isomorphism {lean}`projModel (C • W) ≅ projModel W` induced by {lean}`C`, is the isomorphism on both
+factors
+$`\operatorname{projModel}(C \cdot W) \times_S \operatorname{projModel}(C \cdot W) \longrightarrow \operatorname{projModel}(W) \times_S \operatorname{projModel}(W)`,
+followed by the addition morphism of {lean}`W`. -/
 @[reassoc (attr := simp)]
 theorem additionMorphism_projModelVariableChangeIso_hom [W.IsElliptic] :
     (C • W).additionMorphism ≫ (W.projModelVariableChangeIso C).hom =

@@ -8,49 +8,54 @@ module
 public import TauCeti.LinearAlgebra.Projectivization.BaseChange
 public import Mathlib.Tactic.FinCases
 public import Mathlib.Tactic.LinearCombination
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# Raw projective pairs for Montgomery `x`-only arithmetic
+# Raw projective pairs for Montgomery {forward (full := TauCeti.Montgomery.Pair.x)}`x`-only
+arithmetic
 
-Montgomery's `x`-only arithmetic on an elliptic curve works with *raw pairs* `(X, Z)` of ring
-elements, standing for the projective `x`-coordinate `X / Z`, with `(1, 0)` standing for
-infinity. Over a ring, and in particular over `ZMod n` for a composite `n`, such a pair need not
-determine a point of the projective line: the doubling and differential-addition formulas may
-output `(0, 0)`, and reducing a pair modulo a prime divisor of `n` may produce `(0, 0)` as well.
-So pairs are kept as plain data, `TauCeti.Montgomery.Pair R`, and compared through the
-**cross difference** `X₁ Z₂ - X₂ Z₁`.
+Montgomery's {forward (full := TauCeti.Montgomery.Pair.x)}`x`-only arithmetic on an elliptic curve
+works with _raw pairs_ $`(X, Z)` of ring elements, standing for the projective
+{forward (full := TauCeti.Montgomery.Pair.x)}`x`-coordinate $`X / Z`, with $`(1, 0)` standing for
+infinity. Over a ring, and in particular over {forward_lean}`ZMod n` for a composite $`n`, such a
+pair need not determine a point of the projective line: the doubling and differential-addition
+formulas may output $`(0, 0)`, and reducing a pair modulo a prime divisor of $`n` may produce
+$`(0, 0)` as well. So pairs are kept as plain data, {forward_lean}`TauCeti.Montgomery.Pair R`, and
+compared through the *cross difference* $`X_1 Z_2 - X_2 Z_1`.
 
 Over a field, two nonzero pairs have vanishing cross difference exactly when one is a scalar
 multiple of the other, that is, exactly when they define the same point of the projective line
-`ℙ K (Fin 2 → K)`. The relation "the cross difference vanishes" is transitive through a nonzero
-middle pair but not through `(0, 0)`, which has vanishing cross difference with every pair; this
-is why `(0, 0)` never denotes a point.
+$`\mathbb{P}\, K\, (\operatorname{Fin}(2) \to K)`. The relation "the cross difference vanishes" is
+transitive through a nonzero middle pair but not through $`(0, 0)`, which has vanishing cross
+difference with every pair; this is why $`(0, 0)` never denotes a point.
 
 ## Main definitions
 
-* `TauCeti.Montgomery.Pair R`: a raw pair `(X, Z)` of elements of `R`.
-* `TauCeti.Montgomery.Pair.map`: apply a ring homomorphism to both fields.
-* `TauCeti.Montgomery.Pair.cross`: the cross difference `X₁ Z₂ - X₂ Z₁` of two pairs.
-* `TauCeti.Montgomery.Pair.toProj`: the point of `ℙ K (Fin 2 → K)` defined by a nonzero pair
-  over a field.
+* {forward_lean}`TauCeti.Montgomery.Pair R`: a raw pair $`(X, Z)` of elements of $`R`.
+* {forward}`TauCeti.Montgomery.Pair.map`: apply a ring homomorphism to both fields.
+* {forward}`TauCeti.Montgomery.Pair.cross`: the cross difference $`X_1 Z_2 - X_2 Z_1` of two pairs.
+* {forward}`TauCeti.Montgomery.Pair.toProj`: the point of
+  $`\mathbb{P}\, K\, (\operatorname{Fin}(2) \to K)` defined by a nonzero pair over a field.
 
 ## Main results
 
-* `TauCeti.Montgomery.Pair.cross_eq_zero_trans`: over a domain, vanishing of the cross difference
-  is transitive through a nonzero middle pair.
-* `TauCeti.Montgomery.Pair.x_eq_zero_iff_of_cross_eq_zero`,
-  `TauCeti.Montgomery.Pair.z_eq_zero_iff_of_cross_eq_zero`, and
-  `TauCeti.Montgomery.Pair.cross_eq_zero_congr`: over a domain, nonzero pairs with vanishing cross
-  difference have simultaneously vanishing fields and induce the same vanishing-cross-difference
-  relation.
-* `TauCeti.Montgomery.Pair.cross_eq_zero_iff_exists_smul`: over a field, two nonzero pairs have
-  vanishing cross difference exactly when one is a scalar multiple of the other.
-* `TauCeti.Montgomery.Pair.toProj_eq_toProj_iff`: two nonzero pairs define the same point of the
-  projective line exactly when their cross difference vanishes.
+* {forward}`TauCeti.Montgomery.Pair.cross_eq_zero_trans`: over a domain, vanishing of the cross
+  difference is transitive through a nonzero middle pair.
+* {forward}`TauCeti.Montgomery.Pair.x_eq_zero_iff_of_cross_eq_zero`,
+  {forward}`TauCeti.Montgomery.Pair.z_eq_zero_iff_of_cross_eq_zero`, and
+  {forward}`TauCeti.Montgomery.Pair.cross_eq_zero_congr`: over a domain, nonzero pairs with
+  vanishing cross difference have simultaneously vanishing fields and induce the same
+  vanishing-cross-difference relation.
+* {forward}`TauCeti.Montgomery.Pair.cross_eq_zero_iff_exists_smul`: over a field, two nonzero pairs
+  have vanishing cross difference exactly when one is a scalar multiple of the other.
+* {forward}`TauCeti.Montgomery.Pair.toProj_eq_toProj_iff`: two nonzero pairs define the same point
+  of the projective line exactly when their cross difference vanishes.
 
 ## References
 
-* P. L. Montgomery, *Speeding the Pollard and elliptic curve methods of factorization*,
+* P. L. Montgomery, _Speeding the Pollard and elliptic curve methods of factorization_,
   Math. Comp. 48 (1987), 243–264, §10.3.1.
 -/
 
@@ -60,14 +65,14 @@ namespace TauCeti.Montgomery
 
 open scoped LinearAlgebra.Projectivization
 
-/-- A **raw pair** `(X, Z)` of elements of `R`, standing for the projective `x`-coordinate
-`X / Z`; the pair `(1, 0)` stands for infinity. A pair denotes a point of the projective line
-only when it is nonzero. -/
+/-- A *raw pair* $`(X, Z)` of elements of {lean}`R`, standing for the projective
+{forward (full := TauCeti.Montgomery.Pair.x)}`x`-coordinate $`X / Z`; the pair $`(1, 0)` stands for
+infinity. A pair denotes a point of the projective line only when it is nonzero. -/
 @[ext]
 structure Pair (R : Type*) where
-  /-- The first field `X` of a raw pair `(X, Z)`. -/
+  /-- The first field $`X` of a raw pair $`(X, Z)`. -/
   x : R
-  /-- The second field `Z` of a raw pair `(X, Z)`. -/
+  /-- The second field $`Z` of a raw pair $`(X, Z)`. -/
   z : R
 
 namespace Pair
@@ -76,8 +81,8 @@ section Vec
 
 variable {R : Type*}
 
-/-- The coordinate vector `![X, Z]` of a pair `(X, Z)`, the form in which Mathlib's
-`Projectivization` takes it. -/
+/-- The coordinate vector {forward_lean}`![X, Z]` of a pair $`(X, Z)`, the form in which Mathlib's
+{name}`Projectivization` takes it. -/
 def vec (p : Pair R) : Fin 2 → R := ![p.x, p.z]
 
 @[simp] theorem vec_apply_zero (p : Pair R) : p.vec 0 = p.x := (rfl)
@@ -168,8 +173,9 @@ theorem map_zero (f : R →+* S) : (0 : Pair R).map f = 0 := by
 theorem map_smul (f : R →+* S) (c : R) (p : Pair R) : (c • p).map f = f c • p.map f := by
   ext <;> simp
 
-/-- The **cross difference** `X₁ Z₂ - X₂ Z₁` of two pairs `(X₁, Z₁)` and `(X₂, Z₂)`. Two nonzero
-pairs over a field represent the same point of the projective line exactly when it vanishes. -/
+/-- The *cross difference* $`X_1 Z_2 - X_2 Z_1` of two pairs $`(X_1, Z_1)` and $`(X_2, Z_2)`. Two
+nonzero pairs over a field represent the same point of the projective line exactly when it vanishes.
+-/
 def cross (p q : Pair R) : R := p.x * q.z - q.x * p.z
 
 theorem cross_def (p q : Pair R) : p.cross q = p.x * q.z - q.x * p.z := (rfl)
@@ -224,10 +230,10 @@ section Domain
 
 variable {R : Type*} [CommRing R] [NoZeroDivisors R]
 
-/-- **Transitivity through a nonzero pair.** Over a domain, if the cross differences of `p` with
-`q` and of `q` with `r` vanish and `q` is nonzero, then so does the cross difference of `p` with
-`r`. The hypothesis `q ≠ 0` cannot be dropped, since `0` has vanishing cross difference with
-every pair. -/
+/-- *Transitivity through a nonzero pair.* Over a domain, if the cross differences of {lean}`p` with
+{lean}`q` and of {lean}`q` with {lean}`r` vanish and {lean}`q` is nonzero, then so does the cross
+difference of {lean}`p` with {lean}`r`. The hypothesis $`q \ne 0` cannot be dropped, since $`0` has
+vanishing cross difference with every pair. -/
 theorem cross_eq_zero_trans {p q r : Pair R} (hq : q ≠ 0) (hpq : p.cross q = 0)
     (hqr : q.cross r = 0) : p.cross r = 0 := by
   rw [cross_def, sub_eq_zero] at hpq hqr ⊢
@@ -244,7 +250,7 @@ protected theorem smul_eq_zero {c : R} {p : Pair R} : c • p = 0 ↔ c = 0 ∨ 
   tauto
 
 /-- Over a domain, two nonzero pairs with vanishing cross difference have vanishing first fields
-simultaneously. Both nonvanishing hypotheses are needed, since `(0, 0)` has vanishing cross
+simultaneously. Both nonvanishing hypotheses are needed, since $`(0, 0)` has vanishing cross
 difference with every pair. -/
 theorem x_eq_zero_iff_of_cross_eq_zero {p q : Pair R} (hp : p ≠ 0) (hq : q ≠ 0)
     (h : p.cross q = 0) : p.x = 0 ↔ q.x = 0 := by
@@ -255,7 +261,7 @@ theorem x_eq_zero_iff_of_cross_eq_zero {p q : Pair R} (hp : p ≠ 0) (hq : q ≠
   · simpa [hqx, hq.resolve_left (not_not_intro hqx)] using h
 
 /-- Over a domain, two nonzero pairs with vanishing cross difference have vanishing second fields
-simultaneously. Both nonvanishing hypotheses are needed, since `(0, 0)` has vanishing cross
+simultaneously. Both nonvanishing hypotheses are needed, since $`(0, 0)` has vanishing cross
 difference with every pair. -/
 theorem z_eq_zero_iff_of_cross_eq_zero {p q : Pair R} (hp : p ≠ 0) (hq : q ≠ 0)
     (h : p.cross q = 0) : p.z = 0 ↔ q.z = 0 := by
@@ -279,8 +285,9 @@ section Field
 
 variable {K : Type*} [Field K]
 
-/-- Over a field, a pair `p` has vanishing cross difference with a nonzero pair `q` exactly when
-`p` is a scalar multiple of `q`. The scalar is then nonzero exactly when `p ≠ 0`. -/
+/-- Over a field, a pair {lean}`p` has vanishing cross difference with a nonzero pair {lean}`q`
+exactly when {lean}`p` is a scalar multiple of {lean}`q`. The scalar is then nonzero exactly when
+$`p \ne 0`. -/
 theorem cross_eq_zero_iff_exists_smul {p q : Pair K} (hq : q ≠ 0) :
     p.cross q = 0 ↔ ∃ c : K, c • q = p := by
   refine ⟨fun h ↦ ?_, fun ⟨c, hc⟩ ↦ by simp [← hc]⟩
@@ -293,7 +300,8 @@ theorem cross_eq_zero_iff_exists_smul {p q : Pair K} (hq : q ≠ 0) :
     rw [smul_x, div_mul_eq_mul_div, div_eq_iff hz]
     linear_combination -h
 
-/-- The point of the projective line `ℙ K (Fin 2 → K)` defined by a nonzero pair over a field. -/
+/-- The point of the projective line {lean}`ℙ K (Fin 2 → K)` defined by a nonzero pair over a field.
+-/
 def toProj (p : Pair K) (hp : p ≠ 0) : ℙ K (Fin 2 → K) :=
   .mk K p.vec (vec_eq_zero_iff.not.mpr hp)
 
@@ -307,8 +315,8 @@ theorem mapProjective_toProj {L : Type*} [Field L] (p : Pair K) (hp : p ≠ 0) (
       (p.map f).toProj ((p.map_eq_zero_iff f.injective).not.mpr hp) := by
   simp [toProj_def]
 
-/-- **Two nonzero pairs define the same point of the projective line exactly when their cross
-difference vanishes.** -/
+/-- *Two nonzero pairs define the same point of the projective line exactly when their cross
+difference vanishes.* -/
 theorem toProj_eq_toProj_iff {p q : Pair K} (hp : p ≠ 0) (hq : q ≠ 0) :
     p.toProj hp = q.toProj hq ↔ p.cross q = 0 := by
   rw [toProj_def, toProj_def, Projectivization.mk_eq_mk_iff', cross_eq_zero_iff_exists_smul hq]

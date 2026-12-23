@@ -26,73 +26,89 @@ import Mathlib.Topology.Order.IntermediateValue
 -- Proof-only: translation by a point of order two, and `-W_X` there from the roots of `Ψ₂Sq`.
 import TauCeti.AlgebraicGeometry.EllipticCurve.Affine.Point.TwoTorsion
 import TauCeti.AlgebraicGeometry.EllipticCurve.DivisionPolynomial.Discriminant
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The real period under an isogeny
 
-Let `φ : W₁ → W₂` be an isogeny of elliptic curves over `ℝ`, with `x ∘ φ = r(x)` for
-`r = N / D = φ.xRatFunc`, pulling the invariant differential back as `φ^*ω₂ = c ω₁`. Over `ℝ` every
-isogeny is separable, so `c ≠ 0`. This file shows that `|c|` times the real period integral of
-`W₁` is the integral of `dx' / √Ψ₂Sq₂(x')` over `Ψ₂Sq₂(x') > 0`, weighted by the number of `x` with
-`Ψ₂Sq₁(x) > 0` and `r(x) = x'`; when almost every such fibre has `n` elements,
-`|c| Ω(W₁) = n Ω(W₂)`.
+Let $`\varphi : W_1 \to W_2` be an isogeny of elliptic curves over $`\mathbb{R}`, with
+$`x \circ \varphi = r(x)` for $`r = N / D` = {name}`TauCeti.Isogeny.xRatFunc` of $`\varphi`, pulling
+the invariant differential back as $`\varphi^*\omega_2 = c\,\omega_1`. Over $`\mathbb{R}` every
+isogeny is separable, so $`c \ne 0`. This file shows that $`|c|` times the real period integral of
+$`W_1` is the integral of $`dx' / \sqrt{\Psi_2\mathrm{Sq}_2(x')}` over
+$`\Psi_2\mathrm{Sq}_2(x') > 0`, weighted by the number of $`x` with $`\Psi_2\mathrm{Sq}_1(x) > 0`
+and $`r(x) = x'`; when almost every such fibre has $`n` elements,
+$`|c| \Omega(W_1) = n \Omega(W_2)`.
 
 This is the substitution theorem
-`WeierstrassCurve.ofReal_abs_mul_realPeriodLIntegral_eq_setLIntegral_encard` applied to the
-substitution `x' = r(x)`. Its two hypotheses, `r' = c s` and `Ψ₂Sq₂(r) = s² Ψ₂Sq₁`, hold off the
-finitely many zeros of `D` and of the Wronskian `w = D N' - D' N`, with `s = w / (c D²)`: the first
-is the quotient rule, the second is `TauCeti.Isogeny.eval_wronskian_xRatFunc_sq_mul_eval_Ψ₂Sq`.
+{name}`WeierstrassCurve.ofReal_abs_mul_realPeriodLIntegral_eq_setLIntegral_encard` applied to the
+substitution $`x' = r(x)`. Its two hypotheses, $`r' = c\,s` and
+$`\Psi_2\mathrm{Sq}_2(r) = s^2 \Psi_2\mathrm{Sq}_1`, hold off the finitely many zeros of $`D` and of
+the Wronskian $`w = D N' - D' N`, with $`s = w / (c D^2)`: the first is the quotient rule, the
+second is {name}`TauCeti.Isogeny.eval_wronskian_xRatFunc_sq_mul_eval_Ψ₂Sq`.
 
-The fibres are counted by the kernel of `φ` on real points. Let `P` be a real point of `W₂` not of
-order two, with abscissa `x'`. The `x` with `Ψ₂Sq₁(x) > 0`, off the poles, and `r(x) = x'` are the
-abscissas of the real points over `P`: such an `x` carries two real points `±Q`, and `φ` sends one
-of them to `P`, because `φ(Q)` has abscissa `x'` and `φ(-Q) = -φ(Q)`. Two points over `P` never
-share an abscissa, as `-P ≠ P`. So the fibre has `#ker φ(ℝ)` elements when `P` is in the image
-`φ(W₁(ℝ))`, and is empty otherwise. Hence `|c|` times the real period integral of `W₁` is
-`#ker φ(ℝ)` times the integral of `dx' / √Ψ₂Sq₂(x')` over the abscissas of the image, and
-`|c| Ω(W₁) = #ker φ(ℝ) · Ω(W₂)` when `φ` is onto on real points.
+The fibres are counted by the kernel of $`\varphi` on real points. Let $`P` be a real point of
+$`W_2` not of order two, with abscissa $`x'`. The $`x` with $`\Psi_2\mathrm{Sq}_1(x) > 0`, off the
+poles, and $`r(x) = x'` are the abscissas of the real points over $`P`: such an $`x` carries two
+real points $`\pm Q`, and $`\varphi` sends one of them to $`P`, because $`\varphi(Q)` has abscissa
+$`x'` and $`\varphi(-Q) = -\varphi(Q)`. Two points over $`P` never share an abscissa, as
+$`-P \ne P`. So the fibre has $`\#\ker \varphi(\mathbb{R})` elements when $`P` is in the image
+$`\varphi(W_1(\mathbb{R}))`, and is empty otherwise. Hence $`|c|` times the real period integral of
+$`W_1` is $`\#\ker \varphi(\mathbb{R})` times the integral of
+$`dx' / \sqrt{\Psi_2\mathrm{Sq}_2(x')}` over the abscissas of the image, and
+$`|c|\,\Omega(W_1) = \#\ker \varphi(\mathbb{R}) \cdot \Omega(W_2)` when $`\varphi` is onto on real
+points.
 
-In general `|c| Ω(W₁) · [W₂(ℝ) : φ(W₁(ℝ))] = #ker φ(ℝ) · Ω(W₂)`, and the proof shows that the
-index is `1` or `2`. Let `e` be the largest real root of `Ψ₂Sq₂`. Every `x' ≥ e` is `r(x)` for
-some `x` off the poles with `Ψ₂Sq₁(x) ≥ 0`, by the intermediate value theorem. Beyond the larger
-`p` of the largest root of `Ψ₂Sq₁` and the largest pole, `r` is continuous and tends to `∞`, as
-`deg N > deg D`. Some `x₀ ≥ p` off the poles has `Ψ₂Sq₂(r(x₀)) = 0`, so `r(x₀) ≤ e`. If `p` is
-not a pole, it is a root of `Ψ₂Sq₁`, and `x₀ = p` works. If `p` is a pole, `r` tends to `∞` at
-`p` as well, so it attains a minimum at some `x₀` in `(p, ∞)`, where `r' = 0`; there `w = 0`, so
-again `Ψ₂Sq₂(r(x₀)) = 0`. So the image contains every real point over `[e, ∞)`. If `e` is the
-only real root, there are no other real points. Otherwise `Ψ₂Sq₂ = 4 (x - e₁)(x - e₂)(x - e)`
-with `e₁ < e₂ < e`, and the remaining real points lie over `[e₁, e₂]`. Translation by the point
-`T` of order two over `e₁` carries them over `[e, ∞)`, since
-`(x(P + T) - e₁)(x(P) - e₁) = (e₁ - e₂)(e₁ - e)`. So `φ` is onto if `T` is in the image.
-Otherwise the image has index two and its affine points lie exactly over `[e, ∞)`. Those with
-`Ψ₂Sq₂ > 0` lie over `(e, ∞)`, which carries half of the period
-(`WeierstrassCurve.realPeriodLIntegral_eq_two_mul_setLIntegral_Ioi`).
+In general
+$`|c|\,\Omega(W_1) \cdot [W_2(\mathbb{R}) : \varphi(W_1(\mathbb{R}))] = \#\ker \varphi(\mathbb{R}) \cdot \Omega(W_2)`,
+and the proof shows that the index is $`1` or $`2`. Let $`e` be the largest real root of
+$`\Psi_2\mathrm{Sq}_2`. Every $`x' \ge e` is $`r(x)` for some $`x` off the poles with
+$`\Psi_2\mathrm{Sq}_1(x) \ge 0`, by the intermediate value theorem. Beyond the larger $`p` of the
+largest root of $`\Psi_2\mathrm{Sq}_1` and the largest pole, $`r` is continuous and tends to
+$`\infty`, as $`\deg N > \deg D`. Some $`x_0 \ge p` off the poles has
+$`\Psi_2\mathrm{Sq}_2(r(x_0)) = 0`, so $`r(x_0) \le e`. If $`p` is not a pole, it is a root of
+$`\Psi_2\mathrm{Sq}_1`, and $`x_0 = p` works. If $`p` is a pole, $`r` tends to $`\infty` at $`p` as
+well, so it attains a minimum at some $`x_0` in $`(p, \infty)`, where $`r' = 0`; there $`w = 0`, so
+again $`\Psi_2\mathrm{Sq}_2(r(x_0)) = 0`. So the image contains every real point over
+$`[e, \infty)`. If $`e` is the only real root, there are no other real points. Otherwise
+$`\Psi_2\mathrm{Sq}_2 = 4 (x - e_1)(x - e_2)(x - e)` with $`e_1 < e_2 < e`, and the remaining real
+points lie over $`[e_1, e_2]`. Translation by the point $`T` of order two over $`e_1` carries them
+over $`[e, \infty)`, since $`(x(P + T) - e_1)(x(P) - e_1) = (e_1 - e_2)(e_1 - e)`. So $`\varphi` is
+onto if $`T` is in the image. Otherwise the image has index two and its affine points lie exactly
+over $`[e, \infty)`. Those with $`\Psi_2\mathrm{Sq}_2 > 0` lie over $`(e, \infty)`, which carries
+half of the period ({name}`WeierstrassCurve.realPeriodLIntegral_eq_two_mul_setLIntegral_Ioi`).
 
 ## Main results
 
-* `TauCeti.Isogeny.ofReal_abs_mul_realPeriodLIntegral_eq_setLIntegral_encard`: the fibre-counted
-  transformation formula for the real period integral under an isogeny.
-* `TauCeti.Isogeny.abs_mul_realPeriod_eq_of_ae_encard_eq`: `|c| Ω(W₁) = n Ω(W₂)` when almost every
-  fibre has `n` elements.
-* `TauCeti.Isogeny.xCoord_image_preimage_pointMap` and
-  `TauCeti.Isogeny.injOn_xCoord_preimage_pointMap`: over a real point `P` not of order two, the
-  abscissa is a bijection from the real points over `P` onto the fibre of `r` over `x(P)`.
-* `TauCeti.Isogeny.encard_setOf_eval_div_eq_xCoord_of_mem_range` and
-  `TauCeti.Isogeny.setOf_eval_div_eq_xCoord_eq_empty_of_notMem_range`: that fibre has
-  `#ker φ(ℝ)` elements over the image of `φ`, and is empty off it.
-* `TauCeti.Isogeny.ofReal_abs_mul_realPeriodLIntegral_eq_card_ker_mul_setLIntegral`: `|c|` times
-  the real period integral of `W₁` is `#ker φ(ℝ)` times the integral over the abscissas of the
-  image.
-* `TauCeti.Isogeny.abs_mul_realPeriod_eq_card_ker_mul_of_surjective`:
-  `|c| Ω(W₁) = #ker φ(ℝ) · Ω(W₂)` when `φ` is onto on real points.
-* `TauCeti.Isogeny.mem_range_pointMapHom_of_le_xCoord`: the image of `φ` contains every real point
-  of `W₂` over `[e, ∞)`, for `e` the largest real root of `Ψ₂Sq₂`.
-* `TauCeti.Isogeny.abs_mul_realPeriod_mul_index_eq_card_ker_mul`: **the real period under an
-  isogeny**, `|c| Ω(W₁) · [W₂(ℝ) : φ(W₁(ℝ))] = #ker φ(ℝ) · Ω(W₂)`.
+* {forward}`TauCeti.Isogeny.ofReal_abs_mul_realPeriodLIntegral_eq_setLIntegral_encard`: the
+  fibre-counted transformation formula for the real period integral under an isogeny.
+* {forward}`TauCeti.Isogeny.abs_mul_realPeriod_eq_of_ae_encard_eq`:
+  $`|c| \Omega(W_1) = n \Omega(W_2)` when almost every fibre has $`n` elements.
+* {forward}`TauCeti.Isogeny.xCoord_image_preimage_pointMap` and
+  {forward}`TauCeti.Isogeny.injOn_xCoord_preimage_pointMap`: over a real point $`P` not of order
+  two, the abscissa is a bijection from the real points over $`P` onto the fibre of $`r` over
+  $`x(P)`.
+* {forward}`TauCeti.Isogeny.encard_setOf_eval_div_eq_xCoord_of_mem_range` and
+  {forward}`TauCeti.Isogeny.setOf_eval_div_eq_xCoord_eq_empty_of_notMem_range`: that fibre has
+  $`\#\ker \varphi(\mathbb{R})` elements over the image of $`\varphi`, and is empty off it.
+* {forward}`TauCeti.Isogeny.ofReal_abs_mul_realPeriodLIntegral_eq_card_ker_mul_setLIntegral`: $`|c|`
+  times the real period integral of $`W_1` is $`\#\ker \varphi(\mathbb{R})` times the integral over
+  the abscissas of the image.
+* {forward}`TauCeti.Isogeny.abs_mul_realPeriod_eq_card_ker_mul_of_surjective`:
+  $`|c|\,\Omega(W_1) = \#\ker \varphi(\mathbb{R}) \cdot \Omega(W_2)` when $`\varphi` is onto on real
+  points.
+* {forward}`TauCeti.Isogeny.mem_range_pointMapHom_of_le_xCoord`: the image of $`\varphi` contains
+  every real point of $`W_2` over $`[e, \infty)`, for $`e` the largest real root of
+  $`\Psi_2\mathrm{Sq}_2`.
+* {forward}`TauCeti.Isogeny.abs_mul_realPeriod_mul_index_eq_card_ker_mul`: *the real period under an
+  isogeny*,
+  $`|c|\,\Omega(W_1) \cdot [W_2(\mathbb{R}) : \varphi(W_1(\mathbb{R}))] = \#\ker \varphi(\mathbb{R}) \cdot \Omega(W_2)`.
 
 ## References
 
-* [J. Silverman, *The Arithmetic of Elliptic Curves*][silverman2009], III.4 and III.5.
+* {cite "silverman2009"}[J. Silverman, _The Arithmetic of Elliptic Curves_], III.4 and III.5.
 -/
 
 public section
@@ -104,7 +120,7 @@ namespace TauCeti.Isogeny
 
 variable {W₁ W₂ : WeierstrassCurve.Affine ℝ} [W₁.IsElliptic] [W₂.IsElliptic]
 
-/-- The exceptional set where the substitution theorem's hypotheses may fail: the zeros of `D` and
+/-- The exceptional set where the substitution theorem's hypotheses may fail: the zeros of $`D` and
 of the Wronskian, finitely many since both are nonzero polynomials. -/
 private theorem countable_exceptional (φ : Isogeny W₁ W₂) {c : ℝ}
     (hc : φ.pullbackDifferential (invariantDifferential W₂) = c • invariantDifferential W₁) :
@@ -114,11 +130,11 @@ private theorem countable_exceptional (φ : Isogeny W₁ W₂) {c : ℝ}
     (wronskian_xRatFunc_ne_zero hc
       (ne_zero_of_pullbackDifferential_eq_smul φ hc)))).countable
 
-/-- The odd part `s = w / (c D²)` of `φ`, as a function on `ℝ`. -/
+/-- The odd part $`s = w / (c D^2)` of {lean}`φ`, as a function on $`\mathbb{R}`. -/
 private noncomputable def oddPart (φ : Isogeny W₁ W₂) (c x : ℝ) : ℝ :=
   (wronskian φ.xRatFunc.denom φ.xRatFunc.num).eval x / (c * φ.xRatFunc.denom.eval x ^ 2)
 
-/-- The hypotheses of the substitution theorem, off the zeros of `D` and of the Wronskian. -/
+/-- The hypotheses of the substitution theorem, off the zeros of $`D` and of the Wronskian. -/
 private theorem substitution_hypotheses (φ : Isogeny W₁ W₂) {c : ℝ}
     (hc : φ.pullbackDifferential (invariantDifferential W₂) = c • invariantDifferential W₁)
     {x : ℝ} (hD : φ.xRatFunc.denom.eval x ≠ 0)
@@ -136,10 +152,12 @@ private theorem substitution_hypotheses (φ : Isogeny W₁ W₂) {c : ℝ}
       eval_wronskian_xRatFunc_sq_mul_eval_Ψ₂Sq hc x]
     field_simp
 
-/-- **The real period integral under an isogeny, counting fibres.** Let `φ : W₁ → W₂` be an
-isogeny over `ℝ` with `φ^*ω₂ = c ω₁` and `x ∘ φ = r(x)`, where `r = N / D = φ.xRatFunc`. Then
-`|c|` times the real period integral of `W₁` is the integral over `Ψ₂Sq₂(x') > 0` of
-`dx' / √Ψ₂Sq₂(x')`, weighted by the number of `x` with `Ψ₂Sq₁(x) > 0` and `N(x) / D(x) = x'`. -/
+/-- *The real period integral under an isogeny, counting fibres.* Let $`\varphi : W_1 \to W_2` be an
+isogeny over $`\mathbb{R}` with $`\varphi^*\omega_2 = c\,\omega_1` and $`x \circ \varphi = r(x)`,
+where $`r = N / D` = {name}`TauCeti.Isogeny.xRatFunc` of $`\varphi`. Then $`|c|` times the real
+period integral of {lean}`W₁` is the integral over $`\Psi_2\mathrm{Sq}_2(x') > 0` of
+$`dx' / \sqrt{\Psi_2\mathrm{Sq}_2(x')}`, weighted by the number of $`x` with
+$`\Psi_2\mathrm{Sq}_1(x) > 0` and $`N(x) / D(x) = x'`. -/
 theorem ofReal_abs_mul_realPeriodLIntegral_eq_setLIntegral_encard (φ : Isogeny W₁ W₂) {c : ℝ}
     (hc : φ.pullbackDifferential (invariantDifferential W₂) = c • invariantDifferential W₁) :
     ENNReal.ofReal |c| * W₁.realPeriodLIntegral =
@@ -155,10 +173,11 @@ theorem ofReal_abs_mul_realPeriodLIntegral_eq_setLIntegral_encard (φ : Isogeny 
     have := substitution_hypotheses φ hc hx.1 hx.2
     tauto
 
-/-- **The real period under an isogeny with constant fibre count.** Let `φ : W₁ → W₂` be an
-isogeny over `ℝ` with `φ^*ω₂ = c ω₁` and `x ∘ φ = r(x)`, where `r = N / D = φ.xRatFunc`. If
-almost every `x'` with `Ψ₂Sq₂(x') > 0` is `N(x) / D(x)` for exactly `n` values `x` with
-`Ψ₂Sq₁(x) > 0`, then `|c| Ω(W₁) = n Ω(W₂)`. -/
+/-- *The real period under an isogeny with constant fibre count.* Let $`\varphi : W_1 \to W_2` be an
+isogeny over $`\mathbb{R}` with $`\varphi^*\omega_2 = c\,\omega_1` and $`x \circ \varphi = r(x)`,
+where $`r = N / D` = {name}`TauCeti.Isogeny.xRatFunc` of $`\varphi`. If almost every $`x'` with
+$`\Psi_2\mathrm{Sq}_2(x') > 0` is $`N(x) / D(x)` for exactly {lean}`n` values $`x` with
+$`\Psi_2\mathrm{Sq}_1(x) > 0`, then $`|c| \Omega(W_1) = n \Omega(W_2)`. -/
 theorem abs_mul_realPeriod_eq_of_ae_encard_eq (φ : Isogeny W₁ W₂) {c : ℝ}
     (hc : φ.pullbackDifferential (invariantDifferential W₂) = c • invariantDifferential W₁)
     {n : ℕ} (hn : ∀ᵐ y, 0 < W₂.Ψ₂Sq.eval y → ({x | 0 < W₁.Ψ₂Sq.eval x} ∩
@@ -173,8 +192,8 @@ theorem abs_mul_realPeriod_eq_of_ae_encard_eq (φ : Isogeny W₁ W₂) {c : ℝ}
 
 section Fibres
 
-/-- The abscissa of a real point over `P`, for `P` not of order two, lies in the fibre of
-`N / D` over `x(P)`, off the poles of `N / D`. -/
+/-- The abscissa of a real point over {lean}`P`, for {lean}`P` not of order two, lies in the fibre
+of $`N / D` over $`x(P)`, off the poles of $`N / D`. -/
 private theorem mem_fibre_of_pointMap_eq (φ : Isogeny W₁ W₂) {P : W₂.Point} (hP : -P ≠ P)
     {Q : W₁.Point} (hQ : (Hom.ofIsogeny φ).pointMap Q = P) :
     0 < W₁.Ψ₂Sq.eval Q.xCoord ∧ φ.xRatFunc.denom.eval Q.xCoord ≠ 0 ∧
@@ -189,8 +208,10 @@ private theorem mem_fibre_of_pointMap_eq (φ : Isogeny W₁ W₂) {P : W₂.Poin
   rw [Point.xCoord_some] at hpos ⊢
   exact ⟨hpos, hD, by rw [← hQ, xCoord_pointMap_ofIsogeny_some h hD]⟩
 
-/-- Conversely, an `x` in the fibre of `N / D` over `x(P)`, with `Ψ₂Sq₁(x) > 0` and off the
-poles, is the abscissa of a real point over `P`: of one of the two real points over `x`. -/
+/-- Conversely, an {lean}`x` in the fibre of $`N / D` over $`x(P)`, with
+$`\Psi_2\mathrm{Sq}_1(x) > 0` and off the poles, is the abscissa of a real point over {lean}`P`: of
+one of the two real points over {lean}`x`.
+-/
 private theorem exists_pointMap_eq_of_mem_fibre (φ : Isogeny W₁ W₂) {P : W₂.Point} (hP : P ≠ 0)
     {x : ℝ} (hx : 0 < W₁.Ψ₂Sq.eval x) (hD : φ.xRatFunc.denom.eval x ≠ 0)
     (hr : φ.xRatFunc.num.eval x / φ.xRatFunc.denom.eval x = P.xCoord) :
@@ -205,9 +226,10 @@ private theorem exists_pointMap_eq_of_mem_fibre (φ : Isogeny W₁ W₂) {P : W�
   · exact ⟨-.some x y h, (Point.xCoord_neg _).trans (Point.xCoord_some h),
       by rw [Hom.pointMap_neg, he, neg_neg]⟩
 
-/-- **The abscissas of the real points over `P`.** For a real point `P` of `W₂` not of order two,
-the abscissas of the real points of `W₁` that `φ` sends to `P` are exactly the `x` with
-`Ψ₂Sq₁(x) > 0`, `D(x) ≠ 0` and `N(x) / D(x) = x(P)`, where `N / D = φ.xRatFunc`. -/
+/-- *The abscissas of the real points over {lean}`P`.* For a real point {lean}`P` of {lean}`W₂` not
+of order two, the abscissas of the real points of {lean}`W₁` that {lean}`φ` sends to {lean}`P` are
+exactly the $`x` with $`\Psi_2\mathrm{Sq}_1(x) > 0`, $`D(x) \ne 0` and $`N(x) / D(x) = x(P)`, where
+$`N / D` = {lean}`φ.xRatFunc`. -/
 theorem xCoord_image_preimage_pointMap (φ : Isogeny W₁ W₂) {P : W₂.Point} (hP : -P ≠ P) :
     Point.xCoord '' ((Hom.ofIsogeny φ).pointMap ⁻¹' {P}) =
       {x | 0 < W₁.Ψ₂Sq.eval x ∧ φ.xRatFunc.denom.eval x ≠ 0 ∧
@@ -221,8 +243,9 @@ theorem xCoord_image_preimage_pointMap (φ : Isogeny W₁ W₂) {P : W₂.Point}
       (Point.neg_ne_self_iff_ne_zero_and_pos_eval_Ψ₂Sq.mp hP).1 hx hD hr
     exact ⟨Q, hQ, rfl⟩
 
-/-- **Distinct real points over `P` have distinct abscissas**, for `P` not of order two: two
-points with the same abscissa are equal or opposite, and opposite points lie over `P` and `-P`. -/
+/-- *Distinct real points over {lean}`P` have distinct abscissas*, for {lean}`P` not of order two:
+two points with the same abscissa are equal or opposite, and opposite points lie over {lean}`P` and
+$`-P`. -/
 theorem injOn_xCoord_preimage_pointMap (φ : Isogeny W₁ W₂) {P : W₂.Point} (hP : -P ≠ P) :
     InjOn Point.xCoord ((Hom.ofIsogeny φ).pointMap ⁻¹' {P}) := by
   intro Q₁ hQ₁ Q₂ hQ₂ hx
@@ -234,9 +257,10 @@ theorem injOn_xCoord_preimage_pointMap (φ : Isogeny W₁ W₂) {P : W₂.Point}
     fun he ↦ hP ?_
   rw [← hQ₂, ← Hom.pointMap_neg, ← he, hQ₁, hQ₂]
 
-/-- **Over the image of `φ`, the fibre of `x ↦ N(x) / D(x)` is counted by the kernel.** For a real
-point `P = φ(Q)` of `W₂` not of order two, there are exactly `#ker φ(ℝ)` values `x` with
-`Ψ₂Sq₁(x) > 0`, `D(x) ≠ 0` and `N(x) / D(x) = x(P)`, where `N / D = φ.xRatFunc`. -/
+/-- *Over the image of {lean}`φ`, the fibre of $`x \mapsto N(x) / D(x)` is counted by the kernel.*
+For a real point $`P = \varphi(Q)` of {lean}`W₂` not of order two, there are exactly
+$`\#\ker \varphi(\mathbb{R})` values $`x` with $`\Psi_2\mathrm{Sq}_1(x) > 0`, $`D(x) \ne 0` and
+$`N(x) / D(x) = x(P)`, where $`N / D` = {lean}`φ.xRatFunc`. -/
 theorem encard_setOf_eval_div_eq_xCoord_of_mem_range (φ : Isogeny W₁ W₂) {P : W₂.Point}
     (hP : -P ≠ P) (hφ : P ∈ (Hom.ofIsogeny φ).pointMapHom.range) :
     {x | 0 < W₁.Ψ₂Sq.eval x ∧ φ.xRatFunc.denom.eval x ≠ 0 ∧
@@ -248,9 +272,10 @@ theorem encard_setOf_eval_div_eq_xCoord_of_mem_range (φ : Isogeny W₁ W₂) {P
   rw [encard, ← ENat.card_eq_coe_natCard, ← Hom.coe_pointMapHom]
   exact ENat.card_congr ((Hom.ofIsogeny φ).pointMapHom.fiberEquivKer Q)
 
-/-- **Off the image of `φ`, the fibre of `x ↦ N(x) / D(x)` is empty.** For a real point `P` of
-`W₂` not in `φ(W₁(ℝ))`, no `x` has `Ψ₂Sq₁(x) > 0`, `D(x) ≠ 0` and
-`N(x) / D(x) = x(P)`, where `N / D = φ.xRatFunc`. -/
+/-- *Off the image of {lean}`φ`, the fibre of $`x \mapsto N(x) / D(x)` is empty.* For a real point
+{lean}`P` of {lean}`W₂` not in $`\varphi(W_1(\mathbb{R}))`, no $`x` has
+$`\Psi_2\mathrm{Sq}_1(x) > 0`, $`D(x) \ne 0` and $`N(x) / D(x) = x(P)`, where $`N / D` =
+{lean}`φ.xRatFunc`. -/
 theorem setOf_eval_div_eq_xCoord_eq_empty_of_notMem_range (φ : Isogeny W₁ W₂) {P : W₂.Point}
     (hφ : P ∉ (Hom.ofIsogeny φ).pointMapHom.range) :
     {x | 0 < W₁.Ψ₂Sq.eval x ∧ φ.xRatFunc.denom.eval x ≠ 0 ∧
@@ -260,7 +285,7 @@ theorem setOf_eval_div_eq_xCoord_eq_empty_of_notMem_range (φ : Isogeny W₁ W�
     (fun h ↦ hφ (by rw [h]; exact zero_mem _)) hx hD hr
   exact ⟨Q, (Hom.pointMapHom_apply _ Q).trans hQ⟩
 
-/-- Over `x' ≠ 0` the poles of `N / D`, where Lean's `N(x) / 0 = 0`, lie in no fibre. -/
+/-- Over $`x' \ne 0` the poles of $`N / D`, where Lean's $`N(x) / 0 = 0`, lie in no fibre. -/
 private theorem inter_preimage_eq_setOf (φ : Isogeny W₁ W₂) {y : ℝ} (hy : y ≠ 0) :
     {x | 0 < W₁.Ψ₂Sq.eval x} ∩
         (fun x ↦ φ.xRatFunc.num.eval x / φ.xRatFunc.denom.eval x) ⁻¹' {y} =
@@ -271,9 +296,9 @@ private theorem inter_preimage_eq_setOf (φ : Isogeny W₁ W₂) {y : ℝ} (hy :
   refine ⟨fun ⟨hx, hr⟩ ↦ ⟨hx, fun hD ↦ hy ?_, hr⟩, fun ⟨hx, _, hr⟩ ↦ ⟨hx, hr⟩⟩
   rw [← hr, hD, div_zero]
 
-/-- The abscissas `x'` with `Ψ₂Sq₂(x') > 0` of the affine points of the image of `φ` form a
-measurable set: off the poles they are the image under `N / D` of an open set on which `N / D` is
-continuous, and such an image is σ-compact. -/
+/-- The abscissas $`x'` with $`\Psi_2\mathrm{Sq}_2(x') > 0` of the affine points of the image of
+{lean}`φ` form a measurable set: off the poles they are the image under $`N / D` of an open set on
+which $`N / D` is continuous, and such an image is σ-compact. -/
 private theorem measurableSet_setOf_xCoord_mem_range (φ : Isogeny W₁ W₂) :
     MeasurableSet {y | 0 < W₂.Ψ₂Sq.eval y ∧
       ∃ P ∈ (Hom.ofIsogeny φ).pointMapHom.range, P ≠ 0 ∧ P.xCoord = y} := by
@@ -304,8 +329,9 @@ private theorem measurableSet_setOf_xCoord_mem_range (φ : Isogeny W₁ W₂) :
   exact (measurableSet_lt measurable_const W₂.Ψ₂Sq.continuous.measurable).inter
     (MeasurableSet.iUnion fun k ↦ (hK k).measurableSet)
 
-/-- The fibre of `N / D` over `x' ≠ 0` with `Ψ₂Sq₂(x') > 0` has `#ker φ(ℝ)` elements when `x'` is
-the abscissa of an affine point of the image of `φ`, and none otherwise. -/
+/-- The fibre of $`N / D` over $`x' \ne 0` with $`\Psi_2\mathrm{Sq}_2(x') > 0` has
+$`\#\ker \varphi(\mathbb{R})` elements when $`x'` is the abscissa of an affine point of the image of
+{lean}`φ`, and none otherwise. -/
 private theorem encard_inter_preimage_eq_indicator (φ : Isogeny W₁ W₂) {y : ℝ} (hy0 : y ≠ 0)
     (hy : 0 < W₂.Ψ₂Sq.eval y) :
     ({x | 0 < W₁.Ψ₂Sq.eval x} ∩
@@ -332,10 +358,11 @@ private theorem encard_inter_preimage_eq_indicator (φ : Isogeny W₁ W₂) {y :
     · exact hφ hQ
     · exact hφ (neg_neg (Point.some y y' h) ▸ neg_mem hQ)
 
-/-- **The real period integral under an isogeny, over the image.** Let `φ : W₁ → W₂` be an
-isogeny over `ℝ` with `φ^*ω₂ = c ω₁`. Then `|c|` times the real period integral of `W₁` is
-`#ker φ(ℝ)` times the integral of `dx' / √Ψ₂Sq₂(x')` over the abscissas `x'` with
-`Ψ₂Sq₂(x') > 0` of the affine points of the image `φ(W₁(ℝ))`. -/
+/-- *The real period integral under an isogeny, over the image.* Let $`\varphi : W_1 \to W_2` be an
+isogeny over $`\mathbb{R}` with $`\varphi^*\omega_2 = c\,\omega_1`. Then $`|c|` times the real
+period integral of {lean}`W₁` is $`\#\ker \varphi(\mathbb{R})` times the integral of
+$`dx' / \sqrt{\Psi_2\mathrm{Sq}_2(x')}` over the abscissas $`x'` with $`\Psi_2\mathrm{Sq}_2(x') > 0`
+of the affine points of the image $`\varphi(W_1(\mathbb{R}))`. -/
 theorem ofReal_abs_mul_realPeriodLIntegral_eq_card_ker_mul_setLIntegral (φ : Isogeny W₁ W₂)
     {c : ℝ}
     (hc : φ.pullbackDifferential (invariantDifferential W₂) = c • invariantDifferential W₁) :
@@ -365,9 +392,10 @@ theorem ofReal_abs_mul_realPeriodLIntegral_eq_card_ker_mul_setLIntegral (φ : Is
   · rw [indicator_of_mem hyB, indicator_of_mem hyB, ENat.toENNReal_coe]
   · rw [indicator_of_notMem hyB, indicator_of_notMem hyB, ENat.toENNReal_zero, zero_mul]
 
-/-- **The real period under an isogeny that is onto on real points.** Let `φ : W₁ → W₂` be an
-isogeny over `ℝ` with `φ^*ω₂ = c ω₁`. If `φ` maps `W₁(ℝ)` onto `W₂(ℝ)`, then
-`|c| Ω(W₁) = #ker φ(ℝ) · Ω(W₂)`. -/
+/-- *The real period under an isogeny that is onto on real points.* Let $`\varphi : W_1 \to W_2` be
+an isogeny over $`\mathbb{R}` with $`\varphi^*\omega_2 = c\,\omega_1`. If {lean}`φ` maps
+$`W_1(\mathbb{R})` onto $`W_2(\mathbb{R})`, then
+$`|c|\,\Omega(W_1) = \#\ker \varphi(\mathbb{R}) \cdot \Omega(W_2)`. -/
 theorem abs_mul_realPeriod_eq_card_ker_mul_of_surjective (φ : Isogeny W₁ W₂) {c : ℝ}
     (hc : φ.pullbackDifferential (invariantDifferential W₂) = c • invariantDifferential W₁)
     (hφ : Function.Surjective (Hom.ofIsogeny φ).pointMap) :
@@ -387,8 +415,8 @@ section Image
 
 variable {φ : Isogeny W₁ W₂} {c : ℝ}
 
-/-- Off the poles, `c² D⁴ Ψ₂Sq₂(N / D) = w² Ψ₂Sq₁`, so the sign of `Ψ₂Sq₁` controls that of
-`Ψ₂Sq₂(N / D)`. -/
+/-- Off the poles, $`c^2 D^4 \Psi_2\mathrm{Sq}_2(N / D) = w^2 \Psi_2\mathrm{Sq}_1`, so the sign of
+$`\Psi_2\mathrm{Sq}_1` controls that of $`\Psi_2\mathrm{Sq}_2(N / D)`. -/
 private theorem nonneg_eval_Ψ₂Sq_div
     (hc : φ.pullbackDifferential (invariantDifferential W₂) = c • invariantDifferential W₁)
     {x : ℝ} (hD : φ.xRatFunc.denom.eval x ≠ 0) (hx : 0 ≤ W₁.Ψ₂Sq.eval x) :
@@ -398,7 +426,8 @@ private theorem nonneg_eval_Ψ₂Sq_div
   have hpos : 0 < c ^ 2 * φ.xRatFunc.denom.eval x ^ 4 := by positivity
   exact (mul_nonneg_iff_of_pos_left hpos).mp (h ▸ mul_nonneg (sq_nonneg _) hx)
 
-/-- Off the poles, where `w` or `Ψ₂Sq₁` vanishes, so does `Ψ₂Sq₂(N / D)`. -/
+/-- Off the poles, where $`w` or $`\Psi_2\mathrm{Sq}_1` vanishes, so does
+$`\Psi_2\mathrm{Sq}_2(N / D)`. -/
 private theorem eval_Ψ₂Sq_div_eq_zero
     (hc : φ.pullbackDifferential (invariantDifferential W₂) = c • invariantDifferential W₁)
     {x : ℝ} (hD : φ.xRatFunc.denom.eval x ≠ 0)
@@ -409,8 +438,9 @@ private theorem eval_Ψ₂Sq_div_eq_zero
   rw [sq, mul_assoc, hx, mul_zero] at h
   simpa [hc0, hD] using h.symm
 
-/-- Where `|N / D| → ∞` along a filter on which eventually `D ≠ 0` and `Ψ₂Sq₁ ≥ 0`, in fact
-`N / D → ∞`: its values are abscissas of real points of `W₂`, which are bounded below. -/
+/-- Where $`|N / D| \to \infty` along a filter on which eventually $`D \ne 0` and
+$`\Psi_2\mathrm{Sq}_1 \ge 0`, in fact $`N / D \to \infty`: its values are abscissas of real points
+of {lean}`W₂`, which are bounded below. -/
 private theorem tendsto_eval_div_atTop_of_tendsto_abs
     (hc : φ.pullbackDifferential (invariantDifferential W₂) = c • invariantDifferential W₁)
     {l : Filter ℝ}
@@ -426,8 +456,9 @@ private theorem tendsto_eval_div_atTop_of_tendsto_abs
   · linarith [neg_abs_le m, abs_nonneg b]
 
 variable (φ) in
-/-- Beyond some `p`, `D` has no roots and `Ψ₂Sq₁ > 0`; at `p`, `Ψ₂Sq₁ ≥ 0` and `D` or `Ψ₂Sq₁`
-vanishes. So `p` is the larger of the largest root of `Ψ₂Sq₁` and the largest pole of `N / D`. -/
+/-- Beyond some $`p`, $`D` has no roots and $`\Psi_2\mathrm{Sq}_1 > 0`; at $`p`,
+$`\Psi_2\mathrm{Sq}_1 \ge 0` and $`D` or $`\Psi_2\mathrm{Sq}_1` vanishes. So $`p` is the larger of
+the largest root of $`\Psi_2\mathrm{Sq}_1` and the largest pole of $`N / D`. -/
 private theorem exists_forall_lt_eval_denom_ne_zero_and_pos :
     ∃ p, 0 ≤ W₁.Ψ₂Sq.eval p ∧ (φ.xRatFunc.denom.eval p = 0 ∨ W₁.Ψ₂Sq.eval p = 0) ∧
       ∀ ⦃x⦄, p < x → φ.xRatFunc.denom.eval x ≠ 0 ∧ 0 < W₁.Ψ₂Sq.eval x := by
@@ -456,7 +487,7 @@ private theorem exists_forall_lt_eval_denom_ne_zero_and_pos :
   exact (hZc.csSup_mem ⟨e, heZ⟩ hZb).imp_right hp0.antisymm'
 
 variable (φ) in
-/-- `N / D → ∞` at `∞`: the degree of `N` exceeds that of `D`. -/
+/-- $`N / D \to \infty` at $`\infty`: the degree of $`N` exceeds that of $`D`. -/
 private theorem tendsto_eval_div_atTop
     (hc : φ.pullbackDifferential (invariantDifferential W₂) = c • invariantDifferential W₁) :
     Tendsto (fun x ↦ φ.xRatFunc.num.eval x / φ.xRatFunc.denom.eval x) atTop atTop := by
@@ -466,10 +497,10 @@ private theorem tendsto_eval_div_atTop
       (degree_lt_degree (natDegree_denom_lt_natDegree_num_xRatFunc φ)) φ.xRatFunc.denom_ne_zero)
     ((eventually_gt_atTop p).mono fun x hx ↦ ⟨(hgt hx).1, (hgt hx).2.le⟩)
 
-/-- At a pole `p` of `N / D` beyond which `D ≠ 0` and `Ψ₂Sq₁ > 0`, the function `N / D` tends to
-`∞` on both sides of `(p, ∞)`, so it has a minimum there. At the minimum its derivative `w / D²`
-vanishes, so `Ψ₂Sq₂(N / D) = 0` there, and the minimum is at most the largest root `e` of
-`Ψ₂Sq₂`. -/
+/-- At a pole {lean}`p` of $`N / D` beyond which $`D \ne 0` and $`\Psi_2\mathrm{Sq}_1 > 0`, the
+function $`N / D` tends to $`\infty` on both sides of $`(p, \infty)`, so it has a minimum there. At
+the minimum its derivative $`w / D^2` vanishes, so $`\Psi_2\mathrm{Sq}_2(N / D) = 0` there, and the
+minimum is at most the largest root {lean}`e` of $`\Psi_2\mathrm{Sq}_2`. -/
 private theorem exists_lt_eval_div_le_of_eval_denom_eq_zero
     (hc : φ.pullbackDifferential (invariantDifferential W₂) = c • invariantDifferential W₁)
     {e : ℝ} (hpos : ∀ ⦃y⦄, e < y → 0 < W₂.Ψ₂Sq.eval y) {p : ℝ}
@@ -513,8 +544,9 @@ private theorem exists_lt_eval_div_le_of_eval_denom_eq_zero
   refine ⟨x₀, hpx₀, le_of_not_gt fun h ↦ (hpos h).ne' ?_⟩
   exact eval_Ψ₂Sq_div_eq_zero hc (hgt hpx₀).1 (by rw [hw, zero_mul])
 
-/-- **The intermediate value argument.** Every `y` at least the largest root `e` of `Ψ₂Sq₂` is
-`N(x) / D(x)` for some `x` with `D(x) ≠ 0` and `Ψ₂Sq₁(x) ≥ 0`. -/
+/-- *The intermediate value argument.* Every {lean}`y` at least the largest root {lean}`e` of
+$`\Psi_2\mathrm{Sq}_2` is $`N(x) / D(x)` for some $`x` with $`D(x) \ne 0` and
+$`\Psi_2\mathrm{Sq}_1(x) \ge 0`. -/
 private theorem exists_eval_div_eq
     (hc : φ.pullbackDifferential (invariantDifferential W₂) = c • invariantDifferential W₁)
     {e : ℝ} (hpos : ∀ ⦃y⦄, e < y → 0 < W₂.Ψ₂Sq.eval y) {y : ℝ} (hy : e ≤ y) :
@@ -543,9 +575,10 @@ private theorem exists_eval_div_eq
   · exact (hgt h).2.le
 
 variable (φ) in
-/-- **The image of `φ` contains every real point beyond the largest root of `Ψ₂Sq₂`.** If
-`Ψ₂Sq₂ > 0` on `(e, ∞)`, every affine real point `P` of `W₂` with `x(P) ≥ e` is the image under
-`φ` of a real point of `W₁`. -/
+/-- *The image of {lean}`φ` contains every real point beyond the largest root of
+$`\Psi_2\mathrm{Sq}_2`.* If $`\Psi_2\mathrm{Sq}_2 > 0` on $`(e, \infty)`, every affine real point
+{lean}`P` of {lean}`W₂` with $`x(P) \ge e` is the image under {lean}`φ` of a real point of
+{lean}`W₁`. -/
 theorem mem_range_pointMapHom_of_le_xCoord {e : ℝ} (hpos : ∀ ⦃y⦄, e < y → 0 < W₂.Ψ₂Sq.eval y)
     {P : W₂.Point} (he : e ≤ P.xCoord) : P ∈ (Hom.ofIsogeny φ).pointMapHom.range := by
   rcases eq_or_ne P 0 with rfl | hP
@@ -561,9 +594,10 @@ theorem mem_range_pointMapHom_of_le_xCoord {e : ℝ} (hpos : ∀ ⦃y⦄, e < y 
   · exact ⟨-.some x y h, by rw [map_neg, Hom.pointMapHom_apply, he, neg_neg]⟩
 
 variable (φ) in
-/-- With three real roots `e₁ < e₂ < e` of `Ψ₂Sq₂`, translating by the point `T` of order two over
-`e₁` carries every affine real point `P` with `x(P) < e`, which lies over `[e₁, e₂]`, into the
-image of `φ`: `x(P + T) - e₁ = (e₁ - e₂)(e₁ - e) / (x(P) - e₁) ≥ e - e₁`. -/
+/-- With three real roots $`e_1 < e_2 < e` of $`\Psi_2\mathrm{Sq}_2`, translating by the point $`T`
+of order two over {lean}`e₁` carries every affine real point {lean}`P` with $`x(P) < e`, which lies
+over $`[e_1, e_2]`, into the image of {lean}`φ`:
+$`x(P + T) - e_1 = (e_1 - e_2)(e_1 - e) / (x(P) - e_1) \ge e - e_1`. -/
 private theorem add_mem_range_pointMapHom_of_xCoord_lt {e₁ e₂ e : ℝ} (h₁₂ : e₁ < e₂)
     (h₂ : e₂ < e)
     (hfac : W₂.Ψ₂Sq = C 4 * (X - C e₁) * (X - C e₂) * (X - C e)) {t : ℝ}
@@ -598,7 +632,7 @@ end Image
 
 section Index
 
-/-- When `φ` is onto the real points, the index is one. -/
+/-- When {lean}`φ` is onto the real points, the index is one. -/
 private theorem abs_mul_realPeriod_mul_index_eq_of_forall_mem (φ : Isogeny W₁ W₂) {c : ℝ}
     (hc : φ.pullbackDifferential (invariantDifferential W₂) = c • invariantDifferential W₁)
     (h : ∀ P, P ∈ (Hom.ofIsogeny φ).pointMapHom.range) :
@@ -608,9 +642,10 @@ private theorem abs_mul_realPeriod_mul_index_eq_of_forall_mem (φ : Isogeny W₁
   exact abs_mul_realPeriod_eq_card_ker_mul_of_surjective φ hc fun P ↦
     (h P).imp fun Q hQ ↦ (Hom.pointMapHom_apply _ Q).symm.trans hQ
 
-/-- With three real roots `e₁ < e₂ < e` of `Ψ₂Sq₂`, if the point `T` of order two over `e₁` is not
-in the image of `φ`, the abscissas `x'` with `Ψ₂Sq₂(x') > 0` of the affine points of the image are
-exactly `(e, ∞)`: a point of the image over `(e₁, e₂)` would put `T` in the image. -/
+/-- With three real roots $`e_1 < e_2 < e` of $`\Psi_2\mathrm{Sq}_2`, if the point $`T` of order two
+over {lean}`e₁` is not in the image of {lean}`φ`, the abscissas $`x'` with
+$`\Psi_2\mathrm{Sq}_2(x') > 0` of the affine points of the image are exactly $`(e, \infty)`: a point
+of the image over $`(e_1, e_2)` would put $`T` in the image. -/
 private theorem setOf_xCoord_mem_range_eq_Ioi (φ : Isogeny W₁ W₂) {e₁ e₂ e : ℝ} (h₁₂ : e₁ < e₂)
     (h₂ : e₂ < e) (hfac : W₂.Ψ₂Sq = C 4 * (X - C e₁) * (X - C e₂) * (X - C e)) {t : ℝ}
     (hT : W₂.Nonsingular e₁ t) (hψ : W₂.polynomialY.evalEval e₁ t = 0)
@@ -631,9 +666,10 @@ private theorem setOf_xCoord_mem_range_eq_Ioi (φ : Isogeny W₁ W₂) {e₁ e�
     rw [Point.xCoord_some]
     exact (mem_Ioi.mp hy).le
 
-/-- **The real period under an isogeny.** Let `φ : W₁ → W₂` be an isogeny over `ℝ` with
-`φ^*ω₂ = c ω₁`. Then `|c| Ω(W₁) · [W₂(ℝ) : φ(W₁(ℝ))] = #ker φ(ℝ) · Ω(W₂)`, the index being that of
-the image of `φ` on real points. -/
+/-- *The real period under an isogeny.* Let $`\varphi : W_1 \to W_2` be an isogeny over
+$`\mathbb{R}` with $`\varphi^*\omega_2 = c\,\omega_1`. Then
+$`|c|\,\Omega(W_1) \cdot [W_2(\mathbb{R}) : \varphi(W_1(\mathbb{R}))] = \#\ker \varphi(\mathbb{R}) \cdot \Omega(W_2)`,
+the index being that of the image of {lean}`φ` on real points. -/
 theorem abs_mul_realPeriod_mul_index_eq_card_ker_mul (φ : Isogeny W₁ W₂) {c : ℝ}
     (hc : φ.pullbackDifferential (invariantDifferential W₂) = c • invariantDifferential W₁) :
     |c| * W₁.realPeriod * (Hom.ofIsogeny φ).pointMapHom.range.index =

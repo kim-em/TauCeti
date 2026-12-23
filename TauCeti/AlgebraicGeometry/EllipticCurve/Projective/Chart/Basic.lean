@@ -8,54 +8,72 @@ module
 public import TauCeti.AlgebraicGeometry.EllipticCurve.Projective.CoordinateRing
 public import TauCeti.RingTheory.GradedAlgebra.HomogeneousLocalization.Basic
 public import TauCeti.RingTheory.MvPolynomial.Homogeneous.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The standard affine charts of the projective Weierstrass cubic
 
-For a Weierstrass curve `W'` over `R` and a homogeneous coordinate `Xᵢ`, the standard affine chart
-`D₊(Xᵢ)` of the projective cubic is the spectrum of the degree-zero part `A_(Xᵢ)` of the
-localization of the homogeneous coordinate ring `A = R[X₀, X₁, X₂] ⧸ (W(X₀, X₁, X₂))` away from
-`Xᵢ`. This file identifies `A_(Xᵢ)` with the dehomogenized ring
+For a Weierstrass curve $`W'` over $`R` and a homogeneous coordinate $`X_i`, the standard affine
+chart $`D_+(X_i)` of the projective cubic is the spectrum of the degree-zero part $`A_{X_i}` of the
+localization of the homogeneous coordinate ring $`A = R[X_0, X_1, X_2] / (W(X_0, X_1, X_2))` away
+from $`X_i`. This file identifies $`A_{X_i}` with the dehomogenized ring
 
-`R[X₀, X₁, X₂] ⧸ (W(X₀, X₁, X₂), Xᵢ - 1)`,
+$`R[X_0, X_1, X_2] / (W(X_0, X_1, X_2), X_i - 1)`,
 
-the fraction `a / Xᵢⁿ` corresponding to the class of `a` with `Xᵢ` set to `1`. Keeping all three
-variables and adding the relation `Xᵢ - 1` treats the three charts uniformly, and presents each
-chart by three generators and two relations; this is the form in which the smoothness of the
+the fraction $`a / X_i^n` corresponding to the class of $`a` with $`X_i` set to $`1`. Keeping all
+three variables and adding the relation $`X_i - 1` treats the three charts uniformly, and presents
+each chart by three generators and two relations; this is the form in which the smoothness of the
 projective model is checked. The isomorphism is the chart isomorphism
-`HomogeneousIdeal.awayEquivDehomogenize` of a general quotient by a homogeneous ideal, onto
-`R[Y₀, Y₁] ⧸ (W|_{Xᵢ = 1})`, followed by the identification of that ring with the chart ring.
+{name}`HomogeneousIdeal.awayEquivDehomogenize` of a general quotient by a homogeneous ideal, onto
+$`R[Y_0, Y_1] / (W|_{X_i = 1})`, followed by the identification of that ring with the chart ring.
 
 ## Main definitions
 
-* `WeierstrassCurve.Projective.chartRelation W' i`: the two relations `W(X₀, X₁, X₂)` and
-  `Xᵢ - 1`.
-* `WeierstrassCurve.Projective.ChartRing W' i`: the quotient of `R[X₀, X₁, X₂]` by them.
-* `WeierstrassCurve.Projective.awayEquivChartRing W' i`: the isomorphism `A_(Xᵢ) ≃+* ChartRing`.
-* `WeierstrassCurve.Projective.chartPoint W' i`: the universal point of the chart, whose
-  coordinates are the classes of `X₀, X₁, X₂` in `ChartRing W' i`.
-* `WeierstrassCurve.Projective.awayEvalHom W' g hP hi`: the homomorphism `A_(Xᵢ) →+* S`,
-  `a / Xᵢⁿ ↦ a(P) / Pᵢⁿ`, at a solution `P` of the equation of `W'.map g` with `Pᵢ` a unit.
+* {forward}`WeierstrassCurve.Projective.chartRelation` of $`W'` and $`i`: the two relations
+  $`W(X_0, X_1, X_2)` and $`X_i - 1`.
+* {forward}`WeierstrassCurve.Projective.ChartRing` of $`W'` and $`i`: the quotient of
+  $`R[X_0, X_1, X_2]` by them.
+* {forward}`WeierstrassCurve.Projective.awayEquivChartRing` of $`W'` and $`i`: the isomorphism
+  $`A_{(X_i)} \simeq_{+*} \operatorname{ChartRing}`.
+* {forward}`WeierstrassCurve.Projective.chartPoint` of $`W'` and $`i`: the universal point of the
+  chart, whose coordinates are the classes of $`X_0, X_1, X_2` in
+  {forward}`WeierstrassCurve.Projective.ChartRing` of $`W'` and $`i`.
+* {forward}`WeierstrassCurve.Projective.awayEvalHom` of $`W'` and $`g`: the homomorphism from
+  $`A_{(X_i)}` to $`S`, $`a / X_i^n \mapsto a(P) / P_i^n`, at a solution $`P` of the equation of
+  $`W'` base-changed along $`g` with $`P_i` a unit.
 
 ## Main results
 
-* `WeierstrassCurve.Projective.awayEquivChartRing_mk`: the isomorphism sends `a / Xᵢⁿ` to the
-  class of `a`.
-* `WeierstrassCurve.Projective.awayEquivChartRing_symm_comp_algebraMap`: the isomorphism is
-  compatible with the structure maps from `R`.
-* `WeierstrassCurve.Projective.equation_chartPoint`: the universal point of the chart is a solution
-  of the Weierstrass equation over `ChartRing W' i`.
+* {forward}`WeierstrassCurve.Projective.awayEquivChartRing_mk`: the isomorphism sends $`a / X_i^n`
+  to the class of $`a`.
+* {forward}`WeierstrassCurve.Projective.awayEquivChartRing_symm_comp_algebraMap`: the isomorphism is
+  compatible with the structure maps from $`R`.
+* {forward}`WeierstrassCurve.Projective.equation_chartPoint`: the universal point of the chart is a
+  solution of the Weierstrass equation over {forward}`WeierstrassCurve.Projective.ChartRing` of
+  $`W'` and $`i`.
 
 ## References
 
-* [R. Hartshorne, *Algebraic Geometry*, II.2.5][hartshorne1977]
+* {cite "hartshorne1977"}[R. Hartshorne, _Algebraic Geometry_, II.2.5]
 
 ## Provenance
 
-`chartPoint` and `equation_chartPoint` are adapted from AINTLIB
-(`github.com/CBirkbeck/AINTLIB`, Apache-2.0) at commit `c3415f32a313e19ace43e05479aeaa0d56ca287a`,
-file `projects/ModularCurves/ModularCurves/EllipticCurve/AdditionChartRing.lean`
-(`affineChartPoint` and `equation_affineChartPoint`), stated for TauCeti's `ChartRing`.
+{forward (full := WeierstrassCurve.Projective.chartPoint)}`chartPoint` and
+{forward (full := WeierstrassCurve.Projective.equation_chartPoint)}`equation_chartPoint` are adapted
+from AINTLIB ([github.com/CBirkbeck/AINTLIB][AINTLIB], Apache-2.0) at commit
+[c3415f32a313e19ace43e05479aeaa0d56ca287a][AINTLIB-c3415f3], file
+[projects/ModularCurves/ModularCurves/EllipticCurve/AdditionChartRing.lean][AdditionChartRing]
+([affineChartPoint][AdditionChartRing-49] and
+[equation\_affineChartPoint][AdditionChartRing-71]), stated for TauCeti's
+{forward (full := WeierstrassCurve.Projective.ChartRing)}`ChartRing`.
+
+[AINTLIB]: https://github.com/CBirkbeck/AINTLIB
+[AINTLIB-c3415f3]: https://github.com/CBirkbeck/AINTLIB/tree/c3415f32a313e19ace43e05479aeaa0d56ca287a
+[AdditionChartRing]: https://github.com/CBirkbeck/AINTLIB/blob/c3415f32a313e19ace43e05479aeaa0d56ca287a/projects/ModularCurves/ModularCurves/EllipticCurve/AdditionChartRing.lean
+[AdditionChartRing-49]: https://github.com/CBirkbeck/AINTLIB/blob/c3415f32a313e19ace43e05479aeaa0d56ca287a/projects/ModularCurves/ModularCurves/EllipticCurve/AdditionChartRing.lean#L49
+[AdditionChartRing-71]: https://github.com/CBirkbeck/AINTLIB/blob/c3415f32a313e19ace43e05479aeaa0d56ca287a/projects/ModularCurves/ModularCurves/EllipticCurve/AdditionChartRing.lean#L71
 -/
 
 public section
@@ -68,8 +86,8 @@ namespace WeierstrassCurve.Projective
 
 variable {R : Type*} [CommRing R] (W' : Projective R) (i : Fin 3)
 
-/-- The two relations `W(X₀, X₁, X₂)` and `Xᵢ - 1` cutting out the standard affine chart
-`Xᵢ ≠ 0` of the projective Weierstrass cubic, as a closed subscheme of affine `3`-space. -/
+/-- The two relations $`W(X_0, X_1, X_2)` and $`X_i - 1` cutting out the standard affine chart
+$`X_i \ne 0` of the projective Weierstrass cubic, as a closed subscheme of affine $`3`-space. -/
 noncomputable def chartRelation : Fin 2 → MvPolynomial (Fin 3) R :=
   ![W'.polynomial, X i - 1]
 
@@ -81,23 +99,23 @@ theorem chartRelation_zero : W'.chartRelation i 0 = W'.polynomial :=
 theorem chartRelation_one : W'.chartRelation i 1 = X i - 1 :=
   (rfl)
 
-/-- The coordinate ring `R[X₀, X₁, X₂] ⧸ (W(X₀, X₁, X₂), Xᵢ - 1)` of the standard affine chart
-`Xᵢ ≠ 0` of the projective Weierstrass cubic. -/
+/-- The coordinate ring $`R[X_0, X_1, X_2] / (W(X_0, X_1, X_2), X_i - 1)` of the standard affine
+chart $`X_i \ne 0` of the projective Weierstrass cubic. -/
 abbrev ChartRing : Type _ :=
   MvPolynomial (Fin 3) R ⧸ Ideal.span (Set.range (W'.chartRelation i))
 
-/-- In the chart ring `ChartRing W' i`, the class of the coordinate `Xᵢ` is `1`. -/
+/-- In the chart ring {lean}`ChartRing W' i`, the class of the coordinate $`X_i` is $`1`. -/
 @[simp]
 theorem chartRing_mk_X_self : (Ideal.Quotient.mk _ (X i) : W'.ChartRing i) = 1 :=
   (Ideal.Quotient.mk_eq_one_iff_sub_mem _).mpr (Ideal.subset_span ⟨1, by simp⟩)
 
-/-- Evaluation at the classes of the remaining coordinates: `R[Y₀, Y₁] → ChartRing W' i`,
-`Yⱼ ↦ X_{i.succAbove j}`. -/
+/-- Evaluation at the classes of the remaining coordinates: from $`R[Y_0, Y_1]` to
+{lean}`ChartRing W' i`, $`Y_j \mapsto X_{\operatorname{succAbove}(i, j)}`. -/
 private noncomputable def aevalChartRing : MvPolynomial (Fin 2) R →ₐ[R] W'.ChartRing i :=
   aeval fun j ↦ Ideal.Quotient.mk _ (X (i.succAbove j))
 
-/-- Evaluating the dehomogenization of `p` at the classes of the remaining coordinates gives the
-class of `p`, since the class of `Xᵢ` is `1`. -/
+/-- Evaluating the dehomogenization of {lean}`p` at the classes of the remaining coordinates gives
+the class of {lean}`p`, since the class of $`X_i` is $`1`. -/
 private theorem aevalChartRing_dehomogenize (p : MvPolynomial (Fin 3) R) :
     W'.aevalChartRing i (TauCeti.dehomogenize i p) = Ideal.Quotient.mk _ p := by
   have h : i.insertNth 1 (fun j ↦ Ideal.Quotient.mk _ (X (i.succAbove j))) =
@@ -107,8 +125,8 @@ private theorem aevalChartRing_dehomogenize (p : MvPolynomial (Fin 3) R) :
   -- `Ideal.Quotient.mkₐ` is determined by the classes of the variables
   exact (DFunLike.congr_fun (aeval_unique (Ideal.Quotient.mkₐ R _)) p).symm
 
-/-- The dehomogenized ring `R[Y₀, Y₁] ⧸ (W|_{Xᵢ = 1})` maps to the chart ring by
-`Yⱼ ↦ X_{i.succAbove j}`. -/
+/-- The dehomogenized ring $`R[Y_0, Y_1] / (W|_{X_i = 1})` maps to the chart ring by
+$`Y_j \mapsto X_{\operatorname{succAbove}(i, j)}`. -/
 private noncomputable def dehomogenizeToChartRing :
     (MvPolynomial (Fin 2) R ⧸ W'.homogeneousIdeal.toIdeal.map
       (RingHomClass.toRingHom (TauCeti.dehomogenize (R := R) i))) →ₐ[R]
@@ -124,7 +142,8 @@ private theorem dehomogenizeToChartRing_mk (p : MvPolynomial (Fin 2) R) :
     W'.dehomogenizeToChartRing i (Ideal.Quotient.mk _ p) = W'.aevalChartRing i p :=
   Ideal.Quotient.liftₐ_apply _ _ _ _
 
-/-- Setting `Xᵢ = 1`: the chart ring maps to the dehomogenized ring `R[Y₀, Y₁] ⧸ (W|_{Xᵢ = 1})`. -/
+/-- Setting $`X_i = 1`: the chart ring maps to the dehomogenized ring
+$`R[Y_0, Y_1] / (W|_{X_i = 1})`. -/
 private noncomputable def chartRingToDehomogenize :
     W'.ChartRing i →ₐ[R]
       MvPolynomial (Fin 2) R ⧸ W'.homogeneousIdeal.toIdeal.map
@@ -143,8 +162,8 @@ private theorem chartRingToDehomogenize_mk (p : MvPolynomial (Fin 3) R) :
       Ideal.Quotient.mk _ (TauCeti.dehomogenize i p) :=
   Ideal.Quotient.liftₐ_apply _ _ _ _
 
-/-- Setting `Xᵢ = 1` identifies the dehomogenized ring `R[Y₀, Y₁] ⧸ (W|_{Xᵢ = 1})` with the chart
-ring `R[X₀, X₁, X₂] ⧸ (W, Xᵢ - 1)`. -/
+/-- Setting $`X_i = 1` identifies the dehomogenized ring $`R[Y_0, Y_1] / (W|_{X_i = 1})` with the
+chart ring $`R[X_0, X_1, X_2] / (W, X_i - 1)`. -/
 private noncomputable def dehomogenizeEquivChartRing :
     (MvPolynomial (Fin 2) R ⧸ W'.homogeneousIdeal.toIdeal.map
       (RingHomClass.toRingHom (TauCeti.dehomogenize (R := R) i))) ≃ₐ[R]
@@ -163,15 +182,15 @@ private theorem dehomogenizeEquivChartRing_mk_dehomogenize (p : MvPolynomial (Fi
       Ideal.Quotient.mk _ p :=
   (W'.dehomogenizeToChartRing_mk i _).trans (W'.aevalChartRing_dehomogenize i p)
 
-/-- The degree-zero part `A_(Xᵢ)` of the localization of the homogeneous coordinate ring away from
-`Xᵢ` is the coordinate ring `R[X₀, X₁, X₂] ⧸ (W, Xᵢ - 1)` of the standard affine chart: the chart
-isomorphism `HomogeneousIdeal.awayEquivDehomogenize` of the general quotient, followed by setting
-`Xᵢ = 1`. -/
+/-- The degree-zero part $`A_{X_i}` of the localization of the homogeneous coordinate ring away from
+$`X_i` is the coordinate ring $`R[X_0, X_1, X_2] / (W, X_i - 1)` of the standard affine chart: the
+chart isomorphism {name}`HomogeneousIdeal.awayEquivDehomogenize` of the general quotient, followed
+by setting $`X_i = 1`. -/
 noncomputable def awayEquivChartRing : Away W'.grading (W'.coord i) ≃+* W'.ChartRing i :=
   ((W'.homogeneousIdeal.awayEquivDehomogenize i).trans
     (W'.dehomogenizeEquivChartRing i)).toRingEquiv
 
-/-- `awayEquivChartRing` sends `a / Xᵢⁿ` to the class of `a` with `Xᵢ` set to `1`. -/
+/-- {name}`awayEquivChartRing` sends $`a / X_i^n` to the class of $`a` with $`X_i` set to $`1`. -/
 @[simp]
 theorem awayEquivChartRing_mk {n : ℕ} {p : MvPolynomial (Fin 3) R}
     (hp : Ideal.Quotient.mk _ p ∈ W'.grading (n • 1)) :
@@ -181,7 +200,8 @@ theorem awayEquivChartRing_mk {n : ℕ} {p : MvPolynomial (Fin 3) R}
     (W'.homogeneousIdeal.awayEquivDehomogenize_mk i hp)).trans
       (W'.dehomogenizeEquivChartRing_mk_dehomogenize i p)
 
-/-- The inverse of `awayEquivChartRing` sends the class of `Xⱼ` to the fraction `Xⱼ / Xᵢ`. -/
+/-- The inverse of {name}`awayEquivChartRing` sends the class of $`X_j` to the fraction
+$`X_j / X_i`. -/
 @[simp]
 theorem awayEquivChartRing_symm_mk_X (j : Fin 3) :
     (W'.awayEquivChartRing i).symm (Ideal.Quotient.mk _ (X j)) =
@@ -189,30 +209,32 @@ theorem awayEquivChartRing_symm_mk_X (j : Fin 3) :
         (by simpa using W'.coord_mem_grading j) :=
   (RingEquiv.symm_apply_eq _).mpr (W'.awayEquivChartRing_mk i _).symm
 
-/-- `awayEquivChartRing` is compatible with the structure maps from `R`: on the chart ring it is
-the quotient map, on `A_(Xᵢ)` it factors through the degree-zero part of the coordinate ring. -/
+/-- {name}`awayEquivChartRing` is compatible with the structure maps from {lean}`R`: on the chart
+ring it is the quotient map, on $`A_{X_i}` it factors through the degree-zero part of the coordinate
+ring. -/
 theorem awayEquivChartRing_symm_comp_algebraMap :
     (W'.awayEquivChartRing i).symm.toRingHom.comp (algebraMap R (W'.ChartRing i)) =
       (fromZeroRingHom W'.grading _).comp (algebraMap R (W'.grading 0)) :=
   RingHom.ext ((W'.homogeneousIdeal.awayEquivDehomogenize i).trans
     (W'.dehomogenizeEquivChartRing i)).symm.commutes
 
-/-- The universal point of the standard affine chart `D₊(Xᵢ)` of the projective Weierstrass cubic:
-the classes of the three homogeneous coordinates in `ChartRing W' i`. -/
+/-- The universal point of the standard affine chart $`D_+(X_i)` of the projective Weierstrass
+cubic: the classes of the three homogeneous coordinates in {lean}`ChartRing W' i`. -/
 noncomputable def chartPoint : Fin 3 → W'.ChartRing i :=
   fun k ↦ Ideal.Quotient.mk _ (X k)
 
-/-- The coordinates of the universal point of the chart `D₊(Xᵢ)` are the classes of `X₀, X₁, X₂`. -/
+/-- The coordinates of the universal point of the chart $`D_+(X_i)` are the classes of
+$`X_0, X_1, X_2`. -/
 @[simp]
 theorem chartPoint_apply (k : Fin 3) : W'.chartPoint i k = Ideal.Quotient.mk _ (X k) :=
   (rfl)
 
-/-- The `i`-th coordinate of the universal point of the chart `D₊(Xᵢ)` is `1`. -/
+/-- The {lean}`i`-th coordinate of the universal point of the chart $`D_+(X_i)` is $`1`. -/
 theorem chartPoint_self : W'.chartPoint i i = 1 :=
   W'.chartRing_mk_X_self i
 
-/-- The universal point of the chart `D₊(Xᵢ)` is a solution of the Weierstrass equation over
-`ChartRing W' i`. -/
+/-- The universal point of the chart $`D_+(X_i)` is a solution of the Weierstrass equation over
+{lean}`ChartRing W' i`. -/
 theorem equation_chartPoint : (W'.baseChange (W'.ChartRing i)).Equation (W'.chartPoint i) := by
   -- by definition, `W'.baseChange B` is `W'.map (algebraMap R B)` and `chartPoint i` is `mkₐ ∘ X`
   change (W'.map _).Equation (Ideal.Quotient.mkₐ R _ ∘ X)
@@ -224,20 +246,21 @@ section AwayEval
 
 variable {S : Type*} [CommRing S] (g : R →+* S) {P : Fin 3 → S} (hP : (W'.map g).Equation P) {i}
 
-/-- The ring homomorphism `A_(Xᵢ) →+* S`, `a / Xᵢⁿ ↦ a(P) / Pᵢⁿ` (`awayEvalHom_mk`), on the
-degree-zero part `A_(Xᵢ)` of the localization of the homogeneous coordinate ring away from `Xᵢ`, at
-a solution `P` of the projective Weierstrass equation of `W'.map g` whose coordinate `Pᵢ` is a unit.
-It restricts to `g` on `R` (`awayEvalHom_comp_algebraMap`). -/
+/-- The ring homomorphism from $`A_{(X_i)}` to $`S`, $`a / X_i^n \mapsto a(P) / P_i^n`
+({forward}`awayEvalHom_mk`), on the degree-zero part $`A_{X_i}` of the localization of the
+homogeneous coordinate ring away from $`X_i`, at a solution {lean}`P` of the projective Weierstrass
+equation of {lean}`W'.map g` whose coordinate $`P_i` is a unit. It restricts to {lean}`g` on
+{lean}`R` ({forward}`awayEvalHom_comp_algebraMap`). -/
 noncomputable def awayEvalHom (hi : IsUnit (P i)) : Away W'.grading (W'.coord i) →+* S :=
   Away.lift _ (W'.evalHom g hP) <| by rwa [evalHom_mk, eval₂_X]
 
-/-- `awayEvalHom` is the homomorphism `HomogeneousLocalization.Away.lift` induced by the evaluation
-`evalHom` of the homogeneous coordinate ring at `P`. -/
+/-- {name}`awayEvalHom` is the homomorphism {name}`HomogeneousLocalization.Away.lift` induced by the
+evaluation {name}`evalHom` of the homogeneous coordinate ring at {lean}`P`. -/
 theorem awayEvalHom_def (hi : IsUnit (P i)) :
     W'.awayEvalHom g hP hi = Away.lift _ (W'.evalHom g hP) (by rwa [evalHom_mk, eval₂_X]) :=
   (rfl)
 
-/-- `awayEvalHom` sends the fraction `a / Xᵢⁿ` to `a(P) / Pᵢⁿ`. -/
+/-- {name}`awayEvalHom` sends the fraction $`a / X_i^n` to $`a(P) / P_i^n`. -/
 @[simp]
 theorem awayEvalHom_mk (hi : IsUnit (P i)) (n : ℕ) (a : W'.CoordinateRing)
     (ha : a ∈ W'.grading (n • 1)) :
@@ -245,8 +268,8 @@ theorem awayEvalHom_mk (hi : IsUnit (P i)) (n : ℕ) (a : W'.CoordinateRing)
       W'.evalHom g hP a * ↑(hi.unit ^ n)⁻¹ := by
   simp [awayEvalHom]
 
-/-- `awayEvalHom` restricts to `g` on the base ring `R`, which maps to `A_(Xᵢ)` through the
-degree-zero part of the homogeneous coordinate ring. -/
+/-- {name}`awayEvalHom` restricts to {lean}`g` on the base ring {lean}`R`, which maps to $`A_{X_i}`
+through the degree-zero part of the homogeneous coordinate ring. -/
 theorem awayEvalHom_comp_algebraMap (hi : IsUnit (P i)) :
     (W'.awayEvalHom g hP hi).comp ((fromZeroRingHom _ _).comp (algebraMap R (W'.grading 0))) = g :=
   RingHom.ext fun r ↦ (Away.lift_algebraMap _ _ _).trans <|

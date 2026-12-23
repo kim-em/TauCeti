@@ -14,93 +14,115 @@ public import TauCeti.RingTheory.ClassGroup.ExtendedRelNorm
 -- Public: `isDedekindDomain_coordinateRing_of_isIntegrallyClosed` turns target normality into the
 -- Dedekind instance, and `pushClassMonoidHom_mk0` also uses it for the source inside its statement.
 public import TauCeti.AlgebraicGeometry.EllipticCurve.Affine.CoordinateRing
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The class-group map induced by an isogeny
 
-For an isogeny `φ : Isogeny W₁ W₂`, extending an ideal of `W₁.CoordinateRing` into the
-intermediate ring and taking the relative norm down to `W₂.CoordinateRing` gives a homomorphism
-of class groups.
+For an isogeny $`\varphi` from $`W_1` to $`W_2`, extending an ideal of the coordinate ring
+({name}`WeierstrassCurve.Affine.CoordinateRing`) of $`W_1` into the intermediate ring and taking the
+relative norm down to the coordinate ring of $`W_2` gives a homomorphism of class groups.
 
 ## Main definitions
 
-* `TauCeti.Isogeny.pushClassMonoidHom`: the multiplicative form,
-  `ClassGroup W₁.CoordinateRing →* ClassGroup W₂.CoordinateRing`.
-* `TauCeti.Isogeny.pushClass`: the same map written additively, which is the form the point
+* {forward}`TauCeti.Isogeny.pushClassMonoidHom`: the multiplicative form,
+  a {name}`MonoidHom` from the {name}`ClassGroup` of the coordinate ring of $`W_1` to the
+  {name}`ClassGroup` of the coordinate ring of $`W_2`.
+* {forward}`TauCeti.Isogeny.pushClass`: the same map written additively, which is the form the point
   group consumes.
 
 ## Main results
 
-* `TauCeti.Isogeny.pushClassMonoidHom_apply`: the map on a class is the relative norm of that
-  class extended into the intermediate ring.
-* `TauCeti.Isogeny.pushClassMonoidHom_mk0`: when the source coordinate ring is normal, the map on
-  the class of an integral ideal is the relative norm of its extension.
-* `TauCeti.Isogeny.pushClassMonoidHom_mk0_eq_one_of_map_eq_top`: an integral ideal extending to the
-  unit ideal of the intermediate ring has trivial image.
-* `TauCeti.Isogeny.pushClass_apply`: the additive form is the multiplicative one transported
-  along `Additive`.
-* `TauCeti.Isogeny.pushClassMonoidHom_id` and `TauCeti.Isogeny.pushClass_id`: the identity
-  isogeny induces the identity on class groups.
+* {forward}`TauCeti.Isogeny.pushClassMonoidHom_apply`: the map on a class is the relative norm of
+  that class extended into the intermediate ring.
+* {forward}`TauCeti.Isogeny.pushClassMonoidHom_mk0`: when the source coordinate ring is normal, the
+  map on the class of an integral ideal is the relative norm of its extension.
+* {forward}`TauCeti.Isogeny.pushClassMonoidHom_mk0_eq_one_of_map_eq_top`: an integral ideal
+  extending to the unit ideal of the intermediate ring has trivial image.
+* {forward}`TauCeti.Isogeny.pushClass_apply`: the additive form is the multiplicative one
+  transported along {name}`Additive`.
+* {forward}`TauCeti.Isogeny.pushClassMonoidHom_id` and {forward}`TauCeti.Isogeny.pushClass_id`: the
+  identity isogeny induces the identity on class groups.
 
 ## Design
 
-**Every algebra structure is built here, not accepted.**
-`Isogeny.intermediateRing` is a `Subring W₁.FunctionField` carrying no `Algebra` instance over
-either coordinate ring — `IntermediateRing/Basic.lean` records that an instance would reintroduce a
-diamond — so the two structures have to come from somewhere. Taking them as arguments would leave
-the exported map a *family indexed by the caller's choice*: the hypotheses do not force them to be
-`toIntermediateRing` and `pullbackToIntermediateRing`, since injectivity, finiteness and
-Dedekindness are all stable under precomposing with an `F`-automorphism of the coordinate ring. So
-nothing in the signature would pin the map to the one `φ` induces, nor even make
-`(Isogeny.id W).pushClass` the identity. The definitions below therefore build both structures
-internally from the corestricted embeddings, which is what makes them *the* maps induced by `φ`,
-and what a functoriality statement and `toPointHom` need.
+*Every algebra structure is built here, not accepted.*
+{name (full := TauCeti.Isogeny.intermediateRing)}`Isogeny.intermediateRing` is a subring of the
+function field of $`W_1` carrying no {name}`Algebra` instance over either coordinate ring —
+{module}`TauCeti.AlgebraicGeometry.EllipticCurve.Isogeny.IntermediateRing.Basic` records that an
+instance would reintroduce a diamond — so the two structures have to come from somewhere. Taking
+them as arguments would leave the exported map a _family indexed by the caller's choice_: the
+hypotheses do not force them to be
+{name (full := TauCeti.Isogeny.toIntermediateRing)}`toIntermediateRing` and
+{name (full := TauCeti.Isogeny.pullbackToIntermediateRing)}`pullbackToIntermediateRing`, since
+injectivity, finiteness and Dedekindness are all stable under precomposing with an $`F`-automorphism
+of the coordinate ring. So nothing in the signature would pin the map to the one $`\varphi` induces,
+nor even make {forward}`TauCeti.Isogeny.pushClass` of {name}`TauCeti.Isogeny.id` on $`W` the
+identity. The definitions below therefore build both structures internally from the corestricted
+embeddings, which is what makes them _the_ maps induced by $`\varphi`, and what a functoriality
+statement and the point-group homomorphism need.
 
-The same applies to the ambient structures the intermediate-ring suppliers ask for,
-`Algebra W₂.CoordinateRing W₁.FunctionField` and `Algebra W₂.FunctionField W₁.FunctionField`:
-they are `φ.pullback` and `φ.fieldPullback` read as algebra structures, and their tower is
-`Isogeny.fieldPullback_algebraMap`. Taking them as arguments would need a hypothesis pinning the
-first to the pullback for `Isogeny.isScalarTower_intermediateRing` to consume; building them makes
-that hypothesis `rfl` and removes it from the signature.
+The same applies to the ambient structures the intermediate-ring suppliers ask for, an
+{name}`Algebra` structure on the function field of $`W_1` over the coordinate ring of $`W_2` and an
+{name}`Algebra` structure on the function field of $`W_1` over the function field of $`W_2`: they
+are $`\varphi`'s {name}`TauCeti.Isogeny.pullback` and $`\varphi`'s
+{name}`TauCeti.Isogeny.fieldPullback` read as algebra structures, and their tower is
+{name (full := TauCeti.Isogeny.fieldPullback_algebraMap)}`Isogeny.fieldPullback_algebraMap`. Taking
+them as arguments would need a hypothesis pinning the first to the pullback for
+{name (full := TauCeti.Isogeny.isScalarTower_intermediateRing)}`Isogeny.isScalarTower_intermediateRing`
+to consume; building them makes that hypothesis {name}`rfl` and removes it from the signature.
 
-**Every other hypothesis is discharged internally**, from suppliers that live with the object they
-describe, in the one-property-per-file `IntermediateRing/` series:
+*Every other hypothesis is discharged internally*, from suppliers that live with the object they
+describe, in the one-property-per-file IntermediateRing series:
 
 * the target coordinate ring's Dedekind property —
-  `WeierstrassCurve.Affine.isDedekindDomain_coordinateRing_of_isIntegrallyClosed`, which is why
-  target normality is what the maps ask for and the Dedekind property is not assumed;
-* `IsDedekindDomain φ.intermediateRing` — `Isogeny.isDedekindDomain_intermediateRing`, which asks
-  nothing of the function-field extension and so covers inseparable isogenies;
-* `Module.Finite W₂.CoordinateRing φ.intermediateRing` —
-  `Isogeny.moduleFinite_intermediateRing`, whose finite-normalization proof asks neither
-  separability nor normality of the source;
-* both `Module.IsTorsionFree` instances — Mathlib's `Module.isTorsionFree_iff_algebraMap_injective`
-  applied to `Isogeny.toIntermediateRing_injective` and
-  `Isogeny.pullbackToIntermediateRing_injective`. These are what make
-  `ClassGroup.extendedRelNormHom` applicable at all: its variable block requires them.
+  {name}`WeierstrassCurve.Affine.isDedekindDomain_coordinateRing_of_isIntegrallyClosed`, which is
+  why target normality is what the maps ask for and the Dedekind property is not assumed;
+* the intermediate ring of $`\varphi` is a Dedekind domain ({name}`IsDedekindDomain`) —
+  {name (full := TauCeti.Isogeny.isDedekindDomain_intermediateRing)}`Isogeny.isDedekindDomain_intermediateRing`,
+  which asks nothing of the function-field extension and so covers inseparable isogenies;
+* the intermediate ring of $`\varphi` is a finite module over the coordinate ring of $`W_2`
+  ({name}`Module.Finite`) —
+  {name (full := TauCeti.Isogeny.moduleFinite_intermediateRing)}`Isogeny.moduleFinite_intermediateRing`,
+  whose finite-normalization proof asks neither separability nor normality of the source;
+* both {name}`Module.IsTorsionFree` instances — Mathlib's
+  {name}`Module.isTorsionFree_iff_algebraMap_injective` applied to
+  {name (full := TauCeti.Isogeny.toIntermediateRing_injective)}`Isogeny.toIntermediateRing_injective`
+  and
+  {name (full := TauCeti.Isogeny.pullbackToIntermediateRing_injective)}`Isogeny.pullbackToIntermediateRing_injective`.
+  These are what make {name}`ClassGroup.extendedRelNormHom` applicable at all: its variable block
+  requires them.
 
-What remains in the maps' signature is normality of the target coordinate ring. Source normality
-is needed only by `pushClassMonoidHom_mk0`, because Mathlib's computation rule for
-`ClassGroup.mk0` assumes its source is Dedekind.
+What remains in the maps' signature is normality of the target coordinate ring. Source normality is
+needed only by {forward (full := TauCeti.Isogeny.pushClassMonoidHom_mk0)}`pushClassMonoidHom_mk0`,
+because Mathlib's computation rule for {name}`ClassGroup.mk0` assumes its source is Dedekind.
 
-`ClassGroup.extendedRelNormHom` orders its rings `A M R` — source, middle, target — so the
-instantiation is `A := W₁.CoordinateRing`, `M := φ.intermediateRing`, `R := W₂.CoordinateRing`.
+{name}`ClassGroup.extendedRelNormHom` orders its rings $`A, M, R` — source, middle, target — so the
+instantiation is $`A` the coordinate ring of $`W_1`, $`M` the intermediate ring of $`\varphi`, $`R`
+the coordinate ring of $`W_2`.
 
 ## Provenance
 
-Adapted from D. Angdinata's isogeny development, `Isogeny.lean`, by David Kurniadi Angdinata,
-declarations `pushClassMonoidHom` and `pushClass`, which builds `pushClass` by ideal extension and
-relative norm (`ClassGroup.extendedRelNormHom`) on the way to `toPointHom`.
+Adapted from D. Angdinata's isogeny development, Isogeny.lean, by David Kurniadi Angdinata,
+declarations {forward (full := TauCeti.Isogeny.pushClassMonoidHom)}`pushClassMonoidHom` and
+{forward (full := TauCeti.Isogeny.pushClass)}`pushClass`, which builds
+{forward (full := TauCeti.Isogeny.pushClass)}`pushClass` by ideal extension and relative norm
+({name}`ClassGroup.extendedRelNormHom`) on the way to the point-group homomorphism.
 
 Two adaptations are forced by how this repository states the surrounding API:
 
-* the source writes `ClassGroup.extendedRelNormHom W₂.CoordinateRing W₁.CoordinateRing
-  f.IntermediateRing`, ordering the rings target-source-middle; `TauCeti.ClassGroup`'s own
-  `extendedRelNormHom` orders them source-middle-target, so the arguments are permuted here;
-* the source obtains its algebra structures from a `letI := f.pullback.coordinateRingAlgebra`
-  inside each proof; `intermediateRing` here carries no such instance by design, so the same is
-  done from the corestricted embeddings, but inside the definition rather than inside a proof —
-  which is what lets the exported map be canonical.
+* the source writes the extended relative norm {name}`ClassGroup.extendedRelNormHom` applied to the
+  coordinate ring of $`W_2`, the coordinate ring of $`W_1` and the intermediate ring of $`f`,
+  ordering the rings target-source-middle; TauCeti's own
+  {name (full := ClassGroup.extendedRelNormHom)}`extendedRelNormHom` orders them
+  source-middle-target, so the arguments are permuted here;
+* the source obtains its algebra structures from a
+  {tactic}`letI := f.pullback.coordinateRingAlgebra` inside each proof;
+  {name (full := TauCeti.Isogeny.intermediateRing)}`intermediateRing` here carries no such instance
+  by design, so the same is done from the corestricted embeddings, but inside the definition rather
+  than inside a proof — which is what lets the exported map be canonical.
 -/
 
 public section
@@ -117,12 +139,13 @@ section PushClass
 
 variable (φ : Isogeny W₁ W₂) [IsIntegrallyClosed W₂.CoordinateRing]
 
-/-- **The class-group map induced by an isogeny**, multiplicatively: extend a class of
-`W₁.CoordinateRing` into the intermediate ring, then norm it down to `W₂.CoordinateRing`.
+/-- *The class-group map induced by an isogeny*, multiplicatively: extend a class of
+{lean}`W₁.CoordinateRing` into the intermediate ring, then norm it down to
+{lean}`W₂.CoordinateRing`.
 
 The two coordinate rings carry no map between them; the intermediate ring is what connects
-them, receiving `W₁.CoordinateRing` by inclusion and lying module-finite over
-`W₂.CoordinateRing`. -/
+them, receiving {lean}`W₁.CoordinateRing` by inclusion and lying module-finite over
+{lean}`W₂.CoordinateRing`. -/
 noncomputable def pushClassMonoidHom :
     ClassGroup W₁.CoordinateRing →* ClassGroup W₂.CoordinateRing :=
   haveI := _root_.WeierstrassCurve.Affine.isDedekindDomain_coordinateRing_of_isIntegrallyClosed W₂
@@ -143,8 +166,8 @@ noncomputable def pushClassMonoidHom :
     Module.isTorsionFree_iff_algebraMap_injective.mpr φ.pullbackToIntermediateRing_injective
   ClassGroup.extendedRelNormHom W₁.CoordinateRing φ.intermediateRing W₂.CoordinateRing
 
-/-- **The induced map on an integral ideal's class** is the relative norm, down to
-`W₂.CoordinateRing`, of the ideal extended into the intermediate ring. -/
+/-- *The induced map on an integral ideal's class* is the relative norm, down to
+{lean}`W₂.CoordinateRing`, of the ideal extended into the intermediate ring. -/
 -- The algebra structures are built by the definition rather than taken from the caller, so the
 -- statement restates them — verbatim, so that the two elaborate to the same terms.
 @[simp]
@@ -191,8 +214,8 @@ theorem pushClassMonoidHom_mk0 [IsIntegrallyClosed W₁.CoordinateRing]
     Module.isTorsionFree_iff_algebraMap_injective.mpr φ.pullbackToIntermediateRing_injective
   exact ClassGroup.extendedRelNormHom_mk0 _ _ _ I
 
-/-- **An ideal extending to the unit ideal of the intermediate ring has trivial class under the
-induced map**: the relative norm of the unit ideal is the unit ideal. -/
+/-- *An ideal extending to the unit ideal of the intermediate ring has trivial class under the
+induced map*: the relative norm of the unit ideal is the unit ideal. -/
 theorem pushClassMonoidHom_mk0_eq_one_of_map_eq_top [IsIntegrallyClosed W₁.CoordinateRing]
     (I : (Ideal W₁.CoordinateRing)⁰)
     (hI : (I : Ideal W₁.CoordinateRing).map φ.toIntermediateRing = ⊤) :
@@ -225,10 +248,10 @@ theorem pushClassMonoidHom_mk0_eq_one_of_map_eq_top [IsIntegrallyClosed W₁.Coo
     simp only [RingHom.algebraMap_toAlgebra, hI, Ideal.relNorm_top]
   rw [hnorm, map_one]
 
-/-- **The induced map on a class** is the relative norm, down to `W₂.CoordinateRing`, of that
-class extended into the intermediate ring. This is `ClassGroup.extendedRelNormHom_apply` for the
-structures the definition builds, so that consumers never have to unfold `pushClassMonoidHom`
-itself. -/
+/-- *The induced map on a class* is the relative norm, down to {lean}`W₂.CoordinateRing`, of that
+class extended into the intermediate ring. This is {name}`ClassGroup.extendedRelNormHom_apply` for
+the structures the definition builds, so that consumers never have to unfold
+{name}`pushClassMonoidHom` itself. -/
 -- The algebra structures are built by the definition rather than taken from the caller, so the
 -- statement restates them — verbatim, so that the two elaborate to the same terms.
 theorem pushClassMonoidHom_apply (c : ClassGroup W₁.CoordinateRing) :
@@ -271,19 +294,19 @@ theorem pushClassMonoidHom_apply (c : ClassGroup W₁.CoordinateRing) :
     Module.isTorsionFree_iff_algebraMap_injective.mpr φ.pullbackToIntermediateRing_injective
   exact ClassGroup.extendedRelNormHom_apply _ _ _ c
 
-/-- **The additive form of `Isogeny.pushClassMonoidHom`.** The point group is described additively
-by its class group, so this is the shape the induced map on points is built from. -/
+/-- *The additive form of {name}`Isogeny.pushClassMonoidHom`.* The point group is described
+additively by its class group, so this is the shape the induced map on points is built from. -/
 noncomputable def pushClass :
     Additive (ClassGroup W₁.CoordinateRing) →+ Additive (ClassGroup W₂.CoordinateRing) :=
   MonoidHom.toAdditive φ.pushClassMonoidHom
 
-/-- **The additive form is the multiplicative one**, transported along `Additive`. -/
+/-- *The additive form is the multiplicative one*, transported along {name}`Additive`. -/
 @[simp]
 theorem pushClass_apply (x : Additive (ClassGroup W₁.CoordinateRing)) :
     φ.pushClass x = Additive.ofMul (φ.pushClassMonoidHom x.toMul) :=
   (rfl)
 
-/-- **The identity isogeny induces the identity on class groups.** Its intermediate ring is the
+/-- *The identity isogeny induces the identity on class groups.* Its intermediate ring is the
 coordinate ring itself, so extending a class into it and norming it back down leaves the class
 unchanged. -/
 @[simp]
@@ -317,7 +340,7 @@ theorem pushClassMonoidHom_id (W : WeierstrassCurve.Affine F)
   convert key using 3
   exact congrArg RingHom.toAlgebra (id_pullbackToIntermediateRing W)
 
-/-- **The identity isogeny induces the identity**, additively. -/
+/-- *The identity isogeny induces the identity*, additively. -/
 @[simp]
 theorem pushClass_id (W : WeierstrassCurve.Affine F) [IsIntegrallyClosed W.CoordinateRing] :
     (Isogeny.id W).pushClass = AddMonoidHom.id (Additive (ClassGroup W.CoordinateRing)) := by

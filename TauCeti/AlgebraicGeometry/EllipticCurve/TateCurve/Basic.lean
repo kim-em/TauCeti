@@ -9,54 +9,66 @@ public import Mathlib.AlgebraicGeometry.EllipticCurve.Weierstrass
 public import Mathlib.RingTheory.LaurentSeries
 public import TauCeti.NumberTheory.ArithmeticFunction.Sigma.Congruence
 public import TauCeti.NumberTheory.ArithmeticFunction.Sigma.Series
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# The Tate curve over `ℤ⟦q⟧`
+# The Tate curve over $`\mathbb{Z}[\![q]\!]`
 
 The Tate curve is the Weierstrass equation
 
-`E_q : y² + xy = x³ + a₄(q) x + a₆(q)`,  `a₄(q) = -5 s₃(q)`,  `a₆(q) = -(5 s₃(q) + 7 s₅(q)) / 12`,
+$`E_q : y^2 + xy = x^3 + a_4(q) x + a_6(q)`, $`a_4(q) = -5 s_3(q)`,
+$`a_6(q) = -(5 s_3(q) + 7 s_5(q)) / 12`,
 
-where `s_k(q) = ∑_{n ≥ 1} nᵏ qⁿ / (1 - qⁿ) = ∑_{n ≥ 1} σ_k(n) qⁿ`. This file defines it as a
-Weierstrass curve over the formal power series ring `ℤ⟦q⟧`. The division by `12` in `a₆` is
-carried out on coefficients, using `12 ∣ 5 σ₃(n) + 7 σ₅(n)`, so no denominator is ever
-introduced: the curve is defined over `ℤ⟦q⟧`, and by `WeierstrassCurve.map` over `R⟦q⟧` for
-every commutative ring `R`, residue characteristics `2` and `3` included. Over a complete
-non-archimedean field `K` and `q ∈ Kˣ` with `|q| < 1` the series converge, and specialising gives
-the curve whose points are `Kˣ / qᶻ`; this file contains the formal half of that story.
+where $`s_k(q) = \sum_{n \ge 1} n^k q^n / (1 - q^n) = \sum_{n \ge 1} \sigma_k(n) q^n`. This file
+defines it as a Weierstrass curve over the formal power series ring $`\mathbb{Z}[\![q]\!]`. The
+division by $`12` in $`a_6` is carried out on coefficients, using
+$`12 \mid 5 \sigma_3(n) + 7 \sigma_5(n)`, so no denominator is ever introduced: the curve is defined
+over $`\mathbb{Z}[\![q]\!]`, and by {name}`WeierstrassCurve.map` over $`R[\![q]\!]` for every
+commutative ring $`R`, residue characteristics $`2` and $`3` included. Over a complete
+non-archimedean field $`K` and $`q \in K^x` with $`|q| < 1` the series converge, and specialising
+gives the curve whose points are $`K^x / q^z`; this file contains the formal half of that story.
 
 The formal invariants are those of the Tate curve as an elliptic curve over the Laurent series
-`ℤ⸨q⸩`: `c₄ = 1 + 240 s₃` and `c₆ = -1 + 504 s₅`, the discriminant is `q` times a unit of
-`ℤ⟦q⟧`, so that the curve is elliptic over `ℤ⸨q⸩`, and its `j`-invariant is
-`1 / q + 744 + ⋯` with integral coefficients.
+$`\mathbb{Z}(\!(q)\!)`: $`c_4 = 1 + 240 s_3` and $`c_6 = -1 + 504 s_5`, the discriminant is $`q`
+times a unit of $`\mathbb{Z}[\![q]\!]`, so that the curve is elliptic over $`\mathbb{Z}(\!(q)\!)`,
+and its $`j`-invariant is $`1 / q + 744 + \cdots` with integral coefficients.
 
 ## Main definitions
 
-* `TauCeti.divisorSumSeries k`: the series `s_k(q) = ∑_{n ≥ 1} σ_k(n) qⁿ` in `ℤ⟦q⟧`.
-* `TauCeti.tateCurve`: the Tate curve, a Weierstrass curve over `ℤ⟦q⟧`.
+* {forward}`TauCeti.divisorSumSeries` $`k`: the series $`s_k(q) = \sum_{n \ge 1} \sigma_k(n) q^n` in
+  $`\mathbb{Z}[\![q]\!]`.
+* {forward}`TauCeti.tateCurve`: the Tate curve, a Weierstrass curve over $`\mathbb{Z}[\![q]\!]`.
 
 ## Main results
 
-* `TauCeti.tateCurve_a₄` and `TauCeti.twelve_mul_tateCurve_a₆`: `a₄ = -5 s₃` and
-  `12 a₆ = -(5 s₃ + 7 s₅)`, which determine the coefficients since `ℤ⟦q⟧` is torsion-free.
-* `TauCeti.constantCoeff_tateCurve_a₄` and `TauCeti.constantCoeff_tateCurve_a₆`: at `q = 0` the
-  Tate curve is the nodal cubic `y² + xy = x³`.
-* `TauCeti.tateCurve_c₄` and `TauCeti.tateCurve_c₆`: `c₄ = 1 + 240 s₃` and `c₆ = -1 + 504 s₅`.
-* `TauCeti.constantCoeff_tateCurve_c₄`: `c₄` is `1` at `q = 0`, so it is a unit of `ℤ⟦q⟧`.
-* `TauCeti.order_tateCurve_Δ` and `TauCeti.exists_tateCurve_Δ_eq_X_mul`: `Δ = q · u` with `u` a
-  power series of constant coefficient `1`, and `Δ = q - 24 q² + ⋯`.
-* `TauCeti.exists_tateCurve_a₆_eq_X_mul`: `a₆ = q · u` with `u` a power series of constant
-  coefficient `-1`, so `a₆ = -q + ⋯`.
-* `TauCeti.exists_tateCurve_Δ_inv_eq` and `TauCeti.tateCurve_Δ_inv_notMem_range_algebraMap`:
-  over `ℤ⸨q⸩` the inverse discriminant is `q⁻¹ · v(q)` with `v = 1 + 24 q + ⋯ ∈ ℤ⟦q⟧`, and fails
-  holomorphy at the cusp (`∉ Set.range (algebraMap ℤ⟦q⟧ ℤ⸨q⸩)`).
-* `TauCeti.exists_tateCurve_j_eq`: over `ℤ⸨q⸩` the Tate curve is elliptic and
-  `j = q⁻¹ · J(q)` with `J ∈ ℤ⟦q⟧` and `J = 1 + 744 q + ⋯`.
+* {forward}`TauCeti.tateCurve_a₄` and {forward}`TauCeti.twelve_mul_tateCurve_a₆`: $`a_4 = -5 s_3`
+  and $`12 a_6 = -(5 s_3 + 7 s_5)`, which determine the coefficients since $`\mathbb{Z}[\![q]\!]` is
+  torsion-free.
+* {forward}`TauCeti.constantCoeff_tateCurve_a₄` and {forward}`TauCeti.constantCoeff_tateCurve_a₆`:
+  at $`q = 0` the Tate curve is the nodal cubic $`y^2 + xy = x^3`.
+* {forward}`TauCeti.tateCurve_c₄` and {forward}`TauCeti.tateCurve_c₆`: $`c_4 = 1 + 240 s_3` and
+  $`c_6 = -1 + 504 s_5`.
+* {forward}`TauCeti.constantCoeff_tateCurve_c₄`: $`c_4` is $`1` at $`q = 0`, so it is a unit of
+  $`\mathbb{Z}[\![q]\!]`.
+* {forward}`TauCeti.order_tateCurve_Δ` and {forward}`TauCeti.exists_tateCurve_Δ_eq_X_mul`:
+  $`\Delta = q \cdot u` with $`u` a power series of constant coefficient $`1`, and
+  $`\Delta = q - 24 q^2 + \cdots`.
+* {forward}`TauCeti.exists_tateCurve_a₆_eq_X_mul`: $`a_6 = q \cdot u` with $`u` a power series of
+  constant coefficient $`-1`, so $`a_6 = -q + \cdots`.
+* {forward}`TauCeti.exists_tateCurve_Δ_inv_eq` and
+  {forward}`TauCeti.tateCurve_Δ_inv_notMem_range_algebraMap`: over $`\mathbb{Z}(\!(q)\!)` the
+  inverse discriminant is $`q^{-1} \cdot v(q)` with
+  $`v = 1 + 24 q + \cdots \in \mathbb{Z}[\![q]\!]`, and fails holomorphy at the cusp (not in the
+  {name}`Set.range` of {name}`algebraMap` from $`\mathbb{Z}[\![q]\!]` to $`\mathbb{Z}(\!(q)\!)`).
+* {forward}`TauCeti.exists_tateCurve_j_eq`: over $`\mathbb{Z}(\!(q)\!)` the Tate curve is elliptic
+  and $`j = q^{-1} \cdot J(q)` with $`J \in \mathbb{Z}[\![q]\!]` and $`J = 1 + 744 q + \cdots`.
 
 ## References
 
-* J. H. Silverman, *Advanced Topics in the Arithmetic of Elliptic Curves*, GTM 151, §V.3.
-* J. Tate, *A review of non-Archimedean elliptic functions*, in *Elliptic curves, modular forms,
+* J. H. Silverman, _Advanced Topics in the Arithmetic of Elliptic Curves_, GTM 151, §V.3.
+* J. Tate, _A review of non-Archimedean elliptic functions_, in *Elliptic curves, modular forms,
   & Fermat's last theorem* (Hong Kong, 1993), International Press (1995), 162–184.
 -/
 
@@ -67,10 +79,11 @@ open scoped ArithmeticFunction.sigma LaurentSeries
 
 namespace TauCeti
 
-/-- **The Tate curve** `y² + xy = x³ + a₄ x + a₆` over `ℤ⟦q⟧`, with `a₄ = -5 s₃` and
-`a₆ = -(5 s₃ + 7 s₅) / 12`. The `n`-th coefficient of `a₆` is `-(5 σ₃(n) + 7 σ₅(n)) / 12`, an
-integer by `twelve_dvd_five_mul_sigma_add_seven_mul_sigma_add_two`; use
-`coeff_tateCurve_a₆` and `twelve_mul_tateCurve_a₆` rather than the definition. -/
+/-- *The Tate curve* $`y^2 + xy = x^3 + a_4 x + a_6` over $`\mathbb{Z}[\![q]\!]`, with
+$`a_4 = -5 s_3` and $`a_6 = -(5 s_3 + 7 s_5) / 12`. The $`n`-th coefficient of $`a_6` is
+$`-(5 \sigma_3(n) + 7 \sigma_5(n)) / 12`, an integer by
+{name}`twelve_dvd_five_mul_sigma_add_seven_mul_sigma_add_two`; use {forward}`coeff_tateCurve_a₆` and
+{forward}`twelve_mul_tateCurve_a₆` rather than the definition. -/
 noncomputable def tateCurve : WeierstrassCurve ℤ⟦X⟧ where
   a₁ := 1
   a₂ := 0
@@ -86,13 +99,13 @@ noncomputable def tateCurve : WeierstrassCurve ℤ⟦X⟧ where
 theorem coeff_tateCurve_a₄ (n : ℕ) : coeff n tateCurve.a₄ = -5 * σ 3 n := by
   simp [tateCurve]
 
-/-- The `n`-th coefficient of `a₆` is `-(5 σ₃(n) + 7 σ₅(n)) / 12`. -/
+/-- The {lean}`n`-th coefficient of $`a_6` is $`-(5 \sigma_3(n) + 7 \sigma_5(n)) / 12`. -/
 @[simp]
 theorem coeff_tateCurve_a₆ (n : ℕ) :
     coeff n tateCurve.a₆ = -(((5 * σ 3 n + 7 * σ 5 n) / 12 : ℕ) : ℤ) := by
   simp [tateCurve]
 
-/-- The coefficients of `a₆`: `12 · [qⁿ] a₆ = -(5 σ₃(n) + 7 σ₅(n))`. -/
+/-- The coefficients of $`a_6`: $`12 \cdot [q^n] a_6 = -(5 \sigma_3(n) + 7 \sigma_5(n))`. -/
 -- `coeff_tateCurve_a₆` already simplifies the left-hand side; `simpNF` rejects this as a simp rule.
 theorem twelve_mul_coeff_tateCurve_a₆ (n : ℕ) :
     12 * coeff n tateCurve.a₆ = -(5 * σ 3 n + 7 * σ 5 n) := by
@@ -102,14 +115,14 @@ theorem twelve_mul_coeff_tateCurve_a₆ (n : ℕ) :
   simp only [tateCurve, coeff_mk]
   linear_combination -h
 
-/-- `a₄ = -5 s₃`. -/
+/-- $`a_4 = -5 s_3`. -/
 -- Keep the coefficient and constant-coefficient simp rules: tagging this makes both redundant
 -- according to `simpNF`.
 theorem tateCurve_a₄ : tateCurve.a₄ = -5 * divisorSumSeries 3 := by
   ext n
   rw [coeff_tateCurve_a₄, ← map_ofNat C 5, ← map_neg, coeff_C_mul, coeff_divisorSumSeries]
 
-/-- `12 a₆ = -(5 s₃ + 7 s₅)`. -/
+/-- $`12 a_6 = -(5 s_3 + 7 s_5)`. -/
 @[simp]
 theorem twelve_mul_tateCurve_a₆ :
     12 * tateCurve.a₆ = -(5 * divisorSumSeries 3 + 7 * divisorSumSeries 5) := by
@@ -118,14 +131,14 @@ theorem twelve_mul_tateCurve_a₆ :
   simp only [coeff_C_mul, map_neg, map_add, coeff_divisorSumSeries]
   exact twelve_mul_coeff_tateCurve_a₆ n
 
-/-- `c₄ = 1 + 240 s₃`, the normalised Eisenstein series of weight `4`. -/
+/-- $`c_4 = 1 + 240 s_3`, the normalised Eisenstein series of weight $`4`. -/
 @[simp]
 theorem tateCurve_c₄ : tateCurve.c₄ = 1 + 240 * divisorSumSeries 3 := by
   simp only [WeierstrassCurve.c₄, WeierstrassCurve.b₂, WeierstrassCurve.b₄, tateCurve_a₁,
     tateCurve_a₂, tateCurve_a₃, tateCurve_a₄]
   ring
 
-/-- `c₆ = -1 + 504 s₅`, minus the normalised Eisenstein series of weight `6`. -/
+/-- $`c_6 = -1 + 504 s_5`, minus the normalised Eisenstein series of weight $`6`. -/
 @[simp]
 theorem tateCurve_c₆ : tateCurve.c₆ = -1 + 504 * divisorSumSeries 5 := by
   simp only [WeierstrassCurve.c₆, WeierstrassCurve.b₂, WeierstrassCurve.b₄, WeierstrassCurve.b₆,
@@ -139,13 +152,13 @@ private theorem tateCurve_Δ_eq :
     WeierstrassCurve.b₈, tateCurve_a₁, tateCurve_a₂, tateCurve_a₃]
   ring
 
-/-- `a₄` vanishes at `q = 0`. -/
+/-- $`a_4` vanishes at $`q = 0`. -/
 @[simp]
 theorem constantCoeff_tateCurve_a₄ : constantCoeff tateCurve.a₄ = 0 := by
   rw [← coeff_zero_eq_constantCoeff_apply, coeff_tateCurve_a₄]
   simp
 
-/-- `a₆` vanishes at `q = 0`. -/
+/-- $`a_6` vanishes at $`q = 0`. -/
 @[simp]
 theorem constantCoeff_tateCurve_a₆ : constantCoeff tateCurve.a₆ = 0 := by
   have h := twelve_mul_coeff_tateCurve_a₆ 0
@@ -154,7 +167,7 @@ theorem constantCoeff_tateCurve_a₆ : constantCoeff tateCurve.a₆ = 0 := by
 
 -- Not a simp lemma: `simp` already proves it from `tateCurve_c₄` and
 -- `constantCoeff_divisorSumSeries`.
-/-- `c₄` is `1` at `q = 0`, so it is a unit of `ℤ⟦q⟧`. -/
+/-- $`c_4` is $`1` at $`q = 0`, so it is a unit of $`\mathbb{Z}[\![q]\!]`. -/
 theorem constantCoeff_tateCurve_c₄ : constantCoeff tateCurve.c₄ = 1 := by
   simp
 
@@ -164,22 +177,22 @@ private theorem coeff_tateCurve_Δ :
     Finset.Nat.antidiagonal_succ, constantCoeff_tateCurve_a₆, sigma_apply,
     Nat.Prime.divisors Nat.prime_two]
 
-/-- `Δ` vanishes at `q = 0`. -/
+/-- $`\Delta` vanishes at $`q = 0`. -/
 @[simp]
 theorem constantCoeff_tateCurve_Δ : constantCoeff tateCurve.Δ = 0 :=
   coeff_tateCurve_Δ.1
 
-/-- The `q`-coefficient of `Δ` is `1`. -/
+/-- The $`q`-coefficient of $`\Delta` is $`1`. -/
 @[simp]
 theorem coeff_one_tateCurve_Δ : coeff 1 tateCurve.Δ = 1 :=
   coeff_tateCurve_Δ.2.1
 
-/-- The `q²`-coefficient of `Δ` is `-24`. -/
+/-- The $`q^2`-coefficient of $`\Delta` is $`-24`. -/
 @[simp]
 theorem coeff_two_tateCurve_Δ : coeff 2 tateCurve.Δ = -24 :=
   coeff_tateCurve_Δ.2.2
 
-/-- **`v(Δ) = v(q)`**: the discriminant of the Tate curve has order `1` in `q`. -/
+/-- *$`v(\Delta) = v(q)`*: the discriminant of the Tate curve has order $`1` in $`q`. -/
 @[simp]
 theorem order_tateCurve_Δ : tateCurve.Δ.order = 1 := by
   rw [← Nat.cast_one, order_eq_nat]
@@ -187,8 +200,9 @@ theorem order_tateCurve_Δ : tateCurve.Δ.order = 1 := by
   obtain rfl : i = 0 := by omega
   simp
 
-/-- **The discriminant of the Tate curve is `q` times a unit**: `Δ = q · u` with `u ∈ ℤ⟦q⟧` of
-constant coefficient `1`, hence invertible in `ℤ⟦q⟧`. -/
+/-- *The discriminant of the Tate curve is $`q` times a unit*: $`\Delta = q \cdot u` with
+$`u \in \mathbb{Z}[\![q]\!]` of constant coefficient $`1`, hence invertible in
+$`\mathbb{Z}[\![q]\!]`. -/
 theorem exists_tateCurve_Δ_eq_X_mul :
     ∃ u : ℤ⟦X⟧, constantCoeff u = 1 ∧ IsUnit u ∧ tateCurve.Δ = X * u := by
   obtain ⟨u, hu⟩ := X_dvd_iff.mpr constantCoeff_tateCurve_Δ
@@ -197,8 +211,9 @@ theorem exists_tateCurve_Δ_eq_X_mul :
     rwa [hu, coeff_succ_X_mul, coeff_zero_eq_constantCoeff_apply] at h
   exact ⟨u, hu₀, isUnit_iff_constantCoeff.mpr (by simp only [hu₀, isUnit_one]), hu⟩
 
-/-- **The coefficient `a₆` of the Tate curve is `q` times a unit**: `a₆ = q · u` with `u ∈ ℤ⟦q⟧` of
-constant coefficient `-1`, hence invertible in `ℤ⟦q⟧`. -/
+/-- *The coefficient $`a_6` of the Tate curve is $`q` times a unit*: $`a_6 = q \cdot u` with
+$`u \in \mathbb{Z}[\![q]\!]` of constant coefficient $`-1`, hence invertible in
+$`\mathbb{Z}[\![q]\!]`. -/
 theorem exists_tateCurve_a₆_eq_X_mul :
     ∃ u : ℤ⟦X⟧, constantCoeff u = -1 ∧ IsUnit u ∧ tateCurve.a₆ = X * u := by
   obtain ⟨u, hu⟩ := X_dvd_iff.mpr constantCoeff_tateCurve_a₆
@@ -209,7 +224,8 @@ theorem exists_tateCurve_a₆_eq_X_mul :
     omega
   exact ⟨u, hu₀, isUnit_iff_constantCoeff.mpr (by simp [hu₀]), hu⟩
 
-/-- Over the Laurent series `ℤ⸨q⸩`, where `q` is invertible, the Tate curve is elliptic. -/
+/-- Over the Laurent series $`\mathbb{Z}(\!(q)\!)`, where $`q` is invertible, the Tate curve is
+elliptic. -/
 instance isElliptic_baseChange_tateCurve : (tateCurve.baseChange ℤ⸨X⸩).IsElliptic := by
   obtain ⟨u, -, hu, hΔ⟩ := exists_tateCurve_Δ_eq_X_mul
   refine ⟨?_⟩
@@ -222,8 +238,9 @@ private theorem coeff_tateCurve_c₄_pow_three :
   simp [map_ofNat constantCoeff, tateCurve_c₄, coeff_mul, pow_succ, Finset.Nat.antidiagonal_succ,
     constantCoeff_divisorSumSeries, sigma_apply]
 
-/-- **`Δ(q)⁻¹ = 1 / q + 24 + ⋯`**: over `ℤ⸨q⸩` the inverse of the Tate discriminant is
-`q⁻¹ · v(q)` for a power series `v ∈ ℤ⟦q⟧` with `v = 1 + 24 q + ⋯`. -/
+/-- *$`\Delta(q)^{-1} = 1 / q + 24 + \cdots`*: over $`\mathbb{Z}(\!(q)\!)` the inverse of the Tate
+discriminant is $`q^{-1} \cdot v(q)` for a power series $`v \in \mathbb{Z}[\![q]\!]` with
+$`v = 1 + 24 q + \cdots`. -/
 theorem exists_tateCurve_Δ_inv_eq :
     ∃ v : ℤ⟦X⟧, constantCoeff v = 1 ∧ coeff 1 v = 24 ∧
       (((tateCurve.baseChange ℤ⸨X⸩).Δ'⁻¹ : ℤ⸨X⸩ˣ) : ℤ⸨X⸩) =
@@ -246,8 +263,9 @@ theorem exists_tateCurve_Δ_inv_eq :
     mul_mul_mul_comm, HahnSeries.single_mul_single, ← map_mul, huv]
   simp
 
-/-- The inverse discriminant `Δ⁻¹` of the Tate curve over `ℤ⸨q⸩` has a pole at `q = 0`: it does not
-lie in the subring `ℤ⟦q⟧` of formal power series holomorphic at the cusp. -/
+/-- The inverse discriminant $`\Delta^{-1}` of the Tate curve over $`\mathbb{Z}(\!(q)\!)` has a pole
+at $`q = 0`: it does not lie in the subring $`\mathbb{Z}[\![q]\!]` of formal power series
+holomorphic at the cusp. -/
 theorem tateCurve_Δ_inv_notMem_range_algebraMap :
     (((tateCurve.baseChange ℤ⸨X⸩).Δ'⁻¹ : ℤ⸨X⸩ˣ) : ℤ⸨X⸩) ∉ Set.range (algebraMap ℤ⟦X⟧ ℤ⸨X⸩) := by
   rintro ⟨P, hP⟩
@@ -260,9 +278,10 @@ theorem tateCurve_Δ_inv_notMem_range_algebraMap :
     simpa [constantCoeff_tateCurve_Δ] using congrArg (constantCoeff (R := ℤ)) h1
   exact zero_ne_one h0
 
-/-- **`j(q) = 1 / q + 744 + ⋯`**: over `ℤ⸨q⸩` the `j`-invariant of the Tate curve is `q⁻¹ · J(q)`
-for a power series `J ∈ ℤ⟦q⟧` with `J = 1 + 744 q + ⋯`. In particular `j` has a simple pole at
-`q = 0` and integral coefficients. -/
+/-- *$`j(q) = 1 / q + 744 + \cdots`*: over $`\mathbb{Z}(\!(q)\!)` the $`j`-invariant of the Tate
+curve is $`q^{-1} \cdot J(q)` for a power series $`J \in \mathbb{Z}[\![q]\!]` with
+$`J = 1 + 744 q + \cdots`. In particular $`j` has a simple pole at $`q = 0` and integral
+coefficients. -/
 theorem exists_tateCurve_j_eq :
     ∃ J : ℤ⟦X⟧, constantCoeff J = 1 ∧ coeff 1 J = 744 ∧
       (tateCurve.baseChange ℤ⸨X⸩).j = HahnSeries.single (-1) 1 * (J : ℤ⸨X⸩) := by

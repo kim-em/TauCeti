@@ -10,6 +10,8 @@ public import TauCeti.NumberTheory.LocalField.Unramified.Quadratic
 import Mathlib.FieldTheory.Finite.GaloisField
 import TauCeti.NumberTheory.LocalField.Unramified.Rigidity
 
+set_option doc.verso true
+
 /-!
 # The unramified quadratic twist at multiplicative reduction
 
@@ -24,9 +26,9 @@ multiplicative-reduction hypothesis, but a chosen equation of its twist need not
 
 ## References
 
-* [J. Silverman, *The Arithmetic of Elliptic Curves*][silverman2009], VII.5 and X.2.
-* J. H. Silverman, *Advanced Topics in the Arithmetic of Elliptic Curves*, V.5.
-* [J.-P. Serre, *Corps Locaux*][serre1968], Chapter III, §5.
+* {cite "silverman2009"}[J. Silverman, _The Arithmetic of Elliptic Curves_], VII.5 and X.2.
+* J. H. Silverman, _Advanced Topics in the Arithmetic of Elliptic Curves_, V.5.
+* {cite "serre1968"}[J.-P. Serre, _Corps Locaux_], Chapter III, §5.
 -/
 
 public section

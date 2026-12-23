@@ -9,116 +9,135 @@ public import Mathlib.RingTheory.Localization.Away.Basic
 public import TauCeti.AlgebraicGeometry.EllipticCurve.DivisionPolynomial.Basic
 public import TauCeti.AlgebraicGeometry.EllipticCurve.GammaOneThreeForm
 import TauCeti.AlgebraicGeometry.EllipticCurve.Affine.Formula.VariableChange
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# Elliptic curves with a basis of their `3`-torsion
+# Elliptic curves with a basis of their $`3`-torsion
 
-For `μ : R`, the **level-three normal form** is the Weierstrass curve
+For $`\mu : R`, the *level-three normal form* is the Weierstrass curve
 
-`Y² + 3μXY + (μ³ - 1)Y = X³`,
+$`Y^2 + 3\mu XY + (\mu^3 - 1)Y = X^3`,
 
-that is, `a₁ = 3μ`, `a₃ = μ³ - 1` and `a₂ = a₄ = a₆ = 0`
-(`WeierstrassCurve.levelThreeNormalForm`). Its invariants are
+that is, $`a_1 = 3\mu`, $`a_3 = \mu^3 - 1` and $`a_2 = a_4 = a_6 = 0`
+({forward}`WeierstrassCurve.levelThreeNormalForm`). Its invariants are
 
-  `c₄ = 9μ (μ³ + 8)`, `Δ = 27 (μ³ - 1)³`, `j = 27μ³ (μ³ + 8)³ / (μ³ - 1)³`,
+  $`c_4 = 9\mu (\mu^3 + 8)`, $`\Delta = 27 (\mu^3 - 1)^3`,
+  $`j = 27\mu^3 (\mu^3 + 8)^3 / (\mu^3 - 1)^3`,
 
-so it is elliptic exactly when `3` and `μ³ - 1` are units. When it is, the point `P = (0, 0)` is a
-flex with tangent `Y = 0`, so it has order `3`. If `ζ² + ζ + 1 = 0`, the point
+so it is elliptic exactly when $`3` and $`\mu^3 - 1` are units. When it is, the point $`P = (0, 0)`
+is a flex with tangent $`Y = 0`, so it has order $`3`. If $`\zeta^2 + \zeta + 1 = 0`, the point
 
-`Q = (-(μ² + μ + 1), (μ² + μ + 1)(μ - ζ))`
+$`Q = (-(\mu^2 + \mu + 1), (\mu^2 + \mu + 1)(\mu - \zeta))`
 
-also lies on the curve and, when the curve is elliptic, has order `3`; since `μ² + μ + 1` divides
-`μ³ - 1`, its `x`-coordinate differs from that of `P` in every fibre, so `P` and `Q` then form a
-basis of the `3`-torsion.
+also lies on the curve and, when the curve is elliptic, has order $`3`; since $`\mu^2 + \mu + 1`
+divides $`\mu^3 - 1`, its $`x`-coordinate differs from that of $`P` in every fibre, so $`P` and $`Q`
+then form a basis of the $`3`-torsion.
 
-Conversely, let `W` be a Weierstrass curve over a commutative ring `R` in which `3` is a unit, and
-let `P = (x₁, y₁)` and `Q = (x₂, y₂)` be points of `W` at which the `3`-division polynomial `Ψ₃`
-vanishes, the `2`-division polynomial `ψ₂ = 2Y + a₁X + a₃` is a unit, and with `x₂ - x₁` a unit.
-Over a field these say that `P` and `Q` have order `3` and that `Q` is not `±P`, so that `(P, Q)`
-is a basis of the `3`-torsion; over a ring they say that `P` and `Q` are points killed by `3` (the
-vanishing of `Ψ₃` holds in `R` itself, not only in each fibre) that form a basis of the `3`-torsion
-at every point of `Spec R` (`WeierstrassCurve.IsThreeTorsionBasis`). Then exactly one change of
-variables, `WeierstrassCurve.toLevelThreeNormalForm`, carries `W` to a level-three normal form,
-`P` to `(0, 0)` and `Q` to the point above
-(`WeierstrassCurve.existsUnique_variableChange_levelThreeNormalForm`). The Legendre
-form attached to a basis of the `2`-torsion is unique only after the choice of an invariant
-differential, because `[-1]` fixes every point of order `2`. No such choice is needed here:
-`[-1]` moves a basis of the `3`-torsion, and the scaling `u` is determined by `P` and `Q`.
+Conversely, let $`W` be a Weierstrass curve over a commutative ring $`R` in which $`3` is a unit,
+and let $`P = (x_1, y_1)` and $`Q = (x_2, y_2)` be points of $`W` at which the $`3`-division
+polynomial $`\Psi_3` vanishes, the $`2`-division polynomial $`\psi_2 = 2Y + a_1X + a_3` is a unit,
+and with $`x_2 - x_1` a unit. Over a field these say that $`P` and $`Q` have order $`3` and that
+$`Q` is not $`\pm P`, so that $`(P, Q)` is a basis of the $`3`-torsion; over a ring they say that
+$`P` and $`Q` are points killed by $`3` (the vanishing of $`\Psi_3` holds in $`R` itself, not only
+in each fibre) that form a basis of the $`3`-torsion at every point of $`\operatorname{Spec} R`
+({forward}`WeierstrassCurve.IsThreeTorsionBasis`). Then exactly one change of variables,
+{forward}`WeierstrassCurve.toLevelThreeNormalForm`, carries $`W` to a level-three normal form, $`P`
+to $`(0, 0)` and $`Q` to the point above
+({forward}`WeierstrassCurve.existsUnique_variableChange_levelThreeNormalForm`). The Legendre form
+attached to a basis of the $`2`-torsion is unique only after the choice of an invariant
+differential, because $`[-1]` fixes every point of order $`2`. No such choice is needed here:
+$`[-1]` moves a basis of the $`3`-torsion, and the scaling $`u` is determined by $`P` and $`Q`.
 
-The construction moves `P` to the origin with horizontal tangent, after which `W` is
-`Y² + A₁XY + A₃Y = X³` (`a₂` vanishes because `Ψ₃(x₁) = 0`), and then rescales. In those
-coordinates write `Q = (X, Y)` and `v = 3A₃ + A₁X`. The scaling is `u = v / (3X)`, and
+The construction moves $`P` to the origin with horizontal tangent, after which $`W` is
+$`Y^2 + A_1XY + A_3Y = X^3` ($`a_2` vanishes because $`\Psi_3(x_1) = 0`), and then rescales. In
+those coordinates write $`Q = (X, Y)` and $`v = 3A_3 + A_1X`. The scaling is $`u = v / (3X)`, and
 
-`μ = A₁X / v`,  `ζ = (A₁X + 3Y) / v`.
+$`\mu = A_1X / v`,  $`\zeta = (A_1X + 3Y) / v`.
 
-The relation `v² = -3 ψ₂(Q)²` on the curve shows that `v` is a unit, and
-`(A₁X + 3Y)² + (A₁X + 3Y) v + v² = 0` gives `ζ² + ζ + 1 = 0`.
+The relation $`v^2 = -3 \psi_2(Q)^2` on the curve shows that $`v` is a unit, and
+$`(A_1X + 3Y)^2 + (A_1X + 3Y) v + v^2 = 0` gives $`\zeta^2 + \zeta + 1 = 0`.
 
-Finally, `WeierstrassCurve.UniversalLevelThree.curve` is the level-three normal form over
-`ℤ[μ, ζ] / (ζ² + ζ + 1)` localised away from the discriminant, that is over
-`ℤ[1/3, ζ₃][μ, 1/(μ³ - 1)]`. It is elliptic, carries the basis `(P, Q)` of its `3`-torsion, and
-every Weierstrass curve with such a basis over a ring in which `3` is a unit is isomorphic to its
-base change along exactly one ring homomorphism
-(`WeierstrassCurve.UniversalLevelThree.classifyingHom`), by exactly one change of variables matching
-the bases (`WeierstrassCurve.UniversalLevelThree.existsUnique_lift`).
+Finally, {forward}`WeierstrassCurve.UniversalLevelThree.curve` is the level-three normal form over
+$`\mathbb{Z}[\mu, \zeta] / (\zeta^2 + \zeta + 1)` localised away from the discriminant, that is over
+$`\mathbb{Z}[1/3, \zeta_3][\mu, 1/(\mu^3 - 1)]`. It is elliptic, carries the basis $`(P, Q)` of its
+$`3`-torsion, and every Weierstrass curve with such a basis over a ring in which $`3` is a unit is
+isomorphic to its base change along exactly one ring homomorphism
+({forward}`WeierstrassCurve.UniversalLevelThree.classifyingHom`), by exactly one change of variables
+matching the bases ({forward}`WeierstrassCurve.UniversalLevelThree.existsUnique_lift`).
 
 ## Main definitions
 
-* `WeierstrassCurve.levelThreeNormalForm μ`: the curve `Y² + 3μXY + (μ³ - 1)Y = X³`.
-* `WeierstrassCurve.IsThreeTorsionBasis W x₁ y₁ x₂ y₂`: `(x₁, y₁)` and `(x₂, y₂)` are points killed
-  by `3` that form a basis of the `3`-torsion of `W` in every fibre, over a ring in which `3` is a
-  unit.
-* `WeierstrassCurve.toLevelThreeNormalForm h`, `WeierstrassCurve.levelThreeParameter h`,
-  `WeierstrassCurve.levelThreeRootOfUnity h`: the change of variables carrying such a basis to
-  level-three normal form, and the `μ` and `ζ` it reaches.
-* `WeierstrassCurve.UniversalLevelThree.Ring`, `WeierstrassCurve.UniversalLevelThree.curve`: the
-  ring `ℤ[1/3, ζ₃][μ, 1/(μ³ - 1)]` and the level-three normal form over it.
-* `WeierstrassCurve.UniversalLevelThree.lift`: the classifying homomorphism of a level-three normal
-  form with a chosen root of `ζ² + ζ + 1`.
-* `WeierstrassCurve.UniversalLevelThree.classifyingHom h`: the classifying homomorphism of a
-  Weierstrass curve with a basis of its `3`-torsion.
+* {forward}`WeierstrassCurve.levelThreeNormalForm` of $`\mu`: the curve
+  $`Y^2 + 3\mu XY + (\mu^3 - 1)Y = X^3`.
+* {forward}`WeierstrassCurve.IsThreeTorsionBasis` of $`W`, $`x_1`, $`y_1`, $`x_2`, $`y_2`:
+  $`(x_1, y_1)` and $`(x_2, y_2)` are points killed by $`3` that form a basis of the $`3`-torsion
+  of $`W` in every fibre, over a ring in which $`3` is a unit.
+* {forward}`WeierstrassCurve.toLevelThreeNormalForm` of a basis $`h`,
+  {forward}`WeierstrassCurve.levelThreeParameter` of a basis $`h`,
+  {forward}`WeierstrassCurve.levelThreeRootOfUnity` of a basis $`h`: the change of variables
+  carrying such a basis to level-three normal form, and the $`\mu` and $`\zeta` it reaches.
+* {forward}`WeierstrassCurve.UniversalLevelThree.Ring`,
+  {forward}`WeierstrassCurve.UniversalLevelThree.curve`: the ring
+  $`\mathbb{Z}[1/3, \zeta_3][\mu, 1/(\mu^3 - 1)]` and the level-three normal form over it.
+* {forward}`WeierstrassCurve.UniversalLevelThree.lift`: the classifying homomorphism of a
+  level-three normal form with a chosen root of $`\zeta^2 + \zeta + 1`.
+* {forward}`WeierstrassCurve.UniversalLevelThree.classifyingHom` of a basis $`h`: the classifying
+  homomorphism of a Weierstrass curve with a basis of its $`3`-torsion.
 
 ## Main results
 
-* `WeierstrassCurve.levelThreeNormalForm_Δ`, `WeierstrassCurve.levelThreeNormalForm_j`: its
-  discriminant and `j`-invariant.
-* `WeierstrassCurve.equation_levelThreeNormalForm_basisPoint`,
-  `WeierstrassCurve.eval_Ψ₃_levelThreeNormalForm_basisPoint`: the point `Q` lies on the curve and
-  `Ψ₃` vanishes at its `x`-coordinate (it has order `3` when the curve is elliptic).
-* `WeierstrassCurve.toLevelThreeNormalForm_smul`, `WeierstrassCurve.eq_toLevelThreeNormalForm`:
-  `toLevelThreeNormalForm h` reaches a level-three normal form, and is the only change of variables
-  doing so that matches the bases.
-* `WeierstrassCurve.existsUnique_variableChange_levelThreeNormalForm`: a curve with a basis of its
-  `3`-torsion is a unique change of variables away from a level-three normal form.
-* `WeierstrassCurve.toLevelThreeNormalForm_map`: the change of variables commutes with base change.
-* `WeierstrassCurve.exists_variableChange_levelThreeNormalForm_iff`: for elliptic `W` the
+* {forward}`WeierstrassCurve.levelThreeNormalForm_Δ`,
+  {forward}`WeierstrassCurve.levelThreeNormalForm_j`: its discriminant and $`j`-invariant.
+* {forward}`WeierstrassCurve.equation_levelThreeNormalForm_basisPoint`,
+  {forward}`WeierstrassCurve.eval_Ψ₃_levelThreeNormalForm_basisPoint`: the point $`Q` lies on the
+  curve and $`\Psi_3` vanishes at its $`x`-coordinate (it has order $`3` when the curve is
+  elliptic).
+* {forward}`WeierstrassCurve.toLevelThreeNormalForm_smul`,
+  {forward}`WeierstrassCurve.eq_toLevelThreeNormalForm`:
+  {forward}`WeierstrassCurve.toLevelThreeNormalForm` of a basis $`h` reaches a level-three normal
+  form, and is the only change of variables doing so that matches the bases.
+* {forward}`WeierstrassCurve.existsUnique_variableChange_levelThreeNormalForm`: a curve with a basis
+  of its $`3`-torsion is a unique change of variables away from a level-three normal form.
+* {forward}`WeierstrassCurve.toLevelThreeNormalForm_map`: the change of variables commutes with base
+  change.
+* {forward}`WeierstrassCurve.exists_variableChange_levelThreeNormalForm_iff`: for elliptic $`W` the
   hypotheses are also necessary.
-* `WeierstrassCurve.isUnit_three_of_eval_Ψ₃_eq_zero`: on an elliptic curve, two roots of `Ψ₃`
-  differing by a unit force `3` to be a unit.
-* `WeierstrassCurve.UniversalLevelThree.existsUnique_lift`: the universal property of the
-  level-three normal form over `ℤ[1/3, ζ₃][μ, 1/(μ³ - 1)]`.
-* `WeierstrassCurve.UniversalLevelThree.map_lift`, `WeierstrassCurve.UniversalLevelThree.eq_lift`,
-  `WeierstrassCurve.UniversalLevelThree.comp_lift`: the classifying homomorphism of an elliptic
-  level-three normal form with a root of `ζ² + ζ + 1`, its uniqueness and its naturality.
-* `WeierstrassCurve.UniversalLevelThree.comp_classifyingHom`: the classifying homomorphism of a
-  basis of the `3`-torsion is natural in the base ring.
+* {forward}`WeierstrassCurve.isUnit_three_of_eval_Ψ₃_eq_zero`: on an elliptic curve, two roots of
+  $`\Psi_3` differing by a unit force $`3` to be a unit.
+* {forward}`WeierstrassCurve.UniversalLevelThree.existsUnique_lift`: the universal property of the
+  level-three normal form over $`\mathbb{Z}[1/3, \zeta_3][\mu, 1/(\mu^3 - 1)]`.
+* {forward}`WeierstrassCurve.UniversalLevelThree.map_lift`,
+  {forward}`WeierstrassCurve.UniversalLevelThree.eq_lift`,
+  {forward}`WeierstrassCurve.UniversalLevelThree.comp_lift`: the classifying homomorphism of an
+  elliptic level-three normal form with a root of $`\zeta^2 + \zeta + 1`, its uniqueness and its
+  naturality.
+* {forward}`WeierstrassCurve.UniversalLevelThree.comp_classifyingHom`: the classifying homomorphism
+  of a basis of the $`3`-torsion is natural in the base ring.
 
 ## Implementation notes
 
-`WeierstrassCurve.toLevelThreeNormalForm` and its lemmas follow `WeierstrassCurve.toTateNormalForm`,
-and the `UniversalLevelThree` namespace follows the layout of the `UniversalTate` namespace, in
-`TauCeti/AlgebraicGeometry/EllipticCurve/TateNormalForm.lean`: the ring is `Localization.Away` of
-the discriminant of a polynomial curve, and `Ring.ringHom_ext`, `lift`, `map_lift`, `comp_lift` and
-`eq_lift` correspond to the lemmas of the same names there. The polynomial ring is replaced by its
-quotient `ℤ[μ, ζ] / (ζ² + ζ + 1)`.
+{forward}`WeierstrassCurve.toLevelThreeNormalForm` and its lemmas follow
+{name (scope := "TauCeti.AlgebraicGeometry.EllipticCurve.TateNormalForm")}`WeierstrassCurve.toTateNormalForm`,
+and the UniversalLevelThree namespace follows the layout of the UniversalTate namespace, in
+{module -checked}`TauCeti.AlgebraicGeometry.EllipticCurve.TateNormalForm`: the ring is
+{name}`Localization.Away` of the discriminant of a polynomial curve, and
+{forward (full := WeierstrassCurve.UniversalLevelThree.Ring.ringHom_ext)}`Ring.ringHom_ext`,
+{forward (full := WeierstrassCurve.UniversalLevelThree.lift)}`lift`,
+{forward (full := WeierstrassCurve.UniversalLevelThree.map_lift)}`map_lift`,
+{forward (full := WeierstrassCurve.UniversalLevelThree.comp_lift)}`comp_lift` and
+{forward (full := WeierstrassCurve.UniversalLevelThree.eq_lift)}`eq_lift` correspond to the lemmas
+of the same names there. The polynomial ring is replaced by its quotient
+$`\mathbb{Z}[\mu, \zeta] / (\zeta^2 + \zeta + 1)`.
 
 ## References
 
-* N. M. Katz and B. Mazur, *Arithmetic Moduli of Elliptic Curves*, Annals of Mathematics Studies
+* N. M. Katz and B. Mazur, _Arithmetic Moduli of Elliptic Curves_, Annals of Mathematics Studies
   108, Princeton University Press, 1985, 2.2.10 and 2.2.11 (naive level-three structures as
   rigidifiers).
-* [J. Silverman, *The Arithmetic of Elliptic Curves*][silverman2009], Appendix A, Proposition 1.3,
-  for the normal form `Y² + a₁XY + a₃Y = X³` at a point of order `3`.
+* {cite "silverman2009"}[J. Silverman, _The Arithmetic of Elliptic Curves_], Appendix A, Proposition
+  1.3, for the normal form $`Y^2 + a_1XY + a_3Y = X^3` at a point of order $`3`.
 -/
 
 public section
@@ -129,18 +148,19 @@ variable {R : Type*} [CommRing R]
 
 /-! ### The level-three normal form -/
 
-/-- The Weierstrass curve `Y² + 3μXY + (μ³ - 1)Y = X³` in **level-three normal form**:
-`a₁ = 3μ`, `a₃ = μ³ - 1` and `a₂ = a₄ = a₆ = 0`. With a root `ζ` of `ζ² + ζ + 1`, the points
-`(0, 0)` and `(-(μ² + μ + 1), (μ² + μ + 1)(μ - ζ))` form a basis of its `3`-torsion when it is
-elliptic, that is, when `3` and `μ³ - 1` are units. It is the case `a₁ = 3μ`, `a₃ = μ³ - 1` of
-`WeierstrassCurve.gammaOneThreeForm`. -/
+/-- The Weierstrass curve $`Y^2 + 3\mu XY + (\mu^3 - 1)Y = X^3` in *level-three normal form*:
+$`a_1 = 3\mu`, $`a_3 = \mu^3 - 1` and $`a_2 = a_4 = a_6 = 0`. With a root $`\zeta` of
+$`\zeta^2 + \zeta + 1`, the points $`(0, 0)` and
+$`(-(\mu^2 + \mu + 1), (\mu^2 + \mu + 1)(\mu - \zeta))` form a basis of its $`3`-torsion when it is
+elliptic, that is, when $`3` and $`\mu^3 - 1` are units. It is the case $`a_1 = 3\mu`,
+$`a_3 = \mu^3 - 1` of {name}`WeierstrassCurve.gammaOneThreeForm`. -/
 def levelThreeNormalForm (μ : R) : WeierstrassCurve R :=
   gammaOneThreeForm (3 * μ) (μ ^ 3 - 1)
 
 variable (μ : R)
 
-/-- The level-three normal form is the curve `Y² + a₁XY + a₃Y = X³` with `a₁ = 3μ` and
-`a₃ = μ³ - 1`. -/
+/-- The level-three normal form is the curve $`Y^2 + a_1XY + a_3Y = X^3` with $`a_1 = 3\mu` and
+$`a_3 = \mu^3 - 1`. -/
 theorem levelThreeNormalForm_eq_gammaOneThreeForm :
     levelThreeNormalForm μ = gammaOneThreeForm (3 * μ) (μ ^ 3 - 1) :=
   (rfl)
@@ -178,21 +198,21 @@ theorem levelThreeNormalForm_c₄ : (levelThreeNormalForm μ).c₄ = 9 * μ * (�
   rw [levelThreeNormalForm_eq_gammaOneThreeForm, gammaOneThreeForm_c₄]
   ring
 
-/-- The discriminant of the level-three normal form `Y² + 3μXY + (μ³ - 1)Y = X³` is
-`27 (μ³ - 1)³`. -/
+/-- The discriminant of the level-three normal form $`Y^2 + 3\mu XY + (\mu^3 - 1)Y = X^3` is
+$`27 (\mu^3 - 1)^3`. -/
 @[simp]
 theorem levelThreeNormalForm_Δ : (levelThreeNormalForm μ).Δ = 27 * (μ ^ 3 - 1) ^ 3 := by
   rw [levelThreeNormalForm_eq_gammaOneThreeForm, gammaOneThreeForm_Δ]
   ring
 
-/-- The level-three normal form is elliptic exactly when `3` and `μ³ - 1` are units. -/
+/-- The level-three normal form is elliptic exactly when $`3` and $`\mu^3 - 1` are units. -/
 theorem isElliptic_levelThreeNormalForm_iff :
     (levelThreeNormalForm μ).IsElliptic ↔ IsUnit (3 : R) ∧ IsUnit (μ ^ 3 - 1) := by
   rw [isElliptic_iff, levelThreeNormalForm_Δ, show (27 : R) = 3 ^ 3 by norm_num, IsUnit.mul_iff,
     isUnit_pow_iff three_ne_zero, isUnit_pow_iff three_ne_zero]
 
-/-- The `j`-invariant of the level-three normal form `Y² + 3μXY + (μ³ - 1)Y = X³` is
-`27μ³ (μ³ + 8)³ / (μ³ - 1)³`. -/
+/-- The {name}`j`-invariant of the level-three normal form $`Y^2 + 3\mu XY + (\mu^3 - 1)Y = X^3` is
+$`27\mu^3 (\mu^3 + 8)^3 / (\mu^3 - 1)^3`. -/
 theorem levelThreeNormalForm_j {F : Type*} [Field F] (μ : F) [(levelThreeNormalForm μ).IsElliptic] :
     (levelThreeNormalForm μ).j = 27 * μ ^ 3 * (μ ^ 3 + 8) ^ 3 / (μ ^ 3 - 1) ^ 3 := by
   obtain ⟨h3, _⟩ := (isElliptic_levelThreeNormalForm_iff μ).mp inferInstance
@@ -201,25 +221,25 @@ theorem levelThreeNormalForm_j {F : Type*} [Field F] (μ : F) [(levelThreeNormal
   field_simp
   ring
 
-/-- The point `(0, 0)` lies on the level-three normal form. -/
+/-- The point $`(0, 0)` lies on the level-three normal form. -/
 theorem equation_levelThreeNormalForm_zero : (levelThreeNormalForm μ).toAffine.Equation 0 0 :=
   Affine.equation_zero.mpr (levelThreeNormalForm_a₆ μ)
 
-/-- On the level-three normal form the `3`-division polynomial `Ψ₃` vanishes at `0`: when the curve
-is elliptic, the origin is a point of order `3`. -/
+/-- On the level-three normal form the $`3`-division polynomial {name}`Ψ₃` vanishes at $`0`: when
+the curve is elliptic, the origin is a point of order $`3`. -/
 @[simp]
 theorem eval_Ψ₃_levelThreeNormalForm_zero : (levelThreeNormalForm μ).Ψ₃.eval 0 = 0 := by
   simp [eval_Ψ₃]
 
-/-- On the level-three normal form the `2`-division polynomial `ψ₂` takes the value `μ³ - 1` at
-`(0, 0)`. -/
+/-- On the level-three normal form the $`2`-division polynomial {name}`ψ₂` takes the value
+$`\mu^3 - 1` at $`(0, 0)`. -/
 @[simp]
 theorem evalEval_ψ₂_levelThreeNormalForm_zero :
     (levelThreeNormalForm μ).ψ₂.evalEval 0 0 = μ ^ 3 - 1 := by
   simp [ψ₂]
 
-/-- If `ζ² + ζ + 1 = 0`, the point `(-(μ² + μ + 1), (μ² + μ + 1)(μ - ζ))` lies on the level-three
-normal form. -/
+/-- If $`\zeta^2 + \zeta + 1 = 0`, the point $`(-(\mu^2 + \mu + 1), (\mu^2 + \mu + 1)(\mu - \zeta))`
+lies on the level-three normal form. -/
 theorem equation_levelThreeNormalForm_basisPoint {ζ : R} (hζ : ζ ^ 2 + ζ + 1 = 0) :
     (levelThreeNormalForm μ).toAffine.Equation (-(μ ^ 2 + μ + 1))
       ((μ ^ 2 + μ + 1) * (μ - ζ)) := by
@@ -228,16 +248,16 @@ theorem equation_levelThreeNormalForm_basisPoint {ζ : R} (hζ : ζ ^ 2 + ζ + 1
     levelThreeNormalForm_a₄, levelThreeNormalForm_a₆]
   linear_combination (μ ^ 2 + μ + 1) ^ 2 * hζ
 
-/-- On the level-three normal form the `3`-division polynomial `Ψ₃` vanishes at `-(μ² + μ + 1)`:
-when the curve is elliptic, the points above it have order `3`. -/
+/-- On the level-three normal form the $`3`-division polynomial {name}`Ψ₃` vanishes at
+$`-(\mu^2 + \mu + 1)`: when the curve is elliptic, the points above it have order $`3`. -/
 theorem eval_Ψ₃_levelThreeNormalForm_basisPoint :
     (levelThreeNormalForm μ).Ψ₃.eval (-(μ ^ 2 + μ + 1)) = 0 := by
   rw [eval_Ψ₃, levelThreeNormalForm_b₂, levelThreeNormalForm_b₄, levelThreeNormalForm_b₆,
     levelThreeNormalForm_b₈]
   ring
 
-/-- On the level-three normal form the `2`-division polynomial `ψ₂` takes the value
-`-(2ζ + 1)(μ² + μ + 1)` at `(-(μ² + μ + 1), (μ² + μ + 1)(μ - ζ))`. -/
+/-- On the level-three normal form the $`2`-division polynomial {name}`ψ₂` takes the value
+$`-(2\zeta + 1)(\mu^2 + \mu + 1)` at $`(-(\mu^2 + \mu + 1), (\mu^2 + \mu + 1)(\mu - \zeta))`. -/
 theorem evalEval_ψ₂_levelThreeNormalForm_basisPoint (ζ : R) :
     (levelThreeNormalForm μ).ψ₂.evalEval (-(μ ^ 2 + μ + 1)) ((μ ^ 2 + μ + 1) * (μ - ζ)) =
       -(2 * ζ + 1) * (μ ^ 2 + μ + 1) := by
@@ -250,35 +270,35 @@ theorem map_levelThreeNormalForm {A : Type*} [CommRing A] (φ : R →+* A) :
     (levelThreeNormalForm μ).map φ = levelThreeNormalForm (φ μ) := by
   simp [levelThreeNormalForm_eq_gammaOneThreeForm, map_ofNat]
 
-/-! ### Bases of the `3`-torsion -/
+/-! ### Bases of the $`3`-torsion -/
 
-/-- The points `P = (x₁, y₁)` and `Q = (x₂, y₂)` are points killed by `3` that form a **basis of the
-`3`-torsion** of `W` in every fibre, over a ring in which `3` is a unit: they lie on `W`, the
-`3`-division polynomial `Ψ₃` vanishes at both (in `R` itself, which over a non-reduced ring is
-stronger than vanishing in each fibre), the `2`-division polynomial `ψ₂ = 2Y + a₁X + a₃` is a unit
-at both, and `x₂ - x₁` is a unit. Over a field these say that `P` and `Q` have order `3` and that
-`Q` is not `±P`. -/
+/-- The points $`P = (x_1, y_1)` and $`Q = (x_2, y_2)` are points killed by $`3` that form a *basis
+of the $`3`-torsion* of {lean}`W` in every fibre, over a ring in which $`3` is a unit: they lie on
+{lean}`W`, the $`3`-division polynomial {name}`Ψ₃` vanishes at both (in {lean}`R` itself, which over
+a non-reduced ring is stronger than vanishing in each fibre), the $`2`-division polynomial
+$`\psi_2 = 2Y + a_1X + a_3` is a unit at both, and $`x_2 - x_1` is a unit. Over a field these say
+that $`P` and $`Q` have order $`3` and that $`Q` is not $`\pm P`. -/
 structure IsThreeTorsionBasis (W : WeierstrassCurve R) (x₁ y₁ x₂ y₂ : R) : Prop where
-  /-- `3` is a unit. -/
+  /-- $`3` is a unit. -/
   isUnit_three : IsUnit (3 : R)
-  /-- `P` lies on `W`. -/
+  /-- $`P` lies on {lean}`W`. -/
   equation_fst : W.toAffine.Equation x₁ y₁
-  /-- `Q` lies on `W`. -/
+  /-- $`Q` lies on {lean}`W`. -/
   equation_snd : W.toAffine.Equation x₂ y₂
-  /-- `Ψ₃` vanishes at `P`. -/
+  /-- {name}`Ψ₃` vanishes at $`P`. -/
   eval_Ψ₃_fst : W.Ψ₃.eval x₁ = 0
-  /-- `Ψ₃` vanishes at `Q`. -/
+  /-- {name}`Ψ₃` vanishes at $`Q`. -/
   eval_Ψ₃_snd : W.Ψ₃.eval x₂ = 0
-  /-- `ψ₂` is a unit at `P`. -/
+  /-- {name}`ψ₂` is a unit at $`P`. -/
   isUnit_ψ₂_fst : IsUnit (W.ψ₂.evalEval x₁ y₁)
-  /-- `ψ₂` is a unit at `Q`. -/
+  /-- {name}`ψ₂` is a unit at $`Q`. -/
   isUnit_ψ₂_snd : IsUnit (W.ψ₂.evalEval x₂ y₂)
-  /-- The `x`-coordinates of `P` and `Q` differ by a unit. -/
+  /-- The $`x`-coordinates of $`P` and $`Q` differ by a unit. -/
   isUnit_sub : IsUnit (x₂ - x₁)
 
 variable {W : WeierstrassCurve R} {x₁ y₁ x₂ y₂ : R}
 
-/-- A basis of the `3`-torsion remains one after base change. -/
+/-- A basis of the $`3`-torsion remains one after base change. -/
 theorem IsThreeTorsionBasis.map (h : W.IsThreeTorsionBasis x₁ y₁ x₂ y₂) {A : Type*} [CommRing A]
     (φ : R →+* A) : (W.map φ).IsThreeTorsionBasis (φ x₁) (φ y₁) (φ x₂) (φ y₂) where
   isUnit_three := by simpa only [map_ofNat] using h.isUnit_three.map φ
@@ -294,9 +314,10 @@ theorem IsThreeTorsionBasis.map (h : W.IsThreeTorsionBasis x₁ y₁ x₂ y₂) 
     exact h.isUnit_ψ₂_snd.map φ
   isUnit_sub := by simpa using h.isUnit_sub.map φ
 
-/-- **Roots of `Ψ₃` in characteristic `3`.** On an elliptic curve, if the `3`-division polynomial
-`Ψ₃` vanishes at `x₁` and at `x₂` and `x₂ - x₁` is a unit, then `3` is a unit. Over a field of
-characteristic `3`, the polynomial `Ψ₃ = b₂X³ + b₈` of a nonsingular curve has at most one root. -/
+/-- *Roots of {name}`Ψ₃` in characteristic $`3`.* On an elliptic curve, if the $`3`-division
+polynomial {name}`Ψ₃` vanishes at {lean}`x₁` and at {lean}`x₂` and $`x_2 - x_1` is a unit, then $`3`
+is a unit. Over a field of characteristic $`3`, the polynomial $`\Psi_3 = b_2X^3 + b_8` of a
+nonsingular curve has at most one root. -/
 theorem isUnit_three_of_eval_Ψ₃_eq_zero [W.IsElliptic] (h₁ : W.Ψ₃.eval x₁ = 0)
     (h₂ : W.Ψ₃.eval x₂ = 0) (hx : IsUnit (x₂ - x₁)) : IsUnit (3 : R) := by
   rw [eval_Ψ₃] at h₁ h₂
@@ -317,9 +338,9 @@ theorem isUnit_three_of_eval_Ψ₃_eq_zero [W.IsElliptic] (h₁ : W.Ψ₃.eval x
 
 /-! ### Changes of variables to level-three normal form -/
 
-/-- On `Y² + a₁XY + a₃Y = X³`, let `(x, y)` be a point at which `3`, `ψ₂ = 2y + a₁x + a₃` are units
-and `3x³ + a₁²x² + 3a₁a₃x + 3a₃² = Ψ₃(x) / x` vanishes. Then `v = 3a₃ + a₁x` is a unit, because
-`v² = -3ψ₂²`. -/
+/-- On $`Y^2 + a_1XY + a_3Y = X^3`, let $`(x, y)` be a point at which $`3`,
+$`\psi_2 = 2y + a_1x + a_3` are units and $`3x^3 + a_1^2x^2 + 3a_1a_3x + 3a_3^2 = \Psi_3(x) / x`
+vanishes. Then $`v = 3a_3 + a_1x` is a unit, because $`v^2 = -3\psi_2^2`. -/
 private theorem isUnit_scaling {a₁ a₃ x y : R} (h3 : IsUnit (3 : R))
     (hψ : IsUnit (2 * y + a₁ * x + a₃)) (hE : y ^ 2 + a₁ * x * y + a₃ * y = x ^ 3)
     (hF : 3 * x ^ 3 + a₁ ^ 2 * x ^ 2 + 3 * a₁ * a₃ * x + 3 * a₃ ^ 2 = 0) :
@@ -328,10 +349,11 @@ private theorem isUnit_scaling {a₁ a₃ x y : R} (h3 : IsUnit (3 : R))
     linear_combination 12 * hE + 4 * hF
   exact (isUnit_pow_iff two_ne_zero).mp (hv₂ ▸ h3.neg.mul (hψ.pow 2))
 
-/-- The scaling step. On `Y² + a₁XY + a₃Y = X³`, let `(x, y)` be a point with `x` a unit at which
-`3x³ + a₁²x² + 3a₁a₃x + 3a₃² = Ψ₃(x) / x` vanishes. If `u (3x) = v = 3a₃ + a₁x`, `μ v = a₁x` and
-`ζ v = a₁x + 3y`, then the scaling by `u` carries the curve to the level-three normal form with
-parameter `μ`, and `(x, y)` to `(-(μ² + μ + 1), (μ² + μ + 1)(μ - ζ))`. -/
+/-- The scaling step. On $`Y^2 + a_1XY + a_3Y = X^3`, let $`(x, y)` be a point with {lean}`x` a unit
+at which $`3x^3 + a_1^2x^2 + 3a_1a_3x + 3a_3^2 = \Psi_3(x) / x` vanishes. If
+$`u (3x) = v = 3a_3 + a_1x`, $`\mu v = a_1x` and $`\zeta v = a_1x + 3y`, then the scaling by
+{lean}`u` carries the curve to the level-three normal form with parameter {lean}`μ`, and $`(x, y)`
+to $`(-(\mu^2 + \mu + 1), (\mu^2 + \mu + 1)(\mu - \zeta))`. -/
 private theorem scaling_spec {a₁ a₃ x y : R} (h3 : IsUnit (3 : R)) (hx : IsUnit x)
     (hE : y ^ 2 + a₁ * x * y + a₃ * y = x ^ 3)
     (hF : 3 * x ^ 3 + a₁ ^ 2 * x ^ 2 + 3 * a₁ * a₃ * x + 3 * a₃ ^ 2 = 0) {u : Rˣ} {μ ζ : R}
@@ -369,16 +391,17 @@ namespace IsThreeTorsionBasis
 variable (h : W.IsThreeTorsionBasis x₁ y₁ x₂ y₂)
 
 include h in
-/-- `ψ₂(P) = 2y₁ + a₁x₁ + a₃` is a unit. -/
+/-- $`\psi_2(P) = 2y_1 + a_1x_1 + a_3` is a unit. -/
 private theorem isUnit_ψ₂_fst' : IsUnit (2 * y₁ + W.a₁ * x₁ + W.a₃) := by
   have h₁ := h.isUnit_ψ₂_fst
   rwa [ψ₂, Affine.evalEval_polynomialY] at h₁
 
 include h in
-/-- The shear step. If `σ ψ₂(P) = a₄ + 2a₂x₁ - a₁y₁ + 3x₁²`, the change of variables
-`(1, x₁, σ, y₁)` carries `W` to `Y² + A₁XY + A₃Y = X³` with `A₁ = a₁ + 2σ` and `A₃ = ψ₂(P)` (`a₂`
-vanishes because `Ψ₃(x₁) = 0`), and `Q` to the point `(X, Y) = (x₂ - x₁, y₂ - y₁ - σ (x₂ - x₁))`
-of it, at which `3X³ + A₁²X² + 3A₁A₃X + 3A₃² = Ψ₃(X) / X` vanishes. -/
+/-- The shear step. If $`\sigma \psi_2(P) = a_4 + 2a_2x_1 - a_1y_1 + 3x_1^2`, the change of
+variables $`(1, x_1, \sigma, y_1)` carries {lean}`W` to $`Y^2 + A_1XY + A_3Y = X^3` with
+$`A_1 = a_1 + 2\sigma` and $`A_3 = \psi_2(P)` ({name}`a₂` vanishes because $`\Psi_3(x_1) = 0`), and
+$`Q` to the point $`(X, Y) = (x_2 - x_1, y_2 - y_1 - \sigma (x_2 - x_1))` of it, at which
+$`3X^3 + A_1^2X^2 + 3A_1A_3X + 3A_3^2 = \Psi_3(X) / X` vanishes. -/
 private theorem shear_spec {σ : R}
     (hσ : σ * (2 * y₁ + W.a₁ * x₁ + W.a₃) = W.a₄ + 2 * x₁ * W.a₂ - y₁ * W.a₁ + 3 * x₁ ^ 2) :
     W.a₂ - σ * W.a₁ + 3 * x₁ - σ ^ 2 = 0 ∧
@@ -413,7 +436,8 @@ private theorem shear_spec {σ : R}
   exact ⟨ha₂, by linear_combination hE,
     h.isUnit_sub.mul_right_eq_zero.mp (by linear_combination hΨ)⟩
 
-/-- The shear `s = (a₄ + 2a₂x₁ - a₁y₁ + 3x₁²) / ψ₂(P)` makes the tangent at `P` horizontal. -/
+/-- The shear $`s = (a_4 + 2a_2x_1 - a_1y_1 + 3x_1^2) / \psi_2(P)` makes the tangent at $`P`
+horizontal. -/
 private theorem slope_spec :
     (W.a₄ + 2 * x₁ * W.a₂ - y₁ * W.a₁ + 3 * x₁ ^ 2) * ↑h.isUnit_ψ₂_fst.unit⁻¹ *
       (2 * y₁ + W.a₁ * x₁ + W.a₃) = W.a₄ + 2 * x₁ * W.a₂ - y₁ * W.a₁ + 3 * x₁ ^ 2 := by
@@ -422,7 +446,7 @@ private theorem slope_spec :
     exact h.isUnit_ψ₂_fst.mul_val_inv
   linear_combination (W.a₄ + 2 * x₁ * W.a₂ - y₁ * W.a₁ + 3 * x₁ ^ 2) * hψ
 
-/-- The numerator `v = 3ψ₂(P) + (a₁ + 2s)(x₂ - x₁)` of the scaling is a unit. -/
+/-- The numerator $`v = 3\psi_2(P) + (a_1 + 2s)(x_2 - x_1)` of the scaling is a unit. -/
 private theorem isUnit_scalingNumerator :
     IsUnit (3 * (2 * y₁ + W.a₁ * x₁ + W.a₃) + (W.a₁ + 2 *
       ((W.a₄ + 2 * x₁ * W.a₂ - y₁ * W.a₁ + 3 * x₁ ^ 2) * ↑h.isUnit_ψ₂_fst.unit⁻¹)) *
@@ -438,12 +462,14 @@ end IsThreeTorsionBasis
 
 variable (h : W.IsThreeTorsionBasis x₁ y₁ x₂ y₂)
 
-/-- The **change of variables to level-three normal form** of a basis `(P, Q)` of the `3`-torsion:
-`r = x₁`, `s = (a₄ + 2a₂x₁ - a₁y₁ + 3x₁²) / ψ₂(P)`, `t = y₁` and `u = v / (3 (x₂ - x₁))`, where
-`v = 3ψ₂(P) + (a₁ + 2s)(x₂ - x₁)`. It carries `W` to the level-three normal form with parameter
-`μ = levelThreeParameter h` (`toLevelThreeNormalForm_smul`), `P` to `(0, 0)` and `Q` to
-`(-(μ² + μ + 1), (μ² + μ + 1)(μ - ζ))` with `ζ = levelThreeRootOfUnity h`, and it is the only
-change of variables doing so (`eq_toLevelThreeNormalForm`). -/
+/-- The *change of variables to level-three normal form* of a basis $`(P, Q)` of the $`3`-torsion:
+$`r = x_1`, $`s = (a_4 + 2a_2x_1 - a_1y_1 + 3x_1^2) / \psi_2(P)`, $`t = y_1` and
+$`u = v / (3 (x_2 - x_1))`, where $`v = 3\psi_2(P) + (a_1 + 2s)(x_2 - x_1)`. It carries {lean}`W` to
+the level-three normal form with parameter $`\mu = \operatorname{levelThreeParameter}(h)`
+({forward}`toLevelThreeNormalForm_smul`), $`P` to $`(0, 0)` and $`Q` to
+$`(-(\mu^2 + \mu + 1), (\mu^2 + \mu + 1)(\mu - \zeta))` with
+$`\zeta = \operatorname{levelThreeRootOfUnity}(h)`, and it is the only change of variables doing so
+({forward}`eq_toLevelThreeNormalForm`). -/
 noncomputable def toLevelThreeNormalForm : VariableChange R where
   u := h.isUnit_scalingNumerator.unit * (h.isUnit_three.mul h.isUnit_sub).unit⁻¹
   r := x₁
@@ -465,20 +491,22 @@ theorem toLevelThreeNormalForm_s : (toLevelThreeNormalForm h).s =
 
 @[simp] theorem toLevelThreeNormalForm_t : (toLevelThreeNormalForm h).t = y₁ := (rfl)
 
-/-- The parameter `μ = (a₁ + 2s) / (3u)` of the level-three normal form reached by
-`toLevelThreeNormalForm h`. -/
+/-- The parameter $`\mu = (a_1 + 2s) / (3u)` of the level-three normal form reached by
+{lean}`toLevelThreeNormalForm h`. -/
 noncomputable def levelThreeParameter : R :=
   ↑(toLevelThreeNormalForm h).u⁻¹ * (W.a₁ + 2 * (toLevelThreeNormalForm h).s) *
     ↑h.isUnit_three.unit⁻¹
 
-/-- The root `ζ = μ + (y₂ - y₁ - s (x₂ - x₁)) / (u (x₂ - x₁))` of `ζ² + ζ + 1` such that
-`toLevelThreeNormalForm h` carries `Q` to `(-(μ² + μ + 1), (μ² + μ + 1)(μ - ζ))`. -/
+/-- The root $`\zeta = \mu + (y_2 - y_1 - s (x_2 - x_1)) / (u (x_2 - x_1))` of
+$`\zeta^2 + \zeta + 1` such that {lean}`toLevelThreeNormalForm h` carries $`Q` to
+$`(-(\mu^2 + \mu + 1), (\mu^2 + \mu + 1)(\mu - \zeta))`. -/
 noncomputable def levelThreeRootOfUnity : R :=
   levelThreeParameter h + ↑(toLevelThreeNormalForm h).u⁻¹ *
     (y₂ - y₁ - (toLevelThreeNormalForm h).s * (x₂ - x₁)) * ↑h.isUnit_sub.unit⁻¹
 
-/-- A change of variables `C` with `C.r = x₁`, `C.t = y₁` that satisfies the shear and scaling
-equations carries a curve through `(x₁, y₁)` to the level-three normal form with parameter `μ`. -/
+/-- A change of variables {lean}`C` with {lean}`C.r = x₁`, {lean}`C.t = y₁` that satisfies the shear
+and scaling equations carries a curve through $`(x_1, y_1)` to the level-three normal form with
+parameter {lean}`μ`. -/
 private theorem smul_eq_levelThreeNormalForm {C : VariableChange R} {μ : R} (hr : C.r = x₁)
     (ht : C.t = y₁) (hσ : C.s * (2 * y₁ + W.a₁ * x₁ + W.a₃) =
       W.a₄ + 2 * x₁ * W.a₂ - y₁ * W.a₁ + 3 * x₁ ^ 2)
@@ -499,8 +527,8 @@ private theorem smul_eq_levelThreeNormalForm {C : VariableChange R} {μ : R} (hr
   · rw [variableChange_a₆, hr, ht, levelThreeNormalForm_a₆]
     linear_combination -(↑C.u⁻¹ : R) ^ 6 * hP
 
-/-- The properties of `toLevelThreeNormalForm h`, `levelThreeParameter h` and
-`levelThreeRootOfUnity h`. -/
+/-- The properties of {lean}`toLevelThreeNormalForm h`, {lean}`levelThreeParameter h` and
+{lean}`levelThreeRootOfUnity h`. -/
 private theorem toLevelThreeNormalForm_spec :
     levelThreeRootOfUnity h ^ 2 + levelThreeRootOfUnity h + 1 = 0 ∧
       toLevelThreeNormalForm h • W = levelThreeNormalForm (levelThreeParameter h) ∧
@@ -554,27 +582,28 @@ private theorem toLevelThreeNormalForm_spec :
   exact ⟨hζ₀, smul_eq_levelThreeNormalForm hr ht hσ hP ha₁ ha₂ ha₃, by linear_combination hX,
     by linear_combination hY + C.s * hX⟩
 
-/-- The root of unity of a basis of the `3`-torsion is a root of `ζ² + ζ + 1`. -/
+/-- The root of unity of a basis of the $`3`-torsion is a root of $`\zeta^2 + \zeta + 1`. -/
 theorem levelThreeRootOfUnity_sq_add_levelThreeRootOfUnity_add_one :
     levelThreeRootOfUnity h ^ 2 + levelThreeRootOfUnity h + 1 = 0 :=
   (toLevelThreeNormalForm_spec h).1
 
-/-- **Existence of level-three normal form.** The change of variables `toLevelThreeNormalForm h`
-carries `W` to the level-three normal form with parameter `levelThreeParameter h`. -/
+/-- *Existence of level-three normal form.* The change of variables {lean}`toLevelThreeNormalForm h`
+carries {lean}`W` to the level-three normal form with parameter {lean}`levelThreeParameter h`. -/
 theorem toLevelThreeNormalForm_smul :
     toLevelThreeNormalForm h • W = levelThreeNormalForm (levelThreeParameter h) :=
   (toLevelThreeNormalForm_spec h).2.1
 
-/-- The change of variables `toLevelThreeNormalForm h` carries `Q = (x₂, y₂)` to a point with
-`x`-coordinate `-(μ² + μ + 1)`, where `μ = levelThreeParameter h`. -/
+/-- The change of variables {lean}`toLevelThreeNormalForm h` carries $`Q = (x_2, y_2)` to a point
+with $`x`-coordinate $`-(\mu^2 + \mu + 1)`, where $`\mu = \operatorname{levelThreeParameter}(h)`. -/
 theorem toLevelThreeNormalForm_basisPoint_x :
     x₂ = (toLevelThreeNormalForm h).u ^ 2 *
       -(levelThreeParameter h ^ 2 + levelThreeParameter h + 1) + x₁ :=
   (toLevelThreeNormalForm_spec h).2.2.1
 
-/-- The change of variables `toLevelThreeNormalForm h` carries `Q = (x₂, y₂)` to a point with
-`y`-coordinate `(μ² + μ + 1)(μ - ζ)`, where `μ = levelThreeParameter h` and
-`ζ = levelThreeRootOfUnity h`. -/
+/-- The change of variables {lean}`toLevelThreeNormalForm h` carries $`Q = (x_2, y_2)` to a point
+with $`y`-coordinate $`(\mu^2 + \mu + 1)(\mu - \zeta)`, where
+$`\mu = \operatorname{levelThreeParameter}(h)` and
+$`\zeta = \operatorname{levelThreeRootOfUnity}(h)`. -/
 theorem toLevelThreeNormalForm_basisPoint_y :
     y₂ = (toLevelThreeNormalForm h).u ^ 3 * ((levelThreeParameter h ^ 2 + levelThreeParameter h +
       1) * (levelThreeParameter h - levelThreeRootOfUnity h)) + (toLevelThreeNormalForm h).u ^ 2 *
@@ -582,8 +611,8 @@ theorem toLevelThreeNormalForm_basisPoint_y :
       y₁ :=
   (toLevelThreeNormalForm_spec h).2.2.2
 
-/-- The level-three normal form reached by `toLevelThreeNormalForm h` is elliptic: its parameter
-`μ` has `μ³ - 1 = u⁻³ ψ₂(P)` a unit. -/
+/-- The level-three normal form reached by {lean}`toLevelThreeNormalForm h` is elliptic: its
+parameter $`\mu` has $`\mu^3 - 1 = u^{-3} \psi_2(P)` a unit. -/
 theorem isElliptic_levelThreeNormalForm_levelThreeParameter :
     (levelThreeNormalForm (levelThreeParameter h)).IsElliptic := by
   refine (isElliptic_levelThreeNormalForm_iff _).mpr ⟨h.isUnit_three, ?_⟩
@@ -597,7 +626,7 @@ theorem isElliptic_levelThreeNormalForm_levelThreeParameter :
   ring
 
 /-- The identities satisfied by a change of variables to level-three normal form: they determine
-`s`, `u` and `μ` in turn. -/
+$`s`, $`u` and {lean}`μ` in turn. -/
 private theorem variableChange_levelThreeNormalForm_spec {C : VariableChange R} {μ : R}
     (hr : C.r = x₁) (ht : C.t = y₁) (hC : C • W = levelThreeNormalForm μ)
     (hx₂ : x₂ = C.u ^ 2 * -(μ ^ 2 + μ + 1) + C.r) :
@@ -621,10 +650,11 @@ private theorem variableChange_levelThreeNormalForm_spec {C : VariableChange R} 
   refine ⟨by linear_combination -h₄, ?_, hu₁⟩
   linear_combination 3 * hu₃ + (x₂ - x₁) * hu₁ + 3 * C.u * (1 - μ) * hx₂
 
-/-- **Uniqueness of level-three normal form.** A change of variables carrying `W` to a level-three
-normal form, `P` to `(0, 0)` (that is, with `r = x₁` and `t = y₁`) and `Q` to a point whose
-`x`-coordinate is `-(μ² + μ + 1)` (that is, with `x₂ = u² * -(μ² + μ + 1) + r`) is
-`toLevelThreeNormalForm h`; the `y`-coordinate of `Q` is not needed. -/
+/-- *Uniqueness of level-three normal form.* A change of variables carrying {lean}`W` to a
+level-three normal form, $`P` to $`(0, 0)` (that is, with $`r = x_1` and $`t = y_1`) and $`Q` to a
+point whose $`x`-coordinate is $`-(\mu^2 + \mu + 1)` (that is, with
+$`x_2 = u^2 \cdot -(\mu^2 + \mu + 1) + r`) is {lean}`toLevelThreeNormalForm h`; the $`y`-coordinate
+of $`Q` is not needed. -/
 theorem eq_toLevelThreeNormalForm {C : VariableChange R} (hr : C.r = x₁) (ht : C.t = y₁) {μ : R}
     (hC : C • W = levelThreeNormalForm μ) (hx₂ : x₂ = C.u ^ 2 * -(μ ^ 2 + μ + 1) + C.r) :
     C = toLevelThreeNormalForm h := by
@@ -640,8 +670,8 @@ theorem eq_toLevelThreeNormalForm {C : VariableChange R} (hr : C.r = x₁) (ht :
   · exact hss
   · rw [ht, toLevelThreeNormalForm_t]
 
-/-- The parameter of the level-three normal form reached in `eq_toLevelThreeNormalForm` is
-`levelThreeParameter h`. -/
+/-- The parameter of the level-three normal form reached in {name}`eq_toLevelThreeNormalForm` is
+{lean}`levelThreeParameter h`. -/
 theorem eq_levelThreeParameter {C : VariableChange R} (hr : C.r = x₁) (ht : C.t = y₁) {μ : R}
     (hC : C • W = levelThreeNormalForm μ) (hx₂ : x₂ = C.u ^ 2 * -(μ ^ 2 + μ + 1) + C.r) :
     μ = levelThreeParameter h := by
@@ -652,8 +682,9 @@ theorem eq_levelThreeParameter {C : VariableChange R} (hr : C.r = x₁) (ht : C.
   exact ((toLevelThreeNormalForm h).u.isUnit.mul h.isUnit_three).mul_left_cancel
     (by linear_combination hμ - hμ₀)
 
-/-- For a change of variables as in `eq_toLevelThreeNormalForm` carrying `Q` to
-`(-(μ² + μ + 1), (μ² + μ + 1)(μ - ζ))`, the root of unity `ζ` is `levelThreeRootOfUnity h`. -/
+/-- For a change of variables as in {name}`eq_toLevelThreeNormalForm` carrying $`Q` to
+$`(-(\mu^2 + \mu + 1), (\mu^2 + \mu + 1)(\mu - \zeta))`, the root of unity {lean}`ζ` is
+{lean}`levelThreeRootOfUnity h`. -/
 theorem eq_levelThreeRootOfUnity {C : VariableChange R} (hr : C.r = x₁) (ht : C.t = y₁) {μ ζ : R}
     (hC : C • W = levelThreeNormalForm μ) (hx₂ : x₂ = C.u ^ 2 * -(μ ^ 2 + μ + 1) + C.r)
     (hy₂ : y₂ = C.u ^ 3 * ((μ ^ 2 + μ + 1) * (μ - ζ)) + C.u ^ 2 * C.s * -(μ ^ 2 + μ + 1) + C.t) :
@@ -679,11 +710,12 @@ theorem eq_levelThreeRootOfUnity {C : VariableChange R} (hr : C.r = x₁) (ht : 
     (by linear_combination hζ - hζ₀)
 
 include h in
-/-- **Level-three normal form.** Let `(P, Q)` be a basis of the `3`-torsion of `W`, with
-`P = (x₁, y₁)` and `Q = (x₂, y₂)`. Then exactly one change of variables carries `W` to a
-level-three normal form `Y² + 3μXY + (μ³ - 1)Y = X³`, `P` to `(0, 0)` and `Q` to
-`(-(μ² + μ + 1), (μ² + μ + 1)(μ - ζ))` for a root `ζ` of `ζ² + ζ + 1`. Here a point `(x, y)` of
-`C • W` corresponds to the point `(u²x + r, u³y + u²sx + t)` of `W`. -/
+/-- *Level-three normal form.* Let $`(P, Q)` be a basis of the $`3`-torsion of {lean}`W`, with
+$`P = (x_1, y_1)` and $`Q = (x_2, y_2)`. Then exactly one change of variables carries {lean}`W` to a
+level-three normal form $`Y^2 + 3\mu XY + (\mu^3 - 1)Y = X^3`, $`P` to $`(0, 0)` and $`Q` to
+$`(-(\mu^2 + \mu + 1), (\mu^2 + \mu + 1)(\mu - \zeta))` for a root $`\zeta` of
+$`\zeta^2 + \zeta + 1`. Here a point $`(x, y)` of $`C \cdot W` corresponds to the point
+$`(u^2x + r, u^3y + u^2sx + t)` of {lean}`W`. -/
 theorem existsUnique_variableChange_levelThreeNormalForm :
     ∃! C : VariableChange R, C.r = x₁ ∧ C.t = y₁ ∧ ∃ μ ζ : R, ζ ^ 2 + ζ + 1 = 0 ∧
       C • W = levelThreeNormalForm μ ∧ x₂ = C.u ^ 2 * -(μ ^ 2 + μ + 1) + C.r ∧
@@ -692,10 +724,11 @@ theorem existsUnique_variableChange_levelThreeNormalForm :
   exact ⟨toLevelThreeNormalForm h, ⟨rfl, rfl, _, _, hζ, hC, hx₂, hy₂⟩,
     fun _ ⟨hr, ht, _, _, _, hC, hx₂, _⟩ ↦ eq_toLevelThreeNormalForm h hr ht hC hx₂⟩
 
-/-- For elliptic `W`, a change of variables carrying `W` to a level-three normal form, `(x₁, y₁)`
-to `(0, 0)` and `(x₂, y₂)` to `(-(μ² + μ + 1), (μ² + μ + 1)(μ - ζ))` exists exactly when
-`(x₁, y₁)`, `(x₂, y₂)` is a basis of the `3`-torsion of `W`: `3` is a unit, and they are points of
-`W` at which `Ψ₃` vanishes and `ψ₂` is a unit, with `x₂ - x₁` a unit. -/
+/-- For elliptic {lean}`W`, a change of variables carrying {lean}`W` to a level-three normal form,
+$`(x_1, y_1)` to $`(0, 0)` and $`(x_2, y_2)` to
+$`(-(\mu^2 + \mu + 1), (\mu^2 + \mu + 1)(\mu - \zeta))` exists exactly when $`(x_1, y_1)`,
+$`(x_2, y_2)` is a basis of the $`3`-torsion of {lean}`W`: $`3` is a unit, and they are points of
+{lean}`W` at which {name}`Ψ₃` vanishes and {name}`ψ₂` is a unit, with $`x_2 - x_1` a unit. -/
 theorem exists_variableChange_levelThreeNormalForm_iff [W.IsElliptic] :
     (∃ C : VariableChange R, C.r = x₁ ∧ C.t = y₁ ∧ ∃ μ ζ : R, ζ ^ 2 + ζ + 1 = 0 ∧
       C • W = levelThreeNormalForm μ ∧ x₂ = C.u ^ 2 * -(μ ^ 2 + μ + 1) + C.r ∧
@@ -751,9 +784,9 @@ private theorem toLevelThreeNormalForm_map_spec {A : Type*} [CommRing A] (φ : R
     eq_levelThreeParameter (h.map φ) rfl rfl hC' hx₂,
     eq_levelThreeRootOfUnity (h.map φ) rfl rfl hC' hx₂ hy₂⟩
 
-/-- **Level-three normal form commutes with base change.** The image of `toLevelThreeNormalForm h`
-under a ring homomorphism `φ` is the change of variables to level-three normal form of the image
-basis of the `3`-torsion of `W.map φ`. -/
+/-- *Level-three normal form commutes with base change.* The image of
+{lean}`toLevelThreeNormalForm h` under a ring homomorphism {lean}`φ` is the change of variables to
+level-three normal form of the image basis of the $`3`-torsion of {lean}`W.map φ`. -/
 theorem toLevelThreeNormalForm_map {A : Type*} [CommRing A] (φ : R →+* A) :
     (toLevelThreeNormalForm h).map φ = toLevelThreeNormalForm (h.map φ) :=
   (toLevelThreeNormalForm_map_spec h φ).1
@@ -763,59 +796,64 @@ theorem levelThreeParameter_map {A : Type*} [CommRing A] (φ : R →+* A) :
     φ (levelThreeParameter h) = levelThreeParameter (h.map φ) :=
   (toLevelThreeNormalForm_map_spec h φ).2.1
 
-/-- The root of unity of a basis of the `3`-torsion commutes with base change. -/
+/-- The root of unity of a basis of the $`3`-torsion commutes with base change. -/
 theorem levelThreeRootOfUnity_map {A : Type*} [CommRing A] (φ : R →+* A) :
     φ (levelThreeRootOfUnity h) = levelThreeRootOfUnity (h.map φ) :=
   (toLevelThreeNormalForm_map_spec h φ).2.2
 
-/-! ### The universal curve with a basis of its `3`-torsion -/
+/-! ### The universal curve with a basis of its $`3`-torsion -/
 
 namespace UniversalLevelThree
 
 open MvPolynomial (X)
 
-/-- The ring `ℤ[μ, ζ] / (ζ² + ζ + 1)`, with `μ = X 0` and `ζ = X 1`. -/
+/-- The ring $`\mathbb{Z}[\mu, \zeta] / (\zeta^2 + \zeta + 1)`, with $`\mu = X 0` and
+$`\zeta = X 1`. -/
 abbrev PolyRing : Type :=
   MvPolynomial (Fin 2) ℤ ⧸ Ideal.span {(X 1 ^ 2 + X 1 + 1 : MvPolynomial (Fin 2) ℤ)}
 
-/-- The level-three normal form over `ℤ[μ, ζ] / (ζ² + ζ + 1)`, with parameter the class of `μ`. -/
+/-- The level-three normal form over $`\mathbb{Z}[\mu, \zeta] / (\zeta^2 + \zeta + 1)`, with
+parameter the class of $`\mu`. -/
 noncomputable abbrev polyCurve : WeierstrassCurve PolyRing :=
   levelThreeNormalForm (Ideal.Quotient.mk _ (X 0))
 
-/-- The ring `ℤ[1/3, ζ₃][μ, 1/(μ³ - 1)]`: the ring `ℤ[μ, ζ] / (ζ² + ζ + 1)` localised away from the
-discriminant `27 (μ³ - 1)³` of the level-three normal form with parameter `μ`. -/
+/-- The ring $`\mathbb{Z}[1/3, \zeta_3][\mu, 1/(\mu^3 - 1)]`: the ring
+$`\mathbb{Z}[\mu, \zeta] / (\zeta^2 + \zeta + 1)` localised away from the discriminant
+$`27 (\mu^3 - 1)^3` of the level-three normal form with parameter $`\mu`. -/
 abbrev Ring : Type := Localization.Away polyCurve.Δ
 
-/-- The parameter `μ` in `ℤ[1/3, ζ₃][μ, 1/(μ³ - 1)]`. -/
+/-- The parameter $`\mu` in $`\mathbb{Z}[1/3, \zeta_3][\mu, 1/(\mu^3 - 1)]`. -/
 noncomputable def parameter : Ring :=
   algebraMap PolyRing Ring (Ideal.Quotient.mk _ (X 0))
 
-/-- The primitive cube root of unity `ζ` in `ℤ[1/3, ζ₃][μ, 1/(μ³ - 1)]`. -/
+/-- The primitive cube root of unity $`\zeta` in $`\mathbb{Z}[1/3, \zeta_3][\mu, 1/(\mu^3 - 1)]`. -/
 noncomputable def rootOfUnity : Ring :=
   algebraMap PolyRing Ring (Ideal.Quotient.mk _ (X 1))
 
-/-- The root of unity `ζ` of `ℤ[1/3, ζ₃][μ, 1/(μ³ - 1)]` is a root of `ζ² + ζ + 1`. -/
+/-- The root of unity $`\zeta` of $`\mathbb{Z}[1/3, \zeta_3][\mu, 1/(\mu^3 - 1)]` is a root of
+$`\zeta^2 + \zeta + 1`. -/
 theorem rootOfUnity_sq_add_rootOfUnity_add_one : rootOfUnity ^ 2 + rootOfUnity + 1 = 0 := by
   simpa only [rootOfUnity, map_add, map_pow, map_one, map_zero] using
     congr_arg (algebraMap PolyRing Ring)
     (Ideal.Quotient.eq_zero_iff_mem.mpr (Ideal.mem_span_singleton_self _))
 
-/-- The **universal curve with a basis of its `3`-torsion**: the level-three normal form over
-`ℤ[1/3, ζ₃][μ, 1/(μ³ - 1)]`, with the basis `(0, 0)`, `(-(μ² + μ + 1), (μ² + μ + 1)(μ - ζ))`. -/
+/-- The *universal curve with a basis of its $`3`-torsion*: the level-three normal form over
+$`\mathbb{Z}[1/3, \zeta_3][\mu, 1/(\mu^3 - 1)]`, with the basis $`(0, 0)`,
+$`(-(\mu^2 + \mu + 1), (\mu^2 + \mu + 1)(\mu - \zeta))`. -/
 noncomputable abbrev curve : WeierstrassCurve Ring :=
   polyCurve.baseChange Ring
 
-/-- The universal curve is the level-three normal form with parameter `μ`. -/
+/-- The universal curve is the level-three normal form with parameter $`\mu`. -/
 theorem curve_eq : curve = levelThreeNormalForm parameter := by
   simp [baseChange, parameter]
 
-/-- The universal curve with a basis of its `3`-torsion is an elliptic curve. -/
+/-- The universal curve with a basis of its $`3`-torsion is an elliptic curve. -/
 instance : curve.IsElliptic where
   isUnit := by
     simpa only [baseChange, map_Δ] using IsLocalization.Away.algebraMap_isUnit polyCurve.Δ
 
-/-- Two ring homomorphisms out of `ℤ[1/3, ζ₃][μ, 1/(μ³ - 1)]` are equal as soon as they agree on
-`μ` and `ζ`. -/
+/-- Two ring homomorphisms out of $`\mathbb{Z}[1/3, \zeta_3][\mu, 1/(\mu^3 - 1)]` are equal as soon
+as they agree on $`\mu` and $`\zeta`. -/
 -- `high`, as for Mathlib's `Localization.algHom_ext`, so that `ext` tries this lemma before
 -- `RingHom.ext`.
 @[ext high]
@@ -828,8 +866,8 @@ theorem Ring.ringHom_ext {S : Type*} [Semiring S] {f g : Ring →+* S}
 
 variable {μ ζ : R}
 
-/-- The ring homomorphism `ℤ[μ, ζ] / (ζ² + ζ + 1) →+* R` substituting `μ` and a root `ζ` of
-`ζ² + ζ + 1`. -/
+/-- The ring homomorphism from $`\mathbb{Z}[\mu, \zeta] / (\zeta^2 + \zeta + 1)` to {lean}`R`
+substituting {lean}`μ` and a root {lean}`ζ` of $`\zeta^2 + \zeta + 1`. -/
 private noncomputable def polyLift (hζ : ζ ^ 2 + ζ + 1 = 0) : PolyRing →+* R :=
   Ideal.Quotient.lift _ (MvPolynomial.eval₂Hom (Int.castRingHom R) ![μ, ζ]) fun _ ha ↦ by
     obtain ⟨c, rfl⟩ := Ideal.mem_span_singleton'.mp ha
@@ -843,22 +881,23 @@ private theorem polyLift_mk_X_one (hζ : ζ ^ 2 + ζ + 1 = 0) :
     polyLift (μ := μ) hζ (Ideal.Quotient.mk _ (X 1)) = ζ := by
   simp [polyLift]
 
-/-- The **classifying homomorphism** `ℤ[1/3, ζ₃][μ, 1/(μ³ - 1)] →+* R` of an elliptic level-three
-normal form `Y² + 3μXY + (μ³ - 1)Y = X³` over `R` with a root `ζ` of `ζ² + ζ + 1`, sending the
-parameter to `μ` and the root of unity to `ζ`. -/
+/-- The *classifying homomorphism* from $`\mathbb{Z}[1/3, \zeta_3][\mu, 1/(\mu^3 - 1)]` to {lean}`R`
+of an elliptic level-three normal form $`Y^2 + 3\mu XY + (\mu^3 - 1)Y = X^3` over {lean}`R` with a
+root {lean}`ζ` of $`\zeta^2 + \zeta + 1`, sending the parameter to {lean}`μ` and the root of unity
+to {lean}`ζ`. -/
 noncomputable def lift (hΔ : IsUnit (levelThreeNormalForm μ).Δ) (hζ : ζ ^ 2 + ζ + 1 = 0) :
     Ring →+* R :=
   IsLocalization.Away.lift polyCurve.Δ (g := polyLift hζ) <| by
     rw [levelThreeNormalForm_Δ] at hΔ ⊢
     simpa only [map_mul, map_pow, map_sub, map_one, map_ofNat, polyLift_mk_X_zero] using hΔ
 
-/-- The classifying homomorphism sends the parameter to `μ`. -/
+/-- The classifying homomorphism sends the parameter to {lean}`μ`. -/
 @[simp]
 theorem lift_parameter (hΔ : IsUnit (levelThreeNormalForm μ).Δ) (hζ : ζ ^ 2 + ζ + 1 = 0) :
     lift hΔ hζ parameter = μ := by
   rw [lift, parameter, IsLocalization.Away.lift_eq, polyLift_mk_X_zero]
 
-/-- The classifying homomorphism sends the root of unity to `ζ`. -/
+/-- The classifying homomorphism sends the root of unity to {lean}`ζ`. -/
 @[simp]
 theorem lift_rootOfUnity (hΔ : IsUnit (levelThreeNormalForm μ).Δ) (hζ : ζ ^ 2 + ζ + 1 = 0) :
     lift hΔ hζ rootOfUnity = ζ := by
@@ -872,8 +911,9 @@ theorem map_lift (hΔ : IsUnit (levelThreeNormalForm μ).Δ) (hζ : ζ ^ 2 + ζ 
   rw [curve_eq, map_levelThreeNormalForm, lift_parameter]
 
 /-- The classifying homomorphism is unique: a ring homomorphism out of
-`ℤ[1/3, ζ₃][μ, 1/(μ³ - 1)]` along which the universal curve becomes the level-three normal form
-with parameter `μ`, and which sends the root of unity to `ζ`, is `lift`. -/
+$`\mathbb{Z}[1/3, \zeta_3][\mu, 1/(\mu^3 - 1)]` along which the universal curve becomes the
+level-three normal form with parameter {lean}`μ`, and which sends the root of unity to {lean}`ζ`, is
+{name}`lift`. -/
 theorem eq_lift (hΔ : IsUnit (levelThreeNormalForm μ).Δ) (hζ : ζ ^ 2 + ζ + 1 = 0)
     {f : Ring →+* R} (hf : curve.map f = levelThreeNormalForm μ) (hfζ : f rootOfUnity = ζ) :
     f = lift hΔ hζ := by
@@ -887,7 +927,8 @@ theorem eq_lift (hΔ : IsUnit (levelThreeNormalForm μ).Δ) (hζ : ζ ^ 2 + ζ +
   · rw [lift_rootOfUnity, hfζ]
 
 /-- The classifying homomorphism is natural in the base ring: followed by a ring homomorphism
-`φ : R →+* S`, the classifying homomorphism of `(μ, ζ)` is that of `(φ μ, φ ζ)`. -/
+{lean}`φ : R →+* S`, the classifying homomorphism of $`(\mu, \zeta)` is that of {lean}`(φ μ, φ ζ)`.
+-/
 theorem comp_lift {S : Type*} [CommRing S] (φ : R →+* S) (hΔ : IsUnit (levelThreeNormalForm μ).Δ)
     (hζ : ζ ^ 2 + ζ + 1 = 0) :
     φ.comp (lift hΔ hζ) = lift (μ := φ μ) (ζ := φ ζ)
@@ -895,46 +936,49 @@ theorem comp_lift {S : Type*} [CommRing S] (φ : R →+* S) (hΔ : IsUnit (level
       (by simpa using congr_arg φ hζ) := by
   ext <;> simp
 
-/-- The **classifying homomorphism** `ℤ[1/3, ζ₃][μ, 1/(μ³ - 1)] →+* R` of a basis `(P, Q)` of the
-`3`-torsion of `W`: the classifying homomorphism of the level-three normal form reached by
-`toLevelThreeNormalForm h`, with the root of unity `levelThreeRootOfUnity h`. -/
+/-- The *classifying homomorphism* from $`\mathbb{Z}[1/3, \zeta_3][\mu, 1/(\mu^3 - 1)]` to {lean}`R`
+of a basis $`(P, Q)` of the $`3`-torsion of {lean}`W`: the classifying homomorphism of the
+level-three normal form reached by {lean}`toLevelThreeNormalForm h`, with the root of unity
+{lean}`levelThreeRootOfUnity h`. -/
 noncomputable def classifyingHom : Ring →+* R :=
   lift (isElliptic_levelThreeNormalForm_levelThreeParameter h).isUnit
     (levelThreeRootOfUnity_sq_add_levelThreeRootOfUnity_add_one h)
 
-/-- The classifying homomorphism of a basis of the `3`-torsion sends the parameter to
-`levelThreeParameter h`. -/
+/-- The classifying homomorphism of a basis of the $`3`-torsion sends the parameter to
+{lean}`levelThreeParameter h`. -/
 @[simp]
 theorem classifyingHom_parameter : classifyingHom h parameter = levelThreeParameter h :=
   lift_parameter ..
 
-/-- The classifying homomorphism of a basis of the `3`-torsion sends the root of unity to
-`levelThreeRootOfUnity h`. -/
+/-- The classifying homomorphism of a basis of the $`3`-torsion sends the root of unity to
+{lean}`levelThreeRootOfUnity h`. -/
 @[simp]
 theorem classifyingHom_rootOfUnity : classifyingHom h rootOfUnity = levelThreeRootOfUnity h :=
   lift_rootOfUnity ..
 
 /-- The base change of the universal curve along the classifying homomorphism of a basis of the
-`3`-torsion of `W` is the level-three normal form reached by `toLevelThreeNormalForm h`. -/
+$`3`-torsion of {lean}`W` is the level-three normal form reached by
+{lean}`toLevelThreeNormalForm h`. -/
 @[simp]
 theorem map_classifyingHom :
     curve.map (classifyingHom h) = levelThreeNormalForm (levelThreeParameter h) :=
   map_lift ..
 
-/-- The classifying homomorphism of a basis of the `3`-torsion is natural in the base ring: followed
-by a ring homomorphism `φ : R →+* S`, it is the classifying homomorphism of the image basis of the
-`3`-torsion of `W.map φ`. -/
+/-- The classifying homomorphism of a basis of the $`3`-torsion is natural in the base ring:
+followed by a ring homomorphism {lean}`φ : R →+* S`, it is the classifying homomorphism of the image
+basis of the $`3`-torsion of {lean}`W.map φ`. -/
 theorem comp_classifyingHom {S : Type*} [CommRing S] (φ : R →+* S) :
     φ.comp (classifyingHom h) = classifyingHom (h.map φ) := by
   ext <;> simp [levelThreeParameter_map, levelThreeRootOfUnity_map]
 
 include h in
-/-- **The universal property of the curve with a basis of its `3`-torsion.** Let `(P, Q)` be a
-basis of the `3`-torsion of `W`, with `P = (x₁, y₁)` and `Q = (x₂, y₂)`. Then there is exactly one
-pair of a ring homomorphism `f : ℤ[1/3, ζ₃][μ, 1/(μ³ - 1)] →+* R` and a change of variables `C`
-such that `C` carries `W` to the base change of `UniversalLevelThree.curve` along `f`, `P` to
-`(0, 0)` and `Q` to the image of the universal second basis point
-`(-(μ² + μ + 1), (μ² + μ + 1)(μ - ζ))`, namely `(classifyingHom h, toLevelThreeNormalForm h)`. -/
+/-- *The universal property of the curve with a basis of its $`3`-torsion.* Let $`(P, Q)` be a basis
+of the $`3`-torsion of {lean}`W`, with $`P = (x_1, y_1)` and $`Q = (x_2, y_2)`. Then there is
+exactly one pair of a ring homomorphism $`f` from $`\mathbb{Z}[1/3, \zeta_3][\mu, 1/(\mu^3 - 1)]` to
+{lean}`R` and a change of variables $`C` such that $`C` carries {lean}`W` to the base change of
+{name}`UniversalLevelThree.curve` along $`f`, $`P` to $`(0, 0)` and $`Q` to the image of the
+universal second basis point $`(-(\mu^2 + \mu + 1), (\mu^2 + \mu + 1)(\mu - \zeta))`, namely
+{lean}`(classifyingHom h, toLevelThreeNormalForm h)`. -/
 theorem existsUnique_lift :
     ∃! p : (Ring →+* R) × VariableChange R, p.2.r = x₁ ∧ p.2.t = y₁ ∧ p.2 • W = curve.map p.1 ∧
       x₂ = p.2.u ^ 2 * p.1 (-(parameter ^ 2 + parameter + 1)) + p.2.r ∧

@@ -11,6 +11,9 @@ public import TauCeti.AlgebraicGeometry.EllipticCurve.Legendre.HassePolynomial
 import Mathlib.AlgebraicGeometry.EllipticCurve.ModelsWithJ
 import TauCeti.AlgebraicGeometry.EllipticCurve.Legendre
 import TauCeti.AlgebraicGeometry.EllipticCurve.Legendre.Supersingular
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Supersingular j-invariants
@@ -20,32 +23,33 @@ Weierstrass curves that are supersingular. In characteristics two and three this
 set is a singleton. In odd prime characteristic, a root of the Legendre Hasse polynomial
 gives a j-invariant in the set over any algebraically closed field.
 
-Over a separably closed field of odd characteristic `p` every elliptic curve is a change of
-variables away from a Legendre curve `y² = x (x - 1) (x - λ)`, which is supersingular exactly when
-`λ` is a root of the Legendre Hasse polynomial, of degree `(p - 1) / 2`. So the supersingular
-j-invariants are the values of `j(λ) = 256 (λ² - λ + 1)³ / (λ² (1 - λ)²)` at these roots, and
-there are at most `(p - 1) / 2` of them. This is the root count of the Hasse polynomial, not the
-exact number `⌊p / 12⌋ + ε` of Silverman V.4.1(c), which also needs the roots to be distinct and
-the six-to-one map `λ ↦ j(λ)`. Over an arbitrary field of
-characteristic `p` the set embeds in the one over an algebraic closure, so it is finite with at
-most `max 1 ((p - 1) / 2)` elements in every prime characteristic.
+Over a separably closed field of odd characteristic $`p` every elliptic curve is a change of
+variables away from a Legendre curve $`y^2 = x(x - 1)(x - \lambda)`, which is supersingular exactly
+when $`\lambda` is a root of the Legendre Hasse polynomial, of degree $`(p - 1) / 2`. So the
+supersingular j-invariants are the values of
+$`j(\lambda) = 256 (\lambda^2 - \lambda + 1)^3 / (\lambda^2 (1 - \lambda)^2)` at these roots, and
+there are at most $`(p - 1) / 2` of them. This is the root count of the Hasse polynomial, not the
+exact number $`\lfloor p / 12\rfloor + \varepsilon` of Silverman V.4.1(c), which also needs the
+roots to be distinct and the six-to-one map $`\lambda \mapsto j(\lambda)`. Over an arbitrary field
+of characteristic $`p` the set embeds in the one over an algebraic closure, so it is finite with at
+most {forward_lean}`max 1 ((p - 1) / 2)` elements in every prime characteristic.
 
-* `TauCeti.supersingularJInvariants` is the set of supersingular j-invariants.
-* `TauCeti.supersingularJInvariants_eq_singleton_of_char_two` and
-  `TauCeti.supersingularJInvariants_eq_singleton_of_char_three` compute the set in
+* {forward}`TauCeti.supersingularJInvariants` is the set of supersingular j-invariants.
+* {forward}`TauCeti.supersingularJInvariants_eq_singleton_of_char_two` and
+  {forward}`TauCeti.supersingularJInvariants_eq_singleton_of_char_three` compute the set in
   characteristics two and three.
-* `TauCeti.supersingularJInvariants_nonempty` proves nonemptiness over an
+* {forward}`TauCeti.supersingularJInvariants_nonempty` proves nonemptiness over an
   algebraically closed field of prime characteristic.
-* `TauCeti.supersingularJInvariants_eq_image_legendreHassePolynomial`: over a separably
+* {forward}`TauCeti.supersingularJInvariants_eq_image_legendreHassePolynomial`: over a separably
   closed field of odd characteristic, the set is the image of the roots of the Legendre Hasse
-  polynomial under `λ ↦ j(λ)`.
-* `TauCeti.finite_supersingularJInvariants` and `TauCeti.ncard_supersingularJInvariants_le`:
-  over any field of prime characteristic `p` the set is finite, with at most
-  `max 1 ((p - 1) / 2)` elements.
+  polynomial under $`\lambda \mapsto j(\lambda)`.
+* {forward}`TauCeti.finite_supersingularJInvariants` and
+  {forward}`TauCeti.ncard_supersingularJInvariants_le`: over any field of prime characteristic $`p`
+  the set is finite, with at most {forward_lean}`max 1 ((p - 1) / 2)` elements.
 
 ## References
 
-* [J. Silverman, *The Arithmetic of Elliptic Curves*][silverman2009], III.1.7 and V.4.1.
+* {cite "silverman2009"}[J. Silverman, _The Arithmetic of Elliptic Curves_], III.1.7 and V.4.1.
 -/
 
 public section
@@ -56,15 +60,16 @@ namespace TauCeti
 
 variable (K : Type*) [Field K]
 
-/-- The j-invariants of elliptic curves over `K` with trivial geometric `p`-torsion. This is the
-supersingular j-locus when `p` is the positive characteristic of `K`. At `p = 0` the set is empty,
-and at `p = 1` every elliptic curve over `K` contributes its j-invariant. -/
+/-- The j-invariants of elliptic curves over {lean}`K` with trivial geometric {lean}`p`-torsion.
+This is the supersingular j-locus when {lean}`p` is the positive characteristic of {lean}`K`. At
+$`p = 0` the set is empty, and at $`p = 1` every elliptic curve over {lean}`K` contributes its
+j-invariant. -/
 def supersingularJInvariants (p : ℕ) : Set K :=
   {j | ∃ (W : WeierstrassCurve K) (_ : W.IsElliptic), W.IsSupersingular p ∧ W.j = j}
 
 variable {K} in
-/-- A j-invariant belongs to the locus at `p` exactly when it is realized by an elliptic
-curve over `K` that is supersingular at `p`. -/
+/-- A j-invariant belongs to the locus at {lean}`p` exactly when it is realized by an elliptic
+curve over {lean}`K` that is supersingular at {lean}`p`. -/
 @[simp]
 theorem mem_supersingularJInvariants {p : ℕ} {j : K} :
     j ∈ supersingularJInvariants K p ↔
@@ -72,7 +77,8 @@ theorem mem_supersingularJInvariants {p : ℕ} {j : K} :
   Iff.rfl
 
 variable {K} in
-/-- The j-invariant of an elliptic curve supersingular at `p` belongs to the locus at `p`. -/
+/-- The j-invariant of an elliptic curve supersingular at {lean}`p` belongs to the locus at
+{lean}`p`. -/
 theorem _root_.WeierstrassCurve.IsSupersingular.j_mem_supersingularJInvariants
     {W : WeierstrassCurve K} {p : ℕ} [W.IsElliptic] (h : W.IsSupersingular p) :
     W.j ∈ supersingularJInvariants K p :=
@@ -91,13 +97,13 @@ private theorem supersingularJInvariants_eq_singleton_of_criterion {p : ℕ}
     have hj : (ofJ (0 : K)).j = 0 := ofJ_j 0
     exact ⟨ofJ 0, inferInstance, (h (ofJ 0)).mpr hj, hj⟩
 
-/-- In characteristic two, the supersingular j-locus is the singleton `{0}`. -/
+/-- In characteristic two, the supersingular j-locus is the singleton {lean}`({0} : Set K)`. -/
 theorem supersingularJInvariants_eq_singleton_of_char_two [CharP K 2] :
     supersingularJInvariants K 2 = {0} :=
   supersingularJInvariants_eq_singleton_of_criterion K
     fun W _ ↦ W.isSupersingular_iff_j_eq_zero_of_char_two
 
-/-- In characteristic three, the supersingular j-locus is the singleton `{0}`. -/
+/-- In characteristic three, the supersingular j-locus is the singleton {lean}`({0} : Set K)`. -/
 theorem supersingularJInvariants_eq_singleton_of_char_three [CharP K 3] :
     supersingularJInvariants K 3 = {0} :=
   supersingularJInvariants_eq_singleton_of_criterion K
@@ -122,10 +128,10 @@ theorem mapsTo_algebraMap_supersingularJInvariants (L : Type*) [Field L] [Algebr
   exact ⟨W.baseChange L, inferInstanceAs (W.map _).IsElliptic,
     (isSupersingular_baseChange_iff L).mpr hss, map_j W (algebraMap K L)⟩
 
-/-- **Supersingular j-invariants from Legendre parameters** (Silverman V.4.1(b)). Over a
-separably closed field of odd prime characteristic `p`, the supersingular j-invariants are the
-values of `λ ↦ 256 (λ² - λ + 1)³ / (λ² (1 - λ)²)`, the j-invariant of `y² = x (x - 1) (x - λ)`, at
-the roots of the Legendre Hasse polynomial. -/
+/-- *Supersingular j-invariants from Legendre parameters* (Silverman V.4.1(b)). Over a separably
+closed field of odd prime characteristic {lean}`p`, the supersingular j-invariants are the values of
+$`\lambda \mapsto 256 (\lambda^2 - \lambda + 1)^3 / (\lambda^2 (1 - \lambda)^2)`, the j-invariant of
+$`y^2 = x(x - 1)(x - \lambda)`, at the roots of the Legendre Hasse polynomial. -/
 theorem supersingularJInvariants_eq_image_legendreHassePolynomial {p : ℕ} [Fact p.Prime]
     [CharP K p] [IsSepClosed K] (hp : p ≠ 2) :
     supersingularJInvariants K p =
@@ -153,8 +159,8 @@ theorem supersingularJInvariants_eq_image_legendreHassePolynomial {p : ℕ} [Fac
     exact ((isSupersingular_legendre_iff_eval_legendreHassePolynomial_eq_zero l hp).mpr
       hl).j_mem_supersingularJInvariants
 
-/-- Over a separably closed field of prime characteristic `p`, there are finitely many
-supersingular j-invariants, at most `max 1 ((p - 1) / 2)` of them. -/
+/-- Over a separably closed field of prime characteristic {lean}`p`, there are finitely many
+supersingular j-invariants, at most {lean}`max 1 ((p - 1) / 2)` of them. -/
 private theorem finite_supersingularJInvariants_and_ncard_le_of_isSepClosed {p : ℕ}
     [Fact p.Prime] [CharP K p] [IsSepClosed K] :
     (supersingularJInvariants K p).Finite ∧
@@ -173,7 +179,7 @@ private theorem finite_supersingularJInvariants_and_ncard_le_of_isSepClosed {p :
     (ncard_rootSet_le _ K).trans <| (natDegree_legendreHassePolynomial _).trans_le
       (le_max_right _ _)⟩
 
-/-- **Finiteness of the supersingular j-invariants.** Over any field of prime characteristic, an
+/-- *Finiteness of the supersingular j-invariants.* Over any field of prime characteristic, an
 elliptic curve can be supersingular for only finitely many j-invariants. -/
 theorem finite_supersingularJInvariants {p : ℕ} [Fact p.Prime] [CharP K p] :
     (supersingularJInvariants K p).Finite :=
@@ -181,10 +187,10 @@ theorem finite_supersingularJInvariants {p : ℕ} [Fact p.Prime] [CharP K p] :
     (algebraMap K _).injective.injOn).subset
       (mapsTo_algebraMap_supersingularJInvariants _ p)
 
-/-- **A bound on the number of supersingular j-invariants.** Over any field of prime
-characteristic `p` there are at most `max 1 ((p - 1) / 2)` supersingular j-invariants: at most
-`(p - 1) / 2` in odd characteristic, the degree of the Legendre Hasse polynomial, and only `j = 0`
-in characteristic `2`. -/
+/-- *A bound on the number of supersingular j-invariants.* Over any field of prime characteristic
+{lean}`p` there are at most {lean}`max 1 ((p - 1) / 2)` supersingular j-invariants: at most
+$`(p - 1) / 2` in odd characteristic, the degree of the Legendre Hasse polynomial, and only $`j = 0`
+in characteristic $`2`. -/
 theorem ncard_supersingularJInvariants_le {p : ℕ} [Fact p.Prime] [CharP K p] :
     (supersingularJInvariants K p).ncard ≤ max 1 ((p - 1) / 2) := by
   obtain ⟨hfin, hcard⟩ :=

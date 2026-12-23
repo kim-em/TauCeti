@@ -12,53 +12,59 @@ public import TauCeti.NumberTheory.NumberField.QuadraticAlgebra
 import Mathlib.NumberTheory.NumberField.Units.Basic
 import Mathlib.RingTheory.QuadraticAlgebra
 import TauCeti.AlgebraicGeometry.EllipticCurve.MinimalModel.GlobalExistence
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Worked example: a principal minimal discriminant with no global minimal model
 
-Let `K = ℚ(√65)` (of class number `2`, a fact not used here) and let `θ = (1 + √65) / 2`, a
-root of `X² - X - 16`. The elliptic curve
+Let $`K = \mathbb{Q}(\sqrt{65})` (of class number $`2`, a fact not used here) and let
+$`\theta = (1 + \sqrt{65}) / 2`, a root of $`X^2 - X - 16`. The elliptic curve
 
-`E : y² = x³ + (-15221331 θ - 53748576) x + (-79617688290 θ - 281140318368)`
+$`E : y^2 = x^3 + (-15221331 \theta - 53748576) x + (-79617688290 \theta - 281140318368)`
 
-over `K` has **good reduction at every prime** of `𝓞 K`, so its minimal discriminant ideal
-`𝔇_{E/K}` is the unit ideal, as principal as an ideal can be
-(`TauCeti.WorkedExamples.minimalDiscriminantIdeal_curveSqrt65`). Yet its global-minimality class
-is nontrivial (`TauCeti.WorkedExamples.globalMinimalityClass_curveSqrt65_ne_one`): no Weierstrass
-equation of `E` is minimal at every prime of `𝓞 K`, and no equation of `E` over `𝓞 K` has unit
-discriminant. So the obstruction to a global minimal model is the class of the defect ideal, and
-not the principality of the minimal discriminant ideal (Silverman VIII.8).
+over $`K` has *good reduction at every prime* of $`\mathcal{O} K`, so its minimal discriminant ideal
+$`\mathfrak{D}_{E/K}` is the unit ideal, as principal as an ideal can be
+({forward}`TauCeti.WorkedExamples.minimalDiscriminantIdeal_curveSqrt65`). Yet its global-minimality
+class is nontrivial ({forward}`TauCeti.WorkedExamples.globalMinimalityClass_curveSqrt65_ne_one`): no
+Weierstrass equation of $`E` is minimal at every prime of $`\mathcal{O} K`, and no equation of $`E`
+over $`\mathcal{O} K` has unit discriminant. So the obstruction to a global minimal model is the
+class of the defect ideal, and not the principality of the minimal discriminant ideal (Silverman
+VIII.8).
 
-Good reduction everywhere is certified by two integral models. Over `𝓞 K` the equation `E` is
-isomorphic to an equation whose discriminant is a unit times `(1 - θ)⁹`, and to one whose
-discriminant is a unit times `θ¹⁵`. Since `θ + (1 - θ) = 1`, every prime of `𝓞 K` misses one of
-the two discriminants, and the minimal discriminant ideal divides both
-(`WeierstrassCurve.minimalDiscriminantIdeal_dvd_span_of_smul_eq_baseChange`).
+Good reduction everywhere is certified by two integral models. Over $`\mathcal{O} K` the equation
+$`E` is isomorphic to an equation whose discriminant is a unit times $`(1 - \theta)^9`, and to one
+whose discriminant is a unit times $`\theta^{15}`. Since $`\theta + (1 - \theta) = 1`, every prime
+of $`\mathcal{O} K` misses one of the two discriminants, and the minimal discriminant ideal divides
+both ({name}`WeierstrassCurve.minimalDiscriminantIdeal_dvd_span_of_smul_eq_baseChange`).
 
 The obstruction is a norm computation. The discriminant of the short equation has norm
-`N(Δ) = -2³⁶ 3²⁴ = -72¹²`. An equation over `𝓞 K` with unit discriminant `Δ'` would be related
-to `E` by a change of variables with `Δ = u¹² Δ'`, so `N(u) = ±72`. But `±72` is not a norm from
-`K`: in `a² - 65 b² = ±72 m²` with integers, reducing modulo `5` forces `5 ∣ a, b, m`, and an
-infinite descent leaves `m = 0`. This is the Hilbert symbol `(±72, 65)₅ = -1`.
+$`N(\Delta) = -2^{36} 3^{24} = -72^{12}`. An equation over $`\mathcal{O} K` with unit discriminant
+$`\Delta'` would be related to $`E` by a change of variables with $`\Delta = u^{12} \Delta'`, so
+$`N(u) = \pm72`. But $`\pm72` is not a norm from $`K`: in $`a^2 - 65 b^2 = \pm72 m^2` with integers,
+reducing modulo $`5` forces $`5 \mid a, b, m`, and an infinite descent leaves $`m = 0`. This is the
+Hilbert symbol $`(\pm72, 65)_5 = -1`.
 
 ## Main results
 
-* `TauCeti.WorkedExamples.minimalDiscriminantIdeal_curveSqrt65`: `𝔇_{E/K} = (1)`.
-* `TauCeti.WorkedExamples.hasGoodReduction_minimal_curveSqrt65`: `E` has good reduction at every
-  height-one prime of `𝓞 K`.
-* `TauCeti.WorkedExamples.not_isUnit_Δ_of_smul_curveSqrt65_eq_baseChange`: no equation of `E`
-  over `𝓞 K` has unit discriminant.
-* `TauCeti.WorkedExamples.not_isGlobalMinimal_smul_curveSqrt65`: no equation of `E` is globally
-  minimal over `𝓞 K`.
-* `TauCeti.WorkedExamples.globalMinimalityClass_curveSqrt65_ne_one`: the global-minimality class
-  of `E` is nontrivial.
+* {forward}`TauCeti.WorkedExamples.minimalDiscriminantIdeal_curveSqrt65`:
+  $`\mathfrak{D}_{E/K} = (1)`.
+* {forward}`TauCeti.WorkedExamples.hasGoodReduction_minimal_curveSqrt65`: $`E` has good reduction at
+  every height-one prime of $`\mathcal{O} K`.
+* {forward}`TauCeti.WorkedExamples.not_isUnit_Δ_of_smul_curveSqrt65_eq_baseChange`: no equation of
+  $`E` over $`\mathcal{O} K` has unit discriminant.
+* {forward}`TauCeti.WorkedExamples.not_isGlobalMinimal_smul_curveSqrt65`: no equation of $`E` is
+  globally minimal over $`\mathcal{O} K`.
+* {forward}`TauCeti.WorkedExamples.globalMinimalityClass_curveSqrt65_ne_one`: the global-minimality
+  class of $`E` is nontrivial.
 
 ## References
 
-* [J. Silverman, *The Arithmetic of Elliptic Curves*][silverman2009], VIII.8.
+* {cite "silverman2009"}[J. Silverman, _The Arithmetic of Elliptic Curves_], VIII.8.
 * J. E. Cremona's implementation of global and semi-global minimal models over number fields in
-  SageMath (the modules `sage.schemes.elliptic_curves.kraus` and
-  `sage.schemes.elliptic_curves.ell_number_field`), the source of this curve as an example with
+  SageMath (the modules sage.schemes.elliptic_curves.kraus and
+  sage.schemes.elliptic_curves.ell_number_field), the source of this curve as an example with
   everywhere good reduction and no global minimal model.
 -/
 
@@ -68,64 +74,68 @@ open NumberField WeierstrassCurve QuadraticAlgebra IsDedekindDomain
 
 namespace TauCeti.WorkedExamples
 
-/-- `65` is not a square in `ℚ`, so `ℚ[√65]` is a field. -/
+/-- $`65` is not a square in $`\mathbb{Q}`, so $`\mathbb{Q}[\sqrt{65}]` is a field. -/
 instance fact_not_isSquare_sixtyFive : Fact (¬ IsSquare (65 : ℚ)) := ⟨by
   rw [Rat.isSquare_ofNat_iff]
   rintro ⟨r, hr⟩
   have h : r ≤ 8 := by nlinarith
   interval_cases r <;> omega⟩
 
-/-- The real quadratic field `ℚ(√65)`, as the quadratic algebra `ℚ[√65]` with basis `1, √65`. -/
+/-- The real quadratic field $`\mathbb{Q}(\sqrt{65})`, as the quadratic algebra
+$`\mathbb{Q}[\sqrt{65}]` with basis $`1, \sqrt{65}`. -/
 abbrev QSqrt65 : Type := QuadraticAlgebra ℚ 65 0
 
-/-- `θ = (1 + √65) / 2` is an algebraic integer: it is a root of `X² - X - 16`. -/
+/-- $`\theta = (1 + \sqrt{65}) / 2` is an algebraic integer: it is a root of $`X^2 - X - 16`. -/
 theorem isIntegral_sqrt65Theta : IsIntegral ℤ (⟨1 / 2, 1 / 2⟩ : QSqrt65) := by
   refine ⟨Polynomial.X ^ 2 - Polynomial.X - 16, by monicity!, ?_⟩
   ext <;> simp [sq] <;> norm_num
 
-/-- The algebraic integer `θ = (1 + √65) / 2` of `ℚ(√65)`, a root of `X² - X - 16`. -/
+/-- The algebraic integer $`\theta = (1 + \sqrt{65}) / 2` of $`\mathbb{Q}(\sqrt{65})`, a root of
+$`X^2 - X - 16`. -/
 def sqrt65Theta : 𝓞 QSqrt65 :=
   ⟨⟨1 / 2, 1 / 2⟩, isIntegral_sqrt65Theta⟩
 
-/-- `θ` has coordinates `(1/2, 1/2)` in the basis `1, √65`. -/
+/-- $`\theta` has coordinates $`(1/2, 1/2)` in the basis $`1, \sqrt{65}`. -/
 @[simp]
 theorem coe_sqrt65Theta : (sqrt65Theta : QSqrt65) = ⟨1 / 2, 1 / 2⟩ := (rfl)
 
-/-- The elliptic curve `y² = x³ + (-15221331 θ - 53748576) x + (-79617688290 θ - 281140318368)`
-over `ℚ(√65)`, with `θ = (1 + √65) / 2`. -/
+/-- The elliptic curve
+$`y^2 = x^3 + (-15221331 \theta - 53748576) x + (-79617688290 \theta - 281140318368)` over
+$`\mathbb{Q}(\sqrt{65})`, with $`\theta = (1 + \sqrt{65}) / 2`. -/
 noncomputable def curveSqrt65 : WeierstrassCurve QSqrt65 :=
   ⟨0, 0, 0, -15221331 * (sqrt65Theta : QSqrt65) - 53748576,
     -79617688290 * (sqrt65Theta : QSqrt65) - 281140318368⟩
 
-/-- The coefficient `a₁` of `curveSqrt65` is `0`. -/
+/-- The coefficient {name}`a₁` of {name}`curveSqrt65` is $`0`. -/
 @[simp]
 theorem curveSqrt65_a₁ : curveSqrt65.a₁ = 0 := (rfl)
 
-/-- The coefficient `a₂` of `curveSqrt65` is `0`. -/
+/-- The coefficient {name}`a₂` of {name}`curveSqrt65` is $`0`. -/
 @[simp]
 theorem curveSqrt65_a₂ : curveSqrt65.a₂ = 0 := (rfl)
 
-/-- The coefficient `a₃` of `curveSqrt65` is `0`. -/
+/-- The coefficient {name}`a₃` of {name}`curveSqrt65` is $`0`. -/
 @[simp]
 theorem curveSqrt65_a₃ : curveSqrt65.a₃ = 0 := (rfl)
 
-/-- The coefficient `a₄` of `curveSqrt65` is `-15221331 θ - 53748576`. -/
+/-- The coefficient {name}`a₄` of {name}`curveSqrt65` is $`-15221331 \theta - 53748576`. -/
 @[simp]
 theorem curveSqrt65_a₄ :
     curveSqrt65.a₄ = -15221331 * (sqrt65Theta : QSqrt65) - 53748576 := (rfl)
 
-/-- The coefficient `a₆` of `curveSqrt65` is `-79617688290 θ - 281140318368`. -/
+/-- The coefficient {name}`a₆` of {name}`curveSqrt65` is $`-79617688290 \theta - 281140318368`. -/
 @[simp]
 theorem curveSqrt65_a₆ :
     curveSqrt65.a₆ = -79617688290 * (sqrt65Theta : QSqrt65) - 281140318368 := (rfl)
 
-/-- The discriminant of `curveSqrt65` in the basis `1, √65`. Its norm is `-2³⁶ 3²⁴`. -/
+/-- The discriminant of {name}`curveSqrt65` in the basis $`1, \sqrt{65}`. Its norm is
+$`-2^{36} 3^{24}`. -/
 theorem curveSqrt65_Δ :
     curveSqrt65.Δ = ⟨-29859555657159315059116032, -3703622060887453530261504⟩ := by
   simp only [curveSqrt65, Δ, b₂, b₄, b₆, b₈, coe_sqrt65Theta]
   ext <;> simp [pow_succ] <;> norm_num
 
-/-- `curveSqrt65` is an elliptic curve: its discriminant is nonzero. -/
+/-- {name}`curveSqrt65` is an elliptic curve: its discriminant is nonzero. -/
 instance : curveSqrt65.IsElliptic := by
   rw [isElliptic_iff, curveSqrt65_Δ, isUnit_iff_ne_zero]
   intro h
@@ -134,19 +144,20 @@ instance : curveSqrt65.IsElliptic := by
 
 /-! ### Two integral models with coprime discriminants -/
 
-/-- An equation over `𝓞 K` isomorphic to `curveSqrt65`, with discriminant a unit times
-`(1 - θ)⁹`. -/
+/-- An equation over $`\mathcal{O} K` isomorphic to {name}`curveSqrt65`, with discriminant a unit
+times $`(1 - \theta)^9`. -/
 private noncomputable def modelA : WeierstrassCurve (𝓞 QSqrt65) :=
   ⟨1 + sqrt65Theta, 1 + sqrt65Theta, 0, -402967 - 114118 * sqrt65Theta,
     -184293144 - 52190999 * sqrt65Theta⟩
 
-/-- An equation over `𝓞 K` isomorphic to `curveSqrt65`, with discriminant a unit times `θ¹⁵`. -/
+/-- An equation over $`\mathcal{O} K` isomorphic to {name}`curveSqrt65`, with discriminant a unit
+times $`\theta^{15}`. -/
 private noncomputable def modelB : WeierstrassCurve (𝓞 QSqrt65) :=
   ⟨sqrt65Theta, -1 + sqrt65Theta, sqrt65Theta, -17481845 - 4950776 * sqrt65Theta,
     -52200463523 - 14782939216 * sqrt65Theta⟩
 
-/-- The change of variables `u = -3θ/4`, `r = 21 + 105θ/16`, `s = -6 - 3θ/4`, `t = 0`, written in
-the basis `1, √65`; `u⁻¹ = (1 - θ)/12`. -/
+/-- The change of variables $`u = -3\theta/4`, $`r = 21 + 105\theta/16`, $`s = -6 - 3\theta/4`,
+$`t = 0`, written in the basis $`1, \sqrt{65}`; $`u^{-1} = (1 - \theta)/12`. -/
 private noncomputable def variableChangeA : VariableChange QSqrt65 where
   u := ⟨⟨-3 / 8, -3 / 8⟩, ⟨1 / 24, -1 / 24⟩, by ext <;> simp <;> norm_num,
     by ext <;> simp <;> norm_num⟩
@@ -154,8 +165,8 @@ private noncomputable def variableChangeA : VariableChange QSqrt65 where
   s := ⟨-51 / 8, -3 / 8⟩
   t := 0
 
-/-- The change of variables `u = 3(θ - 1)/8`, `r = 93/64 + 51θ/64`, `s = 3`,
-`t = 459/64 - 27θ/64`, written in the basis `1, √65`; `u⁻¹ = θ/6`. -/
+/-- The change of variables $`u = 3(\theta - 1)/8`, $`r = 93/64 + 51\theta/64`, $`s = 3`,
+$`t = 459/64 - 27\theta/64`, written in the basis $`1, \sqrt{65}`; $`u^{-1} = \theta/6`. -/
 private noncomputable def variableChangeB : VariableChange QSqrt65 where
   u := ⟨⟨-3 / 16, 3 / 16⟩, ⟨1 / 12, 1 / 12⟩, by ext <;> simp <;> norm_num,
     by ext <;> simp <;> norm_num⟩
@@ -197,7 +208,8 @@ private theorem modelB_Δ_mul :
   rw [h15, coe_sqrt65Theta_pow_three, coe_sqrt65Theta]
   ext <;> simp [pow_succ] <;> norm_num
 
-/-- The two integral models have coprime discriminants, since `θ` and `1 - θ` are coprime. -/
+/-- The two integral models have coprime discriminants, since $`\theta` and $`1 - \theta` are
+coprime. -/
 private theorem isCoprime_modelA_Δ_modelB_Δ : IsCoprime modelA.Δ modelB.Δ := by
   have h : IsCoprime ((1 - sqrt65Theta) ^ 9) (-sqrt65Theta ^ 15) :=
     (IsCoprime.pow ⟨1, 1, by ring⟩).neg_right
@@ -206,8 +218,8 @@ private theorem isCoprime_modelA_Δ_modelB_Δ : IsCoprime modelA.Δ modelB.Δ :=
 
 /-! ### Good reduction everywhere -/
 
-/-- **The minimal discriminant ideal of `curveSqrt65` is the unit ideal**: the curve has good
-reduction at every prime of `𝓞 K`. -/
+/-- *The minimal discriminant ideal of {name}`curveSqrt65` is the unit ideal*: the curve has good
+reduction at every prime of $`\mathcal{O} K`. -/
 theorem minimalDiscriminantIdeal_curveSqrt65 :
     minimalDiscriminantIdeal (𝓞 QSqrt65) curveSqrt65 = ⊤ := by
   have hA := Ideal.dvd_span_singleton.mp
@@ -218,7 +230,7 @@ theorem minimalDiscriminantIdeal_curveSqrt65 :
   rw [Ideal.eq_top_iff_one, ← hab]
   exact add_mem (Ideal.mul_mem_left _ a hA) (Ideal.mul_mem_left _ b hB)
 
-/-- **`curveSqrt65` has good reduction at every height-one prime of `𝓞 K`.** -/
+/-- *{name}`curveSqrt65` has good reduction at every height-one prime of $`\mathcal{O} K`.* -/
 theorem hasGoodReduction_minimal_curveSqrt65 (v : HeightOneSpectrum (𝓞 QSqrt65)) :
     (curveSqrt65.minimal (Localization.AtPrime v.asIdeal)).HasGoodReduction
       (Localization.AtPrime v.asIdeal) :=
@@ -226,9 +238,9 @@ theorem hasGoodReduction_minimal_curveSqrt65 (v : HeightOneSpectrum (𝓞 QSqrt6
 
 /-! ### No global minimal model -/
 
-/-- The integral form of the descent: if `(A² - 65 B²)² = (72 m²)²` in integers, then `m = 0`.
-Modulo `5` the left side is `A⁴` and the right side `4 m⁴`, which forces `5 ∣ m` and `5 ∣ A`,
-then `5 ∣ B`, and dividing by `5` gives a smaller solution. -/
+/-- The integral form of the descent: if $`(A^2 - 65 B^2)^2 = (72 m^2)^2` in integers, then
+$`m = 0`. Modulo $`5` the left side is $`A^4` and the right side $`4 m^4`, which forces $`5 \mid m`
+and $`5 \mid A`, then $`5 \mid B`, and dividing by $`5` gives a smaller solution. -/
 private theorem eq_zero_of_sq_sub_sixtyFive_mul_sq_sq_eq (A B m : ℤ)
     (h : (A ^ 2 - 65 * B ^ 2) ^ 2 = (72 * m ^ 2) ^ 2) : m = 0 := by
   induction hn : m.natAbs using Nat.strong_induction_on generalizing A B m with
@@ -262,7 +274,7 @@ private theorem eq_zero_of_sq_sub_sixtyFive_mul_sq_sq_eq (A B m : ℤ)
   have hpos : 0 < m'.natAbs := Int.natAbs_pos.mpr hm'
   exact hm' (ih _ (by rw [← hn, Int.natAbs_mul]; norm_num; omega) A' B' m' h' rfl)
 
-/-- No element of `ℚ(√65)` has norm `±1/72`, equivalently `±72`. -/
+/-- No element of $`\mathbb{Q}(\sqrt{65})` has norm $`\pm1/72`, equivalently $`\pm72`. -/
 private theorem sq_seventyTwo_mul_norm_ne_one (z : QSqrt65) : (72 * z.norm) ^ 2 ≠ 1 := by
   intro h
   rw [norm_def] at h
@@ -279,9 +291,9 @@ private theorem sq_seventyTwo_mul_norm_ne_one (z : QSqrt65) : (72 * z.norm) ^ 2 
   push_cast
   linear_combination (72 : ℚ) ^ 2 * h
 
-/-- **No equation of `curveSqrt65` over `𝓞 K` has unit discriminant.** The norm of a unit is `±1`,
-while `N(Δ) = -72¹²` and a change of variables multiplies `Δ` by `u⁻¹²`; so `N(u⁻¹) = ±1/72`,
-which is not a norm from `ℚ(√65)`. -/
+/-- *No equation of {name}`curveSqrt65` over $`\mathcal{O} K` has unit discriminant.* The norm of a
+unit is $`\pm1`, while $`N(\Delta) = -72^{12}` and a change of variables multiplies {name}`Δ` by
+$`u^{-12}`; so $`N(u^{-1}) = \pm1/72`, which is not a norm from $`\mathbb{Q}(\sqrt{65})`. -/
 theorem not_isUnit_Δ_of_smul_curveSqrt65_eq_baseChange {C : VariableChange QSqrt65}
     {W : WeierstrassCurve (𝓞 QSqrt65)} (hC : C • curveSqrt65 = W.baseChange QSqrt65) :
     ¬ IsUnit W.Δ := by
@@ -304,8 +316,9 @@ theorem not_isUnit_Δ_of_smul_curveSqrt65_eq_baseChange {C : VariableChange QSqr
   exact sq_seventyTwo_mul_norm_ne_one _ ((pow_eq_one_iff_of_nonneg (by positivity)
     (by norm_num)).mp h12)
 
-/-- **`curveSqrt65` has no globally minimal equation over `𝓞 K`.** A globally minimal equation
-would have discriminant generating `𝔇_{E/K} = (1)`, hence a unit discriminant. -/
+/-- *{name}`curveSqrt65` has no globally minimal equation over $`\mathcal{O} K`.* A globally minimal
+equation would have discriminant generating $`\mathfrak{D}_{E/K} = (1)`, hence a unit discriminant.
+-/
 theorem not_isGlobalMinimal_smul_curveSqrt65 (C : VariableChange QSqrt65) :
     ¬ IsGlobalMinimal (𝓞 QSqrt65) (C • curveSqrt65) := by
   intro h
@@ -317,8 +330,8 @@ theorem not_isGlobalMinimal_smul_curveSqrt65 (C : VariableChange QSqrt65) :
   exact not_isUnit_Δ_of_smul_curveSqrt65_eq_baseChange
     (baseChange_integralModel_eq (𝓞 QSqrt65) (C • curveSqrt65)).symm hspan
 
-/-- **The global-minimality class of `curveSqrt65` is nontrivial**, although its minimal
-discriminant ideal is the unit ideal (`minimalDiscriminantIdeal_curveSqrt65`). -/
+/-- *The global-minimality class of {name}`curveSqrt65` is nontrivial*, although its minimal
+discriminant ideal is the unit ideal ({name}`minimalDiscriminantIdeal_curveSqrt65`). -/
 theorem globalMinimalityClass_curveSqrt65_ne_one :
     globalMinimalityClass (𝓞 QSqrt65) curveSqrt65 ≠ 1 := by
   rw [Ne, globalMinimalityClass_eq_one_iff]

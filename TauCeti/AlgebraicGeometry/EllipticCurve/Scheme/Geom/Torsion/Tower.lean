@@ -10,23 +10,27 @@ public import TauCeti.AlgebraicGeometry.EllipticCurve.Scheme.Geom.MulBy.Rank
 import all TauCeti.AlgebraicGeometry.EllipticCurve.Scheme.Geom.Torsion
 import all TauCeti.AlgebraicGeometry.GroupScheme.Torsion.Basic
 
+set_option doc.verso true
+
 /-!
 # Finite locally free levels of the elliptic torsion tower
 
-For an elliptic curve `E/S` and a nonzero natural number `p`, the functor
-`E.toCommGrp.torsionTower p` has finite locally free levels of rank `p^(2n)` and closed
-immersion transition arrows. The construction includes level zero, namely `E[1]`.
+For an elliptic curve $`E/S` and a nonzero natural number $`p`, the torsion tower functor
+{name (full := CategoryTheory.CommGrp.torsionTower)}`torsionTower` at $`p` of the commutative
+group scheme {name (full := TauCeti.AlgebraicGeometry.EllipticCurveGeom.toCommGrp)}`toCommGrp`
+of $`E` has finite locally free levels of rank $`p^{2n}` and closed immersion transition
+arrows. The construction includes level zero, namely $`E[1]`.
 Together with the natural base-change comparison for torsion towers, this gives a
 base-change-compatible tower of finite locally free commutative group schemes over
 arbitrary bases, without any restriction on residue characteristics.
 
-These are the finite levels of the elliptic `p`-divisible group when `p` is prime.
+These are the finite levels of the elliptic $`p`-divisible group when $`p` is prime.
 Multiplication transitions and their scheme-theoretic kernels are developed separately
-in `Geom.Torsion.Transition` and `GroupScheme.Torsion.Iterated`.
+in the module Geom.Torsion.Transition and the module GroupScheme.Torsion.Iterated.
 
 ## References
 
-* N. M. Katz and B. Mazur, *Arithmetic Moduli of Elliptic Curves*, 2.3.1 and Chapter 5.
+* N. M. Katz and B. Mazur, _Arithmetic Moduli of Elliptic Curves_, 2.3.1 and Chapter 5.
 -/
 
 public section
@@ -59,7 +63,7 @@ instance locallyOfFinitePresentation_torsionTower_obj_hom (n : ℕ) :
   simpa only [CommGrp.torsionTower, torsion] using
     E.locallyOfFinitePresentation_torsion_hom ((p : ℤ) ^ n)
 
-/-- The level `E[pⁿ]` has constant finite-flat rank `p^(2n)`. -/
+/-- The level $`E[p^n]` has constant finite-flat rank $`p^{2n}`. -/
 @[simp]
 theorem finrank_torsionTower_obj_hom (n : ℕ) (s : S) :
     ((E.toCommGrp.torsionTower p).obj n).X.hom.finrank s = p ^ (2 * n) := by

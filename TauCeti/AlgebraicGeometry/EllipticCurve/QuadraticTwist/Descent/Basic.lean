@@ -11,47 +11,54 @@ public import TauCeti.AlgebraicGeometry.EllipticCurve.QuadraticTwist.Short
 import TauCeti.AlgebraicGeometry.EllipticCurve.Weierstrass
 import TauCeti.FieldTheory.IntermediateField.Quadratic
 import TauCeti.LinearAlgebra.Dimension.IsQuadraticExtension
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Quadratic twists that descend to a subfield
 
-Let `F → K` be an extension of fields of characteristic other than `2` and `3`, and `A` an
-elliptic curve over `K`. For `t ∈ K` write `A⁽ᵗ⁾` for the quadratic twist of `A` by `√t`, the
-curve `A.quadraticTwistOf 0 (-t)` (its twisting parameter is `4t`, in the square class of `t`).
-This file shows that the twists of `A` that descend to `F` lie in very few square-class cosets of
-the image of `Fˣ`:
+Let $`F \to K` be an extension of fields of characteristic other than $`2` and $`3`, and $`A` an
+elliptic curve over $`K`. For $`t \in K` write $`A^{(t)}` for the quadratic twist of $`A` by
+$`\sqrt{t}`, the curve $`A` twisted by {name}`WeierstrassCurve.quadraticTwistOf` with parameters
+$`0` and $`-t` (its twisting parameter is $`4t`, in the square class of $`t`). This file shows that
+the twists of $`A` that descend to $`F` lie in very few square-class cosets of the image of $`F^x`:
 
-if `A⁽ᵗ⁰⁾` and `A⁽ᵗ⁾` both descend to `F`, then `t = t₀ q u²` with `q ∈ Fˣ` and `u ∈ Kˣ`, unless
-`j(A) = 1728`, where also `t = t₀ r u²` with `r² ∈ F` is possible.
+if $`A^{(t0)}` and $`A^{(t)}` both descend to $`F`, then $`t = t_0 q u^2` with $`q \in F^x` and
+$`u \in K^x`, unless $`j(A) = 1728`, where also $`t = t_0 r u^2` with $`r^2 \in F` is possible.
 
-When `K = F(θ)` is a quadratic extension with `θ² ∈ F`, an element whose square lies in `F` is in
-`F` or in `F θ`, so the second case reads `t = t₀ θ q u²`. Thus the descending twists lie in one
-coset of the image of `Fˣ / Fˣ²` in `Kˣ / Kˣ²`, or in two when `j = 1728`. For `F = ℚ` and `K`
-imaginary quadratic this is the coset bound behind the count of descending twists in the work of
-Burungale and Tian: only `O(√X)` twists of height below `X` descend to `ℚ`
-(`WeierstrassCurve.exists_ncard_descendsTo_quadraticTwistOf_le_mul_sqrt`).
+When $`K = F(\theta)` is a quadratic extension with $`\theta^2 \in F`, an element whose square lies
+in $`F` is in $`F` or in $`F \theta`, so the second case reads $`t = t_0 \theta q u^2`. Thus the
+descending twists lie in one coset of the image of $`F^x / F^{x2}` in $`K^x / K^{x2}`, or in two
+when $`j = 1728`. For $`F = \mathbb{Q}` and $`K` imaginary quadratic this is the coset bound behind
+the count of descending twists in the work of Burungale and Tian: only $`O(\sqrt{X})` twists of
+height below $`X` descend to $`\mathbb{Q}`
+({name (scope := "TauCeti.AlgebraicGeometry.EllipticCurve.QuadraticTwist.Descent.Count")}`WeierstrassCurve.exists_ncard_descendsTo_quadraticTwistOf_le_mul_sqrt`).
 
-The proof puts `A` in short form `y² = x³ + ax + b`, so that `A⁽ᵗ⁾` is isomorphic to
-`y² = x³ + t²ax + t³b`. If this descends, a scaling `w` carries `(t²a, t³b)` into `F`
-(`WeierstrassCurve.descendsTo_shortCurve_iff`). Comparing the scalings `v` for `t₀` and `w` for
-`t`: if `b ≠ 0` then `(w/v)⁶ (t/t₀)³ ∈ F`, and dividing by the square `((w/v)³ (t/t₀))²` gives
-`t/t₀ ∈ F · K²`; if `b = 0`, so `j = 1728`, then `((w/v)² (t/t₀))² ∈ F`.
+The proof puts $`A` in short form $`y^2 = x^3 + ax + b`, so that $`A^{(t)}` is isomorphic to
+$`y^2 = x^3 + t^2ax + t^3b`. If this descends, a scaling $`w` carries $`(t^2a, t^3b)` into $`F`
+({name}`WeierstrassCurve.descendsTo_shortCurve_iff`). Comparing the scalings $`v` for $`t_0` and
+$`w` for $`t`: if $`b \ne 0` then $`(w/v)^6 (t/t_0)^3 \in F`, and dividing by the square
+$`((w/v)^3 (t/t_0))^2` gives $`t/t_0 \in F \cdot K^2`; if $`b = 0`, so $`j = 1728`, then
+$`((w/v)^2 (t/t_0))^2 \in F`.
 
 ## Main results
 
-* `WeierstrassCurve.descendsTo_quadraticTwistOf_zero_neg_mul_sq_iff`: replacing the twisting
-  parameter `t` by `u²t` does not change whether the twist descends.
-* `WeierstrassCurve.descendsTo_quadraticTwistOf_zero_neg_iff`: the twist `A⁽ᵗ⁾` descends exactly
-  when the short model `y² = x³ + t²ax + t³b` does.
-* `WeierstrassCurve.descendsTo_quadraticTwistOf_zero_neg_sq_iff`: the twist by a nonzero square
-  descends exactly when the curve does.
-* `WeierstrassCurve.exists_eq_mul_sq_of_descendsTo_quadraticTwistOf`: **the coset bound** over an
-  arbitrary extension `F → K`.
-* `WeierstrassCurve.exists_eq_mul_sq_of_descendsTo_quadraticTwistOf_of_sq_mem_range`: the coset
-  bound over a quadratic extension `K = F(θ)` with `θ² ∈ F`, with the second coset `t₀ θ F K²`.
-* `WeierstrassCurve.descendsTo_quadraticTwistOf_zero_neg_baseChange_shortCurve`: the `θ`-coset
-  contains a descending twist: the twist of `y² = x³ + αx` by `√θ` descends whenever `θ² ∈ Fˣ`.
-  This is a second coset when `θ ∉ F K²`.
+* {forward}`WeierstrassCurve.descendsTo_quadraticTwistOf_zero_neg_mul_sq_iff`: replacing the
+  twisting parameter $`t` by $`u^2t` does not change whether the twist descends.
+* {forward}`WeierstrassCurve.descendsTo_quadraticTwistOf_zero_neg_iff`: the twist $`A^{(t)}`
+  descends exactly when the short model $`y^2 = x^3 + t^2ax + t^3b` does.
+* {forward}`WeierstrassCurve.descendsTo_quadraticTwistOf_zero_neg_sq_iff`: the twist by a nonzero
+  square descends exactly when the curve does.
+* {forward}`WeierstrassCurve.exists_eq_mul_sq_of_descendsTo_quadraticTwistOf`: *the coset bound*
+  over an arbitrary extension $`F \to K`.
+* {forward}`WeierstrassCurve.exists_eq_mul_sq_of_descendsTo_quadraticTwistOf_of_sq_mem_range`: the
+  coset bound over a quadratic extension $`K = F(\theta)` with $`\theta^2 \in F`, with the second
+  coset $`t_0 \theta F K^2`.
+* {forward}`WeierstrassCurve.descendsTo_quadraticTwistOf_zero_neg_baseChange_shortCurve`: the
+  $`\theta`-coset contains a descending twist: the twist of $`y^2 = x^3 + \alpha x` by
+  $`\sqrt{\theta}` descends whenever $`\theta^2 \in F^x`. This is a second coset when
+  $`\theta \notin F K^2`.
 
 ## References
 
@@ -67,9 +74,9 @@ section CommRing
 
 variable {F K : Type*} [CommRing F] [CommRing K] [Algebra F K] (W : WeierstrassCurve K)
 
-/-- **Descent of a twist depends only on the square class of the parameter.** For a unit `u`, the
-twists of `W` by `√(u²t)` and by `√t` are isomorphic, so one descends exactly when the other
-does. -/
+/-- *Descent of a twist depends only on the square class of the parameter.* For a unit {lean}`u`,
+the twists of {lean}`W` by $`\sqrt{u^2t}` and by $`\sqrt{t}` are isomorphic, so one descends exactly
+when the other does. -/
 @[simp]
 theorem descendsTo_quadraticTwistOf_zero_neg_mul_sq_iff {u : K} (hu : IsUnit u) (t : K) :
     (W.quadraticTwistOf 0 (-(u ^ 2 * t))).DescendsTo F ↔
@@ -80,9 +87,9 @@ theorem descendsTo_quadraticTwistOf_zero_neg_mul_sq_iff {u : K} (hu : IsUnit u) 
     congr 1 <;> ring
   rw [hC', descendsTo_smul_iff]
 
-/-- **The twist of a curve in short form.** If `2` is a unit in `K` and `D • A` is the short curve
-`y² = x³ + ax + b`, the twist of `A` by `√t` descends exactly when
-`y² = x³ + t²ax + t³b` does. -/
+/-- *The twist of a curve in short form.* If $`2` is a unit in {lean}`K` and $`D \cdot A` is the
+short curve $`y^2 = x^3 + ax + b`, the twist of {lean}`A` by $`\sqrt{t}` descends exactly when
+$`y^2 = x^3 + t^2ax + t^3b` does. -/
 theorem descendsTo_quadraticTwistOf_zero_neg_iff (h2 : IsUnit (2 : K)) {A : WeierstrassCurve K}
     {D : VariableChange K} {a b : K} (hD : D • A = shortCurve a b) (t : K) :
     (A.quadraticTwistOf 0 (-t)).DescendsTo F ↔
@@ -97,8 +104,8 @@ section FieldTwist
 
 variable {F K : Type*} [CommRing F] [Field K] [Algebra F K]
 
-/-- **The twist by a nonzero square descends exactly when the curve does**, in characteristic
-other than `2`: that twist is isomorphic to the curve itself. -/
+/-- *The twist by a nonzero square descends exactly when the curve does*, in characteristic
+other than $`2`: that twist is isomorphic to the curve itself. -/
 @[simp]
 theorem descendsTo_quadraticTwistOf_zero_neg_sq_iff (W : WeierstrassCurve K) (h2 : (2 : K) ≠ 0)
     {c : K} (hc : c ≠ 0) :
@@ -112,10 +119,11 @@ section Field
 
 variable {F K : Type*} [Field F] [Field K] [Algebra F K]
 
-/-- **Descending twists lie in the coset of `t₀` times the image of `Fˣ`, except when
-`j = 1728`.** Let `A` be an elliptic curve over `K`, where `2` and `3` are nonzero, and suppose
-that its twists by `√t₀` and `√t` both descend to `F`. Then `t = t₀ q u²` with `q ∈ Fˣ` and
-`u ∈ Kˣ`, or `j(A) = 1728` and `t = t₀ r u²` where `r² ∈ F`. -/
+/-- *Descending twists lie in the coset of {lean}`t₀` times the image of $`F^x`, except when
+$`j = 1728`.* Let {lean}`A` be an elliptic curve over {lean}`K`, where $`2` and $`3` are nonzero,
+and suppose that its twists by $`\sqrt{t}_0` and $`\sqrt{t}` both descend to {lean}`F`. Then
+$`t = t_0 q u^2` with $`q \in F^x` and $`u \in K^x`, or $`j(A) = 1728` and $`t = t_0 r u^2` where
+$`r^2 \in F`. -/
 theorem exists_eq_mul_sq_of_descendsTo_quadraticTwistOf (h2 : (2 : K) ≠ 0) (h3 : (3 : K) ≠ 0)
     {A : WeierstrassCurve K} [A.IsElliptic] {t₀ t : K}
     (h₀ : (A.quadraticTwistOf 0 (-t₀)).DescendsTo F)
@@ -161,11 +169,12 @@ theorem exists_eq_mul_sq_of_descendsTo_quadraticTwistOf (h2 : (2 : K) ≠ 0) (h3
     · rw [hq]
       field_simp
 
-/-- **Descending twists over a quadratic extension lie in at most two cosets.** Let `K/F` be a
-quadratic extension, with `2` and `3` nonzero, generated by `θ ∉ F` with `θ² ∈ F`. If the twists
-of an elliptic curve `A` over `K` by `√t₀` and `√t` both descend to `F`, then `t = t₀ q u²` with
-`q ∈ Fˣ` and `u ∈ Kˣ`, or `j(A) = 1728` and `t = t₀ θ q u²`. An element of `K` whose square lies in
-`F` lies in `F` or in `F θ`. -/
+/-- *Descending twists over a quadratic extension lie in at most two cosets.* Let $`K/F` be a
+quadratic extension, with $`2` and $`3` nonzero, generated by $`\theta \notin F` with
+$`\theta^2 \in F`. If the twists of an elliptic curve {lean}`A` over {lean}`K` by $`\sqrt{t}_0` and
+$`\sqrt{t}` both descend to {lean}`F`, then $`t = t_0 q u^2` with $`q \in F^x` and $`u \in K^x`, or
+$`j(A) = 1728` and $`t = t_0 \theta q u^2`. An element of {lean}`K` whose square lies in {lean}`F`
+lies in {lean}`F` or in $`F \theta`. -/
 theorem exists_eq_mul_sq_of_descendsTo_quadraticTwistOf_of_sq_mem_range
     [Algebra.IsQuadraticExtension F K] (h2 : (2 : K) ≠ 0) (h3 : (3 : K) ≠ 0) {θ : K}
     (hθ : θ ∉ Set.range (algebraMap F K)) (hθ2 : θ ^ 2 ∈ Set.range (algebraMap F K))
@@ -197,12 +206,13 @@ theorem exists_eq_mul_sq_of_descendsTo_quadraticTwistOf_of_sq_mem_range
     hd.symm hc.symm hr_mem (by rwa [IntermediateField.mem_bot])
   exact .inr ⟨hj, q, fun hq ↦ hr (by simp [hq]), u, hu, by ring⟩
 
-/-- **The `θ`-coset contains a descending twist.** Let `y² = x³ + αx` be elliptic over `F` and
-let `θ ∈ K` satisfy `θ² = d` with `d ∈ Fˣ`. If `2 ≠ 0` in `K`, the twist of this curve by `√θ`
-descends to `F`: it is isomorphic to `y² = x³ + θ²αx = x³ + dαx`. The coset `θ F K²` is a second
-coset only when `θ ∉ F K²`. This holds for `F = ℚ` and `θ = √-2`, where the twist of
-`y² = x³ - x` by `√θ` is `y² = x³ + 2x`, although `θ` is not a rational number times a square in
-`ℚ(√-2)`. -/
+/-- *The {lean}`θ`-coset contains a descending twist.* Let $`y^2 = x^3 + \alpha x` be elliptic over
+{lean}`F` and let $`\theta \in K` satisfy $`\theta^2 = d` with $`d \in F^x`. If $`2 \ne 0` in
+{lean}`K`, the twist of this curve by $`\sqrt{\theta}` descends to {lean}`F`: it is isomorphic to
+$`y^2 = x^3 + \theta^2 \alpha x = x^3 + d \alpha x`. The coset $`\theta F K^2` is a second coset
+only when $`\theta \notin F K^2`. This holds for $`F = \mathbb{Q}` and $`\theta = \sqrt{-}2`, where
+the twist of $`y^2 = x^3 - x` by $`\sqrt{\theta}` is $`y^2 = x^3 + 2x`, although {lean}`θ` is not a
+rational number times a square in $`\mathbb{Q}(\sqrt{-}2)`. -/
 theorem descendsTo_quadraticTwistOf_zero_neg_baseChange_shortCurve (h2 : (2 : K) ≠ 0) {α : F}
     [(shortCurve α 0).IsElliptic] {θ : K} {d : F} (hd : d ≠ 0) (hθ : θ ^ 2 = algebraMap F K d) :
     (((shortCurve α 0).baseChange K).quadraticTwistOf 0 (-θ)).DescendsTo F := by

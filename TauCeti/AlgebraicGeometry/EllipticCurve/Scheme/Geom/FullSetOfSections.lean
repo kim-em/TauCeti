@@ -9,54 +9,71 @@ public import TauCeti.AlgebraicGeometry.EllipticCurve.Scheme.Geom.DrinfeldBasis.
 public import TauCeti.AlgebraicGeometry.EllipticCurve.Scheme.Geom.ExactOrder.Subgroup
 public import TauCeti.AlgebraicGeometry.EllipticCurve.Scheme.Geom.MulBy.Rank
 public import TauCeti.AlgebraicGeometry.FullSetOfSections.Curve
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Full sets of sections and divisor sums on an elliptic curve
 
-Let `E` be an elliptic curve over a scheme `S`. Specializing Theorem 1.8.3 of Katz and Mazur from
-smooth separated curves (`TauCeti.AlgebraicGeometry.isFullSetOfSections_subschemeι_comp_iff`) to
-`E ⟶ S` connects the divisor-based definitions of level structures on `E` to Katz–Mazur's
-norm-based `A`-generators of finite locally free closed subschemes (Katz–Mazur, 1.10.1, 1.10.13,
-and §3.1):
+Let $`E` be an elliptic curve over a scheme $`S`. Specializing Theorem 1.8.3 of Katz and Mazur from
+smooth separated curves ({name}`TauCeti.AlgebraicGeometry.isFullSetOfSections_subschemeι_comp_iff`)
+to $`E \longrightarrow S` connects the divisor-based definitions of level structures on $`E` to
+Katz–Mazur's norm-based $`A`-generators of finite locally free closed subschemes (Katz–Mazur,
+1.10.1, 1.10.13, and §3.1):
 
-* For any finite family of `S`-points `x : A → E(S)` lifting to sections `s` of a finite locally
-  free closed subscheme `G ⊆ E`, `s` is a full set of sections of `G ⟶ S` if and only if `G`
-  equals `E.pointsDivisor x = ∑_a [x a]`, and the full-set locus on `S` equals the divisor
-  equality locus (`equalityLocus`).
-* Under `[NeZero N]`, when the `N`-torsion subgroup scheme `E[N] ⟶ S` is finite locally free, a
-  homomorphism `φ : (ℤ/Nℤ)² →* E(S)` is a Drinfeld basis (`IsDrinfeldBasis`) if and only if its
-  induced sections `torsionSection` form a `(ℤ/Nℤ)²`-full set of sections of `E[N] ⟶ S`, and
-  `drinfeldBasisLocus` coincides scheme-theoretically with `fullSetLocus`.
-* For an `S`-point `P` and `N : ℕ`, sections lifting `P, 2P, …, NP` to a finite locally free closed
-  subscheme `G ⊆ E` (such as a cyclic subgroup scheme of order `N`) form a full set of sections if
-  and only if `G` equals `E.multiplesDivisor P N = [P] + [2P] + ⋯ + [NP]`, with matching schematic
-  loci on `S`.
+* For any finite family of $`S`-points $`x : A \to E(S)` lifting to sections $`s` of a finite
+  locally free closed subscheme $`G \subseteq E`, $`s` is a full set of sections of
+  $`G \longrightarrow S` if and only if $`G` equals
+  $`\operatorname{pointsDivisor}(E, x) = \sum_a [x(a)]`, and the full-set locus on $`S` equals the
+  divisor equality locus ({name}`AlgebraicGeometry.Scheme.IdealSheafData.equalityLocus`).
+* Under {name}`NeZero` $`N`, when the $`N`-torsion subgroup scheme $`E[N] \longrightarrow S` is
+  finite locally free, a homomorphism $`\varphi` from $`(\mathbb{Z}/N\mathbb{Z})^2` to $`E(S)` is a
+  Drinfeld basis
+  ({forward_lean (ns := TauCeti.AlgebraicGeometry.EllipticCurveGeom)}`IsDrinfeldBasis`) if and only
+  if its induced sections
+  {forward_lean (ns := TauCeti.AlgebraicGeometry.EllipticCurveGeom)}`torsionSection` form a
+  $`(\mathbb{Z}/N\mathbb{Z})^2`-full set of sections of $`E[N] \longrightarrow S`, and
+  {forward_lean (ns := TauCeti.AlgebraicGeometry.EllipticCurveGeom)}`drinfeldBasisLocus` coincides
+  scheme-theoretically with
+  {forward_lean (ns := TauCeti.AlgebraicGeometry.EllipticCurveGeom)}`fullSetLocus`.
+* For an $`S`-point $`P` and $`N : \mathbb{N}`, sections lifting $`P, 2P, \ldots, NP` to a finite
+  locally free closed subscheme $`G \subseteq E` (such as a cyclic subgroup scheme of order $`N`)
+  form a full set of sections if and only if $`G` equals
+  {forward}`TauCeti.AlgebraicGeometry.EllipticCurveGeom.multiplesDivisor` of $`E`, $`P` and $`N`,
+  i.e. $`[P] + [2P] + \cdots + [NP]`, with matching schematic loci on $`S`.
 
 ## Main results
 
-* `TauCeti.AlgebraicGeometry.EllipticCurveGeom.isFullSetOfSections_pointsDivisor`: the canonical
-  lifts `pointsDivisorSection` of `x : A → E(S)` form a full set of sections of `∑_a [x a]`.
-* `TauCeti.AlgebraicGeometry.EllipticCurveGeom.isFullSetOfSections_iff_eq_pointsDivisor`,
-  `TauCeti.AlgebraicGeometry.EllipticCurveGeom.isFullSetOfSections_iff_ker_eq_pointsDivisor`,
-  `EllipticCurveGeom.fullSetLocus_subschemeι_eq_equalityLocus_pointsDivisor`, and
-  `TauCeti.AlgebraicGeometry.EllipticCurveGeom.fullSetLocus_eq_equalityLocus_pointsDivisor`:
+* {forward}`TauCeti.AlgebraicGeometry.EllipticCurveGeom.isFullSetOfSections_pointsDivisor`: the
+  canonical lifts
+  {forward_lean (ns := TauCeti.AlgebraicGeometry.EllipticCurveGeom)}`pointsDivisorSection` of
+  $`x : A \to E(S)` form a full set of sections of $`\sum_a [x a]`.
+* {forward}`TauCeti.AlgebraicGeometry.EllipticCurveGeom.isFullSetOfSections_iff_eq_pointsDivisor`,
+  {forward}`TauCeti.AlgebraicGeometry.EllipticCurveGeom.isFullSetOfSections_iff_ker_eq_pointsDivisor`,
+  {forward (full := TauCeti.AlgebraicGeometry.EllipticCurveGeom.fullSetLocus_subschemeι_eq_equalityLocus_pointsDivisor)}`EllipticCurveGeom.fullSetLocus_subschemeι_eq_equalityLocus_pointsDivisor`,
+  and
+  {forward}`TauCeti.AlgebraicGeometry.EllipticCurveGeom.fullSetLocus_eq_equalityLocus_pointsDivisor`:
   Katz–Mazur 1.10.1 and schematic locus identifications, equating full sets of sections of a finite
-  locally free closed subscheme of `E` with `pointsDivisor`.
-* `TauCeti.AlgebraicGeometry.EllipticCurveGeom.drinfeldBasisLocus_eq_fullSetLocus` and
-  `TauCeti.AlgebraicGeometry.EllipticCurveGeom.isDrinfeldBasis_iff_isFullSetOfSections`: for
-  `[NeZero N]`, the Drinfeld-basis locus equals the full-set locus on `E[N]`, so
-  `φ : (ℤ/Nℤ)² →* E(S)` is a Drinfeld basis of `E[N]` iff `torsionSection` is a full set of
-  sections of `E[N]`.
-* `TauCeti.AlgebraicGeometry.EllipticCurveGeom.isFullSetOfSections_multiplesDivisor`,
-  `TauCeti.AlgebraicGeometry.EllipticCurveGeom.isFullSetOfSections_iff_eq_multiplesDivisor`,
-  `TauCeti.AlgebraicGeometry.EllipticCurveGeom.isFullSetOfSections_iff_ker_eq_multiplesDivisor`,
-  `EllipticCurveGeom.fullSetLocus_subschemeι_eq_equalityLocus_multiplesDivisor`, and
-  `TauCeti.AlgebraicGeometry.EllipticCurveGeom.fullSetLocus_eq_equalityLocus_multiplesDivisor`:
-  full-set-of-sections characterization and locus identifications for `[P] + [2P] + ⋯ + [NP]`.
+  locally free closed subscheme of $`E` with
+  {forward_lean (ns := TauCeti.AlgebraicGeometry.EllipticCurveGeom)}`pointsDivisor`.
+* {forward}`TauCeti.AlgebraicGeometry.EllipticCurveGeom.drinfeldBasisLocus_eq_fullSetLocus` and
+  {forward}`TauCeti.AlgebraicGeometry.EllipticCurveGeom.isDrinfeldBasis_iff_isFullSetOfSections`:
+  for {name}`NeZero` $`N`, the Drinfeld-basis locus equals the full-set locus on $`E[N]`, so
+  $`\varphi` from $`(\mathbb{Z}/N\mathbb{Z})^2` to $`E(S)` is a Drinfeld basis of $`E[N]` iff
+  {forward_lean (ns := TauCeti.AlgebraicGeometry.EllipticCurveGeom)}`torsionSection` is a full set
+  of sections of $`E[N]`.
+* {forward}`TauCeti.AlgebraicGeometry.EllipticCurveGeom.isFullSetOfSections_multiplesDivisor`,
+  {forward}`TauCeti.AlgebraicGeometry.EllipticCurveGeom.isFullSetOfSections_iff_eq_multiplesDivisor`,
+  {forward}`TauCeti.AlgebraicGeometry.EllipticCurveGeom.isFullSetOfSections_iff_ker_eq_multiplesDivisor`,
+  {forward (full := TauCeti.AlgebraicGeometry.EllipticCurveGeom.fullSetLocus_subschemeι_eq_equalityLocus_multiplesDivisor)}`EllipticCurveGeom.fullSetLocus_subschemeι_eq_equalityLocus_multiplesDivisor`,
+  and
+  {forward}`TauCeti.AlgebraicGeometry.EllipticCurveGeom.fullSetLocus_eq_equalityLocus_multiplesDivisor`:
+  full-set-of-sections characterization and locus identifications for $`[P] + [2P] + \cdots + [NP]`.
 
 ## References
 
-* N. M. Katz and B. Mazur, *Arithmetic Moduli of Elliptic Curves*, Annals of Mathematics Studies
+* N. M. Katz and B. Mazur, _Arithmetic Moduli of Elliptic Curves_, Annals of Mathematics Studies
   108, Princeton University Press, 1985, Theorem 1.8.3, §§1.10 (1.10.1, 1.10.13) and §3.1.
 -/
 
@@ -77,8 +94,9 @@ section PointsDivisor
 
 variable {A : Type*} [Fintype A] {E}
 
-/-- **Katz–Mazur, 1.10.1** (ideal-sheaf form): sections `s : A → (S ⟶ I.subscheme)` of `V(I) ⊆ E`
-lifting `x : A → E(S)` form a full set of sections iff `I = E.pointsDivisor x`. -/
+/-- *Katz–Mazur, 1.10.1* (ideal-sheaf form): sections {lean}`s : A → (S ⟶ I.subscheme)` of
+$`V(I) \subseteq E` lifting $`x : A \to E(S)` form a full set of sections iff
+{lean}`I = E.pointsDivisor x`. -/
 theorem isFullSetOfSections_iff_eq_pointsDivisor {I : E.carrier.IdealSheafData}
     [IsFinite (I.subschemeι ≫ E.structureMap)] [Flat (I.subschemeι ≫ E.structureMap)]
     [LocallyOfFinitePresentation (I.subschemeι ≫ E.structureMap)]
@@ -89,7 +107,7 @@ theorem isFullSetOfSections_iff_eq_pointsDivisor {I : E.carrier.IdealSheafData}
   rw [isFullSetOfSections_subschemeι_comp_iff hs, pointsDivisor_def]; simp_rw [hlift]
 
 variable (E) in
-/-- **The canonical lifts of `x : A → E(S)` form a full set of sections of `∑_a [x a]`**
+/-- *The canonical lifts of $`x : A \to E(S)` form a full set of sections of $`\sum_a [x a]`*
 (Katz–Mazur, 1.8.3 and 1.10.1). -/
 theorem isFullSetOfSections_pointsDivisor (x : A → (𝟙_ (Over S) ⟶ Over.mk E.structureMap)) :
     IsFullSetOfSections ((E.pointsDivisor x).subschemeι ≫ E.structureMap)
@@ -97,8 +115,9 @@ theorem isFullSetOfSections_pointsDivisor (x : A → (𝟙_ (Over S) ⟶ Over.mk
   (isFullSetOfSections_iff_eq_pointsDivisor (E.pointsDivisorSection_comp x)
     (E.pointsDivisorSection_subschemeι x)).2 rfl
 
-/-- **Katz–Mazur, 1.10.1** (closed-immersion form): for `i : G ⟶ E` finite locally free over `S`,
-sections `s` lifting `x : A → E(S)` form a full set of sections iff `i.ker = E.pointsDivisor x`. -/
+/-- *Katz–Mazur, 1.10.1* (closed-immersion form): for $`i : G \longrightarrow E` finite locally free
+over {lean}`S`, sections {lean}`s` lifting $`x : A \to E(S)` form a full set of sections iff
+{lean}`i.ker = E.pointsDivisor x`. -/
 theorem isFullSetOfSections_iff_ker_eq_pointsDivisor {G : Scheme.{u}} (i : G ⟶ E.carrier)
     [IsClosedImmersion i] [IsFinite (i ≫ E.structureMap)] [Flat (i ≫ E.structureMap)]
     [LocallyOfFinitePresentation (i ≫ E.structureMap)]
@@ -107,7 +126,8 @@ theorem isFullSetOfSections_iff_ker_eq_pointsDivisor {G : Scheme.{u}} (i : G ⟶
     IsFullSetOfSections (i ≫ E.structureMap) s hs ↔ i.ker = E.pointsDivisor x := by
   rw [isFullSetOfSections_iff_ker_eq_prod_ker i hs, pointsDivisor_def]; simp_rw [hlift]
 
-/-- The full-set locus of sections of `V(I) ⟶ S` lifting `x` is `equalityLocus` with `∑_a [x a]`. -/
+/-- The full-set locus of sections of $`V(I) \longrightarrow S` lifting {lean}`x` is
+{name}`equalityLocus` with $`\sum_a [x a]`. -/
 theorem fullSetLocus_subschemeι_eq_equalityLocus_pointsDivisor {I : E.carrier.IdealSheafData}
     [IsFinite (I.subschemeι ≫ E.structureMap)] [Flat (I.subschemeι ≫ E.structureMap)]
     [LocallyOfFinitePresentation (I.subschemeι ≫ E.structureMap)]
@@ -119,7 +139,8 @@ theorem fullSetLocus_subschemeι_eq_equalityLocus_pointsDivisor {I : E.carrier.I
   rw [fullSetLocus_subschemeι_comp_eq_equalityLocus hs]; congr 1
   rw [pointsDivisor_def]; simp_rw [hlift]
 
-/-- The full-set locus of sections of `G ⟶ S` lifting `x` is `equalityLocus` with `∑_a [x a]`. -/
+/-- The full-set locus of sections of $`G \longrightarrow S` lifting {lean}`x` is
+{name}`equalityLocus` with $`\sum_a [x a]`. -/
 theorem fullSetLocus_eq_equalityLocus_pointsDivisor {G : Scheme.{u}} (i : G ⟶ E.carrier)
     [IsClosedImmersion i] [IsFinite (i ≫ E.structureMap)] [Flat (i ≫ E.structureMap)]
     [LocallyOfFinitePresentation (i ≫ E.structureMap)]
@@ -131,13 +152,13 @@ theorem fullSetLocus_eq_equalityLocus_pointsDivisor {G : Scheme.{u}} (i : G ⟶ 
 
 end PointsDivisor
 
-/-! ### Drinfeld bases of `E[N]` as full sets of sections (Katz–Mazur 1.10.1, 1.10.13(1), §3.1) -/
+/-! ### Drinfeld bases of $`E[N]` as full sets of sections (Katz–Mazur 1.10.1, 1.10.13(1), §3.1) -/
 
 section DrinfeldBasis
 
 variable (N : ℕ) [NeZero N]
 
-/-- **The Drinfeld-basis locus is the full-set locus on `E[N]`** (Katz–Mazur, 1.10.13(1), §3.1). -/
+/-- *The Drinfeld-basis locus is the full-set locus on $`E[N]`* (Katz–Mazur, 1.10.13(1), §3.1). -/
 theorem drinfeldBasisLocus_eq_fullSetLocus
     (φ : Multiplicative (ZMod N × ZMod N) →* (𝟙_ (Over S) ⟶ Over.mk E.structureMap)) :
     E.drinfeldBasisLocus N φ =
@@ -155,7 +176,8 @@ theorem drinfeldBasisLocus_eq_fullSetLocus
     (fun _ ↦ Category.comp_id _), fullSetLocus_eq_equalityLocus_pointsDivisor (E.torsionι N).left
     hs' (E.torsionSection_torsionι_left N φ), drinfeldBasisLocus_def, equalityLocus_comm]
 
-/-- **Drinfeld bases are `(ℤ/Nℤ)²`-full sets of sections of `E[N]`** (Katz–Mazur, 1.10.1, §3.1). -/
+/-- *Drinfeld bases are $`(\mathbb{Z}/N\mathbb{Z})^2`-full sets of sections of $`E[N]`* (Katz–Mazur,
+1.10.1, §3.1). -/
 theorem isDrinfeldBasis_iff_isFullSetOfSections
     (φ : Multiplicative (ZMod N × ZMod N) →* (𝟙_ (Over S) ⟶ Over.mk E.structureMap)) :
     E.IsDrinfeldBasis N φ ↔ IsFullSetOfSections (E.torsion N).X.hom (E.torsionSection N φ)
@@ -165,22 +187,23 @@ theorem isDrinfeldBasis_iff_isFullSetOfSections
 
 end DrinfeldBasis
 
-/-! ### Multiples divisors `[P] + [2P] + ⋯ + [NP]` (Katz–Mazur 1.10.1) -/
+/-! ### Multiples divisors $`[P] + [2P] + \cdots + [NP]` (Katz–Mazur 1.10.1) -/
 
 section MultiplesDivisor
 
 variable {E}
 
-/-- **The multiples `P, 2P, …, NP` form a full set of sections of `[P] + [2P] + ⋯ + [NP]`**
-(Katz–Mazur, 1.8.3 and 1.10.1). -/
+/-- *The multiples $`P, 2P, \ldots, NP` form a full set of sections of
+$`[P] + [2P] + \cdots + [NP]`* (Katz–Mazur, 1.8.3 and 1.10.1). -/
 theorem isFullSetOfSections_multiplesDivisor (P : 𝟙_ (Over S) ⟶ Over.mk E.structureMap) (N : ℕ) :
     IsFullSetOfSections ((E.multiplesDivisor P N).subschemeι ≫ E.structureMap)
       (E.multiplesDivisorSection P N) (E.multiplesDivisorSection_comp P N) :=
   (isFullSetOfSections_iff_eq_pointsDivisor (E.multiplesDivisorSection_comp P N)
     (E.multiplesDivisorSection_subschemeι P N)).2 (E.multiplesDivisor_eq_pointsDivisor P N)
 
-/-- **Katz–Mazur, 1.10.1** (ideal-sheaf form for multiples divisors): sections lifting
-`P, 2P, …, NP` to `V(I) ⊆ E` form a full set of sections iff `I = E.multiplesDivisor P N`. -/
+/-- *Katz–Mazur, 1.10.1* (ideal-sheaf form for multiples divisors): sections lifting
+$`P, 2P, \ldots, NP` to $`V(I) \subseteq E` form a full set of sections iff
+{lean}`I = E.multiplesDivisor P N`. -/
 theorem isFullSetOfSections_iff_eq_multiplesDivisor {I : E.carrier.IdealSheafData}
     [IsFinite (I.subschemeι ≫ E.structureMap)] [Flat (I.subschemeι ≫ E.structureMap)]
     [LocallyOfFinitePresentation (I.subschemeι ≫ E.structureMap)]
@@ -190,8 +213,9 @@ theorem isFullSetOfSections_iff_eq_multiplesDivisor {I : E.carrier.IdealSheafDat
     IsFullSetOfSections (I.subschemeι ≫ E.structureMap) s hs ↔ I = E.multiplesDivisor P N := by
   rw [isFullSetOfSections_iff_eq_pointsDivisor hs hlift, ← E.multiplesDivisor_eq_pointsDivisor P N]
 
-/-- **Katz–Mazur, 1.10.1** (closed-immersion form for multiples divisors): sections lifting
-`P, 2P, …, NP` to `G ⊆ E` form a full set of sections iff `i.ker = E.multiplesDivisor P N`. -/
+/-- *Katz–Mazur, 1.10.1* (closed-immersion form for multiples divisors): sections lifting
+$`P, 2P, \ldots, NP` to $`G \subseteq E` form a full set of sections iff
+{lean}`i.ker = E.multiplesDivisor P N`. -/
 theorem isFullSetOfSections_iff_ker_eq_multiplesDivisor {G : Scheme.{u}} (i : G ⟶ E.carrier)
     [IsClosedImmersion i] [IsFinite (i ≫ E.structureMap)] [Flat (i ≫ E.structureMap)]
     [LocallyOfFinitePresentation (i ≫ E.structureMap)]
@@ -202,8 +226,8 @@ theorem isFullSetOfSections_iff_ker_eq_multiplesDivisor {G : Scheme.{u}} (i : G 
   rw [isFullSetOfSections_iff_ker_eq_pointsDivisor i hs hlift,
     ← E.multiplesDivisor_eq_pointsDivisor P N]
 
-/-- The full-set locus of sections lifting `P, 2P, …, NP` to `V(I)` is `equalityLocus` with
-`E.multiplesDivisor P N`. -/
+/-- The full-set locus of sections lifting $`P, 2P, \ldots, NP` to $`V(I)` is {name}`equalityLocus`
+with {lean}`E.multiplesDivisor P N`. -/
 theorem fullSetLocus_subschemeι_eq_equalityLocus_multiplesDivisor {I : E.carrier.IdealSheafData}
     [IsFinite (I.subschemeι ≫ E.structureMap)] [Flat (I.subschemeι ≫ E.structureMap)]
     [LocallyOfFinitePresentation (I.subschemeι ≫ E.structureMap)]
@@ -215,8 +239,8 @@ theorem fullSetLocus_subschemeι_eq_equalityLocus_multiplesDivisor {I : E.carrie
   rw [fullSetLocus_subschemeι_eq_equalityLocus_pointsDivisor hs hlift]
   congr 1; exact (E.multiplesDivisor_eq_pointsDivisor P N).symm
 
-/-- The full-set locus of sections lifting `P, 2P, …, NP` to `G` is `equalityLocus` with
-`E.multiplesDivisor P N`. -/
+/-- The full-set locus of sections lifting $`P, 2P, \ldots, NP` to {lean}`G` is
+{name}`equalityLocus` with {lean}`E.multiplesDivisor P N`. -/
 theorem fullSetLocus_eq_equalityLocus_multiplesDivisor {G : Scheme.{u}} (i : G ⟶ E.carrier)
     [IsClosedImmersion i] [IsFinite (i ≫ E.structureMap)] [Flat (i ≫ E.structureMap)]
     [LocallyOfFinitePresentation (i ≫ E.structureMap)]

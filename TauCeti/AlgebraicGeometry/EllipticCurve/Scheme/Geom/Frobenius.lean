@@ -8,22 +8,24 @@ module
 public import TauCeti.AlgebraicGeometry.EllipticCurve.Scheme.Geom.BaseChange.Basic
 public import TauCeti.RingTheory.LocalRing.Frobenius
 
+set_option doc.verso true
+
 /-!
 # High Frobenius twists over Artinian local rings
 
-Let `E` be an elliptic curve over an Artinian local `k`-algebra `R` of characteristic `p`,
-with residue field identified with `k` by the coefficient map. Every sufficiently high
-Frobenius twist of `E` is a constant family: it is pointed-isomorphic over `R` to the base
-change of an elliptic curve over `k`.
-The coefficient ring `k` needs no specified field structure.
+Let $`E` be an elliptic curve over an Artinian local $`k`-algebra $`R` of characteristic $`p`,
+with residue field identified with $`k` by the coefficient map. Every sufficiently high
+Frobenius twist of $`E` is a constant family: it is pointed-isomorphic over $`R` to the base
+change of an elliptic curve over $`k`.
+The coefficient ring $`k` needs no specified field structure.
 
-The curve over `k` is the corresponding Frobenius twist of the special fibre. It may vary
+The curve over $`k` is the corresponding Frobenius twist of the special fibre. It may vary
 with the iterate; no claim that Frobenius fixes its coefficients is made. The nilpotence
-bound depends only on `R`, and neither perfection nor algebraic closedness of `k` is required.
+bound depends only on $`R`, and neither perfection nor algebraic closedness of $`k` is required.
 
 ## References
 
-* N. M. Katz and B. Mazur, *Arithmetic Moduli of Elliptic Curves*, proof of 5.3.6.
+* N. M. Katz and B. Mazur, _Arithmetic Moduli of Elliptic Curves_, proof of 5.3.6.
 -/
 
 public section
@@ -38,9 +40,9 @@ variable {k R : Type u} [CommRing k] [CommRing R] [IsLocalRing R] [IsArtinianRin
   [Algebra k R] (E : EllipticCurveGeom (Spec (.of R)))
   (p : ℕ) [Fact p.Prime] [CharP R p]
 
-/-- Every sufficiently high Frobenius twist of an elliptic curve over an Artinian local
-algebra with residue field `k` is pointed-isomorphic over the base to a curve defined over `k`.
-The curve over `k` is allowed to depend on the iterate. -/
+/-- Every sufficiently high Frobenius twist of an elliptic curve over an Artinian local algebra with
+residue field {lean}`k` is pointed-isomorphic over the base to a curve defined over {lean}`k`. The
+curve over {lean}`k` is allowed to depend on the iterate. -/
 theorem exists_iso_baseChange_iterateFrobenius
     (hres : Function.Bijective (algebraMap k (ResidueField R))) :
     ∃ N : ℕ, ∀ n ≥ N, ∃ E₀ : EllipticCurveGeom (Spec (.of k)),

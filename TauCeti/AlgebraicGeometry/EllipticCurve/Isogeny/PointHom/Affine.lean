@@ -15,41 +15,48 @@ import TauCeti.FieldTheory.FunctionField.AffineModel.Extension
 -- Proof-only: a normalized valuation bounded by `1` on a Dedekind domain is the valuation of one
 -- of its height one primes.
 import TauCeti.RingTheory.DedekindDomain.AdicValuation.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The class-group point map at an affine point
 
-`Isogeny.toPointHom φ` is defined through class groups: the class of a point is extended into the
-intermediate ring and normed down to the target coordinate ring. Its geometric reading is that
-`φ` sends a point `P` of `W₁` to the point lying under it — the point `Q` of `W₂` whose place is
-the restriction along `φ^*` of the place of `P`. `PointHom/Basic.lean` proves this when `Q` is the
-point at infinity; this file proves it when `Q` is affine. Together, for a separable isogeny over
-a separably closed field, they show that the class-group construction computes the value of the
+{name (full := TauCeti.Isogeny.toPointHom)}`Isogeny.toPointHom` φ is defined through class groups:
+the class of a point is extended into the intermediate ring and normed down to the target coordinate
+ring. Its geometric reading is that $`\varphi` sends a point $`P` of $`W_1` to the point lying under
+it — the point $`Q` of $`W_2` whose place is the restriction along $`\varphi^*` of the place of
+$`P`. {module}`TauCeti.AlgebraicGeometry.EllipticCurve.Isogeny.PointHom.Basic` proves this when $`Q`
+is the point at infinity; this file proves it when $`Q` is affine. Together, for a separable isogeny
+over a separably closed field, they show that the class-group construction computes the value of the
 rational map at every rational point.
 
-The affine case is a computation of the relative norm of the prime of the intermediate ring over
-the ideal `𝔮` of `Q`. The core theorem assumes only that every prime of the intermediate ring over
-`𝔮` has residue degree one — the condition under which
-`Ideal.relNorm_eq_of_forall_inertiaDeg_eq_one` computes that norm — and nothing about `F` or the
-separability of `φ`. Over a separably closed field a separable isogeny splits every place
-completely (`Isogeny.isSplitCompletely`), which discharges the condition and gives the corollary.
+The affine case is a computation of the relative norm of the prime of the intermediate ring over the
+ideal $`\mathfrak{q}` of $`Q`. The core theorem assumes only that every prime of the intermediate
+ring over $`\mathfrak{q}` has residue degree one — the condition under which
+{name}`Ideal.relNorm_eq_of_forall_inertiaDeg_eq_one` computes that norm — and nothing about $`F` or
+the separability of $`\varphi`. Over a separably closed field a separable isogeny splits every place
+completely ({name (full := TauCeti.Isogeny.isSplitCompletely)}`Isogeny.isSplitCompletely`), which
+discharges the condition and gives the corollary.
 
 ## Main results
 
-* `TauCeti.Isogeny.toPointHom_some_eq_some_of_isEquiv_comap_pointPlace_of_forall_inertiaDeg_eq_one`:
-  if the place of the affine point `P` of `W₁` restricts along `φ` to the place of the affine point
-  `Q` of `W₂`, and every prime of the intermediate ring over the ideal of `Q` has inertia degree
-  one, then `φ.toPointHom P = Q`.
-* `TauCeti.Isogeny.toPointHom_some_eq_some_of_isEquiv_comap_pointPlace`: the same conclusion over
-  a separably closed field for a separable isogeny, where the residue-degree condition always holds.
+* {forward}`TauCeti.Isogeny.toPointHom_some_eq_some_of_isEquiv_comap_pointPlace_of_forall_inertiaDeg_eq_one`:
+  if the place of the affine point $`P` of $`W_1` restricts along $`\varphi` to the place of the
+  affine point $`Q` of $`W_2`, and every prime of the intermediate ring over the ideal of $`Q` has
+  inertia degree one, then {name (full := TauCeti.Isogeny.toPointHom)}`toPointHom` φ P = Q.
+* {forward}`TauCeti.Isogeny.toPointHom_some_eq_some_of_isEquiv_comap_pointPlace`: the same
+  conclusion over a separably closed field for a separable isogeny, where the residue-degree
+  condition always holds.
 
 ## References
 
-* [J. Silverman, *The Arithmetic of Elliptic Curves*][silverman2009], II.3 (the pushforward of
-  divisors along a map of curves, computed by the norm), III.4.8 (an isogeny is a homomorphism on
-  points: the identification of the additive class-group map `toPointHom` with the map on points
-  that `φ^* x₂`, `φ^* y₂` define is this theorem in the form the repository consumes), and III.4.10
-  (a separable isogeny over a separably closed field has fibres of full size).
+* {cite "silverman2009"}[J. Silverman, _The Arithmetic of Elliptic Curves_], II.3 (the pushforward
+  of divisors along a map of curves, computed by the norm), III.4.8 (an isogeny is a homomorphism on
+  points: the identification of the additive class-group map
+  {name (full := TauCeti.Isogeny.toPointHom)}`toPointHom` with the map on points that
+  $`\varphi^* x_2`, $`\varphi^* y_2` define is this theorem in the form the repository consumes),
+  and III.4.10 (a separable isogeny over a separably closed field has fibres of full size).
 -/
 
 public section
@@ -63,17 +70,19 @@ namespace Isogeny
 variable {F : Type*} [Field F] [DecidableEq F] {W₁ W₂ : WeierstrassCurve.Affine F}
   [W₁.IsElliptic] [W₂.IsElliptic] (φ : Isogeny W₁ W₂)
 
-/-- **The class-group point map evaluates at affine points, given trivial residue extensions over
-the target point.** If the place of the affine point `(x, y)` of `W₁` restricts along `φ^*` to the
-place of the affine point `(x', y')` of `W₂` — that is, if `φ^* x₂` and `φ^* y₂` take the values
-`x'` and `y'` at `(x, y)` — and every prime of the intermediate ring over the ideal of `(x', y')`
-has inertia degree one, then `φ.toPointHom` sends `(x, y)` to `(x', y')`.
+/-- *The class-group point map evaluates at affine points, given trivial residue extensions over the
+target point.* If the place of the affine point $`(x, y)` of {lean}`W₁` restricts along $`\varphi^*`
+to the place of the affine point $`(x', y')` of {lean}`W₂` — that is, if $`\varphi^* x_2` and
+$`\varphi^* y_2` take the values {lean}`x'` and {lean}`y'` at $`(x, y)` — and every prime of the
+intermediate ring over the ideal of $`(x', y')` has inertia degree one, then {lean}`φ.toPointHom`
+sends $`(x, y)` to $`(x', y')`.
 
-Nothing is assumed of `F` or of the separability of `φ`: the residue-degree hypothesis is the whole
-input beyond the places, and `toPointHom_some_eq_some_of_isEquiv_comap_pointPlace` discharges it
-over a separably closed field for a separable isogeny. The algebra structure of `W₂.CoordinateRing`
-on the intermediate ring is the caller's, pinned to the pullback one by `halg` exactly as
-`Isogeny.isScalarTower_intermediateRing` pins it, so that the hypothesis can be stated. -/
+Nothing is assumed of {lean}`F` or of the separability of {lean}`φ`: the residue-degree hypothesis
+is the whole input beyond the places, and
+{forward}`toPointHom_some_eq_some_of_isEquiv_comap_pointPlace` discharges it over a separably closed
+field for a separable isogeny. The algebra structure of {lean}`W₂.CoordinateRing` on the
+intermediate ring is the caller's, pinned to the pullback one by {lean}`halg` exactly as
+{name}`Isogeny.isScalarTower_intermediateRing` pins it, so that the hypothesis can be stated. -/
 theorem toPointHom_some_eq_some_of_isEquiv_comap_pointPlace_of_forall_inertiaDeg_eq_one
     [inst : Algebra W₂.CoordinateRing φ.intermediateRing]
     (halg : inst = φ.pullbackToIntermediateRing.toAlgebra)
@@ -147,14 +156,15 @@ theorem toPointHom_some_eq_some_of_isEquiv_comap_pointPlace_of_forall_inertiaDeg
     (algebraMap W₁.CoordinateRing φ.intermediateRing)) = _
   rw [RingHom.algebraMap_toAlgebra, hmap, hnorm, CoordinateRing.pointPlace_asIdeal]
 
-/-- **The class-group point map evaluates at affine points.** Over a separably closed field, a
-separable isogeny `φ` sends the affine point `(x, y)` of `W₁` to the affine point `(x', y')` of
-`W₂` as soon as the place of `(x, y)` restricts along `φ^*` to the place of `(x', y')` — that is,
-as soon as `φ^* x₂` and `φ^* y₂` take the values `x'` and `y'` at `(x, y)`.
+/-- *The class-group point map evaluates at affine points.* Over a separably closed field, a
+separable isogeny {lean}`φ` sends the affine point $`(x, y)` of {lean}`W₁` to the affine point
+$`(x', y')` of {lean}`W₂` as soon as the place of $`(x, y)` restricts along $`\varphi^*` to the
+place of $`(x', y')` — that is, as soon as $`\varphi^* x_2` and $`\varphi^* y_2` take the values
+{lean}`x'` and {lean}`y'` at $`(x, y)`.
 
-Together with `Isogeny.toPointHom_some_eq_zero_of_isEquiv_comap_infinityPlace` this identifies
-the class-group construction with the map on points that the rational functions `φ^* x₂`, `φ^* y₂`
-define. -/
+Together with {name}`Isogeny.toPointHom_some_eq_zero_of_isEquiv_comap_infinityPlace` this identifies
+the class-group construction with the map on points that the rational functions $`\varphi^* x_2`,
+$`\varphi^* y_2` define. -/
 theorem toPointHom_some_eq_some_of_isEquiv_comap_pointPlace [IsSepClosed F]
     [Algebra.IsSeparable φ.fieldPullback.fieldRange W₁.FunctionField]
     {x y : F} (h : W₁.Nonsingular x y) {x' y' : F} (h' : W₂.Nonsingular x' y')

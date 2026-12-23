@@ -7,6 +7,8 @@ module
 
 public import TauCeti.AlgebraicGeometry.EllipticCurve.Scheme.Geom.Hom.Basic
 
+set_option doc.verso true
+
 /-!
 # Base change of the commutative group scheme of an elliptic curve
 
@@ -16,16 +18,19 @@ commutative group schemes. This allows constructions on group schemes, such as r
 Frobenius, to take values in the canonical elliptic base change.
 
 The compatibility proof generalizes
-`WeierstrassCurve.isMonHom_projModelOverBaseChangeIso_hom`. That proof adapts AINTLIB's
-`isMonHom_modelBaseChangeIso` (Apache-2.0, github.com/CBirkbeck/AINTLIB, revision
-`c3415f32a313e19ace43e05479aeaa0d56ca287a`,
-`projects/ModularCurves/ModularCurves/EllipticCurve/AffineSectionSpecPoints.lean`).
+{name}`WeierstrassCurve.isMonHom_projModelOverBaseChangeIso_hom`. That proof adapts AINTLIB's lemma
+that the model base-change isomorphism is a monoid homomorphism (Apache-2.0,
+github.com/CBirkbeck/AINTLIB, revision [c3415f32a313e19ace43e05479aeaa0d56ca287a][AINTLIB-c3415f3],
+file [AffineSectionSpecPoints.lean][AffineSectionSpecPoints]).
 Here the curve and base are arbitrary schemes, and the addition comparison is supplied by
-`EllipticCurveGeom.addition_baseChangeIso_hom_fst`.
+{name (full := TauCeti.AlgebraicGeometry.EllipticCurveGeom.addition_baseChangeIso_hom_fst)}`EllipticCurveGeom.addition_baseChangeIso_hom_fst`.
 
 ## References
 
-* N. M. Katz and B. Mazur, *Arithmetic Moduli of Elliptic Curves*, §2.2.
+* N. M. Katz and B. Mazur, _Arithmetic Moduli of Elliptic Curves_, §2.2.
+
+[AINTLIB-c3415f3]: https://github.com/CBirkbeck/AINTLIB/tree/c3415f32a313e19ace43e05479aeaa0d56ca287a
+[AffineSectionSpecPoints]: https://github.com/CBirkbeck/AINTLIB/blob/c3415f32a313e19ace43e05479aeaa0d56ca287a/projects/ModularCurves/ModularCurves/EllipticCurve/AffineSectionSpecPoints.lean
 -/
 
 public section

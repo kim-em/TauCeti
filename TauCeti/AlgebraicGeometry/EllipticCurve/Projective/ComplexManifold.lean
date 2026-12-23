@@ -18,66 +18,76 @@ import TauCeti.Geometry.Manifold.LocalDiffeomorph.Constructions
 import TauCeti.Geometry.Manifold.MFDeriv.IsInvertible
 import TauCeti.Geometry.Manifold.MFDeriv.NormedSpace
 import TauCeti.Geometry.Manifold.ModelTransport.Diffeomorph
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Complex elliptic curves are Riemann surfaces
 
-Let `W` be an elliptic curve over `ℂ`. Its native projective points `W.Point`, with the analytic
-topology induced from the complex projective plane, are homeomorphic to the zero locus of the
-homogeneous Weierstrass cubic `W(X, Y, Z)` in `ℂℙ²`
-(`WeierstrassCurve.Projective.Point.homeomorphZeroLocus`). Every point of that zero locus is
+Let $`W` be an elliptic curve over $`\mathbb{C}`. Its native projective points
+{name}`WeierstrassCurve.Projective.Point` of $`W`, with the analytic topology induced from the
+complex projective plane, are homeomorphic to the zero locus of the homogeneous Weierstrass cubic
+$`W(X, Y, Z)` in $`\mathbb{C}\mathbb{P}^2`
+({name}`WeierstrassCurve.Projective.Point.homeomorphZeroLocus`). Every point of that zero locus is
 nonsingular, so some partial derivative of the cubic is nonzero there: the cone Jacobian of the
 cubic is surjective at every point of the curve
-(`WeierstrassCurve.Projective.mulVec_surjective_jacobiMatrixAt`). By the holomorphic implicit
-function theorem, the curve is therefore flattened near each point by an analytic slice chart of
-`ℂℙ²` (`TauCeti.complexProjectiveZeroLocusSliceChart`), taken in a standard affine chart `Xᵢ ≠ 0`
-containing the point. Its tangential coordinate is an abstract linear coordinate on the kernel of
-the derivative of the affine equation; it is not identified here with the classical local
-coordinates `x`, `y` or `X / Y`. These slice charts make the zero locus a complex submanifold of
-`ℂℙ²` modelled on `Fin 1 → ℂ` (`TauCeti.complexProjectiveZeroLocusChartedSpace`). Pulling that
-atlas back to `W.Point` and reading its model `Fin 1 → ℂ` in `ℂ`
-(`Homeomorph.chartedSpaceComp`) gives an atlas of `W.Point` modelled on `ℂ`, whose transition
-maps are analytic. The embedding into `ℂℙ²` is transported along the same linear change of model
-(`Diffeomorph.isSmoothEmbedding_chartedSpaceComp`).
+({forward}`WeierstrassCurve.Projective.mulVec_surjective_jacobiMatrixAt`). By the holomorphic
+implicit function theorem, the curve is therefore flattened near each point by an analytic slice
+chart of $`\mathbb{C}\mathbb{P}^2` ({name}`TauCeti.complexProjectiveZeroLocusSliceChart`), taken in
+a standard affine chart $`X_i \ne 0` containing the point. Its tangential coordinate is an abstract
+linear coordinate on the kernel of the derivative of the affine equation; it is not identified here
+with the classical local coordinates $`x`, $`y` or $`X / Y`. These slice charts make the zero locus
+a complex submanifold of $`\mathbb{C}\mathbb{P}^2` modelled on {lean}`Fin 1 → ℂ`
+({name}`TauCeti.complexProjectiveZeroLocusChartedSpace`). Pulling that atlas back to
+{name}`WeierstrassCurve.Projective.Point` of $`W` and reading its model {lean}`Fin 1 → ℂ` in
+$`\mathbb{C}` ({name}`Homeomorph.chartedSpaceComp`) gives an atlas of
+{name}`WeierstrassCurve.Projective.Point` of $`W` modelled on $`\mathbb{C}`, whose transition maps
+are analytic. The embedding into $`\mathbb{C}\mathbb{P}^2` is transported along the
+same linear change of model ({name}`Diffeomorph.isSmoothEmbedding_chartedSpaceComp`).
 
 This makes the points of a complex elliptic curve, already compact and connected in their analytic
 topology, a one-dimensional complex manifold
-(`WeierstrassCurve.Projective.Point.instChartedSpace` and
-`WeierstrassCurve.Projective.Point.instIsManifold`), embedded holomorphically in `ℂℙ²`
-(`WeierstrassCurve.Projective.Point.isSmoothEmbedding_toProjectivization`). Consequently a map to
-`W.Point` is holomorphic exactly when its composite with the embedding is, which can be checked on
-local holomorphic homogeneous coordinates
-(`WeierstrassCurve.Projective.Point.contMDiff_iff_contMDiff_toProjectivization_comp`). This is the
-complex-manifold structure on which the complex Lie group structure of `E(ℂ)` and the complex
-uniformization `ℂ / Λ ≃ E(ℂ)` are built.
+({forward}`WeierstrassCurve.Projective.Point.instChartedSpace` and
+{forward}`WeierstrassCurve.Projective.Point.instIsManifold`), embedded holomorphically in
+$`\mathbb{C}\mathbb{P}^2`
+({forward}`WeierstrassCurve.Projective.Point.isSmoothEmbedding_toProjectivization`). Consequently a
+map to {name}`WeierstrassCurve.Projective.Point` of $`W` is holomorphic exactly when its composite
+with the embedding is, which can be checked on local holomorphic homogeneous coordinates
+({forward}`WeierstrassCurve.Projective.Point.contMDiff_iff_contMDiff_toProjectivization_comp`). This
+is the complex-manifold structure on which the complex Lie group structure of $`E(\mathbb{C})` and
+the complex uniformization $`\mathbb{C} / \Lambda \simeq E(\mathbb{C})` are built.
 
 ## Main results
 
-* `WeierstrassCurve.Projective.mulVec_surjective_jacobiMatrixAt`: the projective cubic of a
+* {forward}`WeierstrassCurve.Projective.mulVec_surjective_jacobiMatrixAt`: the projective cubic of a
   complex elliptic curve is a smooth zero locus.
-* `WeierstrassCurve.Projective.Point.instChartedSpace`: the atlas of `W.Point` modelled on `ℂ`.
-* `WeierstrassCurve.Projective.Point.instIsManifold`: `W.Point` is an analytic manifold.
-* `WeierstrassCurve.Projective.Point.isSmoothEmbedding_toProjectivization`: the comparison with
-  projective space is a holomorphic embedding.
-* `WeierstrassCurve.Projective.Point.contMDiff_iff_contMDiff_toProjectivization_comp` and
-  `WeierstrassCurve.Projective.Point.contMDiffAt_iff_contMDiffAt_toProjectivization_comp`: maps to
-  `W.Point` are holomorphic exactly when their composites with the embedding are.
-* `WeierstrassCurve.Projective.Point.contMDiffAt_localParameter_mk`: the local parameter `-X / Y`,
-  the negative of the coordinate `X / Y` of the affine chart `Y = 1`
-  (`WeierstrassCurve.Projective.Point.localParameter_eq_neg_affineChart`), is holomorphic at the
-  points `[X : Y : Z]` with `Y ≠ 0`; in particular near the origin
-  (`WeierstrassCurve.Projective.Point.eventually_contMDiffAt_localParameter` and
-  `WeierstrassCurve.Projective.Point.contMDiffAt_localParameter_zero`).
-* `WeierstrassCurve.Projective.Point.hasMFDerivAt_affineChart_apply_one_zero`: the other coordinate
-  `Z / Y` of that chart vanishes to second order at the origin.
-* `WeierstrassCurve.Projective.isLocalDiffeomorphAt_localParameter_zero`: the local parameter is
-  a local coordinate at the origin, independently of uniformization.
+* {forward}`WeierstrassCurve.Projective.Point.instChartedSpace`: the atlas of
+  {name}`WeierstrassCurve.Projective.Point` of $`W` modelled on $`\mathbb{C}`.
+* {forward}`WeierstrassCurve.Projective.Point.instIsManifold`:
+  {name}`WeierstrassCurve.Projective.Point` of $`W` is an analytic manifold.
+* {forward}`WeierstrassCurve.Projective.Point.isSmoothEmbedding_toProjectivization`: the comparison
+  with projective space is a holomorphic embedding.
+* {forward}`WeierstrassCurve.Projective.Point.contMDiff_iff_contMDiff_toProjectivization_comp` and
+  {forward}`WeierstrassCurve.Projective.Point.contMDiffAt_iff_contMDiffAt_toProjectivization_comp`:
+  maps to {name}`WeierstrassCurve.Projective.Point` of $`W` are holomorphic exactly when their
+  composites with the embedding are.
+* {forward}`WeierstrassCurve.Projective.Point.contMDiffAt_localParameter_mk`: the local parameter
+  $`-X / Y`, the negative of the coordinate $`X / Y` of the affine chart $`Y = 1`
+  ({forward}`WeierstrassCurve.Projective.Point.localParameter_eq_neg_affineChart`), is holomorphic
+  at the points $`[X : Y : Z]` with $`Y \ne 0`; in particular near the origin
+  ({forward}`WeierstrassCurve.Projective.Point.eventually_contMDiffAt_localParameter` and
+  {forward}`WeierstrassCurve.Projective.Point.contMDiffAt_localParameter_zero`).
+* {forward}`WeierstrassCurve.Projective.Point.hasMFDerivAt_affineChart_apply_one_zero`: the other
+  coordinate $`Z / Y` of that chart vanishes to second order at the origin.
+* {forward}`WeierstrassCurve.Projective.isLocalDiffeomorphAt_localParameter_zero`: the local
+  parameter is a local coordinate at the origin, independently of uniformization.
 
 ## References
 
-* J. H. Silverman, *The Arithmetic of Elliptic Curves*, 2nd ed., Graduate Texts in Mathematics
+* J. H. Silverman, _The Arithmetic of Elliptic Curves_, 2nd ed., Graduate Texts in Mathematics
   106, Springer, 2009, §VI.1.
-* R. Miranda, *Algebraic Curves and Riemann Surfaces*, Graduate Studies in Mathematics 5,
+* R. Miranda, _Algebraic Curves and Riemann Surfaces_, Graduate Studies in Mathematics 5,
   American Mathematical Society, 1995, Chapter I, §2 and §3 (charts of smooth affine and projective
   plane curves given by the implicit function theorem).
 -/
@@ -91,9 +101,9 @@ namespace WeierstrassCurve.Projective
 
 variable (W : Projective ℂ) [W.IsElliptic]
 
-/-- **The projective cubic of a complex elliptic curve is smooth.** At every point of the zero
-locus of the Weierstrass cubic in `ℂℙ²`, some partial derivative of the cubic is nonzero, so its
-cone Jacobian is surjective. -/
+/-- *The projective cubic of a complex elliptic curve is smooth.* At every point of the zero locus
+of the Weierstrass cubic in $`\mathbb{C}\mathbb{P}^2`, some partial derivative of the cubic is
+nonzero, so its cone Jacobian is surjective. -/
 theorem mulVec_surjective_jacobiMatrixAt {L : ℙ ℂ (Fin 3 → ℂ)}
     (hL : L ∈ TauCeti.complexProjectiveZeroLocus fun _ : Unit ↦ W.polynomial) :
     (TauCeti.jacobiMatrixAt (fun _ : Unit ↦ W.polynomial) L.rep).mulVec.Surjective := by
@@ -106,38 +116,40 @@ theorem mulVec_surjective_jacobiMatrixAt {L : ℙ ℂ (Fin 3 → ℂ)}
 
 namespace Point
 
-/-- The zero locus of the Weierstrass cubic in `ℂℙ²`, the image of the points of `W`. -/
+/-- The zero locus of the Weierstrass cubic in $`\mathbb{C}\mathbb{P}^2`, the image of the points of
+{lean}`W`. -/
 private noncomputable abbrev zeroLocus : Set (ℙ ℂ (Fin 3 → ℂ)) :=
   TauCeti.complexProjectiveZeroLocus fun _ : Unit ↦ W.polynomial
 
-/-- The tangential model `Fin (2 - 1) → ℂ` of the slice-chart atlas of a plane curve, read in
-`ℂ`. -/
+/-- The tangential model {lean}`Fin (2 - 1) → ℂ` of the slice-chart atlas of a plane curve, read in
+$`\mathbb{C}`. -/
 private noncomputable def modelEquiv : (Fin (2 - Fintype.card Unit) → ℂ) ≃L[ℂ] ℂ :=
   ContinuousLinearEquiv.funUnique (Fin 1) ℂ ℂ
 
-/-- The atlas of the zero locus induced by its slice charts, modelled on `Fin (2 - 1) → ℂ`. -/
+/-- The atlas of the zero locus induced by its slice charts, modelled on {lean}`Fin (2 - 1) → ℂ`. -/
 @[instance_reducible]
 private noncomputable def zeroLocusChartedSpace :
     ChartedSpace (Fin (2 - Fintype.card Unit) → ℂ) (zeroLocus W) :=
   TauCeti.complexProjectiveZeroLocusChartedSpace (fun _ ↦ W.isHomogeneous_polynomial) isOpen_univ
     (inter_univ _).symm fun _ hL ↦ W.mulVec_surjective_jacobiMatrixAt hL
 
-/-- The atlas of the zero locus, pulled back to the points of `W`. -/
+/-- The atlas of the zero locus, pulled back to the points of {lean}`W`. -/
 @[instance_reducible]
 private noncomputable def slicePointChartedSpace :
     ChartedSpace (Fin (2 - Fintype.card Unit) → ℂ) W.Point :=
   letI := zeroLocusChartedSpace W
   (homeomorphZeroLocus W).pullbackChartedSpace
 
-/-- **The complex charts of an elliptic curve.** The points of a complex elliptic curve are
-charted by `ℂ`: the chart at a point reads the tangential coordinate of the analytic slice chart of
-`ℂℙ²` that flattens the curve near that point, in `ℂ` through `modelEquiv`. -/
+/-- *The complex charts of an elliptic curve.* The points of a complex elliptic curve are charted by
+$`\mathbb{C}`: the chart at a point reads the tangential coordinate of the analytic slice chart of
+$`\mathbb{C}\mathbb{P}^2` that flattens the curve near that point, in $`\mathbb{C}` through
+{name}`modelEquiv`. -/
 @[no_expose]
 noncomputable instance instChartedSpace : ChartedSpace ℂ W.Point :=
   letI := slicePointChartedSpace W
   (modelEquiv.toContDiffDiffeomorph ω).toHomeomorph.chartedSpaceComp W.Point
 
-/-- The points of `W` form a `C^r` manifold for the atlas pulled back from the zero locus. -/
+/-- The points of {lean}`W` form a $`C^r` manifold for the atlas pulled back from the zero locus. -/
 private theorem isManifold_slicePointChartedSpace (r : ℕ∞ω) :
     letI := slicePointChartedSpace W
     IsManifold 𝓘(ℂ, Fin (2 - Fintype.card Unit) → ℂ) r W.Point :=
@@ -146,8 +158,8 @@ private theorem isManifold_slicePointChartedSpace (r : ℕ∞ω) :
     isOpen_univ (inter_univ _).symm (fun _ hL ↦ W.mulVec_surjective_jacobiMatrixAt hL) r
   (homeomorphZeroLocus W).pullback_isManifold _ r
 
-/-- **The points of a complex elliptic curve form a Riemann surface.** Their atlas is analytic,
-and `C^r` for every `r`. -/
+/-- *The points of a complex elliptic curve form a Riemann surface.* Their atlas is analytic,
+and $`C^r` for every {lean}`r`. -/
 instance instIsManifold (r : ℕ∞ω) : IsManifold 𝓘(ℂ) r W.Point :=
   letI := slicePointChartedSpace W
   haveI := isManifold_slicePointChartedSpace W ω
@@ -155,8 +167,9 @@ instance instIsManifold (r : ℕ∞ω) : IsManifold 𝓘(ℂ) r W.Point :=
     (modelEquiv.toContDiffDiffeomorph ω).isManifold_chartedSpaceComp W.Point
   IsManifold.of_le le_top
 
-/-- **A complex elliptic curve is holomorphically embedded in `ℂℙ²`.** The comparison of its
-points with lines in `ℂ³` is a `C^r` embedding for every `r`; in particular it is holomorphic. -/
+/-- *A complex elliptic curve is holomorphically embedded in $`\mathbb{C}\mathbb{P}^2`.* The
+comparison of its points with lines in $`\mathbb{C}^3` is a $`C^r` embedding for every {lean}`r`; in
+particular it is holomorphic. -/
 theorem isSmoothEmbedding_toProjectivization (r : ℕ∞ω) :
     Manifold.IsSmoothEmbedding 𝓘(ℂ) 𝓘(ℂ, Fin 2 → ℂ) r
       (toProjectivization : W.Point → ℙ ℂ (Fin 3 → ℂ)) := by
@@ -187,8 +200,9 @@ variable {W} {E H M : Type*} [NormedAddCommGroup E] [NormedSpace ℂ E] [Topolog
   {I : ModelWithCorners ℂ E H} [TopologicalSpace M] [ChartedSpace H M] {r : ℕ∞ω}
   {f : M → W.Point}
 
-/-- **Holomorphic maps to a complex elliptic curve.** A map to the points of a complex elliptic
-curve is `C^r` at `x` exactly when its composite with the embedding into `ℂℙ²` is. -/
+/-- *Holomorphic maps to a complex elliptic curve.* A map to the points of a complex elliptic curve
+is $`C^r` at {lean}`x` exactly when its composite with the embedding into $`\mathbb{C}\mathbb{P}^2`
+is. -/
 theorem contMDiffAt_iff_contMDiffAt_toProjectivization_comp {x : M} :
     ContMDiffAt I 𝓘(ℂ) r f x ↔ ContMDiffAt I 𝓘(ℂ, Fin 2 → ℂ) r (toProjectivization ∘ f) x := by
   rw [ContMDiffAt.iff_comp_isImmersionAt
@@ -196,14 +210,14 @@ theorem contMDiffAt_iff_contMDiffAt_toProjectivization_comp {x : M} :
     and_iff_right_of_imp fun h ↦ ?_]
   exact (isEmbedding_toProjectivization.isInducing.continuousAt_iff).2 h.continuousAt
 
-/-- **Holomorphic maps to a complex elliptic curve.** A map to the points of a complex elliptic
-curve is `C^r` exactly when its composite with the embedding into `ℂℙ²` is. -/
+/-- *Holomorphic maps to a complex elliptic curve.* A map to the points of a complex elliptic
+curve is $`C^r` exactly when its composite with the embedding into $`\mathbb{C}\mathbb{P}^2` is. -/
 theorem contMDiff_iff_contMDiff_toProjectivization_comp :
     ContMDiff I 𝓘(ℂ) r f ↔ ContMDiff I 𝓘(ℂ, Fin 2 → ℂ) r (toProjectivization ∘ f) :=
   forall_congr' fun _ ↦ contMDiffAt_iff_contMDiffAt_toProjectivization_comp
 
-/-- A map to the points of a complex elliptic curve given near `x` by `C^r` nonsingular
-homogeneous coordinates is `C^r` at `x`; for `r = ω` it is holomorphic there. -/
+/-- A map to the points of a complex elliptic curve given near {lean}`x` by $`C^r` nonsingular
+homogeneous coordinates is $`C^r` at {lean}`x`; for $`r = \omega` it is holomorphic there. -/
 theorem contMDiffAt_of_eventually_eq_mk {x : M} {P : M → Fin 3 → ℂ}
     (hP : ContMDiffAt I 𝓘(ℂ, Fin 3 → ℂ) r P x)
     (hf : ∀ᶠ y in 𝓝 x, ∃ h : W.Nonsingular (P y),
@@ -214,9 +228,9 @@ theorem contMDiffAt_of_eventually_eq_mk {x : M} {P : M → Fin 3 → ℂ}
   filter_upwards [hf] with y ⟨h, hy⟩
   exact ⟨ne_zero_of_nonsingular h, by rw [Function.comp_apply, ← hy, toProjectivization_mk]⟩
 
-/-- **Local holomorphic representatives.** Every point `P₀` of a complex elliptic curve admits
-a map `s : W.Point → Fin 3 → ℂ` analytic at `P₀` that gives nonsingular homogeneous
-representatives of the points near `P₀`. -/
+/-- *Local holomorphic representatives.* Every point {lean}`P₀` of a complex elliptic curve admits a
+map $`s` of type {lean}`W.Point → Fin 3 → ℂ` analytic at {lean}`P₀` that gives nonsingular
+homogeneous representatives of the points near {lean}`P₀`. -/
 theorem exists_contMDiffAt_mk_eq (P₀ : W.Point) :
     ∃ s : W.Point → Fin 3 → ℂ, ContMDiffAt 𝓘(ℂ) 𝓘(ℂ, Fin 3 → ℂ) ω s P₀ ∧
       ∀ᶠ P in 𝓝 P₀, ∃ h : W.Nonsingular (s P),
@@ -229,8 +243,8 @@ theorem exists_contMDiffAt_mk_eq (P₀ : W.Point) :
     toProjectivization_injective ((toProjectivization_mk _).trans h.symm)⟩
 
 omit [W.IsElliptic] in
-/-- The local parameter `-X / Y` is the negative of the coordinate `X / Y` of the affine chart
-`Y = 1` of `ℂℙ²`; both take the junk value `0` where `Y = 0`. -/
+/-- The local parameter $`-X / Y` is the negative of the coordinate $`X / Y` of the affine chart
+$`Y = 1` of $`\mathbb{C}\mathbb{P}^2`; both take the junk value $`0` where $`Y = 0`. -/
 theorem localParameter_eq_neg_affineChart :
     (localParameter : W.Point → ℂ) = fun P ↦ -(affineChart 1 P.toProjectivization 0) := by
   funext P
@@ -241,20 +255,21 @@ theorem localParameter_eq_neg_affineChart :
   simp only [Fin.succAbove_ne_zero_zero (one_ne_zero : (1 : Fin 3) ≠ 0)]
 
 omit [W.IsElliptic] in
-/-- The origin `[0 : 1 : 0]` lies in the affine chart `Y = 1`. -/
+/-- The origin $`[0 : 1 : 0]` lies in the affine chart $`Y = 1`. -/
 theorem toProjectivization_zero_mem_affineOpen :
     (0 : W.Point).toProjectivization ∈ affineOpen 1 := by
   simp [toProjectivization_zero]
 
-/-- The affine chart `Y = 1` of `ℂℙ²`, read on the points of `W`, is holomorphic where `Y ≠ 0`. -/
+/-- The affine chart $`Y = 1` of $`\mathbb{C}\mathbb{P}^2`, read on the points of {lean}`W`, is
+holomorphic where $`Y \ne 0`. -/
 private theorem contMDiffAt_affineChart_one {P : W.Point}
     (hP : P.toProjectivization ∈ affineOpen 1) (r : ℕ∞ω) :
     ContMDiffAt 𝓘(ℂ) 𝓘(ℂ, Fin 2 → ℂ) r (fun Q : W.Point ↦ affineChart 1 Q.toProjectivization) P :=
   ((contMDiffOn_affineChart 1 r).contMDiffAt ((isOpen_affineOpen 1).mem_nhds hP)).comp P
     ((isSmoothEmbedding_toProjectivization W r).contMDiff P)
 
-/-- The local parameter is holomorphic where `Y ≠ 0`, as a coordinate of the affine chart
-`Y = 1`. -/
+/-- The local parameter is holomorphic where $`Y \ne 0`, as a coordinate of the affine chart
+$`Y = 1`. -/
 private theorem contMDiffAt_localParameter {P : W.Point}
     (hP : P.toProjectivization ∈ affineOpen 1) (r : ℕ∞ω) :
     ContMDiffAt 𝓘(ℂ) 𝓘(ℂ) r (localParameter : W.Point → ℂ) P := by
@@ -262,32 +277,33 @@ private theorem contMDiffAt_localParameter {P : W.Point}
   exact (contDiff_apply ℂ (fun _ : Fin 2 ↦ ℂ) 0).neg.contMDiff.contMDiffAt.comp P
     (contMDiffAt_affineChart_one hP r)
 
-/-- **The local parameter is holomorphic where `Y ≠ 0`.** -/
+/-- *The local parameter is holomorphic where $`Y \ne 0`.* -/
 theorem contMDiffAt_localParameter_mk {P : Fin 3 → ℂ} (hP : W.NonsingularLift ⟦P⟧)
     (hY : P 1 ≠ 0) (r : ℕ∞ω) :
     ContMDiffAt 𝓘(ℂ) 𝓘(ℂ) r (localParameter : W.Point → ℂ) (Point.mk hP) :=
   contMDiffAt_localParameter (by rwa [toProjectivization_mk, mk_mem_affineOpen_iff]) r
 
 omit [W.IsElliptic] in
-/-- The points near the origin lie in the affine chart `Y = 1`. -/
+/-- The points near the origin lie in the affine chart $`Y = 1`. -/
 private theorem eventually_mem_affineOpen :
     ∀ᶠ P in 𝓝 (0 : W.Point), P.toProjectivization ∈ affineOpen 1 :=
   continuous_toProjectivization.continuousAt.preimage_mem_nhds
     ((isOpen_affineOpen 1).mem_nhds toProjectivization_zero_mem_affineOpen)
 
-/-- **The local parameter is holomorphic near the origin**, where `Y ≠ 0`. -/
+/-- *The local parameter is holomorphic near the origin*, where $`Y \ne 0`. -/
 theorem eventually_contMDiffAt_localParameter (r : ℕ∞ω) :
     ∀ᶠ P in 𝓝 (0 : W.Point), ContMDiffAt 𝓘(ℂ) 𝓘(ℂ) r (localParameter : W.Point → ℂ) P :=
   eventually_mem_affineOpen.mono fun _ hP ↦ contMDiffAt_localParameter hP r
 
-/-- **The local parameter at the origin is holomorphic there.** -/
+/-- *The local parameter at the origin is holomorphic there.* -/
 theorem contMDiffAt_localParameter_zero (r : ℕ∞ω) :
     ContMDiffAt 𝓘(ℂ) 𝓘(ℂ) r (localParameter : W.Point → ℂ) 0 :=
   (eventually_contMDiffAt_localParameter r).self_of_nhds
 
 omit [W.IsElliptic] in
-/-- The Weierstrass cubic, dehomogenized in the chart `Y = 1`, has differential `dZ` at the
-center `[0 : 1 : 0]` of the chart: its partial derivatives in `X` and `Z` there are `0` and `1`. -/
+/-- The Weierstrass cubic, dehomogenized in the chart $`Y = 1`, has differential $`dZ` at the center
+$`[0 : 1 : 0]` of the chart: its partial derivatives in {name}`X` and $`Z` there are $`0` and $`1`.
+-/
 private theorem hasFDerivAt_eval_dehomogenize_polynomial :
     HasFDerivAt (fun v : Fin 2 → ℂ ↦ eval v (TauCeti.dehomogenize 1 W.polynomial))
       (ContinuousLinearMap.proj (R := ℂ) (φ := fun _ : Fin 2 ↦ ℂ) 1) 0 := by
@@ -307,8 +323,8 @@ private theorem hasFDerivAt_eval_dehomogenize_polynomial :
     ContinuousLinearMap.proj_apply, smul_eq_mul, Fin.sum_univ_two, TauCeti.pderiv_dehomogenize,
     TauCeti.eval_dehomogenize, hX, hZ, zero_mul, one_mul, zero_add]
 
-/-- Near the origin, the coordinates `(X / Y, Z / Y)` of the points of `W` solve the dehomogenized
-cubic. -/
+/-- Near the origin, the coordinates $`(X / Y, Z / Y)` of the points of {lean}`W` solve the
+dehomogenized cubic. -/
 private theorem eval_dehomogenize_polynomial_affineChart_eventuallyEq :
     (fun P : W.Point ↦
       eval (affineChart 1 P.toProjectivization) (TauCeti.dehomogenize 1 W.polynomial)) =ᶠ[𝓝 0]
@@ -318,8 +334,8 @@ private theorem eval_dehomogenize_polynomial_affineChart_eventuallyEq :
       (fun _ ↦ W.isHomogeneous_polynomial) hP).1
       (by simpa only [coe_homeomorphZeroLocus_apply] using (homeomorphZeroLocus W P).property) ()
 
-/-- **In the affine chart `Y = 1`, the coordinate `Z / Y` vanishes to second order at the
-origin**: the cubic has differential `dZ` there, and vanishes on the curve. -/
+/-- *In the affine chart $`Y = 1`, the coordinate $`Z / Y` vanishes to second order at the
+origin*: the cubic has differential $`dZ` there, and vanishes on the curve. -/
 theorem hasMFDerivAt_affineChart_apply_one_zero :
     HasMFDerivAt 𝓘(ℂ) 𝓘(ℂ) (fun P : W.Point ↦ affineChart 1 P.toProjectivization 1) 0 0 := by
   have hf := (contMDiffAt_affineChart_one (W := W) toProjectivization_zero_mem_affineOpen
@@ -341,8 +357,8 @@ theorem hasMFDerivAt_affineChart_apply_one_zero :
 
 end Point
 
-/-- In the affine chart `Y = 1`, the cubic has differential `dZ` at infinity, so the injective
-differential of the embedding is detected by `dX = -dt`. -/
+/-- In the affine chart $`Y = 1`, the cubic has differential $`dZ` at infinity, so the injective
+differential of the embedding is detected by $`dX = -dt`. -/
 private theorem isInvertible_mfderiv_localParameter_zero :
     (mfderiv 𝓘(ℂ) 𝓘(ℂ) (Point.localParameter : W.Point → ℂ) 0).IsInvertible := by
   let f : W.Point → Fin 2 → ℂ := affineOpenPartialHomeomorph 1 ∘ Point.toProjectivization
@@ -389,8 +405,8 @@ private theorem isInvertible_mfderiv_localParameter_zero :
     exact neg_injective hvw
   · exact (hY v).trans (hY w).symm
 
-/-- **The local parameter is a local coordinate at the origin**: it is a local diffeomorphism
-of every class `C^n`, including `n = ω`. -/
+/-- *The local parameter is a local coordinate at the origin*: it is a local diffeomorphism
+of every class $`C^n`, including $`n = \omega`. -/
 theorem isLocalDiffeomorphAt_localParameter_zero {n : ℕ∞ω} :
     IsLocalDiffeomorphAt 𝓘(ℂ) 𝓘(ℂ) n (Point.localParameter : W.Point → ℂ) 0 := by
   obtain ⟨e, he⟩ := W.isInvertible_mfderiv_localParameter_zero

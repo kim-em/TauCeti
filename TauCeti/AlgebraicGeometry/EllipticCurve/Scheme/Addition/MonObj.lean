@@ -10,58 +10,77 @@ public import TauCeti.AlgebraicGeometry.EllipticCurve.Scheme.Addition.Comm
 public import TauCeti.AlgebraicGeometry.EllipticCurve.Scheme.Addition.Unit
 public import TauCeti.AlgebraicGeometry.EllipticCurve.Scheme.BaseChange
 import TauCeti.AlgebraicGeometry.EllipticCurve.Scheme.Addition.BaseChange
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The projective Weierstrass model as a commutative monoid object
 
-Let `W` be an elliptic Weierstrass curve over a commutative ring `R`, let `E = projModel W` be its
-projective model and let `S = Spec R`. Group schemes over `S` are group objects in the cartesian
-monoidal category `Over S`, whose tensor product is the fibre product over `S`. This file makes
-`E`, as the object `Over.mk W.projModelOver` of `Over S`, a commutative monoid object: the unit is
-the zero section `[0 : 1 : 0]` and the multiplication is the Bosma–Lenstra addition morphism
-`E ×_S E ⟶ E`. The monoid axioms are the unit laws, associativity and commutativity of the
-addition morphism, read through the description of the cartesian monoidal structure of `Over S`
-by fibre products (`CategoryTheory.Over.lift_left` and its companions).
+Let $`W` be an elliptic Weierstrass curve over a commutative ring $`R`, let
+$`E = \operatorname{projModel}(W)` be its projective model and let $`S = \operatorname{Spec} R`.
+Group schemes over $`S` are group objects in the cartesian monoidal category
+{name}`CategoryTheory.Over` $`S`, whose tensor product is the fibre product over $`S`. This file
+makes $`E`, as the object of {name}`CategoryTheory.Over` $`S` given by
+{name (full := CategoryTheory.Over.mk)}`Over.mk` applied to {name}`WeierstrassCurve.projModelOver`,
+a commutative monoid object: the unit is the zero section $`[0 : 1 : 0]` and the multiplication is
+the Bosma–Lenstra addition morphism $`E \times_S E \to E`. The monoid axioms are the unit laws,
+associativity and commutativity of the addition morphism, read through the description of the
+cartesian monoidal structure of {name}`CategoryTheory.Over` $`S` by fibre products
+({name}`CategoryTheory.Over.lift_left` and its companions).
 
-The monoid object is compatible with base change. For a ring homomorphism `f : R →+* R'`, the
-projective model of `W.map f` over `Spec R'` is isomorphic, as an object of `Over (Spec R')`, to the
-image of `Over.mk W.projModelOver` under the pullback functor along `Spec f`
-(`WeierstrassCurve.projModelOverBaseChangeIso`, from the base change square
-`WeierstrassCurve.isPullback_projModelBaseChange`). The pullback functor carries the
-monoid object of `W` to a monoid object over `Spec R'` (`CategoryTheory.Functor.monObjObj`), and
-the isomorphism is a homomorphism of monoid objects.
+The monoid object is compatible with base change. For a ring homomorphism $`f \colon R \to R'`, the
+projective model of {name}`WeierstrassCurve.map` applied to $`W` and $`f` over
+$`\operatorname{Spec} R'` is isomorphic, as an object of
+$`\operatorname{Over}(\operatorname{Spec} R')`, to the image of
+{name (full := CategoryTheory.Over.mk)}`Over.mk` applied to {name}`WeierstrassCurve.projModelOver`
+under the pullback functor along $`\operatorname{Spec} f`
+({name}`WeierstrassCurve.projModelOverBaseChangeIso`, from the base change square
+{name}`WeierstrassCurve.isPullback_projModelBaseChange`). The pullback functor carries the monoid
+object of $`W` to a monoid object over $`\operatorname{Spec} R'`
+({name}`CategoryTheory.Functor.monObjObj`), and the isomorphism is a homomorphism of monoid objects.
 
 ## Main definitions
 
-* `WeierstrassCurve.monObjProjModelOver`: the monoid object structure on `Over.mk W.projModelOver`,
-  with unit the zero section and multiplication the addition morphism.
+* {forward}`WeierstrassCurve.monObjProjModelOver`: the monoid object structure on
+  {name (full := CategoryTheory.Over.mk)}`Over.mk` applied to {name}`WeierstrassCurve.projModelOver`
+  of $`W`, with unit the zero section and multiplication the addition morphism.
 
 ## Main results
 
-* `WeierstrassCurve.isCommMonObj_projModelOver`: the monoid object is commutative.
-* `WeierstrassCurve.one_projModelOver_left` and `WeierstrassCurve.mul_projModelOver_left`: the
-  underlying morphisms of schemes of the unit and the multiplication are the zero section and the
-  addition morphism.
-* `WeierstrassCurve.isMonHom_projModelOverBaseChangeIso_hom`: the base change isomorphism is a
-  homomorphism of monoid objects.
+* {forward}`WeierstrassCurve.isCommMonObj_projModelOver`: the monoid object is commutative.
+* {forward}`WeierstrassCurve.one_projModelOver_left` and
+  {forward}`WeierstrassCurve.mul_projModelOver_left`: the underlying morphisms of schemes of the
+  unit and the multiplication are the zero section and the addition morphism.
+* {forward}`WeierstrassCurve.isMonHom_projModelOverBaseChangeIso_hom`: the base change isomorphism
+  is a homomorphism of monoid objects.
 
 ## References
 
-* N. Katz and B. Mazur, *Arithmetic Moduli of Elliptic Curves*, §2.1.
-* W. Bosma and H. W. Lenstra, Jr., *Complete systems of two addition laws for elliptic curves*,
+* N. Katz and B. Mazur, _Arithmetic Moduli of Elliptic Curves_, §2.1.
+* W. Bosma and H. W. Lenstra, Jr., _Complete systems of two addition laws for elliptic curves_,
   J. Number Theory 53 (1995), 229–240.
 
 ## Provenance
 
-The monoid part of AINTLIB's `modelGrpObj` (`github.com/CBirkbeck/AINTLIB`, Apache-2.0, commit
-`c3415f32a313e19ace43e05479aeaa0d56ca287a`, file
-`projects/ModularCurves/ModularCurves/EllipticCurve/ModelRecord.lean`) is the same structure, with
-its axioms proved in `Over (Spec R)` directly. Here the axioms are deduced from the laws of the
-addition morphism as morphisms of schemes. The compatibility with base change corresponds to
-`isMonHom_modelBaseChangeIso` (file `AffineSectionSpecPoints.lean` in the same directory), which
-compares the source's model with its base change of elliptic curves; here the comparison is with
-the pullback functor `Over.pullback`, and the two axioms are checked on the two projections of the
-fibre product, using `WeierstrassCurve.additionMorphism_projModelBaseChange`.
+The monoid part of AINTLIB's group object structure on the model
+([github.com/CBirkbeck/AINTLIB][AINTLIB], Apache-2.0, commit
+[c3415f32a313e19ace43e05479aeaa0d56ca287a][AINTLIB-c3415f3], file
+[projects/ModularCurves/ModularCurves/EllipticCurve/ModelRecord.lean][ModelRecord]) is the same
+structure, with its axioms proved in $`\operatorname{Over}(\operatorname{Spec} R)` directly. Here
+the axioms are deduced from the laws of the addition morphism as morphisms of schemes. The
+compatibility with base change corresponds to the source's lemma that its base change isomorphism of
+models is a monoid homomorphism (file [AffineSectionSpecPoints.lean][AffineSectionSpecPoints] in the
+same directory), which compares the source's model with its base change of elliptic curves; here the
+comparison is with the pullback functor
+{name (full := CategoryTheory.Over.pullback)}`Over.pullback`, and the two axioms are checked on the
+two projections of the fibre product, using
+{name}`WeierstrassCurve.additionMorphism_projModelBaseChange`.
+
+[AINTLIB]: https://github.com/CBirkbeck/AINTLIB
+[AINTLIB-c3415f3]: https://github.com/CBirkbeck/AINTLIB/tree/c3415f32a313e19ace43e05479aeaa0d56ca287a
+[ModelRecord]: https://github.com/CBirkbeck/AINTLIB/blob/c3415f32a313e19ace43e05479aeaa0d56ca287a/projects/ModularCurves/ModularCurves/EllipticCurve/ModelRecord.lean
+[AffineSectionSpecPoints]: https://github.com/CBirkbeck/AINTLIB/blob/c3415f32a313e19ace43e05479aeaa0d56ca287a/projects/ModularCurves/ModularCurves/EllipticCurve/AffineSectionSpecPoints.lean
 -/
 
 public section
@@ -78,10 +97,11 @@ section MonObj
 
 variable [W.IsElliptic]
 
-/-- The projective model of an elliptic Weierstrass curve `W` over `R`, as an object of
-`Over (Spec R)`, is a monoid object of the cartesian monoidal category `Over (Spec R)`: its unit is
-the zero section `projModelZero W` and its multiplication is the Bosma–Lenstra addition morphism
-`additionMorphism W` (`one_projModelOver_left`, `mul_projModelOver_left`). -/
+/-- The projective model of an elliptic Weierstrass curve {lean}`W` over {lean}`R`, as an object of
+{forward_lean}`Over (Spec R)`, is a monoid object of the cartesian monoidal category
+{forward_lean}`Over (Spec R)`: its unit is the zero section {lean}`projModelZero W` and its
+multiplication is the Bosma–Lenstra addition morphism {lean}`additionMorphism W`
+({forward}`one_projModelOver_left`, {forward}`mul_projModelOver_left`). -/
 noncomputable instance monObjProjModelOver : MonObj (Over.mk W.projModelOver) where
   one := Over.homMk W.projModelZero (by simp)
   mul := Over.homMk W.additionMorphism (by simp [additionMorphism_projModelOver])
@@ -127,19 +147,19 @@ noncomputable instance monObjProjModelOver : MonObj (Over.mk W.projModelOver) wh
     ext1
     simpa using W.additionMorphism_assoc
 
-/-- The unit of the monoid object `Over.mk W.projModelOver` is the zero section. -/
+/-- The unit of the monoid object {lean}`Over.mk W.projModelOver` is the zero section. -/
 @[simp]
 theorem one_projModelOver_left : η[Over.mk W.projModelOver].left = W.projModelZero :=
   (rfl)
 
-/-- The multiplication of the monoid object `Over.mk W.projModelOver` is the Bosma–Lenstra
+/-- The multiplication of the monoid object {lean}`Over.mk W.projModelOver` is the Bosma–Lenstra
 addition morphism. -/
 @[simp]
 theorem mul_projModelOver_left : μ[Over.mk W.projModelOver].left = W.additionMorphism :=
   (rfl)
 
-/-- The monoid object `Over.mk W.projModelOver` is commutative, because the addition morphism is
-invariant under swapping its two factors (`additionMorphism_comm`). -/
+/-- The monoid object {lean}`Over.mk W.projModelOver` is commutative, because the addition morphism
+is invariant under swapping its two factors ({name}`additionMorphism_comm`). -/
 instance isCommMonObj_projModelOver : IsCommMonObj (Over.mk W.projModelOver) where
   mul_comm := by
     ext1
@@ -153,10 +173,11 @@ open scoped CategoryTheory.Obj
 
 variable {R' : Type u} [CommRing R'] (f : R →+* R')
 
-/-- **The monoid object commutes with base change.** The base change isomorphism
-`projModelOverBaseChangeIso W f` is a homomorphism from the monoid object of `W.map f` to the
-image of the monoid object of `W` under the pullback functor along `Spec f`, whose monoid
-structure is `CategoryTheory.Functor.monObjObj` (a scoped instance, in `CategoryTheory.Obj`). -/
+/-- *The monoid object commutes with base change.* The base change isomorphism
+{lean}`projModelOverBaseChangeIso W f` is a homomorphism from the monoid object of {lean}`W.map f`
+to the image of the monoid object of {lean}`W` under the pullback functor along
+$`\operatorname{Spec} f`, whose monoid structure is {name}`CategoryTheory.Functor.monObjObj` (a
+scoped instance, in the namespace CategoryTheory.Obj). -/
 instance isMonHom_projModelOverBaseChangeIso_hom [W.IsElliptic] :
     IsMonHom (W.projModelOverBaseChangeIso f).hom where
   one_hom := by

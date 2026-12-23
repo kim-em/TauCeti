@@ -6,64 +6,77 @@ Authors: The Tau Ceti contributors
 module
 
 public import TauCeti.AlgebraicGeometry.EllipticCurve.Montgomery.Coordinates
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Montgomery differential addition
 
-Montgomery's `x`-only arithmetic cannot add two points knowing only their `x`-coordinates, since
-`x(P)` and `x(Q)` determine `P + Q` only up to replacing it by `P - Q`. Knowing `x(P - Q)` as well
-removes the ambiguity: **differential addition** `diffAdd P Q D` computes a raw pair for
-`x(P + Q)` from raw pairs `P`, `Q` and `D` for `x(P)`, `x(Q)` and `x(P - Q)`. With
-`a = (X_P + Z_P)(X_Q - Z_Q)` and `b = (X_P - Z_P)(X_Q + Z_Q)` it is
-`(Z_D (a + b)², X_D (a - b)²)`. It is a polynomial map, homogeneous of degree `2` in `P`, `2` in
-`Q` and `1` in `D`, symmetric in `P` and `Q`, and it commutes with ring homomorphisms, so it
-makes sense over any commutative ring, in particular over `ZMod n` for a composite `n`.
+Montgomery's $`x`-only arithmetic cannot add two points knowing only their $`x`-coordinates, since
+$`x(P)` and $`x(Q)` determine $`P + Q` only up to replacing it by $`P - Q`. Knowing $`x(P - Q)` as
+well removes the ambiguity: *differential addition* $`\operatorname{diffAdd}(P, Q, D)` computes a
+raw pair for $`x(P + Q)` from raw pairs $`P`, $`Q` and $`D` for $`x(P)`, $`x(Q)` and $`x(P - Q)`.
+With $`a = (X_P + Z_P)(X_Q - Z_Q)` and $`b = (X_P - Z_P)(X_Q + Z_Q)` it is
+$`(Z_D (a + b)^2, X_D (a - b)^2)`. It is a polynomial map, homogeneous of degree $`2` in $`P`, $`2`
+in $`Q` and $`1` in $`D`, symmetric in $`P` and $`Q`, and it commutes with ring homomorphisms, so it
+makes sense over any commutative ring, in particular over {forward_lean}`ZMod n` for a composite
+$`n`.
 
-`diffAdd_coordinates` proves its correctness on the native point group of the monic Montgomery
-model `model A B`, over a field in which `2 ≠ 0` and for `B ≠ 0`, with no ellipticity
-assumption: applied to the coordinate pairs of `P`, `Q` and `P - Q`, its output has vanishing
-cross difference with the coordinate pair of `P + Q`, and it is nonzero exactly when `P - Q` is
-neither the point at infinity nor the distinguished point of order two `(0, 0)`. Every other point
-of order two is therefore a non-exceptional difference: with infinity as second point, differential
-addition scales the first pair `P` by `4 X_P Z_P` (`diffAdd_one_zero`), so it is nonzero at every
-affine point `(x, y)` with `x ≠ 0`, in particular at every point `(r, 0)` of order two with
-`r ≠ 0` (`diffAdd_coordinates_some_ne_zero`). The theorems
-`diffAdd_cross_eq_zero_of_cross_eq_zero` and `diffAdd_ne_zero_iff_of_cross_eq_zero` extend this to
-arbitrary representatives, which is the form a Montgomery ladder uses; the first of them needs no
-assumption on the characteristic, since in characteristic two the output is always `(0, 0)`.
+{forward (full := TauCeti.Montgomery.diffAdd_coordinates)}`diffAdd_coordinates` proves its
+correctness on the native point group of the monic Montgomery model $`\operatorname{model}(A, B)`,
+over a field in which $`2 \ne 0` and for $`B \ne 0`, with no ellipticity assumption: applied to the
+coordinate pairs of $`P`, $`Q` and $`P - Q`, its output has vanishing cross difference with the
+coordinate pair of $`P + Q`, and it is nonzero exactly when $`P - Q` is neither the point at
+infinity nor the distinguished point of order two $`(0, 0)`. Every other point of order two is
+therefore a non-exceptional difference: with infinity as second point, differential addition scales
+the first pair $`P` by $`4 X_P Z_P`
+({forward (full := TauCeti.Montgomery.diffAdd_one_zero)}`diffAdd_one_zero`), so it is nonzero at
+every affine point $`(x, y)` with $`x \ne 0`, in particular at every point $`(r, 0)` of order two
+with $`r \ne 0`
+({forward (full := TauCeti.Montgomery.diffAdd_coordinates_some_ne_zero)}`diffAdd_coordinates_some_ne_zero`).
+The theorems
+{forward (full := TauCeti.Montgomery.diffAdd_cross_eq_zero_of_cross_eq_zero)}`diffAdd_cross_eq_zero_of_cross_eq_zero`
+and
+{forward (full := TauCeti.Montgomery.diffAdd_ne_zero_iff_of_cross_eq_zero)}`diffAdd_ne_zero_iff_of_cross_eq_zero`
+extend this to arbitrary representatives, which is the form a Montgomery ladder uses; the first of
+them needs no assumption on the characteristic, since in characteristic two the output is always
+$`(0, 0)`.
 
-At affine points with distinct `x`-coordinates `x₁ ≠ x₂` the correctness statement is Montgomery's
-relation `x(P + Q) x(P - Q) (x₁ - x₂)² = (x₁ x₂ - B²)²` on the monic model. When `P = -Q`, the
-output is nonzero exactly when `P + P ≠ (0, 0)`, and `add_self_eq_twoTorsionPoint_iff` identifies
-the affine points with `P + P = (0, 0)` as those with `x² = B²`, that is, with Montgomery
-coordinate `±1`.
+At affine points with distinct $`x`-coordinates $`x_1 \ne x_2` the correctness statement is
+Montgomery's relation $`x(P + Q) x(P - Q) (x_1 - x_2)^2 = (x_1 x_2 - B^2)^2` on the monic model.
+When $`P = -Q`, the output is nonzero exactly when $`P + P \ne (0, 0)`, and
+{name (full := TauCeti.Montgomery.add_self_eq_twoTorsionPoint_iff)}`add_self_eq_twoTorsionPoint_iff`
+identifies the affine points with $`P + P = (0, 0)` as those with $`x^2 = B^2`, that is, with
+Montgomery coordinate $`\pm1`.
 
 ## Main definitions
 
-* `TauCeti.Montgomery.diffAdd`: Montgomery's differential-addition formula on raw pairs.
+* {forward}`TauCeti.Montgomery.diffAdd`: Montgomery's differential-addition formula on raw pairs.
 
 ## Main results
 
-* `TauCeti.Montgomery.diffAdd_coordinates`: correctness of differential addition on native points,
-  with its exact exceptional set.
-* `TauCeti.Montgomery.diffAdd_coordinates_zero_right` and
-  `TauCeti.Montgomery.diffAdd_coordinates_some_ne_zero`: adding infinity, and the
+* {forward}`TauCeti.Montgomery.diffAdd_coordinates`: correctness of differential addition on native
+  points, with its exact exceptional set.
+* {forward}`TauCeti.Montgomery.diffAdd_coordinates_zero_right` and
+  {forward}`TauCeti.Montgomery.diffAdd_coordinates_some_ne_zero`: adding infinity, and the
   non-exceptional points of order two.
-* `TauCeti.Montgomery.diffAdd_cross_eq_zero_of_cross_eq_zero` and
-  `TauCeti.Montgomery.diffAdd_ne_zero_iff_of_cross_eq_zero`: the same for arbitrary
+* {forward}`TauCeti.Montgomery.diffAdd_cross_eq_zero_of_cross_eq_zero` and
+  {forward}`TauCeti.Montgomery.diffAdd_ne_zero_iff_of_cross_eq_zero`: the same for arbitrary
   representatives of the coordinate pairs.
-* `TauCeti.Montgomery.diffAdd_zero_left`, `TauCeti.Montgomery.diffAdd_zero_right`,
-  `TauCeti.Montgomery.diffAdd_zero_diff`, `TauCeti.Montgomery.diffAdd_eq_zero_of_z_eq_zero`, and
-  `TauCeti.Montgomery.diffAdd_eq_zero_of_x_eq_zero_of_z_eq_zero`: vanishing on zero and
+* {forward}`TauCeti.Montgomery.diffAdd_zero_left`, {forward}`TauCeti.Montgomery.diffAdd_zero_right`,
+  {forward}`TauCeti.Montgomery.diffAdd_zero_diff`,
+  {forward}`TauCeti.Montgomery.diffAdd_eq_zero_of_z_eq_zero`, and
+  {forward}`TauCeti.Montgomery.diffAdd_eq_zero_of_x_eq_zero_of_z_eq_zero`: vanishing on zero and
   coordinate-degenerate raw pairs over any commutative ring.
 
 ## References
 
-* P. L. Montgomery, *Speeding the Pollard and elliptic curve methods of factorization*,
+* P. L. Montgomery, _Speeding the Pollard and elliptic curve methods of factorization_,
   Math. Comp. 48 (1987), 243–264, §10.3.1, pp. 260–261: the relation
-  `x(P₁ + P₂) x(P₁ - P₂) (x₁ - x₂)² = (x₁ x₂ - 1)²` and the projective addition display.
-* D. J. Bernstein and T. Lange, *Explicit-Formulas Database*, Montgomery curves in `XZ`
-  coordinates, entry `dadd-1987-m-3`.
+  $`x(P_1 + P_2) x(P_1 - P_2) (x_1 - x_2)^2 = (x_1 x_2 - 1)^2` and the projective addition display.
+* D. J. Bernstein and T. Lange, _Explicit-Formulas Database_, Montgomery curves in $`XZ`
+  coordinates, entry [dadd-1987-m-3](https://hyperelliptic.org/EFD/g1p/auto-montgom-xz.html#diffadd-dadd-1987-m-3).
 -/
 
 public section
@@ -76,10 +89,11 @@ section CommRing
 
 variable {R S : Type*} [CommRing R] [CommRing S]
 
-/-- Montgomery's **differential addition** of raw pairs: with `a = (X_P + Z_P)(X_Q - Z_Q)` and
-`b = (X_P - Z_P)(X_Q + Z_Q)`, the pair `(Z_D (a + b)², X_D (a - b)²)`. When `P`, `Q` and `D`
-represent the `x`-coordinates of points `P`, `Q` and `P - Q`, it represents the `x`-coordinate of
-`P + Q` (see `diffAdd_coordinates`). The output is a raw pair and can be zero. -/
+/-- Montgomery's *differential addition* of raw pairs: with $`a = (X_P + Z_P)(X_Q - Z_Q)` and
+$`b = (X_P - Z_P)(X_Q + Z_Q)`, the pair $`(Z_D (a + b)^2, X_D (a - b)^2)`. When {lean}`P`, {lean}`Q`
+and {lean}`D` represent the $`x`-coordinates of points {lean}`P`, {lean}`Q` and $`P - Q`, it
+represents the $`x`-coordinate of $`P + Q` (see {forward}`diffAdd_coordinates`). The output is a raw
+pair and can be zero. -/
 def diffAdd (P Q D : Pair R) : Pair R :=
   let a := (P.x + P.z) * (Q.x - Q.z)
   let b := (P.x - P.z) * (Q.x + Q.z)
@@ -92,7 +106,7 @@ theorem diffAdd_x (P Q D : Pair R) :
   ring
 
 /-- The second field of differential addition is a multiple of the square of the cross
-difference of `P` and `Q`. -/
+difference of {lean}`P` and {lean}`Q`. -/
 theorem diffAdd_z (P Q D : Pair R) :
     (diffAdd P Q D).z = 4 * D.x * P.cross Q ^ 2 := by
   simp only [diffAdd, Pair.cross_def]
@@ -106,27 +120,27 @@ theorem diffAdd_comm (P Q D : Pair R) : diffAdd P Q D = diffAdd Q P D := by
   · simp only [diffAdd_z, Pair.cross_def]
     ring
 
-/-- Differential addition is homogeneous of degree `2` in its first argument. -/
+/-- Differential addition is homogeneous of degree $`2` in its first argument. -/
 @[simp]
 theorem diffAdd_smul_left (c : R) (P Q D : Pair R) :
     diffAdd (c • P) Q D = c ^ 2 • diffAdd P Q D := by
   ext <;> simp only [diffAdd, Pair.smul_x, Pair.smul_z] <;> ring
 
-/-- Differential addition is homogeneous of degree `2` in its second argument. -/
+/-- Differential addition is homogeneous of degree $`2` in its second argument. -/
 @[simp]
 theorem diffAdd_smul_right (c : R) (P Q D : Pair R) :
     diffAdd P (c • Q) D = c ^ 2 • diffAdd P Q D := by
   rw [diffAdd_comm, diffAdd_smul_left, diffAdd_comm]
 
-/-- Differential addition is homogeneous of degree `1` in its third argument, the pair standing
+/-- Differential addition is homogeneous of degree $`1` in its third argument, the pair standing
 for the difference. -/
 @[simp]
 theorem diffAdd_smul_diff (c : R) (P Q D : Pair R) :
     diffAdd P Q (c • D) = c • diffAdd P Q D := by
   ext <;> simp only [diffAdd, Pair.smul_x, Pair.smul_z] <;> ring
 
-/-- Differential addition with the infinity pair `(1, 0)` as second point and `P` itself as
-difference scales `P` by `4 X_P Z_P`. -/
+/-- Differential addition with the infinity pair $`(1, 0)` as second point and {lean}`P` itself as
+difference scales {lean}`P` by $`4 X_P Z_P`. -/
 @[simp]
 theorem diffAdd_one_zero (P : Pair R) : diffAdd P ⟨1, 0⟩ P = (4 * P.x * P.z) • P := by
   ext
@@ -173,12 +187,12 @@ section Domain
 
 variable {R : Type*} [CommRing R] [NoZeroDivisors R] {A B : R}
 
-/-- **Differential addition of a point and infinity.** Over a commutative ring without zero
-divisors in which `2 ≠ 0`, and for `B ≠ 0`, differential addition of the coordinate pairs of `P`,
-infinity and `P` has vanishing cross difference with the coordinate pair of `P`, and it is nonzero
-exactly when `P` is neither the point at infinity nor the distinguished point of order two
-`(0, 0)`. In particular every other point of order two, an affine point `(r, 0)` with `r ≠ 0`, is a
-non-exceptional difference. -/
+/-- *Differential addition of a point and infinity.* Over a commutative ring without zero divisors
+in which $`2 \ne 0`, and for $`B \ne 0`, differential addition of the coordinate pairs of {lean}`P`,
+infinity and {lean}`P` has vanishing cross difference with the coordinate pair of {lean}`P`, and it
+is nonzero exactly when {lean}`P` is neither the point at infinity nor the distinguished point of
+order two $`(0, 0)`. In particular every other point of order two, an affine point $`(r, 0)` with
+$`r \ne 0`, is a non-exceptional difference. -/
 theorem diffAdd_coordinates_zero_right (h₂ : (2 : R) ≠ 0) (hB : B ≠ 0)
     (P : (model A B).toAffine.Point) :
     (diffAdd (coordinates A B P) ⟨1, 0⟩ (coordinates A B P)).cross (coordinates A B P) = 0 ∧
@@ -191,11 +205,11 @@ theorem diffAdd_coordinates_zero_right (h₂ : (2 : R) ≠ 0) (hB : B ≠ 0)
     or_iff_left (coordinates_ne_zero hB P)]
   simp [h₄, not_or, coordinates_x_eq_zero_iff hB, coordinates_z_eq_zero_iff hB, and_comm]
 
-/-- **An affine point other than `(0, 0)` is a non-exceptional difference.** Over a commutative
-ring without zero divisors in which `2 ≠ 0`, and for `B ≠ 0`, differential addition of the
-coordinate pairs of an affine point `(x, y)` with `x ≠ 0`, infinity and `(x, y)` is nonzero.
-This includes every point `(r, 0)` of order two with `r ≠ 0`, so the distinguished point `(0, 0)`
-is the only point of order two that is an exceptional difference. -/
+/-- *An affine point other than $`(0, 0)` is a non-exceptional difference.* Over a commutative ring
+without zero divisors in which $`2 \ne 0`, and for $`B \ne 0`, differential addition of the
+coordinate pairs of an affine point $`(x, y)` with $`x \ne 0`, infinity and $`(x, y)` is nonzero.
+This includes every point $`(r, 0)` of order two with $`r \ne 0`, so the distinguished point
+$`(0, 0)` is the only point of order two that is an exceptional difference. -/
 theorem diffAdd_coordinates_some_ne_zero (h₂ : (2 : R) ≠ 0) (hB : B ≠ 0) {x y : R}
     (h : (model A B).toAffine.Nonsingular x y) (hx : x ≠ 0) :
     diffAdd (coordinates A B (.some x y h)) ⟨1, 0⟩ (coordinates A B (.some x y h)) ≠ 0 :=
@@ -208,8 +222,8 @@ section Field
 
 variable {K : Type*} [Field K] [DecidableEq K] {A B : K}
 
-/-- Montgomery's relation `x(P + Q) x(P - Q) (x₁ - x₂)² = (x₁ x₂ - B²)²` for affine points of the
-monic model with distinct `x`-coordinates `x₁ ≠ x₂`. -/
+/-- Montgomery's relation $`x(P + Q) x(P - Q) (x_1 - x_2)^2 = (x_1 x_2 - B^2)^2` for affine points
+of the monic model with distinct $`x`-coordinates $`x_1 \ne x_2`. -/
 private theorem addX_mul_addX_negY {x₁ x₂ y₁ y₂ : K}
     (h₁ : (model A B).toAffine.Equation x₁ y₁) (h₂ : (model A B).toAffine.Equation x₂ y₂)
     (hx : x₁ ≠ x₂) :
@@ -232,8 +246,8 @@ private theorem addX_mul_addX_negY {x₁ x₂ y₁ y₂ : K}
     (-(y₁ ^ 2 - y₂ ^ 2 + (x₁ ^ 3 + A * B * x₁ ^ 2 + B ^ 2 * x₁) -
       (x₂ ^ 3 + A * B * x₂ ^ 2 + B ^ 2 * x₂)) - 2 * (A * B + x₁ + x₂) * (x₁ - x₂) ^ 2) * e₂)
 
-/-- Differential addition of the coordinate pair of `Q` with itself, with difference `Q + Q`: this
-is the case `P = -Q`, where `P - Q = -(Q + Q)` and `P + Q` is the point at infinity. -/
+/-- Differential addition of the coordinate pair of {lean}`Q` with itself, with difference $`Q + Q`:
+this is the case $`P = -Q`, where $`P - Q = -(Q + Q)` and $`P + Q` is the point at infinity. -/
 private theorem diffAdd_coordinates_self (h₄ : (4 : K) ≠ 0) (hB : B ≠ 0)
     (Q : (model A B).toAffine.Point) :
     (diffAdd (coordinates A B Q) (coordinates A B Q) (coordinates A B (Q + Q))).cross ⟨1, 0⟩ = 0 ∧
@@ -248,11 +262,11 @@ private theorem diffAdd_coordinates_self (h₄ : (4 : K) ≠ 0) (hB : B ≠ 0)
   · exact absurd (add_zero _) hQ
   · rw [coordinates_some, add_self_eq_twoTorsionPoint_iff hB, sub_eq_zero, ← sq, ← sq]
 
-/-- **Correctness of Montgomery differential addition on native points.** Over a field with
-`2 ≠ 0` and for `B ≠ 0`, differential addition of the coordinate pairs of `P`, `Q` and `P - Q`
-has vanishing cross difference with the coordinate pair of `P + Q`, and it is nonzero exactly
-when `P - Q` is neither the point at infinity nor the distinguished point of order two `(0, 0)`.
-No ellipticity assumption is needed. -/
+/-- *Correctness of Montgomery differential addition on native points.* Over a field with $`2 \ne 0`
+and for $`B \ne 0`, differential addition of the coordinate pairs of {lean}`P`, {lean}`Q` and
+$`P - Q` has vanishing cross difference with the coordinate pair of $`P + Q`, and it is nonzero
+exactly when $`P - Q` is neither the point at infinity nor the distinguished point of order two
+$`(0, 0)`. No ellipticity assumption is needed. -/
 theorem diffAdd_coordinates (h₂ : (2 : K) ≠ 0) (hB : B ≠ 0) (P Q : (model A B).toAffine.Point) :
     (diffAdd (coordinates A B P) (coordinates A B Q) (coordinates A B (P - Q))).cross
         (coordinates A B (P + Q)) = 0 ∧
@@ -300,10 +314,11 @@ theorem diffAdd_coordinates (h₂ : (2 : K) ≠ 0) (hB : B ≠ 0) (P Q : (model 
       rw [show x₁ * B - x₂ * B = (x₁ - x₂) * B by ring]
       exact mul_ne_zero (mul_ne_zero h₄ h₄') (pow_ne_zero 2 (mul_ne_zero (sub_ne_zero.mpr hx) hB))
 
-/-- **Differential addition of arbitrary representatives.** Over a field, if the
-pairs `SP`, `SQ` and `SD` have vanishing cross difference with the coordinate pairs of `P`, `Q` and
-`P - Q`, then their differential addition has vanishing cross difference with the coordinate pair
-of `P + Q`. In characteristic two this holds because the output is always `(0, 0)`. -/
+/-- *Differential addition of arbitrary representatives.* Over a field, if the pairs {lean}`SP`,
+{lean}`SQ` and {lean}`SD` have vanishing cross difference with the coordinate pairs of {lean}`P`,
+{lean}`Q` and $`P - Q`, then their differential addition has vanishing cross difference with the
+coordinate pair of $`P + Q`. In characteristic two this holds because the output is always
+$`(0, 0)`. -/
 theorem diffAdd_cross_eq_zero_of_cross_eq_zero
     {P Q : (model A B).toAffine.Point} {SP SQ SD : Pair K}
     (hP : SP.cross (coordinates A B P) = 0) (hQ : SQ.cross (coordinates A B Q) = 0)
@@ -345,11 +360,11 @@ theorem diffAdd_cross_eq_zero_of_cross_eq_zero
   obtain ⟨c, rfl⟩ := (Pair.cross_eq_zero_iff_exists_smul (coordinates_ne_zero hB (P - Q))).mp hD
   simp [(diffAdd_coordinates h₂ hB P Q).1]
 
-/-- **The exceptional set of differential addition, for arbitrary representatives.** Over a field
-with `2 ≠ 0` and for `B ≠ 0`, if the nonzero pairs `SP`, `SQ` and `SD` have vanishing cross
-difference with the coordinate pairs of `P`, `Q` and `P - Q`, then their differential addition is
-nonzero exactly when `P - Q` is neither the point at infinity nor the distinguished point of order
-two `(0, 0)`. -/
+/-- *The exceptional set of differential addition, for arbitrary representatives.* Over a field with
+$`2 \ne 0` and for $`B \ne 0`, if the nonzero pairs {lean}`SP`, {lean}`SQ` and {lean}`SD` have
+vanishing cross difference with the coordinate pairs of {lean}`P`, {lean}`Q` and $`P - Q`, then
+their differential addition is nonzero exactly when $`P - Q` is neither the point at infinity nor
+the distinguished point of order two $`(0, 0)`. -/
 theorem diffAdd_ne_zero_iff_of_cross_eq_zero (h₂ : (2 : K) ≠ 0) (hB : B ≠ 0)
     {P Q : (model A B).toAffine.Point} {SP SQ SD : Pair K} (hSP : SP ≠ 0) (hSQ : SQ ≠ 0)
     (hSD : SD ≠ 0) (hP : SP.cross (coordinates A B P) = 0)
@@ -362,7 +377,7 @@ theorem diffAdd_ne_zero_iff_of_cross_eq_zero (h₂ : (2 : K) ≠ 0) (hB : B ≠ 
   rw [← (diffAdd_coordinates h₂ hB P Q).2]
   simp [hSP.1, hSQ.1, hSD.1]
 
-/-- For `B ≠ 0`, differential addition of arbitrary representatives is the zero raw pair
+/-- For $`B \ne 0`, differential addition of arbitrary representatives is the zero raw pair
 when the difference is infinity or the distinguished point of order two. No restriction on the
 characteristic or nonvanishing of the representatives is needed. -/
 theorem diffAdd_eq_zero_of_cross_eq_zero (hB : B ≠ 0)

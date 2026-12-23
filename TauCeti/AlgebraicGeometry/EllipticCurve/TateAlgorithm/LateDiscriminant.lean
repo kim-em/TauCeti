@@ -8,21 +8,24 @@ module
 public import TauCeti.AlgebraicGeometry.EllipticCurve.TateAlgorithm.InvariantDivisibility
 import Mathlib.Tactic.Ring
 
+set_option doc.verso true
+
 /-!
 # Discriminant bounds in the last branches of Tate's algorithm
 
-In the triple-root branch of Tate's algorithm, the successive normal forms at Steps 8, 9,
-and 10 force the discriminant to be divisible by the eighth, ninth, and tenth powers of the
-uniformiser, respectively. These are the lower bounds on the discriminant valuation used when
-the reduction symbols `IV*`, `III*`, and `II*` are assigned an algorithmic Ogg exponent.
+In the triple-root branch of Tate's algorithm, the successive normal forms at Steps 8, 9, and 10
+force the discriminant to be divisible by the eighth, ninth, and tenth powers of the uniformiser,
+respectively. These are the lower bounds on the discriminant valuation used when the reduction
+symbols $`\mathrm{IV}^*`, $`\mathrm{III}^*`, and $`\mathrm{II}^*` are assigned an algorithmic Ogg
+exponent.
 
 The bounds are polynomial identities and hold over an arbitrary commutative ring. In particular,
 they do not need a discrete valuation ring, a perfect residue field, or minimality. The
-normal-form constructions under those hypotheses are in `TateAlgorithm.TripleRoot`.
+normal-form constructions under those hypotheses are in the triple-root module of Tate's algorithm.
 
 ## Reference
 
-J. H. Silverman, *Advanced Topics in the Arithmetic of Elliptic Curves*, IV.9,
+J. H. Silverman, _Advanced Topics in the Arithmetic of Elliptic Curves_, IV.9,
 Steps 8–10 of Tate's algorithm.
 -/
 
@@ -32,7 +35,7 @@ namespace WeierstrassCurve
 
 variable {R : Type*} [CommRing R] (W : WeierstrassCurve R) (ϖ : R)
 
-/-- In the Step 8 normal form of Tate's algorithm, the discriminant is divisible by `ϖ⁸`.
+/-- In the Step 8 normal form of Tate's algorithm, the discriminant is divisible by $`\varpi^8`.
 The hypotheses on the coefficients are exactly those produced by the triple-root translation. -/
 theorem pow_eight_dvd_Δ_of_stepEight (h₁ : ϖ ∣ W.a₁) (h₂ : ϖ ^ 2 ∣ W.a₂)
     (h₃ : ϖ ^ 2 ∣ W.a₃) (h₄ : ϖ ^ 3 ∣ W.a₄) (h₆ : ϖ ^ 4 ∣ W.a₆) :
@@ -46,8 +49,9 @@ theorem pow_eight_dvd_Δ_of_stepEight (h₁ : ϖ ∣ W.a₁) (h₂ : ϖ ^ 2 ∣ 
   rw [Δ, hu, hv, hw, hz]
   ring
 
-/-- In the Step 9 normal form of Tate's algorithm, the discriminant is divisible by `ϖ⁹`.
-The stronger divisibility of `a₃` and `a₆` raises that of `b₆` from `ϖ⁴` to `ϖ⁵`. -/
+/-- In the Step 9 normal form of Tate's algorithm, the discriminant is divisible by $`\varpi^9`. The
+stronger divisibility of {name}`a₃` and {name}`a₆` raises that of {name}`b₆` from $`\varpi^4` to
+$`\varpi^5`. -/
 theorem pow_nine_dvd_Δ_of_stepNine (h₁ : ϖ ∣ W.a₁) (h₂ : ϖ ^ 2 ∣ W.a₂)
     (h₃ : ϖ ^ 3 ∣ W.a₃) (h₄ : ϖ ^ 3 ∣ W.a₄) (h₆ : ϖ ^ 5 ∣ W.a₆) :
     ϖ ^ 9 ∣ W.Δ := by
@@ -62,8 +66,8 @@ theorem pow_nine_dvd_Δ_of_stepNine (h₁ : ϖ ∣ W.a₁) (h₂ : ϖ ^ 2 ∣ W.
   rw [Δ, hu, hv, hw, hz]
   ring
 
-/-- In the Step 10 normal form of Tate's algorithm, the discriminant is divisible by `ϖ¹⁰`.
-The extra divisibility of `a₄` raises the bounds on both `b₄` and `b₈`. -/
+/-- In the Step 10 normal form of Tate's algorithm, the discriminant is divisible by $`\varpi^{10}`.
+The extra divisibility of {name}`a₄` raises the bounds on both {name}`b₄` and {name}`b₈`. -/
 theorem pow_ten_dvd_Δ_of_stepTen (h₁ : ϖ ∣ W.a₁) (h₂ : ϖ ^ 2 ∣ W.a₂)
     (h₃ : ϖ ^ 3 ∣ W.a₃) (h₄ : ϖ ^ 4 ∣ W.a₄) (h₆ : ϖ ^ 5 ∣ W.a₆) :
     ϖ ^ 10 ∣ W.Δ := by

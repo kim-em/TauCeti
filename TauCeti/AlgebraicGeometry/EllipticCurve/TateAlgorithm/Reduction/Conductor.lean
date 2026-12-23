@@ -11,69 +11,82 @@ public import Mathlib.RingTheory.Ideal.Norm.AbsNorm
 public import Mathlib.RingTheory.Radical.Basic
 import TauCeti.AlgebraicGeometry.EllipticCurve.Weierstrass
 import TauCeti.RingTheory.DedekindDomain.Factorization
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The algorithmic conductor of an elliptic curve over a Dedekind domain
 
-Let `O` be a Dedekind domain with fraction field `K` whose localisations at height-one primes have
-perfect residue fields, and let `W` be an elliptic curve over `K`. At each height-one prime `v`,
-Tate's algorithm on a minimal equation over `Oᵥ = Localization.AtPrime v.asIdeal` produces the
-algorithmic Ogg exponent `fᵥ = v (Δ_min,ᵥ) − mᵥ + 1`
-(`WeierstrassCurve.algorithmicOggExponent`). This file assembles those exponents into a single
-ideal of `O`,
+Let $`O` be a Dedekind domain with fraction field $`K` whose localisations at height-one primes have
+perfect residue fields, and let $`W` be an elliptic curve over $`K`. At each height-one prime $`v`,
+Tate's algorithm on a minimal equation over $`O_v`, the localization {name}`Localization.AtPrime` of
+$`O` at the prime ideal {name}`IsDedekindDomain.HeightOneSpectrum.asIdeal` of $`v` produces the
+algorithmic Ogg exponent $`f_v = v(\Delta_{\min,v}) - m_v + 1`
+({name}`WeierstrassCurve.algorithmicOggExponent`). This file assembles those exponents into a single
+ideal of $`O`,
 
-`𝔑 = ∏ᵥ 𝔭ᵥ ^ fᵥ`,
+$`\mathfrak{N} = \prod_v \mathfrak{p}_v^{f_v}`,
 
-the **algorithmic conductor** of `W` (Silverman, *Advanced Topics*, IV.10). By Ogg's formula it
-is the conductor of `W`; that identification with the ramification-theoretic conductor is not made
+the *algorithmic conductor* of $`W` (Silverman, _Advanced Topics_, IV.10). By Ogg's formula it
+is the conductor of $`W`; that identification with the ramification-theoretic conductor is not made
 here, which is why the ideal is named after the algorithm that computes it.
 
-The exponent `fᵥ` is `0` at good reduction, `1` at multiplicative reduction and at least `2` at
-additive reduction, and it never exceeds `v (Δ_min,ᵥ)`. Accordingly, the primes dividing `𝔑` are
-exactly the primes of bad reduction, `𝔑` divides the minimal discriminant ideal, `𝔑 = 1` exactly
-when `W` has good reduction everywhere, and `𝔑` is squarefree exactly when `W` is semistable,
-in which case `𝔑` is the radical of the minimal discriminant ideal.
-Like the minimal discriminant ideal, `𝔑` depends only on the `K`-isomorphism class of `W`.
+The exponent $`f_v` is $`0` at good reduction, $`1` at multiplicative reduction and at least $`2` at
+additive reduction, and it never exceeds $`v(\Delta_{\min,v})`. Accordingly, the primes dividing
+$`\mathfrak{N}` are exactly the primes of bad reduction, $`\mathfrak{N}` divides the minimal
+discriminant ideal, $`\mathfrak{N} = 1` exactly when $`W` has good reduction everywhere, and
+$`\mathfrak{N}` is squarefree exactly when $`W` is semistable, in which case $`\mathfrak{N}` is the
+radical of the minimal discriminant ideal. Like the minimal discriminant ideal, $`\mathfrak{N}`
+depends only on the $`K`-isomorphism class of $`W`.
 
 ## Main definitions
 
-* `WeierstrassCurve.algorithmicConductor`: the ideal `∏ᵥ 𝔭ᵥ ^ fᵥ` of `O`.
+* {forward}`WeierstrassCurve.algorithmicConductor`: the ideal $`\prod_v \mathfrak{p}_v^{f_v}` of
+  $`O`.
 
 ## Main results
 
-* `WeierstrassCurve.hasFiniteMulSupport_pow_algorithmicOggExponent` and
-  `WeierstrassCurve.algorithmicConductor_ne_bot`: the defining product is finite and nonzero.
-* `WeierstrassCurve.count_algorithmicConductor`: the exponent of `𝔭ᵥ` in `𝔑` is `fᵥ`.
-* `WeierstrassCurve.algorithmicConductor_smul`: `𝔑` is invariant under a change of variables.
-* `WeierstrassCurve.pow_dvd_algorithmicConductor_iff`: `𝔭ᵥ ^ n ∣ 𝔑` exactly when `n ≤ fᵥ`.
-* `WeierstrassCurve.dvd_algorithmicConductor_iff` and
-  `WeierstrassCurve.dvd_algorithmicConductor_iff_dvd_minimalDiscriminantIdeal`: `𝔭ᵥ ∣ 𝔑` exactly
-  when `W` has bad reduction at `v`, that is, when `𝔭ᵥ` divides the minimal discriminant ideal.
-* `WeierstrassCurve.algorithmicConductor_dvd_minimalDiscriminantIdeal`: `𝔑` divides the minimal
-  discriminant ideal.
-* `WeierstrassCurve.algorithmicConductor_eq_top_iff`: `𝔑 = 1` exactly when `W` has good reduction
-  at every height-one prime.
-* `WeierstrassCurve.isSemistable_iff_squarefree_algorithmicConductor` and
-  `WeierstrassCurve.isSemistable_iff_algorithmicConductor_eq_radical`: `W` is semistable exactly
-  when `𝔑` is squarefree, equivalently when `𝔑` is the radical of the minimal discriminant ideal.
-* `WeierstrassCurve.IsGlobalMinimal.dvd_algorithmicConductor_iff` and
-  `WeierstrassCurve.IsGlobalMinimal.sq_dvd_algorithmicConductor_iff`: for a globally minimal
-  equation, `𝔭ᵥ ∣ 𝔑` exactly when `v` contains its discriminant, and `𝔭ᵥ² ∣ 𝔑` exactly when `v`
-  also contains its `c₄`.
-* `WeierstrassCurve.one_lt_absNorm_algorithmicConductor_iff`: over `ℚ`, the norm of `𝔑` exceeds `1`
-  exactly when `W` has bad reduction at some prime.
-* `WeierstrassCurve.pow_dvd_absNorm_algorithmicConductor_iff`: over `ℚ`, the exponent of `p` in the
-  norm of `𝔑` is the algorithmic Ogg exponent at `(p)`.
-* `WeierstrassCurve.IsGlobalMinimal.dvd_absNorm_algorithmicConductor_iff` and
-  `WeierstrassCurve.IsGlobalMinimal.sq_dvd_absNorm_algorithmicConductor_iff`: over `ℚ`, a prime `p`
-  divides the norm of `𝔑` exactly when it divides the discriminant of a globally minimal integral
-  equation, and `p²` does exactly when `p` also divides its `c₄`.
+* {forward}`WeierstrassCurve.hasFiniteMulSupport_pow_algorithmicOggExponent` and
+  {forward}`WeierstrassCurve.algorithmicConductor_ne_bot`: the defining product is finite and
+  nonzero.
+* {forward}`WeierstrassCurve.count_algorithmicConductor`: the exponent of $`\mathfrak{p}_v` in
+  $`\mathfrak{N}` is $`f_v`.
+* {forward}`WeierstrassCurve.algorithmicConductor_smul`: $`\mathfrak{N}` is invariant under a change
+  of variables.
+* {forward}`WeierstrassCurve.pow_dvd_algorithmicConductor_iff`:
+  $`\mathfrak{p}_v^n \mid \mathfrak{N}` exactly when $`n \le f_v`.
+* {forward}`WeierstrassCurve.dvd_algorithmicConductor_iff` and
+  {forward}`WeierstrassCurve.dvd_algorithmicConductor_iff_dvd_minimalDiscriminantIdeal`:
+  $`\mathfrak{p}_v \mid \mathfrak{N}` exactly when $`W` has bad reduction at $`v`, that is, when
+  $`\mathfrak{p}_v` divides the minimal discriminant ideal.
+* {forward}`WeierstrassCurve.algorithmicConductor_dvd_minimalDiscriminantIdeal`: $`\mathfrak{N}`
+  divides the minimal discriminant ideal.
+* {forward}`WeierstrassCurve.algorithmicConductor_eq_top_iff`: $`\mathfrak{N} = 1` exactly when $`W`
+  has good reduction at every height-one prime.
+* {forward}`WeierstrassCurve.isSemistable_iff_squarefree_algorithmicConductor` and
+  {forward}`WeierstrassCurve.isSemistable_iff_algorithmicConductor_eq_radical`: $`W` is semistable
+  exactly when $`\mathfrak{N}` is squarefree, equivalently when $`\mathfrak{N}` is the radical of
+  the minimal discriminant ideal.
+* {forward}`WeierstrassCurve.IsGlobalMinimal.dvd_algorithmicConductor_iff` and
+  {forward}`WeierstrassCurve.IsGlobalMinimal.sq_dvd_algorithmicConductor_iff`: for a globally
+  minimal equation, $`\mathfrak{p}_v \mid \mathfrak{N}` exactly when $`v` contains its discriminant,
+  and $`\mathfrak{p}_v^2 \mid \mathfrak{N}` exactly when $`v` also contains its $`c_4`.
+* {forward}`WeierstrassCurve.one_lt_absNorm_algorithmicConductor_iff`: over $`\mathbb{Q}`, the norm
+  of $`\mathfrak{N}` exceeds $`1` exactly when $`W` has bad reduction at some prime.
+* {forward}`WeierstrassCurve.pow_dvd_absNorm_algorithmicConductor_iff`: over $`\mathbb{Q}`, the
+  exponent of $`p` in the norm of $`\mathfrak{N}` is the algorithmic Ogg exponent at $`(p)`.
+* {forward}`WeierstrassCurve.IsGlobalMinimal.dvd_absNorm_algorithmicConductor_iff` and
+  {forward}`WeierstrassCurve.IsGlobalMinimal.sq_dvd_absNorm_algorithmicConductor_iff`: over
+  $`\mathbb{Q}`, a prime $`p` divides the norm of $`\mathfrak{N}` exactly when it divides the
+  discriminant of a globally minimal integral equation, and $`p^2` does exactly when $`p` also
+  divides its $`c_4`.
 
 ## References
 
-* J. H. Silverman, *Advanced Topics in the Arithmetic of Elliptic Curves*, GTM 151, IV.9–IV.11.
-* J. Tate, *Algorithm for determining the type of a singular fibre in an elliptic pencil*, in
-  *Modular Functions of One Variable IV*, LNM 476 (1975), 33–52.
+* J. H. Silverman, _Advanced Topics in the Arithmetic of Elliptic Curves_, GTM 151, IV.9–IV.11.
+* J. Tate, _Algorithm for determining the type of a singular fibre in an elliptic pencil_, in
+  _Modular Functions of One Variable IV_, LNM 476 (1975), 33–52.
 -/
 
 public section
@@ -86,7 +99,7 @@ variable (O : Type*) [CommRing O] [IsDedekindDomain O]
   [∀ v : HeightOneSpectrum O, PerfectField (ResidueField (Localization.AtPrime v.asIdeal))]
   {K : Type*} [Field K] [Algebra O K] [IsFractionRing O K]
 
-/-- **The product defining the algorithmic conductor is finite.** Each algorithmic Ogg exponent is
+/-- *The product defining the algorithmic conductor is finite.* Each algorithmic Ogg exponent is
 bounded by the local minimal discriminant exponent, and those have finite support. -/
 theorem hasFiniteMulSupport_pow_algorithmicOggExponent (W : WeierstrassCurve K) [W.IsElliptic] :
     Function.HasFiniteMulSupport fun v : HeightOneSpectrum O =>
@@ -96,29 +109,30 @@ theorem hasFiniteMulSupport_pow_algorithmicOggExponent (W : WeierstrassCurve K) 
   rw [count_minimalDiscriminantIdeal_eq_localMinimalDiscriminantValuation]
   exact W.algorithmicOggExponent_le_localMinimalDiscriminantValuation
 
-/-- **The algorithmic conductor** `∏ᵥ 𝔭ᵥ ^ fᵥ` of an elliptic curve over the fraction field of a
-Dedekind domain `O`: the product over the height-one primes of `O` of the prime powers whose
-exponents are the algorithmic Ogg exponents `fᵥ = v (Δ_min,ᵥ) − mᵥ + 1` read off Tate's algorithm.
-The product is finite (`hasFiniteMulSupport_pow_algorithmicOggExponent`). -/
+/-- *The algorithmic conductor* $`\prod_v \mathfrak{p}_v^{f_v}` of an elliptic curve over the
+fraction field of a Dedekind domain {lean}`O`: the product over the height-one primes of {lean}`O`
+of the prime powers whose exponents are the algorithmic Ogg exponents
+$`f_v = v(\Delta_{\min,v}) - m_v + 1` read off Tate's algorithm. The product is finite
+({name}`hasFiniteMulSupport_pow_algorithmicOggExponent`). -/
 noncomputable def algorithmicConductor (W : WeierstrassCurve K) [W.IsElliptic] : Ideal O :=
   ∏ᶠ v : HeightOneSpectrum O,
     v.asIdeal ^ W.algorithmicOggExponent (Localization.AtPrime v.asIdeal)
 
 /-- The defining prime-power factorisation of the algorithmic conductor. Outside this module the
-body of `algorithmicConductor` is not exposed, so this is the interface for unfolding it. -/
+body of {name}`algorithmicConductor` is not exposed, so this is the interface for unfolding it. -/
 theorem algorithmicConductor_def (W : WeierstrassCurve K) [W.IsElliptic] :
     algorithmicConductor O W = ∏ᶠ v : HeightOneSpectrum O,
       v.asIdeal ^ W.algorithmicOggExponent (Localization.AtPrime v.asIdeal) := by
   rw [algorithmicConductor]
 
-/-- **The algorithmic conductor is nonzero.** -/
+/-- *The algorithmic conductor is nonzero.* -/
 theorem algorithmicConductor_ne_bot (W : WeierstrassCurve K) [W.IsElliptic] :
     algorithmicConductor O W ≠ ⊥ :=
   finprod_ne_zero fun v => pow_ne_zero _ v.ne_bot
 
-/-- **The exponent of `𝔭ᵥ` in the algorithmic conductor is the algorithmic Ogg exponent at `v`.**
-This reads the local exponents back off the ideal, so results about the conductor can be proved
-without unfolding the defining product. -/
+/-- *The exponent of $`\mathfrak{p}_v` in the algorithmic conductor is the algorithmic Ogg exponent
+at {lean}`v`.* This reads the local exponents back off the ideal, so results about the conductor can
+be proved without unfolding the defining product. -/
 @[simp]
 theorem count_algorithmicConductor (W : WeierstrassCurve K) [W.IsElliptic]
     (v : HeightOneSpectrum O) :
@@ -126,7 +140,7 @@ theorem count_algorithmicConductor (W : WeierstrassCurve K) [W.IsElliptic]
       W.algorithmicOggExponent (Localization.AtPrime v.asIdeal) :=
   Ideal.count_finprod_asIdeal_pow (hasFiniteMulSupport_pow_algorithmicOggExponent O W) v
 
-/-- **The algorithmic conductor is invariant under a change of variables**, so it is an invariant
+/-- *The algorithmic conductor is invariant under a change of variables*, so it is an invariant
 of the curve and not of the equation presenting it. -/
 @[simp]
 theorem algorithmicConductor_smul (D : VariableChange K) (W : WeierstrassCurve K)
@@ -135,8 +149,8 @@ theorem algorithmicConductor_smul (D : VariableChange K) (W : WeierstrassCurve K
 
 variable {O}
 
-/-- **`𝔭ᵥ ^ n` divides the algorithmic conductor exactly when `n` is at most the algorithmic Ogg
-exponent at `v`.** -/
+/-- *$`\mathfrak{p}_v^n` divides the algorithmic conductor exactly when {lean}`n` is at most the
+algorithmic Ogg exponent at {lean}`v`.* -/
 theorem pow_dvd_algorithmicConductor_iff (W : WeierstrassCurve K) [W.IsElliptic]
     (v : HeightOneSpectrum O) (n : ℕ) :
     v.asIdeal ^ n ∣ algorithmicConductor O W ↔
@@ -144,7 +158,7 @@ theorem pow_dvd_algorithmicConductor_iff (W : WeierstrassCurve K) [W.IsElliptic]
   rw [← count_algorithmicConductor,
     le_count_associates_iff_le_pow v (algorithmicConductor_ne_bot O W), Ideal.dvd_iff_le]
 
-/-- **A prime divides the algorithmic conductor exactly when the curve has bad reduction there.**
+/-- *A prime divides the algorithmic conductor exactly when the curve has bad reduction there.*
 -/
 theorem dvd_algorithmicConductor_iff (W : WeierstrassCurve K) [W.IsElliptic]
     (v : HeightOneSpectrum O) :
@@ -155,14 +169,14 @@ theorem dvd_algorithmicConductor_iff (W : WeierstrassCurve K) [W.IsElliptic]
   rw [pow_one] at h
   exact h.trans W.algorithmicOggExponent_pos_iff
 
-/-- **The algorithmic conductor and the minimal discriminant ideal have the same prime divisors**,
+/-- *The algorithmic conductor and the minimal discriminant ideal have the same prime divisors*,
 the primes of bad reduction. -/
 theorem dvd_algorithmicConductor_iff_dvd_minimalDiscriminantIdeal (W : WeierstrassCurve K)
     [W.IsElliptic] (v : HeightOneSpectrum O) :
     v.asIdeal ∣ algorithmicConductor O W ↔ v.asIdeal ∣ minimalDiscriminantIdeal O W := by
   rw [dvd_algorithmicConductor_iff, dvd_minimalDiscriminantIdeal_iff]
 
-/-- **The algorithmic conductor divides the minimal discriminant ideal**, as each algorithmic Ogg
+/-- *The algorithmic conductor divides the minimal discriminant ideal*, as each algorithmic Ogg
 exponent is at most the valuation of the local minimal discriminant. -/
 theorem algorithmicConductor_dvd_minimalDiscriminantIdeal (W : WeierstrassCurve K)
     [W.IsElliptic] : algorithmicConductor O W ∣ minimalDiscriminantIdeal O W := by
@@ -171,8 +185,8 @@ theorem algorithmicConductor_dvd_minimalDiscriminantIdeal (W : WeierstrassCurve 
     (hasFiniteMulSupport_pow_algorithmicOggExponent O W) fun v =>
       Ideal.pow_le_pow_right W.algorithmicOggExponent_le_localMinimalDiscriminantValuation
 
-/-- **The algorithmic conductor is trivial exactly when the curve has good reduction at every
-height-one prime.** -/
+/-- *The algorithmic conductor is trivial exactly when the curve has good reduction at every
+height-one prime.* -/
 theorem algorithmicConductor_eq_top_iff (W : WeierstrassCurve K) [W.IsElliptic] :
     algorithmicConductor O W = ⊤ ↔ ∀ v : HeightOneSpectrum O,
       (W.minimal (Localization.AtPrime v.asIdeal)).HasGoodReduction
@@ -184,8 +198,8 @@ theorem algorithmicConductor_eq_top_iff (W : WeierstrassCurve K) [W.IsElliptic] 
   · rw [algorithmicConductor_def, ← Ideal.one_eq_top]
     simp_rw [(algorithmicOggExponent_eq_zero_iff _).2 (h _), pow_zero, finprod_one]
 
-/-- **A curve is semistable exactly when its algorithmic conductor is squarefree**, since the
-algorithmic Ogg exponent is at least `2` exactly at additive reduction. -/
+/-- *A curve is semistable exactly when its algorithmic conductor is squarefree*, since the
+algorithmic Ogg exponent is at least $`2` exactly at additive reduction. -/
 theorem isSemistable_iff_squarefree_algorithmicConductor (W : WeierstrassCurve K)
     [W.IsElliptic] : IsSemistable O W ↔ Squarefree (algorithmicConductor O W) := by
   rw [squarefree_iff_irreducible_sq_not_dvd_of_ne_zero
@@ -200,8 +214,8 @@ theorem isSemistable_iff_squarefree_algorithmicConductor (W : WeierstrassCurve K
     exact h _ v.irreducible
 
 open UniqueFactorizationMonoid in
-/-- **A curve is semistable exactly when its algorithmic conductor is the radical of its minimal
-discriminant ideal**, that is, the product of its primes of bad reduction. -/
+/-- *A curve is semistable exactly when its algorithmic conductor is the radical of its minimal
+discriminant ideal*, that is, the product of its primes of bad reduction. -/
 theorem isSemistable_iff_algorithmicConductor_eq_radical (W : WeierstrassCurve K) [W.IsElliptic] :
     IsSemistable O W ↔ algorithmicConductor O W = radical (minimalDiscriminantIdeal O W) := by
   refine ⟨fun h => ?_, fun h => ?_⟩
@@ -222,8 +236,8 @@ theorem isSemistable_iff_algorithmicConductor_eq_radical (W : WeierstrassCurve K
   · rw [isSemistable_iff_squarefree_algorithmicConductor, h]
     exact squarefree_radical
 
-/-- **A prime divides the algorithmic conductor of a globally minimal equation exactly when it
-contains the discriminant** of its integral model, that is, when the curve has bad reduction
+/-- *A prime divides the algorithmic conductor of a globally minimal equation exactly when it
+contains the discriminant* of its integral model, that is, when the curve has bad reduction
 there. -/
 theorem IsGlobalMinimal.dvd_algorithmicConductor_iff {W : WeierstrassCurve K} [W.IsElliptic]
     (h : IsGlobalMinimal O W) {W₀ : WeierstrassCurve O} (hW₀ : W₀.baseChange K = W)
@@ -232,9 +246,9 @@ theorem IsGlobalMinimal.dvd_algorithmicConductor_iff {W : WeierstrassCurve K} [W
     minimalDiscriminantIdeal_eq_span_of_isGlobalMinimal h (algebraMap_Δ_of_baseChange_eq hW₀),
     Ideal.dvd_span_singleton]
 
-/-- **The square of a prime divides the algorithmic conductor of a globally minimal equation
-exactly when the prime contains both the discriminant and `c₄`** of its integral model, that is,
-when the curve has additive reduction there. -/
+/-- *The square of a prime divides the algorithmic conductor of a globally minimal equation exactly
+when the prime contains both the discriminant and {name}`c₄`* of its integral model, that is, when
+the curve has additive reduction there. -/
 theorem IsGlobalMinimal.sq_dvd_algorithmicConductor_iff {W : WeierstrassCurve K} [W.IsElliptic]
     (h : IsGlobalMinimal O W) {W₀ : WeierstrassCurve O} (hW₀ : W₀.baseChange K = W)
     (v : HeightOneSpectrum O) :
@@ -246,8 +260,8 @@ section Rat
 
 variable (E : WeierstrassCurve ℚ) [E.IsElliptic]
 
-/-- **The algorithmic conductor of a curve over `ℚ` exceeds `1` exactly when the curve has bad
-reduction at some prime.** This is the condition under which the Szpiro ratio is defined. -/
+/-- *The algorithmic conductor of a curve over $`\mathbb{Q}` exceeds $`1` exactly when the curve has
+bad reduction at some prime.* This is the condition under which the Szpiro ratio is defined. -/
 theorem one_lt_absNorm_algorithmicConductor_iff :
     1 < Ideal.absNorm (algorithmicConductor ℤ E) ↔ ∃ v : IsDedekindDomain.HeightOneSpectrum ℤ,
       ¬ (E.minimal (Localization.AtPrime v.asIdeal)).HasGoodReduction
@@ -260,9 +274,9 @@ theorem one_lt_absNorm_algorithmicConductor_iff :
 
 variable {E}
 
-/-- **The local exponents of the algorithmic conductor over `ℚ` are `p`-adic valuations of its
-norm**: for the height-one prime `v = (p)` of `ℤ`, `p ^ n` divides `N = |𝔑|` exactly when
-`n ≤ f_p`. -/
+/-- *The local exponents of the algorithmic conductor over $`\mathbb{Q}` are {lean}`p`-adic
+valuations of its norm*: for the height-one prime $`v = (p)` of $`\mathbb{Z}`, $`p^n` divides
+$`N = |\mathfrak{N}|` exactly when $`n \le f_p`. -/
 theorem pow_dvd_absNorm_algorithmicConductor_iff {p : ℕ} {v : HeightOneSpectrum ℤ}
     (hv : v.asIdeal = Ideal.span {(p : ℤ)}) (n : ℕ) :
     p ^ n ∣ Ideal.absNorm (algorithmicConductor ℤ E) ↔
@@ -271,14 +285,14 @@ theorem pow_dvd_absNorm_algorithmicConductor_iff {p : ℕ} {v : HeightOneSpectru
     ← Int.natCast_dvd_natCast, Nat.cast_pow, ← Ideal.span_singleton_dvd_span_singleton_iff_dvd,
     Int.ideal_span_absNorm_eq_self]
 
-/-- A rational prime `p` gives the height-one prime `(p)` of `ℤ`. -/
+/-- A rational prime {lean}`p` gives the height-one prime $`(p)` of $`\mathbb{Z}`. -/
 private theorem exists_heightOneSpectrum_asIdeal_eq_span {p : ℕ} (hp : p.Prime) :
     ∃ v : HeightOneSpectrum ℤ, v.asIdeal = Ideal.span {(p : ℤ)} :=
   ⟨.ofPrime (Ideal.prime_span_singleton_iff.2 (Nat.prime_iff_prime_int.1 hp)),
     HeightOneSpectrum.ofPrime_asIdeal _⟩
 
-/-- **A prime divides the conductor of a globally minimal equation over `ℚ` exactly when it
-divides the discriminant** of its integral model, that is, when the curve has bad reduction
+/-- *A prime divides the conductor of a globally minimal equation over $`\mathbb{Q}` exactly when it
+divides the discriminant* of its integral model, that is, when the curve has bad reduction
 there. -/
 theorem IsGlobalMinimal.dvd_absNorm_algorithmicConductor_iff (h : IsGlobalMinimal ℤ E)
     {W₀ : WeierstrassCurve ℤ} (hW₀ : W₀.baseChange ℚ = E) {p : ℕ} (hp : p.Prime) :
@@ -287,8 +301,8 @@ theorem IsGlobalMinimal.dvd_absNorm_algorithmicConductor_iff (h : IsGlobalMinima
   rw [← pow_one p, pow_dvd_absNorm_algorithmicConductor_iff hv, ← pow_dvd_algorithmicConductor_iff,
     pow_one, h.dvd_algorithmicConductor_iff hW₀, hv, Ideal.mem_span_singleton, pow_one]
 
-/-- **The square of a prime divides the conductor of a globally minimal equation over `ℚ`
-exactly when the prime divides both the discriminant and `c₄`** of its integral model, that is,
+/-- *The square of a prime divides the conductor of a globally minimal equation over $`\mathbb{Q}`
+exactly when the prime divides both the discriminant and {name}`c₄`* of its integral model, that is,
 when the curve has additive reduction there. -/
 theorem IsGlobalMinimal.sq_dvd_absNorm_algorithmicConductor_iff (h : IsGlobalMinimal ℤ E)
     {W₀ : WeierstrassCurve ℤ} (hW₀ : W₀.baseChange ℚ = E) {p : ℕ} (hp : p.Prime) :

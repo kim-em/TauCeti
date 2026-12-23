@@ -6,19 +6,26 @@ Authors: The Tau Ceti contributors
 module
 
 public import TauCeti.AlgebraicGeometry.WeilDivisor.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Degree and Abel sum of the formal cover divisor
 
-Using `WeilDivisor.pointDifference`, this file defines `WeilDivisor.coverDivisor`.
-The divisor comes from the proof of Lemma 3.1, p. 5, of the OpenAI preprint *Modularity of
-elliptic curves over imaginary quadratic fields* (October 2026).
+Using
+{name (full := TauCeti.AlgebraicGeometry.WeilDivisor.pointDifference)}`WeilDivisor.pointDifference`,
+this file defines
+{forward (full := TauCeti.AlgebraicGeometry.WeilDivisor.coverDivisor)}`WeilDivisor.coverDivisor`.
+The divisor comes from the proof of Lemma 3.1, p. 5, of the OpenAI preprint *Modularity of elliptic
+curves over imaginary quadratic fields* (October 2026).
 
-This file computes the degree via `WeilDivisor.degree` and the Abel sum via
-`Finsupp.linearCombination`. When `n • R = S`, their vanishing supplies the hypotheses of
-Abel’s criterion for principality on a genus-one curve with a chosen origin. The divisor has
-zero coefficient at the origin, so the resulting function can be normalized to have value
-`1` there; this file proves only the formal identities.
+This file computes the degree via
+{name (full := TauCeti.AlgebraicGeometry.WeilDivisor.degree)}`WeilDivisor.degree` and the Abel sum
+via {name}`Finsupp.linearCombination`. When $`n \cdot R = S`, their vanishing supplies the
+hypotheses of Abel’s criterion for principality on a genus-one curve with a chosen origin. The
+divisor has zero coefficient at the origin, so the resulting function can be normalized to have
+value $`1` there; this file proves only the formal identities.
 -/
 
 public section
@@ -27,7 +34,7 @@ namespace TauCeti.AlgebraicGeometry.WeilDivisor
 
 variable {G : Type*}
 
-/-- The formal cover divisor `(S) - (-S) - n(R) + n(-R)` on a type of points with negation. -/
+/-- The formal cover divisor $`(S) - (-S) - n(R) + n(-R)` on a type of points with negation. -/
 noncomputable def coverDivisor [Neg G] (n : ℤ) (R S : G) : WeilDivisor G :=
   pointDifference S (-S) - n • pointDifference R (-R)
 
@@ -42,8 +49,8 @@ theorem degree_coverDivisor [Neg G] (n : ℤ) (R S : G) : degree (coverDivisor n
   rw [coverDivisor_eq_sub, map_sub, map_zsmul]
   simp only [degree_pointDifference, smul_zero, sub_zero]
 
-/-- The Abel sum (the sum of points with their integer coefficients) of `coverDivisor n R S`
-is `2 • S - 2 • (n • R)`. -/
+/-- The Abel sum (the sum of points with their integer coefficients) of {lean}`coverDivisor n R S`
+is $`2 \cdot S - 2 \cdot (n \cdot R)`. -/
 @[simp]
 theorem linearCombination_coverDivisor [AddCommGroup G] (n : ℤ) (R S : G) :
     Finsupp.linearCombination ℤ (id : G → G) (coverDivisor n R S) =
@@ -52,7 +59,7 @@ theorem linearCombination_coverDivisor [AddCommGroup G] (n : ℤ) (R S : G) :
   simp only [linearCombination_pointDifference, sub_neg_eq_add, ← two_zsmul]
   rw [smul_comm n (2 : ℤ)]
 
-/-- The Abel sum of `coverDivisor n R S` vanishes when `n • R = S`. -/
+/-- The Abel sum of {lean}`coverDivisor n R S` vanishes when $`n \cdot R = S`. -/
 theorem linearCombination_coverDivisor_eq_zero_of_smul_eq [AddCommGroup G] (n : ℤ) (R : G)
     {S : G} (h : n • R = S) :
     Finsupp.linearCombination ℤ (id : G → G) (coverDivisor n R S) = 0 := by

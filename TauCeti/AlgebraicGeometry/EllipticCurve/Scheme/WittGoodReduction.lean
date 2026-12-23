@@ -8,23 +8,26 @@ module
 public import TauCeti.AlgebraicGeometry.EllipticCurve.Scheme.BaseChange
 public import TauCeti.AlgebraicGeometry.EllipticCurve.Scheme.Smooth
 public import TauCeti.AlgebraicGeometry.GoodReduction.Witt
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Witt good reduction of elliptic curves with an integral model
 
-Let `E` be a Weierstrass equation with integer coefficients and `p` a prime not dividing its
-discriminant. The projective model of `E` over `ℤₚ` is then smooth and proper, and its generic
-fibre is the base change to `ℚₚ` of the projective model of `E` over `ℚ`. Hence the projective
-model of `E` over `ℚ` has Witt good reduction at `p`
-(`WeierstrassCurve.hasWittGoodReductionAt_projModelOver_map`).
+Let $`E` be a Weierstrass equation with integer coefficients and $`p` a prime not dividing its
+discriminant. The projective model of $`E` over $`\mathbb{Z}_p` is then smooth and proper, and its
+generic fibre is the base change to $`\mathbb{Q}_p` of the projective model of $`E` over
+$`\mathbb{Q}`. Hence the projective model of $`E` over $`\mathbb{Q}` has Witt good reduction at $`p`
+({forward}`WeierstrassCurve.hasWittGoodReductionAt_projModelOver_map`).
 
-For `y² = x³ - x`, whose discriminant is `64`, this gives Witt good reduction at every odd prime,
-for instance at `3`. At `2` the curve has no Witt good reduction, but that requires the
+For $`y^2 = x^3 - x`, whose discriminant is $`64`, this gives Witt good reduction at every odd
+prime, for instance at $`3`. At $`2` the curve has no Witt good reduction, but that requires the
 Néron–Ogg–Shafarevich criterion and is not shown here.
 
 ## References
 
-* J.-M. Fontaine, *Schémas propres et lisses sur Z*, Proceedings of the Indo-French Conference on
+* J.-M. Fontaine, _Schémas propres et lisses sur Z_, Proceedings of the Indo-French Conference on
   Geometry (Bombay, 1989), Hindustan Book Agency (1993), 43–56; Theorem 1 and Remark (a).
 -/
 
@@ -34,10 +37,10 @@ open CategoryTheory CategoryTheory.Limits AlgebraicGeometry TauCeti.AlgebraicGeo
 
 namespace WeierstrassCurve
 
-/-- **An integral Weierstrass equation with discriminant prime to `p` has Witt good reduction at
-`p`.** If `E` has integer coefficients and `p` does not divide its discriminant, then the
-projective model of `E` over `ℚ` has Witt good reduction at `p`: the projective model of `E` over
-`ℤₚ` is a smooth proper model. -/
+/-- *An integral Weierstrass equation with discriminant prime to {lean}`p` has Witt good reduction
+at {lean}`p`.* If {lean}`E` has integer coefficients and {lean}`p` does not divide its discriminant,
+then the projective model of {lean}`E` over $`\mathbb{Q}` has Witt good reduction at {lean}`p`: the
+projective model of {lean}`E` over $`\mathbb{Z}_p` is a smooth proper model. -/
 theorem hasWittGoodReductionAt_projModelOver_map (E : WeierstrassCurve ℤ) (p : ℕ) [Fact p.Prime]
     (hp : ¬ (p : ℤ) ∣ E.Δ) :
     HasWittGoodReductionAt (E.map (algebraMap ℤ ℚ)).projModelOver p := by

@@ -9,52 +9,65 @@ public import Mathlib.CategoryTheory.Monoidal.Cartesian.CommGrp_
 public import TauCeti.AlgebraicGeometry.EllipticCurve.Scheme.Geom.Addition
 public import TauCeti.AlgebraicGeometry.EllipticCurve.Scheme.Geom.Neg
 public import TauCeti.AlgebraicGeometry.EllipticCurve.Scheme.GroupLaw
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The group law of an elliptic curve over a scheme
 
-Let `E` be an elliptic curve over a scheme `S`, with structure morphism `π : E ⟶ S`, and regard `E`
-as the object `Over.mk π` of the cartesian monoidal category `Over S`, whose tensor product is the
-fibre product over `S`. This file makes `E` a commutative group object of `Over S`: a commutative
-group scheme over `S`. The unit is the zero section, the multiplication is the addition morphism
-`E ×_S E ⟶ E` (`EllipticCurveGeom.addition`) and the inverse is the negation morphism `E ⟶ E`
-(`EllipticCurveGeom.neg`), both glued from the Bosma–Lenstra formulae of the local Weierstrass
-equations of `E`.
+Let $`E` be an elliptic curve over a scheme $`S`, with structure morphism
+$`\pi : E \longrightarrow S`, and regard $`E` as the object
+{forward_lean (ns := TauCeti.AlgebraicGeometry)}`CategoryTheory.Over.mk (π : (E : AlgebraicGeometry.Scheme) ⟶ S)`
+of the cartesian monoidal category
+{forward_lean (ns := TauCeti.AlgebraicGeometry)}`CategoryTheory.Over (S : AlgebraicGeometry.Scheme)`,
+whose tensor product is the fibre product over $`S`. This file makes $`E` a commutative group object
+of
+{forward_lean (ns := TauCeti.AlgebraicGeometry)}`CategoryTheory.Over (S : AlgebraicGeometry.Scheme)`:
+a commutative group scheme over $`S`. The unit is the zero section, the multiplication is the
+addition morphism $`E \times_S E \longrightarrow E`
+({name (full := TauCeti.AlgebraicGeometry.EllipticCurveGeom.addition)}`EllipticCurveGeom.addition`)
+and the inverse is the negation morphism $`E \longrightarrow E`
+({name (full := TauCeti.AlgebraicGeometry.EllipticCurveGeom.neg)}`EllipticCurveGeom.neg`), both
+glued from the Bosma–Lenstra formulae of the local Weierstrass equations of $`E`.
 
-The group axioms are local on `S`, and over the base `U` of a pointed Weierstrass chart they are
+The group axioms are local on $`S`, and over the base $`U` of a pointed Weierstrass chart they are
 the group axioms of the projective model of the equation of the chart
-(`WeierstrassCurve.grpObjProjModel`). The argument is carried out on points. For `T` over `S`, the
-morphisms `T ⟶ E` over `S` form a commutative group, with the sum of `x` and `y` the composite of
-`(x, y) : T ⟶ E ×_S E` with the addition morphism. Restricting `T` to the base of a chart and
-reading points of `E` there as points of the projective model of the equation of the chart is
-injective jointly over all charts and carries the sum, the zero and the negation of points to those
-of the projective model, so the group axioms for points of `E` follow from those for points of the
-projective model. These groups are natural in `T`, so `E` represents a presheaf of commutative
-groups on `Over S`, and is therefore a commutative group object
-(`CategoryTheory.CommGrpObj.ofRepresentableBy`).
+({name}`WeierstrassCurve.grpObjProjModel`). The argument is carried out on points. For $`T` over
+$`S`, the morphisms $`T \longrightarrow E` over $`S` form a commutative group, with the sum of $`x`
+and $`y` the composite of $`(x, y) : T \longrightarrow E \times_S E` with the addition morphism.
+Restricting $`T` to the base of a chart and reading points of $`E` there as points of the projective
+model of the equation of the chart is injective jointly over all charts and carries the sum, the
+zero and the negation of points to those of the projective model, so the group axioms for points of
+$`E` follow from those for points of the projective model. These groups are natural in $`T`, so $`E`
+represents a presheaf of commutative groups on
+{forward_lean (ns := TauCeti.AlgebraicGeometry)}`CategoryTheory.Over (S : AlgebraicGeometry.Scheme)`,
+and is therefore a commutative group object ({name}`CategoryTheory.CommGrpObj.ofRepresentableBy`).
 
 ## Main definitions
 
-* `TauCeti.AlgebraicGeometry.EllipticCurveGeom.grpObj`: the group-object structure on
-  `Over.mk E.structureMap`.
+* {forward}`TauCeti.AlgebraicGeometry.EllipticCurveGeom.grpObj`: the group-object structure on
+  {forward_lean (ns := TauCeti.AlgebraicGeometry)}`CategoryTheory.Over.mk (E : EllipticCurveGeom S).structureMap`.
 
 ## Main results
 
-* `TauCeti.AlgebraicGeometry.EllipticCurveGeom.isCommMonObj`: the group law is commutative.
-* `TauCeti.AlgebraicGeometry.EllipticCurveGeom.one_left`,
-  `TauCeti.AlgebraicGeometry.EllipticCurveGeom.mul_left` and
-  `TauCeti.AlgebraicGeometry.EllipticCurveGeom.inv_left`: the unit, multiplication and inverse are
-  the zero section, the addition morphism and the negation morphism.
-* `TauCeti.AlgebraicGeometry.EllipticCurveGeom.hom_one_left`,
-  `TauCeti.AlgebraicGeometry.EllipticCurveGeom.hom_mul_left` and
-  `TauCeti.AlgebraicGeometry.EllipticCurveGeom.hom_inv_left`: in the group of points of `E` with
-  values in an object of `Over S`, the zero, the product and the inverse are the zero section, the
-  sum under the addition morphism and the negation.
+* {forward}`TauCeti.AlgebraicGeometry.EllipticCurveGeom.isCommMonObj`: the group law is commutative.
+* {forward}`TauCeti.AlgebraicGeometry.EllipticCurveGeom.one_left`,
+  {forward}`TauCeti.AlgebraicGeometry.EllipticCurveGeom.mul_left` and
+  {forward}`TauCeti.AlgebraicGeometry.EllipticCurveGeom.inv_left`: the unit, multiplication and
+  inverse are the zero section, the addition morphism and the negation morphism.
+* {forward}`TauCeti.AlgebraicGeometry.EllipticCurveGeom.hom_one_left`,
+  {forward}`TauCeti.AlgebraicGeometry.EllipticCurveGeom.hom_mul_left` and
+  {forward}`TauCeti.AlgebraicGeometry.EllipticCurveGeom.hom_inv_left`: in the group of points of
+  $`E` with values in an object of
+  {forward_lean (ns := TauCeti.AlgebraicGeometry)}`CategoryTheory.Over (S : AlgebraicGeometry.Scheme)`,
+  the zero, the product and the inverse are the zero section, the sum under the addition morphism
+  and the negation.
 
 ## References
 
-* N. M. Katz and B. Mazur, *Arithmetic Moduli of Elliptic Curves*, 2.1–2.2.
-* P. Deligne and M. Rapoport, *Les schémas de modules de courbes elliptiques*, II.1.
+* N. M. Katz and B. Mazur, _Arithmetic Moduli of Elliptic Curves_, 2.1–2.2.
+* P. Deligne and M. Rapoport, _Les schémas de modules de courbes elliptiques_, II.1.
 -/
 
 public section
@@ -71,7 +84,8 @@ open PointedWeierstrassChart
 
 variable {S : Scheme.{u}} (E : EllipticCurveGeom S)
 
-/-! ### The zero section, addition and negation in `Over S` -/
+/-! ### The zero section, addition and negation in {name (full := CategoryTheory.Over)}`Over` $`S`
+-/
 
 -- The zero section as a morphism of `Over S`.
 private noncomputable abbrev zeroHom : 𝟙_ (Over S) ⟶ Over.mk E.structureMap :=
@@ -86,7 +100,7 @@ private noncomputable abbrev addHom :
 private noncomputable abbrev negHom : Over.mk E.structureMap ⟶ Over.mk E.structureMap :=
   Over.homMk E.neg (by simp)
 
-/-! ### Points of `E` read on a chart -/
+/-! ### Points of $`E` read on a chart -/
 
 section Points
 
@@ -265,10 +279,10 @@ end Points
 
 /-! ### The group law -/
 
-/-- **The group law of an elliptic curve over a scheme.** An elliptic curve `E` over a scheme `S`,
-as the object `Over.mk E.structureMap` of the cartesian monoidal category `Over S`, is a group
-object: its unit is the zero section, its multiplication is the addition morphism
-`E ×_S E ⟶ E` and its inverse is the negation morphism. -/
+/-- *The group law of an elliptic curve over a scheme.* An elliptic curve {lean}`E` over a scheme
+{lean}`S`, as the object {lean}`Over.mk E.structureMap` of the cartesian monoidal category
+{lean}`Over S`, is a group object: its unit is the zero section, its multiplication is the addition
+morphism $`E \times_S E \longrightarrow E` and its inverse is the negation morphism. -/
 noncomputable instance grpObj : GrpObj (Over.mk E.structureMap) where
   one := Over.homMk E.zero (by simp)
   mul := Over.homMk E.addition (by simp)
@@ -283,7 +297,7 @@ noncomputable instance grpObj : GrpObj (Over.mk E.structureMap) where
     simpa only [commGrpObj_one, commGrpObj_mul, commGrpObj_inv] using
       E.commGrpObj.toGrpObj.right_inv
 
-/-- **The group law of an elliptic curve over a scheme is commutative.** -/
+/-- *The group law of an elliptic curve over a scheme is commutative.* -/
 instance isCommMonObj : IsCommMonObj (Over.mk E.structureMap) where
   mul_comm := by
     -- the multiplication of `grpObj` is `addHom`, the multiplication of the represented structure
@@ -312,19 +326,19 @@ section Points
 
 variable {Z : Over S}
 
-/-- The zero point of `E` with values in `Z` is the zero section over `Z`. -/
+/-- The zero point of {lean}`E` with values in {lean}`Z` is the zero section over {lean}`Z`. -/
 @[simp]
 theorem hom_one_left : (1 : Z ⟶ Over.mk E.structureMap).left = Z.hom ≫ E.zero := by
   simp [Hom.one_def]
 
-/-- The product of two points of `E` with values in `Z` is their sum under the addition
+/-- The product of two points of {lean}`E` with values in {lean}`Z` is their sum under the addition
 morphism. -/
 @[simp]
 theorem hom_mul_left (x y : Z ⟶ Over.mk E.structureMap) :
     (x * y).left = pullback.lift x.left y.left (x.w.trans y.w.symm) ≫ E.addition := by
   simp [Hom.mul_def]
 
-/-- The inverse of a point of `E` with values in `Z` is its negation. -/
+/-- The inverse of a point of {lean}`E` with values in {lean}`Z` is its negation. -/
 @[simp]
 theorem hom_inv_left (x : Z ⟶ Over.mk E.structureMap) : x⁻¹.left = x.left ≫ E.neg := by
   simp [Hom.inv_def]

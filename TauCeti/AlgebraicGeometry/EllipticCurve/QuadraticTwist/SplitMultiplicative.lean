@@ -25,86 +25,100 @@ import TauCeti.AlgebraicGeometry.EllipticCurve.LocalPolynomial
 import TauCeti.AlgebraicGeometry.EllipticCurve.Affine.Henselian
 import TauCeti.AlgebraicGeometry.EllipticCurve.QuadraticTwist.Classification
 import TauCeti.AlgebraicGeometry.EllipticCurve.Weierstrass
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Quadratic twists and split multiplicative reduction
 
-Let `R` be a discrete valuation ring with fraction field `K` and let `E` be an elliptic curve over
-`K`, given by a minimal equation with multiplicative reduction. The node of the reduced curve has
-two tangent directions, the roots of the node polynomial
-`c₄ T² + a₁ c₄ T - (54 b₆ - 3 b₂ b₄ + a₂ c₄)`, and the reduction is split when they are rational
-over the residue field. This file proves that a separable quadratic twist makes the reduction
-split, in every characteristic of `K` and of the residue field.
+Let $`R` be a discrete valuation ring with fraction field $`K` and let $`E` be an elliptic curve
+over $`K`, given by a minimal equation with multiplicative reduction. The node of the reduced curve
+has two tangent directions, the roots of the node polynomial
+$`c_4 T^2 + a_1 c_4 T - (54 b_6 - 3 b_2 b_4 + a_2 c_4)`, and the reduction is split when they are
+rational over the residue field. This file proves that a separable quadratic twist makes the
+reduction split, in every characteristic of $`K` and of the residue field.
 
-The twist is explicit. Since `c₄` is a unit, the node polynomial is `c₄ · (T² + a₁ T + n)` with
-`n = coeff₀ / c₄` integral (`nodePolynomial_eq_C_mul`), and the twist to take is the one by
-`(t, n) = (-a₁, n)`, the trace and norm of a root `θ` of `T² + a₁ T + n`. The node polynomial of
-that twist is `D² c₄ · (T - (a₁² - 2n)) · (T - 2n)` with `D = a₁² - 4n`
-(`nodePolynomial_quadraticTwistOf_neg_a₁`), so its roots lie in `R`. As `c₄ D = -c₆` and both `c₄`
-and `c₆` are units at a multiplicative reduction, `D` is a unit: the twisted equation is integral
-with unit `c₄`, hence minimal, its discriminant `D⁶ Δ` has the valuation of `Δ`, and its node
-polynomial splits over the residue field (`hasSplitMultiplicativeReduction_quadraticTwistOf`).
+The twist is explicit. Since $`c_4` is a unit, the node polynomial is $`c_4 \cdot (T^2 + a_1 T + n)`
+with $`n = \operatorname{coeff}_0 / c_4` integral
+({name (full := WeierstrassCurve.nodePolynomial_eq_C_mul)}`nodePolynomial_eq_C_mul`), and the twist
+to take is the one by $`(t, n) = (-a_1, n)`, the trace and norm of a root $`\theta` of
+$`T^2 + a_1 T + n`. The node polynomial of that twist is
+$`D^2 c_4 \cdot (T - (a_1^2 - 2n)) \cdot (T - 2n)` with $`D = a_1^2 - 4n`
+({name (full := WeierstrassCurve.nodePolynomial_quadraticTwistOf_neg_a₁)}`nodePolynomial_quadraticTwistOf_neg_a₁`),
+so its roots lie in $`R`. As $`c_4 D = -c_6` and both $`c_4` and $`c_6` are units at a
+multiplicative reduction, $`D` is a unit: the twisted equation is integral with unit $`c_4`, hence
+minimal, its discriminant $`D^6 \Delta` has the valuation of $`\Delta`, and its node polynomial
+splits over the residue field
+({forward (full := WeierstrassCurve.hasSplitMultiplicativeReduction_quadraticTwistOf)}`hasSplitMultiplicativeReduction_quadraticTwistOf`).
 
-When the reduction of `E` is nonsplit, `T² + a₁ T + n` has no root in the residue field, hence,
-`R` being integrally closed, none in `K`. So `L = K[T] / (T² + a₁ T + n)` is a quadratic field
-extension, separable because `D ≠ 0`. The twist `E.quadraticTwist L` agrees with the explicit twist
-up to a change of variables over `K`, and split multiplicative reduction transfers between minimal
-models related by a change of variables (`exists_quadraticTwist_hasSplitMultiplicativeReduction`).
+When the reduction of $`E` is nonsplit, $`T^2 + a_1 T + n` has no root in the residue field, hence,
+$`R` being integrally closed, none in $`K`. So $`L = K[T] / (T^2 + a_1 T + n)` is a quadratic field
+extension, separable because $`D \ne 0`. The twist {name}`WeierstrassCurve.quadraticTwist` of $`E`
+by $`L` agrees with the explicit twist up to a change of variables over $`K`, and split
+multiplicative reduction transfers between minimal models related by a change of variables
+({forward (full := WeierstrassCurve.exists_quadraticTwist_hasSplitMultiplicativeReduction)}`exists_quadraticTwist_hasSplitMultiplicativeReduction`).
 
-Away from residue characteristic two, splitting is the condition that `-c₆` be a square in the
-residue field, and the classical choice of twist is by `K(√-c₆)`. Twisting by the node quadratic
-itself removes the restriction on the characteristic.
+Away from residue characteristic two, splitting is the condition that $`-c_6` be a square in the
+residue field, and the classical choice of twist is by $`K(\sqrt{-}c_6)`. Twisting by the node
+quadratic itself removes the restriction on the characteristic.
 
-Conversely, over a Henselian `R` a curve with split multiplicative reduction is determined up to
-isomorphism over `K` by its `j`-invariant. By Hensel's lemma the reduction is split exactly when
-the node polynomial has a root in `K`, a rational tangent slope. Two curves with the same `j` are
-isomorphic over `K` or quadratic twists of each other (`QuadraticTwist/Classification.lean`), and a
-nontrivial quadratic twist of a curve with a rational tangent slope has none
-(`not_isRoot_nodePolynomial_quadraticTwist`). So a curve with multiplicative reduction is the twist
-by its node quadratic of every curve with split multiplicative reduction and the same `j`.
+Conversely, over a Henselian $`R` a curve with split multiplicative reduction is determined up to
+isomorphism over $`K` by its $`j`-invariant. By Hensel's lemma the reduction is split exactly when
+the node polynomial has a root in $`K`, a rational tangent slope. Two curves with the same $`j` are
+isomorphic over $`K` or quadratic twists of each other
+({module}`TauCeti.AlgebraicGeometry.EllipticCurve.QuadraticTwist.Classification`), and a nontrivial
+quadratic twist of a curve with a rational tangent slope has none
+({name (full := WeierstrassCurve.not_isRoot_nodePolynomial_quadraticTwist)}`not_isRoot_nodePolynomial_quadraticTwist`).
+So a curve with multiplicative reduction is the twist by its node quadratic of every curve with
+split multiplicative reduction and the same $`j`.
 
 ## Main results
 
-* `WeierstrassCurve.exists_algebraMap_eq_nodePolynomial_coeff_zero_div`: the constant term of
-  the monic node quadratic is integral and the discriminant is a unit.
-* `WeierstrassCurve.exists_quadraticExtension_root_nodeQuadratic`: at nonsplit multiplicative
-  reduction the monic node quadratic generates a separable quadratic extension.
-* `WeierstrassCurve.hasSplitMultiplicativeReduction_minimal_quadraticTwist_of_root_nodeQuadratic`:
+* {forward}`WeierstrassCurve.exists_algebraMap_eq_nodePolynomial_coeff_zero_div`: the constant term
+  of the monic node quadratic is integral and the discriminant is a unit.
+* {forward}`WeierstrassCurve.exists_quadraticExtension_root_nodeQuadratic`: at nonsplit
+  multiplicative reduction the monic node quadratic generates a separable quadratic extension.
+* {forward}`WeierstrassCurve.hasSplitMultiplicativeReduction_minimal_quadraticTwist_of_root_nodeQuadratic`:
   any such quadratic extension gives a twist with split multiplicative reduction.
-* `WeierstrassCurve.integralModel_quadraticTwistOf_algebraMap`: the integral model of a twist by
-  integral parameters is the twist of the integral model.
-* `WeierstrassCurve.hasMultiplicativeReduction_quadraticTwistOf_algebraMap`: a twist by integral
-  parameters of unit discriminant keeps multiplicative reduction.
-* `WeierstrassCurve.hasSplitMultiplicativeReduction_quadraticTwistOf`: the explicit twist by
-  `(-a₁, coeff₀ / c₄)` of a curve with multiplicative reduction has split multiplicative
-  reduction.
-* `WeierstrassCurve.exists_quadraticTwist_hasSplitMultiplicativeReduction`: a curve with
+* {forward}`WeierstrassCurve.integralModel_quadraticTwistOf_algebraMap`: the integral model of a
+  twist by integral parameters is the twist of the integral model.
+* {forward}`WeierstrassCurve.hasMultiplicativeReduction_quadraticTwistOf_algebraMap`: a twist by
+  integral parameters of unit discriminant keeps multiplicative reduction.
+* {forward}`WeierstrassCurve.hasSplitMultiplicativeReduction_quadraticTwistOf`: the explicit twist
+  by $`(-a_1, \operatorname{coeff}_0 / c_4)` of a curve with multiplicative reduction has split
+  multiplicative reduction.
+* {forward}`WeierstrassCurve.exists_quadraticTwist_hasSplitMultiplicativeReduction`: a curve with
   nonsplit multiplicative reduction acquires split multiplicative reduction after a separable
   quadratic twist.
-* `HasMultiplicativeReduction.hasSplitMultiplicativeReduction_iff_exists_isRoot_nodePolynomial`:
-  over a Henselian ring, the reduction is split exactly when the node polynomial has a root in `K`.
-* `WeierstrassCurve.exists_smul_eq_of_j_eq_of_hasSplitMultiplicativeReduction`: over a Henselian
-  ring, curves with split multiplicative reduction and the same `j` are isomorphic over `K`.
-* `WeierstrassCurve.exists_smul_eq_quadraticTwistOf_of_j_eq_of_hasMultiplicativeReduction`: a curve
-  with multiplicative reduction is the twist by its node quadratic of any curve with split
-  multiplicative reduction and the same `j`.
+* {forward (full := WeierstrassCurve.HasMultiplicativeReduction.hasSplitMultiplicativeReduction_iff_exists_isRoot_nodePolynomial)}`HasMultiplicativeReduction.hasSplitMultiplicativeReduction_iff_exists_isRoot_nodePolynomial`:
+  over a Henselian ring, the reduction is split exactly when the node polynomial has a root in $`K`.
+* {forward}`WeierstrassCurve.exists_smul_eq_of_j_eq_of_hasSplitMultiplicativeReduction`: over a
+  Henselian ring, curves with split multiplicative reduction and the same $`j` are isomorphic over
+  $`K`.
+* {forward}`WeierstrassCurve.exists_smul_eq_quadraticTwistOf_of_j_eq_of_hasMultiplicativeReduction`:
+  a curve with multiplicative reduction is the twist by its node quadratic of any curve with split
+  multiplicative reduction and the same $`j`.
 
 ## References
 
-* [J. Silverman, *The Arithmetic of Elliptic Curves*][silverman2009], VII.5 and X.2.
-* J. H. Silverman, *Advanced Topics in the Arithmetic of Elliptic Curves*, GTM 151, Theorem V.5.3,
-  whose proof of uniqueness for split curves with given `j` this file follows in spirit; the
-  argument here replaces the square-class test on `-c₆` by rational tangent slopes, so that it
-  holds in residue characteristic `2`.
+* {cite "silverman2009"}[J. Silverman, _The Arithmetic of Elliptic Curves_], VII.5 and X.2.
+* J. H. Silverman, _Advanced Topics in the Arithmetic of Elliptic Curves_, GTM 151, Theorem V.5.3,
+  whose proof of uniqueness for split curves with given $`j` this file follows in spirit; the
+  argument here replaces the square-class test on $`-c_6` by rational tangent slopes, so that it
+  holds in residue characteristic $`2`.
 
 ## Provenance
 
-The statement of `exists_quadraticTwist_hasSplitMultiplicativeReduction` is the headline of the
-FLT project's PR #1088, "Quadratic twist to split multiplicative reduction"
-(`ImperialCollegeLondon/FLT` @ `bc2fe8ff7396`, Apache-2.0, by Kevin Buzzard), from which the
-minimal-model and node-polynomial results used here were ported (`MinimalModel/Basic.lean`,
-`NodePolynomial.lean`). The proof in this file was written against those ported results, not
-adapted from the source's proof of the headline.
+The statement of
+{forward (full := WeierstrassCurve.exists_quadraticTwist_hasSplitMultiplicativeReduction)}`exists_quadraticTwist_hasSplitMultiplicativeReduction`
+is the headline of the FLT project's PR #1088, "Quadratic twist to split multiplicative reduction"
+([ImperialCollegeLondon/FLT](https://github.com/ImperialCollegeLondon/FLT) @
+[bc2fe8ff7396](https://github.com/ImperialCollegeLondon/FLT/commit/bc2fe8ff7396), Apache-2.0, by
+Kevin Buzzard), from which the minimal-model and node-polynomial results used here were ported
+({module}`TauCeti.AlgebraicGeometry.EllipticCurve.MinimalModel.Basic`,
+{module}`TauCeti.AlgebraicGeometry.EllipticCurve.NodePolynomial`). The proof in this file was
+written against those ported results, not adapted from the source's proof of the headline.
 -/
 
 public section
@@ -119,10 +133,11 @@ variable {R : Type*} [CommRing R] [IsDomain R] [IsDiscreteValuationRing R]
   {K : Type u} [Field K] [Algebra R K] [IsFractionRing R K] {E : WeierstrassCurve K}
 
 variable (R E) in
-/-- The constant term `n = coeff₀ / c₄` of the monic node quadratic `T² + a₁ T + n` of a curve with
-multiplicative reduction is integral: it is the image of an element `n₀` of `R` with
-`c₄ n₀ = coeff₀` on the integral model, where `c₄` is a unit. The discriminant `a₁² - 4 n₀` of the
-node quadratic is a unit too, since `c₄ (a₁² - 4 n₀) = -c₆`. -/
+/-- The constant term $`n = \operatorname{coeff}_0 / c_4` of the monic node quadratic
+$`T^2 + a_1 T + n` of a curve with multiplicative reduction is integral: it is the image of an
+element $`n_0` of {lean}`R` with $`c_4 n_0 = \operatorname{coeff}_0` on the integral model, where
+{name}`c₄` is a unit. The discriminant $`a_1^2 - 4 n_0` of the node quadratic is a unit too, since
+$`c_4 (a_1^2 - 4 n_0) = -c_6`. -/
 theorem exists_algebraMap_eq_nodePolynomial_coeff_zero_div
     [hE : E.HasMultiplicativeReduction R] :
     ∃ n₀ : R,
@@ -154,7 +169,7 @@ theorem exists_algebraMap_eq_nodePolynomial_coeff_zero_div
   rw [WeierstrassCurve.baseChange, map_nodePolynomial, coeff_map]
 
 omit [IsDomain R] [IsDiscreteValuationRing R] [IsFractionRing R K] in
-/-- A twist by parameters `t, n ∈ R` of a curve with integral coefficients has integral
+/-- A twist by parameters $`t, n \in R` of a curve with integral coefficients has integral
 coefficients: it is the base change of the twist of the integral model. -/
 instance isIntegral_quadraticTwistOf_algebraMap [IsIntegral R E] (t n : R) :
     IsIntegral R (E.quadraticTwistOf (algebraMap R K t) (algebraMap R K n)) :=
@@ -163,7 +178,7 @@ instance isIntegral_quadraticTwistOf_algebraMap [IsIntegral R E] (t n : R) :
 
 omit [IsDomain R] [IsDiscreteValuationRing R] in
 variable (R) in
-/-- The integral model of a twist by parameters `t, n ∈ R` is the twist of the integral model. -/
+/-- The integral model of a twist by parameters $`t, n \in R` is the twist of the integral model. -/
 theorem integralModel_quadraticTwistOf_algebraMap [IsIntegral R E] (t n : R) :
     (E.quadraticTwistOf (algebraMap R K t) (algebraMap R K n)).integralModel R =
       (E.integralModel R).quadraticTwistOf t n :=
@@ -171,10 +186,10 @@ theorem integralModel_quadraticTwistOf_algebraMap [IsIntegral R E] (t n : R) :
     rw [baseChange_quadraticTwistOf, baseChange_integralModel_eq])
 
 variable (R) in
-/-- **Unit-discriminant twists keep multiplicative reduction.** If `E` has multiplicative reduction
-and `t, n ∈ R` have `t² - 4n` a unit, the twist of `E` by `(t, n)` has multiplicative reduction:
-it is the base change of the twist of the integral model, whose `c₄` and `Δ` are those of `E`
-scaled by the unit `(t² - 4n)²` and `(t² - 4n)⁶`. -/
+/-- *Unit-discriminant twists keep multiplicative reduction.* If {lean}`E` has multiplicative
+reduction and $`t, n \in R` have $`t^2 - 4n` a unit, the twist of {lean}`E` by $`(t, n)` has
+multiplicative reduction: it is the base change of the twist of the integral model, whose {name}`c₄`
+and {name}`Δ` are those of {lean}`E` scaled by the unit $`(t^2 - 4n)^2` and $`(t^2 - 4n)^6`. -/
 theorem hasMultiplicativeReduction_quadraticTwistOf_algebraMap
     [hE : E.HasMultiplicativeReduction R] {t n : R} (hD : IsUnit (t ^ 2 - 4 * n)) :
     (E.quadraticTwistOf (algebraMap R K t) (algebraMap R K n)).HasMultiplicativeReduction R := by
@@ -184,12 +199,12 @@ theorem hasMultiplicativeReduction_quadraticTwistOf_algebraMap
   exact ⟨fun h ↦ hE'.1 (isUnit_of_mul_isUnit_right h), (hD.pow 2).mul hE'.2⟩
 
 variable (R) in
-/-- **The explicit twist with split multiplicative reduction.** If `E` has multiplicative
-reduction, the twist of `E` by the trace `-a₁` and norm `n = coeff₀ / c₄` of a root of the node
-quadratic `T² + a₁ T + n` has split multiplicative reduction: its node polynomial has the roots
-`a₁² - 2n` and `2n` (`nodePolynomial_quadraticTwistOf_neg_a₁`). No hypothesis on the
-characteristic of `K` or of the residue field is needed, and none on whether the reduction of `E`
-is split. -/
+/-- *The explicit twist with split multiplicative reduction.* If {lean}`E` has multiplicative
+reduction, the twist of {lean}`E` by the trace $`-a_1` and norm $`n = \operatorname{coeff}_0 / c_4`
+of a root of the node quadratic $`T^2 + a_1 T + n` has split multiplicative reduction: its node
+polynomial has the roots $`a_1^2 - 2n` and $`2n` ({name}`nodePolynomial_quadraticTwistOf_neg_a₁`).
+No hypothesis on the characteristic of {lean}`K` or of the residue field is needed, and none on
+whether the reduction of {lean}`E` is split. -/
 theorem hasSplitMultiplicativeReduction_quadraticTwistOf [hE : E.HasMultiplicativeReduction R] :
     (E.quadraticTwistOf (-E.a₁) (E.nodePolynomial.coeff 0 / E.c₄)).HasSplitMultiplicativeReduction
       R := by
@@ -205,9 +220,9 @@ theorem hasSplitMultiplicativeReduction_quadraticTwistOf [hE : E.HasMultiplicati
   exact (((Splits.X_sub_C _).C_mul _).mul (Splits.X_sub_C _)).map _
 
 variable (R) in
-/-- If the elliptic curve `E` has multiplicative reduction and `L/K` is a separable quadratic
-extension generated by a root `θ ∉ K` of the monic node quadratic, the chosen minimal equation
-of `E.quadraticTwist L` has split multiplicative reduction. -/
+/-- If the elliptic curve {lean}`E` has multiplicative reduction and $`L/K` is a separable quadratic
+extension generated by a root $`\theta \notin K` of the monic node quadratic, the chosen minimal
+equation of {lean}`E.quadraticTwist L` has split multiplicative reduction. -/
 theorem hasSplitMultiplicativeReduction_minimal_quadraticTwist_of_root_nodeQuadratic
     [E.IsElliptic] [E.HasMultiplicativeReduction R]
     {L : Type*} [Field L] [Algebra K L] [Algebra.IsQuadraticExtension K L]
@@ -277,11 +292,12 @@ theorem exists_quadraticExtension_root_nodeQuadratic
     simpa only [q, map_add, map_mul, map_pow, aeval_X, aeval_C] using h
   exact hθeq
 
-/-- **Quadratic twist to split multiplicative reduction.** Over the fraction field `K` of a
-discrete valuation ring `R`, a curve with multiplicative but nonsplit reduction acquires split
-multiplicative reduction after a separable quadratic twist. As `HasMultiplicativeReduction`
-extends `IsMinimal`, the hypothesis is about a minimal equation; the conclusion is about Mathlib's
-chosen minimal equation `.minimal R` of the twist. The field `L` is found in the universe of `K`.
+/-- *Quadratic twist to split multiplicative reduction.* Over the fraction field {lean}`K` of a
+discrete valuation ring {lean}`R`, a curve with multiplicative but nonsplit reduction acquires split
+multiplicative reduction after a separable quadratic twist. As {name}`HasMultiplicativeReduction`
+extends {name}`IsMinimal`, the hypothesis is about a minimal equation; the conclusion is about
+Mathlib's chosen minimal equation {name}`WeierstrassCurve` of the twist. The field $`L` is found in
+the universe of {lean}`K`.
 -/
 theorem exists_quadraticTwist_hasSplitMultiplicativeReduction [E.IsElliptic]
     [E.HasMultiplicativeReduction R] (h : ¬ E.HasSplitMultiplicativeReduction R) :
@@ -293,9 +309,9 @@ theorem exists_quadraticTwist_hasSplitMultiplicativeReduction [E.IsElliptic]
     hasSplitMultiplicativeReduction_minimal_quadraticTwist_of_root_nodeQuadratic R hθ hroot⟩
 
 variable (R) in
-/-- **Split multiplicative reduction means a rational tangent slope.** Over the fraction field of
+/-- *Split multiplicative reduction means a rational tangent slope.* Over the fraction field of
 a Henselian discrete valuation ring, a curve with multiplicative reduction has split
-multiplicative reduction exactly when its node polynomial has a root in `K`. -/
+multiplicative reduction exactly when its node polynomial has a root in {lean}`K`. -/
 theorem HasMultiplicativeReduction.hasSplitMultiplicativeReduction_iff_exists_isRoot_nodePolynomial
     [HenselianLocalRing R] [hE : E.HasMultiplicativeReduction R] :
     E.HasSplitMultiplicativeReduction R ↔ ∃ x : K, E.nodePolynomial.IsRoot x := by
@@ -336,11 +352,12 @@ theorem HasMultiplicativeReduction.hasSplitMultiplicativeReduction_iff_exists_is
   · exact by_contra fun h ↦ false_of_isRoot_nodeQuadratic R h hn₀ hn₀K ((hroot x).mp hx)
 
 variable (R) in
-/-- **Curves with split multiplicative reduction and the same `j`-invariant are isomorphic.**
+/-- *Curves with split multiplicative reduction and the same {name}`j`-invariant are isomorphic.*
 Over the fraction field of a Henselian discrete valuation ring, two elliptic curves with split
-multiplicative reduction and equal `j`-invariants are isomorphic over `K`. No hypothesis on the
-characteristic of `K` or of the residue field is needed. The Henselian hypothesis is needed: over
-`ℤ_(p)`, `p` odd, the twist by `ℚ(√d)` for a nonsquare `d ≡ 1 mod p` keeps split reduction. -/
+multiplicative reduction and equal {name}`j`-invariants are isomorphic over {lean}`K`. No hypothesis
+on the characteristic of {lean}`K` or of the residue field is needed. The Henselian hypothesis is
+needed: over $`\mathbb{Z}_p`, $`p` odd, the twist by $`\mathbb{Q}(\sqrt{d})` for a nonsquare
+$`d \equiv 1 \pmod{p}` keeps split reduction. -/
 theorem exists_smul_eq_of_j_eq_of_hasSplitMultiplicativeReduction [HenselianLocalRing R]
     {E' : WeierstrassCurve K} [E.IsElliptic] [E'.IsElliptic]
     [hE : E.HasSplitMultiplicativeReduction R] [hE' : E'.HasSplitMultiplicativeReduction R]
@@ -365,14 +382,15 @@ theorem exists_smul_eq_of_j_eq_of_hasSplitMultiplicativeReduction [HenselianLoca
   simp [mul_div_cancel₀ _ hu, hx.eq_zero]
 
 variable (R) in
-/-- **A curve with multiplicative reduction is a twist of any split one with the same `j`.** Over
-the fraction field of a Henselian discrete valuation ring, let `E` have multiplicative reduction
-and `E'` split multiplicative reduction, with `j(E') = j(E)`. Then `E` is isomorphic over `K` to
-the twist of `E'` by the trace `-a₁` and norm `n = coeff₀ / c₄` of a root of the node quadratic
-`T² + a₁ T + n` of `E`. This quadratic has integral coefficients and unit discriminant, so the
-twist is unramified; it has a root in `K`, and the twist is trivial, exactly when the reduction of
-`E` is split, by
-`HasMultiplicativeReduction.hasSplitMultiplicativeReduction_iff_exists_isRoot_nodePolynomial`. -/
+/-- *A curve with multiplicative reduction is a twist of any split one with the same {name}`j`.*
+Over the fraction field of a Henselian discrete valuation ring, let {lean}`E` have multiplicative
+reduction and {lean}`E'` split multiplicative reduction, with $`j(E') = j(E)`. Then {lean}`E` is
+isomorphic over {lean}`K` to the twist of {lean}`E'` by the trace $`-a_1` and norm
+$`n = \operatorname{coeff}_0 / c_4` of a root of the node quadratic $`T^2 + a_1 T + n` of {lean}`E`.
+This quadratic has integral coefficients and unit discriminant, so the twist is unramified; it has a
+root in {lean}`K`, and the twist is trivial, exactly when the reduction of {lean}`E` is split, by
+{name}`HasMultiplicativeReduction.hasSplitMultiplicativeReduction_iff_exists_isRoot_nodePolynomial`.
+-/
 theorem exists_smul_eq_quadraticTwistOf_of_j_eq_of_hasMultiplicativeReduction [HenselianLocalRing R]
     {E' : WeierstrassCurve K} [E.IsElliptic] [E'.IsElliptic] [E.HasMultiplicativeReduction R]
     [E'.HasSplitMultiplicativeReduction R] (hj : E'.j = E.j) :

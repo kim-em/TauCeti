@@ -8,19 +8,22 @@ module
 public import TauCeti.AlgebraicGeometry.EllipticCurve.Scheme.ConstantExtension
 public import TauCeti.AlgebraicGeometry.EllipticCurve.Scheme.PicZero
 public import TauCeti.AlgebraicGeometry.WeilDivisor.Scheme.GenusOne
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Picard decomposition of an elliptic Weierstrass curve
 
-The correspondence between places and codimension-one points of `projModel W` gives
-`WeierstrassCurve.projModelDegreeOnePoint`. The Abel–Jacobi class of the corresponding point
-agrees with `WeierstrassCurve.pointAddEquivPicZero`, as does the genus-one bijection
-`SchemeWeilDivisor.degreeOneEquivPicZero` evaluated at that point. Since the section of a point
-passes through that codimension-one point (`WeierstrassCurve.coe_projModelPointsEquiv_symm_apply`),
-the Abel–Jacobi class of the point of a section is the class of its point of `W`. The
-divisor-class degree splitting at the point at infinity gives
-`WeierstrassCurve.projModelPicardAddEquiv`, with coordinates `(1, P)` for the line bundle of a
-point `P`.
+The correspondence between places and codimension-one points of $`\operatorname{projModel}(W)` gives
+{name}`WeierstrassCurve.projModelDegreeOnePoint`. The Abel–Jacobi class of the corresponding point
+agrees with {name}`WeierstrassCurve.pointAddEquivPicZero`, as does the genus-one bijection
+{name (full := TauCeti.AlgebraicGeometry.SchemeWeilDivisor.degreeOneEquivPicZero)}`SchemeWeilDivisor.degreeOneEquivPicZero`
+evaluated at that point. Since the section of a point passes through that codimension-one point
+({name}`WeierstrassCurve.coe_projModelPointsEquiv_symm_apply`), the Abel–Jacobi class of the point
+of a section is the class of its point of $`W`. The divisor-class degree splitting at the point at
+infinity gives {forward}`WeierstrassCurve.projModelPicardAddEquiv`, with coordinates $`(1, P)` for
+the line bundle of a point $`P`.
 -/
 
 public section
@@ -40,7 +43,7 @@ variable {K : Type u} [Field K] (W : WeierstrassCurve K) [W.IsElliptic]
 
 open scoped Classical in
 /-- The scheme Abel–Jacobi class of a Weierstrass point is its image under
-`pointAddEquivPicZero`: both subtract the divisor of the origin. -/
+{name}`pointAddEquivPicZero`: both subtract the divisor of the origin. -/
 @[simp]
 theorem Affine.Point.abelJacobiPicZero_projModelDegreeOnePoint (P : W.toAffine.Point) :
     SchemeWeilDivisor.abelJacobiPicZero K W.residueDegree_projModelZeroPoint
@@ -59,9 +62,10 @@ theorem Affine.Point.abelJacobiPicZero_projModelDegreeOnePoint (P : W.toAffine.P
     rw [W.coe_projModelDegreeOnePoint_some, pointDifference, hO]
 
 open scoped Classical in
-/-- **The Abel–Jacobi class of a rational point is the class of its Weierstrass point.** If a
-codimension-one point `y` of the projective model lies on a section `s` of the structure morphism,
-the class of `(y) - (O)` is `pointAddEquivPicZero` of the point of `W` corresponding to `s`. -/
+/-- *The Abel–Jacobi class of a rational point is the class of its Weierstrass point.* If a
+codimension-one point {lean}`y` of the projective model lies on a section {lean}`s` of the structure
+morphism, the class of $`(y) - (O)` is {name}`pointAddEquivPicZero` of the point of {lean}`W`
+corresponding to {lean}`s`. -/
 theorem abelJacobiPicZero_eq_pointAddEquivPicZero_projModelPointsEquiv
     (s : {g : Spec (.of K) ⟶ W.projModel // g ≫ W.projModelOver = 𝟙 _})
     {y : CodimensionOnePoint W.projModel} {t : Spec (.of K)} (hy : (y : W.projModel) = s.val t) :
@@ -72,22 +76,22 @@ theorem abelJacobiPicZero_eq_pointAddEquivPicZero_projModelPointsEquiv
   rw [hy', Affine.Point.abelJacobiPicZero_projModelDegreeOnePoint]
 
 open scoped Classical in
-/-- On an elliptic Weierstrass curve, `SchemeWeilDivisor.degreeOneEquivPicZero` based at the
-point at infinity agrees with `pointAddEquivPicZero` via `projModelDegreeOnePoint`. -/
+/-- On an elliptic Weierstrass curve, {name}`SchemeWeilDivisor.degreeOneEquivPicZero` based at the
+point at infinity agrees with {name}`pointAddEquivPicZero` via {name}`projModelDegreeOnePoint`. -/
 theorem Affine.Point.degreeOneEquivPicZero_projModelDegreeOnePoint (P : W.toAffine.Point) :
     SchemeWeilDivisor.degreeOneEquivPicZero K W.residueDegree_projModelZeroPoint W.genus_projModel
       (W.projModelDegreeOnePoint P) = W.pointAddEquivPicZero P := by
   rw [SchemeWeilDivisor.degreeOneEquivPicZero_apply, P.abelJacobiPicZero_projModelDegreeOnePoint]
 
 open scoped Classical in
-/-- The Picard group of the projective model splits as `ℤ × W.toAffine.Point`, with degree first
-and degree-zero component taken relative to the origin at infinity. -/
+/-- The Picard group of the projective model splits as {lean}`ℤ × W.toAffine.Point`, with degree
+first and degree-zero component taken relative to the origin at infinity. -/
 def projModelPicardAddEquiv : Additive (LineBundleClass W.projModel) ≃+ ℤ × W.toAffine.Point :=
   (SchemeWeilDivisor.lineBundleClassAddEquivPicZeroProdInt K
     W.residueDegree_projModelZeroPoint).trans <|
     (W.pointAddEquivPicZero.symm.prodCongr (AddEquiv.refl ℤ)).trans AddEquiv.prodComm
 
-/-- The first coordinate of `projModelPicardAddEquiv` is the degree of the line bundle. -/
+/-- The first coordinate of {name}`projModelPicardAddEquiv` is the degree of the line bundle. -/
 @[simp]
 theorem fst_projModelPicardAddEquiv_apply (c : LineBundleClass W.projModel) :
     (W.projModelPicardAddEquiv (Additive.ofMul c)).1 = LineBundleClass.eulerDegree K c := by
@@ -109,7 +113,7 @@ theorem snd_projModelPicardAddEquiv_apply (c : LineBundleClass W.projModel) :
     AddEquiv.coe_prodComm, Prod.swap]
 
 open scoped Classical in
-/-- The line bundle of a Weierstrass point `P` has coordinates `(1, P)` in the degree
+/-- The line bundle of a Weierstrass point {lean}`P` has coordinates $`(1, P)` in the degree
 splitting at the origin. -/
 @[simp]
 theorem Affine.Point.projModelPicardAddEquiv_toLineBundleClass_ofPoint (P : W.toAffine.Point) :

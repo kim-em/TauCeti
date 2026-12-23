@@ -9,44 +9,50 @@ public import TauCeti.AlgebraicGeometry.EllipticCurve.Scheme.ProjModel
 import TauCeti.AlgebraicGeometry.EllipticCurve.Scheme.BaseChange
 import TauCeti.AlgebraicGeometry.EllipticCurve.Scheme.VariableChange.Basic
 import TauCeti.AlgebraicGeometry.Scheme.Opens
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Pointed isomorphisms of projective Weierstrass models over a scheme
 
-Let `S` be a scheme and `W` a Weierstrass curve over the ring of global sections `Γ(S, ⊤)`. A
-projective Weierstrass model of `W` over `S` is a scheme `X` over `S` together with a morphism
-`f : X ⟶ projModel W` which makes `X` the base change of `projModel W` along
-`S.toSpecΓ : S ⟶ Spec Γ(S, ⊤)`; its zero section is the section `z` of `X ⟶ S` lying over the zero
-section of `projModel W`. No hypothesis is made on `S`: it need not be affine, quasi-compact or
-reduced.
+Let $`S` be a scheme and $`W` a Weierstrass curve over the ring of global sections
+$`\Gamma(S, \top)`. A projective Weierstrass model of $`W` over $`S` is a scheme $`X` over $`S`
+together with a morphism $`f : X \longrightarrow \operatorname{projModel}(W)` which makes $`X` the
+base change of $`\operatorname{projModel}(W)` along
+$`\operatorname{toSpec\Gamma}(S) : S \longrightarrow \operatorname{Spec}(\Gamma(S, \top))`; its zero
+section is the section $`z` of $`X \longrightarrow S` lying over the zero section of
+$`\operatorname{projModel}(W)`. No hypothesis is made on $`S`: it need not be affine, quasi-compact
+or reduced.
 
-This file shows that, over such a base, every isomorphism of projective Weierstrass models over `S`
+This file shows that, over such a base, every isomorphism of projective Weierstrass models over $`S`
 which carries the zero section to the zero section is induced by a unique change of variables with
-coefficients in `Γ(S, ⊤)`
-(`WeierstrassCurve.existsUnique_hom_comp_eq_comp_projModelVariableChangeIso_hom`). Over an affine
-base this is
-`WeierstrassCurve.existsUnique_eq_eqToHom_comp_projModelVariableChangeIso_hom`, which this file
-extends to an arbitrary base.
+coefficients in $`\Gamma(S, \top)`
+({forward}`WeierstrassCurve.existsUnique_hom_comp_eq_comp_projModelVariableChangeIso_hom`). Over an
+affine base this is
+{name}`WeierstrassCurve.existsUnique_eq_eqToHom_comp_projModelVariableChangeIso_hom`, which this
+file extends to an arbitrary base.
 
-The proof restricts the isomorphism `e` to the projective models over the affine opens `U` of `S`:
-over `U`, the model of `W` is the projective model of the restriction of `W` to `Γ(S, U)`, and the
-affine classification provides a unique change of variables `C_U` over `Γ(S, U)` inducing `e`. By
-uniqueness, these changes of variables are compatible with restriction to smaller affine opens, so
-their four coefficients `u`, `r`, `s`, `t`, and the inverse of `u`, glue to global sections
-(`AlgebraicGeometry.Scheme.existsUnique_gluing_affineOpens`). The resulting change of variables
-induces `e`, as both agree over every affine open.
+The proof restricts the isomorphism $`e` to the projective models over the affine opens $`U` of
+$`S`: over $`U`, the model of $`W` is the projective model of the restriction of $`W` to
+$`\Gamma(S, U)`, and the affine classification provides a unique change of variables $`C_U` over
+$`\Gamma(S, U)` inducing $`e`. By uniqueness, these changes of variables are compatible with
+restriction to smaller affine opens, so their four coefficients $`u`, $`r`, $`s`, $`t`, and the
+inverse of $`u`, glue to global sections
+({name}`AlgebraicGeometry.Scheme.existsUnique_gluing_affineOpens`). The resulting change of
+variables induces $`e`, as both agree over every affine open.
 
 ## Main results
 
-* `WeierstrassCurve.existsUnique_hom_comp_eq_comp_projModelVariableChangeIso_hom`: a pointed
-  isomorphism over `S` of projective Weierstrass models of `W` and `W'` over `S` is induced by a
-  unique change of variables `C` over `Γ(S, ⊤)` with `C • W' = W`.
+* {forward}`WeierstrassCurve.existsUnique_hom_comp_eq_comp_projModelVariableChangeIso_hom`: a
+  pointed isomorphism over $`S` of projective Weierstrass models of $`W` and $`W'` over $`S` is
+  induced by a unique change of variables $`C` over $`\Gamma(S, \top)` with $`C \cdot W' = W`.
 
 ## References
 
-* N. M. Katz and B. Mazur, *Arithmetic Moduli of Elliptic Curves*, Annals of Mathematics Studies
+* N. M. Katz and B. Mazur, _Arithmetic Moduli of Elliptic Curves_, Annals of Mathematics Studies
   108, Princeton University Press, 1985, 2.2.
-* P. Deligne and M. Rapoport, *Les schémas de modules de courbes elliptiques*, II.1.
+* P. Deligne and M. Rapoport, _Les schémas de modules de courbes elliptiques_, II.1.
 -/
 
 public section
@@ -88,7 +94,7 @@ private theorem exists_eq_comp_of_eq {A : Type u} [CommRing A] {V₁ V₂ V₁' 
   subst hV hV' hj hj'
   simpa using H
 
-/-! ### The projective models over the points `Spec A ⟶ S` -/
+/-! ### The projective models over the points $`\operatorname{Spec} A \longrightarrow S` -/
 
 section Local
 
@@ -245,14 +251,17 @@ private theorem localι_comp_of_eq {A : Type u} [CommRing A] {φ : Γ(S, ⊤) �
   rw [← hP.lift_fst _ _ hw, hk, Category.id_comp, Category.assoc]
 
 include hX hX' in
-/-- **Pointed isomorphisms of projective Weierstrass models over a scheme are changes of
-variables.** Let `S` be a scheme, let `W` and `W'` be Weierstrass curves over `Γ(S, ⊤)`, and let
-`X` and `X'` be projective Weierstrass models of `W` and `W'` over `S`: base changes of
-`projModel W` and `projModel W'` along `S.toSpecΓ`, and let `z` be the zero section of `X`. Then
-every isomorphism `e : X ≅ X'` over `S` carrying `z` to the zero section of `X'`, that is, to a
-section lying over the zero section of `projModel W'`, is induced by a unique change of variables
-`C` over `Γ(S, ⊤)` with `C • W' = W`: under `f` and `f'`, `e` is the isomorphism
-`projModel W = projModel (C • W') ≅ projModel W'` induced by `C`. No hypothesis on `S` is needed. -/
+/-- *Pointed isomorphisms of projective Weierstrass models over a scheme are changes of variables.*
+Let {lean}`S` be a scheme, let {lean}`W` and {lean}`W'` be Weierstrass curves over
+$`\Gamma(S, \top)`, and let {lean}`X` and {lean}`X'` be projective Weierstrass models of {lean}`W`
+and {lean}`W'` over {lean}`S`: base changes of {lean}`projModel W` and {lean}`projModel W'` along
+{lean}`S.toSpecΓ`, and let {lean}`z` be the zero section of {lean}`X`. Then every isomorphism
+$`e : X \cong X'` over {lean}`S` carrying {lean}`z` to the zero section of {lean}`X'`, that is, to a
+section lying over the zero section of {lean}`projModel W'`, is induced by a unique change of
+variables $`C` over $`\Gamma(S, \top)` with $`C \cdot W' = W`: under {lean}`f` and {lean}`f'`,
+{lean}`e` is the isomorphism
+$`\operatorname{projModel}(W) = \operatorname{projModel}(C \cdot W') \cong \operatorname{projModel}(W')`
+induced by $`C`. No hypothesis on {lean}`S` is needed. -/
 theorem existsUnique_hom_comp_eq_comp_projModelVariableChangeIso_hom (e : X ≅ X')
     (he : e.hom ≫ p' = p) {z : S ⟶ X} (hzp : z ≫ p = 𝟙 S)
     (hzf : z ≫ f = S.toSpecΓ ≫ W.projModelZero)

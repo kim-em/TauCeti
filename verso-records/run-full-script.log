@@ -12865,3 +12865,270 @@ TauCeti/AlgebraicTopology/AlexanderSpanier/Cup/Length.lean: {'math': 50, 'todo':
 TauCeti/AlgebraicTopology/AlexanderSpanier/Flow.lean: {'math': 23, 'todo': 13, 'forward': 2, 'name': 3, 'lean': 19} tables=0 remaining=9 todo=13 long=0
 TauCeti/AlgebraicTopology/AlexanderSpanier/Excision.lean: {'math': 105, 'todo': 14, 'forward': 7, 'name': 3, 'lean': 38} tables=0 remaining=5 todo=14 long=0
 TauCeti/AlgebraicTopology/AlexanderSpanier/Cup/Relative.lean: {'math': 54, 'todo': 52, 'name': 14, 'forward': 24, 'lean': 32} tables=0 remaining=0 todo=52 long=0
+TauCeti/AlgebraicTopology/AlexanderSpanier/Relative.lean: {'math': 34, 'todo': 32, 'forward': 18, 'lean': 29, 'name': 4} tables=0 remaining=1 todo=32 long=0
+TauCeti/AlgebraicTopology/AlexanderSpanier/Suspension/Basic.lean: {'math': 38, 'todo': 42, 'forward': 4, 'name': 7, 'lean': 12} tables=0 remaining=19 todo=42 long=0
+TauCeti/AlgebraicTopology/AlexanderSpanier/Reverse.lean: {'math': 72, 'forward': 22, 'forward_lean': 1, 'todo': 14, 'name': 3, 'module-unchecked': 1, 'module': 2, 'lean': 11} tables=0 remaining=7 todo=14 long=0
+TauCeti/AlgebraicTopology/AlexanderSpanier/Suspension/Relative.lean: {'math': 36, 'todo': 42, 'forward': 9, 'name': 3, 'lean': 20} tables=0 remaining=13 todo=42 long=0
+TauCeti/AlgebraicTopology/AlexanderSpanier/Homotopy.lean: {'math': 134, 'todo': 24, 'forward': 16, 'name': 8, 'module-unchecked': 1, 'lean': 83} tables=0 remaining=6 todo=24 long=0
+TauCeti/AlgebraicTopology/BranchComplex/Basic.lean: {'lean': 7, 'todo': 7, 'math': 4, 'name': 9} tables=0 remaining=8 todo=7 long=0
+TauCeti/AlgebraicTopology/AlternatingCofaceMapComplex.lean: {'name': 13, 'forward': 6, 'todo': 8, 'math': 25, 'lean': 7} tables=0 remaining=5 todo=8 long=0
+TauCeti/AlgebraicTopology/CechNerve.lean: {'math': 17, 'todo': 21, 'forward': 6, 'name': 4, 'lean': 34} tables=0 remaining=14 todo=21 long=0
+TauCeti/AlgebraicTopology/Cellular/Boundary.lean: {'math': 33, 'forward': 9, 'lean': 16, 'name': 10, 'todo': 1} tables=0 remaining=0 todo=1 long=0
+TauCeti/AlgebraicTopology/Cellular/Augmentation.lean: {'math': 33, 'todo': 5, 'name': 6, 'forward': 10, 'lean': 4} tables=0 remaining=2 todo=5 long=0
+TauCeti/AlgebraicTopology/Cellular/AttachedToBase.lean: {'math': 39, 'name': 14, 'todo': 10, 'forward': 10, 'lean': 28} tables=0 remaining=2 todo=10 long=0
+TauCeti/AlgebraicTopology/Cellular/Chains.lean: {'math': 64, 'forward': 25, 'name': 10, 'lean': 43, 'attr': 2, 'tactic': 1} tables=0 remaining=0 todo=0 long=0
+TauCeti/AlgebraicTopology/Cellular/CharacteristicCube.lean: {'math': 30, 'name': 6, 'forward': 10, 'todo': 4, 'lean': 12} tables=0 remaining=4 todo=4 long=0
+TauCeti/AlgebraicTopology/Cellular/CellAttachment.lean: {'math': 66, 'todo': 49, 'forward': 14, 'name': 3, 'lean': 25} tables=0 remaining=4 todo=49 long=0
+TauCeti/AlgebraicTopology/Cellular/CharacteristicMap.lean: {'math': 36, 'todo': 34, 'forward_lean': 3, 'forward': 5, 'name': 13, 'lean': 23} tables=0 remaining=6 todo=34 long=0
+TauCeti/AlgebraicTopology/Cellular/Comparison.lean: {'math': 36, 'name': 9, 'forward': 2, 'lean': 23, 'todo': 1} tables=0 remaining=1 todo=1 long=0
+TauCeti/AlgebraicTopology/Cellular/ComplexProjective/Cohomology/Basic.lean: {'math': 26, 'todo': 20, 'name': 10, 'module-unchecked': 1, 'forward': 7, 'lean': 12} tables=0 remaining=1 todo=20 long=0
+TauCeti/AlgebraicTopology/Cellular/ComplexProjective/Basic.lean: {'name': 10, 'todo': 45, 'math': 36, 'forward': 9, 'lean': 8} tables=0 remaining=12 todo=45 long=0
+TauCeti/AlgebraicTopology/Cellular/ComplexProjective/Cohomology/HopfLine.lean: {'todo': 14, 'name': 7, 'math': 5, 'lean': 10, 'forward': 4} tables=0 remaining=0 todo=14 long=0
+TauCeti/AlgebraicTopology/Cellular/ComplexProjective/Cohomology/Pi.lean: {'math': 24, 'todo': 73, 'forward': 8, 'name': 4, 'forward_lean': 1, 'lean': 15} tables=0 remaining=5 todo=73 long=0
+TauCeti/AlgebraicTopology/Cellular/ComplexProjective/Compression.lean: {'math': 71, 'todo': 26, 'name': 7, 'forward': 6, 'forward_lean': 1, 'lean': 8} tables=0 remaining=0 todo=26 long=0
+TauCeti/AlgebraicTopology/Cellular/ComplexProjective/Cohomology/Prod.lean: {'math': 36, 'todo': 59, 'name': 8, 'forward': 3, 'lean': 16} tables=0 remaining=17 todo=59 long=0
+TauCeti/AlgebraicTopology/Cellular/ComplexProjective/Cohomology/Ring.lean: {'math': 52, 'todo': 65, 'name': 12, 'forward': 10, 'lean': 24} tables=0 remaining=1 todo=65 long=0
+TauCeti/AlgebraicTopology/Cellular/ComplexProjective/Inclusion.lean: {'todo': 21, 'math': 18, 'name': 3, 'forward': 6, 'lean': 3} tables=0 remaining=0 todo=21 long=0
+TauCeti/AlgebraicTopology/Cellular/ComplexProjective/Orientation.lean: {'todo': 8, 'forward_lean': 1, 'forward': 1, 'math': 1, 'name': 2} tables=0 remaining=2 todo=8 long=0
+TauCeti/AlgebraicTopology/Cellular/Coproduct.lean: {'math': 23, 'forward': 7, 'todo': 3, 'forward_lean': 4, 'name': 9, 'lean': 21} tables=0 remaining=0 todo=3 long=0
+TauCeti/AlgebraicTopology/Cellular/Equivariant.lean: {'name': 4, 'forward': 5, 'math': 5, 'lean': 3} tables=0 remaining=0 todo=0 long=0
+TauCeti/AlgebraicTopology/Cellular/Covering.lean: {'math': 38, 'todo': 8, 'forward_lean': 5, 'name': 31, 'forward': 13, 'lean': 29, 'tactic': 4} tables=0 remaining=8 todo=8 long=0
+TauCeti/AlgebraicTopology/Cellular/EdgeIncidence.lean: {'math': 42, 'todo': 2, 'name': 1, 'forward': 6, 'lean': 11} tables=0 remaining=0 todo=2 long=0
+TauCeti/AlgebraicTopology/Cellular/Dimension.lean: {'math': 67, 'module': 1, 'name': 15, 'todo': 31, 'forward': 13, 'lean': 39} tables=0 remaining=6 todo=31 long=0
+TauCeti/AlgebraicTopology/Cellular/EulerCharacteristic/ClosedBall.lean: {'name': 2, 'forward': 2, 'math': 3} tables=0 remaining=0 todo=0 long=0
+TauCeti/AlgebraicTopology/Cellular/EulerCharacteristic/ClosedAnnulus.lean: {'math': 8, 'todo': 2, 'name': 2, 'forward': 1} tables=0 remaining=2 todo=2 long=0
+TauCeti/AlgebraicTopology/Cellular/EulerCharacteristic/Cohomology.lean: {'math': 4, 'name': 1, 'forward': 3} tables=0 remaining=0 todo=0 long=0
+TauCeti/AlgebraicTopology/Cellular/EulerCharacteristic/Basic.lean: {'math': 34, 'todo': 5, 'name': 8, 'forward': 12, 'lean': 29} tables=0 remaining=0 todo=5 long=0
+TauCeti/AlgebraicTopology/Cellular/EulerCharacteristic/ComplexProjective.lean: {'todo': 7, 'math': 9, 'name': 2, 'forward': 3, 'lean': 1, 'forward_lean': 1} tables=0 remaining=0 todo=7 long=0
+TauCeti/AlgebraicTopology/Cellular/EulerCharacteristic/FiniteCWType.lean: {'name': 3, 'forward': 11, 'todo': 3, 'math': 4, 'lean': 4} tables=0 remaining=3 todo=3 long=0
+TauCeti/AlgebraicTopology/Cellular/EulerCharacteristic/Covering.lean: {'math': 44, 'forward_lean': 3, 'name': 8, 'forward': 8, 'todo': 2, 'lean': 28} tables=0 remaining=0 todo=2 long=0
+TauCeti/AlgebraicTopology/Cellular/EulerCharacteristic/LatticeQuotient.lean: {'todo': 6, 'math': 25, 'name': 1, 'forward': 6, 'lean': 4} tables=0 remaining=3 todo=6 long=0
+TauCeti/AlgebraicTopology/Cellular/EulerCharacteristic/Manifold.lean: {'math': 12, 'name': 1, 'todo': 6, 'forward': 2, 'lean': 5} tables=0 remaining=0 todo=6 long=0
+TauCeti/AlgebraicTopology/Cellular/EulerCharacteristic/MayerVietoris.lean: {'math': 16, 'todo': 1, 'name': 2, 'forward': 2, 'lean': 10} tables=0 remaining=0 todo=1 long=0
+TauCeti/AlgebraicTopology/Cellular/EulerCharacteristic/Genus.lean: {'math': 58, 'todo': 23, 'name': 5, 'forward': 22, 'forward_lean': 2, 'lean': 4} tables=0 remaining=7 todo=23 long=0
+TauCeti/AlgebraicTopology/Cellular/EulerCharacteristic/MorseInequalities.lean: {'math': 53, 'todo': 5, 'forward': 3, 'lean': 9} tables=0 remaining=1 todo=5 long=0
+TauCeti/AlgebraicTopology/Cellular/EulerCharacteristic/OrientedSurface.lean: {'math': 14, 'name': 10, 'todo': 4, 'forward': 3, 'lean': 3} tables=0 remaining=2 todo=4 long=0
+TauCeti/AlgebraicTopology/Cellular/EulerCharacteristic/Product.lean: {'math': 9, 'forward_lean': 1, 'name': 1, 'forward': 6, 'todo': 3, 'lean': 3} tables=0 remaining=0 todo=3 long=0
+TauCeti/AlgebraicTopology/Cellular/EulerCharacteristic/Puncture.lean: {'math': 18, 'todo': 8, 'name': 3, 'forward': 2, 'lean': 4} tables=0 remaining=4 todo=8 long=0
+TauCeti/AlgebraicTopology/Cellular/EulerCharacteristic/Singular.lean: {'math': 13, 'todo': 1, 'lean': 5} tables=0 remaining=0 todo=1 long=0
+TauCeti/AlgebraicTopology/Cellular/EulerCharacteristic/RealProjective.lean: {'todo': 5, 'math': 15, 'name': 1, 'forward': 2, 'lean': 4} tables=0 remaining=0 todo=5 long=0
+TauCeti/AlgebraicTopology/Cellular/EulerCharacteristic/Sphere.lean: {'math': 25, 'name': 1, 'forward': 4, 'lean': 5, 'todo': 1} tables=0 remaining=1 todo=1 long=0
+TauCeti/AlgebraicTopology/Cellular/EulerCharacteristic/Surface/Cover.lean: {} tables=0 remaining=0 todo=0 long=0
+TauCeti/AlgebraicTopology/Cellular/EulerCharacteristic/Surface/Basic.lean: {'math': 7, 'name': 3, 'todo': 2, 'module-unchecked': 1} tables=0 remaining=1 todo=2 long=0
+TauCeti/AlgebraicTopology/Cellular/EulerCharacteristic/Subcomplex.lean: {'math': 35, 'name': 1, 'todo': 3, 'forward': 5, 'lean': 14} tables=0 remaining=0 todo=3 long=0
+TauCeti/AlgebraicTopology/Cellular/EulerCharacteristic/Torus.lean: {'math': 7, 'name': 2, 'todo': 1, 'forward': 3, 'lean': 1} tables=0 remaining=1 todo=1 long=0
+TauCeti/AlgebraicTopology/Cellular/Incidence.lean: {'forward': 3, 'math': 12, 'todo': 3, 'name': 2, 'lean': 18} tables=0 remaining=2 todo=3 long=0
+TauCeti/AlgebraicTopology/Cellular/Homology.lean: {'math': 74, 'forward': 8, 'name': 8, 'todo': 1, 'lean': 5} tables=0 remaining=1 todo=1 long=0
+TauCeti/AlgebraicTopology/Cellular/GroupRing.lean: {'math': 49, 'todo': 17, 'forward_lean': 1, 'name': 14, 'forward': 15, 'lean': 25} tables=0 remaining=15 todo=17 long=0
+TauCeti/AlgebraicTopology/Cellular/LocalCoefficients/Basic.lean: {'math': 12, 'todo': 10, 'forward': 3, 'name': 2, 'lean': 3} tables=0 remaining=0 todo=10 long=0
+TauCeti/AlgebraicTopology/Cellular/Lacunary.lean: {'math': 31, 'todo': 4, 'forward': 6, 'lean': 12, 'name': 9} tables=0 remaining=0 todo=4 long=0
+TauCeti/AlgebraicTopology/Cellular/LocalCoefficients/Chains.lean: {'math': 26, 'forward': 4, 'todo': 16, 'name': 7, 'module-unchecked': 1, 'lean': 11} tables=0 remaining=5 todo=16 long=0
+TauCeti/AlgebraicTopology/Cellular/LocalCoefficients/Cochains.lean: {'math': 19, 'name': 6, 'todo': 17, 'forward': 2, 'module-unchecked': 1, 'lean': 5} tables=0 remaining=3 todo=17 long=0
+TauCeti/AlgebraicTopology/Cellular/FreeAction.lean: {'math': 70, 'todo': 26, 'module-unchecked': 1, 'forward': 15, 'name': 40, 'module': 1, 'lean': 67, 'tactic': 8} tables=0 remaining=23 todo=26 long=0
+TauCeti/AlgebraicTopology/Cellular/LocalCoefficients/CharacteristicCube.lean: {'math': 33, 'name': 19, 'todo': 8, 'forward': 4, 'lean': 12} tables=0 remaining=5 todo=8 long=0
+TauCeti/AlgebraicTopology/Cellular/LocalCoefficients/Cohomology.lean: {'math': 31, 'todo': 32, 'module-unchecked': 1, 'forward': 15, 'name': 12, 'lean': 1} tables=0 remaining=1 todo=32 long=0
+TauCeti/AlgebraicTopology/Cellular/LocalCoefficients/Coproduct.lean: {'math': 24, 'todo': 16, 'name': 7, 'forward': 9, 'lean': 6} tables=0 remaining=0 todo=16 long=0
+TauCeti/AlgebraicTopology/Cellular/LocalCoefficients/Edge/Incidence.lean: {'math': 54, 'name': 11, 'todo': 14, 'forward': 7, 'lean': 7} tables=0 remaining=1 todo=14 long=0
+TauCeti/AlgebraicTopology/Cellular/LocalCoefficients/EulerCharacteristic.lean: {'math': 12, 'todo': 10, 'name': 3, 'forward': 13, 'lean': 18} tables=0 remaining=1 todo=10 long=0
+TauCeti/AlgebraicTopology/Cellular/LocalCoefficients/Edge/Transport.lean: {'math': 72, 'todo': 13, 'forward': 8, 'name': 2, 'module-unchecked': 1, 'lean': 20} tables=0 remaining=6 todo=13 long=0
+TauCeti/AlgebraicTopology/Cellular/LocalCoefficients/Homology.lean: {'math': 56, 'todo': 44, 'module-unchecked': 2, 'name': 13, 'forward': 10, 'module': 1, 'lean': 15} tables=0 remaining=1 todo=44 long=0
+TauCeti/AlgebraicTopology/Cellular/LocalCoefficients/Map.lean: {'math': 26, 'todo': 13, 'forward': 18, 'name': 5, 'lean': 27} tables=0 remaining=0 todo=13 long=0
+TauCeti/AlgebraicTopology/Cellular/LocalCoefficients/Naturality.lean: {'math': 27, 'forward': 17, 'todo': 13, 'name': 14, 'lean': 17} tables=0 remaining=0 todo=13 long=0
+TauCeti/AlgebraicTopology/Cellular/LocalCoefficients/LocalHomology.lean: {'math': 54, 'todo': 21, 'name': 10, 'forward': 12, 'module': 1, 'module-unchecked': 1, 'lean': 46} tables=0 remaining=0 todo=21 long=0
+TauCeti/AlgebraicTopology/Cellular/LocalCoefficients/PathComponent.lean: {'math': 15, 'name': 6, 'todo': 1, 'forward': 4, 'lean': 10} tables=0 remaining=0 todo=1 long=0
+TauCeti/AlgebraicTopology/Cellular/LocalCoefficients/SkeletalLimit.lean: {'math': 18, 'name': 6, 'forward': 2, 'todo': 4, 'lean': 6} tables=0 remaining=2 todo=4 long=0
+TauCeti/AlgebraicTopology/Cellular/Map.lean: {} tables=0 remaining=0 todo=0 long=0
+TauCeti/AlgebraicTopology/Cellular/LocalCoefficients/Skeleton.lean: {'math': 26, 'name': 2, 'todo': 10, 'forward': 5, 'lean': 5} tables=0 remaining=0 todo=10 long=0
+TauCeti/AlgebraicTopology/Cellular/Naturality.lean: {'name': 3, 'forward': 2, 'lean': 4} tables=0 remaining=0 todo=0 long=0
+TauCeti/AlgebraicTopology/Cellular/Permutation.lean: {'math': 15, 'name': 1, 'module': 1, 'forward': 3, 'lean': 22, 'todo': 1} tables=0 remaining=0 todo=1 long=0
+TauCeti/AlgebraicTopology/Cellular/Projective.lean: {'math': 11, 'name': 2, 'todo': 1, 'forward': 4, 'lean': 6} tables=0 remaining=0 todo=1 long=0
+TauCeti/AlgebraicTopology/Cellular/LocalCoefficients/WedgeCircles.lean: {'todo': 5, 'math': 82, 'name': 8, 'forward': 16, 'lean': 13} tables=0 remaining=2 todo=5 long=0
+TauCeti/AlgebraicTopology/Cellular/LocalDegree.lean: {'math': 83, 'todo': 19, 'forward': 22, 'name': 13, 'lean': 111} tables=0 remaining=1 todo=19 long=0
+TauCeti/AlgebraicTopology/Cellular/RealProjective/Basic.lean: {'todo': 21, 'math': 72, 'name': 4, 'forward': 5, 'forward_lean': 3, 'lean': 16} tables=0 remaining=1 todo=21 long=0
+TauCeti/AlgebraicTopology/Cellular/RealProjective/Cohomology/Infinite.lean: {'math': 41, 'todo': 60, 'lean': 20, 'name': 7, 'forward': 15} tables=0 remaining=1 todo=60 long=0
+TauCeti/AlgebraicTopology/Cellular/RealProjective/Cohomology/Basic.lean: {'math': 83, 'todo': 48, 'module': 1, 'name': 4, 'forward': 9, 'lean': 21} tables=0 remaining=1 todo=48 long=0
+TauCeti/AlgebraicTopology/Cellular/RealProjective/Cup.lean: {'math': 13, 'todo': 11, 'name': 3, 'forward': 2} tables=0 remaining=0 todo=11 long=0
+TauCeti/AlgebraicTopology/Cellular/RealProjective/Inclusion.lean: {'todo': 17, 'math': 9, 'name': 1, 'forward': 4, 'lean': 6} tables=0 remaining=0 todo=17 long=0
+TauCeti/AlgebraicTopology/Cellular/RealProjective/Infinite.lean: {'todo': 9, 'lean': 2, 'name': 4, 'math': 7, 'forward': 2} tables=0 remaining=0 todo=9 long=0
+TauCeti/AlgebraicTopology/Cellular/RealProjective/Cohomology/Ring.lean: {'math': 72, 'todo': 67, 'forward': 10, 'name': 10, 'lean': 20} tables=0 remaining=1 todo=67 long=0
+TauCeti/AlgebraicTopology/Cellular/RealProjective/Orientation.lean: {'todo': 33, 'math': 23, 'forward_lean': 1, 'forward': 14, 'name': 6, 'lean': 10} tables=0 remaining=0 todo=33 long=0
+TauCeti/AlgebraicTopology/Cellular/RealProjective/Homology.lean: {'name': 11, 'todo': 50, 'math': 98, 'forward': 24, 'lean': 35} tables=0 remaining=1 todo=50 long=0
+TauCeti/AlgebraicTopology/Cellular/RealProjective/Sphere.lean: {'todo': 38, 'name': 5, 'math': 47, 'forward': 3, 'lean': 4} tables=0 remaining=0 todo=38 long=0
+TauCeti/AlgebraicTopology/Cellular/RealProjective/SpectralSequence.lean: {'math': 71, 'name': 6, 'todo': 21, 'forward': 9, 'lean': 18} tables=0 remaining=1 todo=21 long=0
+TauCeti/AlgebraicTopology/Cellular/Regular.lean: {'math': 36, 'name': 1, 'todo': 2, 'forward': 3, 'lean': 18} tables=0 remaining=0 todo=2 long=0
+TauCeti/AlgebraicTopology/Cellular/SkeletonNeighborhood.lean: {'math': 13, 'todo': 13, 'name': 5, 'forward': 7, 'lean': 5} tables=0 remaining=4 todo=13 long=0
+TauCeti/AlgebraicTopology/Cellular/Resolution.lean: {'math': 28, 'todo': 2, 'forward_lean': 6, 'name': 9, 'forward': 7, 'module-unchecked': 1, 'lean': 11} tables=0 remaining=1 todo=2 long=0
+TauCeti/AlgebraicTopology/Cellular/ReidemeisterTorsion.lean: {'math': 58, 'todo': 16, 'forward_lean': 1, 'name': 7, 'forward': 19, 'lean': 28} tables=0 remaining=13 todo=16 long=0
+TauCeti/AlgebraicTopology/Cellular/SphereMappingCone/Coordinates.lean: {'math': 9, 'todo': 2, 'name': 2, 'lean': 4} tables=0 remaining=0 todo=2 long=0
+TauCeti/AlgebraicTopology/Cellular/SphereMappingCone/Comp.lean: {'math': 28, 'todo': 13, 'forward': 4, 'name': 1, 'lean': 22} tables=0 remaining=2 todo=13 long=0
+TauCeti/AlgebraicTopology/Cellular/SphereMappingCone/Cohomology.lean: {'todo': 26, 'math': 53, 'name': 11, 'forward': 9, 'lean': 11} tables=0 remaining=3 todo=26 long=0
+TauCeti/AlgebraicTopology/Cellular/SphereMappingCone/Basic.lean: {'todo': 23, 'math': 99, 'name': 8, 'forward': 3, 'lean': 20} tables=0 remaining=2 todo=23 long=0
+TauCeti/AlgebraicTopology/Cellular/Zero.lean: {'name': 1} tables=0 remaining=0 todo=0 long=0
+TauCeti/AlgebraicTopology/ClassifyingSpace/Action.lean: {'math': 11, 'forward_lean': 2, 'todo': 2, 'forward': 6} tables=0 remaining=2 todo=2 long=0
+TauCeti/AlgebraicTopology/Cellular/TopHomology.lean: {'math': 39, 'todo': 11, 'name': 2, 'forward': 6, 'lean': 10} tables=0 remaining=0 todo=11 long=0
+TauCeti/AlgebraicTopology/ClassifyingSpace/Acyclic.lean: {'forward_lean': 3, 'name': 2, 'math': 3, 'forward': 4, 'todo': 1, 'lean': 3} tables=0 remaining=0 todo=1 long=0
+TauCeti/AlgebraicTopology/Cellular/SphereMappingCone/HomotopyGroup.lean: {'todo': 29, 'math': 73, 'module': 1, 'forward': 14, 'name': 8, 'lean': 19} tables=0 remaining=1 todo=29 long=0
+TauCeti/AlgebraicTopology/ClassifyingSpace/Adjunction.lean: {'math': 12, 'forward': 14, 'todo': 14, 'name': 14, 'forward_lean': 1, 'lean': 6} tables=0 remaining=6 todo=14 long=0
+TauCeti/AlgebraicTopology/Cellular/SphereMappingCone/Homology.lean: {'todo': 50, 'math': 126, 'forward': 25, 'name': 11, 'lean': 28} tables=0 remaining=4 todo=50 long=0
+TauCeti/AlgebraicTopology/ClassifyingSpace/Aspherical/Homology.lean: {'math': 32, 'todo': 8, 'forward': 8, 'name': 12, 'lean': 23} tables=0 remaining=4 todo=8 long=0
+TauCeti/AlgebraicTopology/ClassifyingSpace/Aspherical/Cohomology.lean: {'math': 39, 'todo': 12, 'forward': 11, 'name': 17, 'lean': 41} tables=0 remaining=5 todo=12 long=0
+TauCeti/AlgebraicTopology/ClassifyingSpace/Basic.lean: {'math': 7, 'todo': 4, 'forward_lean': 1, 'name': 1, 'forward': 12, 'lean': 12} tables=0 remaining=4 todo=4 long=0
+TauCeti/AlgebraicTopology/ClassifyingSpace/Aspherical/TrivialRepresentation.lean: {'math': 39, 'todo': 11, 'name': 18, 'forward': 10, 'lean': 22} tables=0 remaining=5 todo=11 long=0
+TauCeti/AlgebraicTopology/ClassifyingSpace/Category/Basic.lean: {'todo': 20, 'math': 19, 'forward': 10, 'forward_lean': 4, 'name': 2, 'lean': 14} tables=0 remaining=15 todo=20 long=0
+TauCeti/AlgebraicTopology/ClassifyingSpace/Category/FilteredColimit.lean: {'todo': 11, 'math': 11, 'forward': 4, 'name': 2, 'forward_lean': 3, 'lean': 8} tables=0 remaining=3 todo=11 long=0
+TauCeti/AlgebraicTopology/ClassifyingSpace/CWComplex.lean: {'math': 40, 'forward_lean': 6, 'name': 2, 'forward': 22, 'lean': 16} tables=0 remaining=0 todo=0 long=0
+TauCeti/AlgebraicTopology/ClassifyingSpace/Category/Homotopy.lean: {'math': 6, 'todo': 18, 'name': 1, 'forward': 8, 'lean': 12} tables=0 remaining=16 todo=18 long=0
+TauCeti/AlgebraicTopology/ClassifyingSpace/Category/PiZero.lean: {'todo': 5, 'math': 15, 'forward': 5, 'name': 2, 'tactic': 4, 'lean': 5} tables=0 remaining=5 todo=5 long=0
+TauCeti/AlgebraicTopology/ClassifyingSpace/Category/Op.lean: {'math': 18, 'todo': 12, 'forward': 5, 'name': 2, 'lean': 21} tables=0 remaining=3 todo=12 long=0
+TauCeti/AlgebraicTopology/ClassifyingSpace/Category/HomotopyGroup.lean: {'todo': 21, 'math': 19, 'forward': 4, 'lean': 11} tables=0 remaining=17 todo=21 long=0
+TauCeti/AlgebraicTopology/ClassifyingSpace/CellMap.lean: {'name': 2, 'forward': 3} tables=0 remaining=0 todo=0 long=0
+TauCeti/AlgebraicTopology/ClassifyingSpace/Category/Properties.lean: {'module': 1, 'name': 8, 'forward': 8, 'lean': 48, 'todo': 4, 'math': 4} tables=0 remaining=2 todo=4 long=0
+TauCeti/AlgebraicTopology/ClassifyingSpace/Category/Prod.lean: {'math': 27, 'todo': 26, 'forward': 7, 'name': 7, 'lean': 16} tables=0 remaining=13 todo=26 long=0
+TauCeti/AlgebraicTopology/ClassifyingSpace/ChainComparison.lean: {'forward_lean': 3, 'math': 5, 'todo': 1, 'lean': 3, 'name': 1} tables=0 remaining=1 todo=1 long=0
+TauCeti/AlgebraicTopology/ClassifyingSpace/Cellular.lean: {'math': 40, 'forward_lean': 7, 'lean': 9, 'name': 10, 'todo': 7, 'forward': 14, 'module-unchecked': 1} tables=0 remaining=6 todo=7 long=0
+TauCeti/AlgebraicTopology/ClassifyingSpace/Circle/Basic.lean: {'math': 43, 'forward_lean': 2, 'forward': 14, 'name': 19, 'todo': 4, 'lean': 3} tables=0 remaining=2 todo=4 long=0
+TauCeti/AlgebraicTopology/ClassifyingSpace/Cohomology.lean: {'math': 24, 'forward': 8, 'todo': 28, 'forward_lean': 1, 'name': 8, 'lean': 19} tables=0 remaining=11 todo=28 long=0
+TauCeti/AlgebraicTopology/ClassifyingSpace/Comparison.lean: {'math': 35, 'forward_lean': 1, 'todo': 5, 'name': 11, 'forward': 19, 'lean': 29} tables=0 remaining=5 todo=5 long=0
+TauCeti/AlgebraicTopology/ClassifyingSpace/Contractible.lean: {'forward_lean': 1, 'math': 4, 'name': 2, 'forward': 2, 'lean': 1} tables=0 remaining=0 todo=0 long=0
+TauCeti/AlgebraicTopology/ClassifyingSpace/Circle/LocalCoefficients.lean: {'math': 81, 'todo': 27, 'name': 9, 'forward': 29, 'module': 2, 'module-unchecked': 1, 'lean': 18} tables=0 remaining=10 todo=27 long=0
+TauCeti/AlgebraicTopology/ClassifyingSpace/CountableJoin.lean: {'math': 3, 'forward_lean': 1, 'forward': 3} tables=0 remaining=0 todo=0 long=0
+TauCeti/AlgebraicTopology/ClassifyingSpace/EilenbergMacLane.lean: {'math': 27, 'name': 1, 'todo': 3, 'forward': 6, 'lean': 5} tables=0 remaining=2 todo=3 long=0
+TauCeti/AlgebraicTopology/ClassifyingSpace/EquivariantChains.lean: {'forward_lean': 1, 'todo': 2, 'forward': 1, 'name': 16, 'tactic': 1, 'lean': 3, 'math': 2} tables=0 remaining=2 todo=2 long=0
+TauCeti/AlgebraicTopology/ClassifyingSpace/Exponent.lean: {'math': 33, 'forward': 6, 'todo': 12, 'name': 5, 'forward_lean': 1, 'lean': 14} tables=0 remaining=7 todo=12 long=0
+TauCeti/AlgebraicTopology/ClassifyingSpace/FiniteCyclic/Prod.lean: {'math': 36, 'todo': 14, 'forward': 2, 'name': 5, 'lean': 6, 'forward_lean': 1} tables=0 remaining=5 todo=14 long=0
+TauCeti/AlgebraicTopology/ClassifyingSpace/FirstHomology.lean: {'math': 36, 'forward': 11, 'todo': 7, 'name': 8, 'lean': 22} tables=0 remaining=1 todo=7 long=0
+TauCeti/AlgebraicTopology/ClassifyingSpace/Functoriality.lean: {'forward': 8, 'name': 3, 'forward_lean': 1, 'todo': 1, 'lean': 4, 'math': 1} tables=0 remaining=0 todo=1 long=0
+TauCeti/AlgebraicTopology/ClassifyingSpace/Homology/Functor.lean: {'math': 8, 'todo': 5, 'name': 8, 'forward': 2, 'lean': 2} tables=0 remaining=1 todo=5 long=0
+TauCeti/AlgebraicTopology/ClassifyingSpace/FiniteCyclic.lean: {'math': 67, 'todo': 44, 'forward': 21, 'module-unchecked': 1, 'name': 6, 'lean': 41} tables=0 remaining=11 todo=44 long=0
+TauCeti/AlgebraicTopology/ClassifyingSpace/GeometricNaturality.lean: {'name': 29, 'forward_lean': 1, 'forward': 3, 'todo': 4, 'lean': 9, 'math': 5} tables=0 remaining=1 todo=4 long=0
+TauCeti/AlgebraicTopology/ClassifyingSpace/Homology/Basic.lean: {'math': 21, 'forward': 13, 'todo': 18, 'name': 12, 'forward_lean': 2, 'module-unchecked': 1, 'lean': 18} tables=0 remaining=7 todo=18 long=0
+TauCeti/AlgebraicTopology/ClassifyingSpace/Homology/Loop.lean: {} tables=0 remaining=0 todo=0 long=0
+TauCeti/AlgebraicTopology/ClassifyingSpace/HomotopyFunctor.lean: {'name': 9, 'todo': 13, 'module': 1, 'forward': 15, 'math': 18, 'forward_lean': 3, 'lean': 9} tables=0 remaining=8 todo=13 long=0
+TauCeti/AlgebraicTopology/ClassifyingSpace/LocalizationAway.lean: {'math': 49, 'todo': 3, 'name': 4, 'forward': 6, 'lean': 10, 'forward_lean': 1} tables=0 remaining=3 todo=3 long=0
+TauCeti/AlgebraicTopology/ClassifyingSpace/Monodromy.lean: {'todo': 6, 'math': 7, 'forward': 4, 'name': 8, 'lean': 9} tables=0 remaining=4 todo=6 long=0
+TauCeti/AlgebraicTopology/ClassifyingSpace/Naturality.lean: {'name': 4, 'forward': 4, 'todo': 1, 'math': 2, 'lean': 2} tables=0 remaining=1 todo=1 long=0
+TauCeti/AlgebraicTopology/ClassifyingSpace/MapsToAspherical.lean: {'math': 93, 'todo': 21, 'forward': 21, 'name': 16, 'forward_lean': 3, 'lean': 54} tables=0 remaining=8 todo=21 long=0
+TauCeti/AlgebraicTopology/ClassifyingSpace/PresentedGroupResolution.lean: {'math': 17, 'forward_lean': 5, 'forward': 5, 'todo': 2, 'name': 9, 'lean': 5} tables=0 remaining=1 todo=2 long=0
+TauCeti/AlgebraicTopology/ClassifyingSpace/PresentationComplex.lean: {'math': 49, 'todo': 3, 'forward_lean': 9, 'name': 6, 'forward': 25, 'lean': 21} tables=0 remaining=1 todo=3 long=0
+TauCeti/AlgebraicTopology/ClassifyingSpace/StandardComplex.lean: {'math': 2, 'name': 2, 'forward': 1, 'module-unchecked': 1, 'forward_lean': 1, 'module': 1} tables=0 remaining=0 todo=0 long=0
+TauCeti/AlgebraicTopology/ClassifyingSpace/Resolution.lean: {'math': 12, 'forward_lean': 2, 'name': 3, 'forward': 9, 'todo': 2, 'lean': 7} tables=0 remaining=0 todo=2 long=0
+TauCeti/AlgebraicTopology/ClassifyingSpace/StandardResolution.lean: {'todo': 4, 'math': 8, 'forward': 8, 'name': 3, 'lean': 4} tables=0 remaining=2 todo=4 long=0
+TauCeti/AlgebraicTopology/ClassifyingSpace/Prod.lean: {'math': 30, 'todo': 22, 'forward': 15, 'name': 3, 'lean': 13} tables=0 remaining=15 todo=22 long=0
+TauCeti/AlgebraicTopology/ClassifyingSpace/LocalCoefficients.lean: {'math': 70, 'forward': 70, 'todo': 73, 'forward_lean': 3, 'name': 43, 'lean': 82} tables=0 remaining=36 todo=73 long=0
+TauCeti/AlgebraicTopology/ClassifyingSpace/Torsion.lean: {'math': 47, 'todo': 25, 'forward': 16, 'name': 5, 'forward_lean': 1, 'module-unchecked': 1, 'lean': 22} tables=0 remaining=6 todo=25 long=0
+TauCeti/AlgebraicTopology/ClassifyingSpace/Torus.lean: {'forward_lean': 3, 'name': 20, 'math': 28, 'forward': 7, 'todo': 7, 'lean': 17} tables=0 remaining=2 todo=7 long=0
+TauCeti/AlgebraicTopology/ClassifyingSpace/UniquelyDivisible.lean: {'math': 46, 'todo': 5, 'name': 5, 'forward': 3, 'lean': 16} tables=0 remaining=0 todo=5 long=0
+TauCeti/AlgebraicTopology/ClassifyingSpace/WeakContractibility.lean: {'module': 1, 'forward_lean': 1, 'math': 1, 'forward': 3} tables=0 remaining=0 todo=0 long=0
+TauCeti/AlgebraicTopology/ClassifyingSpace/WarsawCircle.lean: {'math': 21, 'todo': 17, 'name': 9, 'forward_lean': 13, 'module': 1, 'forward': 4, 'lean': 6} tables=0 remaining=6 todo=17 long=0
+TauCeti/AlgebraicTopology/ClassifyingSpace/TwistedGroupHomology.lean: {'math': 88, 'todo': 41, 'name': 38, 'forward': 21, 'lean': 76} tables=0 remaining=19 todo=41 long=0
+TauCeti/AlgebraicTopology/ClassifyingSpace/Uniqueness.lean: {'math': 73, 'todo': 21, 'forward': 21, 'name': 15, 'lean': 67} tables=0 remaining=17 todo=21 long=0
+TauCeti/AlgebraicTopology/ClassifyingSpace/WedgeCircles.lean: {'math': 33, 'forward_lean': 9, 'name': 25, 'forward': 25, 'lean': 21, 'todo': 9} tables=0 remaining=3 todo=9 long=0
+TauCeti/AlgebraicTopology/Cohomology/AddCircle/CupPairing.lean: {'todo': 15, 'math': 2, 'name': 3, 'forward': 1} tables=0 remaining=7 todo=15 long=0
+TauCeti/AlgebraicTopology/Cohomology/AddCircle/Cap.lean: {'todo': 29, 'math': 21, 'forward': 2, 'name': 5, 'lean': 1} tables=0 remaining=10 todo=29 long=0
+TauCeti/AlgebraicTopology/Cohomology/AddCircle/AngularCocycle.lean: {'todo': 18, 'math': 45, 'forward': 9, 'forward_lean': 2, 'lean': 7} tables=0 remaining=16 todo=18 long=0
+TauCeti/AlgebraicTopology/Cohomology/AddCircle/Loop.lean: {'todo': 12, 'math': 15, 'forward': 2, 'name': 4, 'lean': 3} tables=0 remaining=3 todo=12 long=0
+TauCeti/AlgebraicTopology/Cohomology/AddCircle/DividedPowers.lean: {'math': 25, 'todo': 46, 'name': 11, 'forward': 26, 'lean': 1} tables=0 remaining=10 todo=46 long=0
+TauCeti/AlgebraicTopology/Cohomology/Additivity/Basic.lean: {'todo': 11, 'lean': 3, 'math': 2, 'forward_lean': 1} tables=0 remaining=9 todo=11 long=0
+TauCeti/AlgebraicTopology/Cohomology/Additivity/Relative.lean: {'math': 2, 'forward': 1, 'name': 2, 'module': 1, 'todo': 1} tables=0 remaining=1 todo=1 long=0
+TauCeti/AlgebraicTopology/Cohomology/AddCircle/IntersectionForm.lean: {'todo': 79, 'math': 53, 'forward': 8, 'name': 8, 'lean': 26} tables=0 remaining=36 todo=79 long=0
+TauCeti/AlgebraicTopology/Cohomology/Attach.lean: {'math': 21, 'forward': 3, 'name': 4, 'lean': 1} tables=0 remaining=0 todo=0 long=0
+TauCeti/AlgebraicTopology/Cohomology/AddCircle/Pi.lean: {'math': 37, 'todo': 63, 'forward': 17, 'name': 3, 'lean': 10} tables=0 remaining=7 todo=63 long=0
+TauCeti/AlgebraicTopology/Cohomology/Basic.lean: {'math': 57, 'todo': 18, 'forward': 18, 'name': 8, 'lean': 35} tables=0 remaining=3 todo=18 long=0
+TauCeti/AlgebraicTopology/Cohomology/Bockstein.lean: {'math': 28, 'todo': 36, 'name': 2, 'forward': 10, 'lean': 16} tables=0 remaining=2 todo=36 long=0
+TauCeti/AlgebraicTopology/Cohomology/AddCircle.lean: {'todo': 225, 'math': 91, 'name': 17, 'forward': 44, 'module': 1, 'lean': 56} tables=0 remaining=59 todo=225 long=0
+TauCeti/AlgebraicTopology/Cohomology/Cap/AbsoluteRelative.lean: {'math': 52, 'todo': 32, 'name': 5, 'module': 1, 'forward': 10, 'lean': 10} tables=0 remaining=3 todo=32 long=0
+TauCeti/AlgebraicTopology/Cohomology/Cap/Associativity.lean: {'todo': 3, 'math': 6, 'lean': 6} tables=0 remaining=1 todo=3 long=0
+TauCeti/AlgebraicTopology/Cohomology/Cap/Basic.lean: {'math': 39, 'name': 9, 'todo': 34, 'forward': 20, 'lean': 38} tables=0 remaining=3 todo=34 long=0
+TauCeti/AlgebraicTopology/Cohomology/Cap/Euclidean.lean: {'math': 37, 'todo': 16, 'forward': 4, 'name': 5, 'lean': 10} tables=0 remaining=1 todo=16 long=0
+TauCeti/AlgebraicTopology/Cohomology/Cap/MayerVietoris/Basic.lean: {'forward': 1, 'math': 3} tables=0 remaining=0 todo=0 long=0
+TauCeti/AlgebraicTopology/Cohomology/Cap/CrossRel.lean: {'math': 59, 'todo': 36, 'forward': 8, 'name': 12, 'lean': 19} tables=0 remaining=3 todo=36 long=0
+TauCeti/AlgebraicTopology/Cohomology/Cap/MayerVietoris/Local.lean: {'math': 6, 'lean': 3} tables=0 remaining=0 todo=0 long=0
+TauCeti/AlgebraicTopology/Cohomology/Cap/Relative.lean: {'math': 63, 'todo': 24, 'name': 10, 'module': 1, 'forward': 10, 'lean': 32} tables=0 remaining=3 todo=24 long=0
+TauCeti/AlgebraicTopology/Cohomology/Cap/Kronecker.lean: {'math': 84, 'todo': 102, 'forward': 20, 'name': 11, 'module': 1, 'lean': 79} tables=0 remaining=2 todo=102 long=0
+TauCeti/AlgebraicTopology/Cohomology/Cap/RestrictScalars.lean: {'todo': 25, 'math': 36, 'name': 6, 'forward': 10, 'forward_lean': 4, 'lean': 30} tables=0 remaining=6 todo=25 long=0
+TauCeti/AlgebraicTopology/Cohomology/Cap/Unit.lean: {'math': 3, 'todo': 6, 'tactic': 1, 'forward': 3, 'lean': 5} tables=0 remaining=4 todo=6 long=0
+TauCeti/AlgebraicTopology/Cohomology/Cap/Support.lean: {'forward': 3, 'lean': 1, 'math': 1} tables=0 remaining=0 todo=0 long=0
+TauCeti/AlgebraicTopology/Cohomology/Cap/Values.lean: {'math': 11, 'todo': 6, 'name': 1, 'forward': 1, 'lean': 9} tables=0 remaining=2 todo=6 long=0
+TauCeti/AlgebraicTopology/Cohomology/Collar.lean: {'math': 17, 'name': 3, 'forward': 2, 'todo': 2, 'lean': 5} tables=0 remaining=0 todo=2 long=0
+TauCeti/AlgebraicTopology/Cohomology/CompactSupport/Bockstein.lean: {'name': 2, 'forward': 3, 'lean': 7, 'todo': 4, 'math': 6} tables=0 remaining=0 todo=4 long=0
+TauCeti/AlgebraicTopology/Cohomology/Cap/Pushforward.lean: {'math': 70, 'todo': 65, 'name': 35, 'forward': 34, 'lean': 47} tables=0 remaining=5 todo=65 long=0
+TauCeti/AlgebraicTopology/Cohomology/CompactSupport/Basic.lean: {'math': 78, 'todo': 13, 'forward': 17, 'lean': 16, 'name': 1} tables=0 remaining=5 todo=13 long=0
+TauCeti/AlgebraicTopology/Cohomology/CompactSupport/Duality/CodimensionOne.lean: {'name': 4} tables=0 remaining=0 todo=0 long=0
+TauCeti/AlgebraicTopology/Cohomology/CompactSupport/DirectedUnion.lean: {'math': 32, 'forward': 11, 'todo': 6, 'name': 2, 'lean': 7} tables=0 remaining=5 todo=6 long=0
+TauCeti/AlgebraicTopology/Cohomology/CompactSupport/Duality/CupPairing.lean: {'math': 30, 'name': 14, 'lean': 13, 'todo': 42, 'forward': 9} tables=0 remaining=1 todo=42 long=0
+TauCeti/AlgebraicTopology/Cohomology/CompactSupport/Duality/IntersectionForm.lean: {'math': 23, 'todo': 41, 'name': 7, 'forward': 18, 'lean': 12} tables=0 remaining=12 todo=41 long=0
+TauCeti/AlgebraicTopology/Cohomology/CompactSupport/Duality/LinkingForm.lean: {'math': 16, 'todo': 25, 'name': 4, 'forward': 9, 'lean': 2} tables=0 remaining=2 todo=25 long=0
+TauCeti/AlgebraicTopology/Cohomology/CompactSupport/Duality/Basic.lean: {'math': 98, 'todo': 56, 'name': 19, 'forward': 37, 'lean': 49, 'attr': 1} tables=0 remaining=20 todo=56 long=0
+TauCeti/AlgebraicTopology/Cohomology/CompactSupport/Duality/Coefficients.lean: {'math': 135, 'todo': 58, 'name': 9, 'forward': 16, 'module-unchecked': 1, 'lean': 39} tables=0 remaining=2 todo=58 long=0
+TauCeti/AlgebraicTopology/Cohomology/CompactSupport/Duality/Manifold.lean: {'math': 26, 'todo': 10, 'name': 9, 'forward': 8, 'lean': 16} tables=0 remaining=0 todo=10 long=0
+TauCeti/AlgebraicTopology/Cohomology/CompactSupport/Duality/Lefschetz.lean: {'math': 118, 'name': 11, 'todo': 37, 'forward': 15, 'lean': 17} tables=0 remaining=0 todo=37 long=0
+TauCeti/AlgebraicTopology/Cohomology/CompactSupport/Duality/MayerVietoris.lean: {'math': 62, 'name': 17, 'todo': 14, 'forward': 8, 'lean': 27} tables=0 remaining=1 todo=14 long=0
+TauCeti/AlgebraicTopology/Cohomology/CompactSupport/Duality/Support.lean: {'math': 40, 'todo': 30, 'forward': 7, 'name': 5, 'lean': 24} tables=0 remaining=1 todo=30 long=0
+TauCeti/AlgebraicTopology/Cohomology/CompactSupport/Euclidean/Duality.lean: {'math': 31, 'todo': 5, 'name': 9, 'forward': 4, 'lean': 5} tables=0 remaining=0 todo=5 long=0
+TauCeti/AlgebraicTopology/Cohomology/CompactSupport/Euclidean/Basic.lean: {'math': 48, 'todo': 20, 'name': 3, 'forward': 9, 'lean': 18} tables=0 remaining=0 todo=20 long=0
+TauCeti/AlgebraicTopology/Cohomology/CompactSupport/Manifold.lean: {'math': 22, 'forward': 1, 'name': 5, 'todo': 2, 'lean': 4} tables=0 remaining=0 todo=2 long=0
+TauCeti/AlgebraicTopology/Cohomology/CompactSupport/Extension.lean: {'math': 103, 'name': 9, 'forward': 24, 'todo': 11, 'lean': 30} tables=0 remaining=4 todo=11 long=0
+TauCeti/AlgebraicTopology/Cohomology/CompactSupport/Vanishing.lean: {'math': 49, 'todo': 8, 'name': 2, 'forward': 11, 'lean': 14} tables=0 remaining=5 todo=8 long=0
+TauCeti/AlgebraicTopology/Cohomology/Cross/Product.lean: {'math': 40, 'forward': 6, 'todo': 28, 'name': 4, 'lean': 25} tables=0 remaining=3 todo=28 long=0
+TauCeti/AlgebraicTopology/Cohomology/ConnectedMap.lean: {'math': 69, 'name': 11, 'todo': 18, 'forward': 19, 'lean': 49} tables=0 remaining=0 todo=18 long=0
+TauCeti/AlgebraicTopology/Cohomology/CompactSupport/MayerVietoris.lean: {'math': 133, 'todo': 20, 'name': 6, 'forward': 15, 'lean': 24} tables=0 remaining=1 todo=20 long=0
+TauCeti/AlgebraicTopology/Cohomology/Cross/Sum.lean: {'math': 44, 'todo': 33, 'forward': 10, 'name': 3, 'lean': 5} tables=0 remaining=0 todo=33 long=0
+TauCeti/AlgebraicTopology/Cohomology/Cup/Basic.lean: {'math': 62, 'name': 12, 'todo': 18, 'forward': 23, 'lean': 70} tables=0 remaining=5 todo=18 long=0
+TauCeti/AlgebraicTopology/Cohomology/Cup/Connecting.lean: {'math': 32, 'name': 3, 'todo': 11, 'forward': 2} tables=0 remaining=1 todo=11 long=0
+TauCeti/AlgebraicTopology/Cohomology/Cup/Bockstein.lean: {'math': 62, 'name': 2, 'todo': 21, 'forward': 4, 'lean': 12} tables=0 remaining=1 todo=21 long=0
+TauCeti/AlgebraicTopology/Cohomology/Cup/DegreeTwo.lean: {'lean': 5, 'todo': 7, 'math': 10, 'name': 2, 'forward': 5, 'forward_lean': 1} tables=0 remaining=0 todo=7 long=0
+TauCeti/AlgebraicTopology/Cohomology/Cup/Cover.lean: {'math': 38, 'todo': 3, 'forward': 8, 'name': 1, 'lean': 15} tables=0 remaining=0 todo=3 long=0
+TauCeti/AlgebraicTopology/Cohomology/Cup/Cover/Associated.lean: {'math': 18, 'todo': 22, 'name': 2, 'forward': 2, 'lean': 2} tables=0 remaining=9 todo=22 long=0
+TauCeti/AlgebraicTopology/Cohomology/Cup/Exterior.lean: {'math': 38, 'todo': 31, 'forward': 18, 'name': 6, 'lean': 13} tables=0 remaining=0 todo=31 long=0
+TauCeti/AlgebraicTopology/Cohomology/Cup/FourfoldPairing.lean: {'math': 20, 'todo': 39, 'forward': 8, 'name': 6, 'lean': 4} tables=0 remaining=0 todo=39 long=0
+TauCeti/AlgebraicTopology/Cohomology/Cup/Linking.lean: {'math': 36, 'todo': 38, 'name': 6, 'forward': 12, 'lean': 9} tables=0 remaining=2 todo=38 long=0
+TauCeti/AlgebraicTopology/Cohomology/Cup/Prod.lean: {'math': 28, 'todo': 22, 'forward': 2, 'name': 1, 'lean': 2} tables=0 remaining=0 todo=22 long=0
+TauCeti/AlgebraicTopology/Cohomology/Cup/ModTwo.lean: {'math': 77, 'todo': 40, 'name': 10, 'forward': 2, 'lean': 15} tables=0 remaining=7 todo=40 long=0
+TauCeti/AlgebraicTopology/Cohomology/Cup/Pairing.lean: {'math': 30, 'forward': 10, 'todo': 31, 'name': 11, 'lean': 7, 'module-unchecked': 1} tables=0 remaining=7 todo=31 long=0
+TauCeti/AlgebraicTopology/Cohomology/Cup/Pullback.lean: {'math': 54, 'todo': 37, 'forward': 20, 'name': 6, 'lean': 29} tables=0 remaining=0 todo=37 long=0
+TauCeti/AlgebraicTopology/Cohomology/Cup/SquareModTwo.lean: {'math': 44, 'todo': 29, 'forward': 2, 'lean': 5} tables=0 remaining=6 todo=29 long=0
+TauCeti/AlgebraicTopology/Cohomology/Cup/Values.lean: {'math': 8, 'todo': 8, 'name': 1, 'forward': 1, 'lean': 11} tables=0 remaining=4 todo=8 long=0
+TauCeti/AlgebraicTopology/Cohomology/DirectedUnion.lean: {'math': 4, 'lean': 2} tables=0 remaining=0 todo=0 long=0
+TauCeti/AlgebraicTopology/Cohomology/Cup/Ring.lean: {'math': 110, 'todo': 65, 'name': 16, 'forward': 38, 'lean': 40, 'tactic': 1} tables=0 remaining=7 todo=65 long=0
+TauCeti/AlgebraicTopology/Cohomology/DegreeZero.lean: {'math': 45, 'todo': 36, 'forward': 21, 'forward_lean': 1, 'lean': 33, 'name': 5} tables=0 remaining=2 todo=36 long=0
+TauCeti/AlgebraicTopology/Cohomology/Disk.lean: {'math': 16, 'name': 6, 'todo': 12, 'forward': 4, 'module': 1, 'lean': 6} tables=0 remaining=0 todo=12 long=0
+TauCeti/AlgebraicTopology/Cohomology/Cup/Relative.lean: {'module': 1, 'math': 164, 'todo': 44, 'module-unchecked': 1, 'name': 17, 'forward': 35, 'lean': 92} tables=0 remaining=0 todo=44 long=0
+TauCeti/AlgebraicTopology/Cohomology/Excision.lean: {'math': 73, 'todo': 1, 'forward': 7, 'module': 1, 'name': 10, 'lean': 31} tables=0 remaining=0 todo=1 long=0
+TauCeti/AlgebraicTopology/Cohomology/FactorPullback.lean: {'math': 95, 'todo': 35, 'name': 9, 'forward': 10, 'lean': 25} tables=0 remaining=2 todo=35 long=0
+TauCeti/AlgebraicTopology/Cohomology/Fibration/ArbitraryBase/SecondPage.lean: {'math': 44, 'name': 11, 'todo': 25, 'forward': 6, 'lean': 23} tables=0 remaining=12 todo=25 long=0
+TauCeti/AlgebraicTopology/Cohomology/Fibration/BaseRow.lean: {'math': 69, 'todo': 27, 'forward': 12, 'name': 7, 'module-unchecked': 1, 'lean': 24} tables=0 remaining=0 todo=27 long=0
+TauCeti/AlgebraicTopology/Cohomology/Fibration/CellFiber.lean: {'math': 63, 'todo': 23, 'forward': 14, 'name': 11, 'lean': 26} tables=0 remaining=3 todo=23 long=0
+TauCeti/AlgebraicTopology/Cohomology/Fibration/ArbitraryBase.lean: {'math': 93, 'todo': 62, 'name': 22, 'forward': 19, 'lean': 69} tables=0 remaining=38 todo=62 long=0
+TauCeti/AlgebraicTopology/Cohomology/Fibration/EvenCells.lean: {'math': 33, 'todo': 12, 'name': 6, 'forward': 11, 'lean': 13} tables=0 remaining=1 todo=12 long=0
+TauCeti/AlgebraicTopology/Cohomology/Fibration/Disk.lean: {'math': 69, 'todo': 19, 'forward': 12, 'name': 17, 'lean': 15} tables=0 remaining=0 todo=19 long=0
+TauCeti/AlgebraicTopology/Cohomology/Fibration/Excision.lean: {'math': 49, 'name': 5, 'forward': 6, 'lean': 13, 'todo': 1} tables=0 remaining=0 todo=1 long=0
+TauCeti/AlgebraicTopology/Cohomology/Fibration/FiberComponents.lean: {'math': 62, 'todo': 18, 'name': 8, 'forward': 9, 'module-unchecked': 1, 'lean': 30} tables=0 remaining=2 todo=18 long=0
+TauCeti/AlgebraicTopology/Cohomology/Fibration/PathComponent.lean: {'math': 34, 'name': 7, 'forward': 4, 'todo': 2, 'lean': 29} tables=0 remaining=0 todo=2 long=0
+TauCeti/AlgebraicTopology/Cohomology/Fibration/Hopf.lean: {'math': 57, 'name': 12, 'forward': 11, 'module': 1, 'todo': 20, 'lean': 8} tables=0 remaining=1 todo=20 long=0
+TauCeti/AlgebraicTopology/Cohomology/Fibration/Naturality.lean: {'math': 66, 'forward': 16, 'name': 10, 'todo': 14, 'lean': 57} tables=0 remaining=2 todo=14 long=0
+TauCeti/AlgebraicTopology/Cohomology/Fibration/SerreLocalSystem.lean: {'math': 71, 'name': 7, 'todo': 19, 'forward': 25, 'lean': 104} tables=0 remaining=6 todo=19 long=0
+TauCeti/AlgebraicTopology/Cohomology/Fibration/Sphere.lean: {'math': 112, 'forward_lean': 1, 'name': 5, 'forward': 10, 'todo': 32, 'lean': 20} tables=0 remaining=0 todo=32 long=0
+TauCeti/AlgebraicTopology/Cohomology/Fibration/ZeroColumn/LocalCoefficients.lean: {'math': 68, 'todo': 24, 'name': 10, 'forward': 10, 'lean': 29} tables=0 remaining=1 todo=24 long=0
+TauCeti/AlgebraicTopology/Cohomology/Fibration/ZeroColumn/Basic.lean: {'math': 121, 'todo': 36, 'name': 15, 'forward': 12, 'module-unchecked': 1, 'lean': 8} tables=0 remaining=4 todo=36 long=0
+TauCeti/AlgebraicTopology/Cohomology/FundamentalClass/UniversalCoefficient.lean: {'math': 20, 'name': 4, 'todo': 16, 'forward': 4, 'lean': 5} tables=0 remaining=0 todo=16 long=0
+TauCeti/AlgebraicTopology/Cohomology/GradedCommutativity.lean: {'todo': 18, 'math': 29, 'forward': 7, 'name': 2, 'lean': 25} tables=0 remaining=1 todo=18 long=0
+TauCeti/AlgebraicTopology/Cohomology/FundamentalClass.lean: {'math': 70, 'todo': 56, 'name': 13, 'forward': 13, 'lean': 32} tables=0 remaining=18 todo=56 long=0
+TauCeti/AlgebraicTopology/Cohomology/HomotopyInvariance.lean: {'math': 12, 'name': 8, 'module': 2, 'forward': 12, 'lean': 24, 'todo': 3} tables=0 remaining=3 todo=3 long=0
+TauCeti/AlgebraicTopology/Cohomology/IntegralComparison.lean: {'math': 5, 'todo': 2, 'name': 1, 'lean': 4} tables=0 remaining=0 todo=2 long=0
+TauCeti/AlgebraicTopology/Cohomology/GroupCohomology.lean: {'math': 66, 'name': 13, 'todo': 26, 'forward': 15, 'lean': 47} tables=0 remaining=8 todo=26 long=0
+TauCeti/AlgebraicTopology/Cohomology/FilteredSpace.lean: {'todo': 38, 'math': 176, 'forward': 33, 'name': 24, 'module-unchecked': 1, 'module': 1, 'lean': 138} tables=0 remaining=31 todo=38 long=0
+TauCeti/AlgebraicTopology/Cohomology/InsertionForm.lean: {'math': 48, 'todo': 46, 'name': 8, 'forward': 16, 'lean': 11} tables=0 remaining=8 todo=46 long=0
+TauCeti/AlgebraicTopology/Cohomology/IntegralCup/ULift.lean: {'lean': 23, 'todo': 5, 'name': 18, 'math': 10, 'forward': 11} tables=0 remaining=0 todo=5 long=0
+TauCeti/AlgebraicTopology/Cohomology/IntegralCup.lean: {'todo': 44, 'math': 45, 'lean': 27, 'name': 15, 'forward': 29} tables=0 remaining=0 todo=44 long=0
+TauCeti/AlgebraicTopology/Cohomology/Kronecker.lean: {'math': 51, 'name': 9, 'todo': 35, 'forward': 23, 'lean': 26} tables=0 remaining=4 todo=35 long=0
+TauCeti/AlgebraicTopology/Cohomology/Kronecker/ModTwo.lean: {'math': 21, 'todo': 20, 'forward': 8, 'name': 4, 'module': 1, 'forward_lean': 1, 'lean': 6} tables=0 remaining=0 todo=20 long=0
+TauCeti/AlgebraicTopology/Cohomology/Kunneth.lean: {'math': 32, 'todo': 40, 'name': 13, 'forward': 8, 'module-unchecked': 1, 'lean': 8} tables=0 remaining=0 todo=40 long=0
+TauCeti/AlgebraicTopology/Cohomology/LerayHirsch/Associated.lean: {'math': 24, 'todo': 20, 'name': 2, 'forward': 6, 'lean': 13} tables=0 remaining=5 todo=20 long=0
+TauCeti/AlgebraicTopology/Cohomology/LerayHirsch/Defs.lean: {'math': 31, 'todo': 14, 'forward': 9, 'lean': 33, 'name': 1} tables=0 remaining=1 todo=14 long=0
+TauCeti/AlgebraicTopology/Cohomology/LerayHirsch/ComplexProjective.lean: {'todo': 42, 'math': 35, 'forward': 8, 'name': 12, 'lean': 5} tables=0 remaining=2 todo=42 long=0
+TauCeti/AlgebraicTopology/Cohomology/LerayHirsch/FiniteCover.lean: {'math': 40, 'todo': 23, 'name': 4, 'forward': 8, 'lean': 16} tables=0 remaining=7 todo=23 long=0
+TauCeti/AlgebraicTopology/Cohomology/LerayHirsch/FiberwiseBasis.lean: {'math': 57, 'todo': 26, 'name': 9, 'forward': 1, 'lean': 14} tables=0 remaining=4 todo=26 long=0
+TauCeti/AlgebraicTopology/Cohomology/LerayHirsch/MayerVietoris.lean: {'math': 49, 'todo': 14, 'name': 7, 'forward': 4, 'module-unchecked': 2, 'lean': 23} tables=0 remaining=3 todo=14 long=0
+TauCeti/AlgebraicTopology/Cohomology/LerayHirsch/Product.lean: {'math': 45, 'todo': 23, 'name': 10, 'forward': 3, 'lean': 4} tables=0 remaining=3 todo=23 long=0
+TauCeti/AlgebraicTopology/Cohomology/LerayHirsch/Restriction.lean: {'math': 28, 'todo': 4, 'name': 1, 'forward': 15, 'lean': 30} tables=0 remaining=0 todo=4 long=0
+TauCeti/AlgebraicTopology/Cohomology/LerayHirsch/RealProjective.lean: {'todo': 41, 'math': 29, 'forward': 8, 'name': 8, 'lean': 5} tables=0 remaining=1 todo=41 long=0

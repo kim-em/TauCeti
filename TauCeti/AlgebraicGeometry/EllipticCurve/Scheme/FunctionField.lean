@@ -13,55 +13,77 @@ public import TauCeti.AlgebraicGeometry.Scheme.BaseAlgebra
 public import TauCeti.FieldTheory.FunctionField.Basic
 import TauCeti.AlgebraicGeometry.EllipticCurve.Affine.FunctionField.Finrank
 import TauCeti.AlgebraicGeometry.EllipticCurve.Projective.Chart.Affine
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The function field of the projective Weierstrass model
 
-For a Weierstrass curve `W` over an integral domain `R`, the projective Weierstrass model
-`W.projModel` is an integral scheme. This file identifies its function field with the function
-field `W.toAffine.FunctionField` of the affine Weierstrass equation, the fraction field of the
-affine coordinate ring `R[x, y] ⧸ (W(x, y))`. No ellipticity hypothesis is needed.
+For a Weierstrass curve $`W` over an integral domain $`R`, the projective Weierstrass model
+{name}`WeierstrassCurve.projModel` $`W` is an integral scheme. This file identifies its function
+field with the function field
+{name (full := WeierstrassCurve.Affine.FunctionField)}`Affine.FunctionField` of the affine
+Weierstrass equation of $`W`, the fraction field of the affine coordinate ring
+$`R[x, y] / (W(x, y))`. No ellipticity hypothesis is needed.
 
 ## Main definitions
 
-* `WeierstrassCurve.projModelFunctionFieldEquiv`: the isomorphism
-  `W.projModel.functionField ≃+* W.toAffine.FunctionField`.
-* `WeierstrassCurve.projModelFunctionFieldAlgebra`: the transported `R`-algebra structure on
-  `W.projModel.functionField`.
-* `WeierstrassCurve.projModelFunctionFieldAlgEquiv`: the comparison as an `R`-algebra equivalence.
-* `WeierstrassCurve.projModelFunctionFieldBaseAlgEquiv`: the comparison as an `R`-algebra
-  equivalence for the algebra structure `Scheme.functionFieldBaseAlgebra` defined by the structure
-  morphism `projModel W ⟶ Spec R`.
+* {forward}`WeierstrassCurve.projModelFunctionFieldEquiv`: the ring isomorphism
+  ($`\simeq_{+*}`) from {name}`AlgebraicGeometry.Scheme.functionField` of
+  {name}`WeierstrassCurve.projModel` $`W` to
+  {name (full := WeierstrassCurve.Affine.FunctionField)}`Affine.FunctionField` of the affine
+  model of $`W`.
+* {forward}`WeierstrassCurve.projModelFunctionFieldAlgebra`: the transported $`R`-algebra structure
+  on {name}`AlgebraicGeometry.Scheme.functionField` of {name}`WeierstrassCurve.projModel` $`W`.
+* {forward}`WeierstrassCurve.projModelFunctionFieldAlgEquiv`: the comparison as an $`R`-algebra
+  equivalence.
+* {forward}`WeierstrassCurve.projModelFunctionFieldBaseAlgEquiv`: the comparison as an $`R`-algebra
+  equivalence for the algebra structure
+  {name (full := AlgebraicGeometry.Scheme.functionFieldBaseAlgebra)}`Scheme.functionFieldBaseAlgebra`
+  defined by the structure morphism
+  $`\operatorname{projModel}(W) \longrightarrow \operatorname{Spec} R`.
 
 ## Main results
 
-* `WeierstrassCurve.nonempty_basicOpen_coord_two`: over a nontrivial ring, the standard affine
-  chart `D₊(Z)` of the projective model is nonempty.
-* `WeierstrassCurve.projModelFunctionFieldEquiv_germToFunctionField_awayToSection_mk`: the
-  isomorphism sends the rational function `p(X, Y, Z) / Zⁿ` on the chart `D₊(Z)` to `p(x, y, 1)`.
-* `WeierstrassCurve.projModelFunctionFieldEquiv_baseRingToFunctionField`: the isomorphism respects
-  the constants pulled back along the structure morphism `projModel W ⟶ Spec R`.
-* `WeierstrassCurve.SpecMap_projModelFunctionFieldEquiv_fromSpecStalk`: through the isomorphism,
-  the generic point `Spec K(E) ⟶ E` of the projective model is the point with homogeneous
-  coordinates `[x : y : 1]`, where `x` and `y` are the affine coordinates in
-  `W.toAffine.FunctionField`.
+* {forward}`WeierstrassCurve.nonempty_basicOpen_coord_two`: over a nontrivial ring, the standard
+  affine chart $`D_+(Z)` of the projective model is nonempty.
+* {forward}`WeierstrassCurve.projModelFunctionFieldEquiv_germToFunctionField_awayToSection_mk`: the
+  isomorphism sends the rational function $`p(X, Y, Z) / Z^n` on the chart $`D_+(Z)` to
+  $`p(x, y, 1)`.
+* {forward}`WeierstrassCurve.projModelFunctionFieldEquiv_baseRingToFunctionField`: the isomorphism
+  respects the constants pulled back along the structure morphism
+  $`\operatorname{projModel}(W) \longrightarrow \operatorname{Spec} R`.
+* {forward}`WeierstrassCurve.SpecMap_projModelFunctionFieldEquiv_fromSpecStalk`: through the
+  isomorphism, the generic point $`\operatorname{Spec} K(E) \longrightarrow E` of the projective
+  model is the point with homogeneous coordinates $`[x : y : 1]`, where $`x` and $`y` are the affine
+  coordinates in {name}`WeierstrassCurve.Affine.FunctionField` of {name}`WeierstrassCurve.toAffine`
+  $`W`.
 
-* `WeierstrassCurve.isFunctionField_functionField_projModel`: over a field `K`, the function field
-  `K(E)` of the projective model is an algebraic function field of one variable over `K`.
+* {forward}`WeierstrassCurve.isFunctionField_functionField_projModel`: over a field $`K`, the
+  function field $`K(E)` of the projective model is an algebraic function field of one variable over
+  $`K`.
 
 ## References
 
-* [J. H. Silverman, *The Arithmetic of Elliptic Curves*][silverman2009], I.1 and I.2.
+* {cite "silverman2009"}[J. H. Silverman, _The Arithmetic of Elliptic Curves_], I.1 and I.2.
 
 ## Provenance
 
-Adapted from AINTLIB (`github.com/CBirkbeck/AINTLIB`, Apache-2.0) at commit
-`c3415f32a313e19ace43e05479aeaa0d56ca287a`, file
-`projects/ModularCurves/ModularCurves/EllipticCurve/MulByHomDegree.lean`, declaration
-`ModularCurves.EllipticCurve.projModelFunctionFieldEquiv`, which treats elliptic curves over a
-field and takes its `Z`-chart identification `coordRingToZSection` from `ModelVariableChange.lean`
-in the same directory; here the base is any integral domain, no ellipticity is assumed, and the
-chart identification is built on `WeierstrassCurve.Projective.awayEquivChartRing`.
+Adapted from AINTLIB ([github.com/CBirkbeck/AINTLIB][AINTLIB], Apache-2.0) at commit
+[c3415f32a313e19ace43e05479aeaa0d56ca287a][AINTLIB-c3415f3], file
+[projects/ModularCurves/ModularCurves/EllipticCurve/MulByHomDegree.lean][MulByHomDegree],
+declaration ModularCurves.EllipticCurve.projModelFunctionFieldEquiv (the source's version of
+{forward}`WeierstrassCurve.projModelFunctionFieldEquiv`), which treats elliptic curves over a field
+and takes its $`Z`-chart identification (an auxiliary map of the source) from
+[ModelVariableChange.lean][ModelVariableChange] in the same directory; here the base is any integral
+domain, no ellipticity is assumed, and the chart identification is built on
+{name}`WeierstrassCurve.Projective.awayEquivChartRing`.
+
+[AINTLIB]: https://github.com/CBirkbeck/AINTLIB
+[AINTLIB-c3415f3]: https://github.com/CBirkbeck/AINTLIB/tree/c3415f32a313e19ace43e05479aeaa0d56ca287a
+[MulByHomDegree]: https://github.com/CBirkbeck/AINTLIB/blob/c3415f32a313e19ace43e05479aeaa0d56ca287a/projects/ModularCurves/ModularCurves/EllipticCurve/MulByHomDegree.lean
+[ModelVariableChange]: https://github.com/CBirkbeck/AINTLIB/blob/c3415f32a313e19ace43e05479aeaa0d56ca287a/projects/ModularCurves/ModularCurves/EllipticCurve/ModelVariableChange.lean
 -/
 
 public section
@@ -95,7 +117,7 @@ private theorem chartSectionsEquivCoordinateRing_awayToSection
   congrArg W.awayEquivCoordinateRing ((Proj.basicOpenIsoAway _ _
     (W.toProjective.coord_mem_grading 2) one_pos).commRingCatIsoToRingEquiv.symm_apply_apply z)
 
-/-- Over a nontrivial ring, the standard affine chart `D₊(Z)` of the projective Weierstrass model
+/-- Over a nontrivial ring, the standard affine chart $`D_+(Z)` of the projective Weierstrass model
 is nonempty. -/
 instance nonempty_basicOpen_coord_two [Nontrivial R] :
     Nonempty (Proj.basicOpen W.toProjective.grading (W.toProjective.coord 2)) :=
@@ -112,9 +134,10 @@ private instance [IsDomain R] :
     Proj.isAffineOpen_basicOpen _ _ (W.toProjective.coord_mem_grading 2) one_pos
 
 /-- Over an integral domain, the isomorphism between the function field of the projective
-Weierstrass model and the function field `W.toAffine.FunctionField` of the affine Weierstrass
-equation. On the chart `D₊(Z)` it sends `p(X, Y, Z) / Zⁿ` to `p(x, y, 1)`, where `x` and `y` are
-the affine coordinates (`projModelFunctionFieldEquiv_germToFunctionField_awayToSection_mk`). -/
+Weierstrass model and the function field {lean}`W.toAffine.FunctionField` of the affine Weierstrass
+equation. On the chart $`D_+(Z)` it sends $`p(X, Y, Z) / Z^n` to $`p(x, y, 1)`, where $`x` and $`y`
+are the affine coordinates
+({forward}`projModelFunctionFieldEquiv_germToFunctionField_awayToSection_mk`). -/
 noncomputable def projModelFunctionFieldEquiv [IsDomain R] :
     W.projModel.functionField ≃+* W.toAffine.FunctionField :=
   -- the sections over the affine chart `D₊(Z)` form the degree-zero part `A_(Z)`, which is the
@@ -132,7 +155,7 @@ noncomputable instance projModelFunctionFieldAlgebra [IsDomain R] :
   exact f.toAlgebra
 
 /-- The function-field comparison between the projective model and the affine equation, as an
-equivalence of `R`-algebras. -/
+equivalence of {lean}`R`-algebras. -/
 noncomputable def projModelFunctionFieldAlgEquiv [IsDomain R] :
     W.projModel.functionField ≃ₐ[R] W.toAffine.FunctionField :=
   AlgEquiv.ofCommutes (e := W.projModelFunctionFieldEquiv) (by
@@ -150,10 +173,10 @@ theorem projModelFunctionFieldAlgEquiv_toRingEquiv [IsDomain R] :
     W.projModelFunctionFieldAlgEquiv.toRingEquiv = W.projModelFunctionFieldEquiv :=
   (rfl)
 
-/-- On the standard affine chart `D₊(Z)`, `projModelFunctionFieldEquiv` sends the rational
-function `p(X, Y, Z) / Zⁿ`, for `p` whose class in the homogeneous coordinate ring has degree `n`,
-to `p(x, y, 1)`, where `x` and `y` are the classes of the affine coordinates in
-`W.toAffine.CoordinateRing`. -/
+/-- On the standard affine chart $`D_+(Z)`, {name}`projModelFunctionFieldEquiv` sends the rational
+function $`p(X, Y, Z) / Z^n`, for {lean}`p` whose class in the homogeneous coordinate ring has
+degree {lean}`n`, to $`p(x, y, 1)`, where $`x` and $`y` are the classes of the affine coordinates in
+{lean}`W.toAffine.CoordinateRing`. -/
 @[simp]
 theorem projModelFunctionFieldEquiv_germToFunctionField_awayToSection_mk [IsDomain R] {n : ℕ}
     {p : MvPolynomial (Fin 3) R} (hp : Ideal.Quotient.mk _ p ∈ W.toProjective.grading (n • 1)) :
@@ -188,11 +211,13 @@ private theorem fromSpec_basicOpen_coord_two
     ← Proj.basicOpenIsoSpec_hom _ _ (W.toProjective.coord_mem_grading 2) one_pos, Iso.hom_inv_id,
     Category.id_comp]
 
-/-- **The generic point of the projective Weierstrass model.** Over an integral domain `R`, the
-canonical morphism `Spec K(E) ⟶ E` from the spectrum of the function field of `E = projModel W`,
-read through `projModelFunctionFieldEquiv` as a morphism out of `Spec` of the function field of
-the affine equation, is the point with homogeneous coordinates `[x : y : 1]`, where `x` and `y` are
-the affine coordinates `genericX` and `genericY`. -/
+/-- *The generic point of the projective Weierstrass model.* Over an integral domain {lean}`R`, the
+canonical morphism $`\operatorname{Spec} K(E) \longrightarrow E` from the spectrum of the function
+field of $`E = \operatorname{projModel}(W)`, read through {name}`projModelFunctionFieldEquiv` as a
+morphism out of {name}`Spec` of the function field of the affine equation, is the point with
+homogeneous coordinates $`[x : y : 1]`, where $`x` and $`y` are the affine coordinates
+{name (full := WeierstrassCurve.Affine.genericX)}`genericX` and
+{name (full := WeierstrassCurve.Affine.genericY)}`genericY`. -/
 theorem SpecMap_projModelFunctionFieldEquiv_fromSpecStalk [IsDomain R] :
     Spec.map (CommRingCat.ofHom (W.projModelFunctionFieldEquiv : W.projModel.functionField →+*
         W.toAffine.FunctionField)) ≫ W.projModel.fromSpecStalk (genericPoint W.projModel) =
@@ -233,11 +258,13 @@ theorem SpecMap_projModelFunctionFieldEquiv_fromSpecStalk [IsDomain R] :
     ext k
     fin_cases k <;> simp [Affine.genericX_def, Affine.genericY_def, Affine.CoordinateRing.mk]
 
-/-- **The function-field comparison respects constants.** The rational function on the projective
-model pulled back from `r : R` along the structure morphism `projModel W ⟶ Spec R` goes to `r` in
-the function field of the affine equation. Thus `projModelFunctionFieldEquiv` is also compatible
-with the `R`-algebra structure `Scheme.functionFieldBaseAlgebra` defined by the structure morphism,
-not only with the transported structure `projModelFunctionFieldAlgebra`. -/
+/-- *The function-field comparison respects constants.* The rational function on the projective
+model pulled back from $`r : R` along the structure morphism
+$`\operatorname{projModel}(W) \longrightarrow \operatorname{Spec} R` goes to {lean}`r` in the
+function field of the affine equation. Thus {name}`projModelFunctionFieldEquiv` is also compatible
+with the {lean}`R`-algebra structure {name}`Scheme.functionFieldBaseAlgebra` defined by the
+structure morphism, not only with the transported structure {name}`projModelFunctionFieldAlgebra`.
+-/
 theorem projModelFunctionFieldEquiv_baseRingToFunctionField [IsDomain R] (r : R) :
     W.projModelFunctionFieldEquiv (Scheme.baseRingToFunctionField R W.projModel r) =
       algebraMap R W.toAffine.FunctionField r := by
@@ -257,26 +284,26 @@ section BaseAlgebra
 -- `Scheme.functionFieldBaseAlgebra` defined by the structure morphism, not the transported one.
 attribute [local instance high] Scheme.functionFieldBaseAlgebra
 
-/-- The identification of function fields `projModelFunctionFieldEquiv`, as an equivalence of
-`R`-algebras for the algebra structure `Scheme.functionFieldBaseAlgebra` defined by the structure
-morphism. This is the structure for which pullbacks of rational functions along morphisms over
-`Spec R` are `R`-algebra maps; `projModelFunctionFieldAlgEquiv` uses the transported structure
-`projModelFunctionFieldAlgebra` instead. -/
+/-- The identification of function fields {name}`projModelFunctionFieldEquiv`, as an equivalence of
+{lean}`R`-algebras for the algebra structure {name}`Scheme.functionFieldBaseAlgebra` defined by the
+structure morphism. This is the structure for which pullbacks of rational functions along morphisms
+over $`\operatorname{Spec} R` are {lean}`R`-algebra maps; {name}`projModelFunctionFieldAlgEquiv`
+uses the transported structure {name}`projModelFunctionFieldAlgebra` instead. -/
 noncomputable def projModelFunctionFieldBaseAlgEquiv [IsDomain R] :
     W.projModel.functionField ≃ₐ[R] W.toAffine.FunctionField :=
   AlgEquiv.ofCommutes (e := W.projModelFunctionFieldEquiv) fun r ↦ by
     rw [Scheme.algebraMap_functionField_eq_baseRingToFunctionField,
       projModelFunctionFieldEquiv_baseRingToFunctionField]
 
-/-- The underlying function of `projModelFunctionFieldBaseAlgEquiv` is
-`projModelFunctionFieldEquiv`. -/
+/-- The underlying function of {name}`projModelFunctionFieldBaseAlgEquiv` is
+{name}`projModelFunctionFieldEquiv`. -/
 @[simp]
 theorem projModelFunctionFieldBaseAlgEquiv_apply [IsDomain R] (z : W.projModel.functionField) :
     W.projModelFunctionFieldBaseAlgEquiv z = W.projModelFunctionFieldEquiv z :=
   (rfl)
 
-/-- The inverse of `projModelFunctionFieldBaseAlgEquiv` is the inverse of
-`projModelFunctionFieldEquiv`. -/
+/-- The inverse of {name}`projModelFunctionFieldBaseAlgEquiv` is the inverse of
+{name}`projModelFunctionFieldEquiv`. -/
 @[simp]
 theorem projModelFunctionFieldBaseAlgEquiv_symm_apply [IsDomain R]
     (z : W.toAffine.FunctionField) :

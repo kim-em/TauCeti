@@ -7,32 +7,41 @@ module
 
 public import TauCeti.AlgebraicGeometry.EllipticCurve.MordellWeil.XSubT
 public import TauCeti.AlgebraicGeometry.EllipticCurve.NormalForms
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# The `2`-torsion of the group of points of a Weierstrass curve
+# The $`2`-torsion of the group of points of a Weierstrass curve
 
-Let `W : y² = f(x) = x³ + a₂x² + a₄x + a₆` be an elliptic curve in characteristic `≠ 2` normal
-form over a field `K`. In that normal form negation is `-(x, y) = (x, -y)`, so a point is its own
-negative exactly when `y = 0`, and the `2`-torsion of `W(K)` is the origin together with the
-points `(x, 0)` at the roots of `f`.
+Let $`W : y^2 = f(x) = x^3 + a_2x^2 + a_4x + a_6` be an elliptic curve in characteristic $`\ne 2`
+normal form over a field $`K`. In that normal form negation is $`-(x, y) = (x, -y)`, so a point is
+its own negative exactly when $`y = 0`, and the $`2`-torsion of $`W(K)` is the origin together with
+the points $`(x, 0)` at the roots of $`f`.
 
-The counting statement `card_ker_nsmul_two` is what turns a root count into a torsion count. It
-is one side of the archimedean local-image formula of explicit `2`-descent, which reads
-`#(im μ_v) = #E(ℝ)[2] / 2` at a real place.
+The counting statement
+{forward (full := WeierstrassCurve.Affine.card_ker_nsmul_two)}`card_ker_nsmul_two` is what turns a
+root count into a torsion count. It is one side of the archimedean local-image formula of explicit
+$`2`-descent, which reads $`\#(\operatorname{im} \mu_v) = \#E(\mathbb{R})[2] / 2` at a real place.
 
 ## Main statements
 
-* `WeierstrassCurve.Affine.card_ker_nsmul_two`: `#W(K)[2]` is the number of roots of `f` in `K`,
-  plus one for the origin.
+* {forward}`WeierstrassCurve.Affine.card_ker_nsmul_two`: $`\#W(K)[2]` is the number of roots of $`f`
+  in $`K`, plus one for the origin.
 
 ## Provenance
 
-Adapted, with the author's proofs, from Michael Stoll's `EllipticCurves` project
-(`github.com/MichaelStollBayreuth/EllipticCurves`, Apache-2.0, at `66889eada51a`),
-`EllipticCurves/WeakMordellWeil.lean` lines 806-868 — the `2`-torsion section, which sits after
-the range that `TauCeti/AlgebraicGeometry/EllipticCurve/MordellWeil/XSubT.lean` ported.
+Adapted, with the author's proofs, from Michael Stoll's EllipticCurves project
+([github.com/MichaelStollBayreuth/EllipticCurves][EllipticCurves], Apache-2.0, at
+[66889eada51a][EllipticCurves-66889ea]), [EllipticCurves/WeakMordellWeil.lean][WeakMordellWeil]
+lines 806-868 — the $`2`-torsion section, which sits after the range that
+{module}`TauCeti.AlgebraicGeometry.EllipticCurve.MordellWeil.XSubT` ported.
 
-The archimedean local-image count of explicit `2`-descent needs this torsion count.
+The archimedean local-image count of explicit $`2`-descent needs this torsion count.
+
+[EllipticCurves]: https://github.com/MichaelStollBayreuth/EllipticCurves
+[EllipticCurves-66889ea]: https://github.com/MichaelStollBayreuth/EllipticCurves/tree/66889eada51a74c2f5dfb7fb5909b0b5a0a2d96e
+[WeakMordellWeil]: https://github.com/MichaelStollBayreuth/EllipticCurves/blob/66889eada51a74c2f5dfb7fb5909b0b5a0a2d96e/EllipticCurves/WeakMordellWeil.lean
 -/
 
 public section
@@ -45,11 +54,11 @@ namespace Affine
 
 variable {K : Type*} [Field K] (W : Affine K) [W.IsCharNeTwoNF] [W.IsElliptic] [DecidableEq K]
 
-/-- **The `2`-torsion of `W(K)` has one more element than `f` has roots in `K`.**
+/-- *The $`2`-torsion of $`W(K)` has one more element than {name}`f` has roots in {lean}`K`.*
 
-The underlying reason is that the `2`-torsion is the origin together with the points `(x, 0)` at
-the roots of `f`; that set equality is established inside the proof, but only the cardinality is
-exported, because that is all the archimedean local-image count consumes. A caller needing the
+The underlying reason is that the $`2`-torsion is the origin together with the points $`(x, 0)` at
+the roots of {name}`f`; that set equality is established inside the proof, but only the cardinality
+is exported, because that is all the archimedean local-image count consumes. A caller needing the
 identification itself should ask for it as its own theorem. -/
 theorem card_ker_nsmul_two : Nat.card (nsmulAddMonoidHom (α := W.Point) 2).ker =
     Nat.card {x : K // W.f.eval x = 0} + 1 := by

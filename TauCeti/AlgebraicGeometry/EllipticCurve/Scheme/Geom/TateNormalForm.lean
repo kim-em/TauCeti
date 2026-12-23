@@ -10,92 +10,107 @@ public import TauCeti.AlgebraicGeometry.EllipticCurve.Scheme.TateNormalForm
 public import TauCeti.AlgebraicGeometry.EllipticCurve.Scheme.Geom.BaseChange.Points
 public import TauCeti.AlgebraicGeometry.EllipticCurve.Scheme.Geom.NaiveLevel
 import TauCeti.AlgebraicGeometry.EllipticCurve.Scheme.BaseChange
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The universal Tate normal form over a scheme
 
-Let `E` be an elliptic curve over a scheme `S` and let `P` be a section of `E` such that none of
-`P`, `2P` and `3P` meets the zero section over any point of `S`. Then `(E, P)` is the pullback of
-the universal Tate normal form
+Let $`E` be an elliptic curve over a scheme $`S` and let $`P` be a section of $`E` such that none of
+$`P`, $`2P` and $`3P` meets the zero section over any point of $`S`. Then $`(E, P)` is the pullback
+of the universal Tate normal form
 
-`Y² + AXY + BY = X³ + BX²`
+$`Y^2 + AXY + BY = X^3 + BX^2`
 
-over `Spec ℤ[A, B][Δ⁻¹]`, with its point `(0, 0)`, along exactly one morphism
-`S ⟶ Spec ℤ[A, B][Δ⁻¹]`, and by exactly one cartesian morphism from `E` carrying the zero section
-to the zero section and `P` to `(0, 0)` (`EllipticCurveGeom.existsUnique_tateNormalForm`).
-Conversely, a point which is such a pullback of `(0, 0)` satisfies the three conditions: it is a
-Tate point (`EllipticCurveGeom.exists_tateNormalForm_iff`). So `Spec ℤ[A, B][Δ⁻¹]` is a fine moduli
-scheme for elliptic curves with a section `P` such that `P`, `2P` and `3P` are nowhere the zero
-section, with universal family the projective model of the universal Tate normal form. No hypothesis
-on `S` is needed; in particular `S` may be nonreduced or non-affine. By the uniqueness of the
-classifying morphism, an automorphism of `E` over `S` fixing the zero section and `P` is the
-identity (`EllipticCurveGeom.eq_id_of_isPullback_of_comp_eq`).
+over $`\operatorname{Spec} \mathbb{Z}[A, B][\Delta^{-1}]`, with its point $`(0, 0)`, along exactly
+one morphism $`S \longrightarrow \operatorname{Spec} \mathbb{Z}[A, B][\Delta^{-1}]`, and by exactly
+one cartesian morphism from $`E` carrying the zero section to the zero section and $`P` to $`(0, 0)`
+({forward (full := TauCeti.AlgebraicGeometry.EllipticCurveGeom.existsUnique_tateNormalForm)}`EllipticCurveGeom.existsUnique_tateNormalForm`).
+Conversely, a point which is such a pullback of $`(0, 0)` satisfies the three conditions: it is a
+Tate point
+({forward (full := TauCeti.AlgebraicGeometry.EllipticCurveGeom.exists_tateNormalForm_iff)}`EllipticCurveGeom.exists_tateNormalForm_iff`).
+So $`\operatorname{Spec} \mathbb{Z}[A, B][\Delta^{-1}]` is a fine moduli scheme for elliptic curves
+with a section $`P` such that $`P`, $`2P` and $`3P` are nowhere the zero section, with universal
+family the projective model of the universal Tate normal form. No hypothesis on $`S` is needed; in
+particular $`S` may be nonreduced or non-affine. By the uniqueness of the classifying morphism, an
+automorphism of $`E` over $`S` fixing the zero section and $`P` is the identity
+({forward (full := TauCeti.AlgebraicGeometry.EllipticCurveGeom.eq_id_of_isPullback_of_comp_eq)}`EllipticCurveGeom.eq_id_of_isPullback_of_comp_eq`).
 
-The sections to which the Tate normal form applies are the **Tate points**
-(`EllipticCurveGeom.IsTatePoint`): those lying at every point of `S` in the **Tate locus**
-(`EllipticCurveGeom.tateLocus`), the open subset of points `e` of `E` such that none of `e`, `2e`
-and `3e` lies on the zero section. Tate points are stable under base change, and on a base change
-they are read off the Tate locus of the original curve
-(`EllipticCurveGeom.isTatePoint_iff_of_isPullback`).
+The sections to which the Tate normal form applies are the *Tate points*
+({forward (full := TauCeti.AlgebraicGeometry.EllipticCurveGeom.IsTatePoint)}`EllipticCurveGeom.IsTatePoint`):
+those lying at every point of $`S` in the *Tate locus*
+({forward (full := TauCeti.AlgebraicGeometry.EllipticCurveGeom.tateLocus)}`EllipticCurveGeom.tateLocus`),
+the open subset of points $`e` of $`E` such that none of $`e`, $`2e` and $`3e` lies on the zero
+section. Tate points are stable under base change, and on a base change they are read off the Tate
+locus of the original curve
+({forward (full := TauCeti.AlgebraicGeometry.EllipticCurveGeom.isTatePoint_iff_of_isPullback)}`EllipticCurveGeom.isTatePoint_iff_of_isPullback`).
 
-The coefficient ring `ℤ[A, B][Δ⁻¹]` (`WeierstrassCurve.UniversalTate.Ring`) lies in `Type`. For
-schemes in an arbitrary universe the universal Tate normal form is read over its copy
-`ULift.{u} ℤ[A, B][Δ⁻¹]` (`WeierstrassCurve.UniversalTate.curveULift`).
+The coefficient ring $`\mathbb{Z}[A, B][\Delta^{-1}]` ({name}`WeierstrassCurve.UniversalTate.Ring`)
+lies in {lean}`Type`. For schemes in an arbitrary universe the universal Tate normal form is read
+over its copy $`\operatorname{ULift}_u(\mathbb{Z}[A, B][\Delta^{-1}])`
+({name}`WeierstrassCurve.UniversalTate.curveULift`).
 
 ## Main definitions
 
-* `WeierstrassCurve.UniversalTate.point`: the point `(0, 0)` of the projective model of the
-  universal Tate normal form over `ULift.{u} ℤ[A, B][Δ⁻¹]`.
-* `TauCeti.AlgebraicGeometry.UniversalTate.curveGeom`: the universal Tate normal form as an
-  elliptic curve over `Spec ℤ[A, B][Δ⁻¹]`.
-* `TauCeti.AlgebraicGeometry.UniversalTate.pointHom`: its point `(0, 0)`, with values in the base.
-* `TauCeti.AlgebraicGeometry.EllipticCurveGeom.tateLocus`: the open subset of points `e` of `E`
-  such that none of `e`, `2e` and `3e` lies on the zero section.
-* `TauCeti.AlgebraicGeometry.EllipticCurveGeom.IsTatePoint`: a section of `E` lying in the Tate
-  locus at every point of the base.
+* {forward}`WeierstrassCurve.UniversalTate.point`: the point $`(0, 0)` of the projective model of
+  the universal Tate normal form over $`\operatorname{ULift}_u(\mathbb{Z}[A, B][\Delta^{-1}])`.
+* {forward}`TauCeti.AlgebraicGeometry.UniversalTate.curveGeom`: the universal Tate normal form as an
+  elliptic curve over $`\operatorname{Spec} \mathbb{Z}[A, B][\Delta^{-1}]`.
+* {forward}`TauCeti.AlgebraicGeometry.UniversalTate.pointHom`: its point $`(0, 0)`, with values in
+  the base.
+* {forward}`TauCeti.AlgebraicGeometry.EllipticCurveGeom.tateLocus`: the open subset of points $`e`
+  of $`E` such that none of $`e`, $`2e` and $`3e` lies on the zero section.
+* {forward}`TauCeti.AlgebraicGeometry.EllipticCurveGeom.IsTatePoint`: a section of $`E` lying in the
+  Tate locus at every point of the base.
 
 ## Main results
 
-* `TauCeti.AlgebraicGeometry.EllipticCurveGeom.existsUnique_tateNormalForm`: a section `P` such
-  that `P`, `2P` and `3P` miss the zero section everywhere is the pullback of `(0, 0)` along a
-  unique cartesian pointed morphism to the universal Tate normal form.
-* `TauCeti.AlgebraicGeometry.EllipticCurveGeom.exists_tateNormalForm_iff`: such a morphism exists
-  exactly when `P` is a Tate point, that is, `P`, `2P` and `3P` miss the zero section everywhere.
-* `TauCeti.AlgebraicGeometry.EllipticCurveGeom.eq_id_of_isPullback_of_comp_eq`: an automorphism
-  of `E` over `S` fixing such a section `P` is the identity.
+* {forward}`TauCeti.AlgebraicGeometry.EllipticCurveGeom.existsUnique_tateNormalForm`: a section $`P`
+  such that $`P`, $`2P` and $`3P` miss the zero section everywhere is the pullback of $`(0, 0)`
+  along a unique cartesian pointed morphism to the universal Tate normal form.
+* {forward}`TauCeti.AlgebraicGeometry.EllipticCurveGeom.exists_tateNormalForm_iff`: such a morphism
+  exists exactly when $`P` is a Tate point, that is, $`P`, $`2P` and $`3P` miss the zero section
+  everywhere.
+* {forward}`TauCeti.AlgebraicGeometry.EllipticCurveGeom.eq_id_of_isPullback_of_comp_eq`: an
+  automorphism of $`E` over $`S` fixing such a section $`P` is the identity.
 
-* `TauCeti.AlgebraicGeometry.EllipticCurveGeom.existsUnique_tateNormalForm_curveGeom`: the same
-  universal property, with the universal Tate normal form read as the elliptic curve `curveGeom`.
-* `WeierstrassCurve.UniversalTate.smoothOfRelativeDimension_terminal_from`: the base
-  `Spec ℤ[A, B][Δ⁻¹]` of the universal Tate normal form is smooth of relative dimension two over
-  `Spec ℤ`, and hence smooth (`WeierstrassCurve.UniversalTate.smooth_terminal_from`).
-* `WeierstrassCurve.UniversalGammaOneFour.smoothOfRelativeDimension_terminal_from`: the base
-  `Spec ℤ[B, (B(1 - 16B))⁻¹]` of the `A = 1` specialization is smooth of relative dimension `1` over
-  `Spec ℤ`.
-* `TauCeti.AlgebraicGeometry.EllipticCurveGeom.isTatePoint_iff`: a Tate point is a section `P`
-  such that none of `P`, `2P` and `3P` meets the zero section.
-* `TauCeti.AlgebraicGeometry.EllipticCurveGeom.IsFiberwiseInjective.isTatePoint`: for `N ≥ 4`,
-  the point `P = φ 1` of a naive `[Γ₁(N)]`-structure `φ` is a Tate point.
-* `TauCeti.AlgebraicGeometry.EllipticCurveGeom.isTatePoint_iff_of_isPullback` and
-  `TauCeti.AlgebraicGeometry.EllipticCurveGeom.IsTatePoint.pointsPullback`: Tate points of a base
-  change, and their stability under base change.
-* `TauCeti.AlgebraicGeometry.UniversalTate.isTatePoint_pointHom`: the point `(0, 0)` of the
-  universal Tate normal form is a Tate point.
-* `WeierstrassCurve.UniversalTate.point_ne_projModelZero`,
-  `WeierstrassCurve.UniversalTate.point_projModelMulBy_two_ne_projModelZero` and
-  `WeierstrassCurve.UniversalTate.point_projModelMulBy_three_ne_projModelZero`: the universal point
-  satisfies the three conditions.
-* `TauCeti.AlgebraicGeometry.UniversalTate.pointHom_pow_left` and
-  `TauCeti.AlgebraicGeometry.UniversalTate.specMap_comp_pointHom_pow_four_eq_zero_iff`: the `k`-th
-  multiple of `pointHom` on the projective model and the affine criterion `A = 1` for `4`-torsion.
+* {forward}`TauCeti.AlgebraicGeometry.EllipticCurveGeom.existsUnique_tateNormalForm_curveGeom`: the
+  same universal property, with the universal Tate normal form read as the elliptic curve
+  {forward (full := TauCeti.AlgebraicGeometry.UniversalTate.curveGeom)}`curveGeom`.
+* {forward}`WeierstrassCurve.UniversalTate.smoothOfRelativeDimension_terminal_from`: the base
+  $`\operatorname{Spec} \mathbb{Z}[A, B][\Delta^{-1}]` of the universal Tate normal form is smooth
+  of relative dimension two over $`\operatorname{Spec} \mathbb{Z}`, and hence smooth
+  ({forward}`WeierstrassCurve.UniversalTate.smooth_terminal_from`).
+* {forward}`WeierstrassCurve.UniversalGammaOneFour.smoothOfRelativeDimension_terminal_from`: the
+  base $`\operatorname{Spec} \mathbb{Z}[B, (B(1 - 16B))^{-1}]` of the $`A = 1` specialization is
+  smooth of relative dimension $`1` over $`\operatorname{Spec} \mathbb{Z}`.
+* {forward}`TauCeti.AlgebraicGeometry.EllipticCurveGeom.isTatePoint_iff`: a Tate point is a section
+  $`P` such that none of $`P`, $`2P` and $`3P` meets the zero section.
+* {forward}`TauCeti.AlgebraicGeometry.EllipticCurveGeom.IsFiberwiseInjective.isTatePoint`: for
+  $`N \ge 4`, the point $`P = \varphi 1` of a naive $`[\Gamma_1(N)]`-structure $`\varphi` is a Tate
+  point.
+* {forward}`TauCeti.AlgebraicGeometry.EllipticCurveGeom.isTatePoint_iff_of_isPullback` and
+  {forward}`TauCeti.AlgebraicGeometry.EllipticCurveGeom.IsTatePoint.pointsPullback`: Tate points of
+  a base change, and their stability under base change.
+* {forward}`TauCeti.AlgebraicGeometry.UniversalTate.isTatePoint_pointHom`: the point $`(0, 0)` of
+  the universal Tate normal form is a Tate point.
+* {forward}`WeierstrassCurve.UniversalTate.point_ne_projModelZero`,
+  {forward}`WeierstrassCurve.UniversalTate.point_projModelMulBy_two_ne_projModelZero` and
+  {forward}`WeierstrassCurve.UniversalTate.point_projModelMulBy_three_ne_projModelZero`: the
+  universal point satisfies the three conditions.
+* {forward}`TauCeti.AlgebraicGeometry.UniversalTate.pointHom_pow_left` and
+  {forward}`TauCeti.AlgebraicGeometry.UniversalTate.specMap_comp_pointHom_pow_four_eq_zero_iff`: the
+  $`k`-th multiple of {forward (full := TauCeti.AlgebraicGeometry.UniversalTate.pointHom)}`pointHom`
+  on the projective model and the affine criterion $`A = 1` for $`4`-torsion.
 
 ## References
 
-* D. Loeffler, *Modular Curves*, lecture notes, §3.3, for Tate normal form and `Y₁(N)`.
-* [J. H. Silverman, *The Arithmetic of Elliptic Curves*][silverman2009], Exercise 8.13.
-* D. S. Kubert, *Universal bounds on the torsion of elliptic curves*, Proc. London Math. Soc. (3)
+* D. Loeffler, _Modular Curves_, lecture notes, §3.3, for Tate normal form and $`Y_1(N)`.
+* {cite "silverman2009"}[J. H. Silverman, _The Arithmetic of Elliptic Curves_], Exercise 8.13.
+* D. S. Kubert, _Universal bounds on the torsion of elliptic curves_, Proc. London Math. Soc. (3)
   33 (1976), 193–237.
-* N. M. Katz and B. Mazur, *Arithmetic Moduli of Elliptic Curves*, Annals of Mathematics Studies
+* N. M. Katz and B. Mazur, _Arithmetic Moduli of Elliptic Curves_, Annals of Mathematics Studies
   108, Princeton University Press, 1985, Chapter 4, for fine moduli schemes of elliptic curves with
   level structure.
 -/
@@ -108,11 +123,11 @@ universe u
 
 namespace WeierstrassCurve.UniversalTate
 
-/-- The point `(0, 0)` of the universal Tate normal form. -/
+/-- The point $`(0, 0)` of the universal Tate normal form. -/
 noncomputable def point : Spec (.of (ULift.{u} Ring)) ⟶ curveULift.{u}.projModel :=
   curveULift.projModelAffinePoint equation_curveULift_zero
 
-/-- The universal point is the point `[0 : 0 : 1]` of the projective model. -/
+/-- The universal point is the point $`[0 : 0 : 1]` of the projective model. -/
 @[simp]
 theorem point_def :
     point.{u} = curveULift.projModelAffinePoint equation_curveULift_zero :=
@@ -143,7 +158,7 @@ private theorem point_conditions :
   rw [point_def]
   exact key curveULift_eq_tateNormalForm equation_curveULift_zero
 
-/-- The universal point `(0, 0)` misses the zero section at every point of the base. -/
+/-- The universal point $`(0, 0)` misses the zero section at every point of the base. -/
 theorem point_ne_projModelZero (s) : point.{u} s ≠ curveULift.projModelZero s :=
   point_conditions.1 s
 
@@ -159,14 +174,15 @@ theorem point_projModelMulBy_three_ne_projModelZero (s) :
 
 /-! ### Smoothness of the base -/
 
-/-- The base `Spec ℤ[A, B][Δ⁻¹]` of the universal Tate normal form is smooth of relative dimension
-two over `Spec ℤ`, the terminal scheme: it is an open subscheme of the affine plane. -/
+/-- The base $`\operatorname{Spec} \mathbb{Z}[A, B][\Delta^{-1}]` of the universal Tate normal form
+is smooth of relative dimension two over $`\operatorname{Spec} \mathbb{Z}`, the terminal scheme: it
+is an open subscheme of the affine plane. -/
 instance smoothOfRelativeDimension_terminal_from :
     SmoothOfRelativeDimension 2 (terminal.from (Spec (.of (ULift.{u} Ring)))) :=
   SmoothOfRelativeDimension.terminal_from_Spec_ulift 2
 
-/-- The base `Spec ℤ[A, B][Δ⁻¹]` of the universal Tate normal form is smooth over `Spec ℤ`, the
-terminal scheme. -/
+/-- The base $`\operatorname{Spec} \mathbb{Z}[A, B][\Delta^{-1}]` of the universal Tate normal form
+is smooth over $`\operatorname{Spec} \mathbb{Z}`, the terminal scheme. -/
 instance smooth_terminal_from : Smooth (terminal.from (Spec (.of (ULift.{u} Ring)))) :=
   SmoothOfRelativeDimension.smooth 2 _
 
@@ -174,8 +190,8 @@ end WeierstrassCurve.UniversalTate
 
 namespace WeierstrassCurve.UniversalGammaOneFour
 
-/-- The base `Spec ℤ[B, (B(1 - 16B))⁻¹]` is smooth of relative dimension `1` over `Spec ℤ`, the
-terminal scheme. -/
+/-- The base $`\operatorname{Spec} \mathbb{Z}[B, (B(1 - 16B))^{-1}]` is smooth of relative dimension
+$`1` over $`\operatorname{Spec} \mathbb{Z}`, the terminal scheme. -/
 instance smoothOfRelativeDimension_terminal_from :
     SmoothOfRelativeDimension 1 (terminal.from (Spec (.of (ULift.{u} Ring)))) :=
   SmoothOfRelativeDimension.terminal_from_Spec_ulift 1
@@ -188,27 +204,30 @@ open WeierstrassCurve MonoidalCategory MonObj
 
 /-! ### The universal Tate normal form as an elliptic curve -/
 
-/-- The universal Tate normal form `Y² + AXY + BY = X³ + BX²` as an elliptic curve over
-`Spec ℤ[A, B][Δ⁻¹]`, whose total space is the projective model of `curveULift`. -/
+/-- The universal Tate normal form $`Y^2 + AXY + BY = X^3 + BX^2` as an elliptic curve over
+$`\operatorname{Spec} \mathbb{Z}[A, B][\Delta^{-1}]`, whose total space is the projective model of
+{forward_lean (ns := WeierstrassCurve.UniversalTate)}`curveULift`. -/
 noncomputable abbrev curveGeom : EllipticCurveGeom (Spec (.of (ULift.{u} UniversalTate.Ring))) :=
   toEllipticCurveGeom UniversalTate.curveULift
 
-/-- The point `(0, 0)` of the universal Tate normal form, as a point with values in the base of
-the elliptic curve `curveGeom`. -/
+/-- The point $`(0, 0)` of the universal Tate normal form, as a point with values in the base of
+the elliptic curve {name}`curveGeom`. -/
 noncomputable def pointHom :
     𝟙_ (Over (Spec (.of (ULift.{u} UniversalTate.Ring)))) ⟶ Over.mk curveGeom.{u}.structureMap :=
   Over.homMk (UniversalTate.point ≫ (toEllipticCurveGeomIso UniversalTate.curveULift).inv) <| by
     simp [← toEllipticCurveGeomIso_hom_projModelOver]
 
-/-- On the projective model, the point `(0, 0)` of `curveGeom` is `point`. -/
+/-- On the projective model, the point $`(0, 0)` of {name}`curveGeom` is
+{name (full := WeierstrassCurve.UniversalTate.point)}`point`. -/
 @[simp]
 theorem pointHom_left :
     pointHom.{u}.left =
       UniversalTate.point ≫ (toEllipticCurveGeomIso UniversalTate.curveULift).inv :=
   (rfl)
 
-/-- On the projective model, the `k`-th multiple of the point `(0, 0)` of `curveGeom` is `point`
-followed by `curveULift.projModelMulBy k`. -/
+/-- On the projective model, the {lean}`k`-th multiple of the point $`(0, 0)` of {name}`curveGeom`
+is {name (full := WeierstrassCurve.UniversalTate.point)}`point` followed by
+{forward_lean (ns := WeierstrassCurve.UniversalTate)}`curveULift.projModelMulBy k`. -/
 theorem pointHom_pow_left (k : ℕ) :
     (pointHom.{u} ^ k).left =
       UniversalTate.point ≫ UniversalTate.curveULift.projModelMulBy k ≫
@@ -218,8 +237,9 @@ theorem pointHom_pow_left (k : ℕ) :
   rw [hk, pointHom_left, Category.assoc, projModelMulBy_eq]
   simp
 
-/-- The zero section of `curveGeom` is the zero section of `curveULift`'s projective model,
-transferred along `toEllipticCurveGeomIso`. -/
+/-- The zero section of {name}`curveGeom` is the zero section of
+{forward_lean (ns := WeierstrassCurve.UniversalTate)}`curveULift`'s projective model, transferred
+along {name}`toEllipticCurveGeomIso`. -/
 @[simp]
 theorem curveGeom_zero_eq :
     curveGeom.{u}.zero =
@@ -227,8 +247,9 @@ theorem curveGeom_zero_eq :
         (toEllipticCurveGeomIso UniversalTate.curveULift).inv := by
   simp [← zero_toEllipticCurveGeomIso_hom]
 
-/-- On the universal Tate normal form, the `k`-th multiple of `(0, 0)` in `curveGeom` meets the
-zero section at `t` if and only if the projective-model multiple meets `projModelZero` at `t`. -/
+/-- On the universal Tate normal form, the {lean}`k`-th multiple of $`(0, 0)` in {name}`curveGeom`
+meets the zero section at {lean}`t` if and only if the projective-model multiple meets
+{name}`projModelZero` at {lean}`t`. -/
 theorem pointHom_pow_left_apply_eq_zero_iff (k : ℕ)
     (t : Spec (.of (ULift.{u} UniversalTate.Ring))) :
     (pointHom.{u} ^ k).left t = curveGeom.{u}.zero t ↔
@@ -248,8 +269,8 @@ private theorem tateNormalForm_projModelAffinePoint_mulBy_four_eq_zero_iff {R : 
   subst hW
   exact tateNormalForm_projModelMulBy_four_eq_projModelZero_iff
 
-/-- Along `Spec.map φ`, the fourth multiple of the universal point `(0, 0)` vanishes if and only
-if `φ` maps `A` to `1`. -/
+/-- Along {forward_lean}`Spec.map φ`, the fourth multiple of the universal point $`(0, 0)` vanishes
+if and only if {lean}`φ` maps $`A` to $`1`. -/
 theorem specMap_comp_pointHom_pow_four_eq_zero_iff {R : Type u} [CommRing R]
     (φ : ULift.{u} UniversalTate.Ring →+* R) :
     Spec.map (CommRingCat.ofHom φ) ≫ (pointHom.{u} ^ 4).left =
@@ -645,13 +666,15 @@ section Explicit
 
 variable (E)
 
-/-- **The universal Tate normal form.** Let `E` be an elliptic curve over a scheme `S` and `P` a
-section of `E` such that none of `P`, `2P` and `3P` meets the zero section over any point of `S`.
-Then there is a unique pair of a morphism `f : S ⟶ Spec ℤ[A, B][Δ⁻¹]` and a morphism `g` from `E`
-to the projective model of the universal Tate normal form `Y² + AXY + BY = X³ + BX²` such that `g`
-exhibits `E` as the base change of the universal Tate normal form along `f`, carrying the zero
-section of `E` to the zero section and `P` to the point `(0, 0)`. Conversely, such a pair exists
-only if `P`, `2P` and `3P` miss the zero section everywhere (`exists_tateNormalForm_iff`). -/
+/-- *The universal Tate normal form.* Let {lean}`E` be an elliptic curve over a scheme {lean}`S` and
+{lean}`P` a section of {lean}`E` such that none of {lean}`P`, $`2P` and $`3P` meets the zero section
+over any point of {lean}`S`. Then there is a unique pair of a morphism
+$`f : S \longrightarrow \operatorname{Spec} \mathbb{Z}[A, B][\Delta^{-1}]` and a morphism $`g` from
+{lean}`E` to the projective model of the universal Tate normal form $`Y^2 + AXY + BY = X^3 + BX^2`
+such that $`g` exhibits {lean}`E` as the base change of the universal Tate normal form along $`f`,
+carrying the zero section of {lean}`E` to the zero section and {lean}`P` to the point $`(0, 0)`.
+Conversely, such a pair exists only if {lean}`P`, $`2P` and $`3P` miss the zero section everywhere
+({forward}`exists_tateNormalForm_iff`). -/
 theorem existsUnique_tateNormalForm :
     ∃! fg : (S ⟶ Spec (.of (ULift.{u} UniversalTate.Ring))) × (E.carrier ⟶ curveULift.projModel),
       IsPullback fg.2 E.structureMap curveULift.projModelOver fg.1 ∧
@@ -660,12 +683,12 @@ theorem existsUnique_tateNormalForm :
     have h := IsTate.unique hP h₁ h₂ h₃ hfg (isTate_tate hP h₁ h₂ h₃)
     Prod.ext h.1 h.2⟩
 
-/-- **The universal Tate normal form as an elliptic curve.** The universal property
-`existsUnique_tateNormalForm`, with the universal Tate normal form read as the elliptic curve
-`curveGeom` and its point `(0, 0)` as `pointHom`: there is a unique pair of a morphism
-`f : S ⟶ Spec ℤ[A, B][Δ⁻¹]` and a morphism `g` from `E` to `curveGeom` exhibiting `E` as the
-pullback of `curveGeom` along `f`, carrying the zero section to the zero section and `P` to
-`(0, 0)`. -/
+/-- *The universal Tate normal form as an elliptic curve.* The universal property
+{name}`existsUnique_tateNormalForm`, with the universal Tate normal form read as the elliptic curve
+{name}`curveGeom` and its point $`(0, 0)` as {name}`pointHom`: there is a unique pair of a morphism
+$`f : S \longrightarrow \operatorname{Spec} \mathbb{Z}[A, B][\Delta^{-1}]` and a morphism $`g` from
+{lean}`E` to {name}`curveGeom` exhibiting {lean}`E` as the pullback of {name}`curveGeom` along $`f`,
+carrying the zero section to the zero section and {lean}`P` to $`(0, 0)`. -/
 theorem existsUnique_tateNormalForm_curveGeom :
     ∃! fg : (S ⟶ Spec (.of (ULift.{u} UniversalTate.Ring))) × (E.carrier ⟶ curveGeom.{u}.carrier),
       IsPullback fg.2 E.structureMap curveGeom.structureMap fg.1 ∧
@@ -679,11 +702,12 @@ theorem existsUnique_tateNormalForm_curveGeom :
 
 end Explicit
 
-/-- **Automorphisms fixing a point of order at least four are trivial.** Let `P` be a section of
-`E` such that none of `P`, `2P` and `3P` meets the zero section over any point of `S`. An
-automorphism `τ` of `E` over `S`, given as a cartesian square over the identity of `S`, which fixes
-the zero section and `P` is the identity. The cartesian hypothesis cannot be dropped: if `P` is
-killed by `N`, multiplication by `N + 1` fixes the zero section and `P`. -/
+/-- *Automorphisms fixing a point of order at least four are trivial.* Let {lean}`P` be a section of
+{lean}`E` such that none of {lean}`P`, $`2P` and $`3P` meets the zero section over any point of
+{lean}`S`. An automorphism {lean}`τ` of {lean}`E` over {lean}`S`, given as a cartesian square over
+the identity of {lean}`S`, which fixes the zero section and {lean}`P` is the identity. The cartesian
+hypothesis cannot be dropped: if {lean}`P` is killed by $`N`, multiplication by $`N + 1` fixes the
+zero section and {lean}`P`. -/
 theorem eq_id_of_isPullback_of_comp_eq {τ : E.carrier ⟶ E.carrier}
     (hτ : IsPullback τ E.structureMap E.structureMap (𝟙 S)) (h0 : E.zero ≫ τ = E.zero)
     (hPτ : P ≫ τ = P) : τ = 𝟙 _ := by
@@ -704,9 +728,10 @@ open MonoidalCategory
 
 variable {S : Scheme.{u}} (E : EllipticCurveGeom S)
 
-/-- **The Tate locus** of an elliptic curve `E` over `S`: the set of points `e` of `E` such that
-none of `e`, `2e` and `3e` lies on the zero section. Its points with values in a scheme over `S`
-are the points of `E` to which the Tate normal form applies (`isTatePoint_iff_of_isPullback`). -/
+/-- *The Tate locus* of an elliptic curve {lean}`E` over {lean}`S`: the set of points $`e` of
+{lean}`E` such that none of $`e`, $`2e` and $`3e` lies on the zero section. Its points with values
+in a scheme over {lean}`S` are the points of {lean}`E` to which the Tate normal form applies
+({forward}`isTatePoint_iff_of_isPullback`). -/
 def tateLocus : Set E.carrier :=
   {e | e ≠ E.zero (E.structureMap e) ∧ (E.mulBy 2).left e ≠ E.zero (E.structureMap e) ∧
     (E.mulBy 3).left e ≠ E.zero (E.structureMap e)}
@@ -720,7 +745,7 @@ theorem mem_tateLocus_iff {e : E.carrier} :
         (E.mulBy 3).left e ≠ E.zero (E.structureMap e) :=
   Iff.rfl
 
-/-- The Tate locus is open: it is the complement of the preimages under `[1]`, `[2]` and `[3]` of
+/-- The Tate locus is open: it is the complement of the preimages under $`[1]`, $`[2]` and $`[3]` of
 the closed image of the zero section. -/
 theorem isOpen_tateLocus : IsOpen E.tateLocus := by
   have h (x : Over.mk E.structureMap ⟶ Over.mk E.structureMap) :
@@ -732,7 +757,7 @@ theorem isOpen_tateLocus : IsOpen E.tateLocus := by
     exact (E.zero.isClosedEmbedding.isClosed_range.preimage x.left.continuous).isOpen_compl
   exact (h (𝟙 _)).inter ((h (E.mulBy 2)).inter (h (E.mulBy 3)))
 
-/-- The Tate locus as an open subscheme of `E`. -/
+/-- The Tate locus as an open subscheme of {lean}`E`. -/
 def tateLocusOpens : E.carrier.Opens :=
   ⟨E.tateLocus, E.isOpen_tateLocus⟩
 
@@ -740,9 +765,10 @@ def tateLocusOpens : E.carrier.Opens :=
 theorem coe_tateLocusOpens : (E.tateLocusOpens : Set E.carrier) = E.tateLocus :=
   (rfl)
 
-/-- An `S`-point `P` of `E` is a **Tate point** if it lies in the Tate locus at every point of
-`S`, that is, none of `P`, `2P` and `3P` meets the zero section (`isTatePoint_iff`). These are the
-points to which the Tate normal form applies (`existsUnique_tateNormalForm`). -/
+/-- An {lean}`S`-point {lean}`P` of {lean}`E` is a *Tate point* if it lies in the Tate locus at
+every point of {lean}`S`, that is, none of {lean}`P`, $`2P` and $`3P` meets the zero section
+({forward}`isTatePoint_iff`). These are the points to which the Tate normal form applies
+({name}`existsUnique_tateNormalForm`). -/
 def IsTatePoint (P : 𝟙_ (Over S) ⟶ Over.mk E.structureMap) : Prop :=
   ∀ s : S, P.left s ∈ E.tateLocus
 
@@ -753,7 +779,8 @@ theorem IsTatePoint.mem_tateLocus {P : 𝟙_ (Over S) ⟶ Over.mk E.structureMap
     (h : E.IsTatePoint P) (s : S) : P.left s ∈ E.tateLocus :=
   h s
 
-/-- A Tate point is a point `P` such that none of `P`, `2P` and `3P` meets the zero section. -/
+/-- A Tate point is a point {lean}`P` such that none of {lean}`P`, $`2P` and $`3P` meets the zero
+section. -/
 theorem isTatePoint_iff {P : 𝟙_ (Over S) ⟶ Over.mk E.structureMap} :
     E.IsTatePoint P ↔ (∀ s : S, P.left s ≠ E.zero s) ∧
       (∀ s : S, (P.left ≫ (E.mulBy 2).left) s ≠ E.zero s) ∧
@@ -770,8 +797,9 @@ theorem isTatePoint_iff {P : 𝟙_ (Over S) ⟶ Over.mk E.structureMap} :
     exact ⟨h₁ s, h₂ s, h₃ s⟩
 
 open MonObj in
-/-- For `N ≥ 4`, the point `P = φ 1` of a naive `[Γ₁(N)]`-structure `φ : ℤ/Nℤ →* E(S)` is a Tate
-point: since `φ` is injective on every fibre, none of `P`, `2P` and `3P` meets the zero section. -/
+/-- For $`N \ge 4`, the point $`P = \varphi 1` of a naive $`[\Gamma_1(N)]`-structure $`\varphi`, a
+monoid homomorphism from $`\mathbb{Z}/N\mathbb{Z}` to $`E(S)` is a Tate point: since {lean}`φ` is
+injective on every fibre, none of $`P`, $`2P` and $`3P` meets the zero section. -/
 theorem IsFiberwiseInjective.isTatePoint {N : ℕ} (h4 : 4 ≤ N)
     {φ : Multiplicative (ZMod N) →* (𝟙_ (Over S) ⟶ Over.mk E.structureMap)}
     (hφ : E.IsFiberwiseInjective φ) : E.IsTatePoint (φ (.ofAdd 1)) := by
@@ -785,10 +813,10 @@ theorem IsFiberwiseInjective.isTatePoint {N : ℕ} (h4 : 4 ≤ N)
   exact ⟨fun s ↦ by simpa using h 1 one_pos (by omega) s, hn 2 two_pos (by omega),
     hn 3 three_pos (by omega)⟩
 
-/-- **The conditions of the Tate normal form are necessary.** An `S`-point `P` of an elliptic curve
-`E` over `S` is the pullback of the point `(0, 0)` of the universal Tate normal form along a
-cartesian morphism from `E` carrying the zero section to the zero section exactly when it is a
-Tate point. -/
+/-- *The conditions of the Tate normal form are necessary.* An {lean}`S`-point {lean}`P` of an
+elliptic curve {lean}`E` over {lean}`S` is the pullback of the point $`(0, 0)` of the universal Tate
+normal form along a cartesian morphism from {lean}`E` carrying the zero section to the zero section
+exactly when it is a Tate point. -/
 theorem exists_tateNormalForm_iff {P : 𝟙_ (Over S) ⟶ Over.mk E.structureMap} :
     (∃ (f : S ⟶ Spec (.of (ULift.{u} UniversalTate.Ring))) (g : E.carrier ⟶ curveULift.projModel),
       IsPullback g E.structureMap curveULift.projModelOver f ∧
@@ -817,10 +845,11 @@ variable {S' : Scheme.{u}} {E' : EllipticCurveGeom S'} {g : E'.carrier ⟶ E.car
   (h0 : E'.zero ≫ g = f ≫ E.zero)
 
 include hg h0 in
-/-- **Tate points of a base change.** Let `g : E' ⟶ E` lie over `f : S' ⟶ S`, exhibiting `E'` as
-the base change of `E` and carrying the zero section to the zero section. An `S'`-point `P'` of
-`E'` is a Tate point exactly when its image under `g`, a point of `E` with values in `S'`, lies in
-the Tate locus of `E` at every point of `S'`. -/
+/-- *Tate points of a base change.* Let $`g : E' \longrightarrow E` lie over
+$`f : S' \longrightarrow S`, exhibiting {lean}`E'` as the base change of {lean}`E` and carrying the
+zero section to the zero section. An {lean}`S'`-point {lean}`P'` of {lean}`E'` is a Tate point
+exactly when its image under {lean}`g`, a point of {lean}`E` with values in {lean}`S'`, lies in the
+Tate locus of {lean}`E` at every point of {lean}`S'`. -/
 theorem isTatePoint_iff_of_isPullback (P' : 𝟙_ (Over S') ⟶ Over.mk E'.structureMap) :
     E'.IsTatePoint P' ↔ ∀ s' : S', g (P'.left s') ∈ E.tateLocus := by
   have hP (s' : S') : E.structureMap (g (P'.left s')) = f s' := by
@@ -842,7 +871,7 @@ theorem isTatePoint_iff_of_isPullback (P' : 𝟙_ (Over S') ⟶ Over.mk E'.struc
   · exact (left_apply_eq_zero_iff_of_isPullback hg h0 P' s').not.mpr (h s').1
 
 include hg h0 in
-/-- **Tate points are stable under base change.** -/
+/-- *Tate points are stable under base change.* -/
 theorem IsTatePoint.pointsPullback {P : 𝟙_ (Over S) ⟶ Over.mk E.structureMap}
     (h : E.IsTatePoint P) : E'.IsTatePoint (pointsPullback hg h0 P) := by
   rw [isTatePoint_iff_of_isPullback hg h0]
@@ -860,8 +889,8 @@ namespace UniversalTate
 
 open MonoidalCategory
 
-/-- The point `(0, 0)` of the universal Tate normal form is a Tate point: none of `(0, 0)`,
-`2 (0, 0)` and `3 (0, 0)` meets the zero section. -/
+/-- The point $`(0, 0)` of the universal Tate normal form is a Tate point: none of $`(0, 0)`,
+$`2 (0, 0)` and $`3 (0, 0)` meets the zero section. -/
 theorem isTatePoint_pointHom : curveGeom.{u}.IsTatePoint pointHom := by
   have hiso : IsPullback (toEllipticCurveGeomIso curveULift.{u}).hom curveGeom.structureMap
       curveULift.projModelOver (𝟙 _) :=

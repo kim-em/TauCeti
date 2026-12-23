@@ -10,52 +10,64 @@ public import TauCeti.AlgebraicGeometry.EllipticCurve.MordellWeil.LocalCondition
 public import TauCeti.AlgebraicGeometry.EllipticCurve.MordellWeil.SelmerGroupA
 public import TauCeti.AlgebraicGeometry.EllipticCurve.MordellWeil.SquarefreeDiscriminant
 public import TauCeti.RingTheory.DedekindDomain.AdicCompletionExtension
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# The semilocal comparison of `2`-descent at the finite places
+# The semilocal comparison of $`2`-descent at the finite places
 
-Let `W : y² = f(x) = x³ + a₂x² + a₄x + a₆` be an elliptic curve in characteristic `≠ 2` normal form
-over a number field `F`, with étale algebra `W.A = F[X] ⧸ (f)` and square classes `W.M`, and let
-`S` be a set of finite places of `F`. Two subgroups cut out by valuation conditions are in play:
+Let $`W : y^2 = f(x) = x^3 + a_2x^2 + a_4x + a_6` be an elliptic curve in characteristic $`\ne 2`
+normal form over a number field $`F`, with étale algebra {name}`WeierstrassCurve.Affine.A` of $`W`,
+i.e. $`F[X]/(f)` and square classes {name}`WeierstrassCurve.Affine.M` of $`W`, and let $`S` be a set
+of finite places of $`F`. Two subgroups cut out by valuation conditions are in play:
 
-* `W.selmerGroupA (𝓞 F) S` — the condition `A(S,2)` of being unramified outside `S`, a *global*
-  condition at the primes of the rings of integers of the field factors of `W.A` not lying above
-  `S`;
-* `(W⁄F_v).toAffine.selmerGroupA 𝒪_v ∅` — the condition of being unramified, for the curve
-  base-changed to the completion at a finite place `v`.
+* $`A(S,2)` — the condition $`A(S,2)` of being unramified outside $`S`, a _global_
+  condition at the primes of the rings of integers of the field factors of $`A` not lying above
+  $`S`;
+* {name}`WeierstrassCurve.Affine.selmerGroupA` over $`\mathcal{O}_v` with $`S = \emptyset` — the
+  condition of being unramified, for the curve base-changed to the completion at a finite place
+  $`v`.
 
-This file compares the two at the places outside `S`, in both directions: a class unramified
-outside `S` localizes to an unramified class at each place `v ∉ S`, and conversely a class that
-localizes to an unramified class at every place `v ∉ S` is unramified outside `S`. At a place `v`
-at which `a₂`, `a₄` and `a₆` are integral and `disc f` has valuation at most `1`, Step 6 of weak
-Mordell–Weil over the completion puts the local descent image among the unramified classes
-(`range_μ_le_selmerGroupA_empty`). Combined with the local-to-global direction, a class whose
-localization lies in the local descent image at every finite place outside `S` lies in `A(S,2)`,
-for any `S` outside which these conditions hold.
+This file compares the two at the places outside $`S`, in both directions: a class unramified
+outside $`S` localizes to an unramified class at each place $`v \notin S`, and conversely a class
+that localizes to an unramified class at every place $`v \notin S` is unramified outside $`S`. At a
+place $`v` at which $`a_2`, $`a_4` and $`a_6` are integral and $`\operatorname{disc}(f)` has
+valuation at most $`1`, Step 6 of weak Mordell–Weil over the completion puts the local descent image
+among the unramified classes
+({forward (full := WeierstrassCurve.Affine.range_μ_le_selmerGroupA_empty)}`range_μ_le_selmerGroupA_empty`).
+Combined with the local-to-global direction, a class whose localization lies in the local descent
+image at every finite place outside $`S` lies in $`A(S,2)`, for any $`S` outside which these
+conditions hold.
 
 ## Main results
 
-* `WeierstrassCurve.Affine.range_μ_le_selmerGroupA_empty`: at a finite place with integral
-  coefficients and `disc f` of valuation at most `1`, the local descent image over the completion
-  is unramified, in every residue characteristic.
-* `WeierstrassCurve.Affine.localRes_mem_selmerGroupA` (global to local): a square class
-  unramified outside `S` localizes to an unramified class at every finite place outside `S`.
-* `WeierstrassCurve.Affine.mem_selmerGroupA_of_forall_localRes` (local to global): a square class
-  that localizes to an unramified class at every finite place outside `S` is unramified outside
-  `S`.
+* {forward}`WeierstrassCurve.Affine.range_μ_le_selmerGroupA_empty`: at a finite place with integral
+  coefficients and $`\operatorname{disc}(f)` of valuation at most $`1`, the local descent image over
+  the completion is unramified, in every residue characteristic.
+* {forward}`WeierstrassCurve.Affine.localRes_mem_selmerGroupA` (global to local): a square class
+  unramified outside $`S` localizes to an unramified class at every finite place outside $`S`.
+* {forward}`WeierstrassCurve.Affine.mem_selmerGroupA_of_forall_localRes` (local to global): a square
+  class that localizes to an unramified class at every finite place outside $`S` is unramified
+  outside $`S`.
 
 ## Provenance
 
 Adapted from Michael Stoll's elliptic-curves formalisation
-(`github.com/MichaelStollBayreuth/EllipticCurves`, Apache 2.0, by Michael Stoll) at commit
-`66889eada51a`: `EllipticCurves/SelmerGroup.lean`, section `Semilocal`, together with
-`AdjoinRoot.map_comp_algebraMap` from `EllipticCurves/Mathlib/Basic.lean`. The source states
-square classes as its own `Units.modPow`; they are re-spelled here to this repository's single
-spelling `Mˣ ⧸ (powMonoidHom n).range`, and `HeightOneSpectrum.below` is Mathlib's
-`HeightOneSpectrum.under`. `range_μ_le_selmerGroupA_empty` is the source's
-`range_μ_le_selmerGroupA_empty_of_exp_neg_one_le_discr` at its later revision `3bfe124`,
-`EllipticCurves/SelmerGroup.lean`.
+([github.com/MichaelStollBayreuth/EllipticCurves][EllipticCurves], Apache 2.0, by Michael Stoll) at
+commit [66889eada51a][EllipticCurves-66889ea]: the file EllipticCurves/SelmerGroup.lean, section
+Semilocal, together with {name}`AdjoinRoot.map_comp_algebraMap` from the file
+EllipticCurves/Mathlib/Basic.lean. The source states square classes as its own quotient of units
+modulo $`n`-th powers; they are re-spelled here to this repository's single spelling the quotient of
+$`M^\times` by the range of {name}`powMonoidHom` at $`n`, and below map on height-one primes is
+Mathlib's {name (full := IsDedekindDomain.HeightOneSpectrum.under)}`HeightOneSpectrum.under`.
+{forward (full := WeierstrassCurve.Affine.range_μ_le_selmerGroupA_empty)}`range_μ_le_selmerGroupA_empty`
+is the source's corresponding lemma, stated with an additional discriminant hypothesis, at its later
+revision [3bfe124][EllipticCurves-3bfe124], the file EllipticCurves/SelmerGroup.lean.
 
+[EllipticCurves]: https://github.com/MichaelStollBayreuth/EllipticCurves
+[EllipticCurves-66889ea]: https://github.com/MichaelStollBayreuth/EllipticCurves/tree/66889eada51a74c2f5dfb7fb5909b0b5a0a2d96e
+[EllipticCurves-3bfe124]: https://github.com/MichaelStollBayreuth/EllipticCurves/tree/3bfe12446d7b2f5ac5c4ca138c932620fe24331c
 -/
 
 public section
@@ -359,11 +371,11 @@ end Semilocal
 variable [W.IsElliptic] [W.IsCharNeTwoNF]
 
 open scoped Classical in
-/-- **Step 6 over a completion**: at a finite place `v` of `F` at which `a₂`, `a₄` and `a₆` are
-integral and `disc f` has valuation at most `1`, that is `exp (-1) ≤ v (disc f)`, the image of the
-local descent map over the completion `F_v` consists of unramified square classes. The residue
-characteristic is unrestricted, so this holds at a place above `2` as soon as the cubic `f` has
-separable reduction there. -/
+/-- *Step 6 over a completion*: at a finite place {lean}`v` of {lean}`F` at which {name}`a₂`,
+{name}`a₄` and {name}`a₆` are integral and $`\operatorname{disc}(f)` has valuation at most $`1`,
+that is $`\exp(-1) \le v(\operatorname{disc}(f))`, the image of the local descent map over the
+completion $`F_v` consists of unramified square classes. The residue characteristic is unrestricted,
+so this holds at a place above $`2` as soon as the cubic {name}`f` has separable reduction there. -/
 theorem range_μ_le_selmerGroupA_empty {v : HeightOneSpectrum (𝓞 F)}
     (ha₂ : v.valuation F W.a₂ ≤ 1) (ha₄ : v.valuation F W.a₄ ≤ 1) (ha₆ : v.valuation F W.a₆ ≤ 1)
     (hd : WithZero.exp (-1) ≤ v.valuation F W.f.discr) :
@@ -382,8 +394,8 @@ theorem range_μ_le_selmerGroupA_empty {v : HeightOneSpectrum (𝓞 F)}
 
 open AdjoinRoot in
 open scoped Classical in
-/-- **Semilocal comparison, global to local**: a square class unramified outside `S` localizes to
-an unramified class at every finite place outside `S`. -/
+/-- *Semilocal comparison, global to local*: a square class unramified outside {lean}`S` localizes
+to an unramified class at every finite place outside {lean}`S`. -/
 theorem localRes_mem_selmerGroupA {S : Set (HeightOneSpectrum (𝓞 F))}
     {v : HeightOneSpectrum (𝓞 F)} (hv : v ∉ S) {m : W.M} (hm : m ∈ W.selmerGroupA (𝓞 F) S) :
     W.localRes F_[v] m ∈ 𝕎[v].selmerGroupA 𝒪_[v] ∅ := by
@@ -420,8 +432,8 @@ theorem localRes_mem_selmerGroupA {S : Set (HeightOneSpectrum (𝓞 F))}
 
 open AdjoinRoot in
 open scoped Classical in
-/-- **Semilocal comparison, local to global**: a square class that localizes to an unramified class
-at every finite place outside `S` is unramified outside `S`. -/
+/-- *Semilocal comparison, local to global*: a square class that localizes to an unramified class
+at every finite place outside {lean}`S` is unramified outside {lean}`S`. -/
 theorem mem_selmerGroupA_of_forall_localRes {S : Set (HeightOneSpectrum (𝓞 F))} {m : W.M}
     (hm : ∀ v : HeightOneSpectrum (𝓞 F), v ∉ S → W.localRes F_[v] m ∈ 𝕎[v].selmerGroupA 𝒪_[v] ∅) :
     m ∈ W.selmerGroupA (𝓞 F) S := by

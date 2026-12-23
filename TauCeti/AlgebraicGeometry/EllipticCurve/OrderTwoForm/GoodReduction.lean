@@ -13,32 +13,38 @@ import Mathlib.Topology.Algebra.Valued.NormedValued
 import TauCeti.LinearAlgebra.Alternating.TopDegree
 import TauCeti.LinearAlgebra.Determinant.Prod
 import TauCeti.RingTheory.Valuation.Integers
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Non-archimedean good reduction of the quartic doubling forms
 
-Over a field `K` equipped with a valuation `v` (and in particular over any ultrametric normed
-field `K`), if `c⁴ - 64` is a unit (`v (c⁴ - 64) = 1`), then `c` is automatically integral and the
-quartic doubling forms `WeierstrassCurve.orderTwoFormDoubling c` raise the maximum valuation (or
-norm) of a pair to the fourth power (`WeierstrassCurve.max_valuation_orderTwoFormDoubling`,
-`WeierstrassCurve.norm_orderTwoFormDoubling`), hence the `k`-th iterates raise it to the power
-`4 ^ k` (`WeierstrassCurve.norm_iterate_orderTwoFormDoubling`). Moreover, if `c` is integral and
-`j` iterates of `orderTwoFormDoubling c` send two integral pairs `w, w'` (with `w'` primitive) to
-`(0, *)` of valuation `1` and `(*, 0)` respectively, then their determinant
-`w.1 * w'.2 - w.2 * w'.1` is a unit (`Valuation.det_eq_one_of_iterate_orderTwoFormDoubling`,
-`WeierstrassCurve.norm_det_eq_one_of_iterate_orderTwoFormDoubling`).
+Over a field $`K` equipped with a valuation $`v` (and in particular over any ultrametric normed
+field $`K`), if $`c^4 - 64` is a unit ($`v (c^4 - 64) = 1`), then $`c` is automatically integral and
+the quartic doubling forms {forward}`WeierstrassCurve.orderTwoFormDoubling` $`c` raise the maximum
+valuation (or norm) of a pair to the fourth power
+({forward}`WeierstrassCurve.max_valuation_orderTwoFormDoubling`,
+{forward}`WeierstrassCurve.norm_orderTwoFormDoubling`), hence the $`k`-th iterates raise it to the
+power $`4^k` ({forward}`WeierstrassCurve.norm_iterate_orderTwoFormDoubling`). Moreover, if $`c` is
+integral and $`j` iterates of $`\operatorname{orderTwoFormDoubling}(c)` send two integral pairs
+$`w, w'` (with $`w'` primitive) to $`(0, \cdot)` of valuation $`1` and $`(\cdot, 0)` respectively,
+then their determinant $`w_1 w'_2 - w_2 w'_1` is a unit
+({forward}`Valuation.det_eq_one_of_iterate_orderTwoFormDoubling`,
+{forward}`WeierstrassCurve.norm_det_eq_one_of_iterate_orderTwoFormDoubling`).
 
 ## Provenance
 
-Adapted and generalized from `New.norm_doublingForms` and
-`New.norm_det_eq_one_of_iterate_doublingForms` in `grh-lean`
-(commit `72fead102f663d5c7a407964a13dc0cf9d977207`,
-file `grh/src/Lib/CM/Integrality/Doubling.lean`), generalized from `ℂ_[p]` to arbitrary valuations
-`Valuation K Γ₀` and arbitrary ultrametric normed fields.
+Adapted and generalized from the source's norm lemma for doubling forms (New.norm\_doublingForms)
+and the source's determinant lemma for iterated doubling forms
+(New.norm\_det\_eq\_one\_of\_iterate\_doublingForms) in the grh-lean project (commit
+72fead102f663d5c7a407964a13dc0cf9d977207, file grh/src/Lib/CM/Integrality/Doubling.lean),
+generalized from $`\mathbb{C}_p` to arbitrary valuations $`\operatorname{Valuation}(K, \Gamma_0)`
+and arbitrary ultrametric normed fields.
 
 ## References
 
-* J. Silverman, *The Arithmetic of Dynamical Systems*, GTM 241, Springer, 2007, Chapters 2 and 6.
+* J. Silverman, _The Arithmetic of Dynamical Systems_, GTM 241, Springer, 2007, Chapters 2 and 6.
 -/
 
 public section
@@ -70,8 +76,8 @@ private theorem max_valuation_orderTwoFormDoubling_eq_one {c : K} (hdisc : v (c 
   rw [Valuation.integer.max_valuation_eq_one_iff_prodMap_residue_ne_zero, map_orderTwoFormDoubling]
   exact mt (eq_zero_of_orderTwoFormDoubling_eq_zero hres) hw
 
-/-- If `c⁴ - 64` is a unit for a valuation `v`, then `orderTwoFormDoubling c` raises the maximum
-valuation of a pair to the fourth power. -/
+/-- If $`c^4 - 64` is a unit for a valuation {lean}`v`, then {lean}`orderTwoFormDoubling c` raises
+the maximum valuation of a pair to the fourth power. -/
 theorem max_valuation_orderTwoFormDoubling {c : K} (hdisc : v (c ^ 4 - 64) = 1) (w : K × K) :
     max (v (orderTwoFormDoubling c w).1) (v (orderTwoFormDoubling c w).2) =
       max (v w.1) (v w.2) ^ 4 := by
@@ -94,10 +100,11 @@ theorem max_valuation_orderTwoFormDoubling {c : K} (hdisc : v (c ^ 4 - 64) = 1) 
     simp only [Prod.smul_fst, Prod.smul_snd, smul_eq_mul, map_mul, map_pow,
       ← mul_max, max_valuation_orderTwoFormDoubling_eq_one v hdisc hunit, mul_one, ha]
 
-/-- Projective separation criterion for `orderTwoFormDoubling`: if `c` is `v`-integral, `w` and
-`w'` are `v`-integral pairs with `w'` primitive (`max (v w'.1) (v w'.2) = 1`), and `j` iterates of
-`orderTwoFormDoubling c` send `w` to a primitive pair `(0, *)` and `w'` to a pair `(*, 0)`, then
-the determinant `w.1 * w'.2 - w.2 * w'.1` is a `v`-unit. -/
+/-- Projective separation criterion for {name}`orderTwoFormDoubling`: if {lean}`c` is
+{lean}`v`-integral, {lean}`w` and {lean}`w'` are {lean}`v`-integral pairs with {lean}`w'` primitive
+({lean}`max (v w'.1) (v w'.2) = 1`), and {name}`j` iterates of {lean}`orderTwoFormDoubling c` send
+{lean}`w` to a primitive pair $`(0, \cdot)` and {lean}`w'` to a pair $`(\cdot, 0)`, then the
+determinant {lean}`w.1 * w'.2 - w.2 * w'.1` is a {lean}`v`-unit. -/
 theorem _root_.Valuation.det_eq_one_of_iterate_orderTwoFormDoubling {c : K} (hc : v c ≤ 1)
     {w w' : K × K} (hw : max (v w.1) (v w.2) ≤ 1) (hw' : max (v w'.1) (v w'.2) = 1) {j : ℕ}
     (hval : max (v ((orderTwoFormDoubling c)^[j] w).1)
@@ -150,8 +157,8 @@ section NormedField
 
 variable {K : Type*} [NormedField K] [IsUltrametricDist K]
 
-/-- Over an ultrametric normed field, if `c⁴ - 64` is a unit (`‖c⁴ - 64‖ = 1`), then
-`orderTwoFormDoubling c` raises the maximum norm of a pair to the fourth power. -/
+/-- Over an ultrametric normed field, if $`c^4 - 64` is a unit ($`\|c^4 - 64\| = 1`), then
+{lean}`orderTwoFormDoubling c` raises the maximum norm of a pair to the fourth power. -/
 theorem norm_orderTwoFormDoubling {c : K} (hdisc : ‖c ^ 4 - 64‖ = 1) (w : K × K) :
     ‖orderTwoFormDoubling c w‖ = ‖w‖ ^ 4 := by
   have h := max_valuation_orderTwoFormDoubling (NormedField.valuation (K := K))
@@ -160,8 +167,8 @@ theorem norm_orderTwoFormDoubling {c : K} (hdisc : ‖c ^ 4 - 64‖ = 1) (w : K 
   simpa only [NormedField.valuation_apply, ← Prod.nnNorm_def, NNReal.coe_pow, coe_nnNorm]
     using congrArg NNReal.toReal h
 
-/-- Over an ultrametric normed field, if `‖c⁴ - 64‖ = 1`, then the `k`-th iterate of
-`orderTwoFormDoubling c` raises the maximum norm of a pair to the power `4 ^ k`. -/
+/-- Over an ultrametric normed field, if $`\|c^4 - 64\| = 1`, then the {lean}`k`-th iterate of
+{lean}`orderTwoFormDoubling c` raises the maximum norm of a pair to the power $`4^k`. -/
 theorem norm_iterate_orderTwoFormDoubling {c : K} (hdisc : ‖c ^ 4 - 64‖ = 1) (w : K × K)
     (k : ℕ) : ‖(orderTwoFormDoubling c)^[k] w‖ = ‖w‖ ^ 4 ^ k := by
   induction k with
@@ -169,9 +176,10 @@ theorem norm_iterate_orderTwoFormDoubling {c : K} (hdisc : ‖c ^ 4 - 64‖ = 1)
   | succ k ih =>
     rw [Function.iterate_succ_apply', norm_orderTwoFormDoubling hdisc, ih, ← pow_mul, ← pow_succ]
 
-/-- Over an ultrametric normed field, if `c` is integral (`‖c‖ ≤ 1`), `w` and `w'` are integral
-pairs with `‖w'‖ = 1`, and `j` iterates of `orderTwoFormDoubling c` send `w` to a pair `(0, *)` of
-norm `1` and `w'` to a pair `(*, 0)`, then `‖w.1 * w'.2 - w.2 * w'.1‖ = 1`. -/
+/-- Over an ultrametric normed field, if {lean}`c` is integral ($`\|c\| \le 1`), {lean}`w` and
+{lean}`w'` are integral pairs with $`\|w'\| = 1`, and {name}`j` iterates of
+{lean}`orderTwoFormDoubling c` send {lean}`w` to a pair $`(0, \cdot)` of norm $`1` and {lean}`w'` to
+a pair $`(\cdot, 0)`, then {lean}`‖w.1 * w'.2 - w.2 * w'.1‖ = 1`. -/
 theorem norm_det_eq_one_of_iterate_orderTwoFormDoubling {c : K} (hc : ‖c‖ ≤ 1) {w w' : K × K}
     (hw : ‖w‖ ≤ 1) (hw' : ‖w'‖ = 1) {j : ℕ} (hnorm : ‖(orderTwoFormDoubling c)^[j] w‖ = 1)
     (hfst : ((orderTwoFormDoubling c)^[j] w).1 = 0)

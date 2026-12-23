@@ -11,6 +11,8 @@ import TauCeti.AlgebraicGeometry.EllipticCurve.Scheme.Geom.FiniteSubgroup
 import TauCeti.CategoryTheory.Comma.Over.StrictInitial
 import TauCeti.Data.ZMod.MonoidHomEquiv
 
+set_option doc.verso true
+
 /-!
 # Comparison of naive and Drinfeld exact order
 
@@ -20,7 +22,7 @@ schemes and identifies the Drinfeld and naive moduli problems for points of exac
 
 ## References
 
-* N. M. Katz and B. Mazur, *Arithmetic Moduli of Elliptic Curves*, §1.4 and §3.7.
+* N. M. Katz and B. Mazur, _Arithmetic Moduli of Elliptic Curves_, §1.4 and §3.7.
 -/
 
 public section

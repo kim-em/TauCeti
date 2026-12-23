@@ -10,15 +10,17 @@ public import TauCeti.RingTheory.LaurentSeries.Substitution.Basic
 public import TauCeti.RingTheory.LaurentSeries.Substitution.Lattice
 public import TauCeti.RingTheory.LaurentSeries.Substitution.Order
 
+set_option doc.verso true
+
 /-!
 # Holomorphy of Tate expansions after a change of parameter
 
 For a weakly holomorphic modular form of the Weierstrass coordinate-change action, one may test
-holomorphy on the Tate curve after extending coefficients from `ℤ` to any characteristic-zero
-ring and replacing `q` by `t^d u(t)`, where `u` is a unit power series and `d` is positive.
-This includes every positive power of a formal coordinate.
-Over a characteristic-zero field, one may replace `q` by any nonzero power series with
-vanishing constant coefficient.
+holomorphy on the Tate curve after extending coefficients from $`\mathbb{Z}` to any
+characteristic-zero ring and replacing $`q` by $`t^d u(t)`, where $`u` is a unit power series and
+$`d` is positive. This includes every positive power of a formal coordinate. Over a
+characteristic-zero field, one may replace $`q` by any nonzero power series with vanishing constant
+coefficient.
 -/
 
 public section
@@ -40,8 +42,8 @@ private theorem zero_le_order_specializeElliptic_tateCurve_iff
     hf.specializeElliptic_tateCurve_mem_range_iff
 
 open PowerSeries in
-/-- Let the change of Tate parameter be `q = t^d u(t)`, with positive `d` and a unit power
-series `u`. For any Laurent-series homomorphism extending this substitution, its value on the
+/-- Let the change of Tate parameter be $`q = t^d u(t)`, with positive {lean}`d` and a unit power
+series {lean}`u`. For any Laurent-series homomorphism extending this substitution, its value on the
 Tate expansion is a power series exactly when the weakly holomorphic form is integral. -/
 theorem map_specializeElliptic_tateCurve_mem_range_iff
     {k : ℤ} {f : Universal.EllipticRing} (hf : IsWeaklyHolomorphicModularForm k f)
@@ -57,8 +59,8 @@ theorem map_specializeElliptic_tateCurve_mem_range_iff
     order_map_of_subst_X_pow_mul d u σ hσ, mul_nonneg_iff_of_pos_left hd]
   exact hf.zero_le_order_specializeElliptic_tateCurve_iff R
 
-/-- After the ramified change `q = φ(t)^d`, the Tate expansion over `R` has no pole exactly
-when the weakly holomorphic modular form comes from an integral modular form. -/
+/-- After the ramified change $`q = \varphi(t)^d`, the Tate expansion over {lean}`R` has no pole
+exactly when the weakly holomorphic modular form comes from an integral modular form. -/
 theorem substAlgEquiv_expand_specializeElliptic_tateCurve_mem_range_iff
     {k : ℤ} {f : Universal.EllipticRing} (hf : IsWeaklyHolomorphicModularForm k f)
     {R : Type*} [CommRing R] [CharZero R] (φ : FormalCoordinate R) (d : ℕ+) :

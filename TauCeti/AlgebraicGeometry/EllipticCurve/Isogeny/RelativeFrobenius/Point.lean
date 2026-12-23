@@ -11,6 +11,9 @@ public import TauCeti.AlgebraicGeometry.EllipticCurve.Affine.Point.Basic
 public import TauCeti.AlgebraicGeometry.EllipticCurve.Isogeny.TautologicalPoint
 public import TauCeti.AlgebraicGeometry.EllipticCurve.Isogeny.Hom.PointMap
 public import TauCeti.AlgebraicGeometry.EllipticCurve.Affine.Point.MapAlong
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The point formula for relative Frobenius
@@ -19,9 +22,9 @@ The relative Frobenius isogeny from an affine Weierstrass curve to its Frobenius
 contravariantly defined on coordinate rings. This file records the corresponding formula on its
 tautological point: its affine coordinates are the corresponding powers of the generic
 coordinates. The same formulas are supplied for the iterated relative Frobenius. Reducing the
-tautological point at the place of a point `(x, y)` then shows that the `r`-fold relative
-Frobenius sends `(x, y)` to `(x ^ p ^ r, y ^ p ^ r)`, the transport of points along the
-`p ^ r`-power Frobenius of the field.
+tautological point at the place of a point $`(x, y)` then shows that the $`r`-fold relative
+Frobenius sends $`(x, y)` to $`(x^{p^r}, y^{p^r})`, the transport of points along the
+$`p^r`-power Frobenius of the field.
 
 These formulas are the point-level interface of relative Frobenius. They let later arguments
 compare a pullback defined on coordinate rings with the usual coordinate description of
@@ -29,18 +32,18 @@ Frobenius, without unfolding either the coordinate ring or the tautological poin
 
 ## Main results
 
-* `TauCeti.Isogeny.xCoord_tautologicalPoint_relativeFrobeniusIsogeny` and
-  `TauCeti.Isogeny.yCoord_tautologicalPoint_relativeFrobeniusIsogeny` give the coordinates of
-  relative Frobenius.
-* `TauCeti.Isogeny.xCoord_tautologicalPoint_iterateRelativeFrobeniusIsogeny` and
-  `TauCeti.Isogeny.yCoord_tautologicalPoint_iterateRelativeFrobeniusIsogeny` give their iterated
-  counterparts.
-* `TauCeti.Isogeny.pointMap_iterateRelativeFrobeniusIsogeny`: the `r`-fold relative Frobenius
-  acts on points by `(x, y) ↦ (x ^ p ^ r, y ^ p ^ r)`.
+* {forward}`TauCeti.Isogeny.xCoord_tautologicalPoint_relativeFrobeniusIsogeny` and
+  {forward}`TauCeti.Isogeny.yCoord_tautologicalPoint_relativeFrobeniusIsogeny` give the coordinates
+  of relative Frobenius.
+* {forward}`TauCeti.Isogeny.xCoord_tautologicalPoint_iterateRelativeFrobeniusIsogeny` and
+  {forward}`TauCeti.Isogeny.yCoord_tautologicalPoint_iterateRelativeFrobeniusIsogeny` give their
+  iterated counterparts.
+* {forward}`TauCeti.Isogeny.pointMap_iterateRelativeFrobeniusIsogeny`: the $`r`-fold relative
+  Frobenius acts on points by $`(x, y) \mapsto (x^{p^r}, y^{p^r})`.
 
 ## References
 
-* [J. Silverman, *The Arithmetic of Elliptic Curves*][silverman2009], II.2.11.
+* {cite "silverman2009"}[J. Silverman, _The Arithmetic of Elliptic Curves_], II.2.11.
 -/
 
 public section
@@ -52,8 +55,8 @@ open WeierstrassCurve.Affine
 
 variable {F : Type*} [Field F] (p : ℕ) [ExpChar F p] (W : WeierstrassCurve.Affine F)
 
-/-- Substituting `X ^ q` into the affine coordinate and passing to the function field gives the
-`q`-th power of the generic `x`-coordinate. -/
+/-- Substituting $`X^q` into the affine coordinate and passing to the function field gives the
+{lean}`q`-th power of the generic $`x`-coordinate. -/
 private theorem algebraMap_of_expand_X (q : ℕ) :
     algebraMap W.CoordinateRing W.FunctionField (AdjoinRoot.of W.polynomial (expand F q X)) =
       W.genericX ^ q := by
@@ -61,9 +64,9 @@ private theorem algebraMap_of_expand_X (q : ℕ) :
     ← IsScalarTower.algebraMap_apply F[X] W.CoordinateRing W.FunctionField,
     ← W.genericX_eq_algebraMap]
 
-/-- **Relative Frobenius sends the generic affine `x`-coordinate to its `p`-th power.**
+/-- *Relative Frobenius sends the generic affine $`x`-coordinate to its {lean}`p`-th power.*
 
-**Deliberately not `@[simp]`.** Its left-hand side is already reduced by the coordinate-pullback
+*Deliberately not {attr}`@[simp]`.* Its left-hand side is already reduced by the coordinate-pullback
 and relative-Frobenius simp lemmas; this named form remains the point-level API. -/
 theorem xCoord_tautologicalPoint_relativeFrobeniusIsogeny [W.IsElliptic] :
     Point.xCoord (CoordinatePullback.tautologicalPoint
@@ -72,9 +75,9 @@ theorem xCoord_tautologicalPoint_relativeFrobeniusIsogeny [W.IsElliptic] :
     relativeFrobeniusPullback_apply, CoordinateRing.relativeFrobenius_of,
     algebraMap_of_expand_X]
 
-/-- **Relative Frobenius sends the generic affine `y`-coordinate to its `p`-th power.**
+/-- *Relative Frobenius sends the generic affine $`y`-coordinate to its {lean}`p`-th power.*
 
-**Deliberately not `@[simp]`.** Its left-hand side is already reduced by the coordinate-pullback
+*Deliberately not {attr}`@[simp]`.* Its left-hand side is already reduced by the coordinate-pullback
 and relative-Frobenius simp lemmas; this named form remains the point-level API. -/
 theorem yCoord_tautologicalPoint_relativeFrobeniusIsogeny [W.IsElliptic] :
     Point.yCoord (CoordinatePullback.tautologicalPoint
@@ -83,10 +86,10 @@ theorem yCoord_tautologicalPoint_relativeFrobeniusIsogeny [W.IsElliptic] :
     relativeFrobeniusPullback_apply, CoordinateRing.relativeFrobenius_root]
   rw [WeierstrassCurve.Affine.genericY_def, map_pow, AdjoinRoot.mk_X]
 
-/-- **The `n`-fold relative Frobenius sends the generic affine `x`-coordinate to its
-`p ^ n`-th power.**
+/-- *The {lean}`n`-fold relative Frobenius sends the generic affine $`x`-coordinate to its
+$`p^n`-th power.*
 
-**Deliberately not `@[simp]`.** Its left-hand side is already reduced by the coordinate-pullback
+*Deliberately not {attr}`@[simp]`.* Its left-hand side is already reduced by the coordinate-pullback
 and iterated-relative-Frobenius simp lemmas; this named form remains the point-level API. -/
 theorem xCoord_tautologicalPoint_iterateRelativeFrobeniusIsogeny [W.IsElliptic] (n : ℕ) :
     Point.xCoord (CoordinatePullback.tautologicalPoint
@@ -96,10 +99,10 @@ theorem xCoord_tautologicalPoint_iterateRelativeFrobeniusIsogeny [W.IsElliptic] 
     iterateRelativeFrobeniusPullback_apply, CoordinateRing.iterateRelativeFrobenius_of,
     algebraMap_of_expand_X]
 
-/-- **The `n`-fold relative Frobenius sends the generic affine `y`-coordinate to its
-`p ^ n`-th power.**
+/-- *The {lean}`n`-fold relative Frobenius sends the generic affine $`y`-coordinate to its
+$`p^n`-th power.*
 
-**Deliberately not `@[simp]`.** Its left-hand side is already reduced by the coordinate-pullback
+*Deliberately not {attr}`@[simp]`.* Its left-hand side is already reduced by the coordinate-pullback
 and iterated-relative-Frobenius simp lemmas; this named form remains the point-level API. -/
 theorem yCoord_tautologicalPoint_iterateRelativeFrobeniusIsogeny [W.IsElliptic] (n : ℕ) :
     Point.yCoord (CoordinatePullback.tautologicalPoint
@@ -109,9 +112,9 @@ theorem yCoord_tautologicalPoint_iterateRelativeFrobeniusIsogeny [W.IsElliptic] 
     iterateRelativeFrobeniusPullback_apply, CoordinateRing.iterateRelativeFrobenius_root]
   rw [WeierstrassCurve.Affine.genericY_def, map_pow, AdjoinRoot.mk_X]
 
-/-- **Relative Frobenius acts on points by raising the coordinates to the `p ^ r`-th power**: the
-`r`-fold relative Frobenius `W → W⁽ᵖʳ⁾` sends `(x, y)` to `(x ^ p ^ r, y ^ p ^ r)`, and the point
-at infinity to the point at infinity (Silverman II.2.11). -/
+/-- *Relative Frobenius acts on points by raising the coordinates to the $`p^r`-th power*: the
+{lean}`r`-fold relative Frobenius $`W \to W^{(pr)}` sends $`(x, y)` to $`(x^{p^r}, y^{p^r})`, and
+the point at infinity to the point at infinity (Silverman II.2.11). -/
 @[simp]
 theorem pointMap_iterateRelativeFrobeniusIsogeny [DecidableEq F] [W.IsElliptic] (r : ℕ)
     (P : W.Point) :

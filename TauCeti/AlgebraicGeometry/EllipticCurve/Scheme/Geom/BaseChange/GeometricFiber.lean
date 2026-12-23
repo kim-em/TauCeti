@@ -9,14 +9,18 @@ public import TauCeti.AlgebraicGeometry.EllipticCurve.Scheme.Geom.BaseChange.Poi
 import TauCeti.Algebra.Algebra.NatCast
 import TauCeti.AlgebraicGeometry.EllipticCurve.Scheme.FieldPoints.Basic
 import TauCeti.AlgebraicGeometry.ResidueField
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Nonvanishing of sections on geometric fibres
 
-A section of an elliptic curve misses zero at a point where `N` is invertible if its pullback
-is nonzero over every algebraically closed field in which `N` is invertible
-(`EllipticCurveGeom.left_apply_ne_zero_of_forall_isAlgClosed`). This reduction is shared by the
-Drinfeld–naive comparisons for full level structures and for points of exact order.
+A section of an elliptic curve misses zero at a point where $`N` is invertible if its pullback is
+nonzero over every algebraically closed field in which $`N` is invertible
+({forward (full := TauCeti.AlgebraicGeometry.EllipticCurveGeom.left_apply_ne_zero_of_forall_isAlgClosed)}`EllipticCurveGeom.left_apply_ne_zero_of_forall_isAlgClosed`).
+This reduction is shared by the Drinfeld–naive comparisons for full level structures and for points
+of exact order.
 -/
 
 public section
@@ -29,8 +33,8 @@ universe u
 
 variable {S : Scheme.{u}} {E : EllipticCurveGeom S}
 
-/-- A section misses zero on a fibre where `N` is invertible if its pullback is nonzero over
-every algebraically closed field in which `N` is invertible. -/
+/-- A section misses zero on a fibre where {lean}`N` is invertible if its pullback is nonzero over
+every algebraically closed field in which {lean}`N` is invertible. -/
 theorem left_apply_ne_zero_of_forall_isAlgClosed
     (P : 𝟙_ (Over S) ⟶ Over.mk E.structureMap) {s : S} {N : ℕ}
     (hN : (N : S.residueField s) ≠ 0)

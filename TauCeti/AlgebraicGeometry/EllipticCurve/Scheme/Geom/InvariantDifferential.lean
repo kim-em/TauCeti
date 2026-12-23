@@ -9,73 +9,91 @@ public import TauCeti.AlgebraicGeometry.EllipticCurve.Scheme.Geom.Basic
 public import TauCeti.AlgebraicGeometry.LineBundle.Cocycle
 import TauCeti.AlgebraicGeometry.AffineScheme.Basic
 import TauCeti.AlgebraicGeometry.EllipticCurve.Scheme.VariableChange.OverScheme
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The invariant differential line of an elliptic curve
 
-Let `E` be an elliptic curve over a scheme `S`. Over the base of a pointed Weierstrass chart, `E`
-is the projective model of a Weierstrass equation `W`, and the invariant differential
-`ω_W = dx / (2y + a₁x + a₃)` generates a free line on that base. A change of variables `C` with
-`C • W₂ = W₁`, that is `x = u²x' + r` and `y = u³y' + su²x' + t` for the coordinates `(x', y')` of
-`W₁`, satisfies `ω_{W₂} = u⁻¹ ω_{W₁}`. The *invariant differential line* `ω_{E/S}` is glued from
-the free lines of the charts along these units (Katz–Mazur 2.2).
+Let $`E` be an elliptic curve over a scheme $`S`. Over the base of a pointed Weierstrass chart, $`E`
+is the projective model of a Weierstrass equation $`W`, and the invariant differential
+$`\omega_W = dx / (2y + a_1x + a_3)` generates a free line on that base. A change of variables $`C`
+with $`C \cdot W_2 = W_1`, that is $`x = u^2x' + r` and $`y = u^3y' + su^2x' + t` for the
+coordinates $`(x', y')` of $`W_1`, satisfies $`\omega_{W_2} = u^{-1} \omega_{W_1}`. The _invariant
+differential line_ $`\omega_{E/S}` is glued from the free lines of the charts along these units
+(Katz–Mazur 2.2).
 
-Two charts `c₁` and `c₂` are compared over every scheme `Y` with morphisms `f₁` and `f₂` to their
-bases that agree over `S`. With coefficients extended to `Γ(Y, ⊤)`, both equations present the same
-base change of `X` to `Y` (`PointedWeierstrassChart.isPullback_toProjModel`), so they are related
-by a unique change of variables over `Γ(Y, ⊤)` (`PointedWeierstrassChart.variableChange`), by the
-classification of pointed isomorphisms of projective Weierstrass models over a scheme. It is `1`
-for a chart and itself, multiplicative along three charts and compatible with pulling back along
-`Y' ⟶ Y`, so its unit `u` is a unit cocycle on the family of chart bases
-(`PointedWeierstrassChart.differentialCocycle`): this is the cocycle law of the line.
+Two charts $`c_1` and $`c_2` are compared over every scheme $`Y` with morphisms $`f_1` and $`f_2` to
+their bases that agree over $`S`. With coefficients extended to $`\Gamma(Y, \top)`, both equations
+present the same base change of $`X` to $`Y`
+({forward (full := TauCeti.AlgebraicGeometry.PointedWeierstrassChart.isPullback_toProjModel)}`PointedWeierstrassChart.isPullback_toProjModel`),
+so they are related by a unique change of variables over $`\Gamma(Y, \top)`
+({forward (full := TauCeti.AlgebraicGeometry.PointedWeierstrassChart.variableChange)}`PointedWeierstrassChart.variableChange`),
+by the classification of pointed isomorphisms of projective Weierstrass models over a scheme. It is
+$`1` for a chart and itself, multiplicative along three charts and compatible with pulling back
+along $`Y' \longrightarrow Y`, so its unit $`u` is a unit cocycle on the family of chart bases
+({forward (full := TauCeti.AlgebraicGeometry.PointedWeierstrassChart.differentialCocycle)}`PointedWeierstrassChart.differentialCocycle`):
+this is the cocycle law of the line.
 
-The bases of the pointed Weierstrass charts of `E` are open immersions covering `S`, hence an
-fpqc covering family (`EllipticCurveGeom.ofArrows_baseMap_mem_fpqcTopology`), and the twist of the
-trivial descent datum by the cocycle is the descent datum of an invertible sheaf. Gluing along all
-charts of `E` gives `ω_{E/S}` (`EllipticCurveGeom.invariantDifferentialLine`) without a choice of
-atlas. Under the twist, the generator of the line of `c₁` is `u` times that of `c₂`
-(`TauCeti.AlgebraicGeometry.UnitCocycle.pullHom_hom_eq_globalSectionsSmul_comp`), as for
-`ω_{W₁} = u ω_{W₂}`.
+The bases of the pointed Weierstrass charts of $`E` are open immersions covering $`S`, hence an fpqc
+covering family
+({forward (full := TauCeti.AlgebraicGeometry.EllipticCurveGeom.ofArrows_baseMap_mem_fpqcTopology)}`EllipticCurveGeom.ofArrows_baseMap_mem_fpqcTopology`),
+and the twist of the trivial descent datum by the cocycle is the descent datum of an invertible
+sheaf. Gluing along all charts of $`E` gives $`\omega_{E/S}`
+({forward (full := TauCeti.AlgebraicGeometry.EllipticCurveGeom.invariantDifferentialLine)}`EllipticCurveGeom.invariantDifferentialLine`)
+without a choice of atlas. Under the twist, the generator of the line of $`c_1` is $`u` times that
+of $`c_2` ({name}`TauCeti.AlgebraicGeometry.UnitCocycle.pullHom_hom_eq_globalSectionsSmul_comp`), as
+for $`\omega_{W_1} = u \omega_{W_2}`.
 
 ## Main definitions
 
-* `TauCeti.AlgebraicGeometry.PointedWeierstrassChart.toProjModel`: for a base change `P` of `X`
-  along `f ≫ c.baseMap`, the morphism from `P` to the projective model of the equation of `c` with
-  coefficients extended to `Γ(Y, ⊤)`.
-* `TauCeti.AlgebraicGeometry.PointedWeierstrassChart.variableChange`: the change of variables
-  between two charts over a scheme.
-* `TauCeti.AlgebraicGeometry.PointedWeierstrassChart.differentialCocycle`: its unit, as a unit
-  cocycle on the bases of a family of charts.
-* `TauCeti.AlgebraicGeometry.EllipticCurveGeom.invariantDifferentialLine`: the invariant
-  differential line `ω_{E/S}` of an elliptic curve.
+* {forward}`TauCeti.AlgebraicGeometry.PointedWeierstrassChart.toProjModel`: for a base change $`P`
+  of $`X` along the composite of $`f` with the base map
+  {name}`TauCeti.AlgebraicGeometry.PointedWeierstrassChart.baseMap` of $`c`, the morphism from
+  $`P` to the projective model of the equation of $`c` with coefficients extended to
+  $`\Gamma(Y, \top)`.
+* {forward}`TauCeti.AlgebraicGeometry.PointedWeierstrassChart.variableChange`: the change of
+  variables between two charts over a scheme.
+* {forward}`TauCeti.AlgebraicGeometry.PointedWeierstrassChart.differentialCocycle`: its unit, as a
+  unit cocycle on the bases of a family of charts.
+* {forward}`TauCeti.AlgebraicGeometry.EllipticCurveGeom.invariantDifferentialLine`: the invariant
+  differential line $`\omega_{E/S}` of an elliptic curve.
 
 ## Main results
 
-* `TauCeti.AlgebraicGeometry.PointedWeierstrassChart.toProjModel_projModelOver`,
-  `PointedWeierstrassChart.toProjModel_projModelBaseChange_modelIso_inv_toTotal` and
-  `PointedWeierstrassChart.toProjModel_projModelBaseChange_modelIso_inv_toBase`: the morphism
-  `toProjModel` lies over `Y ⟶ Spec Γ(Y, ⊤)` and, through the restriction of `X` to the base of
-  the chart, over `a : P ⟶ X` and `p ≫ f : P ⟶ c.base`.
-* `TauCeti.AlgebraicGeometry.PointedWeierstrassChart.isPullback_toProjModel`: `P` is the base change
-  of the projective model along `Y ⟶ Spec Γ(Y, ⊤)`.
-* `TauCeti.AlgebraicGeometry.PointedWeierstrassChart.comp_toProjModel` and
-  `TauCeti.AlgebraicGeometry.PointedWeierstrassChart.toProjModel_comp_projModelBaseChange`:
-  `toProjModel` does not depend on the base change `P` and commutes with base change along
-  `Y' ⟶ Y`.
-* `TauCeti.AlgebraicGeometry.PointedWeierstrassChart.variableChange_spec` and
-  `TauCeti.AlgebraicGeometry.PointedWeierstrassChart.eq_variableChange`: the change of
+* {forward}`TauCeti.AlgebraicGeometry.PointedWeierstrassChart.toProjModel_projModelOver`,
+  {forward (full := TauCeti.AlgebraicGeometry.PointedWeierstrassChart.toProjModel_projModelBaseChange_modelIso_inv_toTotal)}`PointedWeierstrassChart.toProjModel_projModelBaseChange_modelIso_inv_toTotal`
+  and
+  {forward (full := TauCeti.AlgebraicGeometry.PointedWeierstrassChart.toProjModel_projModelBaseChange_modelIso_inv_toBase)}`PointedWeierstrassChart.toProjModel_projModelBaseChange_modelIso_inv_toBase`:
+  the morphism
+  {forward (full := TauCeti.AlgebraicGeometry.PointedWeierstrassChart.toProjModel)}`toProjModel`
+  lies over $`Y \longrightarrow \operatorname{Spec} \Gamma(Y, \top)` and, through the restriction of
+  $`X` to the base of the chart, over $`a : P \longrightarrow X` and the composite $`f \circ p` from
+  $`P` to the base of $`c`.
+* {forward}`TauCeti.AlgebraicGeometry.PointedWeierstrassChart.isPullback_toProjModel`: $`P` is the
+  base change of the projective model along
+  $`Y \longrightarrow \operatorname{Spec} \Gamma(Y, \top)`.
+* {forward}`TauCeti.AlgebraicGeometry.PointedWeierstrassChart.comp_toProjModel` and
+  {forward}`TauCeti.AlgebraicGeometry.PointedWeierstrassChart.toProjModel_comp_projModelBaseChange`:
+  {forward (full := TauCeti.AlgebraicGeometry.PointedWeierstrassChart.toProjModel)}`toProjModel`
+  does not depend on the base change $`P` and commutes with base change along
+  $`Y' \longrightarrow Y`.
+* {forward}`TauCeti.AlgebraicGeometry.PointedWeierstrassChart.variableChange_spec` and
+  {forward}`TauCeti.AlgebraicGeometry.PointedWeierstrassChart.eq_variableChange`: the change of
   variables between two charts is the unique one relating their projective models, on every base
   change.
-* `TauCeti.AlgebraicGeometry.PointedWeierstrassChart.variableChange_self`,
-  `TauCeti.AlgebraicGeometry.PointedWeierstrassChart.variableChange_mul` and
-  `TauCeti.AlgebraicGeometry.PointedWeierstrassChart.variableChange_comp`: the cocycle law.
-* `TauCeti.AlgebraicGeometry.EllipticCurveGeom.nonempty_toDescentData_invariantDifferentialLine_iso`
-  (on the chart bases, the descent datum of `ω_{E/S}` is the twist of that of `𝒪_S`).
+* {forward}`TauCeti.AlgebraicGeometry.PointedWeierstrassChart.variableChange_self`,
+  {forward}`TauCeti.AlgebraicGeometry.PointedWeierstrassChart.variableChange_mul` and
+  {forward}`TauCeti.AlgebraicGeometry.PointedWeierstrassChart.variableChange_comp`: the cocycle law.
+* {forward}`TauCeti.AlgebraicGeometry.EllipticCurveGeom.nonempty_toDescentData_invariantDifferentialLine_iso`
+  (on the chart bases, the descent datum of $`\omega_{E/S}` is the twist of that of
+  $`\mathcal{O}_S`).
 
 ## References
 
-* N. M. Katz and B. Mazur, *Arithmetic Moduli of Elliptic Curves*, 2.2.
-* [J. H. Silverman, *The Arithmetic of Elliptic Curves*][silverman2009], III.1, Table 3.1.
+* N. M. Katz and B. Mazur, _Arithmetic Moduli of Elliptic Curves_, 2.2.
+* {cite "silverman2009"}[J. H. Silverman, _The Arithmetic of Elliptic Curves_], III.1, Table 3.1.
 -/
 
 public section
@@ -150,13 +168,14 @@ private theorem isPullback_toPullbackCarrier (hP : IsPullback a p π (f ≫ c.ba
     IsPullback (c.toPullbackCarrier hP) p c.toBase f :=
   .of_right (by rwa [toPullbackCarrier_toTotal]) (c.toPullbackCarrier_toBase hP) c.isPullback
 
-/-- **A pointed Weierstrass chart read over a scheme.** Let `P` be a base change of `X` along
-`f ≫ c.baseMap` for a morphism `f : Y ⟶ c.base`, and let `φ : c.ring →+* Γ(Y, ⊤)` be the ring map
-of `f` followed by `c.base ≅ Spec c.ring`. This is the morphism from `P` to the projective model of
-the equation of `c` with coefficients extended along `φ`, through the restriction of `X` to the base
-of `c`. It exhibits `P` as the base change of that model along `Y ⟶ Spec Γ(Y, ⊤)`
-(`isPullback_toProjModel`), carrying the section induced by `zero` to the zero section
-(`toProjModel_zero`). -/
+/-- *A pointed Weierstrass chart read over a scheme.* Let {lean}`P` be a base change of {lean}`X`
+along {lean}`f ≫ c.baseMap` for a morphism {lean}`f : Y ⟶ c.base`, and let
+{lean}`φ : c.ring →+* Γ(Y, ⊤)` be the ring map of {lean}`f` followed by
+{lean}`c.base ≅ Spec c.ring`. This is the morphism from {lean}`P` to the projective model of the
+equation of {lean}`c` with coefficients extended along {lean}`φ`, through the restriction of
+{lean}`X` to the base of {lean}`c`. It exhibits {lean}`P` as the base change of that model along
+{lean}`Y ⟶ Spec Γ(Y, ⊤)` ({forward}`isPullback_toProjModel`), carrying the section induced by
+{lean}`zero` to the zero section ({forward}`toProjModel_zero`). -/
 noncomputable def toProjModel (hP : IsPullback a p π (f ≫ c.baseMap)) (φ : c.ring →+* Γ(Y, ⊤))
     (hφ : Y.toSpecΓ ≫ Spec.map (CommRingCat.ofHom φ) = f ≫ c.baseIso.hom) :
     P ⟶ (c.equation.map φ).projModel :=
@@ -172,31 +191,31 @@ private theorem toProjModel_projModelBaseChange :
       c.toPullbackCarrier hP ≫ c.modelIso.hom :=
   IsPullback.lift_fst _ _ _ _
 
-/-- Through the restriction of `X` to the base of `c`, the morphism `c.toProjModel hP φ hφ` lies
-over `a : P ⟶ X`. -/
+/-- Through the restriction of {lean}`X` to the base of {lean}`c`, the morphism
+{lean}`c.toProjModel hP φ hφ` lies over $`a : P \longrightarrow X`. -/
 @[reassoc]
 theorem toProjModel_projModelBaseChange_modelIso_inv_toTotal :
     c.toProjModel hP φ hφ ≫ c.equation.projModelBaseChange φ ≫ c.modelIso.inv ≫ c.toTotal =
       a := by
   rw [toProjModel_projModelBaseChange_assoc, Iso.hom_inv_id_assoc, toPullbackCarrier_toTotal]
 
-/-- Through the restriction of `X` to the base of `c`, the morphism `c.toProjModel hP φ hφ` lies
-over `p ≫ f : P ⟶ c.base`. -/
+/-- Through the restriction of {lean}`X` to the base of {lean}`c`, the morphism
+{lean}`c.toProjModel hP φ hφ` lies over {lean}`p ≫ f : P ⟶ c.base`. -/
 @[reassoc]
 theorem toProjModel_projModelBaseChange_modelIso_inv_toBase :
     c.toProjModel hP φ hφ ≫ c.equation.projModelBaseChange φ ≫ c.modelIso.inv ≫ c.toBase =
       p ≫ f := by
   rw [toProjModel_projModelBaseChange_assoc, Iso.hom_inv_id_assoc, toPullbackCarrier_toBase]
 
-/-- The morphism `c.toProjModel hP φ hφ` lies over `Y ⟶ Spec Γ(Y, ⊤)`. -/
+/-- The morphism {lean}`c.toProjModel hP φ hφ` lies over {lean}`Y ⟶ Spec Γ(Y, ⊤)`. -/
 @[reassoc (attr := simp)]
 theorem toProjModel_projModelOver :
     c.toProjModel hP φ hφ ≫ (c.equation.map φ).projModelOver = p ≫ Y.toSpecΓ :=
   IsPullback.lift_snd _ _ _ _
 
-/-- A base change `P` of `X` along `f ≫ c.baseMap` is the base change along `Y ⟶ Spec Γ(Y, ⊤)` of
-the projective model of the equation of `c` with coefficients extended to `Γ(Y, ⊤)`, through
-`c.toProjModel hP φ hφ`. -/
+/-- A base change {lean}`P` of {lean}`X` along {lean}`f ≫ c.baseMap` is the base change along
+{lean}`Y ⟶ Spec Γ(Y, ⊤)` of the projective model of the equation of {lean}`c` with coefficients
+extended to $`\Gamma(Y, \top)`, through {lean}`c.toProjModel hP φ hφ`. -/
 theorem isPullback_toProjModel :
     IsPullback (c.toProjModel hP φ hφ) p (c.equation.map φ).projModelOver Y.toSpecΓ := by
   -- `P` is the base change of the projective model of `c` along `f ≫ c.baseIso.hom`
@@ -209,8 +228,8 @@ theorem isPullback_toProjModel :
     (c.equation.isPullback_projModelBaseChange φ)
   rwa [c.toProjModel_projModelBaseChange]
 
-/-- The morphism `c.toProjModel hP φ hφ` carries the section of `P` induced by `zero` to the zero
-section of the projective model. -/
+/-- The morphism {lean}`c.toProjModel hP φ hφ` carries the section of {lean}`P` induced by
+{lean}`zero` to the zero section of the projective model. -/
 theorem toProjModel_zero {z : Y ⟶ P} (hza : z ≫ a = f ≫ c.baseMap ≫ zero) (hzp : z ≫ p = 𝟙 Y) :
     z ≫ c.toProjModel hP φ hφ = Y.toSpecΓ ≫ (c.equation.map φ).projModelZero := by
   have hz : z ≫ c.toPullbackCarrier hP = f ≫ c.pulledZero :=
@@ -222,8 +241,8 @@ theorem toProjModel_zero {z : Y ⟶ P} (hza : z ≫ a = f ≫ c.baseMap ≫ zero
       projModelZero_projModelOver]
     exact (Category.comp_id _).symm
 
-/-- The morphism `c.toProjModel` does not depend on the base change `P`: a morphism `n` of base
-changes of `X` over `Y` commutes with it. -/
+/-- The morphism {lean}`c.toProjModel` does not depend on the base change {lean}`P`: a morphism
+{lean}`n` of base changes of {lean}`X` over {lean}`Y` commutes with it. -/
 theorem comp_toProjModel {P' : Scheme.{u}} {a' : P' ⟶ X} {p' : P' ⟶ Y}
     (hP' : IsPullback a' p' π (f ≫ c.baseMap)) {n : P' ⟶ P} (hna : n ≫ a = a') (hnp : n ≫ p = p') :
     n ≫ c.toProjModel hP φ hφ = c.toProjModel hP' φ hφ := by
@@ -234,10 +253,11 @@ theorem comp_toProjModel {P' : Scheme.{u}} {a' : P' ⟶ X} {p' : P' ⟶ Y}
       toProjModel_projModelBaseChange]
   · simp [reassoc_of% hnp]
 
-/-- The morphism `c.toProjModel` commutes with base change along `g : Y' ⟶ Y`: for a morphism `n`
-of base changes of `X` lying over `g`, the morphism over `Y'`, with coefficients extended along
-`g.appTop.hom.comp φ`, followed by the base change of projective models along `g.appTop.hom`, is
-`n ≫ c.toProjModel hP φ hφ` after identifying the two coefficient extensions by `map_map`. -/
+/-- The morphism {lean}`c.toProjModel` commutes with base change along $`g : Y' \longrightarrow Y`:
+for a morphism {lean}`n` of base changes of {lean}`X` lying over {lean}`g`, the morphism over
+{lean}`Y'`, with coefficients extended along {lean}`g.appTop.hom.comp φ`, followed by the base
+change of projective models along {lean}`g.appTop.hom`, is {lean}`n ≫ c.toProjModel hP φ hφ` after
+identifying the two coefficient extensions by {name}`map_map`. -/
 theorem toProjModel_comp_projModelBaseChange {Y' P' : Scheme.{u}} {a' : P' ⟶ X}
     {p' : P' ⟶ Y'} (g : Y' ⟶ Y) (hP' : IsPullback a' p' π ((g ≫ f) ≫ c.baseMap))
     (hφ' : Y'.toSpecΓ ≫ Spec.map (CommRingCat.ofHom (g.appTop.hom.comp φ)) =
@@ -267,11 +287,12 @@ variable {S₁ S₂ X₁ X₂ : Scheme.{u}} {π₁ : X₁ ⟶ S₁} {zero₁ : S
   {Y P : Scheme.{u}} {f₁ : Y ⟶ c₁.base} {f₂ : Y ⟶ c₂.base} {a₁ : P ⟶ X₁} {a₂ : P ⟶ X₂}
   {p : P ⟶ Y}
 
-/-- **Two charts over a scheme differ by a unique change of variables.** Let `P` be a base change
-over `Y` both of `X₁` along `f₁ ≫ c₁.baseMap` and of `X₂` along `f₂ ≫ c₂.baseMap`, with a section
-`z` lying over `zero₁` and `zero₂`. Then the equations `W₁` and `W₂` of `c₁` and `c₂`, with
-coefficients extended to `Γ(Y, ⊤)`, are related by a unique change of variables `C` with
-`C • W₂ = W₁` which carries `c₁.toProjModel` to `c₂.toProjModel`. -/
+/-- *Two charts over a scheme differ by a unique change of variables.* Let {lean}`P` be a base
+change over {lean}`Y` both of {lean}`X₁` along {lean}`f₁ ≫ c₁.baseMap` and of {lean}`X₂` along
+{lean}`f₂ ≫ c₂.baseMap`, with a section {lean}`z` lying over {lean}`zero₁` and {lean}`zero₂`. Then
+the equations $`W_1` and $`W_2` of {lean}`c₁` and {lean}`c₂`, with coefficients extended to
+$`\Gamma(Y, \top)`, are related by a unique change of variables $`C` with $`C \cdot W_2 = W_1` which
+carries {lean}`c₁.toProjModel` to {lean}`c₂.toProjModel`. -/
 theorem existsUnique_variableChange (hP₁ : IsPullback a₁ p π₁ (f₁ ≫ c₁.baseMap))
     (hP₂ : IsPullback a₂ p π₂ (f₂ ≫ c₂.baseMap)) {φ₁ : c₁.ring →+* Γ(Y, ⊤)}
     (hφ₁ : Y.toSpecΓ ≫ Spec.map (CommRingCat.ofHom φ₁) = f₁ ≫ c₁.baseIso.hom)
@@ -321,11 +342,12 @@ private theorem existsUnique_variableChange_of_charts {P : Scheme.{u}} {a : P �
     simpa [reassoc_of% hzp] using z ≫= (hP₁.w.symm.trans hP₂.w)
   exact existsUnique_variableChange c₁ c₂ hP₁ hP₂ hφ₁ hφ₂ hzp hza (by rw [hza, reassoc_of% h])
 
-/-- **The change of variables between two charts over a scheme.** For morphisms `f₁ : Y ⟶ c₁.base`
-and `f₂ : Y ⟶ c₂.base` agreeing over `S`, the unique change of variables `C` over `Γ(Y, ⊤)` with
-`C • W₂ = W₁` relating the equations `W₁` and `W₂` of `c₁` and `c₂` with coefficients extended to
-`Γ(Y, ⊤)`, as presentations of the base change of `X` to `Y` (`variableChange_spec`,
-`eq_variableChange`). -/
+/-- *The change of variables between two charts over a scheme.* For morphisms
+{lean}`f₁ : Y ⟶ c₁.base` and {lean}`f₂ : Y ⟶ c₂.base` agreeing over {lean}`S`, the unique change of
+variables $`C` over $`\Gamma(Y, \top)` with $`C \cdot W_2 = W_1` relating the equations $`W_1` and
+$`W_2` of {lean}`c₁` and {lean}`c₂` with coefficients extended to $`\Gamma(Y, \top)`, as
+presentations of the base change of {lean}`X` to {lean}`Y` ({forward}`variableChange_spec`,
+{forward}`eq_variableChange`). -/
 noncomputable def variableChange (h : f₁ ≫ c₁.baseMap = f₂ ≫ c₂.baseMap) :
     VariableChange Γ(Y, ⊤) :=
   (existsUnique_variableChange_of_charts c₁ c₂ (.of_hasPullback π (f₁ ≫ c₁.baseMap))
@@ -339,9 +361,10 @@ variable {P : Scheme.{u}} {a : P ⟶ X} {p : P ⟶ Y} (h : f₁ ≫ c₁.baseMap
   {φ₂ : c₂.ring →+* Γ(Y, ⊤)}
   (hφ₂ : Y.toSpecΓ ≫ Spec.map (CommRingCat.ofHom φ₂) = f₂ ≫ c₂.baseIso.hom)
 
-/-- **The defining property of `variableChange`.** On every base change `P` of `X` to `Y`, the
-change of variables `C = variableChange c₁ c₂ h` satisfies `C • W₂ = W₁` and carries
-`c₁.toProjModel` to `c₂.toProjModel`: `ω_{W₁} = u ω_{W₂}` for the unit `u` of `C`. -/
+/-- *The defining property of {name}`variableChange`.* On every base change {lean}`P` of {lean}`X`
+to {lean}`Y`, the change of variables {forward_lean}`C = variableChange c₁ c₂ h` satisfies
+$`C \cdot W_2 = W_1` and carries {lean}`c₁.toProjModel` to {lean}`c₂.toProjModel`:
+$`\omega_{W_1} = u \omega_{W_2}` for the unit $`u` of $`C`. -/
 theorem variableChange_spec :
     ∃ hC : variableChange c₁ c₂ h • c₂.equation.map φ₂ = c₁.equation.map φ₁,
       c₂.toProjModel hP₂ φ₂ hφ₂ = c₁.toProjModel hP₁ φ₁ hφ₁ ≫ eqToHom (congrArg projModel hC.symm) ≫
@@ -360,9 +383,10 @@ theorem variableChange_spec :
       hP₁.isoPullback_hom_snd]
   exact (congrArg (hP₁.isoPullback.hom ≫ ·) hm).trans (Category.assoc _ _ _).symm
 
-/-- **`variableChange` is the only change of variables relating the two charts.** A change of
-variables `C` with `C • W₂ = W₁` carrying `c₁.toProjModel` to `c₂.toProjModel` on some base change
-`P` of `X` to `Y` is `variableChange c₁ c₂ h`. -/
+/-- *{name}`variableChange` is the only change of variables relating the two charts.* A change of
+variables {lean}`C` with $`C \cdot W_2 = W_1` carrying {lean}`c₁.toProjModel` to
+{lean}`c₂.toProjModel` on some base change {lean}`P` of {lean}`X` to {lean}`Y` is
+{lean}`variableChange c₁ c₂ h`. -/
 theorem eq_variableChange {C : VariableChange Γ(Y, ⊤)}
     (hC : ∃ hW : C • c₂.equation.map φ₂ = c₁.equation.map φ₁,
       c₂.toProjModel hP₂ φ₂ hφ₂ = c₁.toProjModel hP₁ φ₁ hφ₁ ≫ eqToHom (congrArg projModel hW.symm) ≫
@@ -371,7 +395,7 @@ theorem eq_variableChange {C : VariableChange Γ(Y, ⊤)}
   (existsUnique_variableChange_of_charts c₁ c₂ hP₁ hP₂ hφ₁ hφ₂).unique hC
     (variableChange_spec c₁ c₂ h hP₁ hP₂ hφ₁ hφ₂)
 
-/-- **The change of variables from a chart to itself is `1`.** -/
+/-- *The change of variables from a chart to itself is $`1`.* -/
 @[simp]
 theorem variableChange_self (c : PointedWeierstrassChart π zero) (g : Y ⟶ c.base) :
     variableChange c c (f₁ := g) (f₂ := g) rfl = 1 := by
@@ -380,7 +404,7 @@ theorem variableChange_self (c : PointedWeierstrassChart π zero) (g : Y ⟶ c.b
     (c.toSpecΓ_specMap_coeffRingHom g) ⟨one_smul _ _, ?_⟩).symm
   rw [projModelVariableChangeIso_one, eqToIso.hom, eqToHom_trans, eqToHom_refl, Category.comp_id]
 
-/-- **The changes of variables between three charts compose.** -/
+/-- *The changes of variables between three charts compose.* -/
 theorem variableChange_mul (c₃ : PointedWeierstrassChart π zero) {f₃ : Y ⟶ c₃.base}
     (h₁₂ : f₁ ≫ c₁.baseMap = f₂ ≫ c₂.baseMap) (h₂₃ : f₂ ≫ c₂.baseMap = f₃ ≫ c₃.baseMap) :
     variableChange c₁ c₂ h₁₂ * variableChange c₂ c₃ h₂₃ =
@@ -396,9 +420,9 @@ theorem variableChange_mul (c₃ : PointedWeierstrassChart π zero) {f₃ : Y �
   exact eq_variableChange c₁ c₃ _ hP₁ hP₃ hφ₁ hφ₃
     (exists_eq_comp_projModelVariableChangeIso_mul_hom hW₁₂ hW₂₃ hm₁₂ hm₂₃)
 
-/-- **The change of variables between two charts commutes with base change**: over `Y'`, along
-`g : Y' ⟶ Y`, it is the change of variables over `Y` with coefficients mapped along
-`g.appTop : Γ(Y, ⊤) ⟶ Γ(Y', ⊤)`. -/
+/-- *The change of variables between two charts commutes with base change*: over {lean}`Y'`, along
+$`g : Y' \longrightarrow Y`, it is the change of variables over {lean}`Y` with coefficients mapped
+along {lean}`g.appTop : Γ(Y, ⊤) ⟶ Γ(Y', ⊤)`. -/
 theorem variableChange_comp {Y' : Scheme.{u}} (g : Y' ⟶ Y) :
     variableChange c₁ c₂ (f₁ := g ≫ f₁) (f₂ := g ≫ f₂)
         (by rw [Category.assoc, Category.assoc, h]) =
@@ -437,11 +461,11 @@ section Cocycle
 
 variable {ι : Type*} (c : ι → PointedWeierstrassChart π zero)
 
-/-- **The cocycle of invariant differentials.** For a family `c` of pointed Weierstrass charts of
-`π`, the unit `u` of the change of variables between two charts read over a scheme
-(`variableChange`) is a unit cocycle on the family of their bases. Its value on `f₁`, `f₂` is
-the factor `u` in `ω_{W₁} = u ω_{W₂}`, for the equations `W₁` and `W₂` of the two charts with
-`C • W₂ = W₁`. -/
+/-- *The cocycle of invariant differentials.* For a family {lean}`c` of pointed Weierstrass charts
+of {lean}`π`, the unit $`u` of the change of variables between two charts read over a scheme
+({name}`variableChange`) is a unit cocycle on the family of their bases. Its value on $`f_1`, $`f_2`
+is the factor $`u` in $`\omega_{W_1} = u \omega_{W_2}`, for the equations $`W_1` and $`W_2` of the
+two charts with $`C \cdot W_2 = W_1`. -/
 noncomputable def differentialCocycle : UnitCocycle fun i ↦ (c i).baseMap where
   val Y i₁ i₂ f₁ f₂ h := ((variableChange (c i₁) (c i₂) h).u : Γ(Y, ⊤))
   appTop_val Y' Y g i₁ i₂ f₁ f₂ h := by
@@ -486,25 +510,25 @@ theorem ofArrows_baseMap_mem_fpqcTopology :
           obtain ⟨i, b, hb⟩ := A.covers s
           exact ⟨A.chart i, b, hb⟩))
 
-/-- The cocycle of invariant differentials of `E` on the bases of all of its pointed Weierstrass
-charts. -/
+/-- The cocycle of invariant differentials of {lean}`E` on the bases of all of its pointed
+Weierstrass charts. -/
 noncomputable abbrev differentialCocycle :
     UnitCocycle fun c : PointedWeierstrassChart E.structureMap E.zero ↦ c.baseMap :=
   PointedWeierstrassChart.differentialCocycle id
 
-/-- **The invariant differential line** `ω_{E/S}` of an elliptic curve `E` over `S`: the invertible
-sheaf glued from the free lines of the pointed Weierstrass charts of `E` along the units `u` of the
-changes of variables between them, by `ω_{W₁} = u ω_{W₂}` for `C • W₂ = W₁`. On the bases of the
-charts, its descent datum is the twist of the descent datum of `𝒪_S` by
-`EllipticCurveGeom.differentialCocycle E`
-(`nonempty_toDescentData_invariantDifferentialLine_iso`). -/
+/-- *The invariant differential line* $`\omega_{E/S}` of an elliptic curve {lean}`E` over {lean}`S`:
+the invertible sheaf glued from the free lines of the pointed Weierstrass charts of {lean}`E` along
+the units $`u` of the changes of variables between them, by $`\omega_{W_1} = u \omega_{W_2}` for
+$`C \cdot W_2 = W_1`. On the bases of the charts, its descent datum is the twist of the descent
+datum of $`\mathcal{O}_S` by {lean}`EllipticCurveGeom.differentialCocycle E`
+({forward}`nonempty_toDescentData_invariantDifferentialLine_iso`). -/
 noncomputable def invariantDifferentialLine : InvertibleSheaf S :=
   ⟨_, (E.differentialCocycle.exists_isInvertible_iso_twist
     E.ofArrows_baseMap_mem_fpqcTopology).choose_spec.1⟩
 
-/-- **The invariant differential line is glued from the chart lines.** On the bases of the pointed
-Weierstrass charts of `E`, the descent datum of `ω_{E/S}` is the twist of the descent datum of
-`𝒪_S` by the cocycle of invariant differentials. -/
+/-- *The invariant differential line is glued from the chart lines.* On the bases of the pointed
+Weierstrass charts of {lean}`E`, the descent datum of $`\omega_{E/S}` is the twist of the descent
+datum of $`\mathcal{O}_S` by the cocycle of invariant differentials. -/
 theorem nonempty_toDescentData_invariantDifferentialLine_iso :
     Nonempty ((qcohPseudofunctor.toDescentData
         fun c : PointedWeierstrassChart E.structureMap E.zero ↦ c.baseMap).obj

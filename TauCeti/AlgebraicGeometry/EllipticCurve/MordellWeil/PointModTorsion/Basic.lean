@@ -10,42 +10,50 @@ public import Mathlib.LinearAlgebra.Quotient.Bilinear
 public import Mathlib.Algebra.Module.Torsion.Basic
 public import Mathlib.LinearAlgebra.Matrix.PosDef
 import TauCeti.LinearAlgebra.Matrix.PosDef.Northcott
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The points modulo torsion, and the Néron-Tate pairing on them
 
 The Néron-Tate pairing vanishes as soon as either argument is torsion, so it descends to the
-quotient of the points by their torsion submodule, unconditionally. Under
-`[Northcott (Point.canonicalHeight (W := W))]` — the hypothesis that makes height zero force
-torsion — the descended pairing is moreover positive definite. That quotient is where the
-regulator is defined.
+quotient of the points by their torsion submodule, unconditionally. Under a {name}`Northcott`
+instance for {name}`WeierstrassCurve.Affine.Point.canonicalHeight` — the hypothesis that makes
+height zero force torsion — the descended pairing is moreover positive definite. That quotient
+is where the regulator is defined.
 
 ## Main definitions
 
-* `WeierstrassCurve.Affine.PointModTorsion`: the points modulo torsion. Neither its freeness nor
-  its rank is restated here, both being Mathlib's: under `[AddGroup.FG W.Point]` the quotient is
-  free of finite rank by `Module.free_of_finite_type_torsion_free'`, and its rank is
-  `Module.finrank ℤ W.Point` by `finrank_quotient_eq_of_le_torsion` at `le_rfl`. The definition
-  itself assumes neither, so the name says only what the quotient is.
-* `WeierstrassCurve.Affine.neronTatePairingModTorsion`: the Néron-Tate pairing on that quotient.
-* `WeierstrassCurve.Affine.neronTateGramMatrix`: its matrix in a basis, whose determinant is the
-  regulator.
+* {forward}`WeierstrassCurve.Affine.PointModTorsion`: the points modulo torsion. Neither its
+  freeness nor its rank is restated here, both being Mathlib's: when the points are finitely
+  generated ({name}`AddGroup.FG`) the quotient is free of finite rank by
+  {name}`Module.free_of_finite_type_torsion_free'`, and its rank is the {name}`Module.finrank` over
+  ℤ of the points by
+  {name (scope := "Mathlib.LinearAlgebra.Dimension.Torsion.Basic")}`finrank_quotient_eq_of_le_torsion`
+  at {name}`le_rfl`. The definition itself assumes neither, so the name says only what the quotient
+  is.
+* {forward}`WeierstrassCurve.Affine.neronTatePairingModTorsion`: the Néron-Tate pairing on that
+  quotient.
+* {forward}`WeierstrassCurve.Affine.neronTateGramMatrix`: its matrix in a basis, whose determinant
+  is the regulator.
 
 ## Main results
 
-* `WeierstrassCurve.Affine.torsion_le_ker_neronTatePairing`: the pairing kills the torsion
+* {forward}`WeierstrassCurve.Affine.torsion_le_ker_neronTatePairing`: the pairing kills the torsion
   submodule, which is what the descent consumes.
-* `WeierstrassCurve.Affine.neronTatePairingModTorsion_mk`: the descended pairing agrees with the
-  original on representatives.
-* `WeierstrassCurve.Affine.neronTatePairingModTorsion_self_eq_zero_iff`: the descended pairing is
-  positive definite, given the `Northcott` hypothesis. This is what dividing by the torsion buys;
-  on `W.Point` itself the pairing is only semidefinite.
-* `WeierstrassCurve.Affine.northcott_neronTatePairingModTorsion`: bounded diagonal values give
-  finite subsets of the quotient, as needed for nondegeneracy of its real Gram matrix.
-* `WeierstrassCurve.Affine.isSymm_neronTateGramMatrix`: the Gram matrix is symmetric. The
+* {forward}`WeierstrassCurve.Affine.neronTatePairingModTorsion_mk`: the descended pairing agrees
+  with the original on representatives.
+* {forward}`WeierstrassCurve.Affine.neronTatePairingModTorsion_self_eq_zero_iff`: the descended
+  pairing is positive definite, given the {name}`Northcott` hypothesis. This is what dividing by the
+  torsion buys; on {lean}`fun {F : Type*} [Field F] (W : WeierstrassCurve.Affine F) => W.Point`
+  itself the pairing is only semidefinite.
+* {forward}`WeierstrassCurve.Affine.northcott_neronTatePairingModTorsion`: bounded diagonal values
+  give finite subsets of the quotient, as needed for nondegeneracy of its real Gram matrix.
+* {forward}`WeierstrassCurve.Affine.isSymm_neronTateGramMatrix`: the Gram matrix is symmetric. The
   regulator is the determinant of this matrix in a basis of the quotient, and is defined
   separately.
-* `WeierstrassCurve.Affine.posDef_neronTateGramMatrix`: under Northcott finiteness, every
+* {forward}`WeierstrassCurve.Affine.posDef_neronTateGramMatrix`: under Northcott finiteness, every
   finite-basis Gram matrix is positive definite.
 -/
 
@@ -59,7 +67,7 @@ namespace WeierstrassCurve.Affine
 variable {F : Type*} [Field F] {W : Affine F} [AdmissibleAbsValues F] [DecidableEq F]
 
 variable (W) in
-/-- **The points modulo torsion**, the Mordell-Weil group with its torsion divided out. -/
+/-- *The points modulo torsion*, the Mordell-Weil group with its torsion divided out. -/
 abbrev PointModTorsion := W.Point ⧸ Submodule.torsion ℤ W.Point
 
 /-- The pairing vanishes on the torsion submodule, which is what the descent consumes. -/
@@ -71,7 +79,7 @@ theorem torsion_le_ker_neronTatePairing [W.toAffine.IsElliptic] :
   rwa [← AddCommGroup.mem_torsion, ← Submodule.torsion_int]
 
 variable (W) in
-/-- **The Néron-Tate pairing on the points modulo torsion.** -/
+/-- *The Néron-Tate pairing on the points modulo torsion.* -/
 noncomputable def neronTatePairingModTorsion [W.toAffine.IsElliptic] :
     LinearMap.BilinMap ℤ (PointModTorsion W) ℝ :=
   LinearMap.IsRefl.liftQ₂ (neronTatePairing W) (Submodule.torsion ℤ W.Point)
@@ -84,7 +92,7 @@ theorem neronTatePairingModTorsion_mk [W.toAffine.IsElliptic] (P Q : W.Point) :
       = neronTatePairing W P Q := by
   simp [neronTatePairingModTorsion]
 
-/-- **The descended pairing is symmetric.** -/
+/-- *The descended pairing is symmetric.* -/
 theorem neronTatePairingModTorsion_comm [W.toAffine.IsElliptic] (x y : PointModTorsion W) :
     neronTatePairingModTorsion W x y = neronTatePairingModTorsion W y x := by
   -- Both arguments are classes of representatives, where symmetry is `neronTatePairing_comm`.
@@ -93,7 +101,7 @@ theorem neronTatePairingModTorsion_comm [W.toAffine.IsElliptic] (x y : PointModT
     induction y using Submodule.Quotient.induction_on with
     | _ Q => simpa using neronTatePairing_comm P Q
 
-/-- **The descended pairing is symmetric**, as an equality of bilinear maps. -/
+/-- *The descended pairing is symmetric*, as an equality of bilinear maps. -/
 @[simp]
 theorem neronTatePairingModTorsion_flip [W.toAffine.IsElliptic] :
     (neronTatePairingModTorsion W).flip = neronTatePairingModTorsion W :=
@@ -101,7 +109,7 @@ theorem neronTatePairingModTorsion_flip [W.toAffine.IsElliptic] :
 
 /-! ### Positive definiteness -/
 
-/-- **The descended pairing is non-negative on the diagonal**, the canonical height being so. -/
+/-- *The descended pairing is non-negative on the diagonal*, the canonical height being so. -/
 theorem neronTatePairingModTorsion_self_nonneg [W.toAffine.IsElliptic] (x : PointModTorsion W) :
     0 ≤ neronTatePairingModTorsion W x x := by
   induction x using Submodule.Quotient.induction_on with
@@ -109,10 +117,10 @@ theorem neronTatePairingModTorsion_self_nonneg [W.toAffine.IsElliptic] (x : Poin
     rw [neronTatePairingModTorsion_mk, neronTatePairing_self]
     exact P.canonicalHeight_nonneg
 
-/-- **The descended pairing is positive definite**: its diagonal vanishes only at zero. This is
+/-- *The descended pairing is positive definite*: its diagonal vanishes only at zero. This is
 what dividing by the torsion buys, the canonical height vanishing exactly on the torsion. The
 Northcott hypothesis is the one that makes height zero force torsion, and it is what
-`Point.canonicalHeight_eq_zero_iff_isOfFinAddOrder` consumes. -/
+{name}`Point.canonicalHeight_eq_zero_iff_isOfFinAddOrder` consumes. -/
 @[simp]
 theorem neronTatePairingModTorsion_self_eq_zero_iff [W.toAffine.IsElliptic]
     [Northcott (Point.canonicalHeight (W := W))] (x : PointModTorsion W) :
@@ -140,7 +148,7 @@ instance northcott_neronTatePairingModTorsion [W.toAffine.IsElliptic]
 /-! ### The Gram matrix -/
 
 variable (W) in
-/-- **The Gram matrix of the Néron-Tate pairing** in a basis of the quotient. -/
+/-- *The Gram matrix of the Néron-Tate pairing* in a basis of the quotient. -/
 -- `LinearMap.toMatrix₂Aux` is the general-target combinator: its entries lie in the form's
 -- codomain, so it applies here, where the scalars are `ℤ` and the values real.
 -- `LinearMap.BilinForm.toMatrixAux` would not, a `BilinForm R M` having target `R`. The `Aux`
@@ -167,7 +175,7 @@ theorem neronTateGramMatrix_dotProduct_mulVec [W.toAffine.IsElliptic] {ι : Type
   simp [Finsupp.sum_fintype, dotProduct, Matrix.mulVec, Finset.mul_sum,
     Finsupp.single_apply, mul_comm, mul_left_comm]
 
-/-- **Reindexing the basis permutes the Gram matrix.** -/
+/-- *Reindexing the basis permutes the Gram matrix.* -/
 @[simp]
 theorem neronTateGramMatrix_reindex [W.toAffine.IsElliptic] {ι ι' : Type*}
     (b : Module.Basis ι ℤ (PointModTorsion W)) (σ : ι ≃ ι') :
@@ -175,7 +183,7 @@ theorem neronTateGramMatrix_reindex [W.toAffine.IsElliptic] {ι ι' : Type*}
   ext i j
   simp [neronTateGramMatrix]
 
-/-- **The Gram matrix is symmetric**, the pairing being so. -/
+/-- *The Gram matrix is symmetric*, the pairing being so. -/
 theorem isSymm_neronTateGramMatrix [W.toAffine.IsElliptic] {ι : Type*}
     (b : Module.Basis ι ℤ (PointModTorsion W)) : (neronTateGramMatrix W b).IsSymm := by
   ext i j

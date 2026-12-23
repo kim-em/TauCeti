@@ -11,62 +11,74 @@ public import TauCeti.FieldTheory.Galois.SquareRoot.Character
 import TauCeti.Data.Nat.Cast.Basic
 import TauCeti.FieldTheory.IntermediateField.Quadratic
 import TauCeti.FieldTheory.Galois.SquareRoot.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Quadratic twists by a character of the absolute Galois group
 
-Let `K` be a field of characteristic other than `2`, and `Gal(Kᵃˡᵍ/K)` its absolute Galois group
-with the Krull topology (Mathlib's `Field.absoluteGaloisGroup K` is this group by definition). A
-continuous character `η : Gal(Kᵃˡᵍ/K) → ℤˣ` is the quadratic character of `K(√d)/K` for a unit
-`d`, read off from the action `g √d = η(g) √d` on a square root of `d`. The quadratic twist of a
-Weierstrass curve `W` by `η` is then the twist `W.quadraticTwistOf 0 (-d)` by the trace `0` and
-norm `-d` of `√d`, which is the classical twist by `4d`, and `4d` differs from `d` by a square.
-`W.IsQuadraticTwistBy E η` says that `E` is isomorphic over `K` to this twist, for some unit `d`
-and square root `√d` on which `η` describes the Galois action.
+Let $`K` be a field of characteristic other than $`2`, and $`\operatorname{Gal}(K^{alg}/K)` its
+absolute Galois group with the Krull topology (Mathlib's {name}`Field.absoluteGaloisGroup` of $`K`
+is this group by definition). A continuous character
+$`\eta : \operatorname{Gal}(K^{alg}/K) \to \mathbb{Z}^x` is the quadratic character of
+$`K(\sqrt{d})/K` for a unit $`d`, read off from the action $`g \sqrt{d} = \eta(g) \sqrt{d}` on a
+square root of $`d`. The quadratic twist of a Weierstrass curve $`W` by $`\eta` is then the twist
+{name}`WeierstrassCurve.quadraticTwistOf` of $`W` with arguments $`0` and $`-d` by the trace $`0`
+and norm $`-d` of $`\sqrt{d}`, which is the classical twist by $`4d`, and $`4d` differs from $`d` by
+a square. $`\operatorname{IsQuadraticTwistBy}(W, E, \eta)` says that $`E` is isomorphic over $`K` to
+this twist, for some unit $`d` and square root $`\sqrt{d}` on which $`\eta` describes the Galois
+action.
 
-When `j(W) ∉ {0, 1728}` the twists of `W` are its quadratic twists, and the twisting character is
-determined by the twist. This file proves that an elliptic curve `E` over `K` is a quadratic twist
-of `W` by a character exactly when `j(E) = j(W)` (`exists_isQuadraticTwistBy_iff_j_eq`), and that
-the character is then unique (`existsUnique_isQuadraticTwistBy`). Uniqueness comes from the
-invariants: if `E` is isomorphic to the twists by `d` and by `d'`, comparing `c₄` and `c₆`, which
-are nonzero, gives `d' / d = w²` for some `w ∈ K`, so `√d'` and `w √d` agree up to sign and the two
-characters coincide.
+When $`j(W) \notin \{0, 1728\}` the twists of $`W` are its quadratic twists, and the twisting
+character is determined by the twist. This file proves that an elliptic curve $`E` over $`K` is a
+quadratic twist of $`W` by a character exactly when $`j(E) = j(W)`
+({forward (full := WeierstrassCurve.exists_isQuadraticTwistBy_iff_j_eq)}`exists_isQuadraticTwistBy_iff_j_eq`),
+and that the character is then unique
+({forward (full := WeierstrassCurve.existsUnique_isQuadraticTwistBy)}`existsUnique_isQuadraticTwistBy`).
+Uniqueness comes from the invariants: if $`E` is isomorphic to the twists by $`d` and by $`d'`,
+comparing $`c_4` and $`c_6`, which are nonzero, gives $`d' / d = w^2` for some $`w \in K`, so
+$`\sqrt{d}'` and $`w \sqrt{d}` agree up to sign and the two characters coincide.
 
-The trivial character gives exactly the curves isomorphic to `W` over `K`
-(`isQuadraticTwistBy_one_iff`). Applied to a Tate curve, this presents a curve with nonintegral
-`j`-invariant over a nonarchimedean field as the twist of a Tate curve by a unique character.
+The trivial character gives exactly the curves isomorphic to $`W` over $`K`
+({forward (full := WeierstrassCurve.isQuadraticTwistBy_one_iff)}`isQuadraticTwistBy_one_iff`).
+Applied to a Tate curve, this presents a curve with nonintegral $`j`-invariant over a nonarchimedean
+field as the twist of a Tate curve by a unique character.
 
 ## Main definitions
 
-* `WeierstrassCurve.IsQuadraticTwistBy`: `E` is the quadratic twist of `W` by the character `η`.
+* {forward}`WeierstrassCurve.IsQuadraticTwistBy`: $`E` is the quadratic twist of $`W` by the
+  character $`\eta`.
 
 ## Main results
 
-* `WeierstrassCurve.isQuadraticTwistBy_smul_iff`: being a twist by `η` is invariant under
-  isomorphism over `K`.
-* `WeierstrassCurve.IsQuadraticTwistBy.exists_smul_baseChange_eq`: over `Kᵃˡᵍ` some isomorphism
-  `W ≅ E` has a scaling factor on which the Galois group acts through the twisting character.
-* `WeierstrassCurve.IsQuadraticTwistBy.exists_smul_eq`,
-  `WeierstrassCurve.isQuadraticTwistBy_iff_exists_smul_eq`: the twist by `η` may be computed from
-  any unit `d` and square root of `d` on which `η` describes the Galois action.
-* `WeierstrassCurve.IsQuadraticTwistBy.exists_smul_quadraticTwistOf_zero_eq_of_mem_adjoin`: in
-  particular, from any square root outside `K` in the quadratic field of `η`.
-* `WeierstrassCurve.isQuadraticTwistBy_one_iff`: the twist by the trivial character is `W` itself,
-  up to isomorphism over `K`.
-* `WeierstrassCurve.exists_isQuadraticTwistBy_iff_j_eq`: for `j(W) ∉ {0, 1728}`, an elliptic
-  curve is a quadratic twist of `W` by some character exactly when it has the `j`-invariant of `W`.
-* `WeierstrassCurve.IsQuadraticTwistBy.two_ne_zero`,
-  `WeierstrassCurve.IsQuadraticTwistBy.two_ne_zero_algebraicClosure`: an elliptic curve is a twist
-  by a character only in characteristic other than `2`.
-* `WeierstrassCurve.IsQuadraticTwistBy.unique`: for `j(W) ∉ {0, 1728}`, the twisting character of
-  an elliptic curve is unique.
-* `WeierstrassCurve.existsUnique_isQuadraticTwistBy`: for `j(W) ∉ {0, 1728}`, an elliptic curve
-  with the `j`-invariant of `W` is the twist of `W` by exactly one character.
+* {forward}`WeierstrassCurve.isQuadraticTwistBy_smul_iff`: being a twist by $`\eta` is invariant
+  under isomorphism over $`K`.
+* {forward}`WeierstrassCurve.IsQuadraticTwistBy.exists_smul_baseChange_eq`: over $`K^{alg}` some
+  isomorphism $`W \cong E` has a scaling factor on which the Galois group acts through the twisting
+  character.
+* {forward}`WeierstrassCurve.IsQuadraticTwistBy.exists_smul_eq`,
+  {forward}`WeierstrassCurve.isQuadraticTwistBy_iff_exists_smul_eq`: the twist by $`\eta` may be
+  computed from any unit $`d` and square root of $`d` on which $`\eta` describes the Galois action.
+* {forward}`WeierstrassCurve.IsQuadraticTwistBy.exists_smul_quadraticTwistOf_zero_eq_of_mem_adjoin`:
+  in particular, from any square root outside $`K` in the quadratic field of $`\eta`.
+* {forward}`WeierstrassCurve.isQuadraticTwistBy_one_iff`: the twist by the trivial character is $`W`
+  itself, up to isomorphism over $`K`.
+* {forward}`WeierstrassCurve.exists_isQuadraticTwistBy_iff_j_eq`: for $`j(W) \notin \{0, 1728\}`, an
+  elliptic curve is a quadratic twist of $`W` by some character exactly when it has the
+  $`j`-invariant of $`W`.
+* {forward}`WeierstrassCurve.IsQuadraticTwistBy.two_ne_zero`,
+  {forward}`WeierstrassCurve.IsQuadraticTwistBy.two_ne_zero_algebraicClosure`: an elliptic curve is
+  a twist by a character only in characteristic other than $`2`.
+* {forward}`WeierstrassCurve.IsQuadraticTwistBy.unique`: for $`j(W) \notin \{0, 1728\}`, the
+  twisting character of an elliptic curve is unique.
+* {forward}`WeierstrassCurve.existsUnique_isQuadraticTwistBy`: for $`j(W) \notin \{0, 1728\}`, an
+  elliptic curve with the $`j`-invariant of $`W` is the twist of $`W` by exactly one character.
 
 ## References
 
-* [J. H. Silverman, *The Arithmetic of Elliptic Curves*][silverman2009], X.2 and X.5
-* B. Mazur and K. Rubin, *Selmer companion curves*, Trans. Amer. Math. Soc. 367 (2015), §2
+* {cite "silverman2009"}[J. H. Silverman, _The Arithmetic of Elliptic Curves_], X.2 and X.5
+* B. Mazur and K. Rubin, _Selmer companion curves_, Trans. Amer. Math. Soc. 367 (2015), §2
 -/
 
 public section
@@ -75,12 +87,12 @@ namespace WeierstrassCurve
 
 variable {K : Type*} [Field K]
 
-/-- **`E` is the quadratic twist of `W` by the character `η`.** There are a unit `d` of `K` and a
-square root `a` of `d` in the algebraic closure on which every `g` acts by `g a = η(g) • a`, such
-that `E` is isomorphic over `K` to the twist of `W` by the parameters `(0, -d)`, the trace and
-norm of `a`.
+/-- *{lean}`E` is the quadratic twist of {lean}`W` by the character {lean}`η`.* There are a unit
+$`d` of {lean}`K` and a square root $`a` of $`d` in the algebraic closure on which every $`g` acts
+by $`g a = \eta(g) \cdot a`, such that {lean}`E` is isomorphic over {lean}`K` to the twist of
+{lean}`W` by the parameters $`(0, -d)`, the trace and norm of $`a`.
 
-In characteristic `2` the twist by `(0, -d)` is singular, so no elliptic curve is a twist in this
+In characteristic $`2` the twist by $`(0, -d)` is singular, so no elliptic curve is a twist in this
 sense. -/
 def IsQuadraticTwistBy (W E : WeierstrassCurve K) (η : Gal(AlgebraicClosure K/K) →ₜ* ℤˣ) :
     Prop :=
@@ -88,8 +100,9 @@ def IsQuadraticTwistBy (W E : WeierstrassCurve K) (η : Gal(AlgebraicClosure K/K
     (∀ g : Gal(AlgebraicClosure K/K), g a = (η g : ℤ) • a) ∧
     ∃ C : VariableChange K, C • W.quadraticTwistOf 0 (-(d : K)) = E
 
-/-- Unfolding `IsQuadraticTwistBy`: a unit `d`, a square root `a` of `d` on which `η` describes the
-Galois action, and a change of variables over `K` from the twist by `(0, -d)` to `E`. -/
+/-- Unfolding {name}`IsQuadraticTwistBy`: a unit $`d`, a square root $`a` of $`d` on which {lean}`η`
+describes the Galois action, and a change of variables over {lean}`K` from the twist by $`(0, -d)`
+to {lean}`E`. -/
 theorem isQuadraticTwistBy_iff {W E : WeierstrassCurve K} {η : Gal(AlgebraicClosure K/K) →ₜ* ℤˣ} :
     W.IsQuadraticTwistBy E η ↔
       ∃ (d : Kˣ) (a : AlgebraicClosure K), a ^ 2 = algebraMap K (AlgebraicClosure K) d ∧
@@ -97,8 +110,9 @@ theorem isQuadraticTwistBy_iff {W E : WeierstrassCurve K} {η : Gal(AlgebraicClo
         ∃ C : VariableChange K, C • W.quadraticTwistOf 0 (-(d : K)) = E :=
   Iff.rfl
 
-/-- A square root `a` of a unit `d`, on which `η` describes the Galois action, and a change of
-variables from the twist by `(0, -d)` to `E` exhibit `E` as the twist of `W` by `η`. -/
+/-- A square root {lean}`a` of a unit {lean}`d`, on which {lean}`η` describes the Galois action, and
+a change of variables from the twist by $`(0, -d)` to {lean}`E` exhibit {lean}`E` as the twist of
+{lean}`W` by {lean}`η`. -/
 theorem IsQuadraticTwistBy.intro {W E : WeierstrassCurve K}
     {η : Gal(AlgebraicClosure K/K) →ₜ* ℤˣ} (d : Kˣ) {a : AlgebraicClosure K}
     (ha : a ^ 2 = algebraMap K (AlgebraicClosure K) d)
@@ -106,7 +120,8 @@ theorem IsQuadraticTwistBy.intro {W E : WeierstrassCurve K}
     (hC : C • W.quadraticTwistOf 0 (-(d : K)) = E) : W.IsQuadraticTwistBy E η :=
   ⟨d, a, ha, hη, C, hC⟩
 
-/-- Being a twist of `W` by `η` depends on `E` only up to isomorphism over `K`. -/
+/-- Being a twist of {lean}`W` by {lean}`η` depends on {lean}`E` only up to isomorphism over
+{lean}`K`. -/
 @[simp]
 theorem isQuadraticTwistBy_smul_iff {W E : WeierstrassCurve K}
     {η : Gal(AlgebraicClosure K/K) →ₜ* ℤˣ} (C : VariableChange K) :
@@ -115,7 +130,7 @@ theorem isQuadraticTwistBy_smul_iff {W E : WeierstrassCurve K}
     fun ⟨d, a, ha, hη, C', hC'⟩ ↦ ⟨d, a, ha, hη, C * C', by rw [mul_smul, hC']⟩⟩
 
 /-- An elliptic curve can be a quadratic twist by a character only in characteristic other than
-`2`: the twist by `(0, -d)` has discriminant `(4d)⁶ Δ`, which vanishes when `2 = 0`. -/
+$`2`: the twist by $`(0, -d)` has discriminant $`(4d)^6 \Delta`, which vanishes when $`2 = 0`. -/
 theorem IsQuadraticTwistBy.two_ne_zero {W E : WeierstrassCurve K} [E.IsElliptic]
     {η : Gal(AlgebraicClosure K/K) →ₜ* ℤˣ} (h : W.IsQuadraticTwistBy E η) : (2 : K) ≠ 0 := by
   obtain ⟨d, a, -, -, C, hC⟩ := h
@@ -124,16 +139,17 @@ theorem IsQuadraticTwistBy.two_ne_zero {W E : WeierstrassCurve K} [E.IsElliptic]
   have h4d := ((W.isElliptic_quadraticTwistOf_iff _ _).mp hell).1.ne_zero
   exact fun h ↦ h4d (by linear_combination 2 * (d : K) * h)
 
-/-- An elliptic curve can be a quadratic twist by a character only when `2 ≠ 0` in `Kᵃˡᵍ`. -/
+/-- An elliptic curve can be a quadratic twist by a character only when $`2 \ne 0` in $`K^{alg}`. -/
 theorem IsQuadraticTwistBy.two_ne_zero_algebraicClosure {W E : WeierstrassCurve K} [E.IsElliptic]
     {η : Gal(AlgebraicClosure K/K) →ₜ* ℤˣ} (h : W.IsQuadraticTwistBy E η) :
     (2 : AlgebraicClosure K) ≠ 0 := by
   simpa only [map_ofNat] using (map_ne_zero (algebraMap K (AlgebraicClosure K))).mpr h.two_ne_zero
 
-/-- **The Galois action on the isomorphism of a quadratic twist.** If `E` is the twist of `W` by
-`η`, in characteristic other than `2`, there is a change of variables `ρ` over `Kᵃˡᵍ` carrying `W`
-to `E` whose scaling factor `u` is a square root of an element of `K` and is multiplied by `η(g)`
-under every `g ∈ Gal(Kᵃˡᵍ/K)`. -/
+/-- *The Galois action on the isomorphism of a quadratic twist.* If {lean}`E` is the twist of
+{lean}`W` by {lean}`η`, in characteristic other than $`2`, there is a change of variables $`\rho`
+over $`K^{alg}` carrying {lean}`W` to {lean}`E` whose scaling factor $`u` is a square root of an
+element of {lean}`K` and is multiplied by $`\eta(g)` under every
+$`g \in \operatorname{Gal}(K^{alg}/K)`. -/
 theorem IsQuadraticTwistBy.exists_smul_baseChange_eq {W E : WeierstrassCurve K}
     {η : Gal(AlgebraicClosure K/K) →ₜ* ℤˣ} (h : W.IsQuadraticTwistBy E η) (h2 : (2 : K) ≠ 0) :
     ∃ ρ : VariableChange (AlgebraicClosure K),
@@ -165,10 +181,11 @@ theorem IsQuadraticTwistBy.exists_smul_baseChange_eq {W E : WeierstrassCurve K}
   · rw [hu]
     rcases Int.units_eq_one_or (η g) with h₁ | h₁ <;> simp [hg g, h₁, mul_neg, map_ofNat]
 
-/-- **The twist depends only on the character.** In characteristic other than `2`, if `E` is the
-twist of `W` by `η`, then `E` is isomorphic over `K` to the twist by `(0, -d')` for *every* unit
-`d'` with a square root `a'` on which `η` describes the Galois action: `a' / a` is fixed by every
-automorphism, so `d' / d` is the square of an element of `K`. -/
+/-- *The twist depends only on the character.* In characteristic other than $`2`, if {lean}`E` is
+the twist of {lean}`W` by {lean}`η`, then {lean}`E` is isomorphic over {lean}`K` to the twist by
+$`(0, -d')` for _every_ unit {lean}`d'` with a square root {lean}`a'` on which {lean}`η` describes
+the Galois action: $`a' / a` is fixed by every automorphism, so $`d' / d` is the square of an
+element of {lean}`K`. -/
 theorem IsQuadraticTwistBy.exists_smul_eq {W E : WeierstrassCurve K}
     {η : Gal(AlgebraicClosure K/K) →ₜ* ℤˣ} (h : W.IsQuadraticTwistBy E η) (h2 : (2 : K) ≠ 0)
     (d' : Kˣ) {a' : AlgebraicClosure K} (ha' : a' ^ 2 = algebraMap K (AlgebraicClosure K) d')
@@ -193,11 +210,11 @@ theorem IsQuadraticTwistBy.exists_smul_eq {W E : WeierstrassCurve K}
   rw [mul_smul, hC', hd']
   congr 2 <;> field_simp <;> ring
 
-/-- **The twist by any square root generating the same quadratic field.** In characteristic other
-than `2`, let `E` be the twist of `W` by `η`, described by a square root `a` of `d` on which `η`
-acts. If `b ∉ K` is a square root of a unit `c` lying in `K(a)`, then `E` is isomorphic over `K` to
-the twist by `(0, -c)`: `b` is a `K`-multiple of `a`, so `η` describes the Galois action on `b`
-too. -/
+/-- *The twist by any square root generating the same quadratic field.* In characteristic other than
+$`2`, let {lean}`E` be the twist of {lean}`W` by {lean}`η`, described by a square root {lean}`a` of
+{lean}`d` on which {lean}`η` acts. If $`b \notin K` is a square root of a unit {lean}`c` lying in
+$`K(a)`, then {lean}`E` is isomorphic over {lean}`K` to the twist by $`(0, -c)`: {lean}`b` is a
+{lean}`K`-multiple of {lean}`a`, so {lean}`η` describes the Galois action on {lean}`b` too. -/
 theorem IsQuadraticTwistBy.exists_smul_quadraticTwistOf_zero_eq_of_mem_adjoin
     {W E : WeierstrassCurve K} {η : Gal(AlgebraicClosure K/K) →ₜ* ℤˣ}
     (h : W.IsQuadraticTwistBy E η) (h2 : (2 : K) ≠ 0) {a : AlgebraicClosure K} {d : K}
@@ -212,9 +229,9 @@ theorem IsQuadraticTwistBy.exists_smul_quadraticTwistOf_zero_eq_of_mem_adjoin
   exact h.exists_smul_eq h2 c hb fun g ↦ by
     rw [map_mul, AlgEquiv.commutes, hη g, mul_smul_comm]
 
-/-- With a fixed unit `d` and a square root `a` of `d` on which `η` describes the Galois action,
-`E` is the twist of `W` by `η` exactly when it is isomorphic over `K` to the twist by `(0, -d)`, in
-characteristic other than `2`. -/
+/-- With a fixed unit {lean}`d` and a square root {lean}`a` of {lean}`d` on which {lean}`η`
+describes the Galois action, {lean}`E` is the twist of {lean}`W` by {lean}`η` exactly when it is
+isomorphic over {lean}`K` to the twist by $`(0, -d)`, in characteristic other than $`2`. -/
 theorem isQuadraticTwistBy_iff_exists_smul_eq {W E : WeierstrassCurve K}
     {η : Gal(AlgebraicClosure K/K) →ₜ* ℤˣ} (h2 : (2 : K) ≠ 0) (d : Kˣ) {a : AlgebraicClosure K}
     (ha : a ^ 2 = algebraMap K (AlgebraicClosure K) d)
@@ -222,9 +239,9 @@ theorem isQuadraticTwistBy_iff_exists_smul_eq {W E : WeierstrassCurve K}
     W.IsQuadraticTwistBy E η ↔ ∃ C : VariableChange K, C • W.quadraticTwistOf 0 (-(d : K)) = E :=
   ⟨fun h ↦ h.exists_smul_eq h2 d ha hη, fun ⟨C, hC⟩ ↦ .intro d ha hη C hC⟩
 
-/-- **The twist by the trivial character is the trivial twist.** In characteristic other than
-`2`, a Weierstrass curve is the quadratic twist of `W` by the trivial character exactly when it is
-isomorphic to `W` over `K`. -/
+/-- *The twist by the trivial character is the trivial twist.* In characteristic other than $`2`, a
+Weierstrass curve is the quadratic twist of {lean}`W` by the trivial character exactly when it is
+isomorphic to {lean}`W` over {lean}`K`. -/
 theorem isQuadraticTwistBy_one_iff {W E : WeierstrassCurve K} (h2 : (2 : K) ≠ 0) :
     W.IsQuadraticTwistBy E 1 ↔ ∃ C : VariableChange K, C • W = E := by
   obtain ⟨C₁, hC₁⟩ := W.exists_smul_eq_quadraticTwistOf_zero_neg_sq h2 one_ne_zero
@@ -239,7 +256,7 @@ theorem isQuadraticTwistBy_one_iff {W E : WeierstrassCurve K} (h2 : (2 : K) ≠ 
 variable (W : WeierstrassCurve K) [W.IsElliptic]
 
 variable {W} in
-/-- The `j`-invariant of an elliptic quadratic twist is that of `W`. -/
+/-- The {name}`j`-invariant of an elliptic quadratic twist is that of {lean}`W`. -/
 theorem IsQuadraticTwistBy.j_eq {E : WeierstrassCurve K} [E.IsElliptic]
     {η : Gal(AlgebraicClosure K/K) →ₜ* ℤˣ} (h : W.IsQuadraticTwistBy E η) : E.j = W.j := by
   obtain ⟨d, a, -, -, C, rfl⟩ := h
@@ -248,8 +265,8 @@ theorem IsQuadraticTwistBy.j_eq {E : WeierstrassCurve K} [E.IsElliptic]
   exact W.j_quadraticTwistOf _ _ this
 
 variable {W} in
-/-- **Uniqueness of the twisting character.** If `j(W) ∉ {0, 1728}`, an elliptic curve is the
-quadratic twist of `W` by at most one character. -/
+/-- *Uniqueness of the twisting character.* If $`j(W) \notin \{0, 1728\}`, an elliptic curve is the
+quadratic twist of {lean}`W` by at most one character. -/
 theorem IsQuadraticTwistBy.unique (hj₀ : W.j ≠ 0) (hj₁₇₂₈ : W.j ≠ 1728) {E : WeierstrassCurve K}
     [E.IsElliptic] {η η' : Gal(AlgebraicClosure K/K) →ₜ* ℤˣ} (h : W.IsQuadraticTwistBy E η)
     (h' : W.IsQuadraticTwistBy E η') : η = η' := by
@@ -270,9 +287,10 @@ theorem IsQuadraticTwistBy.unique (hj₀ : W.j ≠ 0) (hj₁₇₂₈ : W.j ≠ 
       simp only [e, map_mul, map_neg, AlgEquiv.commutes, hη g, smul_neg, mul_smul_comm]
   exact TauCeti.continuousMonoidHom_eq_of_apply_eq_zsmul ha'0 h2' hηa' hη'
 
-/-- **Twists by a character are the curves with the same `j`-invariant.** In characteristic other
-than `2`, when `j(W) ∉ {0, 1728}`, an elliptic curve is the quadratic twist of `W` by some
-continuous character of the absolute Galois group exactly when it has the `j`-invariant of `W`. -/
+/-- *Twists by a character are the curves with the same {name}`j`-invariant.* In characteristic
+other than $`2`, when $`j(W) \notin \{0, 1728\}`, an elliptic curve is the quadratic twist of
+{lean}`W` by some continuous character of the absolute Galois group exactly when it has the
+{name}`j`-invariant of {lean}`W`. -/
 theorem exists_isQuadraticTwistBy_iff_j_eq (h2 : (2 : K) ≠ 0) (hj₀ : W.j ≠ 0)
     (hj₁₇₂₈ : W.j ≠ 1728) (E : WeierstrassCurve K) [E.IsElliptic] :
     (∃ η : Gal(AlgebraicClosure K/K) →ₜ* ℤˣ, W.IsQuadraticTwistBy E η) ↔ E.j = W.j := by
@@ -285,9 +303,9 @@ theorem exists_isQuadraticTwistBy_iff_j_eq (h2 : (2 : K) ≠ 0) (hj₀ : W.j ≠
   obtain ⟨η, hη⟩ := TauCeti.exists_continuousMonoidHom_apply_eq_zsmul_of_sq_eq ha
   exact ⟨η, d, a, ha, hη, C * C', by rw [mul_smul, Units.val_mk0, hC', hC]⟩
 
-/-- **The twisting character is unique.** In characteristic other than `2`, when
-`j(W) ∉ {0, 1728}`, an elliptic curve with the `j`-invariant of `W` is the quadratic twist of `W`
-by exactly one continuous character of the absolute Galois group. -/
+/-- *The twisting character is unique.* In characteristic other than $`2`, when
+$`j(W) \notin \{0, 1728\}`, an elliptic curve with the {name}`j`-invariant of {lean}`W` is the
+quadratic twist of {lean}`W` by exactly one continuous character of the absolute Galois group. -/
 theorem existsUnique_isQuadraticTwistBy (h2 : (2 : K) ≠ 0) (hj₀ : W.j ≠ 0) (hj₁₇₂₈ : W.j ≠ 1728)
     (E : WeierstrassCurve K) [E.IsElliptic] (hj : E.j = W.j) :
     ∃! η : Gal(AlgebraicClosure K/K) →ₜ* ℤˣ, W.IsQuadraticTwistBy E η :=

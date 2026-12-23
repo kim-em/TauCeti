@@ -21,101 +21,141 @@ public import TauCeti.RingTheory.AdjoinRoot.Basic
 import TauCeti.Algebra.Group.PowMonoidHom
 import TauCeti.AlgebraicGeometry.EllipticCurve.Affine.Point.Collinear
 import TauCeti.RingTheory.Polynomial.Resultant.AdjoinRoot
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# The `x - T` map of an elliptic curve into its étale algebra
+# The $`x - T` map of an elliptic curve into its étale algebra
 
-Let `W : y² = f(x) = x³ + a₂x² + a₄x + a₆` be an elliptic curve in characteristic `≠ 2` normal
-form over a field `K`, and let `A := K[X]⧸⟨f⟩` be the étale algebra of `f`. The **descent map**,
-or `x - T` map, sends a point of `W` to the square class of `x - T` in `A`, where `T` is the
-class of `X`. It is the engine of the descent computing `E(K)/2E(K)`: its kernel is exactly
-`2E(K)`, so `E(K)/2E(K)` embeds into a group of square classes, which is finite under the
+Let $`W : y^2 = f(x) = x^3 + a_2x^2 + a_4x + a_6` be an elliptic curve in characteristic $`\ne 2`
+normal form over a field $`K`, and let $`A := K[X]/\langle f \rangle` be the étale algebra of
+{forward (full := WeierstrassCurve.Affine.f)}`f`. The *descent map*, or $`x - T` map, sends a point
+of $`W` to the square class of $`x - T` in {forward (full := WeierstrassCurve.Affine.A)}`A`, where
+$`T` is the class of $`X`. It is the engine of the descent computing $`E(K)/2E(K)`: its kernel is
+exactly $`2E(K)`, so $`E(K)/2E(K)` embeds into a group of square classes, which is finite under the
 finiteness hypotheses of the weak Mordell-Weil theorem.
 
-The subtlety is at the `2`-torsion. If `f x ≠ 0` then `x - T` is already a unit of `A`, but at a
-root `x` of `f` the element `x - T` is a zero divisor, and the map instead returns the class of
-the corrected representative `x - T + fCofactor x`. Adding `fCofactor x` changes nothing modulo
-`fCofactor x`, where the element still agrees with `x - T`; at the remaining factor, where
-`x - T` vanishes, it takes the value `f' x`, which is nonzero because `f` is separable. That is
-what makes the corrected element a unit. Both branches are packaged in `μX`, and `μ₀` extends
-`μX` by sending the point at infinity to `1`.
+The subtlety is at the $`2`-torsion. If $`f x \ne 0` then $`x - T` is already a unit of
+{forward (full := WeierstrassCurve.Affine.A)}`A`, but at a root $`x` of
+{forward (full := WeierstrassCurve.Affine.f)}`f` the element $`x - T` is a zero divisor, and the map
+instead returns the class of the corrected representative $`x - T + \operatorname{fCofactor}(x)`.
+Adding $`\operatorname{fCofactor}(x)` changes nothing modulo $`\operatorname{fCofactor}(x)`, where
+the element still agrees with $`x - T`; at the remaining factor, where $`x - T` vanishes, it takes
+the value $`f'(x)`, which is nonzero because {forward (full := WeierstrassCurve.Affine.f)}`f` is
+separable. That is what makes the corrected element a unit. Both branches are packaged in
+{forward (full := WeierstrassCurve.Affine.μX)}`μX`, and
+{forward (full := WeierstrassCurve.Affine.μ₀)}`μ₀` extends
+{forward (full := WeierstrassCurve.Affine.μX)}`μX` by sending the point at infinity to $`1`.
 
 ## Main definitions
 
-* `WeierstrassCurve.Affine.μX`, `WeierstrassCurve.Affine.μ₀`: the `x - T` map, first on
-  `x`-coordinates and then on points, as a plain function.
-* `WeierstrassCurve.Affine.μ`: the same map upgraded to a group homomorphism
-  `Multiplicative W.Point →* W.M`.
+* {forward}`WeierstrassCurve.Affine.μX`, {forward}`WeierstrassCurve.Affine.μ₀`: the $`x - T` map,
+  first on $`x`-coordinates and then on points, as a plain function.
+* {forward}`WeierstrassCurve.Affine.μ`: the same map upgraded to a group homomorphism from
+  {name}`Multiplicative` {name}`WeierstrassCurve.Affine.Point` of $`W` to
+  {forward}`WeierstrassCurve.Affine.M` of $`W`.
 
 ## Main results
 
-* `WeierstrassCurve.Affine.μ₀_mul_mul_eq_one_of_add_add_eq_zero`: the square classes of three
-  collinear points multiply to `1`. This is the substance of the file, and the multiplicativity
-  that makes `μ` a homomorphism; it is proved by exhibiting an explicit square root in each of
-  the ways the three points can meet the `2`-torsion.
-* `WeierstrassCurve.Affine.exists_eq_two_smul_iff`: a point is divisible by `2` exactly when an
-  explicit polynomial identity has a solution. This is the bridge from the `x - T` map to the
-  kernel computation below.
-* `WeierstrassCurve.Affine.ker_μ_eq`: **the kernel of `μ` is exactly `2 • W(K)`**. This is the
-  injectivity half of the descent, and the reason `W(K)/2W(K)` embeds into `W.M`. A point in the
-  kernel is exhibited as `2 • P` by solving the identity of `exists_eq_two_smul_iff` from a square
-  root of `x - T`, in two cases according to whether the `x`-coordinate is a root of `f`; the
-  point-wise statement is `WeierstrassCurve.Affine.eq_two_smul_of_μ_eq_one`.
-* `WeierstrassCurve.Affine.normM`, `WeierstrassCurve.Affine.range_μ_le_ker_normM`: the norm map
-  on square classes, and **the norm condition on the image of the descent map** — every square
-  class in the image of `μ` has square norm. This is what the `2`-descent tests a class against.
-* `WeierstrassCurve.Affine.normM_neg_one`: the class of `-1` has norm class that of `-1`, since
-  `W.A` has odd degree.
-* `WeierstrassCurve.Affine.discr_f` and `WeierstrassCurve.Affine.Δ_eq_sixteen_mul_discr_f`: the
-  discriminant of the cubic `f`, and `Δ = 16 · disc f`.
-* `WeierstrassCurve.Affine.norm_mk_derivative_f`: the norm of `f'(T)` is `-disc f`.
-* `WeierstrassCurve.Affine.discr_f_eq_mul_sq_of_eval_eq_zero`: at a root `x` of `f`, `disc f` is the
-  discriminant of the cofactor `f / (X - x)` times `(f' x)²`.
-* `WeierstrassCurve.Affine.norm_mk_C_sub_X_add_fCofactor`: at a root of `f`, the corrected
-  representative `x - T + fCofactor x` has norm `(f' x) ^ 2`. This is the value the norm condition
-  on the image of the descent map is read off from at the `2`-torsion.
+* {forward}`WeierstrassCurve.Affine.μ₀_mul_mul_eq_one_of_add_add_eq_zero`: the square classes of
+  three collinear points multiply to $`1`. This is the substance of the file, and the
+  multiplicativity that makes {forward (full := WeierstrassCurve.Affine.μ)}`μ` a homomorphism; it is
+  proved by exhibiting an explicit square root in each of the ways the three points can meet the
+  $`2`-torsion.
+* {forward}`WeierstrassCurve.Affine.exists_eq_two_smul_iff`: a point is divisible by $`2` exactly
+  when an explicit polynomial identity has a solution. This is the bridge from the $`x - T` map to
+  the kernel computation below.
+* {forward}`WeierstrassCurve.Affine.ker_μ_eq`: *the kernel of
+  {forward (full := WeierstrassCurve.Affine.μ)}`μ` is exactly $`2 \cdot W(K)`*. This is the
+  injectivity half of the descent, and the reason $`W(K)/2W(K)` embeds into
+  {forward}`WeierstrassCurve.Affine.M` of $`W`. A point in the kernel is exhibited as $`2 \cdot P`
+  by solving the identity of
+  {forward (full := WeierstrassCurve.Affine.exists_eq_two_smul_iff)}`exists_eq_two_smul_iff` from a
+  square root of $`x - T`, in two cases according to whether the $`x`-coordinate is a root of
+  {forward (full := WeierstrassCurve.Affine.f)}`f`; the point-wise statement is
+  {forward}`WeierstrassCurve.Affine.eq_two_smul_of_μ_eq_one`.
+* {forward}`WeierstrassCurve.Affine.normM`, {forward}`WeierstrassCurve.Affine.range_μ_le_ker_normM`:
+  the norm map on square classes, and *the norm condition on the image of the descent map* — every
+  square class in the image of {forward (full := WeierstrassCurve.Affine.μ)}`μ` has square norm.
+  This is what the $`2`-descent tests a class against.
+* {forward}`WeierstrassCurve.Affine.normM_neg_one`: the class of $`-1` has norm class that of $`-1`,
+  since {forward}`WeierstrassCurve.Affine.A` of $`W` has odd degree.
+* {forward}`WeierstrassCurve.Affine.discr_f` and
+  {forward}`WeierstrassCurve.Affine.Δ_eq_sixteen_mul_discr_f`: the discriminant of the cubic
+  {forward (full := WeierstrassCurve.Affine.f)}`f`, and $`\Delta = 16 \cdot \operatorname{disc}(f)`.
+* {forward}`WeierstrassCurve.Affine.norm_mk_derivative_f`: the norm of $`f'(T)` is
+  $`-\operatorname{disc}(f)`.
+* {forward}`WeierstrassCurve.Affine.discr_f_eq_mul_sq_of_eval_eq_zero`: at a root $`x` of
+  {forward (full := WeierstrassCurve.Affine.f)}`f`, $`\operatorname{disc}(f)` is the discriminant of
+  the cofactor $`f / (X - x)` times $`(f' x)^2`.
+* {forward}`WeierstrassCurve.Affine.norm_mk_C_sub_X_add_fCofactor`: at a root of
+  {forward (full := WeierstrassCurve.Affine.f)}`f`, the corrected representative
+  $`x - T + \operatorname{fCofactor}(x)` has norm $`(f' x)^2`. This is the value the norm condition
+  on the image of the descent map is read off from at the $`2`-torsion.
 
-The cubic quotient algebra `WeierstrassCurve.Affine.A` and its group of square classes of units
-`WeierstrassCurve.Affine.M` are defined over arbitrary commutative rings. Their definitions and
-the basic square-class identities do not require ellipticity or normal form. `M` is spelled as a
-quotient of `W.Aˣ` by the range of Mathlib's `powMonoidHom 2`, which is the same spelling that
-`TauCeti/GroupTheory/Finiteness.lean` already uses for square classes.
+The cubic quotient algebra {forward}`WeierstrassCurve.Affine.A` and its group of square classes of
+units {forward}`WeierstrassCurve.Affine.M` are defined over arbitrary commutative rings. Their
+definitions and the basic square-class identities do not require ellipticity or normal form.
+{forward (full := WeierstrassCurve.Affine.M)}`M` is spelled as a quotient of the unit group of
+{forward (full := WeierstrassCurve.Affine.A)}`A` by the range of
+Mathlib's $`\operatorname{powMonoidHom}(2)`, which is the same spelling that
+{module -checked}`TauCeti.GroupTheory.Finiteness` already uses for square classes.
 
 ## Namespace
 
-These declarations extend Mathlib's own `WeierstrassCurve.Affine` namespace rather than sitting
-under `TauCeti`. That is forced by dot notation: `Affine` is a reducible abbreviation for
-`WeierstrassCurve`, so `W.f` is resolved by a direct lookup on the structure's namespace and a
-`TauCeti.`-prefixed copy is never found. Writing `f W` throughout instead would diverge from the
-source for no gain. `TauCeti/RingTheory/AdjoinRoot/Basic.lean` sets the same precedent for a file
-whose whole content extends a Mathlib namespace.
+These declarations extend Mathlib's own {name}`WeierstrassCurve.Affine` namespace rather than
+sitting under TauCeti. That is forced by dot notation:
+{forward_lean (ns := WeierstrassCurve.Affine.Point)}`Affine` is a reducible abbreviation for
+{name}`WeierstrassCurve`, so {forward}`WeierstrassCurve.Affine.f` applied to $`W` by dot notation is
+resolved by a direct lookup on the structure's namespace and a TauCeti-prefixed copy is never found.
+Writing $`f(W)` throughout instead would diverge from the source for no gain.
+{module}`TauCeti.RingTheory.AdjoinRoot.Basic` sets the same precedent for a file whose whole content
+extends a Mathlib namespace.
 
 ## Provenance
 
-Adapted, with the author's proofs, from Michael Stoll's `EllipticCurves` project
-(`github.com/MichaelStollBayreuth/EllipticCurves`, Apache-2.0, revision `66889eada51a`),
-`EllipticCurves/WeakMordellWeil.lean` lines 60-798, which are that file's Steps 2 and 3,
-the divisibility criterion opening its Step 4, and Step 4 itself — the kernel computation.
-The source is written against Lean `v4.32.0`; this is a forward port.
+Adapted, with the author's proofs, from Michael Stoll's EllipticCurves project
+([github.com/MichaelStollBayreuth/EllipticCurves][EllipticCurves], Apache-2.0, revision
+[66889eada51a][EllipticCurves-66889ea]), [EllipticCurves/WeakMordellWeil.lean][WeakMordellWeil]
+lines 60-798, which are that file's Steps 2 and 3, the divisibility criterion opening its Step 4,
+and Step 4 itself — the kernel computation. The source is written against Lean v4.32.0; this is a
+forward port.
 
 Two changes were made against the source. Stoll defines the square classes through a local
-abbreviation `Units.modPow`; here they are the quotient by `(powMonoidHom 2).range` directly, so
-that TauCeti carries a single spelling of square classes. In the kernel proofs this replaces the
-source's `Units.modPow.unit_eq_one_iff` step by
-`TauCeti.powMonoidHom_range_mk_eq_one_iff_exists_pow`, which says
-the same thing about this spelling, for any commutative monoid. `norm_mk_C_sub_X_add_fCofactor`
-is the source's Step 5 opening, `WeakMordellWeil.lean` lines 284-313, specialised here from the
-general `AdjoinRoot.norm_mk_C_sub_X_add`, which carries that attribution. The rest of that step —
-the induced norm map on square classes and the containment of the image of `μ` in its kernel — is
-`WeakMordellWeil.lean` lines 873-919. It is adapted rather than copied: Stoll builds the map as
-`Units.modPow.map (Algebra.norm K) 2` through his local square-class abbreviation, and the single
-spelling this repo carries makes it a `QuotientGroup.map` into `Kˣ ⧸ (powMonoidHom 2).range`
-instead. `discr_f` and `Δ_eq_sixteen_mul_discr_f` are the source's `discr_f` and `Δ_eq_discr_f` at
-its later revision `3bfe124`; `norm_mk_derivative_f` and `discr_f_eq_mul_sq_of_eval_eq_zero` are
-that revision's `norm_mk_derivative_f` (`SelmerGroup.lean`, there assuming `3 ≠ 0`) and
-`discr_f_eq_discr_fCofactor_mul_sq` (`WeakMordellWeil.lean`, there through a discriminant
-formula for products; here with the cofactor's discriminant written out and proved directly).
-`normM_neg_one` is that revision's lemma of the same name (`SelmerGroup.lean`).
+abbreviation Units.modPow; here they are the quotient by the range of {name}`powMonoidHom` at $`2`
+directly, so that TauCeti carries a single spelling of square classes. In the kernel proofs this
+replaces the source's unit-is-one criterion for Units.modPow step by
+{name}`TauCeti.powMonoidHom_range_mk_eq_one_iff_exists_pow`, which says the same thing about this
+spelling, for any commutative monoid.
+{forward (full := WeierstrassCurve.Affine.norm_mk_C_sub_X_add_fCofactor)}`norm_mk_C_sub_X_add_fCofactor`
+is the source's Step 5 opening, WeakMordellWeil.lean lines 284-313, specialised here from the
+general {name}`AdjoinRoot.norm_mk_C_sub_X_add`, which carries that attribution. The rest of that
+step — the induced norm map on square classes and the containment of the image of
+{forward (full := WeierstrassCurve.Affine.μ)}`μ` in its kernel — is WeakMordellWeil.lean lines
+873-919. It is adapted rather than copied: Stoll builds the map as Units.modPow.map applied to
+{name}`Algebra.norm` over $`K` and $`2` through his local square-class abbreviation, and the single
+spelling this repo carries makes it a {name}`QuotientGroup.map` into the quotient of $`K^\times` by
+the range of {name}`powMonoidHom` at $`2` instead.
+{forward (full := WeierstrassCurve.Affine.discr_f)}`discr_f` and
+{forward (full := WeierstrassCurve.Affine.Δ_eq_sixteen_mul_discr_f)}`Δ_eq_sixteen_mul_discr_f` are
+the source's {forward (full := WeierstrassCurve.Affine.discr_f)}`discr_f` and lemma relating
+$`\Delta` to the discriminant of $`f` at its later revision [3bfe124][EllipticCurves-3bfe124];
+{forward (full := WeierstrassCurve.Affine.norm_mk_derivative_f)}`norm_mk_derivative_f` and
+{forward (full := WeierstrassCurve.Affine.discr_f_eq_mul_sq_of_eval_eq_zero)}`discr_f_eq_mul_sq_of_eval_eq_zero`
+are that revision's
+{forward (full := WeierstrassCurve.Affine.norm_mk_derivative_f)}`norm_mk_derivative_f`
+({module -checked}`TauCeti.AlgebraicGeometry.EllipticCurve.MordellWeil.SelmerGroup`, there assuming
+$`3 \ne 0`) and lemma writing the discriminant of $`f` as the cofactor's discriminant times a square
+(WeakMordellWeil.lean, there through a discriminant formula for products; here with the cofactor's
+discriminant written out and proved directly).
+{forward (full := WeierstrassCurve.Affine.normM_neg_one)}`normM_neg_one` is that revision's lemma of
+the same name ({module -checked}`TauCeti.AlgebraicGeometry.EllipticCurve.MordellWeil.SelmerGroup`).
+
+[EllipticCurves]: https://github.com/MichaelStollBayreuth/EllipticCurves
+[EllipticCurves-66889ea]: https://github.com/MichaelStollBayreuth/EllipticCurves/tree/66889eada51a74c2f5dfb7fb5909b0b5a0a2d96e
+[WeakMordellWeil]: https://github.com/MichaelStollBayreuth/EllipticCurves/blob/66889eada51a74c2f5dfb7fb5909b0b5a0a2d96e/EllipticCurves/WeakMordellWeil.lean
+[EllipticCurves-3bfe124]: https://github.com/MichaelStollBayreuth/EllipticCurves/tree/3bfe12446d7b2f5ac5c4ca138c932620fe24331c
 -/
 
 public section
@@ -125,40 +165,42 @@ open Polynomial
 /-!
 ### Commutative-ring and polynomial identities
 
-These encode the multiplicativity of the `x - T` map on the level of coordinates, and are used
-only in the proof that `μ` is a homomorphism. The polynomial ones are sign normalisations: the
-representatives are naturally written `C x - X`, while `f` factors into `X - C x`, and each
-rewriting step below turns one into the other.
+These encode the multiplicativity of the $`x - T` map on the level of coordinates, and are used only
+in the proof that {forward (full := WeierstrassCurve.Affine.μ)}`μ` is a homomorphism. The polynomial
+ones are sign normalisations: the representatives are naturally written $`C(x) - X`, while
+{forward (full := WeierstrassCurve.Affine.f)}`f` factors into $`X - C(x)`, and each rewriting step
+below turns one into the other.
 -/
 
 section CommRing
 
 variable {R : Type*} [CommRing R]
 
-/-- If `a * b * c = 0`, then `a * b + a * c + b * c` is a square root of the product of `b * c - a`
-and its two analogues. -/
+/-- If $`a \cdot b \cdot c = 0`, then $`a \cdot b + a \cdot c + b \cdot c` is a square root of the
+product of $`b \cdot c - a` and its two analogues. -/
 private lemma sq_add_add_eq_mul_mul_of_mul_mul_eq_zero {a b c : R} (h : a * b * c = 0) :
     (a * b + a * c + b * c) ^ 2 = (b * c - a) * (a * c - b) * (a * b - c) := by
   grobner
 
-/-- If `a * d = 0` and `b * c = d - e ^ 2 * a`, then `d + e * a` is a square root of
-`(d - a) * b * c`. -/
+/-- If $`a \cdot d = 0` and $`b \cdot c = d - e^2 \cdot a`, then $`d + e \cdot a` is a square root
+of $`(d - a) \cdot b \cdot c`. -/
 private lemma sq_add_mul_eq_mul_mul_of_mul_eq_zero {a b c d e : R} (had : a * d = 0)
     (h : b * c = d - e ^ 2 * a) : (d + e * a) ^ 2 = (d - a) * b * c := by
   grobner
 
-/-- A corrected representative `C a - X + p`, with its linear part written as `X - C a`. -/
+/-- A corrected representative {lean}`C a - X + p`, with its linear part written as {lean}`X - C a`.
+-/
 private lemma C_sub_X_add_eq_sub_X_sub_C (a : R) (p : R[X]) :
     C a - X + p = p - (X - C a) := by
   ring
 
-/-- A product of three representatives `C x - X`, with every factor written as `X - C x`. -/
+/-- A product of three representatives $`C(x) - X`, with every factor written as $`X - C(x)`. -/
 private lemma C_sub_X_mul_mul_eq_neg (a b c : R) :
     (C a - X) * (C b - X) * (C c - X) = -((X - C a) * (X - C b) * (X - C c)) := by
   ring
 
 /-- A corrected representative times two plain ones, with every linear part written as
-`X - C x`. -/
+$`X - C(x)`. -/
 private lemma C_sub_X_add_mul_mul_eq_sub_mul_mul (a b c : R) (p : R[X]) :
     (C a - X + p) * (C b - X) * (C c - X) = (p - (X - C a)) * (X - C b) * (X - C c) := by
   ring
@@ -173,16 +215,17 @@ section CommRingCurve
 
 variable {R : Type*} [CommRing R] (W : Affine R)
 
-/-- The polynomial on the right hand side of a Weierstrass equation with `a₁ = a₃ = 0`.
+/-- The polynomial on the right hand side of a Weierstrass equation with $`a_1 = a_3 = 0`.
 
 Defined over a commutative ring: it is a polynomial in the coefficients and uses nothing about
-`R` beyond its ring structure. The descent constructions below specialise it to a field. -/
+{lean}`R` beyond its ring structure. The descent constructions below specialise it to a field. -/
 noncomputable abbrev f : R[X] := X ^ 3 + C W.a₂ * X ^ 2 + C W.a₄ * X + C W.a₆
 
-/-- The synthetic cofactor of `f` at `x`, defined for every `x` by the coefficients of synthetic
-division: it satisfies `fCofactor x * (X - C x) = f - C (f.eval x)` (`fCofactor_mul_eq`). It is
-the quotient of `f` by `X - x` exactly when `x` is a root of `f`, which is the case
-`f_eq_mul_of_eval_eq_zero` records. -/
+/-- The synthetic cofactor of {name}`f` at {lean}`x`, defined for every {lean}`x` by the
+coefficients of synthetic division: it satisfies
+$`\operatorname{fCofactor}(x)\,(X - C(x)) = f - C(f(x))` ({forward}`fCofactor_mul_eq`). It is the
+quotient of {name}`f` by $`X - x` exactly when {lean}`x` is a root of {name}`f`, which is the case
+{forward}`f_eq_mul_of_eval_eq_zero` records. -/
 noncomputable abbrev fCofactor (x : R) : R[X] :=
   X ^ 2 + C (x + W.a₂) * X + C (x ^ 2 + W.a₂ * x + W.a₄)
 
@@ -190,8 +233,8 @@ lemma monic_f : W.f.Monic := by
   simp only [f]
   monicity!
 
-/-- The derivative of `f`. Its values at the roots of `f` are what makes the corrected
-representative a unit; see `deriv_f_ne_zero`. -/
+/-- The derivative of {name}`f`. Its values at the roots of {name}`f` are what makes the corrected
+representative a unit; see {forward}`deriv_f_ne_zero`. -/
 lemma derivative_f : derivative W.f = C 3 * X ^ 2 + C (2 * W.a₂) * X + C W.a₄ := by
   simp [f, C_ofNat]
   ring
@@ -209,24 +252,26 @@ lemma equation_iff_eval_f_eq_sq [W.IsCharNeTwoNF] (x y : R) :
   rw [equation_iff x y, eq_comm]
   simp [f]
 
-/-- In a normal form for characteristic `≠ 2`, the negation involution on `y`-coordinates is
-`y ↦ -y`.
+/-- In a normal form for characteristic $`\ne 2`, the negation involution on {lean}`y`-coordinates
+is $`y \mapsto -y`.
 
-Not a `simp` lemma: the default `simp` set already reduces `negY` through the normal-form
-values of `a₁` and `a₃`. -/
+Not a {tactic}`simp` lemma: the default {tactic}`simp` set already reduces {name}`negY` through the
+normal-form values of {name}`a₁` and {name}`a₃`. -/
 lemma negY_of_isCharNeTwoNF [W.IsCharNeTwoNF] (x y : R) : W.negY x y = -y := by
   rw [negY, a₁_of_isCharNeTwoNF, a₃_of_isCharNeTwoNF]
   ring
 
-/-- In a normal form for characteristic `≠ 2`, `polynomialY` vanishes at every `(x, 0)`; at a point
-of the curve this is the condition for `(x, 0)` to have order dividing two. -/
+/-- In a normal form for characteristic $`\ne 2`, {name}`polynomialY` vanishes at every $`(x, 0)`;
+at a point of the curve this is the condition for $`(x, 0)` to have order dividing two. -/
 @[simp]
 lemma evalEval_polynomialY_zero_eq_zero_of_isCharNeTwoNF [W.IsCharNeTwoNF] (x : R) :
     W.polynomialY.evalEval x 0 = 0 := by
   rw [evalEval_polynomialY, a₁_of_isCharNeTwoNF, a₃_of_isCharNeTwoNF]
   ring
 
-/-- At a point of `W`, a nonzero value of `f x` forces the `y`-coordinate to be nonzero. -/
+/-- At a point of {lean}`W`, a nonzero value of $`f(x)` forces the {lean}`y`-coordinate to be
+nonzero.
+-/
 lemma y_ne_zero_of_eval_f_ne_zero {x y : R} (h : W.Equation x y)
     (hx : W.f.eval x ≠ 0) : y ≠ 0 := by
   rintro rfl
@@ -252,41 +297,45 @@ lemma f_eq_mul_of_eval_eq_zero {x : R} (hx : W.f.eval x = 0) :
   simp [fCofactor_mul_eq, hx]
 
 /-!
-### The norm at the `2`-torsion
+### The norm at the $`2`-torsion
 
-At a root `x` of `f` the descent map uses the corrected representative `x - T + fCofactor x`, and
-the norm condition on the image of the map is read off from its norm, which is a square. The
-computation is `AdjoinRoot.norm_mk_C_sub_X_add`, stated there for any monic polynomial split off
-a linear factor; here it is specialised to `f = fCofactor x * (X - C x)`. The other value the
-condition needs, the norm of `x - T` itself on the branch where that is already a unit, is
-`AdjoinRoot.norm_algebraMap_sub_root W.monic_f x`.
+At a root $`x` of {forward}`f` the descent map uses the corrected representative
+$`x - T + \operatorname{fCofactor}(x)`, and the norm condition on the image of the map is read off
+from its norm, which is a square. The computation is {name}`AdjoinRoot.norm_mk_C_sub_X_add`, stated
+there for any monic polynomial split off a linear factor; here it is specialised to
+$`f = \operatorname{fCofactor}(x)\,(X - C(x))`. The other value the condition needs, the norm of
+$`x - T` itself on the branch where that is already a unit, is
+{name}`AdjoinRoot.norm_algebraMap_sub_root` applied to {forward}`WeierstrassCurve.Affine.monic_f` of
+$`W` and $`x`.
 -/
 
-/-- At a root of `f`, the corrected representative `x - T + fCofactor x` has norm
-`(f' x) ^ 2`, where `f' x = 3 * x ^ 2 + 2 * a₂ * x + a₄`. This coefficient identity holds
-without a normal-form or ellipticity hypothesis. Over a field, `deriv_f_ne_zero` supplies the
-nonvanishing needed to read the norm as a square class of units. -/
+/-- At a root of {name}`f`, the corrected representative $`x - T + \operatorname{fCofactor}(x)` has
+norm $`(f' x)^2`, where $`f'(x) = 3 \cdot x^2 + 2 \cdot a_2 \cdot x + a_4`. This coefficient
+identity holds without a normal-form or ellipticity hypothesis. Over a field,
+{forward}`deriv_f_ne_zero` supplies the nonvanishing needed to read the norm as a square class of
+units. -/
 theorem norm_mk_C_sub_X_add_fCofactor {x : R} (hx : W.f.eval x = 0) :
     Algebra.norm R (AdjoinRoot.mk W.f (C x - X + W.fCofactor x))
       = (3 * x ^ 2 + 2 * W.a₂ * x + W.a₄) ^ 2 := by
   rw [AdjoinRoot.norm_mk_C_sub_X_add (W.monic_fCofactor x) (W.f_eq_mul_of_eval_eq_zero hx),
     W.eval_fCofactor_self]
 
-/-- Any factorization of `f` by `X - C x` has `fCofactor x` as its other factor. -/
+/-- Any factorization of {name}`f` by {lean}`X - C x` has $`\operatorname{fCofactor}(x)` as its
+other factor. -/
 lemma fCofactor_eq_of_f_eq_mul {x : R} {q : R[X]} (hf : W.f = q * (X - C x)) :
     W.fCofactor x = q := by
   have hx : W.f.eval x = 0 := by rw [hf]; simp
   exact (monic_X_sub_C x).isRegular.right <| (W.f_eq_mul_of_eval_eq_zero hx).symm.trans hf
 
-/-- A root `t ≠ e` of `f` is a root of the cofactor `fCofactor e`, since
-`f = fCofactor e · (X - e)`. -/
+/-- A root $`t \ne e` of {name}`f` is a root of the cofactor {lean}`W.fCofactor e`, since
+{lean}`W.f = W.fCofactor e * (X - C e)`. -/
 lemma isRoot_fCofactor_of_ne [IsDomain R] {e t : R} (he : W.f.eval e = 0)
     (ht : W.f.eval t = 0) (hte : t ≠ e) : (W.fCofactor e).IsRoot t := by
   rw [W.f_eq_mul_of_eval_eq_zero he, eval_mul, eval_sub, eval_X, eval_C] at ht
   exact (mul_eq_zero.mp ht).resolve_right (sub_ne_zero.mpr hte)
 
-/-- A root `r` of the cofactor `fCofactor e` splits it as `(X - r) (X - r')`, where
-`r' = -(e + a₂) - r` is the other root. -/
+/-- A root {lean}`r` of the cofactor {lean}`W.fCofactor e` splits it as $`(X - r)(X - r')`, where
+$`r' = -(e + a_2) - r` is the other root. -/
 lemma fCofactor_eq_mul_of_isRoot {e r : R} (hr : (W.fCofactor e).IsRoot r) :
     W.fCofactor e = (X - C r) * (X - C (-(e + W.a₂) - r)) := by
   have hr' : e ^ 2 + W.a₂ * e + W.a₄ = -r ^ 2 - (e + W.a₂) * r := by
@@ -314,21 +363,22 @@ lemma separable_f [W.IsElliptic] [W.IsCharNeTwoNF] : W.f.Separable := by
 lemma squarefree_f [W.IsElliptic] [W.IsCharNeTwoNF] : Squarefree W.f :=
   (separable_f W).squarefree
 
-/-- At a root `x` of `f`, the cofactor `fCofactor x` is coprime to `X - C x` when `W` is elliptic
-and in characteristic `≠ 2` normal form, because `f = fCofactor x * (X - C x)` is separable. -/
+/-- At a root {lean}`x` of {name}`f`, the cofactor $`\operatorname{fCofactor}(x)` is coprime to
+{lean}`X - C x` when {lean}`W` is elliptic and in characteristic $`\ne 2` normal form, because
+$`f = \operatorname{fCofactor}(x)\,(X - C(x))` is separable. -/
 lemma isCoprime_fCofactor_X_sub_C [W.IsElliptic] [W.IsCharNeTwoNF] {x : R}
     (hx : W.f.eval x = 0) : IsCoprime (W.fCofactor x) (X - C x) :=
   (W.f_eq_mul_of_eval_eq_zero hx ▸ separable_f W).isCoprime
 
-/-- The cubic quotient algebra `R[X]/(f)`. It is étale when `W` is elliptic and in
-characteristic `≠ 2` normal form, by `separable_f`. -/
+/-- The cubic quotient algebra $`R[X]/(f)`. It is étale when {lean}`W` is elliptic and in
+characteristic $`\ne 2` normal form, by {name}`separable_f`. -/
 abbrev A : Type _ := AdjoinRoot W.f
 
-/-- The quotient algebra of the cofactor `fCofactor x`. -/
+/-- The quotient algebra of the cofactor $`\operatorname{fCofactor}(x)`. -/
 abbrev A' (x : R) : Type _ := AdjoinRoot (W.fCofactor x)
 
-/-- The Chinese Remainder Theorem isomorphism `R[X]⧸f ≃ R × R[X]⧸cf`, where `cf` is the cofactor
-`f / (X - x)`. -/
+/-- The Chinese Remainder Theorem isomorphism $`R[X]/f \simeq R \times R[X]/cf`, where $`cf` is the
+cofactor $`f / (X - x)`. -/
 noncomputable def equivProdA' [W.IsElliptic] [W.IsCharNeTwoNF] {x : R} (hx : W.f.eval x = 0) :
     W.A ≃+* R × W.A' x :=
   let eA : W.A ≃+* R[X] ⧸ (Ideal.span {X - C x} * Ideal.span {W.fCofactor x}) :=
@@ -346,10 +396,10 @@ lemma equivProdA'_apply [W.IsElliptic] [W.IsCharNeTwoNF] {x : R} (hx : W.f.eval 
     W.equivProdA' hx (AdjoinRoot.mk W.f p) = (p.eval x, AdjoinRoot.mk (W.fCofactor x) p) :=
   (rfl)
 
-/-- Two classes in `W.A` agree exactly when they agree in both factors of the Chinese Remainder
-decomposition at a root of `f`. This is not a corollary of `AdjoinRoot.mk_eq_mk`, which reads the
-equality as a divisibility by `f`: here the point is that the divisibility is detected by the two
-factors separately. -/
+/-- Two classes in {lean}`W.A` agree exactly when they agree in both factors of the Chinese
+Remainder decomposition at a root of {name}`f`. This is not a corollary of
+{name}`AdjoinRoot.mk_eq_mk`, which reads the equality as a divisibility by {name}`f`: here the point
+is that the divisibility is detected by the two factors separately. -/
 lemma mk_eq_mk_iff [W.IsElliptic] [W.IsCharNeTwoNF] {x : R} (hx : W.f.eval x = 0) {p q : R[X]} :
     AdjoinRoot.mk W.f p = AdjoinRoot.mk W.f q ↔
       p.eval x = q.eval x ∧ AdjoinRoot.mk (W.fCofactor x) p = AdjoinRoot.mk (W.fCofactor x) q := by
@@ -357,8 +407,9 @@ lemma mk_eq_mk_iff [W.IsElliptic] [W.IsCharNeTwoNF] {x : R} (hx : W.f.eval x = 0
   simpa only [equivProdA'_apply] using Prod.mk_inj
 
 variable {W} in
-/-- When `W` is elliptic and in characteristic `≠ 2` normal form, then at a root `x` of `f` the
-corrected representative `x - T + fCofactor x` is a unit of the cubic quotient algebra. -/
+/-- When {lean}`W` is elliptic and in characteristic $`\ne 2` normal form, then at a root {lean}`x`
+of {name}`f` the corrected representative $`x - T + \operatorname{fCofactor}(x)` is a unit of the
+cubic quotient algebra. -/
 lemma isUnit_mk_sub_X_add_fCofactor_of_eval_f_eq_zero [W.IsElliptic] [W.IsCharNeTwoNF] {x : R}
     (h : W.f.eval x = 0) :
     IsUnit <| AdjoinRoot.mk W.f <| C x - X + W.fCofactor x := by
@@ -373,22 +424,22 @@ section SquareClasses
 
 variable {W}
 
-/-- The group of square classes of units of `W.A`, over any commutative coefficient ring. -/
+/-- The group of square classes of units of {lean}`W.A`, over any commutative coefficient ring. -/
 abbrev M : Type _ := W.Aˣ ⧸ (powMonoidHom 2 : W.Aˣ →* W.Aˣ).range
 
-/-- **The square classes of `W.A` form a commutative group.** This is the target of the descent
-map: `μ` lands in `W.M`. Every element squares to `1` by
-`QuotientGroup.pow_eq_one_quotient_range_powMonoidHom` (equivalently `M.inv_eq_self`: every
-element is its own inverse), so `W.M` is an elementary abelian `2`-group.
+/-- *The square classes of {lean}`W.A` form a commutative group.* This is the target of the descent
+map: {forward}`μ` lands in {lean}`W.M`. Every element squares to $`1` by
+{name}`QuotientGroup.pow_eq_one_quotient_range_powMonoidHom` (equivalently {forward}`M.inv_eq_self`:
+every element is its own inverse), so {lean}`W.M` is an elementary abelian $`2`-group.
 
-The instance is stated rather than left to `inferInstance`: the latter succeeds on the spot, but
-instance search does not find it at the use sites below (e.g. for `mul_right_comm` in
-`μX_mul_mul_eq_one`) unless it is declared here. -/
+The instance is stated rather than left to {name}`inferInstance`: the latter succeeds on the spot,
+but instance search does not find it at the use sites below (e.g. for {name}`mul_right_comm` in
+{forward}`μX_mul_mul_eq_one`) unless it is declared here. -/
 noncomputable instance M.instCommGroup : CommGroup W.M := inferInstance
 
-/-- The product of the classes of three units of `W.A` is trivial exactly when their product is a
-square in `W.A`. This is the shape in which multiplicativity of the `x - T` map is proved: each
-case exhibits an explicit square root of the product of the three representatives. -/
+/-- The product of the classes of three units of {lean}`W.A` is trivial exactly when their product
+is a square in {lean}`W.A`. This is the shape in which multiplicativity of the $`x - T` map is
+proved: each case exhibits an explicit square root of the product of the three representatives. -/
 lemma M.mk_mul_mk_mul_mk_eq_one_iff {a b c : W.A} (ha : IsUnit a) (hb : IsUnit b)
     (hc : IsUnit c) :
     (ha.unit : W.M) * hb.unit * hc.unit = 1 ↔ ∃ z, z ^ 2 = a * b * c := by
@@ -419,9 +470,9 @@ lemma degree_f : W.f.degree = 3 := by
   rw [degree_eq_natDegree W.f_ne_zero, natDegree_f]
   rfl
 
-/-- A polynomial of degree at most `2` has degree less than that of `f`, which has degree `3`.
-Supplies the degree side conditions of `AdjoinRoot.mk_eq_mk_iff_of_degree_lt` for the relator
-`f`. -/
+/-- A polynomial of degree at most $`2` has degree less than that of {name}`f`, which has degree
+$`3`. Supplies the degree side conditions of {name}`AdjoinRoot.mk_eq_mk_iff_of_degree_lt` for the
+relator {name}`f`. -/
 lemma degree_lt_degree_f {p : K[X]} (hp : p.natDegree ≤ 2) : p.degree < W.f.degree :=
   degree_lt_degree <| by rw [natDegree_f]; lia
 
@@ -429,14 +480,14 @@ lemma natDegree_fCofactor (x : K) : (W.fCofactor x).natDegree = 2 := by
   simp only [fCofactor]
   compute_degree!
 
-/-- A polynomial of degree at most `1` has degree less than that of `fCofactor x`, which has
-degree `2`. Supplies the degree side conditions of `AdjoinRoot.mk_eq_mk_iff_of_degree_lt` for the
-relator `fCofactor x`. -/
+/-- A polynomial of degree at most $`1` has degree less than that of $`\operatorname{fCofactor}(x)`,
+which has degree $`2`. Supplies the degree side conditions of
+{name}`AdjoinRoot.mk_eq_mk_iff_of_degree_lt` for the relator $`\operatorname{fCofactor}(x)`. -/
 lemma degree_lt_degree_fCofactor (x : K) {p : K[X]} (hp : p.natDegree ≤ 1) :
     p.degree < (W.fCofactor x).degree :=
   degree_lt_degree <| by rw [natDegree_fCofactor]; lia
 
-/-- At a root of `f`, its derivative does not vanish. -/
+/-- At a root of {name}`f`, its derivative does not vanish. -/
 lemma deriv_f_ne_zero [W.IsElliptic] [W.IsCharNeTwoNF] {x : K} (hx : W.f.eval x = 0) :
     3 * x ^ 2 + 2 * W.a₂ * x + W.a₄ ≠ 0 := by
   have hc := ((separable_def W.f).mp W.separable_f).map (evalRingHom x)
@@ -445,7 +496,7 @@ lemma deriv_f_ne_zero [W.IsElliptic] [W.IsCharNeTwoNF] {x : K} (hx : W.f.eval x 
       eval_C, eval_pow, eval_X] using hc
   exact hu.ne_zero
 
-/-- The point `(x, 0)` at a root of `f` lies on the curve. -/
+/-- The point $`(x, 0)` at a root of {name}`f` lies on the curve. -/
 lemma nonsingular_of_eval_f_eq_zero [W.IsElliptic] [W.IsCharNeTwoNF] {x : K} (hx : W.f.eval x = 0) :
     W.Nonsingular x 0 :=
   (equation_iff_nonsingular_of_Δ_ne_zero W.isUnit_Δ.ne_zero).mp
@@ -469,7 +520,7 @@ lemma ringChar_ne_two [W.IsElliptic] [W.IsCharNeTwoNF] : ringChar K ≠ 2 := by
   linear_combination (-32 * W.a₂ ^ 3 * W.a₆ + 8 * W.a₂ ^ 2 * W.a₄ ^ 2 - 32 * W.a₄ ^ 3
     - 216 * W.a₆ ^ 2 + 144 * W.a₂ * W.a₄ * W.a₆) * h2
 
-/-- The discriminant of the cubic `f`, in terms of the coefficients of `W`. -/
+/-- The discriminant of the cubic {name}`f`, in terms of the coefficients of {lean}`W`. -/
 lemma discr_f : W.f.discr = W.a₂ ^ 2 * W.a₄ ^ 2 - 4 * W.a₄ ^ 3 - 4 * W.a₂ ^ 3 * W.a₆
     - 27 * W.a₆ ^ 2 + 18 * W.a₂ * W.a₄ * W.a₆ := by
   nontriviality K
@@ -477,9 +528,9 @@ lemma discr_f : W.f.discr = W.a₂ ^ 2 * W.a₄ ^ 2 - 4 * W.a₄ ^ 3 - 4 * W.a�
   simp only [f, coeff_add, coeff_C_mul, coeff_X_pow, coeff_C, coeff_X]
   norm_num
 
-/-- At a root `x` of `f`, the discriminant of `f` is the discriminant
-`(x + a₂)² - 4 (x² + a₂x + a₄)` of the cofactor `fCofactor x` times the square of the derivative
-`f' x = 3x² + 2a₂x + a₄`. -/
+/-- At a root {lean}`x` of {name}`f`, the discriminant of {name}`f` is the discriminant
+$`(x + a_2)^2 - 4 (x^2 + a_2x + a_4)` of the cofactor $`\operatorname{fCofactor}(x)` times the
+square of the derivative $`f' x = 3x^2 + 2a_2x + a_4`. -/
 lemma discr_f_eq_mul_sq_of_eval_eq_zero {x : K} (hx : W.f.eval x = 0) :
     W.f.discr = ((x + W.a₂) ^ 2 - 4 * (x ^ 2 + W.a₂ * x + W.a₄)) *
       (3 * x ^ 2 + 2 * W.a₂ * x + W.a₄) ^ 2 := by
@@ -489,9 +540,9 @@ lemma discr_f_eq_mul_sq_of_eval_eq_zero {x : K} (hx : W.f.eval x = 0) :
   linear_combination (18 * W.a₂ * W.a₄ - 4 * W.a₂ ^ 3
     - 27 * (W.a₆ - (x ^ 3 + W.a₂ * x ^ 2 + W.a₄ * x))) * hx
 
-/-- The norm of `f'(T)` in `K[X] ⧸ (f)` is `-disc f`. This holds in every characteristic: the norm
-is the resultant of `f` and `f'`, and since `f` is monic that resultant does not depend on the
-degree at which `f'` is read. -/
+/-- The norm of $`f'(T)` in $`K[X] / (f)` is $`-\operatorname{disc}(f)`. This holds in every
+characteristic: the norm is the resultant of {name}`f` and $`f'`, and since {name}`f` is monic that
+resultant does not depend on the degree at which $`f'` is read. -/
 lemma norm_mk_derivative_f :
     Algebra.norm K (AdjoinRoot.mk W.f (derivative W.f)) = -W.f.discr := by
   nontriviality K
@@ -500,17 +551,19 @@ lemma norm_mk_derivative_f :
     resultant_deriv (by rw [degree_f]; norm_num), W.monic_f.leadingCoeff, natDegree_f]
   norm_num
 
-/-- In characteristic `≠ 2` normal form the discriminant of `W` is `16` times that of the cubic
-`f`. The two differ by a unit at a prime not above `2`, but not at a prime above `2`: there, if
-`a₂`, `a₄` and `a₆` are integral, `Δ` is never a unit while `disc f` can be. -/
+/-- In characteristic $`\ne 2` normal form the discriminant of {lean}`W` is $`16` times that of the
+cubic {name}`f`. The two differ by a unit at a prime not above $`2`, but not at a prime above $`2`:
+there, if {name}`a₂`, {name}`a₄` and {name}`a₆` are integral, {name}`Δ` is never a unit while
+$`\operatorname{disc}(f)` can be. -/
 lemma Δ_eq_sixteen_mul_discr_f [W.IsCharNeTwoNF] : W.Δ = 16 * W.f.discr := by
   nontriviality K
   rw [Δ_of_isCharNeTwoNF W, W.discr_f]
   ring
 
-/-- **Every class in `W.A` is represented by a polynomial of degree at most `2`.** Over a
-nontrivial ring the bound is `natDegree f - 1 = 2`; over the trivial ring every class is `0`. This
-is the normal form the kernel computation reduces to before multiplying by a linear class. -/
+/-- *Every class in {lean}`W.A` is represented by a polynomial of degree at most $`2`.* Over a
+nontrivial ring the bound is $`\operatorname{natDegree}(f) - 1 = 2`; over the trivial ring every
+class is $`0`. This is the normal form the kernel computation reduces to before multiplying by a
+linear class. -/
 lemma exists_mk_quadratic_eq (a : W.A) :
     ∃ r s t, a = AdjoinRoot.mk W.f (C r * X ^ 2 + C s * X + C t) := by
   by_cases hK : Subsingleton K
@@ -522,9 +575,9 @@ lemma exists_mk_quadratic_eq (a : W.A) :
   exact ⟨_, _, _, congrArg (AdjoinRoot.mk W.f) <|
     eq_quadratic_of_degree_le_two <| Order.lt_succ_iff.mp hp⟩
 
-/-- **Every class in `W.A' x` is represented by a polynomial of degree at most `1`.** This is
-`exists_mk_quadratic_eq` for the cofactor, where over a nontrivial ring the bound is
-`natDegree (fCofactor x) - 1 = 1`. -/
+/-- *Every class in {lean}`W.A' x` is represented by a polynomial of degree at most $`1`.* This is
+{name}`exists_mk_quadratic_eq` for the cofactor, where over a nontrivial ring the bound is
+$`\operatorname{natDegree}(\operatorname{fCofactor}(x)) - 1 = 1`. -/
 lemma exists_mk_linear_eq {x : K} (a : W.A' x) :
     ∃ r s, a = AdjoinRoot.mk (W.fCofactor x) (C r * X + C s) := by
   by_cases hK : Subsingleton K
@@ -566,10 +619,10 @@ private lemma f_dvd_of_fCofactor_dvd {x r s : K} (hx : W.f.eval x = 0) (hr : r �
   simp only [C_eq_algebraMap]
   algebra
 
-/-- **Multiplying a quadratic representative with a nonzero leading coefficient by a suitable
-linear class lowers its degree to `1`.** This is the reduction step of the kernel computation: it
-trades the quadratic normal form of `exists_mk_quadratic_eq` for a linear one, at the cost of a
-factor `X - C ξ` whose `ξ` the statement produces. -/
+/-- *Multiplying a quadratic representative with a nonzero leading coefficient by a suitable linear
+class lowers its degree to $`1`.* This is the reduction step of the kernel computation: it trades
+the quadratic normal form of {name}`exists_mk_quadratic_eq` for a linear one, at the cost of a
+factor $`X - C \xi` whose $`\xi` the statement produces. -/
 lemma exists_X_sub_C_mul_eq (r s t : K) (hr : r ≠ 0) :
     ∃ ξ l m, AdjoinRoot.mk W.f (X - C ξ) * AdjoinRoot.mk W.f (C r * X ^ 2 + C s * X + C t) =
        AdjoinRoot.mk W.f (C l * X + C m) := by
@@ -616,7 +669,7 @@ lemma y_eq_zero_of_eval_f_eq_zero {x y : K} (h : W.Equation x y) (hf : W.f.eval 
 end
 
 /-!
-### The `x - T` map on coordinates and points
+### The $`x - T` map on coordinates and points
 -/
 
 section Descent
@@ -628,30 +681,30 @@ section μX
 variable [W.IsElliptic]
 
 open Classical in
-/-- The descent or `x - T` map on `x`-coordinates: it sends `x` to the square class of `x - T`
-if `f x ≠ 0`, and otherwise to the square class of the corrected representative
-`x - T + fCofactor x`, which is a unit even though `x - T` is not.
+/-- The descent or $`x - T` map on {lean}`x`-coordinates: it sends {lean}`x` to the square class of
+$`x - T` if $`f x \ne 0`, and otherwise to the square class of the corrected representative
+$`x - T + \operatorname{fCofactor}(x)`, which is a unit even though $`x - T` is not.
 
-`Classical` decidability is used for the branch: `μX` is noncomputable regardless, so requiring
-`DecidableEq K` here would buy nothing. -/
+{name}`Classical.propDecidable` decidability is used for the branch: {name}`μX` is noncomputable
+regardless, so requiring {lean}`DecidableEq K` here would buy nothing. -/
 noncomputable def μX (x : K) : W.M :=
   if hx : W.f.eval x = 0
     then (isUnit_mk_sub_X_add_fCofactor_of_eval_f_eq_zero hx).unit
     else (isUnit_mk_sub_X_of_eval_f_ne_zero hx).unit
 
-/-- The value of `μX` on the branch where `x` is a root of `f`, namely the square class of the
-corrected representative `x - T + fCofactor x`.
+/-- The value of {name}`μX` on the branch where {lean}`x` is a root of {name}`f`, namely the square
+class of the corrected representative $`x - T + \operatorname{fCofactor}(x)`.
 
-Not a `simp` lemma: the right-hand side mentions the hypothesis proof `hx`, so it cannot serve
-as a rewrite rule. Every use site names it explicitly. -/
+Not a {tactic}`simp` lemma: the right-hand side mentions the hypothesis proof {lean}`hx`, so it
+cannot serve as a rewrite rule. Every use site names it explicitly. -/
 lemma μX_of_eval_f_eq_zero {x : K} (hx : W.f.eval x = 0) :
     W.μX x = (isUnit_mk_sub_X_add_fCofactor_of_eval_f_eq_zero hx).unit := by
   simp only [μX, dite_eq_left hx]
 
-/-- The value of `μX` on the branch where `x` is not a root of `f`, namely the square class of
-`x - T`.
+/-- The value of {name}`μX` on the branch where {lean}`x` is not a root of {name}`f`, namely the
+square class of $`x - T`.
 
-Not a `simp` lemma, for the same reason as `μX_of_eval_f_eq_zero`. -/
+Not a {tactic}`simp` lemma, for the same reason as {name}`μX_of_eval_f_eq_zero`. -/
 lemma μX_of_eval_f_ne_zero {x : K} (hx : W.f.eval x ≠ 0) :
     W.μX x = (isUnit_mk_sub_X_of_eval_f_ne_zero hx).unit := by
   simp only [μX, dite_eq_right hx]
@@ -662,8 +715,8 @@ section μ₀
 
 variable [W.IsElliptic]
 
-/-- The descent or `x - T` map `μ₀` on the group of points of an affine Weierstrass curve.
-This is a plain map; it is upgraded to a group homomorphism `μ` below. -/
+/-- The descent or $`x - T` map {name}`μ₀` on the group of points of an affine Weierstrass curve.
+This is a plain map; it is upgraded to a group homomorphism {forward}`μ` below. -/
 noncomputable def μ₀ : W.Point → W.M
   | 0 => 1
   | .some x _ _ => W.μX x
@@ -671,12 +724,13 @@ noncomputable def μ₀ : W.Point → W.M
 /-- The descent map sends the point at infinity to the trivial square class. -/
 @[simp] lemma μ₀_zero : W.μ₀ 0 = 1 := (rfl)
 
-/-- On an affine point the descent map is the coordinate-level map `μX` applied to the
-`x`-coordinate: it does not see `y`. -/
+/-- On an affine point the descent map is the coordinate-level map {name}`μX` applied to the
+{lean}`x`-coordinate: it does not see {lean}`y`. -/
 @[simp] lemma μ₀_some {x y : K} (h : W.Nonsingular x y) : W.μ₀ (.some x y h) = W.μX x := (rfl)
 
-/-- **The descent map takes negation to inversion.** Since `μ₀ P` and `μ₀ (-P)` are computed from
-the same `x`-coordinate, this is the statement that each square class is its own inverse. -/
+/-- *The descent map takes negation to inversion.* Since {lean}`μ₀ P` and {lean}`μ₀ (-P)` are
+computed from the same $`x`-coordinate, this is the statement that each square class is its own
+inverse. -/
 lemma μ₀_mul_eq_one (P : W.Point) : W.μ₀ P * W.μ₀ (-P) = 1 := by
   match P with
   | 0 => simp
@@ -690,17 +744,17 @@ instance requires, so every declaration below that adds points in `W.Point` need
 variable [DecidableEq K]
 
 /-!
-### Step 3: `μ` is a homomorphism
+### Step 3: {forward}`μ` is a homomorphism
 
 Multiplicativity is the statement that the square classes of three collinear points multiply to
-`1`. The proof splits on how many of the three `x`-coordinates are roots of `f`, i.e. on how many
-of the points are `2`-torsion, and in each case exhibits an explicit square root of the product of
-the three representatives.
+$`1`. The proof splits on how many of the three $`x`-coordinates are roots of {forward}`f`, i.e. on
+how many of the points are $`2`-torsion, and in each case exhibits an explicit square root of the
+product of the three representatives.
 -/
 
-/-- **Three collinear points cut `f` down to a square.** If three affine points sum to `0`, the
-product of the three linear factors `X - C x` is `f` minus the square of a polynomial of degree
-at most `1`, namely the line through them. -/
+/-- *Three collinear points cut {name}`f` down to a square.* If three affine points sum to $`0`, the
+product of the three linear factors $`X - C(x)` is {name}`f` minus the square of a polynomial of
+degree at most $`1`, namely the line through them. -/
 lemma Point.exists_polynomial_factorization_of_some_add_some_add_some_eq_zero
     {xP yP xQ yQ xR yR : K}
     (hP : W.Nonsingular xP yP) (hQ : W.Nonsingular xQ yQ) (hR : W.Nonsingular xR yR)
@@ -827,9 +881,10 @@ private lemma μX_mul_mul_eq_one_of_eval_f_eq_zero (h : W.f.eval xP = 0) :
     exact μX_mul_mul_eq_one_of_eval_f_eq_zero_of_eval_f_eq_zero hP hR hQ hPQR h hR₀
   exact μX_mul_mul_eq_one_of_eval_f_eq_zero_of_ne_of_ne hP hQ hR hPQR h hQ₀ hR₀
 
-/-- **Multiplicativity at the level of `x`-coordinates.** If three affine points sum to `0`, the
-product of the three square classes is trivial. This is the coordinate-level heart of the proof
-that `μ` is a homomorphism; the case split is on how many of the three points are `2`-torsion. -/
+/-- *Multiplicativity at the level of $`x`-coordinates.* If three affine points sum to $`0`, the
+product of the three square classes is trivial. This is the coordinate-level heart of the proof that
+{forward}`μ` is a homomorphism; the case split is on how many of the three points are $`2`-torsion.
+-/
 lemma μX_mul_mul_eq_one : W.μX xP * W.μX xQ * W.μX xR = 1 := by
   rcases eq_or_ne (W.f.eval xP) 0 with HP | HP
   · exact μX_mul_mul_eq_one_of_eval_f_eq_zero hP hQ hR hPQR HP
@@ -850,9 +905,9 @@ lemma μX_mul_mul_eq_one : W.μX xP * W.μX xQ * W.μX xR = 1 := by
 
 end μ₀_helper_lemmas
 
-/-- **Multiplicativity of the descent map on collinear triples.** `μX_mul_mul_eq_one` lifted from
-`x`-coordinates to points, including the degenerate cases where one of the three is `0`. This is
-exactly the hypothesis `MonoidHom.ofMapMulMulEqOne` needs to build `μ`. -/
+/-- *Multiplicativity of the descent map on collinear triples.* {name}`μX_mul_mul_eq_one` lifted
+from $`x`-coordinates to points, including the degenerate cases where one of the three is $`0`. This
+is exactly the hypothesis {name}`MonoidHom.ofMapMulMulEqOne` needs to build {forward}`μ`. -/
 lemma μ₀_mul_mul_eq_one_of_add_add_eq_zero {P Q R : W.Point} (hPQR : P + Q + R = 0) :
     μ₀ P * μ₀ Q * μ₀ R = 1 := by
   match P, Q, R with
@@ -867,22 +922,22 @@ lemma μ₀_mul_mul_eq_one_of_add_add_eq_zero {P Q R : W.Point} (hPQR : P + Q + 
     simp only [μ₀_some]
     exact μX_mul_mul_eq_one hP hQ hR hPQR
 
-/-- **The descent, or `x - T`, map as a group homomorphism.** -/
+/-- *The descent, or $`x - T`, map as a group homomorphism.* -/
 noncomputable def μ : Multiplicative W.Point →* W.M :=
   .ofMapMulMulEqOne (f := μ₀ ∘ Multiplicative.toAdd) (by simp) fun P' Q' R' ↦ by
     simp_rw [← toAdd_eq_zero, toAdd_mul, Function.comp_apply]
     exact μ₀_mul_mul_eq_one_of_add_add_eq_zero
 
-/-- The homomorphism `μ` agrees with the underlying map `μ₀`. This is the characteristic lemma
-for `μ`, and the `simp` normal form: use sites rewrite with it rather than unfolding the
-`MonoidHom.ofMapMulMulEqOne` that defines `μ`. -/
+/-- The homomorphism {name}`μ` agrees with the underlying map {name}`μ₀`. This is the characteristic
+lemma for {name}`μ`, and the {tactic}`simp` normal form: use sites rewrite with it rather than
+unfolding the {name}`MonoidHom.ofMapMulMulEqOne` that defines {name}`μ`. -/
 @[simp]
 lemma μ_apply (P : W.Point) : μ (.ofAdd P) = μ₀ P := by
   simp [μ]
 
-/-- **The descent map kills doubled points.** Consequently `μ` factors through the quotient of
-`W.Point` by its doubled points, which is what makes it a descent map: the image of `μ` can only
-detect a point up to adding `2 • Q`. -/
+/-- *The descent map kills doubled points.* Consequently {name}`μ` factors through the quotient of
+{lean}`W.Point` by its doubled points, which is what makes it a descent map: the image of {name}`μ`
+can only detect a point up to adding $`2 \cdot Q`. -/
 @[simp]
 lemma μ₀_two_nsmul (P : W.Point) : W.μ₀ (2 • P) = 1 := by
   rw [← μ_apply, ofAdd_nsmul, map_pow, QuotientGroup.pow_eq_one_quotient_range_powMonoidHom]
@@ -890,10 +945,10 @@ lemma μ₀_two_nsmul (P : W.Point) : W.μ₀ (2 • P) = 1 := by
 /-!
 ### The divisibility criterion
 
-What belongs here is the criterion the kernel computation runs on, namely that divisibility by
-`2` is equivalent to an explicit polynomial identity. `exists_eq_two_smul_iff'` restates it inside
-`W.A`, which is the form the square-class argument consumes; the section below runs that argument
-and concludes in `ker_μ_eq`.
+What belongs here is the criterion the kernel computation runs on, namely that divisibility by $`2`
+is equivalent to an explicit polynomial identity. {forward}`exists_eq_two_smul_iff'` restates it
+inside {forward}`WeierstrassCurve.Affine.A` of $`W`, which is the form the square-class argument
+consumes; the section below runs that argument and concludes in {forward}`ker_μ_eq`.
 -/
 
 /- Reverse direction of `exists_eq_two_smul_iff`, in terms of the coefficient identities of
@@ -927,8 +982,8 @@ private lemma exists_eq_two_smul_of_identities {x y ξ l m : K} (h : W.Nonsingul
     a₁_of_isCharNeTwoNF, zero_mul, add_zero]
   linear_combination H₂
 
-/-- **A nonsingular affine point is divisible by `2` exactly when an explicit polynomial identity
-has a solution.** -/
+/-- *A nonsingular affine point is divisible by $`2` exactly when an explicit polynomial identity
+has a solution.* -/
 lemma exists_eq_two_smul_iff {x y : K} (h : W.Nonsingular x y) :
     (∃ P, Point.some x y h = 2 • P) ↔
       ∃ ξ l m, (X - C ξ) ^ 2 * (X - C x) = W.f - (C l * X + C m) ^ 2 := by
@@ -942,7 +997,7 @@ lemma exists_eq_two_smul_iff {x y : K} (h : W.Nonsingular x y) :
   exact exists_eq_two_smul_of_identities h (by simpa using congrArg (-·) (H' 2))
     (by simpa using H' 1) (by simpa using congrArg (-·) (H' 0))
 
-/-- The criterion of `exists_eq_two_smul_iff` restated as an identity in `W.A`. -/
+/-- The criterion of {name}`exists_eq_two_smul_iff` restated as an identity in {lean}`W.A`. -/
 lemma exists_eq_two_smul_iff' {x y : K} (h : W.Nonsingular x y) :
     (∃ P, Point.some x y h = 2 • P) ↔
       ∃ ξ l m, AdjoinRoot.mk W.f ((X - C ξ) ^ 2 * (X - C x)) =
@@ -958,12 +1013,12 @@ lemma exists_eq_two_smul_iff' {x y : K} (h : W.Nonsingular x y) :
     linear_combination -hf
 
 /-!
-### The kernel of the `x - T` map
+### The kernel of the $`x - T` map
 
-Both inclusions of `ker_μ_eq`. That `2 • P` is killed is `μ₀_two_nsmul`; the converse is trivial at
-the point at infinity and, at an affine point, splits on whether `f` vanishes at the `x`-coordinate.
-Each affine branch feeds the criterion of the previous section a square root extracted from
-`μ (some x y h) = 1`.
+Both inclusions of {forward}`ker_μ_eq`. That $`2 \cdot P` is killed is {forward}`μ₀_two_nsmul`; the
+converse is trivial at the point at infinity and, at an affine point, splits on whether {forward}`f`
+vanishes at the $`x`-coordinate. Each affine branch feeds the criterion of the previous section a
+square root extracted from $`\mu(\operatorname{some}(x, y, h)) = 1`.
 -/
 
 section kernel
@@ -1025,7 +1080,7 @@ private lemma eq_two_smul_of_μ_eq_one_of_eq (hμ : (μ <| .ofAdd <| .some x y h
   rw [← map_pow, AdjoinRoot.mk_eq_mk] at hz'
   exact ⟨-s / r, 1 / r, -x / r, AdjoinRoot.mk_eq_mk.mpr (W.f_dvd_of_fCofactor_dvd hx hr₀ hz')⟩
 
-/-- **A nonsingular affine point killed by the `x - T` map is divisible by `2`.** -/
+/-- *A nonsingular affine point killed by the $`x - T` map is divisible by $`2`.* -/
 lemma eq_two_smul_of_μ_eq_one (hμ : (μ <| .ofAdd <| .some x y h) = 1) :
     ∃ P : W.Point, .some x y h = 2 • P :=
   (eq_or_ne (W.f.eval x) 0).elim (eq_two_smul_of_μ_eq_one_of_eq h hμ)
@@ -1033,8 +1088,8 @@ lemma eq_two_smul_of_μ_eq_one (hμ : (μ <| .ofAdd <| .some x y h) = 1) :
 
 end kernel
 
-/-- **The kernel of the `x - T` map is exactly `2 • W(K)`.** This is the injectivity half of the
-descent: it is what makes `W(K)/2W(K)` embed into the group of square classes `W.M`. -/
+/-- *The kernel of the $`x - T` map is exactly $`2 \cdot W(K)`.* This is the injectivity half of the
+descent: it is what makes $`W(K)/2W(K)` embed into the group of square classes {lean}`W.M`. -/
 lemma ker_μ_eq : (μ (W := W)).ker = (nsmulAddMonoidHom 2).range.toSubgroup := by
   ext P'
   obtain ⟨P, rfl⟩ := Multiplicative.ofAdd.surjective P'
@@ -1054,19 +1109,21 @@ end Descent
 /-!
 ### The norm map on square classes
 
-`Algebra.norm K : W.A →* K` carries units to units and squares to squares, so it descends to the
-square classes: `normM` sends the class of `u : W.Aˣ` to the class of its norm in
-`Kˣ ⧸ (powMonoidHom 2).range`, the ambient of Mathlib's Selmer group. Both branches of `μX` have
-square norm — off the `2`-torsion the norm of `x - T` is `f x`, which the curve equation makes
-`y ^ 2`, and at a root of `f` the norm of the corrected representative is `(f' x) ^ 2` — so the
-image of `μ` lies in the kernel of `normM`. That containment is the norm condition the `2`-descent
-reads off the image of the descent map.
+{name}`Algebra.norm` over $`K`, a multiplicative map from {name}`WeierstrassCurve.Affine.A` of $`W`
+to $`K`, carries units to units and squares to squares, so it descends to the square classes:
+{forward}`normM` sends the class of a unit $`u` of {lean}`W.A` to the class of its norm in
+{lean}`Kˣ ⧸ (powMonoidHom 2 : Kˣ →* Kˣ).range`, the ambient of Mathlib's Selmer group.
+Both branches of {forward}`μX` have square norm — off the $`2`-torsion the norm of $`x - T` is
+$`f(x)`, which the curve equation makes $`y^2`, and at a root of {forward}`f` the norm of the
+corrected representative is $`(f' x)^2` — so the image of {forward}`μ` lies in the kernel of
+{forward}`normM`. That containment is the norm condition the $`2`-descent reads off the image of the
+descent map.
 -/
 
 section normM
 
-/-- **The norm map on square classes**, induced by `Algebra.norm K : W.A →* K`. It is well defined
-because the norm carries a square of `W.Aˣ` to a square of `Kˣ`. -/
+/-- *The norm map on square classes*, induced by {lean}`Algebra.norm K : W.A →* K`. It is well
+defined because the norm carries a square of {lean}`W.Aˣ` to a square of $`K^x`. -/
 noncomputable def normM : W.M →* Kˣ ⧸ (powMonoidHom 2 : Kˣ →* Kˣ).range :=
   QuotientGroup.map _ _ (Units.map (Algebra.norm K : W.A →* K)) <| by
     rintro _ ⟨v, rfl⟩
@@ -1074,16 +1131,16 @@ noncomputable def normM : W.M →* Kˣ ⧸ (powMonoidHom 2 : Kˣ →* Kˣ).range
     simp only [powMonoidHom_apply]
     exact (map_pow _ _ _).symm
 
-/-- The value of `normM` on the class of a unit is the class of its norm. This is the
-characteristic lemma for `normM`, and the `simp` normal form. -/
+/-- The value of {name}`normM` on the class of a unit is the class of its norm. This is the
+characteristic lemma for {name}`normM`, and the {tactic}`simp` normal form. -/
 @[simp]
 lemma normM_mk (u : W.Aˣ) :
     W.normM (u : W.M) =
       (Units.map (Algebra.norm K : W.A →* K) u : Kˣ ⧸ (powMonoidHom 2 : Kˣ →* Kˣ).range) := by
   simp [normM]
 
-/-- The norm class of the class of `-1` is the class of `-1`: the étale algebra `W.A` has odd
-degree `3` over `K`. -/
+/-- The norm class of the class of $`-1` is the class of $`-1`: the étale algebra {lean}`W.A` has
+odd degree $`3` over {lean}`K`. -/
 lemma normM_neg_one : W.normM (QuotientGroup.mk (-1 : W.Aˣ)) = QuotientGroup.mk (-1 : Kˣ) := by
   rw [normM_mk]
   congr 1
@@ -1097,9 +1154,9 @@ section
 
 variable [W.IsCharNeTwoNF] [W.IsElliptic]
 
-/-- **Every value of `μX` has trivial norm class.** On the branch where `f x ≠ 0` the norm of
-`x - T` is `f x`, a square by the curve equation; at a root of `f` the norm of the corrected
-representative is `(f' x) ^ 2`. -/
+/-- *Every value of {name}`μX` has trivial norm class.* On the branch where $`f x \ne 0` the norm of
+$`x - T` is $`f(x)`, a square by the curve equation; at a root of {name}`f` the norm of the
+corrected representative is $`(f' x)^2`. -/
 lemma normM_μX_eq_one {x y : K} (h : W.Equation x y) : W.normM (W.μX x) = 1 := by
   rcases eq_or_ne (W.f.eval x) 0 with hx | hx
   · rw [μX_of_eval_f_eq_zero hx, normM_mk, TauCeti.powMonoidHom_range_mk_eq_one_iff_exists_pow]
@@ -1122,8 +1179,8 @@ section
 
 variable [W.IsCharNeTwoNF] [DecidableEq K] [W.IsElliptic]
 
-/-- **The image of `μ` lies in the kernel of the norm map on square classes.** This is the norm
-condition on `im μ`: every square class in the image of the descent map has square norm. -/
+/-- *The image of {name}`μ` lies in the kernel of the norm map on square classes.* This is the norm
+condition on $`im \mu`: every square class in the image of the descent map has square norm. -/
 lemma range_μ_le_ker_normM : (μ (W := W)).range ≤ (normM (W := W)).ker := by
   rintro _ ⟨P, rfl⟩
   obtain ⟨P, rfl⟩ := Multiplicative.ofAdd.surjective P

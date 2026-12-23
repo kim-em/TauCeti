@@ -10,6 +10,8 @@ public import TauCeti.RingTheory.DedekindDomain.AdicValuation.ValuativeRel
 import Mathlib.RingTheory.DedekindDomain.FiniteAdeleRing
 import TauCeti.RingTheory.DedekindDomain.SelmerGroup
 
+set_option doc.verso true
+
 /-!
 # Good reduction outside finitely many primes
 
@@ -18,17 +20,17 @@ coefficients and unit discriminant in almost every completed valuation ring. The
 therefore gives an elliptic integral model at all but finitely many primes; no global minimal
 equation is needed.
 
-For a nonzero multiplier `m`, one can also exclude the primes dividing `m`. The resulting finite
+For a nonzero multiplier $`m`, one can also exclude the primes dividing $`m`. The resulting finite
 exceptional set supplies the good-reduction and residue-characteristic conditions used to show
 that Kummer classes, and hence Selmer classes, are unramified outside a finite set.
 
-The statements use the ring of integers `𝒪[K_v]` of the canonical valuative relation, so that
-they apply directly to local Galois cohomology. An elliptic integral model means that its
-discriminant is a unit in that ring, a stronger condition than just ellipticity over `K_v`.
+The statements use the ring of integers $`\mathcal{O}[K_v]` of the canonical valuative relation, so
+that they apply directly to local Galois cohomology. An elliptic integral model means that its
+discriminant is a unit in that ring, a stronger condition than just ellipticity over $`K_v`.
 
 ## References
 
-* [J. Silverman, *The Arithmetic of Elliptic Curves*][silverman2009], VII.5.1 and X.4.2.
+* {cite "silverman2009"}[J. Silverman, _The Arithmetic of Elliptic Curves_], VII.5.1 and X.4.2.
 -/
 
 public section

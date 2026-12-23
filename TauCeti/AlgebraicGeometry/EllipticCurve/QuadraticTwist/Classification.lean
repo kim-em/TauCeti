@@ -11,43 +11,48 @@ public import TauCeti.AlgebraicGeometry.EllipticCurve.QuadraticTwist.Basic
 public import TauCeti.FieldTheory.Galois.FixedField
 
 import TauCeti.Data.Nat.Cast.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# The twists of an elliptic curve with `j ∉ {0, 1728}` are its quadratic twists
+# The twists of an elliptic curve with $`j \notin \{0, 1728\}` are its quadratic twists
 
-Let `E` be an elliptic curve over a field `K` with `j(E) ∉ {0, 1728}`, and let `Ω` be a separable
-closure of `K`. A twist of `E` is a curve `E'` over `K` which becomes isomorphic to `E` over `Ω`.
-By Mathlib's `WeierstrassCurve.exists_variableChange_of_j_eq` the twists of `E` are exactly the
-elliptic curves `E'` over `K` with `j(E') = j(E)`. This file proves that each of them is
-isomorphic over `K` to `E` itself or to the quadratic twist `E.quadraticTwist L` by a quadratic
-subextension `L` of `Ω/K`, and that distinct `L` give twists which are not isomorphic over `K`.
-Every quadratic twist is a twist: it has the same `j`-invariant
-(`WeierstrassCurve.j_quadraticTwist`), and it is not isomorphic to `E` over `K`
-(`WeierstrassCurve.not_exists_smul_quadraticTwist_eq`). So `L ↦ E.quadraticTwist L` is a
-bijection from the quadratic subextensions of `Ω/K` onto the `K`-isomorphism classes of twists of
-`E` other than the class of `E`. The classification holds in every characteristic, including `2`,
-where the quadratic extensions are of Artin–Schreier type. In characteristic other than `2` and `3`
-this is the classification of twists by `K^×/(K^×)²` of Silverman, X.5.4.
+Let $`E` be an elliptic curve over a field $`K` with $`j(E) \notin \{0, 1728\}`, and let $`\Omega`
+be a separable closure of $`K`. A twist of $`E` is a curve $`E'` over $`K` which becomes isomorphic
+to $`E` over $`\Omega`. By Mathlib's {name}`WeierstrassCurve.exists_variableChange_of_j_eq` the
+twists of $`E` are exactly the elliptic curves $`E'` over $`K` with $`j(E') = j(E)`. This file
+proves that each of them is isomorphic over $`K` to $`E` itself or to the quadratic twist
+$`\operatorname{quadraticTwist}(E, L)` by a quadratic subextension $`L` of $`\Omega/K`, and that
+distinct $`L` give twists which are not isomorphic over $`K`. Every quadratic twist is a twist: it
+has the same $`j`-invariant ({name}`WeierstrassCurve.j_quadraticTwist`), and it is not isomorphic to
+$`E` over $`K` ({name}`WeierstrassCurve.not_exists_smul_quadraticTwist_eq`). So $`L \mapsto`
+{name}`WeierstrassCurve.quadraticTwist` of $`E` by $`L` is a bijection from the quadratic
+subextensions of $`\Omega/K` onto the $`K`-isomorphism classes of twists of $`E` other than the
+class of $`E`. The classification holds in every characteristic, including $`2`, where the quadratic
+extensions are of Artin–Schreier type. In characteristic other than $`2` and $`3` this is the
+classification of twists by $`K^\times/(K^\times)^2` of Silverman, X.5.4.
 
 ## Main results
 
-* `WeierstrassCurve.exists_smul_eq_or_exists_smul_eq_quadraticTwist_of_smul_baseChange_eq`: a form
-  of `E` split by a Galois extension `Ω/K`, possibly infinite, is isomorphic over `K` to `E` or to
-  the quadratic twist of `E` by a quadratic subextension of `Ω/K`.
-* `WeierstrassCurve.exists_smul_quadraticTwist_eq_quadraticTwist_iff`: the quadratic twists by two
-  quadratic subextensions of a Galois extension `Ω/K` are isomorphic over `K` exactly when the
-  subextensions are equal.
-* `WeierstrassCurve.exists_smul_eq_or_exists_smul_eq_quadraticTwist_of_j_eq`: an elliptic curve
-  over `K` with the same `j`-invariant as `E` is isomorphic over `K` to `E` or to the quadratic
-  twist of `E` by a quadratic subextension of a separable closure of `K`.
-* `WeierstrassCurve.exists_smul_quadraticTwistOf_eq_of_j_eq`: the same, with the twist written as
-  the twist by parameters `(t, n)` with `t² - 4n ≠ 0`.
-* `WeierstrassCurve.exists_eq_sq_mul_of_smul_quadraticTwistOf`: in characteristic other than `2`,
-  if the twists by `(0, -d)` and `(0, -d')` are isomorphic over `K`, then `d' / d` is a square.
+* {forward}`WeierstrassCurve.exists_smul_eq_or_exists_smul_eq_quadraticTwist_of_smul_baseChange_eq`:
+  a form of $`E` split by a Galois extension $`\Omega/K`, possibly infinite, is isomorphic over $`K`
+  to $`E` or to the quadratic twist of $`E` by a quadratic subextension of $`\Omega/K`.
+* {forward}`WeierstrassCurve.exists_smul_quadraticTwist_eq_quadraticTwist_iff`: the quadratic twists
+  by two quadratic subextensions of a Galois extension $`\Omega/K` are isomorphic over $`K` exactly
+  when the subextensions are equal.
+* {forward}`WeierstrassCurve.exists_smul_eq_or_exists_smul_eq_quadraticTwist_of_j_eq`: an elliptic
+  curve over $`K` with the same $`j`-invariant as $`E` is isomorphic over $`K` to $`E` or to the
+  quadratic twist of $`E` by a quadratic subextension of a separable closure of $`K`.
+* {forward}`WeierstrassCurve.exists_smul_quadraticTwistOf_eq_of_j_eq`: the same, with the twist
+  written as the twist by parameters $`(t, n)` with $`t^2 - 4n \ne 0`.
+* {forward}`WeierstrassCurve.exists_eq_sq_mul_of_smul_quadraticTwistOf`: in characteristic other
+  than $`2`, if the twists by $`(0, -d)` and $`(0, -d')` are isomorphic over $`K`, then $`d' / d` is
+  a square.
 
 ## References
 
-* [J. H. Silverman, *The Arithmetic of Elliptic Curves*][silverman2009], X.2 and X.5
+* {cite "silverman2009"}[J. H. Silverman, _The Arithmetic of Elliptic Curves_], X.2 and X.5
 -/
 
 public section
@@ -59,8 +64,9 @@ namespace WeierstrassCurve
 variable {K : Type*} [Field K] (E : WeierstrassCurve K) [E.IsElliptic]
 variable {Ω : Type*} [Field Ω] [Algebra K Ω]
 
-/-- If `ρ` carries `E'` to `E` over `Ω`, then each `K`-automorphism of `Ω` sends `ρ` to `ρ` or to
-`[-1] ρ`, because `Aut(E_Ω) = {±1}` and `[-1]` is defined over `K`. -/
+/-- If {lean}`ρ` carries {lean}`E'` to {lean}`E` over {lean}`Ω`, then each {lean}`K`-automorphism of
+{lean}`Ω` sends {lean}`ρ` to {lean}`ρ` or to $`[-1] \rho`, because
+$`\operatorname{Aut}(E_\Omega) = \{\pm 1\}` and $`[-1]` is defined over {lean}`K`. -/
 private theorem map_eq_or_map_eq_negVariableChange_mul (hj₀ : E.j ≠ 0) (hj₁₇₂₈ : E.j ≠ 1728)
     {E' : WeierstrassCurve K} {ρ : VariableChange Ω}
     (hρ : ρ • E'.baseChange Ω = E.baseChange Ω) (σ : Ω ≃ₐ[K] Ω) :
@@ -77,7 +83,7 @@ private theorem map_eq_or_map_eq_negVariableChange_mul (hj₀ : E.j ≠ 0) (hj�
   · exact .inr (mul_inv_eq_iff_eq_mul.mp h)
 
 /-- The automorphisms fixing the field generated by the coefficients of an isomorphism
-`ρ : E'_Ω ≅ E_Ω` form a subgroup of index one or two. -/
+$`\rho : E'_{\Omega} \cong E_{\Omega}` form a subgroup of index one or two. -/
 private theorem index_fixingSubgroup_adjoin (hj₀ : E.j ≠ 0) (hj₁₇₂₈ : E.j ≠ 1728)
     {E' : WeierstrassCurve K} {ρ : VariableChange Ω}
     (hρ : ρ • E'.baseChange Ω = E.baseChange Ω) :
@@ -113,10 +119,11 @@ private theorem index_fixingSubgroup_adjoin (hj₀ : E.j ≠ 0) (hj₁₇₂₈ 
   · rw [hb, ← mul_assoc, (E.baseChange Ω).negVariableChange_mul_self, one_mul]
     exact .inl ⟨rfl, hNρ⟩
 
-/-- **A form of `E` split by a Galois extension `Ω/K` is `E` or a quadratic twist of `E`**, when
-`j(E) ∉ {0, 1728}`. If a curve `E'` over `K` becomes isomorphic to `E` over `Ω`, then it is
-isomorphic over `K` either to `E` or to the quadratic twist of `E` by a quadratic subextension
-`L` of `Ω/K`. The extension `Ω/K` may be infinite. -/
+/-- *A form of {lean}`E` split by a Galois extension $`\Omega/K` is {lean}`E` or a quadratic twist
+of {lean}`E`*, when $`j(E) \notin \{0, 1728\}`. If a curve {lean}`E'` over {lean}`K` becomes
+isomorphic to {lean}`E` over {lean}`Ω`, then it is isomorphic over {lean}`K` either to {lean}`E` or
+to the quadratic twist of {lean}`E` by a quadratic subextension $`L` of $`\Omega/K`. The extension
+$`\Omega/K` may be infinite. -/
 theorem exists_smul_eq_or_exists_smul_eq_quadraticTwist_of_smul_baseChange_eq [IsGalois K Ω]
     (hj₀ : E.j ≠ 0) (hj₁₇₂₈ : E.j ≠ 1728) {E' : WeierstrassCurve K} {ρ : VariableChange Ω}
     (hρ : ρ • E'.baseChange Ω = E.baseChange Ω) :
@@ -157,10 +164,11 @@ theorem exists_smul_eq_or_exists_smul_eq_quadraticTwist_of_smul_baseChange_eq [I
     · exact .inl h
     · exact .inr ⟨F, inferInstance, h⟩
 
-/-- **Distinct quadratic extensions give distinct twists**, when `j(E) ∉ {0, 1728}`. For quadratic
-subextensions `L` and `L'` of a Galois extension `Ω/K`, the quadratic twists of `E` by `L` and by
-`L'` are isomorphic over `K` exactly when `L = L'`. With
-`exists_smul_eq_or_exists_smul_eq_quadraticTwist_of_j_eq`, this classifies the twists of `E`. -/
+/-- *Distinct quadratic extensions give distinct twists*, when $`j(E) \notin \{0, 1728\}`. For
+quadratic subextensions {lean}`L` and {lean}`L'` of a Galois extension $`\Omega/K`, the quadratic
+twists of {lean}`E` by {lean}`L` and by {lean}`L'` are isomorphic over {lean}`K` exactly when
+$`L = L'`. With {forward}`exists_smul_eq_or_exists_smul_eq_quadraticTwist_of_j_eq`, this classifies
+the twists of {lean}`E`. -/
 @[simp]
 theorem exists_smul_quadraticTwist_eq_quadraticTwist_iff [IsGalois K Ω] (hj₀ : E.j ≠ 0)
     (hj₁₇₂₈ : E.j ≠ 1728) (L L' : IntermediateField K Ω) [Algebra.IsQuadraticExtension K L]
@@ -212,11 +220,12 @@ theorem exists_smul_quadraticTwist_eq_quadraticTwist_iff [IsGalois K Ω] (hj₀ 
     simp only [φ, mul_assoc]
   exact (E.baseChange Ω).negVariableChange_ne_one (mul_eq_right.mp hNφ)
 
-/-- **The twists of `E` are `E` and its quadratic twists**, when `j(E) ∉ {0, 1728}`. An elliptic
-curve `E'` over `K` with `j(E') = j(E)` is isomorphic over `K` either to `E` or to the quadratic
-twist of `E` by a quadratic subextension `L` of a separable closure `Ω` of `K`. By
-`exists_smul_quadraticTwist_eq_quadraticTwist_iff`, distinct `L` give twists which are not
-isomorphic over `K`. -/
+/-- *The twists of {lean}`E` are {lean}`E` and its quadratic twists*, when
+$`j(E) \notin \{0, 1728\}`. An elliptic curve {lean}`E'` over {lean}`K` with $`j(E') = j(E)` is
+isomorphic over {lean}`K` either to {lean}`E` or to the quadratic twist of {lean}`E` by a quadratic
+subextension $`L` of a separable closure {lean}`Ω` of {lean}`K`. By
+{name}`exists_smul_quadraticTwist_eq_quadraticTwist_iff`, distinct $`L` give twists which are not
+isomorphic over {lean}`K`. -/
 theorem exists_smul_eq_or_exists_smul_eq_quadraticTwist_of_j_eq [IsSepClosure K Ω]
     (hj₀ : E.j ≠ 0) (hj₁₇₂₈ : E.j ≠ 1728) (E' : WeierstrassCurve K) [E'.IsElliptic]
     (hj : E'.j = E.j) :
@@ -228,9 +237,9 @@ theorem exists_smul_eq_or_exists_smul_eq_quadraticTwist_of_j_eq [IsSepClosure K 
     (by simp only [baseChange, map_j, hj])
   exact E.exists_smul_eq_or_exists_smul_eq_quadraticTwist_of_smul_baseChange_eq hj₀ hj₁₇₂₈ hρ
 
-/-- **The twists of `E` are its twists by parameters**, when `j(E) ∉ {0, 1728}`. An elliptic curve
-`E'` over `K` with `j(E') = j(E)` is isomorphic over `K` to the twist of `E` by parameters `(t, n)`
-with nonzero discriminant `t² - 4n`. -/
+/-- *The twists of {lean}`E` are its twists by parameters*, when $`j(E) \notin \{0, 1728\}`. An
+elliptic curve {lean}`E'` over {lean}`K` with $`j(E') = j(E)` is isomorphic over {lean}`K` to the
+twist of {lean}`E` by parameters $`(t, n)` with nonzero discriminant $`t^2 - 4n`. -/
 theorem exists_smul_quadraticTwistOf_eq_of_j_eq (hj₀ : E.j ≠ 0) (hj₁₇₂₈ : E.j ≠ 1728)
     (E' : WeierstrassCurve K) [E'.IsElliptic] (hj : E'.j = E.j) :
     ∃ t n : K, t ^ 2 - 4 * n ≠ 0 ∧ ∃ C : VariableChange K, C • E.quadraticTwistOf t n = E' := by
@@ -245,9 +254,10 @@ theorem exists_smul_quadraticTwistOf_eq_of_j_eq (hj₀ : E.j ≠ 0) (hj₁₇₂
       hC ▸ inferInstance
     exact ((E.isElliptic_quadraticTwistOf_iff _ _).mp this).1.ne_zero
 
-/-- **Isomorphic twists differ by a square**, when `j(E) ∉ {0, 1728}`. In characteristic other
-than `2`, if the twists of `E` by `(0, -d)` and by `(0, -d')` are isomorphic over `K`, then
-`d' / d` is a square in `K`: compare `c₄` and `c₆`, which are nonzero. -/
+/-- *Isomorphic twists differ by a square*, when $`j(E) \notin \{0, 1728\}`. In characteristic other
+than $`2`, if the twists of {lean}`E` by $`(0, -d)` and by $`(0, -d')` are isomorphic over
+{lean}`K`, then $`d' / d` is a square in {lean}`K`: compare {name}`c₄` and {name}`c₆`, which are
+nonzero. -/
 theorem exists_eq_sq_mul_of_smul_quadraticTwistOf (hj₀ : E.j ≠ 0) (hj₁₇₂₈ : E.j ≠ 1728)
     {d d' : K} (hd : d ≠ 0) (h2 : (2 : K) ≠ 0) {C : VariableChange K}
     (hC : C • E.quadraticTwistOf 0 (-d) = E.quadraticTwistOf 0 (-d')) :

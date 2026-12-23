@@ -8,15 +8,18 @@ module
 public import Mathlib.AlgebraicGeometry.EllipticCurve.Weierstrass
 public import Mathlib.RingTheory.DiscreteValuationRing.Basic
 public import Mathlib.RingTheory.LocalRing.ResidueField.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The discriminant in the cubic normal form of Tate's algorithm
 
-In the normal form with `ϖ ∣ a₁, a₂`, `ϖ² ∣ a₃, a₄` and `ϖ³ ∣ a₆`, write
-`a₂ = ϖ A₂`, `a₄ = ϖ² A₄` and `a₆ = ϖ³ A₆`. The discriminant is divisible by `ϖ⁶`, and its
-quotient reduces to sixteen times the discriminant of the residue cubic
-`T³ + A₂ T² + A₄ T + A₆`. Consequently, its valuation is exactly six if and only if the residue
-characteristic is not two and that cubic has nonzero discriminant.
+In the normal form with $`\varpi \mid a_1, a_2`, $`\varpi^2 \mid a_3, a_4` and $`\varpi^3 \mid a_6`,
+write $`a_2 = \varpi A_2`, $`a_4 = \varpi^2 A_4` and $`a_6 = \varpi^3 A_6`. The discriminant is
+divisible by $`\varpi^6`, and its quotient reduces to sixteen times the discriminant of the residue
+cubic $`T^3 + A_2 T^2 + A_4 T + A_6`. Consequently, its valuation is exactly six if and only if the
+residue characteristic is not two and that cubic has nonzero discriminant.
 
 This connects the cubic test of Tate's algorithm with the discriminant valuation used in its
 algorithmic Ogg exponent. In residue characteristic two the quotient always vanishes; a cubic
@@ -25,19 +28,21 @@ Henselianity or minimality assumption is needed for these discriminant computati
 
 ## Main results
 
-* `WeierstrassCurve.exists_Δ_eq_pow_six_mul`: the factorization and congruence over any
+* {forward}`WeierstrassCurve.exists_Δ_eq_pow_six_mul`: the factorization and congruence over any
   commutative ring.
-* `WeierstrassCurve.residue_Δ_div_pow_six`: the residue of `Δ / ϖ⁶` over a local ring.
-* `WeierstrassCurve.six_le_addVal_Δ_of_pow_dvd`: the valuation bound in the cubic normal form.
-* `WeierstrassCurve.addVal_Δ_eq_six_iff`: the exact valuation test, in every residue
+* {forward}`WeierstrassCurve.residue_Δ_div_pow_six`: the residue of $`\Delta / \varpi^6` over a
+  local ring.
+* {forward}`WeierstrassCurve.six_le_addVal_Δ_of_pow_dvd`: the valuation bound in the cubic normal
+  form.
+* {forward}`WeierstrassCurve.addVal_Δ_eq_six_iff`: the exact valuation test, in every residue
   characteristic.
 
 ## References
 
-* J. H. Silverman, *Advanced Topics in the Arithmetic of Elliptic Curves*, GTM 151, IV.9,
+* J. H. Silverman, _Advanced Topics in the Arithmetic of Elliptic Curves_, GTM 151, IV.9,
   Step 6 of Tate's algorithm.
-* J. Tate, *Algorithm for determining the type of a singular fibre in an elliptic pencil*, in
-  *Modular Functions of One Variable IV*, LNM 476 (1975), 33–52.
+* J. Tate, _Algorithm for determining the type of a singular fibre in an elliptic pencil_, in
+  _Modular Functions of One Variable IV_, LNM 476 (1975), 33–52.
 -/
 
 public section
@@ -48,8 +53,9 @@ section CommRing
 
 variable {R : Type*} [CommRing R]
 
-/-- In the cubic normal form, `Δ = ϖ⁶ d` where `d` is congruent modulo `ϖ` to sixteen times
-the discriminant of `T³ + A₂ T² + A₄ T + A₆`. This identity holds over any commutative ring. -/
+/-- In the cubic normal form, $`\Delta = \varpi^6 d` where $`d` is congruent modulo {lean}`ϖ` to
+sixteen times the discriminant of $`T^3 + A_2 T^2 + A_4 T + A_6`. This identity holds over any
+commutative ring. -/
 theorem exists_Δ_eq_pow_six_mul (W : WeierstrassCurve R) (ϖ A₂ A₄ A₆ : R)
     (h₁ : ϖ ∣ W.a₁) (h₂ : W.a₂ = ϖ * A₂) (h₃ : ϖ ^ 2 ∣ W.a₃)
     (h₄ : W.a₄ = ϖ ^ 2 * A₄) (h₆ : W.a₆ = ϖ ^ 3 * A₆) :
@@ -90,10 +96,10 @@ section LocalRing
 
 variable {R : Type*} [CommRing R] [IsLocalRing R] {ϖ : R}
 
-/-- The residue of any quotient `Δ / ϖ⁶` is sixteen times the discriminant of the residue
-cubic. The parameter `ϖ` only has to lie in the maximal ideal with `ϖ⁶ ≠ 0` (for instance a
-nonzero non-unit of a local domain), and the statement is independent of the choices of
-divisible-coefficient witnesses. -/
+/-- The residue of any quotient $`\Delta / \varpi^6` is sixteen times the discriminant of the
+residue cubic. The parameter {lean}`ϖ` only has to lie in the maximal ideal with $`\varpi^6 \ne 0`
+(for instance a nonzero non-unit of a local domain), and the statement is independent of the choices
+of divisible-coefficient witnesses. -/
 theorem residue_Δ_div_pow_six (hϖ : ϖ ∈ maximalIdeal R) (hϖ₆ : ϖ ^ 6 ≠ 0)
     (W : WeierstrassCurve R) (A₂ A₄ A₆ d : R) (h₁ : ϖ ∣ W.a₁) (h₂ : W.a₂ = ϖ * A₂)
     (h₃ : ϖ ^ 2 ∣ W.a₃) (h₄ : W.a₄ = ϖ ^ 2 * A₄) (h₆ : W.a₆ = ϖ ^ 3 * A₆)
@@ -117,7 +123,7 @@ open IsDiscreteValuationRing
 
 variable {R : Type*} [CommRing R] [IsDomain R] [IsDiscreteValuationRing R] {ϖ : R}
 
-/-- The discriminant valuation in the cubic normal form is at least six. The parameter `ϖ` may
+/-- The discriminant valuation in the cubic normal form is at least six. The parameter {lean}`ϖ` may
 be any non-unit; it need not be a uniformiser. -/
 theorem six_le_addVal_Δ_of_pow_dvd (hϖ : ϖ ∈ maximalIdeal R) (W : WeierstrassCurve R)
     (h₁ : ϖ ∣ W.a₁) (h₂ : ϖ ∣ W.a₂) (h₃ : ϖ ^ 2 ∣ W.a₃)

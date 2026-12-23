@@ -8,50 +8,65 @@ module
 public import TauCeti.AlgebraicGeometry.EllipticCurve.Scheme.Addition.Morphism
 public import TauCeti.AlgebraicGeometry.EllipticCurve.Scheme.BaseChange
 import TauCeti.AlgebraicGeometry.EllipticCurve.Scheme.Addition.Points
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Base change of the Bosma–Lenstra addition morphism
 
-Let `W` be an elliptic Weierstrass curve over a commutative ring `R`, let `E = projModel W` be its
-projective model over `S = Spec R`, and let `f : R →+* R'` be a ring homomorphism. The curve
-`W.map f` is elliptic, and its projective model `E' = projModel (W.map f)` over `S' = Spec R'` is
-the base change of `E` along `Spec f`, through the base change morphism
-`WeierstrassCurve.projModelBaseChange W f : E' ⟶ E`. This file shows that the Bosma–Lenstra
-addition morphism `WeierstrassCurve.additionMorphism` is compatible with base change: the addition
-morphism `E' ×_{S'} E' ⟶ E'` of `W.map f` followed by `E' ⟶ E` is the morphism
-`E' ×_{S'} E' ⟶ E ×_S E` induced by `E' ⟶ E` followed by the addition morphism `E ×_S E ⟶ E` of
-`W`.
+Let $`W` be an elliptic Weierstrass curve over a commutative ring $`R`, let
+$`E = \operatorname{projModel}(W)` be its projective model over $`S = \operatorname{Spec} R`, and
+let $`f` from $`R` to $`R'` be a ring homomorphism. The curve {name}`WeierstrassCurve.map` of $`W`
+along $`f` is elliptic, and its projective model
+$`E' = \operatorname{projModel}(\operatorname{map}(W, f))` over $`S' = \operatorname{Spec} R'` is
+the base change of $`E` along $`\operatorname{Spec} f`, through the base change morphism
+$`\operatorname{projModelBaseChange}(W, f) \colon E' \longrightarrow E`. This file shows that the
+Bosma–Lenstra addition morphism {name}`WeierstrassCurve.additionMorphism` is compatible with base
+change: the addition morphism $`E' \times_{S'} E' \longrightarrow E'` of $`\operatorname{map}(W, f)`
+followed by $`E' \longrightarrow E` is the morphism
+$`E' \times_{S'} E' \longrightarrow E \times_S E` induced by $`E' \longrightarrow E` followed by the
+addition morphism $`E \times_S E \longrightarrow E` of $`W`.
 
 The two composites are compared on the pieces of the chart cover
-`WeierstrassCurve.additionCover` of `E' ×_{S'} E'`. Such a piece is a pair of points of `E'`, with
-homogeneous coordinates `P` and `Q` having a unit coordinate each, at which one of the two addition
-laws has a unit coordinate. The base change morphism does not change homogeneous coordinates
-(`WeierstrassCurve.projModelPoint_projModelBaseChange`), and both addition morphisms send the pair
-to the point whose homogeneous coordinates are the value of that law at `P` and `Q`.
+{name}`WeierstrassCurve.additionCover` of $`E' \times_{S'} E'`. Such a piece is a pair of points of
+$`E'`, with homogeneous coordinates $`P` and $`Q` having a unit coordinate each, at which one of the
+two addition laws has a unit coordinate. The base change morphism does not change homogeneous
+coordinates ({name}`WeierstrassCurve.projModelPoint_projModelBaseChange`), and both addition
+morphisms send the pair to the point whose homogeneous coordinates are the value of that law at $`P`
+and $`Q`.
 
 ## Main results
 
-* `WeierstrassCurve.additionMorphism_projModelBaseChange`: the addition morphism commutes with
-  base change along any ring homomorphism.
+* {forward}`WeierstrassCurve.additionMorphism_projModelBaseChange`: the addition morphism commutes
+  with base change along any ring homomorphism.
 
 ## References
 
-* W. Bosma and H. W. Lenstra, Jr., *Complete systems of two addition laws for elliptic curves*,
+* W. Bosma and H. W. Lenstra, Jr., _Complete systems of two addition laws for elliptic curves_,
   J. Number Theory 53 (1995), 229–240.
 
 ## Provenance
 
-The statement of `additionMorphism_projModelBaseChange` is adapted from AINTLIB
-(`github.com/CBirkbeck/AINTLIB`, Apache-2.0) at commit
-`c3415f32a313e19ace43e05479aeaa0d56ca287a`, file
-`projects/ModularCurves/ModularCurves/EllipticCurve/GroupLawConstruction.lean`, declaration
-`mulModelHom_map`. Only the statement is taken from the source. The source defines the addition
-morphism of every elliptic curve by base change from the universal curve over a Jacobson domain
-(`mulModelHomBC`, file `AdditionBaseChange.lean`), so that its compatibility with base change
-follows from the uniqueness of a morphism into a fibre product. Here the addition morphism of
-each curve is glued from its own chart cover, so the compatibility is checked piece by piece,
-using `WeierstrassCurve.lift_projModelPoint_additionMorphism_of_isUnit_addXYZ` and
-`WeierstrassCurve.lift_projModelPoint_additionMorphism_of_isUnit_dblAddXYZ`.
+The statement of
+{forward (full := WeierstrassCurve.additionMorphism_projModelBaseChange)}`additionMorphism_projModelBaseChange`
+is adapted from AINTLIB ([github.com/CBirkbeck/AINTLIB][AINTLIB], Apache-2.0) at commit
+[c3415f32a313e19ace43e05479aeaa0d56ca287a][AINTLIB-c3415f3]: it is the source's lemma on the
+addition morphism and base change, in file
+[projects/ModularCurves/ModularCurves/EllipticCurve/GroupLawConstruction.lean][GroupLawConstruction]
+and only the statement is taken from the source. The source defines the addition morphism of every
+elliptic curve by base change from the universal curve over a Jacobson domain (the source's
+base-changed addition morphism, file
+[AdditionBaseChange.lean][AdditionBaseChange]), so that its compatibility with base change follows
+from the uniqueness of a morphism into a fibre product. Here the addition morphism of each curve is
+glued from its own chart cover, so the compatibility is checked piece by piece, using
+{name}`WeierstrassCurve.lift_projModelPoint_additionMorphism_of_isUnit_addXYZ` and
+{name}`WeierstrassCurve.lift_projModelPoint_additionMorphism_of_isUnit_dblAddXYZ`.
+
+[AINTLIB]: https://github.com/CBirkbeck/AINTLIB
+[AINTLIB-c3415f3]: https://github.com/CBirkbeck/AINTLIB/tree/c3415f32a313e19ace43e05479aeaa0d56ca287a
+[GroupLawConstruction]: https://github.com/CBirkbeck/AINTLIB/blob/c3415f32a313e19ace43e05479aeaa0d56ca287a/projects/ModularCurves/ModularCurves/EllipticCurve/GroupLawConstruction.lean
+[AdditionBaseChange]: https://github.com/CBirkbeck/AINTLIB/blob/c3415f32a313e19ace43e05479aeaa0d56ca287a/projects/ModularCurves/ModularCurves/EllipticCurve/AdditionBaseChange.lean
 -/
 
 public section
@@ -158,12 +173,14 @@ private theorem lift_projModelPoint_additionMorphism_projModelBaseChange [W.IsEl
 
 end Points
 
-/-- **The addition morphism commutes with base change.** Let `W` be an elliptic Weierstrass curve
-over `R` and `f : R →+* R'` a ring homomorphism, and write `E = projModel W` over `S = Spec R` and
-`E' = projModel (W.map f)` over `S' = Spec R'`. The Bosma–Lenstra addition morphism
-`E' ×_{S'} E' ⟶ E'` of `W.map f`, followed by the base change morphism `E' ⟶ E`, is the morphism
-`E' ×_{S'} E' ⟶ E ×_S E` induced by the base change morphism on both factors, followed by the
-addition morphism `E ×_S E ⟶ E` of `W`. -/
+/-- *The addition morphism commutes with base change.* Let {lean}`W` be an elliptic Weierstrass
+curve over {lean}`R` and {lean}`f : R →+* R'` a ring homomorphism, and write
+$`E = \operatorname{projModel}(W)` over $`S = \operatorname{Spec} R` and
+$`E' = \operatorname{projModel}(\operatorname{map}(W, f))` over $`S' = \operatorname{Spec} R'`. The
+Bosma–Lenstra addition morphism $`E' \times_{S'} E' \longrightarrow E'` of {lean}`W.map f`, followed
+by the base change morphism $`E' \longrightarrow E`, is the morphism
+$`E' \times_{S'} E' \longrightarrow E \times_S E` induced by the base change morphism on both
+factors, followed by the addition morphism $`E \times_S E \longrightarrow E` of {lean}`W`. -/
 @[reassoc (attr := simp)]
 theorem additionMorphism_projModelBaseChange [W.IsElliptic] :
     (W.map f).additionMorphism ≫ W.projModelBaseChange f =

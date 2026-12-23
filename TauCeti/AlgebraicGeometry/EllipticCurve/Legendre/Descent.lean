@@ -15,25 +15,31 @@ import TauCeti.Algebra.Polynomial.RingDivision
 import TauCeti.RingTheory.AdjoinRoot.Basic
 import TauCeti.RingTheory.AdjoinRoot.ChineseRemainder
 import TauCeti.RingTheory.NormTrace.Pi
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Two-descent on the scaled Legendre equation
 
-The cubic algebra of `y² = x (x - d) (x - d l)` splits by evaluation at its three distinct roots
-`0`, `d` and `d l` in that order. This identifies the target of the native `x - T` map with a
+The cubic algebra of $`y^2 = x (x - d) (x - d l)` splits by evaluation at its three distinct roots
+$`0`, $`d` and $`d l` in that order. This identifies the target of the native $`x - T` map with a
 triple of square classes over the base field. At a root, the corresponding representative is the
 product of the other two differences. The three descent classes have product one, and an affine
 point is divisible by two exactly when all three uncorrected differences are squares.
 
 ## Main results
 
-* `scaledLegendreRootEval_mk` computes the ordered evaluations of a polynomial class.
-* `scaledLegendreSquareClassEquiv_mk` computes the three classes of a polynomial unit.
-* `scaledLegendre_halving_iff_squares` gives the criterion for halving an affine point.
+* {forward (full := TauCeti.scaledLegendreRootEval_mk)}`scaledLegendreRootEval_mk` computes the
+  ordered evaluations of a polynomial class.
+* {forward (full := TauCeti.scaledLegendreSquareClassEquiv_mk)}`scaledLegendreSquareClassEquiv_mk`
+  computes the three classes of a polynomial unit.
+* {forward (full := TauCeti.scaledLegendre_halving_iff_squares)}`scaledLegendre_halving_iff_squares`
+  gives the criterion for halving an affine point.
 
 ## References
 
-* J. H. Silverman, *The Arithmetic of Elliptic Curves*, 2nd ed., X.1, Proposition 1.4.
+* J. H. Silverman, _The Arithmetic of Elliptic Curves_, 2nd ed., X.1, Proposition 1.4.
 * M. A. Bennett and S. Siksek, *A conjecture of Erdős, supersingular primes and short character
   sums*, Ann. of Math. 191 (2020), 355–392, §6.
 -/

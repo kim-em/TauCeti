@@ -9,89 +9,120 @@ public import TauCeti.AlgebraicGeometry.EllipticCurve.Scheme.Points
 import TauCeti.AlgebraicGeometry.EllipticCurve.Projective.Chart.BaseChange
 -- Proof-only: the body of `projModelVariableChangeIso` is not exposed.
 import all TauCeti.AlgebraicGeometry.EllipticCurve.Scheme.ProjModel
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Base change of the projective Weierstrass model
 
-Let `W` be a Weierstrass curve over a commutative ring `R` and `f : R →+* R'` a ring
-homomorphism. Extending the coefficients of homogeneous polynomials along `f` is a graded ring
-homomorphism from the homogeneous coordinate ring of `W` to that of `W.map f`; its `Proj` is a
-morphism `projModel (W.map f) ⟶ projModel W` of projective Weierstrass models. This file shows
-that it lies over `Spec f : Spec R' ⟶ Spec R`, that the resulting square is cartesian, so that
-`projModel (W.map f)` is the base change of `projModel W` along `Spec f`, that it carries the
-zero section to the zero section, and that it sends the point with homogeneous coordinates `P` to
+Let $`W` be a Weierstrass curve over a commutative ring $`R` and $`f` from $`R` to $`R'` a ring
+homomorphism. Extending the coefficients of homogeneous polynomials along $`f` is a graded ring
+homomorphism from the homogeneous coordinate ring of $`W` to that of $`\operatorname{map}(W, f)`;
+its $`\operatorname{Proj}` is a morphism
+$`\operatorname{projModel}(\operatorname{map}(W, f)) \longrightarrow \operatorname{projModel}(W)` of
+projective Weierstrass models. This file shows that it lies over
+$`\operatorname{Spec} f : \operatorname{Spec} R' \longrightarrow \operatorname{Spec} R`, that the
+resulting square is cartesian, so that $`\operatorname{projModel}(\operatorname{map}(W, f))` is the
+base change of $`\operatorname{projModel}(W)` along $`\operatorname{Spec} f`, that it carries the
+zero section to the zero section, and that it sends the point with homogeneous coordinates $`P` to
 the point with the same homogeneous coordinates. No ellipticity or flatness hypothesis is needed.
 
 Base change along the identity is the identity, and base change along a composite is the composite
-of the base changes, up to `W.map (RingHom.id R) = W` and `W.map (g.comp f) = (W.map f).map g`.
-Base change carries the isomorphism `projModel (C • W) ≅ projModel W` induced by a change of
-variables `C` to the one induced by `C.map f`.
-Along a ring isomorphism `φ : R ≃+* R'` the base change morphism is an isomorphism
-`projModel (W.map φ) ≅ projModel W`, since `Spec φ` is one.
+of the base changes, up to $`\operatorname{map}(W, \operatorname{id}_R) = W` and
+$`\operatorname{map}(W, g \circ f) = \operatorname{map}(\operatorname{map}(W, f), g)`. Base change
+carries the isomorphism $`\operatorname{projModel}(C \cdot W) \cong \operatorname{projModel}(W)`
+induced by a change of variables $`C` to the one induced by $`\operatorname{map}(C, f)`. Along a
+ring isomorphism $`\varphi : R \simeq_{+*} R'` the base change morphism is an isomorphism
+$`\operatorname{projModel}(\operatorname{map}(W, \varphi)) \cong \operatorname{projModel}(W)`, since
+$`\operatorname{Spec} \varphi` is one.
 
 ## Main definitions
 
-* `WeierstrassCurve.projModelBaseChange W f`: the morphism `projModel (W.map f) ⟶ projModel W`
-  induced by extending coefficients along `f`.
-* `WeierstrassCurve.projModelOverBaseChangeIso W f`: the isomorphism in `Over (Spec R')` between
-  `Over.mk (W.map f).projModelOver` and the base change of `Over.mk W.projModelOver` along `Spec f`.
-* `WeierstrassCurve.projModelMapIso W φ`: for a ring isomorphism `φ : R ≃+* R'`, the base change
-  morphism along `φ` as an isomorphism `projModel (W.map φ) ≅ projModel W`.
+* {forward}`WeierstrassCurve.projModelBaseChange` applied to $`W` and $`f`: the morphism
+  $`\operatorname{projModel}(\operatorname{map}(W, f)) \longrightarrow \operatorname{projModel}(W)`
+  induced by extending coefficients along $`f`.
+* {forward}`WeierstrassCurve.projModelOverBaseChangeIso` applied to $`W` and $`f`: the isomorphism
+  in {name}`CategoryTheory.Over` of $`\operatorname{Spec} R'` between {name}`CategoryTheory.Over.mk`
+  of the structure morphism {name}`WeierstrassCurve.projModelOver` of $`\operatorname{map}(W, f)`
+  and the base change of {name}`CategoryTheory.Over.mk` of {name}`WeierstrassCurve.projModelOver`
+  of $`W` along $`\operatorname{Spec} f`.
+* {forward}`WeierstrassCurve.projModelMapIso` applied to $`W` and $`\varphi`: for a ring
+  isomorphism $`\varphi : R \simeq_{+*} R'`, the base change morphism along $`\varphi` as an
+  isomorphism
+  $`\operatorname{projModel}(\operatorname{map}(W, \varphi)) \cong \operatorname{projModel}(W)`.
 
 ## Main results
 
-* `WeierstrassCurve.projModelBaseChange_projModelOver`: the base change morphism lies over
-  `Spec f`.
-* `WeierstrassCurve.isPullback_projModelBaseChange`: the square formed by the base change
-  morphism, the structure morphisms and `Spec f` is a pullback square.
-* `WeierstrassCurve.comp_projModelBaseChange_eq_iff`: cancelling `projModelBaseChange` on morphisms
-  that agree over `Spec R'`.
-* `WeierstrassCurve.projModelZero_projModelBaseChange`: the base change morphism carries the zero
-  section to the zero section.
-* `WeierstrassCurve.isPullback_projModelZero_projModelBaseChange`: the zero section of
-  `projModel (W.map f)` is the base change of the zero section of `projModel W` along `Spec f`.
-* `WeierstrassCurve.projModelPoint_projModelBaseChange`: the base change morphism sends the point
-  with homogeneous coordinates `P`, over `g : R' →+* S`, to the point with the same homogeneous
-  coordinates, over `g.comp f`.
-* `WeierstrassCurve.projModelAffinePoint_projModelBaseChange`: the base change morphism sends the
-  point `[f x : f y : 1]` to the pullback along `Spec f` of the point `[x : y : 1]`.
-* `WeierstrassCurve.projModelBaseChange_id` and `WeierstrassCurve.projModelBaseChange_comp`: base
-  change is compatible with the identity and with composition of ring homomorphisms.
-* `WeierstrassCurve.projModelVariableChangeIso_hom_projModelBaseChange`: base change is compatible
-  with the isomorphisms induced by changes of variables.
-* `WeierstrassCurve.exists_eq_comp_projModelVariableChangeIso_map_hom`: a relation by a change of
-  variables between morphisms into projective models passes to base changes.
-* `WeierstrassCurve.isIso_projModelBaseChange`: base change along a ring isomorphism is an
+* {forward}`WeierstrassCurve.projModelBaseChange_projModelOver`: the base change morphism lies over
+  $`\operatorname{Spec} f`.
+* {forward}`WeierstrassCurve.isPullback_projModelBaseChange`: the square formed by the base change
+  morphism, the structure morphisms and $`\operatorname{Spec} f` is a pullback square.
+* {forward}`WeierstrassCurve.comp_projModelBaseChange_eq_iff`: cancelling
+  {forward (full := WeierstrassCurve.projModelBaseChange)}`projModelBaseChange` on morphisms that
+  agree over $`\operatorname{Spec} R'`.
+* {forward}`WeierstrassCurve.projModelZero_projModelBaseChange`: the base change morphism carries
+  the zero section to the zero section.
+* {forward}`WeierstrassCurve.isPullback_projModelZero_projModelBaseChange`: the zero section of
+  $`\operatorname{projModel}(\operatorname{map}(W, f))` is the base change of the zero section of
+  $`\operatorname{projModel}(W)` along $`\operatorname{Spec} f`.
+* {forward}`WeierstrassCurve.projModelPoint_projModelBaseChange`: the base change morphism sends the
+  point with homogeneous coordinates $`P`, over a ring homomorphism $`g : R' \to S`, to the point
+  with the same homogeneous coordinates, over {name}`RingHom.comp` of $`g` and $`f`.
+* {forward}`WeierstrassCurve.projModelAffinePoint_projModelBaseChange`: the base change morphism
+  sends the point $`[f(x) : f(y) : 1]` to the pullback along $`\operatorname{Spec} f` of the point
+  $`[x : y : 1]`.
+* {forward}`WeierstrassCurve.projModelBaseChange_id` and
+  {forward}`WeierstrassCurve.projModelBaseChange_comp`: base change is compatible with the identity
+  and with composition of ring homomorphisms.
+* {forward}`WeierstrassCurve.projModelVariableChangeIso_hom_projModelBaseChange`: base change is
+  compatible with the isomorphisms induced by changes of variables.
+* {forward}`WeierstrassCurve.exists_eq_comp_projModelVariableChangeIso_map_hom`: a relation by a
+  change of variables between morphisms into projective models passes to base changes.
+* {forward}`WeierstrassCurve.isIso_projModelBaseChange`: base change along a ring isomorphism is an
   isomorphism.
-* `WeierstrassCurve.inv_projModelBaseChange_projModelOver` and
-  `WeierstrassCurve.projModelZero_inv_projModelBaseChange`: the inverse of the base change
-  morphism along a ring isomorphism `φ` lies over `Spec φ.symm` and carries the zero section to the
-  zero section.
-* `WeierstrassCurve.projModelMapIso_refl` and `WeierstrassCurve.projModelMapIso_trans`: the
-  isomorphisms induced by ring isomorphisms are compatible with the identity and with composition.
+* {forward}`WeierstrassCurve.inv_projModelBaseChange_projModelOver` and
+  {forward}`WeierstrassCurve.projModelZero_inv_projModelBaseChange`: the inverse of the base change
+  morphism along a ring isomorphism $`\varphi` lies over $`\operatorname{Spec} \varphi^{-1}` and
+  carries the zero section to the zero section.
+* {forward}`WeierstrassCurve.projModelMapIso_refl` and
+  {forward}`WeierstrassCurve.projModelMapIso_trans`: the isomorphisms induced by ring isomorphisms
+  are compatible with the identity and with composition.
 
 ## References
 
-* N. M. Katz and B. Mazur, *Arithmetic Moduli of Elliptic Curves*, 2.2.
+* N. M. Katz and B. Mazur, _Arithmetic Moduli of Elliptic Curves_, 2.2.
 * [The Stacks Project, Lemma 27.11.6](https://stacks.math.columbia.edu/tag/01N2)
 
 ## Provenance
 
-`projModelBaseChange`, `isPullback_projModelBaseChange` and `projModelZero_projModelBaseChange`
-are adapted from AINTLIB (`github.com/CBirkbeck/AINTLIB`, Apache-2.0) at commit
-`c3415f32a313e19ace43e05479aeaa0d56ca287a`, file
-`projects/ModularCurves/ModularCurves/EllipticCurve/WeierstrassModel.lean`, sections
-`BaseChangeGraded` and `TensorComparison` (declarations `mvMapGraded`, `baseChangeGradedHom`,
-`projModelBaseChange`, `projModelBaseChange_π`, `sChartTensorEquiv`, `isPullback_sChart_spec`,
-`isPullback_projModelBaseChange_chart`, `projModelBaseChangeLift_isIso` and
-`isPullback_projModelBaseChange`) and the zero-section compatibility `projModelZero_baseChange`.
-AINTLIB states the cartesian square for an `R`-algebra `R'`; here `f` is an arbitrary ring
-homomorphism and the model is the `Proj` of `WeierstrassCurve.Projective.CoordinateRing`.
-`projModelPoint_projModelBaseChange` is the counterpart of `chartι_map_comp_projModelBaseChange`
-and `specMap_chartι_comp_baseChange` in the file `AdditionSpecPoints.lean` of the same directory,
-which push a point of a chart of `projModel (W.map f)` through the base change morphism, up to an
-`eqToHom` between two descriptions of that chart; its statement, on the points
-`WeierstrassCurve.projModelPoint` given by homogeneous coordinates, and its proof are new.
+{forward (full := WeierstrassCurve.projModelBaseChange)}`projModelBaseChange`,
+{forward (full := WeierstrassCurve.isPullback_projModelBaseChange)}`isPullback_projModelBaseChange`
+and
+{forward (full := WeierstrassCurve.projModelZero_projModelBaseChange)}`projModelZero_projModelBaseChange`
+are adapted from AINTLIB ([github.com/CBirkbeck/AINTLIB][AINTLIB], Apache-2.0) at commit
+[c3415f32a313e19ace43e05479aeaa0d56ca287a][AINTLIB-c3415f3], file
+[projects/ModularCurves/ModularCurves/EllipticCurve/WeierstrassModel.lean][WeierstrassModel],
+sections BaseChangeGraded and TensorComparison (declarations mvMapGraded, baseChangeGradedHom,
+{forward (full := WeierstrassCurve.projModelBaseChange)}`projModelBaseChange`,
+projModelBaseChange\_π, sChartTensorEquiv, isPullback\_sChart\_spec,
+isPullback\_projModelBaseChange\_chart, projModelBaseChangeLift\_isIso and
+{forward (full := WeierstrassCurve.isPullback_projModelBaseChange)}`isPullback_projModelBaseChange`)
+and the zero-section compatibility projModelZero\_baseChange. AINTLIB states the cartesian square
+for an $`R`-algebra $`R'`; here $`f` is an arbitrary ring homomorphism and the model is the
+$`\operatorname{Proj}` of {name}`WeierstrassCurve.Projective.CoordinateRing`.
+{forward (full := WeierstrassCurve.projModelPoint_projModelBaseChange)}`projModelPoint_projModelBaseChange`
+is the counterpart of chartι\_map\_comp\_projModelBaseChange and specMap\_chartι\_comp\_baseChange
+in the file [AdditionSpecPoints.lean][AdditionSpecPoints] of the same directory, which push a point
+of a chart of $`\operatorname{projModel}(\operatorname{map}(W, f))` through the base change
+morphism, up to an {name}`CategoryTheory.eqToHom` between two descriptions of that chart; its
+statement, on the points {name}`WeierstrassCurve.projModelPoint` given by homogeneous coordinates,
+and its proof are new.
+
+[AINTLIB]: https://github.com/CBirkbeck/AINTLIB
+[AINTLIB-c3415f3]: https://github.com/CBirkbeck/AINTLIB/tree/c3415f32a313e19ace43e05479aeaa0d56ca287a
+[WeierstrassModel]: https://github.com/CBirkbeck/AINTLIB/blob/c3415f32a313e19ace43e05479aeaa0d56ca287a/projects/ModularCurves/ModularCurves/EllipticCurve/WeierstrassModel.lean
+[AdditionSpecPoints]: https://github.com/CBirkbeck/AINTLIB/blob/c3415f32a313e19ace43e05479aeaa0d56ca287a/projects/ModularCurves/ModularCurves/EllipticCurve/AdditionSpecPoints.lean
 -/
 
 public section
@@ -144,10 +175,11 @@ private theorem irrelevant_le_map_baseChangeGradedHom :
   exact Ideal.map_mono <| Ideal.span_le.mpr <| Set.range_subset_iff.mpr fun i ↦
     HomogeneousIdeal.mem_irrelevant_of_mem _ one_pos (W.toProjective.coord_mem_grading i)
 
-/-- The **base change morphism** `projModel (W.map f) ⟶ projModel W` of projective Weierstrass
-models along a ring homomorphism `f : R →+* R'`: `Proj` of the graded ring homomorphism of
-homogeneous coordinate rings induced by `MvPolynomial.map f`. It exhibits `projModel (W.map f)`
-as the base change of `projModel W` along `Spec f` (`isPullback_projModelBaseChange`). -/
+/-- The *base change morphism* {lean}`projModel (W.map f) ⟶ projModel W` of projective Weierstrass
+models along a ring homomorphism {lean}`f : R →+* R'`: {name}`Proj` of the graded ring homomorphism
+of homogeneous coordinate rings induced by {lean}`MvPolynomial.map f`. It exhibits
+{lean}`projModel (W.map f)` as the base change of {lean}`projModel W` along $`\operatorname{Spec} f`
+({forward}`isPullback_projModelBaseChange`). -/
 noncomputable def projModelBaseChange : (W.map f).projModel ⟶ W.projModel :=
   Proj.map (W.baseChangeGradedHom f) (W.irrelevant_le_map_baseChangeGradedHom f)
 
@@ -230,9 +262,11 @@ private theorem isPullback_awayι (i : Fin 3) :
   refine IsOpenImmersion.isPullback _ _ _ _ (Proj.awayι_comp_map ..) ?_
   rw [Proj.opensRange_awayι, Proj.opensRange_awayι, Proj.map_preimage_basicOpen]
 
-/-- The projective Weierstrass model of `W.map f` is the base change of the projective Weierstrass
-model of `W` along `Spec f : Spec R' ⟶ Spec R`: the square formed by the base change morphism,
-the two structure morphisms and `Spec f` is a pullback square. -/
+/-- The projective Weierstrass model of {lean}`W.map f` is the base change of the projective
+Weierstrass model of {lean}`W` along
+$`\operatorname{Spec} f : \operatorname{Spec} R' \longrightarrow \operatorname{Spec} R`: the square
+formed by the base change morphism, the two structure morphisms and $`\operatorname{Spec} f` is a
+pullback square. -/
 theorem isPullback_projModelBaseChange :
     IsPullback (W.projModelBaseChange f) (W.map f).projModelOver W.projModelOver
       (Spec.map (CommRingCat.ofHom f)) := by
@@ -249,31 +283,34 @@ theorem isPullback_projModelBaseChange :
   refine (W.isPullback_SpecMap_awayMap f i).of_iso (W.isPullback_awayι f i).flip.isoPullback
     (Iso.refl _) (Iso.refl _) (Iso.refl _) ?_ ?_ ?_ ?_ <;> simp [awayι_projModelOver]
 
-/-- The base change morphism lies over `Spec f : Spec R' ⟶ Spec R`. -/
+/-- The base change morphism lies over
+$`\operatorname{Spec} f : \operatorname{Spec} R' \longrightarrow \operatorname{Spec} R`. -/
 @[reassoc (attr := simp)]
 theorem projModelBaseChange_projModelOver :
     W.projModelBaseChange f ≫ W.projModelOver =
       (W.map f).projModelOver ≫ Spec.map (CommRingCat.ofHom f) :=
   (W.isPullback_projModelBaseChange f).w
 
-/-- Two morphisms into `projModel (W.map f)` that agree over `Spec R'` are equal if and only if
-their compositions with `W.projModelBaseChange f` are equal. -/
+/-- Two morphisms into {lean}`projModel (W.map f)` that agree over $`\operatorname{Spec} R'` are
+equal if and only if their compositions with {lean}`W.projModelBaseChange f` are equal. -/
 theorem comp_projModelBaseChange_eq_iff {X : Scheme.{u}} {x y : X ⟶ (W.map f).projModel}
     (h : x ≫ (W.map f).projModelOver = y ≫ (W.map f).projModelOver) :
     x ≫ W.projModelBaseChange f = y ≫ W.projModelBaseChange f ↔ x = y :=
   ⟨fun h' ↦ (W.isPullback_projModelBaseChange f).hom_ext h' h, fun h' ↦ by rw [h']⟩
 
-/-- The projective model of `W.map f` over `Spec R'` is the base change of the projective model of
-`W` along `Spec f : Spec R' ⟶ Spec R`: the isomorphism in `Over (Spec R')` between
-`Over.mk (W.map f).projModelOver` and the image of `Over.mk W.projModelOver` under the pullback
-functor along `Spec f`, given by the base change square `isPullback_projModelBaseChange`. -/
+/-- The projective model of {lean}`W.map f` over $`\operatorname{Spec} R'` is the base change of the
+projective model of {lean}`W` along
+$`\operatorname{Spec} f : \operatorname{Spec} R' \longrightarrow \operatorname{Spec} R`: the
+isomorphism in {forward_lean}`Over (Spec R')` between {lean}`Over.mk (W.map f).projModelOver` and
+the image of {lean}`Over.mk W.projModelOver` under the pullback functor along
+$`\operatorname{Spec} f`, given by the base change square {name}`isPullback_projModelBaseChange`. -/
 noncomputable def projModelOverBaseChangeIso :
     Over.mk (W.map f).projModelOver ≅
       (Over.pullback (Spec.map (CommRingCat.ofHom f))).obj (Over.mk W.projModelOver) :=
   Over.isoMk (W.isPullback_projModelBaseChange f).isoPullback (by simp)
 
 /-- The first component of the base change isomorphism is the base change morphism
-`projModel (W.map f) ⟶ projModel W`. -/
+{lean}`projModel (W.map f) ⟶ projModel W`. -/
 @[reassoc (attr := simp)]
 theorem projModelOverBaseChangeIso_hom_left_fst :
     (W.projModelOverBaseChangeIso f).hom.left ≫
@@ -282,7 +319,7 @@ theorem projModelOverBaseChangeIso_hom_left_fst :
   simp [projModelOverBaseChangeIso]
 
 /-- The second component of the base change isomorphism is the structure morphism of
-`projModel (W.map f)`. -/
+{lean}`projModel (W.map f)`. -/
 @[reassoc (attr := simp)]
 theorem projModelOverBaseChangeIso_hom_left_snd :
     (W.projModelOverBaseChangeIso f).hom.left ≫
@@ -292,8 +329,8 @@ theorem projModelOverBaseChangeIso_hom_left_snd :
 
 /-! ### The zero section -/
 
-/-- The base change morphism carries the zero section `[0 : 1 : 0]` of `projModel (W.map f)` to
-the zero section of `projModel W`. -/
+/-- The base change morphism carries the zero section $`[0 : 1 : 0]` of {lean}`projModel (W.map f)`
+to the zero section of {lean}`projModel W`. -/
 @[reassoc (attr := simp)]
 theorem projModelZero_projModelBaseChange :
     (W.map f).projModelZero ≫ W.projModelBaseChange f =
@@ -301,9 +338,11 @@ theorem projModelZero_projModelBaseChange :
   rw [projModelBaseChange]
   exact W.projModelZero_map _ _ f 1 fun _ _ _ ↦ by simp [evalZero_baseChangeGradedHom]
 
-/-- The zero section of `projModel (W.map f)` is the base change of the zero section of
-`projModel W` along `Spec f : Spec R' ⟶ Spec R`: the square formed by the two zero sections, the
-base change morphism and `Spec f` is a pullback square. -/
+/-- The zero section of {lean}`projModel (W.map f)` is the base change of the zero section of
+{lean}`projModel W` along
+$`\operatorname{Spec} f : \operatorname{Spec} R' \longrightarrow \operatorname{Spec} R`: the square
+formed by the two zero sections, the base change morphism and $`\operatorname{Spec} f` is a pullback
+square. -/
 theorem isPullback_projModelZero_projModelBaseChange :
     IsPullback (W.map f).projModelZero (Spec.map (CommRingCat.ofHom f))
       (W.projModelBaseChange f) W.projModelZero :=
@@ -315,9 +354,10 @@ theorem isPullback_projModelZero_projModelBaseChange :
 
 /-! ### Points -/
 
-/-- The base change morphism sends the point of `projModel (W.map f)` with homogeneous coordinates
-`P`, over a ring homomorphism `g : R' →+* S`, to the point of `projModel W` with the same
-homogeneous coordinates `P`, over the composite `g.comp f`. -/
+/-- The base change morphism sends the point of {lean}`projModel (W.map f)` with homogeneous
+coordinates {lean}`P`, over a ring homomorphism {lean}`g : R' →+* S`, to the point of
+{lean}`projModel W` with the same homogeneous coordinates {lean}`P`, over the composite
+{lean}`g.comp f`. -/
 @[reassoc (attr := simp)]
 theorem projModelPoint_projModelBaseChange {S : Type u} [CommRing S] {g : R' →+* S} {P : Fin 3 → S}
     {hP : ((W.map f).toProjective.map g).Equation P} {i : Fin 3} (hi : IsUnit (P i)) :
@@ -330,8 +370,8 @@ theorem projModelPoint_projModelBaseChange {S : Type u} [CommRing S] {g : R' →
   simp only [Units.val_one, one_pow, one_mul, baseChangeGradedHom_mk, Projective.evalHom_mk,
     eval₂_map]
 
-/-- The base change morphism sends the point `[f x : f y : 1]` of `projModel (W.map f)` to the
-point `[x : y : 1]` of `projModel W`, pulled back along `Spec f`. -/
+/-- The base change morphism sends the point $`[f(x) : f(y) : 1]` of {lean}`projModel (W.map f)` to
+the point $`[x : y : 1]` of {lean}`projModel W`, pulled back along $`\operatorname{Spec} f`. -/
 @[reassoc (attr := simp)]
 theorem projModelAffinePoint_projModelBaseChange {x y : R} (h : W.toAffine.Equation x y) :
     (W.map f).projModelAffinePoint (h.map f) ≫ W.projModelBaseChange f =
@@ -341,8 +381,8 @@ theorem projModelAffinePoint_projModelBaseChange {x y : R} (h : W.toAffine.Equat
   exact ⟨(RingHom.id_comp f).trans (RingHom.comp_id f).symm,
     funext fun k ↦ by fin_cases k <;> simp⟩
 
-/-- Pulling back an affine section along `Spec f` gives the point along `f` with coordinates
-`[f x : f y : 1]`. -/
+/-- Pulling back an affine section along $`\operatorname{Spec} f` gives the point along {lean}`f`
+with coordinates $`[f(x) : f(y) : 1]`. -/
 theorem SpecMap_projModelAffinePoint {x y : R} (h : W.toAffine.Equation x y) :
     Spec.map (CommRingCat.ofHom f) ≫ W.projModelAffinePoint h =
       W.projModelPoint f (P := ![f x, f y, 1])
@@ -353,8 +393,8 @@ theorem SpecMap_projModelAffinePoint {x y : R} (h : W.toAffine.Equation x y) :
 
 /-! ### Identity and composition -/
 
-/-- Base change along the identity of `R` is the identity of the projective Weierstrass model, up
-to `W.map (RingHom.id R) = W`. -/
+/-- Base change along the identity of {lean}`R` is the identity of the projective Weierstrass model,
+up to {lean}`W.map (RingHom.id R) = W`. -/
 @[simp]
 theorem projModelBaseChange_id :
     W.projModelBaseChange (RingHom.id R) = eqToHom (congrArg projModel W.map_id) := by
@@ -362,8 +402,8 @@ theorem projModelBaseChange_id :
       (fun p ↦ by rw [baseChangeGradedHom_mk, MvPolynomial.map_id]; rfl) (fun _ ↦ rfl) _ (by simp),
     Proj.map_id, Category.comp_id]
 
-/-- Base change along a composite `g.comp f` is base change along `g` followed by base change
-along `f`, up to `W.map (g.comp f) = (W.map f).map g`. -/
+/-- Base change along a composite {lean}`g.comp f` is base change along {lean}`g` followed by base
+change along {lean}`f`, up to {lean}`W.map (g.comp f) = (W.map f).map g`. -/
 @[simp]
 theorem projModelBaseChange_comp {R'' : Type u} [CommRing R''] (g : R' →+* R'') :
     W.projModelBaseChange (g.comp f) = eqToHom (congrArg projModel (W.map_map f g).symm) ≫
@@ -376,9 +416,9 @@ theorem projModelBaseChange_comp {R'' : Type u} [CommRing R''] (g : R' →+* R''
 
 /-! ### Changes of variables -/
 
-/-- Base change carries the isomorphism induced by the change of variables `C` to the one induced
-by `C.map f`: the square formed by the two isomorphisms and the base change morphisms of `W` and
-`C • W` commutes, up to `C.map f • W.map f = (C • W).map f`. -/
+/-- Base change carries the isomorphism induced by the change of variables {name}`C` to the one
+induced by {lean}`C.map f`: the square formed by the two isomorphisms and the base change morphisms
+of {lean}`W` and $`C \cdot W` commutes, up to {lean}`C.map f • W.map f = (C • W).map f`. -/
 @[reassoc]
 theorem projModelVariableChangeIso_hom_projModelBaseChange (C : VariableChange R) :
     ((W.map f).projModelVariableChangeIso (C.map f)).hom ≫ W.projModelBaseChange f =
@@ -394,8 +434,8 @@ theorem projModelVariableChangeIso_hom_projModelBaseChange (C : VariableChange R
     (fun p ↦ by simp [variableChangeGradedHom_apply, baseChangeGradedHom_mk, map_linearSubst]) _ _
 
 /-- A relation by a change of variables between morphisms into projective models passes to base
-change. The equations `U` and `U'` over the new base may be identified with the base changes by
-equalities, as happens for iterated extensions of coefficients. -/
+change. The equations {lean}`U` and {lean}`U'` over the new base may be identified with the base
+changes by equalities, as happens for iterated extensions of coefficients. -/
 theorem exists_eq_comp_projModelVariableChangeIso_map_hom {V V' : WeierstrassCurve R}
     {U U' : WeierstrassCurve R'} {Z Z' : Scheme.{u}} {j : Z ⟶ V.projModel} {j' : Z ⟶ V'.projModel}
     {k : Z' ⟶ U.projModel} {k' : Z' ⟶ U'.projModel} {n : Z' ⟶ Z}
@@ -421,30 +461,34 @@ section RingEquiv
 variable (φ : R ≃+* R')
 
 /-- Base change along a ring isomorphism is an isomorphism of projective Weierstrass models: it is
-the base change of `Spec φ`, an isomorphism, in the pullback square
-`isPullback_projModelBaseChange`. -/
+the base change of $`\operatorname{Spec} \varphi`, an isomorphism, in the pullback square
+{name}`isPullback_projModelBaseChange`. -/
 instance isIso_projModelBaseChange : IsIso (W.projModelBaseChange (φ : R →+* R')) :=
   have : IsIso (CommRingCat.ofHom (φ : R →+* R')) := φ.toCommRingCatIso.isIso_hom
   (W.isPullback_projModelBaseChange (φ : R →+* R')).isIso_fst_of_isIso
 
-/-- The isomorphism `projModel (W.map φ) ≅ projModel W` of projective Weierstrass models induced by
-a ring isomorphism `φ : R ≃+* R'`: the base change morphism along `φ`. -/
+/-- The isomorphism
+$`\operatorname{projModel}(\operatorname{map}(W, \varphi)) \cong \operatorname{projModel}(W)` of
+projective Weierstrass models induced by a ring isomorphism {lean}`φ : R ≃+* R'`: the base change
+morphism along {lean}`φ`. -/
 noncomputable def projModelMapIso : (W.map (φ : R →+* R')).projModel ≅ W.projModel :=
   asIso (W.projModelBaseChange (φ : R →+* R'))
 
-/-- The forward map of `projModelMapIso W φ` is the base change morphism along `φ`. -/
+/-- The forward map of {lean}`projModelMapIso W φ` is the base change morphism along {lean}`φ`. -/
 @[simp]
 theorem projModelMapIso_hom : (W.projModelMapIso φ).hom = W.projModelBaseChange (φ : R →+* R') :=
   (rfl)
 
-/-- The inverse of `projModelMapIso W φ` is the inverse of the base change morphism along `φ`. -/
+/-- The inverse of {lean}`projModelMapIso W φ` is the inverse of the base change morphism along
+{lean}`φ`. -/
 @[simp]
 theorem projModelMapIso_inv :
     (W.projModelMapIso φ).inv = inv (W.projModelBaseChange (φ : R →+* R')) :=
   (rfl)
 
-/-- The inverse of the base change morphism along a ring isomorphism `φ : R ≃+* R'` lies over
-`Spec φ.symm : Spec R ⟶ Spec R'`. -/
+/-- The inverse of the base change morphism along a ring isomorphism {lean}`φ : R ≃+* R'` lies over
+{lean}`(Spec.map (CommRingCat.ofHom (φ.symm : R' →+* R)) : Spec (CommRingCat.of R) ⟶ Spec (CommRingCat.of R'))`.
+-/
 @[reassoc (attr := simp)]
 theorem inv_projModelBaseChange_projModelOver :
     inv (W.projModelBaseChange (φ : R →+* R')) ≫ (W.map (φ : R →+* R')).projModelOver =
@@ -453,8 +497,10 @@ theorem inv_projModelBaseChange_projModelOver :
     ← CommRingCat.ofHom_comp]
   simp
 
-/-- The inverse of the base change morphism along a ring isomorphism `φ : R ≃+* R'` carries the
-zero section to the zero section, over `Spec φ.symm : Spec R ⟶ Spec R'`. -/
+/-- The inverse of the base change morphism along a ring isomorphism {lean}`φ : R ≃+* R'` carries
+the zero section to the zero section, over
+{lean}`(Spec.map (CommRingCat.ofHom (φ.symm : R' →+* R)) : Spec (CommRingCat.of R) ⟶ Spec (CommRingCat.of R'))`.
+-/
 @[reassoc (attr := simp)]
 theorem projModelZero_inv_projModelBaseChange :
     W.projModelZero ≫ inv (W.projModelBaseChange (φ : R →+* R')) =
@@ -464,14 +510,16 @@ theorem projModelZero_inv_projModelBaseChange :
   simp
 
 /-- The identity ring isomorphism induces the identity of the projective Weierstrass model, up to
-`W.map (RingHom.id R) = W`. -/
+{lean}`W.map (RingHom.id R) = W`. -/
 @[simp]
 theorem projModelMapIso_refl :
     W.projModelMapIso (RingEquiv.refl R) = eqToIso (congrArg projModel W.map_id) :=
   Iso.ext W.projModelBaseChange_id
 
-/-- The isomorphism induced by a composite `φ.trans ψ` is the isomorphism induced by `ψ` followed by
-the one induced by `φ`, up to `W.map (ψ.comp φ) = (W.map φ).map ψ`. -/
+/-- The isomorphism induced by a composite {lean}`φ.trans ψ` is the isomorphism induced by {lean}`ψ`
+followed by the one induced by {lean}`φ`, up to
+{lean}`W.map ((ψ : R' →+* R'').comp (φ : R →+* R')) = (W.map (φ : R →+* R')).map (ψ : R' →+* R'')`.
+-/
 @[simp]
 theorem projModelMapIso_trans {R'' : Type u} [CommRing R''] (ψ : R' ≃+* R'') :
     W.projModelMapIso (φ.trans ψ) =

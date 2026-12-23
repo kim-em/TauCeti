@@ -9,55 +9,62 @@ public import TauCeti.AlgebraicGeometry.EllipticCurve.Scheme.MulBy
 import TauCeti.AlgebraicGeometry.EllipticCurve.DivisionPolynomial.Basic
 import TauCeti.AlgebraicGeometry.EllipticCurve.DivisionPolynomial.Coprimality
 import TauCeti.AlgebraicGeometry.EllipticCurve.Scheme.ZeroSection
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# Points killed by `3` on the projective Weierstrass model
+# Points killed by $`3` on the projective Weierstrass model
 
-Let `W` be an elliptic Weierstrass curve over a commutative ring `R`, with projective model
-`E = projModel W` over `Spec R`, and let `(x, y)` be a solution of the affine Weierstrass equation
-over `R`. This file shows that the point `P = [x : y : 1]` of `E` with values in `R` is killed by
-multiplication by `3`, as a morphism `Spec R ⟶ E`, exactly when `x` is a root of the
-`3`-division polynomial `Ψ₃ = 3X⁴ + b₂X³ + 3b₄X² + 3b₆X + b₈`
-(`WeierstrassCurve.projModelAffinePoint_projModelMulBy_three_eq_projModelZero_iff`).
+Let $`W` be an elliptic Weierstrass curve over a commutative ring $`R`, with projective model
+$`E = \operatorname{projModel}(W)` over $`\operatorname{Spec} R`, and let $`(x, y)` be a solution of
+the affine Weierstrass equation over $`R`. This file shows that the point $`P = [x : y : 1]` of $`E`
+with values in $`R` is killed by multiplication by $`3`, as a morphism
+$`\operatorname{Spec} R \longrightarrow E`, exactly when $`x` is a root of the $`3`-division
+polynomial $`\Psi_3 = 3X^4 + b_2X^3 + 3b_4X^2 + 3b_6X + b_8`
+({forward}`WeierstrassCurve.projModelAffinePoint_projModelMulBy_three_eq_projModelZero_iff`).
 
-No hypothesis on `R` is needed. In particular `R` may be nonreduced, so the statement is an
-equality of morphisms of schemes and not merely of their values at the points of `Spec R`. The
-pointwise statement, that `3P` misses the zero section over a point `s` of `Spec R` exactly when
-`Ψ₃(x) ∉ s`, is `WeierstrassCurve.projModelAffinePoint_projModelMulBy_ne_projModelZero_iff`.
+No hypothesis on $`R` is needed. In particular $`R` may be nonreduced, so the statement is an
+equality of morphisms of schemes and not merely of their values at the points of
+$`\operatorname{Spec} R`. The pointwise statement, that $`3P` misses the zero section over a point
+$`s` of $`\operatorname{Spec} R` exactly when $`\Psi_3(x) \notin s`, is
+{name}`WeierstrassCurve.projModelAffinePoint_projModelMulBy_ne_projModelZero_iff`.
 
-The proof computes `2P` on homogeneous coordinates. Write `ψ₂ = 2y + a₁x + a₃`. If `ψ₂` is a unit
-of `R`, the second Bosma–Lenstra addition law, whose diagonal is the doubling formula
-`WeierstrassCurve.Projective.dblXYZ`, computes the addition morphism at `(P, P)`
-(`WeierstrassCurve.lift_projModelPoint_additionMorphism_of_isUnit_dblAddXYZ`), and on the curve
+The proof computes $`2P` on homogeneous coordinates. Write $`\psi_2 = 2y + a_1x + a_3`. If $`\psi_2`
+is a unit of $`R`, the second Bosma–Lenstra addition law, whose diagonal is the doubling formula
+{name}`WeierstrassCurve.Projective.dblXYZ`, computes the addition morphism at $`(P, P)`
+({name}`WeierstrassCurve.lift_projModelPoint_additionMorphism_of_isUnit_dblAddXYZ`), and on the
+curve
 
-  `dblXYZ [x : y : 1] = ψ₂³ • [x : -y - a₁x - a₃ : 1] - Ψ₃(x) • [ψ₂ : W_X(x, y) - a₁ψ₂ : 0]`,
+  $`\operatorname{dblXYZ}[x : y : 1] = \psi_2^3 \cdot [x : -y - a_1 x - a_3 : 1] - \Psi_3(x) \cdot [\psi_2 : W_X(x, y) - a_1 \psi_2 : 0]`,
 
-where `W_X = a₁y - (3x² + 2a₂x + a₄)` is the partial derivative of the Weierstrass equation in
-`x`. The first term represents `-P`, so `2P = -P`, equivalently `3P = 0`, exactly when
-`Ψ₃(x) = 0`. The unit hypothesis on `ψ₂` costs nothing. If `3P = 0`, then `2P = -P` misses the
-zero section everywhere, which makes `ψ₂` a unit (`WeierstrassCurve.isUnit_evalEval_ψ_iff`).
-Conversely, `Ψ₃(x) = 0` makes `ψ₂` a unit on an elliptic curve
-(`WeierstrassCurve.isUnit_evalEval_ψ₂_of_eval_Ψ₃_eq_zero`).
+where $`W_X = a_1y - (3x^2 + 2a_2x + a_4)` is the partial derivative of the Weierstrass equation in
+$`x`. The first term represents $`-P`, so $`2P = -P`, equivalently $`3P = 0`, exactly when
+$`\Psi_3(x) = 0`. The unit hypothesis on $`\psi_2` costs nothing. If $`3P = 0`, then $`2P = -P`
+misses the zero section everywhere, which makes $`\psi_2` a unit
+({name}`WeierstrassCurve.isUnit_evalEval_ψ_iff`). Conversely, $`\Psi_3(x) = 0` makes $`\psi_2` a
+unit on an elliptic curve ({name}`WeierstrassCurve.isUnit_evalEval_ψ₂_of_eval_Ψ₃_eq_zero`).
 
 This is the scheme-theoretic counterpart, over an arbitrary base ring, of the equation-level
-description of points of order `3` as the points with `Ψ₃(x) = 0`. It identifies the condition
-`Ψ₃(x) = 0` in the equation-level description of a basis of the `3`-torsion
-(`WeierstrassCurve.IsThreeTorsionBasis`), on which the level-three normal form rests, with the
-scheme-theoretic condition `3P = 0`.
+description of points of order $`3` as the points with $`\Psi_3(x) = 0`. It identifies the condition
+$`\Psi_3(x) = 0` in the equation-level description of a basis of the $`3`-torsion
+({name (scope := "TauCeti.AlgebraicGeometry.EllipticCurve.LevelThreeNormalForm")}`WeierstrassCurve.IsThreeTorsionBasis`),
+on which the level-three normal form rests, with the scheme-theoretic condition $`3P = 0`.
 
 ## Main results
 
-* `WeierstrassCurve.projModelAffinePoint_projModelMulBy_three_eq_projModelZero_iff`: the point
-  `[x : y : 1]` is killed by `3` if and only if `Ψ₃(x) = 0`.
+* {forward}`WeierstrassCurve.projModelAffinePoint_projModelMulBy_three_eq_projModelZero_iff`: the
+  point $`[x : y : 1]` is killed by $`3` if and only if $`\Psi_3(x) = 0`.
 
-The two equation-level inputs are `WeierstrassCurve.Projective.dblXYZ_some`, the doubling formula
-at `[x : y : 1]` displayed above, and `WeierstrassCurve.isUnit_evalEval_ψ₂_of_eval_Ψ₃_eq_zero`.
+The two equation-level inputs are {name}`WeierstrassCurve.Projective.dblXYZ_some`, the doubling
+formula at $`[x : y : 1]` displayed above, and
+{name}`WeierstrassCurve.isUnit_evalEval_ψ₂_of_eval_Ψ₃_eq_zero`.
 
 ## References
 
-* [J. H. Silverman, *The Arithmetic of Elliptic Curves*][silverman2009], Exercise 3.7, for the
-  division polynomials and the points of order `3`.
-* W. Bosma and H. W. Lenstra, Jr., *Complete systems of two addition laws for elliptic curves*,
+* {cite "silverman2009"}[J. H. Silverman, _The Arithmetic of Elliptic Curves_], Exercise 3.7, for
+  the division polynomials and the points of order $`3`.
+* W. Bosma and H. W. Lenstra, Jr., _Complete systems of two addition laws for elliptic curves_,
   J. Number Theory 53 (1995), 229–240.
 -/
 
@@ -84,10 +91,11 @@ private theorem projModelAffinePoint_projModelMulBy_two_eq_projModelNeg_iff {x y
   simp only [Pi.add_apply, Pi.smul_apply, Matrix.cons_val_zero, smul_eq_mul] at hx
   exact hψ₂.mul_left_eq_zero.mp (by linear_combination -hx)
 
-/-- **Points killed by `3`.** Let `W` be an elliptic Weierstrass curve over a commutative ring `R`
-and `(x, y)` a solution of its affine equation over `R`. The point `[x : y : 1]` of the projective
-model with values in `R` is killed by multiplication by `3`, as a morphism `Spec R ⟶ projModel W`,
-if and only if `x` is a root of the `3`-division polynomial `Ψ₃`. -/
+/-- *Points killed by $`3`.* Let {lean}`W` be an elliptic Weierstrass curve over a commutative ring
+{lean}`R` and $`(x, y)` a solution of its affine equation over {lean}`R`. The point $`[x : y : 1]`
+of the projective model with values in {lean}`R` is killed by multiplication by $`3`, as a morphism
+$`\operatorname{Spec} R \longrightarrow \operatorname{projModel}(W)`, if and only if {lean}`x` is a
+root of the $`3`-division polynomial {name}`Ψ₃`. -/
 theorem projModelAffinePoint_projModelMulBy_three_eq_projModelZero_iff {x y : R}
     (h : W.toAffine.Equation x y) :
     W.projModelAffinePoint h ≫ W.projModelMulBy 3 = W.projModelZero ↔ W.Ψ₃.eval x = 0 := by

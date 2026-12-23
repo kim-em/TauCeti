@@ -10,16 +10,21 @@ public import TauCeti.AlgebraicGeometry.EllipticCurve.Scheme.BaseChange
 import TauCeti.AlgebraicGeometry.EllipticCurve.Scheme.Addition.BaseChange
 import TauCeti.AlgebraicGeometry.EllipticCurve.Scheme.Addition.VariableChange
 import TauCeti.AlgebraicGeometry.EllipticCurve.Scheme.VariableChange.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The addition morphism commutes with pointed cartesian morphisms of Weierstrass models
 
-Let `W` and `W'` be elliptic Weierstrass curves over commutative rings `R` and `R'`. This file
-shows that the Bosma–Lenstra addition morphisms `E ×_S E ⟶ E` of their projective models are
-compatible with every morphism `F : projModel W ⟶ projModel W'` that carries the zero section to
-the zero section and makes `projModel W` the base change of `projModel W'` along a morphism
-`ψ : Spec R ⟶ Spec R'`. No hypothesis relates `W` to `W'`: the morphism `F` alone determines the
-comparison.
+Let $`W` and $`W'` be elliptic Weierstrass curves over commutative rings $`R` and $`R'`. This file
+shows that the Bosma–Lenstra addition morphisms $`E \times_S E \longrightarrow E` of their
+projective models are compatible with every morphism
+$`F : \operatorname{projModel}(W) \longrightarrow \operatorname{projModel}(W')` that carries the
+zero section to the zero section and makes $`\operatorname{projModel}(W)` the base change of
+$`\operatorname{projModel}(W')` along a morphism
+$`\psi : \operatorname{Spec} R \longrightarrow \operatorname{Spec} R'`. No hypothesis relates $`W`
+to $`W'`: the morphism $`F` alone determines the comparison.
 
 This is what makes the addition morphism independent of the local Weierstrass equation chosen for
 an elliptic curve over a scheme: two local models over the same affine open differ by a pointed
@@ -27,24 +32,28 @@ isomorphism over the base, and the restriction of a local model to a smaller aff
 pointed cartesian morphism.
 
 Over the same base, a pointed isomorphism is induced by a change of variables
-(`WeierstrassCurve.existsUnique_eq_eqToHom_comp_projModelVariableChangeIso_hom`), and the addition
-morphism commutes with those (`WeierstrassCurve.additionMorphism_projModelVariableChangeIso_hom`).
-In general, `F` factors as a pointed isomorphism `projModel W ≅ projModel (W'.map φ)` over `Spec R`,
-with `Spec φ = ψ`, followed by the base change morphism `projModel (W'.map φ) ⟶ projModel W'`,
+({name}`WeierstrassCurve.existsUnique_eq_eqToHom_comp_projModelVariableChangeIso_hom`), and the
+addition morphism commutes with those
+({name}`WeierstrassCurve.additionMorphism_projModelVariableChangeIso_hom`). In general, $`F` factors
+as a pointed isomorphism
+$`\operatorname{projModel}(W) \cong \operatorname{projModel}(\operatorname{map}(W', \varphi))` over
+$`\operatorname{Spec} R`, with $`\operatorname{Spec} \varphi = \psi`, followed by the base change
+morphism
+$`\operatorname{projModel}(\operatorname{map}(W', \varphi)) \longrightarrow \operatorname{projModel}(W')`,
 and the addition morphism commutes with base change
-(`WeierstrassCurve.additionMorphism_projModelBaseChange`).
+({name}`WeierstrassCurve.additionMorphism_projModelBaseChange`).
 
 ## Main results
 
-* `WeierstrassCurve.additionMorphism_comp_hom_of_iso`: a pointed isomorphism of projective
-  Weierstrass models over `Spec R` commutes with the addition morphisms.
-* `WeierstrassCurve.additionMorphism_comp_of_isPullback`: a pointed cartesian morphism of
+* {forward}`WeierstrassCurve.additionMorphism_comp_hom_of_iso`: a pointed isomorphism of projective
+  Weierstrass models over $`\operatorname{Spec} R` commutes with the addition morphisms.
+* {forward}`WeierstrassCurve.additionMorphism_comp_of_isPullback`: a pointed cartesian morphism of
   projective Weierstrass models commutes with the addition morphisms.
 
 ## References
 
-* N. M. Katz and B. Mazur, *Arithmetic Moduli of Elliptic Curves*, 2.1–2.2.
-* P. Deligne and M. Rapoport, *Les schémas de modules de courbes elliptiques*, II.1.
+* N. M. Katz and B. Mazur, _Arithmetic Moduli of Elliptic Curves_, 2.1–2.2.
+* P. Deligne and M. Rapoport, _Les schémas de modules de courbes elliptiques_, II.1.
 -/
 
 public section
@@ -55,10 +64,10 @@ universe u
 
 namespace WeierstrassCurve
 
-/-- **The addition morphism commutes with pointed isomorphisms.** An isomorphism
-`e : projModel W ≅ projModel W'` of projective models of elliptic Weierstrass curves over `R`, over
-`Spec R` and carrying the zero section to the zero section, carries the addition morphism of `W` to
-that of `W'`. -/
+/-- *The addition morphism commutes with pointed isomorphisms.* An isomorphism
+{lean}`e : projModel W ≅ projModel W'` of projective models of elliptic Weierstrass curves over
+{lean}`R`, over $`\operatorname{Spec} R` and carrying the zero section to the zero section, carries
+the addition morphism of {lean}`W` to that of {lean}`W'`. -/
 theorem additionMorphism_comp_hom_of_iso {R : Type u} [CommRing R] {W W' : WeierstrassCurve R}
     [W.IsElliptic] [W'.IsElliptic] (e : W.projModel ≅ W'.projModel)
     (he : e.hom ≫ W'.projModelOver = W.projModelOver)
@@ -72,11 +81,13 @@ theorem additionMorphism_comp_hom_of_iso {R : Type u} [CommRing R] {W W' : Weier
   simp only [hC]
   exact W'.additionMorphism_projModelVariableChangeIso_hom C
 
-/-- **The addition morphism commutes with pointed cartesian morphisms.** Let
-`F : projModel W ⟶ projModel W'` be a morphism of projective models of elliptic Weierstrass curves
-over `R` and `R'`, lying over `ψ : Spec R ⟶ Spec R'`, such that the square formed by `F`, the
-structure morphisms and `ψ` is a pullback square, and carrying the zero section to the zero
-section. Then `F` carries the addition morphism of `W` to that of `W'`. -/
+/-- *The addition morphism commutes with pointed cartesian morphisms.* Let
+{lean}`F : projModel W ⟶ projModel W'` be a morphism of projective models of elliptic Weierstrass
+curves over {lean}`R` and {lean}`R'`, lying over
+$`\psi : \operatorname{Spec} R \longrightarrow \operatorname{Spec} R'`, such that the square formed
+by {lean}`F`, the structure morphisms and {lean}`ψ` is a pullback square, and carrying the zero
+section to the zero section. Then {lean}`F` carries the addition morphism of {lean}`W` to that of
+{lean}`W'`. -/
 theorem additionMorphism_comp_of_isPullback {R R' : Type u} [CommRing R] [CommRing R']
     {W : WeierstrassCurve R} {W' : WeierstrassCurve R'} [W.IsElliptic] [W'.IsElliptic]
     {F : W.projModel ⟶ W'.projModel} {ψ : Spec (.of R) ⟶ Spec (.of R')}

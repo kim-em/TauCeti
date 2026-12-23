@@ -138,7 +138,8 @@ The generic point itself ({name (full := WeierstrassCurve.Affine.genericX)}`gene
   injectivity and transcendence statements by hand; here the ring hom is upgraded to the
   {name}`AlgHom` that {name}`TauCeti.CoordinatePullback` already asks for. The source's
   function-field pullback, injectivity and transcendence are *not* ported and *not* reproved here:
-  they are deferred until {name (full := TauCeti.CoordinatePullback.MapsInfinity)}`MapsInfinity` is available, because each
+  they are deferred until
+  {name (full := TauCeti.CoordinatePullback.MapsInfinity)}`MapsInfinity` is available, because each
   of the corresponding general results in
   {module -checked}`TauCeti.AlgebraicGeometry.EllipticCurve.Isogeny.FunctionField` consumes it. See
   "What is not here".

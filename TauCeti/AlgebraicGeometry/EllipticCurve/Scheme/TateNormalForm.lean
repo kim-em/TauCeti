@@ -9,53 +9,58 @@ public import TauCeti.AlgebraicGeometry.EllipticCurve.Scheme.MulBy
 public import TauCeti.AlgebraicGeometry.EllipticCurve.Scheme.VariableChange.Basic
 public import TauCeti.AlgebraicGeometry.EllipticCurve.TateNormalForm
 import TauCeti.AlgebraicGeometry.EllipticCurve.Scheme.ZeroSection
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Tate normal form of a pointed projective Weierstrass model
 
-Let `W` be an elliptic Weierstrass curve over a commutative ring `R` and let `P` be a section of
-its projective model `projModel W ⟶ Spec R`. Suppose that none of `P`, `2P` and `3P` meets the
-zero section over any point of `Spec R`. Then there are unique `a b : R` and a unique isomorphism
+Let $`W` be an elliptic Weierstrass curve over a commutative ring $`R` and let $`P` be a section of
+its projective model $`\operatorname{projModel}(W) \longrightarrow \operatorname{Spec} R`. Suppose
+that none of $`P`, $`2P` and $`3P` meets the zero section over any point of
+$`\operatorname{Spec} R`. Then there are unique $`a, b \in R` and a unique isomorphism
 
-`projModel (tateNormalForm a b) ≅ projModel W`
+$`\operatorname{projModel}(\operatorname{tateNormalForm}(a, b)) \cong \operatorname{projModel}(W)`
 
-over `Spec R` carrying the zero section to the zero section and the point `(0, 0)` of the Tate
-normal form `Y² + aXY + bY = X³ + bX²` to `P` (`WeierstrassCurve.existsUnique_tateNormalForm`
-and `WeierstrassCurve.tateNormalForm_iso_ext`). Conversely, a section which is the image of
-`(0, 0)` under such an isomorphism satisfies the three conditions
-(`WeierstrassCurve.exists_iso_tateNormalForm_iff`). No hypothesis on `R` is needed; in
-particular `R` may be nonreduced.
+over $`\operatorname{Spec} R` carrying the zero section to the zero section and the point $`(0, 0)`
+of the Tate normal form $`Y^2 + aXY + bY = X^3 + bX^2` to $`P`
+({forward}`WeierstrassCurve.existsUnique_tateNormalForm` and
+{forward}`WeierstrassCurve.tateNormalForm_iso_ext`). Conversely, a section which is the image of
+$`(0, 0)` under such an isomorphism satisfies the three conditions
+({forward}`WeierstrassCurve.exists_iso_tateNormalForm_iff`). No hypothesis on $`R` is needed; in
+particular $`R` may be nonreduced.
 
 This is the scheme-theoretic form of the equation-level Tate normal form
-`WeierstrassCurve.existsUnique_variableChange_tateNormalForm`. A section missing the zero section
-everywhere is the point `[x : y : 1]` of a solution `(x, y)` of the affine equation
-(`WeierstrassCurve.exists_eq_projModelAffinePoint`). Its multiple `nP` misses the zero section
-everywhere exactly when the value `ψₙ(x, y)` of the `n`-th division polynomial is a unit
-(`WeierstrassCurve.isUnit_evalEval_ψ_iff`), so the conditions on `2P` and `3P` say that `ψ₂(x, y)`
-and `Ψ₃(x)` are units. An isomorphism of projective models over `Spec R` preserving the zero
-sections is a change of variables
-(`WeierstrassCurve.existsUnique_eq_eqToHom_comp_projModelVariableChangeIso_hom`), and one carrying
-`(0, 0)` to `(x, y)` has `r = x` and `t = y`.
+{name}`WeierstrassCurve.existsUnique_variableChange_tateNormalForm`. A section missing the zero
+section everywhere is the point $`[x : y : 1]` of a solution $`(x, y)` of the affine equation
+({name}`WeierstrassCurve.exists_eq_projModelAffinePoint`). Its multiple $`nP` misses the zero
+section everywhere exactly when the value $`\psi_n(x, y)` of the $`n`-th division polynomial is a
+unit ({name}`WeierstrassCurve.isUnit_evalEval_ψ_iff`), so the conditions on $`2P` and $`3P` say that
+$`\psi_2(x, y)` and $`\Psi_3(x)` are units. An isomorphism of projective models over
+$`\operatorname{Spec} R` preserving the zero sections is a change of variables
+({name}`WeierstrassCurve.existsUnique_eq_eqToHom_comp_projModelVariableChangeIso_hom`), and one
+carrying $`(0, 0)` to $`(x, y)` has $`r = x` and $`t = y`.
 
 ## Main results
 
-* `WeierstrassCurve.existsUnique_tateNormalForm`: a section `P` such that `P`, `2P` and `3P` miss
-  the zero section everywhere is the image of `(0, 0)` under a pointed isomorphism from the
-  projective model of a Tate normal form, for unique coefficients `a` and `b`.
-* `WeierstrassCurve.tateNormalForm_iso_ext`: such an isomorphism is unique.
-* `WeierstrassCurve.exists_iso_tateNormalForm_iff`: such an isomorphism exists exactly when `P`,
-  `2P` and `3P` miss the zero section everywhere.
-* `WeierstrassCurve.tateNormalForm_projModelMulBy_two_zero`: on an elliptic Tate normal form
-  `Y² + aXY + bY = X³ + bX²`, doubling `[0 : 0 : 1]` gives `[-b : b(a - 1) : 1]`.
-* `WeierstrassCurve.tateNormalForm_projModelMulBy_four_eq_projModelZero_iff`: on an elliptic Tate
-  normal form, `[0 : 0 : 1]` is killed by `4` if and only if `a = 1`.
+* {forward}`WeierstrassCurve.existsUnique_tateNormalForm`: a section $`P` such that $`P`, $`2P` and
+  $`3P` miss the zero section everywhere is the image of $`(0, 0)` under a pointed isomorphism from
+  the projective model of a Tate normal form, for unique coefficients $`a` and $`b`.
+* {forward}`WeierstrassCurve.tateNormalForm_iso_ext`: such an isomorphism is unique.
+* {forward}`WeierstrassCurve.exists_iso_tateNormalForm_iff`: such an isomorphism exists exactly when
+  $`P`, $`2P` and $`3P` miss the zero section everywhere.
+* {forward}`WeierstrassCurve.tateNormalForm_projModelMulBy_two_zero`: on an elliptic Tate normal
+  form $`Y^2 + aXY + bY = X^3 + bX^2`, doubling $`[0 : 0 : 1]` gives $`[-b : b(a - 1) : 1]`.
+* {forward}`WeierstrassCurve.tateNormalForm_projModelMulBy_four_eq_projModelZero_iff`: on an
+  elliptic Tate normal form, $`[0 : 0 : 1]` is killed by $`4` if and only if $`a = 1`.
 
 ## References
 
-* [J. H. Silverman, *The Arithmetic of Elliptic Curves*][silverman2009], Exercise 8.13.
-* D. S. Kubert, *Universal bounds on the torsion of elliptic curves*, Proc. London Math. Soc. (3)
-  33 (1976), 193–237, Table 3 (`X₁(4)`).
-* D. Loeffler, *Modular Curves*, lecture notes, §3.3.
+* {cite "silverman2009"}[J. H. Silverman, _The Arithmetic of Elliptic Curves_], Exercise 8.13.
+* D. S. Kubert, _Universal bounds on the torsion of elliptic curves_, Proc. London Math. Soc. (3)
+  33 (1976), 193–237, Table 3 ($`X_1(4)`).
+* D. Loeffler, _Modular Curves_, lecture notes, §3.3.
 -/
 
 public section
@@ -111,13 +116,14 @@ private theorem isUnit_ψ₂_and_isUnit_Ψ₃_iff {x y : R} (h : W.toAffine.Equa
   rw [← isUnit_evalEval_ψ_iff h 2, ← isUnit_evalEval_ψ_iff h 3, ψ_two, ψ_three,
     Polynomial.evalEval_C]
 
-/-- **Tate normal form of a pointed projective Weierstrass model.** Let `W` be an elliptic
-Weierstrass curve over a commutative ring `R` and `P` a section of its projective model over
-`Spec R` such that none of `P`, `2P` and `3P` meets the zero section over any point of `Spec R`.
-Then there are unique `a b : R` for which some isomorphism
-`projModel (tateNormalForm a b) ≅ projModel W` over `Spec R` carries the zero section to the zero
-section and the point `(0, 0)` to `P`; such an isomorphism is itself unique
-(`tateNormalForm_iso_ext`). -/
+/-- *Tate normal form of a pointed projective Weierstrass model.* Let {lean}`W` be an elliptic
+Weierstrass curve over a commutative ring {lean}`R` and {lean}`P` a section of its projective model
+over $`\operatorname{Spec} R` such that none of {lean}`P`, $`2P` and $`3P` meets the zero section
+over any point of $`\operatorname{Spec} R`. Then there are unique $`a, b \in R` for which some
+isomorphism
+$`\operatorname{projModel}(\operatorname{tateNormalForm}(a, b)) \cong \operatorname{projModel}(W)`
+over $`\operatorname{Spec} R` carries the zero section to the zero section and the point $`(0, 0)`
+to {lean}`P`; such an isomorphism is itself unique ({forward}`tateNormalForm_iso_ext`). -/
 theorem existsUnique_tateNormalForm {P : Spec (.of R) ⟶ W.projModel}
     (hP : P ≫ W.projModelOver = 𝟙 _) (h₁ : ∀ s, P s ≠ W.projModelZero s)
     (h₂ : ∀ s, (P ≫ W.projModelMulBy 2) s ≠ W.projModelZero s)
@@ -145,11 +151,12 @@ theorem existsUnique_tateNormalForm {P : Spec (.of R) ⟶ W.projModel}
     have hCt := hC'.symm.trans hC
     exact Prod.ext (by simpa using congrArg a₁ hCt) (by simpa using congrArg a₃ hCt)
 
-/-- **The hypotheses of the Tate normal form are necessary.** A section `P` of the projective model
-of an elliptic Weierstrass curve `W` over `Spec R` is the image of the point `(0, 0)` under some
-isomorphism `projModel (tateNormalForm a b) ≅ projModel W` over `Spec R` carrying the zero section
-to the zero section exactly when none of `P`, `2P` and `3P` meets the zero section over any point
-of `Spec R`. -/
+/-- *The hypotheses of the Tate normal form are necessary.* A section {lean}`P` of the projective
+model of an elliptic Weierstrass curve {lean}`W` over $`\operatorname{Spec} R` is the image of the
+point $`(0, 0)` under some isomorphism
+$`\operatorname{projModel}(\operatorname{tateNormalForm}(a, b)) \cong \operatorname{projModel}(W)`
+over $`\operatorname{Spec} R` carrying the zero section to the zero section exactly when none of
+{lean}`P`, $`2P` and $`3P` meets the zero section over any point of $`\operatorname{Spec} R`. -/
 theorem exists_iso_tateNormalForm_iff {P : Spec (.of R) ⟶ W.projModel}
     (hP : P ≫ W.projModelOver = 𝟙 _) :
     (∃ (a b : R) (e : (tateNormalForm a b).projModel ≅ W.projModel),
@@ -169,9 +176,10 @@ theorem exists_iso_tateNormalForm_iff {P : Spec (.of R) ⟶ W.projModel}
   exact ⟨fun s ↦ (ne_projModelZero_iff_mem_basicOpen (by simp) s).mpr
     (projModelAffinePoint_mem_basicOpen hrt s), (isUnit_ψ₂_and_isUnit_Ψ₃_iff hrt).mp ⟨hψ₂, hΨ₃⟩⟩
 
-/-- **Uniqueness of the isomorphism with a Tate normal form.** Two isomorphisms
-`projModel (tateNormalForm a b) ≅ projModel W` over `Spec R` which carry the zero section to the
-zero section and the point `(0, 0)` to the same section of `projModel W` are equal. -/
+/-- *Uniqueness of the isomorphism with a Tate normal form.* Two isomorphisms
+{lean}`projModel (tateNormalForm a b) ≅ projModel W` over $`\operatorname{Spec} R` which carry the
+zero section to the zero section and the point $`(0, 0)` to the same section of {lean}`projModel W`
+are equal. -/
 theorem tateNormalForm_iso_ext {a b : R} {e e' : (tateNormalForm a b).projModel ≅ W.projModel}
     (he : e.hom ≫ W.projModelOver = (tateNormalForm a b).projModelOver)
     (he₀ : (tateNormalForm a b).projModelZero ≫ e.hom = W.projModelZero)
@@ -196,8 +204,8 @@ section FourTorsion
 
 variable {a b : R} [(tateNormalForm a b).IsElliptic]
 
-/-- **Doubling `(0, 0)` on an elliptic Tate normal form.** On `Y² + aXY + bY = X³ + bX²`, doubling
-the section `[0 : 0 : 1]` of the projective model yields `[-b : b(a - 1) : 1]`. -/
+/-- *Doubling $`(0, 0)` on an elliptic Tate normal form.* On $`Y^2 + aXY + bY = X^3 + bX^2`,
+doubling the section $`[0 : 0 : 1]` of the projective model yields $`[-b : b(a - 1) : 1]`. -/
 theorem tateNormalForm_projModelMulBy_two_zero :
     (tateNormalForm a b).projModelAffinePoint (equation_tateNormalForm_zero a b) ≫
         (tateNormalForm a b).projModelMulBy 2 =
@@ -215,9 +223,9 @@ theorem tateNormalForm_projModelMulBy_two_zero :
     ring
   · simp [W]
 
-/-- **The `4`-torsion locus of `(0, 0)` on an elliptic Tate normal form.** Over any commutative
-ring `R`, the point `[0 : 0 : 1]` of an elliptic Tate normal form `Y² + aXY + bY = X³ + bX²` is
-killed by multiplication by `4` if and only if `a = 1`. -/
+/-- *The $`4`-torsion locus of $`(0, 0)` on an elliptic Tate normal form.* Over any commutative ring
+{lean}`R`, the point $`[0 : 0 : 1]` of an elliptic Tate normal form $`Y^2 + aXY + bY = X^3 + bX^2`
+is killed by multiplication by $`4` if and only if $`a = 1`. -/
 theorem tateNormalForm_projModelMulBy_four_eq_projModelZero_iff :
     (tateNormalForm a b).projModelAffinePoint (equation_tateNormalForm_zero a b) ≫
         (tateNormalForm a b).projModelMulBy 4 = (tateNormalForm a b).projModelZero ↔

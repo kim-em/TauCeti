@@ -9,63 +9,84 @@ public import TauCeti.AlgebraicGeometry.EllipticCurve.Scheme.Geom.GlobalSections
 public import TauCeti.AlgebraicGeometry.EllipticCurve.Scheme.Geom.Hom.Basic
 public import TauCeti.AlgebraicGeometry.EllipticCurve.Scheme.Geom.Integral
 public import TauCeti.AlgebraicGeometry.Rigidity.GroupScheme
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Pointed morphisms of elliptic curves are group homomorphisms
 
-Let `E` and `E'` be elliptic curves over an arbitrary base scheme `S`. Katz and Mazur's Theorem
-2.5.1 states that every morphism of schemes `f : E ⟶ E'` over `S` carrying the zero section of `E`
-to the zero section of `E'` is a homomorphism of group schemes. Consequently, homomorphisms
-`E.toCommGrp ⟶ E'.toCommGrp` in `CommGrp (Over S)` are in canonical bijection with pointed scheme
-morphisms `(E, 0) ⟶ (E', 0)` over `S` (`EllipticCurveGeom.homEquivPointed`), and pointed scheme
-isomorphisms over `S` lift uniquely to isomorphisms of commutative group schemes
-(`EllipticCurveGeom.isoEquivPointed`).
+Let $`E` and $`E'` be elliptic curves over an arbitrary base scheme $`S`. Katz and Mazur's Theorem
+2.5.1 states that every morphism of schemes $`f : E \longrightarrow E'` over $`S` carrying the zero
+section of $`E` to the zero section of $`E'` is a homomorphism of group schemes. Consequently,
+homomorphisms $`\operatorname{toCommGrp}(E) \longrightarrow \operatorname{toCommGrp}(E')` in
+$`\operatorname{CommGrp}(\operatorname{Over}(S))` are in canonical bijection with pointed scheme
+morphisms $`(E, 0) \longrightarrow (E', 0)` over $`S`
+({forward (full := TauCeti.AlgebraicGeometry.EllipticCurveGeom.homEquivPointed)}`EllipticCurveGeom.homEquivPointed`),
+and pointed scheme isomorphisms over $`S` lift uniquely to isomorphisms of commutative group schemes
+({forward (full := TauCeti.AlgebraicGeometry.EllipticCurveGeom.isoEquivPointed)}`EllipticCurveGeom.isoEquivPointed`).
 
 This file deduces Katz–Mazur 2.5.1 from the relative rigidity lemma
-(`TauCeti.AlgebraicGeometry.isMonHom_of_one_hom_of_flat`): the structure morphism
-`E.structureMap : E.carrier ⟶ S` is smooth (hence flat), proper, and geometrically integral
-(`EllipticCurveGeom.geometricallyIntegral_structureMap`), and satisfies
-`E.structureMap_* 𝒪_E = 𝒪_S` (`EllipticCurveGeom.isIso_structureMap_app`). The result holds more
-generally for any morphism from `E` to a separated group scheme over `S`
-(`EllipticCurveGeom.isMonHom_of_zero_comp`).
+({name}`TauCeti.AlgebraicGeometry.isMonHom_of_one_hom_of_flat`): the structure morphism
+$`\operatorname{structureMap}(E) : \operatorname{carrier}(E) \longrightarrow S` is smooth (hence
+flat), proper, and geometrically integral
+({name (full := TauCeti.AlgebraicGeometry.EllipticCurveGeom.geometricallyIntegral_structureMap)}`EllipticCurveGeom.geometricallyIntegral_structureMap`),
+and satisfies $`\operatorname{structureMap}(E)_* \mathcal{O}_E = \mathcal{O}_S`
+({name (full := TauCeti.AlgebraicGeometry.EllipticCurveGeom.isIso_structureMap_app)}`EllipticCurveGeom.isIso_structureMap_app`).
+The result holds more generally for any morphism from $`E` to a separated group scheme over $`S`
+({forward (full := TauCeti.AlgebraicGeometry.EllipticCurveGeom.isMonHom_of_zero_comp)}`EllipticCurveGeom.isMonHom_of_zero_comp`).
 
-Applying the same rigidity theorem to the identity of `E` shows that the group law
-`EllipticCurveGeom.grpObj` (and even its underlying monoid law) is the *unique* group-scheme
-structure on `E` over `S` having `E.zero` as identity section
-(`EllipticCurveGeom.grpObj_eq_of_one_left_eq` and `EllipticCurveGeom.monObj_eq_of_one_left_eq`):
-both addition and negation are intrinsically determined by `(E.carrier, E.structureMap, E.zero)`,
-independent of the Bosma–Lenstra Weierstrass charts used to construct them.
+Applying the same rigidity theorem to the identity of $`E` shows that the group law
+{name (full := TauCeti.AlgebraicGeometry.EllipticCurveGeom.grpObj)}`EllipticCurveGeom.grpObj` (and
+even its underlying monoid law) is the _unique_ group-scheme structure on $`E` over $`S` having
+{name}`TauCeti.AlgebraicGeometry.EllipticCurveGeom.zero` of $`E` as identity section
+({forward (full := TauCeti.AlgebraicGeometry.EllipticCurveGeom.grpObj_eq_of_one_left_eq)}`EllipticCurveGeom.grpObj_eq_of_one_left_eq`
+and
+{forward (full := TauCeti.AlgebraicGeometry.EllipticCurveGeom.monObj_eq_of_one_left_eq)}`EllipticCurveGeom.monObj_eq_of_one_left_eq`):
+both addition and negation are intrinsically determined by
+{forward_lean (ns := TauCeti.AlgebraicGeometry.EllipticCurveGeom)}`((E :
+EllipticCurveGeom S).carrier, E.structureMap, E.zero)`, independent of the Bosma–Lenstra
+Weierstrass charts used to construct them.
 
 ## Main definitions
 
-* `TauCeti.AlgebraicGeometry.EllipticCurveGeom.homOfMapsZero`: constructs a homomorphism
-  `E.toCommGrp ⟶ E'.toCommGrp` from a pointed morphism of schemes over `S`.
-* `TauCeti.AlgebraicGeometry.EllipticCurveGeom.homEquivPointed`: the equivalence between
-  `E.toCommGrp ⟶ E'.toCommGrp` and pointed morphisms `E.carrier ⟶ E'.carrier` over `S`.
-* `TauCeti.AlgebraicGeometry.EllipticCurveGeom.isoOfPointedIso` and
-  `TauCeti.AlgebraicGeometry.EllipticCurveGeom.isoEquivPointed`: pointed scheme isomorphisms over
-  `S` are equivalent to group-scheme isomorphisms `E.toCommGrp ≅ E'.toCommGrp`.
+* {forward}`TauCeti.AlgebraicGeometry.EllipticCurveGeom.homOfMapsZero`: constructs a homomorphism
+  {forward_lean (ns := TauCeti.AlgebraicGeometry.EllipticCurveGeom)}`(E :
+  EllipticCurveGeom S).toCommGrp ⟶ (E' : EllipticCurveGeom S).toCommGrp` from a pointed
+  morphism of schemes over $`S`.
+* {forward}`TauCeti.AlgebraicGeometry.EllipticCurveGeom.homEquivPointed`: the equivalence between
+  {forward_lean (ns := TauCeti.AlgebraicGeometry.EllipticCurveGeom)}`(E :
+  EllipticCurveGeom S).toCommGrp ⟶ (E' : EllipticCurveGeom S).toCommGrp` and pointed morphisms
+  {forward_lean (ns := TauCeti.AlgebraicGeometry.EllipticCurveGeom)}`(E :
+  EllipticCurveGeom S).carrier ⟶ (E' : EllipticCurveGeom S).carrier` over $`S`.
+* {forward}`TauCeti.AlgebraicGeometry.EllipticCurveGeom.isoOfPointedIso` and
+  {forward}`TauCeti.AlgebraicGeometry.EllipticCurveGeom.isoEquivPointed`: pointed scheme
+  isomorphisms over $`S` are equivalent to group-scheme isomorphisms
+  {forward_lean (ns := TauCeti.AlgebraicGeometry.EllipticCurveGeom)}`(E :
+  EllipticCurveGeom S).toCommGrp ≅ (E' : EllipticCurveGeom S).toCommGrp`.
 
 ## Main results
 
-* `TauCeti.AlgebraicGeometry.EllipticCurveGeom.isMonHom_of_zero_comp`: any morphism from `E` to a
-  separated group scheme `B` over `S` preserving the identity section satisfies
-  `IsMonHom`.
-* `TauCeti.AlgebraicGeometry.EllipticCurveGeom.isMonHom_homMk_of_mapsZero`,
-  `TauCeti.AlgebraicGeometry.EllipticCurveGeom.existsUnique_hom_of_mapsZero`: **Katz–Mazur 2.5.1**
-  — every pointed morphism `E ⟶ E'` over `S` lifts uniquely to a homomorphism of elliptic curves.
-* `TauCeti.AlgebraicGeometry.EllipticCurveGeom.addition_comp_of_mapsZero`,
-  `TauCeti.AlgebraicGeometry.EllipticCurveGeom.neg_comp_of_mapsZero`, and
-  `TauCeti.AlgebraicGeometry.EllipticCurveGeom.mulBy_left_comp_of_mapsZero`: pointed morphisms
-  commute with addition, negation, and multiplication by `n` on underlying schemes.
-* `TauCeti.AlgebraicGeometry.EllipticCurveGeom.monObj_eq_of_one_left_eq` and
-  `TauCeti.AlgebraicGeometry.EllipticCurveGeom.grpObj_eq_of_one_left_eq`: uniqueness of the monoid
-  and group structures on `E` with identity section `E.zero`.
+* {forward}`TauCeti.AlgebraicGeometry.EllipticCurveGeom.isMonHom_of_zero_comp`: any morphism from
+  $`E` to a separated group scheme $`B` over $`S` preserving the identity section satisfies
+  {name}`CategoryTheory.IsMonHom`.
+* {forward}`TauCeti.AlgebraicGeometry.EllipticCurveGeom.isMonHom_homMk_of_mapsZero`,
+  {forward}`TauCeti.AlgebraicGeometry.EllipticCurveGeom.existsUnique_hom_of_mapsZero`: *Katz–Mazur
+  2.5.1* — every pointed morphism $`E \longrightarrow E'` over $`S` lifts uniquely to a homomorphism
+  of elliptic curves.
+* {forward}`TauCeti.AlgebraicGeometry.EllipticCurveGeom.addition_comp_of_mapsZero`,
+  {forward}`TauCeti.AlgebraicGeometry.EllipticCurveGeom.neg_comp_of_mapsZero`, and
+  {forward}`TauCeti.AlgebraicGeometry.EllipticCurveGeom.mulBy_left_comp_of_mapsZero`: pointed
+  morphisms commute with addition, negation, and multiplication by $`n` on underlying schemes.
+* {forward}`TauCeti.AlgebraicGeometry.EllipticCurveGeom.monObj_eq_of_one_left_eq` and
+  {forward}`TauCeti.AlgebraicGeometry.EllipticCurveGeom.grpObj_eq_of_one_left_eq`: uniqueness of the
+  monoid and group structures on $`E` with identity section
+  {forward_lean (ns := TauCeti.AlgebraicGeometry.EllipticCurveGeom)}`(E : EllipticCurveGeom S).zero`.
 
 ## References
 
-* N. M. Katz and B. Mazur, *Arithmetic Moduli of Elliptic Curves*, Theorem 2.5.1.
-* D. Mumford, J. Fogarty, F. Kirwan, *Geometric Invariant Theory*, Proposition 6.1.
+* N. M. Katz and B. Mazur, _Arithmetic Moduli of Elliptic Curves_, Theorem 2.5.1.
+* D. Mumford, J. Fogarty, F. Kirwan, _Geometric Invariant Theory_, Proposition 6.1.
 -/
 
 public section
@@ -86,12 +107,12 @@ private instance (E : EllipticCurveGeom S) :
     GeometricallyIntegral (Over.mk E.structureMap).hom :=
   inferInstanceAs (GeometricallyIntegral E.structureMap)
 
-/-! ### Katz–Mazur 2.5.1: pointed morphisms are homomorphisms -/
+/-! # Katz–Mazur 2.5.1: pointed morphisms are homomorphisms -/
 
-/-- **Pointed morphisms from an elliptic curve to a group scheme are homomorphisms.** Let `E` be an
-elliptic curve over `S` and `B` a separated group scheme over `S`. Any
-morphism `f : Over.mk E.structureMap ⟶ B` over `S` sending `E.zero` to the identity section of `B`
-is a homomorphism of group schemes. -/
+/-- *Pointed morphisms from an elliptic curve to a group scheme are homomorphisms.* Let {lean}`E` be
+an elliptic curve over {lean}`S` and {lean}`B` a separated group scheme over {lean}`S`. Any morphism
+{lean}`f : Over.mk E.structureMap ⟶ B` over {lean}`S` sending {lean}`E.zero` to the identity section
+of {lean}`B` is a homomorphism of group schemes. -/
 theorem isMonHom_of_zero_comp {B : Over S} [GrpObj B]
     [IsSeparated B.hom]
     (f : Over.mk E.structureMap ⟶ B) (h0 : E.zero ≫ f.left = η[B].left) :
@@ -99,17 +120,18 @@ theorem isMonHom_of_zero_comp {B : Over S} [GrpObj B]
   isMonHom_of_one_hom_of_flat (fun V ↦ E.isIso_structureMap_app V.val) f
     (Over.OverMorphism.ext (by simpa only [Over.comp_left, one_left] using h0))
 
-/-- **Katz–Mazur Theorem 2.5.1.** Every morphism of schemes `f : E.carrier ⟶ E'.carrier` over `S`
-carrying the zero section of `E` to the zero section of `E'` is a homomorphism of group schemes over
-`S`. -/
+/-- *Katz–Mazur Theorem 2.5.1.* Every morphism of schemes {lean}`f : E.carrier ⟶ E'.carrier` over
+{lean}`S` carrying the zero section of {lean}`E` to the zero section of {lean}`E'` is a homomorphism
+of group schemes over {lean}`S`. -/
 theorem isMonHom_homMk_of_mapsZero (f : E.carrier ⟶ E'.carrier)
     (hf : f ≫ E'.structureMap = E.structureMap) (h0 : E.zero ≫ f = E'.zero) :
     IsMonHom (Over.homMk f hf : Over.mk E.structureMap ⟶ Over.mk E'.structureMap) :=
   isMonHom_of_zero_comp (E := E) (B := Over.mk E'.structureMap) (Over.homMk f hf) h0
 
-/-- **Katz–Mazur 2.5.1, packaged as a homomorphism in `CommGrp (Over S)`.** Given a morphism of
-schemes `f : E.carrier ⟶ E'.carrier` over `S` carrying `E.zero` to `E'.zero`, this is the
-corresponding homomorphism `E.toCommGrp ⟶ E'.toCommGrp` of elliptic curves over `S`. -/
+/-- *Katz–Mazur 2.5.1, packaged as a homomorphism in {lean}`CommGrp (Over S)`.* Given a morphism of
+schemes {lean}`f : E.carrier ⟶ E'.carrier` over {lean}`S` carrying {lean}`E.zero` to
+{lean}`E'.zero`, this is the corresponding homomorphism {lean}`E.toCommGrp ⟶ E'.toCommGrp` of
+elliptic curves over {lean}`S`. -/
 noncomputable def homOfMapsZero (f : E.carrier ⟶ E'.carrier)
     (hf : f ≫ E'.structureMap = E.structureMap) (h0 : E.zero ≫ f = E'.zero) :
     E.toCommGrp ⟶ E'.toCommGrp :=
@@ -128,15 +150,16 @@ theorem homOfMapsZero_hom_hom_hom_left (f : E.carrier ⟶ E'.carrier)
     (homOfMapsZero f hf h0).hom.hom.hom.left = f := by
   simp [homOfMapsZero_hom_hom_hom]
 
-/-- **Katz–Mazur 2.5.1, unique lifting.** Every pointed morphism of schemes `f : E ⟶ E'` over `S`
-underlies a unique homomorphism `E.toCommGrp ⟶ E'.toCommGrp` of elliptic curves over `S`. -/
+/-- *Katz–Mazur 2.5.1, unique lifting.* Every pointed morphism of schemes
+$`f : E \longrightarrow E'` over {lean}`S` underlies a unique homomorphism
+{lean}`E.toCommGrp ⟶ E'.toCommGrp` of elliptic curves over {lean}`S`. -/
 theorem existsUnique_hom_of_mapsZero (f : E.carrier ⟶ E'.carrier)
     (hf : f ≫ E'.structureMap = E.structureMap) (h0 : E.zero ≫ f = E'.zero) :
     ∃! F : E.toCommGrp ⟶ E'.toCommGrp, F.hom.hom.hom.left = f :=
   ⟨homOfMapsZero f hf h0, homOfMapsZero_hom_hom_hom_left f hf h0,
     fun _ hF ↦ hom_ext_left _ (hF.trans (homOfMapsZero_hom_hom_hom_left f hf h0).symm)⟩
 
-/-- A pointed morphism of elliptic curves over `S` intertwines their addition morphisms. -/
+/-- A pointed morphism of elliptic curves over {lean}`S` intertwines their addition morphisms. -/
 @[reassoc]
 theorem addition_comp_of_mapsZero {f : E.carrier ⟶ E'.carrier}
     (hf : f ≫ E'.structureMap = E.structureMap) (h0 : E.zero ≫ f = E'.zero) :
@@ -146,7 +169,7 @@ theorem addition_comp_of_mapsZero {f : E.carrier ⟶ E'.carrier}
   simpa only [homOfMapsZero_hom_hom_hom_left] using
     addition_comp_hom_hom_hom_left (homOfMapsZero f hf h0)
 
-/-- A pointed morphism of elliptic curves over `S` intertwines their negation morphisms. -/
+/-- A pointed morphism of elliptic curves over {lean}`S` intertwines their negation morphisms. -/
 @[reassoc]
 theorem neg_comp_of_mapsZero {f : E.carrier ⟶ E'.carrier}
     (hf : f ≫ E'.structureMap = E.structureMap) (h0 : E.zero ≫ f = E'.zero) :
@@ -154,8 +177,8 @@ theorem neg_comp_of_mapsZero {f : E.carrier ⟶ E'.carrier}
   simpa only [homOfMapsZero_hom_hom_hom_left] using
     neg_comp_hom_hom_hom_left (homOfMapsZero f hf h0)
 
-/-- A pointed morphism of elliptic curves over `S` commutes with multiplication by any integer
-`n`. -/
+/-- A pointed morphism of elliptic curves over {lean}`S` commutes with multiplication by any integer
+{lean}`n`. -/
 @[reassoc]
 theorem mulBy_left_comp_of_mapsZero {f : E.carrier ⟶ E'.carrier}
     (hf : f ≫ E'.structureMap = E.structureMap) (h0 : E.zero ≫ f = E'.zero) (n : ℤ) :
@@ -195,8 +218,8 @@ theorem homOfMapsZero_neg (E : EllipticCurveGeom S) :
     homOfMapsZero E.neg E.neg_structureMap E.zero_neg = -𝟙 E.toCommGrp :=
   hom_ext_left _ <| by rw [homOfMapsZero_hom_hom_hom_left, neg_hom_hom_hom_left]; simp
 
-/-- **Homomorphisms of elliptic curves over `S` are equivalent to pointed morphisms of schemes over
-`S` (Katz–Mazur 2.5.1).** -/
+/-- *Homomorphisms of elliptic curves over {lean}`S` are equivalent to pointed morphisms of schemes
+over {lean}`S` (Katz–Mazur 2.5.1).* -/
 noncomputable def homEquivPointed (E E' : EllipticCurveGeom S) :
     (E.toCommGrp ⟶ E'.toCommGrp) ≃
       {f : E.carrier ⟶ E'.carrier //
@@ -229,10 +252,10 @@ theorem homEquivPointed_symm_apply_hom_hom_hom_left
     ((homEquivPointed E E').symm f).hom.hom.hom.left = f.val := by
   rw [homEquivPointed_symm_apply, homOfMapsZero_hom_hom_hom_left]
 
-/-! ### Pointed isomorphisms -/
+/-! # Pointed isomorphisms -/
 
-/-- A pointed isomorphism of schemes `e : E.carrier ≅ E'.carrier` over `S` lifts to an isomorphism
-`E.toCommGrp ≅ E'.toCommGrp` of commutative group schemes over `S`. -/
+/-- A pointed isomorphism of schemes {lean}`e : E.carrier ≅ E'.carrier` over {lean}`S` lifts to an
+isomorphism {lean}`E.toCommGrp ≅ E'.toCommGrp` of commutative group schemes over {lean}`S`. -/
 noncomputable def isoOfPointedIso (e : E.carrier ≅ E'.carrier)
     (he : e.hom ≫ E'.structureMap = E.structureMap) (h0 : E.zero ≫ e.hom = E'.zero) :
     E.toCommGrp ≅ E'.toCommGrp where
@@ -267,8 +290,8 @@ theorem isoOfPointedIso_inv_hom_hom_hom_left (e : E.carrier ≅ E'.carrier)
     (isoOfPointedIso e he h0).inv.hom.hom.hom.left = e.inv := by
   simp
 
-/-- **Isomorphisms of elliptic curves as commutative group schemes over `S` are equivalent to
-pointed scheme isomorphisms over `S`.** -/
+/-- *Isomorphisms of elliptic curves as commutative group schemes over {lean}`S` are equivalent to
+pointed scheme isomorphisms over {lean}`S`.* -/
 noncomputable def isoEquivPointed (E E' : EllipticCurveGeom S) :
     (E.toCommGrp ≅ E'.toCommGrp) ≃
       {e : E.carrier ≅ E'.carrier //
@@ -301,25 +324,26 @@ theorem isoEquivPointed_symm_apply
     (isoEquivPointed E E').symm e = isoOfPointedIso e.val e.property.1 e.property.2 := by
   simp [isoEquivPointed]
 
-/-! ### Uniqueness of the group law -/
+/-! # Uniqueness of the group law -/
 
 section Uniqueness
 
 variable (E : EllipticCurveGeom S)
 
-/-- **Uniqueness of the monoid law on an elliptic curve over a scheme.** Any monoid-object structure
-on `Over.mk E.structureMap` whose identity morphism has underlying scheme morphism `E.zero` equals
-`E.grpObj.toMonObj`; in particular its multiplication morphism is `E.addition`. -/
+/-- *Uniqueness of the monoid law on an elliptic curve over a scheme.* Any monoid-object structure
+on {lean}`Over.mk E.structureMap` whose identity morphism has underlying scheme morphism
+{lean}`E.zero` equals {lean}`E.grpObj.toMonObj`; in particular its multiplication morphism is
+{lean}`E.addition`. -/
 theorem monObj_eq_of_one_left_eq (m : MonObj (Over.mk E.structureMap))
     (h0 : m.one.left = E.zero) :
     m = E.grpObj.toMonObj :=
   monObj_eq_of_one_eq_of_flat (fun V ↦ E.isIso_structureMap_app V.val) m E.grpObj
     (Over.OverMorphism.ext h0)
 
-/-- **Uniqueness of the group law on an elliptic curve over a scheme.** Any group-object structure
-on `Over.mk E.structureMap` whose identity morphism has underlying scheme morphism `E.zero` equals
-`E.grpObj`; thus both addition and negation are uniquely determined by
-`(E.carrier, E.structureMap, E.zero)`, independent of any Weierstrass chart. -/
+/-- *Uniqueness of the group law on an elliptic curve over a scheme.* Any group-object structure on
+{lean}`Over.mk E.structureMap` whose identity morphism has underlying scheme morphism {lean}`E.zero`
+equals {lean}`E.grpObj`; thus both addition and negation are uniquely determined by
+{lean}`(E.carrier, E.structureMap, E.zero)`, independent of any Weierstrass chart. -/
 theorem grpObj_eq_of_one_left_eq (g : GrpObj (Over.mk E.structureMap))
     (h0 : g.one.left = E.zero) :
     g = E.grpObj :=

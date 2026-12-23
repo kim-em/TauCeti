@@ -8,20 +8,23 @@ module
 public import Mathlib.Analysis.SpecialFunctions.Log.Basic
 public import TauCeti.AlgebraicGeometry.EllipticCurve.MinimalModel.GoodPrimes.Finite
 import Mathlib.NumberTheory.LSeries.WeakPNT
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The prime number theorem for the good primes of an elliptic curve
 
-Since an elliptic curve over `ℚ` has only finitely many bad primes
-(`WeierstrassCurve.exists_primeCounting_le_card_goodReductionPrimes_add`), the prime number theorem
-`π(x) ~ x / log x` (`Nat.isEquivalent_primeCounting`) passes to the good primes: their number up to
-`x` is `x / log x + o(x / log x)`. This is the normalization of the averages over the good primes
-in the Sato–Tate theorem.
+Since an elliptic curve over $`\mathbb{Q}` has only finitely many bad primes
+({name}`WeierstrassCurve.exists_primeCounting_le_card_goodReductionPrimes_add`), the prime number
+theorem $`\pi(x) \sim x / \log x` ({name}`Nat.isEquivalent_primeCounting`) passes to the good
+primes: their number up to $`x` is $`x / \log x + o(x / \log x)`. This is the normalization of the
+averages over the good primes in the Sato–Tate theorem.
 
 ## Main results
 
-* `WeierstrassCurve.tendsto_card_goodReductionPrimes_mul_log_div`: the number of good primes up to
-  `x` is asymptotic to `x / log x`.
+* {forward}`WeierstrassCurve.tendsto_card_goodReductionPrimes_mul_log_div`: the number of good
+  primes up to $`x` is asymptotic to $`x / \log x`.
 -/
 
 public section
@@ -33,8 +36,8 @@ namespace WeierstrassCurve
 
 variable (E : WeierstrassCurve ℚ) [E.IsElliptic]
 
-/-- **The prime number theorem for the good primes** of an elliptic curve over `ℚ`: their number
-up to `x` is `x / log x + o(x / log x)`, since only finitely many primes are bad. -/
+/-- *The prime number theorem for the good primes* of an elliptic curve over $`\mathbb{Q}`: their
+number up to $`x` is $`x / \log x + o(x / \log x)`, since only finitely many primes are bad. -/
 theorem tendsto_card_goodReductionPrimes_mul_log_div :
     Tendsto (fun x : ℕ ↦ (#(E.goodReductionPrimes x) : ℝ) * Real.log x / x) atTop (𝓝 1) := by
   obtain ⟨B, hB⟩ := E.exists_primeCounting_le_card_goodReductionPrimes_add

@@ -8,18 +8,21 @@ module
 public import TauCeti.AlgebraicGeometry.EllipticCurve.GlobalMinimalModel
 public import TauCeti.AlgebraicGeometry.EllipticCurve.MinimalModel.Valuation
 import TauCeti.AlgebraicGeometry.EllipticCurve.IntegralModel
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Local obstruction exponents of Weierstrass equations
 
-Let `O` be a Dedekind domain with fraction field `K`, let `v` be a height-one prime of `O`, and
-let `W` be an elliptic Weierstrass equation over `K`. The **local obstruction exponent** is
+Let $`O` be a Dedekind domain with fraction field $`K`, let $`v` be a height-one prime of $`O`, and
+let $`W` be an elliptic Weierstrass equation over $`K`. The *local obstruction exponent* is
 
-`f_v(W) = (v(Delta W) - v(Delta_min,v)) / 12`.
+$`f_v(W) = \frac{v(\Delta(W)) - v(\Delta_{\min,v})}{12}`.
 
 The numerator is divisible by twelve because an admissible change of variables scales the
-discriminant by the inverse twelfth power of its `u`-parameter. It is useful to define the
-exponent for every rational equation, with values in `ℤ`: local integrality is a sufficient
+discriminant by the inverse twelfth power of its $`u`-parameter. It is useful to define the exponent
+for every rational equation, with values in $`\mathbb{Z}`: local integrality is a sufficient
 hypothesis for nonnegativity, while a nonintegral equation may have negative defect.
 
 These exponents are the local data assembled by the defect ideal of an integral equation. The
@@ -28,28 +31,29 @@ on integer division or unfolding the definition.
 
 ## Main definitions
 
-* `WeierstrassCurve.obstructionExponentAt`: the local discriminant defect divided by twelve.
-* `WeierstrassCurve.IsSharpSemiGlobalMinimalAt`: an integral equation minimal away from one
+* {forward}`WeierstrassCurve.obstructionExponentAt`: the local discriminant defect divided by
+  twelve.
+* {forward}`WeierstrassCurve.IsSharpSemiGlobalMinimalAt`: an integral equation minimal away from one
   prime and having obstruction exponent exactly one there.
 
 ## Main results
 
-* `WeierstrassCurve.twelve_dvd_ord_Δ_sub_localMinimalDiscriminantValuation`: the discriminant
-  defect of every rational equation is divisible by twelve.
-* `WeierstrassCurve.twelve_mul_obstructionExponentAt`: the exact reconstruction formula.
-* `WeierstrassCurve.obstructionExponentAt_smul`: the change-of-variables formula.
-* `WeierstrassCurve.obstructionExponentAt_nonneg_of_isIntegral`: local integrality makes the
-  obstruction exponent nonnegative.
-* `WeierstrassCurve.obstructionExponentAt_eq_zero_iff_isMinimal`: for a locally integral
+* {forward}`WeierstrassCurve.twelve_dvd_ord_Δ_sub_localMinimalDiscriminantValuation`: the
+  discriminant defect of every rational equation is divisible by twelve.
+* {forward}`WeierstrassCurve.twelve_mul_obstructionExponentAt`: the exact reconstruction formula.
+* {forward}`WeierstrassCurve.obstructionExponentAt_smul`: the change-of-variables formula.
+* {forward}`WeierstrassCurve.obstructionExponentAt_nonneg_of_isIntegral`: local integrality makes
+  the obstruction exponent nonnegative.
+* {forward}`WeierstrassCurve.obstructionExponentAt_eq_zero_iff_isMinimal`: for a locally integral
   equation, vanishing of the obstruction exponent is equivalent to local minimality.
-* `WeierstrassCurve.isGlobalMinimal_iff_obstructionExponentAt_eq_zero`: an integral equation is
-  globally minimal exactly when all its local obstruction exponents vanish.
-* `WeierstrassCurve.IsSharpSemiGlobalMinimalAt.isSemiGlobalMinimal`: sharp semi-global minimality
-  implies the weak semi-global predicate.
+* {forward}`WeierstrassCurve.isGlobalMinimal_iff_obstructionExponentAt_eq_zero`: an integral
+  equation is globally minimal exactly when all its local obstruction exponents vanish.
+* {forward}`WeierstrassCurve.IsSharpSemiGlobalMinimalAt.isSemiGlobalMinimal`: sharp semi-global
+  minimality implies the weak semi-global predicate.
 
 ## References
 
-* [J. Silverman, *The Arithmetic of Elliptic Curves*][silverman2009], VIII.8.
+* {cite "silverman2009"}[J. Silverman, _The Arithmetic of Elliptic Curves_], VIII.8.
 -/
 
 public section
@@ -61,9 +65,9 @@ open IsDedekindDomain IsDedekindDomain.HeightOneSpectrum
 variable (O : Type*) [CommRing O] [IsDedekindDomain O]
   {K : Type*} [Field K] [Algebra O K] [IsFractionRing O K]
 
-/-- **The difference between the discriminant valuation of an equation and the local minimal
-valuation is divisible by twelve.** An admissible change of variables scales the discriminant by
-the inverse twelfth power of its `u`-parameter. -/
+/-- *The difference between the discriminant valuation of an equation and the local minimal
+valuation is divisible by twelve.* An admissible change of variables scales the discriminant by
+the inverse twelfth power of its $`u`-parameter. -/
 theorem twelve_dvd_ord_Δ_sub_localMinimalDiscriminantValuation
     (v : HeightOneSpectrum O)
     (W : WeierstrassCurve K) [W.IsElliptic] :
@@ -76,19 +80,19 @@ theorem twelve_dvd_ord_Δ_sub_localMinimalDiscriminantValuation
   refine ⟨(v.valuation K).ord (C.u : K), ?_⟩
   omega
 
-/-- **The local obstruction exponent**
-`f_v(W) = (v(Delta W) - v(Delta_min,v)) / 12`.
+/-- *The local obstruction exponent*
+$`f_v(W) = \frac{v(\Delta(W)) - v(\Delta_{\min,v})}{12}`.
 
 It is integer-valued for every rational equation. Local integrality is not part of the definition:
 it is the hypothesis that makes the exponent nonnegative, as proved by
-`obstructionExponentAt_nonneg_of_isIntegral`. -/
+{forward}`obstructionExponentAt_nonneg_of_isIntegral`. -/
 noncomputable def obstructionExponentAt (v : HeightOneSpectrum O)
     (W : WeierstrassCurve K) [W.IsElliptic] : ℤ :=
   ((v.valuation K).ord W.Δ -
     W.localMinimalDiscriminantValuation (Localization.AtPrime v.asIdeal)) / 12
 
-/-- **Twelve times the local obstruction exponent is the discriminant defect.** This is the
-characteristic elimination lemma for `obstructionExponentAt`; consumers need not reason about
+/-- *Twelve times the local obstruction exponent is the discriminant defect.* This is the
+characteristic elimination lemma for {name}`obstructionExponentAt`; consumers need not reason about
 integer division. -/
 @[simp]
 theorem twelve_mul_obstructionExponentAt (v : HeightOneSpectrum O)
@@ -99,8 +103,8 @@ theorem twelve_mul_obstructionExponentAt (v : HeightOneSpectrum O)
   exact Int.ediv_mul_cancel
     (twelve_dvd_ord_Δ_sub_localMinimalDiscriminantValuation O v W)
 
-/-- **Changing variables subtracts the order of the scaling parameter from the local obstruction
-exponent.** -/
+/-- *Changing variables subtracts the order of the scaling parameter from the local obstruction
+exponent.* -/
 @[simp]
 theorem obstructionExponentAt_smul (v : HeightOneSpectrum O) (C : VariableChange K)
     (W : WeierstrassCurve K) [W.IsElliptic] :
@@ -111,7 +115,7 @@ theorem obstructionExponentAt_smul (v : HeightOneSpectrum O) (C : VariableChange
   rw [ord_Δ_smul, localMinimalDiscriminantValuation_smul] at hC
   omega
 
-/-- **Local integrality makes the local obstruction exponent nonnegative.** Without integrality
+/-- *Local integrality makes the local obstruction exponent nonnegative.* Without integrality
 the exponent remains defined but may be negative. -/
 theorem obstructionExponentAt_nonneg_of_isIntegral (v : HeightOneSpectrum O)
     (W : WeierstrassCurve K) [W.IsElliptic]
@@ -121,8 +125,8 @@ theorem obstructionExponentAt_nonneg_of_isIntegral (v : HeightOneSpectrum O)
   have hdef := twelve_mul_obstructionExponentAt O v W
   omega
 
-/-- **For a locally integral equation, the obstruction exponent vanishes exactly when the
-equation is minimal at that prime.** -/
+/-- *For a locally integral equation, the obstruction exponent vanishes exactly when the
+equation is minimal at that prime.* -/
 @[simp]
 theorem obstructionExponentAt_eq_zero_iff_isMinimal (v : HeightOneSpectrum O)
     (W : WeierstrassCurve K) [W.IsElliptic]
@@ -133,8 +137,8 @@ theorem obstructionExponentAt_eq_zero_iff_isMinimal (v : HeightOneSpectrum O)
   have hdef := twelve_mul_obstructionExponentAt O v W
   omega
 
-/-- **An integral equation is globally minimal exactly when all of its local obstruction
-exponents vanish.** -/
+/-- *An integral equation is globally minimal exactly when all of its local obstruction
+exponents vanish.* -/
 theorem isGlobalMinimal_iff_obstructionExponentAt_eq_zero
     (W : WeierstrassCurve K) [W.IsElliptic] [IsIntegral O W] :
     IsGlobalMinimal O W ↔ ∀ v : HeightOneSpectrum O, obstructionExponentAt O v W = 0 := by
@@ -145,10 +149,10 @@ theorem isGlobalMinimal_iff_obstructionExponentAt_eq_zero
   have := hW -- expose local integrality to instance synthesis for the local criterion
   exact (obstructionExponentAt_eq_zero_iff_isMinimal O v W).symm
 
-/-- **A sharply semi-global model at `v₀`** is integral at `v₀`, minimal at every other
-height-one prime, and has discriminant defect exactly twelve at `v₀`. Unlike weak semi-global
+/-- *A sharply semi-global model at {lean}`v₀`* is integral at {lean}`v₀`, minimal at every other
+height-one prime, and has discriminant defect exactly twelve at {lean}`v₀`. Unlike weak semi-global
 minimality, which permits any defect at its exceptional prime, this pins the defect to the
-smallest positive value, so the model's defect ideal is exactly `𝔭_{v₀}`. -/
+smallest positive value, so the model's defect ideal is exactly $`\mathfrak{p}_{v_0}`. -/
 def IsSharpSemiGlobalMinimalAt (v₀ : HeightOneSpectrum O)
     (W : WeierstrassCurve K) [W.IsElliptic] : Prop :=
   IsIntegral (Localization.AtPrime v₀.asIdeal) W ∧
@@ -181,8 +185,8 @@ theorem IsSharpSemiGlobalMinimalAt.obstructionExponentAt_eq_one {v₀ : HeightOn
   hW.2.2
 
 variable {O} in
-/-- An equation integral at `v₀`, minimal away from `v₀`, and with obstruction exponent one at
-`v₀` is sharply semi-global there. -/
+/-- An equation integral at {lean}`v₀`, minimal away from {lean}`v₀`, and with obstruction exponent
+one at {lean}`v₀` is sharply semi-global there. -/
 theorem IsSharpSemiGlobalMinimalAt.of_isIntegral_of_isMinimal_of_obstructionExponentAt_eq_one
     {v₀ : HeightOneSpectrum O} {W : WeierstrassCurve K} [W.IsElliptic]
     (h₀ : IsIntegral (Localization.AtPrime v₀.asIdeal) W)

@@ -8,23 +8,26 @@ module
 public import TauCeti.AlgebraicGeometry.EllipticCurve.MordellWeil.WorkedExamples.X3SubXAddOne.Basic
 public import TauCeti.AlgebraicGeometry.EllipticCurve.PointCount
 import Mathlib.Algebra.Field.ZMod
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# Point counts of `y² = x³ - x + 1` modulo small primes
+# Point counts of $`y^2 = x^3 - x + 1` modulo small primes
 
-At a prime `p` where the reduction of `y² = x³ - x + 1` is elliptic, its points over `ZMod p` are
-the affine solutions and the point at infinity. This file records that count as a finite
-cardinality the Lean kernel can evaluate, and evaluates it at `3`, `5` and `7`. The counts are
-used for the rational torsion of the curve and for its Frobenius angles.
+At a prime $`p` where the reduction of $`y^2 = x^3 - x + 1` is elliptic, its points over
+{forward_lean}`ZMod p` are the affine solutions and the point at infinity. This file records that
+count as a finite cardinality the Lean kernel can evaluate, and evaluates it at $`3`, $`5` and $`7`.
+The counts are used for the rational torsion of the curve and for its Frobenius angles.
 
 ## Main results
 
-* `TauCeti.WorkedExamples.card_point_curveX3SubXAddOne_zmod`: at a prime of good reduction, the
-  point count is the number of affine solutions plus one.
-* `TauCeti.WorkedExamples.card_point_curveX3SubXAddOne_zmod_three`,
-  `TauCeti.WorkedExamples.card_point_curveX3SubXAddOne_zmod_five` and
-  `TauCeti.WorkedExamples.card_point_curveX3SubXAddOne_zmod_seven`: the reductions modulo `3`,
-  `5` and `7` have `7`, `8` and `12` points.
+* {forward}`TauCeti.WorkedExamples.card_point_curveX3SubXAddOne_zmod`: at a prime of good reduction,
+  the point count is the number of affine solutions plus one.
+* {forward}`TauCeti.WorkedExamples.card_point_curveX3SubXAddOne_zmod_three`,
+  {forward}`TauCeti.WorkedExamples.card_point_curveX3SubXAddOne_zmod_five` and
+  {forward}`TauCeti.WorkedExamples.card_point_curveX3SubXAddOne_zmod_seven`: the reductions modulo
+  $`3`, $`5` and $`7` have $`7`, $`8` and $`12` points.
 -/
 
 public section
@@ -52,9 +55,9 @@ private instance elliptic_zmod_seven :
   rw [isElliptic_iff]
   decide
 
-/-- At a prime `p` where the reduction of `y² = x³ - x + 1` is elliptic, its points over `ZMod p`
-are the affine solutions of `y² = x³ - x + 1` and the point at infinity: a finite count that the
-kernel can evaluate for an explicit `p`. -/
+/-- At a prime {lean}`p` where the reduction of $`y^2 = x^3 - x + 1` is elliptic, its points over
+{lean}`ZMod p` are the affine solutions of $`y^2 = x^3 - x + 1` and the point at infinity: a finite
+count that the kernel can evaluate for an explicit {lean}`p`. -/
 theorem card_point_curveX3SubXAddOne_zmod (p : ℕ) [Fact p.Prime]
     [(curveX3SubXAddOne.map (Int.castRingHom (ZMod p))).IsElliptic] :
     Nat.card (curveX3SubXAddOne.map (Int.castRingHom (ZMod p))).toAffine.Point =
@@ -65,19 +68,19 @@ theorem card_point_curveX3SubXAddOne_zmod (p : ℕ) [Fact p.Prime]
       fun xy ↦ by rw [← algebraMap_int_eq]; exact equation_curveX3SubXAddOne_iff xy.1 xy.2),
     Nat.card_eq_fintype_card]
 
-/-- The reduction of `y² = x³ - x + 1` modulo `3` has `7` points, including infinity. -/
+/-- The reduction of $`y^2 = x^3 - x + 1` modulo $`3` has $`7` points, including infinity. -/
 theorem card_point_curveX3SubXAddOne_zmod_three :
     Nat.card (curveX3SubXAddOne.map (Int.castRingHom (ZMod 3))).toAffine.Point = 7 := by
   rw [card_point_curveX3SubXAddOne_zmod]
   decide
 
-/-- The reduction of `y² = x³ - x + 1` modulo `5` has `8` points, including infinity. -/
+/-- The reduction of $`y^2 = x^3 - x + 1` modulo $`5` has $`8` points, including infinity. -/
 theorem card_point_curveX3SubXAddOne_zmod_five :
     Nat.card (curveX3SubXAddOne.map (Int.castRingHom (ZMod 5))).toAffine.Point = 8 := by
   rw [card_point_curveX3SubXAddOne_zmod]
   decide
 
-/-- The reduction of `y² = x³ - x + 1` modulo `7` has `12` points, including infinity. -/
+/-- The reduction of $`y^2 = x^3 - x + 1` modulo $`7` has $`12` points, including infinity. -/
 theorem card_point_curveX3SubXAddOne_zmod_seven :
     Nat.card (curveX3SubXAddOne.map (Int.castRingHom (ZMod 7))).toAffine.Point = 12 := by
   rw [card_point_curveX3SubXAddOne_zmod]

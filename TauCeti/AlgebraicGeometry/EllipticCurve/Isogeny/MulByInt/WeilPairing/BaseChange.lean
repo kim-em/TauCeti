@@ -21,33 +21,35 @@ set_option doc.verso true
 /-!
 # The Weil pairing under change of field
 
-Let `W` be an elliptic curve over a field `F`, let `f : F →+* K` be a homomorphism of fields, and
-let `N` be invertible in `F`. A point `P` of `W` is carried to the point `f P` of `W.map f`, and
-this restricts to a homomorphism `E[N](F) → E[N](K)` (`WeierstrassCurve.torsionMapAlong`). When
-`F` and `K` are separably closed both groups have `N²` elements, so it is an isomorphism
-(`WeierstrassCurve.torsionMapAlong_bijective`). This file proves that the Weil pairing is
+Let $`W` be an elliptic curve over a field $`F`, let $`f \colon F \to K` be a homomorphism of
+fields, and let $`N` be invertible in $`F`. A point $`P` of $`W` is carried to the point $`f(P)` of
+the base change $`W_K` ({name}`WeierstrassCurve.map`), and this restricts to a homomorphism
+$`E[N](F) \to E[N](K)` ({name}`WeierstrassCurve.torsionMapAlong`). When $`F` and $`K` are
+separably closed both groups have $`N^2` elements, so it is an isomorphism
+({name}`WeierstrassCurve.torsionMapAlong_bijective`). This file proves that the Weil pairing is
 functorial under change of field (Silverman III.8.1):
 
     e_N(f S, f T) = f (e_N(S, T)).
 
-The proof follows the definition of the pairing. Let `g` be a function on `W` with divisor
-`[N]^* (T) - [N]^* (O)`. This divisor is supported on the `F`-rational points of `[N]`-preimages
-of `T` and of `O`, and the divisor of a function supported on rational points is carried along
-`f` point by point (`WeierstrassCurve.Affine.FunctionField.principal_map_eq_pushforward`). Since
-`f` maps the `[N]`-preimages of `T` and of `O` over `F` bijectively onto those over `K`, the image
-`f^* g` has divisor `[N]^* (f T) - [N]^* (O)`. As `f^*` intertwines translation by `S` with
-translation by `f S`,
+The proof follows the definition of the pairing. Let $`g` be a function on $`W` with divisor
+$`[N]^*(T) - [N]^*(O)`. This divisor is supported on the $`F`-rational points of
+$`[N]`-preimages of $`T` and of $`O`, and the divisor of a function supported on rational points
+is carried along $`f` point by point
+({name}`WeierstrassCurve.Affine.FunctionField.principal_map_eq_pushforward`). Since $`f` maps the
+$`[N]`-preimages of $`T` and of $`O` over $`F` bijectively onto those over $`K`, the image
+$`f^* g` has divisor $`[N]^*(f(T)) - [N]^*(O)`. As $`f^*` intertwines translation by $`S` with
+translation by $`f(S)`,
 
 $$`e_N(f(S), f(T)) = \tau_{f(S)}(f^* g) / f^* g = f^*(\tau_S g / g) = f(e_N(S, T)).`$$
 
 ## Main results
 
-* `WeierstrassCurve.principal_map_eq_weilPairingDivisor`: the image along `f` of a function with
-  divisor `[N]^* (T) - [N]^* (O)` has divisor `[N]^* (f T) - [N]^* (O)`.
-* `WeierstrassCurve.weilPairing_torsionMapAlong`: the Weil pairing is functorial under change of
-  field.
-* `WeierstrassCurve.weilPairing_torsionByCongr_cast`: the Weil pairing is unchanged when the curve
-  is transported along an equality.
+* {forward}`WeierstrassCurve.principal_map_eq_weilPairingDivisor`: the image along $`f` of a
+  function with divisor $`[N]^*(T) - [N]^*(O)` has divisor $`[N]^*(f(T)) - [N]^*(O)`.
+* {forward}`WeierstrassCurve.weilPairing_torsionMapAlong`: the Weil pairing is functorial under
+  change of field.
+* {forward}`WeierstrassCurve.weilPairing_torsionByCongr_cast`: the Weil pairing is unchanged when
+  the curve is transported along an equality.
 
 ## References
 

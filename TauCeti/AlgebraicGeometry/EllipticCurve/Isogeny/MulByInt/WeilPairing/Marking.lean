@@ -8,16 +8,19 @@ module
 public import Mathlib.RingTheory.RootsOfUnity.PrimitiveRoots
 public import TauCeti.AlgebraicGeometry.EllipticCurve.Isogeny.MulByInt.WeilPairing.Basic
 import TauCeti.RingTheory.RootsOfUnity.ZMod
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Multiplicative markings from the Weil pairing
 
-Let `W` be an elliptic curve over a separably closed field in which `N` is invertible.
-If the Weil pairing `e_N(P, Q)` of two `N`-torsion points is a primitive `N`-th root of unity,
-it generates `μ_N` (`IsPrimitiveRoot.mem_zmultiples_weilPairing`). Since `N` kills `Q`,
-there is a unique homomorphism
-`IsPrimitiveRoot.weilPairingMarking` from `μ_N`, written additively, to `W[N]` sending
-`e_N(P, Q)` to `Q`. Pairing with `P` is a left inverse, so this marking is injective.
+Let $`W` be an elliptic curve over a separably closed field in which $`N` is invertible. If the Weil
+pairing $`e_N(P, Q)` of two $`N`-torsion points is a primitive $`N`-th root of unity, it generates
+$`\mu_N` ({forward}`IsPrimitiveRoot.mem_zmultiples_weilPairing`). Since $`N` kills $`Q`, there is a
+unique homomorphism {forward}`IsPrimitiveRoot.weilPairingMarking` from $`\mu_N`, written additively,
+to $`W[N]` sending $`e_N(P, Q)` to $`Q`. Pairing with $`P` is a left inverse, so this marking is
+injective.
 -/
 
 public noncomputable section
@@ -32,15 +35,15 @@ variable {F : Type*} [Field F] [DecidableEq F] [IsSepClosed F] {W : WeierstrassC
   (hPQ : IsPrimitiveRoot (((weilPairing W N hN P Q).toMul : Fˣ) : F) N)
 
 include hPQ in
-/-- Every element of `μ_N`, written additively, is an integer multiple of the primitive
-Weil pairing value `e_N(P, Q)`. -/
+/-- Every element of $`\mu_N`, written additively, is an integer multiple of the primitive
+Weil pairing value $`e_N(P, Q)`. -/
 theorem mem_zmultiples_weilPairing (x : Additive (rootsOfUnity N F)) :
     x ∈ AddSubgroup.zmultiples (weilPairing W N hN P Q) := by
   simpa only [Subtype.coe_eta, ofMul_toMul] using
     (coe_units_iff.mp hPQ).mem_zmultiples_ofMul_of_isCyclic x
 
-/-- The multiplicative marking determined by the primitive Weil pairing value `e_N(P, Q)`
-and its prescribed image `Q`. -/
+/-- The multiplicative marking determined by the primitive Weil pairing value $`e_N(P, Q)`
+and its prescribed image {lean}`Q`. -/
 def weilPairingMarking :
     Additive (rootsOfUnity N F) →+ Submodule.torsionBy ℤ W.toAffine.Point (N : ℤ) :=
   have hζ := coe_units_iff.mp hPQ
@@ -71,13 +74,13 @@ theorem weilPairing_comp_weilPairingMarking :
   rw [AddMonoidHom.eq_iff_eq_on_generator hPQ.mem_zmultiples_weilPairing,
     AddMonoidHom.comp_apply, weilPairingMarking_apply_weilPairing, AddMonoidHom.id_apply]
 
-/-- Pairing the first point with the marked point of `ξ` recovers `ξ`. -/
+/-- Pairing the first point with the marked point of {lean}`ξ` recovers {lean}`ξ`. -/
 @[simp]
 theorem weilPairing_weilPairingMarking (ξ : Additive (rootsOfUnity N F)) :
     weilPairing W N hN P (hPQ.weilPairingMarking ξ) = ξ := by
   rw [← AddMonoidHom.comp_apply, weilPairing_comp_weilPairingMarking, AddMonoidHom.id_apply]
 
-/-- The multiplicative marking embeds `μ_N` in the `N`-torsion of the curve. -/
+/-- The multiplicative marking embeds $`\mu_N` in the {lean}`N`-torsion of the curve. -/
 theorem weilPairingMarking_injective : Function.Injective hPQ.weilPairingMarking :=
   Function.LeftInverse.injective (g := weilPairing W N hN P) hPQ.weilPairing_weilPairingMarking
 

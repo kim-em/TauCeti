@@ -8,36 +8,42 @@ module
 public import TauCeti.AlgebraicGeometry.EllipticCurve.Affine.Point.Index.Bound
 import TauCeti.AlgebraicGeometry.EllipticCurve.Affine.Point.SingularReduction
 import TauCeti.AlgebraicGeometry.EllipticCurve.TateAlgorithm.Invariance
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Local Tamagawa numbers
 
-The minimal-equation index `[E(F) : E₀(F)]` is defined for every Weierstrass equation over a
-field `F` with a valuation `v` whose valuation ring is a discrete valuation ring. For an elliptic
+The minimal-equation index $`[E(F) : E_0(F)]` is defined for every Weierstrass equation over a
+field $`F` with a valuation $`v` whose valuation ring is a discrete valuation ring. For an elliptic
 curve, it is independent of the chosen minimal equation, and hence of the Weierstrass
 presentation of the curve. Over a Henselian discrete valuation ring with perfect residue field it
 is positive. Over a nonarchimedean local field it agrees with the local index computed by Tate's
 algorithm.
 
-When `F` is complete with respect to `v` (for instance the completion `K_v` of a global field),
+When $`F` is complete with respect to $`v` (for instance the completion $`K_v` of a global field),
 or more generally Henselian with perfect residue field, the index is the local Tamagawa number
-`c_v`. Over a field that is not Henselian it is only the index over `F` itself, which can be
-smaller than `c_v`: for Cremona's curve 121d1 over `ℚ` with the `11`-adic valuation, `E(ℚ)` is
-trivial, so the index is `1`, while `c₁₁ = 2`. This is why `WeierstrassCurve.tamagawaNumberAt`
+$`c_v`. Over a field that is not Henselian it is only the index over $`F` itself, which can be
+smaller than $`c_v`: for Cremona's curve 121d1 over $`\mathbb{Q}` with the $`11`-adic valuation,
+$`E(\mathbb{Q})` is trivial, so the index is $`1`, while $`c_{11} = 2`. This is why
+{name (scope := "TauCeti.AlgebraicGeometry.EllipticCurve.Tamagawa.Product")}`WeierstrassCurve.tamagawaNumberAt`
 applies it to the completed field.
 
-The definition uses `WeierstrassCurve.minimal` and
-`WeierstrassCurve.Affine.nonsingularReduction`; `tamagawaNumber_eq_index_of_isMinimal_smul`
-is the interface for computations on any minimal equation. As with `AddSubgroup.index`, the value
-is zero if the index is infinite; `tamagawaNumber_pos` excludes that case under the Henselian and
-perfect-residue-field hypotheses. These numbers are the finite-place factors in the arithmetic
-Birch–Swinnerton-Dyer quotient. The algorithmic comparison reuses
-`WeierstrassCurve.Affine.index_nonsingularReduction_eq_tateLocalIndex`.
+The definition uses {name}`WeierstrassCurve.minimal` and
+{name}`WeierstrassCurve.Affine.nonsingularReduction`;
+{forward (full := WeierstrassCurve.tamagawaNumber_eq_index_of_isMinimal_smul)}`tamagawaNumber_eq_index_of_isMinimal_smul`
+is the interface for computations on any minimal equation. As with {name}`AddSubgroup.index`, the
+value is zero if the index is infinite;
+{forward (full := WeierstrassCurve.tamagawaNumber_pos)}`tamagawaNumber_pos` excludes that case under
+the Henselian and perfect-residue-field hypotheses. These numbers are the finite-place factors in
+the arithmetic Birch–Swinnerton-Dyer quotient. The algorithmic comparison reuses
+{name}`WeierstrassCurve.Affine.index_nonsingularReduction_eq_tateLocalIndex`.
 
 ## References
 
-* [J. Silverman, *The Arithmetic of Elliptic Curves*][silverman2009], VII.6.1.
-* J. H. Silverman, *Advanced Topics in the Arithmetic of Elliptic Curves*, IV.9.
+* {cite "silverman2009"}[J. Silverman, _The Arithmetic of Elliptic Curves_], VII.6.1.
+* J. H. Silverman, _Advanced Topics in the Arithmetic of Elliptic Curves_, IV.9.
 -/
 
 public section
@@ -49,11 +55,13 @@ variable {F Γ₀ : Type*} [Field F] [LinearOrderedCommGroupWithZero Γ₀]
   [IsDiscreteValuationRing v.valuationSubring]
 
 open scoped Classical in
-/-- The index `[E(F) : E₀(F)]` of nonsingular reduction on a chosen minimal equation. For an
-elliptic curve over a field `F` that is complete with respect to `v`, or more generally Henselian
-with perfect residue field, this is the local Tamagawa number `c_v`. Over other fields it is the
-index over `F` itself, which can be smaller than `c_v`; for a global field, apply it to the
-completion, as `WeierstrassCurve.tamagawaNumberAt` does. -/
+/-- The index $`[E(F) : E_0(F)]` of nonsingular reduction on a chosen minimal equation. For an
+elliptic curve over a field {lean}`F` that is complete with respect to {lean}`v`, or more generally
+Henselian with perfect residue field, this is the local Tamagawa number $`c_v`. Over other fields it
+is the index over {lean}`F` itself, which can be smaller than $`c_v`; for a global field, apply it
+to the completion, as
+{name (scope := "TauCeti.AlgebraicGeometry.EllipticCurve.Tamagawa.Product")}`WeierstrassCurve.tamagawaNumberAt`
+does. -/
 noncomputable def tamagawaNumber : ℕ :=
   ((E.minimal v.valuationSubring).toAffine.nonsingularReduction v).index
 
@@ -89,9 +97,10 @@ variable [E.IsElliptic]
 
 /-- Every isomorphic minimal equation computes the same Tamagawa number.
 
-The equality decision is a parameter because `nonsingularReduction` on the right must retain the
-caller's chosen point-group operations. The index agrees with the canonical decision used in the
-definition, by uniqueness of equality decisions. -/
+The equality decision is a parameter because
+{name (full := WeierstrassCurve.Affine.nonsingularReduction)}`nonsingularReduction` on the right
+must retain the caller's chosen point-group operations. The index agrees with the canonical decision
+used in the definition, by uniqueness of equality decisions. -/
 theorem tamagawaNumber_eq_index_of_isMinimal_smul [d : DecidableEq F] {W : WeierstrassCurve F}
     [IsMinimal v.valuationSubring W] (C : VariableChange F) (hC : C • E = W) :
     E.tamagawaNumber v = (W.toAffine.nonsingularReduction v).index := by
@@ -142,9 +151,9 @@ theorem tamagawaNumber_pos [HenselianLocalRing v.valuationSubring]
   rw [tamagawaNumber_def]
   exact AddSubgroup.index_pos
 
-/-- If Tate's algorithm stops with symbol `s` on an integral equation for `E`, then
-`tateLocalIndex` at `s` is the local Tamagawa number. Minimality need not be assumed, since an
-equation on which the algorithm stops is minimal. -/
+/-- If Tate's algorithm stops with symbol {lean}`s` on an integral equation for {lean}`E`, then
+{name}`tateLocalIndex` at {lean}`s` is the local Tamagawa number. Minimality need not be assumed,
+since an equation on which the algorithm stops is minimal. -/
 theorem tamagawaNumber_eq_tateLocalIndex [HenselianLocalRing v.valuationSubring]
     [Finite (IsLocalRing.ResidueField v.valuationSubring)] [IsIntegral v.valuationSubring E]
     {ϖ : v.valuationSubring}

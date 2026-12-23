@@ -18,37 +18,43 @@ import TauCeti.AlgebraicGeometry.EllipticCurve.DivisionPolynomial.Basic
 import TauCeti.AlgebraicGeometry.EllipticCurve.Isogeny.Frobenius.Supersingular
 -- Proof-only: multiplicativity of the coefficient of `X ^ (q - 1)` in `g ^ ((q - 1) / 2)`.
 import TauCeti.Algebra.Polynomial.PowChar
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# Supersingularity from the coefficients of `Ψ₂Sq ^ ((p - 1) / 2)`
+# Supersingularity from the coefficients of {name}`WeierstrassCurve.Ψ₂Sq` raised to the power
+$`(p - 1) / 2`
 
-Let `W` be an elliptic curve over a finite field `F` of odd characteristic `p` with `q = p ^ n`
-elements, and write `W` as `(2y + a₁x + a₃)² = Ψ₂Sq(x)`, where `Ψ₂Sq = 4X³ + b₂X² + 2b₄X + b₆`.
-The trace of Frobenius `a_q` reduces modulo `p` to the coefficient of `X ^ (q - 1)` in
-`Ψ₂Sq ^ ((q - 1) / 2)` (`WeierstrassCurve.intCast_frobeniusTrace_eq_coeff_Ψ₂Sq_pow`).
+Let $`W` be an elliptic curve over a finite field $`F` of odd characteristic $`p` with $`q = p^n`
+elements, and write $`W` as $`(2y + a_1 x + a_3)^2 = \Psi_2\mathrm{Sq}(x)`, where
+$`\Psi_2\mathrm{Sq} = 4X^3 + b_2X^2 + 2b_4X + b_6`. The trace of Frobenius $`a_q` reduces modulo
+$`p` to the coefficient of $`X^{q - 1}` in {name}`WeierstrassCurve.Ψ₂Sq` raised to the power
+$`(q - 1) / 2` ({name}`WeierstrassCurve.intCast_frobeniusTrace_eq_coeff_Ψ₂Sq_pow`).
 
-That coefficient is the norm from `F` to `𝔽_p` of the coefficient `A` of `X ^ (p - 1)` in
-`Ψ₂Sq ^ ((p - 1) / 2)` (`Polynomial.coeff_pow_pow_sub_one_div_two`), so it vanishes exactly when
-`A` does. With the trace criterion (`W` is supersingular exactly when `p ∣ a_q`), this is
-Silverman's criterion V.4.1(a): `W` is supersingular exactly when `A = 0`. For a model
-`y² = f(x)` in normal form `Ψ₂Sq = 4f`, so the criterion reads off the coefficient of `X ^ (p - 1)`
-in `f ^ ((p - 1) / 2)`.
+That coefficient is the norm from $`F` to $`\mathbb{F}_p` of the coefficient $`A` of $`X^{p - 1}` in
+{name}`WeierstrassCurve.Ψ₂Sq` raised to the power $`(p - 1) / 2`
+({name}`Polynomial.coeff_pow_pow_sub_one_div_two`), so it vanishes exactly when $`A` does. With the
+trace criterion ($`W` is supersingular exactly when $`p \mid a_q`), this is Silverman's criterion
+V.4.1(a): $`W` is supersingular exactly when $`A = 0`. For a model $`y^2 = f(x)` in normal form
+$`\Psi_2\mathrm{Sq} = 4f`, so the criterion reads off the coefficient of $`X^{p - 1}` in
+$`f^{(p - 1) / 2}`.
 
-The coefficient `A` is, up to a nonzero constant, the Hasse invariant of `W`. The criterion is
-stated over finite fields; extending it to all fields of characteristic `p` needs, in addition,
+The coefficient $`A` is, up to a nonzero constant, the Hasse invariant of $`W`. The criterion is
+stated over finite fields; extending it to all fields of characteristic $`p` needs, in addition,
 that a supersingular curve is defined over a finite field (Silverman V.3.1(a)).
 
 ## Main results
 
-* `WeierstrassCurve.isSupersingular_iff_coeff_Ψ₂Sq_pow_eq_zero`: an elliptic curve over a finite
-  field of odd characteristic `p` is supersingular exactly when the coefficient of `X ^ (p - 1)` in
-  `Ψ₂Sq ^ ((p - 1) / 2)` vanishes.
-* `WeierstrassCurve.isSupersingular_iff_coeff_pow_eq_zero_of_isCharNeTwoNF`: the same for
-  `y² = f(x)`, with `f` in place of `Ψ₂Sq`.
+* {forward}`WeierstrassCurve.isSupersingular_iff_coeff_Ψ₂Sq_pow_eq_zero`: an elliptic curve over a
+  finite field of odd characteristic $`p` is supersingular exactly when the coefficient of
+  $`X^{p - 1}` in {name}`WeierstrassCurve.Ψ₂Sq` raised to the power $`(p - 1) / 2` vanishes.
+* {forward}`WeierstrassCurve.isSupersingular_iff_coeff_pow_eq_zero_of_isCharNeTwoNF`: the same for
+  $`y^2 = f(x)`, with $`f` in place of {name (full := WeierstrassCurve.Ψ₂Sq)}`Ψ₂Sq`.
 
 ## References
 
-* [J. Silverman, *The Arithmetic of Elliptic Curves*][silverman2009], V.4.1.
+* {cite "silverman2009"}[J. Silverman, _The Arithmetic of Elliptic Curves_], V.4.1.
 -/
 
 public section
@@ -59,9 +65,11 @@ namespace WeierstrassCurve
 
 variable {F : Type*} [Field F] [Finite F] {p : ℕ} [CharP F p]
 
-/-- **Silverman V.4.1(a)**: an elliptic curve `W` over a finite field of odd characteristic `p` is
-supersingular exactly when the coefficient of `X ^ (p - 1)` in `Ψ₂Sq ^ ((p - 1) / 2)` vanishes,
-where `Ψ₂Sq = 4X³ + b₂X² + 2b₄X + b₆` and `W` is `(2y + a₁x + a₃)² = Ψ₂Sq(x)`. -/
+/-- *Silverman V.4.1(a)*: an elliptic curve {lean}`W` over a finite field of odd characteristic
+{lean}`p` is supersingular exactly when the coefficient of $`X^{p - 1}` in
+{name}`WeierstrassCurve.Ψ₂Sq` raised to the power $`(p - 1) / 2` vanishes, where
+$`\Psi_2\mathrm{Sq} = 4X^3 + b_2X^2 + 2b_4X + b_6` and {lean}`W` is
+$`(2y + a_1 x + a_3)^2 = \Psi_2\mathrm{Sq}(x)`. -/
 theorem isSupersingular_iff_coeff_Ψ₂Sq_pow_eq_zero (W : WeierstrassCurve F) [W.IsElliptic]
     (hp : p ≠ 2) :
     W.IsSupersingular p ↔ (W.Ψ₂Sq ^ ((p - 1) / 2)).coeff (p - 1) = 0 := by
@@ -77,9 +85,9 @@ theorem isSupersingular_iff_coeff_Ψ₂Sq_pow_eq_zero (W : WeierstrassCurve F) [
     coeff_pow_pow_sub_one_div_two (W.natDegree_Ψ₂Sq_le.trans (by norm_num))
       (hprime.odd_of_ne_two hp), pow_eq_zero_iff hn]
 
-/-- **Silverman V.4.1(a) in normal form**: the elliptic curve `y² = f(x)`, with
-`f = X³ + a₂X² + a₄X + a₆`, over a finite field of odd characteristic `p` is supersingular exactly
-when the coefficient of `X ^ (p - 1)` in `f ^ ((p - 1) / 2)` vanishes. -/
+/-- *Silverman V.4.1(a) in normal form*: the elliptic curve $`y^2 = f(x)`, with
+$`f = X^3 + a_2X^2 + a_4X + a_6`, over a finite field of odd characteristic {lean}`p` is
+supersingular exactly when the coefficient of $`X^{p - 1}` in $`f^{(p - 1) / 2}` vanishes. -/
 theorem isSupersingular_iff_coeff_pow_eq_zero_of_isCharNeTwoNF (W : WeierstrassCurve F)
     [W.IsElliptic] [W.IsCharNeTwoNF] (hp : p ≠ 2) :
     W.IsSupersingular p ↔

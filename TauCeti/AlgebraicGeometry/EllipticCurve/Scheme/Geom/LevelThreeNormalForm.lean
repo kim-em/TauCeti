@@ -9,67 +9,75 @@ public import TauCeti.AlgebraicGeometry.EllipticCurve.Scheme.Geom.Glue
 public import TauCeti.AlgebraicGeometry.EllipticCurve.Scheme.LevelThreeNormalForm
 import TauCeti.AlgebraicGeometry.EllipticCurve.Scheme.BaseChange
 import TauCeti.AlgebraicGeometry.EllipticCurve.Scheme.Geom.BaseChange.GroupLaw
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The universal level-three normal form over a scheme
 
-Let `E` be an elliptic curve over a scheme `S`, and let `P` and `Q` be sections of `E` which meet
-the zero section over no point of `S`, are killed by multiplication by `3`, and such that `Q` is
-neither `P` nor `-P` over any point of `S`. Over a field, these conditions say that `(P, Q)` is a
-basis of the `3`-torsion. Then `(E, P, Q)` is the pullback of the universal level-three normal form
+Let $`E` be an elliptic curve over a scheme $`S`, and let $`P` and $`Q` be sections of $`E` which
+meet the zero section over no point of $`S`, are killed by multiplication by $`3`, and such that
+$`Q` is neither $`P` nor $`-P` over any point of $`S`. Over a field, these conditions say that
+$`(P, Q)` is a basis of the $`3`-torsion. Then $`(E, P, Q)` is the pullback of the universal
+level-three normal form
 
-`Y² + 3μXY + (μ³ - 1)Y = X³`
+$`Y^2 + 3\mu XY + (\mu^3 - 1)Y = X^3`
 
-over `Spec ℤ[1/3, ζ₃][μ, 1/(μ³ - 1)]`, with its basis `(0, 0)`,
-`(-(μ² + μ + 1), (μ² + μ + 1)(μ - ζ))` of the `3`-torsion, along exactly one morphism
-`S ⟶ Spec ℤ[1/3, ζ₃][μ, 1/(μ³ - 1)]` and by exactly one cartesian morphism from `E` carrying the
-zero section to the zero section, `P` to `(0, 0)` and `Q` to the second basis point
-(`EllipticCurveGeom.existsUnique_levelThreeNormalForm`). Conversely, two sections which are such a
-pullback of the universal basis satisfy the conditions
-(`EllipticCurveGeom.exists_levelThreeNormalForm_iff`). So `Spec ℤ[1/3, ζ₃][μ, 1/(μ³ - 1)]` is a fine
-moduli scheme for elliptic curves with two sections satisfying the conditions, with universal
-family the projective model of the universal level-three normal form. No hypothesis on `S` is
-needed; in particular `S` may be nonreduced or non-affine, and `3` is not assumed to be invertible
-on `S`: the conditions force it to be.
+over $`\operatorname{Spec} \mathbb{Z}[1/3, \zeta_3][\mu, 1/(\mu^3 - 1)]`, with its basis $`(0, 0)`,
+$`(-(\mu^2 + \mu + 1), (\mu^2 + \mu + 1)(\mu - \zeta))` of the $`3`-torsion, along exactly one
+morphism $`S \longrightarrow \operatorname{Spec} \mathbb{Z}[1/3, \zeta_3][\mu, 1/(\mu^3 - 1)]` and
+by exactly one cartesian morphism from $`E` carrying the zero section to the zero section, $`P` to
+$`(0, 0)` and $`Q` to the second basis point
+({forward (full := TauCeti.AlgebraicGeometry.EllipticCurveGeom.existsUnique_levelThreeNormalForm)}`EllipticCurveGeom.existsUnique_levelThreeNormalForm`).
+Conversely, two sections which are such a pullback of the universal basis satisfy the conditions
+({forward (full := TauCeti.AlgebraicGeometry.EllipticCurveGeom.exists_levelThreeNormalForm_iff)}`EllipticCurveGeom.exists_levelThreeNormalForm_iff`).
+So $`\operatorname{Spec} \mathbb{Z}[1/3, \zeta_3][\mu, 1/(\mu^3 - 1)]` is a fine moduli scheme for
+elliptic curves with two sections satisfying the conditions, with universal family the projective
+model of the universal level-three normal form. No hypothesis on $`S` is needed; in particular $`S`
+may be nonreduced or non-affine, and $`3` is not assumed to be invertible on $`S`: the conditions
+force it to be.
 
-Over an affine base this is `WeierstrassCurve.existsUnique_levelThreeNormalForm`, and the passage to
-an arbitrary base glues the affine statement over the pointed Weierstrass charts of `E`
-(`EllipticCurveGeom.existsUnique_isPullback_of_forall_chart`).
+Over an affine base this is {name}`WeierstrassCurve.existsUnique_levelThreeNormalForm`, and the
+passage to an arbitrary base glues the affine statement over the pointed Weierstrass charts of $`E`
+({name (full := TauCeti.AlgebraicGeometry.EllipticCurveGeom.existsUnique_isPullback_of_forall_chart)}`EllipticCurveGeom.existsUnique_isPullback_of_forall_chart`).
 
-The coefficient ring `ℤ[1/3, ζ₃][μ, 1/(μ³ - 1)]` (`WeierstrassCurve.UniversalLevelThree.Ring`)
-lies in `Type`. For schemes in an arbitrary universe the universal level-three normal form is read
-over its copy `ULift.{u} ℤ[1/3, ζ₃][μ, 1/(μ³ - 1)]`
-(`WeierstrassCurve.UniversalLevelThree.curveULift`).
+The coefficient ring $`\mathbb{Z}[1/3, \zeta_3][\mu, 1/(\mu^3 - 1)]`
+({name}`WeierstrassCurve.UniversalLevelThree.Ring`) lies in {lean}`Type`. For schemes in an
+arbitrary universe the universal level-three normal form is read over its copy
+$`\operatorname{ULift}_{u}(\mathbb{Z}[1/3, \zeta_3][\mu, 1/(\mu^3 - 1)])`
+({forward}`WeierstrassCurve.UniversalLevelThree.curveULift`).
 
 ## Main definitions
 
-* `WeierstrassCurve.UniversalLevelThree.curveULift`: the universal level-three normal form over
-  `ULift.{u} ℤ[1/3, ζ₃][μ, 1/(μ³ - 1)]`.
-* `WeierstrassCurve.UniversalLevelThree.firstPoint` and
-  `WeierstrassCurve.UniversalLevelThree.secondPoint`: the points `(0, 0)` and
-  `(-(μ² + μ + 1), (μ² + μ + 1)(μ - ζ))` of its projective model.
-* `TauCeti.AlgebraicGeometry.UniversalLevelThree.curveGeom`: the universal level-three normal form
-  as an elliptic curve over `Spec ℤ[1/3, ζ₃][μ, 1/(μ³ - 1)]`, with the basis points
-  `TauCeti.AlgebraicGeometry.UniversalLevelThree.firstPointHom` and
-  `TauCeti.AlgebraicGeometry.UniversalLevelThree.secondPointHom`.
+* {forward}`WeierstrassCurve.UniversalLevelThree.curveULift`: the universal level-three normal form
+  over $`\operatorname{ULift}_{u}(\mathbb{Z}[1/3, \zeta_3][\mu, 1/(\mu^3 - 1)])`.
+* {forward}`WeierstrassCurve.UniversalLevelThree.firstPoint` and
+  {forward}`WeierstrassCurve.UniversalLevelThree.secondPoint`: the points $`(0, 0)` and
+  $`(-(\mu^2 + \mu + 1), (\mu^2 + \mu + 1)(\mu - \zeta))` of its projective model.
+* {forward}`TauCeti.AlgebraicGeometry.UniversalLevelThree.curveGeom`: the universal level-three
+  normal form as an elliptic curve over
+  $`\operatorname{Spec} \mathbb{Z}[1/3, \zeta_3][\mu, 1/(\mu^3 - 1)]`, with the basis points
+  {forward}`TauCeti.AlgebraicGeometry.UniversalLevelThree.firstPointHom` and
+  {forward}`TauCeti.AlgebraicGeometry.UniversalLevelThree.secondPointHom`.
 
 ## Main results
 
-* `TauCeti.AlgebraicGeometry.EllipticCurveGeom.existsUnique_levelThreeNormalForm`: two sections
-  satisfying the conditions are the pullback of the universal basis along a unique cartesian
-  pointed morphism to the universal level-three normal form.
-* `TauCeti.AlgebraicGeometry.EllipticCurveGeom.exists_levelThreeNormalForm_iff`: such a morphism
-  exists exactly when the two sections satisfy the conditions.
-* `TauCeti.AlgebraicGeometry.EllipticCurveGeom.existsUnique_levelThreeNormalForm_curveGeom`: the
-  same universal property, with the universal level-three normal form read as the elliptic curve
-  `curveGeom`.
-* `TauCeti.AlgebraicGeometry.UniversalLevelThree.firstPointHom_left_comp_mulBy_three_left`,
-  `TauCeti.AlgebraicGeometry.UniversalLevelThree.secondPointHom_left_ne_firstPointHom_left` and
-  their siblings: the universal basis satisfies the conditions.
+* {forward}`TauCeti.AlgebraicGeometry.EllipticCurveGeom.existsUnique_levelThreeNormalForm`: two
+  sections satisfying the conditions are the pullback of the universal basis along a unique
+  cartesian pointed morphism to the universal level-three normal form.
+* {forward}`TauCeti.AlgebraicGeometry.EllipticCurveGeom.exists_levelThreeNormalForm_iff`: such a
+  morphism exists exactly when the two sections satisfy the conditions.
+* {forward}`TauCeti.AlgebraicGeometry.EllipticCurveGeom.existsUnique_levelThreeNormalForm_curveGeom`:
+  the same universal property, with the universal level-three normal form read as the elliptic curve
+  {forward (full := TauCeti.AlgebraicGeometry.UniversalLevelThree.curveGeom)}`curveGeom`.
+* {forward}`TauCeti.AlgebraicGeometry.UniversalLevelThree.firstPointHom_left_comp_mulBy_three_left`,
+  {forward}`TauCeti.AlgebraicGeometry.UniversalLevelThree.secondPointHom_left_ne_firstPointHom_left`
+  and their siblings: the universal basis satisfies the conditions.
 
 ## References
 
-* N. M. Katz and B. Mazur, *Arithmetic Moduli of Elliptic Curves*, Annals of Mathematics Studies
+* N. M. Katz and B. Mazur, _Arithmetic Moduli of Elliptic Curves_, Annals of Mathematics Studies
   108, Princeton University Press, 1985, 2.2.10 and 2.2.11 (naive level-three structures as
   rigidifiers) and Chapter 4 (fine moduli schemes of elliptic curves with level structure).
 -/
@@ -84,79 +92,90 @@ namespace WeierstrassCurve.UniversalLevelThree
 
 /-! ### The universal curve in an arbitrary universe -/
 
-/-- The parameter `μ` in the copy `ULift.{u} ℤ[1/3, ζ₃][μ, 1/(μ³ - 1)]` of the coefficient ring of
-the universal level-three normal form in `Type u`. -/
+/-- The parameter $`\mu` in the copy
+$`\operatorname{ULift}_{u}(\mathbb{Z}[1/3, \zeta_3][\mu, 1/(\mu^3 - 1)])` of the coefficient ring of
+the universal level-three normal form in {lean}`Type u`. -/
 noncomputable def parameterULift : ULift.{u} Ring :=
   .up parameter
 
-/-- The primitive cube root of unity `ζ` in `ULift.{u} ℤ[1/3, ζ₃][μ, 1/(μ³ - 1)]`. -/
+/-- The primitive cube root of unity $`\zeta` in
+$`\operatorname{ULift}_{u}(\mathbb{Z}[1/3, \zeta_3][\mu, 1/(\mu^3 - 1)])`. -/
 noncomputable def rootOfUnityULift : ULift.{u} Ring :=
   .up rootOfUnity
 
-/-- The root of unity `ζ` of `ULift.{u} ℤ[1/3, ζ₃][μ, 1/(μ³ - 1)]` is a root of `ζ² + ζ + 1`. -/
+/-- The root of unity $`\zeta` of
+$`\operatorname{ULift}_{u}(\mathbb{Z}[1/3, \zeta_3][\mu, 1/(\mu^3 - 1)])` is a root of
+$`\zeta^2 + \zeta + 1`. -/
 theorem rootOfUnityULift_sq_add_rootOfUnityULift_add_one :
     rootOfUnityULift.{u} ^ 2 + rootOfUnityULift + 1 = 0 :=
   congrArg ULift.up rootOfUnity_sq_add_rootOfUnity_add_one
 
-/-- The universal curve with a basis of its `3`-torsion over `ULift.{u} ℤ[1/3, ζ₃][μ, 1/(μ³ - 1)]`:
-the level-three normal form `Y² + 3μXY + (μ³ - 1)Y = X³`. -/
+/-- The universal curve with a basis of its $`3`-torsion over
+$`\operatorname{ULift}_{u}(\mathbb{Z}[1/3, \zeta_3][\mu, 1/(\mu^3 - 1)])`: the level-three normal
+form $`Y^2 + 3\mu XY + (\mu^3 - 1)Y = X^3`. -/
 noncomputable def curveULift : WeierstrassCurve (ULift.{u} Ring) :=
   levelThreeNormalForm parameterULift
 
-/-- The universal curve over `ULift.{u} ℤ[1/3, ζ₃][μ, 1/(μ³ - 1)]` is the level-three normal form
-with parameter `μ`. -/
+/-- The universal curve over
+$`\operatorname{ULift}_{u}(\mathbb{Z}[1/3, \zeta_3][\mu, 1/(\mu^3 - 1)])` is the level-three normal
+form with parameter $`\mu`. -/
 theorem curveULift_eq_levelThreeNormalForm :
     curveULift.{u} = levelThreeNormalForm parameterULift :=
   (rfl)
 
-/-- The universal curve over `ULift.{u} ℤ[1/3, ζ₃][μ, 1/(μ³ - 1)]` is the base change of the one
-over `ℤ[1/3, ζ₃][μ, 1/(μ³ - 1)]` along the identification of the two rings. -/
+/-- The universal curve over
+$`\operatorname{ULift}_{u}(\mathbb{Z}[1/3, \zeta_3][\mu, 1/(\mu^3 - 1)])` is the base change of the
+one over $`\mathbb{Z}[1/3, \zeta_3][\mu, 1/(\mu^3 - 1)]` along the identification of the two rings.
+-/
 theorem curveULift_eq :
     curveULift.{u} = curve.map (ULift.ringEquiv.symm : Ring ≃+* ULift.{u} Ring).toRingHom := by
   rw [curve_eq, map_levelThreeNormalForm]
   rfl
 
-/-- The base change of the universal curve over `ULift.{u} ℤ[1/3, ζ₃][μ, 1/(μ³ - 1)]` along a ring
-homomorphism `φ` is the level-three normal form with parameter the image of `μ`. -/
+/-- The base change of the universal curve over
+$`\operatorname{ULift}_{u}(\mathbb{Z}[1/3, \zeta_3][\mu, 1/(\mu^3 - 1)])` along a ring homomorphism
+{lean}`φ` is the level-three normal form with parameter the image of $`\mu`. -/
 @[simp]
 theorem map_curveULift {A : Type*} [CommRing A] (φ : ULift.{u} Ring →+* A) :
     curveULift.map φ = levelThreeNormalForm (φ parameterULift) :=
   map_levelThreeNormalForm _ φ
 
-/-- The universal curve over `ULift.{u} ℤ[1/3, ζ₃][μ, 1/(μ³ - 1)]` is elliptic. -/
+/-- The universal curve over
+$`\operatorname{ULift}_{u}(\mathbb{Z}[1/3, \zeta_3][\mu, 1/(\mu^3 - 1)])` is elliptic. -/
 instance : curveULift.{u}.IsElliptic := by
   rw [curveULift_eq]
   infer_instance
 
-/-- The point `(0, 0)` lies on the universal curve over `ULift.{u} ℤ[1/3, ζ₃][μ, 1/(μ³ - 1)]`. -/
+/-- The point $`(0, 0)` lies on the universal curve over
+$`\operatorname{ULift}_{u}(\mathbb{Z}[1/3, \zeta_3][\mu, 1/(\mu^3 - 1)])`. -/
 theorem equation_curveULift_zero : curveULift.{u}.toAffine.Equation 0 0 := by
   rw [curveULift_eq_levelThreeNormalForm]
   exact equation_levelThreeNormalForm_zero _
 
-/-- The point `(-(μ² + μ + 1), (μ² + μ + 1)(μ - ζ))` lies on the universal curve over
-`ULift.{u} ℤ[1/3, ζ₃][μ, 1/(μ³ - 1)]`. -/
+/-- The point $`(-(\mu^2 + \mu + 1), (\mu^2 + \mu + 1)(\mu - \zeta))` lies on the universal curve
+over $`\operatorname{ULift}_{u}(\mathbb{Z}[1/3, \zeta_3][\mu, 1/(\mu^3 - 1)])`. -/
 theorem equation_curveULift_basisPoint :
     curveULift.{u}.toAffine.Equation (-(parameterULift ^ 2 + parameterULift + 1))
       ((parameterULift ^ 2 + parameterULift + 1) * (parameterULift - rootOfUnityULift)) := by
   rw [curveULift_eq_levelThreeNormalForm]
   exact equation_levelThreeNormalForm_basisPoint _ rootOfUnityULift_sq_add_rootOfUnityULift_add_one
 
-/-- The point `(0, 0)` of the universal curve, the first point of its basis of the `3`-torsion. -/
+/-- The point $`(0, 0)` of the universal curve, the first point of its basis of the $`3`-torsion. -/
 noncomputable def firstPoint : Spec (.of (ULift.{u} Ring)) ⟶ curveULift.{u}.projModel :=
   curveULift.projModelAffinePoint equation_curveULift_zero
 
-/-- The point `(-(μ² + μ + 1), (μ² + μ + 1)(μ - ζ))` of the universal curve, the second point of its
-basis of the `3`-torsion. -/
+/-- The point $`(-(\mu^2 + \mu + 1), (\mu^2 + \mu + 1)(\mu - \zeta))` of the universal curve, the
+second point of its basis of the $`3`-torsion. -/
 noncomputable def secondPoint : Spec (.of (ULift.{u} Ring)) ⟶ curveULift.{u}.projModel :=
   curveULift.projModelAffinePoint equation_curveULift_basisPoint
 
-/-- The first basis point is the affine point `(0, 0)` of the projective model. -/
+/-- The first basis point is the affine point $`(0, 0)` of the projective model. -/
 theorem firstPoint_def :
     firstPoint.{u} = curveULift.projModelAffinePoint equation_curveULift_zero :=
   (rfl)
 
-/-- The second basis point is the affine point `(-(μ² + μ + 1), (μ² + μ + 1)(μ - ζ))` of the
-projective model. -/
+/-- The second basis point is the affine point
+$`(-(\mu^2 + \mu + 1), (\mu^2 + \mu + 1)(\mu - \zeta))` of the projective model. -/
 theorem secondPoint_def :
     secondPoint.{u} = curveULift.projModelAffinePoint equation_curveULift_basisPoint :=
   (rfl)
@@ -207,13 +226,13 @@ theorem firstPoint_ne_projModelZero (s) : firstPoint.{u} s ≠ curveULift.projMo
 theorem secondPoint_ne_projModelZero (s) : secondPoint.{u} s ≠ curveULift.projModelZero s :=
   basis_conditions.2.1 s
 
-/-- The first basis point is killed by `3`. -/
+/-- The first basis point is killed by $`3`. -/
 @[reassoc (attr := simp)]
 theorem firstPoint_projModelMulBy_three :
     firstPoint.{u} ≫ curveULift.projModelMulBy 3 = curveULift.projModelZero :=
   basis_conditions.2.2.1
 
-/-- The second basis point is killed by `3`. -/
+/-- The second basis point is killed by $`3`. -/
 @[reassoc (attr := simp)]
 theorem secondPoint_projModelMulBy_three :
     secondPoint.{u} ≫ curveULift.projModelMulBy 3 = curveULift.projModelZero :=
@@ -236,29 +255,31 @@ open WeierstrassCurve MonoidalCategory
 
 /-! ### The universal level-three normal form as an elliptic curve -/
 
-/-- The universal level-three normal form `Y² + 3μXY + (μ³ - 1)Y = X³` as an elliptic curve over
-`Spec ℤ[1/3, ζ₃][μ, 1/(μ³ - 1)]`, whose total space is the projective model of `curveULift`. -/
+/-- The universal level-three normal form $`Y^2 + 3\mu XY + (\mu^3 - 1)Y = X^3` as an elliptic curve
+over $`\operatorname{Spec} \mathbb{Z}[1/3, \zeta_3][\mu, 1/(\mu^3 - 1)]`, whose total space is the
+projective model of {name (full := WeierstrassCurve.UniversalLevelThree.curveULift)}`curveULift`. -/
 noncomputable abbrev curveGeom :
     EllipticCurveGeom (Spec (.of (ULift.{u} UniversalLevelThree.Ring))) :=
   toEllipticCurveGeom UniversalLevelThree.curveULift
 
-/-- The point `(0, 0)` of the universal level-three normal form, as a point with values in the base
-of the elliptic curve `curveGeom`. -/
+/-- The point $`(0, 0)` of the universal level-three normal form, as a point with values in the base
+of the elliptic curve {name}`curveGeom`. -/
 noncomputable def firstPointHom : 𝟙_ (Over (Spec (.of (ULift.{u} UniversalLevelThree.Ring)))) ⟶
     Over.mk curveGeom.{u}.structureMap :=
   Over.homMk (UniversalLevelThree.firstPoint ≫
     (toEllipticCurveGeomIso UniversalLevelThree.curveULift).inv) <| by
       simp [← toEllipticCurveGeomIso_hom_projModelOver]
 
-/-- The point `(-(μ² + μ + 1), (μ² + μ + 1)(μ - ζ))` of the universal level-three normal form, as a
-point with values in the base of the elliptic curve `curveGeom`. -/
+/-- The point $`(-(\mu^2 + \mu + 1), (\mu^2 + \mu + 1)(\mu - \zeta))` of the universal level-three
+normal form, as a point with values in the base of the elliptic curve {name}`curveGeom`. -/
 noncomputable def secondPointHom : 𝟙_ (Over (Spec (.of (ULift.{u} UniversalLevelThree.Ring)))) ⟶
     Over.mk curveGeom.{u}.structureMap :=
   Over.homMk (UniversalLevelThree.secondPoint ≫
     (toEllipticCurveGeomIso UniversalLevelThree.curveULift).inv) <| by
       simp [← toEllipticCurveGeomIso_hom_projModelOver]
 
-/-- On the projective model, the point `(0, 0)` of `curveGeom` is `firstPoint`. -/
+/-- On the projective model, the point $`(0, 0)` of {name}`curveGeom` is
+{name (full := WeierstrassCurve.UniversalLevelThree.firstPoint)}`firstPoint`. -/
 @[simp]
 theorem firstPointHom_left :
     firstPointHom.{u}.left =
@@ -266,8 +287,9 @@ theorem firstPointHom_left :
         (toEllipticCurveGeomIso UniversalLevelThree.curveULift).inv :=
   (rfl)
 
-/-- On the projective model, the point `(-(μ² + μ + 1), (μ² + μ + 1)(μ - ζ))` of `curveGeom` is
-`secondPoint`. -/
+/-- On the projective model, the point $`(-(\mu^2 + \mu + 1), (\mu^2 + \mu + 1)(\mu - \zeta))` of
+{name}`curveGeom` is {name (full := WeierstrassCurve.UniversalLevelThree.secondPoint)}`secondPoint`.
+-/
 @[simp]
 theorem secondPointHom_left :
     secondPointHom.{u}.left =
@@ -491,15 +513,17 @@ variable (hP₀ : ∀ s, P s ≠ E.zero s) (hQ₀ : ∀ s, Q s ≠ E.zero s)
 
 include hP hQ hP₀ hQ₀ hP₃ hQ₃ hQP in
 variable (E) in
-/-- **The universal level-three normal form.** Let `E` be an elliptic curve over a scheme `S` and
-`P`, `Q` sections of `E` which meet the zero section over no point of `S`, are killed by
-multiplication by `3`, and such that `Q` is neither `P` nor `-P` over any point of `S`. Then there
-is a unique pair of a morphism `f : S ⟶ Spec ℤ[1/3, ζ₃][μ, 1/(μ³ - 1)]` and a morphism `g` from `E`
-to the projective model of the universal level-three normal form `Y² + 3μXY + (μ³ - 1)Y = X³` such
-that `g` exhibits `E` as the base change of the universal curve along `f`, carrying the zero section
-of `E` to the zero section, `P` to the point `(0, 0)` and `Q` to the point
-`(-(μ² + μ + 1), (μ² + μ + 1)(μ - ζ))`. Conversely, such a pair exists only if `P` and `Q` satisfy
-the conditions (`exists_levelThreeNormalForm_iff`). -/
+/-- *The universal level-three normal form.* Let {lean}`E` be an elliptic curve over a scheme
+{lean}`S` and {lean}`P`, {lean}`Q` sections of {lean}`E` which meet the zero section over no point
+of {lean}`S`, are killed by multiplication by $`3`, and such that {lean}`Q` is neither {lean}`P` nor
+$`-P` over any point of {lean}`S`. Then there is a unique pair of a morphism
+$`f : S \longrightarrow \operatorname{Spec} \mathbb{Z}[1/3, \zeta_3][\mu, 1/(\mu^3 - 1)]` and a
+morphism $`g` from {lean}`E` to the projective model of the universal level-three normal form
+$`Y^2 + 3\mu XY + (\mu^3 - 1)Y = X^3` such that $`g` exhibits {lean}`E` as the base change of the
+universal curve along $`f`, carrying the zero section of {lean}`E` to the zero section, {lean}`P` to
+the point $`(0, 0)` and {lean}`Q` to the point
+$`(-(\mu^2 + \mu + 1), (\mu^2 + \mu + 1)(\mu - \zeta))`. Conversely, such a pair exists only if
+{lean}`P` and {lean}`Q` satisfy the conditions ({forward}`exists_levelThreeNormalForm_iff`). -/
 theorem existsUnique_levelThreeNormalForm :
     ∃! fg : (S ⟶ Spec (.of (ULift.{u} UniversalLevelThree.Ring))) ×
       (E.carrier ⟶ curveULift.projModel),
@@ -521,12 +545,12 @@ theorem existsUnique_levelThreeNormalForm :
 
 include hP hQ in
 variable (E) in
-/-- **The conditions of the level-three normal form are necessary.** Two sections `P` and `Q` of
-an elliptic curve `E` over `S` are the pullbacks of the points `(0, 0)` and
-`(-(μ² + μ + 1), (μ² + μ + 1)(μ - ζ))` of the universal level-three normal form along a cartesian
-morphism from `E` carrying the zero section to the zero section exactly when they meet the zero
-section over no point of `S`, are killed by multiplication by `3`, and `Q` is neither `P` nor `-P`
-over any point of `S`. -/
+/-- *The conditions of the level-three normal form are necessary.* Two sections {lean}`P` and
+{lean}`Q` of an elliptic curve {lean}`E` over {lean}`S` are the pullbacks of the points $`(0, 0)`
+and $`(-(\mu^2 + \mu + 1), (\mu^2 + \mu + 1)(\mu - \zeta))` of the universal level-three normal form
+along a cartesian morphism from {lean}`E` carrying the zero section to the zero section exactly when
+they meet the zero section over no point of {lean}`S`, are killed by multiplication by $`3`, and
+{lean}`Q` is neither {lean}`P` nor $`-P` over any point of {lean}`S`. -/
 theorem exists_levelThreeNormalForm_iff :
     (∃ (f : S ⟶ Spec (.of (ULift.{u} UniversalLevelThree.Ring)))
       (g : E.carrier ⟶ curveULift.projModel),
@@ -593,13 +617,14 @@ private theorem isLevelThree_curveGeom_iff
 
 include hP hQ hP₀ hQ₀ hP₃ hQ₃ hQP in
 variable (E) in
-/-- **The universal level-three normal form as an elliptic curve.** The universal property
-`existsUnique_levelThreeNormalForm`, with the universal level-three normal form read as the
-elliptic curve `curveGeom` and its basis of the `3`-torsion as `firstPointHom` and
-`secondPointHom`: there is a unique pair of a morphism `f : S ⟶ Spec ℤ[1/3, ζ₃][μ, 1/(μ³ - 1)]` and
-a morphism `g` from `E` to `curveGeom` exhibiting `E` as the pullback of `curveGeom` along `f`,
-carrying the zero section to the zero section, `P` to `(0, 0)` and `Q` to
-`(-(μ² + μ + 1), (μ² + μ + 1)(μ - ζ))`. -/
+/-- *The universal level-three normal form as an elliptic curve.* The universal property
+{name}`existsUnique_levelThreeNormalForm`, with the universal level-three normal form read as the
+elliptic curve {name}`curveGeom` and its basis of the $`3`-torsion as {name}`firstPointHom` and
+{name}`secondPointHom`: there is a unique pair of a morphism
+$`f : S \longrightarrow \operatorname{Spec} \mathbb{Z}[1/3, \zeta_3][\mu, 1/(\mu^3 - 1)]` and a
+morphism $`g` from {lean}`E` to {name}`curveGeom` exhibiting {lean}`E` as the pullback of
+{name}`curveGeom` along $`f`, carrying the zero section to the zero section, {lean}`P` to $`(0, 0)`
+and {lean}`Q` to $`(-(\mu^2 + \mu + 1), (\mu^2 + \mu + 1)(\mu - \zeta))`. -/
 theorem existsUnique_levelThreeNormalForm_curveGeom :
     ∃! fg : (S ⟶ Spec (.of (ULift.{u} UniversalLevelThree.Ring))) ×
       (E.carrier ⟶ curveGeom.{u}.carrier),
@@ -620,7 +645,7 @@ namespace UniversalLevelThree
 
 open MonoidalCategory
 
-/-! ### The universal basis of the `3`-torsion -/
+/-! ### The universal basis of the $`3`-torsion -/
 
 -- The universal basis satisfies the conditions of the level-three normal form, as the basis it is
 -- carried to by the identity.
@@ -637,34 +662,35 @@ private theorem basisHom_conditions :
         ⟨by rw [toEllipticCurveGeomIso_hom_projModelOver, Category.comp_id]⟩,
       by rw [zero_toEllipticCurveGeomIso_hom, Category.id_comp], by simp, by simp⟩
 
-/-- The point `(0, 0)` of `curveGeom` misses the zero section at every point of the base. -/
+/-- The point $`(0, 0)` of {name}`curveGeom` misses the zero section at every point of the base. -/
 theorem firstPointHom_left_ne_zero (s) : firstPointHom.{u}.left s ≠ curveGeom.zero s :=
   basisHom_conditions.1 s
 
-/-- The point `(-(μ² + μ + 1), (μ² + μ + 1)(μ - ζ))` of `curveGeom` misses the zero section at
-every point of the base. -/
+/-- The point $`(-(\mu^2 + \mu + 1), (\mu^2 + \mu + 1)(\mu - \zeta))` of {name}`curveGeom` misses
+the zero section at every point of the base. -/
 theorem secondPointHom_left_ne_zero (s) : secondPointHom.{u}.left s ≠ curveGeom.zero s :=
   basisHom_conditions.2.1 s
 
-/-- The point `(0, 0)` of `curveGeom` is killed by `3`. -/
+/-- The point $`(0, 0)` of {name}`curveGeom` is killed by $`3`. -/
 @[reassoc]
 theorem firstPointHom_left_comp_mulBy_three_left :
     firstPointHom.{u}.left ≫ (curveGeom.mulBy 3).left = curveGeom.zero :=
   basisHom_conditions.2.2.1
 
-/-- The point `(-(μ² + μ + 1), (μ² + μ + 1)(μ - ζ))` of `curveGeom` is killed by `3`. -/
+/-- The point $`(-(\mu^2 + \mu + 1), (\mu^2 + \mu + 1)(\mu - \zeta))` of {name}`curveGeom` is killed
+by $`3`. -/
 @[reassoc]
 theorem secondPointHom_left_comp_mulBy_three_left :
     secondPointHom.{u}.left ≫ (curveGeom.mulBy 3).left = curveGeom.zero :=
   basisHom_conditions.2.2.2.1
 
-/-- The two basis points of `curveGeom` differ at every point of the base. -/
+/-- The two basis points of {name}`curveGeom` differ at every point of the base. -/
 theorem secondPointHom_left_ne_firstPointHom_left (s) :
     secondPointHom.{u}.left s ≠ firstPointHom.{u}.left s :=
   (basisHom_conditions.2.2.2.2 s).1
 
-/-- The point `(-(μ² + μ + 1), (μ² + μ + 1)(μ - ζ))` of `curveGeom` differs from the negative of
-`(0, 0)` at every point of the base. -/
+/-- The point $`(-(\mu^2 + \mu + 1), (\mu^2 + \mu + 1)(\mu - \zeta))` of {name}`curveGeom` differs
+from the negative of $`(0, 0)` at every point of the base. -/
 theorem secondPointHom_left_ne_firstPointHom_left_neg (s) :
     secondPointHom.{u}.left s ≠ (firstPointHom.{u}.left ≫ curveGeom.neg) s :=
   (basisHom_conditions.2.2.2.2 s).2

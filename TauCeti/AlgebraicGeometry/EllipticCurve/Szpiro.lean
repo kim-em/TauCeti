@@ -14,72 +14,80 @@ import TauCeti.Algebra.Order.Monoid.MaxPow
 import TauCeti.AlgebraicGeometry.EllipticCurve.Weierstrass
 import TauCeti.Data.Nat.Prime.Basic
 import TauCeti.RingTheory.Radical.NatInt
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# The Szpiro ratio and Szpiro's conjectures over `ℚ`
+# The Szpiro ratio and Szpiro's conjectures over $`\mathbb{Q}`
 
-Let `E` be an elliptic curve over `ℚ`, with minimal discriminant `Δ_min` and conductor `N`. Here
-`|Δ_min|` is the norm of the minimal discriminant ideal `WeierstrassCurve.minimalDiscriminantIdeal`
-of `E` over `ℤ`, which is also `|Δ|` of the reduced minimal model
-(`WeierstrassCurve.absNorm_minimalDiscriminantIdeal`), and `N` is the norm of the
-algorithmic conductor `WeierstrassCurve.algorithmicConductor`, the product of the prime powers
-`p ^ f_p` whose exponents `f_p = v_p(Δ_min) - m_p + 1` are read off Tate's algorithm.
+Let $`E` be an elliptic curve over $`\mathbb{Q}`, with minimal discriminant $`\Delta_{\min}` and
+conductor $`N`. Here $`|\Delta_{\min}|` is the norm of the minimal discriminant ideal
+{name}`WeierstrassCurve.minimalDiscriminantIdeal` of $`E` over $`\mathbb{Z}`, which is also
+$`|\Delta|` of the reduced minimal model
+({name}`WeierstrassCurve.absNorm_minimalDiscriminantIdeal`), and $`N` is the norm of the algorithmic
+conductor {name}`WeierstrassCurve.algorithmicConductor`, the product of the prime powers $`p^f_p`
+whose exponents $`f_p = v_p(\Delta_{\min}) - m_p + 1` are read off Tate's algorithm.
 
-The **Szpiro ratio** of `E` is `log |Δ_min| / log N`, defined when `N > 1`, that is, when `E` has
-bad reduction at some prime (`WeierstrassCurve.one_lt_absNorm_algorithmicConductor_iff`). It is
-the exponent `σ` with `N ^ σ = |Δ_min|`, and it is at least `1` because `N` divides `Δ_min`.
-**Szpiro's conjecture** asserts `|Δ_min| ≪_ε N ^ (6 + ε)` for every
-`ε > 0`, uniformly in `E`: with `|Δ_min| ≤ C N ^ (6 + ε)`, the Szpiro ratio is at most
-`6 + ε + log C / log N`.
-The **modified Szpiro conjecture** asserts the stronger bound
-`max (|c₄|³, c₆²) ≪_ε N ^ (6 + ε)`, with `c₄` and `c₆` the invariants of a minimal equation. Since
-`1728 Δ = c₄³ - c₆²`, the modified conjecture implies the original one. Neither conjecture is
-proved here.
+The *Szpiro ratio* of $`E` is $`\log |\Delta_{\min}| / \log N`, defined when $`N > 1`, that is, when
+$`E` has bad reduction at some prime
+({name}`WeierstrassCurve.one_lt_absNorm_algorithmicConductor_iff`). It is the exponent $`\sigma`
+with $`N^\sigma = |\Delta_{\min}|`, and it is at least $`1` because $`N` divides $`\Delta_{\min}`.
+*Szpiro's conjecture* asserts $`|\Delta_{\min}| \ll_\varepsilon N^{6 + \varepsilon}` for every
+$`\varepsilon > 0`, uniformly in $`E`: with $`|\Delta_{\min}| \le C N^{6 + \varepsilon}`, the Szpiro
+ratio is at most $`6 + \varepsilon + \log C / \log N`. The *modified Szpiro conjecture* asserts the
+stronger bound $`\max(|c_4|^3, c_6^2) \ll_\varepsilon N^{6 + \varepsilon}`, with $`c_4` and $`c_6`
+the invariants of a minimal equation. Since $`1728 \Delta = c_4^3 - c_6^2`, the modified conjecture
+implies the original one. Neither conjecture is proved here.
 
-The **abc conjecture** (`TauCeti.AbcConjecture`) implies the modified Szpiro conjecture. Take the
-reduced minimal model and divide `c₆² + 1728 Δ = c₄³` by `g = gcd (c₄³, c₆²)` to obtain a coprime
-triple. abc bounds `max (|c₄|³, c₆²) / g` by a power `1 + ε` of the radical of `6 c₄ c₆ Δ`, and
-`g` times that radical divides `432 c₄ c₆ N`: minimality bounds the common factor `g`
-(`WeierstrassCurve.IsGlobalMinimal.dvd_six_of_pow_dvd`), and a prime `p ≥ 5` dividing `g` is a
-prime of additive reduction, so `p²` divides `N`
-(`WeierstrassCurve.IsGlobalMinimal.sq_dvd_absNorm_algorithmicConductor_iff`). Since
-`|c₄ c₆| ≤ max (|c₄|³, c₆²) ^ (5 / 6)`, this gives `max (|c₄|³, c₆²) ≪_ε N ^ (6 + ε)`. When
-`c₄ c₆ = 0`, that is, when `j` is `0` or `1728`, minimality alone bounds the invariants by `N⁶`.
+The *abc conjecture* ({name}`TauCeti.AbcConjecture`) implies the modified Szpiro conjecture. Take
+the reduced minimal model and divide $`c_6^2 + 1728 \Delta = c_4^3` by $`g = \gcd (c_4^3, c_6^2)` to
+obtain a coprime triple. abc bounds $`\max(|c_4|^3, c_6^2) / g` by a power $`1 + \varepsilon` of the
+radical of $`6 c_4 c_6 \Delta`, and $`g` times that radical divides $`432 c_4 c_6 N`: minimality
+bounds the common factor $`g` ({name}`WeierstrassCurve.IsGlobalMinimal.dvd_six_of_pow_dvd`), and a
+prime $`p \ge 5` dividing $`g` is a prime of additive reduction, so $`p^2` divides $`N`
+({name}`WeierstrassCurve.IsGlobalMinimal.sq_dvd_absNorm_algorithmicConductor_iff`). Since
+$`|c_4 c_6| \le \max(|c_4|^3, c_6^2)^{5/6}`, this gives
+$`\max(|c_4|^3, c_6^2) \ll_\varepsilon N^{6 + \varepsilon}`. When $`c_4 c_6 = 0`, that is, when $`j`
+is $`0` or $`1728`, minimality alone bounds the invariants by $`N^6`.
 
-By Ogg's formula the algorithmic conductor is the conductor of `E`. That identification is not
+By Ogg's formula the algorithmic conductor is the conductor of $`E`. That identification is not
 formalised, so the ratio and the conjectures are stated against the algorithmic conductor and are
 named for it. For a semistable curve, such as the Frey curve of a solution of Fermat's equation,
-every exponent `f_p` is `0` or `1`, and `N` is the radical of `Δ_min`.
+every exponent $`f_p` is $`0` or $`1`, and $`N` is the radical of $`\Delta_{\min}`.
 
 ## Main definitions
 
-* `WeierstrassCurve.algorithmicSzpiroRatio E h`: the Szpiro ratio `log |Δ_min| / log N`, for
-  `h : 1 < N`.
-* `TauCeti.AlgorithmicSzpiroConjecture`: Szpiro's conjecture `|Δ_min| ≪_ε N ^ (6 + ε)`.
-* `TauCeti.AlgorithmicModifiedSzpiroConjecture`: the modified Szpiro conjecture
-  `max (|c₄|³, c₆²) ≪_ε N ^ (6 + ε)`.
+* {forward}`WeierstrassCurve.algorithmicSzpiroRatio` of $`E` and $`h`: the Szpiro ratio
+  $`\log |\Delta_{\min}| / \log N`, for $`h : 1 < N`.
+* {forward}`TauCeti.AlgorithmicSzpiroConjecture`: Szpiro's conjecture
+  $`|\Delta_{\min}| \ll_\varepsilon N^{6 + \varepsilon}`.
+* {forward}`TauCeti.AlgorithmicModifiedSzpiroConjecture`: the modified Szpiro conjecture
+  $`\max(|c_4|^3, c_6^2) \ll_\varepsilon N^{6 + \varepsilon}`.
 
 ## Main results
 
-* `TauCeti.algorithmicSzpiroConjecture_iff`, `TauCeti.algorithmicModifiedSzpiroConjecture_iff`:
-  the defining characterizations of the two conjectures.
-* `WeierstrassCurve.rpow_algorithmicSzpiroRatio`: `N ^ σ = |Δ_min|` for the Szpiro ratio `σ`, and
-  `WeierstrassCurve.algorithmicSzpiroRatio_le_iff`: `σ ≤ r` exactly when `|Δ_min| ≤ N ^ r`.
-* `WeierstrassCurve.one_le_algorithmicSzpiroRatio`: the Szpiro ratio is at least `1`.
-* `WeierstrassCurve.algorithmicSzpiroRatio_smul`: the Szpiro ratio is invariant under a change of
-  variables.
-* `TauCeti.AlgorithmicModifiedSzpiroConjecture.algorithmicSzpiroConjecture`: the modified Szpiro
-  conjecture implies Szpiro's conjecture.
-* `TauCeti.AbcConjecture.algorithmicModifiedSzpiroConjecture`: the abc conjecture implies the
-  modified Szpiro conjecture.
+* {forward}`TauCeti.algorithmicSzpiroConjecture_iff`,
+  {forward}`TauCeti.algorithmicModifiedSzpiroConjecture_iff`: the defining characterizations of the
+  two conjectures.
+* {forward}`WeierstrassCurve.rpow_algorithmicSzpiroRatio`: $`N^\sigma = |\Delta_{\min}|` for the
+  Szpiro ratio $`\sigma`, and {forward}`WeierstrassCurve.algorithmicSzpiroRatio_le_iff`:
+  $`\sigma \le r` exactly when $`|\Delta_{\min}| \le N^r`.
+* {forward}`WeierstrassCurve.one_le_algorithmicSzpiroRatio`: the Szpiro ratio is at least $`1`.
+* {forward}`WeierstrassCurve.algorithmicSzpiroRatio_smul`: the Szpiro ratio is invariant under a
+  change of variables.
+* {forward}`TauCeti.AlgorithmicModifiedSzpiroConjecture.algorithmicSzpiroConjecture`: the modified
+  Szpiro conjecture implies Szpiro's conjecture.
+* {forward}`TauCeti.AbcConjecture.algorithmicModifiedSzpiroConjecture`: the abc conjecture implies
+  the modified Szpiro conjecture.
 
 ## References
 
-* L. Szpiro, *Discriminant et conducteur des courbes elliptiques*, Astérisque 183 (1990), 7–18.
-* J. Oesterlé, *Nouvelles approches du « théorème » de Fermat*, Séminaire Bourbaki 694 (1988),
+* L. Szpiro, _Discriminant et conducteur des courbes elliptiques_, Astérisque 183 (1990), 7–18.
+* J. Oesterlé, _Nouvelles approches du « théorème » de Fermat_, Séminaire Bourbaki 694 (1988),
   Astérisque 161–162 (1988), 165–186.
-* [J. Silverman, *The Arithmetic of Elliptic Curves*][silverman2009], III.1
-  (`1728 Δ = c₄³ - c₆²`) and VIII.11.
+* {cite "silverman2009"}[J. Silverman, _The Arithmetic of Elliptic Curves_], III.1
+  ($`1728 \Delta = c_4^3 - c_6^2`) and VIII.11.
 -/
 
 public section
@@ -88,23 +96,24 @@ namespace WeierstrassCurve
 
 variable (E : WeierstrassCurve ℚ) [E.IsElliptic]
 
-/-- **The Szpiro ratio** `log |Δ_min| / log N` of an elliptic curve over `ℚ`, where `|Δ_min|` is
-the norm of the minimal discriminant ideal over `ℤ` and `N` that of the algorithmic conductor. The
-hypothesis `1 < N` makes the denominator nonzero; without it the quotient would be `0` by division
-by zero. -/
+/-- *The Szpiro ratio* $`\log |\Delta_{\min}| / \log N` of an elliptic curve over $`\mathbb{Q}`,
+where $`|\Delta_{\min}|` is the norm of the minimal discriminant ideal over $`\mathbb{Z}` and $`N`
+that of the algorithmic conductor. The hypothesis $`1 < N` makes the denominator nonzero; without it
+the quotient would be $`0` by division by zero. -/
 noncomputable def algorithmicSzpiroRatio (_h : 1 < Ideal.absNorm (algorithmicConductor ℤ E)) :
     ℝ :=
   Real.log (Ideal.absNorm (minimalDiscriminantIdeal ℤ E)) /
     Real.log (Ideal.absNorm (algorithmicConductor ℤ E))
 
-/-- `algorithmicSzpiroRatio`, unfolded. This is the interface to
-`WeierstrassCurve.algorithmicSzpiroRatio` outside its defining module. -/
+/-- {name}`algorithmicSzpiroRatio`, unfolded. This is the interface to
+{name}`WeierstrassCurve.algorithmicSzpiroRatio` outside its defining module. -/
 theorem algorithmicSzpiroRatio_def (h : 1 < Ideal.absNorm (algorithmicConductor ℤ E)) :
     E.algorithmicSzpiroRatio h = Real.log (Ideal.absNorm (minimalDiscriminantIdeal ℤ E)) /
       Real.log (Ideal.absNorm (algorithmicConductor ℤ E)) :=
   (rfl)
 
-/-- **The Szpiro ratio is the exponent of `N` giving `|Δ_min|`**: `N ^ σ = |Δ_min|`. -/
+/-- *The Szpiro ratio is the exponent of $`N` giving $`|\Delta_{\min}|`*:
+$`N^\sigma = |\Delta_{\min}|`. -/
 theorem rpow_algorithmicSzpiroRatio (h : 1 < Ideal.absNorm (algorithmicConductor ℤ E)) :
     (Ideal.absNorm (algorithmicConductor ℤ E) : ℝ) ^ E.algorithmicSzpiroRatio h =
       Ideal.absNorm (minimalDiscriminantIdeal ℤ E) := by
@@ -115,7 +124,7 @@ theorem rpow_algorithmicSzpiroRatio (h : 1 < Ideal.absNorm (algorithmicConductor
   rw [algorithmicSzpiroRatio_def, Real.rpow_def_of_pos (by linarith),
     mul_div_cancel₀ _ (Real.log_pos hN).ne', Real.exp_log hΔ]
 
-/-- **The Szpiro ratio is at most `r` exactly when `|Δ_min| ≤ N ^ r`.** -/
+/-- *The Szpiro ratio is at most {lean}`r` exactly when $`|\Delta_{\min}| \le N^r`.* -/
 theorem algorithmicSzpiroRatio_le_iff (h : 1 < Ideal.absNorm (algorithmicConductor ℤ E))
     {r : ℝ} : E.algorithmicSzpiroRatio h ≤ r ↔
       (Ideal.absNorm (minimalDiscriminantIdeal ℤ E) : ℝ) ≤
@@ -123,7 +132,7 @@ theorem algorithmicSzpiroRatio_le_iff (h : 1 < Ideal.absNorm (algorithmicConduct
   have hN : (1 : ℝ) < Ideal.absNorm (algorithmicConductor ℤ E) := by exact_mod_cast h
   rw [← E.rpow_algorithmicSzpiroRatio h, Real.rpow_le_rpow_left_iff hN]
 
-/-- **The Szpiro ratio is at least `1`**, since the algorithmic conductor divides the minimal
+/-- *The Szpiro ratio is at least $`1`*, since the algorithmic conductor divides the minimal
 discriminant ideal. -/
 theorem one_le_algorithmicSzpiroRatio (h : 1 < Ideal.absNorm (algorithmicConductor ℤ E)) :
     1 ≤ E.algorithmicSzpiroRatio h := by
@@ -134,7 +143,7 @@ theorem one_le_algorithmicSzpiroRatio (h : 1 < Ideal.absNorm (algorithmicConduct
     (Ideal.absNorm_dvd_absNorm_of_le
       (Ideal.le_of_dvd (algorithmicConductor_dvd_minimalDiscriminantIdeal E)))
 
-/-- **The Szpiro ratio is invariant under a change of variables**, so it is an invariant of the
+/-- *The Szpiro ratio is invariant under a change of variables*, so it is an invariant of the
 curve and not of the equation presenting it. -/
 @[simp]
 theorem algorithmicSzpiroRatio_smul (C : VariableChange ℚ)
@@ -149,17 +158,17 @@ namespace TauCeti
 
 open WeierstrassCurve
 
-/-- **Szpiro's conjecture**, against the algorithmic conductor: for every `ε > 0` there is a
-constant `C` such that every elliptic curve over `ℚ` satisfies `|Δ_min| ≤ C N ^ (6 + ε)`, where
-`|Δ_min|` is the norm of the minimal discriminant ideal over `ℤ` and `N` that of the algorithmic
-conductor. -/
+/-- *Szpiro's conjecture*, against the algorithmic conductor: for every $`\varepsilon > 0` there is
+a constant $`C` such that every elliptic curve over $`\mathbb{Q}` satisfies
+$`|\Delta_{\min}| \le C N^{6 + \varepsilon}`, where $`|\Delta_{\min}|` is the norm of the minimal
+discriminant ideal over $`\mathbb{Z}` and $`N` that of the algorithmic conductor. -/
 def AlgorithmicSzpiroConjecture : Prop :=
   ∀ ε : ℝ, 0 < ε → ∃ C : ℝ, ∀ (E : WeierstrassCurve ℚ) [E.IsElliptic],
     (Ideal.absNorm (minimalDiscriminantIdeal ℤ E) : ℝ) ≤
       C * (Ideal.absNorm (algorithmicConductor ℤ E) : ℝ) ^ (6 + ε)
 
-/-- The defining characterization of `TauCeti.AlgorithmicSzpiroConjecture`. This is the interface
-to it outside its defining module. -/
+/-- The defining characterization of {name}`TauCeti.AlgorithmicSzpiroConjecture`. This is the
+interface to it outside its defining module. -/
 theorem algorithmicSzpiroConjecture_iff :
     AlgorithmicSzpiroConjecture ↔
       ∀ ε : ℝ, 0 < ε → ∃ C : ℝ, ∀ (E : WeierstrassCurve ℚ) [E.IsElliptic],
@@ -167,19 +176,19 @@ theorem algorithmicSzpiroConjecture_iff :
           C * (Ideal.absNorm (algorithmicConductor ℤ E) : ℝ) ^ (6 + ε) :=
   Iff.rfl
 
-/-- **The modified Szpiro conjecture**, against the algorithmic conductor: for every `ε > 0` there
-is a constant `C` such that every elliptic curve over `ℚ` satisfies
-`max (|c₄|³, c₆²) ≤ C N ^ (6 + ε)`, where `c₄` and `c₆` are the invariants of the reduced minimal
-model and `N` is the norm of the algorithmic conductor. The invariants of any globally minimal
-equation have the same absolute values, as such equations differ by changes of variables over `ℤ`
-with `u = ±1`. -/
+/-- *The modified Szpiro conjecture*, against the algorithmic conductor: for every
+$`\varepsilon > 0` there is a constant $`C` such that every elliptic curve over $`\mathbb{Q}`
+satisfies $`\max(|c_4|^3, c_6^2) \le C N^{6 + \varepsilon}`, where {name}`c₄` and {name}`c₆` are the
+invariants of the reduced minimal model and $`N` is the norm of the algorithmic conductor. The
+invariants of any globally minimal equation have the same absolute values, as such equations differ
+by changes of variables over $`\mathbb{Z}` with $`u = \pm1`. -/
 def AlgorithmicModifiedSzpiroConjecture : Prop :=
   ∀ ε : ℝ, 0 < ε → ∃ C : ℝ, ∀ (E : WeierstrassCurve ℚ) [E.IsElliptic],
     max (|((reducedMinimalModel E).c₄ : ℝ)| ^ 3) (((reducedMinimalModel E).c₆ : ℝ) ^ 2) ≤
       C * (Ideal.absNorm (algorithmicConductor ℤ E) : ℝ) ^ (6 + ε)
 
-/-- The defining characterization of `TauCeti.AlgorithmicModifiedSzpiroConjecture`. This is the
-interface to it outside its defining module. -/
+/-- The defining characterization of {name}`TauCeti.AlgorithmicModifiedSzpiroConjecture`. This is
+the interface to it outside its defining module. -/
 theorem algorithmicModifiedSzpiroConjecture_iff :
     AlgorithmicModifiedSzpiroConjecture ↔
       ∀ ε : ℝ, 0 < ε → ∃ C : ℝ, ∀ (E : WeierstrassCurve ℚ) [E.IsElliptic],
@@ -187,8 +196,9 @@ theorem algorithmicModifiedSzpiroConjecture_iff :
           C * (Ideal.absNorm (algorithmicConductor ℤ E) : ℝ) ^ (6 + ε) :=
   Iff.rfl
 
-/-- **The modified Szpiro conjecture implies Szpiro's conjecture**, with the same constants: the
-relation `1728 Δ = c₄³ - c₆²` on the reduced minimal model gives `|Δ_min| ≤ max (|c₄|³, c₆²)`. -/
+/-- *The modified Szpiro conjecture implies Szpiro's conjecture*, with the same constants: the
+relation $`1728 \Delta = c_4^3 - c_6^2` on the reduced minimal model gives
+$`|\Delta_{\min}| \le \max(|c_4|^3, c_6^2)`. -/
 theorem AlgorithmicModifiedSzpiroConjecture.algorithmicSzpiroConjecture
     (h : AlgorithmicModifiedSzpiroConjecture) : AlgorithmicSzpiroConjecture := by
   intro ε hε
@@ -211,11 +221,12 @@ theorem AlgorithmicModifiedSzpiroConjecture.algorithmicSzpiroConjecture
 
 open UniqueFactorizationMonoid
 
-/-- **The local bookkeeping behind abc implies modified Szpiro.** Let `x₄`, `x₆` and `D` be the
-absolute values of `c₄`, `c₆` and `Δ` of a minimal equation, and `N` its conductor. Then
-`g · rad (6 x₄ x₆ D)` divides `432 x₄ x₆ N`, where `g = gcd (x₄³, x₆²)`. At a prime `p ≥ 5` dividing
-`g`, minimality gives `v_p(g) ≤ v_p(x₄) + v_p(x₆) + 1`, and the reduction is additive, so
-`v_p(N) ≥ 2`; at `p = 2, 3` minimality bounds `v_p(g) - v_p(x₄) - v_p(x₆)` by `3` and `2`. -/
+/-- *The local bookkeeping behind abc implies modified Szpiro.* Let {lean}`x₄`, {lean}`x₆` and
+{lean}`D` be the absolute values of {name}`c₄`, {name}`c₆` and {name}`Δ` of a minimal equation, and
+{lean}`N` its conductor. Then $`g \cdot \operatorname{rad}(6 x_4 x_6 D)` divides $`432 x_4 x_6 N`,
+where $`g = \gcd (x_4^3, x_6^2)`. At a prime $`p \ge 5` dividing $`g`, minimality gives
+$`v_p(g) \le v_p(x_4) + v_p(x_6) + 1`, and the reduction is additive, so $`v_p(N) \ge 2`; at
+$`p = 2, 3` minimality bounds $`v_p(g) - v_p(x_4) - v_p(x_6)` by $`3` and $`2`. -/
 private theorem gcd_mul_radical_dvd {x₄ x₆ D N : ℕ} (h₄ : x₄ ≠ 0) (h₆ : x₆ ≠ 0) (hD : D ≠ 0)
     (hN : N ≠ 0) (hm₂ : ¬ (2 ^ 8 ∣ x₄ ∧ 2 ^ 11 ∣ x₆)) (hm₃ : ¬ (3 ^ 5 ∣ x₄ ∧ 3 ^ 9 ∣ x₆))
     (hm : ∀ p, p.Prime → 5 ≤ p → ¬ (p ^ 4 ∣ x₄ ∧ p ^ 6 ∣ x₆))
@@ -274,9 +285,9 @@ private theorem gcd_mul_radical_dvd {x₄ x₆ D N : ℕ} (h₄ : x₄ ≠ 0) (h
         (Dvd.dvd.mul_left ((hv₁ h₄).2 h) 6) _) _, by positivity⟩)
     omega
 
-/-- The bookkeeping when one of `c₄` and `c₆` vanishes: a number `x` with bounded exponents at `2`
-and `3`, and exponents below `m ≤ 2 k + 1` at the primes `p ≥ 5`, each of which divides `N` twice,
-divides `2 ^ a * 3 ^ b * N ^ k`. -/
+/-- The bookkeeping when one of {name}`c₄` and {name}`c₆` vanishes: a number {lean}`x` with bounded
+exponents at $`2` and $`3`, and exponents below $`m \le 2 k + 1` at the primes $`p \ge 5`, each of
+which divides {lean}`N` twice, divides $`2^a \cdot 3^b \cdot N^k`. -/
 private theorem dvd_two_pow_mul_three_pow_mul_pow {x N a b k m : ℕ} (hx : x ≠ 0) (hN : N ≠ 0)
     (h₂ : ¬ 2 ^ (a + 1) ∣ x) (h₃ : ¬ 3 ^ (b + 1) ∣ x)
     (hm : ∀ p, p.Prime → 5 ≤ p → ¬ p ^ m ∣ x) (hmk : m ≤ 2 * k + 1)
@@ -306,9 +317,10 @@ private theorem dvd_two_pow_mul_three_pow_mul_pow {x N a b k m : ℕ} (hx : x �
   simp only [h2, h3, ite_false]
   omega
 
-/-- The exponent bookkeeping: if `m ≤ C₀ y ^ (1 + ε₀)` and `y⁶ ≤ 432⁶ m⁵ n⁶`, then
-`m ^ (1 - 5 ε₀) ≪ n ^ (6 (1 + ε₀))`, and `42 ε₀ ≤ min ε 1` makes the exponent of `n` at most
-`6 + ε` once the root is taken. -/
+/-- The exponent bookkeeping: if $`m \le C_0 y^{1 + \varepsilon_0}` and $`y^6 \le 432^6 m^5 n^6`,
+then $`m^{1 - 5 \varepsilon_0} \ll n^{6 (1 + \varepsilon_0)}`, and
+$`42 \varepsilon_0 \le \min \varepsilon 1` makes the exponent of {lean}`n` at most
+$`6 + \varepsilon` once the root is taken. -/
 private theorem le_mul_rpow_of_le_mul_rpow {ε ε₀ C₀ m n y : ℝ} (hε₀ : 0 < ε₀)
     (hεε₀ : 42 * ε₀ ≤ min ε 1) (hm : 1 ≤ m) (hn : 1 ≤ n) (hy : 1 ≤ y)
     (habc : m ≤ C₀ * y ^ (1 + ε₀)) (hy₆ : y ^ 6 ≤ 432 ^ 6 * m ^ 5 * n ^ 6) :
@@ -356,7 +368,8 @@ private theorem le_mul_rpow_of_le_mul_rpow {ε ε₀ C₀ m n y : ℝ} (hε₀ :
   rw [div_le_iff₀ hs₀]
   nlinarith
 
-/-- The coprime triple `c₆² / g + 1728 Δ / g = c₄³ / g`, where `g = gcd (c₄³, c₆²)`. -/
+/-- The coprime triple $`c_6^2 / g + 1728 \Delta / g = c_4^3 / g`, where $`g = \gcd (c_4^3, c_6^2)`.
+-/
 private theorem exists_isCoprime_of_c_relation {c₄ c₆ Δ : ℤ} (hrel : 1728 * Δ = c₄ ^ 3 - c₆ ^ 2)
     (h₄ : c₄ ≠ 0) : ∃ a b c : ℤ, IsCoprime a b ∧ a + b = c ∧
       c₆ ^ 2 = (c₄ ^ 3).gcd (c₆ ^ 2) * a ∧ 1728 * Δ = (c₄ ^ 3).gcd (c₆ ^ 2) * b ∧
@@ -373,8 +386,8 @@ private theorem exists_isCoprime_of_c_relation {c₄ c₆ Δ : ℤ} (hrel : 1728
   · rw [hrel]
     linear_combination hc - ha
 
-/-- For the coprime triple `a + b = c` of `c₆² + 1728 Δ = c₄³` after dividing by `g`, the radical
-of `a b c` is at most the radical of `6 c₄ c₆ Δ`. -/
+/-- For the coprime triple $`a + b = c` of $`c_6^2 + 1728 \Delta = c_4^3` after dividing by
+{lean}`g`, the radical of {lean}`a * b * c` is at most the radical of $`6 c_4 c_6 \Delta`. -/
 private theorem radical_mul_le_radical_six_mul {a b c c₄ c₆ Δ : ℤ} {g : ℕ} (h₄ : c₄ ≠ 0)
     (h₆ : c₆ ≠ 0) (hΔ : Δ ≠ 0) (ha : c₆ ^ 2 = g * a) (hb : 1728 * Δ = g * b)
     (hc : c₄ ^ 3 = g * c) :
@@ -390,9 +403,11 @@ private theorem radical_mul_le_radical_six_mul {a b c c₄ c₆ Δ : ℤ} {g : �
   refine radical_dvd_radical ?_ (pow_ne_zero 6 h₀)
   simpa [Int.natAbs_mul, Int.natAbs_pow] using Int.natAbs_dvd_natAbs.2 this
 
-/-- **The case `c₄ c₆ ≠ 0`**: abc, with constant `C₀` at the exponent `1 + ε₀`, applied to the
-coprime triple of `c₆² + 1728 Δ = c₄³`, together with the bookkeeping of
-`gcd_mul_radical_dvd`, bounds `max (|c₄|³, c₆²)` by a constant times `N ^ (6 + ε)`. -/
+/-- *The case $`c_4 c_6 \ne 0`*: abc, with constant {lean}`C₀` at the exponent $`1 + \varepsilon_0`,
+applied to the coprime triple of $`c_6^2 + 1728 \Delta = c_4^3`, together with the bookkeeping of
+{name}`gcd_mul_radical_dvd`, bounds $`\max(|c_4|^3, c_6^2)` by a constant times
+$`N^{6 + \varepsilon}`.
+-/
 private theorem le_of_abc_of_ne_zero {ε ε₀ C₀ : ℝ} (hε₀ : 0 < ε₀) (hεε₀ : 42 * ε₀ ≤ min ε 1)
     (hC₀ : ∀ a b c : ℤ, IsCoprime a b → a + b = c →
       ((max (max a.natAbs b.natAbs) c.natAbs : ℕ) : ℝ) ≤
@@ -449,8 +464,8 @@ private theorem le_of_abc_of_ne_zero {ε ε₀ C₀ : ℝ} (hε₀ : 0 < ε₀) 
 
 
 
-/-- The rescaling bound `u ∣ 6` of a minimal equation, read off at each prime from `|c₄|` and
-`|c₆|`. -/
+/-- The rescaling bound $`u \mid 6` of a minimal equation, read off at each prime from $`|c_4|` and
+$`|c_6|`. -/
 private theorem not_pow_dvd_and_pow_dvd_of_dvd_six {c₄ c₆ : ℤ}
     (hmin : ∀ u : ℤ, u ^ 4 ∣ 27 * c₄ → u ^ 6 ∣ 54 * c₆ → u ∣ 6) :
     ¬ (2 ^ 8 ∣ c₄.natAbs ∧ 2 ^ 11 ∣ c₆.natAbs) ∧ ¬ (3 ^ 5 ∣ c₄.natAbs ∧ 3 ^ 9 ∣ c₆.natAbs) ∧
@@ -471,7 +486,7 @@ private theorem not_pow_dvd_and_pow_dvd_of_dvd_six {c₄ c₆ : ℤ}
   · -- `u = p`
     exact hp.not_dvd_six_of_five_le h5 (by exact_mod_cast hmin p (h₄.mul_left 27) (h₆.mul_left 54))
 
-/-- A prime `p ≥ 5` dividing `c₄³ - c₆² = 1728 Δ` divides `Δ`. -/
+/-- A prime $`p \ge 5` dividing $`c_4^3 - c_6^2 = 1728 \Delta` divides {name}`Δ`. -/
 private theorem natCast_dvd_of_dvd_sub {c₄ c₆ Δ : ℤ} (hrel : 1728 * Δ = c₄ ^ 3 - c₆ ^ 2) {p : ℕ}
     (hp : p.Prime) (h5 : 5 ≤ p) (h : (p : ℤ) ∣ c₄ ^ 3 - c₆ ^ 2) : (p : ℤ) ∣ Δ := by
   rw [← hrel] at h
@@ -479,8 +494,9 @@ private theorem natCast_dvd_of_dvd_sub {c₄ c₆ Δ : ℤ} (hrel : 1728 * Δ = 
   have : p ∣ 6 ^ 6 := (show p ∣ 1728 by exact_mod_cast h1728).trans ⟨27, by norm_num⟩
   exact hp.not_dvd_six_of_five_le h5 (hp.dvd_of_dvd_pow this)
 
-/-- **The case `c₄ c₆ = 0`**, where `j` is `0` or `1728`: abc says nothing there, but minimality
-alone bounds the nonzero invariant by the conductor, `max (|c₄|³, c₆²) ≤ 2²¹ 3¹⁶ N⁶`. -/
+/-- *The case $`c_4 c_6 = 0`*, where {name}`j` is $`0` or $`1728`: abc says nothing there, but
+minimality alone bounds the nonzero invariant by the conductor,
+$`\max(|c_4|^3, c_6^2) \le 2^{21} 3^{16} N^6`. -/
 private theorem natCast_max_le_of_mul_eq_zero {c₄ c₆ Δ : ℤ} {N : ℕ}
     (hrel : 1728 * Δ = c₄ ^ 3 - c₆ ^ 2) (hΔ : Δ ≠ 0) (hN : N ≠ 0)
     (hmin : ∀ u : ℤ, u ^ 4 ∣ 27 * c₄ → u ^ 6 ∣ 54 * c₆ → u ∣ 6)
@@ -515,10 +531,10 @@ private theorem natCast_max_le_of_mul_eq_zero {c₄ c₆ Δ : ℤ} {N : ℕ}
       _ = 2 ^ 21 * 3 ^ 12 * (N : ℝ) ^ 6 := by push_cast; ring
       _ ≤ 2 ^ 21 * 3 ^ 16 * (N : ℝ) ^ 6 := by gcongr <;> norm_num
 
-/-- **abc bounds the `c`-invariants of a minimal integral equation by its conductor**, stated on
-the integers `c₄`, `c₆`, `Δ` and `N` with the properties of a minimal equation that the argument
-uses: `1728 Δ = c₄³ - c₆²`, the rescaling bound `u ∣ 6`, and that each prime of `Δ` divides `N`,
-twice when it also divides `c₄`. -/
+/-- *abc bounds the $`c`-invariants of a minimal integral equation by its conductor*, stated on the
+integers {name}`c₄`, {name}`c₆`, {name}`Δ` and $`N` with the properties of a minimal equation that
+the argument uses: $`1728 \Delta = c_4^3 - c_6^2`, the rescaling bound $`u \mid 6`, and that each
+prime of {name}`Δ` divides $`N`, twice when it also divides {name}`c₄`. -/
 private theorem exists_le_of_abcConjecture (h : AbcConjecture) {ε : ℝ} (hε : 0 < ε) :
     ∃ C : ℝ, ∀ (c₄ c₆ Δ : ℤ) (N : ℕ), 1728 * Δ = c₄ ^ 3 - c₆ ^ 2 → Δ ≠ 0 → N ≠ 0 →
       (∀ u : ℤ, u ^ 4 ∣ 27 * c₄ → u ^ 6 ∣ 54 * c₆ → u ∣ 6) →
@@ -553,12 +569,13 @@ private theorem exists_le_of_abcConjecture (h : AbcConjecture) {ε : ℝ} (hε :
       (fun p hp h h' => hN₂ p hp (Int.natCast_dvd.2 h) (Int.natCast_dvd.2 h')))
   linarith [mul_nonneg (by norm_num : (0 : ℝ) ≤ 2 ^ 21 * 3 ^ 16) hN₀]
 
-/-- **The abc conjecture implies the modified Szpiro conjecture** (Oesterlé), against the
-algorithmic conductor: for every `ε > 0` there is a constant `C` with
-`max (|c₄|³, c₆²) ≤ C N ^ (6 + ε)` for every elliptic curve over `ℚ`, where `c₄` and `c₆` are the
-invariants of its reduced minimal model and `N` is the norm of its algorithmic conductor. With
-`TauCeti.AlgorithmicModifiedSzpiroConjecture.algorithmicSzpiroConjecture`, abc therefore implies
-Szpiro's conjecture as well. -/
+/-- *The abc conjecture implies the modified Szpiro conjecture* (Oesterlé), against the algorithmic
+conductor: for every $`\varepsilon > 0` there is a constant $`C` with
+$`\max(|c_4|^3, c_6^2) \le C N^{6 + \varepsilon}` for every elliptic curve over $`\mathbb{Q}`, where
+{name}`c₄` and {name}`c₆` are the invariants of its reduced minimal model and $`N` is the norm of
+its algorithmic conductor. With
+{name}`TauCeti.AlgorithmicModifiedSzpiroConjecture.algorithmicSzpiroConjecture`, abc therefore
+implies Szpiro's conjecture as well. -/
 theorem AbcConjecture.algorithmicModifiedSzpiroConjecture (h : AbcConjecture) :
     AlgorithmicModifiedSzpiroConjecture := by
   intro ε hε

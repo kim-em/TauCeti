@@ -15,56 +15,63 @@ import TauCeti.Algebra.Polynomial.Laurent.Symmetric
 import TauCeti.NumberTheory.Divisors
 import TauCeti.RingTheory.LaurentSeries.LaurentPolynomial
 import TauCeti.RingTheory.Polynomial.Chebyshev.Taylor
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The formal point of the Tate curve
 
-The Tate curve `E_q : y² + x y = x³ + a₄(q) x + a₆(q)` over `ℤ⟦q⟧` (`TauCeti.tateCurve`) is
-uniformised by
+The Tate curve $`E_q : y^2 + x y = x^3 + a_4(q) x + a_6(q)` over `ℤ⟦q⟧` ({name}`TauCeti.tateCurve`)
+is uniformised by
 
-`X(u) = ∑_{n ∈ ℤ} qⁿu / (1 - qⁿu)² - 2 s₁(q)`,  `Y(u) = ∑_{n ∈ ℤ} (qⁿu)² / (1 - qⁿu)³ + s₁(q)`.
+$`X(u) = \sum_{n \in \mathbb{Z}} q^nu / (1 - q^nu)^2 - 2 s_1(q)`,
+$`Y(u) = \sum_{n \in \mathbb{Z}} (q^nu)^2 / (1 - q^nu)^3 + s_1(q)`.
 
-Expanded on the annulus `|q| < |u| < 1`, every monomial is `uᵃ (q / u)ᵇ` with `a, b ≥ 0`, so `X`
-and `Y` are power series in `u` and `v = q / u` with integer coefficients. This file defines them
-as `tateFormalX R` and `tateFormalY R` in `R⟦u⟧⟦v⟧`, for any commutative ring `R`, and proves that
-the point `(X, Y)` lies on the Tate curve after the substitution `q = u v`.
+Expanded on the annulus $`|q| < |u| < 1`, every monomial is $`u^a (q / u)^b` with $`a, b \ge 0`, so
+$`X` and $`Y` are power series in $`u` and $`v = q / u` with integer coefficients. This file defines
+them as `tateFormalX R` and `tateFormalY R` in `R⟦u⟧⟦v⟧`, for any commutative ring $`R`, and proves
+that the point $`(X, Y)` lies on the Tate curve after the substitution `q = u v`.
 
 This is the algebraic identity behind Tate's uniformisation. Over a complete non-archimedean field
-the series converge at `u` and `v = q / u` whenever `|q| < |u| < 1`. Once their values there are
+the series converge at $`u` and $`v = q / u` whenever $`|q| < |u| < 1`. Once their values there are
 identified with the analytic coordinates `TauCeti.tateUniformizationX` and
 `TauCeti.tateUniformizationY`, which this file does not do, the identity shows that those
 coordinates satisfy the equation of the specialised Tate curve.
 
 ## Main definitions
 
-* `TauCeti.tateFormalX`, `TauCeti.tateFormalY`: the formal Tate coordinates in `R⟦u⟧⟦v⟧`.
-* `TauCeti.tateParamHom`: the substitution `q = u v`, a ring map `ℤ⟦q⟧ → R⟦u⟧⟦v⟧`.
-* `TauCeti.tateClearedX`, `TauCeti.tateClearedY`: `(1 - u)² x` and `(1 - u)³ y` as power series
-  in `v` with polynomial coefficients in `u`, and `TauCeti.tateClearedParamHom`, the substitution
-  `q = u v` into `ℤ[u]⟦v⟧`.
+* {forward}`TauCeti.tateFormalX`, {forward}`TauCeti.tateFormalY`: the formal Tate coordinates in
+  `R⟦u⟧⟦v⟧`.
+* {forward}`TauCeti.tateParamHom`: the substitution `q = u v`, a ring map `ℤ⟦q⟧ → R⟦u⟧⟦v⟧`.
+* {forward}`TauCeti.tateClearedX`, {forward}`TauCeti.tateClearedY`: $`(1 - u)^2 x` and
+  $`(1 - u)^3 y` as power series in $`v` with polynomial coefficients in $`u`, and
+  {forward}`TauCeti.tateClearedParamHom`, the substitution `q = u v` into `ℤ[u]⟦v⟧`.
 
 ## Main results
 
-* `TauCeti.coeff_coeff_tateFormalX`, `TauCeti.coeff_coeff_tateFormalY`: their coefficients.
-* `TauCeti.coeff_tateFormalX_of_ne_zero`, `TauCeti.coeff_tateFormalY_of_ne_zero`: for `N ≠ 0`,
-  the coefficients of `vᴺ` are polynomials in `u`.
-* `TauCeti.constantCoeff_tateFormalX_mul_one_sub_X_sq`,
-  `TauCeti.constantCoeff_tateFormalY_mul_one_sub_X_pow_three`: the constant coefficients in `v` are
-  `u / (1 - u)²` and `u² / (1 - u)³`.
-* `TauCeti.swap_tateFormalX`, `TauCeti.swap_tateFormalY`: exchanging `u` and `v` sends the formal
-  point `(X, Y)` to its negative `(X, -Y - X)`.
-* `TauCeti.equation_tateFormalX_tateFormalY`: the formal point `(X, Y)` lies on the Tate curve.
-* `TauCeti.map_coeToPowerSeries_ringHom_tateClearedX`,
-  `TauCeti.map_coeToPowerSeries_ringHom_tateClearedY`,
-  `TauCeti.map_coeToPowerSeries_ringHom_tateClearedParamHom`: in `ℤ⟦u⟧⟦v⟧`, the cleared
-  coordinates are `(1 - u)² x` and `(1 - u)³ y`, and the cleared substitution is `q = u v`.
-* `TauCeti.tateClearedY_sq_add_mul_eq`: the same equation, multiplied by `(1 - u)⁶`, with
-  polynomial coefficients in `u`.
+* {forward}`TauCeti.coeff_coeff_tateFormalX`, {forward}`TauCeti.coeff_coeff_tateFormalY`: their
+  coefficients.
+* {forward}`TauCeti.coeff_tateFormalX_of_ne_zero`, {forward}`TauCeti.coeff_tateFormalY_of_ne_zero`:
+  for $`N \ne 0`, the coefficients of `vᴺ` are polynomials in $`u`.
+* {forward}`TauCeti.constantCoeff_tateFormalX_mul_one_sub_X_sq`,
+  {forward}`TauCeti.constantCoeff_tateFormalY_mul_one_sub_X_pow_three`: the constant coefficients in
+  $`v` are $`u / (1 - u)^2` and $`u^2 / (1 - u)^3`.
+* {forward}`TauCeti.swap_tateFormalX`, {forward}`TauCeti.swap_tateFormalY`: exchanging $`u` and $`v`
+  sends the formal point $`(X, Y)` to its negative $`(X, -Y - X)`.
+* {forward}`TauCeti.equation_tateFormalX_tateFormalY`: the formal point $`(X, Y)` lies on the Tate
+  curve.
+* {forward}`TauCeti.map_coeToPowerSeries_ringHom_tateClearedX`,
+  {forward}`TauCeti.map_coeToPowerSeries_ringHom_tateClearedY`,
+  {forward}`TauCeti.map_coeToPowerSeries_ringHom_tateClearedParamHom`: in `ℤ⟦u⟧⟦v⟧`, the cleared
+  coordinates are $`(1 - u)^2 x` and $`(1 - u)^3 y`, and the cleared substitution is `q = u v`.
+* {forward}`TauCeti.tateClearedY_sq_add_mul_eq`: the same equation, multiplied by $`(1 - u)^6`, with
+  polynomial coefficients in $`u`.
 
 ## References
 
-* J. H. Silverman, *Advanced Topics in the Arithmetic of Elliptic Curves*, GTM 151, §V.1 and §V.3.
-* J. Tate, *A review of non-Archimedean elliptic functions*, in *Elliptic curves, modular forms,
+* J. H. Silverman, _Advanced Topics in the Arithmetic of Elliptic Curves_, GTM 151, §V.1 and §V.3.
+* J. Tate, _A review of non-Archimedean elliptic functions_, in *Elliptic curves, modular forms,
   & Fermat's last theorem* (Hong Kong, 1993), International Press (1995), 162–184.
 -/
 
@@ -77,19 +84,20 @@ namespace TauCeti
 
 variable (R : Type*) [CommRing R]
 
-/-- The `x`-coordinate of the formal Tate point, as a power series in `u` and `v`, the coefficient
-of `uᵃ vᵇ` being `coeff a (coeff b _)`. That coefficient is `-2 σ₁(a)` when `a = b`, and otherwise
-`d = |a - b|` when `d` divides `min a b` (equivalently `a`, or `b`) and `0` when it does not. With
-`q = u v` this is the expansion of `∑_{n ∈ ℤ} qⁿu / (1 - qⁿu)² - 2 s₁(q)` on `|q| < |u| < 1`. -/
+/-- The $`x`-coordinate of the formal Tate point, as a power series in $`u` and $`v`, the
+coefficient of $`u^a v^b` being `coeff a (coeff b _)`. That coefficient is $`-2 \sigma_1(a)` when
+$`a = b`, and otherwise $`d = |a - b|` when $`d` divides $`\min(a, b)` (equivalently $`a`, or $`b`)
+and $`0` when it does not. With `q = u v` this is the expansion of
+$`\sum_{n \in \mathbb{Z}} q^nu / (1 - q^nu)^2 - 2 s_1(q)` on $`|q| < |u| < 1`. -/
 def tateFormalX : R⟦X⟧⟦X⟧ :=
   mk fun b ↦ mk fun a ↦
     if a = b then -2 * (σ 1 a : R) else if a.dist b ∣ min a b then (a.dist b : R) else 0
 
-/-- The `y`-coordinate of the formal Tate point, as a power series in `u` and `v`, the coefficient
-of `uᵃ vᵇ` being `coeff a (coeff b _)`. That coefficient is `σ₁(a)` when `a = b`. Otherwise, with
-`d = |a - b|`, it is `0` unless `d` divides `min a b`, in which case it is `d (d - 1) / 2` when
-`b < a` and `-d (d + 1) / 2` when `a < b`. With `q = u v` this is the expansion of
-`∑_{n ∈ ℤ} (qⁿu)² / (1 - qⁿu)³ + s₁(q)` on `|q| < |u| < 1`. -/
+/-- The $`y`-coordinate of the formal Tate point, as a power series in $`u` and $`v`, the
+coefficient of $`u^a v^b` being `coeff a (coeff b _)`. That coefficient is $`\sigma_1(a)` when
+$`a = b`. Otherwise, with $`d = |a - b|`, it is $`0` unless $`d` divides $`\min(a, b)`, in which
+case it is $`d(d - 1) / 2` when $`b < a` and $`-d(d + 1) / 2` when $`a < b`. With `q = u v` this is
+the expansion of $`\sum_{n \in \mathbb{Z}} (q^nu)^2 / (1 - q^nu)^3 + s_1(q)` on $`|q| < |u| < 1`. -/
 def tateFormalY : R⟦X⟧⟦X⟧ :=
   mk fun b ↦ mk fun a ↦
     if a = b then (σ 1 a : R) else if a.dist b ∣ min a b then
@@ -101,14 +109,14 @@ noncomputable def tateParamHom : ℤ⟦X⟧ →+* R⟦X⟧⟦X⟧ :=
 
 variable {R}
 
-/-- The coefficient of `uᵃ vᵇ` in the formal Tate coordinate `x`. -/
+/-- The coefficient of $`u^a v^b` in the formal Tate coordinate $`x`. -/
 @[simp]
 theorem coeff_coeff_tateFormalX (a b : ℕ) :
     coeff a (coeff b (tateFormalX R)) =
       if a = b then -2 * (σ 1 a : R) else if a.dist b ∣ min a b then (a.dist b : R) else 0 := by
   simp [tateFormalX]
 
-/-- The coefficient of `uᵃ vᵇ` in the formal Tate coordinate `y`. -/
+/-- The coefficient of $`u^a v^b` in the formal Tate coordinate $`y`. -/
 @[simp]
 theorem coeff_coeff_tateFormalY (a b : ℕ) :
     coeff a (coeff b (tateFormalY R)) =
@@ -116,23 +124,23 @@ theorem coeff_coeff_tateFormalY (a b : ℕ) :
         (if b < a then ((a.dist b).choose 2 : R) else -((a.dist b + 1).choose 2 : R)) else 0 := by
   simp [tateFormalY]
 
-/-- The coefficient of `uᵃ vᵇ` in `f(u v)` is the coefficient of `qᵃ` in `f` when `a = b`, and `0`
-otherwise. -/
+/-- The coefficient of $`u^a v^b` in `f(u v)` is the coefficient of $`q^a` in {lean}`f` when
+$`a = b`, and $`0` otherwise. -/
 @[simp]
 theorem coeff_coeff_tateParamHom (f : ℤ⟦X⟧) (a b : ℕ) :
     coeff a (coeff b (tateParamHom R f)) = if a = b then ((coeff b f : ℤ) : R) else 0 := by
   simp [tateParamHom]
 
-/-- The coefficient of `uᵃ` in the constant coefficient in `v` of `f(u v)` is the constant
-coefficient of `f` when `a = 0`, and `0` otherwise. -/
+/-- The coefficient of $`u^a` in the constant coefficient in $`v` of `f(u v)` is the constant
+coefficient of {lean}`f` when $`a = 0`, and $`0` otherwise. -/
 @[simp]
 theorem coeff_constantCoeff_tateParamHom (f : ℤ⟦X⟧) (a : ℕ) :
     coeff a (constantCoeff (tateParamHom R f)) =
       if a = 0 then ((constantCoeff f : ℤ) : R) else 0 := by
   simpa using coeff_coeff_tateParamHom (R := R) f a 0
 
-/-- The constant coefficient in `u` of the coefficient of `vᵇ` in `f(u v)` is the constant
-coefficient of `f` when `b = 0`, and `0` otherwise. -/
+/-- The constant coefficient in $`u` of the coefficient of $`v^b` in `f(u v)` is the constant
+coefficient of {lean}`f` when $`b = 0`, and $`0` otherwise. -/
 @[simp]
 theorem constantCoeff_coeff_tateParamHom (f : ℤ⟦X⟧) (b : ℕ) :
     constantCoeff (coeff b (tateParamHom R f)) =
@@ -142,19 +150,20 @@ theorem constantCoeff_coeff_tateParamHom (f : ℤ⟦X⟧) (b : ℕ) :
   · simp
   · simp [Ne.symm hb, hb]
 
-/-- The constant coefficient of `f(u v)` in both variables is the constant coefficient of `f`. -/
+/-- The constant coefficient of `f(u v)` in both variables is the constant coefficient of {lean}`f`.
+-/
 @[simp]
 theorem constantCoeff_constantCoeff_tateParamHom (f : ℤ⟦X⟧) :
     constantCoeff (constantCoeff (tateParamHom R f)) = ((constantCoeff f : ℤ) : R) := by
   simpa using constantCoeff_coeff_tateParamHom (R := R) f 0
 
-/-- The substitution `q = u v` sends `q` to the product of the inner variable `u` and the outer
-variable `v`. -/
+/-- The substitution `q = u v` sends $`q` to the product of the inner variable $`u` and the outer
+variable $`v`. -/
 @[simp]
 theorem tateParamHom_X : tateParamHom R X = C X * X := by
   rw [tateParamHom, RingHom.comp_apply, map_X, rescale_X]
 
-/-- Exchanging `u` and `v` fixes the substitution `q = u v`. -/
+/-- Exchanging $`u` and $`v` fixes the substitution `q = u v`. -/
 @[simp]
 theorem swap_tateParamHom (g : ℤ⟦X⟧) :
     PowerSeries.swap (tateParamHom R g) = tateParamHom R g := by
@@ -165,7 +174,7 @@ theorem swap_tateParamHom (g : ℤ⟦X⟧) :
     rfl
   · rw [ite_eq_right h, ite_eq_right (Ne.symm h)]
 
-/-- Exchanging `u` and `v` fixes the formal Tate coordinate `x`. -/
+/-- Exchanging $`u` and $`v` fixes the formal Tate coordinate $`x`. -/
 @[simp]
 theorem swap_tateFormalX : PowerSeries.swap (tateFormalX R) = tateFormalX R := by
   refine PowerSeries.ext fun b ↦ PowerSeries.ext fun a ↦ ?_
@@ -176,8 +185,8 @@ theorem swap_tateFormalX : PowerSeries.swap (tateFormalX R) = tateFormalX R := b
     rfl
   · rw [ite_eq_right h, ite_eq_right (Ne.symm h)]
 
-/-- Exchanging `u` and `v` sends the formal Tate coordinate `y` to `-y - x`: it maps the formal
-Tate point to its negative on the curve `y² + x y = x³ + a₄ x + a₆`. -/
+/-- Exchanging $`u` and $`v` sends the formal Tate coordinate $`y` to $`-y - x`: it maps the formal
+Tate point to its negative on the curve $`y^2 + x y = x^3 + a_4 x + a_6`. -/
 @[simp]
 theorem swap_tateFormalY :
     PowerSeries.swap (tateFormalY R) = -tateFormalY R - tateFormalX R := by
@@ -192,13 +201,13 @@ theorem swap_tateFormalY :
   · simp only [h.ne, h, h.ne', not_lt_of_gt h, ite_false, ite_true]
     split_ifs <;> simp [Nat.choose_succ_succ, Nat.choose_one_right, sub_eq_add_neg]
 
-/-! ### Laurent polynomials and Laurent series in `u` -/
+/-! ### Laurent polynomials and Laurent series in $`u` -/
 
-/-- Substitution of `u + u⁻¹` into a polynomial. -/
+/-- Substitution of $`u + u^{-1}` into a polynomial. -/
 private noncomputable abbrev symmHom : Polynomial ℚ →+* LaurentPolynomial ℚ :=
   Polynomial.eval₂RingHom LaurentPolynomial.C (LaurentPolynomial.T 1 + LaurentPolynomial.T (-1))
 
-/-- Substitution of `u + u⁻¹` into a polynomial, as a Laurent series in `u`. -/
+/-- Substitution of $`u + u^{-1}` into a polynomial, as a Laurent series in $`u`. -/
 private noncomputable abbrev psi : Polynomial ℚ →+* LaurentSeries ℚ :=
   LaurentPolynomial.toLaurentSeries.comp symmHom
 
@@ -212,7 +221,7 @@ private theorem psi_X : psi Polynomial.X = HahnSeries.single 1 1 + HahnSeries.si
   rw [RingHom.comp_apply, Polynomial.coe_eval₂RingHom, Polynomial.eval₂_X, map_add,
     LaurentPolynomial.toLaurentSeries_T, LaurentPolynomial.toLaurentSeries_T]
 
-/-- `u - u⁻¹`. -/
+/-- $`u - u^{-1}`. -/
 private noncomputable abbrev sL : LaurentSeries ℚ :=
   HahnSeries.single 1 1 - HahnSeries.single (-1) 1
 
@@ -237,7 +246,7 @@ private theorem single_neg_one_mul_single_one :
     (HahnSeries.single (-1 : ℤ) (1 : ℚ)) * HahnSeries.single 1 1 = 1 := by
   rw [HahnSeries.single_mul_single, neg_add_cancel, mul_one, ← HahnSeries.C_apply, map_one]
 
-/-- `w = u - 2 + u⁻¹`, the image of `X - 2`, is `u⁻¹ (1 - u)²`. -/
+/-- $`w = u - 2 + u^{-1}`, the image of $`X - 2`, is $`u^{-1} (1 - u)^2`. -/
 private theorem psi_X_sub_two :
     psi (Polynomial.X - Polynomial.C 2) =
       HahnSeries.single (-1) 1 * HahnSeries.ofPowerSeries ℤ ℚ ((1 - X) ^ 2) := by
@@ -249,7 +258,7 @@ private theorem sL_sq : sL ^ 2 =
   rw [map_sub, psi_X, psi_C_two]
   linear_combination (-4 : LaurentSeries ℚ) * single_neg_one_mul_single_one
 
-/-- The map `ℚ⟦u⟧⟦v⟧ → ℚ⸨u⸩⟦q⟧` substituting `v = q / u`. -/
+/-- The map `ℚ⟦u⟧⟦v⟧ → ℚ⸨u⸩⟦q⟧` substituting $`v = q / u`. -/
 private noncomputable abbrev toLaurent : ℚ⟦X⟧⟦X⟧ →+* (LaurentSeries ℚ)⟦X⟧ :=
   (rescale (HahnSeries.single (-1 : ℤ) (1 : ℚ))).comp (map (HahnSeries.ofPowerSeries ℤ ℚ))
 
@@ -259,29 +268,30 @@ private theorem coeff_toLaurent (G : ℚ⟦X⟧⟦X⟧) (N : ℕ) :
   rw [RingHom.comp_apply, coeff_rescale, coeff_map, HahnSeries.single_pow]
   simp
 
-/-! ### The coordinates in the variable `X = u + u⁻¹` -/
+/-! ### The coordinates in the variable $`X = u + u^{-1}` -/
 
-/-- `w = X - 2`, which becomes `u - 2 + u⁻¹ = u⁻¹ (1 - u)²`. -/
+/-- $`w = X - 2`, which becomes $`u - 2 + u^{-1} = u^{-1} (1 - u)^2`. -/
 private noncomputable abbrev wP : Polynomial ℚ := Polynomial.X - Polynomial.C 2
 
-/-- The regular part of the `x`-coordinate: its `qᴺ` coefficient is `∑_{d ∣ N} d (C_d - 2)`, which
-becomes `∑_{d ∣ N} d (uᵈ + u⁻ᵈ - 2)`. -/
+/-- The regular part of the $`x`-coordinate: its `qᴺ` coefficient is $`\sum_{d \mid N} d (C_d - 2)`,
+which becomes $`\sum_{d \mid N} d (u^d + u^{-d} - 2)`. -/
 private noncomputable def tP : (Polynomial ℚ)⟦X⟧ :=
   mk fun N ↦ ∑ d ∈ N.divisors, (d : Polynomial ℚ) * (Polynomial.Chebyshev.C ℚ d - Polynomial.C 2)
 
-/-- The regular part of `(2y + x) / (u - u⁻¹)`: its `qᴺ` coefficient is `∑_{d ∣ N} d² S_{d-1}`. -/
+/-- The regular part of $`(2y + x) / (u - u^{-1})`: its `qᴺ` coefficient is
+$`\sum_{d \mid N} d^2 S_{d-1}`. -/
 private noncomputable def tQ : (Polynomial ℚ)⟦X⟧ :=
   mk fun N ↦ ∑ d ∈ N.divisors, (d : Polynomial ℚ) ^ 2 * Polynomial.Chebyshev.S ℚ ((d : ℤ) - 1)
 
-/-- `s₃(q)`, with constant polynomial coefficients. -/
+/-- $`s_3(q)`, with constant polynomial coefficients. -/
 private noncomputable def sig₃ : (Polynomial ℚ)⟦X⟧ := mk fun N ↦ Polynomial.C (σ 3 N : ℚ)
 
-/-- `(s₅(q) - s₃(q)) / 12`, with constant polynomial coefficients. -/
+/-- $`(s_5(q) - s_3(q)) / 12`, with constant polynomial coefficients. -/
 private noncomputable def sig₅ : (Polynomial ℚ)⟦X⟧ :=
   mk fun N ↦ Polynomial.C (((σ 5 N : ℚ) - σ 3 N) / 12)
 
-/-- The expansion of the regular part of `x` at `w = 0`:
-`P = s₃ w + (s₅ - s₃) / 12 · w² + O(w³)`. -/
+/-- The expansion of the regular part of $`x` at $`w = 0`:
+$`P = s_3 w + (s_5 - s_3) / 12 \cdot w^2 + O(w^3)`. -/
 private theorem exists_tP_eq : ∃ P₃ : (Polynomial ℚ)⟦X⟧,
     tP = C wP * sig₃ + C wP ^ 2 * sig₅ + C wP ^ 3 * P₃ := by
   choose r hr using fun d : ℕ ↦ Polynomial.Chebyshev.exists_C_sub_two_eq (R := ℚ) d
@@ -303,7 +313,7 @@ private theorem exists_tP_eq : ∃ P₃ : (Polynomial ℚ)⟦X⟧,
     ring_nf
   linear_combination wP * e₁ + wP ^ 2 * e₂
 
-/-- The expansion of `Q` at `w = 0`: `Q = s₃ + 2 (s₅ - s₃)/12 · w + O(w²)`. -/
+/-- The expansion of $`Q` at $`w = 0`: $`Q = s_3 + 2 (s_5 - s_3)/12 \cdot w + O(w^2)`. -/
 private theorem exists_tQ_eq : ∃ Q₂ : (Polynomial ℚ)⟦X⟧,
     tQ = sig₃ + 2 * C wP * sig₅ + C wP ^ 2 * Q₂ := by
   choose r hr using fun d : ℕ ↦ Polynomial.Chebyshev.exists_S_eq (R := ℚ) ((d : ℤ) - 1)
@@ -325,9 +335,9 @@ private theorem exists_tQ_eq : ∃ Q₂ : (Polynomial ℚ)⟦X⟧,
     ring_nf
   linear_combination e₁ + wP * e₂
 
-/-! ### The coordinates as power series in `u` -/
+/-! ### The coordinates as power series in $`u` -/
 
-/-- `∑_{a ≥ 1} a uᵃ = u / (1 - u)²`. -/
+/-- $`\sum_{a \ge 1} a u^a = u / (1 - u)^2`. -/
 private theorem mk_id_mul_one_sub_X_sq : (mk fun a : ℕ ↦ (a : R)) * (1 - X) ^ 2 = X := by
   -- `∑_{a ≥ 1} a uᵃ = u (1 + u + u² + ⋯)²`
   have h : (mk fun a : ℕ ↦ (a : R)) = X * mk 1 ^ 2 := by
@@ -338,7 +348,7 @@ private theorem mk_id_mul_one_sub_X_sq : (mk fun a : ℕ ↦ (a : R)) * (1 - X) 
     · simp [coeff_succ_X_mul, add_comm]
   rw [h, mul_assoc, ← mul_pow, mk_one_mul_one_sub_eq_one, one_pow, mul_one]
 
-/-- `∑_{a ≥ 2} a (a - 1) / 2 · uᵃ = u² / (1 - u)³`. -/
+/-- $`\sum_{a \ge 2} a (a - 1) / 2 \cdot u^a = u^2 / (1 - u)^3`. -/
 private theorem mk_choose_two_mul_one_sub_X_pow_three :
     (mk fun a : ℕ ↦ (a.choose 2 : R)) * (1 - X) ^ 3 = X ^ 2 := by
   -- `∑_{a ≥ 2} a (a - 1) / 2 · uᵃ = u² (1 + u + u² + ⋯)³`
@@ -361,8 +371,8 @@ private theorem mk_sq_mul_one_sub_X_pow_four :
     coeff_mul_X_pow', coeff_mk, coeff_X, coeff_X_pow]
   rcases n with _ | _ | _ | _ | n <;> simp <;> ring
 
-/-- The coefficients of `2y + x`: the coefficient of `uᵃ vᵇ` is `0` when `a = b`, and otherwise
-`± d²` for `d = |a - b|` when `d ∣ a`, with the sign of `a - b`. -/
+/-- The coefficients of $`2y + x`: the coefficient of $`u^a v^b` is $`0` when $`a = b`, and
+otherwise $`\pm d^2` for $`d = |a - b|` when $`d \mid a`, with the sign of $`a - b`. -/
 private theorem coeff_coeff_two_mul_tateFormalY_add (a b : ℕ) :
     coeff a (coeff b (2 * tateFormalY ℚ + tateFormalX ℚ)) =
       if a = b then 0 else if a.dist b ∣ min a b then
@@ -371,9 +381,9 @@ private theorem coeff_coeff_two_mul_tateFormalY_add (a b : ℕ) :
     coeff_coeff_tateFormalY]
   split_ifs <;> simp [Nat.cast_choose_two] <;> ring
 
-/-- The coefficient of `vᴺ` in `x` for `N ≠ 0`, as the polynomial
-`∑_{d ∣ N} d (uᴺ⁺ᵈ + uᴺ⁻ᵈ - 2uᴺ)` in `u`. With `v = q / u` this is the coefficient
-`∑_{d ∣ N} d (uᵈ + u⁻ᵈ - 2)` of `qᴺ`. -/
+/-- The coefficient of `vᴺ` in $`x` for $`N \ne 0`, as the polynomial
+`∑_{d ∣ N} d (uᴺ⁺ᵈ + uᴺ⁻ᵈ - 2uᴺ)` in $`u`. With $`v = q / u` this is the coefficient
+$`\sum_{d \mid N} d (u^d + u^{-d} - 2)` of `qᴺ`. -/
 theorem coeff_tateFormalX_of_ne_zero {N : ℕ} (hN : N ≠ 0) :
     coeff N (tateFormalX R) =
       ∑ d ∈ N.divisors, (d : R⟦X⟧) * (X ^ (N + d) + X ^ (N - d) - 2 * X ^ N) := by
@@ -391,8 +401,8 @@ theorem coeff_tateFormalX_of_ne_zero {N : ℕ} (hN : N ≠ 0) :
     simp only [h.ne', h, not_lt_of_gt h, false_and, true_and, ite_false,
       Finset.sum_const_zero, add_zero, sub_zero]
 
-/-- The coefficient of `vᴺ` in `2y + x` for `N ≠ 0`, as the power series
-`∑_{d ∣ N} d² (uᴺ⁺ᵈ - uᴺ⁻ᵈ)` in `u`. -/
+/-- The coefficient of `vᴺ` in $`2y + x` for $`N \ne 0`, as the power series
+`∑_{d ∣ N} d² (uᴺ⁺ᵈ - uᴺ⁻ᵈ)` in $`u`. -/
 private theorem coeff_two_mul_tateFormalY_add_of_ne_zero {N : ℕ} (hN : N ≠ 0) :
     coeff N (2 * tateFormalY ℚ + tateFormalX ℚ) =
       ∑ d ∈ N.divisors, (d : ℚ⟦X⟧) ^ 2 * (X ^ (N + d) - X ^ (N - d)) := by
@@ -409,9 +419,10 @@ private theorem coeff_two_mul_tateFormalY_add_of_ne_zero {N : ℕ} (hN : N ≠ 0
   · rw [Nat.dist_eq_sub_of_le_right h.le, min_eq_right h.le]
     simp only [h.ne', h, not_lt_of_gt h, false_and, true_and, ite_false, sub_zero, ite_true]
 
-/-- The coefficient of `vᴺ` in `y` for `N ≠ 0`, as the polynomial
-`∑_{d ∣ N} (d (d - 1) / 2 · uᴺ⁺ᵈ - d (d + 1) / 2 · uᴺ⁻ᵈ + d uᴺ)` in `u`. With `v = q / u` this
-is the coefficient `∑_{d ∣ N} (d (d - 1) / 2 · uᵈ - d (d + 1) / 2 · u⁻ᵈ + d)` of `qᴺ`. -/
+/-- The coefficient of `vᴺ` in $`y` for $`N \ne 0`, as the polynomial
+`∑_{d ∣ N} (d (d - 1) / 2 · uᴺ⁺ᵈ - d (d + 1) / 2 · uᴺ⁻ᵈ + d uᴺ)` in $`u`. With $`v = q / u` this is
+the coefficient $`\sum_{d \mid N} (d (d - 1) / 2 \cdot u^d - d (d + 1) / 2 \cdot u^{-d} + d)` of
+`qᴺ`. -/
 theorem coeff_tateFormalY_of_ne_zero {N : ℕ} (hN : N ≠ 0) :
     coeff N (tateFormalY R) = ∑ d ∈ N.divisors,
       ((d.choose 2 : R⟦X⟧) * X ^ (N + d) - ((d + 1).choose 2 : R⟦X⟧) * X ^ (N - d) +
@@ -431,7 +442,7 @@ theorem coeff_tateFormalY_of_ne_zero {N : ℕ} (hN : N ≠ 0) :
     simp only [h.ne', h, not_lt_of_gt h, false_and, true_and, ite_false, ite_true,
       Finset.sum_const_zero, sub_zero, add_zero]
 
-/-- The constant coefficient in `v` of `x` is `∑_{a ≥ 1} a uᵃ = u / (1 - u)²`. -/
+/-- The constant coefficient in $`v` of $`x` is $`\sum_{a \ge 1} a u^a = u / (1 - u)^2`. -/
 theorem constantCoeff_tateFormalX : constantCoeff (tateFormalX R) = mk fun a ↦ (a : R) := by
   refine PowerSeries.ext fun a ↦ ?_
   rw [← coeff_zero_eq_constantCoeff_apply, coeff_coeff_tateFormalX, coeff_mk]
@@ -439,7 +450,8 @@ theorem constantCoeff_tateFormalX : constantCoeff (tateFormalX R) = mk fun a ↦
   · simp
   · simp [ha, Nat.dist_zero_right]
 
-/-- The constant coefficient in `v` of `y` is `∑_{a ≥ 2} a (a - 1) / 2 · uᵃ = u² / (1 - u)³`. -/
+/-- The constant coefficient in $`v` of $`y` is
+$`\sum_{a \ge 2} a (a - 1) / 2 \cdot u^a = u^2 / (1 - u)^3`. -/
 theorem constantCoeff_tateFormalY :
     constantCoeff (tateFormalY R) = mk fun a ↦ (a.choose 2 : R) := by
   refine PowerSeries.ext fun a ↦ ?_
@@ -448,19 +460,19 @@ theorem constantCoeff_tateFormalY :
   · simp
   · simp [ha, Nat.dist_zero_right, Nat.pos_of_ne_zero ha]
 
-/-- The coefficient of `uᵃ` in the constant coefficient in `v` of `x` is `a`. -/
+/-- The coefficient of $`u^a` in the constant coefficient in $`v` of $`x` is {lean}`a`. -/
 @[simp]
 theorem coeff_constantCoeff_tateFormalX (a : ℕ) :
     coeff a (constantCoeff (tateFormalX R)) = (a : R) := by
   rw [constantCoeff_tateFormalX, coeff_mk]
 
-/-- The coefficient of `uᵃ` in the constant coefficient in `v` of `y` is `a (a - 1) / 2`. -/
+/-- The coefficient of $`u^a` in the constant coefficient in $`v` of $`y` is $`a(a - 1) / 2`. -/
 @[simp]
 theorem coeff_constantCoeff_tateFormalY (a : ℕ) :
     coeff a (constantCoeff (tateFormalY R)) = (a.choose 2 : R) := by
   rw [constantCoeff_tateFormalY, coeff_mk]
 
-/-- The constant coefficient in `u` of the coefficient of `vᵇ` in `x` is `b`. -/
+/-- The constant coefficient in $`u` of the coefficient of $`v^b` in $`x` is {lean}`b`. -/
 @[simp]
 theorem constantCoeff_coeff_tateFormalX (b : ℕ) :
     constantCoeff (coeff b (tateFormalX R)) = (b : R) := by
@@ -469,7 +481,7 @@ theorem constantCoeff_coeff_tateFormalX (b : ℕ) :
   · simp
   · simp [Ne.symm hb, Nat.dist_zero_left]
 
-/-- The constant coefficient in `u` of the coefficient of `vᵇ` in `y` is `-(b + 1) b / 2`. -/
+/-- The constant coefficient in $`u` of the coefficient of $`v^b` in $`y` is `-(b + 1) b / 2`. -/
 @[simp]
 theorem constantCoeff_coeff_tateFormalY (b : ℕ) :
     constantCoeff (coeff b (tateFormalY R)) = -((b + 1).choose 2 : R) := by
@@ -478,25 +490,25 @@ theorem constantCoeff_coeff_tateFormalY (b : ℕ) :
   · simp
   · simp [Ne.symm hb, Nat.dist_zero_left]
 
-/-- The constant coefficient in `u` and `v` of `x` is `0`. -/
+/-- The constant coefficient in $`u` and $`v` of $`x` is $`0`. -/
 @[simp]
 theorem constantCoeff_constantCoeff_tateFormalX :
     constantCoeff (constantCoeff (tateFormalX R)) = 0 := by
   simpa using constantCoeff_coeff_tateFormalX (R := R) 0
 
-/-- The constant coefficient in `u` and `v` of `y` is `0`. -/
+/-- The constant coefficient in $`u` and $`v` of $`y` is $`0`. -/
 @[simp]
 theorem constantCoeff_constantCoeff_tateFormalY :
     constantCoeff (constantCoeff (tateFormalY R)) = 0 := by
   simpa using constantCoeff_coeff_tateFormalY (R := R) 0
 
-/-- `(1 - u)²` times the constant coefficient in `v` of `x` is `u`. -/
+/-- $`(1 - u)^2` times the constant coefficient in $`v` of $`x` is $`u`. -/
 @[simp]
 theorem constantCoeff_tateFormalX_mul_one_sub_X_sq :
     constantCoeff (tateFormalX R) * (1 - X) ^ 2 = X := by
   rw [constantCoeff_tateFormalX, mk_id_mul_one_sub_X_sq]
 
-/-- `(1 - u)³` times the constant coefficient in `v` of `y` is `u²`. -/
+/-- $`(1 - u)^3` times the constant coefficient in $`v` of $`y` is $`u^2`. -/
 @[simp]
 theorem constantCoeff_tateFormalY_mul_one_sub_X_pow_three :
     constantCoeff (tateFormalY R) * (1 - X) ^ 3 = X ^ 2 := by
@@ -526,7 +538,7 @@ private theorem single_neg_mul_single_self (N : ℕ) :
     HahnSeries.single (-(N : ℤ)) (1 : ℚ) * HahnSeries.single (N : ℤ) 1 = 1 := by
   rw [HahnSeries.single_mul_single, mul_one, neg_add_cancel, ← HahnSeries.C_apply, map_one]
 
-/-- `[qᴺ] x = ∑_{d ∣ N} d (uᵈ + u⁻ᵈ - 2)` for `N ≠ 0`. -/
+/-- `[qᴺ] x = ∑_{d ∣ N} d (uᵈ + u⁻ᵈ - 2)` for $`N \ne 0`. -/
 private theorem single_mul_coeff_tateFormalX {N : ℕ} (hN : N ≠ 0) :
     HahnSeries.single (-(N : ℤ)) 1 * HahnSeries.ofPowerSeries ℤ ℚ (coeff N (tateFormalX ℚ)) =
       psi (coeff N tP) := by
@@ -538,7 +550,7 @@ private theorem single_mul_coeff_tateFormalX {N : ℕ} (hN : N ≠ 0) :
   linear_combination (d : LaurentSeries ℚ) * (single_neg_mul_single_add N d +
     single_neg_mul_single N d hdN - 2 * single_neg_mul_single_self N)
 
-/-- `[qᴺ] (2y + x) = ∑_{d ∣ N} d² (uᵈ - u⁻ᵈ)` for `N ≠ 0`. -/
+/-- `[qᴺ] (2y + x) = ∑_{d ∣ N} d² (uᵈ - u⁻ᵈ)` for $`N \ne 0`. -/
 private theorem single_mul_coeff_two_mul_tateFormalY_add {N : ℕ} (hN : N ≠ 0) :
     HahnSeries.single (-(N : ℤ)) 1 *
         HahnSeries.ofPowerSeries ℤ ℚ (coeff N (2 * tateFormalY ℚ + tateFormalX ℚ)) =
@@ -576,7 +588,7 @@ private theorem ofPowerSeries_mk_sq_mul_psi_sq :
 private theorem psi_wP_ne_zero : psi wP ≠ 0 := fun h ↦ by
   simpa [h] using ofPowerSeries_mk_id_mul_psi
 
-/-- Multiplied by `w`, the `x`-coordinate becomes `1 + w P`. -/
+/-- Multiplied by $`w`, the $`x`-coordinate becomes `1 + w P`. -/
 private theorem toLaurent_tateFormalX_mul :
     toLaurent (tateFormalX ℚ) * C (psi wP) = map psi (1 + C wP * tP) := by
   refine PowerSeries.ext fun N ↦ ?_
@@ -588,7 +600,7 @@ private theorem toLaurent_tateFormalX_mul :
       one_mul, ofPowerSeries_mk_id_mul_psi]
   · rw [single_mul_coeff_tateFormalX hN, ite_eq_right hN, zero_add, map_mul, mul_comm]
 
-/-- Multiplied by `w²`, the `y`-coordinate `2y + x` becomes `(u - u⁻¹) (-1 + w² Q)`. -/
+/-- Multiplied by $`w^2`, the $`y`-coordinate $`2y + x` becomes $`(u - u^{-1}) (-1 + w^2 Q)`. -/
 private theorem toLaurent_two_mul_tateFormalY_add_mul :
     toLaurent (2 * tateFormalY ℚ + tateFormalX ℚ) * C (psi wP ^ 2) =
       C sL * map psi (-1 + C wP ^ 2 * tQ) := by
@@ -604,12 +616,12 @@ private theorem toLaurent_two_mul_tateFormalY_add_mul :
       map_pow]
     ring
 
-/-! ### The identity at `u = 1` -/
+/-! ### The identity at $`u = 1` -/
 
 /-- The polar part of the Weierstrass equation, as an identity in any commutative ring: if
-`x w = P`, `y w² = S Q` and `S² = w² + 4w`, and `P` and `Q` have the expansions that make the
-displayed combination divisible by `w⁴`, then `w⁴ (y² - x² - 4x³ + 20 p x + 4 (p + 7 r))` is
-divisible by `w⁵`. -/
+`x w = P`, $`y w^2 = S Q` and $`S^2 = w^2 + 4w`, and {lean}`P` and {lean}`Q` have the expansions
+that make the displayed combination divisible by $`w^4`, then
+$`w^4 (y^2 - x^2 - 4x^3 + 20 p x + 4 (p + 7 r))` is divisible by $`w^5`. -/
 private theorem pow_four_mul_eq {A : Type*} [CommRing A] {W x y S P Q p r h : A}
     (hx : x * W = P) (hy : y * W ^ 2 = S * Q) (hS : S ^ 2 = W ^ 2 + 4 * W)
     (hH : (W + 4) * Q ^ 2 - W * P ^ 2 - 4 * P ^ 3 + 20 * p * W ^ 2 * P +
@@ -618,7 +630,7 @@ private theorem pow_four_mul_eq {A : Type*} [CommRing A] {W x y S P Q p r h : A}
   linear_combination (y * W ^ 2 + S * Q) * hy - W ^ 2 * (x * W + P) * hx -
     4 * W * ((x * W) ^ 2 + x * W * P + P ^ 2) * hx + 20 * p * W ^ 3 * hx + Q ^ 2 * hS + W * hH
 
-/-- The expansions of `P` and `Q` at `w = 0` make the polar combination divisible by `w⁴`. -/
+/-- The expansions of $`P` and $`Q` at $`w = 0` make the polar combination divisible by $`w^4`. -/
 private theorem exists_polar_eq : ∃ h : (Polynomial ℚ)⟦X⟧,
     (C wP + 4) * (-1 + C wP ^ 2 * tQ) ^ 2 - C wP * (1 + C wP * tP) ^ 2 -
         4 * (1 + C wP * tP) ^ 3 + 20 * sig₃ * C wP ^ 2 * (1 + C wP * tP) +
@@ -639,7 +651,7 @@ private theorem exists_polar_eq : ∃ h : (Polynomial ℚ)⟦X⟧,
 /-! ### A formal Liouville theorem -/
 
 /-- A symmetric Laurent polynomial `symmHom (w g)` that is constant is zero, since evaluation at
-`u = 1` kills the multiple of `w = u - 2 + u⁻¹`. -/
+$`u = 1` kills the multiple of $`w = u - 2 + u^{-1}`. -/
 private theorem symmHom_wP_mul_eq_zero {g : Polynomial ℚ} {a : ℚ}
     (h : symmHom (wP * g) = LaurentPolynomial.C a) : symmHom (wP * g) = 0 := by
   set ev := LaurentPolynomial.eval₂ (RingHom.id ℚ) (1 : ℚˣ)
@@ -651,19 +663,19 @@ private theorem symmHom_wP_mul_eq_zero {g : Polynomial ℚ} {a : ℚ}
   rw [h, LaurentPolynomial.eval₂_C, RingHom.id_apply] at h0
   rw [h, h0, _root_.map_zero]
 
-/-- **A formal Liouville theorem.** Let `G ∈ ℚ⟦u⟧⟦v⟧` be symmetric in `u` and `v`. Suppose that
-after substituting `v = q / u` each coefficient of `qᴺ` is `F(u + u⁻¹)` for a polynomial `F`
-vanishing at `2`. Then `G = 0`.
+/-- *A formal Liouville theorem.* Let `G ∈ ℚ⟦u⟧⟦v⟧` be symmetric in $`u` and $`v`. Suppose that
+after substituting $`v = q / u` each coefficient of `qᴺ` is $`F(u + u^{-1})` for a polynomial $`F`
+vanishing at $`2`. Then $`G = 0`.
 
-A symmetric Laurent polynomial `L_N` in `u` that is the `qᴺ` coefficient has no exponent of
-absolute value larger than `N`, and the symmetry in `u` and `v` moves the coefficient of `uᵐ` in
-`L_N` to that of `uᵐ` in `L_{N-m}`. By induction only the constant terms survive, and these
-vanish because `F(2) = 0`.
+A symmetric Laurent polynomial $`L_N` in $`u` that is the `qᴺ` coefficient has no exponent of
+absolute value larger than $`N`, and the symmetry in $`u` and $`v` moves the coefficient of $`u^m`
+in $`L_N` to that of $`u^m` in $`L_{N-m}`. By induction only the constant terms survive, and these
+vanish because $`F(2) = 0`.
 
 This is a formal counterpart of the non-archimedean Liouville theorem in Tate, *A review of
-non-Archimedean elliptic functions*: over a complete non-archimedean field `K` and for `q ∈ Kˣ`
-with `|q| < 1`, a holomorphic function on `Kˣ`, that is, a Laurent series converging on all of
-`Kˣ`, which is invariant under `u ↦ q u` is constant. -/
+non-Archimedean elliptic functions*: over a complete non-archimedean field $`K` and for $`q \in K^x`
+with $`|q| < 1`, a holomorphic function on $`K^x`, that is, a Laurent series converging on all of
+$`K^x`, which is invariant under $`u \mapsto q u` is constant. -/
 private theorem eq_zero_of_swap_eq_self {G : ℚ⟦X⟧⟦X⟧} (hT : PowerSeries.swap G = G)
     {f : (Polynomial ℚ)⟦X⟧} (hj : toLaurent G = map psi (C wP * f)) : G = 0 := by
   set L : ℕ → LaurentPolynomial ℚ := fun N ↦ symmHom (coeff N (C wP * f)) with hLdef
@@ -721,8 +733,8 @@ private theorem toLaurent_tateParamHom_a₆ :
   congr 1
   linear_combination h / 12
 
-/-- **The formal Tate point is on the Tate curve, over `ℚ`**, in the form `(2y + x)² = x² + 4x³ +
-4a₄x + 4a₆`. -/
+/-- *The formal Tate point is on the Tate curve, over $`\mathbb{Q}`*, in the form
+`(2y + x)² = x² + 4x³ + 4a₄x + 4a₆`. -/
 private theorem two_mul_tateFormalY_add_sq_sub_eq_zero :
     (2 * tateFormalY ℚ + tateFormalX ℚ) ^ 2 - tateFormalX ℚ ^ 2 - 4 * tateFormalX ℚ ^ 3 -
       4 * tateParamHom ℚ tateCurve.a₄ * tateFormalX ℚ - 4 * tateParamHom ℚ tateCurve.a₆ = 0 := by
@@ -767,14 +779,14 @@ private theorem equation_rat :
 
 variable {S : Type*} [CommRing S]
 
-/-- The formal Tate coordinate `x` is compatible with change of coefficients. -/
+/-- The formal Tate coordinate $`x` is compatible with change of coefficients. -/
 @[simp]
 theorem map_map_tateFormalX (f : R →+* S) : map (map f) (tateFormalX R) = tateFormalX S := by
   refine PowerSeries.ext fun b ↦ PowerSeries.ext fun a ↦ ?_
   simp only [coeff_map, coeff_coeff_tateFormalX]
   split_ifs <;> simp [map_ofNat]
 
-/-- The formal Tate coordinate `y` is compatible with change of coefficients. -/
+/-- The formal Tate coordinate $`y` is compatible with change of coefficients. -/
 @[simp]
 theorem map_map_tateFormalY (f : R →+* S) : map (map f) (tateFormalY R) = tateFormalY S := by
   refine PowerSeries.ext fun b ↦ PowerSeries.ext fun a ↦ ?_
@@ -796,8 +808,8 @@ theorem map_map_tateParamHom (f : R →+* S) (g : ℤ⟦X⟧) :
   DFunLike.congr_fun (map_map_comp_tateParamHom f) g
 
 variable (R) in
-/-- **The formal Tate point lies on the Tate curve**: over `R⟦u⟧⟦v⟧` with `q = u v`, the formal
-Tate coordinates satisfy `y² + x y = x³ + a₄(q) x + a₆(q)` (Silverman, *Advanced Topics*, §V.1). -/
+/-- *The formal Tate point lies on the Tate curve*: over `R⟦u⟧⟦v⟧` with `q = u v`, the formal Tate
+coordinates satisfy $`y^2 + x y = x^3 + a_4(q) x + a_6(q)` (Silverman, _Advanced Topics_, §V.1). -/
 theorem equation_tateFormalX_tateFormalY :
     (tateCurve.map (tateParamHom R)).toAffine.Equation (tateFormalX R) (tateFormalY R) := by
   -- The identity holds over `ℚ`; it descends to `ℤ` by injectivity of `ℤ → ℚ`, then maps to `R`.
@@ -817,13 +829,13 @@ theorem equation_tateFormalX_tateFormalY :
   rwa [WeierstrassCurve.map_map, map_map_comp_tateParamHom, map_map_tateFormalX,
     map_map_tateFormalY] at h
 
-/-! ### Polynomial coefficients in `u`
+/-! ### Polynomial coefficients in $`u`
 
-Multiplied by `(1 - u)²` and `(1 - u)³`, the formal Tate coordinates `x` and `y` become power
-series in `v` whose coefficients are polynomials in `u`, and the equation of the formal Tate point
-multiplied by `(1 - u)⁶` becomes an identity in `ℤ[u]⟦v⟧`. In this form the coordinates can be
-evaluated where the power series in `u` diverge: on the unit circle `|u| = 1` over a
-non-archimedean field, or at the formal parameter `u = 1 + T` of the identity component. -/
+Multiplied by $`(1 - u)^2` and $`(1 - u)^3`, the formal Tate coordinates $`x` and $`y` become power
+series in $`v` whose coefficients are polynomials in $`u`, and the equation of the formal Tate point
+multiplied by $`(1 - u)^6` becomes an identity in `ℤ[u]⟦v⟧`. In this form the coordinates can be
+evaluated where the power series in $`u` diverge: on the unit circle $`|u| = 1` over a
+non-archimedean field, or at the formal parameter $`u = 1 + T` of the identity component. -/
 
 /-- The inclusion `ℤ[u]⟦v⟧ → ℤ⟦u⟧⟦v⟧`. -/
 private noncomputable abbrev toSeries : (Polynomial ℤ)⟦X⟧ →+* ℤ⟦X⟧⟦X⟧ :=
@@ -832,34 +844,34 @@ private noncomputable abbrev toSeries : (Polynomial ℤ)⟦X⟧ →+* ℤ⟦X⟧
 private theorem toSeries_injective : Function.Injective toSeries :=
   map_injective _ fun _ _ h ↦ Polynomial.coe_injective ℤ h
 
-/-- `(1 - u)² x` as a power series in `v` with polynomial coefficients in `u`: the coefficient of
-`v⁰` is `u`, and for `N ≥ 1` the coefficient of `vᴺ` is
+/-- $`(1 - u)^2 x` as a power series in $`v` with polynomial coefficients in $`u`: the coefficient
+of $`v^0` is $`u`, and for $`N \ge 1` the coefficient of `vᴺ` is
 `(1 - u)² ∑_{d ∣ N} d (uᴺ⁺ᵈ + uᴺ⁻ᵈ - 2uᴺ)`. -/
 noncomputable def tateClearedX : (Polynomial ℤ)⟦X⟧ :=
   C Polynomial.X + C ((1 - Polynomial.X) ^ 2) * mk fun N ↦ ∑ d ∈ N.divisors,
     (d : Polynomial ℤ) * (Polynomial.X ^ (N + d) + Polynomial.X ^ (N - d) - 2 * Polynomial.X ^ N)
 
-/-- The defining formula for `tateClearedX`. -/
+/-- The defining formula for {name}`tateClearedX`. -/
 theorem tateClearedX_def : tateClearedX =
     C Polynomial.X + C ((1 - Polynomial.X) ^ 2) * mk fun N ↦ ∑ d ∈ N.divisors,
       (d : Polynomial ℤ) *
         (Polynomial.X ^ (N + d) + Polynomial.X ^ (N - d) - 2 * Polynomial.X ^ N) :=
   (rfl)
 
-/-- The constant coefficient in `v` of `tateClearedX` is `u`. -/
+/-- The constant coefficient in $`v` of {name}`tateClearedX` is $`u`. -/
 @[simp]
 theorem constantCoeff_tateClearedX : constantCoeff tateClearedX = Polynomial.X := by
   simp [tateClearedX_def]
 
-/-- The coefficient of `vᴺ` in `tateClearedX` for `N ≠ 0`. -/
+/-- The coefficient of `vᴺ` in {name}`tateClearedX` for $`N \ne 0`. -/
 @[simp]
 theorem coeff_tateClearedX_of_ne_zero {N : ℕ} (hN : N ≠ 0) :
     coeff N tateClearedX = (1 - Polynomial.X) ^ 2 * ∑ d ∈ N.divisors, (d : Polynomial ℤ) *
       (Polynomial.X ^ (N + d) + Polynomial.X ^ (N - d) - 2 * Polynomial.X ^ N) := by
   rw [tateClearedX_def, map_add, coeff_C, coeff_C_mul, coeff_mk, ite_eq_right hN, zero_add]
 
-/-- `(1 - u)³ y` as a power series in `v` with polynomial coefficients in `u`: the coefficient of
-`v⁰` is `u²`, and for `N ≥ 1` the coefficient of `vᴺ` is
+/-- $`(1 - u)^3 y` as a power series in $`v` with polynomial coefficients in $`u`: the coefficient
+of $`v^0` is $`u^2`, and for $`N \ge 1` the coefficient of `vᴺ` is
 `(1 - u)³ ∑_{d ∣ N} (d (d - 1) / 2 · uᴺ⁺ᵈ - d (d + 1) / 2 · uᴺ⁻ᵈ + d uᴺ)`. -/
 noncomputable def tateClearedY : (Polynomial ℤ)⟦X⟧ :=
   C (Polynomial.X ^ 2) + C ((1 - Polynomial.X) ^ 3) * mk fun N ↦ ∑ d ∈ N.divisors,
@@ -867,7 +879,7 @@ noncomputable def tateClearedY : (Polynomial ℤ)⟦X⟧ :=
       ((d + 1).choose 2 : Polynomial ℤ) * Polynomial.X ^ (N - d) +
         (d : Polynomial ℤ) * Polynomial.X ^ N)
 
-/-- The defining formula for `tateClearedY`. -/
+/-- The defining formula for {name}`tateClearedY`. -/
 theorem tateClearedY_def : tateClearedY =
     C (Polynomial.X ^ 2) + C ((1 - Polynomial.X) ^ 3) * mk fun N ↦ ∑ d ∈ N.divisors,
       ((d.choose 2 : Polynomial ℤ) * Polynomial.X ^ (N + d) -
@@ -875,12 +887,12 @@ theorem tateClearedY_def : tateClearedY =
           (d : Polynomial ℤ) * Polynomial.X ^ N) :=
   (rfl)
 
-/-- The constant coefficient in `v` of `tateClearedY` is `u²`. -/
+/-- The constant coefficient in $`v` of {name}`tateClearedY` is $`u^2`. -/
 @[simp]
 theorem constantCoeff_tateClearedY : constantCoeff tateClearedY = Polynomial.X ^ 2 := by
   simp [tateClearedY_def]
 
-/-- The coefficient of `vᴺ` in `tateClearedY` for `N ≠ 0`. -/
+/-- The coefficient of `vᴺ` in {name}`tateClearedY` for $`N \ne 0`. -/
 @[simp]
 theorem coeff_tateClearedY_of_ne_zero {N : ℕ} (hN : N ≠ 0) :
     coeff N tateClearedY = (1 - Polynomial.X) ^ 3 * ∑ d ∈ N.divisors,
@@ -893,20 +905,21 @@ theorem coeff_tateClearedY_of_ne_zero {N : ℕ} (hN : N ≠ 0) :
 noncomputable def tateClearedParamHom : ℤ⟦X⟧ →+* (Polynomial ℤ)⟦X⟧ :=
   (rescale (Polynomial.X : Polynomial ℤ)).comp (map Polynomial.C)
 
-/-- The coefficient of `vᴺ` in `f(u v)` is `uᴺ` times the coefficient of `qᴺ` in `f`. -/
+/-- The coefficient of `vᴺ` in `f(u v)` is `uᴺ` times the coefficient of `qᴺ` in {lean}`f`. -/
 @[simp]
 theorem coeff_tateClearedParamHom (f : ℤ⟦X⟧) (N : ℕ) :
     coeff N (tateClearedParamHom f) = Polynomial.X ^ N * Polynomial.C (coeff N f) := by
   rw [tateClearedParamHom, RingHom.comp_apply, coeff_rescale, coeff_map]
 
-/-- The constant coefficient in `v` of `f(u v)` is the constant coefficient of `f`. -/
+/-- The constant coefficient in $`v` of `f(u v)` is the constant coefficient of {lean}`f`. -/
 @[simp]
 theorem constantCoeff_tateClearedParamHom (f : ℤ⟦X⟧) :
     constantCoeff (tateClearedParamHom f) = ((constantCoeff f : ℤ) : Polynomial ℤ) := by
   rw [← coeff_zero_eq_constantCoeff_apply, coeff_tateClearedParamHom, pow_zero, one_mul,
     coeff_zero_eq_constantCoeff_apply, eq_intCast]
 
-/-- Viewed in `ℤ⟦u⟧⟦v⟧`, `tateClearedX` is `(1 - u)²` times the formal Tate coordinate `x`. -/
+/-- Viewed in `ℤ⟦u⟧⟦v⟧`, {name}`tateClearedX` is $`(1 - u)^2` times the formal Tate coordinate $`x`.
+-/
 theorem map_coeToPowerSeries_ringHom_tateClearedX :
     map Polynomial.coeToPowerSeries.ringHom tateClearedX = C ((1 - X) ^ 2) * tateFormalX ℤ := by
   refine PowerSeries.ext fun N ↦ ?_
@@ -920,7 +933,8 @@ theorem map_coeToPowerSeries_ringHom_tateClearedX :
       map_pow, map_sub, map_one, map_sum, map_natCast, map_ofNat,
       Polynomial.coeToPowerSeries.ringHom_apply, Polynomial.coe_X]
 
-/-- Viewed in `ℤ⟦u⟧⟦v⟧`, `tateClearedY` is `(1 - u)³` times the formal Tate coordinate `y`. -/
+/-- Viewed in `ℤ⟦u⟧⟦v⟧`, {name}`tateClearedY` is $`(1 - u)^3` times the formal Tate coordinate $`y`.
+-/
 theorem map_coeToPowerSeries_ringHom_tateClearedY :
     map Polynomial.coeToPowerSeries.ringHom tateClearedY = C ((1 - X) ^ 3) * tateFormalY ℤ := by
   refine PowerSeries.ext fun N ↦ ?_
@@ -934,16 +948,16 @@ theorem map_coeToPowerSeries_ringHom_tateClearedY :
       map_pow, map_sub, map_one, map_sum, map_natCast,
       Polynomial.coeToPowerSeries.ringHom_apply, Polynomial.coe_X]
 
-/-- Viewed in `ℤ⟦u⟧⟦v⟧`, the substitution `tateClearedParamHom` is `tateParamHom`. -/
+/-- Viewed in `ℤ⟦u⟧⟦v⟧`, the substitution {name}`tateClearedParamHom` is {name}`tateParamHom`. -/
 theorem map_coeToPowerSeries_ringHom_tateClearedParamHom (g : ℤ⟦X⟧) :
     map Polynomial.coeToPowerSeries.ringHom (tateClearedParamHom g) = tateParamHom ℤ g := by
   refine PowerSeries.ext fun b ↦ PowerSeries.ext fun a ↦ ?_
   simp [coeff_coeff_tateParamHom, tateClearedParamHom, coeff_rescale,
     mul_comm _ (Polynomial.C _), -eq_intCast]
 
-/-- **The formal Tate equation with polynomial coefficients**: the equation
-`y² + x y = x³ + a₄(q) x + a₆(q)` of the formal Tate point, multiplied by `(1 - u)⁶`, holds in
-`ℤ[u]⟦v⟧` for `(1 - u)² x` and `(1 - u)³ y`, with `q = u v`. -/
+/-- *The formal Tate equation with polynomial coefficients*: the equation
+$`y^2 + x y = x^3 + a_4(q) x + a_6(q)` of the formal Tate point, multiplied by $`(1 - u)^6`, holds
+in `ℤ[u]⟦v⟧` for $`(1 - u)^2 x` and $`(1 - u)^3 y`, with `q = u v`. -/
 theorem tateClearedY_sq_add_mul_eq :
     tateClearedY ^ 2 + C (1 - Polynomial.X) * tateClearedX * tateClearedY =
       tateClearedX ^ 3 +

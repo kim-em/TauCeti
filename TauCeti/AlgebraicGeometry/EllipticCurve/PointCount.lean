@@ -8,57 +8,66 @@ module
 public import Mathlib.AlgebraicGeometry.EllipticCurve.Affine.Point
 public import Mathlib.AlgebraicGeometry.EllipticCurve.VariableChange
 import TauCeti.AlgebraicGeometry.EllipticCurve.Affine.Formula.VariableChange
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The point count of a Weierstrass model
 
-`pointCount` counts the `F`-points of the projective Weierstrass model: the solutions of the
-affine equation, singular or not, together with the point at infinity, `[0 : 1 : 0]` being the only
-point on `z = 0`. It is `Nat.card` of the solutions plus one, so it is the honest number of points
-whenever that solution type is finite. It is the count against which the Frobenius trace
-`q + 1 − #W(F)` is taken over a finite field, which is the setting it exists for.
+{forward (full := WeierstrassCurve.pointCount)}`pointCount` counts the $`F`-points of the projective
+Weierstrass model: the solutions of the affine equation, singular or not, together with the point at
+infinity, $`[0 : 1 : 0]` being the only point on $`z = 0`. It is {name}`Nat.card` of the solutions
+plus one, so it is the honest number of points whenever that solution type is finite. It is the
+count against which the Frobenius trace $`q + 1 - \#W(F)` is taken over a finite field, which is the
+setting it exists for.
 
 Counting the singular point is the whole content of the convention, and it is what makes the trace
-return the classical local invariant at *every* Weierstrass model: `a_q` at an elliptic one, and
-`1`, `−1`, `0` at split multiplicative, nonsplit multiplicative and additive reduction. Against the
-nonsingular locus instead it would omit the one singular rational point and return `2`, `0`, `1` at
-those three, which is no classical invariant. So the definition carries no ellipticity hypothesis:
-there is no junk value to avoid.
+return the classical local invariant at _every_ Weierstrass model: $`a_q` at an elliptic one, and
+$`1`, $`-1`, $`0` at split multiplicative, nonsplit multiplicative and additive reduction. Against
+the nonsingular locus instead it would omit the one singular rational point and return $`2`, $`0`,
+$`1` at those three, which is no classical invariant. So the definition carries no ellipticity
+hypothesis: there is no junk value to avoid.
 
-The `+ 1` is the line at infinity's contribution. `pointCount_eq_card_point` asks exactly for
-finiteness of the solution subtype, which a finite base supplies: adjoining the point at infinity
-then raises its `Nat.card` by one, which is what makes the comparison with Mathlib's point type go
-through.
+The $`+ 1` is the line at infinity's contribution.
+{forward (full := WeierstrassCurve.pointCount_eq_card_point)}`pointCount_eq_card_point` asks exactly
+for finiteness of the solution subtype, which a finite base supplies: adjoining the point at
+infinity then raises its {name}`Nat.card` by one, which is what makes the comparison with Mathlib's
+point type go through.
 
 ## Main definitions
 
-* `WeierstrassCurve.pointCount`: the `Nat.card` count of the projective Weierstrass model's
-  `F`-points.
-* `WeierstrassCurve.frobeniusTrace`: over a finite field, the defect `q + 1 − #W(F)` of that
-  count from `q + 1`.
+* {forward}`WeierstrassCurve.pointCount`: the {name}`Nat.card` count of the projective Weierstrass
+  model's $`F`-points.
+* {forward}`WeierstrassCurve.frobeniusTrace`: over a finite field, the defect $`q + 1 - \#W(F)` of
+  that count from $`q + 1`.
 
 ## Main results
 
-* `WeierstrassCurve.pointCount_eq_card_point`: on an elliptic model whose affine solutions form a
-  finite type — a finite base being one case of that — it is the cardinality of Mathlib's point
-  type.
-* `WeierstrassCurve.frobeniusTrace_eq_card_point`: over a finite field, on an elliptic model the
-  trace is `q + 1` minus the cardinality of Mathlib's point type, which is the classical `a_q`.
-* `WeierstrassCurve.variableChange_pointCount` and `WeierstrassCurve.variableChange_frobeniusTrace`:
-  both are invariant under a change of variables, singular models included.
+* {forward}`WeierstrassCurve.pointCount_eq_card_point`: on an elliptic model whose affine solutions
+  form a finite type — a finite base being one case of that — it is the cardinality of Mathlib's
+  point type.
+* {forward}`WeierstrassCurve.frobeniusTrace_eq_card_point`: over a finite field, on an elliptic
+  model the trace is $`q + 1` minus the cardinality of Mathlib's point type, which is the classical
+  $`a_q`.
+* {forward}`WeierstrassCurve.variableChange_pointCount` and
+  {forward}`WeierstrassCurve.variableChange_frobeniusTrace`: both are invariant under a change of
+  variables, singular models included.
 
 ## Provenance
 
-Not ported. The AINTLIB `HasseWeil` project (Chris Birkbeck, Apache 2.0, commit
-`513e83879e2f8cbc626eb9e04d660e92be16ccba`) has a `pointCount` of the same name in
-`HasseWeil/Frobenius.lean`, but it is `Fintype.card E.Point` on an elliptic curve carrying a
-`Fintype` instance as a hypothesis: the nonsingular-locus count, under the restriction where the
-two agree. The definition here is the projective one and is taken for an arbitrary Weierstrass
-model, so the comparison with the point type becomes a theorem.
+Not ported. The AINTLIB HasseWeil project (Chris Birkbeck, Apache 2.0, commit
+513e83879e2f8cbc626eb9e04d660e92be16ccba) has a
+{forward (full := WeierstrassCurve.pointCount)}`pointCount` of the same name in
+HasseWeil/Frobenius.lean, but it is the cardinality of the point type of $`E`, taken with
+{name}`Fintype.card` on an elliptic curve carrying a {name}`Fintype` instance as a hypothesis: the
+nonsingular-locus count, under the restriction where the two agree. The definition here is the
+projective one and is taken for an arbitrary Weierstrass model, so the comparison with the point
+type becomes a theorem.
 
 ## References
 
-* [J. Silverman, *The Arithmetic of Elliptic Curves*][silverman2009], V.1, V.2.
+* {cite "silverman2009"}[J. Silverman, _The Arithmetic of Elliptic Curves_], V.1, V.2.
 -/
 
 public section
@@ -67,20 +76,21 @@ namespace WeierstrassCurve
 
 variable {F : Type*} [Field F] (W : WeierstrassCurve F)
 
-/-- **The number of `F`-points of the projective Weierstrass model**, the singular point included
-when there is one: `Nat.card` of the solutions of the affine equation, singular or not, plus one
-for the point at infinity. It is the honest count whenever that solution type is finite. -/
+/-- *The number of {lean}`F`-points of the projective Weierstrass model*, the singular point
+included when there is one: {name}`Nat.card` of the solutions of the affine equation, singular or
+not, plus one for the point at infinity. It is the honest count whenever that solution type is
+finite. -/
 noncomputable def pointCount : ℕ :=
   Nat.card {p : F × F // W.toAffine.Equation p.1 p.2} + 1
 
-/-- The defining equation of `pointCount`. -/
+/-- The defining equation of {name}`pointCount`. -/
 @[simp]
 -- Needed as a lemma rather than left to unfolding: `pointCount`'s body is not exposed across a
 -- module boundary, so `rfl` for this equation fails in a downstream file.
 theorem pointCount_def :
     W.pointCount = Nat.card {p : F × F // W.toAffine.Equation p.1 p.2} + 1 := (rfl)
 
-/-- **On an elliptic model the projective count is the cardinality of Mathlib's point type.**
+/-- *On an elliptic model the projective count is the cardinality of Mathlib's point type.*
 An elliptic model has no singular point to include, so the solutions of the equation are exactly
 the nonsingular ones, and the point at infinity is the one Mathlib's type adjoins. -/
 theorem pointCount_eq_card_point
@@ -90,35 +100,35 @@ theorem pointCount_eq_card_point
   -- `WithZero` is the `Option` the cardinality lemma is stated for
   exact Finite.card_option.symm
 
-/-- **The Frobenius trace** `a_q = q + 1 − #W(F)` of a Weierstrass model over a finite field of
-`q` elements, measured against `pointCount`.
+/-- *The Frobenius trace* $`a_q = q + 1 - \#W(F)` of a Weierstrass model over a finite field of
+$`q` elements, measured against {name}`pointCount`.
 
-Taken against that count the formula returns the classical local invariant at *every* Weierstrass
-model: `a_q` at an elliptic one, and `1`, `−1`, `0` at split multiplicative, nonsplit
+Taken against that count the formula returns the classical local invariant at _every_ Weierstrass
+model: $`a_q` at an elliptic one, and $`1`, $`-1`, $`0` at split multiplicative, nonsplit
 multiplicative and additive reduction. That is why it carries no ellipticity hypothesis. It is
-elliptic-specific only in its reading as a *trace*, which rests on the identity
-`deg (1 − π_q) = #E(𝔽_q)`. -/
+elliptic-specific only in its reading as a _trace_, which rests on the identity
+$`\deg(1 - \pi_q) = \#E(\mathbb{F}_q)`. -/
 noncomputable def frobeniusTrace [Finite F] : ℤ :=
   -- `q` is a number only because the base is finite, so the count is taken through that
   -- finiteness; `frobeniusTrace_def` restates it with `Nat.card`, the form the API is phrased in
   have : Fintype F := Fintype.ofFinite F
   (Fintype.card F : ℤ) + 1 - W.pointCount
 
-/-- The defining equation of `frobeniusTrace`. -/
+/-- The defining equation of {name}`frobeniusTrace`. -/
 @[simp]
 theorem frobeniusTrace_def [Finite F] :
     W.frobeniusTrace = (Nat.card F : ℤ) + 1 - W.pointCount := by
   simp only [WeierstrassCurve.frobeniusTrace, @Nat.card_eq_fintype_card F (Fintype.ofFinite F)]
 
-/-- **Over a finite field, on an elliptic model the trace is measured against Mathlib's point
-type**, which is the classical `a_q`. -/
+/-- *Over a finite field, on an elliptic model the trace is measured against Mathlib's point
+type*, which is the classical $`a_q`. -/
 theorem frobeniusTrace_eq_card_point [Finite F] [W.IsElliptic] :
     W.frobeniusTrace = (Nat.card F : ℤ) + 1 - Nat.card W.toAffine.Point := by
   rw [WeierstrassCurve.frobeniusTrace_def, WeierstrassCurve.pointCount_eq_card_point]
 
-/-- **The point count is invariant under a change of variables**, singular models included: the
-affine substitution `(x, y) ↦ (u² x + r, u³ y + u² s x + t)` is a bijection of `F × F` carrying the
-solutions of the equation of `C • W` onto those of `W`. -/
+/-- *The point count is invariant under a change of variables*, singular models included: the affine
+substitution $`(x, y) \mapsto (u^2 x + r, u^3 y + u^2 s x + t)` is a bijection of $`F \times F`
+carrying the solutions of the equation of $`C \cdot W` onto those of {lean}`W`. -/
 @[simp 1100]
 theorem variableChange_pointCount (C : WeierstrassCurve.VariableChange F) :
     (C • W).pointCount = W.pointCount := by
@@ -133,7 +143,7 @@ theorem variableChange_pointCount (C : WeierstrassCurve.VariableChange F) :
     Nat.card_congr (e.subtypeEquiv (q := fun p : F × F ↦ W.toAffine.Equation p.1 p.2) fun p ↦
       (WeierstrassCurve.Affine.variableChange_equation W C p.1 p.2).symm)]
 
-/-- **The Frobenius trace is invariant under a change of variables.** -/
+/-- *The Frobenius trace is invariant under a change of variables.* -/
 @[simp 1100]
 theorem variableChange_frobeniusTrace [Finite F]
     (C : WeierstrassCurve.VariableChange F) :

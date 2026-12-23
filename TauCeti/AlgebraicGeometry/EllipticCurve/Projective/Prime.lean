@@ -10,53 +10,66 @@ import Mathlib.Algebra.GroupWithZero.Action.Regular
 import Mathlib.Algebra.MvPolynomial.Division
 import Mathlib.RingTheory.Polynomial.Eisenstein.Basic
 import Mathlib.RingTheory.Prime
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The projective Weierstrass polynomial is prime
 
-For a Weierstrass curve `W'` over an integral domain `R`, the homogeneous Weierstrass polynomial
+For a Weierstrass curve $`W'` over an integral domain $`R`, the homogeneous Weierstrass polynomial
 
-`Y²Z + a₁XYZ + a₃YZ² - (X³ + a₂X²Z + a₄XZ² + a₆Z³)`
+$`Y^2Z + a_1XYZ + a_3YZ^2 - (X^3 + a_2X^2Z + a_4XZ^2 + a_6Z^3)`
 
-is a prime element of `R[X, Y, Z]`, so the homogeneous coordinate ring
-`WeierstrassCurve.Projective.CoordinateRing W'` is an integral domain. No ellipticity hypothesis
-is needed.
+is a prime element of $`R[X, Y, Z]`, so the homogeneous coordinate ring
+{name}`WeierstrassCurve.Projective.CoordinateRing` of $`W'` is an integral domain. No ellipticity
+hypothesis is needed.
 
-Over any commutative ring `R`, the Weierstrass polynomial is, up to sign, a monic cubic in `X`
-over `R[Y, Z]`. Hence the class of `Z` is a nonzerodivisor of the homogeneous coordinate ring.
+Over any commutative ring $`R`, the Weierstrass polynomial is, up to sign, a monic cubic in $`X`
+over $`R[Y, Z]`. Hence the class of $`Z` is a nonzerodivisor of the homogeneous coordinate ring.
 
 ## Main results
 
-* `WeierstrassCurve.Projective.prime_polynomial`: over an integral domain, the Weierstrass
+* {forward}`WeierstrassCurve.Projective.prime_polynomial`: over an integral domain, the Weierstrass
   polynomial in projective coordinates is prime.
-* `WeierstrassCurve.Projective.instIsDomainCoordinateRing`: over an integral domain, the
+* {forward}`WeierstrassCurve.Projective.instIsDomainCoordinateRing`: over an integral domain, the
   homogeneous coordinate ring of a Weierstrass curve is an integral domain.
-* `WeierstrassCurve.Projective.coord_two_mem_nonZeroDivisors`: over any commutative ring, the
-  class of `Z` is a nonzerodivisor of the homogeneous coordinate ring.
+* {forward}`WeierstrassCurve.Projective.coord_two_mem_nonZeroDivisors`: over any commutative ring,
+  the class of $`Z` is a nonzerodivisor of the homogeneous coordinate ring.
 
 ## References
 
-* [J. H. Silverman, *The Arithmetic of Elliptic Curves*][silverman2009], III.1.
+* {cite "silverman2009"}[J. H. Silverman, _The Arithmetic of Elliptic Curves_], III.1.
 
 ## Provenance
 
-Adapted from AINTLIB (`github.com/CBirkbeck/AINTLIB`, Apache-2.0) at commit
-`c3415f32a313e19ace43e05479aeaa0d56ca287a`, file
-`projects/ModularCurves/ModularCurves/ForMathlib/WeierstrassProjectivePrime.lean`, declarations
-`WeierstrassCurve.projective_polynomial_prime` and `ModularCurves.instIsDomainProjCoordRing`,
-which treat Weierstrass curves over a field; here the base is any integral domain, and the
-coordinate ring is `WeierstrassCurve.Projective.CoordinateRing`.
+Adapted from AINTLIB ([github.com/CBirkbeck/AINTLIB][AINTLIB], Apache-2.0) at commit
+[c3415f32a313e19ace43e05479aeaa0d56ca287a][AINTLIB-c3415f3], file
+[projects/ModularCurves/ModularCurves/ForMathlib/WeierstrassProjectivePrime.lean][WPPrime],
+declarations the source's theorem that the projective Weierstrass polynomial is prime and the
+source's instance that the projective coordinate ring is an integral domain, which treat Weierstrass
+curves over a field; here the base is any integral domain, and the coordinate ring is
+{name}`WeierstrassCurve.Projective.CoordinateRing`.
 
-`coord_two_mem_nonZeroDivisors` corresponds, at the same commit, to
-`chart_isLocalizationElem_nonZeroDivisor` in the file
-`projects/ModularCurves/ModularCurves/EllipticCurve/PoleFiltration.lean`, which rests on
-`zChart_z_nonZeroDivisor` and `infChart_t_nonZeroDivisor` of that file. The source shows, chart by
-chart, that the class of `Z` is a nonzerodivisor of the dehomogenised coordinate rings of the
-charts `D₊(X)` and `D₊(Y)`: on `D₊(X)` because the dehomogenised cubic has constant coefficient
-`-1` as a polynomial in `Z`, on `D₊(Y)` because it is, up to sign, monic in `X`. Here the
-statement is made once, for the homogeneous coordinate ring, by the second of these arguments.
-The injectivity of the restrictions `A_{(Xⱼ)} → A_{(XⱼZ)}`, which is what the source draws from
-the statements on the charts, follows from it by `HomogeneousLocalization.awayMap_injective`.
+{forward (full := WeierstrassCurve.Projective.coord_two_mem_nonZeroDivisors)}`coord_two_mem_nonZeroDivisors`
+corresponds, at the same commit, to the source's lemma that the localising element of each chart is
+a nonzerodivisor in the file
+[projects/ModularCurves/ModularCurves/EllipticCurve/PoleFiltration.lean][PoleFiltration], which
+rests on [zChart_z_nonZeroDivisor][PoleFiltration-654] and the source's lemma that $`t` is a
+nonzerodivisor on the chart at infinity of that file. The source shows, chart by chart, that the
+class of $`Z` is a
+nonzerodivisor of the dehomogenised coordinate rings of the charts $`D_+(X)` and $`D_+(Y)`: on
+$`D_+(X)` because the dehomogenised cubic has constant coefficient $`-1` as a polynomial in $`Z`, on
+$`D_+(Y)` because it is, up to sign, monic in $`X`. Here the statement is made once, for the
+homogeneous coordinate ring, by the second of these arguments. The injectivity of the restrictions
+$`A_{(X_j)} \to A_{(X_jZ)}`, which is what the source draws from the statements on the charts,
+follows from it by {name}`HomogeneousLocalization.awayMap_injective`.
+
+[AINTLIB]: https://github.com/CBirkbeck/AINTLIB
+[AINTLIB-c3415f3]: https://github.com/CBirkbeck/AINTLIB/tree/c3415f32a313e19ace43e05479aeaa0d56ca287a
+[WPPrime]: https://github.com/CBirkbeck/AINTLIB/blob/c3415f32a313e19ace43e05479aeaa0d56ca287a/projects/ModularCurves/ModularCurves/ForMathlib/WeierstrassProjectivePrime.lean
+[PoleFiltration]: https://github.com/CBirkbeck/AINTLIB/blob/c3415f32a313e19ace43e05479aeaa0d56ca287a/projects/ModularCurves/ModularCurves/EllipticCurve/PoleFiltration.lean
+[PoleFiltration-654]: https://github.com/CBirkbeck/AINTLIB/blob/c3415f32a313e19ace43e05479aeaa0d56ca287a/projects/ModularCurves/ModularCurves/EllipticCurve/PoleFiltration.lean#L654
 -/
 
 public section
@@ -84,8 +97,8 @@ private theorem finSuccEquiv_polynomial : finSuccEquiv R 2 W'.polynomial = -W'.c
 
 private theorem monic_cubic : W'.cubic.Monic := Cubic.monic_of_a_eq_one'
 
-/-- The class of the homogeneous coordinate `Z` is a nonzerodivisor of the homogeneous coordinate
-ring `R[X, Y, Z] ⧸ (W'(X, Y, Z))` of a Weierstrass curve. -/
+/-- The class of the homogeneous coordinate $`Z` is a nonzerodivisor of the homogeneous coordinate
+ring $`R[X, Y, Z] / (W'(X, Y, Z))` of a Weierstrass curve. -/
 theorem coord_two_mem_nonZeroDivisors : W'.coord 2 ∈ nonZeroDivisors W'.CoordinateRing := by
   -- as a polynomial in `X` over `R[Y, Z]`, the Weierstrass polynomial is the negative of the
   -- monic `cubic`, so a class vanishes exactly when the remainder modulo `cubic` does
@@ -135,16 +148,17 @@ private theorem prime_cubic [IsDomain R] : Prime W'.cubic := by
   exact hK.dvd_or_dvd h
 
 /-- Over an integral domain, the Weierstrass polynomial
-`Y²Z + a₁XYZ + a₃YZ² - (X³ + a₂X²Z + a₄XZ² + a₆Z³)` in projective coordinates is prime in
-`R[X, Y, Z]`. Its irreducibility follows by `Prime.irreducible`; compare
-`WeierstrassCurve.Affine.irreducible_polynomial` for the affine Weierstrass polynomial. -/
+$`Y^2Z + a_1XYZ + a_3YZ^2 - (X^3 + a_2X^2Z + a_4XZ^2 + a_6Z^3)` in projective coordinates is prime
+in $`R[X, Y, Z]`. Its irreducibility follows by {name}`Prime.irreducible`; compare
+{name}`WeierstrassCurve.Affine.irreducible_polynomial` for the affine Weierstrass polynomial. -/
 theorem prime_polynomial [IsDomain R] : Prime W'.polynomial := by
   rw [← MulEquiv.prime_iff (finSuccEquiv R 2), finSuccEquiv_polynomial]
   exact W'.prime_cubic.neg
 
 /-- Over an integral domain, the homogeneous coordinate ring of a Weierstrass curve is an integral
 domain; compare the corresponding instance on the affine coordinate ring
-`WeierstrassCurve.Affine.CoordinateRing`. -/
+{name (scope := "Mathlib.AlgebraicGeometry.EllipticCurve.Affine.Point")}`WeierstrassCurve.Affine.CoordinateRing`.
+-/
 instance [IsDomain R] : IsDomain W'.CoordinateRing :=
   have := Ideal.isPrime_span_singleton_of_prime W'.prime_polynomial
   inferInstance

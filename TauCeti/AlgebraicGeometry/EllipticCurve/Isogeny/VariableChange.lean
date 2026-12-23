@@ -25,70 +25,81 @@ import TauCeti.AlgebraicGeometry.EllipticCurve.Affine.Eval
 import TauCeti.RingTheory.Valuation.IsTrivialOn
 -- Proof-only: a unit of the endomorphism monoid has degree one.
 import TauCeti.AlgebraicGeometry.EllipticCurve.Isogeny.Units
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Isomorphisms of elliptic curves are changes of variables
 
-A change of variables `C = (u, r, s, t)` carries a Weierstrass curve `W₁` to `W₂ = C • W₁`, and
-the substitution `x₁ = u²x₂ + r`, `y₁ = u³y₂ + u²sx₂ + t` identifies their coordinate rings
-(`WeierstrassCurve.Affine.CoordinateRing.variableChangeEquiv`). Read contravariantly, this is a
-coordinate pullback `R(W₂) → K(W₁)`, and it maps the point at infinity to the point at infinity
-because every function on `W₁` is already a pullback. So a change of variables is an isogeny
-`W₁ ⟶ W₂` of degree one, and changes of variables compose as their isogenies do. It pulls the
-invariant differential of `W₂` back to `u` times that of `W₁`.
+A change of variables $`C = (u, r, s, t)` carries a Weierstrass curve $`W_1` to
+$`W_2 = C \cdot W_1`, and the substitution $`x_1 = u^2x_2 + r`, $`y_1 = u^3y_2 + u^2sx_2 + t`
+identifies their coordinate rings
+({name}`WeierstrassCurve.Affine.CoordinateRing.variableChangeEquiv`). Read contravariantly, this is
+a coordinate pullback $`R(W_2) \to K(W_1)`, and it maps the point at infinity to the point at
+infinity because every function on $`W_1` is already a pullback. So a change of variables is an
+isogeny $`W_1 \longrightarrow W_2` of degree one, and changes of variables compose as their
+isogenies do. It pulls the invariant differential of $`W_2` back to $`u` times that of $`W_1`.
 
 Conversely, between elliptic curves every isogeny of degree one comes from a change of variables
-(Silverman III.3.1(b)). Such an isogeny `φ` has an inverse, and both pull coordinate rings back
-into coordinate rings, the coordinate rings being integrally closed. Comparing pole orders at
-infinity in both directions, `φ` pulls `x₂` back to a function of pole order two and `y₂` to one
-of pole order at most three. On the affine curve those are `αx₁ + β` with `α ≠ 0` and
-`γy₁ + δx₁ + ε` (`WeierstrassCurve.Affine.exists_eq_of_val_lt_val_mk_Y` and
-`WeierstrassCurve.Affine.exists_eq_of_val_le_val_mk_Y`), and a substitution of that shape
-satisfying the equation of `W₂` is a change of variables
-(`WeierstrassCurve.Affine.CoordinateRing.exists_variableChange_of_equation`).
+(Silverman III.3.1(b)). Such an isogeny $`\varphi` has an inverse, and both pull coordinate rings
+back into coordinate rings, the coordinate rings being integrally closed. Comparing pole orders at
+infinity in both directions, $`\varphi` pulls $`x_2` back to a function of pole order two and $`y_2`
+to one of pole order at most three. On the affine curve those are $`\alpha x_1 + \beta` with
+$`\alpha \ne 0` and $`\gamma y_1 + \delta x_1 + \varepsilon`
+({name}`WeierstrassCurve.Affine.exists_eq_of_val_lt_val_mk_Y` and
+{name}`WeierstrassCurve.Affine.exists_eq_of_val_le_val_mk_Y`), and a substitution of that shape
+satisfying the equation of $`W_2` is a change of variables
+({name}`WeierstrassCurve.Affine.CoordinateRing.exists_variableChange_of_equation`).
 
-For a curve `W` the changes of variables fixing `W` form `W.autGroup`, the stabiliser of `W` in
-`VariableChange F`. Their isogenies are automorphisms of `W` fixing the point at infinity, units
-of the endomorphism monoid `Hom W W`, and for an elliptic curve every such unit arises from exactly
-one of them: `W.autGroup ≃* (Hom W W)ˣ`.
+For a curve $`W` the changes of variables fixing $`W` form {name}`WeierstrassCurve.autGroup` of
+$`W`, the stabiliser of $`W` in {name}`WeierstrassCurve.VariableChange` over $`F`. Their isogenies
+are automorphisms of $`W` fixing the point at infinity, units of the endomorphism monoid
+$`\operatorname{Hom}(W, W)`, and for an elliptic curve every such unit arises from exactly one of
+them: $`\operatorname{autGroup}(W) \simeq_{*} \operatorname{Hom}(W, W)^\times`.
 
 ## Main definitions
 
-* `TauCeti.Isogeny.variableChangeIsogeny`: the isogeny `W₁ ⟶ W₂` of a change of variables `C`
-  with `C • W₁ = W₂`.
-* `TauCeti.Isogeny.Hom.autGroupToUnits`: the homomorphism `W.autGroup →* (Hom W W)ˣ`.
-* `TauCeti.Isogeny.Hom.autGroupEquivUnits`: for an elliptic curve, the isomorphism
-  `W.autGroup ≃* (Hom W W)ˣ`.
+* {forward}`TauCeti.Isogeny.variableChangeIsogeny`: the isogeny $`W_1 \longrightarrow W_2` of a
+  change of variables $`C` with $`C \cdot W_1 = W_2`.
+* {forward}`TauCeti.Isogeny.Hom.autGroupToUnits`: the homomorphism
+  $`\operatorname{autGroup}(W) \to_{*} \operatorname{Hom}(W, W)^\times`.
+* {forward}`TauCeti.Isogeny.Hom.autGroupEquivUnits`: for an elliptic curve, the isomorphism
+  $`\operatorname{autGroup}(W) \simeq_{*} \operatorname{Hom}(W, W)^\times`.
 
 ## Main results
 
-* `TauCeti.Isogeny.variableChangeIsogeny_comp` and `TauCeti.Isogeny.variableChangeIsogeny_one`:
-  the isogenies of changes of variables compose as the changes of variables multiply.
-* `TauCeti.Isogeny.degree_variableChangeIsogeny`: they have degree one.
-* `TauCeti.Isogeny.tautologicalPoint_variableChangePullback`: the tautological point of a change of
-  variables is the generic point moved by `WeierstrassCurve.pointEquivVariableChange`.
-* `TauCeti.Isogeny.variableChangeIsogeny_inj`: a change of variables is determined by its isogeny.
-* `TauCeti.Isogeny.variableChangeIsogeny_negVariableChange`: the change of variables `[-1]` gives
-  the negation isogeny.
-* `TauCeti.Isogeny.pullbackDifferential_variableChangeIsogeny_invariantDifferential` and
-  `TauCeti.Isogeny.pullbackDifferential_variableChangeIsogeny_comp_eq_smul`: a change of
-  variables `C` pulls the invariant differential back to `C.u` times the invariant differential,
-  and conjugating an isogeny by `C₁`, `C₂` scales its pullback constant by `C₂.u / C₁.u`.
-* `TauCeti.Isogeny.exists_algebraMap_eq_pullback_of_degree_eq_one`: an isogeny of degree one out
-  of a curve with integrally closed coordinate ring (for instance an elliptic curve) pulls the
-  coordinate ring back into the coordinate ring.
-* `TauCeti.Isogeny.exists_variableChangeIsogeny_eq_of_degree_eq_one`: **an isogeny of degree one
-  between elliptic curves is the isogeny of a change of variables.**
-* `TauCeti.Isogeny.existsUnique_variableChangeIsogeny_comp_eq_of_ker_eq`: two isogenies out of
-  an elliptic curve with the same kernel, each kernel having as many points as the degree, differ
+* {forward}`TauCeti.Isogeny.variableChangeIsogeny_comp` and
+  {forward}`TauCeti.Isogeny.variableChangeIsogeny_one`: the isogenies of changes of variables
+  compose as the changes of variables multiply.
+* {forward}`TauCeti.Isogeny.degree_variableChangeIsogeny`: they have degree one.
+* {forward}`TauCeti.Isogeny.tautologicalPoint_variableChangePullback`: the tautological point of a
+  change of variables is the generic point moved by
+  {name}`WeierstrassCurve.pointEquivVariableChange`.
+* {forward}`TauCeti.Isogeny.variableChangeIsogeny_inj`: a change of variables is determined by its
+  isogeny.
+* {forward}`TauCeti.Isogeny.variableChangeIsogeny_negVariableChange`: the change of variables
+  $`[-1]` gives the negation isogeny.
+* {forward}`TauCeti.Isogeny.pullbackDifferential_variableChangeIsogeny_invariantDifferential` and
+  {forward}`TauCeti.Isogeny.pullbackDifferential_variableChangeIsogeny_comp_eq_smul`: a change of
+  variables $`C` pulls the invariant differential back to the
+  {name}`WeierstrassCurve.VariableChange.u` of $`C` times the invariant differential, and
+  conjugating an isogeny by $`C_1`, $`C_2` scales its pullback constant by $`u(C_2) / u(C_1)`.
+* {forward}`TauCeti.Isogeny.exists_algebraMap_eq_pullback_of_degree_eq_one`: an isogeny of degree
+  one out of a curve with integrally closed coordinate ring (for instance an elliptic curve) pulls
+  the coordinate ring back into the coordinate ring.
+* {forward}`TauCeti.Isogeny.exists_variableChangeIsogeny_eq_of_degree_eq_one`: *an isogeny of degree
+  one between elliptic curves is the isogeny of a change of variables.*
+* {forward}`TauCeti.Isogeny.existsUnique_variableChangeIsogeny_comp_eq_of_ker_eq`: two isogenies out
+  of an elliptic curve with the same kernel, each kernel having as many points as the degree, differ
   by a unique change of variables.
-* `TauCeti.Isogeny.Hom.autGroupToUnits_injective` and
-  `TauCeti.Isogeny.Hom.autGroupToUnits_surjective`.
+* {forward}`TauCeti.Isogeny.Hom.autGroupToUnits_injective` and
+  {forward}`TauCeti.Isogeny.Hom.autGroupToUnits_surjective`.
 
 ## References
 
-* [J. Silverman, *The Arithmetic of Elliptic Curves*][silverman2009], III.1, III.3.1, III.4.12 and
-  III.10.
+* {cite "silverman2009"}[J. Silverman, _The Arithmetic of Elliptic Curves_], III.1, III.3.1,
+  III.4.12 and III.10.
 -/
 
 public section
@@ -101,9 +112,10 @@ variable {F : Type*} [Field F] {W₁ W₂ W₃ : WeierstrassCurve.Affine F} (C C
 
 namespace Isogeny
 
-/-- The coordinate pullback of a change of variables `C` with `C • W₁ = W₂`: a function on `W₂`
-is pulled back along the substitution `x₂ = u⁻²(x₁ - r)`, `y₂ = u⁻³(y₁ - s(x₁ - r) - t)`, the
-inverse of the isomorphism of coordinate rings `variableChangeEquiv C h : R(W₁) ≃ R(W₂)`. -/
+/-- The coordinate pullback of a change of variables {lean}`C` with $`C \cdot W_1 = W_2`: a function
+on {lean}`W₂` is pulled back along the substitution $`x_2 = u^{-2}(x_1 - r)`,
+$`y_2 = u^{-3}(y_1 - s(x_1 - r) - t)`, the inverse of the isomorphism of coordinate rings
+$`\operatorname{variableChangeEquiv}(C, h) : R(W_1) \simeq R(W_2)`. -/
 noncomputable def variableChangePullback (h : C • W₁ = W₂) : CoordinatePullback W₁ W₂ :=
   (IsScalarTower.toAlgHom F W₁.CoordinateRing W₁.FunctionField).comp
     ((variableChangeEquiv C h).symm : W₂.CoordinateRing →ₐ[F] W₁.CoordinateRing)
@@ -116,15 +128,15 @@ theorem variableChangePullback_apply (h : C • W₁ = W₂) (z : W₂.Coordinat
       algebraMap W₁.CoordinateRing W₁.FunctionField ((variableChangeEquiv C h).symm z) :=
   (rfl)
 
-/-- **A change of variables maps the point at infinity to itself**: every function on `W₁` is
-already the pullback of a function on `W₂`. -/
+/-- *A change of variables maps the point at infinity to itself*: every function on {lean}`W₁` is
+already the pullback of a function on {lean}`W₂`. -/
 theorem mapsInfinity_variableChangePullback (h : C • W₁ = W₂) :
     (variableChangePullback C h).MapsInfinity :=
   CoordinatePullback.mapsInfinity_of_pow _ Nat.one_pos fun z =>
     ⟨variableChangeEquiv C h z, by simp⟩
 
-/-- **The isomorphism `W₁ ⟶ W₂` of a change of variables** `C` with `C • W₁ = W₂`, as an
-isogeny. -/
+/-- *The isomorphism $`W_1 \longrightarrow W_2` of a change of variables* {lean}`C` with
+$`C \cdot W_1 = W_2`, as an isogeny. -/
 noncomputable def variableChangeIsogeny (h : C • W₁ = W₂) : Isogeny W₁ W₂ where
   pullback := variableChangePullback C h
   mapsInfinity := mapsInfinity_variableChangePullback C h
@@ -135,9 +147,9 @@ theorem variableChangeIsogeny_pullback (h : C • W₁ = W₂) :
   (rfl)
 
 open _root_.WeierstrassCurve.Affine in
-/-- **The tautological point of a change of variables**: the coordinate pullback of `C` cuts out the
-generic point of `W` moved to `C • W` by the inverse of `pointEquivVariableChange`, the point with
-coordinates `(u⁻²(x - r), u⁻³(y - s(x - r) - t))`. -/
+/-- *The tautological point of a change of variables*: the coordinate pullback of {lean}`C` cuts out
+the generic point of $`W` moved to $`C \cdot W` by the inverse of {name}`pointEquivVariableChange`,
+the point with coordinates $`(u^{-2}(x - r), u^{-3}(y - s(x - r) - t))`. -/
 @[simp]
 theorem tautologicalPoint_variableChangePullback [W₁.IsElliptic] :
     (variableChangePullback C (rfl : C • W₁ = C • W₁)).tautologicalPoint =
@@ -155,7 +167,7 @@ theorem tautologicalPoint_variableChangePullback [W₁.IsElliptic] :
     map_mul, map_pow, ← IsScalarTower.algebraMap_apply, genericX_def, genericY_def,
     CoordinateRing.mk, AdjoinRoot.mk_C, AdjoinRoot.mk_X, and_self]
 
-/-- **The isogenies of changes of variables compose as the changes of variables multiply.** -/
+/-- *The isogenies of changes of variables compose as the changes of variables multiply.* -/
 @[simp]
 theorem variableChangeIsogeny_comp (h : C • W₁ = W₂) (h' : C' • W₂ = W₃) :
     (variableChangeIsogeny C' h').comp (variableChangeIsogeny C h) =
@@ -166,21 +178,21 @@ theorem variableChangeIsogeny_comp (h : C • W₁ = W₂) (h' : C' • W₂ = W
     variableChangePullback_apply, variableChangeIsogeny_pullback, variableChangePullback_apply,
     ← variableChangeEquiv_trans C' C h' h, AlgEquiv.symm_trans_apply]
 
-/-- **The identity change of variables gives the identity isogeny.** -/
+/-- *The identity change of variables gives the identity isogeny.* -/
 @[simp]
 theorem variableChangeIsogeny_one (h : (1 : VariableChange F) • W₁ = W₁) :
     variableChangeIsogeny 1 h = id W₁ := by
   refine Isogeny.ext (AlgHom.ext fun z => ?_)
   simp
 
-/-- The isogeny of `C⁻¹` is a left inverse of that of `C`. -/
+/-- The isogeny of $`C^{-1}` is a left inverse of that of {lean}`C`. -/
 theorem variableChangeIsogeny_inv_comp (h : C • W₁ = W₂) (h' : C⁻¹ • W₂ = W₁) :
     (variableChangeIsogeny C⁻¹ h').comp (variableChangeIsogeny C h) = id W₁ := by
   rw [variableChangeIsogeny_comp C C⁻¹ h h']
   convert variableChangeIsogeny_one (one_smul _ W₁) using 2
   exact inv_mul_cancel C
 
-/-- **The isogeny of a change of variables has degree one**: it is an isomorphism, with inverse
+/-- *The isogeny of a change of variables has degree one*: it is an isomorphism, with inverse
 the isogeny of the inverse change of variables. -/
 @[simp]
 theorem degree_variableChangeIsogeny (h : C • W₁ = W₂) :
@@ -188,7 +200,7 @@ theorem degree_variableChangeIsogeny (h : C • W₁ = W₂) :
   (degree_eq_one_of_comp_eq_id
     (variableChangeIsogeny_inv_comp C h (by rw [← h, inv_smul_smul]))).2
 
-/-- **A change of variables is determined by its isogeny.** -/
+/-- *A change of variables is determined by its isogeny.* -/
 theorem variableChangeIsogeny_inj (h : C • W₁ = W₂) (h' : C' • W₁ = W₂) :
     variableChangeIsogeny C h = variableChangeIsogeny C' h' ↔ C = C' := by
   refine ⟨fun he => ?_, fun hC => by subst hC; rfl⟩
@@ -199,9 +211,9 @@ theorem variableChangeIsogeny_inj (h : C • W₁ = W₂) (h' : C' • W₁ = W�
   exact IsFractionRing.injective W₁.CoordinateRing W₁.FunctionField
     (by simpa using congrArg (fun φ : Isogeny W₁ W₂ => φ.pullback z) he)
 
-/-- **The change of variables `[-1]` gives the negation isogeny**: `negVariableChange` is the
-substitution `(x, y) ↦ (x, -y - a₁x - a₃)`, whose pullback is the conjugation of the coordinate
-ring. -/
+/-- *The change of variables $`[-1]` gives the negation isogeny*: {name}`negVariableChange` is the
+substitution $`(x, y) \mapsto (x, -y - a_1x - a_3)`, whose pullback is the conjugation of the
+coordinate ring. -/
 @[simp]
 theorem variableChangeIsogeny_negVariableChange (h : W₁.negVariableChange • W₁ = W₁) :
     variableChangeIsogeny W₁.negVariableChange h = negIsogeny W₁ := by
@@ -212,9 +224,9 @@ theorem variableChangeIsogeny_negVariableChange (h : W₁.negVariableChange • 
     ring
 
 open _root_.WeierstrassCurve.Affine in
-/-- **A change of variables `C = (u, r, s, t)` pulls the invariant differential back to `u` times
-the invariant differential**: the substitution `x₂ = u⁻²(x₁ - r)` scales `dx` by `u⁻²` and the
-denominator `2y + a₁x + a₃` by `u⁻³` (Silverman III.1.3). -/
+/-- *A change of variables $`C = (u, r, s, t)` pulls the invariant differential back to $`u` times
+the invariant differential*: the substitution $`x_2 = u^{-2}(x_1 - r)` scales $`dx` by $`u^{-2}` and
+the denominator $`2y + a_1x + a_3` by $`u^{-3}` (Silverman III.1.3). -/
 theorem pullbackDifferential_variableChangeIsogeny_invariantDifferential (h : C • W₁ = W₂) :
     (variableChangeIsogeny C h).pullbackDifferential (invariantDifferential W₂) =
       (C.u : F) • invariantDifferential W₁ := by
@@ -258,9 +270,11 @@ theorem pullbackDifferential_variableChangeIsogeny_invariantDifferential (h : C 
   rw [mul_inv, mul_right_comm, ← map_inv₀, ← map_mul, hu]
 
 open _root_.WeierstrassCurve.Affine in
-/-- **Conjugating an isogeny by changes of variables scales its differential pullback constant**:
-if `φ : W₁ → W₂` satisfies `φ^*ω₂ = c ω₁`, and `C₁`, `C₂` carry `W₁`, `W₂` to `W₁'`, `W₂'`, then
-`C₂ ∘ φ ∘ C₁⁻¹ : W₁' → W₂'` pulls `ω₂'` back to `(c * C₂.u / C₁.u) • ω₁'`. -/
+/-- *Conjugating an isogeny by changes of variables scales its differential pullback constant*: if
+$`\varphi : W_1 \to W_2` satisfies $`\varphi^*\omega_2 = c\,\omega_1`, and {lean}`C₁`, {lean}`C₂`
+carry {lean}`W₁`, {lean}`W₂` to {lean}`W₁'`, {lean}`W₂'`, then
+$`C_2 \circ \varphi \circ C_1^{-1} : W_1' \to W_2'` pulls $`\omega_2'` back to $`\omega_1'` scaled
+by {lean}`(c * C₂.u / C₁.u : F)`. -/
 theorem pullbackDifferential_variableChangeIsogeny_comp_eq_smul
     {W₁' W₂' : WeierstrassCurve.Affine F} (φ : Isogeny W₁ W₂) {c : F}
     (hc : φ.pullbackDifferential (invariantDifferential W₂) = c • invariantDifferential W₁)
@@ -283,8 +297,8 @@ section Converse
 
 open Polynomial _root_.WeierstrassCurve.Affine
 
-/-- Along an isogeny whose composite with `ψ` is the identity, a function that is the pullback
-along `ψ` of `w` pulls back to `w`. -/
+/-- Along an isogeny whose composite with {lean}`ψ` is the identity, a function that is the pullback
+along {lean}`ψ` of {lean}`w` pulls back to {lean}`w`. -/
 private theorem pullback_eq_of_comp_eq_id {φ : Isogeny W₁ W₂} {ψ : Isogeny W₂ W₁}
     (hψφ : ψ.comp φ = id W₁) {w : W₁.CoordinateRing} {a : W₂.CoordinateRing}
     (ha : algebraMap W₂.CoordinateRing W₂.FunctionField a = ψ.pullback w) :
@@ -292,24 +306,24 @@ private theorem pullback_eq_of_comp_eq_id {φ : Isogeny W₁ W₂} {ψ : Isogeny
   rw [← fieldPullback_algebraMap, ha, ← AlgHom.comp_apply, ← comp_pullback, hψφ, id_pullback,
     CoordinatePullback.id_apply]
 
-/-- The place at infinity of `W₁`, restricted along an isogeny, gives `x₂` a pole. -/
+/-- The place at infinity of {lean}`W₁`, restricted along an isogeny, gives $`x_2` a pole. -/
 private theorem one_lt_comap_infinityPlace_X (φ : Isogeny W₁ W₂) :
     1 < (W₁.infinityPlace.comap φ.fieldPullback.toRingHom)
       (algebraMap F[X] W₂.FunctionField Polynomial.X) := by
   rw [IsScalarTower.algebraMap_apply F[X] W₂.CoordinateRing, comap_fieldPullback_apply_algebraMap]
   exact one_lt_infinityPlace_pullback_X φ
 
-/-- The coordinate function `x`, in the two forms the pole-order lemmas and the coordinate ring
+/-- The coordinate function $`x`, in the two forms the pole-order lemmas and the coordinate ring
 use. -/
 private theorem algebraMap_X (W : WeierstrassCurve.Affine F) :
     algebraMap F[X] W.FunctionField Polynomial.X =
       algebraMap W.CoordinateRing W.FunctionField (AdjoinRoot.of W.polynomial Polynomial.X) := by
   rw [IsScalarTower.algebraMap_apply F[X] W.CoordinateRing, AdjoinRoot.algebraMap_eq]
 
-/-- **An isogeny of degree one out of a curve with integrally closed coordinate ring pulls the
-coordinate ring back into the coordinate ring**: the pullback of a function on the affine curve
-`W₂` is a function on the affine curve `W₁`. This applies to elliptic `W₁`, by
-`WeierstrassCurve.Affine.isIntegrallyClosed_coordinateRing`. -/
+/-- *An isogeny of degree one out of a curve with integrally closed coordinate ring pulls the
+coordinate ring back into the coordinate ring*: the pullback of a function on the affine curve
+{lean}`W₂` is a function on the affine curve {lean}`W₁`. This applies to elliptic {lean}`W₁`, by
+{name}`WeierstrassCurve.Affine.isIntegrallyClosed_coordinateRing`. -/
 theorem exists_algebraMap_eq_pullback_of_degree_eq_one [IsIntegrallyClosed W₁.CoordinateRing]
     (φ : Isogeny W₁ W₂) (hφ : φ.degree = 1)
     (z : W₂.CoordinateRing) :
@@ -333,10 +347,10 @@ theorem exists_algebraMap_eq_pullback_of_degree_eq_one [IsIntegrallyClosed W₁.
 
 variable [W₁.IsElliptic] [W₂.IsElliptic]
 
-/-- A degree-one isogeny pulls `x` back to `αx + β` with `α ≠ 0`. The pullback `f` of `x₂` lies in
-the coordinate ring and has a pole at infinity, so its pole has order at least two; conversely `x₁`
-is the pullback of a function `a` with a pole, whose pole is at least that of `x₂`. So `f` has a
-pole of order exactly two. -/
+/-- A degree-one isogeny pulls $`x` back to $`\alpha x + \beta` with $`\alpha \ne 0`. The pullback
+$`f` of $`x_2` lies in the coordinate ring and has a pole at infinity, so its pole has order at
+least two; conversely $`x_1` is the pullback of a function $`a` with a pole, whose pole is at least
+that of $`x_2`. So $`f` has a pole of order exactly two. -/
 private theorem exists_pullback_X_eq_of_degree_eq_one (φ : Isogeny W₁ W₂) (hφ : φ.degree = 1) :
     ∃ α β : F, α ≠ 0 ∧ φ.pullback (AdjoinRoot.of W₂.polynomial Polynomial.X) =
       algebraMap W₁.CoordinateRing W₁.FunctionField (algebraMap F W₁.CoordinateRing α *
@@ -369,10 +383,10 @@ private theorem exists_pullback_X_eq_of_degree_eq_one (φ : Isogeny W₁ W₂) (
   rw [hfαβ, hα, map_zero, zero_mul, zero_add, ← IsScalarTower.algebraMap_apply] at hf₁
   exact hf₁.not_ge (Valuation.IsTrivialOn.valuation_algebraMap_le_one _ β)
 
-/-- A degree-one isogeny pulls `y` back to `γy + δx + ε`. The pullback `g` of `y₂` lies in the
-coordinate ring; `y₁` is the pullback of a function `b`, and if the pole of `b` were less than that
-of `y₂`, then `b` would be `α'x₂ + β'` and `y₁` a combination of `x₁` and `1`. So the pole of `g`
-is at most that of `y₁`. -/
+/-- A degree-one isogeny pulls $`y` back to $`\gamma y + \delta x + \varepsilon`. The pullback $`g`
+of $`y_2` lies in the coordinate ring; $`y_1` is the pullback of a function $`b`, and if the pole of
+$`b` were less than that of $`y_2`, then $`b` would be $`\alpha'x_2 + \beta'` and $`y_1` a
+combination of $`x_1` and $`1`. So the pole of $`g` is at most that of $`y_1`. -/
 private theorem exists_pullback_root_eq_of_degree_eq_one (φ : Isogeny W₁ W₂) (hφ : φ.degree = 1) :
     ∃ γ δ ε : F, φ.pullback (AdjoinRoot.root W₂.polynomial) =
       algebraMap W₁.CoordinateRing W₁.FunctionField (algebraMap F W₁.CoordinateRing γ *
@@ -415,8 +429,9 @@ private theorem exists_pullback_root_eq_of_degree_eq_one (φ : Isogeny W₁ W₂
     (by rwa [AdjoinRoot.mk_X])
   exact ⟨γ, δ, ε, by rw [← hg, hgγ]⟩
 
-/-- **An isogeny of degree one between elliptic curves is a change of variables** (Silverman
-III.3.1(b)): there is a change of variables `C` with `C • W₁ = W₂` whose isogeny is `φ`. -/
+/-- *An isogeny of degree one between elliptic curves is a change of variables* (Silverman
+III.3.1(b)): there is a change of variables $`C` with $`C \cdot W_1 = W_2` whose isogeny is
+{lean}`φ`. -/
 theorem exists_variableChangeIsogeny_eq_of_degree_eq_one (φ : Isogeny W₁ W₂)
     (hφ : φ.degree = 1) :
     ∃ (C : VariableChange F) (h : C • W₁ = W₂), variableChangeIsogeny C h = φ := by
@@ -449,11 +464,13 @@ theorem exists_variableChangeIsogeny_eq_of_degree_eq_one (φ : Isogeny W₁ W₂
   · rw [variableChangeIsogeny_pullback, variableChangePullback_apply, he,
       variableChangeEquiv_root, hY, ← hu3, ← hs, ← ht, map_mul, map_pow, map_pow]
 
-/-- **Two isogenies with the same kernel differ by a unique change of variables** (Silverman
-III.4.12): if `φ : W₁ → W₂` and `ψ : W₁ → W₃` have the same kernel, and each kernel has as many
-points as the degree of its isogeny, then there is exactly one change of variables `C` with
-`C • W₂ = W₃` whose isogeny carries `φ` to `ψ`. The kernel hypotheses hold for separable isogenies
-over a separably closed field (`TauCeti.Isogeny.card_ker_eq_degree`). -/
+/-- *Two isogenies with the same kernel differ by a unique change of variables* (Silverman
+III.4.12): if $`\varphi : W_1 \to W_2` and $`\psi : W_1 \to W_3` have the same kernel, and each
+kernel has as many points as the degree of its isogeny, then there is exactly one change of
+variables $`C` with $`C \cdot W_2 = W_3` whose isogeny carries {lean}`φ` to {lean}`ψ`. The kernel
+hypotheses hold for separable isogenies over a separably closed field
+({name (scope := "TauCeti.AlgebraicGeometry.EllipticCurve.Isogeny.PointHom.Kernel")}`TauCeti.Isogeny.card_ker_eq_degree`).
+-/
 theorem existsUnique_variableChangeIsogeny_comp_eq_of_ker_eq [DecidableEq F] [W₃.IsElliptic]
     {φ : Isogeny W₁ W₂} {ψ : Isogeny W₁ W₃} (hφ : Nat.card φ.ker = φ.degree)
     (hψ : Nat.card ψ.ker = ψ.degree) (h : φ.ker = ψ.ker) :
@@ -471,9 +488,11 @@ namespace Hom
 
 variable (W : WeierstrassCurve.Affine F)
 
-/-- **The automorphisms of `W` given by changes of variables.** A change of variables `C` fixing
-`W` is sent to the isogeny `variableChangeIsogeny C : W ⟶ W`, an automorphism of `W` fixing the
-point at infinity, hence a unit of the endomorphism monoid. -/
+/-- *The automorphisms of {lean}`W` given by changes of variables.* A change of variables $`C`
+fixing {lean}`W` is sent to the isogeny
+{name (full := TauCeti.Isogeny.variableChangeIsogeny)}`variableChangeIsogeny`
+$`C : W \longrightarrow W`, an automorphism of {lean}`W` fixing the point at infinity, hence a unit
+of the endomorphism monoid. -/
 noncomputable def autGroupToUnits : W.autGroup →* (Hom W W)ˣ :=
   MonoidHom.toHomUnits
     { toFun := fun C => ofIsogeny (variableChangeIsogeny C (MulAction.mem_stabilizer_iff.mp
@@ -484,23 +503,23 @@ noncomputable def autGroupToUnits : W.autGroup →* (Hom W W)ˣ :=
         simp only [Subgroup.coe_mul, mul_def, ofIsogeny_comp_ofIsogeny,
           variableChangeIsogeny_comp] }
 
-/-- The automorphism of `W` attached to a change of variables `C` fixing `W` is the isogeny of
-`C`. -/
+/-- The automorphism of {lean}`W` attached to a change of variables {lean}`C` fixing {lean}`W` is
+the isogeny of {lean}`C`. -/
 @[simp]
 theorem coe_autGroupToUnits (C : W.autGroup) :
     (autGroupToUnits W C : Hom W W) =
       ofIsogeny (variableChangeIsogeny C (MulAction.mem_stabilizer_iff.mp C.property)) :=
   (rfl)
 
-/-- **Distinct changes of variables fixing `W` give distinct automorphisms of `W`.** -/
+/-- *Distinct changes of variables fixing {lean}`W` give distinct automorphisms of {lean}`W`.* -/
 theorem autGroupToUnits_injective : Function.Injective (autGroupToUnits W) := fun C C' hC => by
   have h := congr(($hC : Hom W W))
   rw [coe_autGroupToUnits, coe_autGroupToUnits, ofIsogeny_injective.eq_iff,
     variableChangeIsogeny_inj] at h
   exact Subtype.ext h
 
-/-- **Every automorphism of an elliptic curve fixing the point at infinity is a change of
-variables**: the homomorphism `autGroupToUnits` is onto. -/
+/-- *Every automorphism of an elliptic curve fixing the point at infinity is a change of
+variables*: the homomorphism {name}`autGroupToUnits` is onto. -/
 theorem autGroupToUnits_surjective [W.IsElliptic] : Function.Surjective (autGroupToUnits W) :=
   fun U => by
   obtain ⟨φ, hφ⟩ := (U : Hom W W).eq_zero_or_exists_ofIsogeny.resolve_left U.ne_zero
@@ -508,9 +527,10 @@ theorem autGroupToUnits_surjective [W.IsElliptic] : Function.Surjective (autGrou
   obtain ⟨C, h, rfl⟩ := exists_variableChangeIsogeny_eq_of_degree_eq_one φ hdeg
   exact ⟨⟨C, MulAction.mem_stabilizer_iff.mpr h⟩, Units.ext (by rw [coe_autGroupToUnits, hφ])⟩
 
-/-- **The automorphism group of an elliptic curve** (Silverman III.10): the changes of variables
-fixing `W`, its stabiliser `W.autGroup` in `VariableChange F`, are exactly the automorphisms of
-`W` fixing the point at infinity, the units of the endomorphism monoid `Hom W W`. -/
+/-- *The automorphism group of an elliptic curve* (Silverman III.10): the changes of variables
+fixing {lean}`W`, its stabiliser {lean}`W.autGroup` in {lean}`VariableChange F`, are exactly the
+automorphisms of {lean}`W` fixing the point at infinity, the units of the endomorphism monoid
+{lean}`Hom W W`. -/
 noncomputable def autGroupEquivUnits [W.IsElliptic] : W.autGroup ≃* (Hom W W)ˣ :=
   MulEquiv.ofBijective (autGroupToUnits W)
     ⟨autGroupToUnits_injective W, autGroupToUnits_surjective W⟩

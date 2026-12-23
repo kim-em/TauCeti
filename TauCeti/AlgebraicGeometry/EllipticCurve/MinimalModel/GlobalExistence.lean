@@ -10,59 +10,66 @@ import TauCeti.AlgebraicGeometry.EllipticCurve.IntegralModel
 import TauCeti.AlgebraicGeometry.EllipticCurve.MinimalModel.Basic
 import TauCeti.AlgebraicGeometry.EllipticCurve.VariableChange.Basic
 import TauCeti.RingTheory.DedekindDomain.Factorization
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Existence of globally minimal and sharp semi-global Weierstrass equations
 
-Let `O` be a Dedekind domain with fraction field `K`, and `E` an elliptic curve over `K`. The
-global-minimality class `globalMinimalityClass O E ∈ ClassGroup O` is the class of the defect ideal
-`𝔍_W = ∏ᵥ 𝔭ᵥ ^ fᵥ(W)` of any integral model `W` of `E`. This file proves that it is the complete
-obstruction: **`E` has a globally minimal Weierstrass equation over `O` if and only if its
-global-minimality class is trivial** (Silverman, *AEC*, Proposition VIII.8.2). In particular every
-elliptic curve over the fraction field of a principal ideal domain, such as `ℚ`, has a globally
-minimal equation (Corollary VIII.8.3).
+Let $`O` be a Dedekind domain with fraction field $`K`, and $`E` an elliptic curve over $`K`. The
+global-minimality class
+$`\operatorname{globalMinimalityClass}(O, E) \in \operatorname{ClassGroup}(O)` is the class of the
+defect ideal $`\mathfrak{J}_W = \prod_v \mathfrak{p}_v^{f_v(W)}` of any integral model $`W` of $`E`.
+This file proves that it is the complete obstruction: *$`E` has a globally minimal Weierstrass
+equation over $`O` if and only if its global-minimality class is trivial* (Silverman, _AEC_,
+Proposition VIII.8.2). In particular every elliptic curve over the fraction field of a principal
+ideal domain, such as $`\mathbb{Q}`, has a globally minimal equation (Corollary VIII.8.3).
 
-When the class is not trivial, the same patching keeps the defect at a single prime: **`E` has a
-sharp semi-global model at a height-one prime `v₀` — integral at `v₀`, minimal at every other
-prime, with obstruction exponent exactly one at `v₀` — if and only if its global-minimality class
-is the class of `𝔭_{v₀}`.**
+When the class is not trivial, the same patching keeps the defect at a single prime: *$`E` has a
+sharp semi-global model at a height-one prime $`v_0` — integral at $`v_0`, minimal at every other
+prime, with obstruction exponent exactly one at $`v_0` — if and only if its global-minimality class
+is the class of $`\mathfrak{p}_{v_0}`.*
 
 ## Main results
 
-* `WeierstrassCurve.globalMinimalityClass_eq_one_iff`: `globalMinimalityClass O E = 1` if and only
-  if some change of variables makes `E` globally minimal over `O`.
-* `WeierstrassCurve.exists_isGlobalMinimal_smul_of_weierstrassDefectIdeal_eq_span`: an integral
-  model with a principal defect ideal has a globally minimal model with the prescribed scaling
-  factor.
-* `WeierstrassCurve.exists_isGlobalMinimal_smul`: over the fraction field of a principal ideal
-  domain every elliptic curve has a globally minimal equation.
-* `WeierstrassCurve.exists_isSharpSemiGlobalMinimalAt_smul_of_coe_weierstrassDefectIdeal_eq`: an
-  integral model whose defect ideal is `(u) · 𝔭_{v₀}` has a sharp semi-global model at `v₀` with
-  scaling factor `u`.
-* `WeierstrassCurve.globalMinimalityClass_eq_classGroupMk_iff`: `globalMinimalityClass O E` is the
-  class of `𝔭_{v₀}` if and only if some change of variables makes `E` sharply semi-global at `v₀`.
+* {forward}`WeierstrassCurve.globalMinimalityClass_eq_one_iff`:
+  $`\operatorname{globalMinimalityClass}(O, E) = 1` if and only if some change of variables makes
+  $`E` globally minimal over $`O`.
+* {forward}`WeierstrassCurve.exists_isGlobalMinimal_smul_of_weierstrassDefectIdeal_eq_span`: an
+  integral model with a principal defect ideal has a globally minimal model with the prescribed
+  scaling factor.
+* {forward}`WeierstrassCurve.exists_isGlobalMinimal_smul`: over the fraction field of a principal
+  ideal domain every elliptic curve has a globally minimal equation.
+* {forward}`WeierstrassCurve.exists_isSharpSemiGlobalMinimalAt_smul_of_coe_weierstrassDefectIdeal_eq`:
+  an integral model whose defect ideal is $`(u) \cdot \mathfrak{p}_{v_0}` has a sharp semi-global
+  model at $`v_0` with scaling factor $`u`.
+* {forward}`WeierstrassCurve.globalMinimalityClass_eq_classGroupMk_iff`:
+  $`\operatorname{globalMinimalityClass}(O, E)` is the class of $`\mathfrak{p}_{v_0}` if and only if
+  some change of variables makes $`E` sharply semi-global at $`v_0`.
 
 ## The obstruction
 
 A globally minimal equation has trivial defect ideal, so a trivial global-minimality class is
-necessary. Conversely, if an integral model `W` has principal defect ideal `(g)`, then some change
-of variables with scaling factor `g` carries `W` to a globally minimal equation
-(`exists_isGlobalMinimal_smul_of_weierstrassDefectIdeal_eq_span`); this is the patching of local
-minimal models in Silverman's proof of VIII.8.2.
+necessary. Conversely, if an integral model $`W` has principal defect ideal $`(g)`, then some change
+of variables with scaling factor $`g` carries $`W` to a globally minimal equation
+({forward (full := WeierstrassCurve.exists_isGlobalMinimal_smul_of_weierstrassDefectIdeal_eq_span)}`exists_isGlobalMinimal_smul_of_weierstrassDefectIdeal_eq_span`);
+this is the patching of local minimal models in Silverman's proof of VIII.8.2.
 
-The sharp semi-global model is built by the same patching. If `𝔍_W = (u) · 𝔭_{v₀}`, then `u` has
-order `fᵥ(W)` at every `v ≠ v₀` and order `f_{v₀}(W) - 1` at `v₀`. The translation parameters are
-chosen exactly as for a globally minimal model, so the resulting equation is minimal away from
-`v₀`; at `v₀` it is the minimal local model rescaled by a change of variables whose `u⁻¹` is a
-uniformiser up to a unit, which keeps it integral and raises the obstruction exponent from zero to
-one.
+The sharp semi-global model is built by the same patching. If
+$`\mathfrak{J}_W = (u) \cdot \mathfrak{p}_{v_0}`, then $`u` has order $`f_v(W)` at every
+$`v \ne v_0` and order $`f_{v_0}(W) - 1` at $`v_0`. The translation parameters are chosen exactly as
+for a globally minimal model, so the resulting equation is minimal away from $`v_0`; at $`v_0` it is
+the minimal local model rescaled by a change of variables whose $`u^{-1}` is a uniformiser up to a
+unit, which keeps it integral and raises the obstruction exponent from zero to one.
 
-The argument uses nothing about `O` beyond finite approximation, so it is stated for an arbitrary
+The argument uses nothing about $`O` beyond finite approximation, so it is stated for an arbitrary
 Dedekind domain; the ring of integers of a number field is the case Silverman treats.
 
 ## References
 
-* [J. Silverman, *The Arithmetic of Elliptic Curves*][silverman2009], VII.1.3 and VIII.8.2–8.3.
+* {cite "silverman2009"}[J. Silverman, _The Arithmetic of Elliptic Curves_], VII.1.3 and
+  VIII.8.2–8.3.
 -/
 
 public section
@@ -77,9 +84,10 @@ variable {O : Type*} [CommRing O] [IsDedekindDomain O]
 
 /-! ### Comparing with a local change of variables at one prime -/
 
-/-- **The translation parameters of `C * D⁻¹` are integral at `v`** as soon as those of `C` agree
-with those of `D` to the orders `v (D.u) ^ 2`, `v (D.u)` and `v (D.u) ^ 3`, the last corrected by
-`D.s * (C.r - D.r)`. -/
+/-- *The translation parameters of $`C \cdot D^{-1}` are integral at {lean}`v`* as soon as those of
+{lean}`C` agree with those of {lean}`D` to the orders {lean}`v.valuation K D.u ^ 2`,
+{lean}`v.valuation K D.u` and {lean}`v.valuation K D.u ^ 3`, the last corrected by
+{lean}`D.s * (C.r - D.r)`. -/
 private theorem valuation_mul_inv_le_one (v : HeightOneSpectrum O) (C D : VariableChange K)
     (hr : v.valuation K (C.r - D.r) ≤ v.valuation K D.u ^ 2)
     (hs : v.valuation K (C.s - D.s) ≤ v.valuation K D.u)
@@ -99,10 +107,11 @@ private theorem valuation_mul_inv_le_one (v : HeightOneSpectrum O) (C D : Variab
   · rw [hBs, map_div₀]; exact (div_le_one₀ hD).2 hs
   · rw [hBt, map_div₀, map_pow]; exact (div_le_one₀ (pow_pos hD 3)).2 ht
 
-/-- **Minimality at `v` from approximation of a local minimalising change of variables.** If `D`
-carries `W` to a model minimal at `v`, then so does every `C` whose scaling factor has the same
-valuation as `D.u` and whose translation parameters approximate those of `D` as in
-`valuation_mul_inv_le_one`: these make `C * D⁻¹` defined over the localisation at `v`. -/
+/-- *Minimality at {lean}`v` from approximation of a local minimalising change of variables.* If
+{lean}`D` carries {lean}`W` to a model minimal at {lean}`v`, then so does every {lean}`C` whose
+scaling factor has the same valuation as {lean}`D.u` and whose translation parameters approximate
+those of {lean}`D` as in {name}`valuation_mul_inv_le_one`: these make $`C \cdot D^{-1}` defined over
+the localisation at {lean}`v`. -/
 private theorem isMinimal_smul_of_valuation_sub_le (v : HeightOneSpectrum O)
     (W : WeierstrassCurve K) (C D : VariableChange K)
     [IsMinimal (Localization.AtPrime v.asIdeal) (D • W)]
@@ -131,11 +140,12 @@ private theorem isMinimal_smul_of_valuation_sub_le (v : HeightOneSpectrum O)
   rw [hCW, ← hB]
   exact isMinimal_baseChange_smul _ _ _
 
-/-- **Integrality at `v` from approximation of a local change of variables.** If `D` carries `W`
-to a model integral at `v`, then so does every `C` whose translation parameters approximate those
-of `D` as in `valuation_mul_inv_le_one` and whose scaling factor has valuation at least that of
-`D.u`: then `C • W` is the transform of `D • W` by `C * D⁻¹`, whose `u⁻¹`, `r`, `s` and `t` are
-integral at `v`. -/
+/-- *Integrality at {lean}`v` from approximation of a local change of variables.* If {lean}`D`
+carries {lean}`W` to a model integral at {lean}`v`, then so does every {lean}`C` whose translation
+parameters approximate those of {lean}`D` as in {name}`valuation_mul_inv_le_one` and whose scaling
+factor has valuation at least that of {lean}`D.u`: then $`C \cdot W` is the transform of
+$`D \cdot W` by $`C \cdot D^{-1}`, whose $`u^{-1}`, $`r`, $`s` and $`t` are integral at {lean}`v`.
+-/
 private theorem isIntegral_smul_of_valuation_sub_le (v : HeightOneSpectrum O)
     (W : WeierstrassCurve K) (C D : VariableChange K)
     [IsIntegral (Localization.AtPrime v.asIdeal) (D • W)]
@@ -158,8 +168,8 @@ private theorem isIntegral_smul_of_valuation_sub_le (v : HeightOneSpectrum O)
 /-! ### The local data at every prime -/
 
 variable (O) in
-/-- **A local minimalising change of variables of an integral model at `v`.** Its scaling factor
-has valuation `exp (-fᵥ(W))`, and its translation parameters are integral at `v`. -/
+/-- *A local minimalising change of variables of an integral model at {lean}`v`.* Its scaling factor
+has valuation $`\exp (-f_v(W))`, and its translation parameters are integral at {lean}`v`. -/
 private theorem exists_isMinimal_smul_valuation (v : HeightOneSpectrum O)
     (W : WeierstrassCurve K) [W.IsElliptic] [IsIntegral O W] :
     ∃ D : VariableChange K, IsMinimal (Localization.AtPrime v.asIdeal) (D • W) ∧
@@ -191,7 +201,7 @@ private theorem ne_zero_of_weierstrassDefectIdeal_eq_span (W : WeierstrassCurve 
   rintro rfl
   exact weierstrassDefectIdeal_ne_bot O W (by rw [hg]; simp)
 
-/-- The valuation at `v` of a generator of the defect ideal is `exp (-fᵥ(W))`. -/
+/-- The valuation at {lean}`v` of a generator of the defect ideal is $`\exp (-f_v(W))`. -/
 private theorem valuation_eq_exp_neg_obstructionExponentAt (v : HeightOneSpectrum O)
     (W : WeierstrassCurve K) [W.IsElliptic] [IsIntegral O W] {g : O}
     (hg : weierstrassDefectIdeal O W = Ideal.span {g}) :
@@ -202,10 +212,10 @@ private theorem valuation_eq_exp_neg_obstructionExponentAt (v : HeightOneSpectru
 
 /-! ### Patching -/
 
-/-- **Approximation to the orders of the obstruction exponents.** Elements `x v` integral at every
-height-one prime are approximated by one `a : O` with `v (a - x v) ≤ exp (-fᵥ(W)) ^ m` for every
-`v`: finite approximation on the finitely many primes where `fᵥ(W) ≠ 0`, and integrality at the
-others, where the bound is `1`. -/
+/-- *Approximation to the orders of the obstruction exponents.* Elements $`x(v)` integral at every
+height-one prime are approximated by one $`a : O` with $`v (a - x v) \le \exp (-f_v(W))^m` for every
+$`v`: finite approximation on the finitely many primes where $`f_v(W) \ne 0`, and integrality at the
+others, where the bound is $`1`. -/
 private theorem exists_valuation_sub_le_exp_neg_obstructionExponentAt_pow
     (W : WeierstrassCurve K) [W.IsElliptic] [IsIntegral O W] (m : ℕ)
     (x : HeightOneSpectrum O → K) (hx : ∀ v : HeightOneSpectrum O, v.valuation K (x v) ≤ 1) :
@@ -247,11 +257,11 @@ private theorem exists_valuation_sub_le_exp_neg_obstructionExponentAt_pow
   rw [hv'.resolve_left v.isPrime.ne_top, mul_zero, Nat.cast_zero, neg_zero, WithZero.exp_zero]
   exact Valuation.map_sub_le _ (v.valuation_le_one a) (hx v)
 
-/-- **One global set of translation parameters for all the local changes of variables.** Given,
-at every height-one prime `v`, a change of variables `D v` with integral translation parameters,
-there are `r`, `s`, `t ∈ O` approximating those of `D v` at every `v` to the orders
-`exp (-fᵥ(W)) ^ 2`, `exp (-fᵥ(W))` and `exp (-fᵥ(W)) ^ 3`, the last corrected by
-`(D v).s * (r - (D v).r)` now that `r` is fixed. -/
+/-- *One global set of translation parameters for all the local changes of variables.* Given,
+at every height-one prime $`v`, a change of variables $`D(v)` with integral translation parameters,
+there are $`r`, $`s`, $`t \in O` approximating those of $`D(v)` at every $`v` to the orders
+$`\exp (-f_v(W))^2`, $`\exp (-f_v(W))` and $`\exp (-f_v(W))^3`, the last corrected by
+$`s_{D(v)} \cdot (r - r_{D(v)})` now that $`r` is fixed. -/
 private theorem exists_forall_valuation_sub_le (W : WeierstrassCurve K) [W.IsElliptic]
     [IsIntegral O W] (D : HeightOneSpectrum O → VariableChange K)
     (hDr : ∀ v : HeightOneSpectrum O, v.valuation K (D v).r ≤ 1)
@@ -277,10 +287,10 @@ private theorem exists_forall_valuation_sub_le (W : WeierstrassCurve K) [W.IsEll
   · rw [← pow_one (WithZero.exp _)]; exact hs v
   · rw [sub_sub]; exact ht v
 
-/-- **An integral model with principal defect ideal has a globally minimal model** (the patching
-step of Silverman VIII.8.2): if `g` generates the defect ideal of the integral model `W`, then some
-change of variables with scaling factor `g` carries `W` to an equation minimal at every height-one
-prime of `O`. -/
+/-- *An integral model with principal defect ideal has a globally minimal model* (the patching step
+of Silverman VIII.8.2): if {lean}`g` generates the defect ideal of the integral model {lean}`W`,
+then some change of variables with scaling factor {lean}`g` carries {lean}`W` to an equation minimal
+at every height-one prime of {lean}`O`. -/
 theorem exists_isGlobalMinimal_smul_of_weierstrassDefectIdeal_eq_span
     (W : WeierstrassCurve K) [W.IsElliptic]
     [IsIntegral O W] {g : O} (hg : weierstrassDefectIdeal O W = Ideal.span {g}) :
@@ -302,9 +312,10 @@ theorem exists_isGlobalMinimal_smul_of_weierstrassDefectIdeal_eq_span
 
 /-! ### Sharp semi-global models -/
 
-/-- **The orders of a generator of the defect ideal up to one prime.** If `𝔍_W = (u) · 𝔭_{v₀}` as
-fractional ideals, then `u ≠ 0`, `ord_v u` is the obstruction exponent `fᵥ(W)` at every `v ≠ v₀`,
-and `ord_{v₀} u` is one less than `f_{v₀}(W)`. -/
+/-- *The orders of a generator of the defect ideal up to one prime.* If
+$`\mathfrak{J}_W = (u) \cdot \mathfrak{p}_{v_0}` as fractional ideals, then $`u \ne 0`,
+$`\operatorname{ord}_v u` is the obstruction exponent $`f_v(W)` at every $`v \ne v_0`, and
+$`\operatorname{ord}_{v_0} u` is one less than $`f_{v_0}(W)`. -/
 private theorem ord_eq_obstructionExponentAt_of_coe_weierstrassDefectIdeal_eq
     (W : WeierstrassCurve K) [W.IsElliptic] [IsIntegral O W] {v₀ : HeightOneSpectrum O} {u : K}
     (hu : (weierstrassDefectIdeal O W : FractionalIdeal O⁰ K) =
@@ -332,11 +343,11 @@ private theorem ord_eq_obstructionExponentAt_of_coe_weierstrassDefectIdeal_eq
   · rw [hcount v, ite_eq_right_iff.2 fun h ↦ absurd h.symm hv, add_zero]
   · rw [hcount v₀, ite_eq_left_iff.2 fun h ↦ absurd rfl h, add_sub_cancel_right]
 
-/-- **An integral model whose defect ideal is `(u) · 𝔭_{v₀}` has a sharp semi-global model at
-`v₀` with scaling factor `u`.** The change of variables is minimal away from `v₀`, where `u` has
-the order of the defect, and leaves an obstruction exponent of exactly one at `v₀`, where the
-order of `u` falls one short of it. This is the patching step of Silverman VIII.8.2 with one
-prime kept back. -/
+/-- *An integral model whose defect ideal is $`(u) \cdot \mathfrak{p}_{v_0}` has a sharp semi-global
+model at {lean}`v₀` with scaling factor {lean}`u`.* The change of variables is minimal away from
+{lean}`v₀`, where {lean}`u` has the order of the defect, and leaves an obstruction exponent of
+exactly one at {lean}`v₀`, where the order of {lean}`u` falls one short of it. This is the patching
+step of Silverman VIII.8.2 with one prime kept back. -/
 theorem exists_isSharpSemiGlobalMinimalAt_smul_of_coe_weierstrassDefectIdeal_eq
     (W : WeierstrassCurve K) [W.IsElliptic] [IsIntegral O W] (v₀ : HeightOneSpectrum O) {u : K}
     (hu : (weierstrassDefectIdeal O W : FractionalIdeal O⁰ K) =
@@ -376,10 +387,10 @@ theorem exists_isSharpSemiGlobalMinimalAt_smul_of_coe_weierstrassDefectIdeal_eq
 
 variable (O)
 
-/-- **The global-minimality class is the obstruction to a globally minimal equation**
-(Silverman, *AEC*, Proposition VIII.8.2): an elliptic curve `E` over the fraction field `K` of a
-Dedekind domain `O` has a Weierstrass equation minimal at every height-one prime of `O` if and
-only if its global-minimality class in `ClassGroup O` is trivial. -/
+/-- *The global-minimality class is the obstruction to a globally minimal equation* (Silverman,
+_AEC_, Proposition VIII.8.2): an elliptic curve {lean}`E` over the fraction field {lean}`K` of a
+Dedekind domain {lean}`O` has a Weierstrass equation minimal at every height-one prime of {lean}`O`
+if and only if its global-minimality class in {lean}`ClassGroup O` is trivial. -/
 theorem globalMinimalityClass_eq_one_iff (E : WeierstrassCurve K) [E.IsElliptic] :
     globalMinimalityClass O E = 1 ↔ ∃ C : VariableChange K, IsGlobalMinimal O (C • E) := by
   constructor
@@ -410,13 +421,13 @@ theorem globalMinimalityClass_eq_one_iff (E : WeierstrassCurve K) [E.IsElliptic]
     rw [isGlobalMinimal_iff] at hC ⊢
     rwa [hW]
 
-/-- **The global-minimality class is the class of a height-one prime `v₀` exactly when the curve
-has a sharp semi-global model at `v₀`**: an equation integral at `v₀`, minimal at every other
-height-one prime, and with obstruction exponent one at `v₀`, so that its defect ideal is `𝔭_{v₀}`
-itself. No condition on `v₀` is needed, in particular none on its residue characteristic. Over the
-ring of integers of a number field every ideal class contains a prime, so every elliptic curve
-there has such a model at a suitable prime; that fact about class groups is not part of this
-statement. -/
+/-- *The global-minimality class is the class of a height-one prime {lean}`v₀` exactly when the
+curve has a sharp semi-global model at {lean}`v₀`*: an equation integral at {lean}`v₀`, minimal at
+every other height-one prime, and with obstruction exponent one at {lean}`v₀`, so that its defect
+ideal is $`\mathfrak{p}_{v_0}` itself. No condition on {lean}`v₀` is needed, in particular none on
+its residue characteristic. Over the ring of integers of a number field every ideal class contains a
+prime, so every elliptic curve there has such a model at a suitable prime; that fact about class
+groups is not part of this statement. -/
 theorem globalMinimalityClass_eq_classGroupMk_iff (E : WeierstrassCurve K) [E.IsElliptic]
     (v₀ : HeightOneSpectrum O) :
     globalMinimalityClass O E = v₀.classGroupMk ↔
@@ -443,10 +454,10 @@ theorem globalMinimalityClass_eq_classGroupMk_iff (E : WeierstrassCurve K) [E.Is
       globalMinimalityClass_eq_mk0_weierstrassDefectIdeal, classGroupMk_eq_mk0]
     exact congrArg ClassGroup.mk0 (Subtype.ext hJ)
 
-/-- **Over the fraction field of a principal ideal domain every elliptic curve has a globally
-minimal Weierstrass equation** (Silverman, *AEC*, Corollary VIII.8.3), the class group being
-trivial. This applies to `ℚ` over `ℤ`, and to a number field of class number one over its ring of
-integers. -/
+/-- *Over the fraction field of a principal ideal domain every elliptic curve has a globally minimal
+Weierstrass equation* (Silverman, _AEC_, Corollary VIII.8.3), the class group being trivial. This
+applies to $`\mathbb{Q}` over $`\mathbb{Z}`, and to a number field of class number one over its ring
+of integers. -/
 theorem exists_isGlobalMinimal_smul [IsPrincipalIdealRing O] (E : WeierstrassCurve K)
     [E.IsElliptic] : ∃ C : VariableChange K, IsGlobalMinimal O (C • E) :=
   have : Subsingleton (ClassGroup O) :=

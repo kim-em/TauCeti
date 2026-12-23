@@ -16,44 +16,52 @@ import TauCeti.NumberTheory.ArithmeticDirichletSeries.Estimates
 import TauCeti.NumberTheory.ArithmeticDirichletSeries.EulerProduct.Convolution.Basic
 import TauCeti.NumberTheory.ArithmeticFunction.LFunction
 import TauCeti.RingTheory.DedekindDomain.AdicValuation.Completion
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# Absolute convergence of the `L`-series of a Weierstrass curve
+# Absolute convergence of the $`L`-series of a Weierstrass curve
 
-Let `W` be a Weierstrass curve over a number field `K`. Mathlib's `WeierstrassCurve.LFunction`
-is the formal Euler product, over the height-one primes `𝔭` of `𝓞 K`, of the local factors
-`1 / f_𝔭(N𝔭⁻ˢ)`. This file proves that its Dirichlet series converges absolutely on `Re s > 3/2`.
+Let $`W` be a Weierstrass curve over a number field $`K`. Mathlib's
+{name}`WeierstrassCurve.LFunction` is the formal Euler product, over the height-one primes
+$`\mathfrak{p}` of $`\mathcal{O} K`, of the local factors
+$`1 / f_{\mathfrak{p}}(N\mathfrak{p}^{-s})`. This file proves that its Dirichlet series converges
+absolutely on $`\operatorname{Re} s > 3/2`.
 
-*Local bound.* At a prime with finite residue field of order `q`, the local polynomial factors
-over `ℂ` as `(1 - α T)(1 - β T)` with `|α|, |β| ≤ √q`: at good reduction `α` and `β` are the
-complex-conjugate roots of `T² - a T + q`, and the Hasse bound `a² ≤ 4q` gives `|α| = |β| = √q`;
-at bad reduction the polynomial is `1 - T`, `1 + T` or `1`. The `m`-th coefficient of the inverse
-`1 / f(T)` is `∑_{i + j = m} αⁱ βʲ`, of modulus at most `(m + 1) q^{m/2}`. These local
-inputs are proved in `TauCeti.AlgebraicGeometry.EllipticCurve.LocalPolynomial` and
-`TauCeti.AlgebraicGeometry.EllipticCurve.LFunction.LocalBounds`.
+_Local bound._ At a prime with finite residue field of order $`q`, the local polynomial factors over
+$`\mathbb{C}` as $`(1 - \alpha T)(1 - \beta T)` with $`|\alpha|, |\beta| \le \sqrt{q}`: at good
+reduction $`\alpha` and $`\beta` are the complex-conjugate roots of $`T^2 - a T + q`, and the Hasse
+bound $`a^2 \le 4q` gives $`|\alpha| = |\beta| = \sqrt{q}`; at bad reduction the polynomial is
+$`1 - T`, $`1 + T` or $`1`. The $`m`-th coefficient of the inverse $`1 / f(T)` is
+$`\sum_{i + j = m} \alpha^i \beta^j`, of modulus at most $`(m + 1) q^{m/2}`. These local inputs are
+proved in {module}`TauCeti.AlgebraicGeometry.EllipticCurve.LocalPolynomial` and
+{module}`TauCeti.AlgebraicGeometry.EllipticCurve.LFunction.LocalBounds`.
 
-*Global bound.* The coefficient `(m + 1)` at `q^m` is that of the local factor of `ζ_K(s)²` at
-`𝔭`. Comparing Euler products factor by factor, with weight `√n`, gives
-`|a_n(W)| ≤ √n ∑_{N𝔞 = n} d_K(𝔞)`, where `d_K(𝔞)` is the number of integral ideal divisors of
-`𝔞`. The majorant is the Dirichlet series of `ζ_K(s - 1/2)²`, which converges absolutely for
-`Re s > 3/2`. No ellipticity or modularity is used: the bound holds for the formal `L`-function of
-every Weierstrass equation, singular reductions having traces `0` and `±1`.
+_Global bound._ The coefficient $`(m + 1)` at $`q^m` is that of the local factor of $`\zeta_K(s)^2`
+at $`\mathfrak{p}`. Comparing Euler products factor by factor, with weight $`\sqrt{n}`, gives
+$`|a_n(W)| \le \sqrt{n} \sum_{N\mathfrak{a} = n} d_K(\mathfrak{a})`, where $`d_K(\mathfrak{a})` is
+the number of integral ideal divisors of $`\mathfrak{a}`. The majorant is the Dirichlet series of
+$`\zeta_K(s - 1/2)^2`, which converges absolutely for $`\operatorname{Re} s > 3/2`. No ellipticity
+or modularity is used: the bound holds for the formal $`L`-function of every Weierstrass equation,
+singular reductions having traces $`0` and $`\pm1`.
 
 ## Main results
 
-* `WeierstrassCurve.abs_LFunction_apply_le`: `|a_n(W)| ≤ √n ∑_{N𝔞 = n} d_K(𝔞)`.
-* `WeierstrassCurve.LSeriesSummable_LFunction`: the `L`-series converges absolutely on
-  `Re s > 3/2`.
-* `WeierstrassCurve.abscissaOfAbsConv_LFunction_le`: its abscissa of absolute convergence is at
-  most `3/2`.
-* `WeierstrassCurve.abs_LFunction_apply_le_card_divisors_mul_sqrt`: over `ℚ`,
-  `|a_n(E)| ≤ d(n) √n`.
+* {forward}`WeierstrassCurve.abs_LFunction_apply_le`:
+  $`|a_n(W)| \le \sqrt{n} \sum_{N\mathfrak{a} = n} d_K(\mathfrak{a})`.
+* {forward}`WeierstrassCurve.LSeriesSummable_LFunction`: the $`L`-series converges absolutely on
+  $`\operatorname{Re} s > 3/2`.
+* {forward}`WeierstrassCurve.abscissaOfAbsConv_LFunction_le`: its abscissa of absolute convergence
+  is at most $`3/2`.
+* {forward}`WeierstrassCurve.abs_LFunction_apply_le_card_divisors_mul_sqrt`: over $`\mathbb{Q}`,
+  $`|a_n(E)| \le d(n) \sqrt{n}`.
 
 ## References
 
-* [J. Silverman, *The Arithmetic of Elliptic Curves*][silverman2009], Theorem V.1.1 and
+* {cite "silverman2009"}[J. Silverman, _The Arithmetic of Elliptic Curves_], Theorem V.1.1 and
   Appendix C, §16.
-* J. E. Cremona, *Algorithms for Modular Elliptic Curves*, 2nd ed., §2.6.
+* J. E. Cremona, _Algorithms for Modular Elliptic Curves_, 2nd ed., §2.6.
 -/
 
 public section
@@ -67,9 +75,10 @@ section NumberField
 variable {K : Type*} [Field K] [NumberField K] (W : WeierstrassCurve K)
 
 open ArithmeticFunction IdealArithmeticFunction in
-/-- **The coefficient bound for the `L`-function of a Weierstrass curve over a number field**:
-`|a_n(W)| ≤ √n ∑_{N𝔞 = n} d_K(𝔞)`, where `𝔞` runs over the nonzero integral ideals of norm `n`
-and `d_K(𝔞)` is the number of integral ideal divisors of `𝔞` (`convolution 1 1`). -/
+/-- *The coefficient bound for the $`L`-function of a Weierstrass curve over a number field*:
+$`|a_n(W)| \le \sqrt{n} \sum_{N\mathfrak{a} = n} d_K(\mathfrak{a})`, where $`\mathfrak{a}` runs over
+the nonzero integral ideals of norm {lean}`n` and $`d_K(\mathfrak{a})` is the number of integral
+ideal divisors of $`\mathfrak{a}` ($`\operatorname{convolution}(1, 1)`). -/
 theorem abs_LFunction_apply_le (n : ℕ) :
     |(W.LFunction n : ℝ)| ≤ √n * ‖normCoeff K (convolution 1 1) n‖ := by
   have hcard (P : HeightOneSpectrum (𝓞 K)) :
@@ -96,8 +105,8 @@ theorem abs_LFunction_apply_le (n : ℕ) :
     (mul_le_mul_of_nonneg_left (le_abs_self _) (Real.sqrt_nonneg _))
 
 open IdealArithmeticFunction in
-/-- **The `L`-series of a Weierstrass curve converges absolutely on `Re s > 3/2`**, over every
-number field and for every Weierstrass equation, singular or not. -/
+/-- *The $`L`-series of a Weierstrass curve converges absolutely on $`\operatorname{Re} s > 3/2`*,
+over every number field and for every Weierstrass equation, singular or not. -/
 theorem LSeriesSummable_LFunction {s : ℂ} (hs : 3 / 2 < s.re) :
     LSeriesSummable (fun n ↦ (W.LFunction n : ℂ)) s := by
   have hZ : LSeriesSummable (normCoeff K 1) (s - 1 / 2) :=
@@ -113,16 +122,16 @@ theorem LSeriesSummable_LFunction {s : ℂ} (hs : 3 / 2 < s.re) :
     Real.rpow_sub hn', div_div_eq_mul_div, ← Real.sqrt_eq_rpow, mul_comm _ √_]
   exact div_le_div_of_nonneg_right (W.abs_LFunction_apply_le n) (by positivity)
 
-/-- The abscissa of absolute convergence of the `L`-series of a Weierstrass curve over a number
-field is at most `3/2`. -/
+/-- The abscissa of absolute convergence of the $`L`-series of a Weierstrass curve over a number
+field is at most $`3/2`. -/
 theorem abscissaOfAbsConv_LFunction_le :
     LSeries.abscissaOfAbsConv (fun n ↦ (W.LFunction n : ℂ)) ≤ 3 / 2 :=
   LSeries.abscissaOfAbsConv_le_of_forall_lt_LSeriesSummable fun _ hy ↦
     W.LSeriesSummable_LFunction (by rw [Complex.ofReal_re]; exact_mod_cast hy)
 
-/-- **The coefficient bound over `ℚ`**: `|a_n(E)| ≤ d(n) √n`, where `d(n)` is the number of divisors
-of `n`. This is `abs_LFunction_apply_le` over `ℚ`, where every positive integer is the norm of
-exactly one ideal. -/
+/-- *The coefficient bound over $`\mathbb{Q}`*: $`|a_n(E)| \le d(n) \sqrt{n}`, where $`d(n)` is the
+number of divisors of {lean}`n`. This is {name}`abs_LFunction_apply_le` over $`\mathbb{Q}`, where
+every positive integer is the norm of exactly one ideal. -/
 theorem abs_LFunction_apply_le_card_divisors_mul_sqrt (E : WeierstrassCurve ℚ) (n : ℕ) :
     |(E.LFunction n : ℝ)| ≤ n.divisors.card * √n := by
   have h := E.abs_LFunction_apply_le n

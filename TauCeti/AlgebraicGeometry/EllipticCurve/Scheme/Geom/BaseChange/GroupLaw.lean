@@ -11,50 +11,62 @@ public import TauCeti.AlgebraicGeometry.EllipticCurve.Scheme.Geom.Neg
 import TauCeti.AlgebraicGeometry.EllipticCurve.Scheme.Addition.Pointed
 import TauCeti.AlgebraicGeometry.EllipticCurve.Scheme.Geom.GroupLaw
 import TauCeti.CategoryTheory.Monoidal.Cartesian.Over
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The group law of an elliptic curve commutes with base change
 
-Let `E` be an elliptic curve over a scheme `S` and `E'` an elliptic curve over a scheme `S'`. A
-morphism `g : E' ⟶ E` lying over `f : S' ⟶ S` such that the square formed by `g`, `f` and the two
-structure morphisms is a pullback square, and carrying the zero section of `E'` to that of `E`,
-exhibits `E'` as the base change of `E` along `f`. This file shows that such a morphism carries
-the addition morphism of `E'` to that of `E`
-(`EllipticCurveGeom.addition_comp_of_isPullback`) and the negation morphism of `E'` to that of `E`
-(`EllipticCurveGeom.neg_comp_of_isPullback`). In particular the group law of the base change
-`E.baseChange f` is the base change of the group law of `E`, for every morphism `f : S' ⟶ S`
-(`EllipticCurveGeom.addition_baseChangeIso_hom_fst` and
-`EllipticCurveGeom.neg_baseChangeIso_hom_fst`).
+Let $`E` be an elliptic curve over a scheme $`S` and $`E'` an elliptic curve over a scheme $`S'`. A
+morphism $`g : E' \longrightarrow E` lying over $`f : S' \longrightarrow S` such that the square
+formed by $`g`, $`f` and the two structure morphisms is a pullback square, and carrying the zero
+section of $`E'` to that of $`E`, exhibits $`E'` as the base change of $`E` along $`f`. This file
+shows that such a morphism carries the addition morphism of $`E'` to that of $`E`
+({forward (full := TauCeti.AlgebraicGeometry.EllipticCurveGeom.addition_comp_of_isPullback)}`EllipticCurveGeom.addition_comp_of_isPullback`)
+and the negation morphism of $`E'` to that of $`E`
+({forward (full := TauCeti.AlgebraicGeometry.EllipticCurveGeom.neg_comp_of_isPullback)}`EllipticCurveGeom.neg_comp_of_isPullback`).
+In particular the group law of the base change
+{name (full := TauCeti.AlgebraicGeometry.EllipticCurveGeom.baseChange)}`EllipticCurveGeom.baseChange`
+of $`E` along $`f` is the base change of the group law of $`E`, for every morphism
+$`f : S' \longrightarrow S`
+({forward (full := TauCeti.AlgebraicGeometry.EllipticCurveGeom.addition_baseChangeIso_hom_fst)}`EllipticCurveGeom.addition_baseChangeIso_hom_fst`
+and
+{forward (full := TauCeti.AlgebraicGeometry.EllipticCurveGeom.neg_baseChangeIso_hom_fst)}`EllipticCurveGeom.neg_baseChangeIso_hom_fst`).
 
-The addition morphism of `E'` is characterised by its restrictions to the charts of any pointed
-Weierstrass atlas (`EllipticCurveGeom.eq_addition_of_atlas`). The charts of `E'` whose bases
-map over `f` into bases of charts of `E` form an atlas of `E'`
-(`EllipticCurveGeom.exists_chart_comp_baseMap`). On such a chart `k`, lying over a chart `c` of
-`E`, the morphism `g` restricts to a morphism from the restriction of `E'` to the base of `k` to
-the restriction of `E` to the base of `c` (`PointedWeierstrassChart.carrierMap`). Through the
-isomorphisms with the projective models of the equations of `k` and `c`, it is a base change
-square of projective models carrying the zero section to the zero section
-(`PointedWeierstrassChart.modelMap`), and the Bosma–Lenstra addition morphism
-commutes with such squares
-(`WeierstrassCurve.additionMorphism_comp_of_isPullback`). Compatibility with negation then
+The addition morphism of $`E'` is characterised by its restrictions to the charts of any pointed
+Weierstrass atlas
+({name (full := TauCeti.AlgebraicGeometry.EllipticCurveGeom.eq_addition_of_atlas)}`EllipticCurveGeom.eq_addition_of_atlas`).
+The charts of $`E'` whose bases map over $`f` into bases of charts of $`E` form an atlas of $`E'`
+({name (full := TauCeti.AlgebraicGeometry.EllipticCurveGeom.exists_chart_comp_baseMap)}`EllipticCurveGeom.exists_chart_comp_baseMap`).
+On such a chart $`k`, lying over a chart $`c` of $`E`, the morphism $`g` restricts to a morphism
+from the restriction of $`E'` to the base of $`k` to the restriction of $`E` to the base of $`c`
+({name (full := TauCeti.AlgebraicGeometry.PointedWeierstrassChart.carrierMap)}`PointedWeierstrassChart.carrierMap`).
+Through the isomorphisms with the projective models of the equations of $`k` and $`c`, it is a base
+change square of projective models carrying the zero section to the zero section
+({name (full := TauCeti.AlgebraicGeometry.PointedWeierstrassChart.modelMap)}`PointedWeierstrassChart.modelMap`),
+and the Bosma–Lenstra addition morphism commutes with such squares
+({name}`WeierstrassCurve.additionMorphism_comp_of_isPullback`). Compatibility with negation then
 follows from multiplication compatibility by
-`CategoryTheory.Over.inv_left_comp_of_mul_left_comp`.
+{name}`CategoryTheory.Over.inv_left_comp_of_mul_left_comp`.
 
 ## Main results
 
-* `TauCeti.AlgebraicGeometry.EllipticCurveGeom.addition_comp_of_isPullback` and
-  `TauCeti.AlgebraicGeometry.EllipticCurveGeom.neg_comp_of_isPullback`: a pointed morphism of
-  elliptic curves forming a pullback square over a morphism of bases carries the addition and
+* {forward}`TauCeti.AlgebraicGeometry.EllipticCurveGeom.addition_comp_of_isPullback` and
+  {forward}`TauCeti.AlgebraicGeometry.EllipticCurveGeom.neg_comp_of_isPullback`: a pointed morphism
+  of elliptic curves forming a pullback square over a morphism of bases carries the addition and
   negation morphisms of its source to those of its target.
-* `TauCeti.AlgebraicGeometry.EllipticCurveGeom.addition_baseChangeIso_hom_fst` and
-  `TauCeti.AlgebraicGeometry.EllipticCurveGeom.neg_baseChangeIso_hom_fst`: the projection from the
-  base change `E.baseChange f` to `E` carries the addition morphism and the negation morphism of
-  `E.baseChange f` to those of `E`.
+* {forward}`TauCeti.AlgebraicGeometry.EllipticCurveGeom.addition_baseChangeIso_hom_fst` and
+  {forward}`TauCeti.AlgebraicGeometry.EllipticCurveGeom.neg_baseChangeIso_hom_fst`: the projection
+  from the base change
+  {name (full := TauCeti.AlgebraicGeometry.EllipticCurveGeom.baseChange)}`EllipticCurveGeom.baseChange`
+  of $`E` along $`f` to $`E` carries the addition morphism and the negation morphism of
+  $`\operatorname{baseChange}(E, f)` to those of $`E`.
 
 ## References
 
-* N. M. Katz and B. Mazur, *Arithmetic Moduli of Elliptic Curves*, 2.1–2.2.
-* P. Deligne and M. Rapoport, *Les schémas de modules de courbes elliptiques*, II.1.
+* N. M. Katz and B. Mazur, _Arithmetic Moduli of Elliptic Curves_, 2.1–2.2.
+* P. Deligne and M. Rapoport, _Les schémas de modules de courbes elliptiques_, II.1.
 -/
 
 public section
@@ -126,10 +138,11 @@ private theorem pullbackMap_comp_addition {k : PointedWeierstrassChart E'.struct
     carrierMap_toTotal]
 
 include h0 in
-/-- **The addition morphism commutes with base change.** Let `g : E' ⟶ E` be a morphism of
-elliptic curves lying over `f : S' ⟶ S`, such that the square formed by `g`, `f` and the structure
-morphisms is a pullback square, and carrying the zero section of `E'` to that of `E`. Then `g`
-carries the addition morphism of `E'` to that of `E`. -/
+/-- *The addition morphism commutes with base change.* Let $`g : E' \longrightarrow E` be a morphism
+of elliptic curves lying over $`f : S' \longrightarrow S`, such that the square formed by {lean}`g`,
+{lean}`f` and the structure morphisms is a pullback square, and carrying the zero section of
+{lean}`E'` to that of {lean}`E`. Then {lean}`g` carries the addition morphism of {lean}`E'` to that
+of {lean}`E`. -/
 @[reassoc]
 theorem addition_comp_of_isPullback :
     E'.addition ≫ g = pullback.map _ _ _ _ g g f hg.w.symm hg.w.symm ≫ E.addition := by
@@ -144,10 +157,11 @@ theorem addition_comp_of_isPullback :
   · simp [μ, (k x).isPullback.w]
 
 include hg h0 in
-/-- **The negation morphism commutes with base change.** Let `g : E' ⟶ E` be a morphism of
-elliptic curves lying over `f : S' ⟶ S`, such that the square formed by `g`, `f` and the structure
-morphisms is a pullback square, and carrying the zero section of `E'` to that of `E`. Then `g`
-carries the negation morphism of `E'` to that of `E`. -/
+/-- *The negation morphism commutes with base change.* Let $`g : E' \longrightarrow E` be a morphism
+of elliptic curves lying over $`f : S' \longrightarrow S`, such that the square formed by {lean}`g`,
+{lean}`f` and the structure morphisms is a pullback square, and carrying the zero section of
+{lean}`E'` to that of {lean}`E`. Then {lean}`g` carries the negation morphism of {lean}`E'` to that
+of {lean}`E`. -/
 @[reassoc]
 theorem neg_comp_of_isPullback : E'.neg ≫ g = g ≫ E.neg := by
   apply Over.inv_left_comp_of_mul_left_comp (G := Over.mk E.structureMap)
@@ -158,8 +172,9 @@ theorem neg_comp_of_isPullback : E'.neg ≫ g = g ≫ E.neg := by
 
 variable (E) (f : S' ⟶ S)
 
-/-- **The addition morphism of a base change.** The projection from the base change
-`E.baseChange f` to `E` carries the addition morphism of `E.baseChange f` to that of `E`. -/
+/-- *The addition morphism of a base change.* The projection from the base change
+{lean}`E.baseChange f` to {lean}`E` carries the addition morphism of {lean}`E.baseChange f` to that
+of {lean}`E`. -/
 @[reassoc (attr := simp)]
 theorem addition_baseChangeIso_hom_fst :
     (E.baseChange f).addition ≫ (E.baseChangeIso f).hom ≫ pullback.fst E.structureMap f =
@@ -168,8 +183,9 @@ theorem addition_baseChangeIso_hom_fst :
         (E.isPullback_baseChange f).w.symm (E.isPullback_baseChange f).w.symm ≫ E.addition :=
   addition_comp_of_isPullback (E.isPullback_baseChange f) (by simp)
 
-/-- **The negation morphism of a base change.** The projection from the base change
-`E.baseChange f` to `E` carries the negation morphism of `E.baseChange f` to that of `E`. -/
+/-- *The negation morphism of a base change.* The projection from the base change
+{lean}`E.baseChange f` to {lean}`E` carries the negation morphism of {lean}`E.baseChange f` to that
+of {lean}`E`. -/
 @[reassoc (attr := simp)]
 theorem neg_baseChangeIso_hom_fst :
     (E.baseChange f).neg ≫ (E.baseChangeIso f).hom ≫ pullback.fst E.structureMap f =

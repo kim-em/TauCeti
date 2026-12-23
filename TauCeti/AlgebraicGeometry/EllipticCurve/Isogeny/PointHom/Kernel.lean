@@ -11,47 +11,60 @@ import TauCeti.AlgebraicGeometry.EllipticCurve.Affine.FunctionField.Translation.
 import TauCeti.AlgebraicGeometry.EllipticCurve.Isogeny.Hom.Kernel
 import TauCeti.AlgebraicGeometry.EllipticCurve.Isogeny.MulByInt.IsSepClosed
 import TauCeti.FieldTheory.FunctionField.Place.Zeros
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The kernel of a separable isogeny is the kernel of its point map
 
-An isogeny `φ : W₁ → W₂` has two kernels. `Isogeny.ker` is read off the function field: the points
-`P` whose translation `τ_P^*` fixes every function pulled back from `W₂`. The class-group point map
-`Isogeny.toPointHom` has an ordinary kernel, the points sent to `O₂`. For a separable isogeny over
-a separably closed field the two agree (Silverman III.4.10).
+An isogeny $`\varphi : W_1 \to W_2` has two kernels.
+{name (full := TauCeti.Isogeny.ker)}`Isogeny.ker` is read off the function field: the points $`P`
+whose translation $`\tau_P^*` fixes every function pulled back from $`W_2`. The class-group point
+map {name (full := TauCeti.Isogeny.toPointHom)}`Isogeny.toPointHom` has an ordinary kernel, the
+points sent to $`O_2`. For a separable isogeny over a separably closed field the two agree
+(Silverman III.4.10).
 
-Over any field, membership in the translation kernel is equivalent to vanishing under the
-action on rational points (`TauCeti.Isogeny.mem_ker_iff_pointMap_eq_zero`). For a separable
-isogeny over a separably closed field this action agrees with `toPointHom`
-(`TauCeti.Isogeny.Hom.pointMap_ofIsogeny_eq_toPointHom`), giving the comparison above.
+Over any field, membership in the translation kernel is equivalent to vanishing under the action on
+rational points ({name}`TauCeti.Isogeny.mem_ker_iff_pointMap_eq_zero`). For a separable isogeny over
+a separably closed field this action agrees with
+{name (full := TauCeti.Isogeny.toPointHom)}`toPointHom`
+({name}`TauCeti.Isogeny.Hom.pointMap_ofIsogeny_eq_toPointHom`), giving the comparison above.
 
-For a separable isogeny over a separably closed field, `translation_fieldPullback` gives
-`τ_P^* ∘ φ^* = φ^* ∘ τ_{φ(P)}^*` for every rational point `P`, where `φ(P) = φ.toPointHom P`.
-This is the function-field form of `φ(Q + P) = φ(Q) + φ(P)`. It is used to prove compatibility
-of the Weil pairing with dual isogenies and with the torsion tower.
+For a separable isogeny over a separably closed field,
+{forward (full := TauCeti.Isogeny.translation_fieldPullback)}`translation_fieldPullback` gives
+$`\tau_P^* \circ \varphi^* = \varphi^* \circ \tau_{\varphi(P)}^*` for every rational point $`P`,
+where $`\varphi(P)` is {name (full := TauCeti.Isogeny.toPointHom)}`toPointHom` of $`\varphi` applied
+to $`P`. This is the function-field form of $`\varphi(Q + P) = \varphi(Q) + \varphi(P)`. It is used
+to prove compatibility of the Weil pairing with dual isogenies and with the torsion tower.
 
-Under the same hypotheses the point kernel has `deg φ` elements, so `Isogeny.ker` does too.
-By the kernel count criterion in `Isogeny/Kernel.lean`, `F(W₁)` is Galois over the pulled-back
-field. Its Galois group consists of the translations by kernel points, and the pulled-back field
-is their fixed field.
+Under the same hypotheses the point kernel has $`\deg \varphi` elements, so
+{name (full := TauCeti.Isogeny.ker)}`Isogeny.ker` does too. By the kernel count criterion in
+{module}`TauCeti.AlgebraicGeometry.EllipticCurve.Isogeny.Kernel`, $`F(W_1)` is Galois over the
+pulled-back field. Its Galois group consists of the translations by kernel points, and the
+pulled-back field is their fixed field.
 
 ## Main results
 
-* `TauCeti.Isogeny.translation_fieldPullback`: **`τ_P^* ∘ φ^* = φ^* ∘ τ_{φ(P)}^*`** for a separable
-  isogeny over a separably closed field.
-* `TauCeti.Isogeny.mem_ker_iff_toPointHom_eq_zero`: a point lies in `Isogeny.ker` exactly when
-  the point map sends it to `O₂`.
-* `TauCeti.Isogeny.ker_eq_map_ker_toPointHom`: `Isogeny.ker` is the kernel of `toPointHom`.
-* `TauCeti.Isogeny.card_ker_eq_degree`: **`#ker φ = deg φ`** for a separable isogeny over a
+* {forward}`TauCeti.Isogeny.translation_fieldPullback`:
+  *$`\tau_P^* \circ \varphi^* = \varphi^* \circ \tau_{\varphi(P)}^*`* for a separable isogeny over a
   separably closed field.
-* `TauCeti.Isogeny.isGalois_fieldRange`,
-  `TauCeti.Isogeny.exists_mem_ker_translation_eq_of_mem_fixingSubgroup` and
-  `TauCeti.Isogeny.translationFixedField_ker`: `F(W₁)` is Galois over `φ^* F(W₂)` with group the
-  translations by `ker φ`, and `φ^* F(W₂)` is the fixed field of those translations.
+* {forward}`TauCeti.Isogeny.mem_ker_iff_toPointHom_eq_zero`: a point lies in
+  {name (full := TauCeti.Isogeny.ker)}`Isogeny.ker` exactly when the point map sends it to $`O_2`.
+* {forward}`TauCeti.Isogeny.ker_eq_map_ker_toPointHom`:
+  {name (full := TauCeti.Isogeny.ker)}`Isogeny.ker` is the kernel of
+  {name (full := TauCeti.Isogeny.toPointHom)}`toPointHom`.
+* {forward}`TauCeti.Isogeny.card_ker_eq_degree`: *$`\#\ker \varphi = \deg \varphi`* for a separable
+  isogeny over a separably closed field.
+* {forward}`TauCeti.Isogeny.isGalois_fieldRange`,
+  {forward}`TauCeti.Isogeny.exists_mem_ker_translation_eq_of_mem_fixingSubgroup` and
+  {forward}`TauCeti.Isogeny.translationFixedField_ker`: $`F(W_1)` is Galois over $`\varphi^* F(W_2)`
+  with group the translations by $`\ker \varphi`, and $`\varphi^* F(W_2)` is the fixed field of
+  those translations.
 
 ## References
 
-* [J. Silverman, *The Arithmetic of Elliptic Curves*][silverman2009], III.4.10.
+* {cite "silverman2009"}[J. Silverman, _The Arithmetic of Elliptic Curves_], III.4.10.
 -/
 
 public section
@@ -64,9 +77,10 @@ variable {F : Type*} [Field F] [DecidableEq F] [IsSepClosed F]
   {W₁ W₂ : WeierstrassCurve.Affine F} [W₁.IsElliptic] [W₂.IsElliptic]
   (φ : Isogeny W₁ W₂) [Algebra.IsSeparable φ.fieldPullback.fieldRange W₁.FunctionField]
 
-/-- Translation commutes with the pullback of a function regular at all affine points of `W₂`:
-at a point `Q` with `φ(Q)` and `φ(Q + P)` affine, both `τ_P^* φ^* z` and `φ^* τ_{φ(P)}^* z` take
-the value of `z` at `φ(Q + P) = φ(Q) + φ(P)`, so their difference has infinitely many zeros. -/
+/-- Translation commutes with the pullback of a function regular at all affine points of {lean}`W₂`:
+at a point $`Q` with $`\varphi(Q)` and $`\varphi(Q + P)` affine, both $`\tau_P^* \varphi^* z` and
+$`\varphi^* \tau_{\varphi(P)}^* z` take the value of {lean}`z` at
+$`\varphi(Q + P) = \varphi(Q) + \varphi(P)`, so their difference has infinitely many zeros. -/
 private theorem translation_fieldPullback_of_forall_exists {P : W₁.Point} {z : W₂.FunctionField}
     (hz : ∀ (x' y' : F) (h' : W₂.Nonsingular x' y'), ∃ c : F,
       (Place.ofPrime F W₂.FunctionField (CoordinateRing.pointPlace h'.1)).valuation
@@ -130,9 +144,10 @@ private theorem translation_fieldPullback_of_forall_exists {P : W₁.Point} {z :
   simp only [Set.mem_compl_iff, Set.mem_ofPred_eq, not_or] at hQ
   exact (Place.valuation_lt_one_iff_ord_pos _ hg0).mp (hzero Q hQ.1 hQ.2)
 
-/-- **Translation commutes with a separable isogeny**: `τ_P^* ∘ φ^* = φ^* ∘ τ_{φ(P)}^*` on the
-function field of `W₂`, over a separably closed field. This is the function-field form of
-`φ(Q + P) = φ(Q) + φ(P)`. -/
+/-- *Translation commutes with a separable isogeny*:
+$`\tau_P^* \circ \varphi^* = \varphi^* \circ \tau_{\varphi(P)}^*` on the function field of
+{lean}`W₂`, over a separably closed field. This is the function-field form of
+$`\varphi(Q + P) = \varphi(Q) + \varphi(P)`. -/
 theorem translation_fieldPullback (P : W₁.Point) (z : W₂.FunctionField) :
     translation W₁ (Point.equivBaseChangeSelf W₁ P) (φ.fieldPullback z) =
       φ.fieldPullback (translation W₂ (Point.equivBaseChangeSelf W₂ (φ.toPointHom P)) z) := by
@@ -158,21 +173,21 @@ theorem translation_fieldPullback (P : W₁.Point) (z : W₂.FunctionField) :
     fun x ↦ AlgHom.congr_fun hcoord x
   exact RingHom.congr_fun hext z
 
-/-- **A point lies in the kernel of a separable isogeny exactly when its point map kills it**, over
-a separably closed field: `τ_P^*` fixes the pulled-back function field if and only if
-`φ(P) = O₂` (Silverman III.4.10). -/
+/-- *A point lies in the kernel of a separable isogeny exactly when its point map kills it*, over
+a separably closed field: $`\tau_P^*` fixes the pulled-back function field if and only if
+$`\varphi(P) = O_2` (Silverman III.4.10). -/
 theorem mem_ker_iff_toPointHom_eq_zero (P : W₁.Point) :
     Point.equivBaseChangeSelf W₁ P ∈ φ.ker ↔ φ.toPointHom P = 0 := by
   rw [mem_ker_iff_pointMap_eq_zero, Hom.pointMap_ofIsogeny_eq_toPointHom]
 
-/-- **The kernel of a separable isogeny is the kernel of its point map**, over a separably closed
-field, carried along the identification of the points of `W₁` with those of its trivial base
+/-- *The kernel of a separable isogeny is the kernel of its point map*, over a separably closed
+field, carried along the identification of the points of {lean}`W₁` with those of its trivial base
 change. -/
 theorem ker_eq_map_ker_toPointHom :
     φ.ker = φ.toPointHom.ker.map (Point.equivBaseChangeSelf W₁ : W₁.Point →+ _) := by
   rw [ker_eq_map_ker_pointMapHom, Hom.pointMapHom_ofIsogeny_eq_toPointHom]
 
-/-- **The kernel of a separable isogeny has `deg φ` points** over a separably closed field
+/-- *The kernel of a separable isogeny has $`\deg \varphi` points* over a separably closed field
 (Silverman III.4.10(c)). -/
 -- Simplify before `mem_ker_iff` rewrites membership in the kernel subtype.
 @[simp↓] theorem card_ker_eq_degree : Nat.card φ.ker = φ.degree := by
@@ -181,8 +196,8 @@ theorem ker_eq_map_ker_toPointHom :
     (Point.equivBaseChangeSelf W₁).injective).toEquiv).symm
 
 omit [DecidableEq F] in
-/-- **The function field of `W₁` is Galois over the field pulled back along a separable isogeny**,
-over a separably closed field (Silverman III.4.10(b)). -/
+/-- *The function field of {lean}`W₁` is Galois over the field pulled back along a separable
+isogeny*, over a separably closed field (Silverman III.4.10(b)). -/
 theorem isGalois_fieldRange : IsGalois φ.fieldPullback.fieldRange W₁.FunctionField := by
   -- the kernel count needs decidable equality on `F`, which the conclusion does not mention
   classical
@@ -191,8 +206,8 @@ theorem isGalois_fieldRange : IsGalois φ.fieldPullback.fieldRange W₁.Function
 
 attribute [instance] isGalois_fieldRange
 
-/-- **Every automorphism of `F(W₁)` over the pulled-back field is the translation by a kernel
-point**, over a separably closed field (Silverman III.4.10(b)). -/
+/-- *Every automorphism of $`F(W_1)` over the pulled-back field is the translation by a kernel
+point*, over a separably closed field (Silverman III.4.10(b)). -/
 theorem exists_mem_ker_translation_eq_of_mem_fixingSubgroup
     {σ : W₁.FunctionField ≃ₐ[F] W₁.FunctionField}
     (hσ : σ ∈ φ.fieldPullback.fieldRange.fixingSubgroup) :
@@ -202,7 +217,7 @@ theorem exists_mem_ker_translation_eq_of_mem_fixingSubgroup
   exact ⟨P, mem_ker_iff.mpr fun z hz ↦ (IntermediateField.mem_fixingSubgroup_iff _ _).mp hσ z hz,
     rfl⟩
 
-/-- **The pulled-back field is the fixed field of the translations by the kernel**, over a
+/-- *The pulled-back field is the fixed field of the translations by the kernel*, over a
 separably closed field (Silverman III.4.10(b)). -/
 theorem translationFixedField_ker :
     translationFixedField W₁ φ.ker = φ.fieldPullback.fieldRange :=

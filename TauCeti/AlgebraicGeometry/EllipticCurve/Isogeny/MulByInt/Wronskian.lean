@@ -9,63 +9,74 @@ public import TauCeti.AlgebraicGeometry.EllipticCurve.Isogeny.MulByInt.Separabil
 -- Proof-only: the universal curve, which carries the elliptic hypothesis so the final statement
 -- need not.
 import TauCeti.AlgebraicGeometry.EllipticCurve.Universal
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The division-polynomial Wronskian at the generic point
 
-Multiplication by `n` scales the invariant differential, `[n]*ω = n ω` (Silverman III.5.3). Read
-through `ω = dx / u` with `u = 2y + a₁x + a₃`, and through `[n]*x = Φₙ / ΨSqₙ`, that single
-differential identity becomes an identity between division polynomials: the quotient rule turns
-`d([n]*x)` into the **Wronskian** `Φₙ' ΨSqₙ - Φₙ ΨSqₙ'` over `ΨSqₙ²`, and comparing coefficients
-of `dx` gives
+Multiplication by $`n` scales the invariant differential, $`[n]\cdot\omega = n(\omega)` (Silverman
+III.5.3). Read through $`\omega = dx / u` with $`u = 2y + a_1x + a_3`, and through
+$`[n]\cdot x = \Phi_n / \Psi\mathrm{Sq}_n`, that single differential identity becomes an identity
+between division polynomials: the quotient rule turns $`d([n]\cdot x)` into the *Wronskian*
+$`\Phi_n' \Psi\mathrm{Sq}_n - \Phi_n \Psi\mathrm{Sq}_n'` over $`\Psi\mathrm{Sq}_n^2`, and comparing
+coefficients of $`dx` gives
 
-`(Φₙ' ΨSqₙ - Φₙ ΨSqₙ') u = n ΨSqₙ² ([n]*u)`
+$`(\Phi_n' \Psi\mathrm{Sq}_n - \Phi_n \Psi\mathrm{Sq}_n')\, u = n\, \Psi\mathrm{Sq}_n^2\, ([n]\cdot u)`
 
-at the generic point. The other half rewrites `ΨSqₙ² ([n]*u)` as `preΨ_{2n} u`, through the two
-identities `ψc` is defined by, and the two together give the classical polynomial identity
+at the generic point. The other half rewrites $`\Psi\mathrm{Sq}_n^2\, ([n]\cdot u)` as
+$`\operatorname{pre\Psi}_{2n}\, u`, through the two identities {name}`WeierstrassCurve.ψc` is
+defined by, and the two together give the classical polynomial identity
 
-`Φₙ' ΨSqₙ - Φₙ ΨSqₙ' = n · preΨ_{2n}`  in  `F[X]`,
+$`\Phi_n' \Psi\mathrm{Sq}_n - \Phi_n \Psi\mathrm{Sq}_n' = n \cdot \operatorname{pre\Psi}_{2n}` in
+$`F[X]`,
 
-by cancelling `u` and descending along the injective `algebraMap F[X] → F(W)`.
+by cancelling $`u` and descending along the injective {name}`algebraMap` $`F[X] \to F(W)`.
 
-The identity is an *input* to the multiplicity-one step in the unramifiedness of `[n]`
-(Silverman III.4.10(c)), not that step itself. There the fibre polynomial `Φₙ - x_Q · ΨSqₙ` is
-differentiated at the `x`-coordinate of a preimage `P`, and the identity evaluates that derivative
-as `n · preΨ_{2n}(x_P) / ΨSqₙ(x_P)`. Concluding a *simple* root needs that quantity to be nonzero,
-which the identity alone does not give. It requires `(n : F) ≠ 0` — so the characteristic must not
-divide `n` — together with the numerator condition `preΨ_{2n}(x_P) ≠ 0` and the denominator
-condition `ΨSqₙ(x_P) ≠ 0`. Those two are **not** the same as `P ∉ ker [2n]`: since
-`ψ_{2n} = preΨ_{2n} ψ₂`, a `2`-torsion `P`, where `ψ₂(P) = 0`, can lie in `ker [2n]` with both
-of the factors above nonzero.
+The identity is an _input_ to the multiplicity-one step in the unramifiedness of $`[n]` (Silverman
+III.4.10(c)), not that step itself. There the fibre polynomial
+$`\Phi_n - x_Q \cdot \Psi\mathrm{Sq}_n` is differentiated at the $`x`-coordinate of a preimage $`P`,
+and the identity evaluates that derivative as
+$`n \cdot \operatorname{pre\Psi}_{2n}(x_P) / \Psi\mathrm{Sq}_n(x_P)`. Concluding a _simple_ root
+needs that quantity to be nonzero, which the identity alone does not give. It requires
+$`(n : F) \ne 0` — so the characteristic must not divide $`n` — together with the numerator
+condition $`\operatorname{pre\Psi}_{2n}(x_P) \ne 0` and the denominator condition
+$`\Psi\mathrm{Sq}_n(x_P) \ne 0`. Those two are *not* the same as $`P \notin \ker [2n]`: since
+$`\psi_{2n} = \operatorname{pre\Psi}_{2n} \psi_2`, a $`2`-torsion $`P`, where $`\psi_2(P) = 0`, can
+lie in $`\ker [2n]` with both of the factors above nonzero.
 
 ## Main results
 
-* `TauCeti.Isogeny.wronskian_Φ_ΨSq_mul_invariantDifferentialDenom`: the identity above.
-* `TauCeti.Isogeny.two_mul_omega_add_eq_psic` and `TauCeti.Isogeny.psi_mul_psic`: the two
-  identities characterising `psicFunctionField` — `2 ωₙ + a₁ φₙ ψₙ + a₃ ψₙ³ = ψcₙ` and
-  `ψₙ ψcₙ = ψ_{2n}` — at the generic point.
-* `TauCeti.Isogeny.psiFunctionField_cube_mul_fieldPullback_invariantDifferentialDenom`:
-  `ψₙ³ ([n]*u) = ψcₙ`, the first half of the `preΨ` bridge, and
-  `TauCeti.Isogeny.aeval_ΨSq_sq_mul_fieldPullback_invariantDifferentialDenom`:
-  `ΨSqₙ² ([n]*u) = preΨ_{2n} u`, the bridge itself.
-* `TauCeti.Isogeny.wronskian_Φ_ΨSq`: **the classical polynomial identity**
-  `Φₙ' ΨSqₙ - Φₙ ΨSqₙ' = n · preΨ_{2n}`, for every Weierstrass curve over every commutative ring
-  and every integer `n` — the function-field proof needs a field and an elliptic curve, but the
-  statement does not, and the universal curve discharges both once and for all.
+* {forward}`TauCeti.Isogeny.wronskian_Φ_ΨSq_mul_invariantDifferentialDenom`: the identity above.
+* {forward}`TauCeti.Isogeny.two_mul_omega_add_eq_psic` and {forward}`TauCeti.Isogeny.psi_mul_psic`:
+  the two identities characterising {name}`TauCeti.Isogeny.psicFunctionField` —
+  $`2 \omega_n + a_1 \phi_n \psi_n + a_3 \psi_n^3 = \psi\mathrm{c}_n` and
+  $`\psi_n \psi\mathrm{c}_n = \psi_{2n}` — at the generic point.
+* {forward}`TauCeti.Isogeny.psiFunctionField_cube_mul_fieldPullback_invariantDifferentialDenom`:
+  $`\psi_n^3\, ([n]\cdot u) = \psi\mathrm{c}_n`, the first half of the {name}`WeierstrassCurve.preΨ`
+  bridge, and {forward}`TauCeti.Isogeny.aeval_ΨSq_sq_mul_fieldPullback_invariantDifferentialDenom`:
+  $`\Psi\mathrm{Sq}_n^2\, ([n]\cdot u) = \operatorname{pre\Psi}_{2n}\, u`, the bridge itself.
+* {forward}`TauCeti.Isogeny.wronskian_Φ_ΨSq`: *the classical polynomial identity*
+  $`\Phi_n' \Psi\mathrm{Sq}_n - \Phi_n \Psi\mathrm{Sq}_n' = n \cdot \operatorname{pre\Psi}_{2n}`,
+  for every Weierstrass curve over every commutative ring and every integer $`n` — the
+  function-field proof needs a field and an elliptic curve, but the statement does not, and the
+  universal curve discharges both once and for all.
 
 ## References
 
-* [J. Silverman, *The Arithmetic of Elliptic Curves*][silverman2009], III.5.3.
+* {cite "silverman2009"}[J. Silverman, _The Arithmetic of Elliptic Curves_], III.5.3.
 
 ## Provenance
 
-AINTLIB (Chris Birkbeck), Apache-2.0, at commit `a302aeacd86053f9d5f991fbbf664e1cc1051d08`,
-proves the same identity as `divPoly_wronskian_identity_of_omega`, at
-`projects/HasseWeil/HasseWeil/Foundation/OmegaPullbackCoeff.lean:776`. There it is stated over a
-packaging of the scaling factor as `omegaPullbackCoeff`, and takes `a_{[n]} = n` as a hypothesis;
-TauCeti already proves the scaling identity itself
-(`pullbackDifferential_mulByIntIsogeny_invariantDifferential`), so no packaging is needed and the
-hypothesis is discharged. Only the quotient-rule computation is carried over.
+AINTLIB (Chris Birkbeck), Apache-2.0, at commit a302aeacd86053f9d5f991fbbf664e1cc1051d08, proves the
+same identity as the source's Wronskian lemma, at line 776 of the source file
+projects/HasseWeil/HasseWeil/Foundation/OmegaPullbackCoeff.lean. There it is stated over a packaging
+of the scaling factor as the source's omega pullback coefficient, and takes $`a_{[n]} = n` as a
+hypothesis; TauCeti already proves the scaling identity itself
+({name (full := TauCeti.Isogeny.pullbackDifferential_mulByIntIsogeny_invariantDifferential)}`pullbackDifferential_mulByIntIsogeny_invariantDifferential`),
+so no packaging is needed and the hypothesis is discharged. Only the quotient-rule computation is
+carried over.
 -/
 
 public section
@@ -78,13 +89,13 @@ open WeierstrassCurve.Affine
 
 variable {F : Type*} [Field F] (W : WeierstrassCurve.Affine F)
 
-/-- **The division-polynomial Wronskian at the generic point**:
+/-- *The division-polynomial Wronskian at the generic point*:
 
-`(Φₙ' ΨSqₙ - Φₙ ΨSqₙ') u = n ΨSqₙ² ([n]*u)`,
+$`(\Phi_n' \Psi\mathrm{Sq}_n - \Phi_n \Psi\mathrm{Sq}_n')\, u = n\, \Psi\mathrm{Sq}_n^2\, ([n]\cdot u)`,
 
-where `u = 2y + a₁x + a₃` is the denominator of the invariant differential. This is the
-function-field form of the Wronskian; the polynomial identity `wronskian_Φ_ΨSq` follows from it
-and the `preΨ` bridge below. -/
+where $`u = 2y + a_1x + a_3` is the denominator of the invariant differential. This is the
+function-field form of the Wronskian; the polynomial identity {forward}`wronskian_Φ_ΨSq` follows
+from it and the {name (full := WeierstrassCurve.preΨ)}`preΨ` bridge below. -/
 -- Proof: `[n]*ω = n ω` with `ω = dx/u` unfolded on both sides, the quotient rule applied to
 -- `[n]*x = Φₙ/ΨSqₙ`, and the common factor `dx` cancelled.
 theorem wronskian_Φ_ΨSq_mul_invariantDifferentialDenom [W.IsElliptic] {n : ℤ}
@@ -116,12 +127,15 @@ theorem wronskian_Φ_ΨSq_mul_invariantDifferentialDenom [W.IsElliptic] {n : ℤ
   field_simp at hscal
   linear_combination hscal
 
-/-! ### The `ψc` bridge
+/-! ### The {name}`WeierstrassCurve.ψc` bridge
 
-`[n]*u` is `u` read at the image point `(Φₙ/ΨSqₙ, ωₙ/ψₙ³)`, so clearing `ψₙ³` turns it into the
-left-hand side of `ω_spec`, the identity `ψc` is defined by. -/
+$`[n]\cdot u` is $`u` read at the image point $`(\Phi_n/\Psi\mathrm{Sq}_n, \omega_n/\psi_n^3)`, so
+clearing $`\psi_n^3` turns it into the left-hand side of
+{name (full := WeierstrassCurve.ω_spec)}`ω_spec`, the identity {name}`WeierstrassCurve.ψc` is
+defined by. -/
 
-/-- **The defining identity for `ψc` at the generic point**: `2 ωₙ + a₁ φₙ ψₙ + a₃ ψₙ³ = ψcₙ`. -/
+/-- *The defining identity for {name}`WeierstrassCurve.ψc` at the generic point*:
+$`2 \omega_n + a_1 \phi_n \psi_n + a_3 \psi_n^3 = \psi\mathrm{c}_n`. -/
 theorem two_mul_omega_add_eq_psic (n : ℤ) :
     2 * omegaFunctionField W n +
         algebraMap F W.FunctionField W.a₁ * phiFunctionField W n * psiFunctionField W n +
@@ -136,10 +150,11 @@ theorem two_mul_omega_add_eq_psic (n : ℤ) :
     omegaFunctionField_def, phiFunctionField_def, psiFunctionField_def,
     psicFunctionField_def] using h
 
-/-- **`ψₙ³ · ([n]*u) = ψcₙ`**, where `u = 2y + a₁x + a₃`.
+/-- *$`\psi_n^3 \cdot ([n]\cdot u) = \psi\mathrm{c}_n`*, where $`u = 2y + a_1x + a_3`.
 
-The first half of the bridge from `[n]*u` to the division polynomials; with `psi_mul_psic` it
-gives `aeval_ΨSq_sq_mul_fieldPullback_invariantDifferentialDenom`. -/
+The first half of the bridge from $`[n]\cdot u` to the division polynomials; with
+{forward}`psi_mul_psic` it gives
+{forward}`aeval_ΨSq_sq_mul_fieldPullback_invariantDifferentialDenom`. -/
 -- Proof: the pullback of `u` along `[n]` is `u` read at `(Φₙ/ΨSqₙ, ωₙ/ψₙ³)`, so clearing `ψₙ³`
 -- turns it into `2 ωₙ + a₁ φₙ ψₙ + a₃ ψₙ³`, the left-hand side of `ω_spec`.
 theorem psiFunctionField_cube_mul_fieldPullback_invariantDifferentialDenom [W.IsElliptic] {n : ℤ}
@@ -152,15 +167,16 @@ theorem psiFunctionField_cube_mul_fieldPullback_invariantDifferentialDenom [W.Is
     mulByIntX_def, mulByIntY_def, ← two_mul_omega_add_eq_psic]
   field_simp
 
-/-- **`ψₙ ψcₙ = ψ_{2n}` at the generic point**, the complement identity `ψc` is named for. -/
+/-- *$`\psi_n \psi\mathrm{c}_n = \psi_{2n}` at the generic point*, the complement identity
+{name}`WeierstrassCurve.ψc` is named for. -/
 theorem psi_mul_psic (n : ℤ) :
     psiFunctionField W n * psicFunctionField W n = psiFunctionField W (2 * n) := by
   have h := congrArg (fun p ↦ algebraMap W.CoordinateRing W.FunctionField
     (CoordinateRing.mk W p)) (W.ψ_mul_ψc n)
   simpa only [map_mul, psiFunctionField_def, psicFunctionField_def] using h
 
-/-- **`ψ₂` at the generic point is `u`.** Mathlib defines `ψ₂` as `polynomialY`, whose value at
-the generic point is `2y + a₁x + a₃`. -/
+/-- *$`\psi_2` at the generic point is $`u`.* Mathlib defines $`\psi_2` as {name}`polynomialY`,
+whose value at the generic point is $`2y + a_1x + a_3`. -/
 private theorem algebraMap_mk_psi_two :
     algebraMap W.CoordinateRing W.FunctionField (CoordinateRing.mk W W.ψ₂) =
       invariantDifferentialDenom W := by
@@ -172,17 +188,19 @@ private theorem algebraMap_mk_psi_two :
     ← IsScalarTower.algebraMap_apply, hC]
   ring
 
-/-- **`ψ_{2n}` at the generic point is `preΨ_{2n} · u`**, the `u`-shaped reading of
-`psiFunctionField_two_mul` that the bridge below consumes. -/
+/-- *$`\psi_{2n}` at the generic point is $`\operatorname{pre\Psi}_{2n} \cdot u`*, the $`u`-shaped
+reading of {name}`psiFunctionField_two_mul` that the bridge below consumes. -/
 private theorem psiFunctionField_two_mul_invariantDifferentialDenom (n : ℤ) :
     psiFunctionField W (2 * n) =
       algebraMap F[X] W.FunctionField (W.preΨ (2 * n)) * invariantDifferentialDenom W := by
   rw [psiFunctionField_two_mul, psiFunctionField_def, WeierstrassCurve.ψ_two,
     algebraMap_mk_psi_two]
 
-/-- **The `preΨ` bridge**: `ΨSqₙ² ([n]*u) = preΨ_{2n} u`.
+/-- *The {name (full := WeierstrassCurve.preΨ)}`preΨ` bridge*:
+$`\Psi\mathrm{Sq}_n^2\, ([n]\cdot u) = \operatorname{pre\Psi}_{2n}\, u`.
 
-With the Wronskian at the generic point this gives the polynomial identity `wronskian_Φ_ΨSq`. -/
+With the Wronskian at the generic point this gives the polynomial identity
+{forward}`wronskian_Φ_ΨSq`. -/
 -- Proof: `ΨSqₙ² = ψₙ⁴`, so the left-hand side is `ψₙ · (ψₙ³ ([n]*u)) = ψₙ ψcₙ = ψ_{2n}`, and
 -- `ψ_{2n} = preΨ_{2n} · ψ₂ = preΨ_{2n} · u`.
 theorem aeval_ΨSq_sq_mul_fieldPullback_invariantDifferentialDenom [W.IsElliptic] {n : ℤ}
@@ -196,7 +214,7 @@ theorem aeval_ΨSq_sq_mul_fieldPullback_invariantDifferentialDenom [W.IsElliptic
   ring
 
 /-- The Wronskian over an elliptic curve, the case the function-field argument proves directly.
-Private: `wronskian_Φ_ΨSq` below has no hypotheses at all and subsumes it. -/
+Private: {forward}`wronskian_Φ_ΨSq` below has no hypotheses at all and subsumes it. -/
 -- Proof: on an elliptic curve `ψₙ` vanishes at the generic point only for `n = 0`
 -- (`psiFunctionField_ne_zero_of_Δ_ne_zero`), and at `n = 0` both sides are `0` because
 -- `ΨSq₀ = 0` and `preΨ₀ = 0`. Away from `0` the two halves above give the identity over `F(W)`
@@ -224,8 +242,9 @@ section Universal
 
 open WeierstrassCurve WeierstrassCurve.Universal
 
-/-- The Wronskian for the universal curve over `ℤ[A₁,⋯,A₆]`. The universal curve becomes elliptic
-over `Universal.Field`, where the function-field argument applies, and `ℤ[A₁,⋯,A₆]` embeds there. -/
+/-- The Wronskian for the universal curve over $`\mathbb{Z}[A_1,\cdots,A_6]`. The universal curve
+becomes elliptic over {name}`Universal.Field`, where the function-field argument applies, and
+$`\mathbb{Z}[A_1,\cdots,A_6]` embeds there. -/
 private theorem universal_wronskian_Φ_ΨSq (n : ℤ) :
     derivative (curve.Φ n) * curve.ΨSq n - curve.Φ n * derivative (curve.ΨSq n) =
       C ((n : ℤ) : MvPolynomial Coeff ℤ) * curve.preΨ (2 * n) := by
@@ -237,13 +256,14 @@ private theorem universal_wronskian_Φ_ΨSq (n : ℤ) :
   simpa only [Polynomial.map_sub, Polynomial.map_mul, Polynomial.derivative_map, Polynomial.map_C,
     map_intCast, Polynomial.map_intCast] using h
 
-/-- **The division-polynomial Wronskian**, in its classical polynomial form:
+/-- *The division-polynomial Wronskian*, in its classical polynomial form:
 
-`Φₙ' ΨSqₙ - Φₙ ΨSqₙ' = n · preΨ_{2n}`  in  `R[X]`,
+$`\Phi_n' \Psi\mathrm{Sq}_n - \Phi_n \Psi\mathrm{Sq}_n' = n \cdot \operatorname{pre\Psi}_{2n}` in
+$`R[X]`,
 
-for **every** Weierstrass curve over **every** commutative ring and every integer `n`. It is a
+for *every* Weierstrass curve over *every* commutative ring and every integer {lean}`n`. It is a
 polynomial identity in the coefficients, so neither a field nor nonsingularity is needed: those
-are hypotheses of the *proof*, discharged once over the universal curve. -/
+are hypotheses of the _proof_, discharged once over the universal curve. -/
 theorem wronskian_Φ_ΨSq {R : Type*} [CommRing R] (W : WeierstrassCurve R) (n : ℤ) :
     derivative (W.Φ n) * W.ΨSq n - W.Φ n * derivative (W.ΨSq n) =
       C ((n : ℤ) : R) * W.preΨ (2 * n) := by

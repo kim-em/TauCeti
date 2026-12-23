@@ -6,36 +6,40 @@ Authors: The Tau Ceti contributors
 module
 
 public import TauCeti.AlgebraicGeometry.EllipticCurve.Scheme.TautologicalPoint
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Global functions on the projective Weierstrass model
 
-Let `W` be a Weierstrass curve over a commutative ring `R`. This file shows that the only global
-functions on the projective Weierstrass model `E = projModel W` are the constants: the structure
-morphism `E ⟶ Spec R` induces an isomorphism `R ≅ Γ(E, 𝒪_E)`
-(`WeierstrassCurve.isIso_appTop_projModelOver`). No hypothesis on `W` or on `R` is needed; in
-particular `W` need not be elliptic and `R` need not be reduced.
+Let $`W` be a Weierstrass curve over a commutative ring $`R`. This file shows that the only global
+functions on the projective Weierstrass model $`E = \operatorname{projModel}(W)` are the constants:
+the structure morphism $`E \longrightarrow \operatorname{Spec} R` induces an isomorphism
+$`R \cong \Gamma(E, \mathcal{O}_E)` ({forward}`WeierstrassCurve.isIso_appTop_projModelOver`). No
+hypothesis on $`W` or on $`R` is needed; in particular $`W` need not be elliptic and $`R` need not
+be reduced.
 
-The proof restricts a global function `h` to the **tautological point** `[x : y : 1]` of `E`, with
-values in the affine coordinate ring `R[W] = R[x, y] ⧸ (W(x, y))`
-(`WeierstrassCurve.tautologicalPoint`). This gives a function `g ∈ R[W]` on the affine curve.
-Through the Laurent expansion `R[W] → R⸨z⸩` at the point at infinity
-(`WeierstrassCurve.laurentExpansion`), the tautological point becomes the formal point
-`[z : -1 : w(z)]` along the zero section, which has values in the power series ring `R⟦z⟧`
-(`WeierstrassCurve.SpecMap_laurentExpansion_tautologicalPoint`). So the Laurent expansion of `g`
-is the power series obtained by restricting `h` to the formal point: `g` has no pole at infinity,
-and is therefore a constant. Finally the tautological point restricts to the chart `D₊(Z)`, which
-is scheme-theoretically dense in `E`, so `h` is determined by `g`.
+The proof restricts a global function $`h` to the *tautological point* $`[x : y : 1]` of $`E`, with
+values in the affine coordinate ring $`R[W] = R[x, y] / (W(x, y))`
+({name}`WeierstrassCurve.tautologicalPoint`). This gives a function $`g \in R[W]` on the affine
+curve. Through the Laurent expansion $`R[W] \to R(\!(z)\!)` at the point at infinity
+({name}`WeierstrassCurve.laurentExpansion`), the tautological point becomes the formal point
+$`[z : -1 : w(z)]` along the zero section, which has values in the power series ring $`R[\![z]\!]`
+({name}`WeierstrassCurve.SpecMap_laurentExpansion_tautologicalPoint`). So the Laurent expansion of
+$`g` is the power series obtained by restricting $`h` to the formal point: $`g` has no pole at
+infinity, and is therefore a constant. Finally the tautological point restricts to the chart
+$`D_+(Z)`, which is scheme-theoretically dense in $`E`, so $`h` is determined by $`g`.
 
 ## Main results
 
-* `WeierstrassCurve.isIso_appTop_projModelOver`: the global functions on the projective
+* {forward}`WeierstrassCurve.isIso_appTop_projModelOver`: the global functions on the projective
   Weierstrass model are the constants.
 
 ## References
 
-* [J. H. Silverman, *The Arithmetic of Elliptic Curves*][silverman2009], II.5.8 and IV.1.
-* N. M. Katz and B. Mazur, *Arithmetic Moduli of Elliptic Curves*, 2.1–2.2.
+* {cite "silverman2009"}[J. H. Silverman, _The Arithmetic of Elliptic Curves_], II.5.8 and IV.1.
+* N. M. Katz and B. Mazur, _Arithmetic Moduli of Elliptic Curves_, 2.1–2.2.
 -/
 
 public section
@@ -48,9 +52,10 @@ namespace WeierstrassCurve
 
 variable {R : Type u} [CommRing R] (W : WeierstrassCurve R)
 
-/-- **The global functions on the projective Weierstrass model are the constants.** The structure
-morphism `projModel W ⟶ Spec R` induces an isomorphism `Γ(Spec R, ⊤) ≅ Γ(projModel W, ⊤)`, for
-every Weierstrass curve `W` over every commutative ring `R`. -/
+/-- *The global functions on the projective Weierstrass model are the constants.* The structure
+morphism $`\operatorname{projModel}(W) \longrightarrow \operatorname{Spec} R` induces an isomorphism
+$`\Gamma(\operatorname{Spec} R, \top) \cong \Gamma(\operatorname{projModel}(W), \top)`, for every
+Weierstrass curve {lean}`W` over every commutative ring {lean}`R`. -/
 instance isIso_appTop_projModelOver : IsIso W.projModelOver.appTop := by
   -- `res h ∈ R[W]` is the restriction of a global function `h` to the tautological point
   let res (h : Γ(W.projModel, ⊤)) : W.toAffine.CoordinateRing :=

@@ -9,49 +9,55 @@ public import TauCeti.AlgebraicGeometry.EllipticCurve.Montgomery.Coordinates
 public import TauCeti.AlgebraicGeometry.EllipticCurve.PointCount
 public import TauCeti.Data.ZMod.GCD
 public import Mathlib.Algebra.Field.ZMod
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Stage-1 detection from Montgomery coordinate pairs
 
-Let `p ∣ n` be prime. If a raw pair over `ZMod n` reduces to a representative of the
-coordinate pair of `[m]P` over `ZMod p`, and `m` annihilates `P`, then `p` divides the gcd
-of its denominator with `n`. Annihilation follows either from divisibility by the point
-order or, by Lagrange's theorem, from divisibility by the native group's cardinality.
-For an elliptic model the latter is the projective point count.
+Let $`p \mid n` be prime. If a raw pair over {forward_lean}`ZMod n` reduces to a representative of
+the coordinate pair of $`[m]P` over {forward_lean}`ZMod p`, and $`m` annihilates $`P`, then $`p`
+divides the gcd of its denominator with $`n`. Annihilation follows either from divisibility by the
+point order or, by Lagrange's theorem, from divisibility by the native group's cardinality. For an
+elliptic model the latter is the projective point count.
 
 Only a vanishing cross difference with the coordinate pair is needed in the forward
 direction. The reduced raw pair may even be zero: annihilation still forces its
-denominator to vanish. Consequently these implications do not require `B ≠ 0`,
+denominator to vanish. Consequently these implications do not require $`B \ne 0`,
 ellipticity, or an odd characteristic. They apply to any pair with the stated
 coordinate relation, not just outputs of a particular formula.
 
-Divisibility by `p` alone need not give a proper factor: every prime divisor might divide
-the gcd. When `B ≠ 0` and the reduced representative is nonzero modulo `p`, divisibility
-`p ∣ gcd(R.z.val, n)` is equivalent to `addOrderOf P ∣ m` (`prime_dvd_gcd_iff_addOrderOf_dvd`);
-both `B ≠ 0` and nonzeroness of the reduced pair are needed for the converse, and divisibility by
-the full group cardinality cannot replace `addOrderOf P ∣ m`. For positive `n`, a nonzero
-reduction of the denominator modulo another divisor — in particular a nonzero representative of
-`[m]Q` modulo another prime `q ∣ n` with `B' ≠ 0` and `¬ addOrderOf Q ∣ m` — certifies that the
-gcd is strictly between `1` and `n`.
+Divisibility by $`p` alone need not give a proper factor: every prime divisor might divide the gcd.
+When $`B \ne 0` and the reduced representative is nonzero modulo $`p`, divisibility
+{forward_lean (ns := TauCeti.Montgomery)}`p ∣ Nat.gcd (R : Pair (ZMod n)).z.val n` is equivalent to
+$`\operatorname{addOrderOf}(P) \mid m`
+({forward (full := TauCeti.Montgomery.prime_dvd_gcd_iff_addOrderOf_dvd)}`prime_dvd_gcd_iff_addOrderOf_dvd`);
+both $`B \ne 0` and nonzeroness of the reduced pair are needed for the converse, and divisibility by
+the full group cardinality cannot replace $`\operatorname{addOrderOf}(P) \mid m`. For positive $`n`,
+a nonzero reduction of the denominator modulo another divisor — in particular a nonzero
+representative of $`[m]Q` modulo another prime $`q \mid n` with $`B' \ne 0` and
+$`\neg \operatorname{addOrderOf}(Q) \mid m` — certifies that the gcd is strictly between $`1` and
+$`n`.
 
 ## Main results
 
-* `TauCeti.Montgomery.prime_dvd_gcd_of_addOrderOf_dvd`,
-  `TauCeti.Montgomery.prime_dvd_gcd_of_card_dvd`, and
-  `TauCeti.Montgomery.prime_dvd_gcd_of_pointCount_dvd`: stage-1 prime-divisor detection from point
-  order, native group cardinality, and projective point count.
-* `TauCeti.Montgomery.prime_dvd_gcd_iff_addOrderOf_dvd`: exact stage-1 prime-divisor criterion for
-  `B ≠ 0` and a nonzero reduced representative.
-* `TauCeti.Montgomery.one_lt_gcd_and_gcd_lt_of_addOrderOf_dvd` and
-  `TauCeti.Montgomery.one_lt_gcd_and_gcd_lt_of_addOrderOf_dvd_of_not_dvd`: proper-factor
-  certificates from annihilation modulo `p` combined with nonvanishing, or non-divisibility of a
-  point order, modulo `q`.
+* {forward}`TauCeti.Montgomery.prime_dvd_gcd_of_addOrderOf_dvd`,
+  {forward}`TauCeti.Montgomery.prime_dvd_gcd_of_card_dvd`, and
+  {forward}`TauCeti.Montgomery.prime_dvd_gcd_of_pointCount_dvd`: stage-1 prime-divisor detection
+  from point order, native group cardinality, and projective point count.
+* {forward}`TauCeti.Montgomery.prime_dvd_gcd_iff_addOrderOf_dvd`: exact stage-1 prime-divisor
+  criterion for $`B \ne 0` and a nonzero reduced representative.
+* {forward}`TauCeti.Montgomery.one_lt_gcd_and_gcd_lt_of_addOrderOf_dvd` and
+  {forward}`TauCeti.Montgomery.one_lt_gcd_and_gcd_lt_of_addOrderOf_dvd_of_not_dvd`: proper-factor
+  certificates from annihilation modulo $`p` combined with nonvanishing, or non-divisibility of a
+  point order, modulo $`q`.
 
 ## References
 
-* H. W. Lenstra Jr., *Factoring integers with elliptic curves*, Ann. of Math. 126 (1987),
+* H. W. Lenstra Jr., _Factoring integers with elliptic curves_, Ann. of Math. 126 (1987),
   649–673, §2.
-* P. Zimmermann, *20 years of ECM*, ANTS VII (2006), author's submitted version, §1.1.
+* P. Zimmermann, _20 years of ECM_, ANTS VII (2006), author's submitted version, §1.1.
 -/
 
 public section
@@ -61,7 +67,7 @@ namespace TauCeti.Montgomery
 variable {n p m : ℕ} [Fact p.Prime] {A B : ZMod p}
 
 /-- If the point order divides the multiplier, any raw pair whose reduction has vanishing
-cross difference with the multiple's coordinate pair has denominator gcd divisible by `p`.
+cross difference with the multiple's coordinate pair has denominator gcd divisible by {lean}`p`.
 Nonzeroness of the reduced pair is not required. -/
 theorem prime_dvd_gcd_of_addOrderOf_dvd (hpn : p ∣ n)
     (P : (model A B).toAffine.Point) (R : Pair (ZMod n)) (hm : addOrderOf P ∣ m)
@@ -73,11 +79,12 @@ theorem prime_dvd_gcd_of_addOrderOf_dvd (hpn : p ∣ n)
     simpa using hR
   exact (R.z.dvd_gcd_val_iff_castHom_eq_zero hpn).mpr hz
 
-/-- **Exact stage-1 prime-divisor criterion.** When `B ≠ 0` and the raw pair `R` reduces to a
-nonzero representative of `[m]P` modulo `p`, the prime `p` divides `gcd(R.z.val, n)` if and only
-if `addOrderOf P` divides `m`. Both `B ≠ 0` and nonzeroness of the reduced pair are necessary for
-the converse, and divisibility by the full group cardinality cannot replace `addOrderOf P ∣ m` in
-the converse when `P` has smaller order. -/
+/-- *Exact stage-1 prime-divisor criterion.* When $`B \ne 0` and the raw pair {lean}`R` reduces to a
+nonzero representative of $`[m]P` modulo {lean}`p`, the prime {lean}`p` divides
+{lean}`Nat.gcd R.z.val n` if and only if {lean}`addOrderOf P` divides {lean}`m`. Both $`B \ne 0` and
+nonzeroness of the reduced pair are necessary for the converse, and divisibility by the full group
+cardinality cannot replace {lean}`addOrderOf P ∣ m` in the converse when {lean}`P` has smaller
+order. -/
 theorem prime_dvd_gcd_iff_addOrderOf_dvd (hpn : p ∣ n) (hB : B ≠ 0)
     (P : (model A B).toAffine.Point) (R : Pair (ZMod n))
     (hR0 : R.map (ZMod.castHom hpn (ZMod p)) ≠ 0)
@@ -86,9 +93,9 @@ theorem prime_dvd_gcd_iff_addOrderOf_dvd (hpn : p ∣ n) (hB : B ≠ 0)
   rw [R.z.dvd_gcd_val_iff_castHom_eq_zero hpn, ← Pair.map_z,
     z_eq_zero_iff_of_cross_coordinates_eq_zero hB hR0 hR, ← addOrderOf_dvd_iff_nsmul_eq_zero]
 
-/-- **Stage-1 detection by the native group cardinality.** A multiple of the group order
-annihilates every point, so a raw pair representing that multiple modulo `p` has denominator
-gcd divisible by `p`. No ellipticity assumption is needed on the monic model. -/
+/-- *Stage-1 detection by the native group cardinality.* A multiple of the group order
+annihilates every point, so a raw pair representing that multiple modulo {lean}`p` has denominator
+gcd divisible by {lean}`p`. No ellipticity assumption is needed on the monic model. -/
 theorem prime_dvd_gcd_of_card_dvd (hpn : p ∣ n)
     (P : (model A B).toAffine.Point) (R : Pair (ZMod n))
     (hm : Nat.card (model A B).toAffine.Point ∣ m)
@@ -106,8 +113,8 @@ theorem prime_dvd_gcd_of_pointCount_dvd [(model A B).IsElliptic] (hpn : p ∣ n)
   rw [WeierstrassCurve.pointCount_eq_card_point] at hm
   exact prime_dvd_gcd_of_card_dvd hpn P R hm hR
 
-/-- Stage-1 annihilation modulo `p`, together with a denominator nonzero modulo another
-divisor `q`, certifies a proper factor of the positive modulus. -/
+/-- Stage-1 annihilation modulo {lean}`p`, together with a denominator nonzero modulo another
+divisor {lean}`q`, certifies a proper factor of the positive modulus. -/
 theorem one_lt_gcd_and_gcd_lt_of_addOrderOf_dvd [NeZero n] (hpn : p ∣ n)
     (P : (model A B).toAffine.Point) (R : Pair (ZMod n)) (hm : addOrderOf P ∣ m)
     (hR : (R.map (ZMod.castHom hpn (ZMod p))).cross (coordinates A B (m • P)) = 0)
@@ -118,11 +125,11 @@ theorem one_lt_gcd_and_gcd_lt_of_addOrderOf_dvd [NeZero n] (hpn : p ∣ n)
       (prime_dvd_gcd_of_addOrderOf_dvd hpn P R hm hR)
   · exact hq
 
-/-- **Stage-1 proper-factor certification from point orders.** If `m` annihilates `P` modulo a
-prime `p ∣ n`, while modulo another prime `q ∣ n` the model has `B' ≠ 0`, `R` reduces to a nonzero
-representative of `[m]Q`, and `addOrderOf Q` does not divide `m`, then `gcd(R.z.val, n)` is
-strictly between `1` and `n`. Nonzeroness of `B` or of the reduction of `R` is not required at
-`p`. -/
+/-- *Stage-1 proper-factor certification from point orders.* If {lean}`m` annihilates {lean}`P`
+modulo a prime $`p \mid n`, while modulo another prime $`q \mid n` the model has $`B' \ne 0`,
+{lean}`R` reduces to a nonzero representative of $`[m]Q`, and {lean}`addOrderOf Q` does not divide
+{lean}`m`, then {lean}`Nat.gcd R.z.val n` is strictly between $`1` and {lean}`n`. Nonzeroness of
+{lean}`B` or of the reduction of {lean}`R` is not required at {lean}`p`. -/
 theorem one_lt_gcd_and_gcd_lt_of_addOrderOf_dvd_of_not_dvd [NeZero n] (hpn : p ∣ n)
     (P : (model A B).toAffine.Point) (R : Pair (ZMod n)) (hm : addOrderOf P ∣ m)
     (hRp : (R.map (ZMod.castHom hpn (ZMod p))).cross (coordinates A B (m • P)) = 0)

@@ -8,27 +8,32 @@ module
 public import TauCeti.AlgebraicGeometry.EllipticCurve.Projective.Chart.Basic
 public import Mathlib.RingTheory.TensorProduct.MvPolynomial
 public import Mathlib.RingTheory.TensorProduct.Quotient
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Base change of the standard Weierstrass charts
 
-The three standard affine charts of a projective Weierstrass cubic commute with arbitrary
-extension of the coefficient ring. The comparison is an algebra equivalence
-`S ⊗[R] ChartRing W i ≃ₐ[S] ChartRing (W.map (algebraMap R S)) i`, characterized on
-pure tensors by coefficient extension. No flatness or ellipticity assumption is needed.
+The three standard affine charts of a projective Weierstrass cubic commute with arbitrary extension
+of the coefficient ring. The comparison is an algebra equivalence
+$`S \otimes_R \operatorname{ChartRing}(W, i) \simeq_{\mathrm{alg}[S]} \operatorname{ChartRing}(\operatorname{map}(W, \operatorname{algebraMap}(R, S)), i)`,
+characterized on pure tensors by coefficient extension. No flatness or ellipticity assumption is
+needed.
 
 These comparisons give the affine pieces of base change for the projective cubic. The map
-`chartRingMap` also makes coefficient extension available for arbitrary ring homomorphisms.
-Its functoriality laws are `TauCeti.chartRingMap_id`,
-`TauCeti.chartRingMap_comp_chartRingMap`, and `TauCeti.chartRingMap_chartRingMap`.
+{forward (full := WeierstrassCurve.Projective.chartRingMap)}`chartRingMap` also makes coefficient
+extension available for arbitrary ring homomorphisms. Its functoriality laws are
+{forward}`TauCeti.chartRingMap_id`, {forward}`TauCeti.chartRingMap_comp_chartRingMap`, and
+{forward}`TauCeti.chartRingMap_chartRingMap`.
 
-The construction uses Mathlib's `Algebra.TensorProduct.tensorQuotientEquiv` and
-`MvPolynomial.algebraTensorAlgEquiv`.
+The construction uses Mathlib's {name}`Algebra.TensorProduct.tensorQuotientEquiv` and
+{name}`MvPolynomial.algebraTensorAlgEquiv`.
 
 ## References
 
-* [R. Hartshorne, *Algebraic Geometry*, II.3 (fibre products)][hartshorne1977]
-* N. M. Katz and B. Mazur, *Arithmetic Moduli of Elliptic Curves*, 2.2.
+* {cite "hartshorne1977"}[R. Hartshorne, _Algebraic Geometry_, II.3 (fibre products)]
+* N. M. Katz and B. Mazur, _Arithmetic Moduli of Elliptic Curves_, 2.2.
 -/
 
 public section
@@ -101,7 +106,7 @@ noncomputable def chartRingBaseChangeEquiv :
       (Ideal.quotientEquivAlg _ _ (MvPolynomial.algebraTensorAlgEquiv R S)
         (W.map_chartIdeal_tensor i))
 
-/-- The chart comparison sends `s ⊗ [p]` to `s • [map p]`. -/
+/-- The chart comparison sends $`s \otimes [p]` to $`s \cdot [\operatorname{map}(p)]`. -/
 private theorem chartRingBaseChangeEquiv_tmul_mk (s : S) (p : MvPolynomial (Fin 3) R) :
     W.chartRingBaseChangeEquiv i (s ⊗ₜ[R] Ideal.Quotient.mk _ p) =
       s • Ideal.Quotient.mk _ (MvPolynomial.map (algebraMap R S) p) := by
@@ -118,7 +123,7 @@ theorem chartRingBaseChangeEquiv_tmul (s : S) (x : W.ChartRing i) :
   obtain ⟨p, rfl⟩ := Ideal.Quotient.mk_surjective x
   simpa only [chartRingMap_mk] using W.chartRingBaseChangeEquiv_tmul_mk i s p
 
-/-- The inverse comparison recovers the original chart element as `1 ⊗ x` from its
+/-- The inverse comparison recovers the original chart element as $`1 \otimes x` from its
 coefficient extension. -/
 @[simp]
 theorem chartRingBaseChangeEquiv_symm_chartRingMap (x : W.ChartRing i) :

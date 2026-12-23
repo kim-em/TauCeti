@@ -11,33 +11,38 @@ public import TauCeti.AlgebraicGeometry.EllipticCurve.Affine.Point.MapAlong
 public import TauCeti.AlgebraicGeometry.EllipticCurve.Legendre.Descent
 public import TauCeti.AlgebraicGeometry.EllipticCurve.Legendre.TwoTorsion
 public import TauCeti.RingTheory.RootsOfUnity.FourthAndSixth
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# A half of `(0, 0)` on `y² = x³ - x`
+# A half of $`(0, 0)` on $`y^2 = x^3 - x`
 
-Let `K` be a field with `2 ≠ 0` and choose `i ∈ K` with `i² = -1`. On the Legendre curve
-`y² = x (x - 1) (x + 1) = x³ - x`, written as the scaled Legendre equation with `d = 1` and
-`l = -1` (which is `TauCeti.legendre (-1)` by `TauCeti.scaledLegendre_one`), the pair
-`(i, 1 - i)` is a point: `(1 - i)² = -2 i = i (i - 1) (i + 1)`. Its tangent meets the curve again
-at `(0, 0)`, so it is a half of the point of order two at the zero root and has exact order four.
-Its three split descent classes are those of `i`, `i - 1` and `i + 1`.
+Let $`K` be a field with $`2 \ne 0` and choose $`i \in K` with $`i^2 = -1`. On the Legendre curve
+$`y^2 = x (x - 1) (x + 1) = x^3 - x`, written as the scaled Legendre equation with $`d = 1` and
+$`l = -1` (which is {lean}`TauCeti.legendre (-1)` by {name}`TauCeti.scaledLegendre_one`), the pair
+$`(i, 1 - i)` is a point: $`(1 - i)^2 = -2 i = i (i - 1) (i + 1)`. Its tangent meets the curve again
+at $`(0, 0)`, so it is a half of the point of order two at the zero root and has exact order four.
+Its three split descent classes are those of $`i`, $`i - 1` and $`i + 1`.
 
-Over a finite field with `q` elements, such an `i` exists exactly when `q ≢ 3 mod 4`
-(`FiniteField.isSquare_neg_one_iff`), in particular when `q ≡ 5 mod 8`. The choice of `i` is
-preserved by field embeddings, and so is the half.
+Over a finite field with $`q` elements, such an $`i` exists exactly when $`q \not\equiv 3 \pmod 4`
+({name (scope := "Mathlib.NumberTheory.LegendreSymbol.QuadraticChar.Basic")}`FiniteField.isSquare_neg_one_iff`),
+in particular when $`q \equiv 5 \pmod 8`. The choice of $`i` is preserved by field embeddings, and
+so is the half.
 
 ## Main definitions
 
-* `TauCeti.scaledLegendreNegOneHalf`: the point `(i, 1 - i)` of `y² = x (x - 1) (x + 1)`.
+* {forward}`TauCeti.scaledLegendreNegOneHalf`: the point $`(i, 1 - i)` of
+  $`y^2 = x (x - 1) (x + 1)`.
 
 ## Main results
 
-* `TauCeti.two_nsmul_scaledLegendreNegOneHalf`: twice the point is `(0, 0)`.
-* `TauCeti.addOrderOf_scaledLegendreNegOneHalf`: the point has exact order four.
-* `TauCeti.scaledLegendreSquareClassEquiv_μ₀_scaledLegendreNegOneHalf`: its split descent
-  classes are `([i], [i - 1], [i + 1])`.
-* `TauCeti.mapAlong_scaledLegendreNegOneHalf`: field embeddings carry the half chosen by `i` to
-  the half chosen by the image of `i`.
+* {forward}`TauCeti.two_nsmul_scaledLegendreNegOneHalf`: twice the point is $`(0, 0)`.
+* {forward}`TauCeti.addOrderOf_scaledLegendreNegOneHalf`: the point has exact order four.
+* {forward}`TauCeti.scaledLegendreSquareClassEquiv_μ₀_scaledLegendreNegOneHalf`: its split descent
+  classes are $`([i], [i - 1], [i + 1])`.
+* {forward}`TauCeti.mapAlong_scaledLegendreNegOneHalf`: field embeddings carry the half chosen by
+  $`i` to the half chosen by the image of $`i`.
 
 ## Reference
 
@@ -53,8 +58,8 @@ open WeierstrassCurve WeierstrassCurve.Affine
 
 variable {K : Type*} [Field K] {i : K}
 
-/-- For `i² = -1` and `2 ≠ 0`, the pair `(i, 1 - i)` is nonsingular on
-`y² = x (x - 1) (x + 1)`. -/
+/-- For $`i^2 = -1` and $`2 \ne 0`, the pair $`(i, 1 - i)` is nonsingular on
+$`y^2 = x (x - 1) (x + 1)`. -/
 theorem nonsingular_scaledLegendreNegOneHalf (h2 : (2 : K) ≠ 0) (hi : i ^ 2 = -1) :
     (scaledLegendre (1 : K) (-1)).toAffine.Nonsingular i (1 - i) := by
   rw [nonsingular_iff', equation_scaledLegendre_iff]
@@ -64,8 +69,8 @@ theorem nonsingular_scaledLegendreNegOneHalf (h2 : (2 : K) ≠ 0) (hi : i ^ 2 = 
   simp only [a₁_of_isCharNeTwoNF, a₃_of_isCharNeTwoNF] at h
   exact mul_ne_zero h2 (sub_one_ne_zero_of_sq_eq_neg_one hi) (by linear_combination -h)
 
-/-- The chosen half `(i, 1 - i)` of `(0, 0)` on `y² = x (x - 1) (x + 1)`, for `i² = -1` and
-`2 ≠ 0`. -/
+/-- The chosen half $`(i, 1 - i)` of $`(0, 0)` on $`y^2 = x (x - 1) (x + 1)`, for $`i^2 = -1` and
+$`2 \ne 0`. -/
 def scaledLegendreNegOneHalf (h2 : (2 : K) ≠ 0) (hi : i ^ 2 = -1) :
     (scaledLegendre (1 : K) (-1)).toAffine.Point :=
   .some _ _ (nonsingular_scaledLegendreNegOneHalf h2 hi)
@@ -76,18 +81,18 @@ theorem scaledLegendreNegOneHalf_eq_some (h2 : (2 : K) ≠ 0) (hi : i ^ 2 = -1) 
       .some i (1 - i) (nonsingular_scaledLegendreNegOneHalf h2 hi) :=
   (rfl)
 
-/-- The first coordinate of the chosen half is `i`. -/
+/-- The first coordinate of the chosen half is {lean}`i`. -/
 @[simp] theorem xCoord_scaledLegendreNegOneHalf (h2 : (2 : K) ≠ 0) (hi : i ^ 2 = -1) :
     (scaledLegendreNegOneHalf h2 hi).xCoord = i :=
   Point.xCoord_some _
 
-/-- The second coordinate of the chosen half is `1 - i`. -/
+/-- The second coordinate of the chosen half is $`1 - i`. -/
 @[simp] theorem yCoord_scaledLegendreNegOneHalf (h2 : (2 : K) ≠ 0) (hi : i ^ 2 = -1) :
     (scaledLegendreNegOneHalf h2 hi).yCoord = 1 - i :=
   Point.yCoord_some _
 
-/-- The split descent classes of the chosen half, in the root order `0, 1, -1`, are those of
-`i`, `i - 1` and `i + 1`. -/
+/-- The split descent classes of the chosen half, in the root order $`0, 1, -1`, are those of
+{lean}`i`, $`i - 1` and $`i + 1`. -/
 @[simp]
 theorem scaledLegendreSquareClassEquiv_μ₀_scaledLegendreNegOneHalf
     [(scaledLegendre (1 : K) (-1)).IsElliptic] (h2 : (2 : K) ≠ 0) (hi : i ^ 2 = -1) :
@@ -105,8 +110,8 @@ theorem scaledLegendreSquareClassEquiv_μ₀_scaledLegendreNegOneHalf
     (ne_zero_of_sq_eq_neg_one hi) (sub_ne_zero.mp (sub_one_ne_zero_of_sq_eq_neg_one hi)) hi₂]
   simp only [one_mul, sub_neg_eq_add]
 
-/-- Transport along a field embedding preserves the chosen half, with `i` mapped into the target
-field. -/
+/-- Transport along a field embedding preserves the chosen half, with {lean}`i` mapped into the
+target field. -/
 theorem mapAlong_scaledLegendreNegOneHalf {L : Type*} [Field L] (f : K →+* L)
     (h2 : (2 : K) ≠ 0) (hi : i ^ 2 = -1) :
     cast (congrArg (fun W : WeierstrassCurve L ↦ W.toAffine.Point)
@@ -118,7 +123,7 @@ theorem mapAlong_scaledLegendreNegOneHalf {L : Type*} [Field L] (f : K →+* L)
 
 variable [DecidableEq K]
 
-/-- The chosen half doubles to the point `(0, 0)` at the zero root. -/
+/-- The chosen half doubles to the point $`(0, 0)` at the zero root. -/
 @[simp] theorem two_nsmul_scaledLegendreNegOneHalf (h2 : (2 : K) ≠ 0) (hi : i ^ 2 = -1) :
     2 • scaledLegendreNegOneHalf h2 hi =
       scaledLegendreRootPoint one_ne_zero (neg_ne_zero.mpr one_ne_zero)

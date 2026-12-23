@@ -15,78 +15,83 @@ import TauCeti.AlgebraicGeometry.EllipticCurve.IntegralModel
 import TauCeti.AlgebraicGeometry.EllipticCurve.Legendre
 import TauCeti.AlgebraicGeometry.EllipticCurve.MinimalModel.Basic
 import TauCeti.RingTheory.Valuation.ValuationRing.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Potential good reduction
 
-Let `R` be a discrete valuation ring with fraction field `K`. An elliptic curve over `K` has
-**potential good reduction** when it acquires good reduction after a finite extension of `K`:
-there are a finite extension `L / K` and a discrete valuation ring `S` with fraction field `L`
-dominating `R`, such that a minimal equation of the curve over `S` has good reduction.
+Let $`R` be a discrete valuation ring with fraction field $`K`. An elliptic curve over $`K` has
+*potential good reduction* when it acquires good reduction after a finite extension of $`K`:
+there are a finite extension $`L / K` and a discrete valuation ring $`S` with fraction field $`L`
+dominating $`R`, such that a minimal equation of the curve over $`S` has good reduction.
 
-The minimal model is taken *after* the base change. An equation that is minimal over `R` need not
-stay minimal over `S`, and Mathlib's `HasGoodReduction` holds only for minimal equations, so
-asking `HasGoodReduction S (W.baseChange L)` would make the predicate depend on the chosen model
-over `K`.
+The minimal model is taken _after_ the base change. An equation that is minimal over $`R` need not
+stay minimal over $`S`, and Mathlib's
+{forward_lean (ns := WeierstrassCurve.HasGoodReduction)}`HasGoodReduction` holds only for minimal
+equations, so asking {name}`WeierstrassCurve.HasGoodReduction` over $`S` of the base change
+{name}`WeierstrassCurve.baseChange` of $`W` to $`L` would make the predicate depend on the chosen
+model over $`K`.
 
-Over a complete `R` the valuation of `K` extends uniquely to `L` (Neukirch, *Algebraic Number
-Theory*, II.4.8), so the integral closure of `R` in `L` is the only discrete valuation ring
-with fraction field `L` dominating `R`; then `S` is forced and the definition is the usual one.
-For a general `R` the place of `L` above `R` is part of the data being quantified over.
+Over a complete $`R` the valuation of $`K` extends uniquely to $`L` (Neukirch, *Algebraic Number
+Theory*, II.4.8), so the integral closure of $`R` in $`L` is the only discrete valuation ring
+with fraction field $`L` dominating $`R`; then $`S` is forced and the definition is the usual one.
+For a general $`R` the place of $`L` above $`R` is part of the data being quantified over.
 
-The main result is the `j`-invariant criterion (Silverman VII.5.5): an elliptic curve has
-potential good reduction exactly when its `j`-invariant is **integral**. The necessary direction
-holds in every residue characteristic. Its proof reads `j = c₄ ³ / Δ` on a minimal model with good
-reduction over `S`, where `Δ` is a unit, and descends integrality from `S` to `R` because `R`, a
+The main result is the $`j`-invariant criterion (Silverman VII.5.5): an elliptic curve has potential
+good reduction exactly when its $`j`-invariant is *integral*. The necessary direction holds in every
+residue characteristic. Its proof reads $`j = c_4^3 / \Delta` on a minimal model with good reduction
+over $`S`, where $`\Delta` is a unit, and descends integrality from $`S` to $`R` because $`R`, a
 valuation ring, is integrally closed against every ring dominating it. In particular a curve with
-multiplicative reduction, whose `j`-invariant has a pole, never has potential good reduction.
+multiplicative reduction, whose $`j`-invariant has a pole, never has potential good reduction.
 
 The sufficient direction holds in every residue characteristic as well, by two normal forms, since
-`2` and `3` cannot both lie in the maximal ideal of `R`. In both cases the curve is first put in the
-normal form over a finite separable extension of `K`, whose `j`-invariant is still integral at a
-discrete valuation ring of the extension dominating `R`.
+$`2` and $`3` cannot both lie in the maximal ideal of $`R`. In both cases the curve is first put in
+the normal form over a finite separable extension of $`K`, whose $`j`-invariant is still integral at
+a discrete valuation ring of the extension dominating $`R`.
 
-* When `2` is a unit, the curve takes the Legendre form `y² = x (x - 1) (x + B)`, whose
-  `j`-invariant is `256 (B² + B + 1)³ / (B² (B + 1)²)`. If it is integral then so are `B`, `1 / B`
-  and `-1 / (B + 1)`, being roots of a monic polynomial with integral coefficients, so the
-  discriminant `16 B² (B + 1)²` is a unit.
-* When `3` is a unit, the curve takes the Deuring normal form `y² + axy + y = x³`, whose
-  `j`-invariant is `a³ (a³ - 24)³ / (a³ - 27)`. If it is integral then so is `a`, a root of a monic
-  polynomial with integral coefficients, and the discriminant `a³ - 27` divides `3⁶`, so it is a
-  unit.
+* When $`2` is a unit, the curve takes the Legendre form $`y^2 = x (x - 1) (x + B)`, whose
+  $`j`-invariant is $`256 (B^2 + B + 1)^3 / (B^2 (B + 1)^2)`. If it is integral then so are $`B`,
+  $`1 / B` and $`-1 / (B + 1)`, being roots of a monic polynomial with integral coefficients, so the
+  discriminant $`16 B^2 (B + 1)^2` is a unit.
+* When $`3` is a unit, the curve takes the Deuring normal form $`y^2 + axy + y = x^3`, whose
+  $`j`-invariant is $`a^3 (a^3 - 24)^3 / (a^3 - 27)`. If it is integral then so is $`a`, a root of a
+  monic polynomial with integral coefficients, and the discriminant $`a^3 - 27` divides $`3^6`, so
+  it is a unit.
 
 ## Main definitions
 
-* `WeierstrassCurve.HasPotentialGoodReduction`: good reduction after some finite extension.
+* {forward}`WeierstrassCurve.HasPotentialGoodReduction`: good reduction after some finite extension.
 
 ## Main results
 
-* `WeierstrassCurve.HasGoodReduction.hasPotentialGoodReduction`: good reduction is potentially
-  good.
-* `WeierstrassCurve.hasPotentialGoodReduction_smul`: potential good reduction is invariant under
-  a change of variables.
-* `WeierstrassCurve.HasGoodReduction.isInteger_j`: a minimal equation with good reduction has
-  integral `j`-invariant.
-* `WeierstrassCurve.HasPotentialGoodReduction.isElliptic`: a curve with potential good reduction
-  is elliptic.
-* `WeierstrassCurve.HasPotentialGoodReduction.isInteger_j`: a curve with potential good reduction
-  has integral `j`-invariant.
-* `WeierstrassCurve.HasMultiplicativeReduction.not_isInteger_j` and
-  `WeierstrassCurve.HasMultiplicativeReduction.not_hasPotentialGoodReduction`: multiplicative
-  reduction gives a nonintegral `j`-invariant, so it is not potentially good.
-* `WeierstrassCurve.hasGoodReduction_freyCurve_one`: a curve `y² = x (x - 1) (x + B)` in Legendre
-  form with integral `j`-invariant has good reduction where `2` is a unit.
-* `WeierstrassCurve.hasGoodReduction_deuringNormalForm`: a curve `y² + axy + y = x³` in Deuring
-  normal form with integral `j`-invariant has good reduction where `3` is a unit.
-* `WeierstrassCurve.hasPotentialGoodReduction_of_isInteger_j` and
-  `WeierstrassCurve.hasPotentialGoodReduction_iff_isInteger_j`: a curve with integral
-  `j`-invariant has potential good reduction, so the criterion is an equivalence.
+* {forward}`WeierstrassCurve.HasGoodReduction.hasPotentialGoodReduction`: good reduction is
+  potentially good.
+* {forward}`WeierstrassCurve.hasPotentialGoodReduction_smul`: potential good reduction is invariant
+  under a change of variables.
+* {forward}`WeierstrassCurve.HasGoodReduction.isInteger_j`: a minimal equation with good reduction
+  has integral $`j`-invariant.
+* {forward}`WeierstrassCurve.HasPotentialGoodReduction.isElliptic`: a curve with potential good
+  reduction is elliptic.
+* {forward}`WeierstrassCurve.HasPotentialGoodReduction.isInteger_j`: a curve with potential good
+  reduction has integral $`j`-invariant.
+* {forward}`WeierstrassCurve.HasMultiplicativeReduction.not_isInteger_j` and
+  {forward}`WeierstrassCurve.HasMultiplicativeReduction.not_hasPotentialGoodReduction`:
+  multiplicative reduction gives a nonintegral $`j`-invariant, so it is not potentially good.
+* {forward}`WeierstrassCurve.hasGoodReduction_freyCurve_one`: a curve $`y^2 = x (x - 1) (x + B)` in
+  Legendre form with integral $`j`-invariant has good reduction where $`2` is a unit.
+* {forward}`WeierstrassCurve.hasGoodReduction_deuringNormalForm`: a curve $`y^2 + axy + y = x^3` in
+  Deuring normal form with integral $`j`-invariant has good reduction where $`3` is a unit.
+* {forward}`WeierstrassCurve.hasPotentialGoodReduction_of_isInteger_j` and
+  {forward}`WeierstrassCurve.hasPotentialGoodReduction_iff_isInteger_j`: a curve with integral
+  $`j`-invariant has potential good reduction, so the criterion is an equivalence.
 
 ## References
 
-* [J. Silverman, *The Arithmetic of Elliptic Curves*][silverman2009], VII.5.4, VII.5.5 and
+* {cite "silverman2009"}[J. Silverman, _The Arithmetic of Elliptic Curves_], VII.5.4, VII.5.5 and
   Appendix A, Proposition 1.3.
-* J. Neukirch, *Algebraic Number Theory*, II.4.8.
+* J. Neukirch, _Algebraic Number Theory_, II.4.8.
 -/
 
 public section
@@ -101,13 +106,13 @@ section
 
 variable (R : Type v) [CommRing R] {K : Type u} [Field K] [Algebra R K]
 
-/-- **Potential good reduction**: after some finite extension `L` of `K`, at some discrete
-valuation ring `S` with fraction field `L` dominating `R`, a minimal equation of `W` has good
-reduction. The maps `R → S → L` and `R → K → L` are required to agree, so that `S` lies over `R`.
-The field `L` and the ring `S` are taken in the universe of `K`.
+/-- *Potential good reduction*: after some finite extension $`L` of {lean}`K`, at some discrete
+valuation ring $`S` with fraction field $`L` dominating {lean}`R`, a minimal equation of {lean}`W`
+has good reduction. The maps $`R \to S \to L` and $`R \to K \to L` are required to agree, so that
+$`S` lies over {lean}`R`. The field $`L` and the ring $`S` are taken in the universe of {lean}`K`.
 
-Over a complete `R`, the integral closure of `R` in `L` is the only such ring `S`, so this is the
-usual notion of good reduction over the ring of integers of a finite extension. -/
+Over a complete {lean}`R`, the integral closure of {lean}`R` in $`L` is the only such ring $`S`, so
+this is the usual notion of good reduction over the ring of integers of a finite extension. -/
 def HasPotentialGoodReduction (W : WeierstrassCurve K) : Prop :=
   ∃ (L : Type u) (_ : Field L) (_ : Algebra K L) (_ : FiniteDimensional K L)
     (S : Type u) (_ : CommRing S) (_ : IsDomain S) (_ : IsDiscreteValuationRing S)
@@ -117,7 +122,7 @@ def HasPotentialGoodReduction (W : WeierstrassCurve K) : Prop :=
 
 variable {R} in
 /-- Potential good reduction unfolded: good reduction of a minimal equation after a finite
-extension, at a discrete valuation ring dominating `R`. -/
+extension, at a discrete valuation ring dominating {lean}`R`. -/
 theorem hasPotentialGoodReduction_iff {W : WeierstrassCurve K} :
     W.HasPotentialGoodReduction R ↔
       ∃ (L : Type u) (_ : Field L) (_ : Algebra K L) (_ : FiniteDimensional K L)
@@ -128,9 +133,9 @@ theorem hasPotentialGoodReduction_iff {W : WeierstrassCurve K} :
           ((W.baseChange L).minimal S).HasGoodReduction S :=
   Iff.rfl
 
-/-- **Introducing potential good reduction** from a finite extension `L / K` and a discrete
-valuation ring `S` with fraction field `L`, dominating `R`, over which a minimal equation of `W`
-has good reduction. -/
+/-- *Introducing potential good reduction* from a finite extension $`L / K` and a discrete valuation
+ring {lean}`S` with fraction field {lean}`L`, dominating {lean}`R`, over which a minimal equation of
+{lean}`W` has good reduction. -/
 theorem HasPotentialGoodReduction.intro {W : WeierstrassCurve K} (L : Type u) [Field L]
     [Algebra K L] [FiniteDimensional K L] (S : Type u) [CommRing S] [IsDomain S]
     [IsDiscreteValuationRing S] [Algebra S L] [IsFractionRing S L] [Algebra R S]
@@ -140,7 +145,7 @@ theorem HasPotentialGoodReduction.intro {W : WeierstrassCurve K} (L : Type u) [F
     W.HasPotentialGoodReduction R :=
   ⟨L, ‹_›, ‹_›, ‹_›, S, ‹_›, ‹_›, ‹_›, ‹_›, ‹_›, ‹_›, ‹_›, h, hW⟩
 
-/-- **Potential good reduction is invariant under a change of variables**, so it is a property
+/-- *Potential good reduction is invariant under a change of variables*, so it is a property
 of the curve rather than of the equation presenting it. -/
 @[simp]
 theorem hasPotentialGoodReduction_smul (D : VariableChange K) (W : WeierstrassCurve K) :
@@ -153,7 +158,7 @@ theorem hasPotentialGoodReduction_smul (D : VariableChange K) (W : WeierstrassCu
   refine .intro R L S hRS ?_
   rwa [baseChange, ← map_variableChange, hasGoodReduction_minimal_smul_iff]
 
-/-- **A curve with potential good reduction is elliptic**: its discriminant becomes a unit after
+/-- *A curve with potential good reduction is elliptic*: its discriminant becomes a unit after
 the finite extension at which a minimal equation has good reduction, so it is nonzero. -/
 theorem HasPotentialGoodReduction.isElliptic {W : WeierstrassCurve K}
     (h : W.HasPotentialGoodReduction R) : W.IsElliptic := by
@@ -166,10 +171,10 @@ theorem HasPotentialGoodReduction.isElliptic {W : WeierstrassCurve K}
 
 variable [IsDomain R] [IsDiscreteValuationRing R] [IsFractionRing R K]
 
-/-! ### The `j`-invariant -/
+/-! ### The {name}`j`-invariant -/
 
-/-- **A minimal equation with good reduction has integral `j`-invariant**: its `c₄` is integral
-and its discriminant is a unit, so `j = c₄ ³ / Δ` is integral. -/
+/-- *A minimal equation with good reduction has integral {name}`j`-invariant*: its {name}`c₄` is
+integral and its discriminant is a unit, so $`j = c_4^3 / \Delta` is integral. -/
 theorem HasGoodReduction.isInteger_j {W : WeierstrassCurve K} [W.IsElliptic]
     (h : W.HasGoodReduction R) : IsLocalization.IsInteger R W.j := by
   have := h.toIsMinimal
@@ -184,8 +189,8 @@ theorem HasGoodReduction.isInteger_j {W : WeierstrassCurve K} [W.IsElliptic]
   rw [j_eq, mul_comm, map_mul, map_pow, integralModel_c₄_eq, ← integralModel_Δ_eq R W]
   rw [map_units_inv, IsUnit.unit_spec]
 
-/-- **A curve with potential good reduction has integral `j`-invariant** (Silverman VII.5.5,
-the necessary direction): `j` lies in the image of `R`. -/
+/-- *A curve with potential good reduction has integral {name}`j`-invariant* (Silverman VII.5.5,
+the necessary direction): {name}`j` lies in the image of {lean}`R`. -/
 theorem HasPotentialGoodReduction.isInteger_j {W : WeierstrassCurve K} [W.IsElliptic]
     (h : W.HasPotentialGoodReduction R) : IsLocalization.IsInteger R W.j := by
   obtain ⟨L, _, _, _, S, _, _, _, _, _, _, _, hRS, hgood⟩ := h
@@ -201,8 +206,10 @@ theorem HasPotentialGoodReduction.isInteger_j {W : WeierstrassCurve K} [W.IsElli
     exact map_j W (algebraMap K L)
   exact hj _ hC ▸ hgood.isInteger_j S
 
-/-- **Multiplicative reduction gives a nonintegral `j`-invariant**: on a minimal equation with
-multiplicative reduction, `c₄` is a unit while `Δ` is not, so `j = c₄ ³ / Δ` has a pole. -/
+/-- *Multiplicative reduction gives a nonintegral {name}`j`-invariant*: on a minimal equation with
+multiplicative reduction, {name}`c₄` is a unit while {name}`Δ` is not, so $`j = c_4^3 / \Delta` has
+a pole.
+-/
 theorem HasMultiplicativeReduction.not_isInteger_j {W : WeierstrassCurve K} [W.IsElliptic]
     (h : W.HasMultiplicativeReduction R) : ¬ IsLocalization.IsInteger R W.j := by
   rintro ⟨r, hr⟩
@@ -212,8 +219,8 @@ theorem HasMultiplicativeReduction.not_isInteger_j {W : WeierstrassCurve K} [W.I
   rw [map_pow, h.multiplicativeReduction, one_pow, map_mul, ← hr] at hc
   exact ((mul_le_of_le_one_left' (valuation_le_one _ r)).trans_lt h.badReduction).ne' hc
 
-/-- **Multiplicative reduction is not potentially good.** No ellipticity is assumed: a singular
-cubic has `Δ = 0` on every model, so no model of it has good reduction. -/
+/-- *Multiplicative reduction is not potentially good.* No ellipticity is assumed: a singular
+cubic has $`\Delta = 0` on every model, so no model of it has good reduction. -/
 theorem HasMultiplicativeReduction.not_hasPotentialGoodReduction {W : WeierstrassCurve K}
     (h : W.HasMultiplicativeReduction R) : ¬ W.HasPotentialGoodReduction R := by
   by_cases hE : W.IsElliptic
@@ -232,8 +239,8 @@ theorem HasMultiplicativeReduction.not_hasPotentialGoodReduction {W : Weierstras
 /-! ### The Legendre form -/
 
 omit [IsDomain R] [IsDiscreteValuationRing R] [IsFractionRing R K] in
-/-- A root of `(X² + X + 1)³ - c X² (X + 1)²`, for `c ∈ R`, is integral over `R`: the polynomial is
-monic. -/
+/-- A root of $`(X^2 + X + 1)^3 - c X^2 (X + 1)^2`, for $`c \in R`, is integral over {lean}`R`: the
+polynomial is monic. -/
 private theorem isIntegral_of_sq_add_add_one_pow_three_eq {c : R} {x : K}
     (h : (x ^ 2 + x + 1) ^ 3 = algebraMap R K c * (x ^ 2 * (x + 1) ^ 2)) :
     _root_.IsIntegral R x := by
@@ -243,14 +250,14 @@ private theorem isIntegral_of_sq_add_add_one_pow_three_eq {c : R} {x : K}
   · simp only [eval₂_sub, eval₂_pow, eval₂_add, eval₂_mul, eval₂_X, eval₂_C, eval₂_one]
     rw [h, sub_self]
 
-/-- **A curve in Legendre form with integral `j`-invariant has good reduction** over a discrete
-valuation ring in which `2` is a unit. The curve is `y² = x (x - 1) (x + B)`, that is
-`TauCeti.freyCurve 1 B`.
+/-- *A curve in Legendre form with integral {name}`j`-invariant has good reduction* over a discrete
+valuation ring in which $`2` is a unit. The curve is $`y^2 = x (x - 1) (x + B)`, that is
+{lean}`TauCeti.freyCurve 1 B`.
 
-The `j`-invariant `256 (B² + B + 1)³ / (B² (B + 1)²)` forces `B`, `1 / B` and `-1 / (B + 1)` to be
-roots of the monic polynomial `(X² + X + 1)³ - (j / 256) X² (X + 1)²`, so `B` and `B + 1` are units
-of `R`. The discriminant `16 B² (B + 1)²` of the integral equation is then a unit too (Silverman,
-*AEC*, VII.5.5). -/
+The {name}`j`-invariant $`256 (B^2 + B + 1)^3 / (B^2 (B + 1)^2)` forces {lean}`B`, $`1 / B` and
+$`-1 / (B + 1)` to be roots of the monic polynomial $`(X^2 + X + 1)^3 - (j / 256) X^2 (X + 1)^2`, so
+{lean}`B` and $`B + 1` are units of {lean}`R`. The discriminant $`16 B^2 (B + 1)^2` of the integral
+equation is then a unit too (Silverman, _AEC_, VII.5.5). -/
 theorem hasGoodReduction_freyCurve_one (h2 : IsUnit (2 : R)) {B : K}
     [(freyCurve 1 B).IsElliptic] (hj : IsLocalization.IsInteger R (freyCurve 1 B).j) :
     (freyCurve 1 B).HasGoodReduction R := by
@@ -299,9 +306,9 @@ theorem hasGoodReduction_freyCurve_one (h2 : IsUnit (2 : R)) {B : K}
 
 /-! ### The Deuring normal form -/
 
-/-- **A curve in Deuring normal form with integral `j`-invariant has good reduction** over a
-discrete valuation ring in which `3` is a unit. The curve is `y² + axy + y = x³`, that is
-`WeierstrassCurve.deuringNormalForm a` (Silverman, *AEC*, VII.5.5). -/
+/-- *A curve in Deuring normal form with integral {name}`j`-invariant has good reduction* over a
+discrete valuation ring in which $`3` is a unit. The curve is $`y^2 + axy + y = x^3`, that is
+{lean}`WeierstrassCurve.deuringNormalForm a` (Silverman, _AEC_, VII.5.5). -/
 theorem hasGoodReduction_deuringNormalForm (h3 : IsUnit (3 : R)) {a : K}
     [(deuringNormalForm a).IsElliptic]
     (hj : IsLocalization.IsInteger R (deuringNormalForm a).j) :
@@ -339,19 +346,20 @@ end
 variable (R : Type u) [CommRing R] [IsDomain R] [IsDiscreteValuationRing R] {K : Type u} [Field K]
   [Algebra R K] [IsFractionRing R K]
 
-/-- **Good reduction is potentially good**, taking the trivial extension `L = K`, `S = R`. Here `R`
-lives in the universe of `K`, since `HasPotentialGoodReduction` takes `S` there. -/
+/-- *Good reduction is potentially good*, taking the trivial extension $`L = K`, $`S = R`. Here
+{lean}`R` lives in the universe of {lean}`K`, since {name}`HasPotentialGoodReduction` takes $`S`
+there. -/
 theorem HasGoodReduction.hasPotentialGoodReduction {W : WeierstrassCurve K}
     (h : W.HasGoodReduction R) : W.HasPotentialGoodReduction R := by
   refine .intro R K R (by ext; simp) ?_
   rw [WeierstrassCurve.baseChange, Algebra.algebraMap_self, map_id]
   exact h.hasGoodReduction_minimal R
 
-/-- Potential good reduction from a model over a finite separable extension `L` of `K`. Let
-`C • W_L = W'` over `L`. Suppose that, for every discrete valuation ring `S` of a finite separable
-extension `L'` of `K` dominating `R`, and every `K`-embedding `f : L → L'`, the curve `f W'` has
-good reduction at `S` once its `j`-invariant is integral there. Then an integral `j`-invariant
-gives `W` potential good reduction. -/
+/-- Potential good reduction from a model over a finite separable extension {lean}`L` of {lean}`K`.
+Let $`C \cdot W_L = W'` over {lean}`L`. Suppose that, for every discrete valuation ring $`S` of a
+finite separable extension $`L'` of {lean}`K` dominating {lean}`R`, and every {lean}`K`-embedding
+$`f : L \to L'`, the curve $`f(W')` has good reduction at $`S` once its {name}`j`-invariant is
+integral there. Then an integral {name}`j`-invariant gives {lean}`W` potential good reduction. -/
 private theorem hasPotentialGoodReduction_of_smul_baseChange_eq {W : WeierstrassCurve K}
     [W.IsElliptic] (hj : IsLocalization.IsInteger R W.j) {L : Type u} [Field L] [Algebra K L]
     [FiniteDimensional K L] [Algebra.IsSeparable K L] {C : VariableChange L}
@@ -385,13 +393,14 @@ private theorem hasPotentialGoodReduction_of_smul_baseChange_eq {W : Weierstrass
   rw [← hasGoodReduction_minimal_smul_iff S (C.map (f : L →+* L')), hE]
   exact (hgood E f hjS).hasGoodReduction_minimal S
 
-/-- **Integral `j`-invariant gives potential good reduction** (Silverman VII.5.5, the sufficient
-direction), in every residue characteristic: an elliptic curve over `K` whose `j`-invariant is
-integral, that is lies in the discrete valuation ring `R`, has potential good reduction.
+/-- *Integral {name}`j`-invariant gives potential good reduction* (Silverman VII.5.5, the sufficient
+direction), in every residue characteristic: an elliptic curve over {lean}`K` whose
+{name}`j`-invariant is integral, that is lies in the discrete valuation ring {lean}`R`, has
+potential good reduction.
 
-Here `R` lives in the universe of `K`, as in
-`WeierstrassCurve.HasGoodReduction.hasPotentialGoodReduction`, since the discrete valuation ring
-witnessing the good reduction is built in the universe of a finite extension of `K`. -/
+Here {lean}`R` lives in the universe of {lean}`K`, as in
+{name}`WeierstrassCurve.HasGoodReduction.hasPotentialGoodReduction`, since the discrete valuation
+ring witnessing the good reduction is built in the universe of a finite extension of {lean}`K`. -/
 theorem hasPotentialGoodReduction_of_isInteger_j {W : WeierstrassCurve K} [W.IsElliptic]
     (hj : IsLocalization.IsInteger R W.j) : W.HasPotentialGoodReduction R := by
   -- One of `2` and `3` is a unit in `R`. Over a finite separable extension `L` of `K` the curve
@@ -435,8 +444,8 @@ theorem hasPotentialGoodReduction_of_isInteger_j {W : WeierstrassCurve K} [W.IsE
     simp_rw [ha] at hjS ⊢
     exact hasGoodReduction_deuringNormalForm _ h3S hjS
 
-/-- **The `j`-invariant criterion for potential good reduction** (Silverman VII.5.5): an elliptic
-curve has potential good reduction exactly when its `j`-invariant is integral. -/
+/-- *The {name}`j`-invariant criterion for potential good reduction* (Silverman VII.5.5): an
+elliptic curve has potential good reduction exactly when its {name}`j`-invariant is integral. -/
 theorem hasPotentialGoodReduction_iff_isInteger_j {W : WeierstrassCurve K} [W.IsElliptic] :
     W.HasPotentialGoodReduction R ↔ IsLocalization.IsInteger R W.j :=
   ⟨(·.isInteger_j), hasPotentialGoodReduction_of_isInteger_j R⟩

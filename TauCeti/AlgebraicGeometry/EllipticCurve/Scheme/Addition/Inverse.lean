@@ -12,42 +12,54 @@ import TauCeti.AlgebraicGeometry.EllipticCurve.Scheme.Addition.BaseChange
 import TauCeti.AlgebraicGeometry.EllipticCurve.Scheme.Addition.Points
 import TauCeti.AlgebraicGeometry.EllipticCurve.Scheme.Integral
 import TauCeti.AlgebraicGeometry.EllipticCurve.Universal
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The inverse law for the Bosma–Lenstra addition morphism
 
-Let `W` be an elliptic Weierstrass curve over a commutative ring `R`, let `E = projModel W` be its
-projective model over `S = Spec R`, with structure morphism `π : E ⟶ S` and zero section
-`0 : S ⟶ E`, and let `E ×_S E ⟶ E` be the Bosma–Lenstra addition morphism
-`WeierstrassCurve.additionMorphism`. This file shows that the negation morphism
-`WeierstrassCurve.projModelNeg` is a right inverse for it: the morphism `E ⟶ E ×_S E` with
-components the identity and negation, followed by the addition morphism, is `π ≫ 0`.
+Let $`W` be an elliptic Weierstrass curve over a commutative ring $`R`, let
+$`E = \operatorname{projModel}(W)` be its projective model over $`S = \operatorname{Spec} R`, with
+structure morphism $`\pi : E \longrightarrow S` and zero section $`0 : S \longrightarrow E`, and let
+$`E \times_S E \longrightarrow E` be the Bosma–Lenstra addition morphism
+{name}`WeierstrassCurve.additionMorphism`. This file shows that the negation morphism
+{name}`WeierstrassCurve.projModelNeg` is a right inverse for it: the morphism
+$`E \longrightarrow E \times_S E` with components the identity and negation, followed by the
+addition morphism, is $`\pi \gg 0`.
 
-Over a Noetherian integral domain `R`, the scheme `E` is integral, hence reduced, and it is
-separated, so two morphisms `E ⟶ E` are equal as soon as they agree on the points of `E` with
-values in its residue fields. Such a point has homogeneous coordinates `P` over a field, negation
-sends it to the point with homogeneous coordinates `neg P`, and the addition morphism sends the
-pair to the point with homogeneous coordinates `add P (neg P)`. This represents the point at
-infinity (`WeierstrassCurve.Projective.add_neg_equiv`), which is the value of `π ≫ 0`.
+Over a Noetherian integral domain $`R`, the scheme $`E` is integral, hence reduced, and it is
+separated, so two morphisms $`E \longrightarrow E` are equal as soon as they agree on the points of
+$`E` with values in its residue fields. Such a point has homogeneous coordinates $`P` over a field,
+negation sends it to the point with homogeneous coordinates $`\operatorname{neg}(P)`, and the
+addition morphism sends the pair to the point with homogeneous coordinates
+$`\operatorname{add}(P, \operatorname{neg}(P))`. This represents the point at infinity
+({name}`WeierstrassCurve.Projective.add_neg_equiv`), which is the value of $`\pi \gg 0`.
 
 An elliptic Weierstrass curve over an arbitrary commutative ring is the base change of one over a
-Noetherian integral domain (`WeierstrassCurve.exists_map_eq_of_isElliptic`), and the inverse law
-passes to a base change `W.map f`, since the addition morphism, negation and the zero section all
-commute with base change.
+Noetherian integral domain ({name}`WeierstrassCurve.exists_map_eq_of_isElliptic`), and the inverse
+law passes to a base change {name}`WeierstrassCurve.map` of $`W` along $`f`, since the addition
+morphism, negation and the zero section all commute with base change.
 
 ## Main results
 
-* `WeierstrassCurve.additionMorphism_right_inv`: the sum of the identity and negation of
-  `projModel W` is the structure morphism followed by the zero section.
+* {forward}`WeierstrassCurve.additionMorphism_right_inv`: the sum of the identity and negation of
+  $`\operatorname{projModel}(W)` is the structure morphism followed by the zero section.
 
 ## References
 
-* W. Bosma and H. W. Lenstra, Jr., *Complete systems of two addition laws for elliptic curves*,
+* W. Bosma and H. W. Lenstra, Jr., _Complete systems of two addition laws for elliptic curves_,
   J. Number Theory 53 (1995), 229–240.
-* The argument is the one of `WeierstrassCurve.additionMorphism_comm`, whose provenance records
-  its adaptation from AINTLIB (`github.com/CBirkbeck/AINTLIB`, Apache-2.0), file
-  `projects/ModularCurves/ModularCurves/EllipticCurve/GroupLawAxioms.lean` at commit
-  `c3415f32a313e19ace43e05479aeaa0d56ca287a`.
+* The argument is the one of
+  {name (scope := "TauCeti.AlgebraicGeometry.EllipticCurve.Scheme.Addition.Comm")}`WeierstrassCurve.additionMorphism_comm`,
+  whose provenance records its adaptation from AINTLIB ([github.com/CBirkbeck/AINTLIB][AINTLIB],
+  Apache-2.0), file
+  [projects/ModularCurves/ModularCurves/EllipticCurve/GroupLawAxioms.lean][GroupLawAxioms] at commit
+  [c3415f32a313e19ace43e05479aeaa0d56ca287a][AINTLIB-c3415f3].
+
+[AINTLIB]: https://github.com/CBirkbeck/AINTLIB
+[GroupLawAxioms]: https://github.com/CBirkbeck/AINTLIB/blob/c3415f32a313e19ace43e05479aeaa0d56ca287a/projects/ModularCurves/ModularCurves/EllipticCurve/GroupLawAxioms.lean
+[AINTLIB-c3415f3]: https://github.com/CBirkbeck/AINTLIB/tree/c3415f32a313e19ace43e05479aeaa0d56ca287a
 -/
 
 public section
@@ -136,11 +148,12 @@ private theorem liftNeg_additionMorphism_map [W.IsElliptic]
   · -- both sides lie over `Spec R'`
     simp
 
-/-- **The inverse law for the addition morphism.** Let `W` be an elliptic Weierstrass curve over a
-commutative ring `R`, and write `E = projModel W` and `S = Spec R`. The morphism `E ⟶ E ×_S E`
-with components the identity and the negation morphism `projModelNeg`, followed by the
-Bosma–Lenstra addition morphism `E ×_S E ⟶ E`, is the structure morphism `E ⟶ S` followed by the
-zero section: every point plus its negation is zero. -/
+/-- *The inverse law for the addition morphism.* Let {lean}`W` be an elliptic Weierstrass curve over
+a commutative ring {lean}`R`, and write $`E = \operatorname{projModel}(W)` and
+$`S = \operatorname{Spec} R`. The morphism $`E \longrightarrow E \times_S E` with components the
+identity and the negation morphism {name}`projModelNeg`, followed by the Bosma–Lenstra addition
+morphism $`E \times_S E \longrightarrow E`, is the structure morphism $`E \longrightarrow S`
+followed by the zero section: every point plus its negation is zero. -/
 @[reassoc (attr := simp)]
 theorem additionMorphism_right_inv [W.IsElliptic] :
     pullback.lift (f := W.projModelOver) (g := W.projModelOver) (𝟙 W.projModel) W.projModelNeg

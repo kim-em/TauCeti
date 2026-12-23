@@ -12,42 +12,47 @@ public import TauCeti.AlgebraicGeometry.EllipticCurve.Legendre.TwoTorsion
 public import TauCeti.AlgebraicGeometry.EllipticCurve.PointCount
 import Mathlib.NumberTheory.Padics.PadicVal.Basic
 import TauCeti.AlgebraicGeometry.EllipticCurve.Affine.FinitePoint
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# Two-primary torsion of `y² = x³ - x` when `2` is a nonsquare
+# Two-primary torsion of $`y^2 = x^3 - x` when $`2` is a nonsquare
 
-The Legendre curve `y² = x (x - 1) (x + 1) = x³ - x` has the three points of order two `(0, 0)`,
-`(1, 0)` and `(-1, 0)`. Over a field `K` in which `2` is not a square (so `2 ≠ 0`), the halving
-criterion `TauCeti.scaledLegendre_halving_iff_squares` shows that `(1, 0)` and `(-1, 0)` are never
-twice a point, and that `(0, 0)` is twice a point exactly when `-1` is a square. A half `(x, y)`
-of `(0, 0)` has `x² = -1` (`TauCeti.two_nsmul_some_eq_scaledLegendreRootPoint_zero_iff`). Such an
-`x` is not a square: if `x = s²`, then `(s - s³)² = s² - 2 x² + x³ = 2`. So no half of `(0, 0)` is
-itself twice a point, and the curve has no point of order eight over `K`.
+The Legendre curve $`y^2 = x (x - 1) (x + 1) = x^3 - x` has the three points of order two $`(0, 0)`,
+$`(1, 0)` and $`(-1, 0)`. Over a field $`K` in which $`2` is not a square (so $`2 \ne 0`), the
+halving criterion {name}`TauCeti.scaledLegendre_halving_iff_squares` shows that $`(1, 0)` and
+$`(-1, 0)` are never twice a point, and that $`(0, 0)` is twice a point exactly when $`-1` is a
+square. A half $`(x, y)` of $`(0, 0)` has $`x^2 = -1`
+({name}`TauCeti.two_nsmul_some_eq_scaledLegendreRootPoint_zero_iff`). Such an $`x` is not a square:
+if $`x = s^2`, then $`(s - s^3)^2 = s^2 - 2 x^2 + x^3 = 2`. So no half of $`(0, 0)` is itself twice
+a point, and the curve has no point of order eight over $`K`.
 
-Over a finite field `F` with `q ≡ 5 mod 8` elements, `-1` is a square and `2` is not. Then
-exactly two points killed by `2`, namely `0` and `(0, 0)`, are doubles of points killed by `4`, so
-`8` points are killed by `4`. The points of the form `4 • P` are odd in number, since one of
-order two would be `4 • P` for a point `P` of order eight. Hence the number of points of
-`y² = x³ - x` over `F` is `8` times an odd number: its `2`-adic valuation is exactly `3`.
+Over a finite field $`F` with $`q \equiv 5 \pmod 8` elements, $`-1` is a square and $`2` is not.
+Then exactly two points killed by $`2`, namely $`0` and $`(0, 0)`, are doubles of points killed by
+$`4`, so $`8` points are killed by $`4`. The points of the form $`4 \cdot P` are odd in number,
+since one of order two would be $`4 \cdot P` for a point $`P` of order eight. Hence the number of
+points of $`y^2 = x^3 - x` over $`F` is $`8` times an odd number: its $`2`-adic valuation is exactly
+$`3`.
 
 ## Main results
 
-* `TauCeti.exists_two_nsmul_eq_scaledLegendreRootPoint_neg_one_iff`: when `2` is a nonsquare, the
-  only point of order two of `y² = x (x - 1) (x + 1)` that can be twice a point is `(0, 0)`, and
-  it is one exactly when `-1` is a square.
-* `TauCeti.four_nsmul_eq_zero_of_eight_nsmul_eq_zero_legendre_neg_one`: when `2` is a nonsquare,
-  every point of `y² = x³ - x` killed by `8` is killed by `4`.
-* `TauCeti.addOrderOf_ne_eight_legendre_neg_one`: when `2` is a nonsquare, `y² = x³ - x` has no
-  point of order eight.
-* `TauCeti.multiplicity_two_pointCount_legendre_neg_one`: over a finite field with `q ≡ 5 mod 8`
-  elements, the number of points of `y² = x³ - x`, the point at infinity included, has `2`-adic
-  valuation `3`.
+* {forward}`TauCeti.exists_two_nsmul_eq_scaledLegendreRootPoint_neg_one_iff`: when $`2` is a
+  nonsquare, the only point of order two of $`y^2 = x (x - 1) (x + 1)` that can be twice a point is
+  $`(0, 0)`, and it is one exactly when $`-1` is a square.
+* {forward}`TauCeti.four_nsmul_eq_zero_of_eight_nsmul_eq_zero_legendre_neg_one`: when $`2` is a
+  nonsquare, every point of $`y^2 = x^3 - x` killed by $`8` is killed by $`4`.
+* {forward}`TauCeti.addOrderOf_ne_eight_legendre_neg_one`: when $`2` is a nonsquare,
+  $`y^2 = x^3 - x` has no point of order eight.
+* {forward}`TauCeti.multiplicity_two_pointCount_legendre_neg_one`: over a finite field with
+  $`q \equiv 5 \pmod 8` elements, the number of points of $`y^2 = x^3 - x`, the point at infinity
+  included, has $`2`-adic valuation $`3`.
 
 ## References
 
 * M. A. Bennett and S. Siksek, *A conjecture of Erdős, supersingular primes and short character
   sums*, Ann. of Math. 191 (2020), 355–392, §6, Lemma 6.5 and its proof, for prime fields. The
-  argument here bounds the halves of `(0, 0)` through their first coordinate rather than through
+  argument here bounds the halves of $`(0, 0)` through their first coordinate rather than through
   an explicit half.
 -/
 
@@ -61,7 +66,7 @@ section Field
 
 variable {K : Type*} [Field K]
 
-/-- The equation `y² = x (x - 1) (x + 1)` is elliptic when `2` is not a square. -/
+/-- The equation $`y^2 = x (x - 1) (x + 1)` is elliptic when $`2` is not a square. -/
 private theorem isElliptic_scaledLegendre_neg_one (h2 : ¬IsSquare (2 : K)) :
     (scaledLegendre (1 : K) (-1)).IsElliptic :=
   (isElliptic_scaledLegendre_iff_ne_zero _ _ (ne_zero_of_not_isSquare h2)).mpr
@@ -70,9 +75,9 @@ private theorem isElliptic_scaledLegendre_neg_one (h2 : ¬IsSquare (2 : K)) :
 
 variable [DecidableEq K]
 
-/-- **Which points of order two are doubles.** Over a field in which `2` is not a square, the
-points `(1, 0)` and `(-1, 0)` of `y² = x (x - 1) (x + 1)` are not twice a point, and `(0, 0)` is
-twice a point exactly when `-1` is a square. -/
+/-- *Which points of order two are doubles.* Over a field in which $`2` is not a square, the points
+$`(1, 0)` and $`(-1, 0)` of $`y^2 = x (x - 1) (x + 1)` are not twice a point, and $`(0, 0)` is twice
+a point exactly when $`-1` is a square. -/
 theorem exists_two_nsmul_eq_scaledLegendreRootPoint_neg_one_iff (h2 : ¬IsSquare (2 : K))
     (j : Fin 3) :
     (∃ Q : (scaledLegendre (1 : K) (-1)).toAffine.Point,
@@ -89,8 +94,8 @@ theorem exists_two_nsmul_eq_scaledLegendreRootPoint_neg_one_iff (h2 : ¬IsSquare
     intro h₁ h₂
     exact h2 (by simpa [show (-1 - 1 : K) / -1 = 2 by ring] using h₂.div h₁)
 
-/-- Over a field in which `2` is not a square, no half of `(0, 0)` on `y² = x (x - 1) (x + 1)` is
-itself twice a point. -/
+/-- Over a field in which $`2` is not a square, no half of $`(0, 0)` on $`y^2 = x (x - 1) (x + 1)`
+is itself twice a point. -/
 private theorem not_exists_two_nsmul_eq_of_two_nsmul_eq_scaledLegendreRootPoint_zero
     (h2 : ¬IsSquare (2 : K)) {Q : (scaledLegendre (1 : K) (-1)).toAffine.Point}
     (hQ : 2 • Q = scaledLegendreRootPoint one_ne_zero (neg_ne_zero.mpr one_ne_zero)
@@ -105,8 +110,8 @@ private theorem not_exists_two_nsmul_eq_of_two_nsmul_eq_scaledLegendreRootPoint_
   obtain ⟨s, rfl⟩ := ((scaledLegendre_halving_iff_squares hxy).mp ⟨P, h⟩).1
   exact h2 ⟨s - s ^ 3, by linear_combination (-(s * s) + 2) * hQ⟩
 
-/-- Over a field in which `2` is not a square, every point of `y² = x³ - x` killed by `8` is killed
-by `4`. -/
+/-- Over a field in which $`2` is not a square, every point of $`y^2 = x^3 - x` killed by $`8` is
+killed by $`4`. -/
 theorem four_nsmul_eq_zero_of_eight_nsmul_eq_zero_legendre_neg_one (h2 : ¬IsSquare (2 : K))
     (P : (legendre (-1 : K)).toAffine.Point) (h8 : 8 • P = 0) : 4 • P = 0 := by
   revert P
@@ -124,8 +129,8 @@ theorem four_nsmul_eq_zero_of_eight_nsmul_eq_zero_legendre_neg_one (h2 : ¬IsSqu
   exact not_exists_two_nsmul_eq_of_two_nsmul_eq_scaledLegendreRootPoint_zero h2
     (h44.symm.trans hj.symm) ⟨P, rfl⟩
 
-/-- **No point of order eight.** Over a field in which `2` is not a square, the curve
-`y² = x³ - x` has no point of order eight. -/
+/-- *No point of order eight.* Over a field in which $`2` is not a square, the curve
+$`y^2 = x^3 - x` has no point of order eight. -/
 theorem addOrderOf_ne_eight_legendre_neg_one (h2 : ¬IsSquare (2 : K))
     (P : (legendre (-1 : K)).toAffine.Point) : addOrderOf P ≠ 8 := by
   intro hP
@@ -135,8 +140,8 @@ theorem addOrderOf_ne_eight_legendre_neg_one (h2 : ¬IsSquare (2 : K))
   rw [hP] at this
   norm_num at this
 
-/-- Over a field in which `-1` is a square and `2` is not, the points of `y² = x (x - 1) (x + 1)`
-that are twice a point killed by `4` are `0` and `(0, 0)`. -/
+/-- Over a field in which $`-1` is a square and $`2` is not, the points of
+$`y^2 = x (x - 1) (x + 1)` that are twice a point killed by $`4` are $`0` and $`(0, 0)`. -/
 private theorem card_range_two_nsmul_ker_four (h1 : IsSquare (-1 : K)) (h2 : ¬IsSquare (2 : K)) :
     Nat.card ((nsmulAddMonoidHom (α := (scaledLegendre (1 : K) (-1)).toAffine.Point) 2).comp
       (nsmulAddMonoidHom 4).ker.subtype).range = 2 := by
@@ -167,8 +172,8 @@ private theorem card_range_two_nsmul_ker_four (h1 : IsSquare (-1 : K)) (h2 : ¬I
     refine ⟨P, ?_, hP⟩
     rw [show 4 = 2 * 2 from rfl, mul_nsmul, hP, two_nsmul_scaledLegendreRootPoint]
 
-/-- Over a field in which `-1` is a square and `2` is not, exactly `8` points of
-`y² = x (x - 1) (x + 1)` are killed by `4`. -/
+/-- Over a field in which $`-1` is a square and $`2` is not, exactly $`8` points of
+$`y^2 = x (x - 1) (x + 1)` are killed by $`4`. -/
 private theorem card_ker_nsmul_four (h1 : IsSquare (-1 : K)) (h2 : ¬IsSquare (2 : K)) :
     Nat.card (nsmulAddMonoidHom (α := (scaledLegendre (1 : K) (-1)).toAffine.Point) 4).ker =
       8 := by
@@ -194,9 +199,9 @@ section Finite
 
 variable {F : Type*} [Field F] [Finite F]
 
-/-- **The exact two-part of the point count of `y² = x³ - x`.** Over a finite field with
-`q ≡ 5 mod 8` elements, the number of points of `y² = x³ - x`, the point at infinity included, is
-`8` times an odd number: its `2`-adic valuation is `3`. -/
+/-- *The exact two-part of the point count of $`y^2 = x^3 - x`.* Over a finite field with
+$`q \equiv 5 \pmod 8` elements, the number of points of $`y^2 = x^3 - x`, the point at infinity
+included, is $`8` times an odd number: its $`2`-adic valuation is $`3`. -/
 theorem multiplicity_two_pointCount_legendre_neg_one (hF : Nat.card F % 8 = 5) :
     multiplicity 2 (legendre (-1 : F)).pointCount = 3 := by
   classical
